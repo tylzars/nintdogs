@@ -186,7 +186,7 @@ void func_020d62d8(s32 a0) {
         func_020d2394(v4, &b0, a0);
         func_02044710(v2, v4);
         if (v5) {
-            func_020c7b00(v5, v4->mUnk_00, v4->mUnk_02);
+            StartDogArcLoad(v5, v4->mUnk_00, v4->mUnk_02);
         }
     }
 }
@@ -339,7 +339,7 @@ void func_020d5d94(s32 a0) {
     if (!v2) {
         return;
     }
-    func_020c7b00(v2, v1->mUnk_00, v1->mUnk_02);
+    StartDogArcLoad(v2, v1->mUnk_00, v1->mUnk_02);
 }
 
 void func_020d5d28(s32 a0) {
@@ -353,7 +353,7 @@ void func_020d5d28(s32 a0) {
     if (!v2) {
         return;
     }
-    func_020c7b00(v2, v1->mUnk_00, v1->mUnk_02);
+    StartDogArcLoad(v2, v1->mUnk_00, v1->mUnk_02);
 }
 
 void func_020d5cb8(void) {
@@ -390,8 +390,8 @@ void func_020d5c40(void) {
         }
     }
     func_02007040();
-    func_020c665c();
-    func_020c66a8();
+    UpdateKeysAndTouch();
+    UpdateMicRecognizer();
 }
 
 void func_020d5c08(void) {

@@ -4,7 +4,7 @@
 #include "graphic_resource_unpack.h"
 
 struct Unk020d8674;
-struct Unk020c9f38;
+struct GroupNode;
 struct Unk0207d42cB;
 struct Unk020d9938C;
 struct Unk02159eb0B;
@@ -14,7 +14,7 @@ extern s32 data_02144414;
 
 s32 func_020d8594(void);
 s32 func_020d85bc(void);
-void func_020d8674(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1);
+void func_020d8674(struct Unk0207d42cB **a0, struct GroupNode *a1);
 void func_020d890c(struct Unk0207d42cB **a0);
 struct Unk02159e78B **func_020d8a2c(void);
 struct Unk02159e78B *func_020d8a40(struct Unk0207d42cB **a0, s32 a1, s32 a2);

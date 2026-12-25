@@ -37,7 +37,7 @@ static inline void func_020920d4_inline3(void) {
     void *v2;
     Vec3 b0;
 
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     for (v1 = 0; v1 < 3; v1++) {
         v2 = func_01ffdb08(v1);
         if (v2 != 0) {

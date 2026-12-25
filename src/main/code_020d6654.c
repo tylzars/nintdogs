@@ -58,7 +58,7 @@ static inline void func_020d6654_inline2(struct Unk02006cb4 *a0) {
 
 s32 func_020d6654(void) {
     s32 v5;
-    struct Unk020c9e1c *v6;
+    struct Camera *v6;
     u16 v7;
     MtxFx43 b12;
 
@@ -91,7 +91,7 @@ s32 func_020d6654(void) {
         reg_G3_MTX_MODE = 0;
         G3_LoadMtx44(&NNS_G3dGlb.mProjMtx);
     }
-    G3i_LookAt_(&v6->mUnk_30, &v6->mUnk_54, &v6->mUnk_3c, 1, &b12);
+    G3i_LookAt_(&v6->mPos, &v6->mUp, &v6->mTarget, 1, &b12);
     func_02111f1c(&b12);
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         func_020db9a8();

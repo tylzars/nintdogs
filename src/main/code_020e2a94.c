@@ -241,13 +241,13 @@ struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2) {
     v1->mUnk_30 = 0;
     v7 = "ncer";
     snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3 = a2 - 1, v7);
-    v1->mUnk_08 = func_02006bd0(func_020c7790(b8));
+    v1->mUnk_08 = func_02006bd0(FindSceneDirFile(b8));
     v8 = "ncgr";
     snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, v8);
-    v1->mUnk_0c = func_02006b9c(func_020c7790(b8));
+    v1->mUnk_0c = func_02006b9c(FindSceneDirFile(b8));
     v9 = "nclr";
     snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, v9);
-    v1->mUnk_10 = func_02006b68(func_020c7790(b8));
+    v1->mUnk_10 = func_02006b68(FindSceneDirFile(b8));
     v1->mUnk_14 = NNS_G2dGetCellDataByIdx(v1->mUnk_08, 0);
     v1->mUnk_18 = 0x80000;
     v1->mUnk_1c = 0x52000;

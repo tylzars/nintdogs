@@ -467,11 +467,11 @@ void func_020e11cc(void) {
     b48.x = v9;
     b48.y = v10;
     b48.z = v11;
-    v14 = MUL_FIXED12_ROUNDED(v3->mUnk_00.mUnk_74, FX_Div(v3->mUnk_00.mUnk_6c, v3->mUnk_00.mUnk_6e));
-    v12 = MUL_FIXED12_ROUNDED(v14, v3->mUnk_00.mUnk_70);
-    VEC_MultAdd(-0x12000, &b48, &v3->mUnk_00.mUnk_30, &b0);
+    v14 = MUL_FIXED12_ROUNDED(v3->mUnk_00.mNear, FX_Div(v3->mUnk_00.mFovSin, v3->mUnk_00.mFovCos));
+    v12 = MUL_FIXED12_ROUNDED(v14, v3->mUnk_00.mAspect);
+    VEC_MultAdd(-0x12000, &b48, &v3->mUnk_00.mPos, &b0);
     VEC_MultAdd(v12 * v1 * 0x14 / 0x80, &b24, &b0, &b0);
     VEC_MultAdd(v14 * v2 * 0x14 / 0xc0, &b36, &b0, &b0);
-    func_020c9bf0(v3, &b0, &b12);
+    ComputeViewPos(v3, &b0, &b12);
     func_0208fc74(0x31, 0, &b12);
 }

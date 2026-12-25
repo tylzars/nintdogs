@@ -30,9 +30,9 @@ struct ObjTest *CreateObjTest(void *heap) {
     test->mUnk_00 = 1;
     test->mUnk_04 = 0;
     test->mOam = func_02006cb4(heap, 0x80);
-    test->mCellBank = func_02006bd0(func_020c7790(gClockNcerName));
-    test->mChars = func_02006b9c(func_020c7790(gClockNcgrName));
-    test->mPalette = func_02006b68(func_020c7790(gClockNclrName));
+    test->mCellBank = func_02006bd0(FindSceneDirFile(gClockNcerName));
+    test->mChars = func_02006b9c(FindSceneDirFile(gClockNcgrName));
+    test->mPalette = func_02006b68(FindSceneDirFile(gClockNclrName));
     test->mCell = NNS_G2dGetCellDataByIdx(test->mCellBank, 3);
     test->mPositions[0].mX = 0x80000;
     test->mPositions[0].mY = 0x60000;
@@ -57,7 +57,7 @@ void InitObjTest(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopObjTestCallback);
-    func_020c77e0(heap, 6);
+    LoadSceneDirArchive(heap, 6);
     func_02005e08(&displayParams);
     displayParams.mUnk_02 = 1;
     displayParams.mUnk_06 = 1;
@@ -191,7 +191,7 @@ s32 RunObjTest(void) {
     func_02003aa0((void (*)()) UpdateObjTest, UploadObjTestOam);
     *(&gObjTest) = NULL;
     func_02004270();
-    func_020c7740();
+    ReleaseSceneDirArchive();
     func_02006894();
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         reg_GX_POWCNT |= 0x8000;

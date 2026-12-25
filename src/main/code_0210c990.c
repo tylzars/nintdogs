@@ -156,7 +156,7 @@ void func_0210cfec(struct ItemObject *a0) {
     func_020a8128(a0, &a0->mMotion.mPos);
     func_02044980(a0->mStatus.mUnk_10);
     v2 = &b36;
-    *v2 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    *v2 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     VEC_Subtract(&a0->mMotion.mPos, v2, &b12);
     b12.y = 0;
     v3 = &b12;
@@ -209,7 +209,7 @@ void func_0210cdb8(struct ItemObject *a0) {
     a0->mMotion.mPos = data_02159e94->mUnk_9c;
     func_02044980(a0->mStatus.mUnk_10);
     v2 = &b56;
-    *v2 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    *v2 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     VEC_Subtract(&a0->mMotion.mPos, v2, &b32);
     b32.y = 0;
     v3 = &b32;
@@ -229,7 +229,7 @@ void func_0210cdb8(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].z = b20.z;
     v4 = data_02159e94;
     if ((v4->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
-        b8.mUnk_00 = v4->mUnk_1c->mUnk_00.mUnk_48;
+        b8.mUnk_00 = v4->mUnk_1c->mUnk_00.mForward;
         func_020a9734(v1, &a0->mMotion.mPos, 0x40, 0x40, 0x80, &a0->mMotion);
         v5 = b8.mUnk_00.x;
         a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v5, 0x1ec);

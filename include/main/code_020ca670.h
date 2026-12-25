@@ -16,7 +16,7 @@ struct ObjectNode;
 struct ModelObject;
 struct Unk020c95fcV;
 struct Unk0207d42cB;
-struct Unk020ca6f4;
+struct View3d;
 s32 func_020cacf0();
 s32 func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
@@ -42,7 +42,7 @@ void func_020ca778(struct ModelObject *a0, s32 a1);
 void func_020ca764(struct ModelObject *a0, s32 a1);
 void func_020ca750(struct ModelObject *a0, s32 a1);
 void func_020ca73c(struct ModelObject *a0, s32 a1);
-void func_020ca6f4(struct Unk020ca6f4 *a0);
+void func_020ca6f4(struct View3d *a0);
 void func_020ca6c8(void *a0, struct ObjectNode *a1);
 void func_020ca69c(void *a0, struct ObjectNode *a1);
 void func_020ca670(void *a0, void *a1);

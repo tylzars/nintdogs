@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020ca6f4;
+struct View3d;
 struct Unk0200562c;
 struct Unk0207d42cB;
 struct Unk02006cb4;
@@ -13,7 +13,7 @@ struct DualOamBuffers {
     /* 4 */ struct Unk02006cb4 *mSubOam;
 };
 
-extern struct Unk020ca6f4 *gShopScene;
+extern struct View3d *gShopScene;
 extern struct DualOamBuffers *gShopOamBuffers;
 
 s32 RunShopScreen(s32 shopKind);

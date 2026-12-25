@@ -66,7 +66,7 @@ static inline void func_ov005_021646c8_inline(struct ItemObject *a0, s32 a1) {
 }
 
 static inline void func_ov005_02164a3c_inline(struct Unk020c93d4 *a0, struct NNSG3dResFileHeader *a1) {
-    func_020c93d4(a0, a1);
+    SetMatAnim(a0, a1);
     a0->mUnk_00 = 0;
     a0->mUnk_08 = 0x1000;
 }
@@ -179,7 +179,7 @@ void func_ov005_021646c8(struct ItemObject *a0) {
     func_02044980(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(v1->mUnk_00);
     func_02027658(v2, &b20);
-    b8 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    b8 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     v4 = VEC_Distance(&b8, &b20);
     v4 -= MulFixedRounded_inline(data_ov005_02165f38, func_02028120(v2));
     func_020b2748(a0, v4);

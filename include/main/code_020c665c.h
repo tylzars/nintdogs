@@ -60,12 +60,12 @@ struct Unk02158ac4 {
 };
 
 extern char *gOwnerIconCodes[];
-extern struct Unk02158ac4 *data_02158ac4;
+extern struct Unk02158ac4 *gMicRecognizer;
 
-void func_020c665c(void);
-void func_020c6678(void);
-void func_020c6684(void);
-void func_020c6690(s32 a0);
-void func_020c669c(void);
-void func_020c66a8(void);
-struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0);
+void UpdateKeysAndTouch(void);
+void StopMicListening(void);
+void StartMicListening(void);
+void StopMicRecording(s32 entryIndex);
+void StartMicRecording(void);
+void UpdateMicRecognizer(void);
+struct Unk02158ac4 *InitMicRecognizer(struct Unk0207d42cB **heap);

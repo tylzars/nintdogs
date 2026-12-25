@@ -183,7 +183,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
             b48.x = 0;
             b48.y = 0x3000;
             b48.z = v2;
-            func_020b43d0(&b8, &b48, func_020a5fcc()->mUnk_00.mUnk_70, v1);
+            func_020b43d0(&b8, &b48, func_020a5fcc()->mUnk_00.mAspect, v1);
             func_020ba16c(&a0->mUnk_00, &a0->mUnk_00, &b8, 0x80, 0x80, 0x40);
             break;
     }

@@ -154,7 +154,7 @@ void func_01ffe160(void *a0) {
     if (v1->mUnk_70 > 0) {
         for (v6 = 0; v6 < v1->mUnk_70; v6++) {
             v2 = &v1->mUnk_7c->mUnk_00[v6];
-            func_020c9820(v2);
+            AdvanceAnimFrame(v2);
             if (v2->mUnk_18 != 0) {
                 *v2->mUnk_18 = v2->mUnk_0c;
             }
@@ -163,7 +163,7 @@ void func_01ffe160(void *a0) {
     if (v1->mUnk_6e > 0) {
         for (v7 = 0; v7 < v1->mUnk_6e; v7++) {
             v3 = &v1->mUnk_78->mUnk_00[v7];
-            func_020c9820(v3);
+            AdvanceAnimFrame(v3);
             if (v3->mUnk_18 != 0) {
                 *v3->mUnk_18 = v3->mUnk_0c;
             }
@@ -172,7 +172,7 @@ void func_01ffe160(void *a0) {
     if (v1->mUnk_72 > 0) {
         for (v8 = 0; v8 < v1->mUnk_72; v8++) {
             v4 = &v1->mUnk_80->mUnk_00[v8];
-            func_020c9820(v4);
+            AdvanceAnimFrame(v4);
             if (v4->mUnk_18 != 0) {
                 *v4->mUnk_18 = v4->mUnk_0c;
             }
@@ -182,7 +182,7 @@ void func_01ffe160(void *a0) {
         for (v10 = 0; v10 < v1->mUnk_6c; v10++) {
             v5 = &v1->mUnk_74->mUnk_00[v10];
             v9 = (v1->mUnk_20 & 2) ? TRUE : FALSE;
-            func_020c9820(v5->mUnk_14);
+            AdvanceAnimFrame(v5->mUnk_14);
             if (v9) {
                 v5->mUnk_04++;
                 if (v5->mUnk_04 >= v5->mUnk_06) {
@@ -294,7 +294,7 @@ s32 func_01ffde40(struct Unk020c7c48W *a0, s16 a1, s32 a2) {
                 break;
             }
         }
-        func_020c7a14(&v2->mUnk_5000, data_02158ad4[a2]);
+        OpenFileFastWrapper(&v2->mUnk_5000, data_02158ad4[a2]);
         func_02087e80(&v2->mUnk_5000, v2, v2->mUnk_5000.mProp.w.mUnk_08 - v2->mUnk_5000.mProp.w.mUnk_04);
         v2->mUnk_5044 = a2;
     }

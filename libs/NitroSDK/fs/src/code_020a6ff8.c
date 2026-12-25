@@ -61,7 +61,7 @@ void func_020a78ac(struct ItemObject *a0, struct ItemObject *a1) {
     if (!a0->mShadow) {
         return;
     }
-    func_020ca7a0(&a0->mShadow->mModelObject, func_020c91d0(1));
+    func_020ca7a0(&a0->mShadow->mModelObject, TakePolygonId(1));
     v1 = a0->mShadow;
     v1->mModelObject.mModelFlags |= 1;
     v2 = a0->mShadow;
@@ -225,7 +225,7 @@ void func_020a74b8(struct ItemObject *a0) {
     } else {
         v21 = func_020a5fcc();
         if (v21 != 0 && func_020a74b8_inline2(a0->mStatus.mKind) && a0->mItemIndex == 0) {
-            func_020c9bf0(v21, &a0->mMotion.mPos, &b4);
+            ComputeViewPos(v21, &a0->mMotion.mPos, &b4);
             func_0208ad24(&a0->mSound, &b4);
         } else {
             func_0208ad24(&a0->mSound, 0);

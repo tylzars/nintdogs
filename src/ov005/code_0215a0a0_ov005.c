@@ -222,7 +222,7 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
         func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11 + 2));
     } else {
         a0->mWinkKind = 0;
-        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
         func_0203e5ac(a0, 2, 0);
         func_0203e5ac(a0, 3, 0);
     }
@@ -267,7 +267,7 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
     s32 v19;
 
     func_020dc53c(data_0214da80, &a0->mUnk_420, &a0->mUnk_360);
-    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (a0->mNextAnimIds[0] == 0x15c && func_0203535c(a0) != 0) {
         func_0203e5ac(a0, 0, 0x15d);
     }

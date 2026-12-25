@@ -219,7 +219,7 @@ void func_02112384(void) {
     func_021125cc_inline(&b0.mUnk_00, &b3.mUnk_00, &data_027c0bbc.mUnk_00, v3);
 }
 
-void func_02112290(struct Unk020c9f94 *a0) {
+void func_02112290(struct LightNode *a0) {
     struct Unk02159e78B *v1;
     s32 v2;
     s32 v3;
@@ -230,10 +230,10 @@ void func_02112290(struct Unk020c9f94 *a0) {
     if (v1 && v1->mUnk_06 == 0x18) {
         v2 = 1;
     }
-    if (data_027c0bb4 == 0 && a0->mUnk_24 == 0) {
+    if (data_027c0bb4 == 0 && a0->mLightId == 0) {
         func_0211296c();
     }
-    v3 = a0->mUnk_24;
+    v3 = a0->mLightId;
     if (v3 == 0) {
         v4 = 0;
     } else if (v3 == 1) {
@@ -243,18 +243,18 @@ void func_02112290(struct Unk020c9f94 *a0) {
     } else {
         v4 = 0;
     }
-    a0->mUnk_28 = func_021125cc(v2, v4);
-    a0->mUnk_2a = data_021316d8[v2].mUnk_00[v4].mUnk_00;
-    a0->mUnk_2c = data_021316d8[v2].mUnk_00[v4].mUnk_02;
-    a0->mUnk_2e = data_021316d8[v2].mUnk_00[v4].mUnk_04;
-    if (a0->mUnk_24 == 0) {
+    a0->mColor = func_021125cc(v2, v4);
+    a0->mDirX = data_021316d8[v2].mUnk_00[v4].mUnk_00;
+    a0->mDirY = data_021316d8[v2].mUnk_00[v4].mUnk_02;
+    a0->mDirZ = data_021316d8[v2].mUnk_00[v4].mUnk_04;
+    if (a0->mLightId == 0) {
         func_02112384();
     }
-    func_020c9f64(a0);
+    UpdateLight(a0);
 }
 
-struct Unk020c9f94 *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
-    struct Unk020c9f94 *v1;
+struct LightNode *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
+    struct LightNode *v1;
     s32 v2;
     struct Unk02159e78B *v3;
     s32 v4;
@@ -262,16 +262,16 @@ struct Unk020c9f94 *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
 
     v1 = func_020038a8(a0, 0x34);
     v2 = 0;
-    func_020c9f94(v1, a1);
+    InitLight(v1, a1);
     v3 = data_02159e78;
     if (v3 && v3->mUnk_06 == 0x18) {
         v2 = 1;
     }
-    if (v1->mUnk_24 == 0) {
+    if (v1->mLightId == 0) {
         data_027c0bb0 = 4;
         func_0211296c();
     }
-    v4 = v1->mUnk_24;
+    v4 = v1->mLightId;
     if (v4 == 0) {
         v5 = 0;
     } else if (v4 == 1) {
@@ -281,14 +281,14 @@ struct Unk020c9f94 *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
     } else {
         v5 = 0;
     }
-    v1->mUnk_28 = func_021125cc(v2, v5);
-    v1->mUnk_2a = data_021316d8[v2].mUnk_00[v5].mUnk_00;
-    v1->mUnk_2c = data_021316d8[v2].mUnk_00[v5].mUnk_02;
-    v1->mUnk_2e = data_021316d8[v2].mUnk_00[v5].mUnk_04;
-    if (v1->mUnk_24 == 0) {
+    v1->mColor = func_021125cc(v2, v5);
+    v1->mDirX = data_021316d8[v2].mUnk_00[v5].mUnk_00;
+    v1->mDirY = data_021316d8[v2].mUnk_00[v5].mUnk_02;
+    v1->mDirZ = data_021316d8[v2].mUnk_00[v5].mUnk_04;
+    if (v1->mLightId == 0) {
         func_02112384();
     }
-    func_020ca4b0(&v1->mUnk_00, func_02112290);
+    func_020ca4b0(&v1->mNode, func_02112290);
     return v1;
 }
 
@@ -362,7 +362,7 @@ s32 func_02111ea4(s32 a0) {
     struct Unk02111fc4 *v1;
 
     v1 = data_0215a070;
-    v1->mUnk_0c = func_020c79a0(v1->mUnk_08, data_0214a084[a0]);
+    v1->mUnk_0c = LoadFileToHeap(v1->mUnk_08, data_0214a084[a0]);
     func_02081130(v1->mUnk_00);
     SPLManager_LoadResources(v1->mUnk_00, v1->mUnk_0c);
     SPLManager_UploadTexturesEx(v1->mUnk_00, func_02112108);

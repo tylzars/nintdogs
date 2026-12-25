@@ -74,7 +74,7 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     struct ConsoleTestWork *work;
     s32 kind;
 
-    func_020c77e0(heap, archiveKind);
+    LoadSceneDirArchive(heap, archiveKind);
     work = func_020038a8(heap, 0x24);
     work->mScene = NULL;
     work->mUnk_04 = 0;
@@ -113,26 +113,26 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     gConsoleTestWork = work;
 }
 
-struct Unk020ca6f4 *CreateConsoleTestScene(struct Unk0207d42cB **heap) {
-    struct Unk020ca6f4 *scene;
-    struct Unk020c9e1c *camera;
+struct View3d *CreateConsoleTestScene(struct Unk0207d42cB **heap) {
+    struct View3d *scene;
+    struct Camera *camera;
     Vec3 *direction;
-    struct Unk020c90bc sceneParams;
+    struct View3dParams sceneParams;
 
-    func_020c9304(heap);
-    func_020c74f0(heap, 0);
-    func_020ca2ec();
-    func_020c9154(&sceneParams);
-    scene = func_020c90bc(heap, &sceneParams);
+    InitG3dManager(heap);
+    LoadFieldModel(heap, 0);
+    SetupModelResList();
+    InitView3dParams(&sceneParams);
+    scene = CreateView3d(heap, &sceneParams);
     camera = func_020ca604(scene);
-    camera->mUnk_3c.x = 0;
-    camera->mUnk_3c.y = 0x400;
-    camera->mUnk_3c.z = 0;
-    camera->mUnk_30.x = 0;
-    camera->mUnk_30.y = 0x3000;
-    camera->mUnk_30.z = 0x7000;
-    VEC_Subtract(&camera->mUnk_3c, &camera->mUnk_30, &camera->mUnk_48);
-    direction = &camera->mUnk_48;
+    camera->mTarget.x = 0;
+    camera->mTarget.y = 0x400;
+    camera->mTarget.z = 0;
+    camera->mPos.x = 0;
+    camera->mPos.y = 0x3000;
+    camera->mPos.z = 0x7000;
+    VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
+    direction = &camera->mForward;
     func_02006a20(direction, direction);
     return scene;
 }
@@ -256,8 +256,8 @@ s32 RunConsoleTestScreen(void) {
     func_02003aa0(UpdateConsoleTestWhileFading, DrawConsoleTestWhileFading);
     func_020075a4();
     ReleaseConsole();
-    func_020c92d8();
-    func_020c7740();
+    ReleaseG3dManager();
+    ReleaseSceneDirArchive();
     func_020cbd60();
     func_02004270();
     func_02006894();

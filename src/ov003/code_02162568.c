@@ -344,7 +344,7 @@ void func_ov003_021625f8(struct DogObject *a0) {
         if (v1 != 0) {
             a0->mMoveTargetPos = v1->mUnk_08;
         }
-        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
         v2 = gDogManager;
         v3 = v2->mRandomSeed * 0x10dcd + 1;
         v2->mRandomSeed = v3;

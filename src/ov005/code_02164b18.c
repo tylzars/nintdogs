@@ -453,7 +453,7 @@ void func_ov005_02164c20(struct ItemObject *a0) {
             v7 = func_02028120(v4);
             a0->mHitRadius = MUL_FIXED12_ROUNDED(v6, v7);
             func_02027658(v3, &b12);
-            b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             v9 = VEC_Distance(&b0, &b12);
             v9 -= MulFixedRounded_inline(data_ov005_02165f7c, func_02028120(v3));
             func_020b2748(a0, v9);
@@ -477,7 +477,7 @@ void func_ov005_02164b18(struct ItemObject *a0) {
     if (a0->mShadow == 0) {
         return;
     }
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
     func_01ff832c(data_ov005_02165f7c - data_ov005_02165f78, &b0, &a0->mMotion.mPos, &a0->mShadow->mModelObject.mPos);
     a0->mShadow->mModelObject.mPos.y = 0;
     v8 = ScaleByDogSize(data_ov005_02165f70, v2);

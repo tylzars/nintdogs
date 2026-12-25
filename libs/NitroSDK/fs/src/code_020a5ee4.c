@@ -82,14 +82,14 @@ struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
 
     data_021555f4 = func_020038a8(a0, 0x340);
     func_020a7e78(a0);
-    func_020c9e1c(&data_021555f4->mUnk_00);
-    func_020ca4b0(&data_021555f4->mUnk_00.mUnk_00, func_020a561c);
+    InitCamera(&data_021555f4->mUnk_00);
+    func_020ca4b0(&data_021555f4->mUnk_00.mNode, func_020a561c);
     v1 = data_021555f4;
-    v1->mUnk_00.mUnk_6c = FX_SinCosTable_[0xe2];
-    v1->mUnk_00.mUnk_6e = FX_SinCosTable_[0xe3];
-    data_021555f4->mUnk_00.mUnk_74 = 0x1000;
-    data_021555f4->mUnk_00.mUnk_78 = 0x2bc000;
-    data_021555f4->mUnk_00.mUnk_30.y = 0x8000;
+    v1->mUnk_00.mFovSin = FX_SinCosTable_[0xe2];
+    v1->mUnk_00.mFovCos = FX_SinCosTable_[0xe3];
+    data_021555f4->mUnk_00.mNear = 0x1000;
+    data_021555f4->mUnk_00.mFar = 0x2bc000;
+    data_021555f4->mUnk_00.mPos.y = 0x8000;
     data_021555f4->mUnk_7c = 0;
     data_021555f4->mUnk_82 = 1;
     data_021555f4->mUnk_84 = 0;

@@ -133,36 +133,36 @@ void *func_ov015_0215a678(struct Unk0207d42cB **a0) {
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
     void *v3;
-    struct Unk020c9e1c *v4;
+    struct Camera *v4;
     Vec3 *v5;
-    struct Unk020c9f38 *v6;
+    struct GroupNode *v6;
     struct ModelObject *v7;
     struct Unkov008_0215a444 *v8;
     s32 v9;
     void *v10;
-    struct Unk020c90bc b4;
+    struct View3dParams b4;
 
-    func_020c9304(a0);
-    v1 = func_020ca3a8(a0, func_020c74f0(a0, 0));
+    InitG3dManager(a0);
+    v1 = func_020ca3a8(a0, LoadFieldModel(a0, 0));
     v2 = func_020ca3a8(a0, 0);
-    data_ov015_0215ab8c->mUnk_08 = func_020c7184(a0, 0);
-    data_ov015_0215ab8c->mUnk_0c = func_020c7184(a0, 4);
-    data_ov015_0215ab8c->mUnk_10 = func_020c7184(a0, 0x7b);
-    func_020ca2ec();
-    func_020c9154(&b4);
-    b4.mUnk_00 = 2;
-    b4.mUnk_08 = (struct ObjectNode * (*) ()) func_02112180;
-    v3 = func_020c90bc(a0, &b4);
+    data_ov015_0215ab8c->mUnk_08 = LoadDogAnm(a0, 0);
+    data_ov015_0215ab8c->mUnk_0c = LoadDogAnm(a0, 4);
+    data_ov015_0215ab8c->mUnk_10 = LoadDogAnm(a0, 0x7b);
+    SetupModelResList();
+    InitView3dParams(&b4);
+    b4.mLightCount = 2;
+    b4.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
+    v3 = CreateView3d(a0, &b4);
     data_ov015_0215ab88 = v3;
     v4 = func_020ca604(v3);
-    v4->mUnk_3c.x = 0;
-    v4->mUnk_3c.y = -0x400;
-    v4->mUnk_3c.z = 0;
-    v4->mUnk_30.x = 0;
-    v4->mUnk_30.y = 0x3000;
-    v4->mUnk_30.z = 0x7000;
-    VEC_Subtract(&v4->mUnk_3c, &v4->mUnk_30, &v4->mUnk_48);
-    v5 = &v4->mUnk_48;
+    v4->mTarget.x = 0;
+    v4->mTarget.y = -0x400;
+    v4->mTarget.z = 0;
+    v4->mPos.x = 0;
+    v4->mPos.y = 0x3000;
+    v4->mPos.z = 0x7000;
+    VEC_Subtract(&v4->mTarget, &v4->mPos, &v4->mForward);
+    v5 = &v4->mForward;
     func_02006a20(v5, v5);
     v6 = func_020ca5d4(data_ov015_0215ab88, 0);
     v7 = func_020caa6c(a0, 0x88, v1);
@@ -247,9 +247,9 @@ static inline void func_ov015_0215a144_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) 
 }
 
 void func_ov015_0215a144(void) {
-    struct Unk020c9e1c *v1;
-    struct Unk020c9e1c *v8;
-    struct Unk020c9e1c *v9;
+    struct Camera *v1;
+    struct Camera *v8;
+    struct Camera *v9;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -268,7 +268,7 @@ void func_ov015_0215a144(void) {
 
     func_020ca618(data_ov015_0215ab8c->mUnk_00);
     v8 = func_020ca604(data_ov015_0215ab88);
-    G3i_LookAt_(&v8->mUnk_30, &v8->mUnk_54, &v8->mUnk_3c, 1, &b5);
+    G3i_LookAt_(&v8->mPos, &v8->mUp, &v8->mTarget, 1, &b5);
     func_02111f1c(&b5);
     v1 = func_020ca604(data_ov015_0215ab88);
     {
@@ -288,18 +288,17 @@ void func_ov015_0215a144(void) {
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
             v3 = -0x100;
         }
-        MTX_RotAxis43(&b3, &v1->mUnk_60, FX_SinCosTable_[(u16) v3 >> 4 << 1],
-                      FX_SinCosTable_[((u16) v3 >> 4 << 1) + 1]);
+        MTX_RotAxis43(&b3, &v1->mSide, FX_SinCosTable_[(u16) v3 >> 4 << 1], FX_SinCosTable_[((u16) v3 >> 4 << 1) + 1]);
         MTX_RotAxis43(&b4, &b1, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
     }
-    func_01ff8058(&v1->mUnk_60, &b4, &v1->mUnk_60);
-    func_01ff8058(&v1->mUnk_54, &b3, &v1->mUnk_54);
-    VEC_Normalize(&v1->mUnk_60, &v1->mUnk_60);
-    VEC_Normalize(&v1->mUnk_54, &v1->mUnk_54);
-    VEC_CrossProduct(&v1->mUnk_60, &v1->mUnk_54, &v1->mUnk_48);
-    VEC_CrossProduct(&v1->mUnk_48, &v1->mUnk_60, &v1->mUnk_54);
-    VEC_Subtract(&v1->mUnk_30, &v1->mUnk_3c, &b0);
-    func_01ff832c(-VEC_Mag(&b0), &v1->mUnk_48, &v1->mUnk_3c, &v1->mUnk_30);
+    func_01ff8058(&v1->mSide, &b4, &v1->mSide);
+    func_01ff8058(&v1->mUp, &b3, &v1->mUp);
+    VEC_Normalize(&v1->mSide, &v1->mSide);
+    VEC_Normalize(&v1->mUp, &v1->mUp);
+    VEC_CrossProduct(&v1->mSide, &v1->mUp, &v1->mForward);
+    VEC_CrossProduct(&v1->mForward, &v1->mSide, &v1->mUp);
+    VEC_Subtract(&v1->mPos, &v1->mTarget, &b0);
+    func_01ff832c(-VEC_Mag(&b0), &v1->mForward, &v1->mTarget, &v1->mPos);
     v9 = func_020ca604(data_ov015_0215ab88);
     v4 = 0;
     if ((u16) (gKeyState.mDown & 2) != 0) {
@@ -308,8 +307,8 @@ void func_ov015_0215a144(void) {
     if ((u16) (gKeyState.mDown & 0x400) != 0) {
         v4 = 0x333;
     }
-    v9->mUnk_30.y += v4;
-    v9->mUnk_3c.y += v4;
+    v9->mPos.y += v4;
+    v9->mTarget.y += v4;
     v9 = func_020ca604(data_ov015_0215ab88);
     v5 = 0;
     if ((u16) (gKeyState.mDown & 0x200) != 0) {
@@ -318,10 +317,10 @@ void func_ov015_0215a144(void) {
     if ((u16) (gKeyState.mDown & 0x100) != 0) {
         v5 = 0x333;
     }
-    v10 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.z);
-    v11 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.y);
-    v12 = MUL_FIXED12_ROUNDED(v5, v9->mUnk_48.x);
-    func_ov015_0215a144_inline(&v9->mUnk_30, v12, v11, v10);
+    v10 = MUL_FIXED12_ROUNDED(v5, v9->mForward.z);
+    v11 = MUL_FIXED12_ROUNDED(v5, v9->mForward.y);
+    v12 = MUL_FIXED12_ROUNDED(v5, v9->mForward.x);
+    func_ov015_0215a144_inline(&v9->mPos, v12, v11, v10);
     v6 = 0;
     if ((u16) (gKeyState.mPressed & 1) != 0) {
         Vec3 b2;
@@ -372,7 +371,7 @@ s32 func_ov015_0215a0a0(void) {
     } while (v1 != 0);
     func_02003cf0(0x3c);
     func_02003aa0(func_ov015_0215a144, func_ov015_0215a140);
-    func_020c92d8();
+    ReleaseG3dManager();
     func_02004270();
     func_02006894();
     *(&data_ov015_0215ab8c) = 0;

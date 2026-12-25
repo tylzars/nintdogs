@@ -180,7 +180,7 @@ s32 func_020e7b6c(void) {
     func_02003aa0(func_020e7d7c, func_020e7d70);
     func_020d08ac();
     func_020d2c10();
-    func_020c7740();
+    ReleaseSceneDirArchive();
     func_020cbd60();
     func_020075a4();
     func_02004270();

@@ -6,7 +6,7 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 
-struct Unk020ca6f4;
+struct View3d;
 struct Motion;
 struct Unk0207d42cB;
 struct Unk020ca3a8;
@@ -340,7 +340,7 @@ void func_ov019_0215ecf0(void);
 struct Unkov019_0215ee18Z;
 
 struct Unkov019_0215ee18Z {
-    /* 0 */ struct Unk020ca6f4 *mUnk_00;
+    /* 0 */ struct View3d *mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 
@@ -361,6 +361,6 @@ void func_ov019_0215ed38(void);
 void func_ov019_0215edf8(void);
 void func_ov019_0215edfc(void);
 void func_ov019_0215ee18(void);
-struct Unk020ca6f4 *func_ov019_0215ef64(void *a0);
+struct View3d *func_ov019_0215ef64(void *a0);
 void func_ov019_0215f23c(void);
 struct Unkov019_0215f6bc *func_ov019_0215f240(void);

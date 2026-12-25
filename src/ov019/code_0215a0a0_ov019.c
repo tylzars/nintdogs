@@ -24,7 +24,7 @@
 #include "sin_cos_table.h"
 
 void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
-    struct Unk020c9e1c *v1;
+    struct Camera *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -108,12 +108,12 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
     v2 = 0;
     v3 = 0x1000;
     if (v1) {
-        a0->mUnk_68 = v1->mUnk_30;
-        a0->mUnk_74 = v1->mUnk_3c;
-        a0->mUnk_80 = v1->mUnk_48;
+        a0->mUnk_68 = v1->mPos;
+        a0->mUnk_74 = v1->mTarget;
+        a0->mUnk_80 = v1->mForward;
         a0->mUnk_8c = NNS_G3dGlb.mCameraMtx;
-        v2 = v1->mUnk_6c;
-        v3 = v1->mUnk_6e;
+        v2 = v1->mFovSin;
+        v3 = v1->mFovCos;
     }
     a0->mUnk_20 = func_020a5d54();
     v4 = (gTouchState.mFlags & 1) != 0;
@@ -158,7 +158,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
         b28.y = v15;
         b28.z = v14;
     }
-    VEC_Subtract(&v1->mUnk_3c, &v1->mUnk_30, &b40);
+    VEC_Subtract(&v1->mTarget, &v1->mPos, &b40);
     v16 = VEC_Mag(&b40);
     v17 = func_01ff8958(v2, v3);
     v18 = MUL_FIXED12_ROUNDED(v16, v17);
@@ -211,11 +211,11 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             if (func_ov019_0215ae68(v27) != 6) {
                 return;
             }
-            b52 = v1->mUnk_48;
-            b64 = v1->mUnk_60;
+            b52 = v1->mForward;
+            b64 = v1->mSide;
             v28 = a0->mUnk_3c;
             v29 = v28 > 0 ? 0x32 - v28 : v28 + 0x32;
-            v30 = &v1->mUnk_30;
+            v30 = &v1->mPos;
             if (v29 < 0) {
                 v29 = 0;
             }
@@ -226,27 +226,27 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             b76.z = 0;
             func_01ff832c(v29 << 4, &b52, v30, v30);
             v31 = &b52;
-            if (v1->mUnk_30.z < -0x15ff8) {
-                v1->mUnk_30.z = -0x15ff8;
+            if (v1->mPos.z < -0x15ff8) {
+                v1->mPos.z = -0x15ff8;
             }
-            if (v1->mUnk_30.z > 0x15ff8) {
-                v1->mUnk_30.z = 0x15ff8;
+            if (v1->mPos.z > 0x15ff8) {
+                v1->mPos.z = 0x15ff8;
             }
-            if (v1->mUnk_30.x < -0x15ff8) {
-                v1->mUnk_30.x = -0x15ff8;
+            if (v1->mPos.x < -0x15ff8) {
+                v1->mPos.x = -0x15ff8;
             }
-            if (v1->mUnk_30.x > 0x15ff8) {
-                v1->mUnk_30.x = 0x15ff8;
+            if (v1->mPos.x > 0x15ff8) {
+                v1->mPos.x = 0x15ff8;
             }
             func_01ff832c(-(a0->mUnk_3c << 4 >> 4), &b64, v31, v31);
             func_01ff89d0(&b52);
-            func_01ff832c(0x8000, &b52, &v1->mUnk_30, &v1->mUnk_3c);
-            v1->mUnk_3c.y = 0x4010;
-            VEC_Subtract(&v1->mUnk_3c, &v1->mUnk_30, &v1->mUnk_48);
-            VEC_CrossProduct(&b76, &v1->mUnk_48, &v1->mUnk_60);
-            v32 = &v1->mUnk_48;
+            func_01ff832c(0x8000, &b52, &v1->mPos, &v1->mTarget);
+            v1->mTarget.y = 0x4010;
+            VEC_Subtract(&v1->mTarget, &v1->mPos, &v1->mForward);
+            VEC_CrossProduct(&b76, &v1->mForward, &v1->mSide);
+            v32 = &v1->mForward;
             func_02006a20(v32, v32);
-            v33 = &v1->mUnk_60;
+            v33 = &v1->mSide;
             func_02006a20(v33, v33);
             return;
         case 5:
@@ -299,7 +299,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
                 b304.x = 0;
                 b304.y = 0x1000;
                 b304.z = 0;
-                func_0200b634(&v1->mUnk_3c, &a0->mUnk_68, &a0->mUnk_5c, &b292, &b304);
+                func_0200b634(&v1->mTarget, &a0->mUnk_68, &a0->mUnk_5c, &b292, &b304);
             }
             v43 = gKeyState.mDown;
             if ((u16) (v43 & 0x40) != 0) {
@@ -332,7 +332,7 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             v52 = a0->mUnk_c0 >> 4 << 1;
             MTX_RotZ43_(&b232, v51[v52], v51[v52 + 1]);
             v53 = &b88;
-            func_020676f4(v53, v53, v1->mUnk_3c.x, v1->mUnk_3c.y, v1->mUnk_3c.z);
+            func_020676f4(v53, v53, v1->mTarget.x, v1->mTarget.y, v1->mTarget.z);
             v54 = &b88;
             func_01ff810c(&b184, v54, v54);
             v55 = &b88;
@@ -343,17 +343,17 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
             func_020676f4(v57, v57, 0, 0, 0x8000);
             v58 = b88.mRows[3].z;
             v59 = b88.mRows[3].y;
-            v1->mUnk_30.x = b88.mRows[3].x;
-            v1->mUnk_30.y = v59;
-            v1->mUnk_30.z = v58;
-            VEC_Subtract(&v1->mUnk_3c, &v1->mUnk_30, &v1->mUnk_48);
+            v1->mPos.x = b88.mRows[3].x;
+            v1->mPos.y = v59;
+            v1->mPos.z = v58;
+            VEC_Subtract(&v1->mTarget, &v1->mPos, &v1->mForward);
             b280.x = 0;
             b280.z = 0;
             b280.y = 0x1000;
-            VEC_CrossProduct(&b280, &v1->mUnk_48, &v1->mUnk_60);
-            v60 = &v1->mUnk_48;
+            VEC_CrossProduct(&b280, &v1->mForward, &v1->mSide);
+            v60 = &v1->mForward;
             func_02006a20(v60, v60);
-            v61 = &v1->mUnk_60;
+            v61 = &v1->mSide;
             func_02006a20(v61, v61);
             return;
         case 8:

@@ -37,7 +37,7 @@ s32 RunSlotGraphScreen(void) {
     } while (running != 0);
     func_02003cf0(0x3c);
     func_02003aa0(UpdateSlotGraphScreen, UploadSlotGraph);
-    func_020c92d8();
+    ReleaseG3dManager();
     func_02004270();
     func_020d08ac();
     func_02006894();

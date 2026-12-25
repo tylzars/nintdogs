@@ -42,7 +42,7 @@ s32 LoadWarningImages(void *heap) {
     NNSG2dBinaryFileHeader *charFile;
     NNSG2dBinaryFileHeader *screenFile;
 
-    archive = func_020c78f4(heap, "ogW", "/2D/warning.narc");
+    archive = LoadArchiveToHeap(heap, "ogW", "/2D/warning.narc");
     paletteFile = ArchiveFileGetAddress("ogW:warning_title.NCLR");
     charFile = ArchiveFileGetAddress("ogW:warning_title_bg.NCGR");
     screenFile = ArchiveFileGetAddress("ogW:warning_title_bg.NSCR");
@@ -104,7 +104,7 @@ void InitWarningScreen(void) {
     func_020075b8(heap);
     func_020055a4(&display->mUnk_2c, 2, 0, 0, 0, 0, 1);
     func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
-    func_020c77e0(heap, 2);
+    LoadSceneDirArchive(heap, 2);
     screen = func_020038a8(heap, 0x58);
     zero = 0;
     MIi_CpuClear16(zero, screen, 0x58);
@@ -223,7 +223,7 @@ s32 RunWarningScreen(void) {
         func_02003eec();
     } while (running != 0);
     func_020075a4();
-    func_020c7740();
+    ReleaseSceneDirArchive();
     func_02004270();
     gWarningScreen = NULL;
     return 0;

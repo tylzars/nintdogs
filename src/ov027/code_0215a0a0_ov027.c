@@ -40,25 +40,25 @@ void NopCompeTextCallback(void) {}
 void *CreateCompeTextView3d(struct Unk0207d42cB **heap) {
     struct Unk020ca3a8 *modelResource;
     void *view;
-    struct Unk020c9e1c *camera;
+    struct Camera *camera;
     Vec3 *direction;
-    struct Unk020c9f38 *node;
-    struct Unk020c90bc sceneParams;
+    struct GroupNode *node;
+    struct View3dParams sceneParams;
 
-    func_020c9304(heap);
-    modelResource = func_020ca3a8(heap, func_020c74f0(heap, 0));
-    func_020ca2ec();
-    func_020c9154(&sceneParams);
-    view = func_020c90bc(heap, &sceneParams);
+    InitG3dManager(heap);
+    modelResource = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    SetupModelResList();
+    InitView3dParams(&sceneParams);
+    view = CreateView3d(heap, &sceneParams);
     camera = func_020ca604(view);
-    camera->mUnk_3c.x = 0;
-    camera->mUnk_3c.y = 0x400;
-    camera->mUnk_3c.z = 0;
-    camera->mUnk_30.x = 0;
-    camera->mUnk_30.y = 0x3000;
-    camera->mUnk_30.z = 0x7000;
-    VEC_Subtract(&camera->mUnk_3c, &camera->mUnk_30, &camera->mUnk_48);
-    direction = &camera->mUnk_48;
+    camera->mTarget.x = 0;
+    camera->mTarget.y = 0x400;
+    camera->mTarget.z = 0;
+    camera->mPos.x = 0;
+    camera->mPos.y = 0x3000;
+    camera->mPos.z = 0x7000;
+    VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
+    direction = &camera->mForward;
     func_02006a20(direction, direction);
     node = func_020ca5d4(view, 0);
     func_020ca4f4(node, func_020caa6c(heap, 0x88, modelResource));
@@ -86,7 +86,7 @@ void InitCompeTextScreen(void) {
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
     func_020066f0(3, NopCompeTextCallback);
-    func_020c77e0(heap, 3);
+    LoadSceneDirArchive(heap, 3);
     func_02005e08(&displayParams);
     displayParams.mUnk_02 = 5;
     displayParams.mUnk_06 = 1;
@@ -175,10 +175,10 @@ s32 RunCompeTextScreen(void) {
     } while (running != 0);
     func_02003cf0(0x3c);
     func_02003aa0(UpdateCompeTextScreen, UploadCompeText);
-    func_020c92d8();
+    ReleaseG3dManager();
     func_02004270();
     func_02006894();
-    func_020c7740();
+    ReleaseSceneDirArchive();
     *(&gCompeTextScreen) = NULL;
     return 0;
 }

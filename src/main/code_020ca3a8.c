@@ -38,43 +38,43 @@
 
 u8 data_02142c00[8] = "Unknown";
 s32 data_02159e24;
-struct Unk020ca6f4 *data_02159e2c;
-struct Unk02159e28 *data_02159e28;
+struct View3d *data_02159e2c;
+struct G3dManager *gG3dManager;
 
-static inline s32 func_020ca618_inline(const struct Unk020ca6f4 *a0) {
+static inline s32 func_020ca618_inline(const struct View3d *a0) {
     return a0->mUnk_1c;
 }
 
-void func_020ca618(struct Unk020ca6f4 *a0) {
+void func_020ca618(struct View3d *a0) {
     data_02159e2c = a0;
     data_02159e24 = 0;
     a0->mUnk_20 = 0;
-    func_01ffdf78(&a0->mUnk_00);
+    func_01ffdf78(&a0->mNode);
     NNS_G3dGeFlushBuffer();
     data_02159e24 = 0;
     a0->mUnk_1c = func_020ca618_inline(a0) + 1;
     data_02159e2c = 0;
 }
 
-struct Unk020c9e1c *func_020ca604(void *a0) {
-    struct Unk020ca6f4 *v1;
+struct Camera *func_020ca604(void *a0) {
+    struct View3d *v1;
 
     v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mUnk_24, 0);
+    return NNS_FndGetNthListObject(&v1->mCameraList, 0);
 }
 
 void *func_020ca5ec(void *a0, s32 a1) {
-    struct Unk020ca6f4 *v1;
+    struct View3d *v1;
 
     v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mUnk_30, (u16) a1);
+    return NNS_FndGetNthListObject(&v1->mLightList, (u16) a1);
 }
 
 void *func_020ca5d4(void *a0, s32 a1) {
-    struct Unk020ca6f4 *v1;
+    struct View3d *v1;
 
     v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mUnk_3c, (u16) a1);
+    return NNS_FndGetNthListObject(&v1->mNodeList, (u16) a1);
 }
 
 struct ObjectNode *func_020ca574(struct Unk0207d42cB **a0) {
@@ -107,7 +107,7 @@ void func_020ca530(struct ObjectNode *a0, s32 a1) {
     a0->mDrawCallback = func_01ffdf78;
 }
 
-void func_020ca4f4(struct Unk020c9f38 *a0, struct ObjectNode *a1) {
+void func_020ca4f4(struct GroupNode *a0, struct ObjectNode *a1) {
     struct ObjectNode *v1;
     struct ObjectNode *v2;
 
@@ -117,9 +117,9 @@ void func_020ca4f4(struct Unk020c9f38 *a0, struct ObjectNode *a1) {
     if (!a1) {
         return;
     }
-    v1 = a0->mUnk_00.mFirstChild;
+    v1 = a0->mNode.mFirstChild;
     if (!v1) {
-        a0->mUnk_00.mFirstChild = a1;
+        a0->mNode.mFirstChild = a1;
         a1->mPrev = a1;
         a1->mNext = a1;
     } else {
@@ -131,19 +131,19 @@ void func_020ca4f4(struct Unk020c9f38 *a0, struct ObjectNode *a1) {
     }
 }
 
-void func_020ca4b8(struct Unk020c9f38 *a0, struct ObjectNode *a1) {
+void func_020ca4b8(struct GroupNode *a0, struct ObjectNode *a1) {
     struct ObjectNode *v1;
 
     a1->mPrev->mNext = a1->mNext;
     a1->mNext->mPrev = a1->mPrev;
-    if (a1 != a0->mUnk_00.mFirstChild) {
+    if (a1 != a0->mNode.mFirstChild) {
         return;
     }
     v1 = a1->mNext;
     if (v1 == a1) {
-        a0->mUnk_00.mFirstChild = 0;
+        a0->mNode.mFirstChild = 0;
     } else {
-        a0->mUnk_00.mFirstChild = v1;
+        a0->mNode.mFirstChild = v1;
     }
 }
 
@@ -169,7 +169,7 @@ struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
     NNSFndList *v1;
     struct Unk020ca3a8 *v3;
 
-    v1 = data_02159e28->mUnk_00;
+    v1 = gG3dManager->mModelResList;
     v2 = 0;
     for (v3 = v1->mHead; v3 != 0; v3 = NNS_FndGetNextListObject(v1, v3)) {
         if (v3->mUnk_08 == a1) {

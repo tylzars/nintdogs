@@ -83,11 +83,11 @@ BOOL IsItemView3dCreated(void) {
     return created;
 }
 
-struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct Unk020ca6f4 *view) {
+struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct View3d *view) {
     struct ItemView3d *itemView;
 
     gItemView3d = func_020038a8(heap, 0x28);
-    gItemView3d->mLoader = func_020c8b58(heap);
+    gItemView3d->mLoader = CreateModelLoader(heap);
     gItemView3d->mLoader->mUnk_2c = SetItemView3dModel;
     gItemView3d->mModel = NULL;
     gItemView3d->mVisible = 1;
@@ -100,7 +100,7 @@ struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct Unk020ca6
 }
 
 struct ItemView3d **ReleaseItemView3d(void) {
-    func_020c8af0(gItemView3d->mLoader);
+    ReleaseModelLoader(gItemView3d->mLoader);
     gItemView3d = NULL;
     return &gItemView3d;
 }
@@ -238,7 +238,7 @@ void SetItemView3dModel(struct ItemLoaderView *loader, s32 event, s32 slot) {
     s32 itemId;
     struct ModelObject *model;
     MtxFx43 *modelMtx;
-    struct Unk020c9e1c *camera;
+    struct Camera *camera;
     s32 distance;
     struct ItemView3d *scaleView;
     struct ItemView3d *loadedView;
@@ -314,9 +314,9 @@ void SetItemView3dModel(struct ItemLoaderView *loader, s32 event, s32 slot) {
             modelMtx->mRows[2].z = axisZ.mVec.mZ;
             camera = func_020ca604(gItemView3d->mView3d);
             distance = gItemView3d->mCameraDistance;
-            camera->mUnk_30.x = 0;
-            camera->mUnk_30.y = 0;
-            camera->mUnk_30.z = distance;
+            camera->mPos.x = 0;
+            camera->mPos.y = 0;
+            camera->mPos.z = distance;
             scaleView = gItemView3d;
             scaleView->mModel->mPos.y = scaleView->mModelY;
             func_020ca750(gItemView3d->mModel, 0x39ce);

@@ -201,7 +201,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
             func_02039600(a0);
             return;
         case 2:
-            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
             func_0203e5ac(a0, 2, 0x10);
             a0->mUnk_98 = 9;
             a0->mWinkKind = 1;
@@ -215,7 +215,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
                 func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11 + 2));
             } else {
                 a0->mWinkKind = 0;
-                a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+                a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
                 func_0203e5ac(a0, 2, 0);
                 func_0203e5ac(a0, 3, 0);
             }
@@ -262,7 +262,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     VEC_Subtract(v4, &a0->mUnk_2dc, v4);
     v5 = &b24;
     v6 = &a0->mLookTargetPos;
-    (*v5) = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    (*v5) = data_02159e94->mUnk_1c->mUnk_00.mPos;
     func_01ff832c(0x3000, &b12, v5, v6);
     a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
     if (VEC_DotProduct(&b12, &b0) > 0) {

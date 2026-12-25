@@ -68,7 +68,7 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     func_020cbea0(heap, 4);
     func_020cbea0(heap, 5);
     func_020cbea0(heap, 6);
-    func_020c77e0(heap, archiveIndex);
+    LoadSceneDirArchive(heap, archiveIndex);
     screen = func_020038a8(heap, 0x20);
     screen->mUnk_00 = 0;
     screen->mUnk_04 = 0;
@@ -156,8 +156,8 @@ s32 RunCompeKind5Screen(void) {
     func_02003aa0(UpdateCompeKind5Screen, UploadCompeKind5Screen);
     func_020075a4();
     ReleaseConsole();
-    func_020c92d8();
-    func_020c7740();
+    ReleaseG3dManager();
+    ReleaseSceneDirArchive();
     func_020cbd60();
     func_02004270();
     func_02006894();

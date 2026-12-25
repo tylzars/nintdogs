@@ -53,7 +53,7 @@ void func_020b9d20(struct Unk02155638 *a0, struct Unk021555f4 *a1) {
     Vec3 b24;
 
     v1 = &b0;
-    *v1 = a1->mUnk_00.mUnk_48;
+    *v1 = a1->mUnk_00.mForward;
     b0.y = 0;
     v2 = &data_0215563c;
     VEC_Normalize(v1, v1);

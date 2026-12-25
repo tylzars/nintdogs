@@ -162,7 +162,7 @@ void func_020d467c(void *a0) {
     u8 b138[64];
 
     v1 = func_020038a8(a0, 0xb0);
-    func_020c78f4(a0, data_02143cd4, data_02143cd8);
+    LoadArchiveToHeap(a0, data_02143cd4, data_02143cd8);
     v2 = func_020d467c_inline(b10, "/ht_txt_system_00_01.NCGR");
     v3 = func_020d467c_inline(b74, "/ht_txt_system_00.NCLR");
     func_02073978(v2, &v1->mUnk_00);

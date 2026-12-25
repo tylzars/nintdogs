@@ -28,37 +28,37 @@ struct Unkov008_0215a780B *data_ov008_0215a780;
 
 void func_ov008_0215a754(void) {}
 
-void func_ov008_0215a69c(struct Unk020c9990X *a0) {
+void func_ov008_0215a69c(struct OrbitCamera *a0) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
-        a0->mUnk_80 += 0x100;
-        if (a0->mUnk_80 == 0x4000) {
-            a0->mUnk_80 = 0x3f00;
+        a0->mPitch += 0x100;
+        if (a0->mPitch == 0x4000) {
+            a0->mPitch = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        a0->mUnk_80 -= 0x100;
-        if (a0->mUnk_80 == 0xc000) {
-            a0->mUnk_80 = 0xc100;
+        a0->mPitch -= 0x100;
+        if (a0->mPitch == 0xc000) {
+            a0->mPitch = 0xc100;
         }
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mUnk_82 -= 0x200;
+        a0->mYaw -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mUnk_82 += 0x200;
+        a0->mYaw += 0x200;
     }
-    func_020c9ad4(a0);
+    UpdateOrbitCamera(a0);
 }
 
-struct Unk020c9990X *func_ov008_0215a65c(s32 *a0) {
-    struct Unk020c9990X *v1;
+struct OrbitCamera *func_ov008_0215a65c(s32 *a0) {
+    struct OrbitCamera *v1;
 
-    v1 = func_020c9990(a0);
-    v1->mUnk_00.mUnk_3c.x = 0;
-    v1->mUnk_00.mUnk_3c.y = 0x2000;
-    v1->mUnk_00.mUnk_3c.z = 0;
-    func_020ca4b0(&v1->mUnk_00.mUnk_00, func_ov008_0215a69c);
-    v1->mUnk_7c = 0x6000;
+    v1 = CreateOrbitCamera(a0);
+    v1->mCamera.mTarget.x = 0;
+    v1->mCamera.mTarget.y = 0x2000;
+    v1->mCamera.mTarget.z = 0;
+    func_020ca4b0(&v1->mCamera.mNode, func_ov008_0215a69c);
+    v1->mDistance = 0x6000;
     return v1;
 }
 
@@ -151,25 +151,25 @@ void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
     func_01ffe160(a0);
 }
 
-struct Unk020ca6f4 *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
+struct View3d *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
-    struct Unk020ca6f4 *v3;
-    struct Unk020c9f38 *v4;
+    struct View3d *v3;
+    struct GroupNode *v4;
     struct Unkov008_0215a444 *v5;
-    struct Unk020c90bc b0;
+    struct View3dParams b0;
 
-    func_020c9304(a0);
+    InitG3dManager(a0);
     v1 = func_020ca3a8(a0, 0);
-    v2 = func_020ca3a8(a0, func_020c74f0(a0, 0));
-    func_020c6edc(a0);
-    data_ov008_0215a780->mUnk_08 = func_020c7184(a0, 0);
-    data_ov008_0215a780->mUnk_0c = func_020c7184(a0, 4);
-    data_ov008_0215a780->mUnk_10 = func_020c7184(a0, 0x7b);
-    func_020ca2ec();
-    func_020c9154(&b0);
-    b0.mUnk_04 = (struct ObjectNode * (*) ()) func_ov008_0215a65c;
-    v3 = func_020c90bc(a0, &b0);
+    v2 = func_020ca3a8(a0, LoadFieldModel(a0, 0));
+    LoadDogKeepArchive(a0);
+    data_ov008_0215a780->mUnk_08 = LoadDogAnm(a0, 0);
+    data_ov008_0215a780->mUnk_0c = LoadDogAnm(a0, 4);
+    data_ov008_0215a780->mUnk_10 = LoadDogAnm(a0, 0x7b);
+    SetupModelResList();
+    InitView3dParams(&b0);
+    b0.mCameraCallback = (struct ObjectNode * (*) ()) func_ov008_0215a65c;
+    v3 = CreateView3d(a0, &b0);
     v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v2));
     v5 = func_020caa6c(a0, 0x8c, v1);
@@ -179,7 +179,7 @@ struct Unk020ca6f4 *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
     func_020ca750(&v5->mUnk_00, 0x2108);
     func_020ca9b8(&v5->mUnk_00, a0, 1);
     func_020ca970(&v5->mUnk_00, a0, 1);
-    func_020ca7b8(&v5->mUnk_00, func_020c6ea0(data_ov008_0215a760));
+    func_020ca7b8(&v5->mUnk_00, FindDogKeepEntry(data_ov008_0215a760));
     v5->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
     func_020ca4b0(&v5->mUnk_00.mNode, func_ov008_0215a444);
     return v3;
@@ -247,8 +247,8 @@ s32 func_ov008_0215a0a0(void) {
     } while (v1 != 0);
     func_02003cf0(0x3c);
     func_02003aa0(func_ov008_0215a154, func_ov008_0215a150);
-    func_020c6e68();
-    func_020c92d8();
+    ReleaseDogKeepArchive();
+    ReleaseG3dManager();
     func_02004270();
     func_02006894();
     data_ov008_0215a780 = 0;

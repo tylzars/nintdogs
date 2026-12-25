@@ -50,8 +50,8 @@ void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
         func_020ca7f0(
             &a0->mModelObject, 2,
             (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_021317ec));
-        func_020c95fc(&a0->mModelObject.mNsbcaAnims[1], v1->mUnk_14);
-        func_020c95fc(&a0->mModelObject.mNsbcaAnims[2], v1->mUnk_18);
+        SetNsbcaAnim(&a0->mModelObject.mNsbcaAnims[1], v1->mUnk_14);
+        SetNsbcaAnim(&a0->mModelObject.mNsbcaAnims[2], v1->mUnk_18);
         v1->mUnk_0c = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[1]);
         v1->mUnk_10 = func_0211800c_inline(&a0->mModelObject.mNsbcaAnims[2]);
         v1->mUnk_0c->mFrameIndex = 0;

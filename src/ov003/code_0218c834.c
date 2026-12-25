@@ -1402,7 +1402,7 @@ void func_ov003_02194c60(struct DogObject *a0) {
     if (v3) {
         b36 = a0->mPos;
         v4 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-        b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
         v5 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         v6 = NNS_G3dGlb.mCameraMtx.mRows[0].z;
         v7 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -2388,7 +2388,7 @@ void func_ov003_0219219c(struct DogObject *a0) {
     if (v2) {
         func_02039128(a0);
         a0->mLookTargetPos = v2->mMotion.mPos;
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
         func_02037130(a0, 0x392);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &b0);
         VEC_Subtract(&a0->mFaceTargetPos, &a0->mPos, &b12);
@@ -2460,7 +2460,7 @@ void func_ov003_02191cf4(struct DogObject *a0) {
     v1 = 0;
     v3 = 0;
     if (v2) {
-        b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
         func_02039128(a0);
         v4 = &b12;
         *v4 = v2->mMotion.mPos;
@@ -3268,7 +3268,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
         }
         func_0202f694(a0);
         if (a0->mStep == 0) {
-            b4 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            b4 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             v4 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
             v5 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
             v6 = data_0214da80;
@@ -3286,7 +3286,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
                 a0->mUnk_12e = 0xc00;
             }
         } else {
-            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
             a0->mLookTargetPos.y -= 0x1000;
             a0->mUnk_12e = 0;
         }
@@ -3913,7 +3913,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     VEC_Subtract(v5, &a0->mUnk_2dc, v5);
     v6 = &b24;
     v7 = &a0->mLookTargetPos;
-    *v6 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    *v6 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     func_01ff832c(0x3000, &b12, v6, v7);
     a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
     if (func_02009ea8((Vec3 *) &b12, (Vec3 *) &b0) != 0) {
@@ -4073,7 +4073,7 @@ void func_ov003_0218d95c(struct DogObject *a0) {
     v1 = func_020361ac(a0);
     if (v1 != 0) {
         v2 = &a0->mMoveTargetPos;
-        *v2 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        *v2 = data_02159e94->mUnk_1c->mUnk_00.mPos;
         v3 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v4 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -4112,7 +4112,7 @@ void func_ov003_0218d81c(struct DogObject *a0) {
     v1 = func_020361ac(a0);
     if (v1) {
         func_02039128(a0);
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
         func_020dc53c(data_0214da80, &a0->mLookTargetPos, &a0->mUnk_2e8);
         a0->mLookTargetPos.y += 0x4000;
         func_02037130(a0, 0x300);
@@ -4146,7 +4146,7 @@ void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2) {
 
     v1 = func_020361ac(a0);
     if (v1) {
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
         v2 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v3 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -4341,7 +4341,7 @@ void func_ov003_0218d07c(struct DogObject *a0) {
     v2 = 0;
     if (v1) {
         v3 = &a0->mMoveTargetPos;
-        *v3 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        *v3 = data_02159e94->mUnk_1c->mUnk_00.mPos;
         v4 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v5 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         v6 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -4384,7 +4384,7 @@ void func_ov003_0218cfd8(struct DogObject *a0) {
     if (v1 != 0) {
         func_02039128(a0);
         a0->mLookTargetPos = v1->mMotion.mPos;
-        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        a0->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
         func_02037130(a0, 0x392);
     }
     if (a0->mPendingEventKind == 0x22) {
@@ -4406,7 +4406,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
     struct Unk020208f4K *v9;
 
     func_020361ac(a0);
-    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (a0->mPendingEventKind == 0x22) {
         a0->mUnk_46c = 0x190;
     }

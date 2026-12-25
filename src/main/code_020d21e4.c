@@ -168,7 +168,7 @@ void func_020d2b80(struct Unk0207d42cB **a0) {
     char b4[64];
 
     v1 = func_020038a8(a0, 0x20);
-    func_020c78f4(a0, data_02143c6c[0], data_02143c64[0]);
+    LoadArchiveToHeap(a0, data_02143c6c[0], data_02143c64[0]);
     snprintf(b4, 0x40, "%s:%s.bnfr", data_02143c6c[0], data_02143c74[0]);
     func_02086548(v1, ArchiveFileGetAddress(b4));
     data_02159e5c = v1;

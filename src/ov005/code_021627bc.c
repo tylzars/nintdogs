@@ -207,14 +207,14 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     }
     v2 = func_020038a8(a0, 0x90);
     data_ov005_02165fa4 = v2;
-    func_020c9f18(v2);
-    func_020ca4b0(&data_ov005_02165fa4->mUnk_00.mUnk_00, func_ov005_0216231c);
+    InitGroupNode(v2);
+    func_020ca4b0(&data_ov005_02165fa4->mUnk_00.mNode, func_ov005_0216231c);
     data_ov005_02165fa4->mUnk_24 = -1;
     for (v4 = 0; v4 < 6; v4++) {
         data_ov005_02165fa4->mUnk_60[v4] = 0;
     }
     func_ov005_021616d0(a0);
-    v7 = func_020c78f4(a0, "EBI", "/Item/bath_steam.narc");
+    v7 = LoadArchiveToHeap(a0, "EBI", "/Item/bath_steam.narc");
     snprintf(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
     data_ov005_02165fa4->mUnk_7c = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
     snprintf(b0, 0x40, "%s:bath_steam.nsbta", "EBI");
@@ -226,7 +226,7 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     func_020782bc(data_ov005_02165fa4->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
     func_020ca944(data_ov005_02165fa4->mUnk_84, a0, 1);
     v11 = data_ov005_02165fa4->mUnk_84->mNsbtaAnims;
-    func_020c93d4(v11, data_ov005_02165fa4->mUnk_80);
+    SetMatAnim(v11, data_ov005_02165fa4->mUnk_80);
     v11->mUnk_00 = 0;
     v11->mUnk_08 = 0x1000;
     func_020066f0(0xb, (void (*)()) func_ov005_02162308);

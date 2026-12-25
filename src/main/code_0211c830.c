@@ -93,7 +93,7 @@ s32 LoadRoad(void *heap, s32 area) {
 
     gRoad = func_020038a8(heap, 0x258);
     gRoad->mUnk_254 = OS_GetTick();
-    vrModel = func_020ca3a8(heap, func_020c7020(heap, "/Field/RD_road_vr.nsbmd"));
+    vrModel = func_020ca3a8(heap, LoadNsbmdFile(heap, "/Field/RD_road_vr.nsbmd"));
     for (row = 2; row >= 0; row--) {
         for (model = 0; model < 8; model++) {
             wanted = 0;
@@ -116,24 +116,24 @@ s32 LoadRoad(void *heap, s32 area) {
                 } else {
                     snprintf(path, 0x40, "/Field/%s.nsbmd", gRoadModelNames[row][model]);
                 }
-                models[row][model] = func_020ca3a8(heap, func_020c7020(heap, path));
+                models[row][model] = func_020ca3a8(heap, LoadNsbmdFile(heap, path));
                 if (gRoadHasMaterialAnim[row][model] != 0) {
                     snprintf(path, 0x40, "/Field/%s.nsbma", gRoadModelNames[row][model]);
-                    anims[row][model] = func_020c6f9c(heap, path);
+                    anims[row][model] = LoadFirstFileEntry(heap, path);
                 }
             } else {
                 models[row][model] = NULL;
             }
         }
     }
-    roadModel = func_020ca3a8(heap, func_020c7020(heap, "/Field/RD_road_a.nsbmd"));
-    func_020c9f18(&gRoad->mUnk_230);
+    roadModel = func_020ca3a8(heap, LoadNsbmdFile(heap, "/Field/RD_road_a.nsbmd"));
+    InitGroupNode(&gRoad->mUnk_230);
     gRoad->mUnk_48 = func_020caa6c(heap, 0x88, roadModel);
     gRoad->mUnk_48->mPos.y = -0x199;
     func_020ca4f4(&gRoad->mUnk_230, &gRoad->mUnk_48->mNode);
     func_020ca944(gRoad->mUnk_48, heap, 1);
     roadAnim = gRoad->mUnk_48->mNsbtaAnims;
-    func_020c93d4(roadAnim, func_020c6f9c(heap, "/Field/RD_road_a.nsbta"));
+    SetMatAnim(roadAnim, LoadFirstFileEntry(heap, "/Field/RD_road_a.nsbta"));
     roadAnim->mUnk_08 = 0;
     roadAnim->mUnk_00 = 0;
     gRoad->mUnk_4c = func_020caa6c(heap, 0x88, vrModel);
@@ -160,7 +160,7 @@ s32 LoadRoad(void *heap, s32 area) {
                     if (gRoadHasMaterialAnim[row][model] != 0) {
                         func_020ca918(gRoad->mUnk_50[row][model].mUnk_00[slotIndex], heap, 1);
                         materialAnim = gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNsbmaAnims;
-                        func_020c93d4(materialAnim, anims[row][model]);
+                        SetMatAnim(materialAnim, anims[row][model]);
                         materialAnim->mUnk_08 = 0;
                         materialAnim->mUnk_00 = 0;
                         if (func_02112af0(1) == 1) {

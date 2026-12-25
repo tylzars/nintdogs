@@ -263,7 +263,7 @@ void func_0210eb1c(struct ItemObject *a0) {
     }
     func_02081208(v4, 0x14, func_0210ec74);
     v2->mUnk_04 = 0;
-    func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b0);
+    ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
     func_0208b908(&a0->mSound, 7, &b0);
     func_020afc24(a0);
 }
@@ -395,7 +395,7 @@ void func_0210e4ac(struct ItemObject *a0) {
         Vec3 b5;
         Vec3 b6;
 
-        b1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
+        b1 = data_02159e94->mUnk_1c->mUnk_00.mForward;
         func_01ff832c(0x4cd, &b1, v3, &a0->mMotion.mPos);
         a0->mMotion.mPos.y += 0xee2;
         v2->mUnk_1c = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xe, &a0->mMotion.mPos);
@@ -406,7 +406,7 @@ void func_0210e4ac(struct ItemObject *a0) {
         v2->mUnk_1c->mUnk_54 = (s16) v2->mUnk_0c;
         v4 = (s16) func_0210e4ac_inline();
         v5 = MUL_FIXED12_ROUNDED_S64((s16) func_0210e4ac_inline(), 0x290) - 0x148;
-        b3 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        b3 = data_02159e94->mUnk_1c->mUnk_00.mPos;
         VEC_Subtract(&a0->mMotion.mPos, &b3, &b4);
         b4.y = 0;
         b6 = b1;

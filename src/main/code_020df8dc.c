@@ -379,7 +379,7 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
             func_020dec04(a0, 0);
             return;
         case 4:
-            if (func_020c8d30() == 0) {
+            if (IsMacAddressSet() == 0) {
                 a0->mUnk_2a = 1;
                 func_020d2c64(2, 0xc81, 0, 0, 0);
                 return;

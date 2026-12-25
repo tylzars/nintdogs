@@ -72,7 +72,7 @@ void func_020e7f0c(void) {
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020c77e0(v1, 0);
+    LoadSceneDirArchive(v1, 0);
     func_020cbea0(v1, 1);
     if (func_02088fa4() != 0) {
         func_020d1164(v1, 3, 0);

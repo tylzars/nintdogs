@@ -171,7 +171,7 @@ void func_ov005_0216231c(void) {
         func_ov005_0215f638(0);
     }
     v18 = &b0;
-    *v18 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    *v18 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     v19 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     v20 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -196,7 +196,7 @@ void func_ov005_0216231c(void) {
     v28->mRows[2].y = b12.y;
     v28->mRows[2].z = b12.z;
     v29 = func_020a5fcc();
-    v30 = FX_Div(v29->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
+    v30 = FX_Div(v29->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
     v31 = (s64) v30 * 0xd72;
     v32 = (v31 + 0x800) >> 12;
     v33 = data_ov005_02165fa4->mUnk_84;

@@ -4,7 +4,7 @@
 #include "code_020649cc.h"
 #include "ov007/code_0215a0a0_ov007.h"
 
-struct Unk020ca6f4;
+struct View3d;
 struct Unk0200562c;
 struct Unk02006cb4;
 struct Unk0207d42cB;
@@ -18,7 +18,7 @@ struct RelayRecord {
 };
 
 struct RelayScreen {
-    /* 0 */ struct Unk020ca6f4 *mScene;
+    /* 0 */ struct View3d *mScene;
     /* 4 */ struct Unk02006cb4 *mSubOam;
 };
 

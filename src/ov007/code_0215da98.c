@@ -65,7 +65,7 @@ void InitRelayView(s32 *heap) {
     struct Unkov006_02162ef8C *bgScreen;
     char path[64];
 
-    func_020c78f4(heap, gRelayArchiveName, "2D/Relay2D.narc");
+    LoadArchiveToHeap(heap, gRelayArchiveName, "2D/Relay2D.narc");
     view = func_020038a8(heap, 0x68);
     gRelayView = view;
     view->mHeap = heap;

@@ -178,7 +178,7 @@ struct ItemManager *func_020a6854(s32 *a0) {
     gItemManager->mUnk_22 = -1;
     gItemManager->mUnk_2c = 0;
     gItemManager->mUnk_24 = 0;
-    gItemManager->mUnk_28 = func_020c8b58(a0);
+    gItemManager->mUnk_28 = CreateModelLoader(a0);
     gItemManager->mUnk_28->mUnk_2c = func_020a6920;
     func_020c8aa0(gItemManager->mUnk_28);
     func_020066f0(8, func_020a5fdc);
@@ -187,7 +187,7 @@ struct ItemManager *func_020a6854(s32 *a0) {
 
 struct ItemManager **func_020a6818(void) {
     func_020a6610(0);
-    func_020c8af0(gItemManager->mUnk_28);
+    ReleaseModelLoader(gItemManager->mUnk_28);
     gItemManager = 0;
     return &gItemManager;
 }

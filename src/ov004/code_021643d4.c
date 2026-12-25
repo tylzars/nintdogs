@@ -1285,7 +1285,7 @@ void func_ov004_02168094(struct DogObject *a0) {
         a0->mUnk_488 = 0;
     }
     if (a0->mUnk_488 < 0x64) {
-        b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+        b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mPos;
         v1 = func_0202daec(a0);
         switch (v1) {
             case 0:

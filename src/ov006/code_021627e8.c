@@ -44,8 +44,8 @@ s32 func_ov006_021627e8(s32 *a0) {
     v1 = func_020038a8(a0, 0x158);
     data_ov006_02164260 = v1;
     v1->mUnk_00 = a0;
-    func_020c9f18(&data_ov006_02164260->mUnk_04);
-    data_ov006_02164260->mUnk_28 = func_020c78f4(a0, data_ov006_02163ff0, "/AgilityObj/Obj.narc");
+    InitGroupNode(&data_ov006_02164260->mUnk_04);
+    data_ov006_02164260->mUnk_28 = LoadArchiveToHeap(a0, data_ov006_02163ff0, "/AgilityObj/Obj.narc");
     for (v2 = 0; v2 < 5; v2++) {
         struct Unkov006_021627e8Z b4 = {{1, 2, 3, 4, 5}};
 

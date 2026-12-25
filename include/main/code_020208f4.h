@@ -7,7 +7,7 @@
 #include "main/code_020c9720.h"
 #include "main/code_02117310.h"
 
-struct Unk020c9f38;
+struct GroupNode;
 struct Unk020208f4K;
 
 struct Unk02023674B;
@@ -2018,7 +2018,7 @@ struct Unk020c7c48W {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u16 mUnk_02;
     /* 04 */ FSFile mUnk_04;
-    /* 48 */ struct Unk020c9f38 mUnk_48;
+    /* 48 */ struct GroupNode mUnk_48;
     /* 6c */ struct Unk0207d42cB **mUnk_6c;
     /* 70 */ struct Unk0207d42cB **mUnk_70;
     /* 74 */ s32 (*mUnk_74)();
@@ -2046,8 +2046,8 @@ s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
 struct Unk0203e1d4 *func_02041bfc(struct Unk0207d42cB **a0);
 struct DogManager **func_02041de0(void);
 void func_02041e98(s32 a0);
-void func_02041ffc(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1);
-void func_02042120(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1);
+void func_02041ffc(struct Unk0207d42cB **a0, struct GroupNode *a1);
+void func_02042120(struct Unk0207d42cB **a0, struct GroupNode *a1);
 void func_020421c4(s32 a0);
 s32 func_02042268(s32 a0);
 s32 func_020422c0(s32 a0);

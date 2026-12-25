@@ -9,18 +9,20 @@
 struct Unk020c95fcV;
 struct Unk0207d42cB;
 struct Unk020c93d4;
-struct Unk02159e28;
+struct G3dManager;
 struct Unk0213cc90;
-void func_020c95fc(struct Unk020c95fcV *a0, void *a1);
-struct Unk020c93d4 *func_020c9518(struct Unk0207d42cB **a0, s32 a1, s32 a2, NNSG3dRenderObj *a3, NNSG3dResTex *a4);
-struct Unk020c93d4 *func_020c94ec(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2);
-struct Unk020c93d4 *func_020c94c0(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2, NNSG3dResTex *a3);
-struct Unk020c93d4 *func_020c9494(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2);
-void func_020c93d4(struct Unk020c93d4 *a0, void *a1);
-struct Unk02159e28 *func_020c9304(struct Unk0207d42cB **a0);
-struct Unk0213cc90 *func_020c92d8(void);
-void func_020c9250(struct Unk0207d42cB **a0, s32 a1);
-void func_020c9220(s32 a0, s32 a1, s32 a2);
-s32 func_020c91d0(s32 a0);
-void func_020c91a8(void *a0, NNSG3dResFileHeader *a1);
-void func_020c9180(void *a0, NNSG3dResFileHeader *a1);
+void SetNsbcaAnim(struct Unk020c95fcV *anim, void *resource);
+struct Unk020c93d4 *CreateMatAnims(struct Unk0207d42cB **heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
+                                   NNSG3dResTex *tex);
+struct Unk020c93d4 *CreateNsbtaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj);
+struct Unk020c93d4 *CreateNsbtpAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj,
+                                     NNSG3dResTex *tex);
+struct Unk020c93d4 *CreateNsbmaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj);
+void SetMatAnim(struct Unk020c93d4 *anim, void *resource);
+struct G3dManager *InitG3dManager(struct Unk0207d42cB **heap);
+struct Unk0213cc90 *ReleaseG3dManager(void);
+void InitPolygonIdRanges(struct Unk0207d42cB **heap, s32 count);
+void SetPolygonIdRange(s32 index, s32 firstId, s32 count);
+s32 TakePolygonId(s32 index);
+void SetColAModel(void *heap, NNSG3dResFileHeader *resource);
+void SetColBModel(void *heap, NNSG3dResFileHeader *resource);

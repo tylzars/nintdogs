@@ -126,7 +126,7 @@ void *func_020caa6c(void *a0, u32 a1, void *a2) {
         if (a2 == 0) {
             v1->mModel = 0;
         } else {
-            v1->mModel = func_020ca148(a0, a2, 0);
+            v1->mModel = CreateModel(a0, a2, 0);
             func_020782bc(v1->mModel->mUnk_04.mResMdl, 0, 0x1f0000);
             func_020782bc(v1->mModel->mUnk_04.mResMdl, 0, 0x3f000000);
         }
@@ -137,7 +137,7 @@ void *func_020caa6c(void *a0, u32 a1, void *a2) {
 void func_020caa40(struct ModelObject *a0, struct Unk0207d42cB **a1) {
     a0->mModelFlags = a0->mModelFlags | 2;
     a0->mModel->mUnk_04.mFuncBlendJnt = func_01ffe32c;
-    func_020ca0b4(a0->mModel, a1);
+    InitBlendMtxs(a0->mModel, a1);
 }
 
 static inline struct Unk020c95fcV *func_020ca9b8_inline(struct ModelObject *a0) {
@@ -148,7 +148,7 @@ void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2) {
     s16 v1;
 
     a0->mNsbcaAnimCount = a2;
-    a0->mNsbcaAnims = func_020c9720(a1, a2, &a0->mModel->mUnk_04);
+    a0->mNsbcaAnims = CreateNsbcaAnims(a1, a2, &a0->mModel->mUnk_04);
     a0->mModel->mUnk_5c->mUnk_00 = a0->mNsbcaAnims;
     for (v1 = 0; v1 < a0->mNsbcaAnimCount; v1++) {
         func_020ca9b8_inline(a0)[v1].mUnk_00 = 0;
@@ -158,17 +158,17 @@ void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2) {
 
 void func_020ca970(struct ModelObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mNsbtpAnimCount = a2;
-    a0->mNsbtpAnims = func_020c94c0(a1, a2, &a0->mModel->mUnk_04, NNS_G3dGetTex(a0->mModel->mUnk_00->mUnk_08));
+    a0->mNsbtpAnims = CreateNsbtpAnims(a1, a2, &a0->mModel->mUnk_04, NNS_G3dGetTex(a0->mModel->mUnk_00->mUnk_08));
 }
 
 void func_020ca944(struct ModelObject *a0, void *a1, s32 a2) {
     a0->mNsbtaAnimCount = a2;
-    a0->mNsbtaAnims = func_020c94ec(a1, a2, &a0->mModel->mUnk_04);
+    a0->mNsbtaAnims = CreateNsbtaAnims(a1, a2, &a0->mModel->mUnk_04);
 }
 
 void func_020ca918(struct ModelObject *a0, void *a1, s32 a2) {
     a0->mNsbmaAnimCount = a2;
-    a0->mNsbmaAnims = func_020c9494(a1, a2, &a0->mModel->mUnk_04);
+    a0->mNsbmaAnims = CreateNsbmaAnims(a1, a2, &a0->mModel->mUnk_04);
 }
 
 void func_020ca864(struct ModelObject *a0, s32 a1, struct Unk020c95fcV *a2) {
@@ -206,11 +206,11 @@ void func_020ca7d8(struct ModelObject *a0, s32 a1, void (*a2)(struct NNSG3dRS *,
 }
 
 void func_020ca7c8(struct ModelObject *a0, void *a1) {
-    func_020c95fc(a0->mNsbcaAnims, a1);
+    SetNsbcaAnim(a0->mNsbcaAnims, a1);
 }
 
 void func_020ca7b8(struct ModelObject *a0, void *a1) {
-    func_020c93d4(a0->mNsbtpAnims, a1);
+    SetMatAnim(a0->mNsbtpAnims, a1);
 }
 
 void func_020ca7ac(struct ModelObject *a0, s32 a1) {
@@ -241,35 +241,35 @@ void func_020ca73c(struct ModelObject *a0, s32 a1) {
     NNS_G3dMdlSetMdlLightEnableFlagAll(a0->mModel->mUnk_04.mResMdl, a1);
 }
 
-void func_020ca6f4(struct Unk020ca6f4 *a0) {
-    func_020ca530(&a0->mUnk_00, 0);
+void func_020ca6f4(struct View3d *a0) {
+    func_020ca530(&a0->mNode, 0);
     a0->mUnk_1c = 0;
     a0->mUnk_20 = 0;
-    NNS_FndInitList(&a0->mUnk_24, 0x1c);
-    NNS_FndInitList(&a0->mUnk_30, 0x1c);
-    NNS_FndInitList(&a0->mUnk_3c, 0x1c);
+    NNS_FndInitList(&a0->mCameraList, 0x1c);
+    NNS_FndInitList(&a0->mLightList, 0x1c);
+    NNS_FndInitList(&a0->mNodeList, 0x1c);
 }
 
 void func_020ca6c8(void *a0, struct ObjectNode *a1) {
-    struct Unk020ca6f4 *v1;
+    struct View3d *v1;
 
     v1 = a0;
     func_020ca4f4(a0, a1);
-    NNS_FndAppendListObject(&v1->mUnk_24, a1);
+    NNS_FndAppendListObject(&v1->mCameraList, a1);
 }
 
 void func_020ca69c(void *a0, struct ObjectNode *a1) {
-    struct Unk020ca6f4 *v1;
+    struct View3d *v1;
 
     v1 = a0;
     func_020ca4f4(a0, a1);
-    NNS_FndAppendListObject(&v1->mUnk_30, a1);
+    NNS_FndAppendListObject(&v1->mLightList, a1);
 }
 
 void func_020ca670(void *a0, void *a1) {
-    struct Unk020ca6f4 *v1;
+    struct View3d *v1;
 
     v1 = a0;
     func_020ca4f4(a0, a1);
-    NNS_FndAppendListObject(&v1->mUnk_3c, a1);
+    NNS_FndAppendListObject(&v1->mNodeList, a1);
 }

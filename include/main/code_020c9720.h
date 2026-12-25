@@ -13,80 +13,80 @@ struct Unk021555f4;
 struct Unk0207d42cB;
 struct Unk020ca3a8;
 struct Unk020c95fcV;
-struct Unk020c9990X;
-struct Unk020c9e1c;
-struct Unk020c9f94;
-struct Unk020c9f38;
+struct OrbitCamera;
+struct Camera;
+struct LightNode;
+struct GroupNode;
 struct ItemObject;
 struct Unk0210efa4B;
 
-struct Unk020c9e1c {
-    /* 00 */ struct ObjectNode mUnk_00;
+struct Camera {
+    /* 00 */ struct ObjectNode mNode;
     /* 1c */ NNSFndLink mUnk_1c;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
+    /* 24 */ u16 mDualScreen;
+    /* 26 */ u16 mScreenHalfBits;
     /* 28 */ u16 mUnk_28;
     /* 2a */ u16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ Vec3 mUnk_30;
-    /* 3c */ Vec3 mUnk_3c;
-    /* 48 */ Vec3 mUnk_48;
-    /* 54 */ Vec3 mUnk_54;
-    /* 60 */ Vec3 mUnk_60;
-    /* 6c */ s16 mUnk_6c;
-    /* 6e */ s16 mUnk_6e;
-    /* 70 */ s32 mUnk_70;
-    /* 74 */ s32 mUnk_74;
-    /* 78 */ s32 mUnk_78;
+    /* 2c */ s16 mViewWidth;
+    /* 2e */ s16 mViewHeight;
+    /* 30 */ Vec3 mPos;
+    /* 3c */ Vec3 mTarget;
+    /* 48 */ Vec3 mForward;
+    /* 54 */ Vec3 mUp;
+    /* 60 */ Vec3 mSide;
+    /* 6c */ s16 mFovSin;
+    /* 6e */ s16 mFovCos;
+    /* 70 */ s32 mAspect;
+    /* 74 */ s32 mNear;
+    /* 78 */ s32 mFar;
 };
 
-struct Unk020c9990X {
-    /* 00 */ struct Unk020c9e1c mUnk_00;
-    /* 7c */ s32 mUnk_7c;
-    /* 80 */ u16 mUnk_80;
-    /* 82 */ u16 mUnk_82;
+struct OrbitCamera {
+    /* 00 */ struct Camera mCamera;
+    /* 7c */ s32 mDistance;
+    /* 80 */ u16 mPitch;
+    /* 82 */ u16 mYaw;
 };
 
-struct Unk020c9f94 {
-    /* 00 */ struct ObjectNode mUnk_00;
+struct LightNode {
+    /* 00 */ struct ObjectNode mNode;
     /* 1c */ NNSFndLink mUnk_1c;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
+    /* 24 */ s32 mLightId;
+    /* 28 */ u16 mColor;
+    /* 2a */ s16 mDirX;
+    /* 2c */ s16 mDirY;
+    /* 2e */ s16 mDirZ;
 };
 
-struct Unk020c9f38 {
-    /* 00 */ struct ObjectNode mUnk_00;
+struct GroupNode {
+    /* 00 */ struct ObjectNode mNode;
     /* 1c */ NNSFndLink mUnk_1c;
 };
 
-extern s16 data_02142be8;
-extern s32 data_02142bec;
-extern u8 data_02142bf0[];
-extern u8 data_02142bf8[];
+extern s16 gDefaultBlendFrameCount;
+extern s32 gDualScreenGap;
+extern u8 gDefaultModelResName[];
+extern u8 gEmptyModelResName[];
 
-struct Unk020c95fcV *func_020c9720(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2);
-void func_020c9820(void *a0);
-struct Unk020c9990X *func_020c9990(s32 *a0);
-void func_020c9ad4(struct Unk020c9990X *a0);
-void func_020c9bf0(struct Unk021555f4 *a0, void *a1, Vec3 *a2);
-void func_020c9c4c(void *a0);
-struct Unk020c9e1c *func_020c9dfc(struct Unk0207d42cB **a0);
-void func_020c9e1c(struct Unk020c9e1c *a0);
-void func_020c9f18(void *a0);
-void *func_020c9f38(struct Unk0207d42cB **a0);
-void func_020c9f64(struct Unk020c9f94 *a0);
-void func_020c9f94(struct Unk020c9f94 *a0, s32 a1);
-struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1);
-void func_020ca070(NNSG3dResFileHeader *a0, void *a1);
-void func_020ca0b4(struct Unk0210efa4B *a0, struct Unk0207d42cB **a1);
-struct Unk0210efa4B *func_020ca148(s32 *a0, struct Unk020ca3a8 *a1, s32 a2);
-void func_020ca1f8(struct Unk020ca3a8 *a0, NNSG3dResFileHeader *a1);
-struct Unk020ca3a8 *func_020ca23c(void *a0, NNSG3dResFileHeader *a1);
-void func_020ca2bc(struct Unk020ca3a8 *a0);
-void func_020ca2ec(void);
-void func_020ca368(void *a0);
-void func_020ca388(void *a0);
+struct Unk020c95fcV *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj);
+void AdvanceAnimFrame(void *object);
+struct OrbitCamera *CreateOrbitCamera(s32 *heap);
+void UpdateOrbitCamera(struct OrbitCamera *camera);
+void ComputeViewPos(struct Unk021555f4 *camera, void *point, Vec3 *viewPos);
+void UpdateCamera(void *node);
+struct Camera *CreateCamera(struct Unk0207d42cB **heap);
+void InitCamera(struct Camera *camera);
+void InitGroupNode(void *node);
+void *CreateGroupNode(struct Unk0207d42cB **heap);
+void UpdateLight(struct LightNode *light);
+void InitLight(struct LightNode *light, s32 lightId);
+struct LightNode *CreateLight(struct Unk0207d42cB **heap, s32 lightId);
+void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap);
+void InitBlendMtxs(struct Unk0210efa4B *model, struct Unk0207d42cB **heap);
+struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 unused);
+void SetModelRes(struct Unk020ca3a8 *modelRes, NNSG3dResFileHeader *resource);
+struct Unk020ca3a8 *CreateModelRes(void *heap, NNSG3dResFileHeader *resource);
+void InitModelRes(struct Unk020ca3a8 *modelRes);
+void SetupModelResList(void);
+void AddModelRes(void *modelRes);
+void RemoveModelRes(void *modelRes);

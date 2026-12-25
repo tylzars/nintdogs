@@ -38,7 +38,7 @@ void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
     } else {
         snprintf(b4, sizeof(b4), "/Message/%s", v2);
     }
-    func_020cbc38(v1, func_020c79a0(a0, b4));
+    func_020cbc38(v1, LoadFileToHeap(a0, b4));
     data_02159e30->mUnk_04[a1] = v1;
 }
 
@@ -67,7 +67,7 @@ void func_020cbdac(void *a0) {
     } else {
         snprintf(b4, sizeof(b4), "/Message/%s", v5);
     }
-    func_020cbc38(v4, func_020c79a0(a0, b4));
+    func_020cbc38(v4, LoadFileToHeap(a0, b4));
     data_02159e30->mUnk_04[0] = v4;
     data_02159e30->mUnk_00 |= 1;
 }

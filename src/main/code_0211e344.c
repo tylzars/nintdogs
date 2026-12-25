@@ -90,7 +90,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     func_020cf170(&scene->mProfile);
     scene->mRequest.mSavedChoice = -2;
     LoadConsoleArchive(0x13);
-    func_020c6c18(GetConsoleArchiveHeap(), scene->mProfile.mUnk_58B, &scene->mIconImage);
+    LoadOwnerIconImage(GetConsoleArchiveHeap(), scene->mProfile.mUnk_58B, &scene->mIconImage);
     buttonRects = FindConsoleFile(0x13, "/ownerInfo.bnbl");
     buttonLayout = FindConsoleFile(0x13, "/ownerInfo.bncl");
     buttonImages = FindConsoleFile(0x13, "/fs_ownerInfo_obj.nce.bncd");

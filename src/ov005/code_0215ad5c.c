@@ -219,7 +219,7 @@ void func_ov005_0215b14c(struct DogObject *a0) {
     Vec3 b24;
     Vec3 b36;
 
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     func_020dc53c(data_0214da80, &b12, &a0->mUnk_2dc);
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -251,7 +251,7 @@ void func_ov005_0215af78(struct DogObject *a0) {
     Vec3 b24;
     Vec3 b36;
 
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     v3 = data_0214da80;
@@ -322,7 +322,7 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
     VEC_Subtract(v4, &a0->mUnk_2c4, v4);
     v5 = &b36;
     v6 = &a0->mLookTargetPos;
-    *v5 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    *v5 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     func_01ff832c(0x3000, &b24, v5, v6);
     a0->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&b24, &b0) > 0) {

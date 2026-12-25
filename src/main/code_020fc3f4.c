@@ -69,7 +69,7 @@ s32 LoadClockFiles(struct Clock3d *clock, struct Unk0207d42cB **heap, s32 newSty
         snprintf(stem, 0x40, "clock3D_d%02d", gClockStyles[style].mNumber);
     }
     Build2DArchivePath(archivePath, 0x40, stem);
-    archive = func_020c78f4(heap, "ogC", archivePath);
+    archive = LoadArchiveToHeap(heap, "ogC", archivePath);
     snprintf(filePath, 0x40, "ogC:%s.bncl", stem);
     clock->mCellLayout = ArchiveFileGetAddress(filePath);
     snprintf(filePath, 0x40, "ogC:%s.nce.bncd", stem);

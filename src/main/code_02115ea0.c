@@ -134,7 +134,7 @@ void func_02115ea0(struct ItemObject *a0) {
     }
     x = 0;
     y = 0;
-    a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (data_02159e94->mUnk_82.mFlags & 1) {
         x = (data_02159e94->mUnk_86 + 0x7f) << 12;
         y = (0x60 - data_02159e94->mUnk_88) << 12;

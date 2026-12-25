@@ -37,79 +37,80 @@
 #include "sound_archive_open_and_lookup.h"
 #include "main/data_02130fb0.h"
 
-static inline s32 func_020c7c48_inline(const FSFile *a0) {
-    return (a0->mStat & 1) ? 1 : 0;
+static inline BOOL IsFileReadBusy(const FSFile *file) {
+    return (file->mStat & 1) ? TRUE : FALSE;
 }
 
-static inline s32 func_020c7c48_inline2(FSFile *a0) {
-    return (a0->mStat & 0x10) ? 1 : 0;
+static inline BOOL IsFileOpen(FSFile *file) {
+    return (file->mStat & 0x10) ? TRUE : FALSE;
 }
 
-void func_020c7c48(struct Unk020c7c48W *a0) {
-    s16 v2;
-    struct Unk020c7c48 *v1;
-    s32 (*v7)();
-    s32 v6;
-    void *v10;
-    FSFile *v3;
-    s32 (*v8)();
-    void *v9;
+// Closes finished animation reads, then moves the dog load on by one step.
+void UpdateDogLoader(struct Unk020c7c48W *loader) {
+    s16 i;
+    struct Unk020c7c48 *slot;
+    s32 (*loadCallback)();
+    s32 state;
+    void *modelHeap;
+    FSFile *file;
+    s32 (*releaseCallback)();
+    void *heap;
 
-    v1 = a0->mUnk_c0;
-    for (v2 = 0; v2 < 6; v2++) {
-        if (v1->mUnk_02 == 1) {
-            v3 = &v1->mUnk_04[v1->mUnk_00 ^ 1]->mUnk_5000;
-            if (func_020c7c48_inline(v3) == 0) {
-                if (func_020c7c48_inline2(v3) != 0) {
-                    FS_CloseFile(v3);
+    slot = loader->mUnk_c0;
+    for (i = 0; i < 6; i++) {
+        if (slot->mUnk_02 == 1) {
+            file = &slot->mUnk_04[slot->mUnk_00 ^ 1]->mUnk_5000;
+            if (IsFileReadBusy(file) == 0) {
+                if (IsFileOpen(file) != 0) {
+                    FS_CloseFile(file);
                 }
-                v1->mUnk_02 = 2;
+                slot->mUnk_02 = 2;
             }
         }
-        v1++;
+        slot++;
     }
-    v6 = a0->mUnk_00;
-    switch (v6) {
+    state = loader->mUnk_00;
+    switch (state) {
         case 1:
-            func_020c7e18(a0);
+            func_020c7e18(loader);
             return;
         case 2:
-            if (a0->mUnk_c0[0].mUnk_02 == 2) {
-                a0->mUnk_00 = 3;
+            if (loader->mUnk_c0[0].mUnk_02 == 2) {
+                loader->mUnk_00 = 3;
             }
             return;
         case 3:
-            a0->mUnk_00 = 4;
-            a0->mUnk_94 = func_020caa6c(a0->mUnk_70, a0->mUnk_80, &a0->mUnk_98);
-            func_020ca4f4(&a0->mUnk_48, a0->mUnk_94);
-            v7 = a0->mUnk_74;
-            if (v7 == 0) {
+            loader->mUnk_00 = 4;
+            loader->mUnk_94 = func_020caa6c(loader->mUnk_70, loader->mUnk_80, &loader->mUnk_98);
+            func_020ca4f4(&loader->mUnk_48, loader->mUnk_94);
+            loadCallback = loader->mUnk_74;
+            if (loadCallback == NULL) {
                 return;
             }
-            v7(a0, 0);
+            loadCallback(loader, 0);
             return;
         case 5:
-            a0->mUnk_00 = 0;
-            v8 = a0->mUnk_74;
-            if (v8 != 0) {
-                v8(a0, 1);
+            loader->mUnk_00 = 0;
+            releaseCallback = loader->mUnk_74;
+            if (releaseCallback != NULL) {
+                releaseCallback(loader, 1);
             }
-            func_020ca4b8(&a0->mUnk_48, a0->mUnk_94);
-            a0->mUnk_94 = 0;
-            a0->mUnk_88 = 0;
-            a0->mUnk_8c = 0;
-            a0->mUnk_90 = 0;
-            a0->mUnk_7a = 0xffff;
-            v9 = a0->mUnk_70;
-            if (a0->mUnk_6c != v9) {
-                NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) v9, 0x44464357);
+            func_020ca4b8(&loader->mUnk_48, loader->mUnk_94);
+            loader->mUnk_94 = NULL;
+            loader->mUnk_88 = NULL;
+            loader->mUnk_8c = NULL;
+            loader->mUnk_90 = NULL;
+            loader->mUnk_7a = 0xffff;
+            heap = loader->mUnk_70;
+            if (loader->mUnk_6c != heap) {
+                NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) heap, 0x44464357);
             }
-            NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) a0->mUnk_6c, 0x4446434d);
-            v10 = a0->mUnk_70;
-            if (a0->mUnk_6c != v10) {
-                NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) v10, 0x44464357);
+            NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) loader->mUnk_6c, 0x4446434d);
+            modelHeap = loader->mUnk_70;
+            if (loader->mUnk_6c != modelHeap) {
+                NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) modelHeap, 0x44464357);
             }
-            NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) a0->mUnk_6c, 0x4446434d);
+            NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) loader->mUnk_6c, 0x4446434d);
             return;
         case 0:
         case 4:
@@ -118,135 +119,137 @@ void func_020c7c48(struct Unk020c7c48W *a0) {
     }
 }
 
-NNSG3dResMdlSet *func_020c7bb0(struct Unk020c7c48W *a0) {
-    s32 v1;
-    NNSG3dResFileHeader *v2;
-    void *v3;
-    NNSG3dResMdlSet *v4;
+NNSG3dResMdlSet *UploadDogModelTex(struct Unk020c7c48W *loader) {
+    s32 flags;
+    NNSG3dResFileHeader *resource;
+    void *tex;
+    NNSG3dResMdlSet *mdlSet;
 
-    v1 = a0->mUnk_02;
-    if ((v1 & 1) == 0) {
-        return (NNSG3dResMdlSet *) v1;
+    flags = loader->mUnk_02;
+    if ((flags & 1) == 0) {
+        return (NNSG3dResMdlSet *) flags;
     }
-    a0->mUnk_02 = v1 & ~1;
-    v2 = a0->mUnk_98.mUnk_08;
-    v3 = NNS_G3dGetTex(v2);
-    if (v3 != 0) {
-        NNS_G3dTex4x4GetRequiredSize(v3);
-        NNS_G3dPlttGetRequiredSize(v3);
-        NNS_G3dTexSetTexKey(v3, 0, a0->mUnk_b0);
-        NNS_G3dPlttSetPlttKey(v3, a0->mUnk_b8);
-        NNS_G3dTexLoad(v3, 1);
-        NNS_G3dPlttLoad(v3, 1);
+    loader->mUnk_02 = flags & ~1;
+    resource = loader->mUnk_98.mUnk_08;
+    tex = NNS_G3dGetTex(resource);
+    if (tex != NULL) {
+        NNS_G3dTex4x4GetRequiredSize(tex);
+        NNS_G3dPlttGetRequiredSize(tex);
+        NNS_G3dTexSetTexKey(tex, 0, loader->mUnk_b0);
+        NNS_G3dPlttSetPlttKey(tex, loader->mUnk_b8);
+        NNS_G3dTexLoad(tex, 1);
+        NNS_G3dPlttLoad(tex, 1);
     }
-    v4 = NNS_G3dGetMdlSet(v2);
-    if (v3 == 0) {
-        return v4;
+    mdlSet = NNS_G3dGetMdlSet(resource);
+    if (tex == NULL) {
+        return mdlSet;
     }
-    return (NNSG3dResMdlSet *) NNS_G3dBindMdlSet(v4, v3);
+    return (NNSG3dResMdlSet *) NNS_G3dBindMdlSet(mdlSet, tex);
 }
 
-s32 func_020c7b00(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    u8 *v3;
-    char b0[64];
+BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant) {
+    BOOL started;
+    s32 size;
+    u8 *block;
+    char path[64];
 
-    v1 = 0;
-    func_020c722c(b0, 0x40, a1, a2);
-    if (FS_OpenFile(&a0->mUnk_04, b0) != 0) {
-        v2 = a0->mUnk_04.mProp.w.mUnk_08 - a0->mUnk_04.mProp.w.mUnk_04;
-        v3 = func_02003850(a0->mUnk_6c, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
-        func_02087e80(&a0->mUnk_04, v3 + 0x60, v2);
-        a0->mUnk_84 = (FSArchive *) v3;
-        a0->mUnk_7a = a1;
-        a0->mUnk_7c = a2;
-        a0->mUnk_00 = 1;
-        func_01ffde40(a0, 0, 0);
-        v1 = 1;
+    started = FALSE;
+    BuildDogArcPath(path, 0x40, breed, variant);
+    if (FS_OpenFile(&loader->mUnk_04, path) != 0) {
+        size = loader->mUnk_04.mProp.w.mUnk_08 - loader->mUnk_04.mProp.w.mUnk_04;
+        block = func_02003850(loader->mUnk_6c, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        func_02087e80(&loader->mUnk_04, block + 0x60, size);
+        loader->mUnk_84 = (FSArchive *) block;
+        loader->mUnk_7a = breed;
+        loader->mUnk_7c = variant;
+        loader->mUnk_00 = 1;
+        func_01ffde40(loader, 0, 0);
+        started = TRUE;
     }
-    return v1;
+    return started;
 }
 
-s32 func_020c7ae4(struct Unk020c7c48W *a0, s32 a1) {
-    return a0->mUnk_c0[(s16) a1].mUnk_02 == 2;
+BOOL IsNextDogAnmLoaded(struct Unk020c7c48W *loader, s32 slot) {
+    return loader->mUnk_c0[(s16) slot].mUnk_02 == 2;
 }
 
-void func_020c7ab8(void *a0, s32 a1) {
-    struct Unk020c7c48 *v1;
+void SwapDogAnimBuffer(void *loader, s32 slot) {
+    struct Unk020c7c48 *entry;
 
-    v1 = &((struct Unk020c7c48W *) a0)->mUnk_c0[(s16) a1];
-    if (v1->mUnk_02 == 2) {
-        v1->mUnk_00 ^= 1;
-        v1->mUnk_02 = 0;
+    entry = &((struct Unk020c7c48W *) loader)->mUnk_c0[(s16) slot];
+    if (entry->mUnk_02 == 2) {
+        entry->mUnk_00 ^= 1;
+        entry->mUnk_02 = 0;
     }
 }
 
-void func_020c7a6c(void *a0, s32 a1) {
-    struct Unk020c7c48W *v1;
-    struct Unk020c7c48 *v2;
-    struct Unk02158accB *v3;
+// Drops one use of the slot's buffer and forgets its animation when unused.
+void ReleaseDogAnimBuffer(void *object, s32 slot) {
+    struct Unk020c7c48W *loader;
+    struct Unk020c7c48 *entry;
+    struct Unk02158accB *buffer;
 
-    v1 = a0;
-    v2 = &v1->mUnk_c0[(s16) a1];
-    v3 = v2->mUnk_04[v2->mUnk_00];
-    if (!v3) {
+    loader = object;
+    entry = &loader->mUnk_c0[(s16) slot];
+    buffer = entry->mUnk_04[entry->mUnk_00];
+    if (!buffer) {
         return;
     }
-    v3->mUnk_5046--;
-    if (v3->mUnk_5046 <= 0) {
-        v3->mUnk_5044 = 0xffff;
+    buffer->mUnk_5046--;
+    if (buffer->mUnk_5046 <= 0) {
+        buffer->mUnk_5044 = 0xffff;
     }
 }
 
-void *func_020c7a3c(void *a0, s32 a1) {
-    struct Unk020c7c48W *v1;
-    struct Unk020c7c48 *v2;
+void *GetNextDogAnm(void *object, s32 slot) {
+    struct Unk020c7c48W *loader;
+    struct Unk020c7c48 *entry;
 
-    v1 = a0;
-    v2 = &v1->mUnk_c0[(s16) a1];
-    return GetFileEntryByIndex((NNSG3dResFileHeader *) v2->mUnk_04[v2->mUnk_00 ^ 1], 0);
+    loader = object;
+    entry = &loader->mUnk_c0[(s16) slot];
+    return GetFileEntryByIndex((NNSG3dResFileHeader *) entry->mUnk_04[entry->mUnk_00 ^ 1], 0);
 }
 
-u32 func_020c7a14(FSFile *a0, FSFileID a1) {
-    return OpenFileFast(a0, a1);
+u32 OpenFileFastWrapper(FSFile *file, FSFileID fileId) {
+    return OpenFileFast(file, fileId);
 }
 
-void *func_020c79a0(struct Unk0207d42cB **a0, char *a1) {
-    void *v1;
-    u32 v2;
-    struct Unk020c7020Z b0;
+void *LoadFileToHeap(struct Unk0207d42cB **heap, char *path) {
+    void *data;
+    u32 size;
+    struct Unk020c7020Z file;
 
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, a1) != 0) {
-        v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8(a0, v2);
-        func_02087e70(&b0.mUnk_00, v1, v2);
-        FS_CloseFile(&b0.mUnk_00);
+    data = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
+        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        data = func_020038a8(heap, size);
+        func_02087e70(&file.mUnk_00, data, size);
+        FS_CloseFile(&file.mUnk_00);
     }
-    return v1;
+    return data;
 }
 
-FSArchive *func_020c78f4(void *a0, void *a1, char *a2) {
-    NNSiFndArchiveHeader *v4;
-    FSArchive *v1;
-    u8 *v3;
-    s32 v2;
-    struct Unk020c7020Z b0;
+FSArchive *LoadArchiveToHeap(void *heap, void *mountName, char *path) {
+    NNSiFndArchiveHeader *header;
+    FSArchive *archive;
+    u8 *block;
+    s32 size;
+    struct Unk020c7020Z file;
 
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, a2) != 0) {
-        v2 = b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04;
-        v3 = func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
-        if (v3 != 0) {
-            v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
-            if (v2 == func_02087e70(&b0.mUnk_00, v4, v2) && ArchiveLoadFromMemory(v3, a1, v4) != 0) {
-                v1 = (FSArchive *) v3;
+    archive = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
+        size = file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04;
+        block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        if (block != NULL) {
+            header = (NNSiFndArchiveHeader *) (block + 0x60);
+            if (size == func_02087e70(&file.mUnk_00, header, size) &&
+                ArchiveLoadFromMemory(block, mountName, header) != 0) {
+                archive = (FSArchive *) block;
             }
         }
-        FS_CloseFile(&b0.mUnk_00);
+        FS_CloseFile(&file.mUnk_00);
     }
-    return v1;
+    return archive;
 }

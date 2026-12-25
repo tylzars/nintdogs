@@ -41,284 +41,294 @@
 #include "sound_archive_open_and_lookup.h"
 #include "texture_vram_key_and_range_save.h"
 
-struct Unk02159e0c *data_02159e0c;
-struct Unk02159e10 data_02159e10;
-struct Unk020c8d14 data_02159e18;
+#define PRINT_FLAG_ITM 1
+#define PRINT_FLAG_EBI 2
+#define PRINT_FLAG_OGA 4
+#define PRINT_FLAG_AJI 8
+#define PRINT_FLAG_NAK 0x10
+#define PRINT_FLAG_KAN 0x20
+#define PRINT_FLAG_GKY 0x40
+struct Unk02159e0c *gModelLoader;
+struct SystemFlags gSystemFlags;
+struct Unk020c8d14 gLastProfileId;
 
-void func_020c9154(struct Unk020c90bc *a0) {
-    a0->mUnk_00 = 1;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = (struct ObjectNode * (*) ()) func_020c9dfc;
-    a0->mUnk_08 = (struct ObjectNode * (*) ()) func_020c9ffc;
+void InitView3dParams(struct View3dParams *params) {
+    params->mLightCount = 1;
+    params->mUnk_02 = 0;
+    params->mCameraCallback = (struct ObjectNode * (*) ()) CreateCamera;
+    params->mLightCallback = (struct ObjectNode * (*) ()) CreateLight;
 }
 
-void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1) {
-    struct Unk020ca6f4 *v1;
-    u32 v2;
+void *CreateView3d(struct Unk0207d42cB **heap, struct View3dParams *params) {
+    struct View3d *view;
+    u32 i;
 
-    v1 = func_020038a8(a0, 0x48);
-    func_020ca6f4(v1);
-    func_020ca6c8(v1, a1->mUnk_04(a0));
-    for (v2 = 0; v2 < a1->mUnk_00; v2++) {
-        func_020ca69c(v1, a1->mUnk_08(a0, v2));
+    view = func_020038a8(heap, 0x48);
+    func_020ca6f4(view);
+    func_020ca6c8(view, params->mCameraCallback(heap));
+    for (i = 0; i < params->mLightCount; i++) {
+        func_020ca69c(view, params->mLightCallback(heap, i));
     }
-    func_020ca670(v1, func_020c9f38(a0));
-    return v1;
+    func_020ca670(view, CreateGroupNode(heap));
+    return view;
 }
 
-void func_020c9060(void) {
+void InitSystemGlobals(void) {
     volatile u16 b0;
-    OwnerInfo b2;
+    OwnerInfo ownerInfo;
 
     b0 = 0;
-    data_02159e10.mUnk_00 = 0;
-    data_02159e10.mUnk_02 = 0;
-    data_02159e10.mUnk_04 = 1;
-    MIi_CpuClear16(b0, &data_02159e18, 8);
-    OS_GetOwnerInfo(&b2);
-    data_02159e10.mUnk_04 = 1;
+    gSystemFlags.mPrintFlags = 0;
+    gSystemFlags.mUnk_02 = 0;
+    gSystemFlags.mUnk_04 = 1;
+    MIi_CpuClear16(b0, &gLastProfileId, 8);
+    OS_GetOwnerInfo(&ownerInfo);
+    gSystemFlags.mUnk_04 = 1;
 }
 
-static inline void func_020c8e10_inline(u8 *a0, s32 a1) {
-    if (*a0 == 0x31) {
-        data_02159e10.mUnk_00 |= a1;
+static inline void SetPrintFlag(u8 *value, s32 flag) {
+    if (*value == 0x31) {
+        gSystemFlags.mPrintFlags |= flag;
     }
 }
 
-void func_020c8e10(u8 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v5;
-    u8 *b0[2];
+// Splits a system.ini line at tabs; a Print key with a value starting '1' sets its bit.
+void ReadSystemIniLine(u8 *line) {
+    s32 tokenCount;
+    BOOL inToken;
+    s32 symbol;
+    u8 *tokens[2];
 
-    v1 = 0;
-    v2 = 0;
-    while (*a0 != 0) {
-        v5 = *(u8 *) a0;
-        if (v5 == 9 || v5 == 0x2020) {
-            if (v2 != 0) {
-                *a0 = 0;
+    tokenCount = 0;
+    inToken = FALSE;
+    while (*line != 0) {
+        symbol = *(u8 *) line;
+        if (symbol == '\t' || symbol == 0x2020) {
+            if (inToken != 0) {
+                *line = 0;
             }
-            v2 = 0;
-        } else if (v2 == 0) {
-            v2 = 1;
-            b0[v1] = a0;
-            v1++;
+            inToken = FALSE;
+        } else if (inToken == 0) {
+            inToken = TRUE;
+            tokens[tokenCount] = line;
+            tokenCount++;
         }
-        a0++;
+        line++;
     }
-    if (v1 <= 0) {
+    if (tokenCount <= 0) {
         return;
     }
-    if (strcmp((const char *) b0[0], "ITMPrint") == 0) {
-        func_020c8e10_inline(b0[1], 1);
+    if (strcmp((const char *) tokens[0], "ITMPrint") == 0) {
+        SetPrintFlag(tokens[1], PRINT_FLAG_ITM);
         return;
     }
-    if (strcmp((const char *) b0[0], "EBIPrint") == 0) {
-        func_020c8e10_inline(b0[1], 2);
+    if (strcmp((const char *) tokens[0], "EBIPrint") == 0) {
+        SetPrintFlag(tokens[1], PRINT_FLAG_EBI);
         return;
     }
-    if (strcmp((const char *) b0[0], "OGAPrint") == 0) {
-        func_020c8e10_inline(b0[1], 4);
+    if (strcmp((const char *) tokens[0], "OGAPrint") == 0) {
+        SetPrintFlag(tokens[1], PRINT_FLAG_OGA);
         return;
     }
-    if (strcmp((const char *) b0[0], "AJIPrint") == 0) {
-        func_020c8e10_inline(b0[1], 8);
+    if (strcmp((const char *) tokens[0], "AJIPrint") == 0) {
+        SetPrintFlag(tokens[1], PRINT_FLAG_AJI);
         return;
     }
-    if (strcmp((const char *) b0[0], "NAKPrint") == 0) {
-        func_020c8e10_inline(b0[1], 0x10);
+    if (strcmp((const char *) tokens[0], "NAKPrint") == 0) {
+        SetPrintFlag(tokens[1], PRINT_FLAG_NAK);
         return;
     }
-    if (strcmp((const char *) b0[0], "KANPrint") == 0) {
-        func_020c8e10_inline(b0[1], 0x20);
+    if (strcmp((const char *) tokens[0], "KANPrint") == 0) {
+        SetPrintFlag(tokens[1], PRINT_FLAG_KAN);
         return;
     }
-    if (strcmp((const char *) b0[0], "GKYPrint") == 0) {
-        func_020c8e10_inline(b0[1], 0x40);
+    if (strcmp((const char *) tokens[0], "GKYPrint") == 0) {
+        SetPrintFlag(tokens[1], PRINT_FLAG_GKY);
     }
 }
 
-void func_020c8d48(u8 *a0) {
-    u8 *v1;
-    s32 v2;
-    s32 v5;
-    s32 v7;
-    u8 b0[128];
+// Reads system.ini line by line up to the closing brace, skipping comments.
+void ReadSystemIni(u8 *text) {
+    u8 *cursor;
+    BOOL more;
+    s32 i;
+    s32 symbol;
+    u8 line[128];
 
-    v1 = a0;
-    v2 = 1;
+    cursor = text;
+    more = TRUE;
     do {
-        b0[127] = 0;
-        for (v5 = 0; v5 < 0x7f; v5++) {
-            v7 = *v1;
-            if (v7 != 0xd) {
-                b0[v5] = v7;
-                v1++;
+        line[127] = 0;
+        for (i = 0; i < 0x7f; i++) {
+            symbol = *cursor;
+            if (symbol != '\r') {
+                line[i] = symbol;
+                cursor++;
             } else {
-                b0[v5] = 0;
-                v1++;
-                if (*v1 == 0xa) {
-                    v1++;
+                line[i] = 0;
+                cursor++;
+                if (*cursor == '\n') {
+                    cursor++;
                 }
                 break;
             }
         }
-        switch (b0[0]) {
+        switch (line[0]) {
             case 0:
-            case 0x23:
-            case 0x7b:
+            case '#':
+            case '{':
                 break;
-            case 0x7d:
-                v2 = 0;
+            case '}':
+                more = FALSE;
                 break;
             default:
-                func_020c8e10(b0);
+                ReadSystemIniLine(line);
                 break;
         }
-    } while (v2 != 0);
+    } while (more != 0);
 }
 
-void func_020c8d3c(void *a0) {
-    func_020c8d48(a0);
+void ReadSystemIniWrapper(void *text) {
+    ReadSystemIni(text);
 }
 
-s32 func_020c8d30(void) {
+BOOL IsMacAddressSet(void) {
     return func_020643cc();
 }
 
-void func_020c8d14(struct Unk020c8d14 *a0) {
-    data_02159e18 = *a0;
+void SetLastProfileId(struct Unk020c8d14 *profileId) {
+    gLastProfileId = *profileId;
 }
 
-static inline s32 func_020c8cb8_inline(const struct Unk020c8d14 *a0) {
-    return a0->mUnk_00;
+static inline s32 GetIdFirstWord(const struct Unk020c8d14 *profileId) {
+    return profileId->mUnk_00;
 }
 
-s32 func_020c8cb8(struct Unk020c8d14 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+// A stored ID of all zeros matches nothing.
+BOOL IsLastProfileId(struct Unk020c8d14 *profileId) {
+    BOOL match;
+    s32 storedWord;
+    BOOL isSet;
 
-    v1 = 0;
-    v2 = func_020c8cb8_inline(&data_02159e18);
-    v3 = 1;
-    if (data_02159e18.mUnk_00 == 0 && data_02159e18.mUnk_04 == 0) {
-        v3 = 0;
+    match = FALSE;
+    storedWord = GetIdFirstWord(&gLastProfileId);
+    isSet = TRUE;
+    if (gLastProfileId.mUnk_00 == 0 && gLastProfileId.mUnk_04 == 0) {
+        isSet = FALSE;
     }
-    if (v3 != 0 && v2 == a0->mUnk_00 && data_02159e18.mUnk_04 == a0->mUnk_04) {
-        v1 = 1;
+    if (isSet != 0 && storedWord == profileId->mUnk_00 && gLastProfileId.mUnk_04 == profileId->mUnk_04) {
+        match = TRUE;
     }
-    return v1;
+    return match;
 }
 
-void func_020c8c80(void) {
-    struct Unk02159e0c *v1;
+void ReadModelHeapFreeSize(void) {
+    struct Unk02159e0c *loader;
 
-    v1 = data_02159e0c;
-    if (!v1) {
+    loader = gModelLoader;
+    if (!loader) {
         return;
     }
-    func_020037f4(v1->mUnk_28);
+    func_020037f4(loader->mUnk_28);
 }
 
-static inline void func_020c8b58_inline(struct Unk020c8b58 *a0) {
-    InitFile(&a0->mUnk_00);
-    a0->mUnk_44 = 0;
-    a0->mUnk_48 = 0;
+static inline void InitArchiveSlot(struct Unk020c8b58 *slot) {
+    InitFile(&slot->mUnk_00);
+    slot->mUnk_44 = NULL;
+    slot->mUnk_48 = NULL;
 }
 
-static inline void func_020c8b58_inline2(struct Unk020c8b58B *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
+static inline void InitModelSlot(struct Unk020c8b58B *slot) {
+    slot->mUnk_00 = 0;
+    slot->mUnk_02 = 0;
+    slot->mUnk_04 = NULL;
+    slot->mUnk_08 = NULL;
+    slot->mUnk_0c = NULL;
 }
 
-static inline void func_020c8b58_inline3(struct Unk020c8b58C *a0) {
-    a0->mUnk_00 = 0xffff;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
+static inline void InitObjectSlot(struct Unk020c8b58C *slot) {
+    slot->mUnk_00 = 0xffff;
+    slot->mUnk_02 = 0;
+    slot->mUnk_04 = 0;
+    slot->mUnk_08 = NULL;
 }
 
-static inline void func_020c8b58_inline4(struct Unk02159e0c *a0) {
-    s32 v1;
-    struct Unk020c8b58 *v2;
+static inline void InitArchiveSlots(struct Unk02159e0c *loader) {
+    s32 i;
+    struct Unk020c8b58 *slot;
 
-    v2 = a0->mUnk_38;
-    for (v1 = 0; v1 < 4; v1++) {
-        func_020c8b58_inline(v2);
-        v2++;
+    slot = loader->mUnk_38;
+    for (i = 0; i < 4; i++) {
+        InitArchiveSlot(slot);
+        slot++;
     }
 }
-static inline void func_020c8b58_inline5(struct Unk02159e0c *a0) {
-    s32 v1;
+static inline void InitModelSlots(struct Unk02159e0c *loader) {
+    s32 i;
 
-    for (v1 = 0; v1 < 4; v1++) {
-        func_020c8b58_inline2(&a0->mUnk_168[v1]);
+    for (i = 0; i < 4; i++) {
+        InitModelSlot(&loader->mUnk_168[i]);
     }
 }
-static inline void func_020c8b58_inline6(struct Unk02159e0c *a0) {
-    s16 v1;
+static inline void InitObjectSlots(struct Unk02159e0c *loader) {
+    s16 i;
 
-    for (v1 = 0; v1 < 0x10; v1++) {
-        func_020c8b58_inline3(&a0->mUnk_1a8[v1]);
+    for (i = 0; i < 0x10; i++) {
+        InitObjectSlot(&loader->mUnk_1a8[i]);
     }
 }
-static inline void func_020c8b58_inline7(struct Unk02159e0c *a0) {
-    func_020c8b58_inline5(a0);
+static inline void InitModelSlotsWrapper(struct Unk02159e0c *loader) {
+    InitModelSlots(loader);
 }
 
-static inline void func_020c8b58_inline8(struct Unk02159e0c *a0) {
-    func_020c8b58_inline4(a0);
+static inline void InitArchiveSlotsWrapper(struct Unk02159e0c *loader) {
+    InitArchiveSlots(loader);
 }
 
-struct Unk02159e0c *func_020c8b58(void *a0) {
-    struct Unk02159e0c *v1;
+struct Unk02159e0c *CreateModelLoader(void *heap) {
+    struct Unk02159e0c *loader;
 
-    v1 = func_020038a8(a0, 0x278);
-    v1->mUnk_00 = 0;
-    v1->mUnk_02 = 0;
-    func_020c9f18(&v1->mUnk_04);
-    v1->mUnk_28 = func_020034f0(a0, 0xc800);
-    NNS_FndRecordStateForFrmHeap(v1->mUnk_28, 0x49464348);
-    v1->mUnk_2c = 0;
-    v1->mUnk_32 = 0;
-    v1->mUnk_34 = 0;
-    v1->mUnk_36 = 0;
-    func_020c8b58_inline8(v1);
-    func_020c8b58_inline7(v1);
-    func_020c8b58_inline6(v1);
-    v1->mUnk_268 = 0;
-    v1->mUnk_270 = 0;
-    v1->mUnk_26c = 0;
-    v1->mUnk_274 = 0;
-    func_020066f0(7, func_020c8c80);
-    data_02159e0c = v1;
-    return v1;
+    loader = func_020038a8(heap, 0x278);
+    loader->mUnk_00 = 0;
+    loader->mUnk_02 = 0;
+    InitGroupNode(&loader->mUnk_04);
+    loader->mUnk_28 = func_020034f0(heap, 0xc800);
+    NNS_FndRecordStateForFrmHeap(loader->mUnk_28, 0x49464348);
+    loader->mUnk_2c = NULL;
+    loader->mUnk_32 = 0;
+    loader->mUnk_34 = 0;
+    loader->mUnk_36 = 0;
+    InitArchiveSlotsWrapper(loader);
+    InitModelSlotsWrapper(loader);
+    InitObjectSlots(loader);
+    loader->mUnk_268 = 0;
+    loader->mUnk_270 = 0;
+    loader->mUnk_26c = 0;
+    loader->mUnk_274 = 0;
+    func_020066f0(7, ReadModelHeapFreeSize);
+    gModelLoader = loader;
+    return loader;
 }
 
-void func_020c8af0(struct Unk02159e0c *a0) {
-    s16 v1;
-    struct Unk020c8b58 *v2;
-    FSArchive *v3;
-    FSArchive *v4;
+void ReleaseModelLoader(struct Unk02159e0c *loader) {
+    s16 i;
+    struct Unk020c8b58 *slot;
+    FSArchive *empty;
+    FSArchive *archive;
 
-    v1 = 0;
-    if (a0->mUnk_32 <= 0) {
+    i = 0;
+    if (loader->mUnk_32 <= 0) {
         return;
     }
-    v2 = a0->mUnk_38;
-    v3 = 0;
+    slot = loader->mUnk_38;
+    empty = NULL;
     do {
-        v4 = v2->mUnk_48;
-        if (v4 != 0) {
-            ArchiveUnload(v4);
-            v2->mUnk_48 = v3;
+        archive = slot->mUnk_48;
+        if (archive != NULL) {
+            ArchiveUnload(archive);
+            slot->mUnk_48 = empty;
         }
-        v1++;
-        v2++;
-    } while (v1 < a0->mUnk_32);
+        i++;
+        slot++;
+    } while (i < loader->mUnk_32);
 }

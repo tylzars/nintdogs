@@ -38,7 +38,7 @@ struct Unkov004_0216e3c4B *func_ov004_0216ca44(struct Unk0207d42cB **a0) {
     }
     v2 = func_020038a8(a0, 0x48);
     data_ov004_0216e3c4 = v2;
-    func_020c9f18(&v2->mUnk_1c);
+    InitGroupNode(&v2->mUnk_1c);
     data_ov004_0216e3c4->mUnk_00 = 0;
     data_ov004_0216e3c4->mUnk_04 = 0;
     data_ov004_0216e3c4->mUnk_08 = 0;
@@ -59,13 +59,13 @@ void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
     char b0[0x40];
     char b1[0x40];
 
-    v1 = func_020c78f4(a0, "EBI", "/DogAcce/Lead.narc");
+    v1 = LoadArchiveToHeap(a0, "EBI", "/DogAcce/Lead.narc");
     snprintf(b0, 0x40, "%s:lead_a.nsbmd", "EBI");
     data_ov004_0216e3c4->mUnk_10 = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
     snprintf(b0, 0x40, "%s:lead_b.nsbmd", "EBI");
     data_ov004_0216e3c4->mUnk_14 = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
     ArchiveUnload(v1);
-    v1 = func_020c78f4(a0, "EBI", "/DogAcce/CollerA.narc");
+    v1 = LoadArchiveToHeap(a0, "EBI", "/DogAcce/CollerA.narc");
     snprintf(b1, 0x40, "%s:coller_a.nsbmd", "EBI");
     data_ov004_0216e3c4->mUnk_18 = func_020ca3a8(a0, ArchiveFileGetAddress(b1));
     ArchiveUnload(v1);

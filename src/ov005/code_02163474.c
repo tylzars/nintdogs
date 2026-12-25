@@ -163,7 +163,7 @@ void func_ov005_02163d34(struct ItemObject *a0) {
     func_02044980(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(v1->mUnk_00);
     func_02027658(v2, &b12);
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     v4 = VEC_Distance(&b0, &b12);
     v6 = func_02028120(v2);
     v4 -= MUL_FIXED12_ROUNDED(data_ov005_02165f1c, v6);
@@ -243,12 +243,12 @@ void func_ov005_021639d8(struct ItemObject *a0) {
     if ((v9->mUnk_82.mFlags & 1) != 0) {
         v10 = data_ov005_02165f10;
         if (v9->mUnk_94 > v10 || v9->mUnk_98 > v10) {
-            b48 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            b48 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             b60 = data_02159e94->mUnk_9c;
             v15 = func_ov005_02162878(&b48, &b60);
             func_ov005_021627bc(v15);
             if (v15 != 0) {
-                b72 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
+                b72 = data_02159e94->mUnk_1c->mUnk_00.mForward;
                 v18 = func_02028120(func_01ffdb08(GetGroomItemWork_inline(a0)->mUnk_00));
                 func_01ff832c(MUL_FIXED12_ROUNDED(data_ov005_02165f14, v18), &b72, &a0->mMotion.mPos, &b72);
                 v19 = v1->mUnk_04;

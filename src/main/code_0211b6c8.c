@@ -322,7 +322,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 if (UpdateButton(&scene->mButton) != NULL) {
                     if (scene->mExitButtonIndex == 0 && scene->mSavedSettings.mUnk_28 == 0 &&
                         (u32) ((s8) (scene->mSettings.mUnk_28 - 1) & 0xff) <= 1) {
-                        if (func_020c8d30() != 0 && func_020c0ab8() != 0) {
+                        if (IsMacAddressSet() != 0 && func_020c0ab8() != 0) {
                             func_020d2c64(0xb, 0x30a2, NULL, NULL, NULL);
                             scene->mNextState = 5;
                         } else {
@@ -333,7 +333,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         if ((scene->mExitButtonIndex == 0 && scene->mSettings.mUnk_28 == 0) ||
                             (scene->mExitButtonIndex == 1 && scene->mSavedSettings.mUnk_28 == 0)) {
                             func_020c0aec();
-                            data_02159e10.mUnk_02 = 0;
+                            gSystemFlags.mUnk_02 = 0;
                         }
                         scene->mNextState = 7;
                         func_0208ff8c(0x3d);
@@ -349,7 +349,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     scene->mSettings.mUnk_28 = 0;
                 } else {
                     func_020c0b00();
-                    data_02159e10.mUnk_02 = 1;
+                    gSystemFlags.mUnk_02 = 1;
                 }
                 scene->mNextState = 7;
                 func_0208ff8c(0x3d);

@@ -37,445 +37,450 @@
 #include "texture_pattern_anim_lookup.h"
 #include "sin_cos_table.h"
 
-s16 data_02142be8 = 0x1e;
-s32 data_02142bec = 0x15c;
-u8 data_02142bf0[8] = "Unknown";
-u8 data_02142bf8[8] = "Unknown";
+s16 gDefaultBlendFrameCount = 0x1e;
+s32 gDualScreenGap = 0x15c;
+u8 gDefaultModelResName[8] = "Unknown";
+u8 gEmptyModelResName[8] = "Unknown";
 
-void func_020ca388(void *a0) {
-    NNS_FndRemoveListObject(data_02159e28->mUnk_00, a0);
+void RemoveModelRes(void *modelRes) {
+    NNS_FndRemoveListObject(gG3dManager->mModelResList, modelRes);
 }
 
-void func_020ca368(void *a0) {
-    NNS_FndAppendListObject(data_02159e28->mUnk_00, a0);
+void AddModelRes(void *modelRes) {
+    NNS_FndAppendListObject(gG3dManager->mModelResList, modelRes);
 }
 
-void func_020ca2ec(void) {
-    NNSFndList *v1;
-    struct Unk020ca3a8 *v2;
-    NNSG3dResFileHeader *v3;
-    s32 v4;
+// Sets up each listed model resource once, unless it is marked to be skipped.
+void SetupModelResList(void) {
+    NNSFndList *list;
+    struct Unk020ca3a8 *modelRes;
+    NNSG3dResFileHeader *resource;
+    s32 flags;
 
-    v1 = data_02159e28->mUnk_00;
-    v2 = v1->mHead;
-    if (!v2) {
+    list = gG3dManager->mModelResList;
+    modelRes = list->mHead;
+    if (!modelRes) {
         return;
     }
     do {
-        v3 = v2->mUnk_08;
-        if (v3 != 0) {
-            v4 = v2->mUnk_04;
-            if ((v4 & 1) == 0 && (v4 & 2) == 0) {
-                NNS_G3dResDefaultSetup(v3);
-                v2->mUnk_04 |= 2;
+        resource = modelRes->mUnk_08;
+        if (resource != NULL) {
+            flags = modelRes->mUnk_04;
+            if ((flags & 1) == 0 && (flags & 2) == 0) {
+                NNS_G3dResDefaultSetup(resource);
+                modelRes->mUnk_04 |= 2;
             }
         }
-        v2 = NNS_FndGetNextListObject(v1, v2);
-    } while (v2);
+        modelRes = NNS_FndGetNextListObject(list, modelRes);
+    } while (modelRes);
 }
 
-void func_020ca2bc(struct Unk020ca3a8 *a0) {
-    a0->mUnk_00 = data_02142bf8;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    func_0200657c(&a0->mUnk_10);
+void InitModelRes(struct Unk020ca3a8 *modelRes) {
+    modelRes->mUnk_00 = gEmptyModelResName;
+    modelRes->mUnk_04 = 0;
+    modelRes->mUnk_06 = 0;
+    modelRes->mUnk_08 = NULL;
+    modelRes->mUnk_0c = NULL;
+    func_0200657c(&modelRes->mUnk_10);
 }
 
-struct Unk020ca3a8 *func_020ca23c(void *a0, NNSG3dResFileHeader *a1) {
-    struct Unk020ca3a8 *v1;
+struct Unk020ca3a8 *CreateModelRes(void *heap, NNSG3dResFileHeader *resource) {
+    struct Unk020ca3a8 *modelRes;
 
-    v1 = func_020038a8(a0, 0x18);
-    v1->mUnk_00 = data_02142bf0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    func_0200657c(&v1->mUnk_10);
-    v1->mUnk_08 = a1;
-    v1->mUnk_0c = 0;
-    if (a1 != 0) {
-        v1->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(a1));
+    modelRes = func_020038a8(heap, 0x18);
+    modelRes->mUnk_00 = gDefaultModelResName;
+    modelRes->mUnk_04 = 0;
+    modelRes->mUnk_06 = 0;
+    modelRes->mUnk_08 = NULL;
+    modelRes->mUnk_0c = NULL;
+    func_0200657c(&modelRes->mUnk_10);
+    modelRes->mUnk_08 = resource;
+    modelRes->mUnk_0c = NULL;
+    if (resource != NULL) {
+        modelRes->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(resource));
     }
-    return v1;
+    return modelRes;
 }
 
-void func_020ca1f8(struct Unk020ca3a8 *a0, NNSG3dResFileHeader *a1) {
-    a0->mUnk_08 = a1;
-    a0->mUnk_0c = 0;
-    if (a1 == 0) {
+void SetModelRes(struct Unk020ca3a8 *modelRes, NNSG3dResFileHeader *resource) {
+    modelRes->mUnk_08 = resource;
+    modelRes->mUnk_0c = NULL;
+    if (resource == NULL) {
         return;
     }
-    a0->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(a1));
+    modelRes->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(resource));
 }
 
-struct Unk0210efa4B *func_020ca148(s32 *a0, struct Unk020ca3a8 *a1, s32 a2) {
-    struct Unk0210efa4B *v1;
-    NNSG3dResMdl *v2;
-    NNSG3dResMdl *v3;
-    s32 v4;
-    struct Unk020ca148 *v5;
-    s16 v6;
-    struct Unk020ca148 *v7;
-    s32 v8;
+struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 unused) {
+    struct Unk0210efa4B *model;
+    NNSG3dResMdl *resMdl;
+    NNSG3dResMdl *nodeMdl;
+    s32 nodeCount;
+    struct Unk020ca148 *nodeAnims;
+    s16 i;
+    struct Unk020ca148 *nodeAnim;
+    s32 zero;
 
-    v1 = func_020038a8(a0, 0x64);
-    v1->mUnk_00 = a1;
-    v2 = 0;
-    if (a1 != 0) {
-        v2 = a1->mUnk_0c;
+    model = func_020038a8(heap, 0x64);
+    model->mUnk_00 = modelRes;
+    resMdl = NULL;
+    if (modelRes != NULL) {
+        resMdl = modelRes->mUnk_0c;
     }
-    NNS_G3dRenderObjInit(&v1->mUnk_04, v2);
-    v3 = 0;
-    v1->mUnk_58 = 0;
-    if (a1 != 0) {
-        v3 = a1->mUnk_0c;
+    NNS_G3dRenderObjInit(&model->mUnk_04, resMdl);
+    nodeMdl = NULL;
+    model->mUnk_58 = 0;
+    if (modelRes != NULL) {
+        nodeMdl = modelRes->mUnk_0c;
     }
-    v4 = v3->mInfo.mNumNode;
-    v5 = 0;
-    if (v4 > 0) {
-        v5 = func_020038a8(a0, (v4 * 0xc));
-        v6 = 0;
-        if (v4 > 0) {
-            v7 = v5;
-            v8 = 0;
+    nodeCount = nodeMdl->mInfo.mNumNode;
+    nodeAnims = NULL;
+    if (nodeCount > 0) {
+        nodeAnims = func_020038a8(heap, (nodeCount * 0xc));
+        i = 0;
+        if (nodeCount > 0) {
+            nodeAnim = nodeAnims;
+            zero = 0;
             do {
-                v7->mUnk_00 = 0;
-                v7->mUnk_04 = 0;
-                v6++;
-                v7->mUnk_08 = 0;
-                v7++;
-            } while (v6 < v4);
+                nodeAnim->mUnk_00 = NULL;
+                nodeAnim->mUnk_04 = NULL;
+                i++;
+                nodeAnim->mUnk_08 = NULL;
+                nodeAnim++;
+            } while (i < nodeCount);
         }
     }
-    v1->mUnk_5c = v5;
-    v1->mUnk_60 = 0;
-    return v1;
+    model->mUnk_5c = nodeAnims;
+    model->mUnk_60 = NULL;
+    return model;
 }
 
-static inline NNSG3dResMdl *func_020ca0b4_inline(struct Unk0210efa4B *a0) {
-    NNSG3dResMdl *v1;
+static inline NNSG3dResMdl *GetModelResMdl(struct Unk0210efa4B *model) {
+    NNSG3dResMdl *resMdl;
 
-    v1 = 0;
-    if (a0->mUnk_00) {
-        v1 = a0->mUnk_00->mUnk_0c;
+    resMdl = NULL;
+    if (model->mUnk_00) {
+        resMdl = model->mUnk_00->mUnk_0c;
     }
-    return v1;
+    return resMdl;
 }
 
-void func_020ca0b4(struct Unk0210efa4B *a0, struct Unk0207d42cB **a1) {
-    MtxFx43 *v1;
-    s32 v2;
+void InitBlendMtxs(struct Unk0210efa4B *model, struct Unk0207d42cB **heap) {
+    MtxFx43 *mtx;
+    s32 i;
 
-    a0->mUnk_60 = func_020038a8(a1, (func_020ca0b4_inline(a0)->mInfo.mNumNode * 0x30));
-    for (v2 = 0; v2 < func_020ca0b4_inline(a0)->mInfo.mNumNode; v2++) {
-        v1 = &a0->mUnk_60[v2];
-        MTX_Identity33_(&v1->mAxes);
-        v1->mRows[3].x = 0;
-        v1->mRows[3].y = 0;
-        v1->mRows[3].z = 0;
+    model->mUnk_60 = func_020038a8(heap, (GetModelResMdl(model)->mInfo.mNumNode * 0x30));
+    for (i = 0; i < GetModelResMdl(model)->mInfo.mNumNode; i++) {
+        mtx = &model->mUnk_60[i];
+        MTX_Identity33_(&mtx->mAxes);
+        mtx->mRows[3].x = 0;
+        mtx->mRows[3].y = 0;
+        mtx->mRows[3].z = 0;
     }
 }
 
-void func_020ca070(NNSG3dResFileHeader *a0, void *a1) {
-    NNSG3dResTex *v1;
+// Sets up the resource, then shrinks its block to drop the texture data.
+void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap) {
+    NNSG3dResTex *tex;
 
-    NNS_G3dResDefaultSetup(a0);
-    v1 = NNS_G3dGetTex(a0);
-    func_020036c0(a1, a0, (u8 *) v1 + v1->mTexInfo.mOfsTex - (u8 *) a0);
+    NNS_G3dResDefaultSetup(resource);
+    tex = NNS_G3dGetTex(resource);
+    func_020036c0(heap, resource, (u8 *) tex + tex->mTexInfo.mOfsTex - (u8 *) resource);
 }
 
-struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {
-    struct Unk020c9f94 *v1;
+struct LightNode *CreateLight(struct Unk0207d42cB **heap, s32 lightId) {
+    struct LightNode *light;
 
-    v1 = func_020038a8(a0, 0x30);
-    func_020ca530(&v1->mUnk_00, 2);
-    v1->mUnk_00.mUpdateCallback = (void (*)()) func_020c9f64;
-    v1->mUnk_00.mDrawCallback = 0;
-    func_0200657c(&v1->mUnk_1c);
-    v1->mUnk_24 = a1;
-    v1->mUnk_28 = 0x7fff;
-    v1->mUnk_2a = 0;
-    v1->mUnk_2c = -0x1000;
-    v1->mUnk_2e = 0;
-    return v1;
+    light = func_020038a8(heap, 0x30);
+    func_020ca530(&light->mNode, 2);
+    light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
+    light->mNode.mDrawCallback = NULL;
+    func_0200657c(&light->mUnk_1c);
+    light->mLightId = lightId;
+    light->mColor = 0x7fff;
+    light->mDirX = 0;
+    light->mDirY = -0x1000;
+    light->mDirZ = 0;
+    return light;
 }
 
-void func_020c9f94(struct Unk020c9f94 *a0, s32 a1) {
-    func_020ca530(&a0->mUnk_00, 2);
-    a0->mUnk_00.mUpdateCallback = (void (*)()) func_020c9f64;
-    a0->mUnk_00.mDrawCallback = 0;
-    func_0200657c(&a0->mUnk_1c);
-    a0->mUnk_24 = a1;
-    a0->mUnk_28 = 0x7fff;
-    a0->mUnk_2a = 0;
-    a0->mUnk_2c = -0x1000;
-    a0->mUnk_2e = 0;
+void InitLight(struct LightNode *light, s32 lightId) {
+    func_020ca530(&light->mNode, 2);
+    light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
+    light->mNode.mDrawCallback = NULL;
+    func_0200657c(&light->mUnk_1c);
+    light->mLightId = lightId;
+    light->mColor = 0x7fff;
+    light->mDirX = 0;
+    light->mDirY = -0x1000;
+    light->mDirZ = 0;
 }
 
-void func_020c9f64(struct Unk020c9f94 *a0) {
-    NNS_G3dGlbLightVector(a0->mUnk_24, a0->mUnk_2a, a0->mUnk_2c, a0->mUnk_2e);
-    NNS_G3dGlbLightColor(a0->mUnk_24, a0->mUnk_28);
+void UpdateLight(struct LightNode *light) {
+    NNS_G3dGlbLightVector(light->mLightId, light->mDirX, light->mDirY, light->mDirZ);
+    NNS_G3dGlbLightColor(light->mLightId, light->mColor);
 }
 
-void *func_020c9f38(struct Unk0207d42cB **a0) {
-    struct Unk020c9f38 *v1;
+void *CreateGroupNode(struct Unk0207d42cB **heap) {
+    struct GroupNode *group;
 
-    v1 = func_020038a8(a0, 0x24);
-    func_020ca530(&v1->mUnk_00, 4);
-    func_0200657c(&v1->mUnk_1c);
-    return v1;
+    group = func_020038a8(heap, 0x24);
+    func_020ca530(&group->mNode, 4);
+    func_0200657c(&group->mUnk_1c);
+    return group;
 }
 
-void func_020c9f18(void *a0) {
-    struct Unk020c9f38 *v1;
+void InitGroupNode(void *node) {
+    struct GroupNode *group;
 
-    v1 = a0;
-    func_020ca530(&v1->mUnk_00, 4);
-    func_0200657c(&v1->mUnk_1c);
+    group = node;
+    func_020ca530(&group->mNode, 4);
+    func_0200657c(&group->mUnk_1c);
 }
 
-void func_020c9e1c(struct Unk020c9e1c *a0) {
-    Vec3 *v1;
-    Vec3 *v2;
+void InitCamera(struct Camera *camera) {
+    Vec3 *forward;
+    Vec3 *side;
 
-    func_020ca530(&a0->mUnk_00, 1);
-    a0->mUnk_00.mUpdateCallback = (void (*)()) func_020c9c4c;
-    a0->mUnk_00.mDrawCallback = 0;
-    func_0200657c(&a0->mUnk_1c);
-    a0->mUnk_24 = 0;
-    a0->mUnk_26 = 0;
-    a0->mUnk_28 = 0;
-    a0->mUnk_2a = 0;
-    a0->mUnk_2c = 0x100;
-    a0->mUnk_2e = 0xc0;
-    a0->mUnk_30.x = 0;
-    a0->mUnk_30.y = 0;
-    a0->mUnk_30.z = 0x5000;
-    a0->mUnk_3c.x = 0;
-    a0->mUnk_3c.y = 0;
-    a0->mUnk_3c.z = 0;
-    VEC_Subtract(&a0->mUnk_3c, &a0->mUnk_30, &a0->mUnk_48);
-    v1 = &a0->mUnk_48;
-    func_02006a20(v1, v1);
-    a0->mUnk_54.x = 0;
-    a0->mUnk_54.y = 0x1000;
-    a0->mUnk_54.z = 0;
-    VEC_CrossProduct(&a0->mUnk_54, &a0->mUnk_48, &a0->mUnk_60);
-    v2 = &a0->mUnk_60;
-    func_02006a20(v2, v2);
-    a0->mUnk_6c = FX_SinCosTable_[0x2aa];
-    a0->mUnk_6e = FX_SinCosTable_[0x2ab];
-    a0->mUnk_70 = (a0->mUnk_2c << 0xc) / a0->mUnk_2e;
-    a0->mUnk_74 = 0x1000;
-    a0->mUnk_78 = 0x190000;
+    func_020ca530(&camera->mNode, 1);
+    camera->mNode.mUpdateCallback = (void (*)()) UpdateCamera;
+    camera->mNode.mDrawCallback = NULL;
+    func_0200657c(&camera->mUnk_1c);
+    camera->mDualScreen = 0;
+    camera->mScreenHalfBits = 0;
+    camera->mUnk_28 = 0;
+    camera->mUnk_2a = 0;
+    camera->mViewWidth = 0x100;
+    camera->mViewHeight = 0xc0;
+    camera->mPos.x = 0;
+    camera->mPos.y = 0;
+    camera->mPos.z = 0x5000;
+    camera->mTarget.x = 0;
+    camera->mTarget.y = 0;
+    camera->mTarget.z = 0;
+    VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
+    forward = &camera->mForward;
+    func_02006a20(forward, forward);
+    camera->mUp.x = 0;
+    camera->mUp.y = 0x1000;
+    camera->mUp.z = 0;
+    VEC_CrossProduct(&camera->mUp, &camera->mForward, &camera->mSide);
+    side = &camera->mSide;
+    func_02006a20(side, side);
+    camera->mFovSin = FX_SinCosTable_[0x2aa];
+    camera->mFovCos = FX_SinCosTable_[0x2ab];
+    camera->mAspect = (camera->mViewWidth << 0xc) / camera->mViewHeight;
+    camera->mNear = 0x1000;
+    camera->mFar = 0x190000;
 }
 
-struct Unk020c9e1c *func_020c9dfc(struct Unk0207d42cB **a0) {
-    struct Unk020c9e1c *v1;
+struct Camera *CreateCamera(struct Unk0207d42cB **heap) {
+    struct Camera *camera;
 
-    v1 = func_020038a8(a0, 0x7c);
-    func_020c9e1c(v1);
-    return v1;
+    camera = func_020038a8(heap, 0x7c);
+    InitCamera(camera);
+    return camera;
 }
 
-void func_020c9c4c(void *a0) {
-    struct Unk020c9e1c *v1;
-    s32 v2;
+void UpdateCamera(void *node) {
+    struct Camera *camera;
+    s32 gap;
 
-    v1 = a0;
-    if (v1->mUnk_24 == 1) {
-        v1->mUnk_70 = FX_Div((v1->mUnk_2c << 0xc) / v1->mUnk_2e, data_02142bec + 0x2000);
+    camera = node;
+    if (camera->mDualScreen == 1) {
+        camera->mAspect = FX_Div((camera->mViewWidth << 0xc) / camera->mViewHeight, gDualScreenGap + 0x2000);
     }
-    SetCameraProjection(v1->mUnk_6c, v1->mUnk_6e, v1->mUnk_70, v1->mUnk_74, v1->mUnk_78);
-    SetCameraLookAt(&v1->mUnk_30, &v1->mUnk_54, &v1->mUnk_3c);
-    if (v1->mUnk_24 != 1) {
+    SetCameraProjection(camera->mFovSin, camera->mFovCos, camera->mAspect, camera->mNear, camera->mFar);
+    SetCameraLookAt(&camera->mPos, &camera->mUp, &camera->mTarget);
+    if (camera->mDualScreen != 1) {
         return;
     }
-    if (v1->mUnk_26 & 1) {
-        v2 = data_02142bec;
-        NNS_G3dGlb.mProjMtx.mRows[1].y = MUL_FIXED12_ROUNDED(NNS_G3dGlb.mProjMtx.mRows[1].y, v2 + 0x2000);
-        NNS_G3dGlb.mProjMtx.mRows[2].y = FX_Div(v2 + 0x1000, v2 - 0x1000);
+    if (camera->mScreenHalfBits & 1) {
+        gap = gDualScreenGap;
+        NNS_G3dGlb.mProjMtx.mRows[1].y = MUL_FIXED12_ROUNDED(NNS_G3dGlb.mProjMtx.mRows[1].y, gap + 0x2000);
+        NNS_G3dGlb.mProjMtx.mRows[2].y = FX_Div(gap + 0x1000, gap - 0x1000);
     } else {
-        v2 = data_02142bec;
-        NNS_G3dGlb.mProjMtx.mRows[1].y = MUL_FIXED12_ROUNDED(NNS_G3dGlb.mProjMtx.mRows[1].y, v2 + 0x2000);
-        NNS_G3dGlb.mProjMtx.mRows[2].y = FX_Div(v2 + 0x1000, 0x1000 - v2);
+        gap = gDualScreenGap;
+        NNS_G3dGlb.mProjMtx.mRows[1].y = MUL_FIXED12_ROUNDED(NNS_G3dGlb.mProjMtx.mRows[1].y, gap + 0x2000);
+        NNS_G3dGlb.mProjMtx.mRows[2].y = FX_Div(gap + 0x1000, 0x1000 - gap);
     }
 }
 
-void func_020c9bf0(struct Unk021555f4 *a0, void *a1, Vec3 *a2) {
-    Vec3 b0;
+// Turns a world position into camera space.
+void ComputeViewPos(struct Unk021555f4 *camera, void *point, Vec3 *viewPos) {
+    Vec3 offset;
 
-    VEC_Subtract(a1, &a0->mUnk_00.mUnk_30, &b0);
-    a2->x = VEC_DotProduct(&b0, &a0->mUnk_00.mUnk_60);
-    a2->y = VEC_DotProduct(&b0, &a0->mUnk_00.mUnk_54);
-    a2->z = VEC_DotProduct(&b0, &a0->mUnk_00.mUnk_48);
+    VEC_Subtract(point, &camera->mUnk_00.mPos, &offset);
+    viewPos->x = VEC_DotProduct(&offset, &camera->mUnk_00.mSide);
+    viewPos->y = VEC_DotProduct(&offset, &camera->mUnk_00.mUp);
+    viewPos->z = VEC_DotProduct(&offset, &camera->mUnk_00.mForward);
 }
 
-void func_020c9ad4(struct Unk020c9990X *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    Vec3 *v9;
-    Vec3 *v10;
+// Places the camera around its target from distance, pitch and yaw.
+void UpdateOrbitCamera(struct OrbitCamera *camera) {
+    s32 pitchIndex;
+    s32 distance;
+    s32 yawIndex;
+    s32 cosPitch;
+    s32 flatDistance;
+    s32 sinYaw;
+    s32 sinPitch;
+    s32 cosYaw;
+    Vec3 *forward;
+    Vec3 *side;
 
-    v1 = a0->mUnk_80 >> 4 << 1;
-    v2 = a0->mUnk_7c;
-    v3 = a0->mUnk_82 >> 4 << 1;
-    v4 = FX_SinCosTable_[v1 + 1];
-    v5 = MUL_FIXED12_ROUNDED(v2, v4);
-    v6 = FX_SinCosTable_[v3];
-    a0->mUnk_00.mUnk_30.x = a0->mUnk_00.mUnk_3c.x + MUL_FIXED12_ROUNDED(v5, v6);
-    v7 = FX_SinCosTable_[v1];
-    a0->mUnk_00.mUnk_30.y = a0->mUnk_00.mUnk_3c.y + MUL_FIXED12_ROUNDED(v2, v7);
-    v8 = FX_SinCosTable_[v3 + 1];
-    a0->mUnk_00.mUnk_30.z = a0->mUnk_00.mUnk_3c.z + MUL_FIXED12_ROUNDED(v5, v8);
-    VEC_Subtract(&a0->mUnk_00.mUnk_3c, &a0->mUnk_00.mUnk_30, &a0->mUnk_00.mUnk_48);
-    v9 = &a0->mUnk_00.mUnk_48;
-    func_02006a20(v9, v9);
-    VEC_CrossProduct(&a0->mUnk_00.mUnk_54, &a0->mUnk_00.mUnk_48, &a0->mUnk_00.mUnk_60);
-    v10 = &a0->mUnk_00.mUnk_60;
-    func_02006a20(v10, v10);
-    func_020c9c4c(a0);
+    pitchIndex = camera->mPitch >> 4 << 1;
+    distance = camera->mDistance;
+    yawIndex = camera->mYaw >> 4 << 1;
+    cosPitch = FX_SinCosTable_[pitchIndex + 1];
+    flatDistance = MUL_FIXED12_ROUNDED(distance, cosPitch);
+    sinYaw = FX_SinCosTable_[yawIndex];
+    camera->mCamera.mPos.x = camera->mCamera.mTarget.x + MUL_FIXED12_ROUNDED(flatDistance, sinYaw);
+    sinPitch = FX_SinCosTable_[pitchIndex];
+    camera->mCamera.mPos.y = camera->mCamera.mTarget.y + MUL_FIXED12_ROUNDED(distance, sinPitch);
+    cosYaw = FX_SinCosTable_[yawIndex + 1];
+    camera->mCamera.mPos.z = camera->mCamera.mTarget.z + MUL_FIXED12_ROUNDED(flatDistance, cosYaw);
+    VEC_Subtract(&camera->mCamera.mTarget, &camera->mCamera.mPos, &camera->mCamera.mForward);
+    forward = &camera->mCamera.mForward;
+    func_02006a20(forward, forward);
+    VEC_CrossProduct(&camera->mCamera.mUp, &camera->mCamera.mForward, &camera->mCamera.mSide);
+    side = &camera->mCamera.mSide;
+    func_02006a20(side, side);
+    UpdateCamera(camera);
 }
 
-struct Unk020c9990X *func_020c9990(s32 *a0) {
-    struct Unk020c9990X *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    Vec3 *v10;
-    Vec3 *v11;
+struct OrbitCamera *CreateOrbitCamera(s32 *heap) {
+    struct OrbitCamera *camera;
+    s32 pitchIndex;
+    s32 yawIndex;
+    s32 distance;
+    s32 cosPitch;
+    s32 flatDistance;
+    s32 sinYaw;
+    s32 sinPitch;
+    s32 cosYaw;
+    Vec3 *forward;
+    Vec3 *side;
 
-    v1 = func_020038a8(a0, 0x84);
-    func_020c9e1c(&v1->mUnk_00);
-    func_020ca4b0(&v1->mUnk_00.mUnk_00, func_020c9ad4);
-    v1->mUnk_7c = 0x5000;
-    v1->mUnk_80 = 0x600;
-    v1->mUnk_82 = 0;
-    v2 = v1->mUnk_80 >> 4 << 1;
-    v3 = v1->mUnk_82 >> 4 << 1;
-    v4 = v1->mUnk_7c;
-    v5 = FX_SinCosTable_[v2 + 1];
-    v6 = MUL_FIXED12_ROUNDED(v4, v5);
-    v7 = FX_SinCosTable_[v3];
-    v1->mUnk_00.mUnk_30.x = v1->mUnk_00.mUnk_3c.x + MUL_FIXED12_ROUNDED(v6, v7);
-    v8 = FX_SinCosTable_[v2];
-    v1->mUnk_00.mUnk_30.y = v1->mUnk_00.mUnk_3c.y + MUL_FIXED12_ROUNDED(v4, v8);
-    v9 = FX_SinCosTable_[v3 + 1];
-    v1->mUnk_00.mUnk_30.z = v1->mUnk_00.mUnk_3c.z + MUL_FIXED12_ROUNDED(v6, v9);
-    VEC_Subtract(&v1->mUnk_00.mUnk_3c, &v1->mUnk_00.mUnk_30, &v1->mUnk_00.mUnk_48);
-    v10 = &v1->mUnk_00.mUnk_48;
-    func_02006a20(v10, v10);
-    VEC_CrossProduct(&v1->mUnk_00.mUnk_54, &v1->mUnk_00.mUnk_48, &v1->mUnk_00.mUnk_60);
-    v11 = &v1->mUnk_00.mUnk_60;
-    func_02006a20(v11, v11);
-    return v1;
+    camera = func_020038a8(heap, 0x84);
+    InitCamera(&camera->mCamera);
+    func_020ca4b0(&camera->mCamera.mNode, UpdateOrbitCamera);
+    camera->mDistance = 0x5000;
+    camera->mPitch = 0x600;
+    camera->mYaw = 0;
+    pitchIndex = camera->mPitch >> 4 << 1;
+    yawIndex = camera->mYaw >> 4 << 1;
+    distance = camera->mDistance;
+    cosPitch = FX_SinCosTable_[pitchIndex + 1];
+    flatDistance = MUL_FIXED12_ROUNDED(distance, cosPitch);
+    sinYaw = FX_SinCosTable_[yawIndex];
+    camera->mCamera.mPos.x = camera->mCamera.mTarget.x + MUL_FIXED12_ROUNDED(flatDistance, sinYaw);
+    sinPitch = FX_SinCosTable_[pitchIndex];
+    camera->mCamera.mPos.y = camera->mCamera.mTarget.y + MUL_FIXED12_ROUNDED(distance, sinPitch);
+    cosYaw = FX_SinCosTable_[yawIndex + 1];
+    camera->mCamera.mPos.z = camera->mCamera.mTarget.z + MUL_FIXED12_ROUNDED(flatDistance, cosYaw);
+    VEC_Subtract(&camera->mCamera.mTarget, &camera->mCamera.mPos, &camera->mCamera.mForward);
+    forward = &camera->mCamera.mForward;
+    func_02006a20(forward, forward);
+    VEC_CrossProduct(&camera->mCamera.mUp, &camera->mCamera.mForward, &camera->mCamera.mSide);
+    side = &camera->mCamera.mSide;
+    func_02006a20(side, side);
+    return camera;
 }
 
-void func_020c9820(void *a0) {
-    struct Unk020c93d4 *v5;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+// Steps the frame and handles either end by the play mode.
+void AdvanceAnimFrame(void *object) {
+    struct Unk020c93d4 *anim;
+    s32 start;
+    s32 end;
+    s32 startFrame;
+    s32 endFrame;
 
-    v5 = a0;
-    v1 = v5->mUnk_02;
-    v2 = v5->mUnk_04;
-    v5->mUnk_01 = 0;
-    v3 = v1 << 0xc;
-    v4 = v2 << 0xc;
-    v5->mUnk_0c += v5->mUnk_08;
-    switch (v5->mUnk_00) {
+    anim = object;
+    start = anim->mUnk_02;
+    end = anim->mUnk_04;
+    anim->mUnk_01 = 0;
+    startFrame = start << 0xc;
+    endFrame = end << 0xc;
+    anim->mUnk_0c += anim->mUnk_08;
+    switch (anim->mUnk_00) {
         case 1:
-            if (v5->mUnk_0c < v3) {
-                v5->mUnk_0c = v3;
-                v5->mUnk_08 = 0;
-                v5->mUnk_01 |= 1;
+            if (anim->mUnk_0c < startFrame) {
+                anim->mUnk_0c = startFrame;
+                anim->mUnk_08 = 0;
+                anim->mUnk_01 |= 1;
             }
-            if (v5->mUnk_0c >= v4) {
-                v5->mUnk_0c = v4 - 1;
-                v5->mUnk_08 = 0;
-                v5->mUnk_01 |= 1;
+            if (anim->mUnk_0c >= endFrame) {
+                anim->mUnk_0c = endFrame - 1;
+                anim->mUnk_08 = 0;
+                anim->mUnk_01 |= 1;
             }
             break;
         case 0:
-            if (v5->mUnk_0c < v3) {
-                v5->mUnk_0c += v4;
-                v5->mUnk_01 |= 2;
+            if (anim->mUnk_0c < startFrame) {
+                anim->mUnk_0c += endFrame;
+                anim->mUnk_01 |= 2;
             }
-            if (v5->mUnk_0c >= v4) {
-                v5->mUnk_0c -= v4;
-                v5->mUnk_01 |= 2;
+            if (anim->mUnk_0c >= endFrame) {
+                anim->mUnk_0c -= endFrame;
+                anim->mUnk_01 |= 2;
             }
             break;
         case 2:
-            if (v5->mUnk_0c < v3) {
-                v5->mUnk_0c = v3;
-                v5->mUnk_08 = 0;
-                v5->mUnk_01 |= 1;
+            if (anim->mUnk_0c < startFrame) {
+                anim->mUnk_0c = startFrame;
+                anim->mUnk_08 = 0;
+                anim->mUnk_01 |= 1;
             }
-            if (v5->mUnk_0c >= v4) {
-                v5->mUnk_0c = v3;
-                v5->mUnk_08 = 0;
-                v5->mUnk_01 |= 1;
+            if (anim->mUnk_0c >= endFrame) {
+                anim->mUnk_0c = startFrame;
+                anim->mUnk_08 = 0;
+                anim->mUnk_01 |= 1;
             }
             break;
     }
 }
 
-static inline NNSG3dAnmObj *func_020c9720_inline(struct Unk0207d42cB **a0, NNSG3dRenderObj *a1) {
-    NNSG3dAnmObj *v1;
-    u32 v2;
-    vu32 b0;
+static inline NNSG3dAnmObj *AllocJointAnmObj(struct Unk0207d42cB **heap, NNSG3dRenderObj *renderObj) {
+    NNSG3dAnmObj *anmObj;
+    u32 size;
+    vu32 zero;
 
-    v1 = 0;
-    if (a1->mResMdl) {
-        v2 = ((a1->mResMdl->mInfo.mNumNode << 1) + 0x1c & ~3);
-        v1 = func_020038a8(a0, v2);
-        b0 = 0;
-        MIi_CpuClear32(b0, v1, v2);
+    anmObj = NULL;
+    if (renderObj->mResMdl) {
+        size = ((renderObj->mResMdl->mInfo.mNumNode << 1) + 0x1c & ~3);
+        anmObj = func_020038a8(heap, size);
+        zero = 0;
+        MIi_CpuClear32(zero, anmObj, size);
     }
-    return v1;
+    return anmObj;
 }
 
-static inline void func_020c9720_inline2(struct Unk020c95fcV *a0, NNSG3dRenderObj *a1, NNSG3dAnmObj *a2) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = data_02142be8;
-    a0->mUnk_06 = data_02142be8;
-    a0->mUnk_08 = 0x1000;
-    a0->mUnk_0c = a1;
-    a0->mUnk_10 = a2;
-    a0->mUnk_14.mUnk_00 = 0;
-    a0->mUnk_14.mUnk_01 = 0;
-    a0->mUnk_14.mUnk_02 = 0;
-    a0->mUnk_14.mFrameCount = 0;
-    a0->mUnk_14.mUnk_06 = 0;
-    a0->mUnk_14.mUnk_08 = 0x1000;
-    a0->mUnk_14.mFrameIndex = 0;
+static inline void InitNsbcaAnim(struct Unk020c95fcV *anim, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj) {
+    anim->mUnk_00 = 0;
+    anim->mUnk_04 = gDefaultBlendFrameCount;
+    anim->mUnk_06 = gDefaultBlendFrameCount;
+    anim->mUnk_08 = 0x1000;
+    anim->mUnk_0c = renderObj;
+    anim->mUnk_10 = anmObj;
+    anim->mUnk_14.mUnk_00 = 0;
+    anim->mUnk_14.mUnk_01 = 0;
+    anim->mUnk_14.mUnk_02 = 0;
+    anim->mUnk_14.mFrameCount = 0;
+    anim->mUnk_14.mUnk_06 = 0;
+    anim->mUnk_14.mUnk_08 = 0x1000;
+    anim->mUnk_14.mFrameIndex = 0;
 }
 
-struct Unk020c95fcV *func_020c9720(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2) {
-    struct Unk020c95fcV *v1;
-    NNSG3dAnmObj *v2;
-    s16 v3;
+struct Unk020c95fcV *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
+    struct Unk020c95fcV *anims;
+    NNSG3dAnmObj *anmObj;
+    s16 i;
 
-    v1 = func_020038a8(a0, (a1 * 0x24));
-    for (v3 = 0; v3 < a1; v3++) {
-        v2 = func_020c9720_inline(a0, a2);
-        func_020c9720_inline2(&v1[v3], a2, v2);
+    anims = func_020038a8(heap, (count * 0x24));
+    for (i = 0; i < count; i++) {
+        anmObj = AllocJointAnmObj(heap, renderObj);
+        InitNsbcaAnim(&anims[i], renderObj, anmObj);
     }
-    return v1;
+    return anims;
 }

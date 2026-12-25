@@ -38,7 +38,7 @@ struct Unk02114820 {
 struct Unk0215a074B {
     /* 000 */ s16 mUnk_00;
     /* 002 */ s16 mUnk_02;
-    /* 004 */ struct Unk020c9f38 mUnk_04;
+    /* 004 */ struct GroupNode mUnk_04;
     /* 028 */ s32 *mUnk_28;
     /* 02c */ void (*mUnk_2c)();
     /* 030 */ struct Unk02087e90 mUnk_30[3];

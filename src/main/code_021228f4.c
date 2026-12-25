@@ -90,7 +90,7 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
 
     self->mUnk_08 = 0;
     LoadConsoleArchive(0x16);
-    func_020c6c18(GetConsoleArchiveHeap(), profile->mUnk_00.mUnk_58B, &ownerIcon);
+    LoadOwnerIconImage(GetConsoleArchiveHeap(), profile->mUnk_00.mUnk_58B, &ownerIcon);
     rects = FindConsoleFile(0x16, "/friendInfo.bnbl");
     cellLayout = FindConsoleFile(0x16, "/friendInfo.bncl");
     nceData = FindConsoleFile(0x16, "/fs_friendInfo_obj.nce.bncd");
@@ -148,7 +148,7 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     QueueCellImageUpload(2, 5, 0xa, ownerIcon.mCellLayout, ownerIcon.mNceData, ownerIcon.mPalette, 0, 0);
     for (i = 0; i < 3; i++) {
         if (dogs[i] != NULL) {
-            func_020c6a7c(GetConsoleArchiveHeap(), dogs[i]->mBreed, dogs[i]->mVariant, &dogIcon);
+            LoadDogIconImage(GetConsoleArchiveHeap(), dogs[i]->mBreed, dogs[i]->mVariant, &dogIcon);
             QueueCellImageUpload(2, gFriendDogCellIds[i], i + 0xb, dogIcon.mCellLayout, dogIcon.mNceData,
                                  dogIcon.mPalette, 0, 0);
         }
@@ -235,7 +235,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             }
             if (enterDone != 0) {
                 scene->mNextState = FRIEND_INFO_STATE_MAIN;
-                if (func_020c8cb8(&func_020cd9cc(*friendIndex)->mUnk_00.mUnk_00) != 0) {
+                if (IsLastProfileId(&func_020cd9cc(*friendIndex)->mUnk_00.mUnk_00) != 0) {
                     func_02088e78();
                 }
             }

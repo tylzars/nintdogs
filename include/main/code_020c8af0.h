@@ -8,84 +8,84 @@
 
 struct Unk0207d42cB;
 struct Unk020c8d14;
-struct Unk020c90bc;
+struct View3dParams;
 struct ObjectNode;
-struct Unk020c9250;
-struct Unk020c9250B;
+struct PolygonIdRangeTable;
+struct PolygonIdRange;
 struct Unk020c93d4;
 struct Unk020c95fcV;
 struct Unk020ca3a8;
-struct Unk020ca6f4;
+struct View3d;
 struct Unk0213cc90;
 struct Unk02159e0c;
-struct Unk02159e10;
-struct Unk02159e28;
+struct SystemFlags;
+struct G3dManager;
 
-struct Unk020c90bc {
-    /* 0 */ u16 mUnk_00;
+struct View3dParams {
+    /* 0 */ u16 mLightCount;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ struct ObjectNode *(*mUnk_04)();
-    /* 8 */ struct ObjectNode *(*mUnk_08)();
+    /* 4 */ struct ObjectNode *(*mCameraCallback)();
+    /* 8 */ struct ObjectNode *(*mLightCallback)();
 };
 
-struct Unk020c9250B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ u8 mUnk_02;
+struct PolygonIdRange {
+    /* 0 */ u8 mFirstId;
+    /* 1 */ u8 mNextIndex;
+    /* 2 */ u8 mCount;
     /* 3 */ u8 mUnk_03;
 };
 
-struct Unk020c9250 {
-    /* 0 */ struct Unk020c9250B mUnk_00[1];
+struct PolygonIdRangeTable {
+    /* 0 */ struct PolygonIdRange mRanges[1];
 };
 
-struct Unk020ca6f4 {
-    /* 00 */ struct ObjectNode mUnk_00;
+struct View3d {
+    /* 00 */ struct ObjectNode mNode;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ s32 mUnk_20;
-    /* 24 */ NNSFndList mUnk_24;
-    /* 30 */ NNSFndList mUnk_30;
-    /* 3c */ NNSFndList mUnk_3c;
+    /* 24 */ NNSFndList mCameraList;
+    /* 30 */ NNSFndList mLightList;
+    /* 3c */ NNSFndList mNodeList;
 };
 
-struct Unk02159e10 {
-    /* 0 */ u16 mUnk_00;
+struct SystemFlags {
+    /* 0 */ u16 mPrintFlags;
     /* 2 */ s16 mUnk_02;
     /* 4 */ u16 mUnk_04;
 };
 
-struct Unk02159e28 {
-    /* 00 */ NNSFndList *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk020c9250 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+struct G3dManager {
+    /* 00 */ NNSFndList *mModelResList;
+    /* 04 */ s32 mPolygonIdRangeCount;
+    /* 08 */ struct PolygonIdRangeTable *mPolygonIdRanges;
+    /* 0c */ s32 mTexVramRanges;
     /* 10 */ u8 pad_10[0x24];
-    /* 34 */ u32 mUnk_34[2];
-    /* 3c */ struct Unk020ca3a8 *mUnk_3c;
-    /* 40 */ struct Unk020ca3a8 *mUnk_40;
+    /* 34 */ u32 mPlttVramRange[2];
+    /* 3c */ struct Unk020ca3a8 *mColAModel;
+    /* 40 */ struct Unk020ca3a8 *mColBModel;
 };
 
-extern struct Unk02159e0c *data_02159e0c;
-extern struct Unk02159e10 data_02159e10;
-extern struct Unk020c8d14 data_02159e18;
-extern void (*data_02159e20)(struct NNSG3dRS *, u32);
-extern struct Unk02159e28 *data_02159e28;
-struct Unk027c0860 {
-    /* 000 */ u32 mUnk_00;
-    /* 004 */ u32 mUnk_04[0xc0];
+extern struct Unk02159e0c *gModelLoader;
+extern struct SystemFlags gSystemFlags;
+extern struct Unk020c8d14 gLastProfileId;
+extern void (*gSavedNodeDescFunc)(struct NNSG3dRS *, u32);
+extern struct G3dManager *gG3dManager;
+struct GeBuffer {
+    /* 000 */ u32 mCount;
+    /* 004 */ u32 mData[0xc0];
 };
 
-extern struct Unk027c0860 data_027c0860[];
+extern struct GeBuffer gGeBuffer[];
 
-void func_020c8af0(struct Unk02159e0c *a0);
-struct Unk02159e0c *func_020c8b58(void *a0);
-void func_020c8c80(void);
-s32 func_020c8cb8(struct Unk020c8d14 *a0);
-void func_020c8d14(struct Unk020c8d14 *a0);
-s32 func_020c8d30(void);
-void func_020c8d3c(void *a0);
-void func_020c8d48(u8 *a0);
-void func_020c8e10(u8 *a0);
-void func_020c9060(void);
-void *func_020c90bc(struct Unk0207d42cB **a0, struct Unk020c90bc *a1);
-void func_020c9154(struct Unk020c90bc *a0);
+void ReleaseModelLoader(struct Unk02159e0c *loader);
+struct Unk02159e0c *CreateModelLoader(void *heap);
+void ReadModelHeapFreeSize(void);
+BOOL IsLastProfileId(struct Unk020c8d14 *profileId);
+void SetLastProfileId(struct Unk020c8d14 *profileId);
+BOOL IsMacAddressSet(void);
+void ReadSystemIniWrapper(void *text);
+void ReadSystemIni(u8 *text);
+void ReadSystemIniLine(u8 *line);
+void InitSystemGlobals(void);
+void *CreateView3d(struct Unk0207d42cB **heap, struct View3dParams *params);
+void InitView3dParams(struct View3dParams *params);

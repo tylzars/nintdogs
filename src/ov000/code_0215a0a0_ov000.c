@@ -47,7 +47,7 @@
 #include "registers.h"
 
 struct DualOamBuffers *gShopOamBuffers;
-struct Unk020ca6f4 *gShopScene;
+struct View3d *gShopScene;
 
 void NopShopCallback3(void) {}
 
@@ -77,15 +77,15 @@ struct Unk0200562c *CreateShopDisplay(struct Unk0207d42cB **heap) {
 
 void InitShopScreen(s32 shopKind) {
     void *heap;
-    struct Unk020ca6f4 *scene;
-    struct Unk020c9e1c *camera;
+    struct View3d *scene;
+    struct Camera *camera;
     Vec3 *target;
     Vec3 *position;
     Vec3 *direction;
-    struct Unk020ca6f4 *sceneAgain;
+    struct View3d *sceneAgain;
     struct DualOamBuffers *oam;
     struct Unk020068b4Z heapGroup;
-    struct Unk020c90bc sceneParams;
+    struct View3dParams sceneParams;
 
     heap = func_02002e48(func_02002e50());
     heapGroup.mUnk_00 = 0xff;
@@ -99,24 +99,24 @@ void InitShopScreen(s32 shopKind) {
     func_020042d8(CreateShopDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
     func_020d44f4();
-    func_020c9304(heap);
-    func_020c9154(&sceneParams);
+    InitG3dManager(heap);
+    InitView3dParams(&sceneParams);
     func_02112170(2);
-    sceneParams.mUnk_00 = 3;
-    sceneParams.mUnk_08 = (struct ObjectNode * (*) ()) func_02112180;
-    scene = func_020c90bc(heap, &sceneParams);
+    sceneParams.mLightCount = 3;
+    sceneParams.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
+    scene = CreateView3d(heap, &sceneParams);
     gShopScene = scene;
     camera = func_020ca604(scene);
-    target = &camera->mUnk_3c;
-    camera->mUnk_3c.x = 0;
+    target = &camera->mTarget;
+    camera->mTarget.x = 0;
     target->y = 0;
     target->z = 0;
-    camera->mUnk_30.x = 0;
-    position = &camera->mUnk_30;
+    camera->mPos.x = 0;
+    position = &camera->mPos;
     position->y = 0;
     position->z = 0x7000;
-    VEC_Subtract(target, position, &camera->mUnk_48);
-    direction = &camera->mUnk_48;
+    VEC_Subtract(target, position, &camera->mForward);
+    direction = &camera->mForward;
     func_02006a20(direction, direction);
     sceneAgain = gShopScene;
     gShopScene = sceneAgain;
@@ -214,10 +214,10 @@ s32 RunShopScreen(s32 shopKind) {
     func_02003aa0(UpdateShopWhileFading, DrawShopWhileFading);
     ReleaseItemView3d();
     func_020075a4();
-    func_020c92d8();
+    ReleaseG3dManager();
     func_02004270();
     func_02006894();
-    func_020c7740();
+    ReleaseSceneDirArchive();
     func_020cbd60();
     func_020d08ac();
     func_020f9a28();

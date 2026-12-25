@@ -96,7 +96,7 @@ struct Unkov006_02160774_109 {
 
 struct Unkov006_02164260 {
     /* 00 */ s32 *mUnk_00;
-    /* 04 */ struct Unk020c9f38 mUnk_04;
+    /* 04 */ struct GroupNode mUnk_04;
     /* 28 */ FSArchive *mUnk_28;
     /* 2c */ struct Unkov006_02160774_109 *mUnk_2c[5][15];
 };

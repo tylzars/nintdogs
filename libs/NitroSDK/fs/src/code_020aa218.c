@@ -1619,7 +1619,7 @@ void func_020ab804(struct ItemObject *a0) {
 
     func_02044980(a0->mStatus.mUnk_10);
     v1 = a0->mWork;
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     SetVec3_inline(&a0->mMotion.mPos, b0.x / 2, 0xfffffe66, b0.z / 2);
     func_020a7470(a0);
     func_020a7fdc(a0, &a0->mMotion.mRotation);

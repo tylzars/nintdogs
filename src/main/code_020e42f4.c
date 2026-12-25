@@ -203,7 +203,7 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     v5 = data_02159e74->mUnk_1c;
     if (v5->mUnk_26b8.mUnk_4e30 != 0) {
         v6 = data_02154224;
-        func_020c8d14(&func_020e5634(v5)->mUnk_00.mUnk_00);
+        SetLastProfileId(&func_020e5634(v5)->mUnk_00.mUnk_00);
         func_020e55fc(v6, v5);
         func_02088f90();
     }
@@ -378,7 +378,7 @@ void func_020e4538(struct Unk020e4538 *a0) {
             }
             a0->mUnk_04 = 1;
             a0->mUnk_0c = 1;
-            if (data_02159e10.mUnk_02 == 0) {
+            if (gSystemFlags.mUnk_02 == 0) {
                 return;
             }
             func_020c0b00();

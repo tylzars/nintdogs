@@ -45,7 +45,7 @@ void func_ov003_021888ec(struct DogObject *a0, s32 a1, s32 a2) {
     Vec3 b92;
     Vec3 b104;
 
-    b8 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    b8 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     func_020dc53c(data_0214da80, &b20, &a0->mUnk_2dc);
     switch (a1) {
         case 0:
@@ -190,7 +190,7 @@ void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
         case 3:
         case 4:
         default:
-            b8 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            b8 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             SetVec3_inline(&b20, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             func_020dc53c(data_0214da80, &b32, &a0->mUnk_384);
@@ -210,7 +210,7 @@ void func_ov003_0218846c(struct DogObject *a0, s32 a1, s32 a2) {
             } else {
                 v1 = 0;
             }
-            b44 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            b44 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             SetVec3_inline(&b56, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             SetVec3_inline(&b68, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
@@ -355,7 +355,7 @@ void func_ov003_0218808c(struct DogObject *a0) {
     VEC_Subtract(v4, &a0->mUnk_2c4, v4);
     v5 = &b44;
     v6 = &a0->mLookTargetPos;
-    (*v5) = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    (*v5) = data_02159e94->mUnk_1c->mUnk_00.mPos;
     func_01ff832c(0x3000, &b32, v5, v6);
     a0->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&b32, &b20) > 0) {
@@ -411,7 +411,7 @@ void func_ov003_02187f9c(struct DogObject *a0) {
     VEC_Subtract(v4, &a0->mUnk_2c4, v4);
     v5 = &b32;
     v6 = &a0->mLookTargetPos;
-    v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    v5->mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     func_01ff832c(0x3000, &b20, &v5->mUnk_00, v6);
     a0->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&b20, &b8) > 0) {

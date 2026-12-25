@@ -102,26 +102,26 @@ struct Unkov011_0215b3c4B *func_ov011_0215ab48(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-struct Unk020c9f94 *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1) {
-    struct Unk020c9f94 *v1;
+struct LightNode *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1) {
+    struct LightNode *v1;
 
     v1 = func_020038a8(a0, 0x30);
-    func_020c9f94(v1, a1);
+    InitLight(v1, a1);
     if (a1 == 0) {
-        v1->mUnk_28 = 0x7fff;
-        v1->mUnk_2a = 0;
-        v1->mUnk_2c = -0x1000;
-        v1->mUnk_2e = 0;
+        v1->mColor = 0x7fff;
+        v1->mDirX = 0;
+        v1->mDirY = -0x1000;
+        v1->mDirZ = 0;
     } else if (a1 == 1) {
-        v1->mUnk_28 = 0x1ce7;
-        v1->mUnk_2a = -0x1000;
-        v1->mUnk_2c = 0;
-        v1->mUnk_2e = 0;
+        v1->mColor = 0x1ce7;
+        v1->mDirX = -0x1000;
+        v1->mDirY = 0;
+        v1->mDirZ = 0;
     } else {
-        v1->mUnk_28 = 0x1ce7;
-        v1->mUnk_2a = 0;
-        v1->mUnk_2c = 0x1000;
-        v1->mUnk_2e = 0;
+        v1->mColor = 0x1ce7;
+        v1->mDirX = 0;
+        v1->mDirY = 0x1000;
+        v1->mDirZ = 0;
     }
     return v1;
 }
@@ -135,24 +135,24 @@ void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
     struct Unkov011_0215b3c4B *v6;
     struct Unk020ca3a8 *v2;
     struct Unkov011_0215b3c4B *v14;
-    struct Unk020c9f38 *v4;
+    struct GroupNode *v4;
     void *v3;
     s32 v10;
     s32 v7;
     s32 v12;
-    struct Unk020c90bc b0;
+    struct View3dParams b0;
 
-    func_020c9304(a0);
-    func_020ca368(&data_ov011_0215b3c4->mUnk_04->mUnk_98);
-    v1 = func_020ca3a8(a0, func_020c74f0(a0, 0));
-    v2 = func_020ca3a8(a0, func_020c710c(a0));
+    InitG3dManager(a0);
+    AddModelRes(&data_ov011_0215b3c4->mUnk_04->mUnk_98);
+    v1 = func_020ca3a8(a0, LoadFieldModel(a0, 0));
+    v2 = func_020ca3a8(a0, LoadDogShadowModel(a0));
     func_020c8000(data_ov011_0215b3c4->mUnk_04);
-    func_020ca2ec();
-    func_020c9154(&b0);
-    b0.mUnk_04 = (struct ObjectNode * (*) ()) func_ov011_0215b214;
-    b0.mUnk_00 = 3;
-    b0.mUnk_08 = (struct ObjectNode * (*) ()) func_ov011_0215aa9c;
-    v3 = func_020c90bc(a0, &b0);
+    SetupModelResList();
+    InitView3dParams(&b0);
+    b0.mCameraCallback = (struct ObjectNode * (*) ()) func_ov011_0215b214;
+    b0.mLightCount = 3;
+    b0.mLightCallback = (struct ObjectNode * (*) ()) func_ov011_0215aa9c;
+    v3 = CreateView3d(a0, &b0);
     v4 = func_020ca5d4(v3, 0);
     func_020ca4f4(v4, func_020caa6c(a0, 0x88, v1));
     v5 = func_020caa6c(a0, 0x88, v2);
@@ -207,7 +207,7 @@ void func_ov011_0215a76c(void) {
     v2 = func_0200562c(v1, &b20);
     func_020054f8(v2, 0xfc00);
     func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    func_020c6edc(v1);
+    LoadDogKeepArchive(v1);
     func_020c81b8(v1, 1);
     data_ov011_0215b3c4 = func_ov011_0215ab48(v1);
     func_020042d8(v2);
@@ -265,7 +265,7 @@ void func_ov011_0215a184(void) {
                 }
                 data_ov011_0215b3c4->mUnk_08.mUnk_02 = 0;
             }
-            func_020c7b00(v1, data_ov011_0215b3c4->mUnk_08.mUnk_00, data_ov011_0215b3c4->mUnk_08.mUnk_02);
+            StartDogArcLoad(v1, data_ov011_0215b3c4->mUnk_08.mUnk_00, data_ov011_0215b3c4->mUnk_08.mUnk_02);
             func_02089e1c(&data_ov011_0215b3c4->mUnk_87c);
             func_0208a664(&data_ov011_0215b3c4->mUnk_87c, 0, &data_ov011_0215b3c4->mUnk_08);
             func_ov011_0215a184_inline(0);
@@ -340,12 +340,12 @@ void func_ov011_0215a184(void) {
             v6 = data_ov011_0215b3c4->mUnk_04->mUnk_94;
             v7 = v6->mUnk_00.mNsbcaAnims;
             snprintf(b0, 0x40, data_ov011_0215b3a0, v5->mUnk_00);
-            func_020ca7c8(&v6->mUnk_00, func_020c6ea0(b0));
+            func_020ca7c8(&v6->mUnk_00, FindDogKeepEntry(b0));
             func_ov011_0215a184_inline(0);
             v7->mUnk_14.mUnk_00 = 0;
         }
     }
-    func_020c7c48(v1);
+    UpdateDogLoader(v1);
     G3X_SetToonTable(data_ov011_0215b358);
     func_020ca618(data_ov011_0215b3c4->mUnk_00);
     if (v1->mUnk_94 != 0) {
@@ -359,7 +359,7 @@ void func_ov011_0215a184(void) {
 }
 
 void func_ov011_0215a168(void) {
-    func_020c7bb0(data_ov011_0215b3c4->mUnk_04);
+    UploadDogModelTex(data_ov011_0215b3c4->mUnk_04);
 }
 
 s32 func_ov011_0215a0a0(void) {
@@ -375,13 +375,13 @@ s32 func_ov011_0215a0a0(void) {
             v1 = 0;
         }
         func_02003fa4();
-        func_020c7bb0(data_ov011_0215b3c4->mUnk_04);
+        UploadDogModelTex(data_ov011_0215b3c4->mUnk_04);
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
     func_02003aa0(func_ov011_0215a184, func_ov011_0215a168);
-    func_020c92d8();
-    func_020c6e68();
+    ReleaseG3dManager();
+    ReleaseDogKeepArchive();
     func_020c81a4();
     func_02004270();
     func_02006894();

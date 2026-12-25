@@ -111,10 +111,10 @@ struct Unk020ca3a8 *data_ov019_0215f6a0;
 
 void func_ov019_0215f23c(void) {}
 
-struct Unk020ca6f4 *func_ov019_0215ef64(void *a0) {
+struct View3d *func_ov019_0215ef64(void *a0) {
     void *v9;
     NNSG3dResFileHeader *v4;
-    struct Unk020ca6f4 *v7;
+    struct View3d *v7;
     NNSG3dResFileHeader *v6;
     struct ModelObject *v16;
     struct ModelObject *v17;
@@ -123,43 +123,43 @@ struct Unk020ca6f4 *func_ov019_0215ef64(void *a0) {
     NNSG3dResFileHeader *v1;
     NNSG3dResFileHeader *v2;
     s16 v14;
-    struct Unk020c9f38 *v11;
+    struct GroupNode *v11;
     s32 v18;
     void *v10;
     struct ModelObject *v15;
     void *v12;
     NNSG3dResFileHeader *v5;
-    struct Unk020c9e1c *v8;
-    struct Unk020c90bc b0;
+    struct Camera *v8;
+    struct View3dParams b0;
 
-    v1 = func_020c7020(a0, "/Field/Test_Room.nsbmd");
-    v2 = func_020c7020(a0, "/Item/Model/Bwlg_b_a.nsbmd");
-    v3 = func_020c7020(a0, "/Item/Model/cube_a.nsbmd");
-    v4 = func_020c7020(a0, "/Item/Model/domino_a.nsbmd");
-    v5 = func_020c7020(a0, "/Item/Model/hoop_a.nsbmd");
-    v6 = func_020c7020(a0, "/Shadow/Dg_shadow.nsbmd");
-    func_020c9304(a0);
+    v1 = LoadNsbmdFile(a0, "/Field/Test_Room.nsbmd");
+    v2 = LoadNsbmdFile(a0, "/Item/Model/Bwlg_b_a.nsbmd");
+    v3 = LoadNsbmdFile(a0, "/Item/Model/cube_a.nsbmd");
+    v4 = LoadNsbmdFile(a0, "/Item/Model/domino_a.nsbmd");
+    v5 = LoadNsbmdFile(a0, "/Item/Model/hoop_a.nsbmd");
+    v6 = LoadNsbmdFile(a0, "/Shadow/Dg_shadow.nsbmd");
+    InitG3dManager(a0);
     data_ov019_0215f6b4 = func_020ca3a8(a0, v1);
     data_ov019_0215f6b0 = func_020ca3a8(a0, v2);
     data_ov019_0215f6ac = func_020ca3a8(a0, v3);
     data_ov019_0215f6a8 = func_020ca3a8(a0, v4);
     data_ov019_0215f6a4 = func_020ca3a8(a0, v5);
     data_ov019_0215f6a0 = func_020ca3a8(a0, v6);
-    func_020ca2ec();
-    func_020c9154(&b0);
-    v7 = func_020c90bc(a0, &b0);
+    SetupModelResList();
+    InitView3dParams(&b0);
+    v7 = CreateView3d(a0, &b0);
     v8 = func_020ca604(v7);
-    v8->mUnk_30.x = 0;
-    v8->mUnk_30.y = 0x4812;
-    v8->mUnk_30.z = 0x8000;
-    v8->mUnk_3c.x = 0;
-    v8->mUnk_3c.y = 0x4010;
-    v8->mUnk_3c.z = 0;
-    VEC_Subtract(&v8->mUnk_3c, &v8->mUnk_30, &v8->mUnk_48);
-    v9 = &v8->mUnk_48;
+    v8->mPos.x = 0;
+    v8->mPos.y = 0x4812;
+    v8->mPos.z = 0x8000;
+    v8->mTarget.x = 0;
+    v8->mTarget.y = 0x4010;
+    v8->mTarget.z = 0;
+    VEC_Subtract(&v8->mTarget, &v8->mPos, &v8->mForward);
+    v9 = &v8->mForward;
     func_02006a20(v9, v9);
-    v8->mUnk_6c = FX_SinCosTable_[0x200];
-    v8->mUnk_6e = FX_SinCosTable_[0x201];
+    v8->mFovSin = FX_SinCosTable_[0x200];
+    v8->mFovCos = FX_SinCosTable_[0x201];
     v10 = func_020034f0(a0, 0x7d000);
     data_ov019_0215f6bc.mUnk_cc[0] = v10;
     NNS_FndRecordStateForFrmHeap(v10, 1);
@@ -251,7 +251,7 @@ void func_ov019_0215ed38(void) {
     } while (v1 != 0);
     func_02003cf0(0x3c);
     func_02003aa0(func_ov019_0215edfc, func_ov019_0215edf8);
-    func_020c92d8();
+    ReleaseG3dManager();
     func_02004270();
     func_02006894();
     reg_GX_POWCNT |= 0x8000;

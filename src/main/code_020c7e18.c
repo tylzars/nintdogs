@@ -107,7 +107,7 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     v1->mUnk_00 = 0;
     v1->mUnk_02 = 0;
     InitFile(&v1->mUnk_04);
-    func_020c9f18(&v1->mUnk_48);
+    InitGroupNode(&v1->mUnk_48);
     v1->mUnk_6c = func_020034f0(a0, 0x12800);
     if (a1 == 0) {
         v1->mUnk_70 = v1->mUnk_6c;
@@ -123,7 +123,7 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     v1->mUnk_8c = 0;
     v1->mUnk_90 = 0;
     v1->mUnk_94 = 0;
-    func_020ca2bc(&v1->mUnk_98);
+    InitModelRes(&v1->mUnk_98);
     v1->mUnk_b0 = 0;
     v1->mUnk_b4 = 0;
     v1->mUnk_b8 = 0;
@@ -167,11 +167,11 @@ s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
 
     v1 = 0;
     if (a1 != 0xffff) {
-        v1 = func_020c7b00(a0, a1, a2);
+        v1 = StartDogArcLoad(a0, a1, a2);
         do {
-            func_020c7c48(a0);
+            UpdateDogLoader(a0);
             OS_WaitIrq(1, 1);
-            func_020c7bb0(a0);
+            UploadDogModelTex(a0);
         } while (a0->mUnk_00 != 4);
     }
     return v1;
@@ -202,9 +202,9 @@ s32 func_020c7e18(struct Unk020c7c48W *a0) {
     v2 = (NNSiFndArchiveHeader *) ((u8 *) a0->mUnk_84 + 0x60);
     FS_CloseFile(&a0->mUnk_04);
     ArchiveLoadFromMemory(a0->mUnk_84, data_0214101c, v2);
-    func_020c729c(b4, 0x10, a0->mUnk_7a, a0->mUnk_7c);
+    BuildDogArcCode(b4, 0x10, a0->mUnk_7a, a0->mUnk_7c);
     snprintf(b20, 0x40, "%s:%s.nsbmd", data_0214101c, b4);
-    func_020ca1f8(&a0->mUnk_98, ArchiveFileGetAddress(b20));
+    SetModelRes(&a0->mUnk_98, ArchiveFileGetAddress(b20));
     snprintf(b20, 0x40, "%s:%s.bncl", data_0214101c, b4);
     a0->mUnk_88 = ArchiveFileGetAddress(b20);
     snprintf(b20, 0x40, "%s:%s.nce.bncd", data_0214101c, b4);

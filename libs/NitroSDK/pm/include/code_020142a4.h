@@ -312,7 +312,7 @@ struct ItemManager {
 struct Unk02159e0c {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u16 mUnk_02;
-    /* 004 */ struct Unk020c9f38 mUnk_04;
+    /* 004 */ struct GroupNode mUnk_04;
     /* 028 */ void *mUnk_28;
     /* 02c */ void (*mUnk_2c)();
     /* 030 */ u8 pad_30[0x2];

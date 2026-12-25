@@ -123,13 +123,13 @@ void func_ov004_02161a8c(void *a0) {
         struct Unkov004_02161a8cY b192;
 
         data_ov004_0216e3c0->mUnk_33d0 =
-            func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bnbl");
+            LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bnbl");
         data_ov004_0216e3c0->mUnk_33d4 =
-            func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bncl");
+            LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.bncl");
         data_ov004_0216e3c0->mUnk_33d8 =
-            func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.nce.bncd");
+            LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.nce.bncd");
         data_ov004_0216e3c0->mUnk_33dc =
-            func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.NCLR");
+            LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_obj.NCLR");
         func_020ce174(&b192);
         if (b192.mUnk_00[0] == -1) {
             for (i = 0; i < 4; i++) {
@@ -162,13 +162,13 @@ void func_ov004_02161a8c(void *a0) {
         }
         for (i = 0; i < 4; i++) {
             snprintf(b8, 0x40, "TakeWalk/Map2D/block_map%s.NSCR", b72.mUnk_00[i][b192.mUnk_00[i]]);
-            data_ov004_0216e3c0->mUnk_33e8[i] = func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, b8);
+            data_ov004_0216e3c0->mUnk_33e8[i] = LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, b8);
         }
     }
     data_ov004_0216e3c0->mUnk_33f8 =
-        func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_mark.NSCR");
-    data_ov004_0216e3c0->mUnk_33e0 = func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map.NCGR");
-    data_ov004_0216e3c0->mUnk_33e4 = func_020c79a0(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map.NCLR");
+        LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map_mark.NSCR");
+    data_ov004_0216e3c0->mUnk_33e0 = LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map.NCGR");
+    data_ov004_0216e3c0->mUnk_33e4 = LoadFileToHeap(data_ov004_0216e3c0->mUnk_36bc, "TakeWalk/Map2D/block_map.NCLR");
     func_020739e8(data_ov004_0216e3c0->mUnk_33dc, &data_ov004_0216e3c0->mUnk_33fc);
     for (i = 0; i < 4; i++) {
         NNS_G2dGetUnpackedScreenData(data_ov004_0216e3c0->mUnk_33e8[i], (&data_ov004_0216e3c0->mUnk_3408 + i));

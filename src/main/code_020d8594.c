@@ -133,7 +133,7 @@ void func_020db7fc(struct ScreenSwap *a0) {
     s32 v1;
 
     v1 = a0->mSwapped;
-    func_020a5fcc()->mUnk_00.mUnk_26 = v1;
+    func_020a5fcc()->mUnk_00.mScreenHalfBits = v1;
     a0->mSwapped ^= 1;
     if (a0->mSwapped == 0) {
         reg_GX_POWCNT |= 0x8000;
@@ -183,7 +183,7 @@ s32 func_020db69c(void) {
             return v7;
         }
         v8 = func_020a5fcc();
-        v8->mUnk_00.mUnk_26 ^= 1;
+        v8->mUnk_00.mScreenHalfBits ^= 1;
         return (s32) v8;
     }
     v2 = data_02159e88->mRestorePending;
@@ -223,7 +223,7 @@ void func_020db638(s32 a0) {
     }
     v1->mSwapTimer = 0;
     v2 = func_020a5fcc();
-    v2->mUnk_00.mUnk_26 ^= 1;
+    v2->mUnk_00.mScreenHalfBits ^= 1;
 }
 
 void func_020db600(void) {
@@ -231,7 +231,7 @@ void func_020db600(void) {
 
     data_02159e88->mSwapTimer = -1;
     v1 = func_020a5fcc();
-    v1->mUnk_00.mUnk_26 ^= 1;
+    v1->mUnk_00.mScreenHalfBits ^= 1;
 }
 
 static inline void func_020db208_inline(struct Unk020db208Z *a0) {
@@ -421,7 +421,7 @@ void func_020dafd8(struct Unk02159e84 *a0) {
         default:
             return;
         case 0:
-            if (func_020c8d30() == 0) {
+            if (IsMacAddressSet() == 0) {
                 a0->mUnk_04 = 0xf;
                 a0->mUnk_06 = 0;
                 func_020d2c64(1, 0x837, 0, 0, 0);
@@ -513,20 +513,20 @@ void func_020dac24(s32 *a0) {
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020c77e0(v1, 0);
+    LoadSceneDirArchive(v1, 0);
     func_020cbea0(v1, 1);
     v2 = func_020daf08(v1);
     func_020075b8(v1);
     data_02159e84 = func_020dae68(v1, a0);
-    v3 = func_020c7790(data_02144418);
-    v4 = func_020c7790(data_02144428);
-    v5 = func_020c7790(data_02144438);
+    v3 = FindSceneDirFile(data_02144418);
+    v4 = FindSceneDirFile(data_02144428);
+    v5 = FindSceneDirFile(data_02144438);
     data_02159e84->mUnk_10 = func_02006b9c(v3);
     data_02159e84->mUnk_14 = func_02006b68(v4);
     NNS_G2dGetUnpackedScreenData(v5, &data_02159e84->mUnk_18);
-    v6 = func_020c7790(data_02144448);
-    v7 = func_020c7790(data_02144458);
-    v8 = func_020c7790(data_02144468);
+    v6 = FindSceneDirFile(data_02144448);
+    v7 = FindSceneDirFile(data_02144458);
+    v8 = FindSceneDirFile(data_02144468);
     data_02159e84->mUnk_1c = func_02006b9c(v6);
     data_02159e84->mUnk_20 = func_02006b68(v7);
     NNS_G2dGetUnpackedScreenData(v8, &data_02159e84->mUnk_24);
@@ -721,7 +721,7 @@ void func_020da558(void) {
             break;
         case 16:
             func_020c0b00();
-            data_02159e10.mUnk_02 = 1;
+            gSystemFlags.mUnk_02 = 1;
             v1->mUnk_04 = 17;
             v1->mUnk_06 = 0;
             break;
@@ -764,7 +764,7 @@ s32 func_020da4a0(s32 *a0) {
     func_020d2c10();
     func_020075a4();
     func_020cbd60();
-    func_020c7740();
+    ReleaseSceneDirArchive();
     func_02004270();
     func_02006894();
     data_02159e84 = 0;
@@ -1849,9 +1849,9 @@ void func_020d890c(struct Unk0207d42cB **a0) {
     struct Unk02159e78B *v7;
     struct Unk02159e78B *v8;
 
-    v1 = func_020c74f0(a0, data_02159e78->mUnk_06);
+    v1 = LoadFieldModel(a0, data_02159e78->mUnk_06);
     if (v1 != 0) {
-        func_020ca070(v1, a0);
+        SetupResAndFreeTexData(v1, a0);
         v2 = data_02159e78;
         v2->mUnk_18 = func_020ca3a8(a0, v1);
         v3 = data_02159e78->mUnk_18;
@@ -1859,9 +1859,9 @@ void func_020d890c(struct Unk0207d42cB **a0) {
     } else {
         data_02159e78->mUnk_18 = 0;
     }
-    v4 = func_020c744c(a0, data_02159e78->mUnk_06);
+    v4 = LoadFieldVrModel(a0, data_02159e78->mUnk_06);
     if (v4 != 0) {
-        func_020ca070(v4, a0);
+        SetupResAndFreeTexData(v4, a0);
         v5 = data_02159e78;
         v5->mUnk_1c = func_020ca3a8(a0, v4);
         v6 = data_02159e78->mUnk_1c;
@@ -1870,13 +1870,13 @@ void func_020d890c(struct Unk0207d42cB **a0) {
         data_02159e78->mUnk_1c = 0;
     }
     v7 = data_02159e78;
-    v7->mUnk_20 = func_020c739c(a0, v7->mUnk_06);
+    v7->mUnk_20 = LoadFieldNsbca(a0, v7->mUnk_06);
     v8 = data_02159e78;
-    v8->mUnk_24 = func_020c72e8(a0, v8->mUnk_06);
+    v8->mUnk_24 = LoadFieldNsbma(a0, v8->mUnk_06);
     data_02159e78->mUnk_28 = 0;
 }
 
-void func_020d8674(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
+void func_020d8674(struct Unk0207d42cB **a0, struct GroupNode *a1) {
     void *v1;
     struct Unk020d8674 *v2;
     struct Unk020c95fcV *v3;
@@ -1911,7 +1911,7 @@ void func_020d8674(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
         if (data_02159e78->mUnk_24 != 0) {
             func_020ca918(&v2->mUnk_00, a0, 1);
             v4 = v2->mUnk_00.mNsbmaAnims;
-            func_020c93d4(v4, data_02159e78->mUnk_24);
+            SetMatAnim(v4, data_02159e78->mUnk_24);
             v4->mUnk_00 = 1;
             if (func_02112160() == 3) {
                 v4->mUnk_0c = 0x1000;
@@ -1926,7 +1926,7 @@ void func_020d8674(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
         v2->mUnk_00.mPos.y = -data_02144414;
         v2->mUnk_00.mPos.z += data_02159e78->mUnk_10;
         func_020ca4f4(a1, &v2->mUnk_00.mNode);
-        func_020ca7a0(&v2->mUnk_00, func_020c91d0(3));
+        func_020ca7a0(&v2->mUnk_00, TakePolygonId(3));
         data_02159e78->mUnk_00 = v2;
     }
     v6 = data_02159e78->mUnk_1c;
@@ -1935,7 +1935,7 @@ void func_020d8674(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
     }
     v7 = func_020caa6c(a0, 0x88, v6);
     func_020ca4f4(a1, &v7->mNode);
-    func_020ca7a0(v7, func_020c91d0(3));
+    func_020ca7a0(v7, TakePolygonId(3));
     if (data_02159e78->mUnk_28 == 0) {
         return;
     }
@@ -1957,13 +1957,13 @@ s32 func_020d85bc(void) {
     b0.x = 0x5000;
     b0.y = 0x9000;
     b0.z = v2;
-    func_020c9bf0(v1, &b0, &b12);
+    ComputeViewPos(v1, &b0, &b12);
     func_0208fc74(0x31, 2, &b12);
     v3 = data_02159e78->mUnk_10;
     b0.x = -0x6000;
     b0.y = 0;
     b0.z = v3;
-    func_020c9bf0(v1, &b0, &b12);
+    ComputeViewPos(v1, &b0, &b12);
     return func_0208fc74(0x31, 3, &b12);
 }
 

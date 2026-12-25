@@ -256,10 +256,10 @@ void func_020de854(struct Unk0203b934_108 *a0) {
             }
         }
     } else if (a0->mUnk_4c(a0) != 0) {
-        v4 = data_02158ac4;
+        v4 = gMicRecognizer;
         if (func_020de854_inline(v4) != -1) {
             a0->mUnk_34 = func_020de854_inline(v4);
-            v6 = data_02158ac4->mResultSlot;
+            v6 = gMicRecognizer->mResultSlot;
             if (v6 >= 0) {
                 a0->mUnk_38 |= (1 << v6);
             }
@@ -468,7 +468,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
             }
         }
     }
-    v3 = data_02158ac4->mUnk_0c;
+    v3 = gMicRecognizer->mUnk_0c;
     a0->mUnk_c4 = 0;
     if (func_02096ff4(v3) != 0) {
         a0->mUnk_c4 |= 1;
@@ -676,8 +676,8 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         func_020dd924_inline(&b4, &b16, &b28);
         a0->mUnk_a8 = a0->mUnk_9c;
         v5 = MUL_FIXED12_ROUNDED_S64(
-            MUL_FIXED12_ROUNDED_S64(func_01ff8958(v1->mUnk_00.mUnk_6c, v1->mUnk_00.mUnk_6e), 0x6018), 0x2b);
-        func_01ff832c(-0x6018, &b28, &a0->mUnk_1c->mUnk_00.mUnk_30, &a0->mUnk_9c);
+            MUL_FIXED12_ROUNDED_S64(func_01ff8958(v1->mUnk_00.mFovSin, v1->mUnk_00.mFovCos), 0x6018), 0x2b);
+        func_01ff832c(-0x6018, &b28, &a0->mUnk_1c->mUnk_00.mPos, &a0->mUnk_9c);
         b52 = a0->mUnk_9c;
         b40 = b52;
         func_01ff832c(v5 * v2->mUnk_00, &b4, &a0->mUnk_9c, &a0->mUnk_9c);
@@ -746,7 +746,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
         if (a0->mUnk_b8 != 0) {
             a0->mUnk_f4 = b64;
         } else {
-            a0->mUnk_f4 = a0->mUnk_1c->mUnk_00.mUnk_30;
+            a0->mUnk_f4 = a0->mUnk_1c->mUnk_00.mPos;
         }
     }
     {

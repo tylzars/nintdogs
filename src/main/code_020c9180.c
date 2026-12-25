@@ -41,196 +41,202 @@
 #include "sound_archive_open_and_lookup.h"
 #include "texture_vram_key_and_range_save.h"
 
-void (*data_02159e20)(NNSG3dRS *, u32);
+#define MAT_ANIM_NSBTA 0
+#define MAT_ANIM_NSBTP 1
+#define MAT_ANIM_NSBMA 2
+void (*gSavedNodeDescFunc)(NNSG3dRS *, u32);
 
-static inline s32 func_020c95fc_inline(const struct Unk020c95fcX *a0) {
-    return a0->mUnk_04 << 0xc;
+static inline s32 GetAnmFrameCount(const struct Unk020c95fcX *resource) {
+    return resource->mUnk_04 << 0xc;
 }
 
-void func_020c95fc(struct Unk020c95fcV *a0, void *a1) {
+void SetNsbcaAnim(struct Unk020c95fcV *anim, void *resource) {
     u32 i;
-    s32 v1;
+    s32 frames;
 
-    if (a1 != 0 && a0->mUnk_10 != 0) {
-        NNS_G3dRenderObjRemoveAnmObj(a0->mUnk_0c, a0->mUnk_10);
-        NNS_G3dAnmObjInit(a0->mUnk_10, a1, a0->mUnk_0c->mResMdl, 0);
-        for (i = 0; i < a0->mUnk_10->mNumMapData; i++) {
-            if ((a0->mUnk_00 & (1 << i)) != 0) {
-                a0->mUnk_10->mMapData[i] |= 0x100;
+    if (resource != NULL && anim->mUnk_10 != NULL) {
+        NNS_G3dRenderObjRemoveAnmObj(anim->mUnk_0c, anim->mUnk_10);
+        NNS_G3dAnmObjInit(anim->mUnk_10, resource, anim->mUnk_0c->mResMdl, NULL);
+        for (i = 0; i < anim->mUnk_10->mNumMapData; i++) {
+            if ((anim->mUnk_00 & (1 << i)) != 0) {
+                anim->mUnk_10->mMapData[i] |= 0x100;
             } else {
-                a0->mUnk_10->mMapData[i] &= ~0x100;
+                anim->mUnk_10->mMapData[i] &= ~0x100;
             }
         }
-        NNS_G3dRenderObjAddAnmObj(a0->mUnk_0c, a0->mUnk_10);
-        v1 = func_020c95fc_inline(a0->mUnk_10->mResAnm);
-        a0->mUnk_14.mUnk_00 = 0;
-        a0->mUnk_14.mUnk_01 = 0;
-        a0->mUnk_14.mUnk_02 = 0;
-        a0->mUnk_14.mFrameCount = v1 >> 0xc;
-        a0->mUnk_14.mUnk_06 = 0;
-        a0->mUnk_14.mUnk_08 = 0x1000;
-        a0->mUnk_14.mFrameIndex = 0;
+        NNS_G3dRenderObjAddAnmObj(anim->mUnk_0c, anim->mUnk_10);
+        frames = GetAnmFrameCount(anim->mUnk_10->mResAnm);
+        anim->mUnk_14.mUnk_00 = 0;
+        anim->mUnk_14.mUnk_01 = 0;
+        anim->mUnk_14.mUnk_02 = 0;
+        anim->mUnk_14.mFrameCount = frames >> 0xc;
+        anim->mUnk_14.mUnk_06 = 0;
+        anim->mUnk_14.mUnk_08 = 0x1000;
+        anim->mUnk_14.mFrameIndex = 0;
         return;
     }
-    a0->mUnk_14.mUnk_00 = 0;
-    a0->mUnk_14.mUnk_01 = 0;
-    a0->mUnk_14.mUnk_02 = 0;
-    a0->mUnk_14.mFrameCount = 0;
-    a0->mUnk_14.mUnk_06 = 0;
-    a0->mUnk_14.mUnk_08 = 0x1000;
-    a0->mUnk_14.mFrameIndex = 0;
+    anim->mUnk_14.mUnk_00 = 0;
+    anim->mUnk_14.mUnk_01 = 0;
+    anim->mUnk_14.mUnk_02 = 0;
+    anim->mUnk_14.mFrameCount = 0;
+    anim->mUnk_14.mUnk_06 = 0;
+    anim->mUnk_14.mUnk_08 = 0x1000;
+    anim->mUnk_14.mFrameIndex = 0;
 }
 
-static inline NNSG3dAnmObj *func_020c9518_inline2(struct Unk0207d42cB **a0, NNSG3dRenderObj *a1) {
-    NNSG3dAnmObj *v1;
-    u32 v2;
-    vu32 b0;
+static inline NNSG3dAnmObj *AllocMatAnmObj(struct Unk0207d42cB **heap, NNSG3dRenderObj *renderObj) {
+    NNSG3dAnmObj *anmObj;
+    u32 size;
+    vu32 zero;
 
-    v1 = 0;
-    if (a1->mResMdl) {
-        v2 = ((a1->mResMdl->mInfo.mNumMat << 1) + 0x1c & ~3);
-        v1 = func_020038a8(a0, v2);
-        b0 = 0;
-        MIi_CpuClear32(b0, v1, v2);
+    anmObj = NULL;
+    if (renderObj->mResMdl) {
+        size = ((renderObj->mResMdl->mInfo.mNumMat << 1) + 0x1c & ~3);
+        anmObj = func_020038a8(heap, size);
+        zero = 0;
+        MIi_CpuClear32(zero, anmObj, size);
     }
-    return v1;
+    return anmObj;
 }
 
-static inline void func_020c9518_inline(struct Unk020c93d4 *a0, s32 a1, NNSG3dRenderObj *a2, NNSG3dAnmObj *a3,
-                                        NNSG3dResTex *a4) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_01 = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = 0x1000;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = a1;
-    a0->mUnk_12 = 0;
-    a0->mUnk_14 = a2;
-    a0->mUnk_18 = a3;
-    a0->mUnk_1c = a4;
+static inline void InitMatAnim(struct Unk020c93d4 *anim, s32 kind, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj,
+                               NNSG3dResTex *tex) {
+    anim->mUnk_00 = 0;
+    anim->mUnk_01 = 0;
+    anim->mUnk_02 = 0;
+    anim->mUnk_04 = 0;
+    anim->mUnk_06 = 0;
+    anim->mUnk_08 = 0x1000;
+    anim->mUnk_0c = 0;
+    anim->mUnk_10 = kind;
+    anim->mUnk_12 = 0;
+    anim->mUnk_14 = renderObj;
+    anim->mUnk_18 = anmObj;
+    anim->mUnk_1c = tex;
 }
 
-struct Unk020c93d4 *func_020c9518(struct Unk0207d42cB **a0, s32 a1, s32 a2, NNSG3dRenderObj *a3, NNSG3dResTex *a4) {
-    struct Unk020c93d4 *v1;
-    NNSG3dAnmObj *v2;
-    s32 v3;
+struct Unk020c93d4 *CreateMatAnims(struct Unk0207d42cB **heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
+                                   NNSG3dResTex *tex) {
+    struct Unk020c93d4 *anims;
+    NNSG3dAnmObj *anmObj;
+    s32 i;
 
-    v1 = func_020038a8(a0, (a2 << 5));
-    for (v3 = 0; v3 < a2; v3++) {
-        v2 = func_020c9518_inline2(a0, a3);
-        func_020c9518_inline(&v1[v3], a1, a3, v2, a4);
+    anims = func_020038a8(heap, (count << 5));
+    for (i = 0; i < count; i++) {
+        anmObj = AllocMatAnmObj(heap, renderObj);
+        InitMatAnim(&anims[i], kind, renderObj, anmObj, tex);
     }
-    return v1;
+    return anims;
 }
 
-struct Unk020c93d4 *func_020c94ec(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2) {
-    return func_020c9518(a0, 0, a1, a2, 0);
+struct Unk020c93d4 *CreateNsbtaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
+    return CreateMatAnims(heap, MAT_ANIM_NSBTA, count, renderObj, NULL);
 }
 
-struct Unk020c93d4 *func_020c94c0(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2, NNSG3dResTex *a3) {
-    return func_020c9518(a0, 1, a1, a2, a3);
+struct Unk020c93d4 *CreateNsbtpAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj,
+                                     NNSG3dResTex *tex) {
+    return CreateMatAnims(heap, MAT_ANIM_NSBTP, count, renderObj, tex);
 }
 
-struct Unk020c93d4 *func_020c9494(struct Unk0207d42cB **a0, s32 a1, NNSG3dRenderObj *a2) {
-    return func_020c9518(a0, 2, a1, a2, 0);
+struct Unk020c93d4 *CreateNsbmaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
+    return CreateMatAnims(heap, MAT_ANIM_NSBMA, count, renderObj, NULL);
 }
 
-static inline void func_020c93d4_inline(struct Unk020c93d4 *a0, s32 a1) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_01 = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_04 = a1 >> 0xc;
-    a0->mUnk_06 = 0;
-    a0->mUnk_08 = 0x1000;
-    a0->mUnk_0c = 0;
+static inline void ResetMatAnim(struct Unk020c93d4 *anim, s32 frames) {
+    anim->mUnk_00 = 0;
+    anim->mUnk_01 = 0;
+    anim->mUnk_02 = 0;
+    anim->mUnk_04 = frames >> 0xc;
+    anim->mUnk_06 = 0;
+    anim->mUnk_08 = 0x1000;
+    anim->mUnk_0c = 0;
 }
 
-void func_020c93d4(struct Unk020c93d4 *a0, void *a1) {
-    if (a1 != 0) {
-        NNS_G3dRenderObjRemoveAnmObj(a0->mUnk_14, a0->mUnk_18);
-        NNS_G3dAnmObjInit(a0->mUnk_18, a1, a0->mUnk_14->mResMdl, a0->mUnk_1c);
-        NNS_G3dRenderObjAddAnmObj(a0->mUnk_14, a0->mUnk_18);
-        func_020c93d4_inline(a0, func_020c95fc_inline(a0->mUnk_18->mResAnm));
+void SetMatAnim(struct Unk020c93d4 *anim, void *resource) {
+    if (resource != NULL) {
+        NNS_G3dRenderObjRemoveAnmObj(anim->mUnk_14, anim->mUnk_18);
+        NNS_G3dAnmObjInit(anim->mUnk_18, resource, anim->mUnk_14->mResMdl, anim->mUnk_1c);
+        NNS_G3dRenderObjAddAnmObj(anim->mUnk_14, anim->mUnk_18);
+        ResetMatAnim(anim, GetAnmFrameCount(anim->mUnk_18->mResAnm));
         return;
     }
-    func_020c93d4_inline(a0, 0);
+    ResetMatAnim(anim, 0);
 }
 
-struct Unk02159e28 *func_020c9304(struct Unk0207d42cB **a0) {
-    struct Unk02159e28 *v1;
+struct G3dManager *InitG3dManager(struct Unk0207d42cB **heap) {
+    struct G3dManager *manager;
 
-    data_02159e28 = func_020038a8(a0, 0x44);
-    data_02159e20 = data_0213cc90.mUnk_18;
+    gG3dManager = func_020038a8(heap, 0x44);
+    gSavedNodeDescFunc = data_0213cc90.mUnk_18;
     data_0213cc90.mUnk_18 = func_01ffe698;
-    NNS_G3dGeSetBuffer((s32 *) data_027c0860);
-    data_02159e28->mUnk_00 = func_020ca484(a0);
-    data_02159e28->mUnk_08 = 0;
+    NNS_G3dGeSetBuffer((s32 *) gGeBuffer);
+    gG3dManager->mModelResList = func_020ca484(heap);
+    gG3dManager->mPolygonIdRanges = NULL;
     NNS_GfdInitFrmTexVramManager((u16) ((u32) func_02068bb4() >> 0x11), 1);
-    func_0207c55c(&data_02159e28->mUnk_0c);
+    func_0207c55c(&gG3dManager->mTexVramRanges);
     NNS_GfdInitFrmPlttVramManager(GX_GetSizeOfTexPltt(), 1);
-    NNS_GfdGetFrmPlttVramState(data_02159e28->mUnk_34);
-    data_02159e28->mUnk_3c = 0;
-    v1 = data_02159e28;
-    v1->mUnk_40 = 0;
-    return v1;
+    NNS_GfdGetFrmPlttVramState(gG3dManager->mPlttVramRange);
+    gG3dManager->mColAModel = NULL;
+    manager = gG3dManager;
+    manager->mColBModel = NULL;
+    return manager;
 }
 
-struct Unk0213cc90 *func_020c92d8(void) {
-    void (*v1)(NNSG3dRS *, u32);
+struct Unk0213cc90 *ReleaseG3dManager(void) {
+    void (*nodeDescFunc)(NNSG3dRS *, u32);
 
-    v1 = data_02159e20;
-    data_02159e28 = 0;
-    data_0213cc90.mUnk_18 = v1;
+    nodeDescFunc = gSavedNodeDescFunc;
+    gG3dManager = NULL;
+    data_0213cc90.mUnk_18 = nodeDescFunc;
     return &data_0213cc90;
 }
 
-void func_020c9250(struct Unk0207d42cB **a0, s32 a1) {
-    s32 v1;
-    struct Unk020c9250B *v2;
+void InitPolygonIdRanges(struct Unk0207d42cB **heap, s32 count) {
+    s32 i;
+    struct PolygonIdRange *range;
 
-    data_02159e28->mUnk_04 = a1;
-    data_02159e28->mUnk_08 = func_020038a8(a0, (a1 << 2));
-    for (v1 = 0; v1 < a1; v1++) {
-        v2 = &data_02159e28->mUnk_08->mUnk_00[v1];
-        v2->mUnk_00 = 0xff;
-        v2->mUnk_01 = 0;
-        v2->mUnk_02 = 0;
-        v2->mUnk_03 = 0;
+    gG3dManager->mPolygonIdRangeCount = count;
+    gG3dManager->mPolygonIdRanges = func_020038a8(heap, (count << 2));
+    for (i = 0; i < count; i++) {
+        range = &gG3dManager->mPolygonIdRanges->mRanges[i];
+        range->mFirstId = 0xff;
+        range->mNextIndex = 0;
+        range->mCount = 0;
+        range->mUnk_03 = 0;
     }
 }
 
-void func_020c9220(s32 a0, s32 a1, s32 a2) {
-    struct Unk020c9250B *v1;
+void SetPolygonIdRange(s32 index, s32 firstId, s32 count) {
+    struct PolygonIdRange *range;
 
-    v1 = &data_02159e28->mUnk_08->mUnk_00[a0];
-    v1->mUnk_00 = a1;
-    v1->mUnk_01 = 0;
-    v1->mUnk_02 = a2;
+    range = &gG3dManager->mPolygonIdRanges->mRanges[index];
+    range->mFirstId = firstId;
+    range->mNextIndex = 0;
+    range->mCount = count;
 }
 
-s32 func_020c91d0(s32 a0) {
-    s32 v2;
-    s32 v3;
-    struct Unk020c9250B *v1;
+// Hands out the IDs of a range in turn.
+s32 TakePolygonId(s32 index) {
+    s32 offset;
+    s32 polygonId;
+    struct PolygonIdRange *range;
 
-    v1 = &data_02159e28->mUnk_08->mUnk_00[a0];
-    v3 = (v1->mUnk_00 + (v2 = v1->mUnk_01)) & 0xff;
-    v1->mUnk_01 = (v2 + 1) % v1->mUnk_02;
-    return v3;
+    range = &gG3dManager->mPolygonIdRanges->mRanges[index];
+    polygonId = (range->mFirstId + (offset = range->mNextIndex)) & 0xff;
+    range->mNextIndex = (offset + 1) % range->mCount;
+    return polygonId;
 }
 
-void func_020c91a8(void *a0, NNSG3dResFileHeader *a1) {
-    data_02159e28->mUnk_3c = func_020ca3a8(a0, a1);
+void SetColAModel(void *heap, NNSG3dResFileHeader *resource) {
+    gG3dManager->mColAModel = func_020ca3a8(heap, resource);
 }
 
-void func_020c9180(void *a0, NNSG3dResFileHeader *a1) {
-    data_02159e28->mUnk_40 = func_020ca3a8(a0, a1);
+void SetColBModel(void *heap, NNSG3dResFileHeader *resource) {
+    gG3dManager->mColBModel = func_020ca3a8(heap, resource);
 }
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
-struct Unk027c0860 data_027c0860[1] = {0};
+struct GeBuffer gGeBuffer[1] = {0};
 
 #pragma section DTCM end

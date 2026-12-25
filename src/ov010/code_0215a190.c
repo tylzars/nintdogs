@@ -114,13 +114,13 @@ void UpdateSlotGraphScreen(void) {
     if ((u16) (gKeyState.mDown & 0x400) != 0) {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
             if (gSlotGraphView->mUnk_6638 == 0) {
-                func_020c669c();
+                StartMicRecording();
                 gSlotGraphView->mUnk_6638 = 1;
                 gSlotGraphView->mUnk_663c = 1;
             }
         } else if ((u16) (gKeyState.mReleased & 0x100) != 0) {
             if (gSlotGraphView->mUnk_6638 != 0) {
-                func_020c6690(gSlotGraphView->mSelectedSlot);
+                StopMicRecording(gSlotGraphView->mSelectedSlot);
                 gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
                     func_020998c8(gSlotGraphView->mSelectedSlot, 0);
                 gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
@@ -132,17 +132,17 @@ void UpdateSlotGraphScreen(void) {
     } else {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
             if (gSlotGraphView->mUnk_6638 == 0) {
-                func_020c6684();
+                StartMicListening();
                 gSlotGraphView->mUnk_6638 = 1;
                 gSlotGraphView->mUnk_663c = 2;
             } else {
-                func_020c6678();
+                StopMicListening();
                 gSlotGraphView->mUnk_6638 = 0;
                 gSlotGraphView->mUnk_663c = 0;
             }
         }
         if (gSlotGraphView->mUnk_663c == 2) {
-            i = data_02158ac4 != 0 ? data_02158ac4->mLastResult : -1;
+            i = gMicRecognizer != 0 ? gMicRecognizer->mLastResult : -1;
             if (i >= 0 && i < 20) {
                 gSlotGraphView->mSelectedSlot = i;
             }

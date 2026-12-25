@@ -163,7 +163,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
         return;
     }
     func_020a9734(v1, &a0->mMotion.mPos, a1, a2, a3, &a0->mMotion);
-    b8 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
+    b8 = data_02159e94->mUnk_1c->mUnk_00.mForward;
     v2 = b8.x;
     a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v2, a4);
     v3 = b8.z;

@@ -57,588 +57,594 @@
 #include "main/data_02131330.h"
 #include "main/data_0212c9dc.h"
 
-struct Unk02158ac8 data_02158ac8;
-char data_02140c98[] = "O_F";
-char data_02140ce0[] = "contact.narc";
-char data_02140cf0[] = "objtest.narc";
-char data_02140c68[] = "O_G";
-char data_02140c90[] = "O_A";
-char data_02140d00[] = "agility.narc";
-char data_02140c58[] = "M_C";
-char data_02140c9c[] = "W_C";
-char data_02140c70[] = "O_H";
-char data_02140c5c[] = "HO2";
-char data_02140c54[] = "HO8";
-char data_02140cb4[] = "O_D";
-char data_02140cb0[] = "M_D";
-char data_02140cac[] = "W_A";
-char data_02140ca8[] = "HO0";
-char data_02140ca4[] = "O_E";
-char data_02140d20[] = "eyecatch.narc";
-char data_02140cb8[] = "compe.narc";
-char data_02140d30[] = "gametitle.narc";
-char data_02140c94[] = "W_D";
-char data_02140cc4[] = "ogtest.narc";
-char data_02140c8c[] = "M_A";
-char data_02140c6c[] = "O_B";
-char data_02140c84[] = "O_C";
-char data_02140c80[] = "HO1";
-char data_02140c7c[] = "HO6";
-char data_02140c78[] = "HO4";
-char data_02140ca0[] = "W_B";
-char data_02140cd0[] = "ninview.narc";
-char data_02140c74[] = "HO3";
-char data_02140d10[] = "dogshow.narc";
-char data_02140c64[] = "HO7";
-char data_02140c60[] = "HO5";
-char *data_02140d40[9] = {data_02140ca8, data_02140c80, data_02140c5c, data_02140c74, data_02140c78,
-                          data_02140c60, data_02140c7c, data_02140c64, data_02140c54};
-char data_02140c88[] = "M_B";
+struct Unk02158ac8 gFileManager;
+char gOwnerIconCodeOF[] = "O_F";
+char gContactNarcName[] = "contact.narc";
+char gObjtestNarcName[] = "objtest.narc";
+char gOwnerIconCodeOG[] = "O_G";
+char gOwnerIconCodeOA[] = "O_A";
+char gAgilityNarcName[] = "agility.narc";
+char gOwnerIconCodeMC[] = "M_C";
+char gOwnerIconCodeWC[] = "W_C";
+char gOwnerIconCodeOH[] = "O_H";
+char gSceneDirMountName2[] = "HO2";
+char gSceneDirMountName8[] = "HO8";
+char gOwnerIconCodeOD[] = "O_D";
+char gOwnerIconCodeMD[] = "M_D";
+char gOwnerIconCodeWA[] = "W_A";
+char gSceneDirMountName0[] = "HO0";
+char gOwnerIconCodeOE[] = "O_E";
+char gEyecatchNarcName[] = "eyecatch.narc";
+char gCompeNarcName[] = "compe.narc";
+char gGametitleNarcName[] = "gametitle.narc";
+char gOwnerIconCodeWD[] = "W_D";
+char gOgtestNarcName[] = "ogtest.narc";
+char gOwnerIconCodeMA[] = "M_A";
+char gOwnerIconCodeOB[] = "O_B";
+char gOwnerIconCodeOC[] = "O_C";
+char gSceneDirMountName1[] = "HO1";
+char gSceneDirMountName6[] = "HO6";
+char gSceneDirMountName4[] = "HO4";
+char gOwnerIconCodeWB[] = "W_B";
+char gNinviewNarcName[] = "ninview.narc";
+char gSceneDirMountName3[] = "HO3";
+char gDogshowNarcName[] = "dogshow.narc";
+char gSceneDirMountName7[] = "HO7";
+char gSceneDirMountName5[] = "HO5";
+char *gSceneDirMountNames[9] = {gSceneDirMountName0, gSceneDirMountName1, gSceneDirMountName2,
+                                gSceneDirMountName3, gSceneDirMountName4, gSceneDirMountName5,
+                                gSceneDirMountName6, gSceneDirMountName7, gSceneDirMountName8};
+char gOwnerIconCodeMB[] = "M_B";
 char *gOwnerIconCodes[16] = {
-    data_02140c90, data_02140c8c, data_02140c88, data_02140c58, data_02140cb0, data_02140cac,
-    data_02140ca0, data_02140c9c, data_02140c94, data_02140c6c, data_02140c84, data_02140cb4,
-    data_02140ca4, data_02140c98, data_02140c68, data_02140c70,
+    gOwnerIconCodeOA, gOwnerIconCodeMA, gOwnerIconCodeMB, gOwnerIconCodeMC, gOwnerIconCodeMD, gOwnerIconCodeWA,
+    gOwnerIconCodeWB, gOwnerIconCodeWC, gOwnerIconCodeWD, gOwnerIconCodeOB, gOwnerIconCodeOC, gOwnerIconCodeOD,
+    gOwnerIconCodeOE, gOwnerIconCodeOF, gOwnerIconCodeOG, gOwnerIconCodeOH,
 };
-char *data_02140d64[9] = {data_02140cd0, data_02140d30, data_02140ce0, data_02140cb8, data_02140cc4,
-                          data_02140d20, data_02140cf0, data_02140d00, data_02140d10};
+char *gSceneDirArchiveNames[9] = {gNinviewNarcName, gGametitleNarcName, gContactNarcName,
+                                  gCompeNarcName,   gOgtestNarcName,    gEyecatchNarcName,
+                                  gObjtestNarcName, gAgilityNarcName,   gDogshowNarcName};
 
-void func_020c77e0(void *a0, s32 a1) {
-    NNSiFndArchiveHeader *v7;
-    s32 v1;
-    enum { K0 } v2;
-    s32 v5;
-    char *v3;
-    FSArchive *v4;
-    u8 *v6;
-    char b4[64];
-    FSFile b68;
+// Reads one of the /Scene/ archives into the heap and mounts it.
+void LoadSceneDirArchive(void *heap, s32 dirIndex) {
+    NNSiFndArchiveHeader *header;
+    s32 arcName;
+    enum { K0 } prefix;
+    s32 size;
+    char *mountName;
+    FSArchive *archive;
+    u8 *block;
+    char path[64];
+    FSFile file;
 
-    data_02158ac8.mUnk_00->mUnk_08 = a1;
-    v1 = (s32) data_02140d64[a1];
-    v2 = K0;
-    if (v2 != 0) {
-        snprintf(b4, 0x40, "/Scene/%s_%s", v2, v1);
+    gFileManager.mUnk_00->mUnk_08 = dirIndex;
+    arcName = (s32) gSceneDirArchiveNames[dirIndex];
+    prefix = K0;
+    if (prefix != 0) {
+        snprintf(path, 0x40, "/Scene/%s_%s", prefix, arcName);
     } else {
-        snprintf(b4, 0x40, "/Scene/%s", v1);
+        snprintf(path, 0x40, "/Scene/%s", arcName);
     }
-    v3 = data_02140d40[a1];
-    v4 = 0;
-    InitFile(&b68);
-    if (FS_OpenFile(&b68, b4) != 0) {
-        v5 = b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04;
-        v6 = func_02003850(a0, ((v5 + 0xf) & ~0xf) + 0x60, 0x10);
-        if (v6 != 0) {
-            v7 = (NNSiFndArchiveHeader *) (v6 + 0x60);
-            if (v5 == func_02087e70(&b68, v7, v5) && ArchiveLoadFromMemory(v6, v3, v7) != 0) {
-                v4 = (FSArchive *) v6;
+    mountName = gSceneDirMountNames[dirIndex];
+    archive = 0;
+    InitFile(&file);
+    if (FS_OpenFile(&file, path) != 0) {
+        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        if (block != 0) {
+            header = (NNSiFndArchiveHeader *) (block + 0x60);
+            if (size == func_02087e70(&file, header, size) && ArchiveLoadFromMemory(block, mountName, header) != 0) {
+                archive = (FSArchive *) block;
             }
         }
-        FS_CloseFile(&b68);
+        FS_CloseFile(&file);
     }
-    data_02158ac8.mUnk_00->mUnk_0c = v4;
+    gFileManager.mUnk_00->mUnk_0c = archive;
 }
 
-void *func_020c7790(char *a0) {
-    char b4[64];
+void *FindSceneDirFile(char *name) {
+    char path[64];
 
-    snprintf(b4, 0x40, "%s:%s", data_02140d40[data_02158ac8.mUnk_00->mUnk_08], a0);
-    return ArchiveFileGetAddress(b4);
+    snprintf(path, 0x40, "%s:%s", gSceneDirMountNames[gFileManager.mUnk_00->mUnk_08], name);
+    return ArchiveFileGetAddress(path);
 }
 
-struct Unk02140fe8 *func_020c7740(void) {
-    FSArchive *v1;
-    struct Unk02140fe8 *v2;
+struct Unk02140fe8 *ReleaseSceneDirArchive(void) {
+    FSArchive *archive;
+    struct Unk02140fe8 *manager;
 
-    v1 = data_02158ac8.mUnk_00->mUnk_0c;
-    if (v1 != 0) {
-        ArchiveUnload(v1);
+    archive = gFileManager.mUnk_00->mUnk_0c;
+    if (archive != NULL) {
+        ArchiveUnload(archive);
     }
-    data_02158ac8.mUnk_00->mUnk_08 = 0xffff;
-    v2 = data_02158ac8.mUnk_00;
-    v2->mUnk_0c = 0;
-    return v2;
+    gFileManager.mUnk_00->mUnk_08 = 0xffff;
+    manager = gFileManager.mUnk_00;
+    manager->mUnk_0c = NULL;
+    return manager;
 }
 
-void *func_020c75d0(void *a0) {
-    FSFile b0;
-    struct Unk02140fe8 *v1;
-    u32 v2;
-    struct Unk02140fe8 *v5;
-    char *v7;
-    u8 *v10;
-    enum { K0 } v9;
-    u32 v4;
-    FSFile b68;
-    void *v3;
-    u32 v6;
+void *InitFileManager(void *heap) {
+    FSFile iniFile;
+    struct Unk02140fe8 *manager;
+    u32 tableSize;
+    struct Unk02140fe8 *iniText;
+    char *timeText;
+    u8 *end;
+    enum { K0 } iniPath;
+    u32 iniSize;
+    FSFile timeFile;
+    void *table;
+    u32 timeSize;
 
-    v1 = func_020038a8(a0, 0x1c);
-    if (!v1) {
-        return v1;
+    manager = func_020038a8(heap, 0x1c);
+    if (!manager) {
+        return manager;
     }
-    v2 = FS_TryLoadTable(0, 0);
-    v3 = func_020038a8(a0, v2);
-    v1->mUnk_00 = v2;
-    v1->mUnk_04 = v3;
-    v1->mUnk_08 = 0xffff;
-    v1->mUnk_0a = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_18 = 0;
-    FS_TryLoadTable((u32) v1->mUnk_04, v1->mUnk_00);
-    v9 = (s32) "/System/system.ini";
-    InitFile(&b0);
-    FS_OpenFile(&b0, (char *) v9);
-    v4 = (b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04);
-    v5 = func_020038a8(a0, v4);
-    func_02087e70(&b0, v5, v4);
-    v1->mUnk_14 = v5;
-    FS_CloseFile(&b0);
-    InitFile(&b68);
-    if (FS_OpenFile(&b68, "/System/buildtime.txt") != 0) {
-        v6 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
-        v7 = func_020038a8(a0, v6);
-        func_02087e70(&b68, v7, v6);
-        FS_CloseFile(&b68);
-        v1->mUnk_18 = v7;
-        v10 = (u8 *) v7;
-        while (*v10 != 0xd && *v10 != 0) {
-            v10++;
+    tableSize = FS_TryLoadTable(0, 0);
+    table = func_020038a8(heap, tableSize);
+    manager->mUnk_00 = tableSize;
+    manager->mUnk_04 = table;
+    manager->mUnk_08 = 0xffff;
+    manager->mUnk_0a = 0;
+    manager->mUnk_0c = NULL;
+    manager->mUnk_10 = NULL;
+    manager->mUnk_14 = NULL;
+    manager->mUnk_18 = NULL;
+    FS_TryLoadTable((u32) manager->mUnk_04, manager->mUnk_00);
+    iniPath = (s32) "/System/system.ini";
+    InitFile(&iniFile);
+    FS_OpenFile(&iniFile, (char *) iniPath);
+    iniSize = (iniFile.mProp.w.mUnk_08 - iniFile.mProp.w.mUnk_04);
+    iniText = func_020038a8(heap, iniSize);
+    func_02087e70(&iniFile, iniText, iniSize);
+    manager->mUnk_14 = iniText;
+    FS_CloseFile(&iniFile);
+    InitFile(&timeFile);
+    if (FS_OpenFile(&timeFile, "/System/buildtime.txt") != 0) {
+        timeSize = (timeFile.mProp.w.mUnk_08 - timeFile.mProp.w.mUnk_04);
+        timeText = func_020038a8(heap, timeSize);
+        func_02087e70(&timeFile, timeText, timeSize);
+        FS_CloseFile(&timeFile);
+        manager->mUnk_18 = timeText;
+        end = (u8 *) timeText;
+        while (*end != 0xd && *end != 0) {
+            end++;
         }
-        *v10 = 0;
+        *end = 0;
     } else {
-        v1->mUnk_18 = "nazo version";
+        manager->mUnk_18 = "nazo version";
     }
-    data_02158ac8.mUnk_00 = v1;
-    return &data_02158ac8;
+    gFileManager.mUnk_00 = manager;
+    return &gFileManager;
 }
 
-struct Unk02140fe8 *func_020c75bc(void) {
-    return data_02158ac8.mUnk_00->mUnk_14;
+struct Unk02140fe8 *GetSystemIni(void) {
+    return gFileManager.mUnk_00->mUnk_14;
 }
 
-void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1) {
-    void *v1;
-    char *v2;
-    enum { K0 } v3;
-    u32 v4;
-    char b4[64];
-    FSFile b68;
-    const struct Unk02130fb0 *v5;
+void *LoadFieldModel(struct Unk0207d42cB **heap, s32 field) {
+    void *model;
+    char *name;
+    enum { K0 } prefix;
+    u32 size;
+    char path[64];
+    FSFile file;
+    const struct Unk02130fb0 *info;
 
-    v1 = 0;
-    InitFile(&b68);
-    v5 = &data_02130fb0[a1];
-    v2 = v5->mUnk_04;
-    if (v2 != 0) {
-        v3 = K0;
-        if (v3 != 0) {
-            snprintf(b4, 0x40, "/Field/%s_%s.nsbmd", v3, v2);
+    model = NULL;
+    InitFile(&file);
+    info = &data_02130fb0[field];
+    name = info->mUnk_04;
+    if (name != NULL) {
+        prefix = K0;
+        if (prefix != 0) {
+            snprintf(path, 0x40, "/Field/%s_%s.nsbmd", prefix, name);
         } else {
-            snprintf(b4, 0x40, "/Field/%s.nsbmd", v2);
+            snprintf(path, 0x40, "/Field/%s.nsbmd", name);
         }
-        if (FS_OpenFile(&b68, b4) != 0) {
-            v4 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
-            v1 = func_020038a8(a0, v4);
-            func_02087e70(&b68, v1, v4);
-            FS_CloseFile(&b68);
-        }
-    }
-    return v1;
-}
-
-NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1) {
-    const struct Unk02130fb0 *v3;
-    char b0[64];
-    u32 v2;
-    struct Unk020c7020Z b64;
-    void *v1;
-
-    v1 = 0;
-    InitFile(&b64.mUnk_00);
-    v3 = &data_02130fb0[a1];
-    if (v3->mUnk_08 != 0) {
-        snprintf(b0, 0x40, "/Field/%s.nsbmd", v3->mUnk_08);
-        if (FS_OpenFile(&b64.mUnk_00, b0) != 0) {
-            v2 = (b64.mUnk_00.mProp.w.mUnk_08 - b64.mUnk_00.mProp.w.mUnk_04);
-            v1 = func_020038a8(a0, v2);
-            func_02087e70(&b64.mUnk_00, v1, v2);
-            FS_CloseFile(&b64.mUnk_00);
+        if (FS_OpenFile(&file, path) != 0) {
+            size = (file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+            model = func_020038a8(heap, size);
+            func_02087e70(&file, model, size);
+            FS_CloseFile(&file);
         }
     }
-    return v1;
+    return model;
 }
 
-void *func_020c739c(struct Unk0207d42cB **a0, s32 a1) {
-    void *v1;
-    void *v2;
-    u32 v3;
-    NNSG3dResFileHeader *v4;
-    struct Unk020c7020Z b0;
+NNSG3dResFileHeader *LoadFieldVrModel(struct Unk0207d42cB **heap, s32 field) {
+    const struct Unk02130fb0 *info;
+    char path[64];
+    u32 size;
+    struct Unk020c7020Z file;
+    void *model;
 
-    v1 = 0;
-    v2 = 0;
-    switch (a1) {
+    model = NULL;
+    InitFile(&file.mUnk_00);
+    info = &data_02130fb0[field];
+    if (info->mUnk_08 != NULL) {
+        snprintf(path, 0x40, "/Field/%s.nsbmd", info->mUnk_08);
+        if (FS_OpenFile(&file.mUnk_00, path) != 0) {
+            size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+            model = func_020038a8(heap, size);
+            func_02087e70(&file.mUnk_00, model, size);
+            FS_CloseFile(&file.mUnk_00);
+        }
+    }
+    return model;
+}
+
+void *LoadFieldNsbca(struct Unk0207d42cB **heap, s32 field) {
+    void *anim;
+    void *path;
+    u32 size;
+    NNSG3dResFileHeader *resource;
+    struct Unk020c7020Z file;
+
+    anim = NULL;
+    path = NULL;
+    switch (field) {
         case 0x1b:
-            v2 = "/Field/Kennel_1.nsbca";
+            path = "/Field/Kennel_1.nsbca";
             break;
         case 0x1f:
-            v2 = "/Field/Fld_Room9.nsbca";
+            path = "/Field/Fld_Room9.nsbca";
             break;
     }
-    if (v2) {
-        v1 = 0;
-        InitFile(&b0.mUnk_00);
-        if (FS_OpenFile(&b0.mUnk_00, v2) != 0) {
-            v3 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-            v4 = func_020038a8(a0, v3);
-            func_02087e70(&b0.mUnk_00, v4, v3);
-            FS_CloseFile(&b0.mUnk_00);
-            v1 = GetFileEntryByIndex(v4, 0);
+    if (path) {
+        anim = NULL;
+        InitFile(&file.mUnk_00);
+        if (FS_OpenFile(&file.mUnk_00, path) != 0) {
+            size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+            resource = func_020038a8(heap, size);
+            func_02087e70(&file.mUnk_00, resource, size);
+            FS_CloseFile(&file.mUnk_00);
+            anim = GetFileEntryByIndex(resource, 0);
         }
     }
-    return v1;
+    return anim;
 }
 
-void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1) {
-    const struct Unk02130fb0 *v1;
-    void *v2;
-    u32 v3;
-    NNSG3dResFileHeader *v4;
-    char b0[64];
-    FSFile b64;
+void *LoadFieldNsbma(struct Unk0207d42cB **heap, s32 field) {
+    const struct Unk02130fb0 *info;
+    void *anim;
+    u32 size;
+    NNSG3dResFileHeader *resource;
+    char path[64];
+    FSFile file;
 
-    v1 = &data_02130fb0[a1];
-    v2 = 0;
-    if (v1->mUnk_19 != 0) {
-        snprintf(b0, 0x40, "/Field/%s.nsbma", v1->mUnk_04);
-        InitFile(&b64);
-        if (FS_OpenFile(&b64, b0) != 0) {
-            v3 = (b64.mProp.w.mUnk_08 - b64.mProp.w.mUnk_04);
-            v4 = func_020038a8(a0, v3);
-            func_02087e70(&b64, v4, v3);
-            FS_CloseFile(&b64);
-            v2 = GetFileEntryByIndex(v4, 0);
+    info = &data_02130fb0[field];
+    anim = NULL;
+    if (info->mUnk_19 != 0) {
+        snprintf(path, 0x40, "/Field/%s.nsbma", info->mUnk_04);
+        InitFile(&file);
+        if (FS_OpenFile(&file, path) != 0) {
+            size = (file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+            resource = func_020038a8(heap, size);
+            func_02087e70(&file, resource, size);
+            FS_CloseFile(&file);
+            anim = GetFileEntryByIndex(resource, 0);
         }
     }
-    return v2;
+    return anim;
 }
 
-void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3) {
-    snprintf(a0, a1, "%s", data_02130384[a2].mArcCode);
-    a0[4] += a3;
+// The fifth letter of a breed code picks the variant.
+void BuildDogArcCode(u8 *code, s32 codeSize, s32 breed, s32 variant) {
+    snprintf(code, codeSize, "%s", data_02130384[breed].mArcCode);
+    code[4] += variant;
 }
 
-void func_020c722c(char *a0, s32 a1, s32 a2, s32 a3) {
-    u8 b0[16];
+void BuildDogArcPath(char *path, s32 pathSize, s32 breed, s32 variant) {
+    u8 code[16];
 
-    snprintf(b0, 0x10, "%s", data_02130384[a2].mArcCode);
-    b0[4] += a3;
-    snprintf(a0, a1, "/DogArc/%s.narc", b0);
+    snprintf(code, 0x10, "%s", data_02130384[breed].mArcCode);
+    code[4] += variant;
+    snprintf(path, pathSize, "/DogArc/%s.narc", code);
 }
 
-void *func_020c7184(struct Unk0207d42cB **a0, s32 a1) {
-    void *v1;
-    u32 v2;
-    NNSG3dResFileHeader *v3;
-    char b0[128];
-    FSFile b128;
+void *LoadDogAnm(struct Unk0207d42cB **heap, s32 animId) {
+    void *anim;
+    u32 size;
+    NNSG3dResFileHeader *resource;
+    char path[128];
+    FSFile file;
 
-    snprintf(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", data_0212c9dc[a1].mUnk_00);
-    v1 = 0;
-    InitFile(&b128);
-    if (FS_OpenFile(&b128, b0) != 0) {
-        v2 = (b128.mProp.w.mUnk_08 - b128.mProp.w.mUnk_04);
-        v3 = func_020038a8(a0, v2);
-        func_02087e70(&b128, v3, v2);
-        FS_CloseFile(&b128);
-        v1 = GetFileEntryByIndex(v3, 0);
+    snprintf(path, 0x80, "/Dog/Anm/Load/%s.nsbca", data_0212c9dc[animId].mUnk_00);
+    anim = NULL;
+    InitFile(&file);
+    if (FS_OpenFile(&file, path) != 0) {
+        size = (file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+        resource = func_020038a8(heap, size);
+        func_02087e70(&file, resource, size);
+        FS_CloseFile(&file);
+        anim = GetFileEntryByIndex(resource, 0);
     }
-    return v1;
+    return anim;
 }
 
-NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0) {
-    void *v1;
-    u32 v2;
-    struct Unk020c7020Z b0;
-    enum { K0 } v3;
+NNSG3dResFileHeader *LoadDogShadowModel(struct Unk0207d42cB **heap) {
+    void *model;
+    u32 size;
+    struct Unk020c7020Z file;
+    enum { K0 } path;
 
-    v3 = (s32) "/Shadow/Dg_shadow.nsbmd";
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
-        v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8(a0, v2);
-        func_02087e70(&b0.mUnk_00, v1, v2);
-        FS_CloseFile(&b0.mUnk_00);
+    path = (s32) "/Shadow/Dg_shadow.nsbmd";
+    model = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        model = func_020038a8(heap, size);
+        func_02087e70(&file.mUnk_00, model, size);
+        FS_CloseFile(&file.mUnk_00);
     }
-    return v1;
+    return model;
 }
 
-void *func_020c7094(struct Unk0207d42cB **a0) {
-    void *v1;
-    u32 v2;
-    struct Unk020c7020Z b0;
-    enum { K0 } v3;
+void *LoadDogTanModel(struct Unk0207d42cB **heap) {
+    void *model;
+    u32 size;
+    struct Unk020c7020Z file;
+    enum { K0 } path;
 
-    v3 = (s32) "/Dog/Model/Tan_model.nsbmd";
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
-        v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8(a0, v2);
-        func_02087e70(&b0.mUnk_00, v1, v2);
-        FS_CloseFile(&b0.mUnk_00);
+    path = (s32) "/Dog/Model/Tan_model.nsbmd";
+    model = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        model = func_020038a8(heap, size);
+        func_02087e70(&file.mUnk_00, model, size);
+        FS_CloseFile(&file.mUnk_00);
     }
-    return v1;
+    return model;
 }
 
-NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, char *a1) {
-    void *v1;
-    u32 v2;
-    struct Unk020c7020Z b0;
+NNSG3dResFileHeader *LoadNsbmdFile(struct Unk0207d42cB **heap, char *path) {
+    void *model;
+    u32 size;
+    struct Unk020c7020Z file;
 
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, a1) != 0) {
-        v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8(a0, v2);
-        func_02087e70(&b0.mUnk_00, v1, v2);
-        FS_CloseFile(&b0.mUnk_00);
+    model = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
+        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        model = func_020038a8(heap, size);
+        func_02087e70(&file.mUnk_00, model, size);
+        FS_CloseFile(&file.mUnk_00);
     }
-    return v1;
+    return model;
 }
 
-void *func_020c6f9c(struct Unk0207d42cB **a0, char *a1) {
-    void *v1;
-    u32 v2;
-    NNSG3dResFileHeader *v3;
-    struct Unk020c7020Z b0;
+void *LoadFirstFileEntry(struct Unk0207d42cB **heap, char *path) {
+    void *entry;
+    u32 size;
+    NNSG3dResFileHeader *resource;
+    struct Unk020c7020Z file;
 
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, a1) != 0) {
-        v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v3 = func_020038a8(a0, v2);
-        func_02087e70(&b0.mUnk_00, v3, v2);
-        FS_CloseFile(&b0.mUnk_00);
-        v1 = GetFileEntryByIndex(v3, 0);
+    entry = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
+        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        resource = func_020038a8(heap, size);
+        func_02087e70(&file.mUnk_00, resource, size);
+        FS_CloseFile(&file.mUnk_00);
+        entry = GetFileEntryByIndex(resource, 0);
     }
-    return v1;
+    return entry;
 }
 
-void func_020c6edc(void *a0) {
-    NNSiFndArchiveHeader *v4;
-    enum { K1 } v6;
-    enum { K0 } v5;
-    FSArchive *v1;
-    s32 v2;
-    u8 *v3;
-    FSFile b0;
+void LoadDogKeepArchive(void *heap) {
+    NNSiFndArchiveHeader *header;
+    enum { K1 } mountName;
+    enum { K0 } path;
+    FSArchive *archive;
+    s32 size;
+    u8 *block;
+    FSFile file;
 
-    v5 = (s32) "/Dog/Anm/Keep.narc";
-    v6 = (s32) "DKP";
-    v1 = 0;
-    InitFile(&b0);
-    if (FS_OpenFile(&b0, (char *) v5) != 0) {
-        v2 = b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04;
-        v3 = func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
-        if (v3 != 0) {
-            v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
-            if (v2 == func_02087e70(&b0, v4, v2) && ArchiveLoadFromMemory(v3, (char *) v6, v4) != 0) {
-                v1 = (FSArchive *) v3;
+    path = (s32) "/Dog/Anm/Keep.narc";
+    mountName = (s32) "DKP";
+    archive = 0;
+    InitFile(&file);
+    if (FS_OpenFile(&file, (char *) path) != 0) {
+        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        if (block != 0) {
+            header = (NNSiFndArchiveHeader *) (block + 0x60);
+            if (size == func_02087e70(&file, header, size) &&
+                ArchiveLoadFromMemory(block, (char *) mountName, header) != 0) {
+                archive = (FSArchive *) block;
             }
         }
-        FS_CloseFile(&b0);
+        FS_CloseFile(&file);
     }
-    data_02158ac8.mUnk_00->mUnk_10 = v1;
+    gFileManager.mUnk_00->mUnk_10 = archive;
 }
 
-void *func_020c6ea0(char *a0) {
-    char b0[68];
+void *FindDogKeepEntry(char *name) {
+    char path[68];
 
-    snprintf(b0, 0x40, "DKP:%s", a0);
-    return GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
+    snprintf(path, 0x40, "DKP:%s", name);
+    return GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
 }
 
-struct Unk02140fe8 *func_020c6e68(void) {
-    struct Unk02140fe8 *v1;
+struct Unk02140fe8 *ReleaseDogKeepArchive(void) {
+    struct Unk02140fe8 *manager;
 
-    ArchiveUnload(data_02158ac8.mUnk_00->mUnk_10);
-    v1 = data_02158ac8.mUnk_00;
-    v1->mUnk_10 = 0;
-    return v1;
+    ArchiveUnload(gFileManager.mUnk_00->mUnk_10);
+    manager = gFileManager.mUnk_00;
+    manager->mUnk_10 = NULL;
+    return manager;
 }
 
-NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0) {
-    void *v1;
-    u32 v2;
-    struct Unk020c7020Z b0;
-    enum { K0 } v3;
+NNSG3dResFileHeader *LoadDebugColAModel(struct Unk0207d42cB **heap) {
+    void *model;
+    u32 size;
+    struct Unk020c7020Z file;
+    enum { K0 } path;
 
-    v3 = (s32) "/Debug/col_a.nsbmd";
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
-        v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8(a0, v2);
-        func_02087e70(&b0.mUnk_00, v1, v2);
-        FS_CloseFile(&b0.mUnk_00);
+    path = (s32) "/Debug/col_a.nsbmd";
+    model = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        model = func_020038a8(heap, size);
+        func_02087e70(&file.mUnk_00, model, size);
+        FS_CloseFile(&file.mUnk_00);
     }
-    return v1;
+    return model;
 }
 
-NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0) {
-    void *v1;
-    u32 v2;
-    struct Unk020c7020Z b0;
-    enum { K0 } v3;
+NNSG3dResFileHeader *LoadDebugColBModel(struct Unk0207d42cB **heap) {
+    void *model;
+    u32 size;
+    struct Unk020c7020Z file;
+    enum { K0 } path;
 
-    v3 = (s32) "/Debug/col_b.nsbmd";
-    v1 = 0;
-    InitFile(&b0.mUnk_00);
-    if (FS_OpenFile(&b0.mUnk_00, (char *) v3) != 0) {
-        v2 = (b0.mUnk_00.mProp.w.mUnk_08 - b0.mUnk_00.mProp.w.mUnk_04);
-        v1 = func_020038a8(a0, v2);
-        func_02087e70(&b0.mUnk_00, v1, v2);
-        FS_CloseFile(&b0.mUnk_00);
+    path = (s32) "/Debug/col_b.nsbmd";
+    model = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        model = func_020038a8(heap, size);
+        func_02087e70(&file.mUnk_00, model, size);
+        FS_CloseFile(&file.mUnk_00);
     }
-    return v1;
+    return model;
 }
 
-s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct DogIconImages *a2) {
-    NNSiFndArchiveHeader *v6;
-    void *v2;
-    char *v1;
-    u8 *v5;
-    FSArchive *v3;
-    s32 v4;
-    char b4[64];
-    FSFile b68;
+s32 LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *image) {
+    NNSiFndArchiveHeader *header;
+    void *mountName;
+    char *code;
+    u8 *block;
+    FSArchive *archive;
+    s32 size;
+    char path[64];
+    FSFile file;
 
-    v1 = gOwnerIconCodes[a1];
-    v2 = "FCE";
-    snprintf(b4, 0x40, "/OwnerIcon/%s.narc", v1);
-    v3 = 0;
-    a2->mCellLayout = 0;
-    a2->mNceData = 0;
-    a2->mPalette = 0;
-    InitFile(&b68);
-    if (FS_OpenFile(&b68, b4) != 0) {
-        v4 = b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04;
-        v5 = func_02003850(a0, ((v4 + 0xf) & ~0xf) + 0x60, 0x10);
-        if (v5 != 0) {
-            v6 = (NNSiFndArchiveHeader *) (v5 + 0x60);
-            if (v4 == func_02087e70(&b68, v6, v4) && ArchiveLoadFromMemory(v5, v2, v6) != 0) {
-                v3 = (FSArchive *) v5;
+    code = gOwnerIconCodes[iconNo];
+    mountName = "FCE";
+    snprintf(path, 0x40, "/OwnerIcon/%s.narc", code);
+    archive = NULL;
+    image->mCellLayout = NULL;
+    image->mNceData = NULL;
+    image->mPalette = NULL;
+    InitFile(&file);
+    if (FS_OpenFile(&file, path) != 0) {
+        size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        if (block != NULL) {
+            header = (NNSiFndArchiveHeader *) (block + 0x60);
+            if (size == func_02087e70(&file, header, size) && ArchiveLoadFromMemory(block, mountName, header) != 0) {
+                archive = (FSArchive *) block;
             }
         }
-        FS_CloseFile(&b68);
+        FS_CloseFile(&file);
     }
-    snprintf(b4, 0x40, "%s:%s.bncl", v2, v1);
-    a2->mCellLayout = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:fs_%s.nce.bncd", v2, v1);
-    a2->mNceData = ArchiveFileGetAddress(b4);
-    snprintf(b4, 0x40, "%s:fs_%s.NCLR", v2, v1);
-    a2->mPalette = func_02006b68(ArchiveFileGetAddress(b4));
-    return ArchiveUnload(v3);
+    snprintf(path, 0x40, "%s:%s.bncl", mountName, code);
+    image->mCellLayout = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:fs_%s.nce.bncd", mountName, code);
+    image->mNceData = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:fs_%s.NCLR", mountName, code);
+    image->mPalette = func_02006b68(ArchiveFileGetAddress(path));
+    return ArchiveUnload(archive);
 }
 
-void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct DogIconImages *a3) {
-    void *v1;
-    NNSiFndArchiveHeader *v5;
-    s32 v3;
-    FSArchive *v2;
-    u8 *v4;
-    u8 b4[6];
-    char b10[64];
-    struct Unk020c7020Z b76;
+void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogIconImages *image) {
+    void *mountName;
+    NNSiFndArchiveHeader *header;
+    s32 size;
+    FSArchive *archive;
+    u8 *block;
+    u8 code[6];
+    char path[64];
+    struct Unk020c7020Z file;
 
-    v1 = "NDI";
-    snprintf(b4, 6, "%s", data_02130384[a1].mArcCode);
-    b4[4] += a2;
-    snprintf(b10, 0x40, "/DogIconArc/%s.narc", b4);
-    v2 = 0;
-    a3->mCellLayout = 0;
-    a3->mNceData = 0;
-    a3->mPalette = 0;
-    InitFile(&b76.mUnk_00);
-    if (FS_OpenFile(&b76.mUnk_00, b10) != 0) {
-        v3 = b76.mUnk_00.mProp.w.mUnk_08 - b76.mUnk_00.mProp.w.mUnk_04;
-        v4 = func_02003850(a0, ((v3 + 0xf) & ~0xf) + 0x60, 0x10);
-        if (v4 != 0) {
-            v5 = (NNSiFndArchiveHeader *) (v4 + 0x60);
-            if (v3 == func_02087e70(&b76.mUnk_00, v5, v3) && ArchiveLoadFromMemory(v4, v1, v5) != 0) {
-                v2 = (FSArchive *) v4;
+    mountName = "NDI";
+    snprintf(code, 6, "%s", data_02130384[breed].mArcCode);
+    code[4] += variant;
+    snprintf(path, 0x40, "/DogIconArc/%s.narc", code);
+    archive = NULL;
+    image->mCellLayout = NULL;
+    image->mNceData = NULL;
+    image->mPalette = NULL;
+    InitFile(&file.mUnk_00);
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
+        size = file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04;
+        block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
+        if (block != NULL) {
+            header = (NNSiFndArchiveHeader *) (block + 0x60);
+            if (size == func_02087e70(&file.mUnk_00, header, size) &&
+                ArchiveLoadFromMemory(block, mountName, header) != 0) {
+                archive = (FSArchive *) block;
             }
         }
-        FS_CloseFile(&b76.mUnk_00);
+        FS_CloseFile(&file.mUnk_00);
     }
-    snprintf(b10, 0x40, "%s:%s.bncl", v1, b4);
-    a3->mCellLayout = ArchiveFileGetAddress(b10);
-    snprintf(b10, 0x40, "%s:%s.nce.bncd", v1, b4);
-    a3->mNceData = ArchiveFileGetAddress(b10);
-    snprintf(b10, 0x40, "%s:%s.NCLR", v1, b4);
-    a3->mPalette = func_02006b68(ArchiveFileGetAddress(b10));
-    ArchiveUnload(v2);
+    snprintf(path, 0x40, "%s:%s.bncl", mountName, code);
+    image->mCellLayout = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:%s.nce.bncd", mountName, code);
+    image->mNceData = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:%s.NCLR", mountName, code);
+    image->mPalette = func_02006b68(ArchiveFileGetAddress(path));
+    ArchiveUnload(archive);
 }
 
-struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1) {
-    const struct NpcDogEntry *v2;
-    struct Unk020cf098 *v3;
-    u32 v4;
-    char b4[64];
-    FSFile b68;
+struct Unk020cf098 *LoadNpcDog(s32 *heap, s32 index) {
+    const struct NpcDogEntry *entry;
+    struct Unk020cf098 *dog;
+    u32 size;
+    char path[64];
+    FSFile file;
 
-    v2 = &gNpcDogs[(s16) a1];
-    snprintf(b4, 0x40, "/NPC/npcdog_%d_%d.dog", v2->mBreed, v2->mVariant);
-    v3 = 0;
-    InitFile(&b68);
-    if (FS_OpenFile(&b68, b4) != 0) {
-        v4 = (b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04);
-        v3 = func_020038a8(a0, v4);
-        func_02087e70(&b68, v3, v4);
-        FS_CloseFile(&b68);
+    entry = &gNpcDogs[(s16) index];
+    snprintf(path, 0x40, "/NPC/npcdog_%d_%d.dog", entry->mBreed, entry->mVariant);
+    dog = NULL;
+    InitFile(&file);
+    if (FS_OpenFile(&file, path) != 0) {
+        size = (file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+        dog = func_020038a8(heap, size);
+        func_02087e70(&file, dog, size);
+        FS_CloseFile(&file);
     }
-    func_020d0174(v3, func_020cbbe8(data_02159e30->mUnk_38, v2->mNameMessageId, 0));
-    v3->mUnk_66 = v2->mUnk_04;
-    func_020d01e0(v3);
-    return v3;
+    func_020d0174(dog, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
+    dog->mUnk_66 = entry->mUnk_04;
+    func_020d01e0(dog);
+    return dog;
 }
 
-void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3) {
-    struct Unk020cf098 *v2;
-    char b0[64];
-    FSFile b64;
-    u8(*v4)[0x13c];
-    u32 v5;
-    FSFile b132;
-    u32 v3;
-    const struct KennelDogEntry *v1;
+void LoadKennelDog(struct Unk020cf098 **dog, u8 (**info)[0x13c], s32 *heap, s32 index) {
+    struct Unk020cf098 *dogData;
+    char path[64];
+    FSFile file;
+    u8(*infoData)[0x13c];
+    u32 infoSize;
+    FSFile infoFile;
+    u32 size;
+    const struct KennelDogEntry *entry;
 
-    v1 = &gKennelDogs[(s16) a3];
-    snprintf(b0, 0x40, "/NPC/kenneldog_%d_2.dog", a3);
-    v2 = 0;
-    InitFile(&b64);
-    if (FS_OpenFile(&b64, b0) != 0) {
-        v3 = (b64.mProp.w.mUnk_08 - b64.mProp.w.mUnk_04);
-        v2 = func_020038a8(a2, v3);
-        func_02087e70(&b64, v2, v3);
-        FS_CloseFile(&b64);
+    entry = &gKennelDogs[(s16) index];
+    snprintf(path, 0x40, "/NPC/kenneldog_%d_2.dog", index);
+    dogData = NULL;
+    InitFile(&file);
+    if (FS_OpenFile(&file, path) != 0) {
+        size = (file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
+        dogData = func_020038a8(heap, size);
+        func_02087e70(&file, dogData, size);
+        FS_CloseFile(&file);
     }
-    func_020d0174(v2, func_020cbbe8(data_02159e30->mUnk_38, v1->mNameMessageId, 0));
-    v2->mUnk_66 = v1->mUnk_04;
-    func_020d01e0(v2);
-    *a0 = v2;
-    snprintf(b0, 0x40, "/NPC/kenneldog_%d.sci", a3);
-    v4 = 0;
-    InitFile(&b132);
-    if (FS_OpenFile(&b132, b0) != 0) {
-        v5 = (b132.mProp.w.mUnk_08 - b132.mProp.w.mUnk_04);
-        v4 = func_020038a8(a2, v5);
-        func_02087e70(&b132, v4, v5);
-        FS_CloseFile(&b132);
+    func_020d0174(dogData, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
+    dogData->mUnk_66 = entry->mUnk_04;
+    func_020d01e0(dogData);
+    *dog = dogData;
+    snprintf(path, 0x40, "/NPC/kenneldog_%d.sci", index);
+    infoData = NULL;
+    InitFile(&infoFile);
+    if (FS_OpenFile(&infoFile, path) != 0) {
+        infoSize = (infoFile.mProp.w.mUnk_08 - infoFile.mProp.w.mUnk_04);
+        infoData = func_020038a8(heap, infoSize);
+        func_02087e70(&infoFile, infoData, infoSize);
+        FS_CloseFile(&infoFile);
     }
-    *a1 = v4;
+    *info = infoData;
 }

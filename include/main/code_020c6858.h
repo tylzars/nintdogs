@@ -14,21 +14,21 @@ struct Unk0207d42cB;
 struct Unk02140fe8;
 struct DogIconImages;
 struct Unk020cf098;
-void func_020c722c(char *a0, s32 a1, s32 a2, s32 a3);
-void *func_020c7184(struct Unk0207d42cB **a0, s32 a1);
-NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0);
-void *func_020c7094(struct Unk0207d42cB **a0);
-NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, char *a1);
-void *func_020c6f9c(struct Unk0207d42cB **a0, char *a1);
-void func_020c6edc(void *a0);
-void *func_020c6ea0(char *a0);
-struct Unk02140fe8 *func_020c6e68(void);
-NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0);
-NNSG3dResFileHeader *func_020c6d78(struct Unk0207d42cB **a0);
-s32 func_020c6c18(NNSFndHeapHandle a0, s32 a1, struct DogIconImages *a2);
-void func_020c6a7c(NNSFndHeapHandle a0, s32 a1, s32 a2, struct DogIconImages *a3);
-struct Unk020cf098 *func_020c69a0(s32 *a0, s32 a1);
-void func_020c6858(struct Unk020cf098 **a0, u8 (**a1)[0x13c], s32 *a2, s32 a3);
+void BuildDogArcPath(char *path, s32 pathSize, s32 breed, s32 variant);
+void *LoadDogAnm(struct Unk0207d42cB **heap, s32 animId);
+NNSG3dResFileHeader *LoadDogShadowModel(struct Unk0207d42cB **heap);
+void *LoadDogTanModel(struct Unk0207d42cB **heap);
+NNSG3dResFileHeader *LoadNsbmdFile(struct Unk0207d42cB **heap, char *path);
+void *LoadFirstFileEntry(struct Unk0207d42cB **heap, char *path);
+void LoadDogKeepArchive(void *heap);
+void *FindDogKeepEntry(char *name);
+struct Unk02140fe8 *ReleaseDogKeepArchive(void);
+NNSG3dResFileHeader *LoadDebugColAModel(struct Unk0207d42cB **heap);
+NNSG3dResFileHeader *LoadDebugColBModel(struct Unk0207d42cB **heap);
+s32 LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *image);
+void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogIconImages *image);
+struct Unk020cf098 *LoadNpcDog(s32 *heap, s32 index);
+void LoadKennelDog(struct Unk020cf098 **dog, u8 (**info)[0x13c], s32 *heap, s32 index);
 
 #include "main/code_020c665c.h"
 
@@ -54,17 +54,17 @@ struct Unk02158ac8 {
     /* 00 */ struct Unk02140fe8 *mUnk_00;
 };
 
-extern struct Unk02158ac8 data_02158ac8;
-extern char *data_02140d40[];
-extern char *data_02140d64[];
+extern struct Unk02158ac8 gFileManager;
+extern char *gSceneDirMountNames[];
+extern char *gSceneDirArchiveNames[];
 
-void func_020c729c(u8 *a0, s32 a1, s32 a2, s32 a3);
-void *func_020c72e8(struct Unk0207d42cB **a0, s32 a1);
-void *func_020c739c(struct Unk0207d42cB **a0, s32 a1);
-NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1);
-void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1);
-struct Unk02140fe8 *func_020c75bc(void);
-void *func_020c75d0(void *a0);
-struct Unk02140fe8 *func_020c7740(void);
-void *func_020c7790(char *a0);
-void func_020c77e0(void *a0, s32 a1);
+void BuildDogArcCode(u8 *code, s32 codeSize, s32 breed, s32 variant);
+void *LoadFieldNsbma(struct Unk0207d42cB **heap, s32 field);
+void *LoadFieldNsbca(struct Unk0207d42cB **heap, s32 field);
+NNSG3dResFileHeader *LoadFieldVrModel(struct Unk0207d42cB **heap, s32 field);
+void *LoadFieldModel(struct Unk0207d42cB **heap, s32 field);
+struct Unk02140fe8 *GetSystemIni(void);
+void *InitFileManager(void *heap);
+struct Unk02140fe8 *ReleaseSceneDirArchive(void);
+void *FindSceneDirFile(char *name);
+void LoadSceneDirArchive(void *heap, s32 dirIndex);

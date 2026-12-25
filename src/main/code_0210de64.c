@@ -109,7 +109,7 @@ void func_0210de64(struct ItemObject *a0) {
         v1->mUnk_14--;
     } else {
         func_0210de64_inline(a0, 0x14, func_0210ec74);
-        func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b0);
+        ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
         func_0208b908(&a0->mSound, 7, &b0);
         func_020afc24(a0);
         return;

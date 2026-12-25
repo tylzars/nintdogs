@@ -69,7 +69,7 @@ void func_02114e70(s32 *a0) {
     s32 v1;
 
     data_0215a074 = func_020038a8(a0, 0x1b8);
-    func_020c9f18(&data_0215a074->mUnk_04);
+    InitGroupNode(&data_0215a074->mUnk_04);
     data_0215a074->mUnk_28 = func_020034f0(a0, 0xa000);
     for (v1 = 0; v1 < 3; v1++) {
         data_0215a074->mUnk_30[v1].mUnk_50 = func_020034f0(data_0215a074->mUnk_28, 0x2800);
@@ -191,8 +191,8 @@ void func_0211493c(void) {
                 v5 = &data_0215a074->mUnk_150[v1];
                 snprintf(b72, 0x40, data_0214a23c, data_0214a224[v1], v4->mUnk_00);
                 v4->mUnk_04 = ArchiveFileGetAddress(b72);
-                v4->mUnk_08 = func_020ca23c(v5->mUnk_08, v4->mUnk_04);
-                func_020ca368(v4->mUnk_08);
+                v4->mUnk_08 = CreateModelRes(v5->mUnk_08, v4->mUnk_04);
+                AddModelRes(v4->mUnk_08);
                 data_0215a074->mUnk_02 = v1;
                 data_0215a074->mUnk_00 = 1;
                 return;
@@ -300,7 +300,7 @@ s32 func_02114698(s32 a0) {
         func_020ca4b8(&data_0215a074->mUnk_04, v1->mUnk_04);
         v1->mUnk_04 = 0;
         if (data_0215a074->mUnk_12c[a0].mUnk_08) {
-            func_020ca388(data_0215a074->mUnk_12c[a0].mUnk_08);
+            RemoveModelRes(data_0215a074->mUnk_12c[a0].mUnk_08);
         }
         v2 = &data_0215a074->mUnk_30[a0];
         ArchiveUnload(v2->mUnk_4c);

@@ -2431,7 +2431,7 @@ s32 func_0200ccc4(struct DogObject *a0) {
     }
     v6 = &a0->mFaceTargetPos;
     v7 = &a0->mLookTargetPos;
-    *v6 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    *v6 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     *v7 = *v6;
     return func_02037130(a0, 0x300);
 }
@@ -2539,7 +2539,7 @@ void func_0200c690(struct DogObject *a0) {
             break;
         case 2:
             a0->mLookMode = 7;
-            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
             a0->mUnk_98 = 1;
             if (a0->mNextAnimIds[1] == 0x61) {
                 if (func_02035264(a0, 1) == 0) {
@@ -2555,7 +2555,7 @@ void func_0200c690(struct DogObject *a0) {
         case 3:
             if (a0->mStateFrames < 200) {
                 a0->mLookMode = 5;
-                a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+                a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
                 a0->mWinkKind = 2;
             } else {
                 a0->mLookMode = 9;
@@ -3371,11 +3371,11 @@ void func_02009688(struct DogObject *a0) {
                     b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
                     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
                     b24.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-                    v2 = FX_Div(func_020a5fcc()->mUnk_00.mUnk_6c, func_020a5fcc()->mUnk_00.mUnk_6e);
+                    v2 = FX_Div(func_020a5fcc()->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
                     v5 = -a0->mUnk_8a8[i].z;
                     v3 = MUL_FIXED12_ROUNDED(v5, v2);
                     v4 = MUL_FIXED12_ROUNDED(v3, 0x2b);
-                    b36 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+                    b36 = data_02159e94->mUnk_1c->mUnk_00.mPos;
                     func_01ff832c(v4 * a0->mUnk_8a8[i].x >> 12, &b0, &b36, &b36);
                     func_01ff832c(v4 * a0->mUnk_8a8[i].y >> 12, &b12, &b36, &b36);
                     func_01ff832c(a0->mUnk_8a8[i].z, &b24, &b36, &b36);

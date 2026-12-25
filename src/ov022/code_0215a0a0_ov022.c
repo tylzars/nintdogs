@@ -29,41 +29,41 @@ struct Unkov022_0215a7c0B *data_ov022_0215a7c0;
 
 void func_ov022_0215a728(void) {}
 
-void func_ov022_0215a670(struct Unk020c9990X *a0) {
+void func_ov022_0215a670(struct OrbitCamera *a0) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
-        a0->mUnk_80 += 0x100;
-        if (a0->mUnk_80 == 0x4000) {
-            a0->mUnk_80 = 0x3f00;
+        a0->mPitch += 0x100;
+        if (a0->mPitch == 0x4000) {
+            a0->mPitch = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        a0->mUnk_80 -= 0x100;
-        if (a0->mUnk_80 == 0xc000) {
-            a0->mUnk_80 = 0xc100;
+        a0->mPitch -= 0x100;
+        if (a0->mPitch == 0xc000) {
+            a0->mPitch = 0xc100;
         }
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mUnk_82 -= 0x200;
+        a0->mYaw -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mUnk_82 += 0x200;
+        a0->mYaw += 0x200;
     }
-    func_020c9ad4(a0);
+    UpdateOrbitCamera(a0);
 }
 
-struct Unk020c9990X *func_ov022_0215a608(s32 *a0) {
-    struct Unk020c9990X *v1;
+struct OrbitCamera *func_ov022_0215a608(s32 *a0) {
+    struct OrbitCamera *v1;
 
-    v1 = func_020c9990(a0);
-    v1->mUnk_00.mUnk_6c = FX_SinCosTable_[0x1c6];
-    v1->mUnk_00.mUnk_6e = FX_SinCosTable_[0x1c7];
-    v1->mUnk_00.mUnk_74 = 0x1000;
-    v1->mUnk_00.mUnk_78 = 0x2bc000;
-    v1->mUnk_00.mUnk_3c.x = 0;
-    v1->mUnk_00.mUnk_3c.y = 0x2000;
-    v1->mUnk_00.mUnk_3c.z = 0;
-    func_020ca4b0(&v1->mUnk_00.mUnk_00, func_ov022_0215a670);
-    v1->mUnk_7c = 0x19000;
+    v1 = CreateOrbitCamera(a0);
+    v1->mCamera.mFovSin = FX_SinCosTable_[0x1c6];
+    v1->mCamera.mFovCos = FX_SinCosTable_[0x1c7];
+    v1->mCamera.mNear = 0x1000;
+    v1->mCamera.mFar = 0x2bc000;
+    v1->mCamera.mTarget.x = 0;
+    v1->mCamera.mTarget.y = 0x2000;
+    v1->mCamera.mTarget.z = 0;
+    func_020ca4b0(&v1->mCamera.mNode, func_ov022_0215a670);
+    v1->mDistance = 0x19000;
     return v1;
 }
 
@@ -108,34 +108,34 @@ struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-struct Unk020ca6f4 *func_ov022_0215a268(struct Unk0207d42cB **a0) {
-    struct Unk020ca6f4 *v5;
+struct View3d *func_ov022_0215a268(struct Unk0207d42cB **a0) {
+    struct View3d *v5;
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;
     struct Unk020ca3a8 *v3;
     void *v4;
-    struct Unk020c9f38 *v6;
+    struct GroupNode *v6;
     struct ModelObject *v7;
     struct Unk020c93d4 *v8;
     s16 v9;
     struct ModelObject *v11;
     struct ModelObject *v12;
     struct Unkov022_0215a268X b8;
-    struct Unk020c90bc b16;
+    struct View3dParams b16;
 
-    func_020c9304(a0);
+    InitG3dManager(a0);
     v1 = func_020ca3a8(a0, 0);
-    v2 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_a.nsbmd"));
-    v3 = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_road_vr.nsbmd"));
-    b8.mUnk_00[0] = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_block_a.nsbmd"));
-    b8.mUnk_00[1] = func_020ca3a8(a0, func_020c7020(a0, "/Field/RD_block_b.nsbmd"));
-    func_020c6edc(a0);
-    data_ov022_0215a7c0->mUnk_08 = func_020c7184(a0, 0);
-    data_ov022_0215a7c0->mUnk_0c = func_020c7184(a0, 4);
-    func_020ca2ec();
-    func_020c9154(&b16);
-    b16.mUnk_04 = (struct ObjectNode * (*) ()) func_ov022_0215a608;
-    v4 = func_020c90bc(a0, &b16);
+    v2 = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_road_a.nsbmd"));
+    v3 = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_road_vr.nsbmd"));
+    b8.mUnk_00[0] = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_block_a.nsbmd"));
+    b8.mUnk_00[1] = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_block_b.nsbmd"));
+    LoadDogKeepArchive(a0);
+    data_ov022_0215a7c0->mUnk_08 = LoadDogAnm(a0, 0);
+    data_ov022_0215a7c0->mUnk_0c = LoadDogAnm(a0, 4);
+    SetupModelResList();
+    InitView3dParams(&b16);
+    b16.mCameraCallback = (struct ObjectNode * (*) ()) func_ov022_0215a608;
+    v4 = CreateView3d(a0, &b16);
     v5 = v4;
     v6 = func_020ca5d4(v4, 0);
     func_020ca4f4(v6, func_020caa6c(a0, 0x88, v3));
@@ -143,7 +143,7 @@ struct Unk020ca6f4 *func_ov022_0215a268(struct Unk0207d42cB **a0) {
     func_020ca4b0(&v7->mNode, func_ov022_0215a5dc);
     func_020ca944(v7, a0, 1);
     v8 = v7->mNsbtaAnims;
-    func_020c93d4(v8, func_020c6f9c(a0, "/Field/RD_road_a.nsbta"));
+    SetMatAnim(v8, LoadFirstFileEntry(a0, "/Field/RD_road_a.nsbta"));
     v8->mUnk_08 = data_ov022_0215a740;
     v8->mUnk_00 = 0;
     func_020ca4f4(v6, &v7->mNode);
@@ -220,8 +220,8 @@ s32 func_ov022_0215a0a0(void) {
     } while (v1 != 0);
     func_02003cf0(0x3c);
     func_02003aa0(func_ov022_0215a164, func_ov022_0215a158);
-    func_020c6e68();
-    func_020c92d8();
+    ReleaseDogKeepArchive();
+    ReleaseG3dManager();
     func_02004270();
     func_020075a4();
     func_02006894();

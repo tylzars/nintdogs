@@ -366,7 +366,7 @@ void *LoadConsoleArchive(s32 archiveId) {
         mountName = slot->mMountName;
         if (!mountName) {
             slot->mMountName = gConsoleMountNames[slotIndex];
-            archive = func_020c78f4(gConsoleArchives->mHeap, slot->mMountName, path);
+            archive = LoadArchiveToHeap(gConsoleArchives->mHeap, slot->mMountName, path);
             slot->mUnk_04 = ((struct Unk020ff1b4Y *) archive)->mUnk_50->mUnk_08;
             slot->mId = archiveId;
             slot->mArchive = archive;

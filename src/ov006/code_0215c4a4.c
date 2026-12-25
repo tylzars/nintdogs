@@ -201,7 +201,7 @@ void func_ov006_0215f7d8(void) {
         if (func_ov006_0215f7d8_inline10(v2->mState)) {
             func_ov006_0215f7d8_inline5(&gDogManager->mUnk_74, 0);
         } else if (v2->mState == 0x4e9) {
-            Vec3 b52 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+            Vec3 b52 = data_02159e94->mUnk_1c->mUnk_00.mPos;
             VEC_Subtract(&b52, &gDogManager->mUnk_74, &b52);
             b52.y -= 0x4000;
             func_01ff89d0(&b52);
@@ -256,7 +256,7 @@ void func_ov006_0215f7d8(void) {
         func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x63, func_ov006_02160088);
         {
             Vec3 b112;
-            func_020c9bf0(func_020a5fcc(), &gDogManager->mUnk_74, &b112);
+            ComputeViewPos(func_020a5fcc(), &gDogManager->mUnk_74, &b112);
             func_0208f0e4(0xd, (struct Unk020e2924Z *) &b112);
         }
     }

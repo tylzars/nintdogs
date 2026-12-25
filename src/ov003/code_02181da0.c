@@ -13,7 +13,7 @@
 
 void func_ov003_02182014(struct DogObject *a0) {
     func_ov003_02181254_inline3(a0);
-    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (a0->mMoveState == 0) {
         func_02039128(a0);
         func_0203e5ac(a0, 0, 0);

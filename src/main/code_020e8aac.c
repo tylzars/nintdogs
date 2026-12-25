@@ -79,7 +79,7 @@ s32 func_020e8aac(struct Unk020d9518 *a0) {
         func_02002fc0(&b0, func_020d63d4);
         func_02002e60(&b0, &b28);
     }
-    if (data_02159e10.mUnk_02 != 0) {
+    if (gSystemFlags.mUnk_02 != 0) {
         func_02002fc0(&b0, func_020ec9bc);
         func_02002e60(&b0, 0);
     }

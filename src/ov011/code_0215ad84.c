@@ -26,33 +26,33 @@ struct Unkov011_0215b3c4B *data_ov011_0215b3c4;
 
 void func_ov011_0215b324(void) {}
 
-void func_ov011_0215b254(struct Unk020c9990X *a0) {
+void func_ov011_0215b254(struct OrbitCamera *a0) {
     if (data_ov011_0215b3c4->mUnk_874 != 0) {
-        if ((u16) (gKeyState.mDown & 0x40) != 0 && (a0->mUnk_80 = a0->mUnk_80 + 0x100) == 0x4000) {
-            a0->mUnk_80 = 0x3f00;
+        if ((u16) (gKeyState.mDown & 0x40) != 0 && (a0->mPitch = a0->mPitch + 0x100) == 0x4000) {
+            a0->mPitch = 0x3f00;
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0 && (a0->mUnk_80 = a0->mUnk_80 - 0x100) == 0xc000) {
-            a0->mUnk_80 = 0xc100;
+        if ((u16) (gKeyState.mDown & 0x80) != 0 && (a0->mPitch = a0->mPitch - 0x100) == 0xc000) {
+            a0->mPitch = 0xc100;
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            a0->mUnk_82 -= 0x200;
+            a0->mYaw -= 0x200;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            a0->mUnk_82 += 0x200;
+            a0->mYaw += 0x200;
         }
     }
-    func_020c9ad4(a0);
+    UpdateOrbitCamera(a0);
 }
 
-struct Unk020c9990X *func_ov011_0215b214(s32 *a0) {
-    struct Unk020c9990X *v1;
+struct OrbitCamera *func_ov011_0215b214(s32 *a0) {
+    struct OrbitCamera *v1;
 
-    v1 = func_020c9990(a0);
-    v1->mUnk_00.mUnk_3c.x = 0;
-    v1->mUnk_00.mUnk_3c.y = 0x2000;
-    v1->mUnk_00.mUnk_3c.z = 0;
-    func_020ca4b0(&v1->mUnk_00.mUnk_00, func_ov011_0215b254);
-    v1->mUnk_7c = 0x6000;
+    v1 = CreateOrbitCamera(a0);
+    v1->mCamera.mTarget.x = 0;
+    v1->mCamera.mTarget.y = 0x2000;
+    v1->mCamera.mTarget.z = 0;
+    func_020ca4b0(&v1->mCamera.mNode, func_ov011_0215b254);
+    v1->mDistance = 0x6000;
     return v1;
 }
 
@@ -105,12 +105,12 @@ void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
         v2->mUnk_868 = v3;
         func_ov011_0215aecc_inline(0);
     }
-    if (func_020c7ae4(data_ov011_0215b3c4->mUnk_04, 0) != 0) {
-        func_020ca7c8(&a0->mUnk_00, func_020c7a3c(data_ov011_0215b3c4->mUnk_04, 0));
+    if (IsNextDogAnmLoaded(data_ov011_0215b3c4->mUnk_04, 0) != 0) {
+        func_020ca7c8(&a0->mUnk_00, GetNextDogAnm(data_ov011_0215b3c4->mUnk_04, 0));
         func_ov011_0215aecc_inline(0);
         v1->mUnk_14.mUnk_00 = 0;
-        func_020c7a6c(data_ov011_0215b3c4->mUnk_04, 0);
-        func_020c7ab8(data_ov011_0215b3c4->mUnk_04, 0);
+        ReleaseDogAnimBuffer(data_ov011_0215b3c4->mUnk_04, 0);
+        SwapDogAnimBuffer(data_ov011_0215b3c4->mUnk_04, 0);
     }
     if (data_ov011_0215b3c4->mUnk_870 != 0) {
         v21 = gKeyState.mRepeat;

@@ -27,7 +27,7 @@
 #define JOY_TEST_DATA_SIZE 0x74f8
 // request state after a follow-up request was refused; 1 (TRUE) means a request is out
 #define JOY_TEST_REQUEST_REFUSED 2
-struct Unk020ca6f4;
+struct View3d;
 struct Unk020e565c;
 struct Unk020c1388Z;
 struct Unkov007_0215c54c;
@@ -35,7 +35,7 @@ struct JoyTestBlockInfo;
 struct Unkov028_0215bfac;
 
 struct Unkov028_0215bfac {
-    /* 0 */ struct Unk020ca6f4 *mUnk_00;
+    /* 0 */ struct View3d *mUnk_00;
 };
 struct JoyTestTransfer;
 struct JoyTestTransferPointer;

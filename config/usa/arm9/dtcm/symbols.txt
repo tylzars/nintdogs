@@ -6,7 +6,7 @@ data_027c01e0 kind:data(any) addr:0x027c01e0
 data_027c03e0 kind:data(any) addr:0x027c03e0
 data_027c05e0 kind:data(any) addr:0x027c05e0
 data_027c07e0 kind:data(any) addr:0x027c07e0
-data_027c0860 kind:data(any) addr:0x027c0860
+gGeBuffer kind:data(any) addr:0x027c0860
 data_027c0b64 kind:data(any) addr:0x027c0b64
 data_027c0b68 kind:data(any) addr:0x027c0b68
 data_027c0bb0 kind:data(any) addr:0x027c0bb0

@@ -91,7 +91,7 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     scene->mSavedChoice = -2;
     LoadConsoleArchive(0x14);
     for (index = 1; index <= 8; index++) {
-        func_020c6c18(GetConsoleArchiveHeap(), (s16) index, &scene->mIconImages[index - 1]);
+        LoadOwnerIconImage(GetConsoleArchiveHeap(), (s16) index, &scene->mIconImages[index - 1]);
     }
     buttonRects = FindConsoleFile(0x14, "/ownerIcon.bnbl");
     buttonLayout = FindConsoleFile(0x14, "/ownerIcon.bncl");

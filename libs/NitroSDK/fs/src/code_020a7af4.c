@@ -193,8 +193,8 @@ void func_020a8128(struct ItemObject *a0, void *a1) {
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
-    *v1 = v2->mUnk_1c->mUnk_00.mUnk_48;
-    *v3 = v2->mUnk_1c->mUnk_00.mUnk_30;
+    *v1 = v2->mUnk_1c->mUnk_00.mForward;
+    *v3 = v2->mUnk_1c->mUnk_00.mPos;
     func_01ff832c(0x5000, v1, v3, a1);
 }
 
@@ -209,8 +209,8 @@ void func_020a80bc(struct ItemObject *a0, void *a1, s32 a2) {
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
-    *v1 = v2->mUnk_1c->mUnk_00.mUnk_48;
-    *v3 = v2->mUnk_1c->mUnk_00.mUnk_30;
+    *v1 = v2->mUnk_1c->mUnk_00.mForward;
+    *v3 = v2->mUnk_1c->mUnk_00.mPos;
     func_01ff832c(a2, v1, v3, a1);
 }
 
@@ -222,7 +222,7 @@ void func_020a7fdc(struct ItemObject *a0, MtxFx43 *a1) {
 
     func_02044980(a0->mStatus.mUnk_10);
     v1 = &b24;
-    *v1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
+    *v1 = data_02159e94->mUnk_1c->mUnk_00.mForward;
     b24.x = -b24.x;
     b24.y = -b24.y;
     b24.z = -b24.z;

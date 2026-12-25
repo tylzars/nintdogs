@@ -90,14 +90,14 @@ void InitRelayScreen(void) {
     struct Unk0200562c *display;
     struct RelayScreen *screen;
     void *scene;
-    struct Unk020c9e1c *camera;
+    struct Camera *camera;
     Vec3 *target;
     Vec3 *position;
     Vec3 *direction;
     struct Unk02006cb4 *oam;
     struct Unk020068b4Z heapGroup;
     volatile u32 fill;
-    struct Unk020c90bc sceneParams;
+    struct View3dParams sceneParams;
 
     heap = func_02002e48(func_02002e50());
     heapGroup.mUnk_00 = 0xff;
@@ -112,21 +112,21 @@ void InitRelayScreen(void) {
     gRelayScreen = screen;
     func_020042d8(display);
     reg_GX_POWCNT |= 0x8000;
-    func_020c9304(heap);
-    func_020ca2ec();
-    func_020c9154(&sceneParams);
-    scene = func_020c90bc(heap, &sceneParams);
+    InitG3dManager(heap);
+    SetupModelResList();
+    InitView3dParams(&sceneParams);
+    scene = CreateView3d(heap, &sceneParams);
     camera = func_020ca604(scene);
-    target = &camera->mUnk_3c;
-    camera->mUnk_3c.x = 0;
+    target = &camera->mTarget;
+    camera->mTarget.x = 0;
     target->y = 0x400;
     target->z = 0;
-    camera->mUnk_30.x = 0;
-    position = &camera->mUnk_30;
+    camera->mPos.x = 0;
+    position = &camera->mPos;
     position->y = 0x3000;
     position->z = 0x7000;
-    VEC_Subtract(target, position, &camera->mUnk_48);
-    direction = &camera->mUnk_48;
+    VEC_Subtract(target, position, &camera->mForward);
+    direction = &camera->mForward;
     func_02006a20(direction, direction);
     gRelayScreen->mScene = scene;
     func_020d44f4();
@@ -205,7 +205,7 @@ void InitRelayRecords(struct Unk0207d42cB **heap) {
     if (empty == 0) {
         return;
     }
-    npcFile = func_020c79a0(heap, gUtadaNetName);
+    npcFile = LoadFileToHeap(heap, gUtadaNetName);
     MIi_CpuCopy16(npcFile, gRelayRecord, 0x74f8);
 }
 

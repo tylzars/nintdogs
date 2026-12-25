@@ -182,7 +182,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
         case 0xc:
             v7 = func_020ce154(data_02159e80->mNpcRecordIndices[0]);
             v1->mUnk_20 = 1;
-            v1->mUnk_24[0] = func_020c69a0(a0, v7->mUnk_00);
+            v1->mUnk_24[0] = LoadNpcDog(a0, v7->mUnk_00);
             v9 = data_02159e7c->mUnk_20;
             for (v8 = 0; v8 < 3; v8++) {
                 v10 = v9->mUnk_00;
@@ -199,7 +199,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             do {
                 v11 = data_02159e80->mNpcRecordIndices[v4];
                 if (v11 >= 0) {
-                    v1->mUnk_24[v4] = func_020c69a0(a0, func_020ce154(v11)->mUnk_00);
+                    v1->mUnk_24[v4] = LoadNpcDog(a0, func_020ce154(v11)->mUnk_00);
                 }
                 v4++;
             } while (v4 < 2);
@@ -248,7 +248,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
             for (v25 = 0; v25 < v1->mUnk_20; v25++) {
                 v28 = &data_02159e7c->mUnk_20[v25];
                 b8 = v27;
-                func_020c6858(&v1->mUnk_24[v25], &b8, a0, v25);
+                LoadKennelDog(&v1->mUnk_24[v25], &b8, a0, v25);
                 v28->mUnk_04 = v1->mUnk_24[v25];
                 v28->mUnk_08 = b8;
             }
@@ -386,7 +386,7 @@ void func_020d7d24(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
             snprintf(b4, 0x40, "MapData/%s_tool.dmp", v4);
             break;
     }
-    func_0200c4d4(func_020c79a0(a0, b4));
+    func_0200c4d4(LoadFileToHeap(a0, b4));
 }
 
 static inline const struct Unk02130fb0 *func_020d7678_inline(s32 a0) {
@@ -405,27 +405,27 @@ void *func_020d7678(void *a0) {
     s32 v9;
     void *v10;
     struct Unk0207d42cB **v11;
-    struct Unk020c9f38 *v12;
+    struct GroupNode *v12;
     struct Unk0207d42cB **v13;
     s32 v14;
-    struct Unk020c9f38 *v15;
+    struct GroupNode *v15;
     s32 v16;
-    struct Unk020c90bc b0;
+    struct View3dParams b0;
 
-    func_020c9304(a0);
-    func_020c9250(a0, 4);
-    func_020c9220(0, 0, 0xa);
+    InitG3dManager(a0);
+    InitPolygonIdRanges(a0, 4);
+    SetPolygonIdRange(0, 0, 0xa);
     if (data_02159e7c->mUnk_00 == 8) {
-        func_020c9220(1, 0xa, 2);
-        func_020c9220(2, 0xd, 0x32);
-        func_020c9220(3, 0x3f, 1);
+        SetPolygonIdRange(1, 0xa, 2);
+        SetPolygonIdRange(2, 0xd, 0x32);
+        SetPolygonIdRange(3, 0x3f, 1);
     } else {
-        func_020c9220(1, 0xa, 0x14);
-        func_020c9220(2, 0x1e, 0x14);
-        func_020c9220(3, 0x3e, 2);
+        SetPolygonIdRange(1, 0xa, 0x14);
+        SetPolygonIdRange(2, 0x1e, 0x14);
+        SetPolygonIdRange(3, 0x3e, 2);
     }
-    func_020c91a8(a0, func_020c6df0(a0));
-    func_020c9180(a0, func_020c6d78(a0));
+    SetColAModel(a0, LoadDebugColAModel(a0));
+    SetColBModel(a0, LoadDebugColBModel(a0));
     func_020d8a40(a0, data_02159e7c->mUnk_04, data_02159e74->mUnk_00);
     func_020d7d24(a0, data_02159e78->mUnk_06, data_02159e74->mUnk_00);
     if (data_02159e78->mUnk_06 == 0x18) {
@@ -476,14 +476,14 @@ void *func_020d7678(void *a0) {
         func_ov006_0216341c(a0);
     }
     func_02112170(func_020d7678_inline(data_02159e78->mUnk_06)->mUnk_1a);
-    func_020c9154(&b0);
-    b0.mUnk_04 = (struct ObjectNode * (*) ()) func_020a5ee4;
-    b0.mUnk_00 = 3;
-    b0.mUnk_08 = (struct ObjectNode * (*) ()) func_02112180;
+    InitView3dParams(&b0);
+    b0.mCameraCallback = (struct ObjectNode * (*) ()) func_020a5ee4;
+    b0.mLightCount = 3;
+    b0.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
     v5 = func_02003558(a0);
-    v6 = func_020c90bc(v5, &b0);
+    v6 = CreateView3d(v5, &b0);
     if ((data_02159e7c->mUnk_00 & 0x4000) != 0) {
-        func_020ca604(v6)->mUnk_24 = 1;
+        func_020ca604(v6)->mDualScreen = 1;
     }
     v7 = data_02159e7c;
     v8 = v7->mUnk_00;
@@ -566,7 +566,7 @@ void *func_020d7678(void *a0) {
     v11 = func_02003558(a0);
     func_020d890c(v11);
     func_020034bc(v11);
-    func_020ca2ec();
+    SetupModelResList();
     v12 = func_020ca5d4(v6, 0);
     func_02042120(a0, v12);
     v13 = func_02003558(a0);
@@ -582,7 +582,7 @@ void *func_020d7678(void *a0) {
     if (v14 != 0) {
         func_ov004_0216c840(v6);
     }
-    v15 = func_020c9f38(a0);
+    v15 = CreateGroupNode(a0);
     func_020ca670(v6, v15);
     func_02041ffc(a0, v15);
     if (data_02159e74->mUnk_14 != 0) {
@@ -602,7 +602,7 @@ void func_020d73dc(void) {
     struct Unk02159e7cB *v4;
 
     if ((data_02159e7c->mUnk_00 & 0x8000) == 0) {
-        func_020c6678();
+        StopMicListening();
     }
     func_02111f90();
     func_020d2c10();
@@ -636,7 +636,7 @@ void func_020d73dc(void) {
     }
     func_020e2db8();
     func_020cbd60();
-    func_020c7740();
+    ReleaseSceneDirArchive();
     v3 = data_02159e7c->mUnk_00;
     switch (v3) {
         case 6:
@@ -667,7 +667,7 @@ void func_020d73dc(void) {
             break;
     }
     func_020d08ac();
-    func_020c92d8();
+    ReleaseG3dManager();
     func_020d56f0();
     func_020dbab8();
     func_020e3c5c();
@@ -745,39 +745,39 @@ s32 func_020d6808(void *a0) {
     v5 = data_02159e7c->mUnk_00;
     switch (v5) {
         case 0xc000:
-            func_020c77e0(v1, 1);
+            LoadSceneDirArchive(v1, 1);
             break;
         case 0xc002:
-            func_020c77e0(v1, 5);
+            LoadSceneDirArchive(v1, 5);
             break;
         case 1:
         case 0x8003:
             func_020cbea0(v1, 4);
             func_020cbea0(v1, 0xd);
-            func_020c77e0(v1, 3);
+            LoadSceneDirArchive(v1, 3);
             break;
         case 3:
             func_020cbea0(v1, 6);
             func_020cbea0(v1, 0xd);
-            func_020c77e0(v1, 7);
+            LoadSceneDirArchive(v1, 7);
             break;
         case 4:
             func_020cbea0(v1, 5);
             func_020cbea0(v1, 0xa);
             func_020cbea0(v1, 0xd);
-            func_020c77e0(v1, 8);
+            LoadSceneDirArchive(v1, 8);
             break;
         case 6:
             func_020cbea0(v1, 9);
             func_020cbea0(v1, 3);
-            func_020c77e0(v1, 2);
+            LoadSceneDirArchive(v1, 2);
             break;
         case 7:
             func_020cbea0(v1, 9);
-            func_020c77e0(v1, 2);
+            LoadSceneDirArchive(v1, 2);
             break;
         case 2:
-            func_020c77e0(v1, 2);
+            LoadSceneDirArchive(v1, 2);
             break;
         case 9:
         case 0xc:
@@ -787,12 +787,12 @@ s32 func_020d6808(void *a0) {
             func_020cbea0(v1, 0xd);
             break;
         case 0xd:
-            func_020c77e0(v1, 2);
+            LoadSceneDirArchive(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 8);
             break;
         case 0xe:
-            func_020c77e0(v1, 2);
+            LoadSceneDirArchive(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 8);
             func_020cbea0(v1, 1);
@@ -804,7 +804,7 @@ s32 func_020d6808(void *a0) {
         case 0xa:
         case 0x12:
         case 0x8005:
-            func_020c77e0(v1, 2);
+            LoadSceneDirArchive(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 3);
             func_020cbea0(v1, 0xb);
@@ -812,7 +812,7 @@ s32 func_020d6808(void *a0) {
             func_020cbea0(v1, 8);
             break;
         default:
-            func_020c77e0(v1, 2);
+            LoadSceneDirArchive(v1, 2);
             func_020cbea0(v1, 2);
             func_020cbea0(v1, 3);
             func_020cbea0(v1, 0xb);
@@ -965,7 +965,7 @@ s32 func_020d6808(void *a0) {
     }
     func_020034ac(v1);
     if ((data_02159e7c->mUnk_00 & 0x8000) == 0) {
-        func_020c6684();
+        StartMicListening();
     }
     v15 = data_02159e7c;
     v16 = v15->mUnk_00;

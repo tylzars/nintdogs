@@ -141,7 +141,7 @@ void func_02113938(struct ItemObject *a0) {
 
     func_02044980(a0->mStatus.mUnk_10);
     v1 = a0->mWork;
-    a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     for (v2 = 0; v2 < 0x28; v2++) {
         v1->mUnk_38[v2].mVisible = 1;
     }

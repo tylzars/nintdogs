@@ -106,8 +106,8 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 if (v5->mUnk_04 != 0) {
                     snprintf(b0, 0x40, "%s:%s.nsbmd", data_02141080[(u16) v5->mUnk_00], v5->mUnk_04);
                     v5->mUnk_08 = ArchiveFileGetAddress(b0);
-                    v5->mUnk_0c = func_020ca23c(a0->mUnk_28, v5->mUnk_08);
-                    func_020ca368(v5->mUnk_0c);
+                    v5->mUnk_0c = CreateModelRes(a0->mUnk_28, v5->mUnk_08);
+                    AddModelRes(v5->mUnk_0c);
                     v2 = 1;
                 } else {
                     v5->mUnk_0c = 0;
@@ -177,7 +177,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
             for (v3 = 0; v3 < a0->mUnk_34; v3++) {
                 v5 = &a0->mUnk_168[v3];
                 if (v5->mUnk_0c != 0) {
-                    func_020ca388(v5->mUnk_0c);
+                    RemoveModelRes(v5->mUnk_0c);
                 }
             }
             a0->mUnk_34 = 0;

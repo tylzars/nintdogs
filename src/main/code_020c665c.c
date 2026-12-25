@@ -36,93 +36,96 @@
 #include "main/data_021294e4.h"
 #include "main/data_02131330.h"
 
-struct Unk02158ac4 *data_02158ac4;
+#define MIC_RECOGNIZER_WORK_SIZE 0xe800
+#define MIC_INPUT_TIMER_FRAMES 0xa
+struct Unk02158ac4 *gMicRecognizer;
 
-struct Unk02158ac4 *func_020c67e4(struct Unk0207d42cB **a0) {
-    struct Unk02158ac4 *v1;
-    struct Unk02158ac4 *v2;
+struct Unk02158ac4 *InitMicRecognizer(struct Unk0207d42cB **heap) {
+    struct Unk02158ac4 *work;
+    struct Unk02158ac4 *recognizer;
 
-    v1 = func_020038a8(a0, 0xe800);
-    v2 = func_020038a8(a0, 0x14);
-    if (v2) {
-        v2->mResult = -1;
-        v2->mLastResult = -1;
-        v2->mResultSlot = -1;
-        v2->mInputTimer = 0;
-        v2->mUnk_0c = 0;
-        v2->mUnk_10 = 0;
-        data_02158ac4 = v2;
-        func_02096eac(v1, 0xe800, 0);
+    work = func_020038a8(heap, MIC_RECOGNIZER_WORK_SIZE);
+    recognizer = func_020038a8(heap, 0x14);
+    if (recognizer) {
+        recognizer->mResult = -1;
+        recognizer->mLastResult = -1;
+        recognizer->mResultSlot = -1;
+        recognizer->mInputTimer = 0;
+        recognizer->mUnk_0c = NULL;
+        recognizer->mUnk_10 = 0;
+        gMicRecognizer = recognizer;
+        func_02096eac(work, MIC_RECOGNIZER_WORK_SIZE, 0);
     }
-    return v2;
+    return recognizer;
 }
 
-void func_020c66a8(void) {
-    s32 v1;
-    struct Unk02158ac4 *v2;
-    s32 v3;
-    struct Unk02158ac4 *v4;
-    s16 v5;
-    s32 v6;
-    struct Unk02158ac4 *v7;
-    struct Unk02158ac4 *v8;
-    s32 v9;
+// Polls the recognition results and keeps the last one that was not empty.
+void UpdateMicRecognizer(void) {
+    s32 detected;
+    struct Unk02158ac4 *recognizer;
+    s32 timer;
+    struct Unk02158ac4 *recognizer2;
+    s16 slot;
+    s32 result;
+    struct Unk02158ac4 *recognizer3;
+    struct Unk02158ac4 *recognizer4;
+    s32 newResult;
 
-    v1 = func_02099c68();
-    v2 = data_02158ac4;
-    v3 = v2->mInputTimer;
-    if (v3 > 0) {
-        v2->mInputTimer = v3 - 1;
+    detected = func_02099c68();
+    recognizer = gMicRecognizer;
+    timer = recognizer->mInputTimer;
+    if (timer > 0) {
+        recognizer->mInputTimer = timer - 1;
     }
     if ((u16) (gKeyState.mPressed & 0xc0f) != 0) {
-        data_02158ac4->mInputTimer = 0xa;
+        gMicRecognizer->mInputTimer = MIC_INPUT_TIMER_FRAMES;
     } else if ((gTouchState.mFlags & 2) != 0) {
-        data_02158ac4->mInputTimer = 0xa;
+        gMicRecognizer->mInputTimer = MIC_INPUT_TIMER_FRAMES;
     }
-    v4 = data_02158ac4;
-    if (v4 != 0) {
-        v4->mResult = -1;
-        data_02158ac4->mResultSlot = -1;
+    recognizer2 = gMicRecognizer;
+    if (recognizer2 != NULL) {
+        recognizer2->mResult = -1;
+        gMicRecognizer->mResultSlot = -1;
     }
     func_020959b8();
-    for (v5 = 0; v5 < 3; v5++) {
-        v6 = func_0209572c(v5);
-        if (v6 >= 0) {
-            data_02158ac4->mResult = v6;
-            data_02158ac4->mResultSlot = v5;
+    for (slot = 0; slot < 3; slot++) {
+        result = func_0209572c(slot);
+        if (result >= 0) {
+            gMicRecognizer->mResult = result;
+            gMicRecognizer->mResultSlot = slot;
             break;
         }
     }
-    data_02158ac4->mUnk_10 = 0;
-    v7 = data_02158ac4;
-    if (v7->mResult < 0 && v1 != 0) {
-        v7->mUnk_10 = 1;
+    gMicRecognizer->mUnk_10 = 0;
+    recognizer3 = gMicRecognizer;
+    if (recognizer3->mResult < 0 && detected != 0) {
+        recognizer3->mUnk_10 = 1;
     }
-    data_02158ac4->mUnk_0c = func_02097278();
-    v8 = data_02158ac4;
-    v9 = v8->mResult;
-    if (v9 != -1) {
-        v8->mLastResult = v9;
+    gMicRecognizer->mUnk_0c = func_02097278();
+    recognizer4 = gMicRecognizer;
+    newResult = recognizer4->mResult;
+    if (newResult != -1) {
+        recognizer4->mLastResult = newResult;
     }
 }
 
-void func_020c669c(void) {
+void StartMicRecording(void) {
     func_02096dd0();
 }
 
-void func_020c6690(s32 a0) {
-    func_02094db4(a0);
+void StopMicRecording(s32 entryIndex) {
+    func_02094db4(entryIndex);
 }
 
-void func_020c6684(void) {
+void StartMicListening(void) {
     func_02096d50();
 }
 
-void func_020c6678(void) {
+void StopMicListening(void) {
     func_02096a2c();
 }
 
-void func_020c665c(void) {
+void UpdateKeysAndTouch(void) {
     func_02006350();
     func_0200658c();
 }

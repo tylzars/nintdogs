@@ -5,13 +5,13 @@
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
-struct Unk020ca6f4;
+struct View3d;
 struct NNSG3dRS;
 struct Unk0207d42cB;
 struct DogSoundEmitter;
 struct Unk020cf098;
 struct Unk020c7c48W;
-struct Unk020c9f94;
+struct LightNode;
 struct Unkov011_0215ac2cB;
 struct Unkov011_0215b3c4B;
 struct Unkov011_0215ac2cB {
@@ -27,7 +27,7 @@ struct Unkov011_0215ac2cB {
 };
 
 struct Unkov011_0215b3c4B {
-    /* 000 */ struct Unk020ca6f4 *mUnk_00;
+    /* 000 */ struct View3d *mUnk_00;
     /* 004 */ struct Unk020c7c48W *mUnk_04;
     /* 008 */ struct Unk020cf098 mUnk_08;
     /* 864 */ u16 mUnk_864;
@@ -55,7 +55,7 @@ void func_ov011_0215a168(void);
 void func_ov011_0215a184(void);
 void func_ov011_0215a76c(void);
 void *func_ov011_0215a8cc(struct Unk0207d42cB **a0);
-struct Unk020c9f94 *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1);
+struct LightNode *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1);
 struct Unkov011_0215b3c4B *func_ov011_0215ab48(struct Unk0207d42cB **a0);
 void func_ov011_0215ac2c(struct Unk020c7c48W *a0, s32 a1);
 void func_ov011_0215ad64(struct NNSG3dRS *a0, MtxFx43 *a1);

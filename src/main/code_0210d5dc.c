@@ -114,7 +114,7 @@ void func_0210dbb4(struct ItemObject *a0) {
     v3->mUnk_14 = 0;
     func_02044980(a0->mStatus.mUnk_10);
     v5 = &b36;
-    *v5 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    *v5 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     VEC_Subtract(&a0->mMotion.mPos, v5, &b12);
     v6 = &b12;
     b12.y = 0;
@@ -176,7 +176,7 @@ void func_0210d9e8(struct ItemObject *a0) {
     Vec3 b0;
 
     v1 = a0->mWork;
-    func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b0);
+    ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
     func_0208b8ac(&a0->mSound, 6, a0->mModelObject.mScale.x, &b0);
     v1->mUnk_14 = 1;
     data_0215a050 = a0->mModelObject.mScale.x;

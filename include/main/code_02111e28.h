@@ -7,7 +7,7 @@
 struct Unk02111fc4;
 struct Unk0207d42cB;
 struct ItemObject;
-struct Unk020c9f94;
+struct LightNode;
 struct Unk021316d8;
 struct Unk021316d8B;
 struct Unk02140fe8;

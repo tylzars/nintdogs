@@ -287,7 +287,7 @@ void func_ov005_0215ce94(struct DogObject *a0) {
                 SetVec3_inline(&b172, b112.mRows[3].x, b112.mRows[3].y, b112.mRows[3].z);
                 v14 = data_02159e94;
                 v15 = &b4;
-                v15->mUnk_00 = v14->mUnk_1c->mUnk_00.mUnk_30;
+                v15->mUnk_00 = v14->mUnk_1c->mUnk_00.mPos;
                 SetVec3_inline(&b16, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                                NNS_G3dGlb.mCameraMtx.mRows[2].z);
                 func_0200b634(&b52, v15, &b40, &b160, &b16);

@@ -150,7 +150,7 @@ void func_020a5c2c(Vec3 *a0) {
             return;
         case 6:
         case 8:
-            *a0 = v1->mUnk_00.mUnk_30;
+            *a0 = v1->mUnk_00.mPos;
             return;
         case 0xa:
             func_020bd634(&v1->mUnk_21c, a0);
@@ -160,7 +160,7 @@ void func_020a5c2c(Vec3 *a0) {
         case 0x10:
         case 0x11:
         case 0x12:
-            *a0 = v1->mUnk_00.mUnk_30;
+            *a0 = v1->mUnk_00.mPos;
             return;
         case 9:
         case 0xb:
@@ -419,7 +419,7 @@ void func_020a561c(struct Unk021555f4 *a0) {
             func_020c1e3c(a0->mUnk_318, a0);
             break;
     }
-    func_020c9c4c(a0);
+    UpdateCamera(a0);
 }
 
 void func_020a54c0(void) {

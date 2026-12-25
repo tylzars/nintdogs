@@ -405,14 +405,14 @@ void func_020ba364(struct Unk020b8774B *a0, struct Unk021555f4 *a1) {
     u16 v4;
     const s16 *v5;
 
-    v1 = &a1->mUnk_00.mUnk_30;
+    v1 = &a1->mUnk_00.mPos;
     *v1 = a0->mUnk_00;
-    v2 = &a1->mUnk_00.mUnk_3c;
+    v2 = &a1->mUnk_00.mTarget;
     *v2 = a0->mUnk_0c;
-    func_020b758c(&a1->mUnk_00.mUnk_60, &a1->mUnk_00.mUnk_54, &a1->mUnk_00.mUnk_48, v1, v2, &a0->mUnk_18);
+    func_020b758c(&a1->mUnk_00.mSide, &a1->mUnk_00.mUp, &a1->mUnk_00.mForward, v1, v2, &a0->mUnk_18);
     v3 = a0->mUnk_24;
     v4 = DEG_TO_ANGLE(v3);
     v5 = FX_SinCosTable_;
-    a1->mUnk_00.mUnk_6c = v5[v4 >> 4 << 1];
-    a1->mUnk_00.mUnk_6e = v5[(v4 >> 4 << 1) + 1];
+    a1->mUnk_00.mFovSin = v5[v4 >> 4 << 1];
+    a1->mUnk_00.mFovCos = v5[(v4 >> 4 << 1) + 1];
 }

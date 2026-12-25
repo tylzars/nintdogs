@@ -183,7 +183,7 @@ static inline void *LoadTrainingSubFile(struct Unk0207d42cB **heap, char *name) 
 
     snprintf(dir, 0x40, "Sub/");
     snprintf(path, 0x40, "TrainingBook/%s%s", dir, name);
-    return func_020c79a0(heap, path);
+    return LoadFileToHeap(heap, path);
 }
 
 static inline void *LoadTrainingFileFromDir(struct Unk0207d42cB **heap, char *name, char *subDir) {
@@ -192,7 +192,7 @@ static inline void *LoadTrainingFileFromDir(struct Unk0207d42cB **heap, char *na
 
     snprintf(dir, 0x40, subDir);
     snprintf(path, 0x40, "TrainingBook/%s%s", dir, name);
-    return func_020c79a0(heap, path);
+    return LoadFileToHeap(heap, path);
 }
 
 void InitTrainingBook(struct Unk0207d42cB **heap, s32 category) {

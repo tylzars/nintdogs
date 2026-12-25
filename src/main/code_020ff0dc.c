@@ -59,7 +59,7 @@ void *FindConsoleFile(s32 archiveId, char *name) {
         return file;
     }
     if (archiveId == 0) {
-        file = func_020c7790(name);
+        file = FindSceneDirFile(name);
     } else if (gConsoleArchives->mHeapStateRecorded) {
         for (slot = 0; slot < 10; slot++) {
             if ((void *) (&gConsoleArchives->mArchives)[slot].mId == (void *) archiveId) {

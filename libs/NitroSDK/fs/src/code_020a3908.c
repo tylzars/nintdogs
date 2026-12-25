@@ -493,7 +493,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             if (self->mPickSource == PICK_SOURCE_HOTEL) {
                 homePalette = 2;
             }
-            func_020c6a7c(GetConsoleArchiveHeap(), homeDog->mUnk_00, homeDog->mUnk_02, &self->mHomeDogIcons[i]);
+            LoadDogIconImage(GetConsoleArchiveHeap(), homeDog->mUnk_00, homeDog->mUnk_02, &self->mHomeDogIcons[i]);
             QueueCellImageUpload(2, self->mHomeDogCells[i].mIconCellId,
                                  GetCellPalette(2, self->mHomeDogCells[i].mIconCellId),
                                  self->mHomeDogIcons[i].mCellLayout, self->mHomeDogIcons[i].mNceData,
@@ -519,7 +519,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             if (self->mPickSource == PICK_SOURCE_HOME) {
                 hotelPalette = 2;
             }
-            func_020c6a7c(GetConsoleArchiveHeap(), hotelDog->mUnk_00, hotelDog->mUnk_02, &self->mHotelDogIcons[i]);
+            LoadDogIconImage(GetConsoleArchiveHeap(), hotelDog->mUnk_00, hotelDog->mUnk_02, &self->mHotelDogIcons[i]);
             QueueCellImageUpload(2, self->mHomeDogCells[entry].mIconCellId,
                                  GetCellPalette(2, self->mHomeDogCells[entry].mIconCellId),
                                  self->mHotelDogIcons[i].mCellLayout, self->mHotelDogIcons[i].mNceData,

@@ -154,7 +154,7 @@ void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
                 CreateEffectEmitter_inline(0x58, &b8);
                 break;
         }
-        func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b20);
+        ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b20);
         v2 = a0->mMotion.mVelocity.y;
         func_0208b8ac(&a0->mSound, 6, v2 > 0 ? v2 : -v2, &b20);
         func_0208b81c(&a0->mSound, (s16) v1->mUnk_08, &b20);

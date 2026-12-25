@@ -41,13 +41,13 @@ char data_0213ef68[] = "/DogShowOpening2.dgc";
 void func_020bc3a4(struct Unk02155638 *a0) {
     func_020bae34(a0);
     if (func_020a5dcc() == 6) {
-        a0->mUnk_38 = func_020c7790(data_0213ef20);
+        a0->mUnk_38 = FindSceneDirFile(data_0213ef20);
     } else if (func_020a5dcc() == 9) {
-        a0->mUnk_38 = func_020c7790(data_0213ef38);
+        a0->mUnk_38 = FindSceneDirFile(data_0213ef38);
     } else if (func_020a5dcc() == 0xc) {
-        a0->mUnk_38 = func_020c7790(data_0213ef50);
+        a0->mUnk_38 = FindSceneDirFile(data_0213ef50);
     } else if (func_020a5dcc() == 0xd) {
-        a0->mUnk_38 = func_020c7790(data_0213ef68);
+        a0->mUnk_38 = FindSceneDirFile(data_0213ef68);
     }
     func_020bae2c(a0, a0->mUnk_38);
     func_020bae1c(a0);

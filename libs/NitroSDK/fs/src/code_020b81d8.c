@@ -60,11 +60,11 @@ void func_020b892c(struct Unk020b8774 *a0) {
 }
 
 void func_020b88b4(struct Unk020b8774 *a0, struct Unk021555f4 *a1) {
-    a1->mUnk_00.mUnk_24 = 1;
+    a1->mUnk_00.mDualScreen = 1;
     a0->mUnk_00 = 0;
     func_020bae34(&a0->mUnk_2c);
-    a0->mUnk_2c.mUnk_38 = func_020c7790(data_0213eec4);
-    a0->mUnk_68 = func_020c7790(data_0213eed0);
+    a0->mUnk_2c.mUnk_38 = FindSceneDirFile(data_0213eec4);
+    a0->mUnk_68 = FindSceneDirFile(data_0213eed0);
     func_020bae2c(&a0->mUnk_2c, a0->mUnk_2c.mUnk_38);
     func_020bae1c(&a0->mUnk_2c);
     func_020ba460(&a0->mUnk_2c);
@@ -136,7 +136,7 @@ s32 func_020b8708(struct Unk020b8774 *a0, s32 a1) {
 }
 
 void func_020b86d8(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
-    func_020b777c(&a1->mUnk_00.mUnk_30, &a1->mUnk_00.mUnk_3c, &a0->mUnk_04, a0, &a0->mUnk_02);
+    func_020b777c(&a1->mUnk_00.mPos, &a1->mUnk_00.mTarget, &a0->mUnk_04, a0, &a0->mUnk_02);
 }
 
 void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
@@ -157,7 +157,7 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
 
     v1 = gKeyState.mDown;
     if ((u16) (v1 & 0x100) != 0) {
-        VEC_Subtract(&a1->mUnk_00.mUnk_3c, &a1->mUnk_00.mUnk_30, &b4);
+        VEC_Subtract(&a1->mUnk_00.mTarget, &a1->mUnk_00.mPos, &b4);
         v2 = &b4;
         b4.y = 0;
         VEC_Normalize(v2, v2);
@@ -170,27 +170,27 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
         b28.y = 0x1000;
         b28.z = 0;
         if (v4 >> 0x10 != 0) {
-            v5 = &a1->mUnk_00.mUnk_3c;
+            v5 = &a1->mUnk_00.mTarget;
             func_01ff832c(0x400, &b4, v5, v5);
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            v6 = &a1->mUnk_00.mUnk_3c;
+            v6 = &a1->mUnk_00.mTarget;
             func_01ff832c(-0x400, &b4, v6, v6);
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            v7 = &a1->mUnk_00.mUnk_3c;
+            v7 = &a1->mUnk_00.mTarget;
             func_01ff832c(0x400, &b16, v7, v7);
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            v8 = &a1->mUnk_00.mUnk_3c;
+            v8 = &a1->mUnk_00.mTarget;
             func_01ff832c(-0x400, &b16, v8, v8);
         }
         if ((u16) (gKeyState.mDown & 0x400) != 0) {
-            v9 = &a1->mUnk_00.mUnk_3c;
+            v9 = &a1->mUnk_00.mTarget;
             func_01ff832c(0x400, &b28, v9, v9);
         }
         if ((u16) (gKeyState.mDown & 0x800) != 0) {
-            v10 = &a1->mUnk_00.mUnk_3c;
+            v10 = &a1->mUnk_00.mTarget;
             func_01ff832c(-0x400, &b28, v10, v10);
         }
     } else {
@@ -219,11 +219,10 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
             a0->mUnk_00 = 0xc100;
         }
     }
-    func_020b780c(&a1->mUnk_00.mUnk_30, &a1->mUnk_00.mUnk_3c, a0->mUnk_04, a0->mUnk_00, a0->mUnk_02);
-    func_020b7674(&a1->mUnk_00.mUnk_60, &a1->mUnk_00.mUnk_54, &a1->mUnk_00.mUnk_48, &a1->mUnk_00.mUnk_30,
-                  &a1->mUnk_00.mUnk_3c);
-    a1->mUnk_00.mUnk_6c = FX_SinCosTable_[0x2aa];
-    a1->mUnk_00.mUnk_6e = FX_SinCosTable_[0x2ab];
+    func_020b780c(&a1->mUnk_00.mPos, &a1->mUnk_00.mTarget, a0->mUnk_04, a0->mUnk_00, a0->mUnk_02);
+    func_020b7674(&a1->mUnk_00.mSide, &a1->mUnk_00.mUp, &a1->mUnk_00.mForward, &a1->mUnk_00.mPos, &a1->mUnk_00.mTarget);
+    a1->mUnk_00.mFovSin = FX_SinCosTable_[0x2aa];
+    a1->mUnk_00.mFovCos = FX_SinCosTable_[0x2ab];
 }
 
 void func_020b83e8(void) {}

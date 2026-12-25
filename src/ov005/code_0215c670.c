@@ -184,7 +184,7 @@ void func_ov005_0215c684(struct DogObject *a0) {
             a0->mStep = 0;
         }
     }
-    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
+    a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (a0->mNextAnimIds[0] == 0x21c && func_0203535c(a0) != 0) {
         func_0203e5ac(a0, 0, 0x2f);
     }

@@ -222,8 +222,8 @@ void InitShopScene(struct ShopScene *scene) {
             if (scene->mItemCount > 0) {
                 icon = scene->mDogIcons;
                 do {
-                    func_020c6a7c(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,
-                                  scene->mItems[itemIndex].mSellPrice & 0xff, icon);
+                    LoadDogIconImage(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,
+                                     scene->mItems[itemIndex].mSellPrice & 0xff, icon);
                     itemIndex++;
                     icon++;
                 } while (itemIndex < scene->mItemCount);

@@ -84,7 +84,7 @@ struct Unk020bad7c {
 };
 
 struct Unk021555f4 {
-    /* 000 */ struct Unk020c9e1c mUnk_00;
+    /* 000 */ struct Camera mUnk_00;
     /* 07c */ s32 mUnk_7c;
     /* 080 */ u16 mUnk_80;
     /* 082 */ s16 mUnk_82;

@@ -100,8 +100,8 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     func_020ca7f0(&a0->mModelObject, 1,
                   (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mModelObject.mModel->mUnk_04.mResMdl + 0x40),
                                                    gWindUpToyNejiName));
-    func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims, v1->mWalkAnimRes);
-    func_020c95fc((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1, v1->mNejiAnimRes);
+    SetNsbcaAnim((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims, v1->mWalkAnimRes);
+    SetNsbcaAnim((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1, v1->mNejiAnimRes);
     v1->mWalkAnim = (struct AnimFrameState *) ((u8 *) a0->mModelObject.mNsbcaAnims + 0x14);
     v1->mNejiAnim =
         (struct AnimFrameState *) ((u8 *) ((struct Unk020c95fcV *) a0->mModelObject.mNsbcaAnims + 1) + 0x14);
