@@ -398,7 +398,7 @@ void UpdateDogState92(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -478,7 +478,7 @@ void UpdateDogState143(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -529,7 +529,7 @@ void UpdateDogState144(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -580,7 +580,7 @@ void UpdateDogState145(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -631,7 +631,7 @@ void UpdateDogState146(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -682,7 +682,7 @@ void UpdateDogState147(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -733,7 +733,7 @@ void UpdateDogState148(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -1235,7 +1235,7 @@ BOOL TryDogHeldItemEvent(struct DogObject *dog) {
                 }
                 break;
         }
-        return func_ov003_02196338(dog);
+        return TryProcessDogPendingEvent(dog);
     }
     return FALSE;
 }
@@ -1275,7 +1275,7 @@ void UpdateDogState600(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -1323,7 +1323,7 @@ void UpdateDogState601(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -1371,7 +1371,7 @@ void UpdateDogState602(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -1419,7 +1419,7 @@ void UpdateDogState603(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -1533,7 +1533,7 @@ void UpdateDogState606(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -1605,7 +1605,7 @@ void UpdateDogState608(struct DogObject *dog) {
     if (targetDog && TrySetDogState771(dog, targetDog) != 0) {
         return;
     }
-    if (targetItem != NULL && func_ov003_02198408(dog) != 0) {
+    if (targetItem != NULL && TryPickDogTargetItemState(dog) != 0) {
         return;
     }
     if (targetObject && PickDogTargetState(dog) != 0) {
@@ -1867,7 +1867,7 @@ void UpdateDogState1038(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }
@@ -1909,7 +1909,7 @@ void UpdateDogState1039(struct DogObject *dog) {
                 }
                 break;
         }
-        handled = func_ov003_02196338(dog);
+        handled = TryProcessDogPendingEvent(dog);
     } else {
         handled = 0;
     }

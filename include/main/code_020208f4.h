@@ -201,7 +201,7 @@ struct Unk02139e4c {
 void MI_Copy48B(const void *a0, void *a1);
 void MTX_Identity43_(MtxFx43 *a0);
 extern struct Unk02139e4c gDogEventPriorities;
-extern u16 data_ov003_02198808[];
+extern u16 gDogStateTimeLimits[];
 
 void StopDogMotionQuick(struct DogObject *dog);
 void StopDogMotion(struct DogObject *dog);

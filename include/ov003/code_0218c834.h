@@ -121,86 +121,86 @@ void func_ov003_02191cf4(struct DogObject *a0);
 void func_ov003_0219219c(struct DogObject *a0);
 
 void func_ov003_02192468(struct DogObject *a0);
-void func_ov003_0219262c(struct DogObject *a0);
-void func_ov003_021926dc(struct DogObject *a0);
-void func_ov003_0219278c(struct DogObject *a0);
-void func_ov003_0219283c(struct DogObject *a0);
-void func_ov003_021928ec(struct DogObject *a0);
-void func_ov003_0219299c(struct DogObject *a0);
-void func_ov003_02192af8(struct DogObject *a0);
-void func_ov003_02192c34(struct DogObject *a0);
-void func_ov003_02192d70(struct DogObject *a0);
-void func_ov003_02192eac(struct DogObject *a0);
-void func_ov003_02192fe8(struct DogObject *a0);
+void UpdateDogState1007(struct DogObject *dog);
+void UpdateDogState1006(struct DogObject *dog);
+void UpdateDogState1005(struct DogObject *dog);
+void UpdateDogState1004(struct DogObject *dog);
+void UpdateDogState1003(struct DogObject *dog);
+void UpdateDogState1002(struct DogObject *dog);
+void UpdateDogState1001(struct DogObject *dog);
+void UpdateDogState1000(struct DogObject *dog);
+void UpdateDogState998(struct DogObject *dog);
+void UpdateDogState996(struct DogObject *dog);
+void UpdateDogState999(struct DogObject *dog);
 
-void func_ov003_02193124(struct DogObject *a0);
-void func_ov003_02193260(struct DogObject *a0);
-void func_ov003_0219339c(struct DogObject *a0);
-void func_ov003_02193490(struct DogObject *a0);
-void func_ov003_021934e8(struct DogObject *a0);
-void func_ov003_021934f4(struct DogObject *a0);
-void func_ov003_021937f4(struct DogObject *a0);
+void UpdateDogState997(struct DogObject *dog);
+void UpdateDogState995(struct DogObject *dog);
+void UpdateDogState994(struct DogObject *dog);
+void UpdateDogState993(struct DogObject *dog);
+void UpdateDogState992(struct DogObject *dog);
+void UpdateDogState991And992(struct DogObject *dog);
+void UpdateDogState990(struct DogObject *dog);
 
-void func_ov003_02193ca4(struct DogObject *a0);
-void func_ov003_02193e14(struct DogObject *a0);
-void func_ov003_02193f84(struct DogObject *a0);
-void func_ov003_021940f4(struct DogObject *a0);
-void func_ov003_02194264(struct DogObject *a0);
-void func_ov003_02194278(struct DogObject *a0);
-void func_ov003_0219428c(struct DogObject *a0);
-void func_ov003_021942a0(struct DogObject *a0);
-void func_ov003_021942b4(struct DogObject *a0, s32 a1, s32 a2);
-void func_ov003_02194424(struct DogObject *a0);
-void func_ov003_02194774(struct DogObject *a0);
-void func_ov003_02194780(struct DogObject *a0);
-void func_ov003_0219478c(struct DogObject *a0);
-void func_ov003_02194798(struct DogObject *a0);
+void UpdateDogState989(struct DogObject *dog);
+void UpdateDogState988(struct DogObject *dog);
+void UpdateDogState987(struct DogObject *dog);
+void UpdateDogState986(struct DogObject *dog);
+void UpdateDogState985(struct DogObject *dog);
+void UpdateDogState984(struct DogObject *dog);
+void UpdateDogState983(struct DogObject *dog);
+void UpdateDogState982(struct DogObject *dog);
+void UpdateDogState982To985(struct DogObject *dog, s32 pose, BOOL canRepick);
+void UpdateDogState981(struct DogObject *dog);
+void UpdateDogState980(struct DogObject *dog);
+void UpdateDogState979(struct DogObject *dog);
+void UpdateDogState978(struct DogObject *dog);
+void UpdateDogState977(struct DogObject *dog);
 
 struct ItemObject;
 
-void func_ov003_021947a4(struct DogObject *a0);
-void func_ov003_021949ac(struct DogObject *a0);
-void func_ov003_021949b8(struct DogObject *a0);
-void func_ov003_021949c4(struct DogObject *a0);
-void func_ov003_021949d0(struct DogObject *a0);
-void func_ov003_021949dc(struct DogObject *a0);
-void func_ov003_02194c18(struct DogObject *a0);
-void func_ov003_02194c24(struct DogObject *a0);
-void func_ov003_02194c30(struct DogObject *a0);
-void func_ov003_02194c3c(struct DogObject *a0);
-void func_ov003_02194c48(struct DogObject *a0);
-void func_ov003_02194c54(struct DogObject *a0);
-void func_ov003_02194c60(struct DogObject *a0);
-void func_ov003_021950a8(struct DogObject *a0);
-void func_ov003_021952e4(struct DogObject *a0);
-void func_ov003_021952f0(struct DogObject *a0);
-void func_ov003_021952fc(struct DogObject *a0);
-void func_ov003_02195308(struct DogObject *a0);
-void func_ov003_02195314(struct DogObject *a0);
-void func_ov003_02195320(struct DogObject *a0);
+void UpdateDogState977To980(struct DogObject *dog);
+void UpdateDogState976(struct DogObject *dog);
+void UpdateDogState975(struct DogObject *dog);
+void UpdateDogState974(struct DogObject *dog);
+void UpdateDogState973(struct DogObject *dog);
+void UpdateDogState973To976(struct DogObject *dog);
+void UpdateDogState972(struct DogObject *dog);
+void UpdateDogState971(struct DogObject *dog);
+void UpdateDogState970(struct DogObject *dog);
+void UpdateDogState969(struct DogObject *dog);
+void UpdateDogState968(struct DogObject *dog);
+void UpdateDogState967(struct DogObject *dog);
+void UpdateDogState967To972(struct DogObject *dog);
+void UpdateDogState966(struct DogObject *dog);
+void UpdateDogState965(struct DogObject *dog);
+void UpdateDogState964(struct DogObject *dog);
+void UpdateDogState963(struct DogObject *dog);
+void UpdateDogState962(struct DogObject *dog);
+void UpdateDogState961(struct DogObject *dog);
+void UpdateDogState960(struct DogObject *dog);
 
-extern const s32 data_ov003_021987c0[];
-extern const s32 data_ov003_021987c8[];
+extern const s32 gDogNearItemRange[];
+extern const s32 gDogRandomItemRange[];
 
-void func_ov003_0219532c(struct DogObject *a0);
-void func_ov003_0219569c(struct DogObject *a0, struct ItemObject *a1);
-void func_ov003_021957dc(struct DogObject *a0);
-void func_ov003_0219588c(struct DogObject *a0);
-void func_ov003_0219593c(struct DogObject *a0);
-void func_ov003_021959ec(struct DogObject *a0);
-void func_ov003_02195a9c(struct DogObject *a0);
-void func_ov003_02195b4c(struct DogObject *a0);
-void func_ov003_02195bfc(struct DogObject *a0);
-void func_ov003_02195d1c(struct DogObject *a0);
+void UpdateDogState960To965(struct DogObject *dog);
+void UpdateDogPushPriority(struct DogObject *dog, struct ItemObject *item);
+void UpdateDogState959(struct DogObject *dog);
+void UpdateDogState958(struct DogObject *dog);
+void UpdateDogState957(struct DogObject *dog);
+void UpdateDogState956(struct DogObject *dog);
+void UpdateDogState955(struct DogObject *dog);
+void UpdateDogState954(struct DogObject *dog);
+void UpdateDogState953(struct DogObject *dog);
+void UpdateDogState952(struct DogObject *dog);
 
-s32 func_ov003_02195e78(struct DogObject *a0);
-s32 func_ov003_02196034(struct DogObject *a0, s32 a1);
-s32 func_ov003_02196338(struct DogObject *a0);
-s32 func_ov003_021964c0(struct DogObject *a0, struct ItemObject *a1, s32 a2);
-s32 func_ov003_02196680(struct DogObject *a0, struct ItemObject *a1);
+BOOL TryEndDogItemHold(struct DogObject *dog);
+BOOL TryEndDogCatchState(struct DogObject *dog, BOOL canEnd);
+BOOL TryProcessDogPendingEvent(struct DogObject *dog);
+BOOL TryPickDogHeldItemState(struct DogObject *dog, struct ItemObject *item, s32 subPose);
+BOOL TryPickDogState982To984(struct DogObject *dog, struct ItemObject *item);
 
-s32 func_ov003_0219687c(struct DogObject *a0, struct ItemObject *a1);
-s32 func_ov003_02196c40(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject *a3);
+BOOL TryPickDogState982To985(struct DogObject *dog, struct ItemObject *item);
+BOOL TryStartDogRandomItemState(struct DogObject *dog, s32 distanceSq, s32 radius, struct ItemObject *item);
 
 struct Unkov003_02196f4cX;
 
@@ -209,17 +209,17 @@ struct Unkov003_02196f4cX {
     /* c */ s32 pad_0c[1];
 };
 
-s32 func_ov003_02196f4c(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject *a3);
+BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius, struct ItemObject *item);
 
-s32 func_ov003_0219803c(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject *a3);
-s32 func_ov003_02198230(struct DogObject *a0, s32 a1);
-s32 func_ov003_02198408(struct DogObject *a0);
+s32 GetDogFallingItemHeightLevel(struct DogObject *dog, s32 height, s32 velocityY, struct ItemObject *item);
+s32 GetDogItemHeightLevel(struct DogObject *dog, s32 height);
+BOOL TryPickDogTargetItemState(struct DogObject *dog);
 
-extern u16 data_ov003_0219881c[];
+extern u16 gDogItemWaitDelayFrames[];
 
-s32 func_ov003_021985b0(struct DogObject *a0, struct ItemObject *a1, s32 a2);
-s32 func_ov003_021986f8(struct DogObject *a0);
-s32 func_ov003_02198730(struct DogObject *a0, struct ItemObject *a1);
+BOOL ShouldDogWaitForDraggedItem(struct DogObject *dog, struct ItemObject *item, s32 stateTime);
+BOOL SetDogKeepAwayState(struct DogObject *dog);
+BOOL SetDogBringItemState(struct DogObject *dog, struct ItemObject *item);
 
 #include "main/code_020208f4.h"
 #include "ov003/code_02182a64.h"
@@ -248,7 +248,7 @@ static inline s32 TryDogHeldItemEvent_inline(struct DogObject *dog) {
                 }
                 break;
         }
-        return func_ov003_02196338(dog);
+        return TryProcessDogPendingEvent(dog);
     }
     return 0;
 }

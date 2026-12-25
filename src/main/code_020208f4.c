@@ -6929,7 +6929,7 @@ void ShiftDogAndEndState(struct DogObject *dog) {
     if (item == 0) {
         return;
     }
-    func_ov003_02198730(dog, item);
+    SetDogBringItemState(dog, item);
 }
 
 void ShiftDogsAndEndStates(void) {
@@ -13188,7 +13188,7 @@ BOOL IsDogStateTimeUp(struct DogObject *dog) {
     if (mode == 0x11) {
         return FALSE;
     }
-    limit = data_ov003_02198808[dog->mCurrentKind];
+    limit = gDogStateTimeLimits[dog->mCurrentKind];
     frames = dog->mUnk_488;
     return frames > limit;
 }

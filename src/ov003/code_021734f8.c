@@ -492,7 +492,7 @@ void UpdateDogSubPoseWaitState(struct DogObject *dog, s32 subPose, s32 fallbackS
         return;
     }
     if (heldItem != NULL) {
-        func_ov003_021964c0(dog, heldItem, subPose);
+        TryPickDogHeldItemState(dog, heldItem, subPose);
         return;
     }
     SetDogReturnState(dog, subPose, fallbackState);
@@ -787,7 +787,7 @@ static inline void UpdateDogAnimEndState_inline(struct DogObject *dog) {
         return;
     }
     if (heldItem) {
-        func_ov003_021964c0(dog, heldItem, 0);
+        TryPickDogHeldItemState(dog, heldItem, 0);
         return;
     }
     SetDogReturnState(dog, 0, 0);
@@ -918,7 +918,7 @@ void UpdateDogState851(struct DogObject *dog) {
         return;
     }
     if (heldItem) {
-        func_ov003_021964c0(dog, heldItem, 0);
+        TryPickDogHeldItemState(dog, heldItem, 0);
         return;
     }
     SetDogReturnState(dog, 0, 0);
@@ -1938,7 +1938,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 
         if (func_02026de0(dog) != 0) {
             heldItem = GetDogHeldItem(dog);
             if (heldItem) {
-                func_ov003_021964c0(dog, heldItem, data_02139d70[pose]);
+                TryPickDogHeldItemState(dog, heldItem, data_02139d70[pose]);
                 return;
             }
             PickDogConditionState(dog);
@@ -3585,11 +3585,11 @@ BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, 
         FinishDogTarget(dog);
         return TRUE;
     }
-    if (func_ov003_02196338(dog) != 0) {
+    if (TryProcessDogPendingEvent(dog) != 0) {
         return TRUE;
     }
     if (item->mStatus.mState == 4) {
-        func_ov003_021986f8(dog);
+        SetDogKeepAwayState(dog);
         return TRUE;
     }
     if (shouldStop != 0) {

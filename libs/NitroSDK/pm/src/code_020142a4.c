@@ -4239,7 +4239,7 @@ void UpdateDogSubPoseCondition4(struct DogObject *dog, s32 subPose) {
                 }
                 break;
         }
-        eventTaken = func_ov003_02196338(dog);
+        eventTaken = TryProcessDogPendingEvent(dog);
     } else {
         eventTaken = FALSE;
     }
