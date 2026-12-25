@@ -16,7 +16,7 @@
 #include "registers.h"
 #include "Field/field_state_control.h"
 #include "main/code_020ee564.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 
 const s8 gAgiMapNumberOffsets[5][8][2][2] = {{{{0, -10}, {0, 10}},
                                               {{0, -10}, {0, 10}},

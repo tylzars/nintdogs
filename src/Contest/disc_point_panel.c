@@ -1,7 +1,7 @@
 #include "Contest/disc_point_panel.h"
 #include "Field/field_state_control.h"
 #include "Contest/disc_point_panel_load.h"
-#include "main/code_02102570.h"
+#include "Graphics/cell_state_and_picking.h"
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"

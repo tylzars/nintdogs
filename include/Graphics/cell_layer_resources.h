@@ -2,7 +2,7 @@
 
 #include "layout_entry_getters.h"
 #include "screen_data_unpack.h"
-#include "main/code_02103658.h"
+#include "Graphics/console_bg_transfers.h"
 
 struct IconSlot {
     /* 00 */ BOOL mTransferPending;

@@ -10,7 +10,7 @@
 #include "main/code_020ee564.h"
 #include "layout_label_position.h"
 #include "Field/field_info_states.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 
 u16 gClockThirdNoDogCells[2] = {2, 0xffff};
 u16 gClockFirstNoDogCells[2] = {0, 0xffff};

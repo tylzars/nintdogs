@@ -1,4 +1,4 @@
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "code_020033f8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "texture_ext_palette_sizes.h"
@@ -11,7 +11,7 @@
 #include "frame_texture_vram_init.h"
 #include "frame_palette_vram_init.h"
 #include "texture_palette_vram_size.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "frame_palette_vram_state.h"
 
 #define MAT_ANIM_NSBTA 0

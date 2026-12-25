@@ -9,7 +9,7 @@
 #include "main/code_020f94a4.h"
 #include "main/code_020fea64.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_0211fa88.h"
 #include "main/code_0211e104.h"
 #include "fixed_divide_and_inverse.h"

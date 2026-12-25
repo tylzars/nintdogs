@@ -2,7 +2,7 @@
 #include "Field/field_state_control.h"
 #include "Contest/disc_point_panel.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02103240.h"
+#include "Graphics/cell_layer_resources.h"
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"

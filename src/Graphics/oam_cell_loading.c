@@ -1,4 +1,4 @@
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "code_0200658c.h"
 #include "code_020033f8.h"
 #include "character_data_unpack.h"

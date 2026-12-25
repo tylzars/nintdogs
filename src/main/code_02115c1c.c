@@ -4,7 +4,7 @@
 #include "color_blend_and_background_affine.h"
 #include "Field/field_loading.h"
 #include "Contest/disc_end_panel.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 #include "main/code_02115ea0.h"
 #include "main/code_02116be0.h"
 #include "registers.h"

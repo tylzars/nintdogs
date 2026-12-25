@@ -1,7 +1,7 @@
 #include "microphone_result_store_callback.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "palette_obj_oam_loading.h"
 #include "file_read_calls.h"
 #include "file_open_read_and_seek.h"

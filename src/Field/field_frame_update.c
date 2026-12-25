@@ -4,7 +4,7 @@
 #include "code_020a60fc.h"
 #include "geometry_mtx44_load.h"
 #include "Contest/contest_logo_and_end.h"
-#include "main/code_020e3c30.h"
+#include "Graphics/day_color_cycle.h"
 #include "main/code_020ed8a0.h"
 #include "Field/time_of_day_light.h"
 #include "main/code_02115084.h"

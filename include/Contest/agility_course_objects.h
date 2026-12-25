@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 
 // The kinds of obstacle and the most of one kind a course holds.
 #define AGILITY_OBSTACLE_KIND_COUNT 5

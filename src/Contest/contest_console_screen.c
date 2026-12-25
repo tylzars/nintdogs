@@ -1,12 +1,12 @@
 #include "Contest/contest_console_screen.h"
 #include "code_020033f8.h"
-#include "code_02005928.h"
-#include "code_02004270.h"
+#include "Graphics/brightness_fades.h"
+#include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
 #include "code_0200615c.h"
-#include "code_02007344.h"
+#include "Graphics/vram_upload_queue.h"
 #include "palette_obj_oam_loading.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d44f4.h"
@@ -17,7 +17,7 @@
 #include "registers.h"
 #include "Field/field_state_control.h"
 #include "vram_bank_assign.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 
 struct CompeEndScreen *gCompeEndScreen;
 

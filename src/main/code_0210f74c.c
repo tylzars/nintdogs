@@ -12,7 +12,7 @@
 #include "main/code_0210e4ac.h"
 #include "main/code_02110104.h"
 #include "sin_cos_table.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "main/code_02110960.h"
 
 void UpdateHeliState(struct ItemObject *item) {

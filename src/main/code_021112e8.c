@@ -13,7 +13,7 @@
 #include "main/code_020a8df4.h"
 #include "main/code_02110abc.h"
 #include "main/code_0211a140.h"
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 #include "main/code_02118a30.h"
 
 u8 gTdogLeftLegNodeName[] = "Lleg";

@@ -6,7 +6,7 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020ee564.h"
 #include "main/code_020fe530.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 
 struct LayoutCell *gLastLayoutCell;
 

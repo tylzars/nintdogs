@@ -1,7 +1,7 @@
 #include "current_matrix_read.h"
 #include "geometry_init_and_lookat.h"
 #include "clip_vector_matrix_readback.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "registers.h"
 #include "global_state_init.h"
 #include "geometry_buffer_flush.h"

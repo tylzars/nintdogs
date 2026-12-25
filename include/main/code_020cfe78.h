@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c8af0.h"
+#include "Graphics/model_resource_slots.h"
 
 #define DOG_LAST_ITEM_NONE (-1)
 

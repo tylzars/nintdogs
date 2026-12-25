@@ -4,7 +4,7 @@
 #include "main/code_020f48ec.h"
 #include "main/code_020fad68.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "ov005/code_021627bc.h"
 #include "sin_cos_table.h"
 #include "main/code_020ee564.h"

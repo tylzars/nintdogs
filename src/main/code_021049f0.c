@@ -3,7 +3,7 @@
 #include "registers.h"
 #include "main/code_020ee564.h"
 #include "Field/field_info_states.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 
 struct PanelHandlers gShowerModePanelHandlers = {
     InitShowerModePanel,         AdvanceShowerModePanel,     NopSetupShowerModePanelMain,  AdvanceShowerModePanelMain,

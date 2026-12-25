@@ -10,7 +10,7 @@
 #include "archive_file_address.h"
 #include "mounted_archive_unmount.h"
 #include "Dog/dog_archive_streaming.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_0215f638.h"
 #include "model_draw_single_shape.h"

@@ -1,7 +1,7 @@
 #include "code_020bc788.h"
 #include "Camera/agility_follow_camera.h"
 #include "code_020033f8.h"
-#include "code_02007344.h"
+#include "Graphics/vram_upload_queue.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_length_and_normalize.h"

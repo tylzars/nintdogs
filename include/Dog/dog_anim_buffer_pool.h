@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 #include "palette_data_unpack.h"
 #include "screen_data_unpack.h"
 #include "layout_entry_getters.h"

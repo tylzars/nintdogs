@@ -4,7 +4,7 @@
 #include "vector_cross_product.h"
 #include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "main/code_021112e8.h"
 
 const BOOL gTdogNodeSwings[7] = {FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE};

@@ -1,4 +1,4 @@
-#include "code_02007344.h"
+#include "Graphics/vram_upload_queue.h"
 #include "code_02006fd8.h"
 #include "code_020033f8.h"
 #include "vram_transfer_queue.h"

@@ -5,7 +5,7 @@
 #include "code_0200615c.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020c8354.h"
+#include "Graphics/model_loader_requests.h"
 #include "main/code_020ed8a0.h"
 #include "sin_cos_table.h"
 #include "main/code_020ee564.h"

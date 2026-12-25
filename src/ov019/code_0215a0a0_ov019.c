@@ -1,7 +1,7 @@
 #include "ov019/code_0215a0a0_ov019.h"
 #include "code_0200615c.h"
 #include "code_0200658c.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "matrix_4x3_translate.h"

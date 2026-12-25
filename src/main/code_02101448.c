@@ -7,7 +7,7 @@
 #include "main/code_020f18dc.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/code_020ed8a0.h"
@@ -19,7 +19,7 @@
 #include "main/code_020ff42c.h"
 #include "code_0200658c.h"
 #include "code_02006fd8.h"
-#include "code_020075e4.h"
+#include "Graphics/circle_wipe_windows.h"
 
 #define CIRCLE_WIPE_KIND_NONE 0
 #define CIRCLE_WIPE_KIND_GROWING 1

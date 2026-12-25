@@ -1,7 +1,7 @@
 #pragma once
 
-#include "main/code_020c9720.h"
-#include "main/code_020ca670.h"
+#include "Graphics/scene_node_objects.h"
+#include "Graphics/model_object_setup.h"
 
 struct DogObject;
 

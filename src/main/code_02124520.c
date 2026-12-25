@@ -4,7 +4,7 @@
 #include "main/code_020f94a4.h"
 #include "main/code_020fea64.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_021232d0.h"
 #include "main/code_0212356c.h"
 #include "main/code_02123cfc.h"

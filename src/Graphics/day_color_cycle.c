@@ -1,4 +1,4 @@
-#include "main/code_020e3c30.h"
+#include "Graphics/day_color_cycle.h"
 #include "Contest/agility_ranking.h"
 #include "Contest/contest_select_state.h"
 #include "code_020033f8.h"

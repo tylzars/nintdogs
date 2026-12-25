@@ -7,7 +7,7 @@
 #include "bounded_string_print.h"
 #include "archive_file_address.h"
 #include "mounted_archive_unmount.h"
-#include "itcm/code_01ffde40.h"
+#include "Graphics/model_anim_blending.h"
 #include "ov004/code_0216d62c.h"
 #include "ov004/code_0216d79c.h"
 #include "main/data_02132260.h"

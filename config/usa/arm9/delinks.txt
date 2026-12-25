@@ -254,12 +254,12 @@ libs/NitroSDK/pm/src/code_020039b8.c:
     .data       start:0x02134f5c end:0x02134f6c
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02004270.c:
+src/Graphics/display_settings_setup.c:
     complete
     .text       start:0x02004270 end:0x02005928
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02005928.c:
+src/Graphics/brightness_fades.c:
     complete
     .text       start:0x02005928 end:0x02005e68
 
@@ -283,7 +283,7 @@ libs/NitroSDK/pm/src/code_0200658c.c:
     .bss        start:0x0214d624 end:0x0214d750
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02006a20.c:
+src/Graphics/oam_cell_loading.c:
     complete
     .text       start:0x02006a20 end:0x02006d24
 
@@ -299,14 +299,14 @@ libs/NitroSDK/pm/src/code_02006fd8.c:
     .bss        start:0x0214d750 end:0x0214d754
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02007344.c:
+src/Graphics/vram_upload_queue.c:
     complete
     .text       start:0x02007344 end:0x020075e4
     .rodata     start:0x02124d24 end:0x02124d64
     .bss        start:0x0214d754 end:0x0214d758
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_020075e4.c:
+src/Graphics/circle_wipe_windows.c:
     complete
     .text       start:0x020075e4 end:0x02007de4
     .bss        start:0x0214d758 end:0x0214da7c
@@ -3646,13 +3646,13 @@ src/Dog/dog_anim_buffer_pool.c:
     .bss        start:0x02158acc end:0x02159e0c
 
 // provisional: file name and boundaries
-src/main/code_020c8354.c:
+src/Graphics/model_loader_requests.c:
     complete
     .text       start:0x020c8354 end:0x020c8af0
     .data       start:0x02141070 end:0x021410c0
 
 // provisional: file name and boundaries
-src/main/code_020c8af0.c:
+src/Graphics/model_resource_slots.c:
     complete
     .text       start:0x020c8af0 end:0x020c8c80
     .bss        start:0x02159e0c end:0x02159e10
@@ -3665,27 +3665,27 @@ src/main/code_020c8c80.c:
     .bss        start:0x02159e10 end:0x02159e20
 
 // provisional: file name and boundaries
-src/main/code_020c9180.c:
+src/Graphics/material_animation_setup.c:
     complete
     .text       start:0x020c9180 end:0x020c9720
     .bss        start:0x02159e20 end:0x02159e24
     .dtcm       start:0x027c0860 end:0x027c0b64
 
 // provisional: file name and boundaries
-src/main/code_020c9720.c:
+src/Graphics/scene_node_objects.c:
     complete
     .text       start:0x020c9720 end:0x020ca3a8
     .data       start:0x02142be8 end:0x02142c00
 
 // provisional: file name and boundaries
-src/main/code_020ca3a8.c:
+src/Graphics/view_node_tree.c:
     complete
     .text       start:0x020ca3a8 end:0x020ca670
     .data       start:0x02142c00 end:0x02142c08
     .bss        start:0x02159e24 end:0x02159e30
 
 // provisional: file name and boundaries
-src/main/code_020ca670.c:
+src/Graphics/model_object_setup.c:
     complete
     .text       start:0x020ca670 end:0x020cab80
 
@@ -3930,7 +3930,7 @@ src/Contest/agility_ranking.c:
     .text       start:0x020e3708 end:0x020e3c30
 
 // provisional: file name and boundaries
-src/main/code_020e3c30.c:
+src/Graphics/day_color_cycle.c:
     complete
     .text       start:0x020e3c30 end:0x020e410c
     .data       start:0x021445a8 end:0x021445d8
@@ -4290,7 +4290,7 @@ src/Contest/disc_end_panel.c:
     .data       start:0x021450cc end:0x02145210
 
 // provisional: file name and boundaries
-src/main/code_020fbde0.c:
+src/Graphics/cell_layout_drawing.c:
     complete
     .text       start:0x020fbde0 end:0x020fc3f4
 
@@ -4380,27 +4380,27 @@ src/main/code_02101448.c:
     .data       start:0x02145930 end:0x02145a40
 
 // provisional: file name and boundaries
-src/main/code_021024a8.c:
+src/Graphics/cell_priority_reset.c:
     complete
     .text       start:0x021024a8 end:0x02102570
 
 // provisional: file name and boundaries
-src/main/code_02102570.c:
+src/Graphics/cell_state_and_picking.c:
     complete
     .text       start:0x02102570 end:0x02102e30
 
 // provisional: file name and boundaries
-src/main/code_02102e30.c:
+src/Graphics/cell_layout_geometry.c:
     complete
     .text       start:0x02102e30 end:0x02103240
 
 // provisional: file name and boundaries
-src/main/code_02103240.c:
+src/Graphics/cell_layer_resources.c:
     complete
     .text       start:0x02103240 end:0x02103658
 
 // provisional: file name and boundaries
-src/main/code_02103658.c:
+src/Graphics/console_bg_transfers.c:
     complete
     .text       start:0x02103658 end:0x02103da8
 
@@ -4917,7 +4917,7 @@ src/main/data_02146408.c:
     .data       start:0x02146408 end:0x02146dec
 
 // provisional: file name and boundaries
-src/main/data_02145a40.c:
+src/Graphics/bg_transfer_types.c:
     complete
     .data       start:0x02145a40 end:0x02145a60
 
@@ -5047,7 +5047,7 @@ libs/NitroSystem/g3d/src/skin_and_scale_caches.c:
     .bss        start:0x02151ec0 end:0x02153dc0
 
 // provisional: file name and boundaries
-src/itcm/code_01ffe698.c:
+src/Graphics/model_node_commands.c:
     complete
     .rodata     start:0x02130dbc end:0x02130de0
     .itcm       start:0x01ffe698 end:0x01ffeaf4

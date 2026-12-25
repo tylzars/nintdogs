@@ -2,7 +2,7 @@
 #include "main/code_020f7694.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020f9db8.h"
-#include "main/code_02102570.h"
+#include "Graphics/cell_state_and_picking.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"
 #include "main/code_021081f0.h"

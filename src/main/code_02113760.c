@@ -13,7 +13,7 @@
 #include "code_020af930.h"
 #include "Contest/dog_show_trick_result.h"
 #include "Contest/disc_end_panel.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 #include "main/code_02113334.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"

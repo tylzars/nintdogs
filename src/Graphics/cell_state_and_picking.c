@@ -1,7 +1,7 @@
 #include "layout_label_position.h"
 #include "code_0209d0ac.h"
 #include "main/code_020ee564.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 
 struct CellState *SetCellOffset(s32 layer, s32 cell, s16 x, s32 y) {
     struct CellState *state;

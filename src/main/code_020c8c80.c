@@ -1,10 +1,10 @@
 #include "main/code_020c8c80.h"
-#include "main/code_020c8af0.h"
+#include "Graphics/model_resource_slots.h"
 #include "code_020033f8.h"
 #include "narrow_string_functions.h"
 #include "nvram_mac_address_check.h"
 #include "owner_info_getter.h"
-#include "main/code_020ca670.h"
+#include "Graphics/model_object_setup.h"
 
 #define PRINT_FLAG_ITM 1
 #define PRINT_FLAG_EBI 2

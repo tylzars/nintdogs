@@ -4,7 +4,7 @@
 #include "main/code_020ed8a0.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "main/data_02145a40.h"
+#include "Graphics/bg_transfer_types.h"
 #include "main/code_020ee564.h"
 
 struct SceneHandlers gWallpaperSceneHandlers = {0,

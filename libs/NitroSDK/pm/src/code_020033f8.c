@@ -1,6 +1,6 @@
 #include "code_020033f8.h"
 #include "code_02006fd8.h"
-#include "code_020075e4.h"
+#include "Graphics/circle_wipe_windows.h"
 #include "registers.h"
 #include "heap_find_containing.h"
 #include "expanded_heap_group_get.h"

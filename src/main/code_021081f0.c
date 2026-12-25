@@ -1,4 +1,4 @@
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_0210759c.h"
 
 void InitSlide(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 startX, s16 startY, u16 frameCount) {

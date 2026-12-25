@@ -4,8 +4,8 @@
 #include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"
-#include "code_02007344.h"
-#include "code_02006a20.h"
+#include "Graphics/vram_upload_queue.h"
+#include "Graphics/oam_cell_loading.h"
 
 s32 GetItemCameraDistance(void) {
     return 0x5000;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 
 #define POLYGON_ID_RANGE_DOG_SHADOW 0
 #define POLYGON_ID_RANGE_ITEM_SHADOW 1

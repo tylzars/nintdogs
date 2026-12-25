@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "vector_cross_product.h"
 #include "matrix_4x3_axis_inverse.h"
 

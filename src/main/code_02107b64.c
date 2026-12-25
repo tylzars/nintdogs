@@ -1,5 +1,5 @@
 #include "main/code_0210759c.h"
-#include "main/code_02102570.h"
+#include "Graphics/cell_state_and_picking.h"
 #include "sin_cos_table.h"
 
 void PlaceSlideOut(struct CellSlide *slide) {

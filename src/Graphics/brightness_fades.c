@@ -1,6 +1,6 @@
-#include "code_02005928.h"
+#include "Graphics/brightness_fades.h"
 #include "code_020033f8.h"
-#include "code_020075e4.h"
+#include "Graphics/circle_wipe_windows.h"
 #include "graphics_init_and_modes.h"
 #include "registers.h"
 #include "vram_bank_assign.h"

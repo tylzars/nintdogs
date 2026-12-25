@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_archive_setup.h"
-#include "main/code_02102570.h"
+#include "Graphics/cell_state_and_picking.h"
 
 #define TRAINING_CATEGORY_DISC 0
 #define TRAINING_CATEGORY_AGILITY 1

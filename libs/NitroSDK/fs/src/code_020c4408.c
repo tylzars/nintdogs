@@ -14,7 +14,7 @@
 #include "code_020b1bec.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020a8df4.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "main/code_0211a140.h"
 #include "Field/field_state_control.h"
 #include "main/code_02118a30.h"

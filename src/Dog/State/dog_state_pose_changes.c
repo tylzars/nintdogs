@@ -8,7 +8,7 @@
 #include "matrix_3x3_scale_axis.h"
 #include "matrix_3x3_concat.h"
 #include "sin_cos_table.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "Field/field_state_control.h"
 #include "main/code_020ee564.h"
 #include "code_020a60fc.h"

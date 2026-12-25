@@ -1,4 +1,4 @@
-#include "main/code_020c8354.h"
+#include "Graphics/model_loader_requests.h"
 #include "code_020033f8.h"
 #include "bounded_string_print.h"
 #include "narrow_string_functions.h"
@@ -14,7 +14,7 @@
 #include "file_command_dispatch.h"
 #include "code_020a7924.h"
 #include "reset_texture_matrix_translate.h"
-#include "main/code_020c8af0.h"
+#include "Graphics/model_resource_slots.h"
 
 char *gItemArcMountNames[4] = {"IF0", "IF1", "IF2", "IF3"};
 

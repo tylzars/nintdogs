@@ -2,11 +2,11 @@
 #include "code_0200615c.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "matrix_4x3_concat_multiply.h"
-#include "itcm/code_01ffde40.h"
+#include "Graphics/model_anim_blending.h"
 #include "Dog/dog_archive_streaming.h"
 #include "ov011/code_0215a0a0_ov011.h"
 #include "sin_cos_table.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "Dog/dog_anim_buffer_pool.h"
 
 struct DogViewer *gDogViewer;

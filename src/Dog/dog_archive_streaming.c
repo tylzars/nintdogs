@@ -8,9 +8,9 @@
 #include "file_read_calls.h"
 #include "file_open_read_and_seek.h"
 #include "frame_heap_state_record.h"
-#include "itcm/code_01ffde40.h"
+#include "Graphics/model_anim_blending.h"
 #include "Dog/dog_anim_buffer_pool.h"
-#include "main/code_020ca670.h"
+#include "Graphics/model_object_setup.h"
 #include "texture_vram_load.h"
 #include "file_command_dispatch.h"
 

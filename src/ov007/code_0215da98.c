@@ -8,11 +8,11 @@
 #include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"
 #include "Contest/disc_end_panel.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 #include "ov007/code_0215d0ec.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "main/code_02102570.h"
+#include "Graphics/cell_state_and_picking.h"
 
 struct RelayView *gRelayView;
 

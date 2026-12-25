@@ -1,6 +1,6 @@
 #include "main/code_020c6858.h"
 #include "code_020033f8.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "bounded_string_print.h"
 #include "texture_pattern_anim_names.h"
 #include "archive_file_address.h"

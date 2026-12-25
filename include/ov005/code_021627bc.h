@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 
 struct Bath {
     /* 00 */ struct GroupNode mRootNode;

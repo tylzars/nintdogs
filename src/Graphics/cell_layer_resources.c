@@ -1,5 +1,5 @@
-#include "code_02006a20.h"
-#include "main/code_02102e30.h"
+#include "Graphics/oam_cell_loading.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_020ee564.h"
 #include "code_0209d0ac.h"
 #include "layout_label_position.h"

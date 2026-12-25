@@ -2,7 +2,7 @@
 #include "main/code_020f48ec.h"
 #include "main/code_020fadd4.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02103240.h"
+#include "Graphics/cell_layer_resources.h"
 #include "main/code_02107b64.h"
 #include "main/code_020ed274.h"
 #include "Field/field_info_states.h"

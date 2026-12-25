@@ -10,7 +10,7 @@
 #include "code_020a6ff8.h"
 #include "code_020a7ea0.h"
 #include "code_020af930.h"
-#include "main/code_020c8354.h"
+#include "Graphics/model_loader_requests.h"
 #include "main/code_0210d5dc.h"
 #include "main/code_0210f100.h"
 #include "Field/field_state_control.h"

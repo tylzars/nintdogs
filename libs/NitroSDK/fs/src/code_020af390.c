@@ -8,7 +8,7 @@
 #include "code_020af22c.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "vector_add_subtract_dot.h"
 #include "code_020a7924.h"

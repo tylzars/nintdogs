@@ -1,6 +1,6 @@
 #include "code_020033f8.h"
-#include "code_02005928.h"
-#include "code_02004270.h"
+#include "Graphics/brightness_fades.h"
+#include "Graphics/display_settings_setup.h"
 #include "main/code_020d44f4.h"
 #include "Field/field_item_return.h"
 #include "Field/kennel_intro_states.h"

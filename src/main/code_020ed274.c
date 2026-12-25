@@ -1,6 +1,6 @@
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020f18dc.h"

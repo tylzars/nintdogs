@@ -28,7 +28,7 @@
 #include "vram_transfer_queue.h"
 #include "code_0200658c.h"
 #include "code_02006fd8.h"
-#include "code_020075e4.h"
+#include "Graphics/circle_wipe_windows.h"
 
 static inline void UploadFieldFrame_inline(void) {
     struct OamBuffer *mainOam;

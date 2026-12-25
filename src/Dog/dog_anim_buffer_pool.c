@@ -1,7 +1,7 @@
 #include "Dog/dog_anim_buffer_pool.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "bounded_string_print.h"
 #include "archive_file_address.h"
 #include "mounted_archive_unmount.h"
@@ -13,8 +13,8 @@
 #include "Dog/dog_archive_streaming.h"
 #include "Dog/dog_animation_table.h"
 #include "reset_texture_matrix_translate.h"
-#include "main/code_020c8af0.h"
-#include "main/code_020ca670.h"
+#include "Graphics/model_resource_slots.h"
+#include "Graphics/model_object_setup.h"
 
 char *gDogArcMountName = "DFC";
 

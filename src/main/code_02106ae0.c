@@ -1,5 +1,5 @@
 #include "main/code_02106ae0.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020f94a4.h"

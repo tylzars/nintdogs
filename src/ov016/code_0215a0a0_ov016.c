@@ -1,6 +1,6 @@
 #include "ov016/code_0215a0a0_ov016.h"
 #include "code_020033f8.h"
-#include "code_02004270.h"
+#include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_0200658c.h"

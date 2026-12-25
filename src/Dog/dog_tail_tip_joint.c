@@ -1,7 +1,7 @@
 #include "Dog/dog_tail_tip_joint.h"
 #include "itcm/code_01ff8058.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 
 void PoseDogTail3Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;

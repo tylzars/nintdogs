@@ -16,7 +16,7 @@
 #include "code_02002e40.h"
 #include "Field/field_items_and_touch.h"
 #include "code_02080f80.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 
 struct CompeLogo *gCompeLogo;
 

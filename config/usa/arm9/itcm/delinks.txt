@@ -37,6 +37,6 @@ libs/itcm/src/interrupt_handler_and_thread_switch.s:
     .text       start:0x01ffdc94 end:0x01ffde40
 
 // provisional: file name and boundaries
-src/itcm/code_01ffde40.c:
+src/Graphics/model_anim_blending.c:
     complete
     .text       start:0x01ffde40 end:0x01ffe698

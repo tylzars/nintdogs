@@ -2,8 +2,8 @@
 #include "code_0209d0ac.h"
 #include "code_020a0bf0.h"
 #include "main/code_020a05c8.h"
-#include "main/code_02102570.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_state_and_picking.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_021081f0.h"
 
 void UpdateScrollListSettle(struct ScrollList *list) {

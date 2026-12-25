@@ -1,8 +1,8 @@
 #pragma once
 
 #include "main/code_020fc67c.h"
-#include "main/code_02102570.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_state_and_picking.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_021081f0.h"
 
 // KeyboardSettings.mLayout

@@ -1,4 +1,4 @@
-#include "main/data_02145a40.h"
+#include "Graphics/bg_transfer_types.h"
 
 s32 gSubBgCharTransferTypes[4] = {0x14, 0x15, 0x16, 0x17};
 

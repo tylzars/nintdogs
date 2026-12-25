@@ -2,7 +2,7 @@
 #include "main/code_02103da8.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "main/data_02145a40.h"
+#include "Graphics/bg_transfer_types.h"
 #include "main/code_020ee564.h"
 
 void SetupSubBg123Chars16Kb(struct BgImage *image) {

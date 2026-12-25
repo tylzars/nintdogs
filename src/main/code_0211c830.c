@@ -3,7 +3,7 @@
 #include "code_020033f8.h"
 #include "bounded_string_print.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "main/code_02112af0.h"
 #include "tick_counter_timer_reservation.h"
 #include "fixed_divide_and_inverse.h"

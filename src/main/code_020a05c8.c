@@ -3,7 +3,7 @@
 #include "layout_rect_hit_test.h"
 #include "code_0209d0ac.h"
 #include "code_020a0bf0.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_020ee564.h"
 
 static inline void RotateCellsToNextPlace(s32 layer, u16 cell, s32 count) {

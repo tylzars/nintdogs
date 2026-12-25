@@ -1,5 +1,5 @@
-#include "code_02007344.h"
-#include "code_02006a20.h"
+#include "Graphics/vram_upload_queue.h"
+#include "Graphics/oam_cell_loading.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "vector_add_subtract_dot.h"
 #include "DogCamera/camera_dog_search.h"

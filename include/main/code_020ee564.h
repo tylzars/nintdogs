@@ -11,8 +11,8 @@
 #include "main/code_020fc3f4.h"
 #include "main/code_020fc67c.h"
 #include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
+#include "Graphics/cell_state_and_picking.h"
+#include "Graphics/cell_layer_resources.h"
 #include "main/code_02106324.h"
 
 #define CONSOLE_ACTION_NONE 0

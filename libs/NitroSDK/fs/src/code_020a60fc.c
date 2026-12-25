@@ -3,7 +3,7 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 #include "code_020aa218.h"
-#include "main/code_020c8354.h"
+#include "Graphics/model_loader_requests.h"
 #include "main/code_020ff42c.h"
 #include "main/code_0210e4ac.h"
 #include "tick_counter_timer_reservation.h"

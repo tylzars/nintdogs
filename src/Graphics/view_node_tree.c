@@ -1,10 +1,10 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "geometry_buffer_flush.h"
-#include "itcm/code_01ffde40.h"
+#include "Graphics/model_anim_blending.h"
 #include "linked_list_ops.h"
-#include "main/code_020c8af0.h"
-#include "main/code_020c9180.h"
+#include "Graphics/model_resource_slots.h"
+#include "Graphics/material_animation_setup.h"
 #include "texture_pattern_anim_lookup.h"
 
 u8 gAddedModelResDefaultName[8] = "Unknown";

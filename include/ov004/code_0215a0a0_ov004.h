@@ -1,7 +1,7 @@
 #pragma once
 
 #include "main/code_020e4f5c.h"
-#include "main/code_02102570.h"
+#include "Graphics/cell_state_and_picking.h"
 #include "main/data_02131b24.h"
 #include "palette_data_unpack.h"
 

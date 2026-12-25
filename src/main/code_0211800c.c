@@ -5,7 +5,7 @@
 #include "texture_pattern_anim_names.h"
 #include "archive_file_address.h"
 #include "code_020a7924.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "main/code_0211789c.h"
 
 const u32 gMBoxHandleNodeName[4] = {0x646e6168, 0x656c, 0, 0};

@@ -1,7 +1,7 @@
 #include "main/code_0211fa88.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_02102570.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_state_and_picking.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_0211e344.h"
 #include "main/code_021081f0.h"
 

@@ -2,11 +2,11 @@
 #include "ov007/code_0215ceb4.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_02005928.h"
-#include "code_02004270.h"
+#include "Graphics/brightness_fades.h"
+#include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
 #include "code_0200615c.h"
-#include "code_02007344.h"
+#include "Graphics/vram_upload_queue.h"
 #include "palette_obj_oam_loading.h"
 #include "vram_transfer_queue.h"
 #include "memory_copy_fill_and_search.h"
@@ -14,7 +14,7 @@
 #include "vector_add_subtract_dot.h"
 #include "file_archive_access.h"
 #include "Dog/dog_archive_streaming.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020d0928.h"
@@ -28,7 +28,7 @@
 #include "vram_bank_assign.h"
 #include "code_02002e40.h"
 #include "main/code_020c8c80.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 
 #define RELAY_STATE_WAIT_OFF 0
 #define RELAY_STATE_ENABLE 1

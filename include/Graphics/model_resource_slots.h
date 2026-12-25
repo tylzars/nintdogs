@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 
 #define MODEL_LOADER_STATE_IDLE 0
 #define MODEL_LOADER_STATE_READ 1

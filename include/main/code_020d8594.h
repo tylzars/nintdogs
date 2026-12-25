@@ -1,7 +1,7 @@
 #pragma once
 
 #include "palette_data_unpack.h"
-#include "main/code_020ca670.h"
+#include "Graphics/model_object_setup.h"
 #include "main/data_021314d4.h"
 
 struct NetPartnerData;

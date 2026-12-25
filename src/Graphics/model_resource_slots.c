@@ -1,4 +1,4 @@
-#include "main/code_020c8af0.h"
+#include "Graphics/model_resource_slots.h"
 #include "main/code_020c8c80.h"
 #include "code_020033f8.h"
 #include "mounted_archive_unmount.h"

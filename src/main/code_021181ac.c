@@ -3,7 +3,7 @@
 #include "vector_add_subtract_dot.h"
 #include "vector_length_and_normalize.h"
 #include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 #include "main/code_02118a30.h"
 #include "code_020a7924.h"
 

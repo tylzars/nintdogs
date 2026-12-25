@@ -1,9 +1,9 @@
 #include "ov001/code_0215a0a0_ov001.h"
 #include "code_020033f8.h"
-#include "code_02005928.h"
-#include "code_02004270.h"
+#include "Graphics/brightness_fades.h"
+#include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
-#include "code_02007344.h"
+#include "Graphics/vram_upload_queue.h"
 #include "card_common_init.h"
 #include "palette_obj_oam_loading.h"
 #include "color_blend_and_background_affine.h"
@@ -20,8 +20,8 @@
 #include "Field/field_state_control.h"
 #include "vram_bank_assign.h"
 #include "background_character_loading.h"
-#include "main/code_020fbde0.h"
-#include "code_02006a20.h"
+#include "Graphics/cell_layout_drawing.h"
+#include "Graphics/oam_cell_loading.h"
 
 void UpdateTrainingPicture(void) {
     s32 nextFrame;

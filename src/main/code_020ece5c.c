@@ -1,6 +1,6 @@
 #include "main/code_020ece5c.h"
 #include "Field/tutorial_start_states.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 
 static inline s32 CountDecimalDigits_inline(u32 value) {
     s32 digitCount;

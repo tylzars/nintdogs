@@ -3,7 +3,7 @@
 #include "code_0200658c.h"
 #include "code_0208e824.h"
 #include "code_0209d0ac.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "main/code_020ee564.h"
 
 static inline s32 GetScrollListPrevSlot(const struct ScrollList *list) {

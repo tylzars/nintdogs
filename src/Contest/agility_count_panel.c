@@ -1,8 +1,8 @@
 #include "Contest/agility_count_panel.h"
 #include "main/code_020fadd4.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
+#include "Graphics/cell_state_and_picking.h"
+#include "Graphics/cell_layer_resources.h"
 #include "main/code_020ed274.h"
 
 struct PanelHandlers gAgCountHandlers = {InitAgCount,          NopAdvanceAgCount,   SetupAgCountMain,

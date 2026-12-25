@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 #include "Camera/camera_editor.h"
 #include "code_020bc448.h"
 #include "DogCamera/agility_view_setup.h"

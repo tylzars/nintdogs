@@ -13,7 +13,7 @@
 #include "resource_name_lookup.h"
 #include "bounded_string_print.h"
 #include "main/code_021181ac.h"
-#include "main/code_020c9720.h"
+#include "Graphics/scene_node_objects.h"
 #include "main/data_021314d4.h"
 
 struct ItemPhysicsParams gPhotoFramePhysicsParams[1] = {

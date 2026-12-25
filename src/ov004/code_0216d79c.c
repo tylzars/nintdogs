@@ -9,7 +9,7 @@
 #include "ov004/code_0216c22c.h"
 #include "ov004/code_0216caec.h"
 #include "sin_cos_table.h"
-#include "itcm/code_01ffe698.h"
+#include "Graphics/model_node_commands.h"
 
 const u8 gLeadJoint03Name[16] = "joint03";
 const u8 gLeadJoint02Name[16] = "joint02";

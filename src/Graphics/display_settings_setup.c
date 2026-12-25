@@ -1,4 +1,4 @@
-#include "code_02004270.h"
+#include "Graphics/display_settings_setup.h"
 #include "code_020033f8.h"
 #include "code_02005e68.h"
 #include "graphics_init_and_modes.h"

@@ -22,7 +22,7 @@
 #include "main/code_0210b39c.h"
 #include "main/code_0211a140.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
-#include "main/code_020fbde0.h"
+#include "Graphics/cell_layout_drawing.h"
 #include "Field/field_state_control.h"
 #include "main/code_020e5984.h"
 #define WALK_MAP_STATE_DRAW 0

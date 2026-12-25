@@ -5,7 +5,7 @@
 #include "code_020c27d0.h"
 #include "code_020c4038.h"
 #include "code_020c4408.h"
-#include "main/code_020c8354.h"
+#include "Graphics/model_loader_requests.h"
 #include "main/code_0210b39c.h"
 #include "main/code_0210d5dc.h"
 #include "main/code_0210f74c.h"

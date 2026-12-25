@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_archive_setup.h"
-#include "main/code_02102570.h"
+#include "Graphics/cell_state_and_picking.h"
 #include "palette_data_unpack.h"
 #include "screen_data_unpack.h"
 #include "layout_entry_getters.h"

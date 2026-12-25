@@ -1,6 +1,6 @@
 #include "code_020033f8.h"
-#include "code_02005928.h"
-#include "code_02004270.h"
+#include "Graphics/brightness_fades.h"
+#include "Graphics/display_settings_setup.h"
 #include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "graphics_init_and_modes.h"
@@ -19,7 +19,7 @@
 #include "background_screen_loading.h"
 #include "palette_obj_oam_loading.h"
 #include "main/code_020c6858.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d44f4.h"
@@ -32,7 +32,7 @@
 #include "vram_transfer_queue.h"
 #include "all_materials_set.h"
 #include "material_poly_attr_mask.h"
-#include "itcm/code_01ffde40.h"
+#include "Graphics/model_anim_blending.h"
 #include "Field/time_of_day_light.h"
 #include "Field/field_table.h"
 #include "character_data_unpack.h"
@@ -43,9 +43,9 @@
 #include "background_character_loading.h"
 #include "code_02002e40.h"
 #include "main/code_020c8c80.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 #include "code_02006fd8.h"
-#include "code_02007344.h"
+#include "Graphics/vram_upload_queue.h"
 
 #define BOOT_SCREEN_STATE_FADE_IN 0
 #define BOOT_SCREEN_STATE_INIT_ANIM_FILES 1

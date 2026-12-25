@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020ca670.h"
+#include "Graphics/model_object_setup.h"
 
 struct ItemObject;
 struct View3d;

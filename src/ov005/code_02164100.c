@@ -12,7 +12,7 @@
 #include "DogCamera/camera_dog_search.h"
 #include "vector_distance.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020c9180.h"
+#include "Graphics/material_animation_setup.h"
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02163980.h"

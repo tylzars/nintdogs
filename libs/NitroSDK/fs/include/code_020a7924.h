@@ -1,9 +1,9 @@
 #pragma once
 
-#include "code_02007344.h"
-#include "main/code_020ca670.h"
+#include "Graphics/vram_upload_queue.h"
+#include "Graphics/model_object_setup.h"
 #include "code_02089c24.h"
-#include "code_02006a20.h"
+#include "Graphics/oam_cell_loading.h"
 
 #define ITEM_STATE_HIDDEN 0
 #define ITEM_STATE_FREE 1

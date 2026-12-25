@@ -2,7 +2,7 @@
 #include "code_0209a5a0.h"
 #include "Field/field_items_and_touch.h"
 #include "main/code_020fea64.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "registers.h"
 #include "Field/field_state_control.h"
 #include "main/code_020ee564.h"

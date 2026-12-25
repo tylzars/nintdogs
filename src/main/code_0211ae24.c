@@ -5,7 +5,7 @@
 #include "main/code_020ee564.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102e30.h"
+#include "Graphics/cell_layout_geometry.h"
 #include "registers.h"
 #include "main/code_0211a420.h"
 

@@ -1,4 +1,4 @@
-#include "main/code_021024a8.h"
+#include "Graphics/cell_priority_reset.h"
 #include "main/code_020ee564.h"
 
 static inline void FillCellPriorities_inline(struct CellState *state, s32 value) {
