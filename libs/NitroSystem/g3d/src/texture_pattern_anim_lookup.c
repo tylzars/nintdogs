@@ -1,5 +1,5 @@
 #include "texture_pattern_anim_lookup.h"
-#include "code_02073dc4.h"
+#include "model_texture_bind.h"
 
 NNSG3dResDictTexPatAnmData *NNSi_G3dGetTexPatAnmDataByIdx(const NNSG3dResTexPatAnm *pPatAnm, u32 idx) {
     NNSG3dResDictEntryHeader *entry;

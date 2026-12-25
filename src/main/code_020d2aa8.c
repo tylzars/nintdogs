@@ -1,7 +1,7 @@
 #include "main/code_020d2aa8.h"
 #include "code_020033f8.h"
 #include "code_0205ece8.h"
-#include "code_0207e0d0.h"
+#include "archive_file_address.h"
 #include "main/code_020c78f4.h"
 #include "ov000/code_0215a0a0_ov000.h"
 #include "ov001/code_0215a0a0_ov001.h"
@@ -31,8 +31,8 @@
 #include "overlay_load_start_and_unload.h"
 #include "main/code_020d44f4.h"
 #include "code_02002e40.h"
-#include "code_02085e88.h"
-#include "code_020861e0.h"
+#include "aligned_text_draw.h"
+#include "font_canvas_glyph_draw.h"
 
 char gFontSArchiveName[] = "FTS";
 

@@ -5,8 +5,8 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_0205ece8.h"
-#include "code_0207e0d0.h"
-#include "code_0207e124.h"
+#include "archive_file_address.h"
+#include "mounted_archive_unmount.h"
 #include "sin_cos_table.h"
 
 struct AgilityObjects *gAgilityObjects = NULL;

@@ -13,7 +13,7 @@
 #include "ov004/code_0216c22c.h"
 #include "main/code_020dc7dc.h"
 #include "ov004/code_0216d79c.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_020a6ff8.h"
 #include "main/code_020dc074.h"
 #include "code_02006a20.h"

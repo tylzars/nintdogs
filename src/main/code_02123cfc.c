@@ -1,5 +1,5 @@
 #include "main/code_02123cfc.h"
-#include "frame_heap_create_allocate_and_free.h"
+#include "frame_heap_state_record.h"
 #include "main/code_020c6858.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

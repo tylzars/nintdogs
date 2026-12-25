@@ -1,7 +1,7 @@
 #pragma once
 
 #include "file_command_handlers.h"
-#include "code_02071070.h"
+#include "sound_stream_control.h"
 #include "sound_fader_init.h"
 
 typedef struct DecoderState {

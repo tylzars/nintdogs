@@ -5,7 +5,7 @@
 #include "main/code_020f130c.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020ee564.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_020cd9f0.h"
 
 static inline struct FriendListScene *GetFriendListScene_inline(struct Console *console) {

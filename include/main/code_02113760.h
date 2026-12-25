@@ -2,7 +2,7 @@
 
 #include "screen_data_unpack.h"
 #include "main/code_02102570.h"
-#include "graphic_resource_unpack.h"
+#include "palette_data_unpack.h"
 
 struct ItemObject;
 

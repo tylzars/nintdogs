@@ -1,5 +1,5 @@
 #include "main/code_020cad58.h"
-#include "code_020861e0.h"
+#include "font_canvas_glyph_draw.h"
 #include "main/code_020cba04.h"
 
 struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index) {

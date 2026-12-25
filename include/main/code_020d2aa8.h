@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "main/code_020d21e4.h"
 
 extern const struct OverlayEntry gOverlayEntries[30];

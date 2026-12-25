@@ -6,7 +6,7 @@
 #include "vector_add_subtract_dot.h"
 #include "code_0200f8d0.h"
 #include "code_0200c564.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "main/code_020dc7dc.h"
 
 s8 gDogLookModesByCondition[8] = {7, 7, 7, 7, 4, 4, 0, 0};

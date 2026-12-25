@@ -9,7 +9,7 @@
 #include "code_02009bc0.h"
 #include "main/code_020208f4.h"
 #include "vector_add_subtract_dot.h"
-#include "frame_heap_create_allocate_and_free.h"
+#include "frame_heap_state_record.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c9180.h"

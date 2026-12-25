@@ -6,7 +6,7 @@
 #include "ov003/code_02185a20.h"
 #include "registers.h"
 #include "code_020a54c0.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_02006fd8.h"
 
 void UpdateDogGiveLeftPawStand(struct DogObject *dog) {

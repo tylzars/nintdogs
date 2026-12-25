@@ -1,8 +1,8 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "short_vector_normalize.h"
-#include "code_020742bc.h"
+#include "texture_size_and_key.h"
 
 struct ViewerDog;
 

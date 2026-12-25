@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0207cf7c.h"
+#include "transfer_queue_index_checks.h"
 
 BOOL NNSi_GfdPopVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 void NNS_GfdInitVramTransferManager(NNSGfdVramTransferTask *pTaskArray, u32 lengthOfArray);

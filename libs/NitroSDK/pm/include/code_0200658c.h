@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 #define TOUCH_STATE_DOWN 1
 #define TOUCH_STATE_PRESSED 2

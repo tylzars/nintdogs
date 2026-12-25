@@ -1,8 +1,8 @@
 #include "code_02006a20.h"
 #include "code_0200658c.h"
 #include "code_020033f8.h"
-#include "code_02073968.h"
-#include "code_02073acc.h"
+#include "character_data_unpack.h"
+#include "cell_to_oam_conversion.h"
 #include "registers.h"
 
 // An OAM buffer: entries are collected here and copied to OAM later.

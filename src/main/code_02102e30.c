@@ -4,7 +4,7 @@
 #include "matrix_2x2_concat.h"
 #include "sin_cos_table.h"
 #include "main/code_020ee564.h"
-#include "code_02073acc.h"
+#include "cell_to_oam_conversion.h"
 
 void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY, u16 angle, s32 affineIndex,
                       s32 attrBits) {

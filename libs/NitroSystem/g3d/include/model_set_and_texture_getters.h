@@ -1,6 +1,6 @@
 #pragma once
 
-#include "render_object_resources_2.h"
+#include "palette_required_size.h"
 
 #define TEXTURE_FILE_TAG_WORD 0x30585442
 

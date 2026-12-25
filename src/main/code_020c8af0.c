@@ -1,9 +1,9 @@
 #include "main/code_020c8af0.h"
 #include "main/code_020c8c80.h"
 #include "code_020033f8.h"
-#include "code_0207e124.h"
+#include "mounted_archive_unmount.h"
 #include "file_open_read_and_seek.h"
-#include "frame_heap_create_allocate_and_free.h"
+#include "frame_heap_state_record.h"
 #include "code_020a7924.h"
 #include "code_0200658c.h"
 

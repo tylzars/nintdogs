@@ -10,8 +10,8 @@
 #include "palette_obj_oam_loading.h"
 #include "main/code_020c6858.h"
 #include "registers.h"
-#include "code_02073968.h"
-#include "code_02073acc.h"
+#include "character_data_unpack.h"
+#include "cell_to_oam_conversion.h"
 #include "vram_bank_assign.h"
 #include "code_02002e40.h"
 

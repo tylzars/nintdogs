@@ -16,7 +16,7 @@
 #include "main/data_021445f8.h"
 #include "main/code_020d6808.h"
 #include "main/code_020dc7dc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "main/code_020ce6d0.h"
 #include "code_0208cc84.h"
 

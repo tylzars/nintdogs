@@ -1,8 +1,8 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "cell_data_unpack.h"
-#include "graphic_resource_unpack.h"
+#include "palette_data_unpack.h"
 
 struct FieldModeWork;
 struct FieldControl;

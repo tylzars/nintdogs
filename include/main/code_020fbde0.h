@@ -1,7 +1,7 @@
 #pragma once
 
-#include "code_02085d14.h"
-#include "code_02085e80.h"
+#include "layout_entry_getters.h"
+#include "layout_rect_count.h"
 
 struct OamBuffer;
 struct CellLayout;

@@ -2,7 +2,7 @@
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "code_020861e0.h"
+#include "font_canvas_glyph_draw.h"
 
 u16 *DrawTaggedTextProportional(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
                                 struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,

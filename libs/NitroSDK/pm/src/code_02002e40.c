@@ -11,7 +11,7 @@
 #include "vram_bank_assign.h"
 #include "tick_counter_timer_reservation.h"
 #include "alarm_library_init.h"
-#include "code_0207d6f4.h"
+#include "heap_expanded_allocator.h"
 #include "interrupt_callbacks_and_enable_mask.h"
 #include "arena_bounds_getters.h"
 #include "overlay_load_start_and_unload.h"

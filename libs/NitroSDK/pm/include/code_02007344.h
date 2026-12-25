@@ -1,8 +1,8 @@
 #pragma once
 
-#include "code_02071e20.h"
-#include "render_object_resources_2.h"
-#include "code_0207cf7c.h"
+#include "sound_archive_setup.h"
+#include "palette_required_size.h"
+#include "transfer_queue_index_checks.h"
 
 struct SizedTextCanvas;
 

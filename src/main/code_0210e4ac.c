@@ -1,7 +1,7 @@
 #include "main/code_0210e4ac.h"
 #include "code_020852e0.h"
 #include "code_020033f8.h"
-#include "code_020780c4.h"
+#include "model_material_set.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
 #include "itcm/code_01ff8058.h"
@@ -15,7 +15,7 @@
 #include "main/code_0210f100.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "main/code_020dc074.h"
 #include "code_02080f80.h"
 

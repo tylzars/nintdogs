@@ -5,16 +5,16 @@
 #include "main/code_020208f4.h"
 #include "code_020c2b08.h"
 #include "code_0205ece8.h"
-#include "code_020782bc.h"
-#include "code_020786f4.h"
-#include "code_0207e0d0.h"
-#include "code_0207e124.h"
+#include "material_poly_attr_mask.h"
+#include "texture_pattern_anim_names.h"
+#include "archive_file_address.h"
+#include "mounted_archive_unmount.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c9180.h"
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_0215f638.h"
-#include "code_02077618.h"
-#include "code_020780c4.h"
+#include "model_draw_single_shape.h"
+#include "model_material_set.h"
 
 struct Bath *GetBath(void) {
     return gBath;

@@ -7,7 +7,7 @@
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_02006fd8.h"
 #include "code_02009bc0.h"
 #include "code_0200c564.h"

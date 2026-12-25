@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02085d14.h"
+#include "layout_entry_getters.h"
 #include "screen_data_unpack.h"
 #include "main/code_02103658.h"
 

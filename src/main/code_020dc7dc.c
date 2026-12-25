@@ -42,7 +42,7 @@
 #include "main/code_020ee564.h"
 #include "main/data_021479ec.h"
 #include "code_020a60fc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "main/code_020ec610.h"
 #include "main/code_020ff42c.h"
 

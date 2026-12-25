@@ -1,14 +1,14 @@
 #include "itcm/code_01ffe698.h"
-#include "animation_object_calc.h"
-#include "code_02075030.h"
-#include "code_0207782c.h"
-#include "code_02077a28.h"
+#include "model_rest_translation.h"
+#include "model_draw_opcodes.h"
+#include "geometry_display_list_send.h"
+#include "geometry_buffer_flush.h"
 #include "clip_vector_matrix_readback.h"
 #include "registers.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca670.h"
 #include "code_020a6ff8.h"
-#include "code_0207a9f8.h"
+#include "joint_srt_send_basic.h"
 
 #define NODE_COMMAND_STORE_MTX 0x20
 #define NODE_COMMAND_RESTORE_MTX 0x40

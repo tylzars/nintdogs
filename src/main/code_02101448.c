@@ -15,7 +15,7 @@
 #include "main/code_020c7e18.h"
 #include "main/code_020d6808.h"
 #include "main/code_020ee564.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_020ff42c.h"
 #include "code_0200658c.h"
 #include "code_02006fd8.h"

@@ -1,6 +1,6 @@
 #include "code_0205ece8.h"
-#include "code_0207e0d0.h"
-#include "code_0207e124.h"
+#include "archive_file_address.h"
+#include "mounted_archive_unmount.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020ee564.h"
 

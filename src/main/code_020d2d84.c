@@ -13,7 +13,7 @@
 #include "fixed_divide_and_inverse.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
-#include "code_02073968.h"
+#include "character_data_unpack.h"
 
 static inline void QueuePromptRows(BOOL isMainScreen, struct ScreenMapData *screen, s32 offset) {
     if (isMainScreen) {

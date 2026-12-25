@@ -1,6 +1,6 @@
 #include "main/code_02115ea0.h"
 #include "main/code_020208f4.h"
-#include "code_02085d7c.h"
+#include "layout_rect_hit_test.h"
 #include "code_02088dd0.h"
 #include "code_020a54c0.h"
 #include "fixed_arctangent.h"

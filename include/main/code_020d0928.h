@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "main/code_020d154c.h"
 
 #define SAVE_WRITE_STATE_START 0

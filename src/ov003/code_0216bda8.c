@@ -5,7 +5,7 @@
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_02006fd8.h"
 
 void EnterDogBowlEatB(struct DogObject *dog) {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "code_020b23f4.h"
 
 struct ItemObject;

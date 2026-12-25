@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "switch_thread_callback_setter.h"
 
 struct ExceptionContext;

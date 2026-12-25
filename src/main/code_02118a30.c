@@ -10,7 +10,7 @@
 #include "code_020c4038.h"
 #include "main/code_020a8df4.h"
 #include "main/code_0211a140.h"
-#include "animation_lookup.h"
+#include "resource_name_lookup.h"
 #include "code_0205ece8.h"
 #include "main/code_021181ac.h"
 #include "main/code_020c9720.h"

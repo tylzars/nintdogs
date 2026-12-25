@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 #define SHOP_KIND_NORMAL 0
 #define SHOP_KIND_DISCOUNT 1

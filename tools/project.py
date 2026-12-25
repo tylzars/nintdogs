@@ -83,8 +83,6 @@ PATH_COMPILERS = {
     # Files that copy struct arguments without moving sp (docs/compiler.md).
     "libs/msl/src/code_0205e570.c": "1.2/b56",
     "libs/msl/src/code_0205ee34.c": "1.2/b56",
-    "libs/msl/src/code_02085d7c.c": "1.2/b56",
-    "libs/msl/src/code_02085e88.c": "1.2/b56",
     "src/main/code_020d2d84.c": "1.2/b56",
     "src/ov001/code_0215ae1c.c": "1.2/b56",
     "src/ov014/code_0215a0a0_ov014.c": "1.2/b56",
@@ -114,6 +112,8 @@ PATH_COMPILERS = {
     "libs/NitroSDK/pm/src/power_register_write.c": "1.2/sp2p3",
     "libs/NitroSDK/pm/src/power_register_write_async.c": "1.2/sp2p3",
     "libs/NitroSDK/pm/src/sleep_callback_add_delete.c": "1.2/base",
+    "libs/NitroSystem/g2d/src/aligned_text_draw.c": "1.2/b56",
+    "libs/NitroSystem/g2d/src/layout_rect_hit_test.c": "1.2/b56",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {

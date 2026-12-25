@@ -3,8 +3,8 @@
 #include "clip_vector_matrix_readback.h"
 #include "itcm/code_01ffe698.h"
 #include "registers.h"
-#include "code_02074a80.h"
-#include "code_02077a28.h"
+#include "global_state_init.h"
+#include "geometry_buffer_flush.h"
 
 void MTX_Copy44To43_(const MtxFx44 *src, MtxFx43 *dst);
 

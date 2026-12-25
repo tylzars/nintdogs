@@ -5,7 +5,7 @@
 #include "vector_add_subtract_dot.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 struct ParticleEmitter;
 

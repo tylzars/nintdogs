@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cc580.h"
 

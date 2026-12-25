@@ -6,7 +6,7 @@
 #include "ov003/code_02188bb0.h"
 #include "code_020a54c0.h"
 #include "main/code_020dc7dc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "ov003/code_0218c834.h"
 #include "main/code_020dc074.h"
 

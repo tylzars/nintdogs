@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02085d14.h"
+#include "layout_entry_getters.h"
 
 struct RelayDigitPos {
     /* 0 */ s16 mX;

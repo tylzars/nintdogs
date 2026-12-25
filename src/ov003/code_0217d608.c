@@ -4,7 +4,7 @@
 #include "ov003/code_0218c400.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 // Runs one frame of a pose state and says whether it changed the state.
 BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {

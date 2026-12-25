@@ -13,7 +13,7 @@
 #include "main/code_0211fa88.h"
 #include "main/code_0211e104.h"
 #include "fixed_divide_and_inverse.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_020ee564.h"
 #include "vram_transfer_queue.h"
 #include "main/code_020c7e18.h"

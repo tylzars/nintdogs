@@ -5,7 +5,7 @@
 #include "ov003/code_02184f9c.h"
 #include "ov003/code_02187360.h"
 #include "ov003/code_02189794.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "ov003/code_0218c834.h"
 
 void UpdateDogPawHeldSit(struct DogObject *dog, s32 side) {

@@ -1,4 +1,4 @@
-#include "code_02071254.h"
+#include "sound_capture_effect.h"
 
 void InitCaptureState(void) {
     sIsThreadCreated = FALSE;

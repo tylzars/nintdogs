@@ -1,8 +1,8 @@
 #pragma once
 
-#include "code_02085e88.h"
+#include "aligned_text_draw.h"
 #include "main/code_02100dd8.h"
-#include "code_020861e0.h"
+#include "font_canvas_glyph_draw.h"
 
 struct BgTextBoxData {
     /* 000 */ s32 mKey;

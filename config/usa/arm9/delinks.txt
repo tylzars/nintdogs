@@ -1518,36 +1518,36 @@ libs/NitroSDK/wbt/src/transfer_request_id_read.c:
     .text       start:0x020701a0 end:0x020701b0
 
 // provisional: file name and boundaries
-libs/NitroSDK/wbt/src/code_020701b0.c:
+libs/NitroSystem/snd/src/capture_sleep_callback.c:
     complete
     .text       start:0x020701b0 end:0x020701bc
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_020701bc.c:
+libs/NitroSystem/snd/src/sound_system_init_update_and_sleep.c:
     complete
     .text       start:0x020701bc end:0x020702d4
     .bss        start:0x0214fddc end:0x0214fe00
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_020702d4.c:
+libs/NitroSystem/snd/src/sound_channel_alarm_and_capture_locks.c:
     complete
     .text       start:0x020702d4 end:0x02070430
     .bss        start:0x0214fe00 end:0x0214fe0c
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02070430.c:
+libs/NitroSystem/snd/src/sequence_player_control.c:
     complete
     .text       start:0x02070430 end:0x02071070
     .bss        start:0x0214fe0c end:0x021506e4
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02071070.c:
+libs/NitroSystem/snd/src/sound_stream_control.c:
     complete
     .text       start:0x02071070 end:0x02071254
     .bss        start:0x021506e4 end:0x02150770
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02071254.c:
+libs/NitroSystem/snd/src/sound_capture_effect.c:
     complete
     .text       start:0x02071254 end:0x02071968
     .bss        start:0x02150770 end:0x0215087c
@@ -1558,7 +1558,7 @@ libs/NitroSystem/snd/src/sound_capture_state_init.c:
     .text       start:0x02071968 end:0x02071988
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02071988.c:
+libs/NitroSystem/snd/src/sound_capture_reverb.c:
     complete
     .text       start:0x02071988 end:0x02071aa4
 
@@ -1569,17 +1569,17 @@ libs/NitroSystem/snd/src/sound_archive_open_and_lookup.c:
     .bss        start:0x0215087c end:0x02150880
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02071e10.c:
+libs/NitroSystem/snd/src/sound_archive_current.c:
     complete
     .text       start:0x02071e10 end:0x02071e20
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02071e20.c:
+libs/NitroSystem/snd/src/sound_archive_setup.c:
     complete
     .text       start:0x02071e20 end:0x02072190
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02072190.c:
+libs/NitroSystem/snd/src/sound_heap_load_state.c:
     complete
     .text       start:0x02072190 end:0x02072278
 
@@ -1589,17 +1589,17 @@ libs/NitroSystem/snd/src/sound_heap_allocation_and_levels.c:
     .text       start:0x02072278 end:0x02072340
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02072340.c:
+libs/NitroSystem/snd/src/sound_heap_clear.c:
     complete
     .text       start:0x02072340 end:0x020723ec
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_020723ec.c:
+libs/NitroSystem/snd/src/single_wave_loading.c:
     complete
     .text       start:0x020723ec end:0x020726e0
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_020726e0.c:
+libs/NitroSystem/snd/src/sound_bank_dispose_callbacks.c:
     complete
     .text       start:0x020726e0 end:0x02072758
 
@@ -1610,28 +1610,28 @@ libs/NitroSystem/snd/src/sound_archive_data_loading.c:
     .bss        start:0x02150880 end:0x021508bc
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_0207292c.c:
+libs/NitroSystem/snd/src/sound_archive_lazy_load.c:
     complete
     .text       start:0x0207292c end:0x02072b1c
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02072b1c.c:
+libs/NitroSystem/snd/src/sound_archive_item_loading.c:
     complete
     .text       start:0x02072b1c end:0x02073034
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02073034.c:
+libs/NitroSystem/snd/src/group_sequence_load_wrappers.c:
     complete
     .text       start:0x02073034 end:0x02073090
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02073090.c:
+libs/NitroSystem/snd/src/sound_archive_sequence_start.c:
     complete
     .text       start:0x02073090 end:0x0207353c
     .bss        start:0x021508bc end:0x021508c8
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_0207353c.c:
+libs/NitroSystem/snd/src/sound_stream_player_stop.c:
     complete
     .text       start:0x0207353c end:0x02073638
     .bss        start:0x021508c8 end:0x021508e8
@@ -1642,18 +1642,18 @@ libs/NitroSystem/snd/src/sound_archive_stream_player.c:
     .text       start:0x02073638 end:0x02073674
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_02073674.c:
+libs/NitroSystem/snd/src/sound_stream_player_update.c:
     complete
     .text       start:0x02073674 end:0x0207378c
     .bss        start:0x021508e8 end:0x02150e58
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/sound_fader.c:
+libs/NitroSystem/snd/src/sound_fader.c:
     complete
     .text       start:0x0207378c end:0x020737fc
 
 // provisional: file name and boundaries
-libs/NitroSystem/snd/src/code_020737fc.c:
+libs/NitroSystem/snd/src/sound_fader_target_value.c:
     complete
     .text       start:0x020737fc end:0x02073868
 
@@ -1668,17 +1668,17 @@ libs/NitroSystem/g2d/src/cell_data_unpack.c:
     .text       start:0x02073888 end:0x02073968
 
 // provisional: file name and boundaries
-libs/NitroSystem/g2d/src/code_02073968.c:
+libs/NitroSystem/g2d/src/character_data_unpack.c:
     complete
     .text       start:0x02073968 end:0x020739d8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g2d/src/graphic_resource_unpack.c:
+libs/NitroSystem/g2d/src/palette_data_unpack.c:
     complete
     .text       start:0x020739d8 end:0x020739e8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g2d/src/code_020739e8.c:
+libs/NitroSystem/g2d/src/palette_block_lookup.c:
     complete
     .text       start:0x020739e8 end:0x02073a38
 
@@ -1688,125 +1688,125 @@ libs/NitroSystem/g2d/src/screen_data_unpack.c:
     .text       start:0x02073a38 end:0x02073acc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g2d/src/code_02073acc.c:
+libs/NitroSystem/g2d/src/cell_to_oam_conversion.c:
     complete
     .text       start:0x02073acc end:0x02073dc4
     .rodata     start:0x021290d4 end:0x02129104
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02073dc4.c:
+libs/NitroSystem/g3d/src/model_texture_bind.c:
     complete
     .text       start:0x02073dc4 end:0x020741cc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020741cc.c:
+libs/NitroSystem/g3d/src/palette_vram_key_set.c:
     complete
     .text       start:0x020741cc end:0x020741d4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/render_object_resources_2.c:
+libs/NitroSystem/g3d/src/palette_required_size.c:
     complete
     .text       start:0x020741d4 end:0x020741e0
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/render_object_resources.c:
+libs/NitroSystem/g3d/src/texture_vram_load.c:
     complete
     .text       start:0x020741e0 end:0x020742bc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020742bc.c:
+libs/NitroSystem/g3d/src/texture_size_and_key.c:
     complete
     .text       start:0x020742bc end:0x020742fc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020742fc.c:
+libs/NitroSystem/g3d/src/render_object_remove_anim.c:
     complete
     .text       start:0x020742fc end:0x02074364
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/render_object_animation_objects.c:
+libs/NitroSystem/g3d/src/anim_object_remove_link.c:
     complete
     .text       start:0x02074364 end:0x020743d8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020743d8.c:
+libs/NitroSystem/g3d/src/render_object_add_anim.c:
     complete
     .text       start:0x020743d8 end:0x02074474
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074474.c:
+libs/NitroSystem/g3d/src/render_object_hint_bits.c:
     complete
     .text       start:0x02074474 end:0x020744ec
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020744ec.c:
+libs/NitroSystem/g3d/src/anim_object_add_link.c:
     complete
     .text       start:0x020744ec end:0x020745a8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020745a8.c:
+libs/NitroSystem/g3d/src/render_object_init.c:
     complete
     .text       start:0x020745a8 end:0x020746bc
     .data       start:0x0213caf4 end:0x0213cb68
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/model_draw_state.c:
+libs/NitroSystem/g3d/src/anim_object_size.c:
     complete
     .text       start:0x020746bc end:0x0207470c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207470c.c:
+libs/NitroSystem/g3d/src/global_world_view_matrix.c:
     complete
     .text       start:0x0207470c end:0x02074794
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074794.c:
+libs/NitroSystem/g3d/src/global_inverse_view_matrix.c:
     complete
     .text       start:0x02074794 end:0x02074848
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074848.c:
+libs/NitroSystem/g3d/src/global_color_polygon_attr.c:
     complete
     .text       start:0x02074848 end:0x02074888
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074888.c:
+libs/NitroSystem/g3d/src/global_light_vector.c:
     complete
     .text       start:0x02074888 end:0x020748c0
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020748c0.c:
+libs/NitroSystem/g3d/src/global_camera_base_transform.c:
     complete
     .text       start:0x020748c0 end:0x02074a80
     .bss        start:0x02150e58 end:0x021510bc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074a80.c:
+libs/NitroSystem/g3d/src/global_state_init.c:
     complete
     .text       start:0x02074a80 end:0x02074bec
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074bec.c:
+libs/NitroSystem/g3d/src/visibility_anim_blend.c:
     complete
     .text       start:0x02074bec end:0x02074c60
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074c60.c:
+libs/NitroSystem/g3d/src/joint_anim_blend.c:
     complete
     .text       start:0x02074c60 end:0x02074f64
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074f64.c:
+libs/NitroSystem/g3d/src/joint_blend_scale.c:
     complete
     .text       start:0x02074f64 end:0x02074fd4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02074fd4.c:
+libs/NitroSystem/g3d/src/material_anim_blend.c:
     complete
     .text       start:0x02074fd4 end:0x02075030
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02075030.c:
+libs/NitroSystem/g3d/src/model_draw_opcodes.c:
     complete
     .text       start:0x02075030 end:0x02077618
     .rodata     start:0x02129104 end:0x02129148
@@ -1814,33 +1814,33 @@ libs/NitroSystem/g3d/src/code_02075030.c:
     .bss        start:0x021510bc end:0x02151ec0
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02077618.c:
+libs/NitroSystem/g3d/src/model_draw_single_shape.c:
     complete
     .text       start:0x02077618 end:0x0207782c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207782c.c:
+libs/NitroSystem/g3d/src/geometry_display_list_send.c:
     complete
     .text       start:0x0207782c end:0x02077a10
     .bss        start:0x02153dc0 end:0x02153dcc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/geometry_flush_and_node_opcodes.c:
+libs/NitroSystem/g3d/src/geometry_display_list_wait.c:
     complete
     .text       start:0x02077a10 end:0x02077a28
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02077a28.c:
+libs/NitroSystem/g3d/src/geometry_buffer_flush.c:
     complete
     .text       start:0x02077a28 end:0x02077aa8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02077aa8.c:
+libs/NitroSystem/g3d/src/resource_default_setup.c:
     complete
     .text       start:0x02077aa8 end:0x02077d30
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02077d30.c:
+libs/NitroSystem/g3d/src/draw_command_search.c:
     complete
     .text       start:0x02077d30 end:0x02077e44
     .rodata     start:0x02129148 end:0x02129248
@@ -1851,17 +1851,17 @@ libs/NitroSystem/g3d/src/current_matrix_read.c:
     .text       start:0x02077e44 end:0x02077f1c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02077f1c.c:
+libs/NitroSystem/g3d/src/all_materials_set.c:
     complete
     .text       start:0x02077f1c end:0x020780c4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020780c4.c:
+libs/NitroSystem/g3d/src/model_material_set.c:
     complete
     .text       start:0x020780c4 end:0x020782bc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020782bc.c:
+libs/NitroSystem/g3d/src/material_poly_attr_mask.c:
     complete
     .text       start:0x020782bc end:0x0207832c
 
@@ -1871,7 +1871,7 @@ libs/NitroSystem/g3d/src/model_set_and_texture_getters.c:
     .text       start:0x0207832c end:0x0207837c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/animation_lookup.c:
+libs/NitroSystem/g3d/src/resource_name_lookup.c:
     complete
     .text       start:0x0207837c end:0x02078658
 
@@ -1881,177 +1881,177 @@ libs/NitroSystem/g3d/src/texture_pattern_anim_lookup.c:
     .text       start:0x02078658 end:0x02078674
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02078674.c:
+libs/NitroSystem/g3d/src/texture_pattern_anim_frame.c:
     complete
     .text       start:0x02078674 end:0x020786f4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020786f4.c:
+libs/NitroSystem/g3d/src/texture_pattern_anim_names.c:
     complete
     .text       start:0x020786f4 end:0x0207874c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207874c.c:
+libs/NitroSystem/g3d/src/joint_rotation_by_index.c:
     complete
     .text       start:0x0207874c end:0x020788ec
     .rodata     start:0x02129248 end:0x0212926c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_020788ec.c:
+libs/NitroSystem/g3d/src/joint_anim_data_decode.c:
     complete
     .text       start:0x020788ec end:0x02079730
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02079730.c:
+libs/NitroSystem/g3d/src/joint_anim_result.c:
     complete
     .text       start:0x02079730 end:0x02079c6c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02079c6c.c:
+libs/NitroSystem/g3d/src/model_rest_scale.c:
     complete
     .text       start:0x02079c6c end:0x02079cd4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/animation_object_calc.c:
+libs/NitroSystem/g3d/src/model_rest_translation.c:
     complete
     .text       start:0x02079cd4 end:0x02079d3c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02079d3c.c:
+libs/NitroSystem/g3d/src/joint_anim_object_calc.c:
     complete
     .text       start:0x02079d3c end:0x02079e5c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02079e5c.c:
+libs/NitroSystem/g3d/src/material_color_anim_calc.c:
     complete
     .text       start:0x02079e5c end:0x02079f2c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02079f2c.c:
+libs/NitroSystem/g3d/src/material_color_anim_init.c:
     complete
     .text       start:0x02079f2c end:0x02079fe8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_02079fe8.c:
+libs/NitroSystem/g3d/src/material_alpha_anim_value.c:
     complete
     .text       start:0x02079fe8 end:0x0207a0dc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a0dc.c:
+libs/NitroSystem/g3d/src/material_color_anim_value.c:
     complete
     .text       start:0x0207a0dc end:0x0207a2dc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a2dc.c:
+libs/NitroSystem/g3d/src/texture_srt_anim_init.c:
     complete
     .text       start:0x0207a2dc end:0x0207a398
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a398.c:
+libs/NitroSystem/g3d/src/texture_srt_anim_sample.c:
     complete
     .text       start:0x0207a398 end:0x0207a498
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a498.c:
+libs/NitroSystem/g3d/src/texture_srt_anim_values.c:
     complete
     .text       start:0x0207a498 end:0x0207a6a0
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a6a0.c:
+libs/NitroSystem/g3d/src/texture_pattern_anim_calc.c:
     complete
     .text       start:0x0207a6a0 end:0x0207a86c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a86c.c:
+libs/NitroSystem/g3d/src/texture_pattern_anim_init.c:
     complete
     .text       start:0x0207a86c end:0x0207a92c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a92c.c:
+libs/NitroSystem/g3d/src/visibility_anim_calc.c:
     complete
     .text       start:0x0207a92c end:0x0207a970
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207a970.c:
+libs/NitroSystem/g3d/src/joint_scale_basic.c:
     complete
     .text       start:0x0207a970 end:0x0207a9f8
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207a9f8.c:
+libs/NitroSystem/g3d/src/joint_srt_send_basic.c:
     complete
     .text       start:0x0207a9f8 end:0x0207aa7c
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207aa7c.c:
+libs/NitroSystem/g3d/src/texture_srt_send_maya.c:
     complete
     .text       start:0x0207aa7c end:0x0207abec
     .data       start:0x0213cd10 end:0x0213cd30
 
 // provisional: file name and boundaries
-libs/msl/src/texture_matrix_calc_variants.c:
+libs/NitroSystem/g3d/src/maya_matrix_scale.c:
     complete
     .text       start:0x0207abec end:0x0207ac30
 
 // provisional: file name and boundaries
-libs/msl/src/code_0207ac30.c:
+libs/NitroSystem/g3d/src/maya_matrix_rotate_scale.c:
     complete
     .text       start:0x0207ac30 end:0x0207ade0
 
 // provisional: file name and boundaries
-libs/msl/src/code_0207ade0.c:
+libs/NitroSystem/g3d/src/maya_matrix_translate.c:
     complete
     .text       start:0x0207ade0 end:0x0207ae28
 
 // provisional: file name and boundaries
-libs/msl/src/code_0207ae28.c:
+libs/NitroSystem/g3d/src/joint_srt_maya_send.c:
     complete
     .text       start:0x0207ae28 end:0x0207b494
 
 // provisional: file name and boundaries
-libs/msl/src/code_0207b494.c:
+libs/NitroSystem/g3d/src/joint_srt_si3d_send.c:
     complete
     .text       start:0x0207b494 end:0x0207b974
     .data       start:0x0213cd30 end:0x0213cd50
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/vram_alloc_joint_srt.c:
+libs/NitroSystem/g3d/src/texture_matrix_scale_only.c:
     complete
     .text       start:0x0207b974 end:0x0207b9c4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207b9c4.c:
+libs/NitroSystem/g3d/src/texture_matrix_scale_rotate.c:
     complete
     .text       start:0x0207b9c4 end:0x0207bbac
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207bbac.c:
+libs/NitroSystem/g3d/src/texture_matrix_translate_only.c:
     complete
     .text       start:0x0207bbac end:0x0207bbf4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207bbf4.c:
+libs/NitroSystem/g3d/src/texture_srt_send_xsi.c:
     complete
     .text       start:0x0207bbf4 end:0x0207c040
     .data       start:0x0213cd50 end:0x0213cd70
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207c040.c:
+libs/NitroSystem/g3d/src/reset_texture_matrix_scale.c:
     complete
     .text       start:0x0207c040 end:0x0207c080
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207c080.c:
+libs/NitroSystem/g3d/src/reset_texture_matrix_rotate.c:
     complete
     .text       start:0x0207c080 end:0x0207c208
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207c208.c:
+libs/NitroSystem/g3d/src/reset_texture_matrix_translate.c:
     complete
     .text       start:0x0207c208 end:0x0207c53c
     .data       start:0x0213cd70 end:0x0213cd80
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207c53c.c:
+libs/NitroSystem/gfd/src/default_vram_alloc_hooks.c:
     complete
     .text       start:0x0207c53c end:0x0207c5b4
 
@@ -2063,22 +2063,22 @@ libs/NitroSystem/gfd/src/frame_texture_vram_alloc.c:
     .bss        start:0x02153dcc end:0x02153dd0
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207c7c8.c:
+libs/NitroSystem/gfd/src/frame_texture_vram_init.c:
     complete
     .text       start:0x0207c7c8 end:0x0207c870
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207c870.c:
+libs/NitroSystem/gfd/src/texture_search_array_set.c:
     complete
     .text       start:0x0207c870 end:0x0207c8c4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/texture_vram_key_and_range_save.c:
+libs/NitroSystem/gfd/src/frame_palette_vram_state.c:
     complete
     .text       start:0x0207c8c4 end:0x0207c8fc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207c8fc.c:
+libs/NitroSystem/gfd/src/frame_palette_vram_free.c:
     complete
     .text       start:0x0207c8fc end:0x0207c904
 
@@ -2089,7 +2089,7 @@ libs/NitroSystem/gfd/src/frame_palette_vram_alloc.c:
     .bss        start:0x02153dd0 end:0x02153ddc
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207ca44.c:
+libs/NitroSystem/gfd/src/frame_palette_vram_init.c:
     complete
     .text       start:0x0207ca44 end:0x0207ca98
 
@@ -2100,28 +2100,28 @@ libs/NitroSystem/gfd/src/vram_transfer_queue.c:
     .bss        start:0x02153ddc end:0x02153df0
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207cbe8.c:
+libs/NitroSystem/gfd/src/transfer_queue_task_getters.c:
     complete
     .text       start:0x0207cbe8 end:0x0207cc08
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207cc08.c:
+libs/NitroSystem/gfd/src/transfer_queue_push.c:
     complete
     .text       start:0x0207cc08 end:0x0207cc4c
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207cc4c.c:
+libs/NitroSystem/gfd/src/transfer_queue_reset.c:
     complete
     .text       start:0x0207cc4c end:0x0207cc68
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207cc68.c:
+libs/NitroSystem/gfd/src/vram_transfer_dispatch.c:
     complete
     .text       start:0x0207cc68 end:0x0207cf7c
     .rodata     start:0x0212926c end:0x021292fc
 
 // provisional: file name and boundaries
-libs/NitroSystem/gfd/src/code_0207cf7c.c:
+libs/NitroSystem/gfd/src/transfer_queue_index_checks.c:
     complete
     .text       start:0x0207cf7c end:0x0207cfd4
 
@@ -2136,7 +2136,7 @@ libs/NitroSystem/fnd/src/linked_list_add_remove_and_walk.c:
     .text       start:0x0207d024 end:0x0207d24c
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207d24c.c:
+libs/NitroSystem/fnd/src/heap_find_containing.c:
     complete
     .text       start:0x0207d24c end:0x0207d264
 
@@ -2147,102 +2147,102 @@ libs/NitroSystem/fnd/src/common_heap_header_and_child_lists.c:
     .bss        start:0x02153df0 end:0x02153e00
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207d3ac.c:
+libs/NitroSystem/fnd/src/expanded_heap_group_get.c:
     complete
     .text       start:0x0207d3ac end:0x0207d3c0
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/heap_list_common_head.c:
+libs/NitroSystem/fnd/src/expanded_heap_block_size.c:
     complete
     .text       start:0x0207d3c0 end:0x0207d3c8
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207d3c8.c:
+libs/NitroSystem/fnd/src/expanded_heap_visit_allocated.c:
     complete
     .text       start:0x0207d3c8 end:0x0207d41c
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/heap_expanded_allocator.c:
+libs/NitroSystem/fnd/src/expanded_heap_group_set.c:
     complete
     .text       start:0x0207d41c end:0x0207d42c
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207d42c.c:
+libs/NitroSystem/fnd/src/expanded_heap_allocatable_size.c:
     complete
     .text       start:0x0207d42c end:0x0207d4b4
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207d4b4.c:
+libs/NitroSystem/fnd/src/expanded_heap_free_size.c:
     complete
     .text       start:0x0207d4b4 end:0x0207d4dc
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207d4dc.c:
+libs/NitroSystem/fnd/src/expanded_heap_block_allocation.c:
     complete
     .text       start:0x0207d4dc end:0x0207d6e8
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207d6e8.c:
+libs/NitroSystem/fnd/src/expanded_heap_destroy.c:
     complete
     .text       start:0x0207d6e8 end:0x0207d6f4
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207d6f4.c:
+libs/NitroSystem/fnd/src/heap_expanded_allocator.c:
     complete
     .text       start:0x0207d6f4 end:0x0207dbdc
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207dbdc.c:
+libs/NitroSystem/fnd/src/expanded_heap_block_lists.c:
     complete
     .text       start:0x0207dbdc end:0x0207dc90
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/code_0207dc90.c:
+libs/NitroSystem/fnd/src/frame_heap_head_block_resize.c:
     complete
     .text       start:0x0207dc90 end:0x0207dd34
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/heap_frame_allocator.c:
+libs/NitroSystem/fnd/src/frame_heap_adjust.c:
     complete
     .text       start:0x0207dd34 end:0x0207dd68
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/frame_heap_create_allocate_and_free.c:
+libs/NitroSystem/fnd/src/frame_heap_state_record.c:
     complete
     .text       start:0x0207dd68 end:0x0207de1c
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207de1c.c:
+libs/NitroSystem/fnd/src/frame_heap_allocatable_size.c:
     complete
     .text       start:0x0207de1c end:0x0207de5c
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207de5c.c:
+libs/NitroSystem/fnd/src/frame_heap_allocate_free.c:
     complete
     .text       start:0x0207de5c end:0x0207dee4
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207dee4.c:
+libs/NitroSystem/fnd/src/frame_heap_destroy.c:
     complete
     .text       start:0x0207dee4 end:0x0207def0
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207def0.c:
+libs/NitroSystem/fnd/src/heap_frame_allocator.c:
     complete
     .text       start:0x0207def0 end:0x0207e0d0
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207e0d0.c:
+libs/NitroSystem/fnd/src/archive_file_address.c:
     complete
     .text       start:0x0207e0d0 end:0x0207e124
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207e124.c:
+libs/NitroSystem/fnd/src/mounted_archive_unmount.c:
     complete
     .text       start:0x0207e124 end:0x0207e154
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207e154.c:
+libs/NitroSystem/fnd/src/archive_memory_load.c:
     complete
     .text       start:0x0207e154 end:0x0207e2b0
 
@@ -2252,7 +2252,7 @@ libs/NitroSystem/fnd/src/archive_header_check.c:
     .text       start:0x0207e2b0 end:0x0207e2f4
 
 // provisional: file name and boundaries
-libs/NitroSystem/fnd/src/code_0207e2f4.c:
+libs/NitroSystem/fnd/src/generic_heap_allocator.c:
     complete
     .text       start:0x0207e2f4 end:0x0207e398
     .rodata     start:0x021292fc end:0x0212930c
@@ -2697,32 +2697,32 @@ libs/spl/src/code_02085b94.c:
     .text       start:0x02085b94 end:0x02085c58
 
 // provisional: file name and boundaries
-libs/spl/src/code_02085c58.c:
+libs/NitroSystem/g2d/src/layout_label_position.c:
     complete
     .text       start:0x02085c58 end:0x02085d14
 
 // provisional: file name and boundaries
-libs/msl/src/code_02085d14.c:
+libs/NitroSystem/g2d/src/layout_entry_getters.c:
     complete
     .text       start:0x02085d14 end:0x02085d7c
 
 // provisional: file name and boundaries
-libs/msl/src/code_02085d7c.c:
+libs/NitroSystem/g2d/src/layout_rect_hit_test.c:
     complete
     .text       start:0x02085d7c end:0x02085e80
 
 // provisional: file name and boundaries
-libs/msl/src/code_02085e80.c:
+libs/NitroSystem/g2d/src/layout_rect_count.c:
     complete
     .text       start:0x02085e80 end:0x02085e88
 
 // provisional: file name and boundaries
-libs/msl/src/code_02085e88.c:
+libs/NitroSystem/g2d/src/aligned_text_draw.c:
     complete
     .text       start:0x02085e88 end:0x020861e0
 
 // provisional: file name and boundaries
-libs/msl/src/code_020861e0.c:
+libs/NitroSystem/g2d/src/font_canvas_glyph_draw.c:
     complete
     .text       start:0x020861e0 end:0x02086704
 
@@ -5037,12 +5037,12 @@ libs/NitroSDK/os/src/arena_initialized_flag.c:
     .bss        start:0x021540bc end:0x021540c0
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/data_0213cb68.c:
+libs/NitroSystem/g3d/src/transform_rule_function_tables.c:
     complete
     .data       start:0x0213cb68 end:0x0213cb90
 
 // provisional: file name and boundaries
-libs/NitroSystem/g3d/src/data_02151ec0.c:
+libs/NitroSystem/g3d/src/skin_and_scale_caches.c:
     complete
     .bss        start:0x02151ec0 end:0x02153dc0
 

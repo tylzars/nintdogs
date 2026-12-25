@@ -5,7 +5,7 @@
 #include "code_02081aec.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_02080f80.h"
 #define DOG_EMITTER_SLOT_COUNT 7
 

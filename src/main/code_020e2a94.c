@@ -12,7 +12,7 @@
 #include "main/code_020f8f04.h"
 #include "main/code_02111ea4.h"
 #include "registers.h"
-#include "code_02073968.h"
+#include "character_data_unpack.h"
 #include "code_02002e40.h"
 #include "main/code_020dc074.h"
 #include "code_02080f80.h"

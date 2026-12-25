@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 struct DogObject;
 

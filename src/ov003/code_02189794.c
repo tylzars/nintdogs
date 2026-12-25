@@ -5,7 +5,7 @@
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0218ac1c.h"
 #include "ov003/code_0218b5b8.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_02006fd8.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {

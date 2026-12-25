@@ -1,11 +1,11 @@
 #include "code_020916f4.h"
 #include "code_02090d30.h"
 #include "code_0205ece8.h"
-#include "code_02073090.h"
+#include "sound_archive_sequence_start.h"
 #include "file_read_calls.h"
 #include "file_open_read_and_seek.h"
 #include "data_0212941c.h"
-#include "code_02070430.h"
+#include "sequence_player_control.h"
 
 struct MusicBoxPlayer gMusicBox;
 

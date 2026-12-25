@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 struct ConsoleTestWork {
     /* 00 */ struct View3d *mView3d;

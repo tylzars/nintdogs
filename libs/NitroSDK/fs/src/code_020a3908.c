@@ -3,7 +3,7 @@
 #include "main/code_020fea64.h"
 #include "code_02099c68.h"
 #include "main/code_020ee564.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_020cfe78.h"
 #include "main/code_020ff42c.h"
 

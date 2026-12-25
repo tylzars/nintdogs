@@ -2,7 +2,7 @@
 
 #include "code_020976e8.h"
 #include "code_0208cc84.h"
-#include "code_02070430.h"
+#include "sequence_player_control.h"
 
 #define FIELD_ID_ROOM1 0
 #define FIELD_ID_ROOM2 1

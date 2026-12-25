@@ -11,7 +11,7 @@
 #include "main/code_0211800c.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a54c0.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 void InitMBoxBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, ITEM_KIND_MBOX_B);

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "graphic_resource_unpack.h"
-#include "code_02085d14.h"
+#include "palette_data_unpack.h"
+#include "layout_entry_getters.h"
 
 struct AgiMap {
     /* 000 */ u8 mMarkCount;

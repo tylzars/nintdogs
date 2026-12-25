@@ -1,6 +1,6 @@
 #pragma once
 
-#include "graphic_resource_unpack.h"
+#include "palette_data_unpack.h"
 
 extern BOOL gDebugTextEnabled;
 extern u8 gDebugTextBuffer[];

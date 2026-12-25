@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020701bc.h"
+#include "sound_system_init_update_and_sleep.h"
 
 typedef struct PMSleepCallbackInfo {
     /* 00 */ PMSleepCallback mCallback;

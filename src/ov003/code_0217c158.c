@@ -6,7 +6,7 @@
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218ac1c.h"
 #include "registers.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 void UpdateDogWalkToViewSpotState(struct DogObject *dog) {
     s32 touchedSpot;

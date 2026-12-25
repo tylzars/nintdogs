@@ -6,7 +6,7 @@
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020ee564.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ec610.h"
 #include "main/code_020f8b08.h"

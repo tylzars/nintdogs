@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 #define FIELD_MODE_HOME 0
 #define FIELD_MODE_DISC_DOG_COMPE 1

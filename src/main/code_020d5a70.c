@@ -7,7 +7,7 @@
 #include "code_0200658c.h"
 #include "card_enable_and_result.h"
 #include "card_pullout_callback_set.h"
-#include "code_0207782c.h"
+#include "geometry_display_list_send.h"
 #include "code_02088dd0.h"
 #include "code_020c089c.h"
 #include "main/code_020c665c.h"

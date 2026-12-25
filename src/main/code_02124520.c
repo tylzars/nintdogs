@@ -1,5 +1,5 @@
 #include "code_0208e824.h"
-#include "frame_heap_create_allocate_and_free.h"
+#include "frame_heap_state_record.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f94a4.h"
 #include "main/code_020fea64.h"
@@ -10,7 +10,7 @@
 #include "main/code_02123cfc.h"
 #include "main/code_021247cc.h"
 #include "main/code_020ee564.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_02124520.h"
 
 struct SceneHandlers gBestRecordsSceneHandlers = {0,

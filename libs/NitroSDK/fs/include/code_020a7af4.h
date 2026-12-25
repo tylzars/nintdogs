@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "code_020b2a54.h"
 
 #define CAMERA_ORBIT_MODE_INPUT 0

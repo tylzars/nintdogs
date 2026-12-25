@@ -1,6 +1,6 @@
 #pragma once
 
-#include "model_draw_state.h"
+#include "anim_object_size.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "model_set_and_texture_getters.h"
 

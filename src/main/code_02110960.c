@@ -1,5 +1,5 @@
 #include "main/code_02110960.h"
-#include "animation_lookup.h"
+#include "resource_name_lookup.h"
 #include "code_020033f8.h"
 #include "code_020a7924.h"
 #include "main/code_0210f74c.h"

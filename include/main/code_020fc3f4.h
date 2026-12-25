@@ -1,7 +1,7 @@
 #pragma once
 
-#include "code_02071e20.h"
-#include "code_02085d14.h"
+#include "sound_archive_setup.h"
+#include "layout_entry_getters.h"
 #include "screen_data_unpack.h"
 
 struct ClockStyle {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "main/code_02102570.h"
 
 #define TRAINING_CATEGORY_DISC 0

@@ -1,7 +1,7 @@
 #include "ov003/code_0216bcb0.h"
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 // Picks a face target to one side of the dog, away from the camera.
 void SetDogRandomFarFaceTarget(struct DogObject *dog) {

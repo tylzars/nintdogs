@@ -8,7 +8,7 @@
 #include "code_020ba0b0.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 #define DOG_SHOW_VIEW_MID 0
 #define DOG_SHOW_VIEW_LOW 1

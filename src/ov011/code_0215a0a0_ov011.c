@@ -1,5 +1,5 @@
 #include "ov011/code_0215a0a0_ov011.h"
-#include "animation_lookup.h"
+#include "resource_name_lookup.h"
 #include "code_020033f8.h"
 #include "code_02005928.h"
 #include "code_02004270.h"

@@ -7,7 +7,7 @@
 #include "fixed_arctangent.h"
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_0208e824.h"
 #include "code_020a7924.h"
 #include "code_02006fd8.h"

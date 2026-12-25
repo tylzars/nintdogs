@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 void G3i_PerspectiveW_(s32 fovySin, s32 fovyCos, s32 aspect, s32 nearZ, s32 farZ, s32 scaleW, BOOL draw, MtxFx44 *mtx);
 void G3i_LookAt_(const Vec3 *camPos, const Vec3 *camUp, const Vec3 *target, BOOL draw, MtxFx43 *mtx);

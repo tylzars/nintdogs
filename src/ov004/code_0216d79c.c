@@ -1,5 +1,5 @@
 #include "ov004/code_0216d79c.h"
-#include "animation_lookup.h"
+#include "resource_name_lookup.h"
 #include "main/code_020208f4.h"
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"

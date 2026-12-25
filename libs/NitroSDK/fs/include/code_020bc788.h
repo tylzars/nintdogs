@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "matrix_4x3_axis_inverse.h"
 
 struct AgilityCamera;

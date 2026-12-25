@@ -7,7 +7,7 @@
 #include "main/code_020ff0dc.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
-#include "code_02073968.h"
+#include "character_data_unpack.h"
 #include "main/code_02101448.h"
 
 struct Console *gConsole;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 struct MessageFiles {
     /* 00 */ s32 mKeptMask;

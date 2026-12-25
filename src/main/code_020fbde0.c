@@ -2,10 +2,10 @@
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_02006a20.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
-#include "code_02073acc.h"
+#include "cell_to_oam_conversion.h"
 #include "main/code_020fbc5c.h"
 
 // Turns the three hand cells to the time of the clock

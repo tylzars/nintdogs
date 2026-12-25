@@ -8,7 +8,7 @@
 #include "main/code_02105578.h"
 #include "code_020a54c0.h"
 #include "main/code_020ee564.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 
 u16 gThirdNoDogCells[2] = {2, 0xffff};
 u16 gSecondNoDogCells[2] = {1, 0xffff};

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020742bc.h"
+#include "texture_size_and_key.h"
 #include "code_020a7924.h"
 
 struct NinlogoCamera {

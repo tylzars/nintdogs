@@ -2,7 +2,7 @@
 
 #include "main/code_020ca3a8.h"
 #include "matrix_4x3_axis_inverse.h"
-#include "code_020742bc.h"
+#include "texture_size_and_key.h"
 
 struct FieldCamera;
 

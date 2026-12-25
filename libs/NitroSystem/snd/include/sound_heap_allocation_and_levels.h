@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_heap_dispose_callback.h"
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 // The header before each block NNS_SndHeapAlloc returns: its link, size, dispose callback and data.
 typedef struct NNSSndHeapBlock {

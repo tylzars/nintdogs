@@ -1,10 +1,10 @@
 #include "sound_archive_data_loading.h"
-#include "code_02071e10.h"
+#include "sound_archive_current.h"
 #include "card_enable_and_result.h"
 #include "card_rom_backup_access.h"
 #include "sound_command_requests.h"
 #include "wireless_library_init_and_messaging.h"
-#include "code_020723ec.h"
+#include "single_wave_loading.h"
 #include "sound_heap_allocation_and_levels.h"
 
 SNDWaveArc sWaveArcHeader;

@@ -3,7 +3,7 @@
 #include "main/code_020e4f5c.h"
 #include "main/code_02102570.h"
 #include "main/data_02131b24.h"
-#include "graphic_resource_unpack.h"
+#include "palette_data_unpack.h"
 
 struct WalkNpcLevels {
     /* 0 */ s32 mLevels[8];

@@ -21,7 +21,7 @@
 #include "main/code_020cce14.h"
 #include "vram_bank_assign.h"
 #include "code_02002e40.h"
-#include "code_02085e88.h"
+#include "aligned_text_draw.h"
 
 u16 gEventMessagePalette[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
 struct EventMessageScreen *gEventMessageScreen;

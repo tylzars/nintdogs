@@ -8,7 +8,7 @@
 #include "vector_length_and_normalize.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_020a54c0.h"
 #include "itcm/code_01ff8058.h"
 #include "ov019/code_0215aa54.h"

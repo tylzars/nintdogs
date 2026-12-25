@@ -1,6 +1,6 @@
 #include "main/code_020ff0dc.h"
 #include "code_0205ece8.h"
-#include "code_0207e0d0.h"
+#include "archive_file_address.h"
 #include "main/code_020ee564.h"
 
 char *gConsoleMountNames[10] = {"og0", "og1", "og2", "og3", "og4", "og5", "og6", "og7", "og8", "og9"};

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_02093e00.h"
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 // Capture states of the voice recognizer (gVoiceState)
 #define VOICE_STATE_RECORD_WAIT 0

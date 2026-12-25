@@ -1,13 +1,13 @@
 #include "code_020033f8.h"
 #include "main/code_020208f4.h"
-#include "code_02077d30.h"
-#include "code_02077f1c.h"
-#include "code_020782bc.h"
+#include "draw_command_search.h"
+#include "all_materials_set.h"
+#include "material_poly_attr_mask.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c9180.h"
 #include "code_020a6ff8.h"
-#include "code_02077618.h"
-#include "code_020780c4.h"
+#include "model_draw_single_shape.h"
+#include "model_material_set.h"
 
 s32 InitModelObject(struct ModelObject *object) {
     InitObjectNode(&object->mNode, NODE_KIND_MODEL);

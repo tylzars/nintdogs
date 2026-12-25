@@ -7,7 +7,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dc7dc.h"
 #include "code_020af390.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 
 void NopRemoveRopeItem(struct ItemObject *item) {}
 

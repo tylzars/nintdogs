@@ -1,6 +1,6 @@
 #pragma once
 
-#include "graphic_resource_unpack.h"
+#include "palette_data_unpack.h"
 #include "main/code_020ca670.h"
 #include "main/data_021314d4.h"
 

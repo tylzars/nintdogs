@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "model_set_and_texture_getters.h"
 
 #define DISPLAY_BG0_DEFAULT_PRIORITY 0

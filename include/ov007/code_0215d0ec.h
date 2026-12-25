@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 struct RelayRecord {
     /* 0000 */ u8 pad_00[0x74f2];

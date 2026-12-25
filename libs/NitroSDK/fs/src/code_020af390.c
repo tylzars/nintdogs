@@ -1,5 +1,5 @@
 #include "code_020af390.h"
-#include "animation_lookup.h"
+#include "resource_name_lookup.h"
 #include "code_020033f8.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_length_and_normalize.h"

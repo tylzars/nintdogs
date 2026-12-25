@@ -1,9 +1,9 @@
 #include "code_02094890.h"
-#include "code_0207d4dc.h"
+#include "expanded_heap_block_allocation.h"
 #include "card_common_init.h"
 #include "code_0209295c.h"
 #include "code_02093754.h"
-#include "code_0207d6f4.h"
+#include "heap_expanded_allocator.h"
 
 #pragma explicit_zero_data off
 

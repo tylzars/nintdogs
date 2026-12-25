@@ -1,5 +1,5 @@
 #include "main/code_020f18dc.h"
-#include "code_02085c58.h"
+#include "layout_label_position.h"
 #include "main/code_020cba04.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_020f240c.h"

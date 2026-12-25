@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 
 // tiles of the grid on the screen map; the number tiles count up from the zero tile
 #define GRID_TILE_BLANK 0

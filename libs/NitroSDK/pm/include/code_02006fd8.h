@@ -1,9 +1,9 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "sound_archive_setup.h"
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
-#include "code_020861e0.h"
+#include "font_canvas_glyph_draw.h"
 
 #define CIRCLE_WIPE_LINE_COUNT 0xc0
 #define CIRCLE_WIPE_MAX_RADIUS 0xff000

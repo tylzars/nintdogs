@@ -4,9 +4,9 @@
 #include "matrix_4x3_translate.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020748c0.h"
-#include "code_0207782c.h"
-#include "code_020780c4.h"
+#include "global_camera_base_transform.h"
+#include "geometry_display_list_send.h"
+#include "model_material_set.h"
 #include "file_read_calls.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c78f4.h"
@@ -14,9 +14,9 @@
 #include "main/code_020c7e18.h"
 #include "main/code_020c9180.h"
 #include "main/code_020ca670.h"
-#include "code_02075030.h"
+#include "model_draw_opcodes.h"
 #include "code_020a6ff8.h"
-#include "code_0207a9f8.h"
+#include "joint_srt_send_basic.h"
 
 static inline s64 GetLengthSquared_inline(const Vec3 *vec) {
     s64 sum;

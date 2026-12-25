@@ -8,7 +8,7 @@
 #include "code_02083954.h"
 #include "vector_distance.h"
 #include "code_02084164.h"
-#include "code_0207c208.h"
+#include "reset_texture_matrix_translate.h"
 
 void SPLManager_DrawParticles(struct SPLManager *mgr) {
     struct ParticleEmitter *emitter;

@@ -15,7 +15,7 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "ov005/code_021627bc.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_02080f80.h"
 
 const Vec3 gBathPoint6Offsets[22] = {{0, -532, 512}, {0, 123, 246},  {0, -492, 369}, {0, -492, 369}, {0, -410, 410},

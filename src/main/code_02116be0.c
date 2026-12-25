@@ -6,7 +6,7 @@
 #include "main/code_02115c1c.h"
 #include "main/code_02117310.h"
 #include "vram_transfer_queue.h"
-#include "code_02073968.h"
+#include "character_data_unpack.h"
 #include "main/data_021314d4.h"
 #include "code_0208c3e0.h"
 

@@ -6,7 +6,7 @@
 #include "file_read_calls.h"
 #include "file_open_read_and_seek.h"
 #include "background_screen_loading.h"
-#include "code_02073968.h"
+#include "character_data_unpack.h"
 #include "code_0205ece8.h"
 #include "background_character_loading.h"
 

@@ -3,7 +3,7 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a54c0.h"
-#include "code_020748c0.h"
+#include "global_camera_base_transform.h"
 #include "code_02007344.h"
 #include "code_02006a20.h"
 
