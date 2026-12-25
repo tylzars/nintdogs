@@ -327,7 +327,7 @@ static inline s32 GetSleepDelayFrames(struct Unk02159e7cB *setup) {
 }
 
 static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
-    if (sleepState->mLidClosedFrames < GetSleepDelayFrames(data_02159e7c)) {
+    if (sleepState->mLidClosedFrames < GetSleepDelayFrames(gFieldSetup)) {
         return FALSE;
     }
     if (IsSaveQueueBusy() != 0) {
@@ -384,7 +384,7 @@ void UpdateSleep(void) {
             gSleepState->mState = SLEEP_STATE_LID_CLOSED;
             gSleepState->mLidClosedFrames = 0;
             func_0208ff8c(0x7f);
-            setup = data_02159e7c;
+            setup = gFieldSetup;
             kind = setup != NULL ? setup->mUnk_00 : 0xfff;
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
             func_02089150(delayFrames);

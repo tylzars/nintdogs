@@ -7,7 +7,7 @@
 BOOL PickDogCurrentKindState(struct DogObject *dog) {
     s32 currentKind;
 
-    currentKind = dog->mUnk_8d;
+    currentKind = dog->mCurrentKind;
     switch (currentKind) {
         case 2:
             switch (PickRandomBelow_inline(5)) {

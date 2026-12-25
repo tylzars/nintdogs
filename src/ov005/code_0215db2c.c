@@ -115,7 +115,7 @@ s32 func_ov005_0215e07c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     v1 = a0->mCounters.mUnk_1e;
     v2 = 0;
     if (v1 > 0x3c) {
-        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11 + 2));
+        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
         a0->mWinkKind = 4;
         v3 = a0->mNextAnimIds[2];
         switch (v3) {
@@ -165,7 +165,7 @@ s32 func_ov005_0215e07c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
 
 void func_ov005_0215df68(struct DogObject *a0) {
 
-    GetTouchTargetPos(data_0214da80, &a0->mLookTargetPos);
+    GetTouchTargetPos(gDogFieldControl, &a0->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a++;
     } else {
@@ -187,7 +187,7 @@ void func_ov005_0215df68(struct DogObject *a0) {
 
 void func_ov005_0215de54(struct DogObject *a0) {
 
-    GetTouchTargetPos(data_0214da80, &a0->mLookTargetPos);
+    GetTouchTargetPos(gDogFieldControl, &a0->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a++;
     } else {
@@ -209,7 +209,7 @@ void func_ov005_0215de54(struct DogObject *a0) {
 
 void func_ov005_0215dd40(struct DogObject *a0) {
 
-    GetTouchTargetPos(data_0214da80, &a0->mLookTargetPos);
+    GetTouchTargetPos(gDogFieldControl, &a0->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a++;
     } else {

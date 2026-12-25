@@ -19,15 +19,15 @@ struct Unk02154228 {
     /* 4e32 */ u8 pad_4e32[0x6];
 };
 
-struct Unk02154234 {
-    /* 0 */ s16 mUnk_00[5];
-    /* a */ u16 mUnk_0a;
+struct SndHeapLevels {
+    /* 0 */ s16 mStateLevels[5];
+    /* a */ u16 mTopLevel;
 };
 
 struct Unk0215422c {
     /* 00 */ NNSSndHeap *mUnk_00;
     /* 04 */ NNSSndHeap *mUnk_04;
-    /* 08 */ struct Unk02154234 mUnk_08;
+    /* 08 */ struct SndHeapLevels mUnk_08;
     /* 14 */ s16 mUnk_14;
     /* 16 */ s16 mUnk_16;
     /* 18 */ u16 mUnk_18;
@@ -141,7 +141,7 @@ extern NNSSndArc data_02154270;
 
 void func_02089a4c(struct Unk0207d42cB **a0);
 
-struct Unk020cf098;
+struct DogSaveData;
 struct Unk0208a824B;
 struct Unk0208a824C;
 struct Unk021293b0;

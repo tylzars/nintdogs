@@ -35,7 +35,7 @@ void SetOwnerProfile(struct OwnerProfile *profile) {
     registry->mDirtyFlags |= 1;
 }
 
-struct FriendProfile *FindFriendByDogOwner(struct Unk020cf098 *dog) {
+struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog) {
     struct FriendProfile *found;
     s16 i;
     struct Unk020c8d14 *ownerId;

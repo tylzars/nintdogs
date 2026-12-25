@@ -13,9 +13,9 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
     s32 band;
     s32 lookY;
 
-    switch (dog->mUnk_8e) {
+    switch (dog->mKind) {
         case 2:
-            baseY = dog->mUnk_2dc.y;
+            baseY = dog->mHeadPos.y;
             band = 0;
             lookY = dog->mLookTargetPos.y;
             if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
@@ -36,7 +36,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             break;
         case 0:
         case 1:
-            baseY = dog->mUnk_2dc.y;
+            baseY = dog->mHeadPos.y;
             band = 0;
             lookY = dog->mLookTargetPos.y;
             if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
@@ -57,7 +57,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
             break;
         case 3:
         case 4:
-            baseY = dog->mUnk_2dc.y;
+            baseY = dog->mHeadPos.y;
             band = 0;
             lookY = dog->mLookTargetPos.y;
             if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
@@ -117,7 +117,7 @@ static inline BOOL SetDogCondition1Or3LookState(struct DogObject *dog) {
     s32 band;
     s32 lookY;
 
-    baseY = dog->mUnk_2dc.y;
+    baseY = dog->mHeadPos.y;
     band = 0;
     lookY = dog->mLookTargetPos.y;
     if (lookY <= MulFixedRoundedWide_inline(baseY, 0x2008)) {
@@ -143,7 +143,7 @@ static inline BOOL SetDogCondition1Or3LookState(struct DogObject *dog) {
 BOOL PickDogNextState(struct DogObject *dog) {
     s32 mode;
 
-    mode = data_02159e7c->mUnk_00;
+    mode = gFieldSetup->mUnk_00;
     if (mode == 1 || mode == 4) {
         return PickDogRandomState(dog);
     }

@@ -256,7 +256,7 @@ void func_ov004_0216c138(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12e;
     func_02026b9c(a0);
     func_02025538(a0);
-    a0->mUnk_46c = PickRandomBelow_inline(0x65) + 0x64;
+    a0->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }
 
 void func_ov004_0216c0c4(struct DogObject *a0) {
@@ -264,5 +264,5 @@ void func_ov004_0216c0c4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12f;
     func_02026b9c(a0);
     func_02025538(a0);
-    a0->mUnk_46c = PickRandomBelow_inline(0x65) + 0x64;
+    a0->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }

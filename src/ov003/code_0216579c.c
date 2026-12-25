@@ -19,7 +19,7 @@ void func_ov003_02165cb0(struct DogObject *a0) {
 void func_ov003_02165c70(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 7;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_020266e8(a0);
     func_02025640(a0);
 }
@@ -35,7 +35,7 @@ void func_ov003_02165c30(struct DogObject *a0) {
 void func_ov003_02165bf0(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
     a0->mLookMode = 7;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_0202674c(a0);
     func_02025640(a0);
 }
@@ -43,7 +43,7 @@ void func_ov003_02165bf0(struct DogObject *a0) {
 void func_ov003_02165bb0(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13;
     a0->mLookMode = 7;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026a9c(a0);
     func_02025640(a0);
 }
@@ -51,7 +51,7 @@ void func_ov003_02165bb0(struct DogObject *a0) {
 void func_ov003_02165b6c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = func_02037fb8(a0);
     a0->mLookMode = 7;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026984(a0);
     func_02025640(a0);
 }
@@ -66,13 +66,13 @@ void func_ov003_02165a78(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_020266e8(a0);
     func_02025538(a0);
     func_020285d8(a0, &a0->mMoveTargetPos, 0);
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
-    v3 = data_02159e78->mUnk_0c;
+    v3 = gField->mUnk_0c;
     v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
@@ -97,7 +97,7 @@ void func_ov003_02165984(struct DogObject *a0) {
     func_020285d8(a0, &a0->mMoveTargetPos, 0);
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
-    v3 = data_02159e78->mUnk_0c;
+    v3 = gField->mUnk_0c;
     v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
@@ -116,13 +116,13 @@ void func_ov003_02165890(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x12;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_0202674c(a0);
     func_02025538(a0);
     func_020285d8(a0, &a0->mMoveTargetPos, 0);
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
-    v3 = data_02159e78->mUnk_0c;
+    v3 = gField->mUnk_0c;
     v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
@@ -141,13 +141,13 @@ void func_ov003_0216579c(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x13;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026a9c(a0);
     func_02025538(a0);
     func_020285d8(a0, &a0->mMoveTargetPos, 0);
     v2 = a0->mMoveTargetPos.z;
     v1 = a0->mMoveTargetPos.x;
-    v3 = data_02159e78->mUnk_0c;
+    v3 = gField->mUnk_0c;
     v4 = DivideUnlessZero(v3 - 0x18000, FX_Sqrt(MUL_FIXED12_ROUNDED(v1, v1) + MUL_FIXED12_ROUNDED(v2, v2)));
     v5 = a0->mMoveTargetPos.x;
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);

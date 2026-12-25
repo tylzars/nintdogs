@@ -72,7 +72,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     struct Unk0200c360 *target;
     BOOL stateSet;
 
-    GetTouchTargetPos(data_0214da80, &dog->mLookTargetPos);
+    GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         dog->mCounters.mUnk_1a++;
     } else {

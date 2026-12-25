@@ -19,7 +19,7 @@ static inline void StartScriptLineMessage(struct Unk020f4f70 *scene, s32 fileInd
 
     ResetScriptMessage(&scene->mScript);
     dogSlot = -1;
-    record = data_02159e7c;
+    record = gFieldSetup;
     kind = record->mUnk_00;
     if (kind == 1 || kind == 3 || kind == 0x8003) {
         dogSlot = record->mUnk_0e;

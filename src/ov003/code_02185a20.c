@@ -226,7 +226,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     s32 v20;
 
     v1 = 0;
-    v2 = a0->mUnk_a3 != 0 && func_02022ddc(a0, a2, a3) != 0;
+    v2 = a0->mIsTrickCommanded != 0 && func_02022ddc(a0, a2, a3) != 0;
     v3 = 0;
     if (v2 == 0 && func_02022dc0(a0) != 0) {
         v3 = 1;
@@ -237,7 +237,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     v6 = &(&a0->mTouchPoints[2])[(s16) a6];
     v7 = (s64) v5 * v4;
     v9 = (v7 + 0x800) >> 12;
-    if (IsTouchHeldNear(data_0214da80, v6, MUL_FIXED12_ROUNDED(v9, 0xcd)) == 0) {
+    if (IsTouchHeldNear(gDogFieldControl, v6, MUL_FIXED12_ROUNDED(v9, 0xcd)) == 0) {
         a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;
@@ -269,8 +269,8 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
             break;
         case 1:
             v20 = func_02022bac(a0);
-            a0->mUnk_468++;
-            if (a0->mUnk_468 > v20 || v3 != 0) {
+            a0->mStateValue++;
+            if (a0->mStateValue > v20 || v3 != 0) {
                 func_0203e5ac(a0, 0, a9);
                 a0->mStep++;
             }
@@ -289,7 +289,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
         return;
     }
     if (v2 != 0) {
-        a0->mUnk_122++;
+        a0->mTrickHeldFrames++;
         if (a0->mCounters.mUnk_1c != 0) {
             return;
         }

@@ -131,14 +131,14 @@ s32 RunField(void *args) {
         func_02003eec();
     }
     result = modeWork->mUnk_18;
-    if (data_02159e7c->mUnk_00 == 0x8003) {
+    if (gFieldSetup->mUnk_00 == 0x8003) {
         func_02003c90(0x5a);
         func_0208920c(0x5a);
     } else {
         func_02003c90(0x1e);
         func_0208920c(0x1e);
     }
-    kind = data_02159e7c->mUnk_00;
+    kind = gFieldSetup->mUnk_00;
     switch (kind) {
         case 1:
         case 3:
@@ -175,7 +175,7 @@ s32 GetAgLevelSoundId(void) {
 
 void CreateColorSelectDogs(s32 breed) {
     s16 index;
-    struct Unk020cf098 *dog;
+    struct DogSaveData *dog;
     struct Unk020c7c48W *model;
     s32 seed;
 
@@ -186,7 +186,7 @@ void CreateColorSelectDogs(s32 breed) {
         InitRandomDog(dog, &seed, breed);
         func_02044710(index, dog);
         if (model) {
-            StartDogArcLoad(model, dog->mUnk_00, dog->mUnk_02);
+            StartDogArcLoad(model, dog->mBreed, dog->mVariant);
         }
     }
 }
@@ -231,9 +231,9 @@ void MoveDogToHotel(s32 dogIndex) {
     hotelSlot = func_020cdf30();
     buffer = data_02159e74->mUnk_30;
     CopyDog(buffer, dogIndex);
-    buffer->mUnk_00.mUnk_06 = -1;
+    buffer->mUnk_00.mWornItemId = -1;
     func_020ce03c(&buffer->mUnk_00, hotelSlot);
-    ResetDogRecord(&buffer->mUnk_00.mUnk_00);
+    ResetDogRecord(&buffer->mUnk_00.mBreed);
     SetDog(buffer, dogIndex);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
         GetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
@@ -260,7 +260,7 @@ void MoveDogHome(s32 hotelSlot) {
     buffer = data_02159e74->mUnk_30;
     MIi_CpuCopy16(func_020ce084(hotelSlot), buffer, 0x85c);
     SetDog(buffer, dogIndex);
-    ResetDogRecord(&buffer->mUnk_00.mUnk_00);
+    ResetDogRecord(&buffer->mUnk_00.mBreed);
     func_020ce03c(&buffer->mUnk_00, hotelSlot);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
         GetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
@@ -282,7 +282,7 @@ void SwapHotelDog(s32 dogIndex, s32 hotelSlot) {
 
     buffer = data_02159e74->mUnk_30;
     CopyDog(buffer, dogIndex);
-    buffer->mUnk_00.mUnk_06 = -1;
+    buffer->mUnk_00.mWornItemId = -1;
     SetDog(func_020ce084(hotelSlot), dogIndex);
     func_020ce03c(&buffer->mUnk_00, hotelSlot);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
@@ -329,7 +329,7 @@ struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex) {
 }
 
 void LoadHomeDogIntoField(s32 dogIndex) {
-    struct Unk020cf098 *dog;
+    struct DogSaveData *dog;
     struct Unk020c7c48W *model;
 
     dog = data_02159e74->mUnk_24[0];
@@ -339,11 +339,11 @@ void LoadHomeDogIntoField(s32 dogIndex) {
     if (!model) {
         return;
     }
-    StartDogArcLoad(model, dog->mUnk_00, dog->mUnk_02);
+    StartDogArcLoad(model, dog->mBreed, dog->mVariant);
 }
 
 void LoadHotelDogIntoField(s32 hotelSlot) {
-    struct Unk020cf098 *dog;
+    struct DogSaveData *dog;
     struct Unk020c7c48W *model;
 
     dog = data_02159e74->mUnk_24[0];
@@ -353,7 +353,7 @@ void LoadHotelDogIntoField(s32 hotelSlot) {
     if (!model) {
         return;
     }
-    StartDogArcLoad(model, dog->mUnk_00, dog->mUnk_02);
+    StartDogArcLoad(model, dog->mBreed, dog->mVariant);
 }
 
 void ReleaseHotelSelectDogs(void) {

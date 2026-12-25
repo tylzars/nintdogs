@@ -89,12 +89,12 @@ void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
     s32 stat7;
 
     if (work->mStartStat7 < 0) {
-        work->mStartStat7 = func_02027f68(func_01ffdb08(data_02159e7c->mUnk_0e), 7);
+        work->mStartStat7 = func_02027f68(func_01ffdb08(gFieldSetup->mUnk_0e), 7);
     }
     if (data_02159e94->mUnk_100 != 7) {
         return;
     }
-    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
     if (work->mArgs) {
         stat7 = func_02027f68(dog, 7);
         if ((s16) (stat7 - work->mStartStat7) > 0) {
@@ -167,10 +167,10 @@ u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
     void *dog;
 
     text = gEmptyNetConnectText;
-    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
     switch (tag) {
         case 0x30002:
-            text = func_0202816c(dog)->mUnk_78;
+            text = func_0202816c(dog)->mName;
             break;
         case 0x30005:
             if (dog != NULL) {
@@ -189,7 +189,7 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
     struct Unk020c8d14 *profile;
     struct Unk02154228 *voice;
     s32 trickIndex;
-    struct Unk020cf098 *dogData;
+    struct DogSaveData *dogData;
     struct Unk020e565c *data;
     struct Unk020e85f4B *item;
     u16 dogKind;
@@ -197,7 +197,7 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
 
     dogData = GetNetDataDog(data_02159e74->mUnk_1c);
     item = GetNetDataItem(data_02159e74->mUnk_1c);
-    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
     trickIndex = LearnTrickFromDog(func_0202816c(dog), dogData);
     if (trickIndex >= 0) {
         func_02028174(dog);
@@ -222,7 +222,7 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
     profile = &GetNetDataOwnerProfile(data_02159e74->mUnk_1c)->mUnk_00.mUnk_00;
     address = GetNetDataMacAddress(data_02159e74->mUnk_1c);
     if (func_020ce510(profile, address) != 0) {
-        dogKind = GetNetDataDog(data_02159e74->mUnk_1c)->mUnk_00;
+        dogKind = GetNetDataDog(data_02159e74->mUnk_1c)->mBreed;
         senderKind = data_02159e74->mUnk_1c->mUnk_74f0;
         if (GetItemCount(4, (s16) dogKind) <= 0) {
             func_020ce3dc(profile, address, dogKind, 1);
@@ -368,11 +368,11 @@ void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
                 return;
             }
             WriteSaveEntryFooter(0, 0, 0);
-            WriteSaveEntryFooter(1, (u16) data_02159e7c->mUnk_0e, 0);
+            WriteSaveEntryFooter(1, (u16) gFieldSetup->mUnk_0e, 0);
             WriteSaveEntryFooter(6, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
-            QueueSaveEntry(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
+            QueueSaveEntry(1, (u16) gFieldSetup->mUnk_0e, 0, 1);
             QueueSaveEntry(6, 0, 0, 1);
             WaitSaveQueue();
             work->mUnk_04 = NET_CONNECT_WORK_FINISH;

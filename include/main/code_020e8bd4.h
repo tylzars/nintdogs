@@ -7,7 +7,7 @@
 #include "code_020c2124.h"
 #include "code_020c1ce0.h"
 
-struct Unk020cf098;
+struct DogSaveData;
 struct CellState;
 struct CellLayout;
 struct Unk0203b934_108;
@@ -230,7 +230,7 @@ struct Unkov004_0216e3c0B {
 };
 
 BOOL HasNetPartnerItem(void);
-void StoreNetPartnerData(struct Unk020cf098 *dogData, struct Unk020e85f4B *item);
+void StoreNetPartnerData(struct DogSaveData *dogData, struct Unk020e85f4B *item);
 void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control);
 u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant);
 struct Unk020dc008 *CreateKennelModeWork(struct Unk0207d42cB **heap);

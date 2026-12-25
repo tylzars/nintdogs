@@ -45,7 +45,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
     struct MessageWindow *window;
     s32 choice;
     void *namedDog;
-    struct Unk020cf098 *dogData;
+    struct DogSaveData *dogData;
     s32 savedIndex;
     u16 trick;
     s32 dogSlot;

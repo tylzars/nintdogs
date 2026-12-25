@@ -6,12 +6,12 @@
 #include "code_020703a4.h"
 #include "code_020742bc.h"
 
-struct Unk020c95fcV;
+struct NsbcaAnim;
 struct Unk0207d42cB;
 struct Unk020c93d4;
 struct G3dManager;
 struct Unk0213cc90;
-void SetNsbcaAnim(struct Unk020c95fcV *anim, void *resource);
+void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource);
 struct Unk020c93d4 *CreateMatAnims(struct Unk0207d42cB **heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
                                    NNSG3dResTex *tex);
 struct Unk020c93d4 *CreateNsbtaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj);

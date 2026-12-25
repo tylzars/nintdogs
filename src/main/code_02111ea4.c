@@ -225,7 +225,7 @@ void func_02112290(struct LightNode *a0) {
     s32 v3;
     s32 v4;
 
-    v1 = data_02159e78;
+    v1 = gField;
     v2 = 0;
     if (v1 && v1->mUnk_06 == 0x18) {
         v2 = 1;
@@ -263,7 +263,7 @@ struct LightNode *func_02112180(struct Unk0207d42cB **a0, s32 a1) {
     v1 = func_020038a8(a0, 0x34);
     v2 = 0;
     InitLight(v1, a1);
-    v3 = data_02159e78;
+    v3 = gField;
     if (v3 && v3->mUnk_06 == 0x18) {
         v2 = 1;
     }
@@ -318,13 +318,13 @@ void func_02111fc4(void *a0) {
     struct Unk02111fc4 *v3;
     s32 v4;
 
-    v1 = data_02159e7c->mUnk_00;
+    v1 = gFieldSetup->mUnk_00;
     v2 = (v1 == 8 || v1 == 0x10) ? func_020034f0(a0, 0x4b000) : func_020034f0(a0, 0xb000);
     v3 = func_02003850(v2, 0x10, 4);
     data_0215a070 = v3;
     v3->mUnk_04 = a0;
     data_0215a070->mUnk_08 = v2;
-    v4 = data_02159e7c->mUnk_00;
+    v4 = gFieldSetup->mUnk_00;
     if (v4 == 8 || v4 == 0x10) {
         data_0215a070->mUnk_00 = SPLManager_Create(func_02112140, 0x40, 0x320, 0xd, 0xe, 0x3d);
         return;

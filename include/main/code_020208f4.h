@@ -8,7 +8,7 @@
 #include "main/code_02117310.h"
 
 struct GroupNode;
-struct Unk020208f4K;
+struct Trick;
 
 struct Unk02023674B;
 struct Unk02138ed4;
@@ -84,9 +84,9 @@ s32 MIi_CpuCopyFast(void *a0, void *a1, s32 a2);
 
 void func_020239a4(struct DogObject *a0, s32 a1);
 void func_02023e90(struct DogObject *a0);
-void func_0202405c(struct DogObject *a0, struct Unk020208f4K *a1);
+void func_0202405c(struct DogObject *a0, struct Trick *a1);
 void func_020240d0(struct DogObject *a0, s32 a1);
-struct Unk020208f4K *func_02024104(struct DogObject *a0, s32 a1);
+struct Trick *func_02024104(struct DogObject *a0, s32 a1);
 s32 func_02024130(void);
 void func_02024144(void);
 
@@ -110,7 +110,7 @@ void func_02024fe0(struct DogObject *a0, s32 a1);
 s32 func_0202507c(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
 s32 func_0202517c(struct DogObject *a0, s32 a1, s32 a2);
 
-struct Unk020cf098;
+struct DogSaveData;
 
 s32 func_02025254(struct DogObject *a0, s32 a1, s32 a2);
 void func_0202532c(struct DogObject *a0, s32 a1);
@@ -417,7 +417,7 @@ struct Unk02027418 {
     /* 7f0 */ u8 mUnk_7f0[0x28];
     /* 818 */ s32 mUnk_818;
     /* 81c */ u8 pad_81c[0x1cc];
-    /* 9e8 */ struct Unk020cf098 *mUnk_9e8;
+    /* 9e8 */ struct DogSaveData *mUnk_9e8;
 };
 
 struct Unk0210fff0 {
@@ -538,7 +538,7 @@ s32 func_02028108(struct DogObject *a0);
 s32 func_02028114(void *a0);
 s32 func_02028120(struct DogObject *a0);
 void func_0202812c(struct DogObject *a0);
-struct Unk020cf098 *func_0202816c(struct DogObject *a0);
+struct DogSaveData *func_0202816c(struct DogObject *a0);
 void func_02028174(struct DogObject *a0);
 void func_02028184();
 void func_02028188();
@@ -1819,7 +1819,7 @@ struct Unk0203e5f0;
 struct NNSSndSeqPlayer;
 struct Unk02089ccc;
 struct Unk020a72f0B;
-struct Unk020c95fcV;
+struct NsbcaAnim;
 struct Unk020c95fcX;
 struct Unk021153a0;
 struct Unk0215a078B;
@@ -1850,13 +1850,13 @@ struct Unk020a72f0B {
     /* 1c */ u32 mUnk_1c : 1;
 };
 
-struct Unk020c95fcV {
-    /* 00 */ s32 mUnk_00;
+struct NsbcaAnim {
+    /* 00 */ s32 mNodeMask;
     /* 04 */ u16 mUnk_04;
     /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ NNSG3dRenderObj *mUnk_0c;
-    /* 10 */ NNSG3dAnmObj *mUnk_10;
+    /* 08 */ s32 mBlendRatio;
+    /* 0c */ NNSG3dRenderObj *mRenderObj;
+    /* 10 */ NNSG3dAnmObj *mAnmObj;
     /* 14 */ struct AnimFrameState mUnk_14;
 };
 
@@ -1963,7 +1963,7 @@ extern u16 data_02139ba8[];
 extern u16 data_02139c34[];
 
 s32 func_02041914(struct DogObject *a0);
-s32 func_020419ec(struct Unk020cf098 *a0);
+s32 func_020419ec(struct DogSaveData *a0);
 void func_02041a2c(struct DogObject *a0);
 s32 func_02041be4(struct DogObject *a0);
 
@@ -2118,7 +2118,7 @@ s32 func_0204469c(void);
 void func_020446b0(s32 a0);
 s32 func_020446c4(void);
 s32 func_020446fc(void);
-void func_02044710(s16 a0, struct Unk020cf098 *a1);
+void func_02044710(s16 a0, struct DogSaveData *a1);
 struct Unk0204474c *func_0204474c(s32 a0, s32 a1);
 s32 func_02044788(s32 a0, s32 a1, s32 a2);
 void func_020447ac(void *a0);
@@ -2168,7 +2168,7 @@ static inline void SetDogStateByRandomLevel_inline(struct DogObject *dog) {
     s32 fieldMode;
     s32 level;
 
-    fieldMode = data_02159e7c->mUnk_00;
+    fieldMode = gFieldSetup->mUnk_00;
     if (fieldMode == 1 || fieldMode == 4) {
         func_0203e5e8(dog, 0x3ab);
         return;
@@ -2211,7 +2211,7 @@ static inline s32 TryStartDogPairState661_inline(struct DogObject *dog) {
     if (!target) {
         return 0;
     }
-    dog->mUnk_484 = func_02027884(dog, target);
+    dog->mEventValue = func_02027884(dog, target);
     func_0203e5e8(dog, 0x295);
     return 1;
 }
@@ -2261,7 +2261,7 @@ static inline s32 TryStartDogPairState642_inline(struct DogObject *dog) {
 static inline void SetDogStateByTrick_inline(struct DogObject *dog, s32 state) {
     u32 trickId;
 
-    trickId = dog->mUnk_f4;
+    trickId = dog->mLessonTrickId;
     if (trickId >= 0x4f && trickId < 0x63) {
         func_0203e5e8(dog, 0x438);
         return;

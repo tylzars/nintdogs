@@ -19,7 +19,7 @@ void UpdateDogState304(struct DogObject *dog) {
     if (func_ov003_021728e4(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0x64) == 0) {
         return;
     }
-    entryId = dog->mUnk_f4;
+    entryId = dog->mLessonTrickId;
     if (entryId >= 0x4f && entryId < 0x63) {
         func_0203e5e8(dog, 0x438);
         return;
@@ -33,7 +33,7 @@ void UpdateDogState305(struct DogObject *dog) {
     if (func_ov003_021728e4(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0x64) == 0) {
         return;
     }
-    entryId = dog->mUnk_f4;
+    entryId = dog->mLessonTrickId;
     if (entryId >= 0x4f && entryId < 0x63) {
         func_0203e5e8(dog, 0x438);
         return;
@@ -47,7 +47,7 @@ void UpdateDogState306(struct DogObject *dog) {
     if (func_ov003_021728e4(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0x64) == 0) {
         return;
     }
-    entryId = dog->mUnk_f4;
+    entryId = dog->mLessonTrickId;
     if (entryId >= 0x4f && entryId < 0x63) {
         func_0203e5e8(dog, 0x438);
         return;
@@ -61,7 +61,7 @@ void UpdateDogState307(struct DogObject *dog) {
     if (func_ov003_021728e4(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0x64) == 0) {
         return;
     }
-    entryId = dog->mUnk_f4;
+    entryId = dog->mLessonTrickId;
     if (entryId >= 0x4f && entryId < 0x63) {
         func_0203e5e8(dog, 0x438);
         return;
@@ -70,7 +70,7 @@ void UpdateDogState307(struct DogObject *dog) {
 }
 
 void UpdateDogState308(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0xa) == 0) {
         return;
@@ -80,11 +80,11 @@ void UpdateDogState308(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState309(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
         return;
@@ -94,11 +94,11 @@ void UpdateDogState309(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState310(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
         return;
@@ -108,11 +108,11 @@ void UpdateDogState310(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState311(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0xa) == 0) {
         return;
@@ -122,11 +122,11 @@ void UpdateDogState311(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState312(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
         return;
@@ -136,11 +136,11 @@ void UpdateDogState312(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState313(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0xa) == 0) {
         return;
@@ -150,11 +150,11 @@ void UpdateDogState313(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState314(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0xa) == 0) {
         return;
@@ -164,11 +164,11 @@ void UpdateDogState314(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState315(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0xa) == 0) {
         return;
@@ -178,11 +178,11 @@ void UpdateDogState315(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }
 
 void UpdateDogState316(struct DogObject *dog) {
-    struct Unk020208f4K *record;
+    struct Trick *record;
 
     if (func_ov003_021728e4(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0xa) == 0) {
         return;
@@ -192,5 +192,5 @@ void UpdateDogState316(struct DogObject *dog) {
     if (!record) {
         return;
     }
-    func_02028fd4(dog, (s16) (record->mUnk_00 + 0xc), record->mUnk_28[0]);
+    func_02028fd4(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
 }

@@ -59,7 +59,7 @@ static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
 
 void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     struct Unk020c4abc *v1;
-    struct Unk020c95fcV *v2;
+    struct NsbcaAnim *v2;
     struct Unk020c93d4 *v3;
     void *v4;
     char b0[64];
@@ -102,7 +102,7 @@ void func_020c4938(struct ItemObject *a0) {
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
-    struct Unk020c95fcV *v8;
+    struct NsbcaAnim *v8;
 
     switch (v1->mStatus.mState) {
         case 0:
@@ -194,7 +194,7 @@ void func_020c471c(struct ItemObject *a0) {
     struct Unk020c93d4 *v10;
     Vec3 b24;
     Vec3 b36;
-    struct Unk020c95fcV *v11;
+    struct NsbcaAnim *v11;
 
     v1 = a0->mWork;
     v2 = v1->mUnk_00;

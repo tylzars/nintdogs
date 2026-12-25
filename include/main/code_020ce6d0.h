@@ -6,7 +6,7 @@ struct OptionSettings;
 struct OwnerProfile;
 struct Unk020ce1d4;
 struct FriendProfile;
-struct Unk020cf098;
+struct DogSaveData;
 
 #define MONEY_MAX 0x5f5e0ff
 extern const s32 gTrainerRankMaxPoints[];
@@ -42,6 +42,6 @@ BOOL IsMoneyBelowStart(void);
 void SetOwnerStatus(struct OptionSettings *status);
 void CopyOwnerStatus(struct OptionSettings *dest);
 struct FriendProfile *FindFriendByUnlock(struct Unk020ce1d4 *unlock);
-struct FriendProfile *FindFriendByDogOwner(struct Unk020cf098 *dog);
+struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog);
 void SetOwnerProfile(struct OwnerProfile *profile);
 void CopyOwnerProfile(struct OwnerProfile *dest);

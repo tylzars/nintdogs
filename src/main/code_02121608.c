@@ -69,7 +69,7 @@ const u8 gDogReportCountCellIds[4][2] = {{6, 7}, {0xb, 0xc}, {0x10, 0x11}, {0, 0
 const u8 gDogReportRankCellIds[4][3] = {{3, 4, 5}, {8, 9, 0xa}, {0xd, 0xe, 0xf}, {0, 0, 0}};
 
 void InitDogReportScene(struct DogReportScene *scene) {
-    struct Unk020cf098 *record;
+    struct DogSaveData *record;
     NNSG2dBinaryFileHeader *buttonRects;
     void *buttonLayout;
     void *buttonImages;
@@ -103,9 +103,9 @@ void InitDogReportScene(struct DogReportScene *scene) {
 
     request = (s32) &scene->mSavedChoice;
     record = func_0202816c(func_01ffdb08((s16) ((s32 *) request)[1]));
-    entries[0] = &record->mUnk_7d0;
-    entries[1] = &record->mUnk_7d8;
-    entries[2] = &record->mUnk_7e0;
+    entries[0] = &record->mDiscDogRecord;
+    entries[1] = &record->mAgilityRecord;
+    entries[2] = &record->mDogShowRecord;
     scene->mUnk_08 = 0;
     scene->mState = 0;
     scene->mNextState = scene->mState;

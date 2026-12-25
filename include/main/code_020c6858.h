@@ -13,7 +13,7 @@
 struct Unk0207d42cB;
 struct Unk02140fe8;
 struct DogIconImages;
-struct Unk020cf098;
+struct DogSaveData;
 void BuildDogArcPath(char *path, s32 pathSize, s32 breed, s32 variant);
 void *LoadDogAnm(struct Unk0207d42cB **heap, s32 animId);
 NNSG3dResFileHeader *LoadDogShadowModel(struct Unk0207d42cB **heap);
@@ -27,8 +27,8 @@ NNSG3dResFileHeader *LoadDebugColAModel(struct Unk0207d42cB **heap);
 NNSG3dResFileHeader *LoadDebugColBModel(struct Unk0207d42cB **heap);
 s32 LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *image);
 void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogIconImages *image);
-struct Unk020cf098 *LoadNpcDog(s32 *heap, s32 index);
-void LoadKennelDog(struct Unk020cf098 **dog, u8 (**info)[0x13c], s32 *heap, s32 index);
+struct DogSaveData *LoadNpcDog(s32 *heap, s32 index);
+void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 index);
 
 #include "main/code_020c665c.h"
 

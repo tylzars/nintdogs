@@ -348,7 +348,7 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
     u16 *text;
     u32 v4;
     struct DogObject *dog;
-    struct Unk020208f4K *entry;
+    struct Trick *entry;
 
     text = gEmptyFieldTagText;
     v4 = tag;
@@ -357,10 +357,10 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
             text = GetOwnerName();
             break;
         case 0x30002:
-            text = which != 0 ? GetKeyboardText() : func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c))->mUnk_78;
+            text = which != 0 ? GetKeyboardText() : func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c))->mName;
             break;
         case 0x3000d:
-            entry = &(func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))->mUnk_90[data_02159e94->mUnk_11e];
+            entry = &(func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))->mTricks[data_02159e94->mUnk_11e];
             text = entry->mUnk_12;
             break;
         case 0x30005:
@@ -388,7 +388,7 @@ BOOL func_020ec38c(struct Unk0203b934_108 *a0) {
 
     v1 = 0;
     v2 = GetTutorialStage();
-    if (data_02159e7c->mUnk_00 != 0) {
+    if (gFieldSetup->mUnk_00 != 0) {
         return v1;
     }
     if (v2 < 1) {
@@ -481,7 +481,7 @@ BOOL func_020ec38c(struct Unk0203b934_108 *a0) {
 }
 
 void AddStarterItems(void) {
-    struct Unk020cf098 *record;
+    struct DogSaveData *record;
     struct Unk02131554 entry;
 
     record = func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c));
@@ -515,7 +515,7 @@ void AddStarterItems(void) {
     entry.mUnk_00 = 0;
     entry.mUnk_02 = 0;
     AddItem(&entry, 1);
-    switch (record->mUnk_03) {
+    switch (record->mSex) {
         case 1:
             entry.mUnk_00 = 1;
             entry.mUnk_02 = 5;

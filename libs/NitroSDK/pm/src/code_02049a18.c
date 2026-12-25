@@ -80,7 +80,7 @@ void func_0204a34c(struct DogObject *a0) {
         func_02035fd8(a0);
         func_0202f9a0(a0);
     } else {
-        v4 = a0->mUnk_468;
+        v4 = a0->mStateValue;
         if (v4 == 1) {
             func_02051f4c(a0, v2);
         } else if (v4 >= 3) {

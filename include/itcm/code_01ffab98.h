@@ -43,9 +43,9 @@ void func_01ffb044(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2);
 #include "ov006/code_0215c4a4.h"
 
 struct Unk020c93d4;
-struct Unk020c95fcV;
+struct NsbcaAnim;
 struct ItemObject;
-struct Unk020cf098;
+struct DogSaveData;
 
 struct Unk01ffb34cF {
     /* 0 */ u16 mUnk_00;

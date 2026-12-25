@@ -16,7 +16,7 @@ struct ModelObject;
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk020cf098;
+struct DogSaveData;
 struct Unk02006cb4;
 struct KennelTopScene;
 struct ShopDetailScene;
@@ -177,7 +177,7 @@ struct Unk020d5e78E {
 };
 
 struct Unk020d5e78 {
-    /* 000 */ struct Unk020cf098 mUnk_00;
+    /* 000 */ struct DogSaveData mUnk_00;
     /* 85c */ struct Unk020d5e78B mUnk_85c;
     /* 85d */ u8 pad_85d[0x13b];
     /* 998 */ struct Unk020d5e78C mUnk_998;
@@ -324,7 +324,7 @@ struct Unk02159e74B {
     /* 1c */ struct Unk020e565c *mUnk_1c;
     /* 20 */ s16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ struct Unk020cf098 *mUnk_24[3];
+    /* 24 */ struct DogSaveData *mUnk_24[3];
     /* 30 */ struct Unk020d5e78 *mUnk_30;
     /* 34 */ struct CompeFieldArgs *mUnk_34;
     /* 38 */ struct Unk020dcbf0C *mUnk_38;

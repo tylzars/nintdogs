@@ -10451,8 +10451,8 @@ data_0214d670 kind:bss addr:0x0214d670
 data_0214d750 kind:bss addr:0x0214d750
 data_0214d754 kind:bss addr:0x0214d754
 data_0214d758 kind:bss addr:0x0214d758
-data_0214da7c kind:bss addr:0x0214da7c
-data_0214da80 kind:bss addr:0x0214da80
+gMapToolData kind:bss addr:0x0214da7c
+gDogFieldControl kind:bss addr:0x0214da80
 gDogManager kind:bss addr:0x0214da84
 data_0214da88 kind:bss addr:0x0214da88
 data_0214da8c kind:bss addr:0x0214da8c
@@ -10804,9 +10804,9 @@ gSleepState kind:bss addr:0x02159e68
 gBlockExchange kind:bss addr:0x02159e6c
 gForcedColNumber kind:bss addr:0x02159e70
 data_02159e74 kind:bss addr:0x02159e74
-data_02159e78 kind:bss addr:0x02159e78
-data_02159e7c kind:bss addr:0x02159e7c
-data_02159e80 kind:bss addr:0x02159e80
+gField kind:bss addr:0x02159e78
+gFieldSetup kind:bss addr:0x02159e7c
+gWalkData kind:bss addr:0x02159e80
 gBootScreen kind:bss addr:0x02159e84
 data_02159e88 kind:bss addr:0x02159e88
 data_02159e8c kind:bss addr:0x02159e8c

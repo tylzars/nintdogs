@@ -12,7 +12,7 @@ u16 *GetFieldDogNameInsert(s32 tag, s32 a1) {
 
     name = NULL;
     if (tag == 0x30002) {
-        name = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
+        name = func_0202816c(func_01ffdb08(gFieldSetup->mUnk_0e))->mName;
     }
     return name;
 }

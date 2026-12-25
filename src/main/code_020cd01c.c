@@ -68,7 +68,7 @@ s32 func_020cd884(struct ContestRecord *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
     return v1;
 }
 
-void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
+void func_020cd76c(struct DogSaveData *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5) {
     struct ContestRecord *v1;
     s16 i;
     u16 v2;
@@ -83,14 +83,14 @@ void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a
     if (func_020cd884(v1, a1, a3, a4, a5) == 0) {
         return;
     }
-    v1->mDogBreed = a0->mUnk_00;
-    v1->mUnk_02 = a0->mUnk_02;
-    v1->mUnk_03 = a0->mUnk_03;
+    v1->mDogBreed = a0->mBreed;
+    v1->mUnk_02 = a0->mVariant;
+    v1->mUnk_03 = a0->mSex;
     for (i = 0; i < 8; i++) {
         v1->mDogName[i] = 0;
     }
     for (i = 0; i < 7; i++) {
-        v2 = a0->mUnk_78[i];
+        v2 = a0->mName[i];
         if (v2 == 0) {
             break;
         }

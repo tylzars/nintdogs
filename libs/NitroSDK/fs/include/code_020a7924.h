@@ -18,7 +18,7 @@ struct Unk020b89fc;
 struct Unk020c3b7c;
 struct Unk020c93d4;
 struct Unk0213e900;
-struct Unk020c95fcV;
+struct NsbcaAnim;
 struct Unk0213eac0;
 struct Unk0214a3d0;
 struct Unk021555fcB;

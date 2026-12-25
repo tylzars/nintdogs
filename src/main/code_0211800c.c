@@ -24,7 +24,7 @@
 const u32 data_021317dc[4] = {0x646e6168, 0x656c, 0, 0};
 const u32 data_021317ec[4] = {0x6d757264, 0, 0, 0};
 
-static inline struct AnimFrameState *func_0211800c_inline(struct Unk020c95fcV *a0) {
+static inline struct AnimFrameState *func_0211800c_inline(struct NsbcaAnim *a0) {
     return &a0->mUnk_14;
 }
 

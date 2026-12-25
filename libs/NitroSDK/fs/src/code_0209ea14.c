@@ -327,7 +327,7 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
     void *nameText;
     s32 ownedCount;
     s32 dogNumber;
-    struct Unk020cf098 *dog;
+    struct DogSaveData *dog;
     s32 tens;
     s32 rowKind;
     s32 group;
@@ -352,7 +352,7 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
         if (params->mUnk_04 == 4) {
             for (dogNumber = 0; dogNumber < CountDogs(); dogNumber++) {
                 dog = func_0209a238(dogNumber);
-                if (dog && item->mId == dog->mUnk_06) {
+                if (dog && item->mId == dog->mWornItemId) {
                     ownedCount--;
                 }
             }

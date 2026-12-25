@@ -74,9 +74,9 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
     text = 0;
     switch (tag) {
         case 0x30002:
-            dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+            dog = func_01ffdb08(gFieldSetup->mUnk_0e);
             if (dog != 0) {
-                text = func_0202816c(dog)->mUnk_78;
+                text = func_0202816c(dog)->mName;
             }
             break;
         case 0x30006:

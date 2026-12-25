@@ -22,7 +22,7 @@ static inline BOOL GetAgilitySeesawPath(struct Unkov006_0215e870 *obstacle, stru
         placement = func_0200c488(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = (struct Unk0200c488 *) ((u8 *) data_0214da7c->mUnk_18 + (s16) placement->mUnk_20 * (s16) 0x24);
+            *outPath = (struct Unk0200c488 *) ((u8 *) gMapToolData->mUnk_18 + (s16) placement->mUnk_20 * (s16) 0x24);
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -82,24 +82,24 @@ void UpdateDogState1260(struct DogObject *dog) {
     hasPath = GetAgilitySeesawPath(obstacle, &placement, &path);
     if (hasPath) {
         seesawIndex = (s16) obstacle->mUnk_2c;
-        for (i = 0; i < data_0214da7c->mUnk_20[8].mUnk_02; i++) {
+        for (i = 0; i < gMapToolData->mUnk_20[8].mUnk_02; i++) {
             seesawRow = func_0200c488(8, i);
             if (seesawRow != NULL) {
                 rowIndex = seesawRow->mUnk_20;
                 if (obstacle->mUnk_2c == rowIndex) {
                     boardMtx = GetAgilitySeesawMtx((s16) rowIndex);
                     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-                        touchPos = &gDogManager->mUnk_74;
+                        touchPos = &gDogManager->mTouchPos;
                         SetVec3_inline(&boardAxis, boardMtx->mRows[2].x, boardMtx->mRows[2].y, boardMtx->mRows[2].z);
                         VEC_Subtract(&touchPos[1], &dog->mPos, &toTouch);
                         if (touchPos[1].y > 0) {
                             if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-                                dog->mUnk_468 += 0xc8;
+                                dog->mStateValue += 0xc8;
                             } else {
-                                dog->mUnk_468 += 0xa;
+                                dog->mStateValue += 0xa;
                             }
-                            if (dog->mUnk_468 > 0x3e8 - stamina && dog->mUnk_468 < 0x4b0 - stamina) {
-                                dog->mUnk_468 = 0x4b0 - stamina;
+                            if (dog->mStateValue > 0x3e8 - stamina && dog->mStateValue < 0x4b0 - stamina) {
+                                dog->mStateValue = 0x4b0 - stamina;
                             }
                             if (func_02009f28(&boardAxis, &toTouch) != 0) {
                                 isTouchAlongBoard = 1;
@@ -122,10 +122,10 @@ void UpdateDogState1260(struct DogObject *dog) {
                         direction = obstacle->mUnk_34;
                         if (direction == 0) {
                             pointPos =
-                                (Vec3 *) ((s16) (path->mUnk_00 + clampedIndex) * 0x44 + (s32) data_0214da7c->mUnk_1c);
+                                (Vec3 *) ((s16) (path->mUnk_00 + clampedIndex) * 0x44 + (s32) gMapToolData->mUnk_1c);
                         } else if (direction == 1) {
                             pointPos = (Vec3 *) ((s16) (path->mUnk_00 + pointCount - 1 - clampedIndex) * 0x44 +
-                                                 (s32) data_0214da7c->mUnk_1c);
+                                                 (s32) gMapToolData->mUnk_1c);
                         }
                         raised = *pointPos;
                         raised.y += 0xa000;
@@ -148,22 +148,22 @@ void UpdateDogState1260(struct DogObject *dog) {
         dog->mFaceTargetPos.y = dog->mPos.y;
         dog->mFaceTargetPos.z = FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0xa + dog->mPos.z;
         if (isTouchAlongBoard == 0 && isTouchAcross == 0) {
-            dog->mUnk_468 -= 0x14;
-            if (dog->mStep > 1 && dog->mUnk_470 == 0 && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
+            dog->mStateValue -= 0x14;
+            if (dog->mStep > 1 && dog->mStateValue3 == 0 && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
                 isTouched = 1;
             }
         }
-        if (dog->mUnk_468 < 0) {
-            dog->mUnk_468 = 0;
+        if (dog->mStateValue < 0) {
+            dog->mStateValue = 0;
         }
         if (stamina >= 0x3e8) {
             pace = func_02038514(dog, stamina);
         } else {
             AddScaledVec3(func_02028120(dog) << 1, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
-            isTooTired = dog->mStep > 1 && dog->mUnk_468 + stamina <= 0x3e8;
+            isTooTired = dog->mStep > 1 && dog->mStateValue + stamina <= 0x3e8;
             pace = stamina < 0x12c ? 0 : stamina < 0x2bc ? 1 : 2;
         }
-        step = dog->mUnk_46c;
+        step = dog->mStateValue2;
         switch (step) {
             case 0:
                 dogSize = func_02028114(dog);
@@ -171,7 +171,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                 reachedPoint = distance < MUL_FIXED12_ROUNDED(dogSize, 0x4000) ? 1 : 0;
                 if (stamina < 0x3e8) {
                     dog->mLookMode = 5;
-                    dog->mUnk_98 = 6;
+                    dog->mSwingKind = 6;
                 }
                 if (isTouched != 0) {
                     switch (pace) {
@@ -200,20 +200,20 @@ void UpdateDogState1260(struct DogObject *dog) {
                             func_0202686c(dog);
                             break;
                     }
-                    dog->mUnk_46c = 4;
+                    dog->mStateValue2 = 4;
                 } else if (isTouchAcross != 0) {
                     func_0203e5ac(dog, 0, 0);
                     func_02026b9c(dog);
                     dog->mLookMode = 3;
-                    dog->mUnk_46c = 3;
+                    dog->mStateValue2 = 3;
                 } else if (isTooTired != 0) {
                     func_0203e5ac(dog, 0, 0x162);
                     func_0203e5ac(dog, 3, func_02034e44(dog));
                     func_02026b9c(dog);
                     dog->mLookMode = 2;
-                    dog->mUnk_98 = 0;
+                    dog->mSwingKind = 0;
                     dog->mWinkKind = 2;
-                    dog->mUnk_46c = 5;
+                    dog->mStateValue2 = 5;
                 }
                 break;
             case 1:
@@ -246,27 +246,27 @@ void UpdateDogState1260(struct DogObject *dog) {
                             func_0202686c(dog);
                             break;
                     }
-                    dog->mUnk_46c = 4;
-                } else if (isTouchAcross == 0 && (dog->mUnk_46c = step - 1) == 0) {
+                    dog->mStateValue2 = 4;
+                } else if (isTouchAcross == 0 && (dog->mStateValue2 = step - 1) == 0) {
                     func_0203e5ac(dog, 0, 0x11);
                     func_020266e8(dog);
                     dog->mLookMode = 0;
                 }
                 break;
             case 4:
-                dog->mMoveTargetPos = gDogManager->mUnk_74;
+                dog->mMoveTargetPos = gDogManager->mTouchPos;
                 func_0203910c(dog);
                 func_02037130(dog, 0x310);
                 if (isTouchAcross != 0) {
                     func_0203e5ac(dog, 0, 0);
                     func_02026b9c(dog);
                     dog->mLookMode = 3;
-                    dog->mUnk_46c = 3;
+                    dog->mStateValue2 = 3;
                 } else if (isTouchAlongBoard != 0) {
                     func_0203e5ac(dog, 0, 0x11);
                     func_020266e8(dog);
                     dog->mLookMode = 0;
-                    dog->mUnk_46c = 0;
+                    dog->mStateValue2 = 0;
                 }
                 break;
             case 5:
@@ -291,7 +291,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             func_0203e5ac(dog, 3, 0);
                             func_02026b9c(dog);
                             dog->mLookMode = 3;
-                            dog->mUnk_98 = 6;
+                            dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
                             break;
                         case 1:
@@ -299,7 +299,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             func_0203e5ac(dog, 3, 0);
                             func_02026b9c(dog);
                             dog->mLookMode = 5;
-                            dog->mUnk_98 = 6;
+                            dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
                             break;
                         case 2:
@@ -307,7 +307,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             func_0203e5ac(dog, 3, 0);
                             func_02026b9c(dog);
                             dog->mLookMode = 5;
-                            dog->mUnk_98 = 6;
+                            dog->mSwingKind = 6;
                             dog->mWinkKind = 2;
                             break;
                         case 3:
@@ -315,7 +315,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             func_0203e5ac(dog, 3, func_02034e44(dog));
                             func_02026b9c(dog);
                             dog->mLookMode = 2;
-                            dog->mUnk_98 = 0;
+                            dog->mSwingKind = 0;
                             dog->mWinkKind = 2;
                             break;
                     }
@@ -348,13 +348,13 @@ void UpdateDogState1260(struct DogObject *dog) {
                             break;
                     }
                     func_0203e5ac(dog, 3, 0);
-                    dog->mUnk_46c = 4;
+                    dog->mStateValue2 = 4;
                 } else if (isTooTired == 0) {
                     func_0203e5ac(dog, 0, 0x11);
                     func_0203e5ac(dog, 3, 0);
                     func_020266e8(dog);
                     dog->mLookMode = 0;
-                    dog->mUnk_46c = 0;
+                    dog->mStateValue2 = 0;
                 }
                 break;
             case 6:
@@ -362,7 +362,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                     func_0203e5ac(dog, 0, 0x14);
                     func_02026928(dog);
                     dog->mLookMode = 0;
-                    dog->mUnk_46c = PickRandomBelow_inline(2) + 7;
+                    dog->mStateValue2 = PickRandomBelow_inline(2) + 7;
                 }
                 break;
             case 7:
@@ -388,14 +388,14 @@ void UpdateDogState1260(struct DogObject *dog) {
         }
     }
     func_02029248(dog);
-    if (dog->mUnk_470 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mUnk_2c) != 0) {
-        dog->mUnk_470 = 1;
+    if (dog->mStateValue3 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mUnk_2c) != 0) {
+        dog->mStateValue3 = 1;
         func_02027dd8(dog, 2, 0x1e);
         if (stamina < PickRandomBelow_inline(0x7d0)) {
             func_0203e5ac(dog, 0, (s16) (PickRandomBelow_inline(2) + 0xc3));
             func_02026c14(dog);
             dog->mLookMode = 0;
-            dog->mUnk_46c = 6;
+            dog->mStateValue2 = 6;
         }
     }
     if (func_02026db0(dog, seesawIndex) != 0) {
@@ -413,29 +413,29 @@ void UpdateDogState1260(struct DogObject *dog) {
         case 3:
             break;
         case 1:
-            if (dog->mStep >= path->mUnk_02 && dog->mUnk_470 != 0) {
-                gDogManager->mUnk_2e = AGILITY_RESULT_SEESAW_PASSED;
+            if (dog->mStep >= path->mUnk_02 && dog->mStateValue3 != 0) {
+                gDogManager->mObstacleResult = AGILITY_RESULT_SEESAW_PASSED;
                 streakManager = gDogManager;
-                streakManager->mUnk_2c++;
-                if (streakManager->mUnk_2c >= 5) {
+                streakManager->mClearStreak++;
+                if (streakManager->mClearStreak >= 5) {
                     SetAgPointBg(3);
                 } else {
                     SetAgPointBg(2);
                 }
             } else {
-                gDogManager->mUnk_2e = AGILITY_RESULT_SEESAW_FAILED;
-                gDogManager->mUnk_2c = 0;
+                gDogManager->mObstacleResult = AGILITY_RESULT_SEESAW_FAILED;
+                gDogManager->mClearStreak = 0;
                 SetAgPointBg(1);
             }
             break;
         case 2:
-            gDogManager->mUnk_2e = AGILITY_RESULT_SEESAW_FAILED;
-            gDogManager->mUnk_2c = 0;
+            gDogManager->mObstacleResult = AGILITY_RESULT_SEESAW_FAILED;
+            gDogManager->mClearStreak = 0;
             SetAgPointBg(1);
             break;
         case 4:
-            gDogManager->mUnk_2e = AGILITY_RESULT_WRONG_ORDER;
-            gDogManager->mUnk_2c = 0;
+            gDogManager->mObstacleResult = AGILITY_RESULT_WRONG_ORDER;
+            gDogManager->mClearStreak = 0;
             SetAgPointBg(1);
             break;
     }

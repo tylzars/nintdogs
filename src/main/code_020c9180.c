@@ -50,22 +50,22 @@ static inline s32 GetAnmFrameCount(const struct Unk020c95fcX *resource) {
     return resource->mUnk_04 << 0xc;
 }
 
-void SetNsbcaAnim(struct Unk020c95fcV *anim, void *resource) {
+void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
     u32 i;
     s32 frames;
 
-    if (resource != NULL && anim->mUnk_10 != NULL) {
-        NNS_G3dRenderObjRemoveAnmObj(anim->mUnk_0c, anim->mUnk_10);
-        NNS_G3dAnmObjInit(anim->mUnk_10, resource, anim->mUnk_0c->mResMdl, NULL);
-        for (i = 0; i < anim->mUnk_10->mNumMapData; i++) {
-            if ((anim->mUnk_00 & (1 << i)) != 0) {
-                anim->mUnk_10->mMapData[i] |= 0x100;
+    if (resource != NULL && anim->mAnmObj != NULL) {
+        NNS_G3dRenderObjRemoveAnmObj(anim->mRenderObj, anim->mAnmObj);
+        NNS_G3dAnmObjInit(anim->mAnmObj, resource, anim->mRenderObj->mResMdl, NULL);
+        for (i = 0; i < anim->mAnmObj->mNumMapData; i++) {
+            if ((anim->mNodeMask & (1 << i)) != 0) {
+                anim->mAnmObj->mMapData[i] |= 0x100;
             } else {
-                anim->mUnk_10->mMapData[i] &= ~0x100;
+                anim->mAnmObj->mMapData[i] &= ~0x100;
             }
         }
-        NNS_G3dRenderObjAddAnmObj(anim->mUnk_0c, anim->mUnk_10);
-        frames = GetAnmFrameCount(anim->mUnk_10->mResAnm);
+        NNS_G3dRenderObjAddAnmObj(anim->mRenderObj, anim->mAnmObj);
+        frames = GetAnmFrameCount(anim->mAnmObj->mResAnm);
         anim->mUnk_14.mUnk_00 = 0;
         anim->mUnk_14.mUnk_01 = 0;
         anim->mUnk_14.mUnk_02 = 0;

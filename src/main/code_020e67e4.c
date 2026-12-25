@@ -101,7 +101,7 @@ void FinishDogShow(struct DogShowModeWork *work) {
     s16 secondTotal;
     s16 thirdTotal;
 
-    penalty = (0x2710 - func_02027f68(func_01ffdb08(data_02159e7c->mUnk_0e), 7)) * 0xa;
+    penalty = (0x2710 - func_02027f68(func_01ffdb08(gFieldSetup->mUnk_0e), 7)) * 0xa;
     judge = 0;
     do {
         divisor = 0x1f4;
@@ -182,7 +182,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             work->mStateFrames = 0;
             control = data_02159e94;
             control->mUnk_20 |= 2;
-            func_020a5c0c(data_02159e7c->mUnk_0e);
+            func_020a5c0c(gFieldSetup->mUnk_0e);
             StartDogShowRound(work);
             return;
         case 0x803:
@@ -193,7 +193,7 @@ void UpdateDogShowModeWork(struct DogShowModeWork *work) {
             if (work->mStateFrames < 0x78) {
                 return;
             }
-            dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+            dog = func_01ffdb08(gFieldSetup->mUnk_0e);
             work->mState = 0x805;
             work->mStateFrames = 0;
             ShowDsRoundEnd();

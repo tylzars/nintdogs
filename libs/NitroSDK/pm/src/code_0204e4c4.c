@@ -63,7 +63,7 @@ s32 func_0204e704(struct DogObject *a0, struct DogObject *a1) {
 static inline s32 func_0204e4c4_inline2(struct DogObject *a0, struct DogObject *a1) {
     func_02035fd8(a0);
     if (func_02039268(a0) == 0 && a1) {
-        a0->mUnk_8a = func_020276f8(a1);
+        a0->mOtherDogIndex = func_020276f8(a1);
         func_0203e5e8(a0, 0x303);
         return 1;
     }

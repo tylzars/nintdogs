@@ -120,7 +120,7 @@ s32 func_0209a2c8(s32 a0) {
     v1 = 0;
     v2 = -1;
     do {
-        for (v2++; v2 < 3 && GetDog(v2)->mUnk_00 == 0xffff; v2++) {
+        for (v2++; v2 < 3 && GetDog(v2)->mBreed == 0xffff; v2++) {
         }
     } while (v1++ < a0);
     if (v2 >= 3) {
@@ -129,8 +129,8 @@ s32 func_0209a2c8(s32 a0) {
     return v2;
 }
 
-struct Unk020cf098 *func_0209a238(s32 a0) {
-    struct Unk020cf098 *v1;
+struct DogSaveData *func_0209a238(s32 a0) {
+    struct DogSaveData *v1;
     s16 v2;
     s16 v3;
 
@@ -138,7 +138,7 @@ struct Unk020cf098 *func_0209a238(s32 a0) {
     v2 = 0;
     v3 = -1;
     do {
-        for (v3++; v3 < 3 && GetDog(v3)->mUnk_00 == 0xffff; v3++) {
+        for (v3++; v3 < 3 && GetDog(v3)->mBreed == 0xffff; v3++) {
         }
     } while (v2++ < a0);
     if (v3 >= 3) {
@@ -157,7 +157,7 @@ s32 func_0209a1b8(s32 a0) {
     v1 = 0;
     v2 = -1;
     do {
-        for (v2++; v2 < 5 && func_020ce084(v2)->mUnk_00 == 0xffff; v2++) {
+        for (v2++; v2 < 5 && func_020ce084(v2)->mBreed == 0xffff; v2++) {
         }
     } while (v1++ < a0);
     if (v2 >= 5) {
@@ -166,8 +166,8 @@ s32 func_0209a1b8(s32 a0) {
     return v2;
 }
 
-struct Unk020cf098 *func_0209a128(s32 a0) {
-    struct Unk020cf098 *v1;
+struct DogSaveData *func_0209a128(s32 a0) {
+    struct DogSaveData *v1;
     s16 v2;
     s16 v3;
 
@@ -175,7 +175,7 @@ struct Unk020cf098 *func_0209a128(s32 a0) {
     v2 = 0;
     v3 = -1;
     do {
-        for (v3++; v3 < 5 && func_020ce084(v3)->mUnk_00 == 0xffff; v3++) {
+        for (v3++; v3 < 5 && func_020ce084(v3)->mBreed == 0xffff; v3++) {
         }
     } while (v2++ < a0);
     if (v3 >= 5) {

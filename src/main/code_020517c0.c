@@ -58,7 +58,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                             if (!v11) {
                                 return 0;
                             }
-                            a0->mUnk_484 = func_02027884(a0, v11);
+                            a0->mEventValue = func_02027884(a0, v11);
                             func_0203e5e8(a0, 0x295);
                             return 1;
                         case 1:

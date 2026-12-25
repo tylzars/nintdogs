@@ -95,12 +95,12 @@ void InitHomeScene(struct HomeScene *homeScene) {
     s32 v18;
     void *v23;
     void *v24;
-    struct Unk020cf098 *v25;
+    struct DogSaveData *v25;
     s32 v26;
     s32 v30;
     struct TouchButton *v27;
     void *v31;
-    struct Unk020cf098 *v32;
+    struct DogSaveData *v32;
     s32 v33;
 
     unlock = &homeScene->mStatus;
@@ -187,7 +187,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
         v31 = func_01ffdb08((s16) v26);
         if (v31 != 0) {
             v32 = func_0202816c(v31);
-            if (v32->mUnk_78[0] != 0) {
+            if (v32->mName[0] != 0) {
                 if (IsOwnDog(v32) != 0) {
                     v30 = 1;
                 } else if (v32->mUnk_640.mUnk_00 != 0xffff || v32->mUnk_640.mUnk_04 != 0xffff) {

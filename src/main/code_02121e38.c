@@ -65,7 +65,7 @@ struct SceneHandlers gDogInfoSceneHandlers = {0,
 void InitDogInfoScene(struct DogInfoScene *scene) {
     s32 i;
     void *dog;
-    struct Unk020cf098 *record;
+    struct DogSaveData *record;
     NNSG2dBinaryFileHeader *buttonRects;
     void *buttonLayout;
     void *buttonImages;
@@ -96,11 +96,11 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
         ClearTextBoxByKey(0, gDogInfoBoxIds[i]);
         switch (i) {
             case 0:
-                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], record->mUnk_78);
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], record->mName);
                 break;
             case 1:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_24, record->mUnk_00 + 0x2396, NULL));
+                             func_020cbbe8(data_02159e30->mUnk_24, record->mBreed + 0x2396, NULL));
                 break;
             case 2:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],

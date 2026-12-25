@@ -49,7 +49,7 @@ static inline s32 UpdateDogLearnedPose_inline(struct DogObject *dog, s32 state) 
         if (func_0202df7c(dog) != 0) {
             SetTutorialDogAction(3);
         }
-        SetLearnedTrick(dog->mDogIndex, dog->mUnk_f6);
+        SetLearnedTrick(dog->mDogIndex, dog->mLessonTrickIndex);
         func_02028fd4(dog, 0x57, 1);
         func_0203e5e8(dog, state);
         return 1;

@@ -94,14 +94,14 @@ void func_ov006_021637fc(struct DogObject *a0) {
 
 void func_ov006_021637c8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_0202674c(a0);
     func_02025ba0(a0);
 }
 
 void func_ov006_0216377c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
-    a0->mUnk_98 = 6;
+    a0->mSwingKind = 6;
     func_020266e8(a0);
     func_02025ba0(a0);
     a0->mCollisionMask &= ~1;
@@ -117,7 +117,7 @@ void func_ov006_02163748(struct DogObject *a0) {
 
 void func_ov006_02163714(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_0202674c(a0);
     func_02025ba0(a0);
 }
@@ -126,7 +126,7 @@ void func_ov006_021636b8(struct DogObject *a0) {
     u8 *v1;
 
     a0->mNextAnimIds[0] = 0x11;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     a0->mGravity = -0x290;
     func_020266e8(a0);
     func_02025424(a0);
@@ -138,7 +138,7 @@ void func_ov006_021636b8(struct DogObject *a0) {
 void func_ov006_02163678(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0;
     a0->mWinkKind = 2;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02026b9c(a0);
     func_02025424(a0);
 }
@@ -149,7 +149,7 @@ void func_ov006_02163634(struct DogObject *a0) {
     func_020266e8(a0);
     func_020253c8(a0);
     a0->mStep = 1;
-    a0->mUnk_474 = -1;
+    a0->mStateValue4 = -1;
 }
 
 void func_ov006_02163600(struct DogObject *a0) {
@@ -255,7 +255,7 @@ void func_ov006_02163050(void) {
         v15 = func_01ffdb08((s16) v4);
         if (v15 != 0) {
             func_02027658(v15, &b32);
-            v16 = data_02159e78;
+            v16 = gField;
             b16.mOffsetX = b32.x * 0x84 / v16->mUnk_0c + 0x80;
             v17 = gAgiMap;
             v18 = b32.z * 0x64 / v16->mUnk_0c + 0x60;
@@ -350,7 +350,7 @@ void func_ov006_02162b8c(void) {
     struct Unkov006_0215e870 *v20;
     s32 v21;
 
-    v5 = data_0214da7c->mUnk_20[9].mUnk_02;
+    v5 = gMapToolData->mUnk_20[9].mUnk_02;
     gAgiMap->mUnk_00 = 0;
     for (v1 = 0; v1 < 0x14; v1++) {
         gAgiMap->mUnk_01[v1][0] = 0;
@@ -382,8 +382,8 @@ void func_ov006_02162b8c(void) {
                 if (v18 == 3 && v20->mUnk_24 == 1) {
                     gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = 1 - gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13];
                 }
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mUnk_08.x * 0x84 / data_02159e78->mUnk_0c + 0x80;
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mUnk_08.z * 0x64 / data_02159e78->mUnk_0c + 0x60;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mUnk_08.x * 0x84 / gField->mUnk_0c + 0x80;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mUnk_08.z * 0x64 / gField->mUnk_0c + 0x60;
                 switch (v18) {
                     case 1:
                         v21 = 0;

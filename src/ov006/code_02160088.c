@@ -280,23 +280,23 @@ s32 GetAgilityObstacleRadius(s32 kind, s32 isWide) {
 }
 
 s32 GetAgilityObstacleResult(void) {
-    return gDogManager->mUnk_30;
+    return gDogManager->mLastObstacleResult;
 }
 
 s32 GetAgilityObstacleCount(void) {
-    return gDogManager->mUnk_32;
+    return gDogManager->mObstacleCount;
 }
 
 s32 GetAgilityStartedOrder(void) {
-    return gDogManager->mUnk_34;
+    return gDogManager->mStartedOrder;
 }
 
 s32 GetAgilityStartedKind(void) {
-    return gDogManager->mUnk_36;
+    return gDogManager->mStartedKind;
 }
 
 void GetAgilityTouchPos(Vec3 *outPos) {
-    *outPos = gDogManager->mUnk_74;
+    *outPos = gDogManager->mTouchPos;
 }
 
 s32 GetAgilityTimeLimit(void) {
@@ -305,7 +305,7 @@ s32 GetAgilityTimeLimit(void) {
     s32 dogClass;
 
     limits = func_0200c488(0x11, 0);
-    dog = func_01ffdb08(gDogManager->mUnk_06);
+    dog = func_01ffdb08(gDogManager->mOwnDogIndex);
     if (limits && dog != NULL) {
         dogClass = func_02038060(dog);
         switch (dogClass) {
@@ -328,8 +328,8 @@ void PlaceAgilityTouchEmitter(struct Unk02081174 *emitter) {
         return;
     }
     dogManager = gDogManager;
-    touchPos = &dogManager->mUnk_8c;
-    emitter->mUnk_20.x = dogManager->mUnk_8c.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    touchPos = &dogManager->mTouchFloorPos;
+    emitter->mUnk_20.x = dogManager->mTouchFloorPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
     emitter->mUnk_20.y = touchPos->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
     emitter->mUnk_20.z = touchPos->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
 }

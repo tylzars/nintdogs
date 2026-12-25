@@ -26,7 +26,7 @@ void func_02015910(struct DogObject *a0);
 void func_02015a0c(struct DogObject *a0);
 void func_02015b08(struct DogObject *a0);
 
-struct Unk020cf098;
+struct DogSaveData;
 struct Unk0202812cC;
 
 extern struct Unk02139a24 data_02139a24;
@@ -555,8 +555,8 @@ s32 func_020207bc(struct DogObject *a0);
 s32 func_02020814(struct DogObject *a0);
 s32 func_02020884(struct DogObject *a0);
 
-extern struct Unk0214da7c *data_0214da7c;
-extern struct Unk0203b934_108 *data_0214da80;
+extern struct Unk0214da7c *gMapToolData;
+extern struct Unk0203b934_108 *gDogFieldControl;
 extern struct DogManager *gDogManager;
 
 static inline u16 PickRandomBelow_inline(u16 limit) {

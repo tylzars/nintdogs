@@ -103,7 +103,7 @@ void func_0204dd00(struct DogObject *a0, void *a1, s32 a2, s32 a3, s32 a4) {
     v9 = func_02036874(a0, &a0->mLookTargetPos);
     if (a0->mStep) {
         v10 = func_0204dd00_inline3(a0);
-        if (!a0->mUnk_a1) {
+        if (!a0->mTurnKind) {
             if (a4) {
                 if (!func_0204dd00_inline2(a0, a1)) {
                     func_0203e5ac(a0, 0, 0x88);

@@ -61,7 +61,7 @@ void func_0204c448(struct DogObject *a0, s32 a1, s32 a2) {
         func_02027644(v3, &a0->mFaceTargetPos);
         v4 = a0->mPos.x;
         v5 = a0->mPos.z;
-        v6 = data_02159e78->mUnk_0c;
+        v6 = gField->mUnk_0c;
         v7 = MUL_FIXED12_ROUNDED(v6, v6);
         v9 = b0.x - v4;
         v8 = b0.z - v5;
@@ -120,7 +120,7 @@ void func_0204c448(struct DogObject *a0, s32 a1, s32 a2) {
         if (!v3) {
             return;
         }
-        a0->mUnk_8a = func_020276f8(v3);
+        a0->mOtherDogIndex = func_020276f8(v3);
         func_0203e5e8(a0, 0x302);
         return;
     }
@@ -136,7 +136,7 @@ void func_0204c448(struct DogObject *a0, s32 a1, s32 a2) {
         if (!v3) {
             return;
         }
-        a0->mUnk_8a = func_020276f8(v3);
+        a0->mOtherDogIndex = func_020276f8(v3);
         func_0203e5e8(a0, 0x302);
         return;
     }

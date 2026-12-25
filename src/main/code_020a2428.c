@@ -83,10 +83,10 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     u16 *firstHeading;
     u16 *secondHeading;
     s32 homeSlot;
-    struct Unk020cf098 *homeDog;
+    struct DogSaveData *homeDog;
     struct DogName *hotelName;
     s32 hotelSlot;
-    struct Unk020cf098 *hotelDog;
+    struct DogSaveData *hotelDog;
     u8 homeFill[2];
     u8 hotelFill[2];
 
@@ -210,7 +210,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     for (homeSlot = 0; homeSlot < 3; homeSlot++) {
         homeDog = func_0209a238(homeSlot);
         if (homeDog != NULL) {
-            MIi_CpuCopy16(&homeDog->mUnk_78, homeName, 0x10);
+            MIi_CpuCopy16(&homeDog->mName, homeName, 0x10);
         } else {
             *(u16 *) homeFill = 0;
             MIi_CpuClear16(*(u16 *) homeFill, homeName, 0x10);
@@ -221,7 +221,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
         hotelDog = func_0209a128(hotelSlot);
         if (hotelDog != NULL) {
-            MIi_CpuCopy16(hotelDog->mUnk_78, hotelName, 0x10);
+            MIi_CpuCopy16(hotelDog->mName, hotelName, 0x10);
         } else {
             *(u16 *) hotelFill = 0;
             MIi_CpuClear16(*(u16 *) hotelFill, hotelName, 0x10);
@@ -275,7 +275,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
     s32 flashHotel;
     s32 askSource;
     s32 askAction;
-    struct Unk020cf098 *homeDog;
+    struct DogSaveData *homeDog;
     s32 messageId;
     s32 answer;
     s32 yesAction;

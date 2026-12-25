@@ -9,7 +9,7 @@ struct View3d;
 struct NNSG3dRS;
 struct Unk0207d42cB;
 struct DogSoundEmitter;
-struct Unk020cf098;
+struct DogSaveData;
 struct Unk020c7c48W;
 struct LightNode;
 struct DogViewerModel;
@@ -29,7 +29,7 @@ struct DogViewerModel {
 struct DogViewer {
     /* 000 */ struct View3d *mView3d;
     /* 004 */ struct Unk020c7c48W *mDogLoader;
-    /* 008 */ struct Unk020cf098 mDog;
+    /* 008 */ struct DogSaveData mDog;
     /* 864 */ u16 mAnimIndex;
     /* 866 */ s16 mSoundSlot;
     /* 868 */ s16 mPrevSoundSlot;

@@ -113,13 +113,13 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
     s32 rectIndex;
     s32 firstCanPress;
     void *firstDog;
-    struct Unk020cf098 *firstData;
+    struct DogSaveData *firstData;
     s32 secondCanPress;
     void *secondDog;
-    struct Unk020cf098 *secondData;
+    struct DogSaveData *secondData;
     s32 thirdCanPress;
     void *thirdDog;
-    struct Unk020cf098 *thirdData;
+    struct DogSaveData *thirdData;
 
     home->mStatus.mResult = 0;
     if (gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
@@ -183,7 +183,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 firstDog = func_01ffdb08(firstCanPress);
                 if (firstDog != 0) {
                     firstData = func_0202816c(firstDog);
-                    if (firstData->mUnk_78[0] != 0) {
+                    if (firstData->mName[0] != 0) {
                         if (IsOwnDog(firstData) != 0) {
                             firstCanPress = 1;
                         } else if (firstData->mUnk_640.mUnk_00 != 0xffff || firstData->mUnk_640.mUnk_04 != 0xffff) {
@@ -202,7 +202,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 secondDog = func_01ffdb08(1);
                 if (secondDog != 0) {
                     secondData = func_0202816c(secondDog);
-                    if (secondData->mUnk_78[0] != 0) {
+                    if (secondData->mName[0] != 0) {
                         if (IsOwnDog(secondData) != 0) {
                             secondCanPress = 1;
                         } else if (secondData->mUnk_640.mUnk_00 != 0xffff || secondData->mUnk_640.mUnk_04 != 0xffff) {
@@ -221,7 +221,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 thirdDog = func_01ffdb08(2);
                 if (thirdDog != 0) {
                     thirdData = func_0202816c(thirdDog);
-                    if (thirdData->mUnk_78[0] != 0) {
+                    if (thirdData->mName[0] != 0) {
                         if (IsOwnDog(thirdData) != 0) {
                             thirdCanPress = 1;
                         } else if (thirdData->mUnk_640.mUnk_00 != 0xffff || thirdData->mUnk_640.mUnk_04 != 0xffff) {

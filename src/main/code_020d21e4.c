@@ -397,7 +397,7 @@ static inline u16 ComputeSeedRandom(s32 random, u16 range) {
     return (u32) (range * (u16) random) >> 0x10;
 }
 
-void InitRandomDog(struct Unk020cf098 *dog, s32 *seed, s32 breed) {
+void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed) {
     s32 random;
     s32 bitRandom;
     s16 statIndex;
@@ -410,49 +410,49 @@ void InitRandomDog(struct Unk020cf098 *dog, s32 *seed, s32 breed) {
 
     fill = 0;
     MIi_CpuClear16(fill, dog, 0x85c);
-    dog->mUnk_00 = breed;
+    dog->mBreed = breed;
     random = *seed * 0x10dcd + 1;
     *seed = random;
-    dog->mUnk_02 = ComputeSeedRandom(random, ((struct Unk020d2394Y *) data_02130384)[breed].mUnk_08);
+    dog->mVariant = ComputeSeedRandom(random, ((struct Unk020d2394Y *) data_02130384)[breed].mUnk_08);
     bitRandom = *seed * 0x10dcd + 1;
     *seed = bitRandom;
-    dog->mUnk_03 = (u32) (bitRandom << 0x10) >> 0x1f;
+    dog->mSex = (u32) (bitRandom << 0x10) >> 0x1f;
     dog->mUnk_04 = 0x100;
-    dog->mUnk_64e = 0;
-    dog->mUnk_06 = -1;
-    func_020444b8(&dog->mUnk_08, &dog->mUnk_0c, seed, dog->mUnk_00);
+    dog->mPoints = 0;
+    dog->mWornItemId = -1;
+    func_020444b8(&dog->mScale, &dog->mBodySize, seed, dog->mBreed);
     for (statIndex = 0; statIndex < 4; statIndex++) {
-        stat = func_02044384(seed, dog->mUnk_00, statIndex);
-        dog->mUnk_10[statIndex] = stat;
+        stat = func_02044384(seed, dog->mBreed, statIndex);
+        dog->mTraits[statIndex] = stat;
     }
     for (paramIndex = 0; paramIndex < 0x12; paramIndex++) {
-        param = func_02044340(seed, dog->mUnk_00, paramIndex);
-        dog->mUnk_18[paramIndex] = param;
+        param = func_02044340(seed, dog->mBreed, paramIndex);
+        dog->mStats[paramIndex] = param;
     }
-    func_02044158(seed, dog->mUnk_00, dog->mUnk_03, dog->mUnk_3c, &dog->mUnk_74);
+    func_02044158(seed, dog->mBreed, dog->mSex, dog->mDriftStatBases, &dog->mUnk_74);
     for (copyIndex = 0; copyIndex < 0xa; copyIndex++) {
-        dog->mUnk_50[copyIndex] = dog->mUnk_3c[copyIndex];
+        dog->mDriftStats[copyIndex] = dog->mDriftStatBases[copyIndex];
     }
-    dog->mUnk_50[10] = func_020419ec(dog);
-    dog->mUnk_66 = func_0208a7b8(dog->mUnk_00, 0);
-    dog->mUnk_68 = 1;
-    dog->mUnk_6a = 0;
-    dog->mUnk_6c = 1;
+    dog->mDriftStats[10] = func_020419ec(dog);
+    dog->mUnk_66 = func_0208a7b8(dog->mBreed, 0);
+    dog->mDiscDogClass = 1;
+    dog->mAgilityClass = 0;
+    dog->mDogShowClass = 1;
     lastRandom = *seed * 0x10dcd + 1;
     *seed = lastRandom;
-    dog->mUnk_6f = (u16) ((u32) (lastRandom << 0x10) >> 0x1f) + 3;
+    dog->mLessonMax = (u16) ((u32) (lastRandom << 0x10) >> 0x1f) + 3;
     dog->mUnk_70 = -1;
     dog->mUnk_72 = 0;
-    dog->mUnk_76 = 0x32;
-    dog->mUnk_7d0.mUnk_00 = -1;
-    dog->mUnk_7d0.mUnk_02 = 0;
-    dog->mUnk_7d0.mUnk_04 = 0;
-    dog->mUnk_7d8.mUnk_00 = -1;
-    dog->mUnk_7d8.mUnk_02 = 0;
-    dog->mUnk_7d8.mUnk_04 = 0;
-    dog->mUnk_7e0.mUnk_00 = -1;
-    dog->mUnk_7e0.mUnk_02 = 0;
-    dog->mUnk_7e0.mUnk_04 = 0;
+    dog->mWalkStepMax = 0x32;
+    dog->mDiscDogRecord.mUnk_00 = -1;
+    dog->mDiscDogRecord.mUnk_02 = 0;
+    dog->mDiscDogRecord.mUnk_04 = 0;
+    dog->mAgilityRecord.mUnk_00 = -1;
+    dog->mAgilityRecord.mUnk_02 = 0;
+    dog->mAgilityRecord.mUnk_04 = 0;
+    dog->mDogShowRecord.mUnk_00 = -1;
+    dog->mDogShowRecord.mUnk_02 = 0;
+    dog->mDogShowRecord.mUnk_04 = 0;
 }
 
 void InitOwnerProfile(struct OwnerProfile *profile) {

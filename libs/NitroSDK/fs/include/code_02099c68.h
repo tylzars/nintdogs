@@ -15,12 +15,12 @@ void *func_02099ff0(s32 a0);
 void func_02099d3c(u8 *a0, u16 *a1);
 s32 func_02099c68(void);
 
-struct Unk020cf098;
+struct DogSaveData;
 s32 func_0209a348(struct ItemEntry *a0);
 s32 func_0209a2c8(s32 a0);
-struct Unk020cf098 *func_0209a238(s32 a0);
+struct DogSaveData *func_0209a238(s32 a0);
 s32 func_0209a1b8(s32 a0);
-struct Unk020cf098 *func_0209a128(s32 a0);
+struct DogSaveData *func_0209a128(s32 a0);
 s32 func_0209a094(s32 a0);
 
 s32 func_0209a558(struct ItemEntry *a0, s32 a1, s32 a2);

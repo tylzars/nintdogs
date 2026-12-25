@@ -8,7 +8,7 @@ struct MessageWindow;
 struct SaveArea;
 struct OwnerProfile;
 struct Unk020d2394Y;
-struct Unk020cf098;
+struct DogSaveData;
 struct SaveEntry;
 struct OverlayEntry;
 struct Unk02085e88;
@@ -78,7 +78,7 @@ extern struct Unk02085e88 *gFont;
 extern s32 gIsSleeping;
 
 void InitOwnerProfile(struct OwnerProfile *profile);
-void InitRandomDog(struct Unk020cf098 *dog, s32 *seed, s32 breed);
+void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed);
 s32 UpdateSaveQueue(s32 noWait);
 void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(void *), void *callbackArg);
 struct SaveArea *GetSaveBlock(s32 kind, s32 index);

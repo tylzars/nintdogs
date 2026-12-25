@@ -578,7 +578,7 @@ void func_020b410c(struct Unk020b8774B *a0, s32 a1) {
     a0->mUnk_00.y = data_02155630;
     v5 = a0->mUnk_00.z;
     v6 = a0->mUnk_00.x;
-    v7 = data_02159e78->mUnk_0c;
+    v7 = gField->mUnk_0c;
     if (FX_Sqrt(MUL_FIXED12_ROUNDED(v6, v6) + MUL_FIXED12_ROUNDED(v5, v5)) > v7) {
         if (a0->mUnk_00.y < 0x8000) {
             a0->mUnk_00.y = 0x8000;
@@ -720,7 +720,7 @@ void func_020b3cd8(void *a0, s32 a1, struct ItemObject *a2, s32 a3) {
     b56.x = 0;
     b56.y = 0;
     b56.z = 0;
-    func_020b780c(&b20, &b56, data_02159e78->mUnk_0c, 0, v2);
+    func_020b780c(&b20, &b56, gField->mUnk_0c, 0, v2);
     b20.y = data_02155624;
     func_02027658(v1, &b32);
     v3 = &b44;
@@ -1155,7 +1155,7 @@ void func_020b2e1c(struct Unk020b8774B *a0, u16 a1) {
     b4.x = 0;
     b4.y = 0;
     b4.z = 0;
-    func_020b780c(&a0->mUnk_00, &b4, data_02159e78->mUnk_0c, 0, a1);
+    func_020b780c(&a0->mUnk_00, &b4, gField->mUnk_0c, 0, a1);
     a0->mUnk_00.y = 0x14000;
     v1 = a0->mUnk_00.z;
     a0->mUnk_0c.x = -a0->mUnk_00.x;
@@ -1173,7 +1173,7 @@ void func_020b2da0(struct Unk020b8774B *a0, u16 a1) {
     b4.x = 0;
     b4.y = 0;
     b4.z = 0;
-    func_020b780c(&a0->mUnk_00, &b4, data_02159e78->mUnk_0c, 0, a1);
+    func_020b780c(&a0->mUnk_00, &b4, gField->mUnk_0c, 0, a1);
     a0->mUnk_00.y = 0x1e000;
     a0->mUnk_0c.x = 0;
     a0->mUnk_0c.y = 0;

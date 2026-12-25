@@ -219,7 +219,7 @@ s32 func_020464a0(void *a0) {
 }
 
 void func_02046464(struct DogObject *a0) {
-    a0->mUnk_12e = 0x8000;
+    a0->mHeadTwistAngle = 0x8000;
     if (func_020466b0(a0, 0, 1) != 0) {
         return;
     }
@@ -227,7 +227,7 @@ void func_02046464(struct DogObject *a0) {
 }
 
 void func_02046428(struct DogObject *a0) {
-    a0->mUnk_12e = 0x8000;
+    a0->mHeadTwistAngle = 0x8000;
     if (func_020466b0(a0, 1, 1) != 0) {
         return;
     }
@@ -257,7 +257,7 @@ void func_02046388(struct DogObject *a0) {
 void func_020462bc(struct DogObject *a0) {
     u16 v3;
 
-    a0->mUnk_12e = 0x5000;
+    a0->mHeadTwistAngle = 0x5000;
     if (func_020466b0(a0, 0, 1) != 0) {
         return;
     }
@@ -280,7 +280,7 @@ void func_020462bc(struct DogObject *a0) {
 void func_020461f0(struct DogObject *a0) {
     u16 v3;
 
-    a0->mUnk_12e = 0xb000;
+    a0->mHeadTwistAngle = 0xb000;
     if (func_020466b0(a0, 1, 1) != 0) {
         return;
     }

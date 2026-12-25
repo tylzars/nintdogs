@@ -25,19 +25,19 @@ s32 func_02057148(struct DogObject *a0, struct DogObject *a1, s32 a2) {
                     if (!a1) {
                         return 0;
                     }
-                    a0->mUnk_8a = func_020276f8(a1);
+                    a0->mOtherDogIndex = func_020276f8(a1);
                     func_0203e5e8(a0, 0x304);
                     return 1;
                 case 1:
                     if (a1 && func_0202daec(a0) == 0) {
-                        a0->mUnk_8a = func_020276f8(a1);
+                        a0->mOtherDogIndex = func_020276f8(a1);
                         func_0203e5e8(a0, 0x305);
                         return 1;
                     }
                     return 0;
                 case 2:
                     if (a1) {
-                        a0->mUnk_8a = func_020276f8(a1);
+                        a0->mOtherDogIndex = func_020276f8(a1);
                         v5 = func_020382c4(a0);
                         switch (v5) {
                             case 0:
@@ -70,19 +70,19 @@ s32 func_02057148(struct DogObject *a0, struct DogObject *a1, s32 a2) {
                     if (!a1) {
                         return 0;
                     }
-                    a0->mUnk_8a = func_020276f8(a1);
+                    a0->mOtherDogIndex = func_020276f8(a1);
                     func_0203e5e8(a0, 0x304);
                     return 1;
                 case 1:
                     if (a1 && func_0202daec(a0) == 0) {
-                        a0->mUnk_8a = func_020276f8(a1);
+                        a0->mOtherDogIndex = func_020276f8(a1);
                         func_0203e5e8(a0, 0x305);
                         return 1;
                     }
                     return 0;
                 case 2:
                     if (a1) {
-                        a0->mUnk_8a = func_020276f8(a1);
+                        a0->mOtherDogIndex = func_020276f8(a1);
                         v9 = func_020382c4(a0);
                         switch (v9) {
                             case 0:
@@ -115,19 +115,19 @@ s32 func_02057148(struct DogObject *a0, struct DogObject *a1, s32 a2) {
                     if (!a1) {
                         return 0;
                     }
-                    a0->mUnk_8a = func_020276f8(a1);
+                    a0->mOtherDogIndex = func_020276f8(a1);
                     func_0203e5e8(a0, 0x304);
                     return 1;
                 case 1:
                     if (a1 && func_0202daec(a0) == 0) {
-                        a0->mUnk_8a = func_020276f8(a1);
+                        a0->mOtherDogIndex = func_020276f8(a1);
                         func_0203e5e8(a0, 0x305);
                         return 1;
                     }
                     return 0;
                 case 2:
                     if (a1) {
-                        a0->mUnk_8a = func_020276f8(a1);
+                        a0->mOtherDogIndex = func_020276f8(a1);
                         v13 = func_020382c4(a0);
                         switch (v13) {
                             case 0:

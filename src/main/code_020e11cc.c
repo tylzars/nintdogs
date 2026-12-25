@@ -145,7 +145,7 @@ s32 RankDiscDogCompe(struct Unk020d9b88 *compe, s32 score) {
 
 void ApplyCompeResult(void *task, struct Unk020d9b88 *compe) {
     void *dog;
-    struct Unk020cf098 *save;
+    struct DogSaveData *save;
     s32 place;
     s32 compeClass;
     s32 newClass;
@@ -153,7 +153,7 @@ void ApplyCompeResult(void *task, struct Unk020d9b88 *compe) {
     s32 compeKind;
     struct Unk0214d750B *clock;
 
-    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
     save = func_0202816c(dog);
     place = compe->mUnk_04;
     compeClass = data_02159e74->mUnk_00;
@@ -180,16 +180,16 @@ void ApplyCompeResult(void *task, struct Unk020d9b88 *compe) {
             break;
     }
     if (newClass != compeClass) {
-        SetDogContestClass(save, data_02159e7c->mUnk_06, newClass);
+        SetDogContestClass(save, gFieldSetup->mUnk_06, newClass);
     }
-    AddMoney(LookupCompePrizeMoney(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, place));
+    AddMoney(LookupCompePrizeMoney(gFieldSetup->mUnk_06, data_02159e74->mUnk_00, place));
     pointIndex = place - 1;
     if (pointIndex < 0 || pointIndex >= 3) {
         pointIndex = 3;
     }
     func_02027bcc(dog, gCompePlacePoints[pointIndex]);
-    RecordDogContestResult(save, data_02159e7c->mUnk_06, data_02159e74->mUnk_00, place);
-    compeKind = data_02159e7c->mUnk_06;
+    RecordDogContestResult(save, gFieldSetup->mUnk_06, data_02159e74->mUnk_00, place);
+    compeKind = gFieldSetup->mUnk_06;
     switch (compeKind) {
         case 0:
             func_020cd76c(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_08, 0);

@@ -27,17 +27,17 @@
 #include "code_02080b4c.h"
 #define WALK_REST_SECONDS 0x708
 
-void KeepOnlyTrick(struct Unk020cf098 *dog, s32 keepIndex) {
+void KeepOnlyTrick(struct DogSaveData *dog, s32 keepIndex) {
     s16 i;
 
     for (i = 0; i < 8; i++) {
         if (i != keepIndex) {
-            dog->mUnk_7e8[i] = 0;
+            dog->mFriendTricks[i] = 0;
         }
     }
 }
 
-BOOL IsDogSettledIn(struct Unk020cf098 *dog) {
+BOOL IsDogSettledIn(struct DogSaveData *dog) {
     BOOL settled;
 
     settled = FALSE;
@@ -47,12 +47,12 @@ BOOL IsDogSettledIn(struct Unk020cf098 *dog) {
     return settled;
 }
 
-BOOL IsDogRestedForWalk(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+BOOL IsDogRestedForWalk(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     BOOL rested;
 
     rested = FALSE;
-    if (func_020cd6bc(&dog->mUnk_834) != 0) {
-        if (func_020cd01c(&dog->mUnk_834, date, time) >= WALK_REST_SECONDS) {
+    if (func_020cd6bc(&dog->mWalkStamp) != 0) {
+        if (func_020cd01c(&dog->mWalkStamp, date, time) >= WALK_REST_SECONDS) {
             rested = TRUE;
         }
     } else {
@@ -61,29 +61,29 @@ BOOL IsDogRestedForWalk(struct Unk020cf098 *dog, struct RTCDate *date, struct RT
     return rested;
 }
 
-s32 GetTrickLessonRefusal(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     struct Unk020cd6bc *stamp;
     s32 refusal;
     s16 known;
     s16 i;
-    struct Unk020208f4K *trick;
+    struct Trick *trick;
     s32 learned;
     s16 newDayKnown;
     s16 j;
-    struct Unk020208f4K *newDayTrick;
+    struct Trick *newDayTrick;
     s32 newDayLearned;
 
-    stamp = &dog->mUnk_848;
+    stamp = &dog->mLessonStamp;
     refusal = TRICK_REFUSAL_NONE;
     if (func_020cd6bc(stamp) != 0) {
         if (func_020ccf24(stamp, date, time) == 0) {
-            if (dog->mUnk_6e >= dog->mUnk_6f) {
+            if (dog->mLessonCount >= dog->mLessonMax) {
                 refusal = TRICK_REFUSAL_LESSONS;
             } else {
                 known = 0;
-                trick = dog->mUnk_90;
+                trick = dog->mTricks;
                 for (i = 0; i < 0x14; i++) {
-                    learned = trick->mUnk_28[0];
+                    learned = trick->mVariantVotes[0];
                     trick++;
                     if (learned != 0) {
                         known++;
@@ -95,9 +95,9 @@ s32 GetTrickLessonRefusal(struct Unk020cf098 *dog, struct RTCDate *date, struct 
             }
         } else {
             newDayKnown = 0;
-            newDayTrick = dog->mUnk_90;
+            newDayTrick = dog->mTricks;
             for (j = 0; j < 0x14; j++) {
-                newDayLearned = newDayTrick->mUnk_28[0];
+                newDayLearned = newDayTrick->mVariantVotes[0];
                 newDayTrick++;
                 if (newDayLearned != 0) {
                     newDayKnown++;
@@ -115,26 +115,26 @@ static inline u16 PickRandomBelow(u32 seed, s32 range) {
     return (u32) ((u16) (seed * 0x10dcd + 1) * range) >> 0x10;
 }
 
-void AddTrickLesson(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     struct Unk020cd6bc *stamp;
     u16 extra;
     u64 rtcOffset;
     OwnerInfo ownerInfo;
 
-    stamp = &dog->mUnk_848;
+    stamp = &dog->mLessonStamp;
     if (func_020cd6bc(stamp) != 0) {
         if (func_020ccf24(stamp, date, time) != 0) {
             extra = PickRandomBelow(OS_GetTick(), 2);
-            dog->mUnk_6e = 1;
-            dog->mUnk_6f = extra + 3;
+            dog->mLessonCount = 1;
+            dog->mLessonMax = extra + 3;
         } else {
-            dog->mUnk_6e++;
-            if (dog->mUnk_6e >= dog->mUnk_6f) {
-                dog->mUnk_6e = dog->mUnk_6f;
+            dog->mLessonCount++;
+            if (dog->mLessonCount >= dog->mLessonMax) {
+                dog->mLessonCount = dog->mLessonMax;
             }
         }
     } else {
-        dog->mUnk_6e = 1;
+        dog->mLessonCount = 1;
     }
     rtcOffset = func_02080d64();
     OS_GetOwnerInfo(&ownerInfo);
@@ -149,37 +149,37 @@ void AddTrickLesson(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTim
     stamp->mUnk_13 = date->mYear;
 }
 
-BOOL IsContestLimitReached(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     BOOL reached;
     struct Unk020cd6bc *stamp;
 
-    stamp = &dog->mUnk_7f8;
+    stamp = &dog->mContestStamp;
     reached = FALSE;
-    if (func_020cd6bc(stamp) != 0 && func_020ccf24(stamp, date, time) == 0 && dog->mUnk_8a >= 3) {
+    if (func_020cd6bc(stamp) != 0 && func_020ccf24(stamp, date, time) == 0 && dog->mContestCount >= 3) {
         reached = TRUE;
     }
     return reached;
 }
 
-void AddContestEntry(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time) {
     struct Unk020cd6bc *stamp;
     s8 *entries;
     u64 rtcOffset;
     OwnerInfo ownerInfo;
 
-    stamp = &dog->mUnk_7f8;
+    stamp = &dog->mContestStamp;
     if (func_020cd6bc(stamp) != 0) {
         if (func_020ccf24(stamp, date, time) != 0) {
-            dog->mUnk_8a = 1;
+            dog->mContestCount = 1;
         } else {
-            entries = &dog->mUnk_8a;
-            *entries = dog->mUnk_8a + 1;
-            if (dog->mUnk_8a >= 3) {
+            entries = &dog->mContestCount;
+            *entries = dog->mContestCount + 1;
+            if (dog->mContestCount >= 3) {
                 *entries = 3;
             }
         }
     } else {
-        dog->mUnk_8a = 1;
+        dog->mContestCount = 1;
     }
     rtcOffset = func_02080d64();
     OS_GetOwnerInfo(&ownerInfo);

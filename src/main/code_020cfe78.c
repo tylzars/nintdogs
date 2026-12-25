@@ -164,7 +164,7 @@ s32 CountDogs(void) {
     count = 0;
     for (i = 0; i < 3; i++) {
         block = gSaveData->mUnk_143c[i].mBuffers[0];
-        if (block->mUnk_04.mUnk_00 != 0xffff) {
+        if (block->mUnk_04.mBreed != 0xffff) {
             count = (s16) (count + 1);
         }
     }
@@ -178,7 +178,7 @@ void CopyDog(void *dest, s32 dogSlot) {
     MIi_CpuCopy16(&block->mUnk_04, dest, 0x85c);
 }
 
-struct Unk020cf098 *GetDog(s32 dogSlot) {
+struct DogSaveData *GetDog(s32 dogSlot) {
     struct Unk020d049cZ *block;
 
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
@@ -200,7 +200,7 @@ void ResetDog(s32 dogSlot) {
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
     zero = 0;
     MIi_CpuClear16(zero, &block->mUnk_04, 0x85c);
-    block->mUnk_04.mUnk_00 = 0xffff;
+    block->mUnk_04.mBreed = 0xffff;
     block->mUnk_8fe |= 1;
 }
 
@@ -213,7 +213,7 @@ void RemoveDogAccessory(s32 dogSlot) {
     none = NULL;
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
     noItem = (enum func_020d03b4_inline_enum)(-1);
-    block->mUnk_04.mUnk_06 = noItem;
+    block->mUnk_04.mWornItemId = noItem;
     block->mUnk_8fe |= 1;
 }
 
@@ -230,9 +230,9 @@ static inline s16 AllocDogSerial(void) {
     return serial;
 }
 
-void AddDog(struct Unk020cf098 *source, s32 dogSlot) {
+void AddDog(struct DogSaveData *source, s32 dogSlot) {
     struct Unk020d049cZ *block;
-    struct Unk020cf098 *dog;
+    struct DogSaveData *dog;
     struct Unk020d0304 *tag;
     u32 tick;
 
@@ -249,7 +249,7 @@ void AddDog(struct Unk020cf098 *source, s32 dogSlot) {
 
 enum func_020d0298_enum { func_020d0298_enum_0 };
 
-BOOL IsOwnDog(struct Unk020cf098 *dog) {
+BOOL IsOwnDog(struct DogSaveData *dog) {
     struct OwnerProfile *ownId;
     struct Unk020ce118 *registry;
     BOOL hasOwner;
@@ -283,7 +283,7 @@ s32 FindFreeDogSlot(void) {
     freeSlot = -1;
     for (i = 0; i < 3; i++) {
         block = gSaveData->mUnk_143c[i].mBuffers[0];
-        if (block->mUnk_04.mUnk_00 == 0xffff) {
+        if (block->mUnk_04.mBreed == 0xffff) {
             freeSlot = i;
             break;
         }
@@ -299,7 +299,7 @@ BOOL HasAnyDog(void) {
     found = FALSE;
     for (i = 0; i < 3; i++) {
         block = gSaveData->mUnk_143c[i].mBuffers[0];
-        if (block->mUnk_04.mUnk_00 != 0xffff) {
+        if (block->mUnk_04.mBreed != 0xffff) {
             found = TRUE;
             break;
         }
@@ -307,7 +307,7 @@ BOOL HasAnyDog(void) {
     return found;
 }
 
-void ResetDogOwner(struct Unk020cf098 *dog) {
+void ResetDogOwner(struct DogSaveData *dog) {
     struct Unk020c8d14 *ownerId;
 
     ownerId = &dog->mUnk_640;
@@ -315,26 +315,26 @@ void ResetDogOwner(struct Unk020cf098 *dog) {
     ownerId->mUnk_04 = 0xffff;
 }
 
-struct Unk020cf098 *SetDogName(struct Unk020cf098 *dog, u16 *name) {
+struct DogSaveData *SetDogName(struct DogSaveData *dog, u16 *name) {
     s16 i;
     s16 j;
     u16 letter;
 
     for (i = 0; i < 8; i++) {
-        dog->mUnk_78[i] = 0;
+        dog->mName[i] = 0;
     }
     for (j = 0; j < 7; j++) {
         letter = *name;
         if (letter == 0) {
             return dog;
         }
-        dog->mUnk_78[j] = letter;
+        dog->mName[j] = letter;
         name++;
     }
     return dog;
 }
 
-void SetTrickName(struct Unk020208f4K *trick, u16 *name) {
+void SetTrickName(struct Trick *trick, u16 *name) {
     s16 i;
     s16 j;
     u16 letter;
@@ -352,23 +352,23 @@ void SetTrickName(struct Unk020208f4K *trick, u16 *name) {
     }
 }
 
-void SetDogContestClass(struct Unk020cf098 *dog, s32 contest, s32 level) {
+void SetDogContestClass(struct DogSaveData *dog, s32 contest, s32 level) {
     switch (contest) {
         default:
             if (contest == 2) {
-                dog->mUnk_6c = level;
+                dog->mDogShowClass = level;
             }
             return;
         case 0:
-            dog->mUnk_68 = level;
+            dog->mDiscDogClass = level;
             return;
         case 1:
-            dog->mUnk_6a = level;
+            dog->mAgilityClass = level;
             return;
     }
 }
 
-BOOL RecordDogContestResult(struct Unk020cf098 *dog, s32 contest, s32 level, s32 place) {
+BOOL RecordDogContestResult(struct DogSaveData *dog, s32 contest, s32 level, s32 place) {
     BOOL changed;
     struct Unk020d0010 *record;
     s32 oldLevel;
@@ -378,14 +378,14 @@ BOOL RecordDogContestResult(struct Unk020cf098 *dog, s32 contest, s32 level, s32
     switch (contest) {
         default:
             if (contest == 2) {
-                record = &dog->mUnk_7e0;
+                record = &dog->mDogShowRecord;
             }
             break;
         case 0:
-            record = &dog->mUnk_7d0;
+            record = &dog->mDiscDogRecord;
             break;
         case 1:
-            record = &dog->mUnk_7d8;
+            record = &dog->mAgilityRecord;
             break;
     }
     oldLevel = record->mUnk_00;
@@ -412,7 +412,7 @@ BOOL RecordDogContestResult(struct Unk020cf098 *dog, s32 contest, s32 level, s32
     return changed;
 }
 
-void SetDogItem(struct Unk020cf098 *dog, s32 itemId) {
+void SetDogItem(struct DogSaveData *dog, s32 itemId) {
     s32 item;
     s32 tick;
 
@@ -424,7 +424,7 @@ void SetDogItem(struct Unk020cf098 *dog, s32 itemId) {
     dog->mUnk_70 = item;
 }
 
-s32 LearnTrickFromDog(struct Unk020cf098 *dog, struct Unk020cf098 *other) {
+s32 LearnTrickFromDog(struct DogSaveData *dog, struct DogSaveData *other) {
     s32 picked;
     s16 count;
     s32 tick;
@@ -437,7 +437,7 @@ s32 LearnTrickFromDog(struct Unk020cf098 *dog, struct Unk020cf098 *other) {
     count = 0;
     tick = OS_GetTick();
     for (i = 0; i < 8; i++) {
-        if (other->mUnk_7e8[i] != 0 && dog->mUnk_7e8[i] == 0) {
+        if (other->mFriendTricks[i] != 0 && dog->mFriendTricks[i] == 0) {
             count++;
         }
     }
@@ -445,7 +445,7 @@ s32 LearnTrickFromDog(struct Unk020cf098 *dog, struct Unk020cf098 *other) {
         seen = 0;
         target = (u16) ((u32) ((u16) count * (u16) (tick * 0x10dcd + 1)) >> 0x10);
         for (j = 0; j < 8; j++) {
-            if (other->mUnk_7e8[j] != 0 && dog->mUnk_7e8[j] == 0) {
+            if (other->mFriendTricks[j] != 0 && dog->mFriendTricks[j] == 0) {
                 if (seen == target) {
                     picked = j;
                     break;
@@ -453,7 +453,7 @@ s32 LearnTrickFromDog(struct Unk020cf098 *dog, struct Unk020cf098 *other) {
                 seen++;
             }
         }
-        dog->mUnk_7e8[picked] = other->mUnk_7e8[picked];
+        dog->mFriendTricks[picked] = other->mFriendTricks[picked];
     }
     return picked;
 }

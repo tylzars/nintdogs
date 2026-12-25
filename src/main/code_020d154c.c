@@ -164,7 +164,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             dogEntry = entry;
             dogFill = 0;
             MIi_CpuClear16(dogFill, &dogEntry->mUnk_04, 0x85c);
-            dogEntry->mUnk_04.mUnk_00 = 0xffff;
+            dogEntry->mUnk_04.mBreed = 0xffff;
             return;
         case 0:
             registry = entry;
@@ -247,7 +247,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             dogEntry = entry;
             hotelFill = 0;
             MIi_CpuClear16(hotelFill, &dogEntry->mUnk_04, 0x85c);
-            dogEntry->mUnk_04.mUnk_00 = 0xffff;
+            dogEntry->mUnk_04.mBreed = 0xffff;
             return;
         case 2:
         case 3:

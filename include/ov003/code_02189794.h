@@ -16,11 +16,11 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4);
 void func_ov003_0218a0f0(struct DogObject *a0, s32 a1);
 
 static inline void UpdateDogTouch569(struct DogObject *dog) {
-    if (IsTouchHeldNear(data_0214da80, &dog->mUnk_378, MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x1004)) !=
-            0 ||
-        IsTouchHeldNear(data_0214da80, &dog->mUnk_384, MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) !=
-            0 ||
-        IsTouchHeldNear(data_0214da80, dog->mUnk_348, MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) !=
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378,
+                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
+        IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384,
+                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
+        IsTouchHeldNear(gDogFieldControl, dog->mUnk_348, MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) !=
             0) {
         dog->mCounters.mUnk_1c = 0;
         dog->mCounters.mUnk_1e = 1;
@@ -37,11 +37,11 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
 }
 
 static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
-    if (IsTouchHeldNear(data_0214da80, &dog->mUnk_378,
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mUnk_378,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
-        IsTouchHeldNear(data_0214da80, &dog->mUnk_384,
+        IsTouchHeldNear(gDogFieldControl, &dog->mUnk_384,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
-        IsTouchHeldNear(data_0214da80, dog->mUnk_348,
+        IsTouchHeldNear(gDogFieldControl, dog->mUnk_348,
                         MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
         dog->mCounters.mUnk_1c = 0;
         dog->mCounters.mUnk_1e = 1;

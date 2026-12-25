@@ -80,7 +80,7 @@ static inline void SetDogViewerModelSoundAnim(s32 a0) {
 }
 
 void UpdateDogViewerModel(struct DogViewerModel *model) {
-    struct Unk020c95fcV *anim;
+    struct NsbcaAnim *anim;
     struct DogViewer *viewer;
     s32 soundSlot;
     s32 prevSoundSlot;

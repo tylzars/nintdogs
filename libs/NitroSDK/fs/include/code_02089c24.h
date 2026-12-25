@@ -8,7 +8,7 @@
 
 struct SoundEmitter;
 struct DogSoundEmitter;
-struct Unk020cf098;
+struct DogSaveData;
 s32 func_0208bad4(struct SoundEmitter *a0, s32 a1);
 s32 func_0208b9c8(struct SoundEmitter *a0, s32 a1);
 s32 func_0208b948(struct SoundEmitter *a0, s32 a1, s32 a2);
@@ -26,7 +26,7 @@ void func_0208aa98(s32 a0);
 void func_0208aa80(struct DogSoundEmitter *a0, s32 a1, s32 a2, s32 a3);
 void func_0208a824(struct DogSoundEmitter *a0, Vec3 *a1, s32 *a2, s32 a3);
 s32 func_0208a7b8();
-void func_0208a664(void *a0, s32 a1, struct Unk020cf098 *a2);
+void func_0208a664(void *a0, s32 a1, struct DogSaveData *a2);
 s32 func_0208a56c(struct DogSoundEmitter *a0, s32 a1);
 s32 func_0208a53c(struct DogSoundEmitter *a0, s32 a1, s32 a2);
 s32 func_0208a418(struct DogSoundEmitter *a0, s32 a1);

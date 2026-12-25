@@ -62,28 +62,28 @@ void func_02045da4(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4, s16 a
 void func_02045d1c(struct DogObject *a0) {
     s32 v3;
 
-    a0->mUnk_12e = 0x8000;
+    a0->mHeadTwistAngle = 0x8000;
     v3 = PickRandomBelow_inline(0x32) == 0;
     func_02045da4(a0, 1, 0xc, &a0->mUnk_324[1], v3, 0x2e7);
 }
 
 void func_02045cd0(struct DogObject *a0) {
-    a0->mUnk_12e = 0x8000;
+    a0->mHeadTwistAngle = 0x8000;
     func_02045da4(a0, 0, 0xd, &a0->mUnk_30c[0], func_0203535c(a0), 0x2e6);
 }
 
 void func_02045c84(struct DogObject *a0) {
-    a0->mUnk_12e = 0x8000;
+    a0->mHeadTwistAngle = 0x8000;
     func_02045da4(a0, 1, 0xd, &a0->mUnk_30c[1], func_0203535c(a0), 0x2e7);
 }
 
 void func_02045c38(struct DogObject *a0) {
-    a0->mUnk_12e = 0x8000;
+    a0->mHeadTwistAngle = 0x8000;
     func_02045da4(a0, 0, 0xd, &a0->mUnk_324[0], func_0203535c(a0), 0x2e6);
 }
 
 void func_02045bec(struct DogObject *a0) {
-    a0->mUnk_12e = 0x8000;
+    a0->mHeadTwistAngle = 0x8000;
     func_02045da4(a0, 1, 0xd, &a0->mUnk_324[1], func_0203535c(a0), 0x2e7);
 }
 

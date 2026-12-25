@@ -57,7 +57,7 @@ void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
     if (a0->mStatus.mState != 1) {
         return;
     }
-    if (data_02159e7c->mUnk_00 == 1) {
+    if (gFieldSetup->mUnk_00 == 1) {
         return;
     }
     if (func_020344e8(a1) != 0) {

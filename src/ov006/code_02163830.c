@@ -69,49 +69,49 @@ void func_ov006_02163b94(struct DogObject *a0) {
 
 void func_ov006_02163b60(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_020266e8(a0);
     func_02025ba0(a0);
 }
 
 void func_ov006_02163b2c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_0202674c(a0);
     func_02025ba0(a0);
 }
 
 void func_ov006_02163af8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02026a9c(a0);
     func_02025ba0(a0);
 }
 
 void func_ov006_02163ac4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x14;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02026928(a0);
     func_02025ba0(a0);
 }
 
 void func_ov006_02163a90(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x15;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_020268cc(a0);
     func_02025ba0(a0);
 }
 
 void func_ov006_02163a5c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x16;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_0202686c(a0);
     func_02025ba0(a0);
 }
 
 void func_ov006_02163a28(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x12;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_0202674c(a0);
     func_02025ba0(a0);
 }
@@ -123,7 +123,7 @@ void func_ov006_02163980(struct DogObject *a0) {
     s32 v4;
 
     a0->mNextAnimIds[0] = 0x13e;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02025ba0(a0);
     v1 = func_02036188(a0);
     if (v1 && (v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c))) {
@@ -143,7 +143,7 @@ void func_ov006_021638d8(struct DogObject *a0) {
     s32 v4;
 
     a0->mNextAnimIds[0] = func_02037f70();
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02025ba0(a0);
     v1 = func_02036188(a0);
     if (v1 && (v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c))) {
@@ -163,7 +163,7 @@ void func_ov006_02163830(struct DogObject *a0) {
     s32 v4;
 
     a0->mNextAnimIds[0] = func_02037f28();
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02025ba0(a0);
     v1 = func_02036188(a0);
     if (v1 && (v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c))) {

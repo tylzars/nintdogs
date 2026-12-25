@@ -78,7 +78,7 @@ void PrintTrickListRow(s32 row, s32 entry) {
     struct TrickListConsoleView *view;
     enum { func_020a4680_enum } sceneAddress;
     void *dog;
-    struct Unk020208f4K *trick;
+    struct Trick *trick;
 
     view = (struct TrickListConsoleView *) gConsole;
     sceneAddress = (s32) &view->mScene;
@@ -143,7 +143,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     scene->mTrickCount = 0;
     count = &scene->mTrickCount;
     for (trick = 0; trick < 0x14; trick++) {
-        if (func_02023778(dog, (s16) trick) == 2 && func_02024104(dog, (s16) (s32) trick)->mUnk_00 != 1) {
+        if (func_02023778(dog, (s16) trick) == 2 && func_02024104(dog, (s16) (s32) trick)->mId != 1) {
             scene->mTrickIndices[scene->mTrickCount] = trick;
             (*count)++;
         }
@@ -477,7 +477,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
     cellLayout = layerData->mCellLayout;
     labelLayout = layerData->mLabelLayout;
     for (i = 0; i < self->mHomeDogCount; i++) {
-        struct Unk020cf098 *homeDog;
+        struct DogSaveData *homeDog;
         s32 homePalette;
         s32 boxLayer = 0;
         s32 printLayer = 0;
@@ -489,11 +489,11 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[i].mNameCellId, 0);
             ClearTextBoxByKey(boxLayer, self->mHomeDogCells[i].mNameCellId);
             PrintTextBox(printLayer, labelLayout, self->mHomeDogCells[i].mNameCellId,
-                         self->mHomeDogCells[i].mNameLabelId, homeDog->mUnk_78);
+                         self->mHomeDogCells[i].mNameLabelId, homeDog->mName);
             if (self->mPickSource == PICK_SOURCE_HOTEL) {
                 homePalette = 2;
             }
-            LoadDogIconImage(GetConsoleArchiveHeap(), homeDog->mUnk_00, homeDog->mUnk_02, &self->mHomeDogIcons[i]);
+            LoadDogIconImage(GetConsoleArchiveHeap(), homeDog->mBreed, homeDog->mVariant, &self->mHomeDogIcons[i]);
             QueueCellImageUpload(2, self->mHomeDogCells[i].mIconCellId,
                                  GetCellPalette(2, self->mHomeDogCells[i].mIconCellId),
                                  self->mHomeDogIcons[i].mCellLayout, self->mHomeDogIcons[i].mNceData,
@@ -501,7 +501,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
         }
     }
     for (i = 0; i < self->mHotelDogCount; i++) {
-        struct Unk020cf098 *hotelDog;
+        struct DogSaveData *hotelDog;
         s32 hotelPalette;
         s32 hotelBoxLayer = 0;
         s32 hotelPrintLayer = 0;
@@ -515,11 +515,11 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
             FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[entry].mNameCellId, 0);
             ClearTextBoxByKey(hotelBoxLayer, self->mHomeDogCells[entry].mNameCellId);
             PrintTextBox(hotelPrintLayer, labelLayout, self->mHomeDogCells[entry].mNameCellId,
-                         self->mHomeDogCells[entry].mNameLabelId, hotelDog->mUnk_78);
+                         self->mHomeDogCells[entry].mNameLabelId, hotelDog->mName);
             if (self->mPickSource == PICK_SOURCE_HOME) {
                 hotelPalette = 2;
             }
-            LoadDogIconImage(GetConsoleArchiveHeap(), hotelDog->mUnk_00, hotelDog->mUnk_02, &self->mHotelDogIcons[i]);
+            LoadDogIconImage(GetConsoleArchiveHeap(), hotelDog->mBreed, hotelDog->mVariant, &self->mHotelDogIcons[i]);
             QueueCellImageUpload(2, self->mHomeDogCells[entry].mIconCellId,
                                  GetCellPalette(2, self->mHomeDogCells[entry].mIconCellId),
                                  self->mHotelDogIcons[i].mCellLayout, self->mHotelDogIcons[i].mNceData,

@@ -108,7 +108,7 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
             }
             return TRUE;
         }
-        if (IsNearHeldStateLine(dog, &dog->mUnk_2dc, &itemPos, &linePoint, 0x668)) {
+        if (IsNearHeldStateLine(dog, &dog->mHeadPos, &itemPos, &linePoint, 0x668)) {
             switch (stateSet) {
                 case 1:
                     func_0203e5e8(dog, 0x466);

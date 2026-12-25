@@ -87,9 +87,9 @@ struct DogViewer *CreateDogViewer(struct Unk0207d42cB **heap) {
     viewer->mDogLoader->mUnk_74 = (s32(*)()) SetupDogViewerModel;
     zero = 0;
     MIi_CpuClear16(*(u16 *) &zero, &viewer->mDog, 0x85c);
-    viewer->mDog.mUnk_00 = 0;
-    viewer->mDog.mUnk_08 = 0x1000;
-    viewer->mDog.mUnk_0c = 0x1000;
+    viewer->mDog.mBreed = 0;
+    viewer->mDog.mScale = 0x1000;
+    viewer->mDog.mBodySize = 0x1000;
     viewer->mAnimIndex = 0;
     viewer->mSoundSlot = DOG_VIEWER_ALL_SOUND_SLOTS;
     viewer->mPrevSoundSlot = viewer->mSoundSlot;
@@ -165,7 +165,7 @@ void *CreateDogViewerView3d(struct Unk0207d42cB **heap) {
     func_020ca4f4(group, &shadow->mNode);
     func_020c8050(gDogViewer->mDogLoader, view3d);
     viewer = gDogViewer;
-    func_020c7fa4(viewer->mDogLoader, viewer->mDog.mUnk_00, 0);
+    func_020c7fa4(viewer->mDogLoader, viewer->mDog.mBreed, 0);
     soundViewer = gDogViewer;
     sound = &soundViewer->mSound;
     anim = soundViewer->mAnimIndex;
@@ -243,10 +243,10 @@ void UpdateDogViewer(void) {
     s16 *angle;
     const struct Unk0212c9dc *animInfo;
     struct DogViewerModel *model;
-    struct Unk020c95fcV *modelAnim;
+    struct NsbcaAnim *modelAnim;
     s32 i;
     const struct DogBreedInfo *breedInfo;
-    struct Unk020c95fcV *anims;
+    struct NsbcaAnim *anims;
     s16 breedIndex;
     char path[0x40];
     s32 frames[3];
@@ -257,18 +257,18 @@ void UpdateDogViewer(void) {
         if (loader->mUnk_94 != NULL) {
             func_020c7f84(loader);
         } else {
-            breed = gDogViewer->mDog.mUnk_00;
+            breed = gDogViewer->mDog.mBreed;
             breedInfo = &data_02130384[breed];
-            if (gDogViewer->mDog.mUnk_02 < breedInfo->mVariantCount - 1) {
-                gDogViewer->mDog.mUnk_02++;
+            if (gDogViewer->mDog.mVariant < breedInfo->mVariantCount - 1) {
+                gDogViewer->mDog.mVariant++;
             } else {
-                gDogViewer->mDog.mUnk_00 = breed + 1;
-                if (gDogViewer->mDog.mUnk_00 > DOG_VIEWER_LAST_BREED) {
-                    gDogViewer->mDog.mUnk_00 = 0;
+                gDogViewer->mDog.mBreed = breed + 1;
+                if (gDogViewer->mDog.mBreed > DOG_VIEWER_LAST_BREED) {
+                    gDogViewer->mDog.mBreed = 0;
                 }
-                gDogViewer->mDog.mUnk_02 = 0;
+                gDogViewer->mDog.mVariant = 0;
             }
-            StartDogArcLoad(loader, gDogViewer->mDog.mUnk_00, gDogViewer->mDog.mUnk_02);
+            StartDogArcLoad(loader, gDogViewer->mDog.mBreed, gDogViewer->mDog.mVariant);
             func_02089e1c(&gDogViewer->mSound);
             func_0208a664(&gDogViewer->mSound, 0, &gDogViewer->mDog);
             SetDogViewerSoundAnim(0);

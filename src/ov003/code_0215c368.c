@@ -89,11 +89,11 @@ static inline void func_ov003_0215c7f0_inline(struct DogObject *a0, s32 a1) {
     func_020264e4(a0);
     func_02025594(a0);
     func_0202d6e0(a0, a1);
-    b4.mUnk_00 = a0->mUnk_2dc;
+    b4.mUnk_00 = a0->mHeadPos;
     v1 = func_02028120(a0);
     v2 = &b4;
     b4.mUnk_00.y = b4.mUnk_00.y + MUL_FIXED12_ROUNDED_S64(v1, 0x1ccd);
-    a0->mUnk_490 = v2->mUnk_00;
+    a0->mEventVector = v2->mUnk_00;
     func_020093f8(a0, 0x4f, 0, v2, 1);
     func_020093f8(a0, 0x49, 0, &b4, 1);
     func_020093f8(a0, 0x4a, 0, &b4, 1);

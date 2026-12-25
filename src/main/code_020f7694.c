@@ -304,7 +304,7 @@ s32 func_020f7b14(void) {
     s32 v2;
 
     v1 = 0xffff;
-    v2 = func_020f9b30(data_02159e7c->mUnk_0e);
+    v2 = func_020f9b30(gFieldSetup->mUnk_0e);
     switch (v2) {
         case 0:
             v1 = 1;
@@ -330,7 +330,7 @@ s32 func_020f7b14(void) {
 
 s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     s32 branch;
-    struct Unk020cf098 *v2;
+    struct DogSaveData *v2;
     struct Unk020d0010 *v3;
     s32 v4;
     struct DogObject *v5;
@@ -367,20 +367,20 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 7:
-            v2 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
+            v2 = func_0202816c(func_01ffdb08(gFieldSetup->mUnk_0e));
             v3 = NULL;
-            v4 = data_02159e7c->mUnk_06;
+            v4 = gFieldSetup->mUnk_06;
             switch (v4) {
                 default:
                     if (v4 == 2) {
-                        v3 = &v2->mUnk_7e0;
+                        v3 = &v2->mDogShowRecord;
                     }
                     break;
                 case 0:
-                    v3 = &v2->mUnk_7d0;
+                    v3 = &v2->mDiscDogRecord;
                     break;
                 case 1:
-                    v3 = &v2->mUnk_7d8;
+                    v3 = &v2->mAgilityRecord;
                     break;
             }
             if (v3->mUnk_04 > 1) {
@@ -390,7 +390,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x7d0:
-            v5 = func_01ffdb08(data_02159e7c->mUnk_0e);
+            v5 = func_01ffdb08(gFieldSetup->mUnk_0e);
             if (v5 != NULL) {
                 v6 = func_02027c48(v5);
                 branch = v6 <= 0x3c ? 2 : v6 <= 0x78;
@@ -463,7 +463,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 6:
-            if (data_02159e7c->mUnk_06 == 1) {
+            if (gFieldSetup->mUnk_06 == 1) {
                 branch = 0;
             } else {
                 branch = 1;

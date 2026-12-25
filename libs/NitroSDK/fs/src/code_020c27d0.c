@@ -63,7 +63,7 @@ s32 data_02140c10 = 0xa000;
 
 void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
     a0->mUnk_2c = a1;
-    if (data_02159e78->mUnk_06 != 0x12) {
+    if (gField->mUnk_06 != 0x12) {
         switch (a0->mUnk_2c) {
             case 1:
                 a0->mUnk_34 = data_02140c0c;
@@ -112,7 +112,7 @@ void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
     s32 v1;
     s32 v2;
 
-    v1 = data_02159e78->mUnk_06 != 0x12 ? 0x19a : 0xcd;
+    v1 = gField->mUnk_06 != 0x12 ? 0x19a : 0xcd;
     switch (a0->mUnk_2c) {
         case 1:
             a0->mUnk_38 += 8;
@@ -188,7 +188,7 @@ void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1) {
             func_020ba16c(&a0->mUnk_04, &a0->mUnk_04, &b12, 0x200, 0x200, 0x100);
             break;
         case 2:
-            if (data_02159e78->mUnk_06 != 0x12) {
+            if (gField->mUnk_06 != 0x12) {
                 v4 = data_02140bf8;
                 v3 = 0x19a;
             } else {
@@ -313,7 +313,7 @@ void func_020c2890(struct ItemObject *a0) {
 
     func_020a7460(a0);
     a0->mShadow->mModelObject.mModelFlags |= 1;
-    switch (data_02159e7c->mUnk_00) {
+    switch (gFieldSetup->mUnk_00) {
         case 9:
             if (func_ov004_0215a758() != 0) {
                 func_020afbc4(a0);
@@ -323,12 +323,12 @@ void func_020c2890(struct ItemObject *a0) {
             v1 = func_01ffdb08(gWalkRun->mUnk_02);
             break;
         case 7:
-            func_020afb54(a0, data_02159e7c->mUnk_0e);
-            v1 = func_01ffdb08(data_02159e7c->mUnk_0e);
+            func_020afb54(a0, gFieldSetup->mUnk_0e);
+            v1 = func_01ffdb08(gFieldSetup->mUnk_0e);
             break;
         case 0xb:
-            func_020afb54(a0, data_02159e7c->mUnk_1c);
-            v1 = func_01ffdb08(data_02159e7c->mUnk_1c);
+            func_020afb54(a0, gFieldSetup->mUnk_1c);
+            v1 = func_01ffdb08(gFieldSetup->mUnk_1c);
             break;
         default:
             func_020afb54(a0, func_02042a2c());
@@ -372,7 +372,7 @@ void func_020c27d0(struct ItemObject *a0) {
             func_020a7470(a0);
             a0->mShadow->mModelObject.mModelFlags &= ~1;
             func_020a8df4(a0);
-            if (data_02159e7c->mUnk_00 == 9 && func_ov004_0215a758() != 0) {
+            if (gFieldSetup->mUnk_00 == 9 && func_ov004_0215a758() != 0) {
                 return;
             }
             a0->mHoldEaseTimer = 0;

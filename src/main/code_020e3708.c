@@ -262,14 +262,14 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             break;
         case 0x706: {
             struct DogObject *dog;
-            struct Unk020cf098 *save;
+            struct DogSaveData *save;
 
             if (data_02159e94->mUnk_100 == 0) {
                 return;
             }
-            dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+            dog = func_01ffdb08(gFieldSetup->mUnk_0e);
             save = func_0202816c(dog);
-            if (save->mUnk_6a == 0) {
+            if (save->mAgilityClass == 0) {
                 SetDogContestClass(save, 1, 1);
                 func_02028174(dog);
             }

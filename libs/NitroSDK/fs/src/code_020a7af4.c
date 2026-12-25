@@ -92,11 +92,11 @@ void func_020a83c0(struct ItemObject *a0) {
         return;
     }
     a0->mMotion.mPos = b0;
-    if (a0->mUnk_188 != 0) {
+    if (a0->mIsHolderNotified != 0) {
         return;
     }
     func_02028188(v1);
-    a0->mUnk_188 = 1;
+    a0->mIsHolderNotified = 1;
     return;
 }
 
@@ -312,7 +312,7 @@ s32 func_020a7e48(void) {
 }
 
 s32 func_020a7e24(void) {
-    return data_0213e8f8 + data_02159e78->mUnk_0c;
+    return data_0213e8f8 + gField->mUnk_0c;
 }
 
 s32 func_020a7e14(void) {
@@ -435,6 +435,6 @@ void func_020a7af4(void) {
     b4.x = 0;
     b4.y = 0;
     b4.z = 0;
-    func_020b780c(&data_021555fc->mUnk_0c.mUnk_00, &b4, data_0213e8f8 + data_02159e78->mUnk_0c, 0, v1->mUnk_00);
+    func_020b780c(&data_021555fc->mUnk_0c.mUnk_00, &b4, data_0213e8f8 + gField->mUnk_0c, 0, v1->mUnk_00);
     data_021555fc->mUnk_0c.mUnk_00.y = v1->mUnk_04;
 }

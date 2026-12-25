@@ -25,7 +25,7 @@ void func_ov003_02169c38(struct DogObject *a0) {
 
 void func_ov003_02169bec(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x218;
-    a0->mUnk_98 = 9;
+    a0->mSwingKind = 9;
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
@@ -107,7 +107,7 @@ void func_ov003_02169968(struct DogObject *a0) {
 
 void func_ov003_0216991c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x218;
-    a0->mUnk_98 = 9;
+    a0->mSwingKind = 9;
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);

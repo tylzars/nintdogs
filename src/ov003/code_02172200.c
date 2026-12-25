@@ -37,23 +37,23 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
         a0->mWinkKind = 0;
         func_0203e5ac(a0, 0, a2);
     }
-    v5 = a0->mUnk_468;
+    v5 = a0->mStateValue;
     if (v5 > 0) {
-        a0->mUnk_468 = v5 - 1;
+        a0->mStateValue = v5 - 1;
         a0->mWinkKind = 4;
-        v6 = a0->mUnk_468;
+        v6 = a0->mStateValue;
         if (v6 == 0x54 || v6 == 0x48 || v6 == 0x3c) {
             func_0208a2b4(&a0->mSound, -2, 0);
         }
-        if (a0->mUnk_468 == 0x28) {
+        if (a0->mStateValue == 0x28) {
             func_0200925c(a0, 0x12, 3);
             func_0203e5ac(a0, 2, 0x14);
         }
-        if (a0->mUnk_468 == 0) {
+        if (a0->mStateValue == 0) {
             if (PickRandomBelow_inline(5) == 0) {
                 func_020239a4(a0, 0);
             }
-            if (a0->mUnk_f0 == 8) {
+            if (a0->mAction == 8) {
                 func_0203e5e8(a0, a1);
                 func_02029248(a0);
                 v2 = 1;
@@ -63,15 +63,15 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             v1 = 0;
         }
     } else {
-        b4 = a0->mUnk_490;
+        b4 = a0->mEventVector;
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             v9 = func_02028120(a0);
-            if (IsTouchHeldNear(data_0214da80, &b4, MUL_FIXED12_ROUNDED_S64(v9, 0xcd0)) != 0) {
+            if (IsTouchHeldNear(gDogFieldControl, &b4, MUL_FIXED12_ROUNDED_S64(v9, 0xcd0)) != 0) {
                 v11 = func_0200962c(a0, 0x13, 0);
-                GetTouchPointFacingCamera(data_0214da80, &b4, &b4);
-                a0->mUnk_490 = b4;
+                GetTouchPointFacingCamera(gDogFieldControl, &b4, &b4);
+                a0->mEventVector = b4;
                 if (v11 != -1) {
-                    a0->mUnk_8a8[(s16) v11] = b4;
+                    a0->mEmitterOffsets[(s16) v11] = b4;
                 } else {
                     func_0200925c(a0, 0x4f, 0);
                     func_0200925c(a0, 0x49, 0);
@@ -85,16 +85,16 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
                 v14 = func_02028120(a0);
                 v15 = func_02028120(a0);
                 v17 = MUL_FIXED12_ROUNDED_S64(v15, v14);
-                if (IsTouchHeldNear(data_0214da80, &a0->mUnk_2e8, MUL_FIXED12_ROUNDED_S64(v17, 0x19a)) != 0) {
+                if (IsTouchHeldNear(gDogFieldControl, &a0->mUnk_2e8, MUL_FIXED12_ROUNDED_S64(v17, 0x19a)) != 0) {
                     func_0200925c(a0, 0x13, 0);
                     func_020093f8(a0, 0x12, 3, 0, 1);
                     func_0203e5ac(a0, 2, 0xd);
-                    a0->mUnk_468 = 0x5a;
+                    a0->mStateValue = 0x5a;
                 }
                 a0->mLookTargetPos = b4;
                 a0->mLookMode = 9;
                 v1 = 0;
-                a0->mUnk_12e = a3;
+                a0->mHeadTwistAngle = a3;
             }
         }
     }

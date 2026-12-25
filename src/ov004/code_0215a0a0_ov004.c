@@ -232,7 +232,7 @@ void func_ov004_02161a8c(void *a0) {
     data_ov004_0216e3c0->mUnk_1c = 0x20;
     data_ov004_0216e3c0->mUnk_1d = 0x17;
     data_ov004_0216e3c0->mUnk_00 = 0;
-    data_ov004_0216e3c0->mUnk_24 = func_0202816c(v1)->mUnk_76;
+    data_ov004_0216e3c0->mUnk_24 = func_0202816c(v1)->mWalkStepMax;
     data_ov004_0216e3c0->mUnk_04 = 0;
     data_ov004_0216e3c0->mUnk_08 = 0;
     data_ov004_0216e3c0->mUnk_0c = 0;
@@ -2281,11 +2281,11 @@ void func_ov004_0215ba94(void) {
                         if (data_ov004_0216e3c0->mUnk_36c4->mUnk_2319 < 0) {
                             AddTrainerPoints(-0xa);
                         }
-                        j = data_ov004_0216e3c0->mUnk_36c4->mUnk_2314 + func_0202816c(v2)->mUnk_76;
+                        j = data_ov004_0216e3c0->mUnk_36c4->mUnk_2314 + func_0202816c(v2)->mWalkStepMax;
                         if (j >= 0x12c) {
                             j = 0x12c;
                         }
-                        func_0202816c(v2)->mUnk_76 = j;
+                        func_0202816c(v2)->mWalkStepMax = j;
                         func_02028174(v2);
                         func_0208df98(0xb4);
                         v1 = 1;

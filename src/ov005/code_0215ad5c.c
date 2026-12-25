@@ -112,9 +112,9 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
                 func_02027ed0(a0, 1, 0x1e);
                 func_02027ed0(a0, 2, -3);
             } else {
-                a0->mUnk_128++;
-                if (a0->mUnk_128 >= 0x3c) {
-                    a0->mUnk_128 = 0;
+                a0->mTouchStillFrames++;
+                if (a0->mTouchStillFrames >= 0x3c) {
+                    a0->mTouchStillFrames = 0;
                     func_02027b28(a0, -0x14);
                 }
                 func_02027ed0(a0, 1, -0xa);
@@ -131,7 +131,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
     v4 = func_02028120(a0);
     v5 = func_02028120(a0);
     v6 = MUL_FIXED12_ROUNDED(v5, v4);
-    if (IsTouchHeldNear(data_0214da80, a1, MUL_FIXED12_ROUNDED(v6, a2)) == 0) {
+    if (IsTouchHeldNear(gDogFieldControl, a1, MUL_FIXED12_ROUNDED(v6, a2)) == 0) {
         a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;
@@ -168,7 +168,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
     } else if (v11 > 0x14) {
         func_0203e5ac(a0, 2, 4);
         a0->mWinkKind = 4;
-        a0->mUnk_98 = 9;
+        a0->mSwingKind = 9;
     }
     a0->mUnk_488++;
     v15 = a0->mCounters.mUnk_1c;
@@ -220,19 +220,19 @@ void func_ov005_0215b14c(struct DogObject *a0) {
     Vec3 b36;
 
     b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    GetTouchPointFacingCamera(data_0214da80, &b12, &a0->mUnk_2dc);
+    GetTouchPointFacingCamera(gDogFieldControl, &b12, &a0->mHeadPos);
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
     b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b24.y = v1;
     b24.z = v2;
-    VEC_Subtract(&b12, &a0->mUnk_2dc, &b36);
+    VEC_Subtract(&b12, &a0->mHeadPos, &b36);
     AddScaledVec3(0x3000, &b36, &b0, &a0->mLookTargetPos);
     a0->mLookTargetPos.y += (b36.y * 3 - 0x6000);
     if (VEC_DotProduct(&b36, &b24) > 0) {
-        a0->mUnk_12e = 0xf400;
+        a0->mHeadTwistAngle = 0xf400;
     } else {
-        a0->mUnk_12e = 0xc00;
+        a0->mHeadTwistAngle = 0xc00;
     }
     func_ov005_0215b238(a0, &a0->mUnk_378, 0x1004);
 }
@@ -254,7 +254,7 @@ void func_ov005_0215af78(struct DogObject *a0) {
     b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = data_0214da80;
+    v3 = gDogFieldControl;
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b12.y = v1;
     b12.z = v2;
@@ -264,9 +264,9 @@ void func_ov005_0215af78(struct DogObject *a0) {
     AddScaledVec3(0x7000, &b36, &b0, &a0->mLookTargetPos);
     a0->mLookTargetPos.y += 0x8000;
     if (VEC_DotProduct(&b36, &b12) > 0) {
-        a0->mUnk_12e = 0x1000;
+        a0->mHeadTwistAngle = 0x1000;
     } else {
-        a0->mUnk_12e = 0xf000;
+        a0->mHeadTwistAngle = 0xf000;
     }
     b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b24.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
@@ -313,7 +313,7 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
 
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = data_0214da80;
+    v3 = gDogFieldControl;
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = v1;
     b0.z = v2;
@@ -326,9 +326,9 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
     AddScaledVec3(0x3000, &b24, v5, v6);
     a0->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&b24, &b0) > 0) {
-        a0->mUnk_12e = 0x1000;
+        a0->mHeadTwistAngle = 0x1000;
     } else {
-        a0->mUnk_12e = 0xf000;
+        a0->mHeadTwistAngle = 0xf000;
     }
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
@@ -347,13 +347,13 @@ void func_ov005_0215ad5c(struct DogObject *a0) {
                 func_0203e5ac(a0, 0, 0x1e1);
                 func_0203e5ac(a0, 1, 0);
                 a0->mLookMode = 0;
-                a0->mUnk_12e = 0;
+                a0->mHeadTwistAngle = 0;
                 break;
             case 2:
                 func_0203e5ac(a0, 0, 0x1e2);
                 func_0203e5ac(a0, 1, 0);
                 a0->mLookMode = 0;
-                a0->mUnk_12e = 0;
+                a0->mHeadTwistAngle = 0;
                 break;
             default:
                 func_0203e5ac(a0, 0, 0);

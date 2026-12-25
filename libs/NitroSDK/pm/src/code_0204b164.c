@@ -132,13 +132,13 @@ void func_0204b710(struct DogObject *a0) {
         if (v1 == 0x1e3 && func_02035450(a0, 0x1e) != 0) {
             func_0203e5ac(a0, 0, 0x17);
             a0->mLookMode = 5;
-            a0->mUnk_98 = 7;
+            a0->mSwingKind = 7;
             func_02026810(a0);
             func_02025ba0(a0);
         }
     } else {
         a0->mLookTargetPos = a0->mUnk_360;
-        if (a0->mUnk_98 == 7) {
+        if (a0->mSwingKind == 7) {
             a0->mMoveTargetPos.x = a0->mPos.x + (a0->mSideAxis.x - (a0->mFrontAxis.x << 1));
             a0->mMoveTargetPos.y = a0->mPos.y;
             a0->mMoveTargetPos.z = a0->mPos.z + (a0->mSideAxis.z - (a0->mFrontAxis.z << 1));

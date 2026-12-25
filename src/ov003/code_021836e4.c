@@ -92,7 +92,7 @@ static inline s32 func_ov003_02183c34_inline(struct DogObject *a0) {
     v10 = func_02028120(a0);
     v11 = func_02028120(a0);
     v12 = MUL_FIXED12_ROUNDED(v11, v10);
-    return IsTouchHeldNear(data_0214da80, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v12, 0x802));
+    return IsTouchHeldNear(gDogFieldControl, &a0->mUnk_360, MUL_FIXED12_ROUNDED(v12, 0x802));
 }
 
 static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {
@@ -100,7 +100,7 @@ static inline s32 func_ov003_02183c34_inline3(struct DogObject *a0) {
     u16 v2;
 
     v1 = 0;
-    switch (a0->mUnk_95) {
+    switch (a0->mLookTurnState) {
         case 0:
         case 3:
         case 4:
@@ -161,8 +161,8 @@ void func_ov003_02183c34(struct DogObject *a0) {
     u16 v27;
     struct Unkov003_02183c34Z b0;
 
-    GetTouchPointFacingCamera(data_0214da80, &a0->mUnk_420, &a0->mUnk_360);
-    VEC_Subtract(&a0->mUnk_420, a0->mUnk_348, &b0.mUnk_00);
+    GetTouchPointFacingCamera(gDogFieldControl, &a0->mTailAimPoint, &a0->mUnk_360);
+    VEC_Subtract(&a0->mTailAimPoint, a0->mUnk_348, &b0.mUnk_00);
     v1 = b0.mUnk_00.z;
     v2 = b0.mUnk_00.x;
     v3 = b0.mUnk_00.y;
@@ -170,11 +170,11 @@ void func_ov003_02183c34(struct DogObject *a0) {
     v5 = func_02028120(a0);
     v6 = MUL_FIXED12_ROUNDED(v5, 0x19a0);
     if (v4 < MUL_FIXED12_ROUNDED(v6, v6)) {
-        AddScaledVec3(FX_Div(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mUnk_420);
+        AddScaledVec3(FX_Div(v6, FX_Sqrt(v4)), &b0.mUnk_00, a0->mUnk_348, &a0->mTailAimPoint);
     }
-    a0->mLookTargetPos = a0->mUnk_420;
+    a0->mLookTargetPos = a0->mTailAimPoint;
     func_ov003_0218414c(a0);
-    v7 = a0->mUnk_95;
+    v7 = a0->mLookTurnState;
     switch (v7) {
         default:
             func_0203e5ac(a0, 0, 0);
@@ -193,20 +193,20 @@ void func_ov003_02183c34(struct DogObject *a0) {
             break;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && func_ov003_02183c34_inline(a0) != 0) {
-        a0->mUnk_474 = 0;
-        a0->mUnk_478++;
+        a0->mStateValue4 = 0;
+        a0->mStateValue5++;
         v14 = data_02159e94->mUnk_94;
         if (v14 <= 0) {
             v14 = -v14;
         }
-        a0->mUnk_47c += v14;
+        a0->mStateValue6 += v14;
         v15 = data_02159e94->mUnk_98;
         if (v15 <= 0) {
             v15 = -v15;
         }
-        a0->mUnk_47c += v15;
+        a0->mStateValue6 += v15;
     } else {
-        a0->mUnk_474++;
+        a0->mStateValue4++;
     }
     func_02027ed0(a0, 5, 0xa);
     func_ov003_0218a0f0(a0, 1);
@@ -229,7 +229,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
         }
     }
     a0->mUnk_b9 = 1;
-    if (a0->mUnk_474 > 5) {
+    if (a0->mStateValue4 > 5) {
         func_0203e5e8(a0, 0xec);
         return;
     }
@@ -240,16 +240,16 @@ void func_ov003_02183c34(struct DogObject *a0) {
         return;
     }
     v21 = a0->mConditionKind;
-    if (v21 == 1 && a0->mUnk_478 > 0x3c) {
+    if (v21 == 1 && a0->mStateValue5 > 0x3c) {
         func_0203e5e8(a0, (s16) (func_ov003_02183c34_inline3(a0) + 0x3a2));
         return;
     }
-    if (a0->mUnk_478 <= 0xc8) {
+    if (a0->mStateValue5 <= 0xc8) {
         return;
     }
     v22 = func_ov003_02183c34_inline4(v21);
     v24 = 0;
-    switch (a0->mUnk_95) {
+    switch (a0->mLookTurnState) {
         case 0:
         case 3:
         case 4:
@@ -330,7 +330,7 @@ void func_ov003_021839e8(struct DogObject *a0) {
     if (func_0203535c(a0) == 0) {
         return;
     }
-    v1 = data_02159e7c->mUnk_00;
+    v1 = gFieldSetup->mUnk_00;
     if (v1 == 1 || v1 == 4) {
         func_0203e5e8(a0, 0x3ab);
         return;
@@ -411,8 +411,8 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
             func_02024d30(a0, 0x3b, 0x56, v2 * MUL_FIXED12_ROUNDED(v5, 0x97));
         }
     }
-    if (a0->mUnk_a3 != 0 && func_02022e04(a0, a0->mUnk_f2) != 0) {
-        a0->mUnk_122++;
+    if (a0->mIsTrickCommanded != 0 && func_02022e04(a0, a0->mCandidateTrickId) != 0) {
+        a0->mTrickHeldFrames++;
     }
     if (func_0202c55c(a0, (s16) (a1 + 7)) != 0) {
         return;

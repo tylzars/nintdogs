@@ -345,7 +345,7 @@ void func_0210aa68(struct NpcMessage *message) {
 
 void PickNpcMessageRecord(struct NpcMessage *message) {
     struct RecordPick picks[3];
-    struct Unk020cf098 *dogData;
+    struct DogSaveData *dogData;
     s32 i;
     s32 usedCount;
     s32 place;
@@ -356,9 +356,9 @@ void PickNpcMessageRecord(struct NpcMessage *message) {
 
     dogData = func_0202816c(message->mDog);
     usedCount = 0;
-    picks[0].mRecord = &dogData->mUnk_7d0.mUnk_00;
-    picks[1].mRecord = &dogData->mUnk_7d8.mUnk_00;
-    picks[2].mRecord = &dogData->mUnk_7e0.mUnk_00;
+    picks[0].mRecord = &dogData->mDiscDogRecord.mUnk_00;
+    picks[1].mRecord = &dogData->mAgilityRecord.mUnk_00;
+    picks[2].mRecord = &dogData->mDogShowRecord.mUnk_00;
     isRepeated = 0;
     place = -1;
     for (i = 0; i < 3; i++) {
@@ -443,7 +443,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
     struct Unk020cb9f8 *nameTexts;
 
     text = NULL;
-    info = data_02159e7c;
+    info = gFieldSetup;
     entry = info->mUnk_20;
     flaggedIndex = -1;
     for (i = 0; i < 3; i++) {
@@ -466,7 +466,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
                     dog = func_01ffdb08(flaggedIndex);
                     break;
             }
-            text = func_0202816c(dog)->mUnk_78;
+            text = func_0202816c(dog)->mName;
             break;
         case 0x30005:
             text = NULL;
@@ -491,7 +491,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
                     breedDog = func_01ffdb08(flaggedIndex);
                     break;
             }
-            text = func_020cac38(func_0202816c(breedDog)->mUnk_00);
+            text = func_020cac38(func_0202816c(breedDog)->mBreed);
             break;
         case 0x3000e:
             recordIndex = gRecordIndex;
@@ -521,7 +521,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
                 nameTexts = data_02159e30->mUnk_38;
                 text = func_020cbbe8(
                     nameTexts,
-                    ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(data_02159e80->mNpcRecordIndices[0])->mUnk_00]
+                    ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00]
                         .mNameMessageId,
                     1);
             }

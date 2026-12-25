@@ -128,14 +128,14 @@ u16 *GetPickedDogNameInsert(s32 tag, s32 a1) {
 
     name = NULL;
     if (tag == 0x30002) {
-        name = func_0202816c(func_01ffdb08(GetPickedDogIndex()))->mUnk_78;
+        name = func_0202816c(func_01ffdb08(GetPickedDogIndex()))->mName;
     }
     return name;
 }
 
 s32 GetDogSelectRefusal(s32 dogSlot) {
     void *dog;
-    struct Unk020cf098 *save;
+    struct DogSaveData *save;
     s32 refusal;
     struct Unk020e2080 *task;
     s32 purpose;
@@ -204,7 +204,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                 agilityClock = data_0214d750;
                 if (IsContestLimitReached(save, &agilityClock->mUnk_1c, &agilityClock->mUnk_2c) != 0) {
                     refusal = 2;
-                } else if (save->mUnk_6a <= 0) {
+                } else if (save->mAgilityClass <= 0) {
                     refusal = 3;
                 } else if (func_02027f68(dog, 3) == 0x2710) {
                     refusal = 4;
@@ -347,7 +347,7 @@ void NopDogSelectTaskCallback(void) {}
 void SetDogSelectTaskResult(struct Unk020e20ec *task) {
     struct Unk020e2140 *args;
     s32 dogSlot;
-    struct Unk020cf098 *save;
+    struct DogSaveData *save;
     s32 purpose;
 
     if (data_02159e94->mUnk_6c == -1) {
@@ -366,14 +366,14 @@ void SetDogSelectTaskResult(struct Unk020e20ec *task) {
         purpose = args->mUnk_04;
         switch (purpose) {
             case 1:
-                args->mUnk_08 = save->mUnk_68;
+                args->mUnk_08 = save->mDiscDogClass;
                 return;
             case 2:
             case 6:
-                args->mUnk_08 = save->mUnk_6a;
+                args->mUnk_08 = save->mAgilityClass;
                 return;
             case 3:
-                args->mUnk_08 = save->mUnk_6c;
+                args->mUnk_08 = save->mDogShowClass;
                 return;
             case 0:
             case 4:

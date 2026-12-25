@@ -21,7 +21,7 @@ static inline BOOL GetAgilityBarBPath(struct Unkov006_0215e870 *obstacle, struct
         placement = func_0200c488(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = &data_0214da7c->mUnk_18[(s16) placement->mUnk_20];
+            *outPath = &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -41,9 +41,9 @@ static inline struct Unk0200cfc8X *GetAgilityBarBPathPoint(struct Unk0200cfc8Z *
         index = path->mUnk_02 - 1;
     }
     if (obstacle->mUnk_34 == 0) {
-        point = &data_0214da7c->mUnk_1c[(s16) (path->mUnk_00 + index)];
+        point = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + index)];
     } else if (obstacle->mUnk_34 == 1) {
-        point = &data_0214da7c->mUnk_1c[(s16) (path->mUnk_00 + path->mUnk_02 - 1 - index)];
+        point = &gMapToolData->mUnk_1c[(s16) (path->mUnk_00 + path->mUnk_02 - 1 - index)];
     }
     return point;
 }
@@ -83,9 +83,9 @@ void UpdateDogState1262(struct DogObject *dog) {
     obstacle = func_02036188(dog);
     if (GetAgilityBarBPath(obstacle, &placement, &path)) {
         if (stamina < 0x3e8) {
-            dog->mUnk_46c = 1;
+            dog->mStateValue2 = 1;
         }
-        switch (dog->mUnk_46c) {
+        switch (dog->mStateValue2) {
             case 0:
                 point = GetAgilityBarBPathPoint(path, obstacle, dog->mStep);
                 nextPoint = GetAgilityBarBPathPoint(path, obstacle, dog->mStep + 1);
@@ -102,17 +102,17 @@ void UpdateDogState1262(struct DogObject *dog) {
                     }
                 }
                 if (dog->mStep >= 3 && dog->mStep < path->mUnk_02 - 3) {
-                    touchPos = gDogManager->mUnk_74;
+                    touchPos = gDogManager->mTouchPos;
                     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 &&
                         func_0200b270(&touchPos, placement->mUnk_08, SIN_OF_ANGLE(placement->mUnk_04),
                                       COS_OF_ANGLE(placement->mUnk_04), 0xa000, 0x32000) == 0) {
-                        dog->mUnk_46c = 1;
+                        dog->mStateValue2 = 1;
                     } else if (PickRandomBelow_inline(100) == 0) {
                         if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
                             (stamina >= 5000 && stamina + 45000 < PickRandomBelow_inline(50000))) {
                             func_0203e5ac(dog, 0, 8);
                             func_02026c14(dog);
-                            dog->mUnk_46c = 2;
+                            dog->mStateValue2 = 2;
                         }
                     }
                 }
@@ -128,7 +128,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                         break;
                 }
                 if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-                    dog->mMoveTargetPos = gDogManager->mUnk_74;
+                    dog->mMoveTargetPos = gDogManager->mTouchPos;
                 }
                 dog->mLookTargetPos = dog->mMoveTargetPos;
                 dog->mFaceTargetPos = dog->mLookTargetPos;
@@ -144,32 +144,32 @@ void UpdateDogState1262(struct DogObject *dog) {
                     isOutside = 1;
                 }
                 if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-                    dog->mUnk_468++;
-                    if (dog->mUnk_468 > 100) {
+                    dog->mStateValue++;
+                    if (dog->mStateValue > 100) {
                         dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
                     }
-                    if (dog->mUnk_468 > 200) {
+                    if (dog->mStateValue > 200) {
                         func_0203e5ac(dog, 1, 6);
                         dog->mWinkKind = 2;
                     }
                 } else {
                     func_0203e5ac(dog, 1, 0);
                     dog->mWinkKind = 0;
-                    dog->mUnk_468 = 0;
+                    dog->mStateValue = 0;
                 }
                 break;
             case 2:
                 dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-                dog->mUnk_468++;
-                if (dog->mUnk_468 > 200) {
-                    dog->mUnk_46c = 1;
-                } else if (dog->mUnk_468 > 60) {
+                dog->mStateValue++;
+                if (dog->mStateValue > 200) {
+                    dog->mStateValue2 = 1;
+                } else if (dog->mStateValue > 60) {
                     for (i = dog->mStep + 1; i < GetAgilityPathCount(path); i++) {
                         point = GetAgilityBarBPathPoint(path, obstacle, i);
-                        if (IsTouchHeldNear(data_0214da80, point, 0x24000) != 0) {
+                        if (IsTouchHeldNear(gDogFieldControl, point, 0x24000) != 0) {
                             func_0203e5ac(dog, 0, 0x11);
                             func_020266e8(dog);
-                            dog->mUnk_46c = 0;
+                            dog->mStateValue2 = 0;
                             break;
                         }
                     }
@@ -187,7 +187,7 @@ void UpdateDogState1262(struct DogObject *dog) {
         }
         VEC_Subtract(&dog->mPos, &dog->mPosChange, &prevPos);
         for (j = 0; j < GetAgilityPathCount(path); j++) {
-            if (j != dog->mUnk_474) {
+            if (j != dog->mStateValue4) {
                 barPoint = GetAgilityBarBPathPoint(path, obstacle, j);
                 if (barPoint->mUnk_24 != 0) {
                     gateEnd = barPoint->mUnk_00;
@@ -198,12 +198,12 @@ void UpdateDogState1262(struct DogObject *dog) {
                     gateStart.z += gateDirZ;
                     if (func_0200b4c0(&gateStart, &gateEnd, &dog->mPos, &prevPos) != 0) {
                         barBit = 1 << j;
-                        if (dog->mUnk_470 > barBit || (dog->mUnk_470 & barBit) != 0 ||
+                        if (dog->mStateValue3 > barBit || (dog->mStateValue3 & barBit) != 0 ||
                             ((j & 1) != 0 ? -side : side) > 0) {
-                            dog->mUnk_470 |= 1 << path->mUnk_02;
+                            dog->mStateValue3 |= 1 << path->mUnk_02;
                         }
-                        dog->mUnk_470 |= barBit;
-                        dog->mUnk_474 = j;
+                        dog->mStateValue3 |= barBit;
+                        dog->mStateValue4 = j;
                         func_02027dd8(dog, 3, 15);
                     }
                 }
@@ -216,31 +216,31 @@ void UpdateDogState1262(struct DogObject *dog) {
             case 0:
                 break;
             case 1:
-                if (dog->mUnk_470 == 0x124924) {
-                    gDogManager->mUnk_2e = AGILITY_RESULT_BAR_B_PASSED;
+                if (dog->mStateValue3 == 0x124924) {
+                    gDogManager->mObstacleResult = AGILITY_RESULT_BAR_B_PASSED;
                     dogManager = gDogManager;
-                    dogManager->mUnk_2c++;
-                    if (dogManager->mUnk_2c >= 5) {
+                    dogManager->mClearStreak++;
+                    if (dogManager->mClearStreak >= 5) {
                         SetAgPointBg(3);
                     } else {
                         SetAgPointBg(2);
                     }
                 } else {
-                    gDogManager->mUnk_2e = AGILITY_RESULT_BAR_B_FAILED;
-                    gDogManager->mUnk_2c = 0;
+                    gDogManager->mObstacleResult = AGILITY_RESULT_BAR_B_FAILED;
+                    gDogManager->mClearStreak = 0;
                     SetAgPointBg(1);
                 }
                 break;
             case 2:
-                gDogManager->mUnk_2e = AGILITY_RESULT_BAR_B_FAILED;
-                gDogManager->mUnk_2c = 0;
+                gDogManager->mObstacleResult = AGILITY_RESULT_BAR_B_FAILED;
+                gDogManager->mClearStreak = 0;
                 SetAgPointBg(1);
                 break;
             case 3:
                 break;
             case 4:
-                gDogManager->mUnk_2e = AGILITY_RESULT_WRONG_ORDER;
-                gDogManager->mUnk_2c = 0;
+                gDogManager->mObstacleResult = AGILITY_RESULT_WRONG_ORDER;
+                gDogManager->mClearStreak = 0;
                 SetAgPointBg(1);
                 break;
         }

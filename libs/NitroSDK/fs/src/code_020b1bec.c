@@ -170,7 +170,7 @@ s32 func_020b1d6c(u32 a0, s32 a1) {
     s32 v4;
     s32 v5;
 
-    v1 = data_02159e78;
+    v1 = gField;
     v3 = v1->mUnk_0c;
     v5 = v3 + 0x1b34;
     if (a1 < 0x800) {

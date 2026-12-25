@@ -156,7 +156,7 @@ void func_020487f8(struct DogObject *a0) {
 
 static inline s32 func_02048360_inline(struct DogObject *a0, u32 a1) {
     if (a0) {
-        switch ((s8) a0->mUnk_484) {
+        switch ((s8) a0->mEventValue) {
             case 2:
                 return a1 < 0x64 ? 3 : 4;
             case 1:

@@ -188,7 +188,7 @@ void ShowHomeResult2Cells(void) {
 static inline s32 IsNotOwnDog(s32 dogIndex) {
     s32 isNotOwn;
     void *dog;
-    struct Unk020cf098 *dogData;
+    struct DogSaveData *dogData;
 
     isNotOwn = 0;
     dog = func_01ffdb08((s16) dogIndex);
@@ -204,7 +204,7 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
 BOOL func_02106e6c(s32 slot) {
     s32 unmatched;
     void *dog;
-    struct Unk020cf098 *data;
+    struct DogSaveData *data;
 
     unmatched = 0;
     dog = func_01ffdb08((s16) slot);

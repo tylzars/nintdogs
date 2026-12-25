@@ -71,7 +71,7 @@ void func_020a7924(struct ItemObject *a0, s32 a1) {
     a0->mUnk_17c.x = 0;
     a0->mUnk_17c.y = 0;
     a0->mUnk_17c.z = 0;
-    a0->mUnk_188 = 0;
+    a0->mIsHolderNotified = 0;
     func_0208bad4(&a0->mSound, a0->mStatus.mKind);
     a0->mUnk_1dc = 0;
     a0->mUnk_1e0 = 0;

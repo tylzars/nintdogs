@@ -87,8 +87,8 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
     dog->mUnk_b9 = 1;
     index = (s16) pointIndex;
     cameraDir = data_02159e94->mUnk_1c->mUnk_00.mForward;
-    GetTouchPointFacingCamera(data_0214da80, &dog->mUnk_3c0[index], &dog->mTouchPoints[index]);
-    VEC_Subtract(&dog->mUnk_3c0[index], &dog->mUnk_2dc, &offset);
+    GetTouchPointFacingCamera(gDogFieldControl, &dog->mEarDragPoints[index], &dog->mTouchPoints[index]);
+    VEC_Subtract(&dog->mEarDragPoints[index], &dog->mHeadPos, &offset);
     offsetY = offset.y;
     offsetZ = offset.z;
     offsetX = offset.x;
@@ -97,13 +97,13 @@ void UpdateDogPoseEarDragState(struct DogObject *dog, s32 pose, s32 pointIndex) 
     scale = func_02028120(dog);
     radius = MUL_FIXED12_ROUNDED(scale, 0x19a0);
     if (distanceSquared < MUL_FIXED12_ROUNDED(radius, radius)) {
-        AddScaledVec3(FX_Div(radius, FX_Sqrt(distanceSquared)), &offset, &dog->mUnk_2dc, &dog->mUnk_3c0[index]);
+        AddScaledVec3(FX_Div(radius, FX_Sqrt(distanceSquared)), &offset, &dog->mHeadPos, &dog->mEarDragPoints[index]);
     }
     lookScale = func_02028120(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(lookScale, -0x280a), &cameraDir, &dog->mPos, &offset);
-    GetTouchPointFacingCamera(data_0214da80, &dog->mLookTargetPos, &offset);
+    GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &offset);
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0 ||
-        IsTouchHeldNear(data_0214da80, &dog->mTouchPoints[index],
+        IsTouchHeldNear(gDogFieldControl, &dog->mTouchPoints[index],
                         MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(func_02028120(dog), func_02028120(dog)),
                                                    0x334)) == 0) {
         if (PickRandomBelow_inline(4) == 0) {

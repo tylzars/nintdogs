@@ -23,7 +23,7 @@ struct Unk020ce1d4;
 struct OptionSettings;
 struct Unk020ceb98;
 struct FriendProfile;
-struct Unk020cf098;
+struct DogSaveData;
 struct Unk02159e38B;
 
 struct ContestRecord {
@@ -135,7 +135,7 @@ s64 func_020cd01c(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2
 s32 func_020cd418(struct RTCDate *a0, struct RTCDate *a1);
 void func_020cd624(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2);
 s32 func_020cd6bc(struct Unk020cd6bc *a0);
-void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5);
+void func_020cd76c(struct DogSaveData *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a5);
 s32 func_020cd884(struct ContestRecord *a0, s32 a1, s32 a2, s32 a3, s16 a4);
 struct ContestRecord *func_020cd92c(s32 a0, s32 a1);
 void func_020cd974(s32 a0);

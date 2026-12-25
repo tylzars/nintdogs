@@ -151,7 +151,7 @@ static inline void func_020c36c0_inline4(struct Unk020c2d2c *a0, s32 a1) {
             func_020b50d0(&a0->mUnk_04, &b0, a0->mUnk_42);
             return;
         case 2:
-            if (data_02159e78->mUnk_06 != 0x12) {
+            if (gField->mUnk_06 != 0x12) {
                 a0->mUnk_34 = data_02140bfc;
                 a0->mUnk_38 = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
                 a0->mUnk_3c = data_02140bec;

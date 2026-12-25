@@ -13,7 +13,7 @@ void func_ov003_0218c7d0(struct DogObject *a0) {
     if (a0->mMoveState != 0) {
         return;
     }
-    if (a0->mUnk_a1 != 0) {
+    if (a0->mTurnKind != 0) {
         return;
     }
     func_ov003_0219687c(a0, func_020350fc(a0));

@@ -456,13 +456,13 @@ static inline NNSG3dAnmObj *AllocJointAnmObj(struct Unk0207d42cB **heap, NNSG3dR
     return anmObj;
 }
 
-static inline void InitNsbcaAnim(struct Unk020c95fcV *anim, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj) {
-    anim->mUnk_00 = 0;
+static inline void InitNsbcaAnim(struct NsbcaAnim *anim, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj) {
+    anim->mNodeMask = 0;
     anim->mUnk_04 = gDefaultBlendFrameCount;
     anim->mUnk_06 = gDefaultBlendFrameCount;
-    anim->mUnk_08 = 0x1000;
-    anim->mUnk_0c = renderObj;
-    anim->mUnk_10 = anmObj;
+    anim->mBlendRatio = 0x1000;
+    anim->mRenderObj = renderObj;
+    anim->mAnmObj = anmObj;
     anim->mUnk_14.mUnk_00 = 0;
     anim->mUnk_14.mUnk_01 = 0;
     anim->mUnk_14.mUnk_02 = 0;
@@ -472,8 +472,8 @@ static inline void InitNsbcaAnim(struct Unk020c95fcV *anim, NNSG3dRenderObj *ren
     anim->mUnk_14.mFrameIndex = 0;
 }
 
-struct Unk020c95fcV *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
-    struct Unk020c95fcV *anims;
+struct NsbcaAnim *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
+    struct NsbcaAnim *anims;
     NNSG3dAnmObj *anmObj;
     s16 i;
 

@@ -76,17 +76,17 @@ s32 func_02050bfc(struct DogObject *a0) {
         return 0;
     }
     if (func_0202dfe4(a0) != 0) {
-        a0->mUnk_484 = 1;
+        a0->mEventValue = 1;
         return func_02050cbc(a0, v1);
     }
     v2 = func_02027884(a0, v1);
     switch (v2) {
         case 2:
         case 1:
-            a0->mUnk_484 = v2;
+            a0->mEventValue = v2;
             return func_02050fb8(a0, v1);
         case 0:
-            a0->mUnk_484 = v2;
+            a0->mEventValue = v2;
             return func_02050cbc(a0, v1);
         default:
             return 0;

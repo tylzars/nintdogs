@@ -20,7 +20,7 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
         func_02025d60(dog);
     }
     func_02037130(dog, 0x300);
-    if (func_020298c0(dog, 0, 0x1ff, 0) == 0 && dog->mUnk_a1 == 0) {
+    if (func_020298c0(dog, 0, 0x1ff, 0) == 0 && dog->mTurnKind == 0) {
         func_0203e5e8(dog, 0xec);
     }
 }

@@ -13,15 +13,15 @@
 static inline void func_ov004_02162890_inline(struct DogObject *a0) {
     Vec3 b0;
 
-    a0->mUnk_484 = 0;
-    a0->mPos.x = a0->mPos.x - a0->mUnk_484;
-    a0->mUnk_3f0[0].x = a0->mUnk_3f0[0].x - a0->mUnk_484;
-    a0->mUnk_3f0[1].x = a0->mUnk_3f0[1].x - a0->mUnk_484;
+    a0->mEventValue = 0;
+    a0->mPos.x = a0->mPos.x - a0->mEventValue;
+    a0->mAimPoints[0].x = a0->mAimPoints[0].x - a0->mEventValue;
+    a0->mAimPoints[1].x = a0->mAimPoints[1].x - a0->mEventValue;
     a0->mUnk_488 = a0->mUnk_488 + 1;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(a0->mEventValue);
     }
-    b0 = a0->mUnk_490;
+    b0 = a0->mEventVector;
     func_02039128(a0);
     VEC_Add(&a0->mPos, &b0, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);
@@ -46,15 +46,15 @@ void func_ov004_02162890(struct DogObject *a0) {
 void func_ov004_021627cc(struct DogObject *a0) {
     Vec3 b0;
 
-    a0->mUnk_484 = 0;
-    a0->mPos.x -= a0->mUnk_484;
-    a0->mUnk_3f0[0].x -= a0->mUnk_484;
-    a0->mUnk_3f0[1].x -= a0->mUnk_484;
+    a0->mEventValue = 0;
+    a0->mPos.x -= a0->mEventValue;
+    a0->mAimPoints[0].x -= a0->mEventValue;
+    a0->mAimPoints[1].x -= a0->mEventValue;
     a0->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mUnk_484);
+        SetRoadScrollSpeed(a0->mEventValue);
     }
-    b0 = a0->mUnk_490;
+    b0 = a0->mEventVector;
     func_02039128(a0);
     VEC_Add(&a0->mPos, &b0, &a0->mFaceTargetPos);
     func_02037130(a0, 0x300);

@@ -10,7 +10,7 @@
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk020cf098;
+struct DogSaveData;
 struct Unk0207d42cB;
 struct KennelDogEntry;
 struct NpcDogEntry;

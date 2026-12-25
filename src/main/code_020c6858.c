@@ -590,9 +590,9 @@ void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogI
     ArchiveUnload(archive);
 }
 
-struct Unk020cf098 *LoadNpcDog(s32 *heap, s32 index) {
+struct DogSaveData *LoadNpcDog(s32 *heap, s32 index) {
     const struct NpcDogEntry *entry;
-    struct Unk020cf098 *dog;
+    struct DogSaveData *dog;
     u32 size;
     char path[64];
     FSFile file;
@@ -613,8 +613,8 @@ struct Unk020cf098 *LoadNpcDog(s32 *heap, s32 index) {
     return dog;
 }
 
-void LoadKennelDog(struct Unk020cf098 **dog, u8 (**info)[0x13c], s32 *heap, s32 index) {
-    struct Unk020cf098 *dogData;
+void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 index) {
+    struct DogSaveData *dogData;
     char path[64];
     FSFile file;
     u8(*infoData)[0x13c];

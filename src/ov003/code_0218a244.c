@@ -49,7 +49,7 @@ BOOL SetDogStateByTouchSide(struct DogObject *dog) {
     conditionKind = dog->mConditionKind;
     switch (conditionKind) {
         case 0:
-            kind = dog->mUnk_8e;
+            kind = dog->mKind;
             switch (kind) {
                 case 2:
                 case 3:
@@ -170,11 +170,11 @@ BOOL SetDogStateByFacing(struct DogObject *dog, s32 pose) {
     cameraOffset->mOffset = data_02159e94->mUnk_1c->mUnk_00.mPos;
     VEC_Subtract(&cameraOffset->mOffset, &dog->mPos, &cameraOffset->mOffset);
     facing = func_02009dec(&offsetStorage.mOffset, &dog->mFrontAxis, &dog->mSideAxis);
-    dog->mUnk_a9 = pose;
+    dog->mReturnState = pose;
     if (func_02039268(dog) != 0) {
         return TRUE;
     }
-    if (dog->mUnk_8d == 7) {
+    if (dog->mCurrentKind == 7) {
         switch (pose) {
             case 0:
                 if (facing == 1) {
@@ -222,7 +222,7 @@ BOOL SetDogReturnState(struct DogObject *dog, s32 useFallback, s32 fallbackState
             return TRUE;
         }
     }
-    returnState = dog->mUnk_a9;
+    returnState = dog->mReturnState;
     if (returnState >= 0xf) {
         return FALSE;
     }
@@ -252,9 +252,9 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
         moveX = -moveX;
     }
     if (moveX + moveY > 0xa) {
-        dog->mUnk_124++;
-        if (dog->mUnk_124 >= 0x258) {
-            dog->mUnk_124 = 0;
+        dog->mTouchMoveFrames++;
+        if (dog->mTouchMoveFrames >= 0x258) {
+            dog->mTouchMoveFrames = 0;
             func_0202801c(dog, 0, 0x19);
             func_0202801c(dog, 1, 0x19);
             func_0202801c(dog, 3, -0x19);
@@ -264,14 +264,14 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
         func_02027ed0(dog, 2, -3);
         return;
     }
-    dog->mUnk_128++;
-    if (dog->mUnk_128 >= 0x3c) {
-        dog->mUnk_128 = 0;
+    dog->mTouchStillFrames++;
+    if (dog->mTouchStillFrames >= 0x3c) {
+        dog->mTouchStillFrames = 0;
         func_02027b28(dog, -0x14);
     }
-    dog->mUnk_126++;
-    if (dog->mUnk_126 >= 0x258) {
-        dog->mUnk_126 = 0;
+    dog->mTouchStillLongFrames++;
+    if (dog->mTouchStillLongFrames >= 0x258) {
+        dog->mTouchStillLongFrames = 0;
         func_0202801c(dog, 0, -0x19);
         func_0202801c(dog, 1, -0x19);
         func_0202801c(dog, 2, 0x19);

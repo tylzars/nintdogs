@@ -11,7 +11,7 @@ void func_ov004_0216c050(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x133;
     func_02026b9c(a0);
     func_02025538(a0);
-    a0->mUnk_46c = PickRandomBelow_inline(0x65) + 0x64;
+    a0->mStateValue2 = PickRandomBelow_inline(0x65) + 0x64;
 }
 
 void func_ov004_0216c028(struct DogObject *a0) {
@@ -375,28 +375,28 @@ void func_ov004_0216b620(struct DogObject *a0) {
 
 void func_ov004_0216b5e8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13f;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02026984(a0);
     func_02025ba0(a0);
 }
 
 void func_ov004_0216b5b4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x140;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02026984(a0);
     func_02025ba0(a0);
 }
 
 void func_ov004_0216b57c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x141;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02026984(a0);
     func_02025ba0(a0);
 }
 
 void func_ov004_0216b544(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x142;
-    a0->mUnk_ab = 1;
+    a0->mIsDecayForced = 1;
     func_02026984(a0);
     func_02025ba0(a0);
 }
@@ -404,26 +404,26 @@ void func_ov004_0216b544(struct DogObject *a0) {
 void func_ov004_0216b4fc(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026a9c(a0);
     func_02025ba0(a0);
-    a0->mUnk_484 = 0;
+    a0->mEventValue = 0;
 }
 
 void func_ov004_0216b4a8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x182;
     a0->mNextAnimIds[1] = 0x30;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026b78(a0);
     func_02025ba0(a0);
-    a0->mUnk_484 = 0;
+    a0->mEventValue = 0;
 }
 
 void func_ov004_0216b468(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x8e;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026504(a0);
     func_02025ba0(a0);
 }
@@ -431,7 +431,7 @@ void func_ov004_0216b468(struct DogObject *a0) {
 void func_ov004_0216b424(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x147;
     a0->mLookMode = 7;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02025f1c(a0);
     func_02025964(a0);
 }

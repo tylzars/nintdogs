@@ -175,7 +175,7 @@ struct Unk02159e80B {
     /* c */ s32 mUnk_0c;
 };
 
-extern struct Unk02159e80B *data_02159e80;
+extern struct Unk02159e80B *gWalkData;
 extern struct Unk02159ea0B *gDayColors;
 
 void *CreateFieldView3d(void *heap);
@@ -200,7 +200,7 @@ struct Unk020e565cD {
 struct Unk020e565c {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
-    /* 0004 */ struct Unk020cf098 mUnk_04;
+    /* 0004 */ struct DogSaveData mUnk_04;
     /* 0860 */ struct Unk020e565cC mUnk_860;
     /* 099c */ u8 pad_99c[0x1774];
     /* 2110 */ struct Unk020e565cD mUnk_2110;

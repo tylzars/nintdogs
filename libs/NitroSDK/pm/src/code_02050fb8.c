@@ -75,7 +75,7 @@ s32 func_02051220(struct DogObject *a0, void *a1) {
     if (v1 >= 0x2a1 && v1 <= 0x2ac) {
         return 1;
     }
-    if ((s8) a0->mUnk_484 >= 1) {
+    if ((s8) a0->mEventValue >= 1) {
         return 4;
     }
     if ((u16) (s16) (v1 - 0x2b1) <= 1) {
@@ -127,7 +127,7 @@ s32 func_020511a8(struct DogObject *a0) {
     if (!v1) {
         return 0;
     }
-    a0->mUnk_484 = func_02027884(a0, v1);
+    a0->mEventValue = func_02027884(a0, v1);
     func_0203e5e8(a0, 0x295);
     return 1;
 }

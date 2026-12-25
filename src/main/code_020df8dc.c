@@ -468,7 +468,7 @@ u16 *GetSelectedDogMessageInsert(s32 tag, s32 index) {
         case 0x30002:
             nameDog = func_01ffdb08(func_020a5d54());
             if (nameDog != NULL) {
-                text = func_0202816c(nameDog)->mUnk_78;
+                text = func_0202816c(nameDog)->mName;
             }
             break;
         case 0x30005:
@@ -491,7 +491,7 @@ u16 *GetFirstDogMessageInsert(s32 tag, s32 index) {
         case 0x30002:
             nameDog = func_01ffdb08(0);
             if (nameDog != NULL) {
-                text = func_0202816c(nameDog)->mUnk_78;
+                text = func_0202816c(nameDog)->mName;
             }
             break;
         case 0x30005:
@@ -517,13 +517,13 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
     switch (tag) {
         case 0x30000:
             if (index == 1) {
-                text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+                text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
             }
             break;
         case 0x30002:
             switch (index) {
                 case 0:
-                    fieldDog = data_02159e7c->mUnk_20;
+                    fieldDog = gFieldSetup->mUnk_20;
                     for (slot = 0; slot < 3; slot++) {
                         if ((fieldDog->mUnk_00 & 4) != 0) {
                             dogSlot = slot;
@@ -533,13 +533,13 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
                     }
                     break;
                 case 1:
-                    setup = data_02159e7c;
+                    setup = gFieldSetup;
                     if (setup->mUnk_00 == 0xb) {
                         dogSlot = setup->mUnk_1c;
                     }
                     break;
             }
-            text = func_0202816c(func_01ffdb08(dogSlot))->mUnk_78;
+            text = func_0202816c(func_01ffdb08(dogSlot))->mName;
             break;
         case 0x30005:
             dog = func_01ffdb08(func_020a5d54());

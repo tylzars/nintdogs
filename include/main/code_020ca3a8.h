@@ -10,7 +10,7 @@ struct TagResult;
 struct Unk0207d42cB;
 struct ObjectNode;
 struct Unk0210efa4B;
-struct Unk020c95fcV;
+struct NsbcaAnim;
 struct ModelObject;
 struct Unk020c93d4;
 struct Camera;

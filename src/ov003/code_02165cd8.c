@@ -69,7 +69,7 @@ void func_ov003_02166284(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026468(a0);
     func_02025594(a0);
-    a0->mUnk_484 = 0;
+    a0->mEventValue = 0;
     func_0202bdcc(a0);
 }
 
@@ -78,7 +78,7 @@ void func_ov003_02166240(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026468(a0);
     func_02025594(a0);
-    a0->mUnk_484 = 1;
+    a0->mEventValue = 1;
     func_0202bdcc(a0);
 }
 

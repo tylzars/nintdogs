@@ -211,7 +211,7 @@ void func_020de854(struct Unk0203b934_108 *control) {
     struct Unk0214d750B *clock;
     s32 refusal;
     s32 callValue;
-    struct Unk020cf098 *record;
+    struct DogSaveData *record;
 
     control->mUnk_38 = 0;
     control->mUnk_3a = 0;
@@ -458,7 +458,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         } else {
             control->mUnk_bc = 0;
         }
-        if (data_02159e7c->mUnk_00 == 0) {
+        if (gFieldSetup->mUnk_00 == 0) {
             if ((u16) (gKeyState.mDown & 0xcf3) == 0) {
                 if (control->mUnk_c0 < 0x2a30) {
                     control->mUnk_c0++;
@@ -694,7 +694,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             side.x = -forward.z;
             side.y = 0;
             side.z = forward.x;
-            planeDistance = 0x2008 - data_02159e78->mUnk_0c;
+            planeDistance = 0x2008 - gField->mUnk_0c;
             planeOffset.x = MUL_FIXED12_ROUNDED_S64(forward.x, planeDistance);
             planeOffset.y = MUL_FIXED12_ROUNDED_S64(forward.y, planeDistance);
             planeOffset.z = MUL_FIXED12_ROUNDED_S64(forward.z, planeDistance);
@@ -875,7 +875,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     control->mUnk_138 = 0;
     control->mUnk_13c = NULL;
     control->mUnk_140 = NULL;
-    switch (data_02159e7c->mUnk_00) {
+    switch (gFieldSetup->mUnk_00) {
         case 0:
             control->mUnk_20 |= 1;
             control->mUnk_20 |= 8;
@@ -885,11 +885,11 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                 control->mUnk_26 = 1;
                 RequestTitleScene();
             } else {
-                switch (data_02159e7c->mUnk_0c) {
+                switch (gFieldSetup->mUnk_0c) {
                     case 12:
-                        item = FindItem(0, data_02159e7c->mUnk_18);
+                        item = FindItem(0, gFieldSetup->mUnk_18);
                         control->mUnk_26 = 5;
-                        RequestItemListScene(item->mCategory, data_02159e7c->mUnk_18);
+                        RequestItemListScene(item->mCategory, gFieldSetup->mUnk_18);
                         break;
                     case 4:
                     case 5:
@@ -897,9 +897,9 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                             control->mUnk_26 = 2;
                             RequestHomeScene();
                         } else {
-                            item = FindItem(0, data_02159e7c->mUnk_18);
+                            item = FindItem(0, gFieldSetup->mUnk_18);
                             control->mUnk_26 = 5;
-                            RequestItemListScene(item->mCategory, data_02159e7c->mUnk_18);
+                            RequestItemListScene(item->mCategory, gFieldSetup->mUnk_18);
                         }
                         break;
                     case 8:
@@ -911,7 +911,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                         break;
                     case 10:
                     case 11:
-                        if (data_02159e7c->mUnk_12 != 0) {
+                        if (gFieldSetup->mUnk_12 != 0) {
                             control->mUnk_26 = 2;
                             RequestHomeScene();
                         } else {
@@ -963,7 +963,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                         break;
                 }
             }
-            switch (data_02159e7c->mUnk_0c) {
+            switch (gFieldSetup->mUnk_0c) {
                 case 3:
                     if (GetLastActivityDogSlot() >= 0) {
                         control->mUnk_128.mUnk_00 = 2;
@@ -983,19 +983,19 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                 case 4:
                 case 5:
                     if (GetLastActivityDogSlot() >= 0) {
-                        if (data_02159e7c->mUnk_14 >= 0x2329) {
+                        if (gFieldSetup->mUnk_14 >= 0x2329) {
                             control->mUnk_128.mUnk_00 = 2;
                             control->mUnk_128.mUnk_02 = 0;
                             control->mUnk_128.mUnk_04 = 0xdb6;
-                        } else if (data_02159e7c->mUnk_14 >= 0x1771) {
+                        } else if (gFieldSetup->mUnk_14 >= 0x1771) {
                             control->mUnk_128.mUnk_00 = 2;
                             control->mUnk_128.mUnk_02 = 0;
                             control->mUnk_128.mUnk_04 = 0xdb7;
-                        } else if (data_02159e7c->mUnk_14 >= 0xbb9) {
+                        } else if (gFieldSetup->mUnk_14 >= 0xbb9) {
                             control->mUnk_128.mUnk_00 = 2;
                             control->mUnk_128.mUnk_02 = 0;
                             control->mUnk_128.mUnk_04 = 0xdb8;
-                        } else if (data_02159e7c->mUnk_14 >= 1) {
+                        } else if (gFieldSetup->mUnk_14 >= 1) {
                             control->mUnk_128.mUnk_00 = 2;
                             control->mUnk_128.mUnk_02 = 0;
                             control->mUnk_128.mUnk_04 = 0xdb9;
@@ -1003,7 +1003,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                     }
                     break;
                 case 6:
-                    if (GetLastActivityDogSlot() >= 0 && data_02159e7c->mUnk_16 == 1) {
+                    if (GetLastActivityDogSlot() >= 0 && gFieldSetup->mUnk_16 == 1) {
                         control->mUnk_128.mUnk_00 = 2;
                         control->mUnk_128.mUnk_02 = 0;
                         control->mUnk_128.mUnk_04 = 0xd21;
@@ -1031,7 +1031,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                 control->mUnk_128.mUnk_02 = 0;
                 control->mUnk_128.mUnk_04 = 0xcf8;
             } else {
-                func_02042834((s8) data_02159e7c->mUnk_1c);
+                func_02042834((s8) gFieldSetup->mUnk_1c);
             }
             netFlag = data_02159e74->mUnk_38 ? data_02159e74->mUnk_38->mUnk_04 : 0;
             if (netFlag != 0) {
@@ -1065,11 +1065,11 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 2;
             control->mUnk_4c = func_020de628;
             control->mUnk_26 = 18;
-            switch (data_02159e7c->mUnk_1a) {
+            switch (gFieldSetup->mUnk_1a) {
                 case 2:
                     control->mUnk_118 = 3;
-                    control->mUnk_11c = data_02159e7c->mUnk_0e;
-                    if (GetDog(control->mUnk_11c)->mUnk_78[0] != 0) {
+                    control->mUnk_11c = gFieldSetup->mUnk_0e;
+                    if (GetDog(control->mUnk_11c)->mName[0] != 0) {
                         control->mUnk_128.mUnk_00 = 2;
                         control->mUnk_128.mUnk_02 = 0;
                         control->mUnk_128.mUnk_04 = 0xc45;
@@ -1081,7 +1081,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                     break;
                 case 3:
                     control->mUnk_118 = 16;
-                    control->mUnk_11c = data_02159e7c->mUnk_0e;
+                    control->mUnk_11c = gFieldSetup->mUnk_0e;
                     control->mUnk_128.mUnk_00 = 2;
                     control->mUnk_128.mUnk_02 = 0;
                     control->mUnk_128.mUnk_04 = 0xc4e;
@@ -1181,7 +1181,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 1;
             control->mUnk_24 = 2;
             control->mUnk_26 = 39;
-            control->mUnk_7c = data_02159e7c->mUnk_10;
+            control->mUnk_7c = gFieldSetup->mUnk_10;
             if (control->mUnk_7c != -1) {
                 if (control->mUnk_76 == 0) {
                     control->mUnk_76 = 1;
@@ -1325,7 +1325,7 @@ s32 GetDiscThrowDistance(void) {
     control = data_02159e94;
     if (control->mUnk_58 == -2) {
         itemIndex = control->mUnk_7a;
-        field = data_02159e78;
+        field = gField;
         v4 = field->mUnk_0c;
         v8 = func_020dc900_enum;
         item = GetItemOrNull_inline(itemIndex);
@@ -1356,7 +1356,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     s32 v9;
     Vec3 b0;
 
-    field = data_02159e78;
+    field = gField;
     itemIndex = data_02159e94->mUnk_7a;
     points = 0;
     distance = 0;

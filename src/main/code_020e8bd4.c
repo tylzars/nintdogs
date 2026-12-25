@@ -83,7 +83,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
                 return;
             }
             control->mUnk_102 = 1;
-            if (data_02159e7c->mUnk_00 != 0xb) {
+            if (gFieldSetup->mUnk_00 != 0xb) {
                 OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, 0);
                 return;
             }
@@ -93,7 +93,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            mode = data_02159e7c->mUnk_00;
+            mode = gFieldSetup->mUnk_00;
             switch (mode) {
                 case 9:
                     walkFind = func_ov004_0215a8a0();
@@ -125,7 +125,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             }
             return;
         case 3:
-            if (data_02159e7c->mUnk_00 != 9) {
+            if (gFieldSetup->mUnk_00 != 9) {
                 RequestFieldState(control, 2);
                 ResetHomeButtons();
             } else {
@@ -133,12 +133,12 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             }
             StartFieldLeave(control, 0);
             func_0204262c();
-            if (data_02159e7c->mUnk_00 != 0xb) {
+            if (gFieldSetup->mUnk_00 != 0xb) {
                 AddItem(&control->mUnk_104.mUnk_00, 1);
             }
             control->mUnk_104.mUnk_00 = -1;
             control->mUnk_104.mUnk_02 = -1;
-            if (data_02159e7c->mUnk_00 == 9) {
+            if (gFieldSetup->mUnk_00 == 9) {
                 return;
             }
             func_020b95a0(&func_020a5fcc()->mUnk_88, 1);
@@ -177,7 +177,7 @@ u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30000) {
-        text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+        text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
     }
     return text;
 }
@@ -315,7 +315,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
     void *dog;
 
     text = NULL;
-    slotAddress = data_02159e7c->mUnk_20;
+    slotAddress = gFieldSetup->mUnk_20;
     guestSlot = -1;
     for (i = 0; i < 3; i++) {
         flags = slotAddress->mUnk_00;
@@ -330,19 +330,19 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
             dog = NULL;
             switch (variant) {
                 case 0:
-                    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+                    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
                     break;
                 case 1:
                     dog = func_01ffdb08(guestSlot);
                     break;
             }
-            text = func_0202816c(dog)->mUnk_78;
+            text = func_0202816c(dog)->mName;
         }
     } else if (variant == 1) {
         messageFile = data_02159e30->mUnk_38;
         text = func_020cbbe8(
             messageFile,
-            ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(data_02159e80->mNpcRecordIndices[0])->mUnk_00]
+            ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00]
                 .mNameMessageId,
             1);
     }
@@ -368,7 +368,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
     struct NpcMessageId message;
 
     guestSlot = -1;
-    slot = data_02159e7c->mUnk_20;
+    slot = gFieldSetup->mUnk_20;
     for (i = 0; i < 3; i++) {
         flags = slot->mUnk_00;
         if ((flags & 1) != 0 && (flags & 2) != 0) {
@@ -396,7 +396,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                         return;
                     }
                     func_01ffdb08(guestSlot);
-                    relation = data_02159e7c->mUnk_20[(s16) guestSlot].mUnk_10;
+                    relation = gFieldSetup->mUnk_20[(s16) guestSlot].mUnk_10;
                     switch (relation) {
                         default:
                             if (relation == 2) {
@@ -412,8 +412,8 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     }
                     control->mUnk_108 = 1;
                     control->mUnk_30 = 0;
-                    record = data_02159e80->mNpcRecordIndices[0];
-                    PickNpcMessage(&message, record, func_01ffdb08(data_02159e7c->mUnk_0e));
+                    record = gWalkData->mNpcRecordIndices[0];
+                    PickNpcMessage(&message, record, func_01ffdb08(gFieldSetup->mUnk_0e));
                     OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, 0);
                     return;
                 case 1:
@@ -510,7 +510,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-void StoreNetPartnerData(struct Unk020cf098 *dogData, struct Unk020e85f4B *item) {
+void StoreNetPartnerData(struct DogSaveData *dogData, struct Unk020e85f4B *item) {
     struct NetPartnerData *partner;
 
     MIi_CpuCopy16(dogData, gNetPartnerData, 0x260c);

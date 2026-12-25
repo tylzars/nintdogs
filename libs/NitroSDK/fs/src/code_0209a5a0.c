@@ -175,8 +175,8 @@ s32 func_0209ab74(struct ItemEntry *a0, s32 a1, s32 a2) {
     return v3;
 }
 
-static inline struct Unk020cf098 *func_0209a9fc_inline(s32 a0) {
-    struct Unk020cf098 *v1;
+static inline struct DogSaveData *func_0209a9fc_inline(s32 a0) {
+    struct DogSaveData *v1;
     s16 v2;
     s16 v3;
 
@@ -184,7 +184,7 @@ static inline struct Unk020cf098 *func_0209a9fc_inline(s32 a0) {
     v3 = -1;
     v2 = 0;
     do {
-        for (v3++; v3 < 3 && GetDog(v3)->mUnk_00 == 0xffff; v3++) {
+        for (v3++; v3 < 3 && GetDog(v3)->mBreed == 0xffff; v3++) {
         }
     } while (v2++ < a0);
     if (v3 >= 3) {
@@ -212,7 +212,7 @@ s32 func_0209a9fc(struct ItemEntry *a0, s32 a1, s32 a2) {
         v6 = 0;
         if (a2 == 4) {
             for (v7 = 0; v7 < CountDogs(); v7++) {
-                if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
+                if (v1->mId == func_0209a9fc_inline(v7)->mWornItemId) {
                     v6++;
                 }
             }
@@ -243,7 +243,7 @@ s32 func_0209a868(struct ItemEntry *a0, s32 a1, s32 a2) {
         v6 = 0;
         if (a2 == 4) {
             for (v7 = 0; v7 < CountDogs(); v7++) {
-                if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
+                if (v1->mId == func_0209a9fc_inline(v7)->mWornItemId) {
                     v6++;
                 }
             }
@@ -279,7 +279,7 @@ s32 func_0209a64c(struct ItemEntry *a0, s32 a1, s32 a2) {
         v6 = 0;
         if (a2 == 4) {
             for (v7 = 0; v7 < CountDogs(); v7++) {
-                if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
+                if (v1->mId == func_0209a9fc_inline(v7)->mWornItemId) {
                     v6++;
                 }
             }

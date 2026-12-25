@@ -53,7 +53,7 @@ static inline s32 func_02048fe4_inline5(struct DogObject *a0, s32 a1) {
 
 static inline s32 func_02048fe4_inline6(struct DogObject *a0, u16 a1) {
     if (a0 != 0) {
-        switch ((s8) a0->mUnk_484) {
+        switch ((s8) a0->mEventValue) {
             case 2:
                 return a1 < 100 ? 3 : 4;
             case 1:
@@ -137,9 +137,9 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
                 v3 = 0;
                 break;
         }
-        a0->mUnk_91[v9] = 4;
-        a0->mUnk_91[1 - v9] = 0;
-        func_020327bc(v11, &a0->mUnk_3f0[v9], v2);
+        a0->mAimModes[v9] = 4;
+        a0->mAimModes[1 - v9] = 0;
+        func_020327bc(v11, &a0->mAimPoints[v9], v2);
         func_020327bc(v11, &a0->mLookTargetPos, v1);
         *a1 = (&a0->mLookTargetPos)->y;
         func_02033c98(a0);
@@ -187,11 +187,11 @@ s32 func_02048fe4(struct DogObject *a0, s32 *a1, s32 a2, s32 a3, s16 a4, s32 a5)
         }
         if (PickRandomBelow_inline(80) == 0) {
             if (v9 == 1) {
-                a0->mUnk_12e = 0xf000;
+                a0->mHeadTwistAngle = 0xf000;
             } else {
-                a0->mUnk_12e = 0x1000;
+                a0->mHeadTwistAngle = 0x1000;
             }
-            a0->mUnk_12e += (u16) ((PickRandomBelow_inline(7) << 11) + 0xe800);
+            a0->mHeadTwistAngle += (u16) ((PickRandomBelow_inline(7) << 11) + 0xe800);
         }
         v3 = MulFixedRounded_inline(func_02028114(a0), 0x10);
         if ((a0->mPosChange.x > 0 ? a0->mPosChange.x : -a0->mPosChange.x) +

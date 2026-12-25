@@ -55,14 +55,14 @@ void func_020ce0a8(struct Unk02154228 *a0) {
     v1->mDirtyFlags |= 1;
 }
 
-struct Unk020cf098 *func_020ce084(s32 a0) {
+struct DogSaveData *func_020ce084(s32 a0) {
     struct Unk020cdfd4Z *v1;
 
     v1 = gSaveData->mUnk_14e4[(s16) a0].mBuffers[0];
     return &v1->mUnk_04;
 }
 
-void func_020ce03c(struct Unk020cf098 *a0, s32 a1) {
+void func_020ce03c(struct DogSaveData *a0, s32 a1) {
     struct Unk020cdfd4Z *v1;
 
     v1 = gSaveData->mUnk_14e4[(s16) a1].mBuffers[0];
@@ -77,7 +77,7 @@ void func_020cdfd4(s32 a0) {
     v1 = gSaveData->mUnk_14e4[(s16) a0].mBuffers[0];
     b0 = 0;
     MIi_CpuClear16(b0, &v1->mUnk_04, 0x85c);
-    v1->mUnk_04.mUnk_00 = 0xffff;
+    v1->mUnk_04.mBreed = 0xffff;
     v1->mUnk_8fe |= 1;
 }
 
@@ -89,7 +89,7 @@ s32 func_020cdf80(void) {
     v1 = 0;
     for (v3 = 0; v3 < 5; v3++) {
         v4 = gSaveData->mUnk_14e4[v3].mBuffers[0];
-        if (v4->mUnk_04.mUnk_00 != 0xffff) {
+        if (v4->mUnk_04.mBreed != 0xffff) {
             v1++;
         }
     }
@@ -104,7 +104,7 @@ s32 func_020cdf30(void) {
     v1 = -1;
     for (v2 = 0; v2 < 5; v2++) {
         v3 = gSaveData->mUnk_14e4[v2].mBuffers[0];
-        if (v3->mUnk_04.mUnk_00 == 0xffff) {
+        if (v3->mUnk_04.mBreed == 0xffff) {
             v1 = v2;
             break;
         }
@@ -112,11 +112,11 @@ s32 func_020cdf30(void) {
     return v1;
 }
 
-void func_020cdee8(struct FriendDog *a0, struct Unk020cf098 *a1) {
-    a0->mBreed = a1->mUnk_00;
-    a0->mVariant = a1->mUnk_02;
-    a0->mMarkKind = a1->mUnk_03;
-    MIi_CpuCopy16(a1->mUnk_78, a0->mName, 0x10);
+void func_020cdee8(struct FriendDog *a0, struct DogSaveData *a1) {
+    a0->mBreed = a1->mBreed;
+    a0->mVariant = a1->mVariant;
+    a0->mMarkKind = a1->mSex;
+    MIi_CpuCopy16(a1->mName, a0->mName, 0x10);
 }
 
 static inline void func_020cd9f0_inline3(u8 *a0, struct RTCDate *a1, struct RTCTime *a2) {

@@ -844,7 +844,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
                     do {
                         currentDog = dogNumber;
                         dogNumber++;
-                        if (entry->mUnk_00 == func_0209a238(currentDog)->mUnk_06) {
+                        if (entry->mUnk_00 == func_0209a238(currentDog)->mWornItemId) {
                             scene->mOwnedCount--;
                         }
                     } while (dogNumber < CountDogs());

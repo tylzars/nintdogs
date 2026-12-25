@@ -46,7 +46,7 @@ BOOL PickDogWeightedState(struct DogObject *dog) {
             func_0203e5e8(dog, 0x313);
             break;
     }
-    if (dog->mUnk_f0 == 1) {
+    if (dog->mAction == 1) {
         func_02029248(dog);
     } else if (func_02022e04(dog, 1) != 0) {
         func_02029248(dog);
@@ -60,7 +60,7 @@ BOOL SetDogPoseEndState(struct DogObject *dog, s32 pose) {
 
     switch (pose) {
         case 0:
-            mode = data_02159e7c->mUnk_00;
+            mode = gFieldSetup->mUnk_00;
             if (mode == 1 || mode == 4) {
                 func_0203e5e8(dog, 0x3ab);
                 return TRUE;

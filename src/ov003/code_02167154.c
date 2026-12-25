@@ -7,7 +7,7 @@
 
 void func_ov003_02167dbc(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x71;
-    a0->mUnk_91[1] = 3;
+    a0->mAimModes[1] = 3;
     func_020264c4(a0);
     func_02025594(a0);
     func_0202d804(a0, 6);
@@ -15,7 +15,7 @@ void func_ov003_02167dbc(struct DogObject *a0) {
 
 void func_ov003_02167d78(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x1da;
-    a0->mUnk_91[1] = 3;
+    a0->mAimModes[1] = 3;
     func_020264c4(a0);
     func_02025594(a0);
     func_0202d804(a0, 7);
@@ -23,7 +23,7 @@ void func_ov003_02167d78(struct DogObject *a0) {
 
 void func_ov003_02167d38(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x1dc;
-    a0->mUnk_91[1] = 3;
+    a0->mAimModes[1] = 3;
     func_020264c4(a0);
     func_02025594(a0);
     func_0202d804(a0, 8);
@@ -46,7 +46,7 @@ void func_ov003_02167cc0(struct DogObject *a0) {
 
 void func_ov003_02167c74(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x218;
-    a0->mUnk_98 = 9;
+    a0->mSwingKind = 9;
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
@@ -115,7 +115,7 @@ void func_ov003_02167a8c(struct DogObject *a0) {
 
 void func_ov003_02167a40(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x218;
-    a0->mUnk_98 = 9;
+    a0->mSwingKind = 9;
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
@@ -246,7 +246,7 @@ void func_ov003_02167660(struct DogObject *a0) {
 void func_ov003_0216760c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x15c;
     a0->mLookMode = 6;
-    a0->mUnk_99 = 1;
+    a0->mTailMode = 1;
     a0->mWinkKind = 1;
     func_020264e4(a0);
     func_02025594(a0);
@@ -339,7 +339,7 @@ void func_ov003_02167380(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x128;
     func_020264e4(a0);
     func_02025594(a0);
-    if (a0->mUnk_f2B != 0x1f) {
+    if (a0->mCandidateTrickIdU != 0x1f) {
         func_02023644(a0, 0x1f, 1);
     }
     func_0202d804(a0, 8);
@@ -349,7 +349,7 @@ void func_ov003_0216732c(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x129;
     func_020264e4(a0);
     func_02025594(a0);
-    if (a0->mUnk_f2B != 0x1f) {
+    if (a0->mCandidateTrickIdU != 0x1f) {
         func_02023644(a0, 0x1f, 2);
     }
     func_0202d804(a0, 7);

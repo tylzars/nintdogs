@@ -41,19 +41,19 @@ void func_ov003_02184d6c(struct DogObject *a0, s32 a1) {
     switch (v1) {
         case 0:
             func_0203e5ac(a0, 0, 0x1ba);
-            a0->mUnk_91[0] = 0;
+            a0->mAimModes[0] = 0;
             return;
         case 1:
             func_0203e5ac(a0, 0, 0x1bb);
-            a0->mUnk_91[1] = 0;
+            a0->mAimModes[1] = 0;
             return;
         case 6:
             func_0203e5ac(a0, 0, 0x1c0);
-            a0->mUnk_91[0] = 0;
+            a0->mAimModes[0] = 0;
             return;
         case 7:
             func_0203e5ac(a0, 0, 0x1c1);
-            a0->mUnk_91[1] = 0;
+            a0->mAimModes[1] = 0;
             return;
     }
     if (func_0203535c(a0) == 0) {

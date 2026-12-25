@@ -138,7 +138,7 @@ s32 func_0204722c(struct DogObject *a0, s32 a1) {
             func_020275cc(v1, &a0->mFaceTargetPos);
         }
         func_02037130(a0, 0x300);
-        v2 = func_02009bc0(&a0->mFaceTargetPos, &a0->mUnk_2dc);
+        v2 = func_02009bc0(&a0->mFaceTargetPos, &a0->mHeadPos);
         if (a0->mLookMode == 5) {
             a0->mLookTargetPos = a0->mFaceTargetPos;
         }
@@ -182,8 +182,8 @@ void func_0204709c(struct DogObject *a0) {
     s32 v3;
 
     v1 = func_02036258(a0);
-    if (v1 && func_0203278c(a0, func_020276f8(v1)) != 0 && func_02035424(a0, 0x28) != 0 && a0->mUnk_468 == 0) {
-        a0->mUnk_468 = 1;
+    if (v1 && func_0203278c(a0, func_020276f8(v1)) != 0 && func_02035424(a0, 0x28) != 0 && a0->mStateValue == 0) {
+        a0->mStateValue = 1;
         func_02035fcc(v1, (s16) (s32) a0->mDogIndex);
         func_0202706c(v1, 0x12);
     }

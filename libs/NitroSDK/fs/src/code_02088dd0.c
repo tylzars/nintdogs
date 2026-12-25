@@ -61,13 +61,13 @@ NNSSndArc data_02154270;
 enum func_02089c24_inline_enum { func_02089c24_inline_enum_0, func_02089c24_inline_enum_1 };
 
 static inline void func_02089a4c_inline(s32 a0) {
-    struct Unk02154234 *v1;
+    struct SndHeapLevels *v1;
     void *v2;
 
     v2 = data_0215422c.mUnk_00;
     v1 = &data_0215422c.mUnk_08;
-    v1->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
-    v1->mUnk_0a = a0;
+    v1->mStateLevels[a0] = NNS_SndHeapSaveState(v2);
+    v1->mTopLevel = a0;
 }
 
 void func_02089a4c(struct Unk0207d42cB **a0) {
@@ -92,7 +92,7 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
     v4->mUnk_14 = NNS_SndHeapSaveState(v4->mUnk_04);
     v4->mUnk_16 = -1;
     for (v3 = 0; v3 < 5; v3++) {
-        v4->mUnk_08.mUnk_00[v3] = -1;
+        v4->mUnk_08.mStateLevels[v3] = -1;
     }
     v4->mUnk_18 = 0;
     v4->mUnk_1a = 0;
@@ -118,13 +118,13 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
 }
 
 static inline void func_02089348_inline(s32 a0) {
-    struct Unk02154234 *v1;
+    struct SndHeapLevels *v1;
     void *v2;
 
     v2 = data_0215422c.mUnk_00;
     v1 = &data_0215422c.mUnk_08;
-    v1->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
-    v1->mUnk_0a = a0;
+    v1->mStateLevels[a0] = NNS_SndHeapSaveState(v2);
+    v1->mTopLevel = a0;
 }
 
 void func_02089a24(s32 a0, void *a1) {
@@ -304,7 +304,7 @@ s32 func_0208927c(s32 a0) {
     s32 v2;
 
     v3 = &data_0215422c;
-    v1 = data_0215422c.mUnk_08.mUnk_00;
+    v1 = data_0215422c.mUnk_08.mStateLevels;
     for (; a0 >= 0; a0--) {
         if (v1[a0] != -1) {
             func_020721a0(v3->mUnk_00, v1[a0]);

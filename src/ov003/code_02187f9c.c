@@ -46,7 +46,7 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
     Vec3 thirdOffset;
 
     cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    GetTouchPointFacingCamera(data_0214da80, &touchPos, &dog->mUnk_2dc);
+    GetTouchPointFacingCamera(gDogFieldControl, &touchPos, &dog->mHeadPos);
     switch (pose) {
         case 0:
         case 1:
@@ -59,13 +59,13 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
             rightAxis.y = rightY;
             rightAxis.z = rightZ;
-            VEC_Subtract(&touchPos, &dog->mUnk_2dc, &offset);
+            VEC_Subtract(&touchPos, &dog->mHeadPos, &offset);
             AddScaledVec3(0x3000, &offset, &cameraPos, &dog->mLookTargetPos);
             dog->mLookTargetPos.y += (offset.y * 3 - 0x6000);
             if (VEC_DotProduct(&offset, &rightAxis) > 0) {
-                dog->mUnk_12e = 0xf400;
+                dog->mHeadTwistAngle = 0xf400;
             } else {
-                dog->mUnk_12e = 0xc00;
+                dog->mHeadTwistAngle = 0xc00;
             }
             break;
         case 5:
@@ -76,7 +76,7 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             mirrored = pose == 6;
             touchPtr = &touchPos;
             upOffsetPtr = &upOffset;
-            pointPtr = &dog->mUnk_2dc;
+            pointPtr = &dog->mHeadPos;
             upAxis.x = upX;
             upAxis.y = upY;
             upAxis.z = upZ;
@@ -85,10 +85,10 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             dog->mLookTargetPos.y += (upOffset.y * 3 - 0x5000);
             if (VEC_DotProduct(&upOffset, &upAxis) > 0) {
                 angle = mirrored ? 0x1400 : -0x1400;
-                dog->mUnk_12e = angle;
+                dog->mHeadTwistAngle = angle;
             } else {
                 otherAngle = mirrored ? 0x2c00 : -0x2c00;
-                dog->mUnk_12e = otherAngle;
+                dog->mHeadTwistAngle = otherAngle;
             }
             break;
         case 7:
@@ -100,7 +100,7 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             }
             thirdTouchPtr = &touchPos;
             thirdOffsetPtr = &thirdOffset;
-            thirdPointPtr = &dog->mUnk_2dc;
+            thirdPointPtr = &dog->mHeadPos;
             VEC_Subtract(thirdTouchPtr, thirdPointPtr, thirdOffsetPtr);
             columnY = NNS_G3dGlb.mCameraMtx.mRows[1].y;
             columnZ = NNS_G3dGlb.mCameraMtx.mRows[2].y;
@@ -120,10 +120,10 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             AddScaledVec3(0x5000, &depthColumn, lookPosAgain, lookPosAgain);
             if (VEC_DotProduct(&thirdOffset, &upColumn) > 0) {
                 thirdAngle = mirrored ? 0x4400 : -0x4400;
-                dog->mUnk_12e = thirdAngle;
+                dog->mHeadTwistAngle = thirdAngle;
             } else {
                 thirdOtherAngle = mirrored ? 0x5c00 : -0x5c00;
-                dog->mUnk_12e = thirdOtherAngle;
+                dog->mHeadTwistAngle = thirdOtherAngle;
             }
             break;
     }
@@ -193,14 +193,14 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
             cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
             SetVec3_inline(&rightAxis, NNS_G3dGlb.mCameraMtx.mRows[0].x, NNS_G3dGlb.mCameraMtx.mRows[1].x,
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
-            GetTouchPointFacingCamera(data_0214da80, &touchOffset, &dog->mUnk_384);
+            GetTouchPointFacingCamera(gDogFieldControl, &touchOffset, &dog->mUnk_384);
             VEC_Subtract(&touchOffset, &dog->mUnk_384, &touchOffset);
             AddScaledVec3(0x7000, &touchOffset, &cameraPos, &dog->mLookTargetPos);
             dog->mLookTargetPos.y += 0x8000;
             if (VEC_DotProduct(&touchOffset, &rightAxis) > 0) {
-                dog->mUnk_12e = 0x1000;
+                dog->mHeadTwistAngle = 0x1000;
             } else {
-                dog->mUnk_12e = 0xf000;
+                dog->mHeadTwistAngle = 0xf000;
             }
             break;
         case 5:
@@ -215,7 +215,7 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
                            NNS_G3dGlb.mCameraMtx.mRows[2].x);
             SetVec3_inline(&secondUp, NNS_G3dGlb.mCameraMtx.mRows[0].y, NNS_G3dGlb.mCameraMtx.mRows[1].y,
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
-            GetTouchPointFacingCamera(data_0214da80, &secondTouchOffset, &dog->mUnk_33c);
+            GetTouchPointFacingCamera(gDogFieldControl, &secondTouchOffset, &dog->mUnk_33c);
             VEC_Subtract(&secondTouchOffset, &dog->mUnk_384, &secondTouchOffset);
             VEC_Subtract(&dog->mUnk_384, &dog->mUnk_33c, &lookOffset);
             lookOffset.y += 0x400;
@@ -225,9 +225,9 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
             }
             AddScaledVec3(0x14000, &lookOffset, &secondCameraPos, &dog->mLookTargetPos);
             if (VEC_DotProduct(&secondTouchOffset, &secondUp) > 0) {
-                dog->mUnk_12e = mirrored != 0 ? 0x5000 : -0x5000;
+                dog->mHeadTwistAngle = mirrored != 0 ? 0x5000 : -0x5000;
             } else {
-                dog->mUnk_12e = mirrored != 0 ? 0x4000 : -0x4000;
+                dog->mHeadTwistAngle = mirrored != 0 ? 0x4000 : -0x4000;
             }
             break;
         case 7:
@@ -243,20 +243,20 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
                            NNS_G3dGlb.mCameraMtx.mRows[2].y);
             SetVec3_inline(&thirdDepth, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                            NNS_G3dGlb.mCameraMtx.mRows[2].z);
-            GetTouchPointFacingCamera(data_0214da80, &thirdTouchOffset, &dog->mUnk_2d0);
-            VEC_Subtract(&thirdTouchOffset, &dog->mUnk_2d0, &thirdTouchOffset);
+            GetTouchPointFacingCamera(gDogFieldControl, &thirdTouchOffset, &dog->mNeckPos);
+            VEC_Subtract(&thirdTouchOffset, &dog->mNeckPos, &thirdTouchOffset);
             AddScaledVec3(mirrored != 0 ? -0x4000 : 0x4000, &thirdRight, &dog->mUnk_384, &dog->mLookTargetPos);
             AddScaledVec3(-0x800, &thirdUp, &dog->mLookTargetPos, &dog->mLookTargetPos);
             amount = mirrored != 0 ? -(VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3)
                                    : VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3;
             AddScaledVec3((0x12c - amount) * 0x29, &thirdDepth, &dog->mLookTargetPos, &dog->mLookTargetPos);
             if (VEC_DotProduct(&thirdTouchOffset, &thirdUp) > 0) {
-                amount = (s16) dog->mUnk_12e;
-                dog->mUnk_12e = amount + (dog->mUnk_450 * -amount >> 0xc);
+                amount = (s16) dog->mHeadTwistAngle;
+                dog->mHeadTwistAngle = amount + (dog->mLookBlend * -amount >> 0xc);
             } else {
-                amount = (s16) dog->mUnk_12e;
+                amount = (s16) dog->mHeadTwistAngle;
                 goalAngle = mirrored != 0 ? -0x1800 : 0x1800;
-                dog->mUnk_12e = amount + (dog->mUnk_450 * (goalAngle - amount) >> 0xc);
+                dog->mHeadTwistAngle = amount + (dog->mLookBlend * (goalAngle - amount) >> 0xc);
             }
             break;
     }
@@ -348,7 +348,7 @@ void UpdateDogState263(struct DogObject *dog) {
 
     rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    view = data_0214da80;
+    view = gDogFieldControl;
     rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     rightAxis.y = rightY;
     rightAxis.z = rightZ;
@@ -361,9 +361,9 @@ void UpdateDogState263(struct DogObject *dog) {
     AddScaledVec3(0x3000, &offset, basePtr, lookPos);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&offset, &rightAxis) > 0) {
-        dog->mUnk_12e = 0x1000;
+        dog->mHeadTwistAngle = 0x1000;
     } else {
-        dog->mUnk_12e = 0xf000;
+        dog->mHeadTwistAngle = 0xf000;
     }
     func_ov003_02188bb0(dog, 0, 0x1ff, dog->mUnk_348, 0x14d2, 2);
     depthY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
@@ -377,13 +377,13 @@ void UpdateDogState263(struct DogObject *dog) {
             func_0203e5ac(dog, 0, 0x1e1);
             func_0203e5ac(dog, 1, 0);
             dog->mLookMode = 0;
-            dog->mUnk_12e = 0;
+            dog->mHeadTwistAngle = 0;
             return;
         case 2:
             func_0203e5ac(dog, 0, 0x1e2);
             func_0203e5ac(dog, 1, 0);
             dog->mLookMode = 0;
-            dog->mUnk_12e = 0;
+            dog->mHeadTwistAngle = 0;
             return;
         default:
             func_0203e5ac(dog, 0, 0);
@@ -404,7 +404,7 @@ void UpdateDogState264(struct DogObject *dog) {
 
     rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    view = data_0214da80;
+    view = gDogFieldControl;
     rightAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     rightAxis.y = rightY;
     rightAxis.z = rightZ;
@@ -417,9 +417,9 @@ void UpdateDogState264(struct DogObject *dog) {
     AddScaledVec3(0x3000, &offset, &base->mBase, lookPos);
     dog->mLookTargetPos.y += 0xa000;
     if (VEC_DotProduct(&offset, &rightAxis) > 0) {
-        dog->mUnk_12e = 0x1000;
+        dog->mHeadTwistAngle = 0x1000;
     } else {
-        dog->mUnk_12e = 0xf000;
+        dog->mHeadTwistAngle = 0xf000;
     }
     func_ov003_02188bb0(dog, 1, 0x1f, dog->mUnk_348, 0x14d2, 2);
 }

@@ -53,7 +53,7 @@ s32 CreateAgilityObjects(s32 *heap) {
             data_ov006_02164260->mObstacles[kindIndex][i] = NULL;
         }
         rowKind = kinds.mKinds[kindIndex];
-        for (i = 0; i < data_0214da7c->mUnk_20[rowKind].mUnk_02; i++) {
+        for (i = 0; i < gMapToolData->mUnk_20[rowKind].mUnk_02; i++) {
             data_ov006_02164260->mObstacles[kindIndex][i] = func_020038a8(heap, 0x30);
             switch (kindIndex) {
                 case 0:

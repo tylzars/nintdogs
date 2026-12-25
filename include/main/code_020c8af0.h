@@ -13,7 +13,7 @@ struct ObjectNode;
 struct PolygonIdRangeTable;
 struct PolygonIdRange;
 struct Unk020c93d4;
-struct Unk020c95fcV;
+struct NsbcaAnim;
 struct Unk020ca3a8;
 struct View3d;
 struct Unk0213cc90;

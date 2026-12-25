@@ -28,7 +28,7 @@ s32 func_02099660(void);
 #include "main/code_020208f4.h"
 
 struct Unk020cd6bc;
-struct Unk020cf098;
+struct DogSaveData;
 struct Unk020ceb98;
 struct Unk02027f7cD;
 struct Unk020d0010;

@@ -89,9 +89,9 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
         v13 = func_02028120(a0);
         v14 = MUL_FIXED12_ROUNDED(v13, v12);
         if (func_0200b890(a0->mTouchPoints, &b0, &b12) < MUL_FIXED12_ROUNDED(v14, 0x4ce)) {
-            v15 = a0->mUnk_3c0;
+            v15 = a0->mEarDragPoints;
             *v15 = b0;
-            VEC_Subtract(v15, &a0->mUnk_2dc, &b24);
+            VEC_Subtract(v15, &a0->mHeadPos, &b24);
             v16 = b24.z;
             v17 = b24.x;
             v18 = b24.y;
@@ -99,7 +99,7 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
             v20 = func_02028120(a0);
             v21 = MUL_FIXED12_ROUNDED(v20, 0x19a0);
             if (v19 < MUL_FIXED12_ROUNDED(v21, v21)) {
-                AddScaledVec3(FX_Div(v21, FX_Sqrt(v19)), &b24, &a0->mUnk_2dc, a0->mUnk_3c0);
+                AddScaledVec3(FX_Div(v21, FX_Sqrt(v19)), &b24, &a0->mHeadPos, a0->mEarDragPoints);
             }
             v2 = 1;
         }
@@ -120,9 +120,9 @@ void func_ov005_0215c9ac(struct DogObject *a0) {
         if (func_ov005_0215c9ac_inline5(v31) > 0xa) {
             func_02027ed0(a0, 1, 0x1e);
         } else {
-            a0->mUnk_128++;
-            if (a0->mUnk_128 >= 0x3c) {
-                a0->mUnk_128 = 0;
+            a0->mTouchStillFrames++;
+            if (a0->mTouchStillFrames >= 0x3c) {
+                a0->mTouchStillFrames = 0;
                 func_02027b28(a0, -0x14);
             }
             func_02027ed0(a0, 1, -0xa);
@@ -180,7 +180,7 @@ void func_ov005_0215c684(struct DogObject *a0) {
         v12 = func_02028120(a0);
         v13 = MUL_FIXED12_ROUNDED(v12, v11);
         if (func_0200b890(&a0->mUnk_360, &b0, &b12) < MUL_FIXED12_ROUNDED(v13, 0x802)) {
-            a0->mUnk_420 = b0;
+            a0->mTailAimPoint = b0;
             a0->mStep = 0;
         }
     }
@@ -193,9 +193,9 @@ void func_ov005_0215c684(struct DogObject *a0) {
         if (func_ov005_0215c9ac_inline5(v14) > 0xa) {
             func_02027ed0(a0, 1, 0x1e);
         } else {
-            a0->mUnk_128++;
-            if (a0->mUnk_128 >= 0x3c) {
-                a0->mUnk_128 = 0;
+            a0->mTouchStillFrames++;
+            if (a0->mTouchStillFrames >= 0x3c) {
+                a0->mTouchStillFrames = 0;
                 func_02027b28(a0, -0x14);
             }
             func_02027ed0(a0, 1, -0xa);

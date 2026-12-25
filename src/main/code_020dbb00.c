@@ -450,11 +450,11 @@ void CreateFieldDisplay(void *heap) {
     fieldDisplay->mRestorePending = 0;
     fieldDisplay->mRestoreMode = 0;
     fieldDisplay->mMainPlaneMask = 3;
-    if (data_02159e7c->mUnk_00 == 0xc002) {
+    if (gFieldSetup->mUnk_00 == 0xc002) {
         fieldDisplay->mMainPlaneMask = 0x13;
     }
     func_02005e08(&params);
-    setup = data_02159e7c;
+    setup = gFieldSetup;
     params.mUnk_02 = 0x11;
     params.mUnk_06 = 1;
     params.mUnk_0a = 1;
@@ -475,7 +475,7 @@ void CreateFieldDisplay(void *heap) {
     }
     params.mUnk_16 = 3;
     params.mUnk_18 = 0x10;
-    displayMode = data_02159e7c->mUnk_00;
+    displayMode = gFieldSetup->mUnk_00;
     if ((displayMode & 0x4000) == 0) {
         if (displayMode == 9 || displayMode == 0xc) {
             params.mUnk_0e = 8;
@@ -497,7 +497,7 @@ void CreateFieldDisplay(void *heap) {
     display = func_0200562c(heap, &params);
     func_020054dc(display, 1, 1);
     func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
-    planeMode = data_02159e7c->mUnk_00;
+    planeMode = gFieldSetup->mUnk_00;
     if (planeMode == 9 || planeMode == 0xc) {
         func_020055cc(&display->mUnk_78, 1, 0, 3, 0, 8, 2, 0);
         func_020055a4(&display->mUnk_78, 2, 0, 3, 0, 0xc, 2);
@@ -505,18 +505,18 @@ void CreateFieldDisplay(void *heap) {
         func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
         func_02005504(&display->mUnk_78, 0, 0, 1, 0, 0);
     }
-    if ((data_02159e7c->mUnk_00 & 0x4000) == 0) {
+    if ((gFieldSetup->mUnk_00 & 0x4000) == 0) {
         SetMessageWindowBgs(display);
     }
     func_020054cc(display, 0x10);
     func_020054c4(display, 0x200010);
-    flagMode = data_02159e7c->mUnk_00;
+    flagMode = gFieldSetup->mUnk_00;
     if ((flagMode & 0x8000) != 0 && (flagMode & 0x4000) != 0) {
         func_020054d4(display, 0x20);
     }
     data_02159e88 = fieldDisplay;
     fieldDisplay->mUnk_00 = display;
-    if ((data_02159e7c->mUnk_00 & 0x4000) != 0) {
+    if ((gFieldSetup->mUnk_00 & 0x4000) != 0) {
         fieldDisplay->mUnk_04 |= 1;
     } else {
         fieldDisplay->mUnk_04 &= ~1;

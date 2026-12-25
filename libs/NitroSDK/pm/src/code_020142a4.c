@@ -57,7 +57,7 @@ s32 func_02020814(struct DogObject *a0) {
 s32 func_020207bc(struct DogObject *a0) {
     s32 v1;
 
-    v1 = data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11;
+    v1 = data_0213aa1c[a0->mSaveData->mBreed].mUnk_11;
     switch (v1) {
         case 0:
             return 3;
@@ -703,7 +703,7 @@ void func_0201f49c(struct DogObject *a0) {
 
     v1 = 0;
     if (func_0203571c(a0) != 0) {
-        v3 = a0->mUnk_8d;
+        v3 = a0->mCurrentKind;
         switch (v3) {
             case 1:
                 break;
@@ -718,7 +718,7 @@ void func_0201f49c(struct DogObject *a0) {
                 break;
         }
     } else if (func_020356ec(a0) != 0) {
-        v2 = a0->mUnk_8d;
+        v2 = a0->mCurrentKind;
         switch (v2) {
             case 1:
                 break;
@@ -1272,12 +1272,12 @@ void func_0201e3c4(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 9;
+    a0->mSwingKind = 9;
     func_020266e8(a0);
     func_02025ba0(a0);
-    v1 = data_02159e7c->mUnk_00;
+    v1 = gFieldSetup->mUnk_00;
     if (v1 == 0xc || v1 == 0x8003) {
-        v4 = PickRandomBelow_inline((u16) data_0214da7c->mUnk_20[0xb].mUnk_02);
+        v4 = PickRandomBelow_inline((u16) gMapToolData->mUnk_20[0xb].mUnk_02);
         v5 = func_0200c488(0xb, v4);
         if (v5 != 0) {
             a0->mMoveTargetPos = v5->mUnk_08;
@@ -1464,7 +1464,7 @@ void func_0201de94(struct DogObject *a0) {
     }
     a0->mNextAnimIds[1] = v2;
     a0->mWinkKind = 4;
-    a0->mUnk_98 = 6;
+    a0->mSwingKind = 6;
     func_02026b9c(a0);
     func_02025ba0(a0);
     func_0202bdcc(a0);
@@ -1558,10 +1558,10 @@ void func_0201db2c(struct DogObject *a0) {
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
     func_0202bdcc(a0);
     func_02023644(a0, 0x26, 1);
-    if (a0->mUnk_a3 == 0) {
+    if (a0->mIsTrickCommanded == 0) {
         return;
     }
-    if (func_02022ddc(a0, a0->mUnk_f2, a0->mUnk_a6) == 0) {
+    if (func_02022ddc(a0, a0->mCandidateTrickId, a0->mCandidateVariant) == 0) {
         return;
     }
     a0->mVelocity.x = a0->mSideAxis.x >> 3;
@@ -1580,10 +1580,10 @@ void func_0201da3c(struct DogObject *a0) {
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
     func_0202bdcc(a0);
     func_02023644(a0, 0x26, 2);
-    if (a0->mUnk_a3 == 0) {
+    if (a0->mIsTrickCommanded == 0) {
         return;
     }
-    if (func_02022ddc(a0, a0->mUnk_f2, a0->mUnk_a6) == 0) {
+    if (func_02022ddc(a0, a0->mCandidateTrickId, a0->mCandidateVariant) == 0) {
         return;
     }
     a0->mVelocity.x = -(a0->mSideAxis.x >> 3);
@@ -1696,7 +1696,7 @@ void func_0201d674(struct DogObject *a0) {
 
     a0->mNextAnimIds[0] = 0x11;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 9;
+    a0->mSwingKind = 9;
     func_020266e8(a0);
     func_02025ba0(a0);
     v1 = gDogManager;
@@ -1758,18 +1758,18 @@ void func_0201d4c4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x13;
     a0->mNextAnimIds[2] = 1;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026a9c(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    AddFrontDog(data_0214da80, a0->mDogIndex);
+    AddFrontDog(gDogFieldControl, a0->mDogIndex);
 }
 
 void func_0201d474(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x11;
     a0->mNextAnimIds[2] = 1;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026688(a0);
     func_02025d04(a0);
     a0->mUnk_948 |= 1;
@@ -1779,7 +1779,7 @@ void func_0201d424(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x91;
     a0->mNextAnimIds[2] = 1;
     a0->mLookMode = 5;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026b9c(a0);
     func_02025d04(a0);
     a0->mUnk_948 |= 2;
@@ -1787,7 +1787,7 @@ void func_0201d424(struct DogObject *a0) {
 
 void func_0201d3f0(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0xa6;
-    a0->mUnk_98 = 1;
+    a0->mSwingKind = 1;
     func_02026b9c(a0);
     func_02025d04(a0);
 }
@@ -4314,12 +4314,12 @@ void func_02014b14(struct DogObject *a0, s32 a1) {
         case 7:
         case 9:
         case 0xb:
-            a0->mUnk_12e = 0xe000;
+            a0->mHeadTwistAngle = 0xe000;
             break;
         case 8:
         case 0xa:
         case 0xc:
-            a0->mUnk_12e = 0x2000;
+            a0->mHeadTwistAngle = 0x2000;
             break;
     }
 }
@@ -4430,7 +4430,7 @@ void func_02014808(struct DogObject *a0) {
     func_0201d1e0(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
-        a0->mUnk_12e = 0xe000;
+        a0->mHeadTwistAngle = 0xe000;
     }
     v2 = (u8) a0->mLookMode;
     v3 = 1;
@@ -4449,7 +4449,7 @@ void func_02014780(struct DogObject *a0) {
     func_0201d1e0(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
-        a0->mUnk_12e = 0x2000;
+        a0->mHeadTwistAngle = 0x2000;
     }
     v2 = (u8) a0->mLookMode;
     v3 = 1;
@@ -4468,7 +4468,7 @@ void func_020146f8(struct DogObject *a0) {
     func_0201d1e0(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
-        a0->mUnk_12e = 0xe000;
+        a0->mHeadTwistAngle = 0xe000;
     }
     v2 = (u8) a0->mLookMode;
     v3 = 1;
@@ -4487,7 +4487,7 @@ void func_02014670(struct DogObject *a0) {
     func_0201d1e0(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
-        a0->mUnk_12e = 0x2000;
+        a0->mHeadTwistAngle = 0x2000;
     }
     v2 = (u8) a0->mLookMode;
     v3 = 1;
@@ -4506,7 +4506,7 @@ void func_020145e8(struct DogObject *a0) {
     func_0201d1e0(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
-        a0->mUnk_12e = 0xe000;
+        a0->mHeadTwistAngle = 0xe000;
     }
     v2 = (u8) a0->mLookMode;
     v3 = 1;
@@ -4525,7 +4525,7 @@ void func_02014560(struct DogObject *a0) {
     func_0201d1e0(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
-        a0->mUnk_12e = 0x2000;
+        a0->mHeadTwistAngle = 0x2000;
     }
     v2 = (u8) a0->mLookMode;
     v3 = 1;
@@ -4607,32 +4607,32 @@ void func_02014394(struct DogObject *a0) {
 }
 
 void func_020142a4(struct DogObject *a0, s32 a1) {
-    struct Unk020208f4K *v1;
+    struct Trick *v1;
     s32 v4;
 
-    v1 = func_02024104(a0, a0->mUnk_f8);
+    v1 = func_02024104(a0, a0->mCommandTrickIndex);
     if (!v1) {
         return;
     }
     v4 = PickRandomBelow_inline(0xa) == 0;
-    func_02022124(a0, a0->mDogIndex, a1, a0->mUnk_f8, v4);
+    func_02022124(a0, a0->mDogIndex, a1, a0->mCommandTrickIndex, v4);
     func_02028174(a0);
-    if (a0->mUnk_f8 == 0) {
+    if (a0->mCommandTrickIndex == 0) {
         func_0202801c(a0, 1, -0xa);
         func_0202801c(a0, 2, 0xa);
     }
-    v1->mUnk_02 += 0x32;
-    a0->mUnk_a3 = 0;
-    a0->mUnk_f8 = -1;
+    v1->mCount += 0x32;
+    a0->mIsTrickCommanded = 0;
+    a0->mCommandTrickIndex = -1;
     a0->mCounters.mUnk_18 = 0;
 }
 
-struct Unk0203b934_108 *data_0214da80 = 0;
+struct Unk0203b934_108 *gDogFieldControl = 0;
 struct DogManager *gDogManager = 0;
 struct Unk02139a24 data_02139a24 = {func_0201d1dc, func_0202f694, func_0202f5a8,
                                     func_0202f4b8, func_0202f3cc, func_0202f2dc};
 void (*data_02139a0c[6])() = {func_02015184, func_02015184, func_02015184, func_02014f54, func_02014da4, func_02014ba0};
-struct Unk0214da7c *data_0214da7c = 0;
+struct Unk0214da7c *gMapToolData = 0;
 
 #pragma define_section ITCM ".itcm" abs32 RWX
 #pragma section ITCM begin
@@ -4734,7 +4734,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
             VEC_Subtract(&v1->mUnk_39c, &v1->mUnk_2c4, &b92);
             v9 = &b56;
             AddScaledVec3(0x400, &b92, v9, v9);
-            v10 = v1->mUnk_95;
+            v10 = v1->mLookTurnState;
             switch (v10) {
                 case 0:
                     v11 = VEC_DotProduct(&v1->mFrontAxis, &b56);
@@ -4806,17 +4806,18 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
             a1->mRows[2].x = b80.x;
             a1->mRows[2].y = b80.y;
             a1->mRows[2].z = b80.z;
-            ConcatMtx43(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
             break;
     }
-    v31 = v1->mUnk_450;
-    BlendThreeRotations(&v1->mUnk_49c, a1, &b8, a1, MUL_FIXED12_ROUNDED(v31, 0x334), MUL_FIXED12_ROUNDED(v31, 0xccc));
+    v31 = v1->mLookBlend;
+    BlendThreeRotations(&v1->mChestJointMtx, a1, &b8, a1, MUL_FIXED12_ROUNDED(v31, 0x334),
+                        MUL_FIXED12_ROUNDED(v31, 0xccc));
     v32 = b8.mRows[3].z;
     v33 = b8.mRows[3].y;
     a1->mRows[3].x = b8.mRows[3].x;
     a1->mRows[3].y = v33;
     a1->mRows[3].z = v32;
-    MI_Copy48B(a1, &v1->mUnk_49c);
+    MI_Copy48B(a1, &v1->mChestJointMtx);
     {
         Vec3 b104 = {-100, -600, 0};
         MtxFx43 b116;
@@ -4830,21 +4831,21 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
         ConcatMtx43(a1, &v1->mWorldMtx, &b116);
         v34 = -b116.mRows[1].z;
         v35 = -b116.mRows[1].y;
-        v1->mUnk_7f0.x = -b116.mRows[1].x;
-        v1->mUnk_7f0.y = v35;
-        v1->mUnk_7f0.z = v34;
+        v1->mAimLimitAxis.x = -b116.mRows[1].x;
+        v1->mAimLimitAxis.y = v35;
+        v1->mAimLimitAxis.z = v34;
         v36 = -b116.mRows[2].z;
         v37 = -b116.mRows[2].y;
-        v1->mUnk_7fc.x = -b116.mRows[2].x;
-        v1->mUnk_7fc.y = v37;
-        v1->mUnk_7fc.z = v36;
+        v1->mAimSideAxis.x = -b116.mRows[2].x;
+        v1->mAimSideAxis.y = v37;
+        v1->mAimSideAxis.z = v36;
         v38 = b116.mRows[3].z;
         v39 = b116.mRows[3].y;
         v1->mUnk_2c4.x = b116.mRows[3].x;
         v1->mUnk_2c4.y = v39;
         v1->mUnk_2c4.z = v38;
         TransformPoint(&b104, &b116, &v1->mUnk_384);
-        v40 = v1->mUnk_95;
+        v40 = v1->mLookTurnState;
         switch (v40) {
             case 0:
             case 4:
@@ -4861,7 +4862,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                 b176.x = v53;
                 b176.y = v54;
                 b176.z = v55;
-                AddScaledVec3(0xfffff7fe, &b176, &b164, &v1->mUnk_7cc);
+                AddScaledVec3(0xfffff7fe, &b176, &b164, &v1->mLookLimitAxis);
                 break;
             case 1:
                 v41 = b116.mRows[0].y;
@@ -4875,7 +4876,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                 b200.x = v43;
                 b200.y = v44;
                 b200.z = v45;
-                AddScaledVec3(0xffffdff8, &b200, &b188, &v1->mUnk_7e4);
+                AddScaledVec3(0xffffdff8, &b200, &b188, &v1->mLookTurnLimitAxis);
                 return;
             case 2:
                 v46 = b116.mRows[0].y;
@@ -4889,7 +4890,7 @@ void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1) {
                 b224.x = v48;
                 b224.y = v49;
                 b224.z = v50;
-                AddScaledVec3(0x2008, &b224, &b212, &v1->mUnk_7e4);
+                AddScaledVec3(0x2008, &b224, &b212, &v1->mLookTurnLimitAxis);
                 return;
             case 3:
             default:
@@ -4958,16 +4959,16 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
             ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v3 = a1->mRows[3].z;
             v4 = a1->mRows[3].y;
-            v1->mUnk_2d0.x = a1->mRows[3].x;
-            v1->mUnk_2d0.y = v4;
-            v1->mUnk_2d0.z = v3;
+            v1->mNeckPos.x = a1->mRows[3].x;
+            v1->mNeckPos.y = v4;
+            v1->mNeckPos.z = v3;
             v5 = a1->mRows[1].z;
             v6 = a1->mRows[1].y;
             b68.x = a1->mRows[1].x;
             b68.y = v6;
             b68.z = v5;
-            VEC_Subtract(&v1->mUnk_3a8, &v1->mUnk_2d0, &b56);
-            v7 = v1->mUnk_95;
+            VEC_Subtract(&v1->mUnk_3a8, &v1->mNeckPos, &b56);
+            v7 = v1->mLookTurnState;
             switch (v7) {
                 case 0:
                     v8 = VEC_DotProduct(&v1->mFrontAxis, &b56);
@@ -5039,31 +5040,32 @@ void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1) {
             a1->mRows[2].x = b80.x;
             a1->mRows[2].y = b80.y;
             a1->mRows[2].z = b80.z;
-            ConcatMtx43(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
             break;
     }
-    v28 = v1->mUnk_450;
-    BlendThreeRotations(&v1->mUnk_4cc, a1, &b8, a1, MUL_FIXED12_ROUNDED(v28, 0x802), MUL_FIXED12_ROUNDED(v28, 0x7fe));
+    v28 = v1->mLookBlend;
+    BlendThreeRotations(&v1->mNeckJointMtx, a1, &b8, a1, MUL_FIXED12_ROUNDED(v28, 0x802),
+                        MUL_FIXED12_ROUNDED(v28, 0x7fe));
     v29 = b8.mRows[3].z;
     v30 = b8.mRows[3].y;
     a1->mRows[3].x = b8.mRows[3].x;
     a1->mRows[3].y = v30;
     a1->mRows[3].z = v29;
-    MI_Copy48B(a1, &v1->mUnk_4cc);
-    if (v1->mUnk_95 == 0) {
+    MI_Copy48B(a1, &v1->mNeckJointMtx);
+    if (v1->mLookTurnState == 0) {
         ConcatMtx43(a1, &v1->mWorldMtx, &b92);
         v31 = b92.mRows[3].z;
         v32 = b92.mRows[3].y;
-        v1->mUnk_2d0.x = b92.mRows[3].x;
-        v1->mUnk_2d0.y = v32;
-        v1->mUnk_2d0.z = v31;
+        v1->mNeckPos.x = b92.mRows[3].x;
+        v1->mNeckPos.y = v32;
+        v1->mNeckPos.z = v31;
         v33 = b92.mRows[0].z;
         v34 = b92.mRows[0].y;
-        v1->mUnk_7d8.x = b92.mRows[0].x;
-        v1->mUnk_7d8.y = v34;
-        v1->mUnk_7d8.z = v33;
+        v1->mLookRestLimitAxis.x = b92.mRows[0].x;
+        v1->mLookRestLimitAxis.y = v34;
+        v1->mLookRestLimitAxis.z = v33;
     } else {
-        TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mUnk_2d0);
+        TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mNeckPos);
     }
 }
 
@@ -5133,11 +5135,11 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
             ConcatMtx43(a1, &v1->mWorldMtx, a1);
             v6 = a1->mRows[3].z;
             v7 = a1->mRows[3].y;
-            v1->mUnk_2dc.x = a1->mRows[3].x;
-            v1->mUnk_2dc.y = v7;
-            v1->mUnk_2dc.z = v6;
-            VEC_Subtract(&v1->mLookTargetPos, &v1->mUnk_2dc, &b0);
-            v8 = v1->mUnk_95;
+            v1->mHeadPos.x = a1->mRows[3].x;
+            v1->mHeadPos.y = v7;
+            v1->mHeadPos.z = v6;
+            VEC_Subtract(&v1->mLookTargetPos, &v1->mHeadPos, &b0);
+            v8 = v1->mLookTurnState;
             switch (v8) {
                 case 0:
                     v9 = VEC_DotProduct(&v1->mFrontAxis, &b0);
@@ -5145,15 +5147,15 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     if (v9 < v10) {
                         AddScaledVec3(v10 - v9, &v1->mFrontAxis, &b0, &b0);
                     }
-                    v12 = VEC_DotProduct(&v1->mUnk_7d8, &b0);
+                    v12 = VEC_DotProduct(&v1->mLookRestLimitAxis, &b0);
                     v13 = func_02028120(v1) >> 4;
                     if (v12 < v13) {
-                        AddScaledVec3(v13 - v12, &v1->mUnk_7d8, &b0, &b0);
+                        AddScaledVec3(v13 - v12, &v1->mLookRestLimitAxis, &b0, &b0);
                     }
-                    v15 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
+                    v15 = VEC_DotProduct(&v1->mLookLimitAxis, &b0);
                     v16 = func_02028120(v1);
                     if (v15 < v16) {
-                        AddScaledVec3(v16 - v15, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v16 - v15, &v1->mLookLimitAxis, &b0, &b0);
                     }
                     break;
                 case 4:
@@ -5162,10 +5164,10 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     if (v18 < v19) {
                         AddScaledVec3(v19 - v18, &v1->mFrontAxis, &b0, &b0);
                     }
-                    v21 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
+                    v21 = VEC_DotProduct(&v1->mLookLimitAxis, &b0);
                     v22 = func_02028120(v1) << 2;
                     if (v21 < v22) {
-                        AddScaledVec3(v22 - v21, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v22 - v21, &v1->mLookLimitAxis, &b0, &b0);
                     }
                     break;
                 case 5:
@@ -5179,10 +5181,10 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     if (v27 < v28) {
                         AddScaledVec3(v28 - v27, &v1->mFrontAxis, &b0, &b0);
                     }
-                    v30 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
+                    v30 = VEC_DotProduct(&v1->mLookLimitAxis, &b0);
                     v31 = func_02028120(v1) << 2;
                     if (v30 < v31) {
-                        AddScaledVec3(v31 - v30, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v31 - v30, &v1->mLookLimitAxis, &b0, &b0);
                     }
                     break;
                 case 6:
@@ -5196,18 +5198,18 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
                     if (v36 < v37) {
                         AddScaledVec3(v37 - v36, &v1->mFrontAxis, &b0, &b0);
                     }
-                    v39 = VEC_DotProduct(&v1->mUnk_7cc, &b0);
+                    v39 = VEC_DotProduct(&v1->mLookLimitAxis, &b0);
                     v40 = func_02028120(v1) << 2;
                     if (v39 < v40) {
-                        AddScaledVec3(v40 - v39, &v1->mUnk_7cc, &b0, &b0);
+                        AddScaledVec3(v40 - v39, &v1->mLookLimitAxis, &b0, &b0);
                     }
                     break;
                 case 1:
                 case 2:
-                    v42 = VEC_DotProduct(&v1->mUnk_7e4, &b0);
+                    v42 = VEC_DotProduct(&v1->mLookTurnLimitAxis, &b0);
                     v43 = v1->mLookMode == 6 ? func_02028120(v1) : func_02028120(v1) * 0x14;
                     if (v42 < v43) {
-                        AddScaledVec3(v43 - v42, &v1->mUnk_7e4, &b0, &b0);
+                        AddScaledVec3(v43 - v42, &v1->mLookTurnLimitAxis, &b0, &b0);
                     }
                     break;
             }
@@ -5225,38 +5227,38 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
             a1->mAxes.mRows[2].x = b24.x;
             a1->mAxes.mRows[2].y = b24.y;
             a1->mAxes.mRows[2].z = b24.z;
-            ConcatMtx43(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
             break;
     }
-    if (v1->mUnk_12e != 0) {
+    if (v1->mHeadTwistAngle != 0) {
         v45 = a1->mAxes.mRows[0].z;
         v46 = a1->mAxes.mRows[0].y;
         b36.x = a1->mAxes.mRows[0].x;
         b36.z = v45;
         b36.y = v46;
-        v47 = v1->mUnk_12e >> 4 << 1;
+        v47 = v1->mHeadTwistAngle >> 4 << 1;
         MTX_RotAxis33(&b48, &b36, FX_SinCosTable_[v47], FX_SinCosTable_[v47 + 1]);
         MTX_Concat33(&a1->mAxes, &b48, &a1->mAxes);
     }
-    v48 = v1->mUnk_454;
+    v48 = v1->mTwistBlend;
     if (v48 < 0x1000) {
-        BlendRotation(&v1->mUnk_4fc, a1, a1, v48);
+        BlendRotation(&v1->mHeadJointMtx, a1, a1, v48);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
     a1->mRows[3].z = v2;
-    MI_Copy48B(a1, &v1->mUnk_4fc);
+    MI_Copy48B(a1, &v1->mHeadJointMtx);
     {
         Vec3 b144 = {0x1194, -500, 0};
         Vec3 b156 = {0, 1000, 0};
 
-        b132 = data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_48;
+        b132 = data_0213aa1c[v1->mSaveData->mBreed].mUnk_48;
         ConcatMtx43(a1, &v1->mWorldMtx, &b84);
         v49 = b84.mRows[3].z;
         v50 = b84.mRows[3].y;
-        v1->mUnk_2dc.x = b84.mRows[3].x;
-        v1->mUnk_2dc.y = v50;
-        v1->mUnk_2dc.z = v49;
+        v1->mHeadPos.x = b84.mRows[3].x;
+        v1->mHeadPos.y = v50;
+        v1->mHeadPos.z = v49;
         TransformPoint(&b132, &b84, &v1->mUnk_2e8);
         TransformPoint(&b144, &b84, &v1->mUnk_36c);
         TransformPoint(&b156, &b84, &v1->mUnk_378);
@@ -5306,7 +5308,7 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     MtxFx43 b248;
 
     v1 = (struct DogObject *) data_027c0b64;
-    v2 = v1->mUnk_8f[a2];
+    v2 = v1->mEarDragModes[a2];
     v3 = a1->mRows[3].z;
     v4 = a1->mRows[3].y;
     v5 = a1->mRows[3].x;
@@ -5318,7 +5320,7 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             b68.x = a1->mRows[3].x;
             b68.y = v7;
             b68.z = v6;
-            VEC_Subtract(&v1->mUnk_3c0[a2], &b68, &b32);
+            VEC_Subtract(&v1->mEarDragPoints[a2], &b68, &b32);
             v8 = a1->mRows[2].z;
             v9 = a1->mRows[2].y;
             b56.x = a1->mRows[2].x;
@@ -5337,7 +5339,7 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             a1->mRows[2].x = b56.x;
             a1->mRows[2].y = b56.y;
             a1->mRows[2].z = b56.z;
-            ConcatMtx43(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
             break;
         case 2:
             ConcatMtx43(a1, &v1->mWorldMtx, a1);
@@ -5346,7 +5348,7 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             b116.x = a1->mRows[3].x;
             b116.y = v11;
             b116.z = v10;
-            VEC_Subtract(&b116, &v1->mUnk_3c0[a2], &b80);
+            VEC_Subtract(&b116, &v1->mEarDragPoints[a2], &b80);
             v12 = a1->mRows[2].z;
             v13 = a1->mRows[2].y;
             b104.x = a1->mRows[2].x;
@@ -5365,7 +5367,7 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             a1->mRows[2].x = b104.x;
             a1->mRows[2].y = b104.y;
             a1->mRows[2].z = b104.z;
-            ConcatMtx43(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
             break;
         case 3:
             ConcatMtx43(a1, &v1->mWorldMtx, a1);
@@ -5384,12 +5386,12 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             b152.x = a1->mRows[2].x;
             b152.y = v19;
             b152.z = v18;
-            v20 = MulFixedRounded_inline(data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_08, func_02028120(v1));
-            func_0200baac(&v1->mUnk_3d8[a2], b164.x, b164.y, b164.z, v1->mUnk_3c0[a2].x, v1->mUnk_3c0[a2].y,
-                          v1->mUnk_3c0[a2].z,
-                          MulFixedRounded_inline(data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_08, func_02028120(v1)), v20,
+            v20 = MulFixedRounded_inline(data_0213aa1c[v1->mSaveData->mBreed].mUnk_08, func_02028120(v1));
+            func_0200baac(&v1->mEarDragBendPoints[a2], b164.x, b164.y, b164.z, v1->mEarDragPoints[a2].x,
+                          v1->mEarDragPoints[a2].y, v1->mEarDragPoints[a2].z,
+                          MulFixedRounded_inline(data_0213aa1c[v1->mSaveData->mBreed].mUnk_08, func_02028120(v1)), v20,
                           b140.x, b140.y, b140.z);
-            VEC_Subtract(&v1->mUnk_3d8[a2], &b164, &b128);
+            VEC_Subtract(&v1->mEarDragBendPoints[a2], &b164, &b128);
             TryNormalizeVec3(&b128);
             VEC_CrossProduct(&b152, &b128, &b140);
             TryNormalizeVec3(&b140);
@@ -5403,18 +5405,18 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             a1->mRows[2].x = b152.x;
             a1->mRows[2].y = b152.y;
             a1->mRows[2].z = b152.z;
-            ConcatMtx43(a1, &v1->mUnk_210, a1);
+            ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
             break;
     }
-    v27 = v1->mUnk_438[a2];
+    v27 = v1->mEarDragBlends[a2];
     if (v27 < 0x1000) {
-        BlendRotation(&v1->mUnk_58c[a2], a1, a1, v27);
+        BlendRotation(&v1->mEarJointMtxs[a2], a1, a1, v27);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
     a1->mRows[3].z = v3;
-    MI_Copy48B(a1, &v1->mUnk_58c[a2]);
-    v28 = v1->mSaveData->mUnk_00;
+    MI_Copy48B(a1, &v1->mEarJointMtxs[a2]);
+    v28 = v1->mSaveData->mBreed;
     v29 = data_0213aa1c[v28].mUnk_11;
     switch (v29) {
         case 2:
@@ -5431,7 +5433,7 @@ void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
             return;
     }
     b236.x = -data_0213aa1c[v28].mUnk_08;
-    v30 = data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_08;
+    v30 = data_0213aa1c[v1->mSaveData->mBreed].mUnk_08;
     b236.z = 0;
     b236.y = v30;
     ConcatMtx43(a1, &v1->mWorldMtx, &b248);
@@ -5456,9 +5458,9 @@ void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     v2 = a1->mRows[3].z;
     v3 = a1->mRows[3].y;
     v4 = a1->mRows[3].x;
-    if (v1->mUnk_8f[a2] == 3) {
+    if (v1->mEarDragModes[a2] == 3) {
         ConcatMtx43(a1, &v1->mWorldMtx, a1);
-        VEC_Subtract(&v1->mUnk_3c0[a2], &v1->mUnk_3d8[a2], &b0);
+        VEC_Subtract(&v1->mEarDragPoints[a2], &v1->mEarDragBendPoints[a2], &b0);
         v5 = a1->mRows[2].z;
         v6 = a1->mRows[2].y;
         b24.x = a1->mRows[2].x;
@@ -5477,20 +5479,20 @@ void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
         a1->mRows[2].x = b24.x;
         a1->mRows[2].y = b24.y;
         a1->mRows[2].z = b24.z;
-        ConcatMtx43(a1, &v1->mUnk_210, a1);
+        ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
     }
-    v7 = v1->mUnk_438[a2];
+    v7 = v1->mEarDragBlends[a2];
     if (v7 < 0x1000) {
-        BlendRotation(&v1->mUnk_5ec[a2], a1, a1, v7);
+        BlendRotation(&v1->mEarEndJointMtxs[a2], a1, a1, v7);
     }
     a1->mRows[3].x = v4;
     a1->mRows[3].y = v3;
     a1->mRows[3].z = v2;
-    MI_Copy48B(a1, &v1->mUnk_5ec[a2]);
-    if (data_0213aa1c[(s32) v1->mSaveData->mUnk_00].mUnk_11 != 0) {
+    MI_Copy48B(a1, &v1->mEarEndJointMtxs[a2]);
+    if (data_0213aa1c[(s32) v1->mSaveData->mBreed].mUnk_11 != 0) {
         return;
     }
-    b36.x = data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_08;
+    b36.x = data_0213aa1c[v1->mSaveData->mBreed].mUnk_08;
     b36.y = 0;
     b36.z = 0;
     ConcatMtx43(a1, &v1->mWorldMtx, &b48);
@@ -5541,13 +5543,13 @@ void func_01ff92c0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     b0.y = v6;
     b0.z = v5;
     v7 = FX_SinCosTable_;
-    v8 = (u16) v1->mUnk_818 >> 4 << 1;
+    v8 = (u16) v1->mYawAngle >> 4 << 1;
     MTX_RotAxis33(&b12, &b0, v7[v8], v7[v8 + 1]);
     MTX_Concat33(&a1->mAxes, &b12, &a1->mAxes);
     a1->mRows[3].x = v4;
     a1->mRows[3].y = v3;
     a1->mRows[3].z = v2;
-    MI_Copy48B(a1, &v1->mUnk_55c);
+    MI_Copy48B(a1, &v1->mWaistJointMtx);
     {
         Vec3 b48 = {0x3e8, -0x3e8, 0};
         MtxFx43 b60;
@@ -5602,8 +5604,8 @@ void func_01ff9184(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
     b12.x = a1->mRows[2].x;
     b12.y = v4;
     b12.z = v3;
-    v6 = (u16) a0->mUnk_808;
-    v5 = a0->mUnk_80c[a2];
+    v6 = (u16) a0->mSwingAngle;
+    v5 = a0->mTailAngles[a2];
     if (a2 == 0) {
         v6 = (u32) (v6 << 0x10 >> 1) >> 0x10;
     }
@@ -5636,14 +5638,14 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
     Vec3 b88;
 
     v1 = (struct DogObject *) data_027c0b64;
-    v2 = v1->mUnk_99;
+    v2 = v1->mTailMode;
     v3 = a1->mRows[3].z;
     v4 = a1->mRows[3].y;
     v5 = a1->mRows[3].x;
     if (v2 == 0) {
         func_01ff9184(v1, a1, 0);
     } else {
-        v9 = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[v1->mSaveData->mUnk_00].mUnk_0c, func_02028120(v1));
+        v9 = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[v1->mSaveData->mBreed].mUnk_0c, func_02028120(v1));
         ConcatMtx43(a1, &v1->mWorldMtx, a1);
         v10 = a1->mRows[3].z;
         v11 = a1->mRows[3].y;
@@ -5660,9 +5662,9 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
         b76.x = a1->mRows[2].x;
         b76.y = v15;
         b76.z = v14;
-        func_0200baac(&v1->mUnk_42c, b88.x, b88.y, b88.z, v1->mUnk_420.x, v1->mUnk_420.y, v1->mUnk_420.z, v9, v9, b64.x,
-                      b64.y, b64.z);
-        VEC_Subtract(&v1->mUnk_42c, &b88, &b52);
+        func_0200baac(&v1->mTailBendPoint, b88.x, b88.y, b88.z, v1->mTailAimPoint.x, v1->mTailAimPoint.y,
+                      v1->mTailAimPoint.z, v9, v9, b64.x, b64.y, b64.z);
+        VEC_Subtract(&v1->mTailBendPoint, &b88, &b52);
         TryNormalizeVec3(&b52);
         VEC_CrossProduct(&b76, &b52, &b64);
         TryNormalizeVec3(&b64);
@@ -5679,16 +5681,16 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
         a1->mRows[2].x = b76.x;
         a1->mRows[2].y = b76.y;
         a1->mRows[2].z = b76.z;
-        ConcatMtx43(a1, &v1->mUnk_210, a1);
+        ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
     }
-    v29 = v1->mUnk_45c;
+    v29 = v1->mTailBlend;
     if (v29 < 0x1000) {
-        BlendRotation(&v1->mUnk_76c, a1, a1, v29);
+        BlendRotation(&v1->mTail1JointMtx, a1, a1, v29);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
     a1->mRows[3].z = v3;
-    MI_Copy48B(a1, &v1->mUnk_76c);
+    MI_Copy48B(a1, &v1->mTail1JointMtx);
     {
         Vec3 b100 = {0x258, -0x320, 0};
         MtxFx43 b112;
@@ -5699,7 +5701,7 @@ void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1) {
     if (func_02027418(v1) == 0) {
         TransformMtxTranslation(a1, &v1->mWorldMtx, &v1->mUnk_360);
     }
-    v1->mUnk_284 =
+    v1->mTailBaseHeight =
         v1->mModelObject.mModelMtx.mRows[3].y + DOT3_FIXED12(a1->mRows[3].x, v1->mModelObject.mModelMtx.mRows[0].y,
                                                              a1->mRows[3].y, v1->mModelObject.mModelMtx.mRows[1].y,
                                                              a1->mRows[3].z, v1->mModelObject.mModelMtx.mRows[2].y);
@@ -5720,7 +5722,7 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     Vec3 b96;
 
     v1 = (struct DogObject *) data_027c0b64;
-    v2 = v1->mUnk_99;
+    v2 = v1->mTailMode;
     v3 = a1->mRows[3].z;
     v4 = a1->mRows[3].y;
     v5 = a1->mRows[3].x;
@@ -5728,7 +5730,7 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
         func_01ff9184(v1, a1, 1);
     } else {
         ConcatMtx43(a1, &v1->mWorldMtx, a1);
-        VEC_Subtract(&v1->mUnk_420, &v1->mUnk_42c, &b72);
+        VEC_Subtract(&v1->mTailAimPoint, &v1->mTailBendPoint, &b72);
         v6 = a1->mRows[2].z;
         v7 = a1->mRows[2].y;
         b96.x = a1->mRows[2].x;
@@ -5756,16 +5758,16 @@ void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1) {
         a1->mRows[2].x = b96.x;
         a1->mRows[2].y = b96.y;
         a1->mRows[2].z = b96.z;
-        ConcatMtx43(a1, &v1->mUnk_210, a1);
+        ConcatMtx43(a1, &v1->mInverseModelMtx, a1);
     }
-    v57 = v1->mUnk_45c;
+    v57 = v1->mTailBlend;
     if (v57 < 0x1000) {
-        BlendRotation(&v1->mUnk_79c, a1, a1, v57);
+        BlendRotation(&v1->mTail2JointMtx, a1, a1, v57);
     }
     a1->mRows[3].x = v5;
     a1->mRows[3].y = v4;
     a1->mRows[3].z = v3;
-    MI_Copy48B(a1, &v1->mUnk_79c);
+    MI_Copy48B(a1, &v1->mTail2JointMtx);
     if (func_02027418(v1) != 1) {
         return;
     }

@@ -11,7 +11,7 @@
 static inline void func_ov003_0216fbf8_inline2(struct DogObject *a0, s32 a1) {
     u32 v1;
 
-    v1 = a0->mUnk_f4;
+    v1 = a0->mLessonTrickId;
     if (v1 >= 0x4f && v1 < 0x63) {
         func_0203e5e8(a0, 0x438);
         return;
@@ -44,7 +44,7 @@ static inline void func_ov003_0216f7f8_inline(struct DogObject *a0, s32 a1) {
     if (func_0202df7c(a0) != 0) {
         SetTutorialDogAction(3);
     }
-    SetLearnedTrick(a0->mDogIndex, a0->mUnk_f6);
+    SetLearnedTrick(a0->mDogIndex, a0->mLessonTrickIndex);
     func_02028fd4(a0, 0x57, 1);
     func_0203e5e8(a0, a1);
 }

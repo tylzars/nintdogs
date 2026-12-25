@@ -110,10 +110,10 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
     v1 = (s16) a2;
     b0 = data_02159e94->mUnk_1c->mUnk_00.mForward;
     AddScaledVec3(-0x400, &b0, &a0->mTouchPoints[2] + v1, &b12);
-    GetTouchPointFacingCamera(data_0214da80, &a0->mUnk_3f0[v1], &b12);
+    GetTouchPointFacingCamera(gDogFieldControl, &a0->mAimPoints[v1], &b12);
     v4 = func_02028120(a0);
     AddScaledVec3(MUL_FIXED12_ROUNDED(v4, -0x300c), &b0, &a0->mPos, &b12);
-    GetTouchPointFacingCamera(data_0214da80, &a0->mFaceTargetPos, &b12);
+    GetTouchPointFacingCamera(gDogFieldControl, &a0->mFaceTargetPos, &b12);
     func_02039128(a0);
     if (a1 <= 4) {
         func_02037130(a0, 0x300);
@@ -146,7 +146,7 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
         v10 = func_02028120(a0);
         v11 = func_02028120(a0);
         v12 = MUL_FIXED12_ROUNDED(v11, v10);
-        if (IsTouchHeldNear(data_0214da80, &a0->mTouchPoints[2] + v1, MUL_FIXED12_ROUNDED(v12, 0x334)) != 0) {
+        if (IsTouchHeldNear(gDogFieldControl, &a0->mTouchPoints[2] + v1, MUL_FIXED12_ROUNDED(v12, 0x334)) != 0) {
             v9 = 1;
         }
     }
@@ -155,8 +155,8 @@ s32 func_ov003_02185208(struct DogObject *a0, s32 a1, s32 a2) {
 
 void func_ov003_021851a8(struct DogObject *a0, s32 a1, s32 a2) {
     if (func_ov003_02185208(a0, a1, a2) != 0) {
-        if (a0->mUnk_3f0[(s16) a2].y > a0->mUnk_2d0.y) {
-            a0->mUnk_3f0[(s16) a2].y = a0->mUnk_2d0.y;
+        if (a0->mAimPoints[(s16) a2].y > a0->mNeckPos.y) {
+            a0->mAimPoints[(s16) a2].y = a0->mNeckPos.y;
         }
     } else {
         func_0203e5e8(a0, (s16) (a1 + 0xec));
@@ -181,7 +181,7 @@ void func_ov003_02184f9c(struct DogObject *a0, s32 a1) {
         v3 = func_02028120(a0);
         b12.y += MUL_FIXED12_ROUNDED(v3, 0x1c00);
         if (func_02009ea8(&b0, &b12) != 0) {
-            v4 = a0->mUnk_a1;
+            v4 = a0->mTurnKind;
             switch (v4) {
                 case 0:
                     func_0203e5ac(a0, 0, (s16) (a1 + 0x1ac));

@@ -140,7 +140,7 @@ void func_020caa40(struct ModelObject *a0, struct Unk0207d42cB **a1) {
     InitBlendMtxs(a0->mModel, a1);
 }
 
-static inline struct Unk020c95fcV *func_020ca9b8_inline(struct ModelObject *a0) {
+static inline struct NsbcaAnim *func_020ca9b8_inline(struct ModelObject *a0) {
     return a0->mNsbcaAnims;
 }
 
@@ -151,7 +151,7 @@ void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2) {
     a0->mNsbcaAnims = CreateNsbcaAnims(a1, a2, &a0->mModel->mUnk_04);
     a0->mModel->mUnk_5c->mUnk_00 = a0->mNsbcaAnims;
     for (v1 = 0; v1 < a0->mNsbcaAnimCount; v1++) {
-        func_020ca9b8_inline(a0)[v1].mUnk_00 = 0;
+        func_020ca9b8_inline(a0)[v1].mNodeMask = 0;
     }
     func_020ca864(a0, 0, a0->mNsbcaAnims);
 }
@@ -171,7 +171,7 @@ void func_020ca918(struct ModelObject *a0, void *a1, s32 a2) {
     a0->mNsbmaAnims = CreateNsbmaAnims(a1, a2, &a0->mModel->mUnk_04);
 }
 
-void func_020ca864(struct ModelObject *a0, s32 a1, struct Unk020c95fcV *a2) {
+void func_020ca864(struct ModelObject *a0, s32 a1, struct NsbcaAnim *a2) {
     NNSG3dResMdl *v1;
     struct Unk020ca148 *v7;
     u32 v5;
@@ -185,7 +185,7 @@ void func_020ca864(struct ModelObject *a0, s32 a1, struct Unk020c95fcV *a2) {
         a2 = v7->mUnk_00;
     }
     v7->mUnk_04 = a2;
-    a2->mUnk_00 |= 1 << (s16) a1;
+    a2->mNodeMask |= 1 << (s16) a1;
     for (v8 = 0; v8 < v5; v8++) {
         func_020ca864(a0, b0[v8], a2);
     }
@@ -196,7 +196,7 @@ void func_020ca7f0(struct ModelObject *a0, s32 a1, s32 a2) {
 
     a0->mModel->mUnk_5c[(s16) a2].mUnk_00 = &func_020ca9b8_inline(a0)[(s16) a1];
     for (v1 = 0; v1 < a0->mNsbcaAnimCount; v1++) {
-        func_020ca9b8_inline(a0)[v1].mUnk_00 = 0;
+        func_020ca9b8_inline(a0)[v1].mNodeMask = 0;
     }
     func_020ca864(a0, 0, a0->mNsbcaAnims);
 }

@@ -101,7 +101,7 @@ void *func_020f73ec(s32 a0) {
     s32 v13;
     s32 v14;
 
-    v1 = data_02159e7c->mUnk_06;
+    v1 = gFieldSetup->mUnk_06;
     switch (v1) {
         case 0:
             if (a0 == 0) {
@@ -200,7 +200,7 @@ void *func_020f72ec(s32 a0) {
 
 u16 *func_020f71f8(s32 a0) {
     s32 v1;
-    struct Unk020cf098 *v2;
+    struct DogSaveData *v2;
     s32 v3;
     s32 v4;
 
@@ -209,19 +209,19 @@ u16 *func_020f71f8(s32 a0) {
         a0 = (s32) &data_02159e74;
         v1 = *(s16 *) (*(s32 *) (a0));
     } else if (a0 == 1) {
-        v2 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
-        v3 = data_02159e7c->mUnk_06;
+        v2 = func_0202816c(func_01ffdb08(gFieldSetup->mUnk_0e));
+        v3 = gFieldSetup->mUnk_06;
         switch (v3) {
             default:
                 if (v3 == 2) {
-                    v1 = v2->mUnk_6c;
+                    v1 = v2->mDogShowClass;
                 }
                 break;
             case 0:
-                v1 = v2->mUnk_68;
+                v1 = v2->mDiscDogClass;
                 break;
             case 1:
-                v1 = v2->mUnk_6a;
+                v1 = v2->mAgilityClass;
                 break;
         }
     }
@@ -247,24 +247,24 @@ u16 *func_020f71f8(s32 a0) {
 }
 
 void *func_020f7178(s32 a0) {
-    struct Unk020cf098 *v1;
+    struct DogSaveData *v1;
     struct Unk020d0010 *v2;
     s32 v3;
 
-    v1 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
+    v1 = func_0202816c(func_01ffdb08(gFieldSetup->mUnk_0e));
     v2 = NULL;
-    v3 = data_02159e7c->mUnk_06;
+    v3 = gFieldSetup->mUnk_06;
     switch (v3) {
         default:
             if (v3 == 2) {
-                v2 = &v1->mUnk_7e0;
+                v2 = &v1->mDogShowRecord;
             }
             break;
         case 0:
-            v2 = &v1->mUnk_7d0;
+            v2 = &v1->mDiscDogRecord;
             break;
         case 1:
-            v2 = &v1->mUnk_7d8;
+            v2 = &v1->mAgilityRecord;
             break;
     }
     FormatDecimal(v2->mUnk_04, gScriptNumberText);
@@ -295,7 +295,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
         case 0x30002:
             if (entry == 0) {
-                return GetDogName(data_02159e7c->mUnk_0e);
+                return GetDogName(gFieldSetup->mUnk_0e);
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                 isAlternate = 1;
@@ -307,7 +307,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 0);
         case 0x30003:
             if (entry == 0) {
-                return func_020cac38(func_020f9b30(data_02159e7c->mUnk_0e));
+                return func_020cac38(func_020f9b30(gFieldSetup->mUnk_0e));
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                 isAlternate = 1;
@@ -317,13 +317,13 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             return func_020cac38(
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
         case 0x30005:
-            return func_020cabcc(func_020f9b58(data_02159e7c->mUnk_0e), entry);
+            return func_020cabcc(func_020f9b58(gFieldSetup->mUnk_0e), entry);
         case 0x30008:
             return func_020f73ec(entry);
         case 0x3000d:
             return func_020f72ec(entry);
         case 0x3000e:
-            value = data_02159e7c->mUnk_06;
+            value = gFieldSetup->mUnk_06;
             messageId = 0;
             switch (value) {
                 default:
@@ -365,7 +365,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 entry = data_02159e74->mUnk_34->mUnk_04;
             }
-            FormatDecimal(LookupCompePrizeMoney(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, entry) / 100,
+            FormatDecimal(LookupCompePrizeMoney(gFieldSetup->mUnk_06, data_02159e74->mUnk_00, entry) / 100,
                           data_02159ed8);
             return data_02159ed8;
         case 0x30011:

@@ -19,7 +19,7 @@ void func_0205846c(struct DogObject *a0) {
 
 s32 func_02058408(struct DogObject *a0, struct DogObject *a1) {
     if (func_02039268(a0) == 0 && a1 != 0) {
-        a0->mUnk_8a = func_020276f8(a1);
+        a0->mOtherDogIndex = func_020276f8(a1);
         func_0203e5e8(a0, 0x303);
         return 1;
     }

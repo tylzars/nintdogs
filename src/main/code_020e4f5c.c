@@ -157,7 +157,7 @@ static inline void ResetNetData_inline(struct Unk020e565c *data) {
     MIi_CpuClear16(b0, data, 0x74f8);
     data->mUnk_00 = 0;
     data->mUnk_02 = 0;
-    ResetDogRecord(&data->mUnk_04.mUnk_00);
+    ResetDogRecord(&data->mUnk_04.mBreed);
     b2 = 0;
     MIi_CpuClear16(b2, &data->mUnk_860, 0x18b0);
     b4 = 0;
@@ -174,7 +174,7 @@ void ResetNetData(struct Unk020e565c *data) {
 }
 
 void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
-    struct Unk020cf098 *dogData;
+    struct DogSaveData *dogData;
     struct Unk020e85f4B item;
     s32 *dogTestWords;
     s32 *profileTestWords;
@@ -237,7 +237,7 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *i
     OS_GetMacAddress(data->mUnk_74f2);
 }
 
-struct Unk020cf098 *GetNetDataDog(struct Unk020e565c *data) {
+struct DogSaveData *GetNetDataDog(struct Unk020e565c *data) {
     return &data->mUnk_04;
 }
 
@@ -306,7 +306,7 @@ u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30002) {
-        text = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
+        text = func_0202816c(func_01ffdb08(gFieldSetup->mUnk_0e))->mName;
     }
     return text;
 }
@@ -436,8 +436,8 @@ void UpdateBrushingFieldState(struct Unk0203b934_108 *control) {
 void NopWalkModeWork(void) {}
 
 static inline void SetWalkNpcRecord_inline(s16 slot, s16 record, s32 value) {
-    data_02159e80->mNpcRecordIndices[slot] = record;
-    data_02159e80->mUnk_08[slot] = value;
+    gWalkData->mNpcRecordIndices[slot] = record;
+    gWalkData->mUnk_08[slot] = value;
 }
 
 static inline void WriteDogWalkTime_inline(struct Unk020cd6bc *stamp) {
@@ -465,8 +465,8 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 9;
-            dog = func_01ffdb08(data_02159e7c->mUnk_0e);
-            WriteDogWalkTime_inline(&func_0202816c(dog)->mUnk_834);
+            dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+            WriteDogWalkTime_inline(&func_0202816c(dog)->mWalkStamp);
             func_02028174(dog);
             return;
         case 0xb:
@@ -496,10 +496,10 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             func_ov004_0215aaa4(records, &recordValue);
             SetWalkRoadId(func_ov004_0215a93c());
             meetValue = recordValue;
-            data_02159e80->mNpcRecordIndices[0] = records[0];
-            data_02159e80->mUnk_08[0] = meetValue;
-            data_02159e80->mNpcRecordIndices[1] = -1;
-            data_02159e80->mUnk_0c = 1;
+            gWalkData->mNpcRecordIndices[0] = records[0];
+            gWalkData->mUnk_08[0] = meetValue;
+            gWalkData->mNpcRecordIndices[1] = -1;
+            gWalkData->mUnk_0c = 1;
             return;
     }
 }

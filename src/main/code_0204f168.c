@@ -27,7 +27,7 @@ s32 func_0204f168(struct DogObject *a0, struct DogObject *a1) {
             if (!a1) {
                 return 0;
             }
-            a0->mUnk_8a = func_020276f8(a1);
+            a0->mOtherDogIndex = func_020276f8(a1);
             func_0203e5e8(a0, 0x302);
             return 1;
         case 0x2fe:
@@ -96,7 +96,7 @@ s32 func_0204f168(struct DogObject *a0, struct DogObject *a1) {
                         if (!v14) {
                             return 0;
                         }
-                        a0->mUnk_484 = func_02027884(a0, v14);
+                        a0->mEventValue = func_02027884(a0, v14);
                         func_0203e5e8(a0, 0x295);
                         return 1;
                     case 5:

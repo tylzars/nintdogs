@@ -64,24 +64,24 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     text = gEmptyNewItemText;
     switch ((u32) tag) {
         case 0x30000:
-            text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+            text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
             break;
         case 0x30002:
             if (variant == 0) {
                 dogIndex = func_02042a2c();
             } else if (variant == 1) {
-                dogIndex = data_02159e7c->mUnk_1c;
+                dogIndex = gFieldSetup->mUnk_1c;
             }
             dog = func_01ffdb08(dogIndex);
             if (dog != NULL) {
-                text = func_0202816c(dog)->mUnk_78;
+                text = func_0202816c(dog)->mName;
             }
             break;
         case 0x30005:
             if (variant == 0) {
                 dogIndex = func_02042a2c();
             } else if (variant == 1) {
-                dogIndex = data_02159e7c->mUnk_1c;
+                dogIndex = gFieldSetup->mUnk_1c;
             }
             trickDog = func_01ffdb08(dogIndex);
             if (trickDog != NULL) {
@@ -160,7 +160,7 @@ BOOL TryStartNewItem(void *control) {
     s32 stat3;
 
     started = 0;
-    if (data_02159e7c->mUnk_00 == 0) {
+    if (gFieldSetup->mUnk_00 == 0) {
         triggered = 0;
         if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
             triggered = 1;
@@ -173,10 +173,10 @@ BOOL TryStartNewItem(void *control) {
     if (func_020429fc() != 0 && triggered != 0) {
         dog = func_01ffdb08(func_02042a2c());
         stat3 = func_02027f68(dog, 3);
-        if (data_02159e7c->mUnk_00 == 0) {
+        if (gFieldSetup->mUnk_00 == 0) {
             func_0208e824(0x3d);
         }
-        if (stat3 >= 0x2710 && data_02159e7c->mUnk_00 == 0) {
+        if (stat3 >= 0x2710 && gFieldSetup->mUnk_00 == 0) {
             SetDogItem(func_0202816c(dog), -1);
             func_02028174(dog);
             func_020426ec();
@@ -184,7 +184,7 @@ BOOL TryStartNewItem(void *control) {
             started = 1;
             RequestFieldState(control, 0x10);
             StartFieldLeave(control, 0);
-            if (data_02159e7c->mUnk_00 != 9) {
+            if (gFieldSetup->mUnk_00 != 9) {
                 ReturnFieldItem(control);
             }
         }
@@ -201,7 +201,7 @@ BOOL TryShowNewUnlock(struct Unk0203b934_108 *control) {
     s32 otherItemKind;
 
     found = 0;
-    if (data_02159e7c->mUnk_00 == 0) {
+    if (gFieldSetup->mUnk_00 == 0) {
         unlock = func_020ce1f0();
         if (unlock != NULL) {
             unlockItem = func_020ce1d4(unlock);
@@ -312,7 +312,7 @@ static inline BOOL UpdateHomeFieldState_inline(struct Unk0203b934_108 *control) 
         case 2:
             RequestFieldState(control, 0xa);
             StartFieldLeave(control, 0);
-            func_0202911c(func_01ffdb08(data_02159e7c->mUnk_1c), 0x59, 1);
+            func_0202911c(func_01ffdb08(gFieldSetup->mUnk_1c), 0x59, 1);
             handled = 1;
             break;
     }

@@ -19,17 +19,17 @@ void func_ov003_0218a0f0(struct DogObject *a0, s32 a1) {
     struct Unk020b89fc *v1;
 
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0 && func_02044878() == 0 && func_02024130() == 0 && a1 == 0) {
-        a0->mUnk_12a++;
+        a0->mTapCount++;
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
         a0->mCounters.mUnk_1a++;
         if (a0->mCounters.mUnk_1a > 0x3c) {
-            a0->mUnk_12a = 0;
+            a0->mTapCount = 0;
         }
     } else {
         a0->mCounters.mUnk_1a = 0;
     }
-    if (a0->mUnk_12a < 4) {
+    if (a0->mTapCount < 4) {
         return;
     }
     if (func_0202dfb0(a0) != 0) {
@@ -44,7 +44,7 @@ void func_ov003_0218a0f0(struct DogObject *a0, s32 a1) {
     if (func_02024130() != 0) {
         return;
     }
-    a0->mUnk_12a = 0;
+    a0->mTapCount = 0;
     if (func_020399a4(a0) == 0) {
         return;
     }
@@ -71,7 +71,7 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
     v1 = a0->mCounters.mUnk_1e;
     v2 = 0;
     if (v1 > 0x3c) {
-        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11 + 2));
+        func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
         a0->mWinkKind = 4;
         v3 = a0->mNextAnimIds[2];
         switch (v3) {
@@ -109,7 +109,7 @@ s32 func_ov003_02189e10(struct DogObject *a0, s32 a1, s32 a2, s32 a3, u16 a4) {
         a0->mWinkKind = 4;
         v2 = 1;
     }
-    if (data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11 == 3) {
+    if (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 == 3) {
         switch (a1) {
             case 5:
             case 7:
@@ -191,7 +191,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
     switch (v1) {
         case 5:
             a0->mLookTargetPos = a0->mFaceTargetPos;
-            a0->mUnk_98 = 9;
+            a0->mSwingKind = 9;
             func_02039588(a0);
             return;
         case 4:
@@ -203,7 +203,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
         case 2:
             a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
             func_0203e5ac(a0, 2, 0x10);
-            a0->mUnk_98 = 9;
+            a0->mSwingKind = 9;
             a0->mWinkKind = 1;
             return;
         case 0:
@@ -212,7 +212,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
                 a0->mWinkKind = 2;
                 a0->mLookTargetPos = a0->mFaceTargetPos;
                 func_0203e5ac(a0, 2, 4);
-                func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_11 + 2));
+                func_0203e5ac(a0, 3, (s16) (data_0213aa1c[a0->mSaveData->mBreed].mUnk_11 + 2));
             } else {
                 a0->mWinkKind = 0;
                 a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
@@ -253,28 +253,28 @@ void func_ov003_02189794(struct DogObject *a0) {
 
     v1 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     v2 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v3 = data_0214da80;
+    v3 = gDogFieldControl;
     b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b0.y = v1;
     b0.z = v2;
-    GetTouchPointFacingCamera(v3, &b12, &a0->mUnk_2dc);
+    GetTouchPointFacingCamera(v3, &b12, &a0->mHeadPos);
     v4 = &b12;
-    VEC_Subtract(v4, &a0->mUnk_2dc, v4);
+    VEC_Subtract(v4, &a0->mHeadPos, v4);
     v5 = &b24;
     v6 = &a0->mLookTargetPos;
     (*v5) = data_02159e94->mUnk_1c->mUnk_00.mPos;
     AddScaledVec3(0x3000, &b12, v5, v6);
     a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
     if (VEC_DotProduct(&b12, &b0) > 0) {
-        a0->mUnk_12e = 0xf400;
+        a0->mHeadTwistAngle = 0xf400;
     } else {
-        a0->mUnk_12e = 0xc00;
+        a0->mHeadTwistAngle = 0xc00;
     }
     func_ov003_0218a0f0(a0, 1);
     v7 = func_02028120(a0);
     v8 = func_02028120(a0);
     v9 = MUL_FIXED12_ROUNDED(v8, v7);
-    if (IsTouchHeldNear(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v9, 0x1004)) == 0) {
+    if (IsTouchHeldNear(gDogFieldControl, &a0->mUnk_378, MUL_FIXED12_ROUNDED(v9, 0x1004)) == 0) {
         a0->mCounters.mUnk_1c++;
     } else {
         a0->mCounters.mUnk_1c = 0;
@@ -324,7 +324,7 @@ void func_ov003_02189794(struct DogObject *a0) {
                 func_0203e5e8(a0, 0x313);
                 break;
         }
-        if (a0->mUnk_f0 == 1) {
+        if (a0->mAction == 1) {
             func_02029248(a0);
             return;
         }

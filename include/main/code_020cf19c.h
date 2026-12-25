@@ -7,7 +7,7 @@
 struct RTCDate;
 struct RTCTime;
 struct Unk020cd6bc;
-struct Unk020cf098;
+struct DogSaveData;
 struct TrickSound;
 struct Unk020d5e78B;
 struct Unk020d5e78C;
@@ -38,10 +38,10 @@ void SetHotelTrickVoice(struct Unk020d5e78B *voice, s32 hotelSlot, s32 trickInde
 void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex);
 void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex);
 void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex);
-void AddContestEntry(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
-BOOL IsContestLimitReached(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
-void AddTrickLesson(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
-s32 GetTrickLessonRefusal(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
-BOOL IsDogRestedForWalk(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
-BOOL IsDogSettledIn(struct Unk020cf098 *dog);
-void KeepOnlyTrick(struct Unk020cf098 *dog, s32 keepIndex);
+void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time);
+BOOL IsContestLimitReached(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time);
+void AddTrickLesson(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time);
+s32 GetTrickLessonRefusal(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time);
+BOOL IsDogRestedForWalk(struct DogSaveData *dog, struct RTCDate *date, struct RTCTime *time);
+BOOL IsDogSettledIn(struct DogSaveData *dog);
+void KeepOnlyTrick(struct DogSaveData *dog, s32 keepIndex);

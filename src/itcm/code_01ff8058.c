@@ -20,7 +20,7 @@ void func_01ff8a30(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     s32 z;
 
     dog = (struct DogObject *) data_027c0b64;
-    if (dog->mUnk_99 == 0) {
+    if (dog->mTailMode == 0) {
         z = jointMtx->mRows[3].z;
         y = jointMtx->mRows[3].y;
         x = jointMtx->mRows[3].x;

@@ -242,7 +242,7 @@ u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
     text = gEmptyTrickText;
     switch (tag) {
         case 0x30002:
-            text = func_0202816c(func_01ffdb08(data_02159e94->mUnk_112))->mUnk_78;
+            text = func_0202816c(func_01ffdb08(data_02159e94->mUnk_112))->mName;
             break;
         case 0x30005:
             dog = func_01ffdb08(data_02159e94->mUnk_112);
@@ -277,7 +277,7 @@ void UpdateTrickLearnedFieldState(struct Unk0203b934_108 *control) {
             if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            if (data_02159e7c->mUnk_00 == 0x11) {
+            if (gFieldSetup->mUnk_00 == 0x11) {
                 OpenMessageWindow(2, 0xc53, NULL, GetTrickMessageInsert, NULL);
                 return;
             }
@@ -386,8 +386,8 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
     struct MessageWindow *window;
     s32 choice;
     void *dog;
-    struct Unk020cf098 *dogData;
-    struct Unk020208f4K *trick;
+    struct DogSaveData *dogData;
+    struct Trick *trick;
     struct Unk0214d750B *saveData;
     s32 dogIndex;
     u16 slot;
@@ -407,7 +407,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                 default:
                     return;
                 case 0:
-                    if (data_02159e7c->mUnk_00 != 0x11) {
+                    if (gFieldSetup->mUnk_00 != 0x11) {
                         control->mUnk_2a = 1;
                         OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, 0);
                     } else {
@@ -416,7 +416,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                     }
                     dog = func_01ffdb08(control->mUnk_112);
                     dogData = func_0202816c(dog);
-                    trick = &dogData->mUnk_90[*&control->mUnk_114];
+                    trick = &dogData->mTricks[*&control->mUnk_114];
                     SetTrickName(trick, GetKeyboardText());
                     saveData = data_0214d750;
                     AddTrickLesson(dogData, &saveData->mUnk_1c, &saveData->mUnk_2c);
@@ -493,7 +493,7 @@ void UpdateTrickNamedFieldState(struct Unk0203b934_108 *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            if (data_02159e7c->mUnk_00 != 0x11) {
+            if (gFieldSetup->mUnk_00 != 0x11) {
                 RequestFieldState(control, 2);
                 StartFieldLeave(control, 0);
             } else {

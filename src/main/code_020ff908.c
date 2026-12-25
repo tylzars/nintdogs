@@ -103,7 +103,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     struct Unk020c7c48W *icon;
     s32 iconCell;
     s32 dogSlot;
-    struct Unk020cf098 *record;
+    struct DogSaveData *record;
     s32 saveIndex;
     void *liveDog;
     s32 focusId;
@@ -193,9 +193,9 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     for (saveIndex = 0; saveIndex < 3; saveIndex++) {
         record = GetDog((s16) saveIndex);
         liveDog = func_01ffdb08((s16) (s32) saveIndex);
-        if (record != NULL && record->mUnk_00 != 0xffff &&
+        if (record != NULL && record->mBreed != 0xffff &&
             (liveDog == NULL || func_020449c4((s16) (u32) saveIndex) != 0 || func_02033ed0(liveDog) != 0)) {
-            list->mOtherWornItemIds[saveIndex] = record->mUnk_06;
+            list->mOtherWornItemIds[saveIndex] = record->mWornItemId;
         } else {
             list->mOtherWornItemIds[saveIndex] = -1;
         }

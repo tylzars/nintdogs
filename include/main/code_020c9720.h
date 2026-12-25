@@ -12,7 +12,7 @@
 struct Unk021555f4;
 struct Unk0207d42cB;
 struct Unk020ca3a8;
-struct Unk020c95fcV;
+struct NsbcaAnim;
 struct OrbitCamera;
 struct Camera;
 struct LightNode;
@@ -68,7 +68,7 @@ extern s32 gDualScreenGap;
 extern u8 gDefaultModelResName[];
 extern u8 gEmptyModelResName[];
 
-struct Unk020c95fcV *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj);
+struct NsbcaAnim *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj);
 void AdvanceAnimFrame(void *object);
 struct OrbitCamera *CreateOrbitCamera(s32 *heap);
 void UpdateOrbitCamera(struct OrbitCamera *camera);

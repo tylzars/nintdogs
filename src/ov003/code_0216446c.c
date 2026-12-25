@@ -149,7 +149,7 @@ void func_ov003_021645e8(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0;
     a0->mNextAnimIds[2] = 0x10;
     a0->mLookMode = 7;
-    a0->mUnk_98 = 5;
+    a0->mSwingKind = 5;
     a0->mWinkKind = 1;
     func_02026468(a0);
     func_02025538(a0);

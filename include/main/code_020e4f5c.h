@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020cf098;
+struct DogSaveData;
 struct DogSelectArgs;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
@@ -35,7 +35,7 @@ void CopyNetDataVoice(struct Unk02154228 *voice, struct Unk020e565c *data);
 u8 *GetNetDataMacAddress(struct Unk020e565c *data);
 struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data);
 struct Unk020e85f4B *GetNetDataItem(struct Unk020e565c *data);
-struct Unk020cf098 *GetNetDataDog(struct Unk020e565c *data);
+struct DogSaveData *GetNetDataDog(struct Unk020e565c *data);
 void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *item);
 void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex);
 void ResetNetData(struct Unk020e565c *data);

@@ -1441,7 +1441,7 @@ void func_020abcfc(struct ItemObject *a0) {
                               func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
                               (s32(*)()) func_020ac82c, func_020ac754);
             }
-            if (data_02159e7c->mUnk_00 != 1) {
+            if (gFieldSetup->mUnk_00 != 1) {
                 return;
             }
             a0->mStatus.mMoveLevel += data_0213ea2c;
@@ -1680,7 +1680,7 @@ s32 func_020ab680(s32 *a0, Vec3 *a1) {
     s32 v4;
 
     v2 = MUL_FIXED12_ROUNDED_S64(a0[0], a0[0]) + MUL_FIXED12_ROUNDED_S64(a0[2], a0[2]);
-    v1 = (data_02159e78->mUnk_0c << 1) / 3;
+    v1 = (gField->mUnk_0c << 1) / 3;
     if (v2 > MUL_FIXED12_ROUNDED_S64(v1, v1)) {
         v3 = FX_Sqrt(v2);
         v4 = FX_Div(v1 - v3, v3);
@@ -2094,9 +2094,9 @@ void func_020aa940(struct ItemObject *a0) {
             return;
         case 4:
             v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
-            if (a0->mUnk_188 == 0) {
+            if (a0->mIsHolderNotified == 0) {
                 func_02028188(v3);
-                a0->mUnk_188 = 1;
+                a0->mIsHolderNotified = 1;
             }
             a0->mUnk_17c = a0->mMotion.mPos;
             return;

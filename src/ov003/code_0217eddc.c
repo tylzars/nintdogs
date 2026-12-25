@@ -153,7 +153,7 @@ static inline void UpdateDogState585And586(struct DogObject *dog) {
     if (func_0203535c(dog) == 0) {
         return;
     }
-    mode = data_02159e7c->mUnk_00;
+    mode = gFieldSetup->mUnk_00;
     if (mode == 1 || mode == 4) {
         func_0203e5e8(dog, 0x3ab);
         return;

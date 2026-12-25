@@ -15,47 +15,47 @@ void func_0204d40c(struct DogObject *a0) {
         case 0:
             func_0203e5ac(a0, 0, 0x17f);
             func_02026468(a0);
-            a0->mUnk_46c = 1;
+            a0->mStateValue2 = 1;
             return;
         case 1:
             func_0203e5ac(a0, 0, 0x180);
             func_02026468(a0);
-            a0->mUnk_46c = 2;
+            a0->mStateValue2 = 2;
             return;
         case 2:
             func_0203e5ac(a0, 0, 0x182);
             func_02025e44(a0);
-            a0->mUnk_46c = 3;
+            a0->mStateValue2 = 3;
             return;
         case 3:
             func_0203e5ac(a0, 0, 0x183);
             func_02026468(a0);
-            a0->mUnk_46c = 4;
+            a0->mStateValue2 = 4;
             return;
         case 4:
             func_0203e5ac(a0, 0, 0x184);
             func_02026468(a0);
-            a0->mUnk_46c = 5;
+            a0->mStateValue2 = 5;
             return;
         case 5:
             func_0203e5ac(a0, 0, 0x165);
             func_02025e44(a0);
-            a0->mUnk_46c = 6;
+            a0->mStateValue2 = 6;
             return;
         case 6:
             func_0203e5ac(a0, 0, 0x168);
             func_02026468(a0);
-            a0->mUnk_46c = 7;
+            a0->mStateValue2 = 7;
             return;
         case 7:
             func_0203e5ac(a0, 0, 0x169);
             func_02026468(a0);
-            a0->mUnk_46c = 8;
+            a0->mStateValue2 = 8;
             return;
         case 8:
             func_0203e5ac(a0, 0, 0x181);
             func_02026468(a0);
-            a0->mUnk_46c = 9;
+            a0->mStateValue2 = 9;
             return;
         default:
             return;
@@ -71,7 +71,7 @@ s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1) {
     s32 v8;
 
     if (a1 != 0) {
-        v1 = a0->mUnk_46c;
+        v1 = a0->mStateValue2;
         switch (v1) {
             default:
                 func_02039128(a0);
@@ -114,7 +114,7 @@ s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1) {
                     a0->mGravity = MUL_FIXED12_ROUNDED(v4, -0x31);
                     a0->mVelocity.y = a0->mGravity * -5;
                 }
-                if (a0->mUnk_46c == 4) {
+                if (a0->mStateValue2 == 4) {
                     v5 = func_02028114(a0);
                     func_02024d30(a0, 8, 0x1a, MUL_FIXED12_ROUNDED(v5, 0x13e));
                 } else {
@@ -144,7 +144,7 @@ s32 func_0204cfa8(struct DogObject *a0, struct DogObject *a1) {
                 if (func_02035450(a0, 3) != 0) {
                     func_02037130(a0, 0x300);
                 }
-                if (a0->mUnk_46c == 7) {
+                if (a0->mStateValue2 == 7) {
                     v7 = func_02028114(a0);
                     func_02024f08(a0, 1, MUL_FIXED12_ROUNDED(v7, 0x1eb));
                 } else {
@@ -205,7 +205,7 @@ void func_0204cd9c(struct DogObject *a0, void *a1) {
             }
             func_0203e5ac(a0, 0, 8);
             a0->mStep = 0;
-            a0->mUnk_468++;
+            a0->mStateValue++;
             return;
         case 2:
             func_02039128(a0);
@@ -219,7 +219,7 @@ void func_0204cd9c(struct DogObject *a0, void *a1) {
             }
             func_0203e5ac(a0, 0, 8);
             a0->mStep = 0;
-            a0->mUnk_468++;
+            a0->mStateValue++;
             return;
     }
 }
@@ -240,14 +240,14 @@ s32 func_0204cc30(struct DogObject *a0) {
             return 1;
         }
     }
-    if (a0->mStateFrames > 0x64 && (v6 = a0->mNextAnimIds[0]) >= 0x14 && v6 <= 0x16 && (v7 = a0->mUnk_a1) >= 1 &&
-        v7 <= 2 && (v8 = a0->mUnk_468) >= 3 && v8 <= 4) {
+    if (a0->mStateFrames > 0x64 && (v6 = a0->mNextAnimIds[0]) >= 0x14 && v6 <= 0x16 && (v7 = a0->mTurnKind) >= 1 &&
+        v7 <= 2 && (v8 = a0->mStateValue) >= 3 && v8 <= 4) {
         if (PickRandomBelow_inline(6) == 0) {
             func_0203e5e8(a0, 0x25f);
             return 1;
         }
     }
-    a0->mUnk_468 = a0->mUnk_a1;
+    a0->mStateValue = a0->mTurnKind;
     return 0;
 }
 

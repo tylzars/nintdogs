@@ -9,13 +9,13 @@ static inline void UpdateDogPoseUntilAnimEnd_inline(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    if (UpdateDogPoseTouchState(a0, (s16) (a0->mUnk_484 + 7), 0) != 0) {
+    if (UpdateDogPoseTouchState(a0, (s16) (a0->mEventValue + 7), 0) != 0) {
         return;
     }
     if (v1 == 0) {
         return;
     }
-    if (a0->mUnk_484 == 0) {
+    if (a0->mEventValue == 0) {
         func_0203e5e8(a0, 0x20d);
         return;
     }
@@ -23,13 +23,13 @@ static inline void UpdateDogPoseUntilAnimEnd_inline(struct DogObject *a0) {
 }
 
 static inline void UpdateDogPoseUntilFrame_inline(struct DogObject *a0, s32 a1) {
-    if (UpdateDogPoseTouchState(a0, (s16) (a0->mUnk_484 + 5), 0) != 0) {
+    if (UpdateDogPoseTouchState(a0, (s16) (a0->mEventValue + 5), 0) != 0) {
         return;
     }
     if (func_02035450(a0, a1) == 0) {
         return;
     }
-    func_0203e5e8(a0, (s16) (a0->mUnk_484 + 0x211));
+    func_0203e5e8(a0, (s16) (a0->mEventValue + 0x211));
 }
 
 void func_ov003_0217d574(struct DogObject *a0) {
