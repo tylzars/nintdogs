@@ -277,7 +277,7 @@ void SetDogReactionLevel(struct DogObject *dog, s32 index, s32 level);
 void func_02027b28(struct DogObject *dog, s32 delta);
 void AddDogAndTrainerPoints(struct DogObject *dog, s32 points);
 s32 GetDogPoints(struct DogObject *dog);
-s32 DoesDogPassChance(void *object, s32 row);
+BOOL DoesDogPassChance(void *object, s32 row);
 void func_02027cbc(struct DogObject *dog, s32 kind);
 s32 func_02027dcc(struct DogObject *dog);
 void AddDogAgilitySkill(struct DogObject *dog, s32 index, s32 delta);
@@ -312,8 +312,8 @@ extern s16 data_0213a60c[][15];
 
 void GetDogFaceTargetPos(struct DogObject *dog, Vec3 *targetPos);
 void GetDogViewSpot(struct DogObject *dog, Vec3 *spot, Vec3 *viewPos);
-s32 TryStartDogAction(void *object, s32 subPose, s32 canStart);
-s32 TryStartDogActionState(struct DogObject *dog, s32 subPose);
+BOOL TryStartDogAction(void *object, s32 subPose, s32 canStart);
+BOOL TryStartDogActionState(struct DogObject *dog, s32 subPose);
 void SetOrRequestDogAction(struct DogObject *dog, s32 action, s32 actionArg);
 void SetDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg);
 void SetDogAction(void *object, s32 action, s32 actionArg);
@@ -325,21 +325,21 @@ extern u16 gDogStat5HighLimits[];
 void RetryRefusedDogAction(struct DogObject *dog);
 void RequestDelayedDogAction(struct DogObject *dog, s32 action, s32 actionArg, s32 delay);
 void ClearDogAction(struct DogObject *dog);
-s32 DoesDogAcceptAction(struct DogObject *dog, s32 action, s32 actionArg);
-s32 SetDogState272(struct DogObject *dog, s32 stateBase);
-s32 TryStartDogSideTouchState(struct DogObject *dog);
-s32 TryStartDogBodyTouchState(struct DogObject *dog);
-s32 TryStartDogCondition2State(struct DogObject *dog, s32 stateBase);
+BOOL DoesDogAcceptAction(struct DogObject *dog, s32 action, s32 actionArg);
+BOOL SetDogState272(struct DogObject *dog, s32 stateBase);
+BOOL TryStartDogSideTouchState(struct DogObject *dog);
+BOOL TryStartDogBodyTouchState(struct DogObject *dog);
+BOOL TryStartDogCondition2State(struct DogObject *dog, s32 stateBase);
 
-s32 TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, s32 holdMask);
+BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, s32 holdMask);
 
 void ApplyDogTouchEffect(void *object);
 s32 GetDogTurnSideToCamera(struct DogObject *dog);
 s32 GetDogSideToCamera(struct DogObject *dog);
-s32 TryFocusTouchedDog(struct DogObject *dog, s32 stateBase);
-s32 IsDogOutOfFocus(struct DogObject *dog);
-s32 IsAnotherDogFocused(struct DogObject *dog);
-s32 StartDogStat3State(struct DogObject *dog);
+BOOL TryFocusTouchedDog(struct DogObject *dog, s32 stateBase);
+BOOL IsDogOutOfFocus(struct DogObject *dog);
+BOOL IsAnotherDogFocused(struct DogObject *dog);
+BOOL StartDogStat3State(struct DogObject *dog);
 
 struct Unk02154330;
 
@@ -351,13 +351,13 @@ struct Unk02154330 {
 
 extern struct Unk02154330 data_02154330;
 
-s32 StartDogItemState(struct DogObject *dog, void *target);
-s32 ProcessDogEvent33(struct DogObject *dog);
-s32 StartRandomDogState1066(struct DogObject *dog);
-s32 ProcessDogEvent32(struct DogObject *dog);
+BOOL StartDogItemState(struct DogObject *dog, void *target);
+BOOL ProcessDogEvent33(struct DogObject *dog);
+BOOL StartRandomDogState1066(struct DogObject *dog);
+BOOL ProcessDogEvent32(struct DogObject *dog);
 void ProcessDogEvent6(struct DogObject *dog);
 void StartDogSideState1175(struct DogObject *dog, Vec3 *direction);
-s32 CanDogReactToLead(struct DogObject *dog);
+BOOL CanDogReactToLead(struct DogObject *dog);
 
 void ProcessDogEvent5(struct DogObject *dog);
 

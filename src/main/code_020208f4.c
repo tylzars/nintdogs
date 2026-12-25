@@ -10674,7 +10674,7 @@ static inline void RequestAction4PoseCamera_inline(struct DogObject *dog, s32 po
     }
 }
 
-static inline s32 IsDogTrickAction_inline(const struct DogObject *dog) {
+static inline BOOL IsDogTrickAction_inline(const struct DogObject *dog) {
     return dog->mAction > 0xc && dog->mAction < 0x6f;
 }
 
@@ -11108,7 +11108,7 @@ void ProcessDogEvent5(struct DogObject *dog) {
     }
 }
 
-s32 CanDogReactToLead(struct DogObject *dog) {
+BOOL CanDogReactToLead(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
@@ -11138,7 +11138,7 @@ void StartDogSideState1175(struct DogObject *dog, Vec3 *direction) {
     }
 }
 
-static inline s32 IsDogInLeadState_inline(const struct DogObject *dog) {
+static inline BOOL IsDogInLeadState_inline(const struct DogObject *dog) {
     return dog->mState >= 0x480 && dog->mState <= 0x4d2;
 }
 
@@ -11299,7 +11299,7 @@ void ProcessDogEvent6(struct DogObject *dog) {
     dog->mPendingEventKind = 0;
 }
 
-s32 ProcessDogEvent32(struct DogObject *dog) {
+BOOL ProcessDogEvent32(struct DogObject *dog) {
     s32 xAxisY;
     s32 xAxisZ;
     s32 sideDistance;
@@ -11341,7 +11341,7 @@ s32 ProcessDogEvent32(struct DogObject *dog) {
     }
 }
 
-s32 StartRandomDogState1066(struct DogObject *dog) {
+BOOL StartRandomDogState1066(struct DogObject *dog) {
     u16 coin;
     coin = PickRandomBelow_inline(2);
     switch (coin) {
@@ -11360,7 +11360,7 @@ static inline s32 SumAbsVec_inline(Vec3 *vector) {
     return GetAbsValue_inline(vector->z) + (GetAbsValue_inline(vector->x) + GetAbsValue_inline(vector->y));
 }
 
-s32 ProcessDogEvent33(struct DogObject *dog) {
+BOOL ProcessDogEvent33(struct DogObject *dog) {
     s32 result;
     u16 coin;
 
@@ -11392,7 +11392,7 @@ s32 ProcessDogEvent33(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 StartDogItemState(struct DogObject *dog, void *target) {
+BOOL StartDogItemState(struct DogObject *dog, void *target) {
     struct ItemObject *item;
     s32 category;
 
@@ -11451,7 +11451,7 @@ static inline void AddDogDriftStat_inline(struct DogObject *dog, s32 statIndex, 
     dog->mSaveData->mDriftStats[statIndex] = ClampStatValue_inline(value, 0, 0x2710);
 }
 
-s32 StartDogStat3State(struct DogObject *dog) {
+BOOL StartDogStat3State(struct DogObject *dog) {
     s32 result;
 
     if (dog->mSaveData->mStats[3] > 0x708) {
@@ -11464,7 +11464,7 @@ s32 StartDogStat3State(struct DogObject *dog) {
     return result;
 }
 
-s32 IsAnotherDogFocused(struct DogObject *dog) {
+BOOL IsAnotherDogFocused(struct DogObject *dog) {
     s32 focusIndex;
 
     focusIndex = gDogManager->mFocusDogIndex;
@@ -11474,7 +11474,7 @@ s32 IsAnotherDogFocused(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 IsDogOutOfFocus(struct DogObject *dog) {
+BOOL IsDogOutOfFocus(struct DogObject *dog) {
     s32 mode;
     s32 dogIndex;
     s32 focusIndex;
@@ -11494,7 +11494,7 @@ s32 IsDogOutOfFocus(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 TryFocusTouchedDog(struct DogObject *dog, s32 stateBase) {
+BOOL TryFocusTouchedDog(struct DogObject *dog, s32 stateBase) {
     s32 pressScale;
     s32 pressSquared;
     s32 holdScale;
@@ -11570,7 +11570,7 @@ void ApplyDogTouchEffect(void *object) {
     AddDogDriftStat_inline(dog, 4, -1);
 }
 
-s32 TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, s32 holdMask) {
+BOOL TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, s32 holdMask) {
     s32 dogIndex;
     s32 turnSide;
     s32 quadrant;
@@ -11748,7 +11748,7 @@ s32 TryStartDogTouchState(struct DogObject *dog, s32 stateBase, s32 pressMask, s
     return FALSE;
 }
 
-s32 TryStartDogCondition2State(struct DogObject *dog, s32 stateBase) {
+BOOL TryStartDogCondition2State(struct DogObject *dog, s32 stateBase) {
     s32 limit;
     s32 value;
 
@@ -11767,11 +11767,11 @@ static inline s32 MulBySquare_inline(s32 value, s32 factor) {
     return MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(value, value), factor);
 }
 
-static inline s32 IsSelectedFocusDog_inline(s32 dogIndex) {
+static inline BOOL IsSelectedFocusDog_inline(s32 dogIndex) {
     return dogIndex == func_020a5d54() && dogIndex == gDogManager->mFocusDogIndex;
 }
 
-s32 TryStartDogBodyTouchState(struct DogObject *dog) {
+BOOL TryStartDogBodyTouchState(struct DogObject *dog) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && IsSelectedFocusDog_inline(dog->mDogIndex)) {
         if (IsTouchPressedNear(gDogFieldControl, &dog->mUnk_378, MulBySquare_inline(dog->mSaveData->mScale, 0x1004)) !=
                 0 ||
@@ -11794,7 +11794,7 @@ s32 TryStartDogBodyTouchState(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 TryStartDogSideTouchState(struct DogObject *dog) {
+BOOL TryStartDogSideTouchState(struct DogObject *dog) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && IsSelectedFocusDog_inline(dog->mDogIndex)) {
         if (IsTouchPressedNear(gDogFieldControl, &(&dog->mUnk_30c[0])[dog->mEventValue],
                                MulBySquare_inline(dog->mSaveData->mScale, 0x334)) != 0) {
@@ -11815,12 +11815,12 @@ s32 TryStartDogSideTouchState(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 SetDogState272(struct DogObject *dog, s32 stateBase) {
+BOOL SetDogState272(struct DogObject *dog, s32 stateBase) {
     dog->mState = stateBase + 0x110;
     return TRUE;
 }
 
-s32 DoesDogAcceptAction(struct DogObject *dog, s32 action, s32 actionArg) {
+BOOL DoesDogAcceptAction(struct DogObject *dog, s32 action, s32 actionArg) {
     if (action <= 0) {
         return TRUE;
     }
@@ -12005,7 +12005,7 @@ void SetDogActionIfFree(struct DogObject *dog, s32 action, s32 actionArg) {
     dog->mActionVariant = actionArg;
 }
 
-static inline s32 IsDogActionLocked_inline(struct DogObject *dog) {
+static inline BOOL IsDogActionLocked_inline(struct DogObject *dog) {
     s32 action;
     s32 state;
 
@@ -12020,7 +12020,7 @@ static inline s32 IsDogActionLocked_inline(struct DogObject *dog) {
     return (state >= 0xf && state <= 0x4b) ? 1 : state >= 0x119 && state <= 0x13c;
 }
 
-static inline s32 CanSetDogAction_inline(struct DogObject *dog) {
+static inline BOOL CanSetDogAction_inline(struct DogObject *dog) {
     s32 state;
 
     if (IsDogActionLocked_inline(dog) != 0) {
@@ -12068,7 +12068,7 @@ void SetOrRequestDogAction(struct DogObject *dog, s32 action, s32 actionArg) {
     }
 }
 
-static inline s32 TryStartDogPoseState_inline(struct DogObject *dog, s32 subPose, s32 variant) {
+static inline BOOL TryStartDogPoseState_inline(struct DogObject *dog, s32 subPose, s32 variant) {
     s16 state;
 
     state = data_0213a60c[(s16) variant][subPose];
@@ -12083,7 +12083,7 @@ static inline s32 GetDogTrickId_inline(const struct DogObject *dog) {
     return dog->mAction - 0xc;
 }
 
-s32 TryStartDogActionState(struct DogObject *dog, s32 subPose) {
+BOOL TryStartDogActionState(struct DogObject *dog, s32 subPose) {
     if (dog->mCounters.mUnk_12 != 0) {
         return FALSE;
     }
@@ -12118,7 +12118,7 @@ static inline void DropDogAction_inline(struct DogObject *dog) {
     dog->mIsTrickCommanded = 0;
 }
 
-s32 TryStartDogAction(void *object, s32 subPose, s32 canStart) {
+BOOL TryStartDogAction(void *object, s32 subPose, s32 canStart) {
     struct DogObject *dog = object;
 
     if (dog->mCounters.mUnk_12 != 0) {
@@ -12559,7 +12559,7 @@ void func_02027cbc(struct DogObject *dog, s32 kind) {
     }
 }
 
-s32 DoesDogPassChance(void *object, s32 row) {
+BOOL DoesDogPassChance(void *object, s32 row) {
     struct DogObject *dog;
 
     dog = object;
