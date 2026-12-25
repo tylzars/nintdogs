@@ -20,13 +20,9 @@ BOOL FS_UnloadArchive(FSArchive *arc) {
         arc->mFlag;
         suspendedHere = SuspendArchive(arc);
         arc->mFlag |= 0x80;
-        file = arc->mList.mNext;
-        if (file) {
-            do {
-                nextFile = file->mLink.mNext;
-                FSi_ReleaseCommand(file, 3);
-                file = nextFile;
-            } while (nextFile != NULL);
+        for (file = arc->mList.mNext; file != 0; file = nextFile) {
+            nextFile = file->mLink.mNext;
+            FSi_ReleaseCommand(file, 3);
         }
         arc->mList.mNext = NULL;
         if (suspendedHere != 0) {

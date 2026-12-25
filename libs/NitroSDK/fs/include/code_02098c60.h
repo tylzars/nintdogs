@@ -27,7 +27,7 @@ extern s8 *data_02154efc;
 extern s32 data_02154f00;
 extern s32 data_02154f04;
 
-void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+void func_02098c60(struct WaveData *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_02098e24(void);
 void func_02099120(void);
 void func_02099164(void);

@@ -310,7 +310,7 @@ static inline struct ShopScene *GetShopScene(struct Console *console) {
     return (struct ShopScene *) console->mSceneWork;
 }
 
-struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
+void DrawShopRow(s32 slot, s32 itemIndex) {
     struct Console *console = gConsole;
     struct ShopScene *sceneData = GetShopScene(console);
     struct ShopParams *params = &console->mShopParams;
@@ -366,12 +366,13 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
     }
     rowKind = params->mShopKind;
     if (rowKind == 3) {
-        return (struct ObjRecord *) rowKind;
+        return;
     }
     if (rowKind == 4) {
-        return QueueCellImageUpload(
-            2, dogIconCell, GetCellPalette(2, dogIconCell), sceneData->mDogIcons[itemIndex].mCellLayout,
-            sceneData->mDogIcons[itemIndex].mNceData, sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
+        QueueCellImageUpload(2, dogIconCell, GetCellPalette(2, dogIconCell),
+                             sceneData->mDogIcons[itemIndex].mCellLayout, sceneData->mDogIcons[itemIndex].mNceData,
+                             sceneData->mDogIcons[itemIndex].mPalette, 1, 1);
+        return;
     }
     group = item->mCategory;
     iconSet = 0;
@@ -398,5 +399,5 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
             iconSet = 7;
             break;
     }
-    return LoadCellImage(iconSet, 2, iconCell, item->mIconName, slot + 8);
+    LoadCellImage(iconSet, 2, iconCell, item->mIconName, slot + 8);
 }

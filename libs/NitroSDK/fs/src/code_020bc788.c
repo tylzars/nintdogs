@@ -145,9 +145,9 @@ void func_020bcf5c(struct PointChain *a0) {
 }
 
 static inline void func_020bccdc_inline(Vec3 *a0, s64 a1) {
-    a0->x = (s32) ((a0->x * a1 + 0x800) >> 12);
-    a0->y = (s32) ((a0->y * a1 + 0x800) >> 12);
-    a0->z = (s32) ((a0->z * a1 + 0x800) >> 12);
+    a0->x = MUL_FIXED12_ROUNDED(a0->x, a1);
+    a0->y = MUL_FIXED12_ROUNDED(a0->y, a1);
+    a0->z = MUL_FIXED12_ROUNDED(a0->z, a1);
 }
 
 void func_020bcdf0(struct PointChain *a0, s32 a1) {

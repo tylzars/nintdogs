@@ -966,7 +966,7 @@ s32 AttachVoicePatterns(s32 dogIndex, struct VoicePattern *patterns) {
     invalidMask = 0;
     index = 0;
     pattern = patterns;
-    do {
+    for (; index < 0x14; pattern++, index++) {
         if (patterns) {
             if (pattern->mSampleCount == 0 || pattern->mVersion != 0x100) {
                 invalidMask |= 1 << index;
@@ -980,9 +980,7 @@ s32 AttachVoicePatterns(s32 dogIndex, struct VoicePattern *patterns) {
             gVoiceDictionaryRefs[dogIndex]->mEntries[index].mEnabled = 0;
             gVoiceDictionaryRefs[dogIndex]->mEntries[index].mRecorded = 0;
         }
-        pattern++;
-        index++;
-    } while (index < 0x14);
+    }
     return invalidMask;
 }
 

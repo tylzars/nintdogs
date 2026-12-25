@@ -107,7 +107,7 @@ void SwingHeldItem(struct ItemObject *item) {
     MtxFx43 flingMtx;
     Vec3 ballPush;
     Vec3 boxPush;
-    u8 floorMtx[48];
+    struct Unk020b114cB floorMtx;
     Vec3 dogPos;
     MtxFx43 dogMtx;
     Vec3 forward;
@@ -154,8 +154,8 @@ void SwingHeldItem(struct ItemObject *item) {
     boxPushOut->x = 0;
     boxPushOut->y = 0;
     boxPushOut->z = 0;
-    if (func_020b0180(item, &item->mHalfExtents, &item->mFaceWeights, boxPushOut, floorMtx) == 0) {
+    if (func_020b0180(item, &item->mHalfExtents, &item->mFaceWeights, boxPushOut, &floorMtx) == 0) {
         return;
     }
-    func_020b114c(item, &boxPush, (struct Unk020b114cB *) floorMtx, 0x333, 0x99a, -1);
+    func_020b114c(item, &boxPush, &floorMtx, 0x333, 0x99a, -1);
 }

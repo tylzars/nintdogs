@@ -50,13 +50,9 @@ s32 func_020bae4c(struct Unk020bad7c *a0, s32 a1) {
     if (v2 < 0 && v1 - 1 < v2) {
         return 0;
     }
-    if (v2 <= v1 - 2) {
-        v4 = v3 + v2;
-        do {
-            v4[0] = v4[1];
-            v2++;
-            v4++;
-        } while (v2 <= a0->mUnk_00 - 2);
+    for (; v2 <= a0->mUnk_00 - 2; v2++) {
+        v4 = &v3[v2];
+        v4[0] = v4[1];
     }
     a0->mUnk_00--;
     return 1;

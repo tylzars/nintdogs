@@ -322,8 +322,7 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
     item->mStatus.mReactionOverride = 2;
     item->mWork = func_020038a8(heap, 0x124);
     points = item->mWork;
-    point = 0;
-    do {
+    for (point = 0; point < 0xb; points++) {
         points->x = 0;
         points->y = 0;
         points->z = point * -0x1000;
@@ -331,8 +330,7 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
         points[11].x = 0;
         points[11].y = 0;
         points[11].z = 0;
-        points++;
-    } while (point < 0xb);
+    }
     if (item) {
         item->mModelObject.mScale.x = 0x1000;
         item->mModelObject.mScale.y = 0x1000;

@@ -46,15 +46,13 @@ static inline void ResetVoiceResult_inline(struct VoiceResult *result) {
     s32 index;
     s32 zero;
 
-    index = 0;
     zero = 0;
-    do {
+    for (index = 0; index < 8; index++) {
         result->mMatches[index].mEntryIndex = -1;
         result->mMatches[index].mEnvelopeScore = zero;
         result->mMatches[index].mScore = zero;
         result->mMatches[index].mRankScore = zero;
-        index++;
-    } while (index < 8);
+    }
     result->mMatchCount = zero;
     result->mError = -1;
 }

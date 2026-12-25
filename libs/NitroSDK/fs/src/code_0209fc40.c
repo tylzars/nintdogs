@@ -81,16 +81,11 @@ void UpdateScrollListSettle(struct ScrollList *list) {
         list->mShiftY = 0;
         list->mState = SCROLL_LIST_STATE_INPUT;
     }
-    slot = 0;
-    if (list->mSlotCount <= 0) {
-        return;
-    }
-    do {
+    for (slot = 0; slot < list->mSlotCount; slot++) {
         for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
             SetCellShift(2, (u16) (slot + list->mRowCells[cellIndex]), 0, list->mShiftY);
         }
-        slot++;
-    } while (slot < list->mSlotCount);
+    }
 }
 
 void InitScrollList(struct ScrollList *list, void (*drawRow)(s32, s32), struct ScrollBarLayout *barLayout,

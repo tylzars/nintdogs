@@ -83,7 +83,7 @@ s32 StartRecordSound(s32 kind, s32 position, s32 volume) {
         if (kind == 0x64) {
             wave = gVoiceWave;
             MI_CpuFill8(wave, 0, 0x9c4c);
-            func_02098c60((u32) wave, (s32) gVoice, 0x5d, 0, position);
+            func_02098c60(wave, (s32) gVoice, 0x5d, 0, position);
         } else {
             noiseHandle = &data_02154350.mUnk_08;
             NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 6);
@@ -1109,19 +1109,15 @@ void ReleaseItemSound(struct DogSoundEmitter *emitter) {
     NNSSndSeqPlayer **handle;
 
     i = 0;
-    if (emitter->mUnk_00 > 0) {
-        handle = emitter->mUnk_18;
-        do {
-            slotBit = 1 << i;
-            if (handle) {
-                func_02070f88(handle, 0);
-                emitter->mUnk_06 &= ~slotBit;
-                emitter->mUnk_04 &= ~slotBit;
-                emitter->mUnk_26 &= ~slotBit;
-            }
-            i++;
-            handle++;
-        } while (i < emitter->mUnk_00);
+    for (i = 0; i < emitter->mUnk_00; i++) {
+        handle = &emitter->mUnk_18[i];
+        slotBit = 1 << i;
+        if (handle) {
+            func_02070f88(handle, 0);
+            emitter->mUnk_06 &= ~slotBit;
+            emitter->mUnk_04 &= ~slotBit;
+            emitter->mUnk_26 &= ~slotBit;
+        }
     }
     StopItemMusic(0);
     CloseMusicBox();
@@ -1607,17 +1603,11 @@ s32 StopItemSound(struct SoundEmitter *emitter, s32 seqArcNo, s32 index) {
 void ReleaseEmitterPlayers(struct DogSoundEmitter *emitter) {
     s16 i;
     NNSSndSeqPlayer **handle;
-
-    i = 0;
-    if (emitter->mUnk_00 > 0) {
-        handle = emitter->mUnk_18;
-        do {
-            if (*handle != NULL) {
-                func_02070f88(handle, 0);
-            }
-            i++;
-            handle++;
-        } while (i < emitter->mUnk_00);
+    for (i = 0; i < emitter->mUnk_00; i++) {
+        handle = &emitter->mUnk_18[i];
+        if (*handle != NULL) {
+            func_02070f88(handle, 0);
+        }
     }
     emitter->mUnk_00 = 0;
 }
@@ -1634,7 +1624,7 @@ s32 ComputeSoundDistance(Vec3 *pos) {
         x = DropFractionBits_inline(pos->x);
         z = DropFractionBits_inline(pos->z);
         reg_CP_SQRTCNT = 0;
-        *(vu32 *) &reg_CP_SQRT_PARAM = x * x + z * z;
+        reg_CP_SQRT_PARAM_LO = x * x + z * z;
         while ((reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) != 0) {
         }
         while ((reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) != 0) {

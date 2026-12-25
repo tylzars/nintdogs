@@ -170,22 +170,20 @@ void func_02098e24(void) {
         }
         v5 = 0;
         v6 = v4 & ~1;
-        if (v6 != 0) {
-            do {
-                for (v9 = 0; v9 < 2; v9++) {
-                    func_02098c60_inline(data_02154e4c + v5);
-                    v20 = v1->mSamples[v5++] * 0x96 / 100;
-                    v20 += *data_02154e28 << 6;
-                    if (v20 > 0x7ff0) {
-                        v20 = 0x7ff0;
-                    } else if (v20 < -0x7ff0) {
-                        v20 = -0x7ff0;
-                    }
-                    b20[v9] = v20;
-                    *data_02154e28++ = b20[v9] >> 8;
+        while (v5 < v6) {
+            for (v9 = 0; v9 < 2; v9++) {
+                func_02098c60_inline(data_02154e4c + v5);
+                v20 = v1->mSamples[v5++] * 0x96 / 100;
+                v20 += *data_02154e28 << 6;
+                if (v20 > 0x7ff0) {
+                    v20 = 0x7ff0;
+                } else if (v20 < -0x7ff0) {
+                    v20 = -0x7ff0;
                 }
-                func_020978b8(b20, data_02154e20++, 2, &data_02154e24);
-            } while (v5 < v6);
+                b20[v9] = v20;
+                *data_02154e28++ = b20[v9] >> 8;
+            }
+            func_020978b8(b20, data_02154e20++, 2, &data_02154e24);
         }
         data_02154e4c += v6;
         if (data_02154e44 == 1) {
@@ -210,15 +208,15 @@ void func_02098e24(void) {
 }
 
 static inline void func_02098c60_inline2(u32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 *v1;
+    NNSSndArcBankInfo *v1;
     SNDBankData *v2;
     SNDInstData b0;
 
-    v1 = (s32 *) ArcGetBankInfo(a1);
+    v1 = ArcGetBankInfo(a1);
     if (!v1) {
         return;
     }
-    v2 = ArcGetFileAddress(*v1);
+    v2 = ArcGetFileAddress(v1->mFileId);
     if (v2 == 0) {
         return;
     }
@@ -230,7 +228,7 @@ static inline void func_02098c60_inline2(u32 a0, s32 a1, s32 a2, s32 a3) {
     func_020c608c(v2, a2, a3, &b0);
 }
 
-void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
+void func_02098c60(struct WaveData *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     s32 v5;
     u32 v7;
     u32 v8;
@@ -244,14 +242,14 @@ void func_02098c60(u32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     if (v8 >= data_0213d1ac) {
         v8 = data_0213d1ac;
     }
-    func_02097b58(a1, (struct WaveData *) a0, v5, v8, 0);
+    func_02097b58(a1, a0, v5, v8, 0);
     data_0213d1a8 = v7 + 2;
     if (data_0213d1a8 >= 0x28) {
         data_0213d1a8 = 0x28;
     }
     data_02154e34 = data_0213d1a8 * (data_0213d1ac / 0x28) - (a4 & ~1);
     data_02154e30 = a1;
-    data_02154e2c = (struct WaveData *) a0;
-    func_02097a2c((struct WaveData *) a0, 0, 0, 0x1f40, 0, data_0213d1ac / 0x64 * 0x64 - (a4 & ~1));
-    func_02098c60_inline2(a0, a2, a3, 0x3c);
+    data_02154e2c = a0;
+    func_02097a2c(a0, 0, 0, 0x1f40, 0, data_0213d1ac / 0x64 * 0x64 - (a4 & ~1));
+    func_02098c60_inline2((u32) a0, a2, a3, 0x3c);
 }

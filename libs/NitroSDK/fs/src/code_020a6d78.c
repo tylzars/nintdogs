@@ -254,10 +254,7 @@ void InitLoadedItems(s16 unused) {
             break;
     }
     j = 0;
-    if (objectCount <= 0) {
-        return;
-    }
-    do {
+    while (j < objectCount) {
         newItem = initLoader->mUnk_1a8[j].mUnk_08;
         init(newItem, initLoader->mUnk_28);
         newItem->mStatus.mUnk_10 = 0;
@@ -265,7 +262,7 @@ void InitLoadedItems(s16 unused) {
         j++;
         gItemManager->mItems[gItemManager->mItemCount] = newItem;
         gItemManager->mItemCount++;
-    } while (j < objectCount);
+    }
 }
 
 // How the loaded objects of a kind start out.

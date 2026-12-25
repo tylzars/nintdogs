@@ -71,10 +71,7 @@ void func_0209a3ac(s32 a0) {
     s16 b10[3][3] = {{0, 0, 0}, {0xa, 5, 0}, {0x19, 0xa, 5}};
 
     data_021555ec = OS_GetTick();
-    if (gItemTable[0].mCategory == -1) {
-        return;
-    }
-    do {
+    while (v1->mCategory != -1) {
         if ((v1->mShopBits & 0x3f) != 0) {
             v1->mPriceRate = b0[func_0209a3ac_inline(5)];
             v18 = v1->mShopBits;
@@ -94,7 +91,7 @@ void func_0209a3ac(s32 a0) {
             }
         }
         v1++;
-    } while (v1->mCategory != -1);
+    }
 }
 
 s32 func_0209a348(struct ItemEntry *a0) {

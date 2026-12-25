@@ -333,8 +333,8 @@ void SetCameraOrbitMode(s32 mode) {
     gCameraOrbit->mMode = mode;
 }
 
-void GetCameraOrbitViewPos(void *pos) {
-    *(Vec3 *) pos = gCameraOrbit->mView.mUnk_00;
+void GetCameraOrbitViewPos(Vec3 *pos) {
+    *pos = gCameraOrbit->mView.mUnk_00;
 }
 
 void SetCameraOrbitYaw(s32 yaw) {

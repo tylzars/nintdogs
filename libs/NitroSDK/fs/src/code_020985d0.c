@@ -156,18 +156,14 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
         v9 += 2;
         v10 += 2;
     }
-    if (v8 + a3 * 0x64 >= a4) {
-        return;
-    }
-    do {
+    for (; v8 + a3 * 0x64 < a4; v8 += 2) {
         func_02097a2c(v1, 0, 1, 0x1f40, 0, v10);
         func_020986c8_inline(v1, a2, a3, v8);
-        v8 += 2;
-    } while (v8 + a3 * 0x64 < a4);
+    }
 }
 
 static inline s32 func_020985d0_inline(s64 a0, s64 a1) {
-    return (s32) ((a0 * a1 + 0x800) >> 12) >> 12;
+    return FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(a0, a1));
 }
 
 void func_020985d0(void *a0, s32 a1, s32 a2, s16 a3, s16 a4, s32 a5) {

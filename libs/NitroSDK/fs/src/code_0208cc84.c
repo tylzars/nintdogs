@@ -1146,13 +1146,12 @@ void StartRecordSoundAt(s32 kind, s32 position) {
         if (position > 0x3b) {
             RequestRecordDogAction();
         } else {
-            do {
+            for (; dogNo < 3; dogNo++) {
                 dog = GetDogObject(dogNo);
                 if (dog != NULL) {
                     RequestDogSoundReaction(dog);
                 }
-                dogNo++;
-            } while (dogNo < 3);
+            }
         }
     } else {
         for (dogNo = 0; dogNo < 3; dogNo++) {

@@ -210,12 +210,11 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             return;
         case FRIEND_LIST_STATE_ROWS_IN:
             workValue = 0;
-            row = 0;
             workProduct = 1;
             unusedZero = 0;
             notArrived = FALSE;
             arrived = TRUE;
-            do {
+            for (row = 0; row < 4;) {
                 rowX = scene->mRowOffsetX[row];
                 if (rowX < 0) {
                     scene->mRowOffsetX[row] = rowX + 0x10;
@@ -240,7 +239,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                 if (workValue > offsetX) {
                     workValue = offsetX;
                 }
-            } while (row < 4);
+            }
             OffsetFriendListScrollBar(-workValue / 8);
             if (workProduct == 0) {
                 return;

@@ -30,7 +30,7 @@ s32 GetCameraOrbitDefaultHeight(void);
 s32 GetCameraOrbitMaxHeight(void);
 s32 GetCameraOrbitMinHeight(void);
 void SetCameraOrbitMode(s32 mode);
-void GetCameraOrbitViewPos(void *pos);
+void GetCameraOrbitViewPos(Vec3 *pos);
 void SetCameraOrbitYaw(s32 yaw);
 s32 GetCameraOrbitYaw(void);
 void SetCameraOrbitHeight(s32 height);

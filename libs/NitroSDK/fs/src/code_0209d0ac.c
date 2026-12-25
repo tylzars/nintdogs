@@ -219,14 +219,10 @@ void InitShopScene(struct ShopScene *scene) {
             break;
         case 4:
             itemIndex = 0;
-            if (scene->mItemCount > 0) {
-                icon = scene->mDogIcons;
-                do {
-                    LoadDogIconImage(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,
-                                     scene->mItems[itemIndex].mSellPrice & 0xff, icon);
-                    itemIndex++;
-                    icon++;
-                } while (itemIndex < scene->mItemCount);
+            for (itemIndex = 0; itemIndex < scene->mItemCount; itemIndex++) {
+                icon = &scene->mDogIcons[itemIndex];
+                LoadDogIconImage(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,
+                                 scene->mItems[itemIndex].mSellPrice & 0xff, icon);
             }
             scene->mArchiveId = 0x21;
             break;
@@ -294,8 +290,8 @@ void InitShopScene(struct ShopScene *scene) {
 
         barLayoutPtr = &barLayout;
         *barLayoutPtr = gShopScrollBarLayout;
-        InitScrollList(&scene->mList, (void (*)(s32, s32)) DrawShopRow, barLayoutPtr, rowCells, 8, 5, 0x30,
-                       scene->mItemCount, params->mScroll);
+        InitScrollList(&scene->mList, DrawShopRow, barLayoutPtr, rowCells, 8, 5, 0x30, scene->mItemCount,
+                       params->mScroll);
     }
     greetingKind = params->mShopKind;
     if (greetingKind == 1) {
@@ -840,14 +836,12 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
             scene->mOwnedCount = entry->mUnk_03;
             if (params->mItemGroup == 4) {
                 dogNumber = 0;
-                if (CountDogs() > 0) {
-                    do {
-                        currentDog = dogNumber;
-                        dogNumber++;
-                        if (entry->mUnk_00 == func_0209a238(currentDog)->mWornItemId) {
-                            scene->mOwnedCount--;
-                        }
-                    } while (dogNumber < CountDogs());
+                while (dogNumber < CountDogs()) {
+                    currentDog = dogNumber;
+                    dogNumber++;
+                    if (entry->mUnk_00 == func_0209a238(currentDog)->mWornItemId) {
+                        scene->mOwnedCount--;
+                    }
                 }
             }
             ownedCount = scene->mOwnedCount;

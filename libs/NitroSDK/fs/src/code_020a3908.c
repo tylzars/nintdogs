@@ -205,7 +205,6 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
     s32 pressedSlot;
     s32 answer;
     s32 entry;
-    s32 next;
 
     state = scene->mState;
     params = scene->mParams;
@@ -303,12 +302,8 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             SetKeepTouchEnabled(TRUE);
             entry = GetScrollListItemIndex(&scene->mScrollList, scene->mTouchedRow);
             ClearDogTrickSlot(GetDogObject((s16) scene->mParams[0]), scene->mTrickIndices[entry]);
-            if (entry < scene->mTrickCount - 1) {
-                do {
-                    next = entry + 1;
-                    scene->mTrickIndices[entry] = scene->mTrickIndices[next];
-                    entry = next;
-                } while (next < scene->mTrickCount - 1);
+            for (; entry < scene->mTrickCount - 1; entry++) {
+                scene->mTrickIndices[entry] = scene->mTrickIndices[entry + 1];
             }
             scene->mTrickIndices[entry] = -1;
             (scene->mTrickCount)--;

@@ -29,31 +29,29 @@ void FS_EndOverlay(FSOverlayInfo *info) {
         keptPrev = 0;
         head = data_0214dfb0;
         entry = head;
-        if (head != 0) {
-            do {
-                destructor = (u32) entry->mUnk_04;
-                next = entry->mUnk_00;
-                object = entry->mUnk_08;
-                if ((destructor >= start && destructor < end) || (object >= end && object < bssEnd)) {
-                    if (removedTail != 0) {
-                        removedTail->mUnk_00 = entry;
-                    } else {
-                        removedHead = entry;
-                    }
-                    if (head == entry) {
-                        data_0214dfb0 = next;
-                        head = next;
-                    }
-                    entry->mUnk_00 = 0;
-                    removedTail = entry;
-                    if (keptPrev != 0) {
-                        keptPrev->mUnk_00 = next;
-                    }
+        while (entry != 0) {
+            destructor = (u32) entry->mUnk_04;
+            next = entry->mUnk_00;
+            object = entry->mUnk_08;
+            if ((destructor >= start && destructor < end) || (object >= end && object < bssEnd)) {
+                if (removedTail != 0) {
+                    removedTail->mUnk_00 = entry;
                 } else {
-                    keptPrev = entry;
+                    removedHead = entry;
                 }
-                entry = next;
-            } while (entry != 0);
+                if (head == entry) {
+                    data_0214dfb0 = next;
+                    head = next;
+                }
+                entry->mUnk_00 = 0;
+                removedTail = entry;
+                if (keptPrev != 0) {
+                    keptPrev->mUnk_00 = next;
+                }
+            } else {
+                keptPrev = entry;
+            }
+            entry = next;
         }
         OS_RestoreInterrupts(enabled);
         if (removedHead == 0) {

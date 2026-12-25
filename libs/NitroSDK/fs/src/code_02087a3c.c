@@ -29,25 +29,19 @@ FSFile *NextCommand(FSArchive *arc) {
     if (isCanceling != 0) {
         arc->mFlag &= ~ARCHIVE_FLAG_CANCEL_PENDING;
         file = arc->mList.mNext;
-        switch ((s32) file) {
-            case 0:
-                break;
-            default:
-                do {
-                    nextFile = file->mLink.mNext;
-                    isCanceled = (file->mStat & FS_FILE_CANCEL_REQUESTED) != 0;
-                    if (isCanceled != 0) {
-                        if (arc->mList.mNext == file) {
-                            arc->mList.mNext = nextFile;
-                        }
-                        FSi_ReleaseCommand(file, ARCHIVE_RESULT_CANCELED);
-                        if (nextFile == NULL) {
-                            nextFile = arc->mList.mNext;
-                        }
-                    }
-                    file = nextFile;
-                } while (nextFile != NULL);
-                break;
+        while (file != 0) {
+            nextFile = file->mLink.mNext;
+            isCanceled = (file->mStat & FS_FILE_CANCEL_REQUESTED) != 0;
+            if (isCanceled != 0) {
+                if (arc->mList.mNext == file) {
+                    arc->mList.mNext = nextFile;
+                }
+                FSi_ReleaseCommand(file, ARCHIVE_RESULT_CANCELED);
+                if (nextFile == NULL) {
+                    nextFile = arc->mList.mNext;
+                }
+            }
+            file = nextFile;
         }
     }
     isStopRequested = (arc->mFlag & FS_ARCHIVE_STOP_REQUESTED) != 0;
