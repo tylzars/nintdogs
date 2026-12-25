@@ -31,7 +31,7 @@ void func_ov003_0216ade8(struct DogObject *a0) {
 
 void func_ov003_0216ada4(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[1] = func_02020814(a0);
+    a0->mNextAnimIds[1] = PickDogFungOrUpSubAnim(a0);
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025850(a0);
