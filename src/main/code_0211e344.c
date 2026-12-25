@@ -432,11 +432,11 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             if (scene->mInfoBgLoaded != 0) {
                 scene->mBlendLevel = SubtractOwnerInfoFx32(scene->mBlendLevel, 0x2492);
                 if (scene->mBlendLevel <= 0) {
-                    struct Unkov006_02162ef8C *screenData;
+                    struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
                     if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(0x13, "fs_ownerEdit_bg.NSCR"), &screenData) != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mUnk_0c, 0x800);
+                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = 0;
                 } else {
@@ -614,11 +614,11 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             if (scene->mInfoBgLoaded == 0) {
                 scene->mBlendLevel = SubtractOwnerInfoFx32(scene->mBlendLevel, 0x2492);
                 if (scene->mBlendLevel <= 0) {
-                    struct Unkov006_02162ef8C *screenData;
+                    struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
                     if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(0x13, "fs_ownerInfo_bg.NSCR"), &screenData) != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mUnk_0c, 0x800);
+                        NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = 1;
                 } else {

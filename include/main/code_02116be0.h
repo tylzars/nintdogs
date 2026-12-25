@@ -14,7 +14,7 @@
 struct NNSG2dCharacterData;
 struct ItemObject;
 struct RecordPlayer;
-struct Unkov006_02162ef8C;
+struct ScreenMapData;
 
 extern const u16 gRecordDiscColors[][4];
 

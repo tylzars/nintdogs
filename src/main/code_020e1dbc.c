@@ -498,7 +498,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0xa;
             args = task->mArgs;
             if (args) {
-                args->mUnk_08 = gFieldControl->mItemId;
+                args->mItemId = gFieldControl->mItemId;
             }
             break;
         case 9:
@@ -507,7 +507,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0xb;
             secondArgs = task->mArgs;
             if (secondArgs) {
-                secondArgs->mUnk_08 = gFieldControl->mItemId;
+                secondArgs->mItemId = gFieldControl->mItemId;
             }
             break;
         case 0x14:
@@ -516,7 +516,7 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mNextActivity = 0x18;
             thirdArgs = task->mArgs;
             if (thirdArgs) {
-                thirdArgs->mUnk_08 = gFieldControl->mItemId;
+                thirdArgs->mItemId = gFieldControl->mItemId;
             }
             break;
         case 0xa:
@@ -557,9 +557,9 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             if (!lastArgs) {
                 return;
             }
-            lastArgs->mUnk_04 = gFieldControl->mTutorialEventKind;
+            lastArgs->mEventKind = gFieldControl->mTutorialEventKind;
             lastArgs = task->mArgs;
-            lastArgs->mUnk_06 = gFieldControl->mTutorialDogIndex;
+            lastArgs->mEventDogIndex = gFieldControl->mTutorialDogIndex;
             break;
         case 2:
             task->mState = 1;

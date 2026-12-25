@@ -3,6 +3,6 @@
 #include "types.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unkov006_02164264;
+struct AgiMap;
 s32 GetAgiMapNumberCell(s32 number);
-struct Unkov006_02164264 *SetAgiMapVisible(s32 isVisible);
+struct AgiMap *SetAgiMapVisible(s32 isVisible);

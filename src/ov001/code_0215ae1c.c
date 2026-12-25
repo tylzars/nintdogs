@@ -209,8 +209,8 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     NNSG2dPaletteData *bgPalette;
     struct NNSG2dCharacterData *bgChars;
     struct NNSG2dCharacterData *textChars;
-    struct Unkov006_02162ef8C *bgScreen;
-    struct Unkov006_02162ef8C *textScreen;
+    struct ScreenMapData *bgScreen;
+    struct ScreenMapData *textScreen;
 
     gTrainingBook = HeapAlloc(heap, 0xc1e4);
     gTrainingBook->mUnk_c1e0 = heap;
@@ -271,8 +271,8 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     NNS_G2dGetUnpackedScreenData(textScreenFile, &textScreen);
     objSize = GetLayoutObjDataSize(gTrainingBook->mUnk_c164);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gTrainingBook->mUnk_c164), objSize);
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, bgScreen->mUnk_0c.mUnk_00, bgScreen->mUnk_08);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, textScreen->mUnk_0c.mUnk_00, textScreen->mUnk_08);
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, bgScreen->mData.mUnk_00, bgScreen->mDataSize);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, textScreen->mData.mUnk_00, textScreen->mDataSize);
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mRawData, bgChars->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, objPalette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);

@@ -57,16 +57,16 @@ void RinseBathParts(s32 parts) {
     }
     for (part = 0; part < 6; part++) {
         if (parts & (1 << part)) {
-            foam = &gBath->mUnk_60[part];
+            foam = &gBath->mFoam[part];
             *foam -= 0x52;
             if (*foam < 0) {
                 *foam = 0;
-                gBath->mUnk_48[part] += 2;
+                gBath->mRinsed[part] += 2;
             } else {
-                gBath->mUnk_48[part] += 2;
+                gBath->mRinsed[part] += 2;
             }
-            if (gBath->mUnk_48[part] > (&gBath->mUnk_48[6])[part]) {
-                gBath->mUnk_48[part] = (&gBath->mUnk_48[6])[part];
+            if (gBath->mRinsed[part] > (&gBath->mRinsed[6])[part]) {
+                gBath->mRinsed[part] = (&gBath->mRinsed[6])[part];
             }
         }
     }
@@ -76,7 +76,7 @@ void RinseBathParts(s32 parts) {
 s32 GetBathCleanColor(void) {
     s32 cleanFixed;
 
-    cleanFixed = gBath->mUnk_2c << 0xc;
+    cleanFixed = gBath->mCleanTotal << 0xc;
     return GetBathEmitterColor(cleanFixed / DOG_CLEAN_MAX);
 }
 
@@ -87,11 +87,11 @@ void UpdateBath(void) {
     void *dog;
     s16 washedPart;
     s16 doneCount;
-    struct Unkov005_02165fa4 *bathWork;
+    struct Bath *bathWork;
     s32 timer;
-    struct Unkov005_02165fa4 *finishedWork;
+    struct Bath *finishedWork;
     s32 foamTotal;
-    struct Unkov005_02165fa4 *foamWork;
+    struct Bath *foamWork;
     s16 foamPart;
     s32 foam;
     s32 shakeFrames;
@@ -114,41 +114,41 @@ void UpdateBath(void) {
     Vec3 steamPos;
     Vec3 camAxisZ;
 
-    dog = GetDogObject(gBath->mUnk_24);
+    dog = GetDogObject(gBath->mDogIndex);
     if (dog == NULL) {
         return;
     }
     hasFoam = 0;
     for (part = 0; part < 6; part++) {
         UpdateBathPartEmitters(
-            part, gBath->mUnk_60[part],
-            FX_Div(gBath->mUnk_30[part] + gBath->mUnk_48[part] << 0xc, gBathPartPercents[part] * 0x64 << 0xc));
-        if (gBath->mUnk_60[part] != 0) {
+            part, gBath->mFoam[part],
+            FX_Div(gBath->mWashed[part] + gBath->mRinsed[part] << 0xc, gBathPartPercents[part] * 0x64 << 0xc));
+        if (gBath->mFoam[part] != 0) {
             hasFoam = 1;
         }
     }
     UpdateBathRinse();
-    gBath->mUnk_2c = 0;
+    gBath->mCleanTotal = 0;
     for (washedPart = 0; washedPart < 6; washedPart++) {
-        gBath->mUnk_2c += gBath->mUnk_30[washedPart];
-        gBath->mUnk_2c += gBath->mUnk_48[washedPart];
+        gBath->mCleanTotal += gBath->mWashed[washedPart];
+        gBath->mCleanTotal += gBath->mRinsed[washedPart];
     }
-    SetDogStat(dog, 7, gBath->mUnk_2c);
+    SetDogStat(dog, 7, gBath->mCleanTotal);
     bathWork = gBath;
     for (doneCount = 0; doneCount < 6; doneCount++) {
-        if (bathWork->mUnk_30[doneCount] < bathWork->mUnk_3c[doneCount]) {
+        if (bathWork->mWashed[doneCount] < bathWork->mWashedMax[doneCount]) {
             break;
         }
     }
-    if (bathWork->mUnk_88 != 0 && (timer = bathWork->mUnk_8c) > 0) {
-        bathWork->mUnk_8c = timer - 1;
+    if (bathWork->mIsComplete != 0 && (timer = bathWork->mCompleteTimer) > 0) {
+        bathWork->mCompleteTimer = timer - 1;
     }
-    if (gBath->mUnk_2c >= 0x2329 && hasFoam == 0) {
+    if (gBath->mCleanTotal >= 0x2329 && hasFoam == 0) {
         SetBathEmitter55Emitting(1);
         finishedWork = gBath;
-        if (finishedWork->mUnk_88 == 0) {
-            finishedWork->mUnk_88 = 1;
-            gBath->mUnk_8c = 0xb4;
+        if (finishedWork->mIsComplete == 0) {
+            finishedWork->mIsComplete = 1;
+            gBath->mCompleteTimer = 0xb4;
             StopMusic(0xb4);
         }
     } else {
@@ -157,15 +157,15 @@ void UpdateBath(void) {
     foamTotal = 0;
     foamWork = gBath;
     for (foamPart = 0; foamPart < 6; foamPart++) {
-        foam = foamWork->mUnk_60[foamPart];
+        foam = foamWork->mFoam[foamPart];
         foamTotal += foam;
     }
     if (IsDogInState1088(dog) != 0) {
-        gBath->mUnk_78++;
+        gBath->mState1088Frames++;
     } else {
-        gBath->mUnk_78 = 0;
+        gBath->mState1088Frames = 0;
     }
-    shakeFrames = gBath->mUnk_78;
+    shakeFrames = gBath->mState1088Frames;
     if (shakeFrames > 0x13 && shakeFrames < 0x45 && foamTotal < 0x1000) {
         SetBathEmitters56And57Emitting(1);
         PlayAreaLoopSound(1);
@@ -185,8 +185,8 @@ void UpdateBath(void) {
     camZy = NNS_G3dGlb.mCameraMtx.mRows[2].y;
     camXy = NNS_G3dGlb.mCameraMtx.mRows[1].y;
     camZx = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    AddScaledVec3(-0x2000, &camAxisZ, target, &gBath->mUnk_84->mPos);
-    steam = gBath->mUnk_84;
+    AddScaledVec3(-0x2000, &camAxisZ, target, &gBath->mSteamModel->mPos);
+    steam = gBath->mSteamModel;
     steam->mModelMtx.mRows[0].x = camXx;
     steamMtx = &steam->mModelMtx;
     steamMtx->mRows[0].y = camYx;
@@ -200,18 +200,18 @@ void UpdateBath(void) {
     view = GetFieldCamera();
     aspect = FX_Div(view->mCamera.mFovSin, GetFieldCamera()->mCamera.mFovCos);
     scale = MUL_FIXED12_ROUNDED_S64(aspect, 0xd72);
-    steamModel = gBath->mUnk_84;
+    steamModel = gBath->mSteamModel;
     steamModel->mScale.x = scale;
     scaleVec = &steamModel->mScale;
     scaleVec->y = scale;
     scaleVec->z = scale;
 }
 
-struct Unkov005_02165fa4 *GetBathRootNode(void) {
-    struct Unkov005_02165fa4 *bathWork;
+struct Bath *GetBathRootNode(void) {
+    struct Bath *bathWork;
 
     bathWork = gBath;
-    return bathWork ? (struct Unkov005_02165fa4 *) &bathWork->mUnk_00 : bathWork;
+    return bathWork ? (struct Bath *) &bathWork->mRootNode : bathWork;
 }
 
 void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
@@ -450,7 +450,7 @@ void GetBathPart6Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
     *outRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeNow);
 }
 
-struct Unkov005_02165fa4 *gBath;
+struct Bath *gBath;
 
 // Sphere around body part 0..7 of the dog, used to hit test it.
 void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {

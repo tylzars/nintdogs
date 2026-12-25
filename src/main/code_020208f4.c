@@ -12220,7 +12220,7 @@ void GetDogFaceTargetPos(struct DogObject *dog, Vec3 *targetPos) {
 }
 
 void PullDogByLead(struct DogObject *dog) {
-    struct Unkov004_0216d678 *lead;
+    struct LeadObject *lead;
     s32 state;
     s32 distance;
     s32 excess;
@@ -12240,10 +12240,10 @@ void PullDogByLead(struct DogObject *dog) {
     if (!lead) {
         return;
     }
-    leadEnd = lead->mUnk_a8;
+    leadEnd = lead->mFreeEndPos;
     VEC_Subtract(&leadEnd, &dog->mNeckPos, &toLead);
     distance = VEC_Mag(&toLead);
-    excess = distance - (lead->mUnk_d8 << 1);
+    excess = distance - (lead->mSlackLength << 1);
     if (excess > 0) {
         toLead.y = 0;
         AddScaledVec3(FX_Div(excess, distance) >> 6, &toLead, &dog->mVelocity, &dog->mVelocity);

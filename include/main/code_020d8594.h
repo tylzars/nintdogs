@@ -53,7 +53,7 @@ struct BathOrBrushingFieldArgs {
 
 struct NetFieldArgs {
     /* 0 */ s32 mTag;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mHasVoice;
     /* 8 */ struct ItemKey mItem;
 };
 
@@ -67,19 +67,19 @@ struct DogSelectArgs {
 
 struct HomeFieldArgs {
     /* 0 */ s32 mTag;
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ s16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
+    /* 4 */ s16 mEventKind;
+    /* 6 */ s16 mEventDogIndex;
+    /* 8 */ s16 mItemId;
     /* a */ u8 pad_0a[0x2];
 };
 
 struct ActivityResult {
     /* 0 */ s16 mDogIndex;
     /* 2 */ s16 mActivity;
-    /* 4 */ s16 mUnk_04;
+    /* 4 */ s16 mIsActivityDone;
     /* 6 */ s16 mStat7;
-    /* 8 */ s16 mUnk_08;
-    /* a */ s16 mUnk_0a;
+    /* 8 */ s16 mNetPlayed;
+    /* a */ s16 mItemId;
 };
 
 void SetupEventDogField(s32 eventKind, s32 dog);
@@ -110,20 +110,20 @@ void ResetWalkData(void);
 
 struct NNSG2dCharacterData;
 struct BootScreen;
-struct Unkov006_02162ef8C;
+struct ScreenMapData;
 
 struct BootScreen {
-    /* 000 */ s32 *mUnk_00;
+    /* 000 */ s32 *mResult;
     /* 004 */ s16 mState;
     /* 006 */ s16 mStateFrames;
     /* 008 */ s32 mDone;
     /* 00c */ s32 mSaveBroken;
     /* 010 */ struct NNSG2dCharacterData *mMainChars;
     /* 014 */ NNSG2dPaletteData *mMainPalette;
-    /* 018 */ struct Unkov006_02162ef8C *mMainScreenMap;
+    /* 018 */ struct ScreenMapData *mMainScreenMap;
     /* 01c */ struct NNSG2dCharacterData *mSubChars;
     /* 020 */ NNSG2dPaletteData *mSubPalette;
-    /* 024 */ struct Unkov006_02162ef8C *mSubScreenMap;
+    /* 024 */ struct ScreenMapData *mSubScreenMap;
     /* 028 */ s32 mHasDog;
     /* 02c */ void *mSaveHeap;
     /* 030 */ u8 mUnk_30[0x13c];

@@ -190,7 +190,7 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
                 slotFlags = dogSlot->mFlags;
                 if ((slotFlags & 1) != 0 && (slotFlags & 2) != 0) {
                     dogSlot->mSaveData = work->mDogs[0];
-                    dogSlot->mReactionLevel = gWalkData->mUnk_08[0];
+                    dogSlot->mReactionLevel = gWalkData->mNpcLevels[0];
                     break;
                 }
                 dogSlot++;
@@ -211,7 +211,7 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
                 walkFlags = walkDogSlot->mFlags;
                 if ((walkFlags & 1) != 0 && (walkFlags & 2) != 0 && gWalkData->mNpcRecordIndices[dogNumber] >= 0) {
                     walkDogSlot->mSaveData = work->mDogs[dogNumber];
-                    recordValue = gWalkData->mUnk_08[dogNumber];
+                    recordValue = gWalkData->mNpcLevels[dogNumber];
                     walkDogSlot->mReactionLevel = recordValue;
                     dogNumber++;
                 }
@@ -424,7 +424,7 @@ void *CreateFieldView3d(void *heap) {
     LoadFieldColFile(heap, gField->mFieldIndex, gFieldWork->mCompeClass);
     if (gField->mFieldIndex == 0x18) {
         if (gFieldSetup->mMode == 0xc) {
-            LoadRoad(heap, gWalkData->mUnk_00);
+            LoadRoad(heap, gWalkData->mRoadId);
         } else {
             LoadRoad(heap, ROAD_AREA_ALL);
         }

@@ -147,7 +147,7 @@ BOOL IsFieldLeaveDone(struct FieldControl *control) {
     s32 fadeFlags;
     s32 done;
     struct Console *console;
-    enum { func_020deb98_enum } v4;
+    enum { PREV_SCENE_FIRST } v4;
 
     fadeFlags = control->mLeaveScreens;
     done = 1;
@@ -1037,7 +1037,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             } else {
                 SetBringingDogReadyIfNone((s8) gFieldSetup->mGuestDogIndex);
             }
-            netFlag = gFieldWork->mNetArgs ? gFieldWork->mNetArgs->mUnk_04 : 0;
+            netFlag = gFieldWork->mNetArgs ? gFieldWork->mNetArgs->mHasVoice : 0;
             if (netFlag != 0) {
                 control->mPendingRequest = 1;
             }
@@ -1324,14 +1324,14 @@ s32 GetDiscThrowDistance(void) {
     struct ItemObject *item;
     s32 distance;
     Vec3 itemPos;
-    enum { func_020dc900_enum } v8;
+    enum { NO_THROW_DISTANCE } v8;
 
     control = gFieldControl;
     if (control->mCatchKind == -2) {
         itemIndex = control->mItemIndex;
         field = gField;
         v4 = field->mRadius;
-        v8 = func_020dc900_enum;
+        v8 = NO_THROW_DISTANCE;
         item = GetItemOrNull_inline(itemIndex);
         if (!item) {
             return v8;

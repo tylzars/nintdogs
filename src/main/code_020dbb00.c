@@ -347,11 +347,11 @@ void RunFieldModeWorkCallback(void) {
     callback(work);
 }
 
-enum func_020dc008_inline_enum { func_020dc008_inline_enum_0, func_020dc008_inline_enum_1 };
+enum ChosenDogIndex { CHOSEN_DOG_INDEX_FIRST, CHOSEN_DOG_INDEX_SECOND };
 
 void InitFieldModeWork(void *work) {
     struct FieldModeWork *v2 = work;
-    enum func_020dc008_inline_enum v1;
+    enum ChosenDogIndex v1;
     v2->mKind = 0;
     v2->mTimer = 0;
     v2->mState = 0;

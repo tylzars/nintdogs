@@ -89,7 +89,7 @@ s32 LoadRoad(void *heap, s32 area) {
     void *anims[3][8];
 
     gRoad = HeapAlloc(heap, 0x258);
-    gRoad->mUnk_254 = OS_GetTick();
+    gRoad->mRandomState = OS_GetTick();
     vrModel = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_road_vr.nsbmd"));
     for (row = 2; row >= 0; row--) {
         for (model = 0; model < 8; model++) {
@@ -124,39 +124,39 @@ s32 LoadRoad(void *heap, s32 area) {
         }
     }
     roadModel = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_road_a.nsbmd"));
-    InitGroupNode(&gRoad->mUnk_230);
-    gRoad->mUnk_48 = CreateModelObject(heap, 0x88, roadModel);
-    gRoad->mUnk_48->mPos.y = -0x199;
-    AddChildNode(&gRoad->mUnk_230, &gRoad->mUnk_48->mNode);
-    CreateModelNsbtaAnims(gRoad->mUnk_48, heap, 1);
-    roadAnim = gRoad->mUnk_48->mNsbtaAnims;
+    InitGroupNode(&gRoad->mRootNode);
+    gRoad->mRoadObject = CreateModelObject(heap, 0x88, roadModel);
+    gRoad->mRoadObject->mPos.y = -0x199;
+    AddChildNode(&gRoad->mRootNode, &gRoad->mRoadObject->mNode);
+    CreateModelNsbtaAnims(gRoad->mRoadObject, heap, 1);
+    roadAnim = gRoad->mRoadObject->mNsbtaAnims;
     SetMatAnim(roadAnim, LoadFirstFileEntry(heap, "/Field/RD_road_a.nsbta"));
     roadAnim->mPlayMode.mUnk_08 = 0;
     roadAnim->mPlayMode.mPlayMode = 0;
-    gRoad->mUnk_4c = CreateModelObject(heap, 0x88, vrModel);
-    AddChildNode(&gRoad->mUnk_230, &gRoad->mUnk_4c->mNode);
+    gRoad->mVrObject = CreateModelObject(heap, 0x88, vrModel);
+    AddChildNode(&gRoad->mRootNode, &gRoad->mVrObject->mNode);
     for (row = 0; row < 3; row++) {
         for (model = 0; model < 8; model++) {
             for (slotIndex = 0; slotIndex < 5; slotIndex++) {
                 if (slotIndex < gRoadCopyCounts.mSceneryCounts[row] && models[row][model] != NULL) {
-                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex] = CreateModelObject(heap, 0x88, models[row][model]);
-                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mPos.y = -0x199;
-                    AddChildNode(&gRoad->mUnk_230, &gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNode);
-                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNode.mListFlags |= 1;
+                    gRoad->mScenery[row][model].mObjects[slotIndex] = CreateModelObject(heap, 0x88, models[row][model]);
+                    gRoad->mScenery[row][model].mObjects[slotIndex]->mPos.y = -0x199;
+                    AddChildNode(&gRoad->mRootNode, &gRoad->mScenery[row][model].mObjects[slotIndex]->mNode);
+                    gRoad->mScenery[row][model].mObjects[slotIndex]->mNode.mListFlags |= 1;
                     switch (row) {
                         case 0:
                         case 1:
                             ((void (*)(struct ModelObject *, u8)) SetModelPolygonId)(
-                                gRoad->mUnk_50[row][model].mUnk_00[slotIndex], row + 0xf);
+                                gRoad->mScenery[row][model].mObjects[slotIndex], row + 0xf);
                             break;
                         case 2:
                             ((void (*)(struct ModelObject *, u8)) SetModelPolygonId)(
-                                gRoad->mUnk_50[row][model].mUnk_00[slotIndex], row + model + 0xf);
+                                gRoad->mScenery[row][model].mObjects[slotIndex], row + model + 0xf);
                             break;
                     }
                     if (gRoadHasMaterialAnim[row][model] != 0) {
-                        CreateModelNsbmaAnims(gRoad->mUnk_50[row][model].mUnk_00[slotIndex], heap, 1);
-                        materialAnim = gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNsbmaAnims;
+                        CreateModelNsbmaAnims(gRoad->mScenery[row][model].mObjects[slotIndex], heap, 1);
+                        materialAnim = gRoad->mScenery[row][model].mObjects[slotIndex]->mNsbmaAnims;
                         SetMatAnim(materialAnim, anims[row][model]);
                         materialAnim->mPlayMode.mUnk_08 = 0;
                         materialAnim->mPlayMode.mPlayMode = 0;
@@ -167,33 +167,33 @@ s32 LoadRoad(void *heap, s32 area) {
                         }
                     }
                 } else {
-                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex] = NULL;
+                    gRoad->mScenery[row][model].mObjects[slotIndex] = NULL;
                 }
             }
         }
     }
     if (area == ROAD_AREA_ALL) {
         SetupRoadArea(0);
-        gRoad->mUnk_00 = 1;
+        gRoad->mScrolls = 1;
     } else {
         SetupRoadArea(area);
-        gRoad->mUnk_00 = 0;
+        gRoad->mScrolls = 0;
     }
-    gRoad->mUnk_0c = 0;
-    gRoad->mUnk_48->mNsbtaAnims->mPlayMode.mUnk_08 = gRoad->mUnk_0c;
-    gRoad->mUnk_08 = 1;
-    gRoad->mUnk_2c = NULL;
-    gRoad->mUnk_30 = NULL;
-    gRoad->mUnk_34 = NULL;
-    gRoad->mUnk_38 = NULL;
-    gRoad->mUnk_3c = NULL;
-    gRoad->mUnk_40 = 0;
-    gRoad->mUnk_42 = 1;
-    gRoad->mUnk_44 = 0;
+    gRoad->mScrollSpeed = 0;
+    gRoad->mRoadObject->mNsbtaAnims->mPlayMode.mUnk_08 = gRoad->mScrollSpeed;
+    gRoad->mCounting = 1;
+    gRoad->mEffectEmitter = NULL;
+    gRoad->mEmitter49 = NULL;
+    gRoad->mEmitter53 = NULL;
+    gRoad->mEmitter54 = NULL;
+    gRoad->mLateEmitter = NULL;
+    gRoad->mTouchDelayTimer = 0;
+    gRoad->mEffectTouched = 1;
+    gRoad->mLateEmitterTimer = 0;
     return 0;
 }
 
-struct Unk0215a080 **ReleaseRoad(void) {
+struct Road **ReleaseRoad(void) {
     struct EffectSystem *manager;
     struct SPLManager *particles;
     struct ParticleEmitter *first;
@@ -205,23 +205,23 @@ struct Unk0215a080 **ReleaseRoad(void) {
     manager = gEffects;
     particles = manager ? manager->mManager : NULL;
     if (particles) {
-        first = gRoad->mUnk_2c;
+        first = gRoad->mEffectEmitter;
         if (first) {
             SPLManager_DeleteEmitter(particles, first);
         }
-        second = gRoad->mUnk_30;
+        second = gRoad->mEmitter49;
         if (second) {
             SPLManager_DeleteEmitter(particles, second);
         }
-        third = gRoad->mUnk_34;
+        third = gRoad->mEmitter53;
         if (third) {
             SPLManager_DeleteEmitter(particles, third);
         }
-        fourth = gRoad->mUnk_38;
+        fourth = gRoad->mEmitter54;
         if (fourth) {
             SPLManager_DeleteEmitter(particles, fourth);
         }
-        fifth = gRoad->mUnk_3c;
+        fifth = gRoad->mLateEmitter;
         if (fifth) {
             SPLManager_DeleteEmitter(particles, fifth);
         }
@@ -230,15 +230,15 @@ struct Unk0215a080 **ReleaseRoad(void) {
     return &gRoad;
 }
 
-struct Unk0215a080 *gRoad;
+struct Road *gRoad;
 
 static inline u16 RollRoadRandom(u16 count) {
-    struct Unk0215a080 *road;
+    struct Road *road;
     s32 seed;
 
     road = gRoad;
-    seed = road->mUnk_254 * 0x10dcd + 1;
-    road->mUnk_254 = seed;
+    seed = road->mRandomState * 0x10dcd + 1;
+    road->mRandomState = seed;
     return (u32) (count * (u16) seed) >> 0x10;
 }
 
@@ -272,7 +272,7 @@ void PickRoadScenery(s32 area, s32 row, s32 *model, s32 *copy) {
     *copy = -1;
     counts = gRoadCopyCounts.mSceneryCounts;
     for (index = 0; index < counts[row]; index++) {
-        object = gRoad->mUnk_50[row][*model].mUnk_00[index];
+        object = gRoad->mScenery[row][*model].mObjects[index];
         if (object != NULL && (object->mNode.mListFlags & 1) != 0) {
             *copy = index;
             index = counts[row];
@@ -281,12 +281,12 @@ void PickRoadScenery(s32 area, s32 row, s32 *model, s32 *copy) {
 }
 
 static inline s16 RollRoadSetupFraction(void) {
-    struct Unk0215a080 *road;
+    struct Road *road;
     s32 seed;
 
     road = gRoad;
-    seed = road->mUnk_254 * 0x10dcd + 1;
-    road->mUnk_254 = seed;
+    seed = road->mRandomState * 0x10dcd + 1;
+    road->mRandomState = seed;
     return (u16) (seed & 0xfff);
 }
 
@@ -309,12 +309,12 @@ void UpdateRoadScenery(void) {
     s32 shifts[3];
 
     for (i = 0; i <= 1; i++) {
-        shifts[i] = MUL_FIXED12_ROUNDED(gRoad->mUnk_0c, gRoadSceneryScrollRates[i]);
+        shifts[i] = MUL_FIXED12_ROUNDED(gRoad->mScrollSpeed, gRoadSceneryScrollRates[i]);
     }
     for (i = 0; i <= 1; i++) {
         for (j = 0; j < 8; j++) {
             for (k = 0; k < gRoadCopyCounts.mSceneryCounts[i]; k++) {
-                object = gRoad->mUnk_50[i][j].mUnk_00[k];
+                object = gRoad->mScenery[i][j].mObjects[k];
                 if (object != NULL && (object->mNode.mListFlags & 1) == 0) {
                     object->mPos.x -= shifts[i];
                     if (object->mPos.x < -gRoadSceneryExitX[i]) {
@@ -324,36 +324,36 @@ void UpdateRoadScenery(void) {
             }
         }
     }
-    if (gRoad->mUnk_14 != gRoad->mUnk_18) {
-        newModel = gRoadAreaModels[gRoad->mUnk_18].mAreaModelId;
-        if (gRoad->mUnk_12 != -1) {
-            if (gRoad->mUnk_12 == newModel) {
-                gRoad->mUnk_10 = (s16) gRoad->mUnk_10 + 1;
+    if (gRoad->mArea != gRoad->mNextArea) {
+        newModel = gRoadAreaModels[gRoad->mNextArea].mAreaModelId;
+        if (gRoad->mFadingModelId != -1) {
+            if (gRoad->mFadingModelId == newModel) {
+                gRoad->mFadeLevel = (s16) gRoad->mFadeLevel + 1;
             } else {
-                gRoad->mUnk_10 = (s16) gRoad->mUnk_10 - 2;
-                if ((s16) gRoad->mUnk_10 <= 0) {
-                    gRoad->mUnk_10 = 0;
+                gRoad->mFadeLevel = (s16) gRoad->mFadeLevel - 2;
+                if ((s16) gRoad->mFadeLevel <= 0) {
+                    gRoad->mFadeLevel = 0;
                     count = gRoadCopyCounts.mAreaModelCount;
                     for (i = 0; i < count; i++) {
-                        gRoad->mUnk_190[gRoad->mUnk_12].mUnk_00[i]->mNode.mListFlags |= 1;
+                        gRoad->mAreaModels[gRoad->mFadingModelId].mObjects[i]->mNode.mListFlags |= 1;
                     }
-                    gRoad->mUnk_12 = -1;
+                    gRoad->mFadingModelId = -1;
                 }
             }
         }
-        if (newModel != gRoadAreaModels[gRoad->mUnk_14].mAreaModelId) {
-            gRoad->mUnk_12 = newModel;
+        if (newModel != gRoadAreaModels[gRoad->mArea].mAreaModelId) {
+            gRoad->mFadingModelId = newModel;
         }
-        if (gRoad->mUnk_12 != -1) {
-            if ((s16) gRoad->mUnk_10 <= 0x7f) {
-                offset = 0xf000 - FX_Div((s16) gRoad->mUnk_10 * 0xf << 0xc, 0x7f000);
+        if (gRoad->mFadingModelId != -1) {
+            if ((s16) gRoad->mFadeLevel <= 0x7f) {
+                offset = 0xf000 - FX_Div((s16) gRoad->mFadeLevel * 0xf << 0xc, 0x7f000);
                 count = gRoadCopyCounts.mAreaModelCount;
                 for (i = 0; i < count; i++) {
-                    firstObject = gRoad->mUnk_190[gRoadAreaModels[gRoad->mUnk_14].mAreaModelId].mUnk_00[i];
-                    secondObject = gRoad->mUnk_190[gRoad->mUnk_12].mUnk_00[i];
+                    firstObject = gRoad->mAreaModels[gRoadAreaModels[gRoad->mArea].mAreaModelId].mObjects[i];
+                    secondObject = gRoad->mAreaModels[gRoad->mFadingModelId].mObjects[i];
                     secondObject->mNode.mListFlags &= ~1;
-                    SetModelAlpha(firstObject, (0x1f - ((s16) gRoad->mUnk_10 >> 2)) & 0xff);
-                    SetModelAlpha(secondObject, ((s16) gRoad->mUnk_10 >> 2) & 0xff);
+                    SetModelAlpha(firstObject, (0x1f - ((s16) gRoad->mFadeLevel >> 2)) & 0xff);
+                    SetModelAlpha(secondObject, ((s16) gRoad->mFadeLevel >> 2) & 0xff);
                     secondObject->mPos.x = gRoadModelSpacings[2] * (i - (count >> 1));
                     firstObject->mPos.z = -(0xf000 - offset);
                     secondObject->mPos.z = offset + 0x1000;
@@ -361,25 +361,25 @@ void UpdateRoadScenery(void) {
             } else {
                 count = gRoadCopyCounts.mAreaModelCount;
                 for (i = 0; i < count; i++) {
-                    secondObject = gRoad->mUnk_190[gRoadAreaModels[gRoad->mUnk_14].mAreaModelId].mUnk_00[i];
-                    firstObject = gRoad->mUnk_190[gRoad->mUnk_12].mUnk_00[i];
+                    secondObject = gRoad->mAreaModels[gRoadAreaModels[gRoad->mArea].mAreaModelId].mObjects[i];
+                    firstObject = gRoad->mAreaModels[gRoad->mFadingModelId].mObjects[i];
                     secondObject->mNode.mListFlags |= 1;
                     firstObject->mPos.z = 0;
                 }
-                gRoad->mUnk_10 = 0;
-                gRoad->mUnk_14 = gRoad->mUnk_18;
-                gRoad->mUnk_12 = -1;
-                SetAmbientVariant(gRoad->mUnk_14);
+                gRoad->mFadeLevel = 0;
+                gRoad->mArea = gRoad->mNextArea;
+                gRoad->mFadingModelId = -1;
+                SetAmbientVariant(gRoad->mArea);
             }
         }
     }
     for (i = 0; i <= 1; i++) {
-        PickRoadScenery(gRoad->mUnk_14, i, &model, &copy);
+        PickRoadScenery(gRoad->mArea, i, &model, &copy);
         if (model >= 0 && copy >= 0) {
             farthestX = -0x64000;
             for (j = 0; j < 8; j++) {
                 for (k = 0; k < gRoadCopyCounts.mSceneryCounts[i]; k++) {
-                    object = gRoad->mUnk_50[i][j].mUnk_00[k];
+                    object = gRoad->mScenery[i][j].mObjects[k];
                     if (object != NULL && (object->mNode.mListFlags & 1) == 0 && object->mPos.x > farthestX) {
                         farthestX = object->mPos.x;
                     }
@@ -389,7 +389,7 @@ void UpdateRoadScenery(void) {
                 spacing = gRoadModelSpacings[i];
                 halfSpacing = spacing >> 1;
                 if (farthestX <= spacing + (spacing >> 1)) {
-                    object = gRoad->mUnk_50[i][model].mUnk_00[copy];
+                    object = gRoad->mScenery[i][model].mObjects[copy];
                     object->mNode.mListFlags &= ~1;
                     object->mPos.x =
                         halfSpacing + (spacing << 1) + MulFixedRoundedWide_inline(RollRoadSetupFraction(), halfSpacing);
@@ -398,7 +398,7 @@ void UpdateRoadScenery(void) {
                 spacing = gRoadModelSpacings[i];
                 halfSpacing = spacing >> 1;
                 if (farthestX <= halfSpacing) {
-                    object = gRoad->mUnk_50[i][model].mUnk_00[copy];
+                    object = gRoad->mScenery[i][model].mObjects[copy];
                     object->mNode.mListFlags &= ~1;
                     object->mPos.x = MulFixedRoundedWide_inline(RollRoadSetupFraction(), halfSpacing) + (spacing << 1);
                 }
@@ -417,20 +417,20 @@ static inline struct SPLManager *GetRoadParticleSystem(void) {
 // Scrolls the road effect; a touch replaces it, and an untouched one is freed off screen.
 void UpdateRoadEffect(void) {
     struct SPLManager *particles;
-    struct Unk0215a080 *road;
-    struct Unk0215a080 *scrollRoad;
+    struct Road *road;
+    struct Road *scrollRoad;
     struct ParticleEmitter *emitter;
-    struct Unk0215a080 *followRoad;
+    struct Road *followRoad;
     struct ParticleEmitter *followEmitter;
-    struct Unk0215a080 *leftRoad;
+    struct Road *leftRoad;
     s16 touchIndex;
     void *touch;
-    struct Unk0215a080 *newRoad;
+    struct Road *newRoad;
     struct ParticleEmitter *newEmitter;
     struct ParticleEmitter *oldFollow;
-    struct Unk0215a080 *timerRoad;
+    struct Road *timerRoad;
     s32 timer;
-    struct Unk0215a080 *effectRoad;
+    struct Road *effectRoad;
     struct ParticleEmitter *second;
     struct ParticleEmitter *third;
     struct ParticleEmitter *fourth;
@@ -438,104 +438,104 @@ void UpdateRoadEffect(void) {
 
     particles = GetRoadParticleSystem();
     road = gRoad;
-    if (road->mUnk_2c == NULL) {
+    if (road->mEffectEmitter == NULL) {
         return;
     }
-    road->mUnk_1c.x -= MUL_FIXED12_ROUNDED(road->mUnk_0c, 0x19a);
+    road->mEffectPos.x -= MUL_FIXED12_ROUNDED(road->mScrollSpeed, 0x19a);
     scrollRoad = gRoad;
-    emitter = scrollRoad->mUnk_2c;
-    emitter->mPosition.x = scrollRoad->mUnk_1c.x + emitter->mResource->mHeader->mPositionOffset.x;
+    emitter = scrollRoad->mEffectEmitter;
+    emitter->mPosition.x = scrollRoad->mEffectPos.x + emitter->mResource->mHeader->mPositionOffset.x;
     followRoad = gRoad;
-    followEmitter = followRoad->mUnk_3c;
+    followEmitter = followRoad->mLateEmitter;
     if (followEmitter != NULL) {
-        followEmitter->mPosition.x = followRoad->mUnk_1c.x + followEmitter->mResource->mHeader->mPositionOffset.x;
+        followEmitter->mPosition.x = followRoad->mEffectPos.x + followEmitter->mResource->mHeader->mPositionOffset.x;
     }
     leftRoad = gRoad;
-    if (leftRoad->mUnk_1c.x < -0x1e000 && leftRoad->mUnk_42 == 0) {
-        SPLManager_DeleteEmitter(particles, leftRoad->mUnk_2c);
-        gRoad->mUnk_2c = NULL;
-        second = gRoad->mUnk_30;
+    if (leftRoad->mEffectPos.x < -0x1e000 && leftRoad->mEffectTouched == 0) {
+        SPLManager_DeleteEmitter(particles, leftRoad->mEffectEmitter);
+        gRoad->mEffectEmitter = NULL;
+        second = gRoad->mEmitter49;
         if (second != NULL) {
             SPLManager_DeleteEmitter(particles, second);
-            gRoad->mUnk_30 = NULL;
+            gRoad->mEmitter49 = NULL;
         }
-        third = gRoad->mUnk_34;
+        third = gRoad->mEmitter53;
         if (third != NULL) {
             SPLManager_DeleteEmitter(particles, third);
-            gRoad->mUnk_34 = NULL;
+            gRoad->mEmitter53 = NULL;
         }
-        fourth = gRoad->mUnk_38;
+        fourth = gRoad->mEmitter54;
         if (fourth != NULL) {
             SPLManager_DeleteEmitter(particles, fourth);
-            gRoad->mUnk_38 = NULL;
+            gRoad->mEmitter54 = NULL;
         }
-        fifth = gRoad->mUnk_3c;
+        fifth = gRoad->mLateEmitter;
         if (fifth != NULL) {
             SPLManager_DeleteEmitter(particles, fifth);
-            gRoad->mUnk_3c = NULL;
+            gRoad->mLateEmitter = NULL;
         }
         return;
     }
-    if (leftRoad->mUnk_40 == 0 && leftRoad->mUnk_42 == 0) {
+    if (leftRoad->mTouchDelayTimer == 0 && leftRoad->mEffectTouched == 0) {
         for (touchIndex = 0; touchIndex < 1; touchIndex++) {
             touch = GetFieldControl(touchIndex);
             if (touch != NULL) {
                 touchIndex = 1;
             }
         }
-        if (IsTouchPressedNear(touch, &gRoad->mUnk_1c, 0x1000) != 0) {
-            SPLManager_DeleteEmitter(GetRoadParticleSystem(), gRoad->mUnk_2c);
-            gRoad->mUnk_1c.y = 0;
-            gRoad->mUnk_2c = SPLManager_CreateEmitter(particles, 0x30, &gRoad->mUnk_1c);
+        if (IsTouchPressedNear(touch, &gRoad->mEffectPos, 0x1000) != 0) {
+            SPLManager_DeleteEmitter(GetRoadParticleSystem(), gRoad->mEffectEmitter);
+            gRoad->mEffectPos.y = 0;
+            gRoad->mEffectEmitter = SPLManager_CreateEmitter(particles, 0x30, &gRoad->mEffectPos);
             newRoad = gRoad;
-            newEmitter = newRoad->mUnk_2c;
+            newEmitter = newRoad->mEffectEmitter;
             if (newEmitter != NULL) {
-                newEmitter->mSizeScale = newRoad->mUnk_28;
+                newEmitter->mSizeScale = newRoad->mParticleScale;
             }
-            gRoad->mUnk_30 = SPLManager_CreateEmitter(particles, 0x31, &gRoad->mUnk_1c);
-            gRoad->mUnk_34 = SPLManager_CreateEmitter(particles, 0x35, &gRoad->mUnk_1c);
-            gRoad->mUnk_38 = SPLManager_CreateEmitter(particles, 0x36, &gRoad->mUnk_1c);
-            oldFollow = gRoad->mUnk_3c;
+            gRoad->mEmitter49 = SPLManager_CreateEmitter(particles, 0x31, &gRoad->mEffectPos);
+            gRoad->mEmitter53 = SPLManager_CreateEmitter(particles, 0x35, &gRoad->mEffectPos);
+            gRoad->mEmitter54 = SPLManager_CreateEmitter(particles, 0x36, &gRoad->mEffectPos);
+            oldFollow = gRoad->mLateEmitter;
             if (oldFollow != NULL) {
                 SPLManager_DeleteEmitter(particles, oldFollow);
-                gRoad->mUnk_3c = NULL;
+                gRoad->mLateEmitter = NULL;
             }
             RemoveUntouchedRoadEffect();
             PlayAreaSound(4);
-            gRoad->mUnk_42 = 1;
+            gRoad->mEffectTouched = 1;
         }
     } else {
-        leftRoad->mUnk_40--;
+        leftRoad->mTouchDelayTimer--;
     }
     timerRoad = gRoad;
-    timer = timerRoad->mUnk_44;
+    timer = timerRoad->mLateEmitterTimer;
     if (timer <= 0) {
         return;
     }
-    timerRoad->mUnk_44 = timer - 1;
+    timerRoad->mLateEmitterTimer = timer - 1;
     effectRoad = gRoad;
-    if (effectRoad->mUnk_44 != 0) {
+    if (effectRoad->mLateEmitterTimer != 0) {
         return;
     }
-    gRoad->mUnk_3c = SPLManager_CreateEmitter(particles, 0x71, &effectRoad->mUnk_1c);
+    gRoad->mLateEmitter = SPLManager_CreateEmitter(particles, 0x71, &effectRoad->mEffectPos);
 }
 
 void UpdateRoad(void) {
-    struct Unk0215a080 *road;
+    struct Road *road;
 
     road = gRoad;
-    if (road->mUnk_00 == 0) {
+    if (road->mScrolls == 0) {
         return;
     }
-    if (road->mUnk_08 != 0) {
-        road->mUnk_04 += road->mUnk_0c;
+    if (road->mCounting != 0) {
+        road->mDistance += road->mScrollSpeed;
     }
     UpdateRoadScenery();
     UpdateRoadEffect();
 }
 
 void AddRoadDrawList(struct DogObject *view) {
-    AddView3dNode(view, &gRoad->mUnk_230);
+    AddView3dNode(view, &gRoad->mRootNode);
 }
 
 void SetupRoadArea(s32 area) {
@@ -551,15 +551,15 @@ void SetupRoadArea(s32 area) {
     s32 copyIndex;
 
     row = 0;
-    gRoad->mUnk_14 = area;
-    gRoad->mUnk_18 = area;
-    gRoad->mUnk_12 = -1;
-    gRoad->mUnk_10 = row;
-    gRoad->mUnk_04 = row;
+    gRoad->mArea = area;
+    gRoad->mNextArea = area;
+    gRoad->mFadingModelId = -1;
+    gRoad->mFadeLevel = row;
+    gRoad->mDistance = row;
     for (row = 0; row < 3; row++) {
         for (index = 0; index < 8; index++) {
             for (copy = 0; copy < 5; copy++) {
-                object = gRoad->mUnk_50[row][index].mUnk_00[copy];
+                object = gRoad->mScenery[row][index].mObjects[copy];
                 if (object) {
                     object->mNode.mListFlags |= 1;
                 }
@@ -571,7 +571,7 @@ void SetupRoadArea(s32 area) {
         for (index = -half; index <= half; index++) {
             PickRoadScenery(area, row, &modelIndex, &copyIndex);
             if (modelIndex >= 0) {
-                placed = gRoad->mUnk_50[row][modelIndex].mUnk_00[copyIndex];
+                placed = gRoad->mScenery[row][modelIndex].mObjects[copyIndex];
                 placed->mNode.mListFlags &= ~1;
                 fraction = RollRoadSetupFraction();
                 spacing = gRoadModelSpacings[row];
@@ -580,97 +580,97 @@ void SetupRoadArea(s32 area) {
             }
         }
     }
-    SetAmbientVariant(gRoad->mUnk_14);
+    SetAmbientVariant(gRoad->mArea);
 }
 
 void RequestRoadArea(s32 area) {
-    struct Unk0215a080 *road;
+    struct Road *road;
     s32 model;
     u32 count;
     s32 copy;
-    struct Unk0215a080 *firstRoad;
+    struct Road *firstRoad;
     struct ModelObject *firstObject;
-    struct Unk0215a080 *secondRoad;
+    struct Road *secondRoad;
     struct ModelObject *secondObject;
-    struct Unk0215a080 *thirdRoad;
+    struct Road *thirdRoad;
     struct ModelObject *thirdObject;
 
     road = gRoad;
-    if (road->mUnk_18 == area) {
+    if (road->mNextArea == area) {
         return;
     }
-    if (road->mUnk_12 != -1) {
+    if (road->mFadingModelId != -1) {
         return;
     }
-    road->mUnk_18 = area;
-    gRoad->mUnk_12 = gRoadAreaModels[area].mAreaModelId;
+    road->mNextArea = area;
+    gRoad->mFadingModelId = gRoadAreaModels[area].mAreaModelId;
     count = gRoadCopyCounts.mAreaModelCount;
     for (model = 0; model < 8; model++) {
         for (copy = 0; copy < (s32) count; copy++) {
             firstRoad = gRoad;
-            firstObject = firstRoad->mUnk_190[model].mUnk_00[copy];
+            firstObject = firstRoad->mAreaModels[model].mObjects[copy];
             if (firstObject != NULL) {
-                RemoveChildNode(&firstRoad->mUnk_230, &firstObject->mNode);
+                RemoveChildNode(&firstRoad->mRootNode, &firstObject->mNode);
             }
         }
     }
     for (model = 0; model < 8; model++) {
         for (copy = 0; copy < (s32) count; copy++) {
             secondRoad = gRoad;
-            if (model == gRoadAreaModels[secondRoad->mUnk_14].mAreaModelId &&
-                (secondObject = secondRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
-                AddChildNode(&secondRoad->mUnk_230, &secondObject->mNode);
+            if (model == gRoadAreaModels[secondRoad->mArea].mAreaModelId &&
+                (secondObject = secondRoad->mAreaModels[model].mObjects[copy]) != NULL) {
+                AddChildNode(&secondRoad->mRootNode, &secondObject->mNode);
             }
         }
     }
     for (model = 0; model < 8; model++) {
         for (copy = 0; copy < (s32) count; copy++) {
             thirdRoad = gRoad;
-            if (model != gRoadAreaModels[thirdRoad->mUnk_14].mAreaModelId &&
-                (thirdObject = thirdRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
-                AddChildNode(&thirdRoad->mUnk_230, &thirdObject->mNode);
+            if (model != gRoadAreaModels[thirdRoad->mArea].mAreaModelId &&
+                (thirdObject = thirdRoad->mAreaModels[model].mObjects[copy]) != NULL) {
+                AddChildNode(&thirdRoad->mRootNode, &thirdObject->mNode);
             }
         }
     }
 }
 
 void SetRoadScrollSpeed(s32 dogSpeedX) {
-    struct Unk0215a080 *road;
+    struct Road *road;
 
-    gRoad->mUnk_0c = MUL_FIXED12_ROUNDED(dogSpeedX, 0xa000);
+    gRoad->mScrollSpeed = MUL_FIXED12_ROUNDED(dogSpeedX, 0xa000);
     road = gRoad;
-    road->mUnk_48->mNsbtaAnims->mPlayMode.mUnk_08 = road->mUnk_0c;
+    road->mRoadObject->mNsbtaAnims->mPlayMode.mUnk_08 = road->mScrollSpeed;
 }
 
 // Fraction of one step walked so far; a full step starts over.
 s32 UpdateRoadStepProgress(void) {
     s32 progress;
 
-    progress = FX_Div(gRoad->mUnk_04, 0x64000);
+    progress = FX_Div(gRoad->mDistance, 0x64000);
     if (progress >= 0x1000) {
-        gRoad->mUnk_04 = 0;
+        gRoad->mDistance = 0;
         return 0x1000;
     }
     return progress;
 }
 
 void StopRoadProgress(void) {
-    gRoad->mUnk_04 = 0;
-    gRoad->mUnk_08 = 0;
+    gRoad->mDistance = 0;
+    gRoad->mCounting = 0;
 }
 
-struct Unk0215a080 *StartRoadProgress(void) {
-    struct Unk0215a080 *road;
+struct Road *StartRoadProgress(void) {
+    struct Road *road;
 
     road = gRoad;
-    road->mUnk_08 = 1;
+    road->mCounting = 1;
     return road;
 }
 
 s32 GetRoadScrollPerFrame(void) {
     s32 speed;
 
-    speed = gRoad->mUnk_0c;
+    speed = gRoad->mScrollSpeed;
     return MUL_FIXED12_ROUNDED(speed, 0x19a);
 }
 
@@ -691,43 +691,43 @@ void CreateRoadEffect(Vec3 *position, s32 angle) {
 
     manager = gEffects;
     particles = manager ? manager->mManager : NULL;
-    first = gRoad->mUnk_2c;
+    first = gRoad->mEffectEmitter;
     if (first) {
         SPLManager_DeleteEmitter(particles, first);
-        gRoad->mUnk_2c = NULL;
+        gRoad->mEffectEmitter = NULL;
     }
-    second = gRoad->mUnk_30;
+    second = gRoad->mEmitter49;
     if (second) {
         SPLManager_DeleteEmitter(particles, second);
-        gRoad->mUnk_30 = NULL;
+        gRoad->mEmitter49 = NULL;
     }
-    third = gRoad->mUnk_34;
+    third = gRoad->mEmitter53;
     if (third) {
         SPLManager_DeleteEmitter(particles, third);
-        gRoad->mUnk_34 = NULL;
+        gRoad->mEmitter53 = NULL;
     }
-    fourth = gRoad->mUnk_38;
+    fourth = gRoad->mEmitter54;
     if (fourth) {
         SPLManager_DeleteEmitter(particles, fourth);
-        gRoad->mUnk_38 = NULL;
+        gRoad->mEmitter54 = NULL;
     }
-    fifth = gRoad->mUnk_3c;
+    fifth = gRoad->mLateEmitter;
     if (fifth) {
         SPLManager_DeleteEmitter(particles, fifth);
-        gRoad->mUnk_3c = NULL;
+        gRoad->mLateEmitter = NULL;
     }
-    gRoad->mUnk_2c = SPLManager_CreateEmitter(particles, 0x3d, position);
-    effect = gRoad->mUnk_2c;
+    gRoad->mEffectEmitter = SPLManager_CreateEmitter(particles, 0x3d, position);
+    effect = gRoad->mEffectEmitter;
     if (effect) {
         emitterAngle = angle;
         effect->mSizeScale = emitterAngle;
-        gRoad->mUnk_2c->mLife = 0xffff;
-        gRoad->mUnk_1c = *position;
-        gRoad->mUnk_1c.y = 0x19a;
-        gRoad->mUnk_28 = emitterAngle;
-        gRoad->mUnk_40 = 0x28;
-        gRoad->mUnk_42 = 0;
+        gRoad->mEffectEmitter->mLife = 0xffff;
+        gRoad->mEffectPos = *position;
+        gRoad->mEffectPos.y = 0x19a;
+        gRoad->mParticleScale = emitterAngle;
+        gRoad->mTouchDelayTimer = 0x28;
+        gRoad->mEffectTouched = 0;
     }
-    gRoad->mUnk_44 = 0x1e;
+    gRoad->mLateEmitterTimer = 0x1e;
     AddUntouchedRoadEffect();
 }

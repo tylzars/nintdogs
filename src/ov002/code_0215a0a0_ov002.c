@@ -27,12 +27,12 @@ struct WarningScreen *gWarningScreen;
 
 static inline void LocateWarningImage(struct WarningImage *image, NNSG2dBinaryFileHeader *paletteFile,
                                       NNSG2dBinaryFileHeader *charFile, NNSG2dBinaryFileHeader *screenFile) {
-    struct Unkov006_02162ef8C *screen;
+    struct ScreenMapData *screen;
 
     image->mPalette = LoadNclrData(paletteFile)->mRawData;
     image->mChars = LoadNcgrData(charFile)->mRawData;
     if (NNS_G2dGetUnpackedScreenData(screenFile, &screen) != 0) {
-        image->mScreenMap = &screen->mUnk_0c;
+        image->mScreenMap = &screen->mData;
     }
 }
 

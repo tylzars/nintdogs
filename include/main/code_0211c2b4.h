@@ -10,7 +10,7 @@ struct RoadCopyCounts;
 struct RoadAreaModels;
 struct ItemHeldParams;
 struct BallBHeldParams;
-struct Unk0215a080;
+struct Road;
 
 struct RoadCopyCounts {
     /* 0 */ u8 mSceneryCounts[0x2];
@@ -31,7 +31,7 @@ extern const struct RoadCopyCounts gRoadCopyCounts;
 extern const s32 gRoadModelSpacings[];
 extern const struct RoadAreaModels gRoadAreaModels[];
 extern struct BallBHeldParams gBallBHeldParams;
-extern struct Unk0215a080 *gRoad;
+extern struct Road *gRoad;
 
 void UpdateBallBState(struct ItemObject *item);
 void CollideBallB(struct ItemObject *item);

@@ -211,7 +211,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     }
     AddFriendRecord(GetNetDataOwnerProfile(gFieldWork->mReceivedNetData));
     data = gFieldWork->mReceivedNetData;
-    if (data->mUnk_26b8.mIsRecorded != 0) {
+    if (data->mVoice.mIsRecorded != 0) {
         voice = gPartnerVoice;
         SetLastProfileId(&GetNetDataOwnerProfile(data)->mProfile.mProfileId);
         CopyNetDataVoice(voice, data);
@@ -219,13 +219,13 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     }
     args = work->mArgs;
     if (args) {
-        args->mUnk_04 = data->mUnk_26b8.mIsRecorded;
+        args->mHasVoice = data->mVoice.mIsRecorded;
     }
     profile = &GetNetDataOwnerProfile(gFieldWork->mReceivedNetData)->mProfile.mProfileId;
     address = GetNetDataMacAddress(gFieldWork->mReceivedNetData);
     if (IsNewUnlockSender(profile, address) != 0) {
         dogKind = GetNetDataDog(gFieldWork->mReceivedNetData)->mBreed;
-        senderKind = gFieldWork->mReceivedNetData->mUnk_74f0;
+        senderKind = gFieldWork->mReceivedNetData->mSenderKind;
         if (GetItemCount(4, (s16) dogKind) <= 0) {
             AddItemAndUnlock(profile, address, dogKind, 1);
         } else if (senderKind != 2 && dogKind != 0x12) {
@@ -325,7 +325,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             if (gBlockExchange->mState != BLOCK_EXCHANGE_STATE_DONE) {
                 return;
             }
-            if (gFieldWork->mReceivedNetData->mUnk_74f0 != 0x7d0) {
+            if (gFieldWork->mReceivedNetData->mSenderKind != 0x7d0) {
                 ApplyNetPartnerData(work);
                 return;
             }

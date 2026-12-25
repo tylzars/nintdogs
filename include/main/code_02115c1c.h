@@ -25,7 +25,7 @@ struct CellLayout;
 struct RectTable;
 struct CellState;
 struct ItemObject;
-struct Unkov006_02162ef8C;
+struct ScreenMapData;
 struct RecordPivots;
 struct RecordBgOffsets;
 
@@ -76,9 +76,9 @@ struct RecordPlayer {
     /* 08c */ struct NNSG2dCharacterData *mChars;
     /* 090 */ struct NNSG2dCharacterData *mBaseChars;
     /* 094 */ NNSG2dPaletteData *mPalette;
-    /* 098 */ struct Unkov006_02162ef8C *mScreenMap;
-    /* 09c */ struct Unkov006_02162ef8C *mBarScreenMap;
-    /* 0a0 */ struct Unkov006_02162ef8C *mBaseScreenMap;
+    /* 098 */ struct ScreenMapData *mScreenMap;
+    /* 09c */ struct ScreenMapData *mBarScreenMap;
+    /* 0a0 */ struct ScreenMapData *mBaseScreenMap;
     /* 0a4 */ struct CellState mCells[11];
     /* 154 */ s32 mIsDisplayPending;
 };

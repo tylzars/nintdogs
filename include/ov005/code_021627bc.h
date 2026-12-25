@@ -3,7 +3,7 @@
 #include "types.h"
 
 struct DogObject;
-struct Unkov005_02165fa4;
+struct Bath;
 
 s32 WashBathParts(s32 partMask);
 s32 GetBathPartsOnLine(Vec3 *lineStart, Vec3 *lineEnd);
@@ -14,8 +14,8 @@ s32 GetBathPartSphereId(s32 part, s32 facesLeft);
 void SetupBathForDog(s32 dogIndex, s32 shampooItemId);
 void AddBathView3dNode(void *view);
 void ClearBathPointer(void);
-struct Unkov005_02165fa4 *InitBath(s32 *heap);
-struct Unkov005_02165fa4 *GetBath(void);
+struct Bath *InitBath(s32 *heap);
+struct Bath *GetBath(void);
 void EnterDogState1104(struct DogObject *dog);
 void EnterDogState1103(struct DogObject *dog);
 void EnterDogState1102(struct DogObject *dog);

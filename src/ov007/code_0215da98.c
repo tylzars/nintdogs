@@ -61,8 +61,8 @@ void InitRelayView(s32 *heap) {
     NNSG2dPaletteData *objPalette;
     struct NNSG2dCharacterData *charData;
     struct NNSG2dCharacterData *bgCharData;
-    struct Unkov006_02162ef8C *screen;
-    struct Unkov006_02162ef8C *bgScreen;
+    struct ScreenMapData *screen;
+    struct ScreenMapData *bgScreen;
     char path[64];
 
     LoadArchiveToHeap(heap, gRelayArchiveName, "2D/Relay2D.narc");
@@ -99,10 +99,10 @@ void InitRelayView(s32 *heap) {
     objSize = GetLayoutObjDataSize(cellFile);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(cellFile), objSize);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, objPalette->mRawData, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0xa, 0, &screen->mUnk_0c, 0x600);
+    NNS_GfdRegisterNewVramTransferTask(0xa, 0, &screen->mData, 0x600);
     NNS_GfdRegisterNewVramTransferTask(6, 0, charData->mRawData, charData->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0xf, 0, palette->mRawData, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &bgScreen->mUnk_0c, 0x600);
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &bgScreen->mData, 0x600);
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgCharData->mRawData, bgCharData->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);
     gRelayView->mAnimFrames = 0;

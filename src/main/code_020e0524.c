@@ -61,27 +61,27 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
     if (task->mEndFrames < 0x3c) {
         return;
     }
-    task->mUnk_04 = 0x104;
-    task->mUnk_06 = 0;
+    task->mState = 0x104;
+    task->mStateFrames = 0;
     StartKennelFieldAnim();
     StartFieldCapture();
 }
 
 void UpdateKennelIntroTask(struct KennelIntroTask *task) {
-    switch (task->mUnk_04) {
+    switch (task->mState) {
         case 0:
-            task->mUnk_06++;
-            if (task->mUnk_06 >= 2) {
-                task->mUnk_04 = 0x100;
-                task->mUnk_06 = 0;
+            task->mStateFrames++;
+            if (task->mStateFrames >= 2) {
+                task->mState = 0x100;
+                task->mStateFrames = 0;
             }
             return;
         case 1:
             return;
         case 0x100:
             if (IsTitleCameraPathDone() != 0) {
-                task->mUnk_04 = 0x101;
-                task->mUnk_06 = 0;
+                task->mState = 0x101;
+                task->mStateFrames = 0;
                 return;
             }
             if ((gTouchState.mFlags & 2) == 0 && (u16) (gKeyState.mPressed & 0xc03) == 0) {
@@ -92,46 +92,46 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
             PlayCommonSound(0x52);
             return;
         case 0x101:
-            task->mUnk_06++;
-            if (task->mUnk_06 < 4) {
+            task->mStateFrames++;
+            if (task->mStateFrames < 4) {
                 return;
             }
-            task->mUnk_04 = 0x102;
-            task->mUnk_06 = 0;
+            task->mState = 0x102;
+            task->mStateFrames = 0;
             StopFieldCapture(1);
             return;
         case 0x102:
-            task->mUnk_06++;
-            if (task->mUnk_06 < 2) {
+            task->mStateFrames++;
+            if (task->mStateFrames < 2) {
                 return;
             }
-            task->mUnk_04 = 0x103;
-            task->mUnk_06 = 0;
+            task->mState = 0x103;
+            task->mStateFrames = 0;
             RequestOpeningScene();
             return;
         case 0x103:
             UpdateKennelIntroTaps(task);
             return;
         case 0x104:
-            task->mUnk_06++;
-            if (task->mUnk_06 < 0x5a) {
+            task->mStateFrames++;
+            if (task->mStateFrames < 0x5a) {
                 return;
             }
-            task->mUnk_04 = 0x105;
-            task->mUnk_06 = 0;
+            task->mState = 0x105;
+            task->mStateFrames = 0;
             StartTitleCameraSecondPath();
             return;
         case 0x105:
-            task->mUnk_06++;
-            task->mUnk_04 = 0x106;
-            task->mUnk_06 = 0;
+            task->mStateFrames++;
+            task->mState = 0x106;
+            task->mStateFrames = 0;
             return;
         case 0x106:
-            task->mUnk_06++;
-            if (task->mUnk_06 >= 0x1e) {
-                task->mUnk_04 = 1;
-                task->mUnk_0c = 1;
-                task->mUnk_18 = 0x13;
+            task->mStateFrames++;
+            if (task->mStateFrames >= 0x1e) {
+                task->mState = 1;
+                task->mDone = 1;
+                task->mNextActivity = 0x13;
             }
             return;
         default:
@@ -144,7 +144,7 @@ struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
 
     task = HeapAlloc(heap, 0x28);
     InitFieldModeWork(task);
-    task->mUnk_00 = 1;
+    task->mKind = 1;
     task->mUnk_10 = UpdateKennelIntroTask;
     task->mUnk_14 = NopKennelIntroTaskCallback;
     task->mNoTapFrames = 0;

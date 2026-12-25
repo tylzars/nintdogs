@@ -80,22 +80,22 @@ s32 GetAgiMapNumberCell(s32 number) {
     }
 }
 
-struct Unkov006_02164264 *SetAgiMapVisible(s32 isVisible) {
-    struct Unkov006_02164264 *map;
-    struct Unkov006_02164264 *mapReload;
+struct AgiMap *SetAgiMapVisible(s32 isVisible) {
+    struct AgiMap *map;
+    struct AgiMap *mapReload;
 
     map = gAgiMap;
-    if (map->mUnk_184 == 0) {
+    if (map->mVisible == 0) {
         if (isVisible != 0) {
-            map->mUnk_180 = 1;
+            map->mGraphicsEnabled = 1;
             func_ov006_02162b8c();
         }
     } else if (isVisible == 0) {
-        map->mUnk_180 = 0;
+        map->mGraphicsEnabled = 0;
     }
     mapReload = gAgiMap;
-    mapReload->mUnk_184 = isVisible;
+    mapReload->mVisible = isVisible;
     return mapReload;
 }
 
-struct Unkov006_02164264 *gAgiMap;
+struct AgiMap *gAgiMap;

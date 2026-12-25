@@ -114,7 +114,7 @@ extern MtxFx43 gAgilityBarBMtxs[8];
 struct DogObject;
 struct AgilityBarB;
 struct AgilityObstacleKinds;
-struct Unkov006_02164264;
+struct AgiMap;
 
 struct AgilityBarB {
     /* 00 */ s32 mUpdateFrames;
@@ -132,4 +132,4 @@ extern char *gAgilityBarBPrefix;
 extern char *gAgilityBarBJointNames[];
 extern char *data_ov006_02163fd4;
 extern char *gAgilityArchiveName;
-extern struct Unkov006_02164264 *gAgiMap;
+extern struct AgiMap *gAgiMap;

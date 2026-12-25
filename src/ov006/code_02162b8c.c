@@ -161,41 +161,41 @@ void func_ov006_02163600(struct DogObject *a0) {
 
 void func_ov006_0216341c(s32 *a0) {
     FSArchive *v1;
-    struct Unkov006_02164264 *v2;
-    struct Unkov006_02164264 *v3;
-    struct Unkov006_02164264 *v4;
-    struct Unkov006_02164264 *v5;
+    struct AgiMap *v2;
+    struct AgiMap *v3;
+    struct AgiMap *v4;
+    struct AgiMap *v5;
     char b0[64];
 
     gAgiMap = HeapAlloc(a0, 0x188);
     v1 = LoadArchiveToHeap(a0, data_ov006_02164024, "/AgilityObj/map.narc");
     snprintf(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
-    gAgiMap->mUnk_158 = ArchiveFileGetAddress(b0);
+    gAgiMap->mCellLayout = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
-    gAgiMap->mUnk_15c = ArchiveFileGetAddress(b0);
+    gAgiMap->mObjCellData = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
-    gAgiMap->mUnk_160 = ArchiveFileGetAddress(b0);
+    gAgiMap->mObjPaletteFile = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
-    gAgiMap->mUnk_164 = ArchiveFileGetAddress(b0);
+    gAgiMap->mBgCharsFile = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
-    gAgiMap->mUnk_168 = ArchiveFileGetAddress(b0);
+    gAgiMap->mBgPaletteFile = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
-    gAgiMap->mUnk_16c = ArchiveFileGetAddress(b0);
+    gAgiMap->mBgScreenMapFile = ArchiveFileGetAddress(b0);
     ArchiveUnload(v1);
     v2 = gAgiMap;
-    GetUnpackedPaletteData(v2->mUnk_160, &v2->mUnk_170);
+    GetUnpackedPaletteData(v2->mObjPaletteFile, &v2->mObjPalette);
     v3 = gAgiMap;
-    GetUnpackedCharData(v3->mUnk_164, &v3->mUnk_174);
+    GetUnpackedCharData(v3->mBgCharsFile, &v3->mBgChars);
     v4 = gAgiMap;
-    GetUnpackedPaletteData(v4->mUnk_168, &v4->mUnk_178);
+    GetUnpackedPaletteData(v4->mBgPaletteFile, &v4->mBgPalette);
     v5 = gAgiMap;
-    NNS_G2dGetUnpackedScreenData(v5->mUnk_16c, &v5->mUnk_17c);
-    gAgiMap->mUnk_00 = 0;
-    gAgiMap->mUnk_180 = 0;
-    gAgiMap->mUnk_184 = 0;
+    NNS_G2dGetUnpackedScreenData(v5->mBgScreenMapFile, &v5->mBgScreenMap);
+    gAgiMap->mMarkCount = 0;
+    gAgiMap->mGraphicsEnabled = 0;
+    gAgiMap->mVisible = 0;
 }
 
-struct Unkov006_02164264 **func_ov006_02163408(void) {
+struct AgiMap **func_ov006_02163408(void) {
     gAgiMap = 0;
     return &gAgiMap;
 }
@@ -205,7 +205,7 @@ static inline s32 func_ov006_02163050_inline(const struct FieldControl *a0) {
 }
 
 void func_ov006_02163050(void) {
-    struct Unkov006_02164264 *v1;
+    struct AgiMap *v1;
     s32 v2;
     s32 v3;
     s32 v4;
@@ -214,40 +214,40 @@ void func_ov006_02163050(void) {
     struct FieldControl *v9;
     void *v15;
     struct Field *v16;
-    struct Unkov006_02164264 *v17;
+    struct AgiMap *v17;
     s32 v18;
     s32 v19;
     s32 v20;
     s32 v23;
-    struct Unkov006_02164264 *v24;
+    struct AgiMap *v24;
     s32 v28;
     s32 v30;
-    struct Unkov006_02164264 *v31;
+    struct AgiMap *v31;
     struct CellState b16;
     Vec3 b32;
 
     v1 = gAgiMap;
     v2 = -1;
     v3 = -1;
-    if (v1->mUnk_184 == 0) {
+    if (v1->mVisible == 0) {
         return;
     }
     if (gFieldWork->mCompeClass != 0) {
-        for (v4 = 0; v4 < gAgiMap->mUnk_00; v4++) {
+        for (v4 = 0; v4 < gAgiMap->mMarkCount; v4++) {
             v7 = 1;
             for (v8 = 0; v8 < 2; v8++) {
                 v9 = gFieldControl;
                 if (v9->mCourseResult != 1) {
-                    if (gAgiMap->mUnk_66[v4][v8] == func_ov006_02163050_inline(v9)) {
+                    if (gAgiMap->mMarkOrders[v4][v8] == func_ov006_02163050_inline(v9)) {
                         v2 = v4;
                         v3 = v8;
                         v7 = 0;
-                        gAgiMap->mUnk_2a[v4]++;
+                        gAgiMap->mBlinkFrames[v4]++;
                     }
                 }
             }
             if (v7 != 0) {
-                gAgiMap->mUnk_2a[v4] = 0;
+                gAgiMap->mBlinkFrames[v4] = 0;
             }
         }
     }
@@ -264,72 +264,72 @@ void func_ov006_02163050(void) {
             b16.mShiftY = 0;
             b16.mPriority = 1;
             b16.mOffsetY = v18;
-            DrawLayoutCell(v17->mUnk_15c, v17->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, 0x28);
+            DrawLayoutCell(v17->mObjCellData, v17->mCellLayout, gConsole->mSubOamBuffer, &b16, 0, 0x28);
         }
     }
-    if (gFieldWork->mCompeClass != 0 && (v19 = gAgiMap->mUnk_00 - 1) >= 0) {
+    if (gFieldWork->mCompeClass != 0 && (v19 = gAgiMap->mMarkCount - 1) >= 0) {
         do {
             for (v20 = 0; v20 < 2; v20++) {
                 v24 = gAgiMap;
-                if (v24->mUnk_66[v19][v20] >= 0) {
+                if (v24->mMarkOrders[v19][v20] >= 0) {
                     if (v19 == v2 && v20 == v3) {
-                        v23 = ((v24->mUnk_2a[v19] >> 4) & 1) == 0;
+                        v23 = ((v24->mBlinkFrames[v19] >> 4) & 1) == 0;
                         b16.mVisible = v23;
                     } else {
                         b16.mVisible = 1;
                     }
                     v24 = gAgiMap;
-                    b16.mOffsetX =
-                        v24->mUnk_b6[v19][0] +
-                        data_ov006_02163d84[v24->mUnk_52[v19]][v24->mUnk_142[v19]][v24->mUnk_8e[v19][v20]][0];
-                    b16.mOffsetY =
-                        v24->mUnk_b6[v19][1] +
-                        data_ov006_02163d84[v24->mUnk_52[v19]][v24->mUnk_142[v19]][v24->mUnk_8e[v19][v20]][1];
+                    b16.mOffsetX = v24->mMarkPos[v19][0] +
+                                   data_ov006_02163d84[v24->mMarkKinds[v19]][v24->mMarkDirections[v19]]
+                                                      [v24->mNumberSides[v19][v20]][0];
+                    b16.mOffsetY = v24->mMarkPos[v19][1] +
+                                   data_ov006_02163d84[v24->mMarkKinds[v19]][v24->mMarkDirections[v19]]
+                                                      [v24->mNumberSides[v19][v20]][1];
                     b16.mShiftX = 0;
                     b16.mShiftY = 0;
                     b16.mPriority = 1;
-                    DrawLayoutCell(v24->mUnk_15c, v24->mUnk_158, gConsole->mSubOamBuffer, &b16, 0,
-                                   v24->mUnk_11a[v19][v20]);
+                    DrawLayoutCell(v24->mObjCellData, v24->mCellLayout, gConsole->mSubOamBuffer, &b16, 0,
+                                   v24->mNumberCells[v19][v20]);
                 }
             }
             v19--;
         } while (v19 >= 0);
     }
-    for (v28 = gAgiMap->mUnk_00 - 1; v28 >= 0; v28--) {
+    for (v28 = gAgiMap->mMarkCount - 1; v28 >= 0; v28--) {
         if (v28 == v2) {
-            v30 = ((gAgiMap->mUnk_2a[v28] >> 4) & 1) == 0;
+            v30 = ((gAgiMap->mBlinkFrames[v28] >> 4) & 1) == 0;
             b16.mVisible = v30;
         } else {
             b16.mVisible = 1;
         }
         v31 = gAgiMap;
-        b16.mOffsetX = v31->mUnk_b6[v28][0];
-        b16.mOffsetY = v31->mUnk_b6[v28][1];
+        b16.mOffsetX = v31->mMarkPos[v28][0];
+        b16.mOffsetY = v31->mMarkPos[v28][1];
         b16.mShiftX = 0;
         b16.mShiftY = 0;
         b16.mPriority = 1;
-        DrawLayoutCell(v31->mUnk_15c, v31->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, v31->mUnk_106[v28]);
+        DrawLayoutCell(v31->mObjCellData, v31->mCellLayout, gConsole->mSubOamBuffer, &b16, 0, v31->mIconCells[v28]);
     }
 }
 
 void func_ov006_02162ef8(void) {
     s32 v1;
-    struct Unkov006_02162ef8C *v2;
+    struct ScreenMapData *v2;
     struct NNSG2dCharacterData *v3;
 
-    if (gAgiMap->mUnk_180 == 0) {
+    if (gAgiMap->mGraphicsEnabled == 0) {
         return;
     }
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
-    v1 = GetLayoutObjDataSize(gAgiMap->mUnk_15c);
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gAgiMap->mUnk_15c), v1);
-    v2 = gAgiMap->mUnk_17c;
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v2->mUnk_0c, v2->mUnk_08);
-    v3 = gAgiMap->mUnk_174;
+    v1 = GetLayoutObjDataSize(gAgiMap->mObjCellData);
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gAgiMap->mObjCellData), v1);
+    v2 = gAgiMap->mBgScreenMap;
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v2->mData, v2->mDataSize);
+    v3 = gAgiMap->mBgChars;
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, v3->mRawData, v3->mSzByte);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, gAgiMap->mUnk_170->mRawData, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, gAgiMap->mUnk_178->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, gAgiMap->mObjPalette->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, gAgiMap->mBgPalette->mRawData, 0x1c0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_GXS_DB_DISPCNT |= 0x1200;
     reg_GXS_DB_DISPCNT &= ~0xc00;
@@ -351,13 +351,13 @@ void func_ov006_02162b8c(void) {
     s32 v21;
 
     v5 = gMapToolData->mEntryGroups[9].mCount;
-    gAgiMap->mUnk_00 = 0;
+    gAgiMap->mMarkCount = 0;
     for (v1 = 0; v1 < 0x14; v1++) {
         gAgiMap->mUnk_01[v1][0] = 0;
         gAgiMap->mUnk_01[v1][1] = 0;
-        gAgiMap->mUnk_2a[v1] = 0;
-        gAgiMap->mUnk_66[v1][0] = -1;
-        gAgiMap->mUnk_66[v1][1] = -1;
+        gAgiMap->mBlinkFrames[v1] = 0;
+        gAgiMap->mMarkOrders[v1][0] = -1;
+        gAgiMap->mMarkOrders[v1][1] = -1;
     }
     for (v4 = 0; v4 < v5; v4++) {
         v14 = GetMapToolEntry(9, (s16) v4);
@@ -372,18 +372,19 @@ void func_ov006_02162b8c(void) {
                 v18 = v14->mKind;
                 v20 = GetMapToolEntry(v18, (s16) v14->mKindIndex);
                 v21 = -1;
-                gAgiMap->mUnk_66[gAgiMap->mUnk_00][v13] = v17;
-                gAgiMap->mUnk_11a[gAgiMap->mUnk_00][v13] = GetAgiMapNumberCell(v17);
+                gAgiMap->mMarkOrders[gAgiMap->mMarkCount][v13] = v17;
+                gAgiMap->mNumberCells[gAgiMap->mMarkCount][v13] = GetAgiMapNumberCell(v17);
                 if (v13 == 0) {
-                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mIsReversed;
+                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13] = v14->mIsReversed;
                 } else {
-                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mIsSecondReversed;
+                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13] = v14->mIsSecondReversed;
                 }
                 if (v18 == 3 && v20->mUnk_24 == 1) {
-                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = 1 - gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13];
+                    gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13] =
+                        1 - gAgiMap->mNumberSides[gAgiMap->mMarkCount][v13];
                 }
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mPos.x * 0x84 / gField->mRadius + 0x80;
-                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mPos.z * 0x64 / gField->mRadius + 0x60;
+                gAgiMap->mMarkPos[gAgiMap->mMarkCount][0] = v20->mPos.x * 0x84 / gField->mRadius + 0x80;
+                gAgiMap->mMarkPos[gAgiMap->mMarkCount][1] = v20->mPos.z * 0x64 / gField->mRadius + 0x60;
                 switch (v18) {
                     case 1:
                         v21 = 0;
@@ -401,13 +402,14 @@ void func_ov006_02162b8c(void) {
                         v21 = 4;
                         break;
                 }
-                gAgiMap->mUnk_142[gAgiMap->mUnk_00] = (u32) (v20->mRotY + 0xfa5 << 0x10) >> 0x1d;
-                gAgiMap->mUnk_106[gAgiMap->mUnk_00] = data_ov006_02163d5c[v21][gAgiMap->mUnk_142[gAgiMap->mUnk_00]];
-                gAgiMap->mUnk_52[gAgiMap->mUnk_00] = v21;
+                gAgiMap->mMarkDirections[gAgiMap->mMarkCount] = (u32) (v20->mRotY + 0xfa5 << 0x10) >> 0x1d;
+                gAgiMap->mIconCells[gAgiMap->mMarkCount] =
+                    data_ov006_02163d5c[v21][gAgiMap->mMarkDirections[gAgiMap->mMarkCount]];
+                gAgiMap->mMarkKinds[gAgiMap->mMarkCount] = v21;
                 v15 = 1;
             }
             if (v15 != 0) {
-                gAgiMap->mUnk_00++;
+                gAgiMap->mMarkCount++;
             }
         }
     }

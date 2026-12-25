@@ -189,13 +189,13 @@ void EnterDogState1104(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
 }
 
-struct Unkov005_02165fa4 *GetBath(void) {
+struct Bath *GetBath(void) {
     return gBath;
 }
 
-struct Unkov005_02165fa4 *InitBath(s32 *heap) {
-    struct Unkov005_02165fa4 *bath;
-    struct Unkov005_02165fa4 *newBath;
+struct Bath *InitBath(s32 *heap) {
+    struct Bath *bath;
+    struct Bath *newBath;
     s16 i;
     FSArchive *archive;
     struct MatAnim *texAnim;
@@ -208,25 +208,25 @@ struct Unkov005_02165fa4 *InitBath(s32 *heap) {
     newBath = HeapAlloc(heap, 0x90);
     gBath = newBath;
     InitGroupNode(newBath);
-    SetNodeUpdateCallback(&gBath->mUnk_00.mNode, UpdateBath);
-    gBath->mUnk_24 = -1;
+    SetNodeUpdateCallback(&gBath->mRootNode.mNode, UpdateBath);
+    gBath->mDogIndex = -1;
     for (i = 0; i < 6; i++) {
-        gBath->mUnk_60[i] = 0;
+        gBath->mFoam[i] = 0;
     }
     CreateBathEmitterData(heap);
     archive = LoadArchiveToHeap(heap, "EBI", "/Item/bath_steam.narc");
     snprintf(path, 0x40, "%s:bath_steam.nsbmd", "EBI");
-    gBath->mUnk_7c = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
+    gBath->mSteamModelRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
     snprintf(path, 0x40, "%s:bath_steam.nsbta", "EBI");
-    gBath->mUnk_80 = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
+    gBath->mSteamNsbta = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
     ArchiveUnload(archive);
-    gBath->mUnk_84 = CreateModelObject(heap, 0x88, gBath->mUnk_7c);
-    AddChildNode(&gBath->mUnk_00, &gBath->mUnk_84->mNode);
-    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mRenderObj.mResMdl, 1, 0x1f0000);
-    SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mRenderObj.mResMdl, 1, 0x3f000000);
-    CreateModelNsbtaAnims(gBath->mUnk_84, heap, 1);
-    texAnim = gBath->mUnk_84->mNsbtaAnims;
-    SetMatAnim(texAnim, gBath->mUnk_80);
+    gBath->mSteamModel = CreateModelObject(heap, 0x88, gBath->mSteamModelRes);
+    AddChildNode(&gBath->mRootNode, &gBath->mSteamModel->mNode);
+    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, 1, 0x1f0000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, 1, 0x3f000000);
+    CreateModelNsbtaAnims(gBath->mSteamModel, heap, 1);
+    texAnim = gBath->mSteamModel->mNsbtaAnims;
+    SetMatAnim(texAnim, gBath->mSteamNsbta);
     texAnim->mPlayMode.mPlayMode = 0;
     texAnim->mPlayMode.mUnk_08 = 0x1000;
     SetDebugMonitorCallback(0xb, (void (*)()) GetBathRootNode);
@@ -247,49 +247,49 @@ void SetupBathForDog(s32 dogIndex, s32 shampooItemId) {
     s16 washedSum;
     s16 maxSum;
 
-    gBath->mUnk_24 = dogIndex;
+    gBath->mDogIndex = dogIndex;
     dog = GetDogObject(dogIndex);
-    gBath->mUnk_28 = IsDogFacingLeft(dog);
+    gBath->mFacesLeft = IsDogFacingLeft(dog);
     DeleteBathEmitters();
     CreateBathEmitters(dogIndex);
-    gBath->mUnk_2c = GetDogStat(dog, 7);
-    if (gBath->mUnk_2c > 0x2328) {
-        gBath->mUnk_2c = 0x2328;
+    gBath->mCleanTotal = GetDogStat(dog, 7);
+    if (gBath->mCleanTotal > 0x2328) {
+        gBath->mCleanTotal = 0x2328;
     }
     for (i = 0; i < 6; i++) {
-        gBath->mUnk_30[i] = gBath->mUnk_2c * gBathPartPercents[i] / 100;
+        gBath->mWashed[i] = gBath->mCleanTotal * gBathPartPercents[i] / 100;
     }
     washedSum = 0;
     for (i = 0; i < 6; i++) {
-        washedSum += gBath->mUnk_30[i];
+        washedSum += gBath->mWashed[i];
     }
-    gBath->mUnk_30[1] += (s16) (gBath->mUnk_2c - washedSum);
+    gBath->mWashed[1] += (s16) (gBath->mCleanTotal - washedSum);
     if ((shampooItemId == 0x3c && GetDogBrushType(dog) == 0) || (shampooItemId == 0x3d && GetDogBrushType(dog) == 1)) {
-        gBath->mUnk_2e = 0x251c;
+        gBath->mCleanMax = 0x251c;
     } else {
-        gBath->mUnk_2e = 0x2134;
+        gBath->mCleanMax = 0x2134;
     }
     for (i = 0; i < 6; i++) {
-        gBath->mUnk_3c[i] = gBath->mUnk_2e * gBathPartPercents[i] / 100;
+        gBath->mWashedMax[i] = gBath->mCleanMax * gBathPartPercents[i] / 100;
     }
     maxSum = 0;
     for (i = 0; i < 6; i++) {
-        maxSum += gBath->mUnk_3c[i];
+        maxSum += gBath->mWashedMax[i];
     }
-    gBath->mUnk_3c[1] += (s16) (gBath->mUnk_2e - maxSum);
-    if (gBath->mUnk_2c > gBath->mUnk_2e) {
+    gBath->mWashedMax[1] += (s16) (gBath->mCleanMax - maxSum);
+    if (gBath->mCleanTotal > gBath->mCleanMax) {
         for (i = 0; i < 6; i++) {
-            gBath->mUnk_3c[i] = gBath->mUnk_30[i];
+            gBath->mWashedMax[i] = gBath->mWashed[i];
         }
     }
     for (i = 0; i < 6; i++) {
-        gBath->mUnk_48[i] = gBath->mUnk_30[i] * 20 / 100;
-        gBath->mUnk_30[i] -= gBath->mUnk_48[i];
-        (&gBath->mUnk_48[6])[i] = gBath->mUnk_3c[i] * 20 / 100;
-        gBath->mUnk_3c[i] -= (&gBath->mUnk_48[6])[i];
+        gBath->mRinsed[i] = gBath->mWashed[i] * 20 / 100;
+        gBath->mWashed[i] -= gBath->mRinsed[i];
+        (&gBath->mRinsed[6])[i] = gBath->mWashedMax[i] * 20 / 100;
+        gBath->mWashedMax[i] -= (&gBath->mRinsed[6])[i];
     }
-    gBath->mUnk_88 = FALSE;
-    gBath->mUnk_8c = 0;
+    gBath->mIsComplete = FALSE;
+    gBath->mCompleteTimer = 0;
 }
 
 s32 GetBathPartSphereId(s32 part, s32 facesLeft) {
@@ -312,11 +312,11 @@ s32 GetBathPartSphereId(s32 part, s32 facesLeft) {
 
 BOOL AreAllBathPartsWashed(void) {
     s16 i;
-    struct Unkov005_02165fa4 *bath;
+    struct Bath *bath;
 
     bath = gBath;
     for (i = 0; i < 6; i++) {
-        if (bath->mUnk_30[i] < bath->mUnk_3c[i]) {
+        if (bath->mWashed[i] < bath->mWashedMax[i]) {
             return FALSE;
         }
     }
@@ -324,17 +324,17 @@ BOOL AreAllBathPartsWashed(void) {
 }
 
 BOOL IsBathCompleteTimerDone(void) {
-    struct Unkov005_02165fa4 *bath;
+    struct Bath *bath;
 
     bath = gBath;
-    if (bath->mUnk_8c == 0 && bath->mUnk_88 != 0) {
+    if (bath->mCompleteTimer == 0 && bath->mIsComplete != 0) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL IsBathComplete(void) {
-    return gBath->mUnk_88;
+    return gBath->mIsComplete;
 }
 
 s32 GetBathPartsOnLine(Vec3 *lineStart, Vec3 *lineEnd) {
@@ -345,10 +345,10 @@ s32 GetBathPartsOnLine(Vec3 *lineStart, Vec3 *lineEnd) {
     s32 radius;
     Vec3 center;
 
-    dog = GetDogObject(gBath->mUnk_24);
+    dog = GetDogObject(gBath->mDogIndex);
     partMask = 0;
     for (i = 0; i < 6; i++) {
-        GetBathPartSphere(dog, GetBathPartSphereId(i, gBath->mUnk_28), &center, &radius);
+        GetBathPartSphere(dog, GetBathPartSphereId(i, gBath->mFacesLeft), &center, &radius);
         radiusSquared = MUL_FIXED12_ROUNDED(radius, radius);
         if (MeasureSquaredDistanceToLine(&center, lineStart, lineEnd) < radiusSquared) {
             partMask |= 1 << i;
@@ -366,16 +366,16 @@ s32 WashBathParts(s32 partMask) {
     }
     for (i = 0; i < 6; i++) {
         if ((partMask & (1 << i)) != 0) {
-            foam = &gBath->mUnk_60[i];
+            foam = &gBath->mFoam[i];
             *foam += 0xcd;
             if (*foam > 0x1000) {
                 *foam = 0x1000;
-                gBath->mUnk_30[i] += 4;
+                gBath->mWashed[i] += 4;
             } else {
-                gBath->mUnk_30[i] += 0x14;
+                gBath->mWashed[i] += 0x14;
             }
-            if (gBath->mUnk_30[i] > gBath->mUnk_3c[i]) {
-                gBath->mUnk_30[i] = gBath->mUnk_3c[i];
+            if (gBath->mWashed[i] > gBath->mWashedMax[i]) {
+                gBath->mWashed[i] = gBath->mWashedMax[i];
             }
         }
     }

@@ -86,7 +86,7 @@
 
 struct FieldWork *gFieldWork;
 
-struct Unk02159e80B *gWalkData;
+struct WalkData *gWalkData;
 
 s32 ReleaseFieldDisplay(void) {
     s32 value;
@@ -467,7 +467,7 @@ struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result) {
     volatile u16 zero2;
 
     screen = HeapAlloc(heap, 0x1ac);
-    screen->mUnk_00 = result;
+    screen->mResult = result;
     screen->mState = 0;
     screen->mStateFrames = 0;
     screen->mDone = 0;
@@ -533,10 +533,10 @@ void InitBootScreen(s32 *result) {
     NNS_G2dGetUnpackedScreenData(subScreenFile, &gBootScreen->mSubScreenMap);
     InitDisplayFromSettings(display);
     GX_LoadBG2Char(gBootScreen->mMainChars->mRawData, 0, 0x8000);
-    GX_LoadBG2Scr(&gBootScreen->mMainScreenMap->mUnk_0c, 0, 0x800);
+    GX_LoadBG2Scr(&gBootScreen->mMainScreenMap->mData, 0, 0x800);
     GX_LoadBGPltt(gBootScreen->mMainPalette->mRawData, 0, 0x40);
     GXS_LoadBG2Char(gBootScreen->mSubChars->mRawData, 0, 0x8000);
-    GXS_LoadBG2Scr(&gBootScreen->mSubScreenMap->mUnk_0c, 0, 0x800);
+    GXS_LoadBG2Scr(&gBootScreen->mSubScreenMap->mData, 0, 0x800);
     GXS_LoadBGPltt(gBootScreen->mSubPalette->mRawData, 0, 0x1c0);
     UploadMessageWindow();
     WaitIrqAndTurnOnDisplays();
@@ -860,21 +860,21 @@ s32 RunDogShow(void) {
 static inline void ResetActivityResult(struct ActivityResult *result) {
     result->mDogIndex = -1;
     result->mActivity = -1;
-    result->mUnk_04 = 0;
+    result->mIsActivityDone = 0;
     result->mStat7 = 0;
-    result->mUnk_08 = 0;
-    result->mUnk_0a = -1;
+    result->mNetPlayed = 0;
+    result->mItemId = -1;
 }
 
 static inline void SetActivityResult(struct ActivityResult *result, s16 dog, s32 activity, s32 stat,
                                      const struct HomeFieldArgs *homeArgs) {
     result->mDogIndex = dog;
     result->mActivity = activity;
-    result->mUnk_04 = 1;
+    result->mIsActivityDone = 1;
     if (dog >= 0) {
         result->mStat7 = stat;
     }
-    result->mUnk_0a = homeArgs->mUnk_08;
+    result->mItemId = homeArgs->mItemId;
 }
 
 void RunGameLoop(void) {
@@ -910,17 +910,17 @@ void RunGameLoop(void) {
             case 5:
                 result.mDogIndex = RunDiscDogCompe();
                 result.mActivity = 0;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 break;
             case 6:
                 result.mDogIndex = RunAgilityCompe();
                 result.mActivity = 1;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 break;
             case 7:
                 result.mDogIndex = RunDogShow();
                 result.mActivity = 2;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 break;
             case 0xd: {
                 SetupDogSelectField(&walkSelect, 6);
@@ -928,13 +928,13 @@ void RunGameLoop(void) {
                 RunHeapCall(&task, &walkSelect);
                 result.mDogIndex = -1;
                 result.mActivity = 3;
-                result.mUnk_04 = 0;
+                result.mIsActivityDone = 0;
                 if (walkSelect.mDogIndex >= 0) {
                     InitHeapCall(&task, RunWalk);
                     if (RunHeapCall(&task, &walkSelect) != 0) {
                         result.mDogIndex = walkSelect.mDogIndex;
                         result.mActivity = 3;
-                        result.mUnk_04 = 1;
+                        result.mIsActivityDone = 1;
                     }
                 }
                 break;
@@ -944,7 +944,7 @@ void RunGameLoop(void) {
                 s16 bathDog;
                 s32 bathStat;
 
-                bathArg = homeArgs.mUnk_08;
+                bathArg = homeArgs.mItemId;
                 bathDog = -1;
                 bathStat = 0;
                 SetupDogSelectField(&bathSelect, 4);
@@ -965,7 +965,7 @@ void RunGameLoop(void) {
                 s16 brushDog;
                 s32 brushStat;
 
-                brushArg = homeArgs.mUnk_08;
+                brushArg = homeArgs.mItemId;
                 brushDog = -1;
                 brushStat = 0;
                 SetupDogSelectField(&brushSelect, 5);
@@ -982,19 +982,19 @@ void RunGameLoop(void) {
                 break;
             }
             case 0x18:
-                RunOverlayEntry(0x19, (void *) homeArgs.mUnk_08);
+                RunOverlayEntry(0x19, (void *) homeArgs.mItemId);
                 result.mDogIndex = -1;
                 result.mActivity = 0xc;
-                result.mUnk_04 = 1;
-                result.mUnk_0a = homeArgs.mUnk_08;
+                result.mIsActivityDone = 1;
+                result.mItemId = homeArgs.mItemId;
                 break;
             case 0x16: {
-                SetupEventDogField(homeArgs.mUnk_04, homeArgs.mUnk_06);
+                SetupEventDogField(homeArgs.mEventKind, homeArgs.mEventDogIndex);
                 InitHeapCall(&eventTask, RunField);
                 RunHeapCall(&eventTask, NULL);
                 result.mDogIndex = -1;
                 result.mActivity = 0xd;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 break;
             }
             case 8: {
@@ -1014,9 +1014,9 @@ void RunGameLoop(void) {
                 }
                 result.mDogIndex = netDog;
                 result.mActivity = 6;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 if (netDog >= 0) {
-                    result.mUnk_08 = netPlayed;
+                    result.mNetPlayed = netPlayed;
                 }
                 break;
             }
@@ -1024,19 +1024,19 @@ void RunGameLoop(void) {
                 RunOverlayEntry(0x15, (void *) 3);
                 result.mDogIndex = -1;
                 result.mActivity = 7;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 break;
             case 0x10:
                 RunOverlayEntry(0x15, NULL);
                 result.mDogIndex = -1;
                 result.mActivity = 8;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 break;
             case 0x11:
                 RunOverlayEntry(0x15, (void *) 2);
                 result.mDogIndex = -1;
                 result.mActivity = 9;
-                result.mUnk_04 = 1;
+                result.mIsActivityDone = 1;
                 break;
             case 0x13: {
                 s32 kennelDone;
@@ -1048,7 +1048,7 @@ void RunGameLoop(void) {
                 }
                 result.mDogIndex = -1;
                 result.mActivity = 0xa;
-                result.mUnk_04 = kennelDone;
+                result.mIsActivityDone = kennelDone;
                 break;
             }
             case 0x14: {
@@ -1062,7 +1062,7 @@ void RunGameLoop(void) {
                 }
                 result.mDogIndex = -1;
                 result.mActivity = 0xb;
-                result.mUnk_04 = hotelDone;
+                result.mIsActivityDone = hotelDone;
                 break;
             }
         }
@@ -1074,10 +1074,10 @@ struct ScreenSwap *gScreenSwap;
 static inline void ResetWalkDataFields(void) {
     s16 i;
 
-    gWalkData->mUnk_00 = -1;
+    gWalkData->mRoadId = -1;
     for (i = 0; i < 2; i++) {
         gWalkData->mNpcRecordIndices[i] = -1;
-        gWalkData->mUnk_08[i] = 1;
+        gWalkData->mNpcLevels[i] = 1;
     }
 }
 
@@ -1095,7 +1095,7 @@ void ClearWalkDataPointer(void) {
 }
 
 void SetWalkRoadId(s32 roadId) {
-    gWalkData->mUnk_00 = roadId;
+    gWalkData->mRoadId = roadId;
 }
 
 void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, s32 keepIds) {
@@ -1213,10 +1213,10 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     setup->mFieldKind = 0;
     slot = setup->mDogSlots;
     setup->mLastActivity = result->mActivity;
-    setup->mIsActivityDone = result->mUnk_04;
+    setup->mIsActivityDone = result->mIsActivityDone;
     setup->mStat7 = result->mStat7;
-    setup->mIsNetPlayed = result->mUnk_08;
-    setup->mListItemId = result->mUnk_0a;
+    setup->mIsNetPlayed = result->mNetPlayed;
+    setup->mListItemId = result->mItemId;
     for (i = 0; i < 3; i++) {
         slot->mFlags |= 1;
         slot->mDogIndex = i;
@@ -1232,9 +1232,9 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
         return;
     }
     args->mTag = 0x434e5454;
-    args->mUnk_04 = 0;
-    args->mUnk_06 = -1;
-    args->mUnk_08 = -1;
+    args->mEventKind = 0;
+    args->mEventDogIndex = -1;
+    args->mItemId = -1;
 }
 
 static inline void AddSelectedFieldDog(struct FieldSetup *setup) {
@@ -1407,7 +1407,7 @@ void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind) {
 
 struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args) {
     args->mTag = 0x4e455457;
-    args->mUnk_04 = 0;
+    args->mHasVoice = 0;
     args->mItem.mKind = -1;
     args->mItem.mItemId = -1;
     return args;

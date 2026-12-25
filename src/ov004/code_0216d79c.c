@@ -34,26 +34,26 @@ const u8 gLeadJoint05Name[16] = "joint05";
 const u8 gLeadJoint07Name[16] = "joint07";
 
 void SetLead01Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
-    struct Unkov004_0216d678 *lead;
+    struct LeadObject *lead;
     s32 posZ;
     s32 posY;
     u8 scaleMtx[52];
 
-    lead = (struct Unkov004_0216d678 *) gCurrentModelObject;
-    mtx->mRows[0].x = lead->mUnk_b4.x;
-    mtx->mRows[0].y = lead->mUnk_b4.y;
-    mtx->mRows[0].z = lead->mUnk_b4.z;
-    mtx->mRows[1].x = lead->mUnk_c0.x;
-    mtx->mRows[1].y = lead->mUnk_c0.y;
-    mtx->mRows[1].z = lead->mUnk_c0.z;
-    mtx->mRows[2].x = lead->mUnk_cc.x;
-    mtx->mRows[2].y = lead->mUnk_cc.y;
-    mtx->mRows[2].z = lead->mUnk_cc.z;
+    lead = (struct LeadObject *) gCurrentModelObject;
+    mtx->mRows[0].x = lead->mSideAxis.x;
+    mtx->mRows[0].y = lead->mSideAxis.y;
+    mtx->mRows[0].z = lead->mSideAxis.z;
+    mtx->mRows[1].x = lead->mUpAxis.x;
+    mtx->mRows[1].y = lead->mUpAxis.y;
+    mtx->mRows[1].z = lead->mUpAxis.z;
+    mtx->mRows[2].x = lead->mFrontAxis.x;
+    mtx->mRows[2].y = lead->mFrontAxis.y;
+    mtx->mRows[2].z = lead->mFrontAxis.z;
     MTX_Scale43_(scaleMtx, 0x666, 0x666, 0x666);
     ConcatMtx43(scaleMtx, mtx, mtx);
-    posZ = lead->mUnk_a8.z;
-    posY = lead->mUnk_a8.y;
-    mtx->mRows[3].x = lead->mUnk_a8.x;
+    posZ = lead->mFreeEndPos.z;
+    posY = lead->mFreeEndPos.y;
+    mtx->mRows[3].x = lead->mFreeEndPos.x;
     mtx->mRows[3].y = posY;
     mtx->mRows[3].z = posZ;
 }
@@ -63,7 +63,7 @@ static inline s32 MulLeadSegmentFx32(s32 left, s32 right) {
 }
 
 void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
-    struct Unkov004_0216d678 *lead;
+    struct LeadObject *lead;
     struct DogObject *dog;
     s32 length;
     enum { func_ov004_0216da84_enum } width;
@@ -79,10 +79,10 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     MtxFx43 yawMtx;
     MtxFx43 rollMtx;
 
-    lead = (struct Unkov004_0216d678 *) gCurrentModelObject;
-    dog = GetLeadDogObject(lead->mUnk_dc);
-    GetChainPointPos(&lead->mUnk_88, segment, &start);
-    GetChainPointPos(&lead->mUnk_88, segment + 1, &end);
+    lead = (struct LeadObject *) gCurrentModelObject;
+    dog = GetLeadDogObject(lead->mDogIndex);
+    GetChainPointPos(&lead->mChain, segment, &start);
+    GetChainPointPos(&lead->mChain, segment + 1, &end);
     VEC_Subtract(&end, &start, &dir);
     length = VEC_Mag(&dir);
     if (dog != NULL) {
@@ -112,8 +112,8 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     SetVec3_inline(&mtx->mRows[3], start.x, start.y, start.z);
 }
 
-BOOL IsLeadHeld(struct Unkov004_0216d678 *lead) {
-    return lead->mUnk_a4 != 0;
+BOOL IsLeadHeld(struct LeadObject *lead) {
+    return lead->mIsHeld != 0;
 }
 
 void SetLeadJoint02Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
@@ -144,58 +144,58 @@ void SetLeadJoint08Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     SetLeadSegmentMtx(unused, mtx, 7);
 }
 
-struct Unkov004_0216d678 *CreateLead(NNSFndHeapHandle heap, void *model) {
-    struct Unkov004_0216d678 *lead;
+struct LeadObject *CreateLead(NNSFndHeapHandle heap, void *model) {
+    struct LeadObject *lead;
     Vec3 dogEndPos;
 
     lead = CreateModelObject(heap, 0xe4, model);
-    SetModelEmission(&lead->mUnk_00, 0x39ce);
-    SetModelDiffuse(&lead->mUnk_00, 0x7fff);
-    SetModelLightFlags(&lead->mUnk_00, 3);
-    SetNodeUpdateCallback(&lead->mUnk_00.mNode, UpdateLead);
-    lead->mUnk_a4 = FALSE;
-    lead->mUnk_a8.x = 0;
-    lead->mUnk_a8.y = 0x6000;
-    lead->mUnk_a8.z = 0;
-    InitPointChain((struct PointChain *) lead->mUnk_88, heap, 9, 0x99a);
-    PlacePointChain((struct PointChain *) lead->mUnk_88, &lead->mUnk_a8);
-    PinChainPoint(lead->mUnk_88, 0, &lead->mUnk_a8);
+    SetModelEmission(&lead->mModelObject, 0x39ce);
+    SetModelDiffuse(&lead->mModelObject, 0x7fff);
+    SetModelLightFlags(&lead->mModelObject, 3);
+    SetNodeUpdateCallback(&lead->mModelObject.mNode, UpdateLead);
+    lead->mIsHeld = FALSE;
+    lead->mFreeEndPos.x = 0;
+    lead->mFreeEndPos.y = 0x6000;
+    lead->mFreeEndPos.z = 0;
+    InitPointChain((struct PointChain *) lead->mChain, heap, 9, 0x99a);
+    PlacePointChain((struct PointChain *) lead->mChain, &lead->mFreeEndPos);
+    PinChainPoint(lead->mChain, 0, &lead->mFreeEndPos);
     dogEndPos.x = 0;
     dogEndPos.z = 0;
     dogEndPos.y = 0x5000;
-    PinChainPoint(lead->mUnk_88, 8, &dogEndPos);
-    SetChainAnchorMode(lead->mUnk_88, CHAIN_ANCHOR_BOTH);
+    PinChainPoint(lead->mChain, 8, &dogEndPos);
+    SetChainAnchorMode(lead->mChain, CHAIN_ANCHOR_BOTH);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLead01Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLead01Name),
         SetLead01Mtx);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint02Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint02Name),
         SetLeadJoint02Mtx);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint03Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint03Name),
         SetLeadJoint03Mtx);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint04Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint04Name),
         SetLeadJoint04Mtx);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint05Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint05Name),
         SetLeadJoint05Mtx);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint06Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint06Name),
         SetLeadJoint06Mtx);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint07Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint07Name),
         SetLeadJoint07Mtx);
     SetModelNodeCallback(
-        &lead->mUnk_00,
-        (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint08Name),
+        &lead->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&lead->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gLeadJoint08Name),
         SetLeadJoint08Mtx);
     return lead;
 }

@@ -158,16 +158,16 @@ static inline void ResetNetData_inline(struct Unk020e565c *data) {
     MIi_CpuClear16(b0, data, 0x74f8);
     data->mUnk_00 = 0;
     data->mUnk_02 = 0;
-    ResetDogRecord(&data->mUnk_04);
+    ResetDogRecord(&data->mDog);
     b2 = 0;
-    MIi_CpuClear16(b2, &data->mUnk_860, 0x18b0);
+    MIi_CpuClear16(b2, &data->mTrickVoices, 0x18b0);
     b4 = 0;
-    MIi_CpuClear16(b4, &data->mUnk_2110, 0x500);
-    data->mUnk_2610.mKind = -1;
-    data->mUnk_2610.mItemId = -1;
+    MIi_CpuClear16(b4, &data->mTrickPatterns, 0x500);
+    data->mItem.mKind = -1;
+    data->mItem.mItemId = -1;
     b6 = 0;
-    MIi_CpuClear16(b6, &data->mUnk_2614, 0xa4);
-    data->mUnk_74f0 = -1;
+    MIi_CpuClear16(b6, &data->mOwnerProfile, 0xa4);
+    data->mSenderKind = -1;
 }
 
 void ResetNetData(struct Unk020e565c *data) {
@@ -183,7 +183,7 @@ void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     item.mKind = 0;
     item.mItemId = 0x5a;
     BuildNetData(data, dogIndex, &item);
-    dogData = &data->mUnk_04;
+    dogData = &data->mDog;
     dogTestWords = &dogData->mOwnerID.mFirstWord;
     dogTestWords[0] = 0xbeef;
     dogTestWords[1] = 0xbeef;
@@ -191,19 +191,19 @@ void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     if (dogData->mCameraTargetSeconds > 0xea5f) {
         dogData->mCameraTargetSeconds = 0xea5f;
     }
-    profileTestWords = &data->mUnk_2614.mProfile.mProfileId.mFirstWord;
+    profileTestWords = &data->mOwnerProfile.mProfile.mProfileId.mFirstWord;
     profileTestWords[0] = 0xbeef;
     profileTestWords[1] = 0xbeef;
-    data->mUnk_74f0 = 2;
+    data->mSenderKind = 2;
 }
 
 static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct ItemKey *item) {
     if (item) {
-        data->mUnk_2610 = *item;
+        data->mItem = *item;
         return;
     }
-    data->mUnk_2610.mKind = -1;
-    data->mUnk_2610.mItemId = -1;
+    data->mItem.mKind = -1;
+    data->mItem.mItemId = -1;
 }
 
 // Fills the block sent to the partner: dog, tricks, item, profile, friend dogs, voice and MAC address.
@@ -215,10 +215,10 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item) 
     struct FriendDog *friendDog;
 
     ResetNetData_inline(data);
-    CopyDog(&data->mUnk_04, dogIndex);
+    CopyDog(&data->mDog, dogIndex);
     trick = 0;
-    voice = &data->mUnk_860;
-    pattern = &data->mUnk_2110;
+    voice = &data->mTrickVoices;
+    pattern = &data->mTrickPatterns;
     while (trick < 0x14) {
         GetDogTrickVoice(voice, dogIndex, trick);
         GetDogTrickPattern(pattern, dogIndex, trick);
@@ -227,35 +227,35 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item) 
         pattern++;
     }
     SetNetDataItem_inline(data, item);
-    CopyOwnerProfile(&data->mUnk_2614.mProfile);
-    friendDog = data->mUnk_2614.mDogs;
+    CopyOwnerProfile(&data->mOwnerProfile.mProfile);
+    friendDog = data->mOwnerProfile.mDogs;
     for (friendIndex = 0; friendIndex < 3; friendIndex++) {
         CopyToFriendDog(friendDog, GetDog(friendIndex));
         friendDog++;
     }
-    MIi_CpuCopy16(gVoice, &data->mUnk_26b8, 0x4e38);
-    data->mUnk_74f0 = 2;
-    OS_GetMacAddress(data->mUnk_74f2);
+    MIi_CpuCopy16(gVoice, &data->mVoice, 0x4e38);
+    data->mSenderKind = 2;
+    OS_GetMacAddress(data->mMacAddress);
 }
 
 struct DogSaveData *GetNetDataDog(struct Unk020e565c *data) {
-    return &data->mUnk_04;
+    return &data->mDog;
 }
 
 struct ItemKey *GetNetDataItem(struct Unk020e565c *data) {
-    return &data->mUnk_2610;
+    return &data->mItem;
 }
 
 struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data) {
-    return &data->mUnk_2614;
+    return &data->mOwnerProfile;
 }
 
 u8 *GetNetDataMacAddress(struct Unk020e565c *data) {
-    return data->mUnk_74f2;
+    return data->mMacAddress;
 }
 
 void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data) {
-    MIi_CpuCopy16(&data->mUnk_26b8, voice, 0x4e38);
+    MIi_CpuCopy16(&data->mVoice, voice, 0x4e38);
 }
 
 void ResetNetPartnerData(struct NetPartnerData *partner) {
@@ -438,7 +438,7 @@ void NopWalkModeWork(void) {}
 
 static inline void SetWalkNpcRecord_inline(s16 slot, s16 record, s32 value) {
     gWalkData->mNpcRecordIndices[slot] = record;
-    gWalkData->mUnk_08[slot] = value;
+    gWalkData->mNpcLevels[slot] = value;
 }
 
 static inline void WriteDogWalkTime_inline(struct TimeStamp *stamp) {
@@ -498,9 +498,9 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             SetWalkRoadId(GetWalkMapRoadAreaWrapper());
             meetValue = recordValue;
             gWalkData->mNpcRecordIndices[0] = records[0];
-            gWalkData->mUnk_08[0] = meetValue;
+            gWalkData->mNpcLevels[0] = meetValue;
             gWalkData->mNpcRecordIndices[1] = -1;
-            gWalkData->mUnk_0c = 1;
+            gWalkData->mSecondNpcLevel = 1;
             return;
     }
 }

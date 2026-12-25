@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unkov004_0216d678;
+struct LeadObject;
 
-void UpdateLead(struct Unkov004_0216d678 *lead);
+void UpdateLead(struct LeadObject *lead);

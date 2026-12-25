@@ -27,7 +27,7 @@ void UpdateBathEmitter52(struct ParticleEmitter *emitter);
 void CreateBathEmitterData(s32 *heap);
 void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius);
 
-struct Unkov005_02165fa4;
+struct Bath;
 
 extern const Vec3 gBathPoint6Offsets[22];
 extern s32 gBathPart5RadiusScale;
@@ -38,12 +38,12 @@ extern s32 gBathPoint4Offset;
 extern s32 gBathPoint1Offset;
 extern s32 gBathPoint0Offset;
 extern s16 gBathPartPercents[];
-extern struct Unkov005_02165fa4 *gBath;
+extern struct Bath *gBath;
 
 void GetBathPart6Sphere(void *dog, Vec3 *outPos, s32 *outRadius);
 void GetBathPart5Sphere(void *dog, Vec3 *outPos, s32 *outRadius);
 void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos);
-struct Unkov005_02165fa4 *GetBathRootNode(void);
+struct Bath *GetBathRootNode(void);
 void UpdateBath(void);
 s32 GetBathCleanColor(void);
 void RinseBathParts(s32 parts);

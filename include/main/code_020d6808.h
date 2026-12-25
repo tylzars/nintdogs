@@ -13,26 +13,26 @@
 struct MatAnim;
 struct ModelRes;
 struct Model;
-struct Unkov005_02165fa4;
+struct Bath;
 
-struct Unkov005_02165fa4 {
-    /* 00 */ struct GroupNode mUnk_00;
-    /* 24 */ s16 mUnk_24;
+struct Bath {
+    /* 00 */ struct GroupNode mRootNode;
+    /* 24 */ s16 mDogIndex;
     /* 26 */ u8 pad_26[0x2];
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ s16 mUnk_2e;
-    /* 30 */ s16 mUnk_30[6];
-    /* 3c */ s16 mUnk_3c[6];
-    /* 48 */ s16 mUnk_48[12];
-    /* 60 */ s32 mUnk_60[6];
-    /* 78 */ s16 mUnk_78;
+    /* 28 */ s32 mFacesLeft;
+    /* 2c */ s16 mCleanTotal;
+    /* 2e */ s16 mCleanMax;
+    /* 30 */ s16 mWashed[6];
+    /* 3c */ s16 mWashedMax[6];
+    /* 48 */ s16 mRinsed[12];
+    /* 60 */ s32 mFoam[6];
+    /* 78 */ s16 mState1088Frames;
     /* 7a */ u8 pad_7a[0x2];
-    /* 7c */ struct ModelRes *mUnk_7c;
-    /* 80 */ void *mUnk_80;
-    /* 84 */ struct ModelObject *mUnk_84;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s16 mUnk_8c;
+    /* 7c */ struct ModelRes *mSteamModelRes;
+    /* 80 */ void *mSteamNsbta;
+    /* 84 */ struct ModelObject *mSteamModel;
+    /* 88 */ s32 mIsComplete;
+    /* 8c */ s16 mCompleteTimer;
 };
 
 extern char *gFieldTagNames[];
@@ -45,132 +45,132 @@ s32 LoadField(void *args);
 struct CellLayout;
 struct ParticleEmitter;
 struct Unk020d467c;
-struct Unk0211cb24;
+struct RoadModelCopies;
 struct NNSG2dCharacterData;
 struct Unk02159e9cB;
 struct Unk02159ea0B;
-struct Unk0215a080;
+struct Road;
 struct ItemObject;
-struct Unkov004_0216c680;
-struct Unkov004_0216d678;
-struct Unkov004_0216e3c4B;
-struct Unkov006_02162ef8C;
-struct Unkov006_02164264;
+struct CollarObject;
+struct LeadObject;
+struct Leads;
+struct ScreenMapData;
+struct AgiMap;
 
-struct Unk0211cb24 {
-    /* 0 */ struct ModelObject *mUnk_00[5];
+struct RoadModelCopies {
+    /* 0 */ struct ModelObject *mObjects[5];
 };
 
-struct Unk0215a080 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ u16 mUnk_10;
-    /* 012 */ s8 mUnk_12;
+struct Road {
+    /* 000 */ s32 mScrolls;
+    /* 004 */ s32 mDistance;
+    /* 008 */ s32 mCounting;
+    /* 00c */ s32 mScrollSpeed;
+    /* 010 */ u16 mFadeLevel;
+    /* 012 */ s8 mFadingModelId;
     /* 013 */ u8 pad_13[0x1];
-    /* 014 */ s32 mUnk_14;
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ Vec3 mUnk_1c;
-    /* 028 */ s16 mUnk_28;
+    /* 014 */ s32 mArea;
+    /* 018 */ s32 mNextArea;
+    /* 01c */ Vec3 mEffectPos;
+    /* 028 */ s16 mParticleScale;
     /* 02a */ u8 pad_2a[0x2];
-    /* 02c */ struct ParticleEmitter *mUnk_2c;
-    /* 030 */ struct ParticleEmitter *mUnk_30;
-    /* 034 */ struct ParticleEmitter *mUnk_34;
-    /* 038 */ struct ParticleEmitter *mUnk_38;
-    /* 03c */ struct ParticleEmitter *mUnk_3c;
-    /* 040 */ s16 mUnk_40;
-    /* 042 */ u8 mUnk_42;
+    /* 02c */ struct ParticleEmitter *mEffectEmitter;
+    /* 030 */ struct ParticleEmitter *mEmitter49;
+    /* 034 */ struct ParticleEmitter *mEmitter53;
+    /* 038 */ struct ParticleEmitter *mEmitter54;
+    /* 03c */ struct ParticleEmitter *mLateEmitter;
+    /* 040 */ s16 mTouchDelayTimer;
+    /* 042 */ u8 mEffectTouched;
     /* 043 */ u8 pad_43[0x1];
-    /* 044 */ s32 mUnk_44;
-    /* 048 */ struct ModelObject *mUnk_48;
-    /* 04c */ struct ModelObject *mUnk_4c;
-    /* 050 */ struct Unk0211cb24 mUnk_50[2][8];
-    /* 190 */ struct Unk0211cb24 mUnk_190[8];
-    /* 230 */ struct GroupNode mUnk_230;
-    /* 254 */ s32 mUnk_254;
+    /* 044 */ s32 mLateEmitterTimer;
+    /* 048 */ struct ModelObject *mRoadObject;
+    /* 04c */ struct ModelObject *mVrObject;
+    /* 050 */ struct RoadModelCopies mScenery[2][8];
+    /* 190 */ struct RoadModelCopies mAreaModels[8];
+    /* 230 */ struct GroupNode mRootNode;
+    /* 254 */ s32 mRandomState;
 };
 
-struct Unkov004_0216c680 {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ u16 mUnk_88;
+struct CollarObject {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ u16 mDogIndex;
 };
 
-struct Unkov004_0216d678 {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ u8 mUnk_88[0x18];
-    /* a0 */ s32 mUnk_a0;
-    /* a4 */ u8 mUnk_a4;
+struct LeadObject {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ u8 mChain[0x18];
+    /* a0 */ s32 mSegmentSlack;
+    /* a4 */ u8 mIsHeld;
     /* a5 */ u8 pad_a5[0x3];
-    /* a8 */ Vec3 mUnk_a8;
-    /* b4 */ Vec3 mUnk_b4;
-    /* c0 */ Vec3 mUnk_c0;
-    /* cc */ Vec3 mUnk_cc;
-    /* d8 */ s32 mUnk_d8;
-    /* dc */ s16 mUnk_dc;
+    /* a8 */ Vec3 mFreeEndPos;
+    /* b4 */ Vec3 mSideAxis;
+    /* c0 */ Vec3 mUpAxis;
+    /* cc */ Vec3 mFrontAxis;
+    /* d8 */ s32 mSlackLength;
+    /* dc */ s16 mDogIndex;
     /* de */ u8 pad_de[0x2];
-    /* e0 */ s32 mUnk_e0;
+    /* e0 */ s32 mIsSecondLead;
 };
 
-struct Unkov004_0216e3c4B {
-    /* 00 */ struct Unkov004_0216d678 *mUnk_00;
-    /* 04 */ struct Unkov004_0216c680 *mUnk_04;
-    /* 08 */ struct Unkov004_0216d678 *mUnk_08;
-    /* 0c */ struct Unkov004_0216c680 *mUnk_0c;
-    /* 10 */ struct ModelRes *mUnk_10;
-    /* 14 */ struct ModelRes *mUnk_14;
-    /* 18 */ struct ModelRes *mUnk_18;
-    /* 1c */ struct GroupNode mUnk_1c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s16 mUnk_44;
-    /* 46 */ s16 mUnk_46;
+struct Leads {
+    /* 00 */ struct LeadObject *mFirstLead;
+    /* 04 */ struct CollarObject *mFirstCollar;
+    /* 08 */ struct LeadObject *mSecondLead;
+    /* 0c */ struct CollarObject *mSecondCollar;
+    /* 10 */ struct ModelRes *mLeadAModelRes;
+    /* 14 */ struct ModelRes *mLeadBModelRes;
+    /* 18 */ struct ModelRes *mCollarModelRes;
+    /* 1c */ struct GroupNode mRootNode;
+    /* 40 */ s32 mTouchEnabled;
+    /* 44 */ s16 mFirstDogIndex;
+    /* 46 */ s16 mSecondDogIndex;
 };
 
-struct Unkov006_02162ef8C {
+struct ScreenMapData {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 mUnk_08;
-    /* c */ struct Unk020d467c mUnk_0c;
+    /* 8 */ s32 mDataSize;
+    /* c */ struct Unk020d467c mData;
 };
 
-struct Unkov006_02164264 {
-    /* 000 */ u8 mUnk_00;
+struct AgiMap {
+    /* 000 */ u8 mMarkCount;
     /* 001 */ u8 mUnk_01[20][2];
     /* 029 */ u8 pad_29[0x1];
-    /* 02a */ s16 mUnk_2a[20];
-    /* 052 */ s8 mUnk_52[20];
-    /* 066 */ s8 mUnk_66[20][2];
-    /* 08e */ s8 mUnk_8e[20][2];
-    /* 0b6 */ s16 mUnk_b6[20][2];
-    /* 106 */ u8 mUnk_106[20];
-    /* 11a */ u8 mUnk_11a[20][2];
-    /* 142 */ u8 mUnk_142[20];
+    /* 02a */ s16 mBlinkFrames[20];
+    /* 052 */ s8 mMarkKinds[20];
+    /* 066 */ s8 mMarkOrders[20][2];
+    /* 08e */ s8 mNumberSides[20][2];
+    /* 0b6 */ s16 mMarkPos[20][2];
+    /* 106 */ u8 mIconCells[20];
+    /* 11a */ u8 mNumberCells[20][2];
+    /* 142 */ u8 mMarkDirections[20];
     /* 156 */ u8 pad_156[0x2];
-    /* 158 */ struct CellLayout *mUnk_158;
-    /* 15c */ Unk02085d14 *mUnk_15c;
-    /* 160 */ void *mUnk_160;
-    /* 164 */ void *mUnk_164;
-    /* 168 */ void *mUnk_168;
-    /* 16c */ void *mUnk_16c;
-    /* 170 */ NNSG2dPaletteData *mUnk_170;
-    /* 174 */ struct NNSG2dCharacterData *mUnk_174;
-    /* 178 */ NNSG2dPaletteData *mUnk_178;
-    /* 17c */ struct Unkov006_02162ef8C *mUnk_17c;
-    /* 180 */ s32 mUnk_180;
-    /* 184 */ s32 mUnk_184;
+    /* 158 */ struct CellLayout *mCellLayout;
+    /* 15c */ Unk02085d14 *mObjCellData;
+    /* 160 */ void *mObjPaletteFile;
+    /* 164 */ void *mBgCharsFile;
+    /* 168 */ void *mBgPaletteFile;
+    /* 16c */ void *mBgScreenMapFile;
+    /* 170 */ NNSG2dPaletteData *mObjPalette;
+    /* 174 */ struct NNSG2dCharacterData *mBgChars;
+    /* 178 */ NNSG2dPaletteData *mBgPalette;
+    /* 17c */ struct ScreenMapData *mBgScreenMap;
+    /* 180 */ s32 mGraphicsEnabled;
+    /* 184 */ s32 mVisible;
 };
 
 void ReleaseField(void);
 
-struct Unk02159e80B;
+struct WalkData;
 
-struct Unk02159e80B {
-    /* 0 */ s32 mUnk_00;
+struct WalkData {
+    /* 0 */ s32 mRoadId;
     /* 4 */ s16 mNpcRecordIndices[2];
-    /* 8 */ s32 mUnk_08[1];
-    /* c */ s32 mUnk_0c;
+    /* 8 */ s32 mNpcLevels[1];
+    /* c */ s32 mSecondNpcLevel;
 };
 
-extern struct Unk02159e80B *gWalkData;
+extern struct WalkData *gWalkData;
 extern struct Unk02159ea0B *gDayColors;
 
 void *CreateFieldView3d(void *heap);
@@ -184,16 +184,16 @@ struct FieldWork;
 struct Unk020e565c {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
-    /* 0004 */ struct DogSaveData mUnk_04;
-    /* 0860 */ struct TrickVoice mUnk_860;
+    /* 0004 */ struct DogSaveData mDog;
+    /* 0860 */ struct TrickVoice mTrickVoices;
     /* 099c */ u8 pad_99c[0x1774];
-    /* 2110 */ struct TrickPattern mUnk_2110;
+    /* 2110 */ struct TrickPattern mTrickPatterns;
     /* 2150 */ u8 pad_2150[0x4c0];
-    /* 2610 */ struct ItemKey mUnk_2610;
-    /* 2614 */ struct FriendProfile mUnk_2614;
-    /* 26b8 */ struct VoiceClip mUnk_26b8;
-    /* 74f0 */ s16 mUnk_74f0;
-    /* 74f2 */ u8 mUnk_74f2[0x6];
+    /* 2610 */ struct ItemKey mItem;
+    /* 2614 */ struct FriendProfile mOwnerProfile;
+    /* 26b8 */ struct VoiceClip mVoice;
+    /* 74f0 */ s16 mSenderKind;
+    /* 74f2 */ u8 mMacAddress[0x6];
 };
 
 extern s16 gForcedAgLevel;
