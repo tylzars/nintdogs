@@ -81,9 +81,9 @@ void func_02104720(struct Unk02104720Z *a0) {
     func_02103540(2, v2);
     func_0210334c(2, v3);
     func_021032f0(2, v4);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x2c, "/ht_map_bg_01.NCLR", "/ht_map_bg_01.NCGR", "", "/ht_map_bg_01.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x2c, "/ht_map_bg_01.NCLR", "/ht_map_bg_01.NCGR", "", "/ht_map_bg_01.NSCR");
     a0->mUnk_00 = 0;
     a0->mUnk_1cac = -1;
     ShowMoneyCounter();
@@ -106,13 +106,13 @@ void func_02104720(struct Unk02104720Z *a0) {
 
 void func_02104688(struct Unk02104720Z *a0) {
     if (UpdateButton(&a0->mUnk_08) != 0) {
-        data_02159eb4->mCompeChoice = 0;
+        gConsole->mCompeChoice = 0;
     }
     if (UpdateButton(&a0->mUnk_44) != 0) {
-        data_02159eb4->mCompeChoice = 1;
+        gConsole->mCompeChoice = 1;
     }
     if (UpdateButton(&a0->mUnk_80) != 0) {
-        data_02159eb4->mCompeChoice = 2;
+        gConsole->mCompeChoice = 2;
     }
     UpdateSlide(&a0->mUnk_bc, 0);
     UpdateSlide(&a0->mUnk_dc, 0);
@@ -126,10 +126,10 @@ void func_0210467c(void) {
 void func_02104630(void) {
     struct Unk02104720Z *v2;
 
-    if (data_02159eb4->mScene != 0x16) {
+    if (gConsole->mScene != 0x16) {
         return;
     }
-    v2 = (struct Unk02104720Z *) (&data_02159eb4->mSceneWork);
+    v2 = (struct Unk02104720Z *) (&gConsole->mSceneWork);
     ResetButton(&v2->mUnk_08);
     ResetButton(&v2->mUnk_44);
     ResetButton(&v2->mUnk_80);
@@ -156,13 +156,13 @@ void func_02104450(struct Unk02104720Z *a0) {
     s32 v4;
     s32 v5;
 
-    if (data_02159eb4->mKeepPress == 1) {
+    if (gConsole->mKeepPress == 1) {
         DisableButton(&a0->mUnk_08);
         DisableButton(&a0->mUnk_44);
         DisableButton(&a0->mUnk_80);
         return;
     }
-    if (data_02159eb4->mSubTouchEnabled == 0) {
+    if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {
@@ -174,7 +174,7 @@ void func_02104450(struct Unk02104720Z *a0) {
     v2 = (s16) v5;
     v3 = func_021027bc(2, v1, v2);
     if (v3 < 0) {
-        data_02159eb4->mCompeChoice = -1;
+        gConsole->mCompeChoice = -1;
         return;
     }
     switch (v3) {
@@ -216,7 +216,7 @@ void func_021043d8(struct Unk02104720Z *a0) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void func_021043c0(struct Unk02104720Z *a0) {
@@ -227,6 +227,6 @@ void func_021043c0(struct Unk02104720Z *a0) {
 void func_02104380(struct Unk02104720Z *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (func_02003a34()) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }

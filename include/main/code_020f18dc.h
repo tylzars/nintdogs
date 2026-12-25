@@ -10,27 +10,29 @@ struct Unk02007344;
 struct Unk02085ce8;
 struct Unk02086528;
 struct Unk020cb9f8;
-struct Unk020f1e64;
+struct TextBox;
 struct Unk020fbde0;
-struct Unk020f240cW;
+struct ObjTextBoxData;
 struct Unk020f240cY;
 
 struct Unk020f240cY {
-    /* 0 */ struct Unk02102d24W mUnk_00[1];
+    /* 0 */ struct ObjRecord mRecords[1];
 };
 
-void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, s32 a6,
-                   u16 *(*a7)(s32, s32));
-void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32 a5);
-void func_020f1ba4(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4);
-void func_020f1d00(s32 a0, s32 a1);
-void func_020f1d30(void);
-void func_020f1da8(s32 a0, s32 a1, s32 a2);
-void func_020f1e64(s32 a0, struct Unk020f1e64 *a1);
-s32 func_020f1f90(s32 a0, s32 a1, u16 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8, u16 a9);
-void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5);
-s32 func_020f20b4(void);
-void func_020f20fc();
-s32 func_020f21e4(s32 a0, s32 a1);
-void func_020f2254(s32 a0, s32 a1, s32 a2);
-s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4);
+void PrintTextBoxMessage(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex,
+                         struct Unk020cb9f8 *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32));
+void PrintTextBoxFixedPitch(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text,
+                            s32 pitch);
+void PrintTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text);
+void ClearTextBoxByKey(s32 layer, s32 key);
+void QueueBgTextBoxUploads(void);
+void FillBgTextBox(s32 layer, s32 boxIndex, s32 color);
+void InitBgTextBoxMap(s32 layer, struct TextBox *box);
+s32 CreateBgTextBox(s32 layer, s32 key, u16 *screenMap, u16 col, u16 row, u16 width, u16 height, u16 firstTile,
+                    u16 palette, u16 charIndex);
+void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s32 color);
+s32 CountObjTextBoxTiles(void);
+void QueueObjTextBoxUploads();
+s32 FindObjTextBox(s32 layer, s32 key);
+void SetObjTextBoxPalette(s32 layer, s32 boxIndex, s32 palette);
+s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct Unk020fbde0 *cellLayout, s32 cellEntry, s32 vramBase);

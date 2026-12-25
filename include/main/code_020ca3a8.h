@@ -6,7 +6,7 @@
 #include "code_020703a4.h"
 
 struct Unk020861a4Z;
-struct Unk020cb784Z;
+struct TagResult;
 struct Unk0207d42cB;
 struct ObjectNode;
 struct Unk0210efa4B;

@@ -85,31 +85,31 @@ void func_ov012_0215a570(void *a0, s32 a1) {
     v2 = v1->mUnk_08;
     switch (v2) {
         case 0:
-            v1->mUnk_18 = func_020eed44(2, a0);
+            v1->mUnk_18 = CreateConsole(2, a0);
             break;
         case 1:
-            v1->mUnk_18 = func_020eed44(9, a0);
+            v1->mUnk_18 = CreateConsole(9, a0);
             break;
         case 2:
-            v1->mUnk_18 = func_020eed44(9, a0);
+            v1->mUnk_18 = CreateConsole(9, a0);
             break;
         case 3:
-            v1->mUnk_18 = func_020eed44(0, a0);
+            v1->mUnk_18 = CreateConsole(0, a0);
             break;
         case 4:
-            v1->mUnk_18 = func_020eed44(0, a0);
+            v1->mUnk_18 = CreateConsole(0, a0);
             break;
         case 6:
-            v1->mUnk_18 = func_020eed44(1, a0);
+            v1->mUnk_18 = CreateConsole(1, a0);
             break;
         case 5:
-            v1->mUnk_18 = func_020eed44(2, a0);
+            v1->mUnk_18 = CreateConsole(2, a0);
             break;
     }
     v1->mUnk_1c = func_02006cb4(a0, 0x80);
     v1->mUnk_20 = func_02006cb4(a0, 0x80);
-    func_020ed584(v1->mUnk_1c);
-    func_020ed56c(v1->mUnk_20);
+    SetConsoleMainOamBuffer(v1->mUnk_1c);
+    SetConsoleSubOamBuffer(v1->mUnk_20);
     data_ov012_0215a7c0 = v1;
 }
 
@@ -207,7 +207,7 @@ static inline void func_ov012_0215a228_inline2(void) {
     func_020ca618(data_ov012_0215a7c0->mUnk_00);
     ResetOamBuffer_inline(data_ov012_0215a7c0->mUnk_1c);
     ResetOamBuffer_inline(data_ov012_0215a7c0->mUnk_20);
-    func_020edc68();
+    UpdateConsole();
 }
 
 static inline void func_ov012_0215a228_inline3(void) {
@@ -229,9 +229,9 @@ void func_ov012_0215a228(void) {
 }
 
 void func_ov012_0215a208(void) {
-    func_020ed8a0();
+    UpdateConsoleBeforeTransfer();
     NNS_GfdDoVramTransfer();
-    func_020ed7b8();
+    UpdateConsoleAfterTransfer();
 }
 
 s32 func_ov012_0215a0a0(void) {
@@ -247,15 +247,15 @@ s32 func_ov012_0215a0a0(void) {
             v1 = 0;
         }
         func_02003fa4();
-        func_020ed8a0();
+        UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
-        func_020ed7b8();
+        UpdateConsoleAfterTransfer();
         func_02003eec();
     } while (v1 != 0);
     func_02003cf0(0x3c);
     func_02003aa0(func_ov012_0215a228, func_ov012_0215a208);
     func_020075a4();
-    func_020ed790();
+    ReleaseConsole();
     func_020c92d8();
     func_020c7740();
     func_020cbd60();

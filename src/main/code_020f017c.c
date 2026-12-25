@@ -61,56 +61,56 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-struct SceneHandlers data_02144a9c = {0,
-                                      'h---',
-                                      'Touc',
-                                      func_020f01a8,
-                                      func_020f01a4,
-                                      func_020f01a0,
-                                      func_020f019c,
-                                      func_020f0198,
-                                      (s32(*)()) func_020f0194,
-                                      func_020f0190,
-                                      func_020f0184,
-                                      func_020f0180,
-                                      func_020f017c};
+struct SceneHandlers gTouchNoteSceneHandlers = {0,
+                                                'h---',
+                                                'Touc',
+                                                InitTouchNoteScene,
+                                                NopUpdateTouchNoteScene,
+                                                NopSetupTouchNoteSceneMain,
+                                                NopUpdateTouchNoteSceneMain,
+                                                NopTouchNoteSceneBeforeTransfer,
+                                                (s32(*)()) NopTouchNoteSceneAfterTransfer,
+                                                NopSetupTouchNoteSceneEnter,
+                                                UpdateTouchNoteSceneEnter,
+                                                NopSetupTouchNoteSceneLeave,
+                                                NopUpdateTouchNoteSceneLeave};
 
-static inline struct Unk020f05e0 *func_020f01e8_inline(struct Console *a0) {
-    return (struct Unk020f05e0 *) a0->mSceneWork;
+static inline struct ItemListScene *GetItemListScene(struct Console *console) {
+    return (struct ItemListScene *) console->mSceneWork;
 }
 
-void func_020f01e8(void) {
-    s32 v1;
+void ResetItemListSelection(void) {
+    s32 i;
 
-    if (data_02159eb4->mScene != 7) {
+    if (gConsole->mScene != 7) {
         return;
     }
-    for (v1 = 0; v1 < 6; v1++) {
-        func_02103240(2, v1 + 7, func_02103268(2, 0xe));
+    for (i = 0; i < 6; i++) {
+        func_02103240(2, i + 7, func_02103268(2, 0xe));
     }
-    func_020f01e8_inline(data_02159eb4)->mUnk_94c = 0;
+    GetItemListScene(gConsole)->mState = 0;
 }
 
-void func_020f01a8(void) {
-    func_020ed458(0, "/note01.NCLR", "/note01.NCGR", "", "/note01_nsc.bin");
+void InitTouchNoteScene(void) {
+    LoadConsoleSubBg(0, "/note01.NCLR", "/note01.NCGR", "", "/note01_nsc.bin");
 }
 
-void func_020f01a4(void) {}
+void NopUpdateTouchNoteScene(void) {}
 
-void func_020f01a0(void) {}
+void NopSetupTouchNoteSceneMain(void) {}
 
-void func_020f019c(void) {}
+void NopUpdateTouchNoteSceneMain(void) {}
 
-void func_020f0198(void) {}
+void NopTouchNoteSceneBeforeTransfer(void) {}
 
-void func_020f0194(void) {}
+void NopTouchNoteSceneAfterTransfer(void) {}
 
-void func_020f0190(void) {}
+void NopSetupTouchNoteSceneEnter(void) {}
 
-void func_020f0184(void) {
-    func_020edc34();
+void UpdateTouchNoteSceneEnter(void) {
+    FinishConsoleSceneEnter();
 }
 
-void func_020f0180(void) {}
+void NopSetupTouchNoteSceneLeave(void) {}
 
-void func_020f017c(void) {}
+void NopUpdateTouchNoteSceneLeave(void) {}

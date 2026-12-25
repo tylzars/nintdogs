@@ -236,7 +236,7 @@ struct Unk0210309cY {
     /* 0 */ struct Unk0210309cZ mUnk_00[1];
 };
 
-extern struct Console *data_02159eb4;
+extern struct Console *gConsole;
 
 void func_0201ca60(struct DogObject *a0);
 void func_0201cb34(struct DogObject *a0);
@@ -588,5 +588,5 @@ static inline struct ItemObject *GetItemOrNull_inline(s32 index) {
 }
 
 static inline struct CellLayer *GetConsoleLayer_inline(s32 layer) {
-    return &data_02159eb4->mLayers[layer];
+    return &gConsole->mLayers[layer];
 }

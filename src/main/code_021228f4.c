@@ -52,24 +52,24 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct SceneHandlers data_0214bbbc = {0,
-                                      'Info',
-                                      'OpFr',
-                                      InitFriendInfoScene,
-                                      NopUpdateFriendInfoScene,
-                                      NopSetupFriendInfoSceneMain,
-                                      UpdateFriendInfoSceneMain,
-                                      FriendInfoSceneBeforeTransfer,
-                                      (s32(*)()) NopFriendInfoSceneAfterTransfer,
-                                      NopSetupFriendInfoSceneEnter,
-                                      UpdateFriendInfoSceneEnter,
-                                      NopSetupFriendInfoSceneLeave,
-                                      UpdateFriendInfoSceneLeave};
+struct SceneHandlers gFriendInfoSceneHandlers = {0,
+                                                 'Info',
+                                                 'OpFr',
+                                                 InitFriendInfoScene,
+                                                 NopUpdateFriendInfoScene,
+                                                 NopSetupFriendInfoSceneMain,
+                                                 UpdateFriendInfoSceneMain,
+                                                 FriendInfoSceneBeforeTransfer,
+                                                 (s32(*)()) NopFriendInfoSceneAfterTransfer,
+                                                 NopSetupFriendInfoSceneEnter,
+                                                 UpdateFriendInfoSceneEnter,
+                                                 NopSetupFriendInfoSceneLeave,
+                                                 UpdateFriendInfoSceneLeave};
 
-void InitFriendInfoScene(struct Unk021229f8 *scene) {
-    struct Unk021229f8 *self = scene;
-    struct Unk020cf000 *profile = func_020cd9cc(scene->mUnk_1ca8);
-    struct Unk020cf000 *dogSource = func_020cd9cc(self->mUnk_1ca8);
+void InitFriendInfoScene(struct FriendInfoScene *scene) {
+    struct FriendInfoScene *self = scene;
+    struct FriendProfile *profile = func_020cd9cc(scene->mFriendIndex);
+    struct FriendProfile *dogSource = func_020cd9cc(self->mFriendIndex);
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
     void *nceData;
@@ -77,13 +77,13 @@ void InitFriendInfoScene(struct Unk021229f8 *scene) {
     NNSG2dBinaryFileHeader *palette;
     s32 dogCount;
     s32 i;
-    struct Unk020cdee8 *dog;
+    struct FriendDog *dog;
     s32 firstChar;
     struct Unk020cb9f8 *messages;
-    struct Unk021229f8 *work;
-    struct Unk021229f8 *lastWork;
+    struct FriendInfoScene *work;
+    struct FriendInfoScene *lastWork;
     struct DogIconImages ownerIcon;
-    struct Unk020cdee8 *dogs[3] = {0};
+    struct FriendDog *dogs[3] = {0};
     u16 commentFirstLine[14];
     u16 commentSecondLine[14];
     struct DogIconImages dogIcon;
@@ -100,11 +100,11 @@ void InitFriendInfoScene(struct Unk021229f8 *scene) {
     func_02103540(2, cellLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020f2774();
+    ResetTextBoxes();
     dogCount = 0;
     {
-        struct Unk0214bbac boxIds = {{0xf, 0x10, 0x11, 0x12, 0x13, 0x14}};
-        struct Unk0214bbac labelIds = {{0, 1, 2, 3, 4, 5}};
+        struct FriendInfoIds boxIds = {{0xf, 0x10, 0x11, 0x12, 0x13, 0x14}};
+        struct FriendInfoIds labelIds = {{0, 1, 2, 3, 4, 5}};
 
         for (i = 0; i < 3; i++) {
             if (dogSource->mUnk_68[i].mBreed != 0xffff) {
@@ -112,22 +112,22 @@ void InitFriendInfoScene(struct Unk021229f8 *scene) {
             }
         }
         for (i = 0; i < 6; i++) {
-            func_020f2314(0, nceData, cellLayout, boxIds.mUnk_00[i], 0);
-            func_020f1d00(0, boxIds.mUnk_00[i]);
-            switch (boxIds.mUnk_00[i] - 0xf) {
+            FindOrCreateObjTextBox(0, nceData, cellLayout, boxIds.mIds[i], 0);
+            ClearTextBoxByKey(0, boxIds.mIds[i]);
+            switch (boxIds.mIds[i] - 0xf) {
                 case 0:
                 case 1:
                 case 2:
                     dog = dogs[i];
                     if (dog != NULL) {
-                        func_020f1ba4(0, labelLayout, boxIds.mUnk_00[i], labelIds.mUnk_00[i], dog->mUnk_04);
+                        PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], dog->mName);
                     }
                     break;
                 case 3:
-                    func_020f1ba4(0, labelLayout, boxIds.mUnk_00[i], labelIds.mUnk_00[i], profile->mUnk_00.mUnk_0c);
+                    PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], profile->mUnk_00.mNickName);
                     break;
                 case 4:
-                    MIi_CpuCopy16(profile->mUnk_00.mUnk_22, commentFirstLine, 0x1a);
+                    MIi_CpuCopy16(profile->mUnk_00.mComment, commentFirstLine, 0x1a);
                     commentFirstLine[13] = 0xa;
                     MIi_CpuCopy16(profile->mUnk_00.mUnk_3c, commentSecondLine, 0x1a);
                     firstChar = commentSecondLine[0];
@@ -135,12 +135,12 @@ void InitFriendInfoScene(struct Unk021229f8 *scene) {
                     if (firstChar == 0) {
                         commentFirstLine[13] = 0;
                     }
-                    func_020f1ba4(0, labelLayout, boxIds.mUnk_00[i], labelIds.mUnk_00[i], commentFirstLine);
+                    PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], commentFirstLine);
                     break;
                 case 5:
                     messages = data_02159e30->mUnk_30;
-                    func_020f1ba4(0, labelLayout, boxIds.mUnk_00[i], labelIds.mUnk_00[i],
-                                  func_020cbbe8(messages, func_020ce888(profile->mUnk_00.mUnk_08) + 0x2f45, NULL));
+                    PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i],
+                                 func_020cbbe8(messages, func_020ce888(profile->mUnk_00.mUnk_08) + 0x2f45, NULL));
                     break;
             }
         }
@@ -149,26 +149,27 @@ void InitFriendInfoScene(struct Unk021229f8 *scene) {
     for (i = 0; i < 3; i++) {
         if (dogs[i] != NULL) {
             func_020c6a7c(func_020ff0ac(), dogs[i]->mBreed, dogs[i]->mVariant, &dogIcon);
-            func_020ff5e8(2, data_02131a5c[i], i + 0xb, dogIcon.mCellLayout, dogIcon.mNceData, dogIcon.mPalette, 0, 0);
+            func_020ff5e8(2, gFriendDogCellIds[i], i + 0xb, dogIcon.mCellLayout, dogIcon.mNceData, dogIcon.mPalette, 0,
+                          0);
         }
     }
-    func_020ecdcc(&self->mUnk_64, 2, 0x2b, 0x15, 2, profile->mUnk_00.mUnk_5a, 1, 0);
-    func_020ecdcc(&self->mUnk_8c, 2, 0x2b, 0x18, 2, profile->mUnk_00.mUnk_5b, 1, 0);
+    func_020ecdcc(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mUnk_00.mBirthMonth, 1, 0);
+    func_020ecdcc(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mUnk_00.mBirthDay, 1, 0);
     func_020ecdcc(&self->mUnk_b4, 2, 0x1f, 0x1a, 5, profile->mUnk_00.mUnk_08, 1, 0);
     for (i = 0; i < 0x37; i++) {
         func_02102c14(2, (u16) i, FALSE);
     }
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x16, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
-                  "/fs_option_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x16, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     work = self;
-    work->mUnk_00 = FRIEND_INFO_STATE_BG_IN;
-    work->mUnk_04 = work->mUnk_00;
-    work->mUnk_0c = 0;
-    work->mUnk_10 = 0;
+    work->mState = FRIEND_INFO_STATE_BG_IN;
+    work->mNextState = work->mState;
+    work->mBgScrollY = 0;
+    work->mBgBlendLevel = 0;
     work->mCellShiftX = 0;
-    work->mUnk_18 = 0;
+    work->mObjBlendLevel = 0;
     work->mButtonShiftX = 0x3c000;
     UpdateFriendInfoCells(work);
     func_020f97b8();
@@ -183,7 +184,7 @@ void NopUpdateFriendInfoScene(void) {}
 
 void NopSetupFriendInfoSceneMain(void) {}
 
-void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
+void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
     s32 state;
     s16 *friendIndex;
     BOOL fadeDone;
@@ -200,28 +201,28 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
     BOOL fadeOutDone;
     struct MessageWindow *window;
 
-    scene->mUnk_00 = scene->mUnk_04;
-    state = scene->mUnk_00;
-    friendIndex = &scene->mUnk_1ca8;
+    scene->mState = scene->mNextState;
+    state = scene->mState;
+    friendIndex = &scene->mFriendIndex;
     switch (state) {
         case FRIEND_INFO_STATE_BG_IN:
             fadeDone = TRUE;
-            scene->mUnk_10 = scene->mUnk_10 + 0x1999;
-            if (scene->mUnk_10 >= 0x10000) {
-                scene->mUnk_10 = 0x10000;
+            scene->mBgBlendLevel = scene->mBgBlendLevel + 0x1999;
+            if (scene->mBgBlendLevel >= 0x10000) {
+                scene->mBgBlendLevel = 0x10000;
             } else {
                 fadeDone = FALSE;
             }
             if (fadeDone != 0) {
-                scene->mUnk_04 = FRIEND_INFO_STATE_OBJ_IN;
+                scene->mNextState = FRIEND_INFO_STATE_OBJ_IN;
             }
             break;
         case FRIEND_INFO_STATE_OBJ_IN:
             enterDone = TRUE;
-            scene->mUnk_18 = scene->mUnk_18 + 0x1999;
-            enterBlend = scene->mUnk_18;
+            scene->mObjBlendLevel = scene->mObjBlendLevel + 0x1999;
+            enterBlend = scene->mObjBlendLevel;
             if (enterBlend >= 0x10000) {
-                scene->mUnk_18 = 0x10000;
+                scene->mObjBlendLevel = 0x10000;
             } else {
                 enterDone = FALSE;
             }
@@ -233,7 +234,7 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
                 enterDone = FALSE;
             }
             if (enterDone != 0) {
-                scene->mUnk_04 = FRIEND_INFO_STATE_MAIN;
+                scene->mNextState = FRIEND_INFO_STATE_MAIN;
                 if (func_020c8cb8(&func_020cd9cc(*friendIndex)->mUnk_00.mUnk_00) != 0) {
                     func_02088e78();
                 }
@@ -243,21 +244,21 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
             if (scene->mBackPressed == 0) {
                 SetKeepTouchEnabled(TRUE);
             }
-            if (data_02159eb4->mKeepPress == 1) {
+            if (gConsole->mKeepPress == 1) {
                 scene->mBackPressed = TRUE;
             }
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPressDone == 1) {
-                scene->mUnk_04 = FRIEND_INFO_STATE_OBJ_OUT;
+                scene->mNextState = FRIEND_INFO_STATE_OBJ_OUT;
                 func_020f9800();
             } else if (console->mSubTouchEnabled != 0 && scene->mBackPressed == 0) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 rect = func_021027bc(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0 && rect == 0) {
-                    InitButton(&scene->mUnk_24, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
-                    PressButton(&scene->mUnk_24, (s16) touchX, (s16) touchY);
-                    scene->mUnk_04 = FRIEND_INFO_STATE_PRESS;
+                    InitButton(&scene->mButton, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
+                    PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                    scene->mNextState = FRIEND_INFO_STATE_PRESS;
                     SetKeepTouchEnabled(FALSE);
                     func_0208ff8c(0x2a);
                 }
@@ -265,10 +266,10 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
             break;
         case FRIEND_INFO_STATE_OBJ_OUT:
             leaveDone = TRUE;
-            scene->mUnk_18 -= 0x2aaa;
-            leaveBlend = scene->mUnk_18;
+            scene->mObjBlendLevel -= 0x2aaa;
+            leaveBlend = scene->mObjBlendLevel;
             if (leaveBlend <= 0) {
-                scene->mUnk_18 = 0;
+                scene->mObjBlendLevel = 0;
             } else {
                 leaveDone = FALSE;
             }
@@ -280,14 +281,14 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
                 leaveDone = FALSE;
             }
             if (leaveDone != 0) {
-                scene->mUnk_04 = FRIEND_INFO_STATE_BG_OUT;
+                scene->mNextState = FRIEND_INFO_STATE_BG_OUT;
             }
             break;
         case FRIEND_INFO_STATE_BG_OUT:
             fadeOutDone = TRUE;
-            scene->mUnk_10 -= 0x1999;
-            if (scene->mUnk_10 <= 0) {
-                scene->mUnk_10 = 0;
+            scene->mBgBlendLevel -= 0x1999;
+            if (scene->mBgBlendLevel <= 0) {
+                scene->mBgBlendLevel = 0;
             } else {
                 fadeOutDone = FALSE;
             }
@@ -300,20 +301,20 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
             }
             break;
         case FRIEND_INFO_STATE_PRESS:
-            if (UpdateButton(&scene->mUnk_24) != NULL) {
+            if (UpdateButton(&scene->mButton) != NULL) {
                 func_020d2c64(0xb, 0x2fa9, NULL, NULL, NULL);
-                scene->mUnk_04 = FRIEND_INFO_STATE_CONFIRM_ERASE;
+                scene->mNextState = FRIEND_INFO_STATE_CONFIRM_ERASE;
             }
             break;
         case FRIEND_INFO_STATE_CONFIRM_ERASE:
             window = gMessageWindow;
             if (window->mIsClosed != 0) {
                 if (window->mChoice != 0) {
-                    scene->mUnk_04 = FRIEND_INFO_STATE_MAIN;
+                    scene->mNextState = FRIEND_INFO_STATE_MAIN;
                     scene->mBackPressed = FALSE;
                 } else {
                     scene->mErasePending = TRUE;
-                    scene->mUnk_04 = FRIEND_INFO_STATE_OBJ_OUT;
+                    scene->mNextState = FRIEND_INFO_STATE_OBJ_OUT;
                     func_020f9800();
                 }
             }
@@ -322,22 +323,22 @@ void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene) {
     UpdateFriendInfoCells(scene);
 }
 
-void FriendInfoSceneBeforeTransfer(struct Unk021229f8 *scene) {
+void FriendInfoSceneBeforeTransfer(struct FriendInfoScene *scene) {
     s32 state;
     s32 bgBlend;
     s32 objBlend;
 
-    reg_G2S_DB_BG1OFS = 0x1ff0000 & (scene->mUnk_0c >> 0xc << 0x10);
-    state = scene->mUnk_00;
+    reg_G2S_DB_BG1OFS = 0x1ff0000 & (scene->mBgScrollY >> 0xc << 0x10);
+    state = scene->mState;
     if (state == FRIEND_INFO_STATE_BG_IN || state == FRIEND_INFO_STATE_BG_OUT) {
-        bgBlend = scene->mUnk_10 >> 0xc;
+        bgBlend = scene->mBgBlendLevel >> 0xc;
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, bgBlend, 0x10 - bgBlend);
         return;
     }
     if (state != FRIEND_INFO_STATE_OBJ_IN && state != FRIEND_INFO_STATE_OBJ_OUT) {
         return;
     }
-    objBlend = scene->mUnk_18 >> 0xc;
+    objBlend = scene->mObjBlendLevel >> 0xc;
     G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x10, 2, objBlend, 0x10 - objBlend);
 }
 
@@ -349,11 +350,11 @@ void UpdateFriendInfoSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupFriendInfoSceneLeave(void) {}
 
 void UpdateFriendInfoSceneLeave(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

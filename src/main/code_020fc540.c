@@ -66,17 +66,17 @@ void func_020fc584(struct Unk020fd7f4 *a0) {
         return;
     }
     a0->mUnk_86c = 0;
-    v2 = func_020ed624(2, 0, 0xc9, 0);
-    func_020f2664(a0->mUnk_18, 0);
+    v2 = CopyConsoleMessage(2, 0, 0xc9, 0);
+    FillObjTextBox(a0->mUnk_18, 0);
     if (v2) {
-        func_020f1ba4(0, func_02103290(2), a0->mUnk_20, 0, v2);
+        PrintTextBox(0, func_02103290(2), a0->mUnk_20, 0, v2);
     }
-    v3 = func_020ed624(2, 0, 0xc9, 1);
-    func_020f2664(a0->mUnk_1c, 0);
+    v3 = CopyConsoleMessage(2, 0, 0xc9, 1);
+    FillObjTextBox(a0->mUnk_1c, 0);
     if (v3) {
-        func_020f1ba4(0, func_02103290(2), a0->mUnk_22, 1, v3);
+        PrintTextBox(0, func_02103290(2), a0->mUnk_22, 1, v3);
     }
-    func_020f20fc(0);
+    QueueObjTextBoxUploads(0);
 }
 
 void func_020fc580(void) {}
@@ -86,7 +86,7 @@ void func_020fc574(struct Unk020fd7f4 *a0) {
 }
 
 void func_020fc568(void) {
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void func_020fc55c(struct Unk020fd7f4 *a0) {
@@ -94,5 +94,5 @@ void func_020fc55c(struct Unk020fd7f4 *a0) {
 }
 
 void func_020fc540(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

@@ -11,41 +11,41 @@
 #include "main/code_020d21e4.h"
 
 struct OptionBirthScene;
-struct Unk0211ffc0Y;
-struct Unk0211ffc0Z;
+struct OwnerIconScene;
+struct MarkerOffset;
 struct SceneHandlers;
 
-struct Unk0211ffc0Z {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct MarkerOffset {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unk0211ffc0Y {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
+struct OwnerIconScene {
+    /* 0000 */ s32 mState;
+    /* 0004 */ s32 mNextState;
     /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ struct Unk0211ffc0Z mUnk_14[8];
-    /* 0034 */ struct TouchButton mUnk_34;
-    /* 0070 */ s8 mUnk_70;
+    /* 000c */ s32 mSlideY;
+    /* 0010 */ s32 mBlendLevel;
+    /* 0014 */ struct MarkerOffset mMarkerOffsets[8];
+    /* 0034 */ struct TouchButton mButton;
+    /* 0070 */ s8 mExitButtonIndex;
     /* 0071 */ u8 pad_71[0x3];
-    /* 0074 */ struct Unk020d21e4 mUnk_74;
-    /* 00d0 */ struct DogIconImages mUnk_d0[8];
+    /* 0074 */ struct OwnerProfile mProfile;
+    /* 00d0 */ struct DogIconImages mIconImages[8];
     /* 0130 */ u8 pad_130[0x1b70];
     /* 1ca0 */ s32 mSavedChoice;
 };
 
-extern struct SceneHandlers data_0214b7e4;
-extern const u8 data_021319c4[];
-extern const u8 data_021319c8[];
-extern const u8 data_021319cc[];
-extern const u8 data_021319d4[];
-extern const u8 data_021319dc[];
-extern const u8 data_021319e4[];
+extern struct SceneHandlers gOwnerIconSceneHandlers;
+extern const u8 gOwnerIconLabelIds[];
+extern const u8 gOwnerIconBoxIds[];
+extern const u8 gOwnerIconCellIds[];
+extern const u8 gOwnerIconSlotCellIds[];
+extern const u8 gOwnerIconRectIds[];
+extern const u8 gOwnerIconSlideCellIds[];
 
-void OwnerIconSceneBeforeTransfer(struct Unk0211ffc0Y *scene);
-void UpdateOwnerIconSceneMain(struct Unk0211ffc0Y *scene);
+void OwnerIconSceneBeforeTransfer(struct OwnerIconScene *scene);
+void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene);
 void NopSetupOwnerIconSceneMain(void);
 void NopUpdateOwnerIconScene(void);
-void InitOwnerIconScene(struct Unk0211ffc0Y *scene);
+void InitOwnerIconScene(struct OwnerIconScene *scene);

@@ -45,7 +45,7 @@ BOOL LoadKeepItemIcon(void) {
     char *itemStem;
     s32 archiveId;
 
-    console = data_02159eb4;
+    console = gConsole;
     isDone = 1;
     mainLayout = &((struct Unk020edfdc *) console->mLayers)->mUnk_294;
     if (console->mKeep.mOtherButtonsHidden == 0 && (itemId = data_02159e94->mUnk_7e) >= 0) {
@@ -76,7 +76,7 @@ void func_020f45a8(struct KeepState *a0) {
 
     v1 = 0;
     if (a0->mOtherButtonsHidden != 0) {
-        if (data_02159eb4->mScene == 1) {
+        if (gConsole->mScene == 1) {
             return;
         }
         func_02102c14(1, 0x19, v1);
@@ -145,7 +145,7 @@ void func_020f45a8(struct KeepState *a0) {
     } else {
         SetButtonVisible(&a0->mUnk_e4, v7);
     }
-    if (data_02159eb4->mScene == 3) {
+    if (gConsole->mScene == 3) {
         func_02102c14(1, 0x1d, 0);
         func_02102c14(3, 0x1d, 0);
         return;
@@ -322,9 +322,9 @@ void SetupKeep(struct KeepState *keep) {
         keep->mTouchEnabled = 1;
         keep->mItemIconPending = 0;
         HideKeepCells(keep);
-        ShowKeepNumber(data_02159eb4->mMoney);
+        ShowKeepNumber(gConsole->mMoney);
         HideMoneyCounter();
-        data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+        gConsole->mKeep.mOtherButtonsHidden = 1;
         InitSlideByOffset(&keep->mSubBackSlide, 3, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
         InitSlideByOffset(&keep->mMainBackSlide, 1, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
         InitSlide(&keep->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);

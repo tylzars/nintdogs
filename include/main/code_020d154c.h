@@ -5,7 +5,7 @@
 struct SaveArea;
 struct Unk020d17a8Y;
 struct Unk020d1cdcZ;
-struct Unk020d21e4;
+struct OwnerProfile;
 
 struct Unk020d17a8Y {
     /* 0 */ const char *mUnk_00;

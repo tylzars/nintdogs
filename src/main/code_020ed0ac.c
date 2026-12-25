@@ -28,11 +28,11 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-u16 *func_020ed0ac(s32 a0, s32 a1) {
-    void *v1;
+u16 *GetTextInsertPlaceholder(s32 code, s32 a1) {
+    void *text;
 
-    v1 = L"mmmmmmmmmm";
-    switch (a0) {
+    text = L"mmmmmmmmmm";
+    switch (code) {
         default:
         case 0x30001:
         case 0x30007:
@@ -41,56 +41,56 @@ u16 *func_020ed0ac(s32 a0, s32 a1) {
         case 0x30014:
             break;
         case 0x30000:
-            v1 = L"mmmmmmmmmm";
+            text = L"mmmmmmmmmm";
             break;
         case 0x30002:
-            v1 = L"mmmmmmm";
+            text = L"mmmmmmm";
             break;
         case 0x30003:
-            v1 = L"mmmmmm";
+            text = L"mmmmmm";
             break;
         case 0x30004:
-            v1 = L"mmmmmmmmmmmmmmm";
+            text = L"mmmmmmmmmmmmmmm";
             break;
         case 0x30005:
-            v1 = L"mmmm";
+            text = L"mmmm";
             break;
         case 0x30006:
-            v1 = L"mmmmmmmmmm";
+            text = L"mmmmmmmmmm";
             break;
         case 0x30008:
-            v1 = L"444";
+            text = L"444";
             break;
         case 0x30009:
-            v1 = L"44";
+            text = L"44";
             break;
         case 0x3000b:
-            v1 = L"44";
+            text = L"44";
             break;
         case 0x3000d:
-            v1 = L"mmmmmmmmmm";
+            text = L"mmmmmmmmmm";
             break;
         case 0x3000e:
-            v1 = L"mmmmmmmm";
+            text = L"mmmmmmmm";
             break;
         case 0x3000f:
-            v1 = L"mmmmmmmmm";
+            text = L"mmmmmmmmm";
             break;
         case 0x30010:
-            v1 = L"44:44";
+            text = L"44:44";
             break;
         case 0x30011:
-            v1 = L"mm";
+            text = L"mm";
             break;
         case 0x30012:
-            v1 = L"444444444";
+            text = L"444444444";
             break;
         case 0x30013:
-            v1 = L"44";
+            text = L"44";
             break;
         case 0x30015:
-            v1 = L"mmmmmm";
+            text = L"mmmmmm";
             break;
     }
-    return v1;
+    return text;
 }

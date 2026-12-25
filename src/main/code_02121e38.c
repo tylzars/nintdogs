@@ -39,30 +39,30 @@
 #include "main/code_02121b24.h"
 #include "main/code_02121608.h"
 
-const u8 data_02131a38[16] = {4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0, 0};
-const u8 data_02131a48[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0, 0};
-struct Unk02121e38_108 gDogInfoStat3TextVariants = {{1, 2, 3, 4}};
-struct Unk02121e38_108 gDogInfoStat4TextVariants = {{1, 2, 3, 4}};
-struct Unk02121e38_109 gDogInfoStat7TextVariants = {{5, 4, 3, 2, 1}};
-struct Unk02121e38_110 gDogInfoStat3Limits = {{0x12c, 0x708, 0x270f, 0x2710}};
-struct Unk02121e38_110 gDogInfoStat4Limits = {{0x96, 0x384, 0x270f, 0x2710}};
-struct Unk02121e38_112 gDogInfoStat7Limits = {{0, 0xbb8, 0x1770, 0x2328, 0x2710}};
+const u8 gDogInfoBoxIds[16] = {4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0x11, 0, 0};
+const u8 gDogInfoLabelIds[16] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0, 0};
+struct TextVariants gDogInfoStat3TextVariants = {{1, 2, 3, 4}};
+struct TextVariants gDogInfoStat4TextVariants = {{1, 2, 3, 4}};
+struct FiveTextVariants gDogInfoStat7TextVariants = {{5, 4, 3, 2, 1}};
+struct StatLimits gDogInfoStat3Limits = {{0x12c, 0x708, 0x270f, 0x2710}};
+struct StatLimits gDogInfoStat4Limits = {{0x96, 0x384, 0x270f, 0x2710}};
+struct FiveStatLimits gDogInfoStat7Limits = {{0, 0xbb8, 0x1770, 0x2328, 0x2710}};
 
-struct SceneHandlers data_0214bad4 = {0,
-                                      'oTop',
-                                      'DInf',
-                                      InitDogInfoScene,
-                                      NopUpdateDogInfoScene,
-                                      NopSetupDogInfoSceneMain,
-                                      UpdateDogInfoSceneMain,
-                                      NopDogInfoSceneBeforeTransfer,
-                                      (s32(*)()) NopDogInfoSceneAfterTransfer,
-                                      SetupDogInfoSceneEnter,
-                                      UpdateDogInfoSceneEnter,
-                                      NopSetupDogInfoSceneLeave,
-                                      UpdateDogInfoSceneLeave};
+struct SceneHandlers gDogInfoSceneHandlers = {0,
+                                              'oTop',
+                                              'DInf',
+                                              InitDogInfoScene,
+                                              NopUpdateDogInfoScene,
+                                              NopSetupDogInfoSceneMain,
+                                              UpdateDogInfoSceneMain,
+                                              NopDogInfoSceneBeforeTransfer,
+                                              (s32(*)()) NopDogInfoSceneAfterTransfer,
+                                              SetupDogInfoSceneEnter,
+                                              UpdateDogInfoSceneEnter,
+                                              NopSetupDogInfoSceneLeave,
+                                              UpdateDogInfoSceneLeave};
 
-void InitDogInfoScene(struct Unk02121e38Z *scene) {
+void InitDogInfoScene(struct DogInfoScene *scene) {
     s32 i;
     void *dog;
     struct Unk020cf098 *record;
@@ -71,10 +71,10 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
     void *buttonImages;
     void *labelLayout;
     NNSG2dBinaryFileHeader *buttonPalette;
-    struct Unk02121e38X *request;
+    struct DogInfoRequest *request;
 
-    request = &scene->mUnk_1d00;
-    dog = func_01ffdb08((s16) request->mUnk_04);
+    request = &scene->mRequest;
+    dog = func_01ffdb08((s16) request->mDogIndex);
     record = func_0202816c(dog);
     scene->mUnk_08 = 0;
     scene->mState = 0;
@@ -90,49 +90,49 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
-    func_020f2774();
+    ResetTextBoxes();
     for (i = 0; i < 0xe; i++) {
-        func_020f2314(0, buttonImages, buttonLayout, data_02131a38[i], 0);
-        func_020f1d00(0, data_02131a38[i]);
+        FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gDogInfoBoxIds[i], 0);
+        ClearTextBoxByKey(0, gDogInfoBoxIds[i]);
         switch (i) {
             case 0:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i], record->mUnk_78);
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], record->mUnk_78);
                 break;
             case 1:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                              func_020cbbe8(data_02159e30->mUnk_24, record->mUnk_00 + 0x2396, NULL));
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                             func_020cbbe8(data_02159e30->mUnk_24, record->mUnk_00 + 0x2396, NULL));
                 break;
             case 2:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                              func_020cbbe8(data_02159e30->mUnk_0c, 0xf5b, 0));
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf5b, 0));
                 break;
             case 3:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                              func_020cbbe8(data_02159e30->mUnk_0c, 0xf5c, 0));
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf5c, 0));
                 break;
             case 4:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                              func_020cbbe8(data_02159e30->mUnk_0c, 0xf3e, 0));
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf3e, 0));
                 break;
             case 5:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                              func_020cbbe8(data_02159e30->mUnk_0c, 0xf3d, 0));
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf3d, 0));
                 break;
             case 6:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                              func_020cbbe8(data_02159e30->mUnk_0c, 0xf46, 0));
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf46, 0));
                 break;
             case 7:
                 if (func_020d0298(record) != 0) {
-                    struct Unk020d21e4 profile;
+                    struct OwnerProfile profile;
 
                     func_020cf170(&profile);
-                    func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i], profile.mUnk_0c);
+                    PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], profile.mNickName);
                 } else {
-                    struct Unk020cf000 *owner = func_020cf098(record);
+                    struct FriendProfile *owner = func_020cf098(record);
 
                     if (owner != NULL) {
-                        func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i], owner->mUnk_00.mUnk_0c);
+                        PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], owner->mUnk_00.mNickName);
                     }
                 }
                 break;
@@ -151,9 +151,9 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
                     tens = 5;
                     ones = 9;
                 }
-                func_020ecffc(quotient, digits[0]);
-                func_020ecffc(tens, digits[1]);
-                func_020ecffc(ones, digits[2]);
+                FormatDecimal(quotient, digits[0]);
+                FormatDecimal(tens, digits[1]);
+                FormatDecimal(ones, digits[2]);
                 for (k = 0; digits[0][k] != 0; k++) {
                     timeText[length] = digits[0][k];
                     length++;
@@ -169,12 +169,12 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
                     length++;
                 }
                 timeText[length] = 0;
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i], timeText);
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], timeText);
                 break;
             }
             case 9: {
-                struct Unk02121e38_112 limits7 = gDogInfoStat7Limits;
-                struct Unk02121e38_109 variants7 = gDogInfoStat7TextVariants;
+                struct FiveStatLimits limits7 = gDogInfoStat7Limits;
+                struct FiveTextVariants variants7 = gDogInfoStat7TextVariants;
                 u16 text[102];
                 s32 j;
                 s32 k;
@@ -183,8 +183,8 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
                 s32 stat = func_02027f68(dog, 7);
 
                 for (j = 0; j < 5; j++) {
-                    if (stat <= limits7.mUnk_00[j]) {
-                        message = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3e, variants7.mUnk_00[j]);
+                    if (stat <= limits7.mLimits[j]) {
+                        message = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3e, variants7.mVariants[j]);
                         k = 0;
                         length = 0;
                         while (message[k] != 0) {
@@ -204,22 +204,22 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
                             length++;
                         }
                         text[length] = 0;
-                        func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i], text);
+                        PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], text);
                         j = 5;
                     }
                 }
                 break;
             }
             case 10: {
-                struct Unk02121e38_110 limits3 = gDogInfoStat3Limits;
-                struct Unk02121e38_108 variants3 = gDogInfoStat3TextVariants;
+                struct StatLimits limits3 = gDogInfoStat3Limits;
+                struct TextVariants variants3 = gDogInfoStat3TextVariants;
                 s32 j;
                 s32 stat = func_02027f68(dog, 3);
 
                 for (j = 0; j < 4; j++) {
-                    if (stat <= limits3.mUnk_00[j]) {
-                        func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                                      func_020cbbe8(data_02159e30->mUnk_0c, 0xf3d, variants3.mUnk_00[j]));
+                    if (stat <= limits3.mLimits[j]) {
+                        PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                                     func_020cbbe8(data_02159e30->mUnk_0c, 0xf3d, variants3.mVariants[j]));
                         j = 4;
                     }
                 }
@@ -230,24 +230,24 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
                     struct Unk020cb9f8 *messages = data_02159e30->mUnk_10;
                     struct ItemEntry *item = func_020ff59c(0, record->mUnk_70);
 
-                    func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                                  func_020cbbe8(messages, item->mUnk_06, NULL));
+                    PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                                 func_020cbbe8(messages, item->mMessageId, NULL));
                 }
                 break;
             case 12:
-                func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                              func_020cbbe8(data_02159e30->mUnk_0c, 0xf40, 0));
+                PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf40, 0));
                 break;
             case 13: {
-                struct Unk02121e38_110 limits4 = gDogInfoStat4Limits;
-                struct Unk02121e38_108 variants4 = gDogInfoStat4TextVariants;
+                struct StatLimits limits4 = gDogInfoStat4Limits;
+                struct TextVariants variants4 = gDogInfoStat4TextVariants;
                 s32 j;
                 s32 stat = func_02027f68(dog, 4);
 
                 for (j = 0; j < 4; j++) {
-                    if (stat <= limits4.mUnk_00[j]) {
-                        func_020f1ba4(0, labelLayout, data_02131a38[i], data_02131a48[i],
-                                      func_020cbbe8(data_02159e30->mUnk_0c, 0xf40, variants4.mUnk_00[j]));
+                    if (stat <= limits4.mLimits[j]) {
+                        PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
+                                     func_020cbbe8(data_02159e30->mUnk_0c, 0xf40, variants4.mVariants[j]));
                         j = 4;
                     }
                 }
@@ -255,9 +255,9 @@ void InitDogInfoScene(struct Unk02121e38Z *scene) {
             }
         }
     }
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x40, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x40, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
     if (func_020280f0(dog) == 0) {
         func_02102c14(2, 2, 0);
     } else {

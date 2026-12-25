@@ -114,11 +114,11 @@ s32 func_020cdf30(void) {
     return v1;
 }
 
-void func_020cdee8(struct Unk020cdee8 *a0, struct Unk020cf098 *a1) {
+void func_020cdee8(struct FriendDog *a0, struct Unk020cf098 *a1) {
     a0->mBreed = a1->mUnk_00;
     a0->mVariant = a1->mUnk_02;
     a0->mMarkKind = a1->mUnk_03;
-    MIi_CpuCopy16(a1->mUnk_78, a0->mUnk_04, 0x10);
+    MIi_CpuCopy16(a1->mUnk_78, a0->mName, 0x10);
 }
 
 static inline void func_020cd9f0_inline3(u8 *a0, struct RTCDate *a1, struct RTCTime *a2) {
@@ -130,7 +130,7 @@ static inline void func_020cd9f0_inline3(u8 *a0, struct RTCDate *a1, struct RTCT
     a0[0] = a2->mSecond;
 }
 
-static inline void func_020cd9f0_inline(struct Unk020cf000 *a0, struct Unk020cf000 *a1) {
+static inline void func_020cd9f0_inline(struct FriendProfile *a0, struct FriendProfile *a1) {
     s16 v1;
 
     if (a0->mUnk_00.mUnk_00.mUnk_00 == a1->mUnk_00.mUnk_00.mUnk_00 &&
@@ -152,7 +152,7 @@ static inline void func_020cd9f0_inline(struct Unk020cf000 *a0, struct Unk020cf0
     }
 }
 
-static inline s32 func_020cd9f0_inline2(struct Unk020cf000 *a0) {
+static inline s32 func_020cd9f0_inline2(struct FriendProfile *a0) {
     s32 v1;
 
     v1 = 1;
@@ -162,14 +162,14 @@ static inline s32 func_020cd9f0_inline2(struct Unk020cf000 *a0) {
     return v1;
 }
 
-void func_020cd9f0(struct Unk020cf000 *a0) {
+void func_020cd9f0(struct FriendProfile *a0) {
     s16 v1;
     s16 v4;
     s16 v2;
     struct Unk020cd974 *v3;
     s16 v6;
-    struct Unk020cf000 *v5;
-    struct Unk020cf000 *v7;
+    struct FriendProfile *v5;
+    struct FriendProfile *v7;
     struct Unk020d0668 b4;
 
     v1 = -1;

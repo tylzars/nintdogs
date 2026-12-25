@@ -65,7 +65,7 @@ void QueueHomeClockImages(void) {
             func_020ff5e8(2, cell, func_02102cd0(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1, 1);
         }
     }
-    v5 = &data_02159eb4->mClock3d;
+    v5 = &gConsole->mClock3d;
     v6 = func_02006b68(v5->mPalette);
     if (func_020fc51c() != 0) {
         v11 = func_02102cd0(2, 0x10);
@@ -123,7 +123,7 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
                 StartSlideIn(&home->mUnk_294);
                 StartSlideIn(&home->mUnk_2b4);
                 StartSlideIn(&home->mUnk_2d4);
-                data_02159eb4->mKeep.mOtherButtonsHidden = 0;
+                gConsole->mKeep.mOtherButtonsHidden = 0;
                 func_020f9734();
                 break;
         }
@@ -134,10 +134,10 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
         SetButtonVisible(&home->mUnk_18, 0);
     }
     if (level == 2) {
-        data_02159eb4->mKeep.mOtherButtonsHidden = 0;
+        gConsole->mKeep.mOtherButtonsHidden = 0;
         func_02102c14(2, 0x11, 1);
     } else {
-        data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+        gConsole->mKeep.mOtherButtonsHidden = 1;
         func_02102c14(2, 0x11, 0);
     }
     if (level == 2) {
@@ -255,24 +255,24 @@ void InitHomeButtons(struct HomeScene *home) {
 
 void UpdateHomeButtons(struct HomeScene *home) {
     if (UpdateButton(&home->mUnk_18)) {
-        data_02159eb4->mHomeChoice = 3;
+        gConsole->mHomeChoice = 3;
     }
     if (UpdateButton(&home->mUnk_54)) {
-        data_02159eb4->mHomeChoice = 2;
+        gConsole->mHomeChoice = 2;
     }
     if (UpdateButton(&home->mUnk_90)) {
-        data_02159eb4->mHomeChoice = 1;
+        gConsole->mHomeChoice = 1;
     }
     UpdateButton(&home->mDogSelectButtons[0]);
     UpdateButton(&home->mDogSelectButtons[1]);
     UpdateButton(&home->mDogSelectButtons[2]);
     if (UpdateButton(&home->mUnk_180[0])) {
-        data_02159eb4->mHomeChoice = 4;
+        gConsole->mHomeChoice = 4;
     }
     if (UpdateButton(&home->mUnk_180[1])) {
-        data_02159eb4->mHomeChoice = 5;
+        gConsole->mHomeChoice = 5;
     }
     if (UpdateButton(&home->mUnk_180[2])) {
-        data_02159eb4->mHomeChoice = 6;
+        gConsole->mHomeChoice = 6;
     }
 }

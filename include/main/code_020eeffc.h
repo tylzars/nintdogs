@@ -2,45 +2,45 @@
 
 #include "types.h"
 
-void func_020ef114(void);
-void func_020ef110(void);
-struct Unk020efe44;
-void func_020ef098(struct Unk020efe44 *a0);
-void func_020ef060(struct Unk020efe44 *a0);
-void func_020ef03c(struct Unk020efe44 *a0);
-void func_020eeffc(struct Unk020efe44 *a0);
+void NopMapSceneBeforeTransfer(void);
+void NopMapSceneAfterTransfer(void);
+struct MenuScene;
+void SetupMapSceneEnter(struct MenuScene *frames);
+void UpdateMapSceneEnter(struct MenuScene *frames);
+void SetupMapSceneLeave(struct MenuScene *frames);
+void UpdateMapSceneLeave(struct MenuScene *frames);
 
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk020efc00B;
-struct Unk021448c8;
+struct ButtonCellPair;
+struct MapLabel;
 struct SceneHandlers;
 
-struct Unk020efc00B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct ButtonCellPair {
+    /* 0 */ u16 mFirstCellId;
+    /* 2 */ u16 mSecondCellId;
 };
 
-struct Unk021448c8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ u16 mUnk_08;
+struct MapLabel {
+    /* 0 */ s32 mCellEntry;
+    /* 4 */ s32 mLabelIndex;
+    /* 8 */ u16 mMessageId;
     /* a */ u8 pad_0a[0x2];
 };
 
-extern u16 data_02144874[];
-extern u16 data_02144878[];
-extern u16 data_0214487c[];
-extern u16 data_02144880[];
-extern u16 data_02144884[];
-extern u16 data_02144888[];
-extern struct Unk021448c8 data_021448c8[];
-extern struct SceneHandlers data_02144894;
+extern u16 gMapButtonCells4[];
+extern u16 gMapButtonCells1[];
+extern u16 gMapButtonCells0[];
+extern u16 gMapButtonCells3[];
+extern u16 gMapButtonCells2[];
+extern u16 gMapAllButtonCells[];
+extern struct MapLabel gMapLabels[];
+extern struct SceneHandlers gMapSceneHandlers;
 
-void func_020ef118(struct Unk020efe44 *a0);
-void func_020ef498(void);
-void func_020ef4f4(void);
-void func_020ef4f8(void);
-void func_020ef4fc(struct Unk020efe44 *a0);
+void UpdateMapSceneMain(struct MenuScene *work);
+void ResetMapSceneButtons(void);
+void NopSetupMapSceneMain(void);
+void NopUpdateMapScene(void);
+void InitMapScene(struct MenuScene *work);

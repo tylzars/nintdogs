@@ -97,232 +97,232 @@
 #include "main/code_0210531c.h"
 #include "main/data_02145ac8.h"
 
-u16 data_02144874[2] = {4, 0xffff};
-u16 data_02144878[2] = {1, 0xffff};
-u16 data_02144884[2] = {2, 0xffff};
-u16 data_02144880[2] = {3, 0xffff};
-u16 data_0214487c[2] = {0, 0xffff};
-u16 data_02144888[6] = {0, 1, 2, 3, 4, 0xffff};
-struct Unk021448c8 data_021448c8[5] = {{9, 4, 0x580}, {8, 3, 0x581}, {7, 2, 0x582}, {6, 1, 0x583}, {5, 0, 0x584}};
+u16 gMapButtonCells4[2] = {4, 0xffff};
+u16 gMapButtonCells1[2] = {1, 0xffff};
+u16 gMapButtonCells2[2] = {2, 0xffff};
+u16 gMapButtonCells3[2] = {3, 0xffff};
+u16 gMapButtonCells0[2] = {0, 0xffff};
+u16 gMapAllButtonCells[6] = {0, 1, 2, 3, 4, 0xffff};
+struct MapLabel gMapLabels[5] = {{9, 4, 0x580}, {8, 3, 0x581}, {7, 2, 0x582}, {6, 1, 0x583}, {5, 0, 0x584}};
 
-struct SceneHandlers data_02144894 = {0,
-                                      '----',
-                                      'Map-',
-                                      func_020ef4fc,
-                                      func_020ef4f8,
-                                      func_020ef4f4,
-                                      func_020ef118,
-                                      func_020ef114,
-                                      (s32(*)()) func_020ef110,
-                                      func_020ef098,
-                                      func_020ef060,
-                                      func_020ef03c,
-                                      func_020eeffc};
+struct SceneHandlers gMapSceneHandlers = {0,
+                                          '----',
+                                          'Map-',
+                                          InitMapScene,
+                                          NopUpdateMapScene,
+                                          NopSetupMapSceneMain,
+                                          UpdateMapSceneMain,
+                                          NopMapSceneBeforeTransfer,
+                                          (s32(*)()) NopMapSceneAfterTransfer,
+                                          SetupMapSceneEnter,
+                                          UpdateMapSceneEnter,
+                                          SetupMapSceneLeave,
+                                          UpdateMapSceneLeave};
 
-static inline void func_020ef118_inline(struct Unk020efe44 *a0, struct TouchButton *a1) {
-    if (a1 != &a0->mUnk_04) {
-        DisableButton(&a0->mUnk_04);
+static inline void DisableOtherMapButtons(struct MenuScene *scene, struct TouchButton *pressed) {
+    if (pressed != &scene->mButton0) {
+        DisableButton(&scene->mButton0);
     }
-    if (a1 != &a0->mUnk_40) {
-        DisableButton(&a0->mUnk_40);
+    if (pressed != &scene->mButton1) {
+        DisableButton(&scene->mButton1);
     }
-    if (a1 != &a0->mUnk_7c) {
-        DisableButton(&a0->mUnk_7c);
+    if (pressed != &scene->mButton2) {
+        DisableButton(&scene->mButton2);
     }
-    if (a1 != &a0->mUnk_b8) {
-        DisableButton(&a0->mUnk_b8);
+    if (pressed != &scene->mButton3) {
+        DisableButton(&scene->mButton3);
     }
-    if (a1 != &a0->mUnk_f4) {
-        DisableButton(&a0->mUnk_f4);
+    if (pressed != &scene->mButton4) {
+        DisableButton(&scene->mButton4);
     }
 }
 
-void func_020ef4fc(struct Unk020efe44 *a0) {
-    struct Unk020efe44 *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    void *v4;
-    void *v5;
-    NNSG2dBinaryFileHeader *v6;
-    s32 v7;
-    struct Unk021448c8 *v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v17;
-    void *v18;
+void InitMapScene(struct MenuScene *work) {
+    struct MenuScene *scene;
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    void *labelLayout;
+    void *cells;
+    NNSG2dBinaryFileHeader *palette;
+    s32 i;
+    struct MapLabel *label;
+    s32 labelLayer;
+    s32 unused1;
+    s32 unused2;
+    s32 fillColor;
+    s32 paletteLayer;
+    s32 boxPalette;
+    s32 layer;
+    s32 boxIndex;
+    void *message;
 
-    v1 = a0;
+    scene = work;
     func_020ff1b4(0x2b);
-    v2 = func_020ff0dc(0x2b, "/ht_map_00.bnbl");
-    v3 = func_020ff0dc(0x2b, "/ht_map_00.bncl");
-    v4 = func_020ff0dc(0x2b, "/ht_map_00.bnll");
-    v5 = func_020ff0dc(0x2b, "/ht_map_obj_00.nce.bncd");
-    v6 = func_020ff0dc(0x2b, "/ht_map_obj_00.NCLR");
-    func_0210350c(2, v2);
-    func_02103540(2, v3);
-    func_021034d8(2, v4);
-    func_0210334c(2, v5);
-    func_021032f0(2, v6);
-    func_020ed59c(2, 0, 0);
-    func_020f2774();
-    v7 = 0;
-    v8 = data_021448c8;
-    v9 = 0;
-    v10 = 0;
-    v11 = 0;
-    v12 = 0;
-    v13 = 0;
-    v14 = 0xe;
+    rects = func_020ff0dc(0x2b, "/ht_map_00.bnbl");
+    cellLayout = func_020ff0dc(0x2b, "/ht_map_00.bncl");
+    labelLayout = func_020ff0dc(0x2b, "/ht_map_00.bnll");
+    cells = func_020ff0dc(0x2b, "/ht_map_obj_00.nce.bncd");
+    palette = func_020ff0dc(0x2b, "/ht_map_obj_00.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, cells);
+    func_021032f0(2, palette);
+    SetConsoleMessageFile(2, 0, 0);
+    ResetTextBoxes();
+    i = 0;
+    label = gMapLabels;
+    labelLayer = 0;
+    unused1 = 0;
+    unused2 = 0;
+    fillColor = 0;
+    paletteLayer = 0;
+    boxPalette = 0xe;
     do {
-        v15 = 0;
-        v17 = func_020f2314(v15, v5, v3, v8->mUnk_00, v15);
-        v18 = func_020ed624(2, 0, v8->mUnk_08, 0);
-        func_020f2664(v17, v12);
-        func_020f2254(v13, v17, v14);
-        if (v18) {
-            func_020f1ba4(v9, v4, v8->mUnk_00, v8->mUnk_04, v18);
+        layer = 0;
+        boxIndex = FindOrCreateObjTextBox(layer, cells, cellLayout, label->mCellEntry, layer);
+        message = CopyConsoleMessage(2, 0, label->mMessageId, 0);
+        FillObjTextBox(boxIndex, fillColor);
+        SetObjTextBoxPalette(paletteLayer, boxIndex, boxPalette);
+        if (message) {
+            PrintTextBox(labelLayer, labelLayout, label->mCellEntry, label->mLabelIndex, message);
         }
-        v7++;
-        v8++;
-    } while (v7 < 5);
+        i++;
+        label++;
+    } while (i < 5);
     func_02102608(2, 2);
     ShowMoneyCounter();
-    func_02102bc0(2, data_02144888, 0);
-    InitButton(&v1->mUnk_04, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&v1->mUnk_40, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&v1->mUnk_7c, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&v1->mUnk_b8, 2, 0, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    InitButton(&v1->mUnk_f4, 2, 4, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    func_02102bc0(2, gMapAllButtonCells, 0);
+    InitButton(&scene->mButton0, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&scene->mButton1, 2, 3, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&scene->mButton2, 2, 2, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&scene->mButton3, 2, 0, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
+    InitButton(&scene->mButton4, 2, 4, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
 }
 
-void func_020ef4f8(void) {}
+void NopUpdateMapScene(void) {}
 
-void func_020ef4f4(void) {}
+void NopSetupMapSceneMain(void) {}
 
-static inline struct Unk020efe44 *func_020ef498_inline(struct Console *a0) {
-    return (struct Unk020efe44 *) a0->mSceneWork;
+static inline struct MenuScene *GetMapScene(struct Console *console) {
+    return (struct MenuScene *) console->mSceneWork;
 }
 
-void func_020ef498(void) {
-    struct Console *v1;
-    struct Unk020efe44 *v2;
+void ResetMapSceneButtons(void) {
+    struct Console *console;
+    struct MenuScene *scene;
 
-    v1 = data_02159eb4;
-    if (v1->mScene != 6) {
+    console = gConsole;
+    if (console->mScene != 6) {
         return;
     }
-    v2 = func_020ef498_inline(v1);
-    ResetButton(&v2->mUnk_04);
-    ResetButton(&v2->mUnk_40);
-    ResetButton(&v2->mUnk_7c);
-    ResetButton(&v2->mUnk_b8);
-    ResetButton(&v2->mUnk_f4);
+    scene = GetMapScene(console);
+    ResetButton(&scene->mButton0);
+    ResetButton(&scene->mButton1);
+    ResetButton(&scene->mButton2);
+    ResetButton(&scene->mButton3);
+    ResetButton(&scene->mButton4);
     SetKeepTouchEnabled(1);
 }
 
-static inline s16 func_020ef118_inline2(s32 a0) {
-    return a0;
+static inline s16 NarrowToS16(s32 value) {
+    return value;
 }
 
-void func_020ef118(struct Unk020efe44 *a0) {
-    struct Unk020efe44 *v1;
-    s16 v2;
-    s16 v3;
+void UpdateMapSceneMain(struct MenuScene *work) {
+    struct MenuScene *scene;
+    s16 touchX;
+    s16 touchY;
 
-    v1 = a0;
-    if (data_02159eb4->mKeepPress == 1) {
-        DisableButton(&v1->mUnk_04);
-        DisableButton(&v1->mUnk_40);
-        DisableButton(&v1->mUnk_7c);
-        DisableButton(&v1->mUnk_b8);
-        DisableButton(&v1->mUnk_f4);
-    } else if (data_02159eb4->mSubTouchEnabled != 0) {
+    scene = work;
+    if (gConsole->mKeepPress == 1) {
+        DisableButton(&scene->mButton0);
+        DisableButton(&scene->mButton1);
+        DisableButton(&scene->mButton2);
+        DisableButton(&scene->mButton3);
+        DisableButton(&scene->mButton4);
+    } else if (gConsole->mSubTouchEnabled != 0) {
         if ((gTouchState.mFlags & 2) != 0) {
-            v2 = func_020ef118_inline2(gTouchState.mX);
-            v3 = func_020ef118_inline2(gTouchState.mY);
-            switch (func_021027bc(2, v2, v3)) {
+            touchX = NarrowToS16(gTouchState.mX);
+            touchY = NarrowToS16(gTouchState.mY);
+            switch (func_021027bc(2, touchX, touchY)) {
                 case 1:
-                    if (PressButton(&v1->mUnk_04, v2, v3) != 0) {
-                        func_02102bc0(2, data_02144878, 1);
+                    if (PressButton(&scene->mButton0, touchX, touchY) != 0) {
+                        func_02102bc0(2, gMapButtonCells1, 1);
                         func_020f4e00();
-                        func_020ef118_inline(v1, &v1->mUnk_04);
+                        DisableOtherMapButtons(scene, &scene->mButton0);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 3:
-                    if (PressButton(&v1->mUnk_40, v2, v3) != 0) {
-                        func_02102bc0(2, data_02144880, 1);
+                    if (PressButton(&scene->mButton1, touchX, touchY) != 0) {
+                        func_02102bc0(2, gMapButtonCells3, 1);
                         func_020f4e00();
-                        func_020ef118_inline(v1, &v1->mUnk_40);
+                        DisableOtherMapButtons(scene, &scene->mButton1);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 2:
-                    if (PressButton(&v1->mUnk_7c, v2, v3) != 0) {
-                        func_02102bc0(2, data_02144884, 1);
+                    if (PressButton(&scene->mButton2, touchX, touchY) != 0) {
+                        func_02102bc0(2, gMapButtonCells2, 1);
                         func_020f4e00();
-                        func_020ef118_inline(v1, &v1->mUnk_7c);
+                        DisableOtherMapButtons(scene, &scene->mButton2);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 0:
-                    if (PressButton(&v1->mUnk_b8, v2, v3) != 0) {
-                        func_02102bc0(2, data_0214487c, 1);
+                    if (PressButton(&scene->mButton3, touchX, touchY) != 0) {
+                        func_02102bc0(2, gMapButtonCells0, 1);
                         func_020f4e00();
-                        func_020ef118_inline(v1, &v1->mUnk_b8);
+                        DisableOtherMapButtons(scene, &scene->mButton3);
                         SetKeepTouchEnabled(0);
                     }
                     break;
                 case 4:
-                    if (PressButton(&v1->mUnk_f4, v2, v3) != 0) {
-                        func_02102bc0(2, data_02144874, 1);
+                    if (PressButton(&scene->mButton4, touchX, touchY) != 0) {
+                        func_02102bc0(2, gMapButtonCells4, 1);
                         func_020f4e00();
-                        func_020ef118_inline(v1, &v1->mUnk_f4);
+                        DisableOtherMapButtons(scene, &scene->mButton4);
                         SetKeepTouchEnabled(0);
                     }
                     break;
             }
         }
     }
-    func_020ef7b8(a0);
+    UpdateMapSceneButtons(work);
 }
 
-void func_020ef114(void) {}
+void NopMapSceneBeforeTransfer(void) {}
 
-void func_020ef110(void) {}
+void NopMapSceneAfterTransfer(void) {}
 
-void func_020ef098(struct Unk020efe44 *a0) {
-    a0->mUnk_00 = 0;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
+void SetupMapSceneEnter(struct MenuScene *frames) {
+    frames->mStateFrames = 0;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
     func_020f4b0c();
     func_02003d80(0x10);
 }
 
-void func_020ef060(struct Unk020efe44 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+void UpdateMapSceneEnter(struct MenuScene *frames) {
+    frames->mStateFrames = frames->mStateFrames + 1;
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
-void func_020ef03c(struct Unk020efe44 *a0) {
+void SetupMapSceneLeave(struct MenuScene *frames) {
     func_02101fd8();
-    a0->mUnk_00 = 0;
+    frames->mStateFrames = 0;
     func_02003c00(0x10);
 }
 
-void func_020eeffc(struct Unk020efe44 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+void UpdateMapSceneLeave(struct MenuScene *frames) {
+    frames->mStateFrames = frames->mStateFrames + 1;
     if (func_02003a34()) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }
 

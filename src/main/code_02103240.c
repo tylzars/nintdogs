@@ -34,14 +34,14 @@ void func_02103614(s32 a0) {
     volatile u16 b0;
 
     b0 = 0;
-    MIi_CpuClear16(b0, &data_02159eb4->mLayers[a0], sizeof(struct CellLayer));
+    MIi_CpuClear16(b0, &gConsole->mLayers[a0], sizeof(struct CellLayer));
 }
 
 void func_02103540(s32 a0, void *a1) {
     struct CellLayer *v1;
     u16 v2;
 
-    v1 = &data_02159eb4->mLayers[a0];
+    v1 = &gConsole->mLayers[a0];
     if (a1 == 0) {
         v1->mCellLayout = 0;
         v1->mTransferPending = 0;
@@ -54,14 +54,14 @@ void func_02103540(s32 a0, void *a1) {
     v1->mCellCount = v1->mCellLayout->mUnk_06;
     v1->mImageCount = func_02102f08(v1);
     for (v2 = 0; v2 < (u32) v1->mCellCount; v2++) {
-        data_02159eb4->mCellStates[a0][v2].mVisible = 1;
+        gConsole->mCellStates[a0][v2].mVisible = 1;
     }
 }
 
 void func_0210350c(s32 a0, void *a1) {
     struct CellLayer *v1;
 
-    v1 = &data_02159eb4->mLayers[a0];
+    v1 = &gConsole->mLayers[a0];
     if (a1 == 0) {
         v1->mRects = 0;
     } else {
@@ -72,7 +72,7 @@ void func_0210350c(s32 a0, void *a1) {
 void func_021034d8(s32 a0, void *a1) {
     struct CellLayer *v1;
 
-    v1 = &data_02159eb4->mLayers[a0];
+    v1 = &gConsole->mLayers[a0];
     if (a1 == 0) {
         v1->mLabelLayout = 0;
     } else {
@@ -88,11 +88,11 @@ void func_0210334c(s32 a0, void *a1) {
     s32 v7;
     s32 v6;
     u32 v4;
-    struct Unk02102d24W *v8;
+    struct ObjRecord *v8;
     s32 v9;
     s32 v10;
 
-    v1 = &data_02159eb4->mLayers[a0];
+    v1 = &gConsole->mLayers[a0];
     if (a1 == 0) {
         v1->mImages = 0;
         v1->mChars = 0;
@@ -108,17 +108,16 @@ void func_0210334c(s32 a0, void *a1) {
         return;
     }
     for (v2 = 0; v2 < v1->mCellCount; v2++) {
-        v3 = &data_02159eb4->mLayers[a0];
-        v4 = (u32) (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(v3->mImages,
-                                                                       v3->mCellLayout->mUnk_08[v2].mUnk_04))
-                        ->mUnk_04
+        v3 = &gConsole->mLayers[a0];
+        v4 = (u32) (((struct ObjRecord *) GetLayoutEntryFirstRecord(v3->mImages, v3->mCellLayout->mUnk_08[v2].mUnk_04))
+                        ->mAttr2
                     << 0x10) >>
              0x1c;
         if (v4 <= 1) {
-            v5 = &data_02159eb4->mLayers[a0];
+            v5 = &gConsole->mLayers[a0];
             v6 = v5->mCellLayout->mUnk_08[v2].mUnk_04;
             v7 = GetLayoutEntryRecordCount(v5->mImages, v6);
-            v3 = &data_02159eb4->mLayers[a0];
+            v3 = &gConsole->mLayers[a0];
             v8 = GetLayoutEntryFirstRecord(v3->mImages, v6);
             v9 = 0;
             if (v7 > 0) {
@@ -126,7 +125,7 @@ void func_0210334c(s32 a0, void *a1) {
                 v10 <<= 0xc;
                 do {
                     v9++;
-                    v8->mUnk_04 = ComputeCellPaletteAttr(v10, v8);
+                    v8->mAttr2 = ComputeCellPaletteAttr(v10, v8);
                     v8++;
                 } while (v9 < v7);
             }
@@ -137,7 +136,7 @@ void func_0210334c(s32 a0, void *a1) {
 s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {
     struct CellLayer *v1;
 
-    v1 = &data_02159eb4->mLayers[a0];
+    v1 = &gConsole->mLayers[a0];
     if (a1 != 0) {
         v1->mPalette = func_02006b68(a1)->mRawData;
         v1->mTransferPending = 1;
@@ -149,21 +148,21 @@ s32 func_021032f0(s32 a0, NNSG2dBinaryFileHeader *a1) {
 }
 
 struct Unk020fbde0 *func_021032d0(s32 a0) {
-    return data_02159eb4->mLayers[a0].mCellLayout;
+    return gConsole->mLayers[a0].mCellLayout;
 }
 
 Unk02085d14 *func_021032b0(s32 a0) {
-    return data_02159eb4->mLayers[a0].mImages;
+    return gConsole->mLayers[a0].mImages;
 }
 
 struct Unk02085ce8 *func_02103290(s32 a0) {
-    return data_02159eb4->mLayers[a0].mLabelLayout;
+    return gConsole->mLayers[a0].mLabelLayout;
 }
 
 s32 func_02103268(s32 a0, s32 a1) {
-    return data_02159eb4->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_04;
+    return gConsole->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_04;
 }
 
 void func_02103240(s32 a0, s32 a1, s32 a2) {
-    data_02159eb4->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_04 = a2;
+    gConsole->mLayers[a0].mCellLayout->mUnk_08[a1].mUnk_04 = a2;
 }

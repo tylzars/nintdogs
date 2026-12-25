@@ -6,48 +6,48 @@
 struct Unk0207d42cB;
 struct MessageWindow;
 struct SaveArea;
-struct Unk020d21e4;
+struct OwnerProfile;
 struct Unk020d2394Y;
 struct Unk020cf098;
-struct Unk020d25acZ;
-struct Unk02130ea4;
+struct SaveEntry;
+struct OverlayEntry;
 struct Unk02085e88;
 
-struct Unk020d21e4 {
+struct OwnerProfile {
     union {
         /* 00 */ struct Unk020c8d14 mUnk_00;
         /* 00 */ u8 mUnk_00B[8];
     };
     /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c[11];
+    /* 0c */ u16 mNickName[11];
     union {
-        /* 22 */ u16 mUnk_22[27];
+        /* 22 */ u16 mComment[27];
         struct {
             /* 22 */ u16 pad_22[13];
             /* 3c */ u16 mUnk_3c[13];
         };
     };
     union {
-        /* 58 */ u16 mUnk_58;
+        /* 58 */ u16 mIconNo;
         /* 58 */ s16 mUnk_58B;
     };
-    /* 5a */ u8 mUnk_5a;
-    /* 5b */ u8 mUnk_5b;
+    /* 5a */ u8 mBirthMonth;
+    /* 5b */ u8 mBirthDay;
 };
 
-struct Unk020cdee8 {
+struct FriendDog {
     /* 00 */ u16 mBreed;
     /* 02 */ u8 mVariant;
     /* 03 */ u8 mMarkKind;
-    /* 04 */ u16 mUnk_04[8];
+    /* 04 */ u16 mName[8];
 };
 
-struct Unk020cf000 {
-    /* 00 */ struct Unk020d21e4 mUnk_00;
+struct FriendProfile {
+    /* 00 */ struct OwnerProfile mUnk_00;
     /* 5c */ u16 mUnk_5c;
     /* 5e */ u16 mUnk_5e;
     /* 60 */ u8 mUnk_60[0x8];
-    /* 68 */ struct Unk020cdee8 mUnk_68[3];
+    /* 68 */ struct FriendDog mUnk_68[3];
 };
 
 struct Unk020d2394Y {
@@ -56,28 +56,28 @@ struct Unk020d2394Y {
     /* a */ u8 pad_0a[0x2];
 };
 
-struct Unk020d25acZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+struct SaveEntry {
+    /* 00 */ s32 mOffset;
+    /* 04 */ void *mData;
+    /* 08 */ void *mMirrorData;
+    /* 0c */ s32 mSize;
+    /* 10 */ s32 mHasChecksum;
 };
 
-struct Unk02130ea4 {
-    /* 0 */ s32 mUnk_00;
+struct OverlayEntry {
+    /* 0 */ s32 mOverlayId;
     /* 4 */ s32 (*mUnk_04)();
 };
 
-extern const struct Unk02130ea4 data_02130ea4[30];
-extern s32 data_02143c58;
+extern const struct OverlayEntry gOverlayEntries[30];
+extern s32 gLoadedOverlayIndex;
 extern char *data_02143c64[2];
 extern char *data_02143c6c[2];
 extern char *data_02143c74[2];
 extern struct Unk02085e88 *data_02159e5c;
 extern s32 data_02159e60;
 
-void func_020d21e4(struct Unk020d21e4 *a0);
+void func_020d21e4(struct OwnerProfile *a0);
 void func_020d2394(struct Unk020cf098 *a0, s32 *a1, s32 a2);
 s32 func_020d25ac(s32 a0);
 void func_020d28b0(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4);

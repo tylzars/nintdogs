@@ -20,11 +20,11 @@
 const s32 data_02130e14[15] = {0x63,   0x12b,  0x3e7,  0x7cf,  0xbb7,   0x1387,  0x1b57, 0x270f,
                                0x3a97, 0x4e1f, 0x752f, 0xc34f, 0x1116f, 0x1869e, 0x1869f};
 
-void func_020cf170(struct Unk020d21e4 *a0) {
+void func_020cf170(struct OwnerProfile *a0) {
     MIi_CpuCopy16(&data_02159e38->mUnk_141c->mUnk_04, a0, 0x5c);
 }
 
-void func_020cf134(struct Unk020d21e4 *a0) {
+void func_020cf134(struct OwnerProfile *a0) {
     struct Unk020ce118 *v1;
 
     v1 = data_02159e38->mUnk_141c;
@@ -32,12 +32,12 @@ void func_020cf134(struct Unk020d21e4 *a0) {
     v1->mUnk_6ae = v1->mUnk_6ae | 1;
 }
 
-struct Unk020cf000 *func_020cf098(struct Unk020cf098 *a0) {
-    struct Unk020cf000 *v1;
+struct FriendProfile *func_020cf098(struct Unk020cf098 *a0) {
+    struct FriendProfile *v1;
     s16 v2;
     struct Unk020c8d14 *v3;
     s32 v5;
-    struct Unk020cf000 *v4;
+    struct FriendProfile *v4;
 
     v1 = 0;
     v3 = &a0->mUnk_640;
@@ -55,11 +55,11 @@ struct Unk020cf000 *func_020cf098(struct Unk020cf098 *a0) {
     return v1;
 }
 
-struct Unk020cf000 *func_020cf000(struct Unk020ce1d4 *a0) {
-    struct Unk020cf000 *v1;
+struct FriendProfile *func_020cf000(struct Unk020ce1d4 *a0) {
+    struct FriendProfile *v1;
     s16 v2;
     s32 v5;
-    struct Unk020cf000 *v3;
+    struct FriendProfile *v3;
 
     v1 = 0;
     v3 = data_02159e38->mUnk_1434->mUnk_04;
@@ -311,7 +311,7 @@ static inline void func_020ce8e0_inline(struct Unk020ce1d4 *a0, struct Unk020c8d
 
 void func_020ce8e0(s32 a0) {
     struct Unk020ce118 *v1;
-    struct Unk020d21e4 *v3;
+    struct OwnerProfile *v3;
     s32 v6;
     s16 v14;
     s32 v10;
@@ -394,48 +394,48 @@ s32 func_020ce888(s32 a0) {
 }
 
 void *func_020ce86c(void) {
-    return data_02159e38->mUnk_141c->mUnk_04.mUnk_0c;
+    return data_02159e38->mUnk_141c->mUnk_04.mNickName;
 }
 
 void func_020ce7e8(u16 *a0) {
-    struct Unk020d21e4 *v1;
+    struct OwnerProfile *v1;
     s16 v2;
     s16 v3;
 
     v1 = &data_02159e38->mUnk_141c->mUnk_04;
     for (v2 = 0; v2 < 0xb; v2++) {
-        v1->mUnk_0c[v2] = 0;
+        v1->mNickName[v2] = 0;
     }
     for (v3 = 0; v3 < 0xa; v3++, a0++) {
         if (*a0 == 0) {
             return;
         }
-        v1->mUnk_0c[v3] = *a0;
+        v1->mNickName[v3] = *a0;
     }
 }
 
 u16 *func_020ce7cc(void) {
-    return data_02159e38->mUnk_141c->mUnk_04.mUnk_22;
+    return data_02159e38->mUnk_141c->mUnk_04.mComment;
 }
 
 void func_020ce748(u16 *a0) {
-    struct Unk020d21e4 *v1;
+    struct OwnerProfile *v1;
     s16 v2;
     s16 v3;
 
     v1 = &data_02159e38->mUnk_141c->mUnk_04;
     for (v2 = 0; v2 < 0x1b; v2++) {
-        v1->mUnk_22[v2] = 0;
+        v1->mComment[v2] = 0;
     }
     for (v3 = 0; v3 < 0x1a; v3++, a0++) {
         if (*a0 == 0) {
             return;
         }
-        v1->mUnk_22[v3] = *a0;
+        v1->mComment[v3] = *a0;
     }
 }
 
-struct Unk020d21e4 *func_020ce72c(void) {
+struct OwnerProfile *func_020ce72c(void) {
     return &data_02159e38->mUnk_141c->mUnk_04;
 }
 

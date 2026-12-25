@@ -6,16 +6,16 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-extern struct SceneHandlers data_02144a9c;
+extern struct SceneHandlers gTouchNoteSceneHandlers;
 
-void func_020f01e8(void);
-void func_020f01a8(void);
-void func_020f01a4(void);
-void func_020f01a0(void);
-void func_020f019c(void);
-void func_020f0198(void);
-void func_020f0194(void);
-void func_020f0190(void);
-void func_020f0184(void);
-void func_020f0180(void);
-void func_020f017c(void);
+void ResetItemListSelection(void);
+void InitTouchNoteScene(void);
+void NopUpdateTouchNoteScene(void);
+void NopSetupTouchNoteSceneMain(void);
+void NopUpdateTouchNoteSceneMain(void);
+void NopTouchNoteSceneBeforeTransfer(void);
+void NopTouchNoteSceneAfterTransfer(void);
+void NopSetupTouchNoteSceneEnter(void);
+void UpdateTouchNoteSceneEnter(void);
+void NopSetupTouchNoteSceneLeave(void);
+void NopUpdateTouchNoteSceneLeave(void);

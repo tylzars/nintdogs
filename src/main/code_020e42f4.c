@@ -425,7 +425,7 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
             if (a0->mUnk_100 != 0) {
                 return;
             }
-            v2 = data_02159eb4;
+            v2 = gConsole;
             if (v2->mKeepPressDone == 1) {
                 func_020decd0(a0, 4);
                 func_020dec04(a0, 0);

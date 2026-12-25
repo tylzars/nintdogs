@@ -6,37 +6,37 @@
 #include "code_020033f8.h"
 #include "main/code_020cd01c.h"
 
-struct Unk0211b6c8T;
-struct Unk0211b6c8U;
-struct Unk0211b6c8X;
-struct Unk0211bed4V;
+struct ArrowCellIds;
+struct ArrowRectIds;
+struct ChoiceCellIds;
+struct OptionSystemScene;
 
-struct Unk0211b6c8T {
-    /* 0 */ u8 mUnk_00[2];
+struct ArrowCellIds {
+    /* 0 */ u8 mCellIds[2];
 };
 
-struct Unk0211b6c8U {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct ArrowRectIds {
+    /* 0 */ u8 mPrevRectId;
+    /* 1 */ u8 mNextRectId;
 };
 
-struct Unk0211b6c8X {
-    /* 0 */ s8 mUnk_00[3];
+struct ChoiceCellIds {
+    /* 0 */ s8 mCellIds[3];
 };
 
-extern const u8 data_02131838[];
-extern const u8 data_02131844[];
+extern const u8 gOptionExitCells[];
+extern const u8 gOptionChoiceCounts[];
 extern const u8 gOptionSystemExitSlideCellIds[];
-extern const struct Unk0211b6c8U data_0213184c[];
-extern const struct Unk0211b6c8T data_02131854[];
-extern const struct Unk0211b6c8X data_0213185c[];
+extern const struct ArrowRectIds gOptionArrowRectIds[];
+extern const struct ArrowCellIds gOptionArrowCells[];
+extern const struct ChoiceCellIds gOptionChoiceCells[];
 extern const u8 gOptionSystemRowCellIds[];
 
-void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene);
+void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene);
 
 struct SceneHandlers;
 
-struct Unk0211bed4V {
+struct OptionSystemScene {
     /* 0000 */ s32 mState;
     /* 0004 */ s32 mNextState;
     /* 0008 */ s32 mUnk_08;
@@ -52,17 +52,17 @@ struct Unk0211bed4V {
     /* 002a */ s8 mExitButtonIndex;
     /* 002b */ u8 pad_2b[0x1];
     /* 002c */ struct TouchButton mButton;
-    /* 0068 */ s8 mUnk_68[4];
-    /* 006c */ struct OptionSettings mUnk_6c;
-    /* 00c0 */ struct OptionSettings mUnk_c0;
+    /* 0068 */ s8 mRowChoices[4];
+    /* 006c */ struct OptionSettings mSettings;
+    /* 00c0 */ struct OptionSettings mSavedSettings;
     /* 0114 */ s32 pad_114[1760];
     /* 1c94 */ s32 mSavedChoice;
 };
 
-extern const u8 data_0213183c[];
-extern const u8 data_02131840[];
-extern struct SceneHandlers data_0214b3e4;
+extern const u8 gOptionSystemBoxIds[];
+extern const u8 gOptionSystemLabelIds[];
+extern struct SceneHandlers gOptionSystemSceneHandlers;
 
 void NopSetupOptionSystemSceneMain(void);
 void NopUpdateOptionSystemScene(void);
-void InitOptionSystemScene(struct Unk0211bed4V *scene);
+void InitOptionSystemScene(struct OptionSystemScene *scene);

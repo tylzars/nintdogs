@@ -28,293 +28,295 @@
 #include "main/code_020f30a4.h"
 #include "wide_string_functions.h"
 
-struct TextBoxPool *data_02159eb8;
+struct TextBoxPool *gTextBoxPool;
 
-static inline void func_020f2944_inline(void *a0, s32 a1) {
-    u16 *v1;
-    s32 v2;
+static inline void ClearHalfwords(void *dest, s32 size) {
+    u16 *half;
+    s32 i;
 
-    v1 = a0;
-    for (v2 = 0; v2 < a1; v2 += 2) {
-        *v1++ = 0;
+    half = dest;
+    for (i = 0; i < size; i += 2) {
+        *half++ = 0;
     }
 }
 
-static inline s32 func_020f2e84_inline(struct Unk02085e88 *a0, u16 a1) {
-    s32 v2;
-    s32 v1;
-    s32 v4;
-    s32 v3;
-    u16 *v8;
-    s32 v5;
-    u16 v6;
-    s32 v7;
+static inline s32 FindGlyphIndex(struct Unk02085e88 *font, u16 code) {
+    s32 i;
+    s32 base;
+    s32 low;
+    s32 high;
+    u16 *codes;
+    s32 mid;
+    u16 count;
+    s32 glyph;
 
-    v1 = 0;
-    v2 = 0;
-    for (; v2 < a0->mUnk_1a; v2++) {
-        if (a0->mUnk_08[v2].mUnk_00 <= a1 && a1 <= a0->mUnk_08[v2].mUnk_02) {
-            return v1 + a1 - a0->mUnk_08[v2].mUnk_00;
+    base = 0;
+    i = 0;
+    for (; i < font->mUnk_1a; i++) {
+        if (font->mUnk_08[i].mUnk_00 <= code && code <= font->mUnk_08[i].mUnk_02) {
+            return base + code - font->mUnk_08[i].mUnk_00;
         }
-        v1 += a0->mUnk_08[v2].mUnk_02 - a0->mUnk_08[v2].mUnk_00 + 1;
+        base += font->mUnk_08[i].mUnk_02 - font->mUnk_08[i].mUnk_00 + 1;
     }
-    v6 = v1;
-    v3 = a0->mUnk_18 - 1;
-    v7 = a0->mUnk_12;
-    v8 = a0->mUnk_04;
-    v4 = 0;
-    while (v4 <= v3) {
-        v5 = v4 + (v3 - v4 >> 1);
-        if (v8[v5] > a1) {
-            v3 = v5 - 1;
-        } else if (v8[v5] < a1) {
-            v4 = v5 + 1;
+    count = base;
+    high = font->mUnk_18 - 1;
+    glyph = font->mUnk_12;
+    codes = font->mUnk_04;
+    low = 0;
+    while (low <= high) {
+        mid = low + (high - low >> 1);
+        if (codes[mid] > code) {
+            high = mid - 1;
+        } else if (codes[mid] < code) {
+            low = mid + 1;
         } else {
-            v7 = v6 + v5;
+            glyph = count + mid;
             break;
         }
     }
-    return v7;
+    return glyph;
 }
 
-static inline void func_020f2808_inline(void *a0, s32 a1) {
-    volatile u16 b0;
+static inline void ClearMemory16(void *dest, s32 size) {
+    volatile u16 zero;
 
-    b0 = 0;
-    MIi_CpuClear16(b0, a0, a1);
+    zero = 0;
+    MIi_CpuClear16(zero, dest, size);
 }
 
-void func_020f2e84(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
-                   s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v7;
-    s32 v5;
-    s32 v6;
-    u16 v8;
-    s32 v9;
+void DrawTextFixedPitch(struct Unk02085e88 *font, struct Unk02086528 *canvas, struct Unk020861a4Z alignX,
+                        struct Unk020861a4Z alignY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 charWidth) {
+    s32 length;
+    s32 textWidth;
+    s32 textHeight;
+    s32 startX;
+    s32 penX;
+    s32 penY;
+    s32 halfGap;
+    u16 glyph;
+    s32 advance;
 
-    if (a8 > 0) {
-        v1 = wcslen(a6);
-        v2 = v1 * a8 + (v1 - 1) * a5;
+    if (charWidth > 0) {
+        length = wcslen(text);
+        textWidth = length * charWidth + (length - 1) * spaceY;
     } else {
-        v2 = func_020cb244(a0, a6, a5, func_020f1300);
+        textWidth = func_020cb244(font, text, spaceY, GetScriptTagTextWrapper);
     }
-    v3 = func_02085ecc(a0, a6, a5);
-    v7 = func_020866b4(a2, v2);
-    v5 = func_0208666c(a3, v3);
-    v6 = (a0->mUnk_16 - a8 + 1) / 2;
-    v4 = v7;
-    if (*a6 == 0) {
+    textHeight = func_02085ecc(font, text, spaceY);
+    penX = func_020866b4(alignX, textWidth);
+    penY = func_0208666c(alignY, textHeight);
+    halfGap = (font->mUnk_16 - charWidth + 1) / 2;
+    startX = penX;
+    if (*text == 0) {
         return;
     }
-    v9 = a8 + a4;
+    advance = charWidth + spaceX;
     do {
-        if (*a6 == 0xa) {
-            v5 += a0->mUnk_17 + a5;
-            v7 = v4;
-        } else if (*a6 != 0xd) {
-            v8 = func_020f2e84_inline(a0, *a6);
-            func_020861e0(a0, a1, v7 - v6, v5, v8, a7);
-            v7 += v9;
+        if (*text == 0xa) {
+            penY += font->mUnk_17 + spaceY;
+            penX = startX;
+        } else if (*text != 0xd) {
+            glyph = FindGlyphIndex(font, *text);
+            func_020861e0(font, canvas, penX - halfGap, penY, glyph, color);
+            penX += advance;
         }
-    } while (*++a6 != 0);
+    } while (*++text != 0);
 }
 
-void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a3, struct Unk020861a4Z a4, s32 a5,
-                   s32 a6, u16 *a7, s32 a8, s32 a9, s32 a10, u16 *(*a11)(s32, s32)) {
-    struct Unk02086528 *v26;
-    struct Unk02085e88 *v1;
-    struct Unk020f1e64 *v2;
-    s32 v3;
-    u16 *(*v4)(s32, s32);
-    s32 v5;
-    s32 v6;
-    u16 *v7;
-    s32 v8;
-    s32 v9;
-    struct Unk020f240cW *v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v16;
-    s32 v17;
-    s32 v20;
-    s32 v25;
-    s32 v30;
-    s32 v31;
-    u32 v29;
-    s32 v33;
-    struct Unk020861a4Z b40;
-    struct Unk020861a4Z b42;
-    u8 b44[24];
+void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct Unk020861a4Z alignX, struct Unk020861a4Z alignY,
+                     s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 style, s32 pitch, u16 *(*insertFunc)(s32, s32)) {
+    struct Unk02086528 *canvas;
+    struct Unk02085e88 *font;
+    struct TextBox *box;
+    s32 gapX;
+    u16 *(*callback)(s32, s32);
+    s32 found;
+    s32 gapY;
+    u16 *string;
+    s32 fixedWidth;
+    s32 i;
+    struct ObjTextBoxData *parts;
+    s32 alignKindX;
+    s32 centerLength;
+    s32 centerWidth;
+    s32 rightLength;
+    s32 rightWidth;
+    s32 alignKindY;
+    s32 obj;
+    s32 baseX;
+    s32 baseY;
+    u32 labelColor;
+    s32 styleValue;
+    struct Unk020861a4Z posX;
+    struct Unk020861a4Z posY;
+    u8 drawState[24];
 
-    v1 = data_02159e5c;
-    func_020f2944_inline(&b40, sizeof(b40));
-    func_020f2944_inline(&b42, sizeof(b42));
-    v2 = a1;
-    b40.mUnk_00_14 = a3.mUnk_00_14;
-    v3 = a5;
-    v4 = a11;
-    v5 = -1;
-    v6 = a6;
-    v7 = a7;
-    v8 = a10;
-    if (v4 == 0) {
-        a11 = func_020f1300;
+    font = data_02159e5c;
+    ClearHalfwords(&posX, sizeof(posX));
+    ClearHalfwords(&posY, sizeof(posY));
+    box = boxes;
+    posX.mUnk_00_14 = alignX.mUnk_00_14;
+    gapX = spaceX;
+    callback = insertFunc;
+    found = -1;
+    gapY = spaceY;
+    string = text;
+    fixedWidth = pitch;
+    if (callback == 0) {
+        insertFunc = GetScriptTagTextWrapper;
     }
-    v9 = 0;
+    i = 0;
     do {
-        if (v2->mUnk_00 == a0 && v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && a2 == v2->mUnk_18B.mUnk_00) {
-            v5 = v9;
+        if (box->mLayer == layer && box->mUsed != 0 && box->mIsObj != 0 && key == box->mUnk_18B.mKey) {
+            found = i;
             break;
         }
-        v9++;
-        v2++;
-    } while (v9 < 0x18);
-    if (v5 < 0) {
+        i++;
+        box++;
+    } while (i < 0x18);
+    if (found < 0) {
         return;
     }
-    v10 = &v2->mUnk_18B;
-    v11 = a3.mUnk_00_12;
-    switch (v11) {
+    parts = &box->mUnk_18B;
+    alignKindX = alignX.mUnk_00_12;
+    switch (alignKindX) {
         case 0:
             break;
         case 1:
-            if (v8 > 0) {
-                v12 = wcslen(v7);
-                v13 = v8 * v12 + (v12 - 1) * v3;
+            if (fixedWidth > 0) {
+                centerLength = wcslen(string);
+                centerWidth = fixedWidth * centerLength + (centerLength - 1) * gapX;
             } else {
-                v13 = func_020cb244(v1, v7, v3, a11);
+                centerWidth = func_020cb244(font, string, gapX, insertFunc);
             }
-            a3.mUnk_00_0 += v2->mUnk_0c - v13 + 1 >> 1;
+            alignX.mUnk_00_0 += box->mWidth - centerWidth + 1 >> 1;
             break;
         case 2:
-            if (v8 > 0) {
-                v16 = wcslen(v7);
-                v17 = v8 * v16 + (v16 - 1) * v3;
+            if (fixedWidth > 0) {
+                rightLength = wcslen(string);
+                rightWidth = fixedWidth * rightLength + (rightLength - 1) * gapX;
             } else {
-                v17 = func_020cb244(v1, v7, v3, a11);
+                rightWidth = func_020cb244(font, string, gapX, insertFunc);
             }
-            a3.mUnk_00_0 += v2->mUnk_0c - v17;
+            alignX.mUnk_00_0 += box->mWidth - rightWidth;
             break;
     }
-    v20 = a4.mUnk_00_12;
-    switch (v20) {
+    alignKindY = alignY.mUnk_00_12;
+    switch (alignKindY) {
         case 1:
-            a4.mUnk_00_0 += v2->mUnk_0e - func_02085ecc(v1, v7, v6) + 1 >> 1;
+            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, string, gapY) + 1 >> 1;
             break;
         case 2:
-            a4.mUnk_00_0 += v2->mUnk_0e - func_02085ecc(v1, v7, v6);
+            alignY.mUnk_00_0 += box->mHeight - func_02085ecc(font, string, gapY);
             break;
     }
-    v25 = 0;
-    if (v10->mUnk_08 > 0) {
-        v26 = v10->mUnk_14;
-        v29 = a8;
-        v30 = a3.mUnk_00_0;
-        v31 = a4.mUnk_00_0;
+    obj = 0;
+    if (parts->mObjCount > 0) {
+        canvas = parts->mCanvases;
+        labelColor = color;
+        baseX = alignX.mUnk_00_0;
+        baseY = alignY.mUnk_00_0;
         do {
-            b40.mUnk_00_0 = v30 - v10->mUnk_114[v25];
-            v33 = a9;
-            b42.mUnk_00_0 = v31 - v10->mUnk_154[v25];
-            if (v33 > 0) {
-                DrawNthTextChar(v1, v26, b40, b42, v3, v6, v7, a8, v33);
-            } else if (v8 > 0) {
-                func_020f2e84(v1, v26, b40, b42, v3, v6, v7, a8, v8);
+            posX.mUnk_00_0 = baseX - parts->mObjX[obj];
+            styleValue = style;
+            posY.mUnk_00_0 = baseY - parts->mObjY[obj];
+            if (styleValue > 0) {
+                DrawNthTextChar(font, canvas, posX, posY, gapX, gapY, string, color, styleValue);
+            } else if (fixedWidth > 0) {
+                DrawTextFixedPitch(font, canvas, posX, posY, gapX, gapY, string, color, fixedWidth);
             } else {
-                func_020cacf0((s32) b44, v1, v26, b40, b42, v3, v6, v7, v29, a11);
+                func_020cacf0((s32) drawState, font, canvas, posX, posY, gapX, gapY, string, labelColor, insertFunc);
             }
-            v26++;
-            v25++;
-        } while (v25 < v10->mUnk_08);
+            canvas++;
+            obj++;
+        } while (obj < parts->mObjCount);
     }
-    (&data_02159eb8->mBoxes)[v5].mUnk_18.mUnk_194 = 1;
+    (&gTextBoxPool->mBoxes)[found].mData.mUploadPending = 1;
 }
 
-void func_020f2944(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, u16 *(*a8)(s32, s32)) {
-    struct Unk020861a4Z b32;
-    struct Unk020861a4Z b34;
-    struct Unk020861a4Z b36;
+void PrintTextBoxAtWithInsert(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color,
+                              u16 *(*insertFunc)(s32, s32)) {
+    struct Unk020861a4Z alignX;
+    struct Unk020861a4Z word;
+    struct Unk020861a4Z alignY;
 
-    func_020f2944_inline(&b34, sizeof(b34));
-    b34.mUnk_00_0 = a2;
-    b32 = b34;
-    func_020f2944_inline(&b36, sizeof(b36));
-    b36.mUnk_00_0 = a3;
-    func_020f2a18(a0, &data_02159eb8->mBoxes, a1, b32, b36, a4, a5, a6, a7, -1, -1, a8);
+    ClearHalfwords(&word, sizeof(word));
+    word.mUnk_00_0 = posX;
+    alignX = word;
+    ClearHalfwords(&alignY, sizeof(alignY));
+    alignY.mUnk_00_0 = posY;
+    PrintObjTextBox(layer, &gTextBoxPool->mBoxes, key, alignX, alignY, spaceX, spaceY, text, color, -1, -1, insertFunc);
 }
 
-void func_020f2850(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8, s32 a9) {
-    struct Unk020861a4Z b32;
-    struct Unk020861a4Z b34;
-    struct Unk020861a4Z b36;
+void func_020f2850(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 style,
+                   s32 alignKind) {
+    struct Unk020861a4Z alignX;
+    struct Unk020861a4Z word;
+    struct Unk020861a4Z alignY;
 
-    func_020f2944_inline(&b34, sizeof(b34));
-    b34.mUnk_00_0 = a2;
-    b34.mUnk_00_14 = a9;
-    b32 = b34;
-    func_020f2944_inline(&b36, sizeof(b36));
-    b36.mUnk_00_0 = a3;
-    func_020f2a18(a0, &data_02159eb8->mBoxes, a1, b32, b36, a4, a5, a6, a7, a8, -1, 0);
+    ClearHalfwords(&word, sizeof(word));
+    word.mUnk_00_0 = posX;
+    word.mUnk_00_14 = alignKind;
+    alignX = word;
+    ClearHalfwords(&alignY, sizeof(alignY));
+    alignY.mUnk_00_0 = posY;
+    PrintObjTextBox(layer, &gTextBoxPool->mBoxes, key, alignX, alignY, spaceX, spaceY, text, color, style, -1, 0);
 }
 
-void func_020f2808(void) {
-    data_02159eb8->mObjCount = 0;
-    func_020f2808_inline(&data_02159eb8->mCharBuffer, 0x4a00);
+void ClearTextBoxChars(void) {
+    gTextBoxPool->mObjCount = 0;
+    ClearMemory16(&gTextBoxPool->mCharBuffer, 0x4a00);
 }
 
-void func_020f2774(void) {
-    s32 v1;
-    struct Unk020f1e64 *v2;
-    s32 v3;
-    struct TextBoxPool *v4;
+void ResetTextBoxes(void) {
+    s32 i;
+    struct TextBox *box;
+    s32 zero;
+    struct TextBoxPool *pool;
 
-    v1 = 0;
-    data_02159eb8->mObjCount = v1;
-    data_02159eb8->mObjCount = v1;
-    v2 = &data_02159eb8->mBoxes;
-    v3 = 0;
+    i = 0;
+    gTextBoxPool->mObjCount = i;
+    gTextBoxPool->mObjCount = i;
+    box = &gTextBoxPool->mBoxes;
+    zero = 0;
     do {
-        v2->mUnk_04 = v3;
-        v2->mUnk_08 = v3;
-        v2->mUnk_0c = v3;
-        v2->mUnk_0e = v3;
-        v2->mUnk_14 = v3;
-        func_020f2808_inline(&v2->mUnk_18, 0x1a0);
-        v1++;
-        v2++;
-    } while (v1 < 0x18);
-    v4 = data_02159eb8;
-    v4->mUnk_6b18.mUnk_830 = v4->mCharBuffer;
+        box->mUsed = zero;
+        box->mIsObj = zero;
+        box->mWidth = zero;
+        box->mHeight = zero;
+        box->mCharSize = zero;
+        ClearMemory16(&box->mData, 0x1a0);
+        i++;
+        box++;
+    } while (i < 0x18);
+    pool = gTextBoxPool;
+    pool->mUnk_6b18.mUnk_830 = pool->mCharBuffer;
 }
 
-void func_020f2708(struct TextBoxPool *a0) {
-    data_02159eb8 = a0;
-    func_020f2808_inline(a0, 0x734c);
-    data_02159eb8->mObjCount = 0;
-    func_020f2808_inline(&data_02159eb8->mCharBuffer, 0x4a00);
+void InitTextBoxPool(struct TextBoxPool *pool) {
+    gTextBoxPool = pool;
+    ClearMemory16(pool, 0x734c);
+    gTextBoxPool->mObjCount = 0;
+    ClearMemory16(&gTextBoxPool->mCharBuffer, 0x4a00);
 }
 
-void func_020f2664(s32 a0, s32 a1) {
-    struct Unk020f1e64 *v3;
-    s32 v1;
-    u16 v2;
-    u8 *v4;
-    s32 v5;
-    volatile u16 b0;
+void FillObjTextBox(s32 boxIndex, s32 color) {
+    struct TextBox *box;
+    s32 nibble;
+    u16 pattern;
+    u8 *chars;
+    s32 i;
+    volatile u16 fill;
 
-    v1 = a1 & 0xf;
-    v2 = 0;
-    v3 = &(&data_02159eb8->mBoxes)[a0];
-    if (v3->mUnk_08 != 0 && v3->mUnk_04 != 0 && (v4 = v3->mUnk_10) != 0) {
-        for (v5 = 0; v5 < 8; v5++) {
-            v2 |= v1 << v5 * 4;
+    nibble = color & 0xf;
+    pattern = 0;
+    box = &(&gTextBoxPool->mBoxes)[boxIndex];
+    if (box->mIsObj != 0 && box->mUsed != 0 && (chars = box->mChars) != 0) {
+        for (i = 0; i < 8; i++) {
+            pattern |= nibble << i * 4;
         }
-        b0 = v2;
-        MIi_CpuClear16(b0, v4, v3->mUnk_14);
+        fill = pattern;
+        MIi_CpuClear16(fill, chars, box->mCharSize);
     }
-    (&data_02159eb8->mBoxes)[a0].mUnk_18.mUnk_194 = 1;
+    (&gTextBoxPool->mBoxes)[boxIndex].mData.mUploadPending = 1;
 }

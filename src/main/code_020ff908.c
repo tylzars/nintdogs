@@ -130,22 +130,22 @@ void func_021005d8(struct Unk020ffcb4 *a0) {
     func_021034d8(2, v5);
     func_0210334c(2, v6);
     func_021032f0(2, v7);
-    func_020ed458(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
-                  "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
+                     "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     a0->mUnk_1c = 0;
     a0->mUnk_24 = 0;
-    func_020ed59c(2, 0, 3);
-    func_020f2774();
-    func_020f2314(0, v6, v4, 0x18, 0);
-    func_020f1d00(0, 0x18);
+    SetConsoleMessageFile(2, 0, 3);
+    ResetTextBoxes();
+    FindOrCreateObjTextBox(0, v6, v4, 0x18, 0);
+    ClearTextBoxByKey(0, 0x18);
     v8 = 0;
     v9 = 0;
     v10 = 0;
     do {
-        func_020f2314(v9, v6, v4, v8 + 0x13, v9);
-        func_020f1d00(v10, v8 + 0x13);
+        FindOrCreateObjTextBox(v9, v6, v4, v8 + 0x13, v9);
+        ClearTextBoxByKey(v10, v8 + 0x13);
         v8++;
     } while (v8 < 5);
     func_02102608(1, 1);
@@ -291,7 +291,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
     switch (v1) {
         case 0:
             UpdateScrollList(&a0->mUnk_2c);
-            v3 = data_02159eb4;
+            v3 = gConsole;
             if (v3->mKeepPress == 1) {
                 v9 = gTouchState.mY;
                 a0->mUnk_1c18 = gTouchState.mX;
@@ -420,18 +420,18 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
                 return;
             }
             v14 = &a0->mUnk_94[a0->mUnk_0c];
-            v15 = func_020ed624(2, 0, v14->mUnk_06, 2);
-            func_020f1da8(0, a0->mUnk_20, 0xb);
-            func_020f130c(0, func_02103290(2), a0->mUnk_20, 0xb, v15);
-            v16 = func_020ed624(2, 0, v14->mUnk_06, 0);
-            func_020f1d00(0, 0x18);
-            func_020f1ba4(0, func_02103290(2), 0x18, 0xa, v16);
-            func_020ff75c(5, 2, 0x53, v14->mUnk_08, 0xb);
+            v15 = CopyConsoleMessage(2, 0, v14->mMessageId, 2);
+            FillBgTextBox(0, a0->mUnk_20, 0xb);
+            PrintBgTextBox(0, func_02103290(2), a0->mUnk_20, 0xb, v15);
+            v16 = CopyConsoleMessage(2, 0, v14->mMessageId, 0);
+            ClearTextBoxByKey(0, 0x18);
+            PrintTextBox(0, func_02103290(2), 0x18, 0xa, v16);
+            func_020ff75c(5, 2, 0x53, v14->mIconName, 0xb);
             a0->mUnk_08 = 0;
             a0->mUnk_28 = 4;
             return;
         case 3:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             v17 = 0;
@@ -462,7 +462,7 @@ void func_020ffcb4(struct Unk020ffcb4 *a0) {
             SetKeepTouchEnabled(1);
             return;
         case 5:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             SetKeepTouchEnabled(0);
@@ -524,7 +524,7 @@ void func_020ffb1c(struct Unk020ffcb4 *a0) {
 
     v1 = GetScrollListOffsetY(&a0->mUnk_2c);
     v2 = -0x20 - v1 % 0x60;
-    if (data_02159eb4->mState == 3) {
+    if (gConsole->mState == 3) {
         v2 = 0;
     }
     reg_G2S_DB_BG2OFS = 0x1ff0000 & (v2 << 0x10);
@@ -561,7 +561,7 @@ void func_020ffab8(struct Unk020ffcb4 *a0) {
     s32 v1;
 
     v1 = 0;
-    if (data_02159eb4->mState != 2) {
+    if (gConsole->mState != 2) {
         return;
     }
     switch (a0->mUnk_28) {
@@ -571,35 +571,34 @@ void func_020ffab8(struct Unk020ffcb4 *a0) {
             v1 = 1;
             break;
     }
-    func_020ed280(2, 8, v1);
+    SetConsolePlanesVisible(2, 8, v1);
 }
 
 void func_020ffa70(struct Unk020ffcb4 *a0) {
-    if (data_02159eb4->mPrevScene != 0xb) {
+    if (gConsole->mPrevScene != 0xb) {
         return;
     }
     func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
 }
 
 void func_020ff994(struct Unk020ffcb4 *a0) {
-    if (data_02159eb4->mPrevScene == 0xb && func_02101ff4() == 0) {
+    if (gConsole->mPrevScene == 0xb && func_02101ff4() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
     func_02101fd8();
-    func_020ed2fc(0xe, "/item_detail_bg.NSCR", 3);
-    func_02103658(3, data_02159eb4->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
+    LoadConsoleSubScreenMap(0xe, "/item_detail_bg.NSCR", 3);
+    func_02103658(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
     a0->mUnk_1c = -0xff;
     a0->mUnk_24 = 1;
-    a0->mUnk_20 =
-        func_020f1f90(0, 3, data_02159eb4->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
+    a0->mUnk_20 = CreateBgTextBox(0, 3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
 }
 
 void func_020ff950(struct Unk020ffcb4 *a0) {
     s32 v1;
 
     a0->mUnk_1c = 0;
-    func_020ed2fc(0xe, "item_list_accessories_bg.NSCR", 2);
+    LoadConsoleSubScreenMap(0xe, "item_list_accessories_bg.NSCR", 2);
     for (v1 = 0; v1 < 3; v1++) {
         func_02041e98((s8) v1);
     }
@@ -608,7 +607,7 @@ void func_020ff950(struct Unk020ffcb4 *a0) {
 void func_020ff908(void) {
     struct Console *v1;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     if (v1->mNextScene == 0xb) {
         if (v1->mFadeLevel == 0) {
             v1->mLeaveDone = 1;

@@ -244,7 +244,7 @@ void func_020dff0c(struct Unk0203b934_108 *a0) {
     s16 v4;
     s32 v5;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     v2 = v1->mItemKind;
     v3 = v1->mItemId;
     v4 = v1->mActionRequested;
@@ -312,7 +312,7 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
             return;
         case 1:
             v2 = 0;
-            if (data_02159eb4->mScene != 0xc) {
+            if (gConsole->mScene != 0xc) {
                 v2 = func_020dc9d0(a0);
             }
             if (v2 != 0) {
@@ -323,8 +323,8 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
                     return;
                 }
                 a0->mUnk_2a = 0;
-                data_02159eb4->mActionRequested = 0;
-                func_020f01e8();
+                gConsole->mActionRequested = 0;
+                ResetItemListSelection();
                 return;
             }
             func_020dff0c(a0);
@@ -350,7 +350,7 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
     struct Console *v1;
     s32 v2;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     if (v1->mKeepPressDone == 1) {
         func_020decd0(a0, 2);
         func_020dec04(a0, 0);
@@ -364,7 +364,7 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
                 a0->mUnk_2e = 2;
                 a0->mUnk_30 = 0;
                 a0->mUnk_100 = 0xa;
-                func_020eea98(1);
+                RequestConsoleScene(1);
                 return;
             }
             a0->mUnk_2a = 1;
@@ -392,7 +392,7 @@ void func_020dfbf0(struct Unk0203b934_108 *a0) {
             a0->mUnk_2e = 2;
             a0->mUnk_30 = 0;
             a0->mUnk_100 = 6;
-            func_020eea98(1);
+            RequestConsoleScene(1);
             return;
         case 5:
             if (func_020dcaec() != 0) {
@@ -517,7 +517,7 @@ u16 *func_020df8dc(s32 a0, s32 a1) {
     switch (a0) {
         case 0x30000:
             if (a1 == 1) {
-                v1 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mUnk_0c;
+                v1 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
             }
             break;
         case 0x30002:

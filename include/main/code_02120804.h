@@ -9,7 +9,7 @@
 #include "main/code_020c6858.h"
 
 struct OptionBirthScene;
-extern struct SceneHandlers data_0214b8d8;
+extern struct SceneHandlers gOptionBirthSceneHandlers;
 
 void OptionBirthSceneBeforeTransfer(struct OptionBirthScene *scene);
 void NopOptionBirthSceneAfterTransfer(void);

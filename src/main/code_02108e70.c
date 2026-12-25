@@ -52,32 +52,32 @@ void UpdateAgPointBg(s32 archive, struct AgPointScreen *screen) {
 
     showTimer = screen->mBgShowTimer;
     if (showTimer > 0 && (screen->mBgShowTimer = showTimer - 1) == 0) {
-        func_020ed280(0, 4, 1);
+        SetConsolePlanesVisible(0, 4, 1);
     }
     background = screen->mNextBg;
     switch (background) {
         case 1:
-            if (data_02159eb4->mMode == 7) {
-                func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_01.NSCR",
-                              "/ag_point_bg_01.NSCR");
+            if (gConsole->mMode == 7) {
+                LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_01.NSCR",
+                                  "/ag_point_bg_01.NSCR");
             } else {
-                func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_04.NSCR",
-                              "/ag_point_bg_04.NSCR");
+                LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_04.NSCR",
+                                  "/ag_point_bg_04.NSCR");
             }
             func_020f4ce4();
             screen->mBgTimer = 0x1e;
             screen->mBgShowTimer = 2;
             break;
         case 2:
-            func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_02.NSCR",
-                          "/ag_point_bg_02.NSCR");
+            LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_02.NSCR",
+                              "/ag_point_bg_02.NSCR");
             func_020f4c98();
             screen->mBgTimer = 0x1e;
             screen->mBgShowTimer = 2;
             break;
         case 3:
-            func_020ed370(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_03.NSCR",
-                          "/ag_point_bg_03.NSCR");
+            LoadConsoleMainBg(archive, "/ag_point_bg.NCLR", "/ag_point_bg.NCGR", "/ag_point_bg_03.NSCR",
+                              "/ag_point_bg_03.NSCR");
             func_020f4c4c();
             screen->mBgTimer = 0x1e;
             screen->mBgShowTimer = 2;
@@ -102,7 +102,7 @@ void InitAgPoint(struct AgPointScreen *screen) {
     screen->mBgTimer = 0;
     screen->mBgShowTimer = 0;
     screen->mUnk_184 = 0;
-    if (data_02159eb4->mMode == 8) {
+    if (gConsole->mMode == 8) {
         func_0210350c(0, 0);
         func_02103540(0, 0);
         func_0210334c(0, 0);
@@ -137,7 +137,7 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
     s32 scaledFrames;
     s32 timer;
 
-    if (data_02159eb4->mMode == 7) {
+    if (gConsole->mMode == 7) {
         UpdateSlide(&screen->mUnk_c4, 1);
         UpdateSlide(&screen->mUnk_e4, 1);
         panelState = data_0215a008->mState;
@@ -165,7 +165,7 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
     if (screen->mBgTimer != 0) {
         return;
     }
-    func_020ed280(0, 4, 0);
+    SetConsolePlanesVisible(0, 4, 0);
 }
 
 void SetupAgPointMain(struct AgPointScreen *screen) {
@@ -179,7 +179,7 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
     s32 secondTimer;
 
     firstTimer = screen->mUnk_04;
-    if (firstTimer > 0 && (screen->mUnk_04 = firstTimer - 1) == 0 && (mode = data_02159eb4->mMode) == 7) {
+    if (firstTimer > 0 && (screen->mUnk_04 = firstTimer - 1) == 0 && (mode = gConsole->mMode) == 7) {
         if (mode == 7) {
             func_02102c14(0, 0, 0);
         }
@@ -193,7 +193,7 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
     if (screen->mUnk_08 != 0) {
         return;
     }
-    if (data_02159eb4->mMode != 7) {
+    if (gConsole->mMode != 7) {
         return;
     }
     func_02102bc0(0, data_02147380, 0);
@@ -202,17 +202,17 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
 
 void SetupAgPointOpen(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
-    if (data_02159eb4->mMode == 7) {
+    if (gConsole->mMode == 7) {
         StartSlideIn(&screen->mUnk_c4);
         StartSlideIn(&screen->mUnk_e4);
         StartSlideIn(&screen->mUnk_104);
     }
     screen->mUnk_04 = 0x3c;
-    if (data_02159eb4->mMode == 7) {
+    if (gConsole->mMode == 7) {
         func_02102c14(0, 0, 1);
     }
     screen->mUnk_08 = 0x4c;
-    if (data_02159eb4->mMode != 7) {
+    if (gConsole->mMode != 7) {
         return;
     }
     func_02102bc0(0, data_02147380, 1);
@@ -228,11 +228,11 @@ void AdvanceAgPointOpen(struct AgPointScreen *frames) {
 
 void SetupAgPointClose(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
-    if (data_02159eb4->mMode != 7) {
+    if (gConsole->mMode != 7) {
         return;
     }
     StartSlideOut(&screen->mUnk_c4);
-    if (data_02159eb4->mMode != 7) {
+    if (gConsole->mMode != 7) {
         return;
     }
     func_02102c14(0, 0, 0);

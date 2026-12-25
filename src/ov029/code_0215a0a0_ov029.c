@@ -75,11 +75,11 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     screen->mUnk_08 = 0;
     screen->mUnk_0c = 0;
     screen->mUnk_10 = 0;
-    screen->mConsole = func_020eed44(5, heap);
+    screen->mConsole = CreateConsole(5, heap);
     screen->mMainOam = func_02006cb4(heap, 0x80);
     screen->mSubOam = func_02006cb4(heap, 0x80);
-    func_020ed584(screen->mMainOam);
-    func_020ed56c(screen->mSubOam);
+    SetConsoleMainOamBuffer(screen->mMainOam);
+    SetConsoleSubOamBuffer(screen->mSubOam);
     gCompeKind5Screen = screen;
 }
 
@@ -109,7 +109,7 @@ void InitCompeKind5Screen(void) {
 void UpdateCompeKind5Screen(void) {
     ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
     ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
-    func_020edc68();
+    UpdateConsole();
 }
 
 void UploadCompeKind5Screen(void) {
@@ -120,9 +120,9 @@ void UploadCompeKind5Screen(void) {
     GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
     subOam = gCompeKind5Screen->mSubOam;
     GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
-    func_020ed8a0();
+    UpdateConsoleBeforeTransfer();
     NNS_GfdDoVramTransfer();
-    func_020ed7b8();
+    UpdateConsoleAfterTransfer();
 }
 
 // screen of the compe archive that runs a console made with kind 5
@@ -138,7 +138,7 @@ s32 RunCompeKind5Screen(void) {
         func_0200412c();
         ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
         ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
-        func_020edc68();
+        UpdateConsole();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
@@ -147,15 +147,15 @@ s32 RunCompeKind5Screen(void) {
         GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
         subOam = gCompeKind5Screen->mSubOam;
         GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
-        func_020ed8a0();
+        UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
-        func_020ed7b8();
+        UpdateConsoleAfterTransfer();
         func_02003eec();
     } while (running != 0);
     func_02003cf0(0x3c);
     func_02003aa0(UpdateCompeKind5Screen, UploadCompeKind5Screen);
     func_020075a4();
-    func_020ed790();
+    ReleaseConsole();
     func_020c92d8();
     func_020c7740();
     func_020cbd60();

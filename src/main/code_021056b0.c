@@ -53,7 +53,7 @@ void UpdateHomeScene(struct HomeScene *home) {
     UpdateSlide(&home->mUnk_294, 0);
     UpdateSlide(&home->mUnk_2b4, 0);
     UpdateSlide(&home->mUnk_2d4, 0);
-    system = data_02159eb4;
+    system = gConsole;
     mode = system->mMode;
     switch (mode) {
         case 0:
@@ -71,7 +71,7 @@ void UpdateHomeScene(struct HomeScene *home) {
 
 void SetupHomeSceneMain(struct HomeScene *frames) {
     frames->mStateFrames = 0;
-    if (data_02159eb4->mMode != 3) {
+    if (gConsole->mMode != 3) {
         return;
     }
     func_020fb044(8);
@@ -122,7 +122,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
     struct Unk020cf098 *thirdData;
 
     home->mStatus.mResult = 0;
-    if (data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
+    if (gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
         touchX = (s16) (s32) gTouchState.mX;
         touchY = (s16) (s32) gTouchState.mY;
         rectIndex = func_021027bc(2, touchX, touchY);
@@ -291,7 +291,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
     home->mScrolling = 0;
     home->mScrollX = 0;
     home->mScrollY = 0;
-    prevScene = data_02159eb4->mPrevScene;
+    prevScene = gConsole->mPrevScene;
     switch (prevScene) {
         case 0x22:
             PlaceSlideIn(&home->mFirstDogSlide);
@@ -311,7 +311,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                     break;
             }
             home->mScrolling = 1;
-            func_020ed280(2, 8, 1);
+            SetConsolePlanesVisible(2, 8, 1);
             break;
         case 4:
         case 0x1e:
@@ -333,7 +333,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
             }
             break;
         case 0xa:
-            func_020ed280(2, 8, 0);
+            SetConsolePlanesVisible(2, 8, 0);
         default:
             StartSlideIn(&home->mFirstDogSlide);
             StartSlideIn(&home->mSecondDogSlide);
@@ -357,7 +357,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
             func_020f4d70();
             break;
     }
-    mode = data_02159eb4->mMode;
+    mode = gConsole->mMode;
     if (mode == 4 || mode == 0xa || mode == 0xe) {
         func_020f98f8(1);
         HideButton(&home->mUnk_18);
@@ -384,7 +384,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
 
     if (home->mScrolling != 0) {
         if (home->mStateFrames <= 0x19) {
-            func_020ed280(2, 8, 1);
+            SetConsolePlanesVisible(2, 8, 1);
             phase = (u32) (home->mStateFrames << 0x10) >> 1;
             depth = (data_02124e64[((u16) (phase / 0x19 + 0xc000) >> 4) * 2] + 0x1000) * 0xc >> 0xc;
             shiftX = depth << 7;
@@ -393,12 +393,12 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             home->mScrollY = shiftY / 0x19;
             home->mStateFrames = home->mStateFrames + 1;
         } else {
-            data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-            data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-            func_020ed280(2, 8, 0);
+            gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+            gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+            SetConsolePlanesVisible(2, 8, 0);
             home->mScrolling = 0;
             home->mScrollResetPending = 1;
-            func_020edc34();
+            FinishConsoleSceneEnter();
         }
     } else {
         frames = home->mStateFrames;
@@ -406,14 +406,14 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             home->mStateFrames = frames + 1;
             return;
         }
-        if (data_02159eb4->mPrevScene == 4) {
-            func_020edc34();
+        if (gConsole->mPrevScene == 4) {
+            FinishConsoleSceneEnter();
             return;
         }
         if (func_020039c8() == 0) {
             return;
         }
-        func_020edc34();
+        FinishConsoleSceneEnter();
         return;
     }
 }

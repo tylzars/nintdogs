@@ -134,27 +134,27 @@ void func_02109b68(struct Unk02109b68 *a0) {
     func_0210334c(2, v6);
     func_021034d8(2, v7);
     func_021032f0(2, v8);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     v9 = a0->mUnk_00;
     switch (v9) {
         case 3:
-            func_020ed458(v2, "/ht_title_bg_03.NCLR", "/ht_title_bg_03.NCGR", "", "/ht_title_bg_03.NSCR");
+            LoadConsoleSubBg(v2, "/ht_title_bg_03.NCLR", "/ht_title_bg_03.NCGR", "", "/ht_title_bg_03.NSCR");
             break;
         case 0:
-            func_020ed458(v2, "/ht_title_bg_00.NCLR", "/ht_title_bg_00.NCGR", "", "/ht_title_bg_00.NSCR");
+            LoadConsoleSubBg(v2, "/ht_title_bg_00.NCLR", "/ht_title_bg_00.NCGR", "", "/ht_title_bg_00.NSCR");
             break;
         case 1:
-            func_020ed458(v2, "/ht_title_bg_01.NCLR", "/ht_title_bg_01.NCGR", "", "/ht_title_bg_01.NSCR");
+            LoadConsoleSubBg(v2, "/ht_title_bg_01.NCLR", "/ht_title_bg_01.NCGR", "", "/ht_title_bg_01.NSCR");
             break;
         case 2:
-            func_020ed458(v2, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
+            LoadConsoleSubBg(v2, "/ht_title_bg_02.NCLR", "/ht_title_bg_02.NCGR", "", "/ht_title_bg_02.NSCR");
             break;
     }
     InitSlideByOffset(&a0->mUnk_08, 2, data_021475ec, 1, 0x11b, 0, 0xf);
     PlaceSlideIn(&a0->mUnk_08);
     func_020f9a28();
-    data_02159eb4->mFadeEnabled = 0;
+    gConsole->mFadeEnabled = 0;
     func_02102c14(2, 0, 1);
     func_02102c14(2, 1, 1);
     func_020ecbf8(0);
@@ -232,7 +232,7 @@ void func_02109a30(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void func_02109a24(struct Unk02109b68 *a0) {
@@ -242,6 +242,6 @@ void func_02109a24(struct Unk02109b68 *a0) {
 void func_021099f4(struct Unk02109b68 *a0) {
     a0->mUnk_28 = a0->mUnk_28 + 1;
     if (a0->mUnk_28 > 0) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }

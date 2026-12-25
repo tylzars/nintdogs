@@ -50,30 +50,30 @@
 #include "main/code_0210759c.h"
 #include "main/code_02107b64.h"
 
-struct SceneHandlers data_0214b3e4 = {0,
-                                      'stem',
-                                      'OpSy',
-                                      InitOptionSystemScene,
-                                      NopUpdateOptionSystemScene,
-                                      NopSetupOptionSystemSceneMain,
-                                      UpdateOptionSystemSceneMain,
-                                      OptionSystemSceneBeforeTransfer,
-                                      (s32(*)()) NopOptionSystemSceneAfterTransfer,
-                                      NopSetupOptionSystemSceneEnter,
-                                      UpdateOptionSystemSceneEnter,
-                                      NopSetupOptionSystemSceneLeave,
-                                      UpdateOptionSystemSceneLeave};
+struct SceneHandlers gOptionSystemSceneHandlers = {0,
+                                                   'stem',
+                                                   'OpSy',
+                                                   InitOptionSystemScene,
+                                                   NopUpdateOptionSystemScene,
+                                                   NopSetupOptionSystemSceneMain,
+                                                   UpdateOptionSystemSceneMain,
+                                                   OptionSystemSceneBeforeTransfer,
+                                                   (s32(*)()) NopOptionSystemSceneAfterTransfer,
+                                                   NopSetupOptionSystemSceneEnter,
+                                                   UpdateOptionSystemSceneEnter,
+                                                   NopSetupOptionSystemSceneLeave,
+                                                   UpdateOptionSystemSceneLeave};
 const u8 gOptionSystemRowCellIds[18] = {0, 1, 4, 5, 6, 7, 2, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17};
-const struct Unk0211b6c8T data_02131854[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
-const struct Unk0211b6c8U data_0213184c[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};
+const struct ArrowCellIds gOptionArrowCells[4] = {{{0, 1}}, {{4, 5}}, {{6, 7}}, {{2, 3}}};
+const struct ArrowRectIds gOptionArrowRectIds[4] = {{0, 1}, {4, 5}, {6, 7}, {2, 3}};
 const u8 gOptionSystemExitSlideCellIds[4] = {18, 19, 20, 21};
-const u8 data_02131844[4] = {2, 3, 2, 3};
-const u8 data_02131840[4] = {0, 1, 0, 0};
-const u8 data_0213183c[4] = {0x14, 0x15, 0, 0};
-const struct Unk0211b6c8X data_0213185c[4] = {{{12, 11, -1}}, {{13, 14, 15}}, {{17, 16, -1}}, {{10, 8, 9}}};
-const u8 data_02131838[4] = {0x12, 0x13, 0, 0};
+const u8 gOptionChoiceCounts[4] = {2, 3, 2, 3};
+const u8 gOptionSystemLabelIds[4] = {0, 1, 0, 0};
+const u8 gOptionSystemBoxIds[4] = {0x14, 0x15, 0, 0};
+const struct ChoiceCellIds gOptionChoiceCells[4] = {{{12, 11, -1}}, {{13, 14, 15}}, {{17, 16, -1}}, {{10, 8, 9}}};
+const u8 gOptionExitCells[4] = {0x12, 0x13, 0, 0};
 
-void InitOptionSystemScene(struct Unk0211bed4V *scene) {
+void InitOptionSystemScene(struct OptionSystemScene *scene) {
     s32 loopIndex;
     NNSG2dBinaryFileHeader *buttonRects;
     void *buttonLayout;
@@ -106,17 +106,17 @@ void InitOptionSystemScene(struct Unk0211bed4V *scene) {
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
-    func_020f2774();
+    ResetTextBoxes();
     for (loopIndex = 0; loopIndex < 2; loopIndex++) {
-        func_020f2314(0, buttonImages, buttonLayout, data_0213183c[loopIndex], 0);
-        func_020f1d00(0, data_0213183c[loopIndex]);
-        func_020f1ba4(0, labelLayout, data_0213183c[loopIndex], data_02131840[loopIndex],
-                      func_020cbbe8(data_02159e30->mUnk_30, 0xc9, loopIndex));
+        FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gOptionSystemBoxIds[loopIndex], 0);
+        ClearTextBoxByKey(0, gOptionSystemBoxIds[loopIndex]);
+        PrintTextBox(0, labelLayout, gOptionSystemBoxIds[loopIndex], gOptionSystemLabelIds[loopIndex],
+                     func_020cbbe8(data_02159e30->mUnk_30, 0xc9, loopIndex));
     }
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
-                  "/fs_option_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     for (index = 0; index < 0x12; index++) {
         func_02102ecc(2, gOptionSystemRowCellIds[index], scene->mRowSlideX << 4 >> 0x10,
                       scene->mRowSlideY << 4 >> 0x10);
@@ -125,31 +125,31 @@ void InitOptionSystemScene(struct Unk0211bed4V *scene) {
         func_02102ecc(2, gOptionSystemExitSlideCellIds[loopIndex], scene->mExitSlideX << 4 >> 0x10,
                       scene->mExitSlideY << 4 >> 0x10);
     }
-    func_020cefd4(&scene->mUnk_6c);
-    scene->mUnk_c0 = scene->mUnk_6c;
+    func_020cefd4(&scene->mSettings);
+    scene->mSavedSettings = scene->mSettings;
     for (index = 0; index < 4; index++) {
         switch (index) {
             case 0:
-                scene->mUnk_68[index] = scene->mUnk_6c.mUnk_29;
+                scene->mRowChoices[index] = scene->mSettings.mUnk_29;
                 break;
             case 3:
-                scene->mUnk_68[index] = scene->mUnk_6c.mUnk_28;
+                scene->mRowChoices[index] = scene->mSettings.mUnk_28;
                 break;
             case 1:
-                scene->mUnk_68[index] = scene->mUnk_6c.mUnk_24 - 1;
+                scene->mRowChoices[index] = scene->mSettings.mUnk_24 - 1;
                 break;
             case 2:
-                scene->mUnk_68[index] = scene->mUnk_6c.mShowClock;
+                scene->mRowChoices[index] = scene->mSettings.mShowClock;
                 break;
         }
     }
     func_020f97b8();
     for (index = 0; index < 4; index++) {
-        for (choice = 0; choice < data_02131844[index]; choice++) {
-            if (choice == scene->mUnk_68[index]) {
-                func_02102c14(2, (u16) data_0213185c[index].mUnk_00[choice], 1);
+        for (choice = 0; choice < gOptionChoiceCounts[index]; choice++) {
+            if (choice == scene->mRowChoices[index]) {
+                func_02102c14(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 1);
             } else {
-                func_02102c14(2, (u16) data_0213185c[index].mUnk_00[choice], 0);
+                func_02102c14(2, (u16) gOptionChoiceCells[index].mCellIds[choice], 0);
             }
         }
     }
@@ -160,7 +160,7 @@ void NopUpdateOptionSystemScene(void) {}
 
 void NopSetupOptionSystemSceneMain(void) {}
 
-void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
+void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
     s32 touchX;
     s32 rectId;
     s32 row;
@@ -222,7 +222,7 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
             }
             break;
         case 3:
-            if (data_02159eb4->mSubTouchEnabled == 0) {
+            if (gConsole->mSubTouchEnabled == 0) {
                 break;
             }
             touchX = gTouchState.mX;
@@ -233,10 +233,10 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
             }
             row = -1;
             for (i = 0; i < 4; i++) {
-                if (rectId == data_0213184c[i].mUnk_00) {
+                if (rectId == gOptionArrowRectIds[i].mPrevRectId) {
                     row = i;
                     stepOrCell = -1;
-                } else if (rectId == data_0213184c[i].mUnk_01) {
+                } else if (rectId == gOptionArrowRectIds[i].mNextRectId) {
                     row = i;
                     stepOrCell = 1;
                 }
@@ -244,38 +244,38 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
             if (row != -1) {
                 switch (row) {
                     case 0:
-                        choice = scene->mUnk_6c.mUnk_29;
+                        choice = scene->mSettings.mUnk_29;
                         break;
                     case 3:
-                        choice = scene->mUnk_6c.mUnk_28;
+                        choice = scene->mSettings.mUnk_28;
                         break;
                     case 1:
-                        choice = scene->mUnk_6c.mUnk_24 - 1;
+                        choice = scene->mSettings.mUnk_24 - 1;
                         break;
                     case 2:
-                        choice = scene->mUnk_6c.mShowClock;
+                        choice = scene->mSettings.mShowClock;
                         break;
                 }
                 choice += stepOrCell;
                 if (choice < 0) {
-                    choice = data_02131844[row] - 1;
+                    choice = gOptionChoiceCounts[row] - 1;
                 }
-                if (choice >= data_02131844[row]) {
+                if (choice >= gOptionChoiceCounts[row]) {
                     choice = 0;
                 }
                 switch (row) {
                     case 0:
-                        scene->mUnk_6c.mUnk_29 = choice;
+                        scene->mSettings.mUnk_29 = choice;
                         break;
                     case 3:
-                        scene->mUnk_6c.mUnk_28 = choice;
+                        scene->mSettings.mUnk_28 = choice;
                         break;
                     case 1:
-                        scene->mUnk_6c.mUnk_24 = choice + 1;
-                        func_02096e4c(scene->mUnk_6c.mUnk_24);
+                        scene->mSettings.mUnk_24 = choice + 1;
+                        func_02096e4c(scene->mSettings.mUnk_24);
                         break;
                     case 2:
-                        scene->mUnk_6c.mShowClock = choice;
+                        scene->mSettings.mShowClock = choice;
                         if (choice == 0) {
                             CloseClockWindow();
                         } else {
@@ -283,18 +283,18 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
                         }
                         break;
                 }
-                InitButton(&scene->mButton, 2, data_02131854[row].mUnk_00[stepOrCell + 1 >> 1], 1, 1, 2, 0, 0, 0, 0xa,
-                           0);
+                InitButton(&scene->mButton, 2, gOptionArrowCells[row].mCellIds[stepOrCell + 1 >> 1], 1, 1, 2, 0, 0, 0,
+                           0xa, 0);
                 PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
                 scene->mChangedRow = row;
                 scene->mChangedChoice = choice;
-                scene->mUnk_68[scene->mChangedRow] = scene->mChangedChoice;
+                scene->mRowChoices[scene->mChangedRow] = scene->mChangedChoice;
                 for (j = 0; j < 4; j++) {
-                    for (choiceIndex = 0; choiceIndex < data_02131844[j]; choiceIndex++) {
-                        if (choiceIndex == scene->mUnk_68[j]) {
-                            func_02102c14(2, (u16) data_0213185c[j].mUnk_00[choiceIndex], 1);
+                    for (choiceIndex = 0; choiceIndex < gOptionChoiceCounts[j]; choiceIndex++) {
+                        if (choiceIndex == scene->mRowChoices[j]) {
+                            func_02102c14(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 1);
                         } else {
-                            func_02102c14(2, (u16) data_0213185c[j].mUnk_00[choiceIndex], 0);
+                            func_02102c14(2, (u16) gOptionChoiceCells[j].mCellIds[choiceIndex], 0);
                         }
                     }
                 }
@@ -311,7 +311,7 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
                     func_0208ff8c(exitIndex);
                 }
                 if (exitIndex != -1) {
-                    InitButton(&scene->mButton, 2, data_02131838[exitIndex], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                    InitButton(&scene->mButton, 2, gOptionExitCells[exitIndex], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
                     PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
                     scene->mExitButtonIndex = exitIndex;
                     scene->mNextState = 4;
@@ -321,8 +321,8 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
         case 4:
             if (scene->mExitButtonIndex != -1) {
                 if (UpdateButton(&scene->mButton) != NULL) {
-                    if (scene->mExitButtonIndex == 0 && scene->mUnk_c0.mUnk_28 == 0 &&
-                        (u32) ((s8) (scene->mUnk_6c.mUnk_28 - 1) & 0xff) <= 1) {
+                    if (scene->mExitButtonIndex == 0 && scene->mSavedSettings.mUnk_28 == 0 &&
+                        (u32) ((s8) (scene->mSettings.mUnk_28 - 1) & 0xff) <= 1) {
                         if (func_020c8d30() != 0 && func_020c0ab8() != 0) {
                             func_020d2c64(0xb, 0x30a2, NULL, NULL, NULL);
                             scene->mNextState = 5;
@@ -331,8 +331,8 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
                             scene->mNextState = 6;
                         }
                     } else {
-                        if ((scene->mExitButtonIndex == 0 && scene->mUnk_6c.mUnk_28 == 0) ||
-                            (scene->mExitButtonIndex == 1 && scene->mUnk_c0.mUnk_28 == 0)) {
+                        if ((scene->mExitButtonIndex == 0 && scene->mSettings.mUnk_28 == 0) ||
+                            (scene->mExitButtonIndex == 1 && scene->mSavedSettings.mUnk_28 == 0)) {
                             func_020c0aec();
                             data_02159e10.mUnk_02 = 0;
                         }
@@ -347,7 +347,7 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
         case 5:
             if (gMessageWindow->mIsClosed != 0) {
                 if (gMessageWindow->mChoice != 0) {
-                    scene->mUnk_6c.mUnk_28 = 0;
+                    scene->mSettings.mUnk_28 = 0;
                 } else {
                     func_020c0b00();
                     data_02159e10.mUnk_02 = 1;
@@ -359,7 +359,7 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
         case 6:
             if (gMessageWindow->mIsClosed != 0) {
                 scene->mNextState = 7;
-                scene->mUnk_6c.mUnk_28 = 0;
+                scene->mSettings.mUnk_28 = 0;
                 func_0208ff8c(0x3d);
             }
             break;
@@ -392,8 +392,8 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
             if (gone != 0) {
                 *k = -1;
                 if (scene->mExitButtonIndex == 0) {
-                    func_020cef98(&scene->mUnk_6c);
-                    if (scene->mUnk_6c.mUnk_29 == 0) {
+                    func_020cef98(&scene->mSettings);
+                    if (scene->mSettings.mUnk_29 == 0) {
                         data_02159e68->mUnk_00 &= ~1;
                     } else {
                         data_02159e68->mUnk_00 |= 1;
@@ -401,13 +401,13 @@ void UpdateOptionSystemSceneMain(struct Unk0211bed4V *scene) {
                     }
                 }
                 if (scene->mExitButtonIndex == 1) {
-                    if (scene->mUnk_c0.mShowClock == 0) {
+                    if (scene->mSavedSettings.mShowClock == 0) {
                         CloseClockWindow();
                     } else {
                         OpenClockWindow();
                     }
                 }
-                func_020eea98(0xf);
+                RequestConsoleScene(0xf);
             }
             break;
     }

@@ -52,7 +52,7 @@ void ProcessDsTrickResult(void) {
     s32 text;
     s32 kind;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     script = GetScriptSceneWork(manager);
     request = &script->mUnk_254;
     if (script->mWatchTimeLimit == 0) {
@@ -60,23 +60,23 @@ void ProcessDsTrickResult(void) {
     }
     text = request->mUnk_10;
     manager->mUnk_11164 = request->mUnk_0c;
-    data_02159eb4->mUnk_11168 = text;
+    gConsole->mUnk_11168 = text;
     kind = request->mUnk_08;
     switch (kind) {
         default:
             return;
         case 0:
             SetScriptLine(0x1b);
-            data_02159eb4->mScriptData.mState = 0xa;
+            gConsole->mScriptData.mState = 0xa;
             return;
         case 1:
             SetScriptLine(0x1f);
-            data_02159eb4->mScriptData.mState = 0xf;
+            gConsole->mScriptData.mState = 0xf;
             func_020f4b4c();
             return;
         case 2:
             SetScriptLine(0x25);
-            data_02159eb4->mScriptData.mState = 0x14;
+            gConsole->mScriptData.mState = 0x14;
             if ((u32) GetDsTrickValue() < 4) {
                 SetDsPointBg(2);
                 return;
@@ -87,17 +87,17 @@ void ProcessDsTrickResult(void) {
 }
 
 BOOL Is2DItemScene(void) {
-    return data_02159eb4->mScene == 0xa;
+    return gConsole->mScene == 0xa;
 }
 
 void RequestTitleScene(void) {
-    func_020eea98(0x22);
+    RequestConsoleScene(0x22);
 }
 
 void SetScriptNextOpen(s32 open) {
     s32 scene;
 
-    scene = data_02159eb4->mScene;
+    scene = gConsole->mScene;
     if (scene != 2 && scene != 0x25) {
         return;
     }

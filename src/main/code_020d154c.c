@@ -56,15 +56,15 @@ static inline void func_020d1db0_inline(struct OptionSettings *a0, s64 a1) {
 
 static inline void func_020d18ac_inline(s32 a0, void *a1, void *a2, s32 a3, s32 a4) {
     struct Unk02159e38B *v1;
-    struct Unk020d25acZ *v2;
+    struct SaveEntry *v2;
 
     v1 = data_02159e38;
     v2 = &v1->mUnk_0c[v1->mUnk_06];
-    v2->mUnk_00 = a0;
-    v2->mUnk_04 = a1;
-    v2->mUnk_08 = a2;
-    v2->mUnk_0c = a3;
-    v2->mUnk_10 = a4;
+    v2->mOffset = a0;
+    v2->mData = a1;
+    v2->mMirrorData = a2;
+    v2->mSize = a3;
+    v2->mHasChecksum = a4;
     data_02159e38->mUnk_06++;
 }
 
@@ -109,7 +109,7 @@ static inline s32 func_020d154c_inline2(const struct Unk020d1cdcZ *a0, u8 *a1, u
 }
 
 void func_020d218c(void) {
-    struct Unk020d21e4 *v1;
+    struct OwnerProfile *v1;
 
     v1 = &data_02159e38->mUnk_141c->mUnk_04;
     if (v1->mUnk_00.mUnk_00 == 0 && v1->mUnk_00.mUnk_04 == 0) {

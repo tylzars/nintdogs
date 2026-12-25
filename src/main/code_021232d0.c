@@ -33,13 +33,13 @@
 #include "registers.h"
 
 const u8 gFriendInfoButtonCellId[4] = {0x37, 0, 0, 0};
-const u8 data_02131a5c[4] = {6, 7, 8, 0};
+const u8 gFriendDogCellIds[4] = {6, 7, 8, 0};
 const u8 gFriendDogMarkCellIds[4][2] = {{9, 0xa}, {0xb, 0xc}, {0xd, 0xe}, {0, 0}};
 const u8 gFriendInfoCellIds[24] = {0,    1,    2,    3,    4,    5,    0xf,  0x10, 0x11, 0x12, 0x13, 0x14,
                                    0x15, 0x16, 0x17, 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0,    0};
 
-void UpdateFriendInfoCells(struct Unk021229f8 *scene) {
-    struct Unk020cf000 *profile;
+void UpdateFriendInfoCells(struct FriendInfoScene *scene) {
+    struct FriendProfile *profile;
     s32 unused;
     s32 dogSlot;
     s32 i;
@@ -47,9 +47,9 @@ void UpdateFriendInfoCells(struct Unk021229f8 *scene) {
     u8 firstMark;
     u8 secondMark;
 
-    profile = func_020cd9cc(scene->mUnk_1ca8);
+    profile = func_020cd9cc(scene->mFriendIndex);
     for (i = 0; i < 0x16; i++) {
-        if (scene->mUnk_00 != FRIEND_INFO_STATE_BG_IN && scene->mUnk_00 != FRIEND_INFO_STATE_BG_OUT) {
+        if (scene->mState != FRIEND_INFO_STATE_BG_IN && scene->mState != FRIEND_INFO_STATE_BG_OUT) {
             func_02102c14(2, gFriendInfoCellIds[i], TRUE);
             func_02102ecc(2, gFriendInfoCellIds[i], scene->mCellShiftX << 4 >> 0x10, 0);
         } else {
@@ -57,7 +57,7 @@ void UpdateFriendInfoCells(struct Unk021229f8 *scene) {
         }
     }
     buttonCell = gFriendInfoButtonCellId;
-    if (scene->mUnk_00 != FRIEND_INFO_STATE_BG_IN && scene->mUnk_00 != FRIEND_INFO_STATE_BG_OUT) {
+    if (scene->mState != FRIEND_INFO_STATE_BG_IN && scene->mState != FRIEND_INFO_STATE_BG_OUT) {
         func_02102c14(2, *buttonCell, TRUE);
         func_02102ecc(2, *buttonCell, scene->mButtonShiftX << 4 >> 0x10, 0);
     } else {
@@ -65,7 +65,7 @@ void UpdateFriendInfoCells(struct Unk021229f8 *scene) {
     }
     dogSlot = 0;
     for (i = 0; i < 3; i++) {
-        func_02102c14(2, data_02131a5c[i], dogSlot);
+        func_02102c14(2, gFriendDogCellIds[i], dogSlot);
         firstMark = gFriendDogMarkCellIds[i][0];
         func_02102c14(2, firstMark, dogSlot);
         secondMark = gFriendDogMarkCellIds[i][1];
@@ -73,13 +73,13 @@ void UpdateFriendInfoCells(struct Unk021229f8 *scene) {
         func_02102ecc(2, firstMark, scene->mCellShiftX << 4 >> 0x10, dogSlot);
         func_02102ecc(2, secondMark, scene->mCellShiftX << 4 >> 0x10, dogSlot);
     }
-    if (scene->mUnk_00 == FRIEND_INFO_STATE_BG_IN || scene->mUnk_00 == FRIEND_INFO_STATE_BG_OUT) {
+    if (scene->mState == FRIEND_INFO_STATE_BG_IN || scene->mState == FRIEND_INFO_STATE_BG_OUT) {
         return;
     }
     for (i = 0; i < 3; i++) {
         if (profile->mUnk_68[i].mBreed != 0xffff) {
-            func_02102c14(2, data_02131a5c[dogSlot], TRUE);
-            func_02102ecc(2, data_02131a5c[dogSlot], scene->mCellShiftX << 4 >> 0x10, 0);
+            func_02102c14(2, gFriendDogCellIds[dogSlot], TRUE);
+            func_02102ecc(2, gFriendDogCellIds[dogSlot], scene->mCellShiftX << 4 >> 0x10, 0);
             if (profile->mUnk_68[i].mMarkKind == 0) {
                 func_02102c14(2, gFriendDogMarkCellIds[dogSlot][0], TRUE);
                 func_02102c14(2, gFriendDogMarkCellIds[dogSlot][1], FALSE);

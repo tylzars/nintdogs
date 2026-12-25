@@ -59,7 +59,7 @@
 
 char data_02143c5c[] = "FTS";
 
-const struct Unk02130ea4 data_02130ea4[30] = {
+const struct OverlayEntry gOverlayEntries[30] = {
     {8, func_ov008_0215a0a0},
     {9, func_ov009_0215a0a0},
     {10, func_ov010_0215a0a0},
@@ -92,7 +92,7 @@ const struct Unk02130ea4 data_02130ea4[30] = {
     {29, RunCompeKind5Screen},
 };
 
-s32 data_02143c58 = -1;
+s32 gLoadedOverlayIndex = -1;
 char data_02143c60[] = "FTT";
 char data_02143c7c[] = "nitro_dog_t";
 char data_02143c88[] = "nitro_dog_s";
@@ -177,37 +177,37 @@ void func_020d2b80(struct Unk0207d42cB **a0) {
 }
 
 s32 func_020d2b28(s32 a0, void *a1) {
-    const struct Unk02130ea4 *v3;
+    const struct OverlayEntry *v3;
     s32 v1;
     s32 v2;
     struct Unk02002e48 b0;
 
-    v3 = &data_02130ea4[a0];
-    v1 = v3->mUnk_00;
-    data_02143c58 = v1;
+    v3 = &gOverlayEntries[a0];
+    v1 = v3->mOverlayId;
+    gLoadedOverlayIndex = v1;
     func_02002f94(&b0, v3->mUnk_04, v1);
     v2 = func_02002e60(&b0, a1);
-    data_02143c58 = -1;
+    gLoadedOverlayIndex = -1;
     return v2;
 }
 
 void func_020d2afc(s32 a0) {
     s32 v1;
 
-    v1 = data_02130ea4[a0].mUnk_00;
-    data_02143c58 = a0;
+    v1 = gOverlayEntries[a0].mOverlayId;
+    gLoadedOverlayIndex = a0;
     FS_LoadOverlay(0, v1);
 }
 
 void func_020d2aa8(void) {
     s32 v1;
 
-    v1 = data_02143c58;
+    v1 = gLoadedOverlayIndex;
     if (v1 == -1) {
         return;
     }
-    FS_UnloadOverlay(0, data_02130ea4[v1].mUnk_00);
-    data_02143c58 = -1;
+    FS_UnloadOverlay(0, gOverlayEntries[v1].mOverlayId);
+    gLoadedOverlayIndex = -1;
 }
 
 void func_020d29f4(s32 *a0, s32 a1, s32 a2) {
@@ -293,22 +293,22 @@ void func_020d28b0(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4) {
 s32 func_020d25ac(s32 a0) {
     struct Unk02159e38B *v1;
     s32 v2;
-    struct Unk020d25acZ *v3;
+    struct SaveEntry *v3;
     struct SaveArea *v4;
     s32 v5;
     struct Unk02159e38B *v6;
     struct Unk02159e38B *v7;
     s32 v8;
     struct Unk02159e38B *v9;
-    struct Unk020d25acZ *v10;
+    struct SaveEntry *v10;
     struct SaveArea *v11;
-    struct Unk020d25acZ *v12;
+    struct SaveEntry *v12;
     struct SaveArea *v13;
     s32 v14;
     struct Unk02159e38B *v15;
     struct Unk02159e38B *v16;
     s32 v17;
-    struct Unk020d25acZ *v18;
+    struct SaveEntry *v18;
     struct SaveArea *v19;
     struct Unk02159e38B *v20;
 
@@ -322,11 +322,11 @@ s32 func_020d25ac(s32 a0) {
             case 0:
                 v3 = &v1->mUnk_0c[v1->mUnk_04];
                 v1->mUnk_08 = 1;
-                if (v3->mUnk_10 != 0) {
+                if (v3->mHasChecksum != 0) {
                     v4 = func_020d28d8(0, 0);
                     func_020d29f4(func_020d29e4(v4, 0), v4->mEntrySize, 1);
                 }
-                func_020d28b0(v3->mUnk_00, v3->mUnk_04, v3->mUnk_0c, 0, 0);
+                func_020d28b0(v3->mOffset, v3->mData, v3->mSize, 0, 0);
                 break;
             case 1:
                 v5 = a0 != 0 ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
@@ -343,18 +343,18 @@ s32 func_020d25ac(s32 a0) {
                         data_02159e38->mUnk_04 = 0;
                         v9 = data_02159e38;
                         v10 = &v9->mUnk_0c[v9->mUnk_04];
-                        if (v10->mUnk_10 != 0) {
+                        if (v10->mHasChecksum != 0) {
                             v11 = func_020d28d8(0, 0);
                             func_020d29f4(func_020d29d4(v11, 0), v11->mEntrySize, 1);
                         }
-                        func_020d28b0(v10->mUnk_00 + 0x20000, v10->mUnk_08, v10->mUnk_0c, 0, 0);
+                        func_020d28b0(v10->mOffset + 0x20000, v10->mMirrorData, v10->mSize, 0, 0);
                     } else {
                         v12 = &v7->mUnk_0c[(s16) v8];
-                        if (v12->mUnk_10 != 0) {
+                        if (v12->mHasChecksum != 0) {
                             v13 = func_020d28d8(0, 0);
                             func_020d29f4(func_020d29e4(v13, 0), v13->mEntrySize, 1);
                         }
-                        func_020d28b0(v12->mUnk_00, v12->mUnk_04, v12->mUnk_0c, 0, 0);
+                        func_020d28b0(v12->mOffset, v12->mData, v12->mSize, 0, 0);
                     }
                 }
                 break;
@@ -372,11 +372,11 @@ s32 func_020d25ac(s32 a0) {
                         v16->mUnk_08 = 3;
                     } else {
                         v18 = &v16->mUnk_0c[(s16) v17];
-                        if (v18->mUnk_10 != 0) {
+                        if (v18->mHasChecksum != 0) {
                             v19 = func_020d28d8(0, 0);
                             func_020d29f4(func_020d29d4(v19, 0), v19->mEntrySize, 1);
                         }
-                        func_020d28b0(v18->mUnk_00 + 0x20000, v18->mUnk_08, v18->mUnk_0c, 0, 0);
+                        func_020d28b0(v18->mOffset + 0x20000, v18->mMirrorData, v18->mSize, 0, 0);
                     }
                 }
                 break;
@@ -460,7 +460,7 @@ void func_020d2394(struct Unk020cf098 *a0, s32 *a1, s32 a2) {
     a0->mUnk_7e0.mUnk_04 = 0;
 }
 
-void func_020d21e4(struct Unk020d21e4 *a0) {
+void func_020d21e4(struct OwnerProfile *a0) {
     struct Unk0214d750B *v1;
     struct RTCDate *v2;
     struct RTCTime *v3;
@@ -510,7 +510,7 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
         v8 = &b16;
         do {
             if (v4 < 0xa) {
-                a0->mUnk_0c[v4] = v8->mNickName[v4];
+                a0->mNickName[v4] = v8->mNickName[v4];
             }
             v4++;
             v9 = b16.mNickNameLength;
@@ -522,13 +522,13 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
         v12 = &b16;
         do {
             if (v10 < 0x1a) {
-                a0->mUnk_22[v10] = v12->mComment[v10];
+                a0->mComment[v10] = v12->mComment[v10];
             }
             v10++;
             v13 = b16.mCommentLength;
         } while (v10 < v13);
     }
-    a0->mUnk_58 = 0;
-    a0->mUnk_5a = b16.mBirthdayMonth;
-    a0->mUnk_5b = b16.mBirthdayDay;
+    a0->mIconNo = 0;
+    a0->mBirthMonth = b16.mBirthdayMonth;
+    a0->mBirthDay = b16.mBirthdayDay;
 }

@@ -50,7 +50,7 @@
 struct Unk02145210 data_02145210[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 
 s32 func_020fc51c(void) {
-    return data_02145210[data_02159eb4->mClock3d.mClockId].mUnk_00;
+    return data_02145210[gConsole->mClock3d.mClockId].mUnk_00;
 }
 
 s32 func_020fc3f4(struct Clock3d *a0, struct Unk0207d42cB **a1, s32 a2) {
@@ -61,7 +61,7 @@ s32 func_020fc3f4(struct Clock3d *a0, struct Unk0207d42cB **a1, s32 a2) {
     char b128[68];
 
     a0->mClockId = a2;
-    v1 = data_02159eb4->mClock3d.mClockId;
+    v1 = gConsole->mClock3d.mClockId;
     if (data_02145210[v1].mUnk_00 != 0) {
         snprintf(b0, 0x40, "clock3D_a%02d", data_02145210[v1].mUnk_04);
     } else {

@@ -70,7 +70,7 @@ void func_ov001_0215bb70(void) {
     struct Unk020861a4Z v5;
     struct Unk020861a4Z v6;
     volatile u16 v4;
-    struct Unk020cb784Z b2;
+    struct TagResult b2;
     struct Unk02086528 v1 = {NULL, 0x100, 0xc0, 0, NULL};
     u16 b0[2][3];
     struct Unk02085ce8B *v2;
@@ -87,8 +87,8 @@ void func_ov001_0215bb70(void) {
     v3 = func_020cbbe8(data_02159e30->mUnk_2c,
                        data_ov001_0215c540->mUnk_00 * 100 + 0x2af8 + data_ov001_0215c540->mUnk_0c * 5, 0);
     func_020cacf0(&b2, v7, &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, v3, (u8) v2->mUnk_06, 0);
-    func_020ecffc(data_ov001_0215c1dc[data_ov001_0215c540->mUnk_00], b0[0]);
-    func_020ecffc(data_ov001_0215c540->mUnk_0c + 1, b0[1]);
+    FormatDecimal(data_ov001_0215c1dc[data_ov001_0215c540->mUnk_00], b0[0]);
+    FormatDecimal(data_ov001_0215c540->mUnk_0c + 1, b0[1]);
     v2 = func_02085ce8(data_ov001_0215c540->mUnk_c168, 1);
     func_ov001_0215bb70_inline(&v5, &v6, v2);
     func_020cac88(&b2, data_02159e5c, &v1, v5, v6, v2->mUnk_04, v2->mUnk_05, b0[0], (u8) v2->mUnk_06, 0, 6);

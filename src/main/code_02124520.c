@@ -34,19 +34,19 @@
 #include "main/code_02124a64.h"
 #include "screen_data_unpack.h"
 
-struct SceneHandlers data_0214bcbc = {0,
-                                      'c@@@',
-                                      'OpRe',
-                                      InitBestRecordsScene,
-                                      NopUpdateBestRecordsScene,
-                                      NopSetupBestRecordsSceneMain,
-                                      UpdateBestRecordsSceneMain,
-                                      BestRecordsSceneBeforeTransfer,
-                                      (s32(*)()) NopBestRecordsSceneAfterTransfer,
-                                      NopSetupBestRecordsSceneEnter,
-                                      UpdateBestRecordsSceneEnter,
-                                      NopSetupBestRecordsSceneLeave,
-                                      UpdateBestRecordsSceneLeave};
+struct SceneHandlers gBestRecordsSceneHandlers = {0,
+                                                  'c@@@',
+                                                  'OpRe',
+                                                  InitBestRecordsScene,
+                                                  NopUpdateBestRecordsScene,
+                                                  NopSetupBestRecordsSceneMain,
+                                                  UpdateBestRecordsSceneMain,
+                                                  BestRecordsSceneBeforeTransfer,
+                                                  (s32(*)()) NopBestRecordsSceneAfterTransfer,
+                                                  NopSetupBestRecordsSceneEnter,
+                                                  UpdateBestRecordsSceneEnter,
+                                                  NopSetupBestRecordsSceneLeave,
+                                                  UpdateBestRecordsSceneLeave};
 
 void InitBestRecordsScene(struct BestRecordsScene *scene) {
     s32 i;
@@ -80,15 +80,15 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
     scene->mLabelLayout = labelLayout;
-    func_020f2774();
+    ResetTextBoxes();
     for (i = 0; i < 4; i++) {
-        func_020f2314(0, nceData, cellLayout, gBestRecordsNameCellIds[i], 0);
-        func_020f2314(0, nceData, cellLayout, gBestRecordsScoreCellIds[i], 0);
+        FindOrCreateObjTextBox(0, nceData, cellLayout, gBestRecordsNameCellIds[i], 0);
+        FindOrCreateObjTextBox(0, nceData, cellLayout, gBestRecordsScoreCellIds[i], 0);
     }
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
-                  "/fs_option_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     scene->mTargetY = func_0210303c(2, 0x1b) << 0xc;
     for (i = 0; i < 3; i++) {
         scene->mButtonY[i] = func_0210303c(2, gBestRecordsButtonCellIds[i]) << 0xc;

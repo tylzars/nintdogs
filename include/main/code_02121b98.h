@@ -6,8 +6,8 @@
 #include "code_020033f8.h"
 
 struct TouchButton;
-struct Unk02121e38Z;
+struct DogInfoScene;
 
-void UpdateDogInfoSceneMain(struct Unk02121e38Z *scene);
+void UpdateDogInfoSceneMain(struct DogInfoScene *scene);
 void NopSetupDogInfoSceneMain(void);
 void NopUpdateDogInfoScene(void);

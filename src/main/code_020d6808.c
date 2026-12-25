@@ -594,7 +594,7 @@ void *func_020d7678(void *a0) {
     func_020436d8(v6);
     func_020a67f8(v6);
     func_02115624(v6);
-    v14 = *(&data_02143c58) == 0x16 ? func_ov004_0216cadc() != 0 : 0;
+    v14 = *(&gLoadedOverlayIndex) == 0x16 ? func_ov004_0216cadc() != 0 : 0;
     if (v14 != 0) {
         func_ov004_0216c840(v6);
     }
@@ -604,7 +604,7 @@ void *func_020d7678(void *a0) {
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_0216278c(v6);
     }
-    v16 = *(&data_02143c58) == 0x17 ? func_ov005_02162f64() != 0 : 0;
+    v16 = *(&gLoadedOverlayIndex) == 0x17 ? func_ov005_02162f64() != 0 : 0;
     if (v16 != 0) {
         func_ov005_02162d34(v6);
     }
@@ -627,11 +627,11 @@ void func_020d73dc(void) {
         func_ov006_02163408();
         func_ov006_021627a8();
     }
-    v1 = data_02143c58 == 0x17 ? func_ov005_02162f64() != 0 : 0;
+    v1 = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != 0 : 0;
     if (v1 != 0) {
         func_ov005_02162d4c();
     }
-    v2 = data_02143c58 == 0x16 ? func_ov004_0216cadc() != 0 : 0;
+    v2 = gLoadedOverlayIndex == 0x16 ? func_ov004_0216cadc() != 0 : 0;
     if (v2 != 0) {
         func_ov004_0216ca30();
     }
@@ -647,8 +647,8 @@ void func_020d73dc(void) {
     if (IsTakeWalkActive() != 0) {
         func_ov004_0216279c();
     }
-    if (data_02159eb4) {
-        func_020ed790();
+    if (gConsole) {
+        ReleaseConsole();
     }
     func_020e2db8();
     func_020cbd60();
@@ -848,107 +848,107 @@ s32 func_020d6808(void *a0) {
     v10 = v9->mUnk_00;
     switch (v10) {
         case 0xc000:
-            func_020eed44(1, v1);
+            CreateConsole(1, v1);
             break;
         case 1:
-            func_020eed44(5, v1);
+            CreateConsole(5, v1);
             RequestScriptScene(7);
             break;
         case 3:
             if (data_02159e74->mUnk_00 == 0) {
-                func_020eed44(8, v1);
+                CreateConsole(8, v1);
                 ResetKeepButtons();
                 RequestAgiMapScene();
             } else {
-                func_020eed44(7, v1);
+                CreateConsole(7, v1);
                 RequestScriptScene(0x10);
-                data_02159eb4->mKeep.mBackButtonBlocked = 1;
+                gConsole->mKeep.mBackButtonBlocked = 1;
             }
             break;
         case 4:
-            func_020eed44(6, v1);
+            CreateConsole(6, v1);
             RequestScriptScene(0x13);
             break;
         case 0xc002:
             func_020e3078(v1, v9->mUnk_06, data_02159e74->mUnk_00);
             break;
         case 0x8003:
-            func_020eed44(5, v1);
+            CreateConsole(5, v1);
             RequestScriptScene(0xf);
             break;
         case 2:
-            func_020eed44(0, v1);
+            CreateConsole(0, v1);
             RequestDogSelectScene();
             ResetKeepButtons();
             break;
         case 7:
-            func_020eed44(0, v1);
+            CreateConsole(0, v1);
             RequestWallpaperScene();
-            data_02159eb4->mKeep.mBackButtonBlocked = 1;
+            gConsole->mKeep.mBackButtonBlocked = 1;
             break;
         case 8:
-            func_020eed44(3, v1);
+            CreateConsole(3, v1);
             ConsoleRequestHomeClockScene();
             ResetKeepButtons();
             break;
         case 0x10:
-            func_020eed44(0xc, v1);
+            CreateConsole(0xc, v1);
             func_020f8664();
             ResetKeepButtons();
             break;
         case 9:
-            func_020eed44(0xf, v1);
+            CreateConsole(0xf, v1);
             break;
         case 0xc:
-            func_020eed44(0xb, v1);
+            CreateConsole(0xb, v1);
             ResetKeepButtons();
-            data_02159eb4->mKeep.mBackButtonBlocked = 1;
+            gConsole->mKeep.mBackButtonBlocked = 1;
             func_020f97b8();
             break;
         case 0xa:
         case 0xb:
-            func_020eed44(4, v1);
+            CreateConsole(4, v1);
             RequestHomeScene();
             break;
         case 0x12:
-            func_020eed44(0xe, v1);
+            CreateConsole(0xe, v1);
             RequestHomeScene();
             break;
         case 0xd:
-            func_020eed44(0xa, v1);
+            CreateConsole(0xa, v1);
             RequestKennelTopScene();
             break;
         case 0xe:
-            func_020eed44(9, v1);
+            CreateConsole(9, v1);
             RequestDogHotelTopScene();
             break;
         case 0:
-            func_020eed44(0, v1);
+            CreateConsole(0, v1);
             break;
         case 0x11:
-            func_020eed44(0, v1);
+            CreateConsole(0, v1);
             RequestWallpaperScene();
-            data_02159eb4->mKeep.mBackButtonBlocked = 1;
-            data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+            gConsole->mKeep.mBackButtonBlocked = 1;
+            gConsole->mKeep.mOtherButtonsHidden = 1;
             break;
         case 0x8005:
-            func_020eed44(0, v1);
+            CreateConsole(0, v1);
             RequestWallpaperScene();
-            data_02159eb4->mKeep.mBackButtonBlocked = 1;
-            data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+            gConsole->mKeep.mBackButtonBlocked = 1;
+            gConsole->mKeep.mOtherButtonsHidden = 1;
             break;
         case 6:
-            func_020eed44(0, v1);
+            CreateConsole(0, v1);
             RequestWallpaperScene();
             break;
         default:
-            func_020eed44(0, v1);
+            CreateConsole(0, v1);
             RequestHomeScene();
             break;
     }
-    if (data_02159eb4) {
-        func_020ed584(data_02159e74->mUnk_0c);
-        func_020ed56c(data_02159e74->mUnk_10);
+    if (gConsole) {
+        SetConsoleMainOamBuffer(data_02159e74->mUnk_0c);
+        SetConsoleSubOamBuffer(data_02159e74->mUnk_10);
     }
     func_020dba70();
     func_020e3018();
@@ -970,7 +970,7 @@ s32 func_020d6808(void *a0) {
     }
     func_02111fc4(v1);
     func_02111ea4(0);
-    v12 = data_02143c58 == 0x17 ? func_ov005_02162f64() != 0 : 0;
+    v12 = gLoadedOverlayIndex == 0x17 ? func_ov005_02162f64() != 0 : 0;
     if (v12 != 0) {
         v13 = data_02159e7c->mUnk_10;
         b4.mUnk_00 = 0;

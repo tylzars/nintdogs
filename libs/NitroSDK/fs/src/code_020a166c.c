@@ -18,7 +18,7 @@ void NopSetupDogHotelTopSceneLeave(void) {}
 void UpdateDogHotelTopSceneLeave(void) {
     struct Console *console;
 
-    console = data_02159eb4;
+    console = gConsole;
     if (console->mNextScene == 0x1d) {
         if (console->mFadeLevel == 0) {
             console->mLeaveDone = 1;

@@ -182,7 +182,7 @@ void NopShopDetailSceneAfterTransfer(void) {}
 void SetupShopDetailSceneEnter(struct ShopDetailScene *scene) {
     s32 prevScene;
 
-    prevScene = data_02159eb4->mPrevScene;
+    prevScene = gConsole->mPrevScene;
     switch (prevScene) {
         default:
             return;
@@ -203,12 +203,12 @@ void UpdateShopDetailSceneEnter(void) {
     if (func_020039e4() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
     func_02101fd8();
 }
 
 void SetupShopDetailSceneLeave(void) {
-    if (data_02159eb4->mNextScene != 0x17) {
+    if (gConsole->mNextScene != 0x17) {
         return;
     }
     func_02003c48(0xa);
@@ -221,7 +221,7 @@ void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
     s32 shopKind;
     s32 moneyNow;
 
-    console = data_02159eb4;
+    console = gConsole;
     shopKindPtr = &scene->mShopParams.mShopKind;
     if (console->mFadeLevel != 0) {
         return;
@@ -235,13 +235,13 @@ void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
             HideItemView3dModel();
         }
         moneyNow = func_020cef48();
-        data_02159eb4->mMoney = moneyNow;
+        gConsole->mMoney = moneyNow;
         ShowKeepNumber(moneyNow);
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     } else {
         money = func_020cef48();
-        data_02159eb4->mMoney = money;
+        gConsole->mMoney = money;
         ShowKeepNumber(money);
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }

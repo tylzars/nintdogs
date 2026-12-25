@@ -210,7 +210,7 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e85f4B *a2) {
     struct Unk020e565cC *v2;
     struct Unk020e565cD *v3;
     s16 v5;
-    struct Unk020cdee8 *v6;
+    struct FriendDog *v6;
 
     func_020e58c4_inline(a0);
     func_020d04c0(&a0->mUnk_04, a1);
@@ -246,7 +246,7 @@ struct Unk020e85f4B *func_020e5644(struct Unk020e4a84 *a0) {
     return &a0->mUnk_2610;
 }
 
-struct Unk020cf000 *func_020e5634(struct Unk020e4a84 *a0) {
+struct FriendProfile *func_020e5634(struct Unk020e4a84 *a0) {
     return &a0->mUnk_2614;
 }
 
@@ -335,7 +335,7 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    if (data_02159eb4->mKeepPressDone == 1) {
+                    if (gConsole->mKeepPressDone == 1) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;
                         a0->mUnk_100 = 7;
@@ -406,7 +406,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                 case 0:
                     v3 = gItemManager;
                     v4 = v3->mItemCount <= 0 ? 0 : v3->mItems[0];
-                    if (data_02159eb4->mKeepPressDone == 1) {
+                    if (gConsole->mKeepPressDone == 1) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;
                         a0->mUnk_100 = 7;

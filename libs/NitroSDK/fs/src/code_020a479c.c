@@ -64,7 +64,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
     s32 layer;
     s32 record;
     s32 *count;
-    struct Unk020cf000 *profile;
+    struct FriendProfile *profile;
     s32 index;
     s32 firstCell;
     s32 secondCell;
@@ -92,15 +92,15 @@ void InitFriendListScene(struct FriendListScene *scene) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(0x43, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
-                  "/fs_option_bg.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020f2774();
+    LoadConsoleSubBg(0x43, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
+                     "/fs_option_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    ResetTextBoxes();
     row = 0;
     layer = 0;
     do {
-        func_020f2314(layer, nceData, cellLayout, row + 0xc, layer);
+        FindOrCreateObjTextBox(layer, nceData, cellLayout, row + 0xc, layer);
         row++;
     } while (row < 6);
     record = 0;
@@ -115,7 +115,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
         }
         record++;
     } while (record < 0x32);
-    if (data_02159eb4->mPrevScene != 0x14) {
+    if (gConsole->mPrevScene != 0x14) {
         *savedScroll = 0;
     }
     firstCell = *(const u16 *) &gFriendListRowCellIds[0];
@@ -281,7 +281,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             return;
         case FRIEND_LIST_STATE_MAIN:
             UpdateScrollList(&scene->mScrollList);
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mState = FRIEND_LIST_STATE_BACK;
                 return;
@@ -344,7 +344,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
         case FRIEND_LIST_STATE_BACK:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             SetKeepTouchEnabled(FALSE);
@@ -411,8 +411,8 @@ void FriendListSceneBeforeTransfer(struct FriendListScene *scene) {
     s32 scrollY;
     s32 blend;
 
-    if (data_02159eb4->mState == 2) {
-        func_020ed280(2, 2, 1);
+    if (gConsole->mState == 2) {
+        SetConsolePlanesVisible(2, 2, 1);
         state = scene->mState;
         if (state == FRIEND_LIST_STATE_ENTER || state == FRIEND_LIST_STATE_LEAVE) {
             scrollY = scene->mBgScrollY;
@@ -431,7 +431,7 @@ void FriendListSceneBeforeTransfer(struct FriendListScene *scene) {
         }
     } else {
         scrollY = 0;
-        func_020ed280(2, 2, scrollY);
+        SetConsolePlanesVisible(2, 2, scrollY);
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
         reg_G2S_DB_BLDCNT = scrollY;
     }
@@ -443,11 +443,11 @@ void NopFriendListSceneAfterTransfer(void) {}
 void NopSetupFriendListSceneEnter(void) {}
 
 void UpdateFriendListSceneEnter(void) {
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupFriendListSceneLeave(void) {}
 
 void UpdateFriendListSceneLeave(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

@@ -72,16 +72,16 @@ void func_02104350(void) {}
 void func_0210434c(void) {}
 
 void func_021042e4(void) {
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
 }
 
 void func_021042b8(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void func_021042ac(struct Unk02104240 *a0) {
@@ -93,16 +93,16 @@ void func_02104240(struct Unk02104240 *a0) {
         if (!func_02003a34()) {
             return;
         }
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
         return;
     }
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }
 
 void func_021041e0(struct CellLayer *a0) {
     struct Console *v1;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     if ((v1->mTransferMask & 0x10000000) == 0) {
         return;
     }
@@ -121,7 +121,7 @@ void func_02104164(struct Unk02104164 *a0) {
     if (v1 == 0) {
         return;
     }
-    if ((data_02159eb4->mTransferMask & 1) == 0) {
+    if ((gConsole->mTransferMask & 1) == 0) {
         return;
     }
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, v1, a0->mUnk_1c);
@@ -134,9 +134,9 @@ void func_02104024(void) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    func_020ed280(2, 2, 0);
-    func_020ed280(2, 4, 1);
-    func_020ed280(2, 0x10, 1);
+    SetConsolePlanesVisible(2, 2, 0);
+    SetConsolePlanesVisible(2, 4, 1);
+    SetConsolePlanesVisible(2, 0x10, 1);
     reg_G2S_DB_WIN0H = 0xff;
     reg_G2S_DB_WIN0V = 0xbf;
     reg_G2S_DB_WIN1H = 0xff;
@@ -151,7 +151,7 @@ void func_02104024(void) {
 
 void func_02103fc8(void) {
     func_02104024();
-    func_020ed280(2, 8, 1);
+    SetConsolePlanesVisible(2, 8, 1);
     *(volatile s32 *) 0x400101c = 0;
     reg_G2S_DB_BG3CNT = reg_G2S_DB_BG3CNT & ~0x40;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
@@ -169,9 +169,9 @@ void func_02103da8(struct BgImage *a0) {
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x43) | 0x604;
     reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x708;
-    func_020ed280(2, 2, 1);
-    func_020ed280(2, 4, 1);
-    func_020ed280(2, 0x10, 1);
+    SetConsolePlanesVisible(2, 2, 1);
+    SetConsolePlanesVisible(2, 4, 1);
+    SetConsolePlanesVisible(2, 0x10, 1);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, a0->mPalette, 0xe0);
     NNS_GfdRegisterNewVramTransferTask(data_02145a40[1], 0, a0->mChars, 0x4000);
     NNS_GfdRegisterNewVramTransferTask(data_02145a50[1], 0, a0->mScreenMaps[1], 0x800);

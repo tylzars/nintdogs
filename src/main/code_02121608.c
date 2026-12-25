@@ -47,19 +47,19 @@
 #include "main/code_0211fe38.h"
 #include "main/code_02120804.h"
 
-struct SceneHandlers data_0214b9c4 = {0,
-                                      'oCmp',
-                                      'DInf',
-                                      InitDogReportScene,
-                                      NopUpdateDogReportScene,
-                                      NopSetupDogReportSceneMain,
-                                      UpdateDogReportSceneMain,
-                                      NopDogReportSceneBeforeTransfer,
-                                      (s32(*)()) NopDogReportSceneAfterTransfer,
-                                      SetupDogReportSceneEnter,
-                                      UpdateDogReportSceneEnter,
-                                      NopSetupDogReportSceneLeave,
-                                      UpdateDogReportSceneLeave};
+struct SceneHandlers gDogReportSceneHandlers = {0,
+                                                'oCmp',
+                                                'DInf',
+                                                InitDogReportScene,
+                                                NopUpdateDogReportScene,
+                                                NopSetupDogReportSceneMain,
+                                                UpdateDogReportSceneMain,
+                                                NopDogReportSceneBeforeTransfer,
+                                                (s32(*)()) NopDogReportSceneAfterTransfer,
+                                                SetupDogReportSceneEnter,
+                                                UpdateDogReportSceneEnter,
+                                                NopSetupDogReportSceneLeave,
+                                                UpdateDogReportSceneLeave};
 
 const u8 gDogReportEntryBoxIds[4] = {0, 1, 2, 0};
 const u8 gDogReportCountBoxIds[4] = {7, 0xc, 0x11, 0};
@@ -126,7 +126,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
-    func_020f2774();
+    ResetTextBoxes();
     entryIndex = 0;
     entryBox = gDogReportEntryBoxIds;
     countBox = gDogReportCountBoxIds;
@@ -141,11 +141,11 @@ void InitDogReportScene(struct DogReportScene *scene) {
     zero6 = 0;
     do {
         zeroEntry = 0;
-        func_020f2314(zeroEntry, buttonImages, buttonLayout, *entryBox, zeroEntry);
+        FindOrCreateObjTextBox(zeroEntry, buttonImages, buttonLayout, *entryBox, zeroEntry);
         zeroCount = 0;
-        func_020f2314(zeroCount, buttonImages, buttonLayout, *countBox, zeroCount);
-        func_020f1d00(zero5, *entryBox);
-        func_020f1d00(zero6, *countBox);
+        FindOrCreateObjTextBox(zeroCount, buttonImages, buttonLayout, *countBox, zeroCount);
+        ClearTextBoxByKey(zero5, *entryBox);
+        ClearTextBoxByKey(zero6, *countBox);
         entry = entries[entryIndex];
         messageId = 0x586;
         entryKind = entry->mUnk_00;
@@ -166,11 +166,11 @@ void InitDogReportScene(struct DogReportScene *scene) {
                 messageId = 0x57f;
                 break;
         }
-        func_020f1ba4(zero2, labelLayout, *entryBox, *entryLabel,
-                      func_020cbbe8(data_02159e30->mUnk_04[0], messageId, noInsert));
+        PrintTextBox(zero2, labelLayout, *entryBox, *entryLabel,
+                     func_020cbbe8(data_02159e30->mUnk_04[0], messageId, noInsert));
         if (entry->mUnk_00 == 5 && (count = entry->mUnk_04) > 1) {
-            func_020ecffc(count, digits);
-            func_020f1ba4(zero1, labelLayout, *countBox, *countLabel, digits);
+            FormatDecimal(count, digits);
+            PrintTextBox(zero1, labelLayout, *countBox, *countLabel, digits);
         }
         entryBox++;
         countBox++;
@@ -207,9 +207,9 @@ void InitDogReportScene(struct DogReportScene *scene) {
         nextRow = row + 1;
         row = nextRow;
     } while (nextRow < 3);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 3;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
 }
 
 void NopUpdateDogReportScene(void) {}
@@ -227,7 +227,7 @@ void UpdateDogReportSceneMain(struct DogReportScene *scene) {
         default:
             return;
         case 0:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             scene->mChoice = -1;
@@ -239,7 +239,7 @@ void UpdateDogReportSceneMain(struct DogReportScene *scene) {
                 return;
             }
             *savedChoice = scene->mChoice;
-            func_020eea98(0x1e);
+            RequestConsoleScene(0x1e);
             return;
     }
 }
@@ -256,11 +256,11 @@ void UpdateDogReportSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupDogReportSceneLeave(void) {}
 
 void UpdateDogReportSceneLeave(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

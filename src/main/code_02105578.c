@@ -58,7 +58,7 @@ void SetupHomeSceneLeave(struct HomeScene *home) {
     s32 unlockLevel;
 
     home->mStateFrames = 0;
-    nextScene = data_02159eb4->mNextScene;
+    nextScene = gConsole->mNextScene;
     if (nextScene == 4 || nextScene == 0x1e || nextScene == 0x26) {
         PlaceSlideIn(&home->mFirstDogSlide);
         PlaceSlideIn(&home->mSecondDogSlide);
@@ -95,7 +95,7 @@ void UpdateHomeSceneLeave(struct HomeScene *frames) {
     s32 nextScene;
     s32 count;
 
-    system = data_02159eb4;
+    system = gConsole;
     nextScene = system->mNextScene;
     if (nextScene == 4 || nextScene == 0x26) {
         system->mLeaveDone = 1;

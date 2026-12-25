@@ -84,7 +84,7 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     char b68[64];
     char b132[68];
 
-    data_02159eb4->mKeyboardSettings.mUnk_00 = a1;
+    gConsole->mKeyboardSettings.mUnk_00 = a1;
     v1 = &a0->mUnk_1c5c;
     if (a2 != 0) {
         func_020f4e40();
@@ -104,8 +104,8 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     func_0210334c(2, v6);
     func_021032f0(2, v7);
     a0->mUnk_86c = 1;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 2;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 2;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_02102d24(2, 0, 0);
     func_02102d24(2, 1, 0);
     func_02102d24(2, 2, 0);
@@ -119,28 +119,28 @@ void func_020fdfd4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
         case 0:
         case 1:
         case 2:
-            func_020ed458(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_us_base.NSCR");
+            LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_us_base.NSCR");
             func_02102d24(2, 0, 1);
             break;
         case 3:
         case 4:
-            func_020ed458(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_jp_hiragana.NSCR");
+            LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_jp_hiragana.NSCR");
             func_02102d24(2, 1, 1);
             break;
         case 5:
-            func_020ed458(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_euro.NSCR");
+            LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_euro.NSCR");
             func_02102d24(2, 2, 1);
             break;
         case 6:
-            func_020ed458(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
+            LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
             func_02102d24(2, 3, 1);
             break;
         case 7:
-            func_020ed458(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
+            LoadConsoleSubBg(8, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
             func_02102d24(2, 4, 1);
             break;
     }
-    func_020f1da8(0, a0->mUnk_14, 0);
+    FillBgTextBox(0, a0->mUnk_14, 0);
     func_020fe530(a0);
     v8 = &GetConsoleLayer_inline(2)->mBgImage;
     v8->mScreenMaps[1] = a0->mUnk_64;
@@ -222,10 +222,10 @@ void func_020fde04(struct Unk020fd7f4 *a0) {
     v3 = a0->mUnk_87c * a0->mUnk_87e;
     b24 = 0x1ff;
     MIi_CpuClear16(b24, v2, 0x800);
-    func_020f2774();
-    a0->mUnk_10 = func_020f1f90(0, 1, v2, a0->mUnk_878, a0->mUnk_87a, a0->mUnk_87c, a0->mUnk_87e, 0x232, 2, 0x32);
-    a0->mUnk_14 = func_020f1f90(0, 1, v2, 6, 9, 0x18, 0xa, (u16) (v3 + 0x232), 2, (u16) (v3 + 0x32));
-    func_020f1da8(0, a0->mUnk_10, 0);
+    ResetTextBoxes();
+    a0->mUnk_10 = CreateBgTextBox(0, 1, v2, a0->mUnk_878, a0->mUnk_87a, a0->mUnk_87c, a0->mUnk_87e, 0x232, 2, 0x32);
+    a0->mUnk_14 = CreateBgTextBox(0, 1, v2, 6, 9, 0x18, 0xa, (u16) (v3 + 0x232), 2, (u16) (v3 + 0x32));
+    FillBgTextBox(0, a0->mUnk_10, 0);
 }
 
 void func_020fdd04(struct Unk020fd7f4 *a0) {
@@ -285,9 +285,9 @@ void func_020fda08(struct Unk020fd7f4 *a0) {
     data_02145394[0] = 0;
     func_020ff1b4(8);
     func_020f9a28();
-    func_020ed59c(2, 0, 0);
+    SetConsoleMessageFile(2, 0, 0);
     func_020fde04(a0);
-    func_020fdfd4(a0, data_02159eb4->mKeyboardSettings.mUnk_00, 0);
+    func_020fdfd4(a0, gConsole->mKeyboardSettings.mUnk_00, 0);
     v2 = v1->mUnk_0c;
     if (v2) {
         for (v3 = 0; *v2 != 0 && v3 < a0->mUnk_874 - 1; v3++, v2++) {
@@ -299,13 +299,13 @@ void func_020fda08(struct Unk020fd7f4 *a0) {
     }
     v4 = func_021032b0(2);
     v5 = func_021032d0(2);
-    v6 = data_02159eb4->mUnk_4844;
-    a0->mUnk_18 = func_020f2314(0, v4, v5, a0->mUnk_20, v6);
-    func_020f2664(a0->mUnk_18, 0);
-    func_020f2254(0, a0->mUnk_18, 0xe);
-    a0->mUnk_1c = func_020f2314(0, v4, v5, a0->mUnk_22, v6);
-    func_020f2664(a0->mUnk_1c, 0);
-    func_020f2254(0, a0->mUnk_1c, 0xe);
+    v6 = gConsole->mUnk_4844;
+    a0->mUnk_18 = FindOrCreateObjTextBox(0, v4, v5, a0->mUnk_20, v6);
+    FillObjTextBox(a0->mUnk_18, 0);
+    SetObjTextBoxPalette(0, a0->mUnk_18, 0xe);
+    a0->mUnk_1c = FindOrCreateObjTextBox(0, v4, v5, a0->mUnk_22, v6);
+    FillObjTextBox(a0->mUnk_1c, 0);
+    SetObjTextBoxPalette(0, a0->mUnk_1c, 0xe);
     v7 = v1->mUnk_08;
     func_02102c14(2, 5, v7);
     func_02102c14(2, 7, v7);

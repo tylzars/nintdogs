@@ -75,7 +75,7 @@ void func_020d65a0(void) {
     GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
     v2 = data_02159e74->mUnk_10;
     GXS_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
-    func_020ed8a0();
+    UpdateConsoleBeforeTransfer();
     v3 = data_0214d758.mUnk_14;
     if (v3 != 0) {
         v3(&data_0214d758);
@@ -90,7 +90,7 @@ void func_020d65a0(void) {
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         func_020db69c();
     }
-    func_020ed7b8();
+    UpdateConsoleAfterTransfer();
 }
 
 s32 func_020d63d4(void *a0) {
@@ -112,7 +112,7 @@ s32 func_020d63d4(void *a0) {
         GX_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
         v3 = data_02159e74->mUnk_10;
         GXS_LoadOAM(v3->mUnk_04, 0, v3->mUnk_00 << 3);
-        func_020ed8a0();
+        UpdateConsoleBeforeTransfer();
         v4 = data_0214d758.mUnk_14;
         if (v4 != 0) {
             v4(&data_0214d758);
@@ -127,7 +127,7 @@ s32 func_020d63d4(void *a0) {
         if ((data_02159e88->mUnk_04 & 1) != 0) {
             func_020db69c();
         }
-        func_020ed7b8();
+        UpdateConsoleAfterTransfer();
         func_02003eec();
     }
     v5 = v1->mUnk_18;

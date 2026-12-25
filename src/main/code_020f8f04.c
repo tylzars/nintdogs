@@ -96,21 +96,21 @@ s32 func_020f9b30(s32 slot) {
 }
 
 void ResetKeepButtons(void) {
-    EnableKeepTouch(&data_02159eb4->mKeep);
-    data_02159eb4->mKeepPress = 0;
+    EnableKeepTouch(&gConsole->mKeep);
+    gConsole->mKeepPress = 0;
 }
 
 void ConsoleResetKeepButtons(void) {
-    EnableKeepTouch(&data_02159eb4->mKeep);
-    data_02159eb4->mKeepPress = 0;
+    EnableKeepTouch(&gConsole->mKeep);
+    gConsole->mKeepPress = 0;
 }
 
 void func_020f9a28(void) {
     struct Console *manager;
     s32 mode;
 
-    HideKeepBackButton(&data_02159eb4->mKeep);
-    manager = data_02159eb4;
+    HideKeepBackButton(&gConsole->mKeep);
+    manager = gConsole;
     mode = manager->mMode;
     if (mode == 9) {
         return;
@@ -128,7 +128,7 @@ void func_020f9a28(void) {
 void OpenClockWindow(void) {
     s32 mode;
 
-    mode = data_02159eb4->mMode;
+    mode = gConsole->mMode;
     if (mode != 0 && mode != 4 && mode != 0xe) {
         return;
     }
@@ -149,7 +149,7 @@ void CloseClockWindow(void) {
     s32 mode;
     s32 window;
 
-    mode = data_02159eb4->mMode;
+    mode = gConsole->mMode;
     if (mode != 0 && mode != 4 && mode != 0xe) {
         return;
     }
@@ -161,7 +161,7 @@ void CloseClockWindow(void) {
 }
 
 void func_020f98f8(s32 a0) {
-    data_02159eb4->mKeep.mBackButtonVisible = a0;
+    gConsole->mKeep.mBackButtonVisible = a0;
 }
 
 static inline void func_020f9874_inline(struct CellSlide *a0, struct CellSlide *a1) {
@@ -183,7 +183,7 @@ void func_020f9874(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled == 0) {
         return;
@@ -215,7 +215,7 @@ void func_020f9800(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled == 0) {
         return;
@@ -227,7 +227,7 @@ void func_020f97b8(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled == 0) {
         return;
@@ -240,7 +240,7 @@ void func_020f9734(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled == 0) {
         return;
@@ -252,7 +252,7 @@ void func_020f96c0(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled == 0) {
         return;
@@ -264,7 +264,7 @@ void func_020f9678(void) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled == 0) {
         return;
@@ -277,7 +277,7 @@ void func_020f9640(s32 a0) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled != 0) {
         buttons->mUnk_1d8.mDelayFrameCount = (s64) a0;
@@ -289,7 +289,7 @@ s32 SetKeepTouchEnabled(s32 enabled) {
     struct Console *manager;
     struct KeepState *buttons;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled != 0) {
         buttons->mTouchEnabled = enabled;
@@ -298,21 +298,21 @@ s32 SetKeepTouchEnabled(s32 enabled) {
 }
 
 void RequestOpeningScene(void) {
-    if (data_02159eb4->mMode != 1) {
+    if (gConsole->mMode != 1) {
         return;
     }
-    func_020eea98(0x23);
+    RequestConsoleScene(0x23);
 }
 
 void RequestTestScene(void) {
-    if (data_02159eb4->mMode != 2) {
+    if (gConsole->mMode != 2) {
         return;
     }
-    func_020eea98(0x24);
+    RequestConsoleScene(0x24);
 }
 
 void RequestLiveTestScene(void) {
-    func_020eea98(0x25);
+    RequestConsoleScene(0x25);
 }
 
 void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
@@ -320,7 +320,7 @@ void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
     s32 keyboardType;
     s32 mode;
 
-    request = &data_02159eb4->mKeyboardSettings;
+    request = &gConsole->mKeyboardSettings;
     request->mUnk_0c = text;
     request->mUnk_08 = a1;
     keyboardType = 2;
@@ -330,7 +330,7 @@ void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
         keyboardType = 1;
     }
     func_020fe9bc(keyboardType);
-    mode = data_02159eb4->mMode;
+    mode = gConsole->mMode;
     if (mode <= 0xa) {
         if (mode >= 9) {
             if (mode != 9 && mode != 0xa) {
@@ -351,18 +351,18 @@ void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
         return;
     }
     func_020fe9a4(0);
-    func_020eea98(0x26);
+    RequestConsoleScene(0x26);
 }
 
 void OpenDcCountNumber(void) {
-    if (data_02159eb4->mMode != 5) {
+    if (gConsole->mMode != 5) {
         return;
     }
     func_020fb044(1);
 }
 
 void OpenDcCountTxt(void) {
-    if (data_02159eb4->mMode != 5) {
+    if (gConsole->mMode != 5) {
         return;
     }
     func_020fb044(3);
@@ -374,7 +374,7 @@ s32 IsDcScriptCountCue(void) {
     struct Console *manager;
 
     cue = 0;
-    manager = data_02159eb4;
+    manager = gConsole;
     if (manager->mMode != 5) {
         return cue;
     }
@@ -389,7 +389,7 @@ s32 IsDcScriptResultCue(void) {
     struct Console *manager;
 
     cue = 0;
-    manager = data_02159eb4;
+    manager = gConsole;
     if (manager->mMode != 5) {
         return cue;
     }
@@ -404,7 +404,7 @@ enum func_020f9390_inline_enum { func_020f9390_inline_enum_0, func_020f9390_inli
 s32 IsDcCountTxtOpen(void) {
     enum func_020f9390_inline_enum v1;
     v1 = (u32) 0;
-    if ((enum func_020f9390_inline_enum) data_02159eb4->mMode != 5) {
+    if ((enum func_020f9390_inline_enum) gConsole->mMode != 5) {
         return v1;
     }
     return func_020fadb0(3);
@@ -414,22 +414,22 @@ void ShowDcPoints(s32 grade, s32 points) {
     struct Console *manager;
     struct Unk020f931c *windowArgs;
 
-    if (data_02159eb4->mMode != 5) {
+    if (gConsole->mMode != 5) {
         return;
     }
     func_020fb044(2);
-    manager = data_02159eb4;
+    manager = gConsole;
     windowArgs = &manager->mPanel.mUnk_154;
     manager->mPanel.mUnk_154.mUnk_00 = grade;
     windowArgs->mUnk_04 = points;
     windowArgs->mUnk_08 = 0x5a;
-    GetScriptSceneWork(data_02159eb4)->mUnk_238 = points;
+    GetScriptSceneWork(gConsole)->mUnk_238 = points;
 }
 
 void OpenDcEndWindow(s32 place) {
     s32 ordinal;
 
-    if (data_02159eb4->mMode != 5) {
+    if (gConsole->mMode != 5) {
         return;
     }
     func_020fb044(5);
@@ -448,7 +448,7 @@ void OpenDcEndWindow(s32 place) {
             ordinal = 4;
             break;
     }
-    func_020fbcb0(ordinal, &data_02159eb4->mPanel.mWork);
+    func_020fbcb0(ordinal, &gConsole->mPanel.mWork);
 }
 
 s32 IsAgScriptCountCue(void) {
@@ -456,7 +456,7 @@ s32 IsAgScriptCountCue(void) {
     struct Console *manager;
 
     cue = 0;
-    manager = data_02159eb4;
+    manager = gConsole;
     if (manager->mMode != 7) {
         return cue;
     }
@@ -467,21 +467,21 @@ s32 IsAgScriptCountCue(void) {
 }
 
 void RequestAgiMapScene(void) {
-    func_020eea98(0x28);
+    RequestConsoleScene(0x28);
 }
 
 void OpenAgiMapAndCountNumber(void) {
-    if (data_02159eb4->mMode != 7) {
+    if (gConsole->mMode != 7) {
         return;
     }
-    func_020eea98(0x28);
+    RequestConsoleScene(0x28);
     func_020fb044(1);
 }
 
 void OpenAgPoint(void) {
     s32 mode;
 
-    mode = data_02159eb4->mMode;
+    mode = gConsole->mMode;
     if (mode != 7 && mode != 8) {
         return;
     }
@@ -489,31 +489,31 @@ void OpenAgPoint(void) {
 }
 
 void SetAgPointBg(s32 pointBg) {
-    if (data_02159eb4->mScene == 0x28) {
+    if (gConsole->mScene == 0x28) {
         data_0215a008->mUnk_1c = pointBg;
     }
 }
 
 void ShowAgTimeOut(void) {
-    if (data_02159eb4->mMode != 7) {
+    if (gConsole->mMode != 7) {
         return;
     }
-    func_020eea98(2);
-    data_02159eb4->mScriptData.mNextLineId = 0x11;
+    RequestConsoleScene(2);
+    gConsole->mScriptData.mNextLineId = 0x11;
     func_020fb044(3);
 }
 
 void ShowAgCourseDone(void) {
-    if (data_02159eb4->mMode != 7) {
+    if (gConsole->mMode != 7) {
         return;
     }
-    func_020eea98(2);
-    data_02159eb4->mScriptData.mNextLineId = 0x12;
+    RequestConsoleScene(2);
+    gConsole->mScriptData.mNextLineId = 0x12;
     func_020fb044(4);
 }
 
 void OpenDsPoint(void) {
-    if (data_02159eb4->mMode != 6) {
+    if (gConsole->mMode != 6) {
         return;
     }
     if (data_0215a008->mPanelId == 9) {
@@ -527,7 +527,7 @@ s32 IsDsScriptCountCue(void) {
     struct Console *manager;
 
     cue = 0;
-    manager = data_02159eb4;
+    manager = gConsole;
     if (manager->mMode != 6) {
         return cue;
     }
@@ -538,7 +538,7 @@ s32 IsDsScriptCountCue(void) {
 }
 
 void OpenDsCountNumber(void) {
-    if (data_02159eb4->mMode != 6) {
+    if (gConsole->mMode != 6) {
         return;
     }
     func_020fb044(1);
@@ -551,13 +551,13 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     struct PanelState *windows;
     struct Unk020f8f04B *roundParams;
 
-    if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
+    if (gConsole->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
-    data_02159eb4->mScriptData.mState = 8;
+    gConsole->mScriptData.mState = 8;
     SetDsListCount(count);
     func_020fb044(9);
-    manager = data_02159eb4;
+    manager = gConsole;
     if (manager->mScene == 2) {
         manager->mScriptData.mUnk_00 = 1;
         kind = manager->mScriptData.mUnk_00;
@@ -576,9 +576,9 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     roundParams->mUnk_10 = tricks->mTricks[2];
     roundParams->mUnk_14 = count;
     if (count == 2) {
-        roundParams->mUnk_1c = func_020ed5e4(0, 0, 0x1af4, 0);
+        roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af4, 0);
     } else {
-        roundParams->mUnk_1c = func_020ed5e4(0, 0, 0x1af5, 0);
+        roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af5, 0);
     }
     roundParams->mUnk_20 = TRUE;
 }

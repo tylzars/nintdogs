@@ -6,17 +6,17 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk020f05e0;
-extern struct SceneHandlers data_02144b1c;
+struct ItemListScene;
+extern struct SceneHandlers gItemListSceneHandlers;
 
-void func_020f107c(s32 a0, s32 a1);
-void func_020f0cb4(struct Unk020f05e0 *a0);
-void func_020f0cb0(void);
-void func_020f0c8c(struct Unk020f05e0 *a0);
-void func_020f05e0(struct Unk020f05e0 *a0);
-void func_020f0448(struct Unk020f05e0 *a0);
-void func_020f03e4(struct Unk020f05e0 *a0);
-void func_020f039c(struct Unk020f05e0 *a0);
-void func_020f02c0(struct Unk020f05e0 *a0);
-void func_020f029c(struct Unk020f05e0 *a0);
-void func_020f0254(void);
+void DrawItemListRow(s32 row, s32 itemIndex);
+void InitItemListScene(struct ItemListScene *scene);
+void NopUpdateItemListScene(void);
+void SetupItemListSceneMain(struct ItemListScene *screen);
+void UpdateItemListSceneMain(struct ItemListScene *scene);
+void ItemListSceneBeforeTransfer(struct ItemListScene *scene);
+void ItemListSceneAfterTransfer(struct ItemListScene *scene);
+void SetupItemListSceneEnter(struct ItemListScene *scene);
+void UpdateItemListSceneEnter(struct ItemListScene *scene);
+void SetupItemListSceneLeave(struct ItemListScene *scene);
+void UpdateItemListSceneLeave(void);

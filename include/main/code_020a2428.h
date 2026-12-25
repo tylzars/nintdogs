@@ -24,7 +24,7 @@
 #define HOTEL_SELECT_STATE_SHOW_DOG 0xb
 #define HOTEL_SELECT_STATE_HIDE_DOG_WAIT 0xc
 #define HOTEL_SELECT_STATE_HIDE_DOG 0xd
-struct Unk020a2428;
+struct HotelSelectScene;
 struct DogName;
 struct SaveArea;
 
@@ -44,8 +44,8 @@ struct DogName {
     /* 0 */ u16 mUnk_00[8];
 };
 
-struct Unk020a2428 {
-    /* 0000 */ s32 mUnk_00;
+struct HotelSelectScene {
+    /* 0000 */ s32 mStateFrames;
     /* 0004 */ s32 mHomeDogCount;
     /* 0008 */ s32 mHotelDogCount;
     /* 000c */ s32 mHomeDogIndex;
@@ -53,7 +53,7 @@ struct Unk020a2428 {
     /* 0014 */ s32 mMessageId;
     /* 0018 */ BOOL mShowHotelPending;
     /* 001c */ s32 mPickSource;
-    /* 0020 */ s32 mUnk_20;
+    /* 0020 */ s32 mState;
     /* 0024 */ struct HotelRowSlide mRowSlides[5];
     /* 004c */ struct DogRowCells mHomeDogCells[3];
     /* 0064 */ struct DogRowCells mHotelDogCells[5];
@@ -78,13 +78,13 @@ struct SaveArea {
     /* 10 */ void *mBuffers[2];
 };
 
-void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell);
+void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell);
 
-void SetupHotelSelectSceneMain(struct Unk020a2428 *scene);
+void SetupHotelSelectSceneMain(struct HotelSelectScene *scene);
 void NopUpdateHotelSelectScene(void);
 
 struct SceneHandlers;
 
-extern struct SceneHandlers data_0213e26c;
+extern struct SceneHandlers gHotelSelectSceneHandlers;
 
-void InitHotelSelectScene(struct Unk020a2428 *scene);
+void InitHotelSelectScene(struct HotelSelectScene *scene);

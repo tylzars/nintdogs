@@ -10,7 +10,7 @@ struct Unk020cb9f8B *func_020cb9f8(struct Unk020cb9f8 *a0, s32 a1) {
     return &a0->mUnk_18[a1];
 }
 
-u16 *func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32 *a3, s32 *a4, u16 *(*a5)(s32, s32)) {
+u16 *func_020cb784(struct TagResult *a0, struct MessageTag *a1, s32 a2, s32 *a3, s32 *a4, u16 *(*a5)(s32, s32)) {
     s32 v2;
     u16 *v6;
     u32 v1;
@@ -26,22 +26,22 @@ u16 *func_020cb784(struct Unk020cb784Z *a0, struct Unk020cb784Y *a1, s32 a2, s32
     v6 = 0;
     switch (v1) {
         case 0:
-            a0->mUnk_00 = 1;
+            a0->mKind = 1;
             break;
         case 0x70000:
-            a0->mUnk_00 = 2;
-            a0->mUnk_04 = 2;
-            a0->mUnk_08[0] = v4;
-            a0->mUnk_08[1] = v5;
+            a0->mKind = 2;
+            a0->mArgCount = 2;
+            a0->mArgs[0] = v4;
+            a0->mArgs[1] = v5;
             break;
         case 0x70002:
-            a0->mUnk_00 = 2;
-            a0->mUnk_04 = 1;
-            a0->mUnk_08[0] = v4;
-            a0->mUnk_08[1] = -1;
+            a0->mKind = 2;
+            a0->mArgCount = 1;
+            a0->mArgs[0] = v4;
+            a0->mArgs[1] = -1;
             break;
         case 0x70003:
-            a0->mUnk_00 = 3;
+            a0->mKind = 3;
             break;
         case 4:
             a0->mUnk_02 = v2;
@@ -112,21 +112,21 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
     s32 v18;
     s32 v19;
     u16 *v21;
-    struct Unk020cb2b0Z b0;
+    struct TextStack b0;
 
     v1 = a0->mUnk_17;
     v2 = 0;
     v4 = 0;
-    b0.mUnk_00 = v2;
+    b0.mDepth = v2;
     v6 = 1;
     for (v5 = 0; v5 < 2; v5++) {
-        b0.mUnk_04[v5] = 0;
+        b0.mStrings[v5] = 0;
     }
-    b0.mUnk_04[b0.mUnk_00] = a1;
+    b0.mStrings[b0.mDepth] = a1;
     do {
-        v11 = b0.mUnk_00;
+        v11 = b0.mDepth;
         v12 = v2;
-        v14 = b0.mUnk_04[v11];
+        v14 = b0.mStrings[v11];
         v15 = 2;
         v2 = *v14;
         switch (v2) {
@@ -145,8 +145,8 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
                 if (v11 == 0) {
                     v6 = 0;
                 } else {
-                    b0.mUnk_04[v11] = 0;
-                    b0.mUnk_00--;
+                    b0.mStrings[v11] = 0;
+                    b0.mDepth--;
                 }
                 v15 = 0;
                 break;
@@ -166,10 +166,10 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
                         break;
                     default:
                         if (v17 == 3 && a3 != 0 && (v21 = a3(v19, v18)) != 0) {
-                            b0.mUnk_04[v11] = (u16 *) (v15 + (u32) v14);
+                            b0.mStrings[v11] = (u16 *) (v15 + (u32) v14);
                             v15 = 0;
-                            b0.mUnk_00++;
-                            b0.mUnk_04[b0.mUnk_00] = v21;
+                            b0.mDepth++;
+                            b0.mStrings[b0.mDepth] = v21;
                         }
                         break;
                 }
@@ -181,7 +181,7 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
                 }
                 break;
         }
-        b0.mUnk_04[b0.mUnk_00] = (u16 *) (v15 + (u32) b0.mUnk_04[b0.mUnk_00]);
+        b0.mStrings[b0.mDepth] = (u16 *) (v15 + (u32) b0.mStrings[b0.mDepth]);
     } while (v6 != 0);
     return v1;
 }
@@ -209,22 +209,22 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
     u16 v21;
     s32 v22;
     u16 *v24;
-    struct Unk020cb2b0Z b0;
+    struct TextStack b0;
     u16 v25;
 
     v1 = 0;
     v5 = 0;
-    b0.mUnk_00 = v1;
+    b0.mDepth = v1;
     v7 = 1;
     for (v6 = 0; v6 < 2; v6++) {
-        b0.mUnk_04[v6] = 0;
+        b0.mStrings[v6] = 0;
     }
-    b0.mUnk_04[b0.mUnk_00] = a1;
+    b0.mStrings[b0.mDepth] = a1;
     v11 = a5 + a3;
     do {
-        v16 = b0.mUnk_00;
+        v16 = b0.mDepth;
         v17 = 2;
-        v18 = b0.mUnk_04[v16];
+        v18 = b0.mStrings[v16];
         v19 = *v18;
         switch (v19) {
             case 0xd:
@@ -236,8 +236,8 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
                 if (v16 == 0) {
                     v7 = 0;
                 } else {
-                    b0.mUnk_04[v16] = 0;
-                    b0.mUnk_00--;
+                    b0.mStrings[v16] = 0;
+                    b0.mDepth--;
                 }
                 v17 = 0;
                 break;
@@ -253,9 +253,9 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
                         if (v16 == 0) {
                             v7 = 0;
                         } else {
-                            b0.mUnk_04[v16] = 0;
+                            b0.mStrings[v16] = 0;
                             v17 = 0;
-                            b0.mUnk_00--;
+                            b0.mDepth--;
                         }
                         break;
                     case 9:
@@ -267,10 +267,10 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
                             v13 |= v25;
                             v24 = a4(v13, v22);
                             if (v24 != 0) {
-                                b0.mUnk_04[v16] = (u16 *) (v17 + (u32) v18);
+                                b0.mStrings[v16] = (u16 *) (v17 + (u32) v18);
                                 v17 = 0;
-                                b0.mUnk_00++;
-                                b0.mUnk_04[b0.mUnk_00] = v24;
+                                b0.mDepth++;
+                                b0.mStrings[b0.mDepth] = v24;
                             }
                         }
                         break;
@@ -289,7 +289,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
                 break;
         }
         if (v17 != 0) {
-            b0.mUnk_04[b0.mUnk_00] = (u16 *) (v17 + (u32) b0.mUnk_04[b0.mUnk_00]);
+            b0.mStrings[b0.mDepth] = (u16 *) (v17 + (u32) b0.mStrings[b0.mDepth]);
         }
     } while (v7 != 0);
     if (a2) {
@@ -298,7 +298,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
         }
         *a2 = v1;
     }
-    v24 = b0.mUnk_04[b0.mUnk_00];
+    v24 = b0.mStrings[b0.mDepth];
     if (*v24 == 0) {
         v24 = 0;
     }
@@ -349,7 +349,7 @@ static inline s32 func_020cad58_inline(struct Unk020861a4Z a0, s32 a1) {
     return a1;
 }
 
-s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+s32 func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
     u16 *v1;
     s32 v2;
@@ -372,22 +372,22 @@ s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk020
     s32 b1;
     s32 b2;
     s32 b3;
-    struct Unk020cb2b0Z b4;
+    struct TextStack b4;
 
     v1 = 0;
     v6 = 1;
     b1 = 0;
     b2 = a8;
-    b4.mUnk_00 = 0;
+    b4.mDepth = 0;
     for (v4 = 0; v4 < 2; v4++) {
-        b4.mUnk_04[v4] = 0;
+        b4.mStrings[v4] = 0;
     }
-    a0->mUnk_00 = 0;
+    a0->mKind = 0;
     a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
+    a0->mArgCount = 0;
     a0->mUnk_06 = -1;
     for (v3 = 0; v3 < 3; v3++) {
-        a0->mUnk_08[v3] = -1;
+        a0->mArgs[v3] = -1;
     }
     v43 = a7;
     v16 = 0;
@@ -410,24 +410,24 @@ s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk020
     func_020cb2b0(a1, a7, &b0, a5, a9, a10);
     v32 -= func_020cad58_inline(a3, b0);
     v33 = a10 + a5;
-    b4.mUnk_04[b4.mUnk_00] = a7;
+    b4.mStrings[b4.mDepth] = a7;
     do {
         v36 = 2;
         v37 = 1;
-        v38 = b4.mUnk_00;
-        v39 = b4.mUnk_04[v38];
+        v38 = b4.mDepth;
+        v39 = b4.mStrings[v38];
         v41 = *v39;
         switch (v41) {
             case 0xd:
                 break;
             case 0x1a:
                 v36 = v39[1] & 0xff;
-                v42 = func_020cb784(a0, (struct Unk020cb784Y *) v39, a8, &b2, &b1, a9);
+                v42 = func_020cb784(a0, (struct MessageTag *) v39, a8, &b2, &b1, a9);
                 if (v42 != 0) {
                     v37 = 0;
-                    b4.mUnk_04[v38] = (u16 *) (v36 + (u32) v39);
-                    b4.mUnk_00++;
-                    b4.mUnk_04[b4.mUnk_00] = v42;
+                    b4.mStrings[v38] = (u16 *) (v36 + (u32) v39);
+                    b4.mDepth++;
+                    b4.mStrings[b4.mDepth] = v42;
                 }
                 break;
             case 0xa:
@@ -441,9 +441,9 @@ s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk020
                     v6 = 0;
                     v1 = 0;
                 } else {
-                    b4.mUnk_04[v38] = 0;
+                    b4.mStrings[v38] = 0;
                     v37 = 0;
-                    b4.mUnk_00--;
+                    b4.mDepth--;
                 }
                 break;
             default:
@@ -456,9 +456,9 @@ s32 func_020cad58(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk020
                 break;
         }
         if (v37 != 0) {
-            b4.mUnk_04[b4.mUnk_00] = (u16 *) (v36 + (u32) b4.mUnk_04[b4.mUnk_00]);
-            if (a0->mUnk_00 == 1 && b4.mUnk_00 == 0) {
-                v1 = b4.mUnk_04[b4.mUnk_00];
+            b4.mStrings[b4.mDepth] = (u16 *) (v36 + (u32) b4.mStrings[b4.mDepth]);
+            if (a0->mKind == 1 && b4.mDepth == 0) {
+                v1 = b4.mStrings[b4.mDepth];
                 v6 = 0;
                 while (*v1 == 0xa) {
                     v1++;

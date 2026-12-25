@@ -47,7 +47,7 @@
 #include "code_020a0bf0.h"
 #include "code_020a166c.h"
 
-void UpdateHotelSelectSceneEnter(struct Unk020a2428 *scene) {
+void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     s32 i;
     s32 allArrived;
     s32 x;
@@ -104,7 +104,7 @@ void UpdateHotelSelectSceneEnter(struct Unk020a2428 *scene) {
     if (allArrived == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void SetupHotelSelectSceneLeave(void) {
@@ -114,7 +114,7 @@ void SetupHotelSelectSceneLeave(void) {
 void UpdateHotelSelectSceneLeave(void) {
     struct Console *console;
 
-    console = data_02159eb4;
+    console = gConsole;
     if (console->mFadeLevel == 0) {
         console->mLeaveDone = 1;
     }

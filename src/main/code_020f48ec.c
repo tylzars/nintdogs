@@ -155,7 +155,7 @@ void PlayKeepBlinkSound(void) {
 }
 
 void func_020f4ce4(void) {
-    if (data_02159eb4->mMode == 7) {
+    if (gConsole->mMode == 7) {
         func_0208f350(8);
         return;
     }
@@ -163,7 +163,7 @@ void func_020f4ce4(void) {
 }
 
 void func_020f4c98(void) {
-    if (data_02159eb4->mMode == 7) {
+    if (gConsole->mMode == 7) {
         func_0208f350(9);
         return;
     }
@@ -171,7 +171,7 @@ void func_020f4c98(void) {
 }
 
 void func_020f4c4c(void) {
-    if (data_02159eb4->mMode == 7) {
+    if (gConsole->mMode == 7) {
         func_0208f350(0xa);
         return;
     }
@@ -258,18 +258,18 @@ void func_020f4afc(void) {
 static inline void ReportKeepScreenPress(void) {
     struct Console *v1;
 
-    data_02159eb4->mKeepPressDone = 4;
-    v1 = data_02159eb4;
+    gConsole->mKeepPressDone = 4;
+    v1 = gConsole;
     v1->mUnk_1d30 = v1->mScene;
 }
 
 void ReportKeepPress(struct KeepState *keep) {
     if (UpdateButton(&keep->mSubBackButton) != 0) {
-        data_02159eb4->mKeepPressDone = 1;
+        gConsole->mKeepPressDone = 1;
         return;
     }
     if (UpdateButton(&keep->mMainBackButton) != 0) {
-        data_02159eb4->mKeepPressDone = 1;
+        gConsole->mKeepPressDone = 1;
         return;
     }
     if (UpdateButton(&keep->mUnk_e4) != 0) {
@@ -281,8 +281,8 @@ void ReportKeepPress(struct KeepState *keep) {
         return;
     }
     if (UpdateButton(&keep->mUnk_15c) != 0) {
-        data_02159eb4->mTouchBlocked = 0;
-        data_02159eb4->mKeepPressDone = 3;
+        gConsole->mTouchBlocked = 0;
+        gConsole->mKeepPressDone = 3;
     }
 }
 
@@ -308,7 +308,7 @@ void UpdateKeepBackButton(struct KeepState *keep) {
         SetButtonVisible(&keep->mSubBackButton, showSub);
     }
     useVariant = 0;
-    screenId = data_02159eb4->mScene;
+    screenId = gConsole->mScene;
     if (screenId == 4 || screenId == 5 || screenId == 0xa) {
         useVariant = 1;
     }

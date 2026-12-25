@@ -75,8 +75,8 @@ struct Unkov001_0215c540 {
     /* c1e0 */ struct Unk0207d42cB **mUnk_c1e0;
 };
 
-void func_020ed8a0(void);
-void func_020edc34(void);
-void func_020edc68(void);
-void func_020eddbc(void);
-void func_020edfdc(void);
+void UpdateConsoleBeforeTransfer(void);
+void FinishConsoleSceneEnter(void);
+void UpdateConsole(void);
+void UpdateConsoleTouchEnabled(void);
+void UpdateConsoleSceneAndSubLayers(void);

@@ -5,10 +5,10 @@
 #include "code_02099c68.h"
 #include "code_02006fd8.h"
 
-struct Unk020cf000;
+struct FriendProfile;
 struct Unk020ce154B;
 struct Unk020c8d14;
-struct Unk020cdee8;
+struct FriendDog;
 struct Unk020ce118;
 struct Unk020ce1d4;
 struct OptionSettings;
@@ -34,8 +34,8 @@ struct Unk02131554 {
     /* 2 */ s16 mUnk_02;
 };
 
-void func_020cd9f0(struct Unk020cf000 *a0);
-void func_020cdee8(struct Unk020cdee8 *a0, struct Unk020cf098 *a1);
+void func_020cd9f0(struct FriendProfile *a0);
+void func_020cdee8(struct FriendDog *a0, struct Unk020cf098 *a1);
 s32 func_020cdf30(void);
 s32 func_020cdf80(void);
 void func_020cdfd4(s32 a0);

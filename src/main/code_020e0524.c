@@ -390,7 +390,7 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
         func_020f9a28();
         return;
     }
-    v1 = data_02159eb4->mKeepPressDone;
+    v1 = gConsole->mKeepPressDone;
     switch (v1) {
         case 1:
             v2 = func_020e0524_inline3(a0->mUnk_7c);

@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk0211fa88;
+struct OwnerInfoScene;
 
 BOOL IsRoadLoaded(void);
 BOOL IsTakeWalkActive(void);
@@ -11,4 +11,4 @@ void NopSetupOwnerInfoSceneLeave(void);
 void UpdateOwnerInfoSceneEnter(void);
 void NopSetupOwnerInfoSceneEnter(void);
 void NopOwnerInfoSceneAfterTransfer(void);
-void OwnerInfoSceneBeforeTransfer(struct Unk0211fa88 *scene);
+void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene);

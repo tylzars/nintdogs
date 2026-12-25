@@ -226,7 +226,7 @@ struct Unk020e4a84 {
     /* 0004 */ struct Unk020cfe48 mUnk_04;
     /* 07ee */ u8 pad_7ee[0x1e22];
     /* 2610 */ struct Unk020e85f4B mUnk_2610;
-    /* 2614 */ struct Unk020cf000 mUnk_2614;
+    /* 2614 */ struct FriendProfile mUnk_2614;
     /* 26b8 */ struct Unk02154228 mUnk_26b8;
     /* 74f0 */ s16 mUnk_74f0;
     /* 74f2 */ u8 mUnk_74f2[0x4];

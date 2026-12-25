@@ -28,216 +28,216 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct Console *data_02159eb4;
+struct Console *gConsole;
 
-s32 func_020ed7b8(void) {
-    struct Console *v1;
-    s32 v2;
-    struct Console *v3;
-    s32 v4;
-    struct Console *v5;
-    struct Console *v6;
-    enum { func_020ed7b8_enum } v7;
+s32 UpdateConsoleAfterTransfer(void) {
+    struct Console *console;
+    s32 gate;
+    struct Console *current;
+    s32 sceneId;
+    struct Console *pending;
+    struct Console *after;
+    enum { func_020ed7b8_enum } mask;
 
-    v1 = data_02159eb4;
-    if (v1 == 0) {
-        return (s32) &data_02159eb4;
+    console = gConsole;
+    if (console == 0) {
+        return (s32) &gConsole;
     }
-    v2 = v1->mUnk_b0;
-    if (v2 != 0) {
-        return v2;
+    gate = console->mUnk_b0;
+    if (gate != 0) {
+        return gate;
     }
-    func_02101df8(&v1->mTextBoxPool.mUnk_6b18.mUnk_840);
-    v3 = data_02159eb4;
-    v4 = v3->mScene;
-    if (v4 == 1) {
-        return v4;
+    func_02101df8(&console->mTextBoxPool.mUnk_6b18.mUnk_840);
+    current = gConsole;
+    sceneId = current->mScene;
+    if (sceneId == 1) {
+        return sceneId;
     }
-    if (v4 == 0xa) {
-        return v4;
+    if (sceneId == 0xa) {
+        return sceneId;
     }
-    if (v4 == 0x2a) {
-        return v4;
+    if (sceneId == 0x2a) {
+        return sceneId;
     }
-    if (v4 == 0x29) {
-        return v4;
+    if (sceneId == 0x29) {
+        return sceneId;
     }
-    if (v3->mTransferAddPending != 0) {
-        v3->mTransferAddPending = 0;
-        v5 = data_02159eb4;
-        v7 = v5->mTransferAddMask;
-        v5->mTransferMask |= v7;
+    if (current->mTransferAddPending != 0) {
+        current->mTransferAddPending = 0;
+        pending = gConsole;
+        mask = pending->mTransferAddMask;
+        pending->mTransferMask |= mask;
     }
-    v6 = data_02159eb4;
-    return v6->mHandlers->mAfterTransfer(&v6->mSceneWork);
+    after = gConsole;
+    return after->mHandlers->mAfterTransfer(&after->mSceneWork);
 }
 
-struct Console **func_020ed790(void) {
+struct Console **ReleaseConsole(void) {
     func_020ff2b4();
-    data_02159eb4 = 0;
-    return &data_02159eb4;
+    gConsole = 0;
+    return &gConsole;
 }
 
-static inline s32 func_020ed688_inline(struct DateTime *a0, struct DateTime *a1) {
-    return (a0->mDateHour.mYear != a1->mDateHour.mYear) | (a0->mDateHour.mMonth != a1->mDateHour.mMonth) |
-           (a0->mDateHour.mDay != a1->mDateHour.mDay) | (a0->mDateHour.mHour != a1->mDateHour.mHour) |
-           (a0->mMinute != a1->mMinute);
+static inline s32 IsDateTimeDifferent(struct DateTime *now, struct DateTime *before) {
+    return (now->mDateHour.mYear != before->mDateHour.mYear) | (now->mDateHour.mMonth != before->mDateHour.mMonth) |
+           (now->mDateHour.mDay != before->mDateHour.mDay) | (now->mDateHour.mHour != before->mDateHour.mHour) |
+           (now->mMinute != before->mMinute);
 }
 
-void func_020ed688(void) {
-    struct Console *v6;
-    struct Unk0214d750B *v1;
-    struct DateTime *v5;
-    struct ClockState *v2;
-    struct RTCDate *v3;
-    struct RTCTime *v4;
+void UpdateConsoleDateTime(void) {
+    struct Console *console;
+    struct Unk0214d750B *rtc;
+    struct DateTime *previous;
+    struct ClockState *dateTime;
+    struct RTCDate *date;
+    struct RTCTime *time;
 
-    v6 = data_02159eb4;
-    v1 = data_0214d750;
-    v2 = &v6->mClock;
-    v3 = &v1->mUnk_1c;
-    v4 = &v1->mUnk_2c;
-    v5 = &v2->mPrev;
-    v2->mNow.mDateHour.mYear = v3->mYear + 2000;
-    v2->mNow.mDateHour.mMonth = v3->mMonth;
-    v2->mNow.mDateHour.mDay = v3->mDay;
-    v2->mNow.mDateHour.mHour = v4->mHour;
-    v2->mNow.mMinute = v4->mMinute;
-    if (func_020ed688_inline(&v2->mNow, v5)) {
-        v2->mChanged = 1;
+    console = gConsole;
+    rtc = data_0214d750;
+    dateTime = &console->mClock;
+    date = &rtc->mUnk_1c;
+    time = &rtc->mUnk_2c;
+    previous = &dateTime->mPrev;
+    dateTime->mNow.mDateHour.mYear = date->mYear + 2000;
+    dateTime->mNow.mDateHour.mMonth = date->mMonth;
+    dateTime->mNow.mDateHour.mDay = date->mDay;
+    dateTime->mNow.mDateHour.mHour = time->mHour;
+    dateTime->mNow.mMinute = time->mMinute;
+    if (IsDateTimeDifferent(&dateTime->mNow, previous)) {
+        dateTime->mChanged = 1;
     } else {
-        v2->mChanged = 0;
+        dateTime->mChanged = 0;
     }
-    *v5 = v2->mNow;
+    *previous = dateTime->mNow;
 }
 
-u16 *func_020ed624(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct Console *v1;
+u16 *CopyConsoleMessage(s32 layer, s32 fileIndex, s32 messageId, s32 args) {
+    struct Console *console;
 
-    v1 = data_02159eb4;
-    func_020cbaf0(v1->mLayers[a0].mMessages[a1], a2, a3, v1->mTextBuffer, 0x200);
-    return data_02159eb4->mTextBuffer;
+    console = gConsole;
+    func_020cbaf0(console->mLayers[layer].mMessages[fileIndex], messageId, args, console->mTextBuffer, 0x200);
+    return gConsole->mTextBuffer;
 }
 
-u16 *func_020ed5e4(s32 a0, s32 a1, s32 a2, s32 a3) {
-    return func_020cbbe8(data_02159eb4->mLayers[a0].mMessages[a1], a2, a3);
+u16 *GetConsoleMessage(s32 layer, s32 fileIndex, s32 messageId, s32 args) {
+    return func_020cbbe8(gConsole->mLayers[layer].mMessages[fileIndex], messageId, args);
 }
 
-void func_020ed59c(s32 a0, s32 a1, s32 a2) {
-    data_02159eb4->mLayers[a0].mMessages[a1] = data_02159e30->mUnk_04[a2];
+void SetConsoleMessageFile(s32 layer, s32 fileIndex, s32 sourceIndex) {
+    gConsole->mLayers[layer].mMessages[fileIndex] = data_02159e30->mUnk_04[sourceIndex];
 }
 
-void func_020ed584(struct Unk02006cb4 *a0) {
-    data_02159eb4->mMainOamBuffer = a0;
+void SetConsoleMainOamBuffer(struct Unk02006cb4 *oam) {
+    gConsole->mMainOamBuffer = oam;
 }
 
-struct Unk02006cb4 *func_020ed56c(struct Unk02006cb4 *a0) {
-    data_02159eb4->mSubOamBuffer = a0;
-    return a0;
+struct Unk02006cb4 *SetConsoleSubOamBuffer(struct Unk02006cb4 *oam) {
+    gConsole->mSubOamBuffer = oam;
+    return oam;
 }
 
-s32 func_020ed458(s32 a0, char *a1, char *a2, char *a3, char *a4) {
-    s32 v5;
-    struct BgImage *v1;
-    NNSG2dBinaryFileHeader *v2;
-    NNSG2dBinaryFileHeader *v3;
-    struct Unk0214cf5cB *v4;
-    s32 b0;
-    NNSG2dBinaryFileHeader *b4[5];
+BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *screenName1, char *screenName2) {
+    s32 slot;
+    struct BgImage *layerBg;
+    NNSG2dBinaryFileHeader *palette;
+    NNSG2dBinaryFileHeader *charFile;
+    struct Unk0214cf5cB *chars;
+    s32 screenData;
+    NNSG2dBinaryFileHeader *screenFiles[5];
 
-    v1 = &GetConsoleLayer_inline(2)->mBgImage;
-    v2 = func_020ff0dc(a0, a1);
-    v3 = func_020ff0dc(a0, a2);
-    b4[0] = 0;
-    b4[1] = func_020ff0dc(a0, a3);
-    b4[2] = func_020ff0dc(a0, a4);
-    b4[3] = 0;
-    v4 = func_02006b9c(v3);
-    v1->mChars = v4->mUnk_14;
-    v1->mCharSize = v4->mUnk_10;
-    v1->mPalette = func_02006b68(v2)->mRawData;
-    for (v5 = 0; v5 < 4; v5++) {
-        if (b4[v5] != 0) {
-            if (NNS_G2dGetUnpackedScreenData(b4[v5], &b0) != 0) {
-                v1->mScreenMaps[v5] = (u16 *) (b0 + 0xc);
+    layerBg = &GetConsoleLayer_inline(2)->mBgImage;
+    palette = func_020ff0dc(archiveId, paletteName);
+    charFile = func_020ff0dc(archiveId, charName);
+    screenFiles[0] = 0;
+    screenFiles[1] = func_020ff0dc(archiveId, screenName1);
+    screenFiles[2] = func_020ff0dc(archiveId, screenName2);
+    screenFiles[3] = 0;
+    chars = func_02006b9c(charFile);
+    layerBg->mChars = chars->mUnk_14;
+    layerBg->mCharSize = chars->mUnk_10;
+    layerBg->mPalette = func_02006b68(palette)->mRawData;
+    for (slot = 0; slot < 4; slot++) {
+        if (screenFiles[slot] != 0) {
+            if (NNS_G2dGetUnpackedScreenData(screenFiles[slot], &screenData) != 0) {
+                layerBg->mScreenMaps[slot] = (u16 *) (screenData + 0xc);
             }
         } else {
-            v1->mScreenMaps[v5] = 0;
+            layerBg->mScreenMaps[slot] = 0;
         }
     }
-    v1->mTransferPending = 1;
+    layerBg->mTransferPending = 1;
     return 1;
 }
 
-s32 func_020ed370(s32 a0, char *a1, char *a2, char *a3, char *a4) {
-    NNSG2dBinaryFileHeader *v2;
-    NNSG2dBinaryFileHeader *v3;
-    struct Unk0214cf5cB *v4;
-    s32 v5;
-    struct BgImage *v1;
-    u16 *v8;
-    NNSG2dBinaryFileHeader *b0[2];
-    s32 b8;
+BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *screenName1, char *screenName2) {
+    NNSG2dBinaryFileHeader *palette;
+    NNSG2dBinaryFileHeader *charFile;
+    struct Unk0214cf5cB *chars;
+    s32 slot;
+    struct BgImage *layerBg;
+    u16 *map;
+    NNSG2dBinaryFileHeader *screenFiles[2];
+    s32 screenData;
 
-    v1 = &data_02159eb4->mLayers[0].mBgImage;
-    v2 = func_020ff0dc(a0, a1);
-    v3 = func_020ff0dc(a0, a2);
-    b0[0] = func_020ff0dc(a0, a3);
-    b0[1] = func_020ff0dc(a0, a4);
-    v4 = func_02006b9c(v3);
-    v1->mChars = v4->mUnk_14;
-    v1->mCharSize = v4->mUnk_10;
-    v1->mPalette = func_02006b68(v2)->mRawData;
-    v5 = 0;
-    v1->mScreenMaps[2] = 0;
-    v1->mScreenMaps[3] = 0;
+    layerBg = &gConsole->mLayers[0].mBgImage;
+    palette = func_020ff0dc(archiveId, paletteName);
+    charFile = func_020ff0dc(archiveId, charName);
+    screenFiles[0] = func_020ff0dc(archiveId, screenName1);
+    screenFiles[1] = func_020ff0dc(archiveId, screenName2);
+    chars = func_02006b9c(charFile);
+    layerBg->mChars = chars->mUnk_14;
+    layerBg->mCharSize = chars->mUnk_10;
+    layerBg->mPalette = func_02006b68(palette)->mRawData;
+    slot = 0;
+    layerBg->mScreenMaps[2] = 0;
+    layerBg->mScreenMaps[3] = 0;
     do {
-        if (NNS_G2dGetUnpackedScreenData(b0[v5], &b8) != 0) {
-            b0[v5] = (NNSG2dBinaryFileHeader *) (b8 + 0xc);
+        if (NNS_G2dGetUnpackedScreenData(screenFiles[slot], &screenData) != 0) {
+            screenFiles[slot] = (NNSG2dBinaryFileHeader *) (screenData + 0xc);
         }
-        v8 = (u16 *) b0[v5];
-        v1->mScreenMaps[v5] = v8;
-        v5++;
-    } while (v5 < 2);
-    v1->mTransferPending = 1;
+        map = (u16 *) screenFiles[slot];
+        layerBg->mScreenMaps[slot] = map;
+        slot++;
+    } while (slot < 2);
+    layerBg->mTransferPending = 1;
     return 1;
 }
 
-s32 func_020ed2fc(s32 a0, char *a1, s32 a2) {
-    struct BgImage *v1;
-    s32 b0;
+BOOL LoadConsoleSubScreenMap(s32 archiveId, char *screenName, s32 slot) {
+    struct BgImage *layerBg;
+    s32 screenData;
 
-    v1 = &GetConsoleLayer_inline(2)->mBgImage;
-    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(a0, a1), &b0) != 0) {
-        v1->mScreenMaps[a2] = (u16 *) (b0 + 0xc);
+    layerBg = &GetConsoleLayer_inline(2)->mBgImage;
+    if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(archiveId, screenName), &screenData) != 0) {
+        layerBg->mScreenMaps[slot] = (u16 *) (screenData + 0xc);
     } else {
-        v1->mScreenMaps[a2] = 0;
+        layerBg->mScreenMaps[slot] = 0;
     }
-    v1->mTransferPending = 1;
+    layerBg->mTransferPending = 1;
     return 1;
 }
 
-void func_020ed280(s32 a0, s32 a1, s32 a2) {
-    switch (a0) {
+void SetConsolePlanesVisible(s32 layer, s32 planes, s32 visible) {
+    switch (layer) {
         case 0:
         case 1:
-            if (a2 != 0) {
-                reg_GX_DISPCNT = reg_GX_DISPCNT | (a1 << 8);
+            if (visible != 0) {
+                reg_GX_DISPCNT = reg_GX_DISPCNT | (planes << 8);
                 return;
             }
-            reg_GX_DISPCNT = reg_GX_DISPCNT & ~(a1 << 8);
+            reg_GX_DISPCNT = reg_GX_DISPCNT & ~(planes << 8);
             break;
         case 2:
         case 3:
-            if (a2 != 0) {
-                reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | (a1 << 8);
+            if (visible != 0) {
+                reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | (planes << 8);
             } else {
-                reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~(a1 << 8);
+                reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~(planes << 8);
             }
             break;
     }
 }
 
-void func_020ed274(void) {
-    func_020f20b4();
+void CountObjTextBoxTilesWrapper(void) {
+    CountObjTextBoxTiles();
 }

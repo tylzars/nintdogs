@@ -56,20 +56,20 @@ void LoadNextDsPointBg(s32 archive, struct DsPointScreen *screen) {
     background = screen->mNextBg;
     switch (background) {
         case 1:
-            func_020ed370(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_01.NSCR",
-                          "/ds_point_bg_01.NSCR");
+            LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_01.NSCR",
+                              "/ds_point_bg_01.NSCR");
             func_020f4c3c();
             screen->mBgTimer = 0x78;
             break;
         case 2:
-            func_020ed370(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_02.NSCR",
-                          "/ds_point_bg_02.NSCR");
+            LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_02.NSCR",
+                              "/ds_point_bg_02.NSCR");
             func_020f4c2c();
             screen->mBgTimer = 0x78;
             break;
         case 3:
-            func_020ed370(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR",
-                          "/ds_point_bg_03.NSCR");
+            LoadConsoleMainBg(archive, "/ds_point_bg.NCLR", "/ds_point_bg.NCGR", "/ds_point_bg_03.NSCR",
+                              "/ds_point_bg_03.NSCR");
             lastRequestKind = GetDsLastRoundKind();
             switch (lastRequestKind) {
                 case 1:
@@ -111,10 +111,10 @@ void InitDsPoint(struct DsPointScreen *screen) {
     func_021034d8(0, labels);
     func_0210334c(0, objBank);
     func_021032f0(0, palette);
-    func_020ed59c(0, 0, 5);
+    SetConsoleMessageFile(0, 0, 5);
     func_020ecdcc(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, 0, 0xc);
-    screen->mUnk_34 = func_020f2314(1, objBank, layout, 4, data_02159eb4->mUnk_483c);
-    func_020f2664(screen->mUnk_34, 0);
+    screen->mUnk_34 = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mUnk_483c);
+    FillObjTextBox(screen->mUnk_34, 0);
     InitSlideByOffset(&screen->mLeftSlide, 0, gDsPointLeftSlideCells, 0, -0x40, 0, 0x10);
     InitSlideByOffset(&screen->mTopSlide, 0, gDsPointTopSlideCells, 4, 0, -0x40, 0x10);
     PlaceSlideOut(&screen->mLeftSlide);
@@ -122,7 +122,7 @@ void InitDsPoint(struct DsPointScreen *screen) {
 }
 
 void func_0210867c(void) {
-    data_02159eb4->mScriptData.mState = 0x11;
+    gConsole->mScriptData.mState = 0x11;
     SetDsPointBg(1);
 }
 
@@ -144,8 +144,8 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
         StartSlideOut(&screen->mTopSlide);
     } else if (text->mTextRequested != 0) {
         font = func_02103290(0);
-        func_020f2664(screen->mUnk_34, 0);
-        func_020f1ba4(1, font, 4, 0, text->mText);
+        FillObjTextBox(screen->mUnk_34, 0);
+        PrintTextBox(1, font, 4, 0, text->mText);
         text->mTextRequested = 0;
         StartSlideIn(&screen->mLeftSlide);
         StartSlideIn(&screen->mTopSlide);
@@ -158,13 +158,13 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
     screen->mBgTimer = timer - 1;
     remaining = screen->mBgTimer;
     if (remaining == 0x75) {
-        func_020ed280(0, 4, 1);
+        SetConsolePlanesVisible(0, 4, 1);
         return;
     }
     if (remaining != 0) {
         return;
     }
-    func_020ed280(0, 4, 0);
+    SetConsolePlanesVisible(0, 4, 0);
 }
 
 void NopSetupDsPointMain(void) {}
@@ -188,6 +188,6 @@ void AdvanceDsPointClose(struct DsPointScreen *screen) {
     if (screen->mStateFrames <= 2) {
         return;
     }
-    func_020ed280(0, 4, 0);
+    SetConsolePlanesVisible(0, 4, 0);
     data_0215a008->mCloseDone = 1;
 }

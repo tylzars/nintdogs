@@ -257,10 +257,10 @@ void InitShopScene(struct ShopScene *scene) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(archive, fileNames->mBgNclrName, fileNames->mBgNcgrName, "/ht_shopMask_bg_00.NSCR",
-                  "/ht_shopScroll_bg_00.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 6;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(archive, fileNames->mBgNclrName, fileNames->mBgNcgrName, "/ht_shopMask_bg_00.NSCR",
+                     "/ht_shopScroll_bg_00.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 6;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     bgKind = params->mShopKind;
     if (bgKind <= 3) {
         switch (bgKind) {
@@ -283,26 +283,26 @@ void InitShopScene(struct ShopScene *scene) {
         }
         func_020ff1b4(bgArchive);
         screenName = bgNames->mNscrName;
-        func_020ed370(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
+        LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
     if (params->mShopKind != 4) {
-        func_020ed59c(2, 0, 3);
+        SetConsoleMessageFile(2, 0, 3);
     }
-    func_020ed59c(2, 1, 8);
-    func_020f2774();
+    SetConsoleMessageFile(2, 1, 8);
+    ResetTextBoxes();
     row = 0;
     layer = 0;
     textLayer = 0;
     do {
-        func_020f2314(layer, nceData, cellLayout, row + 0xa, layer);
-        func_020f1d00(textLayer, row + 0xa);
+        FindOrCreateObjTextBox(layer, nceData, cellLayout, row + 0xa, layer);
+        ClearTextBoxByKey(textLayer, row + 0xa);
         row++;
     } while (row < 0xa);
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);
     func_02102608(2, 3);
-    prevScene = data_02159eb4->mPrevScene;
+    prevScene = gConsole->mPrevScene;
     if (prevScene == 6 || prevScene == 0x18 || prevScene == 0x1a) {
         params->mScroll = 0;
     }
@@ -400,18 +400,18 @@ void InitShopScene(struct ShopScene *scene) {
     ShowMoneyCounter();
     SetKeepTouchEnabled(0);
     if (params->mShopKind == 1) {
-        console = data_02159eb4;
+        console = gConsole;
         if (console->mPrevScene == 0) {
             console->mFadeLevel = 0x10;
         }
     }
-    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
+    gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
 void NopUpdateShopScene(void) {}
 
 void SetupShopSceneMain(struct ShopScene *scene) {
-    if (scene->mShopParams.mShopKind == 1 && !data_02159eb4->mPrevScene) {
+    if (scene->mShopParams.mShopKind == 1 && !gConsole->mPrevScene) {
         scene->mState = 0;
     } else {
         scene->mState = 5;
@@ -449,7 +449,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             return;
         case 1:
             UpdateScrollList(&scene->mList);
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 keptTouchY = gTouchState.mY;
                 scene->mTouchX = gTouchState.mX;
@@ -551,7 +551,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             }
             break;
         case 4:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             backKind = params->mShopKind;
@@ -591,7 +591,7 @@ void ShopSceneBeforeTransfer(struct ShopScene *scene) {
 
     offsetY = GetScrollListOffsetY(&scene->mList);
     scrollY = -0x20 - offsetY % 0x60;
-    if (data_02159eb4->mState == 3) {
+    if (gConsole->mState == 3) {
         scrollY = 0;
     }
     reg_G2S_DB_BG2OFS = 0x1ff0000 & (scrollY << 0x10);
@@ -600,7 +600,7 @@ void ShopSceneBeforeTransfer(struct ShopScene *scene) {
 void NopShopSceneAfterTransfer(void) {}
 
 void SetupShopSceneEnter(struct ShopScene *scene) {
-    switch (data_02159eb4->mPrevScene - 0x18) {
+    switch (gConsole->mPrevScene - 0x18) {
         case 0:
         case 2:
             func_02102080(0x14, scene->mTouchX, scene->mTouchY);
@@ -617,12 +617,12 @@ void UpdateShopSceneEnter(void) {
     s32 isSliding;
     s32 windowState;
 
-    switch (data_02159eb4->mPrevScene - 0x18) {
+    switch (gConsole->mPrevScene - 0x18) {
         case 0:
             if (func_02101ff4() == 0) {
                 return;
             }
-            func_020edc34();
+            FinishConsoleSceneEnter();
             func_02101fd8();
             break;
         case 2:
@@ -637,7 +637,7 @@ void UpdateShopSceneEnter(void) {
             if (isSliding != 0) {
                 return;
             }
-            func_020edc34();
+            FinishConsoleSceneEnter();
             func_02101fd8();
             break;
         case 1:
@@ -648,11 +648,11 @@ void UpdateShopSceneEnter(void) {
             if (func_020039e4() == 0) {
                 return;
             }
-            func_020edc34();
+            FinishConsoleSceneEnter();
             func_02101fd8();
             break;
         default:
-            func_020edc34();
+            FinishConsoleSceneEnter();
             func_02101fd8();
             break;
     }
@@ -661,9 +661,9 @@ void UpdateShopSceneEnter(void) {
 void SetupShopSceneLeave(struct ShopScene *scene) {
     s32 nextScene;
 
-    func_020ed2fc(scene->mArchiveId, "/ht_shop_bg_00.NSCR", 2);
+    LoadConsoleSubScreenMap(scene->mArchiveId, "/ht_shop_bg_00.NSCR", 2);
     func_020d2c38();
-    nextScene = data_02159eb4->mNextScene;
+    nextScene = gConsole->mNextScene;
     if (nextScene != 0x19 && nextScene != 0x1b) {
         return;
     }
@@ -675,7 +675,7 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
     struct Unk0209dc90X *params;
     s32 nextScene;
 
-    console = data_02159eb4;
+    console = gConsole;
     params = &scene->mShopParams;
     if (console->mFadeLevel != 0) {
         return;
@@ -690,7 +690,7 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
                 if (func_020d626c() == 0) {
                     return;
                 }
-                data_02159eb4->mLeaveDone = 1;
+                gConsole->mLeaveDone = 1;
                 return;
             }
             if (func_02003a50() == 0) {
@@ -703,7 +703,7 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
             if (func_02003a50() == 0) {
                 return;
             }
-            data_02159eb4->mLeaveDone = 1;
+            gConsole->mLeaveDone = 1;
             break;
         default:
             console->mLeaveDone = 1;
@@ -718,7 +718,7 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
     u16 *text;
     struct Unk0209d824 *params;
 
-    params = &data_02159eb4->mShopParams;
+    params = &gConsole->mShopParams;
     text = 0;
     item = func_020ff59c(params->mUnk_08, params->mUnk_0a);
     if (insertCode != 0x30005) {
@@ -729,16 +729,16 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
                 case 1:
                 case 2:
                     zero = 0;
-                    text = func_020ed624(2, zero, item->mUnk_06, zero);
+                    text = CopyConsoleMessage(2, zero, item->mMessageId, zero);
                     break;
                 case 3:
                 case 4:
-                    text = func_020ed624(2, 1, item->mUnk_06, 0);
+                    text = CopyConsoleMessage(2, 1, item->mMessageId, 0);
                     break;
             }
         }
     } else {
-        text = func_020cabcc(func_020280f0(func_01ffdb08(data_02159eb4->mUnk_1dac)), variant);
+        text = func_020cabcc(func_020280f0(func_01ffdb08(gConsole->mUnk_1dac)), variant);
     }
     return text;
 }
@@ -870,12 +870,12 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     layer = 0;
     textLayer = 0;
     do {
-        func_020f2314(layer, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, layer);
-        func_020f1d00(textLayer, scene->mTextBoxes[boxIndex].mCell);
+        FindOrCreateObjTextBox(layer, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, layer);
+        ClearTextBoxByKey(textLayer, scene->mTextBoxes[boxIndex].mCell);
         boxIndex++;
     } while (boxIndex < 8);
-    func_020f1ba4(0, labelLayout, scene->mTextBoxes[4].mCell, scene->mTextBoxes[4].mLabel,
-                  func_020ed624(2, 1, 0x2328, 0));
+    PrintTextBox(0, labelLayout, scene->mTextBoxes[4].mCell, scene->mTextBoxes[4].mLabel,
+                 CopyConsoleMessage(2, 1, 0x2328, 0));
     found = 0;
     for (entryIndex = found; entryIndex < 0xc8; entryIndex++) {
         entry = func_020cf4e4((s16) entryIndex);
@@ -900,9 +900,9 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
             ownedText.mUnk_02 = ownedTens % 0xa + 0x30;
             ownedText.mUnk_06 = 0;
             ownedText.mUnk_04 = ownedCount % 0xa + 0x30;
-            func_020f1d00(0, scene->mTextBoxes[5].mCell);
-            func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
-                          scene->mTextBoxes[5].mLabel, &ownedText, 7);
+            ClearTextBoxByKey(0, scene->mTextBoxes[5].mCell);
+            PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
+                                   scene->mTextBoxes[5].mLabel, &ownedText, 7);
             break;
         }
     }
@@ -911,9 +911,9 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
         noneText.mUnk_06 = 0;
         noneText.mUnk_02 = 0x30;
         noneText.mUnk_04 = 0x30;
-        func_020f1d00(0, scene->mTextBoxes[5].mCell);
-        func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
-                      scene->mTextBoxes[5].mLabel, &noneText, 7);
+        ClearTextBoxByKey(0, scene->mTextBoxes[5].mCell);
+        PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[5].mCell,
+                               scene->mTextBoxes[5].mLabel, &noneText, 7);
     }
     scene->mQuantity = 0;
     priceParams = &scene->mShopParams;
@@ -940,9 +940,9 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     quantityText.mUnk_02 = tens % 0xa + 0x30;
     quantityText.mUnk_06 = 0;
     quantityText.mUnk_04 = startQuantity % 0xa + 0x30;
-    func_020f1d00(0, scene->mTextBoxes[3].mCell);
-    func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell, scene->mTextBoxes[3].mLabel,
-                  &quantityText, 7);
+    ClearTextBoxByKey(0, scene->mTextBoxes[3].mCell);
+    PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
+                           scene->mTextBoxes[3].mLabel, &quantityText, 7);
     scene->mConfirmRect = 2;
     scene->mCancelRect = 3;
     func_02102c14(2, 4, 0);

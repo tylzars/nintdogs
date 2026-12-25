@@ -98,7 +98,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             }
             break;
         case 2:
-            if (data_02159eb4->mSubTouchEnabled != 0) {
+            if (gConsole->mSubTouchEnabled != 0) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 rectId = func_021027bc(2, touchX, touchY);
@@ -135,7 +135,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                                 break;
                         }
                         if (pressed != 0) {
-                            ChangeOptionBirthDate(rectId, &scene->mProfile.mUnk_5a, &scene->mProfile.mUnk_5b);
+                            ChangeOptionBirthDate(rectId, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);
                             scene->mRepeatTimer = 0x1e;
                             scene->mExitButtonIndex = -1;
                             scene->mNextState = 3;
@@ -164,10 +164,10 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             if (scene->mRepeatTimer > 0) {
                 break;
             }
-            if (data_02159eb4->mSubTouchEnabled != 0) {
+            if (gConsole->mSubTouchEnabled != 0) {
                 heldRect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
                 if (IsOptionBirthArrowHeld(scene, heldRect) != 0) {
-                    ChangeOptionBirthDate(heldRect, &scene->mProfile.mUnk_5a, &scene->mProfile.mUnk_5b);
+                    ChangeOptionBirthDate(heldRect, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);
                     scene->mRepeatTimer = 0xa;
                     scene->mNextState = 4;
                     DrawOptionBirthScene(scene);
@@ -179,11 +179,11 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             break;
         case 4:
             (scene->mRepeatTimer)--;
-            if (data_02159eb4->mSubTouchEnabled != 0) {
+            if (gConsole->mSubTouchEnabled != 0) {
                 repeatRect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
                 if (IsOptionBirthArrowHeld(scene, repeatRect) != 0) {
                     if (scene->mRepeatTimer <= 0) {
-                        ChangeOptionBirthDate(repeatRect, &scene->mProfile.mUnk_5a, &scene->mProfile.mUnk_5b);
+                        ChangeOptionBirthDate(repeatRect, &scene->mProfile.mBirthMonth, &scene->mProfile.mBirthDay);
                         scene->mRepeatTimer = 0xa;
                     }
                     DrawOptionBirthScene(scene);
@@ -212,7 +212,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
             }
             if (gone != 0) {
                 *savedChoice = -1;
-                func_020eea98(0x11);
+                RequestConsoleScene(0x11);
             }
             break;
     }

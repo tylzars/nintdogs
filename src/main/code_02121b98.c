@@ -22,7 +22,7 @@ void NopUpdateDogInfoScene(void) {}
 
 void NopSetupDogInfoSceneMain(void) {}
 
-void UpdateDogInfoSceneMain(struct Unk02121e38Z *scene) {
+void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
     s32 state;
     struct Console *console;
     s32 touchX;
@@ -32,12 +32,12 @@ void UpdateDogInfoSceneMain(struct Unk02121e38Z *scene) {
     s32 *request;
 
     scene->mState = scene->mNextState;
-    request = &scene->mUnk_1d00.mSavedChoice;
+    request = &scene->mRequest.mSavedChoice;
     state = scene->mState;
     switch (state) {
         case 0:
             SetKeepTouchEnabled(1);
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mNextState = 2;
                 return;
@@ -75,7 +75,7 @@ void UpdateDogInfoSceneMain(struct Unk02121e38Z *scene) {
             scene->mNextState = 3;
             return;
         case 2:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             scene->mChoice = -1;

@@ -10,7 +10,7 @@ void NopHotelSelectSceneBeforeTransfer(void) {}
 
 void NopHotelSelectSceneAfterTransfer(void) {}
 
-void SetupHotelSelectSceneEnter(struct Unk020a2428 *scene) {
+void SetupHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     s32 choice;
 
     func_02102080(0x14, scene->mTouchX, scene->mTouchY);

@@ -61,43 +61,43 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-struct SceneHandlers data_02144c2c = {0,
-                                      '----',
-                                      'Info',
-                                      func_020f1294,
-                                      func_020f1290,
-                                      func_020f128c,
-                                      func_020f1214,
-                                      func_020f1210,
-                                      (s32(*)()) func_020f120c,
-                                      func_020f1208,
-                                      func_020f11fc,
-                                      func_020f11f8,
-                                      func_020f11f4};
+struct SceneHandlers gInfoSceneHandlers = {0,
+                                           '----',
+                                           'Info',
+                                           InitInfoScene,
+                                           NopUpdateInfoScene,
+                                           NopSetupInfoSceneMain,
+                                           UpdateInfoSceneMain,
+                                           NopInfoSceneBeforeTransfer,
+                                           (s32(*)()) NopInfoSceneAfterTransfer,
+                                           NopSetupInfoSceneEnter,
+                                           UpdateInfoSceneEnter,
+                                           NopSetupInfoSceneLeave,
+                                           NopUpdateInfoSceneLeave};
 
-u16 *func_020f1300(s32 a0, s32 a1) {
-    return GetScriptTagText(a0, a1);
+u16 *GetScriptTagTextWrapper(s32 code, s32 index) {
+    return GetScriptTagText(code, index);
 }
 
-void func_020f1294(void) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
+void InitInfoScene(void) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *cells;
 
-    v1 = func_020ff0dc(0, "/consoleStat.bnbl");
-    v2 = func_020ff0dc(0, "/consoleStat.bncl");
-    v3 = func_020ff0dc(0, "/consoleStat.nce.bncd");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_0210334c(2, v3);
+    rects = func_020ff0dc(0, "/consoleStat.bnbl");
+    cellLayout = func_020ff0dc(0, "/consoleStat.bncl");
+    cells = func_020ff0dc(0, "/consoleStat.nce.bncd");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_0210334c(2, cells);
 }
 
-void func_020f1290(void) {}
+void NopUpdateInfoScene(void) {}
 
-void func_020f128c(void) {}
+void NopSetupInfoSceneMain(void) {}
 
-void func_020f1214(void) {
-    if (data_02159eb4->mSubTouchEnabled == 0) {
+void UpdateInfoSceneMain(void) {
+    if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {
@@ -109,16 +109,16 @@ void func_020f1214(void) {
     RequestMainMenuScene();
 }
 
-void func_020f1210(void) {}
+void NopInfoSceneBeforeTransfer(void) {}
 
-void func_020f120c(void) {}
+void NopInfoSceneAfterTransfer(void) {}
 
-void func_020f1208(void) {}
+void NopSetupInfoSceneEnter(void) {}
 
-void func_020f11fc(void) {
-    func_020edc34();
+void UpdateInfoSceneEnter(void) {
+    FinishConsoleSceneEnter();
 }
 
-void func_020f11f8(void) {}
+void NopSetupInfoSceneLeave(void) {}
 
-void func_020f11f4(void) {}
+void NopUpdateInfoSceneLeave(void) {}

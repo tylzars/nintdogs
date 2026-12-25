@@ -129,9 +129,9 @@ void func_ov000_0215a328(s32 a0) {
     v8->mUnk_00 = func_02006cb4(v1, 0x80);
     v8->mUnk_04 = func_02006cb4(v1, 0x80);
     data_ov000_0215a624 = v8;
-    func_020eed44(9, v1);
-    func_020ed584(data_ov000_0215a624->mUnk_00);
-    func_020ed56c(data_ov000_0215a624->mUnk_04);
+    CreateConsole(9, v1);
+    SetConsoleMainOamBuffer(data_ov000_0215a624->mUnk_00);
+    SetConsoleSubOamBuffer(data_ov000_0215a624->mUnk_04);
     switch (a0) {
         case 0:
         case 3:
@@ -154,7 +154,7 @@ void func_ov000_0215a29c(void) {
     }
     ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
     ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
-    func_020edc68();
+    UpdateConsole();
 }
 
 void func_ov000_0215a220(void) {
@@ -166,13 +166,13 @@ void func_ov000_0215a220(void) {
     GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
     v2 = data_ov000_0215a624->mUnk_04;
     GXS_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
-    func_020ed8a0();
+    UpdateConsoleBeforeTransfer();
     v3 = data_0214d758.mUnk_14;
     if (v3 != 0) {
         v3(&data_0214d758);
     }
     NNS_GfdDoVramTransfer();
-    func_020ed7b8();
+    UpdateConsoleAfterTransfer();
 }
 
 s32 func_ov000_0215a0a0(s32 a0) {
@@ -191,9 +191,9 @@ s32 func_ov000_0215a0a0(s32 a0) {
         }
         ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
         ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
-        func_020edc68();
+        UpdateConsole();
         func_020ca618(data_ov000_0215a620);
-        if (data_02159eb4->mExitRequested != 0) {
+        if (gConsole->mExitRequested != 0) {
             v1 = 0;
         }
         func_02003fa4();
@@ -201,13 +201,13 @@ s32 func_ov000_0215a0a0(s32 a0) {
         GX_LoadOAM(v6->mUnk_04, 0, v6->mUnk_00 << 3);
         v7 = data_ov000_0215a624->mUnk_04;
         GXS_LoadOAM(v7->mUnk_04, 0, v7->mUnk_00 << 3);
-        func_020ed8a0();
+        UpdateConsoleBeforeTransfer();
         v8 = data_0214d758.mUnk_14;
         if (v8 != 0) {
             v8(&data_0214d758);
         }
         NNS_GfdDoVramTransfer();
-        func_020ed7b8();
+        UpdateConsoleAfterTransfer();
         func_02003eec();
     } while (v1 != 0);
     func_02003c90(0x1e);
@@ -221,7 +221,7 @@ s32 func_ov000_0215a0a0(s32 a0) {
     func_020cbd60();
     func_020d08ac();
     func_020f9a28();
-    func_020ed790();
+    ReleaseConsole();
     data_ov000_0215a620 = 0;
     return 0;
 }

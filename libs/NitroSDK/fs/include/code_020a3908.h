@@ -14,7 +14,7 @@
 #define TRICK_LIST_STATE_CONFIRM 4
 #define TRICK_LIST_STATE_FORGET 5
 #define TRICK_LIST_STATE_VIEW_ONLY 6
-struct Unk020a2428;
+struct HotelSelectScene;
 struct DogName;
 struct TrickListScene;
 
@@ -31,9 +31,9 @@ struct TrickListScene {
 
 extern struct SceneHandlers gTrickListSceneHandlers;
 
-void SetupHotelSelectDogs(struct Unk020a2428 *scene);
-BOOL TryPickHotelDog(struct Unk020a2428 *scene, s32 rect);
-BOOL TryPickHomeDog(struct Unk020a2428 *scene, s32 rect);
+void SetupHotelSelectDogs(struct HotelSelectScene *scene);
+BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect);
+BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect);
 u16 *GetHotelSwapTagText(s32 tag, s32 occurrence);
 u16 *GetHotelSelectTagText(s32 tag, s32 a1);
 void UpdateTrickListSceneLeave(void);

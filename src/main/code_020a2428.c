@@ -50,21 +50,21 @@
 #include "main/code_020f8248.h"
 #include "main/code_020f83fc.h"
 
-struct SceneHandlers data_0213e26c = {0,
-                                      'lSct',
-                                      'Hote',
-                                      InitHotelSelectScene,
-                                      NopUpdateHotelSelectScene,
-                                      SetupHotelSelectSceneMain,
-                                      UpdateHotelSelectSceneMain,
-                                      NopHotelSelectSceneBeforeTransfer,
-                                      (s32(*)()) NopHotelSelectSceneAfterTransfer,
-                                      SetupHotelSelectSceneEnter,
-                                      UpdateHotelSelectSceneEnter,
-                                      SetupHotelSelectSceneLeave,
-                                      UpdateHotelSelectSceneLeave};
+struct SceneHandlers gHotelSelectSceneHandlers = {0,
+                                                  'lSct',
+                                                  'Hote',
+                                                  InitHotelSelectScene,
+                                                  NopUpdateHotelSelectScene,
+                                                  SetupHotelSelectSceneMain,
+                                                  UpdateHotelSelectSceneMain,
+                                                  NopHotelSelectSceneBeforeTransfer,
+                                                  (s32(*)()) NopHotelSelectSceneAfterTransfer,
+                                                  SetupHotelSelectSceneEnter,
+                                                  UpdateHotelSelectSceneEnter,
+                                                  SetupHotelSelectSceneLeave,
+                                                  UpdateHotelSelectSceneLeave};
 
-void InitHotelSelectScene(struct Unk020a2428 *scene) {
+void InitHotelSelectScene(struct HotelSelectScene *scene) {
     s32 *action;
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
@@ -113,10 +113,10 @@ void InitHotelSelectScene(struct Unk020a2428 *scene) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(0x2e, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
-                  "/ht_dogHotelSelect_bg_00.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0x2e, "/ht_dogHotelSelect_bg_00.NCLR", "/ht_dogHotelSelect_bg_00.NCGR", "",
+                     "/ht_dogHotelSelect_bg_00.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     scene->mHomeDogCount = func_020d04f8();
     scene->mHotelDogCount = func_020cdf80();
     scene->mHotelDogIndex = -1;
@@ -194,7 +194,7 @@ void InitHotelSelectScene(struct Unk020a2428 *scene) {
             func_02102d24(2, 5, 2);
             func_02102d24(2, 6, 2);
             func_02102d24(2, 7, 2);
-            func_020ed2fc(0x2e, "/ht_dogHotelSelect_bg_01.NSCR", 2);
+            LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_01.NSCR", 2);
             break;
         case HOTEL_ACTION_PICK_UP:
             scene->mPickSource = PICK_SOURCE_HOTEL;
@@ -206,28 +206,28 @@ void InitHotelSelectScene(struct Unk020a2428 *scene) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
+            LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             break;
         case HOTEL_ACTION_ERASE:
             scene->mPickSource = PICK_SOURCE_BOTH;
             break;
     }
-    func_020ed59c(2, 1, 8);
-    func_020f2774();
+    SetConsoleMessageFile(2, 1, 8);
+    ResetTextBoxes();
     firstHeading = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, 1);
-    func_020f2314(0, nceData, cellLayout, 0x18, 0);
-    func_020f1d00(0, 0x18);
-    func_020f1ba4(0, labelLayout, 0x18, 8, firstHeading);
+    FindOrCreateObjTextBox(0, nceData, cellLayout, 0x18, 0);
+    ClearTextBoxByKey(0, 0x18);
+    PrintTextBox(0, labelLayout, 0x18, 8, firstHeading);
     secondHeading = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, NULL);
-    func_020f2314(0, nceData, cellLayout, 0x19, 0);
-    func_020f1d00(0, 0x19);
-    func_020f1ba4(0, labelLayout, 0x19, 9, secondHeading);
+    FindOrCreateObjTextBox(0, nceData, cellLayout, 0x19, 0);
+    ClearTextBoxByKey(0, 0x19);
+    PrintTextBox(0, labelLayout, 0x19, 9, secondHeading);
     SetupHotelSelectDogs(scene);
     ResetKeepButtons();
     SetKeepTouchEnabled(FALSE);
     homeSlot = 0;
     homeName = scene->mHomeDogNames;
-    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
+    gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
     homeClear = 0;
     do {
         homeDog = func_0209a238(homeSlot);
@@ -258,10 +258,10 @@ void InitHotelSelectScene(struct Unk020a2428 *scene) {
 
 void NopUpdateHotelSelectScene(void) {}
 
-void SetupHotelSelectSceneMain(struct Unk020a2428 *scene) {
+void SetupHotelSelectSceneMain(struct HotelSelectScene *scene) {
     SetKeepTouchEnabled(TRUE);
-    scene->mUnk_00 = 0;
-    scene->mUnk_20 = HOTEL_SELECT_STATE_MAIN;
+    scene->mStateFrames = 0;
+    scene->mState = HOTEL_SELECT_STATE_MAIN;
     scene->mHotelDogIndex = -1;
     scene->mHomeDogIndex = scene->mHotelDogIndex;
 }
@@ -284,7 +284,7 @@ static inline void WriteHomeDogRecords(u16 dogIndex) {
     }
 }
 
-void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
+void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) {
     s32 state;
     s32 *action;
     BOOL isMessageBusy;
@@ -321,7 +321,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
     s32 shownHome;
     s32 shownHotel;
 
-    state = scene->mUnk_20;
+    state = scene->mState;
     action = &scene->mHotelAction;
     switch (state) {
         case HOTEL_SELECT_STATE_MAIN:
@@ -339,12 +339,12 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                 func_020d2c64(8, scene->mMessageId, NULL, NULL, 1);
                 return;
             }
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 touchY = gTouchState.mY;
                 scene->mTouchX = gTouchState.mX;
                 scene->mTouchY = touchY;
-                scene->mUnk_20 = HOTEL_SELECT_STATE_BACK;
+                scene->mState = HOTEL_SELECT_STATE_BACK;
                 return;
             }
             if (console->mSubTouchEnabled == 0) {
@@ -366,7 +366,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                     func_02102d24(2, (u16) scene->mHomeDogIndex, 1);
                     func_020d2c38();
                     func_0208ff8c(3);
-                    scene->mUnk_20 = HOTEL_SELECT_STATE_FLASH;
+                    scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_HOTEL:
                     if (TryPickHotelDog(scene, rect) == 0) {
@@ -376,7 +376,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                     func_02102d24(2, (u16) (scene->mHotelDogIndex + 3), 1);
                     func_020d2c38();
                     func_0208ff8c(3);
-                    scene->mUnk_20 = HOTEL_SELECT_STATE_FLASH;
+                    scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_BOTH:
                     if (TryPickHomeDog(scene, rect) == 0 && TryPickHotelDog(scene, rect) == 0) {
@@ -395,13 +395,13 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                     func_02102d24(2, cell, 1);
                     func_020d2c38();
                     func_0208ff8c(3);
-                    scene->mUnk_20 = HOTEL_SELECT_STATE_FLASH;
+                    scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
             }
             break;
         case HOTEL_SELECT_STATE_FLASH:
-            scene->mUnk_00 = scene->mUnk_00 + 1;
-            if (scene->mUnk_00 > 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames > 0xa) {
                 flashSource = scene->mPickSource;
                 switch (flashSource) {
                     case PICK_SOURCE_HOME:
@@ -427,7 +427,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            scene->mUnk_00 = 0;
+            scene->mStateFrames = 0;
             askSource = scene->mPickSource;
             switch (askSource) {
                 default:
@@ -442,29 +442,29 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                         } else {
                             messageId = 0x2527;
                         }
-                        scene->mUnk_20 = HOTEL_SELECT_STATE_SHOW_DOG;
+                        scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
                         func_02003c48(0xa);
                     } else {
                         messageId = 0x2523;
-                        scene->mUnk_20 = HOTEL_SELECT_STATE_REFUSED;
+                        scene->mState = HOTEL_SELECT_STATE_REFUSED;
                     }
                     func_020d2c64(8, messageId, NULL, GetHotelSelectTagText, NULL);
                     return;
                 case PICK_SOURCE_HOTEL:
                     func_020d2c64(8, 0x2531, NULL, GetHotelSelectTagText, NULL);
                     func_02003c48(0xa);
-                    scene->mUnk_20 = HOTEL_SELECT_STATE_SHOW_DOG;
+                    scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
                     return;
                 case PICK_SOURCE_BOTH:
                     homeDog = func_0209a238(scene->mHomeDogIndex);
                     if (scene->mHomeDogCount == 1 && scene->mHomeDogIndex == 0) {
-                        scene->mUnk_20 = HOTEL_SELECT_STATE_REFUSED;
+                        scene->mState = HOTEL_SELECT_STATE_REFUSED;
                         messageId = 0x2522;
                     } else if (scene->mHomeDogIndex >= 0 && func_020cfe34(homeDog) == 0) {
-                        scene->mUnk_20 = HOTEL_SELECT_STATE_REFUSED;
+                        scene->mState = HOTEL_SELECT_STATE_REFUSED;
                         messageId = 0x2524;
                     } else {
-                        scene->mUnk_20 = HOTEL_SELECT_STATE_SHOW_DOG;
+                        scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
                         messageId = 0x2545;
                         func_02003c48(0xa);
                     }
@@ -478,7 +478,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                 default:
                     return;
                 case 0:
-                    scene->mUnk_00 = 0;
+                    scene->mStateFrames = 0;
                     yesAction = *action;
                     switch (yesAction) {
                         case HOTEL_ACTION_SWAP:
@@ -486,25 +486,25 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                                 func_02003c48(0xa);
                                 scene->mMessageId = 0x2530;
                                 scene->mPickSource = PICK_SOURCE_HOTEL;
-                                scene->mUnk_20 = HOTEL_SELECT_STATE_HIDE_DOG;
+                                scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
                                 scene->mShowHotelPending = TRUE;
                                 return;
                             }
                             func_020d2c64(0, 0x4b1, NULL, NULL, NULL);
-                            scene->mUnk_20 = HOTEL_SELECT_STATE_RUN_ACTION;
+                            scene->mState = HOTEL_SELECT_STATE_RUN_ACTION;
                             return;
                         case HOTEL_ACTION_ERASE:
                             func_020d2c64(8, 0x2546, NULL, GetHotelSelectTagText, NULL);
-                            scene->mUnk_20 = HOTEL_SELECT_STATE_CONFIRM_ERASE;
+                            scene->mState = HOTEL_SELECT_STATE_CONFIRM_ERASE;
                             return;
                         default:
                             func_020d2c64(0, 0x4b1, NULL, NULL, NULL);
-                            scene->mUnk_20 = HOTEL_SELECT_STATE_RUN_ACTION;
+                            scene->mState = HOTEL_SELECT_STATE_RUN_ACTION;
                             return;
                     }
                     break;
                 case 1:
-                    scene->mUnk_00 = 0;
+                    scene->mStateFrames = 0;
                     noSource = scene->mPickSource;
                     switch (noSource) {
                         default:
@@ -520,7 +520,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                             scene->mHotelDogIndex = -1;
                             break;
                     }
-                    scene->mUnk_20 = HOTEL_SELECT_STATE_HIDE_DOG;
+                    scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
                     func_02003c48(0xa);
                     return;
             }
@@ -532,12 +532,12 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                     return;
                 case 0:
                     func_020d2c64(0, 0x4b1, NULL, NULL, NULL);
-                    scene->mUnk_20 = HOTEL_SELECT_STATE_RUN_ACTION;
+                    scene->mState = HOTEL_SELECT_STATE_RUN_ACTION;
                     return;
                 case 1:
                     scene->mHotelDogIndex = -1;
                     scene->mHomeDogIndex = scene->mHotelDogIndex;
-                    scene->mUnk_20 = HOTEL_SELECT_STATE_HIDE_DOG;
+                    scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
                     func_02003c48(0xa);
                     return;
             }
@@ -548,10 +548,10 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             }
             scene->mHotelDogIndex = -1;
             scene->mHomeDogIndex = scene->mHotelDogIndex;
-            scene->mUnk_20 = HOTEL_SELECT_STATE_MAIN;
+            scene->mState = HOTEL_SELECT_STATE_MAIN;
             return;
         case HOTEL_SELECT_STATE_BACK:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             RequestDogHotelTopScene();
@@ -560,7 +560,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            scene->mUnk_20 = HOTEL_SELECT_STATE_MAIN;
+            scene->mState = HOTEL_SELECT_STATE_MAIN;
             func_02102d24(2, 0, 2);
             func_02102d24(2, 1, 2);
             func_02102d24(2, 2, 2);
@@ -569,7 +569,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             func_02102d24(2, 5, 0);
             func_02102d24(2, 6, 0);
             func_02102d24(2, 7, 0);
-            func_020ed2fc(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
+            LoadConsoleSubScreenMap(0x2e, "/ht_dogHotelSelect_bg_02.NSCR", 2);
             SetupHotelSelectDogs(scene);
             return;
         case HOTEL_SELECT_STATE_SAVE_WAIT:
@@ -579,7 +579,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             if (func_020d08b8() == NULL) {
                 return;
             }
-            scene->mUnk_20 = HOTEL_SELECT_STATE_DONE_MESSAGE;
+            scene->mState = HOTEL_SELECT_STATE_DONE_MESSAGE;
             doneAction = *action;
             tagFunc = NULL;
             switch (doneAction) {
@@ -607,7 +607,7 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            scene->mUnk_20 = -1;
+            scene->mState = -1;
             *(s32 *) &data_02159e74->mUnk_04->mUnk_20 = 1;
             return;
         case HOTEL_SELECT_STATE_RUN_ACTION:
@@ -666,14 +666,14 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                     break;
             }
             func_0208ff8c(0x43);
-            scene->mUnk_20 = HOTEL_SELECT_STATE_SAVE_WAIT;
+            scene->mState = HOTEL_SELECT_STATE_SAVE_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG:
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370(0x37, "/ht_shopUp_bokasi_bg_04.NCLR", "/ht_shopUp_bokasi_bg_04.NCGR",
-                          "/ht_shopUp_bokasi_bg_04.NSCR", "/ht_shopUp_bokasi_bg_04.NSCR");
+            LoadConsoleMainBg(0x37, "/ht_shopUp_bokasi_bg_04.NCLR", "/ht_shopUp_bokasi_bg_04.NCGR",
+                              "/ht_shopUp_bokasi_bg_04.NSCR", "/ht_shopUp_bokasi_bg_04.NSCR");
             func_02003db4(0xa);
             showSource = scene->mPickSource;
             switch (showSource) {
@@ -695,32 +695,32 @@ void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell) {
                     }
                     break;
             }
-            scene->mUnk_20 = HOTEL_SELECT_STATE_SHOW_DOG_WAIT;
+            scene->mState = HOTEL_SELECT_STATE_SHOW_DOG_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG_WAIT:
             if (func_020039e4() != 0) {
-                scene->mUnk_20 = HOTEL_SELECT_STATE_CONFIRM;
+                scene->mState = HOTEL_SELECT_STATE_CONFIRM;
             }
             return;
         case HOTEL_SELECT_STATE_HIDE_DOG:
             if (func_02003a50() == 0) {
                 return;
             }
-            func_020ed370(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
-                          "/ht_shopUp_bg_04.NSCR");
+            LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
+                              "/ht_shopUp_bg_04.NSCR");
             func_02003db4(0xa);
             func_020d5cb8();
-            scene->mUnk_20 = HOTEL_SELECT_STATE_HIDE_DOG_WAIT;
+            scene->mState = HOTEL_SELECT_STATE_HIDE_DOG_WAIT;
             return;
         case HOTEL_SELECT_STATE_HIDE_DOG_WAIT:
             if (func_020039e4() == 0) {
                 return;
             }
             if (scene->mShowHotelPending != 0) {
-                scene->mUnk_20 = HOTEL_SELECT_STATE_SHOW_HOTEL;
+                scene->mState = HOTEL_SELECT_STATE_SHOW_HOTEL;
                 scene->mShowHotelPending = FALSE;
             } else {
-                scene->mUnk_20 = HOTEL_SELECT_STATE_MAIN;
+                scene->mState = HOTEL_SELECT_STATE_MAIN;
             }
             return;
         default:

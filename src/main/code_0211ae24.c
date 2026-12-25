@@ -36,24 +36,24 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-struct SceneHandlers data_0214b324 = {0,
-                                      'oup@',
-                                      'OpGr',
-                                      InitOptionTopScene,
-                                      NopUpdateOptionTopScene,
-                                      NopSetupOptionTopSceneMain,
-                                      UpdateOptionTopSceneMain,
-                                      OptionTopSceneBeforeTransfer,
-                                      (s32(*)()) NopOptionTopSceneAfterTransfer,
-                                      SetupOptionTopSceneEnter,
-                                      UpdateOptionTopSceneEnter,
-                                      NopSetupOptionTopSceneLeave,
-                                      UpdateOptionTopSceneLeave};
+struct SceneHandlers gOptionTopSceneHandlers = {0,
+                                                'oup@',
+                                                'OpGr',
+                                                InitOptionTopScene,
+                                                NopUpdateOptionTopScene,
+                                                NopSetupOptionTopSceneMain,
+                                                UpdateOptionTopSceneMain,
+                                                OptionTopSceneBeforeTransfer,
+                                                (s32(*)()) NopOptionTopSceneAfterTransfer,
+                                                SetupOptionTopSceneEnter,
+                                                UpdateOptionTopSceneEnter,
+                                                NopSetupOptionTopSceneLeave,
+                                                UpdateOptionTopSceneLeave};
 
 const u16 gOptionTopButtonCellIds[4] = {0, 1, 2, 3};
 const s32 gOptionTopButtonSpeeds[4] = {2, 4, 6, 8};
 
-void InitOptionTopScene(struct Unk0211ae3c *scene) {
+void InitOptionTopScene(struct OptionTopScene *scene) {
     NNSG2dBinaryFileHeader *buttonRects;
     NNSG2dBinaryFileHeader *buttonLayout;
     NNSG2dBinaryFileHeader *buttonImages;
@@ -71,34 +71,35 @@ void InitOptionTopScene(struct Unk0211ae3c *scene) {
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0x11, "/optionTop_bg.NCLR", "/optionTop_bg.NCGR", "", "/optionTop_bg.NSCR");
     scene->mUnk_04 = 0;
-    scene->mUnk_00 = 0;
-    scene->mUnk_14c = func_0210303c(2, 4);
+    scene->mState = 0;
+    scene->mTargetY = func_0210303c(2, 4);
     for (i = 0; i < 4; i++) {
-        scene->mUnk_13c[i] = func_0210303c(2, gOptionTopButtonCellIds[i]);
+        scene->mButtonBaseY[i] = func_0210303c(2, gOptionTopButtonCellIds[i]);
     }
-    if (data_02159eb4->mPrevScene == 5) {
+    if (gConsole->mPrevScene == 5) {
         *savedChoice = -2;
     }
     for (i = 0; i < 4; i++) {
         if (i == *savedChoice) {
-            scene->mUnk_fc[i].mUnk_00 = 0;
-            scene->mUnk_fc[i].mUnk_04 = scene->mUnk_14c - scene->mUnk_13c[i];
-            scene->mUnk_11c[i].mUnk_00 = 0;
-            scene->mUnk_11c[i].mUnk_04 = gOptionTopButtonSpeeds[i];
+            scene->mButtonOffsets[i].mX = 0;
+            scene->mButtonOffsets[i].mY = scene->mTargetY - scene->mButtonBaseY[i];
+            scene->mButtonVelocities[i].mX = 0;
+            scene->mButtonVelocities[i].mY = gOptionTopButtonSpeeds[i];
         } else {
-            scene->mUnk_fc[i].mUnk_00 = -0x100 - i * 0x40;
-            scene->mUnk_fc[i].mUnk_04 = 0;
-            scene->mUnk_11c[i].mUnk_00 = 0x10;
-            scene->mUnk_11c[i].mUnk_04 = 0;
+            scene->mButtonOffsets[i].mX = -0x100 - i * 0x40;
+            scene->mButtonOffsets[i].mY = 0;
+            scene->mButtonVelocities[i].mX = 0x10;
+            scene->mButtonVelocities[i].mY = 0;
         }
-        func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mUnk_fc[i].mUnk_00, (s16) scene->mUnk_fc[i].mUnk_04);
+        func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+                      (s16) scene->mButtonOffsets[i].mY);
     }
     *savedChoice = -2;
-    scene->mUnk_08 = -2;
+    scene->mChoice = -2;
     func_020f97b8();
     func_020f9874();
     SetKeepTouchEnabled(0);
@@ -109,7 +110,7 @@ void NopUpdateOptionTopScene(void) {}
 
 void NopSetupOptionTopSceneMain(void) {}
 
-void UpdateOptionTopSceneMain(struct Unk0211ae3c *scene) {
+void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
     s32 *savedChoice;
     s32 i;
     s32 arrived;
@@ -121,36 +122,36 @@ void UpdateOptionTopSceneMain(struct Unk0211ae3c *scene) {
     struct TouchButton *button;
 
     savedChoice = &scene->mSavedChoice;
-    switch (scene->mUnk_00) {
+    switch (scene->mState) {
         case 0:
             arrived = 1;
             for (i = 0; i < 4; i++) {
-                scene->mUnk_fc[i].mUnk_00 += scene->mUnk_11c[i].mUnk_00;
-                scene->mUnk_fc[i].mUnk_04 += scene->mUnk_11c[i].mUnk_04;
-                if (scene->mUnk_fc[i].mUnk_00 >= 0) {
-                    scene->mUnk_fc[i].mUnk_00 = 0;
+                scene->mButtonOffsets[i].mX += scene->mButtonVelocities[i].mX;
+                scene->mButtonOffsets[i].mY += scene->mButtonVelocities[i].mY;
+                if (scene->mButtonOffsets[i].mX >= 0) {
+                    scene->mButtonOffsets[i].mX = 0;
                 } else {
                     arrived = 0;
                 }
-                if (scene->mUnk_fc[i].mUnk_04 >= 0) {
-                    scene->mUnk_fc[i].mUnk_04 = 0;
+                if (scene->mButtonOffsets[i].mY >= 0) {
+                    scene->mButtonOffsets[i].mY = 0;
                 } else {
                     arrived = 0;
                 }
-                func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mUnk_fc[i].mUnk_00,
-                              (s16) scene->mUnk_fc[i].mUnk_04);
+                func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+                              (s16) scene->mButtonOffsets[i].mY);
             }
             if (arrived != 0) {
-                scene->mUnk_00 = 1;
+                scene->mState = 1;
             }
             break;
         case 1:
             SetKeepTouchEnabled(1);
-            if (data_02159eb4->mKeepPress == 1) {
-                scene->mUnk_00 = 3;
+            if (gConsole->mKeepPress == 1) {
+                scene->mState = 3;
                 return;
             }
-            if (data_02159eb4->mSubTouchEnabled == 0) {
+            if (gConsole->mSubTouchEnabled == 0) {
                 return;
             }
             touchY = gTouchState.mY;
@@ -162,16 +163,16 @@ void UpdateOptionTopSceneMain(struct Unk0211ae3c *scene) {
             picked = 1;
             switch (rectId) {
                 case 0:
-                    scene->mUnk_08 = 0;
+                    scene->mChoice = 0;
                     break;
                 case 1:
-                    scene->mUnk_08 = 1;
+                    scene->mChoice = 1;
                     break;
                 case 2:
-                    scene->mUnk_08 = 2;
+                    scene->mChoice = 2;
                     break;
                 case 3:
-                    scene->mUnk_08 = 3;
+                    scene->mChoice = 3;
                     break;
                 default:
                     picked = 0;
@@ -180,33 +181,33 @@ void UpdateOptionTopSceneMain(struct Unk0211ae3c *scene) {
             if (picked == 0) {
                 return;
             }
-            i = (s8) scene->mUnk_08;
-            button = &scene->mUnk_0c[i];
+            i = (s8) scene->mChoice;
+            button = &scene->mButtons[i];
             InitButton(button, 2, gOptionTopButtonCellIds[i], 1, (u16) (i * 2 + 1), (u16) (i * 2 + 2), 0, 0, 0, 0xa,
                        0xa);
             PressButton(button, (s16) touchX, (s16) touchY);
-            scene->mUnk_00 = 2;
+            scene->mState = 2;
             SetKeepTouchEnabled(0);
             func_0208ff8c(0x14);
             break;
         case 2:
-            if (UpdateButton(&scene->mUnk_0c[scene->mUnk_08]) == NULL) {
+            if (UpdateButton(&scene->mButtons[scene->mChoice]) == NULL) {
                 return;
             }
             for (i = 0; i < 4; i++) {
-                if (i == scene->mUnk_08) {
-                    scene->mUnk_11c[i].mUnk_00 = 0;
-                    scene->mUnk_11c[i].mUnk_04 = -gOptionTopButtonSpeeds[i];
+                if (i == scene->mChoice) {
+                    scene->mButtonVelocities[i].mX = 0;
+                    scene->mButtonVelocities[i].mY = -gOptionTopButtonSpeeds[i];
                 } else {
-                    scene->mUnk_11c[i].mUnk_00 = -0x10;
-                    scene->mUnk_11c[i].mUnk_04 = 0;
+                    scene->mButtonVelocities[i].mX = -0x10;
+                    scene->mButtonVelocities[i].mY = 0;
                 }
             }
-            scene->mUnk_00 = 4;
+            scene->mState = 4;
             func_020f9800();
             break;
         case 3:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             *savedChoice = -1;
@@ -216,40 +217,40 @@ void UpdateOptionTopSceneMain(struct Unk0211ae3c *scene) {
         case 4:
             gone = 1;
             for (i = 0; i < 4; i++) {
-                scene->mUnk_fc[i].mUnk_00 += scene->mUnk_11c[i].mUnk_00;
-                scene->mUnk_fc[i].mUnk_04 += scene->mUnk_11c[i].mUnk_04;
-                if (i != scene->mUnk_08) {
-                    if (scene->mUnk_fc[i].mUnk_00 <= -0x100) {
-                        scene->mUnk_fc[i].mUnk_00 = -0x100;
+                scene->mButtonOffsets[i].mX += scene->mButtonVelocities[i].mX;
+                scene->mButtonOffsets[i].mY += scene->mButtonVelocities[i].mY;
+                if (i != scene->mChoice) {
+                    if (scene->mButtonOffsets[i].mX <= -0x100) {
+                        scene->mButtonOffsets[i].mX = -0x100;
                     } else {
                         gone = 0;
                     }
                 } else {
-                    if (scene->mUnk_fc[i].mUnk_04 <= scene->mUnk_14c - scene->mUnk_13c[i]) {
-                        scene->mUnk_fc[i].mUnk_04 = scene->mUnk_14c - scene->mUnk_13c[i];
+                    if (scene->mButtonOffsets[i].mY <= scene->mTargetY - scene->mButtonBaseY[i]) {
+                        scene->mButtonOffsets[i].mY = scene->mTargetY - scene->mButtonBaseY[i];
                     } else {
                         gone = 0;
                     }
                 }
-                func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mUnk_fc[i].mUnk_00,
-                              (s16) scene->mUnk_fc[i].mUnk_04);
+                func_02102df4(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+                              (s16) scene->mButtonOffsets[i].mY);
             }
             if (gone == 0) {
                 return;
             }
-            *savedChoice = scene->mUnk_08;
+            *savedChoice = scene->mChoice;
             switch (*savedChoice) {
                 case 0:
-                    func_020eea98(0x11);
+                    RequestConsoleScene(0x11);
                     break;
                 case 1:
                     RequestFriendListScene();
                     break;
                 case 2:
-                    func_020eea98(0x15);
+                    RequestConsoleScene(0x15);
                     break;
                 case 3:
-                    func_020eea98(0x10);
+                    RequestConsoleScene(0x10);
                     break;
             }
             break;

@@ -6,53 +6,53 @@
 #include "code_020033f8.h"
 #include "main/code_020d21e4.h"
 
-struct Unk02121e38Z;
-struct Unk02121e38_108;
-struct Unk02121e38_109;
-struct Unk02121e38_110;
-struct Unk02121e38_112;
-struct Unk02121e38X;
+struct DogInfoScene;
+struct TextVariants;
+struct FiveTextVariants;
+struct StatLimits;
+struct FiveStatLimits;
+struct DogInfoRequest;
 struct SceneHandlers;
 
-struct Unk02121e38X {
+struct DogInfoRequest {
     /* 0 */ s32 mSavedChoice;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mDogIndex;
 };
 
-struct Unk02121e38Z {
+struct DogInfoScene {
     /* 0000 */ s32 mState;
     /* 0004 */ s32 mNextState;
     /* 0008 */ s32 mUnk_08;
     /* 000c */ struct TouchButton mButton;
     /* 0048 */ s32 mChoice;
     /* 004c */ u8 pad_4c[0x1cb4];
-    /* 1d00 */ struct Unk02121e38X mUnk_1d00;
+    /* 1d00 */ struct DogInfoRequest mRequest;
 };
 
-struct Unk02121e38_108 {
-    /* 0 */ u8 mUnk_00[4];
+struct TextVariants {
+    /* 0 */ u8 mVariants[4];
 };
 
-struct Unk02121e38_109 {
-    /* 0 */ u8 mUnk_00[5];
+struct FiveTextVariants {
+    /* 0 */ u8 mVariants[5];
 };
 
-struct Unk02121e38_110 {
-    /* 0 */ u16 mUnk_00[4];
+struct StatLimits {
+    /* 0 */ u16 mLimits[4];
 };
 
-struct Unk02121e38_112 {
-    /* 0 */ u16 mUnk_00[5];
+struct FiveStatLimits {
+    /* 0 */ u16 mLimits[5];
 };
 
-extern const u8 data_02131a38[];
-extern const u8 data_02131a48[];
-extern struct Unk02121e38_108 gDogInfoStat3TextVariants;
-extern struct Unk02121e38_108 gDogInfoStat4TextVariants;
-extern struct Unk02121e38_109 gDogInfoStat7TextVariants;
-extern struct Unk02121e38_110 gDogInfoStat4Limits;
-extern struct Unk02121e38_110 gDogInfoStat3Limits;
-extern struct Unk02121e38_112 gDogInfoStat7Limits;
-extern struct SceneHandlers data_0214bad4;
+extern const u8 gDogInfoBoxIds[];
+extern const u8 gDogInfoLabelIds[];
+extern struct TextVariants gDogInfoStat3TextVariants;
+extern struct TextVariants gDogInfoStat4TextVariants;
+extern struct FiveTextVariants gDogInfoStat7TextVariants;
+extern struct StatLimits gDogInfoStat4Limits;
+extern struct StatLimits gDogInfoStat3Limits;
+extern struct FiveStatLimits gDogInfoStat7Limits;
+extern struct SceneHandlers gDogInfoSceneHandlers;
 
-void InitDogInfoScene(struct Unk02121e38Z *scene);
+void InitDogInfoScene(struct DogInfoScene *scene);

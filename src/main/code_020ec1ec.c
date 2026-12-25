@@ -224,7 +224,7 @@ void func_020ec8f8(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            if (data_02159eb4->mScene != 0x1e) {
+            if (gConsole->mScene != 0x1e) {
                 return;
             }
             func_020dec84(a0);
@@ -233,7 +233,7 @@ void func_020ec8f8(struct Unk0203b934_108 *a0) {
             if (func_020dc9d0(a0) != 0) {
                 return;
             }
-            if (data_02159eb4->mUnk_1dc4 != -1) {
+            if (gConsole->mUnk_1dc4 != -1) {
                 return;
             }
             func_020decd0(a0, 2);

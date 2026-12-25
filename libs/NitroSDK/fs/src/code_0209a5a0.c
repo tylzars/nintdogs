@@ -22,7 +22,7 @@ void func_0209b15c(void) {}
 void func_0209b114(void) {
     struct Console *v1;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     if (v1->mNextScene == 0x17) {
         if (v1->mFadeLevel == 0) {
             v1->mLeaveDone = 1;

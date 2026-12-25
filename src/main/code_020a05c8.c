@@ -87,7 +87,7 @@ void UpdateScrollListDrag(struct ScrollList *list) {
     touchY = gTouchState.mY;
     knobY = func_0210303c(2, knobCell);
     shownKnobY = knobY + func_02102eac(2, knobCell);
-    console = data_02159eb4;
+    console = gConsole;
     if (console->mSubTouchEnabled != 0 && (gTouchState.mFlags & 1) != 0) {
         rect = RectTableGetEntry(console->mLayers[2].mRects, (u16) (list->mBarLayout.mFirstRect + 2));
         isOutside = 1;

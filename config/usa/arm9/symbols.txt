@@ -4768,130 +4768,130 @@ func_020ecc2c kind:function(arm,size=0x34) addr:0x020ecc2c
 func_020ecc60 kind:function(arm,size=0x18) addr:0x020ecc60
 func_020ecc78 kind:function(arm,size=0x154) addr:0x020ecc78
 func_020ecdcc kind:function(arm,size=0x90) addr:0x020ecdcc
-func_020ece5c kind:function(arm,size=0x7c) addr:0x020ece5c
-func_020eced8 kind:function(arm,size=0x30) addr:0x020eced8
-func_020ecf08 kind:function(arm,size=0xf4) addr:0x020ecf08
-func_020ecffc kind:function(arm,size=0xb0) addr:0x020ecffc
-func_020ed0ac kind:function(arm,size=0x13c) addr:0x020ed0ac
-func_020ed1e8 kind:function(arm,size=0x1c) addr:0x020ed1e8
-func_020ed204 kind:function(arm,size=0x4) addr:0x020ed204
-func_020ed208 kind:function(arm,size=0x34) addr:0x020ed208
-func_020ed23c kind:function(arm,size=0x4) addr:0x020ed23c
-func_020ed240 kind:function(arm,size=0x4) addr:0x020ed240
-func_020ed244 kind:function(arm,size=0x4) addr:0x020ed244
-func_020ed248 kind:function(arm,size=0x4) addr:0x020ed248
-func_020ed24c kind:function(arm,size=0x4) addr:0x020ed24c
-func_020ed250 kind:function(arm,size=0x4) addr:0x020ed250
-func_020ed254 kind:function(arm,size=0x1c) addr:0x020ed254
-func_020ed270 kind:function(arm,size=0x4) addr:0x020ed270
-func_020ed274 kind:function(arm,size=0xc) addr:0x020ed274
-func_020ed280 kind:function(arm,size=0x7c) addr:0x020ed280
-func_020ed2fc kind:function(arm,size=0x74) addr:0x020ed2fc
-func_020ed370 kind:function(arm,size=0xe8) addr:0x020ed370
-func_020ed458 kind:function(arm,size=0x114) addr:0x020ed458
-func_020ed56c kind:function(arm,size=0x18) addr:0x020ed56c
-func_020ed584 kind:function(arm,size=0x18) addr:0x020ed584
-func_020ed59c kind:function(arm,size=0x48) addr:0x020ed59c
-func_020ed5e4 kind:function(arm,size=0x40) addr:0x020ed5e4
-func_020ed624 kind:function(arm,size=0x64) addr:0x020ed624
-func_020ed688 kind:function(arm,size=0x108) addr:0x020ed688
-func_020ed790 kind:function(arm,size=0x28) addr:0x020ed790
-func_020ed7b8 kind:function(arm,size=0xe8) addr:0x020ed7b8
-func_020ed8a0 kind:function(arm,size=0x394) addr:0x020ed8a0
-func_020edc34 kind:function(arm,size=0x34) addr:0x020edc34
-func_020edc68 kind:function(arm,size=0x154) addr:0x020edc68
-func_020eddbc kind:function(arm,size=0x220) addr:0x020eddbc
-func_020edfdc kind:function(arm,size=0x588) addr:0x020edfdc
-func_020ee564 kind:function(arm,size=0x168) addr:0x020ee564
-func_020ee6cc kind:function(arm,size=0x144) addr:0x020ee6cc
-func_020ee810 kind:function(arm,size=0x100) addr:0x020ee810
-func_020ee910 kind:function(arm,size=0x188) addr:0x020ee910
-func_020eea98 kind:function(arm,size=0x2c) addr:0x020eea98
-func_020eeac4 kind:function(arm,size=0x280) addr:0x020eeac4
-func_020eed44 kind:function(arm,size=0x27c) addr:0x020eed44
+PlaceSlidingCells kind:function(arm,size=0x7c) addr:0x020ece5c
+OffsetScreenPalette kind:function(arm,size=0x30) addr:0x020eced8
+FormatDecimalWithPoint kind:function(arm,size=0xf4) addr:0x020ecf08
+FormatDecimal kind:function(arm,size=0xb0) addr:0x020ecffc
+GetTextInsertPlaceholder kind:function(arm,size=0x13c) addr:0x020ed0ac
+UpdateDefaultSceneLeave kind:function(arm,size=0x1c) addr:0x020ed1e8
+NopSetupDefaultSceneLeave kind:function(arm,size=0x4) addr:0x020ed204
+UpdateDefaultSceneEnter kind:function(arm,size=0x34) addr:0x020ed208
+NopSetupDefaultSceneEnter kind:function(arm,size=0x4) addr:0x020ed23c
+NopDefaultSceneAfterTransfer kind:function(arm,size=0x4) addr:0x020ed240
+NopDefaultSceneBeforeTransfer kind:function(arm,size=0x4) addr:0x020ed244
+NopUpdateDefaultScene kind:function(arm,size=0x4) addr:0x020ed248
+NopUpdateDefaultSceneMain kind:function(arm,size=0x4) addr:0x020ed24c
+NopSetupDefaultSceneMain kind:function(arm,size=0x4) addr:0x020ed250
+Init2DItemScene kind:function(arm,size=0x1c) addr:0x020ed254
+NopInitDefaultScene kind:function(arm,size=0x4) addr:0x020ed270
+CountObjTextBoxTilesWrapper kind:function(arm,size=0xc) addr:0x020ed274
+SetConsolePlanesVisible kind:function(arm,size=0x7c) addr:0x020ed280
+LoadConsoleSubScreenMap kind:function(arm,size=0x74) addr:0x020ed2fc
+LoadConsoleMainBg kind:function(arm,size=0xe8) addr:0x020ed370
+LoadConsoleSubBg kind:function(arm,size=0x114) addr:0x020ed458
+SetConsoleSubOamBuffer kind:function(arm,size=0x18) addr:0x020ed56c
+SetConsoleMainOamBuffer kind:function(arm,size=0x18) addr:0x020ed584
+SetConsoleMessageFile kind:function(arm,size=0x48) addr:0x020ed59c
+GetConsoleMessage kind:function(arm,size=0x40) addr:0x020ed5e4
+CopyConsoleMessage kind:function(arm,size=0x64) addr:0x020ed624
+UpdateConsoleDateTime kind:function(arm,size=0x108) addr:0x020ed688
+ReleaseConsole kind:function(arm,size=0x28) addr:0x020ed790
+UpdateConsoleAfterTransfer kind:function(arm,size=0xe8) addr:0x020ed7b8
+UpdateConsoleBeforeTransfer kind:function(arm,size=0x394) addr:0x020ed8a0
+FinishConsoleSceneEnter kind:function(arm,size=0x34) addr:0x020edc34
+UpdateConsole kind:function(arm,size=0x154) addr:0x020edc68
+UpdateConsoleTouchEnabled kind:function(arm,size=0x220) addr:0x020eddbc
+UpdateConsoleSceneAndSubLayers kind:function(arm,size=0x588) addr:0x020edfdc
+UpdateConsoleMainLayers kind:function(arm,size=0x168) addr:0x020ee564
+UpdateConsoleScene kind:function(arm,size=0x144) addr:0x020ee6cc
+UpdateConsoleSceneChange kind:function(arm,size=0x100) addr:0x020ee810
+ChangeConsoleScene kind:function(arm,size=0x188) addr:0x020ee910
+RequestConsoleScene kind:function(arm,size=0x2c) addr:0x020eea98
+InitConsole kind:function(arm,size=0x280) addr:0x020eeac4
+CreateConsole kind:function(arm,size=0x27c) addr:0x020eed44
 func_020eefc0 kind:function(arm,size=0x3c) addr:0x020eefc0
-func_020eeffc kind:function(arm,size=0x40) addr:0x020eeffc
-func_020ef03c kind:function(arm,size=0x24) addr:0x020ef03c
-func_020ef060 kind:function(arm,size=0x38) addr:0x020ef060
-func_020ef098 kind:function(arm,size=0x78) addr:0x020ef098
-func_020ef110 kind:function(arm,size=0x4) addr:0x020ef110
-func_020ef114 kind:function(arm,size=0x4) addr:0x020ef114
-func_020ef118 kind:function(arm,size=0x380) addr:0x020ef118
-func_020ef498 kind:function(arm,size=0x5c) addr:0x020ef498
-func_020ef4f4 kind:function(arm,size=0x4) addr:0x020ef4f4
-func_020ef4f8 kind:function(arm,size=0x4) addr:0x020ef4f8
-func_020ef4fc kind:function(arm,size=0x2bc) addr:0x020ef4fc
-func_020ef7b8 kind:function(arm,size=0x12c) addr:0x020ef7b8
-func_020ef8e4 kind:function(arm,size=0x60) addr:0x020ef8e4
-func_020ef944 kind:function(arm,size=0x88) addr:0x020ef944
-func_020ef9cc kind:function(arm,size=0x38) addr:0x020ef9cc
-func_020efa04 kind:function(arm,size=0xe4) addr:0x020efa04
-func_020efae8 kind:function(arm,size=0x4) addr:0x020efae8
-func_020efaec kind:function(arm,size=0x4) addr:0x020efaec
-func_020efaf0 kind:function(arm,size=0x10c) addr:0x020efaf0
-func_020efbfc kind:function(arm,size=0x4) addr:0x020efbfc
-func_020efc00 kind:function(arm,size=0xcc) addr:0x020efc00
-func_020efccc kind:function(arm,size=0x178) addr:0x020efccc
-func_020efe44 kind:function(arm,size=0x338) addr:0x020efe44
-func_020f017c kind:function(arm,size=0x4) addr:0x020f017c
-func_020f0180 kind:function(arm,size=0x4) addr:0x020f0180
-func_020f0184 kind:function(arm,size=0xc) addr:0x020f0184
-func_020f0190 kind:function(arm,size=0x4) addr:0x020f0190
-func_020f0194 kind:function(arm,size=0x4) addr:0x020f0194
-func_020f0198 kind:function(arm,size=0x4) addr:0x020f0198
-func_020f019c kind:function(arm,size=0x4) addr:0x020f019c
-func_020f01a0 kind:function(arm,size=0x4) addr:0x020f01a0
-func_020f01a4 kind:function(arm,size=0x4) addr:0x020f01a4
-func_020f01a8 kind:function(arm,size=0x40) addr:0x020f01a8
-func_020f01e8 kind:function(arm,size=0x6c) addr:0x020f01e8
-func_020f0254 kind:function(arm,size=0x48) addr:0x020f0254
-func_020f029c kind:function(arm,size=0x24) addr:0x020f029c
-func_020f02c0 kind:function(arm,size=0xdc) addr:0x020f02c0
-func_020f039c kind:function(arm,size=0x48) addr:0x020f039c
-func_020f03e4 kind:function(arm,size=0x64) addr:0x020f03e4
-func_020f0448 kind:function(arm,size=0x198) addr:0x020f0448
-func_020f05e0 kind:function(arm,size=0x6ac) addr:0x020f05e0
-func_020f0c8c kind:function(arm,size=0x24) addr:0x020f0c8c
-func_020f0cb0 kind:function(arm,size=0x4) addr:0x020f0cb0
-func_020f0cb4 kind:function(arm,size=0x3c8) addr:0x020f0cb4
-func_020f107c kind:function(arm,size=0x178) addr:0x020f107c
-func_020f11f4 kind:function(arm,size=0x4) addr:0x020f11f4
-func_020f11f8 kind:function(arm,size=0x4) addr:0x020f11f8
-func_020f11fc kind:function(arm,size=0xc) addr:0x020f11fc
-func_020f1208 kind:function(arm,size=0x4) addr:0x020f1208
-func_020f120c kind:function(arm,size=0x4) addr:0x020f120c
-func_020f1210 kind:function(arm,size=0x4) addr:0x020f1210
-func_020f1214 kind:function(arm,size=0x78) addr:0x020f1214
-func_020f128c kind:function(arm,size=0x4) addr:0x020f128c
-func_020f1290 kind:function(arm,size=0x4) addr:0x020f1290
-func_020f1294 kind:function(arm,size=0x6c) addr:0x020f1294
-func_020f1300 kind:function(arm,size=0xc) addr:0x020f1300
-func_020f130c kind:function(arm,size=0x2c4) addr:0x020f130c
-func_020f15d0 kind:function(arm,size=0x188) addr:0x020f15d0
-func_020f1758 kind:function(arm,size=0x184) addr:0x020f1758
-func_020f18dc kind:function(arm,size=0x168) addr:0x020f18dc
-func_020f1a44 kind:function(arm,size=0x160) addr:0x020f1a44
-func_020f1ba4 kind:function(arm,size=0x15c) addr:0x020f1ba4
-func_020f1d00 kind:function(arm,size=0x30) addr:0x020f1d00
-func_020f1d30 kind:function(arm,size=0x78) addr:0x020f1d30
-func_020f1da8 kind:function(arm,size=0xbc) addr:0x020f1da8
-func_020f1e64 kind:function(arm,size=0x12c) addr:0x020f1e64
-func_020f1f90 kind:function(arm,size=0xa8) addr:0x020f1f90
-func_020f2038 kind:function(arm,size=0x7c) addr:0x020f2038
-func_020f20b4 kind:function(arm,size=0x48) addr:0x020f20b4
-func_020f20fc kind:function(arm,size=0xe8) addr:0x020f20fc
-func_020f21e4 kind:function(arm,size=0x70) addr:0x020f21e4
-func_020f2254 kind:function(arm,size=0xc0) addr:0x020f2254
-func_020f2314 kind:function(arm,size=0xf8) addr:0x020f2314
-func_020f240c kind:function(arm,size=0x258) addr:0x020f240c
-func_020f2664 kind:function(arm,size=0xa4) addr:0x020f2664
-func_020f2708 kind:function(arm,size=0x6c) addr:0x020f2708
-func_020f2774 kind:function(arm,size=0x94) addr:0x020f2774
-func_020f2808 kind:function(arm,size=0x48) addr:0x020f2808
+UpdateMapSceneLeave kind:function(arm,size=0x40) addr:0x020eeffc
+SetupMapSceneLeave kind:function(arm,size=0x24) addr:0x020ef03c
+UpdateMapSceneEnter kind:function(arm,size=0x38) addr:0x020ef060
+SetupMapSceneEnter kind:function(arm,size=0x78) addr:0x020ef098
+NopMapSceneAfterTransfer kind:function(arm,size=0x4) addr:0x020ef110
+NopMapSceneBeforeTransfer kind:function(arm,size=0x4) addr:0x020ef114
+UpdateMapSceneMain kind:function(arm,size=0x380) addr:0x020ef118
+ResetMapSceneButtons kind:function(arm,size=0x5c) addr:0x020ef498
+NopSetupMapSceneMain kind:function(arm,size=0x4) addr:0x020ef4f4
+NopUpdateMapScene kind:function(arm,size=0x4) addr:0x020ef4f8
+InitMapScene kind:function(arm,size=0x2bc) addr:0x020ef4fc
+UpdateMapSceneButtons kind:function(arm,size=0x12c) addr:0x020ef7b8
+UpdateMainMenuSceneLeave kind:function(arm,size=0x60) addr:0x020ef8e4
+SetupMainMenuSceneLeave kind:function(arm,size=0x88) addr:0x020ef944
+UpdateMainMenuSceneEnter kind:function(arm,size=0x38) addr:0x020ef9cc
+SetupMainMenuSceneEnter kind:function(arm,size=0xe4) addr:0x020efa04
+NopMainMenuSceneAfterTransfer kind:function(arm,size=0x4) addr:0x020efae8
+NopMainMenuSceneBeforeTransfer kind:function(arm,size=0x4) addr:0x020efaec
+UpdateMainMenuSceneMain kind:function(arm,size=0x10c) addr:0x020efaf0
+NopSetupMainMenuSceneMain kind:function(arm,size=0x4) addr:0x020efbfc
+UpdateMainMenuScene kind:function(arm,size=0xcc) addr:0x020efc00
+PressMainMenuButtons kind:function(arm,size=0x178) addr:0x020efccc
+InitMainMenuScene kind:function(arm,size=0x338) addr:0x020efe44
+NopUpdateTouchNoteSceneLeave kind:function(arm,size=0x4) addr:0x020f017c
+NopSetupTouchNoteSceneLeave kind:function(arm,size=0x4) addr:0x020f0180
+UpdateTouchNoteSceneEnter kind:function(arm,size=0xc) addr:0x020f0184
+NopSetupTouchNoteSceneEnter kind:function(arm,size=0x4) addr:0x020f0190
+NopTouchNoteSceneAfterTransfer kind:function(arm,size=0x4) addr:0x020f0194
+NopTouchNoteSceneBeforeTransfer kind:function(arm,size=0x4) addr:0x020f0198
+NopUpdateTouchNoteSceneMain kind:function(arm,size=0x4) addr:0x020f019c
+NopSetupTouchNoteSceneMain kind:function(arm,size=0x4) addr:0x020f01a0
+NopUpdateTouchNoteScene kind:function(arm,size=0x4) addr:0x020f01a4
+InitTouchNoteScene kind:function(arm,size=0x40) addr:0x020f01a8
+ResetItemListSelection kind:function(arm,size=0x6c) addr:0x020f01e8
+UpdateItemListSceneLeave kind:function(arm,size=0x48) addr:0x020f0254
+SetupItemListSceneLeave kind:function(arm,size=0x24) addr:0x020f029c
+UpdateItemListSceneEnter kind:function(arm,size=0xdc) addr:0x020f02c0
+SetupItemListSceneEnter kind:function(arm,size=0x48) addr:0x020f039c
+ItemListSceneAfterTransfer kind:function(arm,size=0x64) addr:0x020f03e4
+ItemListSceneBeforeTransfer kind:function(arm,size=0x198) addr:0x020f0448
+UpdateItemListSceneMain kind:function(arm,size=0x6ac) addr:0x020f05e0
+SetupItemListSceneMain kind:function(arm,size=0x24) addr:0x020f0c8c
+NopUpdateItemListScene kind:function(arm,size=0x4) addr:0x020f0cb0
+InitItemListScene kind:function(arm,size=0x3c8) addr:0x020f0cb4
+DrawItemListRow kind:function(arm,size=0x178) addr:0x020f107c
+NopUpdateInfoSceneLeave kind:function(arm,size=0x4) addr:0x020f11f4
+NopSetupInfoSceneLeave kind:function(arm,size=0x4) addr:0x020f11f8
+UpdateInfoSceneEnter kind:function(arm,size=0xc) addr:0x020f11fc
+NopSetupInfoSceneEnter kind:function(arm,size=0x4) addr:0x020f1208
+NopInfoSceneAfterTransfer kind:function(arm,size=0x4) addr:0x020f120c
+NopInfoSceneBeforeTransfer kind:function(arm,size=0x4) addr:0x020f1210
+UpdateInfoSceneMain kind:function(arm,size=0x78) addr:0x020f1214
+NopSetupInfoSceneMain kind:function(arm,size=0x4) addr:0x020f128c
+NopUpdateInfoScene kind:function(arm,size=0x4) addr:0x020f1290
+InitInfoScene kind:function(arm,size=0x6c) addr:0x020f1294
+GetScriptTagTextWrapper kind:function(arm,size=0xc) addr:0x020f1300
+PrintBgTextBox kind:function(arm,size=0x2c4) addr:0x020f130c
+PrintTextBoxFixedPitchAt kind:function(arm,size=0x188) addr:0x020f15d0
+PrintTextBoxAt kind:function(arm,size=0x184) addr:0x020f1758
+PrintTextBoxMessage kind:function(arm,size=0x168) addr:0x020f18dc
+PrintTextBoxFixedPitch kind:function(arm,size=0x160) addr:0x020f1a44
+PrintTextBox kind:function(arm,size=0x15c) addr:0x020f1ba4
+ClearTextBoxByKey kind:function(arm,size=0x30) addr:0x020f1d00
+QueueBgTextBoxUploads kind:function(arm,size=0x78) addr:0x020f1d30
+FillBgTextBox kind:function(arm,size=0xbc) addr:0x020f1da8
+InitBgTextBoxMap kind:function(arm,size=0x12c) addr:0x020f1e64
+CreateBgTextBox kind:function(arm,size=0xa8) addr:0x020f1f90
+PrintBgTextBoxChar kind:function(arm,size=0x7c) addr:0x020f2038
+CountObjTextBoxTiles kind:function(arm,size=0x48) addr:0x020f20b4
+QueueObjTextBoxUploads kind:function(arm,size=0xe8) addr:0x020f20fc
+FindObjTextBox kind:function(arm,size=0x70) addr:0x020f21e4
+SetObjTextBoxPalette kind:function(arm,size=0xc0) addr:0x020f2254
+FindOrCreateObjTextBox kind:function(arm,size=0xf8) addr:0x020f2314
+InitObjTextBox kind:function(arm,size=0x258) addr:0x020f240c
+FillObjTextBox kind:function(arm,size=0xa4) addr:0x020f2664
+InitTextBoxPool kind:function(arm,size=0x6c) addr:0x020f2708
+ResetTextBoxes kind:function(arm,size=0x94) addr:0x020f2774
+ClearTextBoxChars kind:function(arm,size=0x48) addr:0x020f2808
 func_020f2850 kind:function(arm,size=0xf4) addr:0x020f2850
-func_020f2944 kind:function(arm,size=0xd4) addr:0x020f2944
-func_020f2a18 kind:function(arm,size=0x46c) addr:0x020f2a18
-func_020f2e84 kind:function(arm,size=0x220) addr:0x020f2e84
+PrintTextBoxAtWithInsert kind:function(arm,size=0xd4) addr:0x020f2944
+PrintObjTextBox kind:function(arm,size=0x46c) addr:0x020f2a18
+DrawTextFixedPitch kind:function(arm,size=0x220) addr:0x020f2e84
 DrawNthTextChar kind:function(arm,size=0x2b8) addr:0x020f30a4
 SetKeepBlink kind:function(arm,size=0xb8) addr:0x020f335c
 UpdateKeepCells kind:function(arm,size=0xe8) addr:0x020f3414
@@ -6444,7 +6444,7 @@ data_02130dbc kind:data(any) addr:0x02130dbc
 data_02130de0 kind:data(any) addr:0x02130de0
 data_02130e14 kind:data(any) addr:0x02130e14
 data_02130e50 kind:data(any) addr:0x02130e50
-data_02130ea4 kind:data(any) addr:0x02130ea4
+gOverlayEntries kind:data(any) addr:0x02130ea4
 data_02130f94 kind:data(any) addr:0x02130f94
 data_02130f98 kind:data(any) addr:0x02130f98
 data_02130f9c kind:data(any) addr:0x02130f9c
@@ -6501,14 +6501,14 @@ data_021317fc kind:data(any) addr:0x021317fc
 gPickItemTierWeights kind:data(any) addr:0x02131814
 gOptionTopButtonCellIds kind:data(any) addr:0x02131820
 gOptionTopButtonSpeeds kind:data(any) addr:0x02131828
-data_02131838 kind:data(any) addr:0x02131838
-data_0213183c kind:data(any) addr:0x0213183c
-data_02131840 kind:data(any) addr:0x02131840
-data_02131844 kind:data(any) addr:0x02131844
+gOptionExitCells kind:data(any) addr:0x02131838
+gOptionSystemBoxIds kind:data(any) addr:0x0213183c
+gOptionSystemLabelIds kind:data(any) addr:0x02131840
+gOptionChoiceCounts kind:data(any) addr:0x02131844
 gOptionSystemExitSlideCellIds kind:data(any) addr:0x02131848
-data_0213184c kind:data(any) addr:0x0213184c
-data_02131854 kind:data(any) addr:0x02131854
-data_0213185c kind:data(any) addr:0x0213185c
+gOptionArrowRectIds kind:data(any) addr:0x0213184c
+gOptionArrowCells kind:data(any) addr:0x02131854
+gOptionChoiceCells kind:data(any) addr:0x0213185c
 gOptionSystemRowCellIds kind:data(any) addr:0x02131868
 gRoadCopyCounts kind:data(any) addr:0x0213187c
 gRoadHasDayNightModels kind:data(any) addr:0x02131880
@@ -6520,17 +6520,17 @@ gRoadAreaModels kind:data(any) addr:0x021318c4
 gOwnerInfoEditButtonCellId kind:data(any) addr:0x02131984
 gOwnerInfoIconCellId kind:data(any) addr:0x02131988
 gOwnerInfoEditSlideCellIds kind:data(any) addr:0x0213198c
-data_02131990 kind:data(any) addr:0x02131990
+gOwnerInfoDogCellIds kind:data(any) addr:0x02131990
 gOwnerInfoButtonCellCounts kind:data(any) addr:0x02131994
 gOwnerInfoDogMarkCells kind:data(any) addr:0x02131998
 gOwnerInfoPageCellIds kind:data(any) addr:0x021319a0
-data_021319ac kind:data(any) addr:0x021319ac
-data_021319c4 kind:data(any) addr:0x021319c4
-data_021319c8 kind:data(any) addr:0x021319c8
-data_021319cc kind:data(any) addr:0x021319cc
-data_021319d4 kind:data(any) addr:0x021319d4
-data_021319dc kind:data(any) addr:0x021319dc
-data_021319e4 kind:data(any) addr:0x021319e4
+gOwnerInfoButtonCells kind:data(any) addr:0x021319ac
+gOwnerIconLabelIds kind:data(any) addr:0x021319c4
+gOwnerIconBoxIds kind:data(any) addr:0x021319c8
+gOwnerIconCellIds kind:data(any) addr:0x021319cc
+gOwnerIconSlotCellIds kind:data(any) addr:0x021319d4
+gOwnerIconRectIds kind:data(any) addr:0x021319dc
+gOwnerIconSlideCellIds kind:data(any) addr:0x021319e4
 gOptionBirthLabelIds kind:data(any) addr:0x021319f8
 gOptionBirthBoxIds kind:data(any) addr:0x021319fc
 gOptionBirthArrowCellIds kind:data(any) addr:0x02131a00
@@ -6541,10 +6541,10 @@ gDogReportCountLabelIds kind:data(any) addr:0x02131a1c
 gDogReportCountBoxIds kind:data(any) addr:0x02131a20
 gDogReportCountCellIds kind:data(any) addr:0x02131a24
 gDogReportRankCellIds kind:data(any) addr:0x02131a2c
-data_02131a38 kind:data(any) addr:0x02131a38
-data_02131a48 kind:data(any) addr:0x02131a48
+gDogInfoBoxIds kind:data(any) addr:0x02131a38
+gDogInfoLabelIds kind:data(any) addr:0x02131a48
 gFriendInfoButtonCellId kind:data(any) addr:0x02131a58
-data_02131a5c kind:data(any) addr:0x02131a5c
+gFriendDogCellIds kind:data(any) addr:0x02131a5c
 gFriendDogMarkCellIds kind:data(any) addr:0x02131a60
 gFriendInfoCellIds kind:data(any) addr:0x02131a68
 gBestRecordsButtonCellIds kind:data(any) addr:0x02131a80
@@ -7074,7 +7074,7 @@ gDogHotelTopSceneHandlers kind:data(any) addr:0x0213e0fc
 @4654 kind:data(any) addr:0x0213e224 local
 @4655 kind:data(any) addr:0x0213e23c local
 @4656 kind:data(any) addr:0x0213e254 local
-data_0213e26c kind:data(any) addr:0x0213e26c
+gHotelSelectSceneHandlers kind:data(any) addr:0x0213e26c
 @5026 kind:data(any) addr:0x0213e2a0 local
 @5027 kind:data(any) addr:0x0213e2c0 local
 @5028 kind:data(any) addr:0x0213e2e0 local
@@ -8656,7 +8656,7 @@ data_02143c28 kind:data(any) addr:0x02143c28 local
 data_02143c34 kind:data(any) addr:0x02143c34 local
 data_02143c40 kind:data(any) addr:0x02143c40 local
 data_02143c4c kind:data(any) addr:0x02143c4c local
-data_02143c58 kind:data(any) addr:0x02143c58
+gLoadedOverlayIndex kind:data(any) addr:0x02143c58
 data_02143c5c kind:data(any) addr:0x02143c5c
 data_02143c60 kind:data(any) addr:0x02143c60
 data_02143c64 kind:data(any) addr:0x02143c64
@@ -8887,17 +8887,17 @@ data_021446a0 kind:data(any) addr:0x021446a0
 @3993 kind:data(any) addr:0x021447ac local
 @3994 kind:data(any) addr:0x021447c0 local
 @3995 kind:data(any) addr:0x021447c8 local
-data_021447d8 kind:data(any) addr:0x021447d8
-data_0214480c kind:data(any) addr:0x0214480c
-data_02144840 kind:data(any) addr:0x02144840
-data_02144874 kind:data(any) addr:0x02144874
-data_02144878 kind:data(any) addr:0x02144878
-data_0214487c kind:data(any) addr:0x0214487c
-data_02144880 kind:data(any) addr:0x02144880
-data_02144884 kind:data(any) addr:0x02144884
-data_02144888 kind:data(any) addr:0x02144888
-data_02144894 kind:data(any) addr:0x02144894
-data_021448c8 kind:data(any) addr:0x021448c8
+gNullSceneHandlers kind:data(any) addr:0x021447d8
+gItem2DSceneHandlers kind:data(any) addr:0x0214480c
+gIdleSceneHandlers kind:data(any) addr:0x02144840
+gMapButtonCells4 kind:data(any) addr:0x02144874
+gMapButtonCells1 kind:data(any) addr:0x02144878
+gMapButtonCells0 kind:data(any) addr:0x0214487c
+gMapButtonCells3 kind:data(any) addr:0x02144880
+gMapButtonCells2 kind:data(any) addr:0x02144884
+gMapAllButtonCells kind:data(any) addr:0x02144888
+gMapSceneHandlers kind:data(any) addr:0x02144894
+gMapLabels kind:data(any) addr:0x021448c8
 @4744 kind:data(any) addr:0x02144904 local
 @4745 kind:data(any) addr:0x02144918 local
 @4746 kind:data(any) addr:0x0214492c local
@@ -8907,12 +8907,12 @@ data_021448c8 kind:data(any) addr:0x021448c8
 @4854 kind:data(any) addr:0x02144964 local
 @4855 kind:data(any) addr:0x02144974 local
 @4856 kind:data(any) addr:0x0214498c local
-data_021449a0 kind:data(any) addr:0x021449a0
-data_021449a8 kind:data(any) addr:0x021449a8
-data_021449b0 kind:data(any) addr:0x021449b0
-data_021449b8 kind:data(any) addr:0x021449b8
-data_021449c0 kind:data(any) addr:0x021449c0
-data_021449c8 kind:data(any) addr:0x021449c8
+gMainMenuButtonCells1 kind:data(any) addr:0x021449a0
+gMainMenuButtonCells0 kind:data(any) addr:0x021449a8
+gMainMenuButtonCells4 kind:data(any) addr:0x021449b0
+gMainMenuButtonCells2 kind:data(any) addr:0x021449b8
+gMainMenuButtonCells3 kind:data(any) addr:0x021449c0
+gMainMenuSceneHandlers kind:data(any) addr:0x021449c8
 @4728 kind:data(any) addr:0x021449fc local
 @4729 kind:data(any) addr:0x02144a14 local
 @4730 kind:data(any) addr:0x02144a2c local
@@ -8921,14 +8921,14 @@ data_021449c8 kind:data(any) addr:0x021449c8
 @4773 kind:data(any) addr:0x02144a58 local
 @4774 kind:data(any) addr:0x02144a68 local
 @4775 kind:data(any) addr:0x02144a84 local
-data_02144a9c kind:data(any) addr:0x02144a9c
+gTouchNoteSceneHandlers kind:data(any) addr:0x02144a9c
 @4607 kind:data(any) addr:0x02144ad0 local
 @4608 kind:data(any) addr:0x02144ae0 local
 @4609 kind:data(any) addr:0x02144af0 local
 @4610 kind:data(any) addr:0x02144af4 local
 @4607 kind:data(any) addr:0x02144b04 local
 @4609 kind:data(any) addr:0x02144b0c local
-data_02144b1c kind:data(any) addr:0x02144b1c
+gItemListSceneHandlers kind:data(any) addr:0x02144b1c
 @4758 kind:data(any) addr:0x02144b50 local
 @4765 kind:data(any) addr:0x02144b64 local
 @4890 kind:data(any) addr:0x02144b7c local
@@ -8940,11 +8940,11 @@ data_02144b1c kind:data(any) addr:0x02144b1c
 @4896 kind:data(any) addr:0x02144be4 local
 @4897 kind:data(any) addr:0x02144bf8 local
 @4898 kind:data(any) addr:0x02144c10 local
-data_02144c2c kind:data(any) addr:0x02144c2c
+gInfoSceneHandlers kind:data(any) addr:0x02144c2c
 @4616 kind:data(any) addr:0x02144c60 local
 @4617 kind:data(any) addr:0x02144c74 local
 @4618 kind:data(any) addr:0x02144c88 local
-data_02144ca0 kind:data(any) addr:0x02144ca0
+gObjShapeSizes kind:data(any) addr:0x02144ca0
 gKeepBackButtonCells kind:data(any) addr:0x02144ce0
 data_02144ce8 kind:data(any) addr:0x02144ce8
 @4126 kind:data(any) addr:0x02144cf4 local
@@ -9196,8 +9196,8 @@ data_02145a60 kind:data(any) addr:0x02145a60
 @6115 kind:data(any) addr:0x02145f44 local
 @6069 kind:data(any) addr:0x02145f60 local
 @6105 kind:data(any) addr:0x02145f7c local
-data_02145f98 kind:data(any) addr:0x02145f98
-data_02146044 kind:data(any) addr:0x02146044
+gConsoleSceneHandlers kind:data(any) addr:0x02145f98
+gConsoleArchiveNames kind:data(any) addr:0x02146044
 data_0214628c kind:data(any) addr:0x0214628c
 data_02146290 kind:data(any) addr:0x02146290
 data_02146294 kind:data(any) addr:0x02146294
@@ -9896,7 +9896,7 @@ data_0214adf0 kind:data(any) addr:0x0214adf0
 @4427 kind:data(any) addr:0x0214b300 local
 @4429 kind:data(any) addr:0x0214b30c local
 @4431 kind:data(any) addr:0x0214b318 local
-data_0214b324 kind:data(any) addr:0x0214b324
+gOptionTopSceneHandlers kind:data(any) addr:0x0214b324
 @4738 kind:data(any) addr:0x0214b358 local
 @4739 kind:data(any) addr:0x0214b368 local
 @4740 kind:data(any) addr:0x0214b378 local
@@ -9905,7 +9905,7 @@ data_0214b324 kind:data(any) addr:0x0214b324
 @4743 kind:data(any) addr:0x0214b3b8 local
 @4744 kind:data(any) addr:0x0214b3cc local
 @4745 kind:data(any) addr:0x0214b3d0 local
-data_0214b3e4 kind:data(any) addr:0x0214b3e4
+gOptionSystemSceneHandlers kind:data(any) addr:0x0214b3e4
 @5190 kind:data(any) addr:0x0214b418 local
 @5191 kind:data(any) addr:0x0214b42c local
 @5192 kind:data(any) addr:0x0214b440 local
@@ -9946,7 +9946,7 @@ gRoadModelNames kind:data(any) addr:0x0214b59c
 @5616 kind:data(any) addr:0x0214b690 local
 @5614 kind:data(any) addr:0x0214b698 local
 @5649 kind:data(any) addr:0x0214b6a0 local
-data_0214b6a8 kind:data(any) addr:0x0214b6a8
+gOwnerInfoSceneHandlers kind:data(any) addr:0x0214b6a8
 @6635 kind:data(any) addr:0x0214b6dc local
 @6636 kind:data(any) addr:0x0214b6f4 local
 @6756 kind:data(any) addr:0x0214b70c local
@@ -9959,7 +9959,7 @@ data_0214b6a8 kind:data(any) addr:0x0214b6a8
 @6763 kind:data(any) addr:0x0214b7a0 local
 @6764 kind:data(any) addr:0x0214b7b8 local
 @6765 kind:data(any) addr:0x0214b7cc local
-data_0214b7e4 kind:data(any) addr:0x0214b7e4
+gOwnerIconSceneHandlers kind:data(any) addr:0x0214b7e4
 @4687 kind:data(any) addr:0x0214b818 local
 @4688 kind:data(any) addr:0x0214b828 local
 @4689 kind:data(any) addr:0x0214b838 local
@@ -9969,7 +9969,7 @@ data_0214b7e4 kind:data(any) addr:0x0214b7e4
 @4693 kind:data(any) addr:0x0214b894 local
 @4694 kind:data(any) addr:0x0214b8ac local
 @4695 kind:data(any) addr:0x0214b8c4 local
-data_0214b8d8 kind:data(any) addr:0x0214b8d8
+gOptionBirthSceneHandlers kind:data(any) addr:0x0214b8d8
 @5575 kind:data(any) addr:0x0214b90c local
 @5576 kind:data(any) addr:0x0214b918 local
 @5577 kind:data(any) addr:0x0214b924 local
@@ -9979,7 +9979,7 @@ data_0214b8d8 kind:data(any) addr:0x0214b8d8
 @5581 kind:data(any) addr:0x0214b980 local
 @5582 kind:data(any) addr:0x0214b998 local
 @5583 kind:data(any) addr:0x0214b9b0 local
-data_0214b9c4 kind:data(any) addr:0x0214b9c4
+gDogReportSceneHandlers kind:data(any) addr:0x0214b9c4
 @5624 kind:data(any) addr:0x0214b9f8 local
 @5625 kind:data(any) addr:0x0214ba08 local
 @5626 kind:data(any) addr:0x0214ba18 local
@@ -9995,7 +9995,7 @@ gDogInfoStat7TextVariants kind:data(any) addr:0x0214bab0
 gDogInfoStat4Limits kind:data(any) addr:0x0214bab8
 gDogInfoStat3Limits kind:data(any) addr:0x0214bac0
 gDogInfoStat7Limits kind:data(any) addr:0x0214bac8
-data_0214bad4 kind:data(any) addr:0x0214bad4
+gDogInfoSceneHandlers kind:data(any) addr:0x0214bad4
 @5513 kind:data(any) addr:0x0214bb08 local
 @5514 kind:data(any) addr:0x0214bb18 local
 @5515 kind:data(any) addr:0x0214bb28 local
@@ -10007,7 +10007,7 @@ data_0214bad4 kind:data(any) addr:0x0214bad4
 @5521 kind:data(any) addr:0x0214bb98 local
 @4455 kind:data(any) addr:0x0214bbac local
 @4457 kind:data(any) addr:0x0214bbb4 local
-data_0214bbbc kind:data(any) addr:0x0214bbbc
+gFriendInfoSceneHandlers kind:data(any) addr:0x0214bbbc
 @4787 kind:data(any) addr:0x0214bbf0 local
 @4788 kind:data(any) addr:0x0214bc04 local
 @4789 kind:data(any) addr:0x0214bc18 local
@@ -10017,7 +10017,7 @@ data_0214bbbc kind:data(any) addr:0x0214bbbc
 @4793 kind:data(any) addr:0x0214bc78 local
 @4794 kind:data(any) addr:0x0214bc90 local
 @4795 kind:data(any) addr:0x0214bca8 local
-data_0214bcbc kind:data(any) addr:0x0214bcbc
+gBestRecordsSceneHandlers kind:data(any) addr:0x0214bcbc
 @4260 kind:data(any) addr:0x0214bcf0 local
 @4261 kind:data(any) addr:0x0214bd04 local
 @4262 kind:data(any) addr:0x0214bd18 local
@@ -10819,8 +10819,8 @@ data_02159ea4 kind:bss addr:0x02159ea4
 data_02159ea8 kind:bss addr:0x02159ea8
 data_02159eac kind:bss addr:0x02159eac
 data_02159eb0 kind:bss addr:0x02159eb0
-data_02159eb4 kind:bss addr:0x02159eb4
-data_02159eb8 kind:bss addr:0x02159eb8
+gConsole kind:bss addr:0x02159eb4
+gTextBoxPool kind:bss addr:0x02159eb8
 data_02159ebc kind:bss addr:0x02159ebc
 data_02159ec0 kind:bss addr:0x02159ec0
 data_02159ed8 kind:bss addr:0x02159ed8

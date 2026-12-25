@@ -64,12 +64,12 @@ void func_0210a3d0(struct Unk0210a3d0 *a0) {
     struct Clock3d *v1;
     struct ClockState *v2;
 
-    v1 = &data_02159eb4->mClock3d;
+    v1 = &gConsole->mClock3d;
     func_0210350c(0, 0);
     func_02103540(0, v1->mCellLayout);
     func_0210334c(0, v1->mImages);
     func_021032f0(0, v1->mPalette);
-    v2 = &data_02159eb4->mClock;
+    v2 = &gConsole->mClock;
     func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v2->mNow.mDateHour.mMonth, 0, 0);
     func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v2->mNow.mDateHour.mDay, 0, 0);
     func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v2->mNow.mDateHour.mHour, 0, 0);
@@ -86,7 +86,7 @@ void func_0210a23c(struct Unk0210a3d0 *a0) {
 
     v1 = (reg_GX_POWCNT & 0x8000) >> 0xf == 0;
     if (v1 == 0) {
-        v2 = &data_02159eb4->mClock;
+        v2 = &gConsole->mClock;
         if (v2->mChanged != 0) {
             func_020ecc78(&a0->mUnk_08, v2->mNow.mDateHour.mMonth);
             func_020ecc78(&a0->mUnk_30, v2->mNow.mDateHour.mDay);
@@ -94,12 +94,12 @@ void func_0210a23c(struct Unk0210a3d0 *a0) {
             func_020ecc78(&a0->mUnk_80, v2->mNow.mMinute);
         }
         if (a0->mUnk_04 == 1) {
-            v3 = &data_02159eb4->mClock3d;
+            v3 = &gConsole->mClock3d;
             func_0210350c(0, 0);
             func_02103540(0, v3->mCellLayout);
             func_0210334c(0, v3->mImages);
             func_021032f0(0, v3->mPalette);
-            v4 = &data_02159eb4->mClock;
+            v4 = &gConsole->mClock;
             func_020ecdcc(&a0->mUnk_08, 0, 2, 0xe, 2, v4->mNow.mDateHour.mMonth, 0, 0);
             func_020ecdcc(&a0->mUnk_30, 0, 2, 0x11, 2, v4->mNow.mDateHour.mDay, 0, 0);
             func_020ecdcc(&a0->mUnk_58, 0, 2, 0x13, 2, v4->mNow.mDateHour.mHour, 0, 0);

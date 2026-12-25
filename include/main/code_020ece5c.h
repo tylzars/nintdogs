@@ -13,7 +13,7 @@ struct Unk020ff1b4Y;
 struct Console;
 struct SceneHandlers;
 
-void func_020ece5c(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3);
-void func_020eced8(u16 *a0, s32 a1, s32 a2);
-s32 func_020ecf08(u32 a0, u16 *a1, s32 a2);
-s32 func_020ecffc(u32 a0, u16 *a1);
+void PlaceSlidingCells(s32 layer, struct Unk020ecc60 *table, s32 elapsed, s32 total);
+void OffsetScreenPalette(u16 *entry, s32 count, s32 palette);
+s32 FormatDecimalWithPoint(u32 value, u16 *out, s32 decimals);
+s32 FormatDecimal(u32 value, u16 *text);

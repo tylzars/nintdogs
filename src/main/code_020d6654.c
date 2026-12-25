@@ -66,8 +66,8 @@ s32 func_020d6654(void) {
     data_02159e74->mUnk_04->mUnk_10(data_02159e74->mUnk_04);
     func_020d6654_inline2(data_02159e74->mUnk_0c);
     func_020d6654_inline2(data_02159e74->mUnk_10);
-    if (data_02159eb4) {
-        func_020edc68();
+    if (gConsole) {
+        UpdateConsole();
     }
     func_020e2df4();
     if (IsTakeWalkActive() != 0) {

@@ -91,44 +91,44 @@
 
 enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inline_enum_1 };
 
-s32 func_020eefc0(void) {
-    struct Console *v1;
-    s32 v2;
-    s32 v3;
-    enum func_020eefc0_inline_enum v4;
+BOOL func_020eefc0(void) {
+    struct Console *console;
+    s32 kind;
+    s32 result;
+    enum func_020eefc0_inline_enum zero;
 
-    v1 = data_02159eb4;
-    v4 = (enum func_020eefc0_inline_enum)((s8) 0);
-    if (v1->mKeep.mUnk_10 != 0) {
-        v3 = v4;
-        return v3;
+    console = gConsole;
+    zero = (enum func_020eefc0_inline_enum)((s8) 0);
+    if (console->mKeep.mUnk_10 != 0) {
+        result = zero;
+        return result;
     }
-    v2 = v1->mMode;
-    if (v2 != 0 && v2 != 4) {
+    kind = console->mMode;
+    if (kind != 0 && kind != 4) {
         return 0;
     }
     return 1;
 }
 
-struct Console *func_020eed44(s32 a0, struct Unk0207d42cB **a1) {
-    struct Console *v1;
-    s32 v3;
-    s32 v4;
-    struct Console *v5;
-    struct Console *v6;
-    struct Console *v7;
-    struct Console *v8;
+struct Console *CreateConsole(s32 kind, struct Unk0207d42cB **heap) {
+    struct Console *console;
+    s32 kindSwitch;
+    s32 kindForScene;
+    struct Console *first;
+    struct Console *second;
+    struct Console *third;
+    struct Console *fourth;
     u16 b0;
 
-    v1 = func_020038a8(a1, 0x1116c);
+    console = func_020038a8(heap, 0x1116c);
     *(u16 *) &b0 = 0;
-    data_02159eb4 = v1;
-    MIi_CpuClear16(*(u16 *) &b0, v1, 0x1116c);
-    v1->mMode = a0;
-    func_020ff3ac(v1, a1);
-    func_020eeac4(v1);
-    v3 = v1->mMode;
-    switch (v3) {
+    gConsole = console;
+    MIi_CpuClear16(*(u16 *) &b0, console, 0x1116c);
+    console->mMode = kind;
+    func_020ff3ac(console, heap);
+    InitConsole(console);
+    kindSwitch = console->mMode;
+    switch (kindSwitch) {
         case 0xd:
         case 0xf:
             break;
@@ -137,8 +137,8 @@ struct Console *func_020eed44(s32 a0, struct Unk0207d42cB **a1) {
         case 4:
         case 0xc:
         case 0xe:
-            v1->mUnk_48b0 = 1;
-            func_020fc3f4(&v1->mClock3d, a1, func_020ceb98());
+            console->mUnk_48b0 = 1;
+            func_020fc3f4(&console->mClock3d, heap, func_020ceb98());
             if (func_020ceb30() != 0) {
                 if (func_020fc51c() != 0) {
                     func_020fb044(6);
@@ -160,323 +160,323 @@ struct Console *func_020eed44(s32 a0, struct Unk0207d42cB **a1) {
         case 0xb:
         default:
             func_020fb044(0);
-            v1->mUnk_48b0 = 0;
+            console->mUnk_48b0 = 0;
             break;
     }
-    func_020f2708(&v1->mTextBoxPool);
-    if (v1->mMode == 1) {
-        InitKeep(&data_02159eb4->mKeep, 0);
+    InitTextBoxPool(&console->mTextBoxPool);
+    if (console->mMode == 1) {
+        InitKeep(&gConsole->mKeep, 0);
     } else {
-        InitKeep(&data_02159eb4->mKeep, 1);
+        InitKeep(&gConsole->mKeep, 1);
     }
-    func_020066f0(0xe, func_020ed274);
-    v4 = v1->mMode;
-    switch (v4) {
+    func_020066f0(0xe, CountObjTextBoxTilesWrapper);
+    kindForScene = console->mMode;
+    switch (kindForScene) {
         case 1:
-            v5 = data_02159eb4;
-            if (!v5->mUnk_b0) {
-                v5->mNextScene = 0x1;
+            first = gConsole;
+            if (!first->mUnk_b0) {
+                first->mNextScene = 0x1;
             }
             break;
         case 0xd:
-            v6 = data_02159eb4;
-            if (!v6->mUnk_b0) {
-                v6->mNextScene = 0x29;
+            second = gConsole;
+            if (!second->mUnk_b0) {
+                second->mNextScene = 0x29;
             }
             break;
         case 0xf:
-            v7 = data_02159eb4;
-            if (!v7->mUnk_b0) {
-                v7->mNextScene = 0x2a;
+            third = gConsole;
+            if (!third->mUnk_b0) {
+                third->mNextScene = 0x2a;
             }
             break;
         case 0xb:
-            v8 = data_02159eb4;
-            if (!v8->mUnk_b0) {
-                v8->mNextScene = 0x27;
+            fourth = gConsole;
+            if (!fourth->mUnk_b0) {
+                fourth->mNextScene = 0x27;
             }
             break;
     }
-    func_020ee810();
-    if (v1->mMode == 0xf) {
-        data_02159eb4->mUnk_4848 = 0x2400;
-        data_02159eb4->mKeep.mBackButtonBlocked = 1;
+    UpdateConsoleSceneChange();
+    if (console->mMode == 0xf) {
+        gConsole->mUnk_4848 = 0x2400;
+        gConsole->mKeep.mBackButtonBlocked = 1;
     }
-    return v1;
+    return console;
 }
 
-void func_020eeac4(struct Console *a0) {
-    struct Console *v1;
-    struct ClockState *v2;
-    struct DateTime *v3;
-    struct Console *v4;
+void InitConsole(struct Console *console) {
+    struct Console *state;
+    struct ClockState *dateTime;
+    struct DateTime *previous;
+    struct Console *current;
     u16 b0;
     u16 b2;
     u16 b4;
 
-    a0->mState = 0;
-    a0->mUnk_b0 = 0;
-    a0->mNextScene = 0xffffffff;
-    a0->mScene = 0;
-    a0->mHandlers = data_02145f98[0];
-    a0->mMainOamBuffer = 0;
-    a0->mSubOamBuffer = 0;
+    console->mState = 0;
+    console->mUnk_b0 = 0;
+    console->mNextScene = 0xffffffff;
+    console->mScene = 0;
+    console->mHandlers = gConsoleSceneHandlers[0];
+    console->mMainOamBuffer = 0;
+    console->mSubOamBuffer = 0;
     *(u16 *) &b0 = 0;
-    MIi_CpuClear16(*(u16 *) &b0, &a0->mSceneWork, 0x1d20);
+    MIi_CpuClear16(*(u16 *) &b0, &console->mSceneWork, 0x1d20);
     *(u16 *) &b2 = 0;
-    MIi_CpuClear16(*(u16 *) &b2, &a0->mLayers, 0xa50);
-    a0->mLastTick = 0;
-    a0->mElapsedTime = 0;
-    a0->mMainTouchEnabled = 0;
-    a0->mSubTouchEnabled = 0;
-    a0->mSetupEnterPending = 0;
-    a0->mSetupLeavePending = 0;
-    a0->mSetupMainPending = 0;
-    a0->mTransferMask = -1;
-    a0->mTransferAddPending = 0;
-    a0->mTransferAddMask = -1;
-    a0->mTextBoxPool.mUnk_6b18.mUnk_838 = 0;
-    a0->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    a0->mFadeLevel = 0;
-    a0->mFadePerFrame = 2;
-    a0->mTouchBlocked = 0;
-    data_02159eb4->mUnk_4840 = 0x6400;
-    data_02159eb4->mUnk_4848 = 0x1e400;
-    data_02159eb4->mUnk_483c = 0;
-    data_02159eb4->mUnk_4844 = 0;
-    func_021020d0(&a0->mTextBoxPool.mUnk_6b18.mUnk_840);
-    a0->mUnk_48b0 = 0;
-    v1 = data_02159eb4;
-    v2 = &v1->mClock;
-    v2->mChanged = 0;
-    v1->mClock.mNow.mDateHour.mYear = 0;
-    v2->mNow.mDateHour.mMonth = 0;
-    v2->mNow.mDateHour.mDay = 0;
-    v2->mNow.mDateHour.mHour = 0;
-    v2->mNow.mMinute = 0;
-    v3 = &v2->mPrev;
-    *v3 = v2->mNow;
-    a0->mUnk_1114c = 0x3e7;
-    a0->mUnk_11150 = 0;
-    a0->mUnk_11154 = 0xa;
-    a0->mUnk_4888 = 0xdc;
-    a0->mUnk_488c = 0x8c;
-    a0->mCursorX = 0;
-    a0->mCursorY = 0;
-    a0->mCursorVisible = 1;
-    a0->mMoney = func_020cef48();
+    MIi_CpuClear16(*(u16 *) &b2, &console->mLayers, 0xa50);
+    console->mLastTick = 0;
+    console->mElapsedTime = 0;
+    console->mMainTouchEnabled = 0;
+    console->mSubTouchEnabled = 0;
+    console->mSetupEnterPending = 0;
+    console->mSetupLeavePending = 0;
+    console->mSetupMainPending = 0;
+    console->mTransferMask = -1;
+    console->mTransferAddPending = 0;
+    console->mTransferAddMask = -1;
+    console->mTextBoxPool.mUnk_6b18.mUnk_838 = 0;
+    console->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    console->mFadeLevel = 0;
+    console->mFadePerFrame = 2;
+    console->mTouchBlocked = 0;
+    gConsole->mUnk_4840 = 0x6400;
+    gConsole->mUnk_4848 = 0x1e400;
+    gConsole->mUnk_483c = 0;
+    gConsole->mUnk_4844 = 0;
+    func_021020d0(&console->mTextBoxPool.mUnk_6b18.mUnk_840);
+    console->mUnk_48b0 = 0;
+    state = gConsole;
+    dateTime = &state->mClock;
+    dateTime->mChanged = 0;
+    state->mClock.mNow.mDateHour.mYear = 0;
+    dateTime->mNow.mDateHour.mMonth = 0;
+    dateTime->mNow.mDateHour.mDay = 0;
+    dateTime->mNow.mDateHour.mHour = 0;
+    dateTime->mNow.mMinute = 0;
+    previous = &dateTime->mPrev;
+    *previous = dateTime->mNow;
+    console->mUnk_1114c = 0x3e7;
+    console->mUnk_11150 = 0;
+    console->mUnk_11154 = 0xa;
+    console->mUnk_4888 = 0xdc;
+    console->mUnk_488c = 0x8c;
+    console->mCursorX = 0;
+    console->mCursorY = 0;
+    console->mCursorVisible = 1;
+    console->mMoney = func_020cef48();
     func_02102704();
     func_021026b4();
-    a0->mItemKind = -1;
-    a0->mItemId = -1;
-    a0->mKeepPress = 0;
-    a0->mKeepPressDone = 0;
-    a0->mMainMenuChoice = 0;
-    a0->mMapChoice = 0;
-    a0->mUnk_4864 = 0;
-    a0->mLeaveDone = 0;
-    a0->mActionRequested = 0;
+    console->mItemKind = -1;
+    console->mItemId = -1;
+    console->mKeepPress = 0;
+    console->mKeepPressDone = 0;
+    console->mMainMenuChoice = 0;
+    console->mMapChoice = 0;
+    console->mUnk_4864 = 0;
+    console->mLeaveDone = 0;
+    console->mActionRequested = 0;
     *(u16 *) &b4 = 0;
-    MIi_CpuClear16(*(u16 *) &b4, a0->mTextBuffer, 0x400);
+    MIi_CpuClear16(*(u16 *) &b4, console->mTextBuffer, 0x400);
     InitScriptWindow();
-    v4 = data_02159eb4;
-    v4->mTransferMask |= -1;
+    current = gConsole;
+    current->mTransferMask |= -1;
     func_021024a8();
-    func_020fb108(&a0->mPanel);
-    data_02159eb4->mFadeEnabled = 1;
+    func_020fb108(&console->mPanel);
+    gConsole->mFadeEnabled = 1;
 }
 
-void func_020eea98(s32 a0) {
-    struct Console *v1;
+void RequestConsoleScene(s32 sceneId) {
+    struct Console *console;
 
-    v1 = data_02159eb4;
-    if (v1->mUnk_b0 != 0) {
+    console = gConsole;
+    if (console->mUnk_b0 != 0) {
         return;
     }
-    if (a0 < 0) {
+    if (sceneId < 0) {
         return;
     }
-    if (a0 < 0x2b) {
-        v1->mNextScene = a0;
+    if (sceneId < 0x2b) {
+        console->mNextScene = sceneId;
     }
 }
 
-void func_020ee910(s32 a0) {
-    struct SceneHandlers *v1;
-    struct Console *v2;
-    struct Console *v3;
+void ChangeConsoleScene(s32 sceneId) {
+    struct SceneHandlers *handlers;
+    struct Console *console;
+    struct Console *state;
     u16 b0;
 
-    v1 = data_02145f98[a0];
-    data_02159eb4->mUnk_483c = 0;
-    data_02159eb4->mUnk_4844 = 0;
-    v2 = data_02159eb4;
+    handlers = gConsoleSceneHandlers[sceneId];
+    gConsole->mUnk_483c = 0;
+    gConsole->mUnk_4844 = 0;
+    console = gConsole;
     func_021026b4();
-    v2->mItemKind = -1;
-    v2->mItemId = -1;
-    v2->mKeepPress = 0;
-    v2->mKeepPressDone = 0;
-    v2->mMainMenuChoice = 0;
-    v2->mMapChoice = 0;
-    v2->mUnk_4864 = 0;
-    v2->mLeaveDone = 0;
-    v2->mActionRequested = 0;
+    console->mItemKind = -1;
+    console->mItemId = -1;
+    console->mKeepPress = 0;
+    console->mKeepPressDone = 0;
+    console->mMainMenuChoice = 0;
+    console->mMapChoice = 0;
+    console->mUnk_4864 = 0;
+    console->mLeaveDone = 0;
+    console->mActionRequested = 0;
     *(u16 *) &b0 = 0;
-    MIi_CpuClear16(*(u16 *) &b0, &data_02159eb4->mSceneWork, 0x1c18);
+    MIi_CpuClear16(*(u16 *) &b0, &gConsole->mSceneWork, 0x1c18);
     func_020ff358();
-    func_020f2808();
-    v3 = data_02159eb4;
-    v3->mTransferMask |= -1;
-    data_02159eb4->mNextScene = -1;
-    data_02159eb4->mScene = a0;
-    data_02159eb4->mHandlers = v1;
-    data_02159eb4->mTouchBlocked = 0;
-    data_02159eb4->mFadeEnabled = 1;
+    ClearTextBoxChars();
+    state = gConsole;
+    state->mTransferMask |= -1;
+    gConsole->mNextScene = -1;
+    gConsole->mScene = sceneId;
+    gConsole->mHandlers = handlers;
+    gConsole->mTouchBlocked = 0;
+    gConsole->mFadeEnabled = 1;
     func_020ff1b4(0x18);
-    v3 = data_02159eb4;
-    if (v3->mMode != 1) {
-        func_02102340(0x18, v3);
-        SetupKeep(&data_02159eb4->mKeep);
+    state = gConsole;
+    if (state->mMode != 1) {
+        func_02102340(0x18, state);
+        SetupKeep(&gConsole->mKeep);
     }
     func_02103614(2);
     func_021024a8();
-    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 1;
-    v1->mInit(&data_02159eb4->mSceneWork);
-    data_02159eb4->mState = 1;
-    data_02159eb4->mSetupEnterPending = 1;
+    gConsole->mLayers[0].mBgImage.mUnk_20 = 1;
+    handlers->mInit(&gConsole->mSceneWork);
+    gConsole->mState = 1;
+    gConsole->mSetupEnterPending = 1;
 }
 
-void func_020ee810(void) {
-    s32 v1;
-    struct Console *v2;
-    struct Console *v3;
-    struct Console *v4;
-    s32 v5;
-    struct Console *v6;
+void UpdateConsoleSceneChange(void) {
+    s32 left;
+    struct Console *console;
+    struct Console *leaving;
+    struct Console *state;
+    s32 requested;
+    struct Console *current;
 
-    v1 = 0;
-    v2 = data_02159eb4;
-    if (v2->mState == 3) {
-        if (v2->mLeaveDone != 0) {
-            v2->mLeaveDone = v1;
-            data_02159eb4->mState = v1;
-            v3 = data_02159eb4;
-            v1 = 1;
-            v3->mPrevScene = v3->mScene;
-            data_02159eb4->mScene = v1;
+    left = 0;
+    console = gConsole;
+    if (console->mState == 3) {
+        if (console->mLeaveDone != 0) {
+            console->mLeaveDone = left;
+            gConsole->mState = left;
+            leaving = gConsole;
+            left = 1;
+            leaving->mPrevScene = leaving->mScene;
+            gConsole->mScene = left;
             func_020ff2b4();
         }
     }
-    v4 = data_02159eb4;
-    v5 = v4->mNextScene;
-    if (v5 == -1) {
+    state = gConsole;
+    requested = state->mNextScene;
+    if (requested == -1) {
         return;
     }
-    if (v4->mScene == 0 || v1 != 0) {
-        if (v5 < 0) {
+    if (state->mScene == 0 || left != 0) {
+        if (requested < 0) {
             return;
         }
-        if (v5 >= 0x2b) {
+        if (requested >= 0x2b) {
             return;
         }
-        func_020ee910(v5);
+        ChangeConsoleScene(requested);
         return;
     }
-    if (v4->mState == 3) {
+    if (state->mState == 3) {
         return;
     }
-    v4->mState = 3;
-    data_02159eb4->mSetupLeavePending = 1;
-    data_02159eb4->mLeaveDone = 0;
-    v6 = data_02159eb4;
-    if (v6->mTextBoxPool.mUnk_6b18.mUnk_83c != 0) {
-        v6->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest = 1;
+    state->mState = 3;
+    gConsole->mSetupLeavePending = 1;
+    gConsole->mLeaveDone = 0;
+    current = gConsole;
+    if (current->mTextBoxPool.mUnk_6b18.mUnk_83c != 0) {
+        current->mTextBoxPool.mUnk_6b18.mUnk_840.mRequest = 1;
     }
 }
 
-void func_020ee6cc(void) {
-    struct Console *v1;
-    struct Console *v2;
-    s32 v3;
-    struct Console *v4;
-    struct Console *v5;
-    struct Console *v6;
-    struct Console *v7;
-    struct Console *v8;
-    struct Console *v9;
+void UpdateConsoleScene(void) {
+    struct Console *console;
+    struct Console *state;
+    s32 phase;
+    struct Console *enterStart;
+    struct Console *enter;
+    struct Console *runStart;
+    struct Console *run;
+    struct Console *leaveStart;
+    struct Console *leave;
 
-    v1 = data_02159eb4;
-    v1->mHandlers->mUpdate(&v1->mSceneWork);
-    v2 = data_02159eb4;
-    v3 = v2->mState;
-    switch (v3) {
+    console = gConsole;
+    console->mHandlers->mUpdate(&console->mSceneWork);
+    state = gConsole;
+    phase = state->mState;
+    switch (phase) {
         default:
             return;
         case 1:
-            if (v2->mSetupEnterPending != 0) {
-                v2->mSetupEnterPending = 0;
-                v4 = data_02159eb4;
-                v4->mHandlers->mSetupEnter(&v4->mSceneWork);
+            if (state->mSetupEnterPending != 0) {
+                state->mSetupEnterPending = 0;
+                enterStart = gConsole;
+                enterStart->mHandlers->mSetupEnter(&enterStart->mSceneWork);
             }
-            v5 = data_02159eb4;
-            v5->mHandlers->mUpdateEnter(&v5->mSceneWork);
+            enter = gConsole;
+            enter->mHandlers->mUpdateEnter(&enter->mSceneWork);
             return;
         case 2:
-            if (v2->mSetupMainPending != 0) {
-                v2->mSetupMainPending = 0;
-                v6 = data_02159eb4;
-                v6->mHandlers->mSetupMain(&v6->mSceneWork);
+            if (state->mSetupMainPending != 0) {
+                state->mSetupMainPending = 0;
+                runStart = gConsole;
+                runStart->mHandlers->mSetupMain(&runStart->mSceneWork);
             }
-            v7 = data_02159eb4;
-            v7->mHandlers->mUpdateMain(&v7->mSceneWork);
+            run = gConsole;
+            run->mHandlers->mUpdateMain(&run->mSceneWork);
             return;
         case 3:
-            if (v2->mSetupLeavePending != 0) {
-                v2->mSetupLeavePending = 0;
-                v8 = data_02159eb4;
-                v8->mHandlers->mSetupLeave(&v8->mSceneWork);
+            if (state->mSetupLeavePending != 0) {
+                state->mSetupLeavePending = 0;
+                leaveStart = gConsole;
+                leaveStart->mHandlers->mSetupLeave(&leaveStart->mSceneWork);
             }
-            v9 = data_02159eb4;
-            v9->mHandlers->mUpdateLeave(&v9->mSceneWork);
+            leave = gConsole;
+            leave->mHandlers->mUpdateLeave(&leave->mSceneWork);
             return;
     }
 }
 
-static inline void func_020ee564_inline(struct Console *a0, s32 a1) {
-    struct CellLayer *v1;
-    void *v2;
-    void *v3;
-    struct Unk020fbde0 *v4;
+static inline void DrawConsoleLayerCells(struct Console *console, s32 layer) {
+    struct CellLayer *record;
+    void *cells;
+    void *oam;
+    struct Unk020fbde0 *layout;
 
-    v1 = &a0->mLayers[a1];
-    v2 = v1->mImages;
-    v3 = a0->mMainOamBuffer;
-    if (v2 != 0 && (v4 = v1->mCellLayout) != 0) {
-        func_020fbf44(v2, v4, v3, a0->mCellStates[a1], (&a0->mUnk_483c)[a1] >> 7);
+    record = &console->mLayers[layer];
+    cells = record->mImages;
+    oam = console->mMainOamBuffer;
+    if (cells != 0 && (layout = record->mCellLayout) != 0) {
+        func_020fbf44(cells, layout, oam, console->mCellStates[layer], (&console->mUnk_483c)[layer] >> 7);
     }
 }
 
-static inline void func_020ee564_inline2(struct CellLayer *a0, s32 a1) {
-    u32 v3;
-    struct IconSlot *v2;
-    s32 v1;
+static inline void QueueConsoleIconUploads(struct CellLayer *layers, s32 layer) {
+    u32 charTask;
+    struct IconSlot *icon;
+    s32 i;
 
-    v2 = a0[a1].mIcons;
-    for (v1 = 0; v1 < 0x12; v1++, v2++) {
-        if (v2->mTransferPending != 0) {
-            v2->mTransferPending = 0;
-            NNS_GfdRegisterNewVramTransferTask(0x13, (v3 = 0xe, data_02159eb4->mUnk_4840) + (v2->mCharIndex << 7),
-                                               v2->mChars, v2->mCharSize);
-            NNS_GfdRegisterNewVramTransferTask(v3, v2->mPaletteIndex << 5, v2->mPalette, 0x20);
+    icon = layers[layer].mIcons;
+    for (i = 0; i < 0x12; i++, icon++) {
+        if (icon->mTransferPending != 0) {
+            icon->mTransferPending = 0;
+            NNS_GfdRegisterNewVramTransferTask(0x13, (charTask = 0xe, gConsole->mUnk_4840) + (icon->mCharIndex << 7),
+                                               icon->mChars, icon->mCharSize);
+            NNS_GfdRegisterNewVramTransferTask(charTask, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
         }
     }
 }
 
-void func_020ee564(void) {
+void UpdateConsoleMainLayers(void) {
     func_020fadd4();
-    func_020ee564_inline2(data_02159eb4->mLayers, 1);
-    func_020f20fc(1);
-    func_020f1d30();
-    func_020ee564_inline(data_02159eb4, 1);
-    func_020ee564_inline(data_02159eb4, 0);
+    QueueConsoleIconUploads(gConsole->mLayers, 1);
+    QueueObjTextBoxUploads(1);
+    QueueBgTextBoxUploads();
+    DrawConsoleLayerCells(gConsole, 1);
+    DrawConsoleLayerCells(gConsole, 0);
 }

@@ -18,9 +18,9 @@ struct Unk020cb9f8B {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk020cbc38B {
+struct MessageFileHeader {
     /* 00 */ u8 pad_00[0xc];
-    /* 0c */ u32 mUnk_0c;
+    /* 0c */ u32 mSectionCount;
 };
 
 extern const s16 data_02130da4[];

@@ -8,7 +8,7 @@
 struct DogHotelTopScene;
 struct DogHotelMenu;
 struct HotelCountText;
-struct Unk020a2428;
+struct HotelSelectScene;
 struct SceneHandlers;
 
 struct DogHotelMenu {

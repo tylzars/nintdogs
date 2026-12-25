@@ -60,11 +60,11 @@ void UpdateDogInfoSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupDogInfoSceneLeave(void) {}
 
 void UpdateDogInfoSceneLeave(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

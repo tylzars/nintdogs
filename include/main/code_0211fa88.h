@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk0211fa88;
-struct Unk0211ffc0Y;
+struct OwnerInfoScene;
+struct OwnerIconScene;
 struct DogMarkCellPair;
 
 struct DogMarkCellPair {
@@ -18,4 +18,4 @@ extern const u8 gOwnerInfoButtonCellCounts[];
 extern const struct DogMarkCellPair gOwnerInfoDogMarkCells[];
 extern const u8 gOwnerInfoPageCellIds[];
 
-void UpdateOwnerInfoSceneCells(struct Unk0211fa88 *scene);
+void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene);

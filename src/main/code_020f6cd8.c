@@ -119,7 +119,7 @@ void *func_020f73ec(s32 a0) {
                 }
                 v3 = func_020d5df4(a0, v4)->mUnk_04;
             }
-            func_020ecffc(v3, data_02159ec0);
+            FormatDecimal(v3, data_02159ec0);
             break;
         case 1:
             if (a0 == 0) {
@@ -144,7 +144,7 @@ void *func_020f73ec(s32 a0) {
                 }
                 v6 = (s16) v11 * (s16) 0x64 - v10;
             }
-            func_020ecf08((s16) -v6, data_02159ec0, 2);
+            FormatDecimalWithPoint((s16) -v6, data_02159ec0, 2);
             break;
         case 2:
             if (a0 == 0) {
@@ -162,7 +162,7 @@ void *func_020f73ec(s32 a0) {
                 }
                 v13 = func_020d5df4(a0, v14)->mUnk_04;
             }
-            func_020ecf08(v13, data_02159ec0, 2);
+            FormatDecimalWithPoint(v13, data_02159ec0, 2);
             break;
     }
     return data_02159ec0;
@@ -267,7 +267,7 @@ void *func_020f7178(s32 a0) {
             v2 = &v1->mUnk_7d8;
             break;
     }
-    func_020ecffc(v2->mUnk_04, gScriptNumberText);
+    FormatDecimal(v2->mUnk_04, gScriptNumberText);
     return gScriptNumberText;
 }
 
@@ -350,30 +350,31 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                     value = 0;
                 }
                 hundredths = (s16) value * (s16) 0x64 / 0x3c;
-                func_020ecf08(hundredths, gScriptTimeText, 2);
+                FormatDecimalWithPoint(hundredths, gScriptTimeText, 2);
             } else {
                 if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                     isAlternate = 1;
                 } else {
                     isAlternate = 0;
                 }
-                func_020ecf08((s16) func_020d5df4(entry, isAlternate)->mUnk_06 * (s16) 0x64 / 0x3c, gScriptTimeText, 2);
+                FormatDecimalWithPoint((s16) func_020d5df4(entry, isAlternate)->mUnk_06 * (s16) 0x64 / 0x3c,
+                                       gScriptTimeText, 2);
             }
             return gScriptTimeText;
         case 0x30012:
             if (entry == 0) {
                 entry = data_02159e74->mUnk_34->mUnk_04;
             }
-            func_020ecffc(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, entry) / 100, data_02159ed8);
+            FormatDecimal(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, entry) / 100, data_02159ed8);
             return data_02159ed8;
         case 0x30011:
-            func_020ecffc(data_0215a008->mUnk_160.mUnk_18, gScriptNumberText);
+            FormatDecimal(data_0215a008->mUnk_160.mUnk_18, gScriptNumberText);
             return gScriptNumberText;
         case 0x3000b:
-            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_234, gScriptNumberText);
+            FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_234, gScriptNumberText);
             return gScriptNumberText;
         case 0x30009:
-            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_238, gScriptNumberText);
+            FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_238, gScriptNumberText);
             return gScriptNumberText;
         case 0x30013:
             return func_020f7178(entry);
@@ -382,7 +383,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
 }
 
 void InitScriptWindow(void) {
-    func_020cce14(&data_02159eb4->mMessageWindow);
-    data_02159eb4->mMessageWindow.mUnk_24 = GetScriptBranchIndex;
-    data_02159eb4->mMessageWindow.mUnk_28 = (u16 * (*) (u32, u32)) GetScriptTagText;
+    func_020cce14(&gConsole->mMessageWindow);
+    gConsole->mMessageWindow.mUnk_24 = GetScriptBranchIndex;
+    gConsole->mMessageWindow.mUnk_28 = (u16 * (*) (u32, u32)) GetScriptTagText;
 }

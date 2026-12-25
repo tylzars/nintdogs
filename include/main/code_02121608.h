@@ -7,7 +7,7 @@
 #include "code_020033f8.h"
 
 struct DogReportScene;
-extern struct SceneHandlers data_0214b9c4;
+extern struct SceneHandlers gDogReportSceneHandlers;
 
 void InitDogReportScene(struct DogReportScene *scene);
 void NopUpdateDogReportScene(void);

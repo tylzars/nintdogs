@@ -103,7 +103,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
 
     thisScene = clockScene;
     func_020ff1b4(0x1c);
-    if (data_02159eb4->mMode == 3) {
+    if (gConsole->mMode == 3) {
         func_020ff1b4(0x1a);
     }
     rects = func_020ff0dc(0x1c, "/clock.bnbl");
@@ -116,12 +116,12 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     func_0210334c(2, objBank);
     func_021032f0(2, palette);
     func_021034d8(2, labels);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     thisScene->mStateFrames = 0;
-    func_020f2774();
+    ResetTextBoxes();
     v7 = func_021032b0(2);
     v8 = func_021032d0(2);
     v10 = func_02103290(2);
@@ -130,9 +130,9 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     v12 = 0;
     v13 = 0;
     do {
-        v14 = func_020f2314(v11, v7, v8, v9 + 0xa, data_02159eb4->mUnk_4844);
-        func_020f2664(v14, v12);
-        func_020f2254(v13, v14, 0xe);
+        v14 = FindOrCreateObjTextBox(v11, v7, v8, v9 + 0xa, gConsole->mUnk_4844);
+        FillObjTextBox(v14, v12);
+        SetObjTextBoxPalette(v13, v14, 0xe);
         v9++;
     } while (v9 < 3);
     v15 = 0;
@@ -142,9 +142,9 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
         v18 = GetDogName((s16) v15);
         if (v18 != 0) {
             if (func_02106e6c(v15) != 0) {
-                func_020f1ba4(v17, v10, v15 + 0xa, v15 + 3, v18);
+                PrintTextBox(v17, v10, v15 + 0xa, v15 + 3, v18);
             } else {
-                func_020f1ba4(v16, v10, v15 + 0xa, v15, v18);
+                PrintTextBox(v16, v10, v15 + 0xa, v15, v18);
             }
         }
         v15++;
@@ -165,7 +165,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
         }
         v19++;
     } while (v19 < 3);
-    v22 = data_02159eb4;
+    v22 = gConsole;
     v23 = v22->mClock.mNow.mDateHour.mYear;
     v24 = &v22->mClock;
     func_020ecdcc(&thisScene->mYearDigits, 2, 0x15, 0x20, 4, v23, 0, 0);
@@ -180,7 +180,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     func_02102bc0(2, gClockDigitalCells, v26);
     ResetKeepButtons();
     HideMoneyCounter();
-    v27 = data_02159eb4;
+    v27 = gConsole;
     v28 = v27->mMode;
     if (v28 != 0) {
         if (v28 == 4) {
@@ -191,10 +191,10 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
         switch (v29) {
             case 0:
             case 1:
-                data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+                gConsole->mKeep.mOtherButtonsHidden = 1;
                 break;
             default:
-                data_02159eb4->mKeep.mOtherButtonsHidden = 0;
+                gConsole->mKeep.mOtherButtonsHidden = 0;
                 break;
         }
     }
@@ -208,7 +208,7 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     s32 zero;
     struct SelectedDogFlags selectedDogs;
 
-    time = &data_02159eb4->mClock;
+    time = &gConsole->mClock;
     if (time->mChanged != 0) {
         func_020ecc78(&clock->mYearDigits, time->mNow.mDateHour.mYear);
         func_020ecc78(&clock->mMonthDigits, time->mNow.mDateHour.mMonth);

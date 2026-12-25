@@ -73,9 +73,9 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
     volatile u16 b34;
     volatile u16 b36;
     struct Unk020861a4Z b89;
-    struct Unk020cb784Z b48;
-    struct Unk020cb784Z b68;
-    struct Unk020cb784Z b88;
+    struct TagResult b48;
+    struct TagResult b68;
+    struct TagResult b88;
 
     v1 = a0->mFileIndex;
     v5 = func_020d3bb0_enum;
@@ -104,7 +104,7 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
         a0->mUnk_78 = a0->mUnk_78 | 2;
     }
     a0->mUnk_96 = -1;
-    v9 = b48.mUnk_00;
+    v9 = b48.mKind;
     switch (v9) {
         case 0:
             a0->mUnk_94 = 0;
@@ -182,7 +182,7 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x18, 0, v20->mUnk_0c[0], 0x800);
             }
-            v21 = b48.mUnk_04;
+            v21 = b48.mArgCount;
             switch (v21) {
                 case 1: {
                     struct Unk020861a4Z b90;
@@ -190,7 +190,7 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
 
                     a0->mUnk_94 = 4;
                     v22 = a0->mUnk_68;
-                    v24 = func_020cbc18(a0->mMessages, b48.mUnk_08[0]);
+                    v24 = func_020cbc18(a0->mMessages, b48.mArgs[0]);
                     b90.mUnk_00 = data_02130fa0;
                     b91.mUnk_00 = data_02130fa4;
                     b34 = data_02130f94[0] |
@@ -214,7 +214,7 @@ s32 func_020d3bb0(struct MessageWindow *a0) {
                         struct Unk020861a4Z b93;
 
                         v34 = (&a0->mUnk_60)[v31];
-                        v35 = func_020cbc18(a0->mMessages, b48.mUnk_08[v31]);
+                        v35 = func_020cbc18(a0->mMessages, b48.mArgs[v31]);
                         b92.mUnk_00 = data_02130fa8;
                         b93.mUnk_00 = data_02130fac;
                         v37 = data_02130f94[v31];

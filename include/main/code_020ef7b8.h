@@ -5,101 +5,101 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
-struct Unk020efe44;
-extern struct SceneHandlers data_021449c8;
+struct MenuScene;
+extern struct SceneHandlers gMainMenuSceneHandlers;
 
-void func_020efc00(struct Unk020efe44 *a0);
-void func_020efbfc(void);
-void func_020efaf0(struct Unk020efe44 *a0);
-void func_020efaec(void);
-void func_020efae8(void);
-void func_020efa04(struct Unk020efe44 *a0);
-void func_020ef9cc(struct Unk020efe44 *a0);
-void func_020ef944(struct Unk020efe44 *a0);
-void func_020ef8e4(struct Unk020efe44 *a0);
-void func_020ef7b8(struct Unk020efe44 *a0);
+void UpdateMainMenuScene(struct MenuScene *scene);
+void NopSetupMainMenuSceneMain(void);
+void UpdateMainMenuSceneMain(struct MenuScene *scene);
+void NopMainMenuSceneBeforeTransfer(void);
+void NopMainMenuSceneAfterTransfer(void);
+void SetupMainMenuSceneEnter(struct MenuScene *scene);
+void UpdateMainMenuSceneEnter(struct MenuScene *scene);
+void SetupMainMenuSceneLeave(struct MenuScene *scene);
+void UpdateMainMenuSceneLeave(struct MenuScene *scene);
+void UpdateMapSceneButtons(struct MenuScene *scene);
 
 #include "code_0209d0ac.h"
 
-struct Unk020f05e0;
+struct ItemListScene;
 struct TouchButton;
 struct CellSlide;
 struct SceneHandlers;
 
-struct Unk020efe44 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct TouchButton mUnk_04;
-    /* 040 */ struct TouchButton mUnk_40;
-    /* 07c */ struct TouchButton mUnk_7c;
-    /* 0b8 */ struct TouchButton mUnk_b8;
-    /* 0f4 */ struct TouchButton mUnk_f4;
-    /* 130 */ struct CellSlide mUnk_130;
-    /* 150 */ struct CellSlide mUnk_150;
-    /* 170 */ struct CellSlide mUnk_170;
-    /* 190 */ struct CellSlide mUnk_190;
-    /* 1b0 */ struct CellSlide mUnk_1b0;
-    /* 1d0 */ void *mUnk_1d0;
-    /* 1d4 */ s32 mUnk_1d4;
+struct MenuScene {
+    /* 000 */ s32 mStateFrames;
+    /* 004 */ struct TouchButton mButton0;
+    /* 040 */ struct TouchButton mButton1;
+    /* 07c */ struct TouchButton mButton2;
+    /* 0b8 */ struct TouchButton mButton3;
+    /* 0f4 */ struct TouchButton mButton4;
+    /* 130 */ struct CellSlide mButtonSlide0;
+    /* 150 */ struct CellSlide mButtonSlide1;
+    /* 170 */ struct CellSlide mButtonSlide2;
+    /* 190 */ struct CellSlide mButtonSlide3;
+    /* 1b0 */ struct CellSlide mButtonSlide4;
+    /* 1d0 */ void *mSelectedCells;
+    /* 1d4 */ s32 mSelectedScale;
     /* 1d8 */ u8 pad_1d8[0x1a44];
-    /* 1c1c */ s32 mUnk_1c1c;
+    /* 1c1c */ s32 mChoice;
 };
 
-extern u16 data_021449a0[];
-extern u16 data_021449a8[];
-extern u16 data_021449b0[];
-extern u16 data_021449b8[];
-extern u16 data_021449c0[];
+extern u16 gMainMenuButtonCells1[];
+extern u16 gMainMenuButtonCells0[];
+extern u16 gMainMenuButtonCells4[];
+extern u16 gMainMenuButtonCells2[];
+extern u16 gMainMenuButtonCells3[];
 
-void func_020efccc(struct Unk020efe44 *a0);
-void func_020efe44(struct Unk020efe44 *a0);
+void PressMainMenuButtons(struct MenuScene *scene);
+void InitMainMenuScene(struct MenuScene *scene);
 
 struct Unk020ff1b4Y;
 
-struct Unk020f05e0C {
+struct ItemScrollTable {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mUnk_04[2];
+    /* 4 */ u16 mScrollByKind[2];
 };
 
-struct Unk020f0cb4Z {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s16 mUnk_08;
+struct ItemListSceneRequest {
+    /* 0 */ s32 mCategory;
+    /* 4 */ s32 mMode;
+    /* 8 */ s16 mStartItemId;
 };
 
-struct Unk020f05e0 {
-    /* 0000 */ s32 mUnk_00;
-    /* 0004 */ struct ScrollList mUnk_04;
-    /* 006c */ struct ItemEntry mUnk_6c[70];
-    /* 092c */ s32 mUnk_92c;
-    /* 0930 */ s32 mUnk_930;
-    /* 0934 */ s32 mUnk_934;
+struct ItemListScene {
+    /* 0000 */ s32 mIconArchiveId;
+    /* 0004 */ struct ScrollList mList;
+    /* 006c */ struct ItemEntry mItems[70];
+    /* 092c */ s32 mTouchedItemIndex;
+    /* 0930 */ s32 mTouchedRow;
+    /* 0934 */ s32 mTouchedDetailRow;
     /* 0938 */ s32 mUnk_938;
-    /* 093c */ s32 mUnk_93c;
-    /* 0940 */ s32 mUnk_940;
-    /* 0944 */ s32 mUnk_944;
-    /* 0948 */ s32 mUnk_948;
-    /* 094c */ s32 mUnk_94c;
+    /* 093c */ s32 mStateFrames;
+    /* 0940 */ s32 mPanelScrollX;
+    /* 0944 */ s32 mDetailTextBox;
+    /* 0948 */ s32 mPanelSetupPending;
+    /* 094c */ s32 mState;
     /* 0950 */ u8 pad_950[0x12c8];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xc];
-    /* 1c28 */ struct Unk020f0cb4Z mUnk_1c28;
+    /* 1c28 */ struct ItemListSceneRequest mCategory;
     /* 1c34 */ u8 pad_1c34[0x38];
-    /* 1c6c */ struct Unk020f05e0C mUnk_1c6c;
+    /* 1c6c */ struct ItemScrollTable mSavedScroll;
 };
 
 struct Unk02085ce8;
-struct Unk020f05e0C;
-struct Unk020f0cb4Z;
-struct Unk020f107cX;
+struct ItemScrollTable;
+struct ItemListSceneRequest;
+struct ItemCountText;
 struct TextBoxPool;
 
-struct Unk020f107cX {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct ItemCountText {
+    /* 0 */ u16 mTimesSign;
+    /* 2 */ u16 mTensDigit;
+    /* 4 */ u16 mOnesDigit;
+    /* 6 */ u16 mTerminator;
     /* 8 */ s32 pad_08[1];
 };
 
-extern struct TextBoxPool *data_02159eb8;
+extern struct TextBoxPool *gTextBoxPool;

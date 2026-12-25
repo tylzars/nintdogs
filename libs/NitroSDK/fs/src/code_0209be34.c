@@ -62,8 +62,8 @@ void InitShopDetailSingle(struct ShopDetailScene *scene, Unk02085d14 *nceData, s
         boxIndex = boxes[entryIndex].mUnk_04;
         scene->mTextBoxes[boxIndex].mCell = boxes[entryIndex].mUnk_00;
         scene->mTextBoxes[boxIndex].mLabel = boxes[entryIndex].mUnk_02;
-        func_020f2314(layer, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, layer);
-        func_020f1d00(textLayer, scene->mTextBoxes[boxIndex].mCell);
+        FindOrCreateObjTextBox(layer, nceData, cellLayout, scene->mTextBoxes[boxIndex].mCell, layer);
+        ClearTextBoxByKey(textLayer, scene->mTextBoxes[boxIndex].mCell);
         entryIndex++;
     } while (entryIndex < 5);
     scene->mQuantity = 1;
@@ -88,7 +88,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
 
     params = &scene->mShopParams;
     func_020ff59c(params->mItemKind, params->mItemId);
-    if (data_02159eb4->mSubTouchEnabled == 0) {
+    if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
     touchY = gTouchState.mY;
@@ -175,8 +175,8 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     params = &scene->mShopParams;
     item = func_020ff59c(params->mItemKind, params->mItemId);
     rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
-    pressedOrBlocked = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
-    isHeld = data_02159eb4->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
+    pressedOrBlocked = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0;
+    isHeld = gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) == 0;
     changed = 0;
     func_02102c14(2, 4, 0);
     func_02102c14(2, 5, 0);
@@ -302,14 +302,14 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
         quantityText.mTens = quantity / 0xa % 0xa + 0x30;
         quantityText.mOnes = quantity % 0xa + 0x30;
         quantityText.mEnd = sound;
-        func_020f1d00(sound, scene->mTextBoxes[3].mCell);
-        func_020f1a44(sound, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
-                      scene->mTextBoxes[3].mLabel, &quantityText, 7);
+        ClearTextBoxByKey(sound, scene->mTextBoxes[3].mCell);
+        PrintTextBoxFixedPitch(sound, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[3].mCell,
+                               scene->mTextBoxes[3].mLabel, &quantityText, 7);
         price = func_0209b034(item, scene->mShopParams.mShopKind);
         func_0209ac14(priceText, 0xc, price * scene->mQuantity);
-        func_020f1d00(sound, scene->mTextBoxes[2].mCell);
-        func_020f1a44(sound, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
-                      scene->mTextBoxes[2].mLabel, priceText, 7);
+        ClearTextBoxByKey(sound, scene->mTextBoxes[2].mCell);
+        PrintTextBoxFixedPitch(sound, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
+                               scene->mTextBoxes[2].mLabel, priceText, 7);
         switch (scene->mRepeatStep) {
             case SHOP_REPEAT_NONE:
                 break;
@@ -536,9 +536,9 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(value, fileNames->mBgNclrName, fileNames->mBgNcgrName, "", fileNames->mBgNscrName);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(value, fileNames->mBgNclrName, fileNames->mBgNcgrName, "", fileNames->mBgNscrName);
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     shopKind = params->mShopKind;
     switch (shopKind) {
         case 0:
@@ -598,14 +598,14 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     if (bgNames != NULL) {
         func_020ff1b4(bgArchive);
         screenName = bgNames->mNscrName;
-        func_020ed370(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
+        LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
     if (params->mShopKind != 4) {
-        func_020ed59c(2, 0, 3);
+        SetConsoleMessageFile(2, 0, 3);
     }
-    func_020ed59c(2, 1, 8);
+    SetConsoleMessageFile(2, 1, 8);
     scene->mMoney = func_020cef48();
-    func_020f2774();
+    ResetTextBoxes();
     if (*singleItem == 0) {
         InitShopDetailQuantity(scene, nceData, cellLayout, labelLayout);
     } else {
@@ -613,8 +613,8 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     }
     fileKind = params->mShopKind;
     messageFile = fileKind == 3 || fileKind == 4;
-    func_020f1ba4(0, labelLayout, scene->mTextBoxes[0].mCell, scene->mTextBoxes[0].mLabel,
-                  func_020ed624(2, messageFile, item->mUnk_06, 0));
+    PrintTextBox(0, labelLayout, scene->mTextBoxes[0].mCell, scene->mTextBoxes[0].mLabel,
+                 CopyConsoleMessage(2, messageFile, item->mMessageId, 0));
     if (params->mShopKind == 4) {
         struct Unk0213d2e0 messageIds = {
             {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
@@ -626,17 +626,17 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
             data_02159e30->mUnk_24, messageIds.mUnk_00[v30][func_020280f0(dog)],
             (((struct DogMessageVariants *) variants)->mVariants[((struct DogMessageVariants *) variants)->mDogIndex]));
     } else {
-        infoText = func_020ed624(2, messageFile, item->mUnk_06, 1);
+        infoText = CopyConsoleMessage(2, messageFile, item->mMessageId, 1);
     }
-    func_020f1ba4(0, labelLayout, scene->mTextBoxes[1].mCell, scene->mTextBoxes[1].mLabel, infoText);
+    PrintTextBox(0, labelLayout, scene->mTextBoxes[1].mCell, scene->mTextBoxes[1].mLabel, infoText);
     value = func_0209b034(item, scene->mShopParams.mShopKind);
     {
         u16 priceText[12];
 
         func_0209ac14(priceText, 0xc, value * scene->mQuantity);
-        func_020f1d00(0, scene->mTextBoxes[2].mCell);
-        func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
-                      scene->mTextBoxes[2].mLabel, priceText, 7);
+        ClearTextBoxByKey(0, scene->mTextBoxes[2].mCell);
+        PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, scene->mTextBoxes[2].mCell,
+                               scene->mTextBoxes[2].mLabel, priceText, 7);
     }
     labelKind = params->mShopKind;
     switch (labelKind) {
@@ -652,8 +652,8 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     }
     labelText = func_020cbbe8(data_02159e30->mUnk_24, messageId, 0);
     otherLabelText = func_020cbbe8(data_02159e30->mUnk_24, 0xca, 1);
-    func_020f1ba4(0, labelLayout, scene->mTextBoxes[6].mCell, scene->mTextBoxes[6].mLabel, labelText);
-    func_020f1ba4(0, labelLayout, scene->mTextBoxes[7].mCell, scene->mTextBoxes[7].mLabel, otherLabelText);
+    PrintTextBox(0, labelLayout, scene->mTextBoxes[6].mCell, scene->mTextBoxes[6].mLabel, labelText);
+    PrintTextBox(0, labelLayout, scene->mTextBoxes[7].mCell, scene->mTextBoxes[7].mLabel, otherLabelText);
     shownKind = params->mShopKind;
     if (shownKind != 4 && shownKind != 3) {
         RequestItemView3dItem(params->mItemKind & 0xff, (u16) params->mItemId);
@@ -674,7 +674,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     func_02102c14(2, buttonCell, isBlocked);
     func_020f9a28();
     ShowMoneyCounter();
-    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
+    gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
 void NopUpdateShopDetailScene(void) {}

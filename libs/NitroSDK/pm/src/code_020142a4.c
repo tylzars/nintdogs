@@ -1803,8 +1803,8 @@ void func_0201d370(struct DogObject *a0) {
     func_02026c14(a0);
     func_02025538(a0);
     v1 = -1;
-    if (data_02159eb4->mScene == 0x1d) {
-        v1 = GetHotelSelectSceneWork(data_02159eb4)->mPickSource;
+    if (gConsole->mScene == 0x1d) {
+        v1 = GetHotelSelectSceneWork(gConsole)->mPickSource;
     }
     switch (v1) {
         default:

@@ -28,74 +28,74 @@
 #include "screen_data_unpack.h"
 #include "registers.h"
 
-struct SceneHandlers data_0214480c = {0,
-                                      'TEM_',
-                                      '2D_I',
-                                      func_020ed254,
-                                      func_020ed248,
-                                      func_020ed250,
-                                      func_020ed24c,
-                                      func_020ed244,
-                                      (s32(*)()) func_020ed240,
-                                      func_020ed23c,
-                                      func_020ed208,
-                                      func_020ed204,
-                                      func_020ed1e8};
+struct SceneHandlers gItem2DSceneHandlers = {0,
+                                             'TEM_',
+                                             '2D_I',
+                                             Init2DItemScene,
+                                             NopUpdateDefaultScene,
+                                             NopSetupDefaultSceneMain,
+                                             NopUpdateDefaultSceneMain,
+                                             NopDefaultSceneBeforeTransfer,
+                                             (s32(*)()) NopDefaultSceneAfterTransfer,
+                                             NopSetupDefaultSceneEnter,
+                                             UpdateDefaultSceneEnter,
+                                             NopSetupDefaultSceneLeave,
+                                             UpdateDefaultSceneLeave};
 
-struct SceneHandlers data_021447d8 = {0,
-                                      '----',
-                                      'NULL',
-                                      func_020ed270,
-                                      func_020ed248,
-                                      func_020ed250,
-                                      func_020ed24c,
-                                      func_020ed244,
-                                      (s32(*)()) func_020ed240,
-                                      func_020ed23c,
-                                      func_020ed208,
-                                      func_020ed204,
-                                      func_020ed1e8};
+struct SceneHandlers gNullSceneHandlers = {0,
+                                           '----',
+                                           'NULL',
+                                           NopInitDefaultScene,
+                                           NopUpdateDefaultScene,
+                                           NopSetupDefaultSceneMain,
+                                           NopUpdateDefaultSceneMain,
+                                           NopDefaultSceneBeforeTransfer,
+                                           (s32(*)()) NopDefaultSceneAfterTransfer,
+                                           NopSetupDefaultSceneEnter,
+                                           UpdateDefaultSceneEnter,
+                                           NopSetupDefaultSceneLeave,
+                                           UpdateDefaultSceneLeave};
 
-struct SceneHandlers data_02144840 = {0,
-                                      '****',
-                                      'IDLE',
-                                      func_020ed270,
-                                      func_020ed248,
-                                      func_020ed250,
-                                      func_020ed24c,
-                                      func_020ed244,
-                                      (s32(*)()) func_020ed240,
-                                      func_020ed23c,
-                                      func_020ed208,
-                                      func_020ed204,
-                                      func_020ed1e8};
+struct SceneHandlers gIdleSceneHandlers = {0,
+                                           '****',
+                                           'IDLE',
+                                           NopInitDefaultScene,
+                                           NopUpdateDefaultScene,
+                                           NopSetupDefaultSceneMain,
+                                           NopUpdateDefaultSceneMain,
+                                           NopDefaultSceneBeforeTransfer,
+                                           (s32(*)()) NopDefaultSceneAfterTransfer,
+                                           NopSetupDefaultSceneEnter,
+                                           UpdateDefaultSceneEnter,
+                                           NopSetupDefaultSceneLeave,
+                                           UpdateDefaultSceneLeave};
 
-void func_020ed270(void) {}
+void NopInitDefaultScene(void) {}
 
-void func_020ed254(void) {
-    data_02159eb4->mKeep.mOtherButtonsHidden = 0;
+void Init2DItemScene(void) {
+    gConsole->mKeep.mOtherButtonsHidden = 0;
 }
 
-void func_020ed250(void) {}
+void NopSetupDefaultSceneMain(void) {}
 
-void func_020ed24c(void) {}
+void NopUpdateDefaultSceneMain(void) {}
 
-void func_020ed248(void) {}
+void NopUpdateDefaultScene(void) {}
 
-void func_020ed244(void) {}
+void NopDefaultSceneBeforeTransfer(void) {}
 
-void func_020ed240(void) {}
+void NopDefaultSceneAfterTransfer(void) {}
 
-void func_020ed23c(void) {}
+void NopSetupDefaultSceneEnter(void) {}
 
-void func_020ed208(void) {
-    data_02159eb4->mState = 0x2;
-    data_02159eb4->mSetupMainPending = 1;
-    data_02159eb4->mUnk_4864 = 1;
+void UpdateDefaultSceneEnter(void) {
+    gConsole->mState = 0x2;
+    gConsole->mSetupMainPending = 1;
+    gConsole->mUnk_4864 = 1;
 }
 
-void func_020ed204(void) {}
+void NopSetupDefaultSceneLeave(void) {}
 
-void func_020ed1e8(void) {
-    data_02159eb4->mLeaveDone = 1;
+void UpdateDefaultSceneLeave(void) {
+    gConsole->mLeaveDone = 1;
 }

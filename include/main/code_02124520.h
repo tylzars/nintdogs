@@ -6,6 +6,6 @@ struct BestRecordsScene;
 struct SceneHandlers;
 
 extern const u8 gBestRecordsCellIds[];
-extern struct SceneHandlers data_0214bcbc;
+extern struct SceneHandlers gBestRecordsSceneHandlers;
 
 void InitBestRecordsScene(struct BestRecordsScene *scene);

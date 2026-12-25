@@ -38,7 +38,7 @@ void func_02100c38(s32 a0, s32 a1) {
     u16 b16[18];
 
     v1 = a1;
-    v2 = (struct Unk020ffcb4 *) data_02159eb4->mSceneWork;
+    v2 = (struct Unk020ffcb4 *) gConsole->mSceneWork;
     v3 = 0;
     func_021013cc((struct Unk02101258B *) b16, a0);
     if (v1 < 0 || v1 >= 0x46) {
@@ -46,7 +46,7 @@ void func_02100c38(s32 a0, s32 a1) {
     }
     v4 = &v2->mUnk_94[v1];
     func_02101258(v2, (struct Unk02101258B *) b16, v4);
-    func_020ff75c(5, 2, b16[0], v4->mUnk_08, a0);
+    func_020ff75c(5, 2, b16[0], v4->mIconName, a0);
     v6 = v4->mId;
     for (v5 = 0; v5 < 3; v5++) {
         v3 += v6 == v2->mUnk_954[v5] ? 1 : 0;

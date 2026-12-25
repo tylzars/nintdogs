@@ -83,7 +83,7 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, Layout
     s32 v6;
     s32 v4;
     s32 v7;
-    struct Unk02102d24W *v9;
+    struct ObjRecord *v9;
 
     v2 = GetLayoutEntry(a0, a4);
     v3 = v2->mUnk_00;
@@ -100,7 +100,7 @@ s32 func_020fc0ec(Unk02085d14 *a0, struct Unk02006cb4 *a1, LayoutAxis a2, Layout
     v9 = GetLayoutEntryFirstRecord(a0, a4);
     for (v10 = 0; v10 < v8; v10++, v9++) {
         b4 = *(struct Unk020fc0ecW *) v9;
-        b4.mUnk_04 = (b4.mUnk_04 & ~0x3ff) | (v9->mUnk_08 + a5);
+        b4.mUnk_04 = (b4.mUnk_04 & ~0x3ff) | (v9->mCharIndex + a5);
         b4.mUnk_04 = (b4.mUnk_04 & ~0xc00) | a6 << 0xa;
         b4.mUnk_02 += v6;
         b4.mUnk_00 += v7;
@@ -200,16 +200,16 @@ void func_020fbcb0(s32 a0, struct Unk020fbcb0 *a1) {
     }
     switch (v1) {
         case 1:
-            func_020ed370(0, "/dc_end.NCLR", "/dc_end_1st.NCGR", "/dc_end_1st_1.NSCR", "/dc_end_1st_2.NSCR");
+            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_1st.NCGR", "/dc_end_1st_1.NSCR", "/dc_end_1st_2.NSCR");
             return;
         case 2:
-            func_020ed370(0, "/dc_end.NCLR", "/dc_end_2nd.NCGR", "/dc_end_2nd_1.NSCR", "/dc_end_2nd_2.NSCR");
+            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_2nd.NCGR", "/dc_end_2nd_1.NSCR", "/dc_end_2nd_2.NSCR");
             return;
         case 3:
-            func_020ed370(0, "/dc_end.NCLR", "/dc_end_3rd.NCGR", "/dc_end_3rd_1.NSCR", "/dc_end_3rd_2.NSCR");
+            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_3rd.NCGR", "/dc_end_3rd_1.NSCR", "/dc_end_3rd_2.NSCR");
             return;
         case 4:
-            func_020ed370(0, "/dc_end.NCLR", "/dc_end_4.NCGR", "/dc_end_4.NSCR", "/dc_end_4.NSCR");
+            LoadConsoleMainBg(0, "/dc_end.NCLR", "/dc_end_4.NCGR", "/dc_end_4.NSCR", "/dc_end_4.NSCR");
             return;
         case 0:
         default:

@@ -36,12 +36,12 @@
 #include "texture_pattern_anim_lookup.h"
 #include "code_020742bc.h"
 
-s32 func_020cacf0(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+s32 func_020cacf0(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32)) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, 0);
 }
 
-s32 func_020cac88(struct Unk020cb784Z *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+s32 func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
 }

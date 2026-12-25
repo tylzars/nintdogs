@@ -5,23 +5,24 @@
 #include "code_02085d14.h"
 
 struct Unk020fbde0;
-struct Unk020f1e64;
-struct Unk020f240c_108;
-struct Unk020f240c_109;
+struct TextBox;
+struct LayoutEntrySize;
+struct ObjShapeSize;
 struct TextBoxPool;
 struct Unk02085e88;
 struct Unk02086528;
 
-struct Unk020f240c_108 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01;
+struct LayoutEntrySize {
+    /* 0 */ u8 mWidth;
+    /* 1 */ u8 mHeight;
 };
 
-struct Unk020f240c_109 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct ObjShapeSize {
+    /* 0 */ u16 mWidth;
+    /* 2 */ u16 mHeight;
 };
 
-extern struct Unk020f240c_109 data_02144ca0[];
+extern struct ObjShapeSize gObjShapeSizes[];
 
-void func_020f240c(struct Unk020f1e64 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4, s32 a5);
+void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct Unk020fbde0 *cellLayout, s32 cellEntry, s32 layer,
+                    s32 vramBase);

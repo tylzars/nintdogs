@@ -5,4 +5,4 @@
 #include "code_0209b8b4.h"
 #include "screen_data_unpack.h"
 
-u16 *func_020ed0ac(s32 a0, s32 a1);
+u16 *GetTextInsertPlaceholder(s32 code, s32 a1);

@@ -172,7 +172,7 @@ void func_0210af98(struct Unk0210b1a4 *a0) {
     if ((u16) (gKeyState.mPressed & 1) == 0) {
         return;
     }
-    func_020d2c64(7, a0->mUnk_08, a0->mUnk_0a, func_020ed0ac, 0);
+    func_020d2c64(7, a0->mUnk_08, a0->mUnk_0a, GetTextInsertPlaceholder, 0);
 }
 
 void func_0210af94(void) {}
@@ -186,7 +186,7 @@ void func_0210af54(struct Unk0210b1a4 *a0) {
     if (a0->mUnk_00 <= 0x14) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void func_0210af48(struct Unk0210b1a4 *a0) {
@@ -196,7 +196,7 @@ void func_0210af48(struct Unk0210b1a4 *a0) {
 void func_0210af18(struct Unk0210b1a4 *a0) {
     a0->mUnk_00 = a0->mUnk_00 + 1;
     if (a0->mUnk_00 > 0x14) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }
 
@@ -515,7 +515,7 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
             v1 = func_0210a7a4();
             break;
         case 0x30013:
-            func_020ecffc(data_02147958, data_0215a038);
+            FormatDecimal(data_02147958, data_0215a038);
             v1 = data_0215a038;
             break;
         case 0x30000:

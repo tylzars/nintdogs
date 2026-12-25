@@ -99,24 +99,24 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
     func_021034d8(2, labelLayout);
-    func_020ed458(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
-                  "/ht_shopDogColorSelect_bg_00.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_020ed59c(2, 1, 8);
+    LoadConsoleSubBg(0x2a, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
+                     "/ht_shopDogColorSelect_bg_00.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    SetConsoleMessageFile(2, 1, 8);
     {
         struct Unk0209f304T textCells = {{0, 1, 2}};
 
-        func_020f2774();
+        ResetTextBoxes();
         for (boxIndex = 0; boxIndex < 3; boxIndex++) {
             cell = textCells.mUnk_00[boxIndex];
-            func_020f2314(0, nceData, cellLayout, cell, 0);
-            func_020f1d00(0, cell);
+            FindOrCreateObjTextBox(0, nceData, cellLayout, cell, 0);
+            ClearTextBoxByKey(0, cell);
         }
     }
-    func_020f1ba4(0, labelLayout, 0, 0, func_020ed624(2, 1, item->mUnk_06, 0));
-    func_020f1ba4(0, labelLayout, 1, 1, func_020ed624(2, 1, item->mUnk_06, 1));
-    func_020f1ba4(0, labelLayout, 2, 2, func_020ed624(2, 1, 0x238e, 0));
+    PrintTextBox(0, labelLayout, 0, 0, CopyConsoleMessage(2, 1, item->mMessageId, 0));
+    PrintTextBox(0, labelLayout, 1, 1, CopyConsoleMessage(2, 1, item->mMessageId, 1));
+    PrintTextBox(0, labelLayout, 2, 2, CopyConsoleMessage(2, 1, 0x238e, 0));
     ShowDogColorSelectDogs();
     func_02102c14(2, 6, 0);
     func_02102c14(2, 7, 0);
@@ -149,7 +149,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
     dogIndex = &scene->mDogIndex;
     switch (state) {
         case 0:
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mState = 3;
                 keptTouchY = gTouchState.mY;
@@ -224,7 +224,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             func_020a5c0c(*dogIndex);
             return;
         case 3:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             RequestShopScene(4);
@@ -255,7 +255,7 @@ void NopDogColorSelectSceneAfterTransfer(void) {}
 void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene) {
     s32 prevScene;
 
-    prevScene = data_02159eb4->mPrevScene;
+    prevScene = gConsole->mPrevScene;
     switch (prevScene) {
         default:
             return;
@@ -276,12 +276,12 @@ void UpdateDogColorSelectSceneEnter(void) {
     if (func_020039e4() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
     func_02101fd8();
 }
 
 void SetupDogColorSelectSceneLeave(void) {
-    if (data_02159eb4->mNextScene != 0x17) {
+    if (gConsole->mNextScene != 0x17) {
         return;
     }
     func_02003c48(0xa);
@@ -290,7 +290,7 @@ void SetupDogColorSelectSceneLeave(void) {
 void UpdateDogColorSelectSceneLeave(void) {
     struct Console *console;
 
-    console = data_02159eb4;
+    console = gConsole;
     if (console->mFadeLevel != 0) {
         return;
     }
@@ -300,7 +300,7 @@ void UpdateDogColorSelectSceneLeave(void) {
         }
         func_020d61fc();
         func_020a5bf0();
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     } else {
         console->mLeaveDone = 1;
     }
@@ -310,8 +310,8 @@ static inline struct ShopScene *GetShopScene(struct Console *console) {
     return (struct ShopScene *) console->mSceneWork;
 }
 
-struct Unk02102d24W *DrawShopRow(s32 slot, s32 itemIndex) {
-    struct Console *console = data_02159eb4;
+struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
+    struct Console *console = gConsole;
     struct ShopScene *sceneData = GetShopScene(console);
     struct Unk0209d824 *params = &console->mShopParams;
     u16 iconCell = slot + 0x1b;
@@ -340,13 +340,13 @@ struct Unk02102d24W *DrawShopRow(s32 slot, s32 itemIndex) {
     }
     item = &sceneData->mItems[index];
     shopKind = params->mUnk_00;
-    nameText =
-        shopKind == 3 || shopKind == 4 ? func_020ed624(2, 1, item->mUnk_06, 0) : func_020ed624(2, 0, item->mUnk_06, 0);
-    func_020f1d00(0, nameCell);
-    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
+    nameText = shopKind == 3 || shopKind == 4 ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
+                                              : CopyConsoleMessage(2, 0, item->mMessageId, 0);
+    ClearTextBoxByKey(0, nameCell);
+    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
     func_0209ac14(priceText, 0xc, func_0209b034(item, params->mUnk_00));
-    func_020f1d00(0, priceCell);
-    func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, priceCell, priceLabel, priceText, 7);
+    ClearTextBoxByKey(0, priceCell);
+    PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, priceCell, priceLabel, priceText, 7);
     if (params->mUnk_00 == 2) {
         ownedCount = item->mCount;
         if (params->mUnk_04 == 4) {
@@ -366,11 +366,11 @@ struct Unk02102d24W *DrawShopRow(s32 slot, s32 itemIndex) {
         ownedText.mUnk_06 = 0;
         ownedText.mUnk_02 = tens % 0xa + 0x30;
         ownedText.mUnk_04 = ownedCount % 0xa + 0x30;
-        func_020f1a44(0, func_02103290(2), nameCell, ownedLabel, &ownedText, 7);
+        PrintTextBoxFixedPitch(0, func_02103290(2), nameCell, ownedLabel, &ownedText, 7);
     }
     rowKind = params->mUnk_00;
     if (rowKind == 3) {
-        return (struct Unk02102d24W *) rowKind;
+        return (struct ObjRecord *) rowKind;
     }
     if (rowKind == 4) {
         return func_020ff5e8(2, dogIconCell, func_02102cd0(2, dogIconCell), sceneData->mDogIcons[itemIndex].mCellLayout,
@@ -401,5 +401,5 @@ struct Unk02102d24W *DrawShopRow(s32 slot, s32 itemIndex) {
             iconSet = 7;
             break;
     }
-    return func_020ff75c(iconSet, 2, iconCell, item->mUnk_08, slot + 8);
+    return func_020ff75c(iconSet, 2, iconCell, item->mIconName, slot + 8);
 }

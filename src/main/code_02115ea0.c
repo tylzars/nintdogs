@@ -116,7 +116,7 @@ void func_02115ea0(struct ItemObject *a0) {
 
     v1 = func_02044980(a0->mStatus.mUnk_10);
     v2 = a0->mWork;
-    if (data_02159eb4->mKeepPress == 1 || data_02159eb4->mKeepPress == 4) {
+    if (gConsole->mKeepPress == 1 || gConsole->mKeepPress == 4) {
         v2->mUnk_5c = 1;
         if (a0->mStatus.mKind == 0x64) {
             func_020d2c38();

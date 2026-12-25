@@ -43,7 +43,7 @@
 
 void SetupHomeClockSceneMain(struct HomeClockScene *frames) {
     frames->mStateFrames = 0;
-    if (data_02159eb4->mMode != 3) {
+    if (gConsole->mMode != 3) {
         return;
     }
     func_020fb044(8);
@@ -67,7 +67,7 @@ void UpdateHomeClockSceneEnter(struct HomeClockScene *frames) {
     if (frames->mStateFrames <= 0xa) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void SetupHomeClockSceneLeave(struct HomeClockScene *frames) {
@@ -77,6 +77,6 @@ void SetupHomeClockSceneLeave(struct HomeClockScene *frames) {
 void UpdateHomeClockSceneLeave(struct HomeClockScene *frames) {
     frames->mStateFrames = frames->mStateFrames + 1;
     if (frames->mStateFrames > 0xa) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }

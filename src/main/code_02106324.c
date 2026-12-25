@@ -114,7 +114,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
 
     unlock = &homeScene->mStatus;
     func_020ff1b4(0x1b);
-    if (data_02159eb4->mMode == 3) {
+    if (gConsole->mMode == 3) {
         func_020ff1b4(0x1a);
     }
     rects = func_020ff0dc(0x1b, "/home.bnbl");
@@ -127,15 +127,15 @@ void InitHomeScene(struct HomeScene *homeScene) {
     func_0210334c(2, objBank);
     func_021032f0(2, palette);
     func_021034d8(2, labels);
-    system = data_02159eb4;
+    system = gConsole;
     if (system->mPrevScene == 0x22) {
         system->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+        gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     } else {
         system->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+        gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     }
-    func_020ed458(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
+    LoadConsoleSubBg(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     func_02102608(2, 2);
     count = 0;
     homeScene->mStateFrames = count;
@@ -152,7 +152,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     unlock->mUnlockLevel = func_020ce6b4();
     homeScene->mWindowResetPending = 1;
     InitHomeButtons(homeScene);
-    func_020f2774();
+    ResetTextBoxes();
     v11 = func_021032b0(2);
     v12 = func_021032d0(2);
     v14 = func_02103290(2);
@@ -161,9 +161,9 @@ void InitHomeScene(struct HomeScene *homeScene) {
     v16 = 0;
     v17 = 0;
     do {
-        v18 = func_020f2314(v15, v11, v12, v13 + 0x17, data_02159eb4->mUnk_4844);
-        func_020f2664(v18, v16);
-        func_020f2254(v17, v18, 0xe);
+        v18 = FindOrCreateObjTextBox(v15, v11, v12, v13 + 0x17, gConsole->mUnk_4844);
+        FillObjTextBox(v18, v16);
+        SetObjTextBoxPalette(v17, v18, 0xe);
         v13++;
     } while (v13 < 3);
     v13 = 0;
@@ -175,11 +175,11 @@ void InitHomeScene(struct HomeScene *homeScene) {
         if (v23 != 0 && (v24 = func_020280e4(v23)) != 0) {
             v25 = func_0202816c(v23);
             if (v25->mUnk_640.mUnk_00 == 0xffff && v25->mUnk_640.mUnk_04 == 0xffff) {
-                func_020f1ba4(v22, v14, v13 + 0x17, v13 + 3, v24);
+                PrintTextBox(v22, v14, v13 + 0x17, v13 + 3, v24);
             } else if (func_020d0298(v25) != 0) {
-                func_020f1ba4(v21, v14, v13 + 0x17, v13, v24);
+                PrintTextBox(v21, v14, v13 + 0x17, v13, v24);
             } else {
-                func_020f1ba4(v20, v14, v13 + 0x17, v13 + 6, v24);
+                PrintTextBox(v20, v14, v13 + 0x17, v13 + 6, v24);
             }
         }
         v13++;
@@ -231,7 +231,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     } while (v26 < 3);
     ResetKeepButtons();
     HideMoneyCounter();
-    if (data_02159eb4->mMode != 0) {
+    if (gConsole->mMode != 0) {
         return;
     }
     v33 = unlock->mUnlockLevel;
@@ -240,19 +240,19 @@ void InitHomeScene(struct HomeScene *homeScene) {
             return;
         case 0:
             SetButtonVisible(&homeScene->mUnk_18, 0);
-            data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+            gConsole->mKeep.mOtherButtonsHidden = 1;
             func_02102c14(2, 0x11, 0);
             SetButtonVisible(&homeScene->mUnk_54, 0);
             return;
         case 1:
             SetButtonVisible(&homeScene->mUnk_18, 1);
-            data_02159eb4->mKeep.mOtherButtonsHidden = 1;
+            gConsole->mKeep.mOtherButtonsHidden = 1;
             func_02102c14(2, 0x11, 0);
             SetButtonVisible(&homeScene->mUnk_54, 0);
             return;
         case 2:
             SetButtonVisible(&homeScene->mUnk_18, 1);
-            data_02159eb4->mKeep.mOtherButtonsHidden = 0;
+            gConsole->mKeep.mOtherButtonsHidden = 0;
             func_02102c14(2, 0x11, 1);
             SetButtonVisible(&homeScene->mUnk_54, 1);
             return;

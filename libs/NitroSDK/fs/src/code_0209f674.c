@@ -95,7 +95,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             if (isSliding != 0) {
                 return;
             }
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mState = 2;
                 return;
@@ -160,7 +160,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             RequestRecycleShopScene(scene->mItemGroup);
             return;
         case 2:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             func_0208920c(0x1e);
@@ -174,21 +174,21 @@ void NopRecycleGroupSceneBeforeTransfer(void) {}
 void NopRecycleGroupSceneAfterTransfer(void) {}
 
 void SetupRecycleGroupSceneEnter(struct RecycleGroupScene *scene) {
-    if (data_02159eb4->mPrevScene != 0x17) {
+    if (gConsole->mPrevScene != 0x17) {
         return;
     }
     func_02102030(0x14, scene->mTouchX, scene->mTouchY);
 }
 
 void UpdateRecycleGroupSceneEnter(void) {
-    if (data_02159eb4->mPrevScene == 0x17) {
+    if (gConsole->mPrevScene == 0x17) {
         if (func_02101ff4() == 0) {
             return;
         }
-        func_020edc34();
+        FinishConsoleSceneEnter();
         func_02101fd8();
     } else {
-        func_020edc34();
+        FinishConsoleSceneEnter();
     }
 }
 
@@ -200,7 +200,7 @@ void SetupRecycleGroupSceneLeave(struct RecycleGroupScene *scene) {
 void UpdateRecycleGroupSceneLeave(void) {
     struct Console *console;
 
-    console = data_02159eb4;
+    console = gConsole;
     if (console->mFadeLevel == 0) {
         console->mLeaveDone = 1;
     }

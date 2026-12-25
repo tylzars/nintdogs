@@ -29,14 +29,14 @@ void UpdateOwnerIconSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupOwnerIconSceneLeave(void) {}
 
-void UpdateOwnerIconSceneLeave(struct Unk0211ffc0Y *scene) {
-    if (scene->mUnk_70 == 0) {
-        func_020cf134(&scene->mUnk_74);
+void UpdateOwnerIconSceneLeave(struct OwnerIconScene *scene) {
+    if (scene->mExitButtonIndex == 0) {
+        func_020cf134(&scene->mProfile);
     }
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

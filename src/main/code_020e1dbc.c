@@ -241,7 +241,7 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
         default:
             return;
         case 0:
-            if (data_02159eb4->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == 1) {
                 a0->mUnk_6c = -2;
                 a0->mUnk_2e = 2;
                 a0->mUnk_30 = 0;

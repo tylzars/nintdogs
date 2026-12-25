@@ -97,7 +97,7 @@ void func_020eaef0(struct Unk0203b934_108 *a0) {
     v1 = a0->mUnk_2e;
     switch (v1) {
         case 0:
-            if (data_02159eb4->mScene != 0x26) {
+            if (gConsole->mScene != 0x26) {
                 return;
             }
             func_020dec84(a0);

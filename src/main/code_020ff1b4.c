@@ -110,13 +110,13 @@ char *func_020ff880(s32 a0, s32 a1) {
     v1 = 0;
     v2 = func_020ff59c(a0, a1);
     if (v2) {
-        v1 = v2->mUnk_08;
+        v1 = v2->mIconName;
     }
     return v1;
 }
 
-struct Unk02102d24W *func_020ff788(s32 a0, s32 a1, s32 a2, char *a3, s32 a4, s32 a5, s32 a6) {
-    struct Unk02102d24W *v1;
+struct ObjRecord *func_020ff788(s32 a0, s32 a1, s32 a2, char *a3, s32 a4, s32 a5, s32 a6) {
+    struct ObjRecord *v1;
     NNSG2dBinaryFileHeader *v2;
     void *v3;
     NNSG2dBinaryFileHeader *v4;
@@ -133,17 +133,17 @@ struct Unk02102d24W *func_020ff788(s32 a0, s32 a1, s32 a2, char *a3, s32 a4, s32
     v4 = func_020ff0dc(a0, b144);
     if (v2 != 0 && v3 != 0 && v4 != 0) {
         func_020ff5e8(a1, a2, a4, v2, v3, func_02006b68(v4), (u16) a5, (u16) a6);
-        v1 = (struct Unk02102d24W *) 1;
+        v1 = (struct ObjRecord *) 1;
     }
     return v1;
 }
 
-struct Unk02102d24W *func_020ff75c(s32 a0, s32 a1, s32 a2, char *a3, s32 a4) {
+struct ObjRecord *func_020ff75c(s32 a0, s32 a1, s32 a2, char *a3, s32 a4) {
     return func_020ff788(a0, a1, a2, a3, a4, 0, 0);
 }
 
-struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
-                                   NNSG2dPaletteData *a5, u16 a6, s32 a7) {
+struct ObjRecord *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeader *a3, Unk02085d14 *a4,
+                                NNSG2dPaletteData *a5, u16 a6, s32 a7) {
     struct IconSlot *v4;
     struct CellLayer *v1;
     s32 v3;
@@ -158,7 +158,7 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     struct Unk020ff5e8Z *v8;
     struct Unk020fbe04B *v14;
 
-    v1 = &data_02159eb4->mLayers[a0];
+    v1 = &gConsole->mLayers[a0];
     v2 = v1->mIcons;
     v3 = 0;
     do {
@@ -174,7 +174,7 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     v6 = v5->mUnk_04;
     v4->mTransferPending = 1;
     v7 = (u8 *) GetLayoutObjData(a4);
-    v4->mChars = v7 + (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(a4, v6))->mUnk_08 << 7);
+    v4->mChars = v7 + (((struct ObjRecord *) GetLayoutEntryFirstRecord(a4, v6))->mCharIndex << 7);
     v4->mUnk_08 = a3;
     v4->mUnk_0c = a4;
     v4->mPalette = a5->mRawData + (a7 << 5);
@@ -190,7 +190,7 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     v4->mPaletteIndex = a2;
     v14 = &v1->mCellLayout->mUnk_08[a1];
     data_0215a02c = v14;
-    v4->mCharIndex = ((struct Unk02102d24W *) GetLayoutEntryFirstRecord(v1->mImages, v14->mUnk_04))->mUnk_08;
+    v4->mCharIndex = ((struct ObjRecord *) GetLayoutEntryFirstRecord(v1->mImages, v14->mUnk_04))->mCharIndex;
     return func_02102d24(a0, a1, a2);
 }
 
@@ -283,7 +283,7 @@ void func_020ff3ac(struct Console *a0, struct Unk0207d42cB **a1) {
     data_0215a028 = a0;
     MIi_CpuClear16(b0, a0, 0xa8);
     v2 = 0x19000;
-    v3 = data_02159eb4->mMode;
+    v3 = gConsole->mMode;
     if (v3 != 9) {
         if (v3 == 0xa) {
             v2 = 0x1b800;
@@ -349,7 +349,7 @@ void *func_020ff1b4(s32 a0) {
     FSArchive *v7;
     char b0[68];
 
-    v1 = data_02146044;
+    v1 = gConsoleArchiveNames;
     for (v2 = 0; v2 < 0x49; v2++, v1++) {
         if (a0 == v1->mUnk_00) {
             snprintf(b0, 0x40, "/2D/%s.narc", v1->mUnk_04);

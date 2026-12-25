@@ -42,34 +42,34 @@
 struct ItemView3d *gItemView3d = NULL;
 
 void SetupOptionTopSceneEnter(void) {
-    if (data_02159eb4->mPrevScene != 5) {
+    if (gConsole->mPrevScene != 5) {
         return;
     }
     func_02003d80(0x14);
 }
 
 void UpdateOptionTopSceneEnter(void) {
-    if (data_02159eb4->mPrevScene == 5) {
+    if (gConsole->mPrevScene == 5) {
         if (func_020039c8() != 0) {
             return;
         }
-        func_020edc34();
+        FinishConsoleSceneEnter();
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupOptionTopSceneLeave(void) {}
 
-void UpdateOptionTopSceneLeave(struct Unk0211ae3c *scene) {
+void UpdateOptionTopSceneLeave(struct OptionTopScene *scene) {
     if (scene->mSavedChoice == -1) {
         if (!func_02003a34()) {
             return;
         }
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
         return;
     }
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }
 
 BOOL IsItemView3dCreated(void) {

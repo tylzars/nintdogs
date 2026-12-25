@@ -59,26 +59,26 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_02121014.h"
 
-struct SceneHandlers data_0214b8d8 = {0,
-                                      'rthD',
-                                      'OpBi',
-                                      InitOptionBirthScene,
-                                      NopUpdateOptionBirthScene,
-                                      NopSetupOptionBirthSceneMain,
-                                      UpdateOptionBirthSceneMain,
-                                      OptionBirthSceneBeforeTransfer,
-                                      (s32(*)()) NopOptionBirthSceneAfterTransfer,
-                                      SetupOptionBirthSceneEnter,
-                                      UpdateOptionBirthSceneEnter,
-                                      NopSetupOptionBirthSceneLeave,
-                                      UpdateOptionBirthSceneLeave};
+struct SceneHandlers gOptionBirthSceneHandlers = {0,
+                                                  'rthD',
+                                                  'OpBi',
+                                                  InitOptionBirthScene,
+                                                  NopUpdateOptionBirthScene,
+                                                  NopSetupOptionBirthSceneMain,
+                                                  UpdateOptionBirthSceneMain,
+                                                  OptionBirthSceneBeforeTransfer,
+                                                  (s32(*)()) NopOptionBirthSceneAfterTransfer,
+                                                  SetupOptionBirthSceneEnter,
+                                                  UpdateOptionBirthSceneEnter,
+                                                  NopSetupOptionBirthSceneLeave,
+                                                  UpdateOptionBirthSceneLeave};
 
 void OptionBirthSceneBeforeTransfer(struct OptionBirthScene *scene) {
     s32 state;
     s32 alpha;
     s32 windowState;
 
-    if (data_02159eb4->mState == 1) {
+    if (gConsole->mState == 1) {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x1200;
     } else {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x1200;
@@ -111,7 +111,7 @@ void UpdateOptionBirthSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupOptionBirthSceneLeave(void) {}
@@ -120,5 +120,5 @@ void UpdateOptionBirthSceneLeave(struct OptionBirthScene *scene) {
     if (scene->mExitButtonIndex == 0) {
         func_020cf134(&scene->mProfile);
     }
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

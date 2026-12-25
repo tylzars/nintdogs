@@ -51,7 +51,7 @@
 #include "main/code_02107b64.h"
 #include "vram_transfer_queue.h"
 
-void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
+void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     NNSG2dBinaryFileHeader *buttonRects;
     void *buttonLayout;
     void *buttonImages;
@@ -104,7 +104,7 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
     func_020cf170(&scene->mProfile);
     scene->mRequest.mSavedChoice = -2;
     func_020ff1b4(0x13);
-    func_020c6c18(func_020ff0ac(), scene->mProfile.mUnk_58B, &scene->mUnk_17c);
+    func_020c6c18(func_020ff0ac(), scene->mProfile.mUnk_58B, &scene->mIconImage);
     buttonRects = func_020ff0dc(0x13, "/ownerInfo.bnbl");
     buttonLayout = func_020ff0dc(0x13, "/ownerInfo.bncl");
     buttonImages = func_020ff0dc(0x13, "/fs_ownerInfo_obj.nce.bncd");
@@ -114,7 +114,7 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
-    func_020f2774();
+    ResetTextBoxes();
     dogCount = 0;
     {
         s8 dogSlots[3] = {-1, -1, -1};
@@ -139,8 +139,8 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
         zero9 = 0;
         for (box = 0; box < 7; box++) {
             zeroLayer = 0;
-            func_020f2314(zeroLayer, buttonImages, buttonLayout, boxIds[box], zeroLayer);
-            func_020f1d00(zero9, boxIds[box]);
+            FindOrCreateObjTextBox(zeroLayer, buttonImages, buttonLayout, boxIds[box], zeroLayer);
+            ClearTextBoxByKey(zero9, boxIds[box]);
             boxId = boxIds[box];
             switch (boxId) {
                 case 0x10:
@@ -148,15 +148,14 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
                 case 0x12:
                     dog = dogSlots[box];
                     if (dog != -1) {
-                        func_020f1ba4(zero7, labelLayout, boxIds[box], labelIds[box],
-                                      func_020280e4(func_01ffdb08(dog)));
+                        PrintTextBox(zero7, labelLayout, boxIds[box], labelIds[box], func_020280e4(func_01ffdb08(dog)));
                     }
                     break;
                 case 0x13:
-                    func_020f1ba4(zero6, labelLayout, boxId, labelIds[box], scene->mProfile.mUnk_0c);
+                    PrintTextBox(zero6, labelLayout, boxId, labelIds[box], scene->mProfile.mNickName);
                     break;
                 case 0x14:
-                    MIi_CpuCopy16(scene->mProfile.mUnk_22, commentLine, 0x1a);
+                    MIi_CpuCopy16(scene->mProfile.mComment, commentLine, 0x1a);
                     commentLine[13] = newLine;
                     MIi_CpuCopy16(scene->mProfile.mUnk_3c, secondLine, 0x1a);
                     secondFirstChar = secondLine[0];
@@ -164,35 +163,36 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
                     if (secondFirstChar == 0) {
                         commentLine[13] = 0;
                     }
-                    func_020f1ba4(zero5, labelLayout, boxIds[box], labelIds[box], commentLine);
+                    PrintTextBox(zero5, labelLayout, boxIds[box], labelIds[box], commentLine);
                     break;
                 case 0x15:
                     messages = data_02159e30->mUnk_30;
-                    func_020f1ba4(zero4, labelLayout, boxIds[box], labelIds[box],
-                                  func_020cbbe8(messages, func_020ce888(scene->mProfile.mUnk_08) + 0x2f45, zero3));
+                    PrintTextBox(zero4, labelLayout, boxIds[box], labelIds[box],
+                                 func_020cbbe8(messages, func_020ce888(scene->mProfile.mUnk_08) + 0x2f45, zero3));
                     break;
                 case 0x3a:
-                    func_020f1ba4(zero2, labelLayout, boxIds[box], labelIds[box],
-                                  func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, zero1));
+                    PrintTextBox(zero2, labelLayout, boxIds[box], labelIds[box],
+                                 func_020cbbe8(data_02159e30->mUnk_30, 0x2f78, zero1));
                     break;
             }
         }
     }
-    func_020ff5e8(2, 7, 0xa, scene->mUnk_17c.mCellLayout, scene->mUnk_17c.mNceData, scene->mUnk_17c.mPalette, 0, 0);
+    func_020ff5e8(2, 7, 0xa, scene->mIconImage.mCellLayout, scene->mIconImage.mNceData, scene->mIconImage.mPalette, 0,
+                  0);
     markIndex = 0;
     zeroFlag = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         record = func_01ffdb08((s16) dogIndex);
         if (record != NULL) {
             icon = func_020449ac(func_020276f8(record));
-            cellId = data_02131990[markIndex];
+            cellId = gOwnerInfoDogCellIds[markIndex];
             func_020ff5e8(2, cellId, func_02102cd0(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, zeroFlag,
                           zeroFlag);
             markIndex++;
         }
     }
-    func_020ecdcc(&scene->mUnk_90, 2, 0x2d, 0x16, 2, scene->mProfile.mUnk_5a, 1, 0);
-    func_020ecdcc(&scene->mUnk_b8, 2, 0x2d, 0x19, 2, scene->mProfile.mUnk_5b, 1, 0);
+    func_020ecdcc(&scene->mBirthMonthText, 2, 0x2d, 0x16, 2, scene->mProfile.mBirthMonth, 1, 0);
+    func_020ecdcc(&scene->mBirthDayText, 2, 0x2d, 0x19, 2, scene->mProfile.mBirthDay, 1, 0);
     func_020ecdcc(&scene->mUnk_e0, 2, 0x21, 0x1b, 5, scene->mProfile.mUnk_08, 1, 0);
     {
         u8 rectPairs[4][2] = {{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}};
@@ -215,27 +215,27 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
         func_02102c14(2, (u16) cellIndex, hidden);
         cellIndex++;
     } while (cellIndex < 0x43);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
-                  "/fs_option_bg.NSCR");
-    if (data_02159eb4->mPrevScene != 0xf) {
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
+                     "/fs_option_bg.NSCR");
+    if (gConsole->mPrevScene != 0xf) {
         if (request->mShowInfoPage != 0) {
             index = 0;
-            scene->mUnk_00 = index;
+            scene->mState = index;
             scene->mSlideY = index;
-            scene->mUnk_10 = 0x10000;
+            scene->mBlendLevel = 0x10000;
             scene->mIconOffsetX = index;
             scene->mIconOffsetY = index;
             startX = 0;
             startY = 0;
             do {
                 if (index == 0) {
-                    scene->mUnk_1c[index].mX = -0x100000;
+                    scene->mButtonOffsets[index].mX = -0x100000;
                 } else {
-                    scene->mUnk_1c[index].mX = startX;
+                    scene->mButtonOffsets[index].mX = startX;
                 }
-                scene->mUnk_1c[index].mY = startY;
+                scene->mButtonOffsets[index].mY = startY;
                 index++;
             } while (index < 4);
             scene->mPageSlideY = startY;
@@ -244,41 +244,41 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
             scene->mInfoBgLoaded = 1;
             func_02003d80(0x14);
         } else {
-            scene->mUnk_00 = 6;
+            scene->mState = 6;
             rowIndex = 0;
             scene->mSlideY = rowIndex;
-            scene->mUnk_10 = 0x10000;
+            scene->mBlendLevel = 0x10000;
             scene->mIconOffsetX = scene->mIconShiftX;
             scene->mIconOffsetY = scene->mIconShiftY;
             zeroValue = 0;
             do {
-                scene->mUnk_1c[rowIndex].mX = zeroValue;
+                scene->mButtonOffsets[rowIndex].mX = zeroValue;
                 shift = scene->mButtonShiftY[rowIndex];
-                scene->mUnk_1c[rowIndex].mY = shift;
+                scene->mButtonOffsets[rowIndex].mY = shift;
                 rowIndex++;
             } while (rowIndex < 4);
             scene->mPageSlideY = 0x50000;
             scene->mEditButtonSlideX = 0x3c000;
             scene->mEditCellsSlideX = zeroValue;
             scene->mInfoBgLoaded = zeroValue;
-            func_020ed2fc(0x13, "fs_ownerEdit_bg.NSCR", 1);
+            LoadConsoleSubScreenMap(0x13, "fs_ownerEdit_bg.NSCR", 1);
             func_02003d80(0x14);
         }
     } else {
         rowNumber = 0;
-        scene->mUnk_00 = rowNumber;
+        scene->mState = rowNumber;
         scene->mSlideY = 0xb4000;
-        scene->mUnk_10 = rowNumber;
+        scene->mBlendLevel = rowNumber;
         scene->mIconOffsetX = rowNumber;
         scene->mIconOffsetY = 0xb4000;
         startOffset = 0;
         do {
             if (rowNumber == 0) {
-                scene->mUnk_1c[rowNumber].mX = -0x100000;
+                scene->mButtonOffsets[rowNumber].mX = -0x100000;
             } else {
-                scene->mUnk_1c[rowNumber].mX = startOffset;
+                scene->mButtonOffsets[rowNumber].mX = startOffset;
             }
-            scene->mUnk_1c[rowNumber].mY = 0xb4000;
+            scene->mButtonOffsets[rowNumber].mY = 0xb4000;
             rowNumber++;
         } while (rowNumber < 4);
         scene->mPageSlideY = 0xb4000;
@@ -290,23 +290,23 @@ void InitOwnerInfoScene(struct Unk0211fa88 *scene) {
         SetKeepTouchEnabled(0);
         func_0208ff8c(0x2d);
     }
-    scene->mUnk_04 = scene->mUnk_00;
+    scene->mNextState = scene->mState;
     UpdateOwnerInfoSceneCells(scene);
 }
 
-struct SceneHandlers data_0214b6a8 = {0,
-                                      'nfo@',
-                                      'OpPI',
-                                      InitOwnerInfoScene,
-                                      NopUpdateOwnerInfoScene,
-                                      NopSetupOwnerInfoSceneMain,
-                                      UpdateOwnerInfoSceneMain,
-                                      OwnerInfoSceneBeforeTransfer,
-                                      (s32(*)()) NopOwnerInfoSceneAfterTransfer,
-                                      NopSetupOwnerInfoSceneEnter,
-                                      UpdateOwnerInfoSceneEnter,
-                                      NopSetupOwnerInfoSceneLeave,
-                                      UpdateOwnerInfoSceneLeave};
+struct SceneHandlers gOwnerInfoSceneHandlers = {0,
+                                                'nfo@',
+                                                'OpPI',
+                                                InitOwnerInfoScene,
+                                                NopUpdateOwnerInfoScene,
+                                                NopSetupOwnerInfoSceneMain,
+                                                UpdateOwnerInfoSceneMain,
+                                                OwnerInfoSceneBeforeTransfer,
+                                                (s32(*)()) NopOwnerInfoSceneAfterTransfer,
+                                                NopSetupOwnerInfoSceneEnter,
+                                                UpdateOwnerInfoSceneEnter,
+                                                NopSetupOwnerInfoSceneLeave,
+                                                UpdateOwnerInfoSceneLeave};
 
 void NopUpdateOwnerInfoScene(void) {}
 
@@ -339,7 +339,7 @@ static inline s32 AddOwnerInfoFx32(s32 value, s32 amount) {
     return result;
 }
 
-void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
+void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
     s32 picked;
     s32 editPicked;
     struct OwnerInfoRequest *request;
@@ -350,9 +350,9 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
     s32 editTouchY;
     s32 arrived;
 
-    scene->mUnk_00 = scene->mUnk_04;
+    scene->mState = scene->mNextState;
     request = &scene->mRequest;
-    switch (scene->mUnk_00) {
+    switch (scene->mState) {
         case 0:
             if (func_020039c8() == 0) {
                 break;
@@ -364,16 +364,16 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
             } else {
                 arrived = 0;
             }
-            scene->mUnk_10 = AddOwnerInfoFx32(scene->mUnk_10, 0x71c);
-            if (scene->mUnk_10 >= 0x10000) {
-                scene->mUnk_10 = 0x10000;
+            scene->mBlendLevel = AddOwnerInfoFx32(scene->mBlendLevel, 0x71c);
+            if (scene->mBlendLevel >= 0x10000) {
+                scene->mBlendLevel = 0x10000;
             } else {
                 arrived = 0;
             }
             for (row = 0; row < 4; row++) {
-                scene->mUnk_1c[row].mY = SubtractOwnerInfoFx32(scene->mUnk_1c[row].mY, 0x7800);
-                if (scene->mUnk_1c[row].mY <= 0) {
-                    scene->mUnk_1c[row].mY = 0;
+                scene->mButtonOffsets[row].mY = SubtractOwnerInfoFx32(scene->mButtonOffsets[row].mY, 0x7800);
+                if (scene->mButtonOffsets[row].mY <= 0) {
+                    scene->mButtonOffsets[row].mY = 0;
                 } else {
                     arrived = 0;
                 }
@@ -391,9 +391,9 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 arrived = 0;
             }
             if (arrived != 0) {
-                scene->mUnk_04 = 1;
+                scene->mNextState = 1;
                 func_020f9874();
-                if (data_02159eb4->mPrevScene == 0xf) {
+                if (gConsole->mPrevScene == 0xf) {
                     func_0208ff8c(0x2e);
                 }
             }
@@ -402,25 +402,25 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
             scene->mEditButtonSlideX = SubtractOwnerInfoFx32(scene->mEditButtonSlideX, 0x6000);
             if (scene->mEditButtonSlideX <= 0) {
                 scene->mEditButtonSlideX = 0;
-                scene->mUnk_04 = 2;
+                scene->mNextState = 2;
             }
             break;
         case 2:
             SetKeepTouchEnabled(1);
-            if (data_02159eb4->mKeepPress == 1) {
-                scene->mUnk_04 = 3;
+            if (gConsole->mKeepPress == 1) {
+                scene->mNextState = 3;
                 return;
             }
-            if (data_02159eb4->mSubTouchEnabled == 0) {
+            if (gConsole->mSubTouchEnabled == 0) {
                 break;
             }
             firstTouchX = gTouchState.mX;
             firstTouchY = gTouchState.mY;
             if (func_021027bc(2, firstTouchX, firstTouchY) == 0) {
-                InitButton(&scene->mUnk_54, 2, 0x20, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-                PressButton(&scene->mUnk_54, (s16) firstTouchX, (s16) firstTouchY);
-                scene->mUnk_50 = -2;
-                scene->mUnk_04 = 7;
+                InitButton(&scene->mButton, 2, 0x20, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+                PressButton(&scene->mButton, (s16) firstTouchX, (s16) firstTouchY);
+                scene->mChoice = -2;
+                scene->mNextState = 7;
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
                 func_0208ff8c(0x2f);
@@ -430,35 +430,36 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 break;
             }
             picked = 1;
-            if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 5, firstTouchX, firstTouchY)) {
-                scene->mUnk_50 = 0;
-            } else if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 6, firstTouchX, firstTouchY)) {
-                scene->mUnk_50 = 1;
-            } else if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 7, firstTouchX, firstTouchY)) {
-                scene->mUnk_50 = 2;
-            } else if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 8, firstTouchX, firstTouchY)) {
-                scene->mUnk_50 = 3;
+            if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 5, firstTouchX, firstTouchY)) {
+                scene->mChoice = 0;
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 6, firstTouchX, firstTouchY)) {
+                scene->mChoice = 1;
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 7, firstTouchX, firstTouchY)) {
+                scene->mChoice = 2;
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 8, firstTouchX, firstTouchY)) {
+                scene->mChoice = 3;
             } else {
                 picked = 0;
             }
             if (picked == 0) {
                 break;
             }
-            if (scene->mUnk_50 == 0) {
-                InitButton(&scene->mUnk_54, 2, 7, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+            if (scene->mChoice == 0) {
+                InitButton(&scene->mButton, 2, 7, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
                 func_02102c14(2, 0x42, 1);
             } else {
-                InitButton(&scene->mUnk_54, 2, data_021319ac[scene->mUnk_50].mUnk_00[0], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
+                InitButton(&scene->mButton, 2, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], 1, 4, 5, 0, 0, 0, 0xa,
+                           0xa);
             }
-            PressButton(&scene->mUnk_54, (s16) firstTouchX, (s16) firstTouchY);
+            PressButton(&scene->mButton, (s16) firstTouchX, (s16) firstTouchY);
             request->mShowInfoPage = 1;
-            scene->mUnk_04 = 7;
+            scene->mNextState = 7;
             SetKeepTouchEnabled(0);
             func_0208ff8c(2);
             break;
         case 3:
-            if (data_02159eb4->mKeepPressDone == 1) {
-                scene->mUnk_04 = 9;
+            if (gConsole->mKeepPressDone == 1) {
+                scene->mNextState = 9;
                 func_020f9800();
                 func_0208ff8c(0x35);
             }
@@ -466,11 +467,11 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
         case 4:
             arrived = 1;
             if (scene->mInfoBgLoaded != 0) {
-                scene->mUnk_10 = SubtractOwnerInfoFx32(scene->mUnk_10, 0x2492);
-                if (scene->mUnk_10 <= 0) {
+                scene->mBlendLevel = SubtractOwnerInfoFx32(scene->mBlendLevel, 0x2492);
+                if (scene->mBlendLevel <= 0) {
                     struct Unkov006_02162ef8C *screenData;
 
-                    scene->mUnk_10 = 0;
+                    scene->mBlendLevel = 0;
                     if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerEdit_bg.NSCR"), &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mUnk_0c, 0x800);
                     }
@@ -480,9 +481,9 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 }
             }
             for (row = 0; row < 4; row++) {
-                scene->mUnk_1c[row].mY = AddOwnerInfoFx32(scene->mUnk_1c[row].mY, 0x7800);
-                if (scene->mUnk_1c[row].mY >= scene->mButtonShiftY[row]) {
-                    scene->mUnk_1c[row].mY = scene->mButtonShiftY[row];
+                scene->mButtonOffsets[row].mY = AddOwnerInfoFx32(scene->mButtonOffsets[row].mY, 0x7800);
+                if (scene->mButtonOffsets[row].mY >= scene->mButtonShiftY[row]) {
+                    scene->mButtonOffsets[row].mY = scene->mButtonShiftY[row];
                 } else {
                     arrived = 0;
                 }
@@ -506,14 +507,14 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 arrived = 0;
             }
             if (arrived != 0) {
-                scene->mUnk_04 = 5;
+                scene->mNextState = 5;
             }
             break;
         case 5:
             arrived = 1;
-            scene->mUnk_10 = AddOwnerInfoFx32(scene->mUnk_10, 0x2492);
-            if (scene->mUnk_10 >= 0x10000) {
-                scene->mUnk_10 = 0x10000;
+            scene->mBlendLevel = AddOwnerInfoFx32(scene->mBlendLevel, 0x2492);
+            if (scene->mBlendLevel >= 0x10000) {
+                scene->mBlendLevel = 0x10000;
             } else {
                 arrived = 0;
             }
@@ -523,9 +524,9 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
             } else {
                 arrived = 0;
             }
-            scene->mUnk_1c[0].mX = AddOwnerInfoFx32(scene->mUnk_1c[0].mX, 0x11111);
-            if (scene->mUnk_1c[0].mX >= 0) {
-                scene->mUnk_1c[0].mX = 0;
+            scene->mButtonOffsets[0].mX = AddOwnerInfoFx32(scene->mButtonOffsets[0].mX, 0x11111);
+            if (scene->mButtonOffsets[0].mX >= 0) {
+                scene->mButtonOffsets[0].mX = 0;
             } else {
                 arrived = 0;
             }
@@ -536,17 +537,17 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 arrived = 0;
             }
             if (arrived != 0) {
-                scene->mUnk_04 = 6;
+                scene->mNextState = 6;
             }
             break;
         case 6:
             SetKeepTouchEnabled(1);
-            if (data_02159eb4->mKeepPress == 1) {
+            if (gConsole->mKeepPress == 1) {
                 func_0208ff8c(0x41);
-                scene->mUnk_04 = 8;
+                scene->mNextState = 8;
                 return;
             }
-            if (data_02159eb4->mSubTouchEnabled == 0) {
+            if (gConsole->mSubTouchEnabled == 0) {
                 break;
             }
             editTouchX = gTouchState.mX;
@@ -555,43 +556,44 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 break;
             }
             editPicked = 1;
-            if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 1, editTouchX, editTouchY)) {
-                scene->mUnk_50 = 0;
-            } else if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 2, editTouchX, editTouchY)) {
-                scene->mUnk_50 = 1;
-            } else if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 3, editTouchX, editTouchY)) {
-                scene->mUnk_50 = 2;
-            } else if (IsPointInOwnerInfoRect(data_02159eb4->mLayers[2].mRects->mUnk_08, 4, editTouchX, editTouchY)) {
-                scene->mUnk_50 = 3;
+            if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 1, editTouchX, editTouchY)) {
+                scene->mChoice = 0;
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 2, editTouchX, editTouchY)) {
+                scene->mChoice = 1;
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 3, editTouchX, editTouchY)) {
+                scene->mChoice = 2;
+            } else if (IsPointInOwnerInfoRect(gConsole->mLayers[2].mRects->mUnk_08, 4, editTouchX, editTouchY)) {
+                scene->mChoice = 3;
             } else {
                 editPicked = 0;
             }
             if (editPicked == 0) {
                 break;
             }
-            InitButton(&scene->mUnk_54, 2, data_021319ac[scene->mUnk_50].mUnk_00[0], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-            PressButton(&scene->mUnk_54, (s16) editTouchX, (s16) editTouchY);
+            InitButton(&scene->mButton, 2, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], 1, 4, 5, 0, 0, 0, 0xa,
+                       0xa);
+            PressButton(&scene->mButton, (s16) editTouchX, (s16) editTouchY);
             request->mShowInfoPage = 0;
-            scene->mUnk_04 = 7;
+            scene->mNextState = 7;
             SetKeepTouchEnabled(0);
             func_0208ff8c(2);
             break;
         case 7:
-            if (UpdateButton(&scene->mUnk_54) != NULL) {
-                if (scene->mUnk_50 == -2) {
-                    scene->mUnk_04 = 4;
+            if (UpdateButton(&scene->mButton) != NULL) {
+                if (scene->mChoice == -2) {
+                    scene->mNextState = 4;
                 } else {
                     func_02003c00(0x14);
-                    scene->mUnk_04 = 0xc;
+                    scene->mNextState = 0xc;
                 }
             }
-            if (scene->mUnk_54.mState == BUTTON_STATE_RELEASED) {
+            if (scene->mButton.mState == BUTTON_STATE_RELEASED) {
                 func_02102c14(2, 0x42, 0);
             }
             break;
         case 8:
-            if (data_02159eb4->mKeepPressDone == 1) {
-                scene->mUnk_04 = 0xb;
+            if (gConsole->mKeepPressDone == 1) {
+                scene->mNextState = 0xb;
                 SetKeepTouchEnabled(0);
             }
             break;
@@ -603,14 +605,14 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
             } else {
                 arrived = 0;
             }
-            scene->mUnk_10 = SubtractOwnerInfoFx32(scene->mUnk_10, 0xaaa);
-            if (scene->mUnk_10 <= 0) {
-                scene->mUnk_10 = 0;
+            scene->mBlendLevel = SubtractOwnerInfoFx32(scene->mBlendLevel, 0xaaa);
+            if (scene->mBlendLevel <= 0) {
+                scene->mBlendLevel = 0;
             }
             for (row = 0; row < 4; row++) {
-                scene->mUnk_1c[row].mY = AddOwnerInfoFx32(scene->mUnk_1c[row].mY, 0x7800);
-                if (scene->mUnk_1c[row].mY >= 0xb4000) {
-                    scene->mUnk_1c[row].mY = 0xb4000;
+                scene->mButtonOffsets[row].mY = AddOwnerInfoFx32(scene->mButtonOffsets[row].mY, 0x7800);
+                if (scene->mButtonOffsets[row].mY >= 0xb4000) {
+                    scene->mButtonOffsets[row].mY = 0xb4000;
                 } else {
                     arrived = 0;
                 }
@@ -641,17 +643,17 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
             }
             if (arrived != 0) {
                 request->mSavedChoice = -1;
-                func_020eea98(0xf);
+                RequestConsoleScene(0xf);
             }
             break;
         case 10:
             arrived = 1;
             if (scene->mInfoBgLoaded == 0) {
-                scene->mUnk_10 = SubtractOwnerInfoFx32(scene->mUnk_10, 0x2492);
-                if (scene->mUnk_10 <= 0) {
+                scene->mBlendLevel = SubtractOwnerInfoFx32(scene->mBlendLevel, 0x2492);
+                if (scene->mBlendLevel <= 0) {
                     struct Unkov006_02162ef8C *screenData;
 
-                    scene->mUnk_10 = 0;
+                    scene->mBlendLevel = 0;
                     if (NNS_G2dGetUnpackedScreenData(func_020ff0dc(0x13, "fs_ownerInfo_bg.NSCR"), &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, &screenData->mUnk_0c, 0x800);
                     }
@@ -660,17 +662,17 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                     arrived = 0;
                 }
             } else {
-                scene->mUnk_10 = AddOwnerInfoFx32(scene->mUnk_10, 0x2492);
-                if (scene->mUnk_10 >= 0x10000) {
-                    scene->mUnk_10 = 0x10000;
+                scene->mBlendLevel = AddOwnerInfoFx32(scene->mBlendLevel, 0x2492);
+                if (scene->mBlendLevel >= 0x10000) {
+                    scene->mBlendLevel = 0x10000;
                 } else {
                     arrived = 0;
                 }
             }
             for (row = 0; row < 4; row++) {
-                scene->mUnk_1c[row].mY = SubtractOwnerInfoFx32(scene->mUnk_1c[row].mY, 0x7800);
-                if (scene->mUnk_1c[row].mY <= 0) {
-                    scene->mUnk_1c[row].mY = 0;
+                scene->mButtonOffsets[row].mY = SubtractOwnerInfoFx32(scene->mButtonOffsets[row].mY, 0x7800);
+                if (scene->mButtonOffsets[row].mY <= 0) {
+                    scene->mButtonOffsets[row].mY = 0;
                 } else {
                     arrived = 0;
                 }
@@ -694,7 +696,7 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 arrived = 0;
             }
             if (arrived != 0) {
-                scene->mUnk_04 = 2;
+                scene->mNextState = 2;
             }
             break;
         case 11:
@@ -705,9 +707,9 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
             } else {
                 arrived = 0;
             }
-            scene->mUnk_1c[0].mX = SubtractOwnerInfoFx32(scene->mUnk_1c[0].mX, 0x11111);
-            if (scene->mUnk_1c[0].mX <= -0x100000) {
-                scene->mUnk_1c[0].mX = -0x100000;
+            scene->mButtonOffsets[0].mX = SubtractOwnerInfoFx32(scene->mButtonOffsets[0].mX, 0x11111);
+            if (scene->mButtonOffsets[0].mX <= -0x100000) {
+                scene->mButtonOffsets[0].mX = -0x100000;
             } else {
                 arrived = 0;
             }
@@ -718,7 +720,7 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
                 arrived = 0;
             }
             if (arrived != 0) {
-                scene->mUnk_04 = 10;
+                scene->mNextState = 10;
                 func_0208ff8c(0x2e);
             }
             break;
@@ -726,13 +728,13 @@ void UpdateOwnerInfoSceneMain(struct Unk0211fa88 *scene) {
             if (func_02003a34() == 0) {
                 break;
             }
-            request->mSavedChoice = scene->mUnk_50;
+            request->mSavedChoice = scene->mChoice;
             switch (request->mSavedChoice) {
                 case 0:
-                    func_020eea98(0x12);
+                    RequestConsoleScene(0x12);
                     break;
                 case 2:
-                    func_020eea98(0x13);
+                    RequestConsoleScene(0x13);
                     break;
             }
             break;

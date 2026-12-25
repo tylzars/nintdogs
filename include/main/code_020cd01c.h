@@ -22,7 +22,7 @@ struct Unk020ce118;
 struct Unk020ce1d4;
 struct OptionSettings;
 struct Unk020ceb98;
-struct Unk020cf000;
+struct FriendProfile;
 struct Unk020cf098;
 struct Unk02159e38B;
 
@@ -39,7 +39,7 @@ struct Unk020cd92c {
 
 struct Unk020cd974 {
     /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ struct Unk020cf000 mUnk_04[0x32];
+    /* 0004 */ struct FriendProfile mUnk_04[0x32];
     /* 200c */ u8 pad_200c[0x6];
     /* 2012 */ u16 mUnk_2012;
 };
@@ -81,7 +81,7 @@ struct Unk020ceb98 {
 struct Unk020ce118 {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
-    /* 004 */ struct Unk020d21e4 mUnk_04;
+    /* 004 */ struct OwnerProfile mUnk_04;
     /* 060 */ struct OptionSettings mUnk_60;
     /* 0b4 */ s8 mUnk_b4[0x4];
     /* 0b8 */ struct Unk020ce154B mUnk_b8[8];
@@ -99,7 +99,7 @@ struct Unk02159e38B {
     /* 0006 */ s16 mUnk_06;
     /* 0008 */ s16 mUnk_08;
     /* 000a */ u8 pad_0a[0x2];
-    /* 000c */ struct Unk020d25acZ mUnk_0c[0x100];
+    /* 000c */ struct SaveEntry mUnk_0c[0x100];
     union {
         /* 140c */ struct SaveArea mUnk_140c;
         struct {
@@ -139,4 +139,4 @@ void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a
 s32 func_020cd884(struct Unk020cd92c *a0, s32 a1, s32 a2, s32 a3, s16 a4);
 struct Unk020cd92c *func_020cd92c(s32 a0, s32 a1);
 void func_020cd974(s32 a0);
-struct Unk020cf000 *func_020cd9cc(s32 a0);
+struct FriendProfile *func_020cd9cc(s32 a0);

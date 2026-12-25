@@ -55,7 +55,7 @@ u16 *GetTrickListTagText(s32 tag, s32 a1) {
     struct TrickListSceneView *scene;
     struct TrickListConsoleView *view;
 
-    view = (struct TrickListConsoleView *) data_02159eb4;
+    view = (struct TrickListConsoleView *) gConsole;
     scene = &view->mScene;
     dog = func_01ffdb08((s16) view->mDogIndex);
     text = NULL;
@@ -80,12 +80,12 @@ void PrintTrickListRow(s32 row, s32 entry) {
     void *dog;
     u8 *trick;
 
-    view = (struct TrickListConsoleView *) data_02159eb4;
+    view = (struct TrickListConsoleView *) gConsole;
     sceneAddress = (s32) &view->mScene;
     dog = func_01ffdb08((s16) view->mDogIndex);
     trick = func_02024104(dog, ((struct TrickListSceneView *) sceneAddress)->mTrickIndices[entry]);
-    func_020f1d00(0, row + 0x16);
-    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, row + 0x16, row + 1, trick + 0x12);
+    ClearTextBoxByKey(0, row + 0x16);
+    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, row + 0x16, row + 1, trick + 0x12);
 }
 
 void InitTrickListScene(struct TrickListScene *scene) {
@@ -121,24 +121,24 @@ void InitTrickListScene(struct TrickListScene *scene) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
-                  "/fs_trickList_scroll_bg.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
+                     "/fs_trickList_scroll_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);
     func_02102608(2, 3);
     func_02102dd4(2, 0x15, 1);
-    func_020ed59c(2, 0, 2);
-    func_020f2774();
-    func_020f2314(0, nceData, cellLayout, 0x15, 0);
-    func_020f1d00(0, 0x15);
-    func_020f18dc(0, labelLayout, 0x15, 0, data_02159e30->mUnk_0c, 0xf6e, NULL, GetTrickListTagText);
+    SetConsoleMessageFile(2, 0, 2);
+    ResetTextBoxes();
+    FindOrCreateObjTextBox(0, nceData, cellLayout, 0x15, 0);
+    ClearTextBoxByKey(0, 0x15);
+    PrintTextBoxMessage(0, labelLayout, 0x15, 0, data_02159e30->mUnk_0c, 0xf6e, NULL, GetTrickListTagText);
     row = 0;
     layer = 0;
     do {
-        func_020f2314(layer, nceData, cellLayout, row + 0x16, layer);
+        FindOrCreateObjTextBox(layer, nceData, cellLayout, row + 0x16, layer);
         row++;
     } while (row < 6);
     dog = func_01ffdb08((s16) params[0]);
@@ -227,11 +227,11 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if (gMessageWindow->mIsClosed != 0) {
                 func_020d2c64(2, 0xf6f, NULL, GetTrickListTagText, 1);
             }
-            if (data_02159eb4->mKeepPress == 1) {
+            if (gConsole->mKeepPress == 1) {
                 scene->mState = TRICK_LIST_STATE_BACK;
                 return;
             }
-            if (data_02159eb4->mSubTouchEnabled == 0) {
+            if (gConsole->mSubTouchEnabled == 0) {
                 return;
             }
             rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
@@ -288,7 +288,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             scene->mState = TRICK_LIST_STATE_CONFIRM;
             return;
         case TRICK_LIST_STATE_BACK:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             RequestDogInfoScene(*params);
@@ -329,7 +329,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             return;
         case TRICK_LIST_STATE_VIEW_ONLY:
             UpdateScrollList(&scene->mScrollList);
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             RequestDogInfoScene(*params);
@@ -356,7 +356,7 @@ void UpdateTrickListSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void SetupTrickListSceneLeave(void) {
@@ -366,18 +366,18 @@ void SetupTrickListSceneLeave(void) {
 
 void UpdateTrickListSceneLeave(void) {
     if (func_02003a34()) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }
 
 u16 *GetHotelSelectTagText(s32 tag, s32 a1) {
-    struct Unk020a2428 *view;
+    struct HotelSelectScene *view;
     u16 *name;
     s32 source;
     s32 homeIndex;
     s32 hotelIndex;
 
-    view = GetHotelSelectSceneWork(data_02159eb4);
+    view = GetHotelSelectSceneWork(gConsole);
     name = NULL;
     if (tag != 0x30002) {
         return name;
@@ -404,10 +404,10 @@ u16 *GetHotelSelectTagText(s32 tag, s32 a1) {
 }
 
 u16 *GetHotelSwapTagText(s32 tag, s32 occurrence) {
-    struct Unk020a2428 *view;
+    struct HotelSelectScene *view;
     u16 *name;
 
-    view = GetHotelSelectSceneWork(data_02159eb4);
+    view = GetHotelSelectSceneWork(gConsole);
     name = NULL;
     if (tag == 0x30002) {
         name = occurrence == 0 ? view->mHomeDogNames[view->mHomeDogIndex].mUnk_00
@@ -416,7 +416,7 @@ u16 *GetHotelSwapTagText(s32 tag, s32 occurrence) {
     return name;
 }
 
-BOOL TryPickHomeDog(struct Unk020a2428 *scene, s32 rect) {
+BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect) {
     s32 isPicked;
 
     isPicked = 0;
@@ -443,7 +443,7 @@ BOOL TryPickHomeDog(struct Unk020a2428 *scene, s32 rect) {
     return isPicked;
 }
 
-BOOL TryPickHotelDog(struct Unk020a2428 *scene, s32 rect) {
+BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect) {
     s32 isPicked;
 
     isPicked = 0;
@@ -476,8 +476,8 @@ BOOL TryPickHotelDog(struct Unk020a2428 *scene, s32 rect) {
     return isPicked;
 }
 
-void SetupHotelSelectDogs(struct Unk020a2428 *scene) {
-    struct Unk020a2428 *self = scene;
+void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
+    struct HotelSelectScene *self = scene;
     Unk02085d14 *nceData;
     struct Unk020fbde0 *cellLayout;
     struct Unk02085ce8 *labelLayout;
@@ -498,10 +498,10 @@ void SetupHotelSelectDogs(struct Unk020a2428 *scene) {
         homeDog = func_0209a238(i);
         homePalette = 0;
         if (homeDog) {
-            func_020f2314(0, nceData, cellLayout, self->mHomeDogCells[i].mNameCellId, 0);
-            func_020f1d00(boxLayer, self->mHomeDogCells[i].mNameCellId);
-            func_020f1ba4(printLayer, labelLayout, self->mHomeDogCells[i].mNameCellId,
-                          self->mHomeDogCells[i].mNameLabelId, homeDog->mUnk_78);
+            FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[i].mNameCellId, 0);
+            ClearTextBoxByKey(boxLayer, self->mHomeDogCells[i].mNameCellId);
+            PrintTextBox(printLayer, labelLayout, self->mHomeDogCells[i].mNameCellId,
+                         self->mHomeDogCells[i].mNameLabelId, homeDog->mUnk_78);
             if (self->mPickSource == PICK_SOURCE_HOTEL) {
                 homePalette = 2;
             }
@@ -523,10 +523,10 @@ void SetupHotelSelectDogs(struct Unk020a2428 *scene) {
         if (hotelDog) {
             s32 entry = i + 3;
 
-            func_020f2314(0, nceData, cellLayout, self->mHomeDogCells[entry].mNameCellId, 0);
-            func_020f1d00(hotelBoxLayer, self->mHomeDogCells[entry].mNameCellId);
-            func_020f1ba4(hotelPrintLayer, labelLayout, self->mHomeDogCells[entry].mNameCellId,
-                          self->mHomeDogCells[entry].mNameLabelId, hotelDog->mUnk_78);
+            FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[entry].mNameCellId, 0);
+            ClearTextBoxByKey(hotelBoxLayer, self->mHomeDogCells[entry].mNameCellId);
+            PrintTextBox(hotelPrintLayer, labelLayout, self->mHomeDogCells[entry].mNameCellId,
+                         self->mHomeDogCells[entry].mNameLabelId, hotelDog->mUnk_78);
             if (self->mPickSource == PICK_SOURCE_HOME) {
                 hotelPalette = 2;
             }

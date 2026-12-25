@@ -80,8 +80,8 @@ void DrawOptionBirthScene(struct OptionBirthScene *scene) {
             }
         }
     }
-    func_020ecdcc(&scene->mMonthText, 2, 0xa, 0x16, 2, scene->mProfile.mUnk_5a, 1, 0);
-    func_020ecdcc(&scene->mDayText, 2, 0xa, 0x18, 2, scene->mProfile.mUnk_5b, 1, 0);
+    func_020ecdcc(&scene->mMonthText, 2, 0xa, 0x16, 2, scene->mProfile.mBirthMonth, 1, 0);
+    func_020ecdcc(&scene->mDayText, 2, 0xa, 0x18, 2, scene->mProfile.mBirthDay, 1, 0);
 }
 
 // Steps the birth month or day with wrap, keeping the day within the month.
@@ -192,7 +192,7 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     func_02103540(2, buttonLayout);
     func_0210334c(2, buttonImages);
     func_021032f0(2, buttonPalette);
-    func_020f2774();
+    ResetTextBoxes();
     boxIndex = 0;
     boxId = gOptionBirthBoxIds;
     labelId = gOptionBirthLabelIds;
@@ -200,23 +200,23 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     zero2 = 0;
     zero3 = 0;
     do {
-        func_020f2314(zero1, buttonImages, buttonLayout, *boxId, zero1);
-        func_020f1d00(zero2, *boxId);
-        func_020f1ba4(zero3, labelLayout, *boxId, *labelId, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, boxIndex));
+        FindOrCreateObjTextBox(zero1, buttonImages, buttonLayout, *boxId, zero1);
+        ClearTextBoxByKey(zero2, *boxId);
+        PrintTextBox(zero3, labelLayout, *boxId, *labelId, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, boxIndex));
         boxId++;
         labelId++;
         boxIndex++;
     } while (boxIndex < 2);
-    func_020f2314(0, buttonImages, buttonLayout, 0x1e, 0);
-    func_020f2314(0, buttonImages, buttonLayout, 0x1f, 0);
-    func_020f1d00(0, 0x1e);
-    func_020f1d00(0, 0x1f);
-    func_020f1ba4(0, labelLayout, 0x1e, 2, func_020cbbe8(data_02159e30->mUnk_30, 0x2f76, 0));
-    func_020f1ba4(0, labelLayout, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_30, 0x2f77, 0));
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
-    func_020ed458(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
-                  "/fs_option_bg.NSCR");
+    FindOrCreateObjTextBox(0, buttonImages, buttonLayout, 0x1e, 0);
+    FindOrCreateObjTextBox(0, buttonImages, buttonLayout, 0x1f, 0);
+    ClearTextBoxByKey(0, 0x1e);
+    ClearTextBoxByKey(0, 0x1f);
+    PrintTextBox(0, labelLayout, 0x1e, 2, func_020cbbe8(data_02159e30->mUnk_30, 0x2f76, 0));
+    PrintTextBox(0, labelLayout, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_30, 0x2f77, 0));
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
+    LoadConsoleSubBg(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     cellIndex = 0;
     hidden = 0;
     do {

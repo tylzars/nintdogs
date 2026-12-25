@@ -19,7 +19,7 @@
 #define BEST_RECORDS_STATE_LEAVE 0xb
 struct Unk02085ce8;
 struct TouchButton;
-struct Unk021229f8;
+struct FriendInfoScene;
 struct BestRecordsScene;
 struct ButtonShift;
 
@@ -54,4 +54,4 @@ extern const u8 gBestRecordsButtonCellIds[];
 extern const u8 gBestRecordsButtonRectIds[];
 extern const s32 gBestRecordsButtonHiddenX[];
 
-void UpdateFriendInfoCells(struct Unk021229f8 *scene);
+void UpdateFriendInfoCells(struct FriendInfoScene *scene);

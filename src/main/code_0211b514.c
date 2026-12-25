@@ -37,7 +37,7 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void OptionSystemSceneBeforeTransfer(struct Unk0211bed4V *scene) {
+void OptionSystemSceneBeforeTransfer(struct OptionSystemScene *scene) {
     s32 state;
     s32 rowAlpha;
     s32 alpha;
@@ -69,11 +69,11 @@ void NopOptionSystemSceneAfterTransfer(void) {}
 void NopSetupOptionSystemSceneEnter(void) {}
 
 void UpdateOptionSystemSceneEnter(void) {
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupOptionSystemSceneLeave(void) {}
 
 void UpdateOptionSystemSceneLeave(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

@@ -70,14 +70,14 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0x22, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x33);
-    func_020ed370(0x33, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
-                  "/ht_shopUp_bg_02.NSCR");
-    func_020ed59c(2, 0, 3);
-    func_020f2774();
+    LoadConsoleMainBg(0x33, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
+                      "/ht_shopUp_bg_02.NSCR");
+    SetConsoleMessageFile(2, 0, 3);
+    ResetTextBoxes();
     group = 0;
     messageFile = 0;
     layer = 0;
@@ -86,10 +86,10 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     messageId = 0xfa0;
     do {
         cell = group;
-        text = func_020ed624(2, messageFile, messageId, group);
-        func_020f2314(layer, nceData, cellLayout, cell, layer);
-        func_020f1d00(textLayer, cell);
-        func_020f1ba4(printLayer, labelLayout, cell, cell, text);
+        text = CopyConsoleMessage(2, messageFile, messageId, group);
+        FindOrCreateObjTextBox(layer, nceData, cellLayout, cell, layer);
+        ClearTextBoxByKey(textLayer, cell);
+        PrintTextBox(printLayer, labelLayout, cell, cell, text);
         group++;
     } while (group < 7);
     hiddenCell = 0;
@@ -105,5 +105,5 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
         func_020d2c64(8, 0x2457, 0, 0, 1);
         *greetingShown = TRUE;
     }
-    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
+    gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
 }

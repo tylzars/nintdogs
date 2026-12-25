@@ -61,21 +61,21 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-struct SceneHandlers data_02144b1c = {0,
-                                      '----',
-                                      'Item',
-                                      func_020f0cb4,
-                                      func_020f0cb0,
-                                      func_020f0c8c,
-                                      func_020f05e0,
-                                      func_020f0448,
-                                      (s32(*)()) func_020f03e4,
-                                      func_020f039c,
-                                      func_020f02c0,
-                                      func_020f029c,
-                                      func_020f0254};
+struct SceneHandlers gItemListSceneHandlers = {0,
+                                               '----',
+                                               'Item',
+                                               InitItemListScene,
+                                               NopUpdateItemListScene,
+                                               SetupItemListSceneMain,
+                                               UpdateItemListSceneMain,
+                                               ItemListSceneBeforeTransfer,
+                                               (s32(*)()) ItemListSceneAfterTransfer,
+                                               SetupItemListSceneEnter,
+                                               UpdateItemListSceneEnter,
+                                               SetupItemListSceneLeave,
+                                               UpdateItemListSceneLeave};
 
-static inline void func_020f107c_inline(struct Unk020f107cX *a0) {
+static inline void ClearItemCountText(struct ItemCountText *a0) {
     u16 *v1 = (u16 *) a0;
 
     v1[0] = 0;
@@ -84,87 +84,87 @@ static inline void func_020f107c_inline(struct Unk020f107cX *a0) {
     v1[3] = 0;
 }
 
-void func_020f107c(s32 a0, s32 a1) {
-    s32 v6;
-    struct ItemEntry *v5;
-    struct Unk020f05e0 *v1;
-    u16 v2;
-    u16 v3;
-    u16 v4;
-    u16 *v8;
-    s32 v9;
-    struct Unk020f107cX b8;
+void DrawItemListRow(s32 row, s32 itemIndex) {
+    s32 count;
+    struct ItemEntry *item;
+    struct ItemListScene *scene;
+    u16 iconCell;
+    u16 boxKey;
+    u16 labelIndex;
+    u16 *text;
+    s32 tens;
+    struct ItemCountText countText;
 
-    v1 = (struct Unk020f05e0 *) data_02159eb4->mSceneWork;
-    v2 = a0 + 0xf;
-    v3 = a0;
-    v4 = a0 + 6;
-    if (a1 < 0 || a1 >= 0x46) {
-        a1 = 0;
+    scene = (struct ItemListScene *) gConsole->mSceneWork;
+    iconCell = row + 0xf;
+    boxKey = row;
+    labelIndex = row + 6;
+    if (itemIndex < 0 || itemIndex >= 0x46) {
+        itemIndex = 0;
     }
-    v5 = &v1->mUnk_6c[a1];
-    v6 = v5->mCount;
-    func_020f107c_inline(&b8);
-    v8 = func_020ed624(2, 0, v5->mUnk_06, 0);
-    func_020f1d00(0, v3);
-    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, v3, v4, v8);
-    b8.mUnk_00 = 0x78;
-    v9 = v6 / 0xa;
-    b8.mUnk_02 = v9 % 0xa + 0x30;
-    b8.mUnk_04 = v6 % 0xa + 0x30;
-    b8.mUnk_06 = 0;
-    func_020f1a44(0, data_02159eb4->mLayers[2].mLabelLayout, v3, v3, &b8, 7);
-    func_020ff75c(v1->mUnk_00, 2, v2, v5->mUnk_08, a0 + 8);
+    item = &scene->mItems[itemIndex];
+    count = item->mCount;
+    ClearItemCountText(&countText);
+    text = CopyConsoleMessage(2, 0, item->mMessageId, 0);
+    ClearTextBoxByKey(0, boxKey);
+    PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, boxKey, labelIndex, text);
+    countText.mTimesSign = 0x78;
+    tens = count / 0xa;
+    countText.mTensDigit = tens % 0xa + 0x30;
+    countText.mOnesDigit = count % 0xa + 0x30;
+    countText.mTerminator = 0;
+    PrintTextBoxFixedPitch(0, gConsole->mLayers[2].mLabelLayout, boxKey, boxKey, &countText, 7);
+    func_020ff75c(scene->mIconArchiveId, 2, iconCell, item->mIconName, row + 8);
 }
 
-void func_020f0cb4(struct Unk020f05e0 *a0) {
-    s32 v8;
-    struct Unk020f0cb4Z *v1;
-    struct Unk020f05e0C *v2;
-    NNSG2dBinaryFileHeader *v3;
-    void *v4;
-    NNSG2dBinaryFileHeader *v5;
-    void *v6;
-    NNSG2dBinaryFileHeader *v7;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
+void InitItemListScene(struct ItemListScene *scene) {
+    s32 boxKey;
+    struct ItemListSceneRequest *request;
+    struct ItemScrollTable *scrolls;
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    NNSG2dBinaryFileHeader *labelLayout;
+    void *cells;
+    NNSG2dBinaryFileHeader *palette;
+    s32 layer;
+    s32 findLayer;
+    s32 source;
+    s32 startItemId;
+    s32 startIndex;
 
-    v1 = &a0->mUnk_1c28;
-    v2 = &a0->mUnk_1c6c;
-    a0->mUnk_00 = func_020ff8a0(a0->mUnk_1c28.mUnk_00);
-    func_020ff1b4(a0->mUnk_00);
+    request = &scene->mCategory;
+    scrolls = &scene->mSavedScroll;
+    scene->mIconArchiveId = func_020ff8a0(scene->mCategory.mCategory);
+    func_020ff1b4(scene->mIconArchiveId);
     func_020ff1b4(0xb);
-    v3 = func_020ff0dc(0xb, "/item_list.bnbl");
-    v4 = func_020ff0dc(0xb, "/item_list.bncl");
-    v5 = func_020ff0dc(0xb, "/item_list.bnll");
-    v6 = func_020ff0dc(0xb, "/item_list.nce.bncd");
-    v7 = func_020ff0dc(0xb, "/item_list.NCLR");
-    func_0210350c(2, v3);
-    func_02103540(2, v4);
-    func_021034d8(2, v5);
-    func_0210334c(2, v6);
-    func_021032f0(2, v7);
-    func_020ed59c(2, 0, 3);
-    func_020ed458(0xb, "/item_list_bg.NCLR", "/item_list_bg.NCGR", "/item_list_mask_bg.NSCR",
-                  "/item_list_scroll_bg.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    a0->mUnk_940 = 0;
-    a0->mUnk_948 = 0;
-    func_020f2774();
-    func_020f2314(0, v6, v4, 6, 0);
-    func_020f1d00(0, 6);
-    v8 = 0;
-    v9 = 0;
-    v10 = 0;
+    rects = func_020ff0dc(0xb, "/item_list.bnbl");
+    cellLayout = func_020ff0dc(0xb, "/item_list.bncl");
+    labelLayout = func_020ff0dc(0xb, "/item_list.bnll");
+    cells = func_020ff0dc(0xb, "/item_list.nce.bncd");
+    palette = func_020ff0dc(0xb, "/item_list.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, cells);
+    func_021032f0(2, palette);
+    SetConsoleMessageFile(2, 0, 3);
+    LoadConsoleSubBg(0xb, "/item_list_bg.NCLR", "/item_list_bg.NCGR", "/item_list_mask_bg.NSCR",
+                     "/item_list_scroll_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 7;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    scene->mPanelScrollX = 0;
+    scene->mPanelSetupPending = 0;
+    ResetTextBoxes();
+    FindOrCreateObjTextBox(0, cells, cellLayout, 6, 0);
+    ClearTextBoxByKey(0, 6);
+    boxKey = 0;
+    layer = 0;
+    findLayer = 0;
     do {
-        func_020f2314(v9, v6, v4, v8, v9);
-        func_020f1d00(v10, v8);
-        v8++;
-    } while (v8 < 6);
+        FindOrCreateObjTextBox(layer, cells, cellLayout, boxKey, layer);
+        ClearTextBoxByKey(findLayer, boxKey);
+        boxKey++;
+    } while (boxKey < 6);
     func_02102608(1, 1);
     func_02102608(0, 1);
     func_02102608(3, 1);
@@ -172,23 +172,23 @@ void func_020f0cb4(struct Unk020f05e0 *a0) {
     func_02102dd4(2, 6, 1);
     func_02102dd4(2, 0x27, 1);
     func_02102dd4(2, 0x28, 1);
-    v11 = v1->mUnk_04;
-    if (v11 == 0) {
-        a0->mUnk_938 = func_020ff42c(v1->mUnk_00, a0->mUnk_6c, 0x46);
-    } else if (v11 == 2) {
-        a0->mUnk_938 = func_0209a64c(a0->mUnk_6c, 0x46, v1->mUnk_00);
-    } else if (v11 == 1) {
-        a0->mUnk_938 = func_0209a868(a0->mUnk_6c, 0x46, v1->mUnk_00);
+    source = request->mMode;
+    if (source == 0) {
+        scene->mUnk_938 = func_020ff42c(request->mCategory, scene->mItems, 0x46);
+    } else if (source == 2) {
+        scene->mUnk_938 = func_0209a64c(scene->mItems, 0x46, request->mCategory);
+    } else if (source == 1) {
+        scene->mUnk_938 = func_0209a868(scene->mItems, 0x46, request->mCategory);
     }
-    v12 = v1->mUnk_08;
-    if (v12 != -1 && (v13 = func_0209a558(a0->mUnk_6c, a0->mUnk_938, v12)) >= 0) {
-        v2->mUnk_04[v1->mUnk_00] = v13;
+    startItemId = request->mStartItemId;
+    if (startItemId != -1 && (startIndex = func_0209a558(scene->mItems, scene->mUnk_938, startItemId)) >= 0) {
+        scrolls->mScrollByKind[request->mCategory] = startIndex;
     }
     {
-        u16 b20[4] = {0xf, 7, 0, 0x15};
-        struct ScrollBarLayout b28 = {0x1e, 0, 0x4c, 0x8a};
-        InitScrollList(&a0->mUnk_04, func_020f107c, &b28, b20, 4, 6, 0x24, a0->mUnk_938,
-                       (s16) v2->mUnk_04[v1->mUnk_00]);
+        u16 cellBases[4] = {0xf, 7, 0, 0x15};
+        struct ScrollBarLayout listRect = {0x1e, 0, 0x4c, 0x8a};
+        InitScrollList(&scene->mList, DrawItemListRow, &listRect, cellBases, 4, 6, 0x24, scene->mUnk_938,
+                       (s16) scrolls->mScrollByKind[request->mCategory]);
     }
     func_02102c14(2, 0xd, 0);
     func_02102c14(2, 0xe, 0);
@@ -201,235 +201,235 @@ void func_020f0cb4(struct Unk020f05e0 *a0) {
     SetKeepTouchEnabled(0);
 }
 
-void func_020f0cb0(void) {}
+void NopUpdateItemListScene(void) {}
 
-void func_020f0c8c(struct Unk020f05e0 *a0) {
+void SetupItemListSceneMain(struct ItemListScene *screen) {
     SetKeepTouchEnabled(1);
-    a0->mUnk_93c = 0;
-    a0->mUnk_94c = 0;
+    screen->mStateFrames = 0;
+    screen->mState = 0;
 }
 
-void func_020f05e0(struct Unk020f05e0 *a0) {
-    s32 v1;
-    s32 *v2;
-    struct Unk020f05e0C *v3;
-    s32 v4;
-    s32 v5;
-    struct Console *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    struct ItemEntry *v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    struct ItemEntry *v18;
-    struct ItemEntry *v19;
-    void *v20;
-    u16 *v21;
+void UpdateItemListSceneMain(struct ItemListScene *scene) {
+    s32 state;
+    s32 *kind;
+    struct ItemScrollTable *scrolls;
+    s32 busy;
+    s32 boxState;
+    struct Console *console;
+    s32 rect;
+    s32 row;
+    s32 detailRow;
+    s32 detailSlot;
+    struct ItemEntry *item;
+    s32 rowSlot;
+    s32 touchY;
+    s32 pendingRow;
+    s32 detailButton;
+    struct ItemEntry *openItem;
+    struct ItemEntry *detailItem;
+    void *description;
+    u16 *name;
 
-    v1 = a0->mUnk_94c;
-    v2 = &a0->mUnk_1c28.mUnk_00;
-    v3 = &a0->mUnk_1c6c;
-    switch (v1) {
+    state = scene->mState;
+    kind = &scene->mCategory.mCategory;
+    scrolls = &scene->mSavedScroll;
+    switch (state) {
         case 0:
-            v4 = 1;
-            v5 = gMessageWindow->mState;
-            if (v5 != 1 && v5 != 8) {
-                v4 = 0;
+            busy = 1;
+            boxState = gMessageWindow->mState;
+            if (boxState != 1 && boxState != 8) {
+                busy = 0;
             }
-            if (v4 != 0) {
+            if (busy != 0) {
                 SetKeepTouchEnabled(0);
                 return;
             }
             SetKeepTouchEnabled(1);
-            UpdateScrollList(&a0->mUnk_04);
-            v6 = data_02159eb4;
-            if (v6->mKeepPress == 1) {
-                v14 = gTouchState.mY;
-                a0->mUnk_1c18 = gTouchState.mX;
-                a0->mUnk_1c1a = v14;
-                a0->mUnk_94c = 3;
+            UpdateScrollList(&scene->mList);
+            console = gConsole;
+            if (console->mKeepPress == 1) {
+                touchY = gTouchState.mY;
+                scene->mTouchX = gTouchState.mX;
+                scene->mTouchY = touchY;
+                scene->mState = 3;
                 return;
             }
-            if (v6->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v7 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
-            a0->mUnk_930 = -1;
-            a0->mUnk_934 = -1;
+            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            scene->mTouchedRow = -1;
+            scene->mTouchedDetailRow = -1;
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            switch (v7) {
+            switch (rect) {
                 case 3:
-                    a0->mUnk_930 = 0;
+                    scene->mTouchedRow = 0;
                     break;
                 case 4:
-                    a0->mUnk_930 = 1;
+                    scene->mTouchedRow = 1;
                     break;
                 case 5:
-                    a0->mUnk_930 = 2;
+                    scene->mTouchedRow = 2;
                     break;
                 case 6:
-                    a0->mUnk_930 = 3;
+                    scene->mTouchedRow = 3;
                     break;
                 case 7:
-                    a0->mUnk_934 = 0;
+                    scene->mTouchedDetailRow = 0;
                     break;
                 case 8:
-                    a0->mUnk_934 = 1;
+                    scene->mTouchedDetailRow = 1;
                     break;
                 case 9:
-                    a0->mUnk_934 = 2;
+                    scene->mTouchedDetailRow = 2;
                     break;
                 case 0xa:
-                    a0->mUnk_934 = 3;
+                    scene->mTouchedDetailRow = 3;
                     break;
             }
-            v8 = a0->mUnk_930;
-            if (v8 >= 0) {
-                a0->mUnk_92c = GetScrollListItemIndex(&a0->mUnk_04, v8);
-                if (a0->mUnk_92c < 0) {
+            row = scene->mTouchedRow;
+            if (row >= 0) {
+                scene->mTouchedItemIndex = GetScrollListItemIndex(&scene->mList, row);
+                if (scene->mTouchedItemIndex < 0) {
                     return;
                 }
-                v13 = GetScrollListRowSlot(&a0->mUnk_04, a0->mUnk_930);
-                v12 = &a0->mUnk_6c[a0->mUnk_92c];
-                func_0208fd18(v12->mKind, v12->mId);
-                func_02102df4(2, 0x1d, 0, (s16) (a0->mUnk_930 * 0x24));
+                rowSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedRow);
+                item = &scene->mItems[scene->mTouchedItemIndex];
+                func_0208fd18(item->mKind, item->mId);
+                func_02102df4(2, 0x1d, 0, (s16) (scene->mTouchedRow * 0x24));
                 func_02102c14(2, 0x1d, 1);
-                func_02103240(2, v13 + 7, func_02103268(2, 0xd));
-                v3->mUnk_04[*v2] = a0->mUnk_04.mScroll;
-                a0->mUnk_94c = 1;
+                func_02103240(2, rowSlot + 7, func_02103268(2, 0xd));
+                scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
+                scene->mState = 1;
                 SetKeepTouchEnabled(0);
                 return;
             }
-            v9 = a0->mUnk_934;
-            if (v9 < 0) {
+            detailRow = scene->mTouchedDetailRow;
+            if (detailRow < 0) {
                 return;
             }
-            a0->mUnk_92c = GetScrollListItemIndex(&a0->mUnk_04, v9);
-            if (a0->mUnk_92c < 0) {
+            scene->mTouchedItemIndex = GetScrollListItemIndex(&scene->mList, detailRow);
+            if (scene->mTouchedItemIndex < 0) {
                 return;
             }
-            v10 = GetScrollListRowSlot(&a0->mUnk_04, a0->mUnk_934);
+            detailSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedDetailRow);
             func_0208ff8c(0x18);
-            func_02103240(2, v10 + 0x15, func_02103268(2, 0x1b));
-            v3->mUnk_04[*v2] = a0->mUnk_04.mScroll;
-            a0->mUnk_94c = 1;
+            func_02103240(2, detailSlot + 0x15, func_02103268(2, 0x1b));
+            scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
+            scene->mState = 1;
             SetKeepTouchEnabled(0);
             return;
         case 1:
-            a0->mUnk_93c = a0->mUnk_93c + 1u;
-            if (a0->mUnk_93c <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1u;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            if (a0->mUnk_930 >= 0) {
-                v18 = &a0->mUnk_6c[a0->mUnk_92c];
-                a0->mUnk_93c = 0;
-                a0->mUnk_94c = -1;
+            if (scene->mTouchedRow >= 0) {
+                openItem = &scene->mItems[scene->mTouchedItemIndex];
+                scene->mStateFrames = 0;
+                scene->mState = -1;
                 func_02102c14(2, 0x1d, 0);
-                SetPickedItem(v18->mKind, v18->mId);
-                data_02159eb4->mActionRequested = 2;
+                SetPickedItem(openItem->mKind, openItem->mId);
+                gConsole->mActionRequested = 2;
                 return;
             }
-            v15 = a0->mUnk_934;
-            if (v15 < 0) {
+            pendingRow = scene->mTouchedDetailRow;
+            if (pendingRow < 0) {
                 return;
             }
-            v16 = GetScrollListRowSlot(&a0->mUnk_04, v15);
-            func_02103240(2, v16 + 0x15, func_02103268(2, 0x1c));
-            a0->mUnk_93c = 0;
-            a0->mUnk_94c = 2;
+            detailButton = GetScrollListRowSlot(&scene->mList, pendingRow);
+            func_02103240(2, detailButton + 0x15, func_02103268(2, 0x1c));
+            scene->mStateFrames = 0;
+            scene->mState = 2;
             return;
         case 2:
-            a0->mUnk_93c = a0->mUnk_93c + 1u;
-            if (a0->mUnk_93c <= 0xa) {
+            scene->mStateFrames = scene->mStateFrames + 1u;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            v19 = &a0->mUnk_6c[a0->mUnk_92c];
-            v20 = func_020ed624(2, 0, v19->mUnk_06, 2);
-            func_020f1da8(0, a0->mUnk_944, 0xb);
-            func_020f130c(0, func_02103290(2), a0->mUnk_944, 0xd, v20);
-            v21 = func_020ed624(2, 0, v19->mUnk_06, 0);
-            func_020f1d00(0, 6);
-            func_020f1ba4(0, func_02103290(2), 6, 0xc, v21);
-            func_020ff75c(a0->mUnk_00, 2, 0x28, v19->mUnk_08, 7);
-            a0->mUnk_93c = 0;
-            a0->mUnk_94c = 4;
+            detailItem = &scene->mItems[scene->mTouchedItemIndex];
+            description = CopyConsoleMessage(2, 0, detailItem->mMessageId, 2);
+            FillBgTextBox(0, scene->mDetailTextBox, 0xb);
+            PrintBgTextBox(0, func_02103290(2), scene->mDetailTextBox, 0xd, description);
+            name = CopyConsoleMessage(2, 0, detailItem->mMessageId, 0);
+            ClearTextBoxByKey(0, 6);
+            PrintTextBox(0, func_02103290(2), 6, 0xc, name);
+            func_020ff75c(scene->mIconArchiveId, 2, 0x28, detailItem->mIconName, 7);
+            scene->mStateFrames = 0;
+            scene->mState = 4;
             SetKeepTouchEnabled(0);
             return;
         case 3:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             RequestItemGroupScene();
             return;
         case 4:
-            a0->mUnk_940 = a0->mUnk_940 + 0x20u;
-            func_02102df4(2, 6, (s16) a0->mUnk_940, 0);
-            func_02102df4(2, 0x27, (s16) a0->mUnk_940, 0);
-            func_02102df4(2, 0x28, (s16) a0->mUnk_940, 0);
-            if (a0->mUnk_940 <= 0) {
+            scene->mPanelScrollX = scene->mPanelScrollX + 0x20u;
+            func_02102df4(2, 6, (s16) scene->mPanelScrollX, 0);
+            func_02102df4(2, 0x27, (s16) scene->mPanelScrollX, 0);
+            func_02102df4(2, 0x28, (s16) scene->mPanelScrollX, 0);
+            if (scene->mPanelScrollX <= 0) {
                 return;
             }
-            a0->mUnk_940 = 0;
-            a0->mUnk_94c = 5;
+            scene->mPanelScrollX = 0;
+            scene->mState = 5;
             SetKeepTouchEnabled(1);
             return;
         case 5:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             SetKeepTouchEnabled(0);
-            a0->mUnk_94c = 6;
+            scene->mState = 6;
             return;
         case 6:
-            a0->mUnk_940 = a0->mUnk_940 - 0x20u;
-            func_02102df4(2, 6, (s16) a0->mUnk_940, 0);
-            func_02102df4(2, 0x27, (s16) a0->mUnk_940, 0);
-            func_02102df4(2, 0x28, (s16) a0->mUnk_940, 0);
-            if (a0->mUnk_940 < -0xff) {
-                a0->mUnk_940 = -0xff;
-                a0->mUnk_94c = 7;
+            scene->mPanelScrollX = scene->mPanelScrollX - 0x20u;
+            func_02102df4(2, 6, (s16) scene->mPanelScrollX, 0);
+            func_02102df4(2, 0x27, (s16) scene->mPanelScrollX, 0);
+            func_02102df4(2, 0x28, (s16) scene->mPanelScrollX, 0);
+            if (scene->mPanelScrollX < -0xff) {
+                scene->mPanelScrollX = -0xff;
+                scene->mState = 7;
             }
             return;
         case 7:
             SetKeepTouchEnabled(1);
-            a0->mUnk_94c = 0;
+            scene->mState = 0;
             return;
         default:
             return;
     }
 }
 
-void func_020f0448(struct Unk020f05e0 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void ItemListSceneBeforeTransfer(struct ItemListScene *scene) {
+    s32 listPos;
+    s32 offsetY;
+    s32 state;
 
-    v1 = GetScrollListOffsetY(&a0->mUnk_04);
-    v2 = -0x20 - v1 % 0x48;
-    if (data_02159eb4->mState == 3) {
-        v2 = 0;
+    listPos = GetScrollListOffsetY(&scene->mList);
+    offsetY = -0x20 - listPos % 0x48;
+    if (gConsole->mState == 3) {
+        offsetY = 0;
     }
-    reg_G2S_DB_BG2OFS = 0x1ff0000 & (v2 << 0x10);
-    if (a0->mUnk_948 != 0) {
+    reg_G2S_DB_BG2OFS = 0x1ff0000 & (offsetY << 0x10);
+    if (scene->mPanelSetupPending != 0) {
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x43) | 0x704;
         reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & ~3) | 1;
-        a0->mUnk_948 = 0;
+        scene->mPanelSetupPending = 0;
     }
-    reg_G2S_DB_BG3OFS = -a0->mUnk_940 & 0x1ff;
-    v3 = a0->mUnk_94c;
-    switch (v3) {
+    reg_G2S_DB_BG3OFS = -scene->mPanelScrollX & 0x1ff;
+    state = scene->mState;
+    switch (state) {
         case 4:
         case 5:
         case 6:
             reg_G2S_DB_WININ = (reg_G2S_DB_WININ & ~0x3f) | 0x18;
             reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x17;
-            reg_G2S_DB_WIN0H = (a0->mUnk_940 + 0xff) & 0xff;
+            reg_G2S_DB_WIN0H = (scene->mPanelScrollX + 0xff) & 0xff;
             reg_G2S_DB_WIN0V = 0x20b0;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
             break;
@@ -439,58 +439,58 @@ void func_020f0448(struct Unk020f05e0 *a0) {
     }
 }
 
-void func_020f03e4(struct Unk020f05e0 *a0) {
-    s32 v1;
+void ItemListSceneAfterTransfer(struct ItemListScene *scene) {
+    s32 visible;
 
-    v1 = 0;
-    if (data_02159eb4->mState != 2) {
+    visible = 0;
+    if (gConsole->mState != 2) {
         return;
     }
-    switch (a0->mUnk_94c) {
+    switch (scene->mState) {
         case 4:
         case 5:
         case 6:
-            v1 = 1;
+            visible = 1;
             break;
     }
-    func_020ed280(2, 8, v1);
+    SetConsolePlanesVisible(2, 8, visible);
 }
 
-void func_020f039c(struct Unk020f05e0 *a0) {
-    if (data_02159eb4->mPrevScene != 0xb) {
+void SetupItemListSceneEnter(struct ItemListScene *scene) {
+    if (gConsole->mPrevScene != 0xb) {
         return;
     }
-    func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
+    func_02102080(0x14, scene->mTouchX, scene->mTouchY);
 }
 
-void func_020f02c0(struct Unk020f05e0 *a0) {
-    if (data_02159eb4->mPrevScene == 0xb && func_02101ff4() == 0) {
+void UpdateItemListSceneEnter(struct ItemListScene *scene) {
+    if (gConsole->mPrevScene == 0xb && func_02101ff4() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
     func_02101fd8();
-    func_020ed2fc(0xb, "/item_detail_bg.NSCR", 3);
-    func_02103658(3, data_02159eb4->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
-    a0->mUnk_940 = -0xff;
-    a0->mUnk_948 = 1;
-    a0->mUnk_944 =
-        func_020f1f90(0, 3, data_02159eb4->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
+    LoadConsoleSubScreenMap(0xb, "/item_detail_bg.NSCR", 3);
+    func_02103658(3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 0, 0x800);
+    scene->mPanelScrollX = -0xff;
+    scene->mPanelSetupPending = 1;
+    scene->mDetailTextBox =
+        CreateBgTextBox(0, 3, gConsole->mLayers[2].mBgImage.mScreenMaps[3], 5, 0xa, 0x16, 8, 0xe0, 0, 0xe0);
 }
 
-void func_020f029c(struct Unk020f05e0 *a0) {
-    a0->mUnk_940 = 0;
-    func_020ed2fc(0xb, "/item_list_bg.NSCR", 2);
+void SetupItemListSceneLeave(struct ItemListScene *scene) {
+    scene->mPanelScrollX = 0;
+    LoadConsoleSubScreenMap(0xb, "/item_list_bg.NSCR", 2);
 }
 
-void func_020f0254(void) {
-    struct Console *v1;
+void UpdateItemListSceneLeave(void) {
+    struct Console *console;
 
-    v1 = data_02159eb4;
-    if (v1->mNextScene == 0xb) {
-        if (v1->mFadeLevel == 0) {
-            v1->mLeaveDone = 1;
+    console = gConsole;
+    if (console->mNextScene == 0xb) {
+        if (console->mFadeLevel == 0) {
+            console->mLeaveDone = 1;
         }
     } else {
-        v1->mLeaveDone = 1;
+        console->mLeaveDone = 1;
     }
 }

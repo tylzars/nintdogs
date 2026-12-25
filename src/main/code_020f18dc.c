@@ -28,345 +28,350 @@
 #include "main/code_02103658.h"
 #include "vram_transfer_queue.h"
 
-static inline s32 func_020f21e4_inline(s32 a0) {
-    s32 v0;
-    s32 v1;
-    struct Unk020f1e64 *v2;
-    struct BgTextBoxData *v3;
+static inline s32 FindObjTextBoxIndex(s32 key) {
+    s32 found;
+    s32 i;
+    struct TextBox *box;
+    struct BgTextBoxData *parts;
 
-    v0 = -1;
-    v2 = &data_02159eb8->mBoxes;
-    for (v1 = 0; v1 < 0x18; v1++) {
-        v3 = &v2->mUnk_18;
-        if (v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && v3->mKey == a0) {
-            v0 = v1;
+    found = -1;
+    box = &gTextBoxPool->mBoxes;
+    for (i = 0; i < 0x18; i++) {
+        parts = &box->mData;
+        if (box->mUsed != 0 && box->mIsObj != 0 && parts->mKey == key) {
+            found = i;
             break;
         }
-        v2++;
+        box++;
     }
-    return v0;
+    return found;
 }
 
-static inline u16 *func_020f1da8_inline(struct TextBoxPool *a0, struct BgTextBoxData *a1) {
-    u16 *v1;
+static inline u16 *GetBgTextBoxChars(struct TextBoxPool *pool, struct BgTextBoxData *parts) {
+    u16 *chars;
 
-    v1 = (u16 *) &a0->mCharBuffer;
-    if (v1 != 0) {
-        v1 += (a1->mCharIndex << 5) / 2;
+    chars = (u16 *) &pool->mCharBuffer;
+    if (chars != 0) {
+        chars += (parts->mCharIndex << 5) / 2;
     }
-    return v1;
+    return chars;
 }
 
-s32 func_020f2314(s32 a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4) {
-    s32 v9;
-    struct Unk020f1e64 *v6;
-    struct Unk020f1e64 *v5;
-    s32 v3;
-    struct Unk020f1e64 *v4;
-    struct TextBoxPool *v2;
-    s32 v1;
+s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct Unk020fbde0 *cellLayout, s32 cellEntry, s32 vramBase) {
+    s32 i;
+    struct TextBox *freeBox;
+    struct TextBox *box;
+    s32 count;
+    struct TextBox *boxes;
+    struct TextBoxPool *pool;
+    s32 found;
 
-    v1 = -1;
-    v2 = data_02159eb8;
-    v3 = 0;
-    v4 = &v2->mBoxes;
-    v5 = v4;
+    found = -1;
+    pool = gTextBoxPool;
+    count = 0;
+    boxes = &pool->mBoxes;
+    box = boxes;
     do {
-        if (v5->mUnk_00 == a0 && v5->mUnk_08 != 0 && v5->mUnk_18.mKey == a3) {
-            v1 = v3;
+        if (box->mLayer == layer && box->mIsObj != 0 && box->mData.mKey == cellEntry) {
+            found = count;
             break;
         }
-        v3++;
-        v5++;
-    } while (v3 < 0x18);
-    if (v1 < 0) {
-        v6 = &v2->mBoxes;
-        v1 = -1;
-        v3 = 0;
+        count++;
+        box++;
+    } while (count < 0x18);
+    if (found < 0) {
+        freeBox = &pool->mBoxes;
+        found = -1;
+        count = 0;
         do {
-            if (v6->mUnk_04 == 0) {
-                v1 = v3;
+            if (freeBox->mUsed == 0) {
+                found = count;
                 break;
             }
-            v3++;
-            v6++;
-        } while (v3 < 0x18);
-        func_020f240c(&v4[v1], a1, a2, a3, a0, a4);
-        v3 = 0;
-        v9 = 0;
-        v6 = &data_02159eb8->mBoxes;
+            count++;
+            freeBox++;
+        } while (count < 0x18);
+        InitObjTextBox(&boxes[found], cells, cellLayout, cellEntry, layer, vramBase);
+        count = 0;
+        i = 0;
+        freeBox = &gTextBoxPool->mBoxes;
         do {
-            if (v6->mUnk_04 != 0 && v6->mUnk_08 != 0) {
-                v3 += v6->mUnk_18.mUnk_0c;
+            if (freeBox->mUsed != 0 && freeBox->mIsObj != 0) {
+                count += freeBox->mData.mUnk_0c;
             }
-            v9++;
-            v6++;
-        } while (v9 < 0x18);
+            i++;
+            freeBox++;
+        } while (i < 0x18);
     }
-    return v1;
+    return found;
 }
 
-void func_020f2254(s32 a0, s32 a1, s32 a2) {
-    struct Unk020f1e64 *v1;
-    s32 v3;
-    struct Unk020f240cW *v2;
-    struct Unk02102d24W *v5;
+void SetObjTextBoxPalette(s32 layer, s32 boxIndex, s32 palette) {
+    struct TextBox *boxes;
+    s32 i;
+    struct ObjTextBoxData *parts;
+    struct ObjRecord *record;
 
-    v1 = &data_02159eb8->mBoxes;
-    if (a2 < 0 || a2 > 0xf) {
+    boxes = &gTextBoxPool->mBoxes;
+    if (palette < 0 || palette > 0xf) {
         return;
     }
-    if (a1 < 0 || a1 > 0x18) {
+    if (boxIndex < 0 || boxIndex > 0x18) {
         return;
     }
-    v2 = &v1[a1].mUnk_18B;
-    v3 = 0;
-    if (v2->mUnk_08 > 0) {
+    parts = &boxes[boxIndex].mUnk_18B;
+    i = 0;
+    if (parts->mObjCount > 0) {
         do {
-            v5 = &v2->mUnk_10->mUnk_00[v3];
-            a1 = (a2 & 0xf) << 0xc;
-            v5->mUnk_04 = (v5->mUnk_04 & ~0xf000) | a1;
-            v3++;
-        } while (v3 < v2->mUnk_08);
+            record = &parts->mObjs->mRecords[i];
+            boxIndex = (palette & 0xf) << 0xc;
+            record->mAttr2 = (record->mAttr2 & ~0xf000) | boxIndex;
+            i++;
+        } while (i < parts->mObjCount);
     }
 }
 
-s32 func_020f21e4(s32 a0, s32 a1) {
-    return func_020f21e4_inline(a1);
+s32 FindObjTextBox(s32 layer, s32 key) {
+    return FindObjTextBoxIndex(key);
 }
 
-void func_020f20fc(void) {
-    s32 v1;
-    struct Unk020f1e64 *v2;
-    s32 v3;
-    s32 v4;
-    struct BgTextBoxData *v5;
-    s32 v6;
+void QueueObjTextBoxUploads(void) {
+    s32 i;
+    struct TextBox *box;
+    s32 subDone;
+    s32 mainDone;
+    struct BgTextBoxData *parts;
+    s32 layer;
 
-    v1 = 0;
-    v2 = &data_02159eb8->mBoxes;
-    v3 = 0;
-    v4 = 0;
+    i = 0;
+    box = &gTextBoxPool->mBoxes;
+    subDone = 0;
+    mainDone = 0;
     do {
-        v5 = &v2->mUnk_18;
-        if (v2->mUnk_04 != 0 && v2->mUnk_08 != 0 && v5->mUnk_194 != 0) {
-            v6 = v2->mUnk_00;
-            if (v6 != 0) {
-                if (v6 == 1 && data_02159eb4->mLayers[0].mTransferPending == 0) {
-                    NNS_GfdRegisterNewVramTransferTask(0x13, v5->mUnk_19c, v2->mUnk_10, v2->mUnk_14);
-                    v5->mUnk_194 = v4;
+        parts = &box->mData;
+        if (box->mUsed != 0 && box->mIsObj != 0 && parts->mUploadPending != 0) {
+            layer = box->mLayer;
+            if (layer != 0) {
+                if (layer == 1 && gConsole->mLayers[0].mTransferPending == 0) {
+                    NNS_GfdRegisterNewVramTransferTask(0x13, parts->mVramOffset, box->mChars, box->mCharSize);
+                    parts->mUploadPending = mainDone;
                 }
-            } else if (data_02159eb4->mLayers[2].mTransferPending == 0) {
-                NNS_GfdRegisterNewVramTransferTask(0x23, v5->mUnk_19c, v2->mUnk_10, v2->mUnk_14);
-                v5->mUnk_194 = v3;
+            } else if (gConsole->mLayers[2].mTransferPending == 0) {
+                NNS_GfdRegisterNewVramTransferTask(0x23, parts->mVramOffset, box->mChars, box->mCharSize);
+                parts->mUploadPending = subDone;
             }
         }
-        v1++;
-        v2++;
-    } while (v1 < 0x18);
+        i++;
+        box++;
+    } while (i < 0x18);
 }
 
-s32 func_020f20b4(void) {
-    s32 v1;
-    s32 v2;
-    struct Unk020f1e64 *v3;
+s32 CountObjTextBoxTiles(void) {
+    s32 tiles;
+    s32 i;
+    struct TextBox *box;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = &data_02159eb8->mBoxes;
+    tiles = 0;
+    i = 0;
+    box = &gTextBoxPool->mBoxes;
     do {
-        if (v3->mUnk_04 != 0 && v3->mUnk_08 != 0) {
-            v1 += v3->mUnk_18.mUnk_0c;
+        if (box->mUsed != 0 && box->mIsObj != 0) {
+            tiles += box->mData.mUnk_0c;
         }
-        v2++;
-        v3++;
-    } while (v2 < 0x18);
-    return v1;
+        i++;
+        box++;
+    } while (i < 0x18);
+    return tiles;
 }
 
-void func_020f2038(s32 a0, s32 a1, s32 a2, s32 a3, u16 a4, s32 a5) {
-    struct Unk020f1e64 *v2;
-    struct Unk02085e88 *v1;
+void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s32 color) {
+    struct TextBox *box;
+    struct Unk02085e88 *font;
 
-    v2 = &(&data_02159eb8->mBoxes)[a1];
-    v1 = data_02159e5c;
-    func_02085e88(v1, 0xe011);
-    func_020863bc(v1, (struct Unk02086528 *) &v2->mUnk_18.mUnk_0c, a2, a3, a4, a5);
-    v2->mUnk_18.mBgUploadPending = 1;
+    box = &(&gTextBoxPool->mBoxes)[boxIndex];
+    font = data_02159e5c;
+    func_02085e88(font, 0xe011);
+    func_020863bc(font, (struct Unk02086528 *) &box->mData.mUnk_0c, posX, posY, code, color);
+    box->mData.mBgUploadPending = 1;
 }
 
-s32 func_020f1f90(s32 a0, s32 a1, u16 *a2, u16 a3, u16 a4, u16 a5, u16 a6, u16 a7, u16 a8, u16 a9) {
-    s32 v1;
-    s32 v2;
-    struct Unk020f1e64 *v3;
-    struct BgTextBoxData *v4;
+s32 CreateBgTextBox(s32 layer, s32 key, u16 *screenMap, u16 col, u16 row, u16 width, u16 height, u16 firstTile,
+                    u16 palette, u16 charIndex) {
+    s32 found;
+    s32 i;
+    struct TextBox *box;
+    struct BgTextBoxData *parts;
 
-    v1 = -1;
-    v2 = 0;
-    v3 = &data_02159eb8->mBoxes;
+    found = -1;
+    i = 0;
+    box = &gTextBoxPool->mBoxes;
     do {
-        if (v3->mUnk_04 == 0) {
-            v3->mUnk_04 = 1;
-            v1 = v2;
-            v3->mUnk_0c = a5;
-            v3->mUnk_0e = a6;
-            v3->mUnk_14 = (a5 * a6) << 5;
-            v3->mUnk_18.mKey = a1;
-            v4 = &v3->mUnk_18;
-            v4->mMapX = a3;
-            v4->mMapY = a4;
-            v4->mScreenMap = a2;
-            v4->mPalette = a8;
-            v4->mTileStart = a7;
-            v4->mCharIndex = a9;
-            func_020f1e64(a0, v3);
+        if (box->mUsed == 0) {
+            box->mUsed = 1;
+            found = i;
+            box->mWidth = width;
+            box->mHeight = height;
+            box->mCharSize = (width * height) << 5;
+            box->mData.mKey = key;
+            parts = &box->mData;
+            parts->mMapX = col;
+            parts->mMapY = row;
+            parts->mScreenMap = screenMap;
+            parts->mPalette = palette;
+            parts->mTileStart = firstTile;
+            parts->mCharIndex = charIndex;
+            InitBgTextBoxMap(layer, box);
             break;
         }
-        v2++;
-        v3++;
-    } while (v2 < 0x18);
-    return v1;
+        i++;
+        box++;
+    } while (i < 0x18);
+    return found;
 }
 
-static inline void func_020f1da8_inline2(u16 a0, void *a1, s32 a2) {
-    u16 b0;
+static inline void FillMemory16(u16 value, void *dest, s32 size) {
+    u16 fill;
 
-    *(u16 *) &b0 = a0;
-    MIi_CpuClear16(*(u16 *) &b0, a1, a2);
+    *(u16 *) &fill = value;
+    MIi_CpuClear16(*(u16 *) &fill, dest, size);
 }
 
-void func_020f1e64(s32 a0, struct Unk020f1e64 *a1) {
-    struct BgTextBoxData *v1;
-    u16 v2;
-    s32 v3;
-    s32 v5;
-    s32 v6;
-    s32 v4;
-    u16 *v9;
-    u16 v7;
-    u16 v8;
-    u16 v10;
+void InitBgTextBoxMap(s32 layer, struct TextBox *box) {
+    struct BgTextBoxData *parts;
+    u16 paletteBits;
+    s32 height;
+    s32 row;
+    s32 col;
+    s32 width;
+    u16 *screenMap;
+    u16 mapCol;
+    u16 mapRow;
+    u16 firstTile;
 
-    v1 = &a1->mUnk_18;
-    v2 = v1->mPalette << 0xc;
-    v3 = a1->mUnk_0e;
-    v4 = a1->mUnk_0c;
-    v7 = v1->mMapX;
-    v8 = v1->mMapY;
-    v9 = v1->mScreenMap;
-    v10 = v1->mTileStart;
-    for (v5 = 0; v5 < v3; v5++) {
-        for (v6 = 0; v6 < v4; v6++) {
-            v9[v7 + v6 + (v8 + v5) * 32] = v2 | (v10 + (v6 + v5 * v4)) & 0x3ff;
+    parts = &box->mData;
+    paletteBits = parts->mPalette << 0xc;
+    height = box->mHeight;
+    width = box->mWidth;
+    mapCol = parts->mMapX;
+    mapRow = parts->mMapY;
+    screenMap = parts->mScreenMap;
+    firstTile = parts->mTileStart;
+    for (row = 0; row < height; row++) {
+        for (col = 0; col < width; col++) {
+            screenMap[mapCol + col + (mapRow + row) * 32] = paletteBits | (firstTile + (col + row * width)) & 0x3ff;
         }
     }
-    a1->mUnk_10 = (u8 *) func_020f1da8_inline(data_02159eb8, v1);
-    func_02086528((struct Unk02086528 *) &v1->mUnk_0c, a1->mUnk_10, (u16) (v4 << 3), (u16) (v3 << 3), 0, 0);
-    v1->mBgUploadPending = 1;
+    box->mChars = (u8 *) GetBgTextBoxChars(gTextBoxPool, parts);
+    func_02086528((struct Unk02086528 *) &parts->mUnk_0c, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
+    parts->mBgUploadPending = 1;
 }
 
-void func_020f1da8(s32 a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    u16 v3;
-    s32 v4;
-    struct Unk020f1e64 *v5;
-    struct BgTextBoxData *v6;
-    struct TextBoxPool *v7;
+void FillBgTextBox(s32 layer, s32 boxIndex, s32 color) {
+    s32 nibble;
+    s32 size;
+    u16 pattern;
+    s32 i;
+    struct TextBox *box;
+    struct BgTextBoxData *parts;
+    struct TextBoxPool *pool;
 
-    v1 = a2 & 0xf;
-    v7 = data_02159eb8;
-    v5 = &(&v7->mBoxes)[a1];
-    v6 = &v5->mUnk_18;
-    v2 = v5->mUnk_14;
-    v3 = 0;
-    if (v5->mUnk_04 == 0) {
+    nibble = color & 0xf;
+    pool = gTextBoxPool;
+    box = &(&pool->mBoxes)[boxIndex];
+    parts = &box->mData;
+    size = box->mCharSize;
+    pattern = 0;
+    if (box->mUsed == 0) {
         return;
     }
-    if (v5->mUnk_08 != 0) {
+    if (box->mIsObj != 0) {
         return;
     }
-    for (v4 = 0; v4 < 8; v4++) {
-        v3 |= v1 << v4 * 4;
+    for (i = 0; i < 8; i++) {
+        pattern |= nibble << i * 4;
     }
-    func_020f1da8_inline2(v3, func_020f1da8_inline(v7, v6), v2);
-    v6->mBgUploadPending = 1;
+    FillMemory16(pattern, GetBgTextBoxChars(pool, parts), size);
+    parts->mBgUploadPending = 1;
 }
 
-void func_020f1d30(void) {
-    s32 v1;
-    struct Unk020f1e64 *v2;
-    s32 v3;
-    struct BgTextBoxData *v4;
+void QueueBgTextBoxUploads(void) {
+    s32 i;
+    struct TextBox *box;
+    s32 done;
+    struct BgTextBoxData *parts;
 
-    v1 = 0;
-    v2 = &data_02159eb8->mBoxes;
-    v3 = 0;
+    i = 0;
+    box = &gTextBoxPool->mBoxes;
+    done = 0;
     do {
-        if (v2->mUnk_04 != 0 && v2->mUnk_08 == 0) {
-            v4 = &v2->mUnk_18;
-            if (v4->mBgUploadPending != 0) {
-                v4->mBgUploadPending = v3;
-                func_02103688(v4->mKey, v2->mUnk_10, v4->mTileStart << 5, v2->mUnk_14);
+        if (box->mUsed != 0 && box->mIsObj == 0) {
+            parts = &box->mData;
+            if (parts->mBgUploadPending != 0) {
+                parts->mBgUploadPending = done;
+                func_02103688(parts->mKey, box->mChars, parts->mTileStart << 5, box->mCharSize);
             }
         }
-        v1++;
-        v2++;
-    } while (v1 < 0x18);
+        i++;
+        box++;
+    } while (i < 0x18);
 }
 
-void func_020f1d00(s32 a0, s32 a1) {
-    s32 v1;
+void ClearTextBoxByKey(s32 layer, s32 key) {
+    s32 boxIndex;
 
-    v1 = func_020f21e4(a0, a1);
-    if (v1 < 0) {
+    boxIndex = FindObjTextBox(layer, key);
+    if (boxIndex < 0) {
         return;
     }
-    func_020f2664(v1, 0);
+    FillObjTextBox(boxIndex, 0);
 }
 
-static inline void func_020f1ba4_inline(s32 a0, s32 a1, struct Unk02085ce8B *a2, struct Unk020f1e64 **a3,
-                                        struct Unk020861a4Z *b32, struct Unk020861a4Z *b34) {
-    b32->mUnk_00_0 = 0;
-    *a3 = &data_02159eb8->mBoxes;
-    b32->mUnk_00_12 = a2->mUnk_00_c;
-    b32->mUnk_00_14 = a2->mUnk_00_e;
-    b34->mUnk_00_0 = 0;
-    b34->mUnk_00_12 = a2->mUnk_02_c;
-    b34->mUnk_00_14 = a2->mUnk_02_e;
-    func_020f2254(a0, func_020f21e4(a0, a1), a2->mUnk_06_8);
+static inline void PrepareTextBoxPrint(s32 layer, s32 key, struct Unk02085ce8B *label, struct TextBox **outBoxes,
+                                       struct Unk020861a4Z *alignX, struct Unk020861a4Z *alignY) {
+    alignX->mUnk_00_0 = 0;
+    *outBoxes = &gTextBoxPool->mBoxes;
+    alignX->mUnk_00_12 = label->mUnk_00_c;
+    alignX->mUnk_00_14 = label->mUnk_00_e;
+    alignY->mUnk_00_0 = 0;
+    alignY->mUnk_00_12 = label->mUnk_02_c;
+    alignY->mUnk_00_14 = label->mUnk_02_e;
+    SetObjTextBoxPalette(layer, FindObjTextBox(layer, key), label->mUnk_06_8);
 }
 
-void func_020f1ba4(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4) {
-    struct Unk02085ce8B *v1;
-    struct Unk020861a4Z b32;
-    struct Unk020861a4Z b34;
-    struct Unk020f1e64 *v2;
+void PrintTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text) {
+    struct Unk02085ce8B *label;
+    struct Unk020861a4Z alignX;
+    struct Unk020861a4Z alignY;
+    struct TextBox *box;
 
-    v1 = func_02085ce8(a1, a3);
-    func_020f1ba4_inline(a0, a2, v1, &v2, &b32, &b34);
-    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a4, v1->mUnk_06, -1, -1, 0);
+    label = func_02085ce8(labelLayout, labelIndex);
+    PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, -1,
+                    0);
 }
 
-void func_020f1a44(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, void *a4, s32 a5) {
-    struct Unk02085ce8B *v1;
-    struct Unk020861a4Z b32;
-    struct Unk020861a4Z b34;
-    struct Unk020f1e64 *v2;
+void PrintTextBoxFixedPitch(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text,
+                            s32 pitch) {
+    struct Unk02085ce8B *label;
+    struct Unk020861a4Z alignX;
+    struct Unk020861a4Z alignY;
+    struct TextBox *box;
 
-    v1 = func_02085ce8(a1, a3);
-    func_020f1ba4_inline(a0, a2, v1, &v2, &b32, &b34);
-    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, a4, v1->mUnk_06, -1, a5, 0);
+    label = func_02085ce8(labelLayout, labelIndex);
+    PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, pitch,
+                    0);
 }
 
-void func_020f18dc(s32 a0, struct Unk02085ce8 *a1, s32 a2, s32 a3, struct Unk020cb9f8 *a4, s32 a5, s32 a6,
-                   u16 *(*a7)(s32, s32)) {
-    struct Unk02085ce8B *v1;
-    struct Unk020861a4Z b32;
-    struct Unk020861a4Z b34;
-    struct Unk020f1e64 *v2;
+void PrintTextBoxMessage(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex,
+                         struct Unk020cb9f8 *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32)) {
+    struct Unk02085ce8B *label;
+    struct Unk020861a4Z alignX;
+    struct Unk020861a4Z alignY;
+    struct TextBox *box;
 
-    v1 = func_02085ce8(a1, a3);
-    func_020f1ba4_inline(a0, a2, v1, &v2, &b32, &b34);
-    func_020f2a18(a0, v2, a2, b32, b34, v1->mUnk_04, v1->mUnk_05, func_020cbbe8(a4, a5, a6), v1->mUnk_06, -1, -1, a7);
+    label = func_02085ce8(labelLayout, labelIndex);
+    PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05,
+                    func_020cbbe8(messages, messageId, args), label->mUnk_06, -1, -1, insertFunc);
 }

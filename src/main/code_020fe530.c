@@ -105,17 +105,17 @@ void func_020fee80(struct Unk020fec8c *a0) {
     func_021034d8(2, v4);
     func_0210334c(2, v5);
     func_021032f0(2, v6);
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0xa, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
     v7 = 0;
     v8 = 0;
     do {
         func_02102c14(2, (u16) (v7 + 0xe), v8);
         v7++;
     } while (v7 < 7);
-    func_020ed59c(2, 0, 3);
-    func_020f2774();
+    SetConsoleMessageFile(2, 0, 3);
+    ResetTextBoxes();
     v9 = 0;
     v10 = 0;
     v11 = 0;
@@ -127,12 +127,12 @@ void func_020fee80(struct Unk020fec8c *a0) {
     do {
         v17 = v9;
         v18 = 0;
-        v19 = func_020f2314(v18, v5, v3, v17, v18);
-        v20 = func_020ed624(2, v12, v15, v9);
-        func_020f2664(v19, v13);
-        func_020f2254(v14, v19, v16);
+        v19 = FindOrCreateObjTextBox(v18, v5, v3, v17, v18);
+        v20 = CopyConsoleMessage(2, v12, v15, v9);
+        FillObjTextBox(v19, v13);
+        SetObjTextBoxPalette(v14, v19, v16);
         if (v20 != 0) {
-            func_020f1ba4(v10, v4, v17, v17, v20);
+            PrintTextBox(v10, v4, v17, v17, v20);
         }
         v9++;
     } while (v9 < 7);
@@ -162,7 +162,7 @@ void func_020fec8c(struct Unk020fec8c *a0) {
         default:
             return;
         case 0:
-            v2 = data_02159eb4;
+            v2 = gConsole;
             if (v2->mKeepPress == 1) {
                 a0->mUnk_08 = 2;
                 return;
@@ -219,7 +219,7 @@ void func_020fec8c(struct Unk020fec8c *a0) {
             RequestItemListScene(a0->mUnk_0c, -1);
             return;
         case 2:
-            v6 = data_02159eb4;
+            v6 = gConsole;
             if (v6->mKeepPressDone == 1) {
                 v6->mActionRequested = 1;
                 a0->mUnk_08 = -1;
@@ -236,7 +236,7 @@ void func_020febec(struct Unk020fec8c *a0) {
     s32 v1;
 
     a0->mUnk_00 = 0;
-    v1 = data_02159eb4->mPrevScene;
+    v1 = gConsole->mPrevScene;
     switch (v1) {
         default:
             return;
@@ -259,18 +259,18 @@ void func_020feb34(struct Unk020fec8c *a0) {
     if (a0->mUnk_00 <= 0x14) {
         return;
     }
-    v1 = data_02159eb4->mPrevScene;
+    v1 = gConsole->mPrevScene;
     switch (v1) {
         case 3:
         case 4:
         case 0xa:
         case 0xe:
-            func_020edc34();
+            FinishConsoleSceneEnter();
             break;
         case 7:
         case 0xc:
             if (func_02101ff4() != 0) {
-                func_020edc34();
+                FinishConsoleSceneEnter();
                 func_02101fd8();
             }
             break;
@@ -278,7 +278,7 @@ void func_020feb34(struct Unk020fec8c *a0) {
 }
 
 void func_020feafc(struct Unk020fec8c *a0) {
-    if (data_02159eb4->mNextScene == 3) {
+    if (gConsole->mNextScene == 3) {
         func_02003c00(0x14);
     }
     a0->mUnk_00 = 0;
@@ -288,13 +288,13 @@ void func_020fea64(void) {
     struct Console *v1;
     s32 v2;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     v2 = v1->mNextScene;
     if (v2 == 3) {
         if (func_02003a34() == 0) {
             return;
         }
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
         return;
     }
     if (v2 == 4) {
@@ -315,19 +315,19 @@ void func_020fe9f4(void) {
     struct Console *v2;
     struct Unk020fd7f4 *v3;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     if (v1->mScene != 0x26) {
         return;
     }
     func_020fe9f4_inline(v1)->mUnk_00 = 1;
-    v2 = data_02159eb4;
+    v2 = gConsole;
     if (v2->mScene != 0x26) {
         return;
     }
     v3 = func_020fe9f4_inline(v2);
     v3->mUnk_30 = 0;
     data_02145394[0] = 0;
-    func_020f1da8(0, v3->mUnk_10, 0);
+    FillBgTextBox(0, v3->mUnk_10, 0);
     func_020fd7f4(v3);
 }
 
@@ -336,7 +336,7 @@ s32 func_020fe9d4(void) {
     struct Console *v2;
 
     v1 = 0;
-    v2 = data_02159eb4;
+    v2 = gConsole;
     if (v2->mScene == 0x26) {
         v1 = func_020fe9f4_inline(v2)->mUnk_00;
     }
@@ -344,11 +344,11 @@ s32 func_020fe9d4(void) {
 }
 
 void func_020fe9bc(s32 a0) {
-    data_02159eb4->mKeyboardSettings.mUnk_04 = a0;
+    gConsole->mKeyboardSettings.mUnk_04 = a0;
 }
 
 void func_020fe9a4(s32 a0) {
-    data_02159eb4->mKeyboardSettings.mUnk_00 = a0;
+    gConsole->mKeyboardSettings.mUnk_00 = a0;
 }
 
 static inline void func_020fe530_inline(struct Unk020fe530Y *a0, s32 a1, u16 *a2, s32 a3, s32 a4) {
@@ -364,7 +364,7 @@ static inline void func_020fe530_inline(struct Unk020fe530Y *a0, s32 a1, u16 *a2
         v5 = v2->mAxisY.mPosition;
         v6 = v2->mWidth;
         if (a2[v1] != 0) {
-            func_020f2038(0, a1, v4 + (v6 >> 1) - 0x33, v5 - 0x47, a2[v1], 7);
+            PrintBgTextBoxChar(0, a1, v4 + (v6 >> 1) - 0x33, v5 - 0x47, a2[v1], 7);
         }
     }
 }
@@ -375,7 +375,7 @@ void func_020fe530(struct Unk020fd7f4 *a0) {
     s32 *v3;
 
     v1 = a0->mUnk_1c5c.mUnk_00;
-    v2 = (struct Unk020fe530Y *) &((struct Unk020edfdc *) data_02159eb4->mLayers)->mUnk_528;
+    v2 = (struct Unk020fe530Y *) &((struct Unk020edfdc *) gConsole->mLayers)->mUnk_528;
     v3 = &v2->mUnk_24;
     switch (v1) {
         case 0:

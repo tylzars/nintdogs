@@ -64,7 +64,7 @@ u16 *func_020ea260(s32 a0, s32 a1) {
     v2 = data_021445e8;
     switch ((u32) a0) {
         case 0x30000:
-            v2 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mUnk_0c;
+            v2 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
             break;
         case 0x30002:
             if (a1 == 0) {
@@ -90,11 +90,11 @@ u16 *func_020ea260(s32 a0, s32 a1) {
             break;
         case 0x30006:
             v5 = &data_02159e94->mUnk_104;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_06, 0);
+            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mMessageId, 0);
             break;
         case 0x30014:
             v5 = &data_02159e94->mUnk_104;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mUnk_06, 1);
+            v2 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v5->mUnk_00, v5->mUnk_02)->mMessageId, 1);
             break;
         case 0x30015:
             v5 = &data_02159e94->mUnk_104;
@@ -132,14 +132,14 @@ u16 *func_020ea260(s32 a0, s32 a1) {
 
 u16 *func_020ea1a0(s32 a0, s32 a1) {
     u16 *v1;
-    struct Unk020cf000 *v2;
+    struct FriendProfile *v2;
 
     v1 = data_021445e4;
     switch (a0) {
         case 0x30000:
             v2 = func_020cf000(data_02159e94->mUnk_140);
             if (v2) {
-                v1 = v2->mUnk_00.mUnk_0c;
+                v1 = v2->mUnk_00.mNickName;
             }
             break;
         case 0x30003:
@@ -255,7 +255,7 @@ void func_020e9d88(struct Unk0203b934_108 *a0) {
         a0->mUnk_30 = 0;
         return;
     }
-    v1 = data_02159eb4->mKeepPressDone;
+    v1 = gConsole->mKeepPressDone;
     if (v1 == 1) {
         func_020decd0(a0, 0xa);
         func_020dec04(a0, 0);
@@ -522,7 +522,7 @@ void func_020e9868(struct Unk0203b934_108 *a0) {
                 return;
             }
             v5 = 0;
-            v6 = data_02159eb4;
+            v6 = gConsole;
             if (v6->mScene == 3) {
                 v5 = GetHomeSceneWork(v6)->mScrollResetPending;
             }

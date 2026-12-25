@@ -29,74 +29,75 @@
 #include "main/code_020f30a4.h"
 #include "wide_string_functions.h"
 
-struct Unk020f240c_109 data_02144ca0[16] = {
+struct ObjShapeSize gObjShapeSizes[16] = {
     {8, 8},    {0x10, 0x10}, {0x20, 0x20}, {0x40, 0x40}, {0x10, 8}, {0x20, 8}, {0x20, 0x10}, {0x40, 0x20},
     {8, 0x10}, {8, 0x20},    {0x10, 0x20}, {0x20, 0x40}, {0, 0},    {0, 0},    {0, 0},       {0, 0}};
 
-void func_020f240c(struct Unk020f1e64 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, s32 a3, s32 a4, s32 a5) {
-    s32 v14;
-    s32 v10;
-    s32 v11;
-    u16 v26;
-    u32 v24;
-    u32 v25;
-    u8 *v5;
-    s32 v3;
-    s32 v6;
-    struct Unk020f240cW *v4;
-    struct Unk020f240c_108 *v7;
-    s32 v9;
-    struct Unk020f240cW *v18;
-    s32 v15;
-    u32 v22;
-    s32 v23;
+void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct Unk020fbde0 *cellLayout, s32 cellEntry, s32 layer,
+                    s32 vramBase) {
+    s32 i;
+    s32 objX;
+    s32 objY;
+    u16 objTiles;
+    u32 objWidth;
+    u32 objHeight;
+    u8 *chars;
+    s32 entryIndex;
+    s32 objCount;
+    struct ObjTextBoxData *parts;
+    struct LayoutEntrySize *size;
+    s32 tiles;
+    struct ObjTextBoxData *partsAlias;
+    s32 firstChar;
+    u32 attr;
+    s32 shape;
 
-    v5 = data_02159eb8->mUnk_6b18.mUnk_830;
-    v3 = a2->mUnk_08[a3].mUnk_04;
-    v4 = &a0->mUnk_18B;
-    v6 = GetLayoutEntryRecordCount(a1, v3);
-    v7 = GetLayoutEntry(a1, v3);
-    v4->mUnk_10 = GetLayoutEntryFirstRecord(a1, v3);
-    v15 = v4->mUnk_10->mUnk_00[0].mUnk_08;
-    v9 = 0;
-    v10 = 0;
-    v11 = 0;
-    a0->mUnk_04 = 1;
-    a0->mUnk_08 = 1;
-    a0->mUnk_10 = v5;
-    a0->mUnk_00 = a4;
-    v4->mUnk_04 = v3;
-    a0->mUnk_18B.mUnk_00 = a3;
-    v4->mUnk_08 = v6;
-    v4->mUnk_19c = a5 + (v15 << 7);
-    v14 = 0;
-    if (v6 > 0) {
-        v18 = &a0->mUnk_18B;
-        for (; v14 < v6; v14++) {
-            v22 = v4->mUnk_10->mUnk_00[v14].mUnk_00B;
-            v23 = (v22 >> 0x1e) + ((u32) (v22 << 0x10) >> 0x1e << 2);
-            v24 = data_02144ca0[v23].mUnk_00;
-            v25 = data_02144ca0[v23].mUnk_02;
-            v4->mUnk_114[v14] = v10;
-            v4->mUnk_154[v14] = v11;
-            v26 = (v24 >> 3) * (v25 >> 3);
-            if (v26 != 0 && v26 <= 0x40) {
-                func_02086528((struct Unk02086528 *) ((u8 *) v18->mUnk_14 + v14 * 0x10),
-                              data_02159eb8->mUnk_6b18.mUnk_830, v24, v25, 0, 0);
-                data_02159eb8->mUnk_6b18.mUnk_830 = data_02159eb8->mUnk_6b18.mUnk_830 + (v26 << 5);
+    chars = gTextBoxPool->mUnk_6b18.mUnk_830;
+    entryIndex = cellLayout->mUnk_08[cellEntry].mUnk_04;
+    parts = &box->mUnk_18B;
+    objCount = GetLayoutEntryRecordCount(cells, entryIndex);
+    size = GetLayoutEntry(cells, entryIndex);
+    parts->mObjs = GetLayoutEntryFirstRecord(cells, entryIndex);
+    firstChar = parts->mObjs->mRecords[0].mCharIndex;
+    tiles = 0;
+    objX = 0;
+    objY = 0;
+    box->mUsed = 1;
+    box->mIsObj = 1;
+    box->mChars = chars;
+    box->mLayer = layer;
+    parts->mCellEntry = entryIndex;
+    box->mUnk_18B.mKey = cellEntry;
+    parts->mObjCount = objCount;
+    parts->mVramOffset = vramBase + (firstChar << 7);
+    i = 0;
+    if (objCount > 0) {
+        partsAlias = &box->mUnk_18B;
+        for (; i < objCount; i++) {
+            attr = parts->mObjs->mRecords[i].mAttr01;
+            shape = (attr >> 0x1e) + ((u32) (attr << 0x10) >> 0x1e << 2);
+            objWidth = gObjShapeSizes[shape].mWidth;
+            objHeight = gObjShapeSizes[shape].mHeight;
+            parts->mObjX[i] = objX;
+            parts->mObjY[i] = objY;
+            objTiles = (objWidth >> 3) * (objHeight >> 3);
+            if (objTiles != 0 && objTiles <= 0x40) {
+                func_02086528((struct Unk02086528 *) ((u8 *) partsAlias->mCanvases + i * 0x10),
+                              gTextBoxPool->mUnk_6b18.mUnk_830, objWidth, objHeight, 0, 0);
+                gTextBoxPool->mUnk_6b18.mUnk_830 = gTextBoxPool->mUnk_6b18.mUnk_830 + (objTiles << 5);
             }
-            v10 += v24;
-            v9 += v26;
-            data_02159eb8->mObjCount = data_02159eb8->mObjCount + 1;
-            if (v10 >= v7->mUnk_00) {
-                v11 += v25;
-                v10 = 0;
+            objX += objWidth;
+            tiles += objTiles;
+            gTextBoxPool->mObjCount = gTextBoxPool->mObjCount + 1;
+            if (objX >= size->mWidth) {
+                objY += objHeight;
+                objX = 0;
             }
         }
     }
-    v4->mUnk_0c = v9;
-    a0->mUnk_0c = v7->mUnk_00;
-    a0->mUnk_0e = v7->mUnk_01;
-    a0->mUnk_14 = v9 << 5;
-    v4->mUnk_198 = a5;
+    parts->mTileCount = tiles;
+    box->mWidth = size->mWidth;
+    box->mHeight = size->mHeight;
+    box->mCharSize = tiles << 5;
+    parts->mVramBase = vramBase;
 }

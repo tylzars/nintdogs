@@ -77,9 +77,9 @@ void InitKennelTopScene(void) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_02102c34(2, 0, 1);
     func_02102c34(2, 2, 1);
     func_02102c14(2, 0, 0);
@@ -115,7 +115,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             if (isSliding != 0) {
                 return;
             }
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mState = 5;
                 return;
@@ -176,7 +176,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             data_02159e74->mUnk_04->mUnk_0a = -3;
             return;
         case 5:
-            if (data_02159eb4->mKeepPressDone != 1) {
+            if (gConsole->mKeepPressDone != 1) {
                 return;
             }
             data_02159e74->mUnk_04->mUnk_0a = -2;
@@ -215,13 +215,13 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
     scene->mFadeFrames = 0;
     scene->mState = 0;
     greetingShown = &scene->mGreetingShown;
-    if (data_02159eb4->mPrevScene == 0x17) {
+    if (gConsole->mPrevScene == 0x17) {
         func_02102030(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (*greetingShown == 0) {
         if (func_020d01f8() == 0 && gKennelIntroShown == 0) {
             func_020d2c64(8, 0x235a, 0, 0, 0);
-            data_02159eb4->mFadeLevel = 0x10;
+            gConsole->mFadeLevel = 0x10;
             gKennelIntroShown = TRUE;
             scene->mShowsIntro = TRUE;
         } else {
@@ -247,10 +247,10 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
         func_02102c34(2, 2, 0);
         func_02102c14(2, 0, 1);
         func_02102c14(2, 2, 1);
-        func_020edc34();
+        FinishConsoleSceneEnter();
         return;
     }
-    if (data_02159eb4->mPrevScene == 0x17 && func_02101ff4() == 0) {
+    if (gConsole->mPrevScene == 0x17 && func_02101ff4() == 0) {
         return;
     }
     func_02101fd8();
@@ -278,7 +278,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
             func_02102c34(2, 0, 0);
             scene->mFadeFrames = 0;
             scene->mState = 2;
-            func_020edc34();
+            FinishConsoleSceneEnter();
             return;
     }
 }

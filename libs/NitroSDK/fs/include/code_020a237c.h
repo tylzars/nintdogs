@@ -2,8 +2,8 @@
 
 #include "types.h"
 
-struct Unk020a2428;
+struct HotelSelectScene;
 
-void SetupHotelSelectSceneEnter(struct Unk020a2428 *scene);
+void SetupHotelSelectSceneEnter(struct HotelSelectScene *scene);
 void NopHotelSelectSceneAfterTransfer(void);
 void NopHotelSelectSceneBeforeTransfer(void);

@@ -20,7 +20,7 @@ struct OptionBirthScene {
     /* 0065 */ u8 pad_65[0x3];
     /* 0068 */ struct NumberDisplay mMonthText;
     /* 0090 */ struct NumberDisplay mDayText;
-    /* 00b8 */ struct Unk020d21e4 mProfile;
+    /* 00b8 */ struct OwnerProfile mProfile;
     /* 0114 */ u8 pad_114[0x1b90];
     /* 1ca4 */ s32 mSavedChoice;
     /* 1ca8 */ u8 pad_1ca8[0x60];

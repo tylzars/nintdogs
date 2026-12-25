@@ -251,8 +251,8 @@ void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
         }
         a0->mPageIndex = 0;
     }
-    func_020f2664(func_020f21e4(0, 4), 0);
-    func_020f2944(0, 4, 2, 2, 1, 3, v14, 1, func_020ed0ac);
+    FillObjTextBox(FindObjTextBox(0, 4), 0);
+    PrintTextBoxAtWithInsert(0, 4, 2, 2, 1, 3, v14, 1, GetTextInsertPlaceholder);
     if (a0->mIsPaging != 0) {
         SetScriptNextOpen(1);
         return;
@@ -274,7 +274,7 @@ void UpdateLiveTestSceneEnter(struct Unk020f8248Z *frames) {
     if (frames->mStateFrames <= 0x14) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void SetupLiveTestSceneLeave(struct Unk020f8248Z *frames) {
@@ -284,14 +284,14 @@ void SetupLiveTestSceneLeave(struct Unk020f8248Z *frames) {
 void UpdateLiveTestSceneLeave(struct Unk020f8248Z *frames) {
     frames->mStateFrames = frames->mStateFrames + 1;
     if (frames->mStateFrames > 0x14) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }
 
 void StartScriptMessage(s32 fileSet, s32 fileIndex, s32 messageId, s32 variantIndex) {
     struct Unk020f7ba4Y *console;
 
-    console = (struct Unk020f7ba4Y *) data_02159eb4;
+    console = (struct Unk020f7ba4Y *) gConsole;
     func_020ccd00((struct Unk020cbf5c *) console->mScriptWindow, console->mMessageSets[fileSet].mMessages[fileIndex],
                   messageId, variantIndex);
 }

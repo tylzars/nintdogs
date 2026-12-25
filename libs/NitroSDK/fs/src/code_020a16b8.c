@@ -84,18 +84,19 @@ void InitDogHotelTopScene(void) {
     func_021034d8(2, labelLayout);
     func_0210334c(2, nceData);
     func_021032f0(2, palette);
-    func_020ed458(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "", "/ht_dogHotelTop_bg_00.NSCR");
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "",
+                     "/ht_dogHotelTop_bg_00.NSCR");
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ff1b4(0x36);
-    func_020ed370(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
-                  "/ht_shopUp_bg_04.NSCR");
-    func_020ed59c(2, 1, 8);
-    func_020f2774();
+    LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
+                      "/ht_shopUp_bg_04.NSCR");
+    SetConsoleMessageFile(2, 1, 8);
+    ResetTextBoxes();
     text = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, 0);
-    func_020f2314(0, nceData, cellLayout, 8, 0);
-    func_020f1d00(0, 8);
-    func_020f1ba4(0, labelLayout, 8, 0, text);
+    FindOrCreateObjTextBox(0, nceData, cellLayout, 8, 0);
+    ClearTextBoxByKey(0, 8);
+    PrintTextBox(0, labelLayout, 8, 0, text);
     countPtr = &countText;
     chars = (u16 *) &countPtr->mCount;
     chars[0] = 0;
@@ -106,9 +107,9 @@ void InitDogHotelTopScene(void) {
     countText.mSlash = 0x2f;
     countText.mCapacity = 0x35;
     countText.mEnd = 0;
-    func_020f2314(0, nceData, cellLayout, 9, 0);
-    func_020f1d00(0, 9);
-    func_020f1ba4(0, labelLayout, 9, 1, &countText);
+    FindOrCreateObjTextBox(0, nceData, cellLayout, 9, 0);
+    ClearTextBoxByKey(0, 9);
+    PrintTextBox(0, labelLayout, 9, 1, &countText);
     for (cellIndex = 0; cellIndex < 4; cellIndex++) {
         func_02102c34(2, (u16) cellIndex, 1);
     }
@@ -122,7 +123,7 @@ void InitDogHotelTopScene(void) {
     func_02102c14(2, 7, 0);
     ResetKeepButtons();
     SetKeepTouchEnabled(0);
-    data_02159eb4->mLayers[0].mBgImage.mUnk_20 = 3;
+    gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
 }
 
 void NopUpdateDogHotelTopScene(void) {}
@@ -158,7 +159,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                 return;
             }
             SetKeepTouchEnabled(1);
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mState = 6;
                 return;
@@ -248,7 +249,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             func_020d2c38();
             return;
         case 6:
-            if (data_02159eb4->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == 1) {
                 data_02159e74->mUnk_04->mUnk_1c = (struct Unk020e251c *) 0x1;
             }
             return;
@@ -284,12 +285,12 @@ void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     scene->mState = 0;
     scene->mSlideX = -0x40;
     menu = &scene->mMenu;
-    if (data_02159eb4->mPrevScene == 0x1d) {
+    if (gConsole->mPrevScene == 0x1d) {
         func_02102030(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (func_020d128c() == 0) {
         func_020d2c64(1, 0x838, 0, 0, 0);
-        data_02159eb4->mFadeLevel = 0x10;
+        gConsole->mFadeLevel = 0x10;
         return;
     }
     if (menu->mGreetingShown != 0) {
@@ -306,8 +307,8 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     if (func_020d128c() == 0) {
         return;
     }
-    if (data_02159eb4->mPrevScene == 0x1d || func_020039e4() == 0) {
-        if (data_02159eb4->mPrevScene != 0x1d) {
+    if (gConsole->mPrevScene == 0x1d || func_020039e4() == 0) {
+        if (gConsole->mPrevScene != 0x1d) {
             return;
         }
         if (func_02101ff4() == 0) {
@@ -350,7 +351,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
                 func_02102df4(2, 3, 0, 0);
                 scene->mFadeFrames = 0;
                 scene->mState = 3;
-                func_020edc34();
+                FinishConsoleSceneEnter();
                 break;
             }
             slideX = scene->mSlideX;

@@ -175,7 +175,7 @@ u16 *func_020e9510(s32 a0, s32 a1) {
 
     v1 = 0;
     if (a0 == 0x30000) {
-        v1 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mUnk_0c;
+        v1 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
     }
     return v1;
 }
@@ -431,12 +431,12 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                 case 2:
                     a0->mUnk_108 = 3;
                     a0->mUnk_30 = 0;
-                    data_02159eb4->mKeep.mBackButtonBlocked = 0;
+                    gConsole->mKeep.mBackButtonBlocked = 0;
                     func_020f9874();
                     return;
                 case 3:
                     v11 = 0;
-                    v12 = data_02159eb4->mKeepPressDone;
+                    v12 = gConsole->mKeepPressDone;
                     if (func_0204467c() == 0 && a0->mUnk_10a == 3) {
                         a0->mUnk_10a = func_0204464c();
                         v13 = a0->mUnk_10a;

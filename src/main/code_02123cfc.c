@@ -62,7 +62,7 @@ static inline void WriteBestRecordsDigits(u16 *text, s32 pos, s32 value, s32 pad
     if (value > 0x63) {
         value = 0x63;
     }
-    func_020ecffc(value, digits);
+    FormatDecimal(value, digits);
     text[pos] = digits[0];
     *(text + pos + 1) = digits[1];
     if (value < 0xa) {
@@ -83,18 +83,18 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
     NNS_FndRecordStateForFrmHeap(func_020ff0ac(), 0x4e464948);
     for (row = 0; row < 4; row++) {
         record = func_020cd92c(scene->mKind, gBestRecordsRecordNumbers[row]);
-        func_020f1d00(0, gBestRecordsNameCellIds[row]);
-        func_020f1d00(0, gBestRecordsScoreCellIds[row]);
+        ClearTextBoxByKey(0, gBestRecordsNameCellIds[row]);
+        ClearTextBoxByKey(0, gBestRecordsScoreCellIds[row]);
         if (record->mUnk_00 == 0xffff) {
-            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
-                          func_020cbbe8(data_02159e30->mUnk_04[0], 0x586, NULL));
-            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row],
-                          func_020cbbe8(data_02159e30->mUnk_04[0], 0x587, NULL));
+            PrintTextBox(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
+                         func_020cbbe8(data_02159e30->mUnk_04[0], 0x586, NULL));
+            PrintTextBox(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row],
+                         func_020cbbe8(data_02159e30->mUnk_04[0], 0x587, NULL));
             scene->mRowHasRecord[row] = FALSE;
         } else {
             pos = 0;
-            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
-                          record->mUnk_04);
+            PrintTextBox(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
+                         record->mUnk_04);
             scene->mRowHasRecord[row] = TRUE;
             func_020c6a7c(func_020ff0ac(), record->mUnk_00, record->mUnk_02, &icon);
             func_020ff5e8(2, gBestRecordsIconCellIds[row], row + 9, icon.mCellLayout, icon.mNceData, icon.mPalette, 0,
@@ -143,7 +143,7 @@ void PrintBestRecords(struct BestRecordsScene *scene) {
                     WriteBestRecordsDigits(text, pos, record->mUnk_16 % 0x64, 0x30);
                     break;
             }
-            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row], text);
+            PrintTextBox(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row], text);
         }
     }
 }

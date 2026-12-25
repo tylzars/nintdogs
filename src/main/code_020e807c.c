@@ -77,8 +77,8 @@ u16 *func_020e8a10(s32 a0, s32 a1) {
             }
             break;
         case 0x30006:
-            v3 = data_02159eb4;
-            v1 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v3->mItemKind, v3->mItemId)->mUnk_06, 0);
+            v3 = gConsole;
+            v1 = func_020cbbe8(data_02159e30->mUnk_10, func_020ff59c(v3->mItemKind, v3->mItemId)->mMessageId, 0);
             break;
     }
     return v1;
@@ -152,7 +152,7 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                 default:
                     return;
                 case 0:
-                    v3 = data_02159eb4->mActionRequested;
+                    v3 = gConsole->mActionRequested;
                     if (v3 == 0) {
                         return;
                     }
@@ -182,8 +182,8 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                             return;
                         case 0:
                             v6 = &data_02159e94->mUnk_104;
-                            v6->mUnk_00 = data_02159eb4->mItemKind;
-                            v6->mUnk_02 = data_02159eb4->mItemId;
+                            v6->mUnk_00 = gConsole->mItemKind;
+                            v6->mUnk_02 = gConsole->mItemId;
                             a0->mUnk_2e = 2;
                             a0->mUnk_30 = 0;
                             a0->mUnk_100 = 2;
@@ -191,8 +191,8 @@ void func_020e86b4(struct Unk0203b934_108 *a0) {
                         case 1:
                             func_020d2c64(9, 0x2712, 0, 0, 1);
                             a0->mUnk_2a = 0;
-                            data_02159eb4->mActionRequested = 0;
-                            func_020f01e8();
+                            gConsole->mActionRequested = 0;
+                            ResetItemListSelection();
                             return;
                     }
                     break;
@@ -310,7 +310,7 @@ void func_020e8424(struct Unk0203b934_108 *a0) {
             if (func_020dc9d0(a0) != 0) {
                 return;
             }
-            v2 = data_02159eb4->mUnk_1d54 + 1;
+            v2 = gConsole->mUnk_1d54 + 1;
             switch (v2) {
                 case 0:
                     func_020decd0(a0, 4);
@@ -353,7 +353,7 @@ void func_020e8324(struct Unk0203b934_108 *a0) {
             if (func_020dc9d0(a0) != 0) {
                 return;
             }
-            v2 = data_02159eb4->mUnk_1d5c + 1;
+            v2 = gConsole->mUnk_1d5c + 1;
             switch (v2) {
                 case 0:
                     func_020decd0(a0, 0xc);

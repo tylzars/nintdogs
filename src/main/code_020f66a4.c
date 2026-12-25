@@ -64,7 +64,7 @@ void InitOpeningScene(struct Unk020f6becZ *opening) {
     void *cells;
     NNSG2dBinaryFileHeader *palette;
 
-    data_02159eb4->mUnk_483c = 0;
+    gConsole->mUnk_483c = 0;
     rects = func_020ff0dc(0, "/opening_d.bnbl");
     cellLayout = func_020ff0dc(0, "/opening_d.bncl");
     cells = func_020ff0dc(0, "/opening_d.nce.bncd");
@@ -78,7 +78,7 @@ void InitOpeningScene(struct Unk020f6becZ *opening) {
     opening->mOffsetY = 0;
     opening->mVelocityY = 0;
     opening->mState = OPENING_STATE_WAIT;
-    func_020ed458(0, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
+    LoadConsoleSubBg(0, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
 }
 
 void UpdateOpeningScene(struct Unk020f6becZ *opening) {
@@ -137,7 +137,7 @@ void UpdateOpeningSceneEnter(struct Unk020f6becZ *frames) {
     if (frames->mStateFrames <= 0x10) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupOpeningSceneLeave(void) {}
@@ -145,7 +145,7 @@ void NopSetupOpeningSceneLeave(void) {}
 void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames) {
     frames->mStateFrames = frames->mStateFrames + 1;
     if (frames->mStateFrames > 0x10) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }
 
@@ -298,7 +298,7 @@ void UpdateScriptMessage(struct Unk020f66a4 *player) {
     s32 isTouched;
     s32 isWaitingNext;
 
-    console = data_02159eb4;
+    console = gConsole;
     window = &console->mMessageWindow;
     if (player->mEnabled == 0) {
         return;
@@ -312,7 +312,7 @@ void UpdateScriptMessage(struct Unk020f66a4 *player) {
         func_020ccdc8(window);
     }
     if (func_020cbf5c(window) != 0) {
-        func_020f2850(0, 4, 2, 2, 1, 3, data_02159eb4->mMessageWindow.mUnk_5a, window->mUnk_14, window->mUnk_58, 0);
+        func_020f2850(0, 4, 2, 2, 1, 3, gConsole->mMessageWindow.mUnk_5a, window->mUnk_14, window->mUnk_58, 0);
         PlayTalkSound(player->mTalkKind);
     }
     ProcessScriptCommand(player, window);

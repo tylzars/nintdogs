@@ -82,7 +82,7 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     s16 x;
     s16 y;
 
-    if (data_02159eb4->mMainTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
+    if (gConsole->mMainTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
         x = (s16) (s32) gTouchState.mX;
         y = (s16) (s32) gTouchState.mY;
         if (func_021027bc(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y) != 0) {

@@ -51,7 +51,7 @@ s32 GetDsRoundKind(void) {
     struct Console *manager;
 
     kind = 0;
-    manager = data_02159eb4;
+    manager = gConsole;
     if (manager->mScene == 2) {
         kind = manager->mScriptData.mUnk_00;
     }
@@ -63,7 +63,7 @@ s32 GetDsLastRoundKind(void) {
     struct Console *manager;
 
     kind = 0;
-    manager = data_02159eb4;
+    manager = gConsole;
     if (manager->mScene == 2) {
         kind = manager->mScriptData.mUnk_04;
     }
@@ -103,7 +103,7 @@ void InitScriptSlide(struct Unk020f4f70 *script) {
         nextId++;
     } while (count < 0x14);
     script->mSlideLevel = 0;
-    func_020ece5c(2, &script->mUnk_f0, script->mSlideLevel, 0x10);
+    PlaceSlidingCells(2, &script->mUnk_f0, script->mSlideLevel, 0x10);
 }
 
 void UpdateDcScript(struct Unk020f4f70 *script) {
@@ -164,14 +164,14 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
 }
 
 s32 GetDsListIndex(void) {
-    return (s16) (GetScriptSceneWork(data_02159eb4)->mListNumber - 1);
+    return (s16) (GetScriptSceneWork(gConsole)->mListNumber - 1);
 }
 
 void SetDsListCount(s32 count) {
     struct Console *manager;
     struct Unk020f4f70 *script;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     script = GetScriptSceneWork(manager);
     if (manager->mScene == 2) {
         script->mListNumber = 1;
@@ -450,9 +450,9 @@ struct SceneHandlers gScriptScene = {0,
 void ClearScriptText(void) {
     s32 canvas;
 
-    canvas = func_020f21e4(0, 4);
-    func_020f2664(canvas, 0);
-    func_020f2254(0, canvas, 0xe);
+    canvas = FindObjTextBox(0, 4);
+    FillObjTextBox(canvas, 0);
+    SetObjTextBoxPalette(0, canvas, 0xe);
 }
 
 void func_020fa2b0(s32 a0) {
@@ -495,7 +495,7 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     volatile u16 b4;
     volatile u16 b6;
 
-    manager = data_02159eb4;
+    manager = gConsole;
     params = &state->mUnk_1c48;
     if (manager->mMode == 6) {
         manager->mUnk_483c = 0x2000;
@@ -532,20 +532,20 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     }
     func_02102c14(2, 3, 0);
     func_02102c14(2, 4, 0);
-    func_020f2774();
+    ResetTextBoxes();
     cellData = func_021032b0(2);
-    func_020f2314(0, cellData, func_021032d0(2), 4, 0);
-    canvas = func_020f21e4(0, 4);
-    func_020f2664(canvas, 0);
-    func_020f2254(0, canvas, 0xe);
+    FindOrCreateObjTextBox(0, cellData, func_021032d0(2), 4, 0);
+    canvas = FindObjTextBox(0, 4);
+    FillObjTextBox(canvas, 0);
+    SetObjTextBoxPalette(0, canvas, 0xe);
     reloadBg = 0;
     if (params->mLineId != params->mNextLineId) {
         reloadBg = 1;
     }
     if (reloadBg != 0) {
-        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-        data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-        func_020ed458(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
+        gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+        gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+        LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
     objectShown = state->mUnk_08;
     i = 0;
@@ -575,15 +575,15 @@ void InitScriptScene(struct Unk020f4f70 *state) {
         case 0xc:
         case 0xe:
         case 0xf:
-            func_020ed59c(2, 2, 4);
+            SetConsoleMessageFile(2, 2, 4);
             break;
         case 0x10:
         case 0x11:
         case 0x12:
-            func_020ed59c(2, 2, 6);
+            SetConsoleMessageFile(2, 2, 6);
             break;
         case 0x13:
-            func_020ed59c(2, 2, 5);
+            SetConsoleMessageFile(2, 2, 5);
             break;
         case 0x14:
             OpenDsPoint();
@@ -620,7 +620,7 @@ void UpdateScriptSceneMain(struct Unk020f4f70 *script) {
         params->mNextLineId = 0;
     }
     UpdateScriptMessage(&script->mScript);
-    mode = data_02159eb4->mMode;
+    mode = gConsole->mMode;
     switch (mode) {
         case 5:
             UpdateDcScript(script);
@@ -655,10 +655,10 @@ void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {
     script->mSlideLevel = script->mSlideLevel + 1;
     level = script->mSlideLevel;
     if (level > 0x10) {
-        func_020edc34();
+        FinishConsoleSceneEnter();
         return;
     }
-    func_020ece5c(2, &script->mUnk_f0, level, 0x10);
+    PlaceSlidingCells(2, &script->mUnk_f0, level, 0x10);
 }
 
 void SetupScriptSceneLeave(struct Unk020f4f70 *script) {
@@ -671,8 +671,8 @@ void UpdateScriptSceneLeave(struct Unk020f4f70 *script) {
     script->mSlideLevel = script->mSlideLevel - 1;
     level = script->mSlideLevel;
     if (level < 0) {
-        data_02159eb4->mLeaveDone = TRUE;
+        gConsole->mLeaveDone = TRUE;
         return;
     }
-    func_020ece5c(2, &script->mUnk_f0, level, 0x10);
+    PlaceSlidingCells(2, &script->mUnk_f0, level, 0x10);
 }

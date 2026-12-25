@@ -82,7 +82,7 @@ struct SceneHandlers gAgiMapSceneHandlers = {0,
                                              UpdateAgiMapSceneLeave};
 
 s32 GetHomeResult(void) {
-    return data_02159eb4->mHomeChoice;
+    return gConsole->mHomeChoice;
 }
 
 void ResetHomeButtons(void) {
@@ -91,8 +91,8 @@ void ResetHomeButtons(void) {
     struct TouchButton *selectButton;
     struct HomeScene *scene;
 
-    data_02159eb4->mHomeChoice = 0;
-    scene = GetHomeSceneWork(data_02159eb4);
+    gConsole->mHomeChoice = 0;
+    scene = GetHomeSceneWork(gConsole);
     ResetButton(&scene->mUnk_18);
     ResetButton(&scene->mUnk_54);
     ResetButton(&scene->mUnk_90);
@@ -133,7 +133,7 @@ void SetupAgiMapSceneEnter(void) {
 
     func_02003d80(0x10);
     func_ov006_02162a30(1);
-    mode = data_02159eb4->mMode;
+    mode = gConsole->mMode;
     if (mode == 7) {
         func_020f98f8(0);
         return;
@@ -148,7 +148,7 @@ void UpdateAgiMapSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void SetupAgiMapSceneLeave(s32 *frames) {
@@ -159,7 +159,7 @@ void SetupAgiMapSceneLeave(s32 *frames) {
 
 void UpdateAgiMapSceneLeave(void) {
     if (func_02003a34()) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }
 
@@ -184,7 +184,7 @@ void UpdateFightSceneEnter(s32 *frames) {
     if (*frames <= 0x14) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupFightSceneLeave(void) {}
@@ -192,6 +192,6 @@ void NopSetupFightSceneLeave(void) {}
 void UpdateFightSceneLeave(s32 *frames) {
     *frames = *frames + 1;
     if (*frames > 0x14) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }

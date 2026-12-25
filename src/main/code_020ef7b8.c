@@ -63,196 +63,196 @@
 #include "main/code_02102e30.h"
 #include "main/code_020ee564.h"
 
-u16 data_021449c0[4] = {3, 8, 0xffff, 0};
-u16 data_021449b8[4] = {2, 7, 0xffff, 0};
-u16 data_021449b0[4] = {4, 9, 0xffff, 0};
-u16 data_021449a8[4] = {0, 5, 0xffff, 0};
-u16 data_021449a0[4] = {1, 6, 0xffff, 0};
+u16 gMainMenuButtonCells3[4] = {3, 8, 0xffff, 0};
+u16 gMainMenuButtonCells2[4] = {2, 7, 0xffff, 0};
+u16 gMainMenuButtonCells4[4] = {4, 9, 0xffff, 0};
+u16 gMainMenuButtonCells0[4] = {0, 5, 0xffff, 0};
+u16 gMainMenuButtonCells1[4] = {1, 6, 0xffff, 0};
 
-void func_020efe44(struct Unk020efe44 *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
+void InitMainMenuScene(struct MenuScene *scene) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *cells;
+    NNSG2dBinaryFileHeader *palette;
 
-    a0->mUnk_00 = 0;
-    a0->mUnk_1d0 = 0;
-    a0->mUnk_1d4 = 0x1000;
+    scene->mStateFrames = 0;
+    scene->mSelectedCells = 0;
+    scene->mSelectedScale = 0x1000;
     func_020ff1b4(0xd);
-    v1 = func_020ff0dc(0xd, "/mainMenu.bnbl");
-    v2 = func_020ff0dc(0xd, "/mainMenu.bncl");
-    v3 = func_020ff0dc(0xd, "/fs_mainMenu_obj.nce.bncd");
-    v4 = func_020ff0dc(0xd, "/fs_mainMenu_obj.NCLR");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_0210334c(2, v3);
-    func_021032f0(2, v4);
-    InitButton(&a0->mUnk_04, 2, 0, 1, 2, 3, 0, 0, 0, 0xa, 5);
-    InitButton(&a0->mUnk_40, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 5);
-    InitButton(&a0->mUnk_7c, 2, 2, 1, 6, 7, 0, 0, 0, 0xa, 5);
-    InitButton(&a0->mUnk_b8, 2, 3, 1, 8, 9, 0, 0, 0, 0xa, 5);
-    InitButton(&a0->mUnk_f4, 2, 4, 1, 0xa, 0xb, 0, 0, 0, 0xa, 5);
-    InitSlide(&a0->mUnk_130, 2, data_021449a8, 0, 0x80, 0x6b, 0x10);
-    InitSlide(&a0->mUnk_150, 2, data_021449a0, 1, 0x80, 0x6b, 0x10);
-    InitSlide(&a0->mUnk_170, 2, data_021449b8, 2, 0x80, 0x6b, 0x10);
-    InitSlide(&a0->mUnk_190, 2, data_021449c0, 3, 0x80, 0x6b, 0x10);
-    InitSlide(&a0->mUnk_1b0, 2, data_021449b0, 4, 0x120, 0x95, 0x10);
-    PlaceSlideOut(&a0->mUnk_130);
-    PlaceSlideOut(&a0->mUnk_150);
-    PlaceSlideOut(&a0->mUnk_170);
-    PlaceSlideOut(&a0->mUnk_190);
-    PlaceSlideOut(&a0->mUnk_1b0);
-    data_02159eb4->mUnk_1ce0 = 6;
-    data_02159eb4->mMainMenuChoice = 6;
+    rects = func_020ff0dc(0xd, "/mainMenu.bnbl");
+    cellLayout = func_020ff0dc(0xd, "/mainMenu.bncl");
+    cells = func_020ff0dc(0xd, "/fs_mainMenu_obj.nce.bncd");
+    palette = func_020ff0dc(0xd, "/fs_mainMenu_obj.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_0210334c(2, cells);
+    func_021032f0(2, palette);
+    InitButton(&scene->mButton0, 2, 0, 1, 2, 3, 0, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton1, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton2, 2, 2, 1, 6, 7, 0, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton3, 2, 3, 1, 8, 9, 0, 0, 0, 0xa, 5);
+    InitButton(&scene->mButton4, 2, 4, 1, 0xa, 0xb, 0, 0, 0, 0xa, 5);
+    InitSlide(&scene->mButtonSlide0, 2, gMainMenuButtonCells0, 0, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide1, 2, gMainMenuButtonCells1, 1, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide2, 2, gMainMenuButtonCells2, 2, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide3, 2, gMainMenuButtonCells3, 3, 0x80, 0x6b, 0x10);
+    InitSlide(&scene->mButtonSlide4, 2, gMainMenuButtonCells4, 4, 0x120, 0x95, 0x10);
+    PlaceSlideOut(&scene->mButtonSlide0);
+    PlaceSlideOut(&scene->mButtonSlide1);
+    PlaceSlideOut(&scene->mButtonSlide2);
+    PlaceSlideOut(&scene->mButtonSlide3);
+    PlaceSlideOut(&scene->mButtonSlide4);
+    gConsole->mUnk_1ce0 = 6;
+    gConsole->mMainMenuChoice = 6;
     ResetKeepButtons();
 }
 
-void func_020efccc(struct Unk020efe44 *a0) {
-    s16 v1;
-    s16 v2;
-    s32 v3;
+void PressMainMenuButtons(struct MenuScene *scene) {
+    s16 touchX;
+    s16 touchY;
+    s32 rect;
 
-    if (data_02159eb4->mSubTouchEnabled == 0) {
+    if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    v1 = (s16) (s32) gTouchState.mX;
-    v2 = (s16) (s32) gTouchState.mY;
-    v3 = func_021027bc(2, v1, v2);
-    switch (v3) {
+    touchX = (s16) (s32) gTouchState.mX;
+    touchY = (s16) (s32) gTouchState.mY;
+    rect = func_021027bc(2, touchX, touchY);
+    switch (rect) {
         case 3:
-            PressButton(&a0->mUnk_b8, v1, v2);
+            PressButton(&scene->mButton3, touchX, touchY);
             func_020f4e20();
-            a0->mUnk_1d0 = data_021449c0;
+            scene->mSelectedCells = gMainMenuButtonCells3;
             return;
         case 4:
-            PressButton(&a0->mUnk_f4, v1, v2);
+            PressButton(&scene->mButton4, touchX, touchY);
             func_020f4e20();
-            a0->mUnk_1d0 = data_021449b0;
+            scene->mSelectedCells = gMainMenuButtonCells4;
             return;
         case 1:
-            PressButton(&a0->mUnk_04, v1, v2);
+            PressButton(&scene->mButton0, touchX, touchY);
             func_020f4e20();
-            a0->mUnk_1d0 = data_021449a8;
+            scene->mSelectedCells = gMainMenuButtonCells0;
             return;
         case 0:
-            PressButton(&a0->mUnk_40, v1, v2);
+            PressButton(&scene->mButton1, touchX, touchY);
             func_020f4e20();
-            a0->mUnk_1d0 = data_021449a0;
+            scene->mSelectedCells = gMainMenuButtonCells1;
             return;
         case 2:
-            PressButton(&a0->mUnk_7c, v1, v2);
+            PressButton(&scene->mButton2, touchX, touchY);
             func_020f4e20();
-            a0->mUnk_1d0 = data_021449b8;
+            scene->mSelectedCells = gMainMenuButtonCells2;
             return;
         default:
-            data_02159eb4->mUnk_1ce0 = 6;
-            data_02159eb4->mMainMenuChoice = 6;
+            gConsole->mUnk_1ce0 = 6;
+            gConsole->mMainMenuChoice = 6;
             return;
     }
 }
 
-struct SceneHandlers data_021449c8 = {0,
-                                      'Menu',
-                                      'Main',
-                                      func_020efe44,
-                                      func_020efc00,
-                                      func_020efbfc,
-                                      func_020efaf0,
-                                      func_020efaec,
-                                      (s32(*)()) func_020efae8,
-                                      func_020efa04,
-                                      func_020ef9cc,
-                                      func_020ef944,
-                                      func_020ef8e4};
+struct SceneHandlers gMainMenuSceneHandlers = {0,
+                                               'Menu',
+                                               'Main',
+                                               InitMainMenuScene,
+                                               UpdateMainMenuScene,
+                                               NopSetupMainMenuSceneMain,
+                                               UpdateMainMenuSceneMain,
+                                               NopMainMenuSceneBeforeTransfer,
+                                               (s32(*)()) NopMainMenuSceneAfterTransfer,
+                                               SetupMainMenuSceneEnter,
+                                               UpdateMainMenuSceneEnter,
+                                               SetupMainMenuSceneLeave,
+                                               UpdateMainMenuSceneLeave};
 
-void func_020efc00(struct Unk020efe44 *a0) {
-    s32 v2;
-    struct Unk020efc00B *v1;
+void UpdateMainMenuScene(struct MenuScene *scene) {
+    s32 scale;
+    struct ButtonCellPair *cellPair;
 
-    UpdateSlide(&a0->mUnk_130, 1);
-    UpdateSlide(&a0->mUnk_150, 1);
-    UpdateSlide(&a0->mUnk_170, 1);
-    UpdateSlide(&a0->mUnk_190, 1);
-    UpdateSlide(&a0->mUnk_1b0, 1);
-    v1 = a0->mUnk_1d0;
-    if (!v1) {
+    UpdateSlide(&scene->mButtonSlide0, 1);
+    UpdateSlide(&scene->mButtonSlide1, 1);
+    UpdateSlide(&scene->mButtonSlide2, 1);
+    UpdateSlide(&scene->mButtonSlide3, 1);
+    UpdateSlide(&scene->mButtonSlide4, 1);
+    cellPair = scene->mSelectedCells;
+    if (!cellPair) {
         return;
     }
-    v2 = a0->mUnk_1d4;
-    func_0210309c(2, v1->mUnk_00, -0x20, -0x20, v2, v2, 0, 0x1f, 2);
-    func_0210309c(2, v1->mUnk_02, -0x20, -0x20, v2, v2, 0, 0x1e, 2);
+    scale = scene->mSelectedScale;
+    func_0210309c(2, cellPair->mFirstCellId, -0x20, -0x20, scale, scale, 0, 0x1f, 2);
+    func_0210309c(2, cellPair->mSecondCellId, -0x20, -0x20, scale, scale, 0, 0x1e, 2);
 }
 
-void func_020efbfc(void) {}
+void NopSetupMainMenuSceneMain(void) {}
 
-void func_020efaf0(struct Unk020efe44 *a0) {
-    func_020efccc(a0);
-    if (UpdateButton(&a0->mUnk_04) != 0) {
-        data_02159eb4->mUnk_1ce0 = 3;
-        data_02159eb4->mMainMenuChoice = 3;
+void UpdateMainMenuSceneMain(struct MenuScene *scene) {
+    PressMainMenuButtons(scene);
+    if (UpdateButton(&scene->mButton0) != 0) {
+        gConsole->mUnk_1ce0 = 3;
+        gConsole->mMainMenuChoice = 3;
     }
-    if (UpdateButton(&a0->mUnk_40) != 0) {
-        data_02159eb4->mUnk_1ce0 = 4;
-        data_02159eb4->mMainMenuChoice = 4;
+    if (UpdateButton(&scene->mButton1) != 0) {
+        gConsole->mUnk_1ce0 = 4;
+        gConsole->mMainMenuChoice = 4;
     }
-    if (UpdateButton(&a0->mUnk_7c) != 0) {
-        data_02159eb4->mUnk_1ce0 = 5;
-        data_02159eb4->mMainMenuChoice = 5;
+    if (UpdateButton(&scene->mButton2) != 0) {
+        gConsole->mUnk_1ce0 = 5;
+        gConsole->mMainMenuChoice = 5;
     }
-    if (UpdateButton(&a0->mUnk_b8) != 0) {
-        data_02159eb4->mUnk_1ce0 = 1;
-        data_02159eb4->mMainMenuChoice = 1;
+    if (UpdateButton(&scene->mButton3) != 0) {
+        gConsole->mUnk_1ce0 = 1;
+        gConsole->mMainMenuChoice = 1;
     }
-    if (UpdateButton(&a0->mUnk_f4) == 0) {
+    if (UpdateButton(&scene->mButton4) == 0) {
         return;
     }
-    data_02159eb4->mUnk_1ce0 = 2;
-    data_02159eb4->mMainMenuChoice = 2;
+    gConsole->mUnk_1ce0 = 2;
+    gConsole->mMainMenuChoice = 2;
 }
 
-void func_020efaec(void) {}
+void NopMainMenuSceneBeforeTransfer(void) {}
 
-void func_020efae8(void) {}
+void NopMainMenuSceneAfterTransfer(void) {}
 
-void func_020efa04(struct Unk020efe44 *a0) {
-    a0->mUnk_00 = 0;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    func_020ed458(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
-    if (data_02159eb4->mPrevScene == 3) {
-        StartSlideIn(&a0->mUnk_130);
-        StartSlideIn(&a0->mUnk_150);
-        StartSlideIn(&a0->mUnk_170);
-        StartSlideIn(&a0->mUnk_190);
-        StartSlideIn(&a0->mUnk_1b0);
+void SetupMainMenuSceneEnter(struct MenuScene *scene) {
+    scene->mStateFrames = 0;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
+    LoadConsoleSubBg(0xd, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
+    if (gConsole->mPrevScene == 3) {
+        StartSlideIn(&scene->mButtonSlide0);
+        StartSlideIn(&scene->mButtonSlide1);
+        StartSlideIn(&scene->mButtonSlide2);
+        StartSlideIn(&scene->mButtonSlide3);
+        StartSlideIn(&scene->mButtonSlide4);
     } else {
-        PlaceSlideIn(&a0->mUnk_130);
-        PlaceSlideIn(&a0->mUnk_150);
-        PlaceSlideIn(&a0->mUnk_170);
-        PlaceSlideIn(&a0->mUnk_190);
-        PlaceSlideIn(&a0->mUnk_1b0);
+        PlaceSlideIn(&scene->mButtonSlide0);
+        PlaceSlideIn(&scene->mButtonSlide1);
+        PlaceSlideIn(&scene->mButtonSlide2);
+        PlaceSlideIn(&scene->mButtonSlide3);
+        PlaceSlideIn(&scene->mButtonSlide4);
     }
     func_02003d80(0x10);
     ShowMoneyCounter();
 }
 
-void func_020ef9cc(struct Unk020efe44 *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
+void UpdateMainMenuSceneEnter(struct MenuScene *scene) {
+    scene->mStateFrames = scene->mStateFrames + 1;
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
-void func_020ef944(struct Unk020efe44 *a0) {
-    s32 v1;
+void SetupMainMenuSceneLeave(struct MenuScene *scene) {
+    s32 choice;
 
-    a0->mUnk_00 = 0;
-    v1 = a0->mUnk_1c1c;
-    switch (v1) {
+    scene->mStateFrames = 0;
+    choice = scene->mChoice;
+    switch (choice) {
         case 2:
         case 3:
         case 5:
@@ -260,50 +260,50 @@ void func_020ef944(struct Unk020efe44 *a0) {
             break;
         case 0:
         case 6:
-            StartSlideOut(&a0->mUnk_130);
-            StartSlideOut(&a0->mUnk_150);
-            StartSlideOut(&a0->mUnk_170);
-            StartSlideOut(&a0->mUnk_190);
-            StartSlideOut(&a0->mUnk_1b0);
+            StartSlideOut(&scene->mButtonSlide0);
+            StartSlideOut(&scene->mButtonSlide1);
+            StartSlideOut(&scene->mButtonSlide2);
+            StartSlideOut(&scene->mButtonSlide3);
+            StartSlideOut(&scene->mButtonSlide4);
             func_02003c00(0x10);
             break;
     }
 }
 
-void func_020ef8e4(struct Unk020efe44 *a0) {
-    s32 v1;
+void UpdateMainMenuSceneLeave(struct MenuScene *scene) {
+    s32 frames;
 
-    v1 = a0->mUnk_00;
-    if (v1 < 0x10) {
-        a0->mUnk_00 = v1 + 1;
-        a0->mUnk_1d4 = a0->mUnk_1d4 - 0x100;
+    frames = scene->mStateFrames;
+    if (frames < 0x10) {
+        scene->mStateFrames = frames + 1;
+        scene->mSelectedScale = scene->mSelectedScale - 0x100;
         return;
     }
     if (func_02003a34() != 0) {
-        data_02159eb4->mLeaveDone = 1;
+        gConsole->mLeaveDone = 1;
     }
 }
 
-void func_020ef7b8(struct Unk020efe44 *a0) {
-    if (UpdateButton(&a0->mUnk_04) != 0) {
-        data_02159eb4->mMapChoice = 1;
-        func_02102bc0(2, data_02144878, 0);
+void UpdateMapSceneButtons(struct MenuScene *scene) {
+    if (UpdateButton(&scene->mButton0) != 0) {
+        gConsole->mMapChoice = 1;
+        func_02102bc0(2, gMapButtonCells1, 0);
     }
-    if (UpdateButton(&a0->mUnk_40) != 0) {
-        data_02159eb4->mMapChoice = 2;
-        func_02102bc0(2, data_02144880, 0);
+    if (UpdateButton(&scene->mButton1) != 0) {
+        gConsole->mMapChoice = 2;
+        func_02102bc0(2, gMapButtonCells3, 0);
     }
-    if (UpdateButton(&a0->mUnk_7c) != 0) {
-        data_02159eb4->mMapChoice = 3;
-        func_02102bc0(2, data_02144884, 0);
+    if (UpdateButton(&scene->mButton2) != 0) {
+        gConsole->mMapChoice = 3;
+        func_02102bc0(2, gMapButtonCells2, 0);
     }
-    if (UpdateButton(&a0->mUnk_b8) != 0) {
-        data_02159eb4->mMapChoice = 4;
-        func_02102bc0(2, data_0214487c, 0);
+    if (UpdateButton(&scene->mButton3) != 0) {
+        gConsole->mMapChoice = 4;
+        func_02102bc0(2, gMapButtonCells0, 0);
     }
-    if (UpdateButton(&a0->mUnk_f4) == 0) {
+    if (UpdateButton(&scene->mButton4) == 0) {
         return;
     }
-    data_02159eb4->mMapChoice = 5;
-    func_02102bc0(2, data_02144874, 0);
+    gConsole->mMapChoice = 5;
+    func_02102bc0(2, gMapButtonCells4, 0);
 }

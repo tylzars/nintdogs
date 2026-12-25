@@ -39,7 +39,7 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-static inline void func_020edfdc_inline(void) {
+static inline void UpdateConsoleTouchMarker(void) {
     if ((gTouchState.mFlags & 1) != 0) {
         func_02102298(gTouchState.mX, gTouchState.mY);
         func_02102100(1);
@@ -48,353 +48,353 @@ static inline void func_020edfdc_inline(void) {
     }
 }
 
-static inline void func_020edfdc_inline2(struct Console *a0) {
-    struct CellLayer *v1;
-    void *v2;
-    void *v3;
-    struct Unk020fbde0 *v4;
-    struct Console *v5;
+static inline void DrawConsoleLayer3Cells(struct Console *console) {
+    struct CellLayer *part;
+    void *oam;
+    void *cells;
+    struct Unk020fbde0 *layout;
+    struct Console *state;
 
-    v1 = &((struct Unk020edfdc *) a0->mLayers)->mUnk_7bc;
-    v2 = a0->mSubOamBuffer;
-    if (func_020ff0c8() != 0 && (v3 = v1->mImages) != 0 && (v4 = v1->mCellLayout) != 0) {
-        v5 = data_02159eb4;
-        func_020fbf44(v3, v4, v2, &((u8(*)[0x800]) & v5->mCellStates)[3], v5->mUnk_4848 >> 7);
+    part = &((struct Unk020edfdc *) console->mLayers)->mUnk_7bc;
+    oam = console->mSubOamBuffer;
+    if (func_020ff0c8() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
+        state = gConsole;
+        func_020fbf44(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mUnk_4848 >> 7);
     }
 }
 
-static inline void func_020edfdc_inline3(struct Console *a0) {
-    struct Unk02104164 *v1;
-    void *v2;
-    void *v3;
-    struct Unk020fbde0 *v4;
-    struct Console *v5;
+static inline void DrawConsoleLayer2Cells(struct Console *console) {
+    struct Unk02104164 *part;
+    void *oam;
+    void *cells;
+    struct Unk020fbde0 *layout;
+    struct Console *state;
 
-    v1 = &((struct Unk020edfdc *) a0->mLayers)->mUnk_528;
-    v2 = a0->mSubOamBuffer;
-    if (func_020ff0c8() != 0 && (v3 = v1->mUnk_0c) != 0 && (v4 = v1->mUnk_08) != 0) {
-        v5 = data_02159eb4;
-        func_020fbf44(v3, v4, v2, &((u8(*)[0x800]) & v5->mCellStates)[2], v5->mUnk_4844 >> 7);
+    part = &((struct Unk020edfdc *) console->mLayers)->mUnk_528;
+    oam = console->mSubOamBuffer;
+    if (func_020ff0c8() != 0 && (cells = part->mUnk_0c) != 0 && (layout = part->mUnk_08) != 0) {
+        state = gConsole;
+        func_020fbf44(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mUnk_4844 >> 7);
     }
 }
 
-static inline void func_020edfdc_inline4(struct Unk020edfdc *a0) {
-    struct Unk02104164 *v1;
-    struct CellLayer *v2;
-    struct BgImage *v3;
-    s32 v4;
+static inline void QueueConsoleSubUploads(struct Unk020edfdc *layers) {
+    struct Unk02104164 *layer2;
+    struct CellLayer *layer3;
+    struct BgImage *layer2Bg;
+    s32 sceneId;
 
-    v1 = &a0->mUnk_528;
-    v2 = &a0->mUnk_7bc;
-    v3 = &v1->mUnk_24;
-    if (a0->mUnk_7bc.mTransferPending != 0) {
-        func_021041e0(v2);
+    layer2 = &layers->mUnk_528;
+    layer3 = &layers->mUnk_7bc;
+    layer2Bg = &layer2->mUnk_24;
+    if (layers->mUnk_7bc.mTransferPending != 0) {
+        func_021041e0(layer3);
     }
-    v4 = data_02159eb4->mScene;
-    switch (v4) {
+    sceneId = gConsole->mScene;
+    switch (sceneId) {
         case 0xa:
         case 0x23:
         case 0x29:
         case 0x2a:
             return;
         default:
-            if (v1->mUnk_00 != 0) {
-                func_02104164(v1);
+            if (layer2->mUnk_00 != 0) {
+                func_02104164(layer2);
             }
-            if (v3->mTransferPending != 0) {
-                func_02103f64(v3);
+            if (layer2Bg->mTransferPending != 0) {
+                func_02103f64(layer2Bg);
             }
             return;
     }
 }
 
-void func_020edfdc(void) {
-    s32 v1;
-    struct IconSlot *v2;
-    s32 v3;
-    struct Unk02104164 *v6;
+void UpdateConsoleSceneAndSubLayers(void) {
+    s32 sceneId;
+    struct IconSlot *icon;
+    s32 i;
+    struct Unk02104164 *layer2;
 
-    v1 = data_02159eb4->mScene;
-    if (v1 == 1 || v1 == 0x23) {
-        func_020ee6cc();
+    sceneId = gConsole->mScene;
+    if (sceneId == 1 || sceneId == 0x23) {
+        UpdateConsoleScene();
         return;
     }
-    if (v1 == 0x2a) {
-        func_020ee6cc();
-        func_020edfdc_inline2(data_02159eb4);
-        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mLayers);
-    } else if (v1 == 0xa || v1 == 0x29) {
-        func_020edfdc_inline();
-        func_020ee6cc();
-        func_020edfdc_inline2(data_02159eb4);
-        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mLayers);
+    if (sceneId == 0x2a) {
+        UpdateConsoleScene();
+        DrawConsoleLayer3Cells(gConsole);
+        QueueConsoleSubUploads((struct Unk020edfdc *) gConsole->mLayers);
+    } else if (sceneId == 0xa || sceneId == 0x29) {
+        UpdateConsoleTouchMarker();
+        UpdateConsoleScene();
+        DrawConsoleLayer3Cells(gConsole);
+        QueueConsoleSubUploads((struct Unk020edfdc *) gConsole->mLayers);
     } else {
-        func_020edfdc_inline();
-        func_020ee6cc();
-        func_020edfdc_inline2(data_02159eb4);
-        func_020edfdc_inline3(data_02159eb4);
-        func_020edfdc_inline4((struct Unk020edfdc *) data_02159eb4->mLayers);
-        v6 = &((struct Unk020edfdc *) data_02159eb4->mLayers)->mUnk_528;
-        v2 = (struct IconSlot *) ((u8 *) v6 + 0x48);
-        v3 = 0;
+        UpdateConsoleTouchMarker();
+        UpdateConsoleScene();
+        DrawConsoleLayer3Cells(gConsole);
+        DrawConsoleLayer2Cells(gConsole);
+        QueueConsoleSubUploads((struct Unk020edfdc *) gConsole->mLayers);
+        layer2 = &((struct Unk020edfdc *) gConsole->mLayers)->mUnk_528;
+        icon = (struct IconSlot *) ((u8 *) layer2 + 0x48);
+        i = 0;
         do {
-            if (v2->mTransferPending != 0) {
-                v2->mTransferPending = 0;
-                NNS_GfdRegisterNewVramTransferTask(0x23, (v2->mCharIndex << 7) + data_02159eb4->mUnk_4844, v2->mChars,
-                                                   v2->mCharSize);
-                NNS_GfdRegisterNewVramTransferTask(0x1e, v2->mPaletteIndex << 5, v2->mPalette, 0x20);
+            if (icon->mTransferPending != 0) {
+                icon->mTransferPending = 0;
+                NNS_GfdRegisterNewVramTransferTask(0x23, (icon->mCharIndex << 7) + gConsole->mUnk_4844, icon->mChars,
+                                                   icon->mCharSize);
+                NNS_GfdRegisterNewVramTransferTask(0x1e, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
             }
-            v3++;
-            v2++;
-        } while (v3 < 0x12);
-        func_020f20fc(0);
-        func_020f1d30();
+            i++;
+            icon++;
+        } while (i < 0x12);
+        QueueObjTextBoxUploads(0);
+        QueueBgTextBoxUploads();
     }
 }
 
-void func_020eddbc(void) {
-    struct Console *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v6;
-    s32 v11;
-    struct Unk0203b934_108 *v12;
-    s32 v13;
-    s32 v14;
-    struct MessageWindow *v15;
-    s32 v16;
-    struct MessageWindow *v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
+void UpdateConsoleTouchEnabled(void) {
+    struct Console *console;
+    s32 topSelect;
+    s32 mainOnTop;
+    s32 powCnt;
+    s32 mainOnBottom;
+    s32 mainBlocked;
+    s32 gate1;
+    s32 gate2;
+    s32 gate3;
+    s32 notBlocked;
+    s32 allowed;
+    struct Unk0203b934_108 *record;
+    s32 sceneId;
+    s32 covered;
+    struct MessageWindow *box;
+    s32 coveredSub;
+    struct MessageWindow *boxSub;
+    s32 canTouch;
+    s32 subTouch;
+    s32 mainTouch;
 
-    v1 = data_02159eb4;
-    if (v1->mTouchBlocked != 0) {
-        v1->mSubTouchEnabled = 0;
-        data_02159eb4->mMainTouchEnabled = 0;
+    console = gConsole;
+    if (console->mTouchBlocked != 0) {
+        console->mSubTouchEnabled = 0;
+        gConsole->mMainTouchEnabled = 0;
         return;
     }
-    v2 = (reg_GX_POWCNT & 0x8000) >> 0xf;
-    if (v2 == 1) {
-        v3 = 1;
+    topSelect = (reg_GX_POWCNT & 0x8000) >> 0xf;
+    if (topSelect == 1) {
+        mainOnTop = 1;
     } else {
-        v3 = 0;
+        mainOnTop = 0;
     }
-    v4 = reg_GX_POWCNT;
-    v5 = (v4 & 0x8000) >> 0xf == 0;
-    v8 = func_02003a00();
-    v6 = 1;
-    v7 = 0;
-    v9 = 0;
-    v10 = 0;
-    v11 = 1;
+    powCnt = reg_GX_POWCNT;
+    mainOnBottom = (powCnt & 0x8000) >> 0xf == 0;
+    gate1 = func_02003a00();
+    notBlocked = 1;
+    mainBlocked = 0;
+    gate2 = 0;
+    gate3 = 0;
+    allowed = 1;
     if (data_02159e74 != 0) {
-        v12 = data_02159e94;
-        if (v12->mUnk_2e != 1 && v12->mUnk_26 != 0x2d) {
-            v11 = 0;
+        record = data_02159e94;
+        if (record->mUnk_2e != 1 && record->mUnk_26 != 0x2d) {
+            allowed = 0;
         }
     }
     if (gDogManager != 0) {
-        v9 = 0;
-        v13 = data_02159eb4->mScene;
-        if (v13 == 3 || v13 == 4 || v13 == 0xa) {
-            v9 = func_02024130() != 0;
+        gate2 = 0;
+        sceneId = gConsole->mScene;
+        if (sceneId == 3 || sceneId == 4 || sceneId == 0xa) {
+            gate2 = func_02024130() != 0;
         }
-        v7 = func_02044898() >= 0;
-        v10 = func_02042618();
+        mainBlocked = func_02044898() >= 0;
+        gate3 = func_02042618();
     }
-    if (v3 != 0) {
-        v14 = 0;
-        v15 = gMessageWindow;
-        if (v15->mState != 0 && v15->mUnk_74 == 0) {
-            v14 = 1;
+    if (mainOnTop != 0) {
+        covered = 0;
+        box = gMessageWindow;
+        if (box->mState != 0 && box->mUnk_74 == 0) {
+            covered = 1;
         }
-        if (v14 != 0) {
-            v6 = 0;
+        if (covered != 0) {
+            notBlocked = 0;
         }
     } else {
-        v16 = 0;
-        v17 = gMessageWindow;
-        if (v17->mState != 0 && v17->mUnk_74 != 0) {
-            v16 = 1;
+        coveredSub = 0;
+        boxSub = gMessageWindow;
+        if (boxSub->mState != 0 && boxSub->mUnk_74 != 0) {
+            coveredSub = 1;
         }
-        if (v16 != 0) {
-            v6 = 0;
+        if (coveredSub != 0) {
+            notBlocked = 0;
         }
     }
-    v18 = v11 != 0 && v8 != 0 && v6 != 0 && v9 == 0 && v10 == 0;
-    v19 = v18 != 0 && v3 != 0;
-    data_02159eb4->mSubTouchEnabled = v19;
-    v20 = v18 != 0 && v5 != 0 && v7 == 0;
-    data_02159eb4->mMainTouchEnabled = v20;
+    canTouch = allowed != 0 && gate1 != 0 && notBlocked != 0 && gate2 == 0 && gate3 == 0;
+    subTouch = canTouch != 0 && mainOnTop != 0;
+    gConsole->mSubTouchEnabled = subTouch;
+    mainTouch = canTouch != 0 && mainOnBottom != 0 && mainBlocked == 0;
+    gConsole->mMainTouchEnabled = mainTouch;
 }
 
-void func_020edc68(void) {
-    u64 v1;
-    u64 v2;
-    u64 v3;
-    struct Console *v4;
+void UpdateConsole(void) {
+    u64 now;
+    u64 elapsed;
+    u64 last;
+    struct Console *console;
 
-    v1 = OS_GetTick();
-    v2 = 0;
-    v3 = data_02159eb4->mLastTick;
-    if (v1 > v3) {
-        v2 = v1 - v3;
+    now = OS_GetTick();
+    elapsed = 0;
+    last = gConsole->mLastTick;
+    if (now > last) {
+        elapsed = now - last;
     }
-    v4 = data_02159eb4;
-    v4->mLastTick = v1;
-    v4->mElapsedTime = ((u32) (v2 * 64000 / 0x82ea * 60000 / 1000000) << 12) / 1000;
-    if (data_02159eb4->mUnk_b0 != 0) {
+    console = gConsole;
+    console->mLastTick = now;
+    console->mElapsedTime = ((u32) (elapsed * 64000 / 0x82ea * 60000 / 1000000) << 12) / 1000;
+    if (gConsole->mUnk_b0 != 0) {
         return;
     }
-    func_020ee810();
-    func_020ed688();
-    data_02159eb4->mMainMenuChoice = 0;
-    data_02159eb4->mMapChoice = 0;
-    data_02159eb4->mTransferAddPending = 0;
-    data_02159eb4->mKeepPress = 0;
-    data_02159eb4->mKeepPressDone = 0;
-    func_020eddbc();
-    UpdateKeep(&data_02159eb4->mKeep);
-    func_020ee564();
-    func_020edfdc();
+    UpdateConsoleSceneChange();
+    UpdateConsoleDateTime();
+    gConsole->mMainMenuChoice = 0;
+    gConsole->mMapChoice = 0;
+    gConsole->mTransferAddPending = 0;
+    gConsole->mKeepPress = 0;
+    gConsole->mKeepPressDone = 0;
+    UpdateConsoleTouchEnabled();
+    UpdateKeep(&gConsole->mKeep);
+    UpdateConsoleMainLayers();
+    UpdateConsoleSceneAndSubLayers();
 }
 
-void func_020edc34(void) {
-    data_02159eb4->mState = 0x2;
-    data_02159eb4->mSetupMainPending = 1;
-    data_02159eb4->mUnk_4864 = 1;
+void FinishConsoleSceneEnter(void) {
+    gConsole->mState = 0x2;
+    gConsole->mSetupMainPending = 1;
+    gConsole->mUnk_4864 = 1;
 }
 
-void func_020ed8a0(void) {
-    struct Console *v1;
-    struct BgImage *v3;
-    struct CellLayer *v2;
-    struct Unk020edfdc *v4;
-    struct BgImage *v7;
-    struct CellLayer *v6;
-    struct Unk02104164 *v5;
-    struct CellLayer *v10;
-    s32 v8;
-    struct CellLayer *v11;
-    struct Console *v9;
+void UpdateConsoleBeforeTransfer(void) {
+    struct Console *console;
+    struct BgImage *mainBg;
+    struct CellLayer *layers;
+    struct Unk020edfdc *subLayers;
+    struct BgImage *layer2Bg;
+    struct CellLayer *layer3;
+    struct Unk02104164 *layer2;
+    struct CellLayer *onlyLayer3;
+    s32 sceneId;
+    struct CellLayer *mainLayer1;
+    struct Console *current;
 
-    v1 = data_02159eb4;
-    if (v1 == 0) {
+    console = gConsole;
+    if (console == 0) {
         return;
     }
-    if (v1->mUnk_b0 != 0) {
+    if (console->mUnk_b0 != 0) {
         return;
     }
-    v2 = v1->mLayers;
+    layers = console->mLayers;
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x300010) | 0x200010;
-    v11 = &v2[1];
-    v3 = &v1->mLayers[0].mBgImage;
-    if (v11->mTransferPending != 0) {
-        func_021036b8(v11);
+    mainLayer1 = &layers[1];
+    mainBg = &console->mLayers[0].mBgImage;
+    if (mainLayer1->mTransferPending != 0) {
+        func_021036b8(mainLayer1);
     }
-    if (v2->mTransferPending != 0) {
-        func_021037dc(v2);
+    if (layers->mTransferPending != 0) {
+        func_021037dc(layers);
     }
-    if (v3->mTransferPending != 0) {
-        func_02103718(v3);
+    if (mainBg->mTransferPending != 0) {
+        func_02103718(mainBg);
     }
-    if (data_02159eb4->mFadeEnabled != 0) {
-        switch (data_02159eb4->mState) {
+    if (gConsole->mFadeEnabled != 0) {
+        switch (gConsole->mState) {
             case 1:
             case 2:
-                if (data_02159eb4->mFadeLevel < 0x10) {
-                    data_02159eb4->mFadeLevel += data_02159eb4->mFadePerFrame;
-                    func_020ecc2c(data_02159eb4->mFadeLevel);
+                if (gConsole->mFadeLevel < 0x10) {
+                    gConsole->mFadeLevel += gConsole->mFadePerFrame;
+                    func_020ecc2c(gConsole->mFadeLevel);
                 }
                 break;
             case 0:
             case 3:
-                if (data_02159eb4->mFadeLevel != 0) {
-                    data_02159eb4->mFadeLevel -= data_02159eb4->mFadePerFrame;
-                    func_020ecc2c(data_02159eb4->mFadeLevel);
+                if (gConsole->mFadeLevel != 0) {
+                    gConsole->mFadeLevel -= gConsole->mFadePerFrame;
+                    func_020ecc2c(gConsole->mFadeLevel);
                 }
                 break;
         }
     }
-    v9 = data_02159eb4;
-    v8 = v9->mScene;
-    if (v8 == 1) {
+    current = gConsole;
+    sceneId = current->mScene;
+    if (sceneId == 1) {
         reg_GX_DISPCNT &= ~0x400;
         reg_GXS_DB_DISPCNT &= ~0x200;
         reg_GXS_DB_DISPCNT &= ~0x400;
         return;
     }
-    if (v8 == 0xa) {
+    if (sceneId == 0xa) {
         return;
     }
-    if (v8 == 0x29) {
+    if (sceneId == 0x29) {
         return;
     }
-    if (v9->mMode == 0xb) {
+    if (current->mMode == 0xb) {
         return;
     }
-    if (v8 == 0x2a) {
-        v10 = &((struct Unk020edfdc *) v9->mLayers)->mUnk_7bc;
-        if (v10->mTransferPending == 0) {
+    if (sceneId == 0x2a) {
+        onlyLayer3 = &((struct Unk020edfdc *) current->mLayers)->mUnk_7bc;
+        if (onlyLayer3->mTransferPending == 0) {
             return;
         }
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
-        func_021041e0(v10);
+        func_021041e0(onlyLayer3);
         return;
     }
-    v4 = (struct Unk020edfdc *) v9->mLayers;
+    subLayers = (struct Unk020edfdc *) current->mLayers;
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x300010) | 0x200010;
-    v5 = &v4->mUnk_528;
-    v6 = &v4->mUnk_7bc;
-    v7 = &v5->mUnk_24;
-    switch (data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838) {
+    layer2 = &subLayers->mUnk_528;
+    layer3 = &subLayers->mUnk_7bc;
+    layer2Bg = &layer2->mUnk_24;
+    switch (gConsole->mTextBoxPool.mUnk_6b18.mUnk_838) {
         case 1:
-            func_02104024(v7);
+            func_02104024(layer2Bg);
             break;
         case 2:
-            func_02103da8(v7);
+            func_02103da8(layer2Bg);
             break;
         case 5:
-            func_02103fc8(v7);
+            func_02103fc8(layer2Bg);
             break;
         case 6:
-            func_02103d4c(v7);
+            func_02103d4c(layer2Bg);
             break;
         case 3:
-            func_02103bc0(v7);
+            func_02103bc0(layer2Bg);
             break;
         case 4:
-            func_02103a04(v7);
+            func_02103a04(layer2Bg);
             break;
         case 7:
-            func_02103848(v7);
+            func_02103848(layer2Bg);
             break;
     }
-    data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 0;
-    if (v6->mTransferPending != 0) {
-        func_021041e0(v6);
+    gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 0;
+    if (layer3->mTransferPending != 0) {
+        func_021041e0(layer3);
     }
-    switch (data_02159eb4->mScene) {
+    switch (gConsole->mScene) {
         case 0xa:
         case 0x23:
         case 0x29:
         case 0x2a:
             return;
         default:
-            if (v5->mUnk_00 != 0) {
-                func_02104164(v5);
+            if (layer2->mUnk_00 != 0) {
+                func_02104164(layer2);
             }
-            if (v7->mTransferPending != 0) {
-                func_02103f64(v7);
+            if (layer2Bg->mTransferPending != 0) {
+                func_02103f64(layer2Bg);
             }
-            data_02159eb4->mHandlers->mBeforeTransfer(&data_02159eb4->mSceneWork);
+            gConsole->mHandlers->mBeforeTransfer(&gConsole->mSceneWork);
             break;
     }
 }

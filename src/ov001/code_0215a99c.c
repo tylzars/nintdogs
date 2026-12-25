@@ -29,7 +29,7 @@ void func_ov001_0215a99c(void) {
             break;
         case 1:
             SetKeepTouchEnabled(1);
-            if (data_02159eb4->mKeepPress == 1) {
+            if (gConsole->mKeepPress == 1) {
                 data_ov001_0215c540->mUnk_04 = 5;
                 return;
             }
@@ -138,7 +138,7 @@ void func_ov001_0215a99c(void) {
             }
             break;
         case 5:
-            if (data_02159eb4->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == 1) {
                 func_02003c90(30);
                 func_0208df98(30);
             }

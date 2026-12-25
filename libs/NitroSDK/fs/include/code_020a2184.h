@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020a2428;
-void UpdateHotelSelectSceneEnter(struct Unk020a2428 *scene);
+struct HotelSelectScene;
+void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene);
 void SetupHotelSelectSceneLeave(void);
 void UpdateHotelSelectSceneLeave(void);

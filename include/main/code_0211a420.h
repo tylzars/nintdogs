@@ -9,7 +9,7 @@
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 
-struct Unk0211ae3c;
+struct OptionTopScene;
 struct ItemView3d;
 struct Unk0207d42cB;
 struct Unk02159e2c;
@@ -17,7 +17,7 @@ struct ItemLoaderView;
 void SetupOptionTopSceneEnter(void);
 void UpdateOptionTopSceneEnter(void);
 void NopSetupOptionTopSceneLeave(void);
-void UpdateOptionTopSceneLeave(struct Unk0211ae3c *scene);
+void UpdateOptionTopSceneLeave(struct OptionTopScene *scene);
 BOOL IsItemView3dCreated(void);
 struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct Unk02159e2c *view);
 struct ItemView3d **ReleaseItemView3d(void);

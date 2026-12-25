@@ -43,7 +43,7 @@ void func_020cbc38(void *a0, void *a1) {
     u32 v3;
     u8 *v2;
     struct Unk020cb9f8 *v1;
-    struct Unk020cbc38B *v4;
+    struct MessageFileHeader *v4;
 
     v4 = a1;
     v1 = a0;
@@ -61,7 +61,7 @@ void func_020cbc38(void *a0, void *a1) {
     v1->mUnk_28 = 0;
     v2 = (u8 *) a1;
     v2 += 0x20;
-    for (; v3 < v4->mUnk_0c; v3++) {
+    for (; v3 < v4->mSectionCount; v3++) {
         switch (*(u32 *) v2) {
             case 0x31464e49:
                 v1->mUnk_00 = v2;

@@ -135,7 +135,7 @@ void NopUpdateShopScene(void);
 
 #include "screen_data_unpack.h"
 
-struct Unk02102d24W;
+struct ObjRecord;
 struct DogIconImages;
 struct Unk0214cf5cB;
 struct SceneHandlers;
@@ -152,9 +152,9 @@ struct ShopListFileNames {
     /* 8 */ char *mBgNcgrName;
 };
 
-struct Unk02102d24W {
+struct ObjRecord {
     union {
-        /* 0 */ s32 mUnk_00B;
+        /* 0 */ s32 mAttr01;
         struct {
             /* 0 */ u32 mUnk_00 : 10;
             /* 0 */ u32 mUnk_00_10 : 2;
@@ -162,10 +162,10 @@ struct Unk02102d24W {
         };
     };
     union {
-        /* 4 */ s32 mUnk_04;
+        /* 4 */ s32 mAttr2;
         /* 4 */ u16 mUnk_04B;
     };
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mCharIndex;
     /* a */ u8 pad_0a[0x2];
 };
 
@@ -179,6 +179,6 @@ extern struct SceneHandlers gShopSceneHandlers;
 
 void InitShopScene(struct ShopScene *scene);
 
-static inline s32 ComputeCellPaletteAttr(s32 palette, struct Unk02102d24W *record) {
-    return (record->mUnk_04 & ~0xf000) | palette;
+static inline s32 ComputeCellPaletteAttr(s32 palette, struct ObjRecord *record) {
+    return (record->mAttr2 & ~0xf000) | palette;
 }

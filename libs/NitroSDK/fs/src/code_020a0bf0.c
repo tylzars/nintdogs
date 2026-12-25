@@ -192,7 +192,7 @@ void UpdateScrollListInput(struct ScrollList *list) {
         func_02102c14(2, (u16) list->mBarLayout.mFirstCell, 0);
         func_02102c14(2, (u16) (list->mBarLayout.mFirstCell + 2), 1);
     }
-    if (data_02159eb4->mSubTouchEnabled == 0) {
+    if (gConsole->mSubTouchEnabled == 0) {
         return;
     }
     touchX = gTouchState.mX;

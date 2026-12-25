@@ -20,22 +20,22 @@
 #include "ov004/code_0216279c.h"
 #include "registers.h"
 
-void OwnerInfoSceneBeforeTransfer(struct Unk0211fa88 *scene) {
+void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {
     s32 state;
     s32 rowAlpha;
     s32 alpha;
     s32 windowState;
 
     SetSubBg1Offset_inline(0, -scene->mSlideY >> 0xc);
-    state = scene->mUnk_00;
+    state = scene->mState;
     if (state == 0 || state == 9) {
-        alpha = scene->mUnk_10 >> 0xc;
+        alpha = scene->mBlendLevel >> 0xc;
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
     } else if (state == 5 || state == 0xb || state == 4 || state == 0xa) {
-        rowAlpha = scene->mUnk_10 >> 0xc;
+        rowAlpha = scene->mBlendLevel >> 0xc;
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, rowAlpha, 0x10 - rowAlpha);
     }
-    windowState = scene->mUnk_00;
+    windowState = scene->mState;
     if (windowState != 0 && windowState != 9) {
         return;
     }
@@ -55,17 +55,17 @@ void UpdateOwnerInfoSceneEnter(void) {
     if (func_020039c8() == 0) {
         return;
     }
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupOwnerInfoSceneLeave(void) {}
 
 void UpdateOwnerInfoSceneLeave(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }
 
 BOOL IsTakeWalkActive(void) {
-    if (data_02143c58 != 0x16) {
+    if (gLoadedOverlayIndex != 0x16) {
         return FALSE;
     }
     return func_ov004_021627b0();

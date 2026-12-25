@@ -82,7 +82,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             break;
         case BEST_RECORDS_STATE_MAIN:
             SetKeepTouchEnabled(TRUE);
-            console = data_02159eb4;
+            console = gConsole;
             if (console->mKeepPress == 1) {
                 scene->mNextState = BEST_RECORDS_STATE_BACK;
                 return;
@@ -115,7 +115,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             }
             break;
         case BEST_RECORDS_STATE_BACK:
-            if (data_02159eb4->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == 1) {
                 scene->mNextState = BEST_RECORDS_STATE_LEAVE;
                 func_020f9800();
                 NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
@@ -182,13 +182,13 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             }
             break;
         case BEST_RECORDS_STATE_SHOWN:
-            if (data_02159eb4->mKeepPress == 1) {
+            if (gConsole->mKeepPress == 1) {
                 scene->mKeepTouchEnabled = FALSE;
             }
             if (scene->mKeepTouchEnabled != 0) {
                 SetKeepTouchEnabled(TRUE);
             }
-            if (data_02159eb4->mKeepPressDone == 1) {
+            if (gConsole->mKeepPressDone == 1) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_OBJ;
                 func_020f9800();
                 SetKeepTouchEnabled(FALSE);
@@ -261,7 +261,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 }
             }
             if (leaveDone != 0) {
-                func_020eea98(0xf);
+                RequestConsoleScene(0xf);
             }
             break;
     }
@@ -309,11 +309,11 @@ void NopBestRecordsSceneAfterTransfer(void) {}
 void NopSetupBestRecordsSceneEnter(void) {}
 
 void UpdateBestRecordsSceneEnter(void) {
-    func_020edc34();
+    FinishConsoleSceneEnter();
 }
 
 void NopSetupBestRecordsSceneLeave(void) {}
 
 void UpdateBestRecordsSceneLeave(void) {
-    data_02159eb4->mLeaveDone = 1;
+    gConsole->mLeaveDone = 1;
 }

@@ -258,7 +258,7 @@ void func_020d0304(struct Unk020cf098 *a0, s32 a1) {
 enum func_020d0298_enum { func_020d0298_enum_0 };
 
 s32 func_020d0298(struct Unk020cf098 *a0) {
-    struct Unk020d21e4 *v5;
+    struct OwnerProfile *v5;
     struct Unk020ce118 *v4;
     s32 v3;
     enum func_020d0298_enum v6;

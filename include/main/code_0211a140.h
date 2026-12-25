@@ -16,7 +16,7 @@ struct ItemLoaderView;
 struct ItemViewAxisZ;
 struct ItemViewAxisY;
 struct ItemViewAxisX;
-struct Unk0211ae3c;
+struct OptionTopScene;
 struct ItemTierWeights;
 struct ItemPickTotals;
 struct ItemPickEntry;

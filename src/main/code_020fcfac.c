@@ -66,7 +66,7 @@ void func_020fd7f4(struct Unk020fd7f4 *a0) {
     s32 v12;
 
     a0->mUnk_32 = 1;
-    func_020f1da8(0, a0->mUnk_10, 0);
+    FillBgTextBox(0, a0->mUnk_10, 0);
     v1 = 0;
     v2 = 0;
     v3 = 0;
@@ -81,7 +81,7 @@ void func_020fd7f4(struct Unk020fd7f4 *a0) {
                 v1 = 2;
                 break;
             }
-            func_020f2038(v2, a0->mUnk_10, v7, v8, data_02145394[v5], 1);
+            PrintBgTextBoxChar(v2, a0->mUnk_10, v7, v8, data_02145394[v5], 1);
             v6++;
             v5++;
             v7 += 0x10;
@@ -128,7 +128,7 @@ void func_020fd6e4(struct Unk020fd7f4 *a0, s32 a1, s32 a2) {
     s32 v11;
     u16 *v12;
 
-    v1 = data_02159eb4;
+    v1 = gConsole;
     v2 = &GetConsoleLayer_inline(2)->mBgImage;
     v3 = RectTableGetEntry(v1->mLayers[2].mRects, a1);
     v4 = v3->mAxisX.mPosition;

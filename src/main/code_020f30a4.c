@@ -85,7 +85,7 @@ void func_020f3abc(struct KeepState *a0) {
     if (func_020eefc0() != 0) {
         v4 = func_020a5d54() != -1;
         v5 = func_02044878();
-        v6 = data_02159eb4;
+        v6 = gConsole;
         if (v6->mMode != 4) {
             if (v3 != 0) {
                 if (v4 != 0) {
@@ -215,10 +215,10 @@ void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 tou
     }
     if (layout == 1) {
         if (PressButton(&keep->mMainBackButton, touchX, touchY) != 0) {
-            data_02159eb4->mKeepPress = 1;
+            gConsole->mKeepPress = 1;
         }
     } else if (layout == 3 && PressButton(&keep->mSubBackButton, touchX, touchY) != 0) {
-        data_02159eb4->mKeepPress = 1;
+        gConsole->mKeepPress = 1;
     }
     keep->mTouchEnabled = 0;
 }
@@ -233,7 +233,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
     s32 isMainNotBack;
 
     otherHit = 0;
-    data_02159eb4->mKeepPress = otherHit;
+    gConsole->mKeepPress = otherHit;
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
@@ -256,21 +256,21 @@ void UpdateKeepTouch(struct KeepState *keep) {
                     } else {
                         func_020f4f64(0x24);
                     }
-                    data_02159eb4->mKeepPress = 2;
-                    data_02159eb4->mKeepPressDone = 2;
+                    gConsole->mKeepPress = 2;
+                    gConsole->mKeepPressDone = 2;
                 }
                 break;
             case 2:
                 if (keep->mUnk_5c != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
                     func_020f4f64(0x29);
-                    data_02159eb4->mTouchBlocked = 1;
+                    gConsole->mTouchBlocked = 1;
                 }
                 break;
             case 3:
                 if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_120, touchX, touchY) != 0) {
                     func_020f4d90();
                     keep->mTouchEnabled = 0;
-                    data_02159eb4->mKeepPress = 4;
+                    gConsole->mKeepPress = 4;
                 }
                 break;
             default:
@@ -283,7 +283,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
         if (isMainNotBack == 0) {
             return;
         }
-        data_02159eb4->mKeepPress = 5;
+        gConsole->mKeepPress = 5;
         return;
     }
     subHit = func_021027bc(3, touchX, touchY);
@@ -298,14 +298,14 @@ void UpdateKeepTouch(struct KeepState *keep) {
         case 2:
             if (keep->mUnk_60 != 0 && func_020eefc0() != 0 && PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
                 func_020f4f64(0x29);
-                data_02159eb4->mTouchBlocked = 1;
+                gConsole->mTouchBlocked = 1;
             }
             break;
         case 3:
             if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_e4, touchX, touchY) != 0) {
                 func_020f4d90();
                 keep->mTouchEnabled = 0;
-                data_02159eb4->mKeepPress = 4;
+                gConsole->mKeepPress = 4;
             }
             break;
         default:
@@ -318,7 +318,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
     if (isSubNotBack == 0) {
         return;
     }
-    data_02159eb4->mKeepPress = 5;
+    gConsole->mKeepPress = 5;
 }
 
 void UpdateKeep(struct KeepState *keepArg) {
@@ -373,7 +373,7 @@ void SetKeepBlink(s32 blinkKind) {
     s32 isBlinking;
 
     isBlinking = 0;
-    keep = &data_02159eb4->mKeep;
+    keep = &gConsole->mKeep;
     keep->mBlinkKind = blinkKind;
     keep->mBlinkFrames = isBlinking;
     layout = 3;

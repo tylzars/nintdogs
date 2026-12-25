@@ -56,8 +56,8 @@ static inline void func_021024a8_inline(struct CellState *a0, s32 a1) {
 }
 
 void func_021024a8(void) {
-    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[1], 1);
-    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[0], 1);
-    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[3], 1);
-    func_021024a8_inline(((struct CellState(*)[0x80]) data_02159eb4->mCellStates)[2], 2);
+    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[1], 1);
+    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[0], 1);
+    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[3], 1);
+    func_021024a8_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[2], 2);
 }

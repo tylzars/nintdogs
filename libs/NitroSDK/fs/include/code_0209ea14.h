@@ -11,7 +11,7 @@ struct DogColorSelectScene;
 struct Unk020fd6e4;
 struct Unk020fd6e4B;
 struct Unk020fdfd4;
-struct Unk02102d24W;
+struct ObjRecord;
 
 struct Unk0209ea14Y {
     /* 0 */ u16 mUnk_00;
@@ -34,7 +34,7 @@ struct Unk020fdfd4 {
 
 extern struct SceneHandlers gDogColorSelectSceneHandlers;
 
-struct Unk02102d24W *DrawShopRow(s32 slot, s32 itemIndex);
+struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex);
 void UpdateDogColorSelectSceneLeave(void);
 void SetupDogColorSelectSceneLeave(void);
 void UpdateDogColorSelectSceneEnter(void);

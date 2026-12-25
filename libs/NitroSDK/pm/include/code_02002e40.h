@@ -131,9 +131,9 @@ struct Unk020edfdc;
 struct Unk020ee564;
 struct DateHour;
 struct DateTime;
-struct Unk020f1e64;
+struct TextBox;
 struct BgTextBoxData;
-struct Unk020f240cW;
+struct ObjTextBoxData;
 struct Unk020f240cY;
 struct KeepState;
 struct Unk020f8ca0;
@@ -395,35 +395,35 @@ struct BgTextBoxData {
     /* 020 */ s32 mBgUploadPending;
     /* 024 */ u16 mCharIndex;
     /* 026 */ u8 pad_26[0x16e];
-    /* 194 */ s32 mUnk_194;
+    /* 194 */ s32 mUploadPending;
     /* 198 */ u8 pad_198[0x4];
-    /* 19c */ s32 mUnk_19c;
+    /* 19c */ s32 mVramOffset;
 };
 
-struct Unk020f240cW {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ s32 mUnk_0c;
-    /* 010 */ struct Unk020f240cY *mUnk_10;
-    /* 014 */ struct Unk02086528 mUnk_14[16];
-    /* 114 */ s32 mUnk_114[16];
-    /* 154 */ s32 mUnk_154[17];
-    /* 198 */ s32 mUnk_198;
-    /* 19c */ s32 mUnk_19c;
+struct ObjTextBoxData {
+    /* 000 */ s32 mKey;
+    /* 004 */ s32 mCellEntry;
+    /* 008 */ s32 mObjCount;
+    /* 00c */ s32 mTileCount;
+    /* 010 */ struct Unk020f240cY *mObjs;
+    /* 014 */ struct Unk02086528 mCanvases[16];
+    /* 114 */ s32 mObjX[16];
+    /* 154 */ s32 mObjY[17];
+    /* 198 */ s32 mVramBase;
+    /* 19c */ s32 mVramOffset;
 };
 
-struct Unk020f1e64 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u16 mUnk_0e;
-    /* 10 */ u8 *mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct TextBox {
+    /* 00 */ s32 mLayer;
+    /* 04 */ s32 mUsed;
+    /* 08 */ s32 mIsObj;
+    /* 0c */ u16 mWidth;
+    /* 0e */ u16 mHeight;
+    /* 10 */ u8 *mChars;
+    /* 14 */ s32 mCharSize;
     union {
-        /* 18 */ struct BgTextBoxData mUnk_18;
-        /* 18 */ struct Unk020f240cW mUnk_18B;
+        /* 18 */ struct BgTextBoxData mData;
+        /* 18 */ struct ObjTextBoxData mUnk_18B;
     };
 };
 
@@ -546,8 +546,8 @@ struct ItemEntry {
     /* 00 */ s16 mKind;
     /* 02 */ s16 mId;
     /* 04 */ s16 mCategory;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ char *mUnk_08;
+    /* 06 */ u16 mMessageId;
+    /* 08 */ char *mIconName;
     /* 0c */ u16 mCount;
     /* 0e */ u16 mUnk_0e;
     /* 10 */ u16 mModelId;
@@ -656,7 +656,7 @@ struct Unk02159eb4 {
 struct TextBoxPool {
     /* 0000 */ s16 mObjCount;
     /* 0002 */ u8 pad_02[0x2];
-    /* 0004 */ struct Unk020f1e64 mBoxes;
+    /* 0004 */ struct TextBox mBoxes;
     /* 01bc */ u8 pad_1bc[0x278c];
     /* 2948 */ u8 mCharBuffer[1];
     /* 2949 */ u8 pad_2949[0x41cf];
@@ -964,8 +964,8 @@ static inline struct Unk020f4f70 *GetScriptSceneWork(struct Console *console) {
     return (struct Unk020f4f70 *) console->mSceneWork;
 }
 
-static inline struct Unk020a2428 *GetHotelSelectSceneWork(struct Console *console) {
-    return (struct Unk020a2428 *) console->mSceneWork;
+static inline struct HotelSelectScene *GetHotelSelectSceneWork(struct Console *console) {
+    return (struct HotelSelectScene *) console->mSceneWork;
 }
 
 static inline struct HomeScene *GetHomeSceneWork(struct Console *console) {
