@@ -34,7 +34,7 @@ void func_020ce174(void *a0) {
 }
 
 struct Unk020ce154B *func_020ce154(s32 a0) {
-    return (struct Unk020ce154B *) &data_02159e38->mUnk_141c->mUnk_b4[4] + a0;
+    return &data_02159e38->mUnk_141c->mUnk_b8[a0];
 }
 
 void func_020ce118(void *a0) {

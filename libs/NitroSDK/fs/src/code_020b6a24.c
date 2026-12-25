@@ -251,7 +251,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Unk0
     }
 }
 
-void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
+void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, struct Unk020b6df0C *a3) {
     s32 v1;
     s32 v12;
     s32 v13;
@@ -288,14 +288,14 @@ void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
         return;
     }
     if (a3 != 0) {
-        VEC_Add((Vec3 *) (a3 + 0xbc), &b8, &b8);
+        VEC_Add(&a3->mUnk_b0.mPos, &b8, &b8);
         b8.x = MUL_FIXED12_ROUNDED(b8.x, 0x800);
         b8.y = MUL_FIXED12_ROUNDED(b8.y, 0x800);
         b8.z = MUL_FIXED12_ROUNDED(b8.z, 0x800);
     }
     b56 = *a1;
     func_020b7674(&b44, &b32, &b20, &b56, &b8);
-    func_020b6df0(&b68, &b80, &b56, &b20, &b44, (struct Unk020b6df0C *) a3);
+    func_020b6df0(&b68, &b80, &b56, &b20, &b44, a3);
     VEC_Subtract(&b68, &b56, &b92);
     VEC_Subtract(&b80, &b56, &b104);
     b128 = b92;
@@ -313,7 +313,7 @@ void func_020b6a24(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
         v13 = -v13;
     }
     v15 = FX_Div(v13, v12);
-    func_020b6df0(&b152, &b164, &b56, &b20, &b32, (struct Unk020b6df0C *) a3);
+    func_020b6df0(&b152, &b164, &b56, &b20, &b32, a3);
     VEC_Subtract(&b152, &b56, &b176);
     VEC_Subtract(&b164, &b56, &b188);
     b212 = b176;

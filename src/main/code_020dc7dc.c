@@ -470,7 +470,7 @@ void func_020dd924(struct Unk0203b934_108 *a0) {
             }
         }
     }
-    v3 = (struct Unk021549e4 *) data_02158ac4->mUnk_0c;
+    v3 = data_02158ac4->mUnk_0c;
     a0->mUnk_c4 = 0;
     if (func_02096ff4(v3) != 0) {
         a0->mUnk_c4 |= 1;

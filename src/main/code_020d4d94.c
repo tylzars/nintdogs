@@ -204,7 +204,7 @@ void func_020d56f0(void) {
     data_02159e6c = 0;
 }
 
-void func_020d569c(s32 *a0, s32 a1) {
+void func_020d569c(void *a0, s32 a1) {
     func_020bf1c4();
     data_02159e6c->mUnk_00 = 1;
     data_02159e6c->mUnk_06 = 1;
@@ -218,9 +218,9 @@ void func_020d5698(void) {}
 void func_020d5610(struct Unk0207d42cB **a0) {
     struct Unk02159e68B *v1;
     volatile u16 b0;
-    s32 b4;
+    u32 b4;
 
-    if (PM_GetBackLight((u32 *) (&b4), 0) == 0) {
+    if (PM_GetBackLight(&b4, 0) == 0) {
         data_0214427c = b4;
     }
     v1 = func_020038a8(a0, 0x24);

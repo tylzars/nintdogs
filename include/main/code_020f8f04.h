@@ -22,7 +22,7 @@ s32 func_020f93d0(void);
 s32 func_020f93fc(void);
 void func_020f9428(void);
 void func_020f9468(void);
-void func_020f94a4(s32 a0, s32 a1, u8 *a2);
+void func_020f94a4(s32 a0, s32 a1, void *a2);
 void func_020f958c(void);
 void func_020f959c(void);
 void func_020f95d8(void);

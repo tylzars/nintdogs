@@ -84,7 +84,7 @@ u8 *func_02003850(void *a0, s32 a1, s32 a2);
 s32 func_020037f4(void *a0);
 s32 func_02003798(NNSFndHeapHandle a0, s32 a1);
 void func_02003718(void *a0);
-s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u8 *a2);
+s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u32 a2);
 NNSFndHeapHandle func_0200360c(void *a0);
 struct Unk0207d42cB **func_02003558(void *a0);
 void *func_020034f0(void *a0, s32 a1);

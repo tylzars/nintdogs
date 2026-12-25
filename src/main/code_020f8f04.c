@@ -315,7 +315,7 @@ void func_020f958c(void) {
     func_020eea98(0x25);
 }
 
-void func_020f94a4(s32 a0, s32 a1, u8 *a2) {
+void func_020f94a4(s32 a0, s32 a1, void *a2) {
     struct Unk020f94a4 *v1;
     s32 v2;
     s32 v3;

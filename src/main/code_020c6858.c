@@ -108,8 +108,8 @@ void func_020c77e0(void *a0, s32 a1) {
     enum { K0 } v2;
     s32 v5;
     char *v3;
-    s32 v4;
-    s32 v6;
+    FSArchive *v4;
+    u8 *v6;
     char b4[64];
     FSFile b68;
 
@@ -126,16 +126,16 @@ void func_020c77e0(void *a0, s32 a1) {
     InitFile(&b68);
     if (FS_OpenFile(&b68, b4) != 0) {
         v5 = b68.mProp.w.mUnk_08 - b68.mProp.w.mUnk_04;
-        v6 = (s32) func_02003850(a0, ((v5 + 0xf) & ~0xf) + 0x60, 0x10);
+        v6 = func_02003850(a0, ((v5 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v6 != 0) {
             v7 = (NNSiFndArchiveHeader *) (v6 + 0x60);
-            if (v5 == func_02087e70(&b68, v7, v5) && ArchiveLoadFromMemory((void *) v6, v3, v7) != 0) {
-                v4 = v6;
+            if (v5 == func_02087e70(&b68, v7, v5) && ArchiveLoadFromMemory(v6, v3, v7) != 0) {
+                v4 = (FSArchive *) v6;
             }
         }
         FS_CloseFile(&b68);
     }
-    data_02158ac8.mUnk_00->mUnk_0c = (FSArchive *) v4;
+    data_02158ac8.mUnk_00->mUnk_0c = v4;
 }
 
 void *func_020c7790(char *a0) {
@@ -159,17 +159,17 @@ struct Unk02140fe8 *func_020c7740(void) {
     return v2;
 }
 
-struct Unk02140fe8 *func_020c75d0(s32 *a0) {
+void *func_020c75d0(void *a0) {
     FSFile b0;
     struct Unk02140fe8 *v1;
     u32 v2;
     struct Unk02140fe8 *v5;
-    struct Unk02140fe8 *v7;
+    char *v7;
     u8 *v10;
     enum { K0 } v9;
     u32 v4;
     FSFile b68;
-    struct Unk02140fe8 *v3;
+    void *v3;
     u32 v6;
 
     v1 = func_020038a8(a0, 0x1c);
@@ -178,7 +178,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
     }
     v2 = FS_TryLoadTable(0, 0);
     v3 = func_020038a8(a0, v2);
-    v1->mUnk_00 = (struct Unk02140fe8 *) v2;
+    v1->mUnk_00 = v2;
     v1->mUnk_04 = v3;
     v1->mUnk_08 = 0xffff;
     v1->mUnk_0a = 0;
@@ -186,7 +186,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
     v1->mUnk_10 = 0;
     v1->mUnk_14 = 0;
     v1->mUnk_18 = 0;
-    FS_TryLoadTable((u32) v1->mUnk_04, (u32) v1->mUnk_00);
+    FS_TryLoadTable((u32) v1->mUnk_04, v1->mUnk_00);
     v9 = (s32) "/System/system.ini";
     InitFile(&b0);
     FS_OpenFile(&b0, (char *) v9);
@@ -201,7 +201,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
         v7 = func_020038a8(a0, v6);
         func_02087e70(&b68, v7, v6);
         FS_CloseFile(&b68);
-        v1->mUnk_18 = (char *) v7;
+        v1->mUnk_18 = v7;
         v10 = (u8 *) v7;
         while (*v10 != 0xd && *v10 != 0) {
             v10++;
@@ -211,7 +211,7 @@ struct Unk02140fe8 *func_020c75d0(s32 *a0) {
         v1->mUnk_18 = "nazo version";
     }
     data_02158ac8.mUnk_00 = v1;
-    return (struct Unk02140fe8 *) &data_02158ac8;
+    return &data_02158ac8;
 }
 
 struct Unk02140fe8 *func_020c75bc(void) {
@@ -432,9 +432,9 @@ void func_020c6edc(s32 *a0) {
     NNSiFndArchiveHeader *v4;
     enum { K1 } v6;
     enum { K0 } v5;
-    s32 v1;
+    FSArchive *v1;
     s32 v2;
-    s32 v3;
+    u8 *v3;
     FSFile b0;
 
     v5 = (s32) "/Dog/Anm/Keep.narc";
@@ -443,16 +443,16 @@ void func_020c6edc(s32 *a0) {
     InitFile(&b0);
     if (FS_OpenFile(&b0, (char *) v5) != 0) {
         v2 = b0.mProp.w.mUnk_08 - b0.mProp.w.mUnk_04;
-        v3 = (s32) func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
+        v3 = func_02003850(a0, ((v2 + 0xf) & ~0xf) + 0x60, 0x10);
         if (v3 != 0) {
             v4 = (NNSiFndArchiveHeader *) (v3 + 0x60);
-            if (v2 == func_02087e70(&b0, v4, v2) && ArchiveLoadFromMemory((void *) v3, (char *) v6, v4) != 0) {
-                v1 = v3;
+            if (v2 == func_02087e70(&b0, v4, v2) && ArchiveLoadFromMemory(v3, (char *) v6, v4) != 0) {
+                v1 = (FSArchive *) v3;
             }
         }
         FS_CloseFile(&b0);
     }
-    data_02158ac8.mUnk_00->mUnk_10 = (FSArchive *) v1;
+    data_02158ac8.mUnk_00->mUnk_10 = v1;
 }
 
 void *func_020c6ea0(char *a0) {

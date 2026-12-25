@@ -49,7 +49,6 @@
 #include "main/code_0211c2b4.h"
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
-#include "ov003/code_02162568.h"
 #include "ov004/code_0216c0c4.h"
 #include "ov005/code_021627bc.h"
 #include "ov006/code_02160088.h"
@@ -170,7 +169,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     } else {
         v1->mUnk_18 = func_020038a8(a0, 0x74f8);
         v1->mUnk_1c = func_020038a8(a0, 0x74f8);
-        func_020e565c((struct Unk020e565c *) (v1->mUnk_18), data_02159e7c->mUnk_0e, a1 + 8);
+        func_020e565c(v1->mUnk_18, data_02159e7c->mUnk_0e, a1 + 8);
         func_020e58c4((struct Unk020e565c *) (v1->mUnk_1c));
     }
     v1->mUnk_20 = 0;
@@ -607,7 +606,7 @@ void *func_020d7678(void *a0) {
     }
     v16 = *(&data_02143c58) == 0x17 ? func_ov005_02162f64() != 0 : 0;
     if (v16 != 0) {
-        func_ov003_02162d34(v6);
+        func_ov005_02162d34(v6);
     }
     return v6;
 }

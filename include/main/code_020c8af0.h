@@ -6,7 +6,6 @@
 #include "render_object_resources_2.h"
 #include "code_020703a4.h"
 
-struct Unk0207c8e0;
 struct Unk0207d42cB;
 struct Unk020c8d14;
 struct Unk020c90bc;
@@ -21,11 +20,6 @@ struct Unk0213cc90;
 struct Unk02159e0c;
 struct Unk02159e10;
 struct Unk02159e28;
-
-struct Unk0207c8e0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
 
 struct Unk020c90bc {
     /* 0 */ u16 mUnk_00;
@@ -66,7 +60,7 @@ struct Unk02159e28 {
     /* 08 */ struct Unk020c9250 *mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ u8 pad_10[0x24];
-    /* 34 */ struct Unk0207c8e0 mUnk_34;
+    /* 34 */ u32 mUnk_34[2];
     /* 3c */ struct Unk020ca3a8 *mUnk_3c;
     /* 40 */ struct Unk020ca3a8 *mUnk_40;
 };

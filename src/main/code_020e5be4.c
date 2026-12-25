@@ -126,7 +126,7 @@ static inline void func_020e6438_inline(struct Unk020e6fb0B *a0) {
     }
 }
 
-void *func_020e6438(s32 *a0, s32 a1, struct Unk020d9b88 *a2) {
+void *func_020e6438(void *a0, s32 a1, struct Unk020d9b88 *a2) {
     struct Unk020e67e4 *v1;
     struct Unk020d9b88 *v2;
     s16 v3;

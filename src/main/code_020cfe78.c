@@ -30,8 +30,8 @@ void func_020d08e8(void) {
     CARD_LockBackup(data_02159e34);
 }
 
-void *func_020d08c8(void) {
-    void *v1;
+s32 func_020d08c8(void) {
+    s32 v1;
 
     do {
         v1 = func_020d25ac(0);
@@ -39,7 +39,7 @@ void *func_020d08c8(void) {
     return v1;
 }
 
-void *func_020d08b8(void) {
+s32 func_020d08b8(void) {
     return func_020d25ac(1);
 }
 

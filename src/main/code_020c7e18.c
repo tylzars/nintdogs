@@ -106,7 +106,7 @@ struct Unk02158accB **func_020c81a4(void) {
 struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
     struct Unk020c7c48W *v1;
     s16 v2;
-    s32 v4;
+    struct Unk02158accB *v4;
     s32 v5;
     s32 v6;
     void *v8;
@@ -146,7 +146,7 @@ struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
         v6 = 0;
         v3->mUnk_02 = v5;
         do {
-            ((s32 *) v3->mUnk_04)[v6] = v4;
+            v3->mUnk_04[v6] = v4;
             v6++;
         } while (v6 < 2);
         v2++;

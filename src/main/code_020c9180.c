@@ -170,7 +170,7 @@ struct Unk02159e28 *func_020c9304(struct Unk0207d42cB **a0) {
     NNS_GfdInitFrmTexVramManager((u16) ((u32) func_02068bb4() >> 0x11), 1);
     func_0207c55c(&data_02159e28->mUnk_0c);
     NNS_GfdInitFrmPlttVramManager(GX_GetSizeOfTexPltt(), 1);
-    NNS_GfdGetFrmPlttVramState((u32 *) (&data_02159e28->mUnk_34));
+    NNS_GfdGetFrmPlttVramState(data_02159e28->mUnk_34);
     data_02159e28->mUnk_3c = 0;
     v1 = data_02159e28;
     v1->mUnk_40 = 0;

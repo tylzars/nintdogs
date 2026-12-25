@@ -79,7 +79,7 @@ void func_020c85d0(struct Unk02159e0c *a0) {
     u32 v12;
     u32 v13;
     u32 v14;
-    u8 *v15;
+    NNSiFndArchiveHeader *v15;
     char b0[64];
 
     v1 = 1;
@@ -90,9 +90,9 @@ void func_020c85d0(struct Unk02159e0c *a0) {
             for (v3 = 0; v3 < a0->mUnk_32; v3++) {
                 v4 = &a0->mUnk_38[v3];
                 if (func_020c85d0_inline(&v4->mUnk_00) && !func_020c85d0_inline2(&v4->mUnk_00)) {
-                    v15 = (u8 *) v4->mUnk_48 + 0x60;
+                    v15 = (NNSiFndArchiveHeader *) ((u8 *) v4->mUnk_48 + 0x60);
                     FS_CloseFile(&v4->mUnk_00);
-                    ArchiveLoadFromMemory(v4->mUnk_48, data_02141080[v3], (NNSiFndArchiveHeader *) v15);
+                    ArchiveLoadFromMemory(v4->mUnk_48, data_02141080[v3], v15);
                 } else {
                     v1 = 0;
                 }
@@ -199,7 +199,7 @@ void func_020c85b4(struct Unk02159e0c *a0) {
     a0->mUnk_02 = a0->mUnk_02 | 2;
 }
 
-static inline void func_020c83b8_inline(char *a0, u8 *a1, s32 a2, const char *a3) {
+static inline void func_020c83b8_inline(char *a0, s32 a1, s32 a2, const char *a3) {
     if (a1 != 0 && a2 != 0) {
         snprintf(a0, 0x40, "/Item/%s_%s.narc", a1, a3);
     } else {
@@ -242,7 +242,7 @@ s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
         v6 = v1;
         v8->mUnk_44 = v4->mUnk_00;
         v13 = 0;
-        func_020c83b8_inline(b16, (u8 *) v13, v4->mUnk_08, v8->mUnk_44);
+        func_020c83b8_inline(b16, v13, v4->mUnk_08, v8->mUnk_44);
         if (FS_OpenFile(&v8->mUnk_00, b16) != 0) {
             v14 = v8->mUnk_00.mProp.w.mUnk_08 - v8->mUnk_00.mProp.w.mUnk_04;
             v15 = func_02003850(a0->mUnk_28, ((v14 + 0xf) & ~0xf) + 0x60, 0x10);

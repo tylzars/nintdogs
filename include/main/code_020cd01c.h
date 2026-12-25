@@ -11,6 +11,7 @@
 #include "code_02088dd0.h"
 #include "main/code_020a2428.h"
 #include "main/code_020d21e4.h"
+#include "main/code_020cd9f0.h"
 
 struct Unk020cd6bc;
 struct RTCTime;
@@ -82,7 +83,8 @@ struct Unk020ce118 {
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ struct Unk020d21e4 mUnk_04;
     /* 060 */ struct Unk020ce674 mUnk_60;
-    /* 0b4 */ u8 mUnk_b4[0x44];
+    /* 0b4 */ s8 mUnk_b4[0x4];
+    /* 0b8 */ struct Unk020ce154B mUnk_b8[8];
     /* 0f8 */ struct Unk020cd92c mUnk_f8[3][4];
     /* 248 */ struct Unk020ceb98 mUnk_248[0xc8];
     /* 568 */ struct Unk020ce1d4 mUnk_568[0x14];

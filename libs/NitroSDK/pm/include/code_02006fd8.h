@@ -547,7 +547,7 @@ struct Unk02159e78B {
     /* 1c */ struct Unk020ca3a8 *mUnk_1c;
     /* 20 */ void *mUnk_20;
     /* 24 */ void *mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 28 */ void *mUnk_28;
 };
 
 extern struct Unk02159e78B *data_02159e78;

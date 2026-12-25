@@ -59,5 +59,5 @@ void func_020e6180(struct Unk0203b934_108 *a0);
 void func_020e6320(struct Unk0203b934_108 *a0);
 void func_020e6378(struct Unk0203b934_108 *a0);
 void func_020e63d4(void);
-void *func_020e6438(s32 *a0, s32 a1, struct Unk020d9b88 *a2);
+void *func_020e6438(void *a0, s32 a1, struct Unk020d9b88 *a2);
 void func_020e6568(struct Unk020d9b88 *a0, s32 a1);

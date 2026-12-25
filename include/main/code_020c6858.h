@@ -64,7 +64,7 @@ void *func_020c739c(struct Unk0207d42cB **a0, s32 a1);
 NNSG3dResFileHeader *func_020c744c(struct Unk0207d42cB **a0, s32 a1);
 void *func_020c74f0(struct Unk0207d42cB **a0, s32 a1);
 struct Unk02140fe8 *func_020c75bc(void);
-struct Unk02140fe8 *func_020c75d0(s32 *a0);
+void *func_020c75d0(void *a0);
 struct Unk02140fe8 *func_020c7740(void);
 void *func_020c7790(char *a0);
 void func_020c77e0(void *a0, s32 a1);

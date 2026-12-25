@@ -127,8 +127,8 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     s64 v6;
     s16 v7;
     s32 v8;
-    u8 *v9;
-    u16 *v10;
+    s8 *v9;
+    struct Unk020ce154B *v10;
     struct Unk020ce1d4 *v29;
     s16 v13;
     s32 v14;
@@ -196,17 +196,17 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
             v5->pad_2b[0] = v7;
             v9 = v3->mUnk_b4;
             do {
-                *(s8 *) (v9 + v7) = -1;
+                v9[v7] = -1;
                 v7++;
             } while (v7 < 4);
-            v10 = (u16 *) (v9 + 4);
+            v10 = (struct Unk020ce154B *) (v9 + 4);
             v12 = 0;
             do {
-                ((s16 *) v10)[0] = -1;
-                v10[1] = 0;
+                v10->mUnk_00 = -1;
+                v10->mUnk_02 = 0;
                 v12++;
-                *(s32 *) (v10 + 2) = 0;
-                v10 += 4;
+                v10->mUnk_04 = 0;
+                v10++;
             } while (v12 < 8);
             for (v13 = 0; v13 < 3; v13++) {
                 for (v15 = 0; v15 < 4; v15++) {
@@ -276,7 +276,7 @@ void func_020d1cdc(struct Unk020d154c *a0, s32 a1, s32 a2) {
     struct Unk020d1cdcZ *v3;
 
     v1 = a0->mUnk_04;
-    v2 = (u8 *) a0->mUnk_10[0] + v1 * a1;
+    v2 = a0->mUnk_10[0] + v1 * a1;
     v3 = (struct Unk020d1cdcZ *) (v2 + v1) - 1;
     if ((v3->mUnk_06 & 1) == 0) {
         return;
@@ -402,7 +402,7 @@ void func_020d19c4(struct Unk020d154c *a0, s32 a1, s32 a2) {
     func_020d1cdc(a0, a1, a2);
 }
 
-struct Unk020d154c *func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
+s32 func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
     void *v3;
     void *v5;
     s32 v1;
@@ -418,16 +418,16 @@ struct Unk020d154c *func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
     v6 = func_020d18ac_enum;
     if (a2 != 0) {
         func_020d18ac_inline(a0->mUnk_08 + v2, v3, v5, v1, a2);
-        return (struct Unk020d154c *) v6;
+        return v6;
     }
     if ((v4->mUnk_06 & 2) == 0) {
-        return (struct Unk020d154c *) v6;
+        return v6;
     }
     v4->mUnk_06 &= ~2;
     v4->mUnk_06 = 0;
     MIi_CpuCopy16(v3, v5, v1);
     func_020d18ac_inline(a0->mUnk_08 + v2, v3, v5, v1, a2);
-    return (struct Unk020d154c *) 1;
+    return 1;
 }
 
 s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
@@ -484,8 +484,8 @@ s32 func_020d154c(struct Unk020d154c *a0) {
         v14 = 0;
         v16 = 0;
         v15 = a0->mUnk_04 * v1;
-        v17 = (u8 *) a0->mUnk_10[0] + v15;
-        v19 = (u8 *) a0->mUnk_10[1] + v15;
+        v17 = a0->mUnk_10[0] + v15;
+        v19 = a0->mUnk_10[1] + v15;
         v20 = (struct Unk020d1cdcZ *) (v17 + v4);
         v23 = 0;
         v22 = 0;

@@ -285,7 +285,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             break;
         case 0xf:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-            func_020f94a4(0x1b, 1, (u8 *) func_020ce7cc());
+            func_020f94a4(0x1b, 1, func_020ce7cc());
             break;
         case 0x15:
             reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;

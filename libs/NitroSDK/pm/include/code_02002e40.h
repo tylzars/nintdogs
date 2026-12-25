@@ -606,8 +606,8 @@ struct ClockState {
 };
 
 struct Unk02140fe8 {
-    /* 00 */ struct Unk02140fe8 *mUnk_00;
-    /* 04 */ struct Unk02140fe8 *mUnk_04;
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ void *mUnk_04;
     /* 08 */ u16 mUnk_08;
     /* 0a */ u16 mUnk_0a;
     /* 0c */ FSArchive *mUnk_0c;

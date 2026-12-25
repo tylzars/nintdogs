@@ -91,14 +91,14 @@ void func_020d5a70(void) {
     func_020066b8(6, data_021442b0, 7);
     func_020066b8(7, data_021442b8, 8);
     func_020c9060();
-    func_020c75d0((s32 *) v1);
+    func_020c75d0(v1);
     func_020c8d3c(func_020c75bc());
     func_020070b0(v1);
     func_020d12b0(v1);
     func_020d5610(v1);
     func_020c67e4(v1);
     func_02089a4c(v1);
-    func_02006074((s32 *) v1, data_021442c0, data_021442d8);
+    func_02006074(v1, data_021442c0, data_021442d8);
     func_02065194(0x14);
     NNS_G3dGeUseFastDma(1);
     func_020c0e24();

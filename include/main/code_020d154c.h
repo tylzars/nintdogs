@@ -24,7 +24,7 @@ extern const struct Unk020d17a8Y data_02130e50[];
 
 s32 func_020d154c(struct Unk020d154c *a0);
 s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3);
-struct Unk020d154c *func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2);
+s32 func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2);
 void func_020d19c4(struct Unk020d154c *a0, s32 a1, s32 a2);
 void func_020d19f0(s32 a0);
 void func_020d1b24(s32 a0);

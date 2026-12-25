@@ -1496,7 +1496,7 @@ void func_02003718(void *a0) {
     }
 }
 
-s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u8 *a2) {
+s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u32 a2) {
     s32 v1;
     s32 v2;
     NNSiFndHeapHead *v3;
@@ -1506,10 +1506,10 @@ s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u8 *a2) {
     v2 = 0;
     switch (v1) {
         case 0x45585048:
-            v2 = NNS_FndResizeForMBlockExpHeap(a0, a1, (u32) a2);
+            v2 = NNS_FndResizeForMBlockExpHeap(a0, a1, a2);
             break;
         case 0x46524d48:
-            v2 = ResizeFrameHeapHeadBlock((NNSFndHeapHandle) a0, a1, (u32) a2);
+            v2 = ResizeFrameHeapHeadBlock((NNSFndHeapHandle) a0, a1, a2);
             break;
     }
     return v2;

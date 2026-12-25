@@ -72,7 +72,7 @@ NNSG2dPaletteData *data_0214cf58;
 u8 data_0214cf60[128];
 u16 data_0214cfe0[768];
 
-void func_02006074(s32 *a0, char *a1, char *a2) {
+void func_02006074(void *a0, char *a1, char *a2) {
     u32 v1;
     NNSG2dBinaryFileHeader *v2;
     u32 v3;

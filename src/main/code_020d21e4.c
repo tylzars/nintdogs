@@ -180,13 +180,13 @@ s32 func_020d2b28(s32 a0, void *a1) {
     const struct Unk02130ea4 *v3;
     s32 v1;
     s32 v2;
-    u8 b0[32];
+    struct Unk02002e48 b0;
 
     v3 = &data_02130ea4[a0];
     v1 = v3->mUnk_00;
     data_02143c58 = v1;
-    func_02002f94((struct Unk02002e48 *) b0, v3->mUnk_04, v1);
-    v2 = func_02002e60(b0, a1);
+    func_02002f94(&b0, v3->mUnk_04, v1);
+    v2 = func_02002e60(&b0, a1);
     data_02143c58 = -1;
     return v2;
 }
@@ -290,7 +290,7 @@ void func_020d28b0(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4) {
     func_02065914(a0, (s32) a1, a2, a3, a4, 1);
 }
 
-void *func_020d25ac(s32 a0) {
+s32 func_020d25ac(s32 a0) {
     struct Unk02159e38B *v1;
     s32 v2;
     struct Unk020d25acZ *v3;
@@ -314,7 +314,7 @@ void *func_020d25ac(s32 a0) {
 
     v1 = data_02159e38;
     if (v1->mUnk_00 == 0) {
-        return (void *) 1;
+        return 1;
     }
     if (v1->mUnk_06 > 0) {
         v2 = v1->mUnk_08;
@@ -389,7 +389,7 @@ void *func_020d25ac(s32 a0) {
         data_02159e38->mUnk_00 = 0;
     }
     v20 = data_02159e38;
-    return (void *) (v20->mUnk_04 == v20->mUnk_06);
+    return v20->mUnk_04 == v20->mUnk_06;
 }
 
 static inline u16 func_020d2394_inline(s32 v1, u16 a1) {
@@ -475,28 +475,31 @@ void func_020d21e4(struct Unk020d21e4 *a0) {
     OwnerInfo *v12;
     s32 v13;
     u8 b0[6];
-    struct Unk020d0668 b8;
+    union {
+        struct Unk020d0668 mUnk_00;
+        u8 mUnk_00B[8];
+    } b8;
     OwnerInfo b16;
 
     OS_GetOwnerInfo(&b16);
     OS_GetMacAddress(b0);
     v1 = data_0214d750;
     v2 = &v1->mUnk_1c;
-    ((u8 *) &b8)[5] = v1->mUnk_1c.mYear;
-    ((u8 *) &b8)[4] = v2->mMonth;
+    b8.mUnk_00B[5] = v1->mUnk_1c.mYear;
+    b8.mUnk_00B[4] = v2->mMonth;
     v3 = &v1->mUnk_2c;
-    ((u8 *) &b8)[3] = v2->mDay;
-    ((u8 *) &b8)[2] = v1->mUnk_2c.mHour;
+    b8.mUnk_00B[3] = v2->mDay;
+    b8.mUnk_00B[2] = v1->mUnk_2c.mHour;
     v4 = 0;
-    ((u8 *) &b8)[1] = v3->mMinute;
+    b8.mUnk_00B[1] = v3->mMinute;
     v5 = b0[5];
-    ((u8 *) &b8)[0] = v3->mSecond;
-    ((u8 *) &b8)[6] = v4;
-    ((u8 *) &b8)[7] = v4;
+    b8.mUnk_00B[0] = v3->mSecond;
+    b8.mUnk_00B[6] = v4;
+    b8.mUnk_00B[7] = v4;
     a0->mUnk_00B[0] = v5;
     a0->mUnk_00B[1] = b0[4];
     a0->mUnk_00B[2] = b0[3];
-    v6 = (b8.mUnk_00 + b8.mUnk_04) * 0x10dcd + 1;
+    v6 = (b8.mUnk_00.mUnk_00 + b8.mUnk_00.mUnk_04) * 0x10dcd + 1;
     a0->mUnk_00B[3] = v6 >> 8;
     a0->mUnk_00B[4] = b0[2];
     a0->mUnk_00B[5] = v6;

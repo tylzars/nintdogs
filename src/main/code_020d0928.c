@@ -71,7 +71,7 @@ void func_020d12b0(struct Unk0207d42cB **a0) {
     data_02159e34 = v1;
     CARD_IdentifyBackup(0x1202);
     func_020d131c(a0);
-    data_02159e3c = func_020034f0((s32 *) a0, 0x14c00);
+    data_02159e3c = func_020034f0(a0, 0x14c00);
 }
 
 s32 func_020d129c(void) {
@@ -216,8 +216,8 @@ void func_020d0cc8(void) {
     }
 }
 
-struct Unk020d154c *func_020d0c6c(s32 a0, s32 a1, s32 a2, s32 a3) {
-    struct Unk020d154c *v1;
+s32 func_020d0c6c(s32 a0, s32 a1, s32 a2, s32 a3) {
+    s32 v1;
     struct Unk020d154c *v2;
 
     v1 = 0;
@@ -228,10 +228,10 @@ struct Unk020d154c *func_020d0c6c(s32 a0, s32 a1, s32 a2, s32 a3) {
     return v1;
 }
 
-void *func_020d0928(s32 a0) {
+s32 func_020d0928(s32 a0) {
     s32 v1;
     struct Unk02159e38B *v2;
-    struct Unk020d154c *v3;
+    s32 v3;
     struct Unk020d154c *v4;
     struct Unk020d154c *v5;
     u16 v6;
@@ -262,7 +262,7 @@ void *func_020d0928(s32 a0) {
     v2->mUnk_08 = v1;
     CARD_LockBackup(data_02159e34);
     v3 = 0;
-    v4 = func_020d28d8((s32) v3, (s32) v3);
+    v4 = func_020d28d8(v3, v3);
     if (v4->mUnk_10[0] != 0 && (a0 != 0 || v4->mUnk_0c != data_02159e3c)) {
         v3 = func_020d18ac(v4, 0, 0);
     }
@@ -323,11 +323,11 @@ void *func_020d0928(s32 a0) {
         v18 = v22 >> 0x10;
     } while (v18 < 5);
     if (v1 == 0) {
-        return (void *) v22;
+        return v22;
     }
     v23 = func_020d28d8(0, 0);
     if (v23->mUnk_10[0] == 0) {
-        return v23;
+        return (s32) v23;
     }
     return func_020d18ac(v23, 0, 1);
 }

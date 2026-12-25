@@ -33,6 +33,7 @@ struct Unk020d5e78D;
 struct Unk020d5e78E;
 struct Unk020dcbf0C;
 struct Unk020e2080;
+struct Unk020e565c;
 struct Unk020e251c;
 struct Unk020e4a84;
 struct KeepState;
@@ -344,7 +345,7 @@ struct Unk02159e74B {
     /* 0c */ struct Unk02006cb4 *mUnk_0c;
     /* 10 */ struct Unk02006cb4 *mUnk_10;
     /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 *mUnk_18;
+    /* 18 */ struct Unk020e565c *mUnk_18;
     /* 1c */ struct Unk020e4a84 *mUnk_1c;
     /* 20 */ s16 mUnk_20;
     /* 22 */ u8 pad_22[0x2];

@@ -42,7 +42,7 @@ void func_020d50a4(void);
 void func_020d5430(void);
 void func_020d5610(struct Unk0207d42cB **a0);
 void func_020d5698(void);
-void func_020d569c(s32 *a0, s32 a1);
+void func_020d569c(void *a0, s32 a1);
 void func_020d56f0(void);
 void func_020d5730(void);
 void func_020d57d4(void);

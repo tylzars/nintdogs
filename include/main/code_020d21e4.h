@@ -79,7 +79,7 @@ extern s32 data_02159e60;
 
 void func_020d21e4(struct Unk020d21e4 *a0);
 void func_020d2394(struct Unk020cf098 *a0, s32 *a1, s32 a2);
-void *func_020d25ac(s32 a0);
+s32 func_020d25ac(s32 a0);
 void func_020d28b0(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4);
 struct Unk020d154c *func_020d28d8(s32 a0, s32 a1);
 void *func_020d29d4(struct Unk020d154c *a0, s32 a1);

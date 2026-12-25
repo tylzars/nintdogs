@@ -183,7 +183,7 @@ void func_020ca070(NNSG3dResFileHeader *a0, void *a1) {
 
     NNS_G3dResDefaultSetup(a0);
     v1 = NNS_G3dGetTex(a0);
-    func_020036c0(a1, a0, (u8 *) v1 + v1->mTexInfo.mOfsTex - (s32) a0);
+    func_020036c0(a1, a0, (u8 *) v1 + v1->mTexInfo.mOfsTex - (u8 *) a0);
 }
 
 struct Unk020c9f94 *func_020c9ffc(struct Unk0207d42cB **a0, s32 a1) {

@@ -490,7 +490,7 @@ struct Unk02159e84 *func_020dae68(struct Unk0207d42cB **a0, s32 *a1) {
     v1->mUnk_20 = 0;
     v1->mUnk_24 = 0;
     v1->mUnk_28 = 0;
-    v1->mUnk_2c = func_020034f0((s32 *) a0, 0x40000);
+    v1->mUnk_2c = func_020034f0(a0, 0x40000);
     b0 = 0;
     MIi_CpuClear16(b0, v1->mUnk_30, 0x13c);
     b2 = 0;
@@ -520,7 +520,7 @@ void func_020dac24(s32 *a0) {
     v1 = func_02002e48(func_02002e50());
     b0.mUnk_00 = 0xff;
     b0.mUnk_02 = 0;
-    func_020068b4((s32 *) v1, &b0);
+    func_020068b4(v1, &b0);
     func_020068b0(v1, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
@@ -532,13 +532,13 @@ void func_020dac24(s32 *a0) {
     data_02159e84 = func_020dae68(v1, a0);
     v3 = func_020c7790(data_02144418);
     v4 = func_020c7790(data_02144428);
-    v5 = (NNSG2dBinaryFileHeader *) func_020c7790(data_02144438);
+    v5 = func_020c7790(data_02144438);
     data_02159e84->mUnk_10 = func_02006b9c(v3);
     data_02159e84->mUnk_14 = func_02006b68(v4);
     NNS_G2dGetUnpackedScreenData(v5, &data_02159e84->mUnk_18);
     v6 = func_020c7790(data_02144448);
     v7 = func_020c7790(data_02144458);
-    v8 = (NNSG2dBinaryFileHeader *) func_020c7790(data_02144468);
+    v8 = func_020c7790(data_02144468);
     data_02159e84->mUnk_1c = func_02006b9c(v6);
     data_02159e84->mUnk_20 = func_02006b68(v7);
     NNS_G2dGetUnpackedScreenData(v8, &data_02159e84->mUnk_24);
@@ -1964,7 +1964,7 @@ void func_020d8674(struct Unk0207d42cB **a0, struct Unk020c9f38 *a1) {
         return;
     }
     func_020ca9b8(v7, a0, 1);
-    func_020ca7c8(v7, (void *) data_02159e78->mUnk_28);
+    func_020ca7c8(v7, data_02159e78->mUnk_28);
     v7->mNsbcaAnims->mUnk_14.mUnk_00 = 0;
 }
 

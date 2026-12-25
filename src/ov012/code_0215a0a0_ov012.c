@@ -179,7 +179,7 @@ void func_ov012_0215a308(void) {
             func_020f8a40();
             break;
         case 5:
-            func_020f94a4(7, 1, (u8 *) data_ov012_0215a7a0);
+            func_020f94a4(7, 1, data_ov012_0215a7a0);
             break;
         case 6:
             func_020f95d8();

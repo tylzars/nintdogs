@@ -47,6 +47,6 @@ void func_020d0718(void);
 void func_020d084c(s32 a0, s32 a1, s32 a2);
 void func_020d087c(s32 a0, s32 a1, s32 a2);
 void func_020d08ac(void);
-void *func_020d08b8(void);
-void *func_020d08c8(void);
+s32 func_020d08b8(void);
+s32 func_020d08c8(void);
 void func_020d08e8(void);
