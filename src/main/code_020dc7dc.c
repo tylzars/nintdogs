@@ -156,7 +156,7 @@ s32 GetFieldTapInput(void) {
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
         return result;
     }
-    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         result = 0;
     }
     return result;
@@ -394,7 +394,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         control->mTouchFlags &= ~1;
     }
     control->mUnk_b6 = -1;
-    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         SetTouchCenterOffset(touchOffset, control->mTouch.mX, control->mTouch.mY);
         control->mTouchHistory[1] = *touchOffset;
         control->mTouchHistory[2] = *touchOffset;
@@ -404,7 +404,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         control->mTouchTimer = 0x78;
         control->mNoInputFrames = 0;
         control->mNoKeyTouchFrames = 0;
-    } else if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+    } else if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         control->mTouchHistory[2] = control->mTouchHistory[1];
         control->mTouchHistory[1] = control->mTouchHistory[0];
         SetTouchCenterOffset(touchOffset, control->mTouch.mX, control->mTouch.mY);
@@ -419,7 +419,8 @@ void UpdateFieldControl(struct FieldControl *control) {
         if (control->mTouchTimer != 0) {
             control->mTouchTimer--;
         }
-        if ((u16) (gKeyState.mDown & 0xcf3) == 0 && control->mHeardIndex < 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
+        if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) == 0 && control->mHeardIndex < 0 &&
+            (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             if (control->mNoInputFrames < 0xe10) {
                 control->mNoInputFrames++;
             }
@@ -427,7 +428,7 @@ void UpdateFieldControl(struct FieldControl *control) {
             control->mNoInputFrames = 0;
         }
         if (gFieldSetup->mMode == 0) {
-            if ((u16) (gKeyState.mDown & 0xcf3) == 0) {
+            if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) == 0) {
                 if (control->mNoKeyTouchFrames < 0x2a30) {
                     control->mNoKeyTouchFrames++;
                 }

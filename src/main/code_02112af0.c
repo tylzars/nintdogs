@@ -18,6 +18,7 @@
 #include "code_020852e0.h"
 #include "main/code_02113760.h"
 #include "main/code_02111ea4.h"
+#include "main/code_020dc7dc.h"
 
 struct TrophyHeldParams gTrophyHeldParams = {{-1, 0, 0x19a, 0, 0, 0x334}};
 
@@ -511,7 +512,7 @@ s32 ComputeTimeOfDay(s32 mode) {
     hour = clock->mTime.mHour;
     minute = clock->mTime.mMinute;
     switch (mode) {
-        case 0:
+        case LIGHTING_MODE_CLOCK:
             if (hour < 6) {
                 return 3;
             }
@@ -522,7 +523,7 @@ s32 ComputeTimeOfDay(s32 mode) {
                 return 1;
             }
             return hour < 0x13 ? 2 : 3;
-        case 1:
+        case LIGHTING_MODE_DAY_NIGHT:
             if (hour < 6) {
                 return 3;
             }
@@ -536,7 +537,7 @@ s32 ComputeTimeOfDay(s32 mode) {
                 return 1;
             }
             return 3;
-        case 2:
+        case LIGHTING_MODE_FIXED_DAY:
             return 1;
         default:
             return 1;

@@ -286,7 +286,7 @@ void EnterDogTrickHandstandStart(struct DogObject *dog) {
     if (!IsSelectedOrFocusDog(dog)) {
         return;
     }
-    RequestCameraView(0xa, dog->mDogIndex);
+    RequestCameraView(CAMERA_VIEW_LOW_EYE, dog->mDogIndex);
     SetDogCameraHoldByFocus(dog);
 }
 
@@ -298,7 +298,7 @@ void EnterDogTrickHandstand(struct DogObject *dog) {
     if (!IsSelectedOrFocusDog(dog)) {
         return;
     }
-    RequestCameraView(0xa, dog->mDogIndex);
+    RequestCameraView(CAMERA_VIEW_LOW_EYE, dog->mDogIndex);
     SetDogCameraHoldByFocus(dog);
 }
 

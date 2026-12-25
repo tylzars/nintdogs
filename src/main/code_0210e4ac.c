@@ -346,7 +346,7 @@ void UpdateBubbleDrag(struct ItemObject *item) {
     if (item->mItemIndex == 0) {
         GetPosAheadOfCamera(item, &target, 0x4010);
         GetTouchPointFacingCamera(camera, &item->mMotion.mPos, &target);
-        if (gFieldControl->mTouch.mFlags & 2) {
+        if (gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) {
             PlayItemSound(&item->mSound, 5);
         }
         BlowBubble(item);

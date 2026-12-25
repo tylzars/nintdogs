@@ -67,7 +67,7 @@ s32 LoadRoad(void *heap, s32 area) {
             }
             if (wanted && gRoadModelNames[row][model] != NULL) {
                 if (row == 2 && gRoadHasDayNightModels[model]) {
-                    if (ComputeTimeOfDay(1) == 1) {
+                    if (ComputeTimeOfDay(LIGHTING_MODE_DAY_NIGHT) == 1) {
                         snprintf(path, 0x40, "/Field/%s1.nsbmd", gRoadModelNames[row][model]);
                     } else {
                         snprintf(path, 0x40, "/Field/%s2.nsbmd", gRoadModelNames[row][model]);
@@ -122,7 +122,7 @@ s32 LoadRoad(void *heap, s32 area) {
                         SetMatAnim(materialAnim, anims[row][model]);
                         materialAnim->mPlayMode.mSpeed = 0;
                         materialAnim->mPlayMode.mPlayMode = 0;
-                        if (ComputeTimeOfDay(1) == 1) {
+                        if (ComputeTimeOfDay(LIGHTING_MODE_DAY_NIGHT) == 1) {
                             materialAnim->mPlayMode.mFrameIndex = 0;
                         } else {
                             materialAnim->mPlayMode.mFrameIndex = 0x1000;

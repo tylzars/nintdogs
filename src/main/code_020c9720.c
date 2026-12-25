@@ -207,7 +207,7 @@ void InitCamera(struct Camera *camera) {
     Vec3 *forward;
     Vec3 *side;
 
-    InitObjectNode(&camera->mNode, 1);
+    InitObjectNode(&camera->mNode, NODE_KIND_CAMERA);
     camera->mNode.mUpdateCallback = (void (*)()) UpdateCamera;
     camera->mNode.mDrawCallback = NULL;
     ClearListLink(&camera->mLink);

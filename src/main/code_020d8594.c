@@ -537,7 +537,7 @@ void UpdateBootScreen(void) {
             screen->mStateFrames = 0;
             break;
         case 2:
-            if ((u16) (gKeyState.mDown & 0xf03) == 0xf03) {
+            if ((u16) (gKeyState.mDown & KEY_MASK_SAVE_RESET) == KEY_MASK_SAVE_RESET) {
                 screen->mState = 3;
                 screen->mStateFrames = 0;
                 OpenMessageWindow(1, 0x834, NULL, NULL, NULL);

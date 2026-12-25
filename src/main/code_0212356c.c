@@ -69,7 +69,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             if (console->mSubTouchEnabled) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
-                if ((gTouchState.mFlags & 2) != 0) {
+                if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                     rect = FindRectAtPoint(2, touchX, touchY);
                     for (i = 0; i < 3; i++) {
                         if (rect == gBestRecordsButtonRectIds[i]) {

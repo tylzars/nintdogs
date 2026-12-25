@@ -21,7 +21,7 @@ static inline BOOL GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
     control = gFieldControl;
     itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
-    if (IsBrushItem_inline(item) && (control->mTouch.mFlags & 1) != 0) {
+    if (IsBrushItem_inline(item) && (control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         item = GetItemOrNull_inline(itemIndex);
         if (item != NULL && GetBrushTipPos(item, lineStart)) {
             SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
@@ -113,7 +113,7 @@ void UpdateDogBrushEarDragLeft(struct DogObject *dog) {
     AddScaledVec3(MulBrushLookOffset_inline(GetDogScale(dog), 0xa - stylusY >> 3), &cameraSide, &dog->mLookTargetPos,
                   &dog->mLookTargetPos);
     control2 = gFieldControl;
-    if ((control2->mTouch.mFlags & 1) != 0) {
+    if ((control2->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         if (SumStylusMove_inline(control2) > 0xa) {
             AddDogStat(dog, 1, 0x1e);
         } else {
@@ -125,7 +125,7 @@ void UpdateDogBrushEarDragLeft(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -187,7 +187,7 @@ void UpdateDogBrushTail(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x2f);
     }
     control = gFieldControl;
-    if ((control->mTouch.mFlags & 1) != 0) {
+    if ((control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         if (SumStylusMove_inline(control) > 0xa) {
             AddDogStat(dog, 1, 0x1e);
         } else {
@@ -199,7 +199,7 @@ void UpdateDogBrushTail(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;

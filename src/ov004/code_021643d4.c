@@ -1266,7 +1266,7 @@ void UpdateDogRoadLookAtCamera(struct DogObject *dog) {
     s32 subPose;
     struct CameraPosVec cameraPos;
 
-    if (!IsFirstLeadHeld() && (gFieldControl->mTouch.mFlags & 2) != 0) {
+    if (!IsFirstLeadHeld() && (gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         dog->mStateCounter = 0;
     }
     if (dog->mStateCounter < 0x64) {

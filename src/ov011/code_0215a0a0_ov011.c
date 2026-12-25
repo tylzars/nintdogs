@@ -16,6 +16,8 @@
 #include "ov011/code_0215ad84.h"
 #include "main/data_02130384.h"
 #include "main/data_0212c9dc.h"
+#include "code_020a6ff8.h"
+#include "code_0206906c.h"
 
 const u8 gTail2NodeName[16] = "tail2";
 const u8 gTail3NodeName[16] = "tail3";
@@ -238,7 +240,7 @@ void UpdateDogViewer(void) {
 
     loader = gDogViewer->mDogLoader;
     prevAnim = gDogViewer->mAnimIndex;
-    if (gDogViewer->mViewInputEnabled && (u16) (gKeyState.mPressed & 1) != 0) {
+    if (gDogViewer->mViewInputEnabled && (u16) (gKeyState.mPressed & KEY_A) != 0) {
         if (loader->mModelObject != NULL) {
             RequestDogModelRelease(loader);
         } else {
@@ -262,7 +264,7 @@ void UpdateDogViewer(void) {
     if ((u16) (gKeyState.mPressed & 0x2000) != 0) {
         gDogViewer->mViewInputEnabled ^= 1;
     }
-    if ((u16) (gKeyState.mPressed & 4) != 0 && gDogViewer->mViewInputEnabled) {
+    if ((u16) (gKeyState.mPressed & KEY_SELECT) != 0 && gDogViewer->mViewInputEnabled) {
         gDogViewer->mPaused ^= 1;
     }
     if (gDogViewer->mPrevSoundSetId != gDogViewer->mSoundSetId) {
@@ -270,25 +272,25 @@ void UpdateDogViewer(void) {
         gDogViewer->mPrevSoundSetId = gDogViewer->mSoundSetId;
     }
     if (!gDogViewer->mViewInputEnabled) {
-        if ((u16) (gKeyState.mPressed & 0x40) != 0) {
+        if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
             gDogViewer->mTailAngleRow++;
             if (gDogViewer->mTailAngleRow >= DOG_VIEWER_TAIL_ROW_COUNT) {
                 gDogViewer->mTailAngleRow = 0;
             }
         }
-        if ((u16) (gKeyState.mPressed & 0x80) != 0) {
+        if ((u16) (gKeyState.mPressed & KEY_DOWN) != 0) {
             gDogViewer->mTailAngleRow--;
             if (gDogViewer->mTailAngleRow < 0) {
                 gDogViewer->mTailAngleRow = DOG_VIEWER_LAST_TAIL_ROW;
             }
         }
-        if ((u16) (gKeyState.mPressed & 0x10) != 0) {
+        if ((u16) (gKeyState.mPressed & KEY_RIGHT) != 0) {
             gDogViewer->mTailJointIndex++;
             if (gDogViewer->mTailJointIndex > DOG_VIEWER_LAST_TAIL_JOINT) {
                 gDogViewer->mTailJointIndex = 0;
             }
         }
-        if ((u16) (gKeyState.mPressed & 0x20) != 0) {
+        if ((u16) (gKeyState.mPressed & KEY_LEFT) != 0) {
             gDogViewer->mTailJointIndex--;
             if (gDogViewer->mTailJointIndex < 0) {
                 gDogViewer->mTailJointIndex = DOG_VIEWER_LAST_TAIL_JOINT;
@@ -296,24 +298,24 @@ void UpdateDogViewer(void) {
         }
         breedIndex = gDogViewer->mDogLoader->mBreed;
         angle = &gDogBreedParams[breedIndex].mTailAngles[gDogViewer->mTailAngleRow][gDogViewer->mTailJointIndex];
-        if ((u16) (gKeyState.mRepeat & 1) != 0) {
+        if ((u16) (gKeyState.mRepeat & KEY_A) != 0) {
             (*angle)++;
-        } else if ((u16) (gKeyState.mRepeat & 2) != 0) {
+        } else if ((u16) (gKeyState.mRepeat & KEY_B) != 0) {
             (*angle)--;
         }
-        if ((u16) (gKeyState.mRepeat & 0x400) != 0) {
+        if ((u16) (gKeyState.mRepeat & KEY_X) != 0) {
             *angle += 0x100;
-        } else if ((u16) (gKeyState.mRepeat & 0x800) != 0) {
+        } else if ((u16) (gKeyState.mRepeat & KEY_Y) != 0) {
             *angle -= 0x100;
         }
     }
-    if ((u16) (gKeyState.mRepeat & 0x100) != 0) {
+    if ((u16) (gKeyState.mRepeat & KEY_R) != 0) {
         gDogViewer->mAnimIndex++;
         if (gDogViewer->mAnimIndex >= DOG_VIEWER_ANIM_COUNT) {
             gDogViewer->mAnimIndex = 0;
         }
     }
-    if ((u16) (gKeyState.mRepeat & 0x200) != 0) {
+    if ((u16) (gKeyState.mRepeat & KEY_L) != 0) {
         if (gDogViewer->mAnimIndex != 0) {
             gDogViewer->mAnimIndex--;
         } else {
@@ -359,7 +361,7 @@ s32 RunDogViewer(void) {
     while (isRunning) {
         PrepareDisplayFrame();
         UpdateDogViewer();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             isRunning = FALSE;
         }
         FinishDisplayFrame();

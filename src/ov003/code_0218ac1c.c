@@ -162,7 +162,7 @@ BOOL PickDogNextState(struct DogObject *dog) {
         SetDogState(dog, DOG_STATE_FACE_CAMERA_WAIT);
         return TRUE;
     }
-    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         switch (dog->mConditionKind) {
             case 0:
                 return SetDogStateByLookHeight(dog);

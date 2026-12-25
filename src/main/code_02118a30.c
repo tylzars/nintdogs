@@ -17,6 +17,7 @@
 #include "code_0205ece8.h"
 #include "main/code_021181ac.h"
 #include "main/code_020c9720.h"
+#include "main/data_021314d4.h"
 
 struct ItemPhysicsParams gPhotoFramePhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
@@ -894,7 +895,7 @@ void InitMeteoItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitCameraItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x17);
+    InitItem(item, ITEM_KIND_CAMERA);
     item->mEnterStateCallback = EnterPhysicsItemState;
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
@@ -986,7 +987,7 @@ void InitDollItem(void *object, s32 *heap, s32 kind, s32 physicsRow, s32 dollKin
     work->mNodeLengths = gDollNodeLengths[dollKind].mLengths;
     work->mPhysicsParams = GetItemPhysicsParams(rowIndex);
     ApplyItemPhysicsParams(physicsRow, object);
-    item->mModelObject.mModelFlags |= 0x10;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_CAMERA_WITH_BASE;
 }
 
 void InitAlienItem(void *object, s32 *heap) {

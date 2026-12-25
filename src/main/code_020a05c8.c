@@ -77,7 +77,7 @@ void UpdateScrollListDrag(struct ScrollList *list) {
     knobY = GetCellLayoutY(2, knobCell);
     shownKnobY = knobY + GetCellShiftY(2, knobCell);
     console = gConsole;
-    if (console->mSubTouchEnabled && (gTouchState.mFlags & 1) != 0) {
+    if (console->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0) {
         rect = RectTableGetEntry(console->mLayers[2].mRects, (u16) (list->mBarLayout.mFirstRect + 2));
         isOutside = TRUE;
         halfWidth = (rect->mWidth + 1) / 2;

@@ -106,7 +106,7 @@ void EnterNextFieldState(struct FieldControl *control) {
                     break;
                 case 0xb:
                     OpenMessageWindow(2, 0xcf9, NULL, GetNewItemMessageInsert, NULL);
-                    RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 2);
+                    RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_ITEM_HOLDER);
                     control->mItemId = 0x71;
                     if (control->mItemId != -1) {
                         if (control->mItemLoadState == 0) {
@@ -119,7 +119,7 @@ void EnterNextFieldState(struct FieldControl *control) {
                 default:
                     OpenMessageWindow(2, 0xce4, NULL, GetNewItemMessageInsert, NULL);
                     EndBroughtItemWait();
-                    RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 2);
+                    RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_ITEM_HOLDER);
                     control->mItemId = 0x70;
                     if (control->mItemId != -1) {
                         if (control->mItemLoadState == 0) {

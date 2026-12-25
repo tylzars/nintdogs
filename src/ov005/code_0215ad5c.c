@@ -100,7 +100,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
 
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         control = gFieldControl;
-        if ((control->mTouch.mFlags & 1) != 0) {
+        if ((control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             moveY = control->mTouchMoveY;
             moveX = control->mTouchMoveX;
             if (moveY <= 0) {
@@ -124,7 +124,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
             }
         }
     }
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -174,14 +174,15 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     dog->mStateCounter++;
     awayFrames = dog->mCounters.mOffPointFrames;
     if (awayFrames > 0x14) {
-        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             SetDogState(dog, DOG_STATE_BATH_WAIT_A);
             return;
         }
         SetDogState(dog, DOG_STATE_BATH_WAIT_E);
         return;
     }
-    if (((gFieldControl->mTouch.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE)) {
+    if (((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 || awayFrames > 1) &&
+        SetDogStateByTouchPoint(dog, TRUE)) {
         return;
     }
     itemIndex = gFieldControl->mItemIndex;

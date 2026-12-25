@@ -29,7 +29,7 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     Vec3 lineEnd;
     Vec3 cameraFront;
 
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -43,8 +43,8 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     } else {
         isBrush = FALSE;
     }
-    if (isBrush && (control->mTouch.mFlags & 1) != 0 && (item2 = GetItemOrNull_inline(itemIndex)) != NULL &&
-        GetBrushTipPos(item2, &lineStart)) {
+    if (isBrush && (control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 &&
+        (item2 = GetItemOrNull_inline(itemIndex)) != NULL && GetBrushTipPos(item2, &lineStart)) {
         axisY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         axisZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -161,7 +161,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
 void UpdateDogBrushSitA(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -183,7 +183,7 @@ void UpdateDogBrushSitA(struct DogObject *dog) {
 void UpdateDogBrushSitLeftB(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -205,7 +205,7 @@ void UpdateDogBrushSitLeftB(struct DogObject *dog) {
 void UpdateDogBrushSitRightB(struct DogObject *dog) {
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;

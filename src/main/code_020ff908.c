@@ -15,6 +15,7 @@
 #include "main/code_020c7e18.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
 
 struct SceneHandlers gAccessoryListSceneHandlers = {0,
                                                     'st--',
@@ -236,7 +237,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             list->mButtonRow = -1;
             list->mButtonDog = -1;
             list->mIconRow = -1;
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             switch (rect) {

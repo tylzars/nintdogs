@@ -140,7 +140,7 @@ void ProcessScriptWindowEvent(struct ScriptWindow *window) {
             window->mCommand = 8;
             break;
         case 3:
-            window->mCommand = 0xc;
+            window->mCommand = SCRIPT_WINDOW_EVENT_CAMERA_CHOICE;
             window->mCameraChoice = node->mParam;
             break;
     }

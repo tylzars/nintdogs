@@ -280,7 +280,7 @@ void UpdateDogTouchedPose(struct DogObject *dog, s32 pose, s32 pressMask, Vec3 *
         SetDogState(dog, (s16) (pose + 0xec));
         return;
     }
-    if (((gFieldControl->mTouch.mFlags & 2) != 0 || offFrames > 1) &&
+    if (((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 || offFrames > 1) &&
         TryStartDogTouchState(dog, pose, pressMask, holdMask)) {
         return;
     }

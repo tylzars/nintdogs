@@ -15,6 +15,8 @@
 #include "main/code_020f8f04.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "main/code_020dc7dc.h"
+#include "code_0206906c.h"
 
 u16 gConsoleTestText[16] = {0x30c6, 0x30b9, 0x30c8};
 struct ConsoleTestWork *gConsoleTestWork;
@@ -191,7 +193,7 @@ static inline void UpdateConsoleTestFrame(void) {
     u8 macAddress[6];
 
     UpdateConsoleTestObjects();
-    gConsoleTestWork->mTouching = gTouchState.mFlags & 1 ? TRUE : FALSE;
+    gConsoleTestWork->mTouching = gTouchState.mFlags & TOUCH_STATE_DOWN ? TRUE : FALSE;
     if (gConsoleTestWork->mTouching) {
         touchY = gTouchState.mY;
         gConsoleTestWork->mTouchX = gTouchState.mX;
@@ -219,7 +221,7 @@ s32 RunConsoleTestScreen(void) {
     while (running) {
         PrepareDisplayFrame();
         UpdateConsoleTestFrame();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

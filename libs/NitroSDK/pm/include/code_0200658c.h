@@ -5,6 +5,10 @@
 #include "screen_data_unpack.h"
 #include "graphic_resource_unpack.h"
 
+#define TOUCH_STATE_DOWN 1
+#define TOUCH_STATE_PRESSED 2
+#define TOUCH_STATE_RELEASED 4
+
 struct OamEntry;
 
 struct EaseFunctions {

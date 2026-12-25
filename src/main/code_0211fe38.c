@@ -15,6 +15,7 @@
 #include "registers.h"
 #include "main/code_0211fdb4.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020dc7dc.h"
 
 struct SceneHandlers gOwnerIconSceneHandlers = {0,
                                                 'Icon',
@@ -156,7 +157,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 rectId = FindRectAtPoint(2, touchX, touchY);
-                if ((gTouchState.mFlags & 2) != 0) {
+                if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                     if (rectId == 0) {
                         InitButton(&scene->mButton, 2, 0, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0);
                         PressButton(&scene->mButton, touchX, touchY);

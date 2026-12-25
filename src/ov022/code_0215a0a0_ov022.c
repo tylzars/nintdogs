@@ -11,6 +11,7 @@
 #include "main/code_020d44f4.h"
 #include "vram_transfer_queue.h"
 #include "sin_cos_table.h"
+#include "code_0206906c.h"
 
 #define ROAD_VIEWER_BLOCK_COUNT 4
 #define ROAD_VIEWER_BLOCK_MIN_Z -0xc8000
@@ -23,22 +24,22 @@ struct RoadViewer *gRoadViewer;
 void NopRoadViewerCallback3(void) {}
 
 void UpdateRoadViewerCamera(struct OrbitCamera *camera) {
-    if ((u16) (gKeyState.mDown & 0x40) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
         camera->mPitch += 0x100;
         if (camera->mPitch == 0x4000) {
             camera->mPitch = 0x3f00;
         }
     }
-    if ((u16) (gKeyState.mDown & 0x80) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
         camera->mPitch -= 0x100;
         if (camera->mPitch == 0xc000) {
             camera->mPitch = 0xc100;
         }
     }
-    if ((u16) (gKeyState.mDown & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
         camera->mYaw -= 0x200;
     }
-    if ((u16) (gKeyState.mDown & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
         camera->mYaw += 0x200;
     }
     UpdateOrbitCamera(camera);
@@ -202,7 +203,7 @@ s32 RunRoadViewer(void) {
     while (running != 0) {
         PrepareDisplayFrame();
         DrawView3d(gRoadViewer->mView3d);
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

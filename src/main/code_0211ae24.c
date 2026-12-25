@@ -129,7 +129,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
             rectId = FindRectAtPoint(2, touchX, touchY);
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             picked = TRUE;

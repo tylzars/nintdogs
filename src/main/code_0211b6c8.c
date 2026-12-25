@@ -14,6 +14,7 @@
 #include "main/code_020d4d94.h"
 #include "main/code_020ee564.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020dc7dc.h"
 
 struct SceneHandlers gOptionSystemSceneHandlers = {0,
                                                    'stem',
@@ -192,7 +193,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             touchX = gTouchState.mX;
             touchY = gTouchState.mY;
             rectId = FindRectAtPoint(2, touchX, touchY);
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 break;
             }
             row = -1;

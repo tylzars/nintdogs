@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define MODEL_FLAG_CAMERA_WITH_BASE 0x10
+
 struct ItemObject;
 struct DogObject;
 struct ModelLoader;

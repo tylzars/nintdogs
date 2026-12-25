@@ -247,7 +247,7 @@ void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *win
         case 1:
             OpenScriptNext();
             break;
-        case 0xc:
+        case SCRIPT_WINDOW_EVENT_CAMERA_CHOICE:
             ApplyScriptCameraChoice(window);
             break;
     }
@@ -279,7 +279,7 @@ void UpdateScriptMessage(struct ScriptMessage *player) {
     isWaitingNext = windowState == 3 ? TRUE : FALSE;
     touchBits = gTouchState.mFlags;
     windowFlags = window->mFlags;
-    isTouched = (touchBits & 2) != 0;
+    isTouched = (touchBits & TOUCH_STATE_PRESSED) != 0;
     if ((windowFlags & 2) == 0 && isTouched && !isWaitingNext) {
         TryHurryScriptWindow(window);
     }

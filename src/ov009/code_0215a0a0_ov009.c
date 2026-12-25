@@ -19,6 +19,7 @@
 #include "code_020ba364.h"
 #include "code_02073968.h"
 #include "code_02075030.h"
+#include "code_0206906c.h"
 
 struct NinlogoWork *gNinlogoWork;
 
@@ -277,28 +278,28 @@ s32 InitNinlogoScreen(void) {
 }
 
 void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera) {
-    if ((u16) (gKeyState.mDown & 0x40) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
         camera->mPitch += 0x100;
         if (camera->mPitch > 0x3f00) {
             camera->mPitch = 0x3f00;
         }
     }
-    if ((u16) (gKeyState.mDown & 0x80) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
         camera->mPitch -= 0x100;
         if (camera->mPitch < -0x3f00) {
             camera->mPitch = -0x3f00;
         }
     }
-    if ((u16) (gKeyState.mDown & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
         camera->mYaw -= 0x100;
     }
-    if ((u16) (gKeyState.mDown & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
         camera->mYaw += 0x100;
     }
-    if ((u16) (gKeyState.mDown & 0x200) != 0 && (camera->mDistance = camera->mDistance + 0x100) > 0x18000) {
+    if ((u16) (gKeyState.mDown & KEY_L) != 0 && (camera->mDistance = camera->mDistance + 0x100) > 0x18000) {
         camera->mDistance = 0x18000;
     }
-    if ((u16) (gKeyState.mDown & 0x100) == 0) {
+    if ((u16) (gKeyState.mDown & KEY_R) == 0) {
         return;
     }
     camera->mDistance -= 0x100;
@@ -381,7 +382,7 @@ s32 RunNinlogoScreen(void) {
     while (running != 0) {
         PrepareDisplayFrame();
         UpdateNinlogoScreen();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

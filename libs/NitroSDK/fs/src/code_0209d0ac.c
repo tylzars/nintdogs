@@ -22,6 +22,8 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
+#include "main/code_020dc7dc.h"
+#include "ov000/code_0215a0a0_ov000.h"
 
 static char gShopUpBg03NcgrName[] = "/ht_shopUp_bg_03.NCGR";
 static char gShopBg05NcgrName[] = "/ht_shop_bg_05.NCGR";
@@ -393,7 +395,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             touchX = gTouchState.mX;
             rect = FindRectAtPoint(2, touchX, touchY);
             row = -1;
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             switch (rect) {

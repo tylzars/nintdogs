@@ -21,6 +21,7 @@
 #include "main/code_020ec1ec.h"
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
+#include "code_0206906c.h"
 
 struct FieldModeWork *gFieldModeWork;
 
@@ -159,7 +160,7 @@ BOOL IsTouchHeldNear(struct FieldControl *control, void *point, s32 radiusSquare
     Vec3 touchPos;
 
     fieldControl = gFieldControl;
-    if ((fieldControl->mTouch.mFlags & 1) != 0) {
+    if ((fieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         touchPos = fieldControl->mTouchPos;
         if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
             return TRUE;
@@ -173,7 +174,7 @@ BOOL IsTouchPressedNear(struct FieldControl *control, void *point, s32 radiusSqu
     Vec3 touchPos;
 
     fieldControl = gFieldControl;
-    if ((fieldControl->mTouch.mFlags & 2) != 0) {
+    if ((fieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         touchPos = fieldControl->mTouchPos;
         if (MeasureSquaredDistanceToLine(point, &control->mCamera->mCamera.mPos, &touchPos) < radiusSquared) {
             return TRUE;

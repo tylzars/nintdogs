@@ -12,7 +12,7 @@
 #include "main/code_020dc7dc.h"
 
 static inline void UpdateConsoleTouchMarker(void) {
-    if ((gTouchState.mFlags & 1) != 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_DOWN) != 0) {
         SetTouchCursorPos(gTouchState.mX, gTouchState.mY);
         UpdateTouchCursor(TRUE);
     } else {

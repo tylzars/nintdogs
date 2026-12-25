@@ -98,7 +98,7 @@ void InitGridEditor(void) {
 }
 
 static inline s32 IsGridEditorTouchDown(const struct TouchState *touch) {
-    return touch->mFlags & 1;
+    return touch->mFlags & TOUCH_STATE_DOWN;
 }
 
 void UpdateGridEditor(void) {
@@ -117,7 +117,7 @@ void UpdateGridEditor(void) {
         tile = touchX / 8 - 8;
         row = touchY / 8 - 8;
         if (tile >= 0 && tile < gGridEditor->mWidth && row >= 0 && row < gGridEditor->mHeight) {
-            if ((touch->mFlags & 2) != 0) {
+            if ((touch->mFlags & TOUCH_STATE_PRESSED) != 0) {
                 if (gGridEditor->mCells[row][tile] == 0) {
                     gGridEditor->mDragFill = TRUE;
                 } else {
@@ -133,10 +133,10 @@ void UpdateGridEditor(void) {
             }
         }
     }
-    if ((u16) (gKeyState.mDown & 0x200) != 0 && (u16) (gKeyState.mPressed & 2) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_L) != 0 && (u16) (gKeyState.mPressed & KEY_B) != 0) {
         ClearGridCells();
     }
-    if ((u16) (gKeyState.mPressed & 0x20) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_LEFT) != 0) {
         if (gGridEditor->mWidth > 1) {
             marginHeight = (gGridEditor->mHeight + 1) / 2;
             for (tile = 0; tile < gGridEditor->mHeight + marginHeight; tile++) {
@@ -151,7 +151,7 @@ void UpdateGridEditor(void) {
             gGridEditor->mWidth--;
         }
     }
-    if ((u16) (gKeyState.mPressed & 0x10) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_RIGHT) != 0) {
         if (gGridEditor->mWidth < GRID_SIZE_MAX) {
             for (value = 0; value < gGridEditor->mHeight; value++) {
                 gGridEditor->mScreenMap[((value + 8) << 5) + gGridEditor->mWidth + 8] =
@@ -160,7 +160,7 @@ void UpdateGridEditor(void) {
             gGridEditor->mWidth++;
         }
     }
-    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
         if (gGridEditor->mHeight > 1) {
             marginWidth = (gGridEditor->mWidth + 1) / 2;
             for (tile = 0; tile < gGridEditor->mWidth + marginWidth; tile++) {
@@ -175,7 +175,7 @@ void UpdateGridEditor(void) {
             gGridEditor->mHeight--;
         }
     }
-    if ((u16) (gKeyState.mPressed & 0x80) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_DOWN) != 0) {
         if (gGridEditor->mHeight < GRID_SIZE_MAX) {
             for (value = 0; value < gGridEditor->mWidth; value++) {
                 gGridEditor->mScreenMap[((gGridEditor->mHeight + 8) << 5) + value + 8] =
@@ -201,7 +201,7 @@ s32 RunGridEditor(void) {
     while (running) {
         PrepareDisplayFrame();
         UpdateGridEditor();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

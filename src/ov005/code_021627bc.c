@@ -51,7 +51,7 @@ void EnterDogBathWaitE(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mNextSignal = 1;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_PULL_BACK;
 }
 
 void EnterDogBathTouchHead(struct DogObject *dog) {

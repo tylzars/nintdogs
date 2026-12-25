@@ -4,9 +4,10 @@
 #include "code_020b9384.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
+#include "code_020b970c.h"
 
 void SetupItemHolderCamera(void *camera) {
-    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
 }
 
@@ -25,5 +26,5 @@ void UpdateItemHolderCamera(void *camera) {
     if (upDogIndex != item->mStatus.mHolderIndex) {
         return;
     }
-    RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_SLOW);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED, item->mStatus.mHolderIndex, CAMERA_BLEND_SLOW);
 }

@@ -40,7 +40,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState) {
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
         touch = gFieldControl;
-        if ((touch->mTouch.mFlags & 1) != 0) {
+        if ((touch->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             heldDelta2 = touch->mTouchMoveY;
             heldDelta1 = touch->mTouchMoveX;
             if (heldDelta2 <= 0) {

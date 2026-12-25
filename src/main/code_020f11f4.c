@@ -44,7 +44,7 @@ void UpdateInfoSceneMain(void) {
     if (!gConsole->mSubTouchEnabled) {
         return;
     }
-    if ((gTouchState.mFlags & 2) == 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
     if (FindRectAtPoint(2, gTouchState.mX, gTouchState.mY) != 0) {

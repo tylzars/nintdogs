@@ -129,11 +129,11 @@ void PlayHomeEnterSound(void) {
 }
 
 void PlayDogCameraFollowSound(void) {
-    PlayCommonSound(0x4f);
+    PlayCommonSound(COMMON_SOUND_CAMERA_FOLLOW);
 }
 
 void PlayDogCameraClearSound(void) {
-    PlayCommonSound(0x50);
+    PlayCommonSound(COMMON_SOUND_CAMERA_CLEAR);
 }
 
 void PlayCompeSelectStartSound(void) {

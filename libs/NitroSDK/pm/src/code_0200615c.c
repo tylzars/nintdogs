@@ -5,6 +5,11 @@
 
 #define INPUT_REPEAT_DELAY_FRAMES 0x14
 #define INPUT_REPEAT_INTERVAL_FRAMES 8
+
+#define KEY_REPEAT_STATE_IDLE 0
+#define KEY_REPEAT_STATE_DELAY 1
+#define KEY_REPEAT_STATE_REPEATING 2
+
 struct KeyState gKeyState;
 
 struct KeyStream gKeyStream;
@@ -28,28 +33,28 @@ void UpdateKeyState(s32 keys, struct KeyState *keyState) {
     switch (repeatState) {
         default:
             return;
-        case 0:
+        case KEY_REPEAT_STATE_IDLE:
             if ((keys & keyState->mRepeatMask) == 0) {
                 return;
             }
-            keyState->mRepeatState = 1;
+            keyState->mRepeatState = KEY_REPEAT_STATE_DELAY;
             keyState->mRepeatFrames = 0;
             keyState->mRepeat = keys & keyState->mRepeatMask;
             return;
-        case 1:
+        case KEY_REPEAT_STATE_DELAY:
             if ((keys & keyState->mRepeatMask) != 0) {
                 keyState->mRepeatFrames++;
                 if (keyState->mRepeatFrames < keyState->mRepeatDelay) {
                     return;
                 }
-                keyState->mRepeatState = 2;
+                keyState->mRepeatState = KEY_REPEAT_STATE_REPEATING;
                 keyState->mRepeatFrames = 0;
                 keyState->mRepeat = keys & keyState->mRepeatMask;
             } else {
-                keyState->mRepeatState = 0;
+                keyState->mRepeatState = KEY_REPEAT_STATE_IDLE;
             }
             return;
-        case 2:
+        case KEY_REPEAT_STATE_REPEATING:
             if ((keys & keyState->mRepeatMask) != 0) {
                 keyState->mRepeatFrames++;
                 if (keyState->mRepeatFrames >= keyState->mRepeatInterval) {
@@ -57,7 +62,7 @@ void UpdateKeyState(s32 keys, struct KeyState *keyState) {
                     keyState->mRepeat = keys & keyState->mRepeatMask;
                 }
             } else {
-                keyState->mRepeatState = 0;
+                keyState->mRepeatState = KEY_REPEAT_STATE_IDLE;
             }
             return;
     }
@@ -68,7 +73,7 @@ void ResetKeyState(void) {
     gKeyState.mDown = 0;
     gKeyState.mReleased = 0;
     gKeyState.mRepeat = 0;
-    gKeyState.mRepeatState = 0;
+    gKeyState.mRepeatState = KEY_REPEAT_STATE_IDLE;
     gKeyState.mRepeatFrames = 0;
     gKeyState.mRepeatMask = 0;
     gKeyState.mRepeatDelay = INPUT_REPEAT_DELAY_FRAMES;

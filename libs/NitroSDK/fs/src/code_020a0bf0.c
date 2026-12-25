@@ -178,19 +178,19 @@ void UpdateScrollListInput(struct ScrollList *list) {
     rect = FindRectAtPoint(2, touchX, touchY);
     firstRect = list->mBarLayout.mFirstRect;
     onUp = TRUE;
-    if (firstRect + 1 != rect && (u16) (gKeyState.mDown & 0x40) == 0) {
+    if (firstRect + 1 != rect && (u16) (gKeyState.mDown & KEY_UP) == 0) {
         onUp = FALSE;
     }
     onDown = TRUE;
-    if (firstRect != rect && (u16) (gKeyState.mDown & 0x80) == 0) {
+    if (firstRect != rect && (u16) (gKeyState.mDown & KEY_DOWN) == 0) {
         onDown = FALSE;
     }
     pressedUp = FALSE;
-    if (onUp && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x40) != 0)) {
+    if (onUp && ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0 || (u16) (gKeyState.mPressed & KEY_UP) != 0)) {
         pressedUp = TRUE;
     }
     pressedDown = FALSE;
-    if (onDown && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x80) != 0)) {
+    if (onDown && ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0 || (u16) (gKeyState.mPressed & KEY_DOWN) != 0)) {
         pressedDown = TRUE;
     }
     if ((onUp && list->mIsButtonHeld) || pressedUp) {
@@ -220,7 +220,7 @@ void UpdateScrollListInput(struct ScrollList *list) {
             PlayCommonSound(0x1f);
         }
     } else {
-        if (firstRect + 2 == rect && (gTouchState.mFlags & 2) != 0) {
+        if (firstRect + 2 == rect && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
             knobCell = list->mBarLayout.mFirstCell + 7;
             width = GetCellWidth(2, knobCell) + 1;
             sum = width + (width >> 0x1f);

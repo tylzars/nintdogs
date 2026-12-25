@@ -156,14 +156,14 @@ void UpdatePianoControls(struct ItemObject *item) {
         return;
     }
     control = gFieldControl;
-    if ((control->mTouch.mFlags & 1) == 0) {
+    if ((control->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         return;
     }
     rect = RectTableFindContaining(work->mRects, control->mTouchOffsetX + 0x80, 0x60 - control->mTouchOffsetY);
     if (rect == -1) {
         return;
     }
-    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         instrumentRect = rect - 0x15;
         switch (instrumentRect) {
             case 0:
@@ -195,14 +195,14 @@ void UpdatePianoControls(struct ItemObject *item) {
                             work->mCameraDogIndex = dogIndex;
                             foundDog = TRUE;
                             dogIndex = 3;
-                            PlayCommonSound(0x4f);
+                            PlayCommonSound(COMMON_SOUND_CAMERA_FOLLOW);
                         }
                     }
                     if (foundDog) {
                         return;
                     }
                     work->mCameraDogIndex = -1;
-                    PlayCommonSound(0x50);
+                    PlayCommonSound(COMMON_SOUND_CAMERA_CLEAR);
                     return;
                 }
                 break;
@@ -269,10 +269,10 @@ void UpdatePianoControls(struct ItemObject *item) {
 
         pitchOffset = 0xd;
         heldKeys = gKeyState.mDown;
-        if ((u16) (heldKeys & 0x80) != 0 || (u16) (heldKeys & 2) != 0) {
+        if ((u16) (heldKeys & KEY_DOWN) != 0 || (u16) (heldKeys & KEY_B) != 0) {
             pitchOffset -= 0xd;
         }
-        if ((u16) (heldKeys & 0x40) != 0 || (u16) (heldKeys & 0x400) != 0) {
+        if ((u16) (heldKeys & KEY_UP) != 0 || (u16) (heldKeys & KEY_X) != 0) {
             pitchOffset += 0xd;
         }
         PlayItemSoundLoop(&item->mSound, pitches[key + pitchOffset]);

@@ -18,6 +18,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "main/data_021479ec.h"
+#include "main/code_020dbb00.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyNewItemText[2] = L"";
@@ -136,9 +137,9 @@ BOOL TryStartNewItem(void *control) {
     started = FALSE;
     if (gFieldSetup->mMode == 0) {
         triggered = FALSE;
-        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             triggered = TRUE;
-        } else if ((u16) (gKeyState.mDown & 0xcf3) != 0) {
+        } else if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) != 0) {
             triggered = TRUE;
         }
     } else {
@@ -474,9 +475,9 @@ void UpdateTitleFieldState(struct FieldControl *control) {
             }
             elapsed = control->mStateFrames;
             if (elapsed >= 0x78) {
-                if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+                if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
                     skip = TRUE;
-                } else if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
+                } else if ((u16) (gKeyState.mPressed & KEY_MASK_SKIP) != 0) {
                     skip = TRUE;
                 }
             }

@@ -24,6 +24,8 @@
 #include "registers.h"
 #include "code_02080f80.h"
 #include "code_02073acc.h"
+#include "main/code_020dc7dc.h"
+#include "code_0206906c.h"
 #define RELAY_STATE_WAIT_OFF 0
 #define RELAY_STATE_ENABLE 1
 #define RELAY_STATE_RESTART 2
@@ -248,10 +250,10 @@ void UpdateRelayExchange(void) {
             break;
         case 1:
             combo = FALSE;
-            if ((u16) (gKeyState.mPressed & 0x200) != 0) {
+            if ((u16) (gKeyState.mPressed & KEY_L) != 0) {
                 keys = gKeyState.mDown;
-                if ((u16) (keys & 1) != 0 && (u16) (keys & 2) != 0 && (u16) (keys & 0x400) != 0 &&
-                    (u16) (keys & 0x800) != 0) {
+                if ((u16) (keys & KEY_A) != 0 && (u16) (keys & KEY_B) != 0 && (u16) (keys & KEY_X) != 0 &&
+                    (u16) (keys & KEY_Y) != 0) {
                     combo = TRUE;
                 }
             }
@@ -345,7 +347,7 @@ void UpdateRelayScreen(void) {
     if (gRelayDebugVisible) {
         PrintRelayP2pStatus(3);
     }
-    if ((u16) (gKeyState.mDown & 0x200) != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_L) != 0 && (u16) (gKeyState.mPressed & KEY_START) != 0) {
         gRelayDebugVisible = gRelayDebugVisible == FALSE;
     }
     IsRelayPictActive();

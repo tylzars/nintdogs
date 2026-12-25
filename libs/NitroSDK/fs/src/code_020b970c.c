@@ -64,42 +64,42 @@ void UpdateCameraEditOrbit(struct CameraPath *path, struct FieldCamera *fieldCam
         distanceStep = 0x66;
     }
     keys = gKeyState.mDown;
-    if ((u16) (keys & 0x100) != 0) {
-        if ((u16) (keys & 0x40) != 0) {
+    if ((u16) (keys & KEY_R) != 0) {
+        if ((u16) (keys & KEY_UP) != 0) {
             AddScaledVec3(0x400, &forward, &orbit->mTarget, &orbit->mTarget);
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
             AddScaledVec3(-0x400, &forward, &orbit->mTarget, &orbit->mTarget);
         }
-        if ((u16) (gKeyState.mDown & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
             AddScaledVec3(0x400, &side, &orbit->mTarget, &orbit->mTarget);
         }
-        if ((u16) (gKeyState.mDown & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
             AddScaledVec3(-0x400, &side, &orbit->mTarget, &orbit->mTarget);
         }
-        if ((u16) (gKeyState.mDown & 0x400) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_X) != 0) {
             AddScaledVec3(0x400, &worldUp, &orbit->mTarget, &orbit->mTarget);
         }
-        if ((u16) (gKeyState.mDown & 0x800) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_Y) != 0) {
             AddScaledVec3(-0x400, &worldUp, &orbit->mTarget, &orbit->mTarget);
         }
     } else {
-        if ((u16) (keys & 0x20) != 0) {
+        if ((u16) (keys & KEY_LEFT) != 0) {
             orbit->mPitch.mYaw -= angleStep;
         }
-        if ((u16) (gKeyState.mDown & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
             orbit->mPitch.mYaw += angleStep;
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
             orbit->mPitch.mPitch -= angleStep;
         }
-        if ((u16) (gKeyState.mDown & 0x40) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
             orbit->mPitch.mPitch += angleStep;
         }
-        if ((u16) (gKeyState.mDown & 0x400) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_X) != 0) {
             orbit->mPitch.mDistance -= distanceStep;
         }
-        if ((u16) (gKeyState.mDown & 0x800) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_Y) != 0) {
             orbit->mPitch.mDistance += distanceStep;
         }
         if (orbit->mPitch.mDistance <= 0x1000) {
@@ -282,10 +282,10 @@ void InitDogCamera(struct DogCamera *camera) {
     Vec3 startPos5;
     Vec3 startPos6;
 
-    camera->mNextMode = 1;
+    camera->mNextMode = DOG_CAMERA_MODE_DEFAULT;
     camera->mMode = 0;
     camera->mNextState = 2;
-    camera->mState = 0;
+    camera->mState = DOG_CAMERA_STATE_NONE;
     camera->mPrevState = 0;
     camera->mNextDogIndex = -1;
     camera->mDogIndex = -1;
@@ -307,7 +307,7 @@ void InitDogCamera(struct DogCamera *camera) {
             startPos.x = 0;
             startPos.y = 0;
             startPos.z = 0x1000;
-            camera->mNextMode = 1;
+            camera->mNextMode = DOG_CAMERA_MODE_DEFAULT;
             SetCameraOrbitFromPos(&startPos);
             random = rand();
             SetCameraOrbitYaw((u16) (random % 8 * 0x1fff));
@@ -316,35 +316,35 @@ void InitDogCamera(struct DogCamera *camera) {
             startPos2.x = 0;
             startPos2.y = 0;
             startPos2.z = 0x1000;
-            camera->mNextMode = 4;
+            camera->mNextMode = DOG_CAMERA_MODE_ALL_DOGS;
             SetCameraOrbitFromPos(&startPos2);
             return;
         case 2:
             startPos3.x = 0x1000;
             startPos3.y = 0;
             startPos3.z = 0x1000;
-            camera->mNextMode = 5;
+            camera->mNextMode = DOG_CAMERA_MODE_HOTEL;
             SetCameraOrbitFromPos(&startPos3);
             return;
         case 3:
             startPos4.x = 0;
             startPos4.y = 0;
             startPos4.z = 0x1000;
-            camera->mNextMode = 6;
+            camera->mNextMode = DOG_CAMERA_MODE_EVENT;
             SetCameraOrbitFromPos(&startPos4);
             return;
         case 4:
             startPos5.x = 0;
             startPos5.y = 0;
             startPos5.z = 0x1000;
-            camera->mNextMode = 7;
+            camera->mNextMode = DOG_CAMERA_MODE_RANDOM_ORBIT;
             SetCameraOrbitFromPos(&startPos5);
             return;
         case 7:
             startPos6.x = 0;
             startPos6.y = 0;
             startPos6.z = 0x1000;
-            camera->mNextMode = 8;
+            camera->mNextMode = DOG_CAMERA_MODE_DISC_COMPE;
             SetCameraOrbitFromPos(&startPos6);
             return;
         case 5:

@@ -13,6 +13,7 @@
 #include "main/code_020c6858.h"
 #include "main/code_020c9180.h"
 #include "sin_cos_table.h"
+#include "code_0206906c.h"
 
 const u8 gSkyMaterialName[16] = "VRsky_a";
 Vec3s16 gFieldViewerAxisNegX = {-4096, 0, 0};
@@ -257,16 +258,16 @@ void UpdateFieldViewer(void) {
 
         pitch = 0;
         yaw = 0;
-        if ((u16) (gKeyState.mDown & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
             yaw = -0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
             yaw = 0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x40) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
             pitch = 0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
             pitch = -0x100;
         }
         MTX_RotAxis43(&pitchMtx, &camera->mSide, FX_SinCosTable_[(u16) pitch >> 4 << 1],
@@ -284,20 +285,20 @@ void UpdateFieldViewer(void) {
     AddScaledVec3(-VEC_Mag(&fromTarget), &camera->mForward, &camera->mTarget, &camera->mPos);
     moveCamera = GetView3dCamera(gFieldViewerView3d);
     lift = 0;
-    if ((u16) (gKeyState.mDown & 2) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_B) != 0) {
         lift = -0x333;
     }
-    if ((u16) (gKeyState.mDown & 0x400) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_X) != 0) {
         lift = 0x333;
     }
     moveCamera->mPos.y += lift;
     moveCamera->mTarget.y += lift;
     moveCamera = GetView3dCamera(gFieldViewerView3d);
     dolly = 0;
-    if ((u16) (gKeyState.mDown & 0x200) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_L) != 0) {
         dolly = -0x333;
     }
-    if ((u16) (gKeyState.mDown & 0x100) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_R) != 0) {
         dolly = 0x333;
     }
     moveZ = MUL_FIXED12_ROUNDED(dolly, moveCamera->mForward.z);
@@ -305,7 +306,7 @@ void UpdateFieldViewer(void) {
     moveX = MUL_FIXED12_ROUNDED(dolly, moveCamera->mForward.x);
     AddFieldViewerCameraMove(&moveCamera->mPos, moveX, moveY, moveZ);
     effects = NULL;
-    if ((u16) (gKeyState.mPressed & 1) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_A) != 0) {
         Vec3 origin;
         Vec3 *originPtr;
 
@@ -346,7 +347,7 @@ s32 RunFieldViewer(void) {
     while (isRunning) {
         PrepareDisplayFrame();
         UpdateFieldViewer();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             isRunning = FALSE;
         }
         FinishDisplayFrame();

@@ -77,7 +77,7 @@ static inline BOOL GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
 
     touchInput = gFieldControl;
     itemIndex = touchInput->mItemIndex;
-    if (IsBrushItemAtIndex(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
+    if (IsBrushItemAtIndex(itemIndex) && (touchInput->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         item = GetItemOrNull_inline2(itemIndex);
         if (item != NULL && GetBrushTipPos(item, itemPos)) {
             cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;

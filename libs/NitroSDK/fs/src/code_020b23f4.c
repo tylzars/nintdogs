@@ -43,7 +43,7 @@ BOOL DoesAnyDogSignal1(void) {
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && GetDogSignal(dog) == 1) {
+        if (dog != NULL && GetDogSignal(dog) == DOG_SIGNAL_CAMERA_PULL_BACK) {
             return TRUE;
         }
     }
@@ -56,7 +56,7 @@ s32 GetDogIndexWithSignal2(void) {
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && GetDogSignal(dog) == 2) {
+        if (dog != NULL && GetDogSignal(dog) == DOG_SIGNAL_CAMERA_SHOT) {
             return dogSlot;
         }
     }
@@ -144,7 +144,7 @@ void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swi
     GetPosAheadOfCamera(item, &holdPos, distance);
     GetTouchPointFacingCamera(control, &item->mMotion.mPos, &holdPos);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
-    if ((gFieldControl->mTouch.mFlags & 1) != 0 && !gItemManager->mFreeItemsRequested) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 && !gItemManager->mFreeItemsRequested) {
         return;
     }
     SetDragVelocity(control, &item->mMotion.mPos, swipeXScale, swipeYScale, aheadScale, &item->mMotion.mVelocity);

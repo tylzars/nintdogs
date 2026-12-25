@@ -437,7 +437,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
     if (!pick->mEnabled) {
         return;
     }
-    if ((gTouchState.mFlags & 2) == 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
     x = (s16) (s32) gTouchState.mX;

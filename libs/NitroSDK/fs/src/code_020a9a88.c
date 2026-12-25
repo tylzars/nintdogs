@@ -5,6 +5,7 @@
 #include "code_020af390.h"
 #include "code_020bc788.h"
 #include "main/code_020dbb00.h"
+#include "code_020a6ff8.h"
 
 void UpdateCaughtStringToy(struct ItemObject *item) {
     struct PointChain *chain;
@@ -89,7 +90,7 @@ s32 UpdateStringToyPulled(struct ItemObject *item) {
         UpdateStringToyPoints(item, gripPos, touchPos);
     }
     ComputeStringToyRotations(item);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0 || gItemManager->mFreeItemsRequested) {
         return 1;
     }
     if (GetDogTugsToyBit(dog) == 0 && GetDogBlocksItemDragBit(dog) == 0) {

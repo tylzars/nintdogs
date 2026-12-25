@@ -86,7 +86,7 @@ void UpdateDogBrushHead(struct DogObject *dog) {
     size2 = GetDogScale(dog);
     AddScaledVec3(size2 * ((0xa - touchY) >> 3), &cameraSide, &dog->mLookTargetPos, &dog->mLookTargetPos);
     touchInput = gFieldControl;
-    if ((touchInput->mTouch.mFlags & 1) != 0) {
+    if ((touchInput->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         moveY = touchInput->mTouchMoveY;
         moveX = touchInput->mTouchMoveX;
         if (moveY <= 0) {
@@ -171,7 +171,7 @@ void UpdateDogBrushBody(struct DogObject *dog) {
             break;
     }
     touchInput = gFieldControl;
-    if ((touchInput->mTouch.mFlags & 1) != 0) {
+    if ((touchInput->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         moveY = touchInput->mTouchMoveY;
         moveX = touchInput->mTouchMoveX;
         if (moveY <= 0) {
@@ -209,7 +209,7 @@ void UpdateDogBrushSitAHeadShake(struct DogObject *dog) {
 
     touchBits = gFieldControl->mTouch.mFlags;
     timedOut = dog->mStateFrames > 0x3c;
-    if ((touchBits & 1) == 0) {
+    if ((touchBits & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -226,7 +226,7 @@ void UpdateDogBrushSitAFungOrUp(struct DogObject *dog) {
     BOOL animEnded;
 
     animEnded = IsDogAnimAtEnd(dog);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -274,7 +274,7 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
     } else {
         touchInput = gFieldControl;
         itemIndex = touchInput->mItemIndex;
-        if (IsBrushItemAtIndex(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
+        if (IsBrushItemAtIndex(itemIndex) && (touchInput->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             item = GetItemOrNull_inline2(itemIndex);
             if (item != NULL && GetBrushTipPos(item, &itemPos)) {
                 GetDogJointWorldMtx(dog, &jointMtxA, 2);
@@ -321,7 +321,7 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
         }
     }
     touchInput3 = gFieldControl;
-    if ((touchInput3->mTouch.mFlags & 1) != 0) {
+    if ((touchInput3->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         moveY = touchInput3->mTouchMoveY;
         moveX = touchInput3->mTouchMoveX;
         if (moveY <= 0) {
@@ -341,7 +341,7 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
             AddDogStat(dog, 1, -0xa);
         }
     }
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;

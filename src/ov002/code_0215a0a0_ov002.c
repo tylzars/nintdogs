@@ -11,6 +11,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "code_02073968.h"
+#include "code_0206906c.h"
 #define WARNING_STATE_FADE_IN 0
 #define WARNING_STATE_WARNING 1
 #define WARNING_STATE_SWITCH 2
@@ -162,7 +163,7 @@ BOOL UpdateWarningScreen(void) {
                 gWarningScreen->mState = WARNING_STATE_SWITCH;
                 gWarningScreen->mStateFrames = 0;
             } else if (frames >= 0x5a) {
-                if ((u16) (gKeyState.mPressed & 0xc0b) != 0 || (gTouchState.mFlags & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & KEY_MASK_SKIP) != 0 || (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0) {
                     StartSubFadeToFadedPositive(0x1e);
                     gWarningScreen->mState = WARNING_STATE_SWITCH;
                     gWarningScreen->mStateFrames = 0;

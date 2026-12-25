@@ -11,6 +11,7 @@
 #include "main/code_020fc540.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
+#include "code_0206906c.h"
 
 #pragma explicit_zero_data on
 // Frames waited for a press before the wait ends
@@ -115,9 +116,9 @@ void UpdateFieldMode8005Work(struct FieldMode8005Work *work) {
         case 0x1200:
             finished = FALSE;
             work->mWaitFrames++;
-            if ((gTouchState.mFlags & 2) != 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                 finished = TRUE;
-            } else if ((u16) (gKeyState.mPressed & 0xc03) != 0) {
+            } else if ((u16) (gKeyState.mPressed & KEY_MASK_ABXY) != 0) {
                 finished = TRUE;
             } else if (work->mWaitFrames >= FIELD_MODE_8005_WAIT_FRAMES) {
                 finished = TRUE;

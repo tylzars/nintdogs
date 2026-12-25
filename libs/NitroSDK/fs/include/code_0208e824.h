@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+#define COMMON_SOUND_CAMERA_FOLLOW 0x4f
+#define COMMON_SOUND_CAMERA_CLEAR 0x50
+
 struct NNSSndSeqPlayer;
 
 // number of pooled sound players

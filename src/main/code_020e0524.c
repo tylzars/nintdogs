@@ -14,10 +14,12 @@
 #include "registers.h"
 #include "main/code_020ee564.h"
 
+#define KENNEL_INTRO_STATE_CAMERA_PATH 0x100
+
 void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
     s32 tapTimer;
 
-    if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_MASK_SKIP) != 0) {
         task->mTapCount = 2;
         PlayAreaSound(1);
     }
@@ -29,7 +31,7 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
         } else {
             task->mTapCount = 0;
         }
-        if ((gTouchState.mFlags & 2) != 0 && task->mTapTimer < 0x23) {
+        if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0 && task->mTapTimer < 0x23) {
             task->mNoTapFrames = 0;
             task->mTapCount++;
             task->mTapTimer = 0x2d;
@@ -37,7 +39,7 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
         }
     } else {
         task->mEndFrames++;
-        if ((gTouchState.mFlags & 2) != 0) {
+        if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
             PlaySoundAtTouch();
         }
     }
@@ -55,19 +57,19 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
         case 0:
             task->mStateFrames++;
             if (task->mStateFrames >= 2) {
-                task->mState = 0x100;
+                task->mState = KENNEL_INTRO_STATE_CAMERA_PATH;
                 task->mStateFrames = 0;
             }
             return;
         case 1:
             return;
-        case 0x100:
+        case KENNEL_INTRO_STATE_CAMERA_PATH:
             if (IsTitleCameraPathDone()) {
                 task->mState = 0x101;
                 task->mStateFrames = 0;
                 return;
             }
-            if ((gTouchState.mFlags & 2) == 0 && (u16) (gKeyState.mPressed & 0xc03) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0 && (u16) (gKeyState.mPressed & KEY_MASK_ABXY) == 0) {
                 return;
             }
             SkipTitleCameraPath();

@@ -155,7 +155,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
     if (item->mStatus.mState != 3) {
         return FALSE;
     }
-    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         kind = item->mStatus.mKind;
         if (kind == 0x3f) {
             axisZ = item->mMotion.mRotation.mRows[2].z;
@@ -373,7 +373,7 @@ void UpdateBrushItemDrag(struct ItemObject *item) {
         clampDogSize = GetDogScale(clampDog);
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(clampHeight, clampDogSize);
     }
-    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
     if (IsHeldItemRubbingDog(dog)) {

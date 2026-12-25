@@ -207,7 +207,7 @@ void UpdateDogEatFromTouch(struct DogObject *dog, s32 pose) {
             SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0xd);
             dog->mStateValue = 0x5a;
             isDone = 0;
-        } else if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+        } else if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
             isDone = 1;
         }
     }

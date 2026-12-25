@@ -106,7 +106,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
             if (gFieldSetup->mMode == 9) {
                 return;
             }
-            RequestDogCameraMode(&GetFieldCamera()->mDogCamera, 1);
+            RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_DEFAULT);
             return;
         default:
             return;

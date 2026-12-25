@@ -216,7 +216,7 @@ void DrawModelObject(void *node) {
             scratch = &object->mPos;
             NNS_G3dGlbSetBaseTrans(scratch);
             NNS_G3dGlbPolygonAttr(15, 0, 2, object->mPolygonId, object->mAlpha, 0);
-            if (!(object->mModelFlags & 0x10)) {
+            if (!(object->mModelFlags & MODEL_FLAG_CAMERA_WITH_BASE)) {
                 WriteG3dCamera();
             } else {
                 WriteG3dCameraWithBase();

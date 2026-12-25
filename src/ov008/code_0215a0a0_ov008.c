@@ -9,6 +9,7 @@
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
 #include "main/code_020ca670.h"
+#include "code_0206906c.h"
 
 char gWinkNsbtpName[32] = "wink_a.nsbtp";
 struct WinkViewer *gWinkViewer;
@@ -16,22 +17,22 @@ struct WinkViewer *gWinkViewer;
 void NopWinkViewerCallback(void) {}
 
 void UpdateWinkViewerCamera(struct OrbitCamera *camera) {
-    if ((u16) (gKeyState.mDown & 0x40) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
         camera->mPitch += 0x100;
         if (camera->mPitch == 0x4000) {
             camera->mPitch = 0x3f00;
         }
     }
-    if ((u16) (gKeyState.mDown & 0x80) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
         camera->mPitch -= 0x100;
         if (camera->mPitch == 0xc000) {
             camera->mPitch = 0xc100;
         }
     }
-    if ((u16) (gKeyState.mDown & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
         camera->mYaw -= 0x200;
     }
-    if ((u16) (gKeyState.mDown & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
         camera->mYaw += 0x200;
     }
     UpdateOrbitCamera(camera);
@@ -68,10 +69,10 @@ void UpdateWinkViewerModel(struct ViewerDog *model) {
     Vec3 sideAxis;
 
     oldAnmIndex = model->mAnmKind;
-    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
         model->mAnmKind = oldAnmIndex + 1;
     }
-    if ((u16) (gKeyState.mPressed & 0x80) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_DOWN) != 0) {
         model->mAnmKind--;
     }
     anmIndex = model->mAnmKind;
@@ -92,15 +93,15 @@ void UpdateWinkViewerModel(struct ViewerDog *model) {
         }
         SetModelNsbcaAnim(&model->mModelObject, anm);
     }
-    if ((u16) (gKeyState.mDown & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
         model->mModelObject.mPos.x -= 0x200;
     }
-    if ((u16) (gKeyState.mDown & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
         model->mModelObject.mPos.x += 0x200;
     }
     frontZ = model->mModelObject.mModelMtx.mRows[2].z;
     frontY = model->mModelObject.mModelMtx.mRows[2].y;
-    turnKey = (gKeyState.mDown & 0x200) << 0x10;
+    turnKey = (gKeyState.mDown & KEY_L) << 0x10;
     frontAxis.x = model->mModelObject.mModelMtx.mRows[2].x;
     frontAxis.y = frontY;
     frontAxis.z = frontZ;
@@ -118,7 +119,7 @@ void UpdateWinkViewerModel(struct ViewerDog *model) {
         front = &frontAxis;
         VEC_MultAdd(-0x200, &sideAxis, front, front);
     }
-    if ((u16) (gKeyState.mDown & 0x100) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_R) != 0) {
         frontRef = &frontAxis;
         VEC_MultAdd(0x200, &sideAxis, frontRef, frontRef);
     }
@@ -227,7 +228,7 @@ s32 RunWinkViewer(void) {
     while (isRunning) {
         PrepareDisplayFrame();
         DrawView3d(gWinkViewer->mView3d);
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             isRunning = FALSE;
         }
         FinishDisplayFrame();

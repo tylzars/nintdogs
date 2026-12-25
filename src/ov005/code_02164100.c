@@ -21,6 +21,7 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "code_020a54c0.h"
+#include "code_02077618.h"
 
 const u8 gShowerWaterInName[16] = "shwater_in";
 const u8 gShowerWaterOutName[16] = "shwater_out";
@@ -96,7 +97,8 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     struct ShowerWork *work;
 
     work = item->mWork;
-    if (GetFieldControl(item->mStatus.mControlIndex) != NULL && (gFieldControl->mTouch.mFlags & 1) != 0) {
+    if (GetFieldControl(item->mStatus.mControlIndex) != NULL &&
+        (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         outStart->x = work->mSprayStart.x;
         outStart->y = work->mSprayStart.y;
         outStart->z = work->mSprayStart.z;
@@ -227,7 +229,7 @@ void UpdateShowerItemDrag(struct ItemObject *item) {
         item->mMotion.mPos.y =
             MulFixedRounded_inline(gShowerHitRadius, GetDogScale(GetDogObject(GetShowerWork(item)->mDogIndex)));
     }
-    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
     penX = gFieldControl->mTouchOffsetX;
@@ -249,7 +251,7 @@ void UpdateShowerItemDrag(struct ItemObject *item) {
     axis.y = 0;
     axis.z = 0;
     RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, DEG_TO_ANGLE(tilt));
-    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
                        item->mMotion.mRotation.mRows[2].z);
         sprayStart = &work->mSprayStart;

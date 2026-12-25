@@ -66,23 +66,23 @@ void RequestDogCameraChoice(struct DogCamera *camera, s32 choice) {
     switch (choice) {
         default:
             return;
-        case 0:
-            RequestDogCameraState(camera, 0x18, -1, CAMERA_BLEND_DEFAULT);
+        case DOG_CAMERA_CHOICE_CIRCLE:
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_CIRCLE, -1, CAMERA_BLEND_DEFAULT);
             RequestDogCameraCut(camera);
             return;
-        case 1:
-            RequestDogCameraState(camera, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+        case DOG_CAMERA_CHOICE_DOG:
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_SELECTED_DOG, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
             RequestDogCameraCut(camera);
             return;
-        case 2:
-            RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
+        case DOG_CAMERA_CHOICE_FIELD:
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
             RequestDogCameraCut(camera);
             return;
     }
 }
 
 void SetupDiscCompeCamera(void *camera) {
-    RequestDogCameraState(camera, 0x18, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_CIRCLE, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
 }
 
@@ -122,7 +122,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
         return;
     }
     if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
-        RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         gDiscCameraTimers.mItemShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;
     }
@@ -130,10 +130,10 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
         if (upDogIndex != item->mStatus.mHolderIndex) {
             return;
         }
-        RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (camera->mState == 0x17) {
+    if (camera->mState == DOG_CAMERA_STATE_RANDOM_DOG) {
         if (gDiscCameraTimers.mSignalShotTimer == DISC_CAMERA_TIMER_UNSET) {
             gDiscCameraTimers.mSignalShotTimer = 0x3c;
             return;
@@ -143,15 +143,15 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
             return;
         }
         gDiscCameraTimers.mSignalShotTimer = DISC_CAMERA_TIMER_OFF;
-        RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
         gDiscCameraTimers.mItemShotTimer = 0x1e;
         return;
     }
-    if (camera->mState == 0x16) {
+    if (camera->mState == DOG_CAMERA_STATE_RANDOM_ITEM) {
         signalDogIndex = GetDogIndexWithSignal2();
         if (signalDogIndex != -1) {
-            RequestDogCameraState(camera, 0x17, signalDogIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_RANDOM_DOG, signalDogIndex, CAMERA_BLEND_DEFAULT);
             RequestDogCameraCut(camera);
             gDiscCameraTimers.mSignalShotTimer = DISC_CAMERA_TIMER_UNSET;
             return;
@@ -165,7 +165,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
                 gDiscCameraTimers.mCatchShotTimer--;
                 return;
             }
-            RequestDogCameraState(camera, 2, signalDogIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, signalDogIndex, CAMERA_BLEND_DEFAULT);
             RequestDogCameraCut(camera);
             return;
         }
@@ -177,7 +177,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
             return;
         }
         if (gDiscCameraTimers.mHighShotTimer == 0 && !IsItemStillHigh(item)) {
-            RequestDogCameraState(camera, 2, signalDogIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, signalDogIndex, CAMERA_BLEND_DEFAULT);
             RequestDogCameraCut(camera);
             return;
         }
@@ -186,13 +186,13 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
     }
     signalDogIndex = GetDogIndexWithSignal2();
     if (signalDogIndex != -1) {
-        RequestDogCameraState(camera, 0x17, signalDogIndex, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_RANDOM_DOG, signalDogIndex, CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
         gDiscCameraTimers.mSignalShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;
     }
     if (IsItemStillHigh(item)) {
-        RequestDogCameraState(camera, 0x16, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_RANDOM_ITEM, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
         gDiscCameraTimers.mCatchShotTimer = DISC_CAMERA_TIMER_OFF;
         gDiscCameraTimers.mHighShotTimer = DISC_CAMERA_TIMER_UNSET;
@@ -202,7 +202,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
         if (!IsDiscJustThrown_inline(item) && !IsDiscJustCaughtOrDropped_inline(item)) {
             return;
         }
-        RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_MEDIUM);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, CAMERA_BLEND_MEDIUM);
         gDiscCameraTimers.mItemShotTimer = 0xc8;
         return;
     }
@@ -210,6 +210,6 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
         gDiscCameraTimers.mItemShotTimer--;
         return;
     }
-    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_MEDIUM);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_MEDIUM);
     gDiscCameraTimers.mItemShotTimer = DISC_CAMERA_TIMER_UNSET;
 }

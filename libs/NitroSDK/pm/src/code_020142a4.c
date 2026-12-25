@@ -1727,7 +1727,7 @@ void EnterDogBringRunIn(struct DogObject *object) {
     }
     object->mModelObject.mModelFlags &= ~1;
     ShowWornAccessories(object->mDogIndex);
-    object->mAbsentFlags |= 7;
+    object->mAbsentFlags |= DOG_FLAG_SKIP_CAMERA_ABSENT_AWAY;
 }
 
 void EnterDogBringAway(struct DogObject *dog) {
@@ -1739,7 +1739,7 @@ void EnterDogBringAway(struct DogObject *dog) {
     dog->mModelObject.mModelFlags |= 1;
     HideWornAccessories(dog->mDogIndex);
     flags = &dog->mAbsentFlags;
-    *flags = dog->mAbsentFlags | 3;
+    *flags = dog->mAbsentFlags | DOG_FLAG_SKIP_CAMERA_ABSENT;
     *flags = dog->mAbsentFlags & ~4;
 }
 

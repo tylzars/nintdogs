@@ -95,7 +95,7 @@ struct BrightnessFade *InitBrightnessFade(struct BrightnessFade *fade, s32 scree
 
     fade->mIsWipe = FALSE;
     fade->mUnk_02 = 0;
-    fade->mState = 0;
+    fade->mState = BRIGHTNESS_FADE_FADED;
     fade->mPositive = TRUE;
     fade->mFadeFrames = 0;
     fade->mFadeFrameCount = 0;

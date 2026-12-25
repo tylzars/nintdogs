@@ -29,7 +29,7 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
     Vec3 lineStart;
     Vec3 lineEnd;
 
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;
@@ -72,7 +72,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     BOOL stateSet;
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
         dog->mCounters.mNoTouchFrames = 0;

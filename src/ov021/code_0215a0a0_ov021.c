@@ -8,6 +8,7 @@
 #include "registers.h"
 #include "code_02073968.h"
 #include "code_02073acc.h"
+#include "code_0206906c.h"
 
 char gClockNcgrName[12] = "/clock.ncgr";
 char gClockNcerName[12] = "/clock.ncer";
@@ -114,17 +115,17 @@ void UpdateObjTest(void) {
     s32 touchX;
     s32 touchY;
 
-    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
         gObjTest->mLeadMode = (gObjTest->mLeadMode + 1) % 3;
     }
-    if ((u16) (gKeyState.mPressed & 4) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_SELECT) != 0) {
         if (gObjTest->mSelectFlag) {
             gObjTest->mSelectFlag = FALSE;
         } else {
             gObjTest->mSelectFlag = TRUE;
         }
     }
-    if ((gTouchState.mFlags & 1) != 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_DOWN) != 0) {
         touchX = TO_FIXED12(gTouchState.mX);
         touchY = TO_FIXED12(gTouchState.mY);
         touchPos.mX = touchX;
@@ -173,7 +174,7 @@ s32 RunObjTest(void) {
     while (running) {
         PrepareDisplayFrame();
         UpdateObjTest();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

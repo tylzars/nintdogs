@@ -9,6 +9,7 @@
 #include "main/code_020f48ec.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "code_0208e824.h"
 
 // Frames the wireless cell keeps showing after a signal
 #define KEEP_WIRELESS_CELL_FRAMES 0x258
@@ -218,7 +219,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
 
     otherHit = 0;
     gConsole->mKeepPress = otherHit;
-    if ((gTouchState.mFlags & 2) == 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
     touchX = (s32) gTouchState.mX;

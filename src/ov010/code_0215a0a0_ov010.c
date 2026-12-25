@@ -21,7 +21,7 @@ s32 RunSlotGraphScreen(void) {
     while (running) {
         PrepareDisplayFrame();
         UpdateSlotGraphScreen();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

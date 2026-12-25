@@ -95,7 +95,7 @@ void AdvanceShowerModePanelMain(struct ShowerModePanel *panel) {
     BOOL isTouched;
 
     rectIndex = FindRectAtPoint(0, gTouchState.mX, gTouchState.mY);
-    isTouched = (gTouchState.mFlags & 2) != 0;
+    isTouched = (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0;
     panel->mPressedButton = 0;
     if (isTouched) {
         switch (rectIndex) {

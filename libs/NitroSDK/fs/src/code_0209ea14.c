@@ -15,6 +15,8 @@
 #include "main/code_020d5bfc.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
+#include "ov000/code_0215a0a0_ov000.h"
 
 static inline void ShowDogColorSelectDogs(void) {
     struct CellTriple cells = {{9, 0xa, 0xb}};
@@ -130,7 +132,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
             rect = FindRectAtPoint(2, touchX, touchY);
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             *dogIndex = -1;

@@ -30,7 +30,7 @@ void UpdateTrainingState(void) {
             value = -1;
             x = gTouchState.mX;
             y = gTouchState.mY;
-            if (gTouchState.mFlags & 2) {
+            if (gTouchState.mFlags & TOUCH_STATE_PRESSED) {
                 value = RectTableFindContaining(gTrainingBook->mButtonRects, x, y);
             }
             if (value == 1 && gTrainingBook->mPage > 0) {

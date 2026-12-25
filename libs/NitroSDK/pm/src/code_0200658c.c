@@ -438,8 +438,8 @@ void UpdateTouchState(void) {
         gTouchState.mX = sample.mX;
         gTouchState.mY = sample.mY;
         gTouchState.mFlags = 0;
-        if ((prevState.mFlags & 1) != 0) {
-            gTouchState.mFlags |= 4;
+        if ((prevState.mFlags & TOUCH_STATE_DOWN) != 0) {
+            gTouchState.mFlags |= TOUCH_STATE_RELEASED;
         }
         return;
     }
@@ -453,10 +453,10 @@ void UpdateTouchState(void) {
         gTouchState.mY = sample.mY;
         gTouchState.mFlags = 0x8000;
         if (sample.mTouch == 1) {
-            gTouchState.mFlags |= 1;
+            gTouchState.mFlags |= TOUCH_STATE_DOWN;
         }
-        if ((prevState.mFlags & 1) == 0) {
-            gTouchState.mFlags |= 2;
+        if ((prevState.mFlags & TOUCH_STATE_DOWN) == 0) {
+            gTouchState.mFlags |= TOUCH_STATE_PRESSED;
         }
     }
 }

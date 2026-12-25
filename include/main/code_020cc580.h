@@ -2,6 +2,8 @@
 
 #include "main/code_020cbf5c.h"
 
+#define SCRIPT_WINDOW_EVENT_CAMERA_CHOICE 0xc
+
 struct MessageFile;
 
 struct NodePicks {

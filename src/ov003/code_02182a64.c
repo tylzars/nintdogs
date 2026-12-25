@@ -17,7 +17,7 @@ static inline void UpdateDogPreBite_inline(struct DogObject *dog, s32 frame) {
         return;
     }
     if (IsSelectedOrFocusDog(dog)) {
-        RequestCameraView(4, dog->mDogIndex);
+        RequestCameraView(CAMERA_VIEW_HOLD, dog->mDogIndex);
         SetDogCameraHoldByFocus(dog);
     }
     dog->mStateCounter2 = 0;

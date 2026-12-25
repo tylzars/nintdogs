@@ -12,6 +12,7 @@
 #include "main/data_02131330.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
 
 struct SceneHandlers gMessageTestSceneDesc = {0,
                                               '@@@@',
@@ -58,7 +59,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     s32 nextVarResult;
 
     texts = gMessageFiles->mMessages[7];
-    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
         nextId = scene->mMessageId;
         do {
             if (nextId < 0x226a) {
@@ -71,7 +72,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         } while (nextResult == -1);
         scene->mMessageId = nextId;
         scene->mVariant = 0;
-    } else if ((u16) (gKeyState.mPressed & 0x80) != 0) {
+    } else if ((u16) (gKeyState.mPressed & KEY_DOWN) != 0) {
         prevId = scene->mMessageId;
         do {
             if (prevId > 0x1f41) {
@@ -85,7 +86,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         scene->mMessageId = prevId;
         scene->mVariant = 0;
     }
-    if ((u16) (gKeyState.mPressed & 0x10) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_RIGHT) != 0) {
         nextVarId = scene->mMessageId;
         nextVariant = scene->mVariant;
         do {
@@ -99,7 +100,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         } while (nextVarResult == -1);
         scene->mMessageId = nextVarId;
         scene->mVariant = nextVariant;
-    } else if ((u16) (gKeyState.mPressed & 0x20) != 0) {
+    } else if ((u16) (gKeyState.mPressed & KEY_LEFT) != 0) {
         prevVarId = scene->mMessageId;
         prevVariant = scene->mVariant;
         do {
@@ -117,7 +118,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
         scene->mMessageId = prevVarId;
         scene->mVariant = prevVariant;
     }
-    if ((u16) (gKeyState.mPressed & 1) == 0) {
+    if ((u16) (gKeyState.mPressed & KEY_A) == 0) {
         return;
     }
     OpenMessageWindow(7, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, FALSE);

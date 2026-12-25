@@ -11,6 +11,7 @@
 #include "main/code_020ee564.h"
 #include "main/data_021479ec.h"
 #include "code_020a7924.h"
+#include "code_020a6ff8.h"
 
 // no item is waiting to be loaded
 #define ITEM_VIEW_ITEM_NONE 0xffff
@@ -150,14 +151,14 @@ void RotateItemView3dModel(void) {
     pitch = 0;
     matrix = &gItemView3d->mModel->mModelMtx;
     yaw = 0x80;
-    if ((u16) (heldKeys & 0x40) != 0 || (u16) (heldKeys & 0x400) != 0) {
+    if ((u16) (heldKeys & KEY_UP) != 0 || (u16) (heldKeys & KEY_X) != 0) {
         pitch = 0x200;
-    } else if ((u16) (heldKeys & 0x80) != 0 || (u16) (heldKeys & 2) != 0) {
+    } else if ((u16) (heldKeys & KEY_DOWN) != 0 || (u16) (heldKeys & KEY_B) != 0) {
         pitch = -0x200;
     }
-    if ((u16) (heldKeys & 0x20) != 0 || (u16) (heldKeys & 0x800) != 0) {
+    if ((u16) (heldKeys & KEY_LEFT) != 0 || (u16) (heldKeys & KEY_Y) != 0) {
         yaw = -0x200;
-    } else if ((u16) (heldKeys & 0x10) != 0 || (u16) (heldKeys & 1) != 0) {
+    } else if ((u16) (heldKeys & KEY_RIGHT) != 0 || (u16) (heldKeys & KEY_A) != 0) {
         yaw = 0x200;
     }
     pitchTable = FX_SinCosTable_;

@@ -126,45 +126,45 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
         camera->mBlendKind = camera->mNextBlendKind;
         newState = camera->mState;
         switch (newState) {
-            case 0x16:
+            case DOG_CAMERA_STATE_RANDOM_ITEM:
                 RandomizeItemView();
                 break;
-            case 0x17:
+            case DOG_CAMERA_STATE_RANDOM_DOG:
                 RandomizeDogView();
                 break;
-            case 0x18:
+            case DOG_CAMERA_STATE_CIRCLE:
                 camera->mCircleAngle = 0;
                 break;
-            case 0:
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-            case 9:
-            case 0xa:
-            case 0xb:
-            case 0xc:
-            case 0xd:
-            case 0xe:
-            case 0xf:
-            case 0x10:
-            case 0x11:
-            case 0x12:
-            case 0x13:
-            case 0x14:
-            case 0x15:
-            case 0x19:
-            case 0x1a:
-            case 0x1b:
-            case 0x1c:
+            case DOG_CAMERA_STATE_NONE:
+            case DOG_CAMERA_STATE_HOLD:
+            case DOG_CAMERA_STATE_ALL_DOGS:
+            case DOG_CAMERA_STATE_DOGS_AND_ITEM:
+            case DOG_CAMERA_STATE_SELECTED_DOG:
+            case DOG_CAMERA_STATE_POSE_MID:
+            case DOG_CAMERA_STATE_ACTION_MID:
+            case DOG_CAMERA_STATE_POSE_HIGH:
+            case DOG_CAMERA_STATE_ACTION_HIGH:
+            case DOG_CAMERA_STATE_POSE_TOP:
+            case DOG_CAMERA_STATE_ACTION_TOP:
+            case DOG_CAMERA_STATE_LOW_EYE:
+            case DOG_CAMERA_STATE_ACTION_LOW_EYE:
+            case DOG_CAMERA_STATE_POSE_LOW:
+            case DOG_CAMERA_STATE_ACTION_LOW:
+            case DOG_CAMERA_STATE_HIGHEST_TARGET:
+            case DOG_CAMERA_STATE_FIELD:
+            case DOG_CAMERA_STATE_ALL_DOGS_SIZED:
+            case DOG_CAMERA_STATE_DOG_SIZED:
+            case DOG_CAMERA_STATE_MAP_TOOL_DOG:
+            case DOG_CAMERA_STATE_FIELD_AT_ENTRY:
+            case DOG_CAMERA_STATE_ITEM:
+            case DOG_CAMERA_STATE_DOG_SIZED_WIDE:
+            case DOG_CAMERA_STATE_DOG_SIZED_NEAR:
+            case DOG_CAMERA_STATE_ITEM_HEADING:
+            case DOG_CAMERA_STATE_ITEM_FOLLOW:
                 break;
         }
     }
-    if (camera->mState == 4) {
+    if (camera->mState == DOG_CAMERA_STATE_SELECTED_DOG) {
         dogIndex = camera->mDogIndex;
         if (camera->mNextDogIndex != dogIndex) {
             camera->mPrevDogIndex = dogIndex;
@@ -175,118 +175,118 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
     goal = camera->mView;
     viewState = camera->mState;
     switch (viewState) {
-        case 2:
+        case DOG_CAMERA_STATE_ALL_DOGS:
             GetCameraOrbitViewPos(&orbitPos2);
             ComputeAllDogsView(&goal, &orbitPos2, GetFieldCamera()->mCamera.mAspect);
             break;
-        case 3:
+        case DOG_CAMERA_STATE_DOGS_AND_ITEM:
             item = GetItemOrNull_inline(gFieldControl->mItemIndex);
             GetCameraOrbitViewPos(&orbitPos3);
             ComputeDogsAndItemView(&goal, &orbitPos3, GetFieldCamera()->mCamera.mAspect, item);
             break;
-        case 4:
+        case DOG_CAMERA_STATE_SELECTED_DOG:
             GetCameraOrbitViewPos(&orbitPos4);
             ComputeDogView4(&goal, &orbitPos4, GetSelectedDogIndex());
             break;
-        case 5:
+        case DOG_CAMERA_STATE_POSE_MID:
             GetCameraOrbitViewPos(&orbitPos5);
             ComputeDogView5(&goal, &orbitPos5, GetSelectedDogIndex());
             break;
-        case 6:
+        case DOG_CAMERA_STATE_ACTION_MID:
             GetCameraOrbitViewPos(&orbitPos6);
             ComputeDogView6(&goal, &orbitPos6, GetSelectedDogIndex());
             break;
-        case 7:
+        case DOG_CAMERA_STATE_POSE_HIGH:
             GetCameraOrbitViewPos(&orbitPos7);
             ComputeDogView7(&goal, &orbitPos7, GetSelectedDogIndex());
             break;
-        case 8:
+        case DOG_CAMERA_STATE_ACTION_HIGH:
             GetCameraOrbitViewPos(&orbitPos8);
             ComputeDogView8(&goal, &orbitPos8, GetSelectedDogIndex());
             break;
-        case 9:
+        case DOG_CAMERA_STATE_POSE_TOP:
             GetCameraOrbitViewPos(&orbitPos9);
             ComputeDogView9(&goal, &orbitPos9, GetSelectedDogIndex());
             break;
-        case 0xa:
+        case DOG_CAMERA_STATE_ACTION_TOP:
             GetCameraOrbitViewPos(&orbitPos10);
             ComputeDogView10(&goal, &orbitPos10, GetSelectedDogIndex());
             break;
-        case 0xb:
+        case DOG_CAMERA_STATE_LOW_EYE:
             GetCameraOrbitViewPos(&orbitPos11);
             ComputeDogView11(&goal, &orbitPos11, GetSelectedDogIndex());
             break;
-        case 0xc:
+        case DOG_CAMERA_STATE_ACTION_LOW_EYE:
             GetCameraOrbitViewPos(&orbitPos12);
             ComputeDogView12(&goal, &orbitPos12, GetSelectedDogIndex());
             break;
-        case 0xd:
+        case DOG_CAMERA_STATE_POSE_LOW:
             GetCameraOrbitViewPos(&orbitPos13);
             ComputeDogView13(&goal, &orbitPos13, GetSelectedDogIndex());
             break;
-        case 0xe:
+        case DOG_CAMERA_STATE_ACTION_LOW:
             GetCameraOrbitViewPos(&orbitPos14);
             ComputeDogView14(&goal, &orbitPos14, GetSelectedDogIndex());
             break;
-        case 0xf:
+        case DOG_CAMERA_STATE_HIGHEST_TARGET:
             GetCameraOrbitViewPos(&orbitPos15);
             ComputeDogView15(&goal, &orbitPos15, GetSelectedDogIndex());
             break;
-        case 0x10:
+        case DOG_CAMERA_STATE_FIELD:
             GetCameraOrbitViewPos(&orbitPos16);
             ComputeFieldView(&goal, &orbitPos16);
             break;
-        case 0x11:
+        case DOG_CAMERA_STATE_ALL_DOGS_SIZED:
             GetCameraOrbitViewPos(&orbitPos17);
             ComputeAllDogsSizedView(&goal, &orbitPos17, GetFieldCamera()->mCamera.mAspect);
             break;
-        case 0x12:
+        case DOG_CAMERA_STATE_DOG_SIZED:
             GetCameraOrbitViewPos(&orbitPos18);
             aspect18 = GetFieldCamera()->mCamera.mAspect;
             ComputeDogSizedView(&goal, &orbitPos18, aspect18, GetSelectedDogIndex());
             break;
-        case 0x13:
+        case DOG_CAMERA_STATE_MAP_TOOL_DOG:
             GetCameraOrbitViewPos(&orbitPos19);
             ComputeDogView19(&goal, &orbitPos19, GetSelectedDogIndex());
             break;
-        case 0x14:
+        case DOG_CAMERA_STATE_FIELD_AT_ENTRY:
             GetCameraOrbitViewPos(&orbitPos20);
             ComputeFieldView(&goal, &orbitPos20);
             break;
-        case 0x15:
+        case DOG_CAMERA_STATE_ITEM:
             GetFieldControl(0);
             item21 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             GetCameraOrbitViewPos(&orbitPos21);
             ComputeItemView(&goal, &orbitPos21, item21);
             break;
-        case 0x16:
+        case DOG_CAMERA_STATE_RANDOM_ITEM:
             GetFieldControl(0);
             item22 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             aspect22 = GetFieldCamera()->mCamera.mAspect;
             ComputeRandomItemView(&goal, GetSelectedDogIndex(), item22, aspect22);
             break;
-        case 0x17:
+        case DOG_CAMERA_STATE_RANDOM_DOG:
             ComputeRandomDogView(&goal, GetSelectedDogIndex());
             break;
-        case 0x18:
+        case DOG_CAMERA_STATE_CIRCLE:
             camera->mCircleAngle += 0x20;
             ComputeCircleAcrossView(&goal, camera->mCircleAngle);
             break;
-        case 0x19:
+        case DOG_CAMERA_STATE_DOG_SIZED_WIDE:
             GetCameraOrbitViewPos(&orbitPos25);
             aspect25 = GetFieldCamera()->mCamera.mAspect;
             ComputeDogSizedView2(&goal, &orbitPos25, aspect25, GetSelectedDogIndex());
             break;
-        case 0x1a:
+        case DOG_CAMERA_STATE_DOG_SIZED_NEAR:
             GetCameraOrbitViewPos(&orbitPos26);
             aspect26 = GetFieldCamera()->mCamera.mAspect;
             ComputeDogSizedNearView(&goal, &orbitPos26, aspect26, GetSelectedDogIndex());
             break;
-        case 0x1b:
+        case DOG_CAMERA_STATE_ITEM_HEADING:
             item27 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             ComputeItemHeadingView(&goal, item27);
             break;
-        case 0x1c:
+        case DOG_CAMERA_STATE_ITEM_FOLLOW:
             item28 = GetItemOrNull_inline(gFieldControl->mItemIndex);
             ComputeItemFollowView(&goal, item28);
             break;

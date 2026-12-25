@@ -148,7 +148,7 @@ void EnterDogMeetBumpedRun(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_C;
     SetDogFixedSpeed180Motion(dog);
     SetDogWideCollisionPriority1(dog);
-    dog->mNextSignal = 1;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_PULL_BACK;
 }
 
 void StartDogWalkStop(struct DogObject *dog, s32 stopKind) {

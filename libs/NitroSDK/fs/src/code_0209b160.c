@@ -13,6 +13,7 @@
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
 
 struct SceneHandlers gKennelTopSceneHandlers = {0,
                                                 'Ptl-',
@@ -97,7 +98,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
             rect = FindRectAtPoint(2, touchX, touchY);
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             switch (rect) {

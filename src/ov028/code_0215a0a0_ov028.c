@@ -314,7 +314,8 @@ s32 RunJoyTest(void) {
         DrawView3d(gJoyTestView3d->mView3d);
         UpdateJoyTestState();
         UpdateJoyTestTransfer();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 &&
+            (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
@@ -394,7 +395,7 @@ void UpdateJoyTestExchange(void) {
     if (gJoyTestStep == JOY_TEST_STEP_DONE) {
         return;
     }
-    if ((u16) (gKeyState.mPressed & 2) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_B) != 0) {
         SetJoyTestState(JOY_TEST_STATE_CANCELED);
         return;
     }
@@ -408,12 +409,12 @@ void UpdateJoyTestExchange(void) {
 void UpdateJoyTestState(void) {
     switch (gJoyTestState) {
         case JOY_TEST_STATE_OFF:
-            if (IsJoyTestWirelessStopped() && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsJoyTestWirelessStopped() && (u16) (gKeyState.mPressed & KEY_A) != 0) {
                 SetJoyTestState(JOY_TEST_STATE_ON);
             }
             break;
         case JOY_TEST_STATE_ON:
-            if (IsJoyTestWirelessStarted() && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsJoyTestWirelessStarted() && (u16) (gKeyState.mPressed & KEY_A) != 0) {
                 SetJoyTestState(JOY_TEST_STATE_EXCHANGE);
             }
             break;
@@ -422,7 +423,7 @@ void UpdateJoyTestState(void) {
             break;
         case JOY_TEST_STATE_DONE:
             if (GetJoyTestStatus() == JOY_TEST_STATUS_IDLE) {
-                if ((u16) (gKeyState.mPressed & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & KEY_A) != 0) {
                     SetJoyTestState(JOY_TEST_STATE_OFF);
                 }
             } else if (ShouldResetJoyTest()) {
@@ -431,7 +432,7 @@ void UpdateJoyTestState(void) {
             break;
         case JOY_TEST_STATE_CANCELED:
             if (GetJoyTestStatus() == JOY_TEST_STATUS_IDLE) {
-                if ((u16) (gKeyState.mPressed & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & KEY_A) != 0) {
                     SetJoyTestState(JOY_TEST_STATE_OFF);
                 }
             } else if (ShouldResetJoyTest()) {
@@ -439,7 +440,7 @@ void UpdateJoyTestState(void) {
             }
             break;
     }
-    if ((u16) (gKeyState.mPressed & 8) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_START) != 0) {
         gJoyTestState = JOY_TEST_STATE_CANCELED;
         ResetJoyTestTransfer();
     }

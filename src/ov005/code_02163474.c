@@ -209,7 +209,7 @@ void UpdateSpongeItemDrag(struct ItemObject *item) {
         scale2 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex));
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale2);
     }
-    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
     axis = gSpongeState3TiltAxis;
@@ -227,7 +227,7 @@ void UpdateSpongeItemDrag(struct ItemObject *item) {
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
     }
     control = gFieldControl;
-    if ((control->mTouch.mFlags & 1) != 0) {
+    if ((control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         minMove = gSpongeMinStylusMove;
         if (control->mTouchMoveX > minMove || control->mTouchMoveY > minMove) {
             cameraPos = gFieldControl->mCamera->mCamera.mPos;

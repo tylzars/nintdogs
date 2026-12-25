@@ -20,6 +20,9 @@
 #include "ov003/code_02172200.h"
 #define DOG_EMITTER_SLOT_COUNT 7
 
+#define PATH_POINT_CAMERA_MAP_TOOL 1
+#define PATH_POINT_CAMERA_ALL_DOGS 2
+
 static inline BOOL TryDogSubPoseAction_inline(struct DogObject *dog, s32 subPose) {
     BOOL isDoingTrick;
     BOOL handled;
@@ -2229,14 +2232,14 @@ void UpdateDogBringRunOut(struct DogObject *dog) {
                 dog->mStep = nextStep;
                 dog->mStateValue = isPathDone;
                 switch (point->mKind) {
-                    case 1:
+                    case PATH_POINT_CAMERA_MAP_TOOL:
                         viewPart = &GetFieldCamera()->mDogCamera;
                         viewPart->mIsHeld = TRUE;
-                        RequestCameraView(0xf, dog->mDogIndex);
-                        dog->mAbsentFlags |= 1;
+                        RequestCameraView(CAMERA_VIEW_MAP_TOOL_DOG, dog->mDogIndex);
+                        dog->mAbsentFlags |= DOG_FLAG_SKIP_CAMERA;
                         break;
-                    case 2:
-                        RequestCameraView(1, -1);
+                    case PATH_POINT_CAMERA_ALL_DOGS:
+                        RequestCameraView(CAMERA_VIEW_ALL_DOGS, -1);
                         viewPartAfter = &GetFieldCamera()->mDogCamera;
                         viewPartAfter->mIsHeld = isPathDone;
                         break;
@@ -2300,10 +2303,10 @@ void UpdateDogBringRunIn(struct DogObject *dog) {
                 nextStep = dog->mStep + 1;
                 dog->mStep = nextStep;
                 dog->mStateValue = isPathDone;
-                if (point->mKind == 1) {
+                if (point->mKind == PATH_POINT_CAMERA_MAP_TOOL) {
                     viewPart = &GetFieldCamera()->mDogCamera;
                     viewPart->mIsHeld = TRUE;
-                    RequestCameraView(0xf, dog->mDogIndex);
+                    RequestCameraView(CAMERA_VIEW_MAP_TOOL_DOG, dog->mDogIndex);
                 }
                 if (dog->mStep >= path->mPointCount) {
                     isPathDone = TRUE;
@@ -2319,7 +2322,7 @@ void UpdateDogBringRunIn(struct DogObject *dog) {
         return;
     }
     dog->mFloorHeight = 0;
-    dog->mAbsentFlags &= ~1;
+    dog->mAbsentFlags &= ~DOG_FLAG_SKIP_CAMERA;
     dog->mCollisionMask |= 0x10;
     ClearDogAction(dog);
     for (i = 0; i < 3; i++) {
@@ -2336,7 +2339,7 @@ void UpdateDogBringRunIn(struct DogObject *dog) {
     *dogFlags = dog->mAbsentFlags & ~2;
     *dogFlags = dog->mAbsentFlags & ~4;
     ClearBringingDog(dog->mDogIndex);
-    RequestCameraView(1, -1);
+    RequestCameraView(CAMERA_VIEW_ALL_DOGS, -1);
     viewPartAfter = &GetFieldCamera()->mDogCamera;
     viewPartAfter->mIsHeld = FALSE;
     SetDogRoamState(dog);

@@ -63,7 +63,7 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *scene) {
         scene->mMessages = gMessageFiles->mMessages[4];
     }
     messageKeys = gKeyState.mPressed;
-    if ((u16) (messageKeys & 0x40) != 0) {
+    if ((u16) (messageKeys & KEY_UP) != 0) {
         nextMessageId = scene->mMessageId;
         nextFound = -1;
         while (nextFound == -1) {
@@ -98,7 +98,7 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *scene) {
         scene->mMessageId = nextMessageId;
         scene->mVariantIndex = 0;
         scene->mIsPaging = FALSE;
-    } else if ((u16) (messageKeys & 0x80) != 0) {
+    } else if ((u16) (messageKeys & KEY_DOWN) != 0) {
         prevMessageId = scene->mMessageId;
         prevFound = -1;
         while (prevFound == -1) {
@@ -135,7 +135,7 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *scene) {
         scene->mIsPaging = FALSE;
     }
     variantKeys = gKeyState.mPressed;
-    if ((u16) (variantKeys & 0x10) != 0) {
+    if ((u16) (variantKeys & KEY_RIGHT) != 0) {
         nextVariantMessageId = scene->mMessageId;
         nextVariant = scene->mVariantIndex;
         nextVariantFound = -1;
@@ -151,7 +151,7 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *scene) {
         scene->mMessageId = nextVariantMessageId;
         scene->mVariantIndex = nextVariant;
         scene->mIsPaging = FALSE;
-    } else if ((u16) (variantKeys & 0x20) != 0) {
+    } else if ((u16) (variantKeys & KEY_LEFT) != 0) {
         prevVariantMessageId = scene->mMessageId;
         prevVariant = scene->mVariantIndex;
         prevVariantFound = -1;
@@ -168,7 +168,7 @@ void UpdateLiveTestSceneMain(struct LiveTestScene *scene) {
         scene->mVariantIndex = prevVariant;
         scene->mIsPaging = FALSE;
     }
-    if ((u16) (gKeyState.mPressed & 1) == 0) {
+    if ((u16) (gKeyState.mPressed & KEY_A) == 0) {
         return;
     }
     text = GetMessageTextById(scene->mMessages, scene->mMessageId, scene->mVariantIndex);

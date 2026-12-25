@@ -60,7 +60,7 @@ void InitTdogItem(struct ItemObject *item, s32 *heap) {
     }
     tdog->mPhysicsParams = GetItemPhysicsParams(0x21);
     ApplyItemPhysicsParams(0x21, item);
-    item->mModelObject.mModelFlags |= 0x10;
+    item->mModelObject.mModelFlags |= MODEL_FLAG_CAMERA_WITH_BASE;
 }
 
 void RemoveTdog(struct ItemObject *item) {

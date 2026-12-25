@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define ITEM_KIND_CAMERA 0x17
+
 struct DogSaveData;
 
 struct ItemSoundWork {

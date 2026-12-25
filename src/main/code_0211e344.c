@@ -357,7 +357,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 PlayCommonSound(0x2f);
                 return;
             }
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 break;
             }
             picked = TRUE;
@@ -483,7 +483,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             editTouchX = gTouchState.mX;
             editTouchY = gTouchState.mY;
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 break;
             }
             editPicked = TRUE;

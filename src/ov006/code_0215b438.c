@@ -84,12 +84,12 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
                 rowIndex = seesawRow->mParam;
                 if (obstacle->mKindIndex == rowIndex) {
                     boardMtx = GetAgilitySeesawMtx((s16) rowIndex);
-                    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+                    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
                         touchPos = &gDogManager->mTouchPos;
                         SetVec3_inline(&boardAxis, boardMtx->mRows[2].x, boardMtx->mRows[2].y, boardMtx->mRows[2].z);
                         VEC_Subtract(&touchPos[1], &dog->mPos, &toTouch);
                         if (touchPos[1].y > 0) {
-                            if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+                            if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
                                 dog->mStateValue += 0xc8;
                             } else {
                                 dog->mStateValue += 0xa;
@@ -146,7 +146,7 @@ void UpdateDogAgilitySeesawCross(struct DogObject *dog) {
         dog->mFaceTargetPos.z = FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * 0xa + dog->mPos.z;
         if (!isTouchAlongBoard && !isTouchAcross) {
             dog->mStateValue -= 0x14;
-            if (dog->mStep > 1 && dog->mStateValue3 == 0 && (gFieldControl->mTouch.mFlags & 1) != 0) {
+            if (dog->mStep > 1 && dog->mStateValue3 == 0 && (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
                 isTouched = TRUE;
             }
         }

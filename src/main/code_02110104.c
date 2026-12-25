@@ -74,7 +74,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
                    item->mMotion.mRotation.mRows[2].z);
     frames = work->mFlightFrames + 1;
     work->mFlightFrames = frames % 0xffff;
-    if ((u16) (gKeyState.mDown & 1) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_A) != 0) {
         level = work->mLiftLevel;
         if (level < 0x3c) {
             work->mLiftLevel = level + 1;
@@ -100,7 +100,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
         steer = 0x29;
     }
     keys = gKeyState.mDown;
-    if ((u16) (keys & 0x40) != 0) {
+    if ((u16) (keys & KEY_UP) != 0) {
         lowerVec = &front;
         AddScaledVec3(-steer, &upAxis, lowerVec, lowerVec);
     } else {
@@ -109,7 +109,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
             front.y = lowY + 0x14;
         }
     }
-    if ((u16) (gKeyState.mDown & 0x80) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
         raiseVec = &front;
         AddScaledVec3(steer, &upAxis, raiseVec, raiseVec);
     } else {
@@ -126,11 +126,11 @@ void UpdateHeliFlight(struct ItemObject *item) {
         front.y = frontY;
         front.z = frontZ;
     }
-    if ((u16) (gKeyState.mDown & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
         minusVec = &front;
         AddScaledVec3(-steer << 1, &side, minusVec, minusVec);
     }
-    if ((u16) (gKeyState.mDown & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
         plusVec = &front;
         AddScaledVec3(steer << 1, &side, plusVec, plusVec);
     }

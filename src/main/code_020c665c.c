@@ -47,9 +47,9 @@ void UpdateMicRecognizer(void) {
     if (timer > 0) {
         recognizer->mInputTimer = timer - 1;
     }
-    if ((u16) (gKeyState.mPressed & 0xc0f) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_MASK_MIC_INPUT_TIMER) != 0) {
         gMicRecognizer->mInputTimer = MIC_INPUT_TIMER_FRAMES;
-    } else if ((gTouchState.mFlags & 2) != 0) {
+    } else if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
         gMicRecognizer->mInputTimer = MIC_INPUT_TIMER_FRAMES;
     }
     recognizer2 = gMicRecognizer;

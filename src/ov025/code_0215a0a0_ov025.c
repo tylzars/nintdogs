@@ -10,6 +10,7 @@
 #include "formatted_print_to_buffer_and_stream.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
+#include "code_0206906c.h"
 
 s16 gSurechigaiTestSendCount;
 s16 gSurechigaiTestState;
@@ -99,7 +100,8 @@ s32 RunSurechigaiTest(void) {
         DrawView3d(*gSurechigaiTestView3d);
         UpdateSurechigaiTestState();
         UpdateBlockP2p();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 &&
+            (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
@@ -199,7 +201,7 @@ void UpdateSurechigaiTestExchange(void) {
     if (gSurechigaiTestStep == SURECHIGAI_TEST_STEP_DONE) {
         return;
     }
-    if ((u16) (gKeyState.mPressed & 2) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_B) != 0) {
         SetSurechigaiTestState(SURECHIGAI_TEST_STATE_CANCELED);
         return;
     }
@@ -218,12 +220,12 @@ BOOL UpdateSurechigaiTestState(void) {
     state = gSurechigaiTestState;
     switch (state) {
         case SURECHIGAI_TEST_STATE_OFF:
-            if (IsBlockP2pHardwareOff() && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsBlockP2pHardwareOff() && (u16) (gKeyState.mPressed & KEY_A) != 0) {
                 SetSurechigaiTestState(SURECHIGAI_TEST_STATE_ON);
             }
             break;
         case SURECHIGAI_TEST_STATE_ON:
-            if (IsBlockP2pHardwareOn() && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsBlockP2pHardwareOn() && (u16) (gKeyState.mPressed & KEY_A) != 0) {
                 SetSurechigaiTestState(SURECHIGAI_TEST_STATE_EXCHANGE);
             }
             break;
@@ -232,7 +234,7 @@ BOOL UpdateSurechigaiTestState(void) {
             break;
         case SURECHIGAI_TEST_STATE_DONE:
             if (GetBlockP2pStatus() == BLOCK_STATUS_HW_ON) {
-                if ((u16) (gKeyState.mPressed & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & KEY_A) != 0) {
                     SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
@@ -244,7 +246,7 @@ BOOL UpdateSurechigaiTestState(void) {
             break;
         case SURECHIGAI_TEST_STATE_CANCELED:
             if (GetBlockP2pStatus() == BLOCK_STATUS_HW_ON) {
-                if ((u16) (gKeyState.mPressed & 1) != 0) {
+                if ((u16) (gKeyState.mPressed & KEY_A) != 0) {
                     SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
@@ -255,7 +257,7 @@ BOOL UpdateSurechigaiTestState(void) {
             }
             break;
     }
-    if ((u16) (gKeyState.mPressed & 8) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_START) != 0) {
         gSurechigaiTestState = SURECHIGAI_TEST_STATE_CANCELED;
         StopBlockP2p();
     }

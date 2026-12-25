@@ -48,7 +48,7 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     s16 x;
     s16 y;
 
-    if (gConsole->mMainTouchEnabled && (gTouchState.mFlags & 2) != 0) {
+    if (gConsole->mMainTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
         x = (s32) gTouchState.mX;
         y = (s32) gTouchState.mY;
         if (FindRectAtPoint(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y)) {

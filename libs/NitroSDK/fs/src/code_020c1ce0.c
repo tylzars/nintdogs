@@ -6,7 +6,7 @@
 #include "code_020c089c.h"
 
 void SetupAllDogsCamera(void *camera) {
-    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
 }
 
@@ -15,7 +15,7 @@ struct DogCamera *NopUpdateAllDogsCamera(struct DogCamera *camera) {
 }
 
 void SetupHotelCamera(void *camera) {
-    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
 }
@@ -27,10 +27,10 @@ void UpdateHotelCamera(struct DogCamera *camera) {
 
     dogIndex = FindNextCameraDog(-1);
     if (dogIndex == -1) {
-        RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (camera->mState == 4) {
+    if (camera->mState == DOG_CAMERA_STATE_SELECTED_DOG) {
         return;
     }
     offset.x = 0x1000;
@@ -39,11 +39,11 @@ void UpdateHotelCamera(struct DogCamera *camera) {
     SetCameraOrbitFromPos(&offset);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
     RequestDogCameraCut(camera);
-    RequestDogCameraState(camera, 4, dogIndex, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_SELECTED_DOG, dogIndex, CAMERA_BLEND_DEFAULT);
 }
 
 void SetupEventDogCamera(struct DogCamera *camera) {
-    RequestDogCameraState(camera, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_SELECTED_DOG, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     camera->mIsHeld = TRUE;
@@ -54,7 +54,7 @@ struct DogCamera *NopUpdateEventDogCamera(struct DogCamera *camera) {
 }
 
 void SetupRandomOrbitCamera(struct DogCamera *camera) {
-    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     camera->mIsHeld = FALSE;
@@ -83,7 +83,7 @@ void UpdateRandomOrbitShot(struct DogCamera *camera) {
     } else {
         SetCameraOrbitHeight(GetCameraOrbitMaxHeight());
     }
-    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
     RequestDogCameraCut(camera);
     shot->mShotTimer = 0x4b0;
 }
@@ -115,7 +115,7 @@ void PrintBathBrushCameraDebug(void *camera, s32 line) {
 }
 
 void InitWalkCamera(struct WalkCamera *camera) {
-    camera->mViewKind = 1;
+    camera->mViewKind = WALK_CAMERA_VIEW_HOLD;
     camera->mView.mPos.x = 0;
     camera->mView.mPos.y = 0x5000;
     camera->mView.mPos.z = 0xa000;
@@ -138,13 +138,13 @@ void UpdateWalkCamera(struct WalkCamera *camera, struct FieldCamera *fieldCamera
     dogIndex = FindNextCameraDog(-1);
     GetDogObject(dogIndex);
     switch (camera->mViewKind) {
-        case 0:
+        case WALK_CAMERA_VIEW_DOG:
             ComputeWalkDogView(&goalView, dogIndex);
             BlendCameraView(&camera->mView, &camera->mView, &goalView, 0x100, 0x100, 0x80);
             break;
-        case 1:
+        case WALK_CAMERA_VIEW_HOLD:
             break;
-        case 2:
+        case WALK_CAMERA_VIEW_DOG_SIZED:
             distance = GetCameraViewDistance() + 0x2000;
             offset.x = 0;
             offset.y = 0x3000;

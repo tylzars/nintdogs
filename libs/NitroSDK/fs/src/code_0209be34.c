@@ -15,6 +15,8 @@
 #include "main/code_0211a420.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
+#include "ov000/code_0215a0a0_ov000.h"
 // which held quantity repeat is running
 #define SHOP_REPEAT_NONE 0
 #define SHOP_REPEAT_ADD_TEN 2
@@ -62,7 +64,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     touchY = gTouchState.mY;
     touchX = gTouchState.mX;
     rect = FindRectAtPoint(2, touchX, touchY);
-    if ((gTouchState.mFlags & 2) == 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
     if (rect == scene->mConfirmRect) {
@@ -143,8 +145,8 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     params = &scene->mShopParams;
     item = FindItem(params->mItemKind, params->mItemId);
     rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-    pressedOrBlocked = gConsole->mSubTouchEnabled && (gTouchState.mFlags & 2) != 0;
-    isHeld = gConsole->mSubTouchEnabled && (gTouchState.mFlags & 2) == 0;
+    pressedOrBlocked = gConsole->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0;
+    isHeld = gConsole->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0;
     changed = 0;
     SetCellVisible(2, 4, FALSE);
     SetCellVisible(2, 5, FALSE);

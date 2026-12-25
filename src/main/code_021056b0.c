@@ -92,7 +92,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
     struct DogSaveData *thirdData;
 
     home->mStatus.mResult = 0;
-    if (gConsole->mSubTouchEnabled && (gTouchState.mFlags & 2) != 0) {
+    if (gConsole->mSubTouchEnabled && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
         touchX = (s32) gTouchState.mX;
         touchY = (s32) gTouchState.mY;
         rectIndex = FindRectAtPoint(2, touchX, touchY);

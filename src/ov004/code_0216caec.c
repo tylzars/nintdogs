@@ -15,6 +15,7 @@
 #include "main/code_020dc7dc.h"
 #include "ov004/code_0216d79c.h"
 #include "code_020748c0.h"
+#include "code_020a6ff8.h"
 
 static inline BOOL TryNormalizeLeadVec3(Vec3 *vec) {
     if (LENGTH_SQUARED(*vec) < gMinNormalizeLengthSquared) {
@@ -73,7 +74,7 @@ void UpdateLead(struct LeadObject *lead) {
         Vec3 holdPlaneNormal = {0, 0, 0x1000};
 
         GetTouchPointOnPlane(touchInput, &lead->mFreeEndPos, &holdPlanePoint, &holdPlaneNormal);
-        if ((gFieldControl->mTouch.mFlags & 1) == 0 || !IsLeadTouchEnabled()) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0 || !IsLeadTouchEnabled()) {
             lead->mIsHeld = FALSE;
         }
     } else if (!lead->mIsHeld) {

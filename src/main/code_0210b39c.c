@@ -252,7 +252,7 @@ void TurnWindUpToyByTouch(struct ItemObject *item) {
     toy = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
     input = gFieldControl;
-    if ((input->mTouch.mFlags & 1) == 0) {
+    if ((input->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         return;
     }
     if (toy->mWindAmount <= 0) {
@@ -343,11 +343,11 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
         BlendMtxRotation(&toy->mEaseStartMtx, &toy->mTargetMtx, &item->mMotion.mRotation, ratio);
     } else {
         penFlags = gFieldControl->mTouch.mFlags;
-        if ((penFlags & 4) != 0 || gItemManager->mFreeItemsRequested) {
+        if ((penFlags & TOUCH_STATE_RELEASED) != 0 || gItemManager->mFreeItemsRequested) {
             RequestItemFree(item);
             return;
         }
-        if ((penFlags & 1) != 0) {
+        if ((penFlags & TOUCH_STATE_DOWN) != 0) {
             prevWindAmount = toy->mWindAmount;
             work = item->mWork;
             GetFieldControl(item->mStatus.mControlIndex);

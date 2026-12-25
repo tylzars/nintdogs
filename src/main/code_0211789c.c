@@ -169,7 +169,7 @@ void UpdateMBoxIdle(struct ItemObject *item) {
     if (control == NULL) {
         return;
     }
-    if ((gFieldControl->mTouch.mFlags & 2) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
     RequestItemDrag(item);
@@ -204,7 +204,7 @@ void UpdateMBoxCrank(struct ItemObject *item) {
     if (control == NULL) {
         return;
     }
-    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         GetFieldControl(item->mStatus.mControlIndex);
         touchAngle = GetMBoxTouchAngle(item->mWork);
         angleDelta = touchAngle - work->mTouchAngle;

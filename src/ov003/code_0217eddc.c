@@ -36,28 +36,32 @@ void UpdateDogLieLeftToUntouchedStand(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 2, DOG_STATE_UNTOUCHED_STAND, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
+    UpdateDogTimedSideMoveState(dog, DOG_FACE_RIGHT_OF_CAMERA, DOG_STATE_UNTOUCHED_STAND, 0x1e, 0x31,
+                                -MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
 void UpdateDogLieRightToUntouchedStand(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 3, DOG_STATE_UNTOUCHED_STAND, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
+    UpdateDogTimedSideMoveState(dog, DOG_FACE_LEFT_OF_CAMERA, DOG_STATE_UNTOUCHED_STAND, 0x1e, 0x31,
+                                MUL_FIXED12_ROUNDED(scale, 0x102));
 }
 
 void UpdateDogLieLeftToUntouchedSit(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 1, DOG_STATE_UNTOUCHED_SIT, 0x14, 0x32, -MUL_FIXED12_ROUNDED(scale, 0xa3));
+    UpdateDogTimedSideMoveState(dog, DOG_FACE_CAMERA, DOG_STATE_UNTOUCHED_SIT, 0x14, 0x32,
+                                -MUL_FIXED12_ROUNDED(scale, 0xa3));
 }
 
 void UpdateDogLieRightToUntouchedSit(struct DogObject *dog) {
     s32 scale;
 
     scale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 1, DOG_STATE_UNTOUCHED_SIT, 0x14, 0x32, MUL_FIXED12_ROUNDED(scale, 0xa3));
+    UpdateDogTimedSideMoveState(dog, DOG_FACE_CAMERA, DOG_STATE_UNTOUCHED_SIT, 0x14, 0x32,
+                                MUL_FIXED12_ROUNDED(scale, 0xa3));
 }
 
 void UpdateDogLieLeftToUntouchedDown(struct DogObject *dog) {

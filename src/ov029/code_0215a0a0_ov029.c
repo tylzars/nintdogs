@@ -14,6 +14,8 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "code_02073acc.h"
+#include "main/code_020dc7dc.h"
+#include "code_0206906c.h"
 
 struct CompeKind5Screen *gCompeKind5Screen;
 
@@ -121,7 +123,7 @@ s32 RunCompeKind5Screen(void) {
         ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
         ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
         UpdateConsole();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

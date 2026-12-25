@@ -98,7 +98,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                 }
                 if (dog->mStep >= 3 && dog->mStep < path->mPointCount - 3) {
                     touchPos = gDogManager->mTouchPos;
-                    if ((gFieldControl->mTouch.mFlags & 1) != 0 &&
+                    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 &&
                         !IsPointInTurnedRect(&touchPos, &placement->mPos, SIN_OF_ANGLE(placement->mRotY),
                                              COS_OF_ANGLE(placement->mRotY), 0xa000, 0x32000)) {
                         dog->mStateValue2 = 1;
@@ -122,7 +122,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                         speed = 0x140;
                         break;
                 }
-                if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+                if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
                     dog->mMoveTargetPos = gDogManager->mTouchPos;
                 }
                 dog->mLookTargetPos = dog->mMoveTargetPos;
@@ -138,7 +138,7 @@ void UpdateDogAgilityBarBWeave(struct DogObject *dog) {
                                          COS_OF_ANGLE(placement->mRotY), 0xf000, 0x32000)) {
                     isOutside = TRUE;
                 }
-                if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+                if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
                     dog->mStateValue++;
                     if (dog->mStateValue > 100) {
                         dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;

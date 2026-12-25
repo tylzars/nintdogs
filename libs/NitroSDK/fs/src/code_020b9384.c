@@ -9,6 +9,9 @@
 #include "itcm/code_01ff8058.h"
 #include "code_020b970c.h"
 
+#define CAMERA_PULL_BACK_REQUESTED (-1)
+#define CAMERA_PULL_BACK_OFF (-2)
+
 s32 gCameraPullBackTimer = -2;
 
 void GetDogCameraOrbitPos(struct DogCamera *camera, Vec3 *pos) {
@@ -16,14 +19,14 @@ void GetDogCameraOrbitPos(struct DogCamera *camera, Vec3 *pos) {
 }
 
 BOOL IsDogCameraEyeLow(struct DogCamera *camera) {
-    if (camera->mState == 0x11 && camera->mView.mPos.y < 0xa000) {
+    if (camera->mState == DOG_CAMERA_STATE_ALL_DOGS_SIZED && camera->mView.mPos.y < 0xa000) {
         return TRUE;
     }
     return FALSE;
 }
 
 BOOL IsDogCameraDogSized(struct DogCamera *camera) {
-    return camera->mState == 0x12;
+    return camera->mState == DOG_CAMERA_STATE_DOG_SIZED;
 }
 
 void SetDogCameraSelectedDog(struct DogCamera *camera, s32 dogIndex) {
@@ -79,53 +82,53 @@ void RequestDogCameraMode(struct DogCamera *camera, s32 mode) {
 
 s32 GetDefaultDogCameraBlend(s32 state) {
     switch (state) {
-        case 0:
-        case 1:
+        case DOG_CAMERA_STATE_NONE:
+        case DOG_CAMERA_STATE_HOLD:
             return CAMERA_BLEND_CUT;
-        case 2:
+        case DOG_CAMERA_STATE_ALL_DOGS:
             return CAMERA_BLEND_SLOW;
-        case 3:
+        case DOG_CAMERA_STATE_DOGS_AND_ITEM:
             return CAMERA_BLEND_SLOW;
-        case 4:
+        case DOG_CAMERA_STATE_SELECTED_DOG:
             return CAMERA_BLEND_MEDIUM;
-        case 5:
+        case DOG_CAMERA_STATE_POSE_MID:
             return CAMERA_BLEND_MEDIUM;
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
-        case 0xc:
-        case 0xd:
-        case 0xe:
-        case 0xf:
+        case DOG_CAMERA_STATE_ACTION_MID:
+        case DOG_CAMERA_STATE_POSE_HIGH:
+        case DOG_CAMERA_STATE_ACTION_HIGH:
+        case DOG_CAMERA_STATE_POSE_TOP:
+        case DOG_CAMERA_STATE_ACTION_TOP:
+        case DOG_CAMERA_STATE_LOW_EYE:
+        case DOG_CAMERA_STATE_ACTION_LOW_EYE:
+        case DOG_CAMERA_STATE_POSE_LOW:
+        case DOG_CAMERA_STATE_ACTION_LOW:
+        case DOG_CAMERA_STATE_HIGHEST_TARGET:
             return CAMERA_BLEND_MEDIUM;
-        case 0x10:
+        case DOG_CAMERA_STATE_FIELD:
             return CAMERA_BLEND_SLOW;
-        case 0x11:
+        case DOG_CAMERA_STATE_ALL_DOGS_SIZED:
             return CAMERA_BLEND_SLOW;
-        case 0x12:
+        case DOG_CAMERA_STATE_DOG_SIZED:
             return CAMERA_BLEND_SLOW;
-        case 0x13:
+        case DOG_CAMERA_STATE_MAP_TOOL_DOG:
             return CAMERA_BLEND_SLOW;
-        case 0x14:
+        case DOG_CAMERA_STATE_FIELD_AT_ENTRY:
             return CAMERA_BLEND_MEDIUM;
-        case 0x15:
+        case DOG_CAMERA_STATE_ITEM:
             return CAMERA_BLEND_SLOW;
-        case 0x16:
+        case DOG_CAMERA_STATE_RANDOM_ITEM:
             return CAMERA_BLEND_MEDIUM;
-        case 0x17:
+        case DOG_CAMERA_STATE_RANDOM_DOG:
             return CAMERA_BLEND_MEDIUM;
-        case 0x18:
+        case DOG_CAMERA_STATE_CIRCLE:
             return CAMERA_BLEND_MEDIUM;
-        case 0x19:
+        case DOG_CAMERA_STATE_DOG_SIZED_WIDE:
             return CAMERA_BLEND_MEDIUM;
-        case 0x1a:
+        case DOG_CAMERA_STATE_DOG_SIZED_NEAR:
             return CAMERA_BLEND_MEDIUM;
-        case 0x1b:
+        case DOG_CAMERA_STATE_ITEM_HEADING:
             return CAMERA_BLEND_MEDIUM;
-        case 0x1c:
+        case DOG_CAMERA_STATE_ITEM_FOLLOW:
             return CAMERA_BLEND_FAST;
         default:
             return CAMERA_BLEND_DEFAULT;
@@ -137,12 +140,12 @@ void ApplyCameraPullBack(struct CameraView *view, void *result) {
     s32 timer;
 
     if (DoesAnyDogSignal1()) {
-        gCameraPullBackTimer = -1;
+        gCameraPullBackTimer = CAMERA_PULL_BACK_REQUESTED;
     }
-    if (gCameraPullBackTimer == -1) {
+    if (gCameraPullBackTimer == CAMERA_PULL_BACK_REQUESTED) {
         gCameraPullBackTimer = 10;
     } else if (gCameraPullBackTimer == 0) {
-        gCameraPullBackTimer = -2;
+        gCameraPullBackTimer = CAMERA_PULL_BACK_OFF;
     } else {
         gCameraPullBackTimer--;
     }

@@ -15,16 +15,16 @@ void NopDogViewerCallback3(void) {}
 
 void UpdateDogViewerCamera(struct OrbitCamera *camera) {
     if (gDogViewer->mViewInputEnabled) {
-        if ((u16) (gKeyState.mDown & 0x40) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
+        if ((u16) (gKeyState.mDown & KEY_UP) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
             camera->mPitch = 0x3f00;
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0 && (camera->mPitch = camera->mPitch - 0x100) == 0xc000) {
+        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0 && (camera->mPitch = camera->mPitch - 0x100) == 0xc000) {
             camera->mPitch = 0xc100;
         }
-        if ((u16) (gKeyState.mDown & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
             camera->mYaw -= 0x200;
         }
-        if ((u16) (gKeyState.mDown & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
             camera->mYaw += 0x200;
         }
     }
@@ -99,16 +99,16 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
     if (gDogViewer->mPaused) {
         repeatKeys = gKeyState.mRepeat;
         frameStep = 0;
-        if ((u16) (repeatKeys & 0x400) != 0) {
+        if ((u16) (repeatKeys & KEY_X) != 0) {
             frameStep = 0x1000;
         }
-        if ((u16) (repeatKeys & 0x800) != 0) {
+        if ((u16) (repeatKeys & KEY_Y) != 0) {
             frameStep = -0x1000;
         }
-        if ((u16) (gKeyState.mPressed & 0x400) != 0) {
+        if ((u16) (gKeyState.mPressed & KEY_X) != 0) {
             SetDogViewerModelSoundAnim(0);
         }
-        if ((u16) (gKeyState.mPressed & 0x800) != 0) {
+        if ((u16) (gKeyState.mPressed & KEY_Y) != 0) {
             SetDogViewerModelSoundAnim(1);
         }
     }

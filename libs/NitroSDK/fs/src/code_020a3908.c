@@ -15,6 +15,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "code_02085c58.h"
+#include "main/code_020dc7dc.h"
 
 u16 gTrickListRowCellIds[4] = {0x16, 9, 0xf, 0};
 
@@ -191,7 +192,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
                 return;
             }
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             scene->mTouchedRow = -1;

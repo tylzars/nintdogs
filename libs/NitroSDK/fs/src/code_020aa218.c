@@ -32,6 +32,7 @@
 #define DISC_FLIGHT_GLIDE 0
 #define DISC_FLIGHT_BOUNCED 1
 #define DISC_FLIGHT_DROPPED 2
+
 const u8 gStringToyJoint01Name[16] = "joint01";
 const u8 gStringToyJoint02Name[16] = "joint02";
 const u8 gStringToyJoint04Name[16] = "joint04";
@@ -121,7 +122,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
             rope->mVelocities[0].x = 0;
             rope->mVelocities[0].y = 0;
             rope->mVelocities[0].z = 0;
-            if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+            if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
                 PlayItemSound(&item->mSound, 5);
             }
         }
@@ -1277,7 +1278,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
     if (gItemManager->mFreeItemsRequested) {
         return RequestItemFree(item);
     }
-    if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         Vec3 sideDir;
         Vec3 upDir;
         Vec3 forwardDir;
@@ -2079,7 +2080,7 @@ void EnterStringToyState(struct ItemObject *item) {
         case 2:
             chain = item->mWork;
             ShowItem(item);
-            item->mModelObject.mModelFlags |= 0x10;
+            item->mModelObject.mModelFlags |= MODEL_FLAG_CAMERA_WITH_BASE;
             GetPosAheadOfCamera(item, &frontPos, 0x8000);
             PlacePointChain(chain, &frontPos);
             chain->mEndsSwapped = FALSE;
@@ -2279,7 +2280,7 @@ void UpdateStringToyDrag(struct ItemObject *item) {
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
-    if ((gFieldControl->mTouch.mFlags & 1) != 0 && !gItemManager->mFreeItemsRequested) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 && !gItemManager->mFreeItemsRequested) {
         return;
     }
     SetDragVelocity(control, touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,

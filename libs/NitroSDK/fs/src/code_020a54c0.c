@@ -8,6 +8,11 @@
 #include "code_020c348c.h"
 #include "main/code_020b89fc.h"
 
+#define FIELD_CAMERA_CONTROL_FREE 2
+#define FIELD_CAMERA_CONTROL_EDITOR 3
+#define FIELD_CAMERA_CONTROL_WALK_MEET 0xa
+#define FIELD_CAMERA_CONTROL_BATH_BRUSH 0xb
+
 struct FieldCamera *gFieldCamera;
 
 void ClearFieldCameraPointers(void) {
@@ -57,11 +62,11 @@ void SetFieldCameraMode(s32 mode) {
             camera->mNextControl = FIELD_CAMERA_CONTROL_WALK;
             break;
         case 0x10:
-            camera->mNextControl = 0xa;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_WALK_MEET;
             break;
         case 0x11:
         case 0x12:
-            camera->mNextControl = 0xb;
+            camera->mNextControl = FIELD_CAMERA_CONTROL_BATH_BRUSH;
             break;
     }
 }
@@ -162,78 +167,79 @@ void RequestCameraView(s32 view, s32 dogIndex) {
     mode = camera->mMode;
     if (mode == 0 || mode == 3 || mode == 4) {
         switch (view) {
-            case 0:
-                dogView = 0x11;
+            case CAMERA_VIEW_ALL_DOGS_SIZED:
+                dogView = DOG_CAMERA_STATE_ALL_DOGS_SIZED;
                 dogIndex = -1;
                 break;
-            case 1:
-                dogView = 2;
+            case CAMERA_VIEW_ALL_DOGS:
+                dogView = DOG_CAMERA_STATE_ALL_DOGS;
                 dogIndex = -1;
                 break;
-            case 2:
-                dogView = 4;
+            case CAMERA_VIEW_SELECTED_DOG:
+                dogView = DOG_CAMERA_STATE_SELECTED_DOG;
                 break;
-            case 3:
-                dogView = 5;
+            case CAMERA_VIEW_POSE_MID:
+                dogView = DOG_CAMERA_STATE_POSE_MID;
                 break;
-            case 4:
-                dogView = 1;
+            case CAMERA_VIEW_HOLD:
+                dogView = DOG_CAMERA_STATE_HOLD;
                 break;
-            case 5:
-                dogView = 6;
+            case CAMERA_VIEW_ACTION_MID:
+                dogView = DOG_CAMERA_STATE_ACTION_MID;
                 break;
-            case 6:
-                dogView = 7;
+            case CAMERA_VIEW_POSE_HIGH:
+                dogView = DOG_CAMERA_STATE_POSE_HIGH;
                 break;
-            case 7:
-                dogView = 8;
+            case CAMERA_VIEW_ACTION_HIGH:
+                dogView = DOG_CAMERA_STATE_ACTION_HIGH;
                 break;
-            case 8:
-                dogView = 9;
+            case CAMERA_VIEW_POSE_TOP:
+                dogView = DOG_CAMERA_STATE_POSE_TOP;
                 break;
-            case 9:
-                dogView = 0xa;
+            case CAMERA_VIEW_ACTION_TOP:
+                dogView = DOG_CAMERA_STATE_ACTION_TOP;
                 break;
-            case 0xa:
-                dogView = 0xb;
+            case CAMERA_VIEW_LOW_EYE:
+                dogView = DOG_CAMERA_STATE_LOW_EYE;
                 break;
-            case 0xb:
-                dogView = 0xc;
+            case CAMERA_VIEW_ACTION_LOW_EYE:
+                dogView = DOG_CAMERA_STATE_ACTION_LOW_EYE;
                 break;
-            case 0xc:
-                dogView = 0xd;
+            case CAMERA_VIEW_POSE_LOW:
+                dogView = DOG_CAMERA_STATE_POSE_LOW;
                 break;
-            case 0xd:
-                dogView = 0xe;
+            case CAMERA_VIEW_ACTION_LOW:
+                dogView = DOG_CAMERA_STATE_ACTION_LOW;
                 break;
-            case 0xe:
-                dogView = 0xf;
+            case CAMERA_VIEW_HIGHEST_TARGET:
+                dogView = DOG_CAMERA_STATE_HIGHEST_TARGET;
                 break;
-            case 0xf:
-                dogView = 0x13;
+            case CAMERA_VIEW_MAP_TOOL_DOG:
+                dogView = DOG_CAMERA_STATE_MAP_TOOL_DOG;
                 break;
         }
         RequestDogCameraState(&camera->mDogCamera, dogView, dogIndex, CAMERA_BLEND_DEFAULT);
-        if (dogView == 0x13 && gFieldCamera->mDogCamera.mState != 0x14) {
+        if (dogView == DOG_CAMERA_STATE_MAP_TOOL_DOG &&
+            gFieldCamera->mDogCamera.mState != DOG_CAMERA_STATE_FIELD_AT_ENTRY) {
             FaceCameraOrbitToMapToolEntry();
             RequestDogCameraCut(&gFieldCamera->mDogCamera);
         }
     } else if (mode == 0xe) {
         switch (view) {
-            case 2:
-            case 3:
+            case CAMERA_VIEW_SELECTED_DOG:
+            case CAMERA_VIEW_POSE_MID:
                 showView = 0;
                 break;
-            case 6:
+            case CAMERA_VIEW_POSE_HIGH:
                 showView = 2;
                 break;
-            case 8:
+            case CAMERA_VIEW_POSE_TOP:
                 showView = 3;
                 break;
-            case 0xa:
+            case CAMERA_VIEW_LOW_EYE:
                 showView = 4;
                 break;
-            case 0xc:
+            case CAMERA_VIEW_POSE_LOW:
                 showView = 1;
                 break;
             default:
@@ -261,10 +267,10 @@ void SetDogCameraViewChoice(s32 choice) {
         default:
             return;
         case 0:
-            RequestDogCameraChoice(&gFieldCamera->mDogCamera, 1);
+            RequestDogCameraChoice(&gFieldCamera->mDogCamera, DOG_CAMERA_CHOICE_DOG);
             return;
         case 1:
-            RequestDogCameraChoice(&gFieldCamera->mDogCamera, 2);
+            RequestDogCameraChoice(&gFieldCamera->mDogCamera, DOG_CAMERA_CHOICE_FIELD);
             return;
     }
 }
@@ -299,15 +305,15 @@ void SetDogShowCameraState(s32 choice) {
 }
 
 void SetWalkCameraDogView(void) {
-    gFieldCamera->mWalkCamera.mViewKind = 0;
+    gFieldCamera->mWalkCamera.mViewKind = WALK_CAMERA_VIEW_DOG;
 }
 
 void HoldWalkCamera(void) {
-    gFieldCamera->mWalkCamera.mViewKind = 1;
+    gFieldCamera->mWalkCamera.mViewKind = WALK_CAMERA_VIEW_HOLD;
 }
 
 void SetWalkCameraDogSizedView(void) {
-    gFieldCamera->mWalkCamera.mViewKind = 2;
+    gFieldCamera->mWalkCamera.mViewKind = WALK_CAMERA_VIEW_DOG_SIZED;
 }
 
 // Switches to the requested control, runs it and updates the camera.
@@ -325,10 +331,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
             case FIELD_CAMERA_CONTROL_DOG:
                 InitDogCamera(&camera->mDogCamera, camera);
                 break;
-            case 2:
+            case FIELD_CAMERA_CONTROL_FREE:
                 InitFreeCamera(&camera->mFreeCamera, camera);
                 break;
-            case 3:
+            case FIELD_CAMERA_CONTROL_EDITOR:
                 InitCameraEditor(camera->mCameraEditor, camera);
                 break;
             case FIELD_CAMERA_CONTROL_TITLE:
@@ -349,10 +355,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
             case FIELD_CAMERA_CONTROL_WALK:
                 InitWalkCamera(&camera->mWalkCamera, camera);
                 break;
-            case 0xa:
+            case FIELD_CAMERA_CONTROL_WALK_MEET:
                 NopInitWalkMeetCamera(camera->mWalkMeetCamera, camera);
                 break;
-            case 0xb:
+            case FIELD_CAMERA_CONTROL_BATH_BRUSH:
                 NopInitBathBrushCamera(camera->mBathBrushCamera, camera);
                 break;
         }
@@ -362,10 +368,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
         case FIELD_CAMERA_CONTROL_DOG:
             UpdateDogCamera(&camera->mDogCamera, camera);
             break;
-        case 2:
+        case FIELD_CAMERA_CONTROL_FREE:
             UpdateFreeCamera(&camera->mFreeCamera, camera);
             break;
-        case 3:
+        case FIELD_CAMERA_CONTROL_EDITOR:
             UpdateCameraEditor(camera->mCameraEditor, camera);
             break;
         case FIELD_CAMERA_CONTROL_TITLE:
@@ -386,10 +392,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
         case FIELD_CAMERA_CONTROL_WALK:
             UpdateWalkCamera(&camera->mWalkCamera, camera);
             break;
-        case 0xa:
+        case FIELD_CAMERA_CONTROL_WALK_MEET:
             UpdateWalkMeetCamera(camera->mWalkMeetCamera, camera);
             break;
-        case 0xb:
+        case FIELD_CAMERA_CONTROL_BATH_BRUSH:
             UpdateBathBrushCamera(camera->mBathBrushCamera, camera);
             break;
     }
@@ -406,10 +412,10 @@ void PrintFieldCameraDebug(void) {
         case FIELD_CAMERA_CONTROL_DOG:
             PrintDogCameraDebug(&camera->mDogCamera, 4);
             return;
-        case 2:
+        case FIELD_CAMERA_CONTROL_FREE:
             NopPrintFreeCameraDebug(&camera->mFreeCamera, 4);
             return;
-        case 3:
+        case FIELD_CAMERA_CONTROL_EDITOR:
             PrintCameraEditorDebug(camera->mCameraEditor, 4);
             return;
         case FIELD_CAMERA_CONTROL_TITLE:
@@ -430,10 +436,10 @@ void PrintFieldCameraDebug(void) {
         case FIELD_CAMERA_CONTROL_WALK:
             PrintWalkCameraDebug(&camera->mWalkCamera, 4);
             return;
-        case 0xa:
+        case FIELD_CAMERA_CONTROL_WALK_MEET:
             PrintWalkMeetCameraDebug(camera->mWalkMeetCamera, 4);
             return;
-        case 0xb:
+        case FIELD_CAMERA_CONTROL_BATH_BRUSH:
             PrintBathBrushCameraDebug(camera->mBathBrushCamera, 4);
             return;
         case 0:

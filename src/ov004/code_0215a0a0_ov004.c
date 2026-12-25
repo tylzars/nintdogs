@@ -699,7 +699,7 @@ void RewindWalkRouteStep(void) {
             }
         }
     }
-    if ((gTouchState.mFlags & 1) == 0 && MoveWalkMapPageToRoute(TRUE)) {
+    if ((gTouchState.mFlags & TOUCH_STATE_DOWN) == 0 && MoveWalkMapPageToRoute(TRUE)) {
         map5 = gWalkMap;
         column = map5->mPageCol;
         scrollGoal = &map5->mScrollGoalX;
@@ -1252,7 +1252,7 @@ BOOL MoveWalkMapPageByKeys(void) {
 
     changed = FALSE;
     keys = gKeyState.mDown;
-    if ((u16) (keys & 0x20) != 0 || (u16) (keys & 0x800) != 0) {
+    if ((u16) (keys & KEY_LEFT) != 0 || (u16) (keys & KEY_Y) != 0) {
         map = gWalkMap;
         column = map->mPageCol;
         if (column != 0) {
@@ -1261,7 +1261,7 @@ BOOL MoveWalkMapPageByKeys(void) {
         }
     }
     keys2 = gKeyState.mDown;
-    if ((u16) (keys2 & 0x10) != 0 || (u16) (keys2 & 1) != 0) {
+    if ((u16) (keys2 & KEY_RIGHT) != 0 || (u16) (keys2 & KEY_A) != 0) {
         map2 = gWalkMap;
         column2 = map2->mPageCol;
         if (column2 < 2) {
@@ -1270,7 +1270,7 @@ BOOL MoveWalkMapPageByKeys(void) {
         }
     }
     keys3 = gKeyState.mDown;
-    if ((u16) (keys3 & 0x40) != 0 || (u16) (keys3 & 0x400) != 0) {
+    if ((u16) (keys3 & KEY_UP) != 0 || (u16) (keys3 & KEY_X) != 0) {
         map3 = gWalkMap;
         row = map3->mPageRow;
         if (row != 0) {
@@ -1279,7 +1279,7 @@ BOOL MoveWalkMapPageByKeys(void) {
         }
     }
     keys4 = gKeyState.mDown;
-    if ((u16) (keys4 & 0x80) == 0 && (u16) (keys4 & 2) == 0) {
+    if ((u16) (keys4 & KEY_DOWN) == 0 && (u16) (keys4 & KEY_B) == 0) {
         return changed;
     }
     map4 = gWalkMap;
@@ -1747,25 +1747,25 @@ void UpdateWalkRouteDraw(void) {
     if (gWalkMap->mResetButtonTimer != 0) {
         return;
     }
-    if (touch->mFlags & 1) {
+    if (touch->mFlags & TOUCH_STATE_DOWN) {
         button = RectTableFindContaining(gWalkMap->mRects, touchX, touchY);
     }
-    if ((touch->mFlags & 2) && button == 0) {
+    if ((touch->mFlags & TOUCH_STATE_PRESSED) && button == 0) {
         ResetWalkRoute();
         gWalkMap->mResetButtonTimer = 20;
         PlayAreaSound(2);
         return;
     }
-    if ((touch->mFlags & 2) && button == 1) {
+    if ((touch->mFlags & TOUCH_STATE_PRESSED) && button == 1) {
         gWalkMap->mEvent = 0;
         gWalkMap->mQuitButtonTimer = 20;
         PlayCommonSound(4);
         return;
     }
-    if (touch->mFlags & 1) {
+    if (touch->mFlags & TOUCH_STATE_DOWN) {
         tileX = (touchX + gWalkMap->mRoute->mScrollX) >> 3;
         tileY = (touchY + gWalkMap->mRoute->mScrollY) >> 3;
-        if (!(touch->mFlags & 2)) {
+        if (!(touch->mFlags & TOUCH_STATE_PRESSED)) {
             tempX = touchX & 7;
             if (tempX <= 1 && tileX == gWalkMap->mRoute->mTileX + 1) {
                 tileX = gWalkMap->mRoute->mTileX;
@@ -1785,14 +1785,14 @@ void UpdateWalkRouteDraw(void) {
     if (tileX - (gWalkMap->mRoute->mScrollX >> 3) < 2) {
         tileX = (gWalkMap->mRoute->mScrollX >> 3) + 2;
     }
-    if (touch->mFlags & 2) {
+    if (touch->mFlags & TOUCH_STATE_PRESSED) {
         tempX = GetAbsValue_inline(tileX - gWalkMap->mRoute->mTileX);
         tempY = GetAbsValue_inline(tileY - gWalkMap->mRoute->mTileY);
         if (tempX <= 1 && tempY <= 1) {
             gWalkMap->mIsDrawing = TRUE;
         }
     }
-    if (!(touch->mFlags & 1)) {
+    if (!(touch->mFlags & TOUCH_STATE_DOWN)) {
         if (gWalkMap->mIsDrawing) {
             gWalkMap->mIsPageLocked = FALSE;
         }
@@ -1812,11 +1812,11 @@ void UpdateWalkRouteDraw(void) {
     if (gWalkMap->mRewindTimer > 0) {
         gWalkMap->mRewindTimer--;
     }
-    if (!(touch->mFlags & 1)) {
+    if (!(touch->mFlags & TOUCH_STATE_DOWN)) {
         gWalkMap->mRewindTimer = 0;
     }
     if (tileX != -1 && tileY != -1 && !gWalkMap->mIsDrawing) {
-        if (((touch->mFlags & 2) || gWalkMap->mIsRewinding) && gWalkMap->mRewindTimer == 0) {
+        if (((touch->mFlags & TOUCH_STATE_PRESSED) || gWalkMap->mIsRewinding) && gWalkMap->mRewindTimer == 0) {
             countOrAtEdge = gWalkMap->mRoute->mStepCount;
             if (countOrAtEdge > 0) {
                 onStep = FALSE;
@@ -1853,7 +1853,7 @@ void UpdateWalkRouteDraw(void) {
                 }
             }
         }
-        if ((touch->mFlags & 1) && gWalkMap->mIsRewinding) {
+        if ((touch->mFlags & TOUCH_STATE_DOWN) && gWalkMap->mIsRewinding) {
             return;
         }
         if (gWalkMap->mIsRewinding) {
@@ -1866,13 +1866,13 @@ void UpdateWalkRouteDraw(void) {
         }
         gWalkMap->mIsRewinding = FALSE;
     }
-    if (!(touch->mFlags & 1) && !gWalkMap->mIsPageLocked) {
+    if (!(touch->mFlags & TOUCH_STATE_DOWN) && !gWalkMap->mIsPageLocked) {
         changed = MoveWalkMapPageToRoute(TRUE);
         if (changed) {
             gWalkMap->mIsPageLocked = FALSE;
         }
     }
-    if (!changed && !gWalkMap->mIsDrawing && !gWalkMap->mIsRewinding && (touch->mFlags & 2)) {
+    if (!changed && !gWalkMap->mIsDrawing && !gWalkMap->mIsRewinding && (touch->mFlags & TOUCH_STATE_PRESSED)) {
         tempX = touchX >> 3;
         tempY = touchY >> 3;
         countOrAtEdge = 0;

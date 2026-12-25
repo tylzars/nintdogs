@@ -15,6 +15,8 @@
 #include "code_02067ef8.h"
 #include "code_02066fe4.h"
 #include "sin_cos_table.h"
+#include "code_020a6ff8.h"
+#include "code_0206906c.h"
 
 #define TEST_HOOP_RIM_POINT_COUNT 0x10
 #define TEST_HOOP_RIM_RADIUS 0x1405
@@ -29,6 +31,7 @@
 // turn at which a falling domino lies flat, one for each way
 #define TEST_DOMINO_FLAT_ANGLE 0x4000
 #define TEST_DOMINO_FLAT_ANGLE_BACK 0xc000
+
 struct TestRoomObjects *GetTestRoomObjects(void) {
     return &gTestRoomObjects;
 }
@@ -259,7 +262,7 @@ void RunTestRoom(void) {
     while (running != 0) {
         PrepareDisplayFrame();
         DrawView3d(gTestRoom->mView3d);
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

@@ -10,6 +10,7 @@
 #include "main/code_020fda08.h"
 #include "main/data_02146408.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
 
 struct SceneHandlers gItemGroupSceneHandlers = {0,
                                                 'Grp@',
@@ -117,7 +118,7 @@ void UpdateItemGroupSceneMain(struct ItemGroupScene *work) {
             touchY = gTouchState.mY;
             touchX = gTouchState.mX;
             rect = FindRectAtPoint(2, touchX, touchY);
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             switch (rect) {

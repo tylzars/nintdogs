@@ -106,11 +106,11 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
         fovCos = camera->mFovCos;
     }
     control->mSelectedDogIndex = GetSelectedDogIndex();
-    isDown = (gTouchState.mFlags & 1) != 0;
+    isDown = (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0;
     control->mTouchDown = isDown;
-    isPressed = (gTouchState.mFlags & 2) != 0;
+    isPressed = (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0;
     control->mTouchPressed = isPressed;
-    isReleased = (gTouchState.mFlags & 4) != 0;
+    isReleased = (gTouchState.mFlags & TOUCH_STATE_RELEASED) != 0;
     control->mTouchReleased = isReleased;
     if (control->mTouchDown) {
         touch = &gTouchState;
@@ -159,7 +159,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     touchPosBack = &control->mTouchPoint;
     AddScaledVec3(-depth, &backDir, touchPosBack, touchPosBack);
     isKeyPressed = FALSE;
-    if ((u16) (gKeyState.mPressed & 1) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_A) != 0) {
         prevKind = control->mItemKind;
         switch (prevKind) {
             case TEST_ITEM_BALL:
@@ -261,7 +261,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                     SetTestItemState(domino, 0);
                 }
             }
-            if ((u16) (gKeyState.mPressed & 0x400) != 0) {
+            if ((u16) (gKeyState.mPressed & KEY_X) != 0) {
                 control->mDominoMode++;
             }
             mode = control->mDominoMode;
@@ -295,9 +295,9 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                                       &planeNormal);
             }
             heldKeys = gKeyState.mDown;
-            if ((u16) (heldKeys & 0x40) != 0) {
+            if ((u16) (heldKeys & KEY_UP) != 0) {
                 control->mCameraAngleX -= 0x100;
-            } else if ((u16) (heldKeys & 0x80) != 0) {
+            } else if ((u16) (heldKeys & KEY_DOWN) != 0) {
                 control->mCameraAngleX += 0x100;
             }
             angleX = control->mCameraAngleX;
@@ -309,9 +309,9 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 control->mCameraAngleX = 0xf800;
             }
             turnKeys = gKeyState.mDown;
-            if ((u16) (turnKeys & 0x20) != 0) {
+            if ((u16) (turnKeys & KEY_LEFT) != 0) {
                 control->mCameraAngleY -= 0x100;
-            } else if ((u16) (turnKeys & 0x10) != 0) {
+            } else if ((u16) (turnKeys & KEY_RIGHT) != 0) {
                 control->mCameraAngleY += 0x100;
             }
             MTX_Identity43_(&mtx);

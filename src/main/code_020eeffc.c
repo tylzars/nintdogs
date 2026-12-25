@@ -8,6 +8,7 @@
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
 
 u16 gMapButtonCells4[2] = {4, 0xffff};
 u16 gMapButtonCells1[2] = {1, 0xffff};
@@ -138,7 +139,7 @@ void UpdateMapSceneMain(struct MenuScene *work) {
         DisableButton(&work->mButton3);
         DisableButton(&work->mButton4);
     } else if (gConsole->mSubTouchEnabled) {
-        if ((gTouchState.mFlags & 2) != 0) {
+        if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
             touchX = NarrowToS16(gTouchState.mX);
             touchY = NarrowToS16(gTouchState.mY);
             switch (FindRectAtPoint(2, touchX, touchY)) {

@@ -115,7 +115,7 @@ void UpdateDogWalkToViewSpotState(struct DogObject *dog) {
         dog->mStep = 1;
         camera = &GetFieldCamera()->mDogCamera;
         camera->mIsHeld = TRUE;
-        RequestCameraView(0, -1);
+        RequestCameraView(CAMERA_VIEW_ALL_DOGS_SIZED, -1);
     }
     if (!isKindReplaced) {
         SetDogBaseAnimByCondition(dog);
@@ -1340,7 +1340,7 @@ void UpdateDogFaceOrLungeState(struct DogObject *dog, s32 firstLungeFrame, s32 l
     dog->mCounters.mTouchMoveLevel = 0;
     if (dog->mKind == 1) {
         dog->mLookMode = DOG_LOOK_AHEAD_FAST;
-    } else if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+    } else if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         dog->mLookMode = *(s8 *) &touchLookMode;
     } else {
         dog->mLookMode = *(s8 *) &idleLookMode;
@@ -1675,7 +1675,7 @@ void UpdateDogUpAMouthB(struct DogObject *dog) {
             SetDogTurnMotionA0(dog);
             return;
         case DOG_WINK_D:
-            if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+            if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
                 dog->mStep = 0;
             } else {
                 dog->mStep++;
@@ -1688,7 +1688,7 @@ void UpdateDogUpAMouthB(struct DogObject *dog) {
             SetDogTurnMotionA0(dog);
             return;
         case DOG_WINK_A_HOLD_EARLY:
-            if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+            if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
                 roll = PickRandomBelow_inline(0xc8);
                 if (roll != 0) {
                     if (roll == 1) {
@@ -1834,7 +1834,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
     dog->mStep = 0;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && dog->mDogIndex == GetSelectedDogIndex() &&
         dog->mDogIndex == GetFocusDogIndex()) {
-        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             AddDogStat(dog, 1, 5);
         } else {
             AddDogStat(dog, 1, -0x32);
@@ -1869,7 +1869,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
         }
         if (IsDogDoingTrick(dog, 0x25)) {
             if (IsSelectedOrFocusDog(dog)) {
-                RequestCameraView(8, dog->mDogIndex);
+                RequestCameraView(CAMERA_VIEW_POSE_TOP, dog->mDogIndex);
                 SetDogCameraHoldByFocus(dog);
             }
         } else if (checkPenPos) {
@@ -1880,10 +1880,10 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
                 penX = control->mTouchOffsetX;
                 if (penX > -0x46 && penX < 0x46 && control->mTouchOffsetY > 0x4b) {
                     if (IsSelectedOrFocusDog(dog)) {
-                        RequestCameraView(0xe, dog->mDogIndex);
+                        RequestCameraView(CAMERA_VIEW_HIGHEST_TARGET, dog->mDogIndex);
                         SetDogCameraHoldByFocus(dog);
                     }
-                    isPenInZone = (gFieldControl->mTouch.mFlags & 1) != 0;
+                    isPenInZone = (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0;
                 } else if (control->mTouchOffsetY < -0xa) {
                     RequestDogPoseCamera(dog, DOG_POSE_STAND);
                 }
@@ -2063,7 +2063,7 @@ BOOL UpdateDogLookAtTouch(struct DogObject *dog) {
         GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &zAxis);
         lookScale = GetDogScale(dog);
         dog->mLookTargetPos.y += MUL_FIXED12_ROUNDED(lookScale, 0x802);
-        if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
             dog->mLookBlend = 0;
             dog->mTwistBlend = 0;
         }
@@ -2118,7 +2118,7 @@ void UpdateDogIdleHopOrDig(struct DogObject *dog) {
     isAnimDone = FALSE;
     isTouching = UpdateDogLookAtTouch(dog);
     control = gFieldControl;
-    isPenDown = (control->mTouch.mFlags & 1) != 0;
+    isPenDown = (control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0;
     if (isPenDown) {
         isPenYPositive = control->mTouchOffsetY > 0;
         dog->mStateValue = isPenYPositive;
@@ -2448,7 +2448,7 @@ void UpdateDogIdleThreaten(struct DogObject *dog) {
         GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &zAxis);
         lookScale = GetDogScale(dog);
         dog->mLookTargetPos.y += MUL_FIXED12_ROUNDED(lookScale, 0x802);
-        if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
             dog->mLookBlend = 0;
             dog->mTwistBlend = 0;
         }
@@ -2471,7 +2471,7 @@ void UpdateDogIdleThreaten(struct DogObject *dog) {
                IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos,
                                MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x802))) {
         if (IsSelectedOrFocusDog(dog)) {
-            RequestCameraView(4, dog->mDogIndex);
+            RequestCameraView(CAMERA_VIEW_HOLD, dog->mDogIndex);
             SetDogCameraHoldByFocus(dog);
         }
         dog->mStateCounter2 = 0;
@@ -2548,7 +2548,7 @@ void UpdateDogIdleSmellTouch(struct DogObject *dog) {
     }
     dog->mLookTargetPos = touchPos;
     control = gFieldControl;
-    if ((control->mTouch.mFlags & 1) != 0) {
+    if ((control->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         penY = control->mTouchOffsetY;
         waitRange = 0x12c;
         if (penY > 0x14) {
@@ -2650,7 +2650,7 @@ void UpdateDogIdleWaitTouchThenBite(struct DogObject *dog) {
     } else if (dog->mDogIndex == GetSelectedDogIndex() && dog->mDogIndex == GetFocusDogIndex() &&
                IsDogAnimFrameAtLeast(dog, 0x1e)) {
         if (IsSelectedOrFocusDog(dog)) {
-            RequestCameraView(4, dog->mDogIndex);
+            RequestCameraView(CAMERA_VIEW_HOLD, dog->mDogIndex);
             SetDogCameraHoldByFocus(dog);
         }
         dog->mStateCounter2 = 0;
@@ -3216,7 +3216,7 @@ BOOL UpdateDogCloseUpState(struct DogObject *dog) {
         EndDogCloseUpState_inline(dog);
         return TRUE;
     }
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         EndDogCloseUpState_inline(dog);
         return TRUE;
     }

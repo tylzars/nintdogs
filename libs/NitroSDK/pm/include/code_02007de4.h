@@ -3,6 +3,8 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_020ca3a8.h"
 
+#define MAP_GROUP_CAMERA_VIEWS 0xf
+
 struct ParticleEmitter;
 struct DogObject;
 

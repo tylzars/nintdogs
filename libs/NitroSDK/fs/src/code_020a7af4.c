@@ -373,20 +373,20 @@ void UpdateCameraOrbit(void) {
     mode = orbit->mMode;
     switch (mode) {
         case CAMERA_ORBIT_MODE_INPUT:
-            if ((u16) (gKeyState.mDown & 0x20) != 0) {
+            if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
                 orbit->mYaw -= 0x100;
             }
-            if ((u16) (gKeyState.mDown & 0x10) != 0) {
+            if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
                 orbit->mYaw += 0x100;
             }
-            if ((u16) (gKeyState.mDown & 0x80) != 0) {
+            if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
                 orbit->mHeight -= 0x400;
                 lowLimit = gCameraOrbitMinHeight;
                 if (orbit->mHeight < lowLimit) {
                     orbit->mHeight = lowLimit;
                 }
             }
-            if ((u16) (gKeyState.mDown & 0x40) != 0) {
+            if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
                 orbit->mHeight += 0x400;
                 highLimit = gCameraOrbitMaxHeight;
                 if (orbit->mHeight > highLimit) {

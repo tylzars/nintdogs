@@ -12,10 +12,11 @@
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     struct DogCamera *camera;
 
-    if ((gFieldControl->mTouch.mFlags & 2) != 0 && !IsDogTrickTeachable() && GetTrickLessonResult() == 0 && !skipTaps) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 && !IsDogTrickTeachable() &&
+        GetTrickLessonResult() == 0 && !skipTaps) {
         dog->mTapCount++;
     }
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
         if (dog->mCounters.mNoTouchFrames > 0x3c) {
             dog->mTapCount = 0;
@@ -42,7 +43,7 @@ void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     if (!IsSelectedOrFocusDog(dog)) {
         return;
     }
-    RequestCameraView(1, -1);
+    RequestCameraView(CAMERA_VIEW_ALL_DOGS, -1);
     camera = &GetFieldCamera()->mDogCamera;
     camera->mIsHeld = FALSE;
 }

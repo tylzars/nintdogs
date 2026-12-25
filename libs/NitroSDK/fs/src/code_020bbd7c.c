@@ -89,7 +89,7 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
                 RequestItemCategoryCamera(camera);
                 break;
             case DOG_CAMERA_MODE3_DOGS:
-                RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+                RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
                 break;
         }
     }
@@ -104,7 +104,7 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
             break;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        RequestDogCameraMode(camera, 1);
+        RequestDogCameraMode(camera, DOG_CAMERA_MODE_DEFAULT);
     }
 }
 
@@ -137,18 +137,18 @@ void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, 
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
     if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
-        RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
     if (upDogIndex != -1) {
         if (upDogIndex != item->mStatus.mHolderIndex) {
             return;
         }
-        RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
     if (IsItemJustLetGo_inline(item) || IsOtherItemViewChange_inline(item)) {
-        RequestDogCameraState(camera, 0x15, -1, blend);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, blend);
         gItemStateCameraHoldTimer = (s16) holdFrames;
         return;
     }
@@ -168,18 +168,18 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
     upDogIndex = GetUpStateDogIndex();
     if ((u16) (s16) (item->mStatus.mState - 2) <= 1) {
         gItemCategory6CameraHold[1] = 0;
-        RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
     if (item->mStatus.mState == 6) {
         holderIndex = item->mStatus.mHolderIndex;
         if (gItemCategory6CameraHold[1] != 0) {
-            RequestDogCameraState(camera, 0x1a, holderIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED_NEAR, holderIndex, CAMERA_BLEND_DEFAULT);
             return;
         }
         GetFieldControl(0);
         if (holderIndex != -1) {
-            RequestDogCameraState(camera, 0x19, holderIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED_WIDE, holderIndex, CAMERA_BLEND_DEFAULT);
         }
         if (gFieldControl->mTouchMoveY <= 8) {
             return;
@@ -193,17 +193,17 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
         if (upDogIndex != item->mStatus.mHolderIndex) {
             return;
         }
-        RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_DOG_SIZED, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
     if (IsItemJustLetGo_inline(item) || IsOtherItemViewChange_inline(item)) {
-        RequestDogCameraState(camera, 0x15, -1, blend);
+        RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, blend);
         gItemCategory6CameraHold[0] = (s16) holdFrames;
         return;
     }
     if (--gItemCategory6CameraHold[0] > 0) {
         return;
     }
-    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraState(camera, DOG_CAMERA_STATE_ALL_DOGS, -1, CAMERA_BLEND_DEFAULT);
     gItemCategory6CameraHold[0] = -1;
 }

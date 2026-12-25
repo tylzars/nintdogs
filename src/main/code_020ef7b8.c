@@ -61,7 +61,7 @@ void PressMainMenuButtons(struct MenuScene *scene) {
     if (!gConsole->mSubTouchEnabled) {
         return;
     }
-    if ((gTouchState.mFlags & 2) == 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
     touchX = (s32) gTouchState.mX;

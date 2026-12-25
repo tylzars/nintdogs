@@ -11,7 +11,7 @@ void UpdateDogStandToUntouchedLieLeft(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 2, DOG_STATE_UNTOUCHED_LIE_LEFT, 0x1e, 0x31,
+    UpdateDogTimedSideMoveState(dog, DOG_FACE_RIGHT_OF_CAMERA, DOG_STATE_UNTOUCHED_LIE_LEFT, 0x1e, 0x31,
                                 MUL_FIXED12_ROUNDED(moveScale, 0x102));
 }
 
@@ -19,7 +19,7 @@ void UpdateDogStandToUntouchedLieRight(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
-    UpdateDogTimedSideMoveState(dog, 3, DOG_STATE_UNTOUCHED_LIE_RIGHT, 0x1e, 0x31,
+    UpdateDogTimedSideMoveState(dog, DOG_FACE_LEFT_OF_CAMERA, DOG_STATE_UNTOUCHED_LIE_RIGHT, 0x1e, 0x31,
                                 -MUL_FIXED12_ROUNDED(moveScale, 0x102));
 }
 

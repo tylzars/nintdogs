@@ -69,7 +69,7 @@ s32 UpdateField(void) {
     if ((gScreenSwap->mFlags & 1) != 0) {
         DrawSubScreenCaptureObjs();
     }
-    keyBits = gKeyState.mPressed & 4;
+    keyBits = gKeyState.mPressed & KEY_SELECT;
     if (keyBits == 0) {
         return keyBits;
     }

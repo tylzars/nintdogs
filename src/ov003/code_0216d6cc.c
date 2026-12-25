@@ -293,7 +293,7 @@ void EnterDogCatchHopH(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_TWIST;
     SetDogDashMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchJumpASlow(struct DogObject *dog) {
@@ -303,7 +303,7 @@ void EnterDogCatchJumpASlow(struct DogObject *dog) {
     dog->mIsDecayForced = TRUE;
     SetDogWalkMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchJumpA(struct DogObject *dog) {
@@ -313,7 +313,7 @@ void EnterDogCatchJumpA(struct DogObject *dog) {
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchJumpDSlow(struct DogObject *dog) {
@@ -323,7 +323,7 @@ void EnterDogCatchJumpDSlow(struct DogObject *dog) {
     dog->mIsDecayForced = TRUE;
     SetDogWalkMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchJumpD(struct DogObject *dog) {
@@ -333,7 +333,7 @@ void EnterDogCatchJumpD(struct DogObject *dog) {
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchJumpESlow(struct DogObject *dog) {
@@ -343,7 +343,7 @@ void EnterDogCatchJumpESlow(struct DogObject *dog) {
     dog->mIsDecayForced = TRUE;
     SetDogWalkMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchJumpE(struct DogObject *dog) {
@@ -353,7 +353,7 @@ void EnterDogCatchJumpE(struct DogObject *dog) {
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchJumpJ(struct DogObject *dog) {
@@ -363,7 +363,7 @@ void EnterDogCatchJumpJ(struct DogObject *dog) {
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchHopC(struct DogObject *dog) {
@@ -371,7 +371,7 @@ void EnterDogCatchHopC(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT_FAST;
     SetDogHopCMotion(dog);
     SetDogCollision200Priority1(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchHopG(struct DogObject *dog) {
@@ -379,7 +379,7 @@ void EnterDogCatchHopG(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion2(dog);
     SetDogCollision200Priority2(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchHopA(struct DogObject *dog) {
@@ -387,7 +387,7 @@ void EnterDogCatchHopA(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion2(dog);
     SetDogCollision200Priority2(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchHopD(struct DogObject *dog) {
@@ -395,7 +395,7 @@ void EnterDogCatchHopD(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion2(dog);
     SetDogWideCollisionPriority2(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchHopLeft(struct DogObject *dog) {
@@ -403,7 +403,7 @@ void EnterDogCatchHopLeft(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_NO_TWIST;
     SetDogTurnMotion2(dog);
     SetDogCollision200Priority2(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }
 
 void EnterDogCatchHopRight(struct DogObject *dog) {
@@ -411,5 +411,5 @@ void EnterDogCatchHopRight(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_NO_TWIST;
     SetDogTurnMotion2(dog);
     SetDogCollision200Priority2(dog);
-    dog->mNextSignal = 2;
+    dog->mNextSignal = DOG_SIGNAL_CAMERA_SHOT;
 }

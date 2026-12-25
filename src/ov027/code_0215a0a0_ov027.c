@@ -15,6 +15,7 @@
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d21e4.h"
+#include "code_0206906c.h"
 
 const struct TextAnchor gCompeTextSpecX = {0x80};
 const struct TextAnchor gCompeTextSpecY = {0xa};
@@ -150,7 +151,7 @@ s32 RunCompeTextScreen(void) {
             DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
                                        GetMessageTextById(gMessageFiles->mMessages[9], 0x27d8, 0), 1, 0);
         }
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

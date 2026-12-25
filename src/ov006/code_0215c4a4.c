@@ -135,14 +135,14 @@ void UpdateAgilityTouch(void) {
     dog = GetDogObject(gDogManager->mOwnDogIndex);
     gDogManager->mLastObstacleResult = gDogManager->mObstacleResult;
     gDogManager->mObstacleResult = AGILITY_RESULT_NONE;
-    if (gFieldControl->mTouch.mFlags & 1) {
+    if (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) {
         minTouchStrength = TO_FIXED12(GetDogAgilitySkill(dog, 0));
         {
             Vec3 planePoint = gAgilityTouchPlanePoint;
             GetTouchPointAtHeight(gDogFieldControl, &gDogManager->mTouchPos, &planePoint);
         }
         ClampAgilityTouchToField(gField->mRadius, (&gDogManager->mTouchPos)->x, (&gDogManager->mTouchPos)->z);
-        if (gFieldControl->mTouch.mFlags & 2) {
+        if (gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) {
             gDogManager->mTouchStrength += 0x7d0000;
         }
         if (gDogManager->mTouchStrength < minTouchStrength) {
@@ -216,7 +216,7 @@ void UpdateAgilityTouch(void) {
             }
         }
     }
-    if (gFieldControl->mTouch.mFlags & 2) {
+    if (gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) {
         {
             struct DogManager *manager = gDogManager;
             if (manager->mTouchNearEmitter == NULL) {
@@ -272,7 +272,7 @@ void PickAgilityDogObstacle(struct DogObject *dog, s32 *bestDistance, BOOL skipR
         distance = MUL_FIXED12_ROUNDED(toObstacle.x, toObstacle.x) + MUL_FIXED12_ROUNDED(toObstacle.z, toObstacle.z);
         control = gDogFieldControl;
         if (IsTouchHeldNear(control, &obstacle->mPos, GetAgilityObstacleRadius(obstacle->mKind, 1))) {
-            if (gFieldControl->mTouch.mFlags & 2) {
+            if (gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) {
                 if (((struct DogObject *) dog)->mPartnerDogIndex == GetAgilityObstacleOrder(dog, obstacle)) {
                     gDogManager->mObstaclePulls[index] += 0x1f40000;
                     gDogManager->mTouchStrength = 0;
@@ -526,7 +526,7 @@ void UpdateAgilityDogRun(struct DogObject *dog) {
     SetDogFaceTargetAhead(dog);
     UpdateDogWalkToTarget(dog, 0x310);
     SetDogBaseAnimByScoreRow3(dog, score);
-    if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mStep++;
     } else {
         dog->mStep = 0;
@@ -900,7 +900,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                     SetAgilityDogWaitAnim(dog);
                 }
                 if (isTouched) {
-                    if ((gFieldControl->mTouch.mFlags & 2) != 0) {
+                    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
                         dog->mStateValue += 0xc8;
                         if (animateTaps) {
                             SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x11);
@@ -940,7 +940,7 @@ void UpdateAgilityDogAtStart(struct DogObject *dog, s32 skillIndex, s32 nextStat
                 if (!followsTouch) {
                     return;
                 }
-                if ((gFieldControl->mTouch.mFlags & 1) == 0) {
+                if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
                     return;
                 }
                 SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x12);
@@ -1060,7 +1060,7 @@ void UpdateDogAgilityHurdleApproach(struct DogObject *dog) {
                 isLinedUp = TRUE;
             }
         }
-        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             goalDistance = MeasureSquaredFloorDistance(&dog->mMoveTargetPos, &dog->mPos);
             dog->mMoveTargetPos = gDogManager->mTouchPos;
             SetDogFaceTargetAhead(dog);
@@ -1144,7 +1144,7 @@ void UpdateAgilityDogLeap(struct DogObject *dog) {
         hasPath = FALSE;
     }
     if (hasPath) {
-        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             touch.mPos = gDogManager->mTouchPos;
             goalX = dog->mMoveTargetPos.x;
             deltaX = touch.mPos.x - goalX;
@@ -1356,7 +1356,7 @@ void UpdateDogAgilityTunnelApproach(struct DogObject *dog) {
         if (GetFourWaySector(&toMouth, &forward, &side) == 0) {
             isBehind = TRUE;
         }
-        if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+        if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
             distance = MeasureSquaredFloorDistance(&dog->mMoveTargetPos, &dog->mPos);
             dog->mMoveTargetPos = gDogManager->mTouchPos;
             SetDogFaceTargetAhead(dog);
@@ -1478,7 +1478,7 @@ void UpdateDogAgilityTunnelInside(struct DogObject *dog) {
                 if (IsTouchHeldNear(gDogFieldControl, pointPos, 0x9000)) {
                     control = gFieldControl;
                     isTouched = TRUE;
-                    if ((control->mTouch.mFlags & 2) != 0) {
+                    if ((control->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0) {
                         dog->mStateValue += 0xc8;
                     } else {
                         dog->mStateValue += 0xa;
@@ -1659,7 +1659,7 @@ void UpdateDogAgilitySeesawApproach(struct DogObject *dog) {
             if (GetFourWaySector(&toEntry, &forward, &side) == 0) {
                 isBehind = TRUE;
             }
-            if ((gFieldControl->mTouch.mFlags & 1) != 0) {
+            if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
                 distance = MeasureSquaredFloorDistance(&dog->mMoveTargetPos, &dog->mPos);
                 dog->mMoveTargetPos = gDogManager->mTouchPos;
                 SetDogFaceTargetAhead(dog);

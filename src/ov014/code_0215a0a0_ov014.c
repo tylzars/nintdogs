@@ -14,6 +14,7 @@
 #include "main/code_020c9180.h"
 #include "main/code_020ca670.h"
 #include "main/code_020cce14.h"
+#include "code_0206906c.h"
 
 u16 gEventMessagePalette[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
 struct EventMessageScreen *gEventMessageScreen;
@@ -140,28 +141,28 @@ void UpdateEventMessageScreen(void) {
     struct TextAnchor choiceSpecX;
     struct TextAnchor choiceSpecY;
 
-    if ((u16) (gKeyState.mPressed & 0x40) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_UP) != 0) {
         gEventMessageScreen->mSelectedChoice++;
     }
-    if ((u16) (gKeyState.mPressed & 0x80) != 0) {
+    if ((u16) (gKeyState.mPressed & KEY_DOWN) != 0) {
         gEventMessageScreen->mSelectedChoice--;
     }
     DrawView3d(gEventMessageScreen->mView3d);
-    if (gTouchState.mFlags & 2) {
+    if (gTouchState.mFlags & TOUCH_STATE_PRESSED) {
         TryHurryScriptWindow(&gEventMessageScreen->mWindowState);
     }
     value = UpdateScriptWindow(&gEventMessageScreen->mWindowState);
     if (gEventMessageScreen->mWindowState.mState == 3) {
-        if (gTouchState.mFlags & 1) {
+        if (gTouchState.mFlags & TOUCH_STATE_DOWN) {
             gEventMessageScreen->mWindowState.mAdvanceRequested = TRUE;
         }
     } else if (gEventMessageScreen->mWindowState.mState == 4) {
     } else if (gEventMessageScreen->mWindowState.mState == 5) {
-        if ((u16) (gKeyState.mDown & 1) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_A) != 0) {
             gEventMessageScreen->mWindowState.mChoice = gEventMessageScreen->mSelectedChoice;
         }
     } else if (gEventMessageScreen->mWindowState.mState == 2) {
-        if ((u16) (gKeyState.mDown & 1) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_A) != 0) {
             ResetScriptWindow(&gEventMessageScreen->mWindowState);
         }
     } else {
@@ -215,7 +216,7 @@ s32 RunEventMessageScreen(void) {
     while (running != 0) {
         PrepareDisplayFrame();
         UpdateEventMessageScreen();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

@@ -90,7 +90,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                 touchX = gTouchState.mX;
                 touchY = gTouchState.mY;
                 rectId = FindRectAtPoint(2, touchX, touchY);
-                if ((gTouchState.mFlags & 2) != 0) {
+                if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                     if (rectId == 4) {
                         InitButton(&scene->mButton, 2, 0x1a, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0);
                         PressButton(&scene->mButton, touchX, touchY);
@@ -142,7 +142,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                 break;
             }
             (scene->mRepeatTimer)--;
-            if ((gTouchState.mFlags & 1) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_DOWN) == 0) {
                 if (scene->mRepeatTimer <= 0x18) {
                     scene->mNextState = 2;
                     ClearOptionBirthArrowPresses(scene);

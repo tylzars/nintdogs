@@ -16,6 +16,6 @@ static inline void RequestDogCameraView2_inline(struct DogObject *dog) {
     if (IsSelectedOrFocusDog(dog)) {
         view = &GetFieldCamera()->mDogCamera;
         view->mIsHeld = FALSE;
-        RequestCameraView(2, dog->mDogIndex);
+        RequestCameraView(CAMERA_VIEW_SELECTED_DOG, dog->mDogIndex);
     }
 }

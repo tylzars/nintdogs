@@ -7,6 +7,7 @@
 #include "code_020c089c.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
+#include "code_0206906c.h"
 
 s16 gScanFoundTimer;
 void **gScanScreenView3d;
@@ -75,9 +76,9 @@ void UpdateScanScreen(void) {
 
     DrawView3d(*gScanScreenView3d);
     pressed = gKeyState.mPressed;
-    if ((u16) (pressed & 1) != 0) {
+    if ((u16) (pressed & KEY_A) != 0) {
         StartPictoChatScan();
-    } else if ((u16) (pressed & 2) != 0) {
+    } else if ((u16) (pressed & KEY_B) != 0) {
         StopPictoChatScan();
     }
     NopWireless();
@@ -106,9 +107,9 @@ s32 RunScanScreen(void) {
         PrepareDisplayFrame();
         DrawView3d(*gScanScreenView3d);
         pressed = gKeyState.mPressed;
-        if ((u16) (pressed & 1) != 0) {
+        if ((u16) (pressed & KEY_A) != 0) {
             StartPictoChatScan();
-        } else if ((u16) (pressed & 2) != 0) {
+        } else if ((u16) (pressed & KEY_B) != 0) {
             StopPictoChatScan();
         }
         NopWireless();
@@ -121,7 +122,8 @@ s32 RunScanScreen(void) {
             gScanFoundTimer = timer;
         }
         UpdatePictoChatScan(timer);
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 &&
+            (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

@@ -240,7 +240,7 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
         return;
     }
     view = gFieldControl;
-    if ((view->mTouch.mFlags & 1) == 0) {
+    if ((view->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         return;
     }
     moveY = view->mTouchMoveY;

@@ -7,6 +7,7 @@
 #include "main/code_020c6858.h"
 #include "main/code_020c9180.h"
 #include "ov004/code_0216c0c4.h"
+#include "code_0206906c.h"
 
 char gAccessoryViewerWinkNsbtpName[32] = "wink_a.nsbtp";
 struct AccessoryViewer *gAccessoryViewer;
@@ -16,25 +17,25 @@ void NopAccessoryViewerCallback3(void) {}
 void UpdateAccessoryViewerCamera(struct OrbitCamera *camera) {
     s32 heldKeys;
 
-    if ((u16) (gKeyState.mDown & 0x40) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
+    if ((u16) (gKeyState.mDown & KEY_UP) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
         camera->mPitch = 0x3f00;
     }
-    if ((u16) (gKeyState.mDown & 0x80) != 0 && (camera->mPitch = camera->mPitch - 0x100) == 0xc000) {
+    if ((u16) (gKeyState.mDown & KEY_DOWN) != 0 && (camera->mPitch = camera->mPitch - 0x100) == 0xc000) {
         camera->mPitch = 0xc100;
     }
-    if ((u16) (gKeyState.mDown & 0x20) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
         camera->mYaw -= 0x200;
     }
-    if ((u16) (gKeyState.mDown & 0x10) != 0) {
+    if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
         camera->mYaw += 0x200;
     }
     heldKeys = gKeyState.mDown;
-    if ((u16) (heldKeys & 0x400) != 0) {
+    if ((u16) (heldKeys & KEY_X) != 0) {
         camera->mDistance -= 0x199u;
         if (camera->mDistance < 0x1000) {
             camera->mDistance = 0x1000;
         }
-    } else if ((u16) (heldKeys & 0x800) != 0) {
+    } else if ((u16) (heldKeys & KEY_Y) != 0) {
         camera->mDistance += 0x199;
     }
     UpdateOrbitCamera(camera);
@@ -147,7 +148,7 @@ s32 RunAccessoryViewer(void) {
     while (isRunning) {
         PrepareDisplayFrame();
         DrawView3d(gAccessoryViewer->mView3d);
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             isRunning = FALSE;
         }
         FinishDisplayFrame();

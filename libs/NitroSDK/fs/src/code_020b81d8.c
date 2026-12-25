@@ -12,6 +12,10 @@
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
 
+#define TITLE_CAMERA_STATE_WAIT 0
+#define TITLE_CAMERA_STATE_FIRST_PATH 1
+#define TITLE_CAMERA_STATE_SECOND_PATH 2
+
 s32 gTitleCameraBlendFrameCount = 0x3c;
 char gTitle1DgcName[12] = "/title1.dgc";
 char gTitle2DgcName[12] = "/title2.dgc";
@@ -29,7 +33,7 @@ BOOL IsFirstTitlePathAtEnd(struct TitleCamera *titleCamera) {
     if (titleCamera->mPath.mData == NULL) {
         return FALSE;
     }
-    if (titleCamera->mState != 1) {
+    if (titleCamera->mState != TITLE_CAMERA_STATE_FIRST_PATH) {
         return FALSE;
     }
     return IsCameraPathAtEnd(&titleCamera->mPath);
@@ -40,7 +44,7 @@ void SeekTitlePathEnd(struct TitleCamera *titleCamera) {
 }
 
 void StartSecondTitlePath(struct TitleCamera *titleCamera) {
-    titleCamera->mState = 2;
+    titleCamera->mState = TITLE_CAMERA_STATE_SECOND_PATH;
     SetCameraPathData(&titleCamera->mPath, titleCamera->mSecondData);
     RewindCameraPath(&titleCamera->mPath);
     titleCamera->mBlendTimer = gTitleCameraBlendFrameCount;
@@ -48,7 +52,7 @@ void StartSecondTitlePath(struct TitleCamera *titleCamera) {
 
 void InitTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fieldCamera) {
     fieldCamera->mCamera.mDualScreen = TRUE;
-    titleCamera->mState = 0;
+    titleCamera->mState = TITLE_CAMERA_STATE_WAIT;
     InitCameraPath(&titleCamera->mPath);
     titleCamera->mPath.mFirstData = FindSceneDirFile(gTitle1DgcName);
     titleCamera->mSecondData = FindSceneDirFile(gTitle2DgcName);
@@ -71,20 +75,20 @@ void UpdateTitleCamera(struct TitleCamera *titleCamera, struct FieldCamera *fiel
     switch (state) {
         default:
             return;
-        case 0:
+        case TITLE_CAMERA_STATE_WAIT:
             titleCamera->mBlendTimer--;
             if (titleCamera->mBlendTimer <= 0) {
-                titleCamera->mState = 1;
+                titleCamera->mState = TITLE_CAMERA_STATE_FIRST_PATH;
             }
             ApplyCameraView(&titleCamera->mView, fieldCamera);
             return;
-        case 1:
+        case TITLE_CAMERA_STATE_FIRST_PATH:
             IncrementCameraPathFrame(&titleCamera->mPath);
             ComputeCameraPathView(&titleCamera->mPath);
             GetCameraPathView(&titleCamera->mPath, &titleCamera->mView);
             ApplyCameraView(&titleCamera->mView, fieldCamera);
             return;
-        case 2:
+        case TITLE_CAMERA_STATE_SECOND_PATH:
             IncrementCameraPathFrame(&titleCamera->mPath);
             ComputeCameraPathView(&titleCamera->mPath);
             GetCameraPathView(&titleCamera->mPath, &pathView);
@@ -108,7 +112,7 @@ s32 PrintTitleCameraDebug(struct TitleCamera *titleCamera, s32 line) {
     s32 state;
 
     PrintCameraPathDebug(&titleCamera->mPath, PrintCameraViewDebug(&titleCamera->mPath.mView, line));
-    if (titleCamera->mPath.mData != NULL && titleCamera->mState == 1) {
+    if (titleCamera->mPath.mData != NULL && titleCamera->mState == TITLE_CAMERA_STATE_FIRST_PATH) {
         IsCameraPathAtEnd(&titleCamera->mPath);
     }
     data = (s32) titleCamera->mPath.mData;
@@ -116,7 +120,7 @@ s32 PrintTitleCameraDebug(struct TitleCamera *titleCamera, s32 line) {
         return data;
     }
     state = titleCamera->mState;
-    if (state != 2) {
+    if (state != TITLE_CAMERA_STATE_SECOND_PATH) {
         return state;
     }
     return IsCameraPathAtEnd(&titleCamera->mPath);
@@ -144,13 +148,13 @@ void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fiel
     Vec3 worldUp;
 
     keys = gKeyState.mDown;
-    if ((u16) (keys & 0x100) != 0) {
+    if ((u16) (keys & KEY_R) != 0) {
         VEC_Subtract(&fieldCamera->mCamera.mTarget, &fieldCamera->mCamera.mPos, &forward);
         flatForward = &forward;
         forward.y = 0;
         VEC_Normalize(flatForward, flatForward);
         negatedX = -forward.x;
-        forwardHeld = (gKeyState.mDown & 0x40) << 0x10;
+        forwardHeld = (gKeyState.mDown & KEY_UP) << 0x10;
         side.x = forward.z;
         side.y = 0;
         side.z = negatedX;
@@ -161,43 +165,43 @@ void UpdateFreeCamera(struct CameraOrbitAngles *angles, struct FieldCamera *fiel
             targetForward = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(0x400, &forward, targetForward, targetForward);
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
             targetBackward = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(-0x400, &forward, targetBackward, targetBackward);
         }
-        if ((u16) (gKeyState.mDown & 0x20) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_LEFT) != 0) {
             targetSidePlus = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(0x400, &side, targetSidePlus, targetSidePlus);
         }
-        if ((u16) (gKeyState.mDown & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
             targetSideMinus = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(-0x400, &side, targetSideMinus, targetSideMinus);
         }
-        if ((u16) (gKeyState.mDown & 0x400) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_X) != 0) {
             targetRaise = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(0x400, &worldUp, targetRaise, targetRaise);
         }
-        if ((u16) (gKeyState.mDown & 0x800) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_Y) != 0) {
             targetLower = &fieldCamera->mCamera.mTarget;
             AddScaledVec3(-0x400, &worldUp, targetLower, targetLower);
         }
     } else {
-        if ((u16) (keys & 0x20) != 0) {
+        if ((u16) (keys & KEY_LEFT) != 0) {
             angles->mYaw -= 0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x10) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
             angles->mYaw += 0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_DOWN) != 0) {
             angles->mPitch -= 0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x40) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_UP) != 0) {
             angles->mPitch += 0x100;
         }
-        if ((u16) (gKeyState.mDown & 0x400) != 0 && (angles->mDistance = angles->mDistance - 0x400) <= 0x1000) {
+        if ((u16) (gKeyState.mDown & KEY_X) != 0 && (angles->mDistance = angles->mDistance - 0x400) <= 0x1000) {
             angles->mDistance = 0x1000;
         }
-        if ((u16) (gKeyState.mDown & 0x800) != 0) {
+        if ((u16) (gKeyState.mDown & KEY_Y) != 0) {
             angles->mDistance += 0x400;
         }
         pitch = angles->mPitch;

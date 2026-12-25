@@ -749,7 +749,7 @@ void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach) {
     MtxFx43 matrix;
     MtxFx43 rotation;
 
-    entry = GetMapToolEntry(0xf, entryIndex);
+    entry = GetMapToolEntry(MAP_GROUP_CAMERA_VIEWS, entryIndex);
     view->mPos = entry->mPos;
     table = FX_SinCosTable_;
     pitchIndex = entry->mRotX >> 4 << 1;

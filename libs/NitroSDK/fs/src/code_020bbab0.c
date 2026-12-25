@@ -16,11 +16,11 @@ void RequestItemCategoryCamera(struct DogCamera *camera) {
             return;
         case 0xb:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, CAMERA_BLEND_DEFAULT);
             return;
         case 0xc:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_DOGS_AND_ITEM, -1, CAMERA_BLEND_DEFAULT);
             return;
     }
 }
@@ -43,39 +43,39 @@ void UpdateItemCategoryCamera(struct DogCamera *camera) {
             return;
         case 0:
         case 1:
-            RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraState(camera, DOG_CAMERA_STATE_DOGS_AND_ITEM, -1, CAMERA_BLEND_DEFAULT);
             return;
         case 0xb:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            if (camera->mState == 2) {
-                RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
+            if (camera->mState == DOG_CAMERA_STATE_ALL_DOGS) {
+                RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, CAMERA_BLEND_DEFAULT);
             }
-            if ((u16) (gKeyState.mPressed & 0x200) == 0) {
+            if ((u16) (gKeyState.mPressed & KEY_L) == 0) {
                 return;
             }
             state = camera->mState;
-            if (state == 0x15) {
-                RequestDogCameraState(camera, 0x1c, -1, CAMERA_BLEND_DEFAULT);
+            if (state == DOG_CAMERA_STATE_ITEM) {
+                RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM_FOLLOW, -1, CAMERA_BLEND_DEFAULT);
                 RequestDogCameraCut(camera);
-            } else if (state == 0x1c) {
-                RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
+            } else if (state == DOG_CAMERA_STATE_ITEM_FOLLOW) {
+                RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM, -1, CAMERA_BLEND_DEFAULT);
                 RequestDogCameraCut(camera);
             }
             return;
         case 0xc:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-            if (camera->mState == 2) {
-                RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
+            if (camera->mState == DOG_CAMERA_STATE_ALL_DOGS) {
+                RequestDogCameraState(camera, DOG_CAMERA_STATE_DOGS_AND_ITEM, -1, CAMERA_BLEND_DEFAULT);
             }
-            if ((u16) (gKeyState.mPressed & 0x200) == 0) {
+            if ((u16) (gKeyState.mPressed & KEY_L) == 0) {
                 return;
             }
             otherState = camera->mState;
-            if (otherState == 3) {
-                RequestDogCameraState(camera, 0x1b, -1, CAMERA_BLEND_DEFAULT);
+            if (otherState == DOG_CAMERA_STATE_DOGS_AND_ITEM) {
+                RequestDogCameraState(camera, DOG_CAMERA_STATE_ITEM_HEADING, -1, CAMERA_BLEND_DEFAULT);
                 RequestDogCameraCut(camera);
-            } else if (otherState == 0x1b) {
-                RequestDogCameraState(camera, 3, -1, CAMERA_BLEND_DEFAULT);
+            } else if (otherState == DOG_CAMERA_STATE_ITEM_HEADING) {
+                RequestDogCameraState(camera, DOG_CAMERA_STATE_DOGS_AND_ITEM, -1, CAMERA_BLEND_DEFAULT);
                 RequestDogCameraCut(camera);
             }
             return;

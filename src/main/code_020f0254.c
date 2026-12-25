@@ -11,6 +11,7 @@
 #include "registers.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
+#include "main/code_020dc7dc.h"
 
 struct SceneHandlers gItemListSceneHandlers = {0,
                                                '----',
@@ -205,7 +206,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
             scene->mTouchedRow = -1;
             scene->mTouchedDetailRow = -1;
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             switch (rect) {

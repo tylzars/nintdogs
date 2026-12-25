@@ -285,7 +285,7 @@ void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 un
     settings = &keyboard->mSettings;
     touchX = gTouchState.mX;
     touchY = gTouchState.mY;
-    if ((gTouchState.mFlags & 2) == 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return;
     }
     layout = settings->mLayout;

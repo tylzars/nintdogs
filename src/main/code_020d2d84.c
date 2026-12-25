@@ -269,7 +269,7 @@ s32 GetTouchedChoice(void) {
     u32 x;
 
     choice = -1;
-    if ((gTouchState.mFlags & 2) == 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
         return choice;
     }
     y = gTouchState.mY;
@@ -407,7 +407,7 @@ static inline s32 GetTouchedSingleChoice(void) {
     u32 y;
 
     choice = -1;
-    if ((gTouchState.mFlags & 2) != 0) {
+    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
         x = gTouchState.mX;
         y = gTouchState.mY;
         if (x >= 0x38 && x <= 0xc7 && y >= 0x9a && y <= 0xb6) {
@@ -483,7 +483,7 @@ void UpdateMessageWindow(void) {
                     }
                     break;
                 case 1:
-                    if ((gTouchState.mFlags & 2) != 0) {
+                    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                         x = gTouchState.mX;
                         y = gTouchState.mY;
                         if (x >= 0xc0 && x <= 0xdf && y >= 0x98 && y <= 0xb7) {
@@ -496,7 +496,7 @@ void UpdateMessageWindow(void) {
                     }
                     break;
                 case 2:
-                    if ((gTouchState.mFlags & 2) != 0) {
+                    if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                         x = gTouchState.mX;
                         y = gTouchState.mY;
                         if (x >= 0xc0 && x <= 0xdf && y >= 0x98 && y <= 0xb7) {

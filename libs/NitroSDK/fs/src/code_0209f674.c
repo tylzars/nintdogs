@@ -8,6 +8,7 @@
 #include "code_0209f9c0.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
+#include "main/code_020fe530.h"
 
 struct SceneHandlers gRecycleGroupSceneHandlers = {0,
                                                    'Grp-',
@@ -67,7 +68,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             touchX = gTouchState.mX;
             rect = FindRectAtPoint(2, touchX, touchY);
             scene->mItemGroup = -1;
-            if ((gTouchState.mFlags & 2) == 0) {
+            if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
                 return;
             }
             switch (rect) {
