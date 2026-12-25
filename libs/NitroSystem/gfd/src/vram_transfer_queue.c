@@ -4,15 +4,15 @@
 #include "code_0207cc4c.h"
 #include "code_0207cc68.h"
 
-s32 IsVramTransferTaskQueueEmpty_(NNSGfdVramTransferTaskQueue *queue);
+BOOL IsVramTransferTaskQueueEmpty_(NNSGfdVramTransferTaskQueue *queue);
 u16 GetNextIndex_(NNSGfdVramTransferTaskQueue *queue, u32 index);
 extern NNSGfdVramTransferTaskQueue s_VramTransferManager;
 void ResetTaskQueue_(NNSGfdVramTransferTaskQueue *queue);
 NNSGfdVramTransferTask *NNSi_GfdGetFrontVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 void DoTransfer_(NNSGfdVramTransferTask *task);
 NNSGfdVramTransferTask *NNSi_GfdGetEndVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
-s32 IsVramTransferTaskQueueFull_(NNSGfdVramTransferTaskQueue *queue);
-s32 NNSi_GfdPushVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
+BOOL IsVramTransferTaskQueueFull_(NNSGfdVramTransferTaskQueue *queue);
+BOOL NNSi_GfdPushVramTransferTaskQueue(NNSGfdVramTransferTaskQueue *queue);
 
 NNSGfdVramTransferTaskQueue s_VramTransferManager;
 

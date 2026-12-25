@@ -2,10 +2,6 @@
 
 #include "code_020b2a54.h"
 
-#define WALK_CAMERA_VIEW_DOG 0
-#define WALK_CAMERA_VIEW_HOLD 1
-#define WALK_CAMERA_VIEW_DOG_SIZED 2
-
 struct DogCamera;
 struct FieldCamera;
 

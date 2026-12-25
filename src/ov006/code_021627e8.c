@@ -11,7 +11,7 @@
 
 char *gAgilityArchiveName = "NAG";
 
-s32 CreateAgilityObjects(s32 *heap) {
+struct AgilityObjects *CreateAgilityObjects(s32 *heap) {
     struct AgilityObjects *objects;
     s16 kindIndex;
     s16 i;
@@ -50,5 +50,5 @@ s32 CreateAgilityObjects(s32 *heap) {
             }
         }
     }
-    return (s32) gAgilityObjects;
+    return gAgilityObjects;
 }

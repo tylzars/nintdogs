@@ -4,6 +4,8 @@
 #include "main/code_020cfe78.h"
 #include "code_02089c24.h"
 
+struct View3d;
+
 struct DogLoader;
 
 // Value of the sound slot that lets every slot follow the animation.

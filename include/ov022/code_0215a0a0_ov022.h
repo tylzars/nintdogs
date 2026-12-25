@@ -2,6 +2,8 @@
 
 #include "code_02071e20.h"
 
+struct View3d;
+
 struct OrbitCamera;
 struct ModelObject;
 

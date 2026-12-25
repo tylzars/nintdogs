@@ -172,7 +172,7 @@ struct WornAccessorySet **ReleaseWornAccessories(void) {
     return &gWornAccessories;
 }
 
-void AddDogAcceDrawListWrapper(struct DogObject *view) {
+void AddDogAcceDrawListWrapper(struct View3d *view) {
     AddDogAcceDrawList(view);
 }
 

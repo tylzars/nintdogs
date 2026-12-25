@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct View3d;
+
 #define ITEM_MODEL_BUBBLE 0x1d
 #define ITEM_MODEL_BUBBLE_COPY 0x1e
 #define ITEM_MODEL_BOWL_A 0x2c
@@ -20,7 +22,6 @@ struct DogObject;
 extern char *gItemArcMountNames[];
 
 void AllocModelLoaderVram(struct ModelLoader *loader);
-struct View3d;
 void AddModelLoaderToView(struct ModelLoader *loader, struct View3d *view);
 void UpdateModelLoader(struct ModelLoader *loader);
 void ResetModelRequests(struct ModelLoader *loader);

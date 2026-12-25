@@ -2,6 +2,8 @@
 
 #include "code_02071e20.h"
 
+struct View3d;
+
 #define SHOP_KIND_NORMAL 0
 #define SHOP_KIND_DISCOUNT 1
 #define SHOP_KIND_RECYCLE 2

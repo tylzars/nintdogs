@@ -10,6 +10,21 @@
 void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor);
 BOOL UpdateDogLookAndTouch(struct DogObject *dog);
 
+static inline s32 SumStylusMove_inline(struct FieldControl *control) {
+    s32 moveX;
+    s32 moveY;
+
+    moveY = control->mTouchMoveY;
+    moveX = control->mTouchMoveX;
+    if (moveY <= 0) {
+        moveY = -moveY;
+    }
+    if (moveX <= 0) {
+        moveX = -moveX;
+    }
+    return moveX + moveY;
+}
+
 static inline BOOL IsShowerItem_inline(struct ItemObject *item) {
     if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_SHOWER) {
         return TRUE;
@@ -38,21 +53,6 @@ static inline void UpdateDogNoTouchFrames_inline(struct DogObject *dog) {
     } else {
         dog->mCounters.mNoTouchFrames = 0;
     }
-}
-
-static inline s32 SumStylusMove_inline(struct FieldControl *control) {
-    s32 moveX;
-    s32 moveY;
-
-    moveY = control->mTouchMoveY;
-    moveX = control->mTouchMoveX;
-    if (moveY <= 0) {
-        moveY = -moveY;
-    }
-    if (moveX <= 0) {
-        moveX = -moveX;
-    }
-    return moveX + moveY;
 }
 
 static inline void DecrementDogTouchMoveLevel_inline(struct DogObject *dog) {

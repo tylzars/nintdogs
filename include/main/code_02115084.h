@@ -2,6 +2,8 @@
 
 #include "main/code_020ca670.h"
 
+struct View3d;
+
 struct ItemObject;
 struct DogObject;
 
@@ -28,7 +30,7 @@ void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row);
 struct WornAccessorySet *GetWornAccessories(void);
 struct WornAccessorySet *InitWornAccessories(s32 *heap);
 struct WornAccessorySet **ReleaseWornAccessories(void);
-void AddDogAcceDrawListWrapper(struct DogObject *view);
+void AddDogAcceDrawListWrapper(struct View3d *view);
 void UpdateWornAccessories(void);
 void UploadDogAcceTexturesWrapper(void);
 BOOL RequestWornAccessory(s32 dogIndex, s32 row);

@@ -9,6 +9,8 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02172200.h"
 
+struct View3d;
+
 #define DOG_WALK_DODGE_DOGS 0x80
 #define DOG_WALK_EASE_TURN 0x100
 
@@ -58,6 +60,11 @@
 #define AGILITY_RESULT_HURDLE_FAILED 2
 #define AGILITY_RESULT_TUNNEL_PASSED 3
 #define AGILITY_RESULT_TUNNEL_FAILED 4
+#define AGILITY_RESULT_SEESAW_PASSED 5
+#define AGILITY_RESULT_SEESAW_FAILED 6
+#define AGILITY_RESULT_BAR_B_PASSED 7
+#define AGILITY_RESULT_BAR_B_FAILED 8
+#define AGILITY_RESULT_WRONG_ORDER 9
 
 #define TRICK_LESSON_RESULT_NONE 0
 #define TRICK_LESSON_RESULT_STARTED 1
@@ -84,13 +91,9 @@
 #define DOG_AIM_RELEASE_SLOW 8
 #define DOG_AIM_RELEASE_FAST 9
 
-#define DOG_COLLIDE_BOXES 1
 #define DOG_COLLIDE_AREAS 2
-#define DOG_COLLIDE_SPHERES 4
 #define DOG_COLLIDE_BOXES_SPHERES 5
 #define DOG_COLLIDE_BOXES_AREAS_SPHERES 7
-#define DOG_COLLIDE_SEESAWS 8
-#define DOG_COLLIDE_BOUNDARY 0x10
 
 #define DOG_CURSOR_NONE 0
 #define DOG_CURSOR_TOUCH 1
@@ -678,9 +681,7 @@ struct DogManager {
     /* 0032 */ s16 mObstacleCount;
     /* 0034 */ s16 mStartedOrder;
     /* 0036 */ s16 mStartedKind;
-    /* 0038 */ u16 mUpdateFrames3;
-    /* 003a */ u16 mUpdateFrames60;
-    /* 003c */ u16 mUpdateFrames3600;
+    /* 0038 */ u16 mUpdateFrames[3]; // counters that start over after 3, 60 and 3600 frames
     /* 003e */ u8 pad_3e[0x2];
     /* 0040 */ s32 mBringTimer;
     /* 0044 */ s32 mPairActionMask;
@@ -831,7 +832,7 @@ void ResetDogManager(void);
 struct DogManager *CreateDogManager(NNSFndHeapHandle heap);
 void AddDogModelRes(void *heap);
 void AllocDogVram(void);
-void LoadDogModels(struct DogObject *node);
+void LoadDogModels(struct View3d *view);
 void UpdateItemPlayState(void);
 void SetupDogsForSleep(void);
 void SetupDogsAfterSleep(void);
@@ -899,7 +900,7 @@ void SetDogCameraHoldByFocus(struct DogObject *dog);
 void PlayDogAnimWithVariants(struct DogObject *dog, s32 slot, s32 animId, s32 firstVariant, s16 secondVariant,
                              u16 odds);
 void SetDogFaceForCondition0(struct DogObject *dog);
-void SetDogFaceForCondition1(void *dogObject);
+void SetDogFaceForCondition1(struct DogObject *dog);
 void SetDogFaceForCondition2(struct DogObject *dog);
 void SetDogFaceForCondition3(struct DogObject *dog);
 void SetDogFaceForCondition4(struct DogObject *dog);
@@ -911,7 +912,7 @@ void AddAvoidOffset(Vec3 *target, Vec3 *pos, Vec3 *obstaclePos, s32 dirX, s32 di
 BOOL TryStopDogRun(struct DogObject *dog);
 BOOL SetDogDodgeState(void *dogObject, void *otherVec, s32 otherDogIndex);
 void SetDogMoveTargetToPos(struct DogObject *dog);
-void SetDogFaceTargetAhead(void *dogObject);
+void SetDogFaceTargetAhead(struct DogObject *dog);
 void TurnDogFrontAxis(struct DogObject *dogObject, s32 angle);
 void TurnDogTowardPos(struct DogObject *dog, Vec3 *pos, s32 *outTurnAngle, s32 *outAhead, s32 *outOnSideAxis);
 void SteerDogTowardTarget(struct DogObject *dog, s32 *outTurnAngle, s32 *outAhead, s32 *outOnSideAxis, s32 deltaX,
@@ -938,7 +939,7 @@ void SetDogBaseAnimByScoreRow3(struct DogObject *dog, s32 score);
 void SetDogBaseAnimByItem(struct DogObject *dog);
 void EaseDogTurnAngle(struct DogObject *dog, s32 turnAngle);
 s32 UpdateDogWalkToTarget(struct DogObject *dog, s32 flags);
-s32 AccelerateDogToTarget(void *dogObject, s32 flags, s32 speedLevel);
+s32 AccelerateDogToTarget(struct DogObject *dog, s32 flags, s32 speedLevel);
 void SetDogNearestPartner(struct DogObject *dog, s32 unused);
 void UpdateDogKeepAway(struct DogObject *dog, Vec3 *threatPos, Vec3 *direction);
 s32 GetDogFrontDistanceSquared(struct DogObject *dog, Vec3 *pos);

@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct View3d;
+
 // states of the test screen
 #define SURECHIGAI_TEST_STATE_OFF 0
 #define SURECHIGAI_TEST_STATE_ON 1

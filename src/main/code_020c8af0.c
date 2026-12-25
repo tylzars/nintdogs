@@ -27,7 +27,7 @@ void InitView3dParams(struct View3dParams *params) {
     params->mLightCallback = (struct ObjectNode * (*) ()) CreateLight;
 }
 
-void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params) {
+struct View3d *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params) {
     struct View3d *view;
     u32 i;
 

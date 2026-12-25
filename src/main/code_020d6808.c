@@ -327,7 +327,7 @@ void *CreateFieldView3d(void *heap) {
     s16 slotIndex;
     struct FieldDogSlot *dogSlot;
     s32 slotFlags;
-    struct DogObject *view;
+    struct View3d *view;
     NNSFndHeapHandle viewHeap;
     struct FieldSetup *setup;
     void *dogHeap;

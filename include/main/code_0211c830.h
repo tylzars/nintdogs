@@ -2,6 +2,8 @@
 
 #include "main/code_020c9720.h"
 
+struct View3d;
+
 struct DogObject;
 
 // load the models of every road area
@@ -69,7 +71,7 @@ void PickRoadScenery(s32 area, s32 row, s32 *model, s32 *copy);
 void UpdateRoadScenery(void);
 void UpdateRoadEffect(void);
 void UpdateRoad(void);
-void AddRoadDrawList(struct DogObject *view);
+void AddRoadDrawList(struct View3d *view);
 void SetupRoadArea(s32 area);
 void RequestRoadArea(s32 area);
 void SetRoadScrollSpeed(s32 dogSpeedX);

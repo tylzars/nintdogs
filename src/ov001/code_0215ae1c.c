@@ -206,7 +206,7 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 bookId) {
     gTrainingBook->mNextState = gTrainingBook->mState;
     gTrainingBook->mPage = 0;
     gTrainingBook->mNextPage = gTrainingBook->mPage;
-    gTrainingBook->mUnused_14 = 0;
+    gTrainingBook->mUnk_14 = 0;
     gTrainingBook->mSlideDirection = TRAINING_TURN_NONE;
     gTrainingBook->mSlideX = 0;
     gTrainingBook->mTextAlpha = 0x10000;

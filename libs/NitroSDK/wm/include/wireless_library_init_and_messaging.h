@@ -68,7 +68,7 @@ typedef struct WMArm9Buf {
     /* 140 */ u32 mUnk_140;
     /* 144 */ u16 mUnk_144;
     /* 146 */ u8 mUnk_146[0x16];
-    /* 15c */ s32 mUnused_15c; // set to 0 and not read
+    /* 15c */ s32 mUnused; // set to 0 and not read
 } WMArm9Buf;
 
 // The name part of UserGameDetails: mName.

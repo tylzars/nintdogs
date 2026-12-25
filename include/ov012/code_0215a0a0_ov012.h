@@ -2,6 +2,8 @@
 
 #include "code_02071e20.h"
 
+struct View3d;
+
 struct ConsoleTestWork {
     /* 00 */ struct View3d *mView3d;
     /* 04 */ s32 mUnk_04;

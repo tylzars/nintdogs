@@ -100,7 +100,7 @@ void InitRelayScreen(void) {
     InitRelayRecords(heap);
     display = CreateRelayDisplay(heap);
     screen = HeapAlloc(heap, sizeof(struct RelayScreen));
-    screen->mView = NULL;
+    screen->mView3d = NULL;
     gRelayScreen = screen;
     InitDisplayFromSettings(display);
     reg_GX_POWCNT |= 0x8000;
@@ -120,7 +120,7 @@ void InitRelayScreen(void) {
     VEC_Subtract(target, position, &camera->mForward);
     direction = &camera->mForward;
     NormalizeAndGetLength(direction, direction);
-    gRelayScreen->mView = view;
+    gRelayScreen->mView3d = view;
     UploadMessageWindow();
     gRelayScreen->mSubOam = CreateOamBuffer(heap, 0x80);
     oam = gRelayScreen->mSubOam;
@@ -151,7 +151,7 @@ void RunRelayScreen(void) {
     StartFadeToClear(0x1e);
     for (;;) {
         PrepareDisplayFrame();
-        DrawView3d(gRelayScreen->mView);
+        DrawView3d(gRelayScreen->mView3d);
         UpdateRelayScreen();
         UpdateRelayView();
         FinishDisplayFrame();

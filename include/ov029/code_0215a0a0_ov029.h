@@ -2,7 +2,7 @@
 
 #include "code_02071e20.h"
 
-struct CompeKind5Screen {
+struct CompeEndScreen {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -13,12 +13,12 @@ struct CompeKind5Screen {
     /* 1c */ struct OamBuffer *mSubOam;
 };
 
-extern struct CompeKind5Screen *gCompeKind5Screen;
+extern struct CompeEndScreen *gCompeEndScreen;
 
-void NopCompeKind5Callback(void);
-struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap);
-void CreateCompeKind5Screen(void *heap, s32 archiveIndex);
-void InitCompeKind5Screen(void);
-void UpdateCompeKind5Screen(void);
-void UploadCompeKind5Screen(void);
-s32 RunCompeKind5Screen(void);
+void NopCompeEndCallback(void);
+struct DisplaySettings *CreateCompeEndDisplay(NNSFndHeapHandle heap);
+void CreateCompeEndScreen(void *heap, s32 archiveIndex);
+void InitCompeEndScreen(void);
+void UpdateCompeEndScreen(void);
+void UploadCompeEndScreen(void);
+s32 RunCompeEndScreen(void);

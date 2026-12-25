@@ -123,7 +123,7 @@ struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s3
     return loader;
 }
 
-void AddDogLoaderToView(struct DogLoader *loader, struct DogObject *view) {
+void AddDogLoaderToView(struct DogLoader *loader, struct View3d *view) {
     AddView3dNode(view, &loader->mNode);
 }
 

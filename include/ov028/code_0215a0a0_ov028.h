@@ -2,6 +2,8 @@
 
 #include "code_0206dc00.h"
 
+struct View3d;
+
 struct WirelessLinkEvent;
 
 // states of the test screen

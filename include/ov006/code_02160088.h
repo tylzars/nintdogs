@@ -13,15 +13,6 @@ struct ParticleEmitter;
 #define AGILITY_KIND_SEESAW 4
 #define AGILITY_KIND_BAR_B 5
 // obstacle results the dog states leave for one frame
-#define AGILITY_RESULT_HURDLE_PASSED 1
-#define AGILITY_RESULT_HURDLE_FAILED 2
-#define AGILITY_RESULT_TUNNEL_PASSED 3
-#define AGILITY_RESULT_TUNNEL_FAILED 4
-#define AGILITY_RESULT_SEESAW_PASSED 5
-#define AGILITY_RESULT_SEESAW_FAILED 6
-#define AGILITY_RESULT_BAR_B_PASSED 7
-#define AGILITY_RESULT_BAR_B_FAILED 8
-#define AGILITY_RESULT_WRONG_ORDER 9
 
 struct AgilityHurdleA {
     /* 00 */ BOOL mFalling;

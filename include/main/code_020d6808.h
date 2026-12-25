@@ -3,6 +3,8 @@
 #include "main/code_020cf19c.h"
 #include "main/code_020cfe78.h"
 
+struct View3d;
+
 #define CONTEST_CLASS_NONE 0
 
 struct DogMoveBuffer {
@@ -20,7 +22,7 @@ struct FieldWork {
     /* 08 */ struct View3d *mView3d;
     /* 0c */ struct OamBuffer *mMainOam;
     /* 10 */ struct OamBuffer *mSubOam;
-    /* 14 */ s32 mAgilityObjects;
+    /* 14 */ struct AgilityObjects *mAgilityObjects;
     /* 18 */ struct NetData *mSendNetData;
     /* 1c */ struct NetData *mReceivedNetData;
     /* 20 */ s16 mDogCount;

@@ -3,6 +3,8 @@
 #include "main/code_020c9720.h"
 #include "main/code_021143e8.h"
 
+struct View3d;
+
 struct DogObject;
 
 // events the dog accessory slot callback receives
@@ -59,7 +61,6 @@ struct DogAcceManager *GetDogAcce(void);
 void InitDogAcce(s32 *heap);
 void ReleaseDogAcce(void);
 void InitDogAcceVram(void);
-struct View3d;
 void AddDogAcceDrawList(struct View3d *view);
 void UpdateDogAcceLoad(void);
 void UploadDogAcceTextures(void);

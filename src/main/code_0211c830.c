@@ -499,7 +499,7 @@ void UpdateRoad(void) {
     UpdateRoadEffect();
 }
 
-void AddRoadDrawList(struct DogObject *view) {
+void AddRoadDrawList(struct View3d *view) {
     AddView3dNode(view, &gRoad->mRootNode);
 }
 

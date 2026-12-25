@@ -58,7 +58,7 @@ s32 WmInitCore(struct WirelessSystemBuffer *wmSysBuf, u32 dmaNo, s32 bufSize) {
     wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
     WmClearFifoRecvFlag();
     wm9buf->mDmaNo = dmaNo;
-    wm9buf->mUnused_15c = 0;
+    wm9buf->mUnused = 0;
     for (port = 0; port < 0x10; port++) {
         SetPortCallback(port, NULL, NULL);
     }

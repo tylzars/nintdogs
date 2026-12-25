@@ -5,6 +5,8 @@
 #include "screen_data_unpack.h"
 #include "code_02085d14.h"
 
+struct View3d;
+
 #define ANIM_SLOT_IDLE 0
 #define ANIM_SLOT_READING 1
 #define ANIM_SLOT_READY 2
@@ -71,7 +73,7 @@ void NopDogAnmBufferCallback(void);
 void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount);
 struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void);
 struct DogLoader *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s32 dogIndex);
-void AddDogLoaderToView(struct DogLoader *loader, struct DogObject *view);
+void AddDogLoaderToView(struct DogLoader *loader, struct View3d *view);
 s32 AllocDogLoaderVram(struct DogLoader *loader);
 BOOL LoadDogArcAndWait(struct DogLoader *loader, s32 breed, s32 variant);
 BOOL RequestDogModelRelease(struct DogLoader *loader);

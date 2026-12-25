@@ -3,6 +3,8 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_020ca3a8.h"
 
+struct View3d;
+
 #define TEST_ITEM_COUNT 0x32
 // kinds of test item
 #define TEST_ITEM_NONE 0

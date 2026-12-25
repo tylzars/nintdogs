@@ -1,8 +1,8 @@
-RunCompeKind5Screen kind:function(arm,size=0x144) addr:0x0215a0a0
-UploadCompeKind5Screen kind:function(arm,size=0x64) addr:0x0215a1e4
-UpdateCompeKind5Screen kind:function(arm,size=0x7c) addr:0x0215a248
-InitCompeKind5Screen kind:function(arm,size=0xc4) addr:0x0215a2c4
-CreateCompeKind5Screen kind:function(arm,size=0xbc) addr:0x0215a388
-CreateCompeKind5Display kind:function(arm,size=0xf0) addr:0x0215a444
-NopCompeKind5Callback kind:function(arm,size=0x4) addr:0x0215a534
-gCompeKind5Screen kind:bss addr:0x0215a540
+RunCompeEndScreen kind:function(arm,size=0x144) addr:0x0215a0a0
+UploadCompeEndScreen kind:function(arm,size=0x64) addr:0x0215a1e4
+UpdateCompeEndScreen kind:function(arm,size=0x7c) addr:0x0215a248
+InitCompeEndScreen kind:function(arm,size=0xc4) addr:0x0215a2c4
+CreateCompeEndScreen kind:function(arm,size=0xbc) addr:0x0215a388
+CreateCompeEndDisplay kind:function(arm,size=0xf0) addr:0x0215a444
+NopCompeEndCallback kind:function(arm,size=0x4) addr:0x0215a534
+gCompeEndScreen kind:bss addr:0x0215a540

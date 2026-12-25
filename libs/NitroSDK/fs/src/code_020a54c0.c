@@ -8,11 +8,6 @@
 #include "code_020c348c.h"
 #include "main/code_020b89fc.h"
 
-#define FIELD_CAMERA_CONTROL_FREE 2
-#define FIELD_CAMERA_CONTROL_EDITOR 3
-#define FIELD_CAMERA_CONTROL_WALK_MEET 0xa
-#define FIELD_CAMERA_CONTROL_BATH_BRUSH 0xb
-
 struct FieldCamera *gFieldCamera;
 
 void ClearFieldCameraPointers(void) {

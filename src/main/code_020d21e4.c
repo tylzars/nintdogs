@@ -73,7 +73,7 @@ const struct OverlayEntry gOverlayEntries[30] = {
     {3, NULL},
     {7, (s32(*)()) RunRelayScreen},
     {2, RunWarningScreen},
-    {29, RunCompeKind5Screen},
+    {29, RunCompeEndScreen},
 };
 
 s32 gLoadedOverlayIndex = -1;

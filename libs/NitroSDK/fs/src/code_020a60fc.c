@@ -181,7 +181,7 @@ struct ItemManager **ReleaseItemManager(void) {
     return &gItemManager;
 }
 
-void AddItemsToView3d(struct DogObject *view) {
+void AddItemsToView3d(struct View3d *view) {
     AddModelLoaderToView(gItemManager->mLoader, view);
 }
 

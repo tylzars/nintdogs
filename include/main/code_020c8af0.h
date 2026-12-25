@@ -83,7 +83,7 @@ extern struct SystemFlags gSystemFlags;
 extern struct ProfileId gLastProfileId;
 
 void InitView3dParams(struct View3dParams *params);
-void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params);
+struct View3d *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params);
 void InitSystemGlobals(void);
 void ReadSystemIniLine(u8 *line);
 void ReadSystemIni(u8 *text);

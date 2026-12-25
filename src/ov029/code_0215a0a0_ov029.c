@@ -17,11 +17,11 @@
 #include "main/code_020dc7dc.h"
 #include "code_0206906c.h"
 
-struct CompeKind5Screen *gCompeKind5Screen;
+struct CompeEndScreen *gCompeEndScreen;
 
-void NopCompeKind5Callback(void) {}
+void NopCompeEndCallback(void) {}
 
-struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap) {
+struct DisplaySettings *CreateCompeEndDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettings *display;
     struct DisplaySettingsDesc displayParams;
 
@@ -46,14 +46,14 @@ struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap) {
     return display;
 }
 
-void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
-    struct CompeKind5Screen *screen;
+void CreateCompeEndScreen(void *heap, s32 archiveIndex) {
+    struct CompeEndScreen *screen;
 
     LoadMessageFile(heap, MESSAGE_FILE_EVENT);
     LoadMessageFile(heap, MESSAGE_FILE_DOGSHOW);
     LoadMessageFile(heap, MESSAGE_FILE_AGILITY);
     LoadSceneDirArchive(heap, archiveIndex);
-    screen = HeapAlloc(heap, sizeof(struct CompeKind5Screen));
+    screen = HeapAlloc(heap, sizeof(struct CompeEndScreen));
     screen->mUnk_00 = 0;
     screen->mUnk_04 = 0;
     screen->mUnk_08 = 0;
@@ -64,10 +64,10 @@ void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     screen->mSubOam = CreateOamBuffer(heap, 0x80);
     SetConsoleMainOamBuffer(screen->mMainOam);
     SetConsoleSubOamBuffer(screen->mSubOam);
-    gCompeKind5Screen = screen;
+    gCompeEndScreen = screen;
 }
 
-void InitCompeKind5Screen(void) {
+void InitCompeEndScreen(void) {
     void *heap;
     struct DisplaySettings *display;
     struct DebugMonitorParams monitorParams;
@@ -80,9 +80,9 @@ void InitCompeKind5Screen(void) {
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
-    SetDebugMonitorCallback(3, NopCompeKind5Callback);
-    display = CreateCompeKind5Display(heap);
-    CreateCompeKind5Screen(heap, 3);
+    SetDebugMonitorCallback(3, NopCompeEndCallback);
+    display = CreateCompeEndDisplay(heap);
+    CreateCompeEndScreen(heap, 3);
     InitDisplayFromSettings(display);
     UploadMessageWindow();
     RequestLiveTestScene();
@@ -90,52 +90,52 @@ void InitCompeKind5Screen(void) {
     reg_GX_POWCNT &= ~0x8000;
 }
 
-static inline void UpdateCompeKind5Screen_inline(void) {
-    ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
-    ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
+static inline void UpdateCompeEndScreen_inline(void) {
+    ResetOamBuffer_inline(gCompeEndScreen->mMainOam);
+    ResetOamBuffer_inline(gCompeEndScreen->mSubOam);
     UpdateConsole();
 }
 
-void UpdateCompeKind5Screen(void) {
-    UpdateCompeKind5Screen_inline();
+void UpdateCompeEndScreen(void) {
+    UpdateCompeEndScreen_inline();
 }
 
-static inline void UploadCompeKind5Screen_inline(void) {
+static inline void UploadCompeEndScreen_inline(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
 
-    mainOam = gCompeKind5Screen->mMainOam;
+    mainOam = gCompeEndScreen->mMainOam;
     GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
-    subOam = gCompeKind5Screen->mSubOam;
+    subOam = gCompeEndScreen->mSubOam;
     GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
     UpdateConsoleBeforeTransfer();
     NNS_GfdDoVramTransfer();
     UpdateConsoleAfterTransfer();
 }
 
-void UploadCompeKind5Screen(void) {
-    UploadCompeKind5Screen_inline();
+void UploadCompeEndScreen(void) {
+    UploadCompeEndScreen_inline();
 }
 
 // screen of the compe archive that runs a console made with kind 5
-s32 RunCompeKind5Screen(void) {
+s32 RunCompeEndScreen(void) {
     BOOL running;
 
     running = TRUE;
-    InitCompeKind5Screen();
+    InitCompeEndScreen();
     StartFadeToClear(0x1e);
     while (running) {
         PrepareDisplayFrame();
-        UpdateCompeKind5Screen_inline();
+        UpdateCompeEndScreen_inline();
         if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
-        UploadCompeKind5Screen_inline();
+        UploadCompeEndScreen_inline();
         RecordFrameTimes();
     }
     StartFadeToFadedNegative(0x3c);
-    RunFramesUntilFaded(UpdateCompeKind5Screen, UploadCompeKind5Screen);
+    RunFramesUntilFaded(UpdateCompeEndScreen, UploadCompeEndScreen);
     ClearVramTransferQueuePointer();
     ReleaseConsole();
     ReleaseG3dManager();
@@ -143,6 +143,6 @@ s32 RunCompeKind5Screen(void) {
     ClearMessageFiles();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
-    gCompeKind5Screen = NULL;
+    gCompeEndScreen = NULL;
     return 0;
 }

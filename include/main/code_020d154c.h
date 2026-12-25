@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-#define SAVE_FOOTER_MAGIC_VALID 0x444f473f
-#define SAVE_FOOTER_MAGIC_INVALID 0x544f5458
-
 #define SAVE_BLOCK_REGISTRY 0
 #define SAVE_BLOCK_DOG 1
 #define SAVE_BLOCK_SOUND_COL 2

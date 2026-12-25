@@ -19,4 +19,4 @@ struct AgilityObstacleKinds {
 
 extern char *gAgilityArchiveName;
 
-s32 CreateAgilityObjects(s32 *heap);
+struct AgilityObjects *CreateAgilityObjects(s32 *heap);

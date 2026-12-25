@@ -2,6 +2,8 @@
 
 #include "code_020a7924.h"
 
+struct View3d;
+
 struct ModelLoader;
 struct DogObject;
 
@@ -26,7 +28,7 @@ s32 GetItemHitClass(s32 kind);
 void ItemLoadCallback(s32 loader, s32 event);
 struct ItemManager *CreateItemManager(s32 *heap);
 struct ItemManager **ReleaseItemManager(void);
-void AddItemsToView3d(struct DogObject *view);
+void AddItemsToView3d(struct View3d *view);
 void AddItemToManager(struct ItemObject *item);
 struct ItemObject *FindDogHeldItem(s32 dogIndex);
 void ReleaseItems();
