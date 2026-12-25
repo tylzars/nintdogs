@@ -200,7 +200,7 @@ void UpdateDogState718(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState719(struct DogObject *dog) {
@@ -214,7 +214,7 @@ void UpdateDogState719(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState720(struct DogObject *dog) {
@@ -228,7 +228,7 @@ void UpdateDogState720(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState721(struct DogObject *dog) {
@@ -242,7 +242,7 @@ void UpdateDogState721(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState722(struct DogObject *dog) {
@@ -256,7 +256,7 @@ void UpdateDogState722(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState723(struct DogObject *dog) {
@@ -266,7 +266,7 @@ void UpdateDogState723(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState724(struct DogObject *dog) {
@@ -277,7 +277,7 @@ void UpdateDogState724(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x32) != 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState725(struct DogObject *dog) {
@@ -291,7 +291,7 @@ void UpdateDogState725(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState726(struct DogObject *dog) {
@@ -302,7 +302,7 @@ void UpdateDogState726(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x32) != 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }
 
 void UpdateDogState727(struct DogObject *dog) {
@@ -313,5 +313,5 @@ void UpdateDogState727(struct DogObject *dog) {
     if (PickRandomBelow_inline(0x32) != 0) {
         return;
     }
-    func_0204f918(dog);
+    PickDogState718To727Next(dog);
 }

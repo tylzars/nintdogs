@@ -5,53 +5,53 @@
 #include "main/code_02057148.h"
 #include "code_020142a4.h"
 
-s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
-    s32 v1;
-    u16 v4;
-    struct DogObject *v5;
-    struct DogObject *v6;
-    u16 v10;
+s32 PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *otherDog) {
+    s32 reaction;
+    u16 roll;
+    struct DogObject *target649;
+    struct DogObject *target655;
+    u16 midRoll;
 
-    v1 = PickDogReactionAndAdjust(a0, a1);
-    switch (v1) {
+    reaction = PickDogReactionAndAdjust(dog, otherDog);
+    switch (reaction) {
         case 2:
-            v4 = PickRandomBelow_inline(3);
-            switch (v4) {
+            roll = PickRandomBelow_inline(3);
+            switch (roll) {
                 case 0:
-                    v5 = GetDogTargetDog(a0);
+                    target649 = GetDogTargetDog(dog);
                     if ((GetDogPairActionMask() & 4) == 0) {
-                        return PickDogConditionState(a0);
+                        return PickDogConditionState(dog);
                     }
-                    if (!v5) {
-                        return 0;
+                    if (!target649) {
+                        return FALSE;
                     }
-                    SetDogState(a0, 0x289);
-                    return 1;
+                    SetDogState(dog, 0x289);
+                    return TRUE;
                 case 1:
-                    v6 = GetDogTargetDog(a0);
+                    target655 = GetDogTargetDog(dog);
                     if ((GetDogPairActionMask() & 8) == 0) {
-                        return PickDogConditionState(a0);
+                        return PickDogConditionState(dog);
                     }
-                    if (!v6) {
-                        return 0;
+                    if (!target655) {
+                        return FALSE;
                     }
-                    SetDogState(a0, 0x28f);
-                    return 1;
+                    SetDogState(dog, 0x28f);
+                    return TRUE;
                 case 2:
-                    return TryStartDogPairState661_inline(a0);
+                    return TryStartDogPairState661_inline(dog);
             }
             break;
         case 1:
-            v10 = PickRandomBelow_inline(2);
-            switch (v10) {
+            midRoll = PickRandomBelow_inline(2);
+            switch (midRoll) {
                 case 0:
-                    return TryStartDogPairState661_inline(a0);
+                    return TryStartDogPairState661_inline(dog);
                 case 1:
-                    return PickDogCondition3To5OtherDogState(a0, a1, 0);
+                    return PickDogCondition3To5OtherDogState(dog, otherDog, 0);
             }
             break;
         case 0:
-            return TryStartDogPairState661_inline(a0);
+            return TryStartDogPairState661_inline(dog);
     }
-    return 0;
+    return FALSE;
 }

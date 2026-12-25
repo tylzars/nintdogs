@@ -183,7 +183,7 @@ void UpdateDogState649(struct DogObject *dog) {
         return;
     }
     if (frames == 0xc8) {
-        func_020526c4(dog, other);
+        PickDogState649Next(dog, other);
     }
 }
 
@@ -214,7 +214,7 @@ void UpdateDogState650(struct DogObject *dog) {
     if (isDone != 0) {
         return;
     }
-    func_020523b4(dog);
+    PickDogState650Next(dog);
 }
 
 void UpdateDogState651(struct DogObject *dog) {

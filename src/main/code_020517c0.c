@@ -4,97 +4,97 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-static inline s32 func_020517c0_inline4(struct DogObject *a0, struct DogObject *a1, s32 a2, s32 a3) {
+static inline s32 StartState655PairState(struct DogObject *dog, struct DogObject *otherDog, s32 state, s32 eventKind) {
     if ((GetDogPairActionMask() & 0x80) == 0) {
-        return PickDogConditionState(a0);
+        return PickDogConditionState(dog);
     }
-    if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
-        return 0;
+    if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (otherDog->mConditionKind - 4) & 0xff) <= 1) {
+        return FALSE;
     }
-    SetDogTarget(a0, (s16) (s32) a1->mDogIndex);
-    SetDogState(a0, a2);
-    SetDogTarget(a1, (s16) (s32) a0->mDogIndex);
-    RequestDogEvent(a1, a3);
-    return 1;
+    SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
+    SetDogState(dog, state);
+    SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
+    RequestDogEvent(otherDog, eventKind);
+    return TRUE;
 }
 
-static inline s32 func_020517c0_inline5(struct DogObject *a0, struct DogObject *a1, s32 a2) {
-    SetDogTarget(a1, (s16) (s32) a0->mDogIndex);
-    RequestDogEvent(a1, a2);
-    return 1;
+static inline s32 RequestState655PartnerEvent(struct DogObject *dog, struct DogObject *otherDog, s32 eventKind) {
+    SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
+    RequestDogEvent(otherDog, eventKind);
+    return TRUE;
 }
 
-s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
-    struct DogObject *v11;
-    s32 v19;
+s32 PickDogState655NextFromValue3(struct DogObject *dog, struct DogObject *otherDog) {
+    s32 otherState;
+    s32 reaction;
+    s32 reaction659;
+    struct DogObject *target;
+    s32 reaction660;
 
-    v1 = a1->mState;
-    switch (v1) {
+    otherState = otherDog->mState;
+    switch (otherState) {
         default:
-            v2 = PickDogPairReaction(a0, a1);
-            switch (v2) {
+            reaction = PickDogPairReaction(dog, otherDog);
+            switch (reaction) {
                 case 1:
-                    return func_0205146c_inline2(a0);
+                    return PickState656State717Or718(dog);
                 case 0:
-                    FinishDogTarget(a0);
-                    return PickDogConditionState(a0);
+                    FinishDogTarget(dog);
+                    return PickDogConditionState(dog);
                 case -1:
-                    return func_020517c0_inline5(a0, a1, 0x11);
+                    return RequestState655PartnerEvent(dog, otherDog, 0x11);
             }
             break;
         case 0x293:
-            v7 = PickDogPairReaction(a0, a1);
-            switch (v7) {
+            reaction659 = PickDogPairReaction(dog, otherDog);
+            switch (reaction659) {
                 case 1:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
-                            v11 = GetDogTargetDog(a0);
+                            target = GetDogTargetDog(dog);
                             if ((GetDogPairActionMask() & 0x10) == 0) {
-                                return PickDogConditionState(a0);
+                                return PickDogConditionState(dog);
                             }
-                            if (!v11) {
-                                return 0;
+                            if (!target) {
+                                return FALSE;
                             }
-                            a0->mEventValue = PickDogReaction(a0, v11);
-                            SetDogState(a0, 0x295);
-                            return 1;
+                            dog->mEventValue = PickDogReaction(dog, target);
+                            SetDogState(dog, 0x295);
+                            return TRUE;
                         case 1:
-                            return func_0205146c_inline2(a0);
+                            return PickState656State717Or718(dog);
                         case 2:
-                            return func_020517c0_inline4(a0, a1, 0x26e, 0x17);
+                            return StartState655PairState(dog, otherDog, 0x26e, 0x17);
                     }
                     break;
                 case -1:
                 case 0:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
-                            return func_020517c0_inline5(a0, a1, 0xf);
+                            return RequestState655PartnerEvent(dog, otherDog, 0xf);
                         case 1:
-                            return func_020517c0_inline5(a0, a1, 0x11);
+                            return RequestState655PartnerEvent(dog, otherDog, 0x11);
                         case 2:
-                            return func_020517c0_inline4(a0, a1, 0x272, 0x15);
+                            return StartState655PairState(dog, otherDog, 0x272, 0x15);
                     }
             }
             break;
         case 0x294:
-            v19 = PickDogPairReaction(a0, a1);
-            switch (v19) {
+            reaction660 = PickDogPairReaction(dog, otherDog);
+            switch (reaction660) {
                 case 1:
-                    return func_0205146c_inline2(a0);
+                    return PickState656State717Or718(dog);
                 case 0:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            return func_0205146c_inline2(a0);
+                            return PickState656State717Or718(dog);
                         case 1:
-                            return func_020517c0_inline5(a0, a1, 0x11);
+                            return RequestState655PartnerEvent(dog, otherDog, 0x11);
                     }
                 case -1:
-                    return func_020517c0_inline5(a0, a1, 0x11);
+                    return RequestState655PartnerEvent(dog, otherDog, 0x11);
             }
             break;
     }
-    return 0;
+    return FALSE;
 }

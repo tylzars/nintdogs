@@ -4,44 +4,44 @@
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
 
-s32 func_020523b4(struct DogObject *a0) {
-    struct DogObject *v1;
-    s32 v6;
+s32 PickDogState650Next(struct DogObject *dog) {
+    struct DogObject *target;
+    s32 reaction;
 
-    v1 = GetDogTargetDog(a0);
-    if (a0->mStateFrames > 0x78) {
-        FinishDogTarget(a0);
-        return PickDogConditionState(a0);
+    target = GetDogTargetDog(dog);
+    if (dog->mStateFrames > 0x78) {
+        FinishDogTarget(dog);
+        return PickDogConditionState(dog);
     }
-    if (!v1) {
-        FinishDogTarget(a0);
-        return SetDogState599(a0);
+    if (!target) {
+        FinishDogTarget(dog);
+        return SetDogState599(dog);
     }
-    if (IsDogCollidingWithDog(a0, GetDogIndex(v1)) != 0) {
-        if (func_0202dfe4(v1) != 0) {
-            return func_0205146c_inline2(a0);
+    if (IsDogCollidingWithDog(dog, GetDogIndex(target)) != 0) {
+        if (func_0202dfe4(target) != 0) {
+            return PickState656State717Or718(dog);
         } else {
-            v6 = PickDogPairReaction(a0, v1);
-            switch (v6) {
+            reaction = PickDogPairReaction(dog, target);
+            switch (reaction) {
                 case 1:
-                    return func_0205146c_inline2(a0);
+                    return PickState656State717Or718(dog);
                 case 0:
-                    FinishDogTarget(a0);
-                    return PickDogConditionState(a0);
+                    FinishDogTarget(dog);
+                    return PickDogConditionState(dog);
                 case -1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            SetDogTarget(v1, (s16) (s32) a0->mDogIndex);
-                            RequestDogEvent(v1, 9);
-                            return 1;
+                            SetDogTarget(target, (s16) (s32) dog->mDogIndex);
+                            RequestDogEvent(target, 9);
+                            return TRUE;
                         case 1:
-                            SetDogTarget(v1, (s16) (s32) a0->mDogIndex);
-                            RequestDogEvent(v1, 0x11);
-                            return 1;
+                            SetDogTarget(target, (s16) (s32) dog->mDogIndex);
+                            RequestDogEvent(target, 0x11);
+                            return TRUE;
                     }
                     break;
             }
         }
     }
-    return 0;
+    return FALSE;
 }

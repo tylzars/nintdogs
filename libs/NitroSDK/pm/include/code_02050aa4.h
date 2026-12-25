@@ -4,6 +4,6 @@
 
 struct DogObject;
 
-s32 func_02050aa4(void *a0, void *a1, s32 a2);
-s32 func_02050bfc(struct DogObject *a0);
-s32 func_02050cbc(struct DogObject *a0, struct DogObject *a1);
+s32 PickDogState662To665At250(void *dog, void *otherDog, s32 fallbackState);
+s32 PickDogEvent16State(struct DogObject *dog);
+s32 PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog);

@@ -5,8 +5,8 @@
 
 struct DogObject;
 
-s32 func_02050fb8(struct DogObject *a0, struct DogObject *a1);
-s32 func_020511a8(struct DogObject *a0);
-s32 func_02051220(struct DogObject *a0, void *a1);
-s32 func_02051444(struct DogObject *a0);
-s32 func_0205146c(struct DogObject *a0);
+s32 PickDogEvent16HighState(struct DogObject *dog, struct DogObject *otherDog);
+s32 SetDogEvent15State(struct DogObject *dog);
+s32 GetDogBodyPointKind(struct DogObject *dog, void *otherDog);
+s32 IsDogState673To696(struct DogObject *dog);
+s32 PickDogState656Next(struct DogObject *dog);

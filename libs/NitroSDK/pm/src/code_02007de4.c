@@ -2073,7 +2073,7 @@ void UpdateDogState1132To1135(struct DogObject *dog) {
     if (touchedIndex != -1) {
         ClearDogTrick40Or41_inline(dog);
         SetDogTarget(dog, (s16) touchedIndex);
-        func_020554bc(dog, otherDog);
+        PickDogStateWithDog(dog, otherDog);
         return;
     }
     if (!targetObject) {

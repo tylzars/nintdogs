@@ -258,7 +258,7 @@ void UpdateDogSmellInvite(struct DogObject *dog, struct DogObject *other, s32 us
     if (TryEndDogPairState_inline(dog, other) != 0) {
         return;
     }
-    if (func_02054108(dog) != 0) {
+    if (PickDogState632To633Next(dog) != 0) {
         return;
     }
     eventKind = dog->mPendingEventKind;
@@ -325,7 +325,7 @@ void UpdateDogState634(struct DogObject *dog) {
     if (isDone != 0) {
         return;
     }
-    func_02053d70(dog);
+    PickDogState634Next(dog);
 }
 
 void UpdateDogState635(struct DogObject *dog) {

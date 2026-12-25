@@ -34,7 +34,7 @@ static inline s32 TryEndDogBesideState_inline(struct DogObject *dog, s32 nextSta
         return 1;
     }
     if (frames == 250) {
-        return func_02050aa4(dog, other, nextState);
+        return PickDogState662To665At250(dog, other, nextState);
     }
     if (frames == 1000) {
         switch (PickDogPairReaction(dog, other)) {
@@ -95,7 +95,7 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
             AddScaledVec3(-0x4000, &sideAxis, &dog->mFaceTargetPos, &dog->mFaceTargetPos);
             side = 0;
         }
-        bodyPointKind = func_02051220(other, dog);
+        bodyPointKind = GetDogBodyPointKind(other, dog);
         if (bodyPointKind != 4) {
             if (PickRandomBelow_inline(2) != 0) {
                 nextState = 0x29d;

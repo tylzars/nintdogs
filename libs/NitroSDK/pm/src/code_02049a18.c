@@ -82,9 +82,9 @@ void UpdateDogState655(struct DogObject *dog) {
     } else {
         gestureCount = dog->mStateValue;
         if (gestureCount == 1) {
-            func_02051f4c(dog, otherDog);
+            PickDogState655NextAtValue1(dog, otherDog);
         } else if (gestureCount >= 3) {
-            func_020517c0(dog, otherDog);
+            PickDogState655NextFromValue3(dog, otherDog);
         }
     }
 }
@@ -116,7 +116,7 @@ void UpdateDogState656(struct DogObject *dog) {
     if (isDone != 0) {
         return;
     }
-    func_0205146c(dog);
+    PickDogState656Next(dog);
 }
 
 void UpdateDogState657(struct DogObject *dog) {

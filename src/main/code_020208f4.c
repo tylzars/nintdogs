@@ -5869,10 +5869,10 @@ s32 UpdateDogWalkToTarget(struct DogObject *dog, s32 flags) {
                             managerMode = gDogManager->mUnk_04;
                             switch (managerMode) {
                                 case 0:
-                                    func_02055440(dog, other, 0);
+                                    PickDogOtherDogStateByCondition(dog, other, 0);
                                     break;
                                 case 2:
-                                    func_02055440(dog, other, 0xa);
+                                    PickDogOtherDogStateByCondition(dog, other, 0xa);
                                     break;
                             }
                         }
@@ -6747,7 +6747,7 @@ BOOL TryStartDogTargetState(struct DogObject *dog, s32 allowAll) {
             other = GetUnflaggedTargetDog(GetDogTargetId(dog));
             if (other) {
                 if (gFieldSetup->mUnk_00 == 0xc) {
-                    func_020554bc(dog, other);
+                    PickDogStateWithDog(dog, other);
                     return TRUE;
                 }
                 StartRandomDogChase(dog);
@@ -7456,7 +7456,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mHeadPos;
             axis = dog->mSideAxis;
             AddScaledVec3(size >> 1, &axis, outPos, outPos);
-            if (func_02051444(dog)) {
+            if (IsDogState673To696(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 3), &axis, outPos, outPos);
             }
@@ -7470,7 +7470,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mHeadPos;
             axis = dog->mSideAxis;
             AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
-            if (func_02051444(dog)) {
+            if (IsDogState673To696(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 3), &axis, outPos, outPos);
             }
@@ -7530,7 +7530,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mNeckPos;
             axis = dog->mSideAxis;
             AddScaledVec3(size >> 1, &axis, outPos, outPos);
-            if (func_02051444(dog)) {
+            if (IsDogState673To696(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 2), &axis, outPos, outPos);
             }
@@ -7546,7 +7546,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             *outPos = dog->mNeckPos;
             axis = dog->mSideAxis;
             AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
-            if (func_02051444(dog)) {
+            if (IsDogState673To696(dog)) {
                 axis = dog->mFrontAxis;
                 AddScaledVec3(-(size >> 2), &axis, outPos, outPos);
             }
@@ -7640,7 +7640,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             AddScaledVec3(0x1cd4, &axisX, outPos, outPos);
             AddScaledVec3(0x4ce, &axisY, outPos, outPos);
             AddScaledVec3(-0x4ce, &axisZ, outPos, outPos);
-            if (func_02051444(dog)) {
+            if (IsDogState673To696(dog)) {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
             } else {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x166c);
@@ -7668,7 +7668,7 @@ void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
             AddScaledVec3(0x1cd4, &axisX, outPos, outPos);
             AddScaledVec3(0x4ce, &axisY, outPos, outPos);
             AddScaledVec3(0x4ce, &axisZ, outPos, outPos);
-            if (func_02051444(dog)) {
+            if (IsDogState673To696(dog)) {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
             } else {
                 outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x166c);
@@ -10801,67 +10801,67 @@ void ResetDogLook(struct DogObject *dog) {
 }
 
 void ProcessDogEvent7(struct DogObject *dog) {
-    func_02055368(dog);
+    PickDogEvent7State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent8(struct DogObject *dog) {
-    func_02054eac(dog);
+    PickDogEvent8State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent9(struct DogObject *dog) {
-    func_02053d08(dog);
+    SetDogEvent9State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent10(struct DogObject *dog) {
-    func_02053a80(dog);
+    PickDogEvent10State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent11(struct DogObject *dog) {
-    func_020530ec(dog);
+    SetDogEvent11State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent12(struct DogObject *dog) {
-    func_02052e30(dog);
+    PickDogEvent12State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent13(struct DogObject *dog) {
-    func_0205234c(dog);
+    SetDogEvent13State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent14(struct DogObject *dog) {
-    func_02052090(dog);
+    PickDogEvent14State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent15(struct DogObject *dog) {
-    func_020511a8(dog);
+    SetDogEvent15State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent16(struct DogObject *dog) {
-    func_02050bfc(dog);
+    PickDogEvent16State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent17(struct DogObject *dog) {
-    func_0204ff68(dog);
+    PickDogEvent17State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent18(struct DogObject *dog) {
-    func_0204fb34(dog);
+    PickDogEvent18State(dog);
     dog->mPendingEventKind = 0;
 }
 
 void ProcessDogEvent19(struct DogObject *dog) {
-    func_0204f8b0(dog);
+    SetDogEvent19State(dog);
     dog->mPendingEventKind = 0;
 }
 

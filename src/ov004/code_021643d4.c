@@ -1113,7 +1113,7 @@ void UpdateDogState1232(struct DogObject *dog) {
         SetDogPairActionMask(0x10);
         SetDogMeetResultOnce(2);
         SetDogTarget(dog, (s16) (s32) otherDog->mDogIndex);
-        func_020511a8(dog);
+        SetDogEvent15State(dog);
         return;
     }
     if (count >= 2) {

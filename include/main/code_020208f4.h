@@ -2075,22 +2075,22 @@ static inline s32 IsDogState661To665_inline(s32 state) {
     return 0;
 }
 
-static inline s32 func_0205146c_inline2(struct DogObject *a0) {
-    struct DogObject *v1;
+static inline s32 PickState656State717Or718(struct DogObject *dog) {
+    struct DogObject *target;
 
-    v1 = GetDogTargetDog(a0);
+    target = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
-        return PickDogConditionState(a0);
+        return PickDogConditionState(dog);
     }
-    if (!v1) {
+    if (!target) {
         return 0;
     }
     switch (PickRandomBelow_inline(2)) {
         case 0:
-            SetDogState(a0, 0x2cd);
+            SetDogState(dog, 0x2cd);
             return 1;
         case 1:
-            SetDogState(a0, 0x2ce);
+            SetDogState(dog, 0x2ce);
             return 1;
     }
     return 0;

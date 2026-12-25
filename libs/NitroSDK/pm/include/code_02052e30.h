@@ -4,6 +4,6 @@
 
 struct DogObject;
 
-s32 func_02052e30(struct DogObject *a0);
-s32 func_020530ec(struct DogObject *a0);
-s32 func_02053154(struct DogObject *a0);
+s32 PickDogEvent12State(struct DogObject *dog);
+s32 SetDogEvent11State(struct DogObject *dog);
+s32 PickDogState643Next(struct DogObject *dog);

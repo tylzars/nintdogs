@@ -5,135 +5,135 @@
 #include "code_02050fb8.h"
 #include "code_020142a4.h"
 
-static inline s16 func_02050cbc_inline3(struct DogObject *a0, struct DogObject *a1) {
-    Vec3 b0;
+static inline s16 IsEvent16OtherOnMinusSide(struct DogObject *dog, struct DogObject *otherDog) {
+    Vec3 otherPos;
 
-    GetDogPos(a1, &b0);
-    if (MulFixedRoundedWide_inline(b0.x - a0->mPos.x, a0->mSideAxis.x) +
-            MulFixedRoundedWide_inline(b0.z - a0->mPos.z, a0->mSideAxis.z) <=
+    GetDogPos(otherDog, &otherPos);
+    if (MulFixedRoundedWide_inline(otherPos.x - dog->mPos.x, dog->mSideAxis.x) +
+            MulFixedRoundedWide_inline(otherPos.z - dog->mPos.z, dog->mSideAxis.z) <=
         0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_02050cbc(struct DogObject *a0, struct DogObject *a1) {
-    switch (GetDogAnimSubPose(a0)) {
+s32 PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
+    switch (GetDogAnimSubPose(dog)) {
         case 1:
         case 2:
         case 3:
-            if (func_02050cbc_inline3(a0, a1) == 0) {
-                SetDogState(a0, 0x2b0);
+            if (IsEvent16OtherOnMinusSide(dog, otherDog) == 0) {
+                SetDogState(dog, 0x2b0);
             } else {
-                SetDogState(a0, 0x2af);
+                SetDogState(dog, 0x2af);
             }
-            return 1;
+            return TRUE;
         case 4:
         case 5:
         case 6:
-            SetDogState(a0, 0x2b9);
-            return 1;
+            SetDogState(dog, 0x2b9);
+            return TRUE;
         case 7:
         case 9:
         case 0xb:
         case 0xd:
-            SetDogState(a0, 0x2c3);
-            return 1;
+            SetDogState(dog, 0x2c3);
+            return TRUE;
         case 8:
         case 0xa:
         case 0xc:
         case 0xe:
-            SetDogState(a0, 0x2c8);
-            return 1;
+            SetDogState(dog, 0x2c8);
+            return TRUE;
         case 0:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    if (func_02050cbc_inline3(a0, a1) == 0) {
-                        SetDogState(a0, 0x2a8);
+                    if (IsEvent16OtherOnMinusSide(dog, otherDog) == 0) {
+                        SetDogState(dog, 0x2a8);
                     } else {
-                        SetDogState(a0, 0x2a7);
+                        SetDogState(dog, 0x2a7);
                     }
-                    return 1;
+                    return TRUE;
                 case 1:
-                    if (func_02050cbc_inline3(a0, a1) == 0) {
-                        SetDogState(a0, 0x2a6);
+                    if (IsEvent16OtherOnMinusSide(dog, otherDog) == 0) {
+                        SetDogState(dog, 0x2a6);
                     } else {
-                        SetDogState(a0, 0x2a5);
+                        SetDogState(dog, 0x2a5);
                     }
-                    return 1;
+                    return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02050bfc(struct DogObject *a0) {
-    struct DogObject *v1;
-    s32 v2;
+s32 PickDogEvent16State(struct DogObject *dog) {
+    struct DogObject *target;
+    s32 reaction;
 
-    v1 = GetDogTargetDog(a0);
-    if (!v1) {
-        return 0;
+    target = GetDogTargetDog(dog);
+    if (!target) {
+        return FALSE;
     }
-    if (func_0202dfe4(a0) != 0) {
-        a0->mEventValue = 1;
-        return func_02050cbc(a0, v1);
+    if (func_0202dfe4(dog) != 0) {
+        dog->mEventValue = 1;
+        return PickDogEvent16LowState(dog, target);
     }
-    v2 = PickDogReaction(a0, v1);
-    switch (v2) {
+    reaction = PickDogReaction(dog, target);
+    switch (reaction) {
         case 2:
         case 1:
-            a0->mEventValue = v2;
-            return func_02050fb8(a0, v1);
+            dog->mEventValue = reaction;
+            return PickDogEvent16HighState(dog, target);
         case 0:
-            a0->mEventValue = v2;
-            return func_02050cbc(a0, v1);
+            dog->mEventValue = reaction;
+            return PickDogEvent16LowState(dog, target);
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_02050aa4(void *a0, void *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 PickDogState662To665At250(void *dog, void *otherDog, s32 fallbackState) {
+    BOOL isOtherHighReaction;
+    s32 highPairReaction;
+    s32 pairReaction;
 
-    if (PickDogReaction(a1, a0) >= 1 && func_0202dfe4(a1) == 0) {
-        v1 = 1;
+    if (PickDogReaction(otherDog, dog) >= 1 && func_0202dfe4(otherDog) == 0) {
+        isOtherHighReaction = TRUE;
     } else {
-        v1 = 0;
+        isOtherHighReaction = FALSE;
     }
-    if (v1 != 0) {
-        v2 = PickDogPairReaction(a0, a1);
-        switch (v2) {
+    if (isOtherHighReaction != 0) {
+        highPairReaction = PickDogPairReaction(dog, otherDog);
+        switch (highPairReaction) {
             case -1:
             case 1:
-                return 0;
+                return FALSE;
             case 0:
-                SetDogState(a0, a2);
-                return 1;
+                SetDogState(dog, fallbackState);
+                return TRUE;
         }
     } else {
-        v3 = PickDogPairReaction(a0, a1);
-        switch (v3) {
+        pairReaction = PickDogPairReaction(dog, otherDog);
+        switch (pairReaction) {
             case 1:
-                switch (a2) {
+                switch (fallbackState) {
                     case 0x29a:
-                        SetDogState(a0, 0x29e);
-                        return 1;
+                        SetDogState(dog, 0x29e);
+                        return TRUE;
                     case 0x29b:
-                        SetDogState(a0, 0x29f);
-                        return 1;
+                        SetDogState(dog, 0x29f);
+                        return TRUE;
                     case 0x29c:
-                        SetDogState(a0, 0x2a0);
-                        return 1;
+                        SetDogState(dog, 0x2a0);
+                        return TRUE;
                 }
                 break;
             case -1:
             case 0:
-                SetDogState(a0, a2);
-                return 1;
+                SetDogState(dog, fallbackState);
+                return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

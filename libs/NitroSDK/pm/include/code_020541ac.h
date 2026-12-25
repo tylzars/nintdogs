@@ -4,5 +4,5 @@
 
 struct DogObject;
 
-s32 func_020541ac(struct DogObject *a0, struct DogObject *a1);
-s32 func_020545d0(struct DogObject *a0, struct DogObject *a1);
+s32 PickDogState632To633At800(struct DogObject *dog, struct DogObject *otherDog);
+s32 PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog);

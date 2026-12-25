@@ -329,9 +329,9 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         }
     }
     if (chaseKind == 3) {
-        func_02056404(dog, other);
+        PickDogCondition2PairState(dog, other);
         return;
     }
-    func_020554bc(dog, other);
+    PickDogStateWithDog(dog, other);
     return;
 }

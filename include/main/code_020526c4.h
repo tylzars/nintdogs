@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_020526c4(struct DogObject *a0, struct DogObject *a1);
+s32 PickDogState649Next(struct DogObject *dog, struct DogObject *otherDog);

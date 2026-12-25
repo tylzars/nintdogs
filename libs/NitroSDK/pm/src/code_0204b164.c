@@ -187,7 +187,7 @@ void UpdateDogState642(struct DogObject *dog) {
         FinishDogTarget(dog);
         isDone = SetDogState599(dog);
     } else {
-        isDone = frames != 0x1f4 ? 0 : func_02053508(dog, otherDog);
+        isDone = frames != 0x1f4 ? 0 : PickDogState642Next(dog, otherDog);
     }
     if (isDone != 0) {
         return;
@@ -248,7 +248,7 @@ void UpdateDogState643(struct DogObject *dog) {
     if (isDone != 0) {
         return;
     }
-    func_02053154(dog);
+    PickDogState643Next(dog);
 }
 
 void UpdateDogState644(struct DogObject *dog) {

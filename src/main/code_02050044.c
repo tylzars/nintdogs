@@ -5,261 +5,266 @@
 #include "code_02048360.h"
 #include "code_020142a4.h"
 
-s32 func_02050044(struct DogObject *a0, struct DogObject *a1, s32 a2) {
-    s32 v1;
-    u16 v4;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    u16 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    u16 v26;
-    u16 v29;
-    s32 v30;
-    s32 v31;
-    s32 v32;
-    s32 v33;
-    s32 v34;
-    u16 v37;
-    u16 v40;
-    u16 v43;
-    s32 v44;
-    s32 v45;
-    s32 v46;
-    s32 v47;
-    s32 v48;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
+s32 PickDogState673To716Next(struct DogObject *dog, struct DogObject *otherDog, s32 kind) {
+    BOOL isHighReaction;
+    u16 highRoll0;
+    s32 highOffsetX4;
+    s32 highAxisX4;
+    s32 highOffsetZ4;
+    s32 highAxisZ4;
+    s32 isHighMinusSide4;
+    u16 highRoll1;
+    s32 highOffsetX1;
+    s32 highAxisX1;
+    s32 highOffsetZ1;
+    s32 highAxisZ1;
+    s32 isHighMinusSide1;
+    u16 lowRoll0;
+    u16 lowRoll4;
+    s32 lowOffsetX4;
+    s32 lowAxisX4;
+    s32 lowOffsetZ4;
+    s32 lowAxisZ4;
+    s32 isLowMinusSide4;
+    u16 lowRoll7;
+    u16 lowRoll8;
+    u16 lowRoll1;
+    s32 lowOffsetX1;
+    s32 lowAxisX1;
+    s32 lowOffsetZ1;
+    s32 lowAxisZ1;
+    s32 isLowMinusSide1;
+    Vec3 highOtherPos1;
+    Vec3 highOtherPos4;
+    Vec3 lowOtherPos1;
+    Vec3 lowOtherPos4;
 
-    if (PickDogReaction(a0, a1) >= 1 && func_0202dfe4(a0) == 0) {
-        v1 = 1;
+    if (PickDogReaction(dog, otherDog) >= 1 && func_0202dfe4(dog) == 0) {
+        isHighReaction = TRUE;
     } else {
-        v1 = 0;
+        isHighReaction = FALSE;
     }
-    if (v1 != 0) {
-        switch (a2) {
+    if (isHighReaction != 0) {
+        switch (kind) {
             case 0:
-                v4 = PickRandomBelow_inline(8);
-                switch (v4) {
+                highRoll0 = PickRandomBelow_inline(8);
+                switch (highRoll0) {
                     case 0:
-                        SetDogState(a0, 0x2a7);
-                        return 1;
+                        SetDogState(dog, 0x2a7);
+                        return TRUE;
                     case 1:
-                        SetDogState(a0, 0x2a8);
-                        return 1;
+                        SetDogState(dog, 0x2a8);
+                        return TRUE;
                     case 2:
-                        SetDogState(a0, 0x2a9);
-                        return 1;
+                        SetDogState(dog, 0x2a9);
+                        return TRUE;
                     case 3:
-                        SetDogState(a0, 0x2aa);
-                        return 1;
+                        SetDogState(dog, 0x2aa);
+                        return TRUE;
                     default:
-                        SetDogState(a0, 0x2ac);
-                        return 1;
+                        SetDogState(dog, 0x2ac);
+                        return TRUE;
                 }
                 break;
             case 1:
             case 2:
             case 3:
-                v18 = PickRandomBelow_inline(0xa);
-                switch (v18) {
+                highRoll1 = PickRandomBelow_inline(0xa);
+                switch (highRoll1) {
                     default:
-                        SetDogState(a0, 0x2ae);
-                        return 1;
+                        SetDogState(dog, 0x2ae);
+                        return TRUE;
                     case 0:
-                        SetDogState(a0, 0x2b6);
-                        return 1;
+                        SetDogState(dog, 0x2b6);
+                        return TRUE;
                     case 1:
-                        GetDogPos(a1, &b0);
-                        v19 = b0.x - a0->mPos.x;
-                        v20 = a0->mSideAxis.x;
-                        v21 = b0.z - a0->mPos.z;
-                        v22 = a0->mSideAxis.z;
-                        v23 = 0;
-                        if (MUL_FIXED12_ROUNDED(v19, v20) + MUL_FIXED12_ROUNDED(v21, v22) <= 0) {
-                            v23 = 1;
+                        GetDogPos(otherDog, &highOtherPos1);
+                        highOffsetX1 = highOtherPos1.x - dog->mPos.x;
+                        highAxisX1 = dog->mSideAxis.x;
+                        highOffsetZ1 = highOtherPos1.z - dog->mPos.z;
+                        highAxisZ1 = dog->mSideAxis.z;
+                        isHighMinusSide1 = 0;
+                        if (MUL_FIXED12_ROUNDED(highOffsetX1, highAxisX1) +
+                                MUL_FIXED12_ROUNDED(highOffsetZ1, highAxisZ1) <=
+                            0) {
+                            isHighMinusSide1 = 1;
                         }
-                        if ((s16) v23 == 0) {
-                            SetDogState(a0, 0x2b7);
+                        if ((s16) isHighMinusSide1 == 0) {
+                            SetDogState(dog, 0x2b7);
                         } else {
-                            SetDogState(a0, 0x2b8);
+                            SetDogState(dog, 0x2b8);
                         }
-                        return 1;
+                        return TRUE;
                 }
             case 4:
                 if (PickRandomBelow_inline(0x64) != 0) {
-                    SetDogState(a0, 0x2ba);
-                    return 1;
+                    SetDogState(dog, 0x2ba);
+                    return TRUE;
                 }
-                GetDogPos(a1, &b12);
-                v7 = b12.x - a0->mPos.x;
-                v8 = a0->mSideAxis.x;
-                v9 = b12.z - a0->mPos.z;
-                v10 = a0->mSideAxis.z;
-                v11 = 0;
-                if (MUL_FIXED12_ROUNDED(v7, v8) + MUL_FIXED12_ROUNDED(v9, v10) <= 0) {
-                    v11 = 1;
+                GetDogPos(otherDog, &highOtherPos4);
+                highOffsetX4 = highOtherPos4.x - dog->mPos.x;
+                highAxisX4 = dog->mSideAxis.x;
+                highOffsetZ4 = highOtherPos4.z - dog->mPos.z;
+                highAxisZ4 = dog->mSideAxis.z;
+                isHighMinusSide4 = 0;
+                if (MUL_FIXED12_ROUNDED(highOffsetX4, highAxisX4) + MUL_FIXED12_ROUNDED(highOffsetZ4, highAxisZ4) <=
+                    0) {
+                    isHighMinusSide4 = 1;
                 }
-                if ((s16) v11 == 0) {
-                    SetDogState(a0, 0x2c1);
+                if ((s16) isHighMinusSide4 == 0) {
+                    SetDogState(dog, 0x2c1);
                 } else {
-                    SetDogState(a0, 0x2c2);
+                    SetDogState(dog, 0x2c2);
                 }
-                return 1;
+                return TRUE;
             case 7:
                 if (PickRandomBelow_inline(0x64) != 0) {
-                    SetDogState(a0, 0x2c3);
-                    return 1;
+                    SetDogState(dog, 0x2c3);
+                    return TRUE;
                 }
-                SetDogState(a0, 0x2c7);
-                return 1;
+                SetDogState(dog, 0x2c7);
+                return TRUE;
             case 8:
                 if (PickRandomBelow_inline(0x64) != 0) {
-                    SetDogState(a0, 0x2c8);
-                    return 1;
+                    SetDogState(dog, 0x2c8);
+                    return TRUE;
                 }
-                SetDogState(a0, 0x2cc);
-                return 1;
+                SetDogState(dog, 0x2cc);
+                return TRUE;
         }
     } else {
-        switch (a2) {
+        switch (kind) {
             case 0:
-                v26 = PickRandomBelow_inline(6);
-                switch (v26) {
+                lowRoll0 = PickRandomBelow_inline(6);
+                switch (lowRoll0) {
                     case 0:
-                        SetDogState(a0, 0x2a7);
-                        return 1;
+                        SetDogState(dog, 0x2a7);
+                        return TRUE;
                     case 1:
-                        SetDogState(a0, 0x2a8);
-                        return 1;
+                        SetDogState(dog, 0x2a8);
+                        return TRUE;
                     case 2:
-                        SetDogState(a0, 0x2a9);
-                        return 1;
+                        SetDogState(dog, 0x2a9);
+                        return TRUE;
                     case 3:
-                        SetDogState(a0, 0x2aa);
-                        return 1;
+                        SetDogState(dog, 0x2aa);
+                        return TRUE;
                     case 4:
-                        SetDogState(a0, 0x2ac);
-                        return 1;
+                        SetDogState(dog, 0x2ac);
+                        return TRUE;
                     case 5:
-                        SetDogState(a0, 0x2ab);
-                        return 1;
+                        SetDogState(dog, 0x2ab);
+                        return TRUE;
                 }
                 break;
             case 1:
             case 2:
             case 3:
-                v43 = PickRandomBelow_inline(6);
-                switch (v43) {
+                lowRoll1 = PickRandomBelow_inline(6);
+                switch (lowRoll1) {
                     case 0:
-                        SetDogState(a0, 0x2b1);
-                        return 1;
+                        SetDogState(dog, 0x2b1);
+                        return TRUE;
                     case 1:
-                        SetDogState(a0, 0x2b2);
-                        return 1;
+                        SetDogState(dog, 0x2b2);
+                        return TRUE;
                     case 2:
-                        SetDogState(a0, 0x2b3);
-                        return 1;
+                        SetDogState(dog, 0x2b3);
+                        return TRUE;
                     case 3:
-                        SetDogState(a0, 0x2b4);
-                        return 1;
+                        SetDogState(dog, 0x2b4);
+                        return TRUE;
                     case 4:
-                        GetDogPos(a1, &b24);
-                        v44 = b24.x - a0->mPos.x;
-                        v45 = a0->mSideAxis.x;
-                        v46 = b24.z - a0->mPos.z;
-                        v47 = a0->mSideAxis.z;
-                        v48 = 0;
-                        if (MUL_FIXED12_ROUNDED(v44, v45) + MUL_FIXED12_ROUNDED(v46, v47) <= 0) {
-                            v48 = 1;
+                        GetDogPos(otherDog, &lowOtherPos1);
+                        lowOffsetX1 = lowOtherPos1.x - dog->mPos.x;
+                        lowAxisX1 = dog->mSideAxis.x;
+                        lowOffsetZ1 = lowOtherPos1.z - dog->mPos.z;
+                        lowAxisZ1 = dog->mSideAxis.z;
+                        isLowMinusSide1 = 0;
+                        if (MUL_FIXED12_ROUNDED(lowOffsetX1, lowAxisX1) + MUL_FIXED12_ROUNDED(lowOffsetZ1, lowAxisZ1) <=
+                            0) {
+                            isLowMinusSide1 = 1;
                         }
-                        if ((s16) v48 == 0) {
-                            SetDogState(a0, 0x2b7);
+                        if ((s16) isLowMinusSide1 == 0) {
+                            SetDogState(dog, 0x2b7);
                         } else {
-                            SetDogState(a0, 0x2b8);
+                            SetDogState(dog, 0x2b8);
                         }
-                        return 1;
+                        return TRUE;
                     case 5:
-                        SetDogState(a0, 0x2b5);
-                        return 1;
+                        SetDogState(dog, 0x2b5);
+                        return TRUE;
                 }
                 break;
             case 4:
-                v29 = PickRandomBelow_inline(7);
-                switch (v29) {
+                lowRoll4 = PickRandomBelow_inline(7);
+                switch (lowRoll4) {
                     case 0:
-                        SetDogState(a0, 0x2bb);
-                        return 1;
+                        SetDogState(dog, 0x2bb);
+                        return TRUE;
                     case 1:
-                        SetDogState(a0, 0x2bc);
-                        return 1;
+                        SetDogState(dog, 0x2bc);
+                        return TRUE;
                     case 2:
-                        SetDogState(a0, 0x2bd);
-                        return 1;
+                        SetDogState(dog, 0x2bd);
+                        return TRUE;
                     case 3:
-                        SetDogState(a0, 0x2be);
-                        return 1;
+                        SetDogState(dog, 0x2be);
+                        return TRUE;
                     case 4:
-                        SetDogState(a0, 0x2c0);
-                        return 1;
+                        SetDogState(dog, 0x2c0);
+                        return TRUE;
                     case 5:
-                        GetDogPos(a1, &b36);
-                        v30 = b36.x - a0->mPos.x;
-                        v31 = a0->mSideAxis.x;
-                        v32 = b36.z - a0->mPos.z;
-                        v33 = a0->mSideAxis.z;
-                        v34 = 0;
-                        if (MUL_FIXED12_ROUNDED(v30, v31) + MUL_FIXED12_ROUNDED(v32, v33) <= 0) {
-                            v34 = 1;
+                        GetDogPos(otherDog, &lowOtherPos4);
+                        lowOffsetX4 = lowOtherPos4.x - dog->mPos.x;
+                        lowAxisX4 = dog->mSideAxis.x;
+                        lowOffsetZ4 = lowOtherPos4.z - dog->mPos.z;
+                        lowAxisZ4 = dog->mSideAxis.z;
+                        isLowMinusSide4 = 0;
+                        if (MUL_FIXED12_ROUNDED(lowOffsetX4, lowAxisX4) + MUL_FIXED12_ROUNDED(lowOffsetZ4, lowAxisZ4) <=
+                            0) {
+                            isLowMinusSide4 = 1;
                         }
-                        if ((s16) v34 == 0) {
-                            SetDogState(a0, 0x2c1);
+                        if ((s16) isLowMinusSide4 == 0) {
+                            SetDogState(dog, 0x2c1);
                         } else {
-                            SetDogState(a0, 0x2c2);
+                            SetDogState(dog, 0x2c2);
                         }
-                        return 1;
+                        return TRUE;
                     case 6:
-                        SetDogState(a0, 0x2bf);
-                        return 1;
+                        SetDogState(dog, 0x2bf);
+                        return TRUE;
                 }
                 break;
             case 7:
-                v37 = PickRandomBelow_inline(3);
-                switch (v37) {
+                lowRoll7 = PickRandomBelow_inline(3);
+                switch (lowRoll7) {
                     case 0:
-                        SetDogState(a0, 0x2c4);
-                        return 1;
+                        SetDogState(dog, 0x2c4);
+                        return TRUE;
                     case 1:
-                        SetDogState(a0, 0x2c6);
-                        return 1;
+                        SetDogState(dog, 0x2c6);
+                        return TRUE;
                     case 2:
-                        SetDogState(a0, 0x2c7);
-                        return 1;
+                        SetDogState(dog, 0x2c7);
+                        return TRUE;
                 }
                 break;
             case 8:
-                v40 = PickRandomBelow_inline(3);
-                switch (v40) {
+                lowRoll8 = PickRandomBelow_inline(3);
+                switch (lowRoll8) {
                     case 0:
-                        SetDogState(a0, 0x2c9);
-                        return 1;
+                        SetDogState(dog, 0x2c9);
+                        return TRUE;
                     case 1:
-                        SetDogState(a0, 0x2cb);
-                        return 1;
+                        SetDogState(dog, 0x2cb);
+                        return TRUE;
                     case 2:
-                        SetDogState(a0, 0x2cc);
-                        return 1;
+                        SetDogState(dog, 0x2cc);
+                        return TRUE;
                 }
                 break;
         }
     }
-    return 0;
+    return FALSE;
 }

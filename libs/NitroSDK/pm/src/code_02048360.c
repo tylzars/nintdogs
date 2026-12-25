@@ -209,7 +209,7 @@ void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
             if (IsDogAnimAtEnd(dog) == 0) {
                 return;
             }
-            func_02050044(dog, targetDog, kind);
+            PickDogState673To716Next(dog, targetDog, kind);
             return;
         }
     }
@@ -236,7 +236,7 @@ void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, s32 isDone) {
             if (isDone == 0) {
                 return;
             }
-            func_02050044(dog, targetDog, kind);
+            PickDogState673To716Next(dog, targetDog, kind);
             return;
         }
     }
