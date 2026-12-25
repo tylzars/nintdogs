@@ -6,58 +6,58 @@
 #include "linked_list_add_remove_and_walk.h"
 
 s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header) {
-    struct ArchiveFatBlock *v1;
-    struct ArchiveBlockHeader *v2;
-    struct ArchiveBlockHeader *v3;
-    s32 v5;
-    struct ArchiveBlockHeader *v6;
-    s32 v7;
-    u8 *v8;
-    struct NNSFndArchive *v9;
+    struct ArchiveFatBlock *fatBlock;
+    struct ArchiveBlockHeader *fntBlock;
+    struct ArchiveBlockHeader *imageBlock;
+    s32 blockIndex;
+    struct ArchiveBlockHeader *block;
+    s32 signature;
+    u8 *fileImage;
+    struct NNSFndArchive *loadedArchive;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0;
+    fatBlock = 0;
+    fntBlock = 0;
+    imageBlock = 0;
     if (ArchiveHeaderMatches(header) == 0) {
-        return (s32) v1;
+        return (s32) fatBlock;
     }
-    v5 = 0;
-    v6 = OFFSET_PTR(struct ArchiveBlockHeader, header, header->mHeaderSize);
+    blockIndex = 0;
+    block = OFFSET_PTR(struct ArchiveBlockHeader, header, header->mHeaderSize);
     if ((s32) header->mDataBlocks > 0) {
         do {
-            v7 = v6->mKind;
-            switch (v7) {
+            signature = block->mKind;
+            switch (signature) {
                 default:
-                    switch (v7) {
+                    switch (signature) {
                         case 0x464e5442:
-                            v2 = v6;
+                            fntBlock = block;
                             break;
                     }
                     break;
                 case 0x46415442:
-                    v1 = (struct ArchiveFatBlock *) v6;
+                    fatBlock = (struct ArchiveFatBlock *) block;
                     break;
                 case 0x46494d47:
-                    v3 = v6;
+                    imageBlock = block;
                     break;
             }
-            v5++;
-            v6 = OFFSET_PTR(struct ArchiveBlockHeader, v6, v6->mSize);
-        } while (v5 < header->mDataBlocks);
+            blockIndex++;
+            block = OFFSET_PTR(struct ArchiveBlockHeader, block, block->mSize);
+        } while (blockIndex < header->mDataBlocks);
     }
-    v9 = archive;
-    InitArchive(&v9->mFsArchive);
-    v9->mArcBinary = header;
-    v9->mFatData = v1;
-    v8 = (u8 *) (v3 + 1);
-    v9->mFileImage = v8;
-    if (RegisterArchiveName(&v9->mFsArchive, name, strlen(name)) == 0) {
+    loadedArchive = archive;
+    InitArchive(&loadedArchive->mFsArchive);
+    loadedArchive->mArcBinary = header;
+    loadedArchive->mFatData = fatBlock;
+    fileImage = (u8 *) (imageBlock + 1);
+    loadedArchive->mFileImage = fileImage;
+    if (RegisterArchiveName(&loadedArchive->mFsArchive, name, strlen(name)) == 0) {
         return 0;
     }
-    if (LoadArchive(&v9->mFsArchive, v8, (u8 *) (v1 + 1) - v8, v1->mHeader.mSize - sizeof(*v1), (u8 *) (v2 + 1) - v8,
-                    v2->mSize - 8, 0, 0) != 0) {
+    if (LoadArchive(&loadedArchive->mFsArchive, fileImage, (u8 *) (fatBlock + 1) - fileImage, fatBlock->mHeader.mSize - sizeof(*fatBlock), (u8 *) (fntBlock + 1) - fileImage,
+                    fntBlock->mSize - 8, 0, 0) != 0) {
         return 1;
     }
-    FS_ReleaseArchiveName(&v9->mFsArchive);
+    FS_ReleaseArchiveName(&loadedArchive->mFsArchive);
     return 0;
 }

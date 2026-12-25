@@ -2,39 +2,39 @@
 #include "code_020652a4.h"
 
 s32 WriteEmptyPacket(u8 *buffer, s32 indexMask, u8 requestId) {
-    u8 *v1;
-    u8 *v2;
-    u8 b0;
-    u16 b2;
+    u8 *indexMaskCursor;
+    u8 *requestIdCursor;
+    u8 kindByte;
+    u16 indexMaskHalf;
 
-    b2 = indexMask;
-    b0 = 1;
-    MI_CpuCopy8(&b0, buffer, 1);
-    v1 = buffer + 1;
-    MI_CpuCopy8(&b2, v1, 2);
-    v2 = v1 + 2;
-    MI_CpuCopy8(&requestId, v2, 1);
-    return v2 + 1 - buffer;
+    indexMaskHalf = indexMask;
+    kindByte = 1;
+    MI_CpuCopy8(&kindByte, buffer, 1);
+    indexMaskCursor = buffer + 1;
+    MI_CpuCopy8(&indexMaskHalf, indexMaskCursor, 2);
+    requestIdCursor = indexMaskCursor + 2;
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    return requestIdCursor + 1 - buffer;
 }
 
-s32 WriteBlockCountRequestPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4) {
-    u8 *v1;
-    u8 *v2;
-    u8 *v3;
-    u8 *v4;
-    u8 b0;
-    u16 b2;
+s32 WriteBlockCountRequestPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 sendChunkSize, u32 receiveChunkSize) {
+    u8 *indexMaskCursor;
+    u8 *requestIdCursor;
+    u8 *sendSizeCursor;
+    u8 *receiveSizeCursor;
+    u8 kindByte;
+    u16 indexMaskHalf;
 
-    b2 = a1;
-    b0 = 2;
-    MI_CpuCopy8(&b0, a0, 1);
-    v1 = a0 + 1;
-    MI_CpuCopy8(&b2, v1, 2);
-    v2 = v1 + 2;
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 2);
-    v4 = v3 + 2;
-    MI_CpuCopy8(&a4, v4, 2);
-    return v4 + 2 - a0;
+    indexMaskHalf = indexMask;
+    kindByte = 2;
+    MI_CpuCopy8(&kindByte, buffer, 1);
+    indexMaskCursor = buffer + 1;
+    MI_CpuCopy8(&indexMaskHalf, indexMaskCursor, 2);
+    requestIdCursor = indexMaskCursor + 2;
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    sendSizeCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&sendChunkSize, sendSizeCursor, 2);
+    receiveSizeCursor = sendSizeCursor + 2;
+    MI_CpuCopy8(&receiveChunkSize, receiveSizeCursor, 2);
+    return receiveSizeCursor + 2 - buffer;
 }

@@ -14,137 +14,137 @@ static inline u8 *WritePacketHeader(u8 *buf, s32 peerBitmap, u8 kind) {
     return cursor + 2;
 }
 
-s32 WriteBlockCountReplyPacket(u8 *a0, s32 a1, u8 a2, s16 a3, s16 a4, s16 a5) {
-    u8 *v2;
-    u8 *v3;
-    u8 *v4;
-    u8 *v5;
+s32 WriteBlockCountReplyPacket(u8 *buffer, s32 indexMask, u8 requestId, s16 blockCount, s16 sendChunkSize, s16 receiveChunkSize) {
+    u8 *requestIdCursor;
+    u8 *blockCountCursor;
+    u8 *sendSizeCursor;
+    u8 *receiveSizeCursor;
 
-    v2 = WritePacketHeader(a0, a1, 3);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 2);
-    v4 = v3 + 2;
-    MI_CpuCopy8(&a4, v4, 2);
-    v5 = v4 + 2;
-    MI_CpuCopy8(&a5, v5, 2);
-    return v5 + 2 - a0;
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 3);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    blockCountCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&blockCount, blockCountCursor, 2);
+    sendSizeCursor = blockCountCursor + 2;
+    MI_CpuCopy8(&sendChunkSize, sendSizeCursor, 2);
+    receiveSizeCursor = sendSizeCursor + 2;
+    MI_CpuCopy8(&receiveChunkSize, receiveSizeCursor, 2);
+    return receiveSizeCursor + 2 - buffer;
 }
 
-s32 WriteBlockDataRequestPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4) {
-    u8 *v2;
-    u8 *v3;
-    u8 *v4;
+s32 WriteBlockDataRequestPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex) {
+    u8 *requestIdCursor;
+    u8 *blockIdCursor;
+    u8 *chunkIndexCursor;
 
-    v2 = WritePacketHeader(a0, a1, 4);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 4);
-    v4 = v3 + 4;
-    MI_CpuCopy8(&a4, v4, 4);
-    return v4 + 4 - a0;
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 4);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    blockIdCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&blockId, blockIdCursor, 4);
+    chunkIndexCursor = blockIdCursor + 4;
+    MI_CpuCopy8(&chunkIndex, chunkIndexCursor, 4);
+    return chunkIndexCursor + 4 - buffer;
 }
 
-s32 WriteBlockDataPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4, const void *a5, u32 a6) {
-    u8 *v2;
-    u8 *v3;
-    u8 *v4;
-    const void *v5;
-    u8 *v6;
+s32 WriteBlockDataPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex, const void *data, u32 dataSize) {
+    u8 *requestIdCursor;
+    u8 *blockIdCursor;
+    u8 *chunkIndexCursor;
+    const void *source;
+    u8 *dataCursor;
 
-    v2 = WritePacketHeader(a0, a1, 5);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 4);
-    v4 = v3 + 4;
-    MI_CpuCopy8(&a4, v4, 4);
-    v5 = a5;
-    v6 = v4 + 4;
-    if (v5 == NULL) {
-        MI_CpuFill8(v6, 0, a6);
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 5);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    blockIdCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&blockId, blockIdCursor, 4);
+    chunkIndexCursor = blockIdCursor + 4;
+    MI_CpuCopy8(&chunkIndex, chunkIndexCursor, 4);
+    source = data;
+    dataCursor = chunkIndexCursor + 4;
+    if (source == NULL) {
+        MI_CpuFill8(dataCursor, 0, dataSize);
     } else {
-        MI_CpuCopy8(v5, v6, a6);
+        MI_CpuCopy8(source, dataCursor, dataSize);
     }
-    return v6 + a6 - a0;
+    return dataCursor + dataSize - buffer;
 }
 
-s32 WriteBlockNodeRequestPacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4) {
-    u8 *v2;
-    u8 *v3;
-    u8 *v4;
+s32 WriteBlockNodeRequestPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex) {
+    u8 *requestIdCursor;
+    u8 *blockIdCursor;
+    u8 *chunkIndexCursor;
 
-    v2 = WritePacketHeader(a0, a1, 6);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 4);
-    v4 = v3 + 4;
-    MI_CpuCopy8(&a4, v4, 4);
-    return v4 + 4 - a0;
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 6);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    blockIdCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&blockId, blockIdCursor, 4);
+    chunkIndexCursor = blockIdCursor + 4;
+    MI_CpuCopy8(&chunkIndex, chunkIndexCursor, 4);
+    return chunkIndexCursor + 4 - buffer;
 }
 
-s32 WriteBlockNodePacket(u8 *a0, s32 a1, u8 a2, u32 a3, u32 a4, const void *a5, u32 a6) {
-    u8 *v2;
-    u8 *v3;
-    u8 *v4;
-    const void *v5;
-    u8 *v6;
+s32 WriteBlockNodePacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId, u32 chunkIndex, const void *data, u32 dataSize) {
+    u8 *requestIdCursor;
+    u8 *blockIdCursor;
+    u8 *chunkIndexCursor;
+    const void *source;
+    u8 *dataCursor;
 
-    v2 = WritePacketHeader(a0, a1, 7);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 4);
-    v4 = v3 + 4;
-    MI_CpuCopy8(&a4, v4, 4);
-    v5 = a5;
-    v6 = v4 + 4;
-    if (v5 == NULL) {
-        MI_CpuFill8(v6, 0, a6);
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 7);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    blockIdCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&blockId, blockIdCursor, 4);
+    chunkIndexCursor = blockIdCursor + 4;
+    MI_CpuCopy8(&chunkIndex, chunkIndexCursor, 4);
+    source = data;
+    dataCursor = chunkIndexCursor + 4;
+    if (source == NULL) {
+        MI_CpuFill8(dataCursor, 0, dataSize);
     } else {
-        MI_CpuCopy8(v5, v6, a6);
+        MI_CpuCopy8(source, dataCursor, dataSize);
     }
-    return v6 + a6 - a0;
+    return dataCursor + dataSize - buffer;
 }
 
-s32 WriteNoMissingChunkPacket(u8 *a0, s32 a1, u8 a2, u32 a3) {
-    u8 *v2;
-    u8 *v3;
+s32 WriteNoMissingChunkPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId) {
+    u8 *requestIdCursor;
+    u8 *blockIdCursor;
 
-    v2 = WritePacketHeader(a0, a1, 8);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 4);
-    return v3 + 4 - a0;
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 8);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    blockIdCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&blockId, blockIdCursor, 4);
+    return blockIdCursor + 4 - buffer;
 }
 
-s32 WriteNoMissingChunkReplyPacket(u8 *a0, s32 a1, u8 a2, u32 a3) {
-    u8 *v2;
-    u8 *v3;
+s32 WriteNoMissingChunkReplyPacket(u8 *buffer, s32 indexMask, u8 requestId, u32 blockId) {
+    u8 *requestIdCursor;
+    u8 *blockIdCursor;
 
-    v2 = WritePacketHeader(a0, a1, 9);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a3, v3, 4);
-    return v3 + 4 - a0;
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 9);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    blockIdCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&blockId, blockIdCursor, 4);
+    return blockIdCursor + 4 - buffer;
 }
 
-s32 WriteBytesPacket(u8 *a0, s32 a1, u8 a2, const void *a3, u8 a4) {
-    u8 *v2;
-    u8 *v3;
-    u8 *v4;
+s32 WriteBytesPacket(u8 *buffer, s32 indexMask, u8 requestId, const void *bytes, u8 byteCount) {
+    u8 *requestIdCursor;
+    u8 *byteCountCursor;
+    u8 *bytesCursor;
 
-    v2 = WritePacketHeader(a0, a1, 0xa);
-    MI_CpuCopy8(&a2, v2, 1);
-    v3 = v2 + 1;
-    MI_CpuCopy8(&a4, v3, 1);
-    v4 = v3 + 1;
-    MI_CpuCopy8(a3, v4, 9);
-    return v4 + 9 - a0;
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 0xa);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    byteCountCursor = requestIdCursor + 1;
+    MI_CpuCopy8(&byteCount, byteCountCursor, 1);
+    bytesCursor = byteCountCursor + 1;
+    MI_CpuCopy8(bytes, bytesCursor, 9);
+    return bytesCursor + 9 - buffer;
 }
 
-s32 WriteBytesReplyPacket(u8 *a0, s32 a1, u8 a2) {
-    u8 *v2;
+s32 WriteBytesReplyPacket(u8 *buffer, s32 indexMask, u8 requestId) {
+    u8 *requestIdCursor;
 
-    v2 = WritePacketHeader(a0, a1, 0xb);
-    MI_CpuCopy8(&a2, v2, 1);
-    return v2 + 1 - a0;
+    requestIdCursor = WritePacketHeader(buffer, indexMask, 0xb);
+    MI_CpuCopy8(&requestId, requestIdCursor, 1);
+    return requestIdCursor + 1 - buffer;
 }

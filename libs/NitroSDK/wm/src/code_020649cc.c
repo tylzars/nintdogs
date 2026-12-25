@@ -82,12 +82,12 @@ s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, 
 s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16 size, u16 aidBits, u16 port, u16 g) {
     WMArm9Buf *work;
     s32 result;
-    s32 v7;
-    u16 v6;
-    u16 v5;
+    s32 isParent;
+    u16 sendSizeLimit;
+    u16 childBitmap;
     WMStatus *status;
 
-    v5 = 1;
+    childBitmap = 1;
     work = WMi_GetSystemWork();
     status = work->mStatusArea;
     result = WMi_CheckStateEx(2, 9, 10);
@@ -95,25 +95,25 @@ s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16
         return result;
     }
     DC_InvalidateRange(&status->mMpSendSize, 2);
-    v6 = status->mMpSendSize;
+    sendSizeLimit = status->mMpSendSize;
     DC_InvalidateRange(&status->mOwnMemberIndex, 2);
-    v7 = status->mOwnMemberIndex == 0;
-    if (v7 == 1) {
+    isParent = status->mOwnMemberIndex == 0;
+    if (isParent == 1) {
         DC_InvalidateRange(&status->mConnectedChildren, 2);
-        v5 = status->mConnectedChildren;
+        childBitmap = status->mConnectedChildren;
         DC_InvalidateRange(&status->mMpReadyBitmap, 2);
     }
     if (data == 0) {
         return 6;
     }
-    if (v5 == 0) {
+    if (childBitmap == 0) {
         return 7;
     }
     DC_InvalidateRange(&status->mMpSendBuf, 2);
     if (data == status->mMpSendBuf) {
         return 6;
     }
-    if (size + (v7 != 0 ? 4 : 2) > v6) {
+    if (size + (isParent != 0 ? 4 : 2) > sendSizeLimit) {
         return 6;
     }
     if (size == 0) {

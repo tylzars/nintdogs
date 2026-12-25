@@ -58,41 +58,41 @@ static inline void SetCellOamPos(struct OamEntry *oam, s32 x, s32 y) {
 
 s32 NNS_G2dMakeCellToOams(struct OamEntry *pDstOams, u32 numDstOam, NNSG2dCellDataWithBR *pCell, s32 *pMtxSR,
                           s32 *pBaseTrans, u16 affineIndex, s32 bDoubleAffine) {
-    u32 v1;
-    u16 v2;
-    struct OamEntry *v3;
-    u32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 b0[2];
+    u32 oamCount;
+    u16 oamIndex;
+    struct OamEntry *dstOam;
+    u32 sizeBits;
+    s32 halfWidth;
+    s32 halfHeight;
+    s32 effect;
+    s32 oamOffset[2];
 
-    v1 = numDstOam < pCell->mNumOAMAttrs ? numDstOam : pCell->mNumOAMAttrs;
-    for (v2 = 0; v2 < v1; v2++) {
-        v3 = &pDstOams[v2];
-        CopyCellOamAttrs(pCell, v2, v3);
+    oamCount = numDstOam < pCell->mNumOAMAttrs ? numDstOam : pCell->mNumOAMAttrs;
+    for (oamIndex = 0; oamIndex < oamCount; oamIndex++) {
+        dstOam = &pDstOams[oamIndex];
+        CopyCellOamAttrs(pCell, oamIndex, dstOam);
         if (pMtxSR != 0 || pBaseTrans != 0) {
-            GetCellOamPosFx32(v3, b0);
+            GetCellOamPosFx32(dstOam, oamOffset);
             if (pMtxSR != 0) {
-                MulMtx22(b0, pMtxSR, b0);
-                v4 = v3->mAttr01 & 0xc000c000;
-                v5 = gObjShapeWidth[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
-                v6 = gObjShapeHeight[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
-                b0[0] += v5 * (pMtxSR[0] - 0x1000) + pMtxSR[2] * v6;
-                b0[1] += v6 * (pMtxSR[3] - 0x1000) + pMtxSR[1] * v5;
+                MulMtx22(oamOffset, pMtxSR, oamOffset);
+                sizeBits = dstOam->mAttr01 & 0xc000c000;
+                halfWidth = gObjShapeWidth[(s32) (sizeBits & 0xc000) >> 0xe][(sizeBits & 0xc0000000) >> 0x1e] >> 1;
+                halfHeight = gObjShapeHeight[(s32) (sizeBits & 0xc000) >> 0xe][(sizeBits & 0xc0000000) >> 0x1e] >> 1;
+                oamOffset[0] += halfWidth * (pMtxSR[0] - 0x1000) + pMtxSR[2] * halfHeight;
+                oamOffset[1] += halfHeight * (pMtxSR[3] - 0x1000) + pMtxSR[1] * halfWidth;
                 if (bDoubleAffine != 0) {
-                    b0[0] -= v5 << 0xc;
-                    b0[1] -= v6 << 0xc;
+                    oamOffset[0] -= halfWidth << 0xc;
+                    oamOffset[1] -= halfHeight << 0xc;
                 }
-                v7 = bDoubleAffine != 0 ? 0x300 : 0x100;
-                SetCellOamAffine(v3, v7, affineIndex);
+                effect = bDoubleAffine != 0 ? 0x300 : 0x100;
+                SetCellOamAffine(dstOam, effect, affineIndex);
             }
             if (pBaseTrans != 0) {
-                b0[0] += pBaseTrans[0];
-                b0[1] += pBaseTrans[1];
+                oamOffset[0] += pBaseTrans[0];
+                oamOffset[1] += pBaseTrans[1];
             }
-            SetCellOamPos(v3, (b0[0] + 0x800) >> 0xc, (b0[1] + 0x800) >> 0xc);
+            SetCellOamPos(dstOam, (oamOffset[0] + 0x800) >> 0xc, (oamOffset[1] + 0x800) >> 0xc);
         }
     }
-    return v1;
+    return oamCount;
 }

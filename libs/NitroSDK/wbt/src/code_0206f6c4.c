@@ -7,117 +7,117 @@
 
 s32 gLastReplyIndex = 1;
 
-s32 BuildParentPacketUnchecked(u8 *a0, s32 a1) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
+s32 BuildParentPacketUnchecked(u8 *buffer, s32 bufferSize) {
+    void *transfer;
+    s32 entryIndex;
+    s32 bytesReplySize;
+    s32 blockCountReplySize;
+    s32 nodeReplySize;
+    s32 noMissingReplySize;
+    s32 requestSize;
+    s32 commandSize;
+    s32 dataEntryIndex;
+    s32 dataReplySize;
+    s32 nodeEntryIndex;
+    s32 nodeAlwaysReplySize;
 
-    v1 = GetBlockTransfer();
-    v2 = gLastReplyIndex;
+    transfer = GetBlockTransfer();
+    entryIndex = gLastReplyIndex;
     do {
-        v2++;
-        if (v2 > 0xf) {
-            v2 = 1;
+        entryIndex++;
+        if (entryIndex > 0xf) {
+            entryIndex = 1;
         }
-        v3 = ReplyToBytesPacket(v1, v2, a0, a1);
-        if (v3 != 0) {
-            gLastReplyIndex = v2;
-            return v3;
+        bytesReplySize = ReplyToBytesPacket(transfer, entryIndex, buffer, bufferSize);
+        if (bytesReplySize != 0) {
+            gLastReplyIndex = entryIndex;
+            return bytesReplySize;
         }
-        v4 = ReplyToBlockCountRequest(v1, v2, a0, a1);
-        if (v4 != 0) {
-            gLastReplyIndex = v2;
-            return v4;
+        blockCountReplySize = ReplyToBlockCountRequest(transfer, entryIndex, buffer, bufferSize);
+        if (blockCountReplySize != 0) {
+            gLastReplyIndex = entryIndex;
+            return blockCountReplySize;
         }
-        v5 = ReplyToBlockNodeRequest(v1, v2, a0, a1);
-        if (v5 != 0) {
-            gLastReplyIndex = v2;
-            return v5;
+        nodeReplySize = ReplyToBlockNodeRequest(transfer, entryIndex, buffer, bufferSize);
+        if (nodeReplySize != 0) {
+            gLastReplyIndex = entryIndex;
+            return nodeReplySize;
         }
-        v6 = ReplyToNoMissingChunk(v1, v2, a0, a1);
-        if (v6 != 0) {
-            gLastReplyIndex = v2;
-            return v6;
+        noMissingReplySize = ReplyToNoMissingChunk(transfer, entryIndex, buffer, bufferSize);
+        if (noMissingReplySize != 0) {
+            gLastReplyIndex = entryIndex;
+            return noMissingReplySize;
         }
-    } while (v2 != gLastReplyIndex);
-    v7 = WBTi_CheckRequest(v1, a0, a1);
-    if (v7 != 0) {
-        return v7;
+    } while (entryIndex != gLastReplyIndex);
+    requestSize = WBTi_CheckRequest(transfer, buffer, bufferSize);
+    if (requestSize != 0) {
+        return requestSize;
     }
-    v8 = WBTi_SwitchNextCommand(v1, a0, a1);
-    if (v8 != 0) {
-        return v8;
+    commandSize = WBTi_SwitchNextCommand(transfer, buffer, bufferSize);
+    if (commandSize != 0) {
+        return commandSize;
     }
-    v9 = gLastReplyIndex;
+    dataEntryIndex = gLastReplyIndex;
     do {
-        v9++;
-        if (v9 > 0xf) {
-            v9 = 1;
+        dataEntryIndex++;
+        if (dataEntryIndex > 0xf) {
+            dataEntryIndex = 1;
         }
-        v10 = ReplyToBlockDataRequest(v1, v9, a0, a1);
-        if (v10 != 0) {
-            gLastReplyIndex = v9;
-            return v10;
+        dataReplySize = ReplyToBlockDataRequest(transfer, dataEntryIndex, buffer, bufferSize);
+        if (dataReplySize != 0) {
+            gLastReplyIndex = dataEntryIndex;
+            return dataReplySize;
         }
-    } while (v9 != gLastReplyIndex);
-    for (v11 = 1; v11 < 0x10; v11++) {
-        v12 = ReplyToBlockNodeRequestAlways(v1, v11, a0, a1);
-        if (v12 != 0) {
-            return v12;
+    } while (dataEntryIndex != gLastReplyIndex);
+    for (nodeEntryIndex = 1; nodeEntryIndex < 0x10; nodeEntryIndex++) {
+        nodeAlwaysReplySize = ReplyToBlockNodeRequestAlways(transfer, nodeEntryIndex, buffer, bufferSize);
+        if (nodeAlwaysReplySize != 0) {
+            return nodeAlwaysReplySize;
         }
     }
-    return WriteEmptyPacket(a0, 0xfffe, 0);
+    return WriteEmptyPacket(buffer, 0xfffe, 0);
 }
 
-void ReceivePacketFromIndex(s32 a0, u8 *a1, s32 a2) {
-    if (a2 <= 0) {
+void ReceivePacketFromIndex(s32 index, u8 *packet, s32 size) {
+    if (size <= 0) {
         return;
     }
-    WBT_CallPacketRecvHook(GetBlockTransfer(), a0, a1, a2);
+    WBT_CallPacketRecvHook(GetBlockTransfer(), index, packet, size);
 }
 
-void ReceiveParentPacket(u8 *a0, s32 a1) {
-    WBT_CallPacketRecvHook(GetBlockTransfer(), 0, a0, a1);
+void ReceiveParentPacket(u8 *packet, s32 size) {
+    WBT_CallPacketRecvHook(GetBlockTransfer(), 0, packet, size);
 }
 
-void BuildChildPacketUnchecked(u8 *a0, s32 a1) {
-    void *v1;
+void BuildChildPacketUnchecked(u8 *buffer, s32 bufferSize) {
+    void *transfer;
 
-    v1 = GetBlockTransfer();
-    if (ReplyToBytesPacket(v1, 0, a0, a1) != 0) {
+    transfer = GetBlockTransfer();
+    if (ReplyToBytesPacket(transfer, 0, buffer, bufferSize) != 0) {
         return;
     }
-    if (ReplyToBlockCountRequest(v1, 0, a0, a1) != 0) {
+    if (ReplyToBlockCountRequest(transfer, 0, buffer, bufferSize) != 0) {
         return;
     }
-    if (ReplyToBlockNodeRequest(v1, 0, a0, a1) != 0) {
+    if (ReplyToBlockNodeRequest(transfer, 0, buffer, bufferSize) != 0) {
         return;
     }
-    if (ReplyToNoMissingChunk(v1, 0, a0, a1) != 0) {
+    if (ReplyToNoMissingChunk(transfer, 0, buffer, bufferSize) != 0) {
         return;
     }
-    if (ReplyToBlockDataRequest(v1, 0, a0, a1) != 0) {
+    if (ReplyToBlockDataRequest(transfer, 0, buffer, bufferSize) != 0) {
         return;
     }
-    if (ReplyToBlockNodeRequestAlways(v1, 0, a0, a1) != 0) {
+    if (ReplyToBlockNodeRequestAlways(transfer, 0, buffer, bufferSize) != 0) {
         return;
     }
-    if (WBTi_CheckRequest(v1, a0, a1) != 0) {
+    if (WBTi_CheckRequest(transfer, buffer, bufferSize) != 0) {
         return;
     }
-    if (WBTi_SwitchNextCommand(v1, a0, a1) != 0) {
+    if (WBTi_SwitchNextCommand(transfer, buffer, bufferSize) != 0) {
         return;
     }
-    WriteEmptyPacket(a0, 0xffff, 0);
+    WriteEmptyPacket(buffer, 0xffff, 0);
 }
 
 static inline void ResetBlockTransferState(void (*callback)()) {
@@ -147,11 +147,11 @@ static inline void ResetBlockTransferState(void (*callback)()) {
 }
 
 void WBT_InitParent(s32 sendSize, s32 receiveSize, void (*callback)()) {
-    s32 v1;
+    s32 enabled;
 
-    v1 = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag == TRUE) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(enabled);
         return;
     }
     gBlockTransferSetupFlag = TRUE;
@@ -160,15 +160,15 @@ void WBT_InitParent(s32 sendSize, s32 receiveSize, void (*callback)()) {
     ResetBlockTransferState(callback);
     SetSendChunkSize(sendSize - 0xe);
     SetReceiveChunkSize(receiveSize - 0xe);
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }
 
 void WBT_InitChild(void (*callback)()) {
-    s32 v1;
+    s32 enabled;
 
-    v1 = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (gBlockTransferSetupFlag == TRUE) {
-        OS_RestoreInterrupts(v1);
+        OS_RestoreInterrupts(enabled);
         return;
     }
     gBlockTransferSetupFlag = TRUE;
@@ -177,15 +177,15 @@ void WBT_InitChild(void (*callback)()) {
     ResetBlockTransferState(callback);
     SetSendChunkSize(0);
     SetReceiveChunkSize(0);
-    OS_RestoreInterrupts(v1);
+    OS_RestoreInterrupts(enabled);
 }
 
 s32 WBT_End(void) {
-    s32 v1;
+    s32 enabled;
 
-    v1 = OS_DisableInterrupts();
+    enabled = OS_DisableInterrupts();
     if (!gBlockTransferSetupFlag) {
-        return OS_RestoreInterrupts(v1);
+        return OS_RestoreInterrupts(enabled);
     }
     gBlockTransferSetupFlag = FALSE;
     WBT_SetOwnAid(-1);
@@ -193,5 +193,5 @@ s32 WBT_End(void) {
     ResetBlockTransferState(0);
     SetSendChunkSize(-1);
     SetReceiveChunkSize(-1);
-    return OS_RestoreInterrupts(v1);
+    return OS_RestoreInterrupts(enabled);
 }

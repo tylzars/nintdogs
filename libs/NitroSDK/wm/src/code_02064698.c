@@ -1,22 +1,22 @@
 #include "code_02064698.h"
 
 s32 WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
-    WMArm9Buf *v3;
-    WMStatus *v1;
-    s32 v2;
+    WMArm9Buf *work;
+    WMStatus *status;
+    s32 result;
 
-    v3 = WMi_GetSystemWork();
-    v2 = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
-    if (v2 != 0) {
-        return v2;
+    work = WMi_GetSystemWork();
+    result = WMi_CheckStateEx(5, 7, 9, 8, 10, 11);
+    if (result != 0) {
+        return result;
     }
-    v1 = v3->mStatusArea;
-    if (v1->mState == 7 || v1->mState == 9) {
+    status = work->mStatusArea;
+    if (status->mState == 7 || status->mState == 9) {
         if (aid < 1 || aid > 15) {
             return 6;
         }
-        DC_InvalidateRange(&v1->mConnectedChildren, 2);
-        if ((v3->mStatusArea->mConnectedChildren & (1 << aid)) == 0) {
+        DC_InvalidateRange(&status->mConnectedChildren, 2);
+        if ((work->mStatusArea->mConnectedChildren & (1 << aid)) == 0) {
             return 7;
         }
     } else {
@@ -25,9 +25,9 @@ s32 WM_Disconnect(WirelessMessageCallback callback, u32 aid) {
         }
     }
     WMi_SetCallbackTable(13, callback);
-    v2 = SendWirelessCommand(13, 1, 1 << aid);
-    if (v2 == 0) {
-        v2 = 2;
+    result = SendWirelessCommand(13, 1, 1 << aid);
+    if (result == 0) {
+        result = 2;
     }
-    return v2;
+    return result;
 }

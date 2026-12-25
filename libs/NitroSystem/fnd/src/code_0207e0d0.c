@@ -3,14 +3,14 @@
 #include "code_0207e154.h"
 
 void *ArchiveFileGetAddress(char *path) {
-    void *v1;
-    FSFile b0;
+    void *address;
+    FSFile file;
 
-    v1 = 0;
-    InitFile(&b0);
-    if (FS_OpenFile(&b0, path) != 0) {
-        v1 = ((struct NNSFndArchive *) b0.mArc)->mFileImage + b0.mProp.w.mUnk_04;
-        FS_CloseFile(&b0);
+    address = 0;
+    InitFile(&file);
+    if (FS_OpenFile(&file, path) != 0) {
+        address = ((struct NNSFndArchive *) file.mArc)->mFileImage + file.mProp.w.mUnk_04;
+        FS_CloseFile(&file);
     }
-    return v1;
+    return address;
 }

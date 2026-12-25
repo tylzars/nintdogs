@@ -13,20 +13,20 @@ OSMessage gWirelessRequestSlots[10];
 WirelessRequestBlock gWirelessRequestBuffers[10] __attribute__((aligned(32)));
 
 s32 WM_Init(void *wmSysBuf, u16 dmaNo) {
-    s32 v1;
+    s32 result;
 
-    v1 = WmInitCore(wmSysBuf, dmaNo, 0x1700);
-    if (v1 == 0) {
+    result = WmInitCore(wmSysBuf, dmaNo, 0x1700);
+    if (result == 0) {
         wm9buf->mScanOnlyFlag = 0;
     }
-    return v1;
+    return result;
 }
 
 s32 WmInitCore(struct WirelessSystemBuffer *wmSysBuf, u32 dmaNo, s32 bufSize) {
-    s32 v7;
-    WirelessRequestBlock *v6;
-    void *v5;
-    s32 v4;
+    s32 index;
+    WirelessRequestBlock *request;
+    void *none;
+    s32 port;
 
     if (wmInitialized != 0) {
         return 3;
@@ -57,24 +57,24 @@ s32 WmInitCore(struct WirelessSystemBuffer *wmSysBuf, u32 dmaNo, s32 bufSize) {
     wm9buf->mRequestArea = (u8 *) wm9buf->mStatusArea + 0x800;
     wm9buf->mMessageArea = (WirelessMessage *) ((u8 *) wm9buf->mRequestArea + 0x100);
     WmClearFifoRecvFlag();
-    v4 = 0;
+    port = 0;
     wm9buf->mDmaNo = dmaNo;
-    wm9buf->mUnk_15c = v4;
-    v5 = 0;
+    wm9buf->mUnk_15c = port;
+    none = 0;
     do {
-        SetPortCallback((u16) v4, (WirelessMessageCallback) v5, v5);
-        v4++;
-    } while (v4 < 0x10);
+        SetPortCallback((u16) port, (WirelessMessageCallback) none, none);
+        port++;
+    } while (port < 0x10);
     InitMessageQueue(&gWirelessRequestQueue, gWirelessRequestSlots, 0xa);
-    v6 = gWirelessRequestBuffers;
-    v7 = 0;
+    request = gWirelessRequestBuffers;
+    index = 0;
     do {
-        v6->mId = 0x8000;
-        DC_StoreRange(v6, 2);
-        SendMessage(&gWirelessRequestQueue, (OSMessage) v6, 1);
-        v7++;
-        v6++;
-    } while (v7 < 0xa);
+        request->mId = 0x8000;
+        DC_StoreRange(request, 2);
+        SendMessage(&gWirelessRequestQueue, (OSMessage) request, 1);
+        index++;
+        request++;
+    } while (index < 0xa);
     PXI_SetFifoRecvCallback(0xa, (PXIFifoCallback) ReceiveWirelessFifo);
     return 0;
 }

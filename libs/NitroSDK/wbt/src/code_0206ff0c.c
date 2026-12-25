@@ -2,14 +2,14 @@
 #include "code_02070054.h"
 
 s32 WBT_GetCurrentDownloadProgress(s32 blockId, s32 entryIndex, s32 *receivedChunkCountOut, s32 *chunkCountOut) {
-    BlockTransfer *v1;
-    WBTPacketBitmap *v2;
+    BlockTransfer *transfer;
+    WBTPacketBitmap *receiveBitmap;
 
-    v1 = GetBlockTransfer();
-    v2 = &v1->mEntries[entryIndex].mReceive.mUnk_00;
-    if (v1->mCurrentRequest.mCommand == 4 && v1->mCurrentRequest.mData.mPrepareSendData.mBlockId == blockId) {
-        *chunkCountOut = v2->mTotal;
-        *receivedChunkCountOut = v2->mCount;
+    transfer = GetBlockTransfer();
+    receiveBitmap = &transfer->mEntries[entryIndex].mReceive.mUnk_00;
+    if (transfer->mCurrentRequest.mCommand == 4 && transfer->mCurrentRequest.mData.mPrepareSendData.mBlockId == blockId) {
+        *chunkCountOut = receiveBitmap->mTotal;
+        *receivedChunkCountOut = receiveBitmap->mCount;
         return 1;
     }
     return 0;
