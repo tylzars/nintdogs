@@ -69,7 +69,7 @@ s32 GetWalkReadyEvent(void);
 void ClearWalkMarkHighlights(void);
 s32 SetWalkMapBgScroll(void);
 
-struct Unkov001_0215c540;
+struct TrainingBook;
 struct WalkCellState;
 
 struct WalkCellState {

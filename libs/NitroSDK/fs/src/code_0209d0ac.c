@@ -275,10 +275,10 @@ void InitShopScene(struct ShopScene *scene) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0xa, 0);
         ClearTextBoxByKey(0, row + 0xa);
     }
-    func_02102608(1, 1);
-    func_02102608(0, 1);
-    func_02102608(3, 1);
-    func_02102608(2, 3);
+    SetLayerCellPriorities(1, 1);
+    SetLayerCellPriorities(0, 1);
+    SetLayerCellPriorities(3, 1);
+    SetLayerCellPriorities(2, 3);
     prevScene = gConsole->mPrevScene;
     if (prevScene == 6 || prevScene == 0x18 || prevScene == 0x1a) {
         params->mScroll = 0;

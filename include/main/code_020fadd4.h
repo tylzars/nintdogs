@@ -23,7 +23,7 @@
 struct NumberDisplay;
 struct PanelHandlers;
 struct CountNumberPanel;
-struct Unk020fb590;
+struct CountTxtPanel;
 struct DcPointPanel;
 struct PointNotice;
 struct PanelState;
@@ -33,7 +33,7 @@ struct CountNumberPanel {
     /* 4 */ s32 mZeroFrames;
 };
 
-struct Unk020fb590 {
+struct CountTxtPanel {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };

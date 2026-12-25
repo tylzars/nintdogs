@@ -13,9 +13,9 @@ struct MessageFile;
 struct TextBox;
 struct CellLayout;
 struct ObjTextBoxData;
-struct Unk020f240cY;
+struct ObjRecordArray;
 
-struct Unk020f240cY {
+struct ObjRecordArray {
     /* 0 */ struct ObjRecord mRecords[1];
 };
 

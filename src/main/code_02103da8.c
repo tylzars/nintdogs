@@ -89,7 +89,7 @@ void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames) {
 }
 
 void UpdateWallpaperSceneLeave(struct WallpaperScene *scene) {
-    if (scene->mUnk_08 != 0) {
+    if (scene->mWaitsForFade != 0) {
         if (!IsSubBrightnessFadeFaded()) {
             return;
         }

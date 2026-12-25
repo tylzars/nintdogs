@@ -187,11 +187,11 @@ void SetCellLayoutVisible(struct CellLayout *layout, struct CellState *cellState
     }
 }
 
-void LoadDcEndPlaceBg(s32 place, struct Unk020fbca0 *dcEnd) {
+void LoadDcEndPlaceBg(s32 place, struct DcEndPanel *dcEnd) {
     s32 storedPlace;
 
-    dcEnd->mUnk_04 = place;
-    storedPlace = dcEnd->mUnk_04;
+    dcEnd->mPlace = place;
+    storedPlace = dcEnd->mPlace;
     if (storedPlace < 1) {
         return;
     }
@@ -217,9 +217,9 @@ void LoadDcEndPlaceBg(s32 place, struct Unk020fbca0 *dcEnd) {
     }
 }
 
-void InitDcEndPanel(struct Unk020fbca0 *dcEnd) {
+void InitDcEndPanel(struct DcEndPanel *dcEnd) {
     dcEnd->mUnk_00 = 0;
-    dcEnd->mUnk_04 = 0;
+    dcEnd->mPlace = 0;
 }
 
 void NopAdvanceDcEndPanel(void) {}

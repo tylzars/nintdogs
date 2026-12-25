@@ -376,7 +376,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_234, gScriptNumberText);
             return gScriptNumberText;
         case 0x30009:
-            FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_238, gScriptNumberText);
+            FormatDecimal(GetScriptSceneWork(gConsole)->mDcPoints, gScriptNumberText);
             return gScriptNumberText;
         case 0x30013:
             return GetCompeWinStreakText(entry);

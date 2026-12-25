@@ -3,21 +3,21 @@
 #include "types.h"
 #include "main/code_020ec1ec.h"
 
-struct Unk020f4f70;
+struct ScriptScene;
 void ClearScriptText(void);
 void ShowScriptTalkKindCell(s32 soundKind);
-void InitScriptScene(struct Unk020f4f70 *state);
-void UpdateScriptScene(struct Unk020f4f70 *script);
+void InitScriptScene(struct ScriptScene *state);
+void UpdateScriptScene(struct ScriptScene *script);
 void NopSetupScriptSceneMain(void);
-void UpdateScriptSceneMain(struct Unk020f4f70 *script);
+void UpdateScriptSceneMain(struct ScriptScene *script);
 void NopScriptSceneBeforeTransfer(void);
 void NopScriptSceneAfterTransfer(void);
-void SetupScriptSceneEnter(struct Unk020f4f70 *script);
-void UpdateScriptSceneEnter(struct Unk020f4f70 *script);
-void SetupScriptSceneLeave(struct Unk020f4f70 *script);
-void UpdateScriptSceneLeave(struct Unk020f4f70 *script);
+void SetupScriptSceneEnter(struct ScriptScene *script);
+void UpdateScriptSceneEnter(struct ScriptScene *script);
+void SetupScriptSceneLeave(struct ScriptScene *script);
+void UpdateScriptSceneLeave(struct ScriptScene *script);
 
-void UpdateDsScript(struct Unk020f4f70 *script);
+void UpdateDsScript(struct ScriptScene *script);
 
 struct PanelHandlers;
 
@@ -25,7 +25,7 @@ extern u16 gScriptSlideObjectIds[6];
 
 void SetDsListCount(s32 count);
 s32 GetDsListIndex(void);
-void UpdateDcScript(struct Unk020f4f70 *script);
-void InitScriptSlide(struct Unk020f4f70 *script);
+void UpdateDcScript(struct ScriptScene *script);
+void InitScriptSlide(struct ScriptScene *script);
 s32 GetDsLastRoundKind(void);
 s32 GetDsRoundKind(void);

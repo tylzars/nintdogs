@@ -71,7 +71,7 @@ struct ItemListScene {
     /* 092c */ s32 mTouchedItemIndex;
     /* 0930 */ s32 mTouchedRow;
     /* 0934 */ s32 mTouchedDetailRow;
-    /* 0938 */ s32 mUnk_938;
+    /* 0938 */ s32 mItemCount;
     /* 093c */ s32 mStateFrames;
     /* 0940 */ s32 mPanelScrollX;
     /* 0944 */ s32 mDetailTextBox;

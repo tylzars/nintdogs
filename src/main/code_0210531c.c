@@ -93,11 +93,11 @@ void ResetHomeButtons(void) {
 
     gConsole->mHomeChoice = 0;
     scene = GetHomeSceneWork(gConsole);
-    ResetButton(&scene->mUnk_18);
-    ResetButton(&scene->mUnk_54);
-    ResetButton(&scene->mUnk_90);
+    ResetButton(&scene->mSaveButton);
+    ResetButton(&scene->mMenuButton);
+    ResetButton(&scene->mResult1Button);
     selectButton = scene->mDogSelectButtons;
-    resultButton = scene->mUnk_180;
+    resultButton = scene->mDogInfoButtons;
     for (slot = 0; slot < 3; slot++) {
         ResetButton(selectButton);
         ResetButton(resultButton);

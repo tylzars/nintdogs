@@ -4,10 +4,10 @@
 #include "code_02071e20.h"
 
 struct DisplaySettings;
-struct Unkov001_0215c540;
+struct TrainingBook;
 
 extern const u8 gTrainingFrameCounts[][14];
-extern struct Unkov001_0215c540 *gTrainingBook;
+extern struct TrainingBook *gTrainingBook;
 
 s32 RunTrainingBook(s32 category);
 void DrawTrainingWhileFading(void);

@@ -8,13 +8,13 @@
 struct OamBuffer;
 struct DcPointPanel;
 struct CellState;
-struct Unk020fbca0;
+struct DcEndPanel;
 struct LayoutCell;
 struct CellLayout;
 struct Clock3d;
 struct KeyboardScene;
 struct ClockStyle;
-struct Unkov001_0215c540;
+struct TrainingBook;
 struct PanelHandlers;
 
 struct LayoutCell {

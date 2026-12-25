@@ -50,9 +50,9 @@ void UpdateHomeScene(struct HomeScene *home) {
     UpdateSlide(&home->mFirstDogSlide, 0);
     UpdateSlide(&home->mSecondDogSlide, 0);
     UpdateSlide(&home->mThirdDogSlide, 0);
-    UpdateSlide(&home->mUnk_294, 0);
+    UpdateSlide(&home->mSaveButtonSlide, 0);
     UpdateSlide(&home->mUnk_2b4, 0);
-    UpdateSlide(&home->mUnk_2d4, 0);
+    UpdateSlide(&home->mMenuButtonSlide, 0);
     system = gConsole;
     mode = system->mMode;
     switch (mode) {
@@ -82,17 +82,17 @@ static inline void DisableOtherHomeButtons(struct HomeScene *home, struct TouchB
     struct TouchButton *selectButton;
     struct TouchButton *resultButton;
 
-    if (pressed != &home->mUnk_18) {
-        DisableButton(&home->mUnk_18);
+    if (pressed != &home->mSaveButton) {
+        DisableButton(&home->mSaveButton);
     }
-    if (pressed != &home->mUnk_54) {
-        DisableButton(&home->mUnk_54);
+    if (pressed != &home->mMenuButton) {
+        DisableButton(&home->mMenuButton);
     }
-    if (pressed != &home->mUnk_90) {
-        DisableButton(&home->mUnk_90);
+    if (pressed != &home->mResult1Button) {
+        DisableButton(&home->mResult1Button);
     }
     selectButton = &home->mDogSelectButtons[0];
-    resultButton = &home->mUnk_180[0];
+    resultButton = &home->mDogInfoButtons[0];
     i = 0;
     while (i < 3) {
         if (pressed != selectButton) {
@@ -128,20 +128,20 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
         rectIndex = FindRectAtPoint(2, touchX, touchY);
         switch (rectIndex) {
             case 8:
-                PressButton(&home->mUnk_90, touchX, touchY);
+                PressButton(&home->mResult1Button, touchX, touchY);
                 PlayHomeResult1Sound();
                 break;
             case 0:
-                if (PressButton(&home->mUnk_54, touchX, touchY) != 0) {
+                if (PressButton(&home->mMenuButton, touchX, touchY) != 0) {
                     PlayHomeMenuButtonSound();
-                    DisableOtherHomeButtons(home, &home->mUnk_54);
+                    DisableOtherHomeButtons(home, &home->mMenuButton);
                     SetKeepTouchEnabled(0);
                 }
                 break;
             case 7:
-                if (PressButton(&home->mUnk_18, touchX, touchY) != 0) {
+                if (PressButton(&home->mSaveButton, touchX, touchY) != 0) {
                     PlayHomeSaveButtonSound();
-                    DisableOtherHomeButtons(home, &home->mUnk_18);
+                    DisableOtherHomeButtons(home, &home->mSaveButton);
                     SetKeepTouchEnabled(0);
                 }
                 break;
@@ -192,9 +192,9 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                         }
                     }
                 }
-                if (firstCanPress != 0 && PressButton(&home->mUnk_180[0], touchX, touchY) != 0) {
+                if (firstCanPress != 0 && PressButton(&home->mDogInfoButtons[0], touchX, touchY) != 0) {
                     PlayHomeDogButtonSound();
-                    DisableOtherHomeButtons(home, &home->mUnk_180[0]);
+                    DisableOtherHomeButtons(home, &home->mDogInfoButtons[0]);
                     SetKeepTouchEnabled(0);
                 }
                 break;
@@ -212,9 +212,9 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                         }
                     }
                 }
-                if (secondCanPress != 0 && PressButton(&home->mUnk_180[1], touchX, touchY) != 0) {
+                if (secondCanPress != 0 && PressButton(&home->mDogInfoButtons[1], touchX, touchY) != 0) {
                     PlayHomeDogButtonSound();
-                    DisableOtherHomeButtons(home, &home->mUnk_180[1]);
+                    DisableOtherHomeButtons(home, &home->mDogInfoButtons[1]);
                     SetKeepTouchEnabled(0);
                 }
                 break;
@@ -232,9 +232,9 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                         }
                     }
                 }
-                if (thirdCanPress != 0 && PressButton(&home->mUnk_180[2], touchX, touchY) != 0) {
+                if (thirdCanPress != 0 && PressButton(&home->mDogInfoButtons[2], touchX, touchY) != 0) {
                     PlayHomeDogButtonSound();
-                    DisableOtherHomeButtons(home, &home->mUnk_180[2]);
+                    DisableOtherHomeButtons(home, &home->mDogInfoButtons[2]);
                     SetKeepTouchEnabled(0);
                 }
                 break;
@@ -305,12 +305,12 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                 case 0:
                     break;
                 case 1:
-                    PlaceSlideIn(&home->mUnk_294);
+                    PlaceSlideIn(&home->mSaveButtonSlide);
                     break;
                 case 2:
-                    PlaceSlideIn(&home->mUnk_294);
+                    PlaceSlideIn(&home->mSaveButtonSlide);
                     PlaceSlideIn(&home->mUnk_2b4);
-                    PlaceSlideIn(&home->mUnk_2d4);
+                    PlaceSlideIn(&home->mMenuButtonSlide);
                     break;
             }
             home->mScrolling = 1;
@@ -326,12 +326,12 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                 case 0:
                     break;
                 case 1:
-                    PlaceSlideIn(&home->mUnk_294);
+                    PlaceSlideIn(&home->mSaveButtonSlide);
                     break;
                 case 2:
-                    PlaceSlideIn(&home->mUnk_294);
+                    PlaceSlideIn(&home->mSaveButtonSlide);
                     PlaceSlideIn(&home->mUnk_2b4);
-                    PlaceSlideIn(&home->mUnk_2d4);
+                    PlaceSlideIn(&home->mMenuButtonSlide);
                     break;
             }
             break;
@@ -346,12 +346,12 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
                 case 0:
                     break;
                 case 1:
-                    StartSlideIn(&home->mUnk_294);
+                    StartSlideIn(&home->mSaveButtonSlide);
                     break;
                 case 2:
-                    StartSlideIn(&home->mUnk_294);
+                    StartSlideIn(&home->mSaveButtonSlide);
                     StartSlideIn(&home->mUnk_2b4);
-                    StartSlideIn(&home->mUnk_2d4);
+                    StartSlideIn(&home->mMenuButtonSlide);
                     break;
             }
             StartSubFadeToClear(0x10);
@@ -363,8 +363,8 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
     mode = gConsole->mMode;
     if (mode == 4 || mode == 0xa || mode == 0xe) {
         SetKeepBackButtonVisible(TRUE);
-        HideButton(&home->mUnk_18);
-        HideButton(&home->mUnk_54);
+        HideButton(&home->mSaveButton);
+        HideButton(&home->mMenuButton);
     } else if (mode == 0) {
         SetKeepBackButtonVisible(FALSE);
     }

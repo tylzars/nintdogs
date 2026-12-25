@@ -123,11 +123,11 @@ void InitTrickListScene(struct TrickListScene *scene) {
                      "/fs_trickList_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mUnk_7350 = 4;
     gConsole->mTextBoxPool.mUnk_7354 = 0;
-    func_02102608(1, 1);
-    func_02102608(0, 1);
-    func_02102608(3, 1);
-    func_02102608(2, 3);
-    func_02102dd4(2, 0x15, 1);
+    SetLayerCellPriorities(1, 1);
+    SetLayerCellPriorities(0, 1);
+    SetLayerCellPriorities(3, 1);
+    SetLayerCellPriorities(2, 3);
+    SetLayerCellPriority(2, 0x15, 1);
     SetConsoleMessageFile(2, 0, 2);
     ResetTextBoxes();
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x15, 0);

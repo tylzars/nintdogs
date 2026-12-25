@@ -176,7 +176,7 @@ void InitMapScene(struct MenuScene *work) {
         }
         label++;
     }
-    func_02102608(2, 2);
+    SetLayerCellPriorities(2, 2);
     ShowMoneyCounter();
     SetCellListVisible(2, gMapAllButtonCells, 0);
     InitButton(&work->mButton0, 2, 1, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
@@ -310,4 +310,4 @@ void UpdateMapSceneLeave(struct MenuScene *frames) {
     }
 }
 
-enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inline_enum_1 };
+enum TrickButtonAnswer { TRICK_BUTTON_REFUSED, TRICK_BUTTON_ALLOWED };

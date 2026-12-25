@@ -380,7 +380,7 @@ s32 IsDcScriptCountCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mScript.mUnk_10;
+        cue = GetScriptSceneWork(manager)->mScript.mCountCue;
     }
     return cue;
 }
@@ -395,17 +395,17 @@ s32 IsDcScriptResultCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mScript.mUnk_14;
+        cue = GetScriptSceneWork(manager)->mScript.mResultCue;
     }
     return cue;
 }
 
-enum func_020f9390_inline_enum { func_020f9390_inline_enum_0, func_020f9390_inline_enum_1 };
+enum DcCountTxtAnswer { DC_COUNT_TXT_CLOSED, DC_COUNT_TXT_OPEN };
 
 s32 IsDcCountTxtOpen(void) {
-    enum func_020f9390_inline_enum v1;
+    enum DcCountTxtAnswer v1;
     v1 = 0;
-    if ((enum func_020f9390_inline_enum) gConsole->mMode != 5) {
+    if ((enum DcCountTxtAnswer) gConsole->mMode != 5) {
         return v1;
     }
     return IsCurrentPanel(3);
@@ -424,7 +424,7 @@ void ShowDcPoints(s32 grade, s32 points) {
     manager->mPanel.mDcPointNotice.mKind = grade;
     windowArgs->mPoints = points;
     windowArgs->mTimer = 0x5a;
-    GetScriptSceneWork(gConsole)->mUnk_238 = points;
+    GetScriptSceneWork(gConsole)->mDcPoints = points;
 }
 
 void OpenDcEndWindow(s32 place) {
@@ -462,7 +462,7 @@ s32 IsAgScriptCountCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mScript.mUnk_10;
+        cue = GetScriptSceneWork(manager)->mScript.mCountCue;
     }
     return cue;
 }
@@ -533,7 +533,7 @@ s32 IsDsScriptCountCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mScript.mUnk_10;
+        cue = GetScriptSceneWork(manager)->mScript.mCountCue;
     }
     return cue;
 }
@@ -548,7 +548,7 @@ void OpenDsCountNumber(void) {
 void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     struct Console *manager;
     s32 kind;
-    struct Unk020f9f54 *kindState;
+    struct ScriptData *kindState;
     struct PanelState *windows;
     struct DsPointText *roundParams;
 
@@ -560,11 +560,11 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     RequestPanel(9);
     manager = gConsole;
     if (manager->mScene == 2) {
-        manager->mScriptData.mUnk_00 = 1;
-        kind = manager->mScriptData.mUnk_00;
+        manager->mScriptData.mRoundKind = 1;
+        kind = manager->mScriptData.mRoundKind;
         kindState = &manager->mScriptData;
         if (kind != 4) {
-            kindState->mUnk_04 = kind;
+            kindState->mLastRoundKind = kind;
         }
     }
     PlayDsRoundMusic();

@@ -5259,9 +5259,9 @@ ClearCircleWipe kind:function(arm,size=0x30) addr:0x021020d0
 UpdateTouchCursor kind:function(arm,size=0x198) addr:0x02102100
 SetTouchCursorPos kind:function(arm,size=0xa8) addr:0x02102298
 SetupKeepLayers kind:function(arm,size=0x168) addr:0x02102340
-func_021024a8 kind:function(arm,size=0xc8) addr:0x021024a8
+ResetCellPriorities kind:function(arm,size=0xc8) addr:0x021024a8
 GetCellPos kind:function(arm,size=0x98) addr:0x02102570
-func_02102608 kind:function(arm,size=0x38) addr:0x02102608
+SetLayerCellPriorities kind:function(arm,size=0x38) addr:0x02102608
 ClearAllCellOffsets kind:function(arm,size=0x74) addr:0x02102640
 ClearSubCellStates kind:function(arm,size=0x50) addr:0x021026b4
 ClearAllCellStates kind:function(arm,size=0x6c) addr:0x02102704
@@ -5276,7 +5276,7 @@ SetCellVisible kind:function(arm,size=0x20) addr:0x02102c14
 func_02102c34 kind:function(arm,size=0x9c) addr:0x02102c34
 GetCellPalette kind:function(arm,size=0x54) addr:0x02102cd0
 SetCellPalette kind:function(arm,size=0xb0) addr:0x02102d24
-func_02102dd4 kind:function(arm,size=0x20) addr:0x02102dd4
+SetLayerCellPriority kind:function(arm,size=0x20) addr:0x02102dd4
 SetCellOffset kind:function(arm,size=0x3c) addr:0x02102df4
 SetCellLayoutPos kind:function(arm,size=0x7c) addr:0x02102e30
 GetCellShiftY kind:function(arm,size=0x20) addr:0x02102eac
@@ -9427,8 +9427,8 @@ gThirdNoDogCells kind:data(any) addr:0x02146e54
 data_02146e58 kind:data(any) addr:0x02146e58
 gSecondNoDogCells kind:data(any) addr:0x02146e5c
 gFirstNoDogCells kind:data(any) addr:0x02146e60
-data_02146e64 kind:data(any) addr:0x02146e64
-data_02146e6c kind:data(any) addr:0x02146e6c
+gHomeMenuButtonCells kind:data(any) addr:0x02146e64
+gHomeSaveButtonCells kind:data(any) addr:0x02146e6c
 gThirdDogCells kind:data(any) addr:0x02146e74
 gDogCellLists kind:data(any) addr:0x02146e80
 gNoDogCellLists kind:data(any) addr:0x02146e8c

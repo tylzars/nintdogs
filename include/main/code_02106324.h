@@ -33,17 +33,17 @@ struct HomeScene {
     /* 0000 */ s32 mStateFrames;
     /* 0004 */ s32 pad_04[2];
     /* 000c */ s32 mHasDog[3];
-    /* 0018 */ struct TouchButton mUnk_18;
-    /* 0054 */ struct TouchButton mUnk_54;
-    /* 0090 */ struct TouchButton mUnk_90;
+    /* 0018 */ struct TouchButton mSaveButton;
+    /* 0054 */ struct TouchButton mMenuButton;
+    /* 0090 */ struct TouchButton mResult1Button;
     /* 00cc */ struct TouchButton mDogSelectButtons[3];
-    /* 0180 */ struct TouchButton mUnk_180[3];
+    /* 0180 */ struct TouchButton mDogInfoButtons[3];
     /* 0234 */ struct CellSlide mFirstDogSlide;
     /* 0254 */ struct CellSlide mSecondDogSlide;
     /* 0274 */ struct CellSlide mThirdDogSlide;
-    /* 0294 */ struct CellSlide mUnk_294;
+    /* 0294 */ struct CellSlide mSaveButtonSlide;
     /* 02b4 */ struct CellSlide mUnk_2b4;
-    /* 02d4 */ struct CellSlide mUnk_2d4;
+    /* 02d4 */ struct CellSlide mMenuButtonSlide;
     /* 02f4 */ s32 mScrolling;
     /* 02f8 */ s32 mScrollX;
     /* 02fc */ s32 mScrollY;
@@ -54,8 +54,8 @@ struct HomeScene {
 };
 
 extern u16 data_02146e58[];
-extern u16 data_02146e64[];
-extern u16 data_02146e6c[];
+extern u16 gHomeMenuButtonCells[];
+extern u16 gHomeSaveButtonCells[];
 extern u16 gSecondDogSlideCells[];
 extern u16 gThirdDogSlideCells[];
 extern u16 gFirstDogSlideCells[];

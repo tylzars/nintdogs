@@ -10,4 +10,4 @@
 #include "main/code_02108968.h"
 #include "main/code_02108470.h"
 
-void func_021024a8(void);
+void ResetCellPriorities(void);

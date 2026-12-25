@@ -110,7 +110,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     gConsole->mTextBoxPool.mUnk_7350 = 1;
     gConsole->mTextBoxPool.mUnk_7354 = 1;
     LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
-    func_02102608(2, 2);
+    SetLayerCellPriorities(2, 2);
     clockScene->mStateFrames = 0;
     ResetTextBoxes();
     v7 = GetLayerNceData(2);
@@ -199,13 +199,13 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
     selected = GetSelectedDogIndex();
     flags = &selectedDogs;
     for (index = 0; index < 3; index++) {
-        flags->mUnk_00[index] = 0;
+        flags->mIsSelected[index] = 0;
     }
     if (selected >= 0 && selected < 3) {
-        flags->mUnk_00[selected] = 1;
+        flags->mIsSelected[selected] = 1;
     }
-    SetCellVisible(2, 0xd, selectedDogs.mUnk_00[0]);
-    SetCellVisible(2, 0xe, selectedDogs.mUnk_04);
-    SetCellVisible(2, 0xf, selectedDogs.mUnk_08);
+    SetCellVisible(2, 0xd, selectedDogs.mIsSelected[0]);
+    SetCellVisible(2, 0xe, selectedDogs.mIsSecondSelected);
+    SetCellVisible(2, 0xf, selectedDogs.mIsThirdSelected);
     UpdateSelectedDogMarks(0xd);
 }

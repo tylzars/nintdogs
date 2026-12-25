@@ -55,7 +55,7 @@ static inline void FillCellPriorities_inline(struct CellState *state, s32 value)
     }
 }
 
-void func_021024a8(void) {
+void ResetCellPriorities(void) {
     FillCellPriorities_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[1], 1);
     FillCellPriorities_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[0], 1);
     FillCellPriorities_inline(((struct CellState(*)[0x80]) gConsole->mCellStates)[3], 1);

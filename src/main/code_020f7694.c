@@ -80,7 +80,7 @@ void NopUpdateLiveTestScene(void) {}
 
 void NopSetupLiveTestSceneMain(void) {}
 
-void UpdateLiveTestSceneMain(struct Unk020f8248Z *a0) {
+void UpdateLiveTestSceneMain(struct LiveTestScene *a0) {
     u32 v1;
     s32 v2;
     u16 v3;
@@ -268,12 +268,12 @@ void NopLiveTestSceneBeforeTransfer(void) {}
 
 void NopLiveTestSceneAfterTransfer(void) {}
 
-void SetupLiveTestSceneEnter(struct Unk020f8248Z *frames) {
+void SetupLiveTestSceneEnter(struct LiveTestScene *frames) {
     frames->mStateFrames = 0;
     StartSubFadeToClear(0x14);
 }
 
-void UpdateLiveTestSceneEnter(struct Unk020f8248Z *frames) {
+void UpdateLiveTestSceneEnter(struct LiveTestScene *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames <= 0x14) {
         return;
@@ -281,11 +281,11 @@ void UpdateLiveTestSceneEnter(struct Unk020f8248Z *frames) {
     FinishConsoleSceneEnter();
 }
 
-void SetupLiveTestSceneLeave(struct Unk020f8248Z *frames) {
+void SetupLiveTestSceneLeave(struct LiveTestScene *frames) {
     frames->mStateFrames = 0;
 }
 
-void UpdateLiveTestSceneLeave(struct Unk020f8248Z *frames) {
+void UpdateLiveTestSceneLeave(struct LiveTestScene *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames > 0x14) {
         gConsole->mLeaveDone = TRUE;

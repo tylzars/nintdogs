@@ -76,101 +76,102 @@ void PrintTrainingPageText(void) {
     u16 *text;
     struct Font *font;
 
-    canvas.mCharBase = gTrainingBook->mUnk_34;
+    canvas.mCharBase = gTrainingBook->mTextChars;
     canvas.mFont = gFont;
     fill = 0;
     MIi_CpuClear16(fill, canvas.mCharBase, 0x6000);
-    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 0);
+    label = GetLayoutLabel(gTrainingBook->mLabelLayout, 0);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     font = gFont;
     text = GetMessageTextById(gMessageFiles->mMessages[10],
-                              gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 0);
+                              gTrainingBook->mCategory * 100 + 0x2af8 + gTrainingBook->mPage * 5, 0);
     DrawTaggedTextProportional(&printer, font, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, text,
                                (u8) label->mColor, 0);
-    FormatDecimal(gTrainingPageCounts[gTrainingBook->mUnk_00], digits[0]);
-    FormatDecimal(gTrainingBook->mUnk_0c + 1, digits[1]);
-    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 1);
+    FormatDecimal(gTrainingPageCounts[gTrainingBook->mCategory], digits[0]);
+    FormatDecimal(gTrainingBook->mPage + 1, digits[1]);
+    label = GetLayoutLabel(gTrainingBook->mLabelLayout, 1);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, digits[0],
                           label->mColor, 0, 6);
-    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 2);
+    label = GetLayoutLabel(gTrainingBook->mLabelLayout, 2);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, digits[1],
                           label->mColor, 0, 6);
-    label = GetLayoutLabel(gTrainingBook->mUnk_c168, 3);
+    label = GetLayoutLabel(gTrainingBook->mLabelLayout, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mBlockAlign = 0;
     labelY.mLineAlign = 0;
     text = GetMessageTextById(gMessageFiles->mMessages[10],
-                              gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 1);
+                              gTrainingBook->mCategory * 100 + 0x2af8 + gTrainingBook->mPage * 5, 1);
     CenterTrainingLabel(&labelY, GetTextHeight(gFont, text, label->mLineSpacing));
     DrawTaggedTextProportional(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, text,
                                1, 0);
-    NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mUnk_34, 0x6000);
+    NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mTextChars, 0x6000);
 }
 
 void UpdateTrainingPageButtons(void) {
-    struct Unkov001_0215c540 *prevBook;
-    struct Unkov001_0215c540 *nextBook;
-    struct Unkov001_0215c540 *prevIdleBook;
-    struct Unkov001_0215c540 *prevDownBook;
-    struct Unkov001_0215c540 *nextIdleBook;
-    struct Unkov001_0215c540 *nextDownBook;
+    struct TrainingBook *prevBook;
+    struct TrainingBook *nextBook;
+    struct TrainingBook *prevIdleBook;
+    struct TrainingBook *prevDownBook;
+    struct TrainingBook *nextIdleBook;
+    struct TrainingBook *nextDownBook;
 
     prevBook = gTrainingBook;
-    if (prevBook->mUnk_2c != 0) {
-        prevBook->mUnk_c034[13].mVisible = 0;
-        gTrainingBook->mUnk_c034[15].mVisible = 1;
+    if (prevBook->mPrevButtonDown != 0) {
+        prevBook->mCellStates[13].mVisible = 0;
+        gTrainingBook->mCellStates[15].mVisible = 1;
     } else {
-        prevBook->mUnk_c034[13].mVisible = 1;
-        gTrainingBook->mUnk_c034[15].mVisible = 0;
+        prevBook->mCellStates[13].mVisible = 1;
+        gTrainingBook->mCellStates[15].mVisible = 0;
     }
     nextBook = gTrainingBook;
-    if (nextBook->mUnk_30 != 0) {
-        nextBook->mUnk_c034[12].mVisible = 0;
-        gTrainingBook->mUnk_c034[14].mVisible = 1;
+    if (nextBook->mNextButtonDown != 0) {
+        nextBook->mCellStates[12].mVisible = 0;
+        gTrainingBook->mCellStates[14].mVisible = 1;
     } else {
-        nextBook->mUnk_c034[12].mVisible = 1;
-        gTrainingBook->mUnk_c034[14].mVisible = 0;
+        nextBook->mCellStates[12].mVisible = 1;
+        gTrainingBook->mCellStates[14].mVisible = 0;
     }
     prevIdleBook = gTrainingBook;
-    prevIdleBook->mUnk_c034[13].mShiftX = prevIdleBook->mUnk_24 >> 0xc;
+    prevIdleBook->mCellStates[13].mShiftX = prevIdleBook->mPrevButtonShiftX >> 0xc;
     prevDownBook = gTrainingBook;
-    prevDownBook->mUnk_c034[15].mShiftX = prevDownBook->mUnk_24 >> 0xc;
+    prevDownBook->mCellStates[15].mShiftX = prevDownBook->mPrevButtonShiftX >> 0xc;
     nextIdleBook = gTrainingBook;
-    nextIdleBook->mUnk_c034[12].mShiftX = nextIdleBook->mUnk_28 >> 0xc;
+    nextIdleBook->mCellStates[12].mShiftX = nextIdleBook->mNextButtonShiftX >> 0xc;
     nextDownBook = gTrainingBook;
-    nextDownBook->mUnk_c034[14].mShiftX = nextDownBook->mUnk_28 >> 0xc;
+    nextDownBook->mCellStates[14].mShiftX = nextDownBook->mNextButtonShiftX >> 0xc;
 }
 
 void UpdateTrainingCategoryCells(void) {
     s32 category;
     s32 cell;
-    struct Unkov001_0215c540 *book;
-    struct Unkov001_0215c540 *current;
+    struct TrainingBook *book;
+    struct TrainingBook *current;
 
     for (category = 0; category < 6; category++) {
         for (cell = 0; cell < 2; cell++) {
             book = gTrainingBook;
-            if (book->mUnk_00 == category) {
-                book->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mVisible = 1;
+            if (book->mCategory == category) {
+                book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = 1;
                 current = gTrainingBook;
-                if (current->mUnk_02 == 3) {
+                if (current->mState == 3) {
                     if (cell == 0) {
-                        current->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
-                            current->mUnk_1c >> 0xc;
-                    } else if (current->mUnk_18 == 0) {
-                        current->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
-                            (current->mUnk_1c >> 0xc) - 0x100;
+                        current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
+                            current->mSlideX >> 0xc;
+                    } else if (current->mSlideDirection == 0) {
+                        current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
+                            (current->mSlideX >> 0xc) - 0x100;
                     } else {
-                        current->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
-                            (current->mUnk_1c >> 0xc) + 0x100;
+                        current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
+                            (current->mSlideX >> 0xc) + 0x100;
                     }
                 } else {
-                    current->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mShiftX = current->mUnk_1c >> 0xc;
+                    current->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mShiftX =
+                        current->mSlideX >> 0xc;
                 }
             } else {
-                book->mUnk_c034[gTrainingCategoryCells[(u32) category][cell]].mVisible = 0;
+                book->mCellStates[gTrainingCategoryCells[(u32) category][cell]].mVisible = 0;
             }
         }
     }
@@ -213,64 +214,64 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     struct ScreenMapData *textScreen;
 
     gTrainingBook = HeapAlloc(heap, 0xc1e4);
-    gTrainingBook->mUnk_c1e0 = heap;
+    gTrainingBook->mHeap = heap;
     if (category == 0x65) {
-        gTrainingBook->mUnk_00 = TRAINING_CATEGORY_DISC;
+        gTrainingBook->mCategory = TRAINING_CATEGORY_DISC;
     } else if (category == 0x66) {
-        gTrainingBook->mUnk_00 = TRAINING_CATEGORY_AGILITY;
+        gTrainingBook->mCategory = TRAINING_CATEGORY_AGILITY;
     } else if (category == 0x67) {
-        gTrainingBook->mUnk_00 = TRAINING_CATEGORY_CONTEST;
+        gTrainingBook->mCategory = TRAINING_CATEGORY_CONTEST;
     } else if (category == 0x68) {
-        gTrainingBook->mUnk_00 = TRAINING_CATEGORY_TRICK;
+        gTrainingBook->mCategory = TRAINING_CATEGORY_TRICK;
     } else if (category == 0x69) {
-        gTrainingBook->mUnk_00 = TRAINING_CATEGORY_CARE;
+        gTrainingBook->mCategory = TRAINING_CATEGORY_CARE;
     } else if (category == 0x6a) {
-        gTrainingBook->mUnk_00 = TRAINING_CATEGORY_NET;
+        gTrainingBook->mCategory = TRAINING_CATEGORY_NET;
     }
-    gTrainingBook->mUnk_08 = FALSE;
-    gTrainingBook->mUnk_02 = 0;
-    gTrainingBook->mUnk_04 = gTrainingBook->mUnk_02;
-    gTrainingBook->mUnk_0c = 0;
-    gTrainingBook->mUnk_10 = gTrainingBook->mUnk_0c;
+    gTrainingBook->mDone = FALSE;
+    gTrainingBook->mState = 0;
+    gTrainingBook->mNextState = gTrainingBook->mState;
+    gTrainingBook->mPage = 0;
+    gTrainingBook->mNextPage = gTrainingBook->mPage;
     gTrainingBook->mUnk_14 = 0;
-    gTrainingBook->mUnk_18 = -1;
-    gTrainingBook->mUnk_1c = 0;
-    gTrainingBook->mUnk_20 = 0x10000;
-    gTrainingBook->mUnk_24 = -0x28000;
-    if (gTrainingBook->mUnk_0c < gTrainingPageCounts[gTrainingBook->mUnk_00] - 1) {
-        gTrainingBook->mUnk_28 = 0;
+    gTrainingBook->mSlideDirection = -1;
+    gTrainingBook->mSlideX = 0;
+    gTrainingBook->mTextAlpha = 0x10000;
+    gTrainingBook->mPrevButtonShiftX = -0x28000;
+    if (gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
+        gTrainingBook->mNextButtonShiftX = 0;
     } else {
-        gTrainingBook->mUnk_28 = 0x28000;
+        gTrainingBook->mNextButtonShiftX = 0x28000;
     }
-    gTrainingBook->mUnk_2c = FALSE;
-    gTrainingBook->mUnk_30 = FALSE;
+    gTrainingBook->mPrevButtonDown = FALSE;
+    gTrainingBook->mNextButtonDown = FALSE;
     for (i = 0; i < 16; i++) {
-        gTrainingBook->mUnk_c034[i].mVisible = 1;
-        gTrainingBook->mUnk_c034[i].mPriority = 2;
-        gTrainingBook->mUnk_c034[i].mOffsetX = 0;
-        gTrainingBook->mUnk_c034[i].mOffsetY = 0;
-        gTrainingBook->mUnk_c034[i].mShiftX = 0;
-        gTrainingBook->mUnk_c034[i].mShiftY = 0;
+        gTrainingBook->mCellStates[i].mVisible = 1;
+        gTrainingBook->mCellStates[i].mPriority = 2;
+        gTrainingBook->mCellStates[i].mOffsetX = 0;
+        gTrainingBook->mCellStates[i].mOffsetY = 0;
+        gTrainingBook->mCellStates[i].mShiftX = 0;
+        gTrainingBook->mCellStates[i].mShiftY = 0;
     }
     UpdateTrainingPageButtons();
-    gTrainingBook->mUnk_c15c = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training.bnbl");
-    gTrainingBook->mUnk_c160 = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training.bncl");
-    gTrainingBook->mUnk_c164 = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_obj.nce.bncd");
-    gTrainingBook->mUnk_c168 = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training.bnll");
-    objPaletteFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_obj.NCLR");
-    bgPaletteFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_bg.NCLR");
-    bgCharFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_bg.NCGR");
-    textCharFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_txt_bg.NCGR");
-    bgScreenFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_bg.NSCR");
-    textScreenFile = LoadTrainingSubFile(gTrainingBook->mUnk_c1e0, "training_txt_bg.NSCR");
+    gTrainingBook->mButtonRects = LoadTrainingSubFile(gTrainingBook->mHeap, "training.bnbl");
+    gTrainingBook->mCellLayout = LoadTrainingSubFile(gTrainingBook->mHeap, "training.bncl");
+    gTrainingBook->mImages = LoadTrainingSubFile(gTrainingBook->mHeap, "training_obj.nce.bncd");
+    gTrainingBook->mLabelLayout = LoadTrainingSubFile(gTrainingBook->mHeap, "training.bnll");
+    objPaletteFile = LoadTrainingSubFile(gTrainingBook->mHeap, "training_obj.NCLR");
+    bgPaletteFile = LoadTrainingSubFile(gTrainingBook->mHeap, "training_bg.NCLR");
+    bgCharFile = LoadTrainingSubFile(gTrainingBook->mHeap, "training_bg.NCGR");
+    textCharFile = LoadTrainingSubFile(gTrainingBook->mHeap, "training_txt_bg.NCGR");
+    bgScreenFile = LoadTrainingSubFile(gTrainingBook->mHeap, "training_bg.NSCR");
+    textScreenFile = LoadTrainingSubFile(gTrainingBook->mHeap, "training_txt_bg.NSCR");
     GetUnpackedPaletteData(objPaletteFile, &objPalette);
     GetUnpackedPaletteData(bgPaletteFile, &bgPalette);
     GetUnpackedCharData(bgCharFile, &bgChars);
     GetUnpackedCharData(textCharFile, &textChars);
     NNS_G2dGetUnpackedScreenData(bgScreenFile, &bgScreen);
     NNS_G2dGetUnpackedScreenData(textScreenFile, &textScreen);
-    objSize = GetLayoutObjDataSize(gTrainingBook->mUnk_c164);
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gTrainingBook->mUnk_c164), objSize);
+    objSize = GetLayoutObjDataSize(gTrainingBook->mImages);
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gTrainingBook->mImages), objSize);
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, bgScreen->mData.mUnk_00, bgScreen->mDataSize);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0, textScreen->mData.mUnk_00, textScreen->mDataSize);
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mRawData, bgChars->mSzByte);
@@ -278,50 +279,50 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);
     PrintTrainingPageText();
     for (i = 0; i < 14; i++) {
-        gTrainingBook->mUnk_c16c[i] = NULL;
-        gTrainingBook->mUnk_c1a4[i] = 0;
+        gTrainingBook->mPictures[i] = NULL;
+        gTrainingBook->mPicturePalettes[i] = 0;
     }
-    for (i = 0; i < gTrainingPageCounts[gTrainingBook->mUnk_00]; i++) {
-        for (j = 0; j < gTrainingFrameCounts[gTrainingBook->mUnk_00][i]; j++) {
-            if ((gTrainingBook->mUnk_c16c + gTrainingPictureIds[gTrainingBook->mUnk_00][i])[j] == NULL) {
-                (gTrainingBook->mUnk_c16c + gTrainingPictureIds[gTrainingBook->mUnk_00][i])[j] =
-                    HeapAllocAligned(gTrainingBook->mUnk_c1e0, 0x10000, 4);
+    for (i = 0; i < gTrainingPageCounts[gTrainingBook->mCategory]; i++) {
+        for (j = 0; j < gTrainingFrameCounts[gTrainingBook->mCategory][i]; j++) {
+            if ((gTrainingBook->mPictures + gTrainingPictureIds[gTrainingBook->mCategory][i])[j] == NULL) {
+                (gTrainingBook->mPictures + gTrainingPictureIds[gTrainingBook->mCategory][i])[j] =
+                    HeapAllocAligned(gTrainingBook->mHeap, 0x10000, 4);
             }
         }
     }
-    for (i = 0; i < gTrainingPageCounts[gTrainingBook->mUnk_00]; i++) {
-        for (j = 0; j < gTrainingFrameCounts[gTrainingBook->mUnk_00][i]; j++) {
-            if ((gTrainingBook->mUnk_c1a4 + gTrainingPictureIds[gTrainingBook->mUnk_00][i])[j] == NULL) {
+    for (i = 0; i < gTrainingPageCounts[gTrainingBook->mCategory]; i++) {
+        for (j = 0; j < gTrainingFrameCounts[gTrainingBook->mCategory][i]; j++) {
+            if ((gTrainingBook->mPicturePalettes + gTrainingPictureIds[gTrainingBook->mCategory][i])[j] == NULL) {
                 struct TrainingPrefixes prefixes = {{"disc_", "agility_", "contest_", "trick_", "care_", "net_"}};
 
-                snprintf(path, 0x40, "%s%02d_%02d_LZ.bin", prefixes.mPrefixes[gTrainingBook->mUnk_00],
-                         gTrainingPictureIds[gTrainingBook->mUnk_00][i] + 1, j + 1);
-                NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) gTrainingBook->mUnk_c1e0, 0x4e544248);
-                UncompressToHalfwords(LoadTrainingFileFromDir(gTrainingBook->mUnk_c1e0, path, "Main/"),
-                                      (gTrainingBook->mUnk_c16c + gTrainingPictureIds[gTrainingBook->mUnk_00][i])[j]);
-                NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) gTrainingBook->mUnk_c1e0, 0x4e544248);
-                snprintf(path, 0x40, "%s%02d_%02d.ntfp", prefixes.mPrefixes[gTrainingBook->mUnk_00],
-                         gTrainingPictureIds[gTrainingBook->mUnk_00][i] + 1, j + 1);
-                (gTrainingBook->mUnk_c1a4 + gTrainingPictureIds[gTrainingBook->mUnk_00][i])[j] =
-                    LoadTrainingFileFromDir(gTrainingBook->mUnk_c1e0, path, "Main/");
+                snprintf(path, 0x40, "%s%02d_%02d_LZ.bin", prefixes.mPrefixes[gTrainingBook->mCategory],
+                         gTrainingPictureIds[gTrainingBook->mCategory][i] + 1, j + 1);
+                NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) gTrainingBook->mHeap, 0x4e544248);
+                UncompressToHalfwords(LoadTrainingFileFromDir(gTrainingBook->mHeap, path, "Main/"),
+                                      (gTrainingBook->mPictures + gTrainingPictureIds[gTrainingBook->mCategory][i])[j]);
+                NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) gTrainingBook->mHeap, 0x4e544248);
+                snprintf(path, 0x40, "%s%02d_%02d.ntfp", prefixes.mPrefixes[gTrainingBook->mCategory],
+                         gTrainingPictureIds[gTrainingBook->mCategory][i] + 1, j + 1);
+                (gTrainingBook->mPicturePalettes + gTrainingPictureIds[gTrainingBook->mCategory][i])[j] =
+                    LoadTrainingFileFromDir(gTrainingBook->mHeap, path, "Main/");
             }
         }
     }
-    gTrainingBook->mUnk_c134 = 0;
-    gTrainingBook->mUnk_c138 = gTrainingBook->mUnk_c134;
-    gTrainingBook->mUnk_c13c = 0;
-    gTrainingBook->mUnk_c140 = 0;
+    gTrainingBook->mPictureState = 0;
+    gTrainingBook->mNextPictureState = gTrainingBook->mPictureState;
+    gTrainingBook->mPictureBlend = 0;
+    gTrainingBook->mPictureShownFrames = 0;
     for (i = 0; i < 2; i++) {
-        (&gTrainingBook->mUnk_c144)[i] = 0;
-        (&gTrainingBook->mUnk_c14c)[i] = 0;
-        (&gTrainingBook->mUnk_c154)[i] = -1;
+        (&gTrainingBook->mPictureId)[i] = 0;
+        (&gTrainingBook->mNextPictureId)[i] = 0;
+        (&gTrainingBook->mPendingPictureId)[i] = -1;
     }
-    gTrainingBook->mUnk_c1dc = FALSE;
+    gTrainingBook->mPictureUploadPending = FALSE;
     NNS_GfdRegisterNewVramTransferTask(
-        0xc, 0, (gTrainingBook->mUnk_c16c + gTrainingPictureIds[gTrainingBook->mUnk_00][0])[0], 0xc000);
+        0xc, 0, (gTrainingBook->mPictures + gTrainingPictureIds[gTrainingBook->mCategory][0])[0], 0xc000);
     NNS_GfdRegisterNewVramTransferTask(
-        0xf, 0, (gTrainingBook->mUnk_c1a4 + gTrainingPictureIds[gTrainingBook->mUnk_00][0])[0], 0x100);
+        0xf, 0, (gTrainingBook->mPicturePalettes + gTrainingPictureIds[gTrainingBook->mCategory][0])[0], 0x100);
     ResetKeepButtons();
 }
 
-struct Unkov001_0215c540 *gTrainingBook;
+struct TrainingBook *gTrainingBook;

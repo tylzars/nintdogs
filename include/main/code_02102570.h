@@ -8,7 +8,7 @@ struct CellState;
 struct CellLayer;
 
 void GetCellPos(s32 layer, s32 cell, s16 *outX, s16 *outY);
-struct CellState *func_02102608(s32 layer, s16 value);
+struct CellState *SetLayerCellPriorities(s32 layer, s16 value);
 void ClearAllCellOffsets(void);
 void ClearSubCellStates(void);
 void ClearAllCellStates(void);
@@ -23,5 +23,5 @@ void SetCellVisible(s32 layer, s32 cell, s32 visible);
 void func_02102c34(s32 layer, s32 cell, s32 bits);
 s32 GetCellPalette(s32 layer, s32 cell);
 struct ObjRecord *SetCellPalette(s32 layer, s32 cell, s32 palette);
-void func_02102dd4(s32 layer, s32 cell, s32 value);
+void SetLayerCellPriority(s32 layer, s32 cell, s32 value);
 struct CellState *SetCellOffset(s32 layer, s32 cell, s16 x, s32 y);

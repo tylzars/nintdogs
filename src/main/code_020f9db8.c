@@ -53,7 +53,7 @@ s32 GetDsRoundKind(void) {
     kind = 0;
     manager = gConsole;
     if (manager->mScene == 2) {
-        kind = manager->mScriptData.mUnk_00;
+        kind = manager->mScriptData.mRoundKind;
     }
     return kind;
 }
@@ -65,14 +65,14 @@ s32 GetDsLastRoundKind(void) {
     kind = 0;
     manager = gConsole;
     if (manager->mScene == 2) {
-        kind = manager->mScriptData.mUnk_04;
+        kind = manager->mScriptData.mLastRoundKind;
     }
     return kind;
 }
 
 u16 gScriptSlideObjectIds[6] = {3, 4, 5, 6, 0xffff};
 
-void InitScriptSlide(struct Unk020f4f70 *script) {
+void InitScriptSlide(struct ScriptScene *script) {
     u16 *nextId;
     struct SlidingCell *slide;
     s32 clearCount;
@@ -80,13 +80,13 @@ void InitScriptSlide(struct Unk020f4f70 *script) {
     struct SlidingCell *entry;
     s32 objectId;
 
-    entry = &script->mUnk_f0;
+    entry = &script->mSlidingCells;
     for (clearCount = 0; clearCount < 0x14; clearCount++) {
         entry->mCell = 0xffff;
         entry++;
     }
     nextId = gScriptSlideObjectIds;
-    slide = &script->mUnk_f0;
+    slide = &script->mSlidingCells;
     for (count = 0; count < 0x14; count++) {
         objectId = *nextId;
         if (objectId == 0xffff) {
@@ -97,19 +97,19 @@ void InitScriptSlide(struct Unk020f4f70 *script) {
         nextId++;
     }
     script->mSlideLevel = 0;
-    PlaceSlidingCells(2, &script->mUnk_f0, script->mSlideLevel, 0x10);
+    PlaceSlidingCells(2, &script->mSlidingCells, script->mSlideLevel, 0x10);
 }
 
-void UpdateDcScript(struct Unk020f4f70 *script) {
-    struct Unk020f9f54 *params;
+void UpdateDcScript(struct ScriptScene *script) {
+    struct ScriptData *params;
     s32 line;
     s32 lineCase;
 
-    params = &script->mUnk_1c48;
+    params = &script->mScriptData;
     if (script->mScript.mFinished == 0) {
         return;
     }
-    if (script->mUnk_230 == 0 && gFieldWork->mModeWork->mTimer <= 0) {
+    if (script->mTimeUpBlocked == 0 && gFieldWork->mModeWork->mTimer <= 0) {
         line = params->mLineId;
         if (line == 0xe) {
             return;
@@ -127,10 +127,10 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
                 params->mLineId = 0xd;
                 return;
             }
-            if (script->mUnk_23c != 0) {
+            if (script->mTimeUpLineStarted != 0) {
                 return;
             }
-            script->mUnk_23c = TRUE;
+            script->mTimeUpLineStarted = TRUE;
             StartScriptLine(script, 0xc);
             return;
         case 4:
@@ -147,7 +147,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
             return;
         case 2:
             params->mLineId = 0;
-            script->mUnk_230 = FALSE;
+            script->mTimeUpBlocked = FALSE;
             return;
         default:
             params->mLineId = 0;
@@ -163,7 +163,7 @@ s32 GetDsListIndex(void) {
 
 void SetDsListCount(s32 count) {
     struct Console *manager;
-    struct Unk020f4f70 *script;
+    struct ScriptScene *script;
 
     manager = gConsole;
     script = GetScriptSceneWork(manager);
@@ -173,24 +173,24 @@ void SetDsListCount(s32 count) {
     }
 }
 
-void UpdateDsScript(struct Unk020f4f70 *script) {
+void UpdateDsScript(struct ScriptScene *script) {
     struct PanelState *windows;
     s32 endTimer;
     s32 waitFrames;
     s32 endRoundKind;
     s32 idleFrames;
     s32 step;
-    struct Unk020f8c2c *trickRequest;
-    struct Unk020fa374 *doneRequest;
+    struct DsTrickResultRequest *trickRequest;
+    struct DsRoundDoneRequest *doneRequest;
     s32 roundKind;
     s32 roundedFrames;
-    struct Unk020f9f54 *params;
+    struct ScriptData *params;
 
-    params = &script->mUnk_1c48;
+    params = &script->mScriptData;
     roundedFrames = gFieldWork->mModeWork->mTimer + 0x3b;
     script->mSecondsRemaining = roundedFrames / 0x3c;
     if (script->mWatchTimeLimit != 0 && script->mSecondsRemaining <= 0) {
-        roundKind = params->mUnk_00;
+        roundKind = params->mRoundKind;
         if (roundKind == 3) {
             params->mState = 0x17;
             script->mWatchTimeLimit = FALSE;
@@ -201,15 +201,15 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             script->mWatchTimeLimit = FALSE;
         }
     }
-    doneRequest = &script->mUnk_268;
-    if (script->mUnk_268.mEnabled != 0 && (doneRequest->mTimer = doneRequest->mTimer - 1) <= 0) {
+    doneRequest = &script->mRoundDoneRequest;
+    if (script->mRoundDoneRequest.mEnabled != 0 && (doneRequest->mTimer = doneRequest->mTimer - 1) <= 0) {
         SetDsPointBg(3);
         doneRequest->mEnabled = FALSE;
     }
-    trickRequest = &script->mUnk_254;
-    if (script->mUnk_254.mUnk_00 != 0 && (trickRequest->mUnk_04 = trickRequest->mUnk_04 - 1) <= 0) {
+    trickRequest = &script->mTrickResultRequest;
+    if (script->mTrickResultRequest.mEnabled != 0 && (trickRequest->mTimer = trickRequest->mTimer - 1) <= 0) {
         ProcessDsTrickResult();
-        trickRequest->mUnk_00 = FALSE;
+        trickRequest->mEnabled = FALSE;
     }
     step = params->mState;
     switch (step) {
@@ -252,7 +252,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             if (script->mScript.mFinished == 0) {
                 return;
             }
-            script->mUnk_1c48.mState = 1;
+            script->mScriptData.mState = 1;
             script->mWaitFrames = 0;
             return;
         case 5:
@@ -260,7 +260,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             params->mState = 7;
             return;
         case 6:
-            endRoundKind = params->mUnk_00;
+            endRoundKind = params->mRoundKind;
             if (endRoundKind == 4) {
                 params->mState = 7;
                 return;
@@ -274,7 +274,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             script->mUnk_24c = 0;
             return;
         case 7:
-            params->mUnk_00 = 4;
+            params->mRoundKind = 4;
             return;
         case 8:
             StartScriptLine(script, 0x14);
@@ -285,7 +285,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             if (script->mScript.mFinished == 0) {
                 return;
             }
-            script->mUnk_1c48.mState = 1;
+            script->mScriptData.mState = 1;
             script->mWaitFrames = 0;
             return;
         case 0xa:
@@ -304,14 +304,14 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
                 params->mState = 0xc;
                 return;
             }
-            script->mUnk_1c48.mState = 1;
+            script->mScriptData.mState = 1;
             script->mWaitFrames = 0;
             return;
         case 0xc:
             if (script->mSecondsRemaining >= 4) {
                 StartScriptLine(script, 0x1d);
             }
-            script->mUnk_1c48.mState = 1;
+            script->mScriptData.mState = 1;
             script->mWaitFrames = 0;
             return;
         case 0xd:
@@ -325,7 +325,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             StartScriptLine(script, 0x14);
             script->mWatchTimeLimit = TRUE;
             if (script->mScript.mFinished != 0) {
-                script->mUnk_1c48.mState = 1;
+                script->mScriptData.mState = 1;
                 script->mWaitFrames = 0;
             }
             return;
@@ -369,7 +369,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             if (script->mScript.mFinished == 0) {
                 return;
             }
-            script->mUnk_1c48.mState = 1;
+            script->mScriptData.mState = 1;
             script->mWaitFrames = 0;
             return;
         case 0x14:
@@ -468,7 +468,7 @@ void ShowScriptTalkKindCell(s32 soundKind) {
     }
 }
 
-void InitScriptScene(struct Unk020f4f70 *state) {
+void InitScriptScene(struct ScriptScene *state) {
     struct Console *manager;
     s32 lineChanged;
     NNSG2dBinaryFileHeader *rectFile;
@@ -480,32 +480,32 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     s32 reloadBg;
     s32 objectShown;
     s32 i;
-    struct Unk020f9f54 *params;
+    struct ScriptData *params;
     s32 line;
     volatile u16 b4;
     volatile u16 b6;
 
     manager = gConsole;
-    params = &state->mUnk_1c48;
+    params = &state->mScriptData;
     if (manager->mMode == 6) {
         manager->mLayer0CharOffset = 0x2000;
     }
     LoadConsoleArchive(9);
     state->mSlideLevel = 0;
-    state->mUnk_08 = 0;
-    state->mUnk_230 = FALSE;
+    state->mTalkKind = 0;
+    state->mTimeUpBlocked = FALSE;
     state->mUnk_234 = 0;
-    state->mUnk_238 = 0;
+    state->mDcPoints = 0;
     state->mWatchTimeLimit = FALSE;
     state->mWaitFrames = 0;
     state->mHoldFrames = 0;
     state->mUnk_24c = 0;
     state->mJudgeTimer = 0;
-    state->mUnk_23c = FALSE;
+    state->mTimeUpLineStarted = FALSE;
     b4 = 0;
-    MIi_CpuClear16(b4, &state->mUnk_254, 0x14);
+    MIi_CpuClear16(b4, &state->mTrickResultRequest, 0x14);
     b6 = 0;
-    MIi_CpuClear16(b6, &state->mUnk_268, 8);
+    MIi_CpuClear16(b6, &state->mRoundDoneRequest, 8);
     lineChanged = 0;
     if (params->mLineId != params->mNextLineId) {
         lineChanged = 1;
@@ -537,7 +537,7 @@ void InitScriptScene(struct Unk020f4f70 *state) {
         gConsole->mTextBoxPool.mUnk_7354 = 1;
         LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
-    objectShown = state->mUnk_08;
+    objectShown = state->mTalkKind;
     for (i = 0; i < 2; i++) {
         SetCellVisible(2, (u16) (i + 5), 0);
     }
@@ -582,25 +582,25 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     SetKeepBackButtonVisible(FALSE);
 }
 
-void UpdateScriptScene(struct Unk020f4f70 *script) {
+void UpdateScriptScene(struct ScriptScene *script) {
     s32 kind;
-    struct Unk020f9f54 *params;
+    struct ScriptData *params;
 
-    kind = script->mUnk_1c48.mUnk_00;
-    params = &script->mUnk_1c48;
+    kind = script->mScriptData.mRoundKind;
+    params = &script->mScriptData;
     if (kind != 4) {
-        params->mUnk_04 = kind;
+        params->mLastRoundKind = kind;
     }
 }
 
 void NopSetupScriptSceneMain(void) {}
 
-void UpdateScriptSceneMain(struct Unk020f4f70 *script) {
-    struct Unk020f9f54 *params;
+void UpdateScriptSceneMain(struct ScriptScene *script) {
+    struct ScriptData *params;
     s32 line;
     s32 mode;
 
-    params = &script->mUnk_1c48;
+    params = &script->mScriptData;
     line = params->mNextLineId;
     if (line != 0) {
         StartScriptLine(script, line);
@@ -631,12 +631,12 @@ void NopScriptSceneBeforeTransfer(void) {}
 
 void NopScriptSceneAfterTransfer(void) {}
 
-void SetupScriptSceneEnter(struct Unk020f4f70 *script) {
+void SetupScriptSceneEnter(struct ScriptScene *script) {
     script->mSlideLevel = 0;
     StartSubFadeToClear(0x10);
 }
 
-void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {
+void UpdateScriptSceneEnter(struct ScriptScene *script) {
     s32 level;
 
     script->mSlideLevel++;
@@ -645,14 +645,14 @@ void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {
         FinishConsoleSceneEnter();
         return;
     }
-    PlaceSlidingCells(2, &script->mUnk_f0, level, 0x10);
+    PlaceSlidingCells(2, &script->mSlidingCells, level, 0x10);
 }
 
-void SetupScriptSceneLeave(struct Unk020f4f70 *script) {
+void SetupScriptSceneLeave(struct ScriptScene *script) {
     script->mSlideLevel = 0x10;
 }
 
-void UpdateScriptSceneLeave(struct Unk020f4f70 *script) {
+void UpdateScriptSceneLeave(struct ScriptScene *script) {
     s32 level;
 
     script->mSlideLevel--;
@@ -661,5 +661,5 @@ void UpdateScriptSceneLeave(struct Unk020f4f70 *script) {
         gConsole->mLeaveDone = TRUE;
         return;
     }
-    PlaceSlidingCells(2, &script->mUnk_f0, level, 0x10);
+    PlaceSlidingCells(2, &script->mSlidingCells, level, 0x10);
 }

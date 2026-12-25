@@ -71,12 +71,12 @@ void SetupHomeSceneLeave(struct HomeScene *home) {
             default:
                 return;
             case 1:
-                PlaceSlideIn(&home->mUnk_294);
+                PlaceSlideIn(&home->mSaveButtonSlide);
                 return;
             case 2:
-                PlaceSlideIn(&home->mUnk_294);
+                PlaceSlideIn(&home->mSaveButtonSlide);
                 PlaceSlideIn(&home->mUnk_2b4);
-                PlaceSlideIn(&home->mUnk_2d4);
+                PlaceSlideIn(&home->mMenuButtonSlide);
                 return;
         }
         return;
@@ -84,9 +84,9 @@ void SetupHomeSceneLeave(struct HomeScene *home) {
     StartSlideOut(&home->mFirstDogSlide);
     StartSlideOut(&home->mSecondDogSlide);
     StartSlideOut(&home->mThirdDogSlide);
-    StartSlideOut(&home->mUnk_294);
+    StartSlideOut(&home->mSaveButtonSlide);
     StartSlideOut(&home->mUnk_2b4);
-    StartSlideOut(&home->mUnk_2d4);
+    StartSlideOut(&home->mMenuButtonSlide);
     StartKeepItemSlideOut();
 }
 

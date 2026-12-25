@@ -139,13 +139,13 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, labelNumber + 0x13, 0);
         ClearTextBoxByKey(0, labelNumber + 0x13);
     }
-    func_02102608(1, 1);
-    func_02102608(0, 1);
-    func_02102608(3, 1);
-    func_02102608(2, 3);
-    func_02102dd4(2, 0x18, 1);
-    func_02102dd4(2, 0x52, 1);
-    func_02102dd4(2, 0x53, 1);
+    SetLayerCellPriorities(1, 1);
+    SetLayerCellPriorities(0, 1);
+    SetLayerCellPriorities(3, 1);
+    SetLayerCellPriorities(2, 3);
+    SetLayerCellPriority(2, 0x18, 1);
+    SetLayerCellPriority(2, 0x52, 1);
+    SetLayerCellPriority(2, 0x53, 1);
     list->mItemCount = CopyOwnedItems(ITEM_CATEGORY_ACCESSORY, list->mItems, 0x46);
     list->mDogCount = 0;
     for (dogNumber = 0; dogNumber < 3; dogNumber++) {

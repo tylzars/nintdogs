@@ -47,21 +47,21 @@
 
 void ProcessDsTrickResult(void) {
     struct Console *manager;
-    struct Unk020f4f70 *script;
-    struct Unk020f8c2c *request;
+    struct ScriptScene *script;
+    struct DsTrickResultRequest *request;
     u16 *text;
     s32 kind;
 
     manager = gConsole;
     script = GetScriptSceneWork(manager);
-    request = &script->mUnk_254;
+    request = &script->mTrickResultRequest;
     if (script->mWatchTimeLimit == 0) {
         return;
     }
-    text = request->mUnk_10;
-    manager->mDsTrickValue = request->mUnk_0c;
+    text = request->mTrickText;
+    manager->mDsTrickValue = request->mTrickValue;
     gConsole->mDsTrickText = text;
-    kind = request->mUnk_08;
+    kind = request->mRoundType;
     switch (kind) {
         default:
             return;

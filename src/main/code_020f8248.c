@@ -49,7 +49,7 @@
 #include "screen_data_unpack.h"
 #include "main/code_020f7694.h"
 
-void InitLiveTestScene(struct Unk020f8248Z *liveTest) {
+void InitLiveTestScene(struct LiveTestScene *liveTest) {
     NNSG2dBinaryFileHeader *rects;
     NNSG2dBinaryFileHeader *cellLayout;
     void *cells;

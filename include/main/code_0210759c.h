@@ -14,9 +14,9 @@ struct CellSlide;
 struct SceneHandlers;
 
 struct SelectedDogFlags {
-    /* 0 */ s32 mUnk_00[1];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+    /* 0 */ s32 mIsSelected[1];
+    /* 4 */ s32 mIsSecondSelected;
+    /* 8 */ s32 mIsThirdSelected;
 };
 
 struct HomeClockScene {

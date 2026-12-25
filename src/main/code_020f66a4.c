@@ -58,7 +58,7 @@ struct SceneHandlers gOpeningSceneHandlers = {0,
                                               NopSetupOpeningSceneLeave,
                                               UpdateOpeningSceneLeave};
 
-void InitOpeningScene(struct Unk020f6becZ *opening) {
+void InitOpeningScene(struct OpeningScene *opening) {
     NNSG2dBinaryFileHeader *rects;
     NNSG2dBinaryFileHeader *cellLayout;
     void *cells;
@@ -81,7 +81,7 @@ void InitOpeningScene(struct Unk020f6becZ *opening) {
     LoadConsoleSubBg(0, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
 }
 
-void UpdateOpeningScene(struct Unk020f6becZ *opening) {
+void UpdateOpeningScene(struct OpeningScene *opening) {
     s32 state;
 
     state = opening->mState;
@@ -132,7 +132,7 @@ void NopOpeningSceneAfterTransfer(void) {}
 
 void NopSetupOpeningSceneEnter(void) {}
 
-void UpdateOpeningSceneEnter(struct Unk020f6becZ *frames) {
+void UpdateOpeningSceneEnter(struct OpeningScene *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames <= 0x10) {
         return;
@@ -142,23 +142,23 @@ void UpdateOpeningSceneEnter(struct Unk020f6becZ *frames) {
 
 void NopSetupOpeningSceneLeave(void) {}
 
-void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames) {
+void UpdateOpeningSceneLeave(struct OpeningScene *frames) {
     frames->mStateFrames++;
     if (frames->mStateFrames > 0x10) {
         gConsole->mLeaveDone = TRUE;
     }
 }
 
-struct Unk020f66a4 *ResetScriptMessage(struct Unk020f66a4 *player) {
+struct ScriptMessage *ResetScriptMessage(struct ScriptMessage *player) {
     u32 index;
 
     player->mEnabled = 0;
     player->mUnk_04 = 0;
     player->mUnk_08 = 0;
     player->mFinished = 0;
-    player->mUnk_10 = 0;
-    player->mUnk_14 = 0;
-    player->mUnk_18 = 0;
+    player->mCountCue = 0;
+    player->mResultCue = 0;
+    player->mEndCue = 0;
     player->mTalkKind = 0;
     player->mMessageFileIndex = 0;
     player->mUnk_24 = 0;
@@ -170,7 +170,7 @@ struct Unk020f66a4 *ResetScriptMessage(struct Unk020f66a4 *player) {
     return player;
 }
 
-void InitScriptMessage(struct Unk020f66a4 *player) {
+void InitScriptMessage(struct ScriptMessage *player) {
     ResetScriptMessage(player);
     InitScriptWindow();
 }
@@ -228,7 +228,7 @@ void ApplyScriptCameraChoice(struct ScriptWindow *window) {
     }
 }
 
-void ProcessScriptCommand(struct Unk020f66a4 *player, struct ScriptWindow *window) {
+void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *window) {
     s32 command;
     s32 argument;
 
@@ -257,10 +257,10 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct ScriptWindow *windo
             ShowScriptTalkKindCell(player->mTalkKind);
             break;
         case 6:
-            player->mUnk_10 = 1;
+            player->mCountCue = 1;
             break;
         case 8:
-            player->mUnk_14 = 1;
+            player->mResultCue = 1;
             break;
         case 9:
             SetTalkVolumePercent(window->mVolumePercent);
@@ -269,7 +269,7 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct ScriptWindow *windo
             MoveMusicPercent(window->mVolumePercent);
             break;
         case 0xb:
-            player->mUnk_18 = 1;
+            player->mEndCue = 1;
             break;
         case 1:
             OpenScriptNext();
@@ -288,7 +288,7 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct ScriptWindow *windo
     SetScriptNextOpen(0);
 }
 
-void UpdateScriptMessage(struct Unk020f66a4 *player) {
+void UpdateScriptMessage(struct ScriptMessage *player) {
     struct Console *console;
     struct ScriptWindow *window;
     s32 windowState;

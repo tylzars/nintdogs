@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-struct Unk020f8248Z;
+struct LiveTestScene;
 struct SceneHandlers;
 
-struct Unk020f8248Z {
+struct LiveTestScene {
     /* 0000 */ s32 mStateFrames;
     /* 0004 */ u8 pad_04[0x4];
     /* 0008 */ struct MessageFile *mMessages;
@@ -17,4 +17,4 @@ struct Unk020f8248Z {
     /* 1c16 */ u16 mPageIndex;
 };
 
-void InitLiveTestScene(struct Unk020f8248Z *liveTest);
+void InitLiveTestScene(struct LiveTestScene *liveTest);

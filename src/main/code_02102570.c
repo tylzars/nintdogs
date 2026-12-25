@@ -18,7 +18,7 @@ struct CellState *SetCellOffset(s32 layer, s32 cell, s16 x, s32 y) {
     return state;
 }
 
-void func_02102dd4(s32 layer, s32 cell, s32 value) {
+void SetLayerCellPriority(s32 layer, s32 cell, s32 value) {
     gConsole->mCellStates[layer][cell].mPriority = value;
 }
 
@@ -92,7 +92,7 @@ s32 SetCellListVisible(s32 layer, u16 *cells, s32 visible) {
     return next;
 }
 
-enum func_02102aec_enum { func_02102aec_enum0 };
+enum CellIndex { CELL_INDEX_FIRST };
 
 static inline Unk02085d14 *GetCellNceData(Unk02085d14 *const *a0) {
     return *a0;
@@ -106,7 +106,7 @@ void SetCellListPalette(s32 layer, u16 *cells, s32 palette) {
     s32 image;
     struct ObjRecord *attr;
     s32 i;
-    enum func_02102aec_enum cell;
+    enum CellIndex cell;
 
     if (*cells == 0xffff) {
         return;
@@ -293,7 +293,7 @@ void ClearAllCellOffsets(void) {
     }
 }
 
-struct CellState *func_02102608(s32 layer, s16 value) {
+struct CellState *SetLayerCellPriorities(s32 layer, s16 value) {
     s32 i;
     struct CellState *state;
 
@@ -306,7 +306,7 @@ struct CellState *func_02102608(s32 layer, s16 value) {
 }
 
 void GetCellPos(s32 layer, s32 cell, s16 *outX, s16 *outY) {
-    enum { func_02102570_enum } record;
+    enum { CELL_LAYER_NONE } record;
     struct LayoutCell *entries;
     struct CellState *state;
     s16 baseX;

@@ -252,9 +252,9 @@ void ShowKeyboardTextFrame(struct KeyboardScene *keyboard) {
             SetCellVisible(2, 0xd, 0);
             break;
     }
-    func_02102dd4(2, 0xb, 3);
-    func_02102dd4(2, 0xc, 3);
-    func_02102dd4(2, 0xd, 3);
+    SetLayerCellPriority(2, 0xb, 3);
+    SetLayerCellPriority(2, 0xc, 3);
+    SetLayerCellPriority(2, 0xd, 3);
 }
 
 void InitKeyboardScene(struct KeyboardScene *keyboard) {

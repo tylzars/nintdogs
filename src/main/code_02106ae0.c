@@ -105,30 +105,30 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
     if (level != home->mStatus.mUnlockLevel) {
         switch (level) {
             case 0:
-                StartSlideOut(&home->mUnk_294);
+                StartSlideOut(&home->mSaveButtonSlide);
                 StartSlideOut(&home->mUnk_2b4);
-                StartSlideOut(&home->mUnk_2d4);
+                StartSlideOut(&home->mMenuButtonSlide);
                 StartKeepItemSlideOut();
                 break;
             case 1:
-                StartSlideIn(&home->mUnk_294);
+                StartSlideIn(&home->mSaveButtonSlide);
                 StartSlideOut(&home->mUnk_2b4);
-                StartSlideOut(&home->mUnk_2d4);
+                StartSlideOut(&home->mMenuButtonSlide);
                 StartKeepItemSlideOut();
                 break;
             case 2:
-                StartSlideIn(&home->mUnk_294);
+                StartSlideIn(&home->mSaveButtonSlide);
                 StartSlideIn(&home->mUnk_2b4);
-                StartSlideIn(&home->mUnk_2d4);
+                StartSlideIn(&home->mMenuButtonSlide);
                 gConsole->mKeep.mOtherButtonsHidden = FALSE;
                 StartKeepItemSlideIn();
                 break;
         }
     }
     if (level != 0) {
-        SetButtonVisible(&home->mUnk_18, 1);
+        SetButtonVisible(&home->mSaveButton, 1);
     } else {
-        SetButtonVisible(&home->mUnk_18, 0);
+        SetButtonVisible(&home->mSaveButton, 0);
     }
     if (level == 2) {
         gConsole->mKeep.mOtherButtonsHidden = FALSE;
@@ -138,29 +138,29 @@ void UpdateHomeUnlocks(struct HomeScene *home) {
         SetCellVisible(2, 0x11, 0);
     }
     if (level == 2) {
-        SetButtonVisible(&home->mUnk_54, 1);
+        SetButtonVisible(&home->mMenuButton, 1);
     } else {
-        SetButtonVisible(&home->mUnk_54, 0);
+        SetButtonVisible(&home->mMenuButton, 0);
     }
     *lastLevel = level;
 }
 
 void OffsetHomeResult3Cells(void) {
-    SetCellListOffset(2, data_02146e6c, 2, 2);
+    SetCellListOffset(2, gHomeSaveButtonCells, 2, 2);
 }
 
 void ResetHomeResult3Cells(void) {
-    SetCellListOffset(2, data_02146e6c, 0, 0);
+    SetCellListOffset(2, gHomeSaveButtonCells, 0, 0);
 }
 
 void NopHomeResult3ButtonDone(void) {}
 
 void HideHomeResult3Cells(void) {
-    SetCellListVisible(2, data_02146e6c, 0);
+    SetCellListVisible(2, gHomeSaveButtonCells, 0);
 }
 
 void ShowHomeResult3Cells(void) {
-    SetCellListVisible(2, data_02146e6c, 1);
+    SetCellListVisible(2, gHomeSaveButtonCells, 1);
 }
 
 void ShowHomeResult2PressedCell(void) {
@@ -224,19 +224,19 @@ void InitHomeButtons(struct HomeScene *home) {
     u16 palette;
     u16 pressedPalette;
 
-    InitButton(&home->mUnk_18, 2, 0xffff, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    home->mUnk_18.mPressCallback = OffsetHomeResult3Cells;
-    home->mUnk_18.mReleaseCallback = ResetHomeResult3Cells;
-    home->mUnk_18.mDoneCallback = NopHomeResult3ButtonDone;
-    home->mUnk_18.mHideCallback = HideHomeResult3Cells;
-    home->mUnk_18.mShowCallback = ShowHomeResult3Cells;
-    InitButton(&home->mUnk_54, 2, 0xffff, 0, 9, 0xa, 0, 0, 0, 0xa, 0xa);
-    home->mUnk_54.mPressCallback = ShowHomeResult2PressedCell;
-    home->mUnk_54.mReleaseCallback = ShowHomeResult2IdleCell;
-    home->mUnk_54.mDoneCallback = NopHomeResult2ButtonDone;
-    home->mUnk_54.mHideCallback = HideHomeResult2Cells;
-    home->mUnk_54.mShowCallback = ShowHomeResult2Cells;
-    InitButton(&home->mUnk_90, 2, 0x13, 1, 9, 0xa, 1, 2, 2, 3, 0);
+    InitButton(&home->mSaveButton, 2, 0xffff, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    home->mSaveButton.mPressCallback = OffsetHomeResult3Cells;
+    home->mSaveButton.mReleaseCallback = ResetHomeResult3Cells;
+    home->mSaveButton.mDoneCallback = NopHomeResult3ButtonDone;
+    home->mSaveButton.mHideCallback = HideHomeResult3Cells;
+    home->mSaveButton.mShowCallback = ShowHomeResult3Cells;
+    InitButton(&home->mMenuButton, 2, 0xffff, 0, 9, 0xa, 0, 0, 0, 0xa, 0xa);
+    home->mMenuButton.mPressCallback = ShowHomeResult2PressedCell;
+    home->mMenuButton.mReleaseCallback = ShowHomeResult2IdleCell;
+    home->mMenuButton.mDoneCallback = NopHomeResult2ButtonDone;
+    home->mMenuButton.mHideCallback = HideHomeResult2Cells;
+    home->mMenuButton.mShowCallback = ShowHomeResult2Cells;
+    InitButton(&home->mResult1Button, 2, 0x13, 1, 9, 0xa, 1, 2, 2, 3, 0);
     for (i = 0; i < 3; i++) {
         palette = 4;
         pressedPalette = 5;
@@ -247,30 +247,30 @@ void InitHomeButtons(struct HomeScene *home) {
             SetCellPalette(2, (u16) (i + 0x14), 2);
         }
         InitButton(&home->mDogSelectButtons[i], 2, (u16) (i + 3), 1, palette, pressedPalette, 0, 0, 0, 0xa, 0xa);
-        InitButton(&home->mUnk_180[i], 2, (u16) (i + 0x14), 1, palette, pressedPalette, 0, 0, 0, 0xa, 0xa);
+        InitButton(&home->mDogInfoButtons[i], 2, (u16) (i + 0x14), 1, palette, pressedPalette, 0, 0, 0, 0xa, 0xa);
     }
 }
 
 void UpdateHomeButtons(struct HomeScene *home) {
-    if (UpdateButton(&home->mUnk_18)) {
+    if (UpdateButton(&home->mSaveButton)) {
         gConsole->mHomeChoice = 3;
     }
-    if (UpdateButton(&home->mUnk_54)) {
+    if (UpdateButton(&home->mMenuButton)) {
         gConsole->mHomeChoice = 2;
     }
-    if (UpdateButton(&home->mUnk_90)) {
+    if (UpdateButton(&home->mResult1Button)) {
         gConsole->mHomeChoice = 1;
     }
     UpdateButton(&home->mDogSelectButtons[0]);
     UpdateButton(&home->mDogSelectButtons[1]);
     UpdateButton(&home->mDogSelectButtons[2]);
-    if (UpdateButton(&home->mUnk_180[0])) {
+    if (UpdateButton(&home->mDogInfoButtons[0])) {
         gConsole->mHomeChoice = 4;
     }
-    if (UpdateButton(&home->mUnk_180[1])) {
+    if (UpdateButton(&home->mDogInfoButtons[1])) {
         gConsole->mHomeChoice = 5;
     }
-    if (UpdateButton(&home->mUnk_180[2])) {
+    if (UpdateButton(&home->mDogInfoButtons[2])) {
         gConsole->mHomeChoice = 6;
     }
 }

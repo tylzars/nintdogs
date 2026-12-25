@@ -89,15 +89,15 @@
 #include "main/code_0210531c.h"
 #include "main/data_02145ac8.h"
 
-enum func_020eefc0_inline_enum { func_020eefc0_inline_enum_0, func_020eefc0_inline_enum_1 };
+enum TrickButtonAnswer { TRICK_BUTTON_REFUSED, TRICK_BUTTON_ALLOWED };
 
 BOOL IsKeepTrickButtonAllowed(void) {
     struct Console *console;
     s32 kind;
-    enum func_020eefc0_inline_enum zero;
+    enum TrickButtonAnswer zero;
 
     console = gConsole;
-    zero = (enum func_020eefc0_inline_enum)(0);
+    zero = (enum TrickButtonAnswer)(0);
     if (console->mKeep.mTrickButtonBlocked != 0) {
         return zero;
     }
@@ -279,7 +279,7 @@ void InitConsole(struct Console *console) {
     InitScriptWindow();
     current = gConsole;
     current->mTransferMask |= -1;
-    func_021024a8();
+    ResetCellPriorities();
     InitPanel(&console->mPanel);
     gConsole->mFadeEnabled = 1;
 }
@@ -337,7 +337,7 @@ void ChangeConsoleScene(s32 sceneId) {
         SetupKeep(&gConsole->mKeep);
     }
     ClearLayer(2);
-    func_021024a8();
+    ResetCellPriorities();
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 1;
     handlers->mInit(&gConsole->mSceneWork);
     gConsole->mState = 1;

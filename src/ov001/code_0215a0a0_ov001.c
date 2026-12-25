@@ -43,58 +43,59 @@ void UpdateTrainingPicture(void) {
     s32 nextFrame;
     s32 frameCount;
 
-    gTrainingBook->mUnk_c134 = gTrainingBook->mUnk_c138;
-    state = gTrainingBook->mUnk_c134;
+    gTrainingBook->mPictureState = gTrainingBook->mNextPictureState;
+    state = gTrainingBook->mPictureState;
     switch (state) {
         default:
             return;
         case 0:
-            if (gTrainingBook->mUnk_c154 != -1 || gTrainingBook->mUnk_c158 != -1) {
-                gTrainingBook->mUnk_c14c = gTrainingBook->mUnk_c154;
-                gTrainingBook->mUnk_c150 = gTrainingBook->mUnk_c158;
-                gTrainingBook->mUnk_c154 = -1;
-                gTrainingBook->mUnk_c158 = -1;
-                gTrainingBook->mUnk_c13c = 0;
-                gTrainingBook->mUnk_c1dc = TRUE;
-                gTrainingBook->mUnk_c138 = 1;
+            if (gTrainingBook->mPendingPictureId != -1 || gTrainingBook->mPendingFrameIndex != -1) {
+                gTrainingBook->mNextPictureId = gTrainingBook->mPendingPictureId;
+                gTrainingBook->mNextFrameIndex = gTrainingBook->mPendingFrameIndex;
+                gTrainingBook->mPendingPictureId = -1;
+                gTrainingBook->mPendingFrameIndex = -1;
+                gTrainingBook->mPictureBlend = 0;
+                gTrainingBook->mPictureUploadPending = TRUE;
+                gTrainingBook->mNextPictureState = 1;
                 return;
             }
-            if (gTrainingFrameCounts[gTrainingBook->mUnk_00][gTrainingBook->mUnk_0c] <= 1) {
+            if (gTrainingFrameCounts[gTrainingBook->mCategory][gTrainingBook->mPage] <= 1) {
                 return;
             }
-            gTrainingBook->mUnk_c140++;
-            if (gTrainingBook->mUnk_c140 <= 0x12c) {
+            gTrainingBook->mPictureShownFrames++;
+            if (gTrainingBook->mPictureShownFrames <= 0x12c) {
                 return;
             }
-            nextFrame = gTrainingBook->mUnk_c148 + 1;
-            frameCount = gTrainingFrameCounts[gTrainingBook->mUnk_00][gTrainingBook->mUnk_0c];
+            nextFrame = gTrainingBook->mFrameIndex + 1;
+            frameCount = gTrainingFrameCounts[gTrainingBook->mCategory][gTrainingBook->mPage];
             if (nextFrame >= frameCount) {
                 nextFrame = 0;
             }
-            gTrainingBook->mUnk_c154 = gTrainingBook->mUnk_c144;
-            gTrainingBook->mUnk_c158 = nextFrame;
-            gTrainingBook->mUnk_c140 = 0;
+            gTrainingBook->mPendingPictureId = gTrainingBook->mPictureId;
+            gTrainingBook->mPendingFrameIndex = nextFrame;
+            gTrainingBook->mPictureShownFrames = 0;
             return;
         case 1:
-            gTrainingBook->mUnk_c13c += 0xccc;
-            if (gTrainingBook->mUnk_c13c <= 0x10000) {
+            gTrainingBook->mPictureBlend += 0xccc;
+            if (gTrainingBook->mPictureBlend <= 0x10000) {
                 return;
             }
-            gTrainingBook->mUnk_c144 = gTrainingBook->mUnk_c14c;
-            gTrainingBook->mUnk_c148 = gTrainingBook->mUnk_c150;
+            gTrainingBook->mPictureId = gTrainingBook->mNextPictureId;
+            gTrainingBook->mFrameIndex = gTrainingBook->mNextFrameIndex;
             NNS_GfdRegisterNewVramTransferTask(
-                0xc, 0, (gTrainingBook->mUnk_c16c + gTrainingBook->mUnk_c144)[gTrainingBook->mUnk_c148], 0xc000);
+                0xc, 0, (gTrainingBook->mPictures + gTrainingBook->mPictureId)[gTrainingBook->mFrameIndex], 0xc000);
             NNS_GfdRegisterNewVramTransferTask(
-                0xf, 0, (gTrainingBook->mUnk_c1a4 + gTrainingBook->mUnk_c144)[gTrainingBook->mUnk_c148], 0x100);
-            gTrainingBook->mUnk_c13c = 0;
-            gTrainingBook->mUnk_c138 = 0;
+                0xf, 0, (gTrainingBook->mPicturePalettes + gTrainingBook->mPictureId)[gTrainingBook->mFrameIndex],
+                0x100);
+            gTrainingBook->mPictureBlend = 0;
+            gTrainingBook->mNextPictureState = 0;
             return;
     }
 }
 
 void UpdateTrainingBook(void) {
-    struct Unkov001_0215c540 *book;
-    struct Unkov001_0215c540 *work;
+    struct TrainingBook *book;
+    struct TrainingBook *work;
 
     book = gTrainingBook;
     if (!book) {
@@ -105,7 +106,7 @@ void UpdateTrainingBook(void) {
     ResetOamBuffer_inline(gConsole->mMainOamBuffer);
     ResetOamBuffer_inline(gConsole->mSubOamBuffer);
     work = gTrainingBook;
-    DrawCellLayout(work->mUnk_c164, work->mUnk_c160, gConsole->mSubOamBuffer, work->mUnk_c034, 0);
+    DrawCellLayout(work->mImages, work->mCellLayout, gConsole->mSubOamBuffer, work->mCellStates, 0);
 }
 
 void DrawTrainingBook(void) {
@@ -116,30 +117,35 @@ void DrawTrainingBook(void) {
     if (!gTrainingBook) {
         return;
     }
-    reg_G2S_DB_BG1OFS = (-gTrainingBook->mUnk_1c >> 12) & 0x1ff;
-    reg_G2S_DB_BG2OFS = (-gTrainingBook->mUnk_1c >> 12) & 0x1ff;
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, gTrainingBook->mUnk_20 >> 12, 16 - (gTrainingBook->mUnk_20 >> 12));
-    if (gTrainingBook->mUnk_c1dc != 0) {
-        func_0208022c((gTrainingBook->mUnk_c16c + gTrainingBook->mUnk_c14c)[gTrainingBook->mUnk_c150], 0xc000);
+    reg_G2S_DB_BG1OFS = (-gTrainingBook->mSlideX >> 12) & 0x1ff;
+    reg_G2S_DB_BG2OFS = (-gTrainingBook->mSlideX >> 12) & 0x1ff;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, gTrainingBook->mTextAlpha >> 12,
+                       16 - (gTrainingBook->mTextAlpha >> 12));
+    if (gTrainingBook->mPictureUploadPending != 0) {
+        func_0208022c((gTrainingBook->mPictures + gTrainingBook->mNextPictureId)[gTrainingBook->mNextFrameIndex],
+                      0xc000);
         for (i = 0; i < 192; i++) {
             for (j = 0; j < 64; j++) {
-                pixels = (gTrainingBook->mUnk_c16c +
-                          gTrainingBook->mUnk_c14c)[gTrainingBook->mUnk_c150][(u32) ((i * 256 + j * 4) >> 2)] |
-                         0x80808080;
+                pixels =
+                    (gTrainingBook->mPictures +
+                     gTrainingBook->mNextPictureId)[gTrainingBook->mNextFrameIndex][(u32) ((i * 256 + j * 4) >> 2)] |
+                    0x80808080;
                 GX_LoadBG3Scr(&pixels, i * 256 + j * 4, 4);
             }
         }
         NNS_GfdRegisterNewVramTransferTask(
-            0xf, 0x100, (gTrainingBook->mUnk_c1a4 + gTrainingBook->mUnk_c14c)[gTrainingBook->mUnk_c150], 0x100);
-        gTrainingBook->mUnk_c1dc = FALSE;
+            0xf, 0x100,
+            (gTrainingBook->mPicturePalettes + gTrainingBook->mNextPictureId)[gTrainingBook->mNextFrameIndex], 0x100);
+        gTrainingBook->mPictureUploadPending = FALSE;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, gTrainingBook->mUnk_c13c >> 12, 16 - (gTrainingBook->mUnk_c13c >> 12));
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, gTrainingBook->mPictureBlend >> 12,
+                       16 - (gTrainingBook->mPictureBlend >> 12));
     GX_LoadOAM(gConsole->mMainOamBuffer->mEntries, 0, gConsole->mMainOamBuffer->mMaxEntries << 3);
     GXS_LoadOAM(gConsole->mSubOamBuffer->mEntries, 0, gConsole->mSubOamBuffer->mMaxEntries << 3);
 }
 
 BOOL IsTrainingDone(void) {
-    return gTrainingBook->mUnk_08;
+    return gTrainingBook->mDone;
 }
 
 void NopTrainingCallback3(void) {}

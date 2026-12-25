@@ -52,7 +52,7 @@
 void StartDsHoldRound(s32 trick, s32 seconds) {
     struct Console *manager;
     s32 kind;
-    struct Unk020f9f54 *kindState;
+    struct ScriptData *kindState;
     struct DsPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
@@ -62,11 +62,11 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
     RequestPanel(9);
     manager = gConsole;
     if (manager->mScene == 2) {
-        manager->mScriptData.mUnk_00 = 2;
-        kind = manager->mScriptData.mUnk_00;
+        manager->mScriptData.mRoundKind = 2;
+        kind = manager->mScriptData.mRoundKind;
         kindState = &manager->mScriptData;
         if (kind != 4) {
-            kindState->mUnk_04 = kind;
+            kindState->mLastRoundKind = kind;
         }
     }
     PlayDsRoundMusic();
@@ -80,7 +80,7 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
 void StartDsFreeRound(void) {
     struct Console *manager;
     s32 kind;
-    struct Unk020f9f54 *kindState;
+    struct ScriptData *kindState;
     struct DsPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
@@ -90,11 +90,11 @@ void StartDsFreeRound(void) {
     RequestPanel(9);
     manager = gConsole;
     if (manager->mScene == 2) {
-        manager->mScriptData.mUnk_00 = 3;
-        kind = manager->mScriptData.mUnk_00;
+        manager->mScriptData.mRoundKind = 3;
+        kind = manager->mScriptData.mRoundKind;
         kindState = &manager->mScriptData;
         if (kind != 4) {
-            kindState->mUnk_04 = kind;
+            kindState->mLastRoundKind = kind;
         }
     }
     PlayDsRoundMusic();
@@ -166,27 +166,27 @@ u16 *GetDsTrickText(void) {
 }
 
 void RequestDsTrickResult(s32 kind, s32 value, u16 *text) {
-    struct Unk020f4f70 *script;
-    struct Unk020f8c2c *request;
+    struct ScriptScene *script;
+    struct DsTrickResultRequest *request;
 
     script = GetScriptSceneWork(gConsole);
-    request = &script->mUnk_254;
-    if (script->mUnk_268.mEnabled != 0) {
+    request = &script->mTrickResultRequest;
+    if (script->mRoundDoneRequest.mEnabled != 0) {
         return;
     }
-    request->mUnk_00 = TRUE;
-    request->mUnk_04 = 0x1e;
-    request->mUnk_08 = kind;
-    request->mUnk_0c = value;
-    request->mUnk_10 = text;
+    request->mEnabled = TRUE;
+    request->mTimer = 0x1e;
+    request->mRoundType = kind;
+    request->mTrickValue = value;
+    request->mTrickText = text;
 }
 
 void RequestDsRoundDone(void) {
-    struct Unk020f4f70 *script;
-    struct Unk020fa374 *request;
+    struct ScriptScene *script;
+    struct DsRoundDoneRequest *request;
 
     script = GetScriptSceneWork(gConsole);
-    request = &script->mUnk_268;
+    request = &script->mRoundDoneRequest;
     request->mEnabled = 1;
     request->mTimer = 0x1e;
 }
@@ -200,11 +200,11 @@ void ShowDsMiss(u16 *text) {
 }
 
 void ClearDsRequests(void) {
-    struct Unk020f4f70 *script;
+    struct ScriptScene *script;
 
     script = GetScriptSceneWork(gConsole);
-    script->mUnk_254.mUnk_00 = FALSE;
-    script->mUnk_268.mEnabled = FALSE;
+    script->mTrickResultRequest.mEnabled = FALSE;
+    script->mRoundDoneRequest.mEnabled = FALSE;
 }
 
 void SetDsPointBg(s32 pointBg) {
@@ -236,7 +236,7 @@ s32 IsScriptEndCue(void) {
     cue = 0;
     manager = gConsole;
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mScript.mUnk_18;
+        cue = GetScriptSceneWork(manager)->mScript.mEndCue;
     }
     return cue;
 }

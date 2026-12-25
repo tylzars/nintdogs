@@ -12,7 +12,7 @@
 #include "main/code_020f9db8.h"
 #include "main/code_02102570.h"
 
-static inline void StartScriptLineMessage(struct Unk020f4f70 *scene, s32 fileIndex, s32 messageId, s32 variantIndex) {
+static inline void StartScriptLineMessage(struct ScriptScene *scene, s32 fileIndex, s32 messageId, s32 variantIndex) {
     struct FieldSetup *record;
     s32 dogSlot;
     s32 kind;
@@ -37,10 +37,10 @@ static inline void StartScriptLineMessage(struct Unk020f4f70 *scene, s32 fileInd
     SetCellVisible(2, 4, 1);
 }
 
-void StartScriptLine(struct Unk020f4f70 *scene, s32 lineId) {
-    struct Unk020f9f54 *line;
+void StartScriptLine(struct ScriptScene *scene, s32 lineId) {
+    struct ScriptData *line;
 
-    line = &scene->mUnk_1c48;
+    line = &scene->mScriptData;
     if (line->mLineId == lineId) {
         return;
     }
@@ -60,7 +60,7 @@ void StartScriptLine(struct Unk020f4f70 *scene, s32 lineId) {
             return;
         case 8:
             StartScriptLineMessage(scene, 2, 0x13ee, 1);
-            scene->mUnk_230 = 1;
+            scene->mTimeUpBlocked = 1;
             scene->mUnk_234++;
             return;
         case 9:

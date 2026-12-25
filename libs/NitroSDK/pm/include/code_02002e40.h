@@ -120,11 +120,11 @@ struct DateTime;
 struct TextBox;
 struct BgTextBoxData;
 struct ObjTextBoxData;
-struct Unk020f240cY;
+struct ObjRecordArray;
 struct KeepState;
 struct Unk020f8ca0;
 struct DsPointText;
-struct Unk020fbca0;
+struct DcEndPanel;
 struct CellState;
 struct Clock3d;
 struct Unk020fd6e4;
@@ -399,7 +399,7 @@ struct ObjTextBoxData {
     /* 004 */ s32 mCellEntry;
     /* 008 */ s32 mObjCount;
     /* 00c */ s32 mTileCount;
-    /* 010 */ struct Unk020f240cY *mObjs;
+    /* 010 */ struct ObjRecordArray *mObjs;
     /* 014 */ struct TextCanvas mCanvases[16];
     /* 114 */ s32 mObjX[16];
     /* 154 */ s32 mObjY[17];
@@ -522,9 +522,9 @@ struct ItemEntry {
     /* 1c */ s32 mSellPrice;
 };
 
-struct Unk020fbca0 {
+struct DcEndPanel {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 4 */ s32 mPlace;
 };
 
 struct Clock3d {
@@ -624,7 +624,7 @@ struct PanelState {
     /* 004 */ s32 mNextPanelId;
     /* 008 */ s32 mState;
     /* 00c */ struct PanelHandlers *mHandlers;
-    /* 010 */ struct Unk020fbca0 mWork;
+    /* 010 */ struct DcEndPanel mWork;
     /* 018 */ u8 pad_18[0x4];
     /* 01c */ s32 mAgNextBg;
     /* 020 */ u8 pad_20[0x28];
@@ -677,7 +677,7 @@ struct Console {
     /* 01cf0 */ s32 mItemListMode;
     /* 01cf4 */ u16 mItemListStartItemId;
     /* 01cf6 */ u8 pad_1cf6[0x16];
-    /* 01d0c */ struct Unk020f9f54 mScriptData;
+    /* 01d0c */ struct ScriptData mScriptData;
     /* 01d20 */ struct KeyboardSettings mKeyboardSettings;
     /* 01d30 */ s32 mKeepScreenPressScene;
     /* 01d34 */ u8 pad_1d34[0x10];
@@ -894,8 +894,8 @@ static inline void ResetScriptWindowText_inline(struct ScriptWindow *window) {
     }
 }
 
-static inline struct Unk020f4f70 *GetScriptSceneWork(struct Console *console) {
-    return (struct Unk020f4f70 *) console->mSceneWork;
+static inline struct ScriptScene *GetScriptSceneWork(struct Console *console) {
+    return (struct ScriptScene *) console->mSceneWork;
 }
 
 static inline struct HotelSelectScene *GetHotelSelectSceneWork(struct Console *console) {

@@ -49,7 +49,7 @@ struct PanelHandlers gCountTxtPanelHandlers = {
     InitCountTxtPanel,         NopAdvanceCountTxtPanel,  NopSetupCountTxtPanelMain, NopAdvanceCountTxtPanelMain,
     NopSetupCountTxtPanelOpen, AdvanceCountTxtPanelOpen, SetupCountTxtPanelClose,   AdvanceCountTxtPanelClose};
 
-void InitCountTxtPanel(struct Unk020fb590 *countTxt) {
+void InitCountTxtPanel(struct CountTxtPanel *countTxt) {
     NNSG2dBinaryFileHeader *cellLayout;
     void *nceData;
     NNSG2dBinaryFileHeader *paletteData;

@@ -20,121 +20,121 @@ void UpdateTrainingState(void) {
     s32 y;
     s32 done;
 
-    gTrainingBook->mUnk_02 = gTrainingBook->mUnk_04;
-    switch (gTrainingBook->mUnk_02) {
+    gTrainingBook->mState = gTrainingBook->mNextState;
+    switch (gTrainingBook->mState) {
         case 0:
             if (IsSubBrightnessFadeClear() != 0) {
-                gTrainingBook->mUnk_04 = 1;
+                gTrainingBook->mNextState = 1;
             }
             break;
         case 1:
             SetKeepTouchEnabled(1);
             if (gConsole->mKeepPress == 1) {
-                gTrainingBook->mUnk_04 = 5;
+                gTrainingBook->mNextState = 5;
                 return;
             }
             value = -1;
             x = gTouchState.mX;
             y = gTouchState.mY;
             if (gTouchState.mFlags & 2) {
-                value = RectTableFindContaining(gTrainingBook->mUnk_c15c, x, y);
+                value = RectTableFindContaining(gTrainingBook->mButtonRects, x, y);
             }
-            if (value == 1 && gTrainingBook->mUnk_0c > 0) {
-                gTrainingBook->mUnk_18 = 0;
-                gTrainingBook->mUnk_2c = TRUE;
-                gTrainingBook->mUnk_10 = gTrainingBook->mUnk_0c - 1;
-                gTrainingBook->mUnk_04 = 2;
+            if (value == 1 && gTrainingBook->mPage > 0) {
+                gTrainingBook->mSlideDirection = 0;
+                gTrainingBook->mPrevButtonDown = TRUE;
+                gTrainingBook->mNextPage = gTrainingBook->mPage - 1;
+                gTrainingBook->mNextState = 2;
                 PlaySound(0x47, 2);
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
             }
-            if (value == 0 && gTrainingBook->mUnk_0c < gTrainingPageCounts[gTrainingBook->mUnk_00] - 1) {
-                gTrainingBook->mUnk_18 = 1;
-                gTrainingBook->mUnk_30 = TRUE;
-                gTrainingBook->mUnk_10 = gTrainingBook->mUnk_0c + 1;
-                gTrainingBook->mUnk_04 = 2;
+            if (value == 0 && gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
+                gTrainingBook->mSlideDirection = 1;
+                gTrainingBook->mNextButtonDown = TRUE;
+                gTrainingBook->mNextPage = gTrainingBook->mPage + 1;
+                gTrainingBook->mNextState = 2;
                 PlaySound(0x47, 3);
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
             }
             break;
         case 2:
-            gTrainingBook->mUnk_20 -= 0x2aaa;
-            if (gTrainingBook->mUnk_20 <= 0) {
-                gTrainingBook->mUnk_20 = 0;
-                value = gTrainingPictureIds[gTrainingBook->mUnk_00][gTrainingBook->mUnk_10];
-                if (gTrainingBook->mUnk_c144 != value) {
-                    gTrainingBook->mUnk_c154 = value;
-                    gTrainingBook->mUnk_c158 = 0;
+            gTrainingBook->mTextAlpha -= 0x2aaa;
+            if (gTrainingBook->mTextAlpha <= 0) {
+                gTrainingBook->mTextAlpha = 0;
+                value = gTrainingPictureIds[gTrainingBook->mCategory][gTrainingBook->mNextPage];
+                if (gTrainingBook->mPictureId != value) {
+                    gTrainingBook->mPendingPictureId = value;
+                    gTrainingBook->mPendingFrameIndex = 0;
                 }
-                gTrainingBook->mUnk_04 = 3;
+                gTrainingBook->mNextState = 3;
             }
             break;
         case 3:
             done = 1;
-            if (gTrainingBook->mUnk_18 == 0) {
-                gTrainingBook->mUnk_1c += 0xcccc;
-                if (gTrainingBook->mUnk_1c >= 0x100000) {
-                    gTrainingBook->mUnk_1c = 0x100000;
-                    gTrainingBook->mUnk_2c = FALSE;
+            if (gTrainingBook->mSlideDirection == 0) {
+                gTrainingBook->mSlideX += 0xcccc;
+                if (gTrainingBook->mSlideX >= 0x100000) {
+                    gTrainingBook->mSlideX = 0x100000;
+                    gTrainingBook->mPrevButtonDown = FALSE;
                 } else {
                     done = 0;
                 }
             } else {
-                gTrainingBook->mUnk_1c -= 0xcccc;
-                if (gTrainingBook->mUnk_1c <= -0x100000) {
-                    gTrainingBook->mUnk_1c = -0x100000;
-                    gTrainingBook->mUnk_30 = FALSE;
+                gTrainingBook->mSlideX -= 0xcccc;
+                if (gTrainingBook->mSlideX <= -0x100000) {
+                    gTrainingBook->mSlideX = -0x100000;
+                    gTrainingBook->mNextButtonDown = FALSE;
                 } else {
                     done = 0;
                 }
             }
-            gTrainingBook->mUnk_24 -= 0xcccc;
-            if (gTrainingBook->mUnk_24 <= -0x28000) {
-                gTrainingBook->mUnk_24 = -0x28000;
+            gTrainingBook->mPrevButtonShiftX -= 0xcccc;
+            if (gTrainingBook->mPrevButtonShiftX <= -0x28000) {
+                gTrainingBook->mPrevButtonShiftX = -0x28000;
             } else {
                 done = 0;
             }
-            gTrainingBook->mUnk_28 += 0xcccc;
-            if (gTrainingBook->mUnk_28 >= 0x28000) {
-                gTrainingBook->mUnk_28 = 0x28000;
+            gTrainingBook->mNextButtonShiftX += 0xcccc;
+            if (gTrainingBook->mNextButtonShiftX >= 0x28000) {
+                gTrainingBook->mNextButtonShiftX = 0x28000;
             } else {
                 done = 0;
             }
             if (done != 0) {
-                gTrainingBook->mUnk_0c = gTrainingBook->mUnk_10;
+                gTrainingBook->mPage = gTrainingBook->mNextPage;
                 PrintTrainingPageText();
-                gTrainingBook->mUnk_1c = 0;
-                gTrainingBook->mUnk_04 = 4;
+                gTrainingBook->mSlideX = 0;
+                gTrainingBook->mNextState = 4;
             }
             break;
         case 4:
             done = 1;
-            gTrainingBook->mUnk_20 += 0x2aaa;
-            if (gTrainingBook->mUnk_20 >= 0x10000) {
-                gTrainingBook->mUnk_20 = 0x10000;
+            gTrainingBook->mTextAlpha += 0x2aaa;
+            if (gTrainingBook->mTextAlpha >= 0x10000) {
+                gTrainingBook->mTextAlpha = 0x10000;
             } else {
                 done = 0;
             }
-            if (gTrainingBook->mUnk_0c > 0) {
-                gTrainingBook->mUnk_24 += 0xcccc;
-                if (gTrainingBook->mUnk_24 >= 0) {
-                    gTrainingBook->mUnk_24 = 0;
+            if (gTrainingBook->mPage > 0) {
+                gTrainingBook->mPrevButtonShiftX += 0xcccc;
+                if (gTrainingBook->mPrevButtonShiftX >= 0) {
+                    gTrainingBook->mPrevButtonShiftX = 0;
                 } else {
                     done = 0;
                 }
             }
-            if (gTrainingBook->mUnk_0c < gTrainingPageCounts[gTrainingBook->mUnk_00] - 1) {
-                gTrainingBook->mUnk_28 -= 0xcccc;
-                if (gTrainingBook->mUnk_28 <= 0) {
-                    gTrainingBook->mUnk_28 = 0;
+            if (gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
+                gTrainingBook->mNextButtonShiftX -= 0xcccc;
+                if (gTrainingBook->mNextButtonShiftX <= 0) {
+                    gTrainingBook->mNextButtonShiftX = 0;
                 } else {
                     done = 0;
                 }
             }
             if (done != 0) {
-                gTrainingBook->mUnk_18 = -1;
-                gTrainingBook->mUnk_04 = 1;
+                gTrainingBook->mSlideDirection = -1;
+                gTrainingBook->mNextState = 1;
             }
             break;
         case 5:
@@ -143,7 +143,7 @@ void UpdateTrainingState(void) {
                 StopMusic(30);
             }
             if (AreBrightnessFadesFaded() != 0) {
-                gTrainingBook->mUnk_08 = TRUE;
+                gTrainingBook->mDone = TRUE;
             }
             break;
     }

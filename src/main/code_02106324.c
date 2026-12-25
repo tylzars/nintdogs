@@ -54,7 +54,7 @@ u16 gThirdNoDogCells[2] = {2, 0xffff};
 u16 gSecondNoDogCells[2] = {1, 0xffff};
 u16 data_02146e58[2] = {0x11, 0xffff};
 u16 gFirstNoDogCells[2] = {0, 0xffff};
-u16 data_02146e64[4] = {9, 0xa, 0xffff, 0};
+u16 gHomeMenuButtonCells[4] = {9, 0xa, 0xffff, 0};
 u16 *gNoDogCellLists[3] = {gFirstNoDogCells, gSecondNoDogCells, gThirdNoDogCells};
 struct SceneHandlers gHomeSceneHandlers = {0,
                                            '@@@@',
@@ -69,7 +69,7 @@ struct SceneHandlers gHomeSceneHandlers = {0,
                                            UpdateHomeSceneEnter,
                                            SetupHomeSceneLeave,
                                            UpdateHomeSceneLeave};
-u16 data_02146e6c[4] = {0x10, 0xf, 0xffff, 0};
+u16 gHomeSaveButtonCells[4] = {0x10, 0xf, 0xffff, 0};
 u16 gSecondDogSlideCells[8] = {4, 0x15, 7, 0x18, 0x1b, 0xd, 1, 0xffff};
 u16 gThirdDogSlideCells[8] = {5, 0x16, 8, 0x19, 0x1c, 0xe, 2, 0xffff};
 u16 gThirdDogCells[6] = {5, 22, 8, 25, 14, 0xffff};
@@ -127,7 +127,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
         gConsole->mTextBoxPool.mUnk_7354 = 1;
     }
     LoadConsoleSubBg(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
-    func_02102608(2, 2);
+    SetLayerCellPriorities(2, 2);
     homeScene->mStateFrames = 0;
     homeScene->mScrolling = 0;
     homeScene->mScrollResetPending = 0;
@@ -165,23 +165,23 @@ void InitHomeScene(struct HomeScene *homeScene) {
     InitSlide(&homeScene->mFirstDogSlide, 2, gFirstDogSlideCells, 3, 0x132, 0x98, 0x10);
     InitSlide(&homeScene->mSecondDogSlide, 2, gSecondDogSlideCells, 4, -0x32, 0x98, 0x10);
     InitSlide(&homeScene->mThirdDogSlide, 2, gThirdDogSlideCells, 5, 0x132, 0x4b, 0x10);
-    InitSlide(&homeScene->mUnk_294, 2, data_02146e6c, 0xf, -0x2d, 0x12, 0x10);
+    InitSlide(&homeScene->mSaveButtonSlide, 2, gHomeSaveButtonCells, 0xf, -0x2d, 0x12, 0x10);
     InitSlide(&homeScene->mUnk_2b4, 2, data_02146e58, 0x11, -0x2d, 0x39, 0x10);
-    InitSlide(&homeScene->mUnk_2d4, 2, data_02146e64, 9, -0x1a, 0x59, 0x10);
-    homeScene->mUnk_294.mDelayFrameCount = 0;
+    InitSlide(&homeScene->mMenuButtonSlide, 2, gHomeMenuButtonCells, 9, -0x1a, 0x59, 0x10);
+    homeScene->mSaveButtonSlide.mDelayFrameCount = 0;
     homeScene->mUnk_2b4.mDelayFrameCount = 0;
     SetKeepItemSlideDelay(0);
-    homeScene->mUnk_2d4.mDelayFrameCount = 0;
+    homeScene->mMenuButtonSlide.mDelayFrameCount = 0;
     PlaceSlideOut(&homeScene->mFirstDogSlide);
     PlaceSlideOut(&homeScene->mSecondDogSlide);
     PlaceSlideOut(&homeScene->mThirdDogSlide);
-    PlaceSlideOut(&homeScene->mUnk_294);
+    PlaceSlideOut(&homeScene->mSaveButtonSlide);
     PlaceSlideOut(&homeScene->mUnk_2b4);
-    PlaceSlideOut(&homeScene->mUnk_2d4);
+    PlaceSlideOut(&homeScene->mMenuButtonSlide);
     SetCellVisible(2, 9, 1);
     SetCellVisible(2, 0xa, 0);
     ShowHomeDogCells(homeScene);
-    v27 = homeScene->mUnk_180;
+    v27 = homeScene->mDogInfoButtons;
     for (v26 = 0; v26 < 3; v26++) {
         v30 = 0;
         v31 = GetDogObject((s16) v26);
@@ -213,22 +213,22 @@ void InitHomeScene(struct HomeScene *homeScene) {
         default:
             return;
         case 0:
-            SetButtonVisible(&homeScene->mUnk_18, 0);
+            SetButtonVisible(&homeScene->mSaveButton, 0);
             gConsole->mKeep.mOtherButtonsHidden = 1;
             SetCellVisible(2, 0x11, 0);
-            SetButtonVisible(&homeScene->mUnk_54, 0);
+            SetButtonVisible(&homeScene->mMenuButton, 0);
             return;
         case 1:
-            SetButtonVisible(&homeScene->mUnk_18, 1);
+            SetButtonVisible(&homeScene->mSaveButton, 1);
             gConsole->mKeep.mOtherButtonsHidden = 1;
             SetCellVisible(2, 0x11, 0);
-            SetButtonVisible(&homeScene->mUnk_54, 0);
+            SetButtonVisible(&homeScene->mMenuButton, 0);
             return;
         case 2:
-            SetButtonVisible(&homeScene->mUnk_18, 1);
+            SetButtonVisible(&homeScene->mSaveButton, 1);
             gConsole->mKeep.mOtherButtonsHidden = 0;
             SetCellVisible(2, 0x11, 1);
-            SetButtonVisible(&homeScene->mUnk_54, 1);
+            SetButtonVisible(&homeScene->mMenuButton, 1);
             return;
     }
 }

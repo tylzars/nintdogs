@@ -14,7 +14,7 @@ struct SceneHandlers;
 struct WallpaperScene {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u8 pad_04[0x4];
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mWaitsForFade;
 };
 
 struct CompeSelectScene {

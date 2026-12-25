@@ -159,29 +159,29 @@ void InitItemListScene(struct ItemListScene *scene) {
         FindOrCreateObjTextBox(0, cells, cellLayout, boxKey, 0);
         ClearTextBoxByKey(0, boxKey);
     }
-    func_02102608(1, 1);
-    func_02102608(0, 1);
-    func_02102608(3, 1);
-    func_02102608(2, 3);
-    func_02102dd4(2, 6, 1);
-    func_02102dd4(2, 0x27, 1);
-    func_02102dd4(2, 0x28, 1);
+    SetLayerCellPriorities(1, 1);
+    SetLayerCellPriorities(0, 1);
+    SetLayerCellPriorities(3, 1);
+    SetLayerCellPriorities(2, 3);
+    SetLayerCellPriority(2, 6, 1);
+    SetLayerCellPriority(2, 0x27, 1);
+    SetLayerCellPriority(2, 0x28, 1);
     source = request->mMode;
     if (source == 0) {
-        scene->mUnk_938 = CopyOwnedItems(request->mCategory, scene->mItems, 0x46);
+        scene->mItemCount = CopyOwnedItems(request->mCategory, scene->mItems, 0x46);
     } else if (source == 2) {
-        scene->mUnk_938 = CollectFilteredItems(scene->mItems, 0x46, request->mCategory);
+        scene->mItemCount = CollectFilteredItems(scene->mItems, 0x46, request->mCategory);
     } else if (source == 1) {
-        scene->mUnk_938 = CollectUnwornItems(scene->mItems, 0x46, request->mCategory);
+        scene->mItemCount = CollectUnwornItems(scene->mItems, 0x46, request->mCategory);
     }
     startItemId = request->mStartItemId;
-    if (startItemId != -1 && (startIndex = FindItemIndexById(scene->mItems, scene->mUnk_938, startItemId)) >= 0) {
+    if (startItemId != -1 && (startIndex = FindItemIndexById(scene->mItems, scene->mItemCount, startItemId)) >= 0) {
         scrolls->mScrollByKind[request->mCategory] = startIndex;
     }
     {
         u16 cellBases[4] = {0xf, 7, 0, 0x15};
         struct ScrollBarLayout listRect = {0x1e, 0, 0x4c, 0x8a};
-        InitScrollList(&scene->mList, DrawItemListRow, &listRect, cellBases, 4, 6, 0x24, scene->mUnk_938,
+        InitScrollList(&scene->mList, DrawItemListRow, &listRect, cellBases, 4, 6, 0x24, scene->mItemCount,
                        (s16) scrolls->mScrollByKind[request->mCategory]);
     }
     SetCellVisible(2, 0xd, 0);
