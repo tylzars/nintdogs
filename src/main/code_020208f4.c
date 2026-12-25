@@ -14106,7 +14106,7 @@ void func_02024148(void) {
                 if (!v24) {
                     continue;
                 }
-                v4 = func_ov006_02161328((s16) v24->mUnk_20);
+                v4 = GetAgilitySeesawMtx((s16) v24->mUnk_20);
                 switch (func_02009f80(&b3, &b4, v14->mCollisionRadius, &v14->mPushOffset, v4, v24->mUnk_18,
                                       v24->mUnk_14, v24->mUnk_1c, v14->mState == 0x4ec ? 1 : 0)) {
                     case 1:

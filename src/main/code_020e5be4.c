@@ -238,14 +238,14 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
         inputControl->mUnk_20 &= ~2;
         return;
     }
-    courseEvent = func_ov006_021601e8();
-    obstacleCount = func_ov006_021601d4();
+    courseEvent = GetAgilityObstacleResult();
+    obstacleCount = GetAgilityObstacleCount();
     switch (courseEvent) {
         case 2:
         case 4:
-        case 6:
-        case 8:
-        case 9:
+        case AGILITY_RESULT_SEESAW_FAILED:
+        case AGILITY_RESULT_BAR_B_FAILED:
+        case AGILITY_RESULT_WRONG_ORDER:
             control->mUnk_64 -= 5;
             if (control->mUnk_64 < -0x63) {
                 control->mUnk_64 = -0x63;
@@ -254,7 +254,7 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
     }
     if (data_02159e74->mUnk_00 != 0) {
         if (courseEvent != 0) {
-            obstacleIndex = func_ov006_021601c0();
+            obstacleIndex = GetAgilityStartedOrder();
             if (obstacleIndex == control->mUnk_66) {
                 control->mUnk_66++;
                 if (control->mUnk_66 >= obstacleCount) {
@@ -279,7 +279,7 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control) {
     }
     RequestFieldState(data_02159e94, 0x1d);
     StartFieldLeave(data_02159e94, 0);
-    func_ov006_02162a30(0);
+    SetAgiMapVisible(0);
 }
 
 void UpdateAgilityRunFieldState(struct Unk0203b934_108 *control) {

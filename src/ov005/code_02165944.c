@@ -11,95 +11,97 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
 
-void func_ov005_02165bf0(struct ItemObject *a0, void *a1) {
-    struct Unkov005_021650cc *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+// Brushing raises the coat stat, twice as fast with the brush that suits the dog.
+void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
+    struct Unkov005_021650cc *work;
+    s32 cleanliness;
+    s32 matchOrStrokes;
+    s32 oldCount;
+    s32 count;
 
-    v1 = a0->mWork;
-    v2 = func_02027f68(a1, 7);
-    v3 =
-        (a0->mStatus.mKind == 0x3e && func_020273e0(a1) == 0) ? 1 : a0->mStatus.mKind == 0x3f && func_020273e0(a1) == 1;
-    if (v3 != 0 && v2 >= 0x2710) {
+    work = item->mWork;
+    cleanliness = func_02027f68(dog, 7);
+    matchOrStrokes = (item->mStatus.mKind == 0x3e && func_020273e0(dog) == 0)
+                         ? 1
+                         : item->mStatus.mKind == 0x3f && func_020273e0(dog) == 1;
+    if (matchOrStrokes != 0 && cleanliness >= DOG_CLEAN_MAX) {
         return;
     }
-    if (v3 == 0 && v2 >= 0x2328) {
+    if (matchOrStrokes == 0 && cleanliness >= 0x2328) {
         return;
     }
-    v4 = v1->mUnk_18;
-    v1->mUnk_18 = v4 + 1;
-    v5 = v1->mUnk_18;
-    if (v3 != 0) {
-        v3 = 2;
+    oldCount = work->mUnk_18;
+    work->mUnk_18 = oldCount + 1;
+    count = work->mUnk_18;
+    if (matchOrStrokes != 0) {
+        matchOrStrokes = 2;
     } else {
-        v3 = 4;
+        matchOrStrokes = 4;
     }
-    if (v5 >= v3) {
-        v2 = (s16) (v2 + 1);
-        v1->mUnk_18 = 0;
+    if (count >= matchOrStrokes) {
+        cleanliness = (s16) (cleanliness + 1);
+        work->mUnk_18 = 0;
     }
-    func_02027f30(a1, 7, v2);
+    func_02027f30(dog, 7, cleanliness);
 }
 
-void func_ov005_02165ab0(struct Unk02081174 *a0) {
-    struct ItemObject *v1;
-    void *v2;
-    struct Unk0203b934_108 *v3;
-    s32 v4;
-    Vec3s16 *v5;
-    s32 v6;
-    Vec3s16 b0;
-    Vec3 b8;
+void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
+    struct ItemObject *brush;
+    void *dog;
+    struct Unk0203b934_108 *touch;
+    s32 moveX;
+    Vec3s16 *axisRef;
+    s32 moveY;
+    Vec3s16 axis;
+    Vec3 tipPos;
 
-    v1 = data_ov005_02165fac;
-    v2 = func_01ffdb08(func_ov005_021654d0_inline(v1)->mUnk_00);
-    if (v2 != 0 && IsHeldItemRubbingDog(v2) != 0) {
-        a0->mUnk_1c &= ~2;
-        func_ov005_02165308(v1, &b8);
-        b8.z = func_02028120(v2);
-        a0->mUnk_20.x = b8.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-        a0->mUnk_20.y = b8.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-        a0->mUnk_20.z = b8.z + a0->mUnk_18->mHeader->mPositionOffset.z;
-        a0->mUnk_54 = (s16) func_02028120(v2);
-        v3 = data_02159e94;
-        v4 = v3->mUnk_94;
-        if (v4 == 0 && v3->mUnk_98 == 0) {
+    brush = gBrushItem;
+    dog = func_01ffdb08(GetBrushItemWork_inline(brush)->mUnk_00);
+    if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
+        emitter->mUnk_1c &= ~2;
+        GetBrushTipPos(brush, &tipPos);
+        tipPos.z = func_02028120(dog);
+        emitter->mUnk_20.x = tipPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+        emitter->mUnk_20.y = tipPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
+        emitter->mUnk_20.z = tipPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+        emitter->mUnk_54 = (s16) func_02028120(dog);
+        touch = data_02159e94;
+        moveX = touch->mUnk_94;
+        if (moveX == 0 && touch->mUnk_98 == 0) {
             return;
         }
-        v5 = &b0;
-        v6 = v3->mUnk_98;
-        b0.x = v4;
-        b0.y = v6;
-        b0.z = 0;
-        VEC_Fx16Normalize(v5, v5);
-        *(Vec3s16 *) &a0->mUnk_3c = b0;
+        axisRef = &axis;
+        moveY = touch->mUnk_98;
+        axis.x = moveX;
+        axis.y = moveY;
+        axis.z = 0;
+        VEC_Fx16Normalize(axisRef, axisRef);
+        *(Vec3s16 *) &emitter->mUnk_3c = axis;
         return;
     }
-    a0->mUnk_1c |= 2;
+    emitter->mUnk_1c |= 2;
 }
 
-void func_ov005_02165944(struct Unk02081174 *a0) {
-    void *v1;
-    Vec3 b0;
-    Vec3 b12;
+void UpdateBrushEmitter55(struct Unk02081174 *emitter) {
+    void *dog;
+    Vec3 startPos;
+    Vec3 endPos;
 
-    v1 = func_01ffdb08(func_ov005_021654d0_inline(data_ov005_02165fac)->mUnk_00);
-    if (v1 != 0) {
-        func_0202761c(v1, &b0);
-        func_020275cc(v1, &b12);
-        b0.z += MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
-        b12.z += MUL_FIXED12_ROUNDED(func_02028120(v1), 0x99a);
-        SPLUtil_SetCylinderEmitterDir(a0, &b0, &b12);
-        a0->mUnk_44 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0x800);
-        a0->mUnk_54 = (s16) func_02028120(v1);
-        if (func_02027f68(v1, 7) >= 0x2329) {
-            a0->mUnk_1c &= ~2;
+    dog = func_01ffdb08(GetBrushItemWork_inline(gBrushItem)->mUnk_00);
+    if (dog != NULL) {
+        func_0202761c(dog, &startPos);
+        func_020275cc(dog, &endPos);
+        startPos.z += MUL_FIXED12_ROUNDED(func_02028120(dog), 0x99a);
+        endPos.z += MUL_FIXED12_ROUNDED(func_02028120(dog), 0x99a);
+        SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
+        emitter->mUnk_44 = MUL_FIXED12_ROUNDED(func_02028120(dog), 0x800);
+        emitter->mUnk_54 = (s16) func_02028120(dog);
+        if (func_02027f68(dog, 7) >= 0x2329) {
+            emitter->mUnk_1c &= ~2;
         } else {
-            a0->mUnk_1c |= 2;
+            emitter->mUnk_1c |= 2;
         }
         return;
     }
-    a0->mUnk_1c |= 2;
+    emitter->mUnk_1c |= 2;
 }

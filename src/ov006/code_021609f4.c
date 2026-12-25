@@ -38,224 +38,229 @@
 #include "code_020b2a54.h"
 #include "sin_cos_table.h"
 
-char *data_ov006_02163eec = "NAG";
+char *gAgilityHurdleBPrefix = "NAG";
 
-void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2) {
-    struct Unk020ca3a8 *v2;
-    struct Unk020ca3a8 *v3;
-    Vec3 *v4;
-    s32 v8;
-    s32 v9;
-    struct Unkov006_021610a8U *v1;
-    char b0[68];
+void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement) {
+    struct Unk020ca3a8 *hurdleRes;
+    struct Unk020ca3a8 *barRes;
+    Vec3 *scale;
+    s32 sinIndex;
+    s32 barIndex;
+    struct AgilityHurdleB *hurdle;
+    char path[68];
 
-    func_ov006_02162744(a0);
-    a0->mUnk_28 = (s32(*)()) func_ov006_02160a3c;
-    a0->mUnk_1c = 1;
-    a0->mUnk_20 = a2;
-    a0->mUnk_2c = func_020038a8(a1, 0x60);
-    v1 = a0->mUnk_2c;
-    if (!v1) {
+    func_ov006_02162744(obstacle);
+    obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityHurdleB;
+    obstacle->mUnk_1c = 1;
+    obstacle->mPlacement = placement;
+    obstacle->mWork = func_020038a8(heap, 0x60);
+    hurdle = obstacle->mWork;
+    if (!hurdle) {
         return;
     }
-    snprintf(b0, 0x40, "%s:Ag_Hurdle_b.nsbmd", data_ov006_02163eec);
-    v2 = func_020ca3a8(a1, ArchiveFileGetAddress(b0));
-    snprintf(b0, 0x40, "%s:Ag_Bar_a.nsbmd", data_ov006_02163eec);
-    v3 = func_020ca3a8(a1, ArchiveFileGetAddress(b0));
-    v1->mUnk_00 = a2->mUnk_04;
-    v1->mUnk_54 = func_020caa6c(a1, 0x88, v2);
-    func_020ca750(v1->mUnk_54, 0x39ce);
-    func_020ca78c(v1->mUnk_54, 0x7fff);
-    func_020ca73c(v1->mUnk_54, 3);
-    v1->mUnk_54->mPos = a2->mUnk_08;
-    v4 = &a2->mUnk_14;
-    v1->mUnk_54->mScale = *v4;
-    v8 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_54->mModelMtx, FX_SinCosTable_[v8], FX_SinCosTable_[v8 + 1]);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_54->mNode);
-    for (v9 = 0; v9 < 2; v9++) {
-        v1->mUnk_58[v9] = func_020caa6c(a1, 0x88, v3);
-        func_020ca750(v1->mUnk_58[v9], 0x39ce);
-        func_020ca78c(v1->mUnk_58[v9], 0x7fff);
-        func_020ca73c(v1->mUnk_58[v9], 3);
-        func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_58[v9]->mNode);
-        v1->mUnk_58[v9]->mScale = a2->mUnk_14;
-        v1->mUnk_58[v9]->mModelMtx = v1->mUnk_54->mModelMtx;
-        func_ov006_02160f94(a0, v9);
+    snprintf(path, 0x40, "%s:Ag_Hurdle_b.nsbmd", gAgilityHurdleBPrefix);
+    hurdleRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
+    snprintf(path, 0x40, "%s:Ag_Bar_a.nsbmd", gAgilityHurdleBPrefix);
+    barRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
+    hurdle->mAngle = placement->mUnk_04;
+    hurdle->mHurdle = func_020caa6c(heap, 0x88, hurdleRes);
+    func_020ca750(hurdle->mHurdle, 0x39ce);
+    func_020ca78c(hurdle->mHurdle, 0x7fff);
+    func_020ca73c(hurdle->mHurdle, 3);
+    hurdle->mHurdle->mPos = placement->mUnk_08;
+    scale = &placement->mUnk_14;
+    hurdle->mHurdle->mScale = *scale;
+    sinIndex = placement->mUnk_04 >> 4 << 1;
+    MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
+    for (barIndex = 0; barIndex < 2; barIndex++) {
+        hurdle->mBars[barIndex] = func_020caa6c(heap, 0x88, barRes);
+        func_020ca750(hurdle->mBars[barIndex], 0x39ce);
+        func_020ca78c(hurdle->mBars[barIndex], 0x7fff);
+        func_020ca73c(hurdle->mBars[barIndex], 3);
+        func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mBars[barIndex]->mNode);
+        hurdle->mBars[barIndex]->mScale = placement->mUnk_14;
+        hurdle->mBars[barIndex]->mModelMtx = hurdle->mHurdle->mModelMtx;
+        ResetAgilityHurdleBBar(obstacle, barIndex);
     }
 }
 
-void func_ov006_02160f94(struct Unkov006_02160774_109 *a0, s32 a1) {
-    struct Unkov006_021610a8U *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void ResetAgilityHurdleBBar(struct AgilityObstacle *obstacle, s32 barIndex) {
+    struct AgilityHurdleB *hurdle;
+    s32 sideDist;
+    s32 offsetZ;
+    s32 groundHeight;
 
-    v1 = a0->mUnk_2c;
-    v2 = 0x2800;
-    if (a1 == 0) {
-        v2 = -v2;
+    hurdle = obstacle->mWork;
+    sideDist = 0x2800;
+    if (barIndex == 0) {
+        sideDist = -sideDist;
     }
-    v3 = MUL_FIXED12_ROUNDED(v2, FX_SinCosTable_[(v1->mUnk_00 >> 4 << 1) + 1]);
-    v4 = func_020446c4();
-    v1->mUnk_0c[a1].x = MUL_FIXED12_ROUNDED(v2, FX_SinCosTable_[v1->mUnk_00 >> 4 << 1]);
-    v1->mUnk_0c[a1].y = MUL_FIXED12_ROUNDED(v4, 0x1800);
-    v1->mUnk_0c[a1].z = v3;
-    VEC_Add(&v1->mUnk_54->mPos, &v1->mUnk_0c[a1], &v1->mUnk_58[a1]->mPos);
-    v1->mUnk_24[a1].x = 0;
-    v1->mUnk_24[a1].y = 0;
-    v1->mUnk_24[a1].z = 0;
-    v1->mUnk_04[a1] = 0;
-    v1->mUnk_3c[a1] = 0;
-    v1->mUnk_44[a1] = 0;
-    v1->mUnk_4c[a1] = 0;
+    offsetZ = MUL_FIXED12_ROUNDED(sideDist, FX_SinCosTable_[(hurdle->mAngle >> 4 << 1) + 1]);
+    groundHeight = func_020446c4();
+    hurdle->mBarOffsets[barIndex].x = MUL_FIXED12_ROUNDED(sideDist, FX_SinCosTable_[hurdle->mAngle >> 4 << 1]);
+    hurdle->mBarOffsets[barIndex].y = MUL_FIXED12_ROUNDED(groundHeight, 0x1800);
+    hurdle->mBarOffsets[barIndex].z = offsetZ;
+    VEC_Add(&hurdle->mHurdle->mPos, &hurdle->mBarOffsets[barIndex], &hurdle->mBars[barIndex]->mPos);
+    hurdle->mBarVelocities[barIndex].x = 0;
+    hurdle->mBarVelocities[barIndex].y = 0;
+    hurdle->mBarVelocities[barIndex].z = 0;
+    hurdle->mFalling[barIndex] = 0;
+    hurdle->mKnockedDown[barIndex] = 0;
+    hurdle->mSoundPlayed[barIndex] = 0;
+    hurdle->mResetTimers[barIndex] = 0;
 }
 
-void func_ov006_02160b20(struct Unkov006_02160774_109 *a0) {
-    struct Unkov006_021610a8U *v2;
-    void *v1;
-    s16 v3;
-    s16 v6;
-    Vec3 *v4;
-    s32 v5;
-    s32 v7;
-    s32 v8;
-    s16 v9;
-    s32 v14;
-    struct ModelObject *v10;
-    MtxFx43 *v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    Vec3 b8;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
-    Vec3 b56;
-    Vec3 b68;
-    Vec3 b80;
-    Vec3 b92;
-    Vec3 b104;
-    Vec3 b116;
-    struct Unkov006_021613b4U b128;
+void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
+    struct AgilityHurdleB *hurdle;
+    void *dog;
+    s16 dogSlot;
+    s16 barIndex;
+    Vec3 *pushStart;
+    s32 isHit;
+    s32 distX;
+    s32 distZ;
+    s16 pointIndex;
+    s32 pointRadius;
+    struct ModelObject *bar;
+    MtxFx43 *barMtx;
+    s32 barAxisZ;
+    s32 barAxisX;
+    s32 along;
+    s32 distance;
+    Vec3 dogPos;
+    Vec3 point;
+    Vec3 push;
+    Vec3 nearest;
+    Vec3 barPos;
+    Vec3 fromBar;
+    Vec3 toPoint;
+    Vec3 barAxis;
+    Vec3 normal;
+    Vec3 correction;
+    struct DogVelocityVec dogVelocity;
 
-    v1 = 0;
-    v2 = a0->mUnk_2c;
-    for (v3 = 0; v3 < 3; v3++) {
-        if (func_01ffdb08(v3) != 0) {
-            v1 = func_01ffdb08(v3);
+    dog = NULL;
+    hurdle = obstacle->mWork;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        if (func_01ffdb08(dogSlot) != NULL) {
+            dog = func_01ffdb08(dogSlot);
         }
     }
-    for (v6 = 0; v6 < 2; v6++) {
-        if (v1 != 0) {
-            v5 = 0;
-            v4 = (Vec3 *) &b32.x;
-            v4->x = 0;
-            v4->y = 0;
-            v4->z = v5;
-            func_02027658(v1, &b8);
-            v10 = v2->mUnk_58[v6];
-            v7 = b8.x - v10->mPos.x;
-            if (v7 <= 0) {
-                v7 = -v7;
+    for (barIndex = 0; barIndex < 2; barIndex++) {
+        if (dog != NULL) {
+            isHit = 0;
+            pushStart = (Vec3 *) &push.x;
+            pushStart->x = 0;
+            pushStart->y = 0;
+            pushStart->z = isHit;
+            func_02027658(dog, &dogPos);
+            bar = hurdle->mBars[barIndex];
+            distX = dogPos.x - bar->mPos.x;
+            if (distX <= 0) {
+                distX = -distX;
             }
-            if (v7 >= 0xa000) {
+            if (distX >= 0xa000) {
                 continue;
             }
-            v8 = b8.z - v10->mPos.z;
-            if (v8 <= 0) {
-                v8 = -v8;
+            distZ = dogPos.z - bar->mPos.z;
+            if (distZ <= 0) {
+                distZ = -distZ;
             }
-            if (v8 >= 0xa000) {
+            if (distZ >= 0xa000) {
                 continue;
             }
-            for (v9 = 0; v9 < 3; v9++) {
-                switch (v9) {
+            for (pointIndex = 0; pointIndex < 3; pointIndex++) {
+                switch (pointIndex) {
                     case 0:
-                        v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xb33);
-                        func_02027644(v1, &b20);
+                        pointRadius = MUL_FIXED12_ROUNDED(func_02028120(dog), 0xb33);
+                        func_02027644(dog, &point);
                         break;
                     case 1:
-                        v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xccd);
-                        func_02027608(v1, &b20);
+                        pointRadius = MUL_FIXED12_ROUNDED(func_02028120(dog), 0xccd);
+                        func_02027608(dog, &point);
                         break;
                     case 2:
-                        v14 = MUL_FIXED12_ROUNDED(func_02028120(v1), 0xccd);
-                        func_020275cc(v1, &b20);
+                        pointRadius = MUL_FIXED12_ROUNDED(func_02028120(dog), 0xccd);
+                        func_020275cc(dog, &point);
                         break;
                 }
-                v19 = &v2->mUnk_58[v6]->mModelMtx;
-                v21 = v2->mUnk_58[v6]->mModelMtx.mRows[0].x;
-                v20 = v19->mRows[0].z;
-                v23 = v19->mRows[0].y;
-                b92.x = v21;
-                b92.y = v23;
-                b92.z = v20;
-                b56 = v2->mUnk_58[v6]->mPos;
-                VEC_Subtract(&b20, &b56, &b68);
-                v22 = VEC_DotProduct(&b68, &b92);
-                AddScaledVec3(v22, &b92, &b56, &b44);
-                VEC_Subtract(&b20, &b44, &b80);
-                v23 = VEC_Mag(&b80);
-                if (v23 < v14 && v22 > -0x4000 && v22 < 0x4000) {
-                    v5 = 1;
-                    if (v23 > 0x29) {
-                        VEC_Normalize(&b80, &b104);
-                        AddScaledVec3(-v14, &b104, &b80, &b116);
-                        VEC_Add(&b32, &b116, &b32);
+                barMtx = &hurdle->mBars[barIndex]->mModelMtx;
+                barAxisX = hurdle->mBars[barIndex]->mModelMtx.mRows[0].x;
+                barAxisZ = barMtx->mRows[0].z;
+                distance = barMtx->mRows[0].y;
+                barAxis.x = barAxisX;
+                barAxis.y = distance;
+                barAxis.z = barAxisZ;
+                barPos = hurdle->mBars[barIndex]->mPos;
+                VEC_Subtract(&point, &barPos, &fromBar);
+                along = VEC_DotProduct(&fromBar, &barAxis);
+                AddScaledVec3(along, &barAxis, &barPos, &nearest);
+                VEC_Subtract(&point, &nearest, &toPoint);
+                distance = VEC_Mag(&toPoint);
+                if (distance < pointRadius && along > -0x4000 && along < 0x4000) {
+                    isHit = 1;
+                    if (distance > 0x29) {
+                        VEC_Normalize(&toPoint, &normal);
+                        AddScaledVec3(-pointRadius, &normal, &toPoint, &correction);
+                        VEC_Add(&push, &correction, &push);
                     }
                 }
             }
-            if (v5 != 0) {
-                func_02027540(v1, &b128.mUnk_00);
-                VEC_Add(&v2->mUnk_0c[v6], &b32, &v2->mUnk_0c[v6]);
-                v2->mUnk_24[v6].x = b128.mUnk_00.x >> 1;
-                v2->mUnk_24[v6].y = b128.mUnk_00.y >> 1;
-                v2->mUnk_24[v6].z = b128.mUnk_00.z >> 1;
-                AddScaledVec3(0x800, &b32, &((Vec3 *) &v2->mUnk_24)[v6], &v2->mUnk_24[v6]);
-                v2->mUnk_3c[v6] = 1;
-                v2->mUnk_04[v6] = 1;
-                v2->mUnk_4c[v6] = 0x12c;
-                if (v2->mUnk_44[v6] == 0) {
-                    func_0208f08c(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(v2->mUnk_24[v6].z, v2->mUnk_24[v6].z) +
-                                               (MUL_FIXED12_ROUNDED(v2->mUnk_24[v6].x, v2->mUnk_24[v6].x) +
-                                                MUL_FIXED12_ROUNDED(v2->mUnk_24[v6].y, v2->mUnk_24[v6].y))));
-                    v2->mUnk_44[v6] = 1;
+            if (isHit != 0) {
+                func_02027540(dog, &dogVelocity.mVelocity);
+                VEC_Add(&hurdle->mBarOffsets[barIndex], &push, &hurdle->mBarOffsets[barIndex]);
+                hurdle->mBarVelocities[barIndex].x = dogVelocity.mVelocity.x >> 1;
+                hurdle->mBarVelocities[barIndex].y = dogVelocity.mVelocity.y >> 1;
+                hurdle->mBarVelocities[barIndex].z = dogVelocity.mVelocity.z >> 1;
+                AddScaledVec3(0x800, &push, &((Vec3 *) &hurdle->mBarVelocities)[barIndex],
+                              &hurdle->mBarVelocities[barIndex]);
+                hurdle->mKnockedDown[barIndex] = 1;
+                hurdle->mFalling[barIndex] = 1;
+                hurdle->mResetTimers[barIndex] = 0x12c;
+                if (hurdle->mSoundPlayed[barIndex] == 0) {
+                    func_0208f08c(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].z,
+                                                                   hurdle->mBarVelocities[barIndex].z) +
+                                               (MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].x,
+                                                                    hurdle->mBarVelocities[barIndex].x) +
+                                                MUL_FIXED12_ROUNDED(hurdle->mBarVelocities[barIndex].y,
+                                                                    hurdle->mBarVelocities[barIndex].y))));
+                    hurdle->mSoundPlayed[barIndex] = 1;
                 }
             }
         }
     }
 }
 
-void func_ov006_02160a3c(struct Unkov006_02160774_109 *a0) {
-    struct Unkov006_021610a8U *v1;
-    s32 v2;
-    s32 v3;
+void UpdateAgilityHurdleB(struct AgilityObstacle *obstacle) {
+    struct AgilityHurdleB *hurdle;
+    s32 barIndex;
+    s32 resetTimer;
 
-    v1 = a0->mUnk_2c;
-    func_ov006_02160b20(a0);
-    for (v2 = 0; v2 < 2; v2++) {
-        if (v1->mUnk_04[v2] == 1) {
-            v1->mUnk_24[v2].y -= 0x52;
-            if (v1->mUnk_0c[v2].y + v1->mUnk_24[v2].y <= 0) {
-                v1->mUnk_24[v2].y = 0;
+    hurdle = obstacle->mWork;
+    CollideAgilityHurdleB(obstacle);
+    for (barIndex = 0; barIndex < 2; barIndex++) {
+        if (hurdle->mFalling[barIndex] == 1) {
+            hurdle->mBarVelocities[barIndex].y -= 0x52;
+            if (hurdle->mBarOffsets[barIndex].y + hurdle->mBarVelocities[barIndex].y <= 0) {
+                hurdle->mBarVelocities[barIndex].y = 0;
             } else {
-                VEC_Add(&v1->mUnk_0c[v2], &v1->mUnk_24[v2], &v1->mUnk_0c[v2]);
+                VEC_Add(&hurdle->mBarOffsets[barIndex], &hurdle->mBarVelocities[barIndex],
+                        &hurdle->mBarOffsets[barIndex]);
             }
-            v3 = v1->mUnk_4c[v2];
-            if (v3 > 0 && (v1->mUnk_4c[v2] = v3 - 1) == 0) {
-                func_ov006_02160f94(a0, v2);
+            resetTimer = hurdle->mResetTimers[barIndex];
+            if (resetTimer > 0 && (hurdle->mResetTimers[barIndex] = resetTimer - 1) == 0) {
+                ResetAgilityHurdleBBar(obstacle, barIndex);
             }
         }
-        VEC_Add(&v1->mUnk_54->mPos, &v1->mUnk_0c[v2], &v1->mUnk_58[v2]->mPos);
+        VEC_Add(&hurdle->mHurdle->mPos, &hurdle->mBarOffsets[barIndex], &hurdle->mBars[barIndex]->mPos);
     }
 }
 
-s32 func_ov006_021609f4(s32 a0, s32 a1) {
-    struct Unkov006_021610a8U *v1;
+s32 IsAgilityHurdleBKnockedDown(s32 index, s32 barIndex) {
+    struct AgilityHurdleB *hurdle;
 
-    func_0200c488(2, a0);
-    v1 = data_ov006_02164260->mUnk_2c[1][a0]->mUnk_2c;
-    return v1->mUnk_3c[a1];
+    func_0200c488(AGILITY_KIND_HURDLE_B, index);
+    hurdle = data_ov006_02164260->mObstacles[1][index]->mWork;
+    return hurdle->mKnockedDown[barIndex];
 }

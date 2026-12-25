@@ -6,8 +6,8 @@
 #include "main/code_020208f4.h"
 
 struct ItemObject;
-void func_ov005_02164c20(struct ItemObject *a0);
-void func_ov005_02164b18(struct ItemObject *a0);
+void UpdateBrushItemState(struct ItemObject *item);
+void UpdateBrushItemModel(struct ItemObject *item);
 
 struct Unk02081174;
 struct Unkov005_021650cc;
@@ -23,25 +23,25 @@ struct Unkov005_021650cc {
     /* 1a */ u8 pad_1a[0x2];
 };
 
-static inline struct Unkov005_021650cc *func_ov005_021654d0_inline(struct ItemObject *a0) {
+static inline struct Unkov005_021650cc *GetBrushItemWork_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
 
-extern s32 data_ov005_02165f74;
-extern struct ItemObject *data_ov005_02165fac;
+extern s32 gBrushScale;
+extern struct ItemObject *gBrushItem;
 
-void func_ov005_02164d60(struct ItemObject *a0);
-void func_ov005_02164f14(struct ItemObject *a0);
-void func_ov005_02165080(struct ItemObject *a0);
-void func_ov005_021650cc(struct ItemObject *a0);
-s32 func_ov005_021652cc(struct ItemObject *a0);
-s32 func_ov005_02165308(struct ItemObject *a0, Vec3 *a1);
-void func_ov005_02165430(struct ItemObject *a0);
-void func_ov005_021654b0(struct ItemObject *a0, s32 *a1);
-void func_ov005_021654c0(struct ItemObject *a0, s32 *a1);
-void func_ov005_021654d0(struct ItemObject *a0, s32 *a1, s32 a2);
-void func_ov005_02165578(struct Unk02081174 *a0);
-void func_ov005_02165764(struct Unk02081174 *a0);
+void UpdateBrushItemState3(struct ItemObject *item);
+void SetBrushItemRot(struct ItemObject *item);
+void EnterBrushItemState(struct ItemObject *item);
+void SetupBrushItemForDog(struct ItemObject *item);
+BOOL IsBrushedDogClean(struct ItemObject *item);
+BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos);
+void RemoveBrushItem(struct ItemObject *item);
+void InitBrushAItem(struct ItemObject *item, s32 *heap);
+void InitBrushBItem(struct ItemObject *item, s32 *heap);
+void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind);
+void UpdateBrushEmitter112(struct Unk02081174 *emitter);
+void UpdateBrushEmitter111(struct Unk02081174 *emitter);
 
 static inline s32 IsState1130ItemCategory8(s32 itemIndex) {
     struct ItemObject *item;

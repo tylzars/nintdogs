@@ -23,234 +23,235 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 
-char data_ov008_0215a760[32] = "wink_a.nsbtp";
-struct Unkov008_0215a780B *data_ov008_0215a780;
+char gWinkNsbtpName[32] = "wink_a.nsbtp";
+struct WinkViewer *gWinkViewer;
 
-void func_ov008_0215a754(void) {}
+void NopWinkViewerCallback(void) {}
 
-void func_ov008_0215a69c(struct OrbitCamera *a0) {
+void UpdateWinkViewerCamera(struct OrbitCamera *camera) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
-        a0->mPitch += 0x100;
-        if (a0->mPitch == 0x4000) {
-            a0->mPitch = 0x3f00;
+        camera->mPitch += 0x100;
+        if (camera->mPitch == 0x4000) {
+            camera->mPitch = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        a0->mPitch -= 0x100;
-        if (a0->mPitch == 0xc000) {
-            a0->mPitch = 0xc100;
+        camera->mPitch -= 0x100;
+        if (camera->mPitch == 0xc000) {
+            camera->mPitch = 0xc100;
         }
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mYaw -= 0x200;
+        camera->mYaw -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mYaw += 0x200;
+        camera->mYaw += 0x200;
     }
-    UpdateOrbitCamera(a0);
+    UpdateOrbitCamera(camera);
 }
 
-struct OrbitCamera *func_ov008_0215a65c(s32 *a0) {
-    struct OrbitCamera *v1;
+struct OrbitCamera *CreateWinkViewerCamera(s32 *heap) {
+    struct OrbitCamera *camera;
 
-    v1 = CreateOrbitCamera(a0);
-    v1->mCamera.mTarget.x = 0;
-    v1->mCamera.mTarget.y = 0x2000;
-    v1->mCamera.mTarget.z = 0;
-    func_020ca4b0(&v1->mCamera.mNode, func_ov008_0215a69c);
-    v1->mDistance = 0x6000;
-    return v1;
+    camera = CreateOrbitCamera(heap);
+    camera->mCamera.mTarget.x = 0;
+    camera->mCamera.mTarget.y = 0x2000;
+    camera->mCamera.mTarget.z = 0;
+    func_020ca4b0(&camera->mCamera.mNode, UpdateWinkViewerCamera);
+    camera->mDistance = 0x6000;
+    return camera;
 }
 
-void func_ov008_0215a444(struct Unkov008_0215a444 *a0) {
-    s32 v1;
-    s32 v2;
-    void *v3;
-    s32 v4;
-    s32 v5;
-    u32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    Vec3 *v11;
-    Vec3 *v12;
-    Vec3 *v13;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
+    s32 oldAnmIndex;
+    s32 anmIndex;
+    void *anm;
+    s32 frontZ;
+    s32 frontY;
+    u32 turnKey;
+    s32 upZ;
+    s32 upY;
+    s32 sideZ;
+    s32 sideY;
+    Vec3 *front;
+    Vec3 *frontRef;
+    Vec3 *sideRef;
+    Vec3 frontAxis;
+    Vec3 upAxis;
+    Vec3 sideAxis;
 
-    v1 = a0->mUnk_88;
+    oldAnmIndex = model->mUnk_88;
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
-        a0->mUnk_88 = v1 + 1;
+        model->mUnk_88 = oldAnmIndex + 1;
     }
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-        a0->mUnk_88--;
+        model->mUnk_88--;
     }
-    v2 = a0->mUnk_88;
-    if (v1 != v2) {
-        v3 = 0;
-        switch (v2) {
+    anmIndex = model->mUnk_88;
+    if (oldAnmIndex != anmIndex) {
+        anm = NULL;
+        switch (anmIndex) {
             default:
-                if (v2 == 2) {
-                    v3 = data_ov008_0215a780->mUnk_10;
+                if (anmIndex == 2) {
+                    anm = gWinkViewer->mSitAnm;
                 }
                 break;
             case 0:
-                v3 = data_ov008_0215a780->mUnk_08;
+                anm = gWinkViewer->mWaitAnm;
                 break;
             case 1:
-                v3 = data_ov008_0215a780->mUnk_0c;
+                anm = gWinkViewer->mWalkAnm;
                 break;
         }
-        func_020ca7c8(&a0->mUnk_00, v3);
+        func_020ca7c8(&model->mUnk_00, anm);
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mUnk_00.mPos.x -= 0x200;
+        model->mUnk_00.mPos.x -= 0x200;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mUnk_00.mPos.x += 0x200;
+        model->mUnk_00.mPos.x += 0x200;
     }
-    v4 = a0->mUnk_00.mModelMtx.mRows[2].z;
-    v5 = a0->mUnk_00.mModelMtx.mRows[2].y;
-    v6 = (gKeyState.mDown & 0x200) << 0x10;
-    b0.x = a0->mUnk_00.mModelMtx.mRows[2].x;
-    b0.y = v5;
-    b0.z = v4;
-    v7 = a0->mUnk_00.mModelMtx.mRows[1].z;
-    v8 = a0->mUnk_00.mModelMtx.mRows[1].y;
-    b12.x = a0->mUnk_00.mModelMtx.mRows[1].x;
-    b12.y = v8;
-    b12.z = v7;
-    v9 = a0->mUnk_00.mModelMtx.mRows[0].z;
-    v10 = a0->mUnk_00.mModelMtx.mRows[0].y;
-    b24.x = a0->mUnk_00.mModelMtx.mRows[0].x;
-    b24.y = v10;
-    b24.z = v9;
-    if (v6 >> 0x10 != 0) {
-        v11 = &b0;
-        VEC_MultAdd(-0x200, &b24, v11, v11);
+    frontZ = model->mUnk_00.mModelMtx.mRows[2].z;
+    frontY = model->mUnk_00.mModelMtx.mRows[2].y;
+    turnKey = (gKeyState.mDown & 0x200) << 0x10;
+    frontAxis.x = model->mUnk_00.mModelMtx.mRows[2].x;
+    frontAxis.y = frontY;
+    frontAxis.z = frontZ;
+    upZ = model->mUnk_00.mModelMtx.mRows[1].z;
+    upY = model->mUnk_00.mModelMtx.mRows[1].y;
+    upAxis.x = model->mUnk_00.mModelMtx.mRows[1].x;
+    upAxis.y = upY;
+    upAxis.z = upZ;
+    sideZ = model->mUnk_00.mModelMtx.mRows[0].z;
+    sideY = model->mUnk_00.mModelMtx.mRows[0].y;
+    sideAxis.x = model->mUnk_00.mModelMtx.mRows[0].x;
+    sideAxis.y = sideY;
+    sideAxis.z = sideZ;
+    if (turnKey >> 0x10 != 0) {
+        front = &frontAxis;
+        VEC_MultAdd(-0x200, &sideAxis, front, front);
     }
     if ((u16) (gKeyState.mDown & 0x100) != 0) {
-        v12 = &b0;
-        VEC_MultAdd(0x200, &b24, v12, v12);
+        frontRef = &frontAxis;
+        VEC_MultAdd(0x200, &sideAxis, frontRef, frontRef);
     }
-    VEC_CrossProduct(&b12, &b0, &b24);
-    v13 = &b24;
-    func_02006a20(v13, v13);
-    VEC_CrossProduct(&b24, &b12, &b0);
-    a0->mUnk_00.mModelMtx.mRows[0].x = b24.x;
-    a0->mUnk_00.mModelMtx.mRows[0].y = b24.y;
-    a0->mUnk_00.mModelMtx.mRows[0].z = b24.z;
-    a0->mUnk_00.mModelMtx.mRows[1].x = b12.x;
-    a0->mUnk_00.mModelMtx.mRows[1].y = b12.y;
-    a0->mUnk_00.mModelMtx.mRows[1].z = b12.z;
-    a0->mUnk_00.mModelMtx.mRows[2].x = b0.x;
-    a0->mUnk_00.mModelMtx.mRows[2].y = b0.y;
-    a0->mUnk_00.mModelMtx.mRows[2].z = b0.z;
-    UpdateModelAnims(a0);
+    VEC_CrossProduct(&upAxis, &frontAxis, &sideAxis);
+    sideRef = &sideAxis;
+    func_02006a20(sideRef, sideRef);
+    VEC_CrossProduct(&sideAxis, &upAxis, &frontAxis);
+    model->mUnk_00.mModelMtx.mRows[0].x = sideAxis.x;
+    model->mUnk_00.mModelMtx.mRows[0].y = sideAxis.y;
+    model->mUnk_00.mModelMtx.mRows[0].z = sideAxis.z;
+    model->mUnk_00.mModelMtx.mRows[1].x = upAxis.x;
+    model->mUnk_00.mModelMtx.mRows[1].y = upAxis.y;
+    model->mUnk_00.mModelMtx.mRows[1].z = upAxis.z;
+    model->mUnk_00.mModelMtx.mRows[2].x = frontAxis.x;
+    model->mUnk_00.mModelMtx.mRows[2].y = frontAxis.y;
+    model->mUnk_00.mModelMtx.mRows[2].z = frontAxis.z;
+    UpdateModelAnims(model);
 }
 
-struct View3d *func_ov008_0215a2bc(struct Unk0207d42cB **a0) {
-    struct Unk020ca3a8 *v1;
-    struct Unk020ca3a8 *v2;
-    struct View3d *v3;
-    struct GroupNode *v4;
-    struct Unkov008_0215a444 *v5;
-    struct View3dParams b0;
+struct View3d *CreateWinkViewerView3d(struct Unk0207d42cB **heap) {
+    struct Unk020ca3a8 *emptyRes;
+    struct Unk020ca3a8 *fieldRes;
+    struct View3d *view;
+    struct GroupNode *rootNode;
+    struct Unkov008_0215a444 *model;
+    struct View3dParams view3dParams;
 
-    InitG3dManager(a0);
-    v1 = func_020ca3a8(a0, 0);
-    v2 = func_020ca3a8(a0, LoadFieldModel(a0, 0));
-    LoadDogKeepArchive(a0);
-    data_ov008_0215a780->mUnk_08 = LoadDogAnm(a0, 0);
-    data_ov008_0215a780->mUnk_0c = LoadDogAnm(a0, 4);
-    data_ov008_0215a780->mUnk_10 = LoadDogAnm(a0, 0x7b);
+    InitG3dManager(heap);
+    emptyRes = func_020ca3a8(heap, NULL);
+    fieldRes = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    LoadDogKeepArchive(heap);
+    gWinkViewer->mWaitAnm = LoadDogAnm(heap, 0);
+    gWinkViewer->mWalkAnm = LoadDogAnm(heap, 4);
+    gWinkViewer->mSitAnm = LoadDogAnm(heap, 0x7b);
     SetupModelResList();
-    InitView3dParams(&b0);
-    b0.mCameraCallback = (struct ObjectNode * (*) ()) func_ov008_0215a65c;
-    v3 = CreateView3d(a0, &b0);
-    v4 = func_020ca5d4(v3, 0);
-    func_020ca4f4(v4, func_020caa6c(a0, 0x88, v2));
-    v5 = func_020caa6c(a0, 0x8c, v1);
-    v5->mUnk_88 = 0;
-    data_ov008_0215a780->mUnk_04 = v5;
-    func_020ca4f4(v4, &v5->mUnk_00.mNode);
-    func_020ca750(&v5->mUnk_00, 0x2108);
-    func_020ca9b8(&v5->mUnk_00, a0, 1);
-    func_020ca970(&v5->mUnk_00, a0, 1);
-    func_020ca7b8(&v5->mUnk_00, FindDogKeepEntry(data_ov008_0215a760));
-    v5->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
-    func_020ca4b0(&v5->mUnk_00.mNode, func_ov008_0215a444);
-    return v3;
+    InitView3dParams(&view3dParams);
+    view3dParams.mCameraCallback = (struct ObjectNode * (*) ()) CreateWinkViewerCamera;
+    view = CreateView3d(heap, &view3dParams);
+    rootNode = func_020ca5d4(view, 0);
+    func_020ca4f4(rootNode, func_020caa6c(heap, 0x88, fieldRes));
+    model = func_020caa6c(heap, 0x8c, emptyRes);
+    model->mUnk_88 = 0;
+    gWinkViewer->mModel = model;
+    func_020ca4f4(rootNode, &model->mUnk_00.mNode);
+    func_020ca750(&model->mUnk_00, 0x2108);
+    func_020ca9b8(&model->mUnk_00, heap, 1);
+    func_020ca970(&model->mUnk_00, heap, 1);
+    func_020ca7b8(&model->mUnk_00, FindDogKeepEntry(gWinkNsbtpName));
+    model->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
+    func_020ca4b0(&model->mUnk_00.mNode, UpdateWinkViewerModel);
+    return view;
 }
 
-void func_ov008_0215a170(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    struct Unkov008_0215a780B *v3;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
+void InitWinkViewer(void) {
+    void *heap;
+    struct Unk0200562c *fade;
+    struct WinkViewer *viewer;
+    struct Unk020068b4Z brightness;
+    struct Unk02005e08 fadeParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    brightness.mUnk_00 = 0xff;
+    brightness.mUnk_02 = 0;
+    func_020068b4(heap, &brightness);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov008_0215a754);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0e = 0x20;
-    b20.mUnk_16 = 0xf;
-    b20.mUnk_18 = 0x10;
-    b20.mUnk_10 = 0x40;
-    v2 = func_0200562c(v1, &b20);
-    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    v3 = func_020038a8(v1, 0x14);
-    v3->mUnk_00 = 0;
-    v3->mUnk_04 = 0;
-    v3->mUnk_08 = 0;
-    v3->mUnk_0c = 0;
-    v3->mUnk_10 = 0;
-    data_ov008_0215a780 = v3;
-    func_020042d8(v2);
-    data_ov008_0215a780->mUnk_00 = func_ov008_0215a2bc(v1);
+    func_020066f0(3, NopWinkViewerCallback);
+    func_02005e08(&fadeParams);
+    fadeParams.mUnk_02 = 1;
+    fadeParams.mUnk_06 = 1;
+    fadeParams.mUnk_0a = 1;
+    fadeParams.mUnk_08 = 0;
+    fadeParams.mUnk_0e = 0x20;
+    fadeParams.mUnk_16 = 0xf;
+    fadeParams.mUnk_18 = 0x10;
+    fadeParams.mUnk_10 = 0x40;
+    fade = func_0200562c(heap, &fadeParams);
+    func_020055fc(&fade->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    viewer = func_020038a8(heap, 0x14);
+    viewer->mView3d = NULL;
+    viewer->mModel = NULL;
+    viewer->mWaitAnm = NULL;
+    viewer->mWalkAnm = NULL;
+    viewer->mSitAnm = NULL;
+    gWinkViewer = viewer;
+    func_020042d8(fade);
+    gWinkViewer->mView3d = CreateWinkViewerView3d(heap);
     func_020058f0();
 }
 
-void func_ov008_0215a154(void) {
-    func_020ca618(data_ov008_0215a780->mUnk_00);
+void UpdateWinkViewerWhileFading(void) {
+    func_020ca618(gWinkViewer->mView3d);
 }
 
-void func_ov008_0215a150(void) {}
+void NopDrawWinkViewerWhileFading(void) {}
 
-s32 func_ov008_0215a0a0(void) {
-    s32 v1;
+// Viewer for the dog animations and the wink texture; START leaves.
+s32 RunWinkViewer(void) {
+    s32 isRunning;
 
-    v1 = 1;
-    func_ov008_0215a170();
+    isRunning = 1;
+    InitWinkViewer();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618(data_ov008_0215a780->mUnk_00);
+        func_020ca618(gWinkViewer->mView3d);
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            isRunning = 0;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (isRunning != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov008_0215a154, func_ov008_0215a150);
+    func_02003aa0(UpdateWinkViewerWhileFading, NopDrawWinkViewerWhileFading);
     ReleaseDogKeepArchive();
     ReleaseG3dManager();
     func_02004270();
     func_02006894();
-    data_ov008_0215a780 = 0;
+    gWinkViewer = NULL;
     return 0;
 }

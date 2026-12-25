@@ -752,9 +752,9 @@ void (*data_02137084[1264])(struct DogObject *) = {
     func_ov004_02165004, func_ov004_02164ee0, func_ov004_02167338, func_ov004_02164d14, func_ov004_02164ccc,
     func_ov004_02164c84, func_ov004_02164ab0, func_ov004_021694a0, func_ov004_02168e64, func_ov004_02168b80,
     func_ov004_02168aec, func_ov004_02168924, func_ov004_02168664, func_ov004_02168524, func_ov004_0216836c,
-    func_ov006_0215f214, func_ov006_0215f1c8, func_ov006_0215a630, func_ov006_0215a624, func_ov006_0215a618,
-    func_ov006_0215a60c, func_ov006_0215a320, func_ov006_0215a290, func_ov006_0215a130, func_ov006_0215a0a0,
+    func_ov006_0215f214, func_ov006_0215f1c8, UpdateDogState1237,  UpdateDogState1238,  UpdateDogState1239,
+    UpdateDogState1240,  UpdateDogState1241,  UpdateDogState1242,  UpdateDogState1243,  UpdateDogState1244,
     func_ov006_0215eac4, func_ov006_0215eab8, func_ov006_0215eaac, func_ov006_0215eaa0, func_ov006_0215ea94,
     func_ov006_0215ea88, func_ov006_0215d798, func_ov006_0215d0fc, func_ov006_0215d070, func_ov006_0215cfe4,
     func_ov006_0215cfa8, func_ov006_0215cdc8, func_ov006_0215c720, func_ov006_0215c6ec, func_ov006_0215c4a4,
-    func_ov006_0215b438, func_ov006_0215b404, func_ov006_0215a8e8, func_ov006_0215a8b4};
+    UpdateDogState1260,  UpdateDogState1261,  UpdateDogState1262,  UpdateDogState1263};

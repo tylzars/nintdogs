@@ -338,7 +338,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             }
             break;
         case 0x1c:
-            func_ov006_02162a30(1);
+            SetAgiMapVisible(1);
             break;
         case 0x23:
             RequestWallpaperScene();

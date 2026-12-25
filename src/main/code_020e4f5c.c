@@ -411,7 +411,7 @@ void UpdateBrushingFieldState(struct Unk0203b934_108 *control) {
                         control->mUnk_100 = 7;
                         return;
                     }
-                    if (func_ov005_021652cc(brush) == 0) {
+                    if (IsBrushedDogClean(brush) == 0) {
                         return;
                     }
                     control->mUnk_2a = 1;

@@ -38,7 +38,7 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
     dog->mCounters.mUnk_1c++;
     if (IsTouchCounterItemCategory10(data_02159e94->mUnk_7a) != 0) {
         item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-        if (item && func_ov005_02164960(item, &lineStart, &lineEnd) != 0) {
+        if (item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
             sizeA = func_02028120(dog);
             sizeB = func_02028120(dog);
             if (func_0200b890(point, &lineStart, &lineEnd) <

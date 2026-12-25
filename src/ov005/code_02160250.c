@@ -16,8 +16,8 @@ void UpdateBathEmitter21(struct Unk02081174 *emitter) {
     Vec3 end;
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
-    func_ov005_02161dec(dog, 0, &start);
-    func_ov005_02161dec(dog, 1, &end);
+    GetBathEmitterPoint(dog, 0, &start);
+    GetBathEmitterPoint(dog, 1, &end);
     SPLUtil_SetCylinderEmitterDir(emitter, &start, &end);
     size = func_02028120(dog);
     emitter->mUnk_44 = MUL_FIXED12_ROUNDED(size, 0xa66);
@@ -148,9 +148,9 @@ void UpdateBathEmitter25(struct Unk02081174 *emitter) {
 
     dog = func_01ffdb08(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
-        func_ov005_02161dec(dog, 4, &pos);
+        GetBathEmitterPoint(dog, 4, &pos);
     } else {
-        func_ov005_02161dec(dog, 5, &pos);
+        GetBathEmitterPoint(dog, 5, &pos);
     }
     size = func_02028120(dog);
     pos.z += MUL_FIXED12_ROUNDED(size, 0x4cd);
@@ -246,9 +246,9 @@ void UpdateBathEmitter38(struct Unk02081174 *emitter) {
     bathEmitters = gBathEmitters;
     levelPtr = &bathEmitters->mEmitter38Level;
     if (bathEmitters->mFacesLeft != 0) {
-        func_ov005_02161dec(dog, 2, &pos);
+        GetBathEmitterPoint(dog, 2, &pos);
     } else {
-        func_ov005_02161dec(dog, 3, &pos);
+        GetBathEmitterPoint(dog, 3, &pos);
     }
     emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
     emitter->mUnk_20.y = pos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;

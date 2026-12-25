@@ -2,48 +2,48 @@
 
 #include "types.h"
 
-struct Unkov005_02160eccW;
+struct BathAxisVec;
 struct Unk02081174;
 
-struct Unkov005_02160eccW {
-    /* 0 */ Vec3 mUnk_00;
+struct BathAxisVec {
+    /* 0 */ Vec3 mAxis;
     /* c */ s32 pad_0c[1];
 };
 
-extern const s32 data_ov005_02165ce8[];
-extern s32 data_ov005_02165e84;
-extern s32 data_ov005_02165e88;
-extern s32 data_ov005_02165e90;
-extern s32 data_ov005_02165e94;
-extern s32 data_ov005_02165e98;
-extern s32 data_ov005_02165e9c;
+extern const s32 gBathPoint6RadiusScales[];
+extern s32 gBathPart2OffsetScale;
+extern s32 gBathPart7RadiusScale;
+extern s32 gBathPart3RadiusScale;
+extern s32 gBathPart2RadiusScale;
+extern s32 gBathPart1RadiusScale;
+extern s32 gBathPart0RadiusScale;
 
-void func_ov005_02160ecc(struct Unk02081174 *a0);
-void func_ov005_0216107c(struct Unk02081174 *a0);
-void func_ov005_02161220(struct Unk02081174 *a0);
-void func_ov005_02161394(void);
-void func_ov005_02161530(struct Unk02081174 *a0, s32 a1);
-void func_ov005_0216165c(struct Unk02081174 *a0);
-void func_ov005_021616d0(s32 *a0);
-void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3);
+void UpdateBathEmitter43Part2(struct Unk02081174 *emitter);
+void UpdateBathEmitter43Part1(struct Unk02081174 *emitter);
+void UpdateBathEmitter42(struct Unk02081174 *emitter);
+void UpdateBathRinse(void);
+void DropBathParticle(struct Unk02081174 *emitter, s32 part);
+void UpdateBathEmitter52(struct Unk02081174 *emitter);
+void CreateBathEmitterData(s32 *heap);
+void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius);
 
 struct Unkov005_02165fa4;
 
-extern const Vec3 data_ov005_02165d40[22];
-extern s32 data_ov005_02165e8c;
-extern s32 data_ov005_02165ea0;
-extern s32 data_ov005_02165ea4;
-extern s32 data_ov005_02165ea8;
-extern s32 data_ov005_02165eac;
-extern s32 data_ov005_02165eb0;
-extern s32 data_ov005_02165eb4;
-extern s16 data_ov005_02165eb8[];
-extern struct Unkov005_02165fa4 *data_ov005_02165fa4;
+extern const Vec3 gBathPoint6Offsets[22];
+extern s32 gBathPart5RadiusScale;
+extern s32 gBathSideOffsetZ;
+extern s32 gBathSideOffsetY;
+extern s32 gBathSideOffsetX;
+extern s32 gBathPoint4Offset;
+extern s32 gBathPoint1Offset;
+extern s32 gBathPoint0Offset;
+extern s16 gBathPartPercents[];
+extern struct Unkov005_02165fa4 *gBath;
 
-void func_ov005_02161ae0(void *a0, Vec3 *a1, s32 *a2);
-void func_ov005_02161c68(void *a0, Vec3 *a1, s32 *a2);
-void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2);
-struct Unkov005_02165fa4 *func_ov005_02162308(void);
-void func_ov005_0216231c(void);
-s32 func_ov005_021626c4(void);
-void func_ov005_021626fc(s32 a0);
+void GetBathPart6Sphere(void *dog, Vec3 *outPos, s32 *outRadius);
+void GetBathPart5Sphere(void *dog, Vec3 *outPos, s32 *outRadius);
+void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos);
+struct Unkov005_02165fa4 *GetBathRootNode(void);
+void UpdateBath(void);
+s32 GetBathCleanColor(void);
+void RinseBathParts(s32 parts);

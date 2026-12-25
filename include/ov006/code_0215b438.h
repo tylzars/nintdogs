@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-void func_ov006_0215b438(struct DogObject *a0);
+void UpdateDogState1260(struct DogObject *dog);

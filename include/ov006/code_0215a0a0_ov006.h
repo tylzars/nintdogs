@@ -4,14 +4,14 @@
 
 struct DogObject;
 
-void func_ov006_0215a0a0(struct DogObject *a0);
-void func_ov006_0215a130(struct DogObject *a0);
-void func_ov006_0215a290(struct DogObject *a0);
-void func_ov006_0215a320(struct DogObject *a0);
-void func_ov006_0215a3b0(struct DogObject *a0, s32 a1, s32 a2);
-void func_ov006_0215a60c(struct DogObject *a0);
-void func_ov006_0215a618(struct DogObject *a0);
-void func_ov006_0215a624(struct DogObject *a0);
-void func_ov006_0215a630(struct DogObject *a0);
-void func_ov006_0215a63c(struct DogObject *a0);
-void func_ov006_0215a8b4(struct DogObject *a0);
+void UpdateDogState1244(struct DogObject *dog);
+void UpdateDogState1243(struct DogObject *dog);
+void UpdateDogState1242(struct DogObject *dog);
+void UpdateDogState1241(struct DogObject *dog);
+void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWander);
+void UpdateDogState1240(struct DogObject *dog);
+void UpdateDogState1239(struct DogObject *dog);
+void UpdateDogState1238(struct DogObject *dog);
+void UpdateDogState1237(struct DogObject *dog);
+void UpdateAgilityDogWander(struct DogObject *dog);
+void UpdateDogState1263(struct DogObject *dog);

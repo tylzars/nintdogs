@@ -2,9 +2,11 @@
 
 #include "types.h"
 
+// stat 7, the clean coat, at its full value
+#define DOG_CLEAN_MAX 0x2710
 struct Unk02081174;
 struct ItemObject;
 
-void func_ov005_02165944(struct Unk02081174 *a0);
-void func_ov005_02165ab0(struct Unk02081174 *a0);
-void func_ov005_02165bf0(struct ItemObject *a0, void *a1);
+void UpdateBrushEmitter55(struct Unk02081174 *emitter);
+void UpdateBrushEmitter87(struct Unk02081174 *emitter);
+void AddBrushedDogStat7(struct ItemObject *item, void *dog);

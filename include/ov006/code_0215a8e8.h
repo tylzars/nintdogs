@@ -15,4 +15,4 @@ struct Unkov006_0215a8e8T {
     /* 20 */ s32 mUnk_20;
 };
 
-void func_ov006_0215a8e8(struct DogObject *a0);
+void UpdateDogState1262(struct DogObject *dog);

@@ -473,7 +473,7 @@ void *CreateFieldView3d(void *heap) {
         func_ov005_02162d60(heap);
     }
     if (data_02159e7c->mUnk_00 == 3) {
-        data_02159e74->mUnk_14 = func_ov006_021627e8(heap);
+        data_02159e74->mUnk_14 = CreateAgilityObjects(heap);
         func_ov006_0216341c(heap);
     }
     func_02112170(GetFieldMapEntry(data_02159e78->mUnk_06)->mUnk_1a);

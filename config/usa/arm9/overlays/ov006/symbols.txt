@@ -1,17 +1,17 @@
-func_ov006_0215a0a0 kind:function(arm,size=0x90) addr:0x0215a0a0
-func_ov006_0215a130 kind:function(arm,size=0x160) addr:0x0215a130
-func_ov006_0215a290 kind:function(arm,size=0x90) addr:0x0215a290
-func_ov006_0215a320 kind:function(arm,size=0x90) addr:0x0215a320
-func_ov006_0215a3b0 kind:function(arm,size=0x25c) addr:0x0215a3b0
-func_ov006_0215a60c kind:function(arm,size=0xc) addr:0x0215a60c
-func_ov006_0215a618 kind:function(arm,size=0xc) addr:0x0215a618
-func_ov006_0215a624 kind:function(arm,size=0xc) addr:0x0215a624
-func_ov006_0215a630 kind:function(arm,size=0xc) addr:0x0215a630
-func_ov006_0215a63c kind:function(arm,size=0x278) addr:0x0215a63c
-func_ov006_0215a8b4 kind:function(arm,size=0x34) addr:0x0215a8b4
-func_ov006_0215a8e8 kind:function(arm,size=0xb1c) addr:0x0215a8e8
-func_ov006_0215b404 kind:function(arm,size=0x34) addr:0x0215b404
-func_ov006_0215b438 kind:function(arm,size=0x106c) addr:0x0215b438
+UpdateDogState1244 kind:function(arm,size=0x90) addr:0x0215a0a0
+UpdateDogState1243 kind:function(arm,size=0x160) addr:0x0215a130
+UpdateDogState1242 kind:function(arm,size=0x90) addr:0x0215a290
+UpdateDogState1241 kind:function(arm,size=0x90) addr:0x0215a320
+UpdateAgilityDogWait kind:function(arm,size=0x25c) addr:0x0215a3b0
+UpdateDogState1240 kind:function(arm,size=0xc) addr:0x0215a60c
+UpdateDogState1239 kind:function(arm,size=0xc) addr:0x0215a618
+UpdateDogState1238 kind:function(arm,size=0xc) addr:0x0215a624
+UpdateDogState1237 kind:function(arm,size=0xc) addr:0x0215a630
+UpdateAgilityDogWander kind:function(arm,size=0x278) addr:0x0215a63c
+UpdateDogState1263 kind:function(arm,size=0x34) addr:0x0215a8b4
+UpdateDogState1262 kind:function(arm,size=0xb1c) addr:0x0215a8e8
+UpdateDogState1261 kind:function(arm,size=0x34) addr:0x0215b404
+UpdateDogState1260 kind:function(arm,size=0x106c) addr:0x0215b438
 func_ov006_0215c4a4 kind:function(arm,size=0x248) addr:0x0215c4a4
 func_ov006_0215c6ec kind:function(arm,size=0x34) addr:0x0215c6ec
 func_ov006_0215c720 kind:function(arm,size=0x6a8) addr:0x0215c720
@@ -39,43 +39,43 @@ func_ov006_0215f240 kind:function(arm,size=0x1a4) addr:0x0215f240
 func_ov006_0215f3e4 kind:function(arm,size=0x140) addr:0x0215f3e4
 func_ov006_0215f524 kind:function(arm,size=0x2b4) addr:0x0215f524
 func_ov006_0215f7d8 kind:function(arm,size=0x8b0) addr:0x0215f7d8
-func_ov006_02160088 kind:function(arm,size=0x64) addr:0x02160088
-func_ov006_021600ec kind:function(arm,size=0xa0) addr:0x021600ec
-func_ov006_0216018c kind:function(arm,size=0x20) addr:0x0216018c
-func_ov006_021601ac kind:function(arm,size=0x14) addr:0x021601ac
-func_ov006_021601c0 kind:function(arm,size=0x14) addr:0x021601c0
-func_ov006_021601d4 kind:function(arm,size=0x14) addr:0x021601d4
-func_ov006_021601e8 kind:function(arm,size=0x14) addr:0x021601e8
-func_ov006_021601fc kind:function(arm,size=0x68) addr:0x021601fc
-func_ov006_02160264 kind:function(arm,size=0x38) addr:0x02160264
-func_ov006_0216029c kind:function(arm,size=0x118) addr:0x0216029c
-func_ov006_021603b4 kind:function(arm,size=0x3c0) addr:0x021603b4
-func_ov006_02160774 kind:function(arm,size=0x280) addr:0x02160774
-func_ov006_021609f4 kind:function(arm,size=0x48) addr:0x021609f4
-func_ov006_02160a3c kind:function(arm,size=0xe4) addr:0x02160a3c
-func_ov006_02160b20 kind:function(arm,size=0x474) addr:0x02160b20
-func_ov006_02160f94 kind:function(arm,size=0x114) addr:0x02160f94
-func_ov006_021610a8 kind:function(arm,size=0x248) addr:0x021610a8
-func_ov006_021612f0 kind:function(arm,size=0x38) addr:0x021612f0
-func_ov006_02161328 kind:function(arm,size=0x80) addr:0x02161328
-func_ov006_021613a8 kind:function(arm,size=0xc) addr:0x021613a8
-func_ov006_021613b4 kind:function(arm,size=0x4a4) addr:0x021613b4
-func_ov006_02161858 kind:function(arm,size=0x384) addr:0x02161858
-func_ov006_02161bdc kind:function(arm,size=0x88) addr:0x02161bdc
-func_ov006_02161c64 kind:function(arm,size=0x2c) addr:0x02161c64
-func_ov006_02161c90 kind:function(arm,size=0x28c) addr:0x02161c90
-func_ov006_02161f1c kind:function(arm,size=0x3d0) addr:0x02161f1c
-func_ov006_021622ec kind:function(arm,size=0x2e0) addr:0x021622ec
-func_ov006_021625cc kind:function(arm,size=0x4) addr:0x021625cc
+PlaceAgilityTouchEmitter kind:function(arm,size=0x64) addr:0x02160088
+GetAgilityTimeLimit kind:function(arm,size=0xa0) addr:0x021600ec
+GetAgilityTouchPos kind:function(arm,size=0x20) addr:0x0216018c
+GetAgilityStartedKind kind:function(arm,size=0x14) addr:0x021601ac
+GetAgilityStartedOrder kind:function(arm,size=0x14) addr:0x021601c0
+GetAgilityObstacleCount kind:function(arm,size=0x14) addr:0x021601d4
+GetAgilityObstacleResult kind:function(arm,size=0x14) addr:0x021601e8
+GetAgilityObstacleRadius kind:function(arm,size=0x68) addr:0x021601fc
+IsAgilityHurdleAKnockedDown kind:function(arm,size=0x38) addr:0x02160264
+UpdateAgilityHurdleA kind:function(arm,size=0x118) addr:0x0216029c
+CollideAgilityHurdleA kind:function(arm,size=0x3c0) addr:0x021603b4
+InitAgilityHurdleA kind:function(arm,size=0x280) addr:0x02160774
+IsAgilityHurdleBKnockedDown kind:function(arm,size=0x48) addr:0x021609f4
+UpdateAgilityHurdleB kind:function(arm,size=0xe4) addr:0x02160a3c
+CollideAgilityHurdleB kind:function(arm,size=0x474) addr:0x02160b20
+ResetAgilityHurdleBBar kind:function(arm,size=0x114) addr:0x02160f94
+InitAgilityHurdleB kind:function(arm,size=0x248) addr:0x021610a8
+IsAgilitySeesawTippedOver kind:function(arm,size=0x38) addr:0x021612f0
+GetAgilitySeesawMtx kind:function(arm,size=0x80) addr:0x02161328
+UpdateAgilitySeesawWrapper kind:function(arm,size=0xc) addr:0x021613a8
+UpdateAgilitySeesaw kind:function(arm,size=0x4a4) addr:0x021613b4
+InitAgilitySeesaw kind:function(arm,size=0x384) addr:0x02161858
+SetAgilityBarBJointMtx kind:function(arm,size=0x88) addr:0x02161bdc
+UpdateAgilityBarB kind:function(arm,size=0x2c) addr:0x02161c64
+UpdateAgilityBarBSway kind:function(arm,size=0x28c) addr:0x02161c90
+CollideAgilityBarB kind:function(arm,size=0x3d0) addr:0x02161f1c
+InitAgilityBarB kind:function(arm,size=0x2e0) addr:0x021622ec
+NopUpdateAgilityTunnel kind:function(arm,size=0x4) addr:0x021625cc
 func_ov006_021625d0 kind:function(arm,size=0x148) addr:0x021625d0
 func_ov006_02162718 kind:function(arm,size=0x2c) addr:0x02162718
 func_ov006_02162744 kind:function(arm,size=0x48) addr:0x02162744
 func_ov006_0216278c kind:function(arm,size=0x1c) addr:0x0216278c
 func_ov006_021627a8 kind:function(arm,size=0x3c) addr:0x021627a8
 func_ov006_021627e4 kind:function(arm,size=0x4) addr:0x021627e4
-func_ov006_021627e8 kind:function(arm,size=0x248) addr:0x021627e8
-func_ov006_02162a30 kind:function(arm,size=0x58) addr:0x02162a30
-func_ov006_02162a88 kind:function(arm,size=0x104) addr:0x02162a88
+CreateAgilityObjects kind:function(arm,size=0x248) addr:0x021627e8
+SetAgiMapVisible kind:function(arm,size=0x58) addr:0x02162a30
+GetAgiMapNumberCell kind:function(arm,size=0x104) addr:0x02162a88
 func_ov006_02162b8c kind:function(arm,size=0x36c) addr:0x02162b8c
 func_ov006_02162ef8 kind:function(arm,size=0x158) addr:0x02162ef8
 func_ov006_02163050 kind:function(arm,size=0x3b8) addr:0x02163050
@@ -119,18 +119,18 @@ data_ov006_02163e48 kind:data(any) addr:0x02163e48
 data_ov006_02163e84 kind:data(any) addr:0x02163e84
 @6158 kind:data(any) addr:0x02163e9c local
 @5452 kind:data(any) addr:0x02163eb4 local
-data_ov006_02163eb8 kind:data(any) addr:0x02163eb8
+gAgilityHurdleAPrefix kind:data(any) addr:0x02163eb8
 @5754 kind:data(any) addr:0x02163ebc local
 @5755 kind:data(any) addr:0x02163ed4 local
 @5449 kind:data(any) addr:0x02163ee8 local
-data_ov006_02163eec kind:data(any) addr:0x02163eec
+gAgilityHurdleBPrefix kind:data(any) addr:0x02163eec
 @5732 kind:data(any) addr:0x02163ef0 local
 @5733 kind:data(any) addr:0x02163f08 local
 @5501 kind:data(any) addr:0x02163f1c local
-data_ov006_02163f20 kind:data(any) addr:0x02163f20
+gAgilitySeesawPrefix kind:data(any) addr:0x02163f20
 @5713 kind:data(any) addr:0x02163f24 local
 @5714 kind:data(any) addr:0x02163f3c local
-data_ov006_02163f54 kind:data(any) addr:0x02163f54
+gAgilityBarBPrefix kind:data(any) addr:0x02163f54
 @5449 kind:data(any) addr:0x02163f58 local
 @5455 kind:data(any) addr:0x02163f5c local
 @5456 kind:data(any) addr:0x02163f64 local
@@ -140,12 +140,12 @@ data_ov006_02163f54 kind:data(any) addr:0x02163f54
 @5452 kind:data(any) addr:0x02163f84 local
 @5451 kind:data(any) addr:0x02163f8c local
 @5450 kind:data(any) addr:0x02163f94 local
-data_ov006_02163f9c kind:data(any) addr:0x02163f9c
+gAgilityBarBJointNames kind:data(any) addr:0x02163f9c
 @5826 kind:data(any) addr:0x02163fbc local
 @5294 kind:data(any) addr:0x02163fd0 local
 data_ov006_02163fd4 kind:data(any) addr:0x02163fd4
 @5334 kind:data(any) addr:0x02163fd8 local
-data_ov006_02163ff0 kind:data(any) addr:0x02163ff0
+gAgilityArchiveName kind:data(any) addr:0x02163ff0
 @5294 kind:data(any) addr:0x02163ff4 local
 @5308 kind:data(any) addr:0x02163ff8 local
 @5378 kind:data(any) addr:0x0216400c local
@@ -158,7 +158,7 @@ data_ov006_02164024 kind:data(any) addr:0x02164024
 @5519 kind:data(any) addr:0x02164080 local
 @5520 kind:data(any) addr:0x02164094 local
 @5521 kind:data(any) addr:0x021640a8 local
-data_ov006_021640c0 kind:bss addr:0x021640c0
-data_ov006_021640e0 kind:bss addr:0x021640e0
+gAgilityBarBJointIds kind:bss addr:0x021640c0
+gAgilityBarBMtxs kind:bss addr:0x021640e0
 data_ov006_02164260 kind:bss addr:0x02164260
-data_ov006_02164264 kind:bss addr:0x02164264
+gAgiMap kind:bss addr:0x02164264

@@ -6,10 +6,10 @@
 #include "main/code_020208f4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unkov006_02160774_109;
+struct AgilityObstacle;
 struct Unkov006_02160774W;
-void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2, s32 a3);
-void func_ov006_021613b4(struct Unkov006_02160774_109 *a0);
-void func_ov006_021613a8(struct Unkov006_02160774_109 *a0);
-MtxFx43 *func_ov006_02161328(s32 a0);
-s32 func_ov006_021612f0(s32 a0);
+void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement, s32 index);
+void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle);
+void UpdateAgilitySeesawWrapper(struct AgilityObstacle *obstacle);
+MtxFx43 *GetAgilitySeesawMtx(s32 index);
+s32 IsAgilitySeesawTippedOver(s32 index);

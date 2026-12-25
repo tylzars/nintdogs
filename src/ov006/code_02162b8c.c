@@ -167,37 +167,37 @@ void func_ov006_0216341c(s32 *a0) {
     struct Unkov006_02164264 *v5;
     char b0[64];
 
-    data_ov006_02164264 = func_020038a8(a0, 0x188);
+    gAgiMap = func_020038a8(a0, 0x188);
     v1 = LoadArchiveToHeap(a0, data_ov006_02164024, "/AgilityObj/map.narc");
     snprintf(b0, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
-    data_ov006_02164264->mUnk_158 = ArchiveFileGetAddress(b0);
+    gAgiMap->mUnk_158 = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
-    data_ov006_02164264->mUnk_15c = ArchiveFileGetAddress(b0);
+    gAgiMap->mUnk_15c = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
-    data_ov006_02164264->mUnk_160 = ArchiveFileGetAddress(b0);
+    gAgiMap->mUnk_160 = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
-    data_ov006_02164264->mUnk_164 = ArchiveFileGetAddress(b0);
+    gAgiMap->mUnk_164 = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
-    data_ov006_02164264->mUnk_168 = ArchiveFileGetAddress(b0);
+    gAgiMap->mUnk_168 = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
-    data_ov006_02164264->mUnk_16c = ArchiveFileGetAddress(b0);
+    gAgiMap->mUnk_16c = ArchiveFileGetAddress(b0);
     ArchiveUnload(v1);
-    v2 = data_ov006_02164264;
+    v2 = gAgiMap;
     func_020739e8(v2->mUnk_160, &v2->mUnk_170);
-    v3 = data_ov006_02164264;
+    v3 = gAgiMap;
     func_02073978(v3->mUnk_164, &v3->mUnk_174);
-    v4 = data_ov006_02164264;
+    v4 = gAgiMap;
     func_020739e8(v4->mUnk_168, &v4->mUnk_178);
-    v5 = data_ov006_02164264;
+    v5 = gAgiMap;
     NNS_G2dGetUnpackedScreenData(v5->mUnk_16c, &v5->mUnk_17c);
-    data_ov006_02164264->mUnk_00 = 0;
-    data_ov006_02164264->mUnk_180 = 0;
-    data_ov006_02164264->mUnk_184 = 0;
+    gAgiMap->mUnk_00 = 0;
+    gAgiMap->mUnk_180 = 0;
+    gAgiMap->mUnk_184 = 0;
 }
 
 struct Unkov006_02164264 **func_ov006_02163408(void) {
-    data_ov006_02164264 = 0;
-    return &data_ov006_02164264;
+    gAgiMap = 0;
+    return &gAgiMap;
 }
 
 static inline s32 func_ov006_02163050_inline(const struct Unk0203b934_108 *a0) {
@@ -226,28 +226,28 @@ void func_ov006_02163050(void) {
     struct CellState b16;
     Vec3 b32;
 
-    v1 = data_ov006_02164264;
+    v1 = gAgiMap;
     v2 = -1;
     v3 = -1;
     if (v1->mUnk_184 == 0) {
         return;
     }
     if (data_02159e74->mUnk_00 != 0) {
-        for (v4 = 0; v4 < data_ov006_02164264->mUnk_00; v4++) {
+        for (v4 = 0; v4 < gAgiMap->mUnk_00; v4++) {
             v7 = 1;
             for (v8 = 0; v8 < 2; v8++) {
                 v9 = data_02159e94;
                 if (v9->mUnk_6a != 1) {
-                    if (data_ov006_02164264->mUnk_66[v4][v8] == func_ov006_02163050_inline(v9)) {
+                    if (gAgiMap->mUnk_66[v4][v8] == func_ov006_02163050_inline(v9)) {
                         v2 = v4;
                         v3 = v8;
                         v7 = 0;
-                        data_ov006_02164264->mUnk_2a[v4]++;
+                        gAgiMap->mUnk_2a[v4]++;
                     }
                 }
             }
             if (v7 != 0) {
-                data_ov006_02164264->mUnk_2a[v4] = 0;
+                gAgiMap->mUnk_2a[v4] = 0;
             }
         }
     }
@@ -257,7 +257,7 @@ void func_ov006_02163050(void) {
             func_02027658(v15, &b32);
             v16 = data_02159e78;
             b16.mOffsetX = b32.x * 0x84 / v16->mUnk_0c + 0x80;
-            v17 = data_ov006_02164264;
+            v17 = gAgiMap;
             v18 = b32.z * 0x64 / v16->mUnk_0c + 0x60;
             b16.mVisible = 1;
             b16.mShiftX = 0;
@@ -267,10 +267,10 @@ void func_ov006_02163050(void) {
             DrawLayoutCell(v17->mUnk_15c, v17->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, 0x28);
         }
     }
-    if (data_02159e74->mUnk_00 != 0 && (v19 = data_ov006_02164264->mUnk_00 - 1) >= 0) {
+    if (data_02159e74->mUnk_00 != 0 && (v19 = gAgiMap->mUnk_00 - 1) >= 0) {
         do {
             for (v20 = 0; v20 < 2; v20++) {
-                v24 = data_ov006_02164264;
+                v24 = gAgiMap;
                 if (v24->mUnk_66[v19][v20] >= 0) {
                     if (v19 == v2 && v20 == v3) {
                         v23 = ((v24->mUnk_2a[v19] >> 4) & 1) == 0;
@@ -278,7 +278,7 @@ void func_ov006_02163050(void) {
                     } else {
                         b16.mVisible = 1;
                     }
-                    v24 = data_ov006_02164264;
+                    v24 = gAgiMap;
                     b16.mOffsetX =
                         v24->mUnk_b6[v19][0] +
                         data_ov006_02163d84[v24->mUnk_52[v19]][v24->mUnk_142[v19]][v24->mUnk_8e[v19][v20]][0];
@@ -295,14 +295,14 @@ void func_ov006_02163050(void) {
             v19--;
         } while (v19 >= 0);
     }
-    for (v28 = data_ov006_02164264->mUnk_00 - 1; v28 >= 0; v28--) {
+    for (v28 = gAgiMap->mUnk_00 - 1; v28 >= 0; v28--) {
         if (v28 == v2) {
-            v30 = ((data_ov006_02164264->mUnk_2a[v28] >> 4) & 1) == 0;
+            v30 = ((gAgiMap->mUnk_2a[v28] >> 4) & 1) == 0;
             b16.mVisible = v30;
         } else {
             b16.mVisible = 1;
         }
-        v31 = data_ov006_02164264;
+        v31 = gAgiMap;
         b16.mOffsetX = v31->mUnk_b6[v28][0];
         b16.mOffsetY = v31->mUnk_b6[v28][1];
         b16.mShiftX = 0;
@@ -317,19 +317,19 @@ void func_ov006_02162ef8(void) {
     struct Unkov006_02162ef8C *v2;
     struct Unk0214cf5cB *v3;
 
-    if (data_ov006_02164264->mUnk_180 == 0) {
+    if (gAgiMap->mUnk_180 == 0) {
         return;
     }
     GXS_SetGraphicsMode(0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x43) | 0x504;
-    v1 = GetLayoutObjDataSize(data_ov006_02164264->mUnk_15c);
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(data_ov006_02164264->mUnk_15c), v1);
-    v2 = data_ov006_02164264->mUnk_17c;
+    v1 = GetLayoutObjDataSize(gAgiMap->mUnk_15c);
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gAgiMap->mUnk_15c), v1);
+    v2 = gAgiMap->mUnk_17c;
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v2->mUnk_0c, v2->mUnk_08);
-    v3 = data_ov006_02164264->mUnk_174;
+    v3 = gAgiMap->mUnk_174;
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, v3->mUnk_14, v3->mUnk_10);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, data_ov006_02164264->mUnk_170->mRawData, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov006_02164264->mUnk_178->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, gAgiMap->mUnk_170->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, gAgiMap->mUnk_178->mRawData, 0x1c0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
     reg_GXS_DB_DISPCNT |= 0x1200;
     reg_GXS_DB_DISPCNT &= ~0xc00;
@@ -351,13 +351,13 @@ void func_ov006_02162b8c(void) {
     s32 v21;
 
     v5 = data_0214da7c->mUnk_20[9].mUnk_02;
-    data_ov006_02164264->mUnk_00 = 0;
+    gAgiMap->mUnk_00 = 0;
     for (v1 = 0; v1 < 0x14; v1++) {
-        data_ov006_02164264->mUnk_01[v1][0] = 0;
-        data_ov006_02164264->mUnk_01[v1][1] = 0;
-        data_ov006_02164264->mUnk_2a[v1] = 0;
-        data_ov006_02164264->mUnk_66[v1][0] = -1;
-        data_ov006_02164264->mUnk_66[v1][1] = -1;
+        gAgiMap->mUnk_01[v1][0] = 0;
+        gAgiMap->mUnk_01[v1][1] = 0;
+        gAgiMap->mUnk_2a[v1] = 0;
+        gAgiMap->mUnk_66[v1][0] = -1;
+        gAgiMap->mUnk_66[v1][1] = -1;
     }
     for (v4 = 0; v4 < v5; v4++) {
         v14 = func_0200c488(9, (s16) v4);
@@ -372,21 +372,18 @@ void func_ov006_02162b8c(void) {
                 v18 = v14->mUnk_30;
                 v20 = func_0200c488(v18, (s16) v14->mUnk_2c);
                 v21 = -1;
-                data_ov006_02164264->mUnk_66[data_ov006_02164264->mUnk_00][v13] = v17;
-                data_ov006_02164264->mUnk_11a[data_ov006_02164264->mUnk_00][v13] = func_ov006_02162a88(v17);
+                gAgiMap->mUnk_66[gAgiMap->mUnk_00][v13] = v17;
+                gAgiMap->mUnk_11a[gAgiMap->mUnk_00][v13] = GetAgiMapNumberCell(v17);
                 if (v13 == 0) {
-                    data_ov006_02164264->mUnk_8e[data_ov006_02164264->mUnk_00][v13] = v14->mUnk_34;
+                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mUnk_34;
                 } else {
-                    data_ov006_02164264->mUnk_8e[data_ov006_02164264->mUnk_00][v13] = v14->mUnk_38;
+                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = v14->mUnk_38;
                 }
                 if (v18 == 3 && v20->mUnk_24 == 1) {
-                    data_ov006_02164264->mUnk_8e[data_ov006_02164264->mUnk_00][v13] =
-                        1 - data_ov006_02164264->mUnk_8e[data_ov006_02164264->mUnk_00][v13];
+                    gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13] = 1 - gAgiMap->mUnk_8e[gAgiMap->mUnk_00][v13];
                 }
-                data_ov006_02164264->mUnk_b6[data_ov006_02164264->mUnk_00][0] =
-                    v20->mUnk_08.x * 0x84 / data_02159e78->mUnk_0c + 0x80;
-                data_ov006_02164264->mUnk_b6[data_ov006_02164264->mUnk_00][1] =
-                    v20->mUnk_08.z * 0x64 / data_02159e78->mUnk_0c + 0x60;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][0] = v20->mUnk_08.x * 0x84 / data_02159e78->mUnk_0c + 0x80;
+                gAgiMap->mUnk_b6[gAgiMap->mUnk_00][1] = v20->mUnk_08.z * 0x64 / data_02159e78->mUnk_0c + 0x60;
                 switch (v18) {
                     case 1:
                         v21 = 0;
@@ -404,15 +401,13 @@ void func_ov006_02162b8c(void) {
                         v21 = 4;
                         break;
                 }
-                data_ov006_02164264->mUnk_142[data_ov006_02164264->mUnk_00] =
-                    (u32) (v20->mUnk_04 + 0xfa5 << 0x10) >> 0x1d;
-                data_ov006_02164264->mUnk_106[data_ov006_02164264->mUnk_00] =
-                    data_ov006_02163d5c[v21][data_ov006_02164264->mUnk_142[data_ov006_02164264->mUnk_00]];
-                data_ov006_02164264->mUnk_52[data_ov006_02164264->mUnk_00] = v21;
+                gAgiMap->mUnk_142[gAgiMap->mUnk_00] = (u32) (v20->mUnk_04 + 0xfa5 << 0x10) >> 0x1d;
+                gAgiMap->mUnk_106[gAgiMap->mUnk_00] = data_ov006_02163d5c[v21][gAgiMap->mUnk_142[gAgiMap->mUnk_00]];
+                gAgiMap->mUnk_52[gAgiMap->mUnk_00] = v21;
                 v15 = 1;
             }
             if (v15 != 0) {
-                data_ov006_02164264->mUnk_00++;
+                gAgiMap->mUnk_00++;
             }
         }
     }

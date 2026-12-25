@@ -153,7 +153,7 @@ s32 RankAgilityCompe(struct Unk020d9b88 *compe, s16 score, s16 time) {
 
     place = 1;
     isTie = 0;
-    limit = (s16) func_ov006_021600ec() * 60;
+    limit = (s16) GetAgilityTimeLimit() * 60;
     total = ComputeAgilityTotal(score, time - limit);
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
         entrant = &compe->mUnk_18[rivalIndex];
@@ -213,7 +213,7 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             if (compe == NULL) {
                 return;
             }
-            AddAgilityTimeLimit(compe->mUnk_18, (s16) func_ov006_021600ec() * 60);
+            AddAgilityTimeLimit(compe->mUnk_18, (s16) GetAgilityTimeLimit() * 60);
             break;
         }
         case 0x700:

@@ -5,174 +5,174 @@
 #include "ov006/code_0215c4a4.h"
 #include "code_020142a4.h"
 
-void func_ov006_0215a8b4(struct DogObject *a0) {
-    func_ov006_0215dc14(a0, 3, 0x4ee, 1, 0, 1);
+void UpdateDogState1263(struct DogObject *dog) {
+    func_ov006_0215dc14(dog, 3, 0x4ee, 1, 0, 1);
 }
 
-void func_ov006_0215a63c(struct DogObject *a0) {
-    struct Unk02024148B *v1;
-    Vec3 *v2;
+void UpdateAgilityDogWander(struct DogObject *dog) {
+    struct Unk02024148B *spot;
+    Vec3 *spotPos;
 
-    v1 = func_02036164(a0);
-    if (v1 != 0) {
-        v2 = &a0->mLookTargetPos;
-        *v2 = v1->mUnk_08;
-        a0->mMoveTargetPos = *v2;
-        func_0203910c(a0);
-        func_02037130(a0, 0x392);
+    spot = func_02036164(dog);
+    if (spot != NULL) {
+        spotPos = &dog->mLookTargetPos;
+        *spotPos = spot->mUnk_08;
+        dog->mMoveTargetPos = *spotPos;
+        func_0203910c(dog);
+        func_02037130(dog, 0x392);
     }
-    gDogManager->mUnk_74 = a0->mPos;
-    if (a0->mUnk_f0 == 9) {
-        func_ov006_0215f3e4(a0);
-        func_02029248(a0);
+    gDogManager->mUnk_74 = dog->mPos;
+    if (dog->mUnk_f0 == 9) {
+        func_ov006_0215f3e4(dog);
+        func_02029248(dog);
         return;
     }
-    if (a0->mMoveState == 0) {
+    if (dog->mMoveState == 0) {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                func_0203e5e8(a0, 0x4d9);
+                func_0203e5e8(dog, 0x4d9);
                 return;
             case 1:
-                func_0203e5e8(a0, 0x4da);
+                func_0203e5e8(dog, 0x4da);
                 return;
             case 2:
-                func_0203e5e8(a0, 0x4db);
+                func_0203e5e8(dog, 0x4db);
                 return;
             case 3:
-                func_0203e5e8(a0, 0x4dc);
+                func_0203e5e8(dog, 0x4dc);
                 return;
         }
     } else {
-        if (a0->mStateFrames <= 0x12c) {
+        if (dog->mStateFrames <= 0x12c) {
             return;
         }
-        func_02035fd8(a0);
-        func_02035fcc(a0, (s16) (PickRandomBelow_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
-        if (func_02036164(a0) != 0) {
+        func_02035fd8(dog);
+        func_02035fcc(dog, (s16) (PickRandomBelow_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
+        if (func_02036164(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    func_0203e5e8(a0, 0x4d5);
+                    func_0203e5e8(dog, 0x4d5);
                     return;
                 case 1:
-                    func_0203e5e8(a0, 0x4d6);
+                    func_0203e5e8(dog, 0x4d6);
                     return;
                 case 2:
-                    func_0203e5e8(a0, 0x4d7);
+                    func_0203e5e8(dog, 0x4d7);
                     return;
                 case 3:
-                    func_0203e5e8(a0, 0x4d8);
+                    func_0203e5e8(dog, 0x4d8);
                     return;
             }
         }
-        func_ov006_0215f3e4(a0);
+        func_ov006_0215f3e4(dog);
     }
 }
 
-void func_ov006_0215a630(struct DogObject *a0) {
-    func_ov006_0215a63c(a0);
+void UpdateDogState1237(struct DogObject *dog) {
+    UpdateAgilityDogWander(dog);
 }
 
-void func_ov006_0215a624(struct DogObject *a0) {
-    func_ov006_0215a63c(a0);
+void UpdateDogState1238(struct DogObject *dog) {
+    UpdateAgilityDogWander(dog);
 }
 
-void func_ov006_0215a618(struct DogObject *a0) {
-    func_ov006_0215a63c(a0);
+void UpdateDogState1239(struct DogObject *dog) {
+    UpdateAgilityDogWander(dog);
 }
 
-void func_ov006_0215a60c(struct DogObject *a0) {
-    func_ov006_0215a63c(a0);
+void UpdateDogState1240(struct DogObject *dog) {
+    UpdateAgilityDogWander(dog);
 }
 
-void func_ov006_0215a3b0(struct DogObject *a0, s32 a1, s32 a2) {
-    func_02035978(a0, 0);
-    gDogManager->mUnk_74 = a0->mPos;
-    if (a0->mUnk_f0 == 9) {
-        func_ov006_0215f3e4(a0);
-        func_02029248(a0);
+void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWander) {
+    func_02035978(dog, 0);
+    gDogManager->mUnk_74 = dog->mPos;
+    if (dog->mUnk_f0 == 9) {
+        func_ov006_0215f3e4(dog);
+        func_02029248(dog);
         return;
     }
-    if (a1 != 0 && a0->mStateFrames > 0x3c) {
+    if (mayChangeWait != 0 && dog->mStateFrames > 0x3c) {
         switch (PickRandomBelow_inline(4)) {
             case 0:
-                func_0203e5e8(a0, 0x4d9);
+                func_0203e5e8(dog, 0x4d9);
                 return;
             case 1:
-                func_0203e5e8(a0, 0x4da);
+                func_0203e5e8(dog, 0x4da);
                 return;
             case 2:
-                func_0203e5e8(a0, 0x4db);
+                func_0203e5e8(dog, 0x4db);
                 return;
             case 3:
-                func_0203e5e8(a0, 0x4dc);
+                func_0203e5e8(dog, 0x4dc);
                 return;
         }
     } else {
-        if (a2 == 0) {
+        if (mayWander == 0) {
             return;
         }
-        if (a0->mStateFrames <= 0x3c) {
+        if (dog->mStateFrames <= 0x3c) {
             return;
         }
-        func_02035fd8(a0);
-        func_02035fcc(a0, (s16) (PickRandomBelow_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
-        if (func_02036164(a0) != 0) {
+        func_02035fd8(dog);
+        func_02035fcc(dog, (s16) (PickRandomBelow_inline((u16) data_0214da7c->mUnk_20[11].mUnk_02) + 0xd));
+        if (func_02036164(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    func_0203e5e8(a0, 0x4d5);
+                    func_0203e5e8(dog, 0x4d5);
                     return;
                 case 1:
-                    func_0203e5e8(a0, 0x4d6);
+                    func_0203e5e8(dog, 0x4d6);
                     return;
                 case 2:
-                    func_0203e5e8(a0, 0x4d7);
+                    func_0203e5e8(dog, 0x4d7);
                     return;
                 case 3:
-                    func_0203e5e8(a0, 0x4d8);
+                    func_0203e5e8(dog, 0x4d8);
                     return;
             }
         }
-        func_ov006_0215f3e4(a0);
+        func_ov006_0215f3e4(dog);
     }
 }
 
-void func_ov006_0215a320(struct DogObject *a0) {
-    func_ov006_0215a3b0(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogState1241(struct DogObject *dog) {
+    UpdateAgilityDogWait(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void func_ov006_0215a290(struct DogObject *a0) {
-    func_ov006_0215a3b0(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogState1242(struct DogObject *dog) {
+    UpdateAgilityDogWait(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }
 
-void func_ov006_0215a130(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v8;
+void UpdateDogState1243(struct DogObject *dog) {
+    s32 isPenNear;
+    s32 dogSize;
+    s32 mayWander;
+    s32 isAway;
+    s32 mayChangeWait;
 
-    v1 = 0;
-    v2 = func_02028114(a0);
-    if (func_0202507c(a0, 0x4d, 0x60, MUL_FIXED12_ROUNDED(v2, 0x81)) != 0 ||
-        func_0202507c(a0, 0x74, 0x87, MUL_FIXED12_ROUNDED(func_02028114(a0), 0x81)) != 0) {
-        v1 = 1;
+    isPenNear = 0;
+    dogSize = func_02028114(dog);
+    if (func_0202507c(dog, 0x4d, 0x60, MUL_FIXED12_ROUNDED(dogSize, 0x81)) != 0 ||
+        func_0202507c(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED(func_02028114(dog), 0x81)) != 0) {
+        isPenNear = 1;
     }
-    v4 = 0;
-    v5 = v1 == 0;
-    if (v5 != 0) {
+    mayWander = 0;
+    isAway = isPenNear == 0;
+    if (isAway != 0) {
         if (PickRandomBelow_inline(0xc8) == 0) {
-            v4 = 1;
+            mayWander = 1;
         }
     }
-    v8 = 0;
-    if (v5 != 0) {
+    mayChangeWait = 0;
+    if (isAway != 0) {
         if (PickRandomBelow_inline(0xc8) == 0) {
-            v8 = 1;
+            mayChangeWait = 1;
         }
     }
-    func_ov006_0215a3b0(a0, v8, v4);
+    UpdateAgilityDogWait(dog, mayChangeWait, mayWander);
 }
 
-void func_ov006_0215a0a0(struct DogObject *a0) {
-    func_ov006_0215a3b0(a0, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
+void UpdateDogState1244(struct DogObject *dog) {
+    UpdateAgilityDogWait(dog, PickRandomBelow_inline(0xc8) == 0, PickRandomBelow_inline(0xc8) == 0);
 }

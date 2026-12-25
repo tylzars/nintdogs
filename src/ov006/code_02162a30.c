@@ -33,8 +33,8 @@
 #include "main/code_020d6808.h"
 #include "ov006/code_02162b8c.h"
 
-s32 func_ov006_02162a88(s32 a0) {
-    switch (a0) {
+s32 GetAgiMapNumberCell(s32 number) {
+    switch (number) {
         case 0:
             return 0x14;
         case 1:
@@ -80,22 +80,22 @@ s32 func_ov006_02162a88(s32 a0) {
     }
 }
 
-struct Unkov006_02164264 *func_ov006_02162a30(s32 a0) {
-    struct Unkov006_02164264 *v1;
-    struct Unkov006_02164264 *v2;
+struct Unkov006_02164264 *SetAgiMapVisible(s32 isVisible) {
+    struct Unkov006_02164264 *map;
+    struct Unkov006_02164264 *mapReload;
 
-    v1 = data_ov006_02164264;
-    if (v1->mUnk_184 == 0) {
-        if (a0 != 0) {
-            v1->mUnk_180 = 1;
+    map = gAgiMap;
+    if (map->mUnk_184 == 0) {
+        if (isVisible != 0) {
+            map->mUnk_180 = 1;
             func_ov006_02162b8c();
         }
-    } else if (a0 == 0) {
-        v1->mUnk_180 = 0;
+    } else if (isVisible == 0) {
+        map->mUnk_180 = 0;
     }
-    v2 = data_ov006_02164264;
-    v2->mUnk_184 = a0;
-    return v2;
+    mapReload = gAgiMap;
+    mapReload->mUnk_184 = isVisible;
+    return mapReload;
 }
 
-struct Unkov006_02164264 *data_ov006_02164264;
+struct Unkov006_02164264 *gAgiMap;

@@ -7,11 +7,11 @@
 #include "matrix_4x3_basic_2.h"
 
 struct NNSG3dRS;
-struct Unkov006_02160774_109;
+struct AgilityObstacle;
 struct Unkov006_02160774W;
-void func_ov006_021625cc(void);
-void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2);
-void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0);
-void func_ov006_02161c90(struct Unkov006_02160774_109 *a0);
-void func_ov006_02161c64(struct Unkov006_02160774_109 *a0);
-void func_ov006_02161bdc(struct NNSG3dRS *a0, MtxFx43 *a1);
+void NopUpdateAgilityTunnel(void);
+void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement);
+void CollideAgilityBarB(struct AgilityObstacle *obstacle);
+void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle);
+void UpdateAgilityBarB(struct AgilityObstacle *obstacle);
+void SetAgilityBarBJointMtx(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);

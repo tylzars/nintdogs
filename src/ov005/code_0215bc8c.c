@@ -49,7 +49,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, s32 testNearPoints) {
     facing = func_02009d24(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
     if (IsTouchPointItemCategory10(data_02159e94->mUnk_7a) != 0) {
         item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-        if (testNearPoints != 0 && item && func_ov005_02164960(item, &lineStart, &lineEnd) != 0) {
+        if (testNearPoints != 0 && item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
             sizeA = func_02028120(dog);
             sizeB = func_02028120(dog);
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);

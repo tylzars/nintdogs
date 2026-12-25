@@ -130,7 +130,7 @@ void SetupAgiMapSceneEnter(void) {
     s32 mode;
 
     func_02003d80(0x10);
-    func_ov006_02162a30(1);
+    SetAgiMapVisible(1);
     mode = gConsole->mMode;
     if (mode == 7) {
         func_020f98f8(0);
@@ -152,7 +152,7 @@ void UpdateAgiMapSceneEnter(void) {
 void SetupAgiMapSceneLeave(s32 *frames) {
     *frames = 0;
     func_02003c00(0x10);
-    func_ov006_02162a30(0);
+    SetAgiMapVisible(0);
 }
 
 void UpdateAgiMapSceneLeave(void) {

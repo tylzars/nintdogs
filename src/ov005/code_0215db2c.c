@@ -52,7 +52,7 @@ void func_ov005_0215e288(struct DogObject *a0, Vec3 *a1, s32 a2, Vec3 *a3, s32 a
         v5 = 0;
     }
     if (v5 != 0 && (v1->mUnk_82.mFlags & 1) != 0 && (v7 = GetItemOrNull_inline(v2)) != 0 &&
-        func_ov005_02165308(v7, &b0) != 0) {
+        GetBrushTipPos(v7, &b0) != 0) {
         v8 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         v9 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
         b24.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;

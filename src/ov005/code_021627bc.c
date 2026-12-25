@@ -190,7 +190,7 @@ void func_ov005_02162f74(struct DogObject *a0) {
 }
 
 struct Unkov005_02165fa4 *func_ov005_02162f64(void) {
-    return data_ov005_02165fa4;
+    return gBath;
 }
 
 struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
@@ -201,44 +201,44 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     struct Unk020c93d4 *v11;
     char b0[68];
 
-    v1 = data_ov005_02165fa4;
+    v1 = gBath;
     if (v1) {
         return v1;
     }
     v2 = func_020038a8(a0, 0x90);
-    data_ov005_02165fa4 = v2;
+    gBath = v2;
     InitGroupNode(v2);
-    func_020ca4b0(&data_ov005_02165fa4->mUnk_00.mNode, func_ov005_0216231c);
-    data_ov005_02165fa4->mUnk_24 = -1;
+    func_020ca4b0(&gBath->mUnk_00.mNode, UpdateBath);
+    gBath->mUnk_24 = -1;
     for (v4 = 0; v4 < 6; v4++) {
-        data_ov005_02165fa4->mUnk_60[v4] = 0;
+        gBath->mUnk_60[v4] = 0;
     }
-    func_ov005_021616d0(a0);
+    CreateBathEmitterData(a0);
     v7 = LoadArchiveToHeap(a0, "EBI", "/Item/bath_steam.narc");
     snprintf(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
-    data_ov005_02165fa4->mUnk_7c = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
+    gBath->mUnk_7c = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
     snprintf(b0, 0x40, "%s:bath_steam.nsbta", "EBI");
-    data_ov005_02165fa4->mUnk_80 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
+    gBath->mUnk_80 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     ArchiveUnload(v7);
-    data_ov005_02165fa4->mUnk_84 = func_020caa6c(a0, 0x88, data_ov005_02165fa4->mUnk_7c);
-    func_020ca4f4(&data_ov005_02165fa4->mUnk_00, &data_ov005_02165fa4->mUnk_84->mNode);
-    func_020782bc(data_ov005_02165fa4->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
-    func_020782bc(data_ov005_02165fa4->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
-    func_020ca944(data_ov005_02165fa4->mUnk_84, a0, 1);
-    v11 = data_ov005_02165fa4->mUnk_84->mNsbtaAnims;
-    SetMatAnim(v11, data_ov005_02165fa4->mUnk_80);
+    gBath->mUnk_84 = func_020caa6c(a0, 0x88, gBath->mUnk_7c);
+    func_020ca4f4(&gBath->mUnk_00, &gBath->mUnk_84->mNode);
+    func_020782bc(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
+    func_020782bc(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
+    func_020ca944(gBath->mUnk_84, a0, 1);
+    v11 = gBath->mUnk_84->mNsbtaAnims;
+    SetMatAnim(v11, gBath->mUnk_80);
     v11->mUnk_00 = 0;
     v11->mUnk_08 = 0x1000;
-    func_020066f0(0xb, (void (*)()) func_ov005_02162308);
-    return data_ov005_02165fa4;
+    func_020066f0(0xb, (void (*)()) GetBathRootNode);
+    return gBath;
 }
 
 void func_ov005_02162d4c(void) {
-    data_ov005_02165fa4 = 0;
+    gBath = 0;
 }
 
 void func_ov005_02162d34(void *a0) {
-    func_020ca670(a0, data_ov005_02165fa4);
+    func_020ca670(a0, gBath);
 }
 
 void func_ov005_02162a24(s32 a0, s32 a1) {
@@ -247,49 +247,49 @@ void func_ov005_02162a24(s32 a0, s32 a1) {
     s16 v3;
     s16 v4;
 
-    data_ov005_02165fa4->mUnk_24 = a0;
+    gBath->mUnk_24 = a0;
     v1 = func_01ffdb08(a0);
-    data_ov005_02165fa4->mUnk_28 = func_020c2b08(v1);
+    gBath->mUnk_28 = func_020c2b08(v1);
     DeleteBathEmitters();
     CreateBathEmitters(a0);
-    data_ov005_02165fa4->mUnk_2c = func_02027f68(v1, 7);
-    if (data_ov005_02165fa4->mUnk_2c > 0x2328) {
-        data_ov005_02165fa4->mUnk_2c = 0x2328;
+    gBath->mUnk_2c = func_02027f68(v1, 7);
+    if (gBath->mUnk_2c > 0x2328) {
+        gBath->mUnk_2c = 0x2328;
     }
     for (v2 = 0; v2 < 6; v2++) {
-        data_ov005_02165fa4->mUnk_30[v2] = data_ov005_02165fa4->mUnk_2c * data_ov005_02165eb8[v2] / 100;
+        gBath->mUnk_30[v2] = gBath->mUnk_2c * gBathPartPercents[v2] / 100;
     }
     v3 = 0;
     for (v2 = 0; v2 < 6; v2++) {
-        v3 += data_ov005_02165fa4->mUnk_30[v2];
+        v3 += gBath->mUnk_30[v2];
     }
-    data_ov005_02165fa4->mUnk_30[1] += (s16) (data_ov005_02165fa4->mUnk_2c - v3);
+    gBath->mUnk_30[1] += (s16) (gBath->mUnk_2c - v3);
     if ((a1 == 0x3c && func_020273e0(v1) == 0) || (a1 == 0x3d && func_020273e0(v1) == 1)) {
-        data_ov005_02165fa4->mUnk_2e = 0x251c;
+        gBath->mUnk_2e = 0x251c;
     } else {
-        data_ov005_02165fa4->mUnk_2e = 0x2134;
+        gBath->mUnk_2e = 0x2134;
     }
     for (v2 = 0; v2 < 6; v2++) {
-        data_ov005_02165fa4->mUnk_3c[v2] = data_ov005_02165fa4->mUnk_2e * data_ov005_02165eb8[v2] / 100;
+        gBath->mUnk_3c[v2] = gBath->mUnk_2e * gBathPartPercents[v2] / 100;
     }
     v4 = 0;
     for (v2 = 0; v2 < 6; v2++) {
-        v4 += data_ov005_02165fa4->mUnk_3c[v2];
+        v4 += gBath->mUnk_3c[v2];
     }
-    data_ov005_02165fa4->mUnk_3c[1] += (s16) (data_ov005_02165fa4->mUnk_2e - v4);
-    if (data_ov005_02165fa4->mUnk_2c > data_ov005_02165fa4->mUnk_2e) {
+    gBath->mUnk_3c[1] += (s16) (gBath->mUnk_2e - v4);
+    if (gBath->mUnk_2c > gBath->mUnk_2e) {
         for (v2 = 0; v2 < 6; v2++) {
-            data_ov005_02165fa4->mUnk_3c[v2] = data_ov005_02165fa4->mUnk_30[v2];
+            gBath->mUnk_3c[v2] = gBath->mUnk_30[v2];
         }
     }
     for (v2 = 0; v2 < 6; v2++) {
-        data_ov005_02165fa4->mUnk_48[v2] = data_ov005_02165fa4->mUnk_30[v2] * 20 / 100;
-        data_ov005_02165fa4->mUnk_30[v2] -= data_ov005_02165fa4->mUnk_48[v2];
-        (&data_ov005_02165fa4->mUnk_48[6])[v2] = data_ov005_02165fa4->mUnk_3c[v2] * 20 / 100;
-        data_ov005_02165fa4->mUnk_3c[v2] -= (&data_ov005_02165fa4->mUnk_48[6])[v2];
+        gBath->mUnk_48[v2] = gBath->mUnk_30[v2] * 20 / 100;
+        gBath->mUnk_30[v2] -= gBath->mUnk_48[v2];
+        (&gBath->mUnk_48[6])[v2] = gBath->mUnk_3c[v2] * 20 / 100;
+        gBath->mUnk_3c[v2] -= (&gBath->mUnk_48[6])[v2];
     }
-    data_ov005_02165fa4->mUnk_88 = 0;
-    data_ov005_02165fa4->mUnk_8c = 0;
+    gBath->mUnk_88 = 0;
+    gBath->mUnk_8c = 0;
 }
 
 s32 func_ov005_021629c0(s32 a0, s32 a1) {
@@ -314,7 +314,7 @@ s32 func_ov005_0216297c(void) {
     s16 v1;
     struct Unkov005_02165fa4 *v2;
 
-    v2 = data_ov005_02165fa4;
+    v2 = gBath;
     for (v1 = 0; v1 < 6; v1++) {
         if (v2->mUnk_30[v1] < v2->mUnk_3c[v1]) {
             return 0;
@@ -326,7 +326,7 @@ s32 func_ov005_0216297c(void) {
 s32 func_ov005_0216294c(void) {
     struct Unkov005_02165fa4 *v1;
 
-    v1 = data_ov005_02165fa4;
+    v1 = gBath;
     if (v1->mUnk_8c == 0 && v1->mUnk_88 != 0) {
         return 1;
     }
@@ -334,7 +334,7 @@ s32 func_ov005_0216294c(void) {
 }
 
 s32 func_ov005_02162938(void) {
-    return data_ov005_02165fa4->mUnk_88;
+    return gBath->mUnk_88;
 }
 
 s32 func_ov005_02162878(void *a0, void *a1) {
@@ -345,10 +345,10 @@ s32 func_ov005_02162878(void *a0, void *a1) {
     s32 b0;
     Vec3 b4;
 
-    v2 = func_01ffdb08(data_ov005_02165fa4->mUnk_24);
+    v2 = func_01ffdb08(gBath->mUnk_24);
     v1 = 0;
     for (v3 = 0; v3 < 6; v3++) {
-        func_ov005_02161768(v2, func_ov005_021629c0(v3, data_ov005_02165fa4->mUnk_28), &b4, &b0);
+        GetBathPartSphere(v2, func_ov005_021629c0(v3, gBath->mUnk_28), &b4, &b0);
         v5 = MUL_FIXED12_ROUNDED(b0, b0);
         if (func_0200b890(&b4, a0, a1) < v5) {
             v1 |= 1 << v3;
@@ -366,16 +366,16 @@ s32 func_ov005_021627bc(s32 a0) {
     }
     for (v1 = 0; v1 < 6; v1++) {
         if ((a0 & (1 << v1)) != 0) {
-            v2 = &data_ov005_02165fa4->mUnk_60[v1];
+            v2 = &gBath->mUnk_60[v1];
             *v2 += 0xcd;
             if (*v2 > 0x1000) {
                 *v2 = 0x1000;
-                data_ov005_02165fa4->mUnk_30[v1] += 4;
+                gBath->mUnk_30[v1] += 4;
             } else {
-                data_ov005_02165fa4->mUnk_30[v1] += 0x14;
+                gBath->mUnk_30[v1] += 0x14;
             }
-            if (data_ov005_02165fa4->mUnk_30[v1] > data_ov005_02165fa4->mUnk_3c[v1]) {
-                data_ov005_02165fa4->mUnk_30[v1] = data_ov005_02165fa4->mUnk_3c[v1];
+            if (gBath->mUnk_30[v1] > gBath->mUnk_3c[v1]) {
+                gBath->mUnk_30[v1] = gBath->mUnk_3c[v1];
             }
         }
     }

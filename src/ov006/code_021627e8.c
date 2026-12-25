@@ -33,43 +33,44 @@
 #include "main/code_020d6808.h"
 #include "ov006/code_02162b8c.h"
 
-char *data_ov006_02163ff0 = "NAG";
+char *gAgilityArchiveName = "NAG";
 
-s32 func_ov006_021627e8(s32 *a0) {
-    struct Unkov006_02164260 *v1;
-    s16 v2;
-    s16 v6;
-    u32 v9;
+s32 CreateAgilityObjects(s32 *heap) {
+    struct AgilityObjects *objects;
+    s16 kindIndex;
+    s16 i;
+    u32 rowKind;
 
-    v1 = func_020038a8(a0, 0x158);
-    data_ov006_02164260 = v1;
-    v1->mUnk_00 = a0;
-    InitGroupNode(&data_ov006_02164260->mUnk_04);
-    data_ov006_02164260->mUnk_28 = LoadArchiveToHeap(a0, data_ov006_02163ff0, "/AgilityObj/Obj.narc");
-    for (v2 = 0; v2 < 5; v2++) {
-        struct Unkov006_021627e8Z b4 = {{1, 2, 3, 4, 5}};
+    objects = func_020038a8(heap, 0x158);
+    data_ov006_02164260 = objects;
+    objects->mHeap = heap;
+    InitGroupNode(&data_ov006_02164260->mRootNode);
+    data_ov006_02164260->mArchive = LoadArchiveToHeap(heap, gAgilityArchiveName, "/AgilityObj/Obj.narc");
+    for (kindIndex = 0; kindIndex < 5; kindIndex++) {
+        struct AgilityObstacleKinds kinds = {{1, 2, 3, 4, 5}};
 
-        for (v6 = 0; v6 < 0xf; v6++) {
-            data_ov006_02164260->mUnk_2c[v2][v6] = 0;
+        for (i = 0; i < 0xf; i++) {
+            data_ov006_02164260->mObstacles[kindIndex][i] = NULL;
         }
-        v9 = b4.mUnk_00[v2];
-        for (v6 = 0; v6 < data_0214da7c->mUnk_20[v9].mUnk_02; v6++) {
-            data_ov006_02164260->mUnk_2c[v2][v6] = func_020038a8(a0, 0x30);
-            switch (v2) {
+        rowKind = kinds.mKinds[kindIndex];
+        for (i = 0; i < data_0214da7c->mUnk_20[rowKind].mUnk_02; i++) {
+            data_ov006_02164260->mObstacles[kindIndex][i] = func_020038a8(heap, 0x30);
+            switch (kindIndex) {
                 case 0:
-                    func_ov006_02160774(data_ov006_02164260->mUnk_2c[v2][v6], a0, func_0200c488(v9, v6));
+                    InitAgilityHurdleA(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
                     break;
                 case 1:
-                    func_ov006_021610a8(data_ov006_02164260->mUnk_2c[v2][v6], a0, func_0200c488(v9, v6));
+                    InitAgilityHurdleB(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
                     break;
                 case 2:
-                    func_ov006_021625d0(data_ov006_02164260->mUnk_2c[v2][v6], a0, func_0200c488(v9, v6));
+                    func_ov006_021625d0(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
                     break;
                 case 3:
-                    func_ov006_02161858(data_ov006_02164260->mUnk_2c[v2][v6], a0, func_0200c488(v9, v6), v6);
+                    InitAgilitySeesaw(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i),
+                                      i);
                     break;
                 case 4:
-                    func_ov006_021622ec(data_ov006_02164260->mUnk_2c[v2][v6], a0, func_0200c488(v9, v6));
+                    InitAgilityBarB(data_ov006_02164260->mObstacles[kindIndex][i], heap, func_0200c488(rowKind, i));
                     break;
             }
         }

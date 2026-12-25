@@ -51,7 +51,7 @@ static inline void func_ov006_0215f7d8_inline3(s32 a0, s32 a1, s32 a2) {
 }
 
 static inline s32 func_ov006_0215f7d8_inline4(struct Unk0203b934_108 *a0, struct Unkov006_0215e870 *a1, s32 a2) {
-    return IsTouchHeldNear(a0, &a1->mUnk_08, func_ov006_021601fc(a1->mUnk_30, a2));
+    return IsTouchHeldNear(a0, &a1->mUnk_08, GetAgilityObstacleRadius(a1->mUnk_30, a2));
 }
 
 static inline void func_ov006_0215f7d8_inline5(Vec3 *a0, s32 a1) {
@@ -221,7 +221,7 @@ void func_ov006_0215f7d8(void) {
                 for (j = 0; j < data_0214da7c->mUnk_20[8].mUnk_02; j++) {
                     struct Unkov006_0215e870 *v14 = func_0200c488(8, j);
                     if (v14 && v5->mUnk_2c == v14->mUnk_20) {
-                        v6 = func_ov006_02161328((s16) v14->mUnk_20);
+                        v6 = GetAgilitySeesawMtx((s16) v14->mUnk_20);
                         SetVec3_inline(&b88, v6->mRows[1].x, v6->mRows[1].y, v6->mRows[1].z);
                         GetTouchPointOnPlane(data_0214da80, &b64, &v2->mPos, &b88);
                         b76 = b64;
@@ -252,8 +252,8 @@ void func_ov006_0215f7d8(void) {
                     SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x64, (Vec3 *) &v15->mUnk_8c);
             }
         }
-        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x62, func_ov006_02160088);
-        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x63, func_ov006_02160088);
+        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x62, PlaceAgilityTouchEmitter);
+        func_02081208(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x63, PlaceAgilityTouchEmitter);
         {
             Vec3 b112;
             ComputeViewPos(func_020a5fcc(), &gDogManager->mUnk_74, &b112);
@@ -292,7 +292,7 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, s32 a2, s32 a3) {
         }
         v4 = MUL_FIXED12_ROUNDED(b0.x, b0.x) + MUL_FIXED12_ROUNDED(b0.z, b0.z);
         v5 = data_0214da80;
-        if (IsTouchHeldNear(v5, &v1->mUnk_08, func_ov006_021601fc(v1->mUnk_30, 1)) != 0) {
+        if (IsTouchHeldNear(v5, &v1->mUnk_08, GetAgilityObstacleRadius(v1->mUnk_30, 1)) != 0) {
             if (data_02159e94->mUnk_82.mFlags & 2) {
                 if (((struct DogObject *) a0)->mUnk_89 == func_ov006_0215f524_inline(a0, v1)) {
                     gDogManager->mUnk_a4[v2] += 0x1f40000;
@@ -465,14 +465,14 @@ static inline s32 func_ov006_0215ead0_inline2(void *a0, struct Unkov006_0215e870
         return 0;
     }
     switch (a1->mUnk_30) {
-        case 1:
-        case 2:
+        case AGILITY_KIND_HURDLE_A:
+        case AGILITY_KIND_HURDLE_B:
             func_0203e5e8(a0, 0x4e3);
             return 1;
-        case 3:
+        case AGILITY_KIND_TUNNEL:
             func_0203e5e8(a0, 0x4e8);
             return 1;
-        case 4:
+        case AGILITY_KIND_SEESAW:
             v1 = func_02027e3c(a0, 2);
             if (v1 < PickRandomBelow_inline(0x3e8)) {
                 func_0203e5e8(a0, 0x4ed);
@@ -481,7 +481,7 @@ static inline s32 func_ov006_0215ead0_inline2(void *a0, struct Unkov006_0215e870
                 func_0203e5e8(a0, 0x4ec);
                 return 1;
             }
-        case 5:
+        case AGILITY_KIND_BAR_B:
             func_0203e5e8(a0, 0x4ee);
             return 1;
     }
@@ -543,7 +543,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
         a0->mMoveTargetPos = v4->mUnk_08;
         v12 = data_02159e94->mUnk_50;
         v7 = func_02027e3c(a0, v5) + (v12 * 3 >> 0xf);
-        v5 = (enum func_ov006_0215ead0_enum) func_ov006_021601fc(v4->mUnk_30, v5);
+        v5 = (enum func_ov006_0215ead0_enum) GetAgilityObstacleRadius(v4->mUnk_30, v5);
         v9 = func_02009bc0(&v4->mUnk_08, &a0->mPos);
     } else if (v10 != 0) {
         a0->mMoveTargetPos = *v10;
@@ -1051,7 +1051,7 @@ void func_ov006_0215d798(struct DogObject *a0) {
             v8 = (v7->mUnk_04 >> 4) * 2;
             v9 = FX_SinCosTable_[v8];
             v10 = FX_SinCosTable_[v8 + 1];
-            if (v7->mUnk_00 == 2) {
+            if (v7->mUnk_00 == AGILITY_KIND_HURDLE_B) {
                 s32 b56[6] = {0xa000, 0xa000, 0xa800, 0xa800, 0xb000, 0xb000};
 
                 v3 = 0x110000;
@@ -1186,17 +1186,17 @@ void func_ov006_0215d188(struct DogObject *a0) {
         v14 = v5->mUnk_04 >> 4 << 1;
         v15 = v13[v14] >> 1;
         v16 = v13[v14 + 1] >> 1;
-        if (v5->mUnk_00 == 2) {
+        if (v5->mUnk_00 == AGILITY_KIND_HURDLE_B) {
             b56[0] = 5;
             b56[1] = -5;
             v17 = v2->mUnk_2c;
             v1 = 2;
             v18 = 0x1e;
-            if (func_ov006_021609f4((s16) v17, 0) != 0) {
+            if (IsAgilityHurdleBKnockedDown((s16) v17, 0) != 0) {
                 a0->mStep--;
                 a0->mUnk_470 = 1;
             }
-            if (func_ov006_021609f4((s16) v2->mUnk_2c, 1) != 0) {
+            if (IsAgilityHurdleBKnockedDown((s16) v2->mUnk_2c, 1) != 0) {
                 a0->mStep--;
                 a0->mUnk_470 = 1;
             }
@@ -1206,7 +1206,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
             v19 = v2->mUnk_2c;
             v1 = 1;
             v18 = 0x28;
-            if (func_ov006_02160264((s16) v19) != 0) {
+            if (IsAgilityHurdleAKnockedDown((s16) v19) != 0) {
                 a0->mStep--;
                 a0->mUnk_470 = 1;
             }
@@ -1272,7 +1272,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
                 break;
             case 4:
                 v50 = &gDogManager;
-                (*v50)->mUnk_2e = 9;
+                (*v50)->mUnk_2e = AGILITY_RESULT_WRONG_ORDER;
                 (*v50)->mUnk_2c = 0;
                 SetAgPointBg(1);
                 break;
@@ -1619,7 +1619,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 SetAgPointBg(1);
                 break;
             case 4:
-                gDogManager->mUnk_2e = 9;
+                gDogManager->mUnk_2e = AGILITY_RESULT_WRONG_ORDER;
                 gDogManager->mUnk_2c = 0;
                 SetAgPointBg(1);
                 break;

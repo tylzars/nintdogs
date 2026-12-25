@@ -23,787 +23,791 @@
 #include "code_02080f80.h"
 #include "code_02081aec.h"
 #include "scan_text_random.h"
+#include "ov005/code_02165944.h"
 
-const Vec3 data_ov005_02165d40[22] = {{0, -532, 512}, {0, 123, 246},  {0, -492, 369}, {0, -492, 369}, {0, -410, 410},
-                                      {0, -410, 512}, {0, -61, 336},  {0, 41, 651},   {0, -696, 614}, {0, 82, 573},
-                                      {0, 123, 549},  {0, -737, 274}, {0, -655, 168}, {0, -143, 295}, {0, -492, 164},
-                                      {0, 0, 0},      {0, 0, 0},      {0, -492, 528}, {0, -516, 664}, {0, -573, 246},
-                                      {0, -123, 369}, {0, -328, 246}};
-s32 data_ov005_02165e88 = 0xb33;
-s32 data_ov005_02165eb4 = 0x800;
-s32 data_ov005_02165eb0 = -2048;
-s32 data_ov005_02165eac = 0x99a;
-s32 data_ov005_02165ea8 = 0x800;
-s32 data_ov005_02165ea4 = -3686;
-s32 data_ov005_02165ea0 = 0x666;
-s32 data_ov005_02165e9c = 0xa8f;
-s32 data_ov005_02165e84 = 0xc7b;
-s32 data_ov005_02165e94 = 0x8cd;
-s32 data_ov005_02165e90 = 0xccd;
-s32 data_ov005_02165e8c = 0xccd;
-s32 data_ov005_02165e98 = 0xc7b;
-s16 data_ov005_02165eb8[6] = {20, 20, 20, 15, 15, 10};
-const s32 data_ov005_02165ce8[22] = {0xc00, 0xa14, 0xb33, 0xc52, 0xbd7, 0xca4, 0xc7b, 0xa3d, 0xc29, 0xa14, 0xa3d,
-                                     0xdec, 0xe14, 0xcf6, 0xccd, 0,     0,     0xca4, 0xbae, 0xc52, 0xb85, 0xca4};
+const Vec3 gBathPoint6Offsets[22] = {{0, -532, 512}, {0, 123, 246},  {0, -492, 369}, {0, -492, 369}, {0, -410, 410},
+                                     {0, -410, 512}, {0, -61, 336},  {0, 41, 651},   {0, -696, 614}, {0, 82, 573},
+                                     {0, 123, 549},  {0, -737, 274}, {0, -655, 168}, {0, -143, 295}, {0, -492, 164},
+                                     {0, 0, 0},      {0, 0, 0},      {0, -492, 528}, {0, -516, 664}, {0, -573, 246},
+                                     {0, -123, 369}, {0, -328, 246}};
+s32 gBathPart7RadiusScale = 0xb33;
+s32 gBathPoint0Offset = 0x800;
+s32 gBathPoint1Offset = -2048;
+s32 gBathPoint4Offset = 0x99a;
+s32 gBathSideOffsetX = 0x800;
+s32 gBathSideOffsetY = -3686;
+s32 gBathSideOffsetZ = 0x666;
+s32 gBathPart0RadiusScale = 0xa8f;
+s32 gBathPart2OffsetScale = 0xc7b;
+s32 gBathPart2RadiusScale = 0x8cd;
+s32 gBathPart3RadiusScale = 0xccd;
+s32 gBathPart5RadiusScale = 0xccd;
+s32 gBathPart1RadiusScale = 0xc7b;
+s16 gBathPartPercents[6] = {20, 20, 20, 15, 15, 10};
+const s32 gBathPoint6RadiusScales[22] = {0xc00, 0xa14, 0xb33, 0xc52, 0xbd7, 0xca4, 0xc7b, 0xa3d, 0xc29, 0xa14, 0xa3d,
+                                         0xdec, 0xe14, 0xcf6, 0xccd, 0,     0,     0xca4, 0xbae, 0xc52, 0xb85, 0xca4};
 
-void func_ov005_021626fc(s32 a0) {
-    s16 v1;
-    s32 *v2;
+// Washes the foam off the parts in the mask and counts them as rinsed.
+void RinseBathParts(s32 parts) {
+    s16 part;
+    s32 *foam;
 
-    if (a0 == 0) {
+    if (parts == 0) {
         return;
     }
-    for (v1 = 0; v1 < 6; v1++) {
-        if (a0 & (1 << v1)) {
-            v2 = &data_ov005_02165fa4->mUnk_60[v1];
-            *v2 -= 0x52;
-            if (*v2 < 0) {
-                *v2 = 0;
-                data_ov005_02165fa4->mUnk_48[v1] += 2;
+    for (part = 0; part < 6; part++) {
+        if (parts & (1 << part)) {
+            foam = &gBath->mUnk_60[part];
+            *foam -= 0x52;
+            if (*foam < 0) {
+                *foam = 0;
+                gBath->mUnk_48[part] += 2;
             } else {
-                data_ov005_02165fa4->mUnk_48[v1] += 2;
+                gBath->mUnk_48[part] += 2;
             }
-            if (data_ov005_02165fa4->mUnk_48[v1] > (&data_ov005_02165fa4->mUnk_48[6])[v1]) {
-                data_ov005_02165fa4->mUnk_48[v1] = (&data_ov005_02165fa4->mUnk_48[6])[v1];
+            if (gBath->mUnk_48[part] > (&gBath->mUnk_48[6])[part]) {
+                gBath->mUnk_48[part] = (&gBath->mUnk_48[6])[part];
             }
         }
     }
-    SetBathRinsedParts(a0);
+    SetBathRinsedParts(parts);
 }
 
-s32 func_ov005_021626c4(void) {
-    s32 v1;
+s32 GetBathCleanColor(void) {
+    s32 cleanFixed;
 
-    v1 = data_ov005_02165fa4->mUnk_2c << 0xc;
-    return GetBathEmitterColor(v1 / 0x2710);
+    cleanFixed = gBath->mUnk_2c << 0xc;
+    return GetBathEmitterColor(cleanFixed / DOG_CLEAN_MAX);
 }
 
-void func_ov005_0216231c(void) {
-    s16 v3;
-    s32 v2;
-    void *v1;
-    s16 v4;
-    s16 v8;
-    struct Unkov005_02165fa4 *v9;
-    s32 v10;
-    struct Unkov005_02165fa4 *v11;
-    s32 v12;
-    struct Unkov005_02165fa4 *v13;
-    s16 v14;
-    s32 v15;
-    s32 v17;
-    Vec3 *v18;
-    s32 v19;
-    s32 v20;
-    s32 v23;
-    s32 v22;
-    s32 v21;
-    s32 v26;
-    s32 v25;
-    s32 v24;
-    struct ModelObject *v27;
-    MtxFx43 *v28;
-    struct Unk021555f4 *v29;
-    s32 v30;
-    s64 v31;
-    s32 v32;
-    struct ModelObject *v33;
-    Vec3 *v34;
-    Vec3 b0;
-    Vec3 b12;
+// Per frame: foam on each part, falling drops, the dog's coat stat and the steam.
+void UpdateBath(void) {
+    s16 part;
+    s32 hasFoam;
+    void *dog;
+    s16 washedPart;
+    s16 doneCount;
+    struct Unkov005_02165fa4 *bathWork;
+    s32 timer;
+    struct Unkov005_02165fa4 *finishedWork;
+    s32 foamTotal;
+    struct Unkov005_02165fa4 *foamWork;
+    s16 foamPart;
+    s32 foam;
+    s32 shakeFrames;
+    Vec3 *target;
+    s32 camYz;
+    s32 camZz;
+    s32 camXx;
+    s32 camYx;
+    s32 camXz;
+    s32 camZx;
+    s32 camXy;
+    s32 camZy;
+    struct ModelObject *steam;
+    MtxFx43 *steamMtx;
+    struct Unk021555f4 *view;
+    s32 aspect;
+    s64 scaledAspect;
+    s32 scale;
+    struct ModelObject *steamModel;
+    Vec3 *scaleVec;
+    Vec3 steamPos;
+    Vec3 camAxisZ;
 
-    v1 = func_01ffdb08(data_ov005_02165fa4->mUnk_24);
-    if (v1 == 0) {
+    dog = func_01ffdb08(gBath->mUnk_24);
+    if (dog == NULL) {
         return;
     }
-    v2 = 0;
-    for (v3 = 0; v3 < 6; v3++) {
-        UpdateBathPartEmitters(v3, data_ov005_02165fa4->mUnk_60[v3],
-                               FX_Div(data_ov005_02165fa4->mUnk_30[v3] + data_ov005_02165fa4->mUnk_48[v3] << 0xc,
-                                      data_ov005_02165eb8[v3] * 0x64 << 0xc));
-        if (data_ov005_02165fa4->mUnk_60[v3] != 0) {
-            v2 = 1;
+    hasFoam = 0;
+    for (part = 0; part < 6; part++) {
+        UpdateBathPartEmitters(
+            part, gBath->mUnk_60[part],
+            FX_Div(gBath->mUnk_30[part] + gBath->mUnk_48[part] << 0xc, gBathPartPercents[part] * 0x64 << 0xc));
+        if (gBath->mUnk_60[part] != 0) {
+            hasFoam = 1;
         }
     }
-    func_ov005_02161394();
-    data_ov005_02165fa4->mUnk_2c = 0;
-    for (v4 = 0; v4 < 6; v4++) {
-        data_ov005_02165fa4->mUnk_2c += data_ov005_02165fa4->mUnk_30[v4];
-        data_ov005_02165fa4->mUnk_2c += data_ov005_02165fa4->mUnk_48[v4];
+    UpdateBathRinse();
+    gBath->mUnk_2c = 0;
+    for (washedPart = 0; washedPart < 6; washedPart++) {
+        gBath->mUnk_2c += gBath->mUnk_30[washedPart];
+        gBath->mUnk_2c += gBath->mUnk_48[washedPart];
     }
-    func_02027f30(v1, 7, data_ov005_02165fa4->mUnk_2c);
-    v9 = data_ov005_02165fa4;
-    for (v8 = 0; v8 < 6; v8++) {
-        if (v9->mUnk_30[v8] < v9->mUnk_3c[v8]) {
+    func_02027f30(dog, 7, gBath->mUnk_2c);
+    bathWork = gBath;
+    for (doneCount = 0; doneCount < 6; doneCount++) {
+        if (bathWork->mUnk_30[doneCount] < bathWork->mUnk_3c[doneCount]) {
             break;
         }
     }
-    if (v9->mUnk_88 != 0 && (v10 = v9->mUnk_8c) > 0) {
-        v9->mUnk_8c = v10 - 1;
+    if (bathWork->mUnk_88 != 0 && (timer = bathWork->mUnk_8c) > 0) {
+        bathWork->mUnk_8c = timer - 1;
     }
-    if (data_ov005_02165fa4->mUnk_2c >= 0x2329 && v2 == 0) {
+    if (gBath->mUnk_2c >= 0x2329 && hasFoam == 0) {
         SetBathEmitter55Emitting(1);
-        v11 = data_ov005_02165fa4;
-        if (v11->mUnk_88 == 0) {
-            v11->mUnk_88 = 1;
-            data_ov005_02165fa4->mUnk_8c = 0xb4;
+        finishedWork = gBath;
+        if (finishedWork->mUnk_88 == 0) {
+            finishedWork->mUnk_88 = 1;
+            gBath->mUnk_8c = 0xb4;
             func_0208df98(0xb4);
         }
     } else {
         SetBathEmitter55Emitting(0);
     }
-    v12 = 0;
-    v13 = data_ov005_02165fa4;
-    for (v14 = 0; v14 < 6; v14++) {
-        v15 = v13->mUnk_60[v14];
-        v12 += v15;
+    foamTotal = 0;
+    foamWork = gBath;
+    for (foamPart = 0; foamPart < 6; foamPart++) {
+        foam = foamWork->mUnk_60[foamPart];
+        foamTotal += foam;
     }
-    if (func_ov005_0215c670(v1) != 0) {
-        data_ov005_02165fa4->mUnk_78++;
+    if (func_ov005_0215c670(dog) != 0) {
+        gBath->mUnk_78++;
     } else {
-        data_ov005_02165fa4->mUnk_78 = 0;
+        gBath->mUnk_78 = 0;
     }
-    v17 = data_ov005_02165fa4->mUnk_78;
-    if (v17 > 0x13 && v17 < 0x45 && v12 < 0x1000) {
+    shakeFrames = gBath->mUnk_78;
+    if (shakeFrames > 0x13 && shakeFrames < 0x45 && foamTotal < 0x1000) {
         SetBathEmitters56And57Emitting(1);
         func_0208f2a4(1);
     } else {
         SetBathEmitters56And57Emitting(0);
     }
-    v18 = &b0;
-    *v18 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    v19 = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    v20 = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    b12.y = v19;
-    b12.z = v20;
-    v21 = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    v22 = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    v23 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    v24 = NNS_G3dGlb.mCameraMtx.mRows[2].y;
-    v25 = NNS_G3dGlb.mCameraMtx.mRows[1].y;
-    v26 = NNS_G3dGlb.mCameraMtx.mRows[0].y;
-    AddScaledVec3(-0x2000, &b12, v18, &data_ov005_02165fa4->mUnk_84->mPos);
-    v27 = data_ov005_02165fa4->mUnk_84;
-    v27->mModelMtx.mRows[0].x = v23;
-    v28 = &v27->mModelMtx;
-    v28->mRows[0].y = v22;
-    v28->mRows[0].z = v21;
-    v28->mRows[1].x = v26;
-    v28->mRows[1].y = v25;
-    v28->mRows[1].z = v24;
-    v28->mRows[2].x = b12.x;
-    v28->mRows[2].y = b12.y;
-    v28->mRows[2].z = b12.z;
-    v29 = func_020a5fcc();
-    v30 = FX_Div(v29->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
-    v31 = (s64) v30 * 0xd72;
-    v32 = (v31 + 0x800) >> 12;
-    v33 = data_ov005_02165fa4->mUnk_84;
-    v33->mScale.x = v32;
-    v34 = &v33->mScale;
-    v34->y = v32;
-    v34->z = v32;
+    target = &steamPos;
+    *target = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    camYz = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    camZz = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    camAxisZ.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    camAxisZ.y = camYz;
+    camAxisZ.z = camZz;
+    camXz = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    camYx = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    camXx = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    camZy = NNS_G3dGlb.mCameraMtx.mRows[2].y;
+    camXy = NNS_G3dGlb.mCameraMtx.mRows[1].y;
+    camZx = NNS_G3dGlb.mCameraMtx.mRows[0].y;
+    AddScaledVec3(-0x2000, &camAxisZ, target, &gBath->mUnk_84->mPos);
+    steam = gBath->mUnk_84;
+    steam->mModelMtx.mRows[0].x = camXx;
+    steamMtx = &steam->mModelMtx;
+    steamMtx->mRows[0].y = camYx;
+    steamMtx->mRows[0].z = camXz;
+    steamMtx->mRows[1].x = camZx;
+    steamMtx->mRows[1].y = camXy;
+    steamMtx->mRows[1].z = camZy;
+    steamMtx->mRows[2].x = camAxisZ.x;
+    steamMtx->mRows[2].y = camAxisZ.y;
+    steamMtx->mRows[2].z = camAxisZ.z;
+    view = func_020a5fcc();
+    aspect = FX_Div(view->mUnk_00.mFovSin, func_020a5fcc()->mUnk_00.mFovCos);
+    scaledAspect = (s64) aspect * 0xd72;
+    scale = (scaledAspect + 0x800) >> 12;
+    steamModel = gBath->mUnk_84;
+    steamModel->mScale.x = scale;
+    scaleVec = &steamModel->mScale;
+    scaleVec->y = scale;
+    scaleVec->z = scale;
 }
 
-struct Unkov005_02165fa4 *func_ov005_02162308(void) {
-    struct Unkov005_02165fa4 *v1;
+struct Unkov005_02165fa4 *GetBathRootNode(void) {
+    struct Unkov005_02165fa4 *bathWork;
 
-    v1 = data_ov005_02165fa4;
-    return v1 ? (struct Unkov005_02165fa4 *) &v1->mUnk_00 : v1;
+    bathWork = gBath;
+    return bathWork ? (struct Unkov005_02165fa4 *) &bathWork->mUnk_00 : bathWork;
 }
 
-void func_ov005_02161dec(void *a0, s32 a1, Vec3 *a2) {
-    s32 v1;
-    MtxFx43 b0;
-    Vec3 b48;
-    MtxFx43 b60;
-    Vec3 b108;
-    MtxFx43 b120;
-    Vec3 b168;
-    MtxFx43 b180;
-    Vec3 b228;
-    MtxFx43 b240;
-    Vec3 b288;
-    MtxFx43 b300;
-    Vec3 b348;
-    Vec3 b360;
-    Vec3 b372;
-    MtxFx43 b384;
-    Vec3 b432;
-    Vec3 b444;
-    Vec3 b456;
+void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
+    s32 dogSize;
+    MtxFx43 boneMtx0;
+    Vec3 boneAxis0;
+    MtxFx43 boneMtx1;
+    Vec3 boneAxis1;
+    MtxFx43 headMtx4;
+    Vec3 headAxis4;
+    MtxFx43 headMtx5;
+    Vec3 headAxis5;
+    MtxFx43 headMtx6;
+    Vec3 offset;
+    MtxFx43 headMtx2;
+    Vec3 sideAxis2;
+    Vec3 upAxis2;
+    Vec3 frontAxis2;
+    MtxFx43 headMtx3;
+    Vec3 sideAxis3;
+    Vec3 upAxis3;
+    Vec3 frontAxis3;
 
-    switch (a1) {
+    switch (emitterPoint) {
         case 0:
-            v1 = func_02028120(a0);
-            func_020271a8(a0, &b0, 0xb);
-            SetVec3_inline(a2, b0.mRows[3].x, b0.mRows[3].y, b0.mRows[3].z);
-            b48.x = b0.mRows[0].x;
-            b48.y = b0.mRows[0].y;
-            b48.z = b0.mRows[0].z;
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eb4, v1), &b48, a2, a2);
+            dogSize = func_02028120(dog);
+            func_020271a8(dog, &boneMtx0, 0xb);
+            SetVec3_inline(outPos, boneMtx0.mRows[3].x, boneMtx0.mRows[3].y, boneMtx0.mRows[3].z);
+            boneAxis0.x = boneMtx0.mRows[0].x;
+            boneAxis0.y = boneMtx0.mRows[0].y;
+            boneAxis0.z = boneMtx0.mRows[0].z;
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint0Offset, dogSize), &boneAxis0, outPos, outPos);
             return;
         case 1:
-            v1 = func_02028120(a0);
-            func_020271a8(a0, &b60, 0xb);
-            SetVec3_inline(a2, b60.mRows[3].x, b60.mRows[3].y, b60.mRows[3].z);
-            b108.x = b60.mRows[0].x;
-            b108.y = b60.mRows[0].y;
-            b108.z = b60.mRows[0].z;
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eb0, v1), &b108, a2, a2);
+            dogSize = func_02028120(dog);
+            func_020271a8(dog, &boneMtx1, 0xb);
+            SetVec3_inline(outPos, boneMtx1.mRows[3].x, boneMtx1.mRows[3].y, boneMtx1.mRows[3].z);
+            boneAxis1.x = boneMtx1.mRows[0].x;
+            boneAxis1.y = boneMtx1.mRows[0].y;
+            boneAxis1.z = boneMtx1.mRows[0].z;
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint1Offset, dogSize), &boneAxis1, outPos, outPos);
             return;
         case 2:
-            v1 = func_02028120(a0);
-            func_0202755c(a0, &b300);
-            b348.x = b300.mRows[0].x;
-            b348.y = b300.mRows[0].y;
-            b348.z = b300.mRows[0].z;
-            b360.x = b300.mRows[1].x;
-            b360.y = b300.mRows[1].y;
-            b360.z = b300.mRows[1].z;
-            b372.x = b300.mRows[2].x;
-            b372.y = b300.mRows[2].y;
-            b372.z = b300.mRows[2].z;
-            func_020275cc(a0, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea8, v1), &b348, a2, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b360, a2, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b372, a2, a2);
+            dogSize = func_02028120(dog);
+            func_0202755c(dog, &headMtx2);
+            sideAxis2.x = headMtx2.mRows[0].x;
+            sideAxis2.y = headMtx2.mRows[0].y;
+            sideAxis2.z = headMtx2.mRows[0].z;
+            upAxis2.x = headMtx2.mRows[1].x;
+            upAxis2.y = headMtx2.mRows[1].y;
+            upAxis2.z = headMtx2.mRows[1].z;
+            frontAxis2.x = headMtx2.mRows[2].x;
+            frontAxis2.y = headMtx2.mRows[2].y;
+            frontAxis2.z = headMtx2.mRows[2].z;
+            func_020275cc(dog, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetX, dogSize), &sideAxis2, outPos, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetY, dogSize), &upAxis2, outPos, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetZ, dogSize), &frontAxis2, outPos, outPos);
             return;
         case 3:
-            v1 = func_02028120(a0);
-            func_0202755c(a0, &b384);
-            b432.x = b384.mRows[0].x;
-            b432.y = b384.mRows[0].y;
-            b432.z = b384.mRows[0].z;
-            b444.x = b384.mRows[1].x;
-            b444.y = b384.mRows[1].y;
-            b444.z = b384.mRows[1].z;
-            b456.x = b384.mRows[2].x;
-            b456.y = b384.mRows[2].y;
-            b456.z = b384.mRows[2].z;
-            func_020275cc(a0, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(-data_ov005_02165ea8, v1), &b432, a2, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea4, v1), &b444, a2, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165ea0, v1), &b456, a2, a2);
+            dogSize = func_02028120(dog);
+            func_0202755c(dog, &headMtx3);
+            sideAxis3.x = headMtx3.mRows[0].x;
+            sideAxis3.y = headMtx3.mRows[0].y;
+            sideAxis3.z = headMtx3.mRows[0].z;
+            upAxis3.x = headMtx3.mRows[1].x;
+            upAxis3.y = headMtx3.mRows[1].y;
+            upAxis3.z = headMtx3.mRows[1].z;
+            frontAxis3.x = headMtx3.mRows[2].x;
+            frontAxis3.y = headMtx3.mRows[2].y;
+            frontAxis3.z = headMtx3.mRows[2].z;
+            func_020275cc(dog, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(-gBathSideOffsetX, dogSize), &sideAxis3, outPos, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetY, dogSize), &upAxis3, outPos, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathSideOffsetZ, dogSize), &frontAxis3, outPos, outPos);
             return;
         case 4:
-            v1 = func_02028120(a0);
-            func_0202755c(a0, &b120);
-            b168.x = b120.mRows[1].x;
-            b168.y = b120.mRows[1].y;
-            b168.z = b120.mRows[1].z;
-            func_020275a4(a0, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b168, a2, a2);
+            dogSize = func_02028120(dog);
+            func_0202755c(dog, &headMtx4);
+            headAxis4.x = headMtx4.mRows[1].x;
+            headAxis4.y = headMtx4.mRows[1].y;
+            headAxis4.z = headMtx4.mRows[1].z;
+            func_020275a4(dog, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint4Offset, dogSize), &headAxis4, outPos, outPos);
             return;
         case 5:
-            v1 = func_02028120(a0);
-            func_0202755c(a0, &b180);
-            b228.x = b180.mRows[1].x;
-            b228.y = b180.mRows[1].y;
-            b228.z = b180.mRows[1].z;
-            func_02027590(a0, a2);
-            AddScaledVec3(MUL_FIXED12_ROUNDED(data_ov005_02165eac, v1), &b228, a2, a2);
+            dogSize = func_02028120(dog);
+            func_0202755c(dog, &headMtx5);
+            headAxis5.x = headMtx5.mRows[1].x;
+            headAxis5.y = headMtx5.mRows[1].y;
+            headAxis5.z = headMtx5.mRows[1].z;
+            func_02027590(dog, outPos);
+            AddScaledVec3(MUL_FIXED12_ROUNDED(gBathPoint4Offset, dogSize), &headAxis5, outPos, outPos);
             return;
         case 6:
-            v1 = func_02028120(a0);
-            func_0202755c(a0, &b240);
-            func_020275e0(a0, &b288);
-            b240.mRows[3].x = b288.x;
-            b240.mRows[3].y = b288.y;
-            b240.mRows[3].z = b288.z;
-            b288 = data_ov005_02165d40[func_02028108(a0)];
-            b288.x = MUL_FIXED12_ROUNDED(b288.x, v1);
-            b288.y = MUL_FIXED12_ROUNDED(b288.y, v1);
-            b288.z = MUL_FIXED12_ROUNDED(b288.z, v1);
-            TransformPoint(&b288, &b240, a2);
+            dogSize = func_02028120(dog);
+            func_0202755c(dog, &headMtx6);
+            func_020275e0(dog, &offset);
+            headMtx6.mRows[3].x = offset.x;
+            headMtx6.mRows[3].y = offset.y;
+            headMtx6.mRows[3].z = offset.z;
+            offset = gBathPoint6Offsets[func_02028108(dog)];
+            offset.x = MUL_FIXED12_ROUNDED(offset.x, dogSize);
+            offset.y = MUL_FIXED12_ROUNDED(offset.y, dogSize);
+            offset.z = MUL_FIXED12_ROUNDED(offset.z, dogSize);
+            TransformPoint(&offset, &headMtx6, outPos);
             return;
         default:
             return;
     }
 }
 
-void func_ov005_02161c68(void *a0, Vec3 *a1, s32 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    Vec3 *v11;
-    s32 v12;
-    Vec3 *v13;
-    s32 v14;
-    Vec3 *v15;
-    s32 v16;
-    s32 v17;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    MtxFx43 b36;
-    Vec3 b84;
-    Vec3 b96;
-    Vec3 b108;
+void GetBathPart5Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
+    s32 dogSize;
+    s32 rowXy;
+    s32 rowXz;
+    s32 rowYx;
+    s32 rowYy;
+    s32 rowYz;
+    s32 rowZx;
+    s32 rowZy;
+    s32 rowZz;
+    s32 scaleX;
+    Vec3 *offsetX;
+    s32 scaleY;
+    Vec3 *offsetY;
+    s32 scaleZ;
+    Vec3 *offsetZ;
+    s32 radiusScale;
+    s32 sizeNow;
+    Vec3 endPos;
+    Vec3 startPos;
+    Vec3 along;
+    MtxFx43 dogMtx;
+    Vec3 sideAxis;
+    Vec3 upAxis;
+    Vec3 frontAxis;
 
-    v1 = func_02028120(a0);
-    func_0202755c(a0, &b36);
-    v2 = b36.mRows[0].y;
-    b84.x = b36.mRows[0].x;
-    v3 = b36.mRows[0].z;
-    b84.y = v2;
-    v4 = b36.mRows[1].x;
-    b84.z = v3;
-    v5 = b36.mRows[1].y;
-    b96.x = v4;
-    v6 = b36.mRows[1].z;
-    b96.y = v5;
-    v7 = b36.mRows[2].x;
-    b96.z = v6;
-    v8 = b36.mRows[2].y;
-    b108.x = v7;
-    v9 = b36.mRows[2].z;
-    b108.y = v8;
-    b108.z = v9;
-    func_020275cc(a0, &b12);
-    v10 = data_ov005_02165ea8;
-    v11 = &b12;
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
-    v12 = data_ov005_02165ea4;
-    v13 = &b12;
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
-    v14 = data_ov005_02165ea0;
-    v15 = &b12;
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
-    func_020275a4(a0, &b0);
-    VEC_Subtract(&b0, &b12, &b24);
-    AddScaledVec3(0x800, &b24, &b12, a1);
-    v17 = func_02028120(a0);
-    v16 = data_ov005_02165e8c;
-    *a2 = MUL_FIXED12_ROUNDED(v16, v17);
+    dogSize = func_02028120(dog);
+    func_0202755c(dog, &dogMtx);
+    rowXy = dogMtx.mRows[0].y;
+    sideAxis.x = dogMtx.mRows[0].x;
+    rowXz = dogMtx.mRows[0].z;
+    sideAxis.y = rowXy;
+    rowYx = dogMtx.mRows[1].x;
+    sideAxis.z = rowXz;
+    rowYy = dogMtx.mRows[1].y;
+    upAxis.x = rowYx;
+    rowYz = dogMtx.mRows[1].z;
+    upAxis.y = rowYy;
+    rowZx = dogMtx.mRows[2].x;
+    upAxis.z = rowYz;
+    rowZy = dogMtx.mRows[2].y;
+    frontAxis.x = rowZx;
+    rowZz = dogMtx.mRows[2].z;
+    frontAxis.y = rowZy;
+    frontAxis.z = rowZz;
+    func_020275cc(dog, &startPos);
+    scaleX = gBathSideOffsetX;
+    offsetX = &startPos;
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleX, dogSize), &sideAxis, offsetX, offsetX);
+    scaleY = gBathSideOffsetY;
+    offsetY = &startPos;
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleY, dogSize), &upAxis, offsetY, offsetY);
+    scaleZ = gBathSideOffsetZ;
+    offsetZ = &startPos;
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleZ, dogSize), &frontAxis, offsetZ, offsetZ);
+    func_020275a4(dog, &endPos);
+    VEC_Subtract(&endPos, &startPos, &along);
+    AddScaledVec3(0x800, &along, &startPos, outPos);
+    sizeNow = func_02028120(dog);
+    radiusScale = gBathPart5RadiusScale;
+    *outRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeNow);
 }
 
-void func_ov005_02161ae0(void *a0, Vec3 *a1, s32 *a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    Vec3 *v11;
-    s32 v12;
-    Vec3 *v13;
-    s32 v14;
-    Vec3 *v15;
-    s32 v16;
-    s32 v17;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    MtxFx43 b36;
-    Vec3 b84;
-    Vec3 b96;
-    Vec3 b108;
+void GetBathPart6Sphere(void *dog, Vec3 *outPos, s32 *outRadius) {
+    s32 dogSize;
+    s32 rowXy;
+    s32 rowXz;
+    s32 rowYx;
+    s32 rowYy;
+    s32 rowYz;
+    s32 rowZx;
+    s32 rowZy;
+    s32 rowZz;
+    s32 scaleX;
+    Vec3 *offsetX;
+    s32 scaleY;
+    Vec3 *offsetY;
+    s32 scaleZ;
+    Vec3 *offsetZ;
+    s32 radiusScale;
+    s32 sizeNow;
+    Vec3 endPos;
+    Vec3 startPos;
+    Vec3 along;
+    MtxFx43 dogMtx;
+    Vec3 sideAxis;
+    Vec3 upAxis;
+    Vec3 frontAxis;
 
-    v1 = func_02028120(a0);
-    func_0202755c(a0, &b36);
-    v2 = b36.mRows[0].y;
-    b84.x = b36.mRows[0].x;
-    v3 = b36.mRows[0].z;
-    b84.y = v2;
-    v4 = b36.mRows[1].x;
-    b84.z = v3;
-    v5 = b36.mRows[1].y;
-    b96.x = v4;
-    v6 = b36.mRows[1].z;
-    b96.y = v5;
-    v7 = b36.mRows[2].x;
-    b96.z = v6;
-    v8 = b36.mRows[2].y;
-    b108.x = v7;
-    v9 = b36.mRows[2].z;
-    b108.y = v8;
-    b108.z = v9;
-    func_020275cc(a0, &b12);
-    v10 = -data_ov005_02165ea8;
-    v11 = &b12;
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v10, v1), &b84, v11, v11);
-    v12 = data_ov005_02165ea4;
-    v13 = &b12;
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v12, v1), &b96, v13, v13);
-    v14 = data_ov005_02165ea0;
-    v15 = &b12;
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v14, v1), &b108, v15, v15);
-    func_02027590(a0, &b0);
-    VEC_Subtract(&b0, &b12, &b24);
-    AddScaledVec3(0x800, &b24, &b12, a1);
-    v17 = func_02028120(a0);
-    v16 = data_ov005_02165e8c;
-    *a2 = MUL_FIXED12_ROUNDED(v16, v17);
+    dogSize = func_02028120(dog);
+    func_0202755c(dog, &dogMtx);
+    rowXy = dogMtx.mRows[0].y;
+    sideAxis.x = dogMtx.mRows[0].x;
+    rowXz = dogMtx.mRows[0].z;
+    sideAxis.y = rowXy;
+    rowYx = dogMtx.mRows[1].x;
+    sideAxis.z = rowXz;
+    rowYy = dogMtx.mRows[1].y;
+    upAxis.x = rowYx;
+    rowYz = dogMtx.mRows[1].z;
+    upAxis.y = rowYy;
+    rowZx = dogMtx.mRows[2].x;
+    upAxis.z = rowYz;
+    rowZy = dogMtx.mRows[2].y;
+    frontAxis.x = rowZx;
+    rowZz = dogMtx.mRows[2].z;
+    frontAxis.y = rowZy;
+    frontAxis.z = rowZz;
+    func_020275cc(dog, &startPos);
+    scaleX = -gBathSideOffsetX;
+    offsetX = &startPos;
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleX, dogSize), &sideAxis, offsetX, offsetX);
+    scaleY = gBathSideOffsetY;
+    offsetY = &startPos;
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleY, dogSize), &upAxis, offsetY, offsetY);
+    scaleZ = gBathSideOffsetZ;
+    offsetZ = &startPos;
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleZ, dogSize), &frontAxis, offsetZ, offsetZ);
+    func_02027590(dog, &endPos);
+    VEC_Subtract(&endPos, &startPos, &along);
+    AddScaledVec3(0x800, &along, &startPos, outPos);
+    sizeNow = func_02028120(dog);
+    radiusScale = gBathPart5RadiusScale;
+    *outRadius = MUL_FIXED12_ROUNDED(radiusScale, sizeNow);
 }
 
-struct Unkov005_02165fa4 *data_ov005_02165fa4;
+struct Unkov005_02165fa4 *gBath;
 
-void func_ov005_02161768(void *a0, s32 a1, Vec3 *a2, s32 *a3) {
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v23;
-    s32 v24;
-    MtxFx43 b0;
-    Vec3 b48;
-    Vec3 b60;
-    Vec3 b72;
-    Vec3 b84;
-    MtxFx43 b96;
-    MtxFx43 b144;
-    Vec3 b192;
-    Vec3 b204;
-    Vec3 b216;
-    MtxFx43 b228;
-    MtxFx43 b276;
-    MtxFx43 b324;
+// Sphere around body part 0..7 of the dog, used to hit test it.
+void GetBathPartSphere(void *dog, s32 part, Vec3 *outPos, s32 *outRadius) {
+    s32 dogSize;
+    s32 frontY;
+    s32 frontZ;
+    s32 offsetScale;
+    s32 startY;
+    s32 startZ;
+    s32 endY;
+    s32 endZ;
+    s32 startY4;
+    s32 startZ4;
+    s32 endY4;
+    s32 endZ4;
+    s32 posZ;
+    s32 posY;
+    MtxFx43 headMtx;
+    Vec3 frontAxis;
+    Vec3 bonePos3;
+    Vec3 bonePos4;
+    Vec3 along3;
+    MtxFx43 boneMtx3;
+    MtxFx43 boneMtx4;
+    Vec3 bonePos7;
+    Vec3 bonePos8;
+    Vec3 along4;
+    MtxFx43 boneMtx7;
+    MtxFx43 boneMtx8;
+    MtxFx43 tailMtx;
 
-    switch (a1) {
+    switch (part) {
         case 0:
-            func_02027608(a0, a2);
-            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e9c, func_02028120(a0));
+            func_02027608(dog, outPos);
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart0RadiusScale, func_02028120(dog));
             return;
         case 1:
-            func_020275e0(a0, a2);
-            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e98, func_02028120(a0));
+            func_020275e0(dog, outPos);
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart1RadiusScale, func_02028120(dog));
             return;
         case 2:
-            v5 = func_02028120(a0);
-            func_0202755c(a0, &b0);
-            v6 = b0.mRows[2].y;
-            b48.x = b0.mRows[2].x;
-            v7 = b0.mRows[2].z;
-            b48.y = v6;
-            b48.z = v7;
-            func_020275cc(a0, a2);
-            v8 = data_ov005_02165e84;
-            AddScaledVec3(MUL_FIXED12_ROUNDED(v8, v5), &b48, a2, a2);
-            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e94, func_02028120(a0));
+            dogSize = func_02028120(dog);
+            func_0202755c(dog, &headMtx);
+            frontY = headMtx.mRows[2].y;
+            frontAxis.x = headMtx.mRows[2].x;
+            frontZ = headMtx.mRows[2].z;
+            frontAxis.y = frontY;
+            frontAxis.z = frontZ;
+            func_020275cc(dog, outPos);
+            offsetScale = gBathPart2OffsetScale;
+            AddScaledVec3(MUL_FIXED12_ROUNDED(offsetScale, dogSize), &frontAxis, outPos, outPos);
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart2RadiusScale, func_02028120(dog));
             return;
         case 3:
-            func_020271a8(a0, &b96, 3);
-            v11 = b96.mRows[3].y;
-            v12 = b96.mRows[3].z;
-            b60.x = b96.mRows[3].x;
-            b60.y = v11;
-            b60.z = v12;
-            func_020271a8(a0, &b144, 4);
-            v13 = b144.mRows[3].y;
-            v14 = b144.mRows[3].z;
-            b72.x = b144.mRows[3].x;
-            b72.y = v13;
-            b72.z = v14;
-            VEC_Subtract(&b72, &b60, &b84);
-            AddScaledVec3(0x800, &b84, &b60, a2);
-            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e90, func_02028120(a0));
+            func_020271a8(dog, &boneMtx3, 3);
+            startY = boneMtx3.mRows[3].y;
+            startZ = boneMtx3.mRows[3].z;
+            bonePos3.x = boneMtx3.mRows[3].x;
+            bonePos3.y = startY;
+            bonePos3.z = startZ;
+            func_020271a8(dog, &boneMtx4, 4);
+            endY = boneMtx4.mRows[3].y;
+            endZ = boneMtx4.mRows[3].z;
+            bonePos4.x = boneMtx4.mRows[3].x;
+            bonePos4.y = endY;
+            bonePos4.z = endZ;
+            VEC_Subtract(&bonePos4, &bonePos3, &along3);
+            AddScaledVec3(0x800, &along3, &bonePos3, outPos);
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart3RadiusScale, func_02028120(dog));
             return;
         case 4:
-            func_020271a8(a0, &b228, 7);
-            v17 = b228.mRows[3].y;
-            v18 = b228.mRows[3].z;
-            b192.x = b228.mRows[3].x;
-            b192.y = v17;
-            b192.z = v18;
-            func_020271a8(a0, &b276, 8);
-            v19 = b276.mRows[3].y;
-            v20 = b276.mRows[3].z;
-            b204.x = b276.mRows[3].x;
-            b204.y = v19;
-            b204.z = v20;
-            VEC_Subtract(&b204, &b192, &b216);
-            AddScaledVec3(0x800, &b216, &b192, a2);
-            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e90, func_02028120(a0));
+            func_020271a8(dog, &boneMtx7, 7);
+            startY4 = boneMtx7.mRows[3].y;
+            startZ4 = boneMtx7.mRows[3].z;
+            bonePos7.x = boneMtx7.mRows[3].x;
+            bonePos7.y = startY4;
+            bonePos7.z = startZ4;
+            func_020271a8(dog, &boneMtx8, 8);
+            endY4 = boneMtx8.mRows[3].y;
+            endZ4 = boneMtx8.mRows[3].z;
+            bonePos8.x = boneMtx8.mRows[3].x;
+            bonePos8.y = endY4;
+            bonePos8.z = endZ4;
+            VEC_Subtract(&bonePos8, &bonePos7, &along4);
+            AddScaledVec3(0x800, &along4, &bonePos7, outPos);
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart3RadiusScale, func_02028120(dog));
             return;
         case 5:
-            func_ov005_02161c68(a0, a2, a3);
+            GetBathPart5Sphere(dog, outPos, outRadius);
             return;
         case 6:
-            func_ov005_02161ae0(a0, a2, a3);
+            GetBathPart6Sphere(dog, outPos, outRadius);
             return;
         case 7:
-            if (func_02027418(a0) == 2) {
-                func_020271a8(a0, &b324, 0x1c);
+            if (func_02027418(dog) == 2) {
+                func_020271a8(dog, &tailMtx, 0x1c);
             } else {
-                func_020271a8(a0, &b324, 0x1b);
+                func_020271a8(dog, &tailMtx, 0x1b);
             }
-            v23 = b324.mRows[3].z;
-            v24 = b324.mRows[3].y;
-            a2->x = b324.mRows[3].x;
-            a2->y = v24;
-            a2->z = v23;
-            *a3 = MUL_FIXED12_ROUNDED(data_ov005_02165e88, func_02028120(a0));
+            posZ = tailMtx.mRows[3].z;
+            posY = tailMtx.mRows[3].y;
+            outPos->x = tailMtx.mRows[3].x;
+            outPos->y = posY;
+            outPos->z = posZ;
+            *outRadius = MUL_FIXED12_ROUNDED(gBathPart7RadiusScale, func_02028120(dog));
             return;
         default:
             return;
     }
 }
 
-void func_ov005_021616d0(s32 *a0) {
-    s16 v1;
-    s16 v2;
+void CreateBathEmitterData(s32 *heap) {
+    s16 i;
+    s16 j;
 
-    gBathEmitters = func_020038a8(a0, 0x84);
-    for (v1 = 0; v1 < 0xb; v1++) {
-        (&gBathEmitters->mEmitter42)[v1] = 0;
+    gBathEmitters = func_020038a8(heap, 0x84);
+    for (i = 0; i < 0xb; i++) {
+        (&gBathEmitters->mEmitter42)[i] = NULL;
     }
-    for (v2 = 0; v2 < 4; v2++) {
-        (&gBathEmitters->mEmitter36)[v2] = 0;
+    for (j = 0; j < 4; j++) {
+        (&gBathEmitters->mEmitter36)[j] = NULL;
     }
-    gBathEmitters->mEmitter55 = 0;
-    gBathEmitters->mEmitter56 = 0;
-    gBathEmitters->mEmitter57 = 0;
+    gBathEmitters->mEmitter55 = NULL;
+    gBathEmitters->mEmitter56 = NULL;
+    gBathEmitters->mEmitter57 = NULL;
     gBathEmitters->mRinsedPartMask = 0;
 }
 
-void func_ov005_0216165c(struct Unk02081174 *a0) {
-    struct BathEmitters *v1;
-    Vec3 *v2;
+void UpdateBathEmitter52(struct Unk02081174 *emitter) {
+    struct BathEmitters *bathEmitters;
+    Vec3 *dropPos;
 
-    v1 = gBathEmitters;
-    v2 = &v1->mEmitter52Pos;
-    a0->mUnk_20.x = v1->mEmitter52Pos.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = v2->y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = v2->z + a0->mUnk_18->mHeader->mPositionOffset.z;
-    a0->mUnk_54 = gBathEmitters->mParticleScale;
-    a0->mUnk_5a = gBathEmitters->mEmitter52Color;
+    bathEmitters = gBathEmitters;
+    dropPos = &bathEmitters->mEmitter52Pos;
+    emitter->mUnk_20.x = bathEmitters->mEmitter52Pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    emitter->mUnk_20.y = dropPos->y + emitter->mUnk_18->mHeader->mPositionOffset.y;
+    emitter->mUnk_20.z = dropPos->z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mUnk_54 = gBathEmitters->mParticleScale;
+    emitter->mUnk_5a = gBathEmitters->mEmitter52Color;
 }
 
-void func_ov005_02161530(struct Unk02081174 *a0, s32 a1) {
-    ParticleInstance *v2;
-    s32 v1;
-    ParticleInstance *v3;
-    struct BathEmitters *v4;
-    ParticleInstance *v5;
-    Vec3 *v6;
-    struct BathEmitters *v7;
-    struct Unk02111fc4 *v8;
-    struct Unk0215a070 *v9;
+void DropBathParticle(struct Unk02081174 *emitter, s32 part) {
+    ParticleInstance *particle;
+    s32 count;
+    ParticleInstance *next;
+    struct BathEmitters *bathEmitters;
+    ParticleInstance *prev;
+    Vec3 *dropPos;
+    struct BathEmitters *colorWork;
+    struct Unk02111fc4 *particleSys;
+    struct Unk0215a070 *splMgr;
 
-    v1 = 1;
-    if (!a0) {
+    count = 1;
+    if (!emitter) {
         return;
     }
     if ((s32) rand() < 0x5998) {
         return;
     }
-    v2 = a0->mUnk_08.mFront;
-    if (!v2) {
+    particle = emitter->mUnk_08.mFront;
+    if (!particle) {
         return;
     }
-    for (v3 = v2->mNext; v3; v3 = v3->mNext) {
-        v2 = v3;
+    for (next = particle->mNext; next; next = next->mNext) {
+        particle = next;
     }
-    while (v1 > 0 && v2) {
-        v4 = gBathEmitters;
-        v5 = v2->mPrev;
-        v4->mEmitter52Pos.x = v2->mEmitterPosition.x + v2->mOffset.x;
-        v6 = &v4->mEmitter52Pos;
-        v6->y = v2->mEmitterPosition.y + v2->mOffset.y;
-        v6->z = v2->mEmitterPosition.z + v2->mOffset.z;
-        v7 = gBathEmitters;
-        v7->mEmitter52Color = v7->mPartColors[a1];
-        v8 = data_0215a070;
-        v9 = v8 ? v8->mUnk_00 : 0;
-        func_02081208(v9, 0x34, func_ov005_0216165c);
-        v1--;
-        v2->mAge = v2->mLife;
-        v2 = v5;
+    while (count > 0 && particle) {
+        bathEmitters = gBathEmitters;
+        prev = particle->mPrev;
+        bathEmitters->mEmitter52Pos.x = particle->mEmitterPosition.x + particle->mOffset.x;
+        dropPos = &bathEmitters->mEmitter52Pos;
+        dropPos->y = particle->mEmitterPosition.y + particle->mOffset.y;
+        dropPos->z = particle->mEmitterPosition.z + particle->mOffset.z;
+        colorWork = gBathEmitters;
+        colorWork->mEmitter52Color = colorWork->mPartColors[part];
+        particleSys = data_0215a070;
+        splMgr = particleSys ? particleSys->mUnk_00 : NULL;
+        func_02081208(splMgr, 0x34, UpdateBathEmitter52);
+        count--;
+        particle->mAge = particle->mLife;
+        particle = prev;
     }
 }
 
-void func_ov005_02161394(void) {
-    s16 v1;
-    struct BathEmitters *v2;
-    s32 v3;
-    s32 *v6;
-    s32 v7;
+void UpdateBathRinse(void) {
+    s16 i;
+    struct BathEmitters *bathEmitters;
+    s32 hasSound;
+    s32 *level;
+    s32 lowered;
 
     func_01ffdb08(gBathEmitters->mDogIndex);
-    for (v1 = 0; v1 < 6; v1++) {
-        v2 = gBathEmitters;
-        if ((v2->mRinsedPartMask & (1 << v1)) != 0) {
-            switch (v1) {
+    for (i = 0; i < 6; i++) {
+        bathEmitters = gBathEmitters;
+        if ((bathEmitters->mRinsedPartMask & (1 << i)) != 0) {
+            switch (i) {
                 case 0:
-                    func_ov005_02161530(v2->mEmitter42, v1);
-                    func_ov005_02161530(gBathEmitters->mEmitter21, v1);
-                    func_ov005_02161530(gBathEmitters->mEmitter22, v1);
+                    DropBathParticle(bathEmitters->mEmitter42, i);
+                    DropBathParticle(gBathEmitters->mEmitter21, i);
+                    DropBathParticle(gBathEmitters->mEmitter22, i);
                     break;
                 case 1:
-                    func_ov005_02161530(v2->mEmitter43Part1, v1);
+                    DropBathParticle(bathEmitters->mEmitter43Part1, i);
                     break;
                 case 2:
-                    func_ov005_02161530(v2->mEmitter43Part2, v1);
+                    DropBathParticle(bathEmitters->mEmitter43Part2, i);
                     break;
                 case 3:
-                    func_ov005_02161530(v2->mEmitter23, v1);
-                    func_ov005_02161530(gBathEmitters->mEmitter24, v1);
+                    DropBathParticle(bathEmitters->mEmitter23, i);
+                    DropBathParticle(gBathEmitters->mEmitter24, i);
                     break;
                 case 4:
-                    func_ov005_02161530(v2->mEmitter25, v1);
-                    func_ov005_02161530(gBathEmitters->mEmitter26, v1);
+                    DropBathParticle(bathEmitters->mEmitter25, i);
+                    DropBathParticle(gBathEmitters->mEmitter26, i);
                     break;
                 case 5:
-                    func_ov005_02161530(v2->mEmitter44, v1);
-                    func_ov005_02161530(gBathEmitters->mEmitter45, v1);
+                    DropBathParticle(bathEmitters->mEmitter44, i);
+                    DropBathParticle(gBathEmitters->mEmitter45, i);
                     break;
             }
         }
     }
-    v3 = 0;
-    for (v1 = 0; v1 < 4; v1++) {
-        v6 = &(&gBathEmitters->mEmitter36Level)[v1];
-        v7 = *v6 - 0xe;
-        if (v7 < 0) {
-            v7 = 0;
+    hasSound = 0;
+    for (i = 0; i < 4; i++) {
+        level = &(&gBathEmitters->mEmitter36Level)[i];
+        lowered = *level - 0xe;
+        if (lowered < 0) {
+            lowered = 0;
         }
-        *v6 = v7;
-        if (*v6 > 0) {
-            v3 = 1;
+        *level = lowered;
+        if (*level > 0) {
+            hasSound = 1;
         }
     }
-    if (v3 != 0) {
+    if (hasSound != 0) {
         func_0208f2a4(0);
     }
     gBathEmitters->mRinsedPartMask = 0;
 }
 
-void func_ov005_02161220(struct Unk02081174 *a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    MtxFx43 b36;
-    Vec3 b84;
+void UpdateBathEmitter42(struct Unk02081174 *emitter) {
+    void *dog;
+    s32 axisY;
+    s32 axisZ;
+    s32 dogSize;
+    s32 sizeForEnd;
+    s32 sizeForStart;
+    s32 sizeForRadius;
+    s32 radiusScale;
+    Vec3 basePos;
+    Vec3 endPos;
+    Vec3 startPos;
+    MtxFx43 dogMtx;
+    Vec3 frontAxis;
 
-    v1 = func_01ffdb08(gBathEmitters->mDogIndex);
-    func_ov005_02161dec(v1, 6, &b0);
-    func_0202755c(v1, &b36);
-    v2 = b36.mRows[2].y;
-    b84.x = b36.mRows[2].x;
-    v3 = b36.mRows[2].z;
-    b84.y = v2;
-    b84.z = v3;
-    v4 = func_02028120(v1);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
-    func_02027608(v1, &b24);
-    v5 = func_02028120(v1);
-    b12.z += MUL_FIXED12_ROUNDED(v5, 0x800);
-    v6 = func_02028120(v1);
-    b24.z += MUL_FIXED12_ROUNDED(v6, 0x800);
-    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
-    v7 = func_02028120(v1);
-    v8 = data_ov005_02165ce8[func_02028108(v1)];
-    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v8, v7);
-    a0->mUnk_54 = gBathEmitters->mParticleScale;
+    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    GetBathEmitterPoint(dog, 6, &basePos);
+    func_0202755c(dog, &dogMtx);
+    axisY = dogMtx.mRows[2].y;
+    frontAxis.x = dogMtx.mRows[2].x;
+    axisZ = dogMtx.mRows[2].z;
+    frontAxis.y = axisY;
+    frontAxis.z = axisZ;
+    dogSize = func_02028120(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(dogSize, 0x800), &frontAxis, &basePos, &endPos);
+    func_02027608(dog, &startPos);
+    sizeForEnd = func_02028120(dog);
+    endPos.z += MUL_FIXED12_ROUNDED(sizeForEnd, 0x800);
+    sizeForStart = func_02028120(dog);
+    startPos.z += MUL_FIXED12_ROUNDED(sizeForStart, 0x800);
+    SPLUtil_SetCylinderEmitterDir(emitter, &endPos, &startPos);
+    sizeForRadius = func_02028120(dog);
+    radiusScale = gBathPoint6RadiusScales[func_02028108(dog)];
+    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
+    emitter->mUnk_54 = gBathEmitters->mParticleScale;
 }
 
-void func_ov005_0216107c(struct Unk02081174 *a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s64 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    MtxFx43 b36;
-    Vec3 b84;
+void UpdateBathEmitter43Part1(struct Unk02081174 *emitter) {
+    void *dog;
+    s32 axisY;
+    s32 axisZ;
+    s32 dogSize;
+    s32 sizeForStart;
+    s64 negSize;
+    s32 sizeForEnd;
+    s32 sizeForStartZ;
+    s32 sizeForRadius;
+    s32 radiusScale;
+    Vec3 basePos;
+    Vec3 endPos;
+    Vec3 startPos;
+    MtxFx43 dogMtx;
+    Vec3 frontAxis;
 
-    v1 = func_01ffdb08(gBathEmitters->mDogIndex);
-    func_ov005_02161dec(v1, 6, &b0);
-    func_0202755c(v1, &b36);
-    v2 = b36.mRows[2].y;
-    b84.x = b36.mRows[2].x;
-    v3 = b36.mRows[2].z;
-    b84.y = v2;
-    b84.z = v3;
-    v4 = func_02028120(v1);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v4, 0x800), &b84, &b0, &b12);
-    v5 = func_02028120(v1);
-    v6 = (1 - (s64) v5);
-    AddScaledVec3((s32) ((v6 << 11) >> 12), &b84, &b0, &b24);
-    v7 = func_02028120(v1);
-    b12.z += MUL_FIXED12_ROUNDED(v7, 0x800);
-    v8 = func_02028120(v1);
-    b24.z += MUL_FIXED12_ROUNDED(v8, 0x800);
-    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
-    v9 = func_02028120(v1);
-    v10 = data_ov005_02165ce8[func_02028108(v1)];
-    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v10, v9);
-    a0->mUnk_54 = gBathEmitters->mParticleScale;
+    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    GetBathEmitterPoint(dog, 6, &basePos);
+    func_0202755c(dog, &dogMtx);
+    axisY = dogMtx.mRows[2].y;
+    frontAxis.x = dogMtx.mRows[2].x;
+    axisZ = dogMtx.mRows[2].z;
+    frontAxis.y = axisY;
+    frontAxis.z = axisZ;
+    dogSize = func_02028120(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(dogSize, 0x800), &frontAxis, &basePos, &endPos);
+    sizeForStart = func_02028120(dog);
+    negSize = (1 - (s64) sizeForStart);
+    AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis, &basePos, &startPos);
+    sizeForEnd = func_02028120(dog);
+    endPos.z += MUL_FIXED12_ROUNDED(sizeForEnd, 0x800);
+    sizeForStartZ = func_02028120(dog);
+    startPos.z += MUL_FIXED12_ROUNDED(sizeForStartZ, 0x800);
+    SPLUtil_SetCylinderEmitterDir(emitter, &endPos, &startPos);
+    sizeForRadius = func_02028120(dog);
+    radiusScale = gBathPoint6RadiusScales[func_02028108(dog)];
+    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
+    emitter->mUnk_54 = gBathEmitters->mParticleScale;
 }
 
-void func_ov005_02160ecc(struct Unk02081174 *a0) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s64 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    MtxFx43 b36;
-    struct Unkov005_02160eccW b84;
+void UpdateBathEmitter43Part2(struct Unk02081174 *emitter) {
+    void *dog;
+    s32 axisY;
+    s32 axisZ;
+    s32 dogSize;
+    s64 negSize;
+    s32 sizeForEnd;
+    s32 sizeForStartZ;
+    s32 sizeForEndZ;
+    s32 sizeForRadius;
+    s32 radiusScale;
+    Vec3 basePos;
+    Vec3 startPos;
+    Vec3 endPos;
+    MtxFx43 dogMtx;
+    struct BathAxisVec frontAxis;
 
-    v1 = func_01ffdb08(gBathEmitters->mDogIndex);
-    func_ov005_02161dec(v1, 6, &b0);
-    func_0202755c(v1, &b36);
-    v2 = b36.mRows[2].y;
-    b84.mUnk_00.x = b36.mRows[2].x;
-    v3 = b36.mRows[2].z;
-    b84.mUnk_00.y = v2;
-    b84.mUnk_00.z = v3;
-    v4 = func_02028120(v1);
-    v5 = (1 - (s64) v4);
-    AddScaledVec3((s32) ((v5 << 11) >> 12), &b84.mUnk_00, &b0, &b12);
-    v6 = func_02028120(v1);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v6, -0x1800), &b84.mUnk_00, &b0, &b24);
-    v7 = func_02028120(v1);
-    b12.z += MUL_FIXED12_ROUNDED(v7, 0x800);
-    v8 = func_02028120(v1);
-    b24.z += MUL_FIXED12_ROUNDED(v8, 0x800);
-    SPLUtil_SetCylinderEmitterDir(a0, &b12, &b24);
-    v9 = func_02028120(v1);
-    v10 = data_ov005_02165ce8[func_02028108(v1)];
-    a0->mUnk_44 = MUL_FIXED12_ROUNDED(v10, v9);
-    a0->mUnk_54 = gBathEmitters->mParticleScale;
+    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    GetBathEmitterPoint(dog, 6, &basePos);
+    func_0202755c(dog, &dogMtx);
+    axisY = dogMtx.mRows[2].y;
+    frontAxis.mAxis.x = dogMtx.mRows[2].x;
+    axisZ = dogMtx.mRows[2].z;
+    frontAxis.mAxis.y = axisY;
+    frontAxis.mAxis.z = axisZ;
+    dogSize = func_02028120(dog);
+    negSize = (1 - (s64) dogSize);
+    AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis.mAxis, &basePos, &startPos);
+    sizeForEnd = func_02028120(dog);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(sizeForEnd, -0x1800), &frontAxis.mAxis, &basePos, &endPos);
+    sizeForStartZ = func_02028120(dog);
+    startPos.z += MUL_FIXED12_ROUNDED(sizeForStartZ, 0x800);
+    sizeForEndZ = func_02028120(dog);
+    endPos.z += MUL_FIXED12_ROUNDED(sizeForEndZ, 0x800);
+    SPLUtil_SetCylinderEmitterDir(emitter, &startPos, &endPos);
+    sizeForRadius = func_02028120(dog);
+    radiusScale = gBathPoint6RadiusScales[func_02028108(dog)];
+    emitter->mUnk_44 = MUL_FIXED12_ROUNDED(radiusScale, sizeForRadius);
+    emitter->mUnk_54 = gBathEmitters->mParticleScale;
 }

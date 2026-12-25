@@ -98,7 +98,7 @@ void InitAgPoint(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
     screen->mUnk_b8 = data_02159e94->mUnk_64;
     screen->mTimeHundredths = data_02159e94->mUnk_68;
-    screen->mUnk_c0 = (s16) func_ov006_021600ec() * (s16) 0x64;
+    screen->mUnk_c0 = (s16) GetAgilityTimeLimit() * (s16) 0x64;
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
     screen->mBgShowTimer = 0;

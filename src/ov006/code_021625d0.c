@@ -34,49 +34,49 @@
 #include "ov006/code_02162b8c.h"
 #include "sin_cos_table.h"
 
-struct Unkov006_02164260 *data_ov006_02164260 = NULL;
+struct AgilityObjects *data_ov006_02164260 = NULL;
 char *data_ov006_02163fd4 = "NAG";
 
 void func_ov006_021627e4(void) {}
 
 void func_ov006_021627a8(void) {
-    ArchiveUnload(data_ov006_02164260->mUnk_28);
-    data_ov006_02164260->mUnk_28 = 0;
+    ArchiveUnload(data_ov006_02164260->mArchive);
+    data_ov006_02164260->mArchive = 0;
     data_ov006_02164260 = 0;
 }
 
 void func_ov006_0216278c(struct DogObject *a0) {
-    func_020ca670(a0, &data_ov006_02164260->mUnk_04);
+    func_020ca670(a0, &data_ov006_02164260->mRootNode);
 }
 
-void func_ov006_02162744(struct Unkov006_02160774_109 *a0) {
+void func_ov006_02162744(struct AgilityObstacle *a0) {
     func_020ca530(&a0->mUnk_00, 0xff);
-    a0->mUnk_28 = 0;
+    a0->mUpdateCallback = 0;
     func_020ca4b0(&a0->mUnk_00, func_ov006_02162718);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &a0->mUnk_00);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &a0->mUnk_00);
 }
 
-void func_ov006_02162718(struct Unkov006_02160774_109 *a0) {
+void func_ov006_02162718(struct AgilityObstacle *a0) {
     s32 (*v1)();
 
-    v1 = a0->mUnk_28;
+    v1 = a0->mUpdateCallback;
     if (v1 == 0) {
         return;
     }
     v1(a0);
 }
 
-void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2) {
+void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct Unkov006_02160774W *a2) {
     struct ModelObject **v1;
     s32 v4;
     char b0[64];
 
     func_ov006_02162744(a0);
-    a0->mUnk_28 = (s32(*)()) func_ov006_021625cc;
+    a0->mUpdateCallback = (s32(*)()) NopUpdateAgilityTunnel;
     a0->mUnk_1c = 0;
-    a0->mUnk_20 = a2;
-    a0->mUnk_2c = func_020038a8(a1, 4);
-    v1 = a0->mUnk_2c;
+    a0->mPlacement = a2;
+    a0->mWork = func_020038a8(a1, 4);
+    v1 = a0->mWork;
     if (!v1) {
         return;
     }
@@ -85,7 +85,7 @@ void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     func_020ca750(*v1, 0x39ce);
     func_020ca78c(*v1, 0x7fff);
     func_020ca73c(*v1, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &(*v1)->mNode);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &(*v1)->mNode);
     (*v1)->mPos = a2->mUnk_08;
     (*v1)->mScale = a2->mUnk_14;
     v4 = a2->mUnk_04 >> 4 << 1;

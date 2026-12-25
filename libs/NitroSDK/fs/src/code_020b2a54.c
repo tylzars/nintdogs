@@ -959,7 +959,7 @@ void func_020b34c8(struct Unk020b8774B *a0, s32 a1) {
 
     v1 = func_01ffdb08(a1);
     if (v1 != 0) {
-        func_ov006_0216018c(&b0);
+        GetAgilityTouchPos(&b0);
         func_020b2a54(v1, &b12);
         VEC_Subtract(&b0, &b12, &b24);
         func_020c2c3c(&b24, 0x1e000);
@@ -981,7 +981,7 @@ void func_020b33ac(struct Unk020b8774B *a0, s32 a1) {
     s32 v2;
     s32 v3;
 
-    v1 = func_ov006_021601ac();
+    v1 = GetAgilityStartedKind();
     switch (v1) {
         case 1:
         case 2:

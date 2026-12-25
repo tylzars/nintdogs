@@ -42,284 +42,285 @@
 #include "ov005/code_02163474.h"
 #include "code_020852e0.h"
 
-const u8 data_ov005_02165e48[16] = "shwater_in";
-const u8 data_ov005_02165e58[16] = "shwater_out";
-s32 data_ov005_02165f38 = 0x3000;
-s32 data_ov005_02165f4c = 0x1000;
-s32 data_ov005_02165f48 = 0x99a;
-s32 data_ov005_02165f44 = 0x5000;
-s32 data_ov005_02165f40 = 0xf000;
-s32 data_ov005_02165f3c = 0x4cd;
-u8 data_ov005_02165f5c[] = "%s:shower_a.nsbta";
+const u8 gShowerWaterInName[16] = "shwater_in";
+const u8 gShowerWaterOutName[16] = "shwater_out";
+s32 gShowerPlaneOffset = 0x3000;
+s32 gShowerSplashOffset = 0x1000;
+s32 gShowerScale = 0x99a;
+s32 gShowerTiltMin = 0x5000;
+s32 gShowerTiltMax = 0xf000;
+s32 gShowerHitRadius = 0x4cd;
+u8 gShowerNsbtaPath[] = "%s:shower_a.nsbta";
 
-s32 data_ov005_02165fa8;
+s32 gShowerRollRange;
 
-static inline void func_ov005_021646c8_inline(struct ItemObject *a0, s32 a1) {
-    NNSG3dResMdl *v1;
-    int v2[2];
+static inline void SetShowerWaterAlpha(struct ItemObject *item, s32 alpha) {
+    NNSG3dResMdl *resMdl;
+    int materials[2];
 
-    v1 = a0->mModelObject.mModel->mUnk_04.mResMdl;
-    ((int *) &v2)[0] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, data_ov005_02165e48);
-    ((int *) &v2)[1] = NNS_G3dGetResDictIdxByName((u8 *) v1 + v1->mOfsMat + 4, data_ov005_02165e58);
-    NNS_G3dMdlSetMdlAlpha(v1, ((int *) &v2)[0], a1);
-    NNS_G3dMdlSetMdlAlpha(v1, ((int *) &v2)[1], a1);
+    resMdl = item->mModelObject.mModel->mUnk_04.mResMdl;
+    ((int *) &materials)[0] = NNS_G3dGetResDictIdxByName((u8 *) resMdl + resMdl->mOfsMat + 4, gShowerWaterInName);
+    ((int *) &materials)[1] = NNS_G3dGetResDictIdxByName((u8 *) resMdl + resMdl->mOfsMat + 4, gShowerWaterOutName);
+    NNS_G3dMdlSetMdlAlpha(resMdl, ((int *) &materials)[0], alpha);
+    NNS_G3dMdlSetMdlAlpha(resMdl, ((int *) &materials)[1], alpha);
 }
 
-static inline void func_ov005_02164a3c_inline(struct Unk020c93d4 *a0, struct NNSG3dResFileHeader *a1) {
-    SetMatAnim(a0, a1);
-    a0->mUnk_00 = 0;
-    a0->mUnk_08 = 0x1000;
+static inline void InitShowerNsbtaAnim(struct Unk020c93d4 *anim, struct NNSG3dResFileHeader *animFile) {
+    SetMatAnim(anim, animFile);
+    anim->mUnk_00 = 0;
+    anim->mUnk_08 = 0x1000;
 }
 
-void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unkov005_0216483cB *v1;
-    char b0[68];
+void InitShowerItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    struct Unkov005_0216483cB *work;
+    char path[68];
 
-    func_020a7924(a0, 0x6f);
-    a0->mEnterStateCallback = func_ov005_0216483c;
-    a0->mUpdateStateCallback = func_ov005_021640a8;
-    a0->mRemoveCallback = func_ov005_021649e0;
-    a0->mWork = func_020038a8(a1, 0x24);
-    v1 = a0->mWork;
-    v1->mUnk_00 = -1;
-    v1->mUnk_20 = 0;
-    v1->mUnk_1c = 0;
-    func_020782bc(a0->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
-    func_020ca944(&a0->mModelObject, a1, 1);
-    snprintf(b0, 0x40, data_ov005_02165f5c, a0->mArcName);
-    func_ov005_02164a3c_inline(a0->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0));
+    func_020a7924(item, 0x6f);
+    item->mEnterStateCallback = EnterShowerItemState;
+    item->mUpdateStateCallback = func_ov005_021640a8;
+    item->mRemoveCallback = RemoveShowerItem;
+    item->mWork = func_020038a8(heap, 0x24);
+    work = item->mWork;
+    work->mUnk_00 = -1;
+    work->mUnk_20 = NULL;
+    work->mUnk_1c = 0;
+    func_020782bc(item->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
+    func_020ca944(&item->mModelObject, heap, 1);
+    snprintf(path, 0x40, gShowerNsbtaPath, item->mArcName);
+    InitShowerNsbtaAnim(item->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(path), 0));
 }
 
-void func_ov005_021649e0(struct ItemObject *a0) {
-    struct Unkov005_021649e0B *v1;
-    struct Unk02081174 *v2;
-    struct Unk02111fc4 *v3;
-    struct Unk0215a070 *v4;
-    struct Unk0215a070 *v5;
+void RemoveShowerItem(struct ItemObject *item) {
+    struct Unkov005_021649e0B *work;
+    struct Unk02081174 *emitter;
+    struct Unk02111fc4 *particleSys;
+    struct Unk0215a070 *splMgr;
+    struct Unk0215a070 *splManager;
 
-    v1 = a0->mWork;
-    v2 = v1->mUnk_20;
-    if (v2 == 0) {
+    work = item->mWork;
+    emitter = work->mUnk_20;
+    if (emitter == NULL) {
         return;
     }
-    v3 = data_0215a070;
-    v4 = v3 ? v3->mUnk_00 : 0;
-    if (!v4) {
+    particleSys = data_0215a070;
+    splMgr = particleSys ? particleSys->mUnk_00 : NULL;
+    if (!splMgr) {
         return;
     }
-    v5 = v3 ? v3->mUnk_00 : 0;
-    SPLManager_DeleteEmitter(v5, v2);
-    v1->mUnk_20 = 0;
+    splManager = particleSys ? particleSys->mUnk_00 : NULL;
+    SPLManager_DeleteEmitter(splManager, emitter);
+    work->mUnk_20 = NULL;
 }
 
-s32 func_ov005_02164960(struct ItemObject *a0, Vec3 *a1, Vec3 *a2) {
-    struct Unkov005_02164100B *v1;
+BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
+    struct ShowerWork *work;
 
-    v1 = a0->mWork;
-    if (func_02044980(a0->mStatus.mUnk_10) != 0 && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
-        a1->x = v1->mUnk_04.x;
-        a1->y = v1->mUnk_04.y;
-        a1->z = v1->mUnk_04.z;
-        a2->x = v1->mUnk_10.x;
-        a2->y = v1->mUnk_10.y;
-        a2->z = v1->mUnk_10.z;
-        return 1;
+    work = item->mWork;
+    if (func_02044980(item->mStatus.mUnk_10) != NULL && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
+        outStart->x = work->mSprayStart.x;
+        outStart->y = work->mSprayStart.y;
+        outStart->z = work->mSprayStart.z;
+        outEnd->x = work->mSprayEnd.x;
+        outEnd->y = work->mSprayEnd.y;
+        outEnd->z = work->mSprayEnd.z;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_ov005_0216483c_inline2(s32 a0, struct DogObject *a1) {
-    s32 v1;
+static inline s32 ScaleByDogSize2(s32 value, struct DogObject *dog) {
+    s32 dogSize;
 
-    v1 = func_02028120(a1);
-    return MUL_FIXED12_ROUNDED(v1, a0);
+    dogSize = func_02028120(dog);
+    return MUL_FIXED12_ROUNDED(dogSize, value);
 }
 
-void func_ov005_0216483c(struct ItemObject *a0) {
-    struct Unkov005_0216483cB *v2;
-    s32 v8;
-    Vec3 b0;
-    Vec3 *v9;
+void EnterShowerItemState(struct ItemObject *item) {
+    struct Unkov005_0216483cB *work;
+    s32 scale;
+    Vec3 splashPos;
+    Vec3 *zeroPos;
 
-    switch (a0->mStatus.mState) {
+    switch (item->mStatus.mState) {
         case 0:
             return;
         case 3:
-            a0->mStatus.mMoveLevel = 0;
+            item->mStatus.mMoveLevel = 0;
             return;
         case 2:
-            v2 = (struct Unkov005_0216483cB *) a0->mWork;
-            func_020a7470(a0);
-            v2->mUnk_00 = func_020c2b8c(-1);
-            a0->mHitRadius = MulFixedRounded_inline(
-                data_ov005_02165f3c, func_02028120(func_01ffdb08(((struct Unkov005_0216483cB *) a0->mWork)->mUnk_00)));
-            v8 = func_ov005_0216483c_inline2(data_ov005_02165f48, func_01ffdb08(v2->mUnk_00));
-            a0->mModelObject.mScale.x = v8;
-            a0->mModelObject.mScale.y = v8;
-            a0->mModelObject.mScale.z = v8;
-            v9 = (Vec3 *) &b0.x;
-            v9->x = 0;
-            v9->y = 0;
-            v9->z = 0;
-            v2->mUnk_20 = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0x29, (Vec3 *) &b0);
-            v2->mUnk_20->mUnk_1c |= 2;
-            v2->mUnk_1c = 0;
+            work = (struct Unkov005_0216483cB *) item->mWork;
+            func_020a7470(item);
+            work->mUnk_00 = func_020c2b8c(-1);
+            item->mHitRadius = MulFixedRounded_inline(
+                gShowerHitRadius, func_02028120(func_01ffdb08(((struct Unkov005_0216483cB *) item->mWork)->mUnk_00)));
+            scale = ScaleByDogSize2(gShowerScale, func_01ffdb08(work->mUnk_00));
+            item->mModelObject.mScale.x = scale;
+            item->mModelObject.mScale.y = scale;
+            item->mModelObject.mScale.z = scale;
+            zeroPos = (Vec3 *) &splashPos.x;
+            zeroPos->x = 0;
+            zeroPos->y = 0;
+            zeroPos->z = 0;
+            work->mUnk_20 =
+                SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0x29, (Vec3 *) &splashPos);
+            work->mUnk_20->mUnk_1c |= 2;
+            work->mUnk_1c = 0;
             return;
     }
 }
 
-void func_ov005_021646c8(struct ItemObject *a0) {
-    struct Unkov005_02164100B *v1;
-    void *v2;
-    s32 v4;
-    Vec3 b8;
-    Vec3 b20;
+void UpdateShowerItemState2(struct ItemObject *item) {
+    struct ShowerWork *work;
+    void *dog;
+    s32 distance;
+    Vec3 targetPos;
+    Vec3 dogPos;
 
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
-    v2 = func_01ffdb08(v1->mUnk_00);
-    func_02027658(v2, &b20);
-    b8 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    v4 = VEC_Distance(&b8, &b20);
-    v4 -= MulFixedRounded_inline(data_ov005_02165f38, func_02028120(v2));
-    func_020b2748(a0, v4);
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
+    dog = func_01ffdb08(work->mDogIndex);
+    func_02027658(dog, &dogPos);
+    targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    distance = VEC_Distance(&targetPos, &dogPos);
+    distance -= MulFixedRounded_inline(gShowerPlaneOffset, func_02028120(dog));
+    func_020b2748(item, distance);
     {
-        Vec3 b32 = {0x1000, 0, 0};
+        Vec3 axis = {0x1000, 0, 0};
 
-        func_020a7fdc(a0, &a0->mMotion.mRotation);
-        b32.x = 0x1000;
-        b32.y = 0;
-        b32.z = 0;
-        func_020c2be8(&a0->mMotion.mRotation, &b32, 0xc000);
-        b32.x = 0;
-        b32.y = 0;
-        b32.z = 0x1000;
-        func_020c2be8(&a0->mMotion.mRotation, &b32, 0x8000);
+        func_020a7fdc(item, &item->mMotion.mRotation);
+        axis.x = 0x1000;
+        axis.y = 0;
+        axis.z = 0;
+        func_020c2be8(&item->mMotion.mRotation, &axis, 0xc000);
+        axis.x = 0;
+        axis.y = 0;
+        axis.z = 0x1000;
+        func_020c2be8(&item->mMotion.mRotation, &axis, 0x8000);
     }
-    v1->mUnk_1c = 0;
-    func_ov005_021646c8_inline(a0, v1->mUnk_1c);
+    work->mWaterAlpha = 0;
+    SetShowerWaterAlpha(item, work->mWaterAlpha);
 }
 
-static inline struct Unkov005_02164100B *func_ov005_02164100_inline2(struct ItemObject *a0) {
-    return a0->mWork;
+static inline struct ShowerWork *GetShowerWork(struct ItemObject *item) {
+    return item->mWork;
 }
 
-void func_ov005_02164100(struct ItemObject *a0) {
-    struct Unkov005_02164100B *v1;
-    void *v2;
-    s32 v10;
-    s32 v11;
-    s32 v13;
-    s32 v14;
-    s64 v15;
-    s32 v18;
-    s32 v19;
-    s64 v20;
-    s32 v32;
-    Vec3 *v29;
-    Vec3 *v30;
-    s32 v33;
-    s32 v34;
-    s32 v35;
-    s32 v36;
-    struct Unk02081174 *v44;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
-    Vec3 b56;
-    Vec3 b68;
-    Vec3 b80;
-    Vec3 b92;
-    Vec3 b104;
-    Vec3 b116;
+// The pen moves and tilts the shower; touched parts are rinsed.
+void UpdateShowerItemState3(struct ItemObject *item) {
+    struct ShowerWork *work;
+    void *dog;
+    s32 penX;
+    s32 penY;
+    s32 ratioX;
+    s32 roll;
+    s64 rollFixed;
+    s32 ratioY;
+    s32 tilt;
+    s64 tiltFixed;
+    s32 nozzleDist;
+    Vec3 *sprayStart;
+    Vec3 *sprayEnd;
+    s32 upY;
+    s32 upZ;
+    s32 upX;
+    s32 hitParts;
+    struct Unk02081174 *splash;
+    Vec3 planePos;
+    Vec3 planeNormal;
+    Vec3 dogPos;
+    Vec3 axis;
+    Vec3 frontAxis;
+    Vec3 sprayDir;
+    Vec3 splashPos;
+    Vec3 splashPlanePos;
+    Vec3 splashNormal;
 
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
-    v2 = func_01ffdb08(v1->mUnk_00);
-    b32.x = 0;
-    b32.y = 0;
-    b32.z = 0x1000;
-    func_02027658(v2, &b44);
-    AddScaledVec3(MulFixedRounded_inline(data_ov005_02165f38, func_02028120(v2)), &b32, &b44, &b20);
-    GetTouchPointOnPlane(func_02044980(0), &a0->mMotion.mPos, &b20, &b32);
-    if (a0->mMotion.mPos.y <
-        MulFixedRounded_inline(data_ov005_02165f3c,
-                               func_02028120(func_01ffdb08(func_ov005_02164100_inline2(a0)->mUnk_00)))) {
-        a0->mMotion.mPos.y = MulFixedRounded_inline(
-            data_ov005_02165f3c, func_02028120(func_01ffdb08(func_ov005_02164100_inline2(a0)->mUnk_00)));
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
+    dog = func_01ffdb08(work->mDogIndex);
+    planeNormal.x = 0;
+    planeNormal.y = 0;
+    planeNormal.z = 0x1000;
+    func_02027658(dog, &dogPos);
+    AddScaledVec3(MulFixedRounded_inline(gShowerPlaneOffset, func_02028120(dog)), &planeNormal, &dogPos, &planePos);
+    GetTouchPointOnPlane(func_02044980(0), &item->mMotion.mPos, &planePos, &planeNormal);
+    if (item->mMotion.mPos.y <
+        MulFixedRounded_inline(gShowerHitRadius, func_02028120(func_01ffdb08(GetShowerWork(item)->mDogIndex)))) {
+        item->mMotion.mPos.y =
+            MulFixedRounded_inline(gShowerHitRadius, func_02028120(func_01ffdb08(GetShowerWork(item)->mDogIndex)));
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        func_0208b9c8(&a0->mSound, 5);
+        func_0208b9c8(&item->mSound, 5);
     }
-    v10 = data_02159e94->mUnk_86;
-    v11 = data_02159e94->mUnk_88 + 0x60 << 0xc;
-    v13 = (v10 << 0xc) / 0x7f;
-    v18 = v11 / 0xc0;
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
-    b56.y = 0;
-    b56.z = 0;
-    b56.x = 0x1000;
-    func_020c2be8(&a0->mMotion.mRotation, &b56, 0xc000);
-    v14 = MulFixedRounded_inline(data_ov005_02165fa8, v13) + 0xb4000;
-    b56.z = 0x1000;
-    b56.x = 0;
-    b56.y = 0;
-    v15 = (v14 * 0xb60b60b60bLL + 0x80000000000);
-    func_020c2be8(&a0->mMotion.mRotation, &b56, (u16) ((v15 >> 32) >> 0xc));
-    v19 = data_ov005_02165f44 + MulFixedRounded_inline(v18, data_ov005_02165f40 - data_ov005_02165f44);
-    b56.x = 0x1000;
-    b56.y = 0;
-    b56.z = 0;
-    v20 = (v19 * 0xb60b60b60bLL + 0x80000000000);
-    func_020c2be8(&a0->mMotion.mRotation, &b56, (u16) ((v20 >> 32) >> 0xc));
+    penX = data_02159e94->mUnk_86;
+    penY = data_02159e94->mUnk_88 + 0x60 << 0xc;
+    ratioX = (penX << 0xc) / 0x7f;
+    ratioY = penY / 0xc0;
+    func_020a7fdc(item, &item->mMotion.mRotation);
+    axis.y = 0;
+    axis.z = 0;
+    axis.x = 0x1000;
+    func_020c2be8(&item->mMotion.mRotation, &axis, 0xc000);
+    roll = MulFixedRounded_inline(gShowerRollRange, ratioX) + 0xb4000;
+    axis.z = 0x1000;
+    axis.x = 0;
+    axis.y = 0;
+    rollFixed = (roll * 0xb60b60b60bLL + 0x80000000000);
+    func_020c2be8(&item->mMotion.mRotation, &axis, (u16) ((rollFixed >> 32) >> 0xc));
+    tilt = gShowerTiltMin + MulFixedRounded_inline(ratioY, gShowerTiltMax - gShowerTiltMin);
+    axis.x = 0x1000;
+    axis.y = 0;
+    axis.z = 0;
+    tiltFixed = (tilt * 0xb60b60b60bLL + 0x80000000000);
+    func_020c2be8(&item->mMotion.mRotation, &axis, (u16) ((tiltFixed >> 32) >> 0xc));
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-        SetVec3_inline(&b68, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                       a0->mMotion.mRotation.mRows[2].z);
-        v29 = &v1->mUnk_04;
-        v30 = &v1->mUnk_10;
-        v32 = ScaleByDogSize(data_ov005_02165f48, v2);
-        AddScaledVec3(MUL_FIXED12_ROUNDED(v32, 0x1000), &b68, &a0->mMotion.mPos, v29);
-        v34 = a0->mMotion.mRotation.mRows[1].z;
-        v33 = a0->mMotion.mRotation.mRows[1].y;
-        v35 = a0->mMotion.mRotation.mRows[1].x;
-        b80.y = v33;
-        b80.y = -v33;
-        b80.x = v35;
-        b80.x = -v35;
-        b80.z = v34;
-        b80.z = -v34;
-        AddScaledVec3(0x1000, &b80, v29, v30);
-        v36 = func_ov005_02162878(v29, v30);
-        func_ov005_021626fc(v36);
-        v1->mUnk_1c += 2;
-        if (v1->mUnk_1c > 0x1f) {
-            v1->mUnk_1c = 0x1f;
+        SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
+                       item->mMotion.mRotation.mRows[2].z);
+        sprayStart = &work->mSprayStart;
+        sprayEnd = &work->mSprayEnd;
+        nozzleDist = ScaleByDogSize(gShowerScale, dog);
+        AddScaledVec3(MUL_FIXED12_ROUNDED(nozzleDist, 0x1000), &frontAxis, &item->mMotion.mPos, sprayStart);
+        upZ = item->mMotion.mRotation.mRows[1].z;
+        upY = item->mMotion.mRotation.mRows[1].y;
+        upX = item->mMotion.mRotation.mRows[1].x;
+        sprayDir.y = upY;
+        sprayDir.y = -upY;
+        sprayDir.x = upX;
+        sprayDir.x = -upX;
+        sprayDir.z = upZ;
+        sprayDir.z = -upZ;
+        AddScaledVec3(0x1000, &sprayDir, sprayStart, sprayEnd);
+        hitParts = func_ov005_02162878(sprayStart, sprayEnd);
+        RinseBathParts(hitParts);
+        work->mWaterAlpha += 2;
+        if (work->mWaterAlpha > 0x1f) {
+            work->mWaterAlpha = 0x1f;
         }
-        func_ov005_021646c8_inline(a0, v1->mUnk_1c);
-        func_0208b5c4(&a0->mSound, 6);
-        if (v36 == 0) {
-            v1->mUnk_20->mUnk_1c |= 2;
+        SetShowerWaterAlpha(item, work->mWaterAlpha);
+        func_0208b5c4(&item->mSound, 6);
+        if (hitParts == 0) {
+            work->mSplashEmitter->mUnk_1c |= 2;
             return;
         }
-        b116.x = 0;
-        b116.y = 0;
-        b116.z = 0x1000;
-        func_02027658(v2, &b104);
-        b104.z += MulFixedRounded_inline(data_ov005_02165f4c, func_02028120(v2));
-        func_0200b634(&b92, v29, v30, &b104, &b116);
-        v1->mUnk_20->mUnk_1c &= ~2;
-        v44 = v1->mUnk_20;
-        v44->mUnk_20.x = b92.x + v44->mUnk_18->mHeader->mPositionOffset.x;
-        v44->mUnk_20.y = b92.y + v44->mUnk_18->mHeader->mPositionOffset.y;
-        v44->mUnk_20.z = b92.z + v44->mUnk_18->mHeader->mPositionOffset.z;
-        v1->mUnk_20->mUnk_54 = (s16) func_02028120(v2);
-        func_0208f034(2, &b92);
+        splashNormal.x = 0;
+        splashNormal.y = 0;
+        splashNormal.z = 0x1000;
+        func_02027658(dog, &splashPlanePos);
+        splashPlanePos.z += MulFixedRounded_inline(gShowerSplashOffset, func_02028120(dog));
+        func_0200b634(&splashPos, sprayStart, sprayEnd, &splashPlanePos, &splashNormal);
+        work->mSplashEmitter->mUnk_1c &= ~2;
+        splash = work->mSplashEmitter;
+        splash->mUnk_20.x = splashPos.x + splash->mUnk_18->mHeader->mPositionOffset.x;
+        splash->mUnk_20.y = splashPos.y + splash->mUnk_18->mHeader->mPositionOffset.y;
+        splash->mUnk_20.z = splashPos.z + splash->mUnk_18->mHeader->mPositionOffset.z;
+        work->mSplashEmitter->mUnk_54 = (s16) func_02028120(dog);
+        func_0208f034(2, &splashPos);
     } else {
-        v1->mUnk_1c -= 2;
-        if (v1->mUnk_1c < 0) {
-            v1->mUnk_1c = 0;
+        work->mWaterAlpha -= 2;
+        if (work->mWaterAlpha < 0) {
+            work->mWaterAlpha = 0;
         }
-        func_ov005_021646c8_inline(a0, v1->mUnk_1c);
-        v1->mUnk_20->mUnk_1c |= 2;
+        SetShowerWaterAlpha(item, work->mWaterAlpha);
+        work->mSplashEmitter->mUnk_1c |= 2;
     }
 }

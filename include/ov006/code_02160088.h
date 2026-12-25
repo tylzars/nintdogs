@@ -6,40 +6,52 @@
 #include "main/code_020208f4.h"
 #include "main/code_020c9720.h"
 
+// field row kinds of the agility obstacles
+#define AGILITY_KIND_HURDLE_A 1
+#define AGILITY_KIND_HURDLE_B 2
+#define AGILITY_KIND_TUNNEL 3
+#define AGILITY_KIND_SEESAW 4
+#define AGILITY_KIND_BAR_B 5
+// obstacle results the dog states leave for one frame
+#define AGILITY_RESULT_SEESAW_PASSED 5
+#define AGILITY_RESULT_SEESAW_FAILED 6
+#define AGILITY_RESULT_BAR_B_PASSED 7
+#define AGILITY_RESULT_BAR_B_FAILED 8
+#define AGILITY_RESULT_WRONG_ORDER 9
 struct Unk02081174;
 struct ModelObject;
 struct Unkov006_021600ecZ;
 struct Unkov006_0216029c;
-struct Unkov006_0216029cB;
+struct AgilityHurdleA;
 struct Unkov006_021603b4;
 struct Unkov006_021603b4C;
 struct Unkov006_02160774U;
 struct Unkov006_02160774V;
 struct Unkov006_02160774W;
 struct Unkov006_02160774_108;
-struct Unkov006_02160774_109;
+struct AgilityObstacle;
 
 struct Unkov006_021600ecZ {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
+    /* 20 */ s32 mTimeLimit0;
+    /* 24 */ s32 mTimeLimit1;
+    /* 28 */ s32 mTimeLimit2;
 };
 
 struct Unkov006_0216029c {
     /* 00 */ u8 pad_00[0x2c];
-    /* 2c */ struct Unkov006_0216029cB *mUnk_2c;
+    /* 2c */ struct AgilityHurdleA *mUnk_2c;
 };
 
-struct Unkov006_0216029cB {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Vec3 mUnk_04;
-    /* 10 */ Vec3 mUnk_10;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ struct Unkov006_021603b4 *mUnk_2c;
+struct AgilityHurdleA {
+    /* 00 */ s32 mFalling;
+    /* 04 */ Vec3 mBarOffset;
+    /* 10 */ Vec3 mBarVelocity;
+    /* 1c */ s32 mKnockedDown;
+    /* 20 */ s32 mSoundPlayed;
+    /* 24 */ s32 mResetTimer;
+    /* 28 */ s32 mHurdle;
+    /* 2c */ struct Unkov006_021603b4 *mBar;
 };
 
 struct Unkov006_021603b4C {
@@ -85,102 +97,102 @@ struct Unkov006_02160774_108 {
     /* 2c */ struct ModelObject *mUnk_2c;
 };
 
-struct Unkov006_02160774_109 {
+struct AgilityObstacle {
     /* 00 */ struct ObjectNode mUnk_00;
     /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct Unkov006_02160774W *mUnk_20;
+    /* 20 */ struct Unkov006_02160774W *mPlacement;
     /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 (*mUnk_28)();
-    /* 2c */ void *mUnk_2c;
+    /* 28 */ s32 (*mUpdateCallback)();
+    /* 2c */ void *mWork;
 };
 
-struct Unkov006_02164260 {
-    /* 00 */ s32 *mUnk_00;
-    /* 04 */ struct GroupNode mUnk_04;
-    /* 28 */ FSArchive *mUnk_28;
-    /* 2c */ struct Unkov006_02160774_109 *mUnk_2c[5][15];
+struct AgilityObjects {
+    /* 00 */ s32 *mHeap;
+    /* 04 */ struct GroupNode mRootNode;
+    /* 28 */ FSArchive *mArchive;
+    /* 2c */ struct AgilityObstacle *mObstacles[5][15];
 };
 
-extern char *data_ov006_02163eb8;
-extern struct Unkov006_02164260 *data_ov006_02164260;
+extern char *gAgilityHurdleAPrefix;
+extern struct AgilityObjects *data_ov006_02164260;
 
-void func_ov006_02160088(struct Unk02081174 *a0);
-s32 func_ov006_021600ec(void);
-void func_ov006_0216018c(Vec3 *a0);
-s32 func_ov006_021601ac(void);
-s32 func_ov006_021601c0(void);
-s32 func_ov006_021601d4(void);
-s32 func_ov006_021601e8(void);
-s32 func_ov006_021601fc(s32 a0, s32 a1);
-s32 func_ov006_02160264(s32 a0);
-void func_ov006_0216029c(struct Unkov006_0216029c *a0);
-void func_ov006_021603b4(struct Unkov006_0216029c *a0);
-void func_ov006_02160774(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2);
+void PlaceAgilityTouchEmitter(struct Unk02081174 *emitter);
+s32 GetAgilityTimeLimit(void);
+void GetAgilityTouchPos(Vec3 *outPos);
+s32 GetAgilityStartedKind(void);
+s32 GetAgilityStartedOrder(void);
+s32 GetAgilityObstacleCount(void);
+s32 GetAgilityObstacleResult(void);
+s32 GetAgilityObstacleRadius(s32 kind, s32 isWide);
+s32 IsAgilityHurdleAKnockedDown(s32 index);
+void UpdateAgilityHurdleA(struct Unkov006_0216029c *obstacle);
+void CollideAgilityHurdleA(struct Unkov006_0216029c *obstacle);
+void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement);
 
 #include "matrix_4x3_basic_2.h"
 
-struct Unkov006_021610a8U;
-struct Unkov006_021613b4X;
+struct AgilityHurdleB;
+struct AgilitySeesaw;
 
-struct Unkov006_021610a8U {
-    /* 00 */ u16 mUnk_00;
+struct AgilityHurdleB {
+    /* 00 */ u16 mAngle;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04[2];
-    /* 0c */ Vec3 mUnk_0c[2];
-    /* 24 */ Vec3 mUnk_24[2];
-    /* 3c */ s32 mUnk_3c[2];
-    /* 44 */ s32 mUnk_44[2];
-    /* 4c */ s32 mUnk_4c[2];
-    /* 54 */ struct ModelObject *mUnk_54;
-    /* 58 */ struct ModelObject *mUnk_58[2];
+    /* 04 */ s32 mFalling[2];
+    /* 0c */ Vec3 mBarOffsets[2];
+    /* 24 */ Vec3 mBarVelocities[2];
+    /* 3c */ s32 mKnockedDown[2];
+    /* 44 */ s32 mSoundPlayed[2];
+    /* 4c */ s32 mResetTimers[2];
+    /* 54 */ struct ModelObject *mHurdle;
+    /* 58 */ struct ModelObject *mBars[2];
 };
 
-struct Unkov006_021613b4X {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ MtxFx43 mUnk_28;
-    /* 58 */ struct ModelObject *mUnk_58;
-    /* 5c */ struct ModelObject *mUnk_5c;
+struct AgilitySeesaw {
+    /* 00 */ s32 mUpdateFrames;
+    /* 04 */ s32 mIndex;
+    /* 08 */ Vec3 mPivotPos;
+    /* 14 */ s32 mTiltMax;
+    /* 18 */ s32 mDogFrames;
+    /* 1c */ s32 mTiltPerFrame;
+    /* 20 */ s32 mAtMaxTilt;
+    /* 24 */ s32 mAtMinTilt;
+    /* 28 */ MtxFx43 mBoardMtx;
+    /* 58 */ struct ModelObject *mBase;
+    /* 5c */ struct ModelObject *mBoard;
 };
 
-extern char *data_ov006_02163eec;
+extern char *gAgilityHurdleBPrefix;
 
-struct Unkov006_021613b4U;
+struct DogVelocityVec;
 
-struct Unkov006_021613b4U {
-    /* 0 */ Vec3 mUnk_00;
+struct DogVelocityVec {
+    /* 0 */ Vec3 mVelocity;
     /* c */ s32 pad_0c[1];
 };
 
-extern char *data_ov006_02163f20;
-extern s32 data_ov006_021640c0[];
-extern MtxFx43 data_ov006_021640e0[8];
+extern char *gAgilitySeesawPrefix;
+extern s32 gAgilityBarBJointIds[];
+extern MtxFx43 gAgilityBarBMtxs[8];
 
 struct DogObject;
-struct Unkov006_02161f1cX;
-struct Unkov006_021627e8Z;
+struct AgilityBarB;
+struct AgilityObstacleKinds;
 struct Unkov006_02164264;
 
-struct Unkov006_02161f1cX {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ Vec3 mUnk_04[8];
-    /* 64 */ Vec3 mUnk_64[8];
-    /* c4 */ struct ModelObject *mUnk_c4;
-    /* c8 */ MtxFx43 mUnk_c8;
+struct AgilityBarB {
+    /* 00 */ s32 mUpdateFrames;
+    /* 04 */ Vec3 mJointOffsets[8];
+    /* 64 */ Vec3 mSwayVelocities[8];
+    /* c4 */ struct ModelObject *mModel;
+    /* c8 */ MtxFx43 mInvRotMtx;
 };
 
-struct Unkov006_021627e8Z {
-    /* 0 */ s32 mUnk_00[5];
+struct AgilityObstacleKinds {
+    /* 0 */ s32 mKinds[5];
 };
 
-extern char *data_ov006_02163f54;
-extern char *data_ov006_02163f9c[];
+extern char *gAgilityBarBPrefix;
+extern char *gAgilityBarBJointNames[];
 extern char *data_ov006_02163fd4;
-extern char *data_ov006_02163ff0;
-extern struct Unkov006_02164264 *data_ov006_02164264;
+extern char *gAgilityArchiveName;
+extern struct Unkov006_02164264 *gAgiMap;

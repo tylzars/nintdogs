@@ -18,7 +18,7 @@ static inline s32 GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
     itemIndex = touchInput->mUnk_7a;
     if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mUnk_82.mFlags & 1) != 0) {
         item = GetItemOrNull_inline2(itemIndex);
-        if (item != 0 && func_ov005_02165308(item, itemPos) != 0) {
+        if (item != 0 && GetBrushTipPos(item, itemPos) != 0) {
             cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
             cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
             cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;

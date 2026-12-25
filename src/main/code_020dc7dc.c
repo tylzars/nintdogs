@@ -1117,7 +1117,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             } else {
                 control->mUnk_26 = 28;
                 control->mUnk_134 = -2;
-                func_ov006_02162a30(1);
+                SetAgiMapVisible(1);
                 control->mUnk_128.mUnk_00 = 6;
                 control->mUnk_128.mUnk_02 = 1;
                 control->mUnk_128.mUnk_04 = 0x1edc;

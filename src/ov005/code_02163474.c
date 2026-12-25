@@ -45,16 +45,16 @@ void func_ov005_021640a8(struct ItemObject *a0) {
         default:
             return;
         case 2:
-            func_ov005_021646c8(a0);
+            UpdateShowerItemState2(a0);
             return;
         case 3:
-            func_ov005_02164100(a0);
+            UpdateShowerItemState3(a0);
             return;
     }
 }
 
 void func_ov005_02164090(struct Unk02081174 *a0) {
-    a0->mUnk_5a = func_ov005_021626c4();
+    a0->mUnk_5a = GetBathCleanColor();
 }
 
 void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {

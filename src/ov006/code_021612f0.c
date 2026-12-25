@@ -39,309 +39,310 @@
 #include "sin_cos_table.h"
 #include "code_020a7924.h"
 
-char *data_ov006_02163f20 = "NAG";
+char *gAgilitySeesawPrefix = "NAG";
 
-void func_ov006_02161858(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2, s32 a3) {
-    struct Unkov006_021613b4X *v1;
-    struct Unk020ca3a8 *v2;
-    struct Unk020ca3a8 *v3;
-    Vec3 *v4;
-    Vec3 *v6;
-    s32 v7;
-    MtxFx43 *v9;
-    struct ModelObject *v8;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v18;
-    s32 v24;
-    s32 v25;
-    char b0[64];
-    Vec3 b64;
-    Vec3 b76;
-    Vec3 b88;
+void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement, s32 index) {
+    struct AgilitySeesaw *seesaw;
+    struct Unk020ca3a8 *baseRes;
+    struct Unk020ca3a8 *boardRes;
+    Vec3 *pos;
+    Vec3 *scale;
+    s32 sinIndex;
+    MtxFx43 *boardMtx;
+    struct ModelObject *board;
+    s32 axisXz;
+    s32 axisXy;
+    s32 axisYz;
+    s32 axisYy;
+    s32 axisZz;
+    s32 axisZy;
+    s32 flatLength;
+    s32 tiltYOrPosZ;
+    s32 pivotY;
+    char path[64];
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
 
-    func_ov006_02162744(a0);
-    a0->mUnk_28 = (s32(*)()) func_ov006_021613a8;
-    a0->mUnk_1c = 3;
-    a0->mUnk_20 = a2;
-    a0->mUnk_2c = func_020038a8(a1, 0x60);
-    v1 = a0->mUnk_2c;
-    if (v1 == 0) {
+    func_ov006_02162744(obstacle);
+    obstacle->mUpdateCallback = (s32(*)()) UpdateAgilitySeesawWrapper;
+    obstacle->mUnk_1c = 3;
+    obstacle->mPlacement = placement;
+    obstacle->mWork = func_020038a8(heap, 0x60);
+    seesaw = obstacle->mWork;
+    if (seesaw == NULL) {
         return;
     }
-    snprintf(b0, 0x40, "%s:Ag_Seesaw_b.nsbmd", data_ov006_02163f20);
-    v2 = func_020ca3a8(a1, ArchiveFileGetAddress(b0));
-    snprintf(b0, 0x40, "%s:Ag_Seesaw_a.nsbmd", data_ov006_02163f20);
-    v3 = func_020ca3a8(a1, ArchiveFileGetAddress(b0));
-    v1->mUnk_58 = func_020caa6c(a1, 0x88, v2);
-    v1->mUnk_5c = func_020caa6c(a1, 0x88, v3);
-    func_020ca750(v1->mUnk_58, 0x39ce);
-    func_020ca78c(v1->mUnk_58, 0x7fff);
-    func_020ca73c(v1->mUnk_58, 3);
-    func_020ca750(v1->mUnk_5c, 0x39ce);
-    func_020ca78c(v1->mUnk_5c, 0x7fff);
-    func_020ca73c(v1->mUnk_5c, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_58->mNode);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_5c->mNode);
-    v4 = &a2->mUnk_08;
-    v1->mUnk_58->mPos = *v4;
-    v1->mUnk_5c->mPos = *v4;
-    v1->mUnk_5c->mPos.y += 0x3000;
-    v6 = &a2->mUnk_14;
-    v1->mUnk_58->mScale = *v6;
-    v1->mUnk_5c->mScale = *v6;
-    v7 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_58->mModelMtx, FX_SinCosTable_[v7], FX_SinCosTable_[v7 + 1]);
-    v1->mUnk_5c->mModelMtx = v1->mUnk_58->mModelMtx;
-    v1->mUnk_1c = 0;
-    v8 = v1->mUnk_5c;
-    v9 = &v8->mModelMtx;
-    v10 = v9->mRows[0].z;
-    v11 = v9->mRows[0].y;
-    b64.x = v8->mModelMtx.mRows[0].x;
-    b64.y = v11;
-    b64.z = v10;
-    v12 = v9->mRows[1].z;
-    v13 = v9->mRows[1].y;
-    b76.x = v9->mRows[1].x;
-    b76.y = v13;
-    b76.z = v12;
-    v14 = v9->mRows[2].z;
-    v15 = v9->mRows[2].y;
-    b88.x = v9->mRows[2].x;
-    b88.y = v15;
-    b88.z = v14;
-    v1->mUnk_14 = FX_Div(0x3000, 0xf000) + 0x14;
-    v24 = v1->mUnk_14;
-    b88.y = v24;
-    v18 = FX_Sqrt(0x1000 - MUL_FIXED12_ROUNDED(v24, v24));
-    b88.x = MUL_FIXED12_ROUNDED(b88.x, v18);
-    b88.z = MUL_FIXED12_ROUNDED(b88.z, v18);
-    VEC_CrossProduct(&b88, &b64, &b76);
-    v8->mModelMtx.mRows[0].x = b64.x;
-    v9->mRows[0].y = b64.y;
-    v9->mRows[0].z = b64.z;
-    v9->mRows[1].x = b76.x;
-    v9->mRows[1].y = b76.y;
-    v9->mRows[1].z = b76.z;
-    v9->mRows[2].x = b88.x;
-    v9->mRows[2].y = b88.y;
-    v9->mRows[2].z = b88.z;
-    v24 = a2->mUnk_08.z;
-    v25 = a2->mUnk_08.y + 0x3000;
-    v1->mUnk_08.x = a2->mUnk_08.x;
-    v1->mUnk_08.y = v25;
-    v1->mUnk_08.z = v24;
-    v1->mUnk_18 = 0;
-    v1->mUnk_20 = 1;
-    v1->mUnk_24 = 0;
-    v1->mUnk_04 = a3;
+    snprintf(path, 0x40, "%s:Ag_Seesaw_b.nsbmd", gAgilitySeesawPrefix);
+    baseRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
+    snprintf(path, 0x40, "%s:Ag_Seesaw_a.nsbmd", gAgilitySeesawPrefix);
+    boardRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
+    seesaw->mBase = func_020caa6c(heap, 0x88, baseRes);
+    seesaw->mBoard = func_020caa6c(heap, 0x88, boardRes);
+    func_020ca750(seesaw->mBase, 0x39ce);
+    func_020ca78c(seesaw->mBase, 0x7fff);
+    func_020ca73c(seesaw->mBase, 3);
+    func_020ca750(seesaw->mBoard, 0x39ce);
+    func_020ca78c(seesaw->mBoard, 0x7fff);
+    func_020ca73c(seesaw->mBoard, 3);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &seesaw->mBase->mNode);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &seesaw->mBoard->mNode);
+    pos = &placement->mUnk_08;
+    seesaw->mBase->mPos = *pos;
+    seesaw->mBoard->mPos = *pos;
+    seesaw->mBoard->mPos.y += 0x3000;
+    scale = &placement->mUnk_14;
+    seesaw->mBase->mScale = *scale;
+    seesaw->mBoard->mScale = *scale;
+    sinIndex = placement->mUnk_04 >> 4 << 1;
+    MTX_RotY43_(&seesaw->mBase->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
+    seesaw->mBoard->mModelMtx = seesaw->mBase->mModelMtx;
+    seesaw->mTiltPerFrame = 0;
+    board = seesaw->mBoard;
+    boardMtx = &board->mModelMtx;
+    axisXz = boardMtx->mRows[0].z;
+    axisXy = boardMtx->mRows[0].y;
+    axisX.x = board->mModelMtx.mRows[0].x;
+    axisX.y = axisXy;
+    axisX.z = axisXz;
+    axisYz = boardMtx->mRows[1].z;
+    axisYy = boardMtx->mRows[1].y;
+    axisY.x = boardMtx->mRows[1].x;
+    axisY.y = axisYy;
+    axisY.z = axisYz;
+    axisZz = boardMtx->mRows[2].z;
+    axisZy = boardMtx->mRows[2].y;
+    axisZ.x = boardMtx->mRows[2].x;
+    axisZ.y = axisZy;
+    axisZ.z = axisZz;
+    seesaw->mTiltMax = FX_Div(0x3000, 0xf000) + 0x14;
+    tiltYOrPosZ = seesaw->mTiltMax;
+    axisZ.y = tiltYOrPosZ;
+    flatLength = FX_Sqrt(0x1000 - MUL_FIXED12_ROUNDED(tiltYOrPosZ, tiltYOrPosZ));
+    axisZ.x = MUL_FIXED12_ROUNDED(axisZ.x, flatLength);
+    axisZ.z = MUL_FIXED12_ROUNDED(axisZ.z, flatLength);
+    VEC_CrossProduct(&axisZ, &axisX, &axisY);
+    board->mModelMtx.mRows[0].x = axisX.x;
+    boardMtx->mRows[0].y = axisX.y;
+    boardMtx->mRows[0].z = axisX.z;
+    boardMtx->mRows[1].x = axisY.x;
+    boardMtx->mRows[1].y = axisY.y;
+    boardMtx->mRows[1].z = axisY.z;
+    boardMtx->mRows[2].x = axisZ.x;
+    boardMtx->mRows[2].y = axisZ.y;
+    boardMtx->mRows[2].z = axisZ.z;
+    tiltYOrPosZ = placement->mUnk_08.z;
+    pivotY = placement->mUnk_08.y + 0x3000;
+    seesaw->mPivotPos.x = placement->mUnk_08.x;
+    seesaw->mPivotPos.y = pivotY;
+    seesaw->mPivotPos.z = tiltYOrPosZ;
+    seesaw->mDogFrames = 0;
+    seesaw->mAtMaxTilt = 1;
+    seesaw->mAtMinTilt = 0;
+    seesaw->mIndex = index;
 }
 
-void func_ov006_021613b4(struct Unkov006_02160774_109 *a0) {
-    struct Unkov006_021613b4X *v1;
-    struct ModelObject *v3;
-    MtxFx43 *v4;
-    s16 v5;
-    void *v2;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v21;
-    s32 v20;
-    s32 v19;
-    s32 v22;
-    s32 v23;
+// The board tips toward the end the dog stands on.
+void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
+    struct AgilitySeesaw *seesaw;
+    struct ModelObject *board;
+    MtxFx43 *boardMtx;
+    s16 dogSlot;
+    void *dog;
+    s32 axisXz;
+    s32 axisXy;
+    s32 axisYz;
+    s32 axisYy;
+    s32 axisZz;
+    s32 axisZy;
+    s32 dogSize;
+    s32 along;
+    s32 sizeSquared;
+    s32 weight;
+    s32 tiltStep;
+    s32 oldTilt;
+    s32 newTilt;
+    s32 oldFlatSquared;
+    s32 soundSpeed;
+    s32 endHeight;
+    s32 tiltY;
+    s32 flatScale;
     s32 v24;
     s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    Vec3 *v30;
-    Vec3 *v31;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
-    Vec3 b72;
-    Vec3 b84;
-    Vec3 b96;
-    Vec3 b108;
+    s32 orthoXz;
+    s32 orthoXy;
+    s32 orthoYz;
+    s32 orthoYy;
+    Vec3 *normX;
+    Vec3 *normZ;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
+    Vec3 dogPos;
+    Vec3 nearest;
+    Vec3 pivot;
+    Vec3 fromPivot;
+    Vec3 unitX;
+    Vec3 unitY;
+    Vec3 unitZ;
 
-    v1 = a0->mUnk_2c;
-    v2 = 0;
-    v3 = v1->mUnk_5c;
-    v1->mUnk_00++;
-    v4 = &v3->mModelMtx;
-    v6 = v4->mRows[0].z;
-    v7 = v4->mRows[0].y;
-    b0.x = v4->mRows[0].x;
-    b0.y = v7;
-    b0.z = v6;
-    v8 = v4->mRows[1].z;
-    v9 = v4->mRows[1].y;
-    b12.x = v4->mRows[1].x;
-    b12.y = v9;
-    b12.z = v8;
-    v10 = v4->mRows[2].z;
-    v11 = v4->mRows[2].y;
-    b24.x = v4->mRows[2].x;
-    b24.y = v11;
-    b24.z = v10;
-    for (v5 = 0; v5 < 3; v5++) {
-        if (func_01ffdb08(v5) != 0) {
-            v2 = func_01ffdb08(v5);
+    seesaw = obstacle->mWork;
+    dog = NULL;
+    board = seesaw->mBoard;
+    seesaw->mUpdateFrames++;
+    boardMtx = &board->mModelMtx;
+    axisXz = boardMtx->mRows[0].z;
+    axisXy = boardMtx->mRows[0].y;
+    axisX.x = boardMtx->mRows[0].x;
+    axisX.y = axisXy;
+    axisX.z = axisXz;
+    axisYz = boardMtx->mRows[1].z;
+    axisYy = boardMtx->mRows[1].y;
+    axisY.x = boardMtx->mRows[1].x;
+    axisY.y = axisYy;
+    axisY.z = axisYz;
+    axisZz = boardMtx->mRows[2].z;
+    axisZy = boardMtx->mRows[2].y;
+    axisZ.x = boardMtx->mRows[2].x;
+    axisZ.y = axisZy;
+    axisZ.z = axisZz;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        if (func_01ffdb08(dogSlot) != NULL) {
+            dog = func_01ffdb08(dogSlot);
         }
     }
-    if (v2 != 0) {
-        v1->mUnk_18++;
-        if ((v1->mUnk_18 & 7) == 0) {
-            if (func_02026db0(v2, (s16) v1->mUnk_04) == 0) {
-                v1->mUnk_1c += 6;
+    if (dog != NULL) {
+        seesaw->mDogFrames++;
+        if ((seesaw->mDogFrames & 7) == 0) {
+            if (func_02026db0(dog, (s16) seesaw->mIndex) == 0) {
+                seesaw->mTiltPerFrame += 6;
             } else {
-                func_02027658(v2, &b36);
-                v12 = func_02028120(v2);
-                AddScaledVec3(0x1000, &b12, &v1->mUnk_08, &b60);
-                VEC_Subtract(&b36, &b60, &b72);
-                v13 = VEC_DotProduct(&b72, &b24);
-                AddScaledVec3(v13, &b24, &b60, &b48);
-                v14 = MUL_FIXED12_ROUNDED(v12, v12);
-                v15 = MUL_FIXED12_ROUNDED(v13, 0xc);
-                v16 = -FX_Div(MUL_FIXED12_ROUNDED(v14, v15), 0xf000);
-                v1->mUnk_1c += v16;
+                func_02027658(dog, &dogPos);
+                dogSize = func_02028120(dog);
+                AddScaledVec3(0x1000, &axisY, &seesaw->mPivotPos, &pivot);
+                VEC_Subtract(&dogPos, &pivot, &fromPivot);
+                along = VEC_DotProduct(&fromPivot, &axisZ);
+                AddScaledVec3(along, &axisZ, &pivot, &nearest);
+                sizeSquared = MUL_FIXED12_ROUNDED(dogSize, dogSize);
+                weight = MUL_FIXED12_ROUNDED(along, 0xc);
+                tiltStep = -FX_Div(MUL_FIXED12_ROUNDED(sizeSquared, weight), 0xf000);
+                seesaw->mTiltPerFrame += tiltStep;
             }
-            if (v1->mUnk_1c < -0x29) {
-                v1->mUnk_1c = -0x29;
+            if (seesaw->mTiltPerFrame < -0x29) {
+                seesaw->mTiltPerFrame = -0x29;
             }
-            if (v1->mUnk_1c > 0x29) {
-                v1->mUnk_1c = 0x29;
+            if (seesaw->mTiltPerFrame > 0x29) {
+                seesaw->mTiltPerFrame = 0x29;
             }
         }
     }
-    v20 = FX_Sqrt(MUL_FIXED12_ROUNDED(v1->mUnk_1c, v1->mUnk_1c));
-    v17 = b24.y;
-    v18 = v17 + v1->mUnk_1c;
-    v21 = 0x1000 - MUL_FIXED12_ROUNDED(v17, v17);
-    v19 = MUL_FIXED12_ROUNDED(v18, 0xf000);
-    b24.y = v18;
-    if (v19 > 0x3000) {
-        b24.y = v1->mUnk_14;
-        if (v1->mUnk_20 == 0) {
-            func_0208f08c(0x10, v20);
+    soundSpeed = FX_Sqrt(MUL_FIXED12_ROUNDED(seesaw->mTiltPerFrame, seesaw->mTiltPerFrame));
+    oldTilt = axisZ.y;
+    newTilt = oldTilt + seesaw->mTiltPerFrame;
+    oldFlatSquared = 0x1000 - MUL_FIXED12_ROUNDED(oldTilt, oldTilt);
+    endHeight = MUL_FIXED12_ROUNDED(newTilt, 0xf000);
+    axisZ.y = newTilt;
+    if (endHeight > 0x3000) {
+        axisZ.y = seesaw->mTiltMax;
+        if (seesaw->mAtMaxTilt == 0) {
+            func_0208f08c(0x10, soundSpeed);
         }
-        v1->mUnk_20 = 1;
-        if (v1->mUnk_1c > 0) {
-            v1->mUnk_1c = 0;
+        seesaw->mAtMaxTilt = 1;
+        if (seesaw->mTiltPerFrame > 0) {
+            seesaw->mTiltPerFrame = 0;
         }
     } else {
-        if (v1->mUnk_20 != 0) {
+        if (seesaw->mAtMaxTilt != 0) {
             func_0208f350(0x11);
         }
-        v1->mUnk_20 = 0;
+        seesaw->mAtMaxTilt = 0;
     }
-    if (v19 < -0x3000) {
-        b24.y = -v1->mUnk_14;
-        if (v1->mUnk_24 == 0) {
-            func_0208f08c(0x10, v20);
+    if (endHeight < -0x3000) {
+        axisZ.y = -seesaw->mTiltMax;
+        if (seesaw->mAtMinTilt == 0) {
+            func_0208f08c(0x10, soundSpeed);
         }
-        v1->mUnk_24 = 1;
-        if (v1->mUnk_1c < 0) {
-            v1->mUnk_1c = 0;
+        seesaw->mAtMinTilt = 1;
+        if (seesaw->mTiltPerFrame < 0) {
+            seesaw->mTiltPerFrame = 0;
         }
     } else {
-        if (v1->mUnk_24 != 0) {
+        if (seesaw->mAtMinTilt != 0) {
             func_0208f350(0x11);
         }
-        v1->mUnk_24 = 0;
+        seesaw->mAtMinTilt = 0;
     }
-    v22 = b24.y;
-    v23 = FX_Sqrt(FX_Div(0x1000 - MUL_FIXED12_ROUNDED(v22, v22), v21));
-    b24.x = MUL_FIXED12_ROUNDED(b24.x, v23);
-    b24.z = MUL_FIXED12_ROUNDED(b24.z, v23);
-    VEC_CrossProduct(&b24, &b0, &b12);
-    v4->mRows[0].x = b0.x;
-    v4->mRows[0].y = b0.y;
-    v4->mRows[0].z = b0.z;
-    v4->mRows[1].x = b12.x;
-    v4->mRows[1].y = b12.y;
-    v4->mRows[1].z = b12.z;
-    v4->mRows[2].x = b24.x;
-    v4->mRows[2].y = b24.y;
-    v4->mRows[2].z = b24.z;
-    if ((v1->mUnk_00 & 0x1f) != 0) {
+    tiltY = axisZ.y;
+    flatScale = FX_Sqrt(FX_Div(0x1000 - MUL_FIXED12_ROUNDED(tiltY, tiltY), oldFlatSquared));
+    axisZ.x = MUL_FIXED12_ROUNDED(axisZ.x, flatScale);
+    axisZ.z = MUL_FIXED12_ROUNDED(axisZ.z, flatScale);
+    VEC_CrossProduct(&axisZ, &axisX, &axisY);
+    boardMtx->mRows[0].x = axisX.x;
+    boardMtx->mRows[0].y = axisX.y;
+    boardMtx->mRows[0].z = axisX.z;
+    boardMtx->mRows[1].x = axisY.x;
+    boardMtx->mRows[1].y = axisY.y;
+    boardMtx->mRows[1].z = axisY.z;
+    boardMtx->mRows[2].x = axisZ.x;
+    boardMtx->mRows[2].y = axisZ.y;
+    boardMtx->mRows[2].z = axisZ.z;
+    if ((seesaw->mUpdateFrames & 0x1f) != 0) {
         return;
     }
-    v26 = v4->mRows[0].z;
-    v27 = v4->mRows[0].y;
-    b84.x = v4->mRows[0].x;
-    b84.y = v27;
-    b84.z = v26;
-    v28 = v4->mRows[1].z;
-    v29 = v4->mRows[1].y;
-    b96.x = v4->mRows[1].x;
-    b96.y = v29;
-    b96.z = v28;
-    VEC_CrossProduct(&b84, &b96, &b108);
-    v30 = &b84;
-    func_02006a20(v30, v30);
-    v31 = &b108;
-    func_02006a20(v31, v31);
-    VEC_CrossProduct(&b108, &b84, &b96);
-    v4->mRows[0].x = b84.x;
-    v4->mRows[0].y = b84.y;
-    v4->mRows[0].z = b84.z;
-    v4->mRows[1].x = b96.x;
-    v4->mRows[1].y = b96.y;
-    v4->mRows[1].z = b96.z;
-    v4->mRows[2].x = b108.x;
-    v4->mRows[2].y = b108.y;
-    v4->mRows[2].z = b108.z;
+    orthoXz = boardMtx->mRows[0].z;
+    orthoXy = boardMtx->mRows[0].y;
+    unitX.x = boardMtx->mRows[0].x;
+    unitX.y = orthoXy;
+    unitX.z = orthoXz;
+    orthoYz = boardMtx->mRows[1].z;
+    orthoYy = boardMtx->mRows[1].y;
+    unitY.x = boardMtx->mRows[1].x;
+    unitY.y = orthoYy;
+    unitY.z = orthoYz;
+    VEC_CrossProduct(&unitX, &unitY, &unitZ);
+    normX = &unitX;
+    func_02006a20(normX, normX);
+    normZ = &unitZ;
+    func_02006a20(normZ, normZ);
+    VEC_CrossProduct(&unitZ, &unitX, &unitY);
+    boardMtx->mRows[0].x = unitX.x;
+    boardMtx->mRows[0].y = unitX.y;
+    boardMtx->mRows[0].z = unitX.z;
+    boardMtx->mRows[1].x = unitY.x;
+    boardMtx->mRows[1].y = unitY.y;
+    boardMtx->mRows[1].z = unitY.z;
+    boardMtx->mRows[2].x = unitZ.x;
+    boardMtx->mRows[2].y = unitZ.y;
+    boardMtx->mRows[2].z = unitZ.z;
 }
 
-void func_ov006_021613a8(struct Unkov006_02160774_109 *a0) {
-    func_ov006_021613b4(a0);
+void UpdateAgilitySeesawWrapper(struct AgilityObstacle *obstacle) {
+    UpdateAgilitySeesaw(obstacle);
 }
 
-MtxFx43 *func_ov006_02161328(s32 a0) {
-    struct Unkov006_02160774W *v1;
-    struct Unkov006_021613b4X *v2;
-    MtxFx43 *v3;
-    s32 v4;
-    s32 v5;
+MtxFx43 *GetAgilitySeesawMtx(s32 index) {
+    struct Unkov006_02160774W *placement;
+    struct AgilitySeesaw *seesaw;
+    MtxFx43 *mtx;
+    s32 pivotZ;
+    s32 pivotY;
 
-    v1 = func_0200c488(4, a0);
-    v2 = data_ov006_02164260->mUnk_2c[3][a0]->mUnk_2c;
-    v3 = &v2->mUnk_28;
-    v2->mUnk_28 = v2->mUnk_5c->mModelMtx;
-    v4 = v1->mUnk_08.z;
-    v5 = v1->mUnk_08.y + 0x3000;
-    v2->mUnk_28.mRows[3].x = v1->mUnk_08.x;
-    v2->mUnk_28.mRows[3].y = v5;
-    v2->mUnk_28.mRows[3].z = v4;
-    return v3;
+    placement = func_0200c488(AGILITY_KIND_SEESAW, index);
+    seesaw = data_ov006_02164260->mObstacles[3][index]->mWork;
+    mtx = &seesaw->mBoardMtx;
+    seesaw->mBoardMtx = seesaw->mBoard->mModelMtx;
+    pivotZ = placement->mUnk_08.z;
+    pivotY = placement->mUnk_08.y + 0x3000;
+    seesaw->mBoardMtx.mRows[3].x = placement->mUnk_08.x;
+    seesaw->mBoardMtx.mRows[3].y = pivotY;
+    seesaw->mBoardMtx.mRows[3].z = pivotZ;
+    return mtx;
 }
 
-s32 func_ov006_021612f0(s32 a0) {
-    struct Unkov006_021613b4X *v1;
+s32 IsAgilitySeesawTippedOver(s32 index) {
+    struct AgilitySeesaw *seesaw;
 
-    func_0200c488(4, a0);
-    v1 = data_ov006_02164260->mUnk_2c[3][a0]->mUnk_2c;
-    return v1->mUnk_24;
+    func_0200c488(AGILITY_KIND_SEESAW, index);
+    seesaw = data_ov006_02164260->mObstacles[3][index]->mWork;
+    return seesaw->mAtMinTilt;
 }

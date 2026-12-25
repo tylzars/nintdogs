@@ -280,7 +280,7 @@ void UpdateDogState1130(struct DogObject *dog) {
         itemIndex = touchInput->mUnk_7a;
         if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mUnk_82.mFlags & 1) != 0) {
             item = GetItemOrNull_inline2(itemIndex);
-            if (item && func_ov005_02165308(item, &itemPos) != 0) {
+            if (item && GetBrushTipPos(item, &itemPos) != 0) {
                 func_020271a8(dog, &jointMtxA, 2);
                 func_020271a8(dog, &jointMtxB, 4);
                 SetVec3_inline(&jointPosA, jointMtxA.mRows[3].x, jointMtxA.mRows[3].y, jointMtxA.mRows[3].z);

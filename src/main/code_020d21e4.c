@@ -60,7 +60,7 @@
 char gFontSArchiveName[] = "FTS";
 
 const struct OverlayEntry gOverlayEntries[30] = {
-    {8, func_ov008_0215a0a0},
+    {8, RunWinkViewer},
     {9, RunNinlogoScreen},
     {10, RunSlotGraphScreen},
     {11, func_ov011_0215a0a0},

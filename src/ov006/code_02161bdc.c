@@ -39,339 +39,340 @@
 #include "sin_cos_table.h"
 #include "code_020742bc.h"
 
-char *data_ov006_02163f54 = "NAG";
-char *data_ov006_02163f9c[8] = {"Bar_b1", "Bar_b2", "Bar_b3", "Bar_b4", "Bar_b5", "Bar_b6", "Bar_b7", "Bar_b8"};
+char *gAgilityBarBPrefix = "NAG";
+char *gAgilityBarBJointNames[8] = {"Bar_b1", "Bar_b2", "Bar_b3", "Bar_b4", "Bar_b5", "Bar_b6", "Bar_b7", "Bar_b8"};
 
-void func_ov006_021625cc(void) {}
+void NopUpdateAgilityTunnel(void) {}
 
-void func_ov006_021622ec(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov006_02160774W *a2) {
-    struct Unkov006_02161f1cX *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    NNSG3dResMdl *v7;
-    char b0[64];
-    u32 b64[4];
+void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov006_02160774W *placement) {
+    struct AgilityBarB *barB;
+    s32 jointIndex;
+    s32 sinIndex;
+    s32 mtx02;
+    s32 mtx12;
+    s32 along;
+    NNSG3dResMdl *resMdl;
+    char path[64];
+    u32 jointName[4];
 
-    func_ov006_02162744(a0);
-    a0->mUnk_28 = (s32(*)()) func_ov006_02161c64;
-    a0->mUnk_1c = 4;
-    a0->mUnk_20 = a2;
-    a0->mUnk_2c = func_020038a8(a1, 0xf8);
-    v1 = a0->mUnk_2c;
-    if (v1 == 0) {
+    func_ov006_02162744(obstacle);
+    obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityBarB;
+    obstacle->mUnk_1c = 4;
+    obstacle->mPlacement = placement;
+    obstacle->mWork = func_020038a8(heap, 0xf8);
+    barB = obstacle->mWork;
+    if (barB == NULL) {
         return;
     }
-    snprintf(b0, 0x40, "%s:Ag_Bar_b.nsbmd", data_ov006_02163f54);
-    v1->mUnk_c4 = func_020caa6c(a1, 0x88, func_020ca3a8(a1, ArchiveFileGetAddress(b0)));
-    func_020ca750(v1->mUnk_c4, 0x39ce);
-    func_020ca78c(v1->mUnk_c4, 0x7fff);
-    func_020ca73c(v1->mUnk_c4, 3);
-    func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_c4->mNode);
-    v1->mUnk_c4->mPos = a2->mUnk_08;
-    v1->mUnk_c4->mScale = a2->mUnk_14;
-    v3 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_c4->mModelMtx, FX_SinCosTable_[v3], FX_SinCosTable_[v3 + 1]);
-    v1->mUnk_c8 = v1->mUnk_c4->mModelMtx;
-    v3 = v1->mUnk_c8.mRows[0].y;
-    v4 = v1->mUnk_c8.mRows[0].z;
-    v5 = v1->mUnk_c8.mRows[1].z;
-    v1->mUnk_c8.mRows[0].y = v1->mUnk_c8.mRows[1].x;
-    v1->mUnk_c8.mRows[0].z = v1->mUnk_c8.mRows[2].x;
-    v1->mUnk_c8.mRows[1].z = v1->mUnk_c8.mRows[2].y;
-    v1->mUnk_c8.mRows[1].x = v3;
-    v1->mUnk_c8.mRows[2].x = v4;
-    v1->mUnk_c8.mRows[2].y = v5;
-    for (v2 = 0; v2 < 8; v2++) {
-        v6 = (v2 - 4) * 0x5666u + 0x2b33;
-        v3 = a2->mUnk_04 >> 4 << 1;
-        v1->mUnk_04[v2].x = MUL_FIXED12_ROUNDED(v6, FX_SinCosTable_[v3]);
-        v1->mUnk_04[v2].y = 0;
-        v1->mUnk_04[v2].z = MUL_FIXED12_ROUNDED(v6, FX_SinCosTable_[v3 + 1]);
-        data_ov006_021640e0[v2] = v1->mUnk_c4->mModelMtx;
-        v1->mUnk_64[v2].x = 0;
-        v1->mUnk_64[v2].y = 0;
-        v1->mUnk_64[v2].z = 0;
-        v7 = v1->mUnk_c4->mModel->mUnk_04.mResMdl;
-        b64[0] = 0;
-        b64[1] = 0;
-        b64[2] = 0;
-        b64[3] = 0;
-        snprintf(b64, 0x10, data_ov006_02163f9c[v2]);
-        data_ov006_021640c0[v2] = NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, b64);
-        func_020ca7d8(v1->mUnk_c4, (s16) data_ov006_021640c0[v2], func_ov006_02161bdc);
+    snprintf(path, 0x40, "%s:Ag_Bar_b.nsbmd", gAgilityBarBPrefix);
+    barB->mModel = func_020caa6c(heap, 0x88, func_020ca3a8(heap, ArchiveFileGetAddress(path)));
+    func_020ca750(barB->mModel, 0x39ce);
+    func_020ca78c(barB->mModel, 0x7fff);
+    func_020ca73c(barB->mModel, 3);
+    func_020ca4f4(&data_ov006_02164260->mRootNode, &barB->mModel->mNode);
+    barB->mModel->mPos = placement->mUnk_08;
+    barB->mModel->mScale = placement->mUnk_14;
+    sinIndex = placement->mUnk_04 >> 4 << 1;
+    MTX_RotY43_(&barB->mModel->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
+    barB->mInvRotMtx = barB->mModel->mModelMtx;
+    sinIndex = barB->mInvRotMtx.mRows[0].y;
+    mtx02 = barB->mInvRotMtx.mRows[0].z;
+    mtx12 = barB->mInvRotMtx.mRows[1].z;
+    barB->mInvRotMtx.mRows[0].y = barB->mInvRotMtx.mRows[1].x;
+    barB->mInvRotMtx.mRows[0].z = barB->mInvRotMtx.mRows[2].x;
+    barB->mInvRotMtx.mRows[1].z = barB->mInvRotMtx.mRows[2].y;
+    barB->mInvRotMtx.mRows[1].x = sinIndex;
+    barB->mInvRotMtx.mRows[2].x = mtx02;
+    barB->mInvRotMtx.mRows[2].y = mtx12;
+    for (jointIndex = 0; jointIndex < 8; jointIndex++) {
+        along = (jointIndex - 4) * 0x5666u + 0x2b33;
+        sinIndex = placement->mUnk_04 >> 4 << 1;
+        barB->mJointOffsets[jointIndex].x = MUL_FIXED12_ROUNDED(along, FX_SinCosTable_[sinIndex]);
+        barB->mJointOffsets[jointIndex].y = 0;
+        barB->mJointOffsets[jointIndex].z = MUL_FIXED12_ROUNDED(along, FX_SinCosTable_[sinIndex + 1]);
+        gAgilityBarBMtxs[jointIndex] = barB->mModel->mModelMtx;
+        barB->mSwayVelocities[jointIndex].x = 0;
+        barB->mSwayVelocities[jointIndex].y = 0;
+        barB->mSwayVelocities[jointIndex].z = 0;
+        resMdl = barB->mModel->mModel->mUnk_04.mResMdl;
+        jointName[0] = 0;
+        jointName[1] = 0;
+        jointName[2] = 0;
+        jointName[3] = 0;
+        snprintf(jointName, 0x10, gAgilityBarBJointNames[jointIndex]);
+        gAgilityBarBJointIds[jointIndex] = NNS_G3dGetResDictIdxByName(&resMdl->mNodeInfo, jointName);
+        func_020ca7d8(barB->mModel, (s16) gAgilityBarBJointIds[jointIndex], SetAgilityBarBJointMtx);
     }
-    v1->mUnk_00 = 0;
+    barB->mUpdateFrames = 0;
 }
 
-void func_ov006_02161f1c(struct Unkov006_02160774_109 *a0) {
-    struct Unkov006_02161f1cX *v2;
-    void *v1;
-    s16 v3;
-    s32 v4;
-    s32 v5;
-    s16 v6;
-    s16 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    MtxFx43 *v12;
-    Vec3 b32;
-    Vec3 b44;
-    Vec3 b56;
-    Vec3 b68;
-    Vec3 b80;
-    Vec3 b92;
-    Vec3 b104;
-    Vec3 b116;
-    Vec3 b128;
-    Vec3 b140;
+void CollideAgilityBarB(struct AgilityObstacle *obstacle) {
+    struct AgilityBarB *barB;
+    void *dog;
+    s16 dogSlot;
+    s32 distX;
+    s32 distZ;
+    s16 jointIndex;
+    s16 pointIndex;
+    s32 pointRadius;
+    s32 along;
+    s32 distance;
+    s32 pushX;
+    MtxFx43 *swayMtx;
+    Vec3 dogPos;
+    Vec3 point;
+    Vec3 nearest;
+    Vec3 jointPos;
+    Vec3 fromJoint;
+    Vec3 toPoint;
+    Vec3 barAxis;
+    Vec3 normal;
+    Vec3 target;
+    Vec3 push;
 
-    v1 = 0;
-    v2 = a0->mUnk_2c;
-    for (v3 = 0; v3 < 3; v3++) {
-        if (func_01ffdb08(v3) != 0) {
-            v1 = func_01ffdb08(v3);
+    dog = NULL;
+    barB = obstacle->mWork;
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        if (func_01ffdb08(dogSlot) != NULL) {
+            dog = func_01ffdb08(dogSlot);
         }
     }
-    if (v1 == 0) {
+    if (dog == NULL) {
         return;
     }
-    func_02027658(v1, &b32);
-    v4 = b32.x - v2->mUnk_c4->mPos.x;
-    if (v4 <= 0) {
-        v4 = -v4;
+    func_02027658(dog, &dogPos);
+    distX = dogPos.x - barB->mModel->mPos.x;
+    if (distX <= 0) {
+        distX = -distX;
     }
-    if (v4 > 0x1e000) {
+    if (distX > 0x1e000) {
         return;
     }
-    v5 = b32.z - v2->mUnk_c4->mPos.z;
-    if (v5 <= 0) {
-        v5 = -v5;
+    distZ = dogPos.z - barB->mModel->mPos.z;
+    if (distZ <= 0) {
+        distZ = -distZ;
     }
-    if (v5 > 0x1e000) {
+    if (distZ > 0x1e000) {
         return;
     }
-    v12 = data_ov006_021640e0;
-    for (v6 = 0; v6 < 8; v6++) {
-        for (v7 = 0; v7 < 3; v7++) {
-            switch (v7) {
+    swayMtx = gAgilityBarBMtxs;
+    for (jointIndex = 0; jointIndex < 8; jointIndex++) {
+        for (pointIndex = 0; pointIndex < 3; pointIndex++) {
+            switch (pointIndex) {
                 case 0:
-                    v8 = MulFixedRounded_inline(func_02028120(v1), 0xb33);
-                    func_02027644(v1, &b44);
+                    pointRadius = MulFixedRounded_inline(func_02028120(dog), 0xb33);
+                    func_02027644(dog, &point);
                     break;
                 case 1:
-                    v8 = MulFixedRounded_inline(func_02028120(v1), 0xccd);
-                    func_02027608(v1, &b44);
+                    pointRadius = MulFixedRounded_inline(func_02028120(dog), 0xccd);
+                    func_02027608(dog, &point);
                     break;
                 case 2:
-                    v8 = MulFixedRounded_inline(func_02028120(v1), 0xccd);
-                    func_020275cc(v1, &b44);
+                    pointRadius = MulFixedRounded_inline(func_02028120(dog), 0xccd);
+                    func_020275cc(dog, &point);
                     break;
             }
-            SetVec3_inline(&b104, v12->mRows[1].x, v12->mRows[1].y, v12->mRows[1].z);
-            VEC_Add(&v2->mUnk_c4->mPos, &v2->mUnk_04[v6], &b68);
-            VEC_Subtract(&b44, &b68, &b80);
-            v9 = VEC_DotProduct(&b80, &b104);
-            AddScaledVec3(v9, &b104, &b68, &b56);
-            VEC_Subtract(&b44, &b56, &b92);
-            v10 = VEC_Mag(&b92);
-            if (v10 < v8 && v9 > 0 && v9 < 0x8000) {
-                v2->mUnk_64[v6].x = 0;
-                v2->mUnk_64[v6].y = 0;
-                v2->mUnk_64[v6].z = 0;
-                if (v10 > 0x29) {
-                    VEC_Normalize(&b92, &b116);
-                    AddScaledVec3(-v8, &b116, &b44, &b128);
-                    VEC_Subtract(&b128, &b56, &b140);
-                    if (b140.x < -0x19a) {
-                        b140.x = -0x19a;
+            SetVec3_inline(&barAxis, swayMtx->mRows[1].x, swayMtx->mRows[1].y, swayMtx->mRows[1].z);
+            VEC_Add(&barB->mModel->mPos, &barB->mJointOffsets[jointIndex], &jointPos);
+            VEC_Subtract(&point, &jointPos, &fromJoint);
+            along = VEC_DotProduct(&fromJoint, &barAxis);
+            AddScaledVec3(along, &barAxis, &jointPos, &nearest);
+            VEC_Subtract(&point, &nearest, &toPoint);
+            distance = VEC_Mag(&toPoint);
+            if (distance < pointRadius && along > 0 && along < 0x8000) {
+                barB->mSwayVelocities[jointIndex].x = 0;
+                barB->mSwayVelocities[jointIndex].y = 0;
+                barB->mSwayVelocities[jointIndex].z = 0;
+                if (distance > 0x29) {
+                    VEC_Normalize(&toPoint, &normal);
+                    AddScaledVec3(-pointRadius, &normal, &point, &target);
+                    VEC_Subtract(&target, &nearest, &push);
+                    if (push.x < -0x19a) {
+                        push.x = -0x19a;
                     }
-                    if (b140.x > 0x19a) {
-                        b140.x = 0x19a;
+                    if (push.x > 0x19a) {
+                        push.x = 0x19a;
                     }
-                    if (b140.z < -0x19a) {
-                        b140.z = -0x19a;
+                    if (push.z < -0x19a) {
+                        push.z = -0x19a;
                     }
-                    if (b140.z > 0x19a) {
-                        b140.z = 0x19a;
+                    if (push.z > 0x19a) {
+                        push.z = 0x19a;
                     }
-                    TransformPoint(&b140, &v2->mUnk_c8, &b140);
-                    v11 = v12->mRows[1].x - b140.x;
-                    v9 = v12->mRows[1].z - b140.z;
-                    if (v11 > 0x52) {
-                        v11 = 0x52;
+                    TransformPoint(&push, &barB->mInvRotMtx, &push);
+                    pushX = swayMtx->mRows[1].x - push.x;
+                    along = swayMtx->mRows[1].z - push.z;
+                    if (pushX > 0x52) {
+                        pushX = 0x52;
                     }
-                    if (v11 < -0x52) {
-                        v11 = -0x52;
+                    if (pushX < -0x52) {
+                        pushX = -0x52;
                     }
-                    if (v9 > 0x52) {
-                        v9 = 0x52;
+                    if (along > 0x52) {
+                        along = 0x52;
                     }
-                    if (v9 < -0x52) {
-                        v9 = -0x52;
+                    if (along < -0x52) {
+                        along = -0x52;
                     }
-                    v12->mRows[1].x -= v11;
-                    v12->mRows[1].z -= v9;
+                    swayMtx->mRows[1].x -= pushX;
+                    swayMtx->mRows[1].z -= along;
                     func_0208f350(0xf);
                 }
             }
         }
-        v12++;
+        swayMtx++;
     }
 }
 
-s32 data_ov006_021640c0[8];
-MtxFx43 data_ov006_021640e0[8];
+s32 gAgilityBarBJointIds[8];
+MtxFx43 gAgilityBarBMtxs[8];
 
-void func_ov006_02161c90(struct Unkov006_02160774_109 *a0) {
-    struct Unkov006_02161f1cX *v1;
-    s32 v2;
-    MtxFx43 *v3;
-    Vec3 *v5;
+// Each weave bar swings back upright and damps.
+void UpdateAgilityBarBSway(struct AgilityObstacle *obstacle) {
+    struct AgilityBarB *barB;
+    s32 jointIndex;
+    MtxFx43 *swayMtx;
+    Vec3 *velocity;
     s32 v6;
     s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s64 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
+    s32 axisXz;
+    s32 axisXy;
+    s32 axisYx;
+    s32 axisYz;
+    s64 springX;
+    s32 axisZz;
+    s32 axisZy;
+    s32 axisZComponent;
+    s32 velocityZ;
     s32 v17;
-    Vec3 *v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v25;
-    s32 v26;
-    Vec3 *v28;
-    Vec3 *v29;
-    Vec3 b16;
-    Vec3 b28;
-    Vec3 b40;
+    Vec3 *swayAxis;
+    s32 velX;
+    s32 velY;
+    s32 velZ;
+    s32 absAxisX;
+    s32 absVelX;
+    s32 absAxisZ;
+    s32 absVelZ;
+    Vec3 *axisYRef;
+    Vec3 *axisXRef;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
 
-    v1 = a0->mUnk_2c;
-    v3 = data_ov006_021640e0;
-    v5 = v1->mUnk_64;
+    barB = obstacle->mWork;
+    swayMtx = gAgilityBarBMtxs;
+    velocity = barB->mSwayVelocities;
     v6 = 0;
     v7 = 0;
-    for (v2 = 0; v2 < 8; v2++) {
-        v8 = v3->mRows[0].z;
-        v9 = v3->mRows[0].y;
-        b16.x = v3->mRows[0].x;
-        b16.y = v9;
-        b16.z = v8;
-        v11 = v3->mRows[1].z;
-        v13 = v3->mRows[1].y;
-        v10 = v3->mRows[1].x;
-        b28.y = v13;
-        b28.z = v11;
-        b28.x = v10;
-        v12 = (s64) v10 * 0x29;
-        v13 = v3->mRows[2].z;
-        v14 = v3->mRows[2].y;
-        b40.x = v3->mRows[2].x;
-        b40.y = v14;
-        b40.z = v13;
-        v5->x -= (s32) ((v12 + 0x800) >> 12);
-        v15 = b28.z;
-        v16 = v5->z;
-        v17 = v15 >> 0x1f;
-        v18 = &b28;
-        v5->z = v16 - MUL_FIXED12_ROUNDED(v15, 0x29);
-        VEC_Add(v5, v18, v18);
-        v19 = v5->x;
-        v5->x = MUL_FIXED12_ROUNDED(v19, 0xe66);
-        v20 = v5->y;
-        v5->y = MUL_FIXED12_ROUNDED(v20, 0xe66);
-        v21 = v5->z;
-        v5->z = MUL_FIXED12_ROUNDED(v21, 0xe66);
-        v22 = b28.x;
-        if (v22 <= 0) {
-            v22 = -v22;
+    for (jointIndex = 0; jointIndex < 8; jointIndex++) {
+        axisXz = swayMtx->mRows[0].z;
+        axisXy = swayMtx->mRows[0].y;
+        axisX.x = swayMtx->mRows[0].x;
+        axisX.y = axisXy;
+        axisX.z = axisXz;
+        axisYz = swayMtx->mRows[1].z;
+        axisZz = swayMtx->mRows[1].y;
+        axisYx = swayMtx->mRows[1].x;
+        axisY.y = axisZz;
+        axisY.z = axisYz;
+        axisY.x = axisYx;
+        springX = (s64) axisYx * 0x29;
+        axisZz = swayMtx->mRows[2].z;
+        axisZy = swayMtx->mRows[2].y;
+        axisZ.x = swayMtx->mRows[2].x;
+        axisZ.y = axisZy;
+        axisZ.z = axisZz;
+        velocity->x -= (s32) ((springX + 0x800) >> 12);
+        axisZComponent = axisY.z;
+        velocityZ = velocity->z;
+        v17 = axisZComponent >> 0x1f;
+        swayAxis = &axisY;
+        velocity->z = velocityZ - MUL_FIXED12_ROUNDED(axisZComponent, 0x29);
+        VEC_Add(velocity, swayAxis, swayAxis);
+        velX = velocity->x;
+        velocity->x = MUL_FIXED12_ROUNDED(velX, 0xe66);
+        velY = velocity->y;
+        velocity->y = MUL_FIXED12_ROUNDED(velY, 0xe66);
+        velZ = velocity->z;
+        velocity->z = MUL_FIXED12_ROUNDED(velZ, 0xe66);
+        absAxisX = axisY.x;
+        if (absAxisX <= 0) {
+            absAxisX = -absAxisX;
         }
-        if (v22 < 8) {
-            v23 = v5->x;
-            if (v23 <= 0) {
-                v23 = -v23;
+        if (absAxisX < 8) {
+            absVelX = velocity->x;
+            if (absVelX <= 0) {
+                absVelX = -absVelX;
             }
-            if (v23 < 8) {
-                b28.x = 0;
-                v5->x = 0;
-            }
-        }
-        v25 = b28.z;
-        if (v25 <= 0) {
-            v25 = -v25;
-        }
-        if (v25 < 8) {
-            v26 = v5->z;
-            if (v26 <= 0) {
-                v26 = -v26;
-            }
-            if (v26 < 8) {
-                v5->z = 0;
-                b28.z = 0;
+            if (absVelX < 8) {
+                axisY.x = 0;
+                velocity->x = 0;
             }
         }
-        if (((v1->mUnk_00 - v2) & 0x3f) == 0) {
-            v28 = &b28;
-            VEC_Normalize(v28, v28);
-            VEC_CrossProduct(&b28, &b40, &b16);
-            v29 = &b16;
-            VEC_Normalize(v29, v29);
-            VEC_CrossProduct(&b16, &b28, &b40);
+        absAxisZ = axisY.z;
+        if (absAxisZ <= 0) {
+            absAxisZ = -absAxisZ;
         }
-        v3->mRows[0].x = b16.x;
-        v3->mRows[0].y = b16.y;
-        v5++;
-        v3->mRows[0].z = b16.z;
-        v3->mRows[1].x = b28.x;
-        v3->mRows[1].y = b28.y;
-        v3->mRows[1].z = b28.z;
-        v3->mRows[2].x = b40.x;
-        v3->mRows[2].y = b40.y;
-        v3->mRows[2].z = b40.z;
-        v3++;
+        if (absAxisZ < 8) {
+            absVelZ = velocity->z;
+            if (absVelZ <= 0) {
+                absVelZ = -absVelZ;
+            }
+            if (absVelZ < 8) {
+                velocity->z = 0;
+                axisY.z = 0;
+            }
+        }
+        if (((barB->mUpdateFrames - jointIndex) & 0x3f) == 0) {
+            axisYRef = &axisY;
+            VEC_Normalize(axisYRef, axisYRef);
+            VEC_CrossProduct(&axisY, &axisZ, &axisX);
+            axisXRef = &axisX;
+            VEC_Normalize(axisXRef, axisXRef);
+            VEC_CrossProduct(&axisX, &axisY, &axisZ);
+        }
+        swayMtx->mRows[0].x = axisX.x;
+        swayMtx->mRows[0].y = axisX.y;
+        velocity++;
+        swayMtx->mRows[0].z = axisX.z;
+        swayMtx->mRows[1].x = axisY.x;
+        swayMtx->mRows[1].y = axisY.y;
+        swayMtx->mRows[1].z = axisY.z;
+        swayMtx->mRows[2].x = axisZ.x;
+        swayMtx->mRows[2].y = axisZ.y;
+        swayMtx->mRows[2].z = axisZ.z;
+        swayMtx++;
     }
 }
 
-void func_ov006_02161c64(struct Unkov006_02160774_109 *a0) {
-    struct Unkov006_02161f1cX *v1;
+void UpdateAgilityBarB(struct AgilityObstacle *obstacle) {
+    struct AgilityBarB *barB;
 
-    v1 = a0->mUnk_2c;
-    v1->mUnk_00++;
-    func_ov006_02161f1c(a0);
-    func_ov006_02161c90(a0);
+    barB = obstacle->mWork;
+    barB->mUpdateFrames++;
+    CollideAgilityBarB(obstacle);
+    UpdateAgilityBarBSway(obstacle);
 }
 
-void func_ov006_02161bdc(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    s32 v2;
-    s32 a3;
-    s32 v1;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void SetAgilityBarBJointMtx(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
+    s32 i;
+    s32 jointIndex;
+    s32 nodeId;
+    s32 posZ;
+    s32 posY;
+    s32 posX;
 
-    v1 = a0->mC[1];
-    for (v2 = 0; v2 < 8; v2++) {
-        if (v1 == data_ov006_021640c0[v2]) {
-            a3 = v2;
+    nodeId = renderState->mC[1];
+    for (i = 0; i < 8; i++) {
+        if (nodeId == gAgilityBarBJointIds[i]) {
+            jointIndex = i;
         }
     }
-    v3 = a1->mRows[3].z;
-    v4 = a1->mRows[3].y;
-    v5 = a1->mRows[3].x;
-    *a1 = data_ov006_021640e0[a3];
-    a1->mRows[3].x = v5;
-    a1->mRows[3].y = v4;
-    a1->mRows[3].z = v3;
+    posZ = jointMtx->mRows[3].z;
+    posY = jointMtx->mRows[3].y;
+    posX = jointMtx->mRows[3].x;
+    *jointMtx = gAgilityBarBMtxs[jointIndex];
+    jointMtx->mRows[3].x = posX;
+    jointMtx->mRows[3].y = posY;
+    jointMtx->mRows[3].z = posZ;
 }

@@ -29,7 +29,7 @@ static inline s32 func_ov005_0215c9ac_inline4(Vec3 *a0, Vec3 *a1) {
     v3 = GetItemOrNull_inline(v2);
     if (func_ov005_0215c9ac_inline2(v3) != 0 && (v1->mUnk_82.mFlags & 1) != 0) {
         v3 = GetItemOrNull_inline(v2);
-        if (v3 && func_ov005_02165308(v3, a0) != 0) {
+        if (v3 && GetBrushTipPos(v3, a0) != 0) {
             SetVec3_inline(&b0, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                            NNS_G3dGlb.mCameraMtx.mRows[2].z);
             VEC_Add(a0, &b0, a1);
