@@ -32,7 +32,7 @@ s32 func_020568c4(struct DogObject *a0, struct DogObject *a1) {
             }
             break;
         case 1:
-            return func_02057764(a0, a1, 0);
+            return PickDogCondition1Or2OtherDogState(a0, a1, 0);
         case 0:
             return TryStartDogPairState642_inline(a0);
     }
@@ -57,7 +57,7 @@ s32 func_02056404(struct DogObject *a0, struct DogObject *a1) {
             }
             break;
         case 1:
-            return func_02057764(a0, a1, 0);
+            return PickDogCondition1Or2OtherDogState(a0, a1, 0);
         case 0:
             switch (PickRandomBelow_inline(3)) {
                 case 0:

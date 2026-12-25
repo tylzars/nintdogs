@@ -1583,7 +1583,7 @@ void UpdateDogState608(struct DogObject *dog) {
     targetItem = func_020361ac(dog);
     targetObject = func_02036164(dog);
     hasTarget10 = func_0203614c(dog);
-    if (targetDog && func_02058408(dog, targetDog) != 0) {
+    if (targetDog && TrySetDogState771(dog, targetDog) != 0) {
         return;
     }
     if (targetItem != NULL && func_ov003_02198408(dog) != 0) {

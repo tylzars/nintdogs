@@ -47,7 +47,7 @@ s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
                 case 0:
                     return TryStartDogPairState661_inline(a0);
                 case 1:
-                    return func_02057148(a0, a1, 0);
+                    return PickDogCondition3To5OtherDogState(a0, a1, 0);
             }
             break;
         case 0:

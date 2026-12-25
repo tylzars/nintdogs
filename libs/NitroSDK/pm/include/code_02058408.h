@@ -4,6 +4,6 @@
 
 struct DogObject;
 
-s32 func_02058408(struct DogObject *a0, struct DogObject *a1);
-void func_0205846c(struct DogObject *a0);
-void func_02058494(struct DogObject *a0);
+BOOL TrySetDogState771(struct DogObject *dog, struct DogObject *other);
+void EnterDogState776(struct DogObject *dog);
+void EnterDogState775(struct DogObject *dog);

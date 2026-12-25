@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_02056b4c(struct DogObject *a0, struct DogObject *a1);
+BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other);

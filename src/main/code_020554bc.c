@@ -335,7 +335,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
     v21->mRandomSeed = v21->mRandomSeed * 0x10dcd + 1;
     switch (a0->mConditionKind) {
         case 0:
-            return func_02056b4c(a0, a1);
+            return PickDogCondition0PairState(a0, a1);
         case 1:
             return func_020568c4(a0, a1);
         case 2:

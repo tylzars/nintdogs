@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-s32 func_02057148(struct DogObject *a0, struct DogObject *a1, s32 a2);
+BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *other, s32 extraRollRange);

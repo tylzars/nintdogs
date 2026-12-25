@@ -16,12 +16,12 @@ s32 func_02055440(struct DogObject *a0, struct DogObject *a1, s32 a2) {
     v1 = a0->mConditionKind;
     switch (v1) {
         case 0:
-            return func_02057d5c(a0, a1, a2);
+            return PickDogCondition0OtherDogState(a0, a1, a2);
         case 1:
         case 2:
-            return func_02057764(a0, a1, a2);
+            return PickDogCondition1Or2OtherDogState(a0, a1, a2);
         case 3:
-            return func_02057148(a0, a1, a2);
+            return PickDogCondition3To5OtherDogState(a0, a1, a2);
         default:
             return 0;
     }
