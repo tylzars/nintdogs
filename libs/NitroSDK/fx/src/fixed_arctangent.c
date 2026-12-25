@@ -5,85 +5,85 @@
 s32 FX_Div(s32 numer, s32 denom);
 
 u16 FX_Atan2Idx(s32 y, s32 x) {
-    s32 c;
-    s32 d;
-    s32 e;
-    s32 f;
+    s32 smaller;
+    s32 baseAngle;
+    s32 isAdded;
+    s32 absY;
 
     if (y > 0) {
         if (x > 0) {
             if (x > y) {
-                c = y;
-                d = 0;
-                e = 1;
+                smaller = y;
+                baseAngle = 0;
+                isAdded = 1;
             } else if (x < y) {
-                c = x;
+                smaller = x;
                 x = y;
-                d = 0x4000;
-                e = 0;
+                baseAngle = ANGLE_QUARTER_TURN;
+                isAdded = 0;
             } else {
-                return 0x2000;
+                return ANGLE_EIGHTH_TURN;
             }
         } else if (x < 0) {
             x = -x;
             if (x < y) {
-                c = x;
+                smaller = x;
                 x = y;
-                d = 0x4000;
-                e = 1;
+                baseAngle = ANGLE_QUARTER_TURN;
+                isAdded = 1;
             } else if (x > y) {
-                c = y;
-                d = 0x8000;
-                e = 0;
+                smaller = y;
+                baseAngle = ANGLE_HALF_TURN;
+                isAdded = 0;
             } else {
-                return 0x6000;
+                return ANGLE_HALF_TURN - ANGLE_EIGHTH_TURN;
             }
         } else {
-            return 0x4000;
+            return ANGLE_QUARTER_TURN;
         }
     } else if (y < 0) {
-        f = -y;
+        absY = -y;
         if (x < 0) {
             x = -x;
-            if (x > f) {
-                d = -0x8000;
-                c = f;
-                e = 1;
-            } else if (x < f) {
-                c = x;
-                x = f;
-                d = -0x4000;
-                e = 0;
+            if (x > absY) {
+                baseAngle = -ANGLE_HALF_TURN;
+                smaller = absY;
+                isAdded = 1;
+            } else if (x < absY) {
+                smaller = x;
+                x = absY;
+                baseAngle = -ANGLE_QUARTER_TURN;
+                isAdded = 0;
             } else {
-                return 0xa000;
+                return ANGLE_HALF_TURN + ANGLE_EIGHTH_TURN;
             }
         } else if (x > 0) {
-            if (x < f) {
-                c = x;
-                x = f;
-                d = -0x4000;
-                e = 1;
-            } else if (x > f) {
-                d = 0;
-                c = f;
-                e = 0;
+            if (x < absY) {
+                smaller = x;
+                x = absY;
+                baseAngle = -ANGLE_QUARTER_TURN;
+                isAdded = 1;
+            } else if (x > absY) {
+                baseAngle = 0;
+                smaller = absY;
+                isAdded = 0;
             } else {
-                return 0xe000;
+                return ANGLE_FULL_TURN - ANGLE_EIGHTH_TURN;
             }
         } else {
-            return 0xc000;
+            return ANGLE_MINUS_QUARTER_TURN;
         }
     } else {
         if (x >= 0) {
             return 0;
         }
-        return 0x8000;
+        return ANGLE_HALF_TURN;
     }
     if (x == 0) {
         return 0;
     }
-    if (e != 0) {
-        return d + FX_AtanIdxTable_[FX_Div(c, x) >> 5];
+    if (isAdded != 0) {
+        return baseAngle + FX_AtanIdxTable_[FX_Div(smaller, x) >> 5];
     }
-    return d - FX_AtanIdxTable_[FX_Div(c, x) >> 5];
+    return baseAngle - FX_AtanIdxTable_[FX_Div(smaller, x) >> 5];
 }

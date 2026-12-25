@@ -5,7 +5,7 @@
 #include "code_02087670.h"
 #include "code_020879f4.h"
 
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
+void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
@@ -46,8 +46,8 @@ u32 FSi_GetPackedName(const u8 *name, s32 nameLen) {
             if (name[charIndex] == 0) {
                 break;
             }
-            diff = name[charIndex] - 0x41;
-            packed |= ((diff <= 0x19) ? diff + 0x61 : diff + 0x41) << (charIndex * 8);
+            diff = name[charIndex] - 'A';
+            packed |= ((diff <= 'Z' - 'A') ? diff + 'a' : diff + 'A') << (charIndex * 8);
         }
     }
     return packed;

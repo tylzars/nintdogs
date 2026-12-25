@@ -1,4 +1,5 @@
 #include "code_02087034.h"
+#include "code_02087f84.h"
 
 void CopyArchiveTableBytes(SyncReadParam *param, void *dst, u32 length);
 s32 TranslateCommand(FSFile *file, u32 command);
@@ -7,25 +8,25 @@ s32 OpenFileFastCommand(FSFile *file) {
     u32 fatEntry[2];
     SyncReadParam readParam;
     FSArchive *arc = file->mArc;
-    u32 fileId = file->mArg.w.mUnk_04;
-    u32 entryOffset = fileId << 3;
+    u32 fileId = file->mArg.d.mId.mFileId;
+    u32 entryOffset = fileId * sizeof(fatEntry);
 
     if (entryOffset >= arc->mFatSize) {
-        return 1;
+        return ARCHIVE_RESULT_FAILED;
     }
     readParam.mArc = arc;
     readParam.mPos = arc->mFat + entryOffset;
-    CopyArchiveTableBytes(&readParam, fatEntry, 8);
-    file->mArg.w.mUnk_00 = fatEntry[0];
-    file->mArg.w.mUnk_04 = fatEntry[1];
-    file->mArg.w.mUnk_08 = fileId;
-    return TranslateCommand(file, 7);
+    CopyArchiveTableBytes(&readParam, fatEntry, sizeof(fatEntry));
+    file->mArg.range.mStart = fatEntry[0];
+    file->mArg.range.mEnd = fatEntry[1];
+    file->mArg.range.mFileId = fileId;
+    return TranslateCommand(file, ARCHIVE_COMMAND_OPEN_BY_RANGE);
 }
 
 s32 OpenFileDirectCommand(FSFile *file) {
-    file->mProp.w.mUnk_04 = file->mArg.w.mUnk_00;
-    file->mPosition = file->mArg.w.mUnk_00;
-    file->mProp.w.mUnk_08 = file->mArg.w.mUnk_04;
-    file->mProp.w.mUnk_00 = file->mArg.w.mUnk_08;
-    return 0;
+    file->mProp.file.mStart = file->mArg.range.mStart;
+    file->mPosition = file->mArg.range.mStart;
+    file->mProp.file.mEnd = file->mArg.range.mEnd;
+    file->mProp.file.mFileId = file->mArg.range.mFileId;
+    return ARCHIVE_RESULT_SUCCESS;
 }

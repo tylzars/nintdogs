@@ -27,28 +27,28 @@ s32 FX_Atan2(s32 y, s32 x) {
             } else if (x < y) {
                 smaller = x;
                 larger = y;
-                baseAngle = 0x1922;
+                baseAngle = RADIANS_QUARTER_TURN;
                 isAdded = 0;
             } else {
-                return 0xc91;
+                return RADIANS_EIGHTH_TURN;
             }
         } else if (x < 0) {
             x = -x;
             if (x < y) {
                 smaller = x;
                 larger = y;
-                baseAngle = 0x1922;
+                baseAngle = RADIANS_QUARTER_TURN;
                 isAdded = 1;
             } else if (x > y) {
                 smaller = y;
                 larger = x;
-                baseAngle = 0x3244;
+                baseAngle = RADIANS_HALF_TURN;
                 isAdded = 0;
             } else {
-                return 0x25b3;
+                return RADIANS_HALF_TURN - RADIANS_EIGHTH_TURN;
             }
         } else {
-            return 0x1922;
+            return RADIANS_QUARTER_TURN;
         }
     } else if (y < 0) {
         y = -y;
@@ -57,21 +57,21 @@ s32 FX_Atan2(s32 y, s32 x) {
             if (x > y) {
                 smaller = y;
                 larger = x;
-                baseAngle = 0xffffcdbc;
+                baseAngle = -RADIANS_HALF_TURN;
                 isAdded = 1;
             } else if (x < y) {
                 smaller = x;
                 larger = y;
-                baseAngle = 0xffffe6de;
+                baseAngle = -RADIANS_QUARTER_TURN;
                 isAdded = 0;
             } else {
-                return 0xffffda4d;
+                return -(RADIANS_HALF_TURN - RADIANS_EIGHTH_TURN);
             }
         } else if (x > 0) {
             if (x < y) {
                 smaller = x;
                 larger = y;
-                baseAngle = 0xffffe6de;
+                baseAngle = -RADIANS_QUARTER_TURN;
                 isAdded = 1;
             } else if (x > y) {
                 baseAngle = 0;
@@ -79,13 +79,13 @@ s32 FX_Atan2(s32 y, s32 x) {
                 larger = x;
                 isAdded = baseAngle;
             } else {
-                return -0xc91;
+                return -RADIANS_EIGHTH_TURN;
             }
         } else {
-            return 0xffffe6de;
+            return -RADIANS_QUARTER_TURN;
         }
     } else {
-        return x >= 0 ? 0 : 0x3244;
+        return x >= 0 ? 0 : RADIANS_HALF_TURN;
     }
     if (larger == 0) {
         return 0;

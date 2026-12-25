@@ -22,18 +22,18 @@ void GX_BeginLoadBGExtPltt(void) {
 
     sBGExtPltt = bankMask;
     switch (bankMask) {
-        case 0:
+        case VRAM_BANK_NONE:
             break;
-        case 16:
+        case VRAM_BANK_E:
             gBgExtPaletteLoadBase = HW_LCDC_VRAM_E;
             gBgExtPaletteLoadBaseOffset = 0;
             break;
-        case 64:
+        case VRAM_BANK_G:
             gBgExtPaletteLoadBase = HW_LCDC_VRAM_G;
             gBgExtPaletteLoadBaseOffset = 0x4000;
             break;
-        case 32:
-        case 96:
+        case VRAM_BANK_F:
+        case VRAM_BANK_F | VRAM_BANK_G:
             gBgExtPaletteLoadBase = HW_LCDC_VRAM_F;
             gBgExtPaletteLoadBaseOffset = 0;
             break;
@@ -64,14 +64,14 @@ void GX_BeginLoadOBJExtPltt(void) {
     s32 bankMask = GX_ResetBankForOBJExtPltt();
 
     sOBJExtPltt = bankMask;
-    if (bankMask == 0) {
+    if (bankMask == VRAM_BANK_NONE) {
         return;
     }
     switch (bankMask) {
-        case 32:
+        case VRAM_BANK_F:
             gObjExtPaletteLoadBase = HW_LCDC_VRAM_F;
             break;
-        case 64:
+        case VRAM_BANK_G:
             gObjExtPaletteLoadBase = HW_LCDC_VRAM_G;
             break;
     }
@@ -106,8 +106,6 @@ void GXS_BeginLoadBGExtPltt(void) {
     gSubBgExtPaletteLoadBankMask = GX_ResetBankForSubBGExtPltt();
 }
 
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
-
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1) {
         MI_DmaCopy32Async(GXi_DmaId, src, (void *) (offset + HW_LCDC_VRAM_H), size, 0, 0);
@@ -132,8 +130,6 @@ void GXS_EndLoadBGExtPltt(void) {
 void GXS_BeginLoadOBJExtPltt(void) {
     gSubObjExtPaletteLoadBankMask = GX_ResetBankForSubOBJExtPltt();
 }
-
-void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1) {

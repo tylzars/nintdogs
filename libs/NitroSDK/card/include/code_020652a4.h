@@ -21,6 +21,10 @@ typedef struct CardCommandArg {
     /* 3c */ u32 mUnk_3c;
 } CardCommandArg;
 
+// CARDiCommon.mPriority values that place the task thread next to the priority of the thread that starts a task.
+#define THREAD_PRIORITY_CALLER_MINUS_ONE 0x20
+#define THREAD_PRIORITY_CALLER_PLUS_ONE 0x21
+
 typedef struct CARDiCommon CARDiCommon;
 
 struct CARDiCommon {
@@ -49,7 +53,7 @@ struct CARDiCommon {
 };
 
 extern CardCommandArg gRequestBlock;
-extern u8 gRomHeaderCopy[];
+extern u8 gRomHeaderCopy[0x160];
 extern s32 gCardEnabled;
 extern CARDiCommon gAccessState;
 

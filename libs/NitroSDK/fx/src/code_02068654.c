@@ -18,16 +18,16 @@ void FX_Init(void) {}
 // Arctangent of a fixed point ratio as a 16-bit angle.
 s32 ComputeAtanIdx(s32 ratio) {
     if (ratio >= 0) {
-        if (ratio > 0x1000) {
-            return (u16) (0x4000 - FX_AtanIdxTable_[FX_Inv(ratio) >> 5]);
+        if (ratio > FIXED12_UNIT) {
+            return (u16) (ANGLE_QUARTER_TURN - FX_AtanIdxTable_[FX_Inv(ratio) >> 5]);
         }
-        return ratio < 0x1000 ? (u16) FX_AtanIdxTable_[ratio >> 5] : 0x2000;
+        return ratio < FIXED12_UNIT ? (u16) FX_AtanIdxTable_[ratio >> 5] : ANGLE_EIGHTH_TURN;
     }
-    if (ratio < -0x1000) {
-        return (u16) (FX_AtanIdxTable_[FX_Inv(-ratio) >> 5] - 0x4000);
+    if (ratio < -FIXED12_UNIT) {
+        return (u16) (FX_AtanIdxTable_[FX_Inv(-ratio) >> 5] - ANGLE_QUARTER_TURN);
     }
-    if (ratio <= -0x1000) {
-        return 0xe000;
+    if (ratio <= -FIXED12_UNIT) {
+        return ANGLE_FULL_TURN - ANGLE_EIGHTH_TURN;
     }
     return (u16) -FX_AtanIdxTable_[-ratio >> 5];
 }

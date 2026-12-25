@@ -17,7 +17,7 @@ BOOL OpenFileFast(FSFile *file, FSFileID fileId);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {
-    if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
+    if (info->mCompressedSizeAndFlags.bytes[3] & OVERLAY_FLAG_COMPRESSED) {
         return info->mCompressedSizeAndFlags.f.mCompressed;
     }
     return info->mRamSize;
@@ -45,74 +45,74 @@ void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info) {
     *fileID = id;
 }
 
-BOOL LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
+BOOL LoadOverlayInfoCore(FSOverlayInfo *info, u32 target, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
                          u32 ovt7Offset, u32 ovt7Length) {
     FSFile file;
     FSFileID id;
-    u32 off;
+    u32 offset;
     u32 tableOffset;
     u32 tableLength;
 
-    if (selector == 0) {
+    if (target == 0) {
         tableOffset = ovt9Offset;
         tableLength = ovt9Length;
     } else {
         tableOffset = ovt7Offset;
         tableLength = ovt7Length;
     }
-    off = index << 5;
-    if (off >= tableLength) {
+    offset = index * OVERLAY_TABLE_ENTRY_SIZE;
+    if (offset >= tableLength) {
         return FALSE;
     }
     InitFile(&file);
-    if (!OpenFileDirect(&file, arc, tableOffset + off, tableOffset + tableLength, -1)) {
+    if (!OpenFileDirect(&file, arc, tableOffset + offset, tableOffset + tableLength, -1)) {
         return FALSE;
     }
-    if (FS_ReadFile(&file, info, 0x20) != 0x20) {
+    if (FS_ReadFile(&file, info, OVERLAY_TABLE_ENTRY_SIZE) != OVERLAY_TABLE_ENTRY_SIZE) {
         FS_CloseFile(&file);
         return FALSE;
     }
     FS_CloseFile(&file);
-    info->mTarget = selector;
+    info->mTarget = target;
     FS_GetOverlayFileID(&id, info);
     if (!OpenFileFast(&file, id)) {
         return FALSE;
     }
-    info->mFileOffset = file.mProp.w.mUnk_04;
-    info->mFileLength = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+    info->mFileOffset = file.mProp.file.mStart;
+    info->mFileLength = file.mProp.file.mEnd - file.mProp.file.mStart;
     FS_CloseFile(&file);
     return TRUE;
 }
 
-BOOL LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
+BOOL LoadOverlayInfo(FSOverlayInfo *info, u32 target, u32 index) {
     FSFile file;
     FSFileID id;
     OverlayTableImage *table;
     const CARDRomRegion *ovt9Region = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable0;
     const CARDRomRegion *ovt7Region = &SYSTEM_WORK_PTR->mRomHeader.mHead.mOverlayTable1;
 
-    if (selector == 0) {
+    if (target == 0) {
         table = &fsi_ovt9;
     } else {
         table = &fsi_ovt7;
     }
     if (table->mData != 0) {
-        if ((index << 5) >= table->mSize) {
+        if (index * OVERLAY_TABLE_ENTRY_SIZE >= table->mSize) {
             return FALSE;
         }
-        MI_CpuCopy8((u8 *) table->mData + (index << 5), info, 0x20);
-        info->mTarget = selector;
+        MI_CpuCopy8((u8 *) table->mData + index * OVERLAY_TABLE_ENTRY_SIZE, info, OVERLAY_TABLE_ENTRY_SIZE);
+        info->mTarget = target;
         InitFile(&file);
         FS_GetOverlayFileID(&id, info);
         if (!OpenFileFast(&file, id)) {
             return FALSE;
         }
-        info->mFileOffset = file.mProp.w.mUnk_04;
-        info->mFileLength = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
+        info->mFileOffset = file.mProp.file.mStart;
+        info->mFileLength = file.mProp.file.mEnd - file.mProp.file.mStart;
         FS_CloseFile(&file);
         return TRUE;
     } else {
-        return LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, ovt9Region->mOffset, ovt9Region->mLength,
+        return LoadOverlayInfoCore(info, target, index, &fsi_arc_rom, ovt9Region->mOffset, ovt9Region->mLength,
                                    ovt7Region->mOffset, ovt7Region->mLength);
     }
 }

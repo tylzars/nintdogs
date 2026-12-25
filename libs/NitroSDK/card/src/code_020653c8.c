@@ -3,6 +3,7 @@
 #include "code_020652a4.h"
 #include "code_0207f3ec.h"
 #include "code_02080ca4.h"
+#include "code_02066588.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -22,7 +23,7 @@ void UnlockResource(u32 lockId, u32 target) {
         }
         common->mLockRef--;
         if (common->mLockRef == 0) {
-            common->mLockOwner = -3;
+            common->mLockOwner = CARD_OWNER_NONE;
             common->mLockTarget = 0;
             WakeupThread(&common->mLockQueue);
         }

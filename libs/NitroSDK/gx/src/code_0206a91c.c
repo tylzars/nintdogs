@@ -7,9 +7,9 @@ void G3X_ResetMtxStack(void);
 // Waits for the geometry engine, resets the matrix stacks and sets the default polygon attributes, texture
 // parameters and palette base.
 void G3X_Reset(void) {
-    while (reg_G3X_GXSTAT & 0x8000000) {
+    while (reg_G3X_GXSTAT & G3X_GXSTAT_BUSY) {
     }
-    reg_G3X_GXSTAT |= 0x8000;
+    reg_G3X_GXSTAT |= G3X_GXSTAT_ERROR_CLEAR;
     reg_G3X_DISP3DCNT |= REG_G3X_DISP3DCNT_GO_MASK;
     reg_G3X_DISP3DCNT |= REG_G3X_DISP3DCNT_RO_MASK;
     G3X_ResetMtxStack();

@@ -4,12 +4,12 @@
 #include "code_0206906c.h"
 
 u32 GX_ResetBankForBGExtPltt(void) {
-    reg_GX_DISPCNT &= ~0x40000000;
+    reg_GX_DISPCNT &= ~DISPCNT_BG_EXT_PLTT;
     return resetBankForX_(&gVramBankMasks.mBgExtPltt);
 }
 
 u32 GX_ResetBankForOBJExtPltt(void) {
-    reg_GX_DISPCNT &= ~0x80000000;
+    reg_GX_DISPCNT &= ~DISPCNT_OBJ_EXT_PLTT;
     return resetBankForX_(&gVramBankMasks.mObjExtPltt);
 }
 
@@ -34,11 +34,11 @@ void GX_ResetBankForSubOBJ(void) {
 }
 
 s32 GX_ResetBankForSubBGExtPltt(void) {
-    reg_GXS_DB_DISPCNT &= ~0x40000000;
+    reg_GXS_DB_DISPCNT &= ~DISPCNT_BG_EXT_PLTT;
     return resetBankForX_(&gVramBankMasks.mSubBgExtPltt);
 }
 
 s32 GX_ResetBankForSubOBJExtPltt(void) {
-    reg_GXS_DB_DISPCNT &= ~0x80000000;
+    reg_GXS_DB_DISPCNT &= ~DISPCNT_OBJ_EXT_PLTT;
     return resetBankForX_(&gVramBankMasks.mSubObjExtPltt);
 }

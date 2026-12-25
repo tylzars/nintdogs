@@ -16,5 +16,5 @@ void VEC_Subtract(const Vec3 *firstVec, const Vec3 *secondVec, Vec3 *difference)
 
 // Dot product of two 20.12 vectors, rounded to 20.12.
 fx32 VEC_DotProduct(const Vec3 *firstVec, const Vec3 *secondVec) {
-    return DOT3_Q12_ROUNDED(firstVec->x, secondVec->x, firstVec->y, secondVec->y, firstVec->z, secondVec->z);
+    return DOT3_FIXED12_ROUNDED(firstVec->x, secondVec->x, firstVec->y, secondVec->y, firstVec->z, secondVec->z);
 }

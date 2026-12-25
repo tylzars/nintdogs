@@ -11,6 +11,7 @@
 #include "code_02088618.h"
 #include "code_020886a8.h"
 #include "code_020886b0.h"
+#include "code_02087f84.h"
 
 #define ARCHIVE_PROC_WRITE_AND_RUN 0x602
 #define ARCHIVE_PROC_ALL (-1)
@@ -53,7 +54,7 @@ void FSi_InitRom(u32 dmaNo) {
     CARD_Init();
     InitArchive(&fsi_arc_rom);
     RegisterArchiveName(&fsi_arc_rom, gRomArchiveLabel, 3);
-    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT) {
         fsi_ovt9.mData = -1;
         fsi_ovt9.mSize = 0;
         fsi_ovt7.mData = -1;
@@ -63,12 +64,14 @@ void FSi_InitRom(u32 dmaNo) {
     } else {
         const CARDRomRegion *const nameTableRegion = GetNameTableRegion();
         const CARDRomRegion *const fileTableRegion = GetFileTableRegion();
-        SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, ARCHIVE_PROC_WRITE_AND_RUN);
-        if (nameTableRegion->mOffset == -1 || nameTableRegion->mOffset == 0 || fileTableRegion->mOffset == -1 || fileTableRegion->mOffset == 0) {
+        SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc,
+                       (1 << FS_COMMAND_WRITE) | (1 << ARCHIVE_COMMAND_START_RUN) | (1 << ARCHIVE_COMMAND_STOP_RUN));
+        if (nameTableRegion->mOffset == -1 || nameTableRegion->mOffset == 0 || fileTableRegion->mOffset == -1 ||
+            fileTableRegion->mOffset == 0) {
             return;
         }
-        LoadArchive(&fsi_arc_rom, NULL, fileTableRegion->mOffset, fileTableRegion->mLength, nameTableRegion->mOffset, nameTableRegion->mLength, FSi_ReadRomCallback,
-                    WriteDummyCallback);
+        LoadArchive(&fsi_arc_rom, NULL, fileTableRegion->mOffset, fileTableRegion->mLength, nameTableRegion->mOffset,
+                    nameTableRegion->mLength, FSi_ReadRomCallback, WriteDummyCallback);
     }
 }
 

@@ -32,9 +32,9 @@ BOOL ReadNextDirectoryItem(FSFile *file) {
         entry->mName[entry->mNameLength] = 0;
     }
     if (entry->mIsDirectory != 0) {
-        CopyArchiveTableBytes(&readParam, &dirId, 2);
+        CopyArchiveTableBytes(&readParam, &dirId, sizeof(dirId));
         entry->mId.h.mArc = file->mArc;
-        entry->mId.h.mOwnId = dirId & 0xfff;
+        entry->mId.h.mOwnId = dirId & FILE_DIR_ID_MASK;
         entry->mId.h.mIndex = 0;
         entry->mId.h.mPos = 0;
     } else {
@@ -60,7 +60,7 @@ BOOL FindEntryByPath(FSFile *file) {
     BOOL findDirectory;
     struct FSDirEntry entry;
     const u8 *path;
-    u32 value;
+    u32 separator;
     s32 nameLength;
     u32 firstChar;
     FileCommandData *result;
@@ -69,17 +69,17 @@ BOOL FindEntryByPath(FSFile *file) {
     path = file->mPath;
     TranslateCommand(file, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
     for (firstChar = *path; firstChar != 0; path += (*path != 0) ? 1 : 0, firstChar = *path) {
-        for (nameLength = 0; value = path[nameLength], IsPathNameChar_inline(value); nameLength++) {
+        for (nameLength = 0; separator = path[nameLength], IsPathNameChar_inline(separator); nameLength++) {
         }
-        if (value != 0 || findDirectory) {
-            value = 1;
+        if (separator != 0 || findDirectory) {
+            separator = 1;
         }
         if (nameLength == 0) {
             return ARCHIVE_RESULT_FAILED;
         }
         if (firstChar == '.') {
             if (nameLength == 1) {
-                path += 1;
+                path++;
                 continue;
             }
             if ((nameLength == 2) & (path[1] == '.')) {
@@ -99,9 +99,9 @@ BOOL FindEntryByPath(FSFile *file) {
             if (TranslateCommand(file, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
                 return ARCHIVE_RESULT_FAILED;
             }
-        } while (value != entry.mIsDirectory || nameLength != entry.mNameLength ||
+        } while (separator != entry.mIsDirectory || nameLength != entry.mNameLength ||
                  FSi_StrNICmp(path, entry.mName, nameLength) != 0);
-        if (value != 0) {
+        if (separator != 0) {
             file->mArg = entry.mId;
             path += nameLength;
             TranslateCommand(file, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
@@ -128,10 +128,10 @@ static inline BOOL IsFileDirectory_inline(FSFile *file) {
 }
 
 static inline s32 GetArchiveNameLength_inline(u32 name) {
-    if (name <= 0xff) {
+    if (name <= ARCHIVE_NAME_SINGLE_CHAR_MAX) {
         return 1;
     }
-    if (name <= 0xff00) {
+    if (name <= ARCHIVE_NAME_DOUBLE_CHAR_MAX) {
         return 2;
     }
     return 3;

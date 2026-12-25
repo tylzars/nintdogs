@@ -80,11 +80,11 @@ void GX_Init(void) {
 u32 GX_HBlankIntr(s32 enable) {
     u32 prevEnable;
 
-    prevEnable = reg_GX_DISPSTAT & 0x10;
-    if (enable != 0) {
-        reg_GX_DISPSTAT |= 0x10;
+    prevEnable = reg_GX_DISPSTAT & DISPSTAT_HBLANK_IRQ;
+    if (enable) {
+        reg_GX_DISPSTAT |= DISPSTAT_HBLANK_IRQ;
     } else {
-        reg_GX_DISPSTAT &= ~0x10;
+        reg_GX_DISPSTAT &= ~DISPSTAT_HBLANK_IRQ;
     }
     return prevEnable;
 }
@@ -92,11 +92,11 @@ u32 GX_HBlankIntr(s32 enable) {
 u32 GX_VBlankIntr(BOOL enable) {
     u32 previous;
 
-    previous = reg_GX_DISPSTAT & 0x8;
-    if (enable != 0) {
-        reg_GX_DISPSTAT |= 0x8;
+    previous = reg_GX_DISPSTAT & GX_DISPSTAT_VBLANK_IRQ;
+    if (enable) {
+        reg_GX_DISPSTAT |= GX_DISPSTAT_VBLANK_IRQ;
     } else {
-        reg_GX_DISPSTAT &= ~0x8;
+        reg_GX_DISPSTAT &= ~GX_DISPSTAT_VBLANK_IRQ;
     }
     return previous;
 }
@@ -104,22 +104,22 @@ u32 GX_VBlankIntr(BOOL enable) {
 void GX_DispOff(void) {
     u32 cnt = reg_GX_DISPCNT;
 
-    gDispOn = 0;
-    gSavedDispMode = (cnt & 0x30000) >> 16;
-    reg_GX_DISPCNT = cnt & ~0x30000;
+    gDispOn = FALSE;
+    gSavedDispMode = (cnt & GX_DISPCNT_MODE_MASK) >> GX_DISPCNT_MODE_SHIFT;
+    reg_GX_DISPCNT = cnt & ~GX_DISPCNT_MODE_MASK;
 }
 
 void GX_DispOn(void) {
     u16 dispMode;
-    gDispOn = 1;
+    gDispOn = TRUE;
     dispMode = gSavedDispMode;
     switch (dispMode) {
         default:
-            reg_GX_DISPCNT = reg_GX_DISPCNT & ~0x30000 | dispMode << 16;
+            reg_GX_DISPCNT = reg_GX_DISPCNT & ~GX_DISPCNT_MODE_MASK | dispMode << GX_DISPCNT_MODE_SHIFT;
             break;
 
-        case 0:
-            reg_GX_DISPCNT |= 0x10000;
+        case GX_DISPCNT_MODE_OFF:
+            reg_GX_DISPCNT |= GX_DISPCNT_MODE_GRAPHICS << GX_DISPCNT_MODE_SHIFT;
             break;
     }
 }
@@ -131,12 +131,12 @@ void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As) {
     dispOn = gDispOn;
     dispCnt = reg_GX_DISPCNT;
     gSavedDispMode = dispMode;
-    if (dispOn == 0) {
-        dispMode = 0;
+    if (!dispOn) {
+        dispMode = GX_DISPCNT_MODE_OFF;
     }
-    reg_GX_DISPCNT = (dispCnt & 0xfff0fff0) | (dispMode << 16) | bgMode | (bg0As << 3);
-    if (gSavedDispMode == 0) {
-        gDispOn = 0;
+    reg_GX_DISPCNT = (dispCnt & GX_DISPCNT_KEEP_MASK) | (dispMode << GX_DISPCNT_MODE_SHIFT) | bgMode | (bg0As << 3);
+    if (gSavedDispMode == GX_DISPCNT_MODE_OFF) {
+        gDispOn = FALSE;
     }
 }
 

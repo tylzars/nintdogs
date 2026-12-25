@@ -4,6 +4,8 @@
 
 #define HASH_BLOCK_BIT_COUNT_OFFSET 0x38
 #define HASH_BLOCK_OFFSET_MASK 0x3f
+#define HASH_BLOCK_SIZE 0x40
+#define HASH_DIGEST_SIZE 0x14
 
 // The running state of a hash: five mWords, the bit count (mBitCountLow, mBitCountHigh), the number of buffered bytes
 // (mBufferLen) and the 64-byte mMessageBlock they sit in.

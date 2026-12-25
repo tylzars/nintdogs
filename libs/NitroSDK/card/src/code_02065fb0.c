@@ -32,19 +32,19 @@ void CARDi_OnReadCard(void) {
     }
 }
 
-static inline s32 DoesCardDmaTouchTcm(u32 dst, u32 len) {
+static inline BOOL DoesCardDmaTouchTcm(u32 dst, u32 len) {
     u32 dtcmStart;
-    s32 touchesTcm;
+    BOOL touchesTcm;
     u32 inItcm;
 
     dtcmStart = OS_GetDTCMAddress();
-    touchesTcm = 1;
-    inItcm = 0;
+    touchesTcm = TRUE;
+    inItcm = FALSE;
     if (dst + len > 0x1ff8000 && dst < 0x2000000) {
-        inItcm = 1;
+        inItcm = TRUE;
     }
-    if (inItcm == 0 && (dtcmStart >= dst + len || dtcmStart + 0x4000 <= dst)) {
-        touchesTcm = 0;
+    if (!inItcm && (dtcmStart >= dst + len || dtcmStart + 0x4000 <= dst)) {
+        touchesTcm = FALSE;
     }
     return touchesTcm;
 }
@@ -52,9 +52,9 @@ static inline s32 DoesCardDmaTouchTcm(u32 dst, u32 len) {
 s32 CARDi_TryReadCardDma(RomStat *romStat) {
     CARDiCommon *const common = &gAccessState;
     u32 len;
-    s32 useDma = 0;
-    s32 dmaAligned = 0;
-    s32 dmaUsable = 0;
+    BOOL useDma = FALSE;
+    BOOL dmaAligned = FALSE;
+    BOOL dmaUsable = FALSE;
     u32 dst = (u32) common->mDst;
     enum { DST_AND_DMA_OK = 1 } dstAndChannelOk = 0;
     u32 enabled;
@@ -64,18 +64,19 @@ s32 CARDi_TryReadCardDma(RomStat *romStat) {
     }
     if (dstAndChannelOk != 0) {
         len = common->mLen;
-        if (DoesCardDmaTouchTcm(dst, len) == 0) {
-            dmaUsable = 1;
+        if (!DoesCardDmaTouchTcm(dst, len)) {
+            dmaUsable = TRUE;
         }
     }
-    if (dmaUsable != 0 && ((common->mSrc | common->mLen) & (ROM_READ_PAGE_SIZE - 1)) == 0) {
-        dmaAligned = 1;
+    if (dmaUsable && ((common->mSrc | common->mLen) & (ROM_READ_PAGE_SIZE - 1)) == 0) {
+        dmaAligned = TRUE;
     }
-    if (dmaAligned != 0 && common->mLen != 0) {
-        useDma = 1;
+    if (dmaAligned && common->mLen != 0) {
+        useDma = TRUE;
     }
+    // The control value of the cartridge header, with its 0x7000000 field replaced.
     romStat->mCtrl = (*(volatile s32 *) 0x27ffe60 & ~0x7000000) | 0xa1000000;
-    if (useDma != 0) {
+    if (useDma) {
         enabled = OS_DisableInterrupts();
         DC_StoreRange(common->mDst, common->mLen);
         DC_InvalidateRange(common->mDst, common->mLen);

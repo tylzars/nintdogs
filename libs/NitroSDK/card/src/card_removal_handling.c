@@ -4,6 +4,7 @@
 #include "code_02080ca4.h"
 #include "code_02002754.h"
 #include "arm_fifo_messaging.h"
+#include "code_02066588.h"
 
 u32 PM_ForceToPowerOff(void);
 void OS_Terminate(void);
@@ -11,7 +12,7 @@ s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 void WaitByLoop(s32 a);
 
 void CARD_TerminateForPulledOut(void) {
-    if ((*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 15 != 0) {
+    if ((*HW_BUTTON_XY_BUF & PAD_DETECT_FOLD_MASK) >> 15) {
         PM_ForceToPowerOff();
     }
     CARDi_SendtoPxi(1, 1);
@@ -19,10 +20,7 @@ void CARD_TerminateForPulledOut(void) {
 }
 
 void CARDi_SendtoPxi(u32 data, u32 wait) {
-    if (PXI_SendWordByFifo(14, data, 0) == 0) {
-        return;
-    }
-    do {
+    while (PXI_SendWordByFifo(CARD_PULLOUT_PXI_TAG, data, FALSE) != 0) {
         WaitByLoop(wait);
-    } while (PXI_SendWordByFifo(14, data, 0) != 0);
+    }
 }

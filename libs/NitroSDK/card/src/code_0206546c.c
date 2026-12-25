@@ -3,6 +3,7 @@
 #include "code_020652a4.h"
 #include "code_0207f3ec.h"
 #include "code_02080ca4.h"
+#include "code_02066588.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 void OS_Terminate(void);
@@ -19,7 +20,7 @@ void LockResource(u32 lockId, u32 target) {
             OS_Terminate();
         }
     } else {
-        while (common->mLockOwner != -3) {
+        while (common->mLockOwner != CARD_OWNER_NONE) {
             SleepThread(&common->mLockQueue);
         }
         common->mLockOwner = lockId;

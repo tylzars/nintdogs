@@ -2,7 +2,7 @@
 #include "keyed_message_digest.h"
 #include "code_02065508.h"
 
-void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
+void MI_CpuCopy8(const void *srcp, void *dstp, u32 size);
 const u8 fsi_def_digest_key[0x40] = {
     0x21, 0x06, 0xc0, 0xde, 0xba, 0x98, 0xce, 0x3f, 0xa6, 0x92, 0xe3, 0x9d, 0x46, 0xf2, 0xed, 0x01,
     0x76, 0xe3, 0xcc, 0x08, 0x56, 0x23, 0x63, 0xfa, 0xca, 0xd4, 0xec, 0xdf, 0x9a, 0x62, 0x78, 0x34,
@@ -14,11 +14,11 @@ const u8 *fsi_digest_key_ptr = fsi_def_digest_key;
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 extern u32 fsi_digest_key_len;
 
-u32 fsi_digest_key_len = 0x40;
+u32 fsi_digest_key_len = sizeof(fsi_def_digest_key);
 
 BOOL FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) {
-    u8 hmac[0x14];
-    u8 key[0x40];
+    u8 hmac[HASH_DIGEST_SIZE];
+    u8 key[HASH_BLOCK_SIZE];
     u32 i;
     const u32 *hmacWords;
 
@@ -26,11 +26,11 @@ BOOL FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size) 
     MI_CpuCopy8(fsi_digest_key_ptr, key, fsi_digest_key_len);
     DGT_Hash2CalcHmac(hmac, data, size, key, fsi_digest_key_len);
     hmacWords = (const u32 *) hmac;
-    for (i = 0; i < 0x14; i += 4) {
+    for (i = 0; i < sizeof(hmac); i += 4) {
         if (*hmacWords != *(const u32 *) &expected->mHash[i]) {
             break;
         }
         hmacWords++;
     }
-    return i == 0x14;
+    return i == sizeof(hmac);
 }

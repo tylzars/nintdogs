@@ -3,6 +3,14 @@
 #include "types.h"
 
 #define GX_DISPCNT_KEEP_MASK 0xfff0fff0
+#define GX_DISPCNT_MODE_MASK 0x30000
+#define GX_DISPCNT_MODE_SHIFT 16
+#define GX_DISPCNT_MODE_OFF 0
+#define GX_DISPCNT_MODE_GRAPHICS 1
+#define DISPCNT_BG_EXT_PLTT 0x40000000
+#define DISPCNT_OBJ_EXT_PLTT 0x80000000
+#define GX_DISPSTAT_VBLANK_IRQ 0x8
+#define DISPSTAT_HBLANK_IRQ 0x10
 
 typedef struct VramBankMasks {
     /* 00 */ u16 mLcdc;

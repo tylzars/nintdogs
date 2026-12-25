@@ -6,7 +6,7 @@ s32 ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 s32 WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
 
 BOOL LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
-                 FS_ARCHIVE_WRITE_FUNC i) {
+                 FS_ARCHIVE_WRITE_FUNC write) {
     arc->mBase = base;
     arc->mFatSize = fatSize;
     arc->mFatBak = fat;
@@ -15,9 +15,9 @@ BOOL LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fn
     arc->mFntBak = fnt;
     arc->mFnt = arc->mFntBak;
     read = read != NULL ? read : ReadMemCallback;
-    i = i != NULL ? i : WriteMemCallback;
+    write = write != NULL ? write : WriteMemCallback;
     arc->mRead = read;
-    arc->mWrite = i;
+    arc->mWrite = write;
     arc->mTable = arc->mRead;
     arc->mLoadMem = 0;
     arc->mFlag |= ARCHIVE_FLAG_LOADED;

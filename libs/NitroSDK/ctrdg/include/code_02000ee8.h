@@ -2,6 +2,14 @@
 
 #include "types.h"
 
+#define CARTRIDGE_PXI_TAG 13
+#define CARTRIDGE_MESSAGE_MODULE_INFO_DONE 1
+#define CARTRIDGE_MESSAGE_PULLOUT 0x11
+
+// Indices into CTRDGi_Work.
+#define CARTRIDGE_WORK_MODULE_INFO_DONE 0
+#define CARTRIDGE_WORK_LOCK_ID 1
+
 typedef union CartridgeHeaderBuffer {
     struct {
         /* 00 */ u8 mUnk_00[4];

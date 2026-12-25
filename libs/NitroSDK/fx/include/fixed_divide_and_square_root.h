@@ -3,6 +3,8 @@
 #include "types.h"
 
 #define DIVCNT_MODE_64_32 1
+#define DIVCNT_MODE_64_64 2
+#define SQRTCNT_MODE_64 1
 
 typedef s32 fx32;
 

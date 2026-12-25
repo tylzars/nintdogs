@@ -7,86 +7,89 @@
 #include "code_02067c84.h"
 #include "code_0206a5fc.h"
 #include "code_0206a8e8.h"
+#include "background_pointer_getters.h"
 
 s32 FX_Div(s32 numer, s32 denom);
 void G3X_InitTable(void);
 void G3X_ClearFifo(void);
 
-void LoadOrWriteMatrix44(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, MtxFx44 *h) {
-    vu32 *o;
-    s64 n;
-    s64 m;
-    s32 l;
-    s32 k;
-    s32 j;
-    s32 i;
-    i = FX_Div(b, a);
-    if (f != 0x1000) {
-        i = i * f / 0x1000;
+// Builds a perspective projection, scaled by scaleW. With draw nonzero it sets the projection matrix mode and loads the
+// 16 words with the 4x4 load command; with mtx not null it stores them there.
+void G3i_PerspectiveW_(s32 fovySin, s32 fovyCos, s32 aspect, s32 nearZ, s32 farZ, s32 scaleW, BOOL draw, MtxFx44 *mtx) {
+    vu32 *fifo;
+    s64 twiceNearFar;
+    s64 invDepth;
+    s32 transZ;
+    s32 scaleZ;
+    s32 scaleX;
+    s32 scaleY;
+    scaleY = FX_Div(fovyCos, fovySin);
+    if (scaleW != FIXED12_UNIT) {
+        scaleY = scaleY * scaleW / FIXED12_UNIT;
     }
-    reg_CP_DIV_NUMER = (u64) ((u32) i) << 32;
-    reg_CP_DIV_DENOM = (u32) c;
-    if (g != 0) {
-        reg_G3_MTX_MODE = 0;
-        o = &reg_G3_MTX_LOAD_4x4;
+    reg_CP_DIV_NUMER = (u64) ((u32) scaleY) << 32;
+    reg_CP_DIV_DENOM = (u32) aspect;
+    if (draw) {
+        reg_G3_MTX_MODE = G3X_MTXMODE_PROJECTION;
+        fifo = &reg_G3_MTX_LOAD_4x4;
     }
-    if (h != 0) {
-        h->mRows[0].y = 0;
-        h->mRows[0].z = 0;
-        h->mRows[0].wComponent = 0;
-        h->mRows[1].x = 0;
-        h->mRows[1].z = 0;
-        h->mRows[1].wComponent = 0;
-        h->mRows[2].x = 0;
-        h->mRows[2].y = 0;
-        h->mRows[2].wComponent = -f;
-        h->mRows[3].x = 0;
-        h->mRows[3].y = 0;
-        h->mRows[3].wComponent = 0;
+    if (mtx != NULL) {
+        mtx->mRows[0].y = 0;
+        mtx->mRows[0].z = 0;
+        mtx->mRows[0].wComponent = 0;
+        mtx->mRows[1].x = 0;
+        mtx->mRows[1].z = 0;
+        mtx->mRows[1].wComponent = 0;
+        mtx->mRows[2].x = 0;
+        mtx->mRows[2].y = 0;
+        mtx->mRows[2].wComponent = -scaleW;
+        mtx->mRows[3].x = 0;
+        mtx->mRows[3].y = 0;
+        mtx->mRows[3].wComponent = 0;
     }
-    j = FX_GetDivResult();
+    scaleX = FX_GetDivResult();
     reg_CP_DIV_NUMER = 0x100000000000ULL;
-    reg_CP_DIV_DENOM = (u32) (d - e);
-    if (g != 0) {
-        *o = j;
-        *o = 0;
-        *o = 0;
-        *o = 0;
-        *o = 0;
-        *o = i;
-        *o = 0;
-        *o = 0;
-        *o = 0;
-        *o = 0;
+    reg_CP_DIV_DENOM = (u32) (nearZ - farZ);
+    if (draw) {
+        *fifo = scaleX;
+        *fifo = 0;
+        *fifo = 0;
+        *fifo = 0;
+        *fifo = 0;
+        *fifo = scaleY;
+        *fifo = 0;
+        *fifo = 0;
+        *fifo = 0;
+        *fifo = 0;
     }
-    if (h != 0) {
-        h->mRows[0].x = j;
-        h->mRows[1].y = i;
+    if (mtx != NULL) {
+        mtx->mRows[0].x = scaleX;
+        mtx->mRows[1].y = scaleY;
     }
-    m = FX_GetDivResultFx64c();
-    if (f != 0x1000) {
-        m = m * f / 0x1000;
+    invDepth = FX_GetDivResultFx64c();
+    if (scaleW != FIXED12_UNIT) {
+        invDepth = invDepth * scaleW / FIXED12_UNIT;
     }
-    n = (s64) (d << 1) * e + 0x800 >> 12;
-    k = m * (e + d) + 0x80000000 >> 32;
-    l = m * (s32) n + 0x80000000 >> 32;
-    if (g != 0) {
-        *o = k;
-        *o = -f;
-        *o = 0;
-        *o = 0;
-        *o = l;
-        *o = 0;
+    twiceNearFar = (s64) (nearZ << 1) * farZ + 0x800 >> 12;
+    scaleZ = invDepth * (farZ + nearZ) + 0x80000000 >> 32;
+    transZ = invDepth * (s32) twiceNearFar + 0x80000000 >> 32;
+    if (draw) {
+        *fifo = scaleZ;
+        *fifo = -scaleW;
+        *fifo = 0;
+        *fifo = 0;
+        *fifo = transZ;
+        *fifo = 0;
     }
-    if (h != 0) {
-        h->mRows[2].z = k;
-        h->mRows[3].z = l;
+    if (mtx != NULL) {
+        mtx->mRows[2].z = scaleZ;
+        mtx->mRows[3].z = transZ;
     }
 }
 
 // Builds a view matrix from the camera position, the up vector and the point looked at. With draw nonzero it sets the
 // position vector matrix mode and loads the 12 words with the 4x3 load command; with mtx not null it stores them there.
-void G3i_LookAt_(const Vec3 *camPos, const Vec3 *camUp, const Vec3 *target, int draw, MtxFx43 *mtx) {
+void G3i_LookAt_(const Vec3 *camPos, const Vec3 *camUp, const Vec3 *target, BOOL draw, MtxFx43 *mtx) {
     Vec3 look;
     Vec3 right;
     Vec3 up;
@@ -102,8 +105,8 @@ void G3i_LookAt_(const Vec3 *camPos, const Vec3 *camUp, const Vec3 *target, int 
     VEC_CrossProduct(camUp, &look, &right);
     VEC_Normalize(&right, &right);
     VEC_CrossProduct(&look, &right, &up);
-    if (draw != 0) {
-        reg_G3_MTX_MODE = 2;
+    if (draw) {
+        reg_G3_MTX_MODE = G3X_MTXMODE_POSITION_VECTOR;
         fifo = &reg_G3_MTX_LOAD_4x3;
         *fifo = right.x;
         *fifo = up.x;
@@ -118,12 +121,12 @@ void G3i_LookAt_(const Vec3 *camPos, const Vec3 *camUp, const Vec3 *target, int 
     transX = -VEC_DotProduct(camPos, &right);
     transY = -VEC_DotProduct(camPos, &up);
     transZ = -VEC_DotProduct(camPos, &look);
-    if (draw != 0) {
+    if (draw) {
         *fifo = transX;
         *fifo = transY;
         *fifo = transZ;
     }
-    if (mtx != 0) {
+    if (mtx != NULL) {
         mtx->mRows[0].x = right.x;
         mtx->mRows[0].y = up.x;
         mtx->mRows[0].z = look.x;
@@ -144,7 +147,7 @@ void G3i_LookAt_(const Vec3 *camPos, const Vec3 *camUp, const Vec3 *target, int 
 void G3X_Init(void) {
     G3X_ClearFifo();
     reg_G3_END_VTXS = 0;
-    while (reg_G3X_GXSTAT & 0x8000000) {
+    while (reg_G3X_GXSTAT & G3X_GXSTAT_BUSY) {
     }
     reg_G3X_DISP3DCNT = 0;
     reg_G3X_GXSTAT = 0;
@@ -154,7 +157,7 @@ void G3X_Init(void) {
     reg_G3X_DISP3DCNT &= ~(REG_G3X_DISP3DCNT_GO_MASK | REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_THS_MASK);
     reg_G3X_DISP3DCNT = (reg_G3X_DISP3DCNT & ~(REG_G3X_DISP3DCNT_GO_MASK | REG_G3X_DISP3DCNT_RO_MASK)) | 0x10;
     reg_G3X_DISP3DCNT &= (u16) ~(REG_G3X_DISP3DCNT_GO_MASK | REG_G3X_DISP3DCNT_RO_MASK | REG_G3X_DISP3DCNT_ATE_MASK);
-    reg_G3X_GXSTAT |= 0x8000;
+    reg_G3X_GXSTAT |= G3X_GXSTAT_ERROR_CLEAR;
     reg_G3X_GXSTAT = (reg_G3X_GXSTAT & ~0xc0000000) | 0x80000000;
     G3X_InitMtxStack();
     reg_G3X_CLEAR_COLOR = 0;

@@ -12,12 +12,12 @@ s32 GX_DisableBankForOBJ(void) {
 }
 
 s32 GX_DisableBankForBGExtPltt(void) {
-    reg_GX_DISPCNT &= ~0x40000000;
+    reg_GX_DISPCNT &= ~DISPCNT_BG_EXT_PLTT;
     return disableBankForX_(&gVramBankMasks.mBgExtPltt);
 }
 
 s32 GX_DisableBankForOBJExtPltt(void) {
-    reg_GX_DISPCNT &= ~0x80000000;
+    reg_GX_DISPCNT &= ~DISPCNT_OBJ_EXT_PLTT;
     return disableBankForX_(&gVramBankMasks.mObjExtPltt);
 }
 
@@ -50,12 +50,12 @@ s32 GX_DisableBankForSubOBJ(void) {
 }
 
 s32 GX_DisableBankForSubBGExtPltt(void) {
-    reg_GXS_DB_DISPCNT &= ~0x40000000;
+    reg_GXS_DB_DISPCNT &= ~DISPCNT_BG_EXT_PLTT;
     return disableBankForX_(&gVramBankMasks.mSubBgExtPltt);
 }
 
 s32 GX_DisableBankForSubOBJExtPltt(void) {
-    reg_GXS_DB_DISPCNT &= ~0x80000000;
+    reg_GXS_DB_DISPCNT &= ~DISPCNT_OBJ_EXT_PLTT;
     return disableBankForX_(&gVramBankMasks.mSubObjExtPltt);
 }
 

@@ -22,7 +22,7 @@ BOOL FS_UnloadArchive(FSArchive *arc) {
         arc->mFlag |= ARCHIVE_FLAG_UNLOADING;
         for (file = arc->mList.mNext; file != NULL; file = nextFile) {
             nextFile = file->mLink.mNext;
-            FSi_ReleaseCommand(file, 3);
+            FSi_ReleaseCommand(file, ARCHIVE_RESULT_CANCELED);
         }
         arc->mList.mNext = NULL;
         if (suspendedHere) {
@@ -35,7 +35,7 @@ BOOL FS_UnloadArchive(FSArchive *arc) {
         arc->mFntSize = 0;
         arc->mFntBak = 0;
         arc->mFatBak = arc->mFntBak;
-        arc->mFlag &= ~0xa2;
+        arc->mFlag &= ~(ARCHIVE_FLAG_LOADED | ARCHIVE_FLAG_CANCEL_PENDING | ARCHIVE_FLAG_UNLOADING);
     }
     OS_RestoreInterrupts(enabled);
     return TRUE;

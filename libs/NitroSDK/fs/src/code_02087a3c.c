@@ -3,6 +3,7 @@
 #include "code_0207f3ec.h"
 #include "code_02087034.h"
 #include "code_02087f84.h"
+#include "code_020886b0.h"
 
 FSFile *NextCommand(FSArchive *arc) {
     u32 enabled;
@@ -45,7 +46,7 @@ FSFile *NextCommand(FSArchive *arc) {
         isStopped = (arc->mFlag & FS_ARCHIVE_STOPPED) != 0;
         if (!isStopped && (firstFile = arc->mList.mNext) != NULL) {
             isRunning = (arc->mFlag & ARCHIVE_FLAG_RUNNING) != 0;
-            isFirstRun = isRunning == 0;
+            isFirstRun = !isRunning;
             if (isFirstRun) {
                 arc->mFlag |= ARCHIVE_FLAG_RUNNING;
             }
@@ -67,7 +68,7 @@ FSFile *NextCommand(FSArchive *arc) {
         if ((arc->mProcFlag & (1 << ARCHIVE_COMMAND_STOP_RUN)) != 0) {
             InitFile(&tempFile);
             tempFile.mArc = arc;
-            arc->mProc(&tempFile, 0xa);
+            arc->mProc(&tempFile, ARCHIVE_COMMAND_STOP_RUN);
         }
     }
     isStopPending = (arc->mFlag & FS_ARCHIVE_STOP_REQUESTED) != 0;
@@ -98,9 +99,9 @@ void FSi_ExecuteAsyncCommand(FSFile *firstFile) {
             WakeupThread(&file->mQueue);
             return;
         }
-        file->mStat |= 8;
+        file->mStat |= FILE_STAT_ASYNC;
         OS_RestoreInterrupts(enabled);
-        if (TranslateCommand(file, file->mCommand) == 6) {
+        if (TranslateCommand(file, file->mCommand) == ARCHIVE_RESULT_RUNNING_IN_BACKGROUND) {
             return;
         }
         file = NextCommand(arc);

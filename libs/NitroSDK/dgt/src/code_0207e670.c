@@ -32,7 +32,7 @@ void OS_WaitIrq(s32 clear, s32 irqFlags) {
     struct IrqCheckView *dtcm;
     u32 *pendingFlags;
 
-    if (clear != 0) {
+    if (clear) {
         ((struct IrqCheckView *) HW_DTCM)->mCheckFlags &= ~irqFlags;
     }
     OS_RestoreInterrupts(enabled);
@@ -75,14 +75,14 @@ s32 DGT_Hash2GetDigest(DGTHash2Context *ctx, u8 *digest) {
     }
     if (ctx->mFinished == 0) {
         FinishHashMessage(ctx);
-        for (clearIndex = 0; clearIndex < 0x40; clearIndex++) {
+        for (clearIndex = 0; clearIndex < HASH_BLOCK_SIZE; clearIndex++) {
             ctx->mMessageBlock[clearIndex] = 0;
         }
         ctx->mBitCountLow = 0;
         ctx->mBitCountHigh = 0;
         ctx->mFinished = 1;
     }
-    for (digestIndex = 0; digestIndex < 0x14; digestIndex++) {
+    for (digestIndex = 0; digestIndex < HASH_DIGEST_SIZE; digestIndex++) {
         digest[digestIndex] = ctx->mWords[digestIndex >> 2] >> (3 - (digestIndex & 3) << 3);
     }
     return 0;
@@ -111,7 +111,7 @@ s32 DGT_Hash2SetSource(DGTHash2Context *ctx, const u8 *input, u32 length) {
                 ctx->mError = 1;
             }
         }
-        if (ctx->mBufferLen == 0x40) {
+        if (ctx->mBufferLen == HASH_BLOCK_SIZE) {
             HashMessageBlock(ctx);
         }
         input++;
@@ -146,7 +146,7 @@ void HashMessageBlock(DGTHash2Context *ctx) {
     s32 fourthSum;
     s32 fourthNextHashA;
     s32 nextHashA;
-    struct HashRoundConstants roundConstants = {0x5a827999, 0x6ed9eba1, -1894007588, -899497514};
+    struct HashRoundConstants roundConstants = {0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6};
     s32 schedule[81];
 
     blockWords = (s32 *) ctx->mMessageBlock;
@@ -163,7 +163,8 @@ void HashMessageBlock(DGTHash2Context *ctx) {
         schedule[loadIndex] |= ctx->mMessageBlock[loadIndex * 4 + 3];
     }
     for (expandIndex = 0x10; expandIndex < 0x50; expandIndex++) {
-        mixedWord = schedule[expandIndex - 0x10] ^ (schedule[expandIndex - 0xe] ^ (schedule[expandIndex - 3] ^ schedule[expandIndex - 8]));
+        mixedWord = schedule[expandIndex - 0x10] ^
+                    (schedule[expandIndex - 0xe] ^ (schedule[expandIndex - 3] ^ schedule[expandIndex - 8]));
         schedule[expandIndex] = (mixedWord << 1) | (mixedWord >> 0x1f);
     }
     hashA = ctx->mWords[0];
@@ -193,7 +194,8 @@ void HashMessageBlock(DGTHash2Context *ctx) {
     }
     thirdConstant = roundConstants.mThirdRoundsConstant;
     for (thirdRound = 0x28; thirdRound < 0x3c; thirdRound++) {
-        thirdSum = schedule[thirdRound] + (hashE + (((hashA << 5) | (hashA >> 0x1b)) + ((hashC & hashD) | (hashB & (hashC | hashD)))));
+        thirdSum = schedule[thirdRound] +
+                   (hashE + (((hashA << 5) | (hashA >> 0x1b)) + ((hashC & hashD) | (hashB & (hashC | hashD)))));
         nextHashA = thirdConstant + thirdSum;
         hashE = hashD;
         hashD = hashC;

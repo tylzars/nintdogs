@@ -14,10 +14,9 @@
 #include "thread_scheduler_2.h"
 
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
-    RomStat *romStat;
+    RomStat *romStat = &gCardRomStat;
 
-    romStat = &gCardRomStat;
-    if (ReadFromCache(romStat) != 0) {
+    if (ReadFromCache(romStat)) {
         romStat->mReadFunc(romStat);
     }
     FinishCardRomRead();
@@ -48,14 +47,14 @@ void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *),
     if (dma <= ROM_CARD_LAST_DMA_CHANNEL) {
         MI_StopDma(dma);
     }
-    if (CARDi_TryReadCardDma(romStat) != 0) {
-        if (isAsync != 0) {
+    if (CARDi_TryReadCardDma(romStat)) {
+        if (isAsync) {
             return;
         }
         CARD_WaitRomAsync();
         return;
     }
-    if (isAsync != 0) {
+    if (isAsync) {
         CARDi_SetTask(CARDi_ReadRomSyncCore);
         return;
     }
@@ -73,7 +72,7 @@ void CARD_Init(void) {
     if (common->mFlag != 0) {
         return;
     }
-    common->mFlag = 1;
+    common->mFlag = ACCESS_FLAG_INITIALIZED;
     common->mLen = 0;
     common->mDst = (u8 *) common->mLen;
     common->mSrc = (u32) common->mDst;
@@ -100,13 +99,12 @@ void FinishCardTask(CARDiCommon *common) {
         OS_WakeupThreadDirect(&common->mThread);
     }
     OS_RestoreInterrupts(enabled);
-    if (callback == NULL) {
-        return;
+    if (callback != NULL) {
+        callback(callbackArg);
     }
-    callback(callbackArg);
 }
 
-// Reads the backup memory into the destination, 0x100 bytes at a time.
+// Reads the backup memory into the destination, one page buffer at a time.
 void ReadBackupTask(CARDiCommon *common) {
     u32 len;
     u8 *buf;
@@ -115,10 +113,10 @@ void ReadBackupTask(CARDiCommon *common) {
     buf = common->mBackupCachePageBuf;
     do {
         len = volCommon->mLen;
-        if (len > 0x100) {
-            len = 0x100;
+        if (len > sizeof(common->mBackupCachePageBuf)) {
+            len = sizeof(common->mBackupCachePageBuf);
         }
-        DC_InvalidateRange(buf, 0x100);
+        DC_InvalidateRange(buf, sizeof(common->mBackupCachePageBuf));
         common->mCmd->mSrc = (u8 *) volCommon->mSrc;
         common->mCmd->mDst = buf;
         common->mCmd->mLength = len;
@@ -133,7 +131,7 @@ void ReadBackupTask(CARDiCommon *common) {
     FinishCardTask(common);
 }
 
-// Writes the backup memory, 0x100 bytes at a time.
+// Writes the backup memory, one page buffer at a time.
 void WriteBackupTask(CARDiCommon *common) {
     u32 len;
     u8 *buf;
@@ -142,8 +140,8 @@ void WriteBackupTask(CARDiCommon *common) {
     buf = common->mBackupCachePageBuf;
     do {
         len = volCommon->mLen;
-        if (len > 0x100) {
-            len = 0x100;
+        if (len > sizeof(common->mBackupCachePageBuf)) {
+            len = sizeof(common->mBackupCachePageBuf);
         }
         MI_CpuCopy8((u8 *) volCommon->mSrc, buf, len);
         DC_FlushRange(buf, len);
@@ -176,7 +174,7 @@ BOOL ReadBackup(s32 src, void *dst, s32 len, void (*callback)(void *), void *cal
     common->mLen = len;
     common->mCallback = callback;
     common->mCallbackArg = callbackArg;
-    if (isAsync != 0) {
+    if (isAsync) {
         CARDi_SetTask(ReadBackupTask);
         return TRUE;
     }
@@ -200,7 +198,7 @@ BOOL WriteBackup(s32 dst, s32 src, s32 len, void (*callback)(void *), void *call
     common->mLen = len;
     common->mCallback = callback;
     common->mCallbackArg = callbackArg;
-    if (isAsync != 0) {
+    if (isAsync) {
         CARDi_SetTask(WriteBackupTask);
         return TRUE;
     }
@@ -288,7 +286,7 @@ void CARDi_IdentifyBackupCore(s32 type) {
                     commandArg->mUnk_38 = 0x13435;
                     break;
                 default:
-                    goto l1;
+                    goto invalidType;
             }
             commandArg->mSectSize = BACKUP_DEVICE_LARGE_SECTOR_SIZE;
             commandArg->mPageSize = 0x100;
@@ -302,7 +300,7 @@ void CARDi_IdentifyBackupCore(s32 type) {
                 return;
             }
         }
-    l1:
+    invalidType:
         commandArg->mType = 0;
         commandArg->mTotalSize = 0;
         gAccessState.mCmd->mResult = 3;
@@ -311,7 +309,7 @@ void CARDi_IdentifyBackupCore(s32 type) {
 }
 
 void CARDi_OnFifoRecv(s32 tag, s32 data, s32 err) {
-    if (tag == CARD_PXI_TAG && err != 0) {
+    if (tag == CARD_PXI_TAG && err) {
         CARDiCommon *const common = &gAccessState;
 
         common->mFlag &= ~ACCESS_FLAG_REQUEST_PENDING;
@@ -345,13 +343,13 @@ void CARDi_SetTask(void (*task)(CARDiCommon *a)) {
     common = &gAccessState;
     priority = common->mPriority;
     switch (priority) {
-        case 0x20:
+        case THREAD_PRIORITY_CALLER_MINUS_ONE:
             priority = OS_GetThreadPriority(gThreadSystem.mCurrent);
             if (priority != 0) {
                 priority--;
             }
             break;
-        case 0x21:
+        case THREAD_PRIORITY_CALLER_PLUS_ONE:
             priority = OS_GetThreadPriority(gThreadSystem.mCurrent);
             if (priority < 0x1f) {
                 priority++;

@@ -6,13 +6,13 @@ s32 FSi_StrNICmp(const u8 *str1, u8 *str2, s32 length) {
     u32 secondChar;
 
     for (i = 0; i < length; i++) {
-        firstChar = str1[i] - 0x41;
-        secondChar = str2[i] - 0x41;
-        if (firstChar <= 0x19) {
-            firstChar += 0x20;
+        firstChar = str1[i] - 'A';
+        secondChar = str2[i] - 'A';
+        if (firstChar <= 'Z' - 'A') {
+            firstChar += 'a' - 'A';
         }
-        if (secondChar <= 0x19) {
-            secondChar += 0x20;
+        if (secondChar <= 'Z' - 'A') {
+            secondChar += 'a' - 'A';
         }
         if (firstChar != secondChar) {
             return firstChar - secondChar;

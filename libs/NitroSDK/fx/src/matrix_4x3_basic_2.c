@@ -50,9 +50,9 @@ s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
         result = dst;
     }
     src11 = src->mRows[1].y;
-    det10 = (s32) CROSS2_Q12_ROUNDED(src->mRows[1].x, src->mRows[2].z, src12, src->mRows[2].x);
-    cofactor00 = (s32) CROSS2_Q12_ROUNDED(src11, src->mRows[2].z, src12, src21);
-    det20 = CROSS2_Q12_ROUNDED_S64LAST(src->mRows[1].x, src->mRows[2].y, src11, src->mRows[2].x);
+    det10 = (s32) CROSS2_FIXED12_ROUNDED(src->mRows[1].x, src->mRows[2].z, src12, src->mRows[2].x);
+    cofactor00 = (s32) CROSS2_FIXED12_ROUNDED(src11, src->mRows[2].z, src12, src21);
+    det20 = CROSS2_FIXED12_ROUNDED_LAST_S64(src->mRows[1].x, src->mRows[2].y, src11, src->mRows[2].x);
     determinant =
         ((s64) src->mRows[0].x * cofactor00 - (s64) src->mRows[0].y * det10 + (s64) src->mRows[0].z * det20 + 0x800) >>
         12;
@@ -60,28 +60,28 @@ s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
         return -1;
     }
     FX_InvAsync(determinant);
-    product01 = CROSS2_Q12(src->mRows[0].y, src->mRows[2].z, src->mRows[2].y, src->mRows[0].z);
-    cofactor02 = CROSS2_Q12(src->mRows[0].y, src->mRows[1].z, src->mRows[1].y, src->mRows[0].z);
-    cofactor11 = CROSS2_Q12(src->mRows[0].x, src->mRows[2].z, src->mRows[2].x, src->mRows[0].z);
-    cofactor12 = CROSS2_Q12(src->mRows[0].x, src->mRows[1].z, src->mRows[1].x, src->mRows[0].z);
+    product01 = CROSS2_FIXED12(src->mRows[0].y, src->mRows[2].z, src->mRows[2].y, src->mRows[0].z);
+    cofactor02 = CROSS2_FIXED12(src->mRows[0].y, src->mRows[1].z, src->mRows[1].y, src->mRows[0].z);
+    cofactor11 = CROSS2_FIXED12(src->mRows[0].x, src->mRows[2].z, src->mRows[2].x, src->mRows[0].z);
+    cofactor12 = CROSS2_FIXED12(src->mRows[0].x, src->mRows[1].z, src->mRows[1].x, src->mRows[0].z);
     invDet = FX_GetDivResult();
-    result->mRows[0].x = MUL_Q12_TRUNC(invDet, cofactor00);
-    result->mRows[0].y = -MUL_Q12_TRUNC(invDet, product01);
-    result->mRows[0].z = MUL_Q12_TRUNC(invDet, cofactor02);
-    result->mRows[1].x = -MUL_Q12_TRUNC(invDet, det10);
-    result->mRows[1].y = MUL_Q12_TRUNC(invDet, cofactor11);
-    result->mRows[1].z = -MUL_Q12_TRUNC(invDet, cofactor12);
-    result->mRows[2].x = MUL_Q12_TRUNC(invDet, det20);
-    product21 = CROSS2_Q12(src->mRows[0].x, src->mRows[2].y, src->mRows[2].x, src->mRows[0].y);
-    result->mRows[2].y = -MUL_Q12_TRUNC(invDet, product21);
-    cofactor22 = CROSS2_Q12(src->mRows[0].x, src->mRows[1].y, src->mRows[1].x, src->mRows[0].y);
-    result->mRows[2].z = MUL_Q12_TRUNC(invDet, cofactor22);
-    result->mRows[3].x = -(s32) DOT3_Q12(result->mRows[0].x, src->mRows[3].x, result->mRows[1].x, src->mRows[3].y,
-                                         result->mRows[2].x, src->mRows[3].z);
-    result->mRows[3].y = -(s32) DOT3_Q12(result->mRows[0].y, src->mRows[3].x, result->mRows[1].y, src->mRows[3].y,
-                                         result->mRows[2].y, src->mRows[3].z);
-    result->mRows[3].z = -(s32) DOT3_Q12(result->mRows[0].z, src->mRows[3].x, result->mRows[1].z, src->mRows[3].y,
-                                         result->mRows[2].z, src->mRows[3].z);
+    result->mRows[0].x = MUL_FIXED12_NO_ROUND(invDet, cofactor00);
+    result->mRows[0].y = -MUL_FIXED12_NO_ROUND(invDet, product01);
+    result->mRows[0].z = MUL_FIXED12_NO_ROUND(invDet, cofactor02);
+    result->mRows[1].x = -MUL_FIXED12_NO_ROUND(invDet, det10);
+    result->mRows[1].y = MUL_FIXED12_NO_ROUND(invDet, cofactor11);
+    result->mRows[1].z = -MUL_FIXED12_NO_ROUND(invDet, cofactor12);
+    result->mRows[2].x = MUL_FIXED12_NO_ROUND(invDet, det20);
+    product21 = CROSS2_FIXED12(src->mRows[0].x, src->mRows[2].y, src->mRows[2].x, src->mRows[0].y);
+    result->mRows[2].y = -MUL_FIXED12_NO_ROUND(invDet, product21);
+    cofactor22 = CROSS2_FIXED12(src->mRows[0].x, src->mRows[1].y, src->mRows[1].x, src->mRows[0].y);
+    result->mRows[2].z = MUL_FIXED12_NO_ROUND(invDet, cofactor22);
+    result->mRows[3].x = -(s32) DOT3_FIXED12(result->mRows[0].x, src->mRows[3].x, result->mRows[1].x, src->mRows[3].y,
+                                             result->mRows[2].x, src->mRows[3].z);
+    result->mRows[3].y = -(s32) DOT3_FIXED12(result->mRows[0].y, src->mRows[3].x, result->mRows[1].y, src->mRows[3].y,
+                                             result->mRows[2].y, src->mRows[3].z);
+    result->mRows[3].z = -(s32) DOT3_FIXED12(result->mRows[0].z, src->mRows[3].x, result->mRows[1].z, src->mRows[3].y,
+                                             result->mRows[2].z, src->mRows[3].z);
     if (result == &resultBuffer) {
         MI_Copy48B(&resultBuffer, dst);
     }

@@ -8,6 +8,7 @@
 #include "code_020867a8.h"
 #include "code_02086e94.h"
 #include "code_02086f2c.h"
+#include "rom_archive_init_and_callbacks.h"
 
 s32 (*const gFileCommandHandlers[9])(FSFile *file) = {ReadAtFilePosition,    WriteAtFilePosition,   SetFileDirectory,
                                                       ReadNextDirectoryItem, FindEntryByPath,       BuildFullPath,
@@ -42,7 +43,7 @@ s32 TranslateCommand(FSFile *file, u32 command) {
         switch (result) {
             case ARCHIVE_RESULT_SUCCESS:
             case ARCHIVE_RESULT_FAILED:
-            case 4:
+            case ARCHIVE_RESULT_UNSUPPORTED:
                 file->mError = result;
                 break;
             case ARCHIVE_RESULT_NOT_HANDLED:

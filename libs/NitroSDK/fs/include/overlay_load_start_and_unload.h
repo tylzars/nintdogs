@@ -4,6 +4,12 @@
 
 // The info of one overlay: its id, RAM address and sizes, static initializers, file id, compressed size with its flags,
 // the table selector and the file offset and length.
+// Bytes of an entry of an overlay table: the members of FSOverlayInfo up to mTarget.
+#define OVERLAY_TABLE_ENTRY_SIZE 0x20
+// Bits of FSOverlayInfo.mCompressedSizeAndFlags.bytes[3].
+#define OVERLAY_FLAG_COMPRESSED 1
+#define OVERLAY_FLAG_DIGEST 2
+
 typedef struct FSOverlayInfo {
     /* 00 */ u32 mId;
     /* 04 */ u8 *mRamAddress;
@@ -23,5 +29,5 @@ typedef struct FSOverlayInfo {
     /* 28 */ u32 mFileLength;
 } FSOverlayInfo;
 
-BOOL FS_LoadOverlay(u32 selector, u32 index);
-BOOL FS_UnloadOverlay(u32 selector, u32 index);
+BOOL FS_LoadOverlay(u32 target, u32 index);
+BOOL FS_UnloadOverlay(u32 target, u32 index);

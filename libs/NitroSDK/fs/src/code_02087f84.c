@@ -25,11 +25,11 @@ void InitFile(FSFile *file) {
     file->mLink.mNext = file->mLink.mPrev;
     file->mQueue = 0;
     file->mArc = NULL;
-    file->mCommand = 14;
+    file->mCommand = ARCHIVE_COMMAND_UNSET;
     file->mStat = 0;
 }
 
-BOOL FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
+BOOL FindPath(FSFile *file, const u8 *path, void *fileResult, void *dirResult) {
     FileCommandData startDir;
     FSArchive *arc;
     s32 nameLen;
@@ -51,7 +51,7 @@ BOOL FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
                 if (arc == NULL) {
                     return FALSE;
                 }
-                if (((arc->mFlag & ARCHIVE_FLAG_LOADED) ? 1 : 0) == 0) {
+                if (!HasArchiveFlag_inline(arc, ARCHIVE_FLAG_LOADED)) {
                     return FALSE;
                 }
                 startDir.h.mArc = arc;
@@ -69,33 +69,33 @@ BOOL FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
     file->mArc = startDir.h.mArc;
     file->mPath = path;
     file->mArg = startDir;
-    if (dir != NULL) {
+    if (dirResult != NULL) {
         file->mFindDirectory = TRUE;
-        file->mResult = dir;
+        file->mResult = dirResult;
     } else {
         file->mFindDirectory = FALSE;
-        file->mResult = result;
+        file->mResult = fileResult;
     }
-    return SendArchiveCommand(file, 4);
+    return SendArchiveCommand(file, FS_COMMAND_FIND_PATH);
 }
 
 s32 ReadFileCore(FSFile *file, void *dst, s32 len, BOOL isAsync) {
     s32 requestedLen = len;
     s32 startPos = file->mPosition;
     s32 endPos = file->mProp.p.mEndPos;
-    file->mArg.p.mBuffer = dst;
+    file->mArg.transfer.mBuffer = dst;
     if (len > endPos - startPos) {
         len = endPos - startPos;
     }
     if (len < 0) {
         len = 0;
     }
-    file->mArg.w.mUnk_04 = requestedLen;
-    file->mArg.w.mUnk_08 = len;
+    file->mArg.transfer.mRequestedLength = requestedLen;
+    file->mArg.transfer.mLength = len;
     if (!isAsync) {
-        file->mStat |= 4;
+        file->mStat |= FILE_STAT_SYNC;
     }
-    SendArchiveCommand(file, 0);
+    SendArchiveCommand(file, FS_COMMAND_READ);
     if (!isAsync) {
         if (FS_WaitAsync(file)) {
             len = file->mPosition - startPos;
@@ -115,14 +115,14 @@ BOOL ConvertPathToFileID(FSFileID *fileId, const char *path) {
 
 BOOL OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId) {
     file->mArc = arc;
-    file->mArg.w.mUnk_08 = fileId;
-    file->mArg.w.mUnk_00 = start;
-    file->mArg.w.mUnk_04 = end;
-    if (!SendArchiveCommand(file, 7)) {
+    file->mArg.range.mFileId = fileId;
+    file->mArg.range.mStart = start;
+    file->mArg.range.mEnd = end;
+    if (!SendArchiveCommand(file, ARCHIVE_COMMAND_OPEN_BY_RANGE)) {
         return FALSE;
     }
-    file->mStat |= 0x10;
-    file->mStat &= ~0x20;
+    file->mStat |= FILE_STAT_IS_FILE;
+    file->mStat &= ~FILE_STAT_IS_DIRECTORY;
     return TRUE;
 }
 
@@ -132,31 +132,29 @@ BOOL OpenFileFast(FSFile *file, FSFileID fileId) {
     }
     file->mArc = fileId.mArc;
     file->mArg.d.mId = fileId;
-    if (!SendArchiveCommand(file, 6)) {
+    if (!SendArchiveCommand(file, FS_COMMAND_OPEN_BY_ID)) {
         return FALSE;
     }
-    file->mStat |= 0x10;
-    file->mStat &= ~0x20;
+    file->mStat |= FILE_STAT_IS_FILE;
+    file->mStat &= ~FILE_STAT_IS_DIRECTORY;
     return TRUE;
 }
 
 BOOL FS_OpenFile(FSFile *file, const char *path) {
     FSFileID fileID;
 
-    if (ConvertPathToFileID(&fileID, path)) {
-        if (OpenFileFast(file, fileID)) {
-            return TRUE;
-        }
+    if (ConvertPathToFileID(&fileID, path) && OpenFileFast(file, fileID)) {
+        return TRUE;
     }
     return FALSE;
 }
 
 BOOL FS_CloseFile(FSFile *file) {
-    if (!SendArchiveCommand(file, 8)) {
+    if (!SendArchiveCommand(file, FS_COMMAND_CLOSE)) {
         return FALSE;
     }
     file->mArc = NULL;
     file->mCommand = ARCHIVE_COMMAND_INDEX_UNSET;
-    file->mStat &= ~(FILE_STATUS_BIT_IS_FILE | FILE_STATUS_BIT_IS_DIRECTORY);
+    file->mStat &= ~(FILE_STAT_IS_FILE | FILE_STAT_IS_DIRECTORY);
     return TRUE;
 }

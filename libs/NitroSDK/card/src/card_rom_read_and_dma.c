@@ -14,6 +14,6 @@ void SetCardDma(void) {
 
     MIi_CardDmaCopy32(common->mDma, &reg_MI_MCD1, common->mDst, ROM_READ_PAGE_SIZE);
     src = common->mSrc;
-    CARDi_SetRomOp((src >> 8) | 0xb7000000, src << 24);
+    CARDi_SetRomOp((src >> 8) | ROM_COMMAND_READ_PAGE, src << 24);
     reg_MI_MCCNT1 = gCardRomStat.mCtrl;
 }

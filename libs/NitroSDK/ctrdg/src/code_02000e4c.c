@@ -6,12 +6,12 @@
 void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
     s32 terminateNow;
 
-    if ((data & 0x3f) == 0x11) {
+    if ((data & 0x3f) == CARTRIDGE_MESSAGE_PULLOUT) {
         terminateNow = 0;
-        if (gCartridgePulledOutCallback != 0) {
+        if (gCartridgePulledOutCallback != NULL) {
             terminateNow = gCartridgePulledOutCallback(terminateNow);
         }
-        if (terminateNow != 0) {
+        if (terminateNow) {
             CTRDG_TerminateForPulledOut();
         }
     } else {

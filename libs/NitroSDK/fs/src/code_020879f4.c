@@ -7,8 +7,8 @@ FSFile *NextCommand(FSArchive *arc);
 void FSi_ExecuteAsyncCommand(FSFile *firstFile);
 void FSi_ReleaseCommand(FSFile *file, FSResult result);
 
-// Runs one command to completion, then runs the commands queued behind it; returns 1 when the command finished without
-// error.
+// Runs one command to completion, then runs the commands queued behind it; returns TRUE when the command finished
+// without error.
 BOOL FSi_ExecuteSyncCommand(FSFile *file) {
     FSFile *next;
 

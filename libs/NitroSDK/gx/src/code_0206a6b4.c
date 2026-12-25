@@ -12,7 +12,7 @@ void G3X_SetClearColor(u32 rgb, u32 alpha, u16 depth, u32 polygonID, BOOL fog) {
     u32 value;
 
     value = rgb | (alpha << 16) | (polygonID << 24);
-    if (fog != 0) {
+    if (fog) {
         value |= 0x8000;
     }
     reg_G3X_CLEAR_COLOR = value;

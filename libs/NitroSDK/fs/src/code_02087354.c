@@ -9,13 +9,13 @@ BOOL SuspendArchive(FSArchive *arc) {
     BOOL wasRunning;
 
     enabled = OS_DisableInterrupts();
-    wasRunning = !HasArchiveFlag_inline(arc, 8);
+    wasRunning = !HasArchiveFlag_inline(arc, FS_ARCHIVE_STOPPED);
     if (wasRunning) {
-        if (HasArchiveFlag_inline(arc, 0x10)) {
+        if (HasArchiveFlag_inline(arc, ARCHIVE_FLAG_RUNNING)) {
             arc->mFlag |= FS_ARCHIVE_STOP_REQUESTED;
             do {
                 SleepThread(&arc->mStatQ);
-            } while (HasArchiveFlag_inline(arc, 0x40));
+            } while (HasArchiveFlag_inline(arc, FS_ARCHIVE_STOP_REQUESTED));
         } else {
             arc->mFlag |= FS_ARCHIVE_STOPPED;
         }

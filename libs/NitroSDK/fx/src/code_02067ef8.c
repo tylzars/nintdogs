@@ -1,5 +1,6 @@
 #include "code_02067ef8.h"
 #include "registers.h"
+#include "fixed_divide_and_square_root.h"
 
 // Length of a vector, from the square root coprocessor.
 s32 VEC_Mag(const Vec3 *vec) {
@@ -8,7 +9,7 @@ s32 VEC_Mag(const Vec3 *vec) {
     squared = (s64) vec->x * vec->x;
     squared += (s64) vec->y * vec->y;
     squared += (s64) vec->z * vec->z;
-    reg_CP_SQRTCNT = 1;
+    reg_CP_SQRTCNT = SQRTCNT_MODE_64;
     reg_CP_SQRT_PARAM = squared << 2;
     while (reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) {
     }
@@ -24,10 +25,11 @@ void VEC_Normalize(const Vec3 *src, Vec3 *dst) {
     squared = (s64) src->x * src->x;
     squared += (s64) src->y * src->y;
     squared += (s64) src->z * src->z;
-    reg_CP_DIVCNT = 2;
+    // scale is 2^57 / sqrt(squared), the reciprocal of the length with 45 fractional bits.
+    reg_CP_DIVCNT = DIVCNT_MODE_64_64;
     reg_CP_DIV_NUMER = 0x0100000000000000ULL;
     reg_CP_DIV_DENOM = squared;
-    reg_CP_SQRTCNT = 1;
+    reg_CP_SQRTCNT = SQRTCNT_MODE_64;
     reg_CP_SQRT_PARAM = squared << 2;
     while (reg_CP_SQRTCNT & REG_CP_SQRTCNT_BUSY_MASK) {
     }

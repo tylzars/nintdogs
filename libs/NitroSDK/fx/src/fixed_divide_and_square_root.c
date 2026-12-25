@@ -4,7 +4,7 @@
 // Square root of a 20.12 value, 0 for values that are not positive.
 s32 FX_Sqrt(s32 value) {
     if (value > 0) {
-        reg_CP_SQRTCNT = 1;
+        reg_CP_SQRTCNT = SQRTCNT_MODE_64;
         reg_CP_SQRT_PARAM = (u64) value << 32;
         return FX_GetSqrtResult();
     }
@@ -27,7 +27,7 @@ fx32 FX_GetDivResult(void) {
 
 // Starts 1.0 / denom on the divider without waiting.
 void FX_InvAsync(fx32 denom) {
-    reg_CP_DIVCNT = 1;
+    reg_CP_DIVCNT = DIVCNT_MODE_64_32;
     reg_CP_DIV_NUMER = 0x100000000000ULL;
     reg_CP_DIV_DENOM = (u32) denom;
 }
@@ -41,7 +41,7 @@ s32 FX_GetSqrtResult(void) {
 
 // Starts numer / denom on the divider without waiting.
 void FX_DivAsync(fx32 numer, fx32 denom) {
-    reg_CP_DIVCNT = 1;
+    reg_CP_DIVCNT = DIVCNT_MODE_64_32;
     reg_CP_DIV_NUMER = (u64) numer << 32;
     reg_CP_DIV_DENOM = (u32) denom;
 }

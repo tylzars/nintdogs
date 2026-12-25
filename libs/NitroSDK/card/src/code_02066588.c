@@ -10,27 +10,27 @@ void OS_Terminate(void);
 u32 gRemovalSeen;
 void CARD_TerminateForPulledOut(void);
 
-// Installs CARDi_PulledOutCallback on tag 14 and clears the user callback.
+// Installs CARDi_PulledOutCallback on CARD_PULLOUT_PXI_TAG and clears the user callback.
 void CARD_InitPulledOutCallback(void) {
     PXI_Init();
-    PXI_SetFifoRecvCallback(14, CARDi_PulledOutCallback);
-    gRemovalCallback = 0;
+    PXI_SetFifoRecvCallback(CARD_PULLOUT_PXI_TAG, CARDi_PulledOutCallback);
+    gRemovalCallback = NULL;
 }
 
-// Tag 14 callback: on the pulled-out command sets gRemovalSeen, calls the user callback and ends the program when there
-// is none or it returns non-zero. Any other command ends in OS_Terminate.
+// CARD_PULLOUT_PXI_TAG callback: on the pulled-out command sets gRemovalSeen, calls the user callback and ends the
+// program when there is none or it returns non-zero. Any other command ends in OS_Terminate.
 void CARDi_PulledOutCallback(u32 tag, u32 data) {
     u32 terminate;
     CARDPulledOutCallback callback;
 
-    if ((data & 0x3F) == 0x11) {
+    if ((data & 0x3F) == CARD_PULLOUT_MESSAGE) {
         callback = gRemovalCallback;
-        gRemovalSeen = 1;
-        terminate = 1;
-        if (callback != 0) {
+        gRemovalSeen = TRUE;
+        terminate = TRUE;
+        if (callback != NULL) {
             terminate = callback();
         }
-        if (terminate != 0) {
+        if (terminate) {
             CARD_TerminateForPulledOut();
         }
     } else {

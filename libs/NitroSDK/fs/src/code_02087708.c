@@ -11,7 +11,7 @@ u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 
 void InitArchive(FSArchive *arc) {
-    MI_CpuFill8(arc, 0, 0x50);
+    MI_CpuFill8(arc, 0, sizeof(*arc));
     arc->mSyncQ = 0;
     arc->mStatQ = 0;
 }
@@ -31,9 +31,9 @@ u32 RegisterArchiveName(FSArchive *arc, const char *name, s32 nameLen) {
             arc_list = arc;
             currentDirectory = &gCurrentDirectory;
             currentDirectory->h.mArc = arc;
-            currentDirectory->h.mPos = result;
-            currentDirectory->h.mIndex = result;
-            currentDirectory->h.mOwnId = result;
+            currentDirectory->h.mPos = 0;
+            currentDirectory->h.mIndex = 0;
+            currentDirectory->h.mOwnId = 0;
         } else {
             next = tail->mNext;
             while (next != NULL) {
@@ -45,7 +45,7 @@ u32 RegisterArchiveName(FSArchive *arc, const char *name, s32 nameLen) {
         }
         arc->mName = FSi_GetPackedName((const u8 *) name, nameLen);
         arc->mFlag |= FS_ARCHIVE_REGISTERED;
-        result = 1;
+        result = TRUE;
     }
     OS_RestoreInterrupts(enabled);
     return result;

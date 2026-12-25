@@ -1,45 +1,21 @@
 #include "code_0207e524.h"
 #include "code_0207e670.h"
 
+// Pads the last block with 0x80 and zeroes, stores the bit count big end first in its last 8 bytes and hashes it.
 void FinishHashMessage(DGTHash2Context *ctx) {
-    s32 len;
-    s32 fillPos;
-    int *lenPtr;
-    s32 zeroPos;
-    int *lenPtr2;
-    s32 padPos;
-    int *lenPtr3;
-
-    len = ctx->mBufferLen;
-    if (len > 0x37) {
-        ctx->mBufferLen = len + 1;
-        ctx->mMessageBlock[len] = 0x80;
-        fillPos = ctx->mBufferLen;
-        lenPtr = &ctx->mBufferLen;
-        while (fillPos < 0x40) {
-            *lenPtr = *lenPtr + 1;
-            ctx->mMessageBlock[fillPos] = 0;
-            fillPos = ctx->mBufferLen;
+    if (ctx->mBufferLen > HASH_BLOCK_BIT_COUNT_OFFSET - 1) {
+        ctx->mMessageBlock[ctx->mBufferLen++] = 0x80;
+        while (ctx->mBufferLen < HASH_BLOCK_SIZE) {
+            ctx->mMessageBlock[ctx->mBufferLen++] = 0;
         }
         HashMessageBlock(ctx);
-        zeroPos = ctx->mBufferLen;
-        if (zeroPos < 0x38) {
-            lenPtr2 = &ctx->mBufferLen;
-            do {
-                *lenPtr2 = *lenPtr2 + 1;
-                ctx->mMessageBlock[zeroPos] = 0;
-                zeroPos = ctx->mBufferLen;
-            } while (zeroPos < 0x38);
+        while (ctx->mBufferLen < HASH_BLOCK_BIT_COUNT_OFFSET) {
+            ctx->mMessageBlock[ctx->mBufferLen++] = 0;
         }
     } else {
-        ctx->mBufferLen = len + 1;
-        ctx->mMessageBlock[len] = 0x80;
-        padPos = ctx->mBufferLen;
-        lenPtr3 = &ctx->mBufferLen;
-        while (padPos < 0x38) {
-            *lenPtr3 = *lenPtr3 + 1;
-            ctx->mMessageBlock[padPos] = 0;
-            padPos = ctx->mBufferLen;
+        ctx->mMessageBlock[ctx->mBufferLen++] = 0x80;
+        while (ctx->mBufferLen < HASH_BLOCK_BIT_COUNT_OFFSET) {
+            ctx->mMessageBlock[ctx->mBufferLen++] = 0;
         }
     }
     ctx->mMessageBlock[0x38] = ctx->mBitCountHigh >> 0x18;

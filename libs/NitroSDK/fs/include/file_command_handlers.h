@@ -17,14 +17,29 @@ typedef struct FSFileID {
 } FSFileID;
 
 // A 12-byte area that FSFile.mProp, FSFile.mArg and the lookups through FSFile.mResult read in a different layout for
-// each command: h directory position, d file id, e directory entry, b path buffer, w three words, p pointer and two
-// sizes or positions.
+// each command: h directory position, d file id, e directory entry, b path buffer, w three words, file an open file,
+// range an open by range, transfer a read or write, p pointer and two sizes or positions.
 typedef union FileCommandData {
     struct {
         /* 00 */ u32 mUnk_00;
         /* 04 */ u32 mUnk_04;
         /* 08 */ u32 mUnk_08;
     } w;
+    struct {
+        /* 00 */ u32 mFileId;
+        /* 04 */ u32 mStart;
+        /* 08 */ u32 mEnd;
+    } file;
+    struct {
+        /* 00 */ u32 mStart;
+        /* 04 */ u32 mEnd;
+        /* 08 */ u32 mFileId;
+    } range;
+    struct {
+        /* 00 */ void *mBuffer;
+        /* 04 */ u32 mRequestedLength;
+        /* 08 */ u32 mLength;
+    } transfer;
     struct {
         /* 00 */ FSFileID mId;
         /* 08 */ u32 mUnk_08;

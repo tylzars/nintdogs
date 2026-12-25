@@ -12,7 +12,7 @@
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 void FS_ClearOverlayImage(FSOverlayInfo *info);
 void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info);
-BOOL LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
+BOOL LoadOverlayInfoCore(FSOverlayInfo *info, u32 target, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
                          u32 ovt7Offset, u32 ovt7Length);
-BOOL LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
+BOOL LoadOverlayInfo(FSOverlayInfo *info, u32 target, u32 index);
 BOOL LoadOverlayImage(FSOverlayInfo *info);

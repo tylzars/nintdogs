@@ -18,8 +18,8 @@ void ReadCard(RomStat *romStat) {
     u8 *nextDst;
     u32 nextLen;
 
-    pageMask = -512;
-    while (1) {
+    pageMask = -ROM_READ_PAGE_SIZE;
+    for (;;) {
         value = common->mSrc;
         pageOrData = value & pageMask;
         if (pageOrData != value || (((u32) (buffer = (u32 *) common->mDst)) & 3) != 0 ||
@@ -27,19 +27,19 @@ void ReadCard(RomStat *romStat) {
             buffer = cacheBuf;
             romStat->mCachePage = pageOrData;
         }
-        CARDi_SetRomOp((pageOrData >> 8) | 0xb7000000, pageOrData << 24);
+        CARDi_SetRomOp((pageOrData >> 8) | ROM_COMMAND_READ_PAGE, pageOrData << 24);
         reg_MI_MCCNT1 = romStat->mCtrl;
         wordIndex = 0;
         do {
             value = reg_MI_MCCNT1;
-            if (value & 0x800000) {
+            if (value & CARD_ROMCNT_DATA_READY) {
                 pageOrData = reg_MI_MCD1;
                 if (wordIndex < 0x200) {
                     buffer[wordIndex] = pageOrData;
                     wordIndex++;
                 }
             }
-        } while (value & 0x80000000);
+        } while (value & CARD_ROMCNT_BUSY);
         if (buffer == (u32 *) gAccessState.mDst) {
             nextSrc = common->mSrc + ROM_READ_PAGE_SIZE;
             nextSrc = (u32) nextSrc;

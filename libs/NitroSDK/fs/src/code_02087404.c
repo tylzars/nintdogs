@@ -38,7 +38,7 @@ u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size) {
         arc->mFnt = (u32) cursor;
         arc->mLoadMem = mem;
         arc->mTable = FSi_ReadMemoryCore;
-        arc->mFlag |= ARCHIVE_FLAG_TABLES_IN_MEMORY;
+        arc->mFlag |= ARCHIVE_FLAG_TABLES_LOADED;
     }
     return totalSize;
 }

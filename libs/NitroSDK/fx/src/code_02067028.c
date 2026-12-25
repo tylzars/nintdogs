@@ -17,36 +17,51 @@ void MTX_Concat43(const MtxFx43 *lhs, const MtxFx43 *rhs, MtxFx43 *result) {
     rowElement0 = lhs->mRows[0].x;
     rowElement1 = lhs->mRows[0].y;
     rowElement2 = lhs->mRows[0].z;
-    output->mRows[0].x = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x);
-    output->mRows[0].y = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+    output->mRows[0].x =
+        DOT3_FIXED12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x);
+    output->mRows[0].y =
+        DOT3_FIXED12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
     columnElement0 = rhs->mRows[0].z;
     columnElement1 = rhs->mRows[1].z;
     columnElement2 = rhs->mRows[2].z;
-    output->mRows[0].z = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    output->mRows[0].z =
+        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
     rowElement0 = lhs->mRows[1].x;
     rowElement1 = lhs->mRows[1].y;
     rowElement2 = lhs->mRows[1].z;
-    output->mRows[1].z = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
-    output->mRows[1].y = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+    output->mRows[1].z =
+        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    output->mRows[1].y =
+        DOT3_FIXED12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
     columnElement0 = rhs->mRows[0].x;
     columnElement1 = rhs->mRows[1].x;
     columnElement2 = rhs->mRows[2].x;
-    output->mRows[1].x = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    output->mRows[1].x =
+        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
     rowElement0 = lhs->mRows[2].x;
     rowElement1 = lhs->mRows[2].y;
     rowElement2 = lhs->mRows[2].z;
-    output->mRows[2].x = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
-    output->mRows[2].y = (s32) DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
+    output->mRows[2].x =
+        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    output->mRows[2].y =
+        DOT3_FIXED12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y);
     columnElement0 = rhs->mRows[0].z;
     columnElement1 = rhs->mRows[1].z;
     columnElement2 = rhs->mRows[2].z;
-    output->mRows[2].z = (s32) DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
+    output->mRows[2].z =
+        DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2);
     rowElement0 = lhs->mRows[3].x;
     rowElement1 = lhs->mRows[3].y;
     rowElement2 = lhs->mRows[3].z;
-    output->mRows[3].z = (s32) (DOT3_Q12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2) + rhs->mRows[3].z);
-    output->mRows[3].y = (s32) (DOT3_Q12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y) + rhs->mRows[3].y);
-    output->mRows[3].x = (s32) (DOT3_Q12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x) + rhs->mRows[3].x);
+    output->mRows[3].z =
+        (DOT3_FIXED12(rowElement0, columnElement0, rowElement1, columnElement1, rowElement2, columnElement2) +
+         rhs->mRows[3].z);
+    output->mRows[3].y =
+        (DOT3_FIXED12(rowElement0, rhs->mRows[0].y, rowElement1, rhs->mRows[1].y, rowElement2, rhs->mRows[2].y) +
+         rhs->mRows[3].y);
+    output->mRows[3].x =
+        (DOT3_FIXED12(rowElement0, rhs->mRows[0].x, rowElement1, rhs->mRows[1].x, rowElement2, rhs->mRows[2].x) +
+         rhs->mRows[3].x);
     if (output == &resultBuffer) {
         *result = resultBuffer;
     }
@@ -72,16 +87,16 @@ void MTX_MultVec43(Vec3 *vec, const MtxFx43 *mtx, Vec3 *dst) {
     vecZ = vec->z;
     row0X = mtx->mRows[0].x;
     row2X = mtx->mRows[2].x;
-    dst->x = (s32) ((((s64) vecX * row0X + (s64) vecY * row1X) + (s64) vecZ * row2X) >> 12);
+    dst->x = DOT3_FIXED12(vecX, row0X, vecY, row1X, vecZ, row2X);
     dst->x += mtx->mRows[3].x;
     row1Y = mtx->mRows[1].y;
     row0Y = mtx->mRows[0].y;
     row2Y = mtx->mRows[2].y;
-    dst->y = (s32) ((((s64) vecX * row0Y + (s64) vecY * row1Y) + (s64) vecZ * row2Y) >> 12);
+    dst->y = DOT3_FIXED12(vecX, row0Y, vecY, row1Y, vecZ, row2Y);
     dst->y += mtx->mRows[3].y;
     row1Z = mtx->mRows[1].z;
     row0Z = mtx->mRows[0].z;
     row2Z = mtx->mRows[2].z;
-    dst->z = (s32) ((((s64) vecX * row0Z + (s64) vecY * row1Z) + (s64) vecZ * row2Z) >> 12);
+    dst->z = DOT3_FIXED12(vecX, row0Z, vecY, row1Z, vecZ, row2Z);
     dst->z += mtx->mRows[3].z;
 }

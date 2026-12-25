@@ -5,9 +5,11 @@
 #include "code_02066588.h"
 #include "code_0207f3ec.h"
 #include "fifo_callback_and_command_translation.h"
+#include "console_type_detection.h"
+#include "main/code_020d0928.h"
 
 CardCommandArg gRequestBlock __attribute__((aligned(32)));
-u8 gRomHeaderCopy[352];
+u8 gRomHeaderCopy[0x160];
 
 CARDiCommon gAccessState;
 s32 gCardEnabled;
@@ -22,22 +24,24 @@ void CARDi_InitCommon(void) {
     clearValue = 0;
     gAccessState.mLockTarget = 0;
     gAccessState.mCmd = &gRequestBlock;
-    MIi_CpuClearFast(clearValue, &gRequestBlock, 0x40);
-    DC_FlushRange(&gRequestBlock, 0x40);
+    MIi_CpuClearFast(clearValue, &gRequestBlock, sizeof(gRequestBlock));
+    DC_FlushRange(&gRequestBlock, sizeof(gRequestBlock));
     savedRegion = GetProtectionRegion2();
     OS_SetProtectionRegion2(0);
-    MI_CpuCopy8((void *) (*(vu16 *) 0x27ffc40 == 2 ? 0x23fe940 : 0x27ffe00), gRomHeaderCopy, 0x160);
+    MI_CpuCopy8((void *) (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT ? 0x23fe940 : 0x27ffe00),
+                gRomHeaderCopy, sizeof(gRomHeaderCopy));
     OS_SetProtectionRegion2(savedRegion);
     common->mLockQueue = 0;
     common->mBusyQ = 0;
     common->mPriority = ACCESS_TASK_THREAD_PRIORITY;
-    CreateThread(&common->mThread, CARDi_TaskThread, 0, gAccessState.mThreadStack + 0x400, 0x400, common->mPriority);
+    CreateThread(&common->mThread, CARDi_TaskThread, NULL, gAccessState.mThreadStack + sizeof(common->mThreadStack),
+                 sizeof(common->mThreadStack), common->mPriority);
     OS_WakeupThreadDirect(&common->mThread);
     PXI_SetFifoRecvCallback(CARD_PXI_TAG, CARDi_OnFifoRecv);
-    if (*(vu16 *) 0x27ffc40 == 2) {
+    if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == BOOT_TYPE_MULTIBOOT) {
         return;
     }
-    CARD_Enable(1);
+    CARD_Enable(TRUE);
 }
 
 s32 CARD_IsEnabled(void) {
