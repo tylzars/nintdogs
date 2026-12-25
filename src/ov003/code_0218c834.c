@@ -218,7 +218,7 @@ s32 func_ov003_02196f4c(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject 
 
     if (a3) {
         v8 = a3->mStatus.mState;
-        if (!(v8 == 0 || v8 == 2 ? 1 : a3->mStatus.mKind == 0x35 && func_020abb3c(a3) == 0)) {
+        if (!(v8 == 0 || v8 == 2 ? 1 : a3->mStatus.mKind == 0x35 && GetBowlServings(a3) == 0)) {
             v3 = func_020362a8(a0, a3);
             if (func_02034430(a0, a3, 1) != 0) {
                 if (func_ov003_02196f4c_inline(a0, 2)) {
@@ -232,7 +232,7 @@ s32 func_ov003_02196f4c(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject 
                 return 1;
             }
             if ((u16) v2 <= 1) {
-                v8 = func_020aba98(a3);
+                v8 = GetBowlRadius(a3);
                 v8 = MUL_FIXED12_ROUNDED(v8, 0xc00);
                 if (a1 >= MUL_FIXED12_ROUNDED(v8, v8)) {
                     return 0;
@@ -251,7 +251,7 @@ s32 func_ov003_02196f4c(struct DogObject *a0, s32 a1, s32 a2, struct ItemObject 
                             return 0;
                         case 1:
                             if (func_02033ff0(a0) != 0) {
-                                v1 = func_020ae22c(a3);
+                                v1 = IsDiscJToOItem(a3);
                                 v8 = func_02028114(a0);
                                 v8 = MUL_FIXED12_ROUNDED(a2 + 0x4000, v8);
                                 if (a1 >= MUL_FIXED12_ROUNDED(v8, v8)) {
@@ -1018,9 +1018,9 @@ void func_ov003_02195d1c(struct DogObject *a0) {
 
     v3 = GetItemOrNull_inline(data_02159e94->mUnk_7a);
     if (v3 && IsItemUnavailable_inline(v3) == 0) {
-        if (v3->mStatus.mCategory == 0 && (func_020abb3c(v3) == 0 || func_02027f68(a0, 3) <= 0x12c)) {
+        if (v3->mStatus.mCategory == 0 && (GetBowlServings(v3) == 0 || func_02027f68(a0, 3) <= 0x12c)) {
             func_0202f9a0(a0);
-        } else if (v3->mStatus.mCategory == 1 && (func_020abb3c(v3) == 0 || func_02027f68(a0, 4) <= 0x96)) {
+        } else if (v3->mStatus.mCategory == 1 && (GetBowlServings(v3) == 0 || func_02027f68(a0, 4) <= 0x96)) {
             func_0202f9a0(a0);
         } else {
             func_02035fcc(a0, (s16) (v3->mItemIndex + 3));
@@ -1048,7 +1048,7 @@ static inline s32 func_ov003_02195bfc_inline2(struct ItemObject *a0) {
     if (v1 == 0 || v1 == 2) {
         return 1;
     }
-    if (a0->mStatus.mKind == 0x35 && func_020abb3c(a0) == 0) {
+    if (a0->mStatus.mKind == 0x35 && GetBowlServings(a0) == 0) {
         return 1;
     }
     return 0;
@@ -3529,7 +3529,7 @@ void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     v2 = a0->mEventValue >> 3;
     func_0202f694(a0);
     if (v1->mStatus.mCategory == 6) {
-        func_020ab3d4(v1, &b84);
+        GetStringToyPlayerEndPos(v1, &b84);
     } else {
         b84 = data_02159e94->mUnk_9c;
     }
@@ -3686,7 +3686,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
         func_02037130(a0, 0x200);
         v3 = func_02036768(a0, v2, &a0->mFaceTargetPos, &b12, b8);
         if ((u16) v2->mStatus.mCategory <= 1) {
-            v4 = func_020aba98(v2);
+            v4 = GetBowlRadius(v2);
             v1 = MUL_FIXED12_ROUNDED(v4, 0x1200);
         }
         if (func_0203547c(a0, a1[a0->mStateValue]) != 0) {
@@ -3818,7 +3818,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
                         break;
                 }
                 PlayDogEventSound(&a0->mSound, v10, v11);
-                func_020abaa4(v2, v11);
+                ConsumeBowlServings(v2, v11);
             }
         }
     }
@@ -3843,7 +3843,7 @@ void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2) {
         func_0203e5e8(a0, 0x422);
         return;
     }
-    if (func_020abb3c(v2) != 0) {
+    if (GetBowlServings(v2) != 0) {
         return;
     }
     switch (PickRandomBelow_inline(2)) {
@@ -4129,7 +4129,7 @@ void func_ov003_0218d81c(struct DogObject *a0) {
     }
     if (v1) {
         v2 = v1->mStatus.mState;
-        v3 = v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
+        v3 = v2 == 0 || v2 == 2 ? 1 : v1->mStatus.mKind == 0x35 && GetBowlServings(v1) == 0;
         if (v3 == 0) {
             return;
         }
@@ -4166,10 +4166,10 @@ void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2) {
             if (a0->mStep > 0xc8) {
                 a0->mLookTargetPos = a0->mFaceTargetPos;
             } else {
-                func_020af650(v1, &a0->mLookTargetPos);
+                GetRopeItemPoint1Pos(v1, &a0->mLookTargetPos);
             }
         } else {
-            func_020af650(v1, &a0->mLookTargetPos);
+            GetRopeItemPoint1Pos(v1, &a0->mLookTargetPos);
         }
     }
     if (a2 == -1 && a0->mPendingEventKind == 0x20) {

@@ -21,12 +21,12 @@ struct PointChain {
     /* 80 */ MtxFx43 mUnk_80;
 };
 
-extern s32 data_0213e9dc;
-extern s32 data_0213e9e0;
-extern s32 data_0213e9e4;
-extern s32 data_0213e9e8;
-extern s32 data_0213e9ec;
-extern s32 data_0213e9f4;
+extern s32 gStringToyGrabRadius;
+extern s32 gStringToyDogHitSpeed;
+extern s32 gStringToyThrowForwardScale;
+extern s32 gStringToyThrowUpScale;
+extern s32 gStringToyThrowSideScale;
+extern s32 gStringToyDogRadius;
 
 void PlaceStringToyItem(struct ItemObject *item);
 void UpdateStringToyItem(struct ItemObject *item);

@@ -4,15 +4,15 @@
 
 struct ItemObject;
 
-extern s32 data_0213ebb8[];
+extern s32 gRopeCorrectionScales[];
 
-void func_020ae7b8(struct ItemObject *a0);
+void UpdateRopeItemPoints(struct ItemObject *item);
 
 #include "code_020aa218.h"
 
-extern s32 data_0213ebb0;
-extern s32 data_0213ebb4;
+extern s32 gRopeSweepHeight;
+extern s32 gRopeMinSpeed;
 
-void func_020aedfc(struct ItemObject *a0);
-void func_020aef68(struct ItemObject *a0);
-void func_020af02c(struct ItemObject *a0);
+void CheckRopeJumps(struct ItemObject *item);
+void SignalRopeSweep(struct ItemObject *item);
+void HitDogsWithRope(struct ItemObject *item);

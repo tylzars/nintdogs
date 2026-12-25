@@ -364,7 +364,7 @@ void func_0210c014(struct ItemObject *a0) {
     } else {
         v5 = data_02159e94->mUnk_82.mFlags;
         if ((v5 & 4) != 0 || gItemManager->mUnk_24 != 0) {
-            func_020afbc4(a0);
+            RequestItemFree(a0);
             return;
         }
         if ((v5 & 1) != 0) {
@@ -557,7 +557,7 @@ void func_0210b9e8(struct ItemObject *a0) {
     s32 v6;
     s32 v7;
     s32 v10;
-    struct Unk0213eaa8B *v11;
+    struct ItemHeldParams *v11;
     struct WindUpToyWork *v16;
     s32 v17;
     s32 v18;
@@ -574,7 +574,7 @@ void func_0210b9e8(struct ItemObject *a0) {
             GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
             v2->mEaseStartMtx = a0->mMotion.mRotation;
             if (v3 != 0) {
-                func_020afbf4(a0);
+                RequestItemDrag(a0);
                 v4 = a0->mWork;
                 GetFieldControl(a0->mStatus.mUnk_10);
                 v5 = data_02159e94;
@@ -595,7 +595,7 @@ void func_0210b9e8(struct ItemObject *a0) {
             func_0210bd2c(a0);
             break;
         case 4: {
-            struct Unk0213eaa8B b0 = {0, 0, 0, 1, 1, 0x4ce};
+            struct ItemHeldParams b0 = {0, 0, 0, 1, 1, 0x4ce};
 
             v11 = &b0;
             func_020b23f4(a0, func_0210bcb8, v11);

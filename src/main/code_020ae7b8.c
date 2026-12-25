@@ -19,264 +19,266 @@
 #include "code_02067c84.h"
 #include "fixed_divide_and_square_root.h"
 
-s32 data_0213ebb4 = 0x19a;
-s32 data_0213ebb0 = 0x19a;
+s32 gRopeMinSpeed = 0x19a;
+s32 gRopeSweepHeight = 0x19a;
 
-void func_020af02c(struct ItemObject *a0) {
-    s16 v10;
-    s16 v2;
-    struct Unk020aef68B *v3;
-    s32 v8;
-    void *v9;
-    s32 v14;
-    Vec3 *v15;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void HitDogsWithRope(struct ItemObject *item) {
+    s16 point;
+    s16 dogIndex;
+    struct RopeItemWork *rope;
+    s32 pointRadius;
+    void *dog;
+    s32 dogRadius;
+    Vec3 *sphere;
+    s32 velX;
+    s32 velY;
+    s32 velZ;
+    Vec3 dogPos;
+    Vec3 pointSphere;
+    Vec3 dogVelocity;
 
-    v3 = a0->mWork;
-    v8 = 0x800;
-    for (v2 = 0; v2 < 3; v2++) {
-        Vec3 *v13;
-        Vec3 *v11;
-        Vec3 *v12;
-        v9 = GetDogObject(v2);
-        if (v2 != a0->mStatus.mHolderIndex && v9 != 0 && func_02034c74(v9) != 0) {
-            v11 = v3->mUnk_84;
-            v11++;
-            v12 = v11;
-            v13 = v3->mUnk_00;
-            v13++;
-            for (v10 = 1; v10 <= 9; v10++) {
-                v14 = GetDogCollisionRadius(v9);
-                func_020275e0(v9, &b24);
-                v15 = &b36;
-                *v15 = *v13;
-                if (func_020b2188(&b24, v14, v15, 0x800) != 0) {
-                    v17 = v11->x;
-                    v13[11].x = MUL_FIXED12_ROUNDED(v17, 0x800);
-                    v18 = v11->y;
-                    v13[11].y = MUL_FIXED12_ROUNDED(v18, 0x800);
-                    v19 = v11->z;
-                    v13[11].z = MUL_FIXED12_ROUNDED(v19, 0x800);
-                    GetDogVelocity(v9, &b48);
-                    b48.y = 0;
-                    b48.x >>= 2;
-                    b48.z >>= 2;
-                    VEC_Add(v12, &b48, &b48);
-                    if (VEC_Mag(&b48) > data_0213ebb4) {
-                        RequestDogEvent(v9, 0x21);
-                        SetDogEventVelocity(v9, &b48);
-                        v3->mUnk_118[v2] = 1;
+    rope = item->mWork;
+    pointRadius = 0x800;
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        Vec3 *pointPos;
+        Vec3 *pointVelocity;
+        Vec3 *pointVelocityAgain;
+        dog = GetDogObject(dogIndex);
+        if (dogIndex != item->mStatus.mHolderIndex && dog != NULL && func_02034c74(dog) != 0) {
+            pointVelocity = rope->mVelocities;
+            pointVelocity++;
+            pointVelocityAgain = pointVelocity;
+            pointPos = rope->mPoints;
+            pointPos++;
+            for (point = 1; point <= 9; point++) {
+                dogRadius = GetDogCollisionRadius(dog);
+                func_020275e0(dog, &dogPos);
+                sphere = &pointSphere;
+                *sphere = *pointPos;
+                if (func_020b2188(&dogPos, dogRadius, sphere, 0x800) != 0) {
+                    velX = pointVelocity->x;
+                    pointPos[11].x = MUL_FIXED12_ROUNDED(velX, 0x800);
+                    velY = pointVelocity->y;
+                    pointPos[11].y = MUL_FIXED12_ROUNDED(velY, 0x800);
+                    velZ = pointVelocity->z;
+                    pointPos[11].z = MUL_FIXED12_ROUNDED(velZ, 0x800);
+                    GetDogVelocity(dog, &dogVelocity);
+                    dogVelocity.y = 0;
+                    dogVelocity.x >>= 2;
+                    dogVelocity.z >>= 2;
+                    VEC_Add(pointVelocityAgain, &dogVelocity, &dogVelocity);
+                    if (VEC_Mag(&dogVelocity) > gRopeMinSpeed) {
+                        RequestDogEvent(dog, 0x21);
+                        SetDogEventVelocity(dog, &dogVelocity);
+                        rope->mDogHit[dogIndex] = 1;
                     }
                 }
-                v13++;
-                v11++;
-                v12++;
+                pointPos++;
+                pointVelocity++;
+                pointVelocityAgain++;
             }
         }
     }
 }
 
-static inline s32 func_020aef68_inline(Vec3 *a0, Vec3 *a1) {
-    enum { func_020aef68_enum } v1;
-    const Vec3 *v2;
+static inline s32 IsRopeSweepingFloor_inline(Vec3 *points, Vec3 *velocities) {
+    enum { func_020aef68_enum } point;
+    const Vec3 *velocity;
 
-    v1 = (s32) &a0[2];
-    v2 = &a1[2];
-    return ((const Vec3 *) v1)->y <= data_0213ebb0 && VEC_Mag(v2) > data_0213ebb4;
+    point = (s32) &points[2];
+    velocity = &velocities[2];
+    return ((const Vec3 *) point)->y <= gRopeSweepHeight && VEC_Mag(velocity) > gRopeMinSpeed;
 }
 
-void func_020aef68(struct ItemObject *a0) {
-    struct Unk020aef68B *v1;
-    s32 v3;
-    s16 v4;
-    void *v6;
+void SignalRopeSweep(struct ItemObject *item) {
+    struct RopeItemWork *rope;
+    s32 isSweeping;
+    s16 dogIndex;
+    void *dog;
 
-    v1 = a0->mWork;
-    v3 = func_020aef68_inline(v1->mUnk_00, v1->mUnk_84);
-    if (v1->mUnk_108 == 0 && v3 != 0) {
-        for (v4 = 0; v4 < 3; v4++) {
-            v6 = GetDogObject(v4);
-            if (v4 != a0->mStatus.mHolderIndex && v6 != 0) {
-                RequestDogEvent(v6, 0x20);
-                v1->mUnk_10c[v4] = 0;
-                v1->mUnk_118[v4] = 0;
+    rope = item->mWork;
+    isSweeping = IsRopeSweepingFloor_inline(rope->mPoints, rope->mVelocities);
+    if (rope->mPrevSweeping == 0 && isSweeping != 0) {
+        for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+            dog = GetDogObject(dogIndex);
+            if (dogIndex != item->mStatus.mHolderIndex && dog != NULL) {
+                RequestDogEvent(dog, 0x20);
+                rope->mDogPassed[dogIndex] = 0;
+                rope->mDogHit[dogIndex] = 0;
             }
         }
     }
-    v1->mUnk_108 = v3;
+    rope->mPrevSweeping = isSweeping;
 }
 
-void func_020aedfc(struct ItemObject *a0) {
-    struct Unk020aef68B *v1;
-    s16 v2;
-    s32 v3;
-    void *v5;
-    s16 v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    s32 v9;
-    s32 v10;
-    s16 v11;
-    void *v13;
-    Vec3 b4;
+void CheckRopeJumps(struct ItemObject *item) {
+    struct RopeItemWork *rope;
+    s16 dogIndex;
+    s32 unused;
+    void *dog;
+    s16 point;
+    Vec3 *pointPos;
+    Vec3 *pointVelocity;
+    s32 deltaX;
+    s32 deltaZ;
+    s16 landIndex;
+    void *landedDog;
+    Vec3 dogPos;
 
-    v1 = a0->mWork;
-    v3 = 0;
-    for (v2 = 0; v2 <= 3; v2++) {
-        v5 = GetDogObject(v2);
-        if (v5 != 0 && func_02034c44(v5) != 0) {
-            if (v1->mUnk_10c[v2] == 0 && v1->mUnk_118[v2] == 0) {
-                func_02027658(v5, &b4);
-                v7 = v1->mUnk_00;
-                v8 = v1->mUnk_84;
-                for (v6 = 0; v6 < 0xb; v6++) {
-                    v9 = b4.x - v7->x;
-                    if (v9 <= 0) {
-                        v9 = -v9;
+    rope = item->mWork;
+    unused = 0;
+    for (dogIndex = 0; dogIndex <= 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL && func_02034c44(dog) != 0) {
+            if (rope->mDogPassed[dogIndex] == 0 && rope->mDogHit[dogIndex] == 0) {
+                func_02027658(dog, &dogPos);
+                pointPos = rope->mPoints;
+                pointVelocity = rope->mVelocities;
+                for (point = 0; point < 0xb; point++) {
+                    deltaX = dogPos.x - pointPos->x;
+                    if (deltaX <= 0) {
+                        deltaX = -deltaX;
                     }
-                    if (v9 < 0x1000) {
-                        v10 = b4.z - v7->z;
-                        if (v10 <= 0) {
-                            v10 = -v10;
+                    if (deltaX < 0x1000) {
+                        deltaZ = dogPos.z - pointPos->z;
+                        if (deltaZ <= 0) {
+                            deltaZ = -deltaZ;
                         }
-                        if (v10 < 0x1000 && VEC_Mag(v8) > data_0213ebb4) {
-                            v1->mUnk_10c[v2] = 1;
+                        if (deltaZ < 0x1000 && VEC_Mag(pointVelocity) > gRopeMinSpeed) {
+                            rope->mDogPassed[dogIndex] = 1;
                             break;
                         }
                     }
-                    v7++;
-                    v8++;
+                    pointPos++;
+                    pointVelocity++;
                 }
             }
         }
     }
-    for (v11 = 0; v11 <= 3; v11++) {
-        v13 = GetDogObject(v11);
-        if (v13 != 0 && func_02034be4(v13) != 0) {
-            if (v1->mUnk_10c[v11] == 1 && v1->mUnk_118[v11] == 0) {
-                func_02028184(v13);
+    for (landIndex = 0; landIndex <= 3; landIndex++) {
+        landedDog = GetDogObject(landIndex);
+        if (landedDog != NULL && func_02034be4(landedDog) != 0) {
+            if (rope->mDogPassed[landIndex] == 1 && rope->mDogHit[landIndex] == 0) {
+                func_02028184(landedDog);
             }
-            v1->mUnk_118[v11] = 0;
-            v1->mUnk_10c[v11] = 0;
+            rope->mDogHit[landIndex] = 0;
+            rope->mDogPassed[landIndex] = 0;
         }
     }
 }
 
-s32 data_0213ebb8[11] = {0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};
+s32 gRopeCorrectionScales[11] = {0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
+                                 0x1000, 0x1000, 0x1000, 0x1000, 0x1000};
 
-void func_020ae7b8(struct ItemObject *a0) {
-    struct Unk020aef68B *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v12;
-    s32 v13;
-    s16 v8;
-    Vec3 b4;
-    Vec3 b16;
-    Vec3 b28;
-    Vec3 b40[11];
+void UpdateRopeItemPoints(struct ItemObject *item) {
+    struct RopeItemWork *rope;
+    s32 lengthSq;
+    s32 ratio;
+    s32 scaledY;
+    s32 swipeY;
+    s32 swipeX;
+    s32 drive;
+    s32 zSq;
+    s32 deltaY;
+    s16 point;
+    Vec3 link;
+    Vec3 backLink;
+    Vec3 correction;
+    Vec3 oldPoints[11];
 
-    v1 = a0->mWork;
-    GetFieldControl(a0->mStatus.mUnk_10);
-    for (v8 = 1; v8 < 0xa; v8++) {
-        Vec3 *v9 = &v1->mUnk_84[v8];
+    rope = item->mWork;
+    GetFieldControl(item->mStatus.mUnk_10);
+    for (point = 1; point < 0xa; point++) {
+        Vec3 *velocity = &rope->mVelocities[point];
 
-        v1->mUnk_84[v8].x = MUL_FIXED12_ROUNDED_S64(v9->x, 0x1000);
-        v1->mUnk_84[v8].y = MUL_FIXED12_ROUNDED_S64(v9->y, 0x1000);
-        v1->mUnk_84[v8].z = MUL_FIXED12_ROUNDED_S64(v9->z, 0x1000);
-        v1->mUnk_84[v8].y -= 0x42;
-        VEC_Add(&v1->mUnk_00[v8], &v1->mUnk_84[v8], &v1->mUnk_00[v8]);
-        if (v1->mUnk_00[v8].y < 0) {
-            v1->mUnk_00[v8].y = 0;
-            if (v1->mUnk_84[v8].y < 0) {
-                v1->mUnk_84[v8].y = 0;
+        rope->mVelocities[point].x = MUL_FIXED12_ROUNDED_S64(velocity->x, 0x1000);
+        rope->mVelocities[point].y = MUL_FIXED12_ROUNDED_S64(velocity->y, 0x1000);
+        rope->mVelocities[point].z = MUL_FIXED12_ROUNDED_S64(velocity->z, 0x1000);
+        rope->mVelocities[point].y -= 0x42;
+        VEC_Add(&rope->mPoints[point], &rope->mVelocities[point], &rope->mPoints[point]);
+        if (rope->mPoints[point].y < 0) {
+            rope->mPoints[point].y = 0;
+            if (rope->mVelocities[point].y < 0) {
+                rope->mVelocities[point].y = 0;
             }
-            v1->mUnk_84[v8].x = MUL_FIXED12_ROUNDED_S64(v1->mUnk_84[v8].x, 0xe66);
-            v1->mUnk_84[v8].z = MUL_FIXED12_ROUNDED_S64(v1->mUnk_84[v8].z, 0xe66);
+            rope->mVelocities[point].x = MUL_FIXED12_ROUNDED_S64(rope->mVelocities[point].x, 0xe66);
+            rope->mVelocities[point].z = MUL_FIXED12_ROUNDED_S64(rope->mVelocities[point].z, 0xe66);
         }
     }
-    for (v8 = 0; v8 < 0xb; v8++) {
-        b40[v8] = v1->mUnk_00[v8];
+    for (point = 0; point < 0xb; point++) {
+        oldPoints[point] = rope->mPoints[point];
     }
-    for (v8 = 1; v8 < 0xa; v8++) {
-        Vec3 *v10 = &v1->mUnk_00[v8];
-        Vec3 *v11 = &v1->mUnk_00[v8 - 1];
+    for (point = 1; point < 0xa; point++) {
+        Vec3 *pointPos = &rope->mPoints[point];
+        Vec3 *neighborPos = &rope->mPoints[point - 1];
 
-        VEC_Subtract(v10, v11, &b4);
-        v13 = b4.y;
-        v12 = MUL_FIXED12_ROUNDED_S64(b4.z, b4.z);
-        v2 = v12 + (MUL_FIXED12_ROUNDED_S64(b4.x, b4.x) + MUL_FIXED12_ROUNDED_S64(v13, b4.y));
-        if (v2 > 0x585e) {
-            v3 = FX_Div(0x259a, FX_Sqrt(v2));
-            b4.x = MUL_FIXED12_ROUNDED_S64(b4.x, v3);
-            v4 = MUL_FIXED12_ROUNDED_S64(b4.y, v3);
-            b4.z = MUL_FIXED12_ROUNDED_S64(b4.z, v3);
-            b4.y = v4;
-            VEC_Add(v11, &b4, v10);
-        } else if (v2 < 0x4792) {
-            v3 = FX_Div(0x21d7, FX_Sqrt(v2));
-            b4.x = MUL_FIXED12_ROUNDED_S64(b4.x, v3);
-            v4 = MUL_FIXED12_ROUNDED_S64(b4.y, v3);
-            b4.z = MUL_FIXED12_ROUNDED_S64(b4.z, v3);
-            b4.y = v4;
-            VEC_Add(v11, &b4, v10);
+        VEC_Subtract(pointPos, neighborPos, &link);
+        deltaY = link.y;
+        zSq = MUL_FIXED12_ROUNDED_S64(link.z, link.z);
+        lengthSq = zSq + (MUL_FIXED12_ROUNDED_S64(link.x, link.x) + MUL_FIXED12_ROUNDED_S64(deltaY, link.y));
+        if (lengthSq > 0x585e) {
+            ratio = FX_Div(0x259a, FX_Sqrt(lengthSq));
+            link.x = MUL_FIXED12_ROUNDED_S64(link.x, ratio);
+            scaledY = MUL_FIXED12_ROUNDED_S64(link.y, ratio);
+            link.z = MUL_FIXED12_ROUNDED_S64(link.z, ratio);
+            link.y = scaledY;
+            VEC_Add(neighborPos, &link, pointPos);
+        } else if (lengthSq < 0x4792) {
+            ratio = FX_Div(0x21d7, FX_Sqrt(lengthSq));
+            link.x = MUL_FIXED12_ROUNDED_S64(link.x, ratio);
+            scaledY = MUL_FIXED12_ROUNDED_S64(link.y, ratio);
+            link.z = MUL_FIXED12_ROUNDED_S64(link.z, ratio);
+            link.y = scaledY;
+            VEC_Add(neighborPos, &link, pointPos);
         }
     }
-    for (v8 = 9; v8 >= 1; v8--) {
-        Vec3 *v10 = &v1->mUnk_00[v8];
-        Vec3 *v11 = &v1->mUnk_00[v8 + 1];
+    for (point = 9; point >= 1; point--) {
+        Vec3 *pointPos = &rope->mPoints[point];
+        Vec3 *neighborPos = &rope->mPoints[point + 1];
 
-        VEC_Subtract(v10, v11, &b16);
-        v13 = b16.y;
-        v12 = MUL_FIXED12_ROUNDED_S64(b16.z, b16.z);
-        v2 = v12 + (MUL_FIXED12_ROUNDED_S64(b16.x, b16.x) + MUL_FIXED12_ROUNDED_S64(v13, b16.y));
-        if (v2 > 0x585e) {
-            v3 = FX_Div(0x259a, FX_Sqrt(v2));
-            b16.x = MUL_FIXED12_ROUNDED_S64(b16.x, v3);
-            v4 = MUL_FIXED12_ROUNDED_S64(b16.y, v3);
-            b16.z = MUL_FIXED12_ROUNDED_S64(b16.z, v3);
-            b16.y = v4;
-            VEC_Add(v11, &b16, v10);
-        } else if (v2 < 0x4792) {
-            v3 = FX_Div(0x21d7, FX_Sqrt(v2));
-            b16.x = MUL_FIXED12_ROUNDED_S64(b16.x, v3);
-            v4 = MUL_FIXED12_ROUNDED_S64(b16.y, v3);
-            b16.z = MUL_FIXED12_ROUNDED_S64(b16.z, v3);
-            b16.y = v4;
-            VEC_Add(v11, &b16, v10);
+        VEC_Subtract(pointPos, neighborPos, &backLink);
+        deltaY = backLink.y;
+        zSq = MUL_FIXED12_ROUNDED_S64(backLink.z, backLink.z);
+        lengthSq =
+            zSq + (MUL_FIXED12_ROUNDED_S64(backLink.x, backLink.x) + MUL_FIXED12_ROUNDED_S64(deltaY, backLink.y));
+        if (lengthSq > 0x585e) {
+            ratio = FX_Div(0x259a, FX_Sqrt(lengthSq));
+            backLink.x = MUL_FIXED12_ROUNDED_S64(backLink.x, ratio);
+            scaledY = MUL_FIXED12_ROUNDED_S64(backLink.y, ratio);
+            backLink.z = MUL_FIXED12_ROUNDED_S64(backLink.z, ratio);
+            backLink.y = scaledY;
+            VEC_Add(neighborPos, &backLink, pointPos);
+        } else if (lengthSq < 0x4792) {
+            ratio = FX_Div(0x21d7, FX_Sqrt(lengthSq));
+            backLink.x = MUL_FIXED12_ROUNDED_S64(backLink.x, ratio);
+            scaledY = MUL_FIXED12_ROUNDED_S64(backLink.y, ratio);
+            backLink.z = MUL_FIXED12_ROUNDED_S64(backLink.z, ratio);
+            backLink.y = scaledY;
+            VEC_Add(neighborPos, &backLink, pointPos);
         }
     }
-    for (v8 = 1; v8 < 0xa; v8++) {
-        v5 = data_02159e94->mUnk_98;
-        v6 = data_02159e94->mUnk_94;
-        if (v5 <= 0) {
-            v5 = -v5;
+    for (point = 1; point < 0xa; point++) {
+        swipeY = data_02159e94->mUnk_98;
+        swipeX = data_02159e94->mUnk_94;
+        if (swipeY <= 0) {
+            swipeY = -swipeY;
         }
-        if (v6 <= 0) {
-            v6 = -v6;
+        if (swipeX <= 0) {
+            swipeX = -swipeX;
         }
-        v7 = v6 + 2 + v5;
-        if (v7 > 0x10) {
-            v7 = 0x10;
+        drive = swipeX + 2 + swipeY;
+        if (drive > 0x10) {
+            drive = 0x10;
         }
-        if (a0->mStatus.mState == 2) {
-            v3 = MUL_FIXED12_ROUNDED_S64(data_0213ebb8[v8], v7 * 0x40);
+        if (item->mStatus.mState == 2) {
+            ratio = MUL_FIXED12_ROUNDED_S64(gRopeCorrectionScales[point], drive * 0x40);
         } else {
-            v3 = MUL_FIXED12_ROUNDED_S64(data_0213ebb8[v8], v7 * 0x100);
+            ratio = MUL_FIXED12_ROUNDED_S64(gRopeCorrectionScales[point], drive * 0x100);
         }
-        VEC_Subtract(&v1->mUnk_00[v8], &b40[v8], &b28);
-        b28.x = MUL_FIXED12_ROUNDED_S64(b28.x, v3);
-        b28.y = MUL_FIXED12_ROUNDED_S64(b28.y, v3);
-        b28.z = MUL_FIXED12_ROUNDED_S64(b28.z, v3);
-        VEC_Add(&v1->mUnk_84[v8], &b28, &v1->mUnk_84[v8]);
+        VEC_Subtract(&rope->mPoints[point], &oldPoints[point], &correction);
+        correction.x = MUL_FIXED12_ROUNDED_S64(correction.x, ratio);
+        correction.y = MUL_FIXED12_ROUNDED_S64(correction.y, ratio);
+        correction.z = MUL_FIXED12_ROUNDED_S64(correction.z, ratio);
+        VEC_Add(&rope->mVelocities[point], &correction, &rope->mVelocities[point]);
     }
 }

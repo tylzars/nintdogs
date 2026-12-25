@@ -8,13 +8,13 @@
 struct Unk0207d42cB;
 struct ItemObject;
 struct Unk020b114cB;
-struct Unk0213eaa8B;
+struct ItemHeldParams;
 struct Unk0214a388;
 struct Unk0214a3a0;
 struct Unk0214a3d0;
 
 struct Unk0214a3a0 {
-    /* 0 */ struct Unk0213eaa8B mUnk_00;
+    /* 0 */ struct ItemHeldParams mUnk_00;
 };
 
 extern u8 *data_0214a370[];
@@ -59,7 +59,7 @@ void func_0211947c(struct ItemObject *a0, struct Unk0207d42cB **a1);
 struct Unk0214a3b8;
 
 struct Unk0214a3b8 {
-    /* 0 */ struct Unk0213eaa8B mUnk_00;
+    /* 0 */ struct ItemHeldParams mUnk_00;
 };
 
 extern struct Unk0214a3b8 data_0214a3b8;

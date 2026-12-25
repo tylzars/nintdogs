@@ -5,5 +5,5 @@
 
 struct ItemObject;
 void func_020af38c(struct ItemObject *a0);
-void func_020af294(struct ItemObject *a0);
-void func_020af22c(struct ItemObject *a0);
+void LayOutRopeItem(struct ItemObject *item);
+void EnterRopeItemState(struct ItemObject *item);

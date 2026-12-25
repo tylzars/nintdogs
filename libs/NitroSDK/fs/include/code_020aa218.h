@@ -4,9 +4,9 @@
 #include "main/code_020208f4.h"
 
 struct ItemObject;
-void func_020aa550(struct ItemObject *a0);
-void func_020aa380(struct ItemObject *a0);
-void func_020aa218(struct ItemObject *a0);
+void CollideStringToyWithDogs(struct ItemObject *item);
+void ComputeStringToyRotations(struct ItemObject *item);
+void UpdateStringToyDrag(struct ItemObject *item);
 
 #include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
@@ -16,68 +16,68 @@ struct Unk02027418;
 struct Unk0207d42cB;
 struct PointChain;
 
-extern const u8 data_0212bf6c[];
-extern const u8 data_0212bf7c[];
-extern const u8 data_0212bf8c[];
-extern const u8 data_0212bf9c[];
-extern const u8 data_0212bfac[];
-extern s32 data_0213e9d4;
-extern s32 data_0213e9d8;
-extern s32 data_0213e9f0;
-extern s32 data_0213e9f8;
-extern s32 data_0213e9fc;
+extern const u8 gStringToyJoint03Name[];
+extern const u8 gStringToyJoint01Name[];
+extern const u8 gStringToyJoint02Name[];
+extern const u8 gStringToyJoint04Name[];
+extern const u8 gStringToyJoint05Name[];
+extern s32 gStringToyGravity;
+extern s32 gStringToyVelocityScale;
+extern s32 gStringToyFloorKeepScale;
+extern s32 gStringToyPointRadius;
+extern s32 gStringToyPushGain;
 extern struct Unk02027418 *data_027c0b64;
 
-void func_020aa73c(struct ItemObject *a0, u8 *a1, u8 *a2);
-void func_020aa940(struct ItemObject *a0);
+void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin);
+void EnterStringToyState(struct ItemObject *item);
 void func_020aaa7c(struct ItemObject *a0);
-void func_020aaa80(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020aac10(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_020aad04(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_020aadf8(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_020ab3d4(struct ItemObject *a0, Vec3 *a1);
+void InitStringToyItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
+void GetStringToyPlayerEndPos(struct ItemObject *item, Vec3 *outPos);
 
 #include "code_020742bc.h"
 
 struct Motion;
 struct SoundEmitter;
-struct Unk020ab968B;
-struct Unk020ac97c;
+struct BowlWork;
+struct DiscWork;
 struct Unk020c3b60C;
 struct Unk020c3f04;
 struct Unk0210d688;
-struct Unk0213eaa8B;
+struct ItemHeldParams;
 struct Unk02159e0c;
 struct Unk02081174;
 
-struct Unk020ab968B {
-    /* 00 */ struct ModelObject *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14[1];
+struct BowlWork {
+    /* 00 */ struct ModelObject *mContentsModel;
+    /* 04 */ s32 mFullServings;
+    /* 08 */ s32 mServings;
+    /* 0c */ s32 mScale;
+    /* 10 */ s32 mRadius;
+    /* 14 */ s32 mDogPushRadius[1];
 };
 
-struct Unk020ac97c {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s16 mUnk_08;
+struct DiscWork {
+    /* 00 */ s32 mSpinPerFrame;
+    /* 04 */ s32 mMinUpSlope;
+    /* 08 */ s16 mFlightMode;
     /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mGravity;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Unk0213eac0 *mUnk_14;
+    /* 14 */ struct Unk0213eac0 *mShape;
 };
 
-struct Unk0213eaa8B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+struct ItemHeldParams {
+    /* 00 */ s32 mDropShiftXZ;
+    /* 04 */ s32 mDropShiftY;
+    /* 08 */ s32 mDropAddY;
+    /* 0c */ s32 mKnockShiftXZ;
+    /* 10 */ s32 mKnockShiftY;
+    /* 14 */ s32 mKnockAddY;
 };
 
 struct Unk020c3b60C {
@@ -96,142 +96,142 @@ struct Unk0210d688 {
     /* 14 */ s32 mUnk_14;
 };
 
-extern s32 data_0213ea2c;
-extern s16 data_02155600;
+extern s32 gDiscMoveLevelPerFrame;
+extern s16 gBowlItemKind;
 
-void func_020ab418(struct ItemObject *a0);
-void func_020ab454(struct ItemObject *a0);
-s32 func_020ab664(s32 a0, s32 a1);
-s32 func_020ab680(s32 *a0, Vec3 *a1);
-void func_020ab784(void *a0, Vec3 *a1);
-void func_020ab798(struct ItemObject *a0, Vec3 *a1);
-void func_020ab7a8(struct ItemObject *a0);
-void func_020ab804(struct ItemObject *a0);
-void func_020ab948(struct ItemObject *a0);
-void func_020ab968(struct ItemObject *a0, struct Unk0207d42cB **a1);
-s32 func_020aba98(struct ItemObject *a0);
-void func_020abaa4(struct ItemObject *a0, s32 a1);
-s32 func_020abb3c(struct ItemObject *a0);
-void func_020abb48(s32 a0);
-void func_020abb70(struct Unk02159e0c *a0);
-void func_020abbcc(struct Unk02159e0c *a0);
-s32 func_020abcf0(s32 a0, s32 a1);
-void func_020abcfc(struct ItemObject *a0);
-void func_020abf28(struct ItemObject *a0);
+void UpdateBowlState(struct ItemObject *item);
+void UpdatePlacedBowl(struct ItemObject *item);
+s32 MultiplyBowlValue(s32 first, s32 second);
+BOOL ComputeBowlEdgePush(s32 *pos, Vec3 *push);
+void BounceBowlOffWall(void *item, Vec3 *push);
+void BounceBowlOffDog(struct ItemObject *item, Vec3 *push);
+void EnterBowlState(struct ItemObject *item);
+void PlaceBowlOnFloor(struct ItemObject *item);
+void RemoveBowlItem(struct ItemObject *item);
+void InitBowlItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+s32 GetBowlRadius(struct ItemObject *item);
+void ConsumeBowlServings(struct ItemObject *item, s32 amount);
+s32 GetBowlServings(struct ItemObject *item);
+void RegisterBowlItemCallbacks(s32 kind);
+void CreateBowlItem(struct Unk02159e0c *loader);
+void LoadBowlModels(struct Unk02159e0c *loader);
+s32 func_020abcf0(s32 item, s32 number);
+void UpdateDiscState(struct ItemObject *item);
+void CollideDisc(struct ItemObject *item);
 
-extern s32 data_0213ea14;
-extern s32 data_0213ea38;
-extern s32 data_0213ea48;
-extern s32 data_0213ea4c;
-extern s32 data_0213ea50;
-extern s32 data_0213ea54;
-extern s32 data_0213ea58;
-extern s32 data_0213ea5c;
-extern s32 data_0213ea60;
-extern s32 data_0213ea74;
-extern s32 data_0213ea8c;
-extern s32 data_0213ea90;
-extern s32 data_0213ea94;
-extern s32 data_0213ea98;
-extern s32 data_0213ea9c;
-extern s32 data_0215560c;
-extern s32 data_02155610;
+extern s32 gDiscTiltRange;
+extern s32 gDiscTiltScale;
+extern s32 gDiscFixedForwardScale;
+extern s32 gDiscFixedSideScale;
+extern s32 gDiscForwardScaleLow;
+extern s32 gDiscUpScaleLow;
+extern s32 gDiscSideScaleLow;
+extern s32 gDiscForwardScaleHigh;
+extern s32 gDiscSideScaleHigh;
+extern s32 gDiscSpinPerSpeed;
+extern s32 gDiscHardSwipe;
+extern s32 gDiscSoftSwipe;
+extern s32 gDiscFixedGravity;
+extern s32 gDiscSoftGravity;
+extern s32 gDiscHardGravity;
+extern s32 gDiscFixedUpScale;
+extern s32 gDiscUpScaleHigh;
 
-s32 func_020ac014(struct ItemObject *a0);
+s32 UpdateDiscDrag(struct ItemObject *item);
 
-void func_020ac754(struct ItemObject *a0, s32 a1);
+void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex);
 
-extern s32 data_0213ea30;
-extern s32 data_0213ea34;
-extern s32 data_0213ea64;
-extern s32 data_0213ea68;
-extern s32 data_0213ea70;
-extern s32 data_0213ea78;
-extern s32 data_0213ea7c;
-extern s32 data_0213ea80;
-extern s32 data_0213ea84;
-extern s32 data_0213ea88;
-extern s32 data_0213eaa0;
-extern s16 data_02155604;
-extern s16 data_02155608;
-extern s32 data_02155614;
-extern s32 data_02155618;
+extern s32 gDiscFallDragRate;
+extern s32 gDiscRiseDragRate;
+extern s32 gDiscWallDragRate;
+extern s32 gDiscPitchPerSpeed;
+extern s32 gDiscBounceSpinScale;
+extern s32 gDiscCurvePerSpeed;
+extern s32 gDiscMaxLift;
+extern s32 gDiscLiftPerSpeed;
+extern s32 gDiscBounceScaleXZ;
+extern s32 gDiscBounceScaleY;
+extern s32 gDiscDefaultGravity;
+extern s16 gDiscLiftDisabled;
+extern s16 gDiscDragDisabled;
+extern s32 gDiscAirDragRate;
+extern s32 gDiscSpinDecayRate;
 
-void func_020ac82c(struct ItemObject *a0, Vec3 *a1);
-void func_020ac8bc(struct ItemObject *a0, Vec3 *a1);
-void func_020ac96c(struct ItemObject *a0, Vec3 *a1);
-void func_020ac97c(struct ItemObject *a0);
-void func_020acc6c(struct ItemObject *a0);
-void func_020acf4c(struct ItemObject *a0);
+void BounceDiscOffWall(struct ItemObject *item, Vec3 *push);
+void BounceDiscOnFloor(struct ItemObject *item, Vec3 *push);
+void BounceDiscOffDog(struct ItemObject *item, Vec3 *push);
+void UpdateDiscBounced(struct ItemObject *item);
+void UpdateDiscDropped(struct ItemObject *item);
+void UpdateDiscGlide(struct ItemObject *item);
 
 #include "code_020a7924.h"
 #include "code_020a7af4.h"
 
 struct Unk0213eac0;
 
-extern s32 data_0213ea00;
-extern s32 data_0213ea04;
-extern s32 data_0213ea08;
-extern s32 data_0213ea0c;
-extern s32 data_0213ea10;
-extern s32 data_0213ea18;
-extern s32 data_0213ea1c;
-extern s32 data_0213ea20;
-extern s32 data_0213ea24;
-extern s32 data_0213ea28;
-extern s32 data_0213ea6c;
-extern s32 data_0213eaa4;
-extern struct Unk0213eac0 data_0213eac0[];
+extern s32 gDiscThrowMaxSwipeX;
+extern s32 gDiscNearFlatSpeedLow;
+extern s32 gDiscLeaningSpeedHigh;
+extern s32 gDiscLeaningSpeedLow;
+extern s32 gDiscFlatSpeedLow;
+extern s32 gDiscMidUpY;
+extern s32 gDiscTiltedUpY;
+extern s32 gDiscLeaningUpY;
+extern s32 gDiscNearFlatUpY;
+extern s32 gDiscThrowMinSpeed;
+extern s32 gDiscFlatSpeedHigh;
+extern s32 gDiscNearFlatSpeedHigh;
+extern struct Unk0213eac0 gDiscShapes[];
 
-void func_020ad4c8(struct ItemObject *a0);
-void func_020ad578(struct ItemObject *a0);
+void EnterDiscState(struct ItemObject *item);
+void StartDiscCatch(struct ItemObject *item);
 void func_020ad6f8(struct ItemObject *a0);
-void func_020ad6fc(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020ad784(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020ad80c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020ad894(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020ad91c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020ad9a4(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020ada2c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020adab4(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020adb3c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020adbc4(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020adc4c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020adcd4(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020add5c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020adde4(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020ade6c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_020adef0(struct ItemObject *a0, struct Motion *a1, Vec3 *a2, s32 a3, s32 a4);
+void InitFrisbeeGItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeOItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeNItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeMItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeLItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeKItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeJItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeIItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeHItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeFItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeEItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeDItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeCItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeBItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeAItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void ClassifyDiscThrow(struct ItemObject *item, struct Motion *motion, Vec3 *upAxis, s32 swipeX, s32 swipeY);
 
-struct Unk020aef68B;
+struct RopeItemWork;
 
-struct Unk020aef68B {
-    /* 000 */ Vec3 mUnk_00[11];
-    /* 084 */ Vec3 mUnk_84[11];
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c[3];
-    /* 118 */ s32 mUnk_118[1];
+struct RopeItemWork {
+    /* 000 */ Vec3 mPoints[11];
+    /* 084 */ Vec3 mVelocities[11];
+    /* 108 */ s32 mPrevSweeping;
+    /* 10c */ s32 mDogPassed[3];
+    /* 118 */ s32 mDogHit[1];
 };
 
-extern s32 data_0213ea3c;
-extern s32 data_0213ea40;
-extern s32 data_0213ea44;
+extern s32 gThrowSwipeKneeOutput;
+extern s32 gThrowSwipeKnee;
+extern s32 gThrowSwipeMax;
 
-s32 func_020ae108(s32 a0);
-s32 func_020ae22c(struct ItemObject *a0);
-s32 func_020ae268(struct ItemObject *a0);
-s32 func_020ae274(struct ItemObject *a0);
-void func_020ae298(s32 a0, struct ItemObject *a1);
-void func_020ae350(struct ItemObject *a0);
-void func_020ae464(struct ItemObject *a0);
-void func_020ae4c0(struct ItemObject *a0);
-void func_020ae5b4(struct ItemObject *a0);
+s32 RemapThrowSwipe(s32 input);
+BOOL IsDiscJToOItem(struct ItemObject *item);
+s32 GetRopeItemPoint1Height(struct ItemObject *item);
+BOOL IsItemStillHigh(struct ItemObject *item);
+void SetDiscShape(s32 shapeIndex, struct ItemObject *item);
+void UpdateRopeMoveLevel(struct ItemObject *item);
+void PlaceRopeItem(struct ItemObject *item);
+void UpdateRopeItemState(struct ItemObject *item);
+void UpdateHeldRopeItem(struct ItemObject *item);
 
 static inline s32 IsItemUnavailable_inline(struct ItemObject *item) {
     s32 state;
 
     state = item->mStatus.mState;
-    return state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && func_020abb3c(item) == 0;
+    return state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
 }
 
 static inline struct Unkov005_021650cc *GetGroomItemWork_inline(struct ItemObject *item) {

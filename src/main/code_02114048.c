@@ -58,8 +58,8 @@ struct Unk0214a200 data_0214a200 = {{0, 0, 0, 1, 1, 0x4cd}};
 
 void UpdateBallState(struct ItemObject *item) {
     s32 state;
-    struct Unk0213eaa8B *heldParamsPtr;
-    struct Unk0213eaa8B heldParams;
+    struct ItemHeldParams *heldParamsPtr;
+    struct ItemHeldParams heldParams;
 
     state = item->mStatus.mState;
     switch (state) {

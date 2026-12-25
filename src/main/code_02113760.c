@@ -327,7 +327,7 @@ void func_02113840(struct ItemObject *a0) {
                 return;
             }
             v2 = a0->mWork;
-            func_020afbf4(a0);
+            RequestItemDrag(a0);
             v3 = GetLayoutObjDataSize(v2->mUnk_14);
             NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(v2->mUnk_14), v3);
             v4 = v2->mUnk_34;

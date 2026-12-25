@@ -121,7 +121,7 @@ void func_ov003_02162194(struct DogObject *a0) {
         return;
     }
     v2 = v1->mStatus.mState;
-    v3 = (v2 == 0 || v2 == 2) ? 1 : v1->mStatus.mKind == 0x35 && func_020abb3c(v1) == 0;
+    v3 = (v2 == 0 || v2 == 2) ? 1 : v1->mStatus.mKind == 0x35 && GetBowlServings(v1) == 0;
     if (v3 != 0) {
         return;
     }

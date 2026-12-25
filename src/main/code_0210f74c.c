@@ -36,7 +36,7 @@ void UpdateHeliState(struct ItemObject *item) {
         default:
             return;
         case 2:
-            func_020afbc4(item);
+            RequestItemFree(item);
             return;
         case 1:
             UpdateHeliFlight(item);

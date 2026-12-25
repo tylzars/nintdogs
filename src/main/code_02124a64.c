@@ -109,7 +109,7 @@ void EnterWalkItemState(struct ItemObject *item) {
             HideItem(item);
             shadow = item->mShadow;
             shadow->mModelObject.mModelFlags |= 1;
-            func_020afbc4(item);
+            RequestItemFree(item);
             return;
         case 1:
             scale = 0x1000;

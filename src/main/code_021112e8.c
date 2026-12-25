@@ -247,8 +247,8 @@ void func_021113bc(struct ItemObject *a0) {
 
 void func_021112e8(struct ItemObject *a0) {
     s32 v1;
-    struct Unk0213eaa8B *v2;
-    struct Unk0213eaa8B b0;
+    struct ItemHeldParams *v2;
+    struct ItemHeldParams b0;
 
     v1 = a0->mStatus.mState;
     switch (v1) {

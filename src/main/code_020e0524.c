@@ -244,7 +244,7 @@ s32 ReturnItemServings(struct Unk0203b934_108 *field) {
     servings = 0;
     item = GetItemOrNull_inline2(itemIndex);
     if (item) {
-        servings = func_020abb3c(item) << 4 >> 0x10;
+        servings = GetBowlServings(item) << 4 >> 0x10;
         itemId = field->mUnk_7c;
         key.mUnk_00 = 0;
         key.mUnk_02 = itemId;
@@ -283,7 +283,7 @@ void ReturnFieldItem(struct Unk0203b934_108 *field) {
                 itemIndex = field->mUnk_7a;
                 item = GetItemOrNull_inline2(itemIndex);
                 if (item) {
-                    servings = func_020abb3c(item) << 4 >> 0x10;
+                    servings = GetBowlServings(item) << 4 >> 0x10;
                     SetFieldItemKey(&servingKey, 0, field->mUnk_7c);
                     AddItem(&servingKey, servings);
                 }
@@ -418,7 +418,7 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
                     case 1:
                         item = GetItemOrNull_inline2(field->mUnk_7a);
                         if (item) {
-                            servings = func_020abb3c(item) << 4 >> 0x10;
+                            servings = GetBowlServings(item) << 4 >> 0x10;
                             AddItemWithKey(&returnServingKey, field->mUnk_7c, servings);
                         }
                         if (GetItemCount(0, field->mUnk_7c) <= 0) {

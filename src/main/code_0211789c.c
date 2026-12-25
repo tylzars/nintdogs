@@ -201,7 +201,7 @@ void UpdateMBoxIdle(struct ItemObject *item) {
     if ((data_02159e94->mUnk_82.mFlags & 2) == 0) {
         return;
     }
-    func_020afbf4(item);
+    RequestItemDrag(item);
     GetFieldControl(item->mStatus.mUnk_10);
     work->mTouchAngle = GetMBoxTouchAngle(item->mWork);
 }
@@ -258,7 +258,7 @@ void UpdateMBoxCrank(struct ItemObject *item) {
         }
         work->mTouchAngle = touchAngle;
     } else {
-        func_020afc24(item);
+        RequestItemAwaitTouch(item);
     }
 }
 

@@ -159,7 +159,7 @@ void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
         PlayItemSoundValueAt(&a0->mSound, 6, v2 > 0 ? v2 : -v2, &b20);
         PlayItemSoundVariableAt(&a0->mSound, v1->mUnk_08, &b20);
         AddMoney(v1->mUnk_04);
-        func_020afc54(a0);
+        RequestItemHide(a0);
     } else {
         func_020b114c(a0, a1, a2, v1->mUnk_00->mUnk_00[1], v1->mUnk_00->mUnk_00[4], 0);
     }

@@ -10,7 +10,7 @@ struct ItemObject;
 struct Unk020b114cB;
 struct Unk020b89fc;
 struct Unk021131b4Y;
-struct Unk0213eaa8B;
+struct ItemHeldParams;
 struct Unk0214a098;
 struct Unk0215a070;
 
@@ -20,7 +20,7 @@ struct Unk021131b4Y {
 };
 
 struct Unk0214a098 {
-    /* 0 */ struct Unk0213eaa8B mUnk_00;
+    /* 0 */ struct ItemHeldParams mUnk_00;
 };
 
 extern struct Unk0214a098 data_0214a098;

@@ -176,7 +176,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
     if (gItemManager->mUnk_24 != 0) {
-        func_020afbc4(item);
+        RequestItemFree(item);
         return;
     }
     if (camera == NULL) {
@@ -184,7 +184,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     }
     scale = item->mModelObject.mScale.x;
     if (IsTouchPressedNear(camera, &item->mMotion.mPos, MUL_FIXED12_ROUNDED(scale, 0x166c)) != 0) {
-        func_020afbf4(item);
+        RequestItemDrag(item);
         PlayItemSound(&item->mSound, 5);
     }
     UpdateBalloonInflation(item);
@@ -242,7 +242,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
         if (item->mMotion.mVelocity.y < -0x802) {
             item->mMotion.mVelocity.y = -0x802;
         }
-        func_020afbc4(item);
+        RequestItemFree(item);
         SetAllDogOnceFlags(PlayItemSoundValue(&item->mSound, 4, VEC_Mag(&item->mMotion.mVelocity)));
     } else {
         UpdateBalloonInflation(item);

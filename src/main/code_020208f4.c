@@ -5203,10 +5203,10 @@ s32 func_02038620(struct DogObject *a0, struct ItemObject *a1) {
     s32 v7;
 
     v1 = 0;
-    if (a1->mStatus.mCategory == 0 && (func_020abb3c(a1) == 0 || a0->mSaveData->mStats[3] <= 0x12c)) {
+    if (a1->mStatus.mCategory == 0 && (GetBowlServings(a1) == 0 || a0->mSaveData->mStats[3] <= 0x12c)) {
         return 0;
     }
-    if (a1->mStatus.mCategory == 1 && (func_020abb3c(a1) == 0 || a0->mSaveData->mStats[4] <= 0x96)) {
+    if (a1->mStatus.mCategory == 1 && (GetBowlServings(a1) == 0 || a0->mSaveData->mStats[4] <= 0x96)) {
         return 0;
     }
     v2 = a0->mKind;
@@ -6446,7 +6446,7 @@ static inline s32 func_02035c9c_inline2(struct ItemObject *a0) {
     if (a0->mStatus.mState == 0 || a0->mStatus.mState == 2) {
         return 1;
     }
-    if (a0->mStatus.mKind == 0x35 && !func_020abb3c(a0)) {
+    if (a0->mStatus.mKind == 0x35 && !GetBowlServings(a0)) {
         return 1;
     }
     return 0;

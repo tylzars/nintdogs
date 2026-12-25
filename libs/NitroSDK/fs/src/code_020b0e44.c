@@ -386,11 +386,11 @@ void func_020b0e44(struct ItemObject *a0, s32 a1) {
     switch (a0->mStatus.mState) {
         case 4:
         case 5:
-            func_020afbc4(a0);
+            RequestItemFree(a0);
             return;
         case 1:
         case 3:
-            func_020afb54(a0, a1);
+            RequestItemDogCatch(a0, a1);
             data_02159e94->mUnk_50 = 0;
             break;
         case 8:

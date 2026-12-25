@@ -14,7 +14,7 @@ struct ItemObject;
 struct CellState;
 struct Unk02113760B;
 struct Unk02113840W;
-struct Unk0213eaa8B;
+struct ItemHeldParams;
 struct Unk0214a200;
 
 struct Unk02113760B {
@@ -45,7 +45,7 @@ struct Unk02113840W {
 };
 
 struct Unk0214a200 {
-    /* 0 */ struct Unk0213eaa8B mUnk_00;
+    /* 0 */ struct ItemHeldParams mUnk_00;
 };
 
 extern struct Unk0214a200 data_0214a200;

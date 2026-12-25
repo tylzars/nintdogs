@@ -225,7 +225,7 @@ struct ItemObject *FindDogHeldItem(s32 dogIndex) {
         }
         if (item) {
             state = item->mStatus.mState;
-            isSkipped = state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && func_020abb3c(item) == 0;
+            isSkipped = state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
             if (isSkipped == 0) {
                 if (dogIndex == item->mStatus.mHolderIndex) {
                     return item;
@@ -395,7 +395,7 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
         case 0x37:
         case 0x38:
         case 0x39:
-            func_020abb48(newKind);
+            RegisterBowlItemCallbacks(newKind);
             break;
         case 0x45:
             RegisterBubbleItemCallbacks();

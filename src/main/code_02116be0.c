@@ -200,7 +200,7 @@ void OpenRecordPlayer(struct ItemObject *item) {
         return;
     }
     player = item->mWork;
-    func_020afbf4(item);
+    RequestItemDrag(item);
     dataSize = GetLayoutObjDataSize(player->mImages);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(player->mImages), dataSize);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0, &player->mScreenMap->mUnk_0c, 0x400);

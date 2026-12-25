@@ -173,8 +173,8 @@ void CollideBallB(struct ItemObject *item) {
 
 void UpdateBallBState(struct ItemObject *item) {
     s32 state;
-    struct Unk0213eaa8B *params;
-    struct Unk0213eaa8B paramsCopy;
+    struct ItemHeldParams *params;
+    struct ItemHeldParams paramsCopy;
 
     state = item->mStatus.mState;
     switch (state) {

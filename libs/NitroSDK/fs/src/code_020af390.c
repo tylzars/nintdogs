@@ -29,16 +29,16 @@
 #include "main/code_020ca670.h"
 #include "sin_cos_table.h"
 
-const u8 data_0212c03c[16] = "joint07";
-const u8 data_0212c02c[16] = "joint03";
-const u8 data_0212c01c[16] = "joint06";
-const u8 data_0212c00c[16] = "joint01";
-const u8 data_0212bffc[16] = "joint02";
-const u8 data_0212bfec[16] = "joint09";
-const u8 data_0212bfdc[16] = "joint04";
-const u8 data_0212bfcc[16] = "joint05";
-const u8 data_0212bfbc[16] = "joint08";
-const u8 data_0212c04c[16] = "joint10";
+const u8 gRopeJoint07Name[16] = "joint07";
+const u8 gRopeJoint03Name[16] = "joint03";
+const u8 gRopeJoint06Name[16] = "joint06";
+const u8 gRopeJoint01Name[16] = "joint01";
+const u8 gRopeJoint02Name[16] = "joint02";
+const u8 gRopeJoint09Name[16] = "joint09";
+const u8 gRopeJoint04Name[16] = "joint04";
+const u8 gRopeJoint05Name[16] = "joint05";
+const u8 gRopeJoint08Name[16] = "joint08";
+const u8 gRopeJoint10Name[16] = "joint10";
 
 s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, void (*a5)(), void (*a6)(), void (*a7)(),
                   s32 (*a8)(), void (*a9)()) {
@@ -67,7 +67,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
         for (v7 = 0; v7 < 3; v7++) {
             v9 = GetDogObject(v7);
             v10 = a0->mStatus.mHolderIndex;
-            if (v9 != 0 && v7 != v10 && func_02034e14(v9) == 0) {
+            if (v9 != NULL && v7 != v10 && func_02034e14(v9) == 0) {
                 if (func_020b1f88(v9, &a0->mMotion.mPos, a1, v2) != 0) {
                     a0->mContactFlags |= 1 << (v7 + 3);
                     v1 = 1;
@@ -94,7 +94,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
         v12->x = 0;
         v12->y = 0;
         v12->z = 0;
-        if (a7 != 0) {
+        if (a7 != NULL) {
             if (func_020b0180(a0, a2, a3, v12, b36) != 0) {
                 a7(a0, &b24, b36);
             }
@@ -115,257 +115,267 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     return a8(a0, &b84);
 }
 
-s32 func_020afc54(struct ItemObject *a0) {
-    return RequestItemState(a0, 0, -1, -1) != 0;
+BOOL RequestItemHide(struct ItemObject *item) {
+    return RequestItemState(item, 0, -1, -1) != 0;
 }
 
-s32 func_020afc24(struct ItemObject *a0) {
-    return RequestItemState(a0, 2, -1, -1) != 0;
+BOOL RequestItemAwaitTouch(struct ItemObject *item) {
+    return RequestItemState(item, 2, -1, -1) != 0;
 }
 
-s32 func_020afbf4(struct ItemObject *a0) {
-    return RequestItemState(a0, 3, -1, -1) != 0;
+BOOL RequestItemDrag(struct ItemObject *item) {
+    return RequestItemState(item, 3, -1, -1) != 0;
 }
 
-s32 func_020afbc4(struct ItemObject *a0) {
-    return RequestItemState(a0, 1, -1, -1) != 0;
+BOOL RequestItemFree(struct ItemObject *item) {
+    return RequestItemState(item, 1, -1, -1) != 0;
 }
 
-s32 func_020afb54(struct ItemObject *a0, s32 a1) {
-    void *v1;
+BOOL RequestItemDogCatch(struct ItemObject *item, s32 dogIndex) {
+    void *dog;
 
-    if (RequestItemState(a0, 4, a1, -1) != 0) {
-        v1 = GetDogObject(a1);
-        switch (a0->mStatus.mState) {
+    if (RequestItemState(item, 4, dogIndex, -1) != 0) {
+        dog = GetDogObject(dogIndex);
+        switch (item->mStatus.mState) {
             case 6:
-                RequestDogEvent(v1, 0x2a);
+                RequestDogEvent(dog, 0x2a);
                 break;
             default:
-                RequestDogEvent(v1, 0x25);
+                RequestDogEvent(dog, 0x25);
                 break;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020afb00(struct ItemObject *a0) {
-    if (RequestItemState(a0, 5, a0->mStatus.mHolderIndex, -1) != 0) {
-        if (a0->mStatus.mState == 8) {
-            RequestDogEvent(GetDogObject(a0->mStatus.mHolderIndex), 0x2d);
+BOOL RequestItemDogHold(struct ItemObject *item) {
+    if (RequestItemState(item, 5, item->mStatus.mHolderIndex, -1) != 0) {
+        if (item->mStatus.mState == 8) {
+            RequestDogEvent(GetDogObject(item->mStatus.mHolderIndex), 0x2d);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020afa9c(struct ItemObject *a0, s32 a1) {
-    void *v1;
+BOOL RequestItemPenGrab(struct ItemObject *item, s32 eventValue) {
+    void *dog;
 
-    if (RequestItemState(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
-        return 0;
+    if (RequestItemState(item, 8, item->mStatus.mHolderIndex, -1) == 0) {
+        return FALSE;
     }
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    RequestDogEvent(v1, 0x2b);
-    SetDogEventValue2(v1, a1);
-    return 1;
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    RequestDogEvent(dog, 0x2b);
+    SetDogEventValue2(dog, eventValue);
+    return TRUE;
 }
 
-s32 func_020afa38(struct ItemObject *a0, s32 a1) {
-    void *v1;
+BOOL RequestStringToyPenGrab(struct ItemObject *item, s32 eventValue) {
+    void *dog;
 
-    if (RequestItemState(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
-        return 0;
+    if (RequestItemState(item, 8, item->mStatus.mHolderIndex, -1) == 0) {
+        return FALSE;
     }
-    v1 = GetDogObject(a0->mStatus.mHolderIndex);
-    RequestDogEvent(v1, 0x2c);
-    SetDogEventValue2(v1, a1);
-    return 1;
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    RequestDogEvent(dog, 0x2c);
+    SetDogEventValue2(dog, eventValue);
+    return TRUE;
 }
 
-s32 func_020af9d8(struct ItemObject *a0, s32 a1, s32 a2) {
-    void *v1;
+BOOL RequestItemDragGrab(struct ItemObject *item, s32 eventValue, s32 dogIndex) {
+    void *dog;
 
-    if (RequestItemState(a0, 6, a2, -1) == 0) {
-        return 0;
+    if (RequestItemState(item, 6, dogIndex, -1) == 0) {
+        return FALSE;
     }
-    v1 = GetDogObject(a2);
-    RequestDogEvent(v1, 0x29);
-    SetDogEventValue2(v1, a1);
-    return 1;
+    dog = GetDogObject(dogIndex);
+    RequestDogEvent(dog, 0x29);
+    SetDogEventValue2(dog, eventValue);
+    return TRUE;
 }
 
-s32 func_020af930(struct ItemObject *a0, s32 a1, s32 a2) {
-    void *v1;
-    void *v2;
+BOOL RequestItemDogsGrab(struct ItemObject *item, s32 eventValue, s32 otherDogIndex) {
+    void *dog;
+    void *otherDog;
 
-    if (RequestItemState(a0, 7, a0->mStatus.mHolderIndex, a2) != 0) {
-        v1 = GetDogObject(a0->mStatus.mHolderIndex);
-        v2 = GetDogObject(a2);
-        RequestDogEvent(v1, 0x26);
-        RequestDogEvent(v2, 0x26);
-        SetDogEventValue2(v1, a1);
-        SetDogEventValue2(v2, a1);
-        SetDogPartnerIndex(v1, (s8) a2);
-        SetDogPartnerIndex(v2, (s8) a0->mStatus.mHolderIndex);
-        return 1;
+    if (RequestItemState(item, 7, item->mStatus.mHolderIndex, otherDogIndex) != 0) {
+        dog = GetDogObject(item->mStatus.mHolderIndex);
+        otherDog = GetDogObject(otherDogIndex);
+        RequestDogEvent(dog, 0x26);
+        RequestDogEvent(otherDog, 0x26);
+        SetDogEventValue2(dog, eventValue);
+        SetDogEventValue2(otherDog, eventValue);
+        SetDogPartnerIndex(dog, (s8) otherDogIndex);
+        SetDogPartnerIndex(otherDog, (s8) item->mStatus.mHolderIndex);
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020af708(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
-    Vec3 *v1;
-    s32 v3;
-    s32 v12;
-    s32 v15;
-    s32 v16;
-    s32 v4;
-    u16 v17;
-    s32 v2;
-    u16 v20;
-    Vec3 b0;
-    Vec3 b12;
-    MtxFx43 b24;
-    MtxFx43 b72;
-    MtxFx43 b120;
-    MtxFx43 b168;
-    MtxFx43 b216;
+void SetRopeSegmentMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx, s32 segment) {
+    Vec3 *points;
+    s32 length;
+    s32 pitch;
+    s32 yaw;
+    s32 rollAngle;
+    s32 deltaX;
+    u16 pitchAngle;
+    s32 temp;
+    u16 yawAngle;
+    Vec3 direction;
+    Vec3 startPos;
+    MtxFx43 rotation;
+    MtxFx43 scaleMtx;
+    MtxFx43 pitchMtx;
+    MtxFx43 yawMtx;
+    MtxFx43 rollMtx;
 
-    v1 = (Vec3 *) data_027c0b64->mUnk_214;
-    VEC_Subtract(&v1[a2 + 1], &v1[a2], &b0);
-    v3 = VEC_Mag(&b0);
-    v2 = b0.z;
-    v4 = b0.x;
-    v2 = MUL_FIXED12_ROUNDED_S64(v2, v2) + MUL_FIXED12_ROUNDED_S64(v4, v4);
-    b12 = v1[a2];
-    v12 = FX_Atan2(b0.y, FX_Sqrt(v2));
-    v17 = -(u16) (((s64) v12 * 0x28be60db9391LL + 0x80000000000LL) >> 44);
-    v15 = FX_Atan2(b0.x, b0.z);
-    v20 = ((s64) v15 * 0x28be60db9391LL + 0x80000000000LL) >> 44;
-    if (b0.y > 0) {
-        v16 = -v20;
+    points = (Vec3 *) data_027c0b64->mUnk_214;
+    VEC_Subtract(&points[segment + 1], &points[segment], &direction);
+    length = VEC_Mag(&direction);
+    temp = direction.z;
+    deltaX = direction.x;
+    temp = MUL_FIXED12_ROUNDED_S64(temp, temp) + MUL_FIXED12_ROUNDED_S64(deltaX, deltaX);
+    startPos = points[segment];
+    pitch = FX_Atan2(direction.y, FX_Sqrt(temp));
+    pitchAngle = -(u16) (((s64) pitch * 0x28be60db9391LL + 0x80000000000LL) >> 44);
+    yaw = FX_Atan2(direction.x, direction.z);
+    yawAngle = ((s64) yaw * 0x28be60db9391LL + 0x80000000000LL) >> 44;
+    if (direction.y > 0) {
+        rollAngle = -yawAngle;
     } else {
-        v16 = v20;
+        rollAngle = yawAngle;
     }
-    MTX_RotX43_(&b120, SIN_OF_ANGLE(v17), COS_OF_ANGLE(v17));
-    MTX_RotY43_(&b168, SIN_OF_ANGLE(v20), COS_OF_ANGLE(v20));
-    MTX_RotZ43_(&b216, SIN_OF_ANGLE((u16) v16), COS_OF_ANGLE((u16) v16));
-    ConcatMtx43(&b120, &b168, &b24);
-    ConcatMtx43(&b216, &b24, &b24);
-    MTX_Scale43_(&b72, 0x1000, 0x1000, FX_Div(v3, 0x2000));
-    MI_Copy48B(&b24, a1);
-    ConcatMtx43(&b72, a1, a1);
-    a1->mRows[3].x = b12.x;
-    a1->mRows[3].y = b12.y;
-    a1->mRows[3].z = b12.z;
+    MTX_RotX43_(&pitchMtx, SIN_OF_ANGLE(pitchAngle), COS_OF_ANGLE(pitchAngle));
+    MTX_RotY43_(&yawMtx, SIN_OF_ANGLE(yawAngle), COS_OF_ANGLE(yawAngle));
+    MTX_RotZ43_(&rollMtx, SIN_OF_ANGLE((u16) rollAngle), COS_OF_ANGLE((u16) rollAngle));
+    ConcatMtx43(&pitchMtx, &yawMtx, &rotation);
+    ConcatMtx43(&rollMtx, &rotation, &rotation);
+    MTX_Scale43_(&scaleMtx, 0x1000, 0x1000, FX_Div(length, 0x2000));
+    MI_Copy48B(&rotation, outMtx);
+    ConcatMtx43(&scaleMtx, outMtx, outMtx);
+    outMtx->mRows[3].x = startPos.x;
+    outMtx->mRows[3].y = startPos.y;
+    outMtx->mRows[3].z = startPos.z;
 }
 
-void func_020af6f8(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 0);
+void SetRopeSegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 0);
 }
 
-void func_020af6e8(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 1);
+void SetRopeSegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 1);
 }
 
-void func_020af6d8(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 2);
+void SetRopeSegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 2);
 }
 
-void func_020af6c8(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 3);
+void SetRopeSegment3Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 3);
 }
 
-void func_020af6b8(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 4);
+void SetRopeSegment4Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 4);
 }
 
-void func_020af6a8(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 5);
+void SetRopeSegment5Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 5);
 }
 
-void func_020af698(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 6);
+void SetRopeSegment6Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 6);
 }
 
-void func_020af688(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 7);
+void SetRopeSegment7Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 7);
 }
 
-void func_020af678(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 8);
+void SetRopeSegment8Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 8);
 }
 
-void func_020af668(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_020af708(a0, a1, 9);
+void SetRopeSegment9Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
+    SetRopeSegmentMtx(jointArg, outMtx, 9);
 }
 
-static inline struct Unk020aef68B *func_020af650_inline(struct ItemObject *a0) {
-    return a0->mWork;
+static inline struct RopeItemWork *GetRopeItemWork_inline(struct ItemObject *item) {
+    return item->mWork;
 }
 
-void func_020af650(struct ItemObject *a0, Vec3 *a1) {
-    *a1 = func_020af650_inline(a0)->mUnk_00[1];
+void GetRopeItemPoint1Pos(struct ItemObject *item, Vec3 *outPos) {
+    *outPos = GetRopeItemWork_inline(item)->mPoints[1];
 }
 
-void func_020af390(struct ItemObject *a0, s32 *a1) {
-    s16 v2;
-    Vec3 *v1;
+void InitRopeItem(struct ItemObject *item, s32 *heap) {
+    s16 point;
+    Vec3 *points;
 
-    InitItem(a0, 0x4e);
-    a0->mEnterStateCallback = func_020af22c;
-    a0->mUpdateStateCallback = func_020ae4c0;
-    a0->mRemoveCallback = func_020af38c;
-    a0->mPlaceCallback = func_020ae464;
-    a0->mMoveLevelCallback = func_020ae350;
-    a0->mGripThickness = 0x19a;
-    a0->mStatus.mReactionOverride = 2;
-    a0->mWork = func_020038a8(a1, 0x124);
-    v1 = a0->mWork;
-    v2 = 0;
+    InitItem(item, 0x4e);
+    item->mEnterStateCallback = EnterRopeItemState;
+    item->mUpdateStateCallback = UpdateRopeItemState;
+    item->mRemoveCallback = func_020af38c;
+    item->mPlaceCallback = PlaceRopeItem;
+    item->mMoveLevelCallback = UpdateRopeMoveLevel;
+    item->mGripThickness = 0x19a;
+    item->mStatus.mReactionOverride = 2;
+    item->mWork = func_020038a8(heap, 0x124);
+    points = item->mWork;
+    point = 0;
     do {
-        v1->x = 0;
-        v1->y = 0;
-        v1->z = v2 * -0x1000;
-        v2 = v2 + 1;
-        v1[11].x = 0;
-        v1[11].y = 0;
-        v1[11].z = 0;
-        v1++;
-    } while (v2 < 0xb);
-    if (a0) {
-        a0->mModelObject.mScale.x = 0x1000;
-        a0->mModelObject.mScale.y = 0x1000;
-        a0->mModelObject.mScale.z = 0x1000;
+        points->x = 0;
+        points->y = 0;
+        points->z = point * -0x1000;
+        point = point + 1;
+        points[11].x = 0;
+        points[11].y = 0;
+        points[11].z = 0;
+        points++;
+    } while (point < 0xb);
+    if (item) {
+        item->mModelObject.mScale.x = 0x1000;
+        item->mModelObject.mScale.y = 0x1000;
+        item->mModelObject.mScale.z = 0x1000;
     }
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212c00c),
-                  func_020af6f8);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212bffc),
-                  func_020af6e8);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212c02c),
-                  func_020af6d8);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212bfdc),
-                  func_020af6c8);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212bfcc),
-                  func_020af6b8);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212c01c),
-                  func_020af6a8);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212c03c),
-                  func_020af698);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212bfbc),
-                  func_020af688);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212bfec),
-                  func_020af678);
-    func_020ca7d8(&a0->mModelObject,
-                  (s16) NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_0212c04c),
-                  func_020af668);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint01Name),
+        SetRopeSegment0Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint02Name),
+        SetRopeSegment1Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint03Name),
+        SetRopeSegment2Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint04Name),
+        SetRopeSegment3Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint05Name),
+        SetRopeSegment4Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint06Name),
+        SetRopeSegment5Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint07Name),
+        SetRopeSegment6Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint08Name),
+        SetRopeSegment7Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint09Name),
+        SetRopeSegment8Mtx);
+    func_020ca7d8(
+        &item->mModelObject,
+        (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint10Name),
+        SetRopeSegment9Mtx);
 }

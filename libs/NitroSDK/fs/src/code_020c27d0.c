@@ -316,22 +316,22 @@ void func_020c2890(struct ItemObject *a0) {
     switch (gFieldSetup->mUnk_00) {
         case 9:
             if (GetWalkFindKind() != 0) {
-                func_020afbc4(a0);
+                RequestItemFree(a0);
                 return;
             }
-            func_020afb54(a0, gWalkRun->mUnk_02);
+            RequestItemDogCatch(a0, gWalkRun->mUnk_02);
             v1 = GetDogObject(gWalkRun->mUnk_02);
             break;
         case 7:
-            func_020afb54(a0, gFieldSetup->mUnk_0e);
+            RequestItemDogCatch(a0, gFieldSetup->mUnk_0e);
             v1 = GetDogObject(gFieldSetup->mUnk_0e);
             break;
         case 0xb:
-            func_020afb54(a0, gFieldSetup->mUnk_1c);
+            RequestItemDogCatch(a0, gFieldSetup->mUnk_1c);
             v1 = GetDogObject(gFieldSetup->mUnk_1c);
             break;
         default:
-            func_020afb54(a0, GetBringingDogIndex());
+            RequestItemDogCatch(a0, GetBringingDogIndex());
             v1 = GetDogObject(GetBringingDogIndex());
             break;
     }

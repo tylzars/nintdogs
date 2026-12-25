@@ -8,11 +8,11 @@ struct Unk0207d42cB;
 struct ItemObject;
 struct Unk020b114cB;
 struct Unk020b89fc;
-struct Unk0213eaa8B;
+struct ItemHeldParams;
 
 extern s32 data_02140c14;
 extern s32 data_02140c18;
-extern struct Unk0213eaa8B data_02140c1c;
+extern struct ItemHeldParams data_02140c1c;
 
 void func_020c4038(struct ItemObject *a0);
 void func_020c4234(struct ItemObject *a0);

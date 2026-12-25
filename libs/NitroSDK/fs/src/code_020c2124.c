@@ -53,7 +53,7 @@ void func_020c26bc(struct ItemObject *a0) {
             v1 = GetDogObject(gWalkRun->mUnk_02);
             a0->mMotion.mPos.x -= GetRoadScrollPerFrame();
             if (v1 != 0 && func_020344e8(v1) != 0 && func_020b1ddc(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
-                func_020afb54(a0, gWalkRun->mUnk_02);
+                RequestItemDogCatch(a0, gWalkRun->mUnk_02);
                 MoveMusicVolumeEx(0, 0x96);
             } else if (a0->mMotion.mPos.x < -GetRoadEdgeX()) {
                 ResetFieldItem(data_02159e94);
@@ -198,7 +198,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
             data_02140bbc.mUnk_0c = 0xc8;
             return;
         }
-        if (data_02140bbc.mUnk_0c == 0 && func_020ae274(v5) == 0) {
+        if (data_02140bbc.mUnk_0c == 0 && IsItemStillHigh(v5) == 0) {
             func_020b95d0(a0, 2, v3, 0);
             func_020b95c4(a0);
             return;
@@ -213,7 +213,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
         data_02140bbc.mUnk_04 = -1;
         return;
     }
-    if (func_020ae274(v5) != 0) {
+    if (IsItemStillHigh(v5) != 0) {
         func_020b95d0(a0, 0x16, func_020b29bc(-1), 0);
         func_020b95c4(a0);
         data_02140bbc.mUnk_08 = -2;

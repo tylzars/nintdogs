@@ -337,7 +337,7 @@ void func_02112fb8(struct ItemObject *a0, s32 a1) {
         case 0:
             return;
         case 1:
-            func_020afb54(a0, a1);
+            RequestItemDogCatch(a0, a1);
             return;
         case 4:
             return;
@@ -406,14 +406,14 @@ void func_02112dd0(struct ItemObject *a0) {
 void func_02112cac(struct ItemObject *a0) {
     s32 v1;
     struct Unk021131b4Y *v2;
-    struct Unk0213eaa8B *v3;
+    struct ItemHeldParams *v3;
     s32 v4;
     s32 v5;
     s32 v6;
     struct Unk02081174 *v7;
     Vec3 b0;
     Vec3 b12;
-    struct Unk0213eaa8B b24;
+    struct ItemHeldParams b24;
 
     v1 = a0->mStatus.mState;
     v2 = a0->mWork;

@@ -49,7 +49,7 @@
 
 s32 data_02140c18 = -410;
 s32 data_02140c14 = 0x119a;
-struct Unk0213eaa8B data_02140c1c = {0, 0, 0, 1, 1, 0x4cd};
+struct ItemHeldParams data_02140c1c = {0, 0, 0, 1, 1, 0x4cd};
 
 static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
     a0->mUnk_00 = 0;
@@ -288,8 +288,8 @@ void func_020c4408(struct ItemObject *a0) {
     s32 v6;
     s32 v7;
     Vec3 *v8;
-    struct Unk0213eaa8B *v9;
-    struct Unk0213eaa8B b0;
+    struct ItemHeldParams *v9;
+    struct ItemHeldParams b0;
     Vec3 b24;
     Vec3 b36;
 

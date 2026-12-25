@@ -111,15 +111,15 @@ void func_0210de64(struct ItemObject *a0) {
         func_0210de64_inline(a0, 0x14, PlaceBubbleBurstEmitter);
         ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
         PlayItemSoundAt(&a0->mSound, 7, &b0);
-        func_020afc24(a0);
+        RequestItemAwaitTouch(a0);
         return;
     }
     if (v1->mLaunchRequested != 0) {
         if (v1->mEmitter != 0) {
             func_0210de64_inline(a0, 0x11, PlaceBubbleRecycleEmitter);
-            func_020afc24(a0);
+            RequestItemAwaitTouch(a0);
         }
-        func_020afc24(a0);
+        RequestItemAwaitTouch(a0);
         return;
     }
     GetFieldControl(a0->mStatus.mUnk_10);

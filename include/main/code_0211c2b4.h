@@ -8,7 +8,7 @@ struct Unk0207d42cB;
 struct ItemObject;
 struct RoadCopyCounts;
 struct RoadAreaModels;
-struct Unk0213eaa8B;
+struct ItemHeldParams;
 struct BallBHeldParams;
 struct Unk0215a080;
 
@@ -24,7 +24,7 @@ struct RoadAreaModels {
 };
 
 struct BallBHeldParams {
-    /* 0 */ struct Unk0213eaa8B mParams;
+    /* 0 */ struct ItemHeldParams mParams;
 };
 
 extern const struct RoadCopyCounts gRoadCopyCounts;

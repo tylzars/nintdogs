@@ -3394,7 +3394,7 @@ static inline s32 func_ov003_021734f8_inline(struct ItemObject *a0) {
     if (a0->mStatus.mState == 0 || a0->mStatus.mState == 2) {
         return 1;
     }
-    if (a0->mStatus.mKind == 0x35 && func_020abb3c(a0) == 0) {
+    if (a0->mStatus.mKind == 0x35 && GetBowlServings(a0) == 0) {
         return 1;
     }
     return 0;
@@ -3444,7 +3444,7 @@ s32 func_ov003_021734f8(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s3
 
         GetFlatViewDirection(&b52);
         if (v5->mStatus.mCategory == 6) {
-            func_020ab3d4(v5, &b40);
+            GetStringToyPlayerEndPos(v5, &b40);
         } else {
             b40 = data_02159e94->mUnk_9c;
         }

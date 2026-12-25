@@ -404,7 +404,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x13ed:
-            branch = (u16) func_020ae268(GetItemOrNull_inline(data_02159e94->mUnk_7a));
+            branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(data_02159e94->mUnk_7a));
             break;
         case 0x13ee:
             v10 = data_02159e94->mUnk_58 + 1;

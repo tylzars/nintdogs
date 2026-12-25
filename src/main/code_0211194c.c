@@ -146,7 +146,7 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
     RequestDogEvent(dog, 0x23);
     SetDogEventItemKind(dog, item->mStatus.mKind);
     func_020dc1f4(item->mStatus.mKind);
-    func_020afc54(item);
+    RequestItemHide(item);
 }
 
 // one step of the flight: gravity, movement, rotation and collisions

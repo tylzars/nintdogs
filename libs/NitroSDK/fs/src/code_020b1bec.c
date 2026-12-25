@@ -65,13 +65,13 @@ void func_020b2360(struct ItemObject *a0, s32 a1) {
     UpdateHeldItem(a0);
     v3 = a0->mHitRadius;
     if (IsTouchPressedNear(v2, &a0->mMotion.mPos, (v3 >> 1) + (v3 >> 3)) != 0) {
-        func_020afa9c(a0, a1);
+        RequestItemPenGrab(a0, a1);
         return;
     }
     if (func_02033eb8(v1) != 0) {
         return;
     }
-    func_020afbc4(a0);
+    RequestItemFree(a0);
 }
 
 void func_020b2274(struct ItemObject *a0) {
@@ -90,13 +90,13 @@ void func_020b2274(struct ItemObject *a0) {
         a0->mMotion.mPos.z = (a0->mMotion.mPos.z >> 1) + (b0.z >> 1);
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
-        func_020afb00(a0);
+        RequestItemDogHold(a0);
         return;
     }
     if (func_02033e94(v1) != 0) {
         return;
     }
-    func_020afbf4(a0);
+    RequestItemDrag(a0);
     PlayItemSound(&a0->mSound, 6);
 }
 

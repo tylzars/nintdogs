@@ -19,46 +19,46 @@
 
 void func_020af38c(struct ItemObject *a0) {}
 
-void func_020af294(struct ItemObject *a0) {
-    struct Unk020aef68B *v1;
-    s16 v2;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void LayOutRopeItem(struct ItemObject *item) {
+    struct RopeItemWork *rope;
+    s16 point;
+    Vec3 frontPos;
+    Vec3 sidePos;
+    Vec3 span;
 
-    v1 = a0->mWork;
-    ShowItem(a0);
-    a0->mModelObject.mModelFlags |= 0x10;
-    GetFieldControl(a0->mStatus.mUnk_10);
-    GetPosAheadOfCamera(a0, &b0, 0x1a000);
-    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    AddScaledVec3(0x3000, &b12, &b0, &b12);
-    b12.y = 0;
-    for (v2 = 0; v2 < 11; v2++) {
-        VEC_Subtract(&b12, &b0, &b24);
-        AddScaledVec3((s32) ((u32) v2 << 0xc) / 11, &b24, &b0, &v1->mUnk_00[v2]);
-        v1->mUnk_84[v2].x = 0;
-        v1->mUnk_84[v2].y = 0;
-        v1->mUnk_84[v2].z = 0;
+    rope = item->mWork;
+    ShowItem(item);
+    item->mModelObject.mModelFlags |= 0x10;
+    GetFieldControl(item->mStatus.mUnk_10);
+    GetPosAheadOfCamera(item, &frontPos, 0x1a000);
+    sidePos.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    sidePos.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    sidePos.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    AddScaledVec3(0x3000, &sidePos, &frontPos, &sidePos);
+    sidePos.y = 0;
+    for (point = 0; point < 11; point++) {
+        VEC_Subtract(&sidePos, &frontPos, &span);
+        AddScaledVec3((s32) ((u32) point << 0xc) / 11, &span, &frontPos, &rope->mPoints[point]);
+        rope->mVelocities[point].x = 0;
+        rope->mVelocities[point].y = 0;
+        rope->mVelocities[point].z = 0;
     }
-    v1->mUnk_108 = 0;
+    rope->mPrevSweeping = 0;
 }
 
-void func_020af22c(struct ItemObject *a0) {
-    s32 v1;
+void EnterRopeItemState(struct ItemObject *item) {
+    s32 state;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 0:
-            HideItem(a0);
+            HideItem(item);
             return;
         case 2:
-            func_020af294(a0);
+            LayOutRopeItem(item);
             return;
         case 6:
-            GetDogObject(a0->mStatus.mHolderIndex);
+            GetDogObject(item->mStatus.mHolderIndex);
             return;
         case 1:
         case 3:

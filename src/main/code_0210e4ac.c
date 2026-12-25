@@ -50,7 +50,7 @@ void UpdateCarState(struct ItemObject *item) {
         default:
             return;
         case 2:
-            func_020afbc4(item);
+            RequestItemFree(item);
             return;
         case 1:
             UpdateDrivingCar(item);
@@ -265,7 +265,7 @@ void BurstBubble(struct ItemObject *item) {
     work->mPresent = 0;
     ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundAt(&item->mSound, 7, &viewPos);
-    func_020afc24(item);
+    RequestItemAwaitTouch(item);
 }
 
 static inline void *GetBubbleItem(s32 i) {
@@ -336,7 +336,7 @@ void UpdateBubbleState2(struct ItemObject *item) {
         GetPosAheadOfCamera(item, &item->mMotion.mPos, 0x4010);
         if (IsTouchHeldNear(camera, &item->mMotion.mPos, 0x333) != 0) {
             PlayItemSound(&item->mSound, 5);
-            func_020afbf4(item);
+            RequestItemDrag(item);
         }
         BlowBubble(item);
         return;
@@ -344,7 +344,7 @@ void UpdateBubbleState2(struct ItemObject *item) {
     if (work->mLaunchRequested == 0) {
         return;
     }
-    func_020afbf4(item);
+    RequestItemDrag(item);
     work->mLaunchRequested = 0;
     work->mPresent = 1;
 }
@@ -424,6 +424,6 @@ void UpdateBubbleState3(struct ItemObject *item) {
         AddScaledVec3(sideSpeed, &right, &item->mMotion.mVelocity, &item->mMotion.mVelocity);
         random = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0xcd);
         item->mMotion.mVelocity.y = random + MUL_FIXED12_ROUNDED_S64(item->mMotion.mPos.y - 0x6000, 0x19a);
-        func_020afbc4(item);
+        RequestItemFree(item);
     }
 }

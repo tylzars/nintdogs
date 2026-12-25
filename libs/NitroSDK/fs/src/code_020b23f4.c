@@ -115,13 +115,13 @@ void func_020b27dc(struct ItemObject *a0) {
     GetPosAheadOfCamera(a0, &a0->mMotion.mPos, v1);
     GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
-        func_020afbc4(a0);
+        RequestItemFree(a0);
         return;
     }
     if (IsTouchPressedNear(v2, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
         return;
     }
-    func_020afbf4(a0);
+    RequestItemDrag(a0);
     PlayItemSound(&a0->mSound, 5);
 }
 
@@ -132,13 +132,13 @@ void func_020b2748(struct ItemObject *a0, s32 a1) {
     GetPosAheadOfCamera(a0, &a0->mMotion.mPos, a1);
     GetCameraFacingMtx(a0, &a0->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
-        func_020afbc4(a0);
+        RequestItemFree(a0);
         return;
     }
     if (IsTouchPressedNear(v1, &a0->mMotion.mPos, a0->mHitRadius) == 0) {
         return;
     }
-    func_020afbf4(a0);
+    RequestItemDrag(a0);
     PlayItemSound(&a0->mSound, 5);
 }
 
@@ -175,7 +175,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     if (a0->mMotion.mVelocity.y < v4) {
         a0->mMotion.mVelocity.y = v4;
     }
-    func_020afbc4(a0);
+    RequestItemFree(a0);
     v5 = a6;
     if (v5 >= 0) {
         v5 = PlayItemSoundValue(&a0->mSound, a6, VEC_Mag(&a0->mMotion.mVelocity));
@@ -183,14 +183,14 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     SetAllDogOnceFlags(v5);
 }
 
-void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struct Unk0213eaa8B *a2) {
+void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struct ItemHeldParams *a2) {
     void *v1;
 
     v1 = GetDogObject(a0->mStatus.mHolderIndex);
     UpdateHeldItem(a0);
     a1(a0);
     if ((a0->mContactFlags & 7) != 0) {
-        SetItemBumpVelocity(a0, a2->mUnk_0c, a2->mUnk_10, a2->mUnk_14);
+        SetItemBumpVelocity(a0, a2->mKnockShiftXZ, a2->mKnockShiftY, a2->mKnockAddY);
         if (a0->mMotion.mVelocity.x > 0x99a) {
             a0->mMotion.mVelocity.x = 0x99a;
         }
@@ -215,10 +215,10 @@ void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struc
         return;
     }
     if (func_02033eb8(v1) != 0) {
-        func_020afb00(a0);
+        RequestItemDogHold(a0);
         return;
     }
-    SetItemReleaseVelocity(a0, a2->mUnk_00, a2->mUnk_04, a2->mUnk_08);
+    SetItemReleaseVelocity(a0, a2->mDropShiftXZ, a2->mDropShiftY, a2->mDropAddY);
     if (a0->mMotion.mVelocity.x > 0x99a) {
         a0->mMotion.mVelocity.x = 0x99a;
     }
@@ -237,5 +237,5 @@ void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struc
     if (a0->mMotion.mVelocity.z < -0x99a) {
         a0->mMotion.mVelocity.z = -0x99a;
     }
-    func_020afbc4(a0);
+    RequestItemFree(a0);
 }
