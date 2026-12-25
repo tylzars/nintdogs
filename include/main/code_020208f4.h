@@ -14,8 +14,8 @@ struct Trick;
 struct ActionTrick;
 struct ActionTrickTable;
 
-struct Unk020208f4M {
-    /* 0 */ u8 mUnk_00[3];
+struct DogPetEmitterPointIndices {
+    /* 0 */ u8 mPointIndices[3];
 };
 
 void UpdateDogVoiceAndEffects(void);
@@ -39,13 +39,13 @@ BOOL IsDogTouchEffectActive(s32 dogIndex);
 void StartDogTouchEffect(s32 dogIndex, s32 slot);
 void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, s32 withEmitters);
 
-struct Unk02139c20 {
-    /* 00 */ s16 mUnk_00[9];
+struct DogEmitterResIds {
+    /* 00 */ s16 mResIds[9];
 };
 
 extern Vec3 data_02139ae4;
 extern Vec3 data_02139af0;
-extern struct Unk02139c20 gDogEmitterResIds;
+extern struct DogEmitterResIds gDogEmitterResIds;
 
 void StartDogLessonEffect(struct DogObject *dog);
 void ComputeTouchPointPos(Vec3 *out);
@@ -185,22 +185,22 @@ struct NsbcaAnim;
 struct MatAnim;
 struct DogSoundEmitter;
 struct ItemObject;
-struct Unk021390a8;
-struct Unk02139e4c;
+struct DogPairReactionRow;
+struct DogEventPriorities;
 
-struct Unk021390a8 {
-    /* 0 */ s32 mUnk_00[15];
+struct DogPairReactionRow {
+    /* 0 */ s32 mReactions[15];
 };
 
-struct Unk02139e4c {
-    /* 0 */ u16 mUnk_00[6];
-    /* c */ u16 mUnk_0c;
-    /* e */ u16 mUnk_0e[39];
+struct DogEventPriorities {
+    /* 0 */ u16 mPriorities[6];
+    /* c */ u16 mLeadPullPriority;
+    /* e */ u16 mLaterPriorities[39];
 };
 
 void MI_Copy48B(const void *a0, void *a1);
 void MTX_Identity43_(MtxFx43 *a0);
-extern struct Unk02139e4c gDogEventPriorities;
+extern struct DogEventPriorities gDogEventPriorities;
 extern u16 gDogStateTimeLimits[];
 
 void StopDogMotionQuick(struct DogObject *dog);
@@ -259,15 +259,15 @@ s32 GetDogIndex(struct DogObject *dog);
 s32 PickDogPairReaction(void *dog, void *other);
 s32 PickDogReactionAndAdjust(struct DogObject *dog, struct DogObject *other);
 
-struct Unk02139044;
-struct Unk0213942c;
+struct DogKindLikingRow;
+struct DogBreedLikingRow;
 
-struct Unk02139044 {
-    /* 0 */ s32 mUnk_00[5];
+struct DogKindLikingRow {
+    /* 0 */ s32 mLikings[5];
 };
 
-struct Unk0213942c {
-    /* 0 */ s32 mUnk_00[19];
+struct DogBreedLikingRow {
+    /* 0 */ s32 mLikings[19];
 };
 
 extern u8 data_02139e0c[7][9];
@@ -341,15 +341,15 @@ BOOL IsDogOutOfFocus(struct DogObject *dog);
 BOOL IsAnotherDogFocused(struct DogObject *dog);
 BOOL StartDogStat3State(struct DogObject *dog);
 
-struct Unk02154330;
+struct MusicModeState;
 
-struct Unk02154330 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct MusicModeState {
+    /* 0 */ s32 mIsTrack3On;
+    /* 4 */ s32 mIsTrack5On;
+    /* 8 */ s32 mMode;
 };
 
-extern struct Unk02154330 data_02154330;
+extern struct MusicModeState data_02154330;
 
 BOOL StartDogItemState(struct DogObject *dog, void *target);
 BOOL ProcessDogEvent33(struct DogObject *dog);

@@ -1383,7 +1383,7 @@ BOOL IsBringingDogAway(void) {
 }
 
 char gTanTasteBNsbcaName[] = "Tan_taste_b.nsbca";
-struct Unk02139c20 gDogEmitterResIds = {{0x1f, 0x1c, 0x1d, 0x1e, 0x1b, 0x20, 0x21, 0x22, 0x23}};
+struct DogEmitterResIds gDogEmitterResIds = {{0x1f, 0x1c, 0x1d, 0x1e, 0x1b, 0x20, 0x21, 0x22, 0x23}};
 u16 gDogStat5Limits[9] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770};
 struct DogLayerAnim gDogMouthAnims[22] = {
     {615, 20, 1, 0}, {33, 20, 0, 0},  {33, 10, 1, 0}, {0, 10, 1, 0},  {34, 20, 1, 0}, {35, 20, 1, 0},
@@ -1646,9 +1646,9 @@ s32 GetDogStat5HighLimit(struct DogObject *dog) {
 
 s16 gDogSoundAnimLayers[3] = {2, 0, 0};
 char gWinkBNsbtpName[] = "wink_b.nsbtp";
-struct Unk02139e4c gDogEventPriorities = {{0, 2, 2, 2, 2, 2}, 2, {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
-                                                                  2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
-                                                                  1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}};
+struct DogEventPriorities gDogEventPriorities = {{0, 2, 2, 2, 2, 2}, 2, {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+                                                                         2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1,
+                                                                         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}};
 u16 data_02139a9c[5] = {0x258, 0x384, 0x1e0, 0x12c, 0x384};
 
 static inline s32 GetDogCondition2Limit_inline(s32 kind) {
@@ -11147,7 +11147,7 @@ void ProcessDogEvent6(struct DogObject *dog) {
     if (IsRoadLoaded() != 0) {
         SetRoadScrollSpeed(0);
     }
-    switch (data_02154330.mUnk_08) {
+    switch (data_02154330.mMode) {
         case 3:
         case 4:
             SetMusicMode(1);
@@ -12242,7 +12242,7 @@ void PullDogByLead(struct DogObject *dog) {
         toLead.y = 0;
         AddScaledVec3(FX_Div(excess, distance) >> 6, &toLead, &dog->mVelocity, &dog->mVelocity);
         if (CanLeadPullDog_inline(dog) &&
-            gDogEventPriorities.mUnk_00[dog->mPendingEventKind] <= gDogEventPriorities.mUnk_0c) {
+            gDogEventPriorities.mPriorities[dog->mPendingEventKind] <= gDogEventPriorities.mLeadPullPriority) {
             dog->mPendingEventKind = 6;
         }
         pulledStat = dog->mSaveData->mStats[5] + 5;
@@ -12653,7 +12653,7 @@ s32 PickDogReaction(struct DogObject *dog, struct DogObject *other) {
 
     saveData = dog->mSaveData;
     otherSaveData = other->mSaveData;
-    breedRelation = data_0213942c[saveData->mBreed].mUnk_00[otherSaveData->mBreed];
+    breedRelation = data_0213942c[saveData->mBreed].mLikings[otherSaveData->mBreed];
     level = dog->mDogReactionLevels[other->mDogIndex];
     switch (breedRelation) {
         case 3:
@@ -12669,7 +12669,7 @@ s32 PickDogReaction(struct DogObject *dog, struct DogObject *other) {
             break;
     }
     kind = dog->mKind;
-    kindRelation = data_02139044[kind].mUnk_00[other->mKind];
+    kindRelation = data_02139044[kind].mLikings[other->mKind];
     switch (kindRelation) {
         case 1:
             break;
@@ -12773,7 +12773,7 @@ s32 PickDogPairReaction(void *dog, void *other) {
     s32 reaction;
 
     reaction = PickDogReaction(dog, other);
-    return (s8) data_021390a8[2 - reaction].mUnk_00[2 - PickDogReaction(other, dog)];
+    return (s8) data_021390a8[2 - reaction].mReactions[2 - PickDogReaction(other, dog)];
 }
 
 s32 GetDogIndex(struct DogObject *dog) {
@@ -13058,7 +13058,7 @@ void RequestDogEvent(struct DogObject *dog, s32 event) {
     if (canAccept == 0) {
         return;
     }
-    if (gDogEventPriorities.mUnk_00[dog->mPendingEventKind] <= gDogEventPriorities.mUnk_00[event]) {
+    if (gDogEventPriorities.mPriorities[dog->mPendingEventKind] <= gDogEventPriorities.mPriorities[event]) {
         dog->mPendingEventKind = event;
     }
 }
@@ -15009,7 +15009,7 @@ void StartDogLessonEffect(struct DogObject *dog) {
     Vec3 lowerPos;
     Vec3 upperOffset = data_02139af0;
     Vec3 lowerOffset = data_02139ae4;
-    struct Unk02139c20 emitterIds = gDogEmitterResIds;
+    struct DogEmitterResIds emitterIds = gDogEmitterResIds;
     Vec3 cameraRight;
     Vec3 cameraUp;
     Vec3 cameraBack;
@@ -15040,7 +15040,7 @@ void StartDogLessonEffect(struct DogObject *dog) {
     for (i = 0; i < 9; i++) {
         manager = gDogManager;
         manager->mEffectEmitters[i] =
-            SPLManager_CreateEmitter(gEffects ? gEffects->mManager : NULL, emitterIds.mUnk_00[i], &upperPos);
+            SPLManager_CreateEmitter(gEffects ? gEffects->mManager : NULL, emitterIds.mResIds[i], &upperPos);
         if (gDogManager->mEffectEmitters[i]) {
             gDogManager->mEffectEmitters[i]->mSizeScale = (s16) dog->mSaveData->mScale;
             if (i == 2) {
@@ -16466,12 +16466,12 @@ void UpdateDogVoiceAndEffects(void) {
                 }
                 {
                     s16 j;
-                    struct Unk020208f4M posIndices = {{0, 0, 1}};
+                    struct DogPetEmitterPointIndices posIndices = {{0, 0, 1}};
                     Vec3 positions[2];
 
                     ComputeDogPetEmitterPoints(dog, &positions[0], &positions[1]);
                     for (j = 0; j < 3; j++) {
-                        Vec3 *target = &positions[posIndices.mUnk_00[j]];
+                        Vec3 *target = &positions[posIndices.mPointIndices[j]];
                         struct ParticleEmitter *petEmitter = gDogManager->mEffectEmitters[j];
 
                         petEmitter->mPosition.x = target->x + petEmitter->mResource->mHeader->mPositionOffset.x;

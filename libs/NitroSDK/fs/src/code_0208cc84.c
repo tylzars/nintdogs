@@ -482,7 +482,7 @@ void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames) {
 
 void InitMusic(void) {
     struct Unk02154350 *music;
-    struct Unk02154330 *mode;
+    struct MusicModeState *mode;
     struct Unk0215433c *jingle;
     s16 dog;
     s16 track;
@@ -531,16 +531,16 @@ void InitMusic(void) {
     }
     music->mUnk_100 = 0;
     music->mUnk_104 = 0;
-    mode->mUnk_00 = 0;
-    mode->mUnk_04 = 0;
-    mode->mUnk_08 = -1;
+    mode->mIsTrack3On = 0;
+    mode->mIsTrack5On = 0;
+    mode->mMode = -1;
     jingle->mUnk_04 = 4;
     jingle->mUnk_08 = 0x3c;
     jingle->mUnk_0c = 0;
     jingle->mUnk_10 = 0;
 }
 
-struct Unk02154330 data_02154330;
+struct MusicModeState data_02154330;
 
 static inline s32 MoveMusicVolume_inline(s32 volume, s32 frames) {
     struct Unk02154350 *music;
@@ -610,7 +610,7 @@ static inline s32 StopMusic_inline(s32 frames) {
     music = &data_02154350;
     stoppedRecord = StopRecordSound(frames);
     handle = music->mUnk_00;
-    data_02154330.mUnk_08 = -1;
+    data_02154330.mMode = -1;
     if (handle && stoppedRecord == 0) {
         func_02070f88(&music->mUnk_00, frames);
         music->mUnk_100 = 0;
@@ -636,7 +636,7 @@ BOOL PlayMusic(s32 seqNo) {
 
 BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
     struct Unk02154350 *music;
-    struct Unk02154330 *mode;
+    struct MusicModeState *mode;
 
     music = &data_02154350;
     mode = &data_02154330;
@@ -683,11 +683,11 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
         SetTrackVolume_inline(&music->mUnk_00, 8, 0);
         SetTrackVolume_inline(&music->mUnk_00, 0x20, 0);
         func_02070e1c(&music->mUnk_00, 0x10, 1);
-        mode->mUnk_00 = 0;
-        mode->mUnk_04 = 0;
-        mode->mUnk_08 = 0;
+        mode->mIsTrack3On = 0;
+        mode->mIsTrack5On = 0;
+        mode->mMode = 0;
     } else {
-        mode->mUnk_08 = -1;
+        mode->mMode = -1;
         if (seqNo == 0x1c) {
             SetTrackVolume_inline(&music->mUnk_00, 0x400, 0);
             music->mUnk_100 = 1;
@@ -733,32 +733,32 @@ BOOL MoveMusicPercentEx(s32 percent, s32 frames) {
 
 // changes the tracks and tempo of the music, or swaps it, for a mode
 BOOL SetMusicMode(s16 mode) {
-    struct Unk02154330 *state;
+    struct MusicModeState *state;
     struct Unk02154350 *music;
     s32 isTrack3On;
 
     state = &data_02154330;
     music = &data_02154350;
-    if (mode == state->mUnk_08) {
+    if (mode == state->mMode) {
         return FALSE;
     }
     if (music->mUnk_00) {
         switch (mode) {
             case 1:
-                data_02154330.mUnk_08 = mode;
+                data_02154330.mMode = mode;
                 gSoundWork.mUnk_40 = 1;
-                isTrack3On = state->mUnk_00;
-                if (isTrack3On != 0 || state->mUnk_04 != 0) {
+                isTrack3On = state->mIsTrack3On;
+                if (isTrack3On != 0 || state->mIsTrack5On != 0) {
                     if (isTrack3On != 0) {
                         MoveMusicTrackVolume(music, 8, 0, 0x3c);
                         func_02070cec(&music->mUnk_00, 0x100);
-                        state->mUnk_00 = 0;
+                        state->mIsTrack3On = 0;
                     }
-                    if (state->mUnk_04 != 0) {
+                    if (state->mIsTrack5On != 0) {
                         MoveMusicTrackVolume(music, 0x20, 0, 0x3c);
                         func_02070cec(&music->mUnk_00, 0x100);
                         SetSndTrackParam1a(&music->mUnk_00, 0x7ca2, 0);
-                        state->mUnk_04 = 0;
+                        state->mIsTrack5On = 0;
                     }
                 } else {
                     NNS_SndPlayerWriteVariable(&music->mUnk_00, 0xc, mode);
@@ -766,20 +766,20 @@ BOOL SetMusicMode(s16 mode) {
                 return TRUE;
             case 3:
             case 4:
-                state->mUnk_08 = mode;
+                state->mMode = mode;
                 MoveMusicTrackVolume(music, 8, 0x7f, 0x3c);
                 func_02070cec(&music->mUnk_00, 0xf0);
-                state->mUnk_00 = 1;
+                state->mIsTrack3On = 1;
                 return TRUE;
             case 5:
-                state->mUnk_08 = mode;
+                state->mMode = mode;
                 MoveMusicTrackVolume(music, 0x20, 0x7f, 0x3c);
                 func_02070cec(&music->mUnk_00, 0xe6);
                 SetSndTrackParam1a(&music->mUnk_00, 0x7ca2, 0x46);
-                state->mUnk_04 = 1;
+                state->mIsTrack5On = 1;
                 return TRUE;
             case 2:
-                state->mUnk_08 = 1;
+                state->mMode = 1;
                 NNS_SndPlayerWriteVariable(&music->mUnk_00, 0xc, 2);
                 return TRUE;
             case 7:
