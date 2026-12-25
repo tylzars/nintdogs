@@ -150,7 +150,7 @@ void EnterShowerItemState(struct ItemObject *item) {
         case 2:
             work = item->mWork;
             ShowItem(item);
-            work->mDogIndex = func_020c2b8c(-1);
+            work->mDogIndex = GetNextDogIndex(-1);
             item->mHitRadius = MulFixedRounded_inline(
                 gShowerHitRadius, GetDogScale(GetDogObject(((struct ShowerWork *) item->mWork)->mDogIndex)));
             scale = ScaleByDogSize2(gShowerScale, GetDogObject(work->mDogIndex));
@@ -190,11 +190,11 @@ void UpdateShowerItemState2(struct ItemObject *item) {
         axis.x = 0x1000;
         axis.y = 0;
         axis.z = 0;
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0xc000);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xc000);
         axis.x = 0;
         axis.y = 0;
         axis.z = 0x1000;
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0x8000);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x8000);
     }
     work->mWaterAlpha = 0;
     SetShowerWaterAlpha(item, work->mWaterAlpha);
@@ -259,19 +259,19 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     axis.y = 0;
     axis.z = 0;
     axis.x = 0x1000;
-    func_020c2be8(&item->mMotion.mRotation, &axis, 0xc000);
+    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xc000);
     roll = MulFixedRounded_inline(gShowerRollRange, ratioX) + 0xb4000;
     axis.z = 0x1000;
     axis.x = 0;
     axis.y = 0;
     rollFixed = roll * 0xb60b60b60bLL + 0x80000000000;
-    func_020c2be8(&item->mMotion.mRotation, &axis, (u16) ((rollFixed >> 32) >> 0xc));
+    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, (u16) ((rollFixed >> 32) >> 0xc));
     tilt = gShowerTiltMin + MulFixedRounded_inline(ratioY, gShowerTiltMax - gShowerTiltMin);
     axis.x = 0x1000;
     axis.y = 0;
     axis.z = 0;
     tiltFixed = tilt * 0xb60b60b60bLL + 0x80000000000;
-    func_020c2be8(&item->mMotion.mRotation, &axis, (u16) ((tiltFixed >> 32) >> 0xc));
+    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, (u16) ((tiltFixed >> 32) >> 0xc));
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
                        item->mMotion.mRotation.mRows[2].z);

@@ -130,12 +130,12 @@ static inline void SendJoyTestPacket(void) {
     SendJoyTestData(gJoyTestTransfer.mTransfer->mSendPacket, size);
 }
 
-void ReceiveJoyTestWirelessEvent(struct Unk020c1388Z *event) {
+void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event) {
     s32 state;
     s32 i;
 
     state = GetJoyTestWirelessState();
-    switch (event->mUnk_00) {
+    switch (event->mApiId) {
         case 8:
             if (state != JOY_TEST_WIRELESS_PARENT) {
                 return;
@@ -150,7 +150,7 @@ void ReceiveJoyTestWirelessEvent(struct Unk020c1388Z *event) {
             gJoyTestTransfer.mTransfer->mRecvBuffers[1] = gJoyTestTransfer.mTransfer->mRecvData;
             WBT_RegisterBlock(&gJoyTestTransfer.mTransfer->mSendBlockInfo, 0x438, gJoyTestBlockDataName,
                               gJoyTestTransfer.mTransfer->mSendData, gJoyTestTransfer.mTransfer->mSendSize, 0);
-            if (event->mUnk_08 != 7) {
+            if (event->mParentState != 7) {
                 return;
             }
             SendJoyTestPacket();
@@ -163,7 +163,7 @@ void ReceiveJoyTestWirelessEvent(struct Unk020c1388Z *event) {
             WBT_End();
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
         case 0xe:
-            if (event->mUnk_04 != 0xa) {
+            if (event->mMpState != 0xa) {
                 return;
             }
             if (state != JOY_TEST_WIRELESS_PARENT) {

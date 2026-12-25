@@ -42,20 +42,25 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
-struct Unk02140bbc data_02140bbc = {-2, -2, -2, -2};
+#define DISC_CAMERA_TIMER_UNSET -1
+#define DISC_CAMERA_TIMER_OFF -2
+struct DiscCameraTimers gDiscCameraTimers = {DISC_CAMERA_TIMER_OFF, DISC_CAMERA_TIMER_OFF, DISC_CAMERA_TIMER_OFF,
+                                             DISC_CAMERA_TIMER_OFF};
 
-void func_020c26bc(struct ItemObject *a0) {
-    struct DogObject *v1;
-    Vec3 b0;
+// An item box on the road scrolls until the walking dog gets it or it leaves the screen.
+void UpdateItemBoxState(struct ItemObject *item) {
+    struct DogObject *dog;
+    Vec3 pushedPos;
 
-    switch (a0->mStatus.mState) {
+    switch (item->mStatus.mState) {
         case 1:
-            v1 = GetDogObject(gWalkRun->mUnk_02);
-            a0->mMotion.mPos.x -= GetRoadScrollPerFrame();
-            if (v1 != 0 && IsDogInCatchWindow(v1) != 0 && PushOutOfDogFront(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
-                RequestItemDogCatch(a0, gWalkRun->mUnk_02);
+            dog = GetDogObject(gWalkRun->mDogIndex);
+            item->mMotion.mPos.x -= GetRoadScrollPerFrame();
+            if (dog != NULL && IsDogInCatchWindow(dog) != 0 &&
+                PushOutOfDogFront(dog, &item->mMotion.mPos, 0x5ec, &pushedPos) != 0) {
+                RequestItemDogCatch(item, gWalkRun->mDogIndex);
                 MoveMusicVolumeEx(0, 0x96);
-            } else if (a0->mMotion.mPos.x < -GetRoadEdgeX()) {
+            } else if (item->mMotion.mPos.x < -GetRoadEdgeX()) {
                 ResetFieldItem(data_02159e94);
                 LoseWalkRoadItem();
             }
@@ -63,175 +68,178 @@ void func_020c26bc(struct ItemObject *a0) {
         case 2:
             break;
         case 4:
-            UpdateHeldItem(a0);
+            UpdateHeldItem(item);
             break;
     }
 }
 
-void func_020c2648(struct ItemObject *a0) {
-    CreateEffectEmitter_inline(0x3a, &a0->mMotion.mPos);
-    CreateEffectEmitter_inline(0x3b, &a0->mMotion.mPos);
-    CreateEffectEmitter_inline(0x3c, &a0->mMotion.mPos);
+void EmitItemBoxOpenEffects(struct ItemObject *item) {
+    CreateEffectEmitter_inline(0x3a, &item->mMotion.mPos);
+    CreateEffectEmitter_inline(0x3b, &item->mMotion.mPos);
+    CreateEffectEmitter_inline(0x3c, &item->mMotion.mPos);
 }
 
-const struct ItemPickEntry *func_020c260c(struct ItemObject *a0) {
-    const struct ItemPickEntry **v1;
-    struct DogObject *v2;
+// Rolls the item in the box the first time it is asked for.
+const struct ItemPickEntry *GetItemBoxContents(struct ItemObject *item) {
+    const struct ItemPickEntry **contents;
+    struct DogObject *dog;
 
-    v1 = a0->mWork;
-    v2 = GetDogObject(a0->mStatus.mHolderIndex);
-    if (*v1 == NULL) {
-        *v1 = PickRandomItem(GetDogPoints(v2), 1, 0);
+    contents = item->mWork;
+    dog = GetDogObject(item->mStatus.mHolderIndex);
+    if (*contents == NULL) {
+        *contents = PickRandomItem(GetDogPoints(dog), 1, 0);
     }
-    return *v1;
+    return *contents;
 }
 
-void func_020c2578(struct Unk020b89fc *a0, s32 a1) {
-    switch (a1) {
+void RequestDogCameraChoice(struct Unk020b89fc *camera, s32 choice) {
+    switch (choice) {
         default:
             return;
         case 0:
-            RequestDogCameraState(a0, 0x18, -1, CAMERA_BLEND_DEFAULT);
-            RequestDogCameraCut(a0);
+            RequestDogCameraState(camera, 0x18, -1, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(camera);
             return;
         case 1:
-            RequestDogCameraState(a0, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
-            RequestDogCameraCut(a0);
+            RequestDogCameraState(camera, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(camera);
             return;
         case 2:
-            RequestDogCameraState(a0, 0x10, -1, CAMERA_BLEND_DEFAULT);
-            RequestDogCameraCut(a0);
+            RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(camera);
             return;
     }
 }
 
-void func_020c2550(void *a0) {
-    RequestDogCameraState(a0, 0x18, -1, CAMERA_BLEND_DEFAULT);
-    RequestDogCameraCut(a0);
+void SetupDiscCompeCamera(void *camera) {
+    RequestDogCameraState(camera, 0x18, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(camera);
 }
 
-static inline s32 func_020c2124_inline2(struct ItemObject *a0) {
-    if (a0->mStatus.mPrevUpdateState == 3 && a0->mStatus.mState == 1) {
-        return 1;
+static inline BOOL IsDiscJustThrown_inline(struct ItemObject *item) {
+    if (item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_020c2124_inline3(struct ItemObject *a0) {
-    if ((a0->mStatus.mPrevUpdateState == 3 || a0->mStatus.mPrevUpdateState == 6 || a0->mStatus.mPrevUpdateState == 8) &&
-        a0->mStatus.mState == 4) {
-        return 1;
+static inline BOOL IsDiscJustCaughtOrDropped_inline(struct ItemObject *item) {
+    if ((item->mStatus.mPrevUpdateState == 3 || item->mStatus.mPrevUpdateState == 6 ||
+         item->mStatus.mPrevUpdateState == 8) &&
+        item->mStatus.mState == 4) {
+        return TRUE;
     }
-    if (a0->mStatus.mPrevUpdateState == 5 && a0->mStatus.mState == 7) {
-        return 1;
+    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 7) {
+        return TRUE;
     }
-    if (a0->mStatus.mPrevUpdateState == 5 && a0->mStatus.mState == 1) {
-        return 1;
+    if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 1) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020c2124(struct Unk020b89fc *a0) {
-    s32 v1;
-    s32 v3;
-    struct ItemObject *v5;
+// Picks the shot of the disc competition from what the disc and the dogs do.
+void UpdateDiscCompeCamera(struct Unk020b89fc *camera) {
+    s32 upDogIndex;
+    s32 signalDogIndex;
+    struct ItemObject *item;
 
-    v1 = GetUpStateDogIndex();
+    upDogIndex = GetUpStateDogIndex();
     GetFieldControl(0);
-    v5 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    if (!v5) {
+    if (!item) {
         return;
     }
-    if (v5->mStatus.mState == 2 || v5->mStatus.mState == 3 || v5->mStatus.mState == 6) {
-        RequestDogCameraState(a0, 0x10, -1, CAMERA_BLEND_DEFAULT);
-        data_02140bbc.mUnk_00 = -1;
+    if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
+        RequestDogCameraState(camera, 0x10, -1, CAMERA_BLEND_DEFAULT);
+        gDiscCameraTimers.mItemShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;
     }
-    if (v1 != -1) {
-        if (v1 != v5->mStatus.mHolderIndex) {
+    if (upDogIndex != -1) {
+        if (upDogIndex != item->mStatus.mHolderIndex) {
             return;
         }
-        RequestDogCameraState(a0, 0x12, v5->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (a0->mUnk_34 == 0x17) {
-        if (data_02140bbc.mUnk_04 == -1) {
-            data_02140bbc.mUnk_04 = 0x3c;
+    if (camera->mUnk_34 == 0x17) {
+        if (gDiscCameraTimers.mSignalShotTimer == DISC_CAMERA_TIMER_UNSET) {
+            gDiscCameraTimers.mSignalShotTimer = 0x3c;
             return;
         }
-        if (data_02140bbc.mUnk_04 != 0) {
-            data_02140bbc.mUnk_04--;
+        if (gDiscCameraTimers.mSignalShotTimer != 0) {
+            gDiscCameraTimers.mSignalShotTimer--;
             return;
         }
-        data_02140bbc.mUnk_04 = -2;
-        RequestDogCameraState(a0, 0x15, -1, CAMERA_BLEND_DEFAULT);
-        RequestDogCameraCut(a0);
-        data_02140bbc.mUnk_00 = 0x1e;
+        gDiscCameraTimers.mSignalShotTimer = DISC_CAMERA_TIMER_OFF;
+        RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraCut(camera);
+        gDiscCameraTimers.mItemShotTimer = 0x1e;
         return;
     }
-    if (a0->mUnk_34 == 0x16) {
-        v3 = GetDogIndexWithSignal2();
-        if (v3 != -1) {
-            RequestDogCameraState(a0, 0x17, v3, CAMERA_BLEND_DEFAULT);
-            RequestDogCameraCut(a0);
-            data_02140bbc.mUnk_04 = -1;
+    if (camera->mUnk_34 == 0x16) {
+        signalDogIndex = GetDogIndexWithSignal2();
+        if (signalDogIndex != -1) {
+            RequestDogCameraState(camera, 0x17, signalDogIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(camera);
+            gDiscCameraTimers.mSignalShotTimer = DISC_CAMERA_TIMER_UNSET;
             return;
         }
-        if (data_02140bbc.mUnk_08 != -2) {
-            if (data_02140bbc.mUnk_08 == -1) {
-                data_02140bbc.mUnk_08 = 0xc8;
+        if (gDiscCameraTimers.mCatchShotTimer != DISC_CAMERA_TIMER_OFF) {
+            if (gDiscCameraTimers.mCatchShotTimer == DISC_CAMERA_TIMER_UNSET) {
+                gDiscCameraTimers.mCatchShotTimer = 0xc8;
                 return;
             }
-            if (data_02140bbc.mUnk_08 != 0) {
-                data_02140bbc.mUnk_08--;
+            if (gDiscCameraTimers.mCatchShotTimer != 0) {
+                gDiscCameraTimers.mCatchShotTimer--;
                 return;
             }
-            RequestDogCameraState(a0, 2, v3, CAMERA_BLEND_DEFAULT);
-            RequestDogCameraCut(a0);
+            RequestDogCameraState(camera, 2, signalDogIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(camera);
             return;
         }
-        if ((u16) (s16) (v5->mStatus.mState - 4) <= 1) {
-            data_02140bbc.mUnk_08 = -1;
+        if ((u16) (s16) (item->mStatus.mState - 4) <= 1) {
+            gDiscCameraTimers.mCatchShotTimer = DISC_CAMERA_TIMER_UNSET;
         }
-        if (data_02140bbc.mUnk_0c == -1) {
-            data_02140bbc.mUnk_0c = 0xc8;
+        if (gDiscCameraTimers.mHighShotTimer == DISC_CAMERA_TIMER_UNSET) {
+            gDiscCameraTimers.mHighShotTimer = 0xc8;
             return;
         }
-        if (data_02140bbc.mUnk_0c == 0 && IsItemStillHigh(v5) == 0) {
-            RequestDogCameraState(a0, 2, v3, CAMERA_BLEND_DEFAULT);
-            RequestDogCameraCut(a0);
+        if (gDiscCameraTimers.mHighShotTimer == 0 && IsItemStillHigh(item) == 0) {
+            RequestDogCameraState(camera, 2, signalDogIndex, CAMERA_BLEND_DEFAULT);
+            RequestDogCameraCut(camera);
             return;
         }
-        data_02140bbc.mUnk_0c--;
+        gDiscCameraTimers.mHighShotTimer--;
         return;
     }
-    v3 = GetDogIndexWithSignal2();
-    if (v3 != -1) {
-        RequestDogCameraState(a0, 0x17, v3, CAMERA_BLEND_DEFAULT);
-        RequestDogCameraCut(a0);
-        data_02140bbc.mUnk_04 = -1;
+    signalDogIndex = GetDogIndexWithSignal2();
+    if (signalDogIndex != -1) {
+        RequestDogCameraState(camera, 0x17, signalDogIndex, CAMERA_BLEND_DEFAULT);
+        RequestDogCameraCut(camera);
+        gDiscCameraTimers.mSignalShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;
     }
-    if (IsItemStillHigh(v5) != 0) {
-        RequestDogCameraState(a0, 0x16, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
-        RequestDogCameraCut(a0);
-        data_02140bbc.mUnk_08 = -2;
-        data_02140bbc.mUnk_0c = -1;
+    if (IsItemStillHigh(item) != 0) {
+        RequestDogCameraState(camera, 0x16, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+        RequestDogCameraCut(camera);
+        gDiscCameraTimers.mCatchShotTimer = DISC_CAMERA_TIMER_OFF;
+        gDiscCameraTimers.mHighShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;
     }
-    if (data_02140bbc.mUnk_00 == -1) {
-        if (!func_020c2124_inline2(v5) && !func_020c2124_inline3(v5)) {
+    if (gDiscCameraTimers.mItemShotTimer == DISC_CAMERA_TIMER_UNSET) {
+        if (!IsDiscJustThrown_inline(item) && !IsDiscJustCaughtOrDropped_inline(item)) {
             return;
         }
-        RequestDogCameraState(a0, 0x15, -1, CAMERA_BLEND_MEDIUM);
-        data_02140bbc.mUnk_00 = 0xc8;
+        RequestDogCameraState(camera, 0x15, -1, CAMERA_BLEND_MEDIUM);
+        gDiscCameraTimers.mItemShotTimer = 0xc8;
         return;
     }
-    if (data_02140bbc.mUnk_00 != 0) {
-        data_02140bbc.mUnk_00--;
+    if (gDiscCameraTimers.mItemShotTimer != 0) {
+        gDiscCameraTimers.mItemShotTimer--;
         return;
     }
-    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_MEDIUM);
-    data_02140bbc.mUnk_00 = -1;
+    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_MEDIUM);
+    gDiscCameraTimers.mItemShotTimer = DISC_CAMERA_TIMER_UNSET;
 }

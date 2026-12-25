@@ -4,57 +4,58 @@
 #include "code_020c5e0c.h"
 #include "sound_archive_open_and_lookup.h"
 
-s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
+// Copies the instrument that program and key select; FALSE when there is none.
+BOOL ReadBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst) {
     s32 i;
-    InstSimple *v5;
-    InstDrumSet *v6;
-    InstKeySplit *v7;
-    u8 v1;
-    u8 v2;
-    u32 v3;
+    InstSimple *simple;
+    InstDrumSet *drumSet;
+    InstKeySplit *keySplit;
+    u8 minKey;
+    u8 maxKey;
+    u32 instOffset;
 
-    if (a1 < 0) {
+    if (prgNo < 0) {
         return 0;
     }
     SNDi_LockMutex();
-    if (a1 >= a0->mInstCount) {
+    if (prgNo >= bank->mInstCount) {
         SNDi_UnlockMutex();
         return 0;
     }
-    v3 = a0->mInstOffset[a1];
-    a3->mType = v3;
-    switch (a3->mType) {
+    instOffset = bank->mInstOffset[prgNo];
+    inst->mType = instOffset;
+    switch (inst->mType) {
         case INSTRUMENT_KIND_SIMPLE_FIRST:
         case INSTRUMENT_KIND_SIMPLE_SECOND:
         case INSTRUMENT_KIND_SIMPLE_THIRD:
         case INSTRUMENT_KIND_SIMPLE_FOURTH:
         case INSTRUMENT_KIND_SIMPLE_FIFTH:
-            v5 = PTR_AT(InstSimple, a0, (v3 >> 8));
-            a3->mSimple.mWave = v5->mWave;
-            a3->mSimple.mKeyAndEnvelope = v5->mKeyAndEnvelope;
-            a3->mSimple.mReleaseAndPan = v5->mReleaseAndPan;
+            simple = PTR_AT(InstSimple, bank, (instOffset >> 8));
+            inst->mSimple.mWave = simple->mWave;
+            inst->mSimple.mKeyAndEnvelope = simple->mKeyAndEnvelope;
+            inst->mSimple.mReleaseAndPan = simple->mReleaseAndPan;
             break;
         case INSTRUMENT_KIND_DRUM_SET:
-            v6 = PTR_AT(InstDrumSet, a0, (v3 >> 8));
-            v1 = v6->mMin;
-            v2 = v6->mMax;
-            if (a2 < v1 || a2 > v2) {
+            drumSet = PTR_AT(InstDrumSet, bank, (instOffset >> 8));
+            minKey = drumSet->mMin;
+            maxKey = drumSet->mMax;
+            if (key < minKey || key > maxKey) {
                 SNDi_UnlockMutex();
                 return 0;
             }
-            *a3 = v6->mInstOffset[a2 - v1];
+            *inst = drumSet->mInstOffset[key - minKey];
             break;
         case INSTRUMENT_KIND_KEY_SPLIT:
-            v7 = PTR_AT(InstKeySplit, a0, (v3 >> 8));
+            keySplit = PTR_AT(InstKeySplit, bank, (instOffset >> 8));
             i = 0;
-            while (a2 > v7->mKey[i]) {
+            while (key > keySplit->mKey[i]) {
                 i++;
                 if (i >= KEY_SPLIT_ARRAY_LENGTH) {
                     SNDi_UnlockMutex();
                     return 0;
                 }
             }
-            *a3 = v7->mInstOffset[i];
+            *inst = keySplit->mInstOffset[i];
             break;
         case 0:
         default:
@@ -65,55 +66,56 @@ s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
     return 1;
 }
 
-s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
+// Writes an instrument into the bank at the given program and key.
+BOOL WriteBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst) {
     s32 i;
-    InstSimple *v5;
-    InstDrumSet *v6;
-    InstKeySplit *v7;
-    u8 v1;
-    u8 v2;
-    u32 v3;
+    InstSimple *simple;
+    InstDrumSet *drumSet;
+    InstKeySplit *keySplit;
+    u8 minKey;
+    u8 maxKey;
+    u32 instOffset;
 
-    if (a1 < 0) {
+    if (prgNo < 0) {
         return 0;
     }
     SNDi_LockMutex();
-    if (a1 >= a0->mInstCount) {
+    if (prgNo >= bank->mInstCount) {
         SNDi_UnlockMutex();
         return 0;
     }
-    v3 = a0->mInstOffset[a1];
-    switch (v3 & 0xff) {
+    instOffset = bank->mInstOffset[prgNo];
+    switch (instOffset & 0xff) {
         case INSTRUMENT_KIND_SIMPLE_FIRST:
         case INSTRUMENT_KIND_SIMPLE_SECOND:
         case INSTRUMENT_KIND_SIMPLE_THIRD:
         case INSTRUMENT_KIND_SIMPLE_FOURTH:
         case INSTRUMENT_KIND_SIMPLE_FIFTH:
-            a0->mInstOffset[a1] = (v3 & ~0xff) | a3->mType;
-            v5 = PTR_AT(InstSimple, a0, (v3 >> 8));
-            *v5 = a3->mSimple;
+            bank->mInstOffset[prgNo] = (instOffset & ~0xff) | inst->mType;
+            simple = PTR_AT(InstSimple, bank, (instOffset >> 8));
+            *simple = inst->mSimple;
             break;
         case INSTRUMENT_KIND_DRUM_SET:
-            v6 = PTR_AT(InstDrumSet, a0, (v3 >> 8));
-            v1 = v6->mMin;
-            v2 = v6->mMax;
-            if (a2 < v1 || a2 > v2) {
+            drumSet = PTR_AT(InstDrumSet, bank, (instOffset >> 8));
+            minKey = drumSet->mMin;
+            maxKey = drumSet->mMax;
+            if (key < minKey || key > maxKey) {
                 SNDi_UnlockMutex();
                 return 0;
             }
-            v6->mInstOffset[a2 - v1] = *a3;
+            drumSet->mInstOffset[key - minKey] = *inst;
             break;
         case INSTRUMENT_KIND_KEY_SPLIT:
-            v7 = PTR_AT(InstKeySplit, a0, (v3 >> 8));
+            keySplit = PTR_AT(InstKeySplit, bank, (instOffset >> 8));
             i = 0;
-            while (a2 > v7->mKey[i]) {
+            while (key > keySplit->mKey[i]) {
                 i++;
                 if (i >= KEY_SPLIT_ARRAY_LENGTH) {
                     SNDi_UnlockMutex();
                     return 0;
                 }
             }
-            v7->mInstOffset[i] = *a3;
+            keySplit->mInstOffset[i] = *inst;
             break;
         case 0:
         default:
@@ -121,6 +123,6 @@ s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3) {
             return 0;
     }
     SNDi_UnlockMutex();
-    DC_StoreRange(a0, a0->mFileSize);
+    DC_StoreRange(bank, bank->mFileSize);
     return 1;
 }

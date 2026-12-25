@@ -1343,7 +1343,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         item->mMotion.mRotation.mRows[2].y = forwardAxis.y;
         item->mMotion.mRotation.mRows[2].z = forwardAxis.z;
         SetDiscMinUpSlope_inline(disc, upAxis.y, GetDiscPlaneLength_inline(upAxis.x, upAxis.z));
-        dog = GetDogObject(func_020c2b8c(-1));
+        dog = GetDogObject(GetNextDogIndex(-1));
         if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
             return CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
@@ -1403,7 +1403,7 @@ s16 gDiscLiftDisabled;
 void CollideDisc(struct ItemObject *item) {
     void *dog;
 
-    dog = GetDogObject(func_020c2b8c(-1));
+    dog = GetDogObject(GetNextDogIndex(-1));
     if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
         CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                              ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
@@ -1444,7 +1444,7 @@ void UpdateDiscState(struct ItemObject *item) {
                     UpdateDiscDropped(item);
                     break;
             }
-            dog = GetDogObject(func_020c2b8c(-1));
+            dog = GetDogObject(GetNextDogIndex(-1));
             if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
                 CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                                      ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),

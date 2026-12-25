@@ -218,7 +218,7 @@ void SetSndTrackParam1a(struct NNSSndSeqPlayer **handle, s32 trackBitMask, s32 v
     if (!player) {
         return;
     }
-    func_020c50d4(player->mPlayerNo, trackBitMask, value);
+    SetTrackParam1a(player->mPlayerNo, trackBitMask, value);
 }
 
 void func_02070d1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2) {
@@ -440,9 +440,9 @@ void func_02070840(NNSSndSeqPlayer *a0, const void *a1, u32 a2, SNDBankData *a3)
 
     v1 = a0->mPlayer;
     if (v1->mAllocChBitFlag != 0) {
-        func_020c5578(2);
+        WaitForFreeCommands(2);
     }
-    func_020c5274(a0->mPlayerNo, (s32) a1, a2, (s32) a3);
+    PushStartSeqCommand(a0->mPlayerNo, (s32) a1, a2, (s32) a3);
     v2 = v1->mAllocChBitFlag;
     if (v2 != 0) {
         SND_SetTrackAllocatableChannel(a0->mPlayerNo, 0xffff, v2);

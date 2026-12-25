@@ -47,25 +47,25 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void func_020c4c88(void *a0) {
-    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
+void SetupItemHolderCamera(void *camera) {
+    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
 }
 
-void func_020c4be4(void *a0) {
-    s32 v1;
-    struct ItemObject *v4;
+void UpdateItemHolderCamera(void *camera) {
+    s32 upDogIndex;
+    struct ItemObject *item;
 
-    v4 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
-    v1 = GetUpStateDogIndex();
-    if (!v4) {
+    item = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
+    upDogIndex = GetUpStateDogIndex();
+    if (!item) {
         return;
     }
-    if (v1 == -1) {
+    if (upDogIndex == -1) {
         return;
     }
-    if (v1 != v4->mStatus.mHolderIndex) {
+    if (upDogIndex != item->mStatus.mHolderIndex) {
         return;
     }
-    RequestDogCameraState(a0, 0x12, v4->mStatus.mHolderIndex, CAMERA_BLEND_SLOW);
+    RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_SLOW);
 }

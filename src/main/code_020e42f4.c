@@ -251,7 +251,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
     switch (step) {
         case 0:
             work->mStateFrames++;
-            if (func_020c1964() == 0) {
+            if (IsBlockP2pHardwareOff() == 0) {
                 return;
             }
             if (work->mStateFrames < 0x14) {
@@ -392,7 +392,7 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
             if (gSystemFlags.mUnk_02 == 0) {
                 return;
             }
-            func_020c0b00();
+            StartPictoChatScan();
             return;
         default:
             return;

@@ -225,12 +225,12 @@ static inline void SetVoiceKeyWave_inline(u32 wave, s32 bankId, s32 instrument, 
     if (bank == NULL) {
         return;
     }
-    func_020c629c(bank, instrument, key, &inst);
+    ReadBankInstData(bank, instrument, key, &inst);
     inst.mType = 4;
     inst.mSimple.mWave.mFirst = wave;
     inst.mSimple.mWave.mSecond = wave >> 0x10;
     inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
-    func_020c608c(bank, instrument, key, &inst);
+    WriteBankInstData(bank, instrument, key, &inst);
 }
 
 // Decodes the first two parts from the start position; the per-frame update decodes the rest.

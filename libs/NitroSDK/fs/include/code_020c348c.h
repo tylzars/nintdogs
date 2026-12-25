@@ -12,12 +12,12 @@ struct Unk020b114cB;
 struct DogShowCamera;
 struct Unk0214a3d0;
 
-extern s32 data_02156f7c;
+extern s32 gPotBreakVelocity;
 
-void func_020c348c();
-void func_020c36b8(struct DogShowCamera *a0, s32 a1);
-void func_020c36c0(struct DogShowCamera *a0, s32 a1);
-void func_020c38e4(struct ItemObject *a0);
-void func_020c39f8(struct ItemObject *a0);
-void func_020c3b54(struct ItemObject *a0, s32 a1);
-void func_020c3b60(struct ItemObject *a0, Vec3 *a1);
+void InitDogShowCamera();
+void SetDogShowCameraDogView(struct DogShowCamera *camera, s32 view);
+void EnterDogShowCameraState(struct DogShowCamera *camera, s32 state);
+void UpdatePotState(struct ItemObject *item);
+void UpdatePotFlight(struct ItemObject *item);
+void CatchOrFreePot(struct ItemObject *item, s32 dogIndex);
+void BouncePotOffWall(struct ItemObject *item, Vec3 *normal);

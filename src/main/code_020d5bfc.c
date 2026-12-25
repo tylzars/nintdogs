@@ -400,7 +400,7 @@ void UpdateBeforeVBlank(void) {
     if (gBlockExchange != NULL) {
         UpdateBlockExchange();
     }
-    func_020c089c();
+    UpdatePictoChatScan();
 }
 
 void UpdateAfterVBlank(void) {

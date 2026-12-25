@@ -109,11 +109,11 @@ void EnterSpongeItemState2(struct ItemObject *item) {
 
     work = item->mWork;
     ShowItem(item);
-    work->mDogIndex = func_020c2b8c(-1);
+    work->mDogIndex = GetNextDogIndex(-1);
     item->mHitRadius =
         MUL_FIXED12_ROUNDED(gSpongeHitRadius, GetDogScale(GetDogObject(GetSpongeWork_inline(item)->mDogIndex)));
     dog = GetDogObject(work->mDogIndex);
-    work->mFacesLeft = func_020c2b08(dog);
+    work->mFacesLeft = IsDogFacingLeft(dog);
     scale = GetDogScale(dog);
     modelScale = MUL_FIXED12_ROUNDED(scale, gSpongeScale);
     item->mModelObject.mScale.x = modelScale;
@@ -170,17 +170,17 @@ void UpdateSpongeItemState2(struct ItemObject *item) {
     HoldItemAheadAtDistance(item, distance);
     axis = gSpongeState2TiltAxis;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
-    func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
+    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
     if (work->mFacesLeft != 0) {
         axis.x = 0;
         axis.y = 0x1000;
         axis.z = 0;
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0xeaab);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xeaab);
     } else {
         axis.x = 0;
         axis.y = 0x1000;
         axis.z = 0;
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0x1555);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
     }
 }
 
@@ -227,17 +227,17 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
     }
     axis = gSpongeState3TiltAxis;
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
-    func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
+    RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
     if (work->mFacesLeft != 0) {
         axis.x = 0;
         axis.y = 0x1000;
         axis.z = 0;
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0xeaab);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xeaab);
     } else {
         axis.x = 0;
         axis.y = 0x1000;
         axis.z = 0;
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0x1555);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
     }
     control = data_02159e94;
     if ((control->mUnk_82.mFlags & 1) != 0) {

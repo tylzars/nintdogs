@@ -720,7 +720,7 @@ void UpdateBootScreen(void) {
             }
             break;
         case 16:
-            func_020c0b00();
+            StartPictoChatScan();
             gSystemFlags.mUnk_02 = 1;
             screen->mState = 17;
             screen->mStateFrames = 0;

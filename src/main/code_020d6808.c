@@ -441,9 +441,9 @@ void *CreateFieldView3d(void *heap) {
         case 9:
             CreateLeads(heap);
             LoadLeadsAndCollars(heap);
-            SetFirstLeadDog(gWalkRun->mUnk_02);
+            SetFirstLeadDog(gWalkRun->mDogIndex);
             SetSecondLeadDog(-1);
-            if (gWalkRun->mUnk_00 != 0) {
+            if (gWalkRun->mIsFirstPass != 0) {
                 HideLeadsAndCollars();
             } else {
                 ResetAndShowLeads();
@@ -452,7 +452,7 @@ void *CreateFieldView3d(void *heap) {
         case 0xc:
             CreateLeads(heap);
             LoadLeadsAndCollars(heap);
-            SetFirstLeadDog(gWalkRun->mUnk_02);
+            SetFirstLeadDog(gWalkRun->mDogIndex);
             dogSlot = gFieldSetup->mUnk_20;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mUnk_00;
@@ -942,10 +942,10 @@ s32 LoadField(void *args) {
     viewKind = gFieldSetup->mUnk_00;
     if (viewKind == 9 || viewKind == 0xc) {
         InitWalkMap(heap);
-        if (gWalkRun->mUnk_04 != 0) {
+        if (gWalkRun->mIsMeetDone != 0) {
             EndWalkNpcMeet();
         }
-        if (gWalkRun->mUnk_00 == 0 && gFieldSetup->mUnk_00 != 0xc) {
+        if (gWalkRun->mIsFirstPass == 0 && gFieldSetup->mUnk_00 != 0xc) {
             SetWalkDogAction81();
         }
     }

@@ -6,7 +6,7 @@
 #include "code_0206dc00.h"
 #include "code_0206f6c4.h"
 
-struct Unk020c1388Z;
+struct WirelessLinkEvent;
 struct RelayBlockInfo;
 struct P2pParentPattern;
 struct P2pWork;
@@ -105,7 +105,7 @@ u8 PrintRelayParentData(u8 line);
 void ReceiveRelayBlockMessage(struct Unkov007_0215c54c *message);
 void StartRelayPictTimer(void);
 BOOL ShouldAcceptRelayParent(void);
-void ReceiveRelayEvent(struct Unk020c1388Z *event);
+void ReceiveRelayEvent(struct WirelessLinkEvent *event);
 void ReceiveRelayData(s32 aid, u8 *data, s32 size);
 BOOL IsRelayTransferDone(void);
 BOOL StartRelayBlockTransfer(void);

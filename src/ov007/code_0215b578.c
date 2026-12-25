@@ -210,13 +210,13 @@ static inline void SendRelayData(s32 state) {
     SendRelayChildData();
 }
 
-void ReceiveRelayEvent(struct Unk020c1388Z *event) {
+void ReceiveRelayEvent(struct WirelessLinkEvent *event) {
     s32 state;
     s32 i;
     struct RelayP2pWork *relay;
 
     state = GetP2pState();
-    switch (event->mUnk_00) {
+    switch (event->mApiId) {
         case 8:
             if (state != P2P_STATE_PARENT) {
                 return;
@@ -233,7 +233,7 @@ void ReceiveRelayEvent(struct Unk020c1388Z *event) {
             relay = gRelayP2pWork;
             WBT_RegisterBlock(&relay->mBlockInfoList, 0x438, gRelayBlockUserId, relay->mSendData, relay->mSendDataSize,
                               0);
-            if (event->mUnk_08 != 7) {
+            if (event->mParentState != 7) {
                 return;
             }
             SendRelayParentData();
@@ -258,7 +258,7 @@ void ReceiveRelayEvent(struct Unk020c1388Z *event) {
             WBT_End();
             gRelayP2pWork->mBtState = BT_STATE_READY;
         case 14:
-            if (event->mUnk_04 != 0xa) {
+            if (event->mMpState != 0xa) {
                 return;
             }
             SendRelayData(state);

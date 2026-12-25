@@ -101,7 +101,7 @@ void InitGame(void) {
     LoadDebugFont(heap, gDbgfontNcgrPath, gDbgfontNclrPath);
     SetCardThreadPriority(0x14);
     NNS_G3dGeUseFastDma(1);
-    func_020c0e24();
+    InitPictoChatScan();
     LoadFont(heap);
     InitMessageFiles(heap);
     InitMessageWindow(heap);

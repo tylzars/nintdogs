@@ -1197,7 +1197,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 8;
             control->mUnk_4c = CanAlwaysHear;
             control->mUnk_24 = 0;
-            if (gWalkRun->mUnk_00 != 0) {
+            if (gWalkRun->mIsFirstPass != 0) {
                 control->mUnk_26 = 40;
                 OpenMessageWindow(7, 0x1f41, NULL, NULL, 1);
             } else {

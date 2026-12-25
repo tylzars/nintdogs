@@ -85,25 +85,25 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
                 SetupDogCameraMode1(camera);
                 break;
             case 2:
-                func_020c4c88(camera);
+                SetupItemHolderCamera(camera);
                 break;
             case 3:
                 SetupDogCameraMode3(camera);
                 break;
             case 4:
-                func_020c20fc(camera);
+                SetupAllDogsCamera(camera);
                 break;
             case 5:
-                func_020c20c8(camera);
+                SetupHotelCamera(camera);
                 break;
             case 6:
-                func_020c1fe4(camera);
+                SetupEventDogCamera(camera);
                 break;
             case 7:
-                func_020c1fa4(camera);
+                SetupRandomOrbitCamera(camera);
                 break;
             case 8:
-                func_020c2550(camera);
+                SetupDiscCompeCamera(camera);
                 break;
         }
     }
@@ -113,25 +113,25 @@ void UpdateDogCamera(struct Unk020b89fc *camera, struct FieldCamera *fieldCamera
             UpdateDogCameraMode1(camera);
             break;
         case 2:
-            func_020c4be4(camera);
+            UpdateItemHolderCamera(camera);
             break;
         case 3:
             UpdateDogCameraMode3(camera);
             break;
         case 4:
-            func_020c20f8(camera);
+            NopUpdateAllDogsCamera(camera);
             break;
         case 5:
-            func_020c2028(camera);
+            UpdateHotelCamera(camera);
             break;
         case 6:
-            func_020c1fe0(camera);
+            NopUpdateEventDogCamera(camera);
             break;
         case 7:
-            func_020c1ea0(camera);
+            UpdateRandomOrbitCamera(camera);
             break;
         case 8:
-            func_020c2124(camera);
+            UpdateDiscCompeCamera(camera);
             break;
     }
     UpdateCameraOrbit();

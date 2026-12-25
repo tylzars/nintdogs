@@ -124,7 +124,7 @@ void CreateBathEmitters(s32 dogIndex) {
     posPtr->z = 0;
     dog = GetDogObject(dogIndex);
     gBathEmitters->mDogIndex = dogIndex;
-    gBathEmitters->mFacesLeft = func_020c2b08(dog);
+    gBathEmitters->mFacesLeft = IsDogFacingLeft(dog);
     scale = gBathParticleScale;
     size = GetDogScale(dog);
     gBathEmitters->mParticleScale = MUL_FIXED12_ROUNDED(size, scale);

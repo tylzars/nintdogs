@@ -37,90 +37,91 @@
 #include "main/code_020dbb00.h"
 #include "scan_text_random.h"
 
-void func_020c3b60(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0214a3d0 **v1 = a0->mWork;
-    BounceItemOffWall(a0, a1, (*v1)->mUnk_00[2], 0);
+void BouncePotOffWall(struct ItemObject *item, Vec3 *normal) {
+    struct Unk0214a3d0 **v1 = item->mWork;
+    BounceItemOffWall(item, normal, (*v1)->mUnk_00[2], 0);
 }
 
-void func_020c3b54(struct ItemObject *a0, s32 a1) {
-    CatchOrFreeItemOnDogTouch(a0, a1);
+void CatchOrFreePot(struct ItemObject *item, s32 dogIndex) {
+    CatchOrFreeItemOnDogTouch(item, dogIndex);
 }
 
-void func_020c39f8(struct ItemObject *a0) {
-    struct Unk020c3b7c *v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void UpdatePotFlight(struct ItemObject *item) {
+    struct PotWork *work;
+    Vec3 *pos;
+    s32 rowXz;
+    s32 rowXy;
+    s32 rowYz;
+    s32 rowYy;
+    Vec3 *pAxisX;
+    Vec3 *pAxisZ;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
 
-    v1 = a0->mWork;
-    v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
-    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    RollItem(a0, v1->mUnk_00->mUnk_30[11]);
-    v3 = a0->mMotion.mRotation.mRows[0].z;
-    v4 = a0->mMotion.mRotation.mRows[0].y;
-    b24.x = a0->mMotion.mRotation.mRows[0].x;
-    b24.y = v4;
-    b24.z = v3;
-    v5 = a0->mMotion.mRotation.mRows[1].z;
-    v6 = a0->mMotion.mRotation.mRows[1].y;
-    b36.x = a0->mMotion.mRotation.mRows[1].x;
-    b36.y = v6;
-    b36.z = v5;
-    VEC_CrossProduct(&b24, &b36, &b48);
-    v7 = &b24;
-    NormalizeAndGetLength(v7, v7);
-    v8 = &b48;
-    NormalizeAndGetLength(v8, v8);
-    VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b36.x;
-    a0->mMotion.mRotation.mRows[1].y = b36.y;
-    a0->mMotion.mRotation.mRows[1].z = b36.z;
-    a0->mMotion.mRotation.mRows[2].x = b48.x;
-    a0->mMotion.mRotation.mRows[2].y = b48.y;
-    a0->mMotion.mRotation.mRows[2].z = b48.z;
-    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
-                (s32(*)()) func_020c3b60, func_020c3b54);
+    work = item->mWork;
+    pos = &item->mMotion.mPos;
+    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    RollItem(item, work->mUnk_00->mUnk_30[11]);
+    rowXz = item->mMotion.mRotation.mRows[0].z;
+    rowXy = item->mMotion.mRotation.mRows[0].y;
+    axisX.x = item->mMotion.mRotation.mRows[0].x;
+    axisX.y = rowXy;
+    axisX.z = rowXz;
+    rowYz = item->mMotion.mRotation.mRows[1].z;
+    rowYy = item->mMotion.mRotation.mRows[1].y;
+    axisY.x = item->mMotion.mRotation.mRows[1].x;
+    axisY.y = rowYy;
+    axisY.z = rowYz;
+    VEC_CrossProduct(&axisX, &axisY, &axisZ);
+    pAxisX = &axisX;
+    NormalizeAndGetLength(pAxisX, pAxisX);
+    pAxisZ = &axisZ;
+    NormalizeAndGetLength(pAxisZ, pAxisZ);
+    VEC_CrossProduct(&axisZ, &axisX, &axisY);
+    item->mMotion.mRotation.mRows[0].x = axisX.x;
+    item->mMotion.mRotation.mRows[0].y = axisX.y;
+    item->mMotion.mRotation.mRows[0].z = axisX.z;
+    item->mMotion.mRotation.mRows[1].x = axisY.x;
+    item->mMotion.mRotation.mRows[1].y = axisY.y;
+    item->mMotion.mRotation.mRows[1].z = axisY.z;
+    item->mMotion.mRotation.mRows[2].x = axisZ.x;
+    item->mMotion.mRotation.mRows[2].y = axisZ.y;
+    item->mMotion.mRotation.mRows[2].z = axisZ.z;
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
+                CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
 }
 
-void func_020c38e4(struct ItemObject *a0) {
-    s32 v1;
-    struct Unk020c3b7c *v2;
-    struct Unk0214a3d0 *v3;
-    struct Unk0203b934_108 *v4;
-    s32 v5;
-    s32 v6;
+void UpdatePotState(struct ItemObject *item) {
+    s32 state;
+    struct PotWork *work;
+    struct Unk0214a3d0 *physics;
+    struct Unk0203b934_108 *field;
+    s32 penMoveY;
+    s32 penMoveX;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 1:
-            func_020c39f8(a0);
+            UpdatePotFlight(item);
             break;
         case 2:
-            HoldItemAheadOfCamera(a0);
+            HoldItemAheadOfCamera(item);
             break;
         case 3:
-            v2 = a0->mWork;
-            v3 = v2->mUnk_00;
-            DragOrThrowItem(a0, v3->mUnk_30[6], v3->mUnk_30[7], v3->mUnk_30[8], v3->mUnk_30[9], v3->mUnk_30[10], 4);
-            CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                        ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c3f04, 0, func_020c3b7c,
-                        (s32(*)()) func_020c3b60, func_020c3b54);
-            v4 = data_02159e94;
-            v5 = v4->mUnk_98;
-            v6 = v4->mUnk_94;
-            PlayItemSoundLoopVariable(&a0->mSound, v2->mUnk_08, v6 * v6 + v5 * v5);
+            work = item->mWork;
+            physics = work->mUnk_00;
+            DragOrThrowItem(item, physics->mUnk_30[6], physics->mUnk_30[7], physics->mUnk_30[8], physics->mUnk_30[9],
+                            physics->mUnk_30[10], 4);
+            CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                        ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePotOffDog, NULL,
+                        CollidePotOnFloor, (s32(*)()) BouncePotOffWall, CatchOrFreePot);
+            field = data_02159e94;
+            penMoveY = field->mUnk_98;
+            penMoveX = field->mUnk_94;
+            PlayItemSoundLoopVariable(&item->mSound, work->mPrizeTier, penMoveX * penMoveX + penMoveY * penMoveY);
             break;
         case 0:
         default:
@@ -128,51 +129,53 @@ void func_020c38e4(struct ItemObject *a0) {
     }
 }
 
-static inline void func_020c36c0_inline4(struct DogShowCamera *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    Vec3 b0;
+static inline void EnterDogShowCameraState_inline(struct DogShowCamera *camera, s32 state) {
+    s32 orbitRadius;
+    s32 orbitHeight;
+    Vec3 offset;
 
-    if (a0->mState == a1) {
+    if (camera->mState == state) {
         return;
     }
-    a0->mState = a1;
-    switch (a0->mState) {
-        case 0:
-            func_020c2fec(a0, 1);
+    camera->mState = state;
+    switch (camera->mState) {
+        case DOG_SHOW_STATE_SWEEP:
+            StartDogShowCameraSweep(camera, DOG_SHOW_SWEEP_UP);
             return;
-        case 1:
-            v1 = GetCameraOrbitRadius();
-            v2 = GetCameraOrbitDefaultHeight();
-            b0.x = 0;
-            b0.z = v1;
-            b0.y = v2;
-            a0->mDogIndex = FindNextCameraDog(-1);
-            ComputeDogShowView0(&a0->mView, &b0, a0->mDogIndex);
+        case DOG_SHOW_STATE_DOG_VIEW:
+            orbitRadius = GetCameraOrbitRadius();
+            orbitHeight = GetCameraOrbitDefaultHeight();
+            offset.x = 0;
+            offset.z = orbitRadius;
+            offset.y = orbitHeight;
+            camera->mDogIndex = FindNextCameraDog(-1);
+            ComputeDogShowView0(&camera->mView, &offset, camera->mDogIndex);
             return;
-        case 2:
-            if (gField->mUnk_06 != 0x12) {
-                a0->mDistance = data_02140bfc;
-                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bf4, data_02140bf0));
-                a0->mHeight = data_02140bec;
+        case DOG_SHOW_STATE_PULL_BACK:
+            if (gField->mUnk_06 != DOG_SHOW_FIELD_THEATER) {
+                camera->mDistance = gDogShowPullRadius;
+                camera->mAngle = FixedDegreesToAngle_inline(
+                    RandomDogShowSweepRange_inline(gDogShowPullAngleMin, gDogShowPullAngleMax));
+                camera->mHeight = gDogShowPullHeight;
             } else {
-                a0->mDistance = data_02140bd8;
-                a0->mAngle = FixedDegreesToAngle_inline(func_020c2fec_inline(data_02140bd0, data_02140bcc));
-                a0->mHeight = data_02140c10;
+                camera->mDistance = gDogShowTheaterPullRadius;
+                camera->mAngle = FixedDegreesToAngle_inline(
+                    RandomDogShowSweepRange_inline(gDogShowTheaterPullAngleMin, gDogShowTheaterPullAngleMax));
+                camera->mHeight = gDogShowTheaterPullHeight;
             }
             return;
     }
 }
 
-void func_020c36c0(struct DogShowCamera *a0, s32 a1) {
-    func_020c36c0_inline4(a0, a1);
+void EnterDogShowCameraState(struct DogShowCamera *camera, s32 state) {
+    EnterDogShowCameraState_inline(camera, state);
 }
 
-void func_020c36b8(struct DogShowCamera *a0, s32 a1) {
-    a0->mViewChoice = a1;
+void SetDogShowCameraDogView(struct DogShowCamera *camera, s32 view) {
+    camera->mViewChoice = view;
 }
 
-void func_020c348c(struct DogShowCamera *a0) {
-    a0->mState = 1;
-    func_020c36c0_inline4(a0, 0);
+void InitDogShowCamera(struct DogShowCamera *camera) {
+    camera->mState = DOG_SHOW_STATE_DOG_VIEW;
+    EnterDogShowCameraState_inline(camera, DOG_SHOW_STATE_SWEEP);
 }

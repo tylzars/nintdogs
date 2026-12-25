@@ -3,5 +3,5 @@
 #include "types.h"
 #include "code_020aa218.h"
 
-void func_020c4c88(void *a0);
-void func_020c4be4(void *a0);
+void SetupItemHolderCamera(void *camera);
+void UpdateItemHolderCamera(void *camera);

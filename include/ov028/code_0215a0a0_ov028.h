@@ -29,7 +29,7 @@
 #define JOY_TEST_REQUEST_REFUSED 2
 struct View3d;
 struct Unk020e565c;
-struct Unk020c1388Z;
+struct WirelessLinkEvent;
 struct Unkov007_0215c54c;
 struct JoyTestBlockInfo;
 struct Unkov028_0215bfac;
@@ -106,7 +106,7 @@ void UpdateJoyTestScreen(void);
 void InitJoyTest(void);
 void NopJoyTest(s32 a0);
 void ReceiveJoyTestBlockReply(struct Unkov007_0215c54c *message);
-void ReceiveJoyTestWirelessEvent(struct Unk020c1388Z *event);
+void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event);
 void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size);
 BOOL IsJoyTestExchangeDone(void);
 BOOL IsJoyTestBlockSent(void);

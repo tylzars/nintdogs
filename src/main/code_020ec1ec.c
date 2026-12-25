@@ -190,10 +190,10 @@ s32 RunScanStopScreen(void) {
     SetBg0Record(&object->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     InitDisplayFromSettings(object);
     WaitIrqAndTurnOnDisplays();
-    func_020c0aec();
+    StopPictoChatScan();
     while (running != 0) {
         PrepareDisplayFrame();
-        if (func_020c0ab8() != 0) {
+        if (IsPictoChatScanStopped() != 0) {
             running = 0;
         }
         FinishDisplayFrame();

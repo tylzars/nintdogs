@@ -322,7 +322,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 if (UpdateButton(&scene->mButton) != NULL) {
                     if (scene->mExitButtonIndex == 0 && scene->mSavedSettings.mPictoChatSearch == 0 &&
                         (u32) ((s8) (scene->mSettings.mPictoChatSearch - 1) & 0xff) <= 1) {
-                        if (IsMacAddressSet() != 0 && func_020c0ab8() != 0) {
+                        if (IsMacAddressSet() != 0 && IsPictoChatScanStopped() != 0) {
                             OpenMessageWindow(0xb, 0x30a2, NULL, NULL, NULL);
                             scene->mNextState = 5;
                         } else {
@@ -332,7 +332,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     } else {
                         if ((scene->mExitButtonIndex == 0 && scene->mSettings.mPictoChatSearch == 0) ||
                             (scene->mExitButtonIndex == 1 && scene->mSavedSettings.mPictoChatSearch == 0)) {
-                            func_020c0aec();
+                            StopPictoChatScan();
                             gSystemFlags.mUnk_02 = 0;
                         }
                         scene->mNextState = 7;
@@ -348,7 +348,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 if (gMessageWindow->mChoice != 0) {
                     scene->mSettings.mPictoChatSearch = 0;
                 } else {
-                    func_020c0b00();
+                    StartPictoChatScan();
                     gSystemFlags.mUnk_02 = 1;
                 }
                 scene->mNextState = 7;

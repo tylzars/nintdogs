@@ -42,158 +42,161 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
-void func_020c20fc(void *a0) {
-    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
-    RequestDogCameraCut(a0);
+void SetupAllDogsCamera(void *camera) {
+    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(camera);
 }
 
-struct Unk020b89fc *func_020c20f8(struct Unk020b89fc *a0) {
-    return a0;
+struct Unk020b89fc *NopUpdateAllDogsCamera(struct Unk020b89fc *camera) {
+    return camera;
 }
 
-void func_020c20c8(void *a0) {
-    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
-    RequestDogCameraCut(a0);
+void SetupHotelCamera(void *camera) {
+    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
 }
 
-void func_020c2028(struct Unk020b89fc *a0) {
-    s32 v1;
-    Vec3 b0;
+// Follows the first camera dog, or shows all dogs when there is none.
+void UpdateHotelCamera(struct Unk020b89fc *camera) {
+    s32 dogIndex;
+    Vec3 offset;
 
-    v1 = FindNextCameraDog(-1);
-    if (v1 == -1) {
-        RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
+    dogIndex = FindNextCameraDog(-1);
+    if (dogIndex == -1) {
+        RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (a0->mUnk_34 == 4) {
+    if (camera->mUnk_34 == 4) {
         return;
     }
-    b0.x = 0x1000;
-    b0.y = 0x5000;
-    b0.z = 0x1000;
-    SetCameraOrbitFromPos(&b0);
+    offset.x = 0x1000;
+    offset.y = 0x5000;
+    offset.z = 0x1000;
+    SetCameraOrbitFromPos(&offset);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
-    RequestDogCameraCut(a0);
-    RequestDogCameraState(a0, 4, v1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(camera);
+    RequestDogCameraState(camera, 4, dogIndex, CAMERA_BLEND_DEFAULT);
 }
 
-void func_020c1fe4(struct Unk020b89fc *a0) {
-    RequestDogCameraState(a0, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
-    RequestDogCameraCut(a0);
+void SetupEventDogCamera(struct Unk020b89fc *camera) {
+    RequestDogCameraState(camera, 4, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    a0->mUnk_6c = 1;
+    camera->mUnk_6c = 1;
 }
 
-struct Unk020b89fc *func_020c1fe0(struct Unk020b89fc *a0) {
-    return a0;
+struct Unk020b89fc *NopUpdateEventDogCamera(struct Unk020b89fc *camera) {
+    return camera;
 }
 
-void func_020c1fa4(struct Unk020b89fc *a0) {
-    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
-    RequestDogCameraCut(a0);
+void SetupRandomOrbitCamera(struct Unk020b89fc *camera) {
+    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(camera);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    a0->mUnk_6c = 0;
-    a0->mUnk_60.mUnk_04 = 0;
+    camera->mUnk_6c = 0;
+    camera->mUnk_60.mUnk_04 = 0;
 }
 
-void func_020c1ed8(struct Unk020b89fc *a0) {
-    struct Unk020bb12c *v1;
-    s32 v2;
-    s32 v3;
+// Every so often turns the orbit half round at a random height.
+void UpdateRandomOrbitShot(struct Unk020b89fc *camera) {
+    struct Unk020bb12c *shot;
+    s32 roll;
+    s32 minHeight;
 
-    v1 = &a0->mUnk_60;
+    shot = &camera->mUnk_60;
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_FIXED);
-    v1->mUnk_04--;
-    if (v1->mUnk_04 > 0) {
+    shot->mUnk_04--;
+    if (shot->mUnk_04 > 0) {
         return;
     }
-    v2 = rand();
+    roll = rand();
     SetCameraOrbitYaw((u16) (GetCameraOrbitYaw() + 0x8000));
-    if (v2 < 0x2aaa) {
+    if (roll < 0x2aaa) {
         SetCameraOrbitHeight(GetCameraOrbitMinHeight());
-    } else if (v2 < 0x3fff) {
-        v3 = GetCameraOrbitMinHeight();
-        SetCameraOrbitHeight((v3 + GetCameraOrbitMaxHeight()) / 2);
+    } else if (roll < 0x3fff) {
+        minHeight = GetCameraOrbitMinHeight();
+        SetCameraOrbitHeight((minHeight + GetCameraOrbitMaxHeight()) / 2);
     } else {
         SetCameraOrbitHeight(GetCameraOrbitMaxHeight());
     }
-    RequestDogCameraState(a0, 2, -1, CAMERA_BLEND_DEFAULT);
-    RequestDogCameraCut(a0);
-    v1->mUnk_04 = 0x4b0;
+    RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);
+    RequestDogCameraCut(camera);
+    shot->mUnk_04 = 0x4b0;
 }
 
-void func_020c1ea0(struct Unk020b89fc *a0) {
-    if (a0->mUnk_6c == 1) {
+void UpdateRandomOrbitCamera(struct Unk020b89fc *camera) {
+    if (camera->mUnk_6c == 1) {
         SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
         return;
     }
-    func_020c1ed8(a0);
+    UpdateRandomOrbitShot(camera);
 }
 
 void NopInitBathBrushCamera(void) {}
 
-void func_020c1e3c(void *a0, struct FieldCamera *a1) {
-    s32 v1;
+void UpdateBathBrushCamera(void *view, struct FieldCamera *fieldCamera) {
+    s32 dogIndex;
 
-    v1 = FindNextCameraDog(-1);
+    dogIndex = FindNextCameraDog(-1);
     if (GetFieldCameraMode() == 0x11) {
-        ComputeDogFrontView(a0, v1);
+        ComputeDogFrontView(view, dogIndex);
     } else if (GetFieldCameraMode() == 0x12) {
-        ComputeFixedEyeDogView(a0, v1);
+        ComputeFixedEyeDogView(view, dogIndex);
     }
-    ApplyCameraView(a0, a1);
+    ApplyCameraView(view, fieldCamera);
 }
 
-void func_020c1e28(void *a0, s32 a1) {
-    PrintCameraViewDebug(a0, (a1 + 1) & 0xff);
+void PrintBathBrushCameraDebug(void *camera, s32 line) {
+    PrintCameraViewDebug(camera, (line + 1) & 0xff);
 }
 
-void func_020c1de0(struct WalkCamera *a0) {
-    a0->mViewKind = 1;
-    a0->mView.mUnk_00.x = 0;
-    a0->mView.mUnk_00.y = 0x5000;
-    a0->mView.mUnk_00.z = 0xa000;
-    a0->mView.mUnk_0c.x = 0;
-    a0->mView.mUnk_0c.y = 0x5000;
-    a0->mView.mUnk_0c.z = 0;
-    a0->mView.mUnk_18.x = 0;
-    a0->mView.mUnk_18.y = 0x1000;
-    a0->mView.mUnk_18.z = 0;
-    a0->mView.mUnk_24 = 0x14000;
+void InitWalkCamera(struct WalkCamera *camera) {
+    camera->mViewKind = 1;
+    camera->mView.mUnk_00.x = 0;
+    camera->mView.mUnk_00.y = 0x5000;
+    camera->mView.mUnk_00.z = 0xa000;
+    camera->mView.mUnk_0c.x = 0;
+    camera->mView.mUnk_0c.y = 0x5000;
+    camera->mView.mUnk_0c.z = 0;
+    camera->mView.mUnk_18.x = 0;
+    camera->mView.mUnk_18.y = 0x1000;
+    camera->mView.mUnk_18.z = 0;
+    camera->mView.mUnk_24 = 0x14000;
 }
 
-void func_020c1d04(struct WalkCamera *a0, struct FieldCamera *a1) {
-    s32 v1;
-    s32 v2;
-    struct Unk020b8774B b8;
-    Vec3 b48;
+// Blends the walk camera to the view picked for it.
+void UpdateWalkCamera(struct WalkCamera *camera, struct FieldCamera *fieldCamera) {
+    s32 dogIndex;
+    s32 distance;
+    struct Unk020b8774B goalView;
+    Vec3 offset;
 
-    v1 = FindNextCameraDog(-1);
-    GetDogObject(v1);
-    switch (a0->mViewKind) {
+    dogIndex = FindNextCameraDog(-1);
+    GetDogObject(dogIndex);
+    switch (camera->mViewKind) {
         case 0:
-            ComputeWalkDogView(&b8, v1);
-            BlendCameraView(&a0->mView, &a0->mView, &b8, 0x100, 0x100, 0x80);
+            ComputeWalkDogView(&goalView, dogIndex);
+            BlendCameraView(&camera->mView, &camera->mView, &goalView, 0x100, 0x100, 0x80);
             break;
         case 1:
             break;
         case 2:
-            v2 = GetCameraViewDistance() + 0x2000;
-            b48.x = 0;
-            b48.y = 0x3000;
-            b48.z = v2;
-            ComputeDogSizedView(&b8, &b48, GetFieldCamera()->mCamera.mAspect, v1);
-            BlendCameraView(&a0->mView, &a0->mView, &b8, 0x80, 0x80, 0x40);
+            distance = GetCameraViewDistance() + 0x2000;
+            offset.x = 0;
+            offset.y = 0x3000;
+            offset.z = distance;
+            ComputeDogSizedView(&goalView, &offset, GetFieldCamera()->mCamera.mAspect, dogIndex);
+            BlendCameraView(&camera->mView, &camera->mView, &goalView, 0x80, 0x80, 0x40);
             break;
     }
-    ApplyCameraView(&a0->mView, a1);
+    ApplyCameraView(&camera->mView, fieldCamera);
 }
 
-void func_020c1cf0(void *a0, s32 a1) {
-    PrintCameraViewDebug(a0, (a1 + 1) & 0xff);
+void PrintWalkCameraDebug(void *camera, s32 line) {
+    PrintCameraViewDebug(camera, (line + 1) & 0xff);
 }
 
-void func_020c1ce0(void) {
-    func_020c0e70(3);
+void PrintBlockP2pDebug(void) {
+    PrintBlockP2pStatus(3);
 }

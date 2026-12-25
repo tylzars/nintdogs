@@ -155,7 +155,7 @@ void UpdateKeepWirelessCell(struct KeepState *keep) {
     mainVisible = subVisible;
     CopyOwnerStatus(&status);
     if (status.mPictoChatSearch != 0) {
-        if (func_020c0e08() != 0 || func_020c186c() != 0) {
+        if (IsPictoChatFound() != 0 || IsPictoChatTimerActive() != 0) {
             if (keep->mUnk_48 == 0) {
                 keep->mUnk_4c = KEEP_WIRELESS_BLINK_FRAMES;
             }

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020c5274(s32 a0, s32 a1, s32 a2, s32 a3);
+void PushStartSeqCommand(s32 playerNo, s32 base, s32 offset, s32 bank);

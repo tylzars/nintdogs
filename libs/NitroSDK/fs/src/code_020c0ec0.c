@@ -18,337 +18,355 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct BlockP2pWork *data_02156ec0;
+#define BLOCK_BT_READY 0
+#define BLOCK_BT_ERROR 2
+#define BLOCK_EVENT_USER_BYTE 0xa
+#define BLOCK_EVENT_SEND_DONE 8
+#define BLOCK_EVENT_BLOCK_COUNT 3
+#define BLOCK_EVENT_BLOCK_NODE 7
+#define BLOCK_EVENT_BLOCK_DATA 5
+#define BLOCK_EVENT_BYTE_SENT 0xb
+#define BLOCK_EVENT_RESET 0x10
+#define BLOCK_ID 0x438
+#define BLOCK_SEND_DONE_ID_MIN 0x3e8
+#define PICTOCHAT_SEEN_FRAMES 0x3c
+struct BlockP2pWork *gBlockP2p;
 
-u8 data_02140b9c[32] = "NintendogsBlockData";
-s64 data_02156ec4;
-s32 data_02156ecc[16];
+u8 gBlockUserId[32] = "NintendogsBlockData";
+s64 gBlockRequestTick;
+s32 gBlockP2pPeerActive[16];
 
-void func_020c1b3c(void) {
-    if (data_02156ec0 == 0) {
+void ReleaseBlockP2p(void) {
+    if (gBlockP2p == NULL) {
         return;
     }
     DisconnectOrStopWirelessLink(WBT_End());
-    data_02156ec0 = 0;
+    gBlockP2p = NULL;
 }
 
 void func_020c1b28(struct BlockP2pWork *a0) {
-    data_02156ec0->mUnk_00[0] = a0;
+    gBlockP2p->mUnk_00[0] = a0;
 }
 
-void func_020c1b0c(s32 *a0, s32 a1) {
-    data_02156ec0->mSendData = a0;
-    data_02156ec0->mSendSize = a1;
+void SetBlockP2pSendData(s32 *data, s32 size) {
+    gBlockP2p->mSendData = data;
+    gBlockP2p->mSendSize = size;
 }
 
-s32 func_020c1a70(void) {
-    s32 v1;
+BOOL StartBlockP2p(void) {
+    s32 i;
 
     WBT_End();
-    for (v1 = 0; v1 < 0x10; v1++) {
-        data_02156ecc[v1] = 0;
+    for (i = 0; i < 0x10; i++) {
+        gBlockP2pPeerActive[i] = 0;
     }
-    data_02156ec0->mSendDone = 0;
-    data_02156ec0->mReceiveDone = 0;
-    data_02156ec0->mUnk_124 = 0;
-    data_02156ec0->mUnk_128 = 0;
-    SetWirelessEventCallback(func_020c1388);
-    SetWirelessReceiveCallback(func_020c16b0);
-    SetWirelessScanCallback(func_020c136c);
-    data_02156ec0->mPictoChatTimer = 0;
+    gBlockP2p->mSendDone = 0;
+    gBlockP2p->mReceiveDone = 0;
+    gBlockP2p->mUnk_124 = 0;
+    gBlockP2p->mUnk_128 = 0;
+    SetWirelessEventCallback(ReceiveBlockP2pEvent);
+    SetWirelessReceiveCallback(ReceiveBlockP2pData);
+    SetWirelessScanCallback(StartPictoChatTimer);
+    gBlockP2p->mPictoChatTimer = 0;
     return StartWirelessAutoConnect();
 }
 
-s32 func_020c19f4(void) {
-    s32 v1;
+void StopBlockP2p(void) {
+    s32 i;
 
     CancelRequestForAids(0xffff);
     WBT_End();
-    data_02156ec0->mRequestState = 0;
-    for (v1 = 0; v1 < 0x10; v1++) {
-        data_02156ecc[v1] = 0;
+    gBlockP2p->mRequestState = 0;
+    for (i = 0; i < 0x10; i++) {
+        gBlockP2pPeerActive[i] = 0;
     }
-    data_02156ec0->mSendDone = 0;
-    data_02156ec0->mReceiveDone = 0;
-    data_02156ec0->mUnk_124 = 0;
-    data_02156ec0->mUnk_128 = 0;
+    gBlockP2p->mSendDone = 0;
+    gBlockP2p->mReceiveDone = 0;
+    gBlockP2p->mUnk_124 = 0;
+    gBlockP2p->mUnk_128 = 0;
     DisconnectWirelessLink();
 }
 
-void func_020c19ac(void) {
-    if (data_02156ec0 == 0) {
+void UpdateBlockP2p(void) {
+    if (gBlockP2p == NULL) {
         return;
     }
-    if (data_02156ec0->mPictoChatTimer > 0) {
-        data_02156ec0->mPictoChatTimer--;
+    if (gBlockP2p->mPictoChatTimer > 0) {
+        gBlockP2p->mPictoChatTimer--;
     }
     UpdateWirelessLink();
 }
 
-s32 func_020c1988(void) {
+BOOL IsBlockP2pHardwareOn(void) {
     return GetWirelessLinkState() != WIRELESS_LINK_OFF;
 }
 
-s32 func_020c1964(void) {
+BOOL IsBlockP2pHardwareOff(void) {
     return GetWirelessLinkState() == WIRELESS_LINK_OFF;
 }
 
-s32 func_020c189c(void) {
+// Returns one of the BLOCK_STATUS values for the link.
+s32 GetBlockP2pStatus(void) {
     if (HasWirelessLinkError() != 0) {
-        return 5;
+        return BLOCK_STATUS_ERROR;
     }
     switch (GetWirelessLinkState()) {
         case WIRELESS_LINK_OFF:
-            return 0;
+            return BLOCK_STATUS_HW_OFF;
         case WIRELESS_LINK_READY:
-            return 1;
+            return BLOCK_STATUS_HW_ON;
         case WIRELESS_LINK_PARENT:
         case WIRELESS_LINK_CHILD:
             if (IsWirelessLinkConnected() != 0) {
-                return data_02156ec0->mRequestState == 0 ? 2 : 4;
+                return gBlockP2p->mRequestState == BLOCK_BT_READY ? BLOCK_STATUS_CONNECT : BLOCK_STATUS_BUSY_BT;
             }
-            return 3;
+            return BLOCK_STATUS_BUSY;
         case WIRELESS_LINK_BUSY:
-            return 3;
+            return BLOCK_STATUS_BUSY;
     }
-    return 5;
+    return BLOCK_STATUS_ERROR;
 }
 
-s32 func_020c186c(void) {
-    struct BlockP2pWork *v1;
-    s32 v2;
+BOOL IsPictoChatTimerActive(void) {
+    struct BlockP2pWork *work;
+    s32 isActive;
 
-    v1 = data_02156ec0;
-    if (!v1) {
-        return 0;
+    work = gBlockP2p;
+    if (!work) {
+        return FALSE;
     }
-    if (v1->mPictoChatTimer > 0) {
-        v2 = 1;
+    if (work->mPictoChatTimer > 0) {
+        isActive = TRUE;
     } else {
-        v2 = 0;
+        isActive = FALSE;
     }
-    return v2;
+    return isActive;
 }
 
-s32 func_020c1848(void) {
+BOOL IsBlockP2pParent(void) {
     return GetWirelessLinkState() == WIRELESS_LINK_PARENT;
 }
 
-s32 func_020c1824(void) {
+BOOL IsBlockP2pChild(void) {
     return GetWirelessLinkState() == WIRELESS_LINK_CHILD;
 }
 
-s32 func_020c17a8(void) {
-    struct BlockP2pWork *v1;
-    s32 v2;
+BOOL StartBlockP2pTransfer(void) {
+    struct BlockP2pWork *work;
+    s32 isStarted;
 
     if (IsWirelessLinkConnected() == 0) {
-        return 0;
+        return FALSE;
     }
-    v1 = data_02156ec0;
-    if (v1->mRequestState != 0) {
-        return 0;
+    work = gBlockP2p;
+    if (work->mRequestState != BLOCK_BT_READY) {
+        return FALSE;
     }
-    if (TryRequestBlockCount(v1->mTargetMask, (u32) func_020c1028) != 0) {
-        v2 = 1;
-        data_02156ec0->mRequestState = v2;
+    if (TryRequestBlockCount(work->mTargetMask, (u32) ReceiveBlockP2pMessage) != 0) {
+        isStarted = 1;
+        gBlockP2p->mRequestState = isStarted;
     } else {
-        v2 = 0;
+        isStarted = FALSE;
     }
-    return v2;
+    return isStarted;
 }
 
-s32 func_020c1794(void) {
-    return data_02156ec0->mReceiveDone;
+// True once the block of the other side has arrived.
+BOOL IsBlockP2pReceiveDone(void) {
+    return gBlockP2p->mReceiveDone;
 }
 
-s32 func_020c1780(void) {
-    return data_02156ec0->mSendDone;
+// True once the send of our block is done.
+BOOL IsBlockP2pSendDone(void) {
+    return gBlockP2p->mSendDone;
 }
 
-s32 func_020c1750(void) {
-    struct BlockP2pWork *v1;
+BOOL IsBlockP2pTransferDone(void) {
+    struct BlockP2pWork *work;
 
-    v1 = data_02156ec0;
-    if (v1->mSendDone == 1 && v1->mReceiveDone == 1) {
-        return 1;
+    work = gBlockP2p;
+    if (work->mSendDone == TRUE && work->mReceiveDone == TRUE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020c16b0(s32 a0, u8 *a1, s32 a2) {
-    s32 v1;
+// Passes a packet to the block transfer of the parent or the child.
+void ReceiveBlockP2pData(s32 aid, u8 *data, s32 size) {
+    s32 linkState;
 
-    v1 = GetWirelessLinkState();
-    if (v1 == WIRELESS_LINK_PARENT) {
-        if (a1 == 0) {
-            data_02156ecc[a0] = 0;
+    linkState = GetWirelessLinkState();
+    if (linkState == WIRELESS_LINK_PARENT) {
+        if (data == NULL) {
+            gBlockP2pPeerActive[aid] = FALSE;
             return;
         }
-        data_02156ecc[a0] = 1;
-        WBT_MpParentRecvHook(a1, a2, a0);
-    } else if (v1 == WIRELESS_LINK_CHILD) {
-        if (a1 == 0) {
-            data_02156ecc[0] = 0;
+        gBlockP2pPeerActive[aid] = TRUE;
+        WBT_MpParentRecvHook(data, size, aid);
+    } else if (linkState == WIRELESS_LINK_CHILD) {
+        if (data == NULL) {
+            gBlockP2pPeerActive[0] = FALSE;
             return;
         }
-        data_02156ecc[0] = 1;
-        WBT_MpChildRecvHook(a1, a2);
+        gBlockP2pPeerActive[0] = TRUE;
+        WBT_MpChildRecvHook(data, size);
     }
 }
 
-static inline void func_020c1388_inline(s32 a0) {
-    u16 v1;
+static inline void SendBlockP2pData_inline(s32 linkState) {
+    u16 size;
 
-    if (a0 == WIRELESS_LINK_PARENT) {
-        v1 = WBT_MpParentSendHook(data_02156ec0->mSendBuffer, 0x200);
-        SendWirelessParentData(data_02156ec0->mSendBuffer, v1);
-    } else if (a0 == WIRELESS_LINK_CHILD) {
-        v1 = WBT_MpChildSendHook(data_02156ec0->mSendBuffer, 0x200);
-        SendWirelessChildData(data_02156ec0->mSendBuffer, v1);
+    if (linkState == WIRELESS_LINK_PARENT) {
+        size = WBT_MpParentSendHook(gBlockP2p->mSendBuffer, BLOCK_PACKET_SIZE);
+        SendWirelessParentData(gBlockP2p->mSendBuffer, size);
+    } else if (linkState == WIRELESS_LINK_CHILD) {
+        size = WBT_MpChildSendHook(gBlockP2p->mSendBuffer, BLOCK_PACKET_SIZE);
+        SendWirelessChildData(gBlockP2p->mSendBuffer, size);
     }
 }
 
-void func_020c1388(struct Unk020c1388Z *a0) {
-    s32 v1;
+// Sets up the block transfer when the link comes up, and keeps sending.
+void ReceiveBlockP2pEvent(struct WirelessLinkEvent *event) {
+    s32 linkState;
     s32 i;
-    u16 v2;
+    u16 size;
 
-    v1 = GetWirelessLinkState();
-    switch (a0->mUnk_00) {
+    linkState = GetWirelessLinkState();
+    switch (event->mApiId) {
         case WIRELESS_API_START_PARENT:
-            if (v1 != WIRELESS_LINK_PARENT) {
+            if (linkState != WIRELESS_LINK_PARENT) {
                 return;
             }
-            WBT_InitParent(0x200, 0x200, func_020c1028);
-            data_02156ec0->mTargetMask = 2;
-            data_02156ec0->mSendDone = 0;
-            data_02156ec0->mReceiveDone = 0;
+            WBT_InitParent(BLOCK_PACKET_SIZE, BLOCK_PACKET_SIZE, ReceiveBlockP2pMessage);
+            gBlockP2p->mTargetMask = 2;
+            gBlockP2p->mSendDone = FALSE;
+            gBlockP2p->mReceiveDone = FALSE;
             for (i = 0; i < 0x10; i++) {
-                data_02156ec0->mDataBuffers[i] = 0;
+                gBlockP2p->mDataBuffers[i] = NULL;
             }
-            data_02156ec0->mDataBuffers[1] = data_02156ec0->mRecvData;
-            WBT_RegisterBlock(&data_02156ec0->mBlockInfo, 0x438, data_02140b9c, data_02156ec0->mSendData,
-                              data_02156ec0->mSendSize, 0);
-            if (a0->mUnk_08 != WIRELESS_EVENT_CONNECTED) {
+            gBlockP2p->mDataBuffers[1] = gBlockP2p->mRecvData;
+            WBT_RegisterBlock(&gBlockP2p->mBlockInfo, BLOCK_ID, gBlockUserId, gBlockP2p->mSendData,
+                              gBlockP2p->mSendSize, 0);
+            if (event->mParentState != WIRELESS_EVENT_CONNECTED) {
                 return;
             }
-            v2 = WBT_MpParentSendHook(data_02156ec0->mSendBuffer, 0x200);
-            SendWirelessParentData(data_02156ec0->mSendBuffer, v2);
+            size = WBT_MpParentSendHook(gBlockP2p->mSendBuffer, BLOCK_PACKET_SIZE);
+            SendWirelessParentData(gBlockP2p->mSendBuffer, size);
             return;
         case WIRELESS_API_START_CONNECT:
-            WBT_InitChild(func_020c1028);
-            data_02156ec0->mTargetMask = 1;
-            data_02156ec0->mSendDone = 0;
-            data_02156ec0->mReceiveDone = 0;
+            WBT_InitChild(ReceiveBlockP2pMessage);
+            gBlockP2p->mTargetMask = 1;
+            gBlockP2p->mSendDone = FALSE;
+            gBlockP2p->mReceiveDone = FALSE;
             for (i = 0; i < 0x10; i++) {
-                data_02156ec0->mDataBuffers[i] = 0;
+                gBlockP2p->mDataBuffers[i] = NULL;
             }
-            data_02156ec0->mDataBuffers[0] = data_02156ec0->mRecvData;
-            WBT_RegisterBlock(&data_02156ec0->mBlockInfo, 0x438, data_02140b9c, data_02156ec0->mSendData,
-                              data_02156ec0->mSendSize, 0);
+            gBlockP2p->mDataBuffers[0] = gBlockP2p->mRecvData;
+            WBT_RegisterBlock(&gBlockP2p->mBlockInfo, BLOCK_ID, gBlockUserId, gBlockP2p->mSendData,
+                              gBlockP2p->mSendSize, 0);
             WBT_SetOwnAid(GetWirelessLinkAid());
             return;
         case WIRELESS_API_RESET:
             CancelRequestForAids(0xffff);
             WBT_End();
-            data_02156ec0->mRequestState = 0;
+            gBlockP2p->mRequestState = BLOCK_BT_READY;
         case WIRELESS_API_START_MP:
-            if (a0->mUnk_04 != WIRELESS_EVENT_MP_START) {
+            if (event->mMpState != WIRELESS_EVENT_MP_START) {
                 return;
             }
-            func_020c1388_inline(v1);
+            SendBlockP2pData_inline(linkState);
             return;
         case WIRELESS_API_SET_MP_DATA:
-            func_020c1388_inline(v1);
+            SendBlockP2pData_inline(linkState);
             return;
     }
 }
 
-void func_020c136c(void) {
-    data_02156ec0->mPictoChatTimer = 0x3c;
+void StartPictoChatTimer(void) {
+    gBlockP2p->mPictoChatTimer = PICTOCHAT_SEEN_FRAMES;
 }
 
-void func_020c1028(Unk0206dc00E *a0) {
-    s32 v2;
-    WBTBlockInfoList *v4;
+// Requests the block list and data of the other side step by step.
+void ReceiveBlockP2pMessage(Unk0206dc00E *message) {
+    s32 aid;
+    WBTBlockInfoList *node;
 
-    v2 = WBT_AidbitmapToAid(a0->mUnk_0a);
-    switch (a0->mUnk_04) {
-        case 0xa:
-            switch (a0->mUnk_14.c.mUnk_14[0]) {
+    aid = WBT_AidbitmapToAid(message->mUnk_0a);
+    switch (message->mUnk_04) {
+        case BLOCK_EVENT_USER_BYTE:
+            switch (message->mUnk_14.c.mUnk_14[0]) {
                 case 1:
-                    data_02156ec0->mUnk_124 = 1;
+                    gBlockP2p->mUnk_124 = 1;
                     break;
                 case 2:
-                    data_02156ec0->mUnk_124 = 2;
+                    gBlockP2p->mUnk_124 = 2;
                     break;
             }
             return;
-        case 8:
-            if (a0->mUnk_14.a.mUnk_14 < 0x3e8) {
+        case BLOCK_EVENT_SEND_DONE:
+            if (message->mUnk_14.a.mUnk_14 < BLOCK_SEND_DONE_ID_MIN) {
                 return;
             }
-            data_02156ec0->mRequestState = 0;
-            data_02156ec0->mSendDone = 1;
+            gBlockP2p->mRequestState = BLOCK_BT_READY;
+            gBlockP2p->mSendDone = TRUE;
             return;
-        case 3:
+        case BLOCK_EVENT_BLOCK_COUNT:
             if (IsWirelessListedParent() != 0) {
-                data_02156ec0->mBlockCount = a0->mUnk_14.b.mUnk_14;
-                data_02156ec0->mBlockIndex = 0;
+                gBlockP2p->mBlockCount = message->mUnk_14.b.mUnk_14;
+                gBlockP2p->mBlockIndex = 0;
             }
-            if (a0->mUnk_08 != 0) {
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            if (TryRequestBlockNode(data_02156ec0->mTargetMask, 0, data_02156ec0->mNodeBuffers, (u32) func_020c1028) ==
+            if (TryRequestBlockNode(gBlockP2p->mTargetMask, 0, gBlockP2p->mNodeBuffers, (u32) ReceiveBlockP2pMessage) ==
                 0) {
-                data_02156ec0->mRequestState = 2;
+                gBlockP2p->mRequestState = BLOCK_BT_ERROR;
             }
             return;
-        case 7:
-            if (a0->mUnk_08 != 0) {
+        case BLOCK_EVENT_BLOCK_NODE:
+            if (message->mUnk_08 != 0) {
                 return;
             }
             if (IsWirelessListedParent() != 0 &&
-                ReadBlockForGgid(data_02156ec0->mNodeBuffers[v2], WIRELESS_LINK_GGID, 0) == 0) {
-                data_02156ec0->mBlockIndex++;
-                if (data_02156ec0->mBlockIndex >= data_02156ec0->mBlockCount) {
-                    data_02156ec0->mRequestState = 2;
+                ReadBlockForGgid(gBlockP2p->mNodeBuffers[aid], WIRELESS_LINK_GGID, 0) == 0) {
+                gBlockP2p->mBlockIndex++;
+                if (gBlockP2p->mBlockIndex >= gBlockP2p->mBlockCount) {
+                    gBlockP2p->mRequestState = BLOCK_BT_ERROR;
                     return;
                 }
-                if (TryRequestBlockNode(data_02156ec0->mTargetMask, data_02156ec0->mBlockIndex,
-                                        data_02156ec0->mNodeBuffers, (u32) func_020c1028) == 0) {
-                    data_02156ec0->mRequestState = 2;
+                if (TryRequestBlockNode(gBlockP2p->mTargetMask, gBlockP2p->mBlockIndex, gBlockP2p->mNodeBuffers,
+                                        (u32) ReceiveBlockP2pMessage) == 0) {
+                    gBlockP2p->mRequestState = BLOCK_BT_ERROR;
                 }
                 return;
             }
-            v4 = data_02156ec0->mNodeBuffers[v2];
-            if (TryRequestBlockData(data_02156ec0->mTargetMask, v4->mUnk_00, data_02156ec0->mDataBuffers, v4->mUnk_04,
-                                    data_02156ec0->mPacketBitmaps, (u32) func_020c1028) == 0) {
-                data_02156ec0->mRequestState = 2;
+            node = gBlockP2p->mNodeBuffers[aid];
+            if (TryRequestBlockData(gBlockP2p->mTargetMask, node->mUnk_00, gBlockP2p->mDataBuffers, node->mUnk_04,
+                                    gBlockP2p->mPacketBitmaps, (u32) ReceiveBlockP2pMessage) == 0) {
+                gBlockP2p->mRequestState = BLOCK_BT_ERROR;
                 return;
             }
-            data_02156ec4 = OS_GetTick();
+            gBlockRequestTick = OS_GetTick();
             return;
-        case 5:
-            if (a0->mUnk_08 != 0) {
+        case BLOCK_EVENT_BLOCK_DATA:
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            data_02156ec0->mRequestState = 0;
-            data_02156ec0->mReceiveDone = 1;
+            gBlockP2p->mRequestState = BLOCK_BT_READY;
+            gBlockP2p->mReceiveDone = TRUE;
             return;
-        case 0xb:
-            switch (data_02156ec0->mUnk_100) {
+        case BLOCK_EVENT_BYTE_SENT:
+            switch (gBlockP2p->mUnk_100) {
                 case 1:
-                    data_02156ec0->mUnk_128 = 1;
+                    gBlockP2p->mUnk_128 = 1;
                     break;
                 case 2:
-                    data_02156ec0->mUnk_128 = 2;
+                    gBlockP2p->mUnk_128 = 2;
                     break;
             }
             return;
-        case 0x10:
-            data_02156ec0->mRequestState = 0;
+        case BLOCK_EVENT_RESET:
+            gBlockP2p->mRequestState = BLOCK_BT_READY;
             return;
         case 0:
         case 1:
@@ -365,44 +383,44 @@ void func_020c1028(Unk0206dc00E *a0) {
     }
 }
 
-u8 func_020c0f74(u8 a0) {
+u8 PrintBlockP2pParentData(u8 line) {
     s32 i;
     s32 j;
-    s32 b0;
-    s32 b4;
+    s32 first;
+    s32 second;
 
-    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(data_02156ec0->mTargetMask), &b0, &b4) != 0) {
-        a0++;
+    if (WBT_GetCurrentDownloadProgress(BLOCK_ID, WBT_AidbitmapToAid(gBlockP2p->mTargetMask), &first, &second) != 0) {
+        line++;
     }
-    a0 += 1;
+    line += 1;
     for (i = 0; i < 0x10; i++) {
-        if (data_02156ec0->mDataBuffers[i] != 0) {
+        if (gBlockP2p->mDataBuffers[i] != NULL) {
             for (j = 0; j < 0xa; j++) {
-                WBT_AidbitmapToAid(data_02156ec0->mTargetMask);
+                WBT_AidbitmapToAid(gBlockP2p->mTargetMask);
             }
-            a0++;
+            line++;
         }
     }
-    return a0;
+    return line;
 }
 
-u8 func_020c0ec0(u8 a0) {
+u8 PrintBlockP2pChildData(u8 line) {
     s32 i;
     s32 j;
-    s32 b0;
-    s32 b4;
+    s32 first;
+    s32 second;
 
-    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(data_02156ec0->mTargetMask), &b0, &b4) != 0) {
-        a0++;
+    if (WBT_GetCurrentDownloadProgress(BLOCK_ID, WBT_AidbitmapToAid(gBlockP2p->mTargetMask), &first, &second) != 0) {
+        line++;
     }
-    a0 += 2;
+    line += 2;
     for (i = 0; i < 0x10; i++) {
-        if (data_02156ec0->mDataBuffers[i] != 0) {
+        if (gBlockP2p->mDataBuffers[i] != NULL) {
             for (j = 0; j < 0xa; j++) {
-                WBT_AidbitmapToAid(data_02156ec0->mTargetMask);
+                WBT_AidbitmapToAid(gBlockP2p->mTargetMask);
             }
-            a0++;
+            line++;
         }
     }
-    return a0;
+    return line;
 }

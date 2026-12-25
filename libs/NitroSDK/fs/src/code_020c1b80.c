@@ -42,44 +42,45 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "scan_text_random.h"
 
-UserGameInfo data_02156f0c;
-const ParentParameter data_0212c5c8 = {&data_02156f0c, 0x70, {0}, 0x400058, 0,     1,  1, 0, 0, 0,
-                                       0xc8,           {0},  0,   0x200,    0x200, {0}};
+UserGameInfo gBlockGameInfo;
+const ParentParameter gBlockParentParam = {&gBlockGameInfo, 0x70,  {0}, 0x400058, 0, 1, 1, 0, 0, 0, 0xc8, {0}, 0,
+                                           0x200,           0x200, {0}};
 
-static inline u32 func_020c1b80_inline(u32 a0, u32 a1) {
-    return ((a0 + a1 - 1) / a1 + 0x1f) & ~3;
+static inline u32 ComputeBlockBitmapSize_inline(u32 size, u32 packetSize) {
+    return ((size + packetSize - 1) / packetSize + 0x1f) & ~3;
 }
 
-void func_020c1b80(void *a0, void *a1, s32 a2) {
+// Allocates the block exchange work and its buffers.
+void InitBlockP2p(void *heap, void *recvData, s32 dataSize) {
     s32 i;
-    u32 v1;
-    u32 v2;
-    u32 v3;
+    u32 bufferSize;
+    u32 largePacketBitmap;
+    u32 smallPacketBitmap;
 
-    InitWirelessLink(a0, &data_0212c5c8);
-    data_02156ec0 = HeapAlloc(a0, 0x134);
-    data_02156ec0->mRecvData = a1;
-    data_02156ec0->mRecvSize = a2;
-    data_02156ec0->mTargetMask = 1;
-    data_02156ec0->mSendData = 0;
-    data_02156ec0->mSendSize = 0;
+    InitWirelessLink(heap, &gBlockParentParam);
+    gBlockP2p = HeapAlloc(heap, 0x134);
+    gBlockP2p->mRecvData = recvData;
+    gBlockP2p->mRecvSize = dataSize;
+    gBlockP2p->mTargetMask = 1;
+    gBlockP2p->mSendData = NULL;
+    gBlockP2p->mSendSize = 0;
     for (i = 0; i < 2; i++) {
-        data_02156ec0->mDataBuffers[i] = 0;
-        data_02156ec0->mNodeBuffers[i] = HeapAlloc(a0, 0x28);
-        v1 = 0;
-        v2 = func_020c1b80_inline(data_02156ec0->mRecvSize, 0x1f2);
-        if (v2 != 0) {
-            v1 = v2;
+        gBlockP2p->mDataBuffers[i] = NULL;
+        gBlockP2p->mNodeBuffers[i] = HeapAlloc(heap, 0x28);
+        bufferSize = 0;
+        largePacketBitmap = ComputeBlockBitmapSize_inline(gBlockP2p->mRecvSize, 0x1f2);
+        if (largePacketBitmap != 0) {
+            bufferSize = largePacketBitmap;
         }
-        if (v1 < v2) {
-            v1 = v2;
+        if (bufferSize < largePacketBitmap) {
+            bufferSize = largePacketBitmap;
         }
-        v3 = func_020c1b80_inline(data_02156ec0->mRecvSize, 0x72);
-        if (v1 < v3) {
-            v1 = v3;
+        smallPacketBitmap = ComputeBlockBitmapSize_inline(gBlockP2p->mRecvSize, 0x72);
+        if (bufferSize < smallPacketBitmap) {
+            bufferSize = smallPacketBitmap;
         }
-        data_02156ec0->mPacketBitmaps[i] = HeapAlloc(a0, v1);
+        gBlockP2p->mPacketBitmaps[i] = HeapAlloc(heap, bufferSize);
     }
-    data_02156ec0->mSendBuffer = HeapAllocAligned(a0, 0x200, 0x20);
-    SetDebugMonitorCallback(0xb, func_020c1ce0);
+    gBlockP2p->mSendBuffer = HeapAllocAligned(heap, BLOCK_PACKET_SIZE, 0x20);
+    SetDebugMonitorCallback(0xb, PrintBlockP2pDebug);
 }

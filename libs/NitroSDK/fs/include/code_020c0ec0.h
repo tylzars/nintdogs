@@ -2,49 +2,56 @@
 
 #include "types.h"
 #include "code_0206dc00.h"
-struct Unk020c1388Z;
+#define BLOCK_PACKET_SIZE 0x200
+struct WirelessLinkEvent;
 struct BlockP2pWork;
 
-struct Unk020c1388Z {
-    /* 0 */ u16 mUnk_00;
+struct WirelessLinkEvent {
+    /* 0 */ u16 mApiId;
     /* 2 */ u8 pad_02[0x2];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mMpState;
     /* 6 */ u8 pad_06[0x2];
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ u16 mParentState;
 };
 
-extern u8 data_02140b9c[];
-extern struct BlockP2pWork *data_02156ec0;
-extern s64 data_02156ec4;
-extern s32 data_02156ecc[];
+extern u8 gBlockUserId[];
+extern struct BlockP2pWork *gBlockP2p;
+extern s64 gBlockRequestTick;
+extern s32 gBlockP2pPeerActive[];
 
-u8 func_020c0ec0(u8 a0);
-u8 func_020c0f74(u8 a0);
-void func_020c1028(Unk0206dc00E *a0);
-void func_020c136c(void);
-void func_020c1388(struct Unk020c1388Z *a0);
-void func_020c16b0(s32 a0, u8 *a1, s32 a2);
-s32 func_020c1750(void);
-s32 func_020c1780(void);
-s32 func_020c1794(void);
-s32 func_020c17a8(void);
-s32 func_020c1824(void);
-s32 func_020c1848(void);
-s32 func_020c186c(void);
-s32 func_020c189c(void);
-s32 func_020c1964(void);
-s32 func_020c1988(void);
-void func_020c19ac(void);
-s32 func_020c19f4(void);
-s32 func_020c1a70(void);
-void func_020c1b0c(s32 *a0, s32 a1);
+#define BLOCK_STATUS_HW_OFF 0
+#define BLOCK_STATUS_HW_ON 1
+#define BLOCK_STATUS_CONNECT 2
+#define BLOCK_STATUS_BUSY 3
+#define BLOCK_STATUS_BUSY_BT 4
+#define BLOCK_STATUS_ERROR 5
+u8 PrintBlockP2pChildData(u8 line);
+u8 PrintBlockP2pParentData(u8 line);
+void ReceiveBlockP2pMessage(Unk0206dc00E *message);
+void StartPictoChatTimer(void);
+void ReceiveBlockP2pEvent(struct WirelessLinkEvent *event);
+void ReceiveBlockP2pData(s32 aid, u8 *data, s32 size);
+BOOL IsBlockP2pTransferDone(void);
+BOOL IsBlockP2pSendDone(void);
+BOOL IsBlockP2pReceiveDone(void);
+BOOL StartBlockP2pTransfer(void);
+BOOL IsBlockP2pChild(void);
+BOOL IsBlockP2pParent(void);
+BOOL IsPictoChatTimerActive(void);
+s32 GetBlockP2pStatus(void);
+BOOL IsBlockP2pHardwareOff(void);
+BOOL IsBlockP2pHardwareOn(void);
+void UpdateBlockP2p(void);
+void StopBlockP2p(void);
+BOOL StartBlockP2p(void);
+void SetBlockP2pSendData(s32 *data, s32 size);
 void func_020c1b28(struct BlockP2pWork *a0);
-void func_020c1b3c(void);
+void ReleaseBlockP2p(void);
 
 #include "code_020be950.h"
 
 static inline s32 IsBlockP2pLinkError20_inline(void) {
-    if (func_020c189c() == 5) {
+    if (GetBlockP2pStatus() == 5) {
         switch (GetWirelessLinkError()) {
             case 0x14:
                 return 1;

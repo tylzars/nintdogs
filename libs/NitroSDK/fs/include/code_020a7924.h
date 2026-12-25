@@ -14,7 +14,7 @@ struct ItemObject;
 struct Unk020ad6fcB;
 struct Unk020b8774B;
 struct Unk020b89fc;
-struct Unk020c3b7c;
+struct PotWork;
 struct Unk020c93d4;
 struct UpAxis;
 struct NsbcaAnim;
@@ -32,10 +32,10 @@ struct Unk020ad6fcB {
     /* 18 */ s32 mUnk_18;
 };
 
-struct Unk020c3b7c {
+struct PotWork {
     /* 00 */ struct Unk0214a3d0 *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mMoney;
+    /* 08 */ s32 mPrizeTier;
 };
 
 struct UpAxis {
@@ -76,7 +76,7 @@ static inline s32 NormalizeVecUnlessTiny_inline(Vec3 *vec) {
     return NormalizeAndGetLength(vec, vec);
 }
 
-static inline struct Unk020c3b7c *GetItemPhysicsWork_inline(struct ItemObject *item) {
+static inline struct PotWork *GetItemPhysicsWork_inline(struct ItemObject *item) {
     return item->mWork;
 }
 

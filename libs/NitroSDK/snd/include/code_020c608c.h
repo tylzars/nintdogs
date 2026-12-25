@@ -3,5 +3,5 @@
 #include "types.h"
 #include "code_020723ec.h"
 
-s32 func_020c608c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3);
-s32 func_020c629c(SNDBankData *a0, s32 a1, s32 a2, SNDInstData *a3);
+BOOL WriteBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst);
+BOOL ReadBankInstData(SNDBankData *bank, s32 prgNo, s32 key, SNDInstData *inst);

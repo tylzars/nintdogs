@@ -94,12 +94,12 @@ BOOL SetInstrumentWave(s32 bankId, s32 instrument, s32 key, const struct WaveDat
     if (bank == NULL) {
         return FALSE;
     }
-    func_020c629c(bank, instrument, key, &inst);
+    ReadBankInstData(bank, instrument, key, &inst);
     inst.mType = 4;
     inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
     inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
     inst.mSimple.mWave.mFirst = (u32) wave;
-    func_020c608c(bank, instrument, key, &inst);
+    WriteBankInstData(bank, instrument, key, &inst);
     return TRUE;
 }
 

@@ -107,7 +107,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
                     control->mUnk_104 = partner->mItem;
                     break;
                 default:
-                    itemIds = func_020c260c(object);
+                    itemIds = GetItemBoxContents(object);
                     itemId = itemIds->mId;
                     control->mUnk_104.mUnk_00 = itemIds->mKind;
                     control->mUnk_104.mUnk_02 = itemId;
@@ -115,7 +115,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             }
             control->mUnk_102 = 2;
             OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, 0);
-            func_020c2648(object);
+            EmitItemBoxOpenEffects(object);
             ResetFieldItem(control);
             PlayJingleAndLowerMusic(0x1d, 0x7f);
             return;

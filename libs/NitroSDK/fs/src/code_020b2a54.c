@@ -994,7 +994,7 @@ void ComputeAgilityFollowView(struct Unk020b8774B *view, s32 dogIndex) {
         GetAgilityTouchPos(&touchPos);
         GetDogCameraTarget(dog, &dogTarget);
         VEC_Subtract(&touchPos, &dogTarget, &toTouch);
-        func_020c2c3c(&toTouch, 0x1e000);
+        ClampVecLength(&toTouch, 0x1e000);
         AddScaledVec3(0x800, &toTouch, &dogTarget, &view->mUnk_0c);
     } else {
         view->mUnk_0c = ((struct Unkov006_0215e870 *) GetMapToolEntry(0, 0))->mUnk_08;

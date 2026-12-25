@@ -10,13 +10,13 @@ struct Unk020b89fc;
 struct WalkCamera;
 struct ItemObject;
 struct ItemPickEntry;
-struct Unk02159ea8B;
+struct WalkRun;
 
-struct Unk02140bbc {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct DiscCameraTimers {
+    /* 0 */ s32 mItemShotTimer;
+    /* 4 */ s32 mSignalShotTimer;
+    /* 8 */ s32 mCatchShotTimer;
+    /* c */ s32 mHighShotTimer;
 };
 
 struct ItemPickEntry {
@@ -25,15 +25,15 @@ struct ItemPickEntry {
     /* 2 */ u8 mTiers[0x6];
 };
 
-struct Unk02159ea8B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s16 mUnk_04;
+struct WalkRun {
+    /* 0 */ s16 mIsFirstPass;
+    /* 2 */ s16 mDogIndex;
+    /* 4 */ s16 mIsMeetDone;
 };
 
-extern const ParentParameter data_0212c5c8;
-extern UserGameInfo data_02156f0c;
-extern struct Unk02140bbc data_02140bbc;
-extern struct Unk02159ea8B *gWalkRun;
+extern const ParentParameter gBlockParentParam;
+extern UserGameInfo gBlockGameInfo;
+extern struct DiscCameraTimers gDiscCameraTimers;
+extern struct WalkRun *gWalkRun;
 
-void func_020c1b80(void *a0, void *a1, s32 a2);
+void InitBlockP2p(void *heap, void *recvData, s32 dataSize);

@@ -22,7 +22,7 @@ s32 SND_CountFreeCommand(void);
 BOOL SND_IsFinishedCommandTag(u32 tag);
 s32 SND_GetCurrentCommandTag(void);
 
-void func_020c5578(s32 a0);
+void WaitForFreeCommands(s32 count);
 
 #define SND_FIFO_TAG 7
 #define SND_PXI_PROC 1

@@ -249,7 +249,7 @@ void SetupBathForDog(s32 dogIndex, s32 shampooItemId) {
 
     gBath->mUnk_24 = dogIndex;
     dog = GetDogObject(dogIndex);
-    gBath->mUnk_28 = func_020c2b08(dog);
+    gBath->mUnk_28 = IsDogFacingLeft(dog);
     DeleteBathEmitters();
     CreateBathEmitters(dogIndex);
     gBath->mUnk_2c = GetDogStat(dog, 7);

@@ -245,9 +245,9 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     zeroRef->y = 0;
     zeroRef->z = 0;
     ShowItem(item);
-    work->mUnk_00 = func_020c2b8c(-1);
+    work->mUnk_00 = GetNextDogIndex(-1);
     dog = GetDogObject(work->mUnk_00);
-    work->mUnk_04 = func_020c2b08(dog);
+    work->mUnk_04 = IsDogFacingLeft(dog);
     dogSize = GetDogScale(dog);
     scale = gBrushScale;
     itemScale = MUL_FIXED12_ROUNDED(dogSize, scale);
@@ -328,34 +328,34 @@ void SetBrushItemRot(struct ItemObject *item) {
         axis.y = 0;
         axis.z = 0;
         GetCameraFacingMtx(item, &item->mMotion.mRotation);
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
         if (work->mUnk_04 != 0) {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;
-            func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
+            RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
         } else {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;
-            func_020c2be8(&item->mMotion.mRotation, &axis, 0xd555);
+            RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xd555);
         }
     } else if (kind == 0x3e) {
         axis.x = 0x1000;
         axis.y = 0;
         axis.z = 0;
         GetCameraFacingMtx(item, &item->mMotion.mRotation);
-        func_020c2be8(&item->mMotion.mRotation, &axis, 0x2aab);
+        RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
         if (work->mUnk_04 != 0) {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;
-            func_020c2be8(&item->mMotion.mRotation, &axis, 0xeaab);
+            RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0xeaab);
         } else {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;
-            func_020c2be8(&item->mMotion.mRotation, &axis, 0x1555);
+            RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x1555);
         }
     }
 }

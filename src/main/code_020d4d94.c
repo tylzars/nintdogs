@@ -83,7 +83,7 @@ void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
     exchange->mCancelRequested = FALSE;
     exchange->mData = NULL;
     exchange->mSize = 0;
-    func_020c1b80(heap, receiveBuffer, size);
+    InitBlockP2p(heap, receiveBuffer, size);
     gBlockExchange = exchange;
 }
 
@@ -98,34 +98,34 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
     s32 isCancelled;
 
     interrupts = OS_DisableInterrupts();
-    isBothReady = func_020c1750();
-    isOneReady = func_020c1794();
+    isBothReady = IsBlockP2pTransferDone();
+    isOneReady = IsBlockP2pReceiveDone();
     shouldRestart = IsBlockP2pLinkError20_inline();
     OS_RestoreInterrupts(interrupts);
     step = exchange->mStep;
     switch (step) {
         case 1:
-            if (func_020c1988() != 0) {
+            if (IsBlockP2pHardwareOn() != 0) {
                 func_020c1b28(NULL);
-                func_020c1b0c(exchange->mData, exchange->mSize);
+                SetBlockP2pSendData(exchange->mData, exchange->mSize);
                 exchange->mStep = 2;
             }
             break;
         case 2:
-            if (func_020c1a70() != 0) {
+            if (StartBlockP2p() != 0) {
                 exchange->mStep = 3;
             }
             break;
         case 3:
             isReady = 0;
-            if (func_020c1848() != 0) {
-                if (func_020c1780() != 0) {
+            if (IsBlockP2pParent() != 0) {
+                if (IsBlockP2pSendDone() != 0) {
                     isReady = 1;
                 }
-            } else if (func_020c1824() != 0) {
+            } else if (IsBlockP2pChild() != 0) {
                 isReady = 1;
             }
-            if (isReady != 0 && func_020c17a8() != 0) {
+            if (isReady != 0 && StartBlockP2pTransfer() != 0) {
                 exchange->mStep = 4;
             }
             break;
@@ -141,7 +141,7 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
         case 5:
             exchange->mState = BLOCK_EXCHANGE_STATE_TRANSFERRED;
             exchange->mCompleted = TRUE;
-            func_020c19f4();
+            StopBlockP2p();
             break;
     }
     endStep = exchange->mStep;
@@ -156,7 +156,7 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
     if (shouldRestart == 0) {
         return isCancelled;
     }
-    func_020c19f4();
+    StopBlockP2p();
     exchange->mStep = 2;
     return 2;
 }
@@ -183,25 +183,25 @@ void UpdateBlockExchange(void) {
             UpdateBlockExchangeTransfer(exchange);
             break;
         case BLOCK_EXCHANGE_STATE_TRANSFERRED:
-            if (func_020c189c() == 1) {
+            if (GetBlockP2pStatus() == BLOCK_STATUS_HW_ON) {
                 StopWirelessLink();
                 exchange->mState = BLOCK_EXCHANGE_STATE_DONE;
             } else if (IsBlockP2pLinkError20_inline() != 0) {
-                func_020c19f4();
+                StopBlockP2p();
             }
             break;
     }
-    if (!func_020c0ab8()) {
+    if (!IsPictoChatScanStopped()) {
         return;
     }
-    func_020c19ac();
+    UpdateBlockP2p();
 }
 
 void ReleaseBlockExchange(void) {
     if (gBlockExchange == NULL) {
         return;
     }
-    func_020c1b3c();
+    ReleaseBlockP2p();
     gBlockExchange = NULL;
 }
 
@@ -274,7 +274,7 @@ void RunScreenOffLoop(void) {
     reg_GX_POWCNT &= 0xfffffdf1;
     while (keepRunning != 0) {
         PrepareDisplayFrame();
-        if ((func_020c0e08() != 0 || func_020c186c() != 0) && GetWirelessSearch() == 1) {
+        if ((IsPictoChatFound() != 0 || IsPictoChatTimerActive() != 0) && GetWirelessSearch() == 1) {
             if (signalTimer <= 0) {
                 wakeReason = 1;
                 signalTimer = 0xe10;
@@ -405,7 +405,7 @@ void UpdateSleep(void) {
             } else if (ShouldEnterSleep(gSleepState) != 0) {
                 SuspendMicInput();
                 SetSleeping();
-                sleepWay = func_020c0ab8() == 0 ? 2 : gBlockExchange != NULL ? 2 : 1;
+                sleepWay = IsPictoChatScanStopped() == 0 ? 2 : gBlockExchange != NULL ? 2 : 1;
                 switch (sleepWay) {
                     case 1:
                         PM_GoSleepMode(0x1c, 0, 0);

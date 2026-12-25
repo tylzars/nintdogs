@@ -37,130 +37,131 @@
 #include "main/code_020dbb00.h"
 #include "scan_text_random.h"
 
-s32 data_02156f7c;
+s32 gPotBreakVelocity;
 
-void func_020c3f1c(struct ItemObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    Vec3 *v6;
-    Vec3 *v7;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void EnterPotState(struct ItemObject *item) {
+    s32 state;
+    s32 rowXz;
+    s32 rowXy;
+    s32 rowYz;
+    s32 rowYy;
+    Vec3 *pAxisX;
+    Vec3 *pAxisZ;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 0:
-            HideItem(a0);
+            HideItem(item);
             return;
         case 1:
-            v2 = a0->mMotion.mRotation.mRows[0].z;
-            v3 = a0->mMotion.mRotation.mRows[0].y;
-            b0.x = a0->mMotion.mRotation.mRows[0].x;
-            b0.y = v3;
-            b0.z = v2;
-            v4 = a0->mMotion.mRotation.mRows[1].z;
-            v5 = a0->mMotion.mRotation.mRows[1].y;
-            b12.x = a0->mMotion.mRotation.mRows[1].x;
-            b12.y = v5;
-            b12.z = v4;
-            VEC_CrossProduct(&b0, &b12, &b24);
-            v6 = &b0;
-            NormalizeAndGetLength(v6, v6);
-            v7 = &b24;
-            NormalizeAndGetLength(v7, v7);
-            VEC_CrossProduct(&b24, &b0, &b12);
-            a0->mMotion.mRotation.mRows[0].x = b0.x;
-            a0->mMotion.mRotation.mRows[0].y = b0.y;
-            a0->mMotion.mRotation.mRows[0].z = b0.z;
-            a0->mMotion.mRotation.mRows[1].x = b12.x;
-            a0->mMotion.mRotation.mRows[1].y = b12.y;
-            a0->mMotion.mRotation.mRows[1].z = b12.z;
-            a0->mMotion.mRotation.mRows[2].x = b24.x;
-            a0->mMotion.mRotation.mRows[2].y = b24.y;
-            a0->mMotion.mRotation.mRows[2].z = b24.z;
+            rowXz = item->mMotion.mRotation.mRows[0].z;
+            rowXy = item->mMotion.mRotation.mRows[0].y;
+            axisX.x = item->mMotion.mRotation.mRows[0].x;
+            axisX.y = rowXy;
+            axisX.z = rowXz;
+            rowYz = item->mMotion.mRotation.mRows[1].z;
+            rowYy = item->mMotion.mRotation.mRows[1].y;
+            axisY.x = item->mMotion.mRotation.mRows[1].x;
+            axisY.y = rowYy;
+            axisY.z = rowYz;
+            VEC_CrossProduct(&axisX, &axisY, &axisZ);
+            pAxisX = &axisX;
+            NormalizeAndGetLength(pAxisX, pAxisX);
+            pAxisZ = &axisZ;
+            NormalizeAndGetLength(pAxisZ, pAxisZ);
+            VEC_CrossProduct(&axisZ, &axisX, &axisY);
+            item->mMotion.mRotation.mRows[0].x = axisX.x;
+            item->mMotion.mRotation.mRows[0].y = axisX.y;
+            item->mMotion.mRotation.mRows[0].z = axisX.z;
+            item->mMotion.mRotation.mRows[1].x = axisY.x;
+            item->mMotion.mRotation.mRows[1].y = axisY.y;
+            item->mMotion.mRotation.mRows[1].z = axisY.z;
+            item->mMotion.mRotation.mRows[2].x = axisZ.x;
+            item->mMotion.mRotation.mRows[2].y = axisZ.y;
+            item->mMotion.mRotation.mRows[2].z = axisZ.z;
             return;
         case 2:
-            func_020c4038(a0);
+            RollPotMoney(item);
             return;
         case 3:
-            a0->mStatus.mMoveLevel = 0;
+            item->mStatus.mMoveLevel = 0;
             return;
         default:
             return;
     }
 }
 
-void func_020c3f04(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0210d688 *v1 = a0->mWork;
-    BounceItemOffDog(a0, a1, v1->mUnk_00->mUnk_00[3]);
+void BouncePotOffDog(struct ItemObject *item, Vec3 *push) {
+    struct Unk0210d688 *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
 }
 
-void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
-    struct Unk020c3b7c *v1;
-    s32 v2;
-    Vec3 b8;
-    Vec3 b20;
+// A pot that falls onto the floor breaks and pays its money.
+void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation) {
+    struct PotWork *work;
+    s32 fallSpeed;
+    Vec3 effectPos;
+    Vec3 soundPos;
 
-    v1 = a0->mWork;
-    if (a0->mMotion.mVelocity.y < data_02156f7c) {
-        b8 = a0->mMotion.mPos;
-        b8.y = 0;
-        RemoveFieldItem(a0->mStatus.mKind);
-        switch (a0->mStatus.mKind) {
+    work = item->mWork;
+    if (item->mMotion.mVelocity.y < gPotBreakVelocity) {
+        effectPos = item->mMotion.mPos;
+        effectPos.y = 0;
+        RemoveFieldItem(item->mStatus.mKind);
+        switch (item->mStatus.mKind) {
             case 0x1d:
-                CreateEffectEmitter_inline(0x51, &b8);
-                CreateEffectEmitter_inline(0x50, &b8);
+                CreateEffectEmitter_inline(0x51, &effectPos);
+                CreateEffectEmitter_inline(0x50, &effectPos);
                 break;
             case 0x1e:
-                CreateEffectEmitter_inline(0x48, &b8);
-                CreateEffectEmitter_inline(0x52, &b8);
+                CreateEffectEmitter_inline(0x48, &effectPos);
+                CreateEffectEmitter_inline(0x52, &effectPos);
                 break;
             case 0x1f:
-                CreateEffectEmitter_inline(0x53, &b8);
-                CreateEffectEmitter_inline(0x54, &b8);
+                CreateEffectEmitter_inline(0x53, &effectPos);
+                CreateEffectEmitter_inline(0x54, &effectPos);
                 break;
             case 0x20:
-                CreateEffectEmitter_inline(0x55, &b8);
-                CreateEffectEmitter_inline(0x56, &b8);
+                CreateEffectEmitter_inline(0x55, &effectPos);
+                CreateEffectEmitter_inline(0x56, &effectPos);
                 break;
         }
-        switch (v1->mUnk_08) {
+        switch (work->mPrizeTier) {
             case 0:
-                CreateEffectEmitter_inline(0x79, &b8);
+                CreateEffectEmitter_inline(0x79, &effectPos);
                 break;
             case 1:
-                CreateEffectEmitter_inline(0x60, &b8);
+                CreateEffectEmitter_inline(0x60, &effectPos);
                 break;
             case 2:
-                CreateEffectEmitter_inline(0x5f, &b8);
-                CreateEffectEmitter_inline(0x5e, &b8);
+                CreateEffectEmitter_inline(0x5f, &effectPos);
+                CreateEffectEmitter_inline(0x5e, &effectPos);
                 break;
             case 3:
-                CreateEffectEmitter_inline(0x5d, &b8);
+                CreateEffectEmitter_inline(0x5d, &effectPos);
                 break;
             case 4:
-                CreateEffectEmitter_inline(0x5c, &b8);
-                CreateEffectEmitter_inline(0x5a, &b8);
+                CreateEffectEmitter_inline(0x5c, &effectPos);
+                CreateEffectEmitter_inline(0x5a, &effectPos);
                 break;
             case 5:
-                CreateEffectEmitter_inline(0x5b, &b8);
-                CreateEffectEmitter_inline(0x59, &b8);
+                CreateEffectEmitter_inline(0x5b, &effectPos);
+                CreateEffectEmitter_inline(0x59, &effectPos);
                 break;
             case 6:
-                CreateEffectEmitter_inline(0x58, &b8);
+                CreateEffectEmitter_inline(0x58, &effectPos);
                 break;
         }
-        ComputeViewPos(GetFieldCamera(), &a0->mMotion.mPos, &b20);
-        v2 = a0->mMotion.mVelocity.y;
-        PlayItemSoundValueAt(&a0->mSound, 6, v2 > 0 ? v2 : -v2, &b20);
-        PlayItemSoundVariableAt(&a0->mSound, v1->mUnk_08, &b20);
-        AddMoney(v1->mUnk_04);
-        RequestItemHide(a0);
+        ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &soundPos);
+        fallSpeed = item->mMotion.mVelocity.y;
+        PlayItemSoundValueAt(&item->mSound, 6, fallSpeed > 0 ? fallSpeed : -fallSpeed, &soundPos);
+        PlayItemSoundVariableAt(&item->mSound, work->mPrizeTier, &soundPos);
+        AddMoney(work->mMoney);
+        RequestItemHide(item);
     } else {
-        BounceAndSettleItem(a0, a1, a2, v1->mUnk_00->mUnk_00[1], v1->mUnk_00->mUnk_00[4], 0);
+        BounceAndSettleItem(item, normal, rotation, work->mUnk_00->mUnk_00[1], work->mUnk_00->mUnk_00[4], 0);
     }
 }

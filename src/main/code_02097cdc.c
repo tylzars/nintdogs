@@ -176,12 +176,12 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
                 if (info) {
                     bank = ArcGetFileAddress(info->mFileId);
                     if (bank) {
-                        func_020c629c(bank, instrument, assignKey & 0xff, &inst);
+                        ReadBankInstData(bank, instrument, assignKey & 0xff, &inst);
                         inst.mType = 4;
                         inst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
                         inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
                         inst.mSimple.mKeyAndEnvelope.mUnk_00 = assignKey;
-                        func_020c608c(bank, instrument, assignKey & 0xff, &inst);
+                        WriteBankInstData(bank, instrument, assignKey & 0xff, &inst);
                     }
                 }
                 assignKey += segmentCount;
@@ -223,12 +223,12 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
         if (info) {
             bank = ArcGetFileAddress(info->mFileId);
             if (bank) {
-                func_020c629c(bank, instrument, key & 0xff, &lastInst);
+                ReadBankInstData(bank, instrument, key & 0xff, &lastInst);
                 lastInst.mType = 4;
                 lastInst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
                 lastInst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
                 lastInst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
-                func_020c608c(bank, instrument, key & 0xff, &lastInst);
+                WriteBankInstData(bank, instrument, key & 0xff, &lastInst);
             }
         }
         key += segmentCount;

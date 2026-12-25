@@ -268,7 +268,7 @@ void RequestCameraView(s32 view, s32 dogIndex) {
                 showView = 0;
                 break;
         }
-        func_020c36b8(&camera->mDogShowCamera, showView);
+        SetDogShowCameraDogView(&camera->mDogShowCamera, showView);
     }
 }
 
@@ -289,10 +289,10 @@ void SetDogCameraViewChoice(s32 choice) {
         default:
             return;
         case 0:
-            func_020c2578(&gFieldCamera->mDogCamera, 1);
+            RequestDogCameraChoice(&gFieldCamera->mDogCamera, 1);
             return;
         case 1:
-            func_020c2578(&gFieldCamera->mDogCamera, 2);
+            RequestDogCameraChoice(&gFieldCamera->mDogCamera, 2);
             return;
     }
 }
@@ -318,10 +318,10 @@ void SetDogShowCameraState(s32 choice) {
         default:
             return;
         case 0:
-            func_020c36c0(&gFieldCamera->mDogShowCamera, 2);
+            EnterDogShowCameraState(&gFieldCamera->mDogShowCamera, DOG_SHOW_STATE_PULL_BACK);
             return;
         case 1:
-            func_020c36c0(&gFieldCamera->mDogShowCamera, 1);
+            EnterDogShowCameraState(&gFieldCamera->mDogShowCamera, DOG_SHOW_STATE_DOG_VIEW);
             return;
     }
 }
@@ -372,10 +372,10 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
                 InitAgilityCamera(&camera->mAgilityCamera, camera);
                 break;
             case FIELD_CAMERA_CONTROL_DOG_SHOW:
-                func_020c348c(&camera->mDogShowCamera, camera);
+                InitDogShowCamera(&camera->mDogShowCamera, camera);
                 break;
             case FIELD_CAMERA_CONTROL_WALK:
-                func_020c1de0(&camera->mWalkCamera, camera);
+                InitWalkCamera(&camera->mWalkCamera, camera);
                 break;
             case 0xa:
                 NopInitWalkMeetCamera(camera->mUnk_2f0, camera);
@@ -409,16 +409,16 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
             UpdateAgilityCamera(&camera->mAgilityCamera, camera);
             break;
         case FIELD_CAMERA_CONTROL_DOG_SHOW:
-            func_020c2d2c(&camera->mDogShowCamera, camera);
+            UpdateDogShowCamera(&camera->mDogShowCamera, camera);
             break;
         case FIELD_CAMERA_CONTROL_WALK:
-            func_020c1d04(&camera->mWalkCamera, camera);
+            UpdateWalkCamera(&camera->mWalkCamera, camera);
             break;
         case 0xa:
-            func_020c2ce4(camera->mUnk_2f0, camera);
+            UpdateWalkMeetCamera(camera->mUnk_2f0, camera);
             break;
         case 0xb:
-            func_020c1e3c(camera->mUnk_318, camera);
+            UpdateBathBrushCamera(camera->mUnk_318, camera);
             break;
     }
     UpdateCamera(camera);
@@ -453,16 +453,16 @@ void PrintFieldCameraDebug(void) {
             PrintAgilityCameraDebug(&camera->mAgilityCamera, 4);
             return;
         case FIELD_CAMERA_CONTROL_DOG_SHOW:
-            func_020c2d14(&camera->mDogShowCamera, 4);
+            PrintDogShowCameraDebug(&camera->mDogShowCamera, 4);
             return;
         case FIELD_CAMERA_CONTROL_WALK:
-            func_020c1cf0(&camera->mWalkCamera, 4);
+            PrintWalkCameraDebug(&camera->mWalkCamera, 4);
             return;
         case 0xa:
-            func_020c2cd0(camera->mUnk_2f0, 4);
+            PrintWalkMeetCameraDebug(camera->mUnk_2f0, 4);
             return;
         case 0xb:
-            func_020c1e28(camera->mUnk_318, 4);
+            PrintBathBrushCameraDebug(camera->mUnk_318, 4);
             return;
         case 0:
         default:

@@ -12,6 +12,15 @@
 #include "hash_digest_and_scan_match.h"
 #include "wireless_link_level_and_channels.h"
 
+#define PICTOCHAT_SCAN_OFF 0
+#define PICTOCHAT_SCAN_WAIT 1
+#define PICTOCHAT_SCAN_ON 2
+#define PICTOCHAT_RADIO_OFF 0
+#define PICTOCHAT_RADIO_ENABLED 1
+#define PICTOCHAT_RADIO_POWERED 2
+#define PICTOCHAT_SCAN_FRAMES 0x3c
+#define PICTOCHAT_SCAN_WAIT_FRAMES 0x258
+#define PICTOCHAT_FOUND_FRAMES 2
 s16 data_02156ea8;
 u16 data_02156ea4;
 u16 data_02156ea0;
@@ -21,94 +30,97 @@ s32 data_02156eac;
 s32 data_02156eb4;
 s32 data_02156eb8;
 
-s32 func_020c0e70(u8 a0) {
-    u8 v1;
+// Returns the next free text line after the block link status lines.
+s32 PrintBlockP2pStatus(u8 line) {
+    u8 nextLine;
 
-    v1 = PrintWirelessLinkStatus(a0) + 5;
+    nextLine = PrintWirelessLinkStatus(line) + 5;
     switch (GetWirelessLinkState()) {
         case WIRELESS_LINK_PARENT:
-            v1 = func_020c0f74(v1);
+            nextLine = PrintBlockP2pParentData(nextLine);
             break;
         case WIRELESS_LINK_CHILD:
-            v1 = func_020c0ec0(v1);
+            nextLine = PrintBlockP2pChildData(nextLine);
             break;
     }
-    return v1;
+    return nextLine;
 }
 
-void func_020c0e24(void) {
+void InitPictoChatScan(void) {
     ResetWirelessState();
-    data_02156eb4 = 0;
-    data_02156eb0 = 0;
+    data_02156eb4 = FALSE;
+    data_02156eb0 = FALSE;
     data_02156ea4 = 0;
     data_02156ea0 = 0;
 }
 
-s32 func_020c0e08(void) {
+BOOL IsPictoChatFound(void) {
     return data_02156ea0 != 0;
 }
 
-void func_020c0ddc(WirelessMessage *a0) {
-    if (FinishWirelessEnable(a0) != 0) {
-        data_02156eb8 = 1;
+void ReceivePictoChatScanEnableReply(WirelessMessage *reply) {
+    if (FinishWirelessEnable(reply) != 0) {
+        data_02156eb8 = PICTOCHAT_RADIO_ENABLED;
     }
 }
 
-void func_020c0db0(WirelessMessage *a0) {
-    if (FinishWirelessDisable(a0) != 0) {
-        data_02156eb0 = 1;
+void ReceivePictoChatScanDisableReply(WirelessMessage *reply) {
+    if (FinishWirelessDisable(reply) != 0) {
+        data_02156eb0 = TRUE;
     }
 }
 
-void func_020c0d08(WirelessMessage *a0) {
-    ScanParam *v1;
-    s32 v2;
-    u16 b0[1];
-    u8 b2[6];
+// Picks the next channel once the radio is on and starts a scan.
+void ReceivePictoChatScanPowerOnReply(WirelessMessage *reply) {
+    ScanParam *params;
+    s32 isStarted;
+    u16 scanBuf[1];
+    u8 powerOffBuf[6];
 
-    if (FinishWirelessPowerOn(a0) == 0) {
+    if (FinishWirelessPowerOn(reply) == 0) {
         return;
     }
     SetWirelessScanParam(data_02156ea4);
     data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
     GetWirelessScanParam()->mChannel = data_02156ea4;
-    v1 = GetWirelessScanParam();
-    v1->mMaxChannelTime = PickWirelessLongScanPeriod();
-    v2 = StartWirelessScan(func_020c0ba4, b0) != 0;
-    if (v2 != 0) {
+    params = GetWirelessScanParam();
+    params->mMaxChannelTime = PickWirelessLongScanPeriod();
+    isStarted = StartWirelessScan(ReceivePictoChatScanReply, scanBuf) != 0;
+    if (isStarted != 0) {
         return;
     }
-    PowerOffWireless(func_020c0cdc, b2);
+    PowerOffWireless(ReceivePictoChatScanPowerOffReply, powerOffBuf);
 }
 
-void func_020c0cdc(WirelessMessage *a0) {
-    if (FinishWirelessPowerOff(a0) != 0) {
-        data_02156eb8 = 1;
+void ReceivePictoChatScanPowerOffReply(WirelessMessage *reply) {
+    if (FinishWirelessPowerOff(reply) != 0) {
+        data_02156eb8 = PICTOCHAT_RADIO_ENABLED;
     }
 }
 
-void func_020c0ba4(WirelessMessage *a0) {
-    u8 b0[2];
-    u16 b2[1];
-    u16 b4[2];
+// Notes a PictoChat beacon, then scans the next channel unless the scan is to end.
+void ReceivePictoChatScanReply(WirelessMessage *reply) {
+    u8 endScanBuf[2];
+    u16 scanBuf[1];
+    u16 rescanBuf[2];
 
-    if (FinishWirelessStartScan(a0) == 0) {
+    if (FinishWirelessStartScan(reply) == 0) {
         return;
     }
     if (data_02156eb4 != 0) {
-        StopWirelessScan(func_020c0b6c, b0);
+        StopWirelessScan(ReceivePictoChatScanEndReply, endScanBuf);
         return;
     }
-    switch (a0->mReplyState) {
+    switch (reply->mReplyState) {
         case 5:
             if (IsScanGameInfoMatch(GetWirelessScanResult()) != 0) {
-                data_02156ea0 = 2;
+                data_02156ea0 = PICTOCHAT_FOUND_FRAMES;
             }
             DC_InvalidateRange(GetWirelessScanResult(), 0xc0);
             data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
             GetWirelessScanParam()->mChannel = data_02156ea4;
             GetWirelessScanParam()->mMaxChannelTime = PickWirelessLongScanPeriod();
-            if (StartWirelessScan(func_020c0ba4, b2) != 0) {
+            if (StartWirelessScan(ReceivePictoChatScanReply, scanBuf) != 0) {
                 return;
             }
             break;
@@ -116,99 +128,100 @@ void func_020c0ba4(WirelessMessage *a0) {
             data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
             GetWirelessScanParam()->mChannel = data_02156ea4;
             GetWirelessScanParam()->mMaxChannelTime = PickWirelessLongScanPeriod();
-            StartWirelessScan(func_020c0ba4, b4);
+            StartWirelessScan(ReceivePictoChatScanReply, rescanBuf);
             break;
     }
 }
 
-void func_020c0b6c(WirelessMessage *a0) {
-    u8 b0[4];
+void ReceivePictoChatScanEndReply(WirelessMessage *reply) {
+    u8 buf[4];
 
-    if (FinishWirelessStopScan(a0) == 0) {
+    if (FinishWirelessStopScan(reply) == 0) {
         return;
     }
-    PowerOffWireless(func_020c0cdc, b0);
+    PowerOffWireless(ReceivePictoChatScanPowerOffReply, buf);
 }
 
-void func_020c0b00(void) {
+void StartPictoChatScan(void) {
     ResetWirelessState();
-    data_02156eb4 = 0;
-    data_02156eb0 = 0;
+    data_02156eb4 = FALSE;
+    data_02156eb0 = FALSE;
     data_02156ea4 = 0;
     data_02156ea0 = 0;
-    data_02156ebc = 1;
-    data_02156eac = 0;
+    data_02156ebc = TRUE;
+    data_02156eac = PICTOCHAT_SCAN_OFF;
     data_02156ea8 = 0;
 }
 
-void func_020c0aec(void) {
-    data_02156ebc = 0;
+void StopPictoChatScan(void) {
+    data_02156ebc = FALSE;
 }
 
-s32 func_020c0ab8(void) {
-    if (data_02156ebc == 0 && data_02156eb8 == 0) {
-        return 1;
+BOOL IsPictoChatScanStopped(void) {
+    if (data_02156ebc == FALSE && data_02156eb8 == PICTOCHAT_RADIO_OFF) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020c089c(void) {
-    u16 b0[1];
-    u16 b2[1];
-    u8 b4[2];
-    u8 b6[2];
+// Turns the radio on and scans at intervals while a scan is asked for.
+void UpdatePictoChatScan(void) {
+    u16 finishBuf[1];
+    u16 enableBuf[1];
+    u8 disableBuf[2];
+    u8 powerOnBuf[2];
 
     switch (data_02156eac) {
-        case 0:
-            if (data_02156eb8 == 0 && data_02156ebc == 1) {
-                if (data_02156eb8 == 0 && InitWireless(2, b2) != 0) {
-                    EnableWireless(func_020c0ddc, b2);
+        case PICTOCHAT_SCAN_OFF:
+            if (data_02156eb8 == PICTOCHAT_RADIO_OFF && data_02156ebc == TRUE) {
+                if (data_02156eb8 == PICTOCHAT_RADIO_OFF && InitWireless(2, enableBuf) != 0) {
+                    EnableWireless(ReceivePictoChatScanEnableReply, enableBuf);
                 }
-                data_02156eac = 1;
+                data_02156eac = PICTOCHAT_SCAN_WAIT;
             }
             break;
-        case 1:
-            if (data_02156eb8 == 1) {
-                if (data_02156ebc == 0) {
-                    if (data_02156eb8 == 1) {
-                        DisableWireless(func_020c0db0, b4);
+        case PICTOCHAT_SCAN_WAIT:
+            if (data_02156eb8 == PICTOCHAT_RADIO_ENABLED) {
+                if (data_02156ebc == FALSE) {
+                    if (data_02156eb8 == PICTOCHAT_RADIO_ENABLED) {
+                        DisableWireless(ReceivePictoChatScanDisableReply, disableBuf);
                     }
-                    data_02156eac = 0;
+                    data_02156eac = PICTOCHAT_SCAN_OFF;
                 } else {
                     data_02156ea8--;
                     if (data_02156ea8 <= 0) {
-                        data_02156ea8 = 0x3c;
-                        if (data_02156eb8 == 1) {
-                            data_02156eb4 = 0;
-                            if (PowerOnWireless(func_020c0d08, b6) != 0) {
-                                data_02156eb8 = 2;
+                        data_02156ea8 = PICTOCHAT_SCAN_FRAMES;
+                        if (data_02156eb8 == PICTOCHAT_RADIO_ENABLED) {
+                            data_02156eb4 = FALSE;
+                            if (PowerOnWireless(ReceivePictoChatScanPowerOnReply, powerOnBuf) != 0) {
+                                data_02156eb8 = PICTOCHAT_RADIO_POWERED;
                             }
                         }
-                        data_02156eac = 2;
+                        data_02156eac = PICTOCHAT_SCAN_ON;
                     }
                 }
             }
             break;
-        case 2:
-            if (data_02156eb8 == 2) {
-                if (data_02156ebc == 0) {
-                    data_02156eac = 1;
-                    data_02156eb4 = 1;
+        case PICTOCHAT_SCAN_ON:
+            if (data_02156eb8 == PICTOCHAT_RADIO_POWERED) {
+                if (data_02156ebc == FALSE) {
+                    data_02156eac = PICTOCHAT_SCAN_WAIT;
+                    data_02156eb4 = TRUE;
                 } else {
                     data_02156ea8--;
                     if (data_02156ea8 <= 0 || data_02156ea0 != 0) {
-                        data_02156ea8 = 0x258;
-                        data_02156eb4 = 1;
-                        data_02156eac = 1;
+                        data_02156ea8 = PICTOCHAT_SCAN_WAIT_FRAMES;
+                        data_02156eb4 = TRUE;
+                        data_02156eac = PICTOCHAT_SCAN_WAIT;
                     }
                 }
             }
             break;
     }
-    if (data_02156eb0 == 1) {
-        DeinitWireless(b0);
-        data_02156eb0 = 0;
-        data_02156eb8 = 0;
+    if (data_02156eb0 == TRUE) {
+        DeinitWireless(finishBuf);
+        data_02156eb0 = FALSE;
+        data_02156eb8 = PICTOCHAT_RADIO_OFF;
     }
     if (data_02156ea0 != 0) {
         data_02156ea0--;

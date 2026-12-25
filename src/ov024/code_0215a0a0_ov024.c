@@ -43,7 +43,7 @@ void InitScanScreen(void) {
     SetDebugMonitorCallback(1, NopDebugMonitorCallback);
     SetDebugMonitorCallback(2, MeasureHeapUsage);
     SetDebugMonitorCallback(3, MeasureVramUsage);
-    func_020c0e24();
+    InitPictoChatScan();
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 1;
     displayParams.mDispMode = 1;
@@ -87,12 +87,12 @@ void UpdateScanScreen(void) {
     DrawView3d(*gScanScreenView3d);
     pressed = gKeyState.mPressed;
     if ((u16) (pressed & 1) != 0) {
-        func_020c0b00();
+        StartPictoChatScan();
     } else if ((u16) (pressed & 2) != 0) {
-        func_020c0aec();
+        StopPictoChatScan();
     }
     NopWireless();
-    if (func_020c0e08() != 0) {
+    if (IsPictoChatFound() != 0) {
         gScanFoundTimer = SCAN_FOUND_FRAMES;
     }
     timer = &gScanFoundTimer;
@@ -100,7 +100,7 @@ void UpdateScanScreen(void) {
     if (frames > 0) {
         *timer = frames - 1;
     }
-    func_020c089c(timer);
+    UpdatePictoChatScan(timer);
 }
 
 void NopScanScreenUpload(void) {}
@@ -118,12 +118,12 @@ s32 RunScanScreen(void) {
         DrawView3d(*gScanScreenView3d);
         pressed = gKeyState.mPressed;
         if ((u16) (pressed & 1) != 0) {
-            func_020c0b00();
+            StartPictoChatScan();
         } else if ((u16) (pressed & 2) != 0) {
-            func_020c0aec();
+            StopPictoChatScan();
         }
         NopWireless();
-        if (func_020c0e08() != 0) {
+        if (IsPictoChatFound() != 0) {
             gScanFoundTimer = SCAN_FOUND_FRAMES;
         }
         timer = gScanFoundTimer;
@@ -131,7 +131,7 @@ s32 RunScanScreen(void) {
             timer--;
             gScanFoundTimer = timer;
         }
-        func_020c089c(timer);
+        UpdatePictoChatScan(timer);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
             running = FALSE;
         }

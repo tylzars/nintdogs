@@ -24,13 +24,13 @@ void SetVoiceInstrument(struct VoiceClip *voice, s32 bankId, s32 instrument) {
     if (!bank) {
         return;
     }
-    func_020c629c(bank, instrument, 0x3c, &inst);
+    ReadBankInstData(bank, instrument, 0x3c, &inst);
     instPtr = &inst;
     instPtr->mType = 4;
     inst.mSimple.mWave.mFirst = (u32) voice;
     inst.mSimple.mWave.mSecond = (u32) voice >> 0x10;
     inst.mSimple.mKeyAndEnvelope.mUnk_00 = 0x3c;
-    func_020c608c(bank, instrument, 0x3c, instPtr);
+    WriteBankInstData(bank, instrument, 0x3c, instPtr);
 }
 
 static inline void SetKeyWave_inline(void *wave, s32 bankId, s32 instrument, s32 key) {
@@ -46,12 +46,12 @@ static inline void SetKeyWave_inline(void *wave, s32 bankId, s32 instrument, s32
     if (bank == NULL) {
         return;
     }
-    func_020c629c(bank, instrument, key, &inst);
+    ReadBankInstData(bank, instrument, key, &inst);
     inst.mType = 4;
     inst.mSimple.mWave.mFirst = (u32) wave & 0xffff;
     inst.mSimple.mWave.mSecond = (u32) wave >> 0x10;
     inst.mSimple.mKeyAndEnvelope.mUnk_00 = key;
-    func_020c608c(bank, instrument, key, &inst);
+    WriteBankInstData(bank, instrument, key, &inst);
 }
 
 // Cuts the recording into pieces of about equal length ending on a sign change, one wave per key.

@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_020c50d4(s32 a0, s32 a1, s32 a2);
+void SetTrackParam1a(s32 playerNo, s32 trackBitMask, s32 data);

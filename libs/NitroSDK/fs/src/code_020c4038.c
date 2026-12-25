@@ -47,111 +47,111 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-s32 data_02140c18 = -410;
-s32 data_02140c14 = 0x119a;
-struct ItemHeldParams data_02140c1c = {0, 0, 0, 1, 1, 0x4cd};
+s32 gToyBirdOffsetY = -410;
+s32 gToyBirdOffsetZ = 0x119a;
+struct ItemHeldParams gToyBirdCaughtParams = {0, 0, 0, 1, 1, 0x4cd};
 
-static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
+static inline void ResetToyBirdAnim_inline(struct Unk020c93d4 *anim) {
+    anim->mUnk_00 = 0;
+    anim->mUnk_08 = 0;
+    anim->mUnk_0c = 0;
 }
 
-void func_020c4abc(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    struct Unk020c4abc *v1;
-    struct NsbcaAnim *v2;
-    struct Unk020c93d4 *v3;
-    void *v4;
-    char b0[64];
-    char b64[64];
+void InitToyBirdItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    struct Unk020c4abc *work;
+    struct NsbcaAnim *jointAnim;
+    struct Unk020c93d4 *patternAnim;
+    void *file;
+    char jointPath[64];
+    char patternPath[64];
 
-    InitItem(a0, 0x4d);
-    a0->mEnterStateCallback = func_020c4938;
-    a0->mUpdateStateCallback = func_020c4408;
-    a0->mRemoveCallback = func_020c4ab0;
-    a0->mWork = HeapAlloc(a1, 8);
-    v1 = a0->mWork;
-    v1->mUnk_00 = GetItemPhysicsParams(0x1f);
-    ApplyItemPhysicsParams(0x1f, a0);
-    CreateModelNsbcaAnims(&a0->mModelObject, a1, 1);
-    snprintf(b0, 0x40, "%s:Tbird.nsbca", a0->mArcName);
-    v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
-    v2 = a0->mModelObject.mNsbcaAnims;
-    SetNsbcaAnim(v2, v4);
-    func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14.mUnk_00);
-    CreateModelNsbtpAnims(&a0->mModelObject, a1, 1);
-    snprintf(b64, 0x40, "%s:Tbird.nsbtp", a0->mArcName);
-    v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b64), 0);
-    v3 = a0->mModelObject.mNsbtpAnims;
-    SetMatAnim(v3, v4);
-    func_020c4abc_inline(v3);
+    InitItem(item, 0x4d);
+    item->mEnterStateCallback = EnterToyBirdState;
+    item->mUpdateStateCallback = UpdateToyBirdState;
+    item->mRemoveCallback = RemoveToyBirdItem;
+    item->mWork = HeapAlloc(heap, 8);
+    work = item->mWork;
+    work->mUnk_00 = GetItemPhysicsParams(0x1f);
+    ApplyItemPhysicsParams(0x1f, item);
+    CreateModelNsbcaAnims(&item->mModelObject, heap, 1);
+    snprintf(jointPath, 0x40, "%s:Tbird.nsbca", item->mArcName);
+    file = GetFileEntryByIndex(ArchiveFileGetAddress(jointPath), 0);
+    jointAnim = item->mModelObject.mNsbcaAnims;
+    SetNsbcaAnim(jointAnim, file);
+    ResetToyBirdAnim_inline((struct Unk020c93d4 *) &jointAnim->mUnk_14.mUnk_00);
+    CreateModelNsbtpAnims(&item->mModelObject, heap, 1);
+    snprintf(patternPath, 0x40, "%s:Tbird.nsbtp", item->mArcName);
+    file = GetFileEntryByIndex(ArchiveFileGetAddress(patternPath), 0);
+    patternAnim = item->mModelObject.mNsbtpAnims;
+    SetMatAnim(patternAnim, file);
+    ResetToyBirdAnim_inline(patternAnim);
 }
 
-void func_020c4ab0(struct ItemObject *a0) {
-    HideItem(a0);
+void RemoveToyBirdItem(struct ItemObject *item) {
+    HideItem(item);
 }
 
-void func_020c4938(struct ItemObject *a0) {
-    struct ItemObject *v1 = a0;
-    struct Unk020c93d4 *v2;
-    struct Unk020c4abc *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    struct NsbcaAnim *v8;
+void EnterToyBirdState(struct ItemObject *ptr) {
+    struct ItemObject *item = ptr;
+    struct Unk020c93d4 *patternAnim;
+    struct Unk020c4abc *work;
+    s32 rowXz;
+    s32 rowXy;
+    s32 rowYz;
+    s32 rowYy;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
+    struct NsbcaAnim *jointAnim;
 
-    switch (v1->mStatus.mState) {
+    switch (item->mStatus.mState) {
         case 0:
-            HideItem(a0);
+            HideItem(ptr);
             return;
         case 2:
-            ShowItem(a0);
-            v2 = v1->mModelObject.mNsbtpAnims;
-            v8 = v1->mModelObject.mNsbcaAnims;
-            v8->mUnk_14.mFrameIndex = 0;
-            v2->mUnk_0c = 0;
+            ShowItem(ptr);
+            patternAnim = item->mModelObject.mNsbtpAnims;
+            jointAnim = item->mModelObject.mNsbcaAnims;
+            jointAnim->mUnk_14.mFrameIndex = 0;
+            patternAnim->mUnk_0c = 0;
             return;
         case 3:
-            v3 = v1->mWork;
-            v1->mStatus.mMoveLevel = 0;
-            v2 = v1->mModelObject.mNsbtpAnims;
-            v8 = v1->mModelObject.mNsbcaAnims;
-            v8->mUnk_14.mFrameIndex = 0x1000;
-            v2->mUnk_0c = 0x1000;
-            v3->mUnk_04 = 0;
-            StartItemMicRecording(&v1->mSound);
+            work = item->mWork;
+            item->mStatus.mMoveLevel = 0;
+            patternAnim = item->mModelObject.mNsbtpAnims;
+            jointAnim = item->mModelObject.mNsbcaAnims;
+            jointAnim->mUnk_14.mFrameIndex = 0x1000;
+            patternAnim->mUnk_0c = 0x1000;
+            work->mUnk_04 = 0;
+            StartItemMicRecording(&item->mSound);
             return;
         case 1:
-            v4 = v1->mMotion.mRotation.mRows[0].z;
-            v5 = v1->mMotion.mRotation.mRows[0].y;
-            b0.x = v1->mMotion.mRotation.mRows[0].x;
-            b0.y = v5;
-            b0.z = v4;
-            v6 = v1->mMotion.mRotation.mRows[1].z;
-            v7 = v1->mMotion.mRotation.mRows[1].y;
-            b12.x = v1->mMotion.mRotation.mRows[1].x;
-            b12.y = v7;
-            b12.z = v6;
-            VEC_CrossProduct(&b0, &b12, &b24);
-            NormalizeAndGetLength(&b0, &b0);
-            NormalizeAndGetLength(&b24, &b24);
-            VEC_CrossProduct(&b24, &b0, &b12);
-            v1->mMotion.mRotation.mRows[0].x = b0.x;
-            v1->mMotion.mRotation.mRows[0].y = b0.y;
-            v1->mMotion.mRotation.mRows[0].z = b0.z;
-            v1->mMotion.mRotation.mRows[1].x = b12.x;
-            v1->mMotion.mRotation.mRows[1].y = b12.y;
-            v1->mMotion.mRotation.mRows[1].z = b12.z;
-            v1->mMotion.mRotation.mRows[2].x = b24.x;
-            v1->mMotion.mRotation.mRows[2].y = b24.y;
-            v1->mMotion.mRotation.mRows[2].z = b24.z;
+            rowXz = item->mMotion.mRotation.mRows[0].z;
+            rowXy = item->mMotion.mRotation.mRows[0].y;
+            axisX.x = item->mMotion.mRotation.mRows[0].x;
+            axisX.y = rowXy;
+            axisX.z = rowXz;
+            rowYz = item->mMotion.mRotation.mRows[1].z;
+            rowYy = item->mMotion.mRotation.mRows[1].y;
+            axisY.x = item->mMotion.mRotation.mRows[1].x;
+            axisY.y = rowYy;
+            axisY.z = rowYz;
+            VEC_CrossProduct(&axisX, &axisY, &axisZ);
+            NormalizeAndGetLength(&axisX, &axisX);
+            NormalizeAndGetLength(&axisZ, &axisZ);
+            VEC_CrossProduct(&axisZ, &axisX, &axisY);
+            item->mMotion.mRotation.mRows[0].x = axisX.x;
+            item->mMotion.mRotation.mRows[0].y = axisX.y;
+            item->mMotion.mRotation.mRows[0].z = axisX.z;
+            item->mMotion.mRotation.mRows[1].x = axisY.x;
+            item->mMotion.mRotation.mRows[1].y = axisY.y;
+            item->mMotion.mRotation.mRows[1].z = axisY.z;
+            item->mMotion.mRotation.mRows[2].x = axisZ.x;
+            item->mMotion.mRotation.mRows[2].y = axisZ.y;
+            item->mMotion.mRotation.mRows[2].z = axisZ.z;
             return;
         case 4:
-            StartItemGrip(a0);
+            StartItemGrip(ptr);
             return;
         case 5:
         case 6:
@@ -162,173 +162,175 @@ void func_020c4938(struct ItemObject *a0) {
     }
 }
 
-void func_020c4920(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0210d688 *v1 = a0->mWork;
-    BounceItemOffDog(a0, a1, v1->mUnk_00->mUnk_00[3]);
+void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push) {
+    struct Unk0210d688 *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
 }
 
-void func_020c48ec(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
-    struct Unk0214a3d0 *v1;
+void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation) {
+    struct Unk0214a3d0 *physics;
 
-    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
-    BounceAndSettleItem(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
+    physics = GetItemPhysicsWork_inline(item)->mUnk_00;
+    BounceAndSettleItem(item, normal, rotation, physics->mUnk_00[1], physics->mUnk_00[4], 0);
 }
 
-void func_020c48d0(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0214a3d0 **v1 = a0->mWork;
-    BounceItemOffWall(a0, a1, (*v1)->mUnk_00[2], 0);
+void BounceToyBirdOffWall(struct ItemObject *item, Vec3 *normal) {
+    struct Unk0214a3d0 **v1 = item->mWork;
+    BounceItemOffWall(item, normal, (*v1)->mUnk_00[2], 0);
 }
 
-void func_020c48c4(struct ItemObject *a0, s32 a1) {
-    CatchOrFreeItemOnDogTouch(a0, a1);
+void CatchOrFreeToyBird(struct ItemObject *item, s32 dogIndex) {
+    CatchOrFreeItemOnDogTouch(item, dogIndex);
 }
 
-static inline void func_020c471c_inline2(s32 a0, Vec3 *a1, Vec3 *a2) {
-    AddScaledVec3(-a0, a1, a2, a2);
+static inline void OffsetToyBirdPos_inline(s32 distance, Vec3 *axis, Vec3 *pos) {
+    AddScaledVec3(-distance, axis, pos, pos);
 }
 
-void func_020c471c(struct ItemObject *a0) {
-    struct Unk020c4abc *v1;
-    struct Unk0214a3d0 *v2;
-    s32 v5;
-    struct Unk020c93d4 *v10;
-    Vec3 b24;
-    Vec3 b36;
-    struct NsbcaAnim *v11;
+// A dragged or thrown toy bird; plays the microphone recording back once.
+void UpdateDraggedToyBird(struct ItemObject *item) {
+    struct Unk020c4abc *work;
+    struct Unk0214a3d0 *physics;
+    s32 offsetY;
+    struct Unk020c93d4 *patternAnim;
+    Vec3 axisY;
+    Vec3 axisZ;
+    struct NsbcaAnim *jointAnim;
 
-    v1 = a0->mWork;
-    v2 = v1->mUnk_00;
-    DragOrThrowItem(a0, v2->mUnk_30[6], v2->mUnk_30[7], v2->mUnk_30[8], v2->mUnk_30[9], v2->mUnk_30[10], 4);
-    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
-                (s32(*)()) func_020c48d0, func_020c48c4);
-    v5 = data_02140c18;
-    SetVec3_inline(&b24, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                   a0->mMotion.mRotation.mRows[1].z);
-    SetVec3_inline(&b36, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                   a0->mMotion.mRotation.mRows[2].z);
-    func_020c471c_inline2(v5, &b24, &a0->mMotion.mPos);
-    func_020c471c_inline2(data_02140c14, &b36, &a0->mMotion.mPos);
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0 && a0->mNextState == 3 &&
+    work = item->mWork;
+    physics = work->mUnk_00;
+    DragOrThrowItem(item, physics->mUnk_30[6], physics->mUnk_30[7], physics->mUnk_30[8], physics->mUnk_30[9],
+                    physics->mUnk_30[10], 4);
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceToyBirdOffDog, NULL,
+                BounceToyBirdOnFloor, (s32(*)()) BounceToyBirdOffWall, CatchOrFreeToyBird);
+    offsetY = gToyBirdOffsetY;
+    SetVec3_inline(&axisY, item->mMotion.mRotation.mRows[1].x, item->mMotion.mRotation.mRows[1].y,
+                   item->mMotion.mRotation.mRows[1].z);
+    SetVec3_inline(&axisZ, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
+                   item->mMotion.mRotation.mRows[2].z);
+    OffsetToyBirdPos_inline(offsetY, &axisY, &item->mMotion.mPos);
+    OffsetToyBirdPos_inline(gToyBirdOffsetZ, &axisZ, &item->mMotion.mPos);
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0 && item->mNextState == 3 &&
         IsMicWaveRecording() != 0) {
         return;
     }
-    if (v1->mUnk_04) {
+    if (work->mUnk_04) {
         return;
     }
-    v10 = a0->mModelObject.mNsbtpAnims;
-    v11 = a0->mModelObject.mNsbcaAnims;
-    v11->mUnk_14.mFrameIndex = 0;
-    v10->mUnk_0c = 0;
-    PlayItemSound(&a0->mSound, 8);
-    v1->mUnk_04 = 0x1;
-    PlayItemMicRecording(&a0->mSound);
+    patternAnim = item->mModelObject.mNsbtpAnims;
+    jointAnim = item->mModelObject.mNsbcaAnims;
+    jointAnim->mUnk_14.mFrameIndex = 0;
+    patternAnim->mUnk_0c = 0;
+    PlayItemSound(&item->mSound, 8);
+    work->mUnk_04 = 0x1;
+    PlayItemMicRecording(&item->mSound);
 }
 
-void func_020c45c0(struct ItemObject *a0) {
-    struct Unk020c4abc *v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void UpdateToyBirdFlight(struct ItemObject *item) {
+    struct Unk020c4abc *work;
+    Vec3 *pos;
+    s32 rowXz;
+    s32 rowXy;
+    s32 rowYz;
+    s32 rowYy;
+    Vec3 *pAxisX;
+    Vec3 *pAxisZ;
+    Vec3 axisX;
+    Vec3 axisY;
+    Vec3 axisZ;
 
-    v1 = a0->mWork;
-    v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
-    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    RollItem(a0, v1->mUnk_00->mUnk_30[11]);
-    v3 = a0->mMotion.mRotation.mRows[0].z;
-    v4 = a0->mMotion.mRotation.mRows[0].y;
-    b24.x = a0->mMotion.mRotation.mRows[0].x;
-    b24.y = v4;
-    b24.z = v3;
-    v5 = a0->mMotion.mRotation.mRows[1].z;
-    v6 = a0->mMotion.mRotation.mRows[1].y;
-    b36.x = a0->mMotion.mRotation.mRows[1].x;
-    b36.y = v6;
-    b36.z = v5;
-    VEC_CrossProduct(&b24, &b36, &b48);
-    v7 = &b24;
-    NormalizeAndGetLength(v7, v7);
-    v8 = &b48;
-    NormalizeAndGetLength(v8, v8);
-    VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b36.x;
-    a0->mMotion.mRotation.mRows[1].y = b36.y;
-    a0->mMotion.mRotation.mRows[1].z = b36.z;
-    a0->mMotion.mRotation.mRows[2].x = b48.x;
-    a0->mMotion.mRotation.mRows[2].y = b48.y;
-    a0->mMotion.mRotation.mRows[2].z = b48.z;
-    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
-                (s32(*)()) func_020c48d0, func_020c48c4);
+    work = item->mWork;
+    pos = &item->mMotion.mPos;
+    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    RollItem(item, work->mUnk_00->mUnk_30[11]);
+    rowXz = item->mMotion.mRotation.mRows[0].z;
+    rowXy = item->mMotion.mRotation.mRows[0].y;
+    axisX.x = item->mMotion.mRotation.mRows[0].x;
+    axisX.y = rowXy;
+    axisX.z = rowXz;
+    rowYz = item->mMotion.mRotation.mRows[1].z;
+    rowYy = item->mMotion.mRotation.mRows[1].y;
+    axisY.x = item->mMotion.mRotation.mRows[1].x;
+    axisY.y = rowYy;
+    axisY.z = rowYz;
+    VEC_CrossProduct(&axisX, &axisY, &axisZ);
+    pAxisX = &axisX;
+    NormalizeAndGetLength(pAxisX, pAxisX);
+    pAxisZ = &axisZ;
+    NormalizeAndGetLength(pAxisZ, pAxisZ);
+    VEC_CrossProduct(&axisZ, &axisX, &axisY);
+    item->mMotion.mRotation.mRows[0].x = axisX.x;
+    item->mMotion.mRotation.mRows[0].y = axisX.y;
+    item->mMotion.mRotation.mRows[0].z = axisX.z;
+    item->mMotion.mRotation.mRows[1].x = axisY.x;
+    item->mMotion.mRotation.mRows[1].y = axisY.y;
+    item->mMotion.mRotation.mRows[1].z = axisY.z;
+    item->mMotion.mRotation.mRows[2].x = axisZ.x;
+    item->mMotion.mRotation.mRows[2].y = axisZ.y;
+    item->mMotion.mRotation.mRows[2].z = axisZ.z;
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceToyBirdOffDog, NULL,
+                BounceToyBirdOnFloor, (s32(*)()) BounceToyBirdOffWall, CatchOrFreeToyBird);
 }
 
-void func_020c454c(struct ItemObject *a0) {
-    CollideItem(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_020c4920, 0, func_020c48ec,
-                (s32(*)()) func_020c48d0, func_020c48c4);
+void CollideToyBird(struct ItemObject *item) {
+    CollideItem(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceToyBirdOffDog, NULL,
+                BounceToyBirdOnFloor, (s32(*)()) BounceToyBirdOffWall, CatchOrFreeToyBird);
 }
 
-void func_020c4408(struct ItemObject *a0) {
-    s32 v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    Vec3 *v8;
-    struct ItemHeldParams *v9;
-    struct ItemHeldParams b0;
-    Vec3 b24;
-    Vec3 b36;
+void UpdateToyBirdState(struct ItemObject *item) {
+    s32 state;
+    Vec3 *pos;
+    s32 rowYz;
+    s32 offsetY;
+    s32 rowYy;
+    s32 rowZz;
+    s32 rowZy;
+    Vec3 *backPos;
+    struct ItemHeldParams *pParams;
+    struct ItemHeldParams params;
+    Vec3 axisY;
+    Vec3 axisZ;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 2:
-            HoldItemAheadOfCamera(a0);
-            v2 = &a0->mMotion.mPos;
-            v3 = a0->mMotion.mRotation.mRows[1].z;
-            v4 = data_02140c18;
-            v5 = a0->mMotion.mRotation.mRows[1].y;
-            b24.x = a0->mMotion.mRotation.mRows[1].x;
-            b24.y = v5;
-            b24.z = v3;
-            v6 = a0->mMotion.mRotation.mRows[2].z;
-            v7 = a0->mMotion.mRotation.mRows[2].y;
-            b36.x = a0->mMotion.mRotation.mRows[2].x;
-            b36.y = v7;
-            b36.z = v6;
-            AddScaledVec3(-v4, &b24, v2, v2);
-            v8 = &a0->mMotion.mPos;
-            AddScaledVec3(-data_02140c14, &b36, v8, v8);
+            HoldItemAheadOfCamera(item);
+            pos = &item->mMotion.mPos;
+            rowYz = item->mMotion.mRotation.mRows[1].z;
+            offsetY = gToyBirdOffsetY;
+            rowYy = item->mMotion.mRotation.mRows[1].y;
+            axisY.x = item->mMotion.mRotation.mRows[1].x;
+            axisY.y = rowYy;
+            axisY.z = rowYz;
+            rowZz = item->mMotion.mRotation.mRows[2].z;
+            rowZy = item->mMotion.mRotation.mRows[2].y;
+            axisZ.x = item->mMotion.mRotation.mRows[2].x;
+            axisZ.y = rowZy;
+            axisZ.z = rowZz;
+            AddScaledVec3(-offsetY, &axisY, pos, pos);
+            backPos = &item->mMotion.mPos;
+            AddScaledVec3(-gToyBirdOffsetZ, &axisZ, backPos, backPos);
             return;
         case 3:
-            func_020c471c(a0);
+            UpdateDraggedToyBird(item);
             return;
         case 1:
-            func_020c45c0(a0);
+            UpdateToyBirdFlight(item);
             return;
         case 4:
-            v9 = &b0;
-            *v9 = data_02140c1c;
-            UpdateCaughtItem(a0, func_020c454c, v9);
+            pParams = &params;
+            *pParams = gToyBirdCaughtParams;
+            UpdateCaughtItem(item, CollideToyBird, pParams);
             return;
         case 5:
-            UpdateDogHeldItem(a0, 0x1000);
+            UpdateDogHeldItem(item, 0x1000);
             return;
         case 8:
-            UpdatePenGrabbedItem(a0);
+            UpdatePenGrabbedItem(item);
             return;
         case 0:
         case 6:
@@ -338,92 +340,93 @@ void func_020c4408(struct ItemObject *a0) {
     }
 }
 
-void func_020c4394(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    struct Unk020c3b7c *v1;
+void InitPotAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    struct PotWork *work;
 
-    InitItem(a0, 0x1d);
-    a0->mEnterStateCallback = func_020c3f1c;
-    a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = NopRemovePotItem;
-    a0->mWork = HeapAlloc(a1, 0xc);
-    v1 = a0->mWork;
-    v1->mUnk_00 = GetItemPhysicsParams(0x1b);
-    ApplyItemPhysicsParams(0x1b, a0);
+    InitItem(item, 0x1d);
+    item->mEnterStateCallback = EnterPotState;
+    item->mUpdateStateCallback = UpdatePotState;
+    item->mRemoveCallback = NopRemovePotItem;
+    item->mWork = HeapAlloc(heap, 0xc);
+    work = item->mWork;
+    work->mUnk_00 = GetItemPhysicsParams(0x1b);
+    ApplyItemPhysicsParams(0x1b, item);
 }
 
-void func_020c4320(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    struct Unk020c3b7c *v1;
+void InitPotBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    struct PotWork *work;
 
-    InitItem(a0, 0x1e);
-    a0->mEnterStateCallback = func_020c3f1c;
-    a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = NopRemovePotItem;
-    a0->mWork = HeapAlloc(a1, 0xc);
-    v1 = a0->mWork;
-    v1->mUnk_00 = GetItemPhysicsParams(0x1c);
-    ApplyItemPhysicsParams(0x1c, a0);
+    InitItem(item, 0x1e);
+    item->mEnterStateCallback = EnterPotState;
+    item->mUpdateStateCallback = UpdatePotState;
+    item->mRemoveCallback = NopRemovePotItem;
+    item->mWork = HeapAlloc(heap, 0xc);
+    work = item->mWork;
+    work->mUnk_00 = GetItemPhysicsParams(0x1c);
+    ApplyItemPhysicsParams(0x1c, item);
 }
 
-void func_020c42ac(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    struct Unk020c3b7c *v1;
+void InitPotCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    struct PotWork *work;
 
-    InitItem(a0, 0x1f);
-    a0->mEnterStateCallback = func_020c3f1c;
-    a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = NopRemovePotItem;
-    a0->mWork = HeapAlloc(a1, 0xc);
-    v1 = a0->mWork;
-    v1->mUnk_00 = GetItemPhysicsParams(0x1d);
-    ApplyItemPhysicsParams(0x1d, a0);
+    InitItem(item, 0x1f);
+    item->mEnterStateCallback = EnterPotState;
+    item->mUpdateStateCallback = UpdatePotState;
+    item->mRemoveCallback = NopRemovePotItem;
+    item->mWork = HeapAlloc(heap, 0xc);
+    work = item->mWork;
+    work->mUnk_00 = GetItemPhysicsParams(0x1d);
+    ApplyItemPhysicsParams(0x1d, item);
 }
 
-void func_020c4238(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    struct Unk020c3b7c *v1;
+void InitPotDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    struct PotWork *work;
 
-    InitItem(a0, 0x20);
-    a0->mEnterStateCallback = func_020c3f1c;
-    a0->mUpdateStateCallback = func_020c38e4;
-    a0->mRemoveCallback = NopRemovePotItem;
-    a0->mWork = HeapAlloc(a1, 0xc);
-    v1 = a0->mWork;
-    v1->mUnk_00 = GetItemPhysicsParams(0x1e);
-    ApplyItemPhysicsParams(0x1e, a0);
+    InitItem(item, 0x20);
+    item->mEnterStateCallback = EnterPotState;
+    item->mUpdateStateCallback = UpdatePotState;
+    item->mRemoveCallback = NopRemovePotItem;
+    item->mWork = HeapAlloc(heap, 0xc);
+    work = item->mWork;
+    work->mUnk_00 = GetItemPhysicsParams(0x1e);
+    ApplyItemPhysicsParams(0x1e, item);
 }
 
 void NopRemovePotItem(struct ItemObject *item) {}
 
-void func_020c4038(struct ItemObject *a0) {
-    struct Unk020c3b7c *v1;
-    s16 v2;
+// Rolls how much money the pot holds; the pot kind limits the big prizes.
+void RollPotMoney(struct ItemObject *item) {
+    struct PotWork *work;
+    s16 roll;
 
-    v1 = a0->mWork;
-    ShowItem(a0);
-    v2 = OS_GetTick() % 100;
-    if (a0->mStatus.mKind == 0x20) {
-        v1->mUnk_04 = v2 * 1900 / 99 + 100;
-        v1->mUnk_08 = 1;
-    } else if (v2 >= 99 && a0->mStatus.mKind == 0x1f) {
-        v1->mUnk_04 = 1000000;
-        v1->mUnk_08 = 6;
-    } else if (v2 >= 99 && a0->mStatus.mKind == 0x1e) {
-        v1->mUnk_04 = 300000;
-        v1->mUnk_08 = 5;
-    } else if (v2 >= 95 && a0->mStatus.mKind == 0x1f) {
-        v1->mUnk_04 = (v2 - 95) * 20000 + 100000;
-        v1->mUnk_08 = 4;
-    } else if (v2 >= 90 && (u16) (s16) (a0->mStatus.mKind - 0x1e) <= 1) {
-        v1->mUnk_04 = (v2 - 90) * 5000 + 50000;
-        v1->mUnk_08 = 3;
-    } else if (v2 >= 80) {
-        v1->mUnk_04 = (v2 - 80) * 500 + 10000;
-        v1->mUnk_08 = 2;
-    } else if (v2 >= 50) {
-        v1->mUnk_04 = (v2 - 50) * 50 + 500;
-        v1->mUnk_08 = 1;
+    work = item->mWork;
+    ShowItem(item);
+    roll = OS_GetTick() % 100;
+    if (item->mStatus.mKind == 0x20) {
+        work->mMoney = roll * 1900 / 99 + 100;
+        work->mPrizeTier = 1;
+    } else if (roll >= 99 && item->mStatus.mKind == 0x1f) {
+        work->mMoney = 1000000;
+        work->mPrizeTier = 6;
+    } else if (roll >= 99 && item->mStatus.mKind == 0x1e) {
+        work->mMoney = 300000;
+        work->mPrizeTier = 5;
+    } else if (roll >= 95 && item->mStatus.mKind == 0x1f) {
+        work->mMoney = (roll - 95) * 20000 + 100000;
+        work->mPrizeTier = 4;
+    } else if (roll >= 90 && (u16) (s16) (item->mStatus.mKind - 0x1e) <= 1) {
+        work->mMoney = (roll - 90) * 5000 + 50000;
+        work->mPrizeTier = 3;
+    } else if (roll >= 80) {
+        work->mMoney = (roll - 80) * 500 + 10000;
+        work->mPrizeTier = 2;
+    } else if (roll >= 50) {
+        work->mMoney = (roll - 50) * 50 + 500;
+        work->mPrizeTier = 1;
     } else {
-        v1->mUnk_04 = v2 * 400 / 49 + 100;
-        v1->mUnk_08 = 0;
+        work->mMoney = roll * 400 / 49 + 100;
+        work->mPrizeTier = 0;
     }
-    v1->mUnk_04 /= 5;
-    SetupItemSound(&a0->mSound, a0->mStatus.mKind);
+    work->mMoney /= 5;
+    SetupItemSound(&item->mSound, item->mStatus.mKind);
 }

@@ -118,7 +118,7 @@ void EnterWalkItemState(struct ItemObject *item) {
             shownShadow->mModelObject.mModelFlags &= ~1;
             item->mMotion.mPos.x = GetRoadEdgeX();
             item->mMotion.mPos.y = gWalkItemRadii[item->mStatus.mKind - 0x72] + 0xfffffe66;
-            dog = GetDogObject(gWalkRun->mUnk_02);
+            dog = GetDogObject(gWalkRun->mDogIndex);
             if (dog != NULL) {
                 scale = GetDogBodySize(dog);
             }

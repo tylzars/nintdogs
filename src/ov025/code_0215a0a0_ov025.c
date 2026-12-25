@@ -59,7 +59,7 @@ void InitSurechigaiTest(void) {
     gSurechigaiTestSendData = HeapAlloc(heap, SURECHIGAI_TEST_DATA_SIZE);
     recvData = HeapAlloc(heap, SURECHIGAI_TEST_DATA_SIZE);
     gSurechigaiTestRecvData = recvData;
-    func_020c1b80(heap, recvData, SURECHIGAI_TEST_DATA_SIZE);
+    InitBlockP2p(heap, recvData, SURECHIGAI_TEST_DATA_SIZE);
     InitDisplaySettingsDesc(&displayParams);
     displayParams.mMainDisplayMask = 1;
     displayParams.mDispMode = 1;
@@ -98,7 +98,7 @@ void InitSurechigaiTest(void) {
 void UpdateSurechigaiTestScreen(void) {
     DrawView3d(*gSurechigaiTestView3d);
     UpdateSurechigaiTestState();
-    func_020c19ac();
+    UpdateBlockP2p();
 }
 
 void NopSurechigaiTestUpload(void) {}
@@ -114,7 +114,7 @@ s32 RunSurechigaiTest(void) {
         PrepareDisplayFrame();
         DrawView3d(*gSurechigaiTestView3d);
         UpdateSurechigaiTestState();
-        func_020c19ac();
+        UpdateBlockP2p();
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
             running = FALSE;
         }
@@ -123,7 +123,7 @@ s32 RunSurechigaiTest(void) {
     } while (running != 0);
     StartFadeToFadedNegative(0x3c);
     RunFramesUntilFaded(UpdateSurechigaiTestScreen, NopSurechigaiTestUpload);
-    func_020c1b3c();
+    ReleaseBlockP2p();
     ReleaseG3dManager();
     DisableAllBanksAndNullDisplaySettings();
     ClearDebugMonitorPointer();
@@ -145,7 +145,7 @@ void SetSurechigaiTestState(s32 state) {
             StartWirelessLink();
             return;
         case SURECHIGAI_TEST_STATE_CANCELED:
-            func_020c19f4();
+            StopBlockP2p();
             return;
         case SURECHIGAI_TEST_STATE_EXCHANGE:
             sendCount = gSurechigaiTestSendCount + 1;
@@ -155,11 +155,11 @@ void SetSurechigaiTestState(s32 state) {
             bufferAddress = (s32) gSurechigaiTestSendData;
             sprintf((char *) (bufferAddress + 0x74f5), "S%2d\n", gSurechigaiTestSendCount, bufferAddress);
             func_020c1b28(0);
-            func_020c1b0c(gSurechigaiTestSendData, SURECHIGAI_TEST_DATA_SIZE);
+            SetBlockP2pSendData(gSurechigaiTestSendData, SURECHIGAI_TEST_DATA_SIZE);
             gSurechigaiTestStep = SURECHIGAI_TEST_STEP_START;
             return;
         case SURECHIGAI_TEST_STATE_DONE:
-            func_020c19f4();
+            StopBlockP2p();
             return;
         default:
             return;
@@ -175,27 +175,27 @@ void UpdateSurechigaiTestExchange(void) {
     BOOL ready;
 
     interrupts = OS_DisableInterrupts();
-    exchangeDone = func_020c1750();
-    recvDone = func_020c1794();
+    exchangeDone = IsBlockP2pTransferDone();
+    recvDone = IsBlockP2pReceiveDone();
     needsReset = IsBlockP2pLinkError20_inline();
     OS_RestoreInterrupts(interrupts);
     step = gSurechigaiTestStep;
     switch (step) {
         case SURECHIGAI_TEST_STEP_START:
-            if (func_020c1a70() != 0) {
+            if (StartBlockP2p() != 0) {
                 gSurechigaiTestStep = SURECHIGAI_TEST_STEP_REQUEST;
             }
             break;
         case SURECHIGAI_TEST_STEP_REQUEST:
             ready = FALSE;
-            if (func_020c1848() != 0) {
-                if (func_020c1780() != 0) {
+            if (IsBlockP2pParent() != 0) {
+                if (IsBlockP2pSendDone() != 0) {
                     ready = TRUE;
                 }
-            } else if (func_020c1824() != 0) {
+            } else if (IsBlockP2pChild() != 0) {
                 ready = TRUE;
             }
-            if (ready != 0 && func_020c17a8() != 0) {
+            if (ready != 0 && StartBlockP2pTransfer() != 0) {
                 gSurechigaiTestStep = SURECHIGAI_TEST_STEP_RECEIVE;
             }
             break;
@@ -222,7 +222,7 @@ void UpdateSurechigaiTestExchange(void) {
     if (needsReset == 0) {
         return;
     }
-    func_020c19f4();
+    StopBlockP2p();
     gSurechigaiTestStep = SURECHIGAI_TEST_STEP_START;
 }
 
@@ -234,12 +234,12 @@ s32 UpdateSurechigaiTestState(void) {
     state = gSurechigaiTestState;
     switch (state) {
         case SURECHIGAI_TEST_STATE_OFF:
-            if (func_020c1964() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsBlockP2pHardwareOff() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
                 SetSurechigaiTestState(SURECHIGAI_TEST_STATE_ON);
             }
             break;
         case SURECHIGAI_TEST_STATE_ON:
-            if (func_020c1988() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsBlockP2pHardwareOn() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
                 SetSurechigaiTestState(SURECHIGAI_TEST_STATE_EXCHANGE);
             }
             break;
@@ -247,34 +247,34 @@ s32 UpdateSurechigaiTestState(void) {
             UpdateSurechigaiTestExchange();
             break;
         case SURECHIGAI_TEST_STATE_DONE:
-            if (func_020c189c() == 1) {
+            if (GetBlockP2pStatus() == BLOCK_STATUS_HW_ON) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
                     SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
                 doneNeedsReset = IsBlockP2pLinkError20_inline();
                 if (doneNeedsReset != 0) {
-                    func_020c19f4();
+                    StopBlockP2p();
                 }
             }
             break;
         case SURECHIGAI_TEST_STATE_CANCELED:
-            if (func_020c189c() == 1) {
+            if (GetBlockP2pStatus() == BLOCK_STATUS_HW_ON) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
                     SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
                 canceledNeedsReset = IsBlockP2pLinkError20_inline();
                 if (canceledNeedsReset != 0) {
-                    func_020c19f4();
+                    StopBlockP2p();
                 }
             }
             break;
     }
     if ((u16) (gKeyState.mPressed & 8) != 0) {
         gSurechigaiTestState = SURECHIGAI_TEST_STATE_CANCELED;
-        func_020c19f4();
+        StopBlockP2p();
     }
-    func_020c0e70(3);
-    return func_020c186c();
+    PrintBlockP2pStatus(3);
+    return IsPictoChatTimerActive();
 }

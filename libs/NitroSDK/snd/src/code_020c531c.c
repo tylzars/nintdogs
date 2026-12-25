@@ -30,7 +30,7 @@ extern SNDSharedWork *SNDi_SharedWork;
 SNDSharedWork sSharedWork;
 
 void SND_CommandInit(void) {
-    SNDCommand *c;
+    SNDCommand *command;
     s32 i;
 
     InitPXI();
@@ -38,10 +38,10 @@ void SND_CommandInit(void) {
     for (i = 0; i < 255; i++) {
         sCommandArray[i].mNext = &sCommandArray[i + 1];
     }
-    sCommandArray[255].mNext = 0;
+    sCommandArray[255].mNext = NULL;
     sFreeListEnd = &sCommandArray[255];
-    sReserveList = 0;
-    sReserveListEnd = 0;
+    sReserveList = NULL;
+    sReserveListEnd = NULL;
     sWaitingCommandListCount = 0;
     sWaitingCommandListQueue = 0;
     sWaitingCommandListQueueWrite = 0;
@@ -49,13 +49,13 @@ void SND_CommandInit(void) {
     sFinishedTag = 0;
     SNDi_SharedWork = &sSharedWork;
     SNDi_InitSharedWork(&sSharedWork);
-    c = SND_AllocCommand(1);
-    if (c == 0) {
+    command = SND_AllocCommand(1);
+    if (command == NULL) {
         return;
     }
-    c->mId = 29;
-    c->mArg[0] = (u32) SNDi_SharedWork;
-    SND_PushCommand(c);
+    command->mId = 29;
+    command->mArg[0] = (u32) SNDi_SharedWork;
+    SND_PushCommand(command);
     SND_FlushCommand(1);
 }
 
@@ -78,7 +78,7 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
     } else {
         if (sFinishedTag == SNDi_GetFinishedCommandTag()) {
             OS_RestoreInterrupts(enabled);
-            return 0;
+            return NULL;
         }
     }
     i = sWaitingCommandListQueue;
@@ -88,12 +88,12 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
         sWaitingCommandListQueue = 0;
     }
     tail = head;
-    if (head->mNext != 0) {
+    if (head->mNext != NULL) {
         do {
             tail = tail->mNext;
-        } while (tail->mNext != 0);
+        } while (tail->mNext != NULL);
     }
-    if (sFreeListEnd != 0) {
+    if (sFreeListEnd != NULL) {
         sFreeListEnd->mNext = head;
     } else {
         sFreeList = head;
@@ -106,26 +106,26 @@ const SNDCommand *SND_RecvCommandReply(u32 flags) {
 }
 
 SNDCommand *SND_AllocCommand(u32 flags) {
-    SNDCommand *v1;
-    SNDCommand *v2;
-    SNDCommand *v3;
+    SNDCommand *command;
+    SNDCommand *retried;
+    SNDCommand *awaited;
 
     if (OS_IsRunOnEmulator() != 0) {
-        return 0;
+        return NULL;
     }
-    v1 = AllocCommand();
-    if (v1 != 0) {
-        return v1;
+    command = AllocCommand();
+    if (command != NULL) {
+        return command;
     }
     if ((flags & 1) == 0) {
-        return 0;
+        return NULL;
     }
     if (SND_CountWaitingCommand() > 0) {
-        while (SND_RecvCommandReply(0) != 0) {
+        while (SND_RecvCommandReply(0) != NULL) {
         }
-        v2 = AllocCommand();
-        if (v2 != 0) {
-            return v2;
+        retried = AllocCommand();
+        if (retried != NULL) {
+            return retried;
         }
     } else {
         SND_FlushCommand(1);
@@ -133,9 +133,9 @@ SNDCommand *SND_AllocCommand(u32 flags) {
     RequestCommandProc();
     do {
         SND_RecvCommandReply(1);
-        v3 = AllocCommand();
-    } while (v3 == 0);
-    return v3;
+        awaited = AllocCommand();
+    } while (awaited == NULL);
+    return awaited;
 }
 
 const SNDCommand *SND_RecvCommandReply(u32 flags);
@@ -148,20 +148,20 @@ BOOL SND_IsFinishedCommandTag(u32 tag);
 void SND_PushCommand(SNDCommand *command) {
     u32 enabled = OS_DisableInterrupts();
 
-    if (sReserveListEnd == 0) {
+    if (sReserveListEnd == NULL) {
         sReserveListEnd = command;
         sReserveList = command;
     } else {
         sReserveListEnd->mNext = command;
         sReserveListEnd = command;
     }
-    command->mNext = 0;
+    command->mNext = NULL;
     OS_RestoreInterrupts(enabled);
 }
 
 BOOL SND_FlushCommand(u32 flags) {
     u32 enabled = OS_DisableInterrupts();
-    if (sReserveList == 0) {
+    if (sReserveList == NULL) {
         OS_RestoreInterrupts(enabled);
         return TRUE;
     }
@@ -194,8 +194,8 @@ BOOL SND_FlushCommand(u32 flags) {
     if (sWaitingCommandListQueueWrite > 8) {
         sWaitingCommandListQueueWrite = 0;
     }
-    sReserveList = 0;
-    sReserveListEnd = 0;
+    sReserveList = NULL;
+    sReserveListEnd = NULL;
     sWaitingCommandListCount++;
     sCurrentTag++;
     OS_RestoreInterrupts(enabled);
@@ -207,7 +207,7 @@ void SND_WaitForCommandProc(u32 tag) {
     if (SND_IsFinishedCommandTag(tag) != 0) {
         return;
     }
-    while (SND_RecvCommandReply(0) != 0) {
+    while (SND_RecvCommandReply(0) != NULL) {
     }
     if (SND_IsFinishedCommandTag(tag) != 0) {
         return;
@@ -221,17 +221,18 @@ void SND_WaitForCommandProc(u32 tag) {
     } while (SND_IsFinishedCommandTag(tag) == 0);
 }
 
-void func_020c5578(s32 a0) {
-    s32 v1;
+// Waits until at least count command records are free.
+void WaitForFreeCommands(s32 count) {
+    s32 freeCount;
 
-    v1 = SND_CountFreeCommand();
-    if (v1 >= a0) {
+    freeCount = SND_CountFreeCommand();
+    if (freeCount >= count) {
         return;
     }
-    if (v1 + SND_CountWaitingCommand() >= a0) {
+    if (freeCount + SND_CountWaitingCommand() >= count) {
         while (SND_RecvCommandReply(0)) {
         }
-        if (SND_CountFreeCommand() >= a0) {
+        if (SND_CountFreeCommand() >= count) {
             return;
         }
     } else {
@@ -240,14 +241,14 @@ void func_020c5578(s32 a0) {
     RequestCommandProc();
     do {
         SND_RecvCommandReply(1);
-    } while (SND_CountFreeCommand() < a0);
+    } while (SND_CountFreeCommand() < count);
 }
 
 s32 SND_GetCurrentCommandTag(void) {
     u32 tag;
     u32 enabled = OS_DisableInterrupts();
 
-    if (sReserveList == 0) {
+    if (sReserveList == NULL) {
         tag = sFinishedTag;
     } else {
         tag = sCurrentTag;
@@ -275,35 +276,35 @@ BOOL SND_IsFinishedCommandTag(u32 tag) {
 }
 
 s32 SND_CountFreeCommand(void) {
-    s32 v1;
-    s32 v2;
-    SNDCommand *v3;
+    s32 oldIrq;
+    s32 count;
+    SNDCommand *command;
 
-    v1 = OS_DisableInterrupts();
-    v2 = 0;
-    v3 = sFreeList;
-    while (v3) {
-        v3 = v3->mNext;
-        v2++;
+    oldIrq = OS_DisableInterrupts();
+    count = 0;
+    command = sFreeList;
+    while (command) {
+        command = command->mNext;
+        count++;
     }
-    OS_RestoreInterrupts(v1);
-    return v2;
+    OS_RestoreInterrupts(oldIrq);
+    return count;
 }
 
 s32 SND_CountReservedCommand(void) {
-    s32 v1;
-    s32 v2;
-    SNDCommand *v3;
+    s32 oldIrq;
+    s32 count;
+    SNDCommand *command;
 
-    v1 = OS_DisableInterrupts();
-    v2 = 0;
-    v3 = sReserveList;
-    while (v3) {
-        v3 = v3->mNext;
-        v2++;
+    oldIrq = OS_DisableInterrupts();
+    count = 0;
+    command = sReserveList;
+    while (command) {
+        command = command->mNext;
+        count++;
     }
-    OS_RestoreInterrupts(v1);
-    return v2;
+    OS_RestoreInterrupts(oldIrq);
+    return count;
 }
 
 s32 SND_CountFreeCommand(void);
@@ -353,14 +354,14 @@ SNDCommand *AllocCommand(void) {
     SNDCommand *command = sFreeList;
     SNDCommand *next;
 
-    if (command == 0) {
+    if (command == NULL) {
         OS_RestoreInterrupts(enabled);
-        return 0;
+        return NULL;
     }
     next = command->mNext;
     sFreeList = next;
-    if (next == 0) {
-        sFreeListEnd = 0;
+    if (next == NULL) {
+        sFreeListEnd = NULL;
     }
     OS_RestoreInterrupts(enabled);
     return command;

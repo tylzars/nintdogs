@@ -51,7 +51,7 @@
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02164b18.h"
 
-struct Unk02159ea8B *gWalkRun;
+struct WalkRun *gWalkRun;
 
 #define NET_PLAY_WORK_RUNNING 0xe00
 void UpdateWalkReturnFieldState(struct Unk0203b934_108 *control) {
@@ -89,7 +89,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
     s32 returnValue;
     s32 running;
     void *heap;
-    struct Unk02159ea8B *walkRun;
+    struct WalkRun *walkRun;
     void *task;
     u32 exitCode;
     u8 taskWork[32];
@@ -99,9 +99,9 @@ s32 RunWalk(struct DogSelectArgs *args) {
     running = 1;
     heap = GetHeap(GetCurrentHeapCall());
     walkRun = HeapAlloc(heap, 0x2324);
-    walkRun->mUnk_00 = running;
-    walkRun->mUnk_02 = dogIndex;
-    walkRun->mUnk_04 = 0;
+    walkRun->mIsFirstPass = running;
+    walkRun->mDogIndex = dogIndex;
+    walkRun->mIsMeetDone = 0;
     gWalkRun = walkRun;
     CreateWalkData(heap);
     ResetNpcMessages();
@@ -111,8 +111,8 @@ s32 RunWalk(struct DogSelectArgs *args) {
         SetupWalkField(args->mDogIndex);
         InitHeapCall(task, RunField);
         exitCode = RunHeapCall(task, NULL);
-        gWalkRun->mUnk_00 = 0;
-        gWalkRun->mUnk_04 = 0;
+        gWalkRun->mIsFirstPass = 0;
+        gWalkRun->mIsMeetDone = 0;
         switch (exitCode) {
             case 1:
                 running = 0;
@@ -135,7 +135,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 SetupWalkMeetField(args->mDogIndex);
                 InitHeapCall(task, RunField);
                 RunHeapCall(task, NULL);
-                gWalkRun->mUnk_04 = (s16) 1;
+                gWalkRun->mIsMeetDone = (s16) 1;
                 break;
             case 0x12:
                 RunOverlayEntry(0x15, (void *) 1);

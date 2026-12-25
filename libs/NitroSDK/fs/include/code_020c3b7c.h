@@ -8,6 +8,6 @@
 
 struct ItemObject;
 struct Unk020b114cB;
-void func_020c3f04(struct ItemObject *a0, Vec3 *a1);
-void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2);
-void func_020c3f1c(struct ItemObject *a0);
+void BouncePotOffDog(struct ItemObject *item, Vec3 *push);
+void CollidePotOnFloor(struct ItemObject *item, Vec3 *normal, struct Unk020b114cB *rotation);
+void EnterPotState(struct ItemObject *item);

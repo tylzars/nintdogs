@@ -1,6 +1,6 @@
 #include "code_020c50d4.h"
 #include "sound_command_requests.h"
 
-void func_020c50d4(s32 a0, s32 a1, s32 a2) {
-    SNDi_SetTrackParam(a0, a1, 0x1a, a2, 1);
+void SetTrackParam1a(s32 playerNo, s32 trackBitMask, s32 data) {
+    SNDi_SetTrackParam(playerNo, trackBitMask, 0x1a, data, 1);
 }
