@@ -1,14 +1,14 @@
 #include "main/code_020e5984.h"
-#include "code_020033f8.h"
-#include "main/code_020d2aa8.h"
+#include "System/game_heap_helpers.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_frame_loop.h"
 #include "Field/field_state_entry.h"
 #include "main/code_0210a4f4.h"
 #include "Menu/message_window_slides.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Field/field_state_control.h"
 #include "House/bath_field_states.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 struct WalkRun *gWalkRun;
 

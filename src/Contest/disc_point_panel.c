@@ -3,7 +3,7 @@
 #include "Contest/disc_point_panel_load.h"
 #include "Graphics/cell_state_and_picking.h"
 #include "Field/field_loading.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Field/field_mode_work.h"
 #include "Field/field_info_states.h"
 

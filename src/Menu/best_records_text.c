@@ -1,6 +1,6 @@
 #include "Menu/best_records_text.h"
 #include "frame_heap_state_record.h"
-#include "main/code_020c6858.h"
+#include "System/game_file_loading.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "Save/save_time_stamps.h"

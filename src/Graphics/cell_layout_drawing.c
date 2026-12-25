@@ -1,6 +1,6 @@
 #include "Graphics/cell_layout_drawing.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
+#include "System/clock_and_touch.h"
+#include "System/debug_monitor.h"
 #include "Graphics/oam_cell_loading.h"
 #include "layout_label_position.h"
 #include "Graphics/cell_state_and_picking.h"

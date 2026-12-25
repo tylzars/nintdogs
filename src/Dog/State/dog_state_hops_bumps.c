@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_hops_bumps.h"
 #include "Dog/State/dog_state_piano_queue.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Enter/dog_enter_pair_action.h"
 #include "Dog/Choice/dog_touch_state_choice.h"
 #include "Dog/dog_particle_emitters.h"

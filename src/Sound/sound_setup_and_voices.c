@@ -1,6 +1,6 @@
 #include "Sound/sound_setup_and_voices.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
+#include "System/game_heap_helpers.h"
+#include "System/clock_and_touch.h"
 #include "group_sequence_load_wrappers.h"
 #include "Sound/sound_effect_players.h"
 #include "Dog/dog_sound_reactions.h"

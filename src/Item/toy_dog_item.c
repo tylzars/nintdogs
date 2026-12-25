@@ -1,6 +1,6 @@
 #include "Item/toy_dog_item.h"
 #include "resource_name_lookup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "bounded_string_print.h"
 #include "vector_add_subtract_dot.h"
 #include "Item/item_update_and_draw.h"

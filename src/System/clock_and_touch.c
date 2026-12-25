@@ -1,5 +1,5 @@
-#include "code_02006fd8.h"
-#include "code_020033f8.h"
+#include "System/clock_and_touch.h"
+#include "System/game_heap_helpers.h"
 #include "touch_calibrated_result_read.h"
 #include "touch_calibration_set.h"
 #include "touch_calibration_from_user_settings.h"

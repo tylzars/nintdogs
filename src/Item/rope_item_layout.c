@@ -4,7 +4,7 @@
 #include "Item/item_update_and_draw.h"
 #include "Item/item_object_init.h"
 #include "Item/held_item_motion.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Field/field_state_control.h"
 #include "Item/rope_segment_joints.h"
 #include "global_camera_base_transform.h"

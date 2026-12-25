@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c6858.h"
+#include "System/game_file_loading.h"
 
 #define HOTEL_ACTION_SWAP 0
 #define HOTEL_ACTION_BOARD 1

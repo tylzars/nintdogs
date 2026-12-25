@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_roll_over.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogRefuseRightHeadShakeBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_AOML_A;

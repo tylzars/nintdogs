@@ -3,7 +3,7 @@
 #include "vector_length_and_normalize.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "DogCamera/camera_orbit.h"
 #include "Item/item_object_init.h"
 

@@ -1,4 +1,4 @@
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Camera/field_camera_creation.h"
 #include "Item/loaded_item_setup.h"
 #include "Item/item_update_and_draw.h"

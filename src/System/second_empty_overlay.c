@@ -1,4 +1,4 @@
-#include "ov017/code_0215a0a0_ov017.h"
+#include "System/second_empty_overlay.h"
 
 s32 NopOverlayEntry17(void) {
     return 0;

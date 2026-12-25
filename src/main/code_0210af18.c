@@ -3,7 +3,7 @@
 #include "Input/key_state_and_streams.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "main/code_020ed0ac.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/message_window_slides.h"

@@ -1,6 +1,6 @@
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/worn_accessories.h"
 #include "Dog/State/dog_state_piano_queue.h"
 #include "vector_cross_product.h"

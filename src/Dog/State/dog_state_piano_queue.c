@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_piano_queue.h"
 #include "registers.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"
 #include "Dog/dog_particle_emitters.h"

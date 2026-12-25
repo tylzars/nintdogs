@@ -4,7 +4,7 @@
 #include "vector_add_subtract_dot.h"
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_idle_modes.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 
 #define CAMERA_PULL_BACK_REQUESTED (-1)
 #define CAMERA_PULL_BACK_OFF (-2)

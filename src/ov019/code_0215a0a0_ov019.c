@@ -1,6 +1,6 @@
 #include "ov019/code_0215a0a0_ov019.h"
 #include "Input/key_state_and_streams.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Graphics/oam_cell_loading.h"
 #include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
@@ -10,7 +10,7 @@
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "ov019/code_0215aa54.h"
 #include "sin_cos_table.h"
 

@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_spot_bring.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "vector_add_subtract_dot.h"
 #include "Dog/Choice/dog_partner_state_choice.h"
 #include "Sound/music_and_jingles.h"
@@ -10,7 +10,7 @@
 #include "global_camera_base_transform.h"
 #include "Sound/sound_effect_players.h"
 #include "Item/item_object_init.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
 

@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_handstand_turns.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/State/dog_state_head_shake.h"
 #include "Dog/dog_face_and_focus.h"
 #include "registers.h"

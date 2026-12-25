@@ -1,5 +1,5 @@
 #include "ov007/code_0215da98.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "bounded_string_print.h"
 #include "character_data_unpack.h"
 #include "palette_block_lookup.h"

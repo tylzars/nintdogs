@@ -3,7 +3,7 @@
 #include "vector_add_subtract_dot.h"
 #include "Item/item_collision.h"
 #include "Item/item_body_push.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/car_grab_stub.h"
 #include "Item/car_item.h"
 #include "Item/item_object_init.h"

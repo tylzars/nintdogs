@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_view_gait.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogToViewSpotPickGait(struct DogObject *dog) {
     SetDogToViewSpotByConditionLevel_inline(dog);

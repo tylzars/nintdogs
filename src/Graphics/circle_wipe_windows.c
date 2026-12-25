@@ -1,5 +1,5 @@
 #include "Graphics/circle_wipe_windows.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "fixed_divide_and_square_root.h"
 #include "color_blend_and_background_affine.h"
 #include "registers.h"

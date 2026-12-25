@@ -1,5 +1,5 @@
 #include "Dog/Enter/dog_enter_lesson_learned.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Dog/Enter/dog_enter_turning_unlearned.h"
 
 void EnterDogWaitAfterLearning(struct DogObject *dog) {

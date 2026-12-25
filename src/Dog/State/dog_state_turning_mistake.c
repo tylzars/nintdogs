@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_turning_mistake.h"
 #include "Dog/State/dog_state_turning_lesson.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline void SetDogLessonTrickAction_inline(struct DogObject *dog) {
     struct Trick *trick;

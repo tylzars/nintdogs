@@ -1,5 +1,5 @@
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
+#include "System/clock_and_touch.h"
+#include "System/debug_monitor.h"
 #include "Graphics/oam_cell_loading.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

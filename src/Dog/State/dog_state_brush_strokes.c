@@ -1,11 +1,11 @@
 #include "Dog/State/dog_state_brush_strokes.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_shower_touch_track.h"
 #include "Dog/State/dog_state_brush_sit.h"
 #include "Dog/Choice/dog_brush_state_choice.h"
 #include "Item/brush_item.h"
 #include "Camera/field_camera_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Dog/State/dog_state_idle_anims.h"
 
 void UpdateDogBrushSitLeftCToSitLeft(struct DogObject *dog) {

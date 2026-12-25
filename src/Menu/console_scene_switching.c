@@ -1,6 +1,6 @@
 #include "Menu/console_scene_switching.h"
-#include "code_020033f8.h"
-#include "code_0200658c.h"
+#include "System/game_heap_helpers.h"
+#include "System/debug_monitor.h"
 #include "Save/owner_profile_settings.h"
 #include "main/code_020f18dc.h"
 #include "Menu/keep_item_display.h"
@@ -8,7 +8,7 @@
 #include "Graphics/cell_priority_reset.h"
 #include "vram_transfer_queue.h"
 #include "Menu/console_scene_tables.h"
-#include "main/code_02000b24.h"
+#include "System/game_main.h"
 #include "Graphics/cell_layout_drawing.h"
 #include "Menu/dog_select_scene.h"
 

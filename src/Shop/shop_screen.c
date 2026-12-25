@@ -1,9 +1,9 @@
 #include "Shop/shop_screen.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
-#include "code_020039b8.h"
-#include "code_02006fd8.h"
+#include "System/frame_loop_and_fading.h"
+#include "System/clock_and_touch.h"
 #include "Graphics/circle_wipe_windows.h"
 #include "Graphics/vram_upload_queue.h"
 #include "vector_add_subtract_dot.h"
@@ -22,7 +22,7 @@
 #include "registers.h"
 #include "Field/field_state_control.h"
 #include "vram_bank_assign.h"
-#include "main/code_020c8c80.h"
+#include "System/system_globals_setup.h"
 #include "Graphics/oam_cell_loading.h"
 
 struct DualOamBuffers *gShopOamBuffers;

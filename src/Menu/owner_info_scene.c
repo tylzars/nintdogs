@@ -1,6 +1,6 @@
 #include "Menu/owner_info_scene.h"
-#include "code_020039b8.h"
-#include "code_0200658c.h"
+#include "System/frame_loop_and_fading.h"
+#include "System/debug_monitor.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/sound_effect_players.h"
 #include "main/code_020cba04.h"

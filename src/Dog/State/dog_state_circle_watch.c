@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_circle_watch.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "itcm/code_01ff8058.h"
-#include "code_02006fd8.h"
+#include "System/vector_matrix_math.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogCircleDog(struct DogObject *dog, struct DogObject *other, BOOL canSendEvent) {
     s32 posX;

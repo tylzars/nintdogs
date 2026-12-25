@@ -1,6 +1,6 @@
 #include "Field/time_of_day_light.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
+#include "System/game_heap_helpers.h"
+#include "System/clock_and_touch.h"
 #include "Dog/dog_archive_streaming.h"
 #include "reset_texture_matrix_translate.h"
 

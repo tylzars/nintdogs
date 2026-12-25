@@ -1,11 +1,11 @@
 #include "Graphics/model_resource_slots.h"
-#include "main/code_020c8c80.h"
-#include "code_020033f8.h"
+#include "System/system_globals_setup.h"
+#include "System/game_heap_helpers.h"
 #include "mounted_archive_unmount.h"
 #include "file_open_read_and_seek.h"
 #include "frame_heap_state_record.h"
 #include "Item/item_object_init.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 
 struct ModelLoader *gModelLoader;
 

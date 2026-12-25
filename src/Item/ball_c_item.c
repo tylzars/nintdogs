@@ -1,5 +1,5 @@
 #include "Item/ball_c_item.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "vector_add_subtract_dot.h"
 #include "Item/item_update_and_draw.h"
 #include "Item/item_object_init.h"

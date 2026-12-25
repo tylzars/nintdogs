@@ -1,11 +1,11 @@
 #include "main/code_020e8aac.h"
-#include "code_02002e40.h"
-#include "code_020033f8.h"
+#include "System/startup_and_heap_calls.h"
+#include "System/game_heap_helpers.h"
 #include "Field/field_frame_loop.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "main/code_020e5504.h"
 #include "Field/field_info_states.h"
-#include "main/code_020c8c80.h"
+#include "System/system_globals_setup.h"
 #include "Save/trick_and_item_records.h"
 
 struct NetPartnerData *gNetPartnerData;

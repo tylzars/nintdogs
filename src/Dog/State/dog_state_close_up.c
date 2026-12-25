@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_close_up.h"
 #include "Dog/dog_item_follow_walk.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_face_and_focus.h"
 #include "Dog/Choice/dog_next_state_choice.h"
 #include "registers.h"
@@ -9,7 +9,7 @@
 #include "Dog/State/dog_state_spot_bring.h"
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 enum DogAnchorOffset { DOG_ANCHOR_OFFSET_UNUSED };
 

@@ -4,7 +4,7 @@
 #include "Contest/agility_seesaw.h"
 #include "Contest/agility_double_bar_hurdle.h"
 #include "Contest/agility_tunnel_obstacle.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
 #include "Dog/State/dog_state_pose_changes.h"

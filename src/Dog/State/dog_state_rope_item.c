@@ -1,13 +1,13 @@
 #include "Dog/State/dog_state_rope_item.h"
 #include "Dog/Choice/dog_item_state_choice.h"
 #include "Dog/dog_chase_start_end.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/rope_segment_joints.h"
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "Field/field_items_and_touch.h"
 #include "Camera/field_camera_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Field/wander_box_geometry.h"
 
 void UpdateDogCatchBringRun(struct DogObject *dog) {

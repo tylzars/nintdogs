@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_roll_over.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Choice/dog_pose_end_choice.h"
 #include "registers.h"
 #include "Field/field_state_control.h"

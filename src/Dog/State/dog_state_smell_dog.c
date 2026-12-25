@@ -1,9 +1,9 @@
 #include "Dog/State/dog_state_smell_dog.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "fixed_arctangent.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "sin_cos_table.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline s16 IsOtherDogOnMinusSide_inline(struct DogObject *dog, void *other) {
     Vec3 otherPos;

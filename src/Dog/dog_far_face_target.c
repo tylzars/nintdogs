@@ -1,6 +1,6 @@
 #include "Dog/dog_far_face_target.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "global_camera_base_transform.h"
 
 // Picks a face target to one side of the dog, away from the camera.

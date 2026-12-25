@@ -2,7 +2,7 @@
 #include "Contest/agility_course_objects.h"
 #include "Contest/agility_tunnel_obstacle.h"
 #include "resource_name_lookup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "bounded_string_print.h"
@@ -10,7 +10,7 @@
 #include "vector_add_subtract_dot.h"
 #include "archive_file_address.h"
 #include "Sound/sound_effect_players.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "vector_cross_product.h"
 #include "sin_cos_table.h"
 

@@ -1,5 +1,5 @@
 #include "Graphics/brightness_fades.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/circle_wipe_windows.h"
 #include "graphics_init_and_modes.h"
 #include "registers.h"

@@ -1,14 +1,14 @@
 #include "ov010/code_0215a0a0_ov010.h"
 #include "Graphics/display_settings_setup.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Input/key_state_and_streams.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Graphics/material_animation_setup.h"
 #include "Save/dog_save_records.h"
 #include "ov010/code_0215a190.h"
 #include "ov010/code_0215b37c.h"
 #include "background_character_loading.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 void UploadSlotGraph(void) {
     DC_StoreAll();

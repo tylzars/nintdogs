@@ -1,6 +1,6 @@
 #include "Menu/shower_mode_panel.h"
 #include "Menu/analog_clock_panel.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Sound/interface_sound_effects.h"
 #include "Menu/empty_panel.h"
 #include "Menu/console_file_lookup.h"

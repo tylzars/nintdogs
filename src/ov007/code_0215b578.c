@@ -1,5 +1,5 @@
 #include "ov007/code_0215b578.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "tick_counter_timer_reservation.h"
 #include "indication_and_port_callbacks.h"
 #include "ov007/code_0215a9cc.h"

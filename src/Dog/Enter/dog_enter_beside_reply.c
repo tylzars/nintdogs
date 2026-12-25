@@ -1,5 +1,5 @@
 #include "Dog/Enter/dog_enter_beside_reply.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Dog/Enter/dog_enter_step_reply.h"
 
 void EnterDogFacingReplyKeepAway(struct DogObject *dog) {

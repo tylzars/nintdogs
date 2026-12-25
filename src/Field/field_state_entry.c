@@ -1,8 +1,8 @@
 #include "Field/field_state_entry.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Camera/field_camera_creation.h"
 #include "DogCamera/dog_camera_requests.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_item_load_request.h"
 #include "Field/field_item_menu_states.h"
 #include "main/code_020e5be4.h"
@@ -18,7 +18,7 @@
 #include "registers.h"
 #include "Menu/message_window_slides.h"
 #include "Item/item_object_manager.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 void EnterNextFieldState(struct FieldControl *control) {
     s32 prevState;

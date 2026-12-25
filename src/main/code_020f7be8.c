@@ -1,5 +1,5 @@
 #include "main/code_020f7be8.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Input/key_state_and_streams.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

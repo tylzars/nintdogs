@@ -2,7 +2,7 @@
 #include "fixed_divide_and_inverse.h"
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_control.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/State/dog_state_settle_sitting.h"
 #include "Dog/State/dog_state_paw_tapped.h"
 #include "Dog/State/dog_state_head_shake.h"

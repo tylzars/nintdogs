@@ -3,6 +3,6 @@
     .bss        start:0x0215a0c0 end:0x0215a0c0 kind:bss align:32
 
 // provisional: file name and boundaries
-src/ov017/code_0215a0a0_ov017.c:
+src/System/second_empty_overlay.c:
     complete
     .text       start:0x0215a0a0 end:0x0215a0a8

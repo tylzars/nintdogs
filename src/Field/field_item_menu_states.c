@@ -4,7 +4,7 @@
 #include "Item/item_object_manager.h"
 #include "Item/item_update_and_draw.h"
 #include "Save/trick_and_item_records.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_state_entry.h"
 #include "Field/field_item_load_request.h"
 #include "Field/field_item_return.h"
@@ -13,7 +13,7 @@
 #include "Menu/kept_button_slides.h"
 #include "Save/walk_hotel_friend_records.h"
 #include "Menu/message_window_slides.h"
-#include "main/code_020c8c80.h"
+#include "System/system_globals_setup.h"
 #include "main/code_020cab80.h"
 
 #pragma explicit_zero_data on

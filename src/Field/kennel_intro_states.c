@@ -1,6 +1,6 @@
 #include "Field/kennel_intro_states.h"
 #include "Field/field_item_return.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Input/key_state_and_streams.h"
 #include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_control.h"
@@ -11,10 +11,10 @@
 #include "Menu/kept_button_slides.h"
 #include "registers.h"
 #include "Item/item_object_manager.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Field/field_mode_work.h"
 #include "Menu/console_scene_requests.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 #define KENNEL_INTRO_STATE_START 0
 #define KENNEL_INTRO_STATE_DONE 1

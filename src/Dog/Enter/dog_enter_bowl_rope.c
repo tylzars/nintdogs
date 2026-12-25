@@ -2,11 +2,11 @@
 #include "Dog/Enter/dog_enter_item_play.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "sin_cos_table.h"
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogBowlEatB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_EAT_B;

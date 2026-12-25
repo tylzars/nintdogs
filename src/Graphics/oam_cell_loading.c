@@ -1,6 +1,6 @@
 #include "Graphics/oam_cell_loading.h"
-#include "code_0200658c.h"
-#include "code_020033f8.h"
+#include "System/debug_monitor.h"
+#include "System/game_heap_helpers.h"
 #include "character_data_unpack.h"
 #include "cell_to_oam_conversion.h"
 #include "registers.h"

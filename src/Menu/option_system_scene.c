@@ -9,12 +9,12 @@
 #include "Menu/option_system_fades.h"
 #include "code_02094d9c.h"
 #include "code_020c089c.h"
-#include "main/code_020d2aa8.h"
-#include "main/code_020d4d94.h"
+#include "System/overlay_and_font_loading.h"
+#include "System/lid_sleep.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/message_window_slides.h"
 #include "Field/field_state_control.h"
-#include "main/code_020c8c80.h"
+#include "System/system_globals_setup.h"
 
 #define OPTION_SYSTEM_EXIT_SAVE 0
 #define OPTION_SYSTEM_EXIT_DISCARD 1

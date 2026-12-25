@@ -1,7 +1,7 @@
 #include "Contest/agility_run_control.h"
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_creation.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Contest/agility_obstacle_lookups.h"
 #include "Contest/agility_single_bar_hurdle.h"
 #include "Contest/agility_seesaw.h"
@@ -12,7 +12,7 @@
 #include "Field/field_loading.h"
 #include "Field/field_state_control.h"
 #include "Field/time_of_day_light.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Field/field_items_and_touch.h"
 #include "code_02080f80.h"
 

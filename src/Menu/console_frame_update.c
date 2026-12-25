@@ -1,5 +1,5 @@
 #include "Menu/console_frame_update.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/console_scene_switching.h"
 #include "main/code_020f18dc.h"

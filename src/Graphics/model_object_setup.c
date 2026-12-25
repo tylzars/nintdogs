@@ -1,4 +1,4 @@
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "draw_command_search.h"
 #include "all_materials_set.h"

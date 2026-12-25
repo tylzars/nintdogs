@@ -1,4 +1,4 @@
-#include "code_02006d24.h"
+#include "System/ease_curves.h"
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
 

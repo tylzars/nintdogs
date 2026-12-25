@@ -2,7 +2,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/owner_info_fades.h"
 #include "Dog/State/dog_state_road_walk.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogWalkPoopA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_POOH_A;

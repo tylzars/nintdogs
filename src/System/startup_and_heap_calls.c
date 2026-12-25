@@ -1,8 +1,8 @@
 #include "code_02005e68.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Input/key_state_and_streams.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "graphics_init_and_modes.h"
 #include "file_open_read_and_seek.h"
 #include "registers.h"
@@ -26,7 +26,7 @@
 #include "exception_handler_setup.h"
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 #define HEAP_CALL_NO_OVERLAY -1
 const u16 gExceptionScreenKeys[10] = {0x40, 0x80, 0x20, 0x10, 0x400, 2, 0x800, 1, 0x200, 0x100};

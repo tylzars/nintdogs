@@ -5,7 +5,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogScatteredViewSpotTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;

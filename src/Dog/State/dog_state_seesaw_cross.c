@@ -1,13 +1,13 @@
 #include "Dog/State/dog_state_seesaw_cross.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Contest/contest_panel_cues.h"
 #include "Contest/agility_run_control.h"
 #include "Contest/agility_seesaw.h"
 #include "sin_cos_table.h"
 #include "Field/field_state_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline void StartSeesawPace_inline(struct DogObject *dog, s32 pace) {
     switch (pace) {

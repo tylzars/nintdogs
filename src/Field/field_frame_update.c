@@ -15,7 +15,7 @@
 #include "registers.h"
 #include "Field/field_loading.h"
 #include "Menu/console_resource_loading.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 
 static inline void HideOamEntries(void *entries, u32 size) {
     vu32 fill;

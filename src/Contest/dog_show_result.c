@@ -1,6 +1,6 @@
 #include "Contest/dog_show_result.h"
 #include "Contest/dog_show_round_update.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/music_and_jingles.h"
 #include "Sound/sound_effect_players.h"

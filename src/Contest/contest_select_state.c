@@ -1,6 +1,6 @@
 #include "Contest/contest_select_state.h"
 #include "Save/trick_and_item_records.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "Menu/kept_button_slides.h"

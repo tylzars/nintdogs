@@ -6,7 +6,7 @@
 #include "Item/rope_segment_joints.h"
 #include "Item/item_state_requests.h"
 #include "Item/item_body_push.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
 #include "Dog/dog_manager_and_behavior.h"

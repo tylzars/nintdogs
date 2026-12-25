@@ -1,9 +1,9 @@
 #include "ov009/code_0215a0a0_ov009.h"
 #include "resource_name_lookup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Input/key_state_and_streams.h"
 #include "bounded_string_print.h"
 #include "background_screen_loading.h"
@@ -15,7 +15,7 @@
 #include "all_materials_set.h"
 #include "frame_texture_vram_init.h"
 #include "frame_palette_vram_init.h"
-#include "main/code_020c6858.h"
+#include "System/game_file_loading.h"
 #include "geometry_init_and_lookat.h"
 #include "geometry_buffer_flush.h"
 #include "registers.h"
@@ -24,8 +24,8 @@
 #include "model_draw_opcodes.h"
 #include "vram_bank_assign.h"
 #include "background_character_loading.h"
-#include "code_02002e40.h"
-#include "code_0200658c.h"
+#include "System/startup_and_heap_calls.h"
+#include "System/debug_monitor.h"
 
 struct NinlogoWork *gNinlogoWork;
 

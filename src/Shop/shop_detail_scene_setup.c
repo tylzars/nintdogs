@@ -2,7 +2,7 @@
 #include "Sound/sound_effect_players.h"
 #include "Shop/shop_detail_scene_phases.h"
 #include "Shop/item_shop_scene.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "main/code_020f18dc.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020cba04.h"

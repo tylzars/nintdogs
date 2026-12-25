@@ -7,8 +7,8 @@
 #include "Item/item_object_init.h"
 #include "Camera/camera_spline_math.h"
 #include "Camera/camera_editor_view.h"
-#include "itcm/code_01ff8058.h"
-#include "main/code_020c6858.h"
+#include "System/vector_matrix_math.h"
+#include "System/game_file_loading.h"
 #include "sin_cos_table.h"
 #include "Field/field_state_control.h"
 

@@ -2,7 +2,7 @@
 #include "Dog/State/dog_state_piano_queue.h"
 #include "Dog/State/dog_state_at_item.h"
 #include "Dog/State/dog_state_rope_item.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "vector_add_subtract_dot.h"
 #include "Dog/State/dog_state_spot_bring.h"
 #include "Dog/State/dog_state_idle_anims.h"

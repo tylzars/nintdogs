@@ -1,5 +1,5 @@
 #include "Menu/dog_report_scene.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"

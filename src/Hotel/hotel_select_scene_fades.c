@@ -1,5 +1,5 @@
 #include "Hotel/hotel_select_scene_fades.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/dog_select_scene.h"

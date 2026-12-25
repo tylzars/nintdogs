@@ -1,6 +1,6 @@
 #include "Menu/main_menu_scene.h"
-#include "code_020039b8.h"
-#include "code_0200658c.h"
+#include "System/frame_loop_and_fading.h"
+#include "System/debug_monitor.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"

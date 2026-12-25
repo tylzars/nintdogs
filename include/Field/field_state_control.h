@@ -2,7 +2,7 @@
 
 #include "Graphics/view_node_tree.h"
 #include "Save/starting_items_and_unlocks.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 
 #define AGILITY_END_NONE 0
 #define AGILITY_END_COURSE_DONE 1

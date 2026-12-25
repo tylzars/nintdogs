@@ -1,5 +1,5 @@
-#include "main/code_020c6858.h"
-#include "code_020033f8.h"
+#include "System/game_file_loading.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/oam_cell_loading.h"
 #include "bounded_string_print.h"
 #include "texture_pattern_anim_names.h"

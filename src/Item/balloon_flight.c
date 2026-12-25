@@ -1,6 +1,6 @@
 #include "Item/balloon_flight.h"
 #include "Item/balloon_wall_bounce.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_length_and_normalize.h"

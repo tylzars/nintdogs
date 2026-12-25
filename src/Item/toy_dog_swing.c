@@ -3,7 +3,7 @@
 #include "vector_add_subtract_dot.h"
 #include "vector_cross_product.h"
 #include "Item/item_object_init.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Graphics/model_node_commands.h"
 #include "Item/toy_dog_item.h"
 

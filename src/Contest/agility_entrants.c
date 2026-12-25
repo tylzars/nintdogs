@@ -1,5 +1,5 @@
 #include "Contest/agility_entrants.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Contest/disc_contest_results.h"
 #include "Contest/agility_ranking.h"
 #include "tick_counter_timer_reservation.h"

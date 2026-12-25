@@ -1,6 +1,6 @@
 #include "Menu/option_birthday_input.h"
-#include "code_020039b8.h"
-#include "code_0200658c.h"
+#include "System/frame_loop_and_fading.h"
+#include "System/debug_monitor.h"
 #include "Sound/sound_effect_players.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/option_birthday_scene.h"

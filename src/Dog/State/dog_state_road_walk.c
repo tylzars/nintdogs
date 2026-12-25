@@ -4,7 +4,7 @@
 #include "Dog/dog_chase_start_end.h"
 #include "Camera/field_camera_control.h"
 #include "Item/lead_and_collar.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/State/dog_state_gesture_updates.h"
 #include "Dog/Choice/dog_beside_high_choice.h"
 #include "Dog/State/dog_state_smell_dog.h"

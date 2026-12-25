@@ -1,4 +1,4 @@
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Sound/music_and_jingles.h"
 #include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_control.h"

@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_failed_lying.h"
 #include "Field/time_of_day_light.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogLessonFailedDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_DOWNL_A;

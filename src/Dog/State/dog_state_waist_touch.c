@@ -2,14 +2,14 @@
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/State/dog_state_settle_sitting.h"
 #include "Dog/State/dog_state_untouched.h"
 #include "registers.h"
 #include "Camera/field_camera_control.h"
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Field/field_items_and_touch.h"
 
 void UpdateDogTouchWaistStandBToStand(struct DogObject *dog) {

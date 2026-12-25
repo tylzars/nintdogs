@@ -1,6 +1,6 @@
 #include "ov028/code_0215ad58.h"
-#include "code_020033f8.h"
-#include "code_0200658c.h"
+#include "System/game_heap_helpers.h"
+#include "System/debug_monitor.h"
 #include "indication_and_port_callbacks.h"
 #include "block_transfer_session.h"
 #include "block_transfer_request_cancel.h"

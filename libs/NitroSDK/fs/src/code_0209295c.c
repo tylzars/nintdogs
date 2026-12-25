@@ -1,6 +1,6 @@
 #include "code_0209295c.h"
 #include "code_02093e00.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/music_and_jingles.h"
 

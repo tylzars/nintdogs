@@ -1,5 +1,5 @@
 #include "Contest/agility_map_scene.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/kept_button_slides.h"
 #include "Contest/agility_map_numbers.h"

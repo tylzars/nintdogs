@@ -1,5 +1,5 @@
 #include "Hotel/hotel_select_scene_setup.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Menu/dog_select_scene.h"
 #include "Hotel/hotel_select_scene.h"
 #include "Menu/message_window_slides.h"

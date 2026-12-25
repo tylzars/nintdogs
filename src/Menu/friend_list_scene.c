@@ -1,6 +1,6 @@
 #include "Menu/friend_list_scene.h"
 #include "Menu/friend_list_row_text.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Sound/sound_effect_players.h"
 #include "Save/friend_contest_records.h"
 #include "main/code_020f18dc.h"

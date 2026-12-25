@@ -1,12 +1,12 @@
 #include "Dog/State/dog_state_untouched.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_face_and_focus.h"
 #include "Dog/Choice/dog_touch_state_choice.h"
 #include "Dog/Choice/dog_pose_end_choice.h"
 #include "registers.h"
 #include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 struct DogUntouchedPoseFrameCounts gDogUntouchedPoseFrameCounts = {{0x12c, 0xf0, 0x1e0, 0x168, 0x1a4}};
 struct DogTouchedPoseFrameCounts gDogTouchedPoseFrameCounts = {{0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8}};

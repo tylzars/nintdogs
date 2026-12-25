@@ -6,7 +6,7 @@
 #include "Save/unlock_reward_records.h"
 #include "Save/owner_profile_settings.h"
 #include "Save/save_block_loading.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_state_control.h"
 #include "Field/tutorial_start_states.h"
 #include "Field/field_info_states.h"

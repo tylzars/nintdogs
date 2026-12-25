@@ -1,7 +1,7 @@
 #include "Contest/agility_tunnel_obstacle.h"
 #include "Contest/agility_weave_bars.h"
 #include "Contest/agility_course_objects.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "bounded_string_print.h"

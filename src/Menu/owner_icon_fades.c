@@ -1,6 +1,6 @@
 #include "Menu/owner_icon_fades.h"
 #include "Menu/owner_icon_scene.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/console_scene_switching.h"
 

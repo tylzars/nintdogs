@@ -5,7 +5,7 @@
 #include "DogCamera/camera_orbit.h"
 #include "Camera/camera_spline_math.h"
 #include "fixed_arctangent.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Camera/show_and_meet_cameras.h"
 #include "Item/bubble_item.h"
 #include "Contest/agility_obstacle_lookups.h"

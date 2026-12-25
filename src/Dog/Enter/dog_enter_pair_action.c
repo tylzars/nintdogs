@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_pair_action.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogFaceOtherDogBow(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;

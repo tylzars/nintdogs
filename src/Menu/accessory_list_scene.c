@@ -7,7 +7,7 @@
 #include "Menu/accessory_list_row.h"
 #include "Sound/sound_effect_players.h"
 #include "Save/save_block_loading.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "main/code_020f130c.h"
 #include "Menu/console_frame_update.h"
 #include "registers.h"

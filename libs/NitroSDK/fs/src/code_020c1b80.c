@@ -1,7 +1,7 @@
 #include "code_020c1b80.h"
 #include "DogCamera/scene_camera_shots.h"
-#include "code_020033f8.h"
-#include "code_0200658c.h"
+#include "System/game_heap_helpers.h"
+#include "System/debug_monitor.h"
 #include "DogCamera/agility_view_setup.h"
 #include "code_020c0ec0.h"
 

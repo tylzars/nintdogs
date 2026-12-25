@@ -1,7 +1,7 @@
 #include "Menu/item_group_scene.h"
 #include "main/code_020fe530.h"
 #include "Menu/console_file_lookup.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
 #include "Sound/interface_sound_effects.h"

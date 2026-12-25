@@ -1,6 +1,6 @@
 #include "Graphics/vram_upload_queue.h"
-#include "code_02006fd8.h"
-#include "code_020033f8.h"
+#include "System/clock_and_touch.h"
+#include "System/game_heap_helpers.h"
 #include "vram_transfer_queue.h"
 #include "background_character_loading.h"
 

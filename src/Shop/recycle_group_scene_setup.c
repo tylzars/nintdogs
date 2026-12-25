@@ -1,5 +1,5 @@
 #include "Shop/recycle_group_scene_setup.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "main/code_020f18dc.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"

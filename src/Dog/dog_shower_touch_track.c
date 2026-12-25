@@ -1,7 +1,7 @@
 #include "Dog/dog_shower_touch_track.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Choice/dog_bath_state_choice.h"
 #include "Item/shower_item.h"
 #include "Field/field_items_and_touch.h"

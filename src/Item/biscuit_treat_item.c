@@ -1,5 +1,5 @@
 #include "Item/biscuit_treat_item.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Item/item_object_init.h"
 #include "Item/jerky_treat_item.h"
 #include "main/code_0211a140.h"

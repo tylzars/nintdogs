@@ -1,5 +1,5 @@
 #include "Item/trophy_items.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "vector_add_subtract_dot.h"
 #include "toon_table_clear_color.h"
 #include "Item/item_update_and_draw.h"
@@ -11,14 +11,14 @@
 #include "Item/item_bounce_response.h"
 #include "Item/item_dog_hit.h"
 #include "Item/item_body_push.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/item_mouth_grip.h"
 #include "particle_child_scale_anim.h"
 #include "Field/time_of_day_light.h"
 #include "Field/field_state_control.h"
 #include "Item/jerky_treat_item.h"
 #include "code_02080f80.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 struct TrophyHeldParams gTrophyHeldParams = {{-1, 0, 0x19a, 0, 0, 0x334}};
 

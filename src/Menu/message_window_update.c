@@ -5,14 +5,14 @@
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
+#include "System/clock_and_touch.h"
+#include "System/debug_monitor.h"
 #include "fixed_divide_and_inverse.h"
 #include "Menu/message_window_slides.h"
-#include "main/code_020d4d94.h"
+#include "System/lid_sleep.h"
 #include "character_data_unpack.h"
 
 static inline void QueuePromptRows(BOOL isMainScreen, struct ScreenMapData *screen, s32 offset) {

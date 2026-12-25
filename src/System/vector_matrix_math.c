@@ -1,4 +1,4 @@
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_cross_product.h"
 #include "Item/item_object_init.h"

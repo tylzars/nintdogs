@@ -1,5 +1,5 @@
 #include "Dog/dog_sound_reactions.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/sound_setup_and_voices.h"
 #include "Sound/sound_effect_players.h"

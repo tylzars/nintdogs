@@ -1,4 +1,4 @@
-#include "ov026/code_0215a0a0_ov026.h"
+#include "System/fourth_empty_overlay.h"
 
 s32 NopOverlayEntry26(void) {
     return 0;

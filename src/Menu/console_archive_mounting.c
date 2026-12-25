@@ -1,4 +1,4 @@
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "archive_memory_load.h"
 #include "Menu/console_file_lookup.h"
 #include "bounded_string_print.h"

@@ -9,7 +9,7 @@
 #include "Item/item_box_item.h"
 #include "Camera/show_and_meet_cameras.h"
 #include "Item/pot_item_setup.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Field/field_state_control.h"
 #include "Item/physics_and_doll_items.h"
 

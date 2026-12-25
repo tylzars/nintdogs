@@ -7,7 +7,7 @@
 #include "Item/item_drag_motion.h"
 #include "Item/item_state_requests.h"
 #include "Item/item_dog_hit.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Field/field_state_control.h"
 #include "Item/item_object_manager.h"
 

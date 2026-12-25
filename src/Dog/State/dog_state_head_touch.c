@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_head_touch.h"
 #include "Field/wander_box_geometry.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/State/dog_state_settle_sitting.h"
 #include "Dog/State/dog_state_untouched.h"
 #include "Camera/field_camera_control.h"

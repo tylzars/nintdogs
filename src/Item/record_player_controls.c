@@ -4,7 +4,7 @@
 #include "Sound/sound_setup_and_voices.h"
 #include "Camera/field_camera_control.h"
 #include "fixed_arctangent.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Menu/kept_button_slides.h"
 #include "Item/record_player_display.h"
 #include "Item/record_disc_items.h"

@@ -5,7 +5,7 @@
 #include "Contest/contest_select_scene.h"
 #include "Menu/shower_mode_panel.h"
 #include "Field/field_loading.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Field/field_mode_work.h"
 #include "Shop/shop_screen.h"
 

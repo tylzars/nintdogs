@@ -1,6 +1,6 @@
 #include "Dog/dog_archive_streaming.h"
-#include "main/code_020c6858.h"
-#include "code_020033f8.h"
+#include "System/game_file_loading.h"
+#include "System/game_heap_helpers.h"
 #include "model_texture_bind.h"
 #include "palette_vram_key_set.h"
 #include "texture_pattern_anim_names.h"

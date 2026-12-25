@@ -1,5 +1,5 @@
 #include "Graphics/model_loader_requests.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "bounded_string_print.h"
 #include "narrow_string_functions.h"
 #include "model_texture_bind.h"

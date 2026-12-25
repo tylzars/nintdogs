@@ -8,7 +8,7 @@
 #include "geometry_display_list_send.h"
 #include "model_material_set.h"
 #include "file_read_calls.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_archive_streaming.h"
 #include "Graphics/model_node_commands.h"
 #include "Dog/dog_anim_buffer_pool.h"

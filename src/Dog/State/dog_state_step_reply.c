@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_step_reply.h"
 #include "Dog/State/dog_state_idle_anims.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogStepBackOff(struct DogObject *dog) {
     AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x276));

@@ -7,7 +7,7 @@
 #include "Sound/sound_effect_players.h"
 #include "Camera/field_camera_creation.h"
 #include "Item/point_chain_physics.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Graphics/model_anim_blending.h"
 #include "Item/worn_accessories.h"
 #include "Item/lead_and_collar.h"

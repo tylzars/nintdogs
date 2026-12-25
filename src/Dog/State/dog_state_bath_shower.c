@@ -2,13 +2,13 @@
 #include "Field/wander_box_geometry.h"
 #include "vector_add_subtract_dot.h"
 #include "fixed_divide_and_inverse.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_shower_touch_track.h"
 #include "Dog/Choice/dog_bath_state_choice.h"
 #include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"
 #include "Field/field_items_and_touch.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline void SetDogLookTargetOffset_inline(struct DogObject *dog, s32 factor, Vec3 *axis, Vec3 *base) {
     s32 scale;

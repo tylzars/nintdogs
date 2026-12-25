@@ -8,7 +8,7 @@
 #include "Item/item_update_and_draw.h"
 #include "Item/held_item_swing.h"
 #include "Item/item_grip_position.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "sin_cos_table.h"
 #include "Field/field_state_control.h"
 

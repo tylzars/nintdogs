@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_turning_mistake.h"
 #include "Field/time_of_day_light.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATR_ST_D;

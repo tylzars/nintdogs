@@ -1,19 +1,19 @@
 #include "Save/save_screen_setup.h"
 #include "Menu/option_and_entry_states.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/display_settings_setup.h"
 #include "Graphics/vram_upload_queue.h"
 #include "Sound/sound_setup_and_voices.h"
 #include "Sound/sound_effect_players.h"
-#include "main/code_020c6858.h"
+#include "System/game_file_loading.h"
 #include "main/code_020cbdac.h"
 #include "Save/save_block_loading.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Menu/message_window_slides.h"
 #include "Contest/dog_show_trick_lists.h"
 #include "Save/save_screen_update.h"
 #include "Field/field_state_control.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 void InitSaveScreen(void) {
     void *heap;

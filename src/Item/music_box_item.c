@@ -7,7 +7,7 @@
 #include "Item/item_object_init.h"
 #include "Item/item_state_requests.h"
 #include "fixed_arctangent.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/music_box_setup.h"
 #include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"

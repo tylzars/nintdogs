@@ -6,7 +6,7 @@
 #include "Camera/field_camera_control.h"
 #include "DogCamera/camera_orbit.h"
 #include "Camera/camera_editor_view.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "sin_cos_table.h"
 #include "global_camera_base_transform.h"
 

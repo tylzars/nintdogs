@@ -17,8 +17,8 @@
 #include "Menu/console_scene_switching.h"
 #include "layout_label_position.h"
 #include "Item/item_icons_and_counts.h"
-#include "code_0200658c.h"
-#include "code_02006fd8.h"
+#include "System/debug_monitor.h"
+#include "System/clock_and_touch.h"
 #include "Graphics/circle_wipe_windows.h"
 
 #define CIRCLE_WIPE_KIND_NONE 0

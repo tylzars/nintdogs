@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_item_play.h"
 #include "Dog/dog_particle_emitters.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogWaitByItem(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;

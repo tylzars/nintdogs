@@ -1,8 +1,8 @@
 #include "ov010/code_0215b37c.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "background_screen_loading.h"
 #include "palette_obj_oam_loading.h"
 #include "dma_halfword_fill.h"
@@ -15,7 +15,7 @@
 #include "registers.h"
 #include "vram_bank_assign.h"
 #include "background_character_loading.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 void NopSlotGraphCallback0(void) {}
 

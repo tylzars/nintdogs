@@ -1,5 +1,5 @@
 #include "Dog/dog_item_follow_walk.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Choice/dog_item_state_choice.h"
 #include "fixed_divide_and_inverse.h"
 #include "Item/flying_disc_items.h"

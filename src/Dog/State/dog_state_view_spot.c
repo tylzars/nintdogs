@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_view_spot.h"
 #include "Dog/dog_item_follow_walk.h"
 #include "Camera/field_camera_creation.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/State/dog_state_view_gait.h"
 #include "Dog/dog_face_and_focus.h"
 #include "Dog/Choice/dog_next_state_choice.h"

@@ -5,9 +5,9 @@
 #include "Dog/Choice/dog_beside_high_choice.h"
 #include "Dog/Choice/dog_facing_event_choice.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Choice/dog_facing_next_choice.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline BOOL IsDogFacingHopState_inline(s32 state) {
     if (state >= 0x28f && state <= 0x290) {

@@ -1,5 +1,5 @@
 #include "Save/save_time_stamps.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_item_load_request.h"
 #include "Field/field_item_return.h"
 #include "main/code_020e42f4.h"
@@ -8,7 +8,7 @@
 #include "Item/brush_item.h"
 #include "Menu/message_window_slides.h"
 #include "Menu/console_scene_switching.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 #define NEXT_ACTIVITY_QUIT 1
 #define NEXT_ACTIVITY_AGILITY 6

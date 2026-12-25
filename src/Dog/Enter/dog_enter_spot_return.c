@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_spot_return.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline void EnterDogPoseToViewSpotCommon_inline(struct DogObject *dog, s32 animId) {
     dog->mNextAnimIds[0] = animId;

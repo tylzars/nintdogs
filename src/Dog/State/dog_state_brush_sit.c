@@ -1,11 +1,11 @@
 #include "Dog/State/dog_state_brush_sit.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_shower_touch_track.h"
 #include "Dog/Choice/dog_brush_state_choice.h"
 #include "Item/brush_item.h"
 #include "Camera/field_camera_control.h"
 #include "Field/field_items_and_touch.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale, Vec3 *point2, s32 radiusScale2) {
     struct FieldControl *control;

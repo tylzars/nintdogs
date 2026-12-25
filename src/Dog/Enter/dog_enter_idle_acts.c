@@ -1,8 +1,8 @@
 #include "Dog/Enter/dog_enter_idle_acts.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Enter/dog_enter_bowl_rope.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogIdleSubBow(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;

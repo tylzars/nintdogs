@@ -1,6 +1,6 @@
 #include "Item/bubble_drift.h"
 #include "particle_child_scale_anim.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_creation.h"
 #include "Item/item_state_requests.h"

@@ -1,6 +1,6 @@
 #include "Item/item_drag_motion.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"

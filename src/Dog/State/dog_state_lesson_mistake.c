@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_lesson_mistake.h"
 #include "Camera/field_camera_creation.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline void RequestDogTrickAction_inline(struct DogObject *dog) {
     struct Trick *trick;

@@ -1,10 +1,10 @@
 #include "Dog/State/dog_state_brush_ear.h"
 #include "fixed_divide_and_inverse.h"
 #include "Dog/dog_shower_touch_track.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/brush_item.h"
 #include "Camera/field_camera_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline BOOL IsBrushItem_inline(struct ItemObject *item) {
     if (item != NULL && item->mStatus.mCategory == ITEM_CLASS_BRUSH) {

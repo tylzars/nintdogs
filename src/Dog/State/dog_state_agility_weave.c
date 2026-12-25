@@ -6,7 +6,7 @@
 #include "Contest/agility_run_control.h"
 #include "sin_cos_table.h"
 #include "Field/field_state_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "Field/field_items_and_touch.h"
 
 static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *path, struct MapToolEntry *obstacle,

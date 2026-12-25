@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_at_item.h"
 #include "Dog/State/dog_state_piano_queue.h"
 #include "Dog/State/dog_state_bowl.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Choice/dog_pose_end_choice.h"
 #include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"

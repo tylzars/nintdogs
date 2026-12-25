@@ -1,13 +1,13 @@
 #include "Dog/State/dog_state_give_paw.h"
 #include "Field/wander_box_geometry.h"
 #include "vector_add_subtract_dot.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/State/dog_state_settle_sitting.h"
 #include "Dog/State/dog_state_paw_tapped.h"
 #include "registers.h"
 #include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogGiveLeftPawStand(struct DogObject *dog) {
     UpdateDogTrickState(dog, 0, 0xa, 1, 0x1f7, 1, 0, 0x16, DOG_ANIM_OTEL_A_QUICK_BLEND, DOG_ANIM_OTEL_ST_A_REVERSE);

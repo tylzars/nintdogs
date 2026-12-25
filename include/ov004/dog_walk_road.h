@@ -5,7 +5,7 @@
 #include "Menu/owner_info_fades.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "Dog/Enter/dog_enter_walk_meet.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 // Scrolls the road by the dog's walking speed (mEventValue) and moves the dog and its aim points with it
 static inline void ScrollDogWalkRoad_inline(struct DogObject *dog) {

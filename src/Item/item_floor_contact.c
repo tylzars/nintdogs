@@ -4,7 +4,7 @@
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
 #include "Item/item_object_init.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 
 Vec3 gFloorDownVector = {0, -4096, 0};
 Vec3 gFloorUpVector = {0, 0x1000, 0};

@@ -2,7 +2,7 @@
 #include "Menu/console_scene_switching.h"
 #include "Sound/interface_sound_effects.h"
 #include "Field/field_loading.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 
 void StartDogShowHoldRound(s32 trick, s32 seconds) {
     struct DogShowPointText *pointText;

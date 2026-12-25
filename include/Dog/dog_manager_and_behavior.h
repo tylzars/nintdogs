@@ -2,7 +2,7 @@
 
 #include "Dog/State/dog_state_pose_changes.h"
 #include "Save/dog_save_records.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Sound/dog_sound_playback.h"
 #include "code_02093754.h"
 #include "Sound/tune_recorder_and_matching.h"

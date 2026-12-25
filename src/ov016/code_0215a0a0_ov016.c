@@ -1,16 +1,16 @@
 #include "ov016/code_0215a0a0_ov016.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/display_settings_setup.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Input/key_state_and_streams.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "card_common_init.h"
 #include "background_screen_loading.h"
 #include "palette_obj_oam_loading.h"
 #include "ov016/code_0215ad08.h"
 #include "registers.h"
 #include "background_character_loading.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 struct GridEditor *gGridEditor;
 

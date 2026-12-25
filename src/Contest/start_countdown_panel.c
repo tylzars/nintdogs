@@ -2,7 +2,7 @@
 #include "Sound/interface_sound_effects.h"
 #include "Menu/console_file_lookup.h"
 #include "Field/field_loading.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Field/field_mode_work.h"
 #include "Menu/console_scene_switching.h"
 

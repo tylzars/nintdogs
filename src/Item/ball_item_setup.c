@@ -1,5 +1,5 @@
 #include "Item/ball_item_setup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Item/item_update_and_draw.h"
 #include "Item/item_object_init.h"
 #include "Item/item_mouth_grip.h"

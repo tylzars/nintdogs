@@ -1,6 +1,6 @@
 #include "Menu/scroll_list_input.h"
 #include "Input/key_state_and_streams.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Sound/sound_effect_players.h"
 #include "Shop/item_shop_scene.h"
 #include "Graphics/cell_layout_geometry.h"

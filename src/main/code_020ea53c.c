@@ -1,7 +1,7 @@
 #include "main/code_020ea53c.h"
 #include "Save/trick_and_item_records.h"
 #include "Save/save_block_loading.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "Menu/keyboard_scene_fades.h"

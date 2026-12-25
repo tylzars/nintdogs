@@ -1,6 +1,6 @@
 #include "Item/point_chain_physics.h"
 #include "Camera/agility_follow_camera.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/vram_upload_queue.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "fixed_divide_and_inverse.h"

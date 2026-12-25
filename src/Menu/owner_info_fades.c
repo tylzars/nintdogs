@@ -1,13 +1,13 @@
 #include "Menu/owner_info_fades.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "color_blend_and_background_affine.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Menu/console_frame_update.h"
 #include "main/code_0211c830.h"
 #include "Menu/owner_info_scene.h"
 #include "Dog/State/dog_state_pull_kick.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Menu/option_system_fades.h"
 
 void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {

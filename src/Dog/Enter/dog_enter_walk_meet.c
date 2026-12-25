@@ -4,7 +4,7 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "Field/field_state_control.h"
 #include "Item/item_object_manager.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogWalkItemCrawlA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOHUK_A;

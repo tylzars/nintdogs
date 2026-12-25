@@ -1,5 +1,5 @@
 #include "Dog/dog_tail_tip_joint.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Graphics/model_node_commands.h"
 

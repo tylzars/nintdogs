@@ -1,5 +1,5 @@
 #include "Contest/agility_course_map.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"

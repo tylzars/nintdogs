@@ -6,7 +6,7 @@
 #include "vector_add_subtract_dot.h"
 #include "Item/item_collision.h"
 #include "Item/item_body_push.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/heli_item_bounces.h"
 #include "Item/heli_item_setup.h"
 #include "Item/item_object_init.h"

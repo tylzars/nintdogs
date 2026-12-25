@@ -1,5 +1,5 @@
 #include "particle_child_scale_anim.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Camera/field_camera_creation.h"
 #include "fixed_divide_and_inverse.h"
 #include "particle_draw_vram_alloc.h"

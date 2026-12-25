@@ -1,6 +1,6 @@
 #include "Item/worn_accessories.h"
-#include "code_020033f8.h"
-#include "itcm/code_01ff8058.h"
+#include "System/game_heap_helpers.h"
+#include "System/vector_matrix_math.h"
 #include "Item/dog_accessory_models.h"
 #include "Item/dog_accessory_table.h"
 #include "Field/time_of_day_light.h"

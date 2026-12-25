@@ -1,5 +1,5 @@
 #include "Graphics/display_settings_setup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "code_02005e68.h"
 #include "graphics_init_and_modes.h"
 #include "registers.h"

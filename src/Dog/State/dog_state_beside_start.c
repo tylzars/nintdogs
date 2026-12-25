@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_beside_start.h"
 #include "Dog/State/dog_state_beside_partner.h"
 #include "Dog/Choice/dog_beside_next_choice.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogBesideAUStart(struct DogObject *dog) {
     s32 targetHeight;

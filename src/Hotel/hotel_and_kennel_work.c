@@ -1,9 +1,9 @@
 #include "Hotel/hotel_and_kennel_work.h"
 #include "main/code_020ea53c.h"
-#include "code_020033f8.h"
-#include "code_020039b8.h"
+#include "System/game_heap_helpers.h"
+#include "System/frame_loop_and_fading.h"
 #include "Field/field_frame_loop.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 #define DOG_HOTEL_WORK_RUNNING 0x1000
 

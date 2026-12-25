@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020c6858.h"
+#include "System/game_file_loading.h"
 #include "Menu/console_scene_requests.h"
 #include "Item/item_table.h"
 #include "Menu/scroll_list_state.h"

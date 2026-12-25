@@ -45,7 +45,7 @@ libs/NitroSDK/init/src/build_info.c:
     .text       start:0x02000b00 end:0x02000b24
 
 // provisional: file name and boundaries
-src/main/code_02000b24.c:
+src/System/game_main.c:
     complete
     .text       start:0x02000b24 end:0x02000b48
 
@@ -234,7 +234,7 @@ libs/NitroSDK/pm/src/power_request_lock_and_callback.c:
     .text       start:0x02002d7c end:0x02002e40
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02002e40.c:
+src/System/startup_and_heap_calls.c:
     complete
     .text       start:0x02002e40 end:0x020033f8
     .rodata     start:0x02124d10 end:0x02124d24
@@ -242,13 +242,13 @@ libs/NitroSDK/pm/src/code_02002e40.c:
     .bss        start:0x0214cd58 end:0x0214cd94
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_020033f8.c:
+src/System/game_heap_helpers.c:
     complete
     .text       start:0x020033f8 end:0x020039b8
     .bss        start:0x0214cd94 end:0x0214cf54
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_020039b8.c:
+src/System/frame_loop_and_fading.c:
     complete
     .text       start:0x020039b8 end:0x02004270
     .data       start:0x02134f5c end:0x02134f6c
@@ -276,7 +276,7 @@ src/Input/key_state_and_streams.c:
     .bss        start:0x0214d5e0 end:0x0214d624
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_0200658c.c:
+src/System/debug_monitor.c:
     complete
     .text       start:0x0200658c end:0x02006a20
     .data       start:0x02134f6c end:0x02134fa8
@@ -288,12 +288,12 @@ src/Graphics/oam_cell_loading.c:
     .text       start:0x02006a20 end:0x02006d24
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02006d24.c:
+src/System/ease_curves.c:
     complete
     .text       start:0x02006d24 end:0x02006fd8
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02006fd8.c:
+src/System/clock_and_touch.c:
     complete
     .text       start:0x02006fd8 end:0x02007344
     .bss        start:0x0214d750 end:0x0214d754
@@ -3627,7 +3627,7 @@ src/Input/mic_and_key_input.c:
     .bss        start:0x02158ac4 end:0x02158ac8
 
 // provisional: file name and boundaries
-src/main/code_020c6858.c:
+src/System/game_file_loading.c:
     complete
     .text       start:0x020c6858 end:0x020c78f4
     .data       start:0x02140c54 end:0x0214101c
@@ -3658,7 +3658,7 @@ src/Graphics/model_resource_slots.c:
     .bss        start:0x02159e0c end:0x02159e10
 
 // provisional: file name and boundaries
-src/main/code_020c8c80.c:
+src/System/system_globals_setup.c:
     complete
     .text       start:0x020c8c80 end:0x020c9180
     .data       start:0x02142a0c end:0x02142a60
@@ -3789,7 +3789,7 @@ src/Save/save_write_queue.c:
     .text       start:0x020d25ac end:0x020d2aa8
 
 // provisional: file name and boundaries
-src/main/code_020d2aa8.c:
+src/System/overlay_and_font_loading.c:
     complete
     .text       start:0x020d2aa8 end:0x020d2d84
     .rodata     start:0x02130ea4 end:0x02130f94
@@ -3810,7 +3810,7 @@ src/Menu/message_window_slides.c:
     .bss        start:0x02159e64 end:0x02159e68
 
 // provisional: file name and boundaries
-src/main/code_020d4d94.c:
+src/System/lid_sleep.c:
     complete
     .text       start:0x020d4d94 end:0x020d5698
     .data       start:0x0214427c end:0x02144280
@@ -3822,7 +3822,7 @@ src/main/code_020d5698.c:
     .text       start:0x020d5698 end:0x020d5a70
 
 // provisional: file name and boundaries
-src/main/code_020d5a70.c:
+src/System/game_startup.c:
     complete
     .text       start:0x020d5a70 end:0x020d5bfc
     .data       start:0x02144280 end:0x021442f0
@@ -3845,7 +3845,7 @@ src/Field/field_loading.c:
     .bss        start:0x02159e70 end:0x02159e74
 
 // provisional: file name and boundaries
-src/main/code_020d8594.c:
+src/System/game_loop_field_setup.c:
     complete
     .text       start:0x020d8594 end:0x020dbb00
     .data       start:0x02144414 end:0x02144478

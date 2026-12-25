@@ -1,6 +1,6 @@
 #include "main/code_020eeffc.h"
 #include "Menu/main_menu_scene.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
 #include "Sound/interface_sound_effects.h"

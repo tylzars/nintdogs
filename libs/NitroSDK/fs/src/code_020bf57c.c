@@ -1,4 +1,4 @@
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "DogCamera/agility_view_setup.h"
 
 struct WirelessLinkWork *gWirelessLink;

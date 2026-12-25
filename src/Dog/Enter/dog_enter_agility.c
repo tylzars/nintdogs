@@ -2,7 +2,7 @@
 #include "Dog/dog_particle_emitters.h"
 #include "Field/wander_box_geometry.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogAgilityReady(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A_QUICK_BLEND;

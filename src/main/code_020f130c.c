@@ -3,7 +3,7 @@
 #include "layout_label_position.h"
 #include "main/code_020cab80.h"
 #include "main/code_020cad58.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f2664.h"
 

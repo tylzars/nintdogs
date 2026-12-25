@@ -1,14 +1,14 @@
 #include "main/code_020d5698.h"
-#include "main/code_020d4d94.h"
-#include "code_020033f8.h"
+#include "System/lid_sleep.h"
+#include "System/game_heap_helpers.h"
 #include "card_enable_and_result.h"
 #include "code_020c089c.h"
 #include "code_020c0ec0.h"
 #include "code_020c1b80.h"
-#include "main/code_020d5a70.h"
+#include "System/game_startup.h"
 #include "Hotel/hotel_and_kennel_work.h"
-#include "code_02002e40.h"
-#include "main/code_020d8594.h"
+#include "System/startup_and_heap_calls.h"
+#include "System/game_loop_field_setup.h"
 
 #define BLOCK_EXCHANGE_STEP_NONE 0
 #define BLOCK_EXCHANGE_STEP_WAIT_HARDWARE 1

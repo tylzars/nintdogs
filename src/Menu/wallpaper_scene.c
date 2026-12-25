@@ -1,5 +1,5 @@
 #include "Menu/wallpaper_scene.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "graphics_init_and_modes.h"
 #include "Menu/console_frame_update.h"
 #include "vram_transfer_queue.h"

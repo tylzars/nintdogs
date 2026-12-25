@@ -4,7 +4,7 @@
 #include "Camera/field_camera_control.h"
 #include "DogCamera/camera_dog_search.h"
 #include "Camera/fixed_eye_dog_views.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "sin_cos_table.h"
 
 static inline void SetAgilityCameraState_inline(struct AgilityCamera *camera, s32 state) {

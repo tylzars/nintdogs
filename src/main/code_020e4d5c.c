@@ -1,6 +1,6 @@
 #include "main/code_020e4d5c.h"
 #include "main/code_020e42f4.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"
 #include "House/bath_field_states.h"

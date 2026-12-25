@@ -6,7 +6,7 @@
 #include "Field/field_item_load_request.h"
 #include "Menu/console_scene_requests.h"
 #include "Contest/contest_panel_cues.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 #include "Save/trick_and_item_records.h"
 
 void ScoreDiscCatch(s32 catchKind) {

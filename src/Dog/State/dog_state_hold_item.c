@@ -1,7 +1,7 @@
 #include "Dog/State/dog_state_hold_item.h"
 #include "Dog/State/dog_state_piano_queue.h"
 #include "Item/flying_disc_items.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"

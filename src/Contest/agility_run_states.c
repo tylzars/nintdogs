@@ -1,6 +1,6 @@
 #include "Contest/agility_run_states.h"
 #include "main/code_020e5be4.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/sound_effect_players.h"
 #include "Field/field_frame_loop.h"

@@ -1,7 +1,7 @@
 #include "Dog/Enter/dog_enter_item_fetch.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/console_scene_requests.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogTargetPlacedItem(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;

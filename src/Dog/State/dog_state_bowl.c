@@ -2,7 +2,7 @@
 #include "Dog/Choice/dog_item_state_choice.h"
 #include "Dog/State/dog_state_rope_item.h"
 #include "registers.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Field/time_of_day_light.h"
 #include "Field/field_state_control.h"
 #include "vector_add_subtract_dot.h"

@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_attend_camera.h"
 #include "Dog/Enter/dog_enter_view_gait.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogToEdgeRunForSize(struct DogObject *dog) {
     dog->mNextAnimIds[0] = GetDogRunAnim(dog);

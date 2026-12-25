@@ -2,11 +2,11 @@
 #include "Dog/dog_item_follow_walk.h"
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_creation.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/Choice/dog_next_state_choice.h"
 #include "Dog/Choice/dog_random_state_choice.h"
 #include "global_camera_base_transform.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     struct DogCamera *camera;

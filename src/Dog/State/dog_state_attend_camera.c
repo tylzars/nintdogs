@@ -8,7 +8,7 @@
 #include "Field/field_state_control.h"
 #include "Camera/field_camera_control.h"
 #include "Item/item_object_init.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogSubPoseWaitState(struct DogObject *dog, s32 subPose, s32 fallbackState) {
     struct ItemObject *heldItem;

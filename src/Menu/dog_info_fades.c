@@ -1,5 +1,5 @@
 #include "Menu/dog_info_fades.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/kept_button_slides.h"

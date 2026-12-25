@@ -1,6 +1,6 @@
 #include "Menu/home_scene_update.h"
-#include "code_020039b8.h"
-#include "code_0200658c.h"
+#include "System/frame_loop_and_fading.h"
+#include "System/debug_monitor.h"
 #include "Camera/field_camera_control.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/console_frame_update.h"

@@ -1,6 +1,6 @@
 #include "Item/music_box_setup.h"
 #include "resource_name_lookup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "bounded_string_print.h"
 #include "texture_pattern_anim_names.h"
 #include "archive_file_address.h"

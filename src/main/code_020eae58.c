@@ -1,5 +1,5 @@
 #include "main/code_020eae58.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "main/code_020eb0d8.h"

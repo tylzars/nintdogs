@@ -1,7 +1,7 @@
 #include "Item/item_grip_position.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Item/item_object_init.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 
 // Point of the dog mouth where the item is gripped.
 void GetItemGripPos(struct ItemObject *item, void *dog, Vec3 *pos) {

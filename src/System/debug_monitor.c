@@ -1,8 +1,8 @@
-#include "code_0200658c.h"
-#include "code_02006d24.h"
-#include "code_02006fd8.h"
+#include "System/debug_monitor.h"
+#include "System/ease_curves.h"
+#include "System/clock_and_touch.h"
 #include "code_02005e68.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "sub_ext_palette_sizes.h"
 #include "clear_image_sub_bg_sizes.h"
 #include "texture_ext_palette_sizes.h"
@@ -20,7 +20,7 @@
 #include "sub_obj_palette_banks.h"
 #include "sub_obj_vram_size.h"
 #include "sub_vram_bank_getters.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 #define HEAP_GROUP_TAG_COUNT 8
 #define NONE_TAG_COUNT 7

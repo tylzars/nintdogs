@@ -4,7 +4,7 @@
 #include "owner_info_getter.h"
 #include "Dog/dog_breed_table.h"
 #include "Save/owner_profile_settings.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 enum EndWaitTimer { END_WAIT_TIMER_NONE };
 

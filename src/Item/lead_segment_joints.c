@@ -5,7 +5,7 @@
 #include "vector_add_subtract_dot.h"
 #include "fixed_arctangent_radians.h"
 #include "Item/point_chain_physics.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Item/lead_and_collar.h"
 #include "Item/lead_physics.h"
 #include "sin_cos_table.h"

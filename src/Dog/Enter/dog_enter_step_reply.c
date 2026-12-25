@@ -1,5 +1,5 @@
 #include "Dog/Enter/dog_enter_step_reply.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 static inline void EnterDogEarRandomStepState(struct DogObject *dog) {
     dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);

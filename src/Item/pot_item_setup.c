@@ -1,5 +1,5 @@
 #include "Item/pot_item_setup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Item/item_update_and_draw.h"
 #include "Item/pot_flight.h"
 #include "Item/pot_entry_and_bounce.h"

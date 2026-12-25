@@ -1,5 +1,5 @@
 #include "ov016/code_0215ad08.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
 #include "vram_bank_assign.h"

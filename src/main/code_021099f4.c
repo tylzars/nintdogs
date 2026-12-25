@@ -1,5 +1,5 @@
 #include "main/code_021099f4.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "Menu/console_frame_update.h"

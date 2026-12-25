@@ -1,6 +1,6 @@
 #include "Dog/State/dog_state_idle_acts.h"
 #include "Dog/dog_item_follow_walk.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "Dog/dog_face_and_focus.h"
 #include "registers.h"
 #include "Dog/Choice/dog_item_state_choice.h"
@@ -10,7 +10,7 @@
 #include "global_camera_base_transform.h"
 #include "Camera/field_camera_control.h"
 #include "Item/item_object_init.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL checkPenPos, BOOL setFace,
                             BOOL allowPose, BOOL allowRubAnim, BOOL canEnd, s16 longRubAnimId, s16 rubAnimId,

@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_watch_rise.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogPoseLieLeftToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_B_L_DOWNL_IN_STAND_POSE_REVERSE_MIDWAY;

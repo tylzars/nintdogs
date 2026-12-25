@@ -8,7 +8,7 @@
 #include "sin_cos_table.h"
 #include "Field/field_state_control.h"
 #include "global_camera_base_transform.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogIdleSmellTouch(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_B_RANDOM_START;

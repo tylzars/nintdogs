@@ -1,5 +1,5 @@
 #include "Item/piano_item.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Input/key_state_and_streams.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "bounded_string_print.h"

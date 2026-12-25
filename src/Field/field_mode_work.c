@@ -1,4 +1,4 @@
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
 #include "Menu/message_window_slides.h"
@@ -20,7 +20,7 @@
 #include "Field/tutorial_start_states.h"
 #include "Field/field_info_states.h"
 #include "vram_bank_assign.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 
 struct FieldModeWork *gFieldModeWork;
 

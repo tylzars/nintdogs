@@ -4,7 +4,7 @@
 #include "Dog/State/dog_state_bite_refusal.h"
 #include "Item/item_object_init.h"
 #include "Dog/Choice/dog_item_state_choice.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 #define DOG_SOUND_ITEM_HOLD_LOOP 0x27
 

@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_failed_sitting.h"
 #include "Dog/Enter/dog_enter_turning_unlearned.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogLessonNotYetBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_BOW_AOMR_B;

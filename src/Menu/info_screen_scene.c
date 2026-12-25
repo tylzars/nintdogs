@@ -1,5 +1,5 @@
 #include "Menu/info_screen_scene.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Menu/console_frame_update.h"
 #include "Script/script_tag_text.h"
 #include "Menu/console_file_lookup.h"

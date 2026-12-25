@@ -5,7 +5,7 @@
 #include "Item/item_object_init.h"
 #include "Camera/fixed_eye_dog_views.h"
 #include "Camera/camera_spline_math.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 
 s32 gCameraGroundTargetDistance = 0x19000;
 

@@ -1,7 +1,7 @@
 #include "main/code_020e8bd4.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020d2aa8.h"
+#include "System/overlay_and_font_loading.h"
 #include "Field/field_state_control.h"
 #include "main/code_020e8aac.h"
 #include "Menu/kept_button_slides.h"

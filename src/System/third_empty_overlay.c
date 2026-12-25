@@ -1,4 +1,4 @@
-#include "ov018/code_0215a0a0_ov018.h"
+#include "System/third_empty_overlay.h"
 
 s32 NopOverlayEntry18(void) {
     return 0;

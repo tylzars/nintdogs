@@ -1,5 +1,5 @@
 #include "main/code_020e5504.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "mac_address_getter.h"
 #include "main/code_020e8aac.h"
 #include "Field/field_mode_work.h"

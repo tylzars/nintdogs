@@ -1,6 +1,6 @@
 #include "Contest/contest_logo_effects.h"
 #include "Contest/dog_select_state.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Contest/contest_logo_and_end.h"
 #include "tick_counter_timer_reservation.h"
 #include "sin_cos_table.h"

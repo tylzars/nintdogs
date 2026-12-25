@@ -1,5 +1,5 @@
 #include "Save/save_time_stamps.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "clock_offset_getter.h"
 #include "mac_address_getter.h"
 #include "owner_info_getter.h"

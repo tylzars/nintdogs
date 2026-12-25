@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_unlearned_lying.h"
 #include "Dog/Enter/dog_enter_turning_unlearned.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogLessonNotYetDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_DOWNR_A;

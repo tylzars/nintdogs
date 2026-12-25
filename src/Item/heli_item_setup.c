@@ -1,6 +1,6 @@
 #include "Item/heli_item_setup.h"
 #include "resource_name_lookup.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Item/item_object_init.h"
 #include "Item/car_item.h"
 #include "Item/heli_item_bounces.h"

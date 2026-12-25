@@ -1,6 +1,6 @@
 #include "ov001/code_0215a99c.h"
-#include "code_020039b8.h"
-#include "code_0200658c.h"
+#include "System/frame_loop_and_fading.h"
+#include "System/debug_monitor.h"
 #include "layout_rect_hit_test.h"
 #include "Sound/music_and_jingles.h"
 #include "Sound/sound_effect_players.h"

@@ -11,7 +11,7 @@
 #include "Item/record_item_setup.h"
 #include "Item/record_player_pivots.h"
 #include "sin_cos_table.h"
-#include "main/code_020d8594.h"
+#include "System/game_loop_field_setup.h"
 #include "Item/item_object_init.h"
 
 const struct RecordBgOffsets gRecordBgOffsets = {10, 32, -90, 22, 0, 0};

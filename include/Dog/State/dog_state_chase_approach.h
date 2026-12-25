@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogChaseWalk(struct DogObject *dog);
 void UpdateDogChaseTrot(struct DogObject *dog);

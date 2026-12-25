@@ -2,7 +2,7 @@
 
 #include "Field/tutorial_start_states.h"
 #include "Script/script_message_commands.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 struct DogShowRoundDoneRequest {
     /* 0 */ BOOL mEnabled;

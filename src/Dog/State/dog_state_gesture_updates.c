@@ -3,7 +3,7 @@
 #include "Dog/dog_chase_start_end.h"
 #include "Dog/Choice/dog_pair_low_choice.h"
 #include "Dog/Choice/dog_partner_state_choice.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void SetDogRandomGesture(struct DogObject *dog) {
     switch (PickRandomBelow_inline(8)) {

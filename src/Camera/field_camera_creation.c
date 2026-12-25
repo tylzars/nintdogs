@@ -1,10 +1,10 @@
 #include "Camera/field_camera_creation.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Item/item_object_manager.h"
 #include "Item/item_update_and_draw.h"
 #include "DogCamera/camera_orbit.h"
 #include "sin_cos_table.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 
 u16 gFieldCameraDebugSlot = 6;
 

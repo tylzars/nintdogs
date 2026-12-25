@@ -7,10 +7,10 @@
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_requests.h"
 #include "Camera/camera_editor_view.h"
-#include "main/code_020c6858.h"
+#include "System/game_file_loading.h"
 #include "registers.h"
 #include "Field/field_state_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 s32 gItemStateCameraHoldTimer = -2;
 // [CATEGORY6_CAMERA_PULLED] is set by a long downward drag while the item is held.

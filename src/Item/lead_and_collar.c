@@ -1,6 +1,6 @@
 #include "Item/lead_and_collar.h"
 #include "Dog/Enter/dog_enter_walk_poop.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Item/worn_accessories.h"
 #include "Dog/dog_archive_streaming.h"

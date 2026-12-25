@@ -4,7 +4,7 @@
 #include "Item/item_object_init.h"
 #include "DogCamera/camera_dog_search.h"
 #include "DogCamera/dog_camera_idle_modes.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 
 // Camera path editor: nothing in the game stores its path, or a command other than -1.
 s32 gCameraEditCommand = -1;

@@ -2,8 +2,8 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "Dog/Choice/dog_beside_low_choice.h"
 #include "Dog/Choice/dog_beside_high_choice.h"
-#include "itcm/code_01ff8058.h"
-#include "code_02006fd8.h"
+#include "System/vector_matrix_math.h"
+#include "System/clock_and_touch.h"
 
 static inline BOOL IsBesideAUState_inline(s16 state) {
     if (state >= 0x295 && state <= 0x299) {

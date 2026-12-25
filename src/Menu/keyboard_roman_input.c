@@ -1,4 +1,4 @@
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Sound/interface_sound_effects.h"
 #include "Menu/keyboard_layout_setup.h"
 #include "Menu/keyboard_char_tables.h"

@@ -1,5 +1,5 @@
 #include "Dog/State/dog_state_lesson_failed.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogLessonNotYetSleepRightB(struct DogObject *dog) {
     UpdateDogNotYetLessonPose_inline(dog, DOG_STATE_LESSON_LEARNED_SLEEP_RIGHT_B, DOG_ANIM_ID_UNSET, 0x2000,

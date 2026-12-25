@@ -1,6 +1,6 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020cba04.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "bounded_string_print.h"
 #include "Dog/dog_archive_streaming.h"
 

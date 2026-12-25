@@ -2,7 +2,7 @@
 #include "Dog/State/dog_state_face_camera.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void UpdateDogUpF(struct DogObject *dog) {
     UpdateDogFaceOrLungeState(dog, -1, -1, FALSE, TRUE, IsDogAnimAtEnd(dog), 0x13, 0x13);

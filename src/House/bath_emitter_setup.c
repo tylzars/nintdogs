@@ -2,7 +2,7 @@
 #include "fixed_divide_and_inverse.h"
 #include "particle_draw_vram_alloc.h"
 #include "Camera/show_and_meet_cameras.h"
-#include "itcm/code_01ff8058.h"
+#include "System/vector_matrix_math.h"
 #include "House/bath_rinse_marks.h"
 #include "House/bath_emitter_placement.h"
 #include "House/bath_wash_and_rinse.h"

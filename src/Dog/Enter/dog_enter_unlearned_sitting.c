@@ -1,6 +1,6 @@
 #include "Dog/Enter/dog_enter_unlearned_sitting.h"
 #include "Dog/Enter/dog_enter_turning_unlearned.h"
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 
 void EnterDogLessonLearnedSleepLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPL_B;

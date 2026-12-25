@@ -1,6 +1,6 @@
 #include "Field/wander_box_geometry.h"
-#include "code_020033f8.h"
-#include "itcm/code_01ff8058.h"
+#include "System/game_heap_helpers.h"
+#include "System/vector_matrix_math.h"
 #include "vector_add_subtract_dot.h"
 #include "fixed_divide_and_inverse.h"
 #include "sin_cos_table.h"

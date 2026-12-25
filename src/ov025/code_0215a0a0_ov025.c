@@ -1,10 +1,10 @@
 #include "ov025/code_0215a0a0_ov025.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
-#include "code_020039b8.h"
+#include "System/frame_loop_and_fading.h"
 #include "Input/key_state_and_streams.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 #include "Graphics/oam_cell_loading.h"
 #include "card_enable_and_result.h"
 #include "vector_add_subtract_dot.h"
@@ -13,10 +13,10 @@
 #include "code_020c1b80.h"
 #include "formatted_print_to_buffer_and_stream.h"
 #include "Graphics/model_resource_slots.h"
-#include "main/code_020c8c80.h"
+#include "System/system_globals_setup.h"
 #include "Graphics/material_animation_setup.h"
 #include "vram_bank_assign.h"
-#include "code_02002e40.h"
+#include "System/startup_and_heap_calls.h"
 
 s16 gSurechigaiTestSendCount;
 s16 gSurechigaiTestState;

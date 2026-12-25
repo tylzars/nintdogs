@@ -1,5 +1,5 @@
 #include "Item/dog_accessory_models.h"
-#include "code_020033f8.h"
+#include "System/game_heap_helpers.h"
 #include "model_texture_bind.h"
 #include "palette_vram_key_set.h"
 #include "mounted_archive_unmount.h"

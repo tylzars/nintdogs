@@ -1,5 +1,5 @@
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
+#include "System/game_heap_helpers.h"
+#include "System/clock_and_touch.h"
 #include "card_backup_lock.h"
 #include "card_enable_and_result.h"
 #include "card_rom_backup_access.h"

@@ -1,4 +1,4 @@
-#include "code_02006fd8.h"
+#include "System/clock_and_touch.h"
 #include "sound_archive_sequence_start.h"
 #include "Sound/sound_setup_and_voices.h"
 #include "Sound/sound_effect_players.h"

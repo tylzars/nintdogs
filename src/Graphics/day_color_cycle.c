@@ -1,10 +1,10 @@
 #include "Graphics/day_color_cycle.h"
 #include "Contest/agility_ranking.h"
 #include "Contest/contest_select_state.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
+#include "System/game_heap_helpers.h"
+#include "System/clock_and_touch.h"
 #include "fixed_divide_and_inverse.h"
-#include "code_0200658c.h"
+#include "System/debug_monitor.h"
 
 #define DAY_PERIOD_DAWN 0
 #define DAY_PERIOD_DAY 1
