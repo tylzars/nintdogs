@@ -9,153 +9,154 @@
 #include "code_020c089c.h"
 #include "hash_digest_and_scan_match.h"
 #include "ov007/code_0215a0a0_ov007.h"
+#include "ov007/code_0215b578.h"
 
-void func_ov007_0215b548(struct Unk020c0410 *a0) {
-    if (func_020c0410(a0) != 0) {
-        data_ov007_0215e7e0->mUnk_28 = 1;
+void ReceiveP2pPowerOffReply(struct Unk020c0410 *reply) {
+    if (func_020c0410(reply) != 0) {
+        gP2pWork->mState = P2P_STATE_HW_ON;
     }
 }
 
-void func_ov007_0215b544(void) {}
+void NopP2pIndication(void) {}
 
-void func_ov007_0215b2ec(struct Unk020bfe18 *a0) {
-    s32 (*v1)();
-    struct Unkov007_0215e7e0 *v2;
-    s32 v3;
-    u16 v7;
-    struct Unk02155680 *v10;
-    s32 v11;
-    u8 b0[2];
-    u16 b2;
+void ReceiveP2pResetReply(struct Unk020bfe18 *reply) {
+    s32 (*callback)();
+    struct P2pWork *work;
+    s32 target;
+    u16 measureResult;
+    struct Unk02155680 *scanParam;
+    s32 scanResult;
+    u8 buffer[2];
+    u16 result;
 
-    if (func_020bfe18(a0) == 0) {
+    if (func_020bfe18(reply) == 0) {
         return;
     }
-    v1 = data_ov007_0215e7e0->mUnk_18;
-    if (v1 != 0) {
-        v1(a0);
+    callback = gP2pWork->mEventCallback;
+    if (callback != NULL) {
+        callback(reply);
     }
-    v2 = data_ov007_0215e7e0;
-    v3 = v2->mUnk_2c;
-    switch (v3) {
+    work = gP2pWork;
+    target = work->mTargetState;
+    switch (target) {
         default:
             return;
-        case 1:
-            func_020c0448(func_ov007_0215b548, b0);
+        case P2P_STATE_HW_ON:
+            func_020c0448(ReceiveP2pPowerOffReply, buffer);
             return;
-        case 2:
-            v2->mUnk_44 = 0;
-            data_ov007_0215e7e0->mUnk_46 = 0x65;
-            v7 = MeasureNextP2pChannel(1);
-            if (v7 == 0x16) {
-                SetP2pError(v7, 0x1e);
+        case P2P_STATE_PARENT:
+            work->mChannel = 0;
+            gP2pWork->mMinBusyRatio = 0x65;
+            measureResult = MeasureNextP2pChannel(1);
+            if (measureResult == 0x16) {
+                SetP2pError(measureResult, 0x1e);
                 return;
             }
-            if (v7 == 2) {
+            if (measureResult == 2) {
                 return;
             }
-            SetP2pError(v7, 0x1e);
+            SetP2pError(measureResult, 0x1e);
             return;
-        case 3:
-            data_ov007_0215e7e0->mUnk_44 = func_020bfba4(v2->mUnk_44);
-            func_020bf9a8(data_ov007_0215e7e0->mUnk_44);
-            if (data_ov007_0215e7e0->mUnk_48 == 1) {
-                v10 = func_020c0828();
-                v10->mUnk_06 = func_020bfb34();
+        case P2P_STATE_CHILD:
+            gP2pWork->mChannel = func_020bfba4(work->mChannel);
+            func_020bf9a8(gP2pWork->mChannel);
+            if (gP2pWork->mAutoRole == 1) {
+                scanParam = func_020c0828();
+                scanParam->mUnk_06 = func_020bfb34();
             }
-            if (func_020c0088(func_ov007_0215a9cc, &b2) != 0) {
+            if (func_020c0088(ReceiveP2pScanReply, &result) != 0) {
                 return;
             }
-            v11 = b2;
-            SetP2pError(v11, 0xa);
+            scanResult = result;
+            SetP2pError(scanResult, 0xa);
             return;
     }
 }
 
-void func_ov007_0215b140(struct Unk020bd9bc *a0) {
-    s32 v1;
-    u32 v2;
-    struct Unkov007_0215e7e0 *v3;
-    s32 v4;
-    u16 v7;
-    struct Unkov007_0215e7e0 *v8;
-    struct Unkov007_0215e7e0 *v9;
-    ParentParameter *v10;
-    s32 v11;
-    u16 b2[3];
+void ReceiveP2pMeasureReply(struct Unk020bd9bc *reply) {
+    s32 error;
+    u32 busyRatio;
+    struct P2pWork *work;
+    s32 channel;
+    u16 result;
+    struct P2pWork *failWork;
+    struct P2pWork *startWork;
+    ParentParameter *parentParam;
+    s32 errorApi;
+    u16 buffer[3];
 
-    v1 = a0->mUnk_02;
-    if (v1 != 0) {
-        v11 = a0->mUnk_00;
-        SetP2pError(v1, v11);
+    error = reply->mUnk_02;
+    if (error != NULL) {
+        errorApi = reply->mUnk_00;
+        SetP2pError(error, errorApi);
         return;
     }
-    v2 = a0->mUnk_0a;
-    v3 = data_ov007_0215e7e0;
-    v4 = a0->mUnk_08;
-    if (v3->mUnk_46 > v2) {
-        v3->mUnk_46 = v2;
-        data_ov007_0215e7e0->mUnk_44 = v4;
+    busyRatio = reply->mUnk_0a;
+    work = gP2pWork;
+    channel = reply->mUnk_08;
+    if (work->mMinBusyRatio > busyRatio) {
+        work->mMinBusyRatio = busyRatio;
+        gP2pWork->mChannel = channel;
     }
-    v7 = MeasureNextP2pChannel(v4 + 1);
-    if (v7 == 0x16) {
-        v9 = data_ov007_0215e7e0;
-        func_020bfa14(v9->mUnk_44, v9->mUnk_00);
-        if (data_ov007_0215e7e0->mUnk_48 == 1) {
-            v10 = func_020c0834();
-            v10->mBeaconPeriod = func_020bfb6c();
+    result = MeasureNextP2pChannel(channel + 1);
+    if (result == 0x16) {
+        startWork = gP2pWork;
+        func_020bfa14(startWork->mChannel, startWork->mParentParam);
+        if (gP2pWork->mAutoRole == 1) {
+            parentParam = func_020c0834();
+            parentParam->mBeaconPeriod = func_020bfb6c();
         }
-        func_020bfc20(func_ov007_0215b0f4, b2);
+        func_020bfc20(ReceiveP2pParentParamReply, buffer);
         return;
     }
-    if (v7 == 2) {
+    if (result == 2) {
         return;
     }
-    v8 = data_ov007_0215e7e0;
-    if (v8->mUnk_34 == 1) {
+    failWork = gP2pWork;
+    if (failWork->mHasError == TRUE) {
         return;
     }
-    v8->mUnk_34 = 1;
-    data_ov007_0215e7e0->mUnk_30 = v7;
-    data_ov007_0215e7e0->mUnk_32 = 0x1e;
+    failWork->mHasError = TRUE;
+    gP2pWork->mErrorCode = result;
+    gP2pWork->mErrorApi = 0x1e;
 }
 
-void func_ov007_0215b0f4(struct Unk020bfbe8 *a0) {
-    u8 b0[4];
+void ReceiveP2pParentParamReply(struct Unk020bfbe8 *reply) {
+    u8 buffer[4];
 
-    if (func_020bfbe8(a0) == 0) {
+    if (func_020bfbe8(reply) == 0) {
         return;
     }
-    data_ov007_0215e7e0->mUnk_58 = 0x384;
-    func_020c01fc(func_ov007_0215ae5c, b0);
+    gP2pWork->mParentTimer = 0x384;
+    func_020c01fc(ReceiveP2pStartParentReply, buffer);
 }
 
-void func_ov007_0215ae5c(struct Unk020be218 *a0) {
-    u16 b12;
-    s32 v1;
+void ReceiveP2pStartParentReply(struct Unk020be218 *event) {
+    u16 result;
+    s32 disconnectResult;
 
-    if (func_020c0178(a0) == 0) {
+    if (func_020c0178(event) == 0) {
         return;
     }
-    switch (a0->mUnk_08) {
+    switch (event->mUnk_08) {
         case 0:
-            switch (data_ov007_0215e7e0->mUnk_2c) {
-                case 1:
-                    if (data_ov007_0215e7e0->mUnk_38 == 0) {
-                        data_ov007_0215e7e0->mUnk_38 = 1;
+            switch (gP2pWork->mTargetState) {
+                case P2P_STATE_HW_ON:
+                    if (gP2pWork->mResetPending == 0) {
+                        gP2pWork->mResetPending = 1;
                     }
                     break;
-                case 2:
-                    b12 = SetPortCallback(5, (WirelessMessageCallback) func_ov007_0215a2dc, 0);
-                    if (b12 != 0) {
+                case P2P_STATE_PARENT:
+                    result = SetPortCallback(5, (WirelessMessageCallback) ReceiveP2pData, 0);
+                    if (result != 0) {
                         return;
                     }
-                    func_020bfd2c(func_ov007_0215a480, data_ov007_0215e7e0->mUnk_10, (u16) data_ov007_0215e7e0->mUnk_0c,
-                                  data_ov007_0215e7e0->mUnk_08, (u16) data_ov007_0215e7e0->mUnk_04, 0, &b12);
+                    func_020bfd2c(ReceiveP2pStartMpReply, gP2pWork->mRecvBuffer, (u16) gP2pWork->mRecvBufferSize,
+                                  gP2pWork->mSendBuffer, (u16) gP2pWork->mSendBufferSize, 0, &result);
                     break;
-                case 3:
-                    if (data_ov007_0215e7e0->mUnk_38 == 0) {
-                        data_ov007_0215e7e0->mUnk_38 = 1;
+                case P2P_STATE_CHILD:
+                    if (gP2pWork->mResetPending == 0) {
+                        gP2pWork->mResetPending = 1;
                     }
                     break;
             }
@@ -163,123 +164,123 @@ void func_ov007_0215ae5c(struct Unk020be218 *a0) {
         case 2:
             break;
         case 7:
-            if (data_ov007_0215e7e0->mUnk_1c != 0 && data_ov007_0215e7e0->mUnk_1c(a0) == 0) {
-                v1 = WM_Disconnect(0, a0->mUnk_10);
-                if (v1 == 2) {
+            if (gP2pWork->mChildFilterCallback != NULL && gP2pWork->mChildFilterCallback(event) == 0) {
+                disconnectResult = WM_Disconnect(0, event->mUnk_10);
+                if (disconnectResult == 2) {
                     return;
                 }
-                if (data_ov007_0215e7e0->mUnk_34 == 1) {
+                if (gP2pWork->mHasError == TRUE) {
                     return;
                 }
-                data_ov007_0215e7e0->mUnk_34 = 1;
-                data_ov007_0215e7e0->mUnk_30 = v1;
-                data_ov007_0215e7e0->mUnk_32 = 0xd;
+                gP2pWork->mHasError = TRUE;
+                gP2pWork->mErrorCode = disconnectResult;
+                gP2pWork->mErrorApi = 0xd;
                 return;
             }
-            if (data_ov007_0215e7e0->mUnk_18 != 0) {
-                data_ov007_0215e7e0->mUnk_18(a0);
+            if (gP2pWork->mEventCallback != NULL) {
+                gP2pWork->mEventCallback(event);
             }
-            func_020c07c8(a0->mUnk_10);
+            func_020c07c8(event->mUnk_10);
             break;
         case 9:
-            if (data_ov007_0215e7e0->mUnk_48 == 0) {
+            if (gP2pWork->mAutoRole == 0) {
                 return;
             }
             if (func_020c07ec() != 0) {
                 return;
             }
-            if (data_ov007_0215e7e0->mUnk_34 == 1) {
+            if (gP2pWork->mHasError == TRUE) {
                 return;
             }
-            data_ov007_0215e7e0->mUnk_34 = 1;
-            data_ov007_0215e7e0->mUnk_30 = 0x14;
-            data_ov007_0215e7e0->mUnk_32 = 8;
+            gP2pWork->mHasError = TRUE;
+            gP2pWork->mErrorCode = 0x14;
+            gP2pWork->mErrorApi = 8;
             break;
     }
 }
 
-static inline s32 func_ov007_0215a9cc_inline2(void) {
-    u8 b0[2];
+static inline s32 TrySwitchP2pToParent(void) {
+    u8 buffer[2];
 
-    if (data_ov007_0215e7e0->mUnk_48 != 0) {
-        data_ov007_0215e7e0->mUnk_50 = data_ov007_0215e7e0->mUnk_50 + 1;
-        if (data_ov007_0215e7e0->mUnk_50 > data_ov007_0215e7e0->mUnk_52) {
-            data_ov007_0215e7e0->mUnk_50 = 0;
-            data_ov007_0215e7e0->mUnk_2c = 2;
-            func_020c002c(func_ov007_0215a7d8, b0);
-            return 1;
+    if (gP2pWork->mAutoRole != 0) {
+        gP2pWork->mScanCount = gP2pWork->mScanCount + 1;
+        if (gP2pWork->mScanCount > gP2pWork->mScanLimit) {
+            gP2pWork->mScanCount = 0;
+            gP2pWork->mTargetState = P2P_STATE_PARENT;
+            func_020c002c(ReceiveP2pEndScanReply, buffer);
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline void func_ov007_0215a9cc_inline3(u16 *a0) {
-    struct Unk02155680 *v1;
+static inline void ScanNextP2pChannel(u16 *result) {
+    struct Unk02155680 *scanParam;
 
-    data_ov007_0215e7e0->mUnk_44 = func_020bfba4(data_ov007_0215e7e0->mUnk_44);
-    func_020bf9a8(data_ov007_0215e7e0->mUnk_44);
-    if (data_ov007_0215e7e0->mUnk_48 == 1) {
-        v1 = func_020c0828();
-        v1->mUnk_06 = func_020bfb34();
+    gP2pWork->mChannel = func_020bfba4(gP2pWork->mChannel);
+    func_020bf9a8(gP2pWork->mChannel);
+    if (gP2pWork->mAutoRole == 1) {
+        scanParam = func_020c0828();
+        scanParam->mUnk_06 = func_020bfb34();
     }
-    if (func_020c0088(func_ov007_0215a9cc, a0) == 0) {
-        SetP2pError(*a0, 0xa);
+    if (func_020c0088(ReceiveP2pScanReply, result) == 0) {
+        SetP2pError(*result, 0xa);
     }
 }
 
-void func_ov007_0215a9cc(struct Unk020bde30 *a0) {
-    s32 (*v1)();
-    u8 b0[2];
-    u16 b2;
-    u8 b4[2];
-    u16 b6;
-    u16 b8;
+void ReceiveP2pScanReply(struct Unk020bde30 *reply) {
+    s32 (*filter)();
+    u8 buffer[2];
+    u16 result;
+    u8 endBuffer[2];
+    u16 retryResult;
+    u16 doneResult;
 
-    if (func_020c0050(a0) == 0) {
+    if (func_020c0050(reply) == 0) {
         return;
     }
-    switch (data_ov007_0215e7e0->mUnk_2c) {
+    switch (gP2pWork->mTargetState) {
         default:
             return;
-        case 1:
-            if (data_ov007_0215e7e0->mUnk_38 == 0) {
-                data_ov007_0215e7e0->mUnk_38 = 1;
+        case P2P_STATE_HW_ON:
+            if (gP2pWork->mResetPending == 0) {
+                gP2pWork->mResetPending = 1;
             }
             return;
-        case 2:
-            func_020c002c(func_ov007_0215a7d8, b0);
+        case P2P_STATE_PARENT:
+            func_020c002c(ReceiveP2pEndScanReply, buffer);
             return;
-        case 3:
-            switch (a0->mUnk_08) {
+        case P2P_STATE_CHILD:
+            switch (reply->mUnk_08) {
                 default:
                     return;
                 case 5:
-                    if (IsScanGameInfoMatch(func_020c081c()) != 0 && data_ov007_0215e7e0->mUnk_24 != 0) {
-                        data_ov007_0215e7e0->mUnk_24(func_020c081c());
+                    if (IsScanGameInfoMatch(func_020c081c()) != 0 && gP2pWork->mGameFoundCallback != NULL) {
+                        gP2pWork->mGameFoundCallback(func_020c081c());
                     }
-                    if (func_020bf97c(0x400058) != 0 && (func_020c081c()->mUnk_4b & 1) != 0) {
-                        v1 = data_ov007_0215e7e0->mUnk_20;
-                        if (v1 != 0 && v1(a0) == 0) {
-                            if (func_ov007_0215a9cc_inline2() != 0) {
+                    if (func_020bf97c(RELAY_GGID) != 0 && (func_020c081c()->mUnk_4b & 1) != 0) {
+                        filter = gP2pWork->mParentFilterCallback;
+                        if (filter != NULL && filter(reply) == 0) {
+                            if (TrySwitchP2pToParent() != 0) {
                                 return;
                             }
-                            func_ov007_0215a9cc_inline3(&b2);
+                            ScanNextP2pChannel(&result);
                             return;
                         }
-                        func_020c002c(func_ov007_0215a7d8, b4);
+                        func_020c002c(ReceiveP2pEndScanReply, endBuffer);
                     } else {
-                        if (func_ov007_0215a9cc_inline2() != 0) {
+                        if (TrySwitchP2pToParent() != 0) {
                             return;
                         }
-                        func_ov007_0215a9cc_inline3(&b6);
+                        ScanNextP2pChannel(&retryResult);
                     }
                     DC_InvalidateRange(func_020c081c(), 0xc0);
                     return;
                 case 4:
-                    if (func_ov007_0215a9cc_inline2() != 0) {
+                    if (TrySwitchP2pToParent() != 0) {
                         return;
                     }
-                    func_ov007_0215a9cc_inline3(&b8);
+                    ScanNextP2pChannel(&doneResult);
                     return;
             }
             break;

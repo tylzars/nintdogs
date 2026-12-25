@@ -23,216 +23,216 @@
 #include "ov010/code_0215a0a0_ov010.h"
 #include "registers.h"
 
-void func_ov010_0215ba60(void) {}
+void NopSlotGraphCallback0(void) {}
 
-struct Unkov010_0215ba80 *func_ov010_0215b7a4(struct Unk0207d42cB **a0) {
-    struct Unkov010_0215ba80 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s16 v5;
-    s32 v7;
-    s16 v8;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unk02093bc4 *v6;
+struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
+    struct SlotGraphView *view;
+    s32 row;
+    s32 col;
+    s32 tile;
+    s16 table;
+    s32 zero;
+    s16 entry;
+    s32 slot;
+    s32 upperVariant;
+    s32 lowerVariant;
+    struct Unk02093bc4 *records;
 
-    v1 = func_020038a8(a0, 0xb164);
-    MI_DmaFill32(3, v1->mUnk_18, 0x11111111, 0x6000);
-    func_0206c6d8(3, v1->mUnk_6018, 0xffff, 0x20);
-    v1->mUnk_6018[1] = 0xffff;
-    v1->mUnk_6018[2] = 0;
-    v1->mUnk_6018[3] = 0x1f;
-    v1->mUnk_6018[4] = 0x3e0;
-    v1->mUnk_6018[5] = 0x7c00;
-    v1->mUnk_6018[6] = 0x7c1f;
-    v1->mUnk_6018[7] = 0x3ff;
-    v1->mUnk_6018[8] = 0x7fe0;
-    v1->mUnk_6018[9] = 0x4220;
-    v1->mUnk_6018[10] = 0x4410;
-    v1->mUnk_6018[11] = 0x8210;
-    v1->mUnk_6018[12] = 0x4420;
-    v1->mUnk_6018[13] = 0x8220;
-    v1->mUnk_6018[14] = 0x8410;
-    v1->mUnk_6018[15] = 0x4210;
-    func_0206c6d8(3, v1->mUnk_6038, 0, 0x600);
-    for (v2 = 0; v2 < 0x18; v2++) {
-        v3 = 0;
+    view = func_020038a8(heap, 0xb164);
+    MI_DmaFill32(3, view->mPixels, 0x11111111, 0x6000);
+    func_0206c6d8(3, view->mUnk_6018, 0xffff, 0x20);
+    view->mUnk_6018[1] = 0xffff;
+    view->mUnk_6018[2] = 0;
+    view->mUnk_6018[3] = 0x1f;
+    view->mUnk_6018[4] = 0x3e0;
+    view->mUnk_6018[5] = 0x7c00;
+    view->mUnk_6018[6] = 0x7c1f;
+    view->mUnk_6018[7] = 0x3ff;
+    view->mUnk_6018[8] = 0x7fe0;
+    view->mUnk_6018[9] = 0x4220;
+    view->mUnk_6018[10] = 0x4410;
+    view->mUnk_6018[11] = 0x8210;
+    view->mUnk_6018[12] = 0x4420;
+    view->mUnk_6018[13] = 0x8220;
+    view->mUnk_6018[14] = 0x8410;
+    view->mUnk_6018[15] = 0x4210;
+    func_0206c6d8(3, view->mScreenMap, 0, 0x600);
+    for (row = 0; row < 0x18; row++) {
+        col = 0;
         do {
-            v4 = v3 + v2 * 0x20;
-            v1->mUnk_6038[v4] = v4;
-            v3++;
-        } while (v3 < 0x20);
+            tile = col + row * 0x20;
+            view->mScreenMap[tile] = tile;
+            col++;
+        } while (col < 0x20);
     }
-    v5 = 0;
-    v1->mUnk_6638 = v5;
-    v1->mUnk_663c = v5;
-    v1->mUnk_00[0] = -1;
-    v1->mUnk_04 = -1;
-    v1->mUnk_08 = v5;
-    v1->mUnk_14 = 2;
-    v1->mUnk_0c = 1;
-    v1->mUnk_10 = 1;
-    v6 = v1->mUnk_6754[0];
-    v7 = 0;
+    table = 0;
+    view->mUnk_6638 = table;
+    view->mUnk_663c = table;
+    view->mUnk_00[0] = -1;
+    view->mUnk_04 = -1;
+    view->mPenSize = table;
+    view->mColor = 2;
+    view->mPenExtraWidth = 1;
+    view->mPenExtraHeight = 1;
+    records = view->mSlotRecords[0];
+    zero = 0;
     do {
-        v8 = 0;
+        entry = 0;
         do {
-            func_020cf9d8(&v6[v8], v5, v8);
-            v8++;
-        } while (v8 < 0x14);
-        func_02094e54(v5, v6);
-        if (v5 == 0) {
-            func_02095800(v5, 0xfffff, 1);
+            func_020cf9d8(&records[entry], table, entry);
+            entry++;
+        } while (entry < 0x14);
+        func_02094e54(table, records);
+        if (table == 0) {
+            func_02095800(table, 0xfffff, 1);
         } else {
-            func_02095800(v5, -0xc0000001, v7);
+            func_02095800(table, -0xc0000001, zero);
         }
-        v5++;
-        v6 += 0x14;
-    } while (v5 < 3);
-    v10 = 0;
-    v11 = 0;
-    v12 = 0;
+        table++;
+        records += 0x14;
+    } while (table < 3);
+    slot = 0;
+    upperVariant = 0;
+    lowerVariant = 0;
     do {
-        v1->mUnk_6640[v10] = func_020998c8(v10, v11);
-        v1->mUnk_6690[v10] = func_020998a8(v10, v12);
-        v10++;
-    } while (v10 < 0x14);
-    v1->mUnk_674c = 1;
-    v1->mUnk_6750 = 1;
-    v1->mUnk_6738 = 0;
-    v1->mUnk_673c = 0;
-    v1->mUnk_6740 = func_02099870();
-    v1->mUnk_6744 = 0x100 / v1->mUnk_6740;
-    v1->mUnk_6748 = 0;
-    return v1;
+        view->mSlotUpper[slot] = func_020998c8(slot, upperVariant);
+        view->mSlotLower[slot] = func_020998a8(slot, lowerVariant);
+        slot++;
+    } while (slot < 0x14);
+    view->mShowSlotCurves = TRUE;
+    view->mShowCurrentCurves = TRUE;
+    view->mSelectedSlot = 0;
+    view->mVariant = 0;
+    view->mPointCount = func_02099870();
+    view->mPointSpacing = 0x100 / view->mPointCount;
+    view->mCurrentShift = 0;
+    return view;
 }
 
-void func_ov010_0215b598(void) {
-    struct Unk0207d42cB **v1;
-    struct Unk0200562c *v2;
-    s16 v3;
-    s16 v4;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
+void InitSlotGraphScreen(void) {
+    struct Unk0207d42cB **heap;
+    struct Unk0200562c *display;
+    s16 i;
+    s16 j;
+    struct Unk020068b4Z heapGroup;
+    struct Unk02005e08 params;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mUnk_02 = 0;
+    func_020068b4(heap, &heapGroup);
+    func_020068b0(heap, 4);
     func_020066f0(3, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(0, func_ov010_0215ba60);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 4;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 3;
-    b20.mUnk_0e = 3;
-    b20.mUnk_10 = 0x40;
-    v2 = func_0200562c(v1, &b20);
-    func_020054dc(v2, 0, 0);
-    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 0, 0, 0);
-    func_020055a4(&v2->mUnk_2c, 0, 0, 0, 0, 5, 1);
-    for (v3 = 0; v3 < 3; v3++) {
-        func_020d1164(v1, 1, (u16) v3);
+    func_020066f0(0, NopSlotGraphCallback0);
+    func_02005e08(&params);
+    params.mUnk_02 = 4;
+    params.mUnk_06 = 1;
+    params.mUnk_0a = 1;
+    params.mUnk_08 = 3;
+    params.mUnk_0e = 3;
+    params.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &params);
+    func_020054dc(display, 0, 0);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 0, 0, 0);
+    func_020055a4(&display->mUnk_2c, 0, 0, 0, 0, 5, 1);
+    for (i = 0; i < 3; i++) {
+        func_020d1164(heap, 1, (u16) i);
     }
-    for (v4 = 0; v4 < 3; v4++) {
-        func_020d1164(v1, 2, (u16) v4);
+    for (j = 0; j < 3; j++) {
+        func_020d1164(heap, 2, (u16) j);
     }
-    data_ov010_0215ba80 = func_ov010_0215b7a4(v1);
-    func_020042d8(v2);
+    gSlotGraphView = CreateSlotGraphView(heap);
+    func_020042d8(display);
     DC_StoreAll();
-    GX_LoadBGPltt(data_ov010_0215ba80->mUnk_6018, 0, 0x20);
-    GX_LoadBG2Char(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
-    GX_LoadBG2Scr(data_ov010_0215ba80->mUnk_6038, 0, 0x600);
+    GX_LoadBGPltt(gSlotGraphView->mUnk_6018, 0, 0x20);
+    GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
+    GX_LoadBG2Scr(gSlotGraphView->mScreenMap, 0, 0x600);
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
     func_020058f0();
 }
 
-static inline u32 func_ov010_0215b37c_inline2(s32 a0) {
-    return ~(0xf << a0);
+static inline u32 GetSlotGraphNibbleMask(s32 shift) {
+    return ~(0xf << shift);
 }
 
-static inline u32 func_ov010_0215b37c_inline3(s32 a0) {
-    return data_ov010_0215ba80->mUnk_18[a0];
+static inline u32 GetSlotGraphWord(s32 index) {
+    return gSlotGraphView->mPixels[index];
 }
 
-static inline void func_ov010_0215b37c_inline(s32 a0, s32 a1) {
-    u32 v3;
-    u32 v2;
+static inline void SetSlotGraphPixel(s32 x, s32 y) {
+    u32 tileX;
+    u32 pixelX;
 
-    v3 = a0 >> 3;
-    v2 = a0 & 7;
-    data_ov010_0215ba80->mUnk_18[((a1 >> 3) << 8) + (v3 << 3) + (a1 & 7)] =
-        (func_ov010_0215b37c_inline3(((a1 >> 3) << 8) + (v3 << 3) + (a1 & 7)) & func_ov010_0215b37c_inline2(v2 << 2)) |
-        (data_ov010_0215ba80->mUnk_14 << (v2 << 2));
+    tileX = x >> 3;
+    pixelX = x & 7;
+    gSlotGraphView->mPixels[((y >> 3) << 8) + (tileX << 3) + (y & 7)] =
+        (GetSlotGraphWord(((y >> 3) << 8) + (tileX << 3) + (y & 7)) & GetSlotGraphNibbleMask(pixelX << 2)) |
+        (gSlotGraphView->mColor << (pixelX << 2));
 }
 
-void func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
+void DrawSlotGraphPen(s32 x, s32 y, s32 filled, s32 drawLeft, s32 drawTop) {
+    s32 extraHeight;
+    s32 width;
+    s32 extraWidth;
+    s32 height;
+    s32 left;
+    s32 right;
+    s32 top;
+    s32 bottom;
+    s32 edgeY;
+    s32 edgeX;
     s32 i;
     s32 j;
 
-    v1 = data_ov010_0215ba80->mUnk_10;
-    v2 = data_ov010_0215ba80->mUnk_08;
-    v3 = data_ov010_0215ba80->mUnk_0c;
-    v4 = v2 + v1;
-    v2 = v2 + v3;
-    v5 = a0 - (v2 >> 1);
-    v6 = a0 + (v2 >> 1);
-    v7 = a1 - (v4 >> 1);
-    v8 = a1 + (v4 >> 1);
-    if ((v1 & 1) == 0 && v6 > v5) {
-        v6--;
-    } else if (v6 < v5) {
-        v5 = a0;
-        v6 = a0;
+    extraHeight = gSlotGraphView->mPenExtraHeight;
+    width = gSlotGraphView->mPenSize;
+    extraWidth = gSlotGraphView->mPenExtraWidth;
+    height = width + extraHeight;
+    width = width + extraWidth;
+    left = x - (width >> 1);
+    right = x + (width >> 1);
+    top = y - (height >> 1);
+    bottom = y + (height >> 1);
+    if ((extraHeight & 1) == 0 && right > left) {
+        right--;
+    } else if (right < left) {
+        left = x;
+        right = x;
     }
-    if ((v3 & 1) == 0 && v7 < v8) {
-        v8--;
-    } else if (v7 > v8) {
-        v8 = a1;
-        v7 = a1;
+    if ((extraWidth & 1) == 0 && top < bottom) {
+        bottom--;
+    } else if (top > bottom) {
+        bottom = y;
+        top = y;
     }
-    if (v5 < 0) {
-        v5 = 0;
+    if (left < 0) {
+        left = 0;
     }
-    if (v6 > 0xff) {
-        v6 = 0xff;
+    if (right > 0xff) {
+        right = 0xff;
     }
-    if (v7 < 0) {
-        v7 = 0;
+    if (top < 0) {
+        top = 0;
     }
-    if (v8 > 0xbf) {
-        v8 = 0xbf;
+    if (bottom > 0xbf) {
+        bottom = 0xbf;
     }
-    if (a2 != 0) {
-        for (i = v5; i <= v6; i++) {
-            for (j = v7; j <= v8; j++) {
-                func_ov010_0215b37c_inline(i, j);
+    if (filled != 0) {
+        for (i = left; i <= right; i++) {
+            for (j = top; j <= bottom; j++) {
+                SetSlotGraphPixel(i, j);
             }
         }
     } else {
-        for (i = v5; i <= v6; i++) {
-            v9 = a4 != 0 ? v7 : v8;
-            func_ov010_0215b37c_inline(i, v9);
+        for (i = left; i <= right; i++) {
+            edgeY = drawTop != 0 ? top : bottom;
+            SetSlotGraphPixel(i, edgeY);
         }
-        for (j = v7; j <= v8; j++) {
-            v10 = a3 != 0 ? v5 : v6;
-            func_ov010_0215b37c_inline(v10, j);
+        for (j = top; j <= bottom; j++) {
+            edgeX = drawLeft != 0 ? left : right;
+            SetSlotGraphPixel(edgeX, j);
         }
     }
 }

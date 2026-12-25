@@ -2,10 +2,10 @@
 
 #include "types.h"
 
-struct Unkov010_0215ba80;
+struct SlotGraphView;
 struct Unk0207d42cB;
 
-void func_ov010_0215b37c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov010_0215b598(void);
-struct Unkov010_0215ba80 *func_ov010_0215b7a4(struct Unk0207d42cB **a0);
-void func_ov010_0215ba60(void);
+void DrawSlotGraphPen(s32 x, s32 y, s32 filled, s32 drawLeft, s32 drawTop);
+void InitSlotGraphScreen(void);
+struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap);
+void NopSlotGraphCallback0(void);

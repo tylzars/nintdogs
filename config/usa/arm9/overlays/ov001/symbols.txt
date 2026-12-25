@@ -1,22 +1,22 @@
-func_ov001_0215a0a0 kind:function(arm,size=0x90) addr:0x0215a0a0
-func_ov001_0215a130 kind:function(arm,size=0x24) addr:0x0215a130
-func_ov001_0215a154 kind:function(arm,size=0x1c) addr:0x0215a154
-func_ov001_0215a170 kind:function(arm,size=0x164) addr:0x0215a170
-func_ov001_0215a2d4 kind:function(arm,size=0x15c) addr:0x0215a2d4
-func_ov001_0215a430 kind:function(arm,size=0x4) addr:0x0215a430
-func_ov001_0215a434 kind:function(arm,size=0x14) addr:0x0215a434
-func_ov001_0215a448 kind:function(arm,size=0x218) addr:0x0215a448
-func_ov001_0215a660 kind:function(arm,size=0xe0) addr:0x0215a660
-func_ov001_0215a740 kind:function(arm,size=0x25c) addr:0x0215a740
-func_ov001_0215a99c kind:function(arm,size=0x480) addr:0x0215a99c
-func_ov001_0215ae1c kind:function(arm,size=0xb3c) addr:0x0215ae1c
-func_ov001_0215b958 kind:function(arm,size=0x11c) addr:0x0215b958
-func_ov001_0215ba74 kind:function(arm,size=0xfc) addr:0x0215ba74
-func_ov001_0215bb70 kind:function(arm,size=0x66c) addr:0x0215bb70
-data_ov001_0215c1dc kind:data(any) addr:0x0215c1dc
-data_ov001_0215c1e4 kind:data(any) addr:0x0215c1e4
-data_ov001_0215c1f0 kind:data(any) addr:0x0215c1f0
-data_ov001_0215c244 kind:data(any) addr:0x0215c244
+RunTrainingBook kind:function(arm,size=0x90) addr:0x0215a0a0
+DrawTrainingWhileFading kind:function(arm,size=0x24) addr:0x0215a130
+UpdateTrainingWhileFading kind:function(arm,size=0x1c) addr:0x0215a154
+InitTrainingScreen kind:function(arm,size=0x164) addr:0x0215a170
+CreateTrainingDisplay kind:function(arm,size=0x15c) addr:0x0215a2d4
+NopTrainingCallback3 kind:function(arm,size=0x4) addr:0x0215a430
+IsTrainingDone kind:function(arm,size=0x14) addr:0x0215a434
+DrawTrainingBook kind:function(arm,size=0x218) addr:0x0215a448
+UpdateTrainingBook kind:function(arm,size=0xe0) addr:0x0215a660
+UpdateTrainingPicture kind:function(arm,size=0x25c) addr:0x0215a740
+UpdateTrainingState kind:function(arm,size=0x480) addr:0x0215a99c
+InitTrainingBook kind:function(arm,size=0xb3c) addr:0x0215ae1c
+UpdateTrainingCategoryCells kind:function(arm,size=0x11c) addr:0x0215b958
+UpdateTrainingPageButtons kind:function(arm,size=0xfc) addr:0x0215ba74
+PrintTrainingPageText kind:function(arm,size=0x66c) addr:0x0215bb70
+gTrainingPageCounts kind:data(any) addr:0x0215c1dc
+gTrainingCategoryCells kind:data(any) addr:0x0215c1e4
+gTrainingFrameCounts kind:data(any) addr:0x0215c1f0
+gTrainingPictureIds kind:data(any) addr:0x0215c244
 @4255 kind:data(any) addr:0x0215c2a0 local
 @4254 kind:data(any) addr:0x0215c2a8 local
 @4250 kind:data(any) addr:0x0215c2b0 local
@@ -61,4 +61,4 @@ data_ov001_0215c244 kind:data(any) addr:0x0215c244
 @4657 kind:data(any) addr:0x0215c510 local
 @4658 kind:data(any) addr:0x0215c524 local
 @4659 kind:data(any) addr:0x0215c52c local
-data_ov001_0215c540 kind:bss addr:0x0215c540
+gTrainingBook kind:bss addr:0x0215c540

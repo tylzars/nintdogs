@@ -7,28 +7,28 @@ struct Unk02006cb4;
 struct Unk0207d42cB;
 struct Unk02159e2c;
 struct Console;
-struct Unkov012_0215a7c0B;
+struct ConsoleTestWork;
 
-struct Unkov012_0215a7c0B {
-    /* 00 */ struct Unk02159e2c *mUnk_00;
+struct ConsoleTestWork {
+    /* 00 */ struct Unk02159e2c *mScene;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Console *mUnk_18;
-    /* 1c */ struct Unk02006cb4 *mUnk_1c;
-    /* 20 */ struct Unk02006cb4 *mUnk_20;
+    /* 08 */ s32 mKind;
+    /* 0c */ s32 mTouching;
+    /* 10 */ s32 mTouchX;
+    /* 14 */ s32 mTouchY;
+    /* 18 */ struct Console *mConsole;
+    /* 1c */ struct Unk02006cb4 *mMainOam;
+    /* 20 */ struct Unk02006cb4 *mSubOam;
 };
 
-extern u16 data_ov012_0215a7a0[16];
-extern struct Unkov012_0215a7c0B *data_ov012_0215a7c0;
+extern u16 gConsoleTestText[16];
+extern struct ConsoleTestWork *gConsoleTestWork;
 
-s32 func_ov012_0215a0a0(void);
-void func_ov012_0215a208(void);
-void func_ov012_0215a228(void);
-void func_ov012_0215a308(void);
-struct Unk02159e2c *func_ov012_0215a4dc(struct Unk0207d42cB **a0);
-void func_ov012_0215a570(void *a0, s32 a1);
-struct Unk0200562c *func_ov012_0215a6a0(struct Unk0207d42cB **a0);
-void func_ov012_0215a790(void);
+s32 RunConsoleTestScreen(void);
+void DrawConsoleTestWhileFading(void);
+void UpdateConsoleTestWhileFading(void);
+void InitConsoleTestScreen(void);
+struct Unk02159e2c *CreateConsoleTestScene(struct Unk0207d42cB **heap);
+void InitConsoleTestWork(void *heap, s32 archiveKind);
+struct Unk0200562c *CreateConsoleTestDisplay(struct Unk0207d42cB **heap);
+void NopConsoleTestCallback3(void);

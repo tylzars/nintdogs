@@ -32,330 +32,333 @@
 #include "ov007/code_0215a9cc.h"
 #include "code_020c0ec0.h"
 
-const struct Unkov007_0215e370 data_ov007_0215e370[4] = {
-    {{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};
-u8 data_ov007_0215e5b8[32] = "NintendogsBlockData";
-s64 data_ov007_0215e800 = 0;
-char *data_ov007_0215e5a0[6] = {
+const struct P2pParentPattern gP2pParentPatterns[4] = {{{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};
+u8 gRelayBlockUserId[32] = "NintendogsBlockData";
+s64 gRelayBlockRequestTick = 0;
+char *gRelayP2pStatusNames[6] = {
     "RelayP2P_STATUS_HW_OFF", "RelayP2P_STATUS_HW_ON",   "RelayP2P_STATUS_CONNECT",
     "RelayP2P_STATUS_BUSY",   "RelayP2P_STATUS_BUSY_BT", "RelayP2P_STATUS_ERROR",
 };
-s32 data_ov007_0215e808[16] = {0};
-char *data_ov007_0215e4d4[3] = {"eBtState_Ready", "eBtState_Run", "eBtState_Error"};
+s32 gRelayAidReceiving[16] = {0};
+char *gBtStateNames[3] = {"eBtState_Ready", "eBtState_Run", "eBtState_Error"};
 
-void func_ov007_0215ce38(void) {
-    s32 v1;
-    s32 v2;
-    struct Unkov007_0215e7fcB *v3;
-    struct Unkov007_0215e7fcB *v4;
+void StopRelayP2p(void) {
+    s32 i;
+    s32 zero;
+    struct RelayP2pWork *relay;
+    struct RelayP2pWork *relayAgain;
 
     CancelRequestForAids(0xffff);
     WBT_End();
-    v1 = 0;
-    data_ov007_0215e7fc->mUnk_04 = v1;
-    v2 = 0;
+    i = 0;
+    gRelayP2pWork->mBtState = i;
+    zero = 0;
     do {
-        data_ov007_0215e808[v1] = v2;
-        v1++;
-    } while (v1 < 0x10);
-    data_ov007_0215e7fc->mUnk_10c = v2;
-    data_ov007_0215e7fc->mUnk_110 = v2;
-    v3 = data_ov007_0215e7fc;
-    v3->mUnk_124 = v2;
-    v4 = data_ov007_0215e7fc;
-    v4->mUnk_128 = v2;
-    func_ov007_0215bb5c(v4, v3, v2);
+        gRelayAidReceiving[i] = zero;
+        i++;
+    } while (i < 0x10);
+    gRelayP2pWork->mSendDone = zero;
+    gRelayP2pWork->mRecvDone = zero;
+    relay = gRelayP2pWork;
+    relay->mUnk_124 = zero;
+    relayAgain = gRelayP2pWork;
+    relayAgain->mUnk_128 = zero;
+    DisconnectP2p(relayAgain, relay, zero);
 }
 
-void func_ov007_0215cdf0(void) {
-    struct Unkov007_0215e7fcB *v1;
-    s32 v2;
+void UpdateRelayP2p(void) {
+    struct RelayP2pWork *relay;
+    s32 timer;
 
-    v1 = data_ov007_0215e7fc;
-    if (!v1) {
+    relay = gRelayP2pWork;
+    if (!relay) {
         return;
     }
-    v2 = v1->mUnk_12c;
-    if (v2 > 0) {
-        v1->mUnk_12c = v2 - 1;
+    timer = relay->mPictTimer;
+    if (timer > 0) {
+        relay->mPictTimer = timer - 1;
     }
-    func_ov007_0215be24();
+    UpdateP2p();
 }
 
-s32 func_ov007_0215cdcc(void) {
-    return func_ov007_0215bb48() != 0;
+BOOL IsRelayP2pHardwareOn(void) {
+    return GetP2pState() != P2P_STATE_HW_OFF;
 }
 
-s32 func_ov007_0215cda8(void) {
-    return func_ov007_0215bb48() == 0;
+BOOL IsRelayP2pHardwareOff(void) {
+    return GetP2pState() == P2P_STATE_HW_OFF;
 }
 
-s32 func_ov007_0215cce0(void) {
-    s32 v1;
+s32 GetRelayP2pStatus(void) {
+    s32 state;
 
-    if (func_ov007_0215bac8() != 0) {
-        return 5;
+    if (HasP2pError() != 0) {
+        return RELAY_P2P_STATUS_ERROR;
     }
-    v1 = func_ov007_0215bb48();
-    switch (v1) {
-        case 0:
-            return 0;
-        case 1:
-            return 1;
-        case 2:
-        case 3:
-            if (func_ov007_0215badc() != 0) {
-                return data_ov007_0215e7fc->mUnk_04 == 0 ? 2 : 4;
+    state = GetP2pState();
+    switch (state) {
+        case P2P_STATE_HW_OFF:
+            return RELAY_P2P_STATUS_HW_OFF;
+        case P2P_STATE_HW_ON:
+            return RELAY_P2P_STATUS_HW_ON;
+        case P2P_STATE_PARENT:
+        case P2P_STATE_CHILD:
+            if (IsP2pConnected() != 0) {
+                return gRelayP2pWork->mBtState == BT_STATE_READY ? RELAY_P2P_STATUS_CONNECT : RELAY_P2P_STATUS_BUSY_BT;
             }
-            return 3;
-        case 4:
-            return 3;
+            return RELAY_P2P_STATUS_BUSY;
+        case P2P_STATE_BUSY:
+            return RELAY_P2P_STATUS_BUSY;
         default:
-            return 5;
+            return RELAY_P2P_STATUS_ERROR;
     }
 }
 
-s32 func_ov007_0215ccb0(void) {
-    struct Unkov007_0215e7fcB *v1;
-    s32 v2;
+BOOL IsRelayPictActive(void) {
+    struct RelayP2pWork *relay;
+    s32 active;
 
-    v1 = data_ov007_0215e7fc;
-    if (!v1) {
-        return 0;
+    relay = gRelayP2pWork;
+    if (!relay) {
+        return FALSE;
     }
-    if (v1->mUnk_12c > 0) {
-        v2 = 1;
+    if (relay->mPictTimer > 0) {
+        active = TRUE;
     } else {
-        v2 = 0;
+        active = FALSE;
     }
-    return v2;
+    return active;
 }
 
-s32 func_ov007_0215cc8c(void) {
-    return func_ov007_0215bb48() == 3;
+BOOL IsRelayP2pChild(void) {
+    return GetP2pState() == P2P_STATE_CHILD;
 }
 
-s32 func_ov007_0215cc10(void) {
-    struct Unkov007_0215e7fcB *v1;
-    s32 v2;
+BOOL StartRelayBlockTransfer(void) {
+    struct RelayP2pWork *relay;
+    s32 started;
 
-    if (func_ov007_0215badc() == 0) {
-        return 0;
+    if (IsP2pConnected() == 0) {
+        return FALSE;
     }
-    v1 = data_ov007_0215e7fc;
-    if (v1->mUnk_04 != 0) {
-        return 0;
+    relay = gRelayP2pWork;
+    if (relay->mBtState != BT_STATE_READY) {
+        return FALSE;
     }
-    if (TryRequestBlockCount(v1->mUnk_10a, (u32) func_ov007_0215c54c) != 0) {
-        v2 = 1;
-        data_ov007_0215e7fc->mUnk_04 = v2;
+    if (TryRequestBlockCount(relay->mTargetBitmap, (u32) ReceiveRelayBlockMessage) != 0) {
+// TRUE is also the run state.
+        started = TRUE;
+        gRelayP2pWork->mBtState = started;
     } else {
-        v2 = 0;
+        started = FALSE;
     }
-    return v2;
+    return started;
 }
 
-s32 func_ov007_0215cbe0(void) {
-    struct Unkov007_0215e7fcB *v1;
+BOOL IsRelayTransferDone(void) {
+    struct RelayP2pWork *relay;
 
-    v1 = data_ov007_0215e7fc;
-    if (v1->mUnk_10c == 1 && v1->mUnk_110 == 1) {
-        return 1;
+    relay = gRelayP2pWork;
+    if (relay->mSendDone == TRUE && relay->mRecvDone == TRUE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_ov007_0215cb40(s32 a0, u8 *a1, s32 a2) {
-    s32 v1;
+void ReceiveRelayData(s32 aid, u8 *data, s32 size) {
+    s32 state;
 
-    v1 = func_ov007_0215bb48();
-    if (v1 == 2) {
-        if (a1 == 0) {
-            data_ov007_0215e808[a0] = 0;
+    state = GetP2pState();
+    if (state == P2P_STATE_PARENT) {
+        if (data == NULL) {
+            gRelayAidReceiving[aid] = 0;
             return;
         }
-        data_ov007_0215e808[a0] = 1;
-        WBT_MpParentRecvHook(a1, a2, a0);
+        gRelayAidReceiving[aid] = 1;
+        WBT_MpParentRecvHook(data, size, aid);
         return;
     }
-    if (v1 != 3) {
+    if (state != P2P_STATE_CHILD) {
         return;
     }
-    if (a1 == 0) {
-        data_ov007_0215e808[0] = 0;
+    if (data == NULL) {
+        gRelayAidReceiving[0] = 0;
         return;
     }
-    data_ov007_0215e808[0] = 1;
-    WBT_MpChildRecvHook(a1, a2);
+    gRelayAidReceiving[0] = 1;
+    WBT_MpChildRecvHook(data, size);
 }
 
-static inline void func_ov007_0215c818_inline(void) {
+static inline void SendRelayParentData(void) {
     u16 v1;
 
-    v1 = WBT_MpParentSendHook(data_ov007_0215e7fc->mUnk_3c, 0x200);
-    func_ov007_0215ba14(data_ov007_0215e7fc->mUnk_3c, v1);
+    v1 = WBT_MpParentSendHook(gRelayP2pWork->mMpSendBuffer, 0x200);
+    SendP2pParentData(gRelayP2pWork->mMpSendBuffer, v1);
 }
 
-static inline void func_ov007_0215c818_inline2(void) {
+static inline void SendRelayChildData(void) {
     u16 v1;
 
-    v1 = WBT_MpChildSendHook(data_ov007_0215e7fc->mUnk_3c, 0x200);
-    func_ov007_0215b974(data_ov007_0215e7fc->mUnk_3c, v1);
+    v1 = WBT_MpChildSendHook(gRelayP2pWork->mMpSendBuffer, 0x200);
+    SendP2pChildData(gRelayP2pWork->mMpSendBuffer, v1);
 }
 
-static inline void func_ov007_0215c818_inline3(s32 a0) {
-    if (a0 == 2) {
-        func_ov007_0215c818_inline();
+static inline void SendRelayData(s32 state) {
+    if (state == P2P_STATE_PARENT) {
+        SendRelayParentData();
         return;
     }
-    if (a0 != 3) {
+    if (state != P2P_STATE_CHILD) {
         return;
     }
-    func_ov007_0215c818_inline2();
+    SendRelayChildData();
 }
 
-void func_ov007_0215c818(struct Unk020c1388Z *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unkov007_0215e7fcB *v3;
+void ReceiveRelayEvent(struct Unk020c1388Z *event) {
+    s32 state;
+    s32 i;
+    struct RelayP2pWork *relay;
 
-    v1 = func_ov007_0215bb48();
-    switch (a0->mUnk_00) {
+    state = GetP2pState();
+    switch (event->mUnk_00) {
         case 8:
-            if (v1 != 2) {
+            if (state != P2P_STATE_PARENT) {
                 return;
             }
-            WBT_InitParent(0x200, 0x200, func_ov007_0215c54c);
-            data_ov007_0215e7fc->mUnk_10a = 2;
-            data_ov007_0215e7fc->mUnk_10c = 0;
-            data_ov007_0215e7fc->mUnk_110 = 0;
-            for (v2 = 0; v2 < 0x10; v2++) {
-                data_ov007_0215e7fc->mUnk_40[v2] = 0;
+            WBT_InitParent(0x200, 0x200, ReceiveRelayBlockMessage);
+            gRelayP2pWork->mTargetBitmap = 2;
+            gRelayP2pWork->mSendDone = FALSE;
+            gRelayP2pWork->mRecvDone = FALSE;
+            for (i = 0; i < 0x10; i++) {
+                gRelayP2pWork->mRecvBuffers[i] = NULL;
             }
-            v3 = data_ov007_0215e7fc;
-            v3->mUnk_40[1] = v3->mUnk_120;
-            v3 = data_ov007_0215e7fc;
-            WBT_RegisterBlock(&v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c, 0);
-            if (a0->mUnk_08 != 7) {
+            relay = gRelayP2pWork;
+            relay->mRecvBuffers[1] = relay->mRecvData;
+            relay = gRelayP2pWork;
+            WBT_RegisterBlock(&relay->mBlockInfoList, 0x438, gRelayBlockUserId, relay->mSendData, relay->mSendDataSize,
+                              0);
+            if (event->mUnk_08 != 7) {
                 return;
             }
-            func_ov007_0215c818_inline();
+            SendRelayParentData();
             return;
         case 12:
-            WBT_InitChild(func_ov007_0215c54c);
-            data_ov007_0215e7fc->mUnk_10a = 1;
-            data_ov007_0215e7fc->mUnk_10c = 0;
-            data_ov007_0215e7fc->mUnk_110 = 0;
-            for (v2 = 0; v2 < 0x10; v2++) {
-                data_ov007_0215e7fc->mUnk_40[v2] = 0;
+            WBT_InitChild(ReceiveRelayBlockMessage);
+            gRelayP2pWork->mTargetBitmap = 1;
+            gRelayP2pWork->mSendDone = FALSE;
+            gRelayP2pWork->mRecvDone = FALSE;
+            for (i = 0; i < 0x10; i++) {
+                gRelayP2pWork->mRecvBuffers[i] = NULL;
             }
-            v3 = data_ov007_0215e7fc;
-            v3->mUnk_40[0] = v3->mUnk_120;
-            v3 = data_ov007_0215e7fc;
-            WBT_RegisterBlock(&v3->mUnk_08, 0x438, data_ov007_0215e5b8, v3->mUnk_118, v3->mUnk_11c, 0);
-            WBT_SetOwnAid(func_ov007_0215bb3c());
+            relay = gRelayP2pWork;
+            relay->mRecvBuffers[0] = relay->mRecvData;
+            relay = gRelayP2pWork;
+            WBT_RegisterBlock(&relay->mBlockInfoList, 0x438, gRelayBlockUserId, relay->mSendData, relay->mSendDataSize,
+                              0);
+            WBT_SetOwnAid(GetP2pAid());
             return;
         case 1:
             CancelRequestForAids(0xffff);
             WBT_End();
-            data_ov007_0215e7fc->mUnk_04 = 0;
+            gRelayP2pWork->mBtState = BT_STATE_READY;
         case 14:
-            if (a0->mUnk_04 != 0xa) {
+            if (event->mUnk_04 != 0xa) {
                 return;
             }
-            func_ov007_0215c818_inline3(v1);
+            SendRelayData(state);
             return;
         case 15:
-            func_ov007_0215c818_inline3(v1);
+            SendRelayData(state);
             return;
     }
 }
 
-s32 func_ov007_0215c7d4(void) {
-    enum { func_ov007_0215c7d4_enum } v1;
+BOOL ShouldAcceptRelayParent(void) {
+    enum { func_ov007_0215c7d4_enum } skipBssid;
 
-    v1 = (s32) data_ov007_0215e7fc->mUnk_12e;
-    return memcmp((u8 *) func_020c081c() + 4, (void *) v1, 6) != 0;
+    skipBssid = (s32) gRelayP2pWork->mSkipBssid;
+    return memcmp((u8 *) func_020c081c() + 4, (void *) skipBssid, 6) != 0;
 }
 
-void func_ov007_0215c7b8(void) {
-    data_ov007_0215e7fc->mUnk_12c = 0x3c;
+void StartRelayPictTimer(void) {
+    gRelayP2pWork->mPictTimer = 0x3c;
 }
 
-void func_ov007_0215c54c(struct Unkov007_0215c54c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct Unkov007_0215e7fcB *v4;
-    struct Unkov007_0215e7fcB *v5;
-    struct Unkov007_0215c54cB *v6;
-    struct Unkov007_0215e7fcB *v7;
-    s32 v8;
+void ReceiveRelayBlockMessage(struct Unkov007_0215c54c *message) {
+    s32 aid;
+    s32 event;
+    s32 userData;
+    struct RelayP2pWork *nodeRelay;
+    struct RelayP2pWork *dataRelay;
+    struct RelayBlockInfo *info;
+    struct RelayP2pWork *doneRelay;
+    s32 userValue;
 
-    v1 = WBT_AidbitmapToAid(a0->mUnk_0a);
-    v2 = a0->mUnk_04;
-    switch (v2) {
+    aid = WBT_AidbitmapToAid(message->mUnk_0a);
+    event = message->mUnk_04;
+    switch (event) {
         case 0xa:
-            v3 = *(u8 *) &a0->mUnk_14;
-            switch (v3) {
+            userData = *(u8 *) &message->mUnk_14;
+            switch (userData) {
                 case 1:
-                    data_ov007_0215e7fc->mUnk_124 = 1;
+                    gRelayP2pWork->mUnk_124 = 1;
                     break;
                 case 2:
-                    data_ov007_0215e7fc->mUnk_124 = 2;
+                    gRelayP2pWork->mUnk_124 = 2;
                     break;
             }
             return;
         case 8:
-            if (a0->mUnk_14 < 0x3e8) {
+            if (message->mUnk_14 < 0x3e8) {
                 return;
             }
-            data_ov007_0215e7fc->mUnk_04 = 0;
-            data_ov007_0215e7fc->mUnk_10c = 1;
+            gRelayP2pWork->mBtState = BT_STATE_READY;
+            gRelayP2pWork->mSendDone = TRUE;
             return;
         case 3:
-            if (a0->mUnk_08 != 0) {
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            v4 = data_ov007_0215e7fc;
-            if (TryRequestBlockNode(v4->mUnk_10a, 0, v4->mUnk_80, (u32) func_ov007_0215c54c) == 0) {
-                data_ov007_0215e7fc->mUnk_04 = 2;
+            nodeRelay = gRelayP2pWork;
+            if (TryRequestBlockNode(nodeRelay->mTargetBitmap, 0, nodeRelay->mBlockInfos,
+                                    (u32) ReceiveRelayBlockMessage) == 0) {
+                gRelayP2pWork->mBtState = BT_STATE_ERROR;
             }
             return;
         case 7:
-            if (a0->mUnk_08 != 0) {
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            v5 = data_ov007_0215e7fc;
-            v6 = v5->mUnk_80[v1];
-            if (TryRequestBlockData(v5->mUnk_10a, v6->mUnk_00, v5->mUnk_40, v6->mUnk_04, v5->mUnk_c0,
-                                    (u32) func_ov007_0215c54c) == 0) {
-                data_ov007_0215e7fc->mUnk_04 = 2;
+            dataRelay = gRelayP2pWork;
+            info = dataRelay->mBlockInfos[aid];
+            if (TryRequestBlockData(dataRelay->mTargetBitmap, info->mBlockId, dataRelay->mRecvBuffers, info->mBlockSize,
+                                    dataRelay->mRecvBitmaps, (u32) ReceiveRelayBlockMessage) == 0) {
+                gRelayP2pWork->mBtState = BT_STATE_ERROR;
                 return;
             }
-            data_ov007_0215e800 = OS_GetTick();
+            gRelayBlockRequestTick = OS_GetTick();
             return;
         case 5:
-            if (a0->mUnk_08 != 0) {
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            data_ov007_0215e7fc->mUnk_04 = 0;
-            data_ov007_0215e7fc->mUnk_110 = 1;
+            gRelayP2pWork->mBtState = BT_STATE_READY;
+            gRelayP2pWork->mRecvDone = TRUE;
             return;
         case 0xb:
-            v7 = data_ov007_0215e7fc;
-            v8 = v7->mUnk_100;
-            switch (v8) {
+            doneRelay = gRelayP2pWork;
+            userValue = doneRelay->mUnk_100;
+            switch (userValue) {
                 case 1:
-                    v7->mUnk_128 = 1;
+                    doneRelay->mUnk_128 = 1;
                     break;
                 case 2:
-                    v7->mUnk_128 = 2;
+                    doneRelay->mUnk_128 = 2;
                     break;
             }
             return;
         case 0x10:
-            data_ov007_0215e7fc->mUnk_04 = 0;
+            gRelayP2pWork->mBtState = BT_STATE_READY;
             return;
         case 0:
         case 1:
@@ -372,259 +375,261 @@ void func_ov007_0215c54c(struct Unkov007_0215c54c *a0) {
     }
 }
 
-u8 func_ov007_0215c39c(u8 a0) {
-    s32 v1;
-    s32 v2;
-    struct Unkov007_0215e7fcB *v3;
-    s32 b0;
-    s32 b4;
-    u8 *v4;
+u8 PrintRelayParentData(u8 line) {
+    s32 aid;
+    s32 i;
+    struct RelayP2pWork *relay;
+    s32 received;
+    s32 total;
+    u8 *blockSize;
 
-    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b0, &b4) != 0) {
-        func_02005e68(1, a0, "DLProg:  %d / %d", b0, b4);
-        a0++;
+    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total) !=
+        0) {
+        func_02005e68(1, line, "DLProg:  %d / %d", received, total);
+        line++;
     }
-    func_02005e68(1, a0, "AID: RecvData");
-    a0++;
-    for (v1 = 0; v1 < 0x10; v1++) {
-        if (data_ov007_0215e7fc->mUnk_40[v1] != 0) {
-            func_02005e68(1, a0, "%d", v1);
-            for (v2 = 0; v2 < 0xa; v2++) {
-                func_02005e68(v2 + 5, a0, "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
+    func_02005e68(1, line, "AID: RecvData");
+    line++;
+    for (aid = 0; aid < 0x10; aid++) {
+        if (gRelayP2pWork->mRecvBuffers[aid] != NULL) {
+            func_02005e68(1, line, "%d", aid);
+            for (i = 0; i < 0xa; i++) {
+                func_02005e68(i + 5, line, "%c", gRelayP2pWork->mRecvBuffers[aid][i]);
             }
-            func_02005e68(0xf, a0, "...");
-            for (v2 = 0; v2 < 0xa; v2++) {
-                v3 = data_ov007_0215e7fc;
-                v4 = (u8 *) v3->mUnk_80[WBT_AidbitmapToAid(v3->mUnk_10a)]->mUnk_04;
-                func_02005e68(v2 + 0x12, a0, "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
+            func_02005e68(0xf, line, "...");
+            for (i = 0; i < 0xa; i++) {
+                relay = gRelayP2pWork;
+                blockSize = (u8 *) relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
+                func_02005e68(i + 0x12, line, "%c", (&blockSize[(s32) &gRelayP2pWork->mRecvBuffers[aid][i]])[-0xa]);
             }
-            a0++;
+            line++;
         }
     }
-    return a0;
+    return line;
 }
 
-u8 func_ov007_0215c1e8(u8 a0) {
-    s32 v1;
-    s32 v2;
-    struct Unkov007_0215e7fcB *v3;
-    s32 b0;
-    s32 b4;
-    u8 *v4;
+u8 PrintRelayChildData(u8 line) {
+    s32 aid;
+    s32 i;
+    struct RelayP2pWork *relay;
+    s32 received;
+    s32 total;
+    u8 *blockSize;
 
-    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(data_ov007_0215e7fc->mUnk_10a), &b0, &b4) != 0) {
-        func_02005e68(1, a0, "DLProg:  %d / %d", b0, b4);
-        a0++;
+    if (WBT_GetCurrentDownloadProgress(0x438, WBT_AidbitmapToAid(gRelayP2pWork->mTargetBitmap), &received, &total) !=
+        0) {
+        func_02005e68(1, line, "DLProg:  %d / %d", received, total);
+        line++;
     }
-    func_02005e68(1, a0 + 1, "AID: RecvData");
-    a0 += 2;
-    for (v1 = 0; v1 < 0x10; v1++) {
-        if (data_ov007_0215e7fc->mUnk_40[v1] != 0) {
-            func_02005e68(1, a0, "%d", v1);
-            for (v2 = 0; v2 < 0xa; v2++) {
-                func_02005e68(v2 + 5, a0, "%c", data_ov007_0215e7fc->mUnk_40[v1][v2]);
+    func_02005e68(1, line + 1, "AID: RecvData");
+    line += 2;
+    for (aid = 0; aid < 0x10; aid++) {
+        if (gRelayP2pWork->mRecvBuffers[aid] != NULL) {
+            func_02005e68(1, line, "%d", aid);
+            for (i = 0; i < 0xa; i++) {
+                func_02005e68(i + 5, line, "%c", gRelayP2pWork->mRecvBuffers[aid][i]);
             }
-            func_02005e68(0xf, a0, "...");
-            for (v2 = 0; v2 < 0xa; v2++) {
-                v3 = data_ov007_0215e7fc;
-                v4 = (u8 *) v3->mUnk_80[WBT_AidbitmapToAid(v3->mUnk_10a)]->mUnk_04;
-                func_02005e68(v2 + 0x12, a0, "%c", (&v4[(s32) &data_ov007_0215e7fc->mUnk_40[v1][v2]])[-0xa]);
+            func_02005e68(0xf, line, "...");
+            for (i = 0; i < 0xa; i++) {
+                relay = gRelayP2pWork;
+                blockSize = (u8 *) relay->mBlockInfos[WBT_AidbitmapToAid(relay->mTargetBitmap)]->mBlockSize;
+                func_02005e68(i + 0x12, line, "%c", (&blockSize[(s32) &gRelayP2pWork->mRecvBuffers[aid][i]])[-0xa]);
             }
-            a0++;
+            line++;
         }
     }
-    return a0;
+    return line;
 }
 
-UserGameInfo data_ov007_0215e848;
+UserGameInfo gRelayUserGameInfo;
 
-s32 func_ov007_0215c0c0(u8 a0) {
-    s32 v1;
-    struct Unkov007_0215e7fcB *v2;
-    u8 v3;
-    s32 v4;
+s32 PrintRelayP2pStatus(u8 line) {
+    s32 next;
+    struct RelayP2pWork *relay;
+    u8 dataLine;
+    s32 state;
 
-    v1 = func_ov007_0215a0a0(a0);
-    func_02005e68(0, (v1 + 1) & 0xff, "%s", data_ov007_0215e5a0[func_ov007_0215cce0()]);
-    func_02005e68(0, (v1 + 2) & 0xff, "%s ,IsFin:%1d ", data_ov007_0215e4d4[data_ov007_0215e7fc->mUnk_04]);
-    v2 = data_ov007_0215e7fc;
-    func_02005e68(1, (v1 + 3) & 0xff, "WBT_AID:%d, Snd:%d,Rcv:%d", WBT_GetOwnAid(), v2->mUnk_10c, v2->mUnk_110);
-    func_02005e68(1, (v1 + 4) & 0xff, "UsrInfo:%d PICT:%d", data_ov007_0215e848.mUnk_00_h,
-                  data_ov007_0215e7fc->mUnk_12c);
-    v3 = (v1 + 5) & 0xff;
-    v4 = func_ov007_0215bb48();
-    switch (v4) {
-        case 2:
-            v3 = func_ov007_0215c39c(v3);
+    next = PrintP2pStatus(line);
+    func_02005e68(0, (next + 1) & 0xff, "%s", gRelayP2pStatusNames[GetRelayP2pStatus()]);
+    func_02005e68(0, (next + 2) & 0xff, "%s ,IsFin:%1d ", gBtStateNames[gRelayP2pWork->mBtState]);
+    relay = gRelayP2pWork;
+    func_02005e68(1, (next + 3) & 0xff, "WBT_AID:%d, Snd:%d,Rcv:%d", WBT_GetOwnAid(), relay->mSendDone,
+                  relay->mRecvDone);
+    func_02005e68(1, (next + 4) & 0xff, "UsrInfo:%d PICT:%d", gRelayUserGameInfo.mUnk_00_h, gRelayP2pWork->mPictTimer);
+    dataLine = (next + 5) & 0xff;
+    state = GetP2pState();
+    switch (state) {
+        case P2P_STATE_PARENT:
+            dataLine = PrintRelayParentData(dataLine);
             break;
-        case 3:
-            v3 = func_ov007_0215c1e8(v3);
+        case P2P_STATE_CHILD:
+            dataLine = PrintRelayChildData(dataLine);
             break;
     }
-    return v3;
+    return dataLine;
 }
 
-void func_ov007_0215bf84(s32 *a0, ParentParameter *a1) {
-    struct Unkov007_0215e7e0 *v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
+void InitP2p(s32 *heap, ParentParameter *parentParam) {
+    struct P2pWork *work;
+    s32 sendSize;
+    s32 childSize;
+    u32 recvSize;
+    u32 otherSize;
 
-    v1 = func_020038a8(a0, 0x5c);
-    data_ov007_0215e7e0 = v1;
-    v1->mUnk_28 = 0;
-    data_ov007_0215e7e0->mUnk_00 = a1;
-    data_ov007_0215e7e0->mUnk_3c = 0;
-    data_ov007_0215e7e0->mUnk_14 = 0;
-    data_ov007_0215e7e0->mUnk_18 = 0;
-    data_ov007_0215e7e0->mUnk_1c = 0;
-    data_ov007_0215e7e0->mUnk_20 = 0;
-    data_ov007_0215e7e0->mUnk_24 = 0;
-    v2 = (a1->mParentMaxSize + 0x23) & ~0x1f;
-    v3 = (a1->mChildMaxSize + 0x21) & ~0x1f;
-    if (v2 <= v3) {
-        v2 = v3;
+    work = func_020038a8(heap, 0x5c);
+    gP2pWork = work;
+    work->mState = P2P_STATE_HW_OFF;
+    gP2pWork->mParentParam = parentParam;
+    gP2pWork->mSendReady = FALSE;
+    gP2pWork->mReceiveCallback = NULL;
+    gP2pWork->mEventCallback = NULL;
+    gP2pWork->mChildFilterCallback = NULL;
+    gP2pWork->mParentFilterCallback = NULL;
+    gP2pWork->mGameFoundCallback = NULL;
+    sendSize = (parentParam->mParentMaxSize + 0x23) & ~0x1f;
+    childSize = (parentParam->mChildMaxSize + 0x21) & ~0x1f;
+    if (sendSize <= childSize) {
+        sendSize = childSize;
     }
-    data_ov007_0215e7e0->mUnk_04 = v2;
-    data_ov007_0215e7e0->mUnk_08 = func_02003850(a0, data_ov007_0215e7e0->mUnk_04, 0x20);
-    v4 = ((a1->mChildMaxSize + 0xe) * a1->mMaxEntry + 0x29 & ~0x1f) << 1;
-    v5 = ((a1->mParentMaxSize + 0x55) & ~0x1f) << 1;
-    if (v4 <= v5) {
-        v4 = v5;
+    gP2pWork->mSendBufferSize = sendSize;
+    gP2pWork->mSendBuffer = func_02003850(heap, gP2pWork->mSendBufferSize, 0x20);
+    recvSize = ((parentParam->mChildMaxSize + 0xe) * parentParam->mMaxEntry + 0x29 & ~0x1f) << 1;
+    otherSize = ((parentParam->mParentMaxSize + 0x55) & ~0x1f) << 1;
+    if (recvSize <= otherSize) {
+        recvSize = otherSize;
     }
-    data_ov007_0215e7e0->mUnk_0c = v4;
-    data_ov007_0215e7e0->mUnk_10 = func_02003850(a0, data_ov007_0215e7e0->mUnk_0c, 0x20);
-    data_ov007_0215e7e0->mUnk_44 = 0;
-    data_ov007_0215e7e0->mUnk_48 = 0;
-    data_ov007_0215e7e0->mUnk_38 = 0;
+    gP2pWork->mRecvBufferSize = recvSize;
+    gP2pWork->mRecvBuffer = func_02003850(heap, gP2pWork->mRecvBufferSize, 0x20);
+    gP2pWork->mChannel = 0;
+    gP2pWork->mAutoRole = 0;
+    gP2pWork->mResetPending = 0;
     func_020c0840();
 }
 
-void func_ov007_0215be24(void) {
-    s32 v1;
-    struct Unkov007_0215e7e0 *v2;
-    struct Unkov007_0215e7e0 *v3;
-    struct Unkov007_0215e7e0 *v4;
-    struct Unkov007_0215e7e0 *v5;
-    struct Unkov007_0215e7e0 *v6;
-    struct Unkov007_0215e7e0 *v7;
-    u8 b0[4];
+void UpdateP2p(void) {
+    s32 request;
+    struct P2pWork *work;
+    struct P2pWork *timerWork;
+    struct P2pWork *expiredWork;
+    struct P2pWork *turnWork;
+    struct P2pWork *patternWork;
+    struct P2pWork *resetWork;
+    u8 buffer[4];
 
-    v1 = data_ov007_0215e7e0->mUnk_38;
-    if (v1 != 0 && v1 == 1 && func_020bfe50(func_ov007_0215b2ec, b0) != 0) {
-        data_ov007_0215e7e0->mUnk_28 = 4;
+    request = gP2pWork->mResetPending;
+    if (request != 0 && request == 1 && func_020bfe50(ReceiveP2pResetReply, buffer) != 0) {
+        gP2pWork->mState = P2P_STATE_BUSY;
     }
-    data_ov007_0215e7e0->mUnk_38 = 0;
-    v2 = data_ov007_0215e7e0;
-    if (v2->mUnk_48 != 1) {
+    gP2pWork->mResetPending = 0;
+    work = gP2pWork;
+    if (work->mAutoRole != 1) {
         return;
     }
-    if (v2->mUnk_28 != 2) {
+    if (work->mState != P2P_STATE_PARENT) {
         return;
     }
     if (func_020c07ec() != 0) {
         return;
     }
-    v3 = data_ov007_0215e7e0;
-    v3->mUnk_58 = v3->mUnk_58 - 0x10;
-    v4 = data_ov007_0215e7e0;
-    if (v4->mUnk_58 >= 0) {
+    timerWork = gP2pWork;
+    timerWork->mParentTimer = timerWork->mParentTimer - 0x10;
+    expiredWork = gP2pWork;
+    if (expiredWork->mParentTimer >= 0) {
         return;
     }
-    v4->mUnk_54 = v4->mUnk_54 + 1;
-    v5 = data_ov007_0215e7e0;
-    if (v5->mUnk_54 >= 4) {
-        v5->mUnk_54 = 0;
-        data_ov007_0215e7e0->mUnk_56 = OS_GetTick() & 3;
+    expiredWork->mSequenceIndex = expiredWork->mSequenceIndex + 1;
+    turnWork = gP2pWork;
+    if (turnWork->mSequenceIndex >= 4) {
+        turnWork->mSequenceIndex = 0;
+        gP2pWork->mPatternIndex = OS_GetTick() & 3;
     }
-    v6 = data_ov007_0215e7e0;
-    if (data_ov007_0215e370[v6->mUnk_56].mUnk_00[v6->mUnk_54] != 0) {
-        v6->mUnk_58 = 0x384;
+    patternWork = gP2pWork;
+    if (gP2pParentPatterns[patternWork->mPatternIndex].mKeepParent[patternWork->mSequenceIndex] != 0) {
+        patternWork->mParentTimer = 0x384;
         return;
     }
-    v6->mUnk_2c = 3;
-    v7 = data_ov007_0215e7e0;
-    if (v7->mUnk_38 == 0) {
-        v7->mUnk_38 = 1;
+    patternWork->mTargetState = P2P_STATE_CHILD;
+    resetWork = gP2pWork;
+    if (resetWork->mResetPending == 0) {
+        resetWork->mResetPending = 1;
     }
 }
 
-s32 func_ov007_0215bda0(void) {
-    struct Unkov007_0215e7e0 *v1;
-    u16 b0[2];
+BOOL StartP2pHardware(void) {
+    struct P2pWork *work;
+    u16 buffer[2];
 
-    v1 = data_ov007_0215e7e0;
-    if (v1->mUnk_28 == 0) {
-        v1->mUnk_34 = 0;
-        data_ov007_0215e7e0->mUnk_30 = 0;
-        data_ov007_0215e7e0->mUnk_32 = 0;
-        if (func_020c0720(2, b0) == 0) {
-            return 0;
+    work = gP2pWork;
+    if (work->mState == P2P_STATE_HW_OFF) {
+        work->mHasError = FALSE;
+        gP2pWork->mErrorCode = 0;
+        gP2pWork->mErrorApi = 0;
+        if (func_020c0720(2, buffer) == 0) {
+            return FALSE;
         }
-        return func_020c05a4(func_ov007_0215b8f4, b0);
+        return func_020c05a4(ReceiveP2pEnableReply, buffer);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov007_0215bd24(void) {
-    struct Unkov007_0215e7e0 *v1;
-    u8 b0[4];
+BOOL StopP2pHardware(void) {
+    struct P2pWork *work;
+    u8 buffer[4];
 
-    v1 = data_ov007_0215e7e0;
-    if (v1->mUnk_28 == 1) {
-        v1->mUnk_28 = 4;
-        if (func_020c04f0(func_ov007_0215b8bc, b0) == 0) {
-            return 0;
+    work = gP2pWork;
+    if (work->mState == P2P_STATE_HW_ON) {
+        work->mState = P2P_STATE_BUSY;
+        if (func_020c04f0(ReceiveP2pShutdownPowerOnReply, buffer) == 0) {
+            return FALSE;
         }
-        data_ov007_0215e7e0->mUnk_2c = 0;
-        return 1;
+        gP2pWork->mTargetState = P2P_STATE_HW_OFF;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov007_0215bcb8(void) {
-    struct Unkov007_0215e7e0 *v1;
-    u8 b0[4];
+BOOL StartP2pAsChild(void) {
+    struct P2pWork *work;
+    u8 buffer[4];
 
-    v1 = data_ov007_0215e7e0;
-    if (v1->mUnk_28 != 1) {
-        return 0;
+    work = gP2pWork;
+    if (work->mState != P2P_STATE_HW_ON) {
+        return FALSE;
     }
-    v1->mUnk_48 = 0;
-    data_ov007_0215e7e0->mUnk_2c = 3;
-    data_ov007_0215e7e0->mUnk_28 = 4;
-    func_020c04f0(func_ov007_0215b578, b0);
-    return 1;
+    work->mAutoRole = 0;
+    gP2pWork->mTargetState = P2P_STATE_CHILD;
+    gP2pWork->mState = P2P_STATE_BUSY;
+    func_020c04f0(ReceiveP2pPowerOnReply, buffer);
+    return TRUE;
 }
 
-void func_ov007_0215bb5c(struct Unkov007_0215e7fcB *a0, struct Unkov007_0215e7fcB *a1, s32 a2) {
-    struct Unkov007_0215e7e0 *v1;
+void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
+    struct P2pWork *work;
     void *v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov007_0215e7e0 *v5;
-    s32 v6;
-    struct Unkov007_0215e7e0 *v7;
+    s32 state;
+    s32 wmState;
+    struct P2pWork *resetWork;
+    s32 connectedState;
+    struct P2pWork *busyWork;
 
-    v1 = data_ov007_0215e7e0;
-    v2 = (void *) v1->mUnk_34;
+    work = gP2pWork;
+    v2 = (void *) work->mHasError;
     if (v2 != 0) {
         a2 = 0;
-        v1->mUnk_34 = a2;
-        v2 = data_ov007_0215e7e0;
-        ((struct Unkov007_0215e7e0 *) v2)->mUnk_30 = a2;
-        data_ov007_0215e7e0->mUnk_32 = a2;
+        work->mHasError = a2;
+        v2 = gP2pWork;
+        ((struct P2pWork *) v2)->mErrorCode = a2;
+        gP2pWork->mErrorApi = a2;
     }
-    v3 = data_ov007_0215e7e0->mUnk_28;
-    switch (v3) {
-        case 0:
-        case 1:
+    state = gP2pWork->mState;
+    switch (state) {
+        case P2P_STATE_HW_OFF:
+        case P2P_STATE_HW_ON:
             break;
-        case 4:
-            func_020bf8c0(v3, v2, a2, v1);
-            v4 = func_020c080c();
-            switch (v4) {
+        case P2P_STATE_BUSY:
+            func_020bf8c0(state, v2, a2, work);
+            wmState = func_020c080c();
+            switch (wmState) {
                 case 3:
                 case 4:
                 case 5:
@@ -634,20 +639,20 @@ void func_ov007_0215bb5c(struct Unkov007_0215e7fcB *a0, struct Unkov007_0215e7fc
                 case 9:
                 case 0xa:
                 case 0xb:
-                    data_ov007_0215e7e0->mUnk_28 = 4;
-                    data_ov007_0215e7e0->mUnk_2c = 1;
-                    v5 = data_ov007_0215e7e0;
-                    if (v5->mUnk_38 == 0) {
-                        v5->mUnk_38 = 1;
+                    gP2pWork->mState = P2P_STATE_BUSY;
+                    gP2pWork->mTargetState = P2P_STATE_HW_ON;
+                    resetWork = gP2pWork;
+                    if (resetWork->mResetPending == 0) {
+                        resetWork->mResetPending = 1;
                     }
                     break;
             }
             break;
-        case 2:
-        case 3:
-            func_020bf8c0(v3, v2, a2, v1);
-            v6 = func_020c080c();
-            switch (v6) {
+        case P2P_STATE_PARENT:
+        case P2P_STATE_CHILD:
+            func_020bf8c0(state, v2, a2, work);
+            connectedState = func_020c080c();
+            switch (connectedState) {
                 case 3:
                 case 4:
                 case 5:
@@ -657,11 +662,11 @@ void func_ov007_0215bb5c(struct Unkov007_0215e7fcB *a0, struct Unkov007_0215e7fc
                 case 9:
                 case 0xa:
                 case 0xb:
-                    data_ov007_0215e7e0->mUnk_28 = 4;
-                    data_ov007_0215e7e0->mUnk_2c = 1;
-                    v7 = data_ov007_0215e7e0;
-                    if (v7->mUnk_38 == 0) {
-                        v7->mUnk_38 = 1;
+                    gP2pWork->mState = P2P_STATE_BUSY;
+                    gP2pWork->mTargetState = P2P_STATE_HW_ON;
+                    busyWork = gP2pWork;
+                    if (busyWork->mResetPending == 0) {
+                        busyWork->mResetPending = 1;
                     }
                     break;
             }
@@ -669,190 +674,190 @@ void func_ov007_0215bb5c(struct Unkov007_0215e7fcB *a0, struct Unkov007_0215e7fc
     }
 }
 
-s32 func_ov007_0215bb48(void) {
-    return data_ov007_0215e7e0->mUnk_28;
+s32 GetP2pState(void) {
+    return gP2pWork->mState;
 }
 
-s32 func_ov007_0215bb3c(void) {
+s32 GetP2pAid(void) {
     return func_020c07fc();
 }
 
-s32 func_ov007_0215badc(void) {
-    s32 v1;
+BOOL IsP2pConnected(void) {
+    s32 state;
 
-    v1 = data_ov007_0215e7e0->mUnk_28;
-    if (v1 == 2) {
+    state = gP2pWork->mState;
+    if (state == P2P_STATE_PARENT) {
         if (func_020c07ec() != 0) {
-            return 1;
+            return TRUE;
         }
-    } else if (v1 == 3) {
-        return 1;
+    } else if (state == P2P_STATE_CHILD) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_ov007_0215bac8(void) {
-    return data_ov007_0215e7e0->mUnk_34;
+BOOL HasP2pError(void) {
+    return gP2pWork->mHasError;
 }
 
-s32 func_ov007_0215bab4(void) {
-    return data_ov007_0215e7e0->mUnk_30;
+s32 GetP2pErrorCode(void) {
+    return gP2pWork->mErrorCode;
 }
 
-void func_ov007_0215ba14(void *a0, u16 a1) {
-    struct Unkov007_0215e7e0 *v1;
+void SendP2pParentData(void *data, u16 size) {
+    struct P2pWork *work;
 
-    if (a1 > func_020c0834()->mParentMaxSize) {
+    if (size > func_020c0834()->mParentMaxSize) {
         return;
     }
-    v1 = data_ov007_0215e7e0;
-    if (v1->mUnk_3c == 0) {
+    work = gP2pWork;
+    if (work->mSendReady == 0) {
         return;
     }
-    v1->mUnk_3c = 0;
-    if (SetMPDataToPortEx((WirelessMessageCallback) func_ov007_0215a43c, 0, a0, a1, 0xffff, 5, 2) != 2) {
-        data_ov007_0215e7e0->mUnk_3c = 1;
+    work->mSendReady = FALSE;
+    if (SetMPDataToPortEx((WirelessMessageCallback) ReceiveP2pSendReply, 0, data, size, 0xffff, 5, 2) != 2) {
+        gP2pWork->mSendReady = TRUE;
     }
 }
 
-void func_ov007_0215b974(void *a0, u16 a1) {
-    struct Unkov007_0215e7e0 *v1;
+void SendP2pChildData(void *data, u16 size) {
+    struct P2pWork *work;
 
-    if (a1 > func_020c081c()->mUnk_4e) {
+    if (size > func_020c081c()->mUnk_4e) {
         return;
     }
-    v1 = data_ov007_0215e7e0;
-    if (v1->mUnk_3c == 0) {
+    work = gP2pWork;
+    if (work->mSendReady == 0) {
         return;
     }
-    v1->mUnk_3c = 0;
-    if (SetMPDataToPortEx((WirelessMessageCallback) func_ov007_0215a43c, 0, a0, a1, 0xffff, 5, 2) != 2) {
-        data_ov007_0215e7e0->mUnk_3c = 1;
+    work->mSendReady = FALSE;
+    if (SetMPDataToPortEx((WirelessMessageCallback) ReceiveP2pSendReply, 0, data, size, 0xffff, 5, 2) != 2) {
+        gP2pWork->mSendReady = TRUE;
     }
 }
 
-void func_ov007_0215b960(s32 (*a0)()) {
-    data_ov007_0215e7e0->mUnk_14 = a0;
+void SetP2pReceiveCallback(s32 (*callback)()) {
+    gP2pWork->mReceiveCallback = callback;
 }
 
-void func_ov007_0215b94c(s32 (*a0)()) {
-    data_ov007_0215e7e0->mUnk_18 = a0;
+void SetP2pEventCallback(s32 (*callback)()) {
+    gP2pWork->mEventCallback = callback;
 }
 
-void func_ov007_0215b938(s32 (*a0)()) {
-    data_ov007_0215e7e0->mUnk_20 = a0;
+void SetP2pParentFilterCallback(s32 (*callback)()) {
+    gP2pWork->mParentFilterCallback = callback;
 }
 
-void func_ov007_0215b924(s32 (*a0)()) {
-    data_ov007_0215e7e0->mUnk_24 = a0;
+void SetP2pGameFoundCallback(s32 (*callback)()) {
+    gP2pWork->mGameFoundCallback = callback;
 }
 
-void func_ov007_0215b8f4(struct Unk020c056c *a0) {
-    if (func_020c056c(a0) != 0) {
-        data_ov007_0215e7e0->mUnk_28 = 1;
+void ReceiveP2pEnableReply(struct Unk020c056c *reply) {
+    if (func_020c056c(reply) != 0) {
+        gP2pWork->mState = P2P_STATE_HW_ON;
     }
 }
 
-void func_ov007_0215b8bc(struct Unk020c046c *a0) {
-    u8 b0[4];
+void ReceiveP2pShutdownPowerOnReply(struct Unk020c046c *reply) {
+    u8 buffer[4];
 
-    if (func_020c046c(a0) == 0) {
+    if (func_020c046c(reply) == 0) {
         return;
     }
-    func_020c02ac(func_ov007_0215b88c, b0);
+    func_020c02ac(ReceiveP2pEndReply, buffer);
 }
 
-void func_ov007_0215b88c(struct Unk020c0278 *a0) {
-    if (func_020c0278(a0) != 0) {
-        data_ov007_0215e7e0->mUnk_28 = 0;
+void ReceiveP2pEndReply(struct Unk020c0278 *reply) {
+    if (func_020c0278(reply) != 0) {
+        gP2pWork->mState = P2P_STATE_HW_OFF;
     }
 }
 
-void func_ov007_0215b578(struct Unk020c046c *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unkov007_0215e7e0 *v3;
-    u16 v4;
-    s32 v5;
-    u16 v9;
-    s32 v12;
-    struct Unkov007_0215e7e0 *v13;
-    u16 v14;
-    s32 v15;
-    struct Unk02155680 *v16;
-    s32 v17;
-    u8 b0[2];
-    u16 b2;
+void ReceiveP2pPowerOnReply(struct Unk020c046c *reply) {
+    s32 target;
+    s32 indResult;
+    struct P2pWork *work;
+    u16 errorCode;
+    s32 indDone;
+    u16 measureResult;
+    s32 childInd;
+    struct P2pWork *childWork;
+    u16 childError;
+    s32 childDone;
+    struct Unk02155680 *scanParam;
+    s32 scanResult;
+    u8 buffer[2];
+    u16 result;
 
-    if (func_020c046c(a0) == 0) {
+    if (func_020c046c(reply) == 0) {
         return;
     }
-    v1 = data_ov007_0215e7e0->mUnk_2c;
-    switch (v1) {
+    target = gP2pWork->mTargetState;
+    switch (target) {
         default:
             return;
-        case 1:
-            func_020c0448(func_ov007_0215b548, b0);
+        case P2P_STATE_HW_ON:
+            func_020c0448(ReceiveP2pPowerOffReply, buffer);
             return;
-        case 2:
-            v2 = SetIndCallback((WirelessMessageCallback) func_ov007_0215b544);
-            if (v2 != 0) {
-                v3 = data_ov007_0215e7e0;
-                v4 = v2;
-                if (v3->mUnk_34 != 1) {
-                    v3->mUnk_34 = 1;
-                    data_ov007_0215e7e0->mUnk_30 = v4;
-                    data_ov007_0215e7e0->mUnk_32 = 0x80;
+        case P2P_STATE_PARENT:
+            indResult = SetIndCallback((WirelessMessageCallback) NopP2pIndication);
+            if (indResult != 0) {
+                work = gP2pWork;
+                errorCode = indResult;
+                if (work->mHasError != 1) {
+                    work->mHasError = TRUE;
+                    gP2pWork->mErrorCode = errorCode;
+                    gP2pWork->mErrorApi = 0x80;
                 }
-                v5 = 0;
+                indDone = 0;
             } else {
-                v5 = 1;
+                indDone = 1;
             }
-            if (v5 == 0) {
+            if (indDone == 0) {
                 return;
             }
-            data_ov007_0215e7e0->mUnk_44 = 0;
-            data_ov007_0215e7e0->mUnk_46 = 0x65;
-            v9 = MeasureNextP2pChannel(1);
-            if (v9 == 0x16) {
-                SetP2pError(v9, 0x1e);
+            gP2pWork->mChannel = 0;
+            gP2pWork->mMinBusyRatio = 0x65;
+            measureResult = MeasureNextP2pChannel(1);
+            if (measureResult == 0x16) {
+                SetP2pError(measureResult, 0x1e);
                 return;
             }
-            if (v9 == 2) {
+            if (measureResult == 2) {
                 return;
             }
-            SetP2pError(v9, 0x1e);
+            SetP2pError(measureResult, 0x1e);
             return;
-        case 3:
-            v12 = SetIndCallback((WirelessMessageCallback) func_ov007_0215b544);
-            if (v12 != 0) {
-                v13 = data_ov007_0215e7e0;
-                v14 = v12;
-                if (v13->mUnk_34 != 1) {
-                    v13->mUnk_34 = 1;
-                    data_ov007_0215e7e0->mUnk_30 = v14;
-                    data_ov007_0215e7e0->mUnk_32 = 0x80;
+        case P2P_STATE_CHILD:
+            childInd = SetIndCallback((WirelessMessageCallback) NopP2pIndication);
+            if (childInd != 0) {
+                childWork = gP2pWork;
+                childError = childInd;
+                if (childWork->mHasError != 1) {
+                    childWork->mHasError = TRUE;
+                    gP2pWork->mErrorCode = childError;
+                    gP2pWork->mErrorApi = 0x80;
                 }
-                v15 = 0;
+                childDone = 0;
             } else {
-                v15 = 1;
+                childDone = 1;
             }
-            if (v15 == 0) {
+            if (childDone == 0) {
                 return;
             }
-            data_ov007_0215e7e0->mUnk_44 = func_020bfba4(data_ov007_0215e7e0->mUnk_44);
-            func_020bf9a8(data_ov007_0215e7e0->mUnk_44);
-            if (data_ov007_0215e7e0->mUnk_48 == 1) {
-                v16 = func_020c0828();
-                v16->mUnk_06 = func_020bfb34();
+            gP2pWork->mChannel = func_020bfba4(gP2pWork->mChannel);
+            func_020bf9a8(gP2pWork->mChannel);
+            if (gP2pWork->mAutoRole == 1) {
+                scanParam = func_020c0828();
+                scanParam->mUnk_06 = func_020bfb34();
             }
-            if (func_020c0088(func_ov007_0215a9cc, &b2) != 0) {
+            if (func_020c0088(ReceiveP2pScanReply, &result) != 0) {
                 return;
             }
-            v17 = b2;
-            SetP2pError(v17, 0xa);
+            scanResult = result;
+            SetP2pError(scanResult, 0xa);
             return;
     }
 }
 
-struct Unkov007_0215e7fcB *data_ov007_0215e7fc;
+struct RelayP2pWork *gRelayP2pWork;

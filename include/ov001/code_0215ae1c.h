@@ -1,25 +1,31 @@
 #pragma once
 
+#define TRAINING_CATEGORY_DISC 0
+#define TRAINING_CATEGORY_AGILITY 1
+#define TRAINING_CATEGORY_CONTEST 2
+#define TRAINING_CATEGORY_TRICK 3
+#define TRAINING_CATEGORY_CARE 4
+#define TRAINING_CATEGORY_NET 5
 #include "types.h"
 
 struct Unk0207d42cB;
 
-struct Unkov001_0215c2e8 {
-    /* 00 */ char *mUnk_00[6];
+struct TrainingPrefixes {
+    /* 00 */ char *mPrefixes[6];
 };
 
-extern const u8 data_ov001_0215c1dc[];
-extern const u8 data_ov001_0215c244[][14];
+extern const u8 gTrainingPageCounts[];
+extern const u8 gTrainingPictureIds[][14];
 
-void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1);
+void InitTrainingBook(struct Unk0207d42cB **heap, s32 category);
 
 struct Unkov001_0215ba74;
 
-extern const u8 data_ov001_0215c1e4[][2];
+extern const u8 gTrainingCategoryCells[][2];
 
-void func_ov001_0215b958(void);
-struct Unkov001_0215ba74 *func_ov001_0215ba74(void);
+void UpdateTrainingCategoryCells(void);
+struct Unkov001_0215ba74 *UpdateTrainingPageButtons(void);
 
 struct Unk02085e88;
 
-void func_ov001_0215bb70(void);
+void PrintTrainingPageText(void);

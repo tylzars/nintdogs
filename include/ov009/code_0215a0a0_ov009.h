@@ -8,54 +8,54 @@
 
 struct Motion;
 struct Unk0214cf5cB;
-struct Unkov009_0215a14cX;
-struct Unkov009_0215a360;
-struct Unkov009_0215a47cU;
-struct Unkov009_0215a360 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Motion mUnk_14;
+struct NinlogoAnmView;
+struct NinlogoCamera;
+struct NinlogoWork;
+struct NinlogoCamera {
+    /* 00 */ s32 mFovSin;
+    /* 04 */ s32 mFovCos;
+    /* 08 */ s32 mAspect;
+    /* 0c */ s32 mNear;
+    /* 10 */ s32 mFar;
+    /* 14 */ struct Motion mLookAt;
     /* 5c */ u8 pad_5c[0xc];
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s16 mUnk_6c;
-    /* 6e */ s16 mUnk_6e;
-    /* 70 */ s16 mUnk_70;
+    /* 68 */ s32 mDistance;
+    /* 6c */ s16 mPitch;
+    /* 6e */ s16 mYaw;
+    /* 70 */ s16 mUpAngle;
 };
 
-struct Unkov009_0215a47cU {
+struct NinlogoWork {
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unkov009_0215a360 mUnk_08;
-    /* 7c */ NNSG3dRenderObj mUnk_7c;
-    /* d0 */ NNSG3dAnmObj *mUnk_d0[3];
-    /* dc */ void *mUnk_dc[3];
-    /* e8 */ NNSG3dAnmObj *mUnk_e8;
-    /* ec */ void *mUnk_ec;
+    /* 08 */ struct NinlogoCamera mFovSin;
+    /* 7c */ NNSG3dRenderObj mRenderObj;
+    /* d0 */ NNSG3dAnmObj *mJointAnms[3];
+    /* dc */ void *mJointAnmData[3];
+    /* e8 */ NNSG3dAnmObj *mWinkAnm;
+    /* ec */ void *mWinkAnmData;
     /* f0 */ u16 mUnk_f0;
     /* f2 */ u16 mUnk_f2;
-    /* f4 */ struct Unk0214cf5cB *mUnk_f4;
-    /* f8 */ NNSG2dPaletteData *mUnk_f8;
-    /* fc */ void *mUnk_fc;
+    /* f4 */ struct Unk0214cf5cB *mChars;
+    /* f8 */ NNSG2dPaletteData *mPalette;
+    /* fc */ void *mScreenMap;
 };
 
-struct Unkov009_0215a14cX {
+struct NinlogoAnmView {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mFrameCount;
 };
 
-extern struct Unkov009_0215a47cU *data_ov009_0215ad80;
+extern struct NinlogoWork *gNinlogoWork;
 
-s32 func_ov009_0215a0a0(void);
-void func_ov009_0215a148(void);
-void func_ov009_0215a14c(void);
-void func_ov009_0215a360(struct Unkov009_0215a360 *a0);
-s32 func_ov009_0215a47c(void);
-void func_ov009_0215a930(NNSG3dResMdl *a0, s32 a1, s32 a2);
-void *func_ov009_0215aaf4(NNSG3dResMdl *a0);
-struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0);
-void func_ov009_0215abc0(struct Unkov009_0215a360 *a0);
-void func_ov009_0215ace4(void);
-void func_ov009_0215ad10(void);
+s32 RunNinlogoScreen(void);
+void NopDrawNinlogoWhileFading(void);
+void UpdateNinlogoScreen(void);
+void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera);
+s32 InitNinlogoScreen(void);
+void WalkModelSbcTree(NNSG3dResMdl *model, s32 node, s32 depth);
+void *GetModelSbc(NNSG3dResMdl *model);
+struct NinlogoWork *CreateNinlogoWork(s32 *heap);
+void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera);
+void NopNinlogoCallback3(void);
+void NopNinlogoCallback4(void);

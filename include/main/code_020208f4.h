@@ -1072,7 +1072,7 @@ void func_ov003_0215a4b8(struct DogObject *a0);
 void func_ov003_0215a3b0(struct DogObject *a0);
 void func_ov003_0215a2ac(struct DogObject *a0);
 void func_ov003_0215a1a4(struct DogObject *a0);
-s32 func_ov000_0215a0a0(s32 a0);
+s32 RunShopScreen(s32 shopKind);
 void func_ov003_02169c88(struct DogObject *a0);
 void func_ov003_02169c38(struct DogObject *a0);
 void func_ov003_02169bec(struct DogObject *a0);

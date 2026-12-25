@@ -61,10 +61,10 @@ char data_02143c5c[] = "FTS";
 
 const struct OverlayEntry gOverlayEntries[30] = {
     {8, func_ov008_0215a0a0},
-    {9, func_ov009_0215a0a0},
-    {10, func_ov010_0215a0a0},
+    {9, RunNinlogoScreen},
+    {10, RunSlotGraphScreen},
     {11, func_ov011_0215a0a0},
-    {12, func_ov012_0215a0a0},
+    {12, RunConsoleTestScreen},
     {13, func_ov013_0215a0a0},
     {14, RunEventMessageScreen},
     {15, func_ov015_0215a0a0},
@@ -81,14 +81,14 @@ const struct OverlayEntry gOverlayEntries[30] = {
     {25, RunSurechigaiTest},
     {27, RunCompeTextScreen},
     {28, RunJoyTest},
-    {0, func_ov000_0215a0a0},
+    {0, RunShopScreen},
     {4, 0},
     {5, 0},
     {6, 0},
-    {1, func_ov001_0215a0a0},
+    {1, RunTrainingBook},
     {3, 0},
-    {7, (s32(*)()) func_ov007_0215d6e8},
-    {2, func_ov002_0215a0a0},
+    {7, (s32(*)()) RunRelayScreen},
+    {2, RunWarningScreen},
     {29, RunCompeKind5Screen},
 };
 

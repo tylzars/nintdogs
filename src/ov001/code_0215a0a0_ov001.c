@@ -38,212 +38,204 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-void func_ov001_0215a740(void) {
-    s32 v3;
-    s32 v7;
-    s32 v8;
+void UpdateTrainingPicture(void) {
+    s32 state;
+    s32 nextFrame;
+    s32 frameCount;
 
-    data_ov001_0215c540->mUnk_c134 = data_ov001_0215c540->mUnk_c138;
-    v3 = data_ov001_0215c540->mUnk_c134;
-    switch (v3) {
+    gTrainingBook->mUnk_c134 = gTrainingBook->mUnk_c138;
+    state = gTrainingBook->mUnk_c134;
+    switch (state) {
         default:
             return;
         case 0:
-            if (data_ov001_0215c540->mUnk_c154 != -1 || data_ov001_0215c540->mUnk_c158 != -1) {
-                data_ov001_0215c540->mUnk_c14c = data_ov001_0215c540->mUnk_c154;
-                data_ov001_0215c540->mUnk_c150 = data_ov001_0215c540->mUnk_c158;
-                data_ov001_0215c540->mUnk_c154 = -1;
-                data_ov001_0215c540->mUnk_c158 = -1;
-                data_ov001_0215c540->mUnk_c13c = 0;
-                data_ov001_0215c540->mUnk_c1dc = 1;
-                data_ov001_0215c540->mUnk_c138 = 1;
+            if (gTrainingBook->mUnk_c154 != -1 || gTrainingBook->mUnk_c158 != -1) {
+                gTrainingBook->mUnk_c14c = gTrainingBook->mUnk_c154;
+                gTrainingBook->mUnk_c150 = gTrainingBook->mUnk_c158;
+                gTrainingBook->mUnk_c154 = -1;
+                gTrainingBook->mUnk_c158 = -1;
+                gTrainingBook->mUnk_c13c = 0;
+                gTrainingBook->mUnk_c1dc = TRUE;
+                gTrainingBook->mUnk_c138 = 1;
                 return;
             }
-            if (data_ov001_0215c1f0[data_ov001_0215c540->mUnk_00][data_ov001_0215c540->mUnk_0c] <= 1) {
+            if (gTrainingFrameCounts[gTrainingBook->mUnk_00][gTrainingBook->mUnk_0c] <= 1) {
                 return;
             }
-            data_ov001_0215c540->mUnk_c140++;
-            if (data_ov001_0215c540->mUnk_c140 <= 0x12c) {
+            gTrainingBook->mUnk_c140++;
+            if (gTrainingBook->mUnk_c140 <= 0x12c) {
                 return;
             }
-            v7 = data_ov001_0215c540->mUnk_c148 + 1;
-            v8 = data_ov001_0215c1f0[data_ov001_0215c540->mUnk_00][data_ov001_0215c540->mUnk_0c];
-            if (v7 >= v8) {
-                v7 = 0;
+            nextFrame = gTrainingBook->mUnk_c148 + 1;
+            frameCount = gTrainingFrameCounts[gTrainingBook->mUnk_00][gTrainingBook->mUnk_0c];
+            if (nextFrame >= frameCount) {
+                nextFrame = 0;
             }
-            data_ov001_0215c540->mUnk_c154 = data_ov001_0215c540->mUnk_c144;
-            data_ov001_0215c540->mUnk_c158 = v7;
-            data_ov001_0215c540->mUnk_c140 = 0;
+            gTrainingBook->mUnk_c154 = gTrainingBook->mUnk_c144;
+            gTrainingBook->mUnk_c158 = nextFrame;
+            gTrainingBook->mUnk_c140 = 0;
             return;
         case 1:
-            data_ov001_0215c540->mUnk_c13c += 0xccc;
-            if (data_ov001_0215c540->mUnk_c13c <= 0x10000) {
+            gTrainingBook->mUnk_c13c += 0xccc;
+            if (gTrainingBook->mUnk_c13c <= 0x10000) {
                 return;
             }
-            data_ov001_0215c540->mUnk_c144 = data_ov001_0215c540->mUnk_c14c;
-            data_ov001_0215c540->mUnk_c148 = data_ov001_0215c540->mUnk_c150;
+            gTrainingBook->mUnk_c144 = gTrainingBook->mUnk_c14c;
+            gTrainingBook->mUnk_c148 = gTrainingBook->mUnk_c150;
             NNS_GfdRegisterNewVramTransferTask(
-                0xc, 0,
-                (data_ov001_0215c540->mUnk_c16c + data_ov001_0215c540->mUnk_c144)[data_ov001_0215c540->mUnk_c148],
-                0xc000);
+                0xc, 0, (gTrainingBook->mUnk_c16c + gTrainingBook->mUnk_c144)[gTrainingBook->mUnk_c148], 0xc000);
             NNS_GfdRegisterNewVramTransferTask(
-                0xf, 0,
-                (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c540->mUnk_c144)[data_ov001_0215c540->mUnk_c148],
-                0x100);
-            data_ov001_0215c540->mUnk_c13c = 0;
-            data_ov001_0215c540->mUnk_c138 = 0;
+                0xf, 0, (gTrainingBook->mUnk_c1a4 + gTrainingBook->mUnk_c144)[gTrainingBook->mUnk_c148], 0x100);
+            gTrainingBook->mUnk_c13c = 0;
+            gTrainingBook->mUnk_c138 = 0;
             return;
     }
 }
 
-void func_ov001_0215a660(void) {
-    struct Unkov001_0215c540 *v1;
-    struct Unkov001_0215c540 *v6;
+void UpdateTrainingBook(void) {
+    struct Unkov001_0215c540 *book;
+    struct Unkov001_0215c540 *work;
 
-    v1 = data_ov001_0215c540;
-    if (!v1) {
+    book = gTrainingBook;
+    if (!book) {
         return;
     }
-    func_ov001_0215a99c();
-    func_ov001_0215a740();
+    UpdateTrainingState();
+    UpdateTrainingPicture();
     ResetOamBuffer_inline(gConsole->mMainOamBuffer);
     ResetOamBuffer_inline(gConsole->mSubOamBuffer);
-    v6 = data_ov001_0215c540;
-    func_020fbf44(v6->mUnk_c164, v6->mUnk_c160, gConsole->mSubOamBuffer, v6->mUnk_c034, 0);
+    work = gTrainingBook;
+    func_020fbf44(work->mUnk_c164, work->mUnk_c160, gConsole->mSubOamBuffer, work->mUnk_c034, 0);
 }
 
-void func_ov001_0215a448(void) {
-    u32 v1;
+void DrawTrainingBook(void) {
+    u32 pixels;
     s32 i;
     s32 j;
 
-    if (!data_ov001_0215c540) {
+    if (!gTrainingBook) {
         return;
     }
-    reg_G2S_DB_BG1OFS = (-data_ov001_0215c540->mUnk_1c >> 12) & 0x1ff;
-    reg_G2S_DB_BG2OFS = (-data_ov001_0215c540->mUnk_1c >> 12) & 0x1ff;
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, data_ov001_0215c540->mUnk_20 >> 12,
-                       16 - (data_ov001_0215c540->mUnk_20 >> 12));
-    if (data_ov001_0215c540->mUnk_c1dc != 0) {
-        func_0208022c((data_ov001_0215c540->mUnk_c16c + data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150],
-                      0xc000);
+    reg_G2S_DB_BG1OFS = (-gTrainingBook->mUnk_1c >> 12) & 0x1ff;
+    reg_G2S_DB_BG2OFS = (-gTrainingBook->mUnk_1c >> 12) & 0x1ff;
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 2, gTrainingBook->mUnk_20 >> 12, 16 - (gTrainingBook->mUnk_20 >> 12));
+    if (gTrainingBook->mUnk_c1dc != 0) {
+        func_0208022c((gTrainingBook->mUnk_c16c + gTrainingBook->mUnk_c14c)[gTrainingBook->mUnk_c150], 0xc000);
         for (i = 0; i < 192; i++) {
             for (j = 0; j < 64; j++) {
-                v1 = (data_ov001_0215c540->mUnk_c16c +
-                      data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150][(u32) ((i * 256 + j * 4) >> 2)] |
-                     0x80808080;
-                GX_LoadBG3Scr(&v1, i * 256 + j * 4, 4);
+                pixels = (gTrainingBook->mUnk_c16c +
+                          gTrainingBook->mUnk_c14c)[gTrainingBook->mUnk_c150][(u32) ((i * 256 + j * 4) >> 2)] |
+                         0x80808080;
+                GX_LoadBG3Scr(&pixels, i * 256 + j * 4, 4);
             }
         }
         NNS_GfdRegisterNewVramTransferTask(
-            0xf, 0x100,
-            (data_ov001_0215c540->mUnk_c1a4 + data_ov001_0215c540->mUnk_c14c)[data_ov001_0215c540->mUnk_c150], 0x100);
-        data_ov001_0215c540->mUnk_c1dc = 0;
+            0xf, 0x100, (gTrainingBook->mUnk_c1a4 + gTrainingBook->mUnk_c14c)[gTrainingBook->mUnk_c150], 0x100);
+        gTrainingBook->mUnk_c1dc = FALSE;
     }
-    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, data_ov001_0215c540->mUnk_c13c >> 12,
-                       16 - (data_ov001_0215c540->mUnk_c13c >> 12));
+    G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, gTrainingBook->mUnk_c13c >> 12, 16 - (gTrainingBook->mUnk_c13c >> 12));
     GX_LoadOAM(gConsole->mMainOamBuffer->mUnk_04, 0, gConsole->mMainOamBuffer->mUnk_00 << 3);
     GXS_LoadOAM(gConsole->mSubOamBuffer->mUnk_04, 0, gConsole->mSubOamBuffer->mUnk_00 << 3);
 }
 
-s32 func_ov001_0215a434(void) {
-    return data_ov001_0215c540->mUnk_08;
+BOOL IsTrainingDone(void) {
+    return gTrainingBook->mUnk_08;
 }
 
-void func_ov001_0215a430(void) {}
+void NopTrainingCallback3(void) {}
 
-struct Unk0200562c *func_ov001_0215a2d4(struct Unk0207d42cB **a0) {
-    struct Unk0200562c *v1;
-    struct Unk02005e08 b16;
+struct Unk0200562c *CreateTrainingDisplay(struct Unk0207d42cB **heap) {
+    struct Unk0200562c *display;
+    struct Unk02005e08 params;
 
-    func_02005e08(&b16);
-    b16.mUnk_02 = 0x1c;
-    b16.mUnk_06 = 1;
-    b16.mUnk_08 = 5;
-    b16.mUnk_0a = 0;
-    b16.mUnk_04 = 0x16;
-    b16.mUnk_0c = 0;
-    b16.mUnk_0e = 3;
-    b16.mUnk_1c = 4;
-    b16.mUnk_1e = 8;
-    b16.mUnk_10 = 0x60;
-    v1 = func_0200562c(a0, &b16);
-    func_02005554(&v1->mUnk_2c, 2, 0, 1, 0, 4);
-    func_0200552c(&v1->mUnk_2c, 1, 0, 1, 0, 8);
-    func_020055cc(&v1->mUnk_78, 3, 0, 0, 0, 8, 2, 0);
-    func_020055a4(&v1->mUnk_78, 2, 0, 0, 0, 0xc, 4);
-    func_020054cc(v1, 0x200010);
-    func_020054c4(v1, 0x200010);
+    func_02005e08(&params);
+    params.mUnk_02 = 0x1c;
+    params.mUnk_06 = 1;
+    params.mUnk_08 = 5;
+    params.mUnk_0a = 0;
+    params.mUnk_04 = 0x16;
+    params.mUnk_0c = 0;
+    params.mUnk_0e = 3;
+    params.mUnk_1c = 4;
+    params.mUnk_1e = 8;
+    params.mUnk_10 = 0x60;
+    display = func_0200562c(heap, &params);
+    func_02005554(&display->mUnk_2c, 2, 0, 1, 0, 4);
+    func_0200552c(&display->mUnk_2c, 1, 0, 1, 0, 8);
+    func_020055cc(&display->mUnk_78, 3, 0, 0, 0, 8, 2, 0);
+    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 0xc, 4);
+    func_020054cc(display, 0x200010);
+    func_020054c4(display, 0x200010);
     reg_G2S_DB_BLDCNT = 0;
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-    func_020075b8(a0);
-    return v1;
+    func_020075b8(heap);
+    return display;
 }
 
-void func_ov001_0215a170(s32 a0) {
-    struct Unk0207d42cB **v1;
-    struct Unk02006cb4 *v2;
-    struct Unk02006cb4 *v3;
-    struct Unk020068b4Z b0;
+void InitTrainingScreen(s32 category) {
+    struct Unk0207d42cB **heap;
+    struct Unk02006cb4 *mainOam;
+    struct Unk02006cb4 *subOam;
+    struct Unk020068b4Z heapGroup;
 
-    v1 = func_02003558(func_02002e48(func_02002e50()));
-    b0.mUnk_00 = 0xff;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 4);
+    heap = func_02003558(func_02002e48(func_02002e50()));
+    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mUnk_02 = 0;
+    func_020068b4(heap, &heapGroup);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov001_0215a430);
-    func_020042d8(func_ov001_0215a2d4(v1));
+    func_020066f0(3, NopTrainingCallback3);
+    func_020042d8(CreateTrainingDisplay(heap));
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
-    func_020cbea0(v1, 0xa);
-    func_020cbea0(v1, 0);
-    CreateConsole(0xd, v1);
-    v2 = func_02006cb4(v1, 0x80);
-    v3 = func_02006cb4(v1, 0x80);
-    ResetOamBuffer_inline(v2);
-    ResetOamBuffer_inline(v3);
-    SetConsoleMainOamBuffer(v2);
-    SetConsoleSubOamBuffer(v3);
-    func_ov001_0215ae1c(v1, (s16) a0);
+    func_020cbea0(heap, 0xa);
+    func_020cbea0(heap, 0);
+    CreateConsole(0xd, heap);
+    mainOam = func_02006cb4(heap, 0x80);
+    subOam = func_02006cb4(heap, 0x80);
+    ResetOamBuffer_inline(mainOam);
+    ResetOamBuffer_inline(subOam);
+    SetConsoleMainOamBuffer(mainOam);
+    SetConsoleSubOamBuffer(subOam);
+    InitTrainingBook(heap, (s16) category);
     func_020893f8(4);
     func_020058f0();
 }
 
-void func_ov001_0215a154(void) {
-    func_ov001_0215a660();
+void UpdateTrainingWhileFading(void) {
+    UpdateTrainingBook();
     UpdateConsole();
 }
 
-void func_ov001_0215a130(void) {
-    func_ov001_0215a448();
+void DrawTrainingWhileFading(void) {
+    DrawTrainingBook();
     UpdateConsoleBeforeTransfer();
     NNS_GfdDoVramTransfer();
     UpdateConsoleAfterTransfer();
 }
 
-s32 func_ov001_0215a0a0(s32 a0) {
-    s32 v1;
+s32 RunTrainingBook(s32 category) {
+    s32 running;
 
-    v1 = 1;
-    func_ov001_0215a170(a0);
+    running = TRUE;
+    InitTrainingScreen(category);
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov001_0215a660();
+        UpdateTrainingBook();
         UpdateConsole();
-        if (func_ov001_0215a434() != 0) {
-            v1 = 0;
+        if (IsTrainingDone() != 0) {
+            running = FALSE;
         }
         func_02003fa4();
-        func_ov001_0215a448();
+        DrawTrainingBook();
         UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
         func_02003eec();
-    } while (v1 != 0);
-    func_02003aa0(func_ov001_0215a154, func_ov001_0215a130);
+    } while (running != 0);
+    func_02003aa0(UpdateTrainingWhileFading, DrawTrainingWhileFading);
     func_020075a4();
     func_02004270();
     func_02006894();

@@ -41,77 +41,77 @@
 #include "ov007/code_0215da98.h"
 #include "registers.h"
 
-static inline u32 func_ov007_0215cf8c_inline(s32 a0) {
-    u32 v1;
-    u32 v2;
+static inline u32 ComputeRelayBitmapSize(s32 blockSize) {
+    u32 size;
+    u32 candidate;
 
-    v1 = 0;
-    v2 = ((u32) (a0 + 0x1f1) / 0x1f2 + 0x1f) & ~3;
-    if (v1 < v2) {
-        v1 = v2;
+    size = 0;
+    candidate = ((u32) (blockSize + 0x1f1) / 0x1f2 + 0x1f) & ~3;
+    if (size < candidate) {
+        size = candidate;
     }
-    if (v1 < v2) {
-        v1 = v2;
+    if (size < candidate) {
+        size = candidate;
     }
-    v2 = ((u32) (a0 + 0x71) / 0x72 + 0x1f) & ~3;
-    if (v1 < v2) {
-        v1 = v2;
+    candidate = ((u32) (blockSize + 0x71) / 0x72 + 0x1f) & ~3;
+    if (size < candidate) {
+        size = candidate;
     }
-    return v1;
+    return size;
 }
 
-const ParentParameter data_ov007_0215e380 = {
-    &data_ov007_0215e848, 0x70, {0}, 0x400058, 0, 1, 1, 0, 0, 0, 0xc8, {0}, 0, 0x200, 0x200};
+const ParentParameter gP2pParentParam = {
+    &gRelayUserGameInfo, 0x70, {0}, 0x400058, 0, 1, 1, 0, 0, 0, 0xc8, {0}, 0, 0x200, 0x200};
 
-void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2) {
-    struct Unkov007_0215e7fcB *v1;
-    s32 v2;
+void InitRelayP2p(void *heap, struct RelayRecord *recvData, s32 dataSize) {
+    struct RelayP2pWork *relay;
+    s32 i;
 
-    func_ov007_0215bf84(a0, (ParentParameter *) &data_ov007_0215e380);
-    v1 = func_020038a8(a0, 0x134);
-    data_ov007_0215e7fc = v1;
-    v1->mUnk_120 = a1;
-    data_ov007_0215e7fc->mUnk_114 = a2;
-    data_ov007_0215e7fc->mUnk_10a = 1;
-    data_ov007_0215e7fc->mUnk_118 = 0;
-    data_ov007_0215e7fc->mUnk_11c = 0;
-    for (v2 = 0; v2 < 2; v2++) {
-        data_ov007_0215e7fc->mUnk_40[v2] = 0;
-        data_ov007_0215e7fc->mUnk_80[v2] = func_020038a8(a0, 0x28);
-        data_ov007_0215e7fc->mUnk_c0[v2] = func_020038a8(a0, func_ov007_0215cf8c_inline(data_ov007_0215e7fc->mUnk_114));
+    InitP2p(heap, (ParentParameter *) &gP2pParentParam);
+    relay = func_020038a8(heap, 0x134);
+    gRelayP2pWork = relay;
+    relay->mRecvData = recvData;
+    gRelayP2pWork->mBlockDataSize = dataSize;
+    gRelayP2pWork->mTargetBitmap = 1;
+    gRelayP2pWork->mSendData = 0;
+    gRelayP2pWork->mSendDataSize = 0;
+    for (i = 0; i < 2; i++) {
+        gRelayP2pWork->mRecvBuffers[i] = NULL;
+        gRelayP2pWork->mBlockInfos[i] = func_020038a8(heap, 0x28);
+        gRelayP2pWork->mRecvBitmaps[i] = func_020038a8(heap, ComputeRelayBitmapSize(gRelayP2pWork->mBlockDataSize));
     }
-    data_ov007_0215e7fc->mUnk_3c = func_02003850(a0, 0x200, 0x20);
-    func_020066f0(0xb, func_ov007_0215d0ec);
+    gRelayP2pWork->mMpSendBuffer = func_02003850(heap, 0x200, 0x20);
+    func_020066f0(0xb, PrintRelayDebug);
 }
 
-void func_ov007_0215cf78(struct Unkov007_0215e7fcB *a0) {
-    data_ov007_0215e7fc->mUnk_00[0] = a0;
+void func_ov007_0215cf78(struct RelayP2pWork *value) {
+    gRelayP2pWork->mUnk_00[0] = value;
 }
 
-void func_ov007_0215cf5c(void *a0, s32 a1) {
-    data_ov007_0215e7fc->mUnk_118 = a0;
-    data_ov007_0215e7fc->mUnk_11c = a1;
+void SetRelaySendData(void *data, s32 size) {
+    gRelayP2pWork->mSendData = data;
+    gRelayP2pWork->mSendDataSize = size;
 }
 
-s32 func_ov007_0215ceb4(void) {
-    s32 v1;
-    s32 v2;
+BOOL StartRelayP2p(void) {
+    s32 i;
+    s32 zero;
 
     WBT_End();
-    v1 = 0;
-    v2 = 0;
+    i = 0;
+    zero = 0;
     do {
-        data_ov007_0215e808[v1] = v2;
-        v1++;
-    } while (v1 < 0x10);
-    data_ov007_0215e7fc->mUnk_10c = v2;
-    data_ov007_0215e7fc->mUnk_110 = v2;
-    data_ov007_0215e7fc->mUnk_124 = v2;
-    data_ov007_0215e7fc->mUnk_128 = v2;
-    func_ov007_0215b94c((s32(*)()) func_ov007_0215c818);
-    func_ov007_0215b960((s32(*)()) func_ov007_0215cb40);
-    func_ov007_0215b938(func_ov007_0215c7d4);
-    func_ov007_0215b924((s32(*)()) func_ov007_0215c7b8);
-    data_ov007_0215e7fc->mUnk_12c = 0;
-    return func_ov007_0215bcb8();
+        gRelayAidReceiving[i] = zero;
+        i++;
+    } while (i < 0x10);
+    gRelayP2pWork->mSendDone = zero;
+    gRelayP2pWork->mRecvDone = zero;
+    gRelayP2pWork->mUnk_124 = zero;
+    gRelayP2pWork->mUnk_128 = zero;
+    SetP2pEventCallback((s32(*)()) ReceiveRelayEvent);
+    SetP2pReceiveCallback((s32(*)()) ReceiveRelayData);
+    SetP2pParentFilterCallback(ShouldAcceptRelayParent);
+    SetP2pGameFoundCallback((s32(*)()) StartRelayPictTimer);
+    gRelayP2pWork->mPictTimer = 0;
+    return StartP2pAsChild();
 }

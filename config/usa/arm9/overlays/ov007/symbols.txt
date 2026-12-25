@@ -1,79 +1,79 @@
-func_ov007_0215a0a0 kind:function(arm,size=0x23c) addr:0x0215a0a0
-func_ov007_0215a2dc kind:function(arm,size=0x160) addr:0x0215a2dc
-func_ov007_0215a43c kind:function(arm,size=0x44) addr:0x0215a43c
-func_ov007_0215a480 kind:function(arm,size=0xc0) addr:0x0215a480
-func_ov007_0215a540 kind:function(arm,size=0x298) addr:0x0215a540
-func_ov007_0215a7d8 kind:function(arm,size=0x1f4) addr:0x0215a7d8
-func_ov007_0215a9cc kind:function(arm,size=0x490) addr:0x0215a9cc
-func_ov007_0215ae5c kind:function(arm,size=0x298) addr:0x0215ae5c
-func_ov007_0215b0f4 kind:function(arm,size=0x4c) addr:0x0215b0f4
-func_ov007_0215b140 kind:function(arm,size=0x1ac) addr:0x0215b140
-func_ov007_0215b2ec kind:function(arm,size=0x258) addr:0x0215b2ec
-func_ov007_0215b544 kind:function(arm,size=0x4) addr:0x0215b544
-func_ov007_0215b548 kind:function(arm,size=0x30) addr:0x0215b548
-func_ov007_0215b578 kind:function(arm,size=0x314) addr:0x0215b578
-func_ov007_0215b88c kind:function(arm,size=0x30) addr:0x0215b88c
-func_ov007_0215b8bc kind:function(arm,size=0x38) addr:0x0215b8bc
-func_ov007_0215b8f4 kind:function(arm,size=0x30) addr:0x0215b8f4
-func_ov007_0215b924 kind:function(arm,size=0x14) addr:0x0215b924
-func_ov007_0215b938 kind:function(arm,size=0x14) addr:0x0215b938
-func_ov007_0215b94c kind:function(arm,size=0x14) addr:0x0215b94c
-func_ov007_0215b960 kind:function(arm,size=0x14) addr:0x0215b960
-func_ov007_0215b974 kind:function(arm,size=0xa0) addr:0x0215b974
-func_ov007_0215ba14 kind:function(arm,size=0xa0) addr:0x0215ba14
-func_ov007_0215bab4 kind:function(arm,size=0x14) addr:0x0215bab4
-func_ov007_0215bac8 kind:function(arm,size=0x14) addr:0x0215bac8
-func_ov007_0215badc kind:function(arm,size=0x60) addr:0x0215badc
-func_ov007_0215bb3c kind:function(arm,size=0xc) addr:0x0215bb3c
-func_ov007_0215bb48 kind:function(arm,size=0x14) addr:0x0215bb48
-func_ov007_0215bb5c kind:function(arm,size=0x15c) addr:0x0215bb5c
-func_ov007_0215bcb8 kind:function(arm,size=0x6c) addr:0x0215bcb8
-func_ov007_0215bd24 kind:function(arm,size=0x7c) addr:0x0215bd24
-func_ov007_0215bda0 kind:function(arm,size=0x84) addr:0x0215bda0
-func_ov007_0215be24 kind:function(arm,size=0x160) addr:0x0215be24
-func_ov007_0215bf84 kind:function(arm,size=0x13c) addr:0x0215bf84
-func_ov007_0215c0c0 kind:function(arm,size=0x128) addr:0x0215c0c0
-func_ov007_0215c1e8 kind:function(arm,size=0x1b4) addr:0x0215c1e8
-func_ov007_0215c39c kind:function(arm,size=0x1b0) addr:0x0215c39c
-func_ov007_0215c54c kind:function(arm,size=0x26c) addr:0x0215c54c
-func_ov007_0215c7b8 kind:function(arm,size=0x1c) addr:0x0215c7b8
-func_ov007_0215c7d4 kind:function(arm,size=0x44) addr:0x0215c7d4
-func_ov007_0215c818 kind:function(arm,size=0x328) addr:0x0215c818
-func_ov007_0215cb40 kind:function(arm,size=0xa0) addr:0x0215cb40
-func_ov007_0215cbe0 kind:function(arm,size=0x30) addr:0x0215cbe0
-func_ov007_0215cc10 kind:function(arm,size=0x7c) addr:0x0215cc10
-func_ov007_0215cc8c kind:function(arm,size=0x24) addr:0x0215cc8c
-func_ov007_0215ccb0 kind:function(arm,size=0x30) addr:0x0215ccb0
-func_ov007_0215cce0 kind:function(arm,size=0xc8) addr:0x0215cce0
-func_ov007_0215cda8 kind:function(arm,size=0x24) addr:0x0215cda8
-func_ov007_0215cdcc kind:function(arm,size=0x24) addr:0x0215cdcc
-func_ov007_0215cdf0 kind:function(arm,size=0x48) addr:0x0215cdf0
-func_ov007_0215ce38 kind:function(arm,size=0x7c) addr:0x0215ce38
-func_ov007_0215ceb4 kind:function(arm,size=0xa8) addr:0x0215ceb4
-func_ov007_0215cf5c kind:function(arm,size=0x1c) addr:0x0215cf5c
+PrintP2pStatus kind:function(arm,size=0x23c) addr:0x0215a0a0
+ReceiveP2pData kind:function(arm,size=0x160) addr:0x0215a2dc
+ReceiveP2pSendReply kind:function(arm,size=0x44) addr:0x0215a43c
+ReceiveP2pStartMpReply kind:function(arm,size=0xc0) addr:0x0215a480
+ReceiveP2pConnectReply kind:function(arm,size=0x298) addr:0x0215a540
+ReceiveP2pEndScanReply kind:function(arm,size=0x1f4) addr:0x0215a7d8
+ReceiveP2pScanReply kind:function(arm,size=0x490) addr:0x0215a9cc
+ReceiveP2pStartParentReply kind:function(arm,size=0x298) addr:0x0215ae5c
+ReceiveP2pParentParamReply kind:function(arm,size=0x4c) addr:0x0215b0f4
+ReceiveP2pMeasureReply kind:function(arm,size=0x1ac) addr:0x0215b140
+ReceiveP2pResetReply kind:function(arm,size=0x258) addr:0x0215b2ec
+NopP2pIndication kind:function(arm,size=0x4) addr:0x0215b544
+ReceiveP2pPowerOffReply kind:function(arm,size=0x30) addr:0x0215b548
+ReceiveP2pPowerOnReply kind:function(arm,size=0x314) addr:0x0215b578
+ReceiveP2pEndReply kind:function(arm,size=0x30) addr:0x0215b88c
+ReceiveP2pShutdownPowerOnReply kind:function(arm,size=0x38) addr:0x0215b8bc
+ReceiveP2pEnableReply kind:function(arm,size=0x30) addr:0x0215b8f4
+SetP2pGameFoundCallback kind:function(arm,size=0x14) addr:0x0215b924
+SetP2pParentFilterCallback kind:function(arm,size=0x14) addr:0x0215b938
+SetP2pEventCallback kind:function(arm,size=0x14) addr:0x0215b94c
+SetP2pReceiveCallback kind:function(arm,size=0x14) addr:0x0215b960
+SendP2pChildData kind:function(arm,size=0xa0) addr:0x0215b974
+SendP2pParentData kind:function(arm,size=0xa0) addr:0x0215ba14
+GetP2pErrorCode kind:function(arm,size=0x14) addr:0x0215bab4
+HasP2pError kind:function(arm,size=0x14) addr:0x0215bac8
+IsP2pConnected kind:function(arm,size=0x60) addr:0x0215badc
+GetP2pAid kind:function(arm,size=0xc) addr:0x0215bb3c
+GetP2pState kind:function(arm,size=0x14) addr:0x0215bb48
+DisconnectP2p kind:function(arm,size=0x15c) addr:0x0215bb5c
+StartP2pAsChild kind:function(arm,size=0x6c) addr:0x0215bcb8
+StopP2pHardware kind:function(arm,size=0x7c) addr:0x0215bd24
+StartP2pHardware kind:function(arm,size=0x84) addr:0x0215bda0
+UpdateP2p kind:function(arm,size=0x160) addr:0x0215be24
+InitP2p kind:function(arm,size=0x13c) addr:0x0215bf84
+PrintRelayP2pStatus kind:function(arm,size=0x128) addr:0x0215c0c0
+PrintRelayChildData kind:function(arm,size=0x1b4) addr:0x0215c1e8
+PrintRelayParentData kind:function(arm,size=0x1b0) addr:0x0215c39c
+ReceiveRelayBlockMessage kind:function(arm,size=0x26c) addr:0x0215c54c
+StartRelayPictTimer kind:function(arm,size=0x1c) addr:0x0215c7b8
+ShouldAcceptRelayParent kind:function(arm,size=0x44) addr:0x0215c7d4
+ReceiveRelayEvent kind:function(arm,size=0x328) addr:0x0215c818
+ReceiveRelayData kind:function(arm,size=0xa0) addr:0x0215cb40
+IsRelayTransferDone kind:function(arm,size=0x30) addr:0x0215cbe0
+StartRelayBlockTransfer kind:function(arm,size=0x7c) addr:0x0215cc10
+IsRelayP2pChild kind:function(arm,size=0x24) addr:0x0215cc8c
+IsRelayPictActive kind:function(arm,size=0x30) addr:0x0215ccb0
+GetRelayP2pStatus kind:function(arm,size=0xc8) addr:0x0215cce0
+IsRelayP2pHardwareOff kind:function(arm,size=0x24) addr:0x0215cda8
+IsRelayP2pHardwareOn kind:function(arm,size=0x24) addr:0x0215cdcc
+UpdateRelayP2p kind:function(arm,size=0x48) addr:0x0215cdf0
+StopRelayP2p kind:function(arm,size=0x7c) addr:0x0215ce38
+StartRelayP2p kind:function(arm,size=0xa8) addr:0x0215ceb4
+SetRelaySendData kind:function(arm,size=0x1c) addr:0x0215cf5c
 func_ov007_0215cf78 kind:function(arm,size=0x14) addr:0x0215cf78
-func_ov007_0215cf8c kind:function(arm,size=0x160) addr:0x0215cf8c
-func_ov007_0215d0ec kind:function(arm,size=0x30) addr:0x0215d0ec
-func_ov007_0215d11c kind:function(arm,size=0x148) addr:0x0215d11c
-func_ov007_0215d264 kind:function(arm,size=0x104) addr:0x0215d264
-func_ov007_0215d368 kind:function(arm,size=0x1e0) addr:0x0215d368
-func_ov007_0215d548 kind:function(arm,size=0xb0) addr:0x0215d548
-func_ov007_0215d5f8 kind:function(arm,size=0xd4) addr:0x0215d5f8
-func_ov007_0215d6cc kind:function(arm,size=0x1c) addr:0x0215d6cc
-func_ov007_0215d6e8 kind:function(arm,size=0xa8) addr:0x0215d6e8
-func_ov007_0215d790 kind:function(arm,size=0x1c4) addr:0x0215d790
-func_ov007_0215d954 kind:function(arm,size=0x144) addr:0x0215d954
-func_ov007_0215da98 kind:function(arm,size=0x3bc) addr:0x0215da98
-func_ov007_0215de54 kind:function(arm,size=0x51c) addr:0x0215de54
-data_ov007_0215e370 kind:data(any) addr:0x0215e370
-data_ov007_0215e380 kind:data(any) addr:0x0215e380
+InitRelayP2p kind:function(arm,size=0x160) addr:0x0215cf8c
+PrintRelayDebug kind:function(arm,size=0x30) addr:0x0215d0ec
+UpdateRelayScreen kind:function(arm,size=0x148) addr:0x0215d11c
+UpdateRelayFinish kind:function(arm,size=0x104) addr:0x0215d264
+UpdateRelayExchange kind:function(arm,size=0x1e0) addr:0x0215d368
+SetRelayState kind:function(arm,size=0xb0) addr:0x0215d548
+InitRelayRecords kind:function(arm,size=0xd4) addr:0x0215d5f8
+GetRelayOam kind:function(arm,size=0x1c) addr:0x0215d6cc
+RunRelayScreen kind:function(arm,size=0xa8) addr:0x0215d6e8
+InitRelayScreen kind:function(arm,size=0x1c4) addr:0x0215d790
+CreateRelayDisplay kind:function(arm,size=0x144) addr:0x0215d954
+UpdateRelayView kind:function(arm,size=0x3bc) addr:0x0215da98
+InitRelayView kind:function(arm,size=0x51c) addr:0x0215de54
+gP2pParentPatterns kind:data(any) addr:0x0215e370
+gP2pParentParam kind:data(any) addr:0x0215e380
 @1043 kind:data(any) addr:0x0215e3e0 local
 @1040 kind:data(any) addr:0x0215e3e8 local
 @1044 kind:data(any) addr:0x0215e3f0 local
 @1042 kind:data(any) addr:0x0215e3f8 local
 @1039 kind:data(any) addr:0x0215e400 local
 @1041 kind:data(any) addr:0x0215e408 local
-data_ov007_0215e410 kind:data(any) addr:0x0215e410
+gP2pStateNames kind:data(any) addr:0x0215e410
 @1251 kind:data(any) addr:0x0215e428 local
 @1252 kind:data(any) addr:0x0215e43c local
 @1253 kind:data(any) addr:0x0215e44c local
@@ -83,7 +83,7 @@ data_ov007_0215e410 kind:data(any) addr:0x0215e410
 @1257 kind:data(any) addr:0x0215e480 local
 @1258 kind:data(any) addr:0x0215e49c local
 @1259 kind:data(any) addr:0x0215e4b8 local
-data_ov007_0215e4d4 kind:data(any) addr:0x0215e4d4
+gBtStateNames kind:data(any) addr:0x0215e4d4
 @1149 kind:data(any) addr:0x0215e4e0 local
 @1148 kind:data(any) addr:0x0215e4f0 local
 @1150 kind:data(any) addr:0x0215e500 local
@@ -93,8 +93,8 @@ data_ov007_0215e4d4 kind:data(any) addr:0x0215e4d4
 @1142 kind:data(any) addr:0x0215e558 local
 @1144 kind:data(any) addr:0x0215e570 local
 @1146 kind:data(any) addr:0x0215e588 local
-data_ov007_0215e5a0 kind:data(any) addr:0x0215e5a0
-data_ov007_0215e5b8 kind:data(any) addr:0x0215e5b8
+gRelayP2pStatusNames kind:data(any) addr:0x0215e5a0
+gRelayBlockUserId kind:data(any) addr:0x0215e5b8
 @1933 kind:data(any) addr:0x0215e5d8 local
 @1934 kind:data(any) addr:0x0215e5dc local
 @1935 kind:data(any) addr:0x0215e5ec local
@@ -111,9 +111,9 @@ data_ov007_0215e5b8 kind:data(any) addr:0x0215e5b8
 @2032 kind:data(any) addr:0x0215e678 local
 @2033 kind:data(any) addr:0x0215e67c local
 @2034 kind:data(any) addr:0x0215e680 local
-data_ov007_0215e684 kind:data(any) addr:0x0215e684
-data_ov007_0215e688 kind:data(any) addr:0x0215e688
-data_ov007_0215e698 kind:data(any) addr:0x0215e698
+gRelayDebugTitle kind:data(any) addr:0x0215e684
+gUtadaNetName kind:data(any) addr:0x0215e688
+gRelayArchiveName kind:data(any) addr:0x0215e698
 @4021 kind:data(any) addr:0x0215e69c local
 @4052 kind:data(any) addr:0x0215e6a0 local
 @4014 kind:data(any) addr:0x0215e6b0 local
@@ -128,17 +128,17 @@ data_ov007_0215e698 kind:data(any) addr:0x0215e698
 @4251 kind:data(any) addr:0x0215e784 local
 @4252 kind:data(any) addr:0x0215e79c local
 @4253 kind:data(any) addr:0x0215e7b4 local
-data_ov007_0215e7e0 kind:bss addr:0x0215e7e0
-data_ov007_0215e7e4 kind:bss addr:0x0215e7e4
-data_ov007_0215e7fc kind:bss addr:0x0215e7fc
-data_ov007_0215e800 kind:bss addr:0x0215e800
-data_ov007_0215e808 kind:bss addr:0x0215e808
-data_ov007_0215e848 kind:bss addr:0x0215e848
-data_ov007_0215e8b8 kind:bss addr:0x0215e8b8
-data_ov007_0215e8bc kind:bss addr:0x0215e8bc
-data_ov007_0215e8c0 kind:bss addr:0x0215e8c0
-data_ov007_0215e8c4 kind:bss addr:0x0215e8c4
-data_ov007_0215e8c8 kind:bss addr:0x0215e8c8
-data_ov007_0215e8cc kind:bss addr:0x0215e8cc
-data_ov007_0215e8d0 kind:bss addr:0x0215e8d0
-data_ov007_0215e8d4 kind:bss addr:0x0215e8d4
+gP2pWork kind:bss addr:0x0215e7e0
+gP2pConnectSsid kind:bss addr:0x0215e7e4
+gRelayP2pWork kind:bss addr:0x0215e7fc
+gRelayBlockRequestTick kind:bss addr:0x0215e800
+gRelayAidReceiving kind:bss addr:0x0215e808
+gRelayUserGameInfo kind:bss addr:0x0215e848
+gRelayExchangeCount kind:bss addr:0x0215e8b8
+gRelayState kind:bss addr:0x0215e8bc
+gRelayExchangeStep kind:bss addr:0x0215e8c0
+gRelayDebugVisible kind:bss addr:0x0215e8c4
+gRelayRecvRecord kind:bss addr:0x0215e8c8
+gRelayScreen kind:bss addr:0x0215e8cc
+gRelayRecord kind:bss addr:0x0215e8d0
+gRelayView kind:bss addr:0x0215e8d4

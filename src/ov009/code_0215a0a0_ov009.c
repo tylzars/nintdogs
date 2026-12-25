@@ -34,116 +34,116 @@
 #include "registers.h"
 #include "sin_cos_table.h"
 
-struct Unkov009_0215a47cU *data_ov009_0215ad80;
+struct NinlogoWork *gNinlogoWork;
 
-void func_ov009_0215ad10(void) {}
+void NopNinlogoCallback4(void) {}
 
-void func_ov009_0215ace4(void) {
-    u16 v1;
+void NopNinlogoCallback3(void) {
+    u16 slot;
 
-    for (v1 = 0; v1 < 2; v1++) {
-        func_020066c0(v1);
+    for (slot = 0; slot < 2; slot++) {
+        func_020066c0(slot);
     }
 }
 
-void func_ov009_0215abc0(struct Unkov009_0215a360 *a0) {
-    Vec3 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s16 v5;
-    u16 v6;
-    u16 v7;
-    u16 v8;
-    s32 v9;
+void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera) {
+    Vec3 *vectors;
+    s32 sinYaw;
+    s32 cosYaw;
+    s32 sine;
+    s16 cosPitch;
+    u16 pitch;
+    u16 yaw;
+    u16 upAngle;
+    s32 upIndex;
 
-    v1 = &a0->mUnk_14.mVelocity;
-    v6 = a0->mUnk_6c;
-    v7 = a0->mUnk_6e;
-    v5 = data_02124e64[(v6 >> 4) * 2 + 1];
-    v2 = data_02124e64[(v7 >> 4) * 2];
-    v3 = data_02124e64[(v7 >> 4) * 2 + 1];
-    v8 = a0->mUnk_70;
-    v9 = (v8 >> 4) * 2;
-    v1[0].x = (v5 * a0->mUnk_68) >> 12;
-    v4 = data_02124e64[(v6 >> 4) * 2];
-    v1[0].y = (v4 * a0->mUnk_68) >> 12;
-    v1[0].z = (v5 * a0->mUnk_68) >> 12;
-    v1[0].x = (v1[0].x * v2 + v1[1].x) >> 12;
-    v1[0].y = v1[0].y + v1[1].y;
-    v1[0].z = (v1[0].z * v3 + v1[1].z) >> 12;
-    v4 = data_02124e64[v9];
-    v1[2].x = MulFixedRounded_inline(v4, v3);
-    v1[2].y = data_02124e64[v9 + 1];
-    v1[2].z = -MulFixedRounded_inline(v4, v2);
+    vectors = &camera->mLookAt.mVelocity;
+    pitch = camera->mPitch;
+    yaw = camera->mYaw;
+    cosPitch = data_02124e64[(pitch >> 4) * 2 + 1];
+    sinYaw = data_02124e64[(yaw >> 4) * 2];
+    cosYaw = data_02124e64[(yaw >> 4) * 2 + 1];
+    upAngle = camera->mUpAngle;
+    upIndex = (upAngle >> 4) * 2;
+    vectors[0].x = (cosPitch * camera->mDistance) >> 12;
+    sine = data_02124e64[(pitch >> 4) * 2];
+    vectors[0].y = (sine * camera->mDistance) >> 12;
+    vectors[0].z = (cosPitch * camera->mDistance) >> 12;
+    vectors[0].x = (vectors[0].x * sinYaw + vectors[1].x) >> 12;
+    vectors[0].y = vectors[0].y + vectors[1].y;
+    vectors[0].z = (vectors[0].z * cosYaw + vectors[1].z) >> 12;
+    sine = data_02124e64[upIndex];
+    vectors[2].x = MulFixedRounded_inline(sine, cosYaw);
+    vectors[2].y = data_02124e64[upIndex + 1];
+    vectors[2].z = -MulFixedRounded_inline(sine, sinYaw);
 }
 
-struct Unkov009_0215a47cU *func_ov009_0215ab00(s32 *a0) {
-    struct Unkov009_0215a47cU *v1;
-    s32 v2;
+struct NinlogoWork *CreateNinlogoWork(s32 *heap) {
+    struct NinlogoWork *work;
+    s32 i;
 
-    v1 = func_020038a8(a0, 0x100);
-    v1->mUnk_00[0] = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08.mUnk_00 = 0x800;
-    v1->mUnk_08.mUnk_04 = 0xddb;
-    v1->mUnk_08.mUnk_08 = 0x1555;
-    v1->mUnk_08.mUnk_0c = 0x1000;
-    v1->mUnk_08.mUnk_10 = 0x190000;
-    v1->mUnk_08.mUnk_14.mPos.x = 0;
-    v1->mUnk_08.mUnk_14.mPos.y = 0x1000;
-    v1->mUnk_08.mUnk_14.mPos.z = 0;
-    v1->mUnk_08.mUnk_6c = 0x1400;
-    v1->mUnk_08.mUnk_6e = 0;
-    v1->mUnk_08.mUnk_70 = 0;
-    v1->mUnk_08.mUnk_68 = 0x5000;
-    func_ov009_0215abc0(&v1->mUnk_08);
-    for (v2 = 0; v2 < 3; v2++) {
-        v1->mUnk_d0[v2] = 0;
-        v1->mUnk_dc[v2] = 0;
+    work = func_020038a8(heap, 0x100);
+    work->mUnk_00[0] = 0;
+    work->mUnk_04 = 0;
+    work->mFovSin.mFovSin = 0x800;
+    work->mFovSin.mFovCos = 0xddb;
+    work->mFovSin.mAspect = 0x1555;
+    work->mFovSin.mNear = 0x1000;
+    work->mFovSin.mFar = 0x190000;
+    work->mFovSin.mLookAt.mPos.x = 0;
+    work->mFovSin.mLookAt.mPos.y = 0x1000;
+    work->mFovSin.mLookAt.mPos.z = 0;
+    work->mFovSin.mPitch = 0x1400;
+    work->mFovSin.mYaw = 0;
+    work->mFovSin.mUpAngle = 0;
+    work->mFovSin.mDistance = 0x5000;
+    ComputeNinlogoCameraVectors(&work->mFovSin);
+    for (i = 0; i < 3; i++) {
+        work->mJointAnms[i] = NULL;
+        work->mJointAnmData[i] = NULL;
     }
-    v1->mUnk_e8 = 0;
-    v1->mUnk_ec = 0;
-    v1->mUnk_f0 = 0;
-    v1->mUnk_f2 = 0;
-    v1->mUnk_f4 = 0;
-    v1->mUnk_f8 = 0;
-    v1->mUnk_fc = 0;
-    return v1;
+    work->mWinkAnm = NULL;
+    work->mWinkAnmData = NULL;
+    work->mUnk_f0 = 0;
+    work->mUnk_f2 = 0;
+    work->mChars = NULL;
+    work->mPalette = NULL;
+    work->mScreenMap = NULL;
+    return work;
 }
 
-void *func_ov009_0215aaf4(NNSG3dResMdl *a0) {
-    return (u8 *) a0 + a0->mOfsSbc;
+void *GetModelSbc(NNSG3dResMdl *model) {
+    return (u8 *) model + model->mOfsSbc;
 }
 
-void func_ov009_0215a930(NNSG3dResMdl *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    u8 b52[0x80];
-    u8 b180[0x80];
-    u8 b308[0x80];
-    u8 b436[0x80];
-    u8 b564[0x80];
+void WalkModelSbcTree(NNSG3dResMdl *model, s32 node, s32 depth) {
+    s32 i;
+    s32 count1;
+    s32 j;
+    s32 count2;
+    s32 k;
+    s32 count3;
+    s32 index4;
+    s32 count4;
+    s32 index5;
+    s32 count5;
+    u8 list1[0x80];
+    u8 list2[0x80];
+    u8 list3[0x80];
+    u8 list4[0x80];
+    u8 list5[0x80];
 
-    v2 = func_02077d30(b52, (u8 *) a0 + a0->mOfsSbc, a1);
-    for (v1 = 0; v1 < v2; v1++) {
-        v4 = func_02077d30(b180, (u8 *) a0 + a0->mOfsSbc, b52[v1]);
-        for (v3 = 0; v3 < v4; v3++) {
-            v6 = func_02077d30(b308, (u8 *) a0 + a0->mOfsSbc, b180[v3]);
-            for (v5 = 0; v5 < v6; v5++) {
-                v8 = func_02077d30(b436, (u8 *) a0 + a0->mOfsSbc, b308[v5]);
-                for (v7 = 0; v7 < v8; v7++) {
-                    v10 = func_02077d30(b564, func_ov009_0215aaf4(a0), b436[v7]);
-                    for (v9 = 0; v9 < v10; v9++) {
-                        func_ov009_0215a930(a0, b564[v9], a2 + 5);
+    count1 = func_02077d30(list1, (u8 *) model + model->mOfsSbc, node);
+    for (i = 0; i < count1; i++) {
+        count2 = func_02077d30(list2, (u8 *) model + model->mOfsSbc, list1[i]);
+        for (j = 0; j < count2; j++) {
+            count3 = func_02077d30(list3, (u8 *) model + model->mOfsSbc, list2[j]);
+            for (k = 0; k < count3; k++) {
+                count4 = func_02077d30(list4, (u8 *) model + model->mOfsSbc, list3[k]);
+                for (index4 = 0; index4 < count4; index4++) {
+                    count5 = func_02077d30(list5, GetModelSbc(model), list4[index4]);
+                    for (index5 = 0; index5 < count5; index5++) {
+                        WalkModelSbcTree(model, list5[index5], depth + 5);
                     }
                 }
             }
@@ -151,95 +151,95 @@ void func_ov009_0215a930(NNSG3dResMdl *a0, s32 a1, s32 a2) {
     }
 }
 
-s32 func_ov009_0215a47c(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    void *v3;
-    void *v4;
-    struct Unk020bad7c *v5;
-    NNSG3dResMdlSet *v6;
+s32 InitNinlogoScreen(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    void *charFile;
+    void *paletteFile;
+    struct Unk020bad7c *screenData;
+    NNSG3dResMdlSet *modelSet;
     NNSG3dResDictEntryHeader *v20;
-    s32 v8;
-    NNSG3dResMdl *v7;
-    void *v9;
-    void *v10;
-    NNSG3dAnmObj *v12;
-    s32 v11;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    struct Unkov009_0215a47cU *v16;
-    struct Unkov009_0215a47cU *v17;
-    struct Unkov009_0215a47cU *v18;
-    struct Unk020068b4Z b16;
-    u8 b20[16];
-    u8 b36[16];
-    struct Unk02005e08 b52;
-    enum { func_ov009_0215a47c_enum } v19;
+    s32 i;
+    NNSG3dResMdl *model;
+    void *allocator;
+    void *zero;
+    NNSG3dAnmObj *anm;
+    s32 entry;
+    s32 entryCount;
+    s32 entryOffset;
+    s32 entryEnd;
+    struct NinlogoWork *work;
+    struct NinlogoWork *winkWork;
+    struct NinlogoWork *drawWork;
+    struct Unk020068b4Z heapGroup;
+    u8 allocWork[16];
+    u8 name[16];
+    struct Unk02005e08 params;
+    enum { func_ov009_0215a47c_enum } resFile;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 5);
+    heap = func_02002e48(func_02002e50());
+    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mUnk_02 = 0;
+    func_020068b4(heap, &heapGroup);
+    func_020068b0(heap, 5);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov009_0215ace4);
-    func_020066f0(4, func_ov009_0215ad10);
-    func_020068ac(v1, 2);
-    func_020c77e0(v1, 0);
-    func_02005e08(&b52);
-    b52.mUnk_02 = 1;
-    b52.mUnk_06 = 1;
-    b52.mUnk_0a = 1;
-    b52.mUnk_08 = 0;
-    b52.mUnk_0e = 8;
-    b52.mUnk_16 = 7;
-    b52.mUnk_18 = 0x10;
-    b52.mUnk_10 = 0x40;
-    v2 = func_0200562c(v1, &b52);
-    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    func_020055a4(&v2->mUnk_2c, 1, 0, 0, 0, 5, 1);
-    func_020054f8(v2, 0xfc00);
-    data_ov009_0215ad80 = func_ov009_0215ab00(v1);
-    v3 = func_020c7790("/ninlogo.NCGR");
-    v4 = func_020c7790("/ninlogo.NCLR");
-    v5 = func_020c7790("/ninlogo_nsc.bin");
-    data_ov009_0215ad80->mUnk_f4 = func_02006b9c(v3);
-    data_ov009_0215ad80->mUnk_f8 = func_02006b68(v4);
-    data_ov009_0215ad80->mUnk_fc = v5;
-    func_020042d8(v2);
+    func_020066f0(3, NopNinlogoCallback3);
+    func_020066f0(4, NopNinlogoCallback4);
+    func_020068ac(heap, 2);
+    func_020c77e0(heap, 0);
+    func_02005e08(&params);
+    params.mUnk_02 = 1;
+    params.mUnk_06 = 1;
+    params.mUnk_0a = 1;
+    params.mUnk_08 = 0;
+    params.mUnk_0e = 8;
+    params.mUnk_16 = 7;
+    params.mUnk_18 = 0x10;
+    params.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &params);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    func_020055a4(&display->mUnk_2c, 1, 0, 0, 0, 5, 1);
+    func_020054f8(display, 0xfc00);
+    gNinlogoWork = CreateNinlogoWork(heap);
+    charFile = func_020c7790("/ninlogo.NCGR");
+    paletteFile = func_020c7790("/ninlogo.NCLR");
+    screenData = func_020c7790("/ninlogo_nsc.bin");
+    gNinlogoWork->mChars = func_02006b9c(charFile);
+    gNinlogoWork->mPalette = func_02006b68(paletteFile);
+    gNinlogoWork->mScreenMap = screenData;
+    func_020042d8(display);
     NNS_GfdInitFrmTexVramManager(4, 1);
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
-    v19 = func_ov009_0215a47c_enum;
-    NNS_G3dResDefaultSetup((NNSG3dResFileHeader *) v19);
-    v6 = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) v19);
-    v20 = OFFSET_PTR(NNSG3dResDictEntryHeader, &v6->mDict, v6->mDict.mOfsEntry);
-    v7 = OFFSET_PTR(NNSG3dResMdl, v6, v20->mUnk_04);
-    func_020c6edc(v1);
-    data_ov009_0215ad80->mUnk_dc[0] = func_020c7184(v1, v19);
-    data_ov009_0215ad80->mUnk_dc[1] = func_020c7184(v1, 4);
-    data_ov009_0215ad80->mUnk_dc[2] = func_020c7184(v1, 0x1e2);
-    data_ov009_0215ad80->mUnk_ec = func_020c6ea0("wink_a.nsbtp");
-    NNS_G3dRenderObjInit(&data_ov009_0215ad80->mUnk_7c, v7);
-    snprintf(b36, 0x10, "chest");
-    NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, b36);
-    func_ov009_0215a930(v7, 0, 0);
-    func_02003908(b20, v1, 4);
-    v8 = 0;
-    v9 = b20;
-    v10 = 0;
+    resFile = func_ov009_0215a47c_enum;
+    NNS_G3dResDefaultSetup((NNSG3dResFileHeader *) resFile);
+    modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) resFile);
+    v20 = OFFSET_PTR(NNSG3dResDictEntryHeader, &modelSet->mDict, modelSet->mDict.mOfsEntry);
+    model = OFFSET_PTR(NNSG3dResMdl, modelSet, v20->mUnk_04);
+    func_020c6edc(heap);
+    gNinlogoWork->mJointAnmData[0] = func_020c7184(heap, resFile);
+    gNinlogoWork->mJointAnmData[1] = func_020c7184(heap, 4);
+    gNinlogoWork->mJointAnmData[2] = func_020c7184(heap, 0x1e2);
+    gNinlogoWork->mWinkAnmData = func_020c6ea0("wink_a.nsbtp");
+    NNS_G3dRenderObjInit(&gNinlogoWork->mRenderObj, model);
+    snprintf(name, 0x10, "chest");
+    NNS_G3dGetResDictIdxByName(&model->mNodeInfo, name);
+    WalkModelSbcTree(model, 0, 0);
+    func_02003908(allocWork, heap, 4);
+    i = 0;
+    allocator = allocWork;
+    zero = 0;
     do {
-        data_ov009_0215ad80->mUnk_d0[v8] = func_02077f34(v9, data_ov009_0215ad80->mUnk_dc[0], v7);
-        NNS_G3dAnmObjInit(data_ov009_0215ad80->mUnk_d0[v8], data_ov009_0215ad80->mUnk_dc[v8], v7, v10);
-        v11 = 0;
-        v12 = data_ov009_0215ad80->mUnk_d0[v8];
-        v13 = v12->mNumMapData;
-        if (v13 > 0) {
+        gNinlogoWork->mJointAnms[i] = func_02077f34(allocator, gNinlogoWork->mJointAnmData[0], model);
+        NNS_G3dAnmObjInit(gNinlogoWork->mJointAnms[i], gNinlogoWork->mJointAnmData[i], model, zero);
+        entry = 0;
+        anm = gNinlogoWork->mJointAnms[i];
+        entryCount = anm->mNumMapData;
+        if (entryCount > 0) {
             do {
-                v14 = v11 - 0xa;
-                switch (v14) {
+                entryOffset = entry - 0xa;
+                switch (entryOffset) {
                     case 0:
                     case 1:
                     case 2:
@@ -248,8 +248,8 @@ s32 func_ov009_0215a47c(void) {
                     case 5:
                     case 6:
                     case 7:
-                        if (v8 != 2) {
-                            v12->mMapData[v11] = v12->mMapData[v11] & ~0x100;
+                        if (i != 2) {
+                            anm->mMapData[entry] = anm->mMapData[entry] & ~0x100;
                         }
                         break;
                     case 8:
@@ -264,80 +264,81 @@ s32 func_ov009_0215a47c(void) {
                     case 0x11:
                     case 0x12:
                     case 0x13:
-                        if (v8 != 1) {
-                            v12->mMapData[v11] = v12->mMapData[v11] & ~0x100;
+                        if (i != 1) {
+                            anm->mMapData[entry] = anm->mMapData[entry] & ~0x100;
                         }
                         break;
                     default:
-                        if (v8 != 0) {
-                            v12->mMapData[v11] = v12->mMapData[v11] & ~0x100;
+                        if (i != 0) {
+                            anm->mMapData[entry] = anm->mMapData[entry] & ~0x100;
                         }
                         break;
                 }
-                v11++;
-                v15 = v12->mNumMapData;
-            } while (v11 < v15);
+                entry++;
+                entryEnd = anm->mNumMapData;
+            } while (entry < entryEnd);
         }
-        v16 = data_ov009_0215ad80;
-        NNS_G3dRenderObjAddAnmObj(&v16->mUnk_7c, v16->mUnk_d0[v8]);
-        v8++;
-    } while (v8 < 3);
-    data_ov009_0215ad80->mUnk_e8 = func_02077f34(b20, data_ov009_0215ad80->mUnk_ec, v7);
-    v17 = data_ov009_0215ad80;
-    NNS_G3dAnmObjInit(v17->mUnk_e8, v17->mUnk_ec, v7, NNS_G3dGetTex((NNSG3dResFileHeader *) v19));
-    v18 = data_ov009_0215ad80;
-    NNS_G3dRenderObjAddAnmObj(&v18->mUnk_7c, v18->mUnk_e8);
-    GX_LoadBGPltt(data_ov009_0215ad80->mUnk_f8->mRawData, 0, 0x200);
-    GX_LoadBG2Char(data_ov009_0215ad80->mUnk_f4->mUnk_14, 0, 0x8000);
-    GX_LoadBG2Scr(data_ov009_0215ad80->mUnk_fc, 0, 0x800);
+        work = gNinlogoWork;
+        NNS_G3dRenderObjAddAnmObj(&work->mRenderObj, work->mJointAnms[i]);
+        i++;
+    } while (i < 3);
+    gNinlogoWork->mWinkAnm = func_02077f34(allocWork, gNinlogoWork->mWinkAnmData, model);
+    winkWork = gNinlogoWork;
+    NNS_G3dAnmObjInit(winkWork->mWinkAnm, winkWork->mWinkAnmData, model,
+                      NNS_G3dGetTex((NNSG3dResFileHeader *) resFile));
+    drawWork = gNinlogoWork;
+    NNS_G3dRenderObjAddAnmObj(&drawWork->mRenderObj, drawWork->mWinkAnm);
+    GX_LoadBGPltt(gNinlogoWork->mPalette->mRawData, 0, 0x200);
+    GX_LoadBG2Char(gNinlogoWork->mChars->mUnk_14, 0, 0x8000);
+    GX_LoadBG2Scr(gNinlogoWork->mScreenMap, 0, 0x800);
     return func_020058f0();
 }
 
-void func_ov009_0215a360(struct Unkov009_0215a360 *a0) {
+void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera) {
     if ((u16) (gKeyState.mDown & 0x40) != 0) {
-        a0->mUnk_6c = a0->mUnk_6c + 0x100;
-        if (a0->mUnk_6c > 0x3f00) {
-            a0->mUnk_6c = 0x3f00;
+        camera->mPitch = camera->mPitch + 0x100;
+        if (camera->mPitch > 0x3f00) {
+            camera->mPitch = 0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        a0->mUnk_6c = a0->mUnk_6c - 0x100;
-        if (a0->mUnk_6c < -0x3f00) {
-            a0->mUnk_6c = -0x3f00;
+        camera->mPitch = camera->mPitch - 0x100;
+        if (camera->mPitch < -0x3f00) {
+            camera->mPitch = -0x3f00;
         }
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        a0->mUnk_6e = a0->mUnk_6e - 0x100;
+        camera->mYaw = camera->mYaw - 0x100;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        a0->mUnk_6e = a0->mUnk_6e + 0x100;
+        camera->mYaw = camera->mYaw + 0x100;
     }
-    if ((u16) (gKeyState.mDown & 0x200) != 0 && (a0->mUnk_68 = a0->mUnk_68 + 0x100) > 0x18000) {
-        a0->mUnk_68 = 0x18000;
+    if ((u16) (gKeyState.mDown & 0x200) != 0 && (camera->mDistance = camera->mDistance + 0x100) > 0x18000) {
+        camera->mDistance = 0x18000;
     }
     if ((u16) (gKeyState.mDown & 0x100) == 0) {
         return;
     }
-    a0->mUnk_68 = a0->mUnk_68 - 0x100;
-    if (a0->mUnk_68 < 0x4000) {
-        a0->mUnk_68 = 0x4000;
+    camera->mDistance = camera->mDistance - 0x100;
+    if (camera->mDistance < 0x4000) {
+        camera->mDistance = 0x4000;
     }
 }
 
-static inline void func_ov009_0215a14c_inline3(Vec3 *a0) {
-    Vec3 *v1;
+static inline void ClearNinlogoVector(Vec3 *vector) {
+    Vec3 *dest;
 
-    v1 = (Vec3 *) &a0->x;
-    v1->x = 0;
-    v1->y = 0;
-    v1->z = 0;
+    dest = (Vec3 *) &vector->x;
+    dest->x = 0;
+    dest->y = 0;
+    dest->z = 0;
 }
 
-static inline s32 func_ov009_0215a14c_inline5(struct Unkov009_0215a14cX *a0) {
-    return a0->mUnk_04;
+static inline s32 GetNinlogoFrameCount(struct NinlogoAnmView *anm) {
+    return anm->mFrameCount;
 }
 
-static inline void func_ov009_0215a14c_inline4(void) {
+static inline void NopNinlogoEntries_inline(void) {
     u16 j;
 
     for (j = 0; j < 2; j++) {
@@ -345,73 +346,71 @@ static inline void func_ov009_0215a14c_inline4(void) {
     }
 }
 
-void func_ov009_0215a14c(void) {
-    struct Unkov009_0215a360 *v1;
-    Vec3 *v2;
-    Vec3 *v3;
-    Vec3 *v4;
+void UpdateNinlogoScreen(void) {
+    struct NinlogoCamera *camera;
+    Vec3 *position;
+    Vec3 *target;
+    Vec3 *upVec;
     s32 i;
-    Vec3 b16;
+    Vec3 trans;
 
-    func_ov009_0215a360(&data_ov009_0215ad80->mUnk_08);
-    func_ov009_0215abc0(&data_ov009_0215ad80->mUnk_08);
-    v1 = &data_ov009_0215ad80->mUnk_08;
-    v2 = &v1->mUnk_14.mVelocity;
-    SetCameraProjection(v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, v1->mUnk_10);
-    v3 = v2 + 1;
-    v4 = v2 + 2;
-    SetCameraLookAt(v2, v4, v3);
-    data_ov009_0215ad80->mUnk_f0 += 0x200;
-    data_ov009_0215ad80->mUnk_f2 += 0x400;
+    UpdateNinlogoCameraKeys(&gNinlogoWork->mFovSin);
+    ComputeNinlogoCameraVectors(&gNinlogoWork->mFovSin);
+    camera = &gNinlogoWork->mFovSin;
+    position = &camera->mLookAt.mVelocity;
+    SetCameraProjection(camera->mFovSin, camera->mFovCos, camera->mAspect, camera->mNear, camera->mFar);
+    target = position + 1;
+    upVec = position + 2;
+    SetCameraLookAt(position, upVec, target);
+    gNinlogoWork->mUnk_f0 += 0x200;
+    gNinlogoWork->mUnk_f2 += 0x400;
     for (i = 0; i < 3; i++) {
-        data_ov009_0215ad80->mUnk_d0[i]->mFrame += 0x1000;
-        if (data_ov009_0215ad80->mUnk_d0[i]->mFrame >=
-            func_ov009_0215a14c_inline5(data_ov009_0215ad80->mUnk_d0[i]->mResAnm) << 12) {
-            data_ov009_0215ad80->mUnk_d0[i]->mFrame = 0;
+        gNinlogoWork->mJointAnms[i]->mFrame += 0x1000;
+        if (gNinlogoWork->mJointAnms[i]->mFrame >= GetNinlogoFrameCount(gNinlogoWork->mJointAnms[i]->mResAnm) << 12) {
+            gNinlogoWork->mJointAnms[i]->mFrame = 0;
         }
     }
-    data_ov009_0215ad80->mUnk_e8->mFrame += 0x1000;
-    if (data_ov009_0215ad80->mUnk_e8->mFrame >= func_ov009_0215a14c_inline5(data_ov009_0215ad80->mUnk_e8->mResAnm)
-                                                    << 12) {
-        data_ov009_0215ad80->mUnk_e8->mFrame = 0;
+    gNinlogoWork->mWinkAnm->mFrame += 0x1000;
+    if (gNinlogoWork->mWinkAnm->mFrame >= GetNinlogoFrameCount(gNinlogoWork->mWinkAnm->mResAnm) << 12) {
+        gNinlogoWork->mWinkAnm->mFrame = 0;
     }
-    func_ov009_0215a14c_inline3(&b16);
+    ClearNinlogoVector(&trans);
     {
-        Vec3 b28 = {0x1000, 0x1000, 0x1000};
+        Vec3 scale = {0x1000, 0x1000, 0x1000};
 
-        NNS_G3dGlbSetBaseScale((const Vec3 *) &b28);
+        NNS_G3dGlbSetBaseScale((const Vec3 *) &scale);
     }
-    NNS_G3dGlbSetBaseTrans((const Vec3 *) &b16);
+    NNS_G3dGlbSetBaseTrans((const Vec3 *) &trans);
     func_02074910();
-    NNS_G3dDraw(&data_ov009_0215ad80->mUnk_7c);
+    NNS_G3dDraw(&gNinlogoWork->mRenderObj);
     NNS_G3dGeFlushBuffer();
-    func_ov009_0215a14c_inline4();
+    NopNinlogoEntries_inline();
 }
 
-void func_ov009_0215a148(void) {}
+void NopDrawNinlogoWhileFading(void) {}
 
-s32 func_ov009_0215a0a0(void) {
-    s32 v1;
+s32 RunNinlogoScreen(void) {
+    s32 running;
 
-    v1 = 1;
-    func_ov009_0215a47c();
+    running = TRUE;
+    InitNinlogoScreen();
     func_02003d54();
     do {
         func_0200412c();
-        func_ov009_0215a14c();
+        UpdateNinlogoScreen();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003bd4();
-    func_02003aa0(func_ov009_0215a14c, func_ov009_0215a148);
+    func_02003aa0(UpdateNinlogoScreen, NopDrawNinlogoWhileFading);
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_020c7740();
     func_020c6e68();
     func_02004270();
     func_02006894();
-    data_ov009_0215ad80 = 0;
+    gNinlogoWork = NULL;
     return 0;
 }

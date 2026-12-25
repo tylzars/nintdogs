@@ -46,96 +46,96 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-struct Unkov000_0215a328V *data_ov000_0215a624;
-struct Unk02159e2c *data_ov000_0215a620;
+struct DualOamBuffers *gShopOamBuffers;
+struct Unk02159e2c *gShopScene;
 
-void func_ov000_0215a608(void) {}
+void NopShopCallback3(void) {}
 
-struct Unk0200562c *func_ov000_0215a538(struct Unk0207d42cB **a0) {
-    struct Unk0200562c *v1;
-    struct Unk02005e08 b16;
+struct Unk0200562c *CreateShopDisplay(struct Unk0207d42cB **heap) {
+    struct Unk0200562c *display;
+    struct Unk02005e08 params;
 
-    func_02005e08(&b16);
-    b16.mUnk_02 = 0x11;
-    b16.mUnk_06 = 1;
-    b16.mUnk_08 = 0;
-    b16.mUnk_0a = 1;
-    func_020d4660(&b16);
-    b16.mUnk_16 = 3;
-    b16.mUnk_18 = 0x10;
-    b16.mUnk_0e = 4;
-    b16.mUnk_10 = 0x60;
-    b16.mUnk_1c = 0x180;
-    b16.mUnk_1e = 8;
-    v1 = func_0200562c(a0, &b16);
-    func_020054dc(v1, 1, 1);
-    func_020055fc(&v1->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
-    func_020d45fc(v1);
-    func_020075b8(a0);
-    return v1;
+    func_02005e08(&params);
+    params.mUnk_02 = 0x11;
+    params.mUnk_06 = 1;
+    params.mUnk_08 = 0;
+    params.mUnk_0a = 1;
+    func_020d4660(&params);
+    params.mUnk_16 = 3;
+    params.mUnk_18 = 0x10;
+    params.mUnk_0e = 4;
+    params.mUnk_10 = 0x60;
+    params.mUnk_1c = 0x180;
+    params.mUnk_1e = 8;
+    display = func_0200562c(heap, &params);
+    func_020054dc(display, 1, 1);
+    func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
+    func_020d45fc(display);
+    func_020075b8(heap);
+    return display;
 }
 
-void func_ov000_0215a328(s32 a0) {
-    void *v1;
-    struct Unk02159e2c *v2;
-    struct Unk020c9e1c *v3;
-    Vec3 *v4;
-    Vec3 *v5;
-    Vec3 *v6;
-    struct Unk02159e2c *v7;
-    struct Unkov000_0215a328V *v8;
-    struct Unk020068b4Z b0;
-    struct Unk020c90bc b4;
+void InitShopScreen(s32 shopKind) {
+    void *heap;
+    struct Unk02159e2c *scene;
+    struct Unk020c9e1c *camera;
+    Vec3 *target;
+    Vec3 *position;
+    Vec3 *direction;
+    struct Unk02159e2c *sceneAgain;
+    struct DualOamBuffers *oam;
+    struct Unk020068b4Z heapGroup;
+    struct Unk020c90bc sceneParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b0.mUnk_00 = 0xff;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mUnk_02 = 0;
+    func_020068b4(heap, &heapGroup);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov000_0215a608);
-    func_020042d8(func_ov000_0215a538(v1));
+    func_020066f0(3, NopShopCallback3);
+    func_020042d8(CreateShopDisplay(heap));
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_020d44f4();
-    func_020c9304(v1);
-    func_020c9154(&b4);
+    func_020c9304(heap);
+    func_020c9154(&sceneParams);
     func_02112170(2);
-    b4.mUnk_00 = 3;
-    b4.mUnk_08 = (struct ObjectNode * (*) ()) func_02112180;
-    v2 = func_020c90bc(v1, &b4);
-    data_ov000_0215a620 = v2;
-    v3 = func_020ca604(v2);
-    v4 = &v3->mUnk_3c;
-    v3->mUnk_3c.x = 0;
-    v4->y = 0;
-    v4->z = 0;
-    v3->mUnk_30.x = 0;
-    v5 = &v3->mUnk_30;
-    v5->y = 0;
-    v5->z = 0x7000;
-    VEC_Subtract(v4, v5, &v3->mUnk_48);
-    v6 = &v3->mUnk_48;
-    func_02006a20(v6, v6);
-    v7 = data_ov000_0215a620;
-    data_ov000_0215a620 = v7;
-    CreateItemView3d(v1, v7);
+    sceneParams.mUnk_00 = 3;
+    sceneParams.mUnk_08 = (struct ObjectNode * (*) ()) func_02112180;
+    scene = func_020c90bc(heap, &sceneParams);
+    gShopScene = scene;
+    camera = func_020ca604(scene);
+    target = &camera->mUnk_3c;
+    camera->mUnk_3c.x = 0;
+    target->y = 0;
+    target->z = 0;
+    camera->mUnk_30.x = 0;
+    position = &camera->mUnk_30;
+    position->y = 0;
+    position->z = 0x7000;
+    VEC_Subtract(target, position, &camera->mUnk_48);
+    direction = &camera->mUnk_48;
+    func_02006a20(direction, direction);
+    sceneAgain = gShopScene;
+    gShopScene = sceneAgain;
+    CreateItemView3d(heap, sceneAgain);
     InitItemView3dVram();
     AddItemView3dDrawList();
-    func_020cbea0(v1, 3);
-    func_020cbea0(v1, 8);
-    v8 = func_020038a8(v1, 8);
-    v8->mUnk_00 = func_02006cb4(v1, 0x80);
-    v8->mUnk_04 = func_02006cb4(v1, 0x80);
-    data_ov000_0215a624 = v8;
-    CreateConsole(9, v1);
-    SetConsoleMainOamBuffer(data_ov000_0215a624->mUnk_00);
-    SetConsoleSubOamBuffer(data_ov000_0215a624->mUnk_04);
-    switch (a0) {
+    func_020cbea0(heap, 3);
+    func_020cbea0(heap, 8);
+    oam = func_020038a8(heap, 8);
+    oam->mMainOam = func_02006cb4(heap, 0x80);
+    oam->mSubOam = func_02006cb4(heap, 0x80);
+    gShopOamBuffers = oam;
+    CreateConsole(9, heap);
+    SetConsoleMainOamBuffer(gShopOamBuffers->mMainOam);
+    SetConsoleSubOamBuffer(gShopOamBuffers->mSubOam);
+    switch (shopKind) {
         case 0:
         case 3:
-            RequestShopScene(a0);
+            RequestShopScene(shopKind);
             break;
         case 1:
             RequestShopKind1Scene();
@@ -148,70 +148,70 @@ void func_ov000_0215a328(s32 a0) {
     func_020058f0();
 }
 
-void func_ov000_0215a29c(void) {
+void UpdateShopWhileFading(void) {
     if (IsItemView3dCreated() != 0) {
         UpdateItemView3d();
     }
-    ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
-    ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
+    ResetOamBuffer_inline(gShopOamBuffers->mMainOam);
+    ResetOamBuffer_inline(gShopOamBuffers->mSubOam);
     UpdateConsole();
 }
 
-void func_ov000_0215a220(void) {
-    struct Unk02006cb4 *v1;
-    struct Unk02006cb4 *v2;
-    void (*v3)(struct Unk0214d758 *);
+void DrawShopWhileFading(void) {
+    struct Unk02006cb4 *mainOam;
+    struct Unk02006cb4 *subOam;
+    void (*callback)(struct Unk0214d758 *);
 
-    v1 = data_ov000_0215a624->mUnk_00;
-    GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
-    v2 = data_ov000_0215a624->mUnk_04;
-    GXS_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
+    mainOam = gShopOamBuffers->mMainOam;
+    GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+    subOam = gShopOamBuffers->mSubOam;
+    GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
     UpdateConsoleBeforeTransfer();
-    v3 = data_0214d758.mUnk_14;
-    if (v3 != 0) {
-        v3(&data_0214d758);
+    callback = data_0214d758.mUnk_14;
+    if (callback != NULL) {
+        callback(&data_0214d758);
     }
     NNS_GfdDoVramTransfer();
     UpdateConsoleAfterTransfer();
 }
 
-s32 func_ov000_0215a0a0(s32 a0) {
-    s32 v1;
-    struct Unk02006cb4 *v6;
-    struct Unk02006cb4 *v7;
-    void (*v8)(struct Unk0214d758 *);
+s32 RunShopScreen(s32 shopKind) {
+    s32 running;
+    struct Unk02006cb4 *mainOam;
+    struct Unk02006cb4 *subOam;
+    void (*callback)(struct Unk0214d758 *);
 
-    v1 = 1;
-    func_ov000_0215a328(a0);
+    running = TRUE;
+    InitShopScreen(shopKind);
     func_02003de8(0x1e);
     do {
         func_0200412c();
         if (IsItemView3dCreated() != 0) {
             UpdateItemView3d();
         }
-        ResetOamBuffer_inline(data_ov000_0215a624->mUnk_00);
-        ResetOamBuffer_inline(data_ov000_0215a624->mUnk_04);
+        ResetOamBuffer_inline(gShopOamBuffers->mMainOam);
+        ResetOamBuffer_inline(gShopOamBuffers->mSubOam);
         UpdateConsole();
-        func_020ca618(data_ov000_0215a620);
+        func_020ca618(gShopScene);
         if (gConsole->mExitRequested != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
-        v6 = data_ov000_0215a624->mUnk_00;
-        GX_LoadOAM(v6->mUnk_04, 0, v6->mUnk_00 << 3);
-        v7 = data_ov000_0215a624->mUnk_04;
-        GXS_LoadOAM(v7->mUnk_04, 0, v7->mUnk_00 << 3);
+        mainOam = gShopOamBuffers->mMainOam;
+        GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+        subOam = gShopOamBuffers->mSubOam;
+        GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
         UpdateConsoleBeforeTransfer();
-        v8 = data_0214d758.mUnk_14;
-        if (v8 != 0) {
-            v8(&data_0214d758);
+        callback = data_0214d758.mUnk_14;
+        if (callback != NULL) {
+            callback(&data_0214d758);
         }
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003c90(0x1e);
-    func_02003aa0(func_ov000_0215a29c, func_ov000_0215a220);
+    func_02003aa0(UpdateShopWhileFading, DrawShopWhileFading);
     ReleaseItemView3d();
     func_020075a4();
     func_020c92d8();
@@ -222,6 +222,6 @@ s32 func_ov000_0215a0a0(s32 a0) {
     func_020d08ac();
     func_020f9a28();
     ReleaseConsole();
-    data_ov000_0215a620 = 0;
+    gShopScene = NULL;
     return 0;
 }

@@ -6,16 +6,16 @@ struct Unk0200562c;
 struct Unk0207d42cB;
 struct Unkov001_0215c540;
 
-extern const u8 data_ov001_0215c1f0[][14];
-extern struct Unkov001_0215c540 *data_ov001_0215c540;
+extern const u8 gTrainingFrameCounts[][14];
+extern struct Unkov001_0215c540 *gTrainingBook;
 
-s32 func_ov001_0215a0a0(s32 a0);
-void func_ov001_0215a130(void);
-void func_ov001_0215a154(void);
-void func_ov001_0215a170(s32 a0);
-struct Unk0200562c *func_ov001_0215a2d4(struct Unk0207d42cB **a0);
-void func_ov001_0215a430(void);
-s32 func_ov001_0215a434(void);
-void func_ov001_0215a448(void);
-void func_ov001_0215a660(void);
-void func_ov001_0215a740(void);
+s32 RunTrainingBook(s32 category);
+void DrawTrainingWhileFading(void);
+void UpdateTrainingWhileFading(void);
+void InitTrainingScreen(s32 category);
+struct Unk0200562c *CreateTrainingDisplay(struct Unk0207d42cB **heap);
+void NopTrainingCallback3(void);
+BOOL IsTrainingDone(void);
+void DrawTrainingBook(void);
+void UpdateTrainingBook(void);
+void UpdateTrainingPicture(void);

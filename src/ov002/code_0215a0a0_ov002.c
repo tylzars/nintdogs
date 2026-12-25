@@ -16,50 +16,55 @@
 #include "screen_data_unpack.h"
 #include "sound_archive_open_and_lookup.h"
 #include "vram_transfer_queue.h"
+#define WARNING_STATE_FADE_IN 0
+#define WARNING_STATE_WARNING 1
+#define WARNING_STATE_SWITCH 2
+#define WARNING_STATE_RATING 3
+#define WARNING_STATE_EXIT 4
 #include "registers.h"
 
-struct Unkov002_0215a300Y *data_ov002_0215a8e0;
+struct WarningScreen *gWarningScreen;
 
-static inline void func_ov002_0215a5ac_inline(struct Unkov002_0215a5ac *a0, NNSG2dBinaryFileHeader *a1,
-                                              NNSG2dBinaryFileHeader *a2, NNSG2dBinaryFileHeader *a3) {
-    struct Unkov006_02162ef8C *b0;
+static inline void LocateWarningImage(struct WarningImage *image, NNSG2dBinaryFileHeader *paletteFile,
+                                      NNSG2dBinaryFileHeader *charFile, NNSG2dBinaryFileHeader *screenFile) {
+    struct Unkov006_02162ef8C *screen;
 
-    a0->mUnk_00 = func_02006b68(a1)->mRawData;
-    a0->mUnk_04 = func_02006b9c(a2)->mUnk_14;
-    if (NNS_G2dGetUnpackedScreenData(a3, &b0) != 0) {
-        a0->mUnk_08 = &b0->mUnk_0c;
+    image->mPalette = func_02006b68(paletteFile)->mRawData;
+    image->mChars = func_02006b9c(charFile)->mUnk_14;
+    if (NNS_G2dGetUnpackedScreenData(screenFile, &screen) != 0) {
+        image->mScreenMap = &screen->mUnk_0c;
     }
 }
 
-s32 func_ov002_0215a5ac(void *a0) {
-    FSArchive *v1;
-    NNSG2dBinaryFileHeader *v2;
-    NNSG2dBinaryFileHeader *v3;
-    NNSG2dBinaryFileHeader *v6;
+s32 LoadWarningImages(void *heap) {
+    FSArchive *archive;
+    NNSG2dBinaryFileHeader *paletteFile;
+    NNSG2dBinaryFileHeader *charFile;
+    NNSG2dBinaryFileHeader *screenFile;
 
-    v1 = func_020c78f4(a0, "ogW", "/2D/warning.narc");
-    v2 = ArchiveFileGetAddress("ogW:warning_title.NCLR");
-    v3 = ArchiveFileGetAddress("ogW:warning_title_bg.NCGR");
-    v6 = ArchiveFileGetAddress("ogW:warning_title_bg.NSCR");
-    func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_0c, v2, v3, v6);
-    v2 = ArchiveFileGetAddress("ogW:warning.NCLR");
-    v3 = ArchiveFileGetAddress("ogW:warning_bg.NCGR");
-    v6 = ArchiveFileGetAddress("ogW:warning.NSCR");
-    func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_18, v2, v3, v6);
-    v2 = ArchiveFileGetAddress("ogW:rating.NCLR");
-    v3 = ArchiveFileGetAddress("ogW:rating.NCGR");
-    v6 = ArchiveFileGetAddress("ogW:rating.NSCR");
-    func_ov002_0215a5ac_inline(&data_ov002_0215a8e0->mUnk_24, v2, v3, v6);
-    ArchiveUnload(v1);
-    NNS_GfdRegisterNewVramTransferTask(0xf, 0, data_ov002_0215a8e0->mUnk_0c.mUnk_00, 0x200);
-    NNS_GfdRegisterNewVramTransferTask(6, 0, data_ov002_0215a8e0->mUnk_0c.mUnk_04, 0x8000);
-    NNS_GfdRegisterNewVramTransferTask(0xa, 0, data_ov002_0215a8e0->mUnk_0c.mUnk_08, 0x800);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, data_ov002_0215a8e0->mUnk_18.mUnk_00, 0x200);
-    NNS_GfdRegisterNewVramTransferTask(0x16, 0, data_ov002_0215a8e0->mUnk_18.mUnk_04, 0x8000);
-    return NNS_GfdRegisterNewVramTransferTask(0x1a, 0, data_ov002_0215a8e0->mUnk_18.mUnk_08, 0x800);
+    archive = func_020c78f4(heap, "ogW", "/2D/warning.narc");
+    paletteFile = ArchiveFileGetAddress("ogW:warning_title.NCLR");
+    charFile = ArchiveFileGetAddress("ogW:warning_title_bg.NCGR");
+    screenFile = ArchiveFileGetAddress("ogW:warning_title_bg.NSCR");
+    LocateWarningImage(&gWarningScreen->mTitleImage, paletteFile, charFile, screenFile);
+    paletteFile = ArchiveFileGetAddress("ogW:warning.NCLR");
+    charFile = ArchiveFileGetAddress("ogW:warning_bg.NCGR");
+    screenFile = ArchiveFileGetAddress("ogW:warning.NSCR");
+    LocateWarningImage(&gWarningScreen->mWarningImage, paletteFile, charFile, screenFile);
+    paletteFile = ArchiveFileGetAddress("ogW:rating.NCLR");
+    charFile = ArchiveFileGetAddress("ogW:rating.NCGR");
+    screenFile = ArchiveFileGetAddress("ogW:rating.NSCR");
+    LocateWarningImage(&gWarningScreen->mRatingImage, paletteFile, charFile, screenFile);
+    ArchiveUnload(archive);
+    NNS_GfdRegisterNewVramTransferTask(0xf, 0, gWarningScreen->mTitleImage.mPalette, 0x200);
+    NNS_GfdRegisterNewVramTransferTask(6, 0, gWarningScreen->mTitleImage.mChars, 0x8000);
+    NNS_GfdRegisterNewVramTransferTask(0xa, 0, gWarningScreen->mTitleImage.mScreenMap, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, gWarningScreen->mWarningImage.mPalette, 0x200);
+    NNS_GfdRegisterNewVramTransferTask(0x16, 0, gWarningScreen->mWarningImage.mChars, 0x8000);
+    return NNS_GfdRegisterNewVramTransferTask(0x1a, 0, gWarningScreen->mWarningImage.mScreenMap, 0x800);
 }
 
-void func_ov002_0215a4d4(void) {
+void InitWarningDisplay(void) {
     reg_G2_WIN0H = 0xff;
     reg_G2_WIN0V = 0xbf;
     reg_G2_WIN1H = 0xff;
@@ -76,150 +81,150 @@ void func_ov002_0215a4d4(void) {
     reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & ~3) | 3;
 }
 
-void func_ov002_0215a38c(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    struct Unkov002_0215a300Y *v3;
-    vu16 b12;
-    struct Unk02005e08 b14;
+void InitWarningScreen(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    struct WarningScreen *screen;
+    vu16 zero;
+    struct Unk02005e08 params;
 
-    v1 = func_02002e48(func_02002e50());
-    func_02005e08(&b14);
-    b14.mUnk_06 = 1;
-    b14.mUnk_08 = 0;
-    b14.mUnk_0a = 0;
-    b14.mUnk_0c = 0;
-    b14.mUnk_0e = 1;
-    b14.mUnk_02 = 4;
-    b14.mUnk_04 = 4;
-    b14.mUnk_10 = 2;
-    b14.mUnk_1c = 4;
-    b14.mUnk_1e = 8;
-    v2 = func_0200562c(v1, &b14);
-    func_020075b8(v1);
-    func_020055a4(&v2->mUnk_2c, 2, 0, 0, 0, 0, 1);
-    func_020055a4(&v2->mUnk_78, 2, 0, 0, 0, 2, 1);
-    func_020c77e0(v1, 2);
-    v3 = func_020038a8(v1, 0x58);
-    b12 = 0;
-    MIi_CpuClear16(b12, v3, 0x58);
-    v3->mUnk_00 = 0;
-    v3->mUnk_04 = 0;
-    v3->mUnk_08 = 0x1e;
-    data_ov002_0215a8e0 = v3;
-    func_020042d8(v2);
-    func_ov002_0215a5ac(v1);
-    func_ov002_0215a300();
-    func_ov002_0215a4d4();
+    heap = func_02002e48(func_02002e50());
+    func_02005e08(&params);
+    params.mUnk_06 = 1;
+    params.mUnk_08 = 0;
+    params.mUnk_0a = 0;
+    params.mUnk_0c = 0;
+    params.mUnk_0e = 1;
+    params.mUnk_02 = 4;
+    params.mUnk_04 = 4;
+    params.mUnk_10 = 2;
+    params.mUnk_1c = 4;
+    params.mUnk_1e = 8;
+    display = func_0200562c(heap, &params);
+    func_020075b8(heap);
+    func_020055a4(&display->mUnk_2c, 2, 0, 0, 0, 0, 1);
+    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
+    func_020c77e0(heap, 2);
+    screen = func_020038a8(heap, 0x58);
+    zero = 0;
+    MIi_CpuClear16(zero, screen, 0x58);
+    screen->mState = WARNING_STATE_FADE_IN;
+    screen->mStateFrames = 0;
+    screen->mPulseFrames = 0x1e;
+    gWarningScreen = screen;
+    func_020042d8(display);
+    LoadWarningImages(heap);
+    UpdateWarningPulse();
+    InitWarningDisplay();
     reg_GX_POWCNT = reg_GX_POWCNT | 0x8000;
     func_020058f0();
 }
 
-s32 func_ov002_0215a300(void) {
-    struct Unkov002_0215a300Y *v1;
-    struct Unkov002_0215a300Z *v2;
-    struct Unkov002_0215a300Y *v3;
-    s32 v6;
-    s32 v7;
+s32 UpdateWarningPulse(void) {
+    struct WarningScreen *screen;
+    struct WarningPalette *palette;
+    struct WarningScreen *current;
+    s32 frame;
+    s32 gray;
 
-    v1 = data_ov002_0215a8e0;
-    v2 = v1->mUnk_18.mUnk_00;
-    v1->mUnk_08 = v1->mUnk_08 + 1;
-    v3 = data_ov002_0215a8e0;
-    if (v3->mUnk_08 >= 0x3e) {
-        v3->mUnk_08 = 0;
+    screen = gWarningScreen;
+    palette = screen->mWarningImage.mPalette;
+    screen->mPulseFrames = screen->mPulseFrames + 1;
+    current = gWarningScreen;
+    if (current->mPulseFrames >= 0x3e) {
+        current->mPulseFrames = 0;
     }
-    v6 = data_ov002_0215a8e0->mUnk_08;
-    v7 = v6 < 0x20 ? v6 & 0xff : (0x3e - v6) & 0xff;
-    v2->mUnk_22 = v7 | (v7 << 5);
-    v2->mUnk_23 = (v7 >> 3) | (v7 << 2);
-    return NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v2, 0x200);
+    frame = gWarningScreen->mPulseFrames;
+    gray = frame < 0x20 ? frame & 0xff : (0x3e - frame) & 0xff;
+    palette->mPulseColorLow = gray | (gray << 5);
+    palette->mPulseColorHigh = (gray >> 3) | (gray << 2);
+    return NNS_GfdRegisterNewVramTransferTask(0x1f, 0, palette, 0x200);
 }
 
-s32 func_ov002_0215a0f4(void) {
-    s32 v1;
-    struct Unkov002_0215a300Y *v2;
-    s32 v3;
-    s32 v4;
-    struct Unkov002_0215a300Y *v5;
-    s32 v6;
-    struct Unkov002_0215a300Y *v7;
+BOOL UpdateWarningScreen(void) {
+    s32 running;
+    struct WarningScreen *screen;
+    s32 state;
+    s32 frames;
+    struct WarningScreen *fadeScreen;
+    s32 fadeFrames;
+    struct WarningScreen *ratingScreen;
 
-    v1 = 1;
-    v2 = data_ov002_0215a8e0;
-    v3 = v2->mUnk_00;
-    switch (v3) {
-        case 0:
+    running = TRUE;
+    screen = gWarningScreen;
+    state = screen->mState;
+    switch (state) {
+        case WARNING_STATE_FADE_IN:
             if (func_02003a00() != 0) {
-                data_ov002_0215a8e0->mUnk_00 = v1;
-                data_ov002_0215a8e0->mUnk_04 = 0;
+                gWarningScreen->mState = running;
+                gWarningScreen->mStateFrames = 0;
             }
             break;
-        case 1:
-            (v2->mUnk_04)++;
-            v4 = data_ov002_0215a8e0->mUnk_04;
-            if (v4 >= 0xe10) {
+        case WARNING_STATE_WARNING:
+            (screen->mStateFrames)++;
+            frames = gWarningScreen->mStateFrames;
+            if (frames >= 0xe10) {
                 func_02003c00(0x1e);
-                data_ov002_0215a8e0->mUnk_00 = 2;
-                data_ov002_0215a8e0->mUnk_04 = 0;
-            } else if (v4 >= 0x5a) {
+                gWarningScreen->mState = WARNING_STATE_SWITCH;
+                gWarningScreen->mStateFrames = 0;
+            } else if (frames >= 0x5a) {
                 if ((u16) (gKeyState.mPressed & 0xc0b) != 0 || (gTouchState.mFlags & 1) != 0) {
                     func_02003c00(0x1e);
-                    data_ov002_0215a8e0->mUnk_00 = 2;
-                    data_ov002_0215a8e0->mUnk_04 = 0;
+                    gWarningScreen->mState = WARNING_STATE_SWITCH;
+                    gWarningScreen->mStateFrames = 0;
                 }
-                func_ov002_0215a300();
+                UpdateWarningPulse();
             }
             break;
-        case 2:
-            (v2->mUnk_04)++;
-            v5 = data_ov002_0215a8e0;
-            v6 = v5->mUnk_04;
-            if (v6 < 0x1e) {
-                func_ov002_0215a300();
-            } else if (v6 == 0x1e) {
-                NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v5->mUnk_24.mUnk_00, 0x200);
-                NNS_GfdRegisterNewVramTransferTask(0x16, 0, data_ov002_0215a8e0->mUnk_24.mUnk_04, 0x8000);
-                NNS_GfdRegisterNewVramTransferTask(0x1a, 0, data_ov002_0215a8e0->mUnk_24.mUnk_08, 0x800);
+        case WARNING_STATE_SWITCH:
+            (screen->mStateFrames)++;
+            fadeScreen = gWarningScreen;
+            fadeFrames = fadeScreen->mStateFrames;
+            if (fadeFrames < 0x1e) {
+                UpdateWarningPulse();
+            } else if (fadeFrames == 0x1e) {
+                NNS_GfdRegisterNewVramTransferTask(0x1f, 0, fadeScreen->mRatingImage.mPalette, 0x200);
+                NNS_GfdRegisterNewVramTransferTask(0x16, 0, gWarningScreen->mRatingImage.mChars, 0x8000);
+                NNS_GfdRegisterNewVramTransferTask(0x1a, 0, gWarningScreen->mRatingImage.mScreenMap, 0x800);
                 func_02003d80(0x1e);
-            } else if (v6 >= 0x3c) {
-                v5->mUnk_00 = 3;
-                data_ov002_0215a8e0->mUnk_04 = 0;
+            } else if (fadeFrames >= 0x3c) {
+                fadeScreen->mState = WARNING_STATE_RATING;
+                gWarningScreen->mStateFrames = 0;
             }
             break;
-        case 3:
-            (v2->mUnk_04)++;
-            v7 = data_ov002_0215a8e0;
-            if (v7->mUnk_04 >= 0xf0) {
-                v7->mUnk_00 = 4;
-                data_ov002_0215a8e0->mUnk_04 = 0;
+        case WARNING_STATE_RATING:
+            (screen->mStateFrames)++;
+            ratingScreen = gWarningScreen;
+            if (ratingScreen->mStateFrames >= 0xf0) {
+                ratingScreen->mState = WARNING_STATE_EXIT;
+                gWarningScreen->mStateFrames = 0;
                 func_02003c90(0x3c);
             }
             break;
-        case 4:
+        case WARNING_STATE_EXIT:
             if (func_02003a6c() != 0) {
-                v1 = 0;
+                running = FALSE;
             }
             break;
     }
-    return v1;
+    return running;
 }
 
-s32 func_ov002_0215a0a0(void) {
-    s32 v1;
+s32 RunWarningScreen(void) {
+    s32 running;
 
-    func_ov002_0215a38c();
+    InitWarningScreen();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        v1 = func_ov002_0215a0f4();
+        running = UpdateWarningScreen();
         func_02003fa4();
         NNS_GfdDoVramTransfer();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_020075a4();
     func_020c7740();
     func_02004270();
-    data_ov002_0215a8e0 = 0;
+    gWarningScreen = NULL;
     return 0;
 }

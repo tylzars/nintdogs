@@ -28,118 +28,118 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-struct Unkov007_0215e8d4B *data_ov007_0215e8d4;
+struct RelayView *gRelayView;
 
-static inline struct Unk020fbe04B *func_ov007_0215de54_inline(struct Unk020fbde0 *a0, s32 a1) {
-    struct Unk020fbe04B *v1 = a0->mUnk_08;
-    return &v1[a1];
+static inline struct Unk020fbe04B *GetRelayLayoutEntry(struct Unk020fbde0 *layout, s32 index) {
+    struct Unk020fbe04B *entries = layout->mUnk_08;
+    return &entries[index];
 }
 
-void func_ov007_0215de54(s32 *a0) {
-    s32 v21;
-    struct Unk020fbe04B *v16;
-    struct Unkov007_0215e8d4B *v1;
-    struct Unk020fbde0 *v2;
-    Unk02085d14 *v3;
-    NNSG2dBinaryFileHeader *v4;
-    NNSG2dBinaryFileHeader *v5;
-    NNSG2dBinaryFileHeader *v6;
-    NNSG2dBinaryFileHeader *v7;
-    NNSG2dBinaryFileHeader *v8;
-    NNSG2dBinaryFileHeader *v9;
-    NNSG2dBinaryFileHeader *v10;
-    s32 v11;
-    struct Unk0214cf5cB *v12;
-    struct Unk0214cf5cB *v13;
-    enum func_ov007_0215de54_enum { func_ov007_0215de54_enum_0 } v17;
-    struct Unk020fbe04B *v18;
-    struct Unk020fbe04B *v19;
-    struct Unk020fbe04B *v20;
-    s32 v22;
-    s32 v23;
-    struct Unkov007_0215e8d4B *v24;
-    NNSG2dPaletteData *b20;
-    NNSG2dPaletteData *b24;
-    NNSG2dPaletteData *b28;
-    struct Unk0214cf5cB *b32;
-    struct Unk0214cf5cB *b36;
-    struct Unkov006_02162ef8C *b40;
-    struct Unkov006_02162ef8C *b44;
-    char b48[64];
+void InitRelayView(s32 *heap) {
+    s32 i;
+    struct Unk020fbe04B *entries;
+    struct RelayView *view;
+    struct Unk020fbde0 *layoutFile;
+    Unk02085d14 *cellFile;
+    NNSG2dBinaryFileHeader *objPaletteFile;
+    NNSG2dBinaryFileHeader *screenFile;
+    NNSG2dBinaryFileHeader *charFile;
+    NNSG2dBinaryFileHeader *paletteFile;
+    NNSG2dBinaryFileHeader *bgScreenFile;
+    NNSG2dBinaryFileHeader *bgCharFile;
+    NNSG2dBinaryFileHeader *bgPaletteFile;
+    s32 objSize;
+    struct Unk0214cf5cB *chars;
+    struct Unk0214cf5cB *bgChars;
+    enum func_ov007_0215de54_enum { func_ov007_0215de54_enum_0 } current;
+    struct Unk020fbe04B *animEntry;
+    struct Unk020fbe04B *secondEntry;
+    struct Unk020fbe04B *statusEntry;
+    s32 gainedIndex;
+    s32 countIndex;
+    struct RelayView *countView;
+    NNSG2dPaletteData *palette;
+    NNSG2dPaletteData *bgPalette;
+    NNSG2dPaletteData *objPalette;
+    struct Unk0214cf5cB *charData;
+    struct Unk0214cf5cB *bgCharData;
+    struct Unkov006_02162ef8C *screen;
+    struct Unkov006_02162ef8C *bgScreen;
+    char path[64];
 
-    func_020c78f4(a0, data_ov007_0215e698, "2D/Relay2D.narc");
-    v1 = func_020038a8(a0, 0x68);
-    data_ov007_0215e8d4 = v1;
-    v1->mUnk_0c = a0;
-    snprintf(b48, 0x40, "%s:JPRelay_d.bncl", data_ov007_0215e698);
-    v2 = ArchiveFileGetAddress(b48);
-    snprintf(b48, 0x40, "%s:JPRelay_d_obj.nce.bncd", data_ov007_0215e698);
-    v3 = ArchiveFileGetAddress(b48);
-    snprintf(b48, 0x40, "%s:JPRelay_d_obj.NCLR", data_ov007_0215e698);
-    v4 = ArchiveFileGetAddress(b48);
-    data_ov007_0215e8d4->mUnk_60 = v3;
-    data_ov007_0215e8d4->mUnk_64 = v2;
-    snprintf(b48, 0x40, "%s:JPRelay_u.NSCR", data_ov007_0215e698);
-    v5 = ArchiveFileGetAddress(b48);
-    snprintf(b48, 0x40, "%s:JPRelay_u.NCGR", data_ov007_0215e698);
-    v6 = ArchiveFileGetAddress(b48);
-    snprintf(b48, 0x40, "%s:JPRelay_u.NCLR", data_ov007_0215e698);
-    v7 = ArchiveFileGetAddress(b48);
-    snprintf(b48, 0x40, "%s:JPRelay_d_bg.NSCR", data_ov007_0215e698);
-    v8 = ArchiveFileGetAddress(b48);
-    snprintf(b48, 0x40, "%s:JPRelay_d_bg.NCGR", data_ov007_0215e698);
-    v9 = ArchiveFileGetAddress(b48);
-    snprintf(b48, 0x40, "%s:JPRelay_d_bg.NCLR", data_ov007_0215e698);
-    v10 = ArchiveFileGetAddress(b48);
-    NNS_G2dGetUnpackedScreenData(v5, &b40);
-    func_02073978(v6, &b32);
-    func_020739e8(v7, &b20);
-    NNS_G2dGetUnpackedScreenData(v8, &b44);
-    func_02073978(v9, &b36);
-    func_020739e8(v10, &b24);
-    func_020739e8(v4, &b28);
-    v11 = GetLayoutObjDataSize(v3);
-    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(v3), v11);
-    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, b28->mRawData, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0xa, 0, &b40->mUnk_0c, 0x600);
-    v12 = b32;
-    NNS_GfdRegisterNewVramTransferTask(6, 0, v12->mUnk_14, v12->mUnk_10);
-    NNS_GfdRegisterNewVramTransferTask(0xf, 0, b20->mRawData, 0x1c0);
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &b44->mUnk_0c, 0x600);
-    v13 = b36;
-    NNS_GfdRegisterNewVramTransferTask(0x15, 0, v13->mUnk_14, v13->mUnk_10);
-    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, b24->mRawData, 0x1c0);
-    data_ov007_0215e8d4->mUnk_00 = 0;
-    data_ov007_0215e8d4->mUnk_04 = 0;
-    data_ov007_0215e8d4->mUnk_08 = func_020ce66c();
-    v17 = (s32) data_ov007_0215e8d4;
+    func_020c78f4(heap, gRelayArchiveName, "2D/Relay2D.narc");
+    view = func_020038a8(heap, 0x68);
+    gRelayView = view;
+    view->mHeap = heap;
+    snprintf(path, 0x40, "%s:JPRelay_d.bncl", gRelayArchiveName);
+    layoutFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:JPRelay_d_obj.nce.bncd", gRelayArchiveName);
+    cellFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:JPRelay_d_obj.NCLR", gRelayArchiveName);
+    objPaletteFile = ArchiveFileGetAddress(path);
+    gRelayView->mCells = cellFile;
+    gRelayView->mCellLayout = layoutFile;
+    snprintf(path, 0x40, "%s:JPRelay_u.NSCR", gRelayArchiveName);
+    screenFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:JPRelay_u.NCGR", gRelayArchiveName);
+    charFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:JPRelay_u.NCLR", gRelayArchiveName);
+    paletteFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:JPRelay_d_bg.NSCR", gRelayArchiveName);
+    bgScreenFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:JPRelay_d_bg.NCGR", gRelayArchiveName);
+    bgCharFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:JPRelay_d_bg.NCLR", gRelayArchiveName);
+    bgPaletteFile = ArchiveFileGetAddress(path);
+    NNS_G2dGetUnpackedScreenData(screenFile, &screen);
+    func_02073978(charFile, &charData);
+    func_020739e8(paletteFile, &palette);
+    NNS_G2dGetUnpackedScreenData(bgScreenFile, &bgScreen);
+    func_02073978(bgCharFile, &bgCharData);
+    func_020739e8(bgPaletteFile, &bgPalette);
+    func_020739e8(objPaletteFile, &objPalette);
+    objSize = GetLayoutObjDataSize(cellFile);
+    NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(cellFile), objSize);
+    NNS_GfdRegisterNewVramTransferTask(0x1e, 0, objPalette->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0xa, 0, &screen->mUnk_0c, 0x600);
+    chars = charData;
+    NNS_GfdRegisterNewVramTransferTask(6, 0, chars->mUnk_14, chars->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(0xf, 0, palette->mRawData, 0x1c0);
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &bgScreen->mUnk_0c, 0x600);
+    bgChars = bgCharData;
+    NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mUnk_14, bgChars->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);
+    gRelayView->mAnimFrames = 0;
+    gRelayView->mGainedTotal = 0;
+    gRelayView->mCount = func_020ce66c();
+    current = (s32) gRelayView;
     {
-        s32 b112[8] = {5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
-        s32 b144[8] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14};
+        s32 gainedEntries[8] = {5, 6, 7, 8, 9, 0xa, 0xb, 0xc};
+        s32 countEntries[8] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14};
 
-        v16 = v2->mUnk_08;
-        v18 = v16 + 2;
-        v19 = v16 + 1;
-        v20 = v16 + 31;
-        v21 = 0;
-        ((struct Unkov007_0215e8d4B *) v17)->mUnk_10 = v16->mUnk_00.mPosition;
-        data_ov007_0215e8d4->mUnk_12 = v16->mUnk_02.mPosition;
-        data_ov007_0215e8d4->mUnk_14 = v18->mUnk_00.mPosition;
-        data_ov007_0215e8d4->mUnk_16 = v18->mUnk_02.mPosition;
-        data_ov007_0215e8d4->mUnk_18 = v19->mUnk_00.mPosition;
-        data_ov007_0215e8d4->mUnk_1a = v19->mUnk_02.mPosition;
-        data_ov007_0215e8d4->mUnk_5c = v20->mUnk_00.mPosition;
-        data_ov007_0215e8d4->mUnk_5e = v20->mUnk_02.mPosition;
+        entries = layoutFile->mUnk_08;
+        animEntry = entries + 2;
+        secondEntry = entries + 1;
+        statusEntry = entries + 31;
+        i = 0;
+        ((struct RelayView *) current)->mUnk_10 = entries->mUnk_00.mPosition;
+        gRelayView->mUnk_12 = entries->mUnk_02.mPosition;
+        gRelayView->mAnimPosX = animEntry->mUnk_00.mPosition;
+        gRelayView->mAnimPosY = animEntry->mUnk_02.mPosition;
+        gRelayView->mUnk_18 = secondEntry->mUnk_00.mPosition;
+        gRelayView->mUnk_1a = secondEntry->mUnk_02.mPosition;
+        gRelayView->mStatusPosX = statusEntry->mUnk_00.mPosition;
+        gRelayView->mStatusPosY = statusEntry->mUnk_02.mPosition;
         do {
-            v22 = b112[v21];
-            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v22)->mUnk_00.mPosition;
-            data_ov007_0215e8d4->mUnk_1c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v22)->mUnk_02.mPosition;
-            v23 = b144[v21];
-            data_ov007_0215e8d4->mUnk_3c[v21].mUnk_00 = func_ov007_0215de54_inline(v2, v23)->mUnk_00.mPosition;
-            v24 = data_ov007_0215e8d4;
-            v24->mUnk_3c[v21].mUnk_02 = func_ov007_0215de54_inline(v2, v23)->mUnk_02.mPosition;
-            v21++;
-        } while (v21 < 8);
+            gainedIndex = gainedEntries[i];
+            gRelayView->mGainedDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, gainedIndex)->mUnk_00.mPosition;
+            gRelayView->mGainedDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, gainedIndex)->mUnk_02.mPosition;
+            countIndex = countEntries[i];
+            gRelayView->mCountDigitPos[i].mX = GetRelayLayoutEntry(layoutFile, countIndex)->mUnk_00.mPosition;
+            countView = gRelayView;
+            countView->mCountDigitPos[i].mY = GetRelayLayoutEntry(layoutFile, countIndex)->mUnk_02.mPosition;
+            i++;
+        } while (i < 8);
     }
     reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | 1;
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;
@@ -149,109 +149,110 @@ void func_ov007_0215de54(s32 *a0) {
     reg_G2S_DB_BLDCNT = 0;
 }
 
-void *data_ov007_0215e698 = "NRL";
+void *gRelayArchiveName = "NRL";
 
-s32 func_ov007_0215da98(void) {
-    struct Unkov007_0215e8d4B *v1;
-    struct Unkov007_0215e8d4B *v2;
-    struct Unkov007_0215e8d4B *v3;
-    struct Unkov007_0215e8d4B *v4;
-    s32 v5;
-    s32 v6;
-    struct Unkov007_0215e8d4B *v7;
-    struct Unkov007_0215e8d4B *v8;
-    s32 v9;
-    struct Unkov007_0215e8d4B *v10;
-    struct Unkov007_0215e8d4B *v11;
-    s32 v12;
-    s32 v13;
-    struct Unkov007_0215e8d4B *v14;
-    s32 v15;
-    s32 v16;
-    struct Unkov007_0215e8d4B *v18;
-    struct Unkov007_0215e8d4B *v19;
-    s32 v20;
-    s32 v21;
-    struct Unkov007_0215e8d4B *v22;
-    s32 v23;
-    s32 v24;
-    struct Unkov007_0215e8d4B *v25;
-    struct Unkov007_0215e8d4B *v26;
-    struct Unkov007_0215e8d4B *v27;
-    struct CellState b8 = {1, 1, 0, 0, 0};
+s32 UpdateRelayView(void) {
+    struct RelayView *view;
+    struct RelayView *wrapView;
+    struct RelayView *firstView;
+    struct RelayView *animView;
+    s32 frame;
+    s32 anim;
+    struct RelayView *secondView;
+    struct RelayView *countView;
+    s32 i;
+    struct RelayView *clampView;
+    struct RelayView *maxView;
+    s32 gainedZero;
+    s32 gained;
+    struct RelayView *digitView;
+    s32 value;
+    s32 digit;
+    struct RelayView *minView;
+    struct RelayView *limitView;
+    s32 countZero;
+    s32 count;
+    struct RelayView *countDigitView;
+    s32 countValue;
+    s32 countDigit;
+    struct RelayView *statusView;
+    struct RelayView *offView;
+    struct RelayView *onView;
+    struct CellState sprite = {1, 1, 0, 0, 0};
 
-    v1 = data_ov007_0215e8d4;
-    v1->mUnk_00 = v1->mUnk_00 + 1;
-    v2 = data_ov007_0215e8d4;
-    if (v2->mUnk_00 > 0x7530) {
-        v2->mUnk_00 = 0;
+    view = gRelayView;
+    view->mAnimFrames = view->mAnimFrames + 1;
+    wrapView = gRelayView;
+    if (wrapView->mAnimFrames > 0x7530) {
+        wrapView->mAnimFrames = 0;
     }
-    v3 = data_ov007_0215e8d4;
-    b8.mOffsetX = v3->mUnk_10;
-    b8.mOffsetY = v3->mUnk_12;
-    func_020fbe04(v3->mUnk_60, v3->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 0);
-    v4 = data_ov007_0215e8d4;
-    b8.mOffsetX = v4->mUnk_14;
-    b8.mOffsetY = v4->mUnk_16;
-    v5 = v4->mUnk_00;
-    v6 = v5 / 9;
-    func_020fbe04(v4->mUnk_60, v4->mUnk_64, func_ov007_0215d6cc(), &b8, 0, v6 % 3 + 2);
-    v7 = data_ov007_0215e8d4;
-    b8.mOffsetX = v7->mUnk_18;
-    b8.mOffsetY = v7->mUnk_1a;
-    func_020fbe04(v7->mUnk_60, v7->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 1);
-    v8 = data_ov007_0215e8d4;
-    if (v8->mUnk_08 < func_020ce66c()) {
-        v8->mUnk_04 = v8->mUnk_04 + (func_020ce66c() - v8->mUnk_08);
+    firstView = gRelayView;
+    sprite.mOffsetX = firstView->mUnk_10;
+    sprite.mOffsetY = firstView->mUnk_12;
+    func_020fbe04(firstView->mCells, firstView->mCellLayout, GetRelayOam(), &sprite, 0, 0);
+    animView = gRelayView;
+    sprite.mOffsetX = animView->mAnimPosX;
+    sprite.mOffsetY = animView->mAnimPosY;
+    frame = animView->mAnimFrames;
+    anim = frame / 9;
+    func_020fbe04(animView->mCells, animView->mCellLayout, GetRelayOam(), &sprite, 0, anim % 3 + 2);
+    secondView = gRelayView;
+    sprite.mOffsetX = secondView->mUnk_18;
+    sprite.mOffsetY = secondView->mUnk_1a;
+    func_020fbe04(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
+    countView = gRelayView;
+    if (countView->mCount < func_020ce66c()) {
+        countView->mGainedTotal = countView->mGainedTotal + (func_020ce66c() - countView->mCount);
     }
-    v10 = data_ov007_0215e8d4;
-    if (v10->mUnk_04 < 0) {
-        v10->mUnk_04 = 0;
+    clampView = gRelayView;
+    if (clampView->mGainedTotal < 0) {
+        clampView->mGainedTotal = 0;
     }
-    v11 = data_ov007_0215e8d4;
-    if (v11->mUnk_04 > 0x5f5e0ff) {
-        v11->mUnk_04 = 0x5f5e0ff;
+    maxView = gRelayView;
+    if (maxView->mGainedTotal > 0x5f5e0ff) {
+        maxView->mGainedTotal = 0x5f5e0ff;
     }
-    v13 = data_ov007_0215e8d4->mUnk_04;
-    for (v9 = 0, v12 = 0; v9 < 8; v9++) {
-        v14 = data_ov007_0215e8d4;
-        v15 = v13;
-        b8.mOffsetX = v14->mUnk_1c[v9].mUnk_00;
-        v16 = v13 % 0xa;
-        b8.mOffsetY = v14->mUnk_1c[v9].mUnk_02;
-        v13 = v15 / 0xa;
-        if (v9 < 7) {
-            func_020fbe04(v14->mUnk_60, v14->mUnk_64, func_ov007_0215d6cc(), &b8, v12, v16 + 0x15);
+    gained = gRelayView->mGainedTotal;
+    for (i = 0, gainedZero = 0; i < 8; i++) {
+        digitView = gRelayView;
+        value = gained;
+        sprite.mOffsetX = digitView->mGainedDigitPos[i].mX;
+        digit = gained % 0xa;
+        sprite.mOffsetY = digitView->mGainedDigitPos[i].mY;
+        gained = value / 0xa;
+        if (i < 7) {
+            func_020fbe04(digitView->mCells, digitView->mCellLayout, GetRelayOam(), &sprite, gainedZero, digit + 0x15);
         }
     }
-    data_ov007_0215e8d4->mUnk_08 = func_020ce66c();
-    v18 = data_ov007_0215e8d4;
-    if (v18->mUnk_08 < 0) {
-        v18->mUnk_08 = 0;
+    gRelayView->mCount = func_020ce66c();
+    minView = gRelayView;
+    if (minView->mCount < 0) {
+        minView->mCount = 0;
     }
-    v19 = data_ov007_0215e8d4;
-    if (v19->mUnk_08 > 0x5f5e0ff) {
-        v19->mUnk_08 = 0x5f5e0ff;
+    limitView = gRelayView;
+    if (limitView->mCount > 0x5f5e0ff) {
+        limitView->mCount = 0x5f5e0ff;
     }
-    v21 = data_ov007_0215e8d4->mUnk_08;
-    for (v9 = 0, v20 = 0; v9 < 8; v9++) {
-        v22 = data_ov007_0215e8d4;
-        v23 = v21;
-        b8.mOffsetX = v22->mUnk_3c[v9].mUnk_00;
-        v24 = v21 % 0xa;
-        b8.mOffsetY = v22->mUnk_3c[v9].mUnk_02;
-        v21 = v23 / 0xa;
-        if (v9 < 7) {
-            func_020fbe04(v22->mUnk_60, v22->mUnk_64, func_ov007_0215d6cc(), &b8, v20, v24 + 0x15);
+    count = gRelayView->mCount;
+    for (i = 0, countZero = 0; i < 8; i++) {
+        countDigitView = gRelayView;
+        countValue = count;
+        sprite.mOffsetX = countDigitView->mCountDigitPos[i].mX;
+        countDigit = count % 0xa;
+        sprite.mOffsetY = countDigitView->mCountDigitPos[i].mY;
+        count = countValue / 0xa;
+        if (i < 7) {
+            func_020fbe04(countDigitView->mCells, countDigitView->mCellLayout, GetRelayOam(), &sprite, countZero,
+                          countDigit + 0x15);
         }
     }
-    v25 = data_ov007_0215e8d4;
-    b8.mOffsetX = v25->mUnk_5c;
-    b8.mOffsetY = v25->mUnk_5e;
+    statusView = gRelayView;
+    sprite.mOffsetX = statusView->mStatusPosX;
+    sprite.mOffsetY = statusView->mStatusPosY;
     if (func_020cece0() == 0) {
-        v26 = data_ov007_0215e8d4;
-        return func_020fbe04(v26->mUnk_60, v26->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 0x1f);
+        offView = gRelayView;
+        return func_020fbe04(offView->mCells, offView->mCellLayout, GetRelayOam(), &sprite, 0, 0x1f);
     }
-    v27 = data_ov007_0215e8d4;
-    return func_020fbe04(v27->mUnk_60, v27->mUnk_64, func_ov007_0215d6cc(), &b8, 0, 0x20);
+    onView = gRelayView;
+    return func_020fbe04(onView->mCells, onView->mCellLayout, GetRelayOam(), &sprite, 0, 0x20);
 }

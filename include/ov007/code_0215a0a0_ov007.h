@@ -9,47 +9,53 @@ struct Unk020bd8fc;
 struct Unk020bd9bc;
 struct Unk020bfff4;
 struct Unkov007_0215a7d8Y;
-struct Unkov007_0215e7e0;
+// Link states, named as the debug print names them.
+#define P2P_STATE_HW_OFF 0
+#define P2P_STATE_HW_ON 1
+#define P2P_STATE_PARENT 2
+#define P2P_STATE_CHILD 3
+#define P2P_STATE_BUSY 4
+struct P2pWork;
 
-struct Unkov007_0215e7e0 {
-    /* 00 */ ParentParameter *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 *mUnk_10;
-    /* 14 */ s32 (*mUnk_14)();
-    /* 18 */ s32 (*mUnk_18)();
-    /* 1c */ s32 (*mUnk_1c)();
-    /* 20 */ s32 (*mUnk_20)();
-    /* 24 */ s32 (*mUnk_24)();
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ u16 mUnk_30;
-    /* 32 */ u16 mUnk_32;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s16 mUnk_38;
+struct P2pWork {
+    /* 00 */ ParentParameter *mParentParam;
+    /* 04 */ s32 mSendBufferSize;
+    /* 08 */ u8 *mSendBuffer;
+    /* 0c */ s32 mRecvBufferSize;
+    /* 10 */ u8 *mRecvBuffer;
+    /* 14 */ s32 (*mReceiveCallback)();
+    /* 18 */ s32 (*mEventCallback)();
+    /* 1c */ s32 (*mChildFilterCallback)();
+    /* 20 */ s32 (*mParentFilterCallback)();
+    /* 24 */ s32 (*mGameFoundCallback)();
+    /* 28 */ s32 mState;
+    /* 2c */ s32 mTargetState;
+    /* 30 */ u16 mErrorCode;
+    /* 32 */ u16 mErrorApi;
+    /* 34 */ s32 mHasError;
+    /* 38 */ s16 mResetPending;
     /* 3a */ u8 pad_3a[0x2];
-    /* 3c */ s32 mUnk_3c;
+    /* 3c */ s32 mSendReady;
     /* 40 */ s32 pad_40[1];
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ s32 mUnk_48;
-    /* 4c */ s16 mUnk_4c;
+    /* 44 */ u16 mChannel;
+    /* 46 */ u16 mMinBusyRatio;
+    /* 48 */ s32 mAutoRole;
+    /* 4c */ s16 mBeaconCount;
     /* 4e */ u8 pad_4e[0x2];
-    /* 50 */ s16 mUnk_50;
-    /* 52 */ s16 mUnk_52;
-    /* 54 */ s16 mUnk_54;
-    /* 56 */ s16 mUnk_56;
-    /* 58 */ s16 mUnk_58;
+    /* 50 */ s16 mScanCount;
+    /* 52 */ s16 mScanLimit;
+    /* 54 */ s16 mSequenceIndex;
+    /* 56 */ s16 mPatternIndex;
+    /* 58 */ s16 mParentTimer;
 };
 
-extern char *data_ov007_0215e410[6];
-extern struct Unkov007_0215e7e0 *data_ov007_0215e7e0;
-extern struct Unkov007_0215a7d8Y data_ov007_0215e7e4;
+extern char *gP2pStateNames[6];
+extern struct P2pWork *gP2pWork;
+extern struct Unkov007_0215a7d8Y gP2pConnectSsid;
 
-u8 func_ov007_0215a0a0(u8 a0);
-void func_ov007_0215a2dc(struct Unk020bd758 *a0);
-void func_ov007_0215a43c(s32 a0);
-void func_ov007_0215a480(struct Unk020bd8fc *a0);
-void func_ov007_0215a540(struct Unk020bd9bc *a0);
-void func_ov007_0215a7d8(struct Unk020bfff4 *a0);
+u8 PrintP2pStatus(u8 line);
+void ReceiveP2pData(struct Unk020bd758 *message);
+void ReceiveP2pSendReply(s32 result);
+void ReceiveP2pStartMpReply(struct Unk020bd8fc *reply);
+void ReceiveP2pConnectReply(struct Unk020bd9bc *reply);
+void ReceiveP2pEndScanReply(struct Unk020bfff4 *reply);

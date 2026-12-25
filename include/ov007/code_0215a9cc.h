@@ -11,7 +11,7 @@ struct Unk020bfbe8;
 struct Unk020bfe18;
 struct Unk020c0410;
 
-void func_ov007_0215b140(struct Unk020bd9bc *a0);
+void ReceiveP2pMeasureReply(struct Unk020bd9bc *reply);
 
 static inline u16 MeasureNextP2pChannel(u16 first) {
     u16 channel;
@@ -37,22 +37,22 @@ static inline u16 MeasureNextP2pChannel(u16 first) {
             }
         }
     }
-    func_020bfa74(func_ov007_0215b140, channel, &result);
+    func_020bfa74(ReceiveP2pMeasureReply, channel, &result);
     return result;
 }
 
 static inline void SetP2pError(u16 error, u16 api) {
-    if (data_ov007_0215e7e0->mUnk_34 == 1) {
+    if (gP2pWork->mHasError == TRUE) {
         return;
     }
-    data_ov007_0215e7e0->mUnk_34 = 1;
-    data_ov007_0215e7e0->mUnk_30 = error;
-    data_ov007_0215e7e0->mUnk_32 = api;
+    gP2pWork->mHasError = TRUE;
+    gP2pWork->mErrorCode = error;
+    gP2pWork->mErrorApi = api;
 }
 
-void func_ov007_0215a9cc(struct Unk020bde30 *a0);
-void func_ov007_0215ae5c(struct Unk020be218 *a0);
-void func_ov007_0215b0f4(struct Unk020bfbe8 *a0);
-void func_ov007_0215b2ec(struct Unk020bfe18 *a0);
-void func_ov007_0215b544(void);
-void func_ov007_0215b548(struct Unk020c0410 *a0);
+void ReceiveP2pScanReply(struct Unk020bde30 *reply);
+void ReceiveP2pStartParentReply(struct Unk020be218 *event);
+void ReceiveP2pParentParamReply(struct Unk020bfbe8 *reply);
+void ReceiveP2pResetReply(struct Unk020bfe18 *reply);
+void NopP2pIndication(void);
+void ReceiveP2pPowerOffReply(struct Unk020c0410 *reply);

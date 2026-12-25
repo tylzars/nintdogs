@@ -40,129 +40,129 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-u16 data_ov012_0215a7a0[16] = {0x30c6, 0x30b9, 0x30c8};
-struct Unkov012_0215a7c0B *data_ov012_0215a7c0;
+u16 gConsoleTestText[16] = {0x30c6, 0x30b9, 0x30c8};
+struct ConsoleTestWork *gConsoleTestWork;
 
-void func_ov012_0215a790(void) {}
+void NopConsoleTestCallback3(void) {}
 
-struct Unk0200562c *func_ov012_0215a6a0(struct Unk0207d42cB **a0) {
-    struct Unk0200562c *v1;
-    struct Unk02005e08 b16;
+struct Unk0200562c *CreateConsoleTestDisplay(struct Unk0207d42cB **heap) {
+    struct Unk0200562c *display;
+    struct Unk02005e08 params;
 
-    func_02005e08(&b16);
-    b16.mUnk_02 = 0x17;
-    b16.mUnk_08 = 0;
-    b16.mUnk_06 = 1;
-    b16.mUnk_0e = 4;
-    b16.mUnk_0a = 1;
-    b16.mUnk_16 = 3;
-    b16.mUnk_18 = 0x10;
-    b16.mUnk_10 = 0x60;
-    b16.mUnk_1c = 0x180;
-    b16.mUnk_1e = 8;
-    func_020d4660(&b16);
-    v1 = func_0200562c(a0, &b16);
-    func_020075b8(a0);
-    func_020054cc(v1, 0x200010);
-    func_020055fc(&v1->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
-    func_020055a4(&v1->mUnk_78, 2, 0, 0, 0, 2, 1);
-    func_020d45fc(v1);
-    return v1;
+    func_02005e08(&params);
+    params.mUnk_02 = 0x17;
+    params.mUnk_08 = 0;
+    params.mUnk_06 = 1;
+    params.mUnk_0e = 4;
+    params.mUnk_0a = 1;
+    params.mUnk_16 = 3;
+    params.mUnk_18 = 0x10;
+    params.mUnk_10 = 0x60;
+    params.mUnk_1c = 0x180;
+    params.mUnk_1e = 8;
+    func_020d4660(&params);
+    display = func_0200562c(heap, &params);
+    func_020075b8(heap);
+    func_020054cc(display, 0x200010);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
+    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
+    func_020d45fc(display);
+    return display;
 }
 
-void func_ov012_0215a570(void *a0, s32 a1) {
-    struct Unkov012_0215a7c0B *v1;
-    s32 v2;
+void InitConsoleTestWork(void *heap, s32 archiveKind) {
+    struct ConsoleTestWork *work;
+    s32 kind;
 
-    func_020c77e0(a0, a1);
-    v1 = func_020038a8(a0, 0x24);
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = 0;
-    v2 = v1->mUnk_08;
-    switch (v2) {
+    func_020c77e0(heap, archiveKind);
+    work = func_020038a8(heap, 0x24);
+    work->mScene = NULL;
+    work->mUnk_04 = 0;
+    work->mKind = 0;
+    work->mTouching = 0;
+    work->mTouchX = 0;
+    work->mTouchY = 0;
+    kind = work->mKind;
+    switch (kind) {
         case 0:
-            v1->mUnk_18 = CreateConsole(2, a0);
+            work->mConsole = CreateConsole(2, heap);
             break;
         case 1:
-            v1->mUnk_18 = CreateConsole(9, a0);
+            work->mConsole = CreateConsole(9, heap);
             break;
         case 2:
-            v1->mUnk_18 = CreateConsole(9, a0);
+            work->mConsole = CreateConsole(9, heap);
             break;
         case 3:
-            v1->mUnk_18 = CreateConsole(0, a0);
+            work->mConsole = CreateConsole(0, heap);
             break;
         case 4:
-            v1->mUnk_18 = CreateConsole(0, a0);
+            work->mConsole = CreateConsole(0, heap);
             break;
         case 6:
-            v1->mUnk_18 = CreateConsole(1, a0);
+            work->mConsole = CreateConsole(1, heap);
             break;
         case 5:
-            v1->mUnk_18 = CreateConsole(2, a0);
+            work->mConsole = CreateConsole(2, heap);
             break;
     }
-    v1->mUnk_1c = func_02006cb4(a0, 0x80);
-    v1->mUnk_20 = func_02006cb4(a0, 0x80);
-    SetConsoleMainOamBuffer(v1->mUnk_1c);
-    SetConsoleSubOamBuffer(v1->mUnk_20);
-    data_ov012_0215a7c0 = v1;
+    work->mMainOam = func_02006cb4(heap, 0x80);
+    work->mSubOam = func_02006cb4(heap, 0x80);
+    SetConsoleMainOamBuffer(work->mMainOam);
+    SetConsoleSubOamBuffer(work->mSubOam);
+    gConsoleTestWork = work;
 }
 
-struct Unk02159e2c *func_ov012_0215a4dc(struct Unk0207d42cB **a0) {
-    struct Unk02159e2c *v1;
-    struct Unk020c9e1c *v2;
-    Vec3 *v3;
-    struct Unk020c90bc b0;
+struct Unk02159e2c *CreateConsoleTestScene(struct Unk0207d42cB **heap) {
+    struct Unk02159e2c *scene;
+    struct Unk020c9e1c *camera;
+    Vec3 *direction;
+    struct Unk020c90bc sceneParams;
 
-    func_020c9304(a0);
-    func_020c74f0(a0, 0);
+    func_020c9304(heap);
+    func_020c74f0(heap, 0);
     func_020ca2ec();
-    func_020c9154(&b0);
-    v1 = func_020c90bc(a0, &b0);
-    v2 = func_020ca604(v1);
-    v2->mUnk_3c.x = 0;
-    v2->mUnk_3c.y = 0x400;
-    v2->mUnk_3c.z = 0;
-    v2->mUnk_30.x = 0;
-    v2->mUnk_30.y = 0x3000;
-    v2->mUnk_30.z = 0x7000;
-    VEC_Subtract(&v2->mUnk_3c, &v2->mUnk_30, &v2->mUnk_48);
-    v3 = &v2->mUnk_48;
-    func_02006a20(v3, v3);
-    return v1;
+    func_020c9154(&sceneParams);
+    scene = func_020c90bc(heap, &sceneParams);
+    camera = func_020ca604(scene);
+    camera->mUnk_3c.x = 0;
+    camera->mUnk_3c.y = 0x400;
+    camera->mUnk_3c.z = 0;
+    camera->mUnk_30.x = 0;
+    camera->mUnk_30.y = 0x3000;
+    camera->mUnk_30.z = 0x7000;
+    VEC_Subtract(&camera->mUnk_3c, &camera->mUnk_30, &camera->mUnk_48);
+    direction = &camera->mUnk_48;
+    func_02006a20(direction, direction);
+    return scene;
 }
 
-void func_ov012_0215a308(void) {
-    struct Unk0207d42cB **v1;
-    struct Unk0200562c *v2;
-    s32 v3;
-    s32 v4;
-    struct Unk020068b4Z b0;
+void InitConsoleTestScreen(void) {
+    struct Unk0207d42cB **heap;
+    struct Unk0200562c *display;
+    s32 kind;
+    s32 shownKind;
+    struct Unk020068b4Z heapGroup;
 
-    v1 = func_02002e48(func_02002e50());
-    b0.mUnk_00 = 0xff;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mUnk_02 = 0;
+    func_020068b4(heap, &heapGroup);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov012_0215a790);
-    v2 = func_ov012_0215a6a0(v1);
-    func_ov012_0215a570(v1, 2);
-    if (data_ov012_0215a7c0->mUnk_08 == 0) {
-        func_020cbea0(v1, 7);
+    func_020066f0(3, NopConsoleTestCallback3);
+    display = CreateConsoleTestDisplay(heap);
+    InitConsoleTestWork(heap, 2);
+    if (gConsoleTestWork->mKind == 0) {
+        func_020cbea0(heap, 7);
     }
-    func_020042d8(v2);
-    data_ov012_0215a7c0->mUnk_00 = func_ov012_0215a4dc(v1);
+    func_020042d8(display);
+    gConsoleTestWork->mScene = CreateConsoleTestScene(heap);
     func_020d44f4();
-    v3 = data_ov012_0215a7c0->mUnk_08;
-    switch (v3) {
+    kind = gConsoleTestWork->mKind;
+    switch (kind) {
         case 0:
             RequestTestScene();
             break;
@@ -179,15 +179,15 @@ void func_ov012_0215a308(void) {
             RequestMainMenuScene();
             break;
         case 5:
-            RequestKeyboardScene(7, 1, data_ov012_0215a7a0);
+            RequestKeyboardScene(7, 1, gConsoleTestText);
             break;
         case 6:
             RequestOpeningScene();
             break;
     }
     func_020058f0();
-    v4 = data_ov012_0215a7c0->mUnk_08;
-    switch (v4) {
+    shownKind = gConsoleTestWork->mKind;
+    switch (shownKind) {
         case 3:
         case 4:
             reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
@@ -203,57 +203,57 @@ void func_ov012_0215a308(void) {
     }
 }
 
-static inline void func_ov012_0215a228_inline2(void) {
-    func_020ca618(data_ov012_0215a7c0->mUnk_00);
-    ResetOamBuffer_inline(data_ov012_0215a7c0->mUnk_1c);
-    ResetOamBuffer_inline(data_ov012_0215a7c0->mUnk_20);
+static inline void UpdateConsoleTestObjects(void) {
+    func_020ca618(gConsoleTestWork->mScene);
+    ResetOamBuffer_inline(gConsoleTestWork->mMainOam);
+    ResetOamBuffer_inline(gConsoleTestWork->mSubOam);
     UpdateConsole();
 }
 
-static inline void func_ov012_0215a228_inline3(void) {
-    s32 v1;
-    u8 b0[6];
+static inline void UpdateConsoleTestFrame(void) {
+    s32 touchY;
+    u8 macAddress[6];
 
-    func_ov012_0215a228_inline2();
-    data_ov012_0215a7c0->mUnk_0c = gTouchState.mFlags & 1 ? 1 : 0;
-    if (data_ov012_0215a7c0->mUnk_0c != 0) {
-        v1 = gTouchState.mY;
-        data_ov012_0215a7c0->mUnk_10 = gTouchState.mX;
-        data_ov012_0215a7c0->mUnk_14 = v1;
+    UpdateConsoleTestObjects();
+    gConsoleTestWork->mTouching = gTouchState.mFlags & 1 ? 1 : 0;
+    if (gConsoleTestWork->mTouching != 0) {
+        touchY = gTouchState.mY;
+        gConsoleTestWork->mTouchX = gTouchState.mX;
+        gConsoleTestWork->mTouchY = touchY;
     }
-    OS_GetMacAddress(b0);
+    OS_GetMacAddress(macAddress);
 }
 
-void func_ov012_0215a228(void) {
-    func_ov012_0215a228_inline3();
+void UpdateConsoleTestWhileFading(void) {
+    UpdateConsoleTestFrame();
 }
 
-void func_ov012_0215a208(void) {
+void DrawConsoleTestWhileFading(void) {
     UpdateConsoleBeforeTransfer();
     NNS_GfdDoVramTransfer();
     UpdateConsoleAfterTransfer();
 }
 
-s32 func_ov012_0215a0a0(void) {
-    s32 v1;
+s32 RunConsoleTestScreen(void) {
+    s32 running;
 
-    v1 = 1;
-    func_ov012_0215a308();
+    running = TRUE;
+    InitConsoleTestScreen();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov012_0215a228_inline3();
+        UpdateConsoleTestFrame();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
         UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov012_0215a228, func_ov012_0215a208);
+    func_02003aa0(UpdateConsoleTestWhileFading, DrawConsoleTestWhileFading);
     func_020075a4();
     ReleaseConsole();
     func_020c92d8();
@@ -261,6 +261,6 @@ s32 func_ov012_0215a0a0(void) {
     func_020cbd60();
     func_02004270();
     func_02006894();
-    data_ov012_0215a7c0 = 0;
+    gConsoleTestWork = NULL;
     return 0;
 }

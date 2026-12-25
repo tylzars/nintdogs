@@ -7,32 +7,32 @@
 struct Unk0200562c;
 struct Unk02006cb4;
 struct Unk0207d42cB;
-struct Unkov007_0215e7fcB;
-struct Unkov007_0215e8c8B;
-struct Unkov007_0215e8ccB;
+struct RelayP2pWork;
+struct RelayRecord;
+struct RelayScreen;
 
-struct Unkov007_0215e8c8B {
+struct RelayRecord {
     /* 0000 */ u8 pad_00[0x74f2];
-    /* 74f2 */ u8 mUnk_74f2[1];
+    /* 74f2 */ u8 mMacAddress[1];
 };
 
-struct Unkov007_0215e8ccB {
-    /* 0 */ struct Unk02159e2c *mUnk_00;
-    /* 4 */ struct Unk02006cb4 *mUnk_04;
+struct RelayScreen {
+    /* 0 */ struct Unk02159e2c *mScene;
+    /* 4 */ struct Unk02006cb4 *mSubOam;
 };
 
-extern const ParentParameter data_ov007_0215e380;
-extern char data_ov007_0215e684[];
-extern char data_ov007_0215e688[];
-extern s16 data_ov007_0215e8b8;
-extern s16 data_ov007_0215e8bc;
-extern s32 data_ov007_0215e8c0;
-extern s32 data_ov007_0215e8c4;
-extern struct Unkov007_0215e8c8B *data_ov007_0215e8c8;
-extern struct Unkov007_0215e8ccB *data_ov007_0215e8cc;
-extern struct Unkov007_0215e8c8B *data_ov007_0215e8d0;
+extern const ParentParameter gP2pParentParam;
+extern char gRelayDebugTitle[];
+extern char gUtadaNetName[];
+extern s16 gRelayExchangeCount;
+extern s16 gRelayState;
+extern s32 gRelayExchangeStep;
+extern s32 gRelayDebugVisible;
+extern struct RelayRecord *gRelayRecvRecord;
+extern struct RelayScreen *gRelayScreen;
+extern struct RelayRecord *gRelayRecord;
 
-s32 func_ov007_0215ceb4(void);
-void func_ov007_0215cf5c(void *a0, s32 a1);
-void func_ov007_0215cf78(struct Unkov007_0215e7fcB *a0);
-void func_ov007_0215cf8c(void *a0, struct Unkov007_0215e8c8B *a1, s32 a2);
+BOOL StartRelayP2p(void);
+void SetRelaySendData(void *data, s32 size);
+void func_ov007_0215cf78(struct RelayP2pWork *value);
+void InitRelayP2p(void *heap, struct RelayRecord *recvData, s32 dataSize);

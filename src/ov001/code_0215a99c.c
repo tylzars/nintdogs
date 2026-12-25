@@ -14,127 +14,127 @@
 #include "ov001/code_0215a0a0_ov001.h"
 #include "ov001/code_0215ae1c.h"
 
-void func_ov001_0215a99c(void) {
-    s32 v2;
+void UpdateTrainingState(void) {
+    s32 value;
     s32 x;
     s32 y;
-    s32 v1;
+    s32 done;
 
-    data_ov001_0215c540->mUnk_02 = data_ov001_0215c540->mUnk_04;
-    switch (data_ov001_0215c540->mUnk_02) {
+    gTrainingBook->mUnk_02 = gTrainingBook->mUnk_04;
+    switch (gTrainingBook->mUnk_02) {
         case 0:
             if (func_020039c8() != 0) {
-                data_ov001_0215c540->mUnk_04 = 1;
+                gTrainingBook->mUnk_04 = 1;
             }
             break;
         case 1:
             SetKeepTouchEnabled(1);
             if (gConsole->mKeepPress == 1) {
-                data_ov001_0215c540->mUnk_04 = 5;
+                gTrainingBook->mUnk_04 = 5;
                 return;
             }
-            v2 = -1;
+            value = -1;
             x = gTouchState.mX;
             y = gTouchState.mY;
             if (gTouchState.mFlags & 2) {
-                v2 = RectTableFindContaining(data_ov001_0215c540->mUnk_c15c, x, y);
+                value = RectTableFindContaining(gTrainingBook->mUnk_c15c, x, y);
             }
-            if (v2 == 1 && data_ov001_0215c540->mUnk_0c > 0) {
-                data_ov001_0215c540->mUnk_18 = 0;
-                data_ov001_0215c540->mUnk_2c = 1;
-                data_ov001_0215c540->mUnk_10 = data_ov001_0215c540->mUnk_0c - 1;
-                data_ov001_0215c540->mUnk_04 = 2;
+            if (value == 1 && gTrainingBook->mUnk_0c > 0) {
+                gTrainingBook->mUnk_18 = 0;
+                gTrainingBook->mUnk_2c = TRUE;
+                gTrainingBook->mUnk_10 = gTrainingBook->mUnk_0c - 1;
+                gTrainingBook->mUnk_04 = 2;
                 func_020907d0(0x47, 2);
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
             }
-            if (v2 == 0 && data_ov001_0215c540->mUnk_0c < data_ov001_0215c1dc[data_ov001_0215c540->mUnk_00] - 1) {
-                data_ov001_0215c540->mUnk_18 = 1;
-                data_ov001_0215c540->mUnk_30 = 1;
-                data_ov001_0215c540->mUnk_10 = data_ov001_0215c540->mUnk_0c + 1;
-                data_ov001_0215c540->mUnk_04 = 2;
+            if (value == 0 && gTrainingBook->mUnk_0c < gTrainingPageCounts[gTrainingBook->mUnk_00] - 1) {
+                gTrainingBook->mUnk_18 = 1;
+                gTrainingBook->mUnk_30 = TRUE;
+                gTrainingBook->mUnk_10 = gTrainingBook->mUnk_0c + 1;
+                gTrainingBook->mUnk_04 = 2;
                 func_020907d0(0x47, 3);
                 SetKeepTouchEnabled(0);
                 SetKeepTouchEnabled(0);
             }
             break;
         case 2:
-            data_ov001_0215c540->mUnk_20 -= 0x2aaa;
-            if (data_ov001_0215c540->mUnk_20 <= 0) {
-                data_ov001_0215c540->mUnk_20 = 0;
-                v2 = data_ov001_0215c244[data_ov001_0215c540->mUnk_00][data_ov001_0215c540->mUnk_10];
-                if (data_ov001_0215c540->mUnk_c144 != v2) {
-                    data_ov001_0215c540->mUnk_c154 = v2;
-                    data_ov001_0215c540->mUnk_c158 = 0;
+            gTrainingBook->mUnk_20 -= 0x2aaa;
+            if (gTrainingBook->mUnk_20 <= 0) {
+                gTrainingBook->mUnk_20 = 0;
+                value = gTrainingPictureIds[gTrainingBook->mUnk_00][gTrainingBook->mUnk_10];
+                if (gTrainingBook->mUnk_c144 != value) {
+                    gTrainingBook->mUnk_c154 = value;
+                    gTrainingBook->mUnk_c158 = 0;
                 }
-                data_ov001_0215c540->mUnk_04 = 3;
+                gTrainingBook->mUnk_04 = 3;
             }
             break;
         case 3:
-            v1 = 1;
-            if (data_ov001_0215c540->mUnk_18 == 0) {
-                data_ov001_0215c540->mUnk_1c += 0xcccc;
-                if (data_ov001_0215c540->mUnk_1c >= 0x100000) {
-                    data_ov001_0215c540->mUnk_1c = 0x100000;
-                    data_ov001_0215c540->mUnk_2c = 0;
+            done = 1;
+            if (gTrainingBook->mUnk_18 == 0) {
+                gTrainingBook->mUnk_1c += 0xcccc;
+                if (gTrainingBook->mUnk_1c >= 0x100000) {
+                    gTrainingBook->mUnk_1c = 0x100000;
+                    gTrainingBook->mUnk_2c = FALSE;
                 } else {
-                    v1 = 0;
+                    done = 0;
                 }
             } else {
-                data_ov001_0215c540->mUnk_1c -= 0xcccc;
-                if (data_ov001_0215c540->mUnk_1c <= -0x100000) {
-                    data_ov001_0215c540->mUnk_1c = -0x100000;
-                    data_ov001_0215c540->mUnk_30 = 0;
+                gTrainingBook->mUnk_1c -= 0xcccc;
+                if (gTrainingBook->mUnk_1c <= -0x100000) {
+                    gTrainingBook->mUnk_1c = -0x100000;
+                    gTrainingBook->mUnk_30 = FALSE;
                 } else {
-                    v1 = 0;
+                    done = 0;
                 }
             }
-            data_ov001_0215c540->mUnk_24 -= 0xcccc;
-            if (data_ov001_0215c540->mUnk_24 <= -0x28000) {
-                data_ov001_0215c540->mUnk_24 = -0x28000;
+            gTrainingBook->mUnk_24 -= 0xcccc;
+            if (gTrainingBook->mUnk_24 <= -0x28000) {
+                gTrainingBook->mUnk_24 = -0x28000;
             } else {
-                v1 = 0;
+                done = 0;
             }
-            data_ov001_0215c540->mUnk_28 += 0xcccc;
-            if (data_ov001_0215c540->mUnk_28 >= 0x28000) {
-                data_ov001_0215c540->mUnk_28 = 0x28000;
+            gTrainingBook->mUnk_28 += 0xcccc;
+            if (gTrainingBook->mUnk_28 >= 0x28000) {
+                gTrainingBook->mUnk_28 = 0x28000;
             } else {
-                v1 = 0;
+                done = 0;
             }
-            if (v1 != 0) {
-                data_ov001_0215c540->mUnk_0c = data_ov001_0215c540->mUnk_10;
-                func_ov001_0215bb70();
-                data_ov001_0215c540->mUnk_1c = 0;
-                data_ov001_0215c540->mUnk_04 = 4;
+            if (done != 0) {
+                gTrainingBook->mUnk_0c = gTrainingBook->mUnk_10;
+                PrintTrainingPageText();
+                gTrainingBook->mUnk_1c = 0;
+                gTrainingBook->mUnk_04 = 4;
             }
             break;
         case 4:
-            v1 = 1;
-            data_ov001_0215c540->mUnk_20 += 0x2aaa;
-            if (data_ov001_0215c540->mUnk_20 >= 0x10000) {
-                data_ov001_0215c540->mUnk_20 = 0x10000;
+            done = 1;
+            gTrainingBook->mUnk_20 += 0x2aaa;
+            if (gTrainingBook->mUnk_20 >= 0x10000) {
+                gTrainingBook->mUnk_20 = 0x10000;
             } else {
-                v1 = 0;
+                done = 0;
             }
-            if (data_ov001_0215c540->mUnk_0c > 0) {
-                data_ov001_0215c540->mUnk_24 += 0xcccc;
-                if (data_ov001_0215c540->mUnk_24 >= 0) {
-                    data_ov001_0215c540->mUnk_24 = 0;
+            if (gTrainingBook->mUnk_0c > 0) {
+                gTrainingBook->mUnk_24 += 0xcccc;
+                if (gTrainingBook->mUnk_24 >= 0) {
+                    gTrainingBook->mUnk_24 = 0;
                 } else {
-                    v1 = 0;
+                    done = 0;
                 }
             }
-            if (data_ov001_0215c540->mUnk_0c < data_ov001_0215c1dc[data_ov001_0215c540->mUnk_00] - 1) {
-                data_ov001_0215c540->mUnk_28 -= 0xcccc;
-                if (data_ov001_0215c540->mUnk_28 <= 0) {
-                    data_ov001_0215c540->mUnk_28 = 0;
+            if (gTrainingBook->mUnk_0c < gTrainingPageCounts[gTrainingBook->mUnk_00] - 1) {
+                gTrainingBook->mUnk_28 -= 0xcccc;
+                if (gTrainingBook->mUnk_28 <= 0) {
+                    gTrainingBook->mUnk_28 = 0;
                 } else {
-                    v1 = 0;
+                    done = 0;
                 }
             }
-            if (v1 != 0) {
-                data_ov001_0215c540->mUnk_18 = -1;
-                data_ov001_0215c540->mUnk_04 = 1;
+            if (done != 0) {
+                gTrainingBook->mUnk_18 = -1;
+                gTrainingBook->mUnk_04 = 1;
             }
             break;
         case 5:
@@ -143,10 +143,10 @@ void func_ov001_0215a99c(void) {
                 func_0208df98(30);
             }
             if (func_02003a6c() != 0) {
-                data_ov001_0215c540->mUnk_08 = 1;
+                gTrainingBook->mUnk_08 = TRUE;
             }
             break;
     }
-    func_ov001_0215ba74();
-    func_ov001_0215b958();
+    UpdateTrainingPageButtons();
+    UpdateTrainingCategoryCells();
 }

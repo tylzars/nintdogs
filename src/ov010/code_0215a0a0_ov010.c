@@ -13,36 +13,36 @@
 #include "ov010/code_0215a190.h"
 #include "ov010/code_0215b37c.h"
 
-void func_ov010_0215a15c(void) {
+void UploadSlotGraph(void) {
     DC_StoreAll();
-    GX_LoadBG2Char(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
+    GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
 }
 
-s32 func_ov010_0215a0a0(void) {
-    s32 v1;
+s32 RunSlotGraphScreen(void) {
+    s32 running;
 
-    v1 = 1;
-    func_ov010_0215b598();
+    running = TRUE;
+    InitSlotGraphScreen();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov010_0215a190();
+        UpdateSlotGraphScreen();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
         DC_StoreAll();
-        GX_LoadBG2Char(data_ov010_0215ba80->mUnk_18, 0, 0x6000);
+        GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov010_0215a190, func_ov010_0215a15c);
+    func_02003aa0(UpdateSlotGraphScreen, UploadSlotGraph);
     func_020c92d8();
     func_02004270();
     func_020d08ac();
     func_02006894();
-    data_ov010_0215ba80 = 0;
+    gSlotGraphView = NULL;
     return 0;
 }
 
-struct Unkov010_0215ba80 *data_ov010_0215ba80;
+struct SlotGraphView *gSlotGraphView;

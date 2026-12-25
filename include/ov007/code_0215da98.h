@@ -5,35 +5,35 @@
 #include "ov004/code_0215a0a0_ov004.h"
 
 struct Unk020fbde0;
-struct Unkov007_0215da98;
-struct Unkov007_0215e8d4B;
+struct RelayDigitPos;
+struct RelayView;
 
-struct Unkov007_0215da98 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct RelayDigitPos {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
-struct Unkov007_0215e8d4B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 *mUnk_0c;
+struct RelayView {
+    /* 00 */ s32 mAnimFrames;
+    /* 04 */ s32 mGainedTotal;
+    /* 08 */ s32 mCount;
+    /* 0c */ s32 *mHeap;
     /* 10 */ s16 mUnk_10;
     /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
+    /* 14 */ s16 mAnimPosX;
+    /* 16 */ s16 mAnimPosY;
     /* 18 */ s16 mUnk_18;
     /* 1a */ s16 mUnk_1a;
-    /* 1c */ struct Unkov007_0215da98 mUnk_1c[8];
-    /* 3c */ struct Unkov007_0215da98 mUnk_3c[8];
-    /* 5c */ s16 mUnk_5c;
-    /* 5e */ s16 mUnk_5e;
-    /* 60 */ Unk02085d14 *mUnk_60;
-    /* 64 */ struct Unk020fbde0 *mUnk_64;
+    /* 1c */ struct RelayDigitPos mGainedDigitPos[8];
+    /* 3c */ struct RelayDigitPos mCountDigitPos[8];
+    /* 5c */ s16 mStatusPosX;
+    /* 5e */ s16 mStatusPosY;
+    /* 60 */ Unk02085d14 *mCells;
+    /* 64 */ struct Unk020fbde0 *mCellLayout;
 };
 
-extern void *data_ov007_0215e698;
-extern struct Unkov007_0215e8d4B *data_ov007_0215e8d4;
+extern void *gRelayArchiveName;
+extern struct RelayView *gRelayView;
 
-s32 func_ov007_0215da98(void);
-void func_ov007_0215de54(s32 *a0);
+s32 UpdateRelayView(void);
+void InitRelayView(s32 *heap);

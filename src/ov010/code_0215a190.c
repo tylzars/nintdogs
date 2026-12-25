@@ -17,224 +17,222 @@
 #include "ov010/code_0215a0a0_ov010.h"
 #include "ov010/code_0215b37c.h"
 
-static inline void func_ov010_0215a190_inline(u16 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 i = a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+static inline void DrawSlotGraphUpperCurve(u16 *values, s32 start, s32 count, s32 spacing, s32 shift) {
+    s32 i = start;
+    s32 prevX;
+    s32 prevY;
+    s32 pointX;
+    s32 pointY;
 
-    v1 = a4 < 0 ? 0 : a4 * a3;
-    v2 = (-a0[i] >> 9) + 0x61;
-    for (; i < a2 + a4; i++) {
-        v3 = (i + a4) * a3;
-        v4 = (-a0[i] >> 9) + 0x61;
-        if (v1 != v3 || v2 != v4) {
-            Vec3 b0;
-            s32 v5;
-            s32 v6;
-            s32 v7;
-            s32 v8;
+    prevX = shift < 0 ? 0 : shift * spacing;
+    prevY = (-values[i] >> 9) + 0x61;
+    for (; i < count + shift; i++) {
+        pointX = (i + shift) * spacing;
+        pointY = (-values[i] >> 9) + 0x61;
+        if (prevX != pointX || prevY != pointY) {
+            Vec3 delta;
+            s32 drawX;
+            s32 drawY;
+            s32 length;
+            s32 step;
 
-            v5 = v1 << 12;
-            v6 = v2 << 12;
-            b0.x = (v3 << 12) - v5;
-            b0.y = (v4 << 12) - v6;
-            b0.z = 0;
-            v7 = VEC_Mag(&b0);
-            if (v7 > 0x1000) {
-                v8 = 0;
-                VEC_Normalize(&b0, &b0);
-                for (; v8 < v7; v8 += 0x1000) {
-                    v5 += b0.x;
-                    v6 += b0.y;
-                    func_ov010_0215b37c(v5 >> 12, v6 >> 12, 0, b0.x > 0 ? 0 : 1, b0.y > 0 ? 0 : 1);
+            drawX = prevX << 12;
+            drawY = prevY << 12;
+            delta.x = (pointX << 12) - drawX;
+            delta.y = (pointY << 12) - drawY;
+            delta.z = 0;
+            length = VEC_Mag(&delta);
+            if (length > 0x1000) {
+                step = 0;
+                VEC_Normalize(&delta, &delta);
+                for (; step < length; step += 0x1000) {
+                    drawX += delta.x;
+                    drawY += delta.y;
+                    DrawSlotGraphPen(drawX >> 12, drawY >> 12, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
                 }
-            } else if (v7 != 0) {
-                func_ov010_0215b37c(v3, v4, 0, b0.x > 0 ? 0 : 1, b0.y > 0 ? 0 : 1);
+            } else if (length != 0) {
+                DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
             }
         } else {
-            func_ov010_0215b37c(v3, v4, 0, 1, 1);
-            func_ov010_0215b37c(v3, v4, 0, 0, 0);
+            DrawSlotGraphPen(pointX, pointY, 0, 1, 1);
+            DrawSlotGraphPen(pointX, pointY, 0, 0, 0);
         }
-        v1 = v3;
-        v2 = v4;
+        prevX = pointX;
+        prevY = pointY;
     }
 }
 
-static inline void func_ov010_0215a190_inline2(u16 *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
-    s32 i = a1;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+static inline void DrawSlotGraphLowerCurve(u16 *values, s32 start, s32 count, s32 spacing, s32 shift) {
+    s32 i = start;
+    s32 prevX;
+    s32 prevY;
+    s32 pointX;
+    s32 pointY;
 
-    v1 = a4 < 0 ? 0 : a4 * a3;
-    v2 = (a0[i] >> 9) + 0x61;
-    for (; i < a2 + a4; i++) {
-        v3 = (i + a4) * a3;
-        v4 = (a0[i] >> 9) + 0x61;
-        if (v1 != v3 || v2 != v4) {
-            Vec3 b0;
-            s32 v5;
-            s32 v6;
-            s32 v7;
-            s32 v8;
+    prevX = shift < 0 ? 0 : shift * spacing;
+    prevY = (values[i] >> 9) + 0x61;
+    for (; i < count + shift; i++) {
+        pointX = (i + shift) * spacing;
+        pointY = (values[i] >> 9) + 0x61;
+        if (prevX != pointX || prevY != pointY) {
+            Vec3 delta;
+            s32 drawX;
+            s32 drawY;
+            s32 length;
+            s32 step;
 
-            v5 = v1 << 12;
-            v6 = v2 << 12;
-            b0.x = (v3 << 12) - v5;
-            b0.y = (v4 << 12) - v6;
-            b0.z = 0;
-            v7 = VEC_Mag(&b0);
-            if (v7 > 0x1000) {
-                v8 = 0;
-                VEC_Normalize(&b0, &b0);
-                for (; v8 < v7; v8 += 0x1000) {
-                    v5 += b0.x;
-                    v6 += b0.y;
-                    func_ov010_0215b37c(v5 >> 12, v6 >> 12, 0, b0.x > 0 ? 0 : 1, b0.y > 0 ? 0 : 1);
+            drawX = prevX << 12;
+            drawY = prevY << 12;
+            delta.x = (pointX << 12) - drawX;
+            delta.y = (pointY << 12) - drawY;
+            delta.z = 0;
+            length = VEC_Mag(&delta);
+            if (length > 0x1000) {
+                step = 0;
+                VEC_Normalize(&delta, &delta);
+                for (; step < length; step += 0x1000) {
+                    drawX += delta.x;
+                    drawY += delta.y;
+                    DrawSlotGraphPen(drawX >> 12, drawY >> 12, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
                 }
-            } else if (v7 != 0) {
-                func_ov010_0215b37c(v3, v4, 0, b0.x > 0 ? 0 : 1, b0.y > 0 ? 0 : 1);
+            } else if (length != 0) {
+                DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
             }
         } else {
-            func_ov010_0215b37c(v3, v4, 0, 1, 1);
-            func_ov010_0215b37c(v3, v4, 0, 0, 0);
+            DrawSlotGraphPen(pointX, pointY, 0, 1, 1);
+            DrawSlotGraphPen(pointX, pointY, 0, 0, 0);
         }
-        v1 = v3;
-        v2 = v4;
+        prevX = pointX;
+        prevY = pointY;
     }
 }
 
-void func_ov010_0215a190(void) {
+void UpdateSlotGraphScreen(void) {
     s32 i;
 
-    MI_DmaFill32(3, data_ov010_0215ba80->mUnk_18, 0x11111111, 0x6000);
+    MI_DmaFill32(3, gSlotGraphView->mPixels, 0x11111111, 0x6000);
     if ((u16) (gKeyState.mDown & 0x400) != 0) {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
-            if (data_ov010_0215ba80->mUnk_6638 == 0) {
+            if (gSlotGraphView->mUnk_6638 == 0) {
                 func_020c669c();
-                data_ov010_0215ba80->mUnk_6638 = 1;
-                data_ov010_0215ba80->mUnk_663c = 1;
+                gSlotGraphView->mUnk_6638 = 1;
+                gSlotGraphView->mUnk_663c = 1;
             }
         } else if ((u16) (gKeyState.mReleased & 0x100) != 0) {
-            if (data_ov010_0215ba80->mUnk_6638 != 0) {
-                func_020c6690(data_ov010_0215ba80->mUnk_6738);
-                data_ov010_0215ba80->mUnk_6640[data_ov010_0215ba80->mUnk_6738] =
-                    func_020998c8(data_ov010_0215ba80->mUnk_6738, 0);
-                data_ov010_0215ba80->mUnk_6690[data_ov010_0215ba80->mUnk_6738] =
-                    func_020998a8(data_ov010_0215ba80->mUnk_6738, 0);
-                data_ov010_0215ba80->mUnk_6638 = 0;
-                data_ov010_0215ba80->mUnk_663c = 0;
+            if (gSlotGraphView->mUnk_6638 != 0) {
+                func_020c6690(gSlotGraphView->mSelectedSlot);
+                gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
+                    func_020998c8(gSlotGraphView->mSelectedSlot, 0);
+                gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
+                    func_020998a8(gSlotGraphView->mSelectedSlot, 0);
+                gSlotGraphView->mUnk_6638 = 0;
+                gSlotGraphView->mUnk_663c = 0;
             }
         }
     } else {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
-            if (data_ov010_0215ba80->mUnk_6638 == 0) {
+            if (gSlotGraphView->mUnk_6638 == 0) {
                 func_020c6684();
-                data_ov010_0215ba80->mUnk_6638 = 1;
-                data_ov010_0215ba80->mUnk_663c = 2;
+                gSlotGraphView->mUnk_6638 = 1;
+                gSlotGraphView->mUnk_663c = 2;
             } else {
                 func_020c6678();
-                data_ov010_0215ba80->mUnk_6638 = 0;
-                data_ov010_0215ba80->mUnk_663c = 0;
+                gSlotGraphView->mUnk_6638 = 0;
+                gSlotGraphView->mUnk_663c = 0;
             }
         }
-        if (data_ov010_0215ba80->mUnk_663c == 2) {
+        if (gSlotGraphView->mUnk_663c == 2) {
             i = data_02158ac4 != 0 ? data_02158ac4->mLastResult : -1;
             if (i >= 0 && i < 20) {
-                data_ov010_0215ba80->mUnk_6738 = i;
+                gSlotGraphView->mSelectedSlot = i;
             }
         }
     }
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
-        data_ov010_0215ba80->mUnk_6738 = (data_ov010_0215ba80->mUnk_6738 + 1) % 20;
-        data_ov010_0215ba80->mUnk_673c = 0;
+        gSlotGraphView->mSelectedSlot = (gSlotGraphView->mSelectedSlot + 1) % 20;
+        gSlotGraphView->mVariant = 0;
     }
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-        data_ov010_0215ba80->mUnk_6738--;
-        if (data_ov010_0215ba80->mUnk_6738 < 0) {
-            data_ov010_0215ba80->mUnk_6738 += 20;
+        gSlotGraphView->mSelectedSlot--;
+        if (gSlotGraphView->mSelectedSlot < 0) {
+            gSlotGraphView->mSelectedSlot += 20;
         }
-        data_ov010_0215ba80->mUnk_673c = 0;
+        gSlotGraphView->mVariant = 0;
     }
     if ((u16) (gKeyState.mPressed & 0x200) != 0) {
-        data_ov010_0215ba80->mUnk_673c = (data_ov010_0215ba80->mUnk_673c + 1) % func_02099868();
-        data_ov010_0215ba80->mUnk_6640[data_ov010_0215ba80->mUnk_6738] =
-            func_020998c8(data_ov010_0215ba80->mUnk_6738, data_ov010_0215ba80->mUnk_673c);
-        data_ov010_0215ba80->mUnk_6690[data_ov010_0215ba80->mUnk_6738] =
-            func_020998a8(data_ov010_0215ba80->mUnk_6738, data_ov010_0215ba80->mUnk_673c);
+        gSlotGraphView->mVariant = (gSlotGraphView->mVariant + 1) % func_02099868();
+        gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
+            func_020998c8(gSlotGraphView->mSelectedSlot, gSlotGraphView->mVariant);
+        gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
+            func_020998a8(gSlotGraphView->mSelectedSlot, gSlotGraphView->mVariant);
     }
     if ((u16) (gKeyState.mPressed & 0x10) != 0) {
-        if (data_ov010_0215ba80->mUnk_6748 < data_ov010_0215ba80->mUnk_6740) {
-            data_ov010_0215ba80->mUnk_6748++;
+        if (gSlotGraphView->mCurrentShift < gSlotGraphView->mPointCount) {
+            gSlotGraphView->mCurrentShift++;
         }
     }
     if ((u16) (gKeyState.mPressed & 0x20) != 0) {
-        if (data_ov010_0215ba80->mUnk_6748 > -data_ov010_0215ba80->mUnk_6740) {
-            data_ov010_0215ba80->mUnk_6748--;
+        if (gSlotGraphView->mCurrentShift > -gSlotGraphView->mPointCount) {
+            gSlotGraphView->mCurrentShift--;
         }
     }
     if ((u16) (gKeyState.mPressed & 0x800) != 0) {
-        data_ov010_0215ba80->mUnk_6748 = 0;
-        if ((u16) (gKeyState.mDown & 0x200) != 0 && func_02094d9c(data_ov010_0215ba80->mUnk_6738) != 0) {
-            data_ov010_0215ba80->mUnk_673c = 0;
-            data_ov010_0215ba80->mUnk_6640[data_ov010_0215ba80->mUnk_6738] =
-                func_020998c8(data_ov010_0215ba80->mUnk_6738, 0);
-            data_ov010_0215ba80->mUnk_6690[data_ov010_0215ba80->mUnk_6738] =
-                func_020998a8(data_ov010_0215ba80->mUnk_6738, 0);
+        gSlotGraphView->mCurrentShift = 0;
+        if ((u16) (gKeyState.mDown & 0x200) != 0 && func_02094d9c(gSlotGraphView->mSelectedSlot) != 0) {
+            gSlotGraphView->mVariant = 0;
+            gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] = func_020998c8(gSlotGraphView->mSelectedSlot, 0);
+            gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] = func_020998a8(gSlotGraphView->mSelectedSlot, 0);
         }
     }
     if ((u16) (gKeyState.mPressed & 1) != 0) {
-        data_ov010_0215ba80->mUnk_674c = data_ov010_0215ba80->mUnk_674c == 0;
+        gSlotGraphView->mShowSlotCurves = gSlotGraphView->mShowSlotCurves == 0;
     }
     if ((u16) (gKeyState.mPressed & 2) != 0) {
-        data_ov010_0215ba80->mUnk_6750 = data_ov010_0215ba80->mUnk_6750 == 0;
+        gSlotGraphView->mShowCurrentCurves = gSlotGraphView->mShowCurrentCurves == 0;
     }
     if ((u16) (gKeyState.mPressed & 4) != 0) {
-        func_02099860(data_ov010_0215ba80->mUnk_6738);
+        func_02099860(gSlotGraphView->mSelectedSlot);
     }
-    data_ov010_0215ba80->mUnk_66e0 = func_02099890();
-    data_ov010_0215ba80->mUnk_66e4 = func_02099878();
+    gSlotGraphView->mCurrentUpper = func_02099890();
+    gSlotGraphView->mCurrentLower = func_02099878();
     for (i = 0; i < 20; i++) {
-        data_ov010_0215ba80->mUnk_66e8[i] = func_02099870();
+        gSlotGraphView->mUnk_66e8[i] = func_02099870();
     }
-    data_ov010_0215ba80->mUnk_00[0] = 0;
-    data_ov010_0215ba80->mUnk_04 = 0x5f;
-    data_ov010_0215ba80->mUnk_14 = 3;
+    gSlotGraphView->mUnk_00[0] = 0;
+    gSlotGraphView->mUnk_04 = 0x5f;
+    gSlotGraphView->mColor = 3;
     for (i = 0; i < 256; i++) {
-        func_ov010_0215b37c(i, 0x5f, 0, 0, 0);
+        DrawSlotGraphPen(i, 0x5f, 0, 0, 0);
     }
-    data_ov010_0215ba80->mUnk_14 = 2;
-    if (data_ov010_0215ba80->mUnk_674c != 0) {
-        data_ov010_0215ba80->mUnk_0c = 2;
-        data_ov010_0215ba80->mUnk_10 = 2;
-        func_ov010_0215a190_inline(data_ov010_0215ba80->mUnk_6640[data_ov010_0215ba80->mUnk_6738], 0,
-                                   data_ov010_0215ba80->mUnk_6740, data_ov010_0215ba80->mUnk_6744, 0);
-        func_ov010_0215a190_inline2(data_ov010_0215ba80->mUnk_6690[data_ov010_0215ba80->mUnk_6738], 0,
-                                    data_ov010_0215ba80->mUnk_6740, data_ov010_0215ba80->mUnk_6744, 0);
+    gSlotGraphView->mColor = 2;
+    if (gSlotGraphView->mShowSlotCurves != 0) {
+        gSlotGraphView->mPenExtraWidth = 2;
+        gSlotGraphView->mPenExtraHeight = 2;
+        DrawSlotGraphUpperCurve(gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot], 0,
+                                gSlotGraphView->mPointCount, gSlotGraphView->mPointSpacing, 0);
+        DrawSlotGraphLowerCurve(gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot], 0,
+                                gSlotGraphView->mPointCount, gSlotGraphView->mPointSpacing, 0);
     }
-    data_ov010_0215ba80->mUnk_0c = 1;
-    data_ov010_0215ba80->mUnk_10 = 1;
-    if (data_ov010_0215ba80->mUnk_6750 != 0) {
-        data_ov010_0215ba80->mUnk_14 = 5;
-        if (data_ov010_0215ba80->mUnk_6748 >= 0) {
-            func_ov010_0215a190_inline(data_ov010_0215ba80->mUnk_66e0, 0, data_ov010_0215ba80->mUnk_6740,
-                                       data_ov010_0215ba80->mUnk_6744, data_ov010_0215ba80->mUnk_6748);
+    gSlotGraphView->mPenExtraWidth = 1;
+    gSlotGraphView->mPenExtraHeight = 1;
+    if (gSlotGraphView->mShowCurrentCurves != 0) {
+        gSlotGraphView->mColor = 5;
+        if (gSlotGraphView->mCurrentShift >= 0) {
+            DrawSlotGraphUpperCurve(gSlotGraphView->mCurrentUpper, 0, gSlotGraphView->mPointCount,
+                                    gSlotGraphView->mPointSpacing, gSlotGraphView->mCurrentShift);
         } else {
-            func_ov010_0215a190_inline(data_ov010_0215ba80->mUnk_66e0, -data_ov010_0215ba80->mUnk_6748,
-                                       data_ov010_0215ba80->mUnk_6740, data_ov010_0215ba80->mUnk_6744,
-                                       data_ov010_0215ba80->mUnk_6748);
+            DrawSlotGraphUpperCurve(gSlotGraphView->mCurrentUpper, -gSlotGraphView->mCurrentShift,
+                                    gSlotGraphView->mPointCount, gSlotGraphView->mPointSpacing,
+                                    gSlotGraphView->mCurrentShift);
         }
-        if (data_ov010_0215ba80->mUnk_6748 >= 0) {
-            func_ov010_0215a190_inline2(data_ov010_0215ba80->mUnk_66e4, 0, data_ov010_0215ba80->mUnk_6740,
-                                        data_ov010_0215ba80->mUnk_6744, data_ov010_0215ba80->mUnk_6748);
+        if (gSlotGraphView->mCurrentShift >= 0) {
+            DrawSlotGraphLowerCurve(gSlotGraphView->mCurrentLower, 0, gSlotGraphView->mPointCount,
+                                    gSlotGraphView->mPointSpacing, gSlotGraphView->mCurrentShift);
         } else {
-            func_ov010_0215a190_inline2(data_ov010_0215ba80->mUnk_66e4, -data_ov010_0215ba80->mUnk_6748,
-                                        data_ov010_0215ba80->mUnk_6740, data_ov010_0215ba80->mUnk_6744,
-                                        data_ov010_0215ba80->mUnk_6748);
+            DrawSlotGraphLowerCurve(gSlotGraphView->mCurrentLower, -gSlotGraphView->mCurrentShift,
+                                    gSlotGraphView->mPointCount, gSlotGraphView->mPointSpacing,
+                                    gSlotGraphView->mCurrentShift);
         }
     }
-    data_ov010_0215ba80->mUnk_14 = 2;
+    gSlotGraphView->mColor = 2;
 }
