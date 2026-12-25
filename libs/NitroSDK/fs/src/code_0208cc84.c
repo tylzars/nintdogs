@@ -701,7 +701,7 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
 BOOL PlayAreaMusic(void) {
     s32 seqNo;
 
-    seqNo = gAreaSounds[gSoundWork.mAreaId].mUnk_03;
+    seqNo = gAreaSounds[gSoundWork.mAreaId].mMusicSeqNo;
     RestoreSoundHeapLevel(2);
     func_02073034(seqNo, gSoundWork.mHeap);
     SaveSoundHeapLevel(3);
@@ -1023,8 +1023,8 @@ void UpdateItemMusic(Vec3 *pos) {
     if (music->mUnk_2c == 0) {
         return;
     }
-    nearDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_04;
-    farDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_05;
+    nearDistance = gAreaSounds[gSoundWork.mAreaId].mNearDistance;
+    farDistance = gAreaSounds[gSoundWork.mAreaId].mFarDistance;
     if (music->mUnk_28 != 0) {
         NNS_SndArcPlayerStartSeq(handle, music->mUnk_26);
         SetTrackVolume_inline(handle, 0xffff, 0x7f);
@@ -1132,7 +1132,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
     void *otherDog;
 
     music = &gMusic;
-    seqNo = data_0213cf48[kind]->mSeqNo;
+    seqNo = gItemSoundKinds[kind]->mSeqNo;
     dogNo = 0;
     music->mUnk_36 = dogNo;
     music->mUnk_34 = position;

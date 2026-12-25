@@ -86,7 +86,7 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     dog->mCounters.mTouchMoveLevel = 0;
     UpdateDogPoseFace(dog, pose);
     if (dog->mAction == 4) {
-        SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 8));
+        SetDogNextAnim(dog, 3, (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + 8));
         SetDogNextAnim(dog, 2, 0);
     }
     (dog->mStateCounter)++;

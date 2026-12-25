@@ -125,7 +125,7 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
             SetDogViewerModelSoundAnim(1);
         }
     }
-    playback->mUnk_08 = frameStep;
+    playback->mSpeed = frameStep;
     angleY = model->mTailAngleY;
     deltaY = -angleY;
     rateY = model->mTailEaseRate;

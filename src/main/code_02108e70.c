@@ -42,10 +42,10 @@
 struct PanelHandlers gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
                                          SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};
 
-u16 data_0214736c[2] = {0, 0xffff};
-u16 data_02147370[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
-u16 data_02147380[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0xffff};
-u16 data_021473b0[18] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
+u16 gAgPointLeftSlideCells[2] = {0, 0xffff};
+u16 gAgPointTimeLimitCells[8] = {0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
+u16 gAgPointOpeningTimeLimitCells[8] = {0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0xffff};
+u16 gAgPointTopSlideCells[18] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x10, 0xffff, 0};
 
 void UpdateAgPointBg(s32 archive, struct AgPointScreen *screen) {
     s32 showTimer;
@@ -96,9 +96,9 @@ void InitAgPoint(struct AgPointScreen *screen) {
     NNSG2dBinaryFileHeader *palette;
 
     screen->mStateFrames = 0;
-    screen->mUnk_b8 = gFieldControl->mFaultPoints;
+    screen->mFaultPoints = gFieldControl->mFaultPoints;
     screen->mTimeHundredths = gFieldControl->mCourseFrames;
-    screen->mUnk_c0 = (s16) GetAgilityTimeLimit() * 0x64;
+    screen->mTimeLimitHundredths = (s16) GetAgilityTimeLimit() * 0x64;
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
     screen->mBgShowTimer = 0;
@@ -118,18 +118,18 @@ void InitAgPoint(struct AgPointScreen *screen) {
     SetLayerCellLayout(0, layout);
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
-    InitNumberDisplay(&screen->mUnk_18, 0, 0x18, 2, 2, screen->mUnk_b8, 0, 0);
+    InitNumberDisplay(&screen->mFaultDigits, 0, 0x18, 2, 2, screen->mFaultPoints, 0, 0);
     InitNumberDisplay(&screen->mTimeDigits, 0, 0x18, 7, 4, screen->mTimeHundredths, 0, 0);
-    InitNumberDisplay(&screen->mUnk_68, 0, 0x18, 0xd, 4, screen->mUnk_c0, 0, 0);
-    InitNumberDisplay(&screen->mUnk_90, 0, 0x22, 0x14, 4, screen->mUnk_c0, 0, 0);
-    InitSlideByOffset(&screen->mUnk_c4, 0, data_021473b0, 1, 0, -0x40, 0x10);
-    InitSlideByOffset(&screen->mUnk_e4, 0, data_0214736c, 0, -0x100, 0, 0x10);
-    InitSlideByOffset(&screen->mUnk_104, 0, data_02147380, 0x11, 0, 0xc8, 0x10);
-    InitSlideByOffset(&screen->mUnk_124, 0, data_02147380, 0x11, 0x28, -0x6e, 0x10);
-    PlaceSlideOut(&screen->mUnk_c4);
-    PlaceSlideOut(&screen->mUnk_e4);
-    PlaceSlideIn(&screen->mUnk_124);
-    PlaceSlideOut(&screen->mUnk_104);
+    InitNumberDisplay(&screen->mTimeLimitDigits, 0, 0x18, 0xd, 4, screen->mTimeLimitHundredths, 0, 0);
+    InitNumberDisplay(&screen->mOpeningTimeLimitDigits, 0, 0x22, 0x14, 4, screen->mTimeLimitHundredths, 0, 0);
+    InitSlideByOffset(&screen->mTopSlide, 0, gAgPointTopSlideCells, 1, 0, -0x40, 0x10);
+    InitSlideByOffset(&screen->mLeftSlide, 0, gAgPointLeftSlideCells, 0, -0x100, 0, 0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitInSlide, 0, gAgPointOpeningTimeLimitCells, 0x11, 0, 0xc8, 0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitOutSlide, 0, gAgPointOpeningTimeLimitCells, 0x11, 0x28, -0x6e, 0x10);
+    PlaceSlideOut(&screen->mTopSlide);
+    PlaceSlideOut(&screen->mLeftSlide);
+    PlaceSlideIn(&screen->mOpeningTimeLimitOutSlide);
+    PlaceSlideOut(&screen->mOpeningTimeLimitInSlide);
     SetCellVisible(0, 0x2c, 0);
 }
 
@@ -139,22 +139,22 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
     s32 timer;
 
     if (gConsole->mMode == 7) {
-        UpdateSlide(&screen->mUnk_c4, 1);
-        UpdateSlide(&screen->mUnk_e4, 1);
+        UpdateSlide(&screen->mTopSlide, 1);
+        UpdateSlide(&screen->mLeftSlide, 1);
         panelState = gPanel->mState;
         switch (panelState) {
             case PANEL_STATE_SETUP_OPEN:
             case PANEL_STATE_OPEN:
-                UpdateSlide(&screen->mUnk_104, 0);
+                UpdateSlide(&screen->mOpeningTimeLimitInSlide, 0);
                 break;
             default:
-                UpdateSlide(&screen->mUnk_124, 0);
+                UpdateSlide(&screen->mOpeningTimeLimitOutSlide, 0);
                 break;
         }
-        screen->mUnk_b8 = (s16) -gFieldControl->mFaultPoints;
+        screen->mFaultPoints = (s16) -gFieldControl->mFaultPoints;
         scaledFrames = gFieldControl->mCourseFrames * 0x64;
         screen->mTimeHundredths = scaledFrames / 0x3c;
-        SetNumberDisplayValue(&screen->mUnk_18, screen->mUnk_b8);
+        SetNumberDisplayValue(&screen->mFaultDigits, screen->mFaultPoints);
         SetNumberDisplayValue(&screen->mTimeDigits, screen->mTimeHundredths);
     }
     UpdateAgPointBg(0, screen);
@@ -179,45 +179,45 @@ void AdvanceAgPointMain(struct AgPointScreen *screen) {
     s32 mode;
     s32 secondTimer;
 
-    firstTimer = screen->mUnk_04;
-    if (firstTimer > 0 && (screen->mUnk_04 = firstTimer - 1) == 0 && (mode = gConsole->mMode) == 7) {
+    firstTimer = screen->mOpeningTimeLimitOutTimer;
+    if (firstTimer > 0 && (screen->mOpeningTimeLimitOutTimer = firstTimer - 1) == 0 && (mode = gConsole->mMode) == 7) {
         if (mode == 7) {
             SetCellVisible(0, 0, 0);
         }
-        StartSlideOut(&screen->mUnk_124);
+        StartSlideOut(&screen->mOpeningTimeLimitOutSlide);
     }
-    secondTimer = screen->mUnk_08;
+    secondTimer = screen->mTimeLimitShowTimer;
     if (secondTimer <= 0) {
         return;
     }
-    screen->mUnk_08 = secondTimer - 1;
-    if (screen->mUnk_08 != 0) {
+    screen->mTimeLimitShowTimer = secondTimer - 1;
+    if (screen->mTimeLimitShowTimer != 0) {
         return;
     }
     if (gConsole->mMode != 7) {
         return;
     }
-    SetCellListVisible(0, data_02147380, 0);
-    SetCellListVisible(0, data_02147370, 1);
+    SetCellListVisible(0, gAgPointOpeningTimeLimitCells, 0);
+    SetCellListVisible(0, gAgPointTimeLimitCells, 1);
 }
 
 void SetupAgPointOpen(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
     if (gConsole->mMode == 7) {
-        StartSlideIn(&screen->mUnk_c4);
-        StartSlideIn(&screen->mUnk_e4);
-        StartSlideIn(&screen->mUnk_104);
+        StartSlideIn(&screen->mTopSlide);
+        StartSlideIn(&screen->mLeftSlide);
+        StartSlideIn(&screen->mOpeningTimeLimitInSlide);
     }
-    screen->mUnk_04 = 0x3c;
+    screen->mOpeningTimeLimitOutTimer = 0x3c;
     if (gConsole->mMode == 7) {
         SetCellVisible(0, 0, 1);
     }
-    screen->mUnk_08 = 0x4c;
+    screen->mTimeLimitShowTimer = 0x4c;
     if (gConsole->mMode != 7) {
         return;
     }
-    SetCellListVisible(0, data_02147380, 1);
-    SetCellListVisible(0, data_02147370, 0);
+    SetCellListVisible(0, gAgPointOpeningTimeLimitCells, 1);
+    SetCellListVisible(0, gAgPointTimeLimitCells, 0);
 }
 
 void AdvanceAgPointOpen(struct AgPointScreen *frames) {
@@ -232,7 +232,7 @@ void SetupAgPointClose(struct AgPointScreen *screen) {
     if (gConsole->mMode != 7) {
         return;
     }
-    StartSlideOut(&screen->mUnk_c4);
+    StartSlideOut(&screen->mTopSlide);
     if (gConsole->mMode != 7) {
         return;
     }

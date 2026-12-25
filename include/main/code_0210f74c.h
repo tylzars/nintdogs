@@ -24,9 +24,9 @@ struct CarWork {
     /* 1c */ s32 mTurnBoost;
     /* 20 */ s32 mTurnRate;
     /* 24 */ s32 mSpinTurn;
-    /* 28 */ Vec3 mUnk_28;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
+    /* 28 */ Vec3 mHitFrontAxis;
+    /* 34 */ s32 mIsSkidding;
+    /* 38 */ s32 mSoundIndex;
 };
 
 struct HeliWork {

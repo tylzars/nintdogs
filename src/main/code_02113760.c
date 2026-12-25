@@ -119,7 +119,7 @@ void EnterPianoState(struct ItemObject *item) {
             break;
         case 2:
             work = item->mWork;
-            work->mUnk_04 = -1;
+            work->mLastKeyRect = -1;
             work->mTouchDelayTimer = 0x14;
             break;
     }
@@ -311,7 +311,7 @@ void UpdatePianoControls(struct ItemObject *item) {
         }
         PlayItemSoundLoop(&item->mSound, pitches[key + pitchOffset]);
         work->mCellStates[keyCells[key]].mVisible = 0;
-        work->mUnk_04 = rect;
+        work->mLastKeyRect = rect;
         item->mStatus.mMoveLevel = 0x1f40000;
     }
 }

@@ -20,7 +20,7 @@ struct DsPointScreen {
     /* 004 */ s32 mStateFrames;
     /* 008 */ struct NumberDisplay mSecondsDigits;
     /* 030 */ s32 mSeconds;
-    /* 034 */ s32 mUnk_34;
+    /* 034 */ s32 mTextBox;
     /* 038 */ s32 mNextBg;
     /* 03c */ s32 mBgTimer;
     /* 040 */ struct CellSlide mLeftSlide;
@@ -32,16 +32,16 @@ struct DsPointScreen {
 struct DsJudgeScreen {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mStateFrames;
-    /* 008 */ struct NumberDisplay mUnk_08;
-    /* 030 */ struct NumberDisplay mUnk_30;
-    /* 058 */ struct NumberDisplay mUnk_58;
-    /* 080 */ struct NumberDisplay mUnk_80;
-    /* 0a8 */ struct CellSlide mUnk_a8;
-    /* 0c8 */ struct CellSlide mUnk_c8;
-    /* 0e8 */ struct CellSlide mUnk_e8;
-    /* 108 */ struct CellSlide mUnk_108;
+    /* 008 */ struct NumberDisplay mFirstJudgeDigits;
+    /* 030 */ struct NumberDisplay mSecondJudgeDigits;
+    /* 058 */ struct NumberDisplay mThirdJudgeDigits;
+    /* 080 */ struct NumberDisplay mScoreDigits;
+    /* 0a8 */ struct CellSlide mFirstJudgeSlide;
+    /* 0c8 */ struct CellSlide mSecondJudgeSlide;
+    /* 0e8 */ struct CellSlide mThirdJudgeSlide;
+    /* 108 */ struct CellSlide mScoreSlide;
     /* 128 */ u8 pad_128[0x4c];
-    /* 174 */ struct Unk020f8ca0 mUnk_174;
+    /* 174 */ struct Unk020f8ca0 mScores;
 };
 
 struct AgCountScreen {
@@ -51,10 +51,10 @@ struct AgCountScreen {
 
 extern u16 gDsPointTopSlideCells[];
 extern u16 gDsPointLeftSlideCells[];
-extern u16 data_02147260[];
-extern u16 data_0214726c[];
-extern u16 data_02147278[];
-extern u16 data_02147284[];
+extern u16 gDsJudgeThirdSlideCells[];
+extern u16 gDsJudgeFirstSlideCells[];
+extern u16 gDsJudgeSecondSlideCells[];
+extern u16 gDsJudgeScoreSlideCells[];
 
 void StartSlideOut(struct CellSlide *slide);
 void StartSlideIn(struct CellSlide *slide);

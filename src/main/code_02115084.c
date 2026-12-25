@@ -91,7 +91,7 @@ void PlaceWornAccessory(struct WornAccessory *object) {
     if (dog == NULL) {
         return;
     }
-    row = &data_02132514[object->mKind];
+    row = &gDogAccessories[object->mKind];
     jointIndex = row->mJointIndex;
     switch (row->mKind) {
         case 0:
@@ -126,7 +126,7 @@ void PlaceWornAccessory(struct WornAccessory *object) {
         object->mModelObject.mScale.y = dogScale;
         object->mModelObject.mScale.z = dogScale;
     } else {
-        breedScale = &data_02132260[scaleIndex].mBreedScales[breed];
+        breedScale = &gDogScaleTables[scaleIndex].mBreedScales[breed];
         object->mModelObject.mScale.x = MUL_FIXED12_ROUNDED(breedScale->mX, dogScale);
         object->mModelObject.mScale.y = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
         object->mModelObject.mScale.z = MUL_FIXED12_ROUNDED(breedScale->mZ, dogScale);
@@ -317,7 +317,7 @@ void GetDogCollarPos(Vec3 *outPos, void *dog, s32 row) {
 
     breed = GetDogBreed(dog);
     dogScale = GetDogScale(dog);
-    accessory = &data_02132514[row];
+    accessory = &gDogAccessories[row];
     GetDogNeckPos(dog, &points[0]);
     GetDogJointRotation(dog, &joint, 0xb);
     SetVec3_inline(&points[1], joint.mRows[0].x, joint.mRows[0].y, joint.mRows[0].z);
@@ -326,7 +326,7 @@ void GetDogCollarPos(Vec3 *outPos, void *dog, s32 row) {
     if (accessory->mScaleTableIndex == 0) {
         scaleY = dogScale;
     } else {
-        breedScale = &data_02132260[accessory->mScaleTableIndex].mBreedScales[breed];
+        breedScale = &gDogScaleTables[accessory->mScaleTableIndex].mBreedScales[breed];
         scaleY = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
     }
     ScaleVec3_inline(&points[1], accessory->mBreedOffsets[breed].mX);

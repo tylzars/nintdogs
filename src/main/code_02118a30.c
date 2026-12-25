@@ -615,10 +615,10 @@ void UpdateHeldPhysicsItem(struct ItemObject *item) {
 
 void UpdateDraggedPhysicsItem(struct ItemObject *item) {
     struct ItemPhysicsParams *params;
-    struct Unk02111dac *work;
+    struct ItemPhysicsWork *work;
 
     work = item->mWork;
-    params = work->mUnk_00;
+    params = work->mPhysicsParams;
     DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
                     params->mFaceThrowRollParams[8], params->mFaceThrowRollParams[9], params->mFaceThrowRollParams[10],
                     4);
@@ -629,7 +629,7 @@ void UpdateDraggedPhysicsItem(struct ItemObject *item) {
 }
 
 void UpdatePhysicsItemFlight(struct ItemObject *item) {
-    struct Unk02111dac *work;
+    struct ItemPhysicsWork *work;
     Vec3 *pos;
     s32 xAxisZ;
     s32 xAxisY;
@@ -643,9 +643,9 @@ void UpdatePhysicsItemFlight(struct ItemObject *item) {
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
+    item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
+    RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
     xAxisZ = item->mMotion.mRotation.mRows[0].z;
     xAxisY = item->mMotion.mRotation.mRows[0].y;
     xAxis.x = item->mMotion.mRotation.mRows[0].x;
@@ -717,7 +717,7 @@ void UpdatePhysicsItemState(struct ItemObject *item) {
     }
 }
 
-static inline struct Unk02111dac *GetPhysicsItemInitWork(struct ItemObject *item) {
+static inline struct ItemPhysicsWork *GetPhysicsItemInitWork(struct ItemObject *item) {
     return item->mWork;
 }
 
@@ -727,7 +727,7 @@ void InitShuttleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gShuttlePhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gShuttlePhysicsParams;
     ApplyItemPhysicsParams(5, item);
 }
 
@@ -737,7 +737,7 @@ void InitBoxIAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gBoxIAPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gBoxIAPhysicsParams;
     ApplyItemPhysicsParams(6, item);
 }
 
@@ -747,7 +747,7 @@ void InitBoxIBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gBoxIBPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gBoxIBPhysicsParams;
     ApplyItemPhysicsParams(7, item);
 }
 
@@ -757,7 +757,7 @@ void InitBoxICItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gBoxICPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gBoxICPhysicsParams;
     ApplyItemPhysicsParams(8, item);
 }
 
@@ -767,7 +767,7 @@ void InitBoneAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gItemPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gItemPhysicsParams;
     ApplyItemPhysicsParams(0, item);
 }
 
@@ -777,7 +777,7 @@ void InitBoneBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gBoneBPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gBoneBPhysicsParams;
     ApplyItemPhysicsParams(1, item);
 }
 
@@ -787,7 +787,7 @@ void InitBoneCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gBoneCPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gBoneCPhysicsParams;
     ApplyItemPhysicsParams(2, item);
 }
 
@@ -797,7 +797,7 @@ void InitBoneDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gBoneDPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gBoneDPhysicsParams;
     ApplyItemPhysicsParams(3, item);
 }
 
@@ -807,7 +807,7 @@ void InitTwigItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gTwigPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gTwigPhysicsParams;
     ApplyItemPhysicsParams(4, item);
 }
 
@@ -817,7 +817,7 @@ void InitBottleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gBottlePhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gBottlePhysicsParams;
     ApplyItemPhysicsParams(9, item);
 }
 
@@ -827,7 +827,7 @@ void InitShoeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeAPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gShoeAPhysicsParams;
     ApplyItemPhysicsParams(0xa, item);
 }
 
@@ -837,7 +837,7 @@ void InitShoeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeBPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gShoeBPhysicsParams;
     ApplyItemPhysicsParams(0xb, item);
 }
 
@@ -847,7 +847,7 @@ void InitShoeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeCPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gShoeCPhysicsParams;
     ApplyItemPhysicsParams(0xc, item);
 }
 
@@ -857,7 +857,7 @@ void InitShoeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeDPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gShoeDPhysicsParams;
     ApplyItemPhysicsParams(0xd, item);
 }
 
@@ -867,7 +867,7 @@ void InitShoeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeEPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gShoeEPhysicsParams;
     ApplyItemPhysicsParams(0xe, item);
 }
 
@@ -877,7 +877,7 @@ void InitEarthItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gEarthPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gEarthPhysicsParams;
     ApplyItemPhysicsParams(0xf, item);
 }
 
@@ -887,7 +887,7 @@ void InitTissueItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gTissuePhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gTissuePhysicsParams;
     ApplyItemPhysicsParams(0x10, item);
 }
 
@@ -897,7 +897,7 @@ void InitMoaiItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gMoaiPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gMoaiPhysicsParams;
     ApplyItemPhysicsParams(0x11, item);
 }
 
@@ -907,7 +907,7 @@ void InitMeteoItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gMeteoPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gMeteoPhysicsParams;
     ApplyItemPhysicsParams(0x12, item);
 }
 
@@ -917,7 +917,7 @@ void InitCameraItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gCameraPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gCameraPhysicsParams;
     ApplyItemPhysicsParams(0x13, item);
 }
 
@@ -927,7 +927,7 @@ void InitTBearItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gTBearPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gTBearPhysicsParams;
     ApplyItemPhysicsParams(0x14, item);
 }
 
@@ -937,7 +937,7 @@ void InitGoldItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gGoldPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gGoldPhysicsParams;
     ApplyItemPhysicsParams(0x15, item);
 }
 
@@ -947,7 +947,7 @@ void InitDiamondItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gDiamondPhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gDiamondPhysicsParams;
     ApplyItemPhysicsParams(0x16, item);
 }
 
@@ -957,7 +957,7 @@ void InitPhotoFrameItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gPhotoFramePhysicsParams;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gPhotoFramePhysicsParams;
     ApplyItemPhysicsParams(0x17, item);
 }
 
@@ -967,7 +967,7 @@ void InitBookAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mUpdateStateCallback = UpdatePhysicsItemState;
     item->mRemoveCallback = RemovePhysicsItem;
     item->mWork = HeapAlloc(heap, 4);
-    GetPhysicsItemInitWork(item)->mUnk_00 = gItemPhysicsParamsFromBookA;
+    GetPhysicsItemInitWork(item)->mPhysicsParams = gItemPhysicsParamsFromBookA;
     ApplyItemPhysicsParams(0x18, item);
 }
 

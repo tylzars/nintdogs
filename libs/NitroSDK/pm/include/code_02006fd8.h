@@ -883,11 +883,11 @@ struct SoundEmitter {
 
 struct AnimFrameState {
     /* 0 */ u8 mPlayMode;
-    /* 1 */ u8 mUnk_01;
-    /* 2 */ s16 mUnk_02;
+    /* 1 */ u8 mEndFlags;
+    /* 2 */ s16 mStartFrame;
     /* 4 */ s16 mFrameCount;
     /* 6 */ u16 mUnk_06;
-    /* 8 */ s32 mUnk_08;
+    /* 8 */ s32 mSpeed;
     /* c */ s32 mFrameIndex;
 };
 

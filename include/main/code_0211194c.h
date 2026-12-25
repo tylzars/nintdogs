@@ -4,7 +4,7 @@
 #include "code_02071e20.h"
 #include "code_020aa218.h"
 
-struct Unk02111dac;
+struct ItemPhysicsWork;
 struct ItemObject;
 struct RestRotation;
 void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap);
@@ -17,6 +17,6 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex);
 void UpdateTreatFlight(struct ItemObject *item);
 void UpdateTreatState(struct ItemObject *item);
 
-struct Unk02111dac {
-    /* 0 */ struct ItemPhysicsParams *mUnk_00;
+struct ItemPhysicsWork {
+    /* 0 */ struct ItemPhysicsParams *mPhysicsParams;
 };

@@ -38,7 +38,7 @@ struct FriendInfoScene {
     /* 0060 */ BOOL mErasePending;
     /* 0064 */ struct NumberDisplay mBirthMonthText;
     /* 008c */ struct NumberDisplay mBirthDayText;
-    /* 00b4 */ struct NumberDisplay mUnk_b4;
+    /* 00b4 */ struct NumberDisplay mTrainerPointsText;
     /* 00dc */ u8 pad_dc[0x1bcc];
     /* 1ca8 */ s16 mFriendIndex;
 };

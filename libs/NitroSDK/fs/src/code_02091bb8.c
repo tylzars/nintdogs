@@ -262,7 +262,7 @@ s32 GetAmbientSeqArcNo(void) {
 
     areaId = gSoundWork.mAreaId;
     if (areaId != 0x18) {
-        return gAreaSounds[areaId].mUnk_02;
+        return gAreaSounds[areaId].mAmbientSeqArcNo;
     }
     return gVariantAmbientSeqArcNos[GetAmbientVariant()];
 }

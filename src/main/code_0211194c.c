@@ -40,7 +40,7 @@
 #include "main/code_0211a420.h"
 
 void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct Unk02111dac *work;
+    struct ItemPhysicsWork *work;
 
     InitItem(item, 0x3b);
     item->mEnterStateCallback = EnterTreatState;
@@ -48,7 +48,7 @@ void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRemoveCallback = NopRemoveTreat;
     item->mWork = HeapAlloc(heap, 4);
     work = item->mWork;
-    work->mUnk_00 = GetItemPhysicsParams(0x1a);
+    work->mPhysicsParams = GetItemPhysicsParams(0x1a);
     ApplyItemPhysicsParams(0x1a, item);
     item->mStatus.mReactionOverride = 2;
 }
@@ -151,7 +151,7 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
 
 // one step of the flight: gravity, movement, rotation and collisions
 void UpdateTreatFlight(struct ItemObject *item) {
-    struct Unk02111dac *work;
+    struct ItemPhysicsWork *work;
     Vec3 *position;
     s32 rightZ;
     s32 rightY;
@@ -165,9 +165,9 @@ void UpdateTreatFlight(struct ItemObject *item) {
 
     work = item->mWork;
     position = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
+    item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(position, &item->mMotion.mVelocity, position);
-    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
+    RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
     rightZ = item->mMotion.mRotation.mRows[0].z;
     rightY = item->mMotion.mRotation.mRows[0].y;
     right.x = item->mMotion.mRotation.mRows[0].x;
@@ -201,7 +201,7 @@ void UpdateTreatFlight(struct ItemObject *item) {
 void UpdateTreatState(struct ItemObject *item) {
     s32 state;
     struct ItemPhysicsParams *params;
-    struct Unk02111dac *work;
+    struct ItemPhysicsWork *work;
 
     state = item->mStatus.mState;
     switch (state) {
@@ -213,7 +213,7 @@ void UpdateTreatState(struct ItemObject *item) {
             break;
         case 3:
             work = item->mWork;
-            params = work->mUnk_00;
+            params = work->mPhysicsParams;
             DragOrThrowItem(item, params->mFaceThrowRollParams[6], params->mFaceThrowRollParams[7],
                             params->mFaceThrowRollParams[8], params->mFaceThrowRollParams[9],
                             params->mFaceThrowRollParams[10], 4);

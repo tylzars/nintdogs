@@ -77,7 +77,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
     front.x = item->mMotion.mRotation.mRows[2].x;
     front.y = frontY;
     front.z = frontZ;
-    work->mUnk_38 = -1;
+    work->mSoundIndex = -1;
     spin = work->mSpinTimer;
     turn = 0;
     if (spin > 0) {
@@ -90,7 +90,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
             work->mSpeed = spinSpeed + (work->mAccel << 1);
         }
     } else {
-        if ((u16) (gKeyState.mDown & 1) != 0 && work->mUnk_34 == 0) {
+        if ((u16) (gKeyState.mDown & 1) != 0 && work->mIsSkidding == 0) {
             gasSpeed = work->mSpeed;
             if (gasSpeed < 0) {
                 work->mSpeed = gasSpeed + (work->mAccel << 2);
@@ -101,9 +101,9 @@ void UpdateDrivingCar(struct ItemObject *item) {
             if (work->mSpeed > top) {
                 work->mSpeed = top;
             }
-            work->mUnk_38 = 4;
+            work->mSoundIndex = 4;
         }
-        if ((u16) (gKeyState.mDown & 2) != 0 && work->mUnk_34 == 0) {
+        if ((u16) (gKeyState.mDown & 2) != 0 && work->mIsSkidding == 0) {
             brakeSpeed = work->mSpeed;
             if (brakeSpeed > 0) {
                 work->mSpeed = brakeSpeed - (work->mReverseAccel << 2);
@@ -114,7 +114,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
             if (work->mSpeed < bottom) {
                 work->mSpeed = bottom;
             }
-            work->mUnk_38 = 5;
+            work->mSoundIndex = 5;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
             minusRatio = FX_Div(work->mSpeed, work->mSpeedLimit) > 0 ? FX_Div(work->mSpeed, work->mSpeedLimit)
@@ -135,13 +135,13 @@ void UpdateDrivingCar(struct ItemObject *item) {
             minusExtra = minusSpeed > 0 ? minusSpeed : -minusSpeed;
             if (minusExtra >= 0x266) {
                 minusKeys = gKeyState.mDown;
-                if ((u16) (minusKeys & 1) == 0 && (u16) (minusKeys & 2) == 0 && work->mUnk_34 == 0) {
+                if ((u16) (minusKeys & 1) == 0 && (u16) (minusKeys & 2) == 0 && work->mIsSkidding == 0) {
                     minusFrontX = front.x;
                     item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(minusSpeed, minusFrontX);
                     minusPushSpeed = work->mSpeed;
                     minusFrontZ = front.z;
                     item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(minusPushSpeed, minusFrontZ);
-                    work->mUnk_34 = 1;
+                    work->mIsSkidding = 1;
                 }
             }
         }
@@ -164,13 +164,13 @@ void UpdateDrivingCar(struct ItemObject *item) {
             plusExtra = plusSpeed > 0 ? plusSpeed : -plusSpeed;
             if (plusExtra >= 0x266) {
                 plusKeys = gKeyState.mDown;
-                if ((u16) (plusKeys & 1) == 0 && (u16) (plusKeys & 2) == 0 && work->mUnk_34 == 0) {
+                if ((u16) (plusKeys & 1) == 0 && (u16) (plusKeys & 2) == 0 && work->mIsSkidding == 0) {
                     plusFrontX = front.x;
                     item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(plusSpeed, plusFrontX);
                     plusPushSpeed = work->mSpeed;
                     plusFrontZ = front.z;
                     item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(plusPushSpeed, plusFrontZ);
-                    work->mUnk_34 = 1;
+                    work->mIsSkidding = 1;
                 }
             }
         }
@@ -181,11 +181,11 @@ void UpdateDrivingCar(struct ItemObject *item) {
                 skidSpeed = -skidSpeed;
             }
             if (skidSpeed <= 0x399) {
-                work->mUnk_34 = 0;
+                work->mIsSkidding = 0;
             }
         }
         coastKeys = gKeyState.mDown;
-        if (((u16) (coastKeys & 1) == 0 && (u16) (coastKeys & 2) == 0) || work->mUnk_34 != 0) {
+        if (((u16) (coastKeys & 1) == 0 && (u16) (coastKeys & 2) == 0) || work->mIsSkidding != 0) {
             coastSpeed = work->mSpeed;
             if (coastSpeed > 0) {
                 work->mSpeed = coastSpeed - (work->mAccel << 1);
@@ -199,7 +199,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
                 }
             }
         }
-        if (work->mUnk_34 == 0) {
+        if (work->mIsSkidding == 0) {
             pos = &item->mMotion.mPos;
             AddScaledVec3(work->mSpeed, &front, pos, pos);
         }
@@ -211,12 +211,12 @@ void UpdateDrivingCar(struct ItemObject *item) {
         }
         TurnCar(item, turn);
     }
-    if (work->mUnk_34 != 0) {
+    if (work->mIsSkidding != 0) {
         velZ = item->mMotion.mVelocity.z;
         velX = item->mMotion.mVelocity.x;
         PlayItemSoundLoopValue(&item->mSound, 0xb,
                                FX_Sqrt(MUL_FIXED12_ROUNDED(velX, velX) + MUL_FIXED12_ROUNDED(velZ, velZ)));
-        work->mUnk_38 = 0xb;
+        work->mSoundIndex = 0xb;
     }
     position = &item->mMotion.mPos;
     dragX = item->mMotion.mVelocity.x;
@@ -238,7 +238,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
         item->mMotion.mVelocity.z = 0;
     }
     VEC_Add(&item->mMotion.mVelocity, position, position);
-    sound = work->mUnk_38;
+    sound = work->mSoundIndex;
     if ((u32) (sound - 4) <= 1) {
         soundSpeed = work->mSpeed;
         player = &item->mSound;

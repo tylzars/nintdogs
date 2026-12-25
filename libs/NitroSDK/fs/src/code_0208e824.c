@@ -483,7 +483,7 @@ BOOL PlayTalkSoundByIndex(s32 index) {
 void PlayItemPickSound(s32 itemType, s32 itemKind) {
     const struct ItemSoundKind *soundKind;
 
-    if (itemType == 0 && (soundKind = data_0213cf48[itemKind]) && itemKind != gItemSoundWork.mRecordKind) {
+    if (itemType == 0 && (soundKind = gItemSoundKinds[itemKind]) && itemKind != gItemSoundWork.mRecordKind) {
         if (soundKind->mSeqArcNo == 0x30 && StopRecordSound(0x1e) != 0) {
             NNS_SndArcPlayerStartSeqArc(&gMusic.mUnk_08, 0x30, 9);
         }
@@ -530,8 +530,8 @@ s32 StartSoundAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, Vec3 
     s32 distance;
     s32 volume;
 
-    nearDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_04;
-    farDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_05;
+    nearDistance = gAreaSounds[gSoundWork.mAreaId].mNearDistance;
+    farDistance = gAreaSounds[gSoundWork.mAreaId].mFarDistance;
     NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index);
     if (seqArcNo == 49 && index == 3) {
         PlaySound(49, 5);
@@ -702,9 +702,9 @@ s32 StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index
         }
         if (kind != -1) {
             areaId = gSoundWork.mAreaId;
-            farOrVolume = gAreaSounds[areaId].mUnk_05;
+            farOrVolume = gAreaSounds[areaId].mFarDistance;
             distance = ComputeSoundDistance(pos);
-            nearDistance = gAreaSounds[areaId].mUnk_04;
+            nearDistance = gAreaSounds[areaId].mNearDistance;
             if ((u32) distance <= nearDistance) {
                 farOrVolume = ComputeSoundVolume(kind, index, value);
             } else if ((u32) distance < farOrVolume) {
@@ -739,9 +739,9 @@ s32 PlayLoopSoundAt(s32 seqArcNo, s32 index, Vec3 *pos) {
         handle = &gSoundPool.mPlayers[slot];
         if (*handle) {
             areaId = gSoundWork.mAreaId;
-            farDistance = gAreaSounds[areaId].mUnk_05;
+            farDistance = gAreaSounds[areaId].mFarDistance;
             distance = ComputeSoundDistance(pos);
-            nearDistance = gAreaSounds[areaId].mUnk_04;
+            nearDistance = gAreaSounds[areaId].mNearDistance;
             if (distance <= nearDistance) {
                 volume = 127;
             } else if (distance < farDistance) {
@@ -763,7 +763,7 @@ s32 PlayLoopSoundAt(s32 seqArcNo, s32 index, Vec3 *pos) {
 static inline void StopAreaSound_inline(s32 index) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return;
     }
@@ -791,7 +791,7 @@ static inline s32 IsAreaSound6Playing_inline(s32 seqArcNo) {
 s32 PlayAreaSound(s32 index) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo >= 61 && seqArcNo <= 65) {
         switch (index) {
             case 10:
@@ -839,7 +839,7 @@ s32 PlayAreaSound(s32 index) {
 s32 PlayAreaRampedSound(s32 index, s32 volume, s32 frames) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return -1;
     }
@@ -849,7 +849,7 @@ s32 PlayAreaRampedSound(s32 index, s32 volume, s32 frames) {
 s32 PlayAreaLoopSound(s32 index) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return -1;
     }
@@ -859,7 +859,7 @@ s32 PlayAreaLoopSound(s32 index) {
 void StopAreaSound(s32 index, s32 frames) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return;
     }
@@ -869,7 +869,7 @@ void StopAreaSound(s32 index, s32 frames) {
 s32 MoveAreaSoundVolume(s32 index, s32 volume, s32 frames) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return -1;
     }
@@ -891,7 +891,7 @@ s32 PlayAreaSoundAt(s32 index, void *pos) {
     s32 slot;
     struct SoundPool *pool;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (IsKeepButtonSoundPlaying_inline()) {
         return -1;
     }
@@ -913,7 +913,7 @@ u16 gSoundTrackMask = 0xf;
 s32 PlayAreaLevelSound(s32 index, s32 level) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return -1;
     }
@@ -923,7 +923,7 @@ s32 PlayAreaLevelSound(s32 index, s32 level) {
 s32 PlayAreaLoopSoundAt(s32 index, Vec3 *pos) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return -1;
     }
@@ -933,7 +933,7 @@ s32 PlayAreaLoopSoundAt(s32 index, Vec3 *pos) {
 s32 PlayAreaSoundIfNotPlaying(s32 index) {
     s32 seqArcNo;
 
-    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mUnk_01;
+    seqArcNo = gAreaSounds[gSoundWork.mAreaId].mSeqArcNo;
     if (seqArcNo == 0xff) {
         return -1;
     }

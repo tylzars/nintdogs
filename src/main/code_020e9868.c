@@ -148,7 +148,7 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
             break;
         case 0x30006:
             text = GetMessageTextById(gMessageFiles->mMessages[0],
-                                      data_02130fb0[gFieldControl->mUnlockItem->mUnk_02].mNameMessageId, NULL);
+                                      gFieldTable[gFieldControl->mUnlockItem->mUnk_02].mNameMessageId, NULL);
             break;
     }
     return text;

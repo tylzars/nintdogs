@@ -97,7 +97,7 @@ BOOL IsMoneyBelowStart(void) {
     BOOL below;
 
     below = FALSE;
-    if (gSaveData->mMainData->mOwnerStatus.mMoney < data_021314ec) {
+    if (gSaveData->mMainData->mOwnerStatus.mMoney < gStartMoney) {
         below = TRUE;
     }
     return below;
@@ -362,7 +362,7 @@ void AddTrainerPoints(s32 amount) {
         if (newLevel > level) {
             index = level + 1;
             if (index <= newLevel) {
-                key = &data_02131554[index];
+                key = &gUnlockItems[index];
                 unlock = &registry->mUnlocks[index];
                 do {
                     if (index < 0x14 && key->mKind != -1 && unlock->mSource == 0) {

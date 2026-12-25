@@ -15,22 +15,22 @@ struct PanelHandlers;
 
 struct AgPointScreen {
     /* 000 */ s32 mStateFrames;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
+    /* 004 */ s32 mOpeningTimeLimitOutTimer;
+    /* 008 */ s32 mTimeLimitShowTimer;
     /* 00c */ s32 mNextBg;
     /* 010 */ s32 mBgTimer;
     /* 014 */ s32 mBgShowTimer;
-    /* 018 */ struct NumberDisplay mUnk_18;
+    /* 018 */ struct NumberDisplay mFaultDigits;
     /* 040 */ struct NumberDisplay mTimeDigits;
-    /* 068 */ struct NumberDisplay mUnk_68;
-    /* 090 */ struct NumberDisplay mUnk_90;
-    /* 0b8 */ s32 mUnk_b8;
+    /* 068 */ struct NumberDisplay mTimeLimitDigits;
+    /* 090 */ struct NumberDisplay mOpeningTimeLimitDigits;
+    /* 0b8 */ s32 mFaultPoints;
     /* 0bc */ s32 mTimeHundredths;
-    /* 0c0 */ s32 mUnk_c0;
-    /* 0c4 */ struct CellSlide mUnk_c4;
-    /* 0e4 */ struct CellSlide mUnk_e4;
-    /* 104 */ struct CellSlide mUnk_104;
-    /* 124 */ struct CellSlide mUnk_124;
+    /* 0c0 */ s32 mTimeLimitHundredths;
+    /* 0c4 */ struct CellSlide mTopSlide;
+    /* 0e4 */ struct CellSlide mLeftSlide;
+    /* 104 */ struct CellSlide mOpeningTimeLimitInSlide;
+    /* 124 */ struct CellSlide mOpeningTimeLimitOutSlide;
     /* 144 */ u8 pad_144[0x40];
     /* 184 */ s32 mUnk_184;
 };
@@ -44,10 +44,10 @@ struct ScriptNextScreen {
 };
 
 extern struct PanelHandlers gAgPointHandlers;
-extern u16 data_0214736c[];
-extern u16 data_02147370[];
-extern u16 data_02147380[];
-extern u16 data_021473b0[];
+extern u16 gAgPointLeftSlideCells[];
+extern u16 gAgPointTimeLimitCells[];
+extern u16 gAgPointOpeningTimeLimitCells[];
+extern u16 gAgPointTopSlideCells[];
 
 void SetupAgPointClose(struct AgPointScreen *screen);
 void AdvanceAgPointOpen(struct AgPointScreen *frames);

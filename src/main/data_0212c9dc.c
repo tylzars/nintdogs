@@ -38,7 +38,7 @@
 #include "main/data_02131330.h"
 #include "main/data_02130384.h"
 
-const struct DogAnimData data_0212c9dc[615] = {
+const struct DogAnimData gDogAnimData[615] = {
     {"wait_a", 0, 0, 0, 0, {0, 0, 0, 0}, {0, 0, 0}},
     {"wait_b", 0, 0, 0, 0, {0, 0, 0, 0}, {&data_0212a588, &data_0212a610, &data_0212a9f0}},
     {"Lwait_b", 0, 0, 0, 0, {0, 0, 0, 0}, {&data_0212a588, &data_0212a610, &data_0212a9f0}},
@@ -182,7 +182,7 @@ const struct DogAnimData data_0212c9dc[615] = {
     {"LoteL_st_c", 1, 0, 0, 0, {0, 0, 0, 1}, {&data_02129634, &data_02129f34, 0}},
     {"oteR_c", 0, 0, 0, 0, {0, 0, 0, 1}, {0, 0, 0}},
     {"oteL_c", 0, 0, 0, 0, {0, 0, 0, 1}, {0, 0, 0}},
-    {"refuseU_b", 1, 1, 0, 0, {0, 1, 2, 1}, {&data_021297c0, &data_021294e4, 0}},
+    {"refuseU_b", 1, 1, 0, 0, {0, 1, 2, 1}, {&data_021297c0, &gRefuseUBSoundTrack1, 0}},
     {"LrefuseU_b", 1, 0, 0, 0, {0, 1, 2, 1}, {0, &data_02129670, 0}},
     {"refuseD_b", 1, 1, 0, 0, {0, 1, 2, 1}, {&data_02129574, &data_0212a70c, 0}},
     {"LrefuseD_b", 1, 0, 0, 0, {0, 1, 2, 1}, {&data_02129574, &data_0212a70c, 0}},

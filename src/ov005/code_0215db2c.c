@@ -117,7 +117,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
     moveTimer = dog->mCounters.mTouchMoveLevel;
     isFaceSet = FALSE;
     if (moveTimer > 0x3c) {
-        SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 2));
+        SetDogNextAnim(dog, 3, (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + 2));
         dog->mWinkKind = 4;
         mouthAnimId = dog->mNextAnimIds[2];
         switch (mouthAnimId) {

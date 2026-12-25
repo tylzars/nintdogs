@@ -175,7 +175,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             ownerStatus->mTimeStamp.mDay = date.mDay;
             ownerStatus->mTimeStamp.mMonth = date.mMonth;
             ownerStatus->mTimeStamp.mYear = date.mYear;
-            ownerStatus->mMoney = data_021314ec;
+            ownerStatus->mMoney = gStartMoney;
             startId = gStartInteriorId;
             ownerStatus->mInterior = startId;
             ownerStatus->mSelectedDisc = -1;

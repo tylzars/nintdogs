@@ -55,7 +55,7 @@ static inline s32 GetRecordSliderY(const struct RecordPlayer *player) {
 void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind) {
     struct RecordPlayer *player;
     s32 cellIndex;
-    enum { func_02117310_enum } knobCell;
+    enum { SLIDER_KNOB_CELL_UNUSED } knobCell;
     struct CellLayout *cellLayout;
     struct LayoutImageSize *knobImage;
     struct CellLayout *minLayout;
@@ -65,8 +65,8 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     struct LayoutImageSize *maxImage;
     struct LayoutCell *minCells;
     struct LayoutCell *maxCells;
-    enum { func_02117310_enum2 } minCell;
-    enum { func_02117310_enum3 } maxCell;
+    enum { SLIDER_MIN_CELL_UNUSED } minCell;
+    enum { SLIDER_MAX_CELL_UNUSED } maxCell;
     s32 maxHeight;
     s32 soundPos;
     u16 armAngle;
@@ -183,8 +183,8 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     player->mIsButtonLocked = FALSE;
     player->mBlinkFrames = 0;
     player->mIsSoundPaused = FALSE;
-    player->mArmTipX = data_021317a8.mX - data_021317ac.mArmCenterX;
-    player->mArmTipY = data_021317a8.mY - data_021317ac.mArmCenterY;
+    player->mArmTipX = gRecordArmTip.mX - gRecordPivots.mArmCenterX;
+    player->mArmTipY = gRecordArmTip.mY - gRecordPivots.mArmCenterY;
     if (item->mStatus.mKind != 0x64) {
         return;
     }

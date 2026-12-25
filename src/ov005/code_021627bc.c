@@ -228,7 +228,7 @@ struct Bath *InitBath(s32 *heap) {
     texAnim = gBath->mSteamModel->mNsbtaAnims;
     SetMatAnim(texAnim, gBath->mSteamNsbta);
     texAnim->mPlayMode.mPlayMode = 0;
-    texAnim->mPlayMode.mUnk_08 = 0x1000;
+    texAnim->mPlayMode.mSpeed = 0x1000;
     SetDebugMonitorCallback(0xb, (void (*)()) GetBathRootNode);
     return gBath;
 }

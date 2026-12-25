@@ -44,7 +44,7 @@ struct OwnerInfoScene {
     /* 0054 */ struct TouchButton mButton;
     /* 0090 */ struct NumberDisplay mBirthMonthText;
     /* 00b8 */ struct NumberDisplay mBirthDayText;
-    /* 00e0 */ struct NumberDisplay mUnk_e0;
+    /* 00e0 */ struct NumberDisplay mTrainerPointsText;
     /* 0108 */ s32 mButtonShiftY[4];
     /* 0118 */ s32 mIconShiftX;
     /* 011c */ s32 mIconShiftY;

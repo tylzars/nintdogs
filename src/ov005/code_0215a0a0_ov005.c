@@ -221,7 +221,7 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
         dog->mWinkKind = 2;
         dog->mLookTargetPos = dog->mFaceTargetPos;
         SetDogNextAnim(dog, 2, 4);
-        SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 2));
+        SetDogNextAnim(dog, 3, (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + 2));
     } else {
         dog->mWinkKind = 0;
         dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;

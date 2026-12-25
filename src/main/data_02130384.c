@@ -37,7 +37,7 @@
 #include "main/data_021294e4.h"
 #include "main/data_02131330.h"
 
-const struct DogBreedInfo data_02130384[25] = {{"Bgl_a", "Beagle", 3},
+const struct DogBreedInfo gDogBreedInfo[25] = {{"Bgl_a", "Beagle", 3},
                                                {"Mdf_a", "Dachshund", 3},
                                                {"Chi_a", "Chihuahua", 4},
                                                {"Lab_a", "Labrador", 3},

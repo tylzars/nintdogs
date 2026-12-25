@@ -171,7 +171,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     }
     InitNumberDisplay(&scene->mBirthMonthText, 2, 0x2d, 0x16, 2, scene->mProfile.mBirthMonth, 1, 0);
     InitNumberDisplay(&scene->mBirthDayText, 2, 0x2d, 0x19, 2, scene->mProfile.mBirthDay, 1, 0);
-    InitNumberDisplay(&scene->mUnk_e0, 2, 0x21, 0x1b, 5, scene->mProfile.mTrainerPoints, 1, 0);
+    InitNumberDisplay(&scene->mTrainerPointsText, 2, 0x21, 0x1b, 5, scene->mProfile.mTrainerPoints, 1, 0);
     {
         u8 rectPairs[4][2] = {{0, 0}, {2, 0x3c}, {1, 0x3d}, {3, 0x3e}};
 
@@ -289,14 +289,14 @@ static inline s32 IsPointInOwnerInfoRect(RectTableEntry *rects, s32 rectIndex, u
 }
 
 static inline s32 SubtractOwnerInfoFx32(s32 value, s32 amount) {
-    enum { func_0211e344_enum } result = value;
+    enum { OWNER_INFO_DIFFERENCE_UNUSED } result = value;
 
     result -= amount;
     return result;
 }
 
 static inline s32 AddOwnerInfoFx32(s32 value, s32 amount) {
-    enum { func_0211e344_enum2 } result = value;
+    enum { OWNER_INFO_SUM_UNUSED } result = value;
 
     result += amount;
     return result;

@@ -68,7 +68,7 @@ static inline void SetShowerWaterAlpha(struct ItemObject *item, s32 alpha) {
 static inline void InitShowerNsbtaAnim(struct MatAnim *anim, struct NNSG3dResFileHeader *animFile) {
     SetMatAnim(anim, animFile);
     anim->mPlayMode.mPlayMode = 0;
-    anim->mPlayMode.mUnk_08 = 0x1000;
+    anim->mPlayMode.mSpeed = 0x1000;
 }
 
 void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {

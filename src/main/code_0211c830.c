@@ -131,7 +131,7 @@ s32 LoadRoad(void *heap, s32 area) {
     CreateModelNsbtaAnims(gRoad->mRoadObject, heap, 1);
     roadAnim = gRoad->mRoadObject->mNsbtaAnims;
     SetMatAnim(roadAnim, LoadFirstFileEntry(heap, "/Field/RD_road_a.nsbta"));
-    roadAnim->mPlayMode.mUnk_08 = 0;
+    roadAnim->mPlayMode.mSpeed = 0;
     roadAnim->mPlayMode.mPlayMode = 0;
     gRoad->mVrObject = CreateModelObject(heap, 0x88, vrModel);
     AddChildNode(&gRoad->mRootNode, &gRoad->mVrObject->mNode);
@@ -158,7 +158,7 @@ s32 LoadRoad(void *heap, s32 area) {
                         CreateModelNsbmaAnims(gRoad->mScenery[row][model].mObjects[slotIndex], heap, 1);
                         materialAnim = gRoad->mScenery[row][model].mObjects[slotIndex]->mNsbmaAnims;
                         SetMatAnim(materialAnim, anims[row][model]);
-                        materialAnim->mPlayMode.mUnk_08 = 0;
+                        materialAnim->mPlayMode.mSpeed = 0;
                         materialAnim->mPlayMode.mPlayMode = 0;
                         if (ComputeTimeOfDay(1) == 1) {
                             materialAnim->mPlayMode.mFrameIndex = 0;
@@ -180,7 +180,7 @@ s32 LoadRoad(void *heap, s32 area) {
         gRoad->mScrolls = 0;
     }
     gRoad->mScrollSpeed = 0;
-    gRoad->mRoadObject->mNsbtaAnims->mPlayMode.mUnk_08 = gRoad->mScrollSpeed;
+    gRoad->mRoadObject->mNsbtaAnims->mPlayMode.mSpeed = gRoad->mScrollSpeed;
     gRoad->mCounting = 1;
     gRoad->mEffectEmitter = NULL;
     gRoad->mEmitter49 = NULL;
@@ -639,7 +639,7 @@ void SetRoadScrollSpeed(s32 dogSpeedX) {
 
     gRoad->mScrollSpeed = MUL_FIXED12_ROUNDED(dogSpeedX, 0xa000);
     road = gRoad;
-    road->mRoadObject->mNsbtaAnims->mPlayMode.mUnk_08 = road->mScrollSpeed;
+    road->mRoadObject->mNsbtaAnims->mPlayMode.mSpeed = road->mScrollSpeed;
 }
 
 // Fraction of one step walked so far; a full step starts over.

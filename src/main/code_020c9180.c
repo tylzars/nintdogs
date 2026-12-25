@@ -67,20 +67,20 @@ void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
         NNS_G3dRenderObjAddAnmObj(anim->mRenderObj, anim->mAnmObj);
         frames = GetAnmFrameCount(anim->mAnmObj->mResAnm);
         anim->mFrameState.mPlayMode = 0;
-        anim->mFrameState.mUnk_01 = 0;
-        anim->mFrameState.mUnk_02 = 0;
+        anim->mFrameState.mEndFlags = 0;
+        anim->mFrameState.mStartFrame = 0;
         anim->mFrameState.mFrameCount = frames >> 0xc;
         anim->mFrameState.mUnk_06 = 0;
-        anim->mFrameState.mUnk_08 = 0x1000;
+        anim->mFrameState.mSpeed = 0x1000;
         anim->mFrameState.mFrameIndex = 0;
         return;
     }
     anim->mFrameState.mPlayMode = 0;
-    anim->mFrameState.mUnk_01 = 0;
-    anim->mFrameState.mUnk_02 = 0;
+    anim->mFrameState.mEndFlags = 0;
+    anim->mFrameState.mStartFrame = 0;
     anim->mFrameState.mFrameCount = 0;
     anim->mFrameState.mUnk_06 = 0;
-    anim->mFrameState.mUnk_08 = 0x1000;
+    anim->mFrameState.mSpeed = 0x1000;
     anim->mFrameState.mFrameIndex = 0;
 }
 
@@ -102,11 +102,11 @@ static inline NNSG3dAnmObj *AllocMatAnmObj(NNSFndHeapHandle heap, NNSG3dRenderOb
 static inline void InitMatAnim(struct MatAnim *anim, s32 kind, NNSG3dRenderObj *renderObj, NNSG3dAnmObj *anmObj,
                                NNSG3dResTex *tex) {
     anim->mPlayMode.mPlayMode = 0;
-    anim->mPlayMode.mUnk_01 = 0;
-    anim->mPlayMode.mUnk_02 = 0;
+    anim->mPlayMode.mEndFlags = 0;
+    anim->mPlayMode.mStartFrame = 0;
     anim->mPlayMode.mFrameCount = 0;
     anim->mPlayMode.mUnk_06 = 0;
-    anim->mPlayMode.mUnk_08 = 0x1000;
+    anim->mPlayMode.mSpeed = 0x1000;
     anim->mPlayMode.mFrameIndex = 0;
     anim->mKind = kind;
     anim->mUnk_12 = 0;
@@ -143,11 +143,11 @@ struct MatAnim *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderO
 
 static inline void ResetMatAnim(struct MatAnim *anim, s32 frames) {
     anim->mPlayMode.mPlayMode = 0;
-    anim->mPlayMode.mUnk_01 = 0;
-    anim->mPlayMode.mUnk_02 = 0;
+    anim->mPlayMode.mEndFlags = 0;
+    anim->mPlayMode.mStartFrame = 0;
     anim->mPlayMode.mFrameCount = frames >> 0xc;
     anim->mPlayMode.mUnk_06 = 0;
-    anim->mPlayMode.mUnk_08 = 0x1000;
+    anim->mPlayMode.mSpeed = 0x1000;
     anim->mPlayMode.mFrameIndex = 0;
 }
 

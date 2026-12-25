@@ -17,7 +17,7 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
-const struct DogAccessory data_02132514[64] = {
+const struct DogAccessory gDogAccessories[64] = {
     {0,
      1,
      11,
@@ -663,7 +663,7 @@ const struct DogAccessory data_02132514[64] = {
      {"Wig_b", "Wig_b", "Wig_b"}},
 };
 
-const struct DogScaleTable data_02132260[5] = {
+const struct DogScaleTable gDogScaleTables[5] = {
     {{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
       {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0},
       {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},

@@ -229,7 +229,7 @@ void UpdateDogAcceLoad(void) {
             gDogAcce->mLoadStep = DOG_ACCE_LOAD_ARCHIVE;
             manager = gDogAcce;
             nextFile = &manager->mArcFiles[i];
-            accessory = &data_02132514[manager->mRequests[i].mKind];
+            accessory = &gDogAccessories[manager->mRequests[i].mKind];
             nextFile->mUnk_48 = (s32) accessory->mArcNames[manager->mRequests[i].mVariant];
             snprintf(narcPath, 0x40, gDogAcceNarcPathFormat, nextFile->mUnk_48);
             if (FS_OpenFile(&nextFile->mUnk_00, narcPath)) {

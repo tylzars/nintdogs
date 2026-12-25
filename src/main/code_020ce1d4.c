@@ -132,7 +132,7 @@ s32 AddItemAndUnlock(struct ProfileId *sender, u8 *mac, u16 itemId, s32 source) 
 
     added = FALSE;
     for (i = 0; i < 0x14; i++) {
-        item = &data_02131554[i];
+        item = &gUnlockItems[i];
         entry = &gSaveData->mMainData->mUnlocks[i];
         if (item->mKind == 4 && item->mItemId == (s16) itemId && entry->mSource == 0) {
             added = TRUE;
@@ -172,7 +172,7 @@ s32 AddSenderKindUnlock(struct ProfileId *sender, u8 *mac, s32 senderKind, s32 s
     }
     if (itemId != 0xffff) {
         for (i = 0; i < 0x14; i++) {
-            item = &data_02131554[i];
+            item = &gUnlockItems[i];
             entry = &gSaveData->mMainData->mUnlocks[i];
             if (item->mKind == 3 && item->mItemId == (s16) itemId && entry->mSource == 0) {
                 added = TRUE;
@@ -211,7 +211,7 @@ const struct ItemKey *GetUnlockItem(struct UnlockEntry *entry) {
     index = entry->mItemIndex;
     item = NULL;
     if (index >= 0) {
-        item = &data_02131554[index];
+        item = &gUnlockItems[index];
     }
     return item;
 }

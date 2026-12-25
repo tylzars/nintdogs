@@ -258,7 +258,7 @@ void UpdateDogViewer(void) {
             RequestDogModelRelease(loader);
         } else {
             breed = gDogViewer->mDog.mBreed;
-            breedInfo = &data_02130384[breed];
+            breedInfo = &gDogBreedInfo[breed];
             if (gDogViewer->mDog.mVariant < breedInfo->mVariantCount - 1) {
                 gDogViewer->mDog.mVariant++;
             } else {
@@ -310,7 +310,7 @@ void UpdateDogViewer(void) {
             }
         }
         breedIndex = gDogViewer->mDogLoader->mBreed;
-        angle = &data_0213aa1c[breedIndex].mUnk_16[gDogViewer->mTailAngleRow][gDogViewer->mTailJointIndex];
+        angle = &gDogBreedParams[breedIndex].mTailAngles[gDogViewer->mTailAngleRow][gDogViewer->mTailJointIndex];
         if ((u16) (gKeyState.mRepeat & 1) != 0) {
             (*angle)++;
         } else if ((u16) (gKeyState.mRepeat & 2) != 0) {
@@ -336,7 +336,7 @@ void UpdateDogViewer(void) {
         }
     }
     if (loader->mModelObject != NULL && prevAnim != gDogViewer->mAnimIndex) {
-        animInfo = &data_0212c9dc[gDogViewer->mAnimIndex];
+        animInfo = &gDogAnimData[gDogViewer->mAnimIndex];
         if (animInfo->mIsInArchive == 0) {
             RequestDogAnim(gDogViewer->mDogLoader, 0, gDogViewer->mAnimIndex);
         } else {

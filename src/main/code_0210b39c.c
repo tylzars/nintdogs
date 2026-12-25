@@ -193,9 +193,9 @@ void EnterWindUpToyState(struct ItemObject *object) {
         case 2:
             toy = object->mWork;
             toy->mNejiAnim->mFrameIndex = 0;
-            toy->mNejiAnim->mUnk_08 = 0;
+            toy->mNejiAnim->mSpeed = 0;
             toy->mWalkAnim->mFrameIndex = 0;
-            toy->mWalkAnim->mUnk_08 = 0;
+            toy->mWalkAnim->mSpeed = 0;
             ShowItem(object);
             toy->mEaseFromStartPos = FALSE;
             return;

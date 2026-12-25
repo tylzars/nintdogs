@@ -382,45 +382,45 @@ void AdvanceAnimFrame(struct AnimFrameState *anim) {
     s32 end;
     s32 startFrame;
     s32 endFrame;
-    start = anim->mUnk_02;
+    start = anim->mStartFrame;
     end = anim->mFrameCount;
-    anim->mUnk_01 = 0;
+    anim->mEndFlags = 0;
     startFrame = start << 0xc;
     endFrame = end << 0xc;
-    anim->mFrameIndex += anim->mUnk_08;
+    anim->mFrameIndex += anim->mSpeed;
     switch (anim->mPlayMode) {
         case 1:
             if (anim->mFrameIndex < startFrame) {
                 anim->mFrameIndex = startFrame;
-                anim->mUnk_08 = 0;
-                anim->mUnk_01 |= 1;
+                anim->mSpeed = 0;
+                anim->mEndFlags |= 1;
             }
             if (anim->mFrameIndex >= endFrame) {
                 anim->mFrameIndex = endFrame - 1;
-                anim->mUnk_08 = 0;
-                anim->mUnk_01 |= 1;
+                anim->mSpeed = 0;
+                anim->mEndFlags |= 1;
             }
             break;
         case 0:
             if (anim->mFrameIndex < startFrame) {
                 anim->mFrameIndex += endFrame;
-                anim->mUnk_01 |= 2;
+                anim->mEndFlags |= 2;
             }
             if (anim->mFrameIndex >= endFrame) {
                 anim->mFrameIndex -= endFrame;
-                anim->mUnk_01 |= 2;
+                anim->mEndFlags |= 2;
             }
             break;
         case 2:
             if (anim->mFrameIndex < startFrame) {
                 anim->mFrameIndex = startFrame;
-                anim->mUnk_08 = 0;
-                anim->mUnk_01 |= 1;
+                anim->mSpeed = 0;
+                anim->mEndFlags |= 1;
             }
             if (anim->mFrameIndex >= endFrame) {
                 anim->mFrameIndex = startFrame;
-                anim->mUnk_08 = 0;
-                anim->mUnk_01 |= 1;
+                anim->mSpeed = 0;
+                anim->mEndFlags |= 1;
             }
             break;
     }
@@ -449,11 +449,11 @@ static inline void InitNsbcaAnim(struct NsbcaAnim *anim, NNSG3dRenderObj *render
     anim->mRenderObj = renderObj;
     anim->mAnmObj = anmObj;
     anim->mFrameState.mPlayMode = 0;
-    anim->mFrameState.mUnk_01 = 0;
-    anim->mFrameState.mUnk_02 = 0;
+    anim->mFrameState.mEndFlags = 0;
+    anim->mFrameState.mStartFrame = 0;
     anim->mFrameState.mFrameCount = 0;
     anim->mFrameState.mUnk_06 = 0;
-    anim->mFrameState.mUnk_08 = 0x1000;
+    anim->mFrameState.mSpeed = 0x1000;
     anim->mFrameState.mFrameIndex = 0;
 }
 

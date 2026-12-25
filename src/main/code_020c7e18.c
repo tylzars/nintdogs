@@ -56,7 +56,7 @@ void InitDogAnmFileIds(void) {
     }
     for (animId = 0; animId < 0x267; animId++) {
         fileId = &gDogAnmFileIds[animId];
-        entry = &data_0212c9dc[animId];
+        entry = &gDogAnimData[animId];
         if (entry->mIsInArchive == 0) {
             snprintf(path, 0x80, "/Dog/Anm/Load/%s.nsbca", entry->mFileName);
             ConvertPathToFileID(fileId, path);

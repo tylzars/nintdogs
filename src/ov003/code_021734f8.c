@@ -459,7 +459,7 @@ void UpdateDogSubPoseWaitState(struct DogObject *dog, s32 subPose, s32 fallbackS
         SetDogNextAnim(dog, 2, 1);
     }
     if (dog->mAction == 4) {
-        SetDogNextAnim(dog, 3, (s16) (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11 + 8));
+        SetDogNextAnim(dog, 3, (s16) (gDogBreedParams[dog->mSaveData->mBreed].mEarType + 8));
         SetDogNextAnim(dog, 2, 0);
     }
     if (dog->mCounters.mAfterCondition5Timer != 0 && (dog->mAction == 1 || IsDogDoingTrick(dog, 1) != 0)) {
@@ -3073,7 +3073,7 @@ void UpdateDogState935(struct DogObject *dog) {
     UpdateDogState932To935(dog);
 }
 
-enum func_ov003_021747b4_enum { func_ov003_021747b4_enum_0 };
+enum DogAnchorOffset { DOG_ANCHOR_OFFSET_UNUSED };
 
 static inline void EndDogState936To938_inline(struct DogObject *dog) {
     Vec3 cameraRight;
@@ -3111,8 +3111,8 @@ BOOL UpdateDogState936To938(struct DogObject *dog) {
     s32 flatLength;
     Vec3 *pullDir;
     s32 pull;
-    enum func_ov003_021747b4_enum offsetZ;
-    enum func_ov003_021747b4_enum offsetSq;
+    enum DogAnchorOffset offsetZ;
+    enum DogAnchorOffset offsetSq;
 
     isSidePositive = FALSE;
     isSideNegative = FALSE;

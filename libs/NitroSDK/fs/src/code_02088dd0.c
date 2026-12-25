@@ -141,7 +141,7 @@ void LoadAreaSound(s32 areaId) {
     void *heap;
     NNSSndHeap *subHeap;
 
-    groupNo = gAreaSounds[areaId].mUnk_00;
+    groupNo = gAreaSounds[areaId].mGroupNo;
     areaBit = 1 << areaId;
     heap = gSoundWork.mHeap;
     subHeap = gSoundWork.mSubHeap;

@@ -62,8 +62,8 @@ static inline s32 IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32 
     s32 cosine = FX_SinCosTable_[entry + 1];
     s32 tipY = player->mArmTipY;
     s32 tipX = player->mArmTipX;
-    s32 pivotX = (data_021317ac.mArmCenterX - gRecordBgOffsets.mArmX) << 12;
-    s32 pivotY = (data_021317ac.mArmCenterY - gRecordBgOffsets.mArmY) << 12;
+    s32 pivotX = (gRecordPivots.mArmCenterX - gRecordBgOffsets.mArmX) << 12;
+    s32 pivotY = (gRecordPivots.mArmCenterY - gRecordBgOffsets.mArmY) << 12;
     s32 deltaX = cosine * tipX - sine * tipY + pivotX - x;
     s32 deltaY = sine * tipX + cosine * tipY + pivotY - y;
 
@@ -73,8 +73,8 @@ static inline s32 IsTouchOnRecordArm(struct ItemObject *item, s32 x, s32 y, s32 
 }
 
 static inline s32 IsTouchOnRecordDisc(s32 x, s32 y, s32 *centerX, s32 *centerY) {
-    s32 pivotX = (data_021317ac.mDiscCenterX - gRecordBgOffsets.mDiscX) << 12;
-    s32 pivotY = (data_021317ac.mDiscCenterY - gRecordBgOffsets.mDiscY) << 12;
+    s32 pivotX = (gRecordPivots.mDiscCenterX - gRecordBgOffsets.mDiscX) << 12;
+    s32 pivotY = (gRecordPivots.mDiscCenterY - gRecordBgOffsets.mDiscY) << 12;
     s32 deltaX = pivotX - x;
     s32 deltaY = pivotY - y;
     s32 distanceSquared = MUL_FIXED12_ROUNDED_S64(deltaX, deltaX) + MUL_FIXED12_ROUNDED_S64(deltaY, deltaY);

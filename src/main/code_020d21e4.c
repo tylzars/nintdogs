@@ -409,7 +409,7 @@ void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed) {
     dog->mBreed = breed;
     random = *seed * 0x10dcd + 1;
     *seed = random;
-    dog->mVariant = ComputeSeedRandom(random, ((struct DogBreedInfo *) data_02130384)[breed].mVariantCount);
+    dog->mVariant = ComputeSeedRandom(random, ((struct DogBreedInfo *) gDogBreedInfo)[breed].mVariantCount);
     bitRandom = *seed * 0x10dcd + 1;
     *seed = bitRandom;
     dog->mSex = (u32) (bitRandom << 0x10) >> 0x1f;

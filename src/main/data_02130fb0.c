@@ -37,7 +37,7 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "sound_archive_open_and_lookup.h"
 
-const struct FieldTableEntry data_02130fb0[32] = {
+const struct FieldTableEntry gFieldTable[32] = {
     {0x5aa, "Fld_Room1", "Fld_Room1_vr", "Fld_Room1", 0, 0x13000, 0, 0, 0},
     {0x5ab, "Fld_Room2", "Fld_Room2_vr", "Fld_Room2", 0, 0x13000, 0, 0, 0},
     {0x5ac, "Fld_Room3", "Fld_Room3_vr", "Fld_Room3", 0, 0x13000, 0, 0, 0},

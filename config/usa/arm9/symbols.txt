@@ -5969,7 +5969,7 @@ gFrmHeapAllocatorFuncs kind:data(any) addr:0x021292fc
 gExpHeapAllocatorFuncs kind:data(any) addr:0x02129304
 gScanDataSignature kind:data(any) addr:0x0212930c
 gFileCommandHandlers kind:data(any) addr:0x02129310
-data_02129334 kind:data(any) addr:0x02129334
+fsi_def_digest_key kind:data(any) addr:0x02129334
 gKeepSoundAreaMask kind:data(any) addr:0x02129374
 gDogAnimVolumes kind:data(any) addr:0x02129378
 gDogSoundSets kind:data(any) addr:0x0212938c
@@ -5982,7 +5982,7 @@ data_02129426 kind:data(any) addr:0x02129426
 data_02129427 kind:data(any) addr:0x02129427
 data_02129428 kind:data(any) addr:0x02129428
 data_02129429 kind:data(any) addr:0x02129429
-data_021294e4 kind:data(any) addr:0x021294e4
+gRefuseUBSoundTrack1 kind:data(any) addr:0x021294e4
 data_021294f0 kind:data(any) addr:0x021294f0
 data_021294fc kind:data(any) addr:0x021294fc
 data_02129508 kind:data(any) addr:0x02129508
@@ -6436,8 +6436,8 @@ gWirelessTurnPatterns kind:data(any) addr:0x0212c5b8
 gBlockParentParam kind:data(any) addr:0x0212c5c8
 gVolumeDecibelTable kind:data(any) addr:0x0212c608
 VolumeTable kind:data(any) addr:0x0212c708
-data_0212c9dc kind:data(any) addr:0x0212c9dc
-data_02130384 kind:data(any) addr:0x02130384
+gDogAnimData kind:data(any) addr:0x0212c9dc
+gDogBreedInfo kind:data(any) addr:0x02130384
 gItemModelNames kind:data(any) addr:0x021304b0
 gCharFrameCounts kind:data(any) addr:0x02130da4
 gPivotElementIndices kind:data(any) addr:0x02130dbc
@@ -6452,7 +6452,7 @@ gSingleChoicePosX kind:data(any) addr:0x02130fa0
 gSingleChoicePosY kind:data(any) addr:0x02130fa4
 gChoicePosX kind:data(any) addr:0x02130fa8
 gChoicePosY kind:data(any) addr:0x02130fac
-data_02130fb0 kind:data(any) addr:0x02130fb0
+gFieldTable kind:data(any) addr:0x02130fb0
 gKennelDogs kind:data(any) addr:0x02131330
 gNpcDogs kind:data(any) addr:0x02131354
 gStartBreedCount kind:data(any) addr:0x021314d4
@@ -6461,11 +6461,11 @@ gStartOwnedInteriorCount kind:data(any) addr:0x021314dc
 gStartInteriorId kind:data(any) addr:0x021314e0
 gSenderKind2UnlockItemId kind:data(any) addr:0x021314e4
 gSenderKind1UnlockItemId kind:data(any) addr:0x021314e8
-data_021314ec kind:data(any) addr:0x021314ec
+gStartMoney kind:data(any) addr:0x021314ec
 gStartOwnedInteriorIds kind:data(any) addr:0x021314f0
 gStartBreedIds kind:data(any) addr:0x021314f8
 gUnlockPointThresholds kind:data(any) addr:0x02131504
-data_02131554 kind:data(any) addr:0x02131554
+gUnlockItems kind:data(any) addr:0x02131554
 gCompePlacePoints kind:data(any) addr:0x021315a4
 gAgilityPrizes kind:data(any) addr:0x021315ac
 gDiscDogPrizes kind:data(any) addr:0x021315c0
@@ -6491,8 +6491,8 @@ gLightVectorSets kind:data(any) addr:0x021316d8
 gTimeOfDayLightColors kind:data(any) addr:0x021316fc
 gDogAcceHeapTags kind:data(any) addr:0x02131744
 gBreedDogAcceVariants kind:data(any) addr:0x02131750
-data_021317a8 kind:data(any) addr:0x021317a8
-data_021317ac kind:data(any) addr:0x021317ac
+gRecordArmTip kind:data(any) addr:0x021317a8
+gRecordPivots kind:data(any) addr:0x021317ac
 gRecordBgOffsets kind:data(any) addr:0x021317b4
 gRecordDiscColors kind:data(any) addr:0x021317bc
 gMBoxHandleNodeName kind:data(any) addr:0x021317dc
@@ -6563,8 +6563,8 @@ gItemPickCount kind:data(any) addr:0x02131ad8
 gItemPickTotals kind:data(any) addr:0x02131b24
 gItemPickEntries kind:data(any) addr:0x02131b48
 data_02131b49 kind:data(any) addr:0x02131b49
-data_02132260 kind:data(any) addr:0x02132260
-data_02132514 kind:data(any) addr:0x02132514
+gDogScaleTables kind:data(any) addr:0x02132260
+gDogAccessories kind:data(any) addr:0x02132514
 @1539 kind:data(any) addr:0x02134f20 local
 @1583 kind:data(any) addr:0x02134f2c local
 @1584 kind:data(any) addr:0x02134f38 local
@@ -6574,7 +6574,7 @@ gFrameCallbacks kind:data(any) addr:0x02134f5c
 gDefaultHeapTagName kind:data(any) addr:0x02134f6c
 gNoneTagName kind:data(any) addr:0x02134f78
 gEaseFunctions kind:data(any) addr:0x02134f84
-data_02134fa8 kind:data(any) addr:0x02134fa8
+gTrickLearnCounts kind:data(any) addr:0x02134fa8
 gDogTopDriftStatRanges kind:data(any) addr:0x02134fc4
 gDogScoreThresholds kind:data(any) addr:0x02135014
 gDogTraitRanges kind:data(any) addr:0x021350a4
@@ -6687,7 +6687,7 @@ gTrick11Variants kind:data(any) addr:0x02138dcc
 gTrick35Variants kind:data(any) addr:0x02138e14
 gTrick2Variants kind:data(any) addr:0x02138e70
 gDogTrickVariantTables kind:data(any) addr:0x02138ed4
-data_02139014 kind:data(any) addr:0x02139014
+gDogReactionWeights kind:data(any) addr:0x02139014
 gDogKindRelations kind:data(any) addr:0x02139044
 gDogPairReactions kind:data(any) addr:0x021390a8
 gDogBreedRelations kind:data(any) addr:0x0213942c
@@ -6768,7 +6768,7 @@ gDogPoseToSubPoseStates kind:data(any) addr:0x0213a36c
 gDogLookModeBlends kind:data(any) addr:0x0213a47c
 gDogSubPoseToSubPoseStates kind:data(any) addr:0x0213a60c
 gDogLayer1Anims kind:data(any) addr:0x0213a7d0
-data_0213aa1c kind:data(any) addr:0x0213aa1c
+gDogBreedParams kind:data(any) addr:0x0213aa1c
 data_0213aa24 kind:data(any) addr:0x0213aa24
 data_0213aa28 kind:data(any) addr:0x0213aa28
 data_0213aa2d kind:data(any) addr:0x0213aa2d
@@ -6890,7 +6890,7 @@ gCenterNote kind:data(any) addr:0x0213cebc
 gMusicBoxNames kind:data(any) addr:0x0213cf14
 @5681 kind:data(any) addr:0x0213cf28 local
 @5348 kind:data(any) addr:0x0213cf38 local
-data_0213cf48 kind:data(any) addr:0x0213cf48
+gItemSoundKinds kind:data(any) addr:0x0213cf48
 gVoiceGroupSize kind:data(any) addr:0x0213d16c
 gVoiceResultMask kind:data(any) addr:0x0213d170
 gLessonVoiceMask kind:data(any) addr:0x0213d174
@@ -9487,10 +9487,10 @@ gDsPointHandlers kind:data(any) addr:0x021470dc
 @4401 kind:data(any) addr:0x0214721c local
 @4402 kind:data(any) addr:0x02147230 local
 @4403 kind:data(any) addr:0x02147248 local
-data_02147260 kind:data(any) addr:0x02147260
-data_0214726c kind:data(any) addr:0x0214726c
-data_02147278 kind:data(any) addr:0x02147278
-data_02147284 kind:data(any) addr:0x02147284
+gDsJudgeThirdSlideCells kind:data(any) addr:0x02147260
+gDsJudgeFirstSlideCells kind:data(any) addr:0x0214726c
+gDsJudgeSecondSlideCells kind:data(any) addr:0x02147278
+gDsJudgeScoreSlideCells kind:data(any) addr:0x02147284
 gDsJudgeHandlers kind:data(any) addr:0x02147294
 @4389 kind:data(any) addr:0x021472b4 local
 @4390 kind:data(any) addr:0x021472c4 local
@@ -9501,11 +9501,11 @@ gAgCountHandlers kind:data(any) addr:0x02147300
 @4324 kind:data(any) addr:0x02147330 local
 @4325 kind:data(any) addr:0x02147340 local
 @4326 kind:data(any) addr:0x02147358 local
-data_0214736c kind:data(any) addr:0x0214736c
-data_02147370 kind:data(any) addr:0x02147370
-data_02147380 kind:data(any) addr:0x02147380
+gAgPointLeftSlideCells kind:data(any) addr:0x0214736c
+gAgPointTimeLimitCells kind:data(any) addr:0x02147370
+gAgPointOpeningTimeLimitCells kind:data(any) addr:0x02147380
 gAgPointHandlers kind:data(any) addr:0x02147390
-data_021473b0 kind:data(any) addr:0x021473b0
+gAgPointTopSlideCells kind:data(any) addr:0x021473b0
 @4297 kind:data(any) addr:0x021473d4 local
 @4298 kind:data(any) addr:0x021473e4 local
 @4299 kind:data(any) addr:0x021473f4 local

@@ -113,7 +113,7 @@ const struct AnimSoundTrack data_0212982c = {1, {{0x38, 0x1000}}};
 
 const struct AnimSoundTrack data_021297d8 = {1, {{0x2b, 0x1000}}};
 
-const struct AnimSoundTrack data_021294e4 = {1, {{0x47, 0x3e000}}};
+const struct AnimSoundTrack gRefuseUBSoundTrack1 = {1, {{0x47, 0x3e000}}};
 
 const struct AnimSoundTrack data_02129964 = {1, {{0x1b, 0x5000}}};
 

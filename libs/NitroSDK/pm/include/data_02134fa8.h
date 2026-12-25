@@ -5,7 +5,7 @@
 
 struct DogObject;
 
-extern u8 data_02134fa8[][5];
+extern u8 gTrickLearnCounts[][5];
 extern struct TopStatRange gDogTopDriftStatRanges[];
 extern s16 gDogScoreThresholds[][3][6];
 extern u8 gDogTraitRanges[4][2][22];

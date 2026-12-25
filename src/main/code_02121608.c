@@ -97,7 +97,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
     s32 cellNumber;
     s32 rowKind;
     s32 nextRow;
-    enum { func_0212172c_enum } request;
+    enum { SAVED_CHOICE_UNUSED } request;
     struct DogContestRecord *entries[3];
     u16 digits[8];
 

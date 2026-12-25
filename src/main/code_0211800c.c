@@ -56,8 +56,8 @@ void InitMBoxItem(struct ItemObject *item, NNSFndHeapHandle heap) {
         work->mDrumAnim = GetMBoxAnimState(&item->mModelObject.mNsbcaAnims[2]);
         work->mHandleAnim->mFrameIndex = 0;
         work->mDrumAnim->mFrameIndex = 0;
-        work->mHandleAnim->mUnk_08 = 0;
-        work->mDrumAnim->mUnk_08 = 0;
+        work->mHandleAnim->mSpeed = 0;
+        work->mDrumAnim->mSpeed = 0;
         work->mHandleAngle = 0;
         work->mPrevHandleAngle = 0;
         work->mTouchAngle = 0;

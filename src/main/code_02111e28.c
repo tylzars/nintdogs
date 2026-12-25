@@ -28,7 +28,7 @@
 #include "main/code_0211a420.h"
 
 void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    struct Unk02111dac *work;
+    struct ItemPhysicsWork *work;
 
     InitItem(item, 0x3a);
     item->mEnterStateCallback = EnterTreatState;
@@ -36,7 +36,7 @@ void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRemoveCallback = NopRemoveTreat;
     item->mWork = HeapAlloc(heap, 4);
     work = item->mWork;
-    work->mUnk_00 = GetItemPhysicsParams(0x19);
+    work->mPhysicsParams = GetItemPhysicsParams(0x19);
     ApplyItemPhysicsParams(0x19, item);
     item->mStatus.mReactionOverride = 2;
 }

@@ -335,7 +335,7 @@ void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
     s32 courseLevel;
     char path[68];
 
-    mapInfo = &data_02130fb0[mapIndex];
+    mapInfo = &gFieldTable[mapIndex];
     setup = gFieldSetup;
     kind = setup->mMode;
     colName = mapInfo->mColName;

@@ -66,7 +66,7 @@ s32 StartRecordSound(s32 kind, s32 position, s32 volume) {
     s16 i;
     NNSSndSeqPlayer **noiseHandle;
 
-    soundKind = data_0213cf48[kind];
+    soundKind = gItemSoundKinds[kind];
     work = &gMusic;
     if (position < 0) {
         position = 0;
@@ -156,7 +156,7 @@ void UpdateRecordSound(void) {
     work = &gMusic;
     noiseHandle = &gMusic.mUnk_08;
     if (kind != -1) {
-        soundKind = data_0213cf48[kind];
+        soundKind = gItemSoundKinds[kind];
     }
     if (soundKind && soundKind->mSeqArcNo == 0x30) {
         if (work->mUnk_00) {
@@ -250,7 +250,7 @@ void SetRecordModulation(s32 penDelta) {
 s32 GetRecordLength(s32 kind) {
     const struct ItemSoundKind *soundKind;
 
-    soundKind = data_0213cf48[kind];
+    soundKind = gItemSoundKinds[kind];
     return soundKind ? soundKind->mRecordLength : -1;
 }
 
@@ -403,7 +403,7 @@ s32 ComputeSoundVolume(s32 kind, s32 soundIndex, s32 value) {
     enum SoundVolumeLevel { SOUND_VOLUME_SILENT } zero;
 
     zero = SOUND_VOLUME_SILENT;
-    scale = &data_0213cf48[kind]->mScales[soundIndex];
+    scale = &gItemSoundKinds[kind]->mScales[soundIndex];
     volume = zero;
     if (value > scale->mMinValue) {
         volume = scale->mVolumeBase + (value >> scale->mVolumeShift);
@@ -430,7 +430,7 @@ static inline s32 ClampValue_inline(s32 value, s32 min, s32 max) {
 s32 ComputeSoundPitch(s32 kind, s32 soundIndex, s32 value) {
     const struct SoundScale *scale;
 
-    scale = &data_0213cf48[kind]->mScales[soundIndex];
+    scale = &gItemSoundKinds[kind]->mScales[soundIndex];
     return ClampValue_inline(scale->mPitchBase + (value >> scale->mPitchShift), -0x8000, 0x7fff);
 }
 
@@ -521,7 +521,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
     FSFile pitchFile;
     enum { PITCH_PATH_NONE } pitchPath;
 
-    soundKind = data_0213cf48[kind];
+    soundKind = gItemSoundKinds[kind];
     itemWork = &gItemSoundWork;
     emitter->mKind = kind;
     itemWork->mItemKind = kind;
@@ -581,7 +581,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
             } else {
                 subHeap = gSoundWork.mSubHeap;
                 if (kind == 0x33 && IsVoiceRecorded() == 0 && gSoundWork.mUsePartnerVoice == 0) {
-                    soundKind = data_0213cf48[52];
+                    soundKind = gItemSoundKinds[52];
                 }
                 seqNo = soundKind->mSeqNo;
                 if (itemWork->mSetupKind == kind && itemWork->mPosPlayer != NULL) {
@@ -779,7 +779,7 @@ s32 PlayItemSoundLoop(struct SoundEmitter *emitter, s32 soundIndex) {
     s32 slot;
     s32 seqNo;
 
-    seqNo = data_0213cf48[emitter->mKind]->mSeqNo;
+    seqNo = gItemSoundKinds[emitter->mKind]->mSeqNo;
     if (IsKeepButtonSoundPlaying() != 0) {
         return -1;
     }
@@ -833,7 +833,7 @@ s32 PlayItemSoundLoopValue(struct SoundEmitter *emitter, s32 soundIndex, s32 val
     struct NNSSndSeqPlayer **musicHandle;
 
     slot = -1;
-    soundKind = data_0213cf48[emitter->mKind];
+    soundKind = gItemSoundKinds[emitter->mKind];
     seqNo = soundKind->mSeqNo;
     valueCopy = value;
     seqArcNo = soundKind->mSeqArcNo;
@@ -923,7 +923,7 @@ static inline s32 ComputeSoundPitch_inline(s32 kind, s32 soundIndex, s32 value) 
     const struct SoundScale *scale;
     s32 pitch;
 
-    scale = &(data_0213cf48[kind])->mScales[soundIndex];
+    scale = &(gItemSoundKinds[kind])->mScales[soundIndex];
     pitch = scale->mPitchBase + (value >> scale->mPitchShift);
     if (pitch > 0x7fff) {
         return 0x7fff;
@@ -958,13 +958,13 @@ void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos) {
     s16 i;
     NNSSndSeqPlayer **handle;
 
-    soundKind = data_0213cf48[emitter->mKind];
+    soundKind = gItemSoundKinds[emitter->mKind];
     if (pos != NULL) {
         gItemSoundWork.mPos = *pos;
     }
     if (soundKind != NULL && soundKind->mSeqArcNo != 0xff) {
-        nearDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_04;
-        farDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_05;
+        nearDistance = gAreaSounds[gSoundWork.mAreaId].mNearDistance;
+        farDistance = gAreaSounds[gSoundWork.mAreaId].mFarDistance;
         hasDistance = 0;
         UpdateHeldSound(emitter);
         for (i = 0; i < emitter->mPlayerCount; i++) {
@@ -1188,7 +1188,7 @@ void UpdateDogAnimSound(struct DogSoundEmitter *emitter, Vec3 *pos, s32 *animFra
     track = gSoundWork.mAnimTrackIndex;
     emitter->mVolumeIndex = volumeIndex;
     {
-        const struct DogAnimData *animData = &data_0212c9dc[(u16) emitter->mAnimDataIds[track]];
+        const struct DogAnimData *animData = &gDogAnimData[(u16) emitter->mAnimDataIds[track]];
 
         soundTrack = animData->mSoundTracks[track];
     }
@@ -1459,8 +1459,8 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
     s32 hasDistance;
     s32 state;
 
-    nearDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_04;
-    farDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_05;
+    nearDistance = gAreaSounds[gSoundWork.mAreaId].mNearDistance;
+    farDistance = gAreaSounds[gSoundWork.mAreaId].mFarDistance;
     hasDistance = 0;
     state = GetVoiceStatus();
     if (pos) {

@@ -193,7 +193,7 @@ void UpdateCollar(struct CollarObject *collar) {
 
     dog = GetLeadDogObject((s16) collar->mDogIndex);
     if (dog && GetDogCollarId(dog) == -1) {
-        accessory = data_02132514;
+        accessory = gDogAccessories;
         jointIndex = accessory->mJointIndex;
         breed = GetDogBreed(dog);
         dogScale = GetDogScale(dog);
@@ -216,7 +216,7 @@ void UpdateCollar(struct CollarObject *collar) {
             collar->mModelObject.mScale.y = dogScale;
             collar->mModelObject.mScale.z = dogScale;
         } else {
-            breedScale = &data_02132260[scaleTableIndex].mBreedScales[breed];
+            breedScale = &gDogScaleTables[scaleTableIndex].mBreedScales[breed];
             collar->mModelObject.mScale.x = MUL_FIXED12_ROUNDED(breedScale->mX, dogScale);
             collar->mModelObject.mScale.y = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
             collar->mModelObject.mScale.z = MUL_FIXED12_ROUNDED(breedScale->mZ, dogScale);

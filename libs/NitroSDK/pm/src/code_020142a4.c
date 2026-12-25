@@ -57,7 +57,7 @@ s32 PickDogFungOrUpSubAnim(struct DogObject *dog) {
 s32 GetDogBreedEarDragMode(struct DogObject *dog) {
     s32 earType;
 
-    earType = data_0213aa1c[dog->mSaveData->mBreed].mUnk_11;
+    earType = gDogBreedParams[dog->mSaveData->mBreed].mEarType;
     switch (earType) {
         case 0:
             return 3;
@@ -5263,7 +5263,7 @@ void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         Vec3 pointOffset1 = {0x1194, -500, 0};
         Vec3 pointOffset2 = {0, 1000, 0};
 
-        breedOffset = data_0213aa1c[dog->mSaveData->mBreed].mUnk_48;
+        breedOffset = gDogBreedParams[dog->mSaveData->mBreed].mMouthOffset;
         ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx);
         worldZ = worldMtx.mRows[3].z;
         worldY = worldMtx.mRows[3].y;
@@ -5397,11 +5397,12 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
             zAxis3.x = jointMtx->mRows[2].x;
             zAxis3.y = zAxis3Y;
             zAxis3.z = zAxis3Z;
-            boneLength = MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength, GetDogScale(dog));
+            boneLength =
+                MulFixedRounded_inline(gDogBreedParams[dog->mSaveData->mBreed].mEarBoneLength, GetDogScale(dog));
             ComputeMiddleJointPos(
                 &dog->mEarDragBendPoints[side], jointPos3.x, jointPos3.y, jointPos3.z, dog->mEarDragPoints[side].x,
                 dog->mEarDragPoints[side].y, dog->mEarDragPoints[side].z,
-                MulFixedRounded_inline(data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength, GetDogScale(dog)),
+                MulFixedRounded_inline(gDogBreedParams[dog->mSaveData->mBreed].mEarBoneLength, GetDogScale(dog)),
                 boneLength, yAxis3.x, yAxis3.y, yAxis3.z);
             VEC_Subtract(&dog->mEarDragBendPoints[side], &jointPos3, &boneDir);
             TryNormalizeVec3(&boneDir);
@@ -5429,7 +5430,7 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
     jointMtx->mRows[3].z = savedZ;
     MI_Copy48B(jointMtx, &dog->mEarJointMtxs[side]);
     breed = dog->mSaveData->mBreed;
-    dragLayout = data_0213aa1c[breed].mUnk_11;
+    dragLayout = gDogBreedParams[breed].mEarType;
     switch (dragLayout) {
         case 2:
         case 3:
@@ -5437,15 +5438,15 @@ void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side) 
         default:
             return;
         case 1:
-            pointOffset.x = data_0213aa1c[breed].mEarBoneLength;
+            pointOffset.x = gDogBreedParams[breed].mEarBoneLength;
             pointOffset.y = 0;
             pointOffset.z = 0;
             ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx);
             TransformPoint(&pointOffset, &worldMtx, &dog->mTouchPoints[side]);
             return;
     }
-    sideOffset.x = -data_0213aa1c[breed].mEarBoneLength;
-    offsetLength = data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength;
+    sideOffset.x = -gDogBreedParams[breed].mEarBoneLength;
+    offsetLength = gDogBreedParams[dog->mSaveData->mBreed].mEarBoneLength;
     sideOffset.z = 0;
     sideOffset.y = offsetLength;
     ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx2);
@@ -5501,10 +5502,10 @@ void PoseDogEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 sid
     jointMtx->mRows[3].y = savedY;
     jointMtx->mRows[3].z = savedZ;
     MI_Copy48B(jointMtx, &dog->mEarEndJointMtxs[side]);
-    if (data_0213aa1c[(s32) dog->mSaveData->mBreed].mUnk_11 != 0) {
+    if (gDogBreedParams[(s32) dog->mSaveData->mBreed].mEarType != 0) {
         return;
     }
-    touchOffset.x = data_0213aa1c[dog->mSaveData->mBreed].mEarBoneLength;
+    touchOffset.x = gDogBreedParams[dog->mSaveData->mBreed].mEarBoneLength;
     touchOffset.y = 0;
     touchOffset.z = 0;
     ConcatMtx43(jointMtx, &dog->mWorldMtx, &worldMtx);
@@ -5656,7 +5657,7 @@ void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     if (reachMode == 0) {
         SwingDogTailJoint(dog, jointMtx, 0);
     } else {
-        boneLength = MUL_FIXED12_ROUNDED_S64(data_0213aa1c[dog->mSaveData->mBreed].mTailBoneLength, GetDogScale(dog));
+        boneLength = MUL_FIXED12_ROUNDED_S64(gDogBreedParams[dog->mSaveData->mBreed].mTailBoneLength, GetDogScale(dog));
         ConcatMtx43(jointMtx, &dog->mWorldMtx, jointMtx);
         posZ = jointMtx->mRows[3].z;
         posY = jointMtx->mRows[3].y;

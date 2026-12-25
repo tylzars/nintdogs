@@ -19,7 +19,7 @@ struct BallHeldParams;
 
 struct PianoWork {
     /* 000 */ s32 mInstrument;
-    /* 004 */ s32 mUnk_04;
+    /* 004 */ s32 mLastKeyRect;
     /* 008 */ s8 mCameraDogIndex;
     /* 009 */ u8 mTouchDelayTimer;
     /* 00a */ u8 pad_0a[0x2];

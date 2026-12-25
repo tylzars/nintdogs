@@ -366,7 +366,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
         }
     }
     if (HasAnyDog() == 0 && IsMoneyBelowStart() != 0) {
-        SetMoney(data_021314ec);
+        SetMoney(gStartMoney);
     }
     return intact;
 }
@@ -1893,7 +1893,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             jointAnim = modelObject->mModelObject.mNsbcaAnims;
             if (gField->mFieldIndex == 0x1b) {
                 jointAnim->mFrameState.mPlayMode = 1;
-                jointAnim->mFrameState.mUnk_08 = 0;
+                jointAnim->mFrameState.mSpeed = 0;
             } else {
                 jointAnim->mFrameState.mPlayMode = 0;
             }
@@ -1906,7 +1906,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             if (GetTimeOfDay() == TIME_OF_DAY_NIGHT) {
                 matAnim->mPlayMode.mFrameIndex = 0x1000;
             }
-            matAnim->mPlayMode.mUnk_08 = 0;
+            matAnim->mPlayMode.mSpeed = 0;
         }
         SetNodeDrawCallback(&modelObject->mModelObject.mNode, (void (*)()) DrawFieldModel);
         scale = gField->mScale;
@@ -1942,7 +1942,7 @@ s32 StartKennelFieldAnim(void) {
     Vec3 pos;
     Vec3 worldPos;
 
-    gField->mModel->mModelObject.mNsbcaAnims->mFrameState.mUnk_08 = 0x1000;
+    gField->mModel->mModelObject.mNsbcaAnims->mFrameState.mSpeed = 0x1000;
     camera = GetFieldCamera();
     depth = gField->mOffsetZ;
     pos.x = 0x5000;

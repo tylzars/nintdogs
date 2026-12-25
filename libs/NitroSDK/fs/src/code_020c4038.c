@@ -53,7 +53,7 @@ struct ItemHeldParams gToyBirdCaughtParams = {0, 0, 0, 1, 1, 0x4cd};
 
 static inline void ResetToyBirdAnim_inline(struct AnimFrameState *anim) {
     anim->mPlayMode = 0;
-    anim->mUnk_08 = 0;
+    anim->mSpeed = 0;
     anim->mFrameIndex = 0;
 }
 

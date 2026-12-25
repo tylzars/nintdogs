@@ -4,7 +4,7 @@
 #include "code_02088dd0.h"
 #include "code_02089c24.h"
 
-extern const struct AnimSoundTrack data_021294e4;
+extern const struct AnimSoundTrack gRefuseUBSoundTrack1;
 extern const struct AnimSoundTrack data_021294f0;
 extern const struct AnimSoundTrack data_021294fc;
 extern const struct AnimSoundTrack data_02129508;

@@ -89,11 +89,11 @@ void UpdateRecordDisplay(struct ItemObject *item) {
     armEntry = player->mArmAngle >> 4 << 1;
     MTX_Rot22_(&armMtx, armTable[armEntry], armTable[armEntry + 1]);
     discOffsets = &gRecordBgOffsets;
-    discPivots = &data_021317ac;
+    discPivots = &gRecordPivots;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG2PA, &discMtx.mUnk_00, discPivots->mDiscCenterX, discPivots->mDiscCenterY,
                       discOffsets->mDiscX, discOffsets->mDiscY);
     armOffsets = &gRecordBgOffsets;
-    armPivots = &data_021317ac;
+    armPivots = &gRecordPivots;
     G2x_SetBGyAffine_(&reg_G2S_DB_BG3PA, &armMtx.mUnk_00, armPivots->mArmCenterX, armPivots->mArmCenterY,
                       armOffsets->mArmX, armOffsets->mArmY);
     bg1Offsets = &gRecordBgOffsets;

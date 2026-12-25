@@ -232,7 +232,7 @@ void *LoadFieldModel(NNSFndHeapHandle heap, s32 field) {
 
     model = NULL;
     InitFile(&file);
-    info = &data_02130fb0[field];
+    info = &gFieldTable[field];
     name = info->mModelName;
     if (name != NULL) {
         prefix = K0;
@@ -260,7 +260,7 @@ NNSG3dResFileHeader *LoadFieldVrModel(NNSFndHeapHandle heap, s32 field) {
 
     model = NULL;
     InitFile(&file.mFile);
-    info = &data_02130fb0[field];
+    info = &gFieldTable[field];
     if (info->mVrModelName != NULL) {
         snprintf(path, 0x40, "/Field/%s.nsbmd", info->mVrModelName);
         if (FS_OpenFile(&file.mFile, path) != 0) {
@@ -312,7 +312,7 @@ void *LoadFieldNsbma(NNSFndHeapHandle heap, s32 field) {
     char path[64];
     FSFile file;
 
-    info = &data_02130fb0[field];
+    info = &gFieldTable[field];
     anim = NULL;
     if (info->mHasNsbma != 0) {
         snprintf(path, 0x40, "/Field/%s.nsbma", info->mModelName);
@@ -330,14 +330,14 @@ void *LoadFieldNsbma(NNSFndHeapHandle heap, s32 field) {
 
 // The fifth letter of a breed code picks the variant.
 void BuildDogArcCode(u8 *code, s32 codeSize, s32 breed, s32 variant) {
-    snprintf(code, codeSize, "%s", data_02130384[breed].mArcCode);
+    snprintf(code, codeSize, "%s", gDogBreedInfo[breed].mArcCode);
     code[4] += variant;
 }
 
 void BuildDogArcPath(char *path, s32 pathSize, s32 breed, s32 variant) {
     u8 code[16];
 
-    snprintf(code, 0x10, "%s", data_02130384[breed].mArcCode);
+    snprintf(code, 0x10, "%s", gDogBreedInfo[breed].mArcCode);
     code[4] += variant;
     snprintf(path, pathSize, "/DogArc/%s.narc", code);
 }
@@ -349,7 +349,7 @@ void *LoadDogAnm(NNSFndHeapHandle heap, s32 animId) {
     char path[128];
     FSFile file;
 
-    snprintf(path, 0x80, "/Dog/Anm/Load/%s.nsbca", data_0212c9dc[animId].mFileName);
+    snprintf(path, 0x80, "/Dog/Anm/Load/%s.nsbca", gDogAnimData[animId].mFileName);
     anim = NULL;
     InitFile(&file);
     if (FS_OpenFile(&file, path) != 0) {
@@ -560,7 +560,7 @@ void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogI
     struct PaddedFile file;
 
     mountName = "NDI";
-    snprintf(code, 6, "%s", data_02130384[breed].mArcCode);
+    snprintf(code, 6, "%s", gDogBreedInfo[breed].mArcCode);
     code[4] += variant;
     snprintf(path, 0x40, "/DogIconArc/%s.narc", code);
     archive = NULL;
