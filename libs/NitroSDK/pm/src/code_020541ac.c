@@ -26,7 +26,7 @@ s32 func_020545d0(struct DogObject *a0, struct DogObject *a1) {
             v5 = func_02027700(a0, a1);
             switch (v5) {
                 case 1:
-                    switch (PickRandomBelow_inline((u16) (v3 + 2))) {
+                    switch (PickRandomBelow_inline(v3 + 2)) {
                         case 0:
                             return 0;
                         case 1:
@@ -43,7 +43,7 @@ s32 func_020545d0(struct DogObject *a0, struct DogObject *a1) {
                     break;
                 case -1:
                 case 0:
-                    switch (PickRandomBelow_inline((u16) (v3 + 2))) {
+                    switch (PickRandomBelow_inline(v3 + 2)) {
                         case 0:
                             func_02035fd8(a0);
                             return func_0202f9a0(a0);

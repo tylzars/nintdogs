@@ -363,9 +363,9 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             return;
         case 4:
             scene->mPanelScrollX += 0x20u;
-            SetCellOffset(2, 6, (s16) scene->mPanelScrollX, 0);
-            SetCellOffset(2, 0x27, (s16) scene->mPanelScrollX, 0);
-            SetCellOffset(2, 0x28, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 6, scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x27, scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x28, scene->mPanelScrollX, 0);
             if (scene->mPanelScrollX <= 0) {
                 return;
             }
@@ -382,9 +382,9 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
             return;
         case 6:
             scene->mPanelScrollX -= 0x20u;
-            SetCellOffset(2, 6, (s16) scene->mPanelScrollX, 0);
-            SetCellOffset(2, 0x27, (s16) scene->mPanelScrollX, 0);
-            SetCellOffset(2, 0x28, (s16) scene->mPanelScrollX, 0);
+            SetCellOffset(2, 6, scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x27, scene->mPanelScrollX, 0);
+            SetCellOffset(2, 0x28, scene->mPanelScrollX, 0);
             if (scene->mPanelScrollX < -0xff) {
                 scene->mPanelScrollX = -0xff;
                 scene->mState = 7;

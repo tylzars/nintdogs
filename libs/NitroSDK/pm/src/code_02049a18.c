@@ -330,7 +330,7 @@ void func_02049a18(struct DogObject *a0) {
     }
     v7 = v1;
     if (v1 == 0 || func_02049a18_inline(v7->mState) != 0 ||
-        (IsDogState661To665_inline(v7->mState) != 0 && func_02036258(v1) == a0) || (u32) a0->mStateFrames > 0xc8) {
+        (IsDogState661To665_inline(v7->mState) != 0 && func_02036258(v1) == a0) || a0->mStateFrames > 0xc8) {
         func_0202f9a0(a0);
         func_02035fd8(a0);
         return;

@@ -218,7 +218,7 @@ void ReceiveJoyTestParentReply(struct Unk020be218 *reply) {
                     }
                     func_020bfd2c(ReceiveJoyTestStartMpReply, gJoyTestWireless->mRecvBuffer,
                                   (u16) gJoyTestWireless->mRecvBufferSize, gJoyTestWireless->mSendBuffer,
-                                  (u16) gJoyTestWireless->mSendBufferSize, 0, &result);
+                                  gJoyTestWireless->mSendBufferSize, 0, &result);
                     return;
             }
             return;

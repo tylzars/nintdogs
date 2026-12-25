@@ -368,7 +368,7 @@ void UpdateDogState1260(struct DogObject *dog) {
             case 7:
                 dog->mMoveTargetPos = placement->mUnk_08;
                 dog->mMoveTargetPos.x =
-                    FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * (s16) 0x1e + dog->mMoveTargetPos.x;
+                    FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * 0x1e + dog->mMoveTargetPos.x;
                 dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * 0x1e + dog->mMoveTargetPos.z;
                 func_0203910c(dog);
                 func_02037130(dog, 0x310);
@@ -376,7 +376,7 @@ void UpdateDogState1260(struct DogObject *dog) {
             case 8:
                 dog->mMoveTargetPos = placement->mUnk_08;
                 dog->mMoveTargetPos.x =
-                    FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * (s16) -0x1e + dog->mMoveTargetPos.x;
+                    FX_SinCosTable_[(placement->mUnk_04 >> 4 << 1) + 1] * -0x1e + dog->mMoveTargetPos.x;
                 dog->mMoveTargetPos.z = -FX_SinCosTable_[placement->mUnk_04 >> 4 << 1] * -0x1e + dog->mMoveTargetPos.z;
                 func_0203910c(dog);
                 func_02037130(dog, 0x310);

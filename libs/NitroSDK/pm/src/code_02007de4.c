@@ -2615,7 +2615,7 @@ void func_0200c4d4(void *a0) {
     }
     v1 = a0;
     if (v1->mUnk_14 != 0 && (u32) v1->mUnk_14 < 0x80000000) {
-        v1->mUnk_14 = (u8 *) v1->mUnk_14 + (s32) v1;
+        v1->mUnk_14 = v1->mUnk_14 + (s32) v1;
     }
     if (gMapToolData->mUnk_18 != 0 && (u32) gMapToolData->mUnk_18 < 0x80000000) {
         gMapToolData->mUnk_18 = (struct Unk0200cfc8Z *) ((u8 *) gMapToolData->mUnk_18 + (s32) gMapToolData);

@@ -257,7 +257,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
                 rect = FindRectAtPoint(2, touchX, touchY);
                 if ((gTouchState.mFlags & 2) != 0 && rect == 0) {
                     InitButton(&scene->mButton, 2, 0x37, 0, 0, 0, 1, 2, 2, 0xa, 0);
-                    PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                    PressButton(&scene->mButton, touchX, touchY);
                     scene->mNextState = FRIEND_INFO_STATE_PRESS;
                     SetKeepTouchEnabled(FALSE);
                     func_0208ff8c(0x2a);

@@ -309,7 +309,7 @@ void UpdateDogViewer(void) {
                 gDogViewer->mTailJointIndex = DOG_VIEWER_LAST_TAIL_JOINT;
             }
         }
-        breedIndex = (u16) gDogViewer->mDogLoader->mUnk_7a;
+        breedIndex = gDogViewer->mDogLoader->mUnk_7a;
         angle = &data_0213aa1c[breedIndex].mUnk_16[gDogViewer->mTailAngleRow][gDogViewer->mTailJointIndex];
         if ((u16) (gKeyState.mRepeat & 1) != 0) {
             (*angle)++;

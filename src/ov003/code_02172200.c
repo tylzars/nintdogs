@@ -24,7 +24,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     s32 v17;
     Vec3 b4;
 
-    v1 = a0->mStep != 0 && (u32) a0->mStateFrames > 0x78;
+    v1 = a0->mStep != 0 && a0->mStateFrames > 0x78;
     v2 = 0;
     if (a2 == -1) {
         if (func_02035264(a0, 1) != 0) {

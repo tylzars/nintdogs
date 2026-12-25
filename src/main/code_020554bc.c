@@ -150,7 +150,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                 v18++;
             }
         }
-        v18 = PickRandomBelow_inline((u16) v18);
+        v18 = PickRandomBelow_inline(v18);
         for (v19 = 1; v19 < 0x8000; v19 <<= 1) {
             if ((v19 & func_0204469c()) != 0) {
                 v18--;

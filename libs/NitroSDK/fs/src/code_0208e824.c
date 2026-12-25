@@ -145,10 +145,10 @@ void func_02090988(void) {
     func_0207306c(0x1c, v3);
     v4 = v2->mSecond + (v1->mUnk_2c.mHour + v2->mMinute);
     NNS_SndArcPlayerStartSeqArc(&data_02154464, 0x12, 0);
-    NNS_SndPlayerWriteVariable(&data_02154464, 0, (s16) func_02090988_inline(&v4, 6));
-    NNS_SndPlayerWriteVariable(&data_02154464, 1, (s16) func_02090988_inline(&v4, 0xa));
+    NNS_SndPlayerWriteVariable(&data_02154464, 0, func_02090988_inline(&v4, 6));
+    NNS_SndPlayerWriteVariable(&data_02154464, 1, func_02090988_inline(&v4, 0xa));
     for (v7 = 1; v7 < 5; v7++) {
-        NNS_SndPlayerWriteVariable(&data_02154464, v7 + 1, (s16) func_02090988_inline(&v4, 9));
+        NNS_SndPlayerWriteVariable(&data_02154464, v7 + 1, func_02090988_inline(&v4, 9));
     }
 }
 
@@ -1091,7 +1091,7 @@ void func_0208ea64(void) {
         v9 = v1->mUnk_24;
         if (v9 && *v9 != 0) {
             v10 = func_02070c3c(v9);
-            if ((v10 == 1 || (u32) (v10 - 0x28) <= 1) && (u32) (v1->mUnk_20 = v1->mUnk_20 + 1) > 0x3c) {
+            if ((v10 == 1 || (u32) (v10 - 0x28) <= 1) && (v1->mUnk_20 = v1->mUnk_20 + 1) > 0x3c) {
                 func_02091d1c(0x35, 1, 0);
                 v1->mUnk_1c = 0;
                 v1->mUnk_20 = 0;

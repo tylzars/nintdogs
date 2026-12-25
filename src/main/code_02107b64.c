@@ -69,7 +69,7 @@ void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y) {
         slide->mDelayTimer = delay - 1;
         return;
     }
-    state = (s32) slide->mState;
+    state = slide->mState;
     switch (state) {
         default:
             return;
@@ -100,7 +100,7 @@ void UpdateSlide(struct CellSlide *slide, s32 eased) {
     if (eased != 0) {
         frameCount = slide->mFrameCount;
         frame = (u16) ((frameCount >> 1) *
-                           (SIN_OF_ANGLE((u16) (((u32) slide->mFrameIndex << 15) / frameCount + 0xc000)) + 0x1000) >>
+                           (SIN_OF_ANGLE((u16) ((slide->mFrameIndex << 15) / frameCount + 0xc000)) + 0x1000) >>
                        12);
     } else {
         frame = slide->mFrameIndex;

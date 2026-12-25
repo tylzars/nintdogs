@@ -67,14 +67,14 @@ void *func_020ca5ec(void *a0, s32 a1) {
     struct View3d *v1;
 
     v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mLightList, (u16) a1);
+    return NNS_FndGetNthListObject(&v1->mLightList, a1);
 }
 
 void *func_020ca5d4(void *a0, s32 a1) {
     struct View3d *v1;
 
     v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mNodeList, (u16) a1);
+    return NNS_FndGetNthListObject(&v1->mNodeList, a1);
 }
 
 struct ObjectNode *func_020ca574(struct Unk0207d42cB **a0) {

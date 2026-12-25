@@ -95,8 +95,7 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
             scene->mButtonVelocities[i].mX = 0x10;
             scene->mButtonVelocities[i].mY = 0;
         }
-        SetCellOffset(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
-                      (s16) scene->mButtonOffsets[i].mY);
+        SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX, (s16) scene->mButtonOffsets[i].mY);
     }
     *savedChoice = -2;
     scene->mChoice = -2;
@@ -138,7 +137,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                 } else {
                     arrived = 0;
                 }
-                SetCellOffset(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+                SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
             if (arrived != 0) {
@@ -183,9 +182,8 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             }
             i = (s8) scene->mChoice;
             button = &scene->mButtons[i];
-            InitButton(button, 2, gOptionTopButtonCellIds[i], 1, (u16) (i * 2 + 1), (u16) (i * 2 + 2), 0, 0, 0, 0xa,
-                       0xa);
-            PressButton(button, (s16) touchX, (s16) touchY);
+            InitButton(button, 2, gOptionTopButtonCellIds[i], 1, i * 2 + 1, i * 2 + 2, 0, 0, 0, 0xa, 0xa);
+            PressButton(button, touchX, touchY);
             scene->mState = 2;
             SetKeepTouchEnabled(0);
             func_0208ff8c(0x14);
@@ -232,7 +230,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                         gone = 0;
                     }
                 }
-                SetCellOffset(2, gOptionTopButtonCellIds[i], (s16) scene->mButtonOffsets[i].mX,
+                SetCellOffset(2, gOptionTopButtonCellIds[i], scene->mButtonOffsets[i].mX,
                               (s16) scene->mButtonOffsets[i].mY);
             }
             if (gone == 0) {

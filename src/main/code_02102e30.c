@@ -126,6 +126,6 @@ void SetCellLayoutPos(s32 layer, u16 cell, s32 x, s32 y) {
     struct LayoutCell *entries;
 
     entries = gConsole->mLayers[layer].mCellLayout->mCells;
-    entries[cell].mX.mPosition = (s16) x;
-    entries[cell].mY.mPosition = (s16) y;
+    entries[cell].mX.mPosition = x;
+    entries[cell].mY.mPosition = y;
 }

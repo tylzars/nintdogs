@@ -118,8 +118,8 @@ void UpdateGridEditor(void) {
     if (IsGridEditorTouchDown(touch) != 0) {
         touchX = touch->mX;
         touchY = touch->mY;
-        tile = (s32) touchX / 8 - 8;
-        row = (s32) touchY / 8 - 8;
+        tile = touchX / 8 - 8;
+        row = touchY / 8 - 8;
         if (tile >= 0 && tile < gGridEditor->mWidth && row >= 0 && row < gGridEditor->mHeight) {
             if ((touch->mFlags & 2) != 0) {
                 if (gGridEditor->mCells[row][tile] == 0) {

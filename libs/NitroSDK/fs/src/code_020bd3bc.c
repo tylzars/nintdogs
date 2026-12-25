@@ -68,7 +68,7 @@ void func_020bd9bc(struct Unk020bd9bc *a0) {
                             return;
                         }
                         func_020bfd2c(func_020bd8fc, data_02155660->mUnk_10, (u16) data_02155660->mUnk_0c,
-                                      data_02155660->mUnk_08, (u16) data_02155660->mUnk_04, 0, &b12);
+                                      data_02155660->mUnk_08, data_02155660->mUnk_04, 0, &b12);
                         return;
                     case 9:
                         SetWirelessError_inline(0x14, 0xc);

@@ -4268,7 +4268,7 @@ void func_02014ba0(struct DogObject *a0, s32 a1) {
     v5 = TryDogHeldItemEvent_inline(a0);
     v6 = v5 != 0 ? 1 : func_02028714(a0, a1, 0) != 0 ? 1 : func_0202c9f0(a0, (s16) a1) != 0;
     if (v6 != 0) {
-        if (func_02041914(a0) != 0 && (u32) (a0->mUnk_b8 = a0->mUnk_b8 + 1) >= 2) {
+        if (func_02041914(a0) != 0 && (a0->mUnk_b8 = a0->mUnk_b8 + 1) >= 2) {
             func_0202812c(a0);
             a0->mUnk_b8 = 0;
         }

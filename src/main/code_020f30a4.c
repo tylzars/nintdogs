@@ -237,8 +237,8 @@ void UpdateKeepTouch(struct KeepState *keep) {
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    touchX = (s16) (s32) gTouchState.mX;
-    touchY = (s16) (s32) gTouchState.mY;
+    touchX = (s32) gTouchState.mX;
+    touchY = (s32) gTouchState.mY;
     if (keep->mTouchOnMain != 0) {
         mainHit = FindRectAtPoint(1, touchX, touchY);
         isMainNotBack = otherHit;

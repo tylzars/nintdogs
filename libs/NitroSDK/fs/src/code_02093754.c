@@ -77,7 +77,7 @@ s32 func_02093bc4(struct Unk02093bc4 *a0, s16 *a1, s32 a2) {
         func_02093bc4_inline(v18, &v11, &v10);
         v2++;
     }
-    if (v11 > 0x18 && (u32) (v10 * 0x64) / v11 > 0x50) {
+    if (v11 > 0x18 && (v10 * 0x64) / v11 > 0x50) {
         v6 = 0;
     }
     a0->mUnk_00 = a2;

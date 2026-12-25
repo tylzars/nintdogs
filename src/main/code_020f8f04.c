@@ -404,7 +404,7 @@ enum func_020f9390_inline_enum { func_020f9390_inline_enum_0, func_020f9390_inli
 
 s32 IsDcCountTxtOpen(void) {
     enum func_020f9390_inline_enum v1;
-    v1 = (u32) 0;
+    v1 = 0;
     if ((enum func_020f9390_inline_enum) gConsole->mMode != 5) {
         return v1;
     }

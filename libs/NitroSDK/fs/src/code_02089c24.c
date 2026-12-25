@@ -1500,8 +1500,8 @@ void func_02089e28(struct DogSoundEmitter *a0, Vec3 *a1) {
                 v6 = func_02089c5c(a1);
                 v5 = 1;
             }
-            if (v6 > (u32) v3) {
-                if (v6 < (u32) v4) {
+            if (v6 > v3) {
+                if (v6 < v4) {
                     v11 = v11 * (s32) (v4 - v6) / (v4 - v3);
                 } else {
                     v11 = 0;

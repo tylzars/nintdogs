@@ -537,7 +537,7 @@ s32 func_0205ee34(void *(*a0)(void *, const char *, u32), void *a1, const char *
                     u16 *v13 = va_arg(a3, u16 *);
 
                     if (v13 == NULL) {
-                        v13 = (u16 *) L"";
+                        v13 = L"";
                     }
                     if (wcstombs(v9, v13, sizeof(v9)) < 0) {
                         goto error;

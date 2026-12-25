@@ -176,8 +176,8 @@ void UpdateDogState1262(struct DogObject *dog) {
                 }
                 break;
         }
-        gateDirX = SIN_OF_ANGLE(placement->mUnk_04) * (s16) 3;
-        gateDirZ = COS_OF_ANGLE(placement->mUnk_04) * (s16) 3;
+        gateDirX = SIN_OF_ANGLE(placement->mUnk_04) * 3;
+        gateDirZ = COS_OF_ANGLE(placement->mUnk_04) * 3;
         if (obstacle->mUnk_34 != 0) {
             side = -(MulFixedRounded_inline(-gateDirZ, dog->mPosChange.x) +
                      MulFixedRounded_inline(gateDirX, dog->mPosChange.z));

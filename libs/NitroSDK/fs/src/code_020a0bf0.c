@@ -44,7 +44,7 @@ void RotateScrollListRows(struct ScrollList *list) {
             slotCell = cell + stepsLeft;
             do {
                 x = GetCellLayoutX(2, (u16) slotCell);
-                SetCellLayoutPos(2, (u16) (u32) slotCell, x, GetCellLayoutY(2, (u16) (slotCell - 1)));
+                SetCellLayoutPos(2, (u32) slotCell, x, GetCellLayoutY(2, (u16) (slotCell - 1)));
                 slotCell--;
                 stepsLeft--;
             } while (stepsLeft >= 1);
@@ -289,13 +289,13 @@ void UpdateScrollListStep(struct ScrollList *list) {
                 slot = cell;
                 do {
                     x = GetCellLayoutX(2, (u16) slot);
-                    SetCellLayoutPos(2, (u16) (u32) slot, x, GetCellLayoutY(2, (u16) (slot + 1)));
+                    SetCellLayoutPos(2, (u32) slot, x, GetCellLayoutY(2, (u16) (slot + 1)));
                     slot++;
                     stepsDone++;
                 } while (stepsDone < slotCount - 1);
             }
             lastCell = cell + slotCount - 1;
-            SetCellLayoutPos(2, (u16) (u32) lastCell, GetCellLayoutX(2, (u16) lastCell), firstY);
+            SetCellLayoutPos(2, (u32) lastCell, GetCellLayoutX(2, (u16) lastCell), firstY);
         }
         list->mTopSlot--;
         if (list->mTopSlot < 0) {

@@ -86,7 +86,7 @@ void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a
     func_02097550();
     func_02097624(a3 * 0x1f40 / 0x100);
     func_020975ac();
-    a2 = (u32) (a2 * data_0213d1ac) / 0x7f;
+    a2 = (a2 * data_0213d1ac) / 0x7f;
     if (!a1) {
         return;
     }
@@ -108,7 +108,7 @@ void func_020992dc(struct Unk02097a2c *a0, struct Unk02154228 *a1, s32 a2, s32 a
     ((struct Unk020978b8B *) q)->mUnk_00 = data_02154e24.mUnk_00;
     ((struct Unk020978b8B *) q)->mUnk_02 = data_02154e24.mUnk_02;
     q += 4;
-    i = (u32) v1 / (data_0213d1ac / 0x28);
+    i = v1 / (data_0213d1ac / 0x28);
     data_02154e24 = data_02154e50[i];
     i *= data_0213d1ac / 0x28;
     q += i >> 1;

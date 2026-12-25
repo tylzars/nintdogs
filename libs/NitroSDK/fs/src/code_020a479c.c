@@ -109,7 +109,7 @@ void InitFriendListScene(struct FriendListScene *scene) {
     }
     firstCell = *(const u16 *) &gFriendListRowCellIds[0];
     secondCell = *(const u16 *) &gFriendListRowCellIds[1];
-    thirdCell = *(const u16 *) &gFriendListRowCellIds[2];
+    thirdCell = gFriendListRowCellIds[2];
     {
         struct ScrollBarLayout barLayout = {0x12, 0, 0x4d, 0x95};
 

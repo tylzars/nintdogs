@@ -209,7 +209,7 @@ void func_ov004_02161a8c(void *a0) {
         }
     }
     if (gWalkRun->mUnk_00 != 0) {
-        data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 = (u32) data_0214d750->mUnk_2c.mHour >> 2;
+        data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 = data_0214d750->mUnk_2c.mHour >> 2;
         if (data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 >= 6) {
             data_ov004_0216e3c0->mUnk_36c4->mUnk_2305 = 5;
         }

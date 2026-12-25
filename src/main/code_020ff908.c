@@ -434,9 +434,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             return;
         case ACCESSORY_STATE_DETAIL_IN:
             list->mDetailX += 0x20;
-            SetCellOffset(2, 0x18, (s16) list->mDetailX, 0);
-            SetCellOffset(2, 0x52, (s16) list->mDetailX, 0);
-            SetCellOffset(2, 0x53, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x18, list->mDetailX, 0);
+            SetCellOffset(2, 0x52, list->mDetailX, 0);
+            SetCellOffset(2, 0x53, list->mDetailX, 0);
             if (list->mDetailX <= 0) {
                 return;
             }
@@ -453,9 +453,9 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             return;
         case ACCESSORY_STATE_DETAIL_OUT:
             list->mDetailX -= 0x20;
-            SetCellOffset(2, 0x18, (s16) list->mDetailX, 0);
-            SetCellOffset(2, 0x52, (s16) list->mDetailX, 0);
-            SetCellOffset(2, 0x53, (s16) list->mDetailX, 0);
+            SetCellOffset(2, 0x18, list->mDetailX, 0);
+            SetCellOffset(2, 0x52, list->mDetailX, 0);
+            SetCellOffset(2, 0x53, list->mDetailX, 0);
             if (list->mDetailX < -0xff) {
                 list->mDetailX = -0xff;
                 list->mState = ACCESSORY_STATE_DETAIL_END;

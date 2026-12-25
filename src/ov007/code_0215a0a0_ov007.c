@@ -89,7 +89,7 @@ void ReceiveP2pConnectReply(struct Unk020bd9bc *reply) {
                             return;
                         }
                         func_020bfd2c(ReceiveP2pStartMpReply, gP2pWork->mRecvBuffer, (u16) gP2pWork->mRecvBufferSize,
-                                      gP2pWork->mSendBuffer, (u16) gP2pWork->mSendBufferSize, 0, &result);
+                                      gP2pWork->mSendBuffer, gP2pWork->mSendBufferSize, 0, &result);
                         return;
                     case 9:
                         SetP2pError(0x14, 0xc);

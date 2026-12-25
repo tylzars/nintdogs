@@ -97,7 +97,7 @@ BOOL func_020eefc0(void) {
     enum func_020eefc0_inline_enum zero;
 
     console = gConsole;
-    zero = (enum func_020eefc0_inline_enum)((s8) 0);
+    zero = (enum func_020eefc0_inline_enum)(0);
     if (console->mKeep.mUnk_10 != 0) {
         return zero;
     }
@@ -119,7 +119,7 @@ struct Console *CreateConsole(s32 kind, struct Unk0207d42cB **heap) {
     u16 b0;
 
     console = func_020038a8(heap, 0x1116c);
-    *(u16 *) &b0 = 0;
+    *&b0 = 0;
     gConsole = console;
     MIi_CpuClear16(*(u16 *) &b0, console, 0x1116c);
     console->mMode = kind;
@@ -219,9 +219,9 @@ void InitConsole(struct Console *console) {
     console->mHandlers = gConsoleSceneHandlers[0];
     console->mMainOamBuffer = 0;
     console->mSubOamBuffer = 0;
-    *(u16 *) &b0 = 0;
+    *&b0 = 0;
     MIi_CpuClear16(*(u16 *) &b0, &console->mSceneWork, 0x1d20);
-    *(u16 *) &b2 = 0;
+    *&b2 = 0;
     MIi_CpuClear16(*(u16 *) &b2, &console->mLayers, 0xa50);
     console->mLastTick = 0;
     console->mElapsedTime = 0;
@@ -274,7 +274,7 @@ void InitConsole(struct Console *console) {
     console->mUnk_4864 = 0;
     console->mLeaveDone = 0;
     console->mActionRequested = 0;
-    *(u16 *) &b4 = 0;
+    *&b4 = 0;
     MIi_CpuClear16(*(u16 *) &b4, console->mTextBuffer, 0x400);
     InitScriptWindow();
     current = gConsole;
@@ -319,7 +319,7 @@ void ChangeConsoleScene(s32 sceneId) {
     console->mUnk_4864 = 0;
     console->mLeaveDone = 0;
     console->mActionRequested = 0;
-    *(u16 *) &b0 = 0;
+    *&b0 = 0;
     MIi_CpuClear16(*(u16 *) &b0, &gConsole->mSceneWork, 0x1c18);
     RecordConsoleHeapState();
     ClearTextBoxChars();

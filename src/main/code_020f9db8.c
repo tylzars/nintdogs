@@ -337,7 +337,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
         case 0x10:
             waitFrames = script->mHoldFrames;
             script->mHoldFrames = waitFrames + 1;
-            if ((u32) waitFrames >= (u32) (gPanel->mUnk_160.mUnk_18 * 0x3c)) {
+            if (waitFrames >= (u32) (gPanel->mUnk_160.mUnk_18 * 0x3c)) {
                 return;
             }
             if (waitFrames < 0x136) {

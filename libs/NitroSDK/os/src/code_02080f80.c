@@ -450,12 +450,12 @@ s32 func_02080fe4(s32 a0, u8 *a1, void *a2, s32 a3, void *a4) {
 s32 func_02080f80(const void *a0, s32 a1, void *a2) {
     s32 b0;
 
-    MI_CpuCopy8((const u8 *) a0 + 8, &b0, 4);
+    MI_CpuCopy8(a0 + 8, &b0, 4);
     if (b0 != a1) {
         return 0;
     }
     if (a2 != 0) {
-        MI_CpuCopy8((const u8 *) a0 + 0xc, a2, 0x1c);
+        MI_CpuCopy8(a0 + 0xc, a2, 0x1c);
     }
     return 1;
 }

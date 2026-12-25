@@ -910,7 +910,7 @@ void SetupRope(struct TestItem *item, s32 *heap) {
             SetVec3_inline(&item->mRopeWork->mUnk_18[endIndex], 0, 0, 0);
         }
         for (pointIndex = 0; pointIndex < 8; pointIndex++) {
-            SetVec3_inline(&item->mRopeWork->mPointPos[pointIndex], 0, 0, -(s32) ((u32) pointIndex << 0xc));
+            SetVec3_inline(&item->mRopeWork->mPointPos[pointIndex], 0, 0, -((u32) pointIndex << 0xc));
             item->mRopeWork->mPrevPointPos[pointIndex] = item->mRopeWork->mPointPos[pointIndex];
             SetVec3_inline(&item->mRopeWork->mPointVelocity[pointIndex], 0, 0, 0);
         }

@@ -259,7 +259,7 @@ void func_020a6610(void) {
         }
     }
     func_02036054();
-    if ((s32) func_020c8380(gItemManager->mUnk_28) != 0) {
+    if (func_020c8380(gItemManager->mUnk_28) != 0) {
         gItemManager->mUnk_2c = 3;
     } else {
         gItemManager->mUnk_2c = 0;
@@ -405,7 +405,7 @@ s32 func_020a6200(s32 a0, s32 a1) {
     if (v5 != 0) {
         v5(v4->mUnk_28);
     } else {
-        v6 = (s16) v4->mUnk_22;
+        v6 = v4->mUnk_22;
         v7 = func_020a6200_inline(v6);
         v8 = v6 - 0x4f;
         v9 = FindItem(0, v6)->mUnk_0e;

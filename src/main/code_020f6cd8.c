@@ -142,7 +142,7 @@ void *func_020f73ec(s32 a0) {
                 if (v10 < 0) {
                     v10 = 0;
                 }
-                v6 = (s16) v11 * (s16) 0x64 - v10;
+                v6 = (s16) v11 * 0x64 - v10;
             }
             FormatDecimalWithPoint((s16) -v6, data_02159ec0, 2);
             break;
@@ -191,10 +191,10 @@ void *func_020f72ec(s32 a0) {
         case 3:
             return (void *) GetDsTrickText();
         case 4:
-            return (u8 *) L"[\x30a4\x30f3\x30bf\x30fc\x30d0\x30eb]";
+            return L"[\x30a4\x30f3\x30bf\x30fc\x30d0\x30eb]";
         case 0:
         default:
-            return (u8 *) L"[???]";
+            return L"[???]";
     }
 }
 
@@ -314,8 +314,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             } else {
                 isAlternate = 0;
             }
-            return func_020cac38(
-                ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
+            return func_020cac38((gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
         case 0x30005:
             return func_020cabcc(func_020f9b58(gFieldSetup->mUnk_0e), entry);
         case 0x30008:
@@ -349,7 +348,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 } else {
                     value = 0;
                 }
-                hundredths = (s16) value * (s16) 0x64 / 0x3c;
+                hundredths = (s16) value * 0x64 / 0x3c;
                 FormatDecimalWithPoint(hundredths, gScriptTimeText, 2);
             } else {
                 if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
@@ -357,8 +356,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 } else {
                     isAlternate = 0;
                 }
-                FormatDecimalWithPoint((s16) FindCompeEntrant(entry, isAlternate)->mUnk_06 * (s16) 0x64 / 0x3c,
-                                       gScriptTimeText, 2);
+                FormatDecimalWithPoint(FindCompeEntrant(entry, isAlternate)->mUnk_06 * 0x64 / 0x3c, gScriptTimeText, 2);
             }
             return gScriptTimeText;
         case 0x30012:

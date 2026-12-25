@@ -239,7 +239,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     Vec3 zeroPos;
     Vec3 *zeroRef;
 
-    work = (struct Unkov005_021650cc *) item->mWork;
+    work = item->mWork;
     zeroRef = (Vec3 *) &zeroPos.x;
     zeroRef->x = 0;
     zeroRef->y = 0;
@@ -256,7 +256,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     item->mModelObject.mScale.y = itemScale;
     item->mModelObject.mScale.z = itemScale;
     if (work->mUnk_08 == NULL) {
-        pos87 = (Vec3 *) &zeroPos;
+        pos87 = &zeroPos;
         particleSys87 = data_0215a070;
         if (particleSys87 != NULL) {
             splMgr = particleSys87->mUnk_00;
@@ -267,7 +267,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
         work->mUnk_08->mUnk_6c = UpdateBrushEmitter87;
     }
     if (work->mUnk_0c == NULL) {
-        pos55 = (Vec3 *) &zeroPos;
+        pos55 = &zeroPos;
         particleSys55 = data_0215a070;
         splMgr55 = particleSys55 != NULL ? particleSys55->mUnk_00 : NULL;
         work->mUnk_0c = SPLManager_CreateEmitter(splMgr55, 0x37, pos55);
@@ -276,7 +276,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
         work->mUnk_0c->mUnk_6c = UpdateBrushEmitter55;
     }
     if (work->mUnk_10 == NULL) {
-        pos111 = (Vec3 *) &zeroPos;
+        pos111 = &zeroPos;
         particleSys111 = data_0215a070;
         splMgr111 = particleSys111 != NULL ? particleSys111->mUnk_00 : NULL;
         work->mUnk_10 = SPLManager_CreateEmitter(splMgr111, 0x6f, pos111);
@@ -285,7 +285,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
         work->mUnk_10->mUnk_6c = UpdateBrushEmitter111;
     }
     if (work->mUnk_14 == NULL) {
-        pos112 = (Vec3 *) &zeroPos;
+        pos112 = &zeroPos;
         particleSys112 = data_0215a070;
         splMgr112 = particleSys112 != NULL ? particleSys112->mUnk_00 : NULL;
         work->mUnk_14 = SPLManager_CreateEmitter(splMgr112, 0x70, pos112);

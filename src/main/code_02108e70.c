@@ -98,7 +98,7 @@ void InitAgPoint(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
     screen->mUnk_b8 = data_02159e94->mUnk_64;
     screen->mTimeHundredths = data_02159e94->mUnk_68;
-    screen->mUnk_c0 = (s16) GetAgilityTimeLimit() * (s16) 0x64;
+    screen->mUnk_c0 = (s16) GetAgilityTimeLimit() * 0x64;
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
     screen->mBgShowTimer = 0;
@@ -152,7 +152,7 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
                 break;
         }
         screen->mUnk_b8 = (s16) -data_02159e94->mUnk_64;
-        scaledFrames = (s16) data_02159e94->mUnk_68 * (s16) 0x64;
+        scaledFrames = data_02159e94->mUnk_68 * 0x64;
         screen->mTimeHundredths = scaledFrames / 0x3c;
         SetNumberDisplayValue(&screen->mUnk_18, screen->mUnk_b8);
         SetNumberDisplayValue(&screen->mTimeDigits, screen->mTimeHundredths);

@@ -75,7 +75,7 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *
         partsAlias = &box->mUnk_18B;
         for (; i < objCount; i++) {
             attr = parts->mObjs->mRecords[i].mAttr01;
-            shape = (attr >> 0x1e) + ((u32) (attr << 0x10) >> 0x1e << 2);
+            shape = (attr >> 0x1e) + ((attr << 0x10) >> 0x1e << 2);
             objWidth = gObjShapeSizes[shape].mWidth;
             objHeight = gObjShapeSizes[shape].mHeight;
             parts->mObjX[i] = objX;

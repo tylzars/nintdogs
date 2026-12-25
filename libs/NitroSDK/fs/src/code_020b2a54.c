@@ -466,7 +466,7 @@ void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         a0->mUnk_00.y = data_0213ed30 + MUL_FIXED12_ROUNDED(v16, v14);
     }
     v19 = FX_Atan2Idx(FX_Div(v14, a2), v10);
-    v21 = (s32) (((s64) v19 * 0x1680000 + 0x80000) >> 20);
+    v21 = ((s64) v19 * 0x1680000 + 0x80000) >> 20;
     v20 = data_0213ed38;
     if (v21 < v20) {
         v21 = v20;
@@ -670,7 +670,7 @@ void func_020b3ea4(struct Unk020b8774B *a0, void *a1, s32 a2, void *a3, s32 a4, 
     v16 = FX_Div(v6, a6);
     v16 = func_020b3ea4_inline(v16, v12, (u32 *) &v17);
     v19 = func_02068654(v16);
-    v20 = (s32) (((s64) v19 * 0x1680000 + 0x80000) >> 20);
+    v20 = ((s64) v19 * 0x1680000 + 0x80000) >> 20;
     if (v20 < a7) {
         v20 = a7;
     }

@@ -59,7 +59,7 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
                     func_0203e5e8(dog, 0x457);
                     break;
                 case 3:
-                    if ((u16) PickRandomBelow_inline(3) == 0) {
+                    if (PickRandomBelow_inline(3) == 0) {
                         func_0203e5e8(dog, 0x45e);
                     } else {
                         func_0203e5e8(dog, 0x457);
@@ -81,7 +81,7 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
                     func_0203e5e8(dog, 0x456);
                     break;
                 case 3:
-                    if ((u16) PickRandomBelow_inline(3) == 0) {
+                    if (PickRandomBelow_inline(3) == 0) {
                         func_0203e5e8(dog, 0x45a);
                     } else {
                         func_0203e5e8(dog, 0x457);
@@ -99,7 +99,7 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
                     func_0203e5e8(dog, 0x456);
                     break;
                 case 3:
-                    if ((u16) PickRandomBelow_inline(3) == 0) {
+                    if (PickRandomBelow_inline(3) == 0) {
                         func_0203e5e8(dog, 0x461);
                     } else {
                         func_0203e5e8(dog, 0x457);

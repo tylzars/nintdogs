@@ -94,8 +94,8 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                     rect = FindRectAtPoint(2, touchX, touchY);
                     for (i = 0; i < 3; i++) {
                         if (rect == gBestRecordsButtonRectIds[i]) {
-                            idlePalette = (u16) i;
-                            pressedPalette = (u16) (i + 6);
+                            idlePalette = i;
+                            pressedPalette = i + 6;
                             InitButton(&scene->mButton, 2, gBestRecordsButtonCellIds[i], 1, idlePalette, pressedPalette,
                                        0, 0, 0, 0xa, 0xa);
                             PressButton(&scene->mButton, touchX, touchY);

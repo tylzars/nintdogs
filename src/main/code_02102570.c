@@ -332,7 +332,7 @@ void GetCellPos(s32 layer, s32 cell, s16 *outX, s16 *outY) {
 
     state = &gConsole->mCellStates[layer][cell];
     record = (s32) &gConsole->mLayers[layer];
-    temp = cell * (s32) sizeof(struct LayoutCell);
+    temp = cell * sizeof(struct LayoutCell);
     entries = ((struct CellLayer *) record)->mCellLayout->mCells;
     baseX = *(s16 *) &((struct LayoutCell *) ((u8 *) entries + temp))->mX << 0x14 >> 0x14;
     baseY = *(s16 *) &((struct LayoutCell *) ((u8 *) entries + temp))->mY << 0x14 >> 0x14;

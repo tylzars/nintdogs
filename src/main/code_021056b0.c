@@ -123,8 +123,8 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
 
     home->mStatus.mResult = 0;
     if (gConsole->mSubTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
-        touchX = (s16) (s32) gTouchState.mX;
-        touchY = (s16) (s32) gTouchState.mY;
+        touchX = (s32) gTouchState.mX;
+        touchY = (s32) gTouchState.mY;
         rectIndex = FindRectAtPoint(2, touchX, touchY);
         switch (rectIndex) {
             case 8:

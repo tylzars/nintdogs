@@ -118,8 +118,8 @@ void PressMainMenuButtons(struct MenuScene *scene) {
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    touchX = (s16) (s32) gTouchState.mX;
-    touchY = (s16) (s32) gTouchState.mY;
+    touchX = (s32) gTouchState.mX;
+    touchY = (s32) gTouchState.mY;
     rect = FindRectAtPoint(2, touchX, touchY);
     switch (rect) {
         case 3:

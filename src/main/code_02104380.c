@@ -170,8 +170,8 @@ void UpdateCompeSelectSceneMain(struct CompeSelectScene *scene) {
     }
     touchX = gTouchState.mX;
     touchY = gTouchState.mY;
-    x = (s16) touchX;
-    y = (s16) touchY;
+    x = touchX;
+    y = touchY;
     rectIndex = FindRectAtPoint(2, x, y);
     if (rectIndex < 0) {
         gConsole->mCompeChoice = -1;

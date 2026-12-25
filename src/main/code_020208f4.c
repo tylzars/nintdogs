@@ -17121,7 +17121,7 @@ void func_01ffb34c(void *a0) {
                 if (v12->mUnk_08 == 0 && v45->mCounters.mUnk_0e > 0x3c) {
                     if (func_01ffb34c_inline4(v45->mConditionKind) == 0) {
                         v45->mCounters.mUnk_0e = 0;
-                        v12->mUnk_0c = (s16) v12->mUnk_02 << 12;
+                        v12->mUnk_0c = v12->mUnk_02 << 12;
                         v12->mUnk_08 = 0x1000;
                         v12->mUnk_01 = 0;
                         v12->mUnk_08 = 0x1000;

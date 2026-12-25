@@ -227,8 +227,7 @@ void InitKeyboardText(struct KeyboardScene *keyboard) {
     ResetTextBoxes();
     keyboard->mTextBox = CreateBgTextBox(0, 1, screenMap, keyboard->mTextX, keyboard->mTextY, keyboard->mTextWidth,
                                          keyboard->mTextHeight, 0x232, 2, 0x32);
-    keyboard->mKeyTextBox =
-        CreateBgTextBox(0, 1, screenMap, 6, 9, 0x18, 0xa, (u16) (areaTiles + 0x232), 2, (u16) (areaTiles + 0x32));
+    keyboard->mKeyTextBox = CreateBgTextBox(0, 1, screenMap, 6, 9, 0x18, 0xa, areaTiles + 0x232, 2, areaTiles + 0x32);
     FillBgTextBox(0, keyboard->mTextBox, 0);
 }
 

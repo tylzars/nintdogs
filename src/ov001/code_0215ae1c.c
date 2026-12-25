@@ -91,12 +91,12 @@ void PrintTrainingPageText(void) {
     FormatDecimal(gTrainingBook->mUnk_0c + 1, digits[1]);
     label = func_02085ce8(gTrainingBook->mUnk_c168, 1);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0],
-                  (u8) label->mUnk_06, 0, 6);
+    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0], label->mUnk_06,
+                  0, 6);
     label = func_02085ce8(gTrainingBook->mUnk_c168, 2);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1],
-                  (u8) label->mUnk_06, 0, 6);
+    func_020cac88(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1], label->mUnk_06,
+                  0, 6);
     label = func_02085ce8(gTrainingBook->mUnk_c168, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mUnk_00_12 = 0;

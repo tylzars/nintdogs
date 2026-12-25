@@ -148,7 +148,7 @@ void EnterShowerItemState(struct ItemObject *item) {
             item->mStatus.mMoveLevel = 0;
             return;
         case 2:
-            work = (struct Unkov005_0216483cB *) item->mWork;
+            work = item->mWork;
             func_020a7470(item);
             work->mUnk_00 = func_020c2b8c(-1);
             item->mHitRadius = MulFixedRounded_inline(
@@ -161,8 +161,7 @@ void EnterShowerItemState(struct ItemObject *item) {
             zeroPos->x = 0;
             zeroPos->y = 0;
             zeroPos->z = 0;
-            work->mUnk_20 =
-                SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0x29, (Vec3 *) &splashPos);
+            work->mUnk_20 = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0x29, &splashPos);
             work->mUnk_20->mUnk_1c |= 2;
             work->mUnk_1c = 0;
             return;

@@ -1902,7 +1902,7 @@ void func_ov003_021937f4(struct DogObject *a0) {
             func_0202749c(a0, -1);
             return;
         case 0:
-            if (PickRandomBelow_inline((u16) (0x69 - data_02139e0c[2][a0->mCurrentKind] * 0x14)) != 0) {
+            if (PickRandomBelow_inline(0x69 - data_02139e0c[2][a0->mCurrentKind] * 0x14) != 0) {
                 return;
             }
             if (PickRandomBelow_inline(5) == 0) {
@@ -3916,7 +3916,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     *v6 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     AddScaledVec3(0x3000, &b12, v6, v7);
     a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
-    if (func_02009ea8((Vec3 *) &b12, (Vec3 *) &b0) != 0) {
+    if (func_02009ea8(&b12, &b0) != 0) {
         a0->mHeadTwistAngle = 0xf400;
     } else {
         a0->mHeadTwistAngle = 0xc00;

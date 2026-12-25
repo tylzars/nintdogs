@@ -349,7 +349,7 @@ void UpdateRoadScenery(void) {
         }
         if (gRoad->mUnk_12 != -1) {
             if ((s16) gRoad->mUnk_10 <= 0x7f) {
-                offset = 0xf000 - FX_Div((s16) gRoad->mUnk_10 * (s16) 0xf << 0xc, 0x7f000);
+                offset = 0xf000 - FX_Div((s16) gRoad->mUnk_10 * 0xf << 0xc, 0x7f000);
                 count = gRoadCopyCounts.mAreaModelCount;
                 for (i = 0; i < count; i++) {
                     firstObject = gRoad->mUnk_190[gRoadAreaModels[gRoad->mUnk_14].mAreaModelId].mUnk_00[i];

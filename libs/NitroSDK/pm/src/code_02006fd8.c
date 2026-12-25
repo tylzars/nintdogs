@@ -464,7 +464,7 @@ s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2) {
     v3 = a0->mUnk_00.mUnk_08 == 0 ? 0x20 : 0x40;
     v4 = v3 * v1;
     v5 = a0->mUnk_00.mUnk_06 >> 3;
-    v6 = a0->mUnk_10 / (u32) v5;
+    v6 = a0->mUnk_10 / v5;
     v7 = 0;
     if (v5 <= 0) {
         return v6;

@@ -327,7 +327,7 @@ void func_020af390(struct ItemObject *a0, s32 *a1) {
         v1->x = 0;
         v1->y = 0;
         v1->z = v2 * -0x1000;
-        v2 = (s16) (v2 + 1);
+        v2 = v2 + 1;
         v1[11].x = 0;
         v1[11].y = 0;
         v1[11].z = 0;

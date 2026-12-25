@@ -60,7 +60,7 @@ void func_02097b58(s32 a0, struct Unk02097a2c *a1, u32 a2, u32 a3, s32 a4) {
     b0 = data_02154e50[v5];
     v9 = &b0;
     v2 += (v6 >> 1) + 4;
-    v11 = (struct Unk02097b58Z *) ((u8 *) v4 + a4);
+    v11 = (struct Unk02097b58Z *) (v4 + a4);
     v7 = a3 & ~1;
     if (v6 >= v7) {
         return;

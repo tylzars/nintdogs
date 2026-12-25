@@ -188,7 +188,7 @@ s32 RunObjTest(void) {
         func_02003eec();
     } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0((void (*)()) UpdateObjTest, UploadObjTestOam);
+    func_02003aa0(UpdateObjTest, UploadObjTestOam);
     *(&gObjTest) = NULL;
     func_02004270();
     ReleaseSceneDirArchive();

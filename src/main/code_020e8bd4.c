@@ -342,8 +342,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
         messageFile = data_02159e30->mUnk_38;
         text = func_020cbbe8(
             messageFile,
-            ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00]
-                .mNameMessageId,
+            ((struct NpcDogEntry *) gNpcDogs)[func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00].mNameMessageId,
             1);
     }
     return text;

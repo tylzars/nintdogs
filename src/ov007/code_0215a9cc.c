@@ -150,7 +150,7 @@ void ReceiveP2pStartParentReply(struct Unk020be218 *event) {
                         return;
                     }
                     func_020bfd2c(ReceiveP2pStartMpReply, gP2pWork->mRecvBuffer, (u16) gP2pWork->mRecvBufferSize,
-                                  gP2pWork->mSendBuffer, (u16) gP2pWork->mSendBufferSize, 0, &result);
+                                  gP2pWork->mSendBuffer, gP2pWork->mSendBufferSize, 0, &result);
                     break;
                 case P2P_STATE_CHILD:
                     if (gP2pWork->mResetPending == 0) {

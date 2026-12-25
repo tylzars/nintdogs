@@ -151,7 +151,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     params[1] = 0;
     firstCell = *(const u16 *) &gTrickListRowCellIds[0];
     secondCell = *(const u16 *) &gTrickListRowCellIds[1];
-    thirdCell = *(const u16 *) &gTrickListRowCellIds[2];
+    thirdCell = gTrickListRowCellIds[2];
     {
         struct ScrollBarLayout barLayout = {0, 0, 0x4d, 0x95};
 

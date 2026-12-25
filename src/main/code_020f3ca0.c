@@ -245,11 +245,11 @@ struct CellState *ShowKeepNumber(u32 value) {
     rightX = GetCellLayoutX(3, 9);
     shift = rightX - GetCellLayoutX(3, digitCells[digitCount - 1]);
     for (moveIndex = 0; moveIndex < 9; moveIndex++) {
-        SetCellOffset(3, digitCells[moveIndex], (s16) shift, 0);
+        SetCellOffset(3, digitCells[moveIndex], shift, 0);
     }
-    SetCellOffset(3, 0xb, (s16) shift, 0);
-    SetCellOffset(3, 0xc, (s16) shift, 0);
-    SetCellOffset(3, 0xa, (s16) shift, 0);
+    SetCellOffset(3, 0xb, shift, 0);
+    SetCellOffset(3, 0xc, shift, 0);
+    SetCellOffset(3, 0xa, shift, 0);
 }
 
 void HideKeepNumber(void) {

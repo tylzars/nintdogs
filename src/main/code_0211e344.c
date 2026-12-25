@@ -380,7 +380,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             firstTouchY = gTouchState.mY;
             if (FindRectAtPoint(2, firstTouchX, firstTouchY) == 0) {
                 InitButton(&scene->mButton, 2, 0x20, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-                PressButton(&scene->mButton, (s16) firstTouchX, (s16) firstTouchY);
+                PressButton(&scene->mButton, firstTouchX, firstTouchY);
                 scene->mChoice = -2;
                 scene->mNextState = 7;
                 SetKeepTouchEnabled(0);
@@ -413,7 +413,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 InitButton(&scene->mButton, 2, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], 1, 4, 5, 0, 0, 0, 0xa,
                            0xa);
             }
-            PressButton(&scene->mButton, (s16) firstTouchX, (s16) firstTouchY);
+            PressButton(&scene->mButton, firstTouchX, firstTouchY);
             request->mShowInfoPage = 1;
             scene->mNextState = 7;
             SetKeepTouchEnabled(0);
@@ -534,7 +534,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             InitButton(&scene->mButton, 2, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], 1, 4, 5, 0, 0, 0, 0xa,
                        0xa);
-            PressButton(&scene->mButton, (s16) editTouchX, (s16) editTouchY);
+            PressButton(&scene->mButton, editTouchX, editTouchY);
             request->mShowInfoPage = 0;
             scene->mNextState = 7;
             SetKeepTouchEnabled(0);

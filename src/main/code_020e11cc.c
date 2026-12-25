@@ -318,8 +318,8 @@ void ShuffleIndices(s16 *indices, u32 count, s32 *seed) {
     for (; position < count; position++) {
         random = *seed * 0x10dcd + 1;
         *seed = random;
-        other = position + (u16) random % (u32) (count - position);
-        value = (s16) indices[position];
+        other = position + (u16) random % (count - position);
+        value = indices[position];
         if (value != 0x1f) {
             otherValue = indices[other];
             if (otherValue != 0x1f) {

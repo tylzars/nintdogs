@@ -90,7 +90,7 @@ void QueueHomeClockImages(void) {
     SetCellVisible(2, 0x13, 0);
     QueueCellImageUpload(2, 0x10, v7, v5->mCellLayout, v5->mImages, v6, 0, 1);
     for (v9 = 0; v9 < 0xa; v9++) {
-        QueueCellImageUpload(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, (u16) (v9 + 2), 0);
+        QueueCellImageUpload(2, (u16) (v9 + 0x15), v8, v5->mCellLayout, v5->mImages, v6, v9 + 2, 0);
     }
     QueueCellImageUpload(2, 0x2b, v8, v5->mCellLayout, v5->mImages, v6, 0xd, 0);
     QueueCellImageUpload(2, 0x26, v8, v5->mCellLayout, v5->mImages, v6, 0xc, 0);

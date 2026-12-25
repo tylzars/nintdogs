@@ -377,11 +377,11 @@ void BlendTextColors(s32 frame, s32 frameCount) {
             startRed = (startEntry & 0x1f) << 0x10;
             startGreen = (startEntry & 0x3e0) << 0xb;
             red = frame * ((s16) (endEntry & 0x1f) - (startRed >> 0x10)) / frameCount + (startRed >> 0x10);
-            green = (s16) (frame * (((endEntry & 0x3e0) << 0xb >> 0x10) - (startGreen >> 0x10)) / frameCount +
-                           (startGreen >> 0x10));
+            green = frame * (((endEntry & 0x3e0) << 0xb >> 0x10) - (startGreen >> 0x10)) / frameCount +
+                    (startGreen >> 0x10);
             startBlue = (startEntry & 0x7c00) << 6;
-            blue = (s16) (frame * (((endEntry & 0x7c00) << 6 >> 0x10) - (startBlue >> 0x10)) / frameCount +
-                          (startBlue >> 0x10));
+            blue =
+                frame * (((endEntry & 0x7c00) << 6 >> 0x10) - (startBlue >> 0x10)) / frameCount + (startBlue >> 0x10);
         }
         window->mUnk_1c[colorIndex + 9] = red | (green << 5) | (blue << 0xa);
     }

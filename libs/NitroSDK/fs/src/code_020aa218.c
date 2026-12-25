@@ -885,7 +885,7 @@ void func_020acf4c(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[2].z = b36.z;
     v11 = ((s64) v1->mUnk_00 * 0x28be60db9391LL + 0x80000000000);
     MTX_RotAxis43(&b48, &b12, v10[(u16) ((s32) (v11 >> 32) >> 0xc) >> 4 << 1],
-                  v10[((u16) ((s32) (v11 >> 32) >> 0xc) >> 4 << 1) + 1]);
+                  v10[((u16) ((v11 >> 32) >> 0xc) >> 4 << 1) + 1]);
     ConcatMtx43(&a0->mMotion.mRotation, &b48, &a0->mMotion.mRotation);
 }
 
@@ -991,7 +991,7 @@ void func_020acc6c(struct ItemObject *a0) {
     v28 = v1->mUnk_00;
     v29 = ((s64) v28 * 0x28be60db9391LL + 0x80000000000);
     MTX_RotAxis43(&b36, &b0, v27[(u16) ((s32) (v29 >> 32) >> 0xc) >> 4 << 1],
-                  v27[((u16) ((s32) (v29 >> 32) >> 0xc) >> 4 << 1) + 1]);
+                  v27[((u16) ((v29 >> 32) >> 0xc) >> 4 << 1) + 1]);
     v30 = &a0->mMotion.mRotation;
     ConcatMtx43(v30, &b36, v30);
 }
@@ -1100,7 +1100,7 @@ void func_020ac97c(struct ItemObject *a0) {
     v29 = v1->mUnk_00;
     v30 = ((s64) v29 * 0x28be60db9391LL + 0x80000000000);
     MTX_RotAxis43(&b84, &b0, v28[(u16) ((s32) (v30 >> 32) >> 0xc) >> 4 << 1],
-                  v28[((u16) ((s32) (v30 >> 32) >> 0xc) >> 4 << 1) + 1]);
+                  v28[((u16) ((v30 >> 32) >> 0xc) >> 4 << 1) + 1]);
     v31 = &a0->mMotion.mRotation;
     ConcatMtx43(v31, &b84, v31);
 }

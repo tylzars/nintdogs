@@ -105,13 +105,13 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                 if ((gTouchState.mFlags & 2) != 0) {
                     if (rectId == 4) {
                         InitButton(&scene->mButton, 2, 0x1a, 1, 4, 5, 0, 0, 0, 0xa, 0);
-                        PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                        PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 3;
                         func_0208ff8c(0);
                     } else if (rectId == 5) {
                         InitButton(&scene->mButton, 2, 0x1b, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                        PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                        PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 3;
                         func_0208ff8c(1);

@@ -108,7 +108,7 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
             NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) loader->mUnk_6c, 0x4446434d);
             modelHeap = loader->mUnk_70;
             if (loader->mUnk_6c != modelHeap) {
-                NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) modelHeap, 0x44464357);
+                NNS_FndRecordStateForFrmHeap(modelHeap, 0x44464357);
             }
             NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) loader->mUnk_6c, 0x4446434d);
             return;

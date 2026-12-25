@@ -192,13 +192,13 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 if ((gTouchState.mFlags & 2) != 0) {
                     if (rectId == 0) {
                         InitButton(&scene->mButton, 2, 0, 1, 4, 5, 0, 0, 0, 0xa, 0);
-                        PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                        PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 2;
                         func_0208ff8c(0);
                     } else if (rectId == 1) {
                         InitButton(&scene->mButton, 2, 1, 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                        PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                        PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 2;
                         func_0208ff8c(1);

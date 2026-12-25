@@ -149,7 +149,7 @@ void func_02113938(struct ItemObject *a0) {
     v1->mUnk_38[37].mVisible = 0;
     v1->mUnk_38[38].mVisible = 0;
     v1->mUnk_38[39].mVisible = 0;
-    v4 = (s8) v1->mUnk_08 + 1;
+    v4 = v1->mUnk_08 + 1;
     switch (v4) {
         case 0:
             v1->mUnk_38[36].mVisible = 1;
@@ -191,7 +191,7 @@ void func_02113938(struct ItemObject *a0) {
     if ((v7->mUnk_82.mFlags & 1) == 0) {
         return;
     }
-    v8 = RectTableFindContaining(v1->mUnk_0c, (s16) v7->mUnk_86 + 0x80, 0x60 - (s16) v7->mUnk_88);
+    v8 = RectTableFindContaining(v1->mUnk_0c, v7->mUnk_86 + 0x80, 0x60 - v7->mUnk_88);
     if (v8 == -1) {
         return;
     }
@@ -221,7 +221,7 @@ void func_02113938(struct ItemObject *a0) {
             default:
                 if (v8 == 0x1a) {
                     v16 = 0;
-                    for (v17 = (s8) v1->mUnk_08 + 1; v17 < 3; v17++) {
+                    for (v17 = v1->mUnk_08 + 1; v17 < 3; v17++) {
                         if (func_01ffdb08((s16) v17) != 0 && func_02033edc(func_01ffdb08((s16) (s32) v17)) == 0) {
                             v1->mUnk_08 = v17;
                             v16 = 1;

@@ -53,14 +53,14 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
             }
             if (rectId == 0) {
                 InitButton(&scene->mButton, 2, 0, 1, 0, 1, 0, 0, 0, 0xa, 0);
-                PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                PressButton(&scene->mButton, touchX, touchY);
                 scene->mChoice = 0;
                 scene->mNextState = 1;
                 SetKeepTouchEnabled(0);
                 func_0208ff8c(0x2a);
             } else if (rectId == 1) {
                 InitButton(&scene->mButton, 2, 1, 1, 0, 1, 0, 0, 0, 0xa, 0xa);
-                PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                PressButton(&scene->mButton, touchX, touchY);
                 scene->mChoice = 1;
                 scene->mNextState = 1;
                 SetKeepTouchEnabled(0);

@@ -187,8 +187,8 @@ void func_020c85d0(struct Unk02159e0c *a0) {
                 v4->mUnk_48 = 0;
             }
             a0->mUnk_32 = 0;
-            NNS_FndFreeByStateToFrmHeap((NNSFndHeapHandle) a0->mUnk_28, 0x49464348);
-            NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) a0->mUnk_28, 0x49464348);
+            NNS_FndFreeByStateToFrmHeap(a0->mUnk_28, 0x49464348);
+            NNS_FndRecordStateForFrmHeap(a0->mUnk_28, 0x49464348);
             break;
     }
 }

@@ -59,7 +59,7 @@ void func_020cbc38(void *a0, void *a1) {
     v1->mUnk_20 = 0;
     v1->mUnk_24 = 0;
     v1->mUnk_28 = 0;
-    v2 = (u8 *) a1;
+    v2 = a1;
     v2 += 0x20;
     for (; v3 < v4->mSectionCount; v3++) {
         switch (*(u32 *) v2) {

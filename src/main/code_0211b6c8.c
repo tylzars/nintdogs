@@ -284,7 +284,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 }
                 InitButton(&scene->mButton, 2, gOptionArrowCells[row].mCellIds[stepOrCell + 1 >> 1], 1, 1, 2, 0, 0, 0,
                            0xa, 0);
-                PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                PressButton(&scene->mButton, touchX, touchY);
                 scene->mChangedRow = row;
                 scene->mChangedChoice = choice;
                 scene->mRowChoices[scene->mChangedRow] = scene->mChangedChoice;
@@ -311,7 +311,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                 }
                 if (exitIndex != -1) {
                     InitButton(&scene->mButton, 2, gOptionExitCells[exitIndex], 1, 4, 5, 0, 0, 0, 0xa, 0xa);
-                    PressButton(&scene->mButton, (s16) touchX, (s16) touchY);
+                    PressButton(&scene->mButton, touchX, touchY);
                     scene->mExitButtonIndex = exitIndex;
                     scene->mNextState = 4;
                 }

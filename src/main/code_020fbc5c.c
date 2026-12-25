@@ -59,10 +59,10 @@ void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell) {
     u32 hourAngle;
     u16 hourHandAngle;
 
-    hourAngle = (((u32) data_0214d750->mUnk_2c.mHour % 12) << 16) / 12;
+    hourAngle = ((data_0214d750->mUnk_2c.mHour % 12) << 16) / 12;
     time = &data_0214d750->mUnk_2c;
-    secondAngle = (((u32) time->mSecond << 16) / 60);
-    minuteAngle = (((u32) time->mMinute << 16) / 60);
+    secondAngle = ((time->mSecond << 16) / 60);
+    minuteAngle = ((time->mMinute << 16) / 60);
     hourHandAngle = minuteAngle / 12 + hourAngle;
     if (hourCell != CLOCK_HAND_NONE) {
         SetCellTransform(screen, hourCell, -0x20, -0x20, 0x1000, 0x1000, hourHandAngle, 0x1f, 1);

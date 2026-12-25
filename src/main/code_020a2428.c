@@ -137,9 +137,9 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
                 homeX = 0x80;
             }
             homeRow = row / 2;
-            SetCellOffset(2, scene->mHomeDogCells[homeRow].mButtonCellId, (s16) homeX, 0);
-            SetCellOffset(2, scene->mHomeDogCells[homeRow].mIconCellId, (s16) homeX, 0);
-            SetCellOffset(2, scene->mHomeDogCells[homeRow].mNameCellId, (s16) homeX, 0);
+            SetCellOffset(2, scene->mHomeDogCells[homeRow].mButtonCellId, homeX, 0);
+            SetCellOffset(2, scene->mHomeDogCells[homeRow].mIconCellId, homeX, 0);
+            SetCellOffset(2, scene->mHomeDogCells[homeRow].mNameCellId, homeX, 0);
         }
         hotelX = scene->mRowSlides[row].mOffsetX;
         if (hotelX < -0x80) {
@@ -147,9 +147,9 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         } else if (hotelX > 0x80) {
             hotelX = 0x80;
         }
-        SetCellOffset(2, scene->mHotelDogCells[row].mButtonCellId, (s16) hotelX, 0);
-        SetCellOffset(2, scene->mHotelDogCells[row].mIconCellId, (s16) hotelX, 0);
-        SetCellOffset(2, scene->mHotelDogCells[row].mNameCellId, (s16) hotelX, 0);
+        SetCellOffset(2, scene->mHotelDogCells[row].mButtonCellId, hotelX, 0);
+        SetCellOffset(2, scene->mHotelDogCells[row].mIconCellId, hotelX, 0);
+        SetCellOffset(2, scene->mHotelDogCells[row].mNameCellId, hotelX, 0);
     }
     for (row = scene->mHomeDogCount; row < 3; row++) {
         SetCellVisible(2, scene->mHomeDogCells[row].mButtonCellId, FALSE);

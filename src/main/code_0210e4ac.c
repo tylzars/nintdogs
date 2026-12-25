@@ -218,7 +218,7 @@ void PlaceBubbleBurstEmitter(struct Unk02081174 *emitter) {
     emitter->mUnk_20.z = gBubbleBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
     scale = gBubbleBurstScale;
     emitter->mUnk_54 = scale;
-    emitter->mUnk_4c = (s16) ((s16) scale * (s16) 6);
+    emitter->mUnk_4c = (s16) ((s16) scale * 6);
 }
 
 void PlaceBubbleRecycleEmitter(struct Unk02081174 *emitter) {
@@ -232,7 +232,7 @@ void PlaceBubbleRecycleEmitter(struct Unk02081174 *emitter) {
     emitter->mUnk_20.z = gBubbleBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
     scale = gBubbleBurstScale;
     emitter->mUnk_54 = scale;
-    emitter->mUnk_4c = (s16) ((s16) scale * (s16) 6);
+    emitter->mUnk_4c = (s16) ((s16) scale * 6);
 }
 
 void BurstBubble(struct ItemObject *item) {
@@ -310,7 +310,7 @@ void BlowBubble(struct ItemObject *item) {
     if (found == -1) {
         for (i = 1; i < count; i = (s16) (i + 1)) {
             bubble = GetBubbleItem(i);
-            if ((u32) GetBubbleWork(bubble)->mLifeTimer <= leastLife) {
+            if (GetBubbleWork(bubble)->mLifeTimer <= leastLife) {
                 leastLife = GetBubbleWork(bubble)->mLifeTimer;
                 found = i;
             }

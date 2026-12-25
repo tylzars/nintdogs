@@ -95,7 +95,7 @@ void AdvanceCountTextOpen(struct CountText *text) {
         return;
     }
     offset = -(0xa - frames << 8);
-    SetCellOffset(0, 1, (s16) (offset / 0xa), 0);
+    SetCellOffset(0, 1, offset / 0xa, 0);
 }
 
 void SetupCountTextClose(void) {

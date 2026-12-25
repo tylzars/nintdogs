@@ -65,7 +65,7 @@ void InitScriptNext(struct ScriptNextScreen *screen) {
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
     InitButton(&screen->mNextButton, 2, 0xffff, 0, 0, 0, 0, 0, 0, 0xa, 0xa);
-    screen->mNextButton.mReleaseCallback = (void (*)()) ClearScriptNextPressed;
+    screen->mNextButton.mReleaseCallback = ClearScriptNextPressed;
     SetCellVisible(0, 0, 0);
     SetCellVisible(0, 3, 0);
     SetCellVisible(0, 1, 0);
@@ -83,8 +83,8 @@ void AdvanceScriptNextMain(struct ScriptNextScreen *screen) {
     s16 y;
 
     if (gConsole->mMainTouchEnabled != 0 && (gTouchState.mFlags & 2) != 0) {
-        x = (s16) (s32) gTouchState.mX;
-        y = (s16) (s32) gTouchState.mY;
+        x = (s32) gTouchState.mX;
+        y = (s32) gTouchState.mY;
         if (FindRectAtPoint(0, x, y) == 0 && PressButton(&screen->mNextButton, x, y) != 0) {
             screen->mNextPressed = 1;
             func_020f4b3c();

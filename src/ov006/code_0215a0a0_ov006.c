@@ -47,7 +47,7 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
             return;
         }
         func_02035fd8(dog);
-        func_02035fcc(dog, (s16) (PickRandomBelow_inline((u16) gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
+        func_02035fcc(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
         if (func_02036164(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
@@ -115,7 +115,7 @@ void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWande
             return;
         }
         func_02035fd8(dog);
-        func_02035fcc(dog, (s16) (PickRandomBelow_inline((u16) gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
+        func_02035fcc(dog, (s16) (PickRandomBelow_inline(gMapToolData->mUnk_20[11].mUnk_02) + 0xd));
         if (func_02036164(dog) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:

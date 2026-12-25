@@ -59,7 +59,7 @@ void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2) {
         case 0:
             v11 = a0->mGripThickness;
             v12 = (1 - (s64) v11);
-            AddScaledVec3((s32) ((v12 << 11) >> 12), &b72, &b48, a2);
+            AddScaledVec3((v12 << 11) >> 12, &b72, &b48, a2);
             AddScaledVec3(MUL_FIXED12_ROUNDED(v9, -0x400), &b60, a2, a2);
             return;
         case 1:
