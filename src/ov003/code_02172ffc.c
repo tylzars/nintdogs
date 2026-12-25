@@ -6,7 +6,7 @@
 #include "ov003/code_021734f8.h"
 
 void UpdateDogState944(struct DogObject *dog) {
-    func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 1, 1, 1, 0);
+    UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, 1, 1, 1, 1, 0);
 }
 
 void UpdateDogState945(struct DogObject *dog) {
@@ -20,7 +20,7 @@ void UpdateDogState945(struct DogObject *dog) {
     if (pushed != 0) {
         notPushed = 0;
     }
-    if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, notPushed, 0) != 0) {
+    if (UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, 1, 0, 1, notPushed, 0) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(dog) == 0) {
@@ -30,7 +30,7 @@ void UpdateDogState945(struct DogObject *dog) {
 }
 
 void UpdateDogState946(struct DogObject *dog) {
-    func_ov003_021734f8(dog, 0x3b0, 1, 0x200, 0, 0, 0, 0, 1);
+    UpdateDogFollowItem(dog, 0x3b0, 1, 0x200, 0, 0, 0, 0, 1);
 }
 
 static inline void UpdateDogState947And948_inline(struct DogObject *dog) {
@@ -43,7 +43,7 @@ static inline void UpdateDogState947And948_inline(struct DogObject *dog) {
         dog->mVelocity.y = -(dog->mGravity << 3);
     }
     inRange = IsDogAnimFrameAtLeast(dog, 3) != 0 && IsDogAnimFrameAtMost(dog, 0x14) != 0;
-    if (func_ov003_021734f8(dog, 0x3b0, 1, 0x200, 0, 0, 0, inRange, 0) != 0) {
+    if (UpdateDogFollowItem(dog, 0x3b0, 1, 0x200, 0, 0, 0, inRange, 0) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(dog) == 0) {
@@ -61,7 +61,7 @@ void UpdateDogState948(struct DogObject *dog) {
 }
 
 void UpdateDogState949(struct DogObject *dog) {
-    func_ov003_021734f8(dog, 0x3b0, 2, 0x300, 1, 0, 0, 0, 0);
+    UpdateDogFollowItem(dog, 0x3b0, 2, 0x300, 1, 0, 0, 0, 0);
 }
 
 void UpdateDogState950(struct DogObject *dog) {
@@ -69,7 +69,7 @@ void UpdateDogState950(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
-    if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
+    if (UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(dog) == 0) {
@@ -83,7 +83,7 @@ void UpdateDogState951(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
-    if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
+    if (UpdateDogFollowItem(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(dog) == 0) {
