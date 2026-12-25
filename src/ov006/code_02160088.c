@@ -1,4 +1,5 @@
 #include "ov006/code_02160088.h"
+#include "ov006/code_021627e8.h"
 #include "ov006/code_021625d0.h"
 #include "code_020033f8.h"
 #include "code_02007de4.h"
@@ -9,10 +10,9 @@
 #include "code_0207e0d0.h"
 #include "code_0208e824.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
 #include "sin_cos_table.h"
 #include "code_020852e0.h"
+#include "code_02080f80.h"
 
 char *gAgilityHurdleAPrefix = "NAG";
 

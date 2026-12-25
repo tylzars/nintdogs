@@ -1,8 +1,9 @@
+#include "code_02090d30.h"
 #include "code_02091bb8.h"
+#include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_02087f84.h"
 #include "code_02094d9c.h"
-#include "code_02089c24.h"
 
 s16 gNotePitchStep = 0x1e;
 char *gMusicBoxNames[5] = {"musicbox_dog", "musicbox_mario", "musicbox_puppy", "musicbox_grain_rec", "musicbox_dummy"};

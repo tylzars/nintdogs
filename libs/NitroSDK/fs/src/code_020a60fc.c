@@ -4,10 +4,10 @@
 #include "code_020a6ff8.h"
 #include "code_020aa218.h"
 #include "main/code_020c8354.h"
-#include "main/code_020c8af0.h"
 #include "main/code_020ff1b4.h"
 #include "main/code_0210e4ac.h"
 #include "tick_counter_and_alarm_init.h"
+#include "main/data_021479ec.h"
 
 #define ITEM_LOAD_IDLE 0
 #define ITEM_LOAD_LOADING 1

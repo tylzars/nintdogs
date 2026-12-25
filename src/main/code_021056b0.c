@@ -1,21 +1,16 @@
 #include "main/code_021056b0.h"
-#include "main/code_02106324.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
 #include "code_020a54c0.h"
 #include "main/code_020208f4.h"
-#include "main/code_020cfe78.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020fadd4.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
 #include "main/code_02106ae0.h"
-#include "main/code_02107b64.h"
-#include "main/code_021081f0.h"
 #include "registers.h"
 #include "sin_cos_table.h"
+#include "main/code_020c7e18.h"
+#include "main/code_020ee564.h"
 
 void UpdateHomeScene(struct HomeScene *home) {
     struct Console *system;

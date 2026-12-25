@@ -1,3 +1,4 @@
+#include "texture_vram_key_and_range_save.h"
 #include "frame_palette_vram_alloc.h"
 
 void NNS_GfdGetFrmPlttVramState(u32 *a) {

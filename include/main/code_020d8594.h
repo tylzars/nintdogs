@@ -1,10 +1,9 @@
 #pragma once
 
-#include "code_02006fd8.h"
 #include "graphic_resource_unpack.h"
+#include "main/code_020ca670.h"
+#include "main/data_021314d4.h"
 
-struct ScreenSwap;
-struct CompeFieldArgs;
 struct NetPartnerData;
 struct GroupNode;
 
@@ -67,6 +66,98 @@ struct ItemUseCount {
     /* 0 */ s16 mItemId;
     /* 2 */ u8 mUnk_02;
     /* 3 */ s8 mCount;
+};
+
+struct ScreenSwap {
+    /* 00 */ struct DisplaySettings *mDisplaySettings;
+    /* 04 */ u16 mFlags;
+    /* 06 */ u16 mSwapped;
+    /* 08 */ s16 mSwapTimer;
+    /* 0a */ u16 mRestorePending;
+    /* 0c */ s16 mRestoreMode;
+    /* 0e */ u8 pad_0e[0x2];
+    /* 10 */ s32 mMainPlaneMask;
+};
+
+struct WalkData {
+    /* 0 */ s32 mRoadId;
+    /* 4 */ s16 mNpcRecordIndices[2];
+    /* 8 */ s32 mNpcLevels[1];
+    /* c */ s32 mSecondNpcLevel;
+};
+
+struct CompeEntrant {
+    /* 0 */ s16 mPlace;
+    /* 2 */ s16 mNpcDogIndex;
+    /* 4 */ s16 mScore;
+    /* 6 */ s16 mTime;
+    /* 8 */ s16 mTimeOverLimit;
+};
+
+struct CompeFieldArgs {
+    /* 00 */ s32 mTag;
+    /* 04 */ s16 mPlace;
+    /* 06 */ s16 mTiedForFirst;
+    /* 08 */ s16 mDiscDogScore;
+    /* 0a */ s16 mAgilityScore;
+    /* 0c */ s16 mAgilityTime;
+    /* 0e */ s16 mAgilityTotal;
+    /* 10 */ s16 mDogShowScore;
+    /* 12 */ s16 mFirstJudgeTotal;
+    /* 14 */ s16 mSecondJudgeTotal;
+    /* 16 */ s16 mThirdJudgeTotal;
+    /* 18 */ struct CompeEntrant mEntrants[4];
+};
+
+struct FieldModel {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s32 mRecordPending;
+    /* 8c */ void *mMatRecordBuffer;
+};
+
+struct Field {
+    /* 00 */ struct FieldModel *mModel;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mFieldIndex;
+    /* 08 */ s32 mScale;
+    /* 0c */ s32 mRadius;
+    /* 10 */ s32 mOffsetZ;
+    /* 14 */ s32 mBaseRadius;
+    /* 18 */ struct ModelRes *mModelRes;
+    /* 1c */ struct ModelRes *mVrModelRes;
+    /* 20 */ void *mNsbca;
+    /* 24 */ void *mNsbma;
+    /* 28 */ void *mVrNsbca;
+};
+
+struct FieldDogSlot {
+    /* 0 */ u16 mFlags;
+    /* 2 */ u16 mDogIndex;
+    /* 4 */ void *mSaveData;
+    /* 8 */ u8 (*mTrickVoices)[0x13c];
+    /* c */ u8 (*mTrickPatterns)[0x40];
+    /* 10 */ s16 mReactionLevel;
+    /* 12 */ u8 pad_12[0x2];
+};
+
+struct FieldSetup {
+    /* 00 */ u16 mMode;
+    /* 02 */ u16 mOverlayEntry;
+    /* 04 */ u16 mFieldKind;
+    /* 06 */ s16 mCompeKind;
+    /* 08 */ s16 mCompeClass;
+    /* 0a */ s16 mCourseLevel;
+    /* 0c */ s16 mLastActivity;
+    /* 0e */ s16 mDogIndex;
+    /* 10 */ s16 mItemId;
+    /* 12 */ s16 mIsActivityDone;
+    /* 14 */ s16 mStat7;
+    /* 16 */ s16 mIsNetPlayed;
+    /* 18 */ s16 mListItemId;
+    /* 1a */ s16 mEventKind;
+    /* 1c */ s16 mGuestDogIndex;
+    /* 1e */ u16 mUnk_1e;
+    /* 20 */ struct FieldDogSlot mDogSlots[3];
 };
 
 extern s32 gFieldModelDrop;

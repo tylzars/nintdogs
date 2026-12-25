@@ -5,20 +5,20 @@
 struct ItemObject;
 struct ParticleEmitter;
 
-struct BubbleWork {
-    /* 00 */ s16 mSpawnTimer;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mPresent;
-    /* 08 */ s32 mLaunchRequested;
-    /* 0c */ s32 mSize;
-    /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mLifeTimer;
-    /* 18 */ s32 mRising;
-    /* 1c */ struct ParticleEmitter *mEmitter;
-};
-
 struct BalloonBurstPos {
     /* 0 */ Vec3 mPos;
+};
+
+struct BalloonWork {
+    /* 00 */ s32 mKind;
+    /* 04 */ s32 mShrinking;
+    /* 08 */ u8 mBurstProgress;
+    /* 09 */ u8 pad_09[0x3];
+    /* 0c */ s32 mNoBlowFrames;
+    /* 10 */ u16 mFlightFrames;
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ s32 mBurst;
+    /* 18 */ struct SPLManager *mParticles;
 };
 
 extern s16 gBalloonBurstScale;

@@ -3,9 +3,8 @@
 #include "code_02085d7c.h"
 #include "code_0209d0ac.h"
 #include "code_020a0bf0.h"
-#include "main/code_02102570.h"
 #include "main/code_02102e30.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 static inline void RotateCellsToNextPlace(s32 layer, u16 cell, s32 count) {
     s32 firstY;

@@ -2,12 +2,7 @@
 
 #include "types.h"
 
-struct DecimalDigits {
-    /* 00 */ u8 mSign;
-    /* 02 */ s16 mExponent;
-    /* 04 */ u8 mDigitCount;
-    /* 05 */ u8 mDigits[0x20];
-};
+struct DecimalDigits;
 
 struct DigitFormat {
     /* 00 */ u8 mUnk_00;

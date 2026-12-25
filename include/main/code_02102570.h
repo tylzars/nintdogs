@@ -2,6 +2,16 @@
 
 #include "types.h"
 
+struct CellState {
+    /* 0 */ s32 mVisible;
+    /* 4 */ s16 mPriority;
+    /* 6 */ s16 mOffsetX;
+    /* 8 */ s16 mOffsetY;
+    /* a */ s16 mShiftX;
+    /* c */ s16 mShiftY;
+    /* e */ u8 pad_0e[0x2];
+};
+
 struct CellState *SetCellOffset(s32 layer, s32 cell, s16 x, s32 y);
 void SetLayerCellPriority(s32 layer, s32 cell, s32 value);
 struct ObjRecord *SetCellPalette(s32 layer, s32 cell, s32 palette);

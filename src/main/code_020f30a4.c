@@ -1,6 +1,4 @@
-#include "main/code_020f30a4.h"
-#include "code_0200658c.h"
-#include "main/code_020cd01c.h"
+#include "main/code_020208f4.h"
 #include "code_020a54c0.h"
 #include "code_020c089c.h"
 #include "code_020c0ec0.h"
@@ -9,9 +7,8 @@
 #include "main/code_020ee564.h"
 #include "main/code_020f3ca0.h"
 #include "main/code_020f48ec.h"
-#include "main/code_02102570.h"
-#include "main/code_02107b64.h"
 #include "registers.h"
+#include "main/code_020dc7dc.h"
 
 // Frames the wireless cell keeps showing after a signal
 #define KEEP_WIRELESS_CELL_FRAMES 0x258

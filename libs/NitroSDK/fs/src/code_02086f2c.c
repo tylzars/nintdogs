@@ -1,5 +1,4 @@
 #include "code_02086f2c.h"
-#include "code_020867a8.h"
 
 s32 ReadAtFilePosition(FSFile *file) {
     FSArchive *arc;

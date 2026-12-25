@@ -1,18 +1,12 @@
 #include "main/code_02108470.h"
-#include "main/code_021081f0.h"
-#include "code_020142a4.h"
-#include "code_0209b160.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f83fc.h"
-#include "main/code_020f9db8.h"
-#include "main/code_020fadd4.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02103240.h"
-#include "main/code_02107b64.h"
+#include "main/code_020d6808.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020ee564.h"
+#include "code_02085c58.h"
 
 struct PanelHandlers gDsPointHandlers = {InitDsPoint,           AdvanceDsPoint,      NopSetupDsPointMain,
                                          NopAdvanceDsPointMain, NopSetupDsPointOpen, AdvanceDsPointOpen,

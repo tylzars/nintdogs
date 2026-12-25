@@ -66,4 +66,13 @@ struct NNSG3dResTex {
     /* 3c */ NNSG3dResDict mDict;
 };
 
+typedef struct NNSG3dResDictEntryHeader {
+    /* 00 */ u16 mSizeUnit;
+    /* 02 */ u16 mOfsName;
+    union {
+        /* 04 */ u8 mData[4];
+        /* 04 */ u32 mDataOffset;
+    };
+} NNSG3dResDictEntryHeader;
+
 u32 NNS_G3dPlttGetRequiredSize(const NNSG3dResTex *pTex);

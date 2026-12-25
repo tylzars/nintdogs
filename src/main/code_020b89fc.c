@@ -1,19 +1,16 @@
 #include "main/code_020b89fc.h"
 #include "code_020a5ee4.h"
 #include "code_020a7af4.h"
-#include "code_020b2a54.h"
 #include "code_020b60d4.h"
 #include "code_020b6a24.h"
 #include "code_020b9384.h"
 #include "code_020ba0b0.h"
-#include "code_020ba364.h"
 #include "code_020bafac.h"
 #include "code_020bbd7c.h"
 #include "code_020c2124.h"
-#include "code_020c1ce0.h"
 #include "code_020c4be4.h"
 #include "main/code_020dc7dc.h"
-#include "code_0200658c.h"
+#include "code_020a60fc.h"
 
 void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) {
     s32 newMode;

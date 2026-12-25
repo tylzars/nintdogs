@@ -4,11 +4,6 @@
 
 struct MenuScene;
 
-struct ButtonCellPair {
-    /* 0 */ u16 mFirstCellId;
-    /* 2 */ u16 mSecondCellId;
-};
-
 struct MapLabel {
     /* 0 */ s32 mCellEntry;
     /* 4 */ s32 mLabelIndex;

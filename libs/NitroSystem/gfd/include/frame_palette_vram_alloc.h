@@ -1,6 +1,12 @@
 #pragma once
 
-#include "texture_vram_key_and_range_save.h"
+#include "types.h"
+
+typedef struct NNSGfdFrmPlttVramManager {
+    /* 00 */ u32 mLoAddr;
+    /* 04 */ u32 mHiAddr;
+    /* 08 */ u32 mSzTotal;
+} NNSGfdFrmPlttVramManager;
 
 extern NNSGfdFrmPlttVramManager s_managerState_;
 

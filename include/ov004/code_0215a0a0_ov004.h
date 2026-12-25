@@ -1,6 +1,9 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_020e4f5c.h"
+#include "main/code_02102570.h"
+#include "main/data_02131b24.h"
+#include "graphic_resource_unpack.h"
 
 struct WalkNpcLevels {
     /* 0 */ s32 mLevels[8];
@@ -66,6 +69,87 @@ struct WalkMapBlockOrigin {
 
 struct WalkBlockNames {
     /* 0 */ char *mNames[4][4];
+};
+
+struct WalkRoutePlace {
+    /* 0 */ s8 mX;
+    /* 1 */ s8 mY;
+    /* 2 */ s8 mKind;
+};
+
+struct WalkMap {
+    /* 0000 */ s8 mState;
+    /* 0001 */ u8 mUnk_01;
+    /* 0002 */ u8 pad_02[0x2];
+    /* 0004 */ s32 mMapFrames;
+    /* 0008 */ s32 mScrollFrames;
+    /* 000c */ s32 mBlinkToggle;
+    /* 0010 */ u8 mPageCol;
+    /* 0011 */ u8 mPageRow;
+    /* 0012 */ s16 mScrollStartX;
+    /* 0014 */ s16 mScrollStartY;
+    /* 0016 */ s16 mScrollGoalX;
+    /* 0018 */ s16 mScrollGoalY;
+    /* 001a */ u8 mPrevTileX;
+    /* 001b */ u8 mPrevTileY;
+    /* 001c */ u8 mStartX;
+    /* 001d */ u8 mStartY;
+    /* 001e */ u8 pad_1e[0x2];
+    /* 0020 */ s32 mIsDrawing;
+    /* 0024 */ s32 mStepMax;
+    /* 0028 */ u16 mSavedTiles[300][5];
+    /* 0be0 */ u16 mRouteTiles[29];
+    /* 0c1a */ u16 mTypeTiles[10][72];
+    /* 11ba */ u16 mAreaTiles[8][18];
+    /* 12da */ struct WalkRoutePlace mRoutePlaces[5];
+    /* 12e9 */ u8 pad_12e9[0x3];
+    /* 12ec */ s32 mIsPageLocked;
+    /* 12f0 */ s32 mIsConfirmScrolling;
+    /* 12f4 */ s32 mIsRewinding;
+    /* 12f8 */ s32 mRewindTimer;
+    /* 12fc */ s32 mRewindCount;
+    /* 1300 */ s32 mMarkPointCount;
+    /* 1304 */ u8 mMarkPoints[60][2];
+    /* 137c */ u16 mMarkTileBase[4];
+    /* 1384 */ u16 mMarkTiles[8];
+    /* 1394 */ u16 mMarkScreen[4096];
+    /* 3394 */ s32 mWalkerX;
+    /* 3398 */ s32 mWalkerY;
+    /* 339c */ s32 mStepProgress;
+    /* 33a0 */ struct ItemPickEntry mFoundItem;
+    /* 33a8 */ s32 mFindKind;
+    /* 33ac */ s32 mRoadItemId;
+    /* 33b0 */ u8 mPairSpots[2][2][2];
+    /* 33b8 */ u8 mQuitButtonTimer;
+    /* 33b9 */ u8 mResetButtonTimer;
+    /* 33ba */ u8 mTrailIndex;
+    /* 33bb */ s8 mTrailTimers[6];
+    /* 33c1 */ struct WalkTilePos mTrailTiles[6];
+    /* 33cd */ u8 mIsEventReady;
+    /* 33ce */ u8 pad_33ce[0x2];
+    /* 33d0 */ void *mRects;
+    /* 33d4 */ struct CellLayout *mCellLayout;
+    /* 33d8 */ void *mNceData;
+    /* 33dc */ void *mObjPaletteFile;
+    /* 33e0 */ void *mCharsFile;
+    /* 33e4 */ void *mPaletteFile;
+    /* 33e8 */ void *mBlockScreenMapFiles[4];
+    /* 33f8 */ void *mMarkScreenMapFile;
+    /* 33fc */ NNSG2dPaletteData *mObjPalette;
+    /* 3400 */ struct NNSG2dCharacterData *mChars;
+    /* 3404 */ NNSG2dPaletteData *mPalette;
+    /* 3408 */ struct Unkov004_0216e3c0D *mBlockScreenMap0;
+    /* 340c */ struct Unkov004_0216e3c0D *mBlockScreenMap1;
+    /* 3410 */ struct Unkov004_0216e3c0D *mBlockScreenMap2;
+    /* 3414 */ struct Unkov004_0216e3c0D *mBlockScreenMap3;
+    /* 3418 */ struct Unkov004_0216e3c0D *mMarkScreenMap;
+    /* 341c */ struct CellState mCellStates[42];
+    /* 36bc */ void *mHeap;
+    /* 36c0 */ s32 mRandomSeed;
+    /* 36c4 */ struct WalkRoute *mRoute;
+    /* 36c8 */ s32 mEvent;
+    /* 36cc */ u8 mAnswer;
+    /* 36cd */ u8 pad_36cd[0x3];
 };
 
 extern const s8 gWalkMarkTiles[];

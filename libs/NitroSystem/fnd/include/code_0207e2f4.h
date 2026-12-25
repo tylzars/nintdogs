@@ -1,13 +1,17 @@
 #pragma once
 
-#include "types.h"
-
-struct HeapAllocator;
-struct NNSiFndHeapHead;
+#include "code_02071e20.h"
 
 struct HeapAllocatorFuncs {
     /* 0 */ void *(*mAlloc)();
     /* 4 */ void (*mFree)();
+};
+
+struct HeapAllocator {
+    /* 0 */ const struct HeapAllocatorFuncs *mFuncs;
+    /* 4 */ NNSFndHeapHandle mHeap;
+    /* 8 */ s32 mAlignment;
+    /* c */ s32 mUnk_0c;
 };
 
 extern const struct HeapAllocatorFuncs gFrmHeapAllocatorFuncs;

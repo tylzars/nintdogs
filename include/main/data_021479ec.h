@@ -1,6 +1,23 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "types.h"
+
+struct ItemEntry {
+    /* 00 */ s16 mKind;
+    /* 02 */ s16 mId;
+    /* 04 */ s16 mCategory;
+    /* 06 */ u16 mMessageId;
+    /* 08 */ char *mIconName;
+    /* 0c */ u16 mCount;
+    /* 0e */ u16 mObjectModelId;
+    /* 10 */ u16 mModelId;
+    /* 12 */ u8 mViewDistance;
+    /* 13 */ s8 mViewModelY;
+    /* 14 */ u16 mShopBits;
+    /* 16 */ s16 mPriceRate;
+    /* 18 */ s32 mPrice;
+    /* 1c */ s32 mSellPrice;
+};
 
 extern char gCarStem[];
 extern char gTwigStem[];

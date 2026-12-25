@@ -1,10 +1,11 @@
 #include "main/code_02124a64.h"
 #include "main/code_021247cc.h"
 #include "code_020033f8.h"
+#include "main/code_020208f4.h"
 #include "code_020a6ff8.h"
+#include "code_020a7924.h"
 #include "code_020af390.h"
 #include "main/code_0211c830.h"
-#include "main/code_020e8bd4.h"
 #include "main/code_020e4f5c.h"
 
 const s32 gWalkItemRadii[3] = {0x829, 0xa3d, 0x9c3};

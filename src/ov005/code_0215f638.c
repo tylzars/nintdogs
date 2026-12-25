@@ -1,6 +1,5 @@
 #include "ov005/code_0215f638.h"
 #include "code_02067c84.h"
-#include "code_02080f80.h"
 #include "code_02081aec.h"
 #include "code_020c27d0.h"
 #include "itcm/code_01ff8058.h"
@@ -8,6 +7,7 @@
 #include "ov005/code_02160250.h"
 #include "ov005/code_02160ecc.h"
 #include "code_020852e0.h"
+#include "main/code_02111ea4.h"
 
 s32 gBathParticleScale = 0x1800;
 

@@ -1,6 +1,7 @@
 #include "main/code_0211b514.h"
 #include "main/code_0211b6c8.h"
 #include "color_blend_and_background_affine.h"
+#include "main/code_020ee564.h"
 #include "main/code_020ed8a0.h"
 #include "registers.h"
 

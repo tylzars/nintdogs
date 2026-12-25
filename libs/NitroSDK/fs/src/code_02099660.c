@@ -1,10 +1,10 @@
 #include "code_02099660.h"
 #include "code_0207f3ec.h"
-#include "code_0207fd18.h"
 #include "code_020972d4.h"
 #include "code_02094d9c.h"
 #include "code_0206cbc4.h"
-#include "code_02088dd0.h"
+#include "code_02093754.h"
+#include "code_020976e8.h"
 
 s32 gMicWaveSampleLimit;
 s8 *gMicWaveWritePos;

@@ -1,9 +1,10 @@
 #include "main/code_02112af0.h"
 #include "code_020033f8.h"
 #include "code_0206810c.h"
+#include "code_020681f8.h"
 #include "code_0206a6b4.h"
-#include "code_02080f80.h"
 #include "code_020a6ff8.h"
+#include "code_020a7924.h"
 #include "code_020a7af4.h"
 #include "code_020a85bc.h"
 #include "code_020af390.h"
@@ -11,13 +12,12 @@
 #include "code_020b0e44.h"
 #include "code_020b182c.h"
 #include "code_020b1bec.h"
-#include "code_020b23f4.h"
 #include "itcm/code_01ff8058.h"
-#include "code_02089c24.h"
 #include "main/code_020a8df4.h"
 #include "main/code_021143e8.h"
 #include "code_020852e0.h"
 #include "main/code_02113760.h"
+#include "main/code_02111ea4.h"
 
 struct TrophyHeldParams gTrophyHeldParams = {{-1, 0, 0x19a, 0, 0, 0x334}};
 

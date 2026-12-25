@@ -1,5 +1,4 @@
 #include "code_020647a0.h"
-#include "code_020652a4.h"
 #include "code_02065508.h"
 
 WMArm9Buf *WMi_GetSystemWork(void);

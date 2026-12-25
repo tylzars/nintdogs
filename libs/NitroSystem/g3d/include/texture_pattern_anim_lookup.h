@@ -4,15 +4,6 @@
 #include "linked_list_add_remove_and_walk.h"
 #include "model_set_and_texture_getters.h"
 
-typedef struct NNSG3dResDictEntryHeader {
-    /* 00 */ u16 mSizeUnit;
-    /* 02 */ u16 mOfsName;
-    union {
-        /* 04 */ u8 mData[4];
-        /* 04 */ u32 mDataOffset;
-    };
-} NNSG3dResDictEntryHeader;
-
 typedef struct NNSG3dResDictTexPatAnmData {
     /* 00 */ u16 mNumFV;
     /* 02 */ u16 mFlag;

@@ -4,7 +4,8 @@
 #include "code_02067ef8.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffe698.h"
-#include "code_02006fd8.h"
+#include "main/code_02118a30.h"
+#include "code_020a7924.h"
 
 const s32 gDollNodeSwings[6] = {0, 1, 1, 1, 1, 1};
 

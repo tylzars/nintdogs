@@ -1,9 +1,11 @@
 #include "code_02091bb8.h"
-#include "code_0200615c.h"
+#include "code_02006fd8.h"
+#include "main/code_020208f4.h"
+#include "code_02088dd0.h"
 #include "code_0208e824.h"
 #include "code_020927e0.h"
+#include "code_0209295c.h"
 #include "code_02094d9c.h"
-#include "code_02089c24.h"
 #include "data_0212941c.h"
 
 const u8 gVariantAmbientSeqArcNos[8] = {0x53, 0x54, 0x57, 0x58, 0x55, 0x56, 0x55, 0x55};

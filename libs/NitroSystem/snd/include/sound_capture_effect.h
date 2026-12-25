@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020703a4.h"
+#include "sound_fader_init.h"
 
 #define SOUND_CAPTURE_CHANNEL_BITS 0xa
 #define SOUND_CAPTURE_UNIT_BITS 0x3

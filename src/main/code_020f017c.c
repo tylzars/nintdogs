@@ -1,8 +1,7 @@
 #include "main/code_020f017c.h"
-#include "main/code_020ef7b8.h"
-#include "main/code_020ed274.h"
+#include "main/code_020f0254.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_02103240.h"
+#include "main/code_020ee564.h"
 
 struct SceneHandlers gTouchNoteSceneHandlers = {0,
                                                 'h---',

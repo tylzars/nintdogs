@@ -1,18 +1,16 @@
 #include "code_020033f8.h"
-#include "code_0200658c.h"
+#include "code_0200615c.h"
 #include "main/code_020208f4.h"
 #include "code_020c089c.h"
 #include "color_blend_and_background_affine.h"
-#include "main/code_020ca670.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020fc540.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
 #include "registers.h"
+#include "main/code_020ee564.h"
 
 #pragma explicit_zero_data on
 // Frames waited for a press before the wait ends

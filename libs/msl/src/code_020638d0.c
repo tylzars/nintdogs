@@ -1,5 +1,4 @@
 #include "code_020638d0.h"
-#include "code_0205e340.h"
 
 s32 gFloatStatus;
 struct FloatTrapTable gFloatTrapTable;

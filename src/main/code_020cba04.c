@@ -1,6 +1,5 @@
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "code_0209be34.h"
 #include "main/code_020cad58.h"
 
 #define MESSAGE_SECTION_INF1 0x31464e49

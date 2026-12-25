@@ -1,12 +1,12 @@
 #include "main/code_02116be0.h"
-#include "code_02089c24.h"
+#include "code_02088dd0.h"
 #include "code_020a7924.h"
 #include "code_020af390.h"
-#include "main/code_020d6808.h"
 #include "main/code_020f9bd4.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02117310.h"
 #include "vram_transfer_queue.h"
+#include "code_02073968.h"
 
 const u16 gRecordDiscColors[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},
                                      {0x14a5, 0x398c, 0x7a04, 0x5163},

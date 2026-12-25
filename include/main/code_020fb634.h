@@ -1,6 +1,20 @@
 #pragma once
 
-struct DcPointPanel;
+#include "main/code_020ec1ec.h"
+#include "main/code_020fadd4.h"
+
+struct DcPointPanel {
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ struct NumberDisplay mNoticeNumber;
+    /* 02c */ struct NumberDisplay mDistanceNumber;
+    /* 054 */ struct NumberDisplay mSecondsNumber;
+    /* 07c */ struct NumberDisplay mTotalNumber;
+    /* 0a4 */ u16 mDistance;
+    /* 0a6 */ u16 mSeconds;
+    /* 0a8 */ u16 mTotalPoints;
+    /* 0aa */ u8 pad_aa[0x9a];
+    /* 144 */ struct PointNotice mNotice;
+};
 
 extern struct PanelHandlers gDcPointPanelHandlers;
 

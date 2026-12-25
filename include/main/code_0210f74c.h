@@ -23,15 +23,6 @@ struct CarWork {
     /* 38 */ s32 mSoundIndex;
 };
 
-struct HeliWork {
-    /* 0 */ s32 mFlightFrames;
-    /* 4 */ s32 mLiftLevel;
-    /* 8 */ s32 mRotorPerFrame;
-    /* c */ u16 mRotorAngle;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-};
-
 void UpdateHeliState(struct ItemObject *item);
 void RotateHeliPrA(struct NNSG3dRS *unused, MtxFx43 *mtx);
 void RotateHeliPrB(struct NNSG3dRS *unused, MtxFx43 *mtx);

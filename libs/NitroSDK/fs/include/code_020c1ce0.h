@@ -1,10 +1,15 @@
 #pragma once
 
-#include "types.h"
+#include "code_020b2a54.h"
 
 struct DogCamera;
 struct FieldCamera;
-struct WalkCamera;
+
+struct WalkCamera {
+    /* 00 */ struct CameraView mView;
+    /* 28 */ s16 mViewKind;
+    /* 2a */ u8 pad_2a[0x2];
+};
 
 void SetupAllDogsCamera(void *camera);
 struct DogCamera *NopUpdateAllDogsCamera(struct DogCamera *camera);

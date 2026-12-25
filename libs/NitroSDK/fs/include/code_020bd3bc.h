@@ -1,9 +1,7 @@
 #pragma once
 
+#include "code_020b2a54.h"
 #include "code_020bf57c.h"
-
-struct AgilityCamera;
-struct CameraView;
 
 #define WIRELESS_LINK_CHILD 3
 #define WIRELESS_LINK_PARENT 2
@@ -28,62 +26,15 @@ struct CameraView;
 #define AGILITY_CAMERA_FIXED 1
 #define AGILITY_CAMERA_FOLLOW 2
 
-// Measure channel results use mStateCode for the channel and mAid for its load.
-struct WirelessSsid {
-    /* 0 */ u8 mTagFirst;
-    /* 1 */ u8 mTagSecond;
-    /* 2 */ u8 mTagThird;
-    /* 3 */ u8 pad_03[0x15];
-};
-
-struct WirelessLinkWork {
-    /* 00 */ const ParentParameter *mParentParam;
-    /* 04 */ s32 mSendSize;
-    /* 08 */ u8 *mSendBuffer;
-    /* 0c */ s32 mRecvSize;
-    /* 10 */ u8 *mRecvBuffer;
-    /* 14 */ void (*mReceiveCallback)();
-    /* 18 */ void (*mEventCallback)();
-    /* 1c */ void (*mScanCallback)();
-    /* 20 */ s32 mState;
-    /* 24 */ s32 mNextState;
-    /* 28 */ u16 mErrorCode;
-    /* 2a */ u16 mErrorApi;
-    /* 2c */ BOOL mHasError;
-    /* 30 */ s16 mResetRequested;
-    /* 32 */ u8 pad_32[0x2];
-    /* 34 */ BOOL mCanSend;
-    /* 38 */ s32 pad_38[1];
-    /* 3c */ u16 mChannel;
-    /* 3e */ u16 mBestChannelLoad;
-    /* 40 */ BOOL mAutoConnect;
-    /* 44 */ u16 mUnk_44;
-    /* 46 */ u16 mUnk_46;
-    /* 48 */ s16 mScanMissCount;
-    /* 4a */ s16 mScanMissLimit;
-    /* 4c */ s16 mTurnIndex;
-    /* 4e */ s16 mPatternIndex;
-    /* 50 */ s16 mPlainPeerBlockTimer;
-    /* 52 */ u8 pad_52[0x2];
-    /* 54 */ BOOL mIsListedParent;
-    /* 58 */ struct WirelessSsid mConnectSsid;
-    /* 70 */ s16 mTurnTimer;
-};
-
-struct WirelessScanResult {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u8 mMacAddress[6];
-    /* 0a */ u8 pad_0a[0x2c];
-    /* 36 */ u16 mChannel;
-    /* 38 */ u8 pad_38[0x4];
-    /* 3c */ u16 mGameInfoLength;
-    /* 3e */ u8 pad_3e[0x6];
-    /* 44 */ s32 mGgid;
-    /* 48 */ u8 pad_48[0x3];
-    /* 4b */ u8 mAttribute;
-    /* 4c */ u8 pad_4c[0x2];
-    /* 4e */ u16 mChildMaxSize;
-    /* 50 */ u8 mGameInfo[0x70];
+struct AgilityCamera {
+    /* 00 */ s32 mState;
+    /* 04 */ u16 mOrbitAngle;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ struct CameraView mFollowView;
+    /* 30 */ struct CameraView mCloseView;
+    /* 58 */ s32 mUseCloseView;
+    /* 5c */ s16 mDogIndex;
+    /* 5e */ u8 pad_5e[0x2];
 };
 
 void ReceiveWirelessEndScanReply(WirelessMessage *result);

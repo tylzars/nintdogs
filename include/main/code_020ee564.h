@@ -1,7 +1,142 @@
 #pragma once
 
 #include "main/code_020a2428.h"
+#include "main/code_020cc580.h"
+#include "main/code_020ed274.h"
+#include "main/code_020f2664.h"
+#include "main/code_020f30a4.h"
+#include "main/code_020f83fc.h"
+#include "main/code_020f9db8.h"
+#include "main/code_020fadd4.h"
+#include "main/code_020fc3f4.h"
+#include "main/code_020fc67c.h"
+#include "main/code_020ff1b4.h"
+#include "main/code_02102570.h"
+#include "main/code_02103240.h"
 #include "main/code_02106324.h"
+
+struct SceneHandlers {
+    /* 00 */ u32 mUnk_00;
+    /* 04 */ u32 mTagEnd;
+    /* 08 */ u32 mTagStart;
+    /* 0c */ void (*mInit)();
+    /* 10 */ void (*mUpdate)();
+    /* 14 */ void (*mSetupMain)();
+    /* 18 */ void (*mUpdateMain)();
+    /* 1c */ void (*mBeforeTransfer)();
+    /* 20 */ s32 (*mAfterTransfer)();
+    /* 24 */ void (*mSetupEnter)();
+    /* 28 */ void (*mUpdateEnter)();
+    /* 2c */ void (*mSetupLeave)();
+    /* 30 */ void (*mUpdateLeave)();
+};
+
+struct Console {
+    /* 00000 */ s32 mHeapStateRecorded;
+    /* 00004 */ NNSFndHeapHandle mHeap;
+    /* 00008 */ struct ArchiveSlot mArchives;
+    /* 00018 */ u8 pad_18[0x90];
+    /* 000a8 */ s32 mMode;
+    /* 000ac */ s32 mState;
+    /* 000b0 */ s32 mUpdateBlocked;
+    /* 000b4 */ s32 mNextScene;
+    /* 000b8 */ s32 mScene;
+    /* 000bc */ s32 mPrevScene;
+    /* 000c0 */ struct SceneHandlers *mHandlers;
+    /* 000c4 */ u32 mSceneWork[0x706];
+    /* 01cdc */ u8 pad_1cdc[0x4];
+    /* 01ce0 */ s32 mLastMainMenuChoice;
+    /* 01ce4 */ u8 pad_1ce4[0x8];
+    /* 01cec */ s32 mItemListCategory;
+    /* 01cf0 */ s32 mItemListMode;
+    /* 01cf4 */ u16 mItemListStartItemId;
+    /* 01cf6 */ u8 pad_1cf6[0x16];
+    /* 01d0c */ struct ScriptData mScriptData;
+    /* 01d20 */ struct KeyboardSettings mKeyboardSettings;
+    /* 01d30 */ s32 mKeepScreenPressScene;
+    /* 01d34 */ u8 pad_1d34[0x10];
+    /* 01d44 */ u16 mAccessoryFocusItemId;
+    /* 01d46 */ u8 pad_1d46[0x2];
+    /* 01d48 */ struct DogSelectPick mDogSelectPick;
+    /* 01d50 */ u8 pad_1d50[0x4];
+    /* 01d54 */ s32 mSavedOptionTopChoice;
+    /* 01d58 */ u8 pad_1d58[0x4];
+    /* 01d5c */ s32 mSavedOwnerInfoChoice;
+    /* 01d60 */ u8 pad_1d60[0xc];
+    /* 01d6c */ u16 mFriendIndex;
+    /* 01d6e */ u8 pad_1d6e[0x2];
+    /* 01d70 */ s32 mCompeChoice;
+    /* 01d74 */ u8 pad_1d74[0xc];
+    /* 01d80 */ s32 mHomeChoice;
+    /* 01d84 */ struct ShopParams mShopParams;
+    /* 01da0 */ u8 pad_1da0[0x4];
+    /* 01da4 */ s32 mSingleItem;
+    /* 01da8 */ u8 pad_1da8[0x4];
+    /* 01dac */ s16 mShopDogIndex;
+    /* 01dae */ u8 pad_1dae[0x16];
+    /* 01dc4 */ s32 mSavedDogInfoChoice;
+    /* 01dc8 */ s32 mDogInfoDogIndex;
+    /* 01dcc */ u8 pad_1dcc[0x4];
+    /* 01dd0 */ s32 mDogReportDogIndex;
+    /* 01dd4 */ s32 mTrickListDogIndex;
+    /* 01dd8 */ u8 pad_1dd8[0xc];
+    /* 01de4 */ struct OamBuffer *mMainOamBuffer;
+    /* 01de8 */ struct OamBuffer *mSubOamBuffer;
+    /* 01dec */ struct CellLayer mLayers[4];
+    /* 0283c */ struct CellState mCellStates[4][0x80];
+    /* 0483c */ u32 mLayer0CharOffset;
+    /* 04840 */ u32 mLayer1CharOffset;
+    /* 04844 */ u32 mLayer2CharOffset;
+    /* 04848 */ u32 mLayer3CharOffset;
+    /* 0484c */ s64 mLastTick;
+    /* 04854 */ s32 mElapsedTime;
+    /* 04858 */ s32 mTouchBlocked;
+    /* 0485c */ s32 mMainTouchEnabled;
+    /* 04860 */ s32 mSubTouchEnabled;
+    /* 04864 */ s32 mEnterDone;
+    /* 04868 */ s32 mLeaveDone;
+    /* 0486c */ s32 mActionRequested;
+    /* 04870 */ s32 mTransferMask;
+    /* 04874 */ s32 mTransferAddPending;
+    /* 04878 */ s32 mTransferAddMask;
+    /* 0487c */ s32 mSetupEnterPending;
+    /* 04880 */ s32 mSetupMainPending;
+    /* 04884 */ s32 mSetupLeavePending;
+    /* 04888 */ s32 mUnk_4888;
+    /* 0488c */ s32 mUnk_488c;
+    /* 04890 */ s32 mCursorX;
+    /* 04894 */ s32 mCursorY;
+    /* 04898 */ s32 mCursorVisible;
+    /* 0489c */ u8 pad_489c[0x14];
+    /* 048b0 */ s32 mClockLoaded;
+    /* 048b4 */ s16 mItemKind;
+    /* 048b6 */ s16 mItemId;
+    /* 048b8 */ s32 mKeepPress;
+    /* 048bc */ s32 mKeepPressDone;
+    /* 048c0 */ s32 mMainMenuChoice;
+    /* 048c4 */ s32 mMapChoice;
+    /* 048c8 */ u16 mTextBuffer[0x200];
+    /* 04cc8 */ struct ScriptWindow mMessageWindow;
+    /* 05028 */ struct KeepState mKeep;
+    /* 05254 */ struct PanelState mPanel;
+    /* 053f4 */ struct ClockState mClock;
+    /* 05420 */ u8 pad_5420[0xc8];
+    /* 054e8 */ struct TextBoxPool mTextBoxPool;
+    /* 11060 */ u8 pad_11060[0xdc];
+    /* 1113c */ struct Clock3d mClock3d;
+    /* 1114c */ u16 mUnk_1114c;
+    /* 1114e */ u8 pad_1114e[0x2];
+    /* 11150 */ s32 mUnk_11150;
+    /* 11154 */ u16 mUnk_11154;
+    /* 11156 */ u8 pad_11156[0x2];
+    /* 11158 */ s32 mMoney;
+    /* 1115c */ s32 mFadeEnabled;
+    /* 11160 */ u16 mFadeLevel;
+    /* 11162 */ u16 mFadePerFrame;
+    /* 11164 */ u8 mDsTrickValue;
+    /* 11165 */ u8 pad_11165[0x3];
+    /* 11168 */ u16 *mDsTrickText;
+};
 
 BOOL IsKeepTrickButtonAllowed(void);
 struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap);
@@ -22,4 +157,8 @@ static inline struct HotelSelectScene *GetHotelSelectSceneWork(struct Console *c
 
 static inline struct HomeScene *GetHomeSceneWork(struct Console *console) {
     return (struct HomeScene *) console->mSceneWork;
+}
+
+static inline struct CellLayer *GetConsoleLayer_inline(s32 layer) {
+    return &gConsole->mLayers[layer];
 }

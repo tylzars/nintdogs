@@ -1,7 +1,7 @@
 #pragma once
 
 #include "overlay_load_start_and_unload.h"
-#include "sound_archive_open_and_lookup.h"
+#include "file_command_handlers.h"
 
 #define ARCHIVE_SYNC_COMMANDS_MASK 0x1fc
 #define ARCHIVE_NAME_SINGLE_CHAR_MAX 0xff

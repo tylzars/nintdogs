@@ -1,6 +1,7 @@
 #include "main/code_020df848.h"
 #include "main/code_020208f4.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020dc7dc.h"
 
 u16 *GetFieldDogNameInsert(s32 tag, s32 a1) {
     u16 *name;

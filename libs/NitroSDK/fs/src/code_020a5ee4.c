@@ -1,9 +1,8 @@
 #include "code_020a5ee4.h"
 #include "code_020033f8.h"
-#include "code_0200658c.h"
+#include "code_020a60fc.h"
 #include "code_020a6ff8.h"
 #include "code_020a7af4.h"
-#include "main/code_020ca3a8.h"
 #include "sin_cos_table.h"
 
 u16 gFieldCameraDebugSlot = 6;

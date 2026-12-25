@@ -1,6 +1,8 @@
 #pragma once
 
-#include "code_02006fd8.h"
+#include "main/code_020ca670.h"
+#include "main/code_020cfe78.h"
+#include "code_02089c24.h"
 
 struct DogLoader;
 

@@ -2,6 +2,7 @@
 #include "code_020033f8.h"
 #include "code_0200658c.h"
 #include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_020c27d0.h"
 #include "code_0205ece8.h"
 #include "code_020782bc.h"
@@ -10,9 +11,6 @@
 #include "code_0207e124.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020c9180.h"
-#include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
-#include "main/code_020d6808.h"
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_0215f638.h"
 

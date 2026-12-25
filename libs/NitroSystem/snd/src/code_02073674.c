@@ -3,7 +3,6 @@
 #include "code_020737fc.h"
 #include "sound_fader.h"
 #include "finished_command_and_player_status.h"
-#include "code_02071070.h"
 
 NNSSndStrmPlayer sStrmPlayer[4];
 

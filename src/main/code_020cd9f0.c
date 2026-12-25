@@ -1,7 +1,6 @@
-#include "code_0200615c.h"
+#include "code_02006fd8.h"
 #include "code_0206cbc4.h"
 #include "main/code_020cd01c.h"
-#include "main/code_020cfe78.h"
 #include "main/code_020d0928.h"
 
 void NopCompareMacAddress(struct TimeStamp *stamp, s32 unused, s32 unused2, u8 *mac) {

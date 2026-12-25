@@ -1,7 +1,16 @@
 #pragma once
 
-#include "main/code_0211a140.h"
-#include "code_020c1b80.h"
+#include "types.h"
+
+struct ItemPickTotals {
+    /* 0 */ u16 mTotalWeights[6];
+};
+
+struct ItemPickEntry {
+    /* 0 */ u8 mKind;
+    /* 1 */ u8 mId;
+    /* 2 */ u8 mTiers[0x6];
+};
 
 extern const struct ItemPickTotals gItemPickTotals[];
 extern const struct ItemPickEntry gItemPickEntries[227];

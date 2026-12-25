@@ -1,11 +1,6 @@
 #include "main/code_02109f60.h"
-#include "main/code_021099f4.h"
-#include "code_0209b160.h"
-#include "main/code_020ed274.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
 #include "registers.h"
-#include "main/code_020fadd4.h"
+#include "main/code_020ee564.h"
 
 struct PanelHandlers gDigitalClockFuncs = {InitDigitalClock,          AdvanceDigitalClock,     NopDigitalClockSetupMain,
                                            AdvanceDigitalClockMain,   SetupDigitalClockOpen,   AdvanceDigitalClockOpen,

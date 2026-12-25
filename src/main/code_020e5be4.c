@@ -1,11 +1,9 @@
 #include "main/code_020e5be4.h"
 #include "code_020033f8.h"
 #include "main/code_020208f4.h"
-#include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "code_0209b160.h"
-#include "main/code_020ca670.h"
 #include "main/code_020d5bfc.h"
+#include "main/code_020d6808.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020dedf8.h"
@@ -19,6 +17,7 @@
 #include "ov006/code_02162a30.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020ee564.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyWalkReturnText[2] = {0, 0};

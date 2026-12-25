@@ -1,42 +1,75 @@
 #pragma once
 
 #include "code_02006fd8.h"
+#include "main/code_020ca670.h"
+#include "code_02089c24.h"
 #include "code_0200658c.h"
 
-struct Unk020ad6fcB {
-    /* 00 */ struct ItemPhysicsParams *mUnk_00;
-    /* 04 */ s32 mUnk_04[1];
-    /* 08 */ s32 pad_08[2];
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ struct DiscShape *mUnk_14;
-    /* 18 */ s32 mUnk_18;
+struct Motion {
+    /* 00 */ Vec3 mVelocity;
+    /* 0c */ Vec3 mPos;
+    /* 18 */ MtxFx43 mRotation;
 };
 
-struct PotWork {
-    /* 00 */ struct ItemPhysicsParams *mUnk_00;
-    /* 04 */ s32 mMoney;
-    /* 08 */ s32 mPrizeTier;
+struct ItemStatus {
+    /* 00 */ s16 mNextHolderIndex;
+    /* 02 */ s16 mNextSecondHolderIndex;
+    /* 04 */ s16 mState;
+    /* 06 */ s16 mPrevUpdateState;
+    /* 08 */ s16 mKind;
+    /* 0a */ s16 mCategory;
+    /* 0c */ s16 mHolderIndex;
+    /* 0e */ s16 mSecondHolderIndex;
+    /* 10 */ s16 mControlIndex;
+    /* 12 */ u16 mPlacedFrames;
+    /* 14 */ u16 mActiveFrames;
+    /* 16 */ u16 mContactTimer;
+    /* 18 */ u16 mFreeFrames;
+    /* 1a */ s16 mReactionOverride;
+    /* 1c */ s32 mMoveLevel;
+    /* 20 */ s32 mShadowScale;
 };
 
-struct UpAxis {
-    /* 0 */ Vec3 mVec;
-};
-
-struct DiscShape {
-    /* 0 */ s32 mHalfHeight;
-    /* 4 */ s32 mShadowScale;
-    /* 8 */ s32 mRadius;
-    /* c */ s32 mGripLength;
-};
-
-struct CameraOrbit {
-    /* 0 */ u16 mYaw;
-    /* 2 */ u8 pad_02[0x2];
-    /* 4 */ s32 mHeight;
-    /* 8 */ s16 mMode;
-    /* a */ u8 pad_0a[0x2];
-    /* c */ struct CameraView mView;
+struct ItemObject {
+    /* 000 */ struct ModelObject mModelObject;
+    /* 088 */ s16 mItemIndex;
+    /* 08a */ s16 mNextState;
+    /* 08c */ struct ItemStatus mStatus;
+    /* 0b0 */ struct Motion mMotion;
+    /* 0f8 */ s32 mRadius;
+    /* 0fc */ Vec3 mHalfExtents;
+    /* 108 */ s32 mFaceWeights[6];
+    /* 120 */ s32 mHitRadius;
+    /* 124 */ s32 mGripThickness;
+    /* 128 */ s32 mGripLength;
+    /* 12c */ s32 mGripOffsetKind;
+    /* 130 */ MtxFx43 mGripMtx;
+    /* 160 */ u8 mUprightAxis;
+    /* 161 */ u8 pad_161[0x1];
+    /* 162 */ s16 mHoldEaseTimer;
+    /* 164 */ s32 mPrevUsedGrip;
+    /* 168 */ s32 mHoldKind;
+    /* 16c */ s32 mContactFlags;
+    /* 170 */ Vec3 mPrevPos;
+    /* 17c */ Vec3 mPosCopy;
+    /* 188 */ s32 mIsHolderNotified;
+    /* 18c */ struct ItemObject *mShadow;
+    /* 190 */ struct SoundEmitter mSound;
+    /* 1dc */ u16 mUnk_1dc;
+    /* 1de */ u8 pad_1de[0x2];
+    /* 1e0 */ struct Unk020a72f0B *mUnk_1e0;
+    /* 1e4 */ s32 pad_1e4[2];
+    /* 1ec */ s32 mArcName;
+    /* 1f0 */ void (*mRemoveCallback)(struct ItemObject *);
+    /* 1f4 */ void (*mEnterStateCallback)(struct ItemObject *);
+    /* 1f8 */ void (*mUpdateStateCallback)(struct ItemObject *);
+    /* 1fc */ void (*mPlaceCallback)(struct ItemObject *);
+    /* 200 */ void (*mMoveLevelCallback)(struct ItemObject *);
+    /* 204 */ void (*mSoundCallback)(struct ItemObject *);
+    /* 208 */ void (*mDisplayCallback)(struct ItemObject *);
+    /* 20c */ void (*mPreDrawCallback)(struct ItemObject *);
+    /* 210 */ s32 (*mDebugCallback)();
+    /* 214 */ void *mWork;
 };
 
 void NopItem();
@@ -47,10 +80,6 @@ static inline s32 NormalizeVecUnlessTiny_inline(Vec3 *vec) {
         return 0;
     }
     return NormalizeAndGetLength(vec, vec);
-}
-
-static inline struct PotWork *GetItemPhysicsWork_inline(struct ItemObject *item) {
-    return item->mWork;
 }
 
 static inline void NormalizeVecUnlessTiny_inline2(Vec3 *vec) {
@@ -64,4 +93,24 @@ static inline s32 TryNormalizeVec3_inline(Vec3 *vec) {
         return NormalizeAndGetLength(vec, vec);
     }
     return 0;
+}
+
+static inline s32 PushAboveFloor_inline(struct ItemObject *item, s32 floorY, Vec3 *offset) {
+    s32 height;
+
+    height = item->mMotion.mPos.y;
+    if (height < floorY) {
+        offset->y = offset->y + (floorY - height);
+        return 1;
+    }
+    return 0;
+}
+
+static inline void SetItemScale_inline(struct ItemObject *item, s32 value) {
+    Vec3 *scale;
+
+    scale = &item->mModelObject.mScale;
+    scale->x = value;
+    scale->y = value;
+    scale->z = value;
 }

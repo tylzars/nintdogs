@@ -1,10 +1,11 @@
 #include "main/code_0211078c.h"
+#include "main/code_020208f4.h"
 #include "code_020681f8.h"
-#include "code_02089c24.h"
 #include "code_020a6ff8.h"
 #include "code_020b0e44.h"
 #include "code_020b182c.h"
 #include "main/code_02110960.h"
+#include "code_020a7924.h"
 
 void InitHeliAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitHeliItem(item, heap, 0x43);

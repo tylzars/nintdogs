@@ -42,6 +42,11 @@ struct FontFileBlock {
     };
 };
 
+struct CodeRange {
+    /* 0 */ u16 mFirst;
+    /* 2 */ u16 mLast;
+};
+
 s32 NopFileCommand(struct FSFile *file);
 s32 GetTextStartX();
 s32 GetTextStartY();

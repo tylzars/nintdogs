@@ -2,7 +2,6 @@
 #include "code_02087cd8.h"
 #include "code_02065194.h"
 #include "code_02065508.h"
-#include "code_020867a8.h"
 #include "code_02087670.h"
 
 void MI_CpuFill8(void *dstp, u32 data, u32 size);

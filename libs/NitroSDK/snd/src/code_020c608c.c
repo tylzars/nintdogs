@@ -1,7 +1,6 @@
 #include "code_020c608c.h"
 #include "wireless_library_init_and_messaging.h"
 #include "code_020c52a8.h"
-#include "code_020c5e0c.h"
 #include "sound_archive_open_and_lookup.h"
 
 // Copies the instrument that program and key select; FALSE when there is none.

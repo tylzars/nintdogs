@@ -4,6 +4,7 @@
 #include "main/code_020dbb00.h"
 #include "ov005/code_02164100.h"
 #include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 #include "code_020748c0.h"
 
 static inline s32 IsTouchPointItemCategory10(s32 itemIndex) {

@@ -6,8 +6,8 @@
 #include "code_0207ed20.h"
 #include "code_0207ef2c.h"
 #include "dma_and_halfword_copy_and_fill.h"
+#include "code_020653c8.h"
 #include "code_02066588.h"
-#include "code_020652a4.h"
 
 void CARDi_OnReadCard(void) {
     s32 v1;

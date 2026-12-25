@@ -1,12 +1,9 @@
 #include "main/code_020f11f4.h"
 #include "code_0200658c.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f6cd8.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
+#include "main/code_020ee564.h"
 
 struct SceneHandlers gInfoSceneHandlers = {0,
                                            '----',

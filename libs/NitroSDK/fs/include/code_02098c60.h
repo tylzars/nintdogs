@@ -3,7 +3,6 @@
 #include "code_020976e8.h"
 
 struct VoiceClip;
-struct WaveData;
 
 extern u32 gVoiceDecodedParts;
 extern s8 *gVoiceRecordCodes;

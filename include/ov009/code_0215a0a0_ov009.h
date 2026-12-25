@@ -1,7 +1,7 @@
 #pragma once
 
-#include "graphic_resource_unpack.h"
-#include "code_02006fd8.h"
+#include "code_020742bc.h"
+#include "code_020a7924.h"
 
 struct NinlogoCamera {
     /* 00 */ s32 mFovSin;

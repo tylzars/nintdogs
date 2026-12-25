@@ -3,10 +3,7 @@
 #include "code_0200658c.h"
 #include "code_0208e824.h"
 #include "main/code_020ee564.h"
-#include "main/code_02102570.h"
-#include "main/code_02107b64.h"
 #include "main/code_0212101c.h"
-#include "main/code_020ed274.h"
 
 static inline s32 IsOptionBirthArrowHeld(struct OptionBirthScene *scene, s32 rectId) {
     switch (rectId) {

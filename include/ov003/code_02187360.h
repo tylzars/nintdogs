@@ -4,11 +4,6 @@
 
 struct DogObject;
 
-struct DogCameraPos {
-    /* 0 */ Vec3 mPos;
-    /* c */ s32 pad_0c[1];
-};
-
 BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isDone);
 void UpdateDogState317(struct DogObject *dog);
 void UpdateDogState318(struct DogObject *dog);

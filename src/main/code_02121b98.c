@@ -3,11 +3,8 @@
 #include "code_020033f8.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
-#include "main/code_02102570.h"
-#include "main/code_02107b64.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 void NopUpdateDogInfoScene(void) {}
 

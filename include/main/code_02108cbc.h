@@ -1,6 +1,11 @@
 #pragma once
 
-struct AgCountScreen;
+#include "types.h"
+
+struct AgCountScreen {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mStateFrames;
+};
 
 extern struct PanelHandlers gAgCountHandlers;
 

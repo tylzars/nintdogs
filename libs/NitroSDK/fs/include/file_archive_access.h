@@ -1,10 +1,7 @@
 #pragma once
 
 #include "code_020649cc.h"
-#include "code_0206dc00.h"
 #include "code_020647a0.h"
-
-struct WirelessSsid;
 
 #define WIRELESS_STATE_NOT_INITIALIZE 0
 #define WIRELESS_STATE_READY 1
@@ -28,40 +25,12 @@ struct WirelessSsid;
 #define WIRELESS_API_START_MP 14
 #define WIRELESS_API_SET_MP_DATA 15
 
-struct NetConnectModeWork {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mState;
-    /* 06 */ s16 mStateFrames;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mDone;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mNextActivity;
-    /* 1c */ struct NetFieldArgs *mArgs;
-    /* 20 */ s16 mStep;
-};
-
-struct BlockP2pWork {
-    /* 000 */ struct BlockP2pWork *mUnk_00[1];
-    /* 004 */ s32 mRequestState;
-    /* 008 */ WBTBlockInfoList mBlockInfo;
-    /* 03c */ u8 *mSendBuffer;
-    /* 040 */ void *mDataBuffers[16];
-    /* 080 */ WBTBlockInfoList *mNodeBuffers[16];
-    /* 0c0 */ void *mPacketBitmaps[16];
-    /* 100 */ u8 mUnk_100;
-    /* 101 */ u8 pad_101[0x9];
-    /* 10a */ u16 mTargetMask;
-    /* 10c */ s32 mSendDone;
-    /* 110 */ s32 mReceiveDone;
-    /* 114 */ s32 mRecvSize;
-    /* 118 */ s32 *mSendData;
-    /* 11c */ s32 mSendSize;
-    /* 120 */ void *mRecvData;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
-    /* 12c */ s16 mPictoChatTimer;
-    /* 12e */ s16 mBlockCount;
-    /* 130 */ s16 mBlockIndex;
+// Measure channel results use mStateCode for the channel and mAid for its load.
+struct WirelessSsid {
+    /* 0 */ u8 mTagFirst;
+    /* 1 */ u8 mTagSecond;
+    /* 2 */ u8 mTagThird;
+    /* 3 */ u8 pad_03[0x15];
 };
 
 extern u16 gWirelessChildMask;

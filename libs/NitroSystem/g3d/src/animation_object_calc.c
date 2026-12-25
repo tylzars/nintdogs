@@ -1,6 +1,5 @@
 #include "code_02075030.h"
 #include "animation_object_calc.h"
-#include "texture_pattern_anim_lookup.h"
 #include "sound_archive_open_and_lookup.h"
 
 void getMdlTrans_(NNSG3dJntAnmResult *out) {

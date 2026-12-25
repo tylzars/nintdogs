@@ -2,19 +2,14 @@
 #include "code_020a5334.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
-#include "code_0209fc40.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
-#include "main/code_020f83fc.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020ed8a0.h"
 #include "registers.h"
+#include "main/code_020ee564.h"
 
 u16 gFriendListRowCellIds[4] = {0xc, 0, 6, 0};
 

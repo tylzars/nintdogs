@@ -9,6 +9,7 @@
 #include "ov005/code_0215bc8c.h"
 #include "code_020a54c0.h"
 #include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 #include "code_020748c0.h"
 
 static inline void SetDogLookTargetOffset_inline(struct DogObject *dog, s32 factor, Vec3 *axis, Vec3 *base) {

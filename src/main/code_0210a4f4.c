@@ -1,18 +1,17 @@
 #include "main/code_0210a4f4.h"
 #include "code_0200615c.h"
-#include "code_0209be34.h"
+#include "main/code_020208f4.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020ce6d0.h"
+#include "main/code_020d21e4.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed0ac.h"
 #include "main/code_020ed8a0.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "tick_counter_and_alarm_init.h"
-#include "main/code_020ca670.h"
-#include "main/code_020cd9f0.h"
-#include "main/code_020d6808.h"
 #include "main/data_02131330.h"
+#include "main/code_020d44f4.h"
+#include "main/code_020ee564.h"
 
 struct SceneHandlers gMessageTestSceneDesc = {0,
                                               '@@@@',

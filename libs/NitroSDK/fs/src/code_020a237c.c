@@ -1,8 +1,8 @@
 #include "code_020a237c.h"
-#include "code_0209b160.h"
 #include "main/code_020d21e4.h"
 #include "main/code_02100dd8.h"
 #include "main/code_020a2428.h"
+#include "main/code_020d44f4.h"
 
 void NopHotelSelectSceneBeforeTransfer(void) {}
 

@@ -1,12 +1,11 @@
 #include "main/code_02103da8.h"
 #include "code_020033f8.h"
 #include "code_02068744.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_020ff1b4.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/data_02145a40.h"
+#include "main/code_020ee564.h"
 
 struct SceneHandlers gWallpaperSceneHandlers = {0,
                                                 'er--',

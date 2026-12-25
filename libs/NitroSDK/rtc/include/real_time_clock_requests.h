@@ -102,26 +102,6 @@ typedef struct RTCAlarmParam {
     /* 0c */ u32 mEnable;
 } RTCAlarmParam;
 
-// The real time clock request being handled: mLock, mCallback with mCallbackArg, the mBuffer result words, mSequence,
-// mIndex, mInterrupt and mCommonResult.
-typedef struct RTCWork {
-    // Nonzero while a request is in flight.
-    /* 00 */ vu32 mLock;
-    // Called once with the result and mCallbackArg when the request finishes (cleared first).
-    /* 04 */ RTCCallback mCallback;
-    // Where RtcCommonCallback writes the decoded words; the second one is for the date and time request.
-    /* 08 */ void *mBuffer[2];
-    /* 10 */ void *mCallbackArg;
-    // Which request is in flight.
-    /* 14 */ u32 mSequence;
-    // Nonzero between sending a status register write and its reply.
-    /* 18 */ u32 mIndex;
-    // Called without arguments when command 0x30 arrives.
-    /* 1c */ RTCInterrupt mInterrupt;
-    // Result of the last waiting call.
-    /* 20 */ RTCResult mCommonResult;
-} RTCWork;
-
 s32 GetDateAndTime(void *date, void *time);
 void RtcCommonCallback(u32 tag, u32 data, BOOL err);
 u32 RtcBCD2HEX(u32 bcd);

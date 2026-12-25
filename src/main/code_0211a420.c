@@ -1,19 +1,16 @@
 #include "main/code_0211a420.h"
-#include "main/code_0211a140.h"
 #include "main/code_0211ae24.h"
 #include "code_020033f8.h"
-#include "code_0200658c.h"
+#include "code_0200615c.h"
 #include "main/code_020208f4.h"
 #include "code_0206810c.h"
-#include "code_0209b160.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c8354.h"
-#include "main/code_020c8af0.h"
-#include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_020ff1b4.h"
 #include "sin_cos_table.h"
+#include "main/code_020ee564.h"
+#include "main/data_021479ec.h"
+#include "code_020a7924.h"
 
 // no item is waiting to be loaded
 #define ITEM_VIEW_ITEM_NONE 0xffff

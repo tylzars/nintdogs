@@ -1,9 +1,7 @@
 #include "main/code_020dedf8.h"
 #include "code_020033f8.h"
-#include "code_0209b160.h"
 #include "code_020a5ee4.h"
 #include "code_020b9384.h"
-#include "main/code_020ce6d0.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020df848.h"
@@ -12,12 +10,16 @@
 #include "main/code_020e8bd4.h"
 #include "main/code_020e9868.h"
 #include "main/code_020ea53c.h"
+#include "main/code_020ec1ec.h"
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "ov004/code_0216c0c4.h"
 #include "ov006/code_02162a30.h"
 #include "registers.h"
+#include "main/code_020d44f4.h"
+#include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 
 void EnterNextFieldState(struct FieldControl *control) {
     s32 prevState;

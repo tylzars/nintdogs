@@ -1,10 +1,14 @@
 #pragma once
 
-#include "types.h"
+#include "code_020b2a54.h"
 
 struct PointChain;
 struct FieldCamera;
-struct ItemCamera;
+
+struct ItemCamera {
+    /* 00 */ struct CameraView mView;
+    /* 28 */ s32 mState;
+};
 
 void ConstrainChainFromEnd(struct PointChain *rope);
 void SolveChainConstraints(struct PointChain *rope);

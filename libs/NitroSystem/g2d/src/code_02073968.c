@@ -1,5 +1,4 @@
 #include "code_02073968.h"
-#include "code_0200615c.h"
 
 void NNS_G2dUnpackBGNCG(struct NNSG2dCharacterData *data) {
     data->mRawData = (void *) (data->mRawData + (s32) data);

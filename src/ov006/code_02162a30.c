@@ -1,5 +1,4 @@
 #include "ov006/code_02162a30.h"
-#include "main/code_020d6808.h"
 #include "ov006/code_02162b8c.h"
 
 s32 GetAgiMapNumberCell(s32 number) {

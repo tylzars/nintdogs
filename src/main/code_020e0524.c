@@ -1,5 +1,6 @@
 #include "main/code_020e0524.h"
 #include "code_020033f8.h"
+#include "code_0200615c.h"
 #include "code_0208e824.h"
 #include "code_020a54c0.h"
 #include "code_020aa218.h"
@@ -9,9 +10,9 @@
 #include "main/code_020df848.h"
 #include "main/code_020df8dc.h"
 #include "main/code_020e11cc.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "registers.h"
+#include "main/code_020ee564.h"
 
 void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
     s32 tapTimer;

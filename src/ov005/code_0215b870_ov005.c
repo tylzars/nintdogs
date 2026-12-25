@@ -6,6 +6,7 @@
 #include "ov005/code_0215bc8c.h"
 #include "ov005/code_02164100.h"
 #include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 
 static inline s32 IsTouchCounterItemCategory10(s32 itemIndex) {
     struct ItemObject *item;

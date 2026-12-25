@@ -2,7 +2,6 @@
 #include "code_020b970c.h"
 #include "code_020a7924.h"
 #include "code_020b7674.h"
-#include "code_020b81d8.h"
 
 void BlendCameraView(struct CameraView *result, struct CameraView *from, struct CameraView *goal, s32 posRatio,
                      s32 aimRatio, s32 fovRatio) {

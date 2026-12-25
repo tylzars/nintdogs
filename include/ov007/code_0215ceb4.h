@@ -2,17 +2,8 @@
 
 #include "code_020649cc.h"
 
+struct RelayRecord;
 struct RelayP2pWork;
-
-struct RelayRecord {
-    /* 0000 */ u8 pad_00[0x74f2];
-    /* 74f2 */ u8 mMacAddress[6];
-};
-
-struct RelayScreen {
-    /* 0 */ struct View3d *mScene;
-    /* 4 */ struct OamBuffer *mSubOam;
-};
 
 extern const ParentParameter gP2pParentParam;
 

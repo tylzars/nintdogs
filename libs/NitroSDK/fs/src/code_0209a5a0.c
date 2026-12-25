@@ -1,13 +1,9 @@
 #include "code_0209a5a0.h"
-#include "code_02006fd8.h"
 #include "code_0206cbc4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020cfe78.h"
-#include "main/code_020ff1b4.h"
 #include "main/data_021479ec.h"
-#include "main/code_020dc7dc.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 void NopSetupKennelTopSceneLeave(void) {}
 

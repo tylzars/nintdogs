@@ -1,5 +1,4 @@
 #include "code_02086e94.h"
-#include "code_020867a8.h"
 #include "code_02087034.h"
 
 void CopyArchiveTableBytes(SyncReadParam *a0, void *a1, u32 a2);

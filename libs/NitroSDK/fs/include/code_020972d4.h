@@ -2,6 +2,13 @@
 
 #include "code_02001fb8.h"
 
+struct MicSampleBlock {
+    /* 0 */ s16 mSampleCount;
+    /* 2 */ s16 mPeakIndex;
+    /* 4 */ s16 mPeak;
+    /* 6 */ s16 mSamples[501];
+};
+
 extern u8 gMicBlockClearPending;
 extern s32 gMicAmpGain;
 extern u8 gMicMuteTimer;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02006fd8.h"
+#include "main/code_020cfe78.h"
 
 struct MessageWindow;
 

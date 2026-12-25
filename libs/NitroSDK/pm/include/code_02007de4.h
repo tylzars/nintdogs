@@ -1,6 +1,76 @@
 #pragma once
 
-#include "code_02006fd8.h"
+#include "matrix_4x3_basic_2.h"
+#include "main/code_020ca3a8.h"
+
+struct ParticleEmitter;
+struct DogObject;
+
+struct MapToolEntry {
+    /* 00 */ u16 mType;
+    /* 02 */ u16 mRotX;
+    /* 04 */ u16 mRotY;
+    /* 06 */ u16 mRotZ;
+    /* 08 */ Vec3 mPos;
+    /* 14 */ Vec3 mScale;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28;
+    /* 2c */ s32 mKindIndex;
+    /* 30 */ s32 mKind;
+    /* 34 */ s32 mIsReversed;
+    /* 38 */ s32 mIsSecondReversed;
+    /* 3c */ s32 mLinkedIndex;
+};
+
+struct ActionTrickTable {
+    /* 000 */ struct ActionTrick *mTrickVariants[79];
+    /* 13c */ struct ActionTrick *mSharedVariants;
+};
+
+struct ActionTrick {
+    /* 0 */ u16 mShowTrickCode;
+    /* 2 */ u8 mValue;
+    /* 3 */ u8 mPriority;
+    /* 4 */ u8 mIsNinePose;
+    /* 5 */ u8 mTargetPose;
+    /* 6 */ s16 mSamePoseState;
+    /* 8 */ s16 mFinalState;
+};
+
+struct MapToolPoint {
+    /* 00 */ Vec3 mPos;
+    /* 0c */ s32 pad_0c[6];
+    /* 24 */ s32 mKind;
+    /* 28 */ u8 pad_28[0x1c];
+};
+
+struct MapToolPath {
+    /* 0 */ s16 mFirstPointIndex;
+    /* 2 */ s16 mPointCount;
+    /* 4 */ u8 pad_04[0x20];
+};
+
+struct WanderPoint {
+    /* 00 */ struct ObjectNode mNode;
+    /* 1c */ s16 mEnabled;
+    /* 1e */ u8 pad_1e[0x2];
+    /* 20 */ Vec3 mPos;
+    /* 2c */ Vec3 mVelocity;
+};
+
+struct MapToolGroup {
+    /* 0 */ s16 mFirstIndex;
+    /* 2 */ s16 mCount;
+};
+
+struct MapToolData {
+    /* 00 */ s32 pad_00[5];
+    /* 14 */ void *mEntries;
+    /* 18 */ struct MapToolPath *mPaths;
+    /* 1c */ struct MapToolPoint *mPathPoints;
+    /* 20 */ struct MapToolGroup *mEntryGroups;
+};
 
 extern void (*gRightOfDogEmitterCallbacks[])(struct ParticleEmitter *);
 extern void (*gLeftOfDogEmitterCallbacks[])(struct ParticleEmitter *);

@@ -1,10 +1,11 @@
 #pragma once
 
-#include "main/code_020a2428.h"
-#include "code_02088dd0.h"
-#include "main/code_020d21e4.h"
 #include "main/code_020cd9f0.h"
-#include "main/code_020dc7dc.h"
+#include "main/code_020ce1d4.h"
+#include "main/code_020cf19c.h"
+
+struct RTCDate;
+struct RTCTime;
 
 #define SECONDS_PER_DAY 0x15180
 #define SECONDS_PER_HOUR 0xe10
@@ -32,34 +33,6 @@ struct FriendSaveData {
     /* 2012 */ u16 mDirtyFlags;
 };
 
-struct VoiceSaveData {
-    /* 0000 */ u8 pad_00[0x4];
-    /* 0004 */ struct VoiceClip mVoice;
-    /* 4e3c */ u8 pad_4e3c[0x6];
-    /* 4e42 */ u16 mDirtyFlags;
-};
-
-struct OptionSettings {
-    /* 00 */ struct TimeStamp mTimeStamp;
-    /* 14 */ u8 pad_14[0x2];
-    /* 16 */ s16 mPointsUnlockLevel;
-    /* 18 */ s32 mMoney;
-    /* 1c */ u16 mInterior;
-    /* 1e */ s16 mSelectedDisc;
-    /* 20 */ u16 mOrderedInterior;
-    /* 22 */ u16 mDogSerial;
-    /* 24 */ u8 mMicGain;
-    /* 25 */ s8 mClockDesign;
-    /* 26 */ s8 mShowClock;
-    /* 27 */ s8 mTutorialStage;
-    /* 28 */ s8 mPictoChatSearch;
-    /* 29 */ s8 mBacklightAutoOff;
-    /* 2a */ s8 mHomeUnlockLevel;
-    /* 2b */ u8 pad_2b[0x1];
-    /* 2c */ struct TimeStamp mOrderStamp;
-    /* 40 */ u8 pad_40[0x14];
-};
-
 struct RegistrySaveData {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
@@ -72,39 +45,6 @@ struct RegistrySaveData {
     /* 6a8 */ s32 mFooterMagic;
     /* 6ac */ u8 pad_6ac[0x2];
     /* 6ae */ u16 mDirtyFlags;
-};
-
-struct SaveData {
-    /* 0000 */ s32 mQueueBusy;
-    /* 0004 */ s16 mQueueIndex;
-    /* 0006 */ s16 mQueueCount;
-    /* 0008 */ s16 mQueueState;
-    /* 000a */ u8 pad_0a[0x2];
-    /* 000c */ struct SaveEntry mQueue[0x100];
-    union {
-        /* 140c */ struct SaveArea mRegistryBlock;
-        struct {
-            /* 140c */ u8 pad_140c[0x10];
-            /* 141c */ struct RegistrySaveData *mMainData;
-        };
-    };
-    union {
-        /* 1424 */ struct SaveArea mFriendBlock;
-        struct {
-            /* 1424 */ u8 pad_1424[0x10];
-            /* 1434 */ struct FriendSaveData *mRecordData;
-        };
-    };
-    /* 143c */ struct SaveArea mDogAndSoundColBlocks[6];
-    union {
-        /* 14cc */ struct SaveArea mVoiceBlock;
-        struct {
-            /* 14cc */ u8 pad_14cc[0x10];
-            /* 14dc */ struct VoiceSaveData *mVoiceData;
-        };
-    };
-    /* 14e4 */ struct SaveArea mHotelDogBlocks[5];
-    /* 155c */ struct SaveArea mHotelSoundColBlocks[4];
 };
 
 extern const s32 gDaysInMonth[];

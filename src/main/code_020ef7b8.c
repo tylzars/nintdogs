@@ -1,19 +1,13 @@
 #include "main/code_020ef7b8.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
 #include "main/code_020eeffc.h"
 #include "main/code_020f48ec.h"
-#include "main/code_02107b64.h"
-#include "main/code_021081f0.h"
 #include "main/code_02102e30.h"
+#include "main/code_020ee564.h"
 
 u16 gMainMenuButtonCells3[4] = {3, 8, 0xffff, 0};
 u16 gMainMenuButtonCells2[4] = {2, 7, 0xffff, 0};

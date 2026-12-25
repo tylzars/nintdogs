@@ -1,12 +1,13 @@
 #include "main/code_0211c2b4.h"
 #include "code_020033f8.h"
 #include "code_0206810c.h"
+#include "code_020681f8.h"
 #include "code_020a7af4.h"
 #include "code_020aff08.h"
 #include "code_020b0e44.h"
 #include "code_020b1bec.h"
-#include "code_020b23f4.h"
 #include "main/code_021143e8.h"
+#include "code_020a60fc.h"
 
 struct BallBHeldParams gBallBHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
 

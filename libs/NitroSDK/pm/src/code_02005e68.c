@@ -2,12 +2,12 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
-#include "code_0206b374.h"
 #include "code_0206b9f4.h"
 #include "code_02087e70.h"
 #include "code_02087f84.h"
 #include "code_0206b7ec.h"
 #include "code_0206cbc4.h"
+#include "code_02073968.h"
 #include "code_0205ece8.h"
 
 struct NNSG2dCharacterData *gDebugFontChars;

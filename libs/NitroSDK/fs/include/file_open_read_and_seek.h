@@ -1,5 +1,5 @@
 #pragma once
 
-#include "sound_archive_open_and_lookup.h"
+#include "file_command_handlers.h"
 
 void CancelFile(FSFile *file);

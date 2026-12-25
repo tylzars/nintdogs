@@ -1,6 +1,8 @@
 #pragma once
 
-#include "code_02006fd8.h"
+#include "main/code_020ca3a8.h"
+#include "matrix_4x3_basic_2.h"
+#include "code_020742bc.h"
 
 struct FieldCamera;
 
@@ -45,6 +47,50 @@ struct LightNode {
 struct GroupNode {
     /* 00 */ struct ObjectNode mNode;
     /* 1c */ NNSFndLink mLink;
+};
+
+struct AnimFrameState {
+    /* 0 */ u8 mPlayMode;
+    /* 1 */ u8 mEndFlags;
+    /* 2 */ s16 mStartFrame;
+    /* 4 */ s16 mFrameCount;
+    /* 6 */ u16 mUnk_06;
+    /* 8 */ s32 mSpeed;
+    /* c */ s32 mFrameIndex;
+};
+
+struct NsbcaAnim {
+    /* 00 */ s32 mNodeMask;
+    /* 04 */ s16 mBlendFrames;
+    /* 06 */ s16 mBlendFrameCount;
+    /* 08 */ s32 mBlendRatio;
+    /* 0c */ NNSG3dRenderObj *mRenderObj;
+    /* 10 */ NNSG3dAnmObj *mAnmObj;
+    /* 14 */ struct AnimFrameState mFrameState;
+};
+
+struct ModelRes {
+    /* 00 */ void *mName;
+    /* 04 */ u16 mFlags;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ NNSG3dResFileHeader *mResFile;
+    /* 0c */ void *mResMdl;
+    /* 10 */ NNSFndLink mLink;
+};
+
+struct ModelNode {
+    /* 0 */ struct NsbcaAnim *mAssignedAnim;
+    /* 4 */ struct NsbcaAnim *mAnim;
+    /* 8 */ void (*mNodeCallback)(struct NNSG3dRS *, MtxFx43 *);
+};
+
+struct Model {
+    /* 00 */ struct ModelRes *mModelRes;
+    /* 04 */ NNSG3dRenderObj mRenderObj;
+    /* 58 */ u16 mUnk_58;
+    /* 5a */ u8 pad_5a[0x2];
+    /* 5c */ struct ModelNode *mNodes;
+    /* 60 */ MtxFx43 *mBlendMtxs;
 };
 
 extern s16 gDefaultBlendFrameCount;

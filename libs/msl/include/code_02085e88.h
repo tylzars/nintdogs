@@ -38,11 +38,6 @@ struct TextAnchor {
     };
 };
 
-struct CodeRange {
-    /* 0 */ u16 mFirst;
-    /* 2 */ u16 mLast;
-};
-
 s32 GetLineAlignOffset();
 void DrawAlignedText(struct Font *font, struct TextCanvas *canvas, struct TextAnchor anchorX, struct TextAnchor anchorY,
                      s32 charSpacing, s32 lineSpacing, u16 *text, s32 color);

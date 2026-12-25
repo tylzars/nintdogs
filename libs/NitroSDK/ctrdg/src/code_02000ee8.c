@@ -9,6 +9,7 @@
 #include "console_type_detection.h"
 #include "fifo_callback_and_command_translation.h"
 #include "registers.h"
+#include "code_02000b48.h"
 
 u16 CTRDGi_Work[2];
 

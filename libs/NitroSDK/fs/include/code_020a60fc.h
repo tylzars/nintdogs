@@ -1,9 +1,22 @@
 #pragma once
 
-#include "types.h"
+#include "code_020a7924.h"
 
+struct ModelLoader;
 struct DogObject;
-struct ItemObject;
+
+struct ItemManager {
+    /* 00 */ s32 mRandomSeed[1];
+    /* 04 */ struct ItemObject *mItems[7];
+    /* 20 */ s16 mItemCount;
+    /* 22 */ s16 mLoadKind;
+    /* 24 */ s32 mFreeItemsRequested;
+    /* 28 */ struct ModelLoader *mLoader;
+    /* 2c */ s16 mLoadStatus;
+    /* 2e */ u8 pad_2e[0x2];
+    /* 30 */ void (*mLoadModelsCallback)(struct ModelLoader *);
+    /* 34 */ void (*mInitItemsCallback)(struct ModelLoader *);
+};
 
 extern struct ItemManager *gItemManager;
 
@@ -26,3 +39,21 @@ BOOL StartItemLoad(s32 unused, s32 kind);
 BOOL IsItemLoaded(void);
 BOOL IsItemLoadIdle(void);
 s32 FindItemToPlace(s32 kind);
+
+static inline struct ItemObject *GetItemOrNull_inline2(s32 index) {
+    if (index < 0 || gItemManager->mItemCount <= index) {
+        return 0;
+    }
+    return gItemManager->mItems[index];
+}
+
+static inline struct ItemObject *GetItemOrNullShort_inline(s16 index) {
+    if (index < 0 || gItemManager->mItemCount <= index) {
+        return 0;
+    }
+    return gItemManager->mItems[index];
+}
+
+static inline struct ItemObject *GetItemOrNull_inline(s32 index) {
+    return index < 0 || gItemManager->mItemCount <= index ? 0 : gItemManager->mItems[index];
+}

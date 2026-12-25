@@ -1,6 +1,6 @@
 #include "code_020a9624.h"
-#include "code_0200658c.h"
 #include "code_020681f8.h"
+#include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a54c0.h"

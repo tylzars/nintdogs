@@ -1,6 +1,6 @@
 #include "code_020780c4.h"
+#include "linked_list_add_remove_and_walk.h"
 #include "code_02077618.h"
-#include "texture_pattern_anim_lookup.h"
 #include "code_02073dc4.h"
 
 static inline NNSG3dResMatData *GetMatDataByIdx(NNSG3dResMdl *mdl, u32 matId) {

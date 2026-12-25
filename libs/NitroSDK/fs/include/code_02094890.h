@@ -32,30 +32,6 @@ struct VoiceDictionary {
     /* 94 */ struct VoiceEntry mEntries[1];
 };
 
-struct VoiceBandStats {
-    /* 00 */ s32 mLowSum;
-    /* 04 */ s32 mHighSum;
-    /* 08 */ s32 mLowMax;
-    /* 0c */ s32 mHighMax;
-    /* 10 */ s32 mTotalSum;
-    /* 14 */ u32 mMidSum;
-    /* 18 */ s32 mTopMax;
-};
-
-struct MicBlowResult {
-    /* 0 */ s32 mShortEnded;
-    /* 4 */ s32 mSustained;
-    /* 8 */ u16 mPeak;
-    /* a */ u16 mSoundFrames;
-};
-
-struct MicSampleBlock {
-    /* 0 */ s16 mSampleCount;
-    /* 2 */ s16 mPeakIndex;
-    /* 4 */ s16 mPeak;
-    /* 6 */ s16 mSamples[501];
-};
-
 extern u32 gVoiceGroupSize;
 extern NNSFndHeapHandle gVoiceHeap;
 extern struct VoiceEntry *gVoiceInput;

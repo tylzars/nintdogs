@@ -1,7 +1,8 @@
 #pragma once
 
-#include "code_0209be34.h"
-#include "code_02002e40.h"
+#include "code_02071e20.h"
+#include "main/code_020cba04.h"
+#include "main/code_020cc580.h"
 
 struct EventMessageScreen {
     /* 000 */ s16 mSelectedChoice;

@@ -1,4 +1,6 @@
+#include "ov028/code_0215a0a0_ov028.h"
 #include "code_020033f8.h"
+#include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_020681f8.h"
 #include "code_0206f5f4.h"
@@ -9,12 +11,10 @@
 #include "code_0206ff7c.h"
 #include "code_0206fff8.h"
 #include "main/code_020c9180.h"
-#include "main/code_020ca3a8.h"
 #include "main/code_020e4f5c.h"
 #include "ov028/code_0215ad58.h"
 #include "code_020c0ec0.h"
 #include "tick_counter_and_alarm_init.h"
-#include "main/code_020d6808.h"
 
 u8 gJoyTestBlockDataName[32] = "JoyTestBlockData";
 s16 gJoyTestState;

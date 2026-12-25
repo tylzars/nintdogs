@@ -1,10 +1,7 @@
 #include "code_020a2184.h"
-#include "main/code_020a2428.h"
 #include "main/code_020d21e4.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_02100dd8.h"
-#include "main/code_02102570.h"
+#include "main/code_020ee564.h"
 
 void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     s32 i;

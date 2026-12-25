@@ -1,12 +1,8 @@
 #include "main/code_020ea53c.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_0209b160.h"
-#include "main/code_020ca670.h"
+#include "code_02006fd8.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020cfe78.h"
 #include "main/code_020d0928.h"
-#include "main/code_020d154c.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020d5bfc.h"
 #include "main/code_020dbb00.h"
@@ -15,8 +11,8 @@
 #include "main/code_020eb0d8.h"
 #include "main/code_020fc540.h"
 #include "main/code_020fe530.h"
-#include "main/code_020fc67c.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020ee564.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyTrickText[2] = {0, 0};

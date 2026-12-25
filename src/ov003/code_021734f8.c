@@ -11,7 +11,6 @@
 #include "fixed_arctangent.h"
 #include "ov003/code_0216bda8.h"
 #include "ov003/code_0216bcb0.h"
-#include "code_02089c24.h"
 #include "ov003/code_0218b5b8.h"
 #include "code_02067c84.h"
 #include "code_020aa218.h"

@@ -1,14 +1,15 @@
 #include "main/code_02110104.h"
+#include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
-#include "code_02089c24.h"
 #include "code_020aff08.h"
 #include "code_020b1bec.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_0210f74c.h"
 #include "main/code_0211078c.h"
+#include "main/code_02110960.h"
+#include "code_020a7924.h"
 #include "code_0200615c.h"
 #define HELI_HEIGHT_MAX 0x9f80
 

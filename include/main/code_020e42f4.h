@@ -3,7 +3,6 @@
 #include "code_02071e20.h"
 
 struct FieldControl;
-struct NetConnectModeWork;
 
 struct BathOrBrushingModeWork {
     /* 00 */ u16 mKind;
@@ -27,6 +26,18 @@ struct WalkModeWork {
     /* 0c */ s32 mDone;
     /* 10 */ u8 pad_10[0x8];
     /* 18 */ s32 mNextActivity;
+};
+
+struct NetConnectModeWork {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u16 mState;
+    /* 06 */ s16 mStateFrames;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ s32 mDone;
+    /* 10 */ u8 pad_10[0x8];
+    /* 18 */ s32 mNextActivity;
+    /* 1c */ struct NetFieldArgs *mArgs;
+    /* 20 */ s16 mStep;
 };
 
 extern u16 gEmptyNetConnectText[];

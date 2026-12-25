@@ -1,6 +1,5 @@
 #pragma once
 
-#include "code_020a7924.h"
 #include "ov005/code_02164b18.h"
 
 struct BowlWork {
@@ -22,27 +21,11 @@ struct DiscWork {
     /* 14 */ struct DiscShape *mShape;
 };
 
-struct ItemHeldParams {
-    /* 00 */ s32 mDropShiftXZ;
-    /* 04 */ s32 mDropShiftY;
-    /* 08 */ s32 mDropAddY;
-    /* 0c */ s32 mKnockShiftXZ;
-    /* 10 */ s32 mKnockShiftY;
-    /* 14 */ s32 mKnockAddY;
-};
-
-struct Unk0210d688 {
-    /* 00 */ struct ItemPhysicsParams *mUnk_00;
-    /* 04 */ u8 pad_04[0x10];
-    /* 14 */ s32 mUnk_14;
-};
-
-struct RopeItemWork {
-    /* 000 */ Vec3 mPoints[11];
-    /* 084 */ Vec3 mVelocities[11];
-    /* 108 */ s32 mPrevSweeping;
-    /* 10c */ s32 mDogPassed[3];
-    /* 118 */ s32 mDogHit[1];
+struct DiscShape {
+    /* 0 */ s32 mHalfHeight;
+    /* 4 */ s32 mShadowScale;
+    /* 8 */ s32 mRadius;
+    /* c */ s32 mGripLength;
 };
 
 extern const u8 gStringToyJoint03Name[];

@@ -3,7 +3,15 @@
 #include "types.h"
 
 struct ItemObject;
-struct ItemHeldParams;
+
+struct ItemHeldParams {
+    /* 00 */ s32 mDropShiftXZ;
+    /* 04 */ s32 mDropShiftY;
+    /* 08 */ s32 mDropAddY;
+    /* 0c */ s32 mKnockShiftXZ;
+    /* 10 */ s32 mKnockShiftY;
+    /* 14 */ s32 mKnockAddY;
+};
 
 BOOL DoesAnyDogReact(void);
 s32 FindNextCameraDog(s32 dogIndex);

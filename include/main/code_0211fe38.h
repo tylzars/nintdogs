@@ -1,7 +1,8 @@
 #pragma once
 
-#include "main/code_020d21e4.h"
-#include "code_0209d0ac.h"
+#include "main/code_020c6858.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_02107b64.h"
 
 struct MarkerOffset {
     /* 0 */ s16 mX;

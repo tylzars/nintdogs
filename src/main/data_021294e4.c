@@ -1,5 +1,4 @@
 #include "main/data_021294e4.h"
-#include "code_02088dd0.h"
 
 const struct AnimSoundTrack gDownStBSoundTrack2 = {1, {{0x48, 0xa000}}};
 

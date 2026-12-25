@@ -1,5 +1,6 @@
+#include "main/code_020d21e4.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
+#include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_02065134.h"
 #include "code_02065194.h"
@@ -7,11 +8,7 @@
 #include "code_0206cbc4.h"
 #include "code_0207e0d0.h"
 #include "code_02080df4.h"
-#include "code_02089c24.h"
-#include "code_0209b160.h"
 #include "main/code_020c78f4.h"
-#include "main/code_020cd01c.h"
-#include "main/code_020d154c.h"
 #include "ov000/code_0215a0a0_ov000.h"
 #include "ov001/code_0215a0a0_ov001.h"
 #include "ov002/code_0215a0a0_ov002.h"
@@ -40,9 +37,9 @@
 #include "overlay_load_start_and_unload.h"
 #include "reset_interrupts_halt_5.h"
 #include "main/data_02130384.h"
+#include "main/code_020ce6d0.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d44f4.h"
-#include "code_02085e88.h"
 
 char gFontSArchiveName[] = "FTS";
 

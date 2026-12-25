@@ -2,18 +2,4 @@
 
 #include "types.h"
 
-union WordPair {
-    float mLow;
-    double mWhole;
-};
-
-struct FloatTrapTable {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ union WordPair (*mInvalidTrapCallback)(union WordPair, union WordPair, s32);
-    /* 08 */ union WordPair (*mDivideByZeroTrapCallback)(union WordPair, union WordPair, s32);
-    /* 0c */ union WordPair (*mOverflowTrapCallback)(union WordPair, union WordPair, s32);
-    /* 10 */ union WordPair (*mUnderflowTrapCallback)(union WordPair, union WordPair, s32);
-    /* 14 */ union WordPair (*mInexactTrapCallback)(union WordPair, union WordPair, s32);
-};
-
 u32 FloatStatusClearXor(u32 a0, u32 a1);

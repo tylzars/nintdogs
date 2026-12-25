@@ -1,17 +1,14 @@
-#include "main/code_020ca670.h"
-#include "main/code_020ca3a8.h"
 #include "code_020033f8.h"
 #include "main/code_020208f4.h"
 #include "code_02077aa8.h"
 #include "code_02077f1c.h"
 #include "code_020782bc.h"
-#include "code_0209be34.h"
 #include "itcm/code_01ffde40.h"
-#include "linked_list_add_remove_and_walk.h"
 #include "main/code_020c9180.h"
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
+#include "code_020861e0.h"
 
 u16 *DrawTaggedTextProportional(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
                                 struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,

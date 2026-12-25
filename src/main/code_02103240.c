@@ -1,10 +1,9 @@
-#include "main/code_02103240.h"
 #include "code_0200658c.h"
-#include "code_020142a4.h"
 #include "code_0206cbc4.h"
-#include "main/code_020fbab8.h"
 #include "main/code_02102e30.h"
+#include "main/code_020ee564.h"
 #include "code_0209d0ac.h"
+#include "code_02085c58.h"
 
 void ClearLayer(s32 layer) {
     volatile u16 zero;

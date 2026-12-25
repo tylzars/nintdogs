@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct ScriptMessage;
 struct ScriptWindow;
 
 struct OpeningScene {
@@ -11,6 +10,22 @@ struct OpeningScene {
     /* 08 */ s32 mOffsetY;
     /* 0c */ s32 mVelocityY;
     /* 10 */ s32 mState;
+};
+
+struct ScriptMessage {
+    /* 00 */ s32 mEnabled;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mFinished;
+    /* 10 */ s32 mCountCue;
+    /* 14 */ s32 mResultCue;
+    /* 18 */ s32 mEndCue;
+    /* 1c */ s32 mTalkKind;
+    /* 20 */ s32 mMessageFileIndex;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 mUnk_28[3];
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s16 mUnk_38;
 };
 
 extern struct SceneHandlers gOpeningSceneHandlers;

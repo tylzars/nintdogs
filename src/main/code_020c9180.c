@@ -1,4 +1,5 @@
 #include "main/code_020c9180.h"
+#include "code_02002e40.h"
 #include "code_020033f8.h"
 #include "main/code_020208f4.h"
 #include "code_02068bb4.h"
@@ -12,7 +13,6 @@
 #include "code_0207ca44.h"
 #include "hblank_interrupt_and_texture_palette_size.h"
 #include "itcm/code_01ffe698.h"
-#include "main/code_020ca3a8.h"
 #include "texture_vram_key_and_range_save.h"
 
 #define MAT_ANIM_NSBTA 0

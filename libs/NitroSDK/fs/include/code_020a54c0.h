@@ -2,6 +2,10 @@
 
 #include "main/code_020c9720.h"
 #include "code_020b970c.h"
+#include "code_020bc448.h"
+#include "code_020bd3bc.h"
+#include "code_020c1ce0.h"
+#include "code_020c27d0.h"
 
 // values of FieldCamera mControl and mNextControl
 #define FIELD_CAMERA_CONTROL_DOG 1
@@ -11,67 +15,6 @@
 #define FIELD_CAMERA_CONTROL_AGILITY 7
 #define FIELD_CAMERA_CONTROL_DOG_SHOW 8
 #define FIELD_CAMERA_CONTROL_WALK 9
-
-struct CameraPath {
-    /* 00 */ struct CameraPathData *mData;
-    /* 04 */ s32 mKeyFrames;
-    /* 08 */ s32 mKeyIndex;
-    /* 0c */ s32 mInterpolation;
-    /* 10 */ struct CameraView mView;
-    /* 38 */ struct CameraPathData *mFirstData;
-};
-
-struct TitleCamera {
-    /* 00 */ u16 mState;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct CameraView mView;
-    /* 2c */ struct CameraPath mPath;
-    /* 68 */ struct CameraPathData *mSecondData;
-    /* 6c */ s32 mBlendTimer;
-};
-
-struct ItemCamera {
-    /* 00 */ struct CameraView mView;
-    /* 28 */ s32 mState;
-};
-
-struct AgilityCamera {
-    /* 00 */ s32 mState;
-    /* 04 */ u16 mOrbitAngle;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct CameraView mFollowView;
-    /* 30 */ struct CameraView mCloseView;
-    /* 58 */ s32 mUseCloseView;
-    /* 5c */ s16 mDogIndex;
-    /* 5e */ u8 pad_5e[0x2];
-};
-
-struct DogShowCamera {
-    /* 00 */ s32 mState;
-    /* 04 */ struct CameraView mView;
-    /* 2c */ u8 mShotStep;
-    /* 2d */ u8 pad_2d[0x3];
-    /* 30 */ s32 mStepAfterPull;
-    /* 34 */ s32 mDistance;
-    /* 38 */ u16 mAngle;
-    /* 3a */ u8 pad_3a[0x2];
-    /* 3c */ s32 mHeight;
-    /* 40 */ s16 mShotTimer;
-    /* 42 */ s16 mDogIndex;
-    /* 44 */ s32 mViewChoice;
-};
-
-struct WalkCamera {
-    /* 00 */ struct CameraView mView;
-    /* 28 */ s16 mViewKind;
-    /* 2a */ u8 pad_2a[0x2];
-};
-
-struct CameraPathData {
-    /* 00 */ s32 mKeyCount;
-    /* 04 */ u8 pad_04[0x1c];
-    /* 20 */ struct CameraPathKey mKeys[1];
-};
 
 struct FieldCamera {
     /* 000 */ struct Camera mCamera;

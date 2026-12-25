@@ -1,3 +1,4 @@
+#include "code_02000b48.h"
 #include "code_02000ee8.h"
 #include "console_type_detection.h"
 #include "registers.h"

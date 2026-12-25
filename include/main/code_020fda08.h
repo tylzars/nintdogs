@@ -1,8 +1,6 @@
 #pragma once
 
-#include "types.h"
-
-struct KeyboardScene;
+#include "main/code_020fc67c.h"
 
 // KeyboardSettings.mLayout
 #define KEYBOARD_LAYOUT_US 0
@@ -18,6 +16,43 @@ struct KeyboardScene;
 #define KEYBOARD_SIZE_MIDDLE 1
 #define KEYBOARD_SIZE_LONG 2
 
+struct KeyboardScene {
+    /* 0000 */ s32 mResult;
+    /* 0004 */ s32 mDrawFrames;
+    /* 0008 */ s32 mKeyIndex;
+    /* 000c */ u16 mKeyChar;
+    /* 000e */ u8 pad_0e[0x2];
+    /* 0010 */ s32 mTextBox;
+    /* 0014 */ s32 mKeyTextBox;
+    /* 0018 */ s32 mConfirmTextBox;
+    /* 001c */ s32 mCancelTextBox;
+    /* 0020 */ u16 mConfirmCell;
+    /* 0022 */ u16 mCancelCell;
+    /* 0024 */ u16 mUnk_24;
+    /* 0026 */ u8 pad_26[0xa];
+    /* 0030 */ u16 mTextLength;
+    /* 0032 */ u16 mInputTimer;
+    /* 0034 */ u8 pad_34[0x4];
+    /* 0038 */ struct KeyFlash mKeyFlashes[10];
+    /* 0060 */ u8 pad_60[0x4];
+    /* 0064 */ u16 mScreenMap[0x400];
+    /* 0864 */ s32 mIsShiftOn;
+    /* 0868 */ s32 mIsCapsOn;
+    /* 086c */ s32 mAreLabelsPending;
+    /* 0870 */ s32 mButtonTimer;
+    /* 0874 */ s32 mTextCapacity;
+    /* 0878 */ u16 mTextX;
+    /* 087a */ u16 mTextY;
+    /* 087c */ u16 mTextWidth;
+    /* 087e */ u16 mTextHeight;
+    /* 0880 */ u16 mCharsPerRow;
+    /* 0882 */ s16 mCursorX;
+    /* 0884 */ s16 mCursorY;
+    /* 0886 */ u16 mBlinkFrames;
+    /* 0888 */ u8 pad_888[0x13d4];
+    /* 1c5c */ struct KeyboardSettings mSettings;
+};
+
 extern u8 *gKeyboardLayoutStems[];
 extern struct SceneHandlers gKeyboardSceneHandlers;
 extern u16 gKeyboardText[];
@@ -26,3 +61,22 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
 void InitKeyboardText(struct KeyboardScene *keyboard);
 void ShowKeyboardTextFrame(struct KeyboardScene *keyboard);
 void InitKeyboardScene(struct KeyboardScene *keyboard);
+
+static inline void StartKeyboardKeyFlash(struct KeyboardScene *keyboard) {
+    s32 key;
+    struct KeyFlash *flash;
+    s32 count;
+
+    key = keyboard->mKeyIndex;
+    flash = keyboard->mKeyFlashes;
+    count = 0;
+    do {
+        if (flash->mTimer == 0) {
+            flash->mKeyIndex = key;
+            flash->mTimer = 5;
+            break;
+        }
+        count++;
+        flash++;
+    } while (count < 0xa);
+}

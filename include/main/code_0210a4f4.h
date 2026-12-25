@@ -1,8 +1,13 @@
 #pragma once
 
-#include "main/code_020e8bd4.h"
+#include "types.h"
 
 struct DogObject;
+
+struct NpcMessageId {
+    /* 0 */ u16 mMessageId;
+    /* 2 */ u16 mVariant;
+};
 
 struct NpcMessage {
     /* 0 */ struct NpcMessageId mMessageId;
@@ -21,18 +26,6 @@ struct MessageTestScene {
     /* 4 */ u8 pad_04[0x4];
     /* 8 */ u16 mMessageId;
     /* a */ u16 mVariant;
-};
-
-struct CountText {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mOpenFrames;
-};
-
-struct Quaternion {
-    /* 0 */ s32 mW;
-    /* 4 */ s32 mX;
-    /* 8 */ s32 mY;
-    /* c */ s32 mZ;
 };
 
 extern struct SceneHandlers gMessageTestSceneDesc;

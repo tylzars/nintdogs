@@ -1,10 +1,24 @@
 #pragma once
 
-#include "code_02071e20.h"
-#include "matrix_4x3_basic_2.h"
+#include "main/code_020ca670.h"
 
 struct NNSG3dRS;
-struct LeadObject;
+
+struct LeadObject {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ u8 mChain[0x18];
+    /* a0 */ s32 mSegmentSlack;
+    /* a4 */ u8 mIsHeld;
+    /* a5 */ u8 pad_a5[0x3];
+    /* a8 */ Vec3 mFreeEndPos;
+    /* b4 */ Vec3 mSideAxis;
+    /* c0 */ Vec3 mUpAxis;
+    /* cc */ Vec3 mFrontAxis;
+    /* d8 */ s32 mSlackLength;
+    /* dc */ s16 mDogIndex;
+    /* de */ u8 pad_de[0x2];
+    /* e0 */ s32 mIsSecondLead;
+};
 
 extern const u8 gLeadJoint05Name[];
 extern const u8 gLeadJoint04Name[];

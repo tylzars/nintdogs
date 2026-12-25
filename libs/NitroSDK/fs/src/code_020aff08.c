@@ -2,6 +2,7 @@
 #include "main/code_020208f4.h"
 #include "code_020b1bec.h"
 #include "main/code_020b0180.h"
+#include "code_020a7924.h"
 
 s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *faceWeights, s32 wallRadius,
                 void (*onDog)(), void (*onFloor)(), void (*onBoxFloor)(), s32 (*onWall)(), void (*onCatch)()) {

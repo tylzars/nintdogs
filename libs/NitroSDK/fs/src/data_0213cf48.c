@@ -1,5 +1,5 @@
 #include "data_0213cf48.h"
-#include "code_02088dd0.h"
+#include "code_0208cc84.h"
 
 const struct ItemSoundKind *gItemSoundKinds[137] = {&gBallASoundKind,
                                                     &gBallCSoundKind,

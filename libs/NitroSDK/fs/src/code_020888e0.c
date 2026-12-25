@@ -1,5 +1,4 @@
 #include "console_type_detection.h"
-#include "code_020652a4.h"
 #include "code_02065508.h"
 #include "code_02088a84.h"
 #include "overlay_rom_loader.h"

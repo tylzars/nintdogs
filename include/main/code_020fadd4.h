@@ -1,6 +1,7 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_020fbc5c.h"
+#include "main/code_021081f0.h"
 
 // Steps of a panel from taking it to closing it
 #define PANEL_STATE_CLOSED 0
@@ -17,27 +18,43 @@
 #define COUNT_NUMBER_ZERO 4
 #define COUNT_NUMBER_END 5
 
-struct CountNumberPanel {
-    /* 0 */ s32 mShownNumber;
-    /* 4 */ s32 mZeroFrames;
+struct PanelHandlers {
+    /* 00 */ void (*mInit)();
+    /* 04 */ void (*mAdvance)();
+    /* 08 */ void (*mSetupMain)();
+    /* 0c */ void (*mAdvanceMain)();
+    /* 10 */ void (*mSetupOpen)();
+    /* 14 */ void (*mAdvanceOpen)();
+    /* 18 */ void (*mSetupClose)();
+    /* 1c */ void (*mAdvanceClose)();
 };
 
-struct CountTxtPanel {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct PointNotice {
+    /* 0 */ s32 mKind;
+    /* 4 */ s32 mPoints;
+    /* 8 */ s32 mTimer;
 };
 
-struct DcPointPanel {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ struct NumberDisplay mNoticeNumber;
-    /* 02c */ struct NumberDisplay mDistanceNumber;
-    /* 054 */ struct NumberDisplay mSecondsNumber;
-    /* 07c */ struct NumberDisplay mTotalNumber;
-    /* 0a4 */ u16 mDistance;
-    /* 0a6 */ u16 mSeconds;
-    /* 0a8 */ u16 mTotalPoints;
-    /* 0aa */ u8 pad_aa[0x9a];
-    /* 144 */ struct PointNotice mNotice;
+struct PanelState {
+    /* 000 */ s32 mPanelId;
+    /* 004 */ s32 mNextPanelId;
+    /* 008 */ s32 mState;
+    /* 00c */ struct PanelHandlers *mHandlers;
+    /* 010 */ struct DcEndPanel mWork;
+    /* 018 */ u8 pad_18[0x4];
+    /* 01c */ s32 mAgNextBg;
+    /* 020 */ u8 pad_20[0x28];
+    /* 048 */ s32 mDsNextBg;
+    /* 04c */ u8 pad_4c[0x8];
+    /* 054 */ s32 mScriptNextPressed;
+    /* 058 */ s32 mScriptNextRequested;
+    /* 05c */ u8 pad_5c[0xf8];
+    /* 154 */ struct PointNotice mDcPointNotice;
+    /* 160 */ struct DsPointText mDsPointText;
+    /* 184 */ struct Unk020f8ca0 mDsJudgeScores;
+    /* 194 */ u8 pad_194[0x4];
+    /* 198 */ s32 mOpenDone;
+    /* 19c */ s32 mCloseDone;
 };
 
 extern struct PanelHandlers *gPanels[];

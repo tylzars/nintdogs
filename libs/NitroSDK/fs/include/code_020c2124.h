@@ -5,6 +5,13 @@
 struct ItemObject;
 struct DogCamera;
 
+struct DiscCameraTimers {
+    /* 0 */ s32 mItemShotTimer;
+    /* 4 */ s32 mSignalShotTimer;
+    /* 8 */ s32 mCatchShotTimer;
+    /* c */ s32 mHighShotTimer;
+};
+
 extern struct DiscCameraTimers gDiscCameraTimers;
 
 void UpdateItemBoxState(struct ItemObject *item);

@@ -2,7 +2,10 @@
 
 #include "matrix_4x3_basic_2.h"
 
-struct CountText;
+struct CountText {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mOpenFrames;
+};
 
 extern struct PanelHandlers gCountTextFuncs;
 

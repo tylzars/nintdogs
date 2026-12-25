@@ -4,11 +4,26 @@
 #include "code_02085e80.h"
 
 struct OamBuffer;
-struct CellLayout;
 struct CellState;
-struct DcEndPanel;
 
 #define CLOCK_HAND_NONE 0xffff
+
+struct LayoutCell {
+    /* 0 */ LayoutAxis mX;
+    /* 2 */ LayoutAxis mY;
+    /* 4 */ s32 mImage;
+};
+
+struct CellLayout {
+    /* 0 */ u8 pad_00[0x6];
+    /* 6 */ u16 mCount;
+    /* 8 */ struct LayoutCell mCells[1];
+};
+
+struct DcEndPanel {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mPlace;
+};
 
 extern struct PanelHandlers gDcEndPanelHandlers;
 

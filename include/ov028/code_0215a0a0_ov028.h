@@ -1,6 +1,5 @@
 #pragma once
 
-#include "code_020649cc.h"
 #include "code_0206dc00.h"
 
 struct WirelessLinkEvent;
@@ -40,44 +39,6 @@ struct JoyTestBlockInfo {
 
 struct JoyTestTransferPointer {
     /* 0 */ struct JoyTestTransfer *mTransfer;
-};
-
-struct JoyTestTransfer {
-    /* 000 */ s32 mRequestState;
-    /* 004 */ WBTBlockInfoList mSendBlockInfo;
-    /* 038 */ u8 *mSendPacket;
-    /* 03c */ void *mRecvBuffers[16];
-    /* 07c */ struct JoyTestBlockInfo *mBlockInfos[16];
-    /* 0bc */ void *mPacketBitmaps[16];
-    /* 0fc */ u8 pad_fc[0xa];
-    /* 106 */ u16 mTargetBitmap;
-    /* 108 */ BOOL mSendDone;
-    /* 10c */ BOOL mRecvDone;
-    /* 110 */ s32 mRecvSize;
-    /* 114 */ struct Unk020e565c *mSendData;
-    /* 118 */ s32 mSendSize;
-    /* 11c */ void *mRecvData;
-};
-
-struct JoyTestWireless {
-    /* 00 */ ParentParameter *mParentParam;
-    /* 04 */ s32 mSendBufferSize;
-    /* 08 */ void *mSendBuffer;
-    /* 0c */ s32 mRecvBufferSize;
-    /* 10 */ void *mRecvBuffer;
-    /* 14 */ void (*mReceiveCallback)();
-    /* 18 */ void (*mEventCallback)();
-    /* 1c */ s32 mState;
-    /* 20 */ s32 mTargetState;
-    /* 24 */ u16 mErrorCode;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ BOOL mHasError;
-    /* 2c */ s16 mResetPending;
-    /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ BOOL mSendReady;
-    /* 34 */ s32 pad_34[1];
-    /* 38 */ u16 mBestChannel;
-    /* 3a */ u16 mBestBusyRatio;
 };
 
 extern u8 gJoyTestBlockDataName[];

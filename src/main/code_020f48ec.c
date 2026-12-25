@@ -1,10 +1,7 @@
 #include "main/code_020f48ec.h"
-#include "code_02002e40.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "main/code_02102570.h"
-#include "main/code_02107b64.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 void PlayCommonSoundWrapper(s32 index) {
     PlayCommonSound(index);

@@ -1,5 +1,5 @@
 #include "ov003/code_0215a0a0_ov003.h"
-#include "code_02080f80.h"
+#include "main/code_02111ea4.h"
 
 void EnterDogState307(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + 0x1f8;

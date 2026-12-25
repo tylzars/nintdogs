@@ -1,6 +1,15 @@
 #pragma once
 
-#include "types.h"
+#include "code_0205e570.h"
+
+struct FloatTrapTable {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ union WordPair (*mInvalidTrapCallback)(union WordPair, union WordPair, s32);
+    /* 08 */ union WordPair (*mDivideByZeroTrapCallback)(union WordPair, union WordPair, s32);
+    /* 0c */ union WordPair (*mOverflowTrapCallback)(union WordPair, union WordPair, s32);
+    /* 10 */ union WordPair (*mUnderflowTrapCallback)(union WordPair, union WordPair, s32);
+    /* 14 */ union WordPair (*mInexactTrapCallback)(union WordPair, union WordPair, s32);
+};
 
 extern s32 gFloatStatus;
 extern struct FloatTrapTable gFloatTrapTable;

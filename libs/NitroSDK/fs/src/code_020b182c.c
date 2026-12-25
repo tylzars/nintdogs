@@ -1,7 +1,7 @@
 #include "code_020b182c.h"
+#include "main/code_020208f4.h"
 #include "code_020681f8.h"
-#include "code_02089c24.h"
-#include "code_020a7924.h"
+#include "code_020a60fc.h"
 
 static inline s32 ComputeDogHitLevel_inline(Vec3 *toDog, struct ItemObject *item) {
     s32 closing;

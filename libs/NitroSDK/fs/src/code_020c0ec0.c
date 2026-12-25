@@ -10,7 +10,6 @@
 #include "code_0206fff8.h"
 #include "code_02080f80.h"
 #include "code_020bd3bc.h"
-#include "file_archive_access.h"
 #include "tick_counter_and_alarm_init.h"
 
 #define BLOCK_BT_READY 0

@@ -1,7 +1,8 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_020ec1ec.h"
 #include "main/code_02107b64.h"
+#include "main/code_021081f0.h"
 
 struct SelectedDogFlags {
     /* 0 */ s32 mIsSelected[1];

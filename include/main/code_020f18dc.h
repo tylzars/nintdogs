@@ -1,8 +1,9 @@
 #pragma once
 
-#include "code_0209d0ac.h"
+#include "code_02085d14.h"
 
 struct CellLayout;
+struct TextBox;
 struct LabelLayout;
 struct MessageFile;
 

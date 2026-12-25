@@ -1,5 +1,11 @@
 #pragma once
 
-#include "main/code_020c7e18.h"
+#include "types.h"
+
+struct ItemModelName {
+    /* 0 */ char *mArcName;
+    /* 4 */ char *mModelName;
+    /* 8 */ s32 mUsesPrefix;
+};
 
 extern const struct ItemModelName gItemModelNames[];

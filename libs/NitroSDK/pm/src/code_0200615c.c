@@ -1,6 +1,7 @@
 #include "code_0200615c.h"
 #include "console_type_detection.h"
 #include "registers.h"
+#include "linked_list_add_remove_and_walk.h"
 
 #define INPUT_REPEAT_DELAY_FRAMES 0x14
 #define INPUT_REPEAT_INTERVAL_FRAMES 8

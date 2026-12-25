@@ -1,15 +1,13 @@
 #include "main/code_020c8af0.h"
 #include "code_020033f8.h"
-#include "code_0200658c.h"
-#include "code_020142a4.h"
 #include "code_02061db0.h"
 #include "code_020643cc.h"
 #include "code_0206cbc4.h"
 #include "code_0207e124.h"
 #include "code_02087f84.h"
 #include "frame_heap_create_allocate_and_free.h"
-#include "main/code_020ca670.h"
 #include "reset_interrupts_halt_5.h"
+#include "code_020a7924.h"
 
 #define PRINT_FLAG_ITM 1
 #define PRINT_FLAG_EBI 2

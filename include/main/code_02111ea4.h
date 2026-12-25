@@ -1,10 +1,9 @@
 #pragma once
 
-#include "code_020a6d78.h"
-#include "main/code_02111e28.h"
-#include "matrix_4x3_basic_2.h"
-
-struct LightNode;
+#include "main/code_020208f4.h"
+#include "code_0208e824.h"
+#include "code_02080f80.h"
+#include "code_02007de4.h"
 
 #define TIME_OF_DAY_MORNING 0
 #define TIME_OF_DAY_DAY 1
@@ -13,6 +12,29 @@ struct LightNode;
 #define LIGHTING_MODE_CLOCK 0
 #define LIGHTING_MODE_DAY_NIGHT 1
 #define LIGHTING_MODE_FIXED_DAY 2
+
+struct LightVector {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
+    /* 4 */ s16 mZ;
+};
+
+struct LightVectorSet {
+    /* 0 */ struct LightVector mVectors[3];
+};
+
+struct ColorBytes {
+    /* 0 */ u8 mRed;
+    /* 1 */ u8 mGreen;
+    /* 2 */ u8 mBlue;
+};
+
+struct EffectSystem {
+    /* 00 */ struct SPLManager *mManager;
+    /* 04 */ void *mParentHeap;
+    /* 08 */ NNSFndHeapHandle mHeap;
+    /* 0c */ struct ParticleFileHeader *mResourceFile;
+};
 
 extern const struct ColorBytes gEmissionColors[];
 extern const struct LightVectorSet gLightVectorSets[];
@@ -41,3 +63,33 @@ struct EffectSystem **ReleaseEffectHeap(void);
 void UpdateEffects(void);
 void DrawEffects(MtxFx43 *viewMtx);
 s32 LoadEffectResources(s32 fileIndex);
+
+static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
+    ClearDogTrickCandidate(dog);
+    PlayCommonSound(0x51);
+}
+
+static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 pose) {
+    RequestDogActionCamera(dog, pose);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    ClearDogTrickCandidate(dog);
+    PlayCommonSound(0x51);
+}
+
+static inline void CreateEffectEmitter_inline(s32 resourceId, Vec3 *pos) {
+    struct EffectSystem *effects;
+
+    effects = gEffects;
+    SPLManager_CreateEmitter(effects ? effects->mManager : 0, resourceId, pos);
+}

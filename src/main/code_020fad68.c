@@ -1,5 +1,4 @@
 #include "main/code_020fad68.h"
-#include "code_0209b160.h"
 #include "main/code_020fadd4.h"
 
 struct PanelHandlers gEmptyPanelHandlers = {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0209d0ac.h"
+#include "main/code_020c6858.h"
 
 #define HOTEL_ACTION_SWAP 0
 #define HOTEL_ACTION_BOARD 1
@@ -62,16 +62,6 @@ struct HotelSelectScene {
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xd8];
     /* 1cf4 */ s32 mHotelAction;
-};
-
-// Save records of one kind: mBuffers[0] is the data, mBuffers[1] its mirror.
-struct SaveArea {
-    /* 00 */ u16 mKind;
-    /* 02 */ u16 mEntryCount;
-    /* 04 */ s32 mEntrySize;
-    /* 08 */ s32 mCardOffset;
-    /* 0c */ s32 *mHeap;
-    /* 10 */ void *mBuffers[2];
 };
 
 extern struct SceneHandlers gHotelSelectSceneHandlers;

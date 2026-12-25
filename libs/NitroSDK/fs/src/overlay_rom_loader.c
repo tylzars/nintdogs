@@ -1,6 +1,5 @@
 #include "overlay_rom_loader.h"
 #include "keyed_message_digest.h"
-#include "code_020652a4.h"
 #include "code_02065508.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);

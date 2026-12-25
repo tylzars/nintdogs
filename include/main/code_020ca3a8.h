@@ -4,8 +4,20 @@
 #include "model_set_and_texture_getters.h"
 
 struct View3d;
-struct ObjectNode;
 struct GroupNode;
+
+struct ObjectNode {
+    /* 00 */ u8 mNodeKind;
+    /* 01 */ u8 mListFlags;
+    /* 02 */ u8 mUnk_02;
+    /* 03 */ u8 mUnk_03;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ struct ObjectNode *mPrev;
+    /* 0c */ struct ObjectNode *mNext;
+    /* 10 */ struct ObjectNode *mFirstChild;
+    /* 14 */ void (*mUpdateCallback)();
+    /* 18 */ void (*mDrawCallback)();
+};
 
 extern u8 gAddedModelResDefaultName[];
 extern s32 data_02159e24;

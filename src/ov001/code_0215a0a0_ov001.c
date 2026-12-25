@@ -1,8 +1,8 @@
 #include "ov001/code_0215a0a0_ov001.h"
 #include "code_020033f8.h"
+#include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_020652a4.h"
-#include "code_0206b374.h"
 #include "code_0206b9f4.h"
 #include "color_blend_and_background_affine.h"
 #include "code_02088dd0.h"
@@ -11,11 +11,11 @@
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020fbc5c.h"
 #include "ov001/code_0215a99c.h"
 #include "ov001/code_0215ae1c.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "code_02073acc.h"
 
 void UpdateTrainingPicture(void) {
     s32 state;

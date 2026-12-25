@@ -1,8 +1,42 @@
 #pragma once
 
-#include "main/code_020c8af0.h"
+#include "main/code_020c9720.h"
 
-struct NsbcaAnim;
+struct PolygonIdRange {
+    /* 0 */ u8 mFirstId;
+    /* 1 */ u8 mNextIndex;
+    /* 2 */ u8 mCount;
+    /* 3 */ u8 mUnk_03;
+};
+
+struct PolygonIdRangeTable {
+    /* 0 */ struct PolygonIdRange mRanges[1];
+};
+
+struct G3dManager {
+    /* 00 */ NNSFndList *mModelResList;
+    /* 04 */ s32 mPolygonIdRangeCount;
+    /* 08 */ struct PolygonIdRangeTable *mPolygonIdRanges;
+    /* 0c */ s32 mTexVramRanges;
+    /* 10 */ u8 pad_10[0x24];
+    /* 34 */ u32 mPlttVramRange[2];
+    /* 3c */ struct ModelRes *mColAModel;
+    /* 40 */ struct ModelRes *mColBModel;
+};
+
+struct GeBuffer {
+    /* 000 */ u32 mCount;
+    /* 004 */ u32 mData[0xc0];
+};
+
+struct MatAnim {
+    /* 00 */ struct AnimFrameState mPlayMode;
+    /* 10 */ u16 mKind;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ NNSG3dRenderObj *mRenderObj;
+    /* 18 */ NNSG3dAnmObj *mAnmObj;
+    /* 1c */ NNSG3dResTex *mTexture;
+};
 
 extern void (*gSavedNodeDescFunc)(struct NNSG3dRS *, u32);
 

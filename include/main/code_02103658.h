@@ -2,8 +2,16 @@
 
 #include "types.h"
 
-struct BgImage;
 struct CellLayer;
+
+struct BgImage {
+    /* 00 */ s32 mTransferPending;
+    /* 04 */ s32 mCharSize;
+    /* 08 */ void *mChars;
+    /* 0c */ struct Unk02073888B *mPalette;
+    /* 10 */ u16 *mScreenMaps[4];
+    /* 20 */ s32 mBgCntLow2;
+};
 
 void SetupSubBg123Chars16Kb(struct BgImage *image);
 void SetupSubBg2Chars32Kb(struct BgImage *image);

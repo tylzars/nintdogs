@@ -1,5 +1,4 @@
 #include "code_0206ef44.h"
-#include "code_020652a4.h"
 #include "code_02065508.h"
 
 static inline u8 *WritePacketHeader(u8 *buf, s32 peerBitmap, u8 kind) {

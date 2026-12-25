@@ -1,14 +1,9 @@
 #include "main/code_021099f4.h"
 #include "code_020033f8.h"
-#include "main/code_020ed274.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
-#include "main/code_02107b64.h"
-#include "main/code_021081f0.h"
 #include "main/code_020ed8a0.h"
+#include "main/code_020ee564.h"
 
 #define TITLE_STATE_SLIDE 0
 #define TITLE_STATE_BLEND 1

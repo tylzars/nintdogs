@@ -3,11 +3,6 @@
 #include "code_020742bc.h"
 #include "matrix_concat_and_fixed_division.h"
 
-struct JntScale {
-    /* 00 */ Vec3 mScale;
-    /* 0c */ Vec3 mInvScale;
-};
-
 extern void (*gTexMatrixFillTableNoReset[])();
 
 void FillTexMtxNoResetIdentity(MtxFx44 *a0);

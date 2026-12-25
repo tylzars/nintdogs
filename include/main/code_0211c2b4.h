@@ -1,17 +1,9 @@
 #pragma once
 
-#include "code_020aa218.h"
+#include "code_02071e20.h"
+#include "code_020b23f4.h"
 
-struct RoadCopyCounts {
-    /* 0 */ u8 mSceneryCounts[0x2];
-    /* 2 */ u8 mAreaModelCount;
-};
-
-struct RoadAreaModels {
-    /* 00 */ s8 mSceneryModelIds[2][8];
-    /* 10 */ s8 mAreaModelId;
-    /* 11 */ u8 mUnk_11[0x7];
-};
+struct ItemObject;
 
 struct BallBHeldParams {
     /* 0 */ struct ItemHeldParams mParams;

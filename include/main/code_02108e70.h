@@ -1,6 +1,7 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_020ec1ec.h"
+#include "main/code_021081f0.h"
 
 struct AgPointScreen {
     /* 000 */ s32 mStateFrames;
@@ -22,14 +23,6 @@ struct AgPointScreen {
     /* 124 */ struct CellSlide mOpeningTimeLimitOutSlide;
     /* 144 */ u8 pad_144[0x40];
     /* 184 */ s32 mUnk_184;
-};
-
-struct ScriptNextScreen {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mBlinkFrames;
-    /* 08 */ struct TouchButton mNextButton;
-    /* 44 */ s32 mNextPressed;
-    /* 48 */ s32 mNextRequested;
 };
 
 extern struct PanelHandlers gAgPointHandlers;

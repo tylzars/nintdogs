@@ -1,7 +1,7 @@
 #include "ov005/code_0215ef18.h"
-#include "code_02006fd8.h"
 #include "code_02067c84.h"
 #include "ov005/code_0215ee78.h"
+#include "code_02080f80.h"
 
 static inline void SetBathPartEmitter(struct ParticleEmitter *emitter, s32 part, s32 level, s32 scale, s32 base) {
     if (level == 0) {

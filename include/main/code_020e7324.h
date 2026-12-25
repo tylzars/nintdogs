@@ -1,6 +1,6 @@
 #pragma once
 
-#include "main/code_020e67e4.h"
+#include "types.h"
 
 struct DogShowModeWork;
 
@@ -11,12 +11,10 @@ struct DogShowModeWork;
 #define SAVE_SCREEN_ASK_POWER_OFF 4
 #define SAVE_SCREEN_DONE 5
 
-struct SaveScreen {
-    /* 0 */ s16 mState;
-    /* 2 */ s16 mStateFrames;
-    /* 4 */ s32 mPowerOffRequested;
-    /* 8 */ s32 mDone;
-    /* c */ u8 mUnk_0c;
+struct RoundInfo {
+    /* 0 */ s16 mKind;
+    /* 2 */ s16 mUnk_02;
+    /* 4 */ s16 mFrameCount;
 };
 
 extern const s16 gDogShowHoldTricksClass1[];

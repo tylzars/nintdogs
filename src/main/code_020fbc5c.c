@@ -1,12 +1,11 @@
-#include "main/code_020fbc5c.h"
-#include "main/code_020fbab8.h"
+#include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_02085c58.h"
-#include "code_0209b160.h"
 #include "main/code_020ed274.h"
 #include "main/code_020fadd4.h"
-#include "code_0209d0ac.h"
+#include "main/code_02102570.h"
 #include "main/code_02102e30.h"
+#include "code_02073acc.h"
 
 struct PanelHandlers gDcEndPanelHandlers = {InitDcEndPanel,           NopAdvanceDcEndPanel,   NopSetupDcEndPanelMain,
                                             NopAdvanceDcEndPanelMain, NopSetupDcEndPanelOpen, AdvanceDcEndPanelOpen,

@@ -1,5 +1,17 @@
 #pragma once
 
+#include "types.h"
+
+struct AnimSoundEvent {
+    /* 0 */ s32 mSoundIndex;
+    /* 4 */ s32 mEventFrameIndex;
+};
+
+struct AnimSoundTrack {
+    /* 0 */ s32 mCount;
+    /* 4 */ struct AnimSoundEvent mEvents[];
+};
+
 extern const struct AnimSoundTrack gRefuseUBSoundTrack1;
 extern const struct AnimSoundTrack gAUEndSoundTrack1;
 extern const struct AnimSoundTrack gPoohREdBSoundTrack0;

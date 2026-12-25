@@ -1,5 +1,4 @@
 #include "code_02085c58.h"
-#include "code_020142a4.h"
 
 struct LayoutLabel *GetLayoutLabel(struct LabelLayout *layout, s32 index) {
     struct LayoutLabel *labels;

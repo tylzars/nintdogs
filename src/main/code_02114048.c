@@ -1,9 +1,8 @@
 #include "main/code_02114048.h"
-#include "main/code_02113760.h"
 #include "main/code_02114198.h"
+#include "code_020a7924.h"
 #include "code_020aff08.h"
 #include "code_020b1bec.h"
-#include "code_020b23f4.h"
 
 struct BallHeldParams gBallHeldParams = {{0, 0, 0, 1, 1, 0x4cd}};
 

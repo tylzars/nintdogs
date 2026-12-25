@@ -1,10 +1,7 @@
-#include "linked_list_add_remove_and_walk.h"
 #include "main/code_020d2d84.h"
 #include "code_0206cbc4.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "code_0209b160.h"
-#include "code_0209be34.h"
 #include "main/code_020ca670.h"
 #include "main/code_020cad58.h"
 #include "main/code_020cba04.h"
@@ -12,11 +9,12 @@
 #include "main/code_020d21e4.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_02067c84.h"
-#include "main/code_020b89fc.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
+#include "code_02073968.h"
 
 static inline void QueuePromptRows(s32 isMainScreen, struct Unk0209b160B *screen, s32 offset) {
     if (isMainScreen != 0) {

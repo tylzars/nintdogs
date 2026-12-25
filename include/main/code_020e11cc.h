@@ -3,29 +3,7 @@
 #include "code_02071e20.h"
 
 struct FieldModeWork;
-
-struct CompeEntrant {
-    /* 0 */ s16 mPlace;
-    /* 2 */ s16 mNpcDogIndex;
-    /* 4 */ s16 mScore;
-    /* 6 */ s16 mTime;
-    /* 8 */ s16 mTimeOverLimit;
-};
-
-struct CompeFieldArgs {
-    /* 00 */ s32 mTag;
-    /* 04 */ s16 mPlace;
-    /* 06 */ s16 mTiedForFirst;
-    /* 08 */ s16 mDiscDogScore;
-    /* 0a */ s16 mAgilityScore;
-    /* 0c */ s16 mAgilityTime;
-    /* 0e */ s16 mAgilityTotal;
-    /* 10 */ s16 mDogShowScore;
-    /* 12 */ s16 mFirstJudgeTotal;
-    /* 14 */ s16 mSecondJudgeTotal;
-    /* 16 */ s16 mThirdJudgeTotal;
-    /* 18 */ struct CompeEntrant mEntrants[4];
-};
+struct CompeFieldArgs;
 
 struct CompePrizeTable {
     /* 00 */ s32 *mClass1Prizes;

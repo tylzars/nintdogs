@@ -1,7 +1,10 @@
 #pragma once
 
-#include "code_020aa218.h"
+#include "code_02071e20.h"
+#include "code_020b23f4.h"
+#include "matrix_4x3_basic_2.h"
 
+struct ItemObject;
 struct RestRotation;
 
 struct DollHeldParams {
@@ -10,6 +13,34 @@ struct DollHeldParams {
 
 struct PhysicsItemHeldParams {
     /* 0 */ struct ItemHeldParams mParams;
+};
+
+struct DollWork {
+    /* 000 */ struct ItemPhysicsParams *mPhysicsParams;
+    /* 004 */ s32 mNodeIds[6];
+    /* 01c */ s32 mStarted[6];
+    /* 034 */ MtxFx43 mNodeMtxs[6];
+    /* 154 */ Vec3 mNodePositions[6];
+    /* 19c */ Vec3 mTipOffsets[6];
+    /* 1e4 */ s16 *mNodeLengths;
+};
+
+struct DollNodeLengths {
+    /* 0 */ s16 mLengths[6];
+};
+
+struct ItemPhysicsParams {
+    /* 00 */ s32 mMotionParams[5];
+    /* 14 */ s32 mGripThickness;
+    /* 18 */ s32 mShadowScale;
+    /* 1c */ s32 mRadius;
+    /* 20 */ Vec3 mHalfExtents;
+    /* 2c */ s32 mGripLength;
+    /* 30 */ s32 mFaceThrowRollParams[12];
+    /* 60 */ u8 mUprightAxis;
+    /* 61 */ u8 pad_61[0x3];
+    /* 64 */ s32 mGripOffsetKind;
+    /* 68 */ s32 mHoldKind;
 };
 
 extern u8 *gDollNodeNames[];

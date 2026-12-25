@@ -1,11 +1,10 @@
 #include "main/code_020e8aac.h"
-#include "main/code_020e7f0c.h"
+#include "code_02002e40.h"
 #include "code_020033f8.h"
-#include "main/code_020c8af0.h"
-#include "main/code_020cf19c.h"
 #include "main/code_020d5bfc.h"
 #include "main/code_020d8594.h"
 #include "main/code_020e4f5c.h"
+#include "main/code_020ec1ec.h"
 
 struct NetPartnerData *gNetPartnerData;
 

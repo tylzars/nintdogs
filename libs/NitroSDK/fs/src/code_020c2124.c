@@ -1,17 +1,16 @@
 #include "code_020c2124.h"
-#include "code_02080f80.h"
-#include "code_0208cc84.h"
+#include "code_020aa218.h"
 #include "code_020a7af4.h"
 #include "code_020af390.h"
 #include "code_020b1bec.h"
 #include "code_020b23f4.h"
 #include "code_020b9384.h"
+#include "code_020b970c.h"
 #include "main/code_020e0524.h"
 #include "main/code_0211a140.h"
 #include "main/code_0211c830.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "main/code_020e8bd4.h"
-#include "main/code_020e4f5c.h"
+#include "main/code_02111ea4.h"
 
 #define DISC_CAMERA_TIMER_UNSET -1
 #define DISC_CAMERA_TIMER_OFF -2

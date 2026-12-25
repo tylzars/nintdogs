@@ -1,19 +1,18 @@
 #include "main/code_020e1dbc.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02080f80.h"
-#include "code_0209b160.h"
+#include "code_02006fd8.h"
 #include "code_020a54c0.h"
-#include "main/code_020cf19c.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020e2a94.h"
-#include "main/code_020f83fc.h"
 #include "tick_counter_and_alarm_init.h"
 #include "sin_cos_table.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020d6808.h"
+#include "main/code_020ee564.h"
+#include "main/code_02111ea4.h"
 
 struct DogSelectRefusalMessage gDogSelectRefusalMessages[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},
                                                                {0x451, 1}, {0x451, 2}, {0x451, 3}};

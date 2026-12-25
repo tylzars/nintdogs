@@ -1,7 +1,7 @@
+#include "code_0209295c.h"
 #include "code_02093e00.h"
-#include "code_0200615c.h"
+#include "code_02006fd8.h"
 #include "main/code_020208f4.h"
-#include "code_02070c3c.h"
 #include "code_0208cc84.h"
 
 s32 ScoreVoiceBands(struct VoiceEntry *input, struct VoiceEntry *entry) {

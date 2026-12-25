@@ -1,8 +1,5 @@
-#include "code_020a7924.h"
+#include "code_020a60fc.h"
 #include "code_020a6ff8.h"
-#include "code_02089c24.h"
-#include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
 #include "main/code_02111ea4.h"
 
 void NopItem(void) {}

@@ -9,6 +9,37 @@ struct NNSSndSeqPlayer;
 // sequence archive of the common sounds
 #define SEQ_ARC_COMMON 0x13
 
+struct AmbientSound {
+    /* 00 */ u16 mTimeOfDay;
+    /* 02 */ s16 mEffectIndex;
+    /* 04 */ u16 mUsedFlags;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ struct NNSSndSeqPlayer *mHandle;
+    /* 0c */ struct NNSSndSeqPlayer *mEffectHandles[2];
+    /* 14 */ s32 mStatus;
+    /* 18 */ s32 mVariant;
+    /* 1c */ BOOL mIsLongEffectWatched;
+    /* 20 */ u16 mWatchFrames;
+    /* 22 */ u8 pad_22[0x2];
+    /* 24 */ struct NNSSndSeqPlayer **mWatchedHandle;
+    /* 28 */ BOOL mIsCueWatched;
+    /* 2c */ struct NNSSndSeqPlayer **mCueHandle;
+};
+
+struct SoundPool {
+    /* 00 */ u16 mSeqArcNos[4];
+    /* 08 */ u16 mSoundIndices[4];
+    /* 10 */ u16 mVolumes[4];
+    /* 18 */ u16 mUsedFlags;
+    /* 1a */ u16 mRampFlags;
+    /* 1c */ u16 mLoopFlags;
+    /* 1e */ u16 mRefreshFlags;
+    /* 20 */ s32 mDragIdleFrames;
+    /* 24 */ BOOL mIsDragPlaying;
+    /* 28 */ struct NNSSndSeqPlayer *mPlayers[4];
+    /* 38 */ struct NNSSndSeqPlayer *mDragPlayer;
+};
+
 extern u16 gSoundTrackMask;
 extern s32 gAmbientFadeFrames;
 extern struct AmbientSound gAmbientSound;

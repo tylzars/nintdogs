@@ -4,10 +4,8 @@
 #include "code_02094d9c.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020cfe78.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/data_021479ec.h"
-#include "main/code_020dc7dc.h"
 
 u32 gShopRandomSeed;
 

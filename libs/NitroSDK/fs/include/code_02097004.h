@@ -2,10 +2,15 @@
 
 #include "types.h"
 
-struct MicBlowResult;
-
 // sample level above which the microphone input counts as loud
 #define MIC_LOUD_PEAK 0x5dc0
+
+struct MicBlowResult {
+    /* 0 */ s32 mShortEnded;
+    /* 4 */ s32 mSustained;
+    /* 8 */ u16 mPeak;
+    /* a */ u16 mSoundFrames;
+};
 
 extern s16 *gMicLastPeak;
 extern BOOL gMicPrevBlockLoud;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "types.h"
 
 struct FriendInfoScene;
 
@@ -16,30 +16,6 @@ struct FriendInfoScene;
 #define BEST_RECORDS_STATE_CLOSE_BG 9
 #define BEST_RECORDS_STATE_CLOSE_BUTTONS 0xa
 #define BEST_RECORDS_STATE_LEAVE 0xb
-
-struct ButtonShift {
-    /* 0 */ s32 mX;
-    /* 4 */ s32 mY;
-};
-
-struct BestRecordsScene {
-    /* 00 */ s32 mState;
-    /* 04 */ s32 mNextState;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s16 mKind;
-    /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ struct ButtonShift mButtonShifts[3];
-    /* 28 */ s32 mButtonYPerFrame[3];
-    /* 34 */ s32 mBgScrollY;
-    /* 38 */ s32 mBgBlendLevel;
-    /* 3c */ s32 mObjBlendLevel;
-    /* 40 */ s32 mButtonY[3];
-    /* 4c */ s32 mTargetY;
-    /* 50 */ struct TouchButton mButton;
-    /* 8c */ BOOL mRowHasRecord[10];
-    /* b4 */ struct LabelLayout *mLabelLayout;
-    /* b8 */ BOOL mKeepTouchEnabled;
-};
 
 extern const u8 gFriendInfoButtonCellId[];
 extern const u8 gFriendDogMarkCellIds[][2];

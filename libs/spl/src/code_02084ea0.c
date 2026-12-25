@@ -1,7 +1,7 @@
 #include "code_02084ea0.h"
 #include "code_020680a0.h"
 #include "code_020681a8.h"
-#include "code_02006fd8.h"
+#include "code_02080f80.h"
 
 void SPLAnim_ChildAlpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     s32 v1;

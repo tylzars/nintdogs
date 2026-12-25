@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0209d0ac.h"
+#include "code_0209fc40.h"
 
 #define FRIEND_LIST_STATE_ENTER 0
 #define FRIEND_LIST_STATE_ROWS_IN 1

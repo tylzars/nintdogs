@@ -1,19 +1,13 @@
 #include "main/code_02121608.h"
-#include "main/code_0212101c.h"
 #include "code_020033f8.h"
 #include "main/code_020208f4.h"
-#include "code_0209be34.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
 
 struct SceneHandlers gDogReportSceneHandlers = {0,
                                                 'oCmp',

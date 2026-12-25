@@ -1,4 +1,5 @@
 #include "ov019/code_0215a0a0_ov019.h"
+#include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
@@ -9,7 +10,6 @@
 #include "code_020748c0.h"
 #include "code_020a54c0.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020ca3a8.h"
 #include "ov019/code_0215aa54.h"
 #include "sin_cos_table.h"
 

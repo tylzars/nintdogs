@@ -1,6 +1,70 @@
 #pragma once
 
-#include "code_02088dd0.h"
+#include "types.h"
+
+struct DogSaveData;
+
+struct ItemSoundWork {
+    /* 00 */ s16 mRecordKind;
+    /* 02 */ s16 mPianoInstrument;
+    /* 04 */ s16 mSetupKind;
+    /* 06 */ s16 mItemKind;
+    /* 08 */ struct NNSSndSeqPlayer *mPosPlayer;
+    /* 0c */ struct NNSSndSeqPlayer *mVariablePosPlayer;
+    /* 10 */ struct WaveData *mMicBuffer;
+    /* 14 */ Vec3 mPos;
+    /* 20 */ s32 pad_20[1];
+    /* 24 */ s32 mIsHeldSoundOn;
+    /* 28 */ s32 mHeldValue;
+    /* 2c */ u32 mHeldFrames;
+};
+
+struct DogVoiceRow {
+    /* 0 */ u8 mVoices[4];
+};
+
+struct DogSoundEmitter {
+    /* 00 */ s32 mPlayerCount;
+    /* 04 */ u16 mLoopFlags;
+    /* 06 */ u16 mRefreshFlags;
+    /* 08 */ u16 mStartFlags;
+    /* 0a */ u16 mBusyFlags;
+    /* 0c */ s16 mSeqArcNos[3];
+    /* 12 */ s16 mSoundIndices[3];
+    /* 18 */ struct NNSSndSeqPlayer *mPlayers[3];
+    /* 24 */ s16 mDogIndex;
+    /* 26 */ u16 mVolumeIndex;
+    /* 28 */ u16 mEventValue;
+    /* 2a */ u16 mRequestValueFlags;
+    /* 2c */ s32 mRequestValues[3];
+    /* 38 */ s32 mPitches[3];
+    /* 44 */ Vec3 mPos;
+    /* 50 */ s32 mAnimDataIds[3];
+    /* 5c */ s32 mSoundEventIndices[3];
+    /* 68 */ s32 mPrevAnimFrames[3];
+    /* 74 */ s32 mIsReversed[3];
+    /* 80 */ s16 mPatternTrick;
+    /* 82 */ u8 pad_82[0x2];
+    /* 84 */ s32 mPatternFrames;
+    /* 88 */ u16 mPatternIndex;
+    /* 8a */ u16 mPatternLimit;
+};
+
+struct SoundEmitter {
+    /* 00 */ s32 mPlayerCount;
+    /* 04 */ u16 mLoopFlags;
+    /* 06 */ u16 mRefreshFlags;
+    /* 08 */ u16 mStartFlags;
+    /* 0a */ u16 mReservedFlags;
+    /* 0c */ s16 mSeqArcNos[3];
+    /* 12 */ s16 mSoundIndices[3];
+    /* 18 */ struct NNSSndSeqPlayer *mPlayers[3];
+    /* 24 */ u16 mKind;
+    /* 26 */ u16 mRequestValueFlags;
+    /* 28 */ s32 mRequestValues[3];
+    /* 34 */ s32 mPitches[3];
+    /* 40 */ s32 mVolumes[3];
+};
 
 extern struct WaveData *gVoiceWave;
 extern struct ItemSoundWork gItemSoundWork;

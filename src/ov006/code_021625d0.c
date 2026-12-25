@@ -1,13 +1,12 @@
 #include "ov006/code_021625d0.h"
-#include "ov006/code_02160088.h"
 #include "ov006/code_02161bdc.h"
+#include "ov006/code_021627e8.h"
 #include "code_020033f8.h"
+#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_0207e0d0.h"
 #include "code_0207e124.h"
-#include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
 #include "sin_cos_table.h"
 
 struct AgilityObjects *gAgilityObjects = NULL;

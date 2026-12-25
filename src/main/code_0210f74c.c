@@ -1,8 +1,8 @@
 #include "main/code_0210f74c.h"
 #include "code_020033f8.h"
+#include "main/code_020208f4.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
-#include "code_02089c24.h"
 #include "code_020a6ff8.h"
 #include "code_020a7924.h"
 #include "code_020af390.h"
@@ -13,6 +13,7 @@
 #include "main/code_02110104.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"
+#include "main/code_02110960.h"
 
 void UpdateHeliState(struct ItemObject *item) {
     s32 state;

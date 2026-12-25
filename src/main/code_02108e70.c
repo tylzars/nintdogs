@@ -1,16 +1,10 @@
 #include "main/code_02108e70.h"
-#include "code_0209b160.h"
-#include "main/code_020ed274.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
-#include "main/code_02107b64.h"
-#include "main/code_021081f0.h"
 #include "main/code_02108e44.h"
 #include "ov006/code_02160088.h"
-#include "main/code_020fadd4.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020ee564.h"
 
 struct PanelHandlers gAgPointHandlers = {InitAgPoint,      AdvanceAgPoint,     SetupAgPointMain,  AdvanceAgPointMain,
                                          SetupAgPointOpen, AdvanceAgPointOpen, SetupAgPointClose, AdvanceAgPointClose};

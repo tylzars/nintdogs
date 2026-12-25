@@ -1,5 +1,4 @@
 #include "common_heap_header_and_child_lists.h"
-#include "linked_list_add_remove_and_walk.h"
 
 void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
 NNSFndList gHeapList;

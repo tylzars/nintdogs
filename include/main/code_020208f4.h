@@ -1,9 +1,13 @@
 #pragma once
 
 #include "code_020142a4.h"
-#include "itcm/code_01ffab98.h"
+#include "main/code_020cfe78.h"
 #include "main/code_020d8594.h"
-#include "main/data_0213aa1c.h"
+#include "code_02089c24.h"
+#include "code_02093754.h"
+
+struct DogLoader;
+struct ItemObject;
 
 struct DogPetEmitterPointIndices {
     /* 0 */ u8 mPointIndices[3];
@@ -13,36 +17,10 @@ struct DogEmitterResIds {
     /* 00 */ s16 mResIds[9];
 };
 
-struct DogPairReactionRow {
-    /* 0 */ s32 mReactions[15];
-};
-
 struct DogEventPriorities {
     /* 0 */ u16 mPriorities[6];
     /* c */ u16 mLeadPullPriority;
     /* e */ u16 mLaterPriorities[39];
-};
-
-struct DogKindLikingRow {
-    /* 0 */ s32 mLikings[5];
-};
-
-struct DogBreedLikingRow {
-    /* 0 */ s32 mLikings[19];
-};
-
-struct MusicModeState {
-    /* 0 */ s32 mIsTrack3On;
-    /* 4 */ s32 mIsTrack5On;
-    /* 8 */ s32 mMode;
-};
-
-struct DogLevelWeights {
-    /* 0 */ s16 mWeights[4];
-};
-
-struct DogKindLevelWeights {
-    /* 0 */ struct DogLevelWeights mKindWeights[9];
 };
 
 struct DogLayerNsbcaAnims {
@@ -50,32 +28,8 @@ struct DogLayerNsbcaAnims {
     /* 2 */ s16 mSecondNsbcaIndex;
 };
 
-struct MapToolEntry {
-    /* 00 */ u16 mType;
-    /* 02 */ u16 mRotX;
-    /* 04 */ u16 mRotY;
-    /* 06 */ u16 mRotZ;
-    /* 08 */ Vec3 mPos;
-    /* 14 */ Vec3 mScale;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mKindIndex;
-    /* 30 */ s32 mKind;
-    /* 34 */ s32 mIsReversed;
-    /* 38 */ s32 mIsSecondReversed;
-    /* 3c */ s32 mLinkedIndex;
-};
-
 struct DogKindStat5Changes {
     /* 00 */ s16 mKindChanges[9];
-};
-
-struct DogStateStatChanges {
-    /* 0 */ s16 mUpdateStat0Change;
-    /* 2 */ s16 mUpdateStat1Change;
-    /* 4 */ s16 mEnterStat0Change;
-    /* 6 */ s16 mEnterStat1Change;
 };
 
 struct DogShadow {
@@ -95,32 +49,9 @@ struct Unk020a72f0B {
     /* 1c */ u32 mUnk_1c : 1;
 };
 
-struct NsbcaAnim {
-    /* 00 */ s32 mNodeMask;
-    /* 04 */ s16 mBlendFrames;
-    /* 06 */ s16 mBlendFrameCount;
-    /* 08 */ s32 mBlendRatio;
-    /* 0c */ NNSG3dRenderObj *mRenderObj;
-    /* 10 */ NNSG3dAnmObj *mAnmObj;
-    /* 14 */ struct AnimFrameState mFrameState;
-};
-
 struct AnmResourceHeader {
     /* 0 */ s32 pad_00[1];
     /* 4 */ u16 mFrameCount;
-};
-
-struct WornAccessory {
-    /* 00 */ struct ModelObject mModelObject;
-    /* 88 */ s32 mKind;
-    /* 8c */ s16 mDogIndex;
-    /* 8e */ u8 pad_8e[0x2];
-    /* 90 */ s32 mArcName;
-};
-
-struct WornAccessorySet {
-    /* 0 */ s16 mStates[4];
-    /* 8 */ struct WornAccessory *mAccessories[1];
 };
 
 struct DogLookBlendParams {
@@ -138,51 +69,383 @@ struct DogKindSleepMinutes {
     /* 0 */ s16 mKindMinutes[5];
 };
 
-struct DogAnmSlot {
-    /* 0 */ u16 mBufferIndex;
-    /* 2 */ s16 mLoadState;
-    /* 4 */ struct DogAnmBuffer *mBuffers[2];
+struct DogFrontLegLengths {
+    /* 0 */ s32 mUpperLength;
+    /* 4 */ s32 mLowerLength;
 };
 
-struct DogLoader {
-    /* 00 */ s16 mState;
-    /* 02 */ u16 mUploadFlags;
-    /* 04 */ FSFile mArcFile;
-    /* 48 */ struct GroupNode mNode;
-    /* 6c */ NNSFndHeapHandle mHeap;
-    /* 70 */ NNSFndHeapHandle mModelHeap;
-    /* 74 */ s32 (*mModelCallback)();
-    /* 78 */ s16 mDogIndex;
-    /* 7a */ u16 mBreed;
-    /* 7c */ u16 mVariant;
-    /* 7e */ u8 pad_7e[0x2];
-    /* 80 */ u32 mObjectSize;
-    /* 84 */ FSArchive *mArchive;
-    /* 88 */ NNSG2dBinaryFileHeader *mCellLayout;
-    /* 8c */ NceData *mNceData;
-    /* 90 */ NNSG2dPaletteData *mPalette;
-    /* 94 */ void *mModelObject;
-    /* 98 */ struct ModelRes mModelRes;
-    /* b0 */ s32 mTexKey;
-    /* b4 */ s32 mUnk_b4;
-    /* b8 */ s32 mPlttKey;
-    /* bc */ s32 mUnk_bc;
-    /* c0 */ struct DogAnmSlot mAnmSlots[6];
+struct DogLayerAnim {
+    /* 0 */ u16 mDataId;
+    /* 2 */ s16 mBlendFrameCount;
+    /* 4 */ s8 mSpeed;
+    /* 5 */ s8 mStartMode;
 };
 
-struct TuneNote {
-    /* 0 */ u16 mGapFrameCount;
-    /* 2 */ s16 mNote;
+struct DogAimBlendRate {
+    /* 0 */ s32 mBlendLimit;
+    /* 4 */ s32 mBlendPerFrame;
+    /* 8 */ s32 mFirstBlendPerFrame;
 };
 
-struct BreedStatRange {
-    /* 00 */ u16 mBreedBases[22];
-    /* 2c */ u16 mBreedSpreads[22];
+struct DogWinkAnim {
+    /* 0 */ u16 mFileIndex;
+    /* 2 */ s8 mSpeed;
+    /* 3 */ s8 mPlayMode;
 };
 
-struct TopStatRange {
-    /* 0 */ u16 mBases[4];
-    /* 8 */ u16 mSpreads[4];
+struct DogBreedParams {
+    /* 00 */ s32 mBodyScale;
+    /* 04 */ s32 mHeightRatio;
+    /* 08 */ s32 mEarBoneLength;
+    /* 0c */ s32 mTailBoneLength;
+    /* 10 */ s8 mBodyType;
+    /* 11 */ s8 mEarType;
+    /* 12 */ s8 mBrushType;
+    /* 13 */ s8 mTailKind;
+    /* 14 */ s8 mTailPoseColumn;
+    /* 15 */ u8 pad_15[0x1];
+    /* 16 */ s16 mTailAngles[3][3];
+    /* 28 */ u16 mTanAngleX;
+    /* 2a */ u16 mTanAngleY;
+    /* 2c */ u16 mTanAngleZ;
+    /* 2e */ u8 pad_2e[0x2];
+    /* 30 */ Vec3 mTanScale;
+    /* 3c */ Vec3 mTanOffset;
+    /* 48 */ Vec3 mMouthOffset;
+    /* 54 */ s32 mMouthSize;
+    /* 58 */ s32 mHeadRubRadiusSquared;
+    /* 5c */ s32 mChestRubRadiusSquared;
+    /* 60 */ s32 mWaistRubRadiusSquared;
+};
+
+struct DogLayer0Anim {
+    /* 0 */ u16 mAnimDataId;
+    /* 2 */ s16 mBlendFrames;
+    /* 4 */ s8 mSpeed;
+    /* 5 */ s8 mStartMode;
+    /* 6 */ s8 mTurnAnimPair;
+    /* 7 */ s8 mSubPose;
+};
+
+struct DogCounters {
+    /* 00 */ u16 mMainAnimFrames;
+    /* 02 */ u16 mPointSeconds;
+    /* 04 */ u16 mAfterCondition5Timer;
+    /* 06 */ u16 mCondition5Frames;
+    /* 08 */ u16 mCondition4Frames;
+    /* 0a */ u16 mEmitter51Timer;
+    /* 0c */ u16 mBringDelayTimer;
+    /* 0e */ u16 mNoWinkFrames;
+    /* 10 */ s16 mEmitter110Timer;
+    /* 12 */ u16 mActionDelayTimer;
+    /* 14 */ s16 mStatDecayMinutes;
+    /* 16 */ s16 mCandidateTimer;
+    /* 18 */ s16 mCommandTimer;
+    /* 1a */ u16 mNoTouchFrames;
+    /* 1c */ u16 mOffPointFrames;
+    /* 1e */ u16 mTouchMoveLevel;
+};
+
+struct DogObject {
+    /* 000 */ struct ModelObject mModelObject;
+    /* 088 */ s8 mDogIndex;
+    /* 089 */ s8 mPartnerDogIndex;
+    /* 08a */ s8 mOtherDogIndex;
+    /* 08b */ s8 mConditionKind;
+    /* 08c */ s8 mStateConditionKind;
+    /* 08d */ s8 mCurrentKind;
+    /* 08e */ s8 mKind;
+    /* 08f */ s8 mEarDragModes[2];
+    /* 091 */ s8 mAimModes[2];
+    union {
+        /* 093 */ s8 mLookMode;
+        /* 093 */ u8 mLookModeU;
+    };
+    /* 094 */ s8 mStateLookMode;
+    /* 095 */ s8 mLookTurnState;
+    /* 096 */ s8 mLookSide;
+    /* 097 */ s8 mWinkKind;
+    /* 098 */ s8 mSwingKind;
+    /* 099 */ s8 mTailMode;
+    /* 09a */ u8 mTailPoseIndex;
+    /* 09b */ u8 mPrevTailPoseIndex;
+    /* 09c */ s8 mIsYawSet;
+    /* 09d */ s8 mMouthKind;
+    /* 09e */ s8 mOrientMode;
+    /* 09f */ s8 mPrevOrientMode;
+    /* 0a0 */ s8 mMoveState;
+    /* 0a1 */ s8 mTurnKind;
+    /* 0a2 */ s8 mTurnAnimOffset;
+    /* 0a3 */ u8 mIsTrickCommanded;
+    /* 0a4 */ u8 mHasTrickCandidate;
+    /* 0a5 */ u8 mActionVariant;
+    /* 0a6 */ u8 mCandidateVariant;
+    /* 0a7 */ u8 mLessonVariant;
+    /* 0a8 */ u8 mActionPending;
+    /* 0a9 */ u8 mReturnState;
+    /* 0aa */ u8 mPromptKind;
+    /* 0ab */ u8 mIsDecayForced;
+    /* 0ac */ u8 mIsFirstPush;
+    /* 0ad */ u8 mIsMouthAnimPending;
+    /* 0ae */ u8 mIsFirstAnimPending;
+    /* 0af */ s8 mPushPriority;
+    /* 0b0 */ u8 mCollisionMask;
+    /* 0b1 */ s8 mSignal;
+    /* 0b2 */ s8 mNextSignal;
+    /* 0b3 */ u8 mIsSubAnim3Held;
+    /* 0b4 */ u8 mSubAnim3Requested;
+    /* 0b5 */ u8 mAbsentFlags;
+    /* 0b6 */ u8 mOnceFlags;
+    union {
+        /* 0b7 */ u8 mWalkStopKind;
+        /* 0b7 */ s8 mWalkStopKindS;
+    };
+    /* 0b8 */ u8 mSleepEventCount;
+    /* 0b9 */ s8 mCursorKind;
+    /* 0ba */ s8 mAnimAcquired[4];
+    /* 0be */ s8 mAnimSpeeds[4];
+    /* 0c2 */ s8 mAnimLoadStates[4];
+    /* 0c6 */ s8 mAnimLoopModes[4];
+    /* 0ca */ u8 mLoadingVariantOffsets[4];
+    /* 0ce */ u8 mAnimVariantOffsets[4];
+    /* 0d2 */ u8 mSaveDataPending;
+    /* 0d3 */ u8 mEntrySavePending[0x14];
+    /* 0e7 */ u8 pad_e7[0x1];
+    /* 0e8 */ u16 mLoadedBreed;
+    /* 0ea */ s16 mState;
+    /* 0ec */ s16 mEnteredState;
+    /* 0ee */ s16 mPrevState;
+    /* 0f0 */ s16 mAction;
+    union {
+        /* 0f2 */ s16 mCandidateTrickId;
+        /* 0f2 */ u16 mCandidateTrickIdU;
+    };
+    /* 0f4 */ u16 mLessonTrickId;
+    /* 0f6 */ s16 mLessonTrickIndex;
+    /* 0f8 */ s16 mCommandTrickIndex;
+    /* 0fa */ s16 mPendingEventKind;
+    /* 0fc */ u16 mStateFrames;
+    /* 0fe */ u16 mAgeFrames;
+    /* 100 */ struct DogCounters mCounters;
+    /* 120 */ s16 mUnk_120;
+    /* 122 */ u16 mTrickHeldFrames;
+    /* 124 */ u16 mTouchMoveFrames;
+    /* 126 */ u16 mTouchStillLongFrames;
+    /* 128 */ u16 mTouchStillFrames;
+    /* 12a */ s16 mTapCount;
+    /* 12c */ u16 mPointsCopy;
+    /* 12e */ u16 mHeadTwistAngle;
+    /* 130 */ s16 mPrevMainAnimId;
+    /* 132 */ u16 mDogReactionLevels[3];
+    /* 138 */ u16 mBaseDogReactionLevels[3];
+    /* 13e */ s16 mTargetId;
+    /* 140 */ s16 mRecentTargetIds[2];
+    /* 144 */ s16 mRecentTargetTimers[2];
+    union {
+        /* 148 */ s16 mBaseAnimId;
+        /* 148 */ u16 mBaseAnimIdU;
+    };
+    /* 14a */ u8 pad_14a[0x2];
+    union {
+        /* 14c */ u16 mPendingMouthAnimId;
+        /* 14c */ s16 mPendingMouthAnimIdS;
+    };
+    /* 14e */ s16 mAnimFrameIndex;
+    /* 150 */ s16 mMouthAnimFrameIndex;
+    /* 152 */ s16 mNextAnimIds[4];
+    /* 15a */ s16 mLoadingAnimIds[4];
+    /* 162 */ s16 mAnimIds[4];
+    /* 16a */ u16 mLoadingAnimDataIds[4];
+    /* 172 */ u16 mAnimDataIds[4];
+    /* 17a */ u8 pad_17a[0x2];
+    /* 17c */ void *mAnimResources[4];
+    /* 18c */ Vec3 mSideAxis;
+    /* 198 */ Vec3 mUpAxis;
+    /* 1a4 */ Vec3 mFrontAxis;
+    /* 1b0 */ MtxFx43 mScaleMtx;
+    /* 1e0 */ MtxFx43 mWorldMtx;
+    /* 210 */ MtxFx43 mInverseModelMtx;
+    /* 240 */ s32 mSpeed;
+    /* 244 */ s32 mTurnSpeed;
+    /* 248 */ s32 mTurnFactor;
+    /* 24c */ s32 mDecayFactor;
+    /* 250 */ s32 mCurrentSpeed;
+    /* 254 */ s32 mCurrentTurnSpeed;
+    /* 258 */ s32 mCurrentDecayFactor;
+    /* 25c */ s32 mGravity;
+    /* 260 */ Vec3 mVelocity;
+    /* 26c */ Vec3 mMoveTargetPos;
+    /* 278 */ Vec3 mFaceTargetPos;
+    /* 284 */ s32 mTailBaseHeight;
+    /* 288 */ s32 mSavedTailBaseHeight;
+    /* 28c */ s32 mHeightOffset;
+    /* 290 */ s32 mHeightOutBlend;
+    /* 294 */ s32 mHeightInBlend;
+    /* 298 */ s32 mHeightBlendPerFrame;
+    /* 29c */ s32 mDistanceBias;
+    /* 2a0 */ Vec3 mPos;
+    /* 2ac */ Vec3 mPrevPos;
+    /* 2b8 */ Vec3 mPosChange;
+    /* 2c4 */ Vec3 mChestPos;
+    /* 2d0 */ Vec3 mNeckPos;
+    /* 2dc */ Vec3 mHeadPos;
+    /* 2e8 */ Vec3 mMouthPos;
+    /* 2f4 */ Vec3 mTouchPoints[2];
+    /* 30c */ Vec3 mHandPos[2];
+    /* 324 */ Vec3 mFootPos[2];
+    /* 33c */ Vec3 mWaistPos;
+    /* 348 */ Vec3 mWaistTailOffsetPos[2];
+    /* 360 */ Vec3 mTailTipPos;
+    /* 36c */ Vec3 mHeadFrontPos;
+    /* 378 */ Vec3 mHeadTopPos;
+    /* 384 */ Vec3 mChestOffsetPos;
+    /* 390 */ Vec3 mOrientTarget;
+    /* 39c */ Vec3 mChestLookPos;
+    /* 3a8 */ Vec3 mNeckLookPos;
+    /* 3b4 */ Vec3 mLookTargetPos;
+    /* 3c0 */ Vec3 mEarDragPoints[2];
+    /* 3d8 */ Vec3 mEarDragBendPoints[2];
+    /* 3f0 */ Vec3 mAimPoints[2];
+    /* 408 */ Vec3 mAimBendPoints[2];
+    /* 420 */ Vec3 mTailAimPoint;
+    /* 42c */ Vec3 mTailBendPoint;
+    /* 438 */ s32 mEarDragBlends[2];
+    /* 440 */ s32 mAimBlends[2];
+    /* 448 */ s32 mAimFirstBlends[2];
+    /* 450 */ s32 mLookBlend;
+    /* 454 */ s32 mTwistBlend;
+    /* 458 */ s32 mSwingBlend;
+    /* 45c */ s32 mTailBlend;
+    /* 460 */ s32 mOrientBlend;
+    /* 464 */ s32 mStep;
+    /* 468 */ s32 mStateValue;
+    /* 46c */ s32 mStateValue2;
+    /* 470 */ s32 mStateValue3;
+    /* 474 */ s32 mStateValue4;
+    /* 478 */ s32 mStateValue5;
+    /* 47c */ s32 mStateValue6;
+    /* 480 */ s32 pad_480[1];
+    /* 484 */ s32 mEventValue;
+    /* 488 */ s32 mStateCounter;
+    /* 48c */ s32 mStateCounter2;
+    /* 490 */ Vec3 mEventVector;
+    /* 49c */ MtxFx43 mChestJointMtx;
+    /* 4cc */ MtxFx43 mNeckJointMtx;
+    /* 4fc */ MtxFx43 mHeadJointMtx;
+    /* 52c */ MtxFx43 mMouthJointMtx;
+    /* 55c */ MtxFx43 mWaistJointMtx;
+    /* 58c */ MtxFx43 mEarJointMtxs[2];
+    /* 5ec */ MtxFx43 mEarEndJointMtxs[2];
+    /* 64c */ MtxFx43 mAimJointMtxs[2];
+    /* 6ac */ MtxFx43 mAimMidJointMtxs[2];
+    /* 70c */ MtxFx43 mAimEndJointMtxs[2];
+    /* 76c */ MtxFx43 mTail1JointMtx;
+    /* 79c */ MtxFx43 mTail2JointMtx;
+    /* 7cc */ Vec3 mLookLimitAxis;
+    /* 7d8 */ Vec3 mLookRestLimitAxis;
+    /* 7e4 */ Vec3 mLookTurnLimitAxis;
+    /* 7f0 */ Vec3 mAimLimitAxis;
+    /* 7fc */ Vec3 mAimSideAxis;
+    /* 808 */ s32 mSwingAngle;
+    /* 80c */ s32 mTailAngles[3];
+    /* 818 */ s32 mYawAngle;
+    /* 81c */ s16 mEmitterResourceIds[7];
+    /* 82a */ s8 mEmitterSizeModes[7];
+    /* 831 */ s8 mEmitterAxisModes[7];
+    /* 838 */ s8 mEmitterAnchors[7];
+    /* 83f */ s8 mEmitterKillsParticles[7];
+    /* 846 */ s16 mEmitterSizes[7];
+    /* 854 */ Vec3 mEmitterAxisOffsets[7];
+    /* 8a8 */ Vec3 mEmitterOffsets[7];
+    /* 8fc */ struct ParticleEmitter *mEmitters[7];
+    /* 918 */ s32 mFloorHeight;
+    /* 91c */ s32 mCollisionRadius;
+    /* 920 */ s32 mCollisionRadiusTarget;
+    /* 924 */ s32 mCollisionFlags;
+    /* 928 */ Vec3 mCollisionPos;
+    /* 934 */ Vec3 mPushOffset;
+    /* 940 */ s32 mMasteredTrick1Mask;
+    /* 944 */ s32 mMasteredTrickMask;
+    /* 948 */ s32 mItemGripFlags;
+    /* 94c */ void *mHeldItem;
+    /* 950 */ Vec3 mSoundPos;
+    /* 95c */ struct DogSoundEmitter mSound;
+    /* 9e8 */ struct DogSaveData *mSaveData;
+};
+
+struct DogTrickVoices {
+    /* 0 */ struct VoicePattern mVoices[20];
+};
+
+struct DogTrickPatterns {
+    /* 0 */ u8 mPatterns[20][0x40];
+};
+
+struct DogManager {
+    /* 0000 */ s32 mRandomSeed;
+    /* 0004 */ s8 mItemPlayState;
+    /* 0005 */ s8 mTrickDogIndex;
+    /* 0006 */ s8 mOwnDogIndex;
+    /* 0007 */ s8 mFocusDogIndex;
+    /* 0008 */ s8 mReservedFocusDogIndex;
+    /* 0009 */ s8 mBringingDogIndex;
+    /* 000a */ s8 mEffectDogIndex;
+    /* 000b */ s8 mIsTrickVoiceEnabled;
+    /* 000c */ s8 mEffectState;
+    /* 000d */ s8 mTrickListenState;
+    /* 000e */ s8 mTeachableTrickKind;
+    /* 000f */ s8 mTrickLessonResult;
+    /* 0010 */ s8 mIsAnimLoading;
+    /* 0011 */ s8 mAnimLoadDogIndex;
+    /* 0012 */ s8 mAnimLoadSlot;
+    /* 0013 */ s8 mMeetResult;
+    /* 0014 */ s8 mIsBringingDogAway;
+    /* 0015 */ s8 mQueueCount;
+    /* 0016 */ s8 mQueuePos[3];
+    /* 0019 */ s8 mHasSaveData[3];
+    /* 001c */ s8 mIsGuestDog[4];
+    /* 0020 */ s16 mEffectTrickIndex;
+    /* 0022 */ u16 mUnk_22;
+    /* 0024 */ u16 mTrickTimer;
+    /* 0026 */ u16 mFirstActionTimer;
+    /* 0028 */ u16 mItemPlayTimer;
+    /* 002a */ u16 mEffectTimer;
+    /* 002c */ s16 mClearStreak;
+    /* 002e */ s16 mObstacleResult;
+    /* 0030 */ s16 mLastObstacleResult;
+    /* 0032 */ s16 mObstacleCount;
+    /* 0034 */ s16 mStartedOrder;
+    /* 0036 */ s16 mStartedKind;
+    /* 0038 */ u16 mUpdateFrames3;
+    /* 003a */ u16 mUpdateFrames60;
+    /* 003c */ u16 mUpdateFrames3600;
+    /* 003e */ u8 pad_3e[0x2];
+    /* 0040 */ s32 mBringTimer;
+    /* 0044 */ s32 mPairActionMask;
+    /* 0048 */ struct DogLoader *mDogLoaders[3];
+    /* 0054 */ struct DogObject *mDogs[3];
+    /* 0060 */ struct WanderPoint *mWanderPoint;
+    /* 0064 */ struct FieldControl *mFieldControl;
+    /* 0068 */ Vec3 mFlatViewDirection;
+    /* 0074 */ Vec3 mTouchPos;
+    /* 0080 */ Vec3 mTouchNearPos;
+    /* 008c */ Vec3 mTouchFloorPos;
+    /* 0098 */ s32 mTouchStrength;
+    /* 009c */ void *mTouchNearEmitter;
+    /* 00a0 */ void *mTouchFloorEmitter;
+    /* 00a4 */ s32 mObstaclePulls[64];
+    /* 01a4 */ struct DogSaveData mDogSaveData[3];
+    /* 1ab8 */ struct DogTrickVoices mTrickVoices[3];
+    /* 64c8 */ struct DogTrickPatterns mTrickPatterns[3];
+    /* 73c8 */ Vec3 mLessonUpperOffset;
+    /* 73d4 */ Vec3 mLessonLowerOffset;
+    /* 73e0 */ struct ParticleEmitter *mEffectEmitters[9];
+    /* 7404 */ NNSG3dResFileHeader *mShadowModel;
+    /* 7408 */ struct ModelRes *mShadowModelRes;
+    /* 740c */ struct DogShadow *mShadows[3];
+    /* 7418 */ NNSG3dResFileHeader *mTanModel;
+    /* 741c */ struct ModelRes *mTanModelRes;
+    /* 7420 */ struct DogTan *mTanObject;
 };
 
 extern char gTanTasteBNsbcaName[];
@@ -1038,6 +1301,16 @@ static inline s32 IsDogState661To665_inline(s32 state) {
     return 0;
 }
 
+static inline u16 PickRandomBelow_inline(u16 limit) {
+    struct DogManager *manager;
+    s32 seed;
+
+    manager = gDogManager;
+    seed = manager->mRandomSeed * 0x10dcd + 1;
+    manager->mRandomSeed = seed;
+    return (u16) ((u32) (limit * (u16) seed) >> 0x10);
+}
+
 static inline BOOL PickState656State717Or718(struct DogObject *dog) {
     struct DogObject *target;
 
@@ -1055,6 +1328,13 @@ static inline BOOL PickState656State717Or718(struct DogObject *dog) {
         case 1:
             SetDogState(dog, 0x2ce);
             return 1;
+    }
+    return 0;
+}
+
+static inline s32 IsDogChasingTarget_inline(struct DogObject *dog, s32 state, s32 targetId) {
+    if (state >= 0x26c && state <= 0x26f && dog->mTargetId == targetId) {
+        return 1;
     }
     return 0;
 }

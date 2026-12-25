@@ -4,6 +4,7 @@
 #include "code_02053508.h"
 #include "code_020681f8.h"
 #include "main/code_0204dd00.h"
+#include "code_020a7924.h"
 
 void UpdateDogState620(struct DogObject *dog) {
     UpdateDogChase(dog, 0);

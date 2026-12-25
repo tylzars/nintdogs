@@ -1,11 +1,8 @@
 #include "main/code_020df8dc.h"
 #include "main/code_020208f4.h"
-#include "code_0209b160.h"
 #include "code_020a54c0.h"
+#include "code_020a60fc.h"
 #include "code_020a6ff8.h"
-#include "main/code_020c8af0.h"
-#include "main/code_020ca670.h"
-#include "main/code_020ce6d0.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020dc7dc.h"
@@ -14,8 +11,8 @@
 #include "main/code_020e0524.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f017c.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
+#include "main/code_020cd9f0.h"
 #include "main/code_020d44f4.h"
 
 #pragma explicit_zero_data on

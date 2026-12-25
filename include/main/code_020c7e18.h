@@ -1,9 +1,11 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "main/code_020c9720.h"
+#include "graphic_resource_unpack.h"
+#include "screen_data_unpack.h"
+#include "code_02085d14.h"
 
 struct DogObject;
-struct DogLoader;
 
 struct DogAnmBuffer {
     /* 0000 */ s16 mBufferCount;
@@ -15,10 +17,36 @@ struct DogAnmBuffer {
     /* 5046 */ s16 mUseCount;
 };
 
-struct ItemModelName {
-    /* 0 */ char *mArcName;
-    /* 4 */ char *mModelName;
-    /* 8 */ s32 mUsesPrefix;
+struct DogAnmSlot {
+    /* 0 */ u16 mBufferIndex;
+    /* 2 */ s16 mLoadState;
+    /* 4 */ struct DogAnmBuffer *mBuffers[2];
+};
+
+struct DogLoader {
+    /* 00 */ s16 mState;
+    /* 02 */ u16 mUploadFlags;
+    /* 04 */ FSFile mArcFile;
+    /* 48 */ struct GroupNode mNode;
+    /* 6c */ NNSFndHeapHandle mHeap;
+    /* 70 */ NNSFndHeapHandle mModelHeap;
+    /* 74 */ s32 (*mModelCallback)();
+    /* 78 */ s16 mDogIndex;
+    /* 7a */ u16 mBreed;
+    /* 7c */ u16 mVariant;
+    /* 7e */ u8 pad_7e[0x2];
+    /* 80 */ u32 mObjectSize;
+    /* 84 */ FSArchive *mArchive;
+    /* 88 */ NNSG2dBinaryFileHeader *mCellLayout;
+    /* 8c */ NceData *mNceData;
+    /* 90 */ NNSG2dPaletteData *mPalette;
+    /* 94 */ void *mModelObject;
+    /* 98 */ struct ModelRes mModelRes;
+    /* b0 */ s32 mTexKey;
+    /* b4 */ s32 mUnk_b4;
+    /* b8 */ s32 mPlttKey;
+    /* bc */ s32 mUnk_bc;
+    /* c0 */ struct DogAnmSlot mAnmSlots[6];
 };
 
 extern char *gDogArcMountName;

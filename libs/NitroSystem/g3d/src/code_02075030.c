@@ -1,5 +1,5 @@
+#include "code_02075030.h"
 #include "code_0207782c.h"
-#include "texture_pattern_anim_lookup.h"
 #include "code_02002e40.h"
 #include "animation_object_calc.h"
 #include "code_02067ef8.h"

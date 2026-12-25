@@ -9,6 +9,7 @@
 #include "registers.h"
 #include "code_020a54c0.h"
 #include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 #include "code_020748c0.h"
 
 void UpdateDogState1085(struct DogObject *dog) {

@@ -1,6 +1,6 @@
 #include "itcm/code_01ffde40.h"
+#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "main/code_020208f4.h"
 #include "code_020676f4.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
@@ -12,6 +12,8 @@
 #include "main/code_020c78f4.h"
 #include "itcm/code_01ffe698.h"
 #include "main/code_020c7e18.h"
+#include "main/code_020c9180.h"
+#include "main/code_020ca670.h"
 #include "code_02075030.h"
 
 static inline s64 GetLengthSquared_inline(const Vec3 *vec) {

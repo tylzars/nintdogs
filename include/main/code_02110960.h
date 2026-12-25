@@ -4,6 +4,15 @@
 
 struct ItemObject;
 
+struct HeliWork {
+    /* 0 */ s32 mFlightFrames;
+    /* 4 */ s32 mLiftLevel;
+    /* 8 */ s32 mRotorPerFrame;
+    /* c */ u16 mRotorAngle;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
+};
+
 extern const u8 gHeliPrANodeName[];
 extern const u8 gHeliPrBNodeName[];
 

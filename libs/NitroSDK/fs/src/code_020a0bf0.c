@@ -1,10 +1,10 @@
 #include "code_020a0bf0.h"
+#include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
 #include "code_0209d0ac.h"
-#include "main/code_02102570.h"
 #include "main/code_02102e30.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 static inline s32 GetScrollListPrevSlot(const struct ScrollList *list) {
     s32 slot = list->mTopSlot;

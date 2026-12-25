@@ -1,13 +1,10 @@
 #include "main/code_020fb160.h"
-#include "main/code_020fadd4.h"
-#include "code_0209b160.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
+#include "main/code_020d6808.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 struct PanelHandlers gCountNumberPanelHandlers = {InitCountNumberPanel,          NopAdvanceCountNumberPanel,
                                                   NopSetupCountNumberPanelMain,  AdvanceCountNumberPanelMain,

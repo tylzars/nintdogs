@@ -1,6 +1,11 @@
 #pragma once
 
-#include "code_02079730.h"
+#include "vector_by_matrix_multiply.h"
+
+struct RotPivotRow {
+    /* 0 */ u8 mFirstElement;
+    /* 1 */ u8 mOtherElements[0x3];
+};
 
 extern const struct RotPivotRow gRotPivotIndices[];
 

@@ -1,5 +1,6 @@
 #include "code_020a8a94.h"
 #include "main/code_020208f4.h"
+#include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
 
 // Point of the dog mouth where the item is gripped.

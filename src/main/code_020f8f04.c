@@ -2,18 +2,10 @@
 #include "main/code_020208f4.h"
 #include "main/code_020e5be4.h"
 #include "main/code_020ee564.h"
-#include "main/code_020f30a4.h"
 #include "main/code_020f3ca0.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f9db8.h"
 #include "main/code_020fad68.h"
-#include "main/code_020fadd4.h"
-#include "main/code_020fc3f4.h"
-#include "main/code_020fbc5c.h"
 #include "main/code_020fe530.h"
-#include "main/code_02102570.h"
-#include "main/code_02107b64.h"
-#include "main/code_021081f0.h"
 #include "main/code_020fda08.h"
 
 BOOL IsScriptNextPressed(void) {

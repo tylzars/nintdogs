@@ -1,6 +1,7 @@
 #include "main/code_020c7e18.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
+#include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_0207e0d0.h"
 #include "code_0207e124.h"
@@ -10,7 +11,6 @@
 #include "frame_heap_create_allocate_and_free.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
-#include "main/code_020ca670.h"
 #include "main/data_0212c9dc.h"
 #include "code_0207c208.h"
 

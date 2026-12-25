@@ -1,21 +1,12 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_021081f0.h"
 
 struct TitleScene {
     /* 00 */ s32 mVariant;
     /* 04 */ s32 mState;
     /* 08 */ struct CellSlide mSlide;
     /* 28 */ s32 mStateFrames;
-};
-
-struct DigitalClock {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mPrevPowCntBit15Clear;
-    /* 08 */ struct NumberDisplay mMonthNumber;
-    /* 30 */ struct NumberDisplay mDayNumber;
-    /* 58 */ struct NumberDisplay mHourNumber;
-    /* 80 */ struct NumberDisplay mMinuteNumber;
 };
 
 extern struct SceneHandlers gTitleSceneDesc;

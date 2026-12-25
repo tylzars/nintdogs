@@ -1,6 +1,6 @@
 #pragma once
 
-#include "sound_archive_open_and_lookup.h"
+#include "file_command_handlers.h"
 
 #define FS_NAME_MAX 0x7f
 #define FS_ARCHIVE_REGISTERED 0x001

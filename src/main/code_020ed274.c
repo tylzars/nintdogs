@@ -1,13 +1,12 @@
+#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_020142a4.h"
-#include "code_0209be34.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02100dd8.h"
 #include "registers.h"
+#include "main/code_020ee564.h"
+#include "code_02073968.h"
 
 struct Console *gConsole;
 

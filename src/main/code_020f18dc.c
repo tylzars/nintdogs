@@ -1,15 +1,11 @@
 #include "main/code_020f18dc.h"
-#include "code_020142a4.h"
 #include "code_0206cbc4.h"
 #include "code_02085c58.h"
-#include "code_0209be34.h"
 #include "main/code_020cba04.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020f240c.h"
-#include "main/code_020f2664.h"
-#include "main/code_02103658.h"
 #include "vram_transfer_queue.h"
-#include "main/code_020fbab8.h"
+#include "main/code_020ee564.h"
 
 static inline s32 FindObjTextBoxIndex(s32 key) {
     s32 found;

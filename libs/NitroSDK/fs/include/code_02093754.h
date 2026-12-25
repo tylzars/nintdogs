@@ -1,8 +1,12 @@
 #pragma once
 
-#include "code_0209295c.h"
+#include "types.h"
 
 struct VoiceEntry;
+
+struct VoiceBandFrame {
+    /* 0 */ u8 mLevels[4];
+};
 
 struct VoicePattern {
     /* 00 */ u16 mSampleCount;

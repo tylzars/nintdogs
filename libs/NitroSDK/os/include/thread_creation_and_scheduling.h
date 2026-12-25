@@ -70,4 +70,8 @@ typedef struct ThreadSystem {
     /* 14 */ OSThread *mThreadTable[16];
 } ThreadSystem;
 
+typedef struct OSThreadQueue {
+    /* 00 */ u16 mThreadMask;
+} OSThreadQueue;
+
 SwitchThreadCallback SetSwitchThreadCallback(SwitchThreadCallback callback);

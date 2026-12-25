@@ -1,11 +1,10 @@
-#include "main/code_020ca3a8.h"
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "code_02077a28.h"
 #include "itcm/code_01ffde40.h"
 #include "linked_list_ops.h"
 #include "main/code_020c8af0.h"
-#include "main/code_020c9720.h"
+#include "main/code_020c9180.h"
 #include "texture_pattern_anim_lookup.h"
 
 u8 gAddedModelResDefaultName[8] = "Unknown";

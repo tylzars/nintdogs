@@ -1,15 +1,28 @@
 #pragma once
 
 #include "code_02071e20.h"
+#include "matrix_4x3_basic_2.h"
 
 struct AgilityCamera;
 struct FieldCamera;
-struct PointChain;
 
 #define CHAIN_ANCHOR_BOTH 2
 #define CHAIN_ANCHOR_START 0
 #define CHAIN_ANCHOR_END 1
 #define CHAIN_ANCHOR_BOTH_END_FIRST 3
+
+struct PointChain {
+    /* 00 */ s32 mPointCount;
+    /* 04 */ Vec3 *mPositions;
+    /* 08 */ Vec3 *mVelocities;
+    /* 0c */ s32 *mPinned;
+    /* 10 */ Vec3 *mPrevPositions;
+    /* 14 */ s16 mAnchorMode;
+    /* 16 */ u8 pad_16[0x2];
+    /* 18 */ s32 mSegmentLength;
+    /* 1c */ s32 mEndsSwapped;
+    /* 20 */ MtxFx43 mSegmentMtx[3];
+};
 
 void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out);
 void PrintAgilityCameraDebug(struct AgilityCamera *camera, s32 line);

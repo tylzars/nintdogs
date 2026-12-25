@@ -13,5 +13,11 @@ typedef struct NNSSndHeapBlock {
     /* 18 */ u8 mPadding[8];
 } NNSSndHeapBlock;
 
+// One section of a sound heap: the blocks allocated since the previous state was saved.
+typedef struct NNSSndHeapSection {
+    /* 00 */ NNSFndList mBlockList;
+    /* 0c */ NNSFndLink mLink;
+} NNSSndHeapSection;
+
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
 s32 NNS_SndHeapSaveState(NNSSndHeap *heap);

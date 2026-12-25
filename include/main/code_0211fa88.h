@@ -1,10 +1,16 @@
 #pragma once
 
-#include "main/code_0211e344.h"
+#include "types.h"
+
+struct OwnerInfoScene;
 
 struct DogMarkCellPair {
     /* 0 */ u8 mFirstCellId;
     /* 1 */ u8 mSecondCellId;
+};
+
+struct ButtonCellIds {
+    /* 0 */ u8 mCellIds[6];
 };
 
 extern const u8 gOwnerInfoEditButtonCellId;

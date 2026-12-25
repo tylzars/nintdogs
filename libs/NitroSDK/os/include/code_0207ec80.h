@@ -13,10 +13,6 @@ typedef struct OSIrqCallbackInfo {
     /* 08 */ u32 mArg;
 } OSIrqCallbackInfo;
 
-typedef struct OSThreadQueue {
-    /* 00 */ u16 mThreadMask;
-} OSThreadQueue;
-
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
 
 void OSi_IrqCallback(int index);

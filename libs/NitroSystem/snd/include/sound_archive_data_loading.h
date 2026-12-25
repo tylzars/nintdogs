@@ -1,8 +1,7 @@
 #pragma once
 
-#include "code_020703a4.h"
-#include "sound_archive_open_and_lookup.h"
-#include "code_020723ec.h"
+#include "code_020c5e0c.h"
+#include "code_02071e20.h"
 
 SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);

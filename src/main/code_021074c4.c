@@ -1,9 +1,8 @@
 #include "main/code_021074c4.h"
 #include "main/code_02106ae0.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_020fadd4.h"
 #include "main/code_0210759c.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 void SetupHomeClockSceneMain(struct HomeClockScene *frames) {
     frames->mStateFrames = 0;

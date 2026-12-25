@@ -1,19 +1,13 @@
 #include "main/code_021049f0.h"
 #include "code_0200658c.h"
-#include "code_0209b160.h"
-#include "code_0209d0ac.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020fad68.h"
-#include "main/code_020fbc5c.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102570.h"
 #include "main/code_02102e30.h"
-#include "main/code_02103240.h"
 #include "ov005/code_021627bc.h"
 #include "registers.h"
 #include "sin_cos_table.h"
-#include "main/code_020ed274.h"
-#include "main/code_020fadd4.h"
+#include "main/code_020ee564.h"
 
 struct PanelHandlers gShowerModePanelHandlers = {
     InitShowerModePanel,         AdvanceShowerModePanel,     NopSetupShowerModePanelMain,  AdvanceShowerModePanelMain,

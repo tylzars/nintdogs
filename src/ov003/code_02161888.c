@@ -1,6 +1,6 @@
 #include "ov003/code_02161888.h"
-#include "code_02080f80.h"
 #include "code_0208cc84.h"
+#include "main/code_02111ea4.h"
 
 void EnterDogState15(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 8;

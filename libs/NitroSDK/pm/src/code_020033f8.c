@@ -1,4 +1,5 @@
 #include "code_020033f8.h"
+#include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_02006fd8.h"
 #include "code_02068744.h"
@@ -28,8 +29,8 @@
 #include "heap_frame_allocator.h"
 #include "heap_list_common_head.h"
 #include "code_0207d6f4.h"
+#include "code_0207ec80.h"
 #include "code_0207eea0.h"
-#include "linked_list_add_remove_and_walk.h"
 
 struct FrameCallbacks gFrameCallbacks = {(s32(*)()) NopFrameCallback, NopFrameCallback, (s32(*)()) NopFrameCallback,
                                          NopFrameCallback};

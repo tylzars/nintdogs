@@ -1,6 +1,11 @@
 #pragma once
 
-struct CountTxtPanel;
+#include "types.h"
+
+struct CountTxtPanel {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+};
 
 extern struct PanelHandlers gCountTxtPanelHandlers;
 

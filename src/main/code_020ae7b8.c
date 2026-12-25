@@ -1,8 +1,12 @@
 #include "main/code_020ae7b8.h"
+#include "main/code_020208f4.h"
 #include "code_02067ef8.h"
-#include "code_020aa218.h"
+#include "code_020681f8.h"
+#include "code_020a7924.h"
 #include "code_020b1bec.h"
 #include "code_02067c84.h"
+#include "main/code_020dc7dc.h"
+#include "code_020af390.h"
 
 s32 gRopeMinSpeed = 0x19a;
 s32 gRopeSweepHeight = 0x19a;

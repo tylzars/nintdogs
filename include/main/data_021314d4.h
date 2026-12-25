@@ -1,6 +1,11 @@
 #pragma once
 
-#include "code_02006fd8.h"
+#include "types.h"
+
+struct ItemKey {
+    /* 0 */ s16 mKind;
+    /* 2 */ s16 mItemId;
+};
 
 extern const s16 gStartBreedCount;
 extern const u16 gSenderKind0UnlockItemId;

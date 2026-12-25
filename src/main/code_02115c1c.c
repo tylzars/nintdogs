@@ -1,16 +1,17 @@
 #include "main/code_02115c1c.h"
 #include "code_0206670c.h"
 #include "code_02068744.h"
-#include "code_0209b160.h"
 #include "color_blend_and_background_affine.h"
-#include "main/code_020fbab8.h"
+#include "main/code_020d6808.h"
 #include "main/code_020fbc5c.h"
 #include "main/code_02115ea0.h"
 #include "main/code_02116be0.h"
 #include "registers.h"
+#include "main/code_02117310.h"
 #include "main/data_021317a8.h"
 #include "sin_cos_table.h"
 #include "main/code_020d8594.h"
+#include "code_020a7924.h"
 
 const struct RecordBgOffsets gRecordBgOffsets = {10, 32, -90, 22, 0, 0};
 

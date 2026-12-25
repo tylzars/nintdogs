@@ -1,7 +1,7 @@
 #include "main/code_02115ea0.h"
+#include "main/code_020208f4.h"
 #include "code_02085d7c.h"
-#include "code_02089c24.h"
-#include "code_0209b160.h"
+#include "code_02088dd0.h"
 #include "code_020a54c0.h"
 #include "fixed_arctangent.h"
 #include "main/code_020d21e4.h"
@@ -12,6 +12,9 @@
 #include "sin_cos_table.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020ee564.h"
+#include "main/code_02117310.h"
+#include "code_020a7924.h"
 
 static inline s32 IsRecordMessageReady(void) {
     return gMessageWindow->mState != 0 && gMessageWindow->mIsMainScreen != 0;

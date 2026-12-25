@@ -2,8 +2,8 @@
 
 #include "matrix_4x3_basic_2.h"
 #include "scan_text_random.h"
+#include "code_020b2a54.h"
 
-struct DogShowCamera;
 struct FieldCamera;
 struct DogObject;
 struct ItemObject;
@@ -19,6 +19,31 @@ struct ItemObject;
 #define DOG_SHOW_PULL_FRAMES 0x1f4
 #define DOG_SHOW_PULL_STEP 0x19a
 #define DOG_SHOW_THEATER_PULL_STEP 0xcd
+
+struct DogShowCamera {
+    /* 00 */ s32 mState;
+    /* 04 */ struct CameraView mView;
+    /* 2c */ u8 mShotStep;
+    /* 2d */ u8 pad_2d[0x3];
+    /* 30 */ s32 mStepAfterPull;
+    /* 34 */ s32 mDistance;
+    /* 38 */ u16 mAngle;
+    /* 3a */ u8 pad_3a[0x2];
+    /* 3c */ s32 mHeight;
+    /* 40 */ s16 mShotTimer;
+    /* 42 */ s16 mDogIndex;
+    /* 44 */ s32 mViewChoice;
+};
+
+struct Unk020ad6fcB {
+    /* 00 */ struct ItemPhysicsParams *mUnk_00;
+    /* 04 */ s32 mUnk_04[1];
+    /* 08 */ s32 pad_08[2];
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ struct DiscShape *mUnk_14;
+    /* 18 */ s32 mUnk_18;
+};
 
 extern s32 gDogShowTheaterPullAngleMax;
 extern s32 gDogShowTheaterPullAngleMin;

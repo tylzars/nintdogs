@@ -1,3 +1,4 @@
+#include "microphone_result_store_callback.h"
 #include "code_02001ffc.h"
 #include "code_0200216c.h"
 

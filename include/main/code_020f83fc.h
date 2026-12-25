@@ -2,6 +2,17 @@
 
 #include "types.h"
 
+struct ShopParams {
+    /* 00 */ s32 mShopKind;
+    /* 04 */ s32 mItemGroup;
+    /* 08 */ s16 mItemKind;
+    /* 0a */ s16 mItemId;
+    /* 0c */ s32 mScroll;
+    /* 10 */ s32 mPriceRollRequested;
+    /* 14 */ s32 mGreetingShown;
+    /* 18 */ s32 mExitRequested;
+};
+
 void StartDsHoldRound(s32 trick, s32 seconds);
 void StartDsFreeRound(void);
 void OpenDsJudge(void);

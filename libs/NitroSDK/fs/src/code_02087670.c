@@ -1,6 +1,5 @@
 #include "code_02087670.h"
 #include "code_02065194.h"
-#include "code_020867a8.h"
 
 FSArchive *arc_list;
 FileCommandData gCurrentDirectory;

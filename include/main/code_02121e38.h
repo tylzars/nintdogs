@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_02107b64.h"
 
 struct DogInfoRequest {
     /* 0 */ s32 mSavedChoice;

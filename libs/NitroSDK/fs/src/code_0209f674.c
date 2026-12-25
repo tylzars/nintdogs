@@ -1,17 +1,13 @@
 #include "code_0209f674.h"
-#include "code_0209ea14.h"
 #include "code_0200658c.h"
 #include "code_02088dd0.h"
 #include "code_0208e824.h"
-#include "code_0209b160.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
-#include "main/code_02100dd8.h"
-#include "main/code_02102570.h"
 #include "code_0209f9c0.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020ee564.h"
 
 struct SceneHandlers gRecycleGroupSceneHandlers = {0,
                                                    'Grp-',

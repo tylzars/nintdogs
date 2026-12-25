@@ -1,9 +1,8 @@
 #pragma once
 
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
-#include "code_0208e824.h"
-#include "main/code_02111ea4.h"
+#include "fixed_vector_math_4.h"
+#include "matrix_4x3_basic_2.h"
+#include "code_02085a98.h"
 
 struct GgidRecord {
     /* 0 */ s32 mGgid;
@@ -18,36 +17,68 @@ struct ParticleFileHeader {
     /* a */ u16 mTexCount;
 };
 
-struct Unk020856a8 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s16 mUnk_0c;
+struct ParticleEmitter {
+    /* 00 */ struct ParticleEmitter *mNext;
+    /* 04 */ struct ParticleEmitter *mPrev;
+    /* 08 */ struct ParticleList mParticles;
+    /* 10 */ struct ParticleList mChildParticles;
+    /* 18 */ struct ParticleResource *mResource;
+    union {
+        /* 1c */ s32 mFlags;
+        struct {
+            /* 1c */ u32 mEnding : 1;
+            /* 1c */ u32 mEmissionStopped : 1;
+            /* 1c */ u32 mPaused : 1;
+            /* 1c */ u32 mHidden : 1;
+            /* 1c */ u32 mStarted : 1;
+        };
+    };
+    /* 20 */ Vec3 mPosition;
+    /* 2c */ Vec3 mParticleShift;
+    /* 38 */ u16 mAge;
+    /* 3a */ s16 mEmitFraction;
+    /* 3c */ Vec3s16 mDirection;
+    /* 42 */ u16 mUnk_42;
+    /* 44 */ s32 mRadius;
+    /* 48 */ s32 mHalfLength;
+    /* 4c */ s32 mDirectionSpeed;
+    /* 50 */ s32 mAxisSpeed;
+    /* 54 */ s32 mSizeScale;
+    /* 58 */ u16 mLife;
+    /* 5a */ u16 mColor;
+    /* 5c */ u8 mEmitInterval;
+    /* 5d */ u8 mAlpha;
+    /* 5e */ u16 mUnk_5e;
+    /* 60 */ Vec3s16 mAxisX;
+    /* 66 */ Vec3s16 mAxisY;
+    /* 6c */ void (*mUpdateCallback)(struct ParticleEmitter *);
+    /* 70 */ s32 mUnk_70;
+    /* 74 */ s32 mUnk_74;
 };
 
-struct ParticleBehaviorCollisionPlane {
-    /* 0 */ s32 mPlaneY;
-    /* 4 */ s16 mBounceFactor;
-    /* 6 */ u16 mMode;
+struct Unk021444acB {
+    /* 0 */ void *(*mAlloc)(u32);
+    /* 4 */ struct ParticleList mActiveEmitters;
 };
 
-struct ParticleBehaviorSpin {
-    /* 0 */ u16 mAngle;
-    /* 2 */ u16 mAxis;
-};
-
-struct ParticleBehaviorPoint {
-    /* 0 */ s32 mPointX;
-    /* 4 */ s32 mPointY;
-    /* 8 */ s32 mPointZ;
-    /* c */ s16 mFactor;
-};
-
-struct ParticleBehaviorRandom {
-    /* 0 */ s16 mRangeX;
-    /* 2 */ s16 mRangeY;
-    /* 4 */ s16 mRangeZ;
-    /* 6 */ u16 mInterval;
+struct SPLManager {
+    /* 00 */ struct Unk021444acB mAllocAndEmitters;
+    /* 0c */ struct ParticleList mFreeEmitters;
+    /* 14 */ struct ParticleList mFreeParticles;
+    /* 1c */ struct ParticleResource *mResources;
+    /* 20 */ struct ParticleTexture *mTextures;
+    /* 24 */ u16 mResCount;
+    /* 26 */ u16 mTexCount;
+    /* 28 */ u16 mMaxEmitters;
+    /* 2a */ u16 mMaxParticles;
+    /* 2c */ u32 mPolygonIDMin : 6;
+    /* 2c */ u32 mPolygonIDMax : 6;
+    /* 2d */ u32 mPolygonIDCurrent : 6;
+    /* 2e */ u32 mPolygonIDFix : 6;
+    /* 2f */ u32 mUnk_2f_0 : 8;
+    /* 30 */ s32 mMiscPolygonAttr;
+    /* 34 */ struct ParticleEmitter *mRenderStateEmitter;
+    /* 38 */ MtxFx43 *mRenderStateViewMatrix;
 };
 
 extern const u8 gScanDataSignature[];
@@ -69,33 +100,3 @@ void DeleteAllEmitters(struct SPLManager *mgr);
 void EmitParticlesFromFreeList(struct SPLManager *mgr, struct ParticleEmitter *emtr);
 s32 FindScanGgid();
 BOOL ReadBlockForGgid(const void *packet, s32 ggid, void *out);
-
-static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x3f, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x40, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x41, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x42, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x43, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x44, gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x45, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x51);
-}
-
-static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 pose) {
-    RequestDogActionCamera(dog, pose);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x51);
-}
-
-static inline void CreateEffectEmitter_inline(s32 resourceId, Vec3 *pos) {
-    struct EffectSystem *effects;
-
-    effects = gEffects;
-    SPLManager_CreateEmitter(effects ? effects->mManager : 0, resourceId, pos);
-}

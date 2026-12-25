@@ -1,16 +1,40 @@
 #pragma once
 
-#include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
+#include "main/code_020ca3a8.h"
 #include "code_02085e88.h"
 
 struct TagResult;
 struct TextCanvas;
-struct ModelObject;
 struct NsbcaAnim;
 struct NNSG3dRS;
 struct View3d;
-struct ObjectNode;
+
+struct ModelObject {
+    /* 00 */ struct ObjectNode mNode;
+    /* 1c */ struct Model *mModel;
+    /* 20 */ u16 mModelFlags;
+    /* 22 */ u8 mPolygonId;
+    /* 23 */ u8 mAlpha;
+    /* 24 */ Vec3 mScale;
+    /* 30 */ Vec3 mPos;
+    /* 3c */ MtxFx43 mModelMtx;
+    /* 6c */ s16 mNsbcaAnimCount;
+    /* 6e */ s16 mNsbtaAnimCount;
+    /* 70 */ s16 mNsbtpAnimCount;
+    /* 72 */ s16 mNsbmaAnimCount;
+    /* 74 */ struct NsbcaAnim *mNsbcaAnims;
+    /* 78 */ struct MatAnim *mNsbtaAnims;
+    /* 7c */ struct MatAnim *mNsbtpAnims;
+    /* 80 */ struct MatAnim *mNsbmaAnims;
+    /* 84 */ u16 mMatId;
+    /* 86 */ u16 mShpId;
+};
+
+struct ViewerDog {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s32 mAnmKind;
+};
 
 u16 *DrawTaggedTextProportional();
 u16 *DrawTaggedTextWrapper(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,

@@ -1,56 +1,10 @@
 #pragma once
 
-#include "code_02006fd8.h"
+#include "code_02071e20.h"
 
 struct SaveArea;
-
-struct OwnerProfile {
-    union {
-        /* 00 */ struct ProfileId mProfileId;
-        /* 00 */ u8 mProfileIdBytes[8];
-    };
-    /* 08 */ s32 mTrainerPoints;
-    /* 0c */ u16 mNickName[11];
-    union {
-        /* 22 */ u16 mComment[27];
-        struct {
-            /* 22 */ u16 pad_22[13];
-            /* 3c */ u16 mCommentSecondLine[13];
-        };
-    };
-    union {
-        /* 58 */ u16 mIconNo;
-        /* 58 */ s16 mSignedIconNo;
-    };
-    /* 5a */ u8 mBirthMonth;
-    /* 5b */ u8 mBirthDay;
-};
-
-struct FriendDog {
-    /* 00 */ u16 mBreed;
-    /* 02 */ u8 mVariant;
-    /* 03 */ u8 mMarkKind;
-    /* 04 */ u16 mName[8];
-};
-
-struct FriendProfile {
-    /* 00 */ struct OwnerProfile mProfile;
-    /* 5c */ u16 mMeetCount;
-    /* 5e */ u16 mUnk_5e;
-    union {
-        /* 60 */ u8 mLastMetTime[0x8];
-        /* 60 */ struct DateTimeStamp mLastMetDateTime;
-    };
-    /* 68 */ struct FriendDog mDogs[3];
-};
-
-struct SaveEntry {
-    /* 00 */ s32 mOffset;
-    /* 04 */ void *mData;
-    /* 08 */ void *mMirrorData;
-    /* 0c */ s32 mSize;
-    /* 10 */ s32 mHasChecksum;
-};
+struct DogSaveData;
+struct OwnerProfile;
 
 struct OverlayEntry {
     /* 0 */ s32 mOverlayId;

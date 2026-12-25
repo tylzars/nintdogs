@@ -10,7 +10,6 @@
 #include "code_0207ed20.h"
 #include "code_0207f39c.h"
 #include "console_type_detection.h"
-#include "power_management_commands.h"
 #include "registers.h"
 #include "code_02002cb8.h"
 

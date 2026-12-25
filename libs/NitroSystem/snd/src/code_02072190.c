@@ -1,7 +1,6 @@
 #include "code_02072190.h"
 #include "code_02072340.h"
 #include "frame_heap_create_allocate_and_free.h"
-#include "linked_list_add_remove_and_walk.h"
 #include "sound_heap_allocation_and_levels.h"
 
 void func_020721a0(void *a0, s32 a1) {

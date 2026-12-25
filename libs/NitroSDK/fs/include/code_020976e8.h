@@ -4,7 +4,6 @@
 
 struct VoiceClip;
 struct VoiceSplitBuffer;
-struct WaveData;
 
 #define VOICE_STEP_COUNT 0x59
 // parts a recording is decoded in, with a saved codec state for each
@@ -25,6 +24,16 @@ struct VoiceCodecState {
 struct VoiceSamplePair {
     /* 0 */ u8 mFirst;
     /* 1 */ u8 mSecond;
+};
+
+struct WaveData {
+    /* 0 */ u8 mFormat;
+    /* 1 */ u8 mIsLoop;
+    /* 2 */ u16 mRate;
+    /* 4 */ u16 mTimerPeriod;
+    /* 6 */ u16 mLoopStart;
+    /* 8 */ s32 mLoopLength;
+    /* c */ s8 mSamples[5];
 };
 
 extern const s8 gVoiceStepIndexDeltas[];

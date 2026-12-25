@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0207ec80.h"
+#include "thread_creation_and_scheduling.h"
 
 extern OSThreadQueue OSi_IrqThreadQueue;
 extern void (*OS_IRQTable[22])(void);

@@ -1,25 +1,12 @@
 #pragma once
 
-#include "code_02006fd8.h"
-
-struct ModelLoader;
+#include "main/code_020c9720.h"
 
 struct View3dParams {
     /* 0 */ u16 mLightCount;
     /* 2 */ u16 mUnk_02;
     /* 4 */ struct ObjectNode *(*mCameraCallback)();
     /* 8 */ struct ObjectNode *(*mLightCallback)();
-};
-
-struct PolygonIdRange {
-    /* 0 */ u8 mFirstId;
-    /* 1 */ u8 mNextIndex;
-    /* 2 */ u8 mCount;
-    /* 3 */ u8 mUnk_03;
-};
-
-struct PolygonIdRangeTable {
-    /* 0 */ struct PolygonIdRange mRanges[1];
 };
 
 struct View3d {
@@ -37,20 +24,49 @@ struct SystemFlags {
     /* 4 */ u16 mUnk_04;
 };
 
-struct G3dManager {
-    /* 00 */ NNSFndList *mModelResList;
-    /* 04 */ s32 mPolygonIdRangeCount;
-    /* 08 */ struct PolygonIdRangeTable *mPolygonIdRanges;
-    /* 0c */ s32 mTexVramRanges;
-    /* 10 */ u8 pad_10[0x24];
-    /* 34 */ u32 mPlttVramRange[2];
-    /* 3c */ struct ModelRes *mColAModel;
-    /* 40 */ struct ModelRes *mColBModel;
+struct ProfileId {
+    /* 0 */ s32 mFirstWord;
+    /* 4 */ s32 mSecondWord;
 };
 
-struct GeBuffer {
-    /* 000 */ u32 mCount;
-    /* 004 */ u32 mData[0xc0];
+struct ModelArchiveSlot {
+    /* 00 */ FSFile mFile;
+    /* 44 */ const char *mArcName;
+    /* 48 */ FSArchive *mArchive;
+};
+
+struct ModelSlot {
+    /* 0 */ s16 mArchiveIndex;
+    /* 2 */ u16 mUnk_02;
+    /* 4 */ char *mModelName;
+    /* 8 */ NNSG3dResFileHeader *mResFile;
+    /* c */ struct ModelRes *mModelRes;
+};
+
+struct ModelObjectSlot {
+    /* 0 */ u16 mItemId;
+    /* 2 */ s16 mModelIndex;
+    /* 4 */ s32 mObjectSize;
+    /* 8 */ struct ItemObject *mObject;
+};
+
+struct ModelLoader {
+    /* 000 */ s16 mState;
+    /* 002 */ u16 mFlags;
+    /* 004 */ struct GroupNode mNode;
+    /* 028 */ void *mHeap;
+    /* 02c */ void (*mModelCallback)();
+    /* 030 */ u8 pad_30[0x2];
+    /* 032 */ s16 mArchiveCount;
+    /* 034 */ s16 mModelCount;
+    /* 036 */ s16 mObjectCount;
+    /* 038 */ struct ModelArchiveSlot mArchives[4];
+    /* 168 */ struct ModelSlot mModels[4];
+    /* 1a8 */ struct ModelObjectSlot mObjects[16];
+    /* 268 */ s32 mTexVramKey;
+    /* 26c */ s32 mTexUsedSize;
+    /* 270 */ s32 mPlttVramKey;
+    /* 274 */ s32 mPlttUsedSize;
 };
 
 extern struct ModelLoader *gModelLoader;

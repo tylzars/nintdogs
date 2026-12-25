@@ -1,18 +1,16 @@
 #include "code_020033f8.h"
-#include "code_0200658c.h"
 #include "code_0207e154.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102570.h"
 #include "code_0205ece8.h"
 #include "code_0206cbc4.h"
 #include "code_0207e124.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020dc7dc.h"
-#include "main/code_020fbab8.h"
 #include "main/data_02145ac8.h"
 #include "main/data_021479ec.h"
+#include "main/code_020cf19c.h"
+#include "main/code_020ee564.h"
 
 struct LayoutCell *gLastLayoutCell;
 

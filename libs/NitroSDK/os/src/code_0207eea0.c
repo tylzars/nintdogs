@@ -3,6 +3,7 @@
 #include "code_0207ec60.h"
 #include "code_0207ed1c.h"
 #include "interrupt_callbacks_and_enable_mask.h"
+#include "code_0207ec80.h"
 
 void (*OS_GetIrqFunction(u32 intrBit))(u32) {
     s32 i;

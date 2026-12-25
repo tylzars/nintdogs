@@ -2,8 +2,7 @@
 #include "code_020852e0.h"
 #include "code_020033f8.h"
 #include "code_0206810c.h"
-#include "code_02080f80.h"
-#include "code_02089c24.h"
+#include "code_020681f8.h"
 #include "code_020a5ee4.h"
 #include "code_020a6ff8.h"
 #include "code_020b182c.h"
@@ -13,6 +12,9 @@
 #include "main/code_0210de64.h"
 #include "main/code_0210e4ac.h"
 #include "main/code_02112af0.h"
+#include "main/code_020dc7dc.h"
+#include "main/code_02111ea4.h"
+#include "code_020a60fc.h"
 
 s16 gBalloonBurstScale;
 struct BalloonBurstPos gBalloonBurstPos;

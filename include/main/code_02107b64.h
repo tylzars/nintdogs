@@ -3,7 +3,6 @@
 #include "types.h"
 
 struct CellSlide;
-struct TouchButton;
 
 #define BUTTON_STATE_IDLE 0
 #define BUTTON_STATE_PRESSED 1
@@ -16,6 +15,30 @@ struct TouchButton;
 #define SLIDE_STATE_ENTERING 2
 #define SLIDE_STATE_IN 3
 #define SLIDE_STATE_LEAVING 4
+
+struct TouchButton {
+    /* 00 */ s32 mLayer;
+    /* 04 */ u16 mCell;
+    /* 06 */ u8 pad_06[0x2];
+    /* 08 */ s32 mChangesPalette;
+    /* 0c */ u16 mPalette;
+    /* 0e */ u16 mPressedPalette;
+    /* 10 */ s32 mMoves;
+    /* 14 */ s16 mMoveX;
+    /* 16 */ s16 mMoveY;
+    /* 18 */ s16 mPressFrameCount;
+    /* 1a */ s16 mReleaseFrameCount;
+    /* 1c */ s32 mState;
+    /* 20 */ s16 mTimer;
+    /* 22 */ u16 mTouchX;
+    /* 24 */ u16 mTouchY;
+    /* 26 */ u8 pad_26[0x2];
+    /* 28 */ void (*mPressCallback)();
+    /* 2c */ void (*mReleaseCallback)();
+    /* 30 */ void (*mDoneCallback)();
+    /* 34 */ void (*mHideCallback)();
+    /* 38 */ void (*mShowCallback)();
+};
 
 void PlaceSlideOut(struct CellSlide *slide);
 void PlaceSlideIn(struct CellSlide *slide);

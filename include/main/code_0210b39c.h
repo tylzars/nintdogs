@@ -4,7 +4,6 @@
 
 struct ItemObject;
 struct RestRotation;
-struct Quaternion;
 
 struct WindGainTable {
     /* 0 */ s32 mGains[11];
@@ -30,6 +29,13 @@ struct WindUpToyWork {
     /* a4 */ struct AnimFrameState *mNejiAnim;
     /* a8 */ void *mWalkAnimRes;
     /* ac */ void *mNejiAnimRes;
+};
+
+struct Quaternion {
+    /* 0 */ s32 mW;
+    /* 4 */ s32 mX;
+    /* 8 */ s32 mY;
+    /* c */ s32 mZ;
 };
 
 extern const u8 gWindUpToyNejiName[];

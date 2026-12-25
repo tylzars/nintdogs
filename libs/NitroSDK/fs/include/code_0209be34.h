@@ -1,9 +1,9 @@
 #pragma once
 
 #include "code_02085d14.h"
+#include "main/code_020f83fc.h"
 
 struct CellLayout;
-struct ShopDetailScene;
 
 struct BgFileNames {
     /* 0 */ char *mNclrName;
@@ -26,43 +26,6 @@ struct ShopDogMessageIds {
     /* 00 */ u16 mMessageIds[5][2];
 };
 
-struct MessageFile {
-    /* 00 */ u8 *mInfSection;
-    /* 04 */ s32 *mTextOffsets;
-    /* 08 */ u8 *mTextData;
-    /* 0c */ struct MessageIdSection *mIdSection;
-    /* 10 */ s32 *mIds;
-    /* 14 */ u8 *mFlowSection;
-    /* 18 */ struct FlowNode *mFlowNodes;
-    /* 1c */ u16 *mFlowLinks;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ struct FlowLabelSection *mLabelSection;
-    /* 28 */ struct FlowLabel *mLabels;
-};
-
-struct FlowLabelSection {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mLabelCount;
-};
-
-struct FlowLabel {
-    /* 0 */ s32 mKey;
-    /* 4 */ u16 mNodeIndex;
-    /* 6 */ u8 pad_06[0x2];
-};
-
-struct MessageIdSection {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ u16 mIdCount;
-    /* a */ u8 pad_0a[0x1];
-    /* b */ u8 mVariantByteCount;
-};
-
-struct MessageFiles {
-    /* 00 */ s32 mKeptMask;
-    /* 04 */ struct MessageFile *mMessages[14];
-};
-
 struct QuantityText {
     /* 0 */ u16 mTimesSign;
     /* 2 */ u16 mTens;
@@ -74,6 +37,35 @@ struct ShopTextBoxEntry {
     /* 0 */ u16 mCell;
     /* 2 */ u16 mLabel;
     /* 4 */ s32 mBoxIndex;
+};
+
+struct ShopTextBox {
+    /* 0 */ u16 mCell;
+    /* 2 */ u16 mLabel;
+};
+
+struct ShopDetailScene {
+    /* 0000 */ s32 mOwnedCount;
+    /* 0004 */ s32 mQuantity;
+    /* 0008 */ s32 mMoney;
+    /* 000c */ s32 mConfirmRect;
+    /* 0010 */ s32 mCancelRect;
+    /* 0014 */ s32 mStateFrames;
+    /* 0018 */ s32 mHeldFrames;
+    /* 001c */ s32 mState;
+    /* 0020 */ s32 mRepeatStep;
+    /* 0024 */ s32 mIsCanceled;
+    /* 0028 */ struct ShopTextBox mTextBoxes[8];
+    /* 0048 */ u8 pad_48[0x1bd0];
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
+    /* 1c1c */ u8 pad_1c1c[0xa4];
+    /* 1cc0 */ struct ShopParams mShopParams;
+    /* 1cdc */ u8 pad_1cdc[0x4];
+    /* 1ce0 */ s32 mSingleItem;
+    /* 1ce4 */ u8 pad_1ce4[0x4];
+    /* 1ce8 */ s16 mDogIndex;
+    /* 1cea */ u16 mDogMessageVariants[3];
 };
 
 extern const struct BgFileNames gShopUpBokasiBg00Names;

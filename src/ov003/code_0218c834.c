@@ -5,12 +5,11 @@
 #include "code_020a5ee4.h"
 #include "registers.h"
 #include "itcm/code_01ff8058.h"
-#include "code_02089c24.h"
 #include "main/code_020dbb00.h"
 #include "ov003/code_0218c400.h"
-#include "code_02080f80.h"
 #include "code_020af390.h"
 #include "code_02090d30.h"
+#include "main/code_02111ea4.h"
 
 u16 gDogStateTimeLimits[10] = {600, 600, 1200, 1200, 1200, 600, 600, 1200, 1200, 0};
 u16 gDogItemWaitDelayFrames[10] = {0xf0, 0x12c, 0x3c, 0xb4, 0x78, 0xf0, 0xf0, 0xb4, 0xb4, 0};

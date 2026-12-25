@@ -1,8 +1,90 @@
 #pragma once
 
+#include "code_02002e40.h"
 #include "cell_data_unpack.h"
+#include "screen_data_unpack.h"
 #include "graphic_resource_unpack.h"
-#include "code_0200615c.h"
+
+struct OamEntry;
+
+struct EaseFunctions {
+    /* 0 */ s32 (*mLinear)(s32);
+    /* 4 */ s32 (*mSineIn)(s32);
+    /* 8 */ s32 (*mSineOut)(s32);
+    /* c */ s32 (*mSquare)(s32);
+    /* 10 */ s32 (*mSquareRoot)(s32);
+    /* 14 */ s32 (*mCube)(s32);
+    /* 18 */ s32 (*mSineInOut)(s32);
+    /* 1c */ s32 (*mSineInOutByCos)(s32);
+    /* 20 */ s32 (*mCubeOutIn)(s32);
+};
+
+struct OamBuffer {
+    /* 0 */ u16 mMaxEntries;
+    /* 2 */ u16 mEntryCount;
+    /* 4 */ struct OamEntry *mEntries;
+};
+
+struct TouchState {
+    /* 0 */ u8 mX;
+    /* 1 */ u8 mY;
+    /* 2 */ u16 mFlags;
+};
+
+struct DebugMonitorGroup {
+    /* 0 */ u8 pad_00[0x4];
+    /* 4 */ u16 mGroupId;
+    /* 6 */ u8 pad_06[0x2];
+};
+
+struct DebugMonitor {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ u16 mUnk_04;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u8 pad_08[0x2];
+    /* 0a */ u16 mCallbackCount;
+    /* 0c */ u16 mEntryCount;
+    /* 0e */ u16 mUnk_0e;
+    /* 10 */ u16 mGroupCount;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u16 mUnk_16;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u16 mUnk_1a;
+    /* 1c */ u16 mUnk_1c;
+    /* 1e */ u16 mUnk_1e;
+    /* 20 */ s32 mUnk_20;
+    /* 24 */ s32 mUnk_24;
+    /* 28 */ s32 *mCallbacks;
+    /* 2c */ s32 mEntries;
+    /* 30 */ struct DebugMonitorGroup *mGroups;
+    /* 34 */ s32 mUnk_34;
+    /* 38 */ s32 mUnk_38;
+};
+
+struct DebugMonitorParams {
+    /* 0 */ u16 mGroupId;
+    /* 2 */ u16 mUnk_02;
+};
+
+struct HeapGroupTag {
+    /* 0 */ void *mName;
+    /* 4 */ u16 mGroupId;
+    /* 6 */ u16 mUnk_06;
+};
+
+struct Unk0214d670 {
+    /* 00 */ void *mName;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ u16 mUnk_10;
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ s32 mUnk_14;
+    /* 18 */ u16 mUnk_18;
+    /* 1a */ u8 pad_1a[0x2];
+    /* 1c */ s32 mUnk_1c;
+};
 
 extern struct EaseFunctions gEaseFunctions;
 extern struct TouchState gTouchState;
@@ -46,3 +128,11 @@ s32 NopSetHeapGroupTag();
 void ResetTouchState(struct TouchState *state);
 void InitTouchState(void);
 void UpdateTouchState(void);
+
+static inline void ResetOamBuffer_inline(struct OamBuffer *buffer) {
+    vu32 fillValue;
+
+    buffer->mEntryCount = 0;
+    fillValue = 0xc0;
+    MIi_CpuClear32(fillValue, buffer->mEntries, buffer->mMaxEntries << 3);
+}

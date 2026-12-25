@@ -1,12 +1,12 @@
 #include "itcm/code_01ffe698.h"
-#include "texture_pattern_anim_lookup.h"
 #include "animation_object_calc.h"
 #include "code_02075030.h"
 #include "code_0207782c.h"
 #include "code_02077a28.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
 #include "registers.h"
-#include "code_02006fd8.h"
+#include "main/code_020c9720.h"
+#include "main/code_020ca670.h"
 
 const u8 gPivotElementIndices[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
                                        {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};

@@ -1,4 +1,5 @@
 #include "code_020b7674.h"
+#include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
@@ -6,7 +7,6 @@
 #include "code_020b81d8.h"
 #include "fixed_arctangent.h"
 #include "sin_cos_table.h"
-#include "code_020b970c.h"
 
 void InterpolateHermiteVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 time0, s32 time1, s32 time2,
                             s32 time3, s32 time, Vec3 *result) {

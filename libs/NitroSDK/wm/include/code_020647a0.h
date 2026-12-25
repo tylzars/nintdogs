@@ -78,6 +78,22 @@ typedef struct WirelessScanRequest {
     /* 0a */ u8 mBssid[6];
 } WirelessScanRequest;
 
+struct WirelessScanResult {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u8 mMacAddress[6];
+    /* 0a */ u8 pad_0a[0x2c];
+    /* 36 */ u16 mChannel;
+    /* 38 */ u8 pad_38[0x4];
+    /* 3c */ u16 mGameInfoLength;
+    /* 3e */ u8 pad_3e[0x6];
+    /* 44 */ s32 mGgid;
+    /* 48 */ u8 pad_48[0x3];
+    /* 4b */ u8 mAttribute;
+    /* 4c */ u8 pad_4c[0x2];
+    /* 4e */ u16 mChildMaxSize;
+    /* 50 */ u8 mGameInfo[0x70];
+};
+
 s32 StartScan(WirelessMessageCallback callback, void *param);
 s32 WM_EndScan(WirelessMessageCallback callback);
 s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32 powerSave, u16 authMode);

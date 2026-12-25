@@ -1,10 +1,6 @@
 #include "main/code_020e807c.h"
-#include "main/code_020e7f0c.h"
 #include "code_020033f8.h"
 #include "main/code_020208f4.h"
-#include "code_0209b160.h"
-#include "code_0209be34.h"
-#include "main/code_020ca670.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020ce6d0.h"
@@ -18,8 +14,8 @@
 #include "main/code_020f8f04.h"
 #include "main/code_020fc540.h"
 #include "main/code_020fe530.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_020fc67c.h"
+#include "main/code_020ee564.h"
+#include "main/data_021479ec.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyInsertText[2] = L"";

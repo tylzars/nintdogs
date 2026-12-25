@@ -2,18 +2,16 @@
 #include "code_020c3b7c.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
-#include "code_02089c24.h"
-#include "code_020a54c0.h"
-#include "code_020a7924.h"
 #include "code_020a7af4.h"
 #include "code_020a85bc.h"
 #include "code_020aff08.h"
 #include "code_020b0e44.h"
 #include "code_020b1bec.h"
-#include "code_020b23f4.h"
-#include "code_020b2a54.h"
 #include "code_020c27d0.h"
+#include "code_020c4038.h"
+#include "main/code_020d8594.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_02118a30.h"
 
 void BouncePotOffWall(struct ItemObject *item, Vec3 *normal) {
     struct ItemPhysicsParams **v1 = item->mWork;

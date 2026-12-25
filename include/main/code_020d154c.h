@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct SaveArea;
-
 struct BlockInfo {
     /* 0 */ const char *mName;
     /* 4 */ s32 mSize;
@@ -15,6 +13,16 @@ struct BlockFooter {
     /* 0 */ s32 mMagic;
     /* 4 */ u16 mChecksum;
     /* 6 */ u16 mFlags;
+};
+
+// Save records of one kind: mBuffers[0] is the data, mBuffers[1] its mirror.
+struct SaveArea {
+    /* 00 */ u16 mKind;
+    /* 02 */ u16 mEntryCount;
+    /* 04 */ s32 mEntrySize;
+    /* 08 */ s32 mCardOffset;
+    /* 0c */ s32 *mHeap;
+    /* 10 */ void *mBuffers[2];
 };
 
 extern const struct BlockInfo gSaveBlockInfos[];

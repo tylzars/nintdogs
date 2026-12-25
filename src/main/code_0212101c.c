@@ -1,19 +1,12 @@
 #include "main/code_0212101c.h"
 #include "code_0208e824.h"
-#include "code_0209be34.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
-#include "main/code_020ce6d0.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
 #include "main/code_02102e30.h"
-#include "main/code_02103240.h"
-#include "main/code_02120a10.h"
 
 const u8 gOptionBirthLabelIds[4] = {0, 1, 0, 0};
 const u8 gOptionBirthBoxIds[4] = {0x1c, 0x1d, 0, 0};

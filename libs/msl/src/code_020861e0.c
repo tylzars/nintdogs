@@ -1,7 +1,7 @@
 #include "code_020861e0.h"
 #include "code_02085e88.h"
 #include "linked_list_add_remove_and_walk.h"
-#include "sound_archive_open_and_lookup.h"
+#include "file_command_handlers.h"
 
 s32 NopFileCommand(struct FSFile *file) {
     return 0;

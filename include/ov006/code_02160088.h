@@ -1,8 +1,10 @@
 #pragma once
 
-#include "main/code_020c9720.h"
+#include "types.h"
 
+struct AgilityObstacle;
 struct MapToolEntry;
+struct ParticleEmitter;
 
 // field row kinds of the agility obstacles
 #define AGILITY_KIND_HURDLE_A 1
@@ -26,66 +28,6 @@ struct AgilityHurdleA {
     /* 24 */ s32 mResetTimer;
     /* 28 */ struct ModelObject *mHurdle;
     /* 2c */ struct ModelObject *mBar;
-};
-
-struct AgilityObstacle {
-    /* 00 */ struct ObjectNode mNode;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ struct MapToolEntry *mPlacement;
-    /* 24 */ s32 pad_24[1];
-    /* 28 */ s32 (*mUpdateCallback)();
-    /* 2c */ void *mWork;
-};
-
-struct AgilityObjects {
-    /* 00 */ s32 *mHeap;
-    /* 04 */ struct GroupNode mRootNode;
-    /* 28 */ FSArchive *mArchive;
-    /* 2c */ struct AgilityObstacle *mObstacles[5][15];
-};
-
-struct AgilityHurdleB {
-    /* 00 */ u16 mAngle;
-    /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mFalling[2];
-    /* 0c */ Vec3 mBarOffsets[2];
-    /* 24 */ Vec3 mBarVelocities[2];
-    /* 3c */ s32 mKnockedDown[2];
-    /* 44 */ s32 mSoundPlayed[2];
-    /* 4c */ s32 mResetTimers[2];
-    /* 54 */ struct ModelObject *mHurdle;
-    /* 58 */ struct ModelObject *mBars[2];
-};
-
-struct AgilitySeesaw {
-    /* 00 */ s32 mUpdateFrames;
-    /* 04 */ s32 mIndex;
-    /* 08 */ Vec3 mPivotPos;
-    /* 14 */ s32 mTiltMax;
-    /* 18 */ s32 mDogFrames;
-    /* 1c */ s32 mTiltPerFrame;
-    /* 20 */ s32 mAtMaxTilt;
-    /* 24 */ s32 mAtMinTilt;
-    /* 28 */ MtxFx43 mBoardMtx;
-    /* 58 */ struct ModelObject *mBase;
-    /* 5c */ struct ModelObject *mBoard;
-};
-
-struct DogVelocityVec {
-    /* 0 */ Vec3 mVelocity;
-    /* c */ s32 pad_0c[1];
-};
-
-struct AgilityBarB {
-    /* 00 */ s32 mUpdateFrames;
-    /* 04 */ Vec3 mJointOffsets[8];
-    /* 64 */ Vec3 mSwayVelocities[8];
-    /* c4 */ struct ModelObject *mModel;
-    /* c8 */ MtxFx43 mInvRotMtx;
-};
-
-struct AgilityObstacleKinds {
-    /* 0 */ s32 mKinds[5];
 };
 
 extern char *gAgilityHurdleAPrefix;

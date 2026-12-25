@@ -11,6 +11,7 @@
 #include "itcm/code_01ffe698.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ee564.h"
+#include "code_020a60fc.h"
 
 s32 PickDogIyaiyaOrWaitSubAnim(struct DogObject *dog) {
     s32 subAnim;

@@ -1,7 +1,7 @@
 #include "main/code_0210d51c.h"
 #include "code_020681f8.h"
-#include "code_02089c24.h"
-#include "code_020a6d78.h"
+#include "code_020a7924.h"
+#include "main/code_0210d5dc.h"
 
 void BounceBalloonOffWall(struct ItemObject *item, Vec3 *push) {
     s32 scaled;

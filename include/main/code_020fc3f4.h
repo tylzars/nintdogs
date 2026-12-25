@@ -1,9 +1,21 @@
 #pragma once
 
 #include "code_02071e20.h"
-#include "main/code_020fbab8.h"
+#include "code_02085d14.h"
+#include "screen_data_unpack.h"
 
-struct Clock3d;
+struct ClockStyle {
+    /* 0 */ s32 mIsA;
+    /* 4 */ s16 mNumber;
+    /* 6 */ u8 pad_06[0x2];
+};
+
+struct Clock3d {
+    /* 0 */ s32 mClockId;
+    /* 4 */ void *mCellLayout;
+    /* 8 */ NceData *mImages;
+    /* c */ NNSG2dBinaryFileHeader *mPalette;
+};
 
 extern struct ClockStyle gClockStyles[];
 

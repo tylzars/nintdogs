@@ -1,10 +1,7 @@
 #pragma once
 
-#include "code_02006fd8.h"
-
-struct VoiceClip;
-struct FriendDog;
-struct FriendProfile;
+#include "main/code_020ce6d0.h"
+#include "code_02088dd0.h"
 
 struct HotelDogData {
     /* 000 */ s32 pad_00[1];
@@ -22,6 +19,31 @@ struct WalkNpcEntry {
 struct StoredWalkData {
     /* 0 */ s8 mBlockMapIndices[4];
     /* 4 */ struct WalkNpcEntry mNpcEntries[8];
+};
+
+struct VoiceSaveData {
+    /* 0000 */ u8 pad_00[0x4];
+    /* 0004 */ struct VoiceClip mVoice;
+    /* 4e3c */ u8 pad_4e3c[0x6];
+    /* 4e42 */ u16 mDirtyFlags;
+};
+
+struct FriendDog {
+    /* 00 */ u16 mBreed;
+    /* 02 */ u8 mVariant;
+    /* 03 */ u8 mMarkKind;
+    /* 04 */ u16 mName[8];
+};
+
+struct FriendProfile {
+    /* 00 */ struct OwnerProfile mProfile;
+    /* 5c */ u16 mMeetCount;
+    /* 5e */ u16 mUnk_5e;
+    union {
+        /* 60 */ u8 mLastMetTime[0x8];
+        /* 60 */ struct DateTimeStamp mLastMetDateTime;
+    };
+    /* 68 */ struct FriendDog mDogs[3];
 };
 
 void NopCompareMacAddress();

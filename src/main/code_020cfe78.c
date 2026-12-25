@@ -1,9 +1,8 @@
-#include "main/code_020cfe78.h"
-#include "main/code_020d154c.h"
 #include "code_02065134.h"
 #include "code_0206cbc4.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020d0928.h"
+#include "main/code_020d21e4.h"
 #include "tick_counter_and_alarm_init.h"
 
 void StartSaveQueue(void) {

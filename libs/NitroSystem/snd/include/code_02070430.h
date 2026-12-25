@@ -1,7 +1,16 @@
 #pragma once
 
-#include "code_020703a4.h"
-#include "code_020723ec.h"
+#include "code_020c5e0c.h"
+#include "sound_sequence_players.h"
+
+typedef struct NNSSndPlayer {
+    /* 00 */ NNSFndList mPlayerList;
+    /* 0c */ NNSFndList mHeapList;
+    /* 18 */ u32 mPlayableSeqCount;
+    /* 1c */ s32 mAllocChBitFlag;
+    /* 20 */ u8 mVolume;
+    /* 21 */ u8 mUnk_21[3];
+} NNSSndPlayer;
 
 extern struct NNSSndSeqPlayer sSeqPlayer[];
 

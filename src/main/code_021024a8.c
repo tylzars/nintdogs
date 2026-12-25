@@ -1,6 +1,5 @@
 #include "main/code_021024a8.h"
-#include "code_02002e40.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 static inline void FillCellPriorities_inline(struct CellState *state, s32 value) {
     s32 i;

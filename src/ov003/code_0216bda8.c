@@ -4,6 +4,7 @@
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
+#include "code_020a7924.h"
 #include "code_020748c0.h"
 
 void EnterDogState1054(struct DogObject *dog) {

@@ -1,10 +1,7 @@
 #include "main/code_020fc540.h"
-#include "main/code_020fc67c.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
-#include "main/code_02103240.h"
+#include "main/code_020ee564.h"
 #include "main/code_020fda08.h"
 
 u16 *GetKeyboardText(void) {

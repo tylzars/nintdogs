@@ -1,6 +1,8 @@
-#include "code_02089c24.h"
+#include "code_02006fd8.h"
 #include "code_02073090.h"
+#include "code_02088dd0.h"
 #include "code_0208e824.h"
+#include "code_02090d30.h"
 #include "code_02098c60.h"
 #include "code_02099660.h"
 #include "main/code_020920d4.h"
@@ -14,12 +16,13 @@
 #include "code_020985d0.h"
 #include "sound_heap_allocation_and_levels.h"
 #include "code_02094d9c.h"
+#include "main/code_020208f4.h"
 #include "code_020a54c0.h"
 #include "data_0212941c.h"
-#include "code_0200615c.h"
 #include "main/data_0212c9dc.h"
 #include "registers.h"
 #include "main/code_02097cdc.h"
+#include "main/data_021294e4.h"
 
 struct WaveData *gVoiceWave;
 struct ItemSoundWork gItemSoundWork;

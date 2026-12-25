@@ -1,5 +1,4 @@
 #include "code_020856a8.h"
-#include "code_02080f80.h"
 #include "code_02083d2c.h"
 #include "sin_cos_table.h"
 

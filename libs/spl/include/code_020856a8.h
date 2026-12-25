@@ -3,11 +3,37 @@
 #include "code_020852e0.h"
 #include "vector_by_matrix_multiply.h"
 
-struct ParticleBehaviorRandom;
-struct ParticleBehaviorPoint;
-struct ParticleBehaviorSpin;
-struct ParticleBehaviorCollisionPlane;
-struct Unk020856a8;
+struct Unk020856a8 {
+    /* 0 */ s32 mUnk_00;
+    /* 4 */ s32 mUnk_04;
+    /* 8 */ s32 mUnk_08;
+    /* c */ s16 mUnk_0c;
+};
+
+struct ParticleBehaviorCollisionPlane {
+    /* 0 */ s32 mPlaneY;
+    /* 4 */ s16 mBounceFactor;
+    /* 6 */ u16 mMode;
+};
+
+struct ParticleBehaviorSpin {
+    /* 0 */ u16 mAngle;
+    /* 2 */ u16 mAxis;
+};
+
+struct ParticleBehaviorPoint {
+    /* 0 */ s32 mPointX;
+    /* 4 */ s32 mPointY;
+    /* 8 */ s32 mPointZ;
+    /* c */ s16 mFactor;
+};
+
+struct ParticleBehaviorRandom {
+    /* 0 */ s16 mRangeX;
+    /* 2 */ s16 mRangeY;
+    /* 4 */ s16 mRangeZ;
+    /* 6 */ u16 mInterval;
+};
 
 void SPLBehavior_ApplyRandom(struct ParticleBehaviorRandom *a0, ParticleInstance *a1, Vec3 *a2);
 void SPLBehavior_ApplyMagnet(struct ParticleBehaviorPoint *a0, ParticleInstance *a1, Vec3 *a2);

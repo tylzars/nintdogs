@@ -1,6 +1,5 @@
 #include "code_02006fd8.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
 #include "fixed_divide_and_square_root.h"
 #include "code_0206cbc4.h"
 #include "color_blend_and_background_affine.h"

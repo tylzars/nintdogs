@@ -2,6 +2,34 @@
 
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
+#include "main/code_02103658.h"
+
+struct IconSlot {
+    /* 00 */ s32 mTransferPending;
+    /* 04 */ void *mChars;
+    /* 08 */ NNSG2dBinaryFileHeader *mCellLayout;
+    /* 0c */ NceData *mImages;
+    /* 10 */ void *mPalette;
+    /* 14 */ s32 mCharSize;
+    /* 18 */ s32 mCharIndex;
+    /* 1c */ s32 mPaletteIndex;
+};
+
+struct CellLayer {
+    /* 00 */ s32 mTransferPending;
+    /* 04 */ struct RectTable *mRects;
+    /* 08 */ struct CellLayout *mCellLayout;
+    /* 0c */ NceData *mImages;
+    /* 10 */ void *mPalette;
+    /* 14 */ void *mChars;
+    /* 18 */ struct LabelLayout *mLabelLayout;
+    /* 1c */ s32 mCharSize;
+    /* 20 */ u16 mCellCount;
+    /* 22 */ u16 mImageCount;
+    /* 24 */ struct BgImage mBgImage;
+    /* 48 */ struct IconSlot mIcons[0x12];
+    /* 288 */ struct MessageFile *mMessages[3];
+};
 
 void ClearLayer(s32 layer);
 void SetLayerCellLayout(s32 layer, void *cellLayout);

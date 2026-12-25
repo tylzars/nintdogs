@@ -9,11 +9,6 @@ struct EvpMtx {
     /* 30 */ MtxFx33 mNrmMtx;
 };
 
-struct EvpCacheEntry {
-    /* 00 */ s32 mMtx[16];
-    /* 40 */ s32 mNrmMtx[9];
-};
-
 struct SbcBillboardCommand {
     /* 00 */ u32 mPackedOps;
     /* 04 */ u32 mOpArgs[2];

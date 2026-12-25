@@ -4,7 +4,8 @@
 #include "code_020645f0.h"
 #include "code_0206f6c4.h"
 #include "code_0206fc80.h"
-#include "main/code_020d6808.h"
+#include "main/code_020e4f5c.h"
+#include "ov028/code_0215a0a0_ov028.h"
 
 UserGameInfo gJoyTestGameInfo;
 

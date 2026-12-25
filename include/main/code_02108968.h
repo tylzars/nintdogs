@@ -1,8 +1,22 @@
 #pragma once
 
-#include "types.h"
+#include "main/code_020ec1ec.h"
+#include "main/code_021081f0.h"
 
-struct DsJudgeScreen;
+struct DsJudgeScreen {
+    /* 000 */ s32 mUnk_00;
+    /* 004 */ s32 mStateFrames;
+    /* 008 */ struct NumberDisplay mFirstJudgeDigits;
+    /* 030 */ struct NumberDisplay mSecondJudgeDigits;
+    /* 058 */ struct NumberDisplay mThirdJudgeDigits;
+    /* 080 */ struct NumberDisplay mScoreDigits;
+    /* 0a8 */ struct CellSlide mFirstJudgeSlide;
+    /* 0c8 */ struct CellSlide mSecondJudgeSlide;
+    /* 0e8 */ struct CellSlide mThirdJudgeSlide;
+    /* 108 */ struct CellSlide mScoreSlide;
+    /* 128 */ u8 pad_128[0x4c];
+    /* 174 */ struct Unk020f8ca0 mScores;
+};
 
 extern struct PanelHandlers gDsJudgeHandlers;
 extern u16 gDsJudgeThirdSlideCells[];

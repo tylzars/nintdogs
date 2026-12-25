@@ -1,6 +1,10 @@
 #pragma once
 
-#include "code_020aa218.h"
+#include "screen_data_unpack.h"
+#include "main/code_02102570.h"
+#include "graphic_resource_unpack.h"
+
+struct ItemObject;
 
 struct PianoWork {
     /* 000 */ s32 mInstrument;
@@ -27,10 +31,6 @@ struct PianoScreenData {
     /* 0 */ s32 pad_00[2];
     /* 8 */ s32 mSize;
     /* c */ u8 mData[0x4];
-};
-
-struct BallHeldParams {
-    /* 0 */ struct ItemHeldParams mParams;
 };
 
 void InitPianoItem(struct ItemObject *item, s32 *heap);

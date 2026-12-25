@@ -1,7 +1,7 @@
 #include "ov003/code_0215c368.h"
-#include "code_02080f80.h"
 #include "code_0208cc84.h"
 #include "ov003/code_0215b7e4.h"
+#include "main/code_02111ea4.h"
 
 static inline void EnterDogState281Common_inline(struct DogObject *dog, s32 pose) {
     SetDogSlowTurnMotion(dog);

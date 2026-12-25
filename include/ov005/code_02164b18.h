@@ -4,7 +4,10 @@
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 #include "code_020748c0.h"
+
+struct ParticleEmitter;
 
 struct BrushItemWork {
     /* 00 */ s16 mDogIndex;

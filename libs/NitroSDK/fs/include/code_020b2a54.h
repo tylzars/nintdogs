@@ -2,9 +2,15 @@
 
 #include "types.h"
 
-struct CameraView;
 struct ItemObject;
 struct DogObject;
+
+struct CameraView {
+    /* 00 */ Vec3 mPos;
+    /* 0c */ Vec3 mTarget;
+    /* 18 */ Vec3 mUp;
+    /* 24 */ s32 mFov;
+};
 
 extern s32 gFixedViewEyeX;
 extern s32 gFrontViewTargetHeightScale;

@@ -1,7 +1,7 @@
 #include "ov003/code_02160c50.h"
-#include "code_02080f80.h"
 #include "code_0208cc84.h"
 #include "ov003/code_0215b7e4.h"
+#include "main/code_02111ea4.h"
 
 static inline void EnterDogState27Common_inline(struct DogObject *dog) {
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);

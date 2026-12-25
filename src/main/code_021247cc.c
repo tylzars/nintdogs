@@ -1,12 +1,14 @@
 #include "main/code_021247cc.h"
+#include "code_020a7924.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020e0524.h"
-#include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/code_0211c830.h"
+#include "main/code_021232d0.h"
 #include "main/code_0212356c.h"
 #include "main/code_02123cfc.h"
 #include "ov004/code_0215a0a0_ov004.h"
+#include "main/code_020dc7dc.h"
 
 const s32 gBestRecordsButtonHiddenX[3] = {-0x100000, -0x140000, -0x180000};
 const struct RankCellIds gBestRecordsRankCellIds[4] = {{{0, 1, 2}}, {{3, 4, 5}}, {{6, 7, 8}}, {{9, 10, 11}}};

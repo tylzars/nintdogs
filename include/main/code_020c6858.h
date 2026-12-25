@@ -2,24 +2,36 @@
 
 #include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
+#include "graphic_resource_unpack.h"
+#include "screen_data_unpack.h"
+#include "code_02085d14.h"
 
-struct DogIconImages;
 struct DogSaveData;
-
-struct FieldTableEntry {
-    /* 00 */ s32 mNameMessageId;
-    /* 04 */ char *mModelName;
-    /* 08 */ char *mVrModelName;
-    /* 0c */ char *mColName;
-    /* 10 */ char *mEndColName;
-    /* 14 */ s32 mRadius;
-    /* 18 */ s8 mScalesThrowBySwipe;
-    /* 19 */ s8 mHasNsbma;
-    /* 1a */ s16 mLightingMode;
-};
 
 struct FileManagerHolder {
     /* 00 */ struct FileManager *mFileManager;
+};
+
+struct PaddedFile {
+    /* 00 */ FSFile mFile;
+    /* 44 */ u8 pad_44[0x4];
+};
+
+struct DogIconImages {
+    /* 0 */ NNSG2dBinaryFileHeader *mCellLayout;
+    /* 4 */ NceData *mNceData;
+    /* 8 */ NNSG2dPaletteData *mPalette;
+};
+
+struct FileManager {
+    /* 00 */ u32 mFileTableSize;
+    /* 04 */ void *mFileTable;
+    /* 08 */ u16 mSceneDirIndex;
+    /* 0a */ u16 mUnk_0a;
+    /* 0c */ FSArchive *mSceneDirArchive;
+    /* 10 */ FSArchive *mDogKeepArchive;
+    /* 14 */ u8 *mSystemIni;
+    /* 18 */ char *mBuildTime;
 };
 
 extern struct FileManagerHolder gFileManager;

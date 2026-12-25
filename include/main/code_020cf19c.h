@@ -5,8 +5,6 @@
 struct DogSaveData;
 struct RTCDate;
 struct RTCTime;
-struct TrickVoice;
-struct TrickPattern;
 
 #define TRICK_REFUSAL_NONE -1
 #define TRICK_REFUSAL_LESSONS 0
@@ -19,6 +17,20 @@ struct TrickSound {
     /* 140 */ u8 mPattern[0x40];
     /* 180 */ u8 pad_180[0x6];
     /* 186 */ u16 mSaveFlags;
+};
+
+struct OwnedItem {
+    /* 0 */ s16 mId;
+    /* 2 */ s8 mKind;
+    /* 3 */ s8 mCount;
+};
+
+struct TrickVoice {
+    /* 0 */ u8 pad_00[0x13c];
+};
+
+struct TrickPattern {
+    /* 0 */ u8 pad_00[0x40];
 };
 
 void KeepOnlyTrick(struct DogSaveData *dog, s32 keepIndex);

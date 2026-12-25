@@ -3,8 +3,24 @@
 #include "code_02071e20.h"
 
 struct FieldControl;
-struct NetItemModeWork;
-struct WalkMeetModeWork;
+
+struct WalkMeetModeWork {
+    /* 0 */ u8 pad_00[0x4];
+    /* 4 */ u16 mState;
+    /* 6 */ u16 mStateFrames;
+    /* 8 */ u8 pad_08[0x4];
+    /* c */ s32 mDone;
+};
+
+struct NetItemModeWork {
+    /* 00 */ u8 pad_00[0x4];
+    /* 04 */ u16 mState;
+    /* 06 */ u16 mStateFrames;
+    /* 08 */ u8 pad_08[0x4];
+    /* 0c */ s32 mDone;
+    /* 10 */ u8 pad_10[0xc];
+    /* 1c */ struct NetFieldArgs *mArgs;
+};
 
 extern u16 gEmptyInsertText[];
 

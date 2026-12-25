@@ -1,15 +1,8 @@
 #pragma once
 
-#include "code_02073090.h"
 #include "thread_creation_and_scheduling.h"
-
-struct DogAcceArcFile {
-    /* 00 */ FSFile mFile;
-    /* 44 */ u8 *mBuffer;
-    /* 48 */ s32 mArcName;
-    /* 4c */ FSArchive *mArchive;
-    /* 50 */ s32 *mHeap;
-};
+#include "linked_list_add_remove_and_walk.h"
+#include "sound_archive_stream_player.h"
 
 extern NNSFndList sStrmCommandList;
 extern OSMutex sStrmMutex;

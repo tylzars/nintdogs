@@ -1,6 +1,5 @@
 #include "code_020033f8.h"
 #include "code_020bd3bc.h"
-#include "file_archive_access.h"
 
 struct WirelessLinkWork *gWirelessLink;
 

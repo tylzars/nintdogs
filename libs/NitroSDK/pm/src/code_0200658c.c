@@ -22,7 +22,6 @@
 #include "vram_bank_assign_reset_and_disable.h"
 #include "vram_bank_display_setup.h"
 #include "vram_bank_display_setup_4.h"
-#include "main/code_020b89fc.h"
 #include "registers.h"
 #include "sin_cos_table.h"
 

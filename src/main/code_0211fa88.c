@@ -2,6 +2,7 @@
 #include "main/code_020208f4.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
+#include "main/code_0211e344.h"
 
 const struct ButtonCellIds gOwnerInfoButtonCells[4] = {
     {{0, 0, 0, 0, 0, 0}}, {{2, 19, 0, 0, 0, 0}}, {{1, 22, 23, 24, 25, 26}}, {{3, 20, 0, 0, 0, 0}}};

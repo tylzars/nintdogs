@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_capture_effect.h"
-#include "wireless_library_init_and_messaging.h"
+#include "code_0207fd18.h"
 
 struct EffectInfo {
     /* 00 */ CaptureParam *mCap;

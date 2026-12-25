@@ -1,7 +1,9 @@
 #pragma once
 
-#include "graphic_resource_unpack.h"
-#include "code_02002e40.h"
+#include "main/code_020c6858.h"
+#include "main/code_020f83fc.h"
+#include "main/data_021479ec.h"
+#include "code_0209fc40.h"
 
 struct ShopDetailScene;
 struct CellLayout;
@@ -13,38 +15,6 @@ struct LabelLayout;
 #define SCROLL_LIST_STATE_DRAG 2
 #define SCROLL_LIST_STATE_SETTLE 3
 #define SCROLL_LIST_STATE_FIXED 4
-
-struct ScrollBarLayout {
-    /* 0 */ s32 mFirstCell;
-    /* 4 */ s32 mFirstRect;
-    /* 8 */ s32 mKnobMinY;
-    /* c */ s32 mKnobMaxY;
-};
-
-struct ScrollList {
-    /* 00 */ void (*mDrawRowCallback)(s32, s32);
-    /* 04 */ struct ScrollBarLayout mBarLayout;
-    /* 14 */ s32 mRowCellCount;
-    /* 18 */ u16 mRowCells[16];
-    /* 38 */ s32 mState;
-    /* 3c */ s32 mSlotCount;
-    /* 40 */ s32 mRowHeight;
-    /* 44 */ s32 mItemCount;
-    /* 48 */ s32 mScroll;
-    /* 4c */ s32 mScrollGoal;
-    /* 50 */ s32 mTopSlot;
-    /* 54 */ s32 mStepFrameCount;
-    /* 58 */ s32 mStepFrames;
-    /* 5c */ s32 mShiftY;
-    /* 60 */ s32 mRepeatCount;
-    /* 64 */ s32 mIsButtonHeld;
-};
-
-struct DogIconImages {
-    /* 0 */ NNSG2dBinaryFileHeader *mCellLayout;
-    /* 4 */ NceData *mNceData;
-    /* 8 */ NNSG2dPaletteData *mPalette;
-};
 
 struct ShopScene {
     /* 0000 */ struct ScrollList mList;
@@ -69,23 +39,6 @@ struct ShopListFileNames {
     /* 0 */ char *mObjNclrName;
     /* 4 */ char *mBgNclrName;
     /* 8 */ char *mBgNcgrName;
-};
-
-struct ObjRecord {
-    union {
-        /* 0 */ s32 mAttr01;
-        struct {
-            /* 0 */ u32 mUnk_00 : 10;
-            /* 0 */ u32 mUnk_00_10 : 2;
-            /* 0 */ u32 mUnk_00_12 : 20;
-        };
-    };
-    union {
-        /* 4 */ s32 mAttr2;
-        /* 4 */ u16 mAttr2Halfword;
-    };
-    /* 8 */ u16 mCharIndex;
-    /* a */ u8 pad_0a[0x2];
 };
 
 extern const struct BgFileNames gShopUpBg00Names;

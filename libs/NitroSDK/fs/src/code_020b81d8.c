@@ -1,4 +1,4 @@
-#include "code_020b81d8.h"
+#include "code_0200615c.h"
 #include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
@@ -7,10 +7,10 @@
 #include "code_020a7924.h"
 #include "code_020b7674.h"
 #include "code_020ba0b0.h"
-#include "code_020ba364.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c6858.h"
 #include "sin_cos_table.h"
+#include "main/code_020dc7dc.h"
 
 s32 gTitleCameraBlendFrameCount = 0x3c;
 char gTitle1DgcName[12] = "/title1.dgc";

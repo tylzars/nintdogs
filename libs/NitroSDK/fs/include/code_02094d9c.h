@@ -2,8 +2,19 @@
 
 #include "code_02094890.h"
 
+struct MicBlowResult;
 struct MicRecognizer;
 struct VoicePattern;
+
+struct VoiceBandStats {
+    /* 00 */ s32 mLowSum;
+    /* 04 */ s32 mHighSum;
+    /* 08 */ s32 mLowMax;
+    /* 0c */ s32 mHighMax;
+    /* 10 */ s32 mTotalSum;
+    /* 14 */ u32 mMidSum;
+    /* 18 */ s32 mTopMax;
+};
 
 extern s32 gLowSumNumerators[];
 extern u32 gLowSumDenominators[];

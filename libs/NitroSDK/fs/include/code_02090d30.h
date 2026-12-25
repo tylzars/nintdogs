@@ -15,32 +15,23 @@ struct DogSoundEmitter;
 #define TUNE_MATCH_INVALID -1
 #define TUNE_MATCH_UNKNOWN -2
 
-struct MusicCueReaction {
-    /* 00 */ s32 mPrevRecency;
-    /* 04 */ s32 mRecency;
-    /* 08 */ s32 mFramesSinceCue;
-    /* 0c */ BOOL mIsCuePending;
-    /* 10 */ s32 mCueDelayTimer;
-    /* 14 */ s32 mPendingCue;
-    /* 18 */ BOOL mIsLongCue;
+struct TuneNote {
+    /* 0 */ u16 mGapFrameCount;
+    /* 2 */ s16 mNote;
 };
 
-struct TimeOfDaySeqNos {
-    /* 0 */ u8 mSeqNos[4];
-};
-
-struct MusicBoxPlayer {
-    /* 00 */ struct MusicBoxData *mData;
-    /* 04 */ s16 mBoxNo;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ struct NNSSndSeqPlayer *mHandle;
-    /* 0c */ s32 mNoteProgress[5];
-    /* 20 */ s32 mNoteIndices[5];
-    /* 34 */ BOOL mIsLoaded;
-    /* 38 */ BOOL mIsTurned;
-    /* 3c */ s16 mPan;
-    /* 3e */ u8 pad_3e[0x2];
-    /* 40 */ BOOL mIsPanFalling;
+struct TuneRecorder {
+    /* 00 */ s16 mDogIndex;
+    /* 02 */ s16 mPrevDogIndex;
+    /* 04 */ struct TuneNote mNotes[16];
+    /* 44 */ struct TuneNote mLastNotes[16];
+    /* 84 */ s32 mGapFrames;
+    /* 88 */ s16 mNoteCount;
+    /* 8a */ s16 mShortGapCount;
+    /* 8c */ s32 mIsRecording;
+    /* 90 */ s32 mPendingFrames;
+    /* 94 */ s32 mIsTunePending;
+    /* 98 */ s32 mIsUnrecognizedTune;
 };
 
 extern char *gMusicBoxNames[];

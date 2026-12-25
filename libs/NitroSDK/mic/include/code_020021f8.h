@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020701bc.h"
+#include "power_management_commands.h"
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);

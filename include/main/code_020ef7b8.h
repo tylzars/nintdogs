@@ -1,6 +1,7 @@
 #pragma once
 
-#include "code_0209d0ac.h"
+#include "main/code_02107b64.h"
+#include "main/code_021081f0.h"
 
 struct MenuScene {
     /* 000 */ s32 mStateFrames;
@@ -20,45 +21,9 @@ struct MenuScene {
     /* 1c1c */ s32 mChoice;
 };
 
-struct ItemScrollTable {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mScrollByKind[2];
-};
-
-struct ItemListSceneRequest {
-    /* 0 */ s32 mCategory;
-    /* 4 */ s32 mMode;
-    /* 8 */ s16 mStartItemId;
-};
-
-struct ItemListScene {
-    /* 0000 */ s32 mIconArchiveId;
-    /* 0004 */ struct ScrollList mList;
-    /* 006c */ struct ItemEntry mItems[70];
-    /* 092c */ s32 mTouchedItemIndex;
-    /* 0930 */ s32 mTouchedRow;
-    /* 0934 */ s32 mTouchedDetailRow;
-    /* 0938 */ s32 mItemCount;
-    /* 093c */ s32 mStateFrames;
-    /* 0940 */ s32 mPanelScrollX;
-    /* 0944 */ s32 mDetailTextBox;
-    /* 0948 */ s32 mPanelSetupPending;
-    /* 094c */ s32 mState;
-    /* 0950 */ u8 pad_950[0x12c8];
-    /* 1c18 */ s16 mTouchX;
-    /* 1c1a */ s16 mTouchY;
-    /* 1c1c */ u8 pad_1c1c[0xc];
-    /* 1c28 */ struct ItemListSceneRequest mCategory;
-    /* 1c34 */ u8 pad_1c34[0x38];
-    /* 1c6c */ struct ItemScrollTable mSavedScroll;
-};
-
-struct ItemCountText {
-    /* 0 */ u16 mTimesSign;
-    /* 2 */ u16 mTensDigit;
-    /* 4 */ u16 mOnesDigit;
-    /* 6 */ u16 mTerminator;
-    /* 8 */ s32 pad_08[1];
+struct ButtonCellPair {
+    /* 0 */ u16 mFirstCellId;
+    /* 2 */ u16 mSecondCellId;
 };
 
 extern struct SceneHandlers gMainMenuSceneHandlers;

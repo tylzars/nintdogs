@@ -1,18 +1,19 @@
 #include "ov029/code_0215a0a0_ov029.h"
 #include "code_020033f8.h"
+#include "code_0200615c.h"
+#include "code_02006fd8.h"
 #include "code_0200658c.h"
 #include "code_0206b9f4.h"
-#include "main/code_020c6858.h"
 #include "main/code_020c9180.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d44f4.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020ee564.h"
 #include "main/code_020f8f04.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
+#include "code_02073acc.h"
 
 struct CompeKind5Screen *gCompeKind5Screen;
 

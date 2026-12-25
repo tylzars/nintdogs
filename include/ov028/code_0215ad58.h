@@ -1,8 +1,8 @@
 #pragma once
 
 #include "file_archive_access.h"
-#include "ov028/code_0215a0a0_ov028.h"
 #include "ov028/code_0215b9a4.h"
+#include "code_0206dc00.h"
 
 struct Unk020e565c;
 
@@ -11,6 +11,23 @@ struct Unk020e565c;
 #define JOY_TEST_WIRELESS_IDLE 1
 #define JOY_TEST_WIRELESS_PARENT 2
 #define JOY_TEST_WIRELESS_BUSY 3
+
+struct JoyTestTransfer {
+    /* 000 */ s32 mRequestState;
+    /* 004 */ WBTBlockInfoList mSendBlockInfo;
+    /* 038 */ u8 *mSendPacket;
+    /* 03c */ void *mRecvBuffers[16];
+    /* 07c */ struct JoyTestBlockInfo *mBlockInfos[16];
+    /* 0bc */ void *mPacketBitmaps[16];
+    /* 0fc */ u8 pad_fc[0xa];
+    /* 106 */ u16 mTargetBitmap;
+    /* 108 */ BOOL mSendDone;
+    /* 10c */ BOOL mRecvDone;
+    /* 110 */ s32 mRecvSize;
+    /* 114 */ struct Unk020e565c *mSendData;
+    /* 118 */ s32 mSendSize;
+    /* 11c */ void *mRecvData;
+};
 
 extern const ParentParameter gJoyTestParentParam;
 extern UserGameInfo gJoyTestGameInfo;

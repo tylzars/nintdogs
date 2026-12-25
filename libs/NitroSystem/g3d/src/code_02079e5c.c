@@ -1,7 +1,7 @@
 #include "code_02079e5c.h"
+#include "linked_list_add_remove_and_walk.h"
 #include "code_02077618.h"
 #include "code_0207a0dc.h"
-#include "texture_pattern_anim_lookup.h"
 #include "code_02073dc4.h"
 
 u16 GetMatColAnmValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame);

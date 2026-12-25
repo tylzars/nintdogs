@@ -1,7 +1,7 @@
 #pragma once
 
 #include "archive_memory_load.h"
-#include "sound_archive_open_and_lookup.h"
+#include "file_command_handlers.h"
 
 struct ArchiveBlockHeader {
     /* 0 */ u32 mKind;

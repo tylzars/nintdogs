@@ -1,8 +1,13 @@
 #include "code_020af22c.h"
+#include "main/code_020208f4.h"
+#include "code_020681f8.h"
 #include "code_020a6ff8.h"
+#include "code_020a7924.h"
 #include "code_020a7af4.h"
-#include "code_020aa218.h"
 #include "itcm/code_01ff8058.h"
+#include "main/code_020dc7dc.h"
+#include "code_020af390.h"
+#include "code_020748c0.h"
 
 void NopRemoveRopeItem(struct ItemObject *item) {}
 

@@ -1,7 +1,9 @@
 #pragma once
 
-#include "code_020aa218.h"
+#include "code_02071e20.h"
+#include "code_020b23f4.h"
 
+struct ItemObject;
 struct RestRotation;
 
 struct TrophyWork {

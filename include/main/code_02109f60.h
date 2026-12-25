@@ -1,8 +1,15 @@
 #pragma once
 
-#include "types.h"
+#include "main/code_020ec1ec.h"
 
-struct DigitalClock;
+struct DigitalClock {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mPrevPowCntBit15Clear;
+    /* 08 */ struct NumberDisplay mMonthNumber;
+    /* 30 */ struct NumberDisplay mDayNumber;
+    /* 58 */ struct NumberDisplay mHourNumber;
+    /* 80 */ struct NumberDisplay mMinuteNumber;
+};
 
 extern struct PanelHandlers gDigitalClockFuncs;
 extern u16 gDigitalClockPal1Cells[];

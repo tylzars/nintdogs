@@ -1,8 +1,28 @@
 #pragma once
 
-#include "types.h"
+#include "main/code_020c9720.h"
 
 struct DogObject;
+
+struct Bath {
+    /* 00 */ struct GroupNode mRootNode;
+    /* 24 */ s16 mDogIndex;
+    /* 26 */ u8 pad_26[0x2];
+    /* 28 */ s32 mFacesLeft;
+    /* 2c */ s16 mCleanTotal;
+    /* 2e */ s16 mCleanMax;
+    /* 30 */ s16 mWashed[6];
+    /* 3c */ s16 mWashedMax[6];
+    /* 48 */ s16 mRinsed[12];
+    /* 60 */ s32 mFoam[6];
+    /* 78 */ s16 mState1088Frames;
+    /* 7a */ u8 pad_7a[0x2];
+    /* 7c */ struct ModelRes *mSteamModelRes;
+    /* 80 */ void *mSteamNsbta;
+    /* 84 */ struct ModelObject *mSteamModel;
+    /* 88 */ s32 mIsComplete;
+    /* 8c */ s16 mCompleteTimer;
+};
 
 void EnterDogState1129(struct DogObject *dog);
 void EnterDogState1085(struct DogObject *dog);

@@ -1,7 +1,9 @@
 #pragma once
 
-#include "main/code_020d21e4.h"
-#include "code_0209d0ac.h"
+#include "main/code_020c6858.h"
+#include "main/code_020ec1ec.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_02107b64.h"
 
 struct OwnerInfoRequest {
     /* 0 */ s32 mSavedChoice;
@@ -40,10 +42,6 @@ struct OwnerInfoScene {
     /* 17c */ struct DogIconImages mIconImage;
     /* 188 */ u8 pad_188[0x1b10];
     /* 1c98 */ struct OwnerInfoRequest mRequest;
-};
-
-struct ButtonCellIds {
-    /* 0 */ u8 mCellIds[6];
 };
 
 extern struct SceneHandlers gOwnerInfoSceneHandlers;

@@ -3,21 +3,16 @@
 #include "code_0208e824.h"
 #include "code_0209a5a0.h"
 #include "color_blend_and_background_affine.h"
-#include "main/code_020cfe78.h"
 #include "main/code_020d21e4.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02100dd8.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
 #include "registers.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020d6808.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020ee564.h"
 
 struct SceneHandlers gKennelTopSceneHandlers = {0,
                                                 'Ptl-',

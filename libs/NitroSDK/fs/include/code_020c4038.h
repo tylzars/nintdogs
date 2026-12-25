@@ -1,13 +1,18 @@
 #pragma once
 
-#include "code_02071e20.h"
+#include "code_020a7924.h"
 
-struct ItemObject;
 struct RestRotation;
 
 struct ToyBirdWork {
     /* 0 */ struct ItemPhysicsParams *mPhysicsParams;
     /* 4 */ s32 mRecordingPlayed;
+};
+
+struct PotWork {
+    /* 00 */ struct ItemPhysicsParams *mUnk_00;
+    /* 04 */ s32 mMoney;
+    /* 08 */ s32 mPrizeTier;
 };
 
 extern s32 gToyBirdOffsetZ;
@@ -31,3 +36,7 @@ void InitPotCItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitPotDItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void NopRemovePotItem(struct ItemObject *item);
 void RollPotMoney(struct ItemObject *item);
+
+static inline struct PotWork *GetItemPhysicsWork_inline(struct ItemObject *item) {
+    return item->mWork;
+}

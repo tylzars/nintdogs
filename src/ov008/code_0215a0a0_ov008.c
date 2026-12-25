@@ -1,13 +1,13 @@
 #include "ov008/code_0215a0a0_ov008.h"
 #include "code_020033f8.h"
+#include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_02067d44.h"
 #include "code_0206810c.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c6858.h"
+#include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
-#include "main/code_020c9720.h"
-#include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 
 char gWinkNsbtpName[32] = "wink_a.nsbtp";

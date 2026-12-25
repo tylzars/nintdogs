@@ -1,6 +1,8 @@
 #include "main/code_020cce14.h"
+#include "main/code_020cc580.h"
 #include "main/code_020cd01c.h"
 #include "tick_counter_and_alarm_init.h"
+#include "real_time_clock_requests.h"
 
 // TRUE once the day the stamp was made on is over.
 s32 IsNewDaySinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time) {

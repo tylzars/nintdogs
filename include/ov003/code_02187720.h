@@ -4,6 +4,11 @@
 
 struct DogObject;
 
+struct DogCameraPos {
+    /* 0 */ Vec3 mPos;
+    /* c */ s32 pad_0c[1];
+};
+
 void UpdateDogState265(struct DogObject *dog);
 void UpdateDogState266(struct DogObject *dog);
 void UpdateDogState267(struct DogObject *dog);

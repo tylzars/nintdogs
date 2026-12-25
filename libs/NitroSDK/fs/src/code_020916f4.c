@@ -4,8 +4,8 @@
 #include "code_02073090.h"
 #include "code_02087e70.h"
 #include "code_02087f84.h"
-#include "code_02088dd0.h"
 #include "data_0212941c.h"
+#include "code_02070430.h"
 
 struct MusicBoxPlayer gMusicBox;
 

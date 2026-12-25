@@ -2,7 +2,6 @@
 
 #include "code_020bd3bc.h"
 #include "code_020bde30.h"
-#include "file_archive_access.h"
 
 static inline u16 StartNextWirelessMeasure_inline(u16 channel) {
     s32 allowed;

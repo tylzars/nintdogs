@@ -1,22 +1,6 @@
 #pragma once
 
-#include "types.h"
-
 typedef void (*PMSleepCallback)(void *arg);
-
-typedef struct PMSleepCallbackInfo {
-    /* 00 */ PMSleepCallback mCallback;
-    /* 04 */ void *mArg;
-    /* 08 */ struct PMSleepCallbackInfo *mNext;
-} PMSleepCallbackInfo;
-
-// A sound command: mNext, its id mId and four arguments mArg; the free list, the list waiting to be sent and the sent
-// lists are chained through mNext.
-typedef struct SNDCommand {
-    /* 00 */ struct SNDCommand *mNext;
-    /* 04 */ u32 mId;
-    /* 08 */ u32 mArg[4];
-} SNDCommand;
 
 void NNS_SndInit(void);
 void NNS_SndMain(void);

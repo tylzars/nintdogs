@@ -2,19 +2,13 @@
 #include "code_020a54c0.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020fc3f4.h"
-#include "main/code_020fbc5c.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
-#include "main/code_02106324.h"
 #include "main/code_02106ae0.h"
 #include "main/code_021074c4.h"
 #include "main/code_020208f4.h"
+#include "main/code_020ee564.h"
+#include "code_02085c58.h"
 
 u16 gClockThirdNoDogCells[2] = {2, 0xffff};
 u16 gClockFirstNoDogCells[2] = {0, 0xffff};

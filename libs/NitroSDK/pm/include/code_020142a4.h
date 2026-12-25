@@ -1,10 +1,9 @@
 #pragma once
 
-#include "main/code_020c9720.h"
-#include "main/code_020ed274.h"
-#include "code_020a60fc.h"
+#include "matrix_4x3_basic_2.h"
 
-struct ModelLoader;
+struct DogObject;
+struct NNSG3dRS;
 
 struct DogCameraTurnFuncs {
     /* 00 */ void (*mNopCallback)();
@@ -13,95 +12,6 @@ struct DogCameraTurnFuncs {
     /* 0c */ void (*mTurnLeftOfCameraCallback)();
     /* 10 */ void (*mTurnWideRightOfCameraCallback)();
     /* 14 */ void (*mTurnWideLeftOfCameraCallback)();
-};
-
-struct LayoutLabel {
-    /* 00 */ s16 mX : 12;
-    /* 00 */ u16 mBlockAlignX : 2;
-    /* 00 */ u16 mLineAlignX : 2;
-    /* 02 */ s16 mY : 12;
-    /* 02 */ u16 mBlockAlignY : 2;
-    /* 02 */ u16 mLineAlignY : 2;
-    /* 04 */ s8 mCharSpacing;
-    /* 05 */ s8 mLineSpacing;
-    /* 06 */ u16 mColor : 8;
-    /* 06 */ u16 mPalette : 4;
-    /* 06 */ u16 mUnk_06_c : 4;
-    /* 08 */ u8 pad_08[0x4];
-};
-
-struct LabelLayout {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mLabelCount;
-    /* 8 */ struct LayoutLabel mLabels;
-};
-
-struct AffineOamGroup {
-    /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mMtx00;
-    /* 08 */ u8 pad_08[0x6];
-    /* 0e */ u16 mMtx01;
-    /* 10 */ u8 pad_10[0x6];
-    /* 16 */ u16 mMtx10;
-    /* 18 */ u8 pad_18[0x6];
-    /* 1e */ u16 mMtx11;
-};
-
-struct AffineOamGroupTable {
-    /* 0 */ struct AffineOamGroup mGroups[1];
-};
-
-struct ModelArchiveSlot {
-    /* 00 */ FSFile mFile;
-    /* 44 */ const char *mArcName;
-    /* 48 */ FSArchive *mArchive;
-};
-
-struct ModelSlot {
-    /* 0 */ s16 mArchiveIndex;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ char *mModelName;
-    /* 8 */ NNSG3dResFileHeader *mResFile;
-    /* c */ struct ModelRes *mModelRes;
-};
-
-struct ModelObjectSlot {
-    /* 0 */ u16 mItemId;
-    /* 2 */ s16 mModelIndex;
-    /* 4 */ s32 mObjectSize;
-    /* 8 */ struct ItemObject *mObject;
-};
-
-struct ItemManager {
-    /* 00 */ s32 mRandomSeed[1];
-    /* 04 */ struct ItemObject *mItems[7];
-    /* 20 */ s16 mItemCount;
-    /* 22 */ s16 mLoadKind;
-    /* 24 */ s32 mFreeItemsRequested;
-    /* 28 */ struct ModelLoader *mLoader;
-    /* 2c */ s16 mLoadStatus;
-    /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ void (*mLoadModelsCallback)(struct ModelLoader *);
-    /* 34 */ void (*mInitItemsCallback)(struct ModelLoader *);
-};
-
-struct ModelLoader {
-    /* 000 */ s16 mState;
-    /* 002 */ u16 mFlags;
-    /* 004 */ struct GroupNode mNode;
-    /* 028 */ void *mHeap;
-    /* 02c */ void (*mModelCallback)();
-    /* 030 */ u8 pad_30[0x2];
-    /* 032 */ s16 mArchiveCount;
-    /* 034 */ s16 mModelCount;
-    /* 036 */ s16 mObjectCount;
-    /* 038 */ struct ModelArchiveSlot mArchives[4];
-    /* 168 */ struct ModelSlot mModels[4];
-    /* 1a8 */ struct ModelObjectSlot mObjects[16];
-    /* 268 */ s32 mTexVramKey;
-    /* 26c */ s32 mTexUsedSize;
-    /* 270 */ s32 mPlttVramKey;
-    /* 274 */ s32 mPlttUsedSize;
 };
 
 extern struct DogCameraTurnFuncs gDogCameraTurnFuncs;
@@ -501,35 +411,3 @@ void StoreDogRightFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 chainIndex);
 void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
-
-static inline u16 PickRandomBelow_inline(u16 limit) {
-    struct DogManager *manager;
-    s32 seed;
-
-    manager = gDogManager;
-    seed = manager->mRandomSeed * 0x10dcd + 1;
-    manager->mRandomSeed = seed;
-    return (u16) ((u32) (limit * (u16) seed) >> 0x10);
-}
-
-static inline struct ItemObject *GetItemOrNull_inline2(s32 index) {
-    if (index < 0 || gItemManager->mItemCount <= index) {
-        return 0;
-    }
-    return gItemManager->mItems[index];
-}
-
-static inline struct ItemObject *GetItemOrNullShort_inline(s16 index) {
-    if (index < 0 || gItemManager->mItemCount <= index) {
-        return 0;
-    }
-    return gItemManager->mItems[index];
-}
-
-static inline struct ItemObject *GetItemOrNull_inline(s32 index) {
-    return index < 0 || gItemManager->mItemCount <= index ? 0 : gItemManager->mItems[index];
-}
-
-static inline struct CellLayer *GetConsoleLayer_inline(s32 layer) {
-    return &gConsole->mLayers[layer];
-}

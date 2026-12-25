@@ -6,6 +6,50 @@ struct OptionTopScene;
 struct View3d;
 struct ModelLoader;
 
+struct ItemViewAxisZValues {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mZ;
+};
+
+struct ItemViewAxisZ {
+    /* 0 */ struct ItemViewAxisZValues mVec;
+};
+
+struct ItemViewAxisYValues {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mZ;
+};
+
+struct ItemViewAxisY {
+    /* 0 */ struct ItemViewAxisYValues mVec;
+};
+
+struct ItemViewAxisXValues {
+    /* 0 */ s32 mX;
+    /* 4 */ s32 mY;
+    /* 8 */ s32 mZ;
+};
+
+struct ItemViewAxisX {
+    /* 0 */ struct ItemViewAxisXValues mVec;
+};
+
+struct ItemView3d {
+    /* 00 */ struct ModelObject *mModel;
+    /* 04 */ s32 mVisible;
+    /* 08 */ s32 mModelY;
+    /* 0c */ s32 mCameraDistance;
+    /* 10 */ u16 mModelId;
+    /* 12 */ u8 pad_12[0x2];
+    /* 14 */ s32 mLoadRequested;
+    /* 18 */ s32 mLoading;
+    /* 1c */ struct ModelLoader *mLoader;
+    /* 20 */ void *mView3d;
+    /* 24 */ struct ItemEntry *mItem;
+};
+
 extern struct ItemView3d *gItemView3d;
 
 void SetupOptionTopSceneEnter(void);

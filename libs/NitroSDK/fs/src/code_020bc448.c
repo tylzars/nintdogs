@@ -1,15 +1,12 @@
-#include "code_020bc448.h"
 #include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
+#include "code_020a60fc.h"
 #include "code_020b23f4.h"
-#include "code_020b2a54.h"
 #include "code_020ba0b0.h"
-#include "code_020ba364.h"
 #include "code_020bc788.h"
-#include "code_020a9a88.h"
 #include "main/code_020dc7dc.h"
 
 // From the far end, keeps each free point 99..100 percent of a link from the next.

@@ -3,7 +3,6 @@
 #include "code_020033f8.h"
 #include "code_0200658c.h"
 #include "code_020bf57c.h"
-#include "file_archive_access.h"
 #include "code_020c0ec0.h"
 
 UserGameInfo gBlockGameInfo;

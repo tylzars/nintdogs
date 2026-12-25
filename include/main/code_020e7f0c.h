@@ -1,31 +1,6 @@
 #pragma once
 
-#include "code_02006fd8.h"
-
-struct WalkMeetModeWork {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mState;
-    /* 6 */ u16 mStateFrames;
-    /* 8 */ u8 pad_08[0x4];
-    /* c */ s32 mDone;
-};
-
-struct NetItemModeWork {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mState;
-    /* 06 */ u16 mStateFrames;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mDone;
-    /* 10 */ u8 pad_10[0xc];
-    /* 1c */ struct NetFieldArgs *mArgs;
-};
-
-struct NetPartnerData {
-    /* 0000 */ struct DogSaveData mDog;
-    /* 085c */ u8 mTrickVoices[20][0x13c];
-    /* 210c */ u8 mTrickPatterns[20][0x40];
-    /* 260c */ struct ItemKey mItem;
-};
+#include "types.h"
 
 extern const u8 data_02131644[8];
 

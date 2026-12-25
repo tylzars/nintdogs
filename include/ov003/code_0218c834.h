@@ -2,6 +2,7 @@
 
 #include "main/code_020208f4.h"
 #include "ov003/code_02182a64.h"
+#include "code_020a7924.h"
 
 struct DogGaitLevels {
     /* 00 */ s32 mLevels[5];

@@ -1,11 +1,13 @@
 #include "main/code_0211e104.h"
 #include "code_020033f8.h"
 #include "color_blend_and_background_affine.h"
+#include "main/code_020d21e4.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_0211c830.h"
 #include "main/code_0211e344.h"
 #include "ov004/code_0216279c.h"
 #include "registers.h"
+#include "main/code_020ee564.h"
 
 void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {
     s32 state;

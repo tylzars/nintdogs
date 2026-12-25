@@ -1,6 +1,7 @@
 #include "ov006/code_02162b8c.h"
 #include "code_020033f8.h"
 #include "code_02007de4.h"
+#include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_02068744.h"
 #include "code_02073968.h"
@@ -9,12 +10,11 @@
 #include "code_0207e124.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020d6808.h"
-#include "main/code_020fbab8.h"
-#include "main/code_020fbc5c.h"
 #include "ov006/code_02162a30.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
+#include "main/code_020ee564.h"
 
 const s8 data_ov006_02163d84[5][8][2][2] = {{{{0, -10}, {0, 10}},
                                              {{0, -10}, {0, 10}},

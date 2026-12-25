@@ -1,6 +1,7 @@
 #pragma once
 
-#include "main/code_020cd01c.h"
+#include "main/code_020ce6d0.h"
+#include "main/code_02107b64.h"
 
 struct ArrowCellIds {
     /* 0 */ u8 mCellIds[2];

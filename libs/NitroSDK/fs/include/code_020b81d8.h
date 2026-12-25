@@ -1,11 +1,24 @@
 #pragma once
 
-#include "types.h"
+#include "code_020ba364.h"
 
 struct DogCamera;
-struct TitleCamera;
 struct FieldCamera;
-struct CameraOrbitAngles;
+
+struct TitleCamera {
+    /* 00 */ u16 mState;
+    /* 02 */ u8 pad_02[0x2];
+    /* 04 */ struct CameraView mView;
+    /* 2c */ struct CameraPath mPath;
+    /* 68 */ struct CameraPathData *mSecondData;
+    /* 6c */ s32 mBlendTimer;
+};
+
+struct CameraOrbitAngles {
+    /* 0 */ u16 mPitch;
+    /* 2 */ u16 mYaw;
+    /* 4 */ s32 mDistance;
+};
 
 extern s32 gTitleCameraBlendFrameCount;
 extern char gTitle1DgcName[];

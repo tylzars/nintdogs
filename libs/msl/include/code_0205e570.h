@@ -1,6 +1,11 @@
 #pragma once
 
-#include "code_0205e340.h"
+#include "types.h"
+
+union WordPair {
+    float mLow;
+    double mWhole;
+};
 
 union WordPair FloatTrapDispatch(union WordPair firstPair, union WordPair secondPair, s32 statusFlags);
 float FloatTrapWordToWord(float a0, s32 a1);

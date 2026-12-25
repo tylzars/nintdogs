@@ -1,10 +1,11 @@
 #include "main/code_020e7324.h"
+#include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_0209b160.h"
 #include "main/code_020e5be4.h"
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "tick_counter_and_alarm_init.h"
+#include "main/code_020d6808.h"
 
 const struct RoundInfo gDogShowRounds[5] = {
     {0, 2, 1200}, {1, 2, 1800}, {0, 2, 1200}, {1, 2, 1800}, {2, 2, 1200},

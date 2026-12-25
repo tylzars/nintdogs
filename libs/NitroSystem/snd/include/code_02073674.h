@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02073090.h"
+#include "sound_archive_stream_player.h"
 
 extern NNSSndStrmPlayer sStrmPlayer[];
 

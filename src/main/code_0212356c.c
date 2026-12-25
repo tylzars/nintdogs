@@ -1,4 +1,5 @@
 #include "main/code_0212356c.h"
+#include "main/code_021232d0.h"
 #include "code_0200658c.h"
 #include "code_0208e824.h"
 #include "color_blend_and_background_affine.h"
@@ -7,12 +8,9 @@
 #include "main/code_020ee564.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020fe530.h"
-#include "main/code_02102570.h"
-#include "main/code_02107b64.h"
 #include "main/code_02123cfc.h"
 #include "main/code_021247cc.h"
 #include "registers.h"
-#include "main/code_020ed274.h"
 
 const u8 gBestRecordsButtonCellIds[4] = {0x18, 0x19, 0x1a, 0};
 const u8 gBestRecordsButtonRectIds[4] = {0, 1, 2, 0};

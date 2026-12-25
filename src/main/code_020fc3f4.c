@@ -1,10 +1,8 @@
-#include "main/code_020fc3f4.h"
 #include "code_0205ece8.h"
 #include "code_0207e0d0.h"
 #include "code_0207e124.h"
 #include "main/code_020c78f4.h"
-#include "main/code_020ed274.h"
-#include "main/code_020ff1b4.h"
+#include "main/code_020ee564.h"
 
 struct ClockStyle gClockStyles[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 

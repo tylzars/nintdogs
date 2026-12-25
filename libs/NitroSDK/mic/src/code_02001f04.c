@@ -1,4 +1,5 @@
 #include "code_02001f04.h"
+#include "microphone_result_store_callback.h"
 #include "touch_panel_calibration_and_sampling.h"
 #include "code_02065194.h"
 #include "code_0200216c.h"

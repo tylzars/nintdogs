@@ -2,9 +2,10 @@
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
 #include "code_0206810c.h"
+#include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffe698.h"
-#include "code_02006fd8.h"
+#include "main/code_021112e8.h"
 
 const s32 gTdogNodeSwings[7] = {0, 1, 1, 1, 1, 1, 0};
 const s32 gTdogNodeLengths[7] = {0, 0x1000, 0x1000, 0x1000, 0x1000, 0x2000, 0};

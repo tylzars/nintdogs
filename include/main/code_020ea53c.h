@@ -2,6 +2,8 @@
 
 #include "main/code_020208f4.h"
 
+struct FieldControl;
+
 struct DogHotelModeWork {
     /* 00 */ u16 mKind;
     /* 02 */ u16 mTimer;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "card_rom_read_and_dma.h"
-#include "code_020653c8.h"
+#include "code_020652a4.h"
 
 extern RomStat gCardRomStat;
 

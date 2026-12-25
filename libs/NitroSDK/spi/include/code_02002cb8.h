@@ -2,7 +2,7 @@
 
 #include "code_0200296c.h"
 #include "code_02002a28.h"
-#include "code_020701bc.h"
+#include "power_management_commands.h"
 
 #define MICROPHONE_BUFFER_ALIGNMENT_MASK 0x1f
 #define MICROPHONE_MIN_SAMPLING_RATE 0x400

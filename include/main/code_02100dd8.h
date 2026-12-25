@@ -1,9 +1,11 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_021081f0.h"
+#include "main/code_02107b64.h"
 
-struct AccessoryRowCells;
+struct Console;
 struct AccessoryListScene;
+struct ItemEntry;
 
 // circle wipe request: copy the sub BG picture
 #define CIRCLE_WIPE_CAPTURE 1
@@ -14,6 +16,11 @@ struct AccessoryListScene;
 // circle wipe request: switch the windows off
 #define CIRCLE_WIPE_END 4
 
+struct DogSelectPick {
+    /* 0 */ s32 mEnabled;
+    /* 4 */ s16 mDogIndex;
+};
+
 struct DogSelectScene {
     /* 0000 */ s32 mStateFrames;
     /* 0004 */ struct TouchButton mDogButtons[3];
@@ -22,6 +29,31 @@ struct DogSelectScene {
     /* 00f8 */ struct CellSlide mDog2Slide;
     /* 0118 */ u8 pad_118[0x1b6c];
     /* 1c84 */ struct DogSelectPick mPick;
+};
+
+struct AccessoryRowCells {
+    /* 00 */ u16 mIconCell;
+    /* 02 */ u16 mUnk_02;
+    /* 04 */ u16 mNameCell;
+    /* 06 */ u16 mUnk_06;
+    /* 08 */ u16 mWearButtonCells[3];
+    /* 0e */ u16 mWornMarkCells[3];
+    /* 14 */ u16 mDogIconCells[3];
+    /* 1a */ u16 mCountLabel;
+    /* 1c */ u16 mNameLabel;
+};
+
+struct CircleWipe {
+    /* 0000 */ s32 mKind;
+    /* 0004 */ s32 mRequest;
+    /* 0008 */ s16 mFrameCount;
+    /* 000a */ s16 mCenterX;
+    /* 000c */ s16 mCenterY;
+    /* 000e */ u8 pad_0e[0x6];
+    /* 0014 */ u16 mScreenMap[0x400];
+    /* 0814 */ u8 pad_814[0x4];
+    /* 0818 */ u8 mChars[0x4004];
+    /* 481c */ u8 mPalette[0x4];
 };
 
 extern struct SceneHandlers gDogSelectSceneHandlers;

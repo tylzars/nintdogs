@@ -5,14 +5,15 @@
 #include "code_020739e8.h"
 #include "code_0207e0d0.h"
 #include "code_02085c58.h"
-#include "code_02089c24.h"
-#include "code_0209b160.h"
+#include "code_020a7924.h"
 #include "main/code_020d21e4.h"
 #include "main/code_02115084.h"
 #include "main/code_02115c1c.h"
 #include "main/code_02116be0.h"
-#include "main/code_020fbab8.h"
 #include "main/data_021317a8.h"
+#include "main/code_020d44f4.h"
+#include "main/code_020fbc5c.h"
+#include "code_0208cc84.h"
 
 static inline s32 GetRecordSliderX(const struct RecordPlayer *player) {
     return player->mSpeedSliderX;

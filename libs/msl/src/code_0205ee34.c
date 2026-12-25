@@ -6,6 +6,7 @@
 #include "code_02061db0.h"
 #include "code_02062294.h"
 #include "code_020622f4.h"
+#include "code_02062f30.h"
 
 #pragma dont_reuse_strings off
 

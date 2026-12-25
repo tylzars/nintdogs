@@ -1,9 +1,9 @@
 #include "code_020c4be4.h"
-#include "code_020142a4.h"
 #include "code_020a7af4.h"
 #include "code_020b23f4.h"
 #include "code_020b9384.h"
 #include "main/code_020dc7dc.h"
+#include "code_020a60fc.h"
 
 void SetupItemHolderCamera(void *camera) {
     RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);

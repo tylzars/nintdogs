@@ -1,5 +1,6 @@
+#include "code_02079730.h"
 #include "animation_object_calc.h"
-#include "texture_pattern_anim_lookup.h"
+#include "linked_list_add_remove_and_walk.h"
 #include "code_02075030.h"
 #include "code_0207874c.h"
 #include "code_02079c6c.h"

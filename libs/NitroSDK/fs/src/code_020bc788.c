@@ -1,17 +1,14 @@
 #include "code_020bc788.h"
 #include "code_020bd278.h"
 #include "code_020033f8.h"
+#include "code_02006fd8.h"
 #include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
-#include "code_020a9a88.h"
 #include "code_020b1bec.h"
-#include "code_020b2a54.h"
 #include "code_020ba0b0.h"
-#include "code_020ba364.h"
-#include "code_020bd3bc.h"
 
 void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out) {
     s32 state;

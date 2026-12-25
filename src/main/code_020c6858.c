@@ -1,3 +1,4 @@
+#include "main/code_020c6858.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
 #include "code_0205ece8.h"
@@ -10,8 +11,6 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "main/data_02130fb0.h"
 #include "main/data_02130384.h"
-#include "code_0209be34.h"
-#include "code_0209d0ac.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020cfe78.h"

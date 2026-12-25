@@ -1,6 +1,6 @@
 #pragma once
 
-#include "sound_archive_open_and_lookup.h"
+#include "file_command_handlers.h"
 
 #define ARCHIVE_SYNC_COMMAND_BITS_MASK 0x1fc
 

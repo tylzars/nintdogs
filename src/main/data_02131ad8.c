@@ -1,5 +1,4 @@
 #include "main/data_02131ad8.h"
-#include "main/code_0211a140.h"
 
 const struct ItemPickCount gItemPickCount = {
     227,

@@ -1,14 +1,8 @@
 #include "main/code_02109614.h"
-#include "main/code_02108e70.h"
 #include "code_0200658c.h"
-#include "code_0209b160.h"
-#include "main/code_020ed274.h"
 #include "main/code_020f48ec.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
-#include "main/code_02107b64.h"
-#include "main/code_020fadd4.h"
+#include "main/code_020ee564.h"
 
 struct PanelHandlers gScriptNextHandlers = {InitScriptNext,        NopAdvanceScriptNext,   SetupScriptNextMain,
                                             AdvanceScriptNextMain, NopSetupScriptNextOpen, AdvanceScriptNextOpen,

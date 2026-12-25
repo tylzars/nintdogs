@@ -2,6 +2,7 @@
 
 #include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
+#include "code_020b2a54.h"
 
 struct ItemObject;
 
@@ -9,6 +10,19 @@ struct ItemObject;
 #define CAMERA_ORBIT_MODE_DEFAULT_HEIGHT 1
 #define CAMERA_ORBIT_MODE_FIXED 2
 #define ITEM_HOLD_EASE_FRAMES 6
+
+struct UpAxis {
+    /* 0 */ Vec3 mVec;
+};
+
+struct CameraOrbit {
+    /* 0 */ u16 mYaw;
+    /* 2 */ u8 pad_02[0x2];
+    /* 4 */ s32 mHeight;
+    /* 8 */ s16 mMode;
+    /* a */ u8 pad_0a[0x2];
+    /* c */ struct CameraView mView;
+};
 
 extern s32 gCameraOrbitMinHeight;
 extern s32 gCameraOrbitMaxHeight;

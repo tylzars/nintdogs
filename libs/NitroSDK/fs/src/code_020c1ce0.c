@@ -1,13 +1,9 @@
-#include "code_020c1ce0.h"
 #include "code_020a5ee4.h"
 #include "code_020a7af4.h"
 #include "code_020b23f4.h"
-#include "code_020b2a54.h"
 #include "code_020b9384.h"
 #include "code_020ba0b0.h"
-#include "code_020ba364.h"
 #include "code_020c089c.h"
-#include "scan_text_random.h"
 
 void SetupAllDogsCamera(void *camera) {
     RequestDogCameraState(camera, 2, -1, CAMERA_BLEND_DEFAULT);

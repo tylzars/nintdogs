@@ -1,5 +1,4 @@
 #include "main/code_02123cfc.h"
-#include "code_0209be34.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "main/code_020c6858.h"
 #include "main/code_020cba04.h"
@@ -9,7 +8,7 @@
 #include "main/code_020f18dc.h"
 #include "main/code_020fe530.h"
 #include "main/code_020ff1b4.h"
-#include "main/code_021232d0.h"
+#include "main/code_02124520.h"
 
 const u8 gBestRecordsScoreLabelIds[4] = {4, 5, 6, 7};
 

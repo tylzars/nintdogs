@@ -2,14 +2,9 @@
 #include "code_0200658c.h"
 #include "main/code_020208f4.h"
 #include "main/code_020ce1d4.h"
-#include "main/code_020cfe78.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020fc3f4.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02106324.h"
-#include "main/code_02107b64.h"
-#include "main/code_021081f0.h"
+#include "main/code_020c7e18.h"
+#include "main/code_020ee564.h"
 
 void QueueHomeClockImages(void) {
     s32 slot;

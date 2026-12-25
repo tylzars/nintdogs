@@ -4,10 +4,9 @@
 #include "code_02085d7c.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "main/code_020ed8a0.h"
 #include "main/code_020f8f04.h"
 #include "ov001/code_0215ae1c.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 
 void UpdateTrainingState(void) {
     s32 value;

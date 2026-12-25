@@ -2,7 +2,6 @@
 #include "touch_panel_calibration_and_sampling.h"
 #include "code_02065194.h"
 #include "code_020652a4.h"
-#include "code_020867a8.h"
 #include "code_02087670.h"
 #include "code_020879f4.h"
 

@@ -1,9 +1,13 @@
 #pragma once
 
-#include "types.h"
+#include "main/code_020c8af0.h"
 
-struct ProfileId;
-struct UnlockEntry;
+struct UnlockEntry {
+    /* 0 */ struct ProfileId mSenderId;
+    /* 8 */ u8 mSenderMac[0x6];
+    /* e */ s8 mSource;
+    /* f */ s8 mItemIndex;
+};
 
 s32 GetHomeUnlockLevel(void);
 void RaiseHomeUnlockLevel(s32 level);

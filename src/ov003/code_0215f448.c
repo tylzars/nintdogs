@@ -1,6 +1,6 @@
 #include "ov003/code_0215f448.h"
-#include "code_02080f80.h"
 #include "ov003/code_0215b7e4.h"
+#include "main/code_02111ea4.h"
 
 void EnterDogState45(struct DogObject *dog) {
     s32 dogScale;

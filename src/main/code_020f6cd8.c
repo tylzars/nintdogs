@@ -1,8 +1,5 @@
 #include "main/code_020f6cd8.h"
 #include "main/code_020208f4.h"
-#include "code_0209b160.h"
-#include "code_0209be34.h"
-#include "main/code_020ca670.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020e11cc.h"
 #include "main/code_020f8f04.h"
@@ -12,11 +9,9 @@
 #include "main/code_020d5bfc.h"
 #include "main/code_020ece5c.h"
 #include "main/code_020f7694.h"
-#include "main/code_020f83fc.h"
-#include "main/code_020f9db8.h"
 #include "main/data_02131330.h"
+#include "main/code_020d6808.h"
 #include "main/code_020ee564.h"
-#include "main/code_020fadd4.h"
 
 u16 gScriptScoreText[12];
 u16 gScriptTimeText[12];

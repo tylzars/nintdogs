@@ -1,6 +1,5 @@
-#include "main/code_020d154c.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
+#include "code_02006fd8.h"
 #include "code_02065134.h"
 #include "code_02065194.h"
 #include "code_02065508.h"
@@ -8,8 +7,8 @@
 #include "code_02080d64.h"
 #include "code_02080df4.h"
 #include "main/code_020cd01c.h"
-#include "main/code_020cf19c.h"
 #include "main/code_020d0928.h"
+#include "main/code_020d21e4.h"
 #include "reset_interrupts_halt_5.h"
 #include "main/data_021314d4.h"
 

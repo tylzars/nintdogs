@@ -1,13 +1,11 @@
 #include "main/code_0211800c.h"
 #include "animation_lookup.h"
 #include "code_020033f8.h"
-#include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_020786f4.h"
 #include "code_0207e0d0.h"
+#include "code_020a7924.h"
 #include "main/code_020c9180.h"
-#include "main/code_020ca670.h"
-#include "main/code_02117310.h"
 #include "main/code_0211789c.h"
 
 const u32 gMBoxHandleNodeName[4] = {0x646e6168, 0x656c, 0, 0};

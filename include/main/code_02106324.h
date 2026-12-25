@@ -1,6 +1,7 @@
 #pragma once
 
-#include "code_02002e40.h"
+#include "main/code_02107b64.h"
+#include "main/code_021081f0.h"
 
 struct HomeStatus {
     /* 0 */ s16 mUnlockLevel;

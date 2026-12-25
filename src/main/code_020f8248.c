@@ -1,13 +1,8 @@
 #include "main/code_020f8248.h"
-#include "main/code_020ed274.h"
+#include "main/code_020ee564.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020f9db8.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
 
 void InitLiveTestScene(struct LiveTestScene *liveTest) {
     NNSG2dBinaryFileHeader *rects;

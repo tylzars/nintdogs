@@ -2,11 +2,8 @@
 #include "code_020033f8.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02107b64.h"
 #include "ov006/code_02162a30.h"
 #include "ov006/code_02162b8c.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ee564.h"
 
 struct SceneHandlers gFightSceneHandlers = {0,

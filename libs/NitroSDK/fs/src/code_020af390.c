@@ -10,7 +10,6 @@
 #include "code_020b1bec.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020b0180.h"
-#include "main/code_020ca670.h"
 #include "sin_cos_table.h"
 #include "itcm/code_01ffe698.h"
 

@@ -1,72 +1,40 @@
 #pragma once
 
-#include "code_02002e40.h"
-#include "touch_panel_calibration_and_sampling.h"
-#include "real_time_clock_requests.h"
+#include "types.h"
+
+struct NNSFndLink;
 
 #define KEY_STREAM_SEEK_START 0
 #define KEY_STREAM_SEEK_CURRENT 1
 #define KEY_STREAM_SEEK_HIGHEST_WRITTEN 2
 
-struct DebugMonitorParams {
-    /* 0 */ u16 mGroupId;
-    /* 2 */ u16 mUnk_02;
-};
-
-struct OamEntry {
-    union {
-        /* 0 */ u32 mAttr01;
-        struct {
-            /* 0 */ u16 mUnk_00;
-            /* 2 */ u16 mUnk_02;
-        };
-        struct {
-            /* 0 */ u32 mY : 8;
-            /* 1 */ u32 mUnk_01 : 8;
-            /* 2 */ u32 mX : 9;
-            /* 3 */ u32 mUnk_03_2 : 7;
-        };
-    };
-    /* 4 */ u16 mCharAttr;
-    /* 6 */ u16 mAffineParam;
-};
-
-struct SizedTextCanvas {
-    /* 00 */ struct TextCanvas mCanvas;
-    /* 10 */ u32 mCharSize;
-};
-
-struct TaggedPart {
-    /* 0 */ NNSG2dBinaryBlockHeader mHeader;
-    /* 8 */ struct NNSG2dCharacterData mData;
-};
-
-struct HeapGroupTag {
-    /* 0 */ void *mName;
-    /* 4 */ u16 mGroupId;
-    /* 6 */ u16 mUnk_06;
-};
-
-struct Unk0214d670 {
-    /* 00 */ void *mName;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u16 mUnk_18;
-    /* 1a */ u8 pad_1a[0x2];
+struct KeyState {
+    /* 00 */ u16 mPressed;
+    /* 02 */ u16 mDown;
+    /* 04 */ u16 mReleased;
+    /* 06 */ u16 mRepeat;
+    /* 08 */ u16 mRepeatState;
+    /* 0a */ u16 mRepeatFrames;
+    /* 0c */ u16 mRepeatMask;
+    /* 0e */ u16 mRepeatDelay;
+    /* 10 */ u16 mRepeatInterval;
+    /* 12 */ u16 mUnk_12;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u8 pad_16[0x2];
+    /* 18 */ s32 mUnk_18;
     /* 1c */ s32 mUnk_1c;
+    /* 20 */ s32 mRecording;
+    /* 24 */ s32 mReplaying;
 };
 
-struct ClockAndTouch {
-    /* 00 */ struct RTCDate mReadDate;
-    /* 10 */ struct RTCTime mReadTime;
-    /* 1c */ struct RTCDate mDate;
-    /* 2c */ struct RTCTime mTime;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ TPData mTouch;
+struct KeyStream {
+    /* 00 */ u32 mStart;
+    /* 04 */ u32 mEnd;
+    /* 08 */ u32 mPosition;
+    /* 0c */ u32 mHighestWritten;
+    /* 10 */ s32 pad_10[1];
+    /* 14 */ u32 mElementSize;
+    /* 18 */ u16 mKeyMask;
 };
 
 extern struct KeyState gKeyState;

@@ -1,15 +1,10 @@
 #include "code_0209f9c0.h"
 #include "main/code_020d21e4.h"
-#include "main/code_020ed274.h"
 #include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
-#include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020ff0dc.h"
-#include "main/code_020ff1b4.h"
-#include "main/code_02102570.h"
-#include "main/code_02103240.h"
-#include "code_0209ea14.h"
+#include "code_0209f674.h"
+#include "main/code_020ee564.h"
 
 void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     s32 group;

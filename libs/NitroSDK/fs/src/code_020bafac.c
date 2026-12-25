@@ -1,12 +1,14 @@
 #include "code_020bafac.h"
 #include "code_020a54c0.h"
+#include "code_020a60fc.h"
 #include "code_020a7af4.h"
 #include "code_020b9384.h"
-#include "scan_text_random.h"
-#include "code_020b23f4.h"
 #include "code_0208e824.h"
 #include "main/code_02112af0.h"
+#include "main/code_020208f4.h"
 #include "registers.h"
+#include "main/code_020dc7dc.h"
+#include "code_0200615c.h"
 
 #define DOG_CAMERA_IDLE_FRAME_COUNT 0x4b0
 #define DOG_CAMERA_VIEW_FRAME_COUNT 0x4b0

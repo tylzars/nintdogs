@@ -7,6 +7,7 @@
 #include "particle_system.h"
 #include "sin_cos_table.h"
 #include "registers.h"
+#include "code_02080f80.h"
 
 s32 (*gSplPlaneDrawFunctions[2])() = {
     (s32(*)()) SPLUtil_DrawXYPlane,

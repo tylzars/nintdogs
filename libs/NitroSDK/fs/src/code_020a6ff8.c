@@ -1,12 +1,13 @@
 #include "code_020a6ff8.h"
-#include "code_02089c24.h"
+#include "code_020681f8.h"
 #include "code_020a5ee4.h"
+#include "code_020a60fc.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c9180.h"
-#include "main/code_020ca670.h"
 #include "main/code_02111ea4.h"
 #include "main/code_02112af0.h"
 #include "main/data_0212c05c.h"
+#include "main/code_020dc7dc.h"
 
 #define ITEM_FREE_FRAMES_MAX 0xea60
 #define ITEM_CONTACT_FRAMES 0x32

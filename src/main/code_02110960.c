@@ -2,9 +2,9 @@
 #include "animation_lookup.h"
 #include "code_020033f8.h"
 #include "code_020a7924.h"
-#include "main/code_020ca670.h"
 #include "main/code_0210f74c.h"
 #include "main/code_0211078c.h"
+#include "main/code_020c9720.h"
 
 const u8 gHeliPrANodeName[16] = "Heli_pr_a";
 const u8 gHeliPrBNodeName[16] = "Heli_pr_b";

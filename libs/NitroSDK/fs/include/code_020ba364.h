@@ -1,11 +1,7 @@
 #pragma once
 
-#include "types.h"
+#include "code_020b2a54.h"
 
-struct CameraPathData;
-struct CameraPathKey;
-struct CameraPath;
-struct CameraView;
 struct FieldCamera;
 
 #define CAMERA_PATH_STEP 0
@@ -13,6 +9,26 @@ struct FieldCamera;
 #define CAMERA_PATH_HERMITE 2
 #define CAMERA_PATH_BSPLINE 3
 #define CAMERA_PATH_CATMULL_ROM 4
+
+struct CameraPath {
+    /* 00 */ struct CameraPathData *mData;
+    /* 04 */ s32 mKeyFrames;
+    /* 08 */ s32 mKeyIndex;
+    /* 0c */ s32 mInterpolation;
+    /* 10 */ struct CameraView mView;
+    /* 38 */ struct CameraPathData *mFirstData;
+};
+
+struct CameraPathKey {
+    /* 00 */ struct CameraView mView;
+    /* 28 */ s32 mFrameCount;
+};
+
+struct CameraPathData {
+    /* 00 */ s32 mKeyCount;
+    /* 04 */ u8 pad_04[0x1c];
+    /* 20 */ struct CameraPathKey mKeys[1];
+};
 
 BOOL InsertCameraPathKeyAfter(struct CameraPathData *path, s32 index, struct CameraPathKey *key, s32 limit);
 BOOL RemoveCameraPathKey(struct CameraPathData *path, s32 index);

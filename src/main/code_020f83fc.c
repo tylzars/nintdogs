@@ -1,19 +1,13 @@
-#include "main/code_020f83fc.h"
-#include "code_0209b160.h"
 #include "main/code_020ce6d0.h"
-#include "main/code_020ed274.h"
 #include "main/code_020ee564.h"
 #include "main/code_020eeffc.h"
 #include "main/code_020f3ca0.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f9db8.h"
-#include "main/code_020fadd4.h"
-#include "main/code_02102570.h"
 #include "main/code_02104380.h"
 #include "main/code_021049f0.h"
+#include "main/code_020d6808.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
-#include "main/code_020e11cc.h"
 
 void StartDsHoldRound(s32 trick, s32 seconds) {
     struct Console *manager;

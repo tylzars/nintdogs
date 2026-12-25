@@ -1,6 +1,6 @@
 #include "main/code_020c8354.h"
 #include "code_020033f8.h"
-#include "code_020142a4.h"
+#include "main/code_020208f4.h"
 #include "code_0205ece8.h"
 #include "code_02061db0.h"
 #include "code_02073dc4.h"
@@ -11,10 +11,9 @@
 #include "code_02087e70.h"
 #include "code_02087f84.h"
 #include "frame_heap_create_allocate_and_free.h"
-#include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
 #include "main/data_021304b0.h"
 #include "code_02087034.h"
+#include "code_020a7924.h"
 #include "code_0207c208.h"
 
 char *gItemArcMountNames[4] = {"IF0", "IF1", "IF2", "IF3"};

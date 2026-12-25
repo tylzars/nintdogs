@@ -1,12 +1,10 @@
-#include "code_020142a4.h"
 #include "code_02085d7c.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020fc67c.h"
 #include "main/code_020fda08.h"
-#include "main/code_02102570.h"
 #include "main/code_02102e30.h"
 #include "main/data_02146408.h"
+#include "main/code_020ee564.h"
 
 s32 gIsKeyPairSearching = TRUE;
 u16 gKeyPairSecondChar;

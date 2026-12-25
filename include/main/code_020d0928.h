@@ -1,8 +1,48 @@
 #pragma once
 
 #include "code_02071e20.h"
+#include "main/code_020d154c.h"
 
-struct SaveData;
+struct SaveEntry {
+    /* 00 */ s32 mOffset;
+    /* 04 */ void *mData;
+    /* 08 */ void *mMirrorData;
+    /* 0c */ s32 mSize;
+    /* 10 */ s32 mHasChecksum;
+};
+
+struct SaveData {
+    /* 0000 */ s32 mQueueBusy;
+    /* 0004 */ s16 mQueueIndex;
+    /* 0006 */ s16 mQueueCount;
+    /* 0008 */ s16 mQueueState;
+    /* 000a */ u8 pad_0a[0x2];
+    /* 000c */ struct SaveEntry mQueue[0x100];
+    union {
+        /* 140c */ struct SaveArea mRegistryBlock;
+        struct {
+            /* 140c */ u8 pad_140c[0x10];
+            /* 141c */ struct RegistrySaveData *mMainData;
+        };
+    };
+    union {
+        /* 1424 */ struct SaveArea mFriendBlock;
+        struct {
+            /* 1424 */ u8 pad_1424[0x10];
+            /* 1434 */ struct FriendSaveData *mRecordData;
+        };
+    };
+    /* 143c */ struct SaveArea mDogAndSoundColBlocks[6];
+    union {
+        /* 14cc */ struct SaveArea mVoiceBlock;
+        struct {
+            /* 14cc */ u8 pad_14cc[0x10];
+            /* 14dc */ struct VoiceSaveData *mVoiceData;
+        };
+    };
+    /* 14e4 */ struct SaveArea mHotelDogBlocks[5];
+    /* 155c */ struct SaveArea mHotelSoundColBlocks[4];
+};
 
 extern BOOL gSaveCardOk;
 extern void *gSaveHeap;

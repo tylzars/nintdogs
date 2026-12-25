@@ -1,10 +1,9 @@
 #include "code_020bd278.h"
 #include "main/code_020208f4.h"
 #include "code_02067ef8.h"
-#include "code_020a54c0.h"
 #include "code_020b23f4.h"
-#include "code_020b2a54.h"
 #include "code_020ba0b0.h"
+#include "code_020bd3bc.h"
 
 s32 gAgilityFollowBlendBase = 0x52;
 s32 gAgilityFollowBlendPerSpeed = 0x19a;

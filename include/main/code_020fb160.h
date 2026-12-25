@@ -1,6 +1,11 @@
 #pragma once
 
-struct CountNumberPanel;
+#include "types.h"
+
+struct CountNumberPanel {
+    /* 0 */ s32 mShownNumber;
+    /* 4 */ s32 mZeroFrames;
+};
 
 extern struct PanelHandlers gCountNumberPanelHandlers;
 

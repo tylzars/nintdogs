@@ -1,5 +1,4 @@
 #include "linked_list_ops.h"
-#include "linked_list_add_remove_and_walk.h"
 
 // Returns the element at position index counted from the start of list, or NULL.
 void *NNS_FndGetNthListObject(NNSFndList *list, u16 index) {

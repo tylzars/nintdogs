@@ -1,5 +1,5 @@
 #include "ov003/code_0215e80c.h"
-#include "code_02080f80.h"
+#include "main/code_02111ea4.h"
 
 void EnterDogState51(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4d;

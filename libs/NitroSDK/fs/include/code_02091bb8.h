@@ -1,8 +1,22 @@
 #pragma once
 
-#include "code_02090d30.h"
+#include "types.h"
 
 struct DogObject;
+
+struct MusicCueReaction {
+    /* 00 */ s32 mPrevRecency;
+    /* 04 */ s32 mRecency;
+    /* 08 */ s32 mFramesSinceCue;
+    /* 0c */ BOOL mIsCuePending;
+    /* 10 */ s32 mCueDelayTimer;
+    /* 14 */ s32 mPendingCue;
+    /* 18 */ BOOL mIsLongCue;
+};
+
+struct TimeOfDaySeqNos {
+    /* 0 */ u8 mSeqNos[4];
+};
 
 extern const u8 gVariantAmbientSeqArcNos[];
 extern const struct TimeOfDaySeqNos gVariantAmbientSeqNos[];

@@ -4,6 +4,24 @@
 
 struct OamBuffer;
 
+struct DateHour {
+    /* 0 */ s32 mYear;
+    /* 4 */ s32 mMonth;
+    /* 8 */ s32 mDay;
+    /* c */ s32 mHour;
+};
+
+struct DateTime {
+    /* 00 */ struct DateHour mDateHour;
+    /* 10 */ s32 mMinute;
+};
+
+struct ClockState {
+    /* 00 */ struct DateTime mNow;
+    /* 14 */ struct DateTime mPrev;
+    /* 28 */ s32 mChanged;
+};
+
 extern struct Console *gConsole;
 
 s32 UpdateConsoleAfterTransfer(void);
