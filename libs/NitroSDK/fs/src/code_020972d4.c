@@ -43,7 +43,7 @@ s32 data_02154a08;
 s16 *data_02154a04;
 s32 data_02154a0c;
 MICAutoParam data_02154a14;
-struct Unk02154a30 data_02154a30;
+struct MicSampleBlock data_02154a30;
 s32 data_02154a10;
 
 MICAutoParam *func_02097654(s16 *a0, s32 a1) {
@@ -58,9 +58,9 @@ MICAutoParam *func_02097654(s16 *a0, s32 a1) {
     data_02154a14.mLoopEnable = 1;
     data_02154a14.mFullCallback = 0;
     data_02154a0c = 1;
-    data_02154a30.mUnk_00 = 0;
-    data_02154a30.mUnk_04 = 0;
-    data_02154a30.mUnk_02 = 0;
+    data_02154a30.mSampleCount = 0;
+    data_02154a30.mPeak = 0;
+    data_02154a30.mPeakIndex = 0;
     data_02154a08 = 0;
     return &data_02154a14;
 }
@@ -106,7 +106,7 @@ void func_02097508(void) {
     data_02154a00 = 0x1f;
 }
 
-struct Unk02154a30 *func_02097334(void) {
+struct MicSampleBlock *func_02097334(void) {
     s16 *v2;
     s32 v1;
     s32 v3;
@@ -119,10 +119,10 @@ struct Unk02154a30 *func_02097334(void) {
     if (data_02154a00 != 0) {
         if (data_0213d1a0 != 0) {
             b0 = 0;
-            MIi_CpuClear16(b0, data_02154a30.mUnk_06, 0x10a);
-            data_02154a30.mUnk_00 = 0x85;
-            data_02154a30.mUnk_02 = 0;
-            data_02154a30.mUnk_04 = 0;
+            MIi_CpuClear16(b0, data_02154a30.mSamples, 0x10a);
+            data_02154a30.mSampleCount = 0x85;
+            data_02154a30.mPeakIndex = 0;
+            data_02154a30.mPeak = 0;
             data_0213d1a0 = 0;
         }
         if (data_02154a00 != 0xff) {
@@ -133,7 +133,7 @@ struct Unk02154a30 *func_02097334(void) {
         v1 = 0;
         v3 = 0;
         v4 = 0;
-        v5 = data_02154a30.mUnk_06;
+        v5 = data_02154a30.mSamples;
         DC_InvalidateRange((void *) ((u32) data_02154a04 & ~0x1f), 0x20);
         while (data_02154a04 != v2 && v4 < 0x1f4) {
             v7 = *data_02154a04;
@@ -158,11 +158,11 @@ struct Unk02154a30 *func_02097334(void) {
         if (data_02154a04 != v2) {
             data_02154a04 = v2;
         }
-        data_02154a30.mUnk_04 = v1;
-        data_02154a30.mUnk_02 = v3;
-        data_02154a30.mUnk_00 = v4;
+        data_02154a30.mPeak = v1;
+        data_02154a30.mPeakIndex = v3;
+        data_02154a30.mSampleCount = v4;
     } else {
-        data_02154a30.mUnk_00 = 0;
+        data_02154a30.mSampleCount = 0;
     }
     if (data_02154a08 != 0) {
         data_02154a08--;
@@ -170,7 +170,7 @@ struct Unk02154a30 *func_02097334(void) {
     return &data_02154a30;
 }
 
-struct Unk02154a30 *func_02097328(void) {
+struct MicSampleBlock *func_02097328(void) {
     return &data_02154a30;
 }
 

@@ -32,12 +32,12 @@
 #include "sound_archive_open_and_lookup.h"
 #include "data_0212941c.h"
 
-const u8 data_0212bae4[8] = {0x53, 0x54, 0x57, 0x58, 0x55, 0x56, 0x55, 0x55};
+const u8 gVariantAmbientSeqArcNos[8] = {0x53, 0x54, 0x57, 0x58, 0x55, 0x56, 0x55, 0x55};
 
-const struct TimeOfDaySeqNos data_0212baec[8] = {
+const struct TimeOfDaySeqNos gVariantAmbientSeqNos[8] = {
     {{0x70, 0x70, 0x71, 0x71}}, {{0x72, 0x72, 0x73, 0x73}}, {{0x7a, 0x7a, 0x7b, 0x7b}}, {{0x76, 0x76, 0x77, 0x77}},
     {{0x74, 0x74, 0x75, 0x75}}, {{0x78, 0x78, 0x79, 0x79}}, {{0x74, 0x74, 0x75, 0x75}}, {{0x74, 0x74, 0x75, 0x75}}};
-const struct TimeOfDaySeqNos data_0212bb8c[32] = {
+const struct TimeOfDaySeqNos gSummerAmbientSeqNos[32] = {
     {{0x41, 0x42, 0x43, 0x44}}, {{0x45, 0x46, 0x47, 0x48}}, {{0x49, 0x4a, 0x4b, 0x4c}}, {{0x51, 0x52, 0x53, 0x50}},
     {{0x54, 0x55, 0x56, 0x57}}, {{0x58, 0x59, 0x5a, 0x5b}}, {{0x3e, 0x3e, 0x3e, 0x3e}}, {{0x5c, 0x5d, 0x5e, 0x5f}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}},
@@ -46,7 +46,7 @@ const struct TimeOfDaySeqNos data_0212bb8c[32] = {
     {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0x64, 0x65, 0x66, 0x67}}, {{0x64, 0x65, 0x66, 0x67}}, {{0xff, 0xff, 0xff, 0xff}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0x6c, 0x6d, 0x6e, 0x6f}}, {{0xff, 0xff, 0xff, 0xff}}, {{0x60, 0x61, 0x62, 0x63}}};
-const struct TimeOfDaySeqNos data_0212bc0c[32] = {
+const struct TimeOfDaySeqNos gSpringAmbientSeqNos[32] = {
     {{0x41, 0x42, 0x43, 0x44}}, {{0x45, 0x46, 0x47, 0x48}}, {{0x49, 0x4a, 0x4b, 0x4c}}, {{0x4d, 0x4e, 0x4f, 0x50}},
     {{0x54, 0x55, 0x56, 0x57}}, {{0x58, 0x59, 0x5a, 0x5b}}, {{0x3e, 0x3e, 0x3e, 0x3e}}, {{0x5c, 0x5d, 0x5e, 0x5f}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}},
@@ -55,7 +55,7 @@ const struct TimeOfDaySeqNos data_0212bc0c[32] = {
     {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0x64, 0x65, 0x66, 0x67}}, {{0x64, 0x65, 0x66, 0x67}}, {{0xff, 0xff, 0xff, 0xff}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0x6c, 0x6d, 0x6e, 0x6f}}, {{0xff, 0xff, 0xff, 0xff}}, {{0x60, 0x61, 0x62, 0x63}}};
-const struct TimeOfDaySeqNos data_0212bb0c[32] = {
+const struct TimeOfDaySeqNos gWinterAmbientSeqNos[32] = {
     {{0x41, 0x42, 0x43, 0x44}}, {{0x45, 0x46, 0x47, 0x48}}, {{0x49, 0x4a, 0x4b, 0x4c}}, {{0x4d, 0x4e, 0x4f, 0x50}},
     {{0x54, 0x55, 0x56, 0x57}}, {{0x58, 0x59, 0x5a, 0x5b}}, {{0x3e, 0x3e, 0x3e, 0x3e}}, {{0x5c, 0x5d, 0x5e, 0x5f}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}},
@@ -64,7 +64,7 @@ const struct TimeOfDaySeqNos data_0212bb0c[32] = {
     {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0x64, 0x65, 0x66, 0x67}}, {{0x64, 0x65, 0x66, 0x67}}, {{0xff, 0xff, 0xff, 0xff}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0x6c, 0x6d, 0x6e, 0x6f}}, {{0xff, 0xff, 0xff, 0xff}}, {{0x60, 0x61, 0x62, 0x63}}};
-const struct TimeOfDaySeqNos data_0212bc8c[32] = {
+const struct TimeOfDaySeqNos gAutumnAmbientSeqNos[32] = {
     {{0x41, 0x42, 0x43, 0x44}}, {{0x45, 0x46, 0x47, 0x48}}, {{0x49, 0x4a, 0x4b, 0x4c}}, {{0x4d, 0x4e, 0x4f, 0x50}},
     {{0x54, 0x55, 0x56, 0x57}}, {{0x58, 0x59, 0x5a, 0x5b}}, {{0x3e, 0x3e, 0x3e, 0x3e}}, {{0x5c, 0x5d, 0x5e, 0x5f}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}}, {{0xff, 0xff, 0xff, 0xff}},
@@ -74,195 +74,195 @@ const struct TimeOfDaySeqNos data_0212bc8c[32] = {
     {{0xff, 0xff, 0xff, 0xff}}, {{0x64, 0x65, 0x66, 0x67}}, {{0x64, 0x65, 0x66, 0x67}}, {{0xff, 0xff, 0xff, 0xff}},
     {{0xff, 0xff, 0xff, 0xff}}, {{0x6c, 0x6d, 0x6e, 0x6f}}, {{0xff, 0xff, 0xff, 0xff}}, {{0x60, 0x61, 0x62, 0x63}}};
 
-struct MusicCueReaction data_021545bc;
+struct MusicCueReaction gMusicCueReaction;
 
-void func_02091f0c(void) {
-    struct MusicCueReaction *v1;
-    s32 *v2;
-    s32 v3;
-    s32 *v4;
-    u32 v5;
-    u32 v6;
-    u32 v7;
-    s32 v8;
+void UpdateMusicCueReaction(void) {
+    struct MusicCueReaction *reaction;
+    s32 *level;
+    s32 prevLevel;
+    s32 *frames;
+    u32 shortFrames;
+    u32 middleFrames;
+    u32 longFrames;
+    s32 cueIndex;
 
-    v1 = &data_021545bc;
-    if (v1->mRecency != 0) {
-        v2 = &v1->mRecency;
-        v1->mFramesSinceCue++;
-        v3 = v1->mPrevRecency;
-        v4 = &v1->mFramesSinceCue;
-        switch (v3) {
+    reaction = &gMusicCueReaction;
+    if (reaction->mRecency != 0) {
+        level = &reaction->mRecency;
+        reaction->mFramesSinceCue++;
+        prevLevel = reaction->mPrevRecency;
+        frames = &reaction->mFramesSinceCue;
+        switch (prevLevel) {
             case 0:
-                v5 = *v4;
-                if (v5 > 0x1518 && *v2 != 0) {
-                    *v2 = 0;
-                } else if (v5 > 0x258 && *v2 != 1) {
-                    *v2 = 1;
+                shortFrames = *frames;
+                if (shortFrames > 0x1518 && *level != 0) {
+                    *level = 0;
+                } else if (shortFrames > 0x258 && *level != 1) {
+                    *level = 1;
                 }
                 break;
             case 1:
-                v6 = *v4;
-                if (v6 > 0x1518 && *v2 != 0) {
-                    *v2 = 0;
-                } else if (v6 > 0x4b0 && *v2 != 1) {
-                    *v2 = 1;
+                middleFrames = *frames;
+                if (middleFrames > 0x1518 && *level != 0) {
+                    *level = 0;
+                } else if (middleFrames > 0x4b0 && *level != 1) {
+                    *level = 1;
                 }
                 break;
             case 2:
-                v7 = *v4;
-                if (v7 > 0x1518 && *v2 != 0) {
-                    *v2 = 0;
-                } else if (v7 > 0x708 && *v2 != 1) {
-                    *v2 = 1;
+                longFrames = *frames;
+                if (longFrames > 0x1518 && *level != 0) {
+                    *level = 0;
+                } else if (longFrames > 0x708 && *level != 1) {
+                    *level = 1;
                 }
                 break;
         }
     }
-    if (v1->mIsCuePending == 0) {
+    if (reaction->mIsCuePending == 0) {
         return;
     }
-    v1->mCueDelayTimer--;
-    if (v1->mCueDelayTimer > 0) {
+    reaction->mCueDelayTimer--;
+    if (reaction->mCueDelayTimer > 0) {
         return;
     }
-    v8 = v1->mPendingCue - 0x1e;
-    switch (v8) {
+    cueIndex = reaction->mPendingCue - 0x1e;
+    switch (cueIndex) {
         case 1:
-            func_0209295c();
+            RequestAllDogsRandomTempoAction();
             break;
         case 2:
-            func_02091d1c(0x32, 1, v1->mIsLongCue);
+            RequestAllDogsSoundAction(0x32, 1, reaction->mIsLongCue);
             break;
         case 3:
-            func_02091d1c(0x34, 1, v1->mIsLongCue);
+            RequestAllDogsSoundAction(0x34, 1, reaction->mIsLongCue);
             break;
         case 4:
-            func_020928b4();
+            SetAllDogsRandomCueAction();
             break;
         case 6:
-            func_02091d1c(0x22, 1, v1->mIsLongCue);
+            RequestAllDogsSoundAction(0x22, 1, reaction->mIsLongCue);
             break;
     }
-    v1->mIsCuePending = 0;
+    reaction->mIsCuePending = 0;
 }
 
-static inline s32 func_02091e84_inline(void) {
-    s32 v2;
+static inline BOOL CanDogsReactToSound_inline(void) {
+    s32 kind;
 
-    if (func_020969e4() != -0xb) {
-        if (gSoundWork.mUnk_40 == 0 && (v2 = gSoundWork.mScreenSoundKind) != 1 && v2 != 2 &&
-            (v2 = gItemSoundWork.mUnk_06) != 0x3e && v2 != 0x3f) {
-            return 1;
+    if (GetVoiceStatus() != -0xb) {
+        if (gSoundWork.mUnk_40 == 0 && (kind = gSoundWork.mScreenSoundKind) != 1 && kind != 2 &&
+            (kind = gItemSoundWork.mUnk_06) != 0x3e && kind != 0x3f) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02091e84(struct DogObject *a0) {
-    if (func_02091e84_inline() == 0) {
+void RequestDogSoundReaction(struct DogObject *dog) {
+    if (CanDogsReactToSound_inline() == 0) {
         return;
     }
-    func_02029008(a0, 0x4b, 1);
+    func_02029008(dog, 0x4b, 1);
 }
 
-void func_02091e0c(s32 a0) {
-    s16 v1;
-    void *v2;
+void RaiseAllDogsStat(s32 statIndex) {
+    s16 dogIndex;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0) {
-            if (a0 == 2) {
-                func_02027ed0(v2, a0, 0x12c);
-            } else if (a0 == 5) {
-                func_02027f30(v2, a0, 0x2710);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL) {
+            if (statIndex == 2) {
+                func_02027ed0(dog, statIndex, 0x12c);
+            } else if (statIndex == 5) {
+                func_02027f30(dog, statIndex, 0x2710);
             }
         }
     }
 }
 
-void func_02091d1c(s32 a0, s32 a1, s32 a2) {
-    void *v7;
-    s16 v6;
-    s16 v5;
+void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, s32 setNow) {
+    void *dog;
+    s16 action;
+    s16 dogIndex;
 
-    if (func_02091e84_inline() == 0) {
+    if (CanDogsReactToSound_inline() == 0) {
         return;
     }
-    for (v5 = 0; v5 < 3; v5++) {
-        v7 = GetDogObject(v5);
-        if (v7 != 0 && GetDogSoundEmitter(v7)->mUnk_26 < 5) {
-            v6 = a0 + 0xcu;
-            if (a2 != 0) {
-                func_02028ec4(v7, v6, a1);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+            action = actionOffset + 0xcu;
+            if (setNow != 0) {
+                func_02028ec4(dog, action, variant);
             } else {
-                func_02029008(v7, v6, a1);
+                func_02029008(dog, action, variant);
             }
         }
     }
 }
 
 void func_02091ce4(void) {
-    s16 v1;
-    void *v2;
+    s16 dogIndex;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0) {
-            func_02027694(v2);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL) {
+            func_02027694(dog);
         }
     }
 }
 
-s32 func_02091c0c(s32 a0) {
-    s32 v1;
-    struct RTCDate *v2;
-    const struct TimeOfDaySeqNos *v3;
-    s32 v4;
+s32 GetAmbientSeqNo(s32 column) {
+    s32 areaId;
+    struct RTCDate *date;
+    const struct TimeOfDaySeqNos *row;
+    s32 month;
 
-    v2 = &data_0214d750->mUnk_1c;
-    v1 = gSoundWork.mAreaId;
-    if (v1 == 0x18) {
-        v3 = &data_0212baec[GetAmbientVariant()];
+    date = &data_0214d750->mUnk_1c;
+    areaId = gSoundWork.mAreaId;
+    if (areaId == 0x18) {
+        row = &gVariantAmbientSeqNos[GetAmbientVariant()];
     } else {
-        v4 = v2->mMonth;
-        switch (v4) {
+        month = date->mMonth;
+        switch (month) {
             case 3:
             case 4:
             case 5:
-                v3 = &data_0212bc0c[v1];
+                row = &gSpringAmbientSeqNos[areaId];
                 break;
             case 6:
             case 7:
             case 8:
-                v3 = &data_0212bb8c[v1];
+                row = &gSummerAmbientSeqNos[areaId];
                 break;
             case 9:
             case 0xa:
             case 0xb:
-                v3 = &data_0212bc8c[v1];
+                row = &gAutumnAmbientSeqNos[areaId];
                 break;
             case 1:
             case 2:
             case 0xc:
-                v3 = &data_0212bb0c[v1];
+                row = &gWinterAmbientSeqNos[areaId];
                 break;
             case 0:
             default:
-                v3 = &data_0212bc0c[v1];
+                row = &gSpringAmbientSeqNos[areaId];
                 break;
         }
     }
-    return v3->mSeqNos[a0];
+    return row->mSeqNos[column];
 }
 
-s32 func_02091bb8(void) {
-    s32 v1;
+s32 GetAmbientSeqArcNo(void) {
+    s32 areaId;
 
-    v1 = gSoundWork.mAreaId;
-    if (v1 != 0x18) {
-        return data_02129424[v1].mUnk_02;
+    areaId = gSoundWork.mAreaId;
+    if (areaId != 0x18) {
+        return data_02129424[areaId].mUnk_02;
     }
-    return data_0212bae4[GetAmbientVariant()];
+    return gVariantAmbientSeqArcNos[GetAmbientVariant()];
 }

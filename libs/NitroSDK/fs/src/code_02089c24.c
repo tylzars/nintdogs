@@ -186,7 +186,7 @@ void UpdateRecordSound(void) {
                 if (gItemSoundWork.mRecordKind == 0x5a) {
                     UpdateMusicDogNotes();
                 } else {
-                    func_020920d4(&beatWork->mUnk_00, &beatWork->mUnk_12);
+                    ReactDogsToMusicCue(&beatWork->mUnk_00, &beatWork->mUnk_12);
                 }
             }
             if (gItemSoundWork.mRecordKind == 0x64) {
@@ -694,7 +694,7 @@ s32 PlayItemSound(struct SoundEmitter *emitter, s32 soundIndex) {
     s32 slot;
     u16 slotBit;
 
-    if (func_020969e4() != -0xb && IsKeepButtonSoundPlaying() == 0) {
+    if (GetVoiceStatus() != -0xb && IsKeepButtonSoundPlaying() == 0) {
         for (i = 0; i < emitter->mPlayerCount; i++) {
             if (emitter->mPlayers[i] != NULL && soundIndex == emitter->mSoundIndices[i]) {
                 return -1;
@@ -731,14 +731,14 @@ s32 PlayItemSoundValue(struct SoundEmitter *emitter, s32 soundIndex, s32 value) 
 }
 
 s32 PlayItemSoundAt(struct SoundEmitter *emitter, s32 soundIndex, Vec3 *pos) {
-    if (func_020969e4() == -0xb) {
+    if (GetVoiceStatus() == -0xb) {
         return -1;
     }
     return PlaySoundAt(emitter->mSeqArcNos[0], soundIndex, pos);
 }
 
 s32 PlayItemSoundValueAt(struct SoundEmitter *emitter, s32 soundIndex, s32 value, Vec3 *pos) {
-    if (func_020969e4() == -0xb) {
+    if (GetVoiceStatus() == -0xb) {
         return -1;
     }
     return StartSoundByValueAt(&gItemSoundWork.mPosPlayer, emitter->mSeqArcNos[0], soundIndex, value, pos);
@@ -749,7 +749,7 @@ s32 PlayItemSoundVariableAt(struct SoundEmitter *emitter, s16 variable, Vec3 *po
     void *handle;
 
     result = 0;
-    if (func_020969e4() != -0xb) {
+    if (GetVoiceStatus() != -0xb) {
         handle = &gItemSoundWork.mVariablePosPlayer;
         result = gSoundWork.mAreaId == 0x1f ? StartSoundAt(handle, emitter->mSeqArcNos[0], 9, pos)
                                             : StartSoundAt(handle, emitter->mSeqArcNos[0], 8, pos);
@@ -762,7 +762,7 @@ s32 PlayItemSoundLoopVariable(struct SoundEmitter *emitter, s16 variable, s32 va
     s32 slot;
 
     slot = -1;
-    if (func_020969e4() != -0xb && (slot = PlayItemSoundLoopValue(emitter, 7, value)) != -1) {
+    if (GetVoiceStatus() != -0xb && (slot = PlayItemSoundLoopValue(emitter, 7, value)) != -1) {
         NNS_SndPlayerWriteVariable(&emitter->mPlayers[slot], 0, variable);
     }
     return slot;
@@ -1172,7 +1172,7 @@ void SetPianoInstrument(s32 instrument) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && func_02035250(dog) == 0 && func_02027050(dog) == 0) {
-            func_02091e84(dog);
+            RequestDogSoundReaction(dog);
         }
     }
 }
@@ -1324,7 +1324,7 @@ s32 PlayDogSound(struct DogSoundEmitter *emitter, s32 soundIndex) {
     s16 i;
     u16 slotBit;
 
-    if (func_020969e4() != -0xb) {
+    if (GetVoiceStatus() != -0xb) {
         slot = 0xff;
         for (i = 0; i < emitter->mUnk_00; i++) {
             if (emitter->mUnk_18[i] != NULL && soundIndex == emitter->mUnk_12[i]) {
@@ -1364,7 +1364,7 @@ s32 PlayDogSoundLoop(struct DogSoundEmitter *emitter, s32 soundIndex) {
     u16 slotBit;
     s32 slot;
 
-    if (func_020969e4() != -0xb) {
+    if (GetVoiceStatus() != -0xb) {
         for (i = 0; i < emitter->mUnk_00; i++) {
             slotBit = 1 << i;
             if ((emitter->mUnk_04 & slotBit) != 0 && soundIndex == emitter->mUnk_12[i] && emitter->mUnk_18[i] != NULL) {
@@ -1467,7 +1467,7 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
     nearDistance = data_02129424[gSoundWork.mAreaId].mUnk_04;
     farDistance = data_02129424[gSoundWork.mAreaId].mUnk_05;
     hasDistance = 0;
-    state = func_020969e4();
+    state = GetVoiceStatus();
     if (pos) {
         emitter->mUnk_44 = *pos;
     }

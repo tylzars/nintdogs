@@ -94,7 +94,7 @@ struct Unk0204474c *gDogTrickPattern;
 struct TuneRecorder gTuneRecorder;
 
 void RequestRecordDogAction(void) {
-    func_02091d1c(0x4f, 2, 0);
+    RequestAllDogsSoundAction(0x4f, 2, 0);
 }
 
 void RequestDogNoteEvent(struct DogObject *dog, s32 note) {
@@ -265,7 +265,7 @@ void RecordTuneNote(s32 note, s32 dog) {
         recorder->mIsRecording = 0;
         recorder->mPrevDogIndex = -1;
     }
-    if (recorder->mIsRecording == 0 && func_020969e4() != -0xb) {
+    if (recorder->mIsRecording == 0 && GetVoiceStatus() != -0xb) {
         ClearTuneRecording();
         startedRecorder = &gTuneRecorder;
         startedRecorder->mIsRecording = 1;

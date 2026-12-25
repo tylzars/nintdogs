@@ -421,7 +421,7 @@ s32 PlayCommonSound(s32 index) {
     if (index == func_02070c3c(&gCommonSoundHandle)) {
         return -1;
     }
-    if (func_020969e4() != -0xb) {
+    if (GetVoiceStatus() != -0xb) {
         NNS_SndArcPlayerStartSeqArc(&gCommonSoundHandle, SEQ_ARC_COMMON, index);
     }
     return 0;
@@ -967,7 +967,7 @@ BOOL PlayDragSound(s32 length, s32 touchX) {
 void SetupAmbient(s32 areaId, s32 a1) {
     struct AmbientSound *ambient;
 
-    if (func_02091bb8() == 0xff) {
+    if (GetAmbientSeqArcNo() == 0xff) {
         return;
     }
     ambient = &gAmbientSound;
@@ -1006,7 +1006,7 @@ void PlayAmbient(s32 timeOfDay, s32 variant) {
     ambient->mTimeOfDay = timeOfDay;
     ambient->mVariant = variant;
     if (status != -1) {
-        seqNo = func_02091c0c(timeOfDay);
+        seqNo = GetAmbientSeqNo(timeOfDay);
         handle = &ambient->mHandle;
         if (ambient->mHandle != NULL && seqNo != func_02070c84(handle)) {
             func_02070f88(handle, gAmbientFadeFrames);
@@ -1097,7 +1097,7 @@ void UpdateAmbient(void) {
             index = func_02070c3c(watched);
             if ((index == 1 || (u32) (index - 0x28) <= 1) &&
                 (ambient->mWatchFrames = ambient->mWatchFrames + 1) > 0x3c) {
-                func_02091d1c(0x35, 1, 0);
+                RequestAllDogsSoundAction(0x35, 1, 0);
                 ambient->mIsLongEffectWatched = FALSE;
                 ambient->mWatchFrames = 0;
                 ambient->mWatchedHandle = NULL;
@@ -1153,7 +1153,7 @@ s32 PlayAmbientEffect(s32 index) {
     u16 slotBit;
     u32 random;
 
-    if (func_020969e4() != -0xb && gSoundWork.mIsMuted == 0) {
+    if (GetVoiceStatus() != -0xb && gSoundWork.mIsMuted == 0) {
         ambient = &gAmbientSound;
         for (slot = 0; slot < 2; slot++) {
             slotBit = 1 << slot;
@@ -1166,7 +1166,7 @@ s32 PlayAmbientEffect(s32 index) {
     l1:
         if (slot != -1 && ambient->mHandle != NULL) {
             handle = &ambient->mEffectHandles[slot];
-            NNS_SndArcPlayerStartSeqArc(handle, func_02091bb8(), index);
+            NNS_SndArcPlayerStartSeqArc(handle, GetAmbientSeqArcNo(), index);
             if (index < 0x3c) {
                 random = OS_GetTick();
                 switch (index) {

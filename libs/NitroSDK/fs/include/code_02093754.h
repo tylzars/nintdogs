@@ -3,17 +3,17 @@
 #include "types.h"
 #include "code_0209295c.h"
 
-struct Unk02093bc4;
+struct VoicePattern;
 
-struct Unk02093bc4 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04[48];
-    /* 64 */ u16 mUnk_64[48];
-    /* c4 */ struct Unk02092a38C mUnk_c4[30];
+struct VoicePattern {
+    /* 00 */ u16 mSampleCount;
+    /* 02 */ u16 mVersion;
+    /* 04 */ u16 mUpperEnvelope[48];
+    /* 64 */ u16 mLowerEnvelope[48];
+    /* c4 */ struct VoiceBandFrame mBandLevels[30];
 };
 
-void func_02093754();
-s32 func_02093760(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1, s32 *a2);
-s32 func_02093b94(struct Unk021545d8 *a0, struct Unk021545d8 *a1);
-s32 func_02093bc4(struct Unk02093bc4 *a0, s16 *a1, s32 a2);
+void ComputeVoiceBandLevelsWrapper();
+s32 CompareVoiceEnvelopes(struct VoicePattern *input, struct VoicePattern *entry, s32 *bestShift);
+s32 ScoreVoiceEnvelope(struct VoiceEntry *input, struct VoiceEntry *entry);
+BOOL ComputeVoiceEnvelope(struct VoicePattern *pattern, s16 *samples, s32 sampleCount);

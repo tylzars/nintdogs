@@ -20,7 +20,7 @@ struct DogBreedInfo;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
 struct Unk02158ac4;
-struct Unk021549e4;
+struct MicBlowResult;
 
 struct KennelDogEntry {
     /* 0 */ s32 pad_00[1];
@@ -55,7 +55,7 @@ struct Unk02158ac4 {
     /* 04 */ s32 mLastResult;
     /* 08 */ s16 mResultSlot;
     /* 0a */ s16 mInputTimer;
-    /* 0c */ struct Unk021549e4 *mUnk_0c;
+    /* 0c */ struct MicBlowResult *mUnk_0c;
     /* 10 */ s32 mUnk_10;
 };
 

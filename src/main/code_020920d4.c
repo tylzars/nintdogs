@@ -20,219 +20,219 @@
 #include "code_02089c24.h"
 #include "code_020a54c0.h"
 
-static inline void func_020920d4_inline2(s32 a0) {
-    s16 v1;
-    void *v2;
+static inline void RequestAllDogsEvent_inline(s32 eventKind) {
+    s16 dogIndex;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0) {
-            RequestDogEvent(v2, a0);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL) {
+            RequestDogEvent(dog, eventKind);
         }
     }
 }
 
-static inline void func_020920d4_inline3(void) {
-    s16 v1;
-    void *v2;
-    Vec3 b0;
+static inline void RequestAllDogsCameraEvent_inline(void) {
+    s16 dogIndex;
+    void *dog;
+    Vec3 cameraPos;
 
-    b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0) {
-            RequestDogEvent(v2, 4);
-            SetDogEventPos(v2, &b0);
+    cameraPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL) {
+            RequestDogEvent(dog, 4);
+            SetDogEventPos(dog, &cameraPos);
         }
     }
 }
 
-static inline void func_020920d4_inline4(s32 a0, s32 a1) {
-    s16 v1;
-    void *v2;
+static inline void RequestAllDogsAction_inline(s32 action, s32 variant) {
+    s16 dogIndex;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0) {
-            func_02029008(v2, a0, a1);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL) {
+            func_02029008(dog, action, variant);
         }
     }
 }
 
-static inline void func_020920d4_inline5(s32 a0) {
-    s16 v1;
-    void *v2;
+static inline void RequestFirstDogAction_inline(s32 action) {
+    s16 dogIndex;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0) {
-            func_02029008(v2, a0, 1);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL) {
+            func_02029008(dog, action, 1);
             return;
         }
     }
 }
 
-static inline void func_020920d4_inline6(s32 a0) {
-    s16 v1;
-    void *v2;
+static inline void AddAllDogsDriftStat_inline(s32 statIndex) {
+    s16 dogIndex;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = GetDogObject(v1);
-        if (v2 != 0 && GetDogSoundEmitter(v2)->mUnk_26 < 5) {
-            func_0202801c(v2, a0, 1);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+            func_0202801c(dog, statIndex, 1);
         }
     }
 }
 
-static inline void func_020920d4_inline7(void *a0, s32 a1) {
-    struct MusicCueReaction *v1 = a0;
+static inline void ReactByCueRecency_inline(void *state, s32 level) {
+    struct MusicCueReaction *reaction = state;
 
-    switch (v1->mRecency) {
+    switch (reaction->mRecency) {
         case 0:
-            func_020920d4_inline2(2);
+            RequestAllDogsEvent_inline(2);
             break;
         case 1:
-            func_020920d4_inline3();
+            RequestAllDogsCameraEvent_inline();
             break;
         case 2:
         default:
-            func_020920d4_inline4(0, 0);
+            RequestAllDogsAction_inline(0, 0);
             break;
     }
-    v1->mPrevRecency = v1->mRecency;
-    v1->mFramesSinceCue = 0;
-    v1->mRecency = a1;
+    reaction->mPrevRecency = reaction->mRecency;
+    reaction->mFramesSinceCue = 0;
+    reaction->mRecency = level;
 }
 
-static inline void func_020920d4_inline8(struct MusicCueReaction *a0, s32 a1, s32 a2, s32 a3) {
-    a0->mIsCuePending = 1;
-    a0->mPendingCue = a1;
-    a0->mIsLongCue = a2;
-    a0->mCueDelayTimer = a3;
+static inline void SetPendingCue_inline(struct MusicCueReaction *reaction, s32 cue, s32 setsAction, s32 delay) {
+    reaction->mIsCuePending = 1;
+    reaction->mPendingCue = cue;
+    reaction->mIsLongCue = setsAction;
+    reaction->mCueDelayTimer = delay;
 }
 
-static inline void func_020920d4_inline9(void *a0, s32 a1) {
-    struct MusicCueReaction *v1 = a0;
+static inline void SetShortDelayCue_inline(void *state, s32 cue) {
+    struct MusicCueReaction *reaction = state;
 
-    if (a1 < 0x1e) {
+    if (cue < 0x1e) {
         return;
     }
-    if (a1 > 0x24) {
+    if (cue > 0x24) {
         return;
     }
-    func_020920d4_inline8(v1, a1, 0, (0x64 - data_02154350.mUnk_32) >> 1);
+    SetPendingCue_inline(reaction, cue, 0, (0x64 - data_02154350.mUnk_32) >> 1);
 }
 
-static inline void func_020920d4_inline10(void *a0, s32 a1) {
-    struct MusicCueReaction *v1 = a0;
-    enum { func_020920d4_enum } v3;
+static inline void SetLongDelayCue_inline(void *state, s32 cue) {
+    struct MusicCueReaction *reaction = state;
+    enum { func_020920d4_enum } setsAction;
 
-    if (a1 < 0x1e) {
+    if (cue < 0x1e) {
         return;
     }
-    if (a1 > 0x24) {
+    if (cue > 0x24) {
         return;
     }
-    v3 = 1;
-    func_020920d4_inline8(v1, a1, v3, ((0x64 - data_02154350.mUnk_32) * 3) >> 2);
+    setsAction = 1;
+    SetPendingCue_inline(reaction, cue, setsAction, ((0x64 - data_02154350.mUnk_32) * 3) >> 2);
 }
 
-void func_020920d4(struct NNSSndSeqPlayer **a0, s16 *a1) {
-    s32 v2;
-    s32 v3;
-    s32 v21;
+void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
+    s32 prevCue;
+    s32 cue;
+    s32 cueIndex;
 
-    if (*a0 == 0) {
+    if (*cuePlayer == 0) {
         return;
     }
-    if (func_020969e4() == -0xb) {
+    if (GetVoiceStatus() == -0xb) {
         return;
     }
     if (IsItemMusicActive_inline()) {
         return;
     }
-    v2 = *(a1);
-    NNS_SndPlayerReadVariable(a0, 0, a1);
-    v3 = *(a1);
-    if (v3 == v2) {
+    prevCue = *(lastCue);
+    NNS_SndPlayerReadVariable(cuePlayer, 0, lastCue);
+    cue = *(lastCue);
+    if (cue == prevCue) {
         return;
     }
-    if (v3 <= 0) {
+    if (cue <= 0) {
         return;
     }
-    if (v3 < 1 || v3 >= 6) {
-        if (v3 < 0xa) {
+    if (cue < 1 || cue >= 6) {
+        if (cue < 0xa) {
             return;
         }
-        if (v3 >= 0x25) {
+        if (cue >= 0x25) {
             return;
         }
     }
-    switch (v3) {
+    switch (cue) {
         case 1:
-            func_020920d4_inline7(&data_021545bc, 2);
+            ReactByCueRecency_inline(&gMusicCueReaction, 2);
             return;
         case 2:
-            func_020920d4_inline2(2);
+            RequestAllDogsEvent_inline(2);
             return;
         case 3:
-            func_020920d4_inline3();
+            RequestAllDogsCameraEvent_inline();
             return;
         case 4:
-            func_020920d4_inline4(0, 0);
+            RequestAllDogsAction_inline(0, 0);
             return;
     }
     if (data_02154350.mUnk_36 != 0) {
         return;
     }
-    v21 = v3 - 0xa;
-    switch (v21) {
+    cueIndex = cue - 0xa;
+    switch (cueIndex) {
         case 0:
-            func_0209281c();
+            RequestAllDogsTempoAction();
             return;
         case 2:
-            func_02091d1c(0x4e, 3, 0);
+            RequestAllDogsSoundAction(0x4e, 3, 0);
             return;
         case 5:
             RequestRecordDogAction();
             return;
         case 6:
-            func_020920d4_inline5(0x47);
+            RequestFirstDogAction_inline(0x47);
             return;
         case 7:
-            func_020920d4_inline5(0x4a);
+            RequestFirstDogAction_inline(0x4a);
             return;
         case 0xa:
-            func_020920d4_inline6(1);
+            AddAllDogsDriftStat_inline(1);
             return;
         case 0xb:
-            func_020920d4_inline6(0);
+            AddAllDogsDriftStat_inline(0);
             return;
         case 0xc:
-            func_020920d4_inline6(2);
+            AddAllDogsDriftStat_inline(2);
             return;
         case 0xd:
-            func_020920d4_inline6(3);
+            AddAllDogsDriftStat_inline(3);
             return;
         case 0xe:
-            func_020920d4_inline6(4);
+            AddAllDogsDriftStat_inline(4);
             return;
         case 0xf:
-            func_02091e0c(2);
+            RaiseAllDogsStat(2);
             return;
         case 0x10:
-            func_02091e0c(5);
+            RaiseAllDogsStat(5);
             return;
         case 0x14:
         case 0x15:
         case 0x16:
         case 0x17:
         case 0x19:
-            func_020920d4_inline9(&data_021545bc, v3);
+            SetShortDelayCue_inline(&gMusicCueReaction, cue);
             return;
         case 0x18:
         case 0x1a:
-            func_020920d4_inline10(&data_021545bc, v3);
+            SetLongDelayCue_inline(&gMusicCueReaction, cue);
             return;
         case 1:
         case 3:

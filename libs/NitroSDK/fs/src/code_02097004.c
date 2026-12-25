@@ -40,23 +40,23 @@ s16 *data_021549dc;
 s32 data_021549d8;
 u8 data_021549f0[16];
 s32 data_021549e0;
-struct Unk021549e4 data_021549e4;
+struct MicBlowResult data_021549e4;
 
-struct Unk021549e4 *func_02097278(void) {
-    struct Unk02154a30 *v1;
+struct MicBlowResult *func_02097278(void) {
+    struct MicSampleBlock *v1;
 
-    data_021549e4.mUnk_00 = 0;
-    data_021549e4.mUnk_04 = 0;
-    data_021549e4.mUnk_08 = 0;
+    data_021549e4.mShortEnded = 0;
+    data_021549e4.mSustained = 0;
+    data_021549e4.mPeak = 0;
     if (func_020972d4() == 0) {
         return &data_021549e4;
     }
     v1 = func_02097328();
-    func_02097004(v1->mUnk_06, v1->mUnk_00, &data_021549e4);
+    func_02097004(v1->mSamples, v1->mSampleCount, &data_021549e4);
     return &data_021549e4;
 }
 
-void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
+void func_02097004(s16 *a0, s32 a1, struct MicBlowResult *a2) {
     s32 v1;
     u8 v2;
     u32 v3;
@@ -66,12 +66,12 @@ void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
     u8 i;
 
     v1 = 0;
-    a2->mUnk_00 = v1;
-    a2->mUnk_04 = v1;
+    a2->mShortEnded = v1;
+    a2->mSustained = v1;
     v2 = 0;
     v3 = 0;
     v5 = 0;
-    a2->mUnk_08 = v1;
+    a2->mPeak = v1;
     for (i = 0; i < 16; i++) {
         data_021549f0[i] = 0;
     }
@@ -113,9 +113,9 @@ void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
     }
     v7 = (u8) (data_021549f0[0] + data_021549f0[1]);
     if (v1 >= 0x5dc0 && v7 < 60 && (v2 <= 10 || v7 >= 25 || v3 >= 13)) {
-        a2->mUnk_0a++;
-        if (a2->mUnk_0a >= 5) {
-            a2->mUnk_04 = 1;
+        a2->mSoundFrames++;
+        if (a2->mSoundFrames >= 5) {
+            a2->mSustained = 1;
         }
         if (data_021549e0 < v1) {
             data_021549e0 = v1;
@@ -123,18 +123,18 @@ void func_02097004(s16 *a0, s32 a1, struct Unk021549e4 *a2) {
         data_021549d8 = 1;
     } else {
         if (data_021549d8 == 0) {
-            if (a2->mUnk_0a > 6 && a2->mUnk_0a < 60 && data_021549e0 >= 0x7530) {
-                a2->mUnk_00 = 1;
+            if (a2->mSoundFrames > 6 && a2->mSoundFrames < 60 && data_021549e0 >= 0x7530) {
+                a2->mShortEnded = 1;
             }
-            a2->mUnk_0a = 0;
+            a2->mSoundFrames = 0;
             data_021549e0 = 0;
         } else {
-            a2->mUnk_0a++;
-            if (a2->mUnk_0a >= 5) {
-                a2->mUnk_04 = 1;
+            a2->mSoundFrames++;
+            if (a2->mSoundFrames >= 5) {
+                a2->mSustained = 1;
             }
         }
         data_021549d8 = 0;
     }
-    a2->mUnk_08 = v1;
+    a2->mPeak = v1;
 }

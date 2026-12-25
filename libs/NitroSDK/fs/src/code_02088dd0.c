@@ -112,7 +112,7 @@ void InitSound(struct Unk0207d42cB **parentHeap) {
     InitItemSound();
     InitTuneRecorder();
     InitMusicBox();
-    func_020927e0();
+    ResetMusicCueReaction();
     func_0207306c(0x1b, work->mHeap);
     SaveHeapLevel_inline(0);
 }
@@ -283,7 +283,7 @@ void UpdateSound(void) {
     work = &gSoundWork;
     UpdateMusic();
     UpdateSounds();
-    func_02091f0c();
+    UpdateMusicCueReaction();
     work->mAnimTrackIndex++;
     if (work->mAnimTrackIndex >= 3) {
         work->mAnimTrackIndex = 0;

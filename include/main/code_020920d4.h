@@ -4,4 +4,4 @@
 
 struct NNSSndSeqPlayer;
 
-void func_020920d4(struct NNSSndSeqPlayer **a0, s16 *a1);
+void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue);

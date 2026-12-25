@@ -265,8 +265,8 @@ s32 func_02099c68(void) {
     if (func_020972d4() == 0) {
         return 0;
     }
-    v1 = data_02154688.mUnk_10;
-    if (v1 > 0x12c && data_02154688.mUnk_14 > v1 * 7 / 0xa && data_02154688.mUnk_18 < (v1 << 3) / 0x64) {
+    v1 = gVoiceBandStats.mTotalSum;
+    if (v1 > 0x12c && gVoiceBandStats.mMidSum > v1 * 7 / 0xa && gVoiceBandStats.mTopMax < (v1 << 3) / 0x64) {
         if (data_021555e8 < 0xffff) {
             data_021555e8++;
         }

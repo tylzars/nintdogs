@@ -35,198 +35,199 @@
 
 #pragma explicit_zero_data off
 
-u32 data_0213d16c = 1;
+u32 gVoiceGroupSize = 1;
 
-NNSFndHeapHandle data_021545e0;
+NNSFndHeapHandle gVoiceHeap;
 
-struct Unk021545d8 *data_021545d8;
+struct VoiceEntry *gVoiceInput;
 s32 data_021545dc;
 
-static inline void func_02094bb8_inline(struct Unk02094bb8 *a0) {
-    s32 v1;
-    s32 v2;
+static inline void ResetVoiceResult_inline(struct VoiceResult *result) {
+    s32 index;
+    s32 zero;
 
-    v1 = 0;
-    v2 = 0;
+    index = 0;
+    zero = 0;
     do {
-        a0->mUnk_00[v1].mUnk_00 = -1;
-        a0->mUnk_00[v1].mUnk_04 = v2;
-        a0->mUnk_00[v1].mUnk_08 = v2;
-        a0->mUnk_00[v1].mUnk_0c = v2;
-        v1++;
-    } while (v1 < 8);
-    a0->mUnk_80 = v2;
-    a0->mUnk_84 = -1;
+        result->mMatches[index].mEntryIndex = -1;
+        result->mMatches[index].mEnvelopeScore = zero;
+        result->mMatches[index].mScore = zero;
+        result->mMatches[index].mRankScore = zero;
+        index++;
+    } while (index < 8);
+    result->mMatchCount = zero;
+    result->mError = -1;
 }
 
-void func_02094d24(void *a0, u32 a1) {
-    data_021545e0 = NNS_FndCreateExpHeapEx(a0, a1, 0);
-    data_021545d8 = NNS_FndAllocFromExpHeapEx(data_021545e0, 0x18, 4);
-    func_0209417c(data_021545d8);
-    data_021545d8->mUnk_14 = NNS_FndAllocFromExpHeapEx(data_021545e0, 0x13c, 4);
+void InitVoiceMatcher(void *buffer, u32 size) {
+    gVoiceHeap = NNS_FndCreateExpHeapEx(buffer, size, 0);
+    gVoiceInput = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0x18, 4);
+    ClearVoiceEntry(gVoiceInput);
+    gVoiceInput->mPattern = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0x13c, 4);
     data_021545dc = 1;
-    func_0209419c();
+    InitBitReversal();
 }
 
-s32 func_02094c90(struct Unk02154664B **a0, u32 a1) {
-    struct Unk02154664B *v1;
-    u32 v2;
+BOOL CreateVoiceDictionary(struct VoiceDictionary **dictionary, u32 entryCount) {
+    struct VoiceDictionary *dict;
+    u32 index;
 
-    if (a0) {
-        v1 = NNS_FndAllocFromExpHeapEx(data_021545e0, a1 * 0x18 + 0x94, 4);
-        v1->mUnk_00 = a1;
-        for (v2 = 0; v2 < a1; v2++) {
-            func_0209417c(&v1->mUnk_94[v2]);
+    if (dictionary) {
+        dict = NNS_FndAllocFromExpHeapEx(gVoiceHeap, entryCount * 0x18 + 0x94, 4);
+        dict->mEntryCount = entryCount;
+        for (index = 0; index < entryCount; index++) {
+            ClearVoiceEntry(&dict->mEntries[index]);
         }
-        v1->mUnk_90 = data_021545d8;
-        v1->mUnk_04 = 0;
-        *a0 = v1;
-        return 1;
+        dict->mInput = gVoiceInput;
+        dict->mScoreMargin = 0;
+        *dictionary = dict;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02094c80(struct Unk02154664B **a0) {
-    if (a0) {
-        *a0 = 0;
+void ClearVoiceDictionaryPointer(struct VoiceDictionary **dictionary) {
+    if (dictionary) {
+        *dictionary = NULL;
     }
 }
 
-void func_02094bf0(struct Unk02154664B **a0, u32 a1) {
-    struct Unk02154664B *v1;
-    struct Unk021545d8 *v2;
-    struct Unk021545d8 *v3;
-    struct Unk021545d8 *v4;
+void CopyInputToVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex) {
+    struct VoiceDictionary *dict;
+    struct VoiceEntry *entries;
+    struct VoiceEntry *input;
+    struct VoiceEntry *entry;
 
-    if (!a0) {
+    if (!dictionary) {
         return;
     }
-    v1 = *a0;
-    if (!v1) {
+    dict = *dictionary;
+    if (!dict) {
         return;
     }
-    if (a1 >= v1->mUnk_00) {
+    if (entryIndex >= dict->mEntryCount) {
         return;
     }
-    v2 = v1->mUnk_94;
-    v3 = data_021545d8;
-    v4 = &v2[a1];
-    MI_CpuCopy8(v3->mUnk_14, v4->mUnk_14, 0x13c);
-    v2[a1].mUnk_00 = v3->mUnk_00;
-    v4->mUnk_04 = v3->mUnk_04;
-    v4->mUnk_08 = v3->mUnk_08;
+    entries = dict->mEntries;
+    input = gVoiceInput;
+    entry = &entries[entryIndex];
+    MI_CpuCopy8(input->mPattern, entry->mPattern, 0x13c);
+    entries[entryIndex].mEnabled = input->mEnabled;
+    entry->mRecorded = input->mRecorded;
+    entry->mShift = input->mShift;
 }
 
-void func_02094bb8(struct Unk02094bb8 *a0) {
-    func_02094bb8_inline(a0);
+void ResetVoiceResult(struct VoiceResult *result) {
+    ResetVoiceResult_inline(result);
 }
 
-void func_02094bb4(s32 a0) {}
+void NopVoiceRecognizer(s32 a0) {}
 
-struct Unk02094bb8 *func_02094890(struct Unk021545d8 *a0, struct Unk02154664B *a1) {
-    s32 v1;
-    struct Unk021545d8 *v2;
-    struct Unk02094bb8 *v3;
-    struct Unk021545d8 *v4;
-    u32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    u32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    u32 v20;
-    struct Unk02094bb8B b0;
+struct VoiceResult *MatchVoiceInput(struct VoiceEntry *input, struct VoiceDictionary *dictionary) {
+    s32 matchCount;
+    struct VoiceEntry *entries;
+    struct VoiceResult *result;
+    struct VoiceEntry *entry;
+    u32 entryIndex;
+    s32 slot;
+    s32 rank;
+    s32 envelopeScore;
+    s32 lengthBonus;
+    u32 sampleCount;
+    s32 extraSamples;
+    s32 matchIndex;
+    s32 score;
+    s32 count;
+    s32 scoredCount;
+    s32 scoreIndex;
+    s32 first;
+    s32 second;
+    s32 bestRank;
+    u32 groupSize;
+    struct VoiceMatch swap;
 
-    v1 = 0;
-    v9 = 0;
-    v2 = a1->mUnk_94;
-    v3 = &a1->mUnk_08;
-    func_02094bb8_inline(v3);
-    v5 = 0;
-    if (v5 < a1->mUnk_00) {
-        v4 = v2;
+    matchCount = 0;
+    lengthBonus = 0;
+    entries = dictionary->mEntries;
+    result = &dictionary->mResult;
+    ResetVoiceResult_inline(result);
+    entryIndex = 0;
+    if (entryIndex < dictionary->mEntryCount) {
+        entry = entries;
         do {
-            if (v4->mUnk_00 != 0 && v4->mUnk_04 != 0) {
-                v8 = func_02093b94(a0, v4);
-                v4->mUnk_0c = v8;
-                v4->mUnk_10 = 0;
-                if (v8 >= 0x800) {
-                    for (v7 = 0; v7 < v1; v7++) {
-                        if (v3->mUnk_00[v7].mUnk_04 < v8) {
-                            for (v6 = v1; v6 > v7; v6--) {
-                                if (v6 < 8) {
-                                    v3->mUnk_00[v6] = (&v3->mUnk_00[v6])[-1];
+            if (entry->mEnabled != 0 && entry->mRecorded != 0) {
+                envelopeScore = ScoreVoiceEnvelope(input, entry);
+                entry->mEnvelopeScore = envelopeScore;
+                entry->mScore = 0;
+                if (envelopeScore >= 0x800) {
+                    for (rank = 0; rank < matchCount; rank++) {
+                        if (result->mMatches[rank].mEnvelopeScore < envelopeScore) {
+                            for (slot = matchCount; slot > rank; slot--) {
+                                if (slot < 8) {
+                                    result->mMatches[slot] = (&result->mMatches[slot])[-1];
                                 }
                             }
                             break;
                         }
                     }
-                    v3->mUnk_00[v7].mUnk_00 = v5;
-                    v3->mUnk_00[v7].mUnk_04 = v8;
-                    if (v1 < 7) {
-                        v1++;
+                    result->mMatches[rank].mEntryIndex = entryIndex;
+                    result->mMatches[rank].mEnvelopeScore = envelopeScore;
+                    if (matchCount < 7) {
+                        matchCount++;
                     }
                 }
             }
-            v5++;
-            v4++;
-        } while (v5 < a1->mUnk_00);
+            entryIndex++;
+            entry++;
+        } while (entryIndex < dictionary->mEntryCount);
     }
-    v3->mUnk_80 = v1;
-    v10 = a0->mUnk_14->mUnk_00;
-    if (v10 > 0x1f40) {
-        v11 = v10 - 0x1f40;
-        v9 += v11 / 500 << 0xa;
-        if (v9 > 0x2800) {
-            v9 = 0x2800;
+    result->mMatchCount = matchCount;
+    sampleCount = input->mPattern->mSampleCount;
+    if (sampleCount > 0x1f40) {
+        extraSamples = sampleCount - 0x1f40;
+        lengthBonus += extraSamples / 500 << 0xa;
+        if (lengthBonus > 0x2800) {
+            lengthBonus = 0x2800;
         }
     }
-    for (v12 = 0; v12 < v1; v12++) {
-        v13 = func_02092ef8(a0, &v2[v3->mUnk_00[v12].mUnk_00]);
-        v13 += v9;
-        if (v13 >= 0x4400) {
-            v3->mUnk_00[v12].mUnk_08 = v13;
-            v2[v3->mUnk_00[v12].mUnk_00].mUnk_10 = v13;
+    for (matchIndex = 0; matchIndex < matchCount; matchIndex++) {
+        score = ScoreVoiceBands(input, &entries[result->mMatches[matchIndex].mEntryIndex]);
+        score += lengthBonus;
+        if (score >= 0x4400) {
+            result->mMatches[matchIndex].mScore = score;
+            entries[result->mMatches[matchIndex].mEntryIndex].mScore = score;
         }
     }
-    v14 = v3->mUnk_80;
-    v15 = 0;
-    for (v16 = 0; v16 < v14; v16++) {
-        if (v3->mUnk_00[v16].mUnk_08 != 0) {
-            v15++;
-            v3->mUnk_00[v16].mUnk_0c = v3->mUnk_00[v16].mUnk_08 + v3->mUnk_00[v16].mUnk_04 / 8;
+    count = result->mMatchCount;
+    scoredCount = 0;
+    for (scoreIndex = 0; scoreIndex < count; scoreIndex++) {
+        if (result->mMatches[scoreIndex].mScore != 0) {
+            scoredCount++;
+            result->mMatches[scoreIndex].mRankScore =
+                result->mMatches[scoreIndex].mScore + result->mMatches[scoreIndex].mEnvelopeScore / 8;
         }
-        v14 = v3->mUnk_80;
+        count = result->mMatchCount;
     }
-    for (v17 = 0; v17 < v14 - 1; v17++) {
-        for (v18 = v17; v18 < v14; v18++) {
-            if (v3->mUnk_00[v17].mUnk_0c < v3->mUnk_00[v18].mUnk_0c) {
-                b0 = v3->mUnk_00[v17];
-                v3->mUnk_00[v17] = v3->mUnk_00[v18];
-                v3->mUnk_00[v18] = b0;
+    for (first = 0; first < count - 1; first++) {
+        for (second = first; second < count; second++) {
+            if (result->mMatches[first].mRankScore < result->mMatches[second].mRankScore) {
+                swap = result->mMatches[first];
+                result->mMatches[first] = result->mMatches[second];
+                result->mMatches[second] = swap;
             }
-            v14 = v3->mUnk_80;
+            count = result->mMatchCount;
         }
     }
-    v3->mUnk_80 = v15;
-    if (v15 == 0 || (v19 = v3->mUnk_00[0].mUnk_0c) < a1->mUnk_04 + 0x4800) {
-        v3->mUnk_80 = 0;
-        v3->mUnk_84 = -1;
-    } else if (v15 > 1 && v19 - v3->mUnk_00[1].mUnk_0c < 0x600) {
-        v20 = data_0213d16c;
-        if (v3->mUnk_00[0].mUnk_00 / v20 != v3->mUnk_00[1].mUnk_00 / v20) {
-            v3->mUnk_80 = 0;
-            v3->mUnk_84 = -5;
+    result->mMatchCount = scoredCount;
+    if (scoredCount == 0 || (bestRank = result->mMatches[0].mRankScore) < dictionary->mScoreMargin + 0x4800) {
+        result->mMatchCount = 0;
+        result->mError = -1;
+    } else if (scoredCount > 1 && bestRank - result->mMatches[1].mRankScore < 0x600) {
+        groupSize = gVoiceGroupSize;
+        if (result->mMatches[0].mEntryIndex / groupSize != result->mMatches[1].mEntryIndex / groupSize) {
+            result->mMatchCount = 0;
+            result->mError = -5;
         }
     }
-    return &a1->mUnk_08;
+    return &dictionary->mResult;
 }

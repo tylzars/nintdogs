@@ -36,969 +36,974 @@
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
-s32 data_027c07e0[32] = {0};
+s32 gShortBitReversal[32] = {0};
 #pragma section DTCM end
 
-struct Unk02154688 data_02154688;
-struct Unk02154664B *data_0215467c[3];
-struct Unk02154664B *data_02154664[3];
+struct VoiceBandStats gVoiceBandStats;
+struct VoiceDictionary *gVoiceDictionaryRefs[3];
+struct VoiceDictionary *gVoiceDictionaries[3];
 
-static inline void func_020959b8_inline2(void) {
-    data_02154604 = data_0215465c;
-    data_021545e8 = 2;
+static inline void UpdateRestartListening_inline(void) {
+    gRecordPos = gRecordSamples;
+    gVoiceState = VOICE_STATE_LISTENING;
     data_02154600 = 0;
-    data_0215464c = 0;
+    gNoiseChunkCount = 0;
 }
 
-s32 func_02096ffc(struct Unk021549e4 *a0) {
-    return a0->mUnk_04;
+s32 IsLoudSoundSustained(struct MicBlowResult *sound) {
+    return sound->mSustained;
 }
 
-s32 func_02096ff4(struct Unk021549e4 *a0) {
-    return a0->mUnk_00;
+s32 IsShortLoudSoundEnded(struct MicBlowResult *sound) {
+    return sound->mShortEnded;
 }
 
-void func_02096eac(struct Unk02158ac4 *a0, s32 a1, s32 a2) {
+void InitVoiceRecognizer(struct Unk02158ac4 *buffer, s32 size, s32 unused) {
     u32 i;
 
-    func_02094d24(a0, a1);
-    data_02154608 = NNS_FndAllocFromExpHeapEx(data_021545e0, 0xbb8c, 4);
-    data_0215465c = (s16 *) &data_02154608->mSamples;
-    func_02070efc(&data_0215460c);
+    InitVoiceMatcher(buffer, size);
+    gRecordWave = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0xbb8c, 4);
+    gRecordSamples = (s16 *) &gRecordWave->mSamples;
+    func_02070efc(&gPlaybackHandle);
     for (i = 0; i < 3; i++) {
-        func_02094c80(&data_02154664[i]);
-        func_02094c90(&data_02154664[i], 0x14);
-        data_0215467c[i] = data_02154664[i];
+        ClearVoiceDictionaryPointer(&gVoiceDictionaries[i]);
+        CreateVoiceDictionary(&gVoiceDictionaries[i], 0x14);
+        gVoiceDictionaryRefs[i] = gVoiceDictionaries[i];
     }
-    data_0215462c = NNS_FndAllocFromExpHeapEx(data_021545e0, 0x2000, 0x20);
-    func_02097654(data_0215462c, 0x2000);
+    gMicBuffer = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0x2000, 0x20);
+    func_02097654(gMicBuffer, 0x2000);
     i = 0;
-    data_02154604 = data_0215465c;
-    data_021545e8 = i;
+    gRecordPos = gRecordSamples;
+    gVoiceState = i;
     data_02154630 = 1;
     for (; i < 3; i++) {
-        func_02094bb8(&data_0215483c[i]);
-        func_02094bb8(&data_021546a4[i]);
+        ResetVoiceResult(&gVoiceResults[i]);
+        ResetVoiceResult(&gReadyVoiceResults[i]);
     }
-    func_02094bb4(2);
-    func_0209464c(data_027c07e0, 0x20);
+    NopVoiceRecognizer(2);
+    BuildBitReversal(gShortBitReversal, 0x20);
     func_020999e8();
 }
 
-void func_02096e4c(s32 a0) {
-    s32 v1;
+void SetVoiceMicGain(s32 setting) {
+    s32 gain;
 
-    data_02154650 = 0;
-    v1 = 3;
-    switch (a0) {
+    gUseMaxMicGain = 0;
+    gain = 3;
+    switch (setting) {
         case 0:
-            v1 = 0;
+            gain = 0;
             break;
         case 1:
-            v1 = 1;
+            gain = 1;
             break;
         case 2:
-            v1 = 2;
+            gain = 2;
             break;
         case 3:
-            data_02154650 = 1;
+            gUseMaxMicGain = 1;
             break;
     }
-    func_020972e4(v1);
+    func_020972e4(gain);
 }
 
-void func_02096dd0(void) {
-    data_02154604 = data_0215465c;
-    data_02154624 = 1;
+void StartVoicePatternRecording(void) {
+    gRecordPos = gRecordSamples;
+    gVoiceSampling = 1;
     data_02154628 = 0;
-    data_021545f4 = 0;
-    data_021545e8 = 0;
+    gRecordPeak = 0;
+    gVoiceState = VOICE_STATE_RECORD_WAIT;
     func_020975ac();
-    data_0215461c = data_0215465c;
+    gVoiceEndPos = gRecordSamples;
 }
 
-void func_02096d50(void) {
-    data_02154604 = data_0215465c;
-    data_02154624 = 1;
-    data_021545e8 = 2;
+void StartVoiceListening(void) {
+    gRecordPos = gRecordSamples;
+    gVoiceSampling = 1;
+    gVoiceState = VOICE_STATE_LISTENING;
     data_02154600 = 0;
     func_020975ac();
-    data_0215464c = 0;
-    data_02154634 = 1;
+    gNoiseChunkCount = 0;
+    gResumeSampling = 1;
 }
 
-void func_02096cf8(void) {
-    if (data_02154660 != 0) {
+void PauseVoiceSampling(void) {
+    if (gVoicePaused != 0) {
         return;
     }
     func_02097550();
-    data_02154634 = data_02154624;
-    data_02154660 = 1;
+    gResumeSampling = gVoiceSampling;
+    gVoicePaused = 1;
 }
 
-void func_02096c3c(void) {
-    if (data_02154660 != 1) {
+void ResumeVoiceSampling(void) {
+    if (gVoicePaused != 1) {
         return;
     }
-    if (data_02154634 == 0 || data_02154624 == 0) {
+    if (gResumeSampling == 0 || gVoiceSampling == 0) {
         func_02097550();
-        data_02154624 = 0;
-        data_02154634 = 0;
+        gVoiceSampling = 0;
+        gResumeSampling = 0;
     } else {
-        func_020959b8_inline2();
+        UpdateRestartListening_inline();
         func_020975ac();
     }
-    data_02154660 = 0;
+    gVoicePaused = 0;
 }
 
-void func_02096b1c(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void StartVoiceLessonListening(s32 dogIndex) {
+    s32 message;
+    s32 wasSampling;
+    s32 count;
 
-    if (data_02154638 != 0 && ((v1 = func_02099940()) == 0x20000000 || v1 == 0x10000000)) {
-        data_02154638 = 0;
+    if (gPendingVoiceMask != 0 && ((message = func_02099940()) == 0x20000000 || message == 0x10000000)) {
+        gPendingVoiceMask = 0;
     }
-    v2 = data_02154624;
-    data_02154604 = data_0215465c;
-    data_02154634 = v2;
-    data_021545e8 = 5;
-    if (v2 == 0) {
+    wasSampling = gVoiceSampling;
+    gRecordPos = gRecordSamples;
+    gResumeSampling = wasSampling;
+    gVoiceState = VOICE_STATE_LESSON_LISTENING;
+    if (wasSampling == 0) {
         func_020975ac();
         data_02154600 = 0xbb8;
     } else if (data_02154600 < 0xbb8) {
         data_02154600 = 0xbb8;
     }
-    v3 = data_02154600;
-    data_021545f0 = v3 / 2 * 3;
-    data_021545e4 = 0;
+    count = data_02154600;
+    data_021545f0 = count / 2 * 3;
+    gCaptureChunkCount = 0;
     data_02154600 = 0;
-    data_0213d178 = -1;
-    data_0213d174 = 1 << a0;
+    gVoiceStatus = -1;
+    gLessonVoiceMask = 1 << dogIndex;
 }
 
-void func_02096a6c(void) {
-    if (data_02154638 == 0) {
-        if (data_02154634 == 0) {
+void CancelVoiceLesson(void) {
+    if (gPendingVoiceMask == 0) {
+        if (gResumeSampling == 0) {
             func_02097550();
-            data_02154624 = 0;
-            data_02154634 = 0;
+            gVoiceSampling = 0;
+            gResumeSampling = 0;
         } else {
-            func_020959b8_inline2();
+            UpdateRestartListening_inline();
         }
     }
-    data_0213d178 = -7;
+    gVoiceStatus = -7;
 }
 
-void func_02096a2c(void) {
-    if (data_02154624 != 1) {
+void StopVoiceSampling(void) {
+    if (gVoiceSampling != 1) {
         return;
     }
     func_02097550();
-    data_02154624 = 0;
+    gVoiceSampling = 0;
 }
 
-s32 func_020969e4(void) {
-    s32 v1;
+s32 GetVoiceStatus(void) {
+    s32 state;
 
-    v1 = data_021545e8;
-    if (v1 == 5 || v1 == 6 || data_0215460c != 0) {
+    state = gVoiceState;
+    if (state == VOICE_STATE_LESSON_LISTENING || state == VOICE_STATE_LESSON_CAPTURING || gPlaybackHandle != NULL) {
         return -0xb;
     }
-    return data_0213d178;
+    return gVoiceStatus;
 }
 
-s32 func_02096930(void) {
-    s32 v1;
-    s32 v2;
+s32 GetVoiceLessonStatus(void) {
+    s32 state;
+    s32 isHearing;
 
-    v1 = data_021545e8;
-    if (v1 == 5 || v1 == 6 || data_0215460c != 0) {
-        if (data_02154638 != 0 || data_0215460c != 0) {
+    state = gVoiceState;
+    if (state == VOICE_STATE_LESSON_LISTENING || state == VOICE_STATE_LESSON_CAPTURING || gPlaybackHandle != NULL) {
+        if (gPendingVoiceMask != 0 || gPlaybackHandle != NULL) {
             return -0xa;
         }
-        v2 = v1 == 6 && data_021545e4 >= 3 && data_021545ec == 0;
-        return v2 == 0 ? -8 : -9;
+        isHearing = state == VOICE_STATE_LESSON_CAPTURING && gCaptureChunkCount >= 3 && gShortSoundTimer == 0;
+        return isHearing == 0 ? -8 : -9;
     }
-    return data_0213d178;
+    return gVoiceStatus;
 }
 
-void func_020968e8(void) {
-    data_02154604 = data_0215465c;
-    data_021545e8 = 2;
+void RestartVoiceListening(void) {
+    gRecordPos = gRecordSamples;
+    gVoiceState = VOICE_STATE_LISTENING;
     data_02154600 = 0;
-    data_0215464c = 0;
+    gNoiseChunkCount = 0;
 }
 
-static inline void func_02096518_inline2(s32 a0, s32 a1, s32 a2) {
-    if (data_0215467c[a0]->mUnk_94[a1].mUnk_04 == 1) {
-        data_0215467c[a0]->mUnk_94[a1].mUnk_00 = a2;
+static inline void SetVoiceEntryEnabled_inline(s32 dictIndex, s32 entryIndex, s32 enabled) {
+    if (gVoiceDictionaryRefs[dictIndex]->mEntries[entryIndex].mRecorded == 1) {
+        gVoiceDictionaryRefs[dictIndex]->mEntries[entryIndex].mEnabled = enabled;
     }
 }
 
-static inline void func_02096518_inline(s32 a0) {
-    u32 v1;
+static inline void ApplyVoiceEntryMask_inline(s32 dictIndex) {
+    u32 mask;
     s32 j;
 
-    v1 = data_02154670[a0];
-    for (j = 0; v1 != 0; v1 >>= 1, j++) {
-        func_02096518_inline2(a0, j, (v1 & 1) ? TRUE : FALSE);
+    mask = gVoiceEntryMasks[dictIndex];
+    for (j = 0; mask != 0; mask >>= 1, j++) {
+        SetVoiceEntryEnabled_inline(dictIndex, j, (mask & 1) ? TRUE : FALSE);
     }
 }
 
-s32 func_02096518(void) {
+BOOL SubmitCapturedVoice(void) {
     u32 i;
-    s32 v1;
-    s32 v2;
-    u32 v4;
-    u32 k;
+    s32 hasEntries;
+    s32 value;
+    u32 lessonDog;
+    u32 dogIndex;
 
-    if (data_021545e8 == 4) {
-        v1 = 0;
+    if (gVoiceState == VOICE_STATE_CAPTURING) {
+        hasEntries = 0;
         for (i = 0; i < 3; i++) {
-            if (data_0213d17c & (1 << i)) {
-                func_02096518_inline(i);
-                if (data_02154670[i] != 0) {
-                    v1 = 1;
+            if (gActiveVoiceMask & (1 << i)) {
+                ApplyVoiceEntryMask_inline(i);
+                if (gVoiceEntryMasks[i] != 0) {
+                    hasEntries = 1;
                 }
             }
         }
         if (func_020998e8() == 0) {
-            if (func_02094814(data_021545d8, data_0215465c, &data_02154658, 0, data_021545fc) == 0) {
-                func_020958c8(data_0215483c, data_0213d17c, 0);
-                for (v2 = 0; v2 < 3; v2++) {
-                    if (data_0213d17c & (1 << v2)) {
-                        data_021546a4[v2] = data_0215483c[v2];
+            if (BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak) == 0) {
+                MatchVoiceDictionaries(gVoiceResults, gActiveVoiceMask, 0);
+                for (value = 0; value < 3; value++) {
+                    if (gActiveVoiceMask & (1 << value)) {
+                        gReadyVoiceResults[value] = gVoiceResults[value];
                     }
                 }
-                data_0213d170 = data_0213d17c;
+                gVoiceResultMask = gActiveVoiceMask;
             }
-        } else if (v1 == 1) {
-            data_02154638 = data_0213d17c;
-            func_020999c8(data_0213d17c, 0x20000000);
+        } else if (hasEntries == 1) {
+            gPendingVoiceMask = gActiveVoiceMask;
+            func_020999c8(gActiveVoiceMask, 0x20000000);
             data_02154620 = 1;
         }
     } else {
-        v4 = data_0213d174 >> 1;
-        for (k = 0; k < 3; k++) {
-            if (data_0213d174 & (1 << k)) {
-                func_02096518_inline(k);
+        lessonDog = gLessonVoiceMask >> 1;
+        for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+            if (gLessonVoiceMask & (1 << dogIndex)) {
+                ApplyVoiceEntryMask_inline(dogIndex);
             }
         }
         if (func_020998e8() == 0) {
-            v2 = func_02094814(data_021545d8, data_0215465c, &data_02154658, 0, data_021545fc);
-            func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
-            func_02097ac0(0x39, 1, 0x3c, data_02154608);
-            NNS_SndArcPlayerStartSeqArc(&data_0215460c, SEQ_ARC_COMMON, 0x7c);
-            NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
-            if (v2 == 0) {
-                func_020958c8(data_0215483c, data_0213d174, 0);
+            value = BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak);
+            func_02097a2c(gRecordWave, 1, 0, 0x1f40, 0, gRecordedSampleCount);
+            func_02097ac0(0x39, 1, 0x3c, gRecordWave);
+            NNS_SndArcPlayerStartSeqArc(&gPlaybackHandle, SEQ_ARC_COMMON, 0x7c);
+            NNS_SndPlayerSetVolume(&gPlaybackHandle, 0x40);
+            if (value == 0) {
+                MatchVoiceDictionaries(gVoiceResults, gLessonVoiceMask, 0);
             }
-            if (data_0215483c[v4].mUnk_80 != 0) {
-                data_0213d178 = data_0215483c[v4].mUnk_00[0].mUnk_00;
+            if (gVoiceResults[lessonDog].mMatchCount != 0) {
+                gVoiceStatus = gVoiceResults[lessonDog].mMatches[0].mEntryIndex;
             } else {
-                data_0213d178 = data_0215483c[v4].mUnk_84;
+                gVoiceStatus = gVoiceResults[lessonDog].mError;
             }
         }
-        data_02154638 = data_0213d174;
-        func_020999c8(data_0213d174, 0x10000000);
+        gPendingVoiceMask = gLessonVoiceMask;
+        func_020999c8(gLessonVoiceMask, 0x10000000);
         data_02154620 = 1;
     }
     if (func_020998e8() == 0) {
-        func_020959b8_inline2();
+        UpdateRestartListening_inline();
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0209649c(void) {
-    func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
-    func_02097ac0(0x39, 1, 0x3c, data_02154608);
-    NNS_SndArcPlayerStartSeqArc(&data_0215460c, SEQ_ARC_COMMON, 0x7c);
-    NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
+void PlayRecordedVoice(void) {
+    func_02097a2c(gRecordWave, 1, 0, 0x1f40, 0, gRecordedSampleCount);
+    func_02097ac0(0x39, 1, 0x3c, gRecordWave);
+    NNS_SndArcPlayerStartSeqArc(&gPlaybackHandle, SEQ_ARC_COMMON, 0x7c);
+    NNS_SndPlayerSetVolume(&gPlaybackHandle, 0x40);
 }
 
-s32 data_02154624;
-s32 data_02154670[3];
-struct Unk02094bb8 data_0215483c[3];
-struct Unk02094bb8 data_021546a4[3];
-u32 data_02154640;
-s16 *data_0215461c;
-s16 *data_02154618;
-s16 *data_0215462c;
-struct WaveData *data_02154608;
-struct NNSSndSeqPlayer *data_0215460c;
+s32 gVoiceSampling;
+s32 gVoiceEntryMasks[3];
+struct VoiceResult gVoiceResults[3];
+struct VoiceResult gReadyVoiceResults[3];
+u32 gVoiceNoiseLevel;
+s16 *gVoiceEndPos;
+s16 *gLateSoundPos;
+s16 *gMicBuffer;
+struct WaveData *gRecordWave;
+struct NNSSndSeqPlayer *gPlaybackHandle;
 
-s16 *data_02154604;
-s32 data_02154614;
-s32 data_02154634;
+s16 *gRecordPos;
+s32 gVoiceSkipTimer;
+s32 gResumeSampling;
 s32 data_02154628;
 s32 data_02154620;
-s16 data_021545f4;
+s16 gRecordPeak;
 s16 data_02154600;
 s16 data_021545f0;
-s16 data_021545fc;
-s8 data_021545e4;
-u8 data_021545e8;
-s8 data_021545ec;
-s32 data_02154638;
+s16 gCapturePeak;
+s8 gCaptureChunkCount;
+u8 gVoiceState;
+s8 gShortSoundTimer;
+s32 gPendingVoiceMask;
 u32 data_0215463c;
-s32 data_02154610;
-s32 data_02154644;
-s32 data_02154648;
-u32 data_0215464c;
+s32 gStrictDetectTimer;
+s32 gVoiceSoundLevel;
+s32 gQuietChunkCount;
+u32 gNoiseChunkCount;
 s32 data_02154630;
-s32 data_02154650;
+s32 gUseMaxMicGain;
 
-static inline void func_020959b8_inline3(void) {
-    if (data_02154638 == 0) {
-        if (data_02154634 == 0) {
+static inline void CancelVoiceLesson_inline(void) {
+    if (gPendingVoiceMask == 0) {
+        if (gResumeSampling == 0) {
             func_02097550();
-            data_02154624 = 0;
-            data_02154634 = 0;
+            gVoiceSampling = 0;
+            gResumeSampling = 0;
         } else {
-            func_020959b8_inline2();
+            UpdateRestartListening_inline();
         }
     }
-    data_0213d178 = -7;
+    gVoiceStatus = -7;
 }
 
-static inline void func_020959b8_inline4(void) {
-    func_02097a2c(data_02154608, 1, 0, 0x1f40, 0, data_02154658);
-    func_02097ac0(0x39, 1, 0x3c, data_02154608);
-    NNS_SndArcPlayerStartSeqArc(&data_0215460c, SEQ_ARC_COMMON, 0x7c);
-    NNS_SndPlayerSetVolume(&data_0215460c, 0x40);
+static inline void PlayRecordedVoice_inline(void) {
+    func_02097a2c(gRecordWave, 1, 0, 0x1f40, 0, gRecordedSampleCount);
+    func_02097ac0(0x39, 1, 0x3c, gRecordWave);
+    NNS_SndArcPlayerStartSeqArc(&gPlaybackHandle, SEQ_ARC_COMMON, 0x7c);
+    NNS_SndPlayerSetVolume(&gPlaybackHandle, 0x40);
 }
 
-static inline void func_020959b8_inline7(const void *a0, void *a1, u32 a2) {
-    MIi_CpuCopy16(a0, a1, a2);
+static inline void CopySamples_inline(const void *src, void *dest, u32 size) {
+    MIi_CpuCopy16(src, dest, size);
 }
 
-static inline BOOL func_020959b8_inline(void) {
-    return data_02154624 != 0 && data_02154660 == 0 && data_02154638 == 0 && data_0215460c == 0;
+static inline BOOL CanCaptureVoice_inline(void) {
+    return gVoiceSampling != 0 && gVoicePaused == 0 && gPendingVoiceMask == 0 && gPlaybackHandle == NULL;
 }
 
-static inline s16 *func_020959b8_inline5(void) {
-    return data_0215465c != 0 ? data_0215465c + 0x5dc0 : 0;
+static inline s16 *GetRecordBufferEnd_inline(void) {
+    return gRecordSamples != NULL ? gRecordSamples + 0x5dc0 : NULL;
 }
 
-static inline void func_020959b8_inline6(void) {
-    if (data_02154640 < 0x14) {
-        data_02154640 = 0x14;
+static inline void ScaleNoiseLevel_inline(void) {
+    if (gVoiceNoiseLevel < 0x14) {
+        gVoiceNoiseLevel = 0x14;
     }
-    if (data_02154640 < 0x46 && data_02154650 == 0) {
-        data_02154640 *= 3;
+    if (gVoiceNoiseLevel < 0x46 && gUseMaxMicGain == 0) {
+        gVoiceNoiseLevel *= 3;
     } else {
-        data_02154640 *= 2;
+        gVoiceNoiseLevel *= 2;
     }
 }
 
-void func_020959b8(void) {
-    s32 r;
+void UpdateVoiceRecognizer(void) {
+    s32 reply;
     s32 i;
-    s32 k;
-    s32 m;
-    struct Unk02154a30 *p;
-    s16 o;
-    u32 n;
-    s32 s;
-    s32 v1;
-    s32 d;
+    s32 bestIndex;
+    s32 bestScore;
+    struct MicSampleBlock *chunk;
+    s16 offset;
+    u32 count;
+    s32 isVoice;
+    s32 state;
+    s32 length;
 
-    if (data_02154638 != 0) {
-        r = func_02099984();
+    if (gPendingVoiceMask != 0) {
+        reply = func_02099984();
         data_02154620 = 0;
-        switch (r) {
+        switch (reply) {
             case 0x20000000:
-                m = 0;
-                k = -1;
+                bestScore = 0;
+                bestIndex = -1;
                 for (i = 0; i < 3; i++) {
-                    if (data_02154638 & (1 << i)) {
-                        data_021546a4[i] = data_0215483c[i];
-                        if (data_021546a4[i].mUnk_80 != 0 && data_021546a4[i].mUnk_00[0].mUnk_00 == 0) {
-                            if (m < data_021546a4[i].mUnk_00[0].mUnk_0c) {
-                                if (k != -1) {
-                                    data_021546a4[k].mUnk_80 = 0;
-                                    data_021546a4[k].mUnk_84 = -1;
+                    if (gPendingVoiceMask & (1 << i)) {
+                        gReadyVoiceResults[i] = gVoiceResults[i];
+                        if (gReadyVoiceResults[i].mMatchCount != 0 &&
+                            gReadyVoiceResults[i].mMatches[0].mEntryIndex == 0) {
+                            if (bestScore < gReadyVoiceResults[i].mMatches[0].mRankScore) {
+                                if (bestIndex != -1) {
+                                    gReadyVoiceResults[bestIndex].mMatchCount = 0;
+                                    gReadyVoiceResults[bestIndex].mError = -1;
                                 }
-                                k = i;
-                                m = data_021546a4[i].mUnk_00[0].mUnk_0c;
+                                bestIndex = i;
+                                bestScore = gReadyVoiceResults[i].mMatches[0].mRankScore;
                             } else {
-                                data_021546a4[i].mUnk_80 = 0;
-                                data_021546a4[i].mUnk_84 = -1;
+                                gReadyVoiceResults[i].mMatchCount = 0;
+                                gReadyVoiceResults[i].mError = -1;
                             }
                         }
                     }
                 }
-                data_0213d170 = data_02154638;
-                data_02154638 = 0;
+                gVoiceResultMask = gPendingVoiceMask;
+                gPendingVoiceMask = 0;
                 break;
             case 0x10000000:
-                if (data_0213d178 != -7) {
+                if (gVoiceStatus != -7) {
                     for (i = 0; i < 3; i++) {
-                        if (data_02154638 & (1 << i)) {
-                            data_021546a4[i] = data_0215483c[i];
-                            if (data_021546a4[i].mUnk_80 != 0) {
-                                data_0213d178 = data_021546a4[i].mUnk_00[0].mUnk_00;
+                        if (gPendingVoiceMask & (1 << i)) {
+                            gReadyVoiceResults[i] = gVoiceResults[i];
+                            if (gReadyVoiceResults[i].mMatchCount != 0) {
+                                gVoiceStatus = gReadyVoiceResults[i].mMatches[0].mEntryIndex;
                             } else {
-                                data_0213d178 = data_0215483c[i].mUnk_84;
+                                gVoiceStatus = gVoiceResults[i].mError;
                             }
                         }
                     }
                 }
-                data_0213d170 = data_02154638;
-                data_02154638 = 0;
-                if (data_02154634 == 0 || data_02154624 == 0) {
+                gVoiceResultMask = gPendingVoiceMask;
+                gPendingVoiceMask = 0;
+                if (gResumeSampling == 0 || gVoiceSampling == 0) {
                     func_02097550();
-                    data_02154624 = 0;
-                    data_02154634 = 0;
+                    gVoiceSampling = 0;
+                    gResumeSampling = 0;
                 } else {
-                    func_020959b8_inline2();
+                    UpdateRestartListening_inline();
                 }
                 break;
         }
         func_020998f8();
     }
-    p = func_02097334();
-    if (func_020959b8_inline() == FALSE) {
+    chunk = func_02097334();
+    if (CanCaptureVoice_inline() == FALSE) {
         return;
     }
-    if (p->mUnk_02 > p->mUnk_00 - 0x10) {
-        o = p->mUnk_00 - 0x20;
-    } else if (p->mUnk_02 < 0x10) {
-        o = 0;
+    if (chunk->mPeakIndex > chunk->mSampleCount - 0x10) {
+        offset = chunk->mSampleCount - 0x20;
+    } else if (chunk->mPeakIndex < 0x10) {
+        offset = 0;
     } else {
-        o = p->mUnk_02 - 0x10;
+        offset = chunk->mPeakIndex - 0x10;
     }
-    s = func_02094f74(p->mUnk_06 + o, &data_02154644, data_02154640);
-    if (s == 0 && p->mUnk_00 > 0xc8) {
-        s = func_02094f74(p->mUnk_06 + p->mUnk_00 / 2, &data_02154644, data_02154640);
+    isVoice = DetectVoiceSound(chunk->mSamples + offset, &gVoiceSoundLevel, gVoiceNoiseLevel);
+    if (isVoice == 0 && chunk->mSampleCount > 0xc8) {
+        isVoice = DetectVoiceSound(chunk->mSamples + chunk->mSampleCount / 2, &gVoiceSoundLevel, gVoiceNoiseLevel);
     }
-    if (data_02154614 != 0) {
-        data_02154614--;
+    if (gVoiceSkipTimer != 0) {
+        gVoiceSkipTimer--;
         return;
     }
-    if (data_0215464c < 5) {
-        if (data_0215464c == 0) {
-            data_02154640 = 0;
+    if (gNoiseChunkCount < 5) {
+        if (gNoiseChunkCount == 0) {
+            gVoiceNoiseLevel = 0;
         }
-        data_0215464c++;
-        data_02154640 += data_02154644;
-        if (data_0215464c != 5) {
+        gNoiseChunkCount++;
+        gVoiceNoiseLevel += gVoiceSoundLevel;
+        if (gNoiseChunkCount != 5) {
             return;
         }
-        data_02154640 /= 5;
-        func_020959b8_inline6();
+        gVoiceNoiseLevel /= 5;
+        ScaleNoiseLevel_inline();
     }
-    if (data_021545e8 == 2 || data_021545e8 == 5) {
-        if (data_02154640 / 3 > data_02154644) {
-            data_02154648++;
-            data_02154654 += data_02154644;
-            if (data_02154648 == 10) {
-                data_02154640 = data_02154654 / 10;
-                func_020959b8_inline6();
-                data_02154648 = 0;
-                data_02154654 = 0;
+    if (gVoiceState == VOICE_STATE_LISTENING || gVoiceState == VOICE_STATE_LESSON_LISTENING) {
+        if (gVoiceNoiseLevel / 3 > gVoiceSoundLevel) {
+            gQuietChunkCount++;
+            gQuietLevelSum += gVoiceSoundLevel;
+            if (gQuietChunkCount == 10) {
+                gVoiceNoiseLevel = gQuietLevelSum / 10;
+                ScaleNoiseLevel_inline();
+                gQuietChunkCount = 0;
+                gQuietLevelSum = 0;
             }
         } else {
-            data_02154648 = 0;
-            data_02154654 = 0;
+            gQuietChunkCount = 0;
+            gQuietLevelSum = 0;
         }
     }
-    n = p->mUnk_00;
-    if (n > func_020959b8_inline5() - data_02154604) {
-        n = func_020959b8_inline5() - data_02154604;
+    count = chunk->mSampleCount;
+    if (count > GetRecordBufferEnd_inline() - gRecordPos) {
+        count = GetRecordBufferEnd_inline() - gRecordPos;
     }
-    func_020959b8_inline7(p->mUnk_06, data_02154604, n * sizeof(s16));
-    data_02154604 += n;
-    v1 = data_021545e8;
-    switch (v1) {
-        case 0:
-            if (s == 1) {
-                data_021545e8 = 1;
+    CopySamples_inline(chunk->mSamples, gRecordPos, count * sizeof(s16));
+    gRecordPos += count;
+    state = gVoiceState;
+    switch (state) {
+        case VOICE_STATE_RECORD_WAIT:
+            if (isVoice == 1) {
+                gVoiceState = VOICE_STATE_RECORDING;
             } else {
-                data_02154604 = data_0215465c;
-                data_021545f4 = 0;
+                gRecordPos = gRecordSamples;
+                gRecordPeak = 0;
             }
             break;
-        case 1:
-            if (s == 1) {
-                data_0215461c = data_02154604;
+        case VOICE_STATE_RECORDING:
+            if (isVoice == 1) {
+                gVoiceEndPos = gRecordPos;
             }
-            if (data_021545f4 < p->mUnk_04) {
-                data_021545f4 = p->mUnk_04;
-                data_021545f4 = p->mUnk_04;
+            if (gRecordPeak < chunk->mPeak) {
+                gRecordPeak = chunk->mPeak;
+                gRecordPeak = chunk->mPeak;
             }
             break;
-        case 2:
-        case 5:
-            if (s == 1) {
-                data_0215461c = 0;
-                data_021545f0 = p->mUnk_04;
-                data_021545fc = data_021545f0;
-                data_021545f8 = data_021545f0;
-                data_021545e4 = 0;
-                data_021545ec = 0;
-                if (v1 == 2) {
-                    data_021545e8 = 4;
+        case VOICE_STATE_LISTENING:
+        case VOICE_STATE_LESSON_LISTENING:
+            if (isVoice == 1) {
+                gVoiceEndPos = NULL;
+                data_021545f0 = chunk->mPeak;
+                gCapturePeak = data_021545f0;
+                gCapturePeakFloor = data_021545f0;
+                gCaptureChunkCount = 0;
+                gShortSoundTimer = 0;
+                if (state == VOICE_STATE_LISTENING) {
+                    gVoiceState = VOICE_STATE_CAPTURING;
                 } else {
-                    data_021545e8 = 6;
+                    gVoiceState = VOICE_STATE_LESSON_CAPTURING;
                 }
-                data_0215463c = data_02154640;
+                data_0215463c = gVoiceNoiseLevel;
             } else {
-                data_02154604 = data_0215465c;
+                gRecordPos = gRecordSamples;
             }
             break;
-        case 4:
-        case 6:
-            if (data_02154604 == func_020959b8_inline5()) {
-                if (func_02096518() == 0) {
+        case VOICE_STATE_CAPTURING:
+        case VOICE_STATE_LESSON_CAPTURING:
+            if (gRecordPos == GetRecordBufferEnd_inline()) {
+                if (SubmitCapturedVoice() == 0) {
                     return;
                 }
             } else {
-                data_021545e4++;
-                if (s == 0) {
-                    if (data_0215461c == 0) {
-                        data_0215461c = data_02154604;
-                        data_02154618 = 0;
-                        if (data_021545e4 < 3 && (u32) (data_02154604 - data_0215465c) < 0x514) {
-                            data_021545ec = 14 / (p->mUnk_00 / 130);
-                        } else if (data_021545ec != 0) {
-                            data_021545ec = 0;
+                gCaptureChunkCount++;
+                if (isVoice == 0) {
+                    if (gVoiceEndPos == NULL) {
+                        gVoiceEndPos = gRecordPos;
+                        gLateSoundPos = NULL;
+                        if (gCaptureChunkCount < 3 && (u32) (gRecordPos - gRecordSamples) < 0x514) {
+                            gShortSoundTimer = 14 / (chunk->mSampleCount / 130);
+                        } else if (gShortSoundTimer != 0) {
+                            gShortSoundTimer = 0;
                         }
                     }
-                    if (data_02154604 - data_0215461c < (data_0215461c - data_0215465c) * 4 &&
-                        data_02154644 > data_02154640) {
-                        data_02154618 = data_02154604;
+                    if (gRecordPos - gVoiceEndPos < (gVoiceEndPos - gRecordSamples) * 4 &&
+                        gVoiceSoundLevel > gVoiceNoiseLevel) {
+                        gLateSoundPos = gRecordPos;
                     }
-                    if (data_021545fc < p->mUnk_04) {
-                        data_021545fc = p->mUnk_04;
-                        data_021545f8 = p->mUnk_04;
+                    if (gCapturePeak < chunk->mPeak) {
+                        gCapturePeak = chunk->mPeak;
+                        gCapturePeakFloor = chunk->mPeak;
                     }
-                    if (data_021545ec != 0) {
-                        data_021545ec--;
-                        if (data_021545ec == 0) {
-                            data_02154604 = data_0215465c;
-                            if (v1 == 6) {
-                                data_021545e8 = 5;
+                    if (gShortSoundTimer != 0) {
+                        gShortSoundTimer--;
+                        if (gShortSoundTimer == 0) {
+                            gRecordPos = gRecordSamples;
+                            if (state == VOICE_STATE_LESSON_CAPTURING) {
+                                gVoiceState = VOICE_STATE_LESSON_LISTENING;
                             } else {
-                                data_021545e8 = 2;
+                                gVoiceState = VOICE_STATE_LISTENING;
                             }
                             data_02154600 = 0;
-                            data_0215464c = 0;
+                            gNoiseChunkCount = 0;
                         }
                     }
-                    if (data_02154604 - data_0215461c >= 0xbb8) {
-                        if (data_02154618 != 0) {
-                            data_0215461c = data_02154618;
+                    if (gRecordPos - gVoiceEndPos >= 0xbb8) {
+                        if (gLateSoundPos != NULL) {
+                            gVoiceEndPos = gLateSoundPos;
                         }
-                        if (data_0215461c + 1000 < data_02154604) {
-                            data_0215461c += 1000;
+                        if (gVoiceEndPos + 1000 < gRecordPos) {
+                            gVoiceEndPos += 1000;
                         } else {
-                            data_0215461c = data_02154604;
+                            gVoiceEndPos = gRecordPos;
                         }
-                        data_02154604 = data_0215461c;
-                        d = data_0215461c - data_0215465c;
-                        data_02154658 = d;
-                        if (data_02154604 > data_0215465c && (u32) d >= 0x514) {
-                            if (func_02096518() == 0) {
+                        gRecordPos = gVoiceEndPos;
+                        length = gVoiceEndPos - gRecordSamples;
+                        gRecordedSampleCount = length;
+                        if (gRecordPos > gRecordSamples && (u32) length >= 0x514) {
+                            if (SubmitCapturedVoice() == 0) {
                                 return;
                             }
-                        } else if (data_021545e8 == 6) {
+                        } else if (gVoiceState == VOICE_STATE_LESSON_CAPTURING) {
                             vu16 b = 0;
 
-                            MIi_CpuClear16(b, data_0215465c, d * 2);
-                            func_020959b8_inline4();
-                            func_020959b8_inline3();
-                        } else if (data_02154634 == 0) {
+                            MIi_CpuClear16(b, gRecordSamples, length * 2);
+                            PlayRecordedVoice_inline();
+                            CancelVoiceLesson_inline();
+                        } else if (gResumeSampling == 0) {
                             func_02097550();
-                            data_02154624 = 0;
-                            data_02154634 = 0;
+                            gVoiceSampling = 0;
+                            gResumeSampling = 0;
                         } else {
-                            func_020959b8_inline2();
+                            UpdateRestartListening_inline();
                         }
                     }
                 } else {
-                    if (data_021545fc < p->mUnk_04) {
-                        data_021545fc = p->mUnk_04;
+                    if (gCapturePeak < chunk->mPeak) {
+                        gCapturePeak = chunk->mPeak;
                     }
-                    if (data_021545fc < data_021545f8) {
-                        data_021545fc = data_021545f8;
+                    if (gCapturePeak < gCapturePeakFloor) {
+                        gCapturePeak = gCapturePeakFloor;
                     }
-                    data_0215461c = 0;
+                    gVoiceEndPos = NULL;
                 }
             }
             break;
     }
-    data_02154658 = data_02154604 - data_0215465c;
+    gRecordedSampleCount = gRecordPos - gRecordSamples;
 }
 
-s32 data_02154654;
+s32 gQuietLevelSum;
 
-static inline struct Unk02094bb8 *func_020958c8_inline(struct Unk02154664B **a0) {
-    return !a0 ? 0 : func_02094890(data_021545d8, *a0);
+static inline struct VoiceResult *MatchVoiceDictionary_inline(struct VoiceDictionary **dictionary) {
+    return !dictionary ? NULL : MatchVoiceInput(gVoiceInput, *dictionary);
 }
 
-s32 func_020958c8(struct Unk02094bb8 *a0, s32 a1, s32 a2) {
-    s32 v1;
-    u32 v2;
-    s32 v5;
-    s32 v11;
-    struct Unk02094bb8 *v10;
+s32 MatchVoiceDictionaries(struct VoiceResult *results, s32 mask, s32 margin) {
+    s32 index;
+    u32 bits;
+    s32 maxCount;
+    s32 match;
+    struct VoiceResult *result;
 
-    for (v1 = 0, v2 = a1, v5 = 0; v2 != 0; a0++, v1++, v2 >>= 1) {
-        a0->mUnk_84 = 0;
-        if ((v2 & 1) != 0) {
-            data_02154664[v1]->mUnk_04 = a2;
-            v10 = func_020958c8_inline(&data_02154664[v1]);
-            a0->mUnk_80 = v10->mUnk_80;
-            a0->mUnk_84 = v10->mUnk_84;
-            for (v11 = 0; v11 < v10->mUnk_80; v11++) {
-                a0->mUnk_00[v11] = v10->mUnk_00[v11];
+    for (index = 0, bits = mask, maxCount = 0; bits != 0; results++, index++, bits >>= 1) {
+        results->mError = 0;
+        if ((bits & 1) != 0) {
+            gVoiceDictionaries[index]->mScoreMargin = margin;
+            result = MatchVoiceDictionary_inline(&gVoiceDictionaries[index]);
+            results->mMatchCount = result->mMatchCount;
+            results->mError = result->mError;
+            for (match = 0; match < result->mMatchCount; match++) {
+                results->mMatches[match] = result->mMatches[match];
             }
-            if (v5 < v10->mUnk_80) {
-                v5 = v10->mUnk_80;
+            if (maxCount < result->mMatchCount) {
+                maxCount = result->mMatchCount;
             }
         }
     }
-    return -(v5 == 0);
+    return -(maxCount == 0);
 }
 
-void func_0209582c(s32 a0, s32 a1) {
-    u32 v2;
-    s32 v3;
-    struct Unk021545d8 *v1;
+void SetVoiceEntryMask(s32 dictIndex, s32 mask) {
+    u32 index;
+    s32 bit;
+    struct VoiceEntry *entry;
 
-    v1 = &data_0215467c[a0]->mUnk_94[0];
-    v2 = 0;
-    v3 = 1;
-    if ((a1 ^ data_02154670[a0]) == 0) {
+    entry = &gVoiceDictionaryRefs[dictIndex]->mEntries[0];
+    index = 0;
+    bit = 1;
+    if ((mask ^ gVoiceEntryMasks[dictIndex]) == 0) {
         return;
     }
-    for (; v2 < 0x14; v2++) {
-        if ((v3 & (a1 ^ data_02154670[a0])) != 0) {
-            if ((a1 & v3) != 0) {
-                if (v1->mUnk_04 == 1) {
-                    v1->mUnk_00 = 1;
+    for (; index < 0x14; index++) {
+        if ((bit & (mask ^ gVoiceEntryMasks[dictIndex])) != 0) {
+            if ((mask & bit) != 0) {
+                if (entry->mRecorded == 1) {
+                    entry->mEnabled = 1;
                 }
             } else {
-                v1->mUnk_00 = 0;
+                entry->mEnabled = 0;
             }
         }
-        v3 <<= 1;
-        v1++;
+        bit <<= 1;
+        entry++;
     }
-    data_02154670[a0] = a1;
+    gVoiceEntryMasks[dictIndex] = mask;
 }
 
-void func_02095800(s32 a0, s32 a1, s32 a2) {
-    if (a2 == 1) {
-        data_02154670[a0] |= a1;
+void SetOrToggleVoiceEntryBits(s32 dictIndex, s32 bits, s32 isSet) {
+    if (isSet == 1) {
+        gVoiceEntryMasks[dictIndex] |= bits;
     } else {
-        data_02154670[a0] ^= a1;
+        gVoiceEntryMasks[dictIndex] ^= bits;
     }
 }
 
-void func_020957b8(s32 a0, s32 a1) {
-    if (a1 != 0) {
-        data_0213d17c |= (1 << a0);
+void SetVoiceDictionaryActive(s32 dictIndex, s32 isActive) {
+    if (isActive != 0) {
+        gActiveVoiceMask |= (1 << dictIndex);
         return;
     }
-    data_0213d17c &= (0xffff ^ (1 << a0));
+    gActiveVoiceMask &= (0xffff ^ (1 << dictIndex));
 }
 
-s32 func_0209572c(s32 a0) {
-    s32 v1;
-    struct Unk02094bb8 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+s32 TakeVoiceResult(s32 dictIndex) {
+    s32 ready;
+    struct VoiceResult *result;
+    s32 best;
+    s32 bit;
+    s32 count;
 
-    v1 = data_0213d170;
-    v2 = &data_021546a4[a0];
-    v3 = -1;
-    if (v1 == 0) {
-        return v3;
+    ready = gVoiceResultMask;
+    result = &gReadyVoiceResults[dictIndex];
+    best = -1;
+    if (ready == 0) {
+        return best;
     }
-    v4 = 1 << a0;
-    if ((v1 & v4) != 0) {
-        v5 = v2->mUnk_80;
-        v3 = v5 != 0 ? v2->mUnk_00[0].mUnk_00 : v2->mUnk_84;
-        v2->mUnk_80 = 0;
-        v2->mUnk_84 = -1;
+    bit = 1 << dictIndex;
+    if ((ready & bit) != 0) {
+        count = result->mMatchCount;
+        best = count != 0 ? result->mMatches[0].mEntryIndex : result->mError;
+        result->mMatchCount = 0;
+        result->mError = -1;
     }
-    data_0213d170 ^= v4;
-    return v3;
+    gVoiceResultMask ^= bit;
+    return best;
 }
 
-s32 func_020956d0(u32 a0, s32 a1) {
-    s32 v1;
-    struct Unk02154664B *v2;
-    struct Unk021545d8 *v3;
+BOOL IsStrongVoiceMatch(u32 dogIndex, s32 entryIndex) {
+    s32 isStrong;
+    struct VoiceDictionary *dictionary;
+    struct VoiceEntry *entry;
 
-    v1 = 0;
-    if (a0 > 2) {
-        a0 = 0;
+    isStrong = FALSE;
+    if (dogIndex > 2) {
+        dogIndex = 0;
     }
-    v2 = data_0215467c[a0];
-    v3 = &v2->mUnk_94[a1];
-    if (v2->mUnk_08.mUnk_84 != -5) {
-        v1 = v3->mUnk_10 > 0x6c00;
+    dictionary = gVoiceDictionaryRefs[dogIndex];
+    entry = &dictionary->mEntries[entryIndex];
+    if (dictionary->mResult.mError != -5) {
+        isStrong = entry->mScore > 0x6c00;
     }
-    return v1;
+    return isStrong;
 }
 
-static inline void func_02095290_inline2(s32 a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v15;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+static inline void ComputeShortFft_inline(s32 size) {
+    s32 top;
+    s32 bottom;
+    s32 topValue;
+    s32 bottomReal;
+    s32 span;
+    s32 twiddle;
+    s32 nextSpan;
+    s32 twiddleStep;
+    s32 group;
+    s32 angle;
+    s32 cosine;
+    s32 sine;
+    s32 bottomImag;
+    s32 realTerm;
+    s32 imagTerm;
+    s32 swapIndex;
+    s32 value;
+    s32 other;
 
-    for (v8 = 0; v8 < a0; v8++) {
-        v16 = data_027c07e0[v8];
-        if (v8 < v16) {
-            v17 = data_027c05e0[v8];
-            v18 = data_027c05e0[v16];
-            data_027c05e0[v8] = v18;
-            data_027c05e0[v16] = v17;
+    for (group = 0; group < size; group++) {
+        swapIndex = gShortBitReversal[group];
+        if (group < swapIndex) {
+            value = gFftReal[group];
+            other = gFftReal[swapIndex];
+            gFftReal[group] = other;
+            gFftReal[swapIndex] = value;
         }
     }
-    for (v5 = 1; v5 < a0; v5 = v6) {
-        v6 = v5 << 1;
-        v15 = 0;
-        v7 = a0 / v6;
-        for (v8 = 0; v8 < v5; v8++) {
-            v9 = v15 * (0x10000 / a0);
-            v10 = COS_OF_ANGLE(v9);
-            v11 = SIN_OF_ANGLE(v9);
-            for (v1 = v8; v1 < a0; v1 += v6) {
-                v2 = v1 + v5;
-                v3 = data_027c05e0[v1];
-                v4 = data_027c05e0[v2];
-                v12 = data_027c03e0[v2];
-                v13 = MUL_FIXED12_ROUNDED(v11, v12) + MUL_FIXED12_ROUNDED(v10, v4);
-                data_027c05e0[v2] = v3 - v13;
-                data_027c05e0[v1] += v13;
-                v14 = MUL_FIXED12_ROUNDED(v10, v12) - MUL_FIXED12_ROUNDED(v11, v4);
-                v3 = data_027c03e0[v1];
-                data_027c03e0[v2] = v3 - v14;
-                data_027c03e0[v1] += v14;
+    for (span = 1; span < size; span = nextSpan) {
+        nextSpan = span << 1;
+        twiddle = 0;
+        twiddleStep = size / nextSpan;
+        for (group = 0; group < span; group++) {
+            angle = twiddle * (0x10000 / size);
+            cosine = COS_OF_ANGLE(angle);
+            sine = SIN_OF_ANGLE(angle);
+            for (top = group; top < size; top += nextSpan) {
+                bottom = top + span;
+                topValue = gFftReal[top];
+                bottomReal = gFftReal[bottom];
+                bottomImag = gFftImag[bottom];
+                realTerm = MUL_FIXED12_ROUNDED(sine, bottomImag) + MUL_FIXED12_ROUNDED(cosine, bottomReal);
+                gFftReal[bottom] = topValue - realTerm;
+                gFftReal[top] += realTerm;
+                imagTerm = MUL_FIXED12_ROUNDED(cosine, bottomImag) - MUL_FIXED12_ROUNDED(sine, bottomReal);
+                topValue = gFftImag[top];
+                gFftImag[bottom] = topValue - imagTerm;
+                gFftImag[top] += imagTerm;
             }
-            v15 += v7;
+            twiddle += twiddleStep;
         }
     }
 }
 
-void func_02095290(s16 *a0) {
+void ComputeShortSpectrum(s16 *samples) {
     s32 i;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v12;
-    vu32 b0;
+    s32 magnitude;
+    s32 bestMagnitude;
+    s32 bestBin;
+    s32 sourceBin;
+    vu32 zero;
 
     for (i = 0; i < 32; i++) {
-        data_027c05e0[i] = (a0[i] >> 8) << 12;
+        gFftReal[i] = (samples[i] >> 8) << 12;
     }
-    b0 = 0;
-    MIi_CpuClear32(b0, data_027c03e0, 0x80);
-    func_02095290_inline2(32);
+    zero = 0;
+    MIi_CpuClear32(zero, gFftImag, 0x80);
+    ComputeShortFft_inline(32);
     for (i = 0; i < 15; i++) {
-        data_027c05e0[i] /= 32;
-        data_027c03e0[i] /= 32;
+        gFftReal[i] /= 32;
+        gFftImag[i] /= 32;
     }
-    v2 = 0;
-    v3 = 1;
-    data_027c00dc[0] = v2;
+    bestMagnitude = 0;
+    bestBin = 1;
+    gVoiceMagnitudes[0] = bestMagnitude;
     for (i = 1; i < 15; i++) {
-        data_027c00dc[i] = (FX_Sqrt(MulFixedRounded_inline(data_027c05e0[i], data_027c05e0[i]) +
-                                    MulFixedRounded_inline(data_027c03e0[i], data_027c03e0[i]))
-                            << 3) >>
-                           12;
-        if (i > 1 && data_027c00dc[i] > 5) {
-            v1 = data_027c00dc[i];
-            if ((i - v3 < 0 && v2 < v1) || (i % v3 > (i / v3) * 2 && v3 - i % v3 > (i / v3) * 2 && v2 * 3 / 2 < v1) ||
-                v2 * 16 < v1) {
-                v2 = v1;
-                v3 = i;
+        gVoiceMagnitudes[i] = (FX_Sqrt(MulFixedRounded_inline(gFftReal[i], gFftReal[i]) +
+                                       MulFixedRounded_inline(gFftImag[i], gFftImag[i]))
+                               << 3) >>
+                              12;
+        if (i > 1 && gVoiceMagnitudes[i] > 5) {
+            magnitude = gVoiceMagnitudes[i];
+            if ((i - bestBin < 0 && bestMagnitude < magnitude) ||
+                (i % bestBin > (i / bestBin) * 2 && bestBin - i % bestBin > (i / bestBin) * 2 &&
+                 bestMagnitude * 3 / 2 < magnitude) ||
+                bestMagnitude * 16 < magnitude) {
+                bestMagnitude = magnitude;
+                bestBin = i;
             }
         }
     }
-    for (i = 0, v12 = 0; i < 14; i++) {
-        v1 = 0;
-        v1 += data_027c00dc[v12++];
-        data_027c005c.mUnk_00[i] = v1;
+    for (i = 0, sourceBin = 0; i < 14; i++) {
+        magnitude = 0;
+        magnitude += gVoiceMagnitudes[sourceBin++];
+        gVoiceSpectrum.mBins[i] = magnitude;
     }
     for (i = 14; i < 16; i++) {
-        data_027c005c.mUnk_00[i] = data_027c005c.mUnk_00[13];
+        gVoiceSpectrum.mBins[i] = gVoiceSpectrum.mBins[13];
     }
 }
 
-u32 data_0213d174 = 1;
-s32 data_0213d170 = 1;
-s32 data_0213d178 = -1;
-s32 data_0213d17c = 1;
-s32 data_0213d180[2] = {1, 3};
-u32 data_0213d188[2] = {1, 5};
-u32 data_0213d190[2] = {3, 2};
-u32 data_0213d198[2] = {6, 5};
+u32 gLessonVoiceMask = 1;
+s32 gVoiceResultMask = 1;
+s32 gVoiceStatus = -1;
+s32 gActiveVoiceMask = 1;
+s32 gLowSumNumerators[2] = {1, 3};
+u32 gLowSumDenominators[2] = {1, 5};
+u32 gBin1Divisors[2] = {3, 2};
+u32 gBin2Divisors[2] = {6, 5};
 
-s16 data_021545f8;
-extern struct Unk021545d8 *data_021545d8;
-extern NNSFndHeapHandle data_021545e0;
-s16 *data_0215465c;
-s32 data_02154660;
-s32 data_02154658;
+s16 gCapturePeakFloor;
+extern struct VoiceEntry *gVoiceInput;
+extern NNSFndHeapHandle gVoiceHeap;
+s16 *gRecordSamples;
+s32 gVoicePaused;
+s32 gRecordedSampleCount;
 
-s32 func_02094f74(s16 *a0, s32 *a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    u32 v7;
-    u32 v8;
-    enum func_02094f74_enum { func_02094f74_enum_0 } v9;
-    s32 v11;
-    u32 v12;
-    u32 v14;
+BOOL DetectVoiceSound(s16 *samples, s32 *level, s32 noiseLevel) {
+    s32 lowSum;
+    s32 middleSum;
+    s32 bin;
+    s32 magnitude;
+    s32 isLoud;
+    u32 total;
+    u32 bin13;
+    enum func_02094f74_enum { func_02094f74_enum_0 } isShaped;
+    s32 gainMode;
+    u32 lowBins;
+    u32 threshold;
 
-    v1 = 0;
-    v2 = v1;
-    data_02154688.mUnk_00 = v1;
-    data_02154688.mUnk_04 = v1;
-    data_02154688.mUnk_08 = v1;
-    data_02154688.mUnk_0c = v1;
-    data_02154688.mUnk_10 = v1;
-    data_02154688.mUnk_14 = v1;
-    data_02154688.mUnk_18 = v1;
-    func_02095290(a0);
-    for (v3 = 1; v3 < 0x10; v3++) {
-        v4 = data_027c005c.mUnk_00[v3];
-        data_02154688.mUnk_10 += v4;
-        if (v3 < 3) {
-            v1 += v4;
-        } else if (v3 < 8) {
-            v2 += v4;
+    lowSum = 0;
+    middleSum = lowSum;
+    gVoiceBandStats.mLowSum = lowSum;
+    gVoiceBandStats.mHighSum = lowSum;
+    gVoiceBandStats.mLowMax = lowSum;
+    gVoiceBandStats.mHighMax = lowSum;
+    gVoiceBandStats.mTotalSum = lowSum;
+    gVoiceBandStats.mMidSum = lowSum;
+    gVoiceBandStats.mTopMax = lowSum;
+    ComputeShortSpectrum(samples);
+    for (bin = 1; bin < 0x10; bin++) {
+        magnitude = gVoiceSpectrum.mBins[bin];
+        gVoiceBandStats.mTotalSum += magnitude;
+        if (bin < 3) {
+            lowSum += magnitude;
+        } else if (bin < 8) {
+            middleSum += magnitude;
         }
-        if (v3 < 4) {
-            data_02154688.mUnk_00 += v4;
-            if (data_02154688.mUnk_08 < v4) {
-                data_02154688.mUnk_08 = v4;
+        if (bin < 4) {
+            gVoiceBandStats.mLowSum += magnitude;
+            if (gVoiceBandStats.mLowMax < magnitude) {
+                gVoiceBandStats.mLowMax = magnitude;
             }
-        } else if (v3 > 7) {
-            if (v3 < 0xc) {
-                data_02154688.mUnk_04 += v4;
+        } else if (bin > 7) {
+            if (bin < 0xc) {
+                gVoiceBandStats.mHighSum += magnitude;
             }
-            if (data_02154688.mUnk_0c < v4) {
-                data_02154688.mUnk_0c = v4;
+            if (gVoiceBandStats.mHighMax < magnitude) {
+                gVoiceBandStats.mHighMax = magnitude;
             }
         }
-        if (v3 >= 4 && v3 <= 0xb) {
-            data_02154688.mUnk_14 += v4;
-        } else if (v3 > 0xb && data_02154688.mUnk_18 < v4) {
-            data_02154688.mUnk_18 = v4;
+        if (bin >= 4 && bin <= 0xb) {
+            gVoiceBandStats.mMidSum += magnitude;
+        } else if (bin > 0xb && gVoiceBandStats.mTopMax < magnitude) {
+            gVoiceBandStats.mTopMax = magnitude;
         }
     }
-    v6 = 0;
-    *a1 = data_02154688.mUnk_10;
-    v7 = data_02154688.mUnk_10;
-    v8 = data_027c005c.mUnk_34;
-    v9 = 0;
-    if (v8 >= v7 / 10 && data_027c005c.mUnk_04 <= v7 / 20) {
-        v9 = 1;
+    isLoud = FALSE;
+    *level = gVoiceBandStats.mTotalSum;
+    total = gVoiceBandStats.mTotalSum;
+    bin13 = gVoiceSpectrum.mBin13;
+    isShaped = 0;
+    if (bin13 >= total / 10 && gVoiceSpectrum.mBin1 <= total / 20) {
+        isShaped = 1;
     }
-    if (v9 != 0 && v7 >= (u32) (a2 * 0xb) / 10) {
-        v6 = 1;
+    if (isShaped != 0 && total >= (u32) (noiseLevel * 0xb) / 10) {
+        isLoud = TRUE;
     }
-    v11 = data_02154650;
-    v12 = data_02154688.mUnk_00;
-    if (!(((v12 < a2 * data_0213d180[v11] / data_0213d188[v11] && v7 < (u32) (a2 * 0xb) / 10) ||
-           ((data_02154688.mUnk_08 << 1) / 3 <= data_02154688.mUnk_0c &&
-            (s32) (v12 << 1) / 3 <= data_02154688.mUnk_04 &&
-            data_027c005c.mUnk_3c + (v8 + data_027c005c.mUnk_38) <= (v7 << 2) / 10)) &&
-          v6 == 0)) {
-        v14 = a2 * 3;
-        if (v7 >= v14 || v2 * 0xa / 22 < v1 || v6 != 0) {
-            if ((data_02154610 == 0 || v14 <= v7) && (v7 >= v14 || data_027c005c.mUnk_04 < v7 / data_0213d190[v11] ||
-                                                      data_027c005c.mUnk_08 > v7 / data_0213d198[v11])) {
-                return 1;
+    gainMode = gUseMaxMicGain;
+    lowBins = gVoiceBandStats.mLowSum;
+    if (!(((lowBins < noiseLevel * gLowSumNumerators[gainMode] / gLowSumDenominators[gainMode] &&
+            total < (u32) (noiseLevel * 0xb) / 10) ||
+           ((gVoiceBandStats.mLowMax << 1) / 3 <= gVoiceBandStats.mHighMax &&
+            (s32) (lowBins << 1) / 3 <= gVoiceBandStats.mHighSum &&
+            gVoiceSpectrum.mBin15 + (bin13 + gVoiceSpectrum.mBin14) <= (total << 2) / 10)) &&
+          isLoud == 0)) {
+        threshold = noiseLevel * 3;
+        if (total >= threshold || middleSum * 0xa / 22 < lowSum || isLoud != 0) {
+            if ((gStrictDetectTimer == 0 || threshold <= total) &&
+                (total >= threshold || gVoiceSpectrum.mBin1 < total / gBin1Divisors[gainMode] ||
+                 gVoiceSpectrum.mBin2 > total / gBin2Divisors[gainMode])) {
+                return TRUE;
             }
         } else {
-            data_02154610 = 3;
+            gStrictDetectTimer = 3;
         }
     }
-    if (data_02154610 != 0) {
-        data_02154610--;
+    if (gStrictDetectTimer != 0) {
+        gStrictDetectTimer--;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_02094f1c(s32 a0, s32 a1) {
-    func_02094bf0(&data_02154664[a0], a1);
-    data_0215467c[a0]->mUnk_94[a1].mUnk_00 = 1;
-    data_0215467c[a0]->mUnk_94[a1].mUnk_04 = 1;
+void AddVoiceEntryFromInput(s32 dogIndex, s32 entryIndex) {
+    CopyInputToVoiceEntry(&gVoiceDictionaries[dogIndex], entryIndex);
+    gVoiceDictionaryRefs[dogIndex]->mEntries[entryIndex].mEnabled = 1;
+    gVoiceDictionaryRefs[dogIndex]->mEntries[entryIndex].mRecorded = 1;
 }
 
-s32 func_02094e54(s32 a0, struct Unk02093bc4 *a1) {
-    s32 v2;
-    s32 v1;
-    struct Unk02093bc4 *v3;
+s32 AttachVoicePatterns(s32 dogIndex, struct VoicePattern *patterns) {
+    s32 index;
+    s32 invalidMask;
+    struct VoicePattern *pattern;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = a1;
+    invalidMask = 0;
+    index = 0;
+    pattern = patterns;
     do {
-        if (a1) {
-            if (v3->mUnk_00 == 0 || v3->mUnk_02 != 0x100) {
-                v1 |= 1 << v2;
+        if (patterns) {
+            if (pattern->mSampleCount == 0 || pattern->mVersion != 0x100) {
+                invalidMask |= 1 << index;
             }
-            data_0215467c[a0]->mUnk_94[v2].mUnk_14 = v3;
-            if (data_0215467c[a0]->mUnk_94[v2].mUnk_14->mUnk_00 != 0) {
-                data_0215467c[a0]->mUnk_94[v2].mUnk_00 = 0;
-                data_0215467c[a0]->mUnk_94[v2].mUnk_04 = 1;
+            gVoiceDictionaryRefs[dogIndex]->mEntries[index].mPattern = pattern;
+            if (gVoiceDictionaryRefs[dogIndex]->mEntries[index].mPattern->mSampleCount != 0) {
+                gVoiceDictionaryRefs[dogIndex]->mEntries[index].mEnabled = 0;
+                gVoiceDictionaryRefs[dogIndex]->mEntries[index].mRecorded = 1;
             }
         } else {
-            data_0215467c[a0]->mUnk_94[v2].mUnk_00 = 0;
-            data_0215467c[a0]->mUnk_94[v2].mUnk_04 = 0;
+            gVoiceDictionaryRefs[dogIndex]->mEntries[index].mEnabled = 0;
+            gVoiceDictionaryRefs[dogIndex]->mEntries[index].mRecorded = 0;
         }
-        v3++;
-        v2++;
-    } while (v2 < 0x14);
-    return v1;
+        pattern++;
+        index++;
+    } while (index < 0x14);
+    return invalidMask;
 }
 
-s32 func_02094db4(s32 a0) {
-    s16 *v1;
-    s16 *v2;
-    s32 v5;
+s32 FinishVoicePatternRecording(s32 entryIndex) {
+    s16 *endPos;
+    s16 *startPos;
+    s32 peak;
 
-    if (data_02154624 == 1) {
-        data_02154624 = 0;
+    if (gVoiceSampling == 1) {
+        gVoiceSampling = 0;
         func_02097550();
-        v1 = data_0215461c;
-        v2 = data_0215465c;
-        v5 = data_021545f4;
-        data_02154604 = v1;
-        data_02154658 = v1 - v2;
-        return func_02094740(data_02154664, a0, v2, v1 - v2, v5);
+        endPos = gVoiceEndPos;
+        startPos = gRecordSamples;
+        peak = gRecordPeak;
+        gRecordPos = endPos;
+        gRecordedSampleCount = endPos - startPos;
+        return StoreVoiceEntry(gVoiceDictionaries, entryIndex, startPos, endPos - startPos, peak);
     }
     return 0;
 }
 
-s32 func_02094d9c(s32 a0) {
-    return func_020946d0(data_02154664, a0);
+BOOL EraseFirstDogVoiceEntry(s32 entryIndex) {
+    return EraseVoiceEntry(gVoiceDictionaries, entryIndex);
 }

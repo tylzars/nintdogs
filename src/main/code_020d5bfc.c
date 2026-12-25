@@ -102,7 +102,7 @@ s32 RunField(void *args) {
     s32 kind;
 
     LoadField(args);
-    func_02096c3c();
+    ResumeVoiceSampling();
     func_02003de8(0xf);
     for (modeWork = data_02159e74->mUnk_04; modeWork->mUnk_0c == 0; modeWork = data_02159e74->mUnk_04) {
         func_0200412c();

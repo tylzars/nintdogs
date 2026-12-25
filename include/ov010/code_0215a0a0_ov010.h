@@ -30,7 +30,7 @@ struct SlotGraphView {
     /* 6748 */ s32 mCurrentShift;
     /* 674c */ s32 mShowSlotCurves;
     /* 6750 */ s32 mShowCurrentCurves;
-    /* 6754 */ struct Unk02093bc4 mSlotRecords[3][20];
+    /* 6754 */ struct VoicePattern mSlotRecords[3][20];
 };
 
 extern struct SlotGraphView *gSlotGraphView;

@@ -12,351 +12,354 @@
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
 
-s32 func_02094814(struct Unk021545d8 *a0, s16 *a1, s32 *a2, s32 a3, s16 a4) {
-    s32 v1;
+s32 BuildVoiceInput(struct VoiceEntry *input, s16 *samples, s32 *sampleCount, s32 gate, s16 peak) {
+    s32 result;
 
-    v1 = func_020940a0(a1, a2, a3, a4);
-    if (v1 >= 0) {
-        if (func_02093bc4(a0->mUnk_14, a1, *a2) != 1) {
-            v1 = -4;
+    result = TrimVoiceSamples(samples, sampleCount, gate, peak);
+    if (result >= 0) {
+        if (ComputeVoiceEnvelope(input->mPattern, samples, *sampleCount) != TRUE) {
+            result = -4;
         } else {
-            func_02093754(a0->mUnk_14, a1, *a2, a4);
-            a0->mUnk_14->mUnk_02 = 0x100;
+            ComputeVoiceBandLevelsWrapper(input->mPattern, samples, *sampleCount, peak);
+            input->mPattern->mVersion = 0x100;
         }
     }
-    return v1;
+    return result;
 }
 
-s32 func_02094740(struct Unk02154664B **a0, u32 a1, s16 *a2, struct Unk020940a0 a3) {
-    struct Unk02154664B *v1;
-    s32 v2;
-    struct Unk021545d8 *v3;
+s32 StoreVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex, s16 *samples, struct VoiceSampleInfo info) {
+    struct VoiceDictionary *dict;
+    s32 result;
+    struct VoiceEntry *entry;
 
-    if (!a0 || !(v1 = *a0)) {
+    if (!dictionary || !(dict = *dictionary)) {
         return 0;
     }
-    if (a1 >= v1->mUnk_00) {
+    if (entryIndex >= dict->mEntryCount) {
         return 0;
     }
-    v2 = func_020940a0(a2, &a3.mUnk_00, 0, a3.mUnk_04);
-    if (v2 >= 0) {
-        v3 = &(*a0)->mUnk_94[a1];
-        if (func_02093bc4(v3->mUnk_14, a2, a3.mUnk_00) != 1) {
-            v2 = -4;
+    result = TrimVoiceSamples(samples, &info.mSampleCount, 0, info.mPeak);
+    if (result >= 0) {
+        entry = &(*dictionary)->mEntries[entryIndex];
+        if (ComputeVoiceEnvelope(entry->mPattern, samples, info.mSampleCount) != TRUE) {
+            result = -4;
         } else {
-            func_02093754(v3->mUnk_14, a2, a3.mUnk_00, a3.mUnk_04);
-            v3->mUnk_04 = 1;
-            v3->mUnk_00 = 1;
+            ComputeVoiceBandLevelsWrapper(entry->mPattern, samples, info.mSampleCount, info.mPeak);
+            entry->mRecorded = 1;
+            entry->mEnabled = 1;
         }
     }
-    return v2;
+    return result;
 }
 
-s32 func_020946d0(struct Unk02154664B **a0, u32 a1) {
-    s32 v3;
-    struct Unk021545d8 *v2;
-    struct Unk02154664B *v1;
+BOOL EraseVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex) {
+    s32 slot;
+    struct VoiceEntry *entry;
+    struct VoiceDictionary *dict;
 
-    if (!a0 || !(v1 = *a0)) {
-        return 0;
+    if (!dictionary || !(dict = *dictionary)) {
+        return FALSE;
     }
-    if (a1 >= v1->mUnk_00) {
-        return 0;
+    if (entryIndex >= dict->mEntryCount) {
+        return FALSE;
     }
-    v2 = &v1->mUnk_94[a1];
-    for (v3 = 0; v3 < 0x30; v3++) {
-        v2->mUnk_14->mUnk_04[v3] = 0;
-        v2->mUnk_14->mUnk_64[v3] = 0;
+    entry = &dict->mEntries[entryIndex];
+    for (slot = 0; slot < 0x30; slot++) {
+        entry->mPattern->mUpperEnvelope[slot] = 0;
+        entry->mPattern->mLowerEnvelope[slot] = 0;
     }
-    v2->mUnk_04 = 0;
-    return 1;
+    entry->mRecorded = 0;
+    return TRUE;
 }
 
-static inline void func_0209464c_inline(s32 *a0, s32 a1) {
-    s32 v2;
-    s32 v1;
-    s32 v4;
-    s32 v3;
+static inline void BuildBitReversal_inline(s32 *table, s32 size) {
+    s32 index;
+    s32 value;
+    s32 bit;
+    s32 half;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = a1 / 2;
+    value = 0;
+    index = 0;
+    half = size / 2;
     while (TRUE) {
-        a0[v2] = v1;
-        v2++;
-        if (v2 >= a1) {
+        table[index] = value;
+        index++;
+        if (index >= size) {
             return;
         }
-        v4 = v3;
-        while (v4 <= v1) {
-            if (v4 == 0) {
+        bit = half;
+        while (bit <= value) {
+            if (bit == 0) {
                 OS_Terminate();
             }
-            v1 -= v4;
-            v4 /= 2;
+            value -= bit;
+            bit /= 2;
         }
-        v1 += v4;
+        value += bit;
     }
 }
 
-void func_0209464c(s32 *a0, s32 a1) {
-    if (a1 > 128) {
+void BuildBitReversal(s32 *table, s32 size) {
+    if (size > 128) {
         OS_Terminate();
     }
-    func_0209464c_inline(a0, a1);
+    BuildBitReversal_inline(table, size);
 }
 
-static inline void func_02094204_inline2(s32 n) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v15;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v16;
-    s32 v17;
-    s32 v18;
+static inline void ComputeFft_inline(s32 n) {
+    s32 top;
+    s32 bottom;
+    s32 topValue;
+    s32 bottomReal;
+    s32 span;
+    s32 twiddle;
+    s32 nextSpan;
+    s32 twiddleStep;
+    s32 group;
+    s32 angle;
+    s32 cosine;
+    s32 sine;
+    s32 bottomImag;
+    s32 realTerm;
+    s32 imagTerm;
+    s32 swapIndex;
+    s32 value;
+    s32 other;
 
-    for (v8 = 0; v8 < n; v8++) {
-        v16 = data_027c01e0[v8];
-        if (v8 < v16) {
-            v17 = data_027c05e0[v8];
-            v18 = data_027c05e0[v16];
-            data_027c05e0[v8] = v18;
-            data_027c05e0[v16] = v17;
+    for (group = 0; group < n; group++) {
+        swapIndex = gBitReversal[group];
+        if (group < swapIndex) {
+            value = gFftReal[group];
+            other = gFftReal[swapIndex];
+            gFftReal[group] = other;
+            gFftReal[swapIndex] = value;
         }
     }
-    for (v5 = 1; v5 < n; v5 = v6) {
-        v6 = v5 << 1;
-        v15 = 0;
-        v7 = n / v6;
-        for (v8 = 0; v8 < v5; v8++) {
-            v9 = v15 * (0x10000 / n);
-            v10 = COS_OF_ANGLE(v9);
-            v11 = SIN_OF_ANGLE(v9);
-            for (v1 = v8; v1 < n; v1 += v6) {
-                v2 = v1 + v5;
-                v3 = data_027c05e0[v1];
-                v4 = data_027c05e0[v2];
-                v12 = data_027c03e0[v2];
-                v13 = MUL_FIXED12_ROUNDED_S64(v11, v12) + MUL_FIXED12_ROUNDED_S64(v10, v4);
-                data_027c05e0[v2] = v3 - v13;
-                data_027c05e0[v1] += v13;
-                v14 = MUL_FIXED12_ROUNDED_S64(v10, v12) - MUL_FIXED12_ROUNDED_S64(v11, v4);
-                v3 = data_027c03e0[v1];
-                data_027c03e0[v2] = v3 - v14;
-                data_027c03e0[v1] += v14;
+    for (span = 1; span < n; span = nextSpan) {
+        nextSpan = span << 1;
+        twiddle = 0;
+        twiddleStep = n / nextSpan;
+        for (group = 0; group < span; group++) {
+            angle = twiddle * (0x10000 / n);
+            cosine = COS_OF_ANGLE(angle);
+            sine = SIN_OF_ANGLE(angle);
+            for (top = group; top < n; top += nextSpan) {
+                bottom = top + span;
+                topValue = gFftReal[top];
+                bottomReal = gFftReal[bottom];
+                bottomImag = gFftImag[bottom];
+                realTerm = MUL_FIXED12_ROUNDED_S64(sine, bottomImag) + MUL_FIXED12_ROUNDED_S64(cosine, bottomReal);
+                gFftReal[bottom] = topValue - realTerm;
+                gFftReal[top] += realTerm;
+                imagTerm = MUL_FIXED12_ROUNDED_S64(cosine, bottomImag) - MUL_FIXED12_ROUNDED_S64(sine, bottomReal);
+                topValue = gFftImag[top];
+                gFftImag[bottom] = topValue - imagTerm;
+                gFftImag[top] += imagTerm;
             }
-            v15 += v7;
+            twiddle += twiddleStep;
         }
     }
 }
 
-static inline s32 func_02094204_inline3(s32 *a0) {
-    s32 v1;
-    s32 v2;
+static inline s32 AverageBinPair_inline(s32 *values) {
+    s32 index;
+    s32 sum;
 
-    v2 = 0;
-    for (v1 = 0; v1 < 2; v1++) {
-        v2 += a0[v1];
+    sum = 0;
+    for (index = 0; index < 2; index++) {
+        sum += values[index];
     }
-    return v2 / 2;
+    return sum / 2;
 }
 
-void func_02094204(s16 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    vu32 b0;
+void ComputeVoiceSpectrum(s16 *samples) {
+    s32 bin;
+    s32 bestMagnitude;
+    s32 imag;
+    s32 real;
+    s32 bestBin;
+    s32 magnitude;
+    vu32 zero;
 
-    for (v1 = 0; v1 < 128; v1++) {
-        data_027c05e0[v1] = (a0[v1] >> 6) << 12;
+    for (bin = 0; bin < 128; bin++) {
+        gFftReal[bin] = (samples[bin] >> 6) << 12;
     }
-    b0 = 0;
-    MIi_CpuClear32(b0, data_027c03e0, 0x200);
-    func_02094204_inline2(128);
-    for (v1 = 0; v1 < 65; v1++) {
-        data_027c05e0[v1] /= 128;
-        data_027c03e0[v1] /= 128;
+    zero = 0;
+    MIi_CpuClear32(zero, gFftImag, 0x200);
+    ComputeFft_inline(128);
+    for (bin = 0; bin < 65; bin++) {
+        gFftReal[bin] /= 128;
+        gFftImag[bin] /= 128;
     }
-    v2 = 0;
-    v5 = 1;
-    data_027c00dc[0] = 0;
-    for (v1 = 1; v1 < 65; v1++) {
-        v3 = data_027c03e0[v1];
-        v4 = data_027c05e0[v1];
-        data_027c00dc[v1] = (FX_Sqrt(MulFixedRounded_inline2(v4, v4) + MulFixedRounded_inline2(v3, v3)) << 3) >> 12;
-        if (v1 > 6) {
-            v6 = data_027c00dc[v1];
-            if (v6 > 5) {
-                if ((v1 - v5 < 3 && v2 < v6) ||
-                    (v1 % v5 > v1 / v5 * 2 && v5 - v1 % v5 > v1 / v5 * 2 && v2 * 3 / 2 < v6) || v2 << 4 < v6) {
-                    v2 = v6;
-                    v5 = v1;
+    bestMagnitude = 0;
+    bestBin = 1;
+    gVoiceMagnitudes[0] = 0;
+    for (bin = 1; bin < 65; bin++) {
+        imag = gFftImag[bin];
+        real = gFftReal[bin];
+        gVoiceMagnitudes[bin] =
+            (FX_Sqrt(MulFixedRounded_inline2(real, real) + MulFixedRounded_inline2(imag, imag)) << 3) >> 12;
+        if (bin > 6) {
+            magnitude = gVoiceMagnitudes[bin];
+            if (magnitude > 5) {
+                if ((bin - bestBin < 3 && bestMagnitude < magnitude) ||
+                    (bin % bestBin > bin / bestBin * 2 && bestBin - bin % bestBin > bin / bestBin * 2 &&
+                     bestMagnitude * 3 / 2 < magnitude) ||
+                    bestMagnitude << 4 < magnitude) {
+                    bestMagnitude = magnitude;
+                    bestBin = bin;
                 }
             }
         }
     }
-    for (v1 = 0; v1 < 32; v1++) {
-        data_027c005c.mUnk_00[v1] = func_02094204_inline3(&data_027c00dc[v1 * 2]);
+    for (bin = 0; bin < 32; bin++) {
+        gVoiceSpectrum.mBins[bin] = AverageBinPair_inline(&gVoiceMagnitudes[bin * 2]);
     }
 }
 
-void func_0209419c(void) {
-    func_0209464c_inline(data_027c01e0, 128);
+void InitBitReversal(void) {
+    BuildBitReversal_inline(gBitReversal, 128);
 }
 
-void func_0209417c(struct Unk021545d8 *a0) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
-    a0->mUnk_14 = 0;
+void ClearVoiceEntry(struct VoiceEntry *entry) {
+    entry->mEnabled = 0;
+    entry->mRecorded = 0;
+    entry->mShift = 0;
+    entry->mEnvelopeScore = 0;
+    entry->mScore = 0;
+    entry->mPattern = NULL;
 }
 
-s32 func_020940a0(s16 *a0, s32 *a1, s32 a2, s32 a3) {
-    u32 v1;
-    s32 v2;
-    u32 v3;
-    u32 v4;
-    s32 b0;
-    s32 b4;
+s32 TrimVoiceSamples(s16 *samples, s32 *sampleCount, s32 gate, s32 peak) {
+    u32 count;
+    s32 gain;
+    u32 length;
+    u32 index;
+    s32 start;
+    s32 spanLength;
 
-    v1 = *a1;
-    if (v1 < 0x3e8) {
+    count = *sampleCount;
+    if (count < 0x3e8) {
         return -2;
     }
-    if (a3 != 0x7fff) {
-        v2 = func_02093e00(a0, v1, 0, a3);
-        if (v2 >= 0x6000) {
+    if (peak != 0x7fff) {
+        gain = NormalizeVoiceSamples(samples, count, 0, peak);
+        if (gain >= 0x6000) {
             return -3;
         }
-        if (v2 < 0x1000) {
+        if (gain < 0x1000) {
             return -4;
         }
     }
-    func_02093f10(a0, *a1, &b0, &b4);
-    v3 = b4;
-    if (v3 <= 0x3e8) {
+    FindVoiceSpan(samples, *sampleCount, &start, &spanLength);
+    length = spanLength;
+    if (length <= 0x3e8) {
         return -2;
     }
-    for (v4 = 0; v4 < v3; v3 = b4) {
-        a0[v4] = a0[b0 + v4];
-        v4++;
+    for (index = 0; index < length; length = spanLength) {
+        samples[index] = samples[start + index];
+        index++;
     }
-    *a1 = v3;
+    *sampleCount = length;
     return 0;
 }
 
-static inline s32 func_02093f10_inline(u32 a0) {
-    return a0;
+static inline s32 ToSigned_inline(u32 value) {
+    return value;
 }
 
-void func_02093f10(s16 *a0, s32 a1, s32 *a2, s32 *a3) {
-    u32 v3;
-    u32 v6;
-    s32 v8;
-    s32 v9;
+void FindVoiceSpan(s16 *samples, s32 sampleCount, s32 *start, s32 *length) {
+    u32 pos;
+    u32 endPos;
+    s32 loudBins;
+    s32 bin;
 
-    for (v3 = 0; v3 < func_02093f10_inline(a1) - 0x80; v3 += 0x80) {
-        func_02094204(&a0[v3]);
-        if ((data_027c005c.mUnk_0c >= 0x1e ||
-             data_027c005c.mUnk_0c + (data_027c005c.mUnk_04 + data_027c005c.mUnk_08) >= 0x32 ||
-             data_027c005c.mUnk_74 + (data_027c005c.mUnk_7c + data_027c005c.mUnk_78) >= 0x1e) &&
-            (data_027c005c.mUnk_08 >= 0x40 || data_027c005c.mUnk_0c >= 0x40)) {
-            *a2 = v3;
+    for (pos = 0; pos < ToSigned_inline(sampleCount) - 0x80; pos += 0x80) {
+        ComputeVoiceSpectrum(&samples[pos]);
+        if ((gVoiceSpectrum.mBin3 >= 0x1e ||
+             gVoiceSpectrum.mBin3 + (gVoiceSpectrum.mBin1 + gVoiceSpectrum.mBin2) >= 0x32 ||
+             gVoiceSpectrum.mBin29 + (gVoiceSpectrum.mBin31 + gVoiceSpectrum.mBin30) >= 0x1e) &&
+            (gVoiceSpectrum.mBin2 >= 0x40 || gVoiceSpectrum.mBin3 >= 0x40)) {
+            *start = pos;
             break;
         }
     }
-    v6 = a1 - 0x80;
-    v6 = func_02093f10_inline(v6);
-    if (v3 >= v6) {
-        *a3 = 0;
+    endPos = sampleCount - 0x80;
+    endPos = ToSigned_inline(endPos);
+    if (pos >= endPos) {
+        *length = 0;
         return;
     }
-    for (; v6 > (*a2 + 0x80); v6 -= 0x80) {
-        v8 = 0;
-        func_02094204(&a0[v6]);
-        for (v9 = 1; v9 < 0x11; v9++) {
-            if (data_027c005c.mUnk_00[v9] > 0x2a) {
-                v8++;
-                if (v8 > 1) {
+    for (; endPos > (*start + 0x80); endPos -= 0x80) {
+        loudBins = 0;
+        ComputeVoiceSpectrum(&samples[endPos]);
+        for (bin = 1; bin < 0x11; bin++) {
+            if (gVoiceSpectrum.mBins[bin] > 0x2a) {
+                loudBins++;
+                if (loudBins > 1) {
                     break;
                 }
             }
         }
-        if (v8 > 1) {
-            if (v6 == a1 - 0x81) {
-                *a3 = a1 - *a2;
+        if (loudBins > 1) {
+            if (endPos == sampleCount - 0x81) {
+                *length = sampleCount - *start;
             } else {
-                *a3 = v6 - *a2 + 0x80;
+                *length = endPos - *start + 0x80;
             }
             break;
         }
     }
-    if (v6 <= (*a2 + 0x80)) {
-        *a3 = 0;
+    if (endPos <= (*start + 0x80)) {
+        *length = 0;
     }
 }
 
-s32 func_02093e00(s16 *a0, u32 a1, s32 a2, s32 a3) {
-    u32 v1;
-    s32 v2;
-    s32 v3;
+s32 NormalizeVoiceSamples(s16 *samples, u32 sampleCount, s32 gate, s32 knownPeak) {
+    u32 index;
+    s32 peak;
+    s32 gain;
     s32 v4;
     s32 v5;
-    s32 v6;
-    s16 v7;
-    s32 v10;
+    s32 sample;
+    s16 magnitude;
+    s32 scaled;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = 0x1000;
-    if (a3 != 0x7fff || a3 == 0) {
-        for (; v1 < a1; v1++) {
-            if (a0[v1] < a2 && a0[v1] > -a2) {
-                a0[v1] = 0;
+    index = 0;
+    peak = 0;
+    gain = 0x1000;
+    if (knownPeak != 0x7fff || knownPeak == 0) {
+        for (; index < sampleCount; index++) {
+            if (samples[index] < gate && samples[index] > -gate) {
+                samples[index] = 0;
             }
-            v6 = a0[v1];
-            if (v6 < 0) {
-                v6 = -v6;
+            sample = samples[index];
+            if (sample < 0) {
+                sample = -sample;
             }
-            v7 = v6;
-            if (v2 < v7) {
-                v2 = v7;
+            magnitude = sample;
+            if (peak < magnitude) {
+                peak = magnitude;
             }
         }
     } else {
-        v2 = a3;
+        peak = knownPeak;
     }
-    if (v2 < 0x7ff0 && (v3 = FX_Div(0x7ff0, v2)) > 0x1000) {
-        for (v1 = 0; v1 < a1; v1++) {
-            v10 = a0[v1] << 0xc;
-            a0[v1] = MUL_FIXED12_ROUNDED_S64(v10, v3) >> 0xc;
+    if (peak < 0x7ff0 && (gain = FX_Div(0x7ff0, peak)) > 0x1000) {
+        for (index = 0; index < sampleCount; index++) {
+            scaled = samples[index] << 0xc;
+            samples[index] = MUL_FIXED12_ROUNDED_S64(scaled, gain) >> 0xc;
         }
     }
-    return v3;
+    return gain;
 }
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
-struct Unk02094f74Y data_027c005c = {0};
-s32 data_027c00dc[65] = {0};
-s32 data_027c01e0[128] = {0};
-s32 data_027c03e0[128] = {0};
-s32 data_027c05e0[128] = {0};
+struct VoiceSpectrum gVoiceSpectrum = {0};
+s32 gVoiceMagnitudes[65] = {0};
+s32 gBitReversal[128] = {0};
+s32 gFftImag[128] = {0};
+s32 gFftReal[128] = {0};
 
 #pragma section DTCM end

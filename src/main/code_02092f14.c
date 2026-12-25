@@ -4,59 +4,59 @@
 #include "code_02093754.h"
 #include "code_02093e00.h"
 
-void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
-    s32 v9[8];
-    u8 v10[3][8];
-    u32 v12;
-    s32 v1;
-    s32 v5;
-    s32 v4;
-    s32 v2;
+void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 sampleCount) {
+    s32 bandPeaks[8];
+    u8 history[3][8];
+    u32 samplesDone;
+    s32 position;
+    s32 frameEnd;
+    s32 frameStep;
+    s32 chunkSize;
     u8 k;
     s32 y;
-    s32 v3;
-    s32 v6;
+    s32 noiseSum;
+    s32 minLow;
     s32 x;
     s32 z;
-    s32 v8;
-    u32 v11;
+    s32 floorPeak;
+    u32 frameIndex;
     s32 i;
     s32 j;
-    s32 v7;
-    u8 v13;
+    s32 lowPeak;
+    u8 level;
 
-    v1 = 0;
+    position = 0;
     k = 0;
-    v2 = 128;
-    v11 = 0;
-    v3 = 0;
-    if (a2 <= 8000) {
+    chunkSize = 128;
+    frameIndex = 0;
+    noiseSum = 0;
+    if (sampleCount <= 8000) {
         for (i = 0; i < 8; i++) {
-            v9[i] = v1;
-            v10[0][i] = v1;
-            v10[1][i] = v1;
-            v10[2][i] = v1;
+            bandPeaks[i] = position;
+            history[0][i] = position;
+            history[1][i] = position;
+            history[2][i] = position;
         }
     }
     for (i = 0; i < 8; i++) {
-        v9[i] = 0;
+        bandPeaks[i] = 0;
     }
-    v4 = FX_Div(a2 << 12, 0x1e000);
-    v5 = v4;
-    if ((v4 >> 12) < 128) {
-        v2 = (v4 >> 12) + 1;
+    frameStep = FX_Div(sampleCount << 12, 0x1e000);
+    frameEnd = frameStep;
+    if ((frameStep >> 12) < 128) {
+        chunkSize = (frameStep >> 12) + 1;
     }
-    for (v12 = 0; v12 < a2; a1 += v2, v12 += v2) {
+    for (samplesDone = 0; samplesDone < sampleCount; samples += chunkSize, samplesDone += chunkSize) {
         x = 0;
-        if (v11 >= 30) {
+        if (frameIndex >= 30) {
             OS_Terminate();
         }
-        if (a2 - v12 >= 128) {
-            func_02094204(a1);
+        if (sampleCount - samplesDone >= 128) {
+            ComputeVoiceSpectrum(samples);
         }
         for (i = 1; i < 17; i++) {
-            if (x < data_027c005c.mUnk_00[i]) {
-                x = data_027c005c.mUnk_00[i];
+            if (x < gVoiceSpectrum.mBins[i]) {
+                x = gVoiceSpectrum.mBins[i];
             }
         }
         if (x >= 128) {
@@ -67,9 +67,9 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
         if (x > 42) {
             z = FX_Div(y << 12, x << 12);
             for (j = 0; j < 32; j++) {
-                data_027c005c.mUnk_00[j] = MUL_FIXED12_ROUNDED(z, data_027c005c.mUnk_00[j] << 12) >> 12;
-                if (data_027c005c.mUnk_00[j] > 255) {
-                    data_027c005c.mUnk_00[j] = 255;
+                gVoiceSpectrum.mBins[j] = MUL_FIXED12_ROUNDED(z, gVoiceSpectrum.mBins[j] << 12) >> 12;
+                if (gVoiceSpectrum.mBins[j] > 255) {
+                    gVoiceSpectrum.mBins[j] = 255;
                 }
             }
         }
@@ -77,82 +77,82 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
             for (i = 1; i < 32; i++) {
                 switch (i) {
                     case 1:
-                        if (v9[0] < data_027c005c.mUnk_00[i]) {
-                            v9[0] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[0] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[0] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 2:
-                        if (v9[0] < data_027c005c.mUnk_00[i]) {
-                            v9[0] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[0] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[0] = gVoiceSpectrum.mBins[i];
                         }
-                        if (v9[1] < data_027c005c.mUnk_00[i]) {
-                            v9[1] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[1] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[1] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 3:
-                        if (v9[1] < data_027c005c.mUnk_00[i]) {
-                            v9[1] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[1] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[1] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 4:
-                        if (v9[1] < data_027c005c.mUnk_00[i]) {
-                            v9[1] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[1] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[1] = gVoiceSpectrum.mBins[i];
                         }
-                        if (v9[2] < data_027c005c.mUnk_00[i]) {
-                            v9[2] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[2] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[2] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 5:
-                        if (v9[2] < data_027c005c.mUnk_00[i]) {
-                            v9[2] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[2] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[2] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 6:
-                        if (v9[2] < data_027c005c.mUnk_00[i]) {
-                            v9[2] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[2] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[2] = gVoiceSpectrum.mBins[i];
                         }
-                        if (v9[3] < data_027c005c.mUnk_00[i]) {
-                            v9[3] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[3] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[3] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 7:
-                        if (v9[3] < data_027c005c.mUnk_00[i]) {
-                            v9[3] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[3] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[3] = gVoiceSpectrum.mBins[i];
                         }
-                        if (v9[4] < data_027c005c.mUnk_00[i]) {
-                            v9[4] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[4] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[4] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 8:
-                        if (v9[3] < data_027c005c.mUnk_00[i]) {
-                            v9[3] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[3] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[3] = gVoiceSpectrum.mBins[i];
                         }
-                        if (v9[4] < data_027c005c.mUnk_00[i]) {
-                            v9[4] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[4] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[4] = gVoiceSpectrum.mBins[i];
                         }
-                        if (v9[5] < data_027c005c.mUnk_00[i]) {
-                            v9[5] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[5] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[5] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 9:
-                        if (v9[4] < data_027c005c.mUnk_00[i]) {
-                            v9[4] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[4] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[4] = gVoiceSpectrum.mBins[i];
                         }
-                        if (v9[5] < data_027c005c.mUnk_00[i]) {
-                            v9[5] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[5] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[5] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 10:
-                        if (v9[5] < data_027c005c.mUnk_00[i]) {
-                            v9[5] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[5] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[5] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 13:
                     case 14:
                     case 15:
                     case 16:
-                        if (v9[6] < data_027c005c.mUnk_00[i]) {
-                            v9[6] = data_027c005c.mUnk_00[i];
+                        if (bandPeaks[6] < gVoiceSpectrum.mBins[i]) {
+                            bandPeaks[6] = gVoiceSpectrum.mBins[i];
                         }
                         break;
                     case 21:
@@ -161,106 +161,106 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
                     case 24:
                     case 25:
                     case 26:
-                        v9[7] += data_027c005c.mUnk_00[i];
+                        bandPeaks[7] += gVoiceSpectrum.mBins[i];
                         break;
                 }
             }
         }
-        v6 = 0xffff;
+        minLow = 0xffff;
         for (i = 1; i < 4; i++) {
-            if (v6 > data_027c005c.mUnk_00[i]) {
-                v6 = data_027c005c.mUnk_00[i];
+            if (minLow > gVoiceSpectrum.mBins[i]) {
+                minLow = gVoiceSpectrum.mBins[i];
             }
         }
-        v3 += v6;
-        v1 += 0x80000;
-        if (v1 >= v5) {
-            v7 = v9[0] > v9[1] ? v9[0] : v9[1];
+        noiseSum += minLow;
+        position += 0x80000;
+        if (position >= frameEnd) {
+            lowPeak = bandPeaks[0] > bandPeaks[1] ? bandPeaks[0] : bandPeaks[1];
             for (i = 0; i < 8; i++) {
                 switch (i) {
                     case 0:
                     case 1:
-                        if (v9[i] > 80) {
-                            v9[i] = 255;
+                        if (bandPeaks[i] > 80) {
+                            bandPeaks[i] = 255;
                         } else {
-                            v9[i] = v9[i] * 255 / 80;
+                            bandPeaks[i] = bandPeaks[i] * 255 / 80;
                         }
                         break;
                     case 3:
-                        if (v9[i] > v9[0] / 2) {
-                            v9[i] = 255;
+                        if (bandPeaks[i] > bandPeaks[0] / 2) {
+                            bandPeaks[i] = 255;
                         } else {
-                            v9[i] = v9[i] * 255 / (v9[0] / 2);
+                            bandPeaks[i] = bandPeaks[i] * 255 / (bandPeaks[0] / 2);
                         }
                         break;
                     case 4:
-                        if (v9[i] > 64) {
-                            v9[i] -= 64;
+                        if (bandPeaks[i] > 64) {
+                            bandPeaks[i] -= 64;
                         } else {
-                            v9[i] = 0;
+                            bandPeaks[i] = 0;
                         }
-                        if (v9[i] > v7) {
-                            v9[i] = 255;
+                        if (bandPeaks[i] > lowPeak) {
+                            bandPeaks[i] = 255;
                         } else {
-                            v9[i] = v9[i] * 255 / v7;
+                            bandPeaks[i] = bandPeaks[i] * 255 / lowPeak;
                         }
                         break;
                     case 5:
-                        if (v9[i] > 64) {
-                            v9[i] -= 64;
+                        if (bandPeaks[i] > 64) {
+                            bandPeaks[i] -= 64;
                         } else {
-                            v9[i] = 0;
+                            bandPeaks[i] = 0;
                         }
-                        if (v9[i] > v7) {
-                            v9[i] = 255;
+                        if (bandPeaks[i] > lowPeak) {
+                            bandPeaks[i] = 255;
                         } else {
-                            v9[i] = v9[i] * 255 / v7;
+                            bandPeaks[i] = bandPeaks[i] * 255 / lowPeak;
                         }
                         break;
                     case 2:
-                        v8 = v9[1] > 48 ? v9[1] - 48 : 0;
-                        if (v9[i] > v8) {
-                            v9[i] = 255;
+                        floorPeak = bandPeaks[1] > 48 ? bandPeaks[1] - 48 : 0;
+                        if (bandPeaks[i] > floorPeak) {
+                            bandPeaks[i] = 255;
                         } else {
-                            v9[i] = v9[i] * 255 / v8;
+                            bandPeaks[i] = bandPeaks[i] * 255 / floorPeak;
                         }
                         break;
                     case 6:
-                        if (v9[i] > 192) {
-                            v9[i] = 255;
+                        if (bandPeaks[i] > 192) {
+                            bandPeaks[i] = 255;
                         } else {
-                            v9[i] = v9[i] * 255 / 192;
+                            bandPeaks[i] = bandPeaks[i] * 255 / 192;
                         }
                         break;
                     case 7:
-                        if (v3 <= v9[i]) {
-                            v9[i] = 255;
+                        if (noiseSum <= bandPeaks[i]) {
+                            bandPeaks[i] = 255;
                         } else {
-                            v9[i] = v9[i] * 255 / v3;
+                            bandPeaks[i] = bandPeaks[i] * 255 / noiseSum;
                         }
                         break;
                 }
             }
-            v5 += v4;
+            frameEnd += frameStep;
             for (i = 0; i < 8; i++) {
-                v13 = v9[i] >> 4;
-                if (a2 <= 8000) {
-                    v10[k][i] = v13;
+                level = bandPeaks[i] >> 4;
+                if (sampleCount <= 8000) {
+                    history[k][i] = level;
                 } else if (i % 2 == 0) {
-                    a0->mUnk_c4[v11].mUnk_00[i / 2] = v13;
+                    pattern->mBandLevels[frameIndex].mLevels[i / 2] = level;
                 } else {
-                    a0->mUnk_c4[v11].mUnk_00[i / 2] |= v13 << 4;
+                    pattern->mBandLevels[frameIndex].mLevels[i / 2] |= level << 4;
                 }
-                v9[i] = 0;
+                bandPeaks[i] = 0;
             }
-            if (a2 <= 8000) {
-                if (v11 != 0) {
+            if (sampleCount <= 8000) {
+                if (frameIndex != 0) {
                     for (i = 0; i < 8; i++) {
-                        v13 = (v10[0][i] + v10[1][i] + v10[2][i]) / 3;
+                        level = (history[0][i] + history[1][i] + history[2][i]) / 3;
                         if (i % 2 == 0) {
-                            (&a0->mUnk_c4[v11])[-1].mUnk_00[i / 2] = v13;
+                            (&pattern->mBandLevels[frameIndex])[-1].mLevels[i / 2] = level;
                         } else {
-                            (&a0->mUnk_c4[v11])[-1].mUnk_00[i / 2] |= v13 << 4;
+                            (&pattern->mBandLevels[frameIndex])[-1].mLevels[i / 2] |= level << 4;
                         }
                     }
                 }
@@ -269,18 +269,18 @@ void func_02092f14(struct Unk02093bc4 *a0, s16 *a1, u32 a2) {
                     k = 0;
                 }
             }
-            v11++;
-            if (a2 <= 8000 && v11 == 30) {
+            frameIndex++;
+            if (sampleCount <= 8000 && frameIndex == 30) {
                 for (i = 0; i < 8; i++) {
-                    v13 = (v10[1][i] + v10[2][i]) / 2;
+                    level = (history[1][i] + history[2][i]) / 2;
                     if (i % 2 == 0) {
-                        (&a0->mUnk_c4[v11])[-1].mUnk_00[i / 2] = v13;
+                        (&pattern->mBandLevels[frameIndex])[-1].mLevels[i / 2] = level;
                     } else {
-                        (&a0->mUnk_c4[v11])[-1].mUnk_00[i / 2] |= v13 << 4;
+                        (&pattern->mBandLevels[frameIndex])[-1].mLevels[i / 2] |= level << 4;
                     }
                 }
             }
-            v3 = 0;
+            noiseSum = 0;
         }
     }
 }

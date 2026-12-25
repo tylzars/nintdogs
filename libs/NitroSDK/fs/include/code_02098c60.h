@@ -5,7 +5,7 @@
 
 struct WaveData;
 struct VoiceClip;
-struct Unk021545d8;
+struct VoiceEntry;
 
 extern u32 data_0213d1a8;
 extern s8 *data_02154e20;

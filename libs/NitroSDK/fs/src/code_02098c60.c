@@ -151,7 +151,7 @@ void func_02099120(void) {
 }
 
 void func_02098e24(void) {
-    struct Unk02154a30 *v1;
+    struct MicSampleBlock *v1;
     u32 v4;
     u32 v6;
     u32 v5;
@@ -163,8 +163,8 @@ void func_02098e24(void) {
         v1 = func_02097328();
         v4 = data_0213d1ac - data_02154e4c;
         data_02154e40 = 1;
-        if (v4 > v1->mUnk_00) {
-            v4 = v1->mUnk_00;
+        if (v4 > v1->mSampleCount) {
+            v4 = v1->mSampleCount;
         } else {
             data_02154e48 = 0;
         }
@@ -174,7 +174,7 @@ void func_02098e24(void) {
             do {
                 for (v9 = 0; v9 < 2; v9++) {
                     func_02098c60_inline(data_02154e4c + v5);
-                    v20 = v1->mUnk_06[v5++] * 0x96 / 100;
+                    v20 = v1->mSamples[v5++] * 0x96 / 100;
                     v20 += *data_02154e28 << 6;
                     if (v20 > 0x7ff0) {
                         v20 = 0x7ff0;

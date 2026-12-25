@@ -54,7 +54,7 @@ struct Unk02158ac4 *InitMicRecognizer(struct Unk0207d42cB **heap) {
         recognizer->mUnk_0c = NULL;
         recognizer->mUnk_10 = 0;
         gMicRecognizer = recognizer;
-        func_02096eac(work, MIC_RECOGNIZER_WORK_SIZE, 0);
+        InitVoiceRecognizer(work, MIC_RECOGNIZER_WORK_SIZE, 0);
     }
     return recognizer;
 }
@@ -87,9 +87,9 @@ void UpdateMicRecognizer(void) {
         recognizer2->mResult = -1;
         gMicRecognizer->mResultSlot = -1;
     }
-    func_020959b8();
+    UpdateVoiceRecognizer();
     for (slot = 0; slot < 3; slot++) {
-        result = func_0209572c(slot);
+        result = TakeVoiceResult(slot);
         if (result >= 0) {
             gMicRecognizer->mResult = result;
             gMicRecognizer->mResultSlot = slot;
@@ -110,19 +110,19 @@ void UpdateMicRecognizer(void) {
 }
 
 void StartMicRecording(void) {
-    func_02096dd0();
+    StartVoicePatternRecording();
 }
 
 void StopMicRecording(s32 entryIndex) {
-    func_02094db4(entryIndex);
+    FinishVoicePatternRecording(entryIndex);
 }
 
 void StartMicListening(void) {
-    func_02096d50();
+    StartVoiceListening();
 }
 
 void StopMicListening(void) {
-    func_02096a2c();
+    StopVoiceSampling();
 }
 
 void UpdateKeysAndTouch(void) {

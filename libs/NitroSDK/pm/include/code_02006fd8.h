@@ -852,7 +852,7 @@ struct ItemStatus {
 };
 
 struct Unk0204386cB {
-    /* 0 */ struct Unk02093bc4 mUnk_00[20];
+    /* 0 */ struct VoicePattern mUnk_00[20];
 };
 
 struct Unk0204386cC {

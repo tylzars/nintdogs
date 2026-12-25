@@ -919,7 +919,7 @@ void UpdateMusic(void) {
             music->mUnk_1c = 0;
         }
     }
-    if (func_020969e4() == -0xb) {
+    if (GetVoiceStatus() == -0xb) {
         if (music->mUnk_108 == 0) {
             MoveMusicPercent_inline2(0x1e, 0x14);
             MoveItemMusicPercent_inline2(0x1e, 0x14);
@@ -1137,9 +1137,9 @@ void StartRecordSoundAt(s32 kind, s32 position) {
     music->mUnk_36 = dogNo;
     music->mUnk_34 = position;
     if (seqNo == 0x12) {
-        if (func_020969e4() != -0xb) {
+        if (GetVoiceStatus() != -0xb) {
             if (IsItemMusicActive_inline() == 0) {
-                func_02091e0c(5);
+                RaiseAllDogsStat(5);
             }
         }
     } else if (seqNo == 0x16) {
@@ -1149,7 +1149,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
             do {
                 dog = GetDogObject(dogNo);
                 if (dog != NULL) {
-                    func_02091e84(dog);
+                    RequestDogSoundReaction(dog);
                 }
                 dogNo++;
             } while (dogNo < 3);
@@ -1159,7 +1159,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
             otherDog = GetDogObject(dogNo);
             if (otherDog != NULL) {
                 if (DoesRecordMatchDog_inline(seqNo - 0xb, GetDogSoundEmitter(otherDog)->mUnk_26) != 0) {
-                    func_02091e84(otherDog);
+                    RequestDogSoundReaction(otherDog);
                 }
             }
         }

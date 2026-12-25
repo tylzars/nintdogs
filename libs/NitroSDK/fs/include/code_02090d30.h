@@ -70,15 +70,15 @@ struct MusicBoxPlayer {
     /* 40 */ BOOL mIsPanFalling;
 };
 
-extern const u8 data_0212bae4[];
-extern const struct TimeOfDaySeqNos data_0212baec[];
-extern const struct TimeOfDaySeqNos data_0212bb0c[];
-extern const struct TimeOfDaySeqNos data_0212bb8c[];
-extern const struct TimeOfDaySeqNos data_0212bc0c[];
-extern const struct TimeOfDaySeqNos data_0212bc8c[];
+extern const u8 gVariantAmbientSeqArcNos[];
+extern const struct TimeOfDaySeqNos gVariantAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gWinterAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gSummerAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gSpringAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gAutumnAmbientSeqNos[];
 extern char *gMusicBoxNames[];
 extern struct MusicBoxPlayer gMusicBox;
-extern struct MusicCueReaction data_021545bc;
+extern struct MusicCueReaction gMusicCueReaction;
 
 BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick);
 s32 GetMusicBoxFileSize(s32 boxNo);

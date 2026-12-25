@@ -63,21 +63,21 @@ void func_02099aa4(void *a0) {
         ReceiveMessage(&data_02154f40, (OSMessage *) (&b0), 1);
         v2 = b0 & ~0xff000000;
         v1 = b0 & 0xff000000;
-        v3 = func_02094814(data_021545d8, data_0215465c, &data_02154658, 0, data_021545fc);
+        v3 = BuildVoiceInput(gVoiceInput, gRecordSamples, &gRecordedSampleCount, 0, gCapturePeak);
         if (v1 == 0x10000000) {
             if (v3 == -3 || v3 == -2) {
                 b4 = 0;
-                MIi_CpuClear16(b4, data_0215465c, data_02154658 << 1);
+                MIi_CpuClear16(b4, gRecordSamples, gRecordedSampleCount << 1);
             } else if (v3 == -4) {
-                for (i = 0; i < data_02154658; i++) {
-                    s32 v4 = data_0215465c[i] * 0xf;
+                for (i = 0; i < gRecordedSampleCount; i++) {
+                    s32 v4 = gRecordSamples[i] * 0xf;
 
                     if (v4 > 0x7fff) {
                         v4 = 0x7fff;
                     } else if (v4 < -0x8000) {
                         v4 = -0x8000;
                     }
-                    data_0215465c[i] = v4;
+                    gRecordSamples[i] = v4;
                 }
             }
             SendMessage(&data_02154f18, (OSMessage) 0x504c4159, 0);
@@ -86,15 +86,15 @@ void func_02099aa4(void *a0) {
             i = 0;
         }
         if (v3 == 0) {
-            v3 = func_020958c8(data_0215483c, v2, i);
+            v3 = MatchVoiceDictionaries(gVoiceResults, v2, i);
         }
         if (v3 != -1 && v3 != 0) {
             for (j = 0; j < 3; j++) {
-                data_0215483c[j].mUnk_80 = 0;
-                data_0215483c[j].mUnk_84 = v3;
+                gVoiceResults[j].mMatchCount = 0;
+                gVoiceResults[j].mError = v3;
             }
         }
-        func_020968e8();
+        RestartVoiceListening();
         SendMessage(&data_02154f2c, (OSMessage) (v1 + 0x46494e), 0);
     }
 }
@@ -136,7 +136,7 @@ void func_020998f8(void) {
     if (b0 != 0x504c4159) {
         return;
     }
-    func_0209649c();
+    PlayRecordedVoice();
 }
 
 s32 func_020998e8(void) {
@@ -144,19 +144,19 @@ s32 func_020998e8(void) {
 }
 
 u16 *func_020998c8(s32 a0) {
-    return data_0215467c[0]->mUnk_94[a0].mUnk_14->mUnk_04;
+    return gVoiceDictionaryRefs[0]->mEntries[a0].mPattern->mUpperEnvelope;
 }
 
 u16 *func_020998a8(s32 a0) {
-    return data_0215467c[0]->mUnk_94[a0].mUnk_14->mUnk_64;
+    return gVoiceDictionaryRefs[0]->mEntries[a0].mPattern->mLowerEnvelope;
 }
 
 u16 *func_02099890(void) {
-    return data_021545d8->mUnk_14->mUnk_04;
+    return gVoiceInput->mPattern->mUpperEnvelope;
 }
 
 u16 *func_02099878(void) {
-    return data_021545d8->mUnk_14->mUnk_64;
+    return gVoiceInput->mPattern->mLowerEnvelope;
 }
 
 s32 func_02099870(void) {
@@ -191,7 +191,7 @@ void func_020997dc(void) {
 }
 
 void func_020996c8(void) {
-    struct Unk02154a30 *v1;
+    struct MicSampleBlock *v1;
     u32 v2;
     u32 v3;
     u32 v4;
@@ -203,7 +203,7 @@ void func_020996c8(void) {
     }
     v1 = func_02097328();
     v3 = data_02154f00 - data_02154ef8;
-    v2 = v1->mUnk_00;
+    v2 = v1->mSampleCount;
     if (v3 > v2) {
         v3 = v2;
     } else {
@@ -211,7 +211,7 @@ void func_020996c8(void) {
     }
     v4 = 0;
     while (v4 < v3) {
-        v7 = v1->mUnk_06[v4] * 0x96 / 100;
+        v7 = v1->mSamples[v4] * 0x96 / 100;
         v4++;
         if (v7 > 0x7ff0) {
             v7 = 0x7ff0;

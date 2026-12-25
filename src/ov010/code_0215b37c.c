@@ -33,7 +33,7 @@ struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
     s16 table;
     s16 entry;
     s32 slot;
-    struct Unk02093bc4 *records;
+    struct VoicePattern *records;
 
     view = func_020038a8(heap, 0xb164);
     MI_DmaFill32(3, view->mPixels, 0x11111111, 0x6000);
@@ -73,11 +73,11 @@ struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
         for (entry = 0; entry < 0x14; entry++) {
             GetDogTrickVoice(&records[entry], table, entry);
         }
-        func_02094e54(table, records);
+        AttachVoicePatterns(table, records);
         if (table == 0) {
-            func_02095800(table, 0xfffff, 1);
+            SetOrToggleVoiceEntryBits(table, 0xfffff, 1);
         } else {
-            func_02095800(table, -0xc0000001, 0);
+            SetOrToggleVoiceEntryBits(table, -0xc0000001, 0);
         }
         records += 0x14;
     }

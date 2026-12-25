@@ -2834,7 +2834,7 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
         if (gFieldSetup->mUnk_00 != 8 && gFieldSetup->mUnk_00 != 0x10 && v5->mSaveData->mWornItemId != -1) {
             func_021154b4(a0->mUnk_78, v5->mSaveData->mWornItemId);
         }
-        v6 = func_02094e54(a0->mUnk_78, gDogManager->mTrickVoices[v5->mDogIndex].mUnk_00);
+        v6 = AttachVoicePatterns(a0->mUnk_78, gDogManager->mTrickVoices[v5->mDogIndex].mUnk_00);
         for (v16 = 0; v16 < 0x14; v16++) {
             struct Trick *v9 = GetSavedDogTrick_inline(v5, v16);
 
@@ -2979,7 +2979,7 @@ void func_0203e5f0(struct DogObject *a0) {
     if (func_021156d0() != 0) {
         func_02115428(a0->mDogIndex);
     }
-    func_02094e54(a0->mDogIndex, 0);
+    AttachVoicePatterns(a0->mDogIndex, 0);
     ReleaseDogSound(&a0->mSound);
 }
 
@@ -14263,7 +14263,7 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     record->mUnk_08 = time->mSecond;
     record->mUnk_0e = 0;
     record->mUnk_0f = 0;
-    func_02094f1c(dog->mDogIndex, slot);
+    AddVoiceEntryFromInput(dog->mDogIndex, slot);
     if (trickId >= 0x4f && trickId < 0x63) {
         dogIndex = dog->mDogIndex;
         pattern = GetLastTune();
@@ -14630,7 +14630,7 @@ void AddDogTrickRecord(struct DogObject *dog) {
 
     for (slot = 0; slot < 0x14; slot++) {
         record = GetLessonTrickRecord_inline(dog, slot);
-        if (GetSlotTrickState_inline(dog, record) == 1 && func_020956d0(dog->mDogIndex, slot) != 0) {
+        if (GetSlotTrickState_inline(dog, record) == 1 && IsStrongVoiceMatch(dog->mDogIndex, slot) != 0) {
             ClearDogTrickRecord(dog, record);
         }
     }
@@ -15225,7 +15225,7 @@ static inline void SetRecordedVoiceMask_inline(struct DogObject *dog) {
                 break;
         }
     }
-    func_0209582c(dog->mDogIndex, mask);
+    SetVoiceEntryMask(dog->mDogIndex, mask);
 }
 
 static inline struct DogObject *GetLessonDog_inline(struct DogManager *manager, s32 dogIndex) {
@@ -15293,7 +15293,7 @@ BOOL StartDogTrickLesson(struct DogObject *dog) {
                         }
                     }
                 }
-                func_02096b1c(dog->mDogIndex);
+                StartVoiceLessonListening(dog->mDogIndex);
                 gDogManager->mTrickListenState = 2;
                 return TRUE;
             }
@@ -16208,11 +16208,11 @@ void UpdateDogVoiceAndEffects(void) {
                     for (i = 0; i < 3; i++) {
                         dog = GetVoiceDog_inline(i);
                         if (dog != NULL) {
-                            func_0209582c(dog->mDogIndex, dog->mMasteredTrick1Mask);
-                            func_020957b8(i, 1);
+                            SetVoiceEntryMask(dog->mDogIndex, dog->mMasteredTrick1Mask);
+                            SetVoiceDictionaryActive(i, 1);
                         } else {
-                            func_0209582c(i, 0);
-                            func_020957b8(i, 0);
+                            SetVoiceEntryMask(i, 0);
+                            SetVoiceDictionaryActive(i, 0);
                         }
                     }
                 } else {
@@ -16220,15 +16220,15 @@ void UpdateDogVoiceAndEffects(void) {
                         if (i == selectedIndex) {
                             dog = GetVoiceDog_inline(i);
                             if (dog != NULL) {
-                                func_0209582c(dog->mDogIndex, dog->mMasteredTrickMask);
-                                func_020957b8(i, 1);
+                                SetVoiceEntryMask(dog->mDogIndex, dog->mMasteredTrickMask);
+                                SetVoiceDictionaryActive(i, 1);
                             } else {
-                                func_0209582c(i, 0);
-                                func_020957b8(i, 0);
+                                SetVoiceEntryMask(i, 0);
+                                SetVoiceDictionaryActive(i, 0);
                             }
                         } else {
-                            func_0209582c(i, 0);
-                            func_020957b8(i, 0);
+                            SetVoiceEntryMask(i, 0);
+                            SetVoiceDictionaryActive(i, 0);
                         }
                     }
                 }
@@ -16270,19 +16270,19 @@ void UpdateDogVoiceAndEffects(void) {
                 }
             } else {
                 for (i = 0; i < 3; i++) {
-                    func_0209582c(i, 0);
-                    func_020957b8(i, 0);
+                    SetVoiceEntryMask(i, 0);
+                    SetVoiceDictionaryActive(i, 0);
                 }
             }
             break;
         case 2: {
-            s32 result = func_02096930();
+            s32 result = GetVoiceLessonStatus();
             s32 inLesson;
 
             dog = GetVoiceDog_inline(gDogManager->mTrickDogIndex);
             inLesson = IsDogInLesson_inline(dog);
             if (inLesson == 0) {
-                func_02096a6c();
+                CancelVoiceLesson();
             }
             switch (result) {
                 case -10:
@@ -16290,7 +16290,7 @@ void UpdateDogVoiceAndEffects(void) {
                 case -9:
                 case -8:
                     if (gDogManager->mTrickTimer == 0) {
-                        func_02096a6c();
+                        CancelVoiceLesson();
                     }
                     break;
                 case -7:
@@ -16317,7 +16317,7 @@ void UpdateDogVoiceAndEffects(void) {
 
                                 for (i = 0; i < 20; i++) {
                                     if (GetVoiceTrickState_inline(dog, GetVoiceTrickRecord_inline(dog, i)) == 2 &&
-                                        func_020956d0(selectedIndex, i) != 0) {
+                                        IsStrongVoiceMatch(selectedIndex, i) != 0) {
                                         dog->mLessonTrickIndex = i;
                                         SetVoiceDogAction_inline(dog, 7);
                                         StopDogEffects();
@@ -16345,7 +16345,7 @@ void UpdateDogVoiceAndEffects(void) {
                                     } else {
                                         FailTrickLesson(dog);
                                     }
-                                } else if (func_020956d0(selectedIndex, lessonSlot) != 0) {
+                                } else if (IsStrongVoiceMatch(selectedIndex, lessonSlot) != 0) {
                                     PassTrickLesson(dog, 1);
                                 } else {
                                     FailTrickLesson(dog);
@@ -16363,7 +16363,7 @@ void UpdateDogVoiceAndEffects(void) {
         case 3:
             dog = GetVoiceDog_inline(gDogManager->mTrickDogIndex);
             if (IsDogInLesson_inline(dog) == 0) {
-                func_0209582c(dog->mDogIndex, dog->mMasteredTrickMask);
+                SetVoiceEntryMask(dog->mDogIndex, dog->mMasteredTrickMask);
                 dog->mLessonTrickIndex = -1;
                 dog->mLessonTrickId = 0;
                 dog->mLessonVariant = 0;
@@ -16400,7 +16400,7 @@ void UpdateDogVoiceAndEffects(void) {
                     }
                 }
             }
-            voiceResult = func_02096930();
+            voiceResult = GetVoiceLessonStatus();
             switch (voiceResult) {
                 case -8:
                     gDogManager->mEffectEmitters[0]->mUnk_1c &= ~8;

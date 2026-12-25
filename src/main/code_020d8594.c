@@ -396,7 +396,7 @@ void ApplySaveData(struct BootScreen *screen) {
         RequestInteriorNotice();
     }
     func_020ce0e8(gVoice);
-    func_02096e4c(GetMicGain());
+    SetVoiceMicGain(GetMicGain());
     if (IsBacklightAutoOffEnabled() != 0) {
         gSleepState->mFlags |= SLEEP_FLAG_BACKLIGHT_AUTO_OFF;
         gSleepState->mNoInputFrames = 0;

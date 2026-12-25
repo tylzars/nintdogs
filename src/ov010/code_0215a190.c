@@ -178,7 +178,7 @@ void UpdateSlotGraphScreen(void) {
     }
     if ((u16) (gKeyState.mPressed & 0x800) != 0) {
         gSlotGraphView->mCurrentShift = 0;
-        if ((u16) (gKeyState.mDown & 0x200) != 0 && func_02094d9c(gSlotGraphView->mSelectedSlot) != 0) {
+        if ((u16) (gKeyState.mDown & 0x200) != 0 && EraseFirstDogVoiceEntry(gSlotGraphView->mSelectedSlot) != 0) {
             gSlotGraphView->mVariant = 0;
             gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] = func_020998c8(gSlotGraphView->mSelectedSlot, 0);
             gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] = func_020998a8(gSlotGraphView->mSelectedSlot, 0);

@@ -355,9 +355,9 @@ s32 func_020de630(struct Unk0203b934_108 *control) {
             break;
     }
     if (micOn != 0) {
-        func_02096c3c();
+        ResumeVoiceSampling();
     } else {
-        func_02096cf8();
+        PauseVoiceSampling();
     }
     return allowed;
 }
@@ -409,7 +409,7 @@ static inline void SetTouchCenterOffset(struct Unk020e85f4B *offset, u32 touchX,
 void UpdateFieldControl(struct Unk0203b934_108 *control) {
     struct Unk021555f4 *camera;
     struct Unk020e85f4B *touchOffset;
-    struct Unk021549e4 *micInput;
+    struct MicBlowResult *micInput;
     s32 replayed;
     s32 pixelScale;
     s16 i;
@@ -470,10 +470,10 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
     }
     micInput = gMicRecognizer->mUnk_0c;
     control->mUnk_c4 = 0;
-    if (func_02096ff4(micInput) != 0) {
+    if (IsShortLoudSoundEnded(micInput) != 0) {
         control->mUnk_c4 |= 1;
     }
-    if (func_02096ffc(micInput) != 0) {
+    if (IsLoudSoundSustained(micInput) != 0) {
         control->mUnk_c4 |= 2;
     }
     if ((control->mUnk_20 & 2) != 0 && control->mUnk_2e == 1) {

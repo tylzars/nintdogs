@@ -5,10 +5,10 @@
 #include "data_0212941c.h"
 
 struct DogObject;
-void func_02091f0c(void);
-void func_02091e84(struct DogObject *a0);
-void func_02091e0c(s32 a0);
-void func_02091d1c(s32 a0, s32 a1, s32 a2);
+void UpdateMusicCueReaction(void);
+void RequestDogSoundReaction(struct DogObject *dog);
+void RaiseAllDogsStat(s32 statIndex);
+void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, s32 setNow);
 void func_02091ce4(void);
-s32 func_02091c0c(s32 a0);
-s32 func_02091bb8(void);
+s32 GetAmbientSeqNo(s32 column);
+s32 GetAmbientSeqArcNo(void);

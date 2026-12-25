@@ -271,7 +271,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         break;
                     case 1:
                         scene->mSettings.mUnk_24 = choice + 1;
-                        func_02096e4c(scene->mSettings.mUnk_24);
+                        SetVoiceMicGain(scene->mSettings.mUnk_24);
                         break;
                     case 2:
                         scene->mSettings.mShowClock = choice;

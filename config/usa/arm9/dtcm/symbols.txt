@@ -1,11 +1,11 @@
 OSi_IrqThreadQueue kind:data(any) addr:0x027c0000
 OS_IRQTable kind:data(any) addr:0x027c0004
-data_027c005c kind:data(any) addr:0x027c005c
-data_027c00dc kind:data(any) addr:0x027c00dc
-data_027c01e0 kind:data(any) addr:0x027c01e0
-data_027c03e0 kind:data(any) addr:0x027c03e0
-data_027c05e0 kind:data(any) addr:0x027c05e0
-data_027c07e0 kind:data(any) addr:0x027c07e0
+gVoiceSpectrum kind:data(any) addr:0x027c005c
+gVoiceMagnitudes kind:data(any) addr:0x027c00dc
+gBitReversal kind:data(any) addr:0x027c01e0
+gFftImag kind:data(any) addr:0x027c03e0
+gFftReal kind:data(any) addr:0x027c05e0
+gShortBitReversal kind:data(any) addr:0x027c07e0
 gGeBuffer kind:data(any) addr:0x027c0860
 data_027c0b64 kind:data(any) addr:0x027c0b64
 gJointMtxPacket kind:data(any) addr:0x027c0b68

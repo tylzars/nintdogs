@@ -12,223 +12,223 @@
 #include "itcm/code_01ffab98.h"
 #include "code_02089c24.h"
 
-s32 func_02092ef8(struct Unk021545d8 *a0, struct Unk021545d8 *a1) {
-    return func_02092a38(a0->mUnk_14, a1->mUnk_14, &a1->mUnk_08);
+s32 ScoreVoiceBands(struct VoiceEntry *input, struct VoiceEntry *entry) {
+    return CompareVoiceBands(input->mPattern, entry->mPattern, &entry->mShift);
 }
 
-static inline u8 func_02092a38_inline(u8 *a0, s32 a1) {
-    if (a1 % 2 == 0) {
-        return a0[a1 / 2] & 0xf;
+static inline u8 GetBandLevel_inline(u8 *levels, s32 band) {
+    if (band % 2 == 0) {
+        return levels[band / 2] & 0xf;
     }
-    return a0[a1 / 2] >> 4;
+    return levels[band / 2] >> 4;
 }
 
-static inline u8 func_02092a38_inline2(u8 *a0, s32 a1) {
-    if (a1 % 2 != 0) {
-        return a0[a1 / 2] >> 4;
+static inline u8 GetBandLevel2_inline(u8 *levels, s32 band) {
+    if (band % 2 != 0) {
+        return levels[band / 2] >> 4;
     }
-    return a0[a1 / 2] & 0xf;
+    return levels[band / 2] & 0xf;
 }
 
-s32 func_02092a38(struct Unk02093bc4 *a0, struct Unk02093bc4 *a1) {
-    s32 v30;
-    s32 v9;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v13;
-    s32 v14;
-    s32 v16;
-    s32 v18;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v60;
-    s32 v26;
-    s32 v32;
-    s32 v34;
-    s32 v29;
-    s32 v40;
-    s32 v35;
-    s32 v36;
-    s32 v37;
-    s8 v38;
-    s8 v39;
-    u8 v44;
-    u8 v45;
-    u8 v47;
-    u8 v50;
-    u8 v51;
-    s32 v52;
-    s32 v53;
-    s32 v71;
+s32 CompareVoiceBands(struct VoicePattern *input, struct VoicePattern *entry) {
+    s32 frame;
+    s32 shift;
+    s32 bestScore;
+    s32 passCount;
+    s32 maxShift;
+    s32 tolerance;
+    s32 matchCount;
+    s32 agreeCount;
+    s32 inputFrame;
+    s32 entryFrame;
+    s32 cleanCount;
+    s32 missRun;
+    s32 maxMissRun;
+    s32 maxGap;
+    s32 lastMatch;
+    s32 rejected;
+    s32 halfMatches;
+    s32 partialCount;
+    s32 halfway;
+    s32 quarter;
+    s32 frameCount;
+    s32 band;
+    s32 agreeing;
+    s32 misses;
+    s32 diffSum;
+    s8 inputMax;
+    s8 entryMax;
+    u8 inputNibble;
+    u8 entryNibble;
+    u8 highLevel;
+    u8 entryLevel;
+    u8 lowLevel;
+    s32 diff;
+    s32 peakGap;
+    s32 score;
 
-    v2 = 0;
-    v3 = 0;
-    v4 = 2;
-    v5 = 5;
-    if (a1->mUnk_00 < 0xfa0) {
-        v4 += (0x1388 - a1->mUnk_00) / 0x3e8;
+    bestScore = 0;
+    passCount = 0;
+    maxShift = 2;
+    tolerance = 5;
+    if (entry->mSampleCount < 0xfa0) {
+        maxShift += (0x1388 - entry->mSampleCount) / 0x3e8;
     }
-    if (a1->mUnk_00 >= 0x1f40) {
-        v5 += a1->mUnk_00 / 0x1f40;
+    if (entry->mSampleCount >= 0x1f40) {
+        tolerance += entry->mSampleCount / 0x1f40;
     }
-    for (v9 = -v4; v9 <= v4; v9++) {
-        v13 = 0;
-        v14 = 0;
-        v16 = v9 < 0 ? 0 : v9;
-        v18 = v9 >= 0 ? 0 : -v9;
-        v20 = 0;
-        v21 = 0;
-        v22 = 0;
-        v23 = 0;
-        v24 = -1;
-        v25 = 0;
-        v26 = 0;
-        v29 = 0x1e - ABS(v9);
-        v30 = 0;
-        if (v29 > 0) {
-            v32 = v29 / 2 - 1;
-            v34 = v29 / 4;
+    for (shift = -maxShift; shift <= maxShift; shift++) {
+        matchCount = 0;
+        agreeCount = 0;
+        inputFrame = shift < 0 ? 0 : shift;
+        entryFrame = shift >= 0 ? 0 : -shift;
+        cleanCount = 0;
+        missRun = 0;
+        maxMissRun = 0;
+        maxGap = 0;
+        lastMatch = -1;
+        rejected = 0;
+        partialCount = 0;
+        frameCount = 0x1e - ABS(shift);
+        frame = 0;
+        if (frameCount > 0) {
+            halfway = frameCount / 2 - 1;
+            quarter = frameCount / 4;
             do {
-                v35 = 0;
-                v36 = 0;
-                v37 = 0;
-                v38 = 0;
-                v39 = 0;
-                for (v40 = 0; v40 < 8; v40++) {
-                    v44 = func_02092a38_inline(a0->mUnk_c4[v16].mUnk_00, v40);
-                    v45 = func_02092a38_inline2(a1->mUnk_c4[v18].mUnk_00, v40);
-                    v47 = v44 & 0xf;
-                    if (v38 < v47) {
-                        v38 = v47;
+                agreeing = 0;
+                misses = 0;
+                diffSum = 0;
+                inputMax = 0;
+                entryMax = 0;
+                for (band = 0; band < 8; band++) {
+                    inputNibble = GetBandLevel_inline(input->mBandLevels[inputFrame].mLevels, band);
+                    entryNibble = GetBandLevel2_inline(entry->mBandLevels[entryFrame].mLevels, band);
+                    highLevel = inputNibble & 0xf;
+                    if (inputMax < highLevel) {
+                        inputMax = highLevel;
                     }
-                    v50 = v45 & 0xf;
-                    if (v39 < v50) {
-                        v39 = v50;
+                    entryLevel = entryNibble & 0xf;
+                    if (entryMax < entryLevel) {
+                        entryMax = entryLevel;
                     }
-                    if (v47 >= v50) {
-                        v51 = v50;
+                    if (highLevel >= entryLevel) {
+                        lowLevel = entryLevel;
                     } else {
-                        v51 = v47;
-                        v47 = v50;
+                        lowLevel = highLevel;
+                        highLevel = entryLevel;
                     }
-                    v52 = v47 - v51;
-                    v37 += v52;
-                    if (v52 <= v5 + (v47 >> 3)) {
-                        v35++;
-                    } else if (v40 >= 1 && v40 <= 3) {
-                        v36++;
+                    diff = highLevel - lowLevel;
+                    diffSum += diff;
+                    if (diff <= tolerance + (highLevel >> 3)) {
+                        agreeing++;
+                    } else if (band >= 1 && band <= 3) {
+                        misses++;
                     }
                 }
-                v53 = v38 - v39;
-                if (v53 < 0) {
-                    v53 = -v53;
+                peakGap = inputMax - entryMax;
+                if (peakGap < 0) {
+                    peakGap = -peakGap;
                 }
-                v53 >>= 2;
-                if (v36 > v53) {
-                    v36 -= v53;
+                peakGap >>= 2;
+                if (misses > peakGap) {
+                    misses -= peakGap;
                 } else {
-                    v36 = 0;
+                    misses = 0;
                 }
-                v14 += v35;
-                if (v35 == 8 && v37 > 0x14) {
-                    v35--;
+                agreeCount += agreeing;
+                if (agreeing == 8 && diffSum > 0x14) {
+                    agreeing--;
                 }
-                if (v35 >= 7 && v36 < 2) {
-                    if (v23 < v30 - v24) {
-                        v23 = v30 - v24;
+                if (agreeing >= 7 && misses < 2) {
+                    if (maxGap < frame - lastMatch) {
+                        maxGap = frame - lastMatch;
                     }
-                    v13++;
-                    v24 = v30;
-                    if (v35 == 7) {
-                        v26++;
+                    matchCount++;
+                    lastMatch = frame;
+                    if (agreeing == 7) {
+                        partialCount++;
                     }
                 }
-                if (v36 == 0 || (v36 == 1 && v21 < 3)) {
-                    v20++;
-                    if (v22 < v21) {
-                        v22 = v21;
+                if (misses == 0 || (misses == 1 && missRun < 3)) {
+                    cleanCount++;
+                    if (maxMissRun < missRun) {
+                        maxMissRun = missRun;
                     }
-                    v21 = 0;
+                    missRun = 0;
                 } else {
-                    v21 += v36;
+                    missRun += misses;
                 }
-                v16++;
-                v18++;
-                if (v30 == v32) {
-                    if (v13 < v34) {
-                        v25 = 1;
+                inputFrame++;
+                entryFrame++;
+                if (frame == halfway) {
+                    if (matchCount < quarter) {
+                        rejected = 1;
                     }
-                    v60 = v13;
+                    halfMatches = matchCount;
                 }
-                v30++;
-            } while (v30 < v29);
+                frame++;
+            } while (frame < frameCount);
         }
-        if (v23 < v30 - v24) {
-            v23 = v30 - v24;
+        if (maxGap < frame - lastMatch) {
+            maxGap = frame - lastMatch;
         }
-        if (v13 - v60 < v29 / 4) {
-            v25 = 1;
+        if (matchCount - halfMatches < frameCount / 4) {
+            rejected = 1;
         }
-        v13 -= v22;
-        if (v13 < 0) {
-            v13 = 0;
+        matchCount -= maxMissRun;
+        if (matchCount < 0) {
+            matchCount = 0;
         }
-        if (v22 < 8 && v25 == 0) {
-            v71 = (v20 * (v13 * v14) << 0xc) / 0x6978 - (v26 + v23 << 8);
-            v3++;
+        if (maxMissRun < 8 && rejected == 0) {
+            score = (cleanCount * (matchCount * agreeCount) << 0xc) / 0x6978 - (partialCount + maxGap << 8);
+            passCount++;
         } else {
-            v71 = 0;
+            score = 0;
         }
-        if (v2 < v71 && v25 == 0) {
-            v2 = v71;
+        if (bestScore < score && rejected == 0) {
+            bestScore = score;
         }
-        if (v9 >= 0 && v3 + (v4 - v9) < v4) {
+        if (shift >= 0 && passCount + (maxShift - shift) < maxShift) {
             break;
         }
     }
-    if (v3 < v4) {
-        v2 = 0;
+    if (passCount < maxShift) {
+        bestScore = 0;
     }
-    return v2;
+    return bestScore;
 }
 
-static inline u16 func_0209295c_inline(s32 *a0, s32 a1) {
-    *a0 = *a0 * 0x10dcd + 1;
-    return (u32) (a1 * (u16) *a0) >> 0x10;
+static inline u16 RandomBelow_inline(s32 *seed, s32 limit) {
+    *seed = *seed * 0x10dcd + 1;
+    return (u32) (limit * (u16) *seed) >> 0x10;
 }
 
-void func_0209295c(void) {
-    s32 v1;
-    s32 v2;
-    struct RTCTime *v3;
-    s16 v5;
-    void *v6;
-    s32 v4;
+void RequestAllDogsRandomTempoAction(void) {
+    s32 tempo;
+    s32 variant;
+    struct RTCTime *clock;
+    s16 dogIndex;
+    void *dog;
+    s32 seed;
 
-    v1 = data_02154350.mUnk_32;
-    v2 = 7;
-    v3 = &data_0214d750->mUnk_2c;
-    if (v1 < -0x28) {
-        v2 = 1;
-    } else if (v1 < 0x28) {
-        v2 = 3;
-    } else if (v1 < 0x55) {
-        v2 = 5;
+    tempo = data_02154350.mUnk_32;
+    variant = 7;
+    clock = &data_0214d750->mUnk_2c;
+    if (tempo < -0x28) {
+        variant = 1;
+    } else if (tempo < 0x28) {
+        variant = 3;
+    } else if (tempo < 0x55) {
+        variant = 5;
     }
-    v4 = v3->mSecond + (v3->mHour + v3->mMinute);
-    for (v5 = 0; v5 < 3; v5++) {
-        v6 = GetDogObject(v5);
-        if (v6 != 0 && GetDogSoundEmitter(v6)->mUnk_26 < 5) {
-            if (func_0209295c_inline(&v4, 2) != 0) {
-                v2++;
+    seed = clock->mSecond + (clock->mHour + clock->mMinute);
+    for (dogIndex = 0; dogIndex < 3; dogIndex++) {
+        dog = GetDogObject(dogIndex);
+        if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {
+            if (RandomBelow_inline(&seed, 2) != 0) {
+                variant++;
             }
-            func_02029008(v6, 0x2f, v2 & 0xff);
+            func_02029008(dog, 0x2f, variant & 0xff);
         }
     }
 }
