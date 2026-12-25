@@ -506,7 +506,7 @@ struct TuneNote *GetDogTrickPatternEntry(s32 dogIndex, s32 trickIndex) {
     if (!manager->mHasSaveData[dogIndex]) {
         return NULL;
     }
-    return (struct TuneNote *) manager->mTrickPatterns[dogIndex].mPatterns[trickIndex];
+    return manager->mTrickPatterns[dogIndex].mPatterns[trickIndex];
 }
 
 void SetDogSaveData(s16 dogIndex, struct DogSaveData *saveData) {
@@ -14184,7 +14184,7 @@ void ClearDogTrickRecord(struct DogObject *dog, struct Trick *record) {
     record->mUnk_04 = 0;
 }
 
-static inline u8 *GetTrickPatternBuffer_inline(s32 dogIndex, s32 slot) {
+static inline struct TuneNote *GetTrickPatternBuffer_inline(s32 dogIndex, s32 slot) {
     struct DogManager *manager;
 
     manager = gDogManager;

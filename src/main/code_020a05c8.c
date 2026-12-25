@@ -56,7 +56,6 @@ void UpdateScrollListDrag(struct ScrollList *list) {
     s32 shiftY;
     s32 scroll;
     s32 goal;
-    s32 *scrollPtr;
     s32 v27;
     s32 cellIndex;
     s32 newScroll;
@@ -119,14 +118,11 @@ void UpdateScrollListDrag(struct ScrollList *list) {
             list->mScrollGoal = GetScrollListRowAtKnob(list, touchY);
             scroll = list->mScroll;
             goal = list->mScrollGoal;
-            if (goal > scroll) {
-                scrollPtr = &list->mScroll;
-                do {
-                    *scrollPtr = *scrollPtr + 1;
-                    RotateScrollListRows(list);
-                    scroll = list->mScroll;
-                    goal = list->mScrollGoal;
-                } while (goal > scroll);
+            while (goal > scroll) {
+                list->mScroll++;
+                RotateScrollListRows(list);
+                scroll = list->mScroll;
+                goal = list->mScrollGoal;
             }
             v27 = 0;
             while (list->mScrollGoal < scroll) {

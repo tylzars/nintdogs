@@ -37,7 +37,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
     u8 *nodeInfo;
     s32 infoEntries;
     s32 dataOffset;
-    u8 *cursor;
+    s16 *cursor;
     s32 transZ;
     s32 nodeFlags;
     s32 pivot;
@@ -115,14 +115,14 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             infoEntries = renderState->mResNodeInfo->mOfsEntry;
             dataOffset = GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (nodeInfo + infoEntries), nodeIndex);
             nodeData = (NNSG3dResNodeData *) (nodeInfo + dataOffset);
-            cursor = (u8 *) nodeData + 4;
+            cursor = nodeData->mTransRotData;
             if ((nodeData->mFlag & 1) != 0) {
                 jointResult->mFlag |= 4;
             } else {
                 jointResult->mTrans.x = *(s32 *) cursor;
-                jointResult->mTrans.y = *(s32 *) (cursor + 4);
-                transZ = *(s32 *) (cursor + 8);
-                cursor += 0xc;
+                jointResult->mTrans.y = *(s32 *) (cursor + 2);
+                transZ = *(s32 *) (cursor + 4);
+                cursor += 6;
                 jointResult->mTrans.z = transZ;
             }
             nodeFlags = nodeData->mFlag;
@@ -130,10 +130,10 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
                 jointResult->mFlag |= 2;
             } else if ((nodeFlags & 8) != 0) {
                 pivot = (nodeFlags & 0xf0) >> 4;
-                first = *(s16 *) cursor;
-                second = ((const s16 *) cursor)[1];
+                first = *cursor;
+                second = cursor[1];
                 MI_Zero36B(jointResult->mRot.mElements);
-                cursor += 4;
+                cursor += 2;
                 pivotValue = (nodeData->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
                 jointResult->mRot.mElements[pivot] = pivotValue;
                 jointResult->mRot.mElements[gPivotElementIndices[pivot][0]] = first;
@@ -148,15 +148,15 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
                 jointResult->mRot.mElements[gPivotElementIndices[pivot][3]] = first;
             } else {
                 jointResult->mRot.mElements[0] = nodeData->mRotFirst;
-                jointResult->mRot.mElements[1] = ((const s16 *) cursor)[0];
-                jointResult->mRot.mElements[2] = ((const s16 *) cursor)[1];
-                jointResult->mRot.mElements[3] = ((const s16 *) cursor)[2];
-                jointResult->mRot.mElements[4] = ((const s16 *) cursor)[3];
-                jointResult->mRot.mElements[5] = ((const s16 *) cursor)[4];
-                jointResult->mRot.mElements[6] = ((const s16 *) cursor)[5];
-                jointResult->mRot.mElements[7] = ((const s16 *) cursor)[6];
-                lastElement = ((const s16 *) cursor)[7];
-                cursor += 0x10;
+                jointResult->mRot.mElements[1] = cursor[0];
+                jointResult->mRot.mElements[2] = cursor[1];
+                jointResult->mRot.mElements[3] = cursor[2];
+                jointResult->mRot.mElements[4] = cursor[3];
+                jointResult->mRot.mElements[5] = cursor[4];
+                jointResult->mRot.mElements[6] = cursor[5];
+                jointResult->mRot.mElements[7] = cursor[6];
+                lastElement = cursor[7];
+                cursor += 8;
                 jointResult->mRot.mElements[8] = lastElement;
             }
             renderState->mFuncJntScale(jointResult, cursor, renderState->mC, nodeData->mFlag);

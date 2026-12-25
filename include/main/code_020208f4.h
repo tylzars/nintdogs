@@ -5,6 +5,7 @@
 #include "main/code_020d8594.h"
 #include "code_02089c24.h"
 #include "code_02093754.h"
+#include "code_02090d30.h"
 
 struct DogLoader;
 struct ItemObject;
@@ -378,7 +379,7 @@ struct DogTrickVoices {
 };
 
 struct DogTrickPatterns {
-    /* 0 */ u8 mPatterns[20][0x40];
+    /* 0 */ struct TuneNote mPatterns[20][TUNE_NOTE_COUNT];
 };
 
 struct DogManager {

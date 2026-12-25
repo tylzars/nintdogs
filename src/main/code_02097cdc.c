@@ -49,7 +49,7 @@ void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, 
     samples16 = (s16 *) wave->mSamples;
     keyCount = keyCount;
     ends[0] = gVoiceSampleCount;
-    samples8 = (s8 *) samples16;
+    samples8 = wave->mSamples;
     key = 0;
     decodedCount = 0;
     index = 0;
