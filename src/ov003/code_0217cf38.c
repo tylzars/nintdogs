@@ -32,56 +32,56 @@ static inline void UpdateDogPoseUntilFrame_inline(struct DogObject *a0, s32 a1) 
     SetDogState(a0, (s16) (a0->mEventValue + 0x211));
 }
 
-void func_ov003_0217d574(struct DogObject *a0) {
-    UpdateDogPoseUntilAnimEnd_inline(a0);
+void UpdateDogState536(struct DogObject *dog) {
+    UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void func_ov003_0217d4e0(struct DogObject *a0) {
-    UpdateDogPoseUntilAnimEnd_inline(a0);
+void UpdateDogState537(struct DogObject *dog) {
+    UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void func_ov003_0217d44c(struct DogObject *a0) {
-    UpdateDogPoseUntilAnimEnd_inline(a0);
+void UpdateDogState538(struct DogObject *dog) {
+    UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void func_ov003_0217d3b8(struct DogObject *a0) {
-    UpdateDogPoseUntilAnimEnd_inline(a0);
+void UpdateDogState539(struct DogObject *dog) {
+    UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void func_ov003_0217d324(struct DogObject *a0) {
-    UpdateDogPoseUntilAnimEnd_inline(a0);
+void UpdateDogState544(struct DogObject *dog) {
+    UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void func_ov003_0217d290(struct DogObject *a0) {
-    UpdateDogPoseUntilAnimEnd_inline(a0);
+void UpdateDogState545(struct DogObject *dog) {
+    UpdateDogPoseUntilAnimEnd_inline(dog);
 }
 
-void func_ov003_0217d224(struct DogObject *a0) {
-    UpdateDogPoseUntilFrame_inline(a0, 0x1c);
+void UpdateDogState540(struct DogObject *dog) {
+    UpdateDogPoseUntilFrame_inline(dog, 0x1c);
 }
 
-void func_ov003_0217d1b8(struct DogObject *a0) {
-    UpdateDogPoseUntilFrame_inline(a0, 0x1c);
+void UpdateDogState541(struct DogObject *dog) {
+    UpdateDogPoseUntilFrame_inline(dog, 0x1c);
 }
 
-void func_ov003_0217d14c(struct DogObject *a0) {
-    UpdateDogPoseUntilFrame_inline(a0, 0x22);
+void UpdateDogState542(struct DogObject *dog) {
+    UpdateDogPoseUntilFrame_inline(dog, 0x22);
 }
 
-void func_ov003_0217d0e0(struct DogObject *a0) {
-    UpdateDogPoseUntilFrame_inline(a0, 0x22);
+void UpdateDogState543(struct DogObject *dog) {
+    UpdateDogPoseUntilFrame_inline(dog, 0x22);
 }
 
-void func_ov003_0217d00c(struct DogObject *a0) {
-    if (IsDogAnimFrameAtLeast(a0, 0x32) == 0) {
+void UpdateDogState546(struct DogObject *dog) {
+    if (IsDogAnimFrameAtLeast(dog, 0x32) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }
 
-void func_ov003_0217cf38(struct DogObject *a0) {
-    if (IsDogAnimFrameAtLeast(a0, 0x32) == 0) {
+void UpdateDogState547(struct DogObject *dog) {
+    if (IsDogAnimFrameAtLeast(dog, 0x32) == 0) {
         return;
     }
-    SetDogStateByRandomLevel_inline(a0);
+    SetDogStateByRandomLevel_inline(dog);
 }

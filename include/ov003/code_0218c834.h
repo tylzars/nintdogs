@@ -260,5 +260,5 @@ static inline void UpdateDogTimedPoseWaitState_inline(struct DogObject *dog, s32
         SetDogNextAnim(dog, 1, 0);
     }
     timedOut = dog->mStateFrames > 0x64;
-    func_ov003_02182bf8(dog, pose, touchMask, 0, timedOut);
+    UpdateDogPoseWaitState(dog, pose, touchMask, 0, timedOut);
 }

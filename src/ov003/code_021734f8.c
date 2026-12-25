@@ -432,7 +432,7 @@ void UpdateDogSubPoseWaitState(struct DogObject *dog, s32 subPose, s32 fallbackS
     }
     dog->mLookTargetPos = data_02159e94->mUnk_1c->mCamera.mPos;
     SetDogSubPoseTwistAngle(dog, subPose);
-    func_ov003_0218414c(dog);
+    SetDogFollowUpAnims(dog);
     condition = dog->mConditionKind;
     switch (condition) {
         case 5:

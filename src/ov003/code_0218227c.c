@@ -11,158 +11,158 @@
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218c834.h"
 
-void func_ov003_02182a2c(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 1, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState484(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 1, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182a20(struct DogObject *a0) {
-    UpdateDogState559(a0);
+void UpdateDogState485(struct DogObject *dog) {
+    UpdateDogState559(dog);
 }
 
-void func_ov003_02182a14(struct DogObject *a0) {
-    UpdateDogState560(a0);
+void UpdateDogState486(struct DogObject *dog) {
+    UpdateDogState560(dog);
 }
 
-void func_ov003_02182a08(struct DogObject *a0) {
-    UpdateDogState561(a0);
+void UpdateDogState487(struct DogObject *dog) {
+    UpdateDogState561(dog);
 }
 
-void func_ov003_021829fc(struct DogObject *a0) {
-    UpdateDogState563(a0);
+void UpdateDogState488(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_021829f0(struct DogObject *a0) {
-    UpdateDogState563(a0);
+void UpdateDogState489(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_021829e4(struct DogObject *a0) {
-    UpdateDogState563(a0);
+void UpdateDogState490(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_021829d8(struct DogObject *a0) {
-    UpdateDogState563(a0);
+void UpdateDogState491(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_021829cc(struct DogObject *a0) {
-    UpdateDogState563(a0);
+void UpdateDogState492(struct DogObject *dog) {
+    UpdateDogState563(dog);
 }
 
-void func_ov003_02182974(struct DogObject *a0) {
-    UpdateDogTimedPoseWaitState_inline(a0, 3, 0x1f);
+void UpdateDogState493(struct DogObject *dog) {
+    UpdateDogTimedPoseWaitState_inline(dog, 3, 0x1f);
 }
 
-void func_ov003_0218293c(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 3, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState494(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182904(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 3, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState495(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021828cc(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 3, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState496(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182894(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 3, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState497(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 3, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_0218283c(struct DogObject *a0) {
-    UpdateDogTimedPoseWaitState_inline(a0, 4, 0x1f);
+void UpdateDogState498(struct DogObject *dog) {
+    UpdateDogTimedPoseWaitState_inline(dog, 4, 0x1f);
 }
 
-void func_ov003_02182804(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 4, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState499(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021827cc(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 4, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState500(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182794(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 4, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState501(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_0218275c(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 4, 0x1f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState502(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 4, 0x1f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182704(struct DogObject *a0) {
-    UpdateDogTimedPoseWaitState_inline(a0, 5, 0x57);
+void UpdateDogState503(struct DogObject *dog) {
+    UpdateDogTimedPoseWaitState_inline(dog, 5, 0x57);
 }
 
-void func_ov003_021826cc(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 5, 0x57, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState504(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182694(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 5, 0x57, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState505(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_0218265c(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 5, 0x57, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState506(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182624(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 5, 0x57, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState507(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 5, 0x57, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021825cc(struct DogObject *a0) {
-    UpdateDogTimedPoseWaitState_inline(a0, 6, 0x2f);
+void UpdateDogState508(struct DogObject *dog) {
+    UpdateDogTimedPoseWaitState_inline(dog, 6, 0x2f);
 }
 
-void func_ov003_02182594(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 6, 0x2f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState509(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_0218255c(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 6, 0x2f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState510(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182524(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 6, 0x2f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState511(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021824ec(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 6, 0x2f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState512(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 6, 0x2f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182494(struct DogObject *a0) {
-    UpdateDogTimedPoseWaitState_inline(a0, 7, 0x7f);
+void UpdateDogState513(struct DogObject *dog) {
+    UpdateDogTimedPoseWaitState_inline(dog, 7, 0x7f);
 }
 
-void func_ov003_0218245c(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 7, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState514(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_02182424(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 7, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState515(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021823ec(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 7, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState516(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021823b4(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 7, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState517(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 7, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_0218235c(struct DogObject *a0) {
-    UpdateDogTimedPoseWaitState_inline(a0, 8, 0x7f);
+void UpdateDogState518(struct DogObject *dog) {
+    UpdateDogTimedPoseWaitState_inline(dog, 8, 0x7f);
 }
 
-void func_ov003_02182324(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 8, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState519(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021822ec(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 8, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState520(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_021822b4(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 8, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState521(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
 
-void func_ov003_0218227c(struct DogObject *a0) {
-    func_ov003_02182bf8(a0, 8, 0x7f, IsDogAnimAtEnd(a0), 0);
+void UpdateDogState522(struct DogObject *dog) {
+    UpdateDogPoseWaitState(dog, 8, 0x7f, IsDogAnimAtEnd(dog), FALSE);
 }
