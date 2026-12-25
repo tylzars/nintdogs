@@ -265,25 +265,25 @@ void EnterDogGetUpFromBellyUpRight(struct DogObject *dog) {
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState156(struct DogObject *dog) {
+void EnterDogStandToBellyUpLeftF(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x212;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState157(struct DogObject *dog) {
+void EnterDogStandToBellyUpRightF(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x213;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState158(struct DogObject *dog) {
+void EnterDogLieLeftToBellyUpLeftF(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24c;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState159(struct DogObject *dog) {
+void EnterDogLieRightToBellyUpRightF(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24d;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -621,61 +621,61 @@ void EnterDogDownRightToDownRightF(struct DogObject *dog) {
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState141(struct DogObject *dog) {
+void EnterDogDownLeftFToDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x66;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState142(struct DogObject *dog) {
+void EnterDogDownRightFToDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x67;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState143(struct DogObject *dog) {
+void EnterDogSitLeftC(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x40;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
     SetSettledDogTrickCandidate(dog, 0x30, 1);
 }
 
-void EnterDogState144(struct DogObject *dog) {
+void EnterDogSitRightC(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x41;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
     SetSettledDogTrickCandidate(dog, 0x30, 2);
 }
 
-void EnterDogState145(struct DogObject *dog) {
+void EnterDogSitLeftD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x42;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
     SetSettledDogTrickCandidate(dog, 0x30, 3);
 }
 
-void EnterDogState146(struct DogObject *dog) {
+void EnterDogSitRightD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x43;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
     SetSettledDogTrickCandidate(dog, 0x30, 4);
 }
 
-void EnterDogState147(struct DogObject *dog) {
+void EnterDogDownLeftF(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x64;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     SetSettledDogTrickCandidate(dog, 0x31, 1);
 }
 
-void EnterDogState148(struct DogObject *dog) {
+void EnterDogDownRightF(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x65;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
     SetSettledDogTrickCandidate(dog, 0x31, 2);
 }
 
-void EnterDogState149(struct DogObject *dog) {
+void EnterDogFung(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11b;
     dog->mWinkKind = 2;
     StopDogMotion(dog);
@@ -726,7 +726,7 @@ void PickDogCondition3Step(struct DogObject *dog) {
     }
 }
 
-void EnterDogState150(struct DogObject *dog) {
+void EnterDogCondition3Stand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mLookMode = 5;
     dog->mWinkKind = 2;
@@ -735,7 +735,7 @@ void EnterDogState150(struct DogObject *dog) {
     PickDogCondition3Step(dog);
 }
 
-void EnterDogState151(struct DogObject *dog) {
+void EnterDogCondition3Sit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x27;
     dog->mLookMode = 0xa;
     dog->mWinkKind = 2;
@@ -744,7 +744,7 @@ void EnterDogState151(struct DogObject *dog) {
     PickDogCondition3Step(dog);
 }
 
-void EnterDogState152(struct DogObject *dog) {
+void EnterDogCondition3SitLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x28;
     dog->mLookMode = 0xa;
     dog->mWinkKind = 2;
@@ -753,7 +753,7 @@ void EnterDogState152(struct DogObject *dog) {
     PickDogCondition3Step(dog);
 }
 
-void EnterDogState153(struct DogObject *dog) {
+void EnterDogCondition3SitRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x29;
     dog->mLookMode = 0xa;
     dog->mWinkKind = 2;
@@ -762,7 +762,7 @@ void EnterDogState153(struct DogObject *dog) {
     PickDogCondition3Step(dog);
 }
 
-void EnterDogState154(struct DogObject *dog) {
+void EnterDogCondition3Down(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x4c;
     dog->mLookMode = 0xa;
     dog->mWinkKind = 2;
@@ -771,7 +771,7 @@ void EnterDogState154(struct DogObject *dog) {
     PickDogCondition3Step(dog);
 }
 
-void EnterDogState155(struct DogObject *dog) {
+void EnterDogBowE(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11c;
     dog->mWinkKind = 4;
     StopDogMotion(dog);
@@ -779,433 +779,433 @@ void EnterDogState155(struct DogObject *dog) {
     SetSettledDogTrickCandidate(dog, 0x35, 1);
 }
 
-void EnterDogState160(struct DogObject *dog) {
+void EnterDogStandToSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x208;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
 }
 
-void EnterDogState161(struct DogObject *dog) {
+void EnterDogStandToSitLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x209;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
 }
 
-void EnterDogState162(struct DogObject *dog) {
+void EnterDogStandToSitRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x20a;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
 }
 
-void EnterDogState163(struct DogObject *dog) {
+void EnterDogStandToDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x20b;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState164(struct DogObject *dog) {
+void EnterDogStandToDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x20c;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState165(struct DogObject *dog) {
+void EnterDogStandToDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x20d;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState166(struct DogObject *dog) {
+void EnterDogStandToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x20e;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState167(struct DogObject *dog) {
+void EnterDogStandToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x20f;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState168(struct DogObject *dog) {
+void EnterDogStandToSleepLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x210;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState169(struct DogObject *dog) {
+void EnterDogStandToSleepRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x211;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState170(struct DogObject *dog) {
+void EnterDogStandToBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x212;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState171(struct DogObject *dog) {
+void EnterDogStandToBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x213;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState172(struct DogObject *dog) {
+void EnterDogSitToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x21a;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState173(struct DogObject *dog) {
+void EnterDogSitToSitLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x21b;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
 }
 
-void EnterDogState174(struct DogObject *dog) {
+void EnterDogSitToSitRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x21c;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
 }
 
-void EnterDogState175(struct DogObject *dog) {
+void EnterDogSitToDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x21e;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState176(struct DogObject *dog) {
+void EnterDogSitToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x21f;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState177(struct DogObject *dog) {
+void EnterDogSitToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x220;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState178(struct DogObject *dog) {
+void EnterDogSitLeftToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x221;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState179(struct DogObject *dog) {
+void EnterDogSitRightToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x222;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState180(struct DogObject *dog) {
+void EnterDogSitLeftToSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x223;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
 }
 
-void EnterDogState181(struct DogObject *dog) {
+void EnterDogSitRightToSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x225;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
 }
 
-void EnterDogState182(struct DogObject *dog) {
+void EnterDogSitLeftToDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x226;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState183(struct DogObject *dog) {
+void EnterDogSitRightToDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x227;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState184(struct DogObject *dog) {
+void EnterDogSitLeftToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x228;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState185(struct DogObject *dog) {
+void EnterDogSitRightToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x229;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState186(struct DogObject *dog) {
+void EnterDogDownToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x22a;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState187(struct DogObject *dog) {
+void EnterDogDownToSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x22b;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState188(struct DogObject *dog) {
+void EnterDogDownToDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x22c;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState189(struct DogObject *dog) {
+void EnterDogDownToDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x22d;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState190(struct DogObject *dog) {
+void EnterDogDownToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x22e;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState191(struct DogObject *dog) {
+void EnterDogDownToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x22f;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState192(struct DogObject *dog) {
+void EnterDogDownLeftToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x230;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState193(struct DogObject *dog) {
+void EnterDogDownRightToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x231;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState194(struct DogObject *dog) {
+void EnterDogDownLeftToSitLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x232;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState195(struct DogObject *dog) {
+void EnterDogDownRightToSitRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x233;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState196(struct DogObject *dog) {
+void EnterDogDownLeftToDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x234;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState197(struct DogObject *dog) {
+void EnterDogDownRightToDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x235;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState198(struct DogObject *dog) {
+void EnterDogDownLeftToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x236;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState199(struct DogObject *dog) {
+void EnterDogDownRightToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x237;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState200(struct DogObject *dog) {
+void EnterDogDownLeftToSleepLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x238;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState201(struct DogObject *dog) {
+void EnterDogDownRightToSleepRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x239;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState202(struct DogObject *dog) {
+void EnterDogLieLeftToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x23c;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState203(struct DogObject *dog) {
+void EnterDogLieRightToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x23d;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState204(struct DogObject *dog) {
+void EnterDogLieLeftToSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x23e;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState205(struct DogObject *dog) {
+void EnterDogLieRightToSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x23f;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState206(struct DogObject *dog) {
+void EnterDogLieLeftToSitLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x240;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState207(struct DogObject *dog) {
+void EnterDogLieRightToSitRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x241;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState208(struct DogObject *dog) {
+void EnterDogLieLeftToDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x242;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState209(struct DogObject *dog) {
+void EnterDogLieRightToDown(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x243;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState210(struct DogObject *dog) {
+void EnterDogLieLeftToDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x244;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState211(struct DogObject *dog) {
+void EnterDogLieRightToDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x245;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState212(struct DogObject *dog) {
+void EnterDogLieLeftToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x246;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState213(struct DogObject *dog) {
+void EnterDogLieRightToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x247;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState214(struct DogObject *dog) {
+void EnterDogLieLeftToSleepLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x248;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState215(struct DogObject *dog) {
+void EnterDogLieRightToSleepRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x249;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState216(struct DogObject *dog) {
+void EnterDogLieLeftToSleepLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24a;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState217(struct DogObject *dog) {
+void EnterDogLieRightToSleepRightB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24b;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState218(struct DogObject *dog) {
+void EnterDogLieLeftToBellyUpLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24c;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState219(struct DogObject *dog) {
+void EnterDogLieRightToBellyUpRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x24d;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState220(struct DogObject *dog) {
+void EnterDogSleepLeftToDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x250;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState221(struct DogObject *dog) {
+void EnterDogSleepRightToDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x251;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState222(struct DogObject *dog) {
+void EnterDogSleepLeftToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x252;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState223(struct DogObject *dog) {
+void EnterDogSleepRightToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x253;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState224(struct DogObject *dog) {
+void EnterDogSleepLeftBToDownLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x258;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState225(struct DogObject *dog) {
+void EnterDogSleepRightBToDownRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x259;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState226(struct DogObject *dog) {
+void EnterDogSleepLeftBToSleepLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25a;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState227(struct DogObject *dog) {
+void EnterDogSleepRightBToSleepRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25b;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState228(struct DogObject *dog) {
+void EnterDogBellyUpLeftToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25e;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState229(struct DogObject *dog) {
+void EnterDogBellyUpRightToStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25f;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState230(struct DogObject *dog) {
+void EnterDogBellyUpLeftToLieLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25c;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState231(struct DogObject *dog) {
+void EnterDogBellyUpRightToLieRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x25d;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
@@ -2064,7 +2064,7 @@ void UpdateDogGetUpFromBellyUpRight(struct DogObject *dog) {
     SetDogState599(dog);
 }
 
-void UpdateDogState160(struct DogObject *dog) {
+void UpdateDogStandToSit(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2082,7 +2082,7 @@ void UpdateDogState160(struct DogObject *dog) {
     SetDogState(dog, 1);
 }
 
-void UpdateDogState161(struct DogObject *dog) {
+void UpdateDogStandToSitLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2100,7 +2100,7 @@ void UpdateDogState161(struct DogObject *dog) {
     SetDogState(dog, 2);
 }
 
-void UpdateDogState162(struct DogObject *dog) {
+void UpdateDogStandToSitRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2118,7 +2118,7 @@ void UpdateDogState162(struct DogObject *dog) {
     SetDogState(dog, 3);
 }
 
-void UpdateDogState163(struct DogObject *dog) {
+void UpdateDogStandToDown(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2136,7 +2136,7 @@ void UpdateDogState163(struct DogObject *dog) {
     SetDogState(dog, 4);
 }
 
-void UpdateDogState164(struct DogObject *dog) {
+void UpdateDogStandToDownLeft(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2157,7 +2157,7 @@ void UpdateDogState164(struct DogObject *dog) {
     SetDogState(dog, 5);
 }
 
-void UpdateDogState165(struct DogObject *dog) {
+void UpdateDogStandToDownRight(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2178,7 +2178,7 @@ void UpdateDogState165(struct DogObject *dog) {
     SetDogState(dog, 6);
 }
 
-void UpdateDogState166(struct DogObject *dog) {
+void UpdateDogStandToLieLeft(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2199,7 +2199,7 @@ void UpdateDogState166(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState167(struct DogObject *dog) {
+void UpdateDogStandToLieRight(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2220,7 +2220,7 @@ void UpdateDogState167(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState168(struct DogObject *dog) {
+void UpdateDogStandToSleepLeft(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -2245,7 +2245,7 @@ void UpdateDogState168(struct DogObject *dog) {
     SetDogState(dog, 9);
 }
 
-void UpdateDogState169(struct DogObject *dog) {
+void UpdateDogStandToSleepRight(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -2301,7 +2301,7 @@ void DriveDogFrontAndSideForAomStD(struct DogObject *dog, s32 sideSign) {
     AddDogSideVelocityBetweenFrames(dog, 0x2b, 0x42, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
 }
 
-void UpdateDogState170(struct DogObject *dog) {
+void UpdateDogStandToBellyUpLeft(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     s32 bodySize3;
@@ -2333,7 +2333,7 @@ void UpdateDogState170(struct DogObject *dog) {
     SetDogState(dog, 0xd);
 }
 
-void UpdateDogState171(struct DogObject *dog) {
+void UpdateDogStandToBellyUpRight(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     s32 bodySize3;
@@ -2365,7 +2365,7 @@ void UpdateDogState171(struct DogObject *dog) {
     SetDogState(dog, 0xe);
 }
 
-void UpdateDogState172(struct DogObject *dog) {
+void UpdateDogSitToStand(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2383,7 +2383,7 @@ void UpdateDogState172(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState173(struct DogObject *dog) {
+void UpdateDogSitToSitLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2401,7 +2401,7 @@ void UpdateDogState173(struct DogObject *dog) {
     SetDogState(dog, 2);
 }
 
-void UpdateDogState174(struct DogObject *dog) {
+void UpdateDogSitToSitRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2419,7 +2419,7 @@ void UpdateDogState174(struct DogObject *dog) {
     SetDogState(dog, 3);
 }
 
-void UpdateDogState175(struct DogObject *dog) {
+void UpdateDogSitToDown(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2437,7 +2437,7 @@ void UpdateDogState175(struct DogObject *dog) {
     SetDogState(dog, 4);
 }
 
-void UpdateDogState176(struct DogObject *dog) {
+void UpdateDogSitToLieLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2455,7 +2455,7 @@ void UpdateDogState176(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState177(struct DogObject *dog) {
+void UpdateDogSitToLieRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2473,7 +2473,7 @@ void UpdateDogState177(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState178(struct DogObject *dog) {
+void UpdateDogSitLeftToStand(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2491,7 +2491,7 @@ void UpdateDogState178(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState179(struct DogObject *dog) {
+void UpdateDogSitRightToStand(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2509,7 +2509,7 @@ void UpdateDogState179(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState180(struct DogObject *dog) {
+void UpdateDogSitLeftToSit(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2527,7 +2527,7 @@ void UpdateDogState180(struct DogObject *dog) {
     SetDogState(dog, 1);
 }
 
-void UpdateDogState181(struct DogObject *dog) {
+void UpdateDogSitRightToSit(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2545,7 +2545,7 @@ void UpdateDogState181(struct DogObject *dog) {
     SetDogState(dog, 1);
 }
 
-void UpdateDogState182(struct DogObject *dog) {
+void UpdateDogSitLeftToDownLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2563,7 +2563,7 @@ void UpdateDogState182(struct DogObject *dog) {
     SetDogState(dog, 5);
 }
 
-void UpdateDogState183(struct DogObject *dog) {
+void UpdateDogSitRightToDownRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2581,7 +2581,7 @@ void UpdateDogState183(struct DogObject *dog) {
     SetDogState(dog, 6);
 }
 
-void UpdateDogState184(struct DogObject *dog) {
+void UpdateDogSitLeftToLieLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2599,7 +2599,7 @@ void UpdateDogState184(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState185(struct DogObject *dog) {
+void UpdateDogSitRightToLieRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2617,7 +2617,7 @@ void UpdateDogState185(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState186(struct DogObject *dog) {
+void UpdateDogDownToStand(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2635,7 +2635,7 @@ void UpdateDogState186(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState187(struct DogObject *dog) {
+void UpdateDogDownToSit(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2653,7 +2653,7 @@ void UpdateDogState187(struct DogObject *dog) {
     SetDogState(dog, 1);
 }
 
-void UpdateDogState188(struct DogObject *dog) {
+void UpdateDogDownToDownLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2671,7 +2671,7 @@ void UpdateDogState188(struct DogObject *dog) {
     SetDogState(dog, 5);
 }
 
-void UpdateDogState189(struct DogObject *dog) {
+void UpdateDogDownToDownRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2689,7 +2689,7 @@ void UpdateDogState189(struct DogObject *dog) {
     SetDogState(dog, 6);
 }
 
-void UpdateDogState190(struct DogObject *dog) {
+void UpdateDogDownToLieLeft(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -2714,7 +2714,7 @@ void UpdateDogState190(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState191(struct DogObject *dog) {
+void UpdateDogDownToLieRight(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -2739,7 +2739,7 @@ void UpdateDogState191(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState192(struct DogObject *dog) {
+void UpdateDogDownLeftToStand(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2760,7 +2760,7 @@ void UpdateDogState192(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState193(struct DogObject *dog) {
+void UpdateDogDownRightToStand(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2781,7 +2781,7 @@ void UpdateDogState193(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState194(struct DogObject *dog) {
+void UpdateDogDownLeftToSitLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2799,7 +2799,7 @@ void UpdateDogState194(struct DogObject *dog) {
     SetDogState(dog, 2);
 }
 
-void UpdateDogState195(struct DogObject *dog) {
+void UpdateDogDownRightToSitRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2817,7 +2817,7 @@ void UpdateDogState195(struct DogObject *dog) {
     SetDogState(dog, 3);
 }
 
-void UpdateDogState196(struct DogObject *dog) {
+void UpdateDogDownLeftToDown(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2835,7 +2835,7 @@ void UpdateDogState196(struct DogObject *dog) {
     SetDogState(dog, 4);
 }
 
-void UpdateDogState197(struct DogObject *dog) {
+void UpdateDogDownRightToDown(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2853,7 +2853,7 @@ void UpdateDogState197(struct DogObject *dog) {
     SetDogState(dog, 4);
 }
 
-void UpdateDogState198(struct DogObject *dog) {
+void UpdateDogDownLeftToLieLeft(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -2878,7 +2878,7 @@ void UpdateDogState198(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState199(struct DogObject *dog) {
+void UpdateDogDownRightToLieRight(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -2903,7 +2903,7 @@ void UpdateDogState199(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState200(struct DogObject *dog) {
+void UpdateDogDownLeftToSleepLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2921,7 +2921,7 @@ void UpdateDogState200(struct DogObject *dog) {
     SetDogState(dog, 9);
 }
 
-void UpdateDogState201(struct DogObject *dog) {
+void UpdateDogDownRightToSleepRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2939,7 +2939,7 @@ void UpdateDogState201(struct DogObject *dog) {
     SetDogState(dog, 0xa);
 }
 
-void UpdateDogState202(struct DogObject *dog) {
+void UpdateDogLieLeftToStand(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2960,7 +2960,7 @@ void UpdateDogState202(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState203(struct DogObject *dog) {
+void UpdateDogLieRightToStand(struct DogObject *dog) {
     s32 bodySize;
     BOOL handled;
 
@@ -2981,7 +2981,7 @@ void UpdateDogState203(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState204(struct DogObject *dog) {
+void UpdateDogLieLeftToSit(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -2999,7 +2999,7 @@ void UpdateDogState204(struct DogObject *dog) {
     SetDogState(dog, 1);
 }
 
-void UpdateDogState205(struct DogObject *dog) {
+void UpdateDogLieRightToSit(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3017,7 +3017,7 @@ void UpdateDogState205(struct DogObject *dog) {
     SetDogState(dog, 1);
 }
 
-void UpdateDogState206(struct DogObject *dog) {
+void UpdateDogLieLeftToSitLeft(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3035,7 +3035,7 @@ void UpdateDogState206(struct DogObject *dog) {
     SetDogState(dog, 2);
 }
 
-void UpdateDogState207(struct DogObject *dog) {
+void UpdateDogLieRightToSitRight(struct DogObject *dog) {
     BOOL handled;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3053,7 +3053,7 @@ void UpdateDogState207(struct DogObject *dog) {
     SetDogState(dog, 3);
 }
 
-void UpdateDogState208(struct DogObject *dog) {
+void UpdateDogLieLeftToDown(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -3078,7 +3078,7 @@ void UpdateDogState208(struct DogObject *dog) {
     SetDogState(dog, 4);
 }
 
-void UpdateDogState209(struct DogObject *dog) {
+void UpdateDogLieRightToDown(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -3103,7 +3103,7 @@ void UpdateDogState209(struct DogObject *dog) {
     SetDogState(dog, 4);
 }
 
-void UpdateDogState210(struct DogObject *dog) {
+void UpdateDogLieLeftToDownLeft(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL handled;
@@ -3128,7 +3128,7 @@ void UpdateDogState210(struct DogObject *dog) {
     SetDogState(dog, 5);
 }
 
-void UpdateDogState211(struct DogObject *dog) {
+void UpdateDogLieRightToDownRight(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL eventTaken;
@@ -3153,7 +3153,7 @@ void UpdateDogState211(struct DogObject *dog) {
     SetDogState(dog, 6);
 }
 
-void UpdateDogState212(struct DogObject *dog) {
+void UpdateDogLieLeftToLieRight(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3174,7 +3174,7 @@ void UpdateDogState212(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState213(struct DogObject *dog) {
+void UpdateDogLieRightToLieLeft(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3195,7 +3195,7 @@ void UpdateDogState213(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState214(struct DogObject *dog) {
+void UpdateDogLieLeftToSleepLeft(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3213,7 +3213,7 @@ void UpdateDogState214(struct DogObject *dog) {
     SetDogState(dog, 9);
 }
 
-void UpdateDogState215(struct DogObject *dog) {
+void UpdateDogLieRightToSleepRight(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3231,7 +3231,7 @@ void UpdateDogState215(struct DogObject *dog) {
     SetDogState(dog, 0xa);
 }
 
-void UpdateDogState216(struct DogObject *dog) {
+void UpdateDogLieLeftToSleepLeftB(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL eventTaken;
@@ -3256,7 +3256,7 @@ void UpdateDogState216(struct DogObject *dog) {
     SetDogState(dog, 0xb);
 }
 
-void UpdateDogState217(struct DogObject *dog) {
+void UpdateDogLieRightToSleepRightB(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL eventTaken;
@@ -3281,7 +3281,7 @@ void UpdateDogState217(struct DogObject *dog) {
     SetDogState(dog, 0xc);
 }
 
-void UpdateDogState218(struct DogObject *dog) {
+void UpdateDogLieLeftToBellyUpLeft(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3302,7 +3302,7 @@ void UpdateDogState218(struct DogObject *dog) {
     SetDogState(dog, 0xd);
 }
 
-void UpdateDogState219(struct DogObject *dog) {
+void UpdateDogLieRightToBellyUpRight(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3323,7 +3323,7 @@ void UpdateDogState219(struct DogObject *dog) {
     SetDogState(dog, 0xe);
 }
 
-void UpdateDogState220(struct DogObject *dog) {
+void UpdateDogSleepLeftToDownLeft(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3341,7 +3341,7 @@ void UpdateDogState220(struct DogObject *dog) {
     SetDogState(dog, 5);
 }
 
-void UpdateDogState221(struct DogObject *dog) {
+void UpdateDogSleepRightToDownRight(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3359,7 +3359,7 @@ void UpdateDogState221(struct DogObject *dog) {
     SetDogState(dog, 6);
 }
 
-void UpdateDogState222(struct DogObject *dog) {
+void UpdateDogSleepLeftToLieLeft(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3377,7 +3377,7 @@ void UpdateDogState222(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState223(struct DogObject *dog) {
+void UpdateDogSleepRightToLieRight(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3395,7 +3395,7 @@ void UpdateDogState223(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState224(struct DogObject *dog) {
+void UpdateDogSleepLeftBToDownLeft(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3413,7 +3413,7 @@ void UpdateDogState224(struct DogObject *dog) {
     SetDogState(dog, 5);
 }
 
-void UpdateDogState225(struct DogObject *dog) {
+void UpdateDogSleepRightBToDownRight(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3431,7 +3431,7 @@ void UpdateDogState225(struct DogObject *dog) {
     SetDogState(dog, 6);
 }
 
-void UpdateDogState226(struct DogObject *dog) {
+void UpdateDogSleepLeftBToSleepLeft(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3449,7 +3449,7 @@ void UpdateDogState226(struct DogObject *dog) {
     SetDogState(dog, 9);
 }
 
-void UpdateDogState227(struct DogObject *dog) {
+void UpdateDogSleepRightBToSleepRight(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3467,7 +3467,7 @@ void UpdateDogState227(struct DogObject *dog) {
     SetDogState(dog, 0xa);
 }
 
-void UpdateDogState228(struct DogObject *dog) {
+void UpdateDogBellyUpLeftToStand(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL eventTaken;
@@ -3492,7 +3492,7 @@ void UpdateDogState228(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState229(struct DogObject *dog) {
+void UpdateDogBellyUpRightToStand(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     BOOL eventTaken;
@@ -3517,7 +3517,7 @@ void UpdateDogState229(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState230(struct DogObject *dog) {
+void UpdateDogBellyUpLeftToLieLeft(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3538,7 +3538,7 @@ void UpdateDogState230(struct DogObject *dog) {
     SetDogState(dog, 7);
 }
 
-void UpdateDogState231(struct DogObject *dog) {
+void UpdateDogBellyUpRightToLieRight(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3559,7 +3559,7 @@ void UpdateDogState231(struct DogObject *dog) {
     SetDogState(dog, 8);
 }
 
-void UpdateDogState156(struct DogObject *dog) {
+void UpdateDogStandToBellyUpLeftF(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     s32 bodySize3;
@@ -3591,7 +3591,7 @@ void UpdateDogState156(struct DogObject *dog) {
     SetDogState(dog, 0x7b);
 }
 
-void UpdateDogState157(struct DogObject *dog) {
+void UpdateDogStandToBellyUpRightF(struct DogObject *dog) {
     s32 bodySize;
     s32 bodySize2;
     s32 bodySize3;
@@ -3623,7 +3623,7 @@ void UpdateDogState157(struct DogObject *dog) {
     SetDogState(dog, 0x7c);
 }
 
-void UpdateDogState158(struct DogObject *dog) {
+void UpdateDogLieLeftToBellyUpLeftF(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3644,7 +3644,7 @@ void UpdateDogState158(struct DogObject *dog) {
     SetDogState(dog, 0x7b);
 }
 
-void UpdateDogState159(struct DogObject *dog) {
+void UpdateDogLieRightToBellyUpRightF(struct DogObject *dog) {
     s32 bodySize;
     BOOL eventTaken;
 
@@ -3845,7 +3845,7 @@ void UpdateDogDownRightToDownRightF(struct DogObject *dog) {
     SetDogState(dog, 0x94);
 }
 
-void UpdateDogState141(struct DogObject *dog) {
+void UpdateDogDownLeftFToDownLeft(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {
@@ -3863,7 +3863,7 @@ void UpdateDogState141(struct DogObject *dog) {
     SetDogState(dog, 5);
 }
 
-void UpdateDogState142(struct DogObject *dog) {
+void UpdateDogDownRightFToDownRight(struct DogObject *dog) {
     BOOL eventTaken;
 
     if (IsDogStayFrontAction(dog)) {

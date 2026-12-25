@@ -132,7 +132,7 @@ void UpdateDogWaitE(struct DogObject *dog) {
     UpdateDogAnimParticle_inline(dog, isLeaving);
 }
 
-void UpdateDogState155(struct DogObject *dog) {
+void UpdateDogBowE(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
     TryDogActionOrAnimEnd_inline(dog);
 }
@@ -395,7 +395,7 @@ void UpdateDogResA(struct DogObject *dog) {
     SetDogState(dog, 0);
 }
 
-void UpdateDogState143(struct DogObject *dog) {
+void UpdateDogSitLeftC(struct DogObject *dog) {
     BOOL isDoingTrick;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -446,7 +446,7 @@ void UpdateDogState143(struct DogObject *dog) {
     SetDogState(dog, 0x87);
 }
 
-void UpdateDogState144(struct DogObject *dog) {
+void UpdateDogSitRightC(struct DogObject *dog) {
     BOOL isDoingTrick;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -497,7 +497,7 @@ void UpdateDogState144(struct DogObject *dog) {
     SetDogState(dog, 0x88);
 }
 
-void UpdateDogState145(struct DogObject *dog) {
+void UpdateDogSitLeftD(struct DogObject *dog) {
     BOOL isDoingTrick;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -548,7 +548,7 @@ void UpdateDogState145(struct DogObject *dog) {
     SetDogState(dog, 0x89);
 }
 
-void UpdateDogState146(struct DogObject *dog) {
+void UpdateDogSitRightD(struct DogObject *dog) {
     BOOL isDoingTrick;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -599,7 +599,7 @@ void UpdateDogState146(struct DogObject *dog) {
     SetDogState(dog, 0x8a);
 }
 
-void UpdateDogState147(struct DogObject *dog) {
+void UpdateDogDownLeftF(struct DogObject *dog) {
     BOOL isDoingTrick;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -650,7 +650,7 @@ void UpdateDogState147(struct DogObject *dog) {
     SetDogState(dog, 0x8d);
 }
 
-void UpdateDogState148(struct DogObject *dog) {
+void UpdateDogDownRightF(struct DogObject *dog) {
     BOOL isDoingTrick;
     struct ItemObject *heldItem;
     s32 itemState;
@@ -701,7 +701,7 @@ void UpdateDogState148(struct DogObject *dog) {
     SetDogState(dog, 0x8e);
 }
 
-void UpdateDogState149(struct DogObject *dog) {
+void UpdateDogFung(struct DogObject *dog) {
     BOOL isDoingTrick;
     BOOL handled;
     BOOL reacted;
@@ -909,7 +909,7 @@ void UpdateDogSubAnimBySubPose(struct DogObject *dog, s32 subPose) {
     }
 }
 
-void UpdateDogState150(struct DogObject *dog) {
+void UpdateDogCondition3Stand(struct DogObject *dog) {
     s32 step;
     s32 minFrames;
     BOOL handled;
@@ -939,7 +939,7 @@ void UpdateDogState150(struct DogObject *dog) {
     SetDogState(dog, 0x257);
 }
 
-void UpdateDogState151(struct DogObject *dog) {
+void UpdateDogCondition3Sit(struct DogObject *dog) {
     s32 step;
     s32 minFrames;
     BOOL handled;
@@ -969,7 +969,7 @@ void UpdateDogState151(struct DogObject *dog) {
     SetDogState(dog, 1);
 }
 
-void UpdateDogState152(struct DogObject *dog) {
+void UpdateDogCondition3SitLeft(struct DogObject *dog) {
     s32 step;
     s32 minFrames;
     BOOL handled;
@@ -999,7 +999,7 @@ void UpdateDogState152(struct DogObject *dog) {
     SetDogState(dog, 2);
 }
 
-void UpdateDogState153(struct DogObject *dog) {
+void UpdateDogCondition3SitRight(struct DogObject *dog) {
     s32 step;
     s32 minFrames;
     BOOL handled;
@@ -1029,7 +1029,7 @@ void UpdateDogState153(struct DogObject *dog) {
     SetDogState(dog, 3);
 }
 
-void UpdateDogState154(struct DogObject *dog) {
+void UpdateDogCondition3Down(struct DogObject *dog) {
     s32 step;
     s32 minFrames;
     BOOL handled;

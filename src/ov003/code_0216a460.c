@@ -1,7 +1,7 @@
 #include "ov003/code_0216a460.h"
 #include "main/code_020208f4.h"
 
-void EnterDogState232(struct DogObject *dog) {
+void EnterDogFocusTouchHeadStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mLookMode = 9;
     dog->mWinkKind = 4;
@@ -9,7 +9,7 @@ void EnterDogState232(struct DogObject *dog) {
     SetDogCollision100Priority2(dog);
 }
 
-void EnterDogState233(struct DogObject *dog) {
+void EnterDogFocusTouchHeadStandA(struct DogObject *dog) {
     s32 animId;
     s8 *winkKind;
 
@@ -25,7 +25,7 @@ void EnterDogState233(struct DogObject *dog) {
     SetDogCollision100Priority2(dog);
 }
 
-void EnterDogState234(struct DogObject *dog) {
+void EnterDogFocusTouchHeadFrontStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = PickDogFungOrUpSubAnim(dog);
     dog->mWinkKind = 4;
@@ -33,14 +33,14 @@ void EnterDogState234(struct DogObject *dog) {
     SetDogCollision100Priority2(dog);
 }
 
-void EnterDogState235(struct DogObject *dog) {
+void EnterDogFocusTouchHeadFrontStandA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x9f;
     dog->mWinkKind = 4;
     SetDogSlowTurnMotion(dog);
     SetDogCollision100Priority2(dog);
 }
 
-void EnterDogState236(struct DogObject *dog) {
+void EnterDogUntouchedStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 1;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
@@ -49,7 +49,7 @@ void EnterDogState236(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 0);
 }
 
-static inline void EnterDogState237Common_inline(struct DogObject *dog, s32 animId, s32 variant) {
+static inline void EnterDogUntouchedStandVariant_inline(struct DogObject *dog, s32 animId, s32 variant) {
     dog->mNextAnimIds[0] = animId;
     dog->mSwingKind = 9;
     SetDogSlowTurnMotion(dog);
@@ -58,15 +58,15 @@ static inline void EnterDogState237Common_inline(struct DogObject *dog, s32 anim
     RequestDogPoseCamera(dog, variant);
 }
 
-void EnterDogState237(struct DogObject *dog) {
-    EnterDogState237Common_inline(dog, 0x1a, 1);
+void EnterDogUntouchedStandA(struct DogObject *dog) {
+    EnterDogUntouchedStandVariant_inline(dog, 0x1a, 1);
 }
 
-void EnterDogState238(struct DogObject *dog) {
-    EnterDogState237Common_inline(dog, 0x1c, 2);
+void EnterDogUntouchedStandB(struct DogObject *dog) {
+    EnterDogUntouchedStandVariant_inline(dog, 0x1c, 2);
 }
 
-void EnterDogState239(struct DogObject *dog) {
+void EnterDogUntouchedSit(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x2a;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
@@ -77,7 +77,7 @@ void EnterDogState239(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 3);
 }
 
-static inline void EnterDogState240Common_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
+static inline void EnterDogUntouchedDownOrLie_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
     dog->mNextAnimIds[0] = animId;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
@@ -87,19 +87,19 @@ static inline void EnterDogState240Common_inline(struct DogObject *dog, s32 anim
     RequestDogPoseCamera(dog, pose);
 }
 
-void EnterDogState240(struct DogObject *dog) {
-    EnterDogState240Common_inline(dog, 0x4f, 4, 4);
+void EnterDogUntouchedDown(struct DogObject *dog) {
+    EnterDogUntouchedDownOrLie_inline(dog, 0x4f, 4, 4);
 }
 
-void EnterDogState241(struct DogObject *dog) {
-    EnterDogState240Common_inline(dog, 0x70, 5, 5);
+void EnterDogUntouchedLieLeft(struct DogObject *dog) {
+    EnterDogUntouchedDownOrLie_inline(dog, 0x70, 5, 5);
 }
 
-void EnterDogState242(struct DogObject *dog) {
-    EnterDogState240Common_inline(dog, 0x71, 6, 6);
+void EnterDogUntouchedLieRight(struct DogObject *dog) {
+    EnterDogUntouchedDownOrLie_inline(dog, 0x71, 6, 6);
 }
 
-static inline void EnterDogState243Common_inline(struct DogObject *dog, s32 animId, s32 trickId) {
+static inline void EnterDogUntouchedBellyUp_inline(struct DogObject *dog, s32 animId, s32 trickId) {
     s32 prevState;
     s32 lookMode;
 
@@ -114,15 +114,15 @@ static inline void EnterDogState243Common_inline(struct DogObject *dog, s32 anim
     RequestDogPoseCamera(dog, trickId);
 }
 
-void EnterDogState243(struct DogObject *dog) {
-    EnterDogState243Common_inline(dog, 0x18b, 7);
+void EnterDogUntouchedBellyUpLeft(struct DogObject *dog) {
+    EnterDogUntouchedBellyUp_inline(dog, 0x18b, 7);
 }
 
-void EnterDogState244(struct DogObject *dog) {
-    EnterDogState243Common_inline(dog, 0x18c, 8);
+void EnterDogUntouchedBellyUpRight(struct DogObject *dog) {
+    EnterDogUntouchedBellyUp_inline(dog, 0x18c, 8);
 }
 
-static inline void EnterDogState245Common_inline(struct DogObject *dog, s32 animId) {
+static inline void EnterDogTouchStand_inline(struct DogObject *dog, s32 animId) {
     dog->mNextAnimIds[0] = animId;
     dog->mNextAnimIds[1] = 0x30;
     dog->mLookMode = 9;
@@ -133,11 +133,11 @@ static inline void EnterDogState245Common_inline(struct DogObject *dog, s32 anim
     RequestDogPoseCamera(dog, 0);
 }
 
-void EnterDogState245(struct DogObject *dog) {
-    EnterDogState245Common_inline(dog, 1);
+void EnterDogTouchHeadStand(struct DogObject *dog) {
+    EnterDogTouchStand_inline(dog, 1);
 }
 
-static inline void EnterDogState246Common_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
+static inline void EnterDogTouchTrickPose_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
     dog->mNextAnimIds[0] = animId;
     dog->mNextAnimIds[1] = 0x30;
     dog->mLookMode = 9;
@@ -149,11 +149,11 @@ static inline void EnterDogState246Common_inline(struct DogObject *dog, s32 anim
     RequestDogPoseCamera(dog, pose);
 }
 
-void EnterDogState246(struct DogObject *dog) {
-    EnterDogState246Common_inline(dog, 0x1a, 9, 1);
+void EnterDogTouchHeadStandA(struct DogObject *dog) {
+    EnterDogTouchTrickPose_inline(dog, 0x1a, 9, 1);
 }
 
-static inline void EnterDogState247Common_inline(struct DogObject *dog, s32 animId) {
+static inline void EnterDogTouchStandBToStand_inline(struct DogObject *dog, s32 animId) {
     dog->mNextAnimIds[0] = animId;
     dog->mSwingKind = 9;
     dog->mWinkKind = 4;
@@ -162,11 +162,11 @@ static inline void EnterDogState247Common_inline(struct DogObject *dog, s32 anim
     RequestDogPoseCamera(dog, 0);
 }
 
-void EnterDogState247(struct DogObject *dog) {
-    EnterDogState247Common_inline(dog, 0x218);
+void EnterDogTouchHeadStandBToStand(struct DogObject *dog) {
+    EnterDogTouchStandBToStand_inline(dog, 0x218);
 }
 
-static inline void EnterDogState248Common_inline(struct DogObject *dog) {
+static inline void EnterDogTouchSit_inline(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x2a;
     dog->mNextAnimIds[1] = 0x30;
     dog->mLookMode = 9;
@@ -179,23 +179,23 @@ static inline void EnterDogState248Common_inline(struct DogObject *dog) {
     RequestDogPoseCamera(dog, 3);
 }
 
-void EnterDogState248(struct DogObject *dog) {
-    EnterDogState248Common_inline(dog);
+void EnterDogTouchHeadSit(struct DogObject *dog) {
+    EnterDogTouchSit_inline(dog);
 }
 
-void EnterDogState249(struct DogObject *dog) {
-    EnterDogState246Common_inline(dog, 0x4f, 4, 4);
+void EnterDogTouchHeadDown(struct DogObject *dog) {
+    EnterDogTouchTrickPose_inline(dog, 0x4f, 4, 4);
 }
 
-void EnterDogState250(struct DogObject *dog) {
-    EnterDogState246Common_inline(dog, 0x70, 5, 5);
+void EnterDogTouchHeadLieLeft(struct DogObject *dog) {
+    EnterDogTouchTrickPose_inline(dog, 0x70, 5, 5);
 }
 
-void EnterDogState251(struct DogObject *dog) {
-    EnterDogState246Common_inline(dog, 0x71, 6, 6);
+void EnterDogTouchHeadLieRight(struct DogObject *dog) {
+    EnterDogTouchTrickPose_inline(dog, 0x71, 6, 6);
 }
 
-static inline void EnterDogState252Common_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
+static inline void EnterDogTouchBellyUp_inline(struct DogObject *dog, s32 animId, s32 trickId, s32 pose) {
     dog->mNextAnimIds[0] = animId;
     dog->mLookMode = 9;
     dog->mSwingKind = 9;
@@ -206,30 +206,30 @@ static inline void EnterDogState252Common_inline(struct DogObject *dog, s32 anim
     RequestDogPoseCamera(dog, pose);
 }
 
-void EnterDogState252(struct DogObject *dog) {
-    EnterDogState252Common_inline(dog, 0x18b, 7, 7);
+void EnterDogTouchHeadBellyUpLeft(struct DogObject *dog) {
+    EnterDogTouchBellyUp_inline(dog, 0x18b, 7, 7);
 }
 
-void EnterDogState253(struct DogObject *dog) {
-    EnterDogState252Common_inline(dog, 0x18c, 8, 8);
+void EnterDogTouchHeadBellyUpRight(struct DogObject *dog) {
+    EnterDogTouchBellyUp_inline(dog, 0x18c, 8, 8);
 }
 
-void EnterDogState254(struct DogObject *dog) {
-    EnterDogState245Common_inline(dog, 1);
+void EnterDogTouchChestStand(struct DogObject *dog) {
+    EnterDogTouchStand_inline(dog, 1);
 }
 
-void EnterDogState255(struct DogObject *dog) {
-    EnterDogState246Common_inline(dog, 0x1a, 9, 1);
+void EnterDogTouchChestStandA(struct DogObject *dog) {
+    EnterDogTouchTrickPose_inline(dog, 0x1a, 9, 1);
 }
 
-void EnterDogState256(struct DogObject *dog) {
-    EnterDogState247Common_inline(dog, 0x218);
+void EnterDogTouchChestStandBToStand(struct DogObject *dog) {
+    EnterDogTouchStandBToStand_inline(dog, 0x218);
 }
 
-void EnterDogState257(struct DogObject *dog) {
-    EnterDogState248Common_inline(dog);
+void EnterDogTouchChestSit(struct DogObject *dog) {
+    EnterDogTouchSit_inline(dog);
 }
 
-void EnterDogState258(struct DogObject *dog) {
-    EnterDogState246Common_inline(dog, 0x4f, 4, 4);
+void EnterDogTouchChestDown(struct DogObject *dog) {
+    EnterDogTouchTrickPose_inline(dog, 0x4f, 4, 4);
 }

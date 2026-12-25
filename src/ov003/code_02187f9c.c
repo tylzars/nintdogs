@@ -129,39 +129,39 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
     UpdateDogTouchedPose(dog, pose, checkMask, &dog->mHeadTopPos, 0x1004, 0);
 }
 
-void UpdateDogState245(struct DogObject *dog) {
+void UpdateDogTouchHeadStand(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 0, 0x1ff);
 }
 
-void UpdateDogState246(struct DogObject *dog) {
+void UpdateDogTouchHeadStandA(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 1, 0x1f);
 }
 
-void UpdateDogState247(struct DogObject *dog) {
+void UpdateDogTouchHeadStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState248(struct DogObject *dog) {
+void UpdateDogTouchHeadSit(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 3, 0x1f);
 }
 
-void UpdateDogState249(struct DogObject *dog) {
+void UpdateDogTouchHeadDown(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 4, 0x1f);
 }
 
-void UpdateDogState250(struct DogObject *dog) {
+void UpdateDogTouchHeadLieLeft(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 5, 0x57);
 }
 
-void UpdateDogState251(struct DogObject *dog) {
+void UpdateDogTouchHeadLieRight(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 6, 0x2f);
 }
 
-void UpdateDogState252(struct DogObject *dog) {
+void UpdateDogTouchHeadBellyUpLeft(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 7, 0x7f);
 }
 
-void UpdateDogState253(struct DogObject *dog) {
+void UpdateDogTouchHeadBellyUpRight(struct DogObject *dog) {
     UpdateDogTouchPoint0State(dog, 8, 0x7f);
 }
 
@@ -262,27 +262,27 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
     UpdateDogTouchedPose(dog, pose, checkMask, &dog->mChestOffsetPos, 0x2008, 1);
 }
 
-void UpdateDogState254(struct DogObject *dog) {
+void UpdateDogTouchChestStand(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 0, 0x1ff);
 }
 
-void UpdateDogState255(struct DogObject *dog) {
+void UpdateDogTouchChestStandA(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 1, 0x1f);
 }
 
-void UpdateDogState256(struct DogObject *dog) {
+void UpdateDogTouchChestStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState257(struct DogObject *dog) {
+void UpdateDogTouchChestSit(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 3, 0x1f);
 }
 
-void UpdateDogState258(struct DogObject *dog) {
+void UpdateDogTouchChestDown(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 4, 0x1f);
 }
 
-void UpdateDogState259(struct DogObject *dog) {
+void UpdateDogTouchChestLieLeft(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 5, 0x57);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, 0, 0x72);
@@ -294,7 +294,7 @@ void UpdateDogState259(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x74);
 }
 
-void UpdateDogState260(struct DogObject *dog) {
+void UpdateDogTouchChestLieRight(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 6, 0x2f);
     if (dog->mCounters.mTouchMoveLevel > 0x28) {
         SetDogNextAnim(dog, 0, 0x73);
@@ -306,7 +306,7 @@ void UpdateDogState260(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x75);
 }
 
-void UpdateDogState261(struct DogObject *dog) {
+void UpdateDogTouchChestBellyUpLeft(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 7, 0x7f);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, 0, 0x18d);
@@ -318,7 +318,7 @@ void UpdateDogState261(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x18f);
 }
 
-void UpdateDogState262(struct DogObject *dog) {
+void UpdateDogTouchChestBellyUpRight(struct DogObject *dog) {
     UpdateDogTouchPoint1State(dog, 8, 0x7f);
     if (dog->mCounters.mTouchMoveLevel > 0x1e) {
         SetDogNextAnim(dog, 0, 0x18e);
@@ -330,7 +330,7 @@ void UpdateDogState262(struct DogObject *dog) {
     SetDogNextAnim(dog, 0, 0x190);
 }
 
-void UpdateDogState263(struct DogObject *dog) {
+void UpdateDogTouchWaistStand(struct DogObject *dog) {
     s32 rightY;
     s32 rightZ;
     struct FieldControl *view;
@@ -390,7 +390,7 @@ void UpdateDogState263(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState264(struct DogObject *dog) {
+void UpdateDogTouchWaistStandA(struct DogObject *dog) {
     s32 rightY;
     s32 rightZ;
     struct FieldControl *view;

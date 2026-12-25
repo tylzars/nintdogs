@@ -9,9 +9,9 @@ struct DogCameraPos {
     /* c */ s32 pad_0c[1];
 };
 
-void UpdateDogState265(struct DogObject *dog);
-void UpdateDogState266(struct DogObject *dog);
-void UpdateDogState267(struct DogObject *dog);
+void UpdateDogTouchWaistStandBToStand(struct DogObject *dog);
+void UpdateDogTouchWaistSit(struct DogObject *dog);
+void UpdateDogTouchWaistDown(struct DogObject *dog);
 void UpdateDogState268(struct DogObject *dog);
 void UpdateDogState269(struct DogObject *dog);
 void UpdateDogState270(struct DogObject *dog);

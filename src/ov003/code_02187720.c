@@ -11,11 +11,11 @@
 #include "main/code_020dc7dc.h"
 #include "code_020748c0.h"
 
-void UpdateDogState265(struct DogObject *dog) {
+void UpdateDogTouchWaistStandBToStand(struct DogObject *dog) {
     UpdateDogState563(dog);
 }
 
-void UpdateDogState266(struct DogObject *dog) {
+void UpdateDogTouchWaistSit(struct DogObject *dog) {
     s32 xAxisY;
     s32 xAxisZ;
     struct FieldControl *control;
@@ -48,7 +48,7 @@ void UpdateDogState266(struct DogObject *dog) {
     UpdateDogTouchedPose(dog, 3, 0x1f, dog->mWaistTailOffsetPos, 0x14d2, 2);
 }
 
-void UpdateDogState267(struct DogObject *dog) {
+void UpdateDogTouchWaistDown(struct DogObject *dog) {
     s32 xAxisY;
     s32 xAxisZ;
     struct FieldControl *control;

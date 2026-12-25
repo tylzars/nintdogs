@@ -11,22 +11,22 @@
 struct DogUntouchedPoseFrameCounts gDogUntouchedPoseFrameCounts = {{0x12c, 0xf0, 0x1e0, 0x168, 0x1a4}};
 struct DogTouchedPoseFrameCounts gDogTouchedPoseFrameCounts = {{0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8}};
 
-void UpdateDogState232(struct DogObject *dog) {
+void UpdateDogFocusTouchHeadStand(struct DogObject *dog) {
     UpdateDogFocusTouch(dog);
 }
 
-void UpdateDogState233(struct DogObject *dog) {
+void UpdateDogFocusTouchHeadStandA(struct DogObject *dog) {
     if (dog->mNextAnimIds[0] != 0x91 && IsDogAnimAtEnd(dog)) {
         SetDogNextAnim(dog, 0, 0x91);
     }
     UpdateDogFocusTouch(dog);
 }
 
-void UpdateDogState234(struct DogObject *dog) {
+void UpdateDogFocusTouchHeadFrontStand(struct DogObject *dog) {
     UpdateDogFocusTouch(dog);
 }
 
-void UpdateDogState235(struct DogObject *dog) {
+void UpdateDogFocusTouchHeadFrontStandA(struct DogObject *dog) {
     UpdateDogFocusTouch(dog);
 }
 
@@ -150,41 +150,41 @@ void UpdateDogUntouchedPose(struct DogObject *dog, s32 pose, s32 trickId, s32 tr
     return;
 }
 
-void UpdateDogState236(struct DogObject *dog) {
+void UpdateDogUntouchedStand(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 0, 0, 1, 0x1ff);
 }
 
-void UpdateDogState237(struct DogObject *dog) {
+void UpdateDogUntouchedStandA(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 1, 9, 1, 0x1f);
 }
 
-void UpdateDogState238(struct DogObject *dog) {
+void UpdateDogUntouchedStandB(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 2, 9, 2, 0x78);
 }
 
-void UpdateDogState239(struct DogObject *dog) {
+void UpdateDogUntouchedSit(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 3, 3, 1, 0x1f);
 }
 
-void UpdateDogState240(struct DogObject *dog) {
+void UpdateDogUntouchedDown(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 4, 4, 1, 0x1f);
 }
 
-void UpdateDogState241(struct DogObject *dog) {
+void UpdateDogUntouchedLieLeft(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 5, 5, 1, 0x57);
     dog->mHeadTwistAngle = 0xe000;
 }
 
-void UpdateDogState242(struct DogObject *dog) {
+void UpdateDogUntouchedLieRight(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 6, 6, 1, 0x2f);
     dog->mHeadTwistAngle = 0x2000;
 }
 
-void UpdateDogState243(struct DogObject *dog) {
+void UpdateDogUntouchedBellyUpLeft(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 7, 7, 1, 0x7f);
 }
 
-void UpdateDogState244(struct DogObject *dog) {
+void UpdateDogUntouchedBellyUpRight(struct DogObject *dog) {
     UpdateDogUntouchedPose(dog, 8, 8, 1, 0x7f);
 }
 
