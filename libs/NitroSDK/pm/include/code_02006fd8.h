@@ -42,7 +42,7 @@ struct DogSaveData;
 struct Motion;
 struct NNSSndSeqPlayer;
 struct DogSoundEmitter;
-struct Unk0214d758;
+struct CircleWipeState;
 
 struct Unk02138ed4 {
     /* 000 */ struct Unk02023674B *mUnk_00[79];
@@ -200,15 +200,15 @@ NNSGfdVramTransferTask **ClearVramTransferQueuePointer(void);
 NNSGfdVramTransferTask **CreateVramTransferQueue(NNSFndHeapHandle heap);
 void StartShrinkingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
 void StartGrowingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
-void StartShrinkingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount);
-void StartGrowingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount);
-void UpdateShrinkingCircleWipe(struct Unk0214d758 *wipe);
-void UpdateGrowingCircleWipe(struct Unk0214d758 *wipe);
+void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
+void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
+void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe);
+void UpdateGrowingCircleWipe(struct CircleWipeState *wipe);
 void InitSubCircleWipe(void);
-void InitCircleWipe(struct Unk0214d758 *wipe, s32 useWindows);
-void SetCircleWipeWindowLine(struct Unk0214d758 *wipe, s32 line);
-void SetShrinkingWipeBrightness(struct Unk0214d758 *wipe);
-void SetGrowingWipeBrightness(struct Unk0214d758 *wipe);
+void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows);
+void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line);
+void SetShrinkingWipeBrightness(struct CircleWipeState *wipe);
+void SetGrowingWipeBrightness(struct CircleWipeState *wipe);
 
 extern void (*gDogFloorEmitterCallbacks[])(struct Unk02081174 *);
 

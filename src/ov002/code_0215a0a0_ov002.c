@@ -30,7 +30,7 @@ static inline void LocateWarningImage(struct WarningImage *image, NNSG2dBinaryFi
     struct Unkov006_02162ef8C *screen;
 
     image->mPalette = LoadNclrData(paletteFile)->mRawData;
-    image->mChars = LoadNcgrData(charFile)->mUnk_14;
+    image->mChars = LoadNcgrData(charFile)->mRawData;
     if (NNS_G2dGetUnpackedScreenData(screenFile, &screen) != 0) {
         image->mScreenMap = &screen->mUnk_0c;
     }

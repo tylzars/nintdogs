@@ -117,7 +117,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     v8 = GetLayerCellLayout(2);
     v10 = GetLayerLabelLayout(2);
     for (v9 = 0; v9 < 3; v9++) {
-        v14 = FindOrCreateObjTextBox(0, v7, v8, v9 + 0xa, gConsole->mUnk_4844);
+        v14 = FindOrCreateObjTextBox(0, v7, v8, v9 + 0xa, gConsole->mLayer2CharOffset);
         FillObjTextBox(v14, 0);
         SetObjTextBoxPalette(0, v14, 0xe);
     }

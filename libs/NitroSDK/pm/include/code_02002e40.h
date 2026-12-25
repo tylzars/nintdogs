@@ -135,12 +135,12 @@ struct CircleWipe;
 struct ClockState;
 struct TouchButton;
 struct CellSlide;
-struct Unk02140fe8;
+struct FileManager;
 struct PanelHandlers;
 struct Unk02073888B;
 struct SceneHandlers;
-struct Unk0214cf5cB;
-struct Unk0214d758;
+struct NNSG2dCharacterData;
+struct CircleWipeState;
 struct TextBoxPool;
 struct PanelState;
 struct Console;
@@ -512,7 +512,7 @@ struct ItemEntry {
     /* 06 */ u16 mMessageId;
     /* 08 */ char *mIconName;
     /* 0c */ u16 mCount;
-    /* 0e */ u16 mUnk_0e;
+    /* 0e */ u16 mObjectModelId;
     /* 10 */ u16 mModelId;
     /* 12 */ u8 mViewDistance;
     /* 13 */ s8 mViewModelY;
@@ -560,21 +560,21 @@ struct ClockState {
     /* 28 */ s32 mChanged;
 };
 
-struct Unk02140fe8 {
-    /* 00 */ u32 mUnk_00;
-    /* 04 */ void *mUnk_04;
-    /* 08 */ u16 mUnk_08;
+struct FileManager {
+    /* 00 */ u32 mFileTableSize;
+    /* 04 */ void *mFileTable;
+    /* 08 */ u16 mSceneDirIndex;
     /* 0a */ u16 mUnk_0a;
-    /* 0c */ FSArchive *mUnk_0c;
-    /* 10 */ FSArchive *mUnk_10;
-    /* 14 */ u8 *mUnk_14;
-    /* 18 */ char *mUnk_18;
+    /* 0c */ FSArchive *mSceneDirArchive;
+    /* 10 */ FSArchive *mDogKeepArchive;
+    /* 14 */ u8 *mSystemIni;
+    /* 18 */ char *mBuildTime;
 };
 
 struct SceneHandlers {
     /* 00 */ u32 mUnk_00;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 04 */ u32 mTagEnd;
+    /* 08 */ u32 mTagStart;
     /* 0c */ void (*mInit)();
     /* 10 */ void (*mUpdate)();
     /* 14 */ void (*mSetupMain)();
@@ -587,23 +587,23 @@ struct SceneHandlers {
     /* 30 */ void (*mUpdateLeave)();
 };
 
-struct Unk0214d758 {
+struct CircleWipeState {
     /* 000 */ u16 mUnk_00;
     /* 002 */ u16 mUnk_02;
-    /* 004 */ u16 mUnk_04;
-    /* 006 */ s16 mUnk_06;
-    /* 008 */ s16 mUnk_08;
-    /* 00a */ u16 mUnk_0a;
-    /* 00c */ void (*mUnk_0c)(struct Unk0214d758 *);
-    /* 010 */ void (*mUnk_10)(struct Unk0214d758 *, s32);
-    /* 014 */ void (*mUnk_14)(struct Unk0214d758 *);
-    /* 018 */ s32 mUnk_18;
-    /* 01c */ s16 mUnk_1c;
-    /* 01e */ s16 mUnk_1e;
-    /* 020 */ u16 mUnk_20;
-    /* 022 */ u16 mUnk_22;
-    /* 024 */ s16 mUnk_24[192];
-    /* 1a4 */ s16 mUnk_1a4[192];
+    /* 004 */ u16 mState;
+    /* 006 */ s16 mWipeFrames;
+    /* 008 */ s16 mWipeFrameCount;
+    /* 00a */ u16 mUseWindows;
+    /* 00c */ void (*mUnk_0c)(struct CircleWipeState *);
+    /* 010 */ void (*mUnk_10)(struct CircleWipeState *, s32);
+    /* 014 */ void (*mUnk_14)(struct CircleWipeState *);
+    /* 018 */ s32 mMaxRadius;
+    /* 01c */ s16 mCenterX;
+    /* 01e */ s16 mCenterY;
+    /* 020 */ u16 mTopLine;
+    /* 022 */ u16 mBottomLine;
+    /* 024 */ s16 mLeftEdges[192];
+    /* 1a4 */ s16 mRightEdges[192];
 };
 
 struct TextBoxPool {
@@ -626,16 +626,16 @@ struct PanelState {
     /* 00c */ struct PanelHandlers *mHandlers;
     /* 010 */ struct Unk020fbca0 mWork;
     /* 018 */ u8 pad_18[0x4];
-    /* 01c */ s32 mUnk_1c;
+    /* 01c */ s32 mAgNextBg;
     /* 020 */ u8 pad_20[0x28];
-    /* 048 */ s32 mUnk_48;
+    /* 048 */ s32 mDsNextBg;
     /* 04c */ u8 pad_4c[0x8];
-    /* 054 */ s32 mUnk_54;
-    /* 058 */ s32 mUnk_58;
+    /* 054 */ s32 mScriptNextPressed;
+    /* 058 */ s32 mScriptNextRequested;
     /* 05c */ u8 pad_5c[0xf8];
-    /* 154 */ struct PointNotice mUnk_154;
-    /* 160 */ struct DsPointText mUnk_160;
-    /* 184 */ struct Unk020f8ca0 mUnk_184;
+    /* 154 */ struct PointNotice mDcPointNotice;
+    /* 160 */ struct DsPointText mDsPointText;
+    /* 184 */ struct Unk020f8ca0 mDsJudgeScores;
     /* 194 */ u8 pad_194[0x4];
     /* 198 */ s32 mOpenDone;
     /* 19c */ s32 mCloseDone;
@@ -664,14 +664,14 @@ struct Console {
     /* 00018 */ u8 pad_18[0x90];
     /* 000a8 */ s32 mMode;
     /* 000ac */ s32 mState;
-    /* 000b0 */ s32 mUnk_b0;
+    /* 000b0 */ s32 mUpdateBlocked;
     /* 000b4 */ s32 mNextScene;
     /* 000b8 */ s32 mScene;
     /* 000bc */ s32 mPrevScene;
     /* 000c0 */ struct SceneHandlers *mHandlers;
     /* 000c4 */ u32 mSceneWork[0x706];
     /* 01cdc */ u8 pad_1cdc[0x4];
-    /* 01ce0 */ s32 mUnk_1ce0;
+    /* 01ce0 */ s32 mLastMainMenuChoice;
     /* 01ce4 */ u8 pad_1ce4[0x8];
     /* 01cec */ s32 mItemListCategory;
     /* 01cf0 */ s32 mItemListMode;
@@ -679,15 +679,15 @@ struct Console {
     /* 01cf6 */ u8 pad_1cf6[0x16];
     /* 01d0c */ struct Unk020f9f54 mScriptData;
     /* 01d20 */ struct KeyboardSettings mKeyboardSettings;
-    /* 01d30 */ s32 mUnk_1d30;
+    /* 01d30 */ s32 mKeepScreenPressScene;
     /* 01d34 */ u8 pad_1d34[0x10];
     /* 01d44 */ u16 mAccessoryFocusItemId;
     /* 01d46 */ u8 pad_1d46[0x2];
     /* 01d48 */ struct DogSelectPick mDogSelectPick;
     /* 01d50 */ u8 pad_1d50[0x4];
-    /* 01d54 */ s32 mUnk_1d54;
+    /* 01d54 */ s32 mSavedOptionTopChoice;
     /* 01d58 */ u8 pad_1d58[0x4];
-    /* 01d5c */ s32 mUnk_1d5c;
+    /* 01d5c */ s32 mSavedOwnerInfoChoice;
     /* 01d60 */ u8 pad_1d60[0xc];
     /* 01d6c */ u16 mFriendIndex;
     /* 01d6e */ u8 pad_1d6e[0x2];
@@ -698,9 +698,9 @@ struct Console {
     /* 01da0 */ u8 pad_1da0[0x4];
     /* 01da4 */ s32 mSingleItem;
     /* 01da8 */ u8 pad_1da8[0x4];
-    /* 01dac */ s16 mUnk_1dac;
+    /* 01dac */ s16 mShopDogIndex;
     /* 01dae */ u8 pad_1dae[0x16];
-    /* 01dc4 */ s32 mUnk_1dc4;
+    /* 01dc4 */ s32 mSavedDogInfoChoice;
     /* 01dc8 */ s32 mDogInfoDogIndex;
     /* 01dcc */ u8 pad_1dcc[0x4];
     /* 01dd0 */ s32 mDogReportDogIndex;
@@ -710,16 +710,16 @@ struct Console {
     /* 01de8 */ struct OamBuffer *mSubOamBuffer;
     /* 01dec */ struct CellLayer mLayers[4];
     /* 0283c */ struct CellState mCellStates[4][0x80];
-    /* 0483c */ u32 mUnk_483c;
-    /* 04840 */ u32 mUnk_4840;
-    /* 04844 */ u32 mUnk_4844;
-    /* 04848 */ u32 mUnk_4848;
+    /* 0483c */ u32 mLayer0CharOffset;
+    /* 04840 */ u32 mLayer1CharOffset;
+    /* 04844 */ u32 mLayer2CharOffset;
+    /* 04848 */ u32 mLayer3CharOffset;
     /* 0484c */ s64 mLastTick;
     /* 04854 */ s32 mElapsedTime;
     /* 04858 */ s32 mTouchBlocked;
     /* 0485c */ s32 mMainTouchEnabled;
     /* 04860 */ s32 mSubTouchEnabled;
-    /* 04864 */ s32 mUnk_4864;
+    /* 04864 */ s32 mEnterDone;
     /* 04868 */ s32 mLeaveDone;
     /* 0486c */ s32 mActionRequested;
     /* 04870 */ s32 mTransferMask;
@@ -734,7 +734,7 @@ struct Console {
     /* 04894 */ s32 mCursorY;
     /* 04898 */ s32 mCursorVisible;
     /* 0489c */ u8 pad_489c[0x14];
-    /* 048b0 */ s32 mUnk_48b0;
+    /* 048b0 */ s32 mClockLoaded;
     /* 048b4 */ s16 mItemKind;
     /* 048b6 */ s16 mItemId;
     /* 048b8 */ s32 mKeepPress;
@@ -759,9 +759,9 @@ struct Console {
     /* 1115c */ s32 mFadeEnabled;
     /* 11160 */ u16 mFadeLevel;
     /* 11162 */ u16 mFadePerFrame;
-    /* 11164 */ u8 mUnk_11164;
+    /* 11164 */ u8 mDsTrickValue;
     /* 11165 */ u8 pad_11165[0x3];
-    /* 11168 */ u16 *mUnk_11168;
+    /* 11168 */ u16 *mDsTrickText;
 };
 
 s32 _ll_udiv();
@@ -769,7 +769,7 @@ extern NNSFndHeapHandle gFieldHeapCopy;
 extern struct DisplaySettings *gDisplaySettings;
 extern struct BrightnessFade gSubBrightnessFade;
 extern struct BrightnessFade gMainBrightnessFade;
-extern struct Unk0214d758 gSubCircleWipe;
+extern struct CircleWipeState gSubCircleWipe;
 
 struct G3xParams {
     /* 0 */ u16 mClearColor;
@@ -780,9 +780,9 @@ struct G3xParams {
 
 struct Unk0200658cZ;
 struct KeyStream;
-struct Unk020067c8;
+struct DebugMonitorGroup;
 struct TouchState;
-struct Unk0214d628B;
+struct DebugMonitor;
 
 struct TouchState {
     /* 0 */ u8 mX;
@@ -807,9 +807,9 @@ struct KeyStream {
     /* 18 */ u16 mKeyMask;
 };
 
-struct Unk020067c8 {
+struct DebugMonitorGroup {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mUnk_04;
+    /* 4 */ u16 mGroupId;
     /* 6 */ u8 pad_06[0x2];
 };
 
@@ -818,25 +818,25 @@ struct Unk02073888B {
     /* 4 */ void *mUnk_04;
 };
 
-struct Unk0214cf5cB {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ void *mUnk_04;
+struct NNSG2dCharacterData {
+    /* 00 */ u16 mH;
+    /* 02 */ u16 mW;
+    /* 04 */ void *mPixelFmt;
     /* 08 */ s32 pad_08[1];
-    /* 0c */ struct Unk02073888B *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ void *mUnk_14;
+    /* 0c */ struct Unk02073888B *mCharacterFmt;
+    /* 10 */ s32 mSzByte;
+    /* 14 */ void *mRawData;
 };
 
-struct Unk0214d628B {
+struct DebugMonitor {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 pad_08[0x2];
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u16 mUnk_0c;
+    /* 0a */ u16 mCallbackCount;
+    /* 0c */ u16 mEntryCount;
     /* 0e */ u16 mUnk_0e;
-    /* 10 */ u16 mUnk_10;
+    /* 10 */ u16 mGroupCount;
     /* 12 */ u16 mUnk_12;
     /* 14 */ u16 mUnk_14;
     /* 16 */ u16 mUnk_16;
@@ -846,9 +846,9 @@ struct Unk0214d628B {
     /* 1e */ u16 mUnk_1e;
     /* 20 */ s32 mUnk_20;
     /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 *mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ struct Unk020067c8 *mUnk_30;
+    /* 28 */ s32 *mCallbacks;
+    /* 2c */ s32 mEntries;
+    /* 30 */ struct DebugMonitorGroup *mGroups;
     /* 34 */ s32 mUnk_34;
     /* 38 */ s32 mUnk_38;
 };
@@ -857,10 +857,10 @@ extern BOOL gDebugTextEnabled;
 extern u8 gDebugTextBuffer[];
 extern u16 gDebugTextScreen[];
 extern NNSG2dPaletteData *gDebugFontPalette;
-extern struct Unk0214cf5cB *gDebugFontChars;
+extern struct NNSG2dCharacterData *gDebugFontChars;
 extern struct KeyStream gKeyStream;
 extern struct TouchState gTouchState;
-extern struct Unk0214d628B *gDebugMonitor;
+extern struct DebugMonitor *gDebugMonitor;
 
 #include "main/code_020cba04.h"
 

@@ -11,7 +11,7 @@
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk02140fe8;
+struct FileManager;
 struct DogIconImages;
 struct DogSaveData;
 void BuildDogArcPath(char *path, s32 pathSize, s32 breed, s32 variant);
@@ -22,7 +22,7 @@ NNSG3dResFileHeader *LoadNsbmdFile(NNSFndHeapHandle heap, char *path);
 void *LoadFirstFileEntry(NNSFndHeapHandle heap, char *path);
 void LoadDogKeepArchive(void *heap);
 void *FindDogKeepEntry(char *name);
-struct Unk02140fe8 *ReleaseDogKeepArchive(void);
+struct FileManager *ReleaseDogKeepArchive(void);
 NNSG3dResFileHeader *LoadDebugColAModel(NNSFndHeapHandle heap);
 NNSG3dResFileHeader *LoadDebugColBModel(NNSFndHeapHandle heap);
 s32 LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *image);
@@ -50,7 +50,7 @@ struct Unk02130fb0 {
 };
 
 struct Unk02158ac8 {
-    /* 00 */ struct Unk02140fe8 *mUnk_00;
+    /* 00 */ struct FileManager *mUnk_00;
 };
 
 extern struct Unk02158ac8 gFileManager;
@@ -64,6 +64,6 @@ NNSG3dResFileHeader *LoadFieldVrModel(NNSFndHeapHandle heap, s32 field);
 void *LoadFieldModel(NNSFndHeapHandle heap, s32 field);
 u8 *GetSystemIni(void);
 void *InitFileManager(void *heap);
-struct Unk02140fe8 *ReleaseSceneDirArchive(void);
+struct FileManager *ReleaseSceneDirArchive(void);
 void *FindSceneDirFile(char *name);
 void LoadSceneDirArchive(void *heap, s32 dirIndex);

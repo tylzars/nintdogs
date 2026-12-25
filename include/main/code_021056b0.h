@@ -11,7 +11,7 @@ struct HomeScene;
 #include "screen_data_unpack.h"
 
 struct TouchButton;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 
 void UpdateHomeSceneEnter(struct HomeScene *home);
 void SetupHomeSceneEnter(struct HomeScene *home);

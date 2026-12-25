@@ -207,8 +207,8 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     char path[64];
     NNSG2dPaletteData *objPalette;
     NNSG2dPaletteData *bgPalette;
-    struct Unk0214cf5cB *bgChars;
-    struct Unk0214cf5cB *textChars;
+    struct NNSG2dCharacterData *bgChars;
+    struct NNSG2dCharacterData *textChars;
     struct Unkov006_02162ef8C *bgScreen;
     struct Unkov006_02162ef8C *textScreen;
 
@@ -273,7 +273,7 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gTrainingBook->mUnk_c164), objSize);
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, bgScreen->mUnk_0c.mUnk_00, bgScreen->mUnk_08);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0, textScreen->mUnk_0c.mUnk_00, textScreen->mUnk_08);
-    NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mUnk_14, bgChars->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mRawData, bgChars->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, objPalette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);
     PrintTrainingPageText();

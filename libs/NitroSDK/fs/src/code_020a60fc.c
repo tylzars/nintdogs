@@ -408,7 +408,7 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
         loadKind = callbackManager->mLoadKind;
         objectCount = GetItemObjectCount_inline(loadKind);
         shadowlessIndex = loadKind - 0x4f;
-        modelIndex = FindItem(0, loadKind)->mUnk_0e;
+        modelIndex = FindItem(0, loadKind)->mObjectModelId;
         switch (shadowlessIndex) {
             case 0:
             case 1:

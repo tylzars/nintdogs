@@ -70,7 +70,7 @@ void InitObjTest(void) {
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     gObjTest = CreateObjTest(heap);
     InitDisplayFromSettings(display);
-    GX_LoadOBJ(gObjTest->mChars->mUnk_14, 0, 0x4000);
+    GX_LoadOBJ(gObjTest->mChars->mRawData, 0, 0x4000);
     GX_LoadOBJPltt(gObjTest->mPalette->mRawData, 0, 0x100);
     reg_GX_POWCNT &= ~0x8000;
     WaitIrqAndTurnOnDisplays();

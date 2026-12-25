@@ -116,7 +116,7 @@ void LoadSceneDirArchive(void *heap, s32 dirIndex) {
     char path[64];
     FSFile file;
 
-    gFileManager.mUnk_00->mUnk_08 = dirIndex;
+    gFileManager.mUnk_00->mSceneDirIndex = dirIndex;
     arcName = (s32) gSceneDirArchiveNames[dirIndex];
     prefix = K0;
     if (prefix != 0) {
@@ -138,33 +138,33 @@ void LoadSceneDirArchive(void *heap, s32 dirIndex) {
         }
         FS_CloseFile(&file);
     }
-    gFileManager.mUnk_00->mUnk_0c = archive;
+    gFileManager.mUnk_00->mSceneDirArchive = archive;
 }
 
 void *FindSceneDirFile(char *name) {
     char path[64];
 
-    snprintf(path, 0x40, "%s:%s", gSceneDirMountNames[gFileManager.mUnk_00->mUnk_08], name);
+    snprintf(path, 0x40, "%s:%s", gSceneDirMountNames[gFileManager.mUnk_00->mSceneDirIndex], name);
     return ArchiveFileGetAddress(path);
 }
 
-struct Unk02140fe8 *ReleaseSceneDirArchive(void) {
+struct FileManager *ReleaseSceneDirArchive(void) {
     FSArchive *archive;
-    struct Unk02140fe8 *manager;
+    struct FileManager *manager;
 
-    archive = gFileManager.mUnk_00->mUnk_0c;
+    archive = gFileManager.mUnk_00->mSceneDirArchive;
     if (archive != NULL) {
         ArchiveUnload(archive);
     }
-    gFileManager.mUnk_00->mUnk_08 = 0xffff;
+    gFileManager.mUnk_00->mSceneDirIndex = 0xffff;
     manager = gFileManager.mUnk_00;
-    manager->mUnk_0c = NULL;
+    manager->mSceneDirArchive = NULL;
     return manager;
 }
 
 void *InitFileManager(void *heap) {
     FSFile iniFile;
-    struct Unk02140fe8 *manager;
+    struct FileManager *manager;
     u32 tableSize;
     u8 *iniText;
     char *timeText;
@@ -181,22 +181,22 @@ void *InitFileManager(void *heap) {
     }
     tableSize = FS_TryLoadTable(0, 0);
     table = HeapAlloc(heap, tableSize);
-    manager->mUnk_00 = tableSize;
-    manager->mUnk_04 = table;
-    manager->mUnk_08 = 0xffff;
+    manager->mFileTableSize = tableSize;
+    manager->mFileTable = table;
+    manager->mSceneDirIndex = 0xffff;
     manager->mUnk_0a = 0;
-    manager->mUnk_0c = NULL;
-    manager->mUnk_10 = NULL;
-    manager->mUnk_14 = NULL;
-    manager->mUnk_18 = NULL;
-    FS_TryLoadTable((u32) manager->mUnk_04, manager->mUnk_00);
+    manager->mSceneDirArchive = NULL;
+    manager->mDogKeepArchive = NULL;
+    manager->mSystemIni = NULL;
+    manager->mBuildTime = NULL;
+    FS_TryLoadTable((u32) manager->mFileTable, manager->mFileTableSize);
     iniPath = "/System/system.ini";
     InitFile(&iniFile);
     FS_OpenFile(&iniFile, iniPath);
     iniSize = iniFile.mProp.w.mUnk_08 - iniFile.mProp.w.mUnk_04;
     iniText = HeapAlloc(heap, iniSize);
     FS_ReadFile(&iniFile, iniText, iniSize);
-    manager->mUnk_14 = iniText;
+    manager->mSystemIni = iniText;
     FS_CloseFile(&iniFile);
     InitFile(&timeFile);
     if (FS_OpenFile(&timeFile, "/System/buildtime.txt") != 0) {
@@ -204,21 +204,21 @@ void *InitFileManager(void *heap) {
         timeText = HeapAlloc(heap, timeSize);
         FS_ReadFile(&timeFile, timeText, timeSize);
         FS_CloseFile(&timeFile);
-        manager->mUnk_18 = timeText;
+        manager->mBuildTime = timeText;
         end = (u8 *) timeText;
         while (*end != 0xd && *end != 0) {
             end++;
         }
         *end = 0;
     } else {
-        manager->mUnk_18 = "nazo version";
+        manager->mBuildTime = "nazo version";
     }
     gFileManager.mUnk_00 = manager;
     return &gFileManager;
 }
 
 u8 *GetSystemIni(void) {
-    return gFileManager.mUnk_00->mUnk_14;
+    return gFileManager.mUnk_00->mSystemIni;
 }
 
 void *LoadFieldModel(NNSFndHeapHandle heap, s32 field) {
@@ -456,7 +456,7 @@ void LoadDogKeepArchive(void *heap) {
         }
         FS_CloseFile(&file);
     }
-    gFileManager.mUnk_00->mUnk_10 = archive;
+    gFileManager.mUnk_00->mDogKeepArchive = archive;
 }
 
 void *FindDogKeepEntry(char *name) {
@@ -466,12 +466,12 @@ void *FindDogKeepEntry(char *name) {
     return GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
 }
 
-struct Unk02140fe8 *ReleaseDogKeepArchive(void) {
-    struct Unk02140fe8 *manager;
+struct FileManager *ReleaseDogKeepArchive(void) {
+    struct FileManager *manager;
 
-    ArchiveUnload(gFileManager.mUnk_00->mUnk_10);
+    ArchiveUnload(gFileManager.mUnk_00->mDogKeepArchive);
     manager = gFileManager.mUnk_00;
-    manager->mUnk_10 = NULL;
+    manager->mDogKeepArchive = NULL;
     return manager;
 }
 

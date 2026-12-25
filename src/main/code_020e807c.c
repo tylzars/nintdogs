@@ -315,7 +315,7 @@ void UpdateOptionTopFieldState(struct Unk0203b934_108 *control) {
             if (TryLeaveIdleField(control) != 0) {
                 return;
             }
-            choice = gConsole->mUnk_1d54 + 1;
+            choice = gConsole->mSavedOptionTopChoice + 1;
             switch (choice) {
                 case 0:
                     RequestFieldState(control, 4);
@@ -358,7 +358,7 @@ void UpdateOwnerInfoFieldState(struct Unk0203b934_108 *control) {
             if (TryLeaveIdleField(control) != 0) {
                 return;
             }
-            choice = gConsole->mUnk_1d5c + 1;
+            choice = gConsole->mSavedOwnerInfoChoice + 1;
             switch (choice) {
                 case 0:
                     RequestFieldState(control, 0xc);

@@ -1695,8 +1695,8 @@ struct Unk020c7c48;
 struct Unk020c7c48W;
 struct DogAnmBuffer;
 struct ObjectNode;
-struct Unk02140fe8;
-struct Unk0214cf5cB;
+struct FileManager;
+struct NNSG2dCharacterData;
 
 struct Unk020c7c48 {
     /* 0 */ u16 mUnk_00;

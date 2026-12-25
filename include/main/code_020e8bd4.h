@@ -15,7 +15,7 @@ struct Unk0203b934_108;
 struct FieldModeWork;
 struct ItemKey;
 struct NpcMessageId;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct Unkov004_0215ad34;
 struct Unkov004_0215b5a4;
 struct Unkov004_0216e3c0B;
@@ -155,7 +155,7 @@ struct Unkov004_0216e3c0B {
     /* 33e8 */ void *mUnk_33e8[4];
     /* 33f8 */ void *mUnk_33f8;
     /* 33fc */ NNSG2dPaletteData *mUnk_33fc;
-    /* 3400 */ struct Unk0214cf5cB *mUnk_3400;
+    /* 3400 */ struct NNSG2dCharacterData *mUnk_3400;
     /* 3404 */ NNSG2dPaletteData *mUnk_3404;
     /* 3408 */ struct Unkov004_0216e3c0D *mUnk_3408;
     /* 340c */ struct Unkov004_0216e3c0D *mUnk_340c;

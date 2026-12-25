@@ -337,7 +337,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
         case 0x10:
             waitFrames = script->mHoldFrames;
             script->mHoldFrames = waitFrames + 1;
-            if (waitFrames >= (u32) (gPanel->mUnk_160.mUnk_18 * 0x3c)) {
+            if (waitFrames >= (u32) (gPanel->mDsPointText.mUnk_18 * 0x3c)) {
                 return;
             }
             if (waitFrames < 0x136) {
@@ -488,7 +488,7 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     manager = gConsole;
     params = &state->mUnk_1c48;
     if (manager->mMode == 6) {
-        manager->mUnk_483c = 0x2000;
+        manager->mLayer0CharOffset = 0x2000;
     }
     LoadConsoleArchive(9);
     state->mSlideLevel = 0;

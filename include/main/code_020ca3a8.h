@@ -20,7 +20,7 @@ struct Unk020ca530;
 struct View3d;
 struct Font;
 struct TextCanvas;
-struct Unk02140fe8;
+struct FileManager;
 
 extern u8 gAddedModelResDefaultName[];
 extern s32 data_02159e24;

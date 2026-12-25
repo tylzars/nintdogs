@@ -102,7 +102,7 @@ void InitMainMenuScene(struct MenuScene *scene) {
     PlaceSlideOut(&scene->mButtonSlide2);
     PlaceSlideOut(&scene->mButtonSlide3);
     PlaceSlideOut(&scene->mButtonSlide4);
-    gConsole->mUnk_1ce0 = 6;
+    gConsole->mLastMainMenuChoice = 6;
     gConsole->mMainMenuChoice = 6;
     ResetKeepButtons();
 }
@@ -148,7 +148,7 @@ void PressMainMenuButtons(struct MenuScene *scene) {
             scene->mSelectedCells = gMainMenuButtonCells2;
             return;
         default:
-            gConsole->mUnk_1ce0 = 6;
+            gConsole->mLastMainMenuChoice = 6;
             gConsole->mMainMenuChoice = 6;
             return;
     }
@@ -191,25 +191,25 @@ void NopSetupMainMenuSceneMain(void) {}
 void UpdateMainMenuSceneMain(struct MenuScene *scene) {
     PressMainMenuButtons(scene);
     if (UpdateButton(&scene->mButton0) != 0) {
-        gConsole->mUnk_1ce0 = 3;
+        gConsole->mLastMainMenuChoice = 3;
         gConsole->mMainMenuChoice = 3;
     }
     if (UpdateButton(&scene->mButton1) != 0) {
-        gConsole->mUnk_1ce0 = 4;
+        gConsole->mLastMainMenuChoice = 4;
         gConsole->mMainMenuChoice = 4;
     }
     if (UpdateButton(&scene->mButton2) != 0) {
-        gConsole->mUnk_1ce0 = 5;
+        gConsole->mLastMainMenuChoice = 5;
         gConsole->mMainMenuChoice = 5;
     }
     if (UpdateButton(&scene->mButton3) != 0) {
-        gConsole->mUnk_1ce0 = 1;
+        gConsole->mLastMainMenuChoice = 1;
         gConsole->mMainMenuChoice = 1;
     }
     if (UpdateButton(&scene->mButton4) == 0) {
         return;
     }
-    gConsole->mUnk_1ce0 = 2;
+    gConsole->mLastMainMenuChoice = 2;
     gConsole->mMainMenuChoice = 2;
 }
 

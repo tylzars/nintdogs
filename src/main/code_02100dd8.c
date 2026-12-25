@@ -241,7 +241,7 @@ void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
 }
 
 BOOL IsCircleWipeDone(void) {
-    if (gConsole->mTextBoxPool.mUnk_7358.mRequest == 0 && gSubCircleWipe.mUnk_04 == 2) {
+    if (gConsole->mTextBoxPool.mUnk_7358.mRequest == 0 && gSubCircleWipe.mState == 2) {
         return TRUE;
     }
     return FALSE;
@@ -322,7 +322,7 @@ void PrintDogSelectText(void) {
     nceData = GetLayerNceData(2);
     cellLayout = GetLayerCellLayout(2);
     labelLayout = GetLayerLabelLayout(2);
-    charNo = gConsole->mUnk_4844;
+    charNo = gConsole->mLayer2CharOffset;
     for (i = 0; i < 3; i++) {
         textSlot = FindOrCreateObjTextBox(0, nceData, cellLayout, i + 7, charNo);
         FillObjTextBox(textSlot, 0);

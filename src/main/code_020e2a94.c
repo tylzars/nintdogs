@@ -269,7 +269,7 @@ void UploadCompeLogo(void) {
     if (!logo) {
         return;
     }
-    GX_LoadOBJ(logo->mUnk_0c->mUnk_14, 0, 0x4000);
+    GX_LoadOBJ(logo->mUnk_0c->mRawData, 0, 0x4000);
     GX_LoadOBJPltt(gCompeLogo->mUnk_10->mRawData, 0, 0x100);
 }
 

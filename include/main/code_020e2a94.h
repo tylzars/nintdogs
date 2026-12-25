@@ -11,14 +11,14 @@ struct FieldModeWork;
 struct CompeFieldArgs;
 struct Unk021444acB;
 struct Unk02159e9cB;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 
 struct Unk02159e9cB {
     /* 00 */ s16 mUnk_00;
     /* 02 */ s16 mUnk_02;
     /* 04 */ s32 mUnk_04;
     /* 08 */ NNSG2dCellDataBank *mUnk_08;
-    /* 0c */ struct Unk0214cf5cB *mUnk_0c;
+    /* 0c */ struct NNSG2dCharacterData *mUnk_0c;
     /* 10 */ NNSG2dPaletteData *mUnk_10;
     /* 14 */ void *mUnk_14;
     /* 18 */ s32 mUnk_18;

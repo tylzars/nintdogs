@@ -17,8 +17,8 @@ struct NpcDogEntry;
 struct Unk020c7020Z;
 struct DogIconImages;
 struct DogBreedInfo;
-struct Unk02140fe8;
-struct Unk0214cf5cB;
+struct FileManager;
+struct NNSG2dCharacterData;
 struct Unk02158ac4;
 struct MicBlowResult;
 

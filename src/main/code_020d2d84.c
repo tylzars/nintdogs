@@ -42,15 +42,15 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     struct SizedTextCanvas *canvas;
     s32 tagKind;
     struct Unk0209b160B *waitScreen;
-    struct Unk0214cf5cB *animChars;
+    struct NNSG2dCharacterData *animChars;
     struct Unk0209b160B *animScreen;
     s32 isButtonOnOtherScreen;
-    struct Unk0214cf5cB *buttonChars;
+    struct NNSG2dCharacterData *buttonChars;
     struct Unk0209b160B *baseScreen;
     struct Unk0209b160B *buttonScreen;
     struct Unk0209b160B *promptBaseScreen;
     struct Unk0209b160B *otherButtonScreen;
-    struct Unk0214cf5cB *choiceChars;
+    struct NNSG2dCharacterData *choiceChars;
     struct Unk0209b160B *choiceBase;
     s32 choiceCount;
     struct SizedTextCanvas *singleCanvas;
@@ -116,9 +116,9 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             window->mUnk_72 = 0;
             animChars = gMessageWindow->mUnk_00;
             if (window->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, OFFSET_PTR(void, animChars->mUnk_14, 0x800), 0x800);
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, OFFSET_PTR(void, animChars->mRawData, 0x800), 0x800);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, animChars->mUnk_14, 0x800), 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, animChars->mRawData, 0x800), 0x800);
             }
             animScreen = gMessageWindow->mUnk_14;
             QueuePromptRows(window->mUnk_74, animScreen, 0);
@@ -137,9 +137,9 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                 window->mUnk_94 = 1;
                 buttonChars = gMessageWindow->mUnk_00;
                 if (window->mUnk_74 != 0) {
-                    NNS_GfdRegisterNewVramTransferTask(7, 0x1800, buttonChars->mUnk_14, 0x800);
+                    NNS_GfdRegisterNewVramTransferTask(7, 0x1800, buttonChars->mRawData, 0x800);
                 } else {
-                    NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, buttonChars->mUnk_14, 0x800);
+                    NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, buttonChars->mRawData, 0x800);
                 }
                 baseScreen = gMessageWindow->mUnk_04;
                 if (window->mUnk_74 != 0) {
@@ -153,8 +153,8 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                 window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_MAIN;
                 window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_SUB;
                 window->mUnk_94 = 2;
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, gMessageWindow->mUnk_00->mUnk_14, 0x800);
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, gMessageWindow->mUnk_00->mUnk_14, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, gMessageWindow->mUnk_00->mRawData, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, gMessageWindow->mUnk_00->mRawData, 0x800);
                 promptBaseScreen = gMessageWindow->mUnk_04;
                 QueuePromptRows(window->mUnk_74, promptBaseScreen, 0x480);
                 otherButtonScreen = gMessageWindow->mUnk_0c;
@@ -169,9 +169,9 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             window->mUnk_98 = 0;
             choiceChars = gMessageWindow->mUnk_00;
             if (window->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, choiceChars->mUnk_14, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, choiceChars->mRawData, 0x800);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, choiceChars->mUnk_14, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, choiceChars->mRawData, 0x800);
             }
             choiceBase = gMessageWindow->mUnk_04;
             if (window->mUnk_74 != 0) {

@@ -31,8 +31,8 @@ struct OamEntry;
 struct OamBuffer;
 struct SizedTextCanvas;
 struct TaggedPart;
-struct Unk0214cf5cB;
-struct Unk0214d628B;
+struct NNSG2dCharacterData;
+struct DebugMonitor;
 struct HeapGroupTag;
 struct Unk0214d670;
 struct ClockAndTouch;
@@ -67,7 +67,7 @@ struct SizedTextCanvas {
 
 struct TaggedPart {
     /* 0 */ NNSG2dBinaryBlockHeader mHeader;
-    /* 8 */ struct Unk0214cf5cB mData;
+    /* 8 */ struct NNSG2dCharacterData mData;
 };
 
 struct HeapGroupTag {

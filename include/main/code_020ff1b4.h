@@ -12,7 +12,7 @@ struct ImageObj;
 struct ObjRecord;
 struct LayoutCell;
 struct AccessoryListScene;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct Console;
 
 struct ImageObj {

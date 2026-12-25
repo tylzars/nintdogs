@@ -160,7 +160,7 @@ void UpdateShopWhileFading(void) {
 void DrawShopWhileFading(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
-    void (*callback)(struct Unk0214d758 *);
+    void (*callback)(struct CircleWipeState *);
 
     mainOam = gShopOamBuffers->mMainOam;
     GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
@@ -179,7 +179,7 @@ s32 RunShopScreen(s32 shopKind) {
     s32 running;
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
-    void (*callback)(struct Unk0214d758 *);
+    void (*callback)(struct CircleWipeState *);
 
     running = TRUE;
     InitShopScreen(shopKind);

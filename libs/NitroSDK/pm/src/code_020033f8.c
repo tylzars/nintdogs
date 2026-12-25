@@ -1123,7 +1123,7 @@ s32 FinishDisplayFrame(void) {
     s64 elapsed;
     s64 scaled;
     u16 waitIndex;
-    void (*effectCallback)(struct Unk0214d758 *);
+    void (*effectCallback)(struct CircleWipeState *);
     s32 mainBrightness;
     s32 subBrightness;
 

@@ -108,7 +108,7 @@ void ClearWalkDataPointer(void);
 void CreateWalkData(NNSFndHeapHandle heap);
 void ResetWalkData(void);
 
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct BootScreen;
 struct Unkov006_02162ef8C;
 
@@ -118,10 +118,10 @@ struct BootScreen {
     /* 006 */ s16 mStateFrames;
     /* 008 */ s32 mDone;
     /* 00c */ s32 mSaveBroken;
-    /* 010 */ struct Unk0214cf5cB *mMainChars;
+    /* 010 */ struct NNSG2dCharacterData *mMainChars;
     /* 014 */ NNSG2dPaletteData *mMainPalette;
     /* 018 */ struct Unkov006_02162ef8C *mMainScreenMap;
-    /* 01c */ struct Unk0214cf5cB *mSubChars;
+    /* 01c */ struct NNSG2dCharacterData *mSubChars;
     /* 020 */ NNSG2dPaletteData *mSubPalette;
     /* 024 */ struct Unkov006_02162ef8C *mSubScreenMap;
     /* 028 */ s32 mHasDog;

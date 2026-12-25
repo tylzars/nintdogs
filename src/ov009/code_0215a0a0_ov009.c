@@ -285,7 +285,7 @@ s32 InitNinlogoScreen(void) {
     drawWork = gNinlogoWork;
     NNS_G3dRenderObjAddAnmObj(&drawWork->mRenderObj, drawWork->mWinkAnm);
     GX_LoadBGPltt(gNinlogoWork->mPalette->mRawData, 0, 0x200);
-    GX_LoadBG2Char(gNinlogoWork->mChars->mUnk_14, 0, 0x8000);
+    GX_LoadBG2Char(gNinlogoWork->mChars->mRawData, 0, 0x8000);
     GX_LoadBG2Scr(gNinlogoWork->mScreenMap, 0, 0x800);
     return WaitIrqAndTurnOnDisplays();
 }

@@ -69,7 +69,7 @@
 void UploadFieldFrame(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
-    void (*callback)(struct Unk0214d758 *);
+    void (*callback)(struct CircleWipeState *);
 
     mainOam = data_02159e74->mUnk_0c;
     GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
@@ -97,7 +97,7 @@ s32 RunField(void *args) {
     struct FieldModeWork *modeWork;
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
-    void (*callback)(struct Unk0214d758 *);
+    void (*callback)(struct CircleWipeState *);
     s32 result;
     s32 kind;
 

@@ -89,7 +89,7 @@ void NopUpdateShopScene(void);
 
 struct ObjRecord;
 struct DogIconImages;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct SceneHandlers;
 
 struct ShopListFileNames {

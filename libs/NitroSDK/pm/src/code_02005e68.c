@@ -65,7 +65,7 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "system_startup_init_calls.h"
 
-struct Unk0214cf5cB *gDebugFontChars;
+struct NNSG2dCharacterData *gDebugFontChars;
 
 BOOL gDebugTextEnabled;
 NNSG2dPaletteData *gDebugFontPalette;
@@ -100,7 +100,7 @@ void LoadDebugFont(void *heap, char *charPath, char *palettePath) {
 }
 
 BOOL *EnableDebugText(void) {
-    GX_LoadBG1Char(gDebugFontChars->mUnk_14, 0, 0xc00);
+    GX_LoadBG1Char(gDebugFontChars->mRawData, 0, 0xc00);
     GX_LoadBGPltt(gDebugFontPalette->mRawData, 0x1e0, 6);
     gDebugTextEnabled = TRUE;
     return &gDebugTextEnabled;

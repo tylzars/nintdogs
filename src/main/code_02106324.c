@@ -145,7 +145,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     v12 = GetLayerCellLayout(2);
     v14 = GetLayerLabelLayout(2);
     for (v13 = 0; v13 < 3; v13++) {
-        v18 = FindOrCreateObjTextBox(0, v11, v12, v13 + 0x17, gConsole->mUnk_4844);
+        v18 = FindOrCreateObjTextBox(0, v11, v12, v13 + 0x17, gConsole->mLayer2CharOffset);
         FillObjTextBox(v18, 0);
         SetObjTextBoxPalette(0, v18, 0xe);
     }

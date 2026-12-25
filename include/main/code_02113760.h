@@ -8,7 +8,7 @@
 #include "code_020aa218.h"
 #include "screen_data_unpack.h"
 
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct CellLayout;
 struct ItemObject;
 struct CellState;
@@ -31,7 +31,7 @@ struct PianoWork {
     /* 020 */ NNSG2dBinaryFileHeader *mBgPaletteFile;
     /* 024 */ NNSG2dBinaryFileHeader *mBgScreenMapFile;
     /* 028 */ NNSG2dPaletteData *mPalette;
-    /* 02c */ struct Unk0214cf5cB *mBgChars;
+    /* 02c */ struct NNSG2dCharacterData *mBgChars;
     /* 030 */ NNSG2dPaletteData *mBgPalette;
     /* 034 */ struct PianoScreenData *mBgScreenMap;
     /* 038 */ struct CellState mCellStates[40];

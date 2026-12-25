@@ -113,7 +113,7 @@ void InitDsPoint(struct DsPointScreen *screen) {
     SetLayerPalette(0, palette);
     SetConsoleMessageFile(0, 0, 5);
     InitNumberDisplay(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, 0, 0xc);
-    screen->mUnk_34 = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mUnk_483c);
+    screen->mUnk_34 = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mLayer0CharOffset);
     FillObjTextBox(screen->mUnk_34, 0);
     InitSlideByOffset(&screen->mLeftSlide, 0, gDsPointLeftSlideCells, 0, -0x40, 0, 0x10);
     InitSlideByOffset(&screen->mTopSlide, 0, gDsPointTopSlideCells, 4, 0, -0x40, 0x10);

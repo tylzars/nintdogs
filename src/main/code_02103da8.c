@@ -106,7 +106,7 @@ void QueueSubKeepObjTransfer(struct CellLayer *layer) {
     if ((console->mTransferMask & 0x10000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x23, console->mUnk_4848, layer->mChars, layer->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0x23, console->mLayer3CharOffset, layer->mChars, layer->mCharSize);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0x1c0, layer->mPalette, 0x40);
     layer->mTransferPending = 0;
 }

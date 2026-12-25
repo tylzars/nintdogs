@@ -38,7 +38,7 @@ s32 UpdateConsoleAfterTransfer(void) {
     if (gConsole == 0) {
         return (s32) &gConsole;
     }
-    gate = gConsole->mUnk_b0;
+    gate = gConsole->mUpdateBlocked;
     if (gate != 0) {
         return gate;
     }
@@ -133,7 +133,7 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
     struct BgImage *layerBg;
     NNSG2dBinaryFileHeader *palette;
     NNSG2dBinaryFileHeader *charFile;
-    struct Unk0214cf5cB *chars;
+    struct NNSG2dCharacterData *chars;
     s32 screenData;
     NNSG2dBinaryFileHeader *screenFiles[5];
 
@@ -145,8 +145,8 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
     screenFiles[2] = FindConsoleFile(archiveId, screenName2);
     screenFiles[3] = 0;
     chars = LoadNcgrData(charFile);
-    layerBg->mChars = chars->mUnk_14;
-    layerBg->mCharSize = chars->mUnk_10;
+    layerBg->mChars = chars->mRawData;
+    layerBg->mCharSize = chars->mSzByte;
     layerBg->mPalette = LoadNclrData(palette)->mRawData;
     for (slot = 0; slot < 4; slot++) {
         if (screenFiles[slot] != 0) {
@@ -164,7 +164,7 @@ BOOL LoadConsoleSubBg(s32 archiveId, char *paletteName, char *charName, char *sc
 BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *screenName1, char *screenName2) {
     NNSG2dBinaryFileHeader *palette;
     NNSG2dBinaryFileHeader *charFile;
-    struct Unk0214cf5cB *chars;
+    struct NNSG2dCharacterData *chars;
     s32 slot;
     struct BgImage *layerBg;
     u16 *map;
@@ -177,8 +177,8 @@ BOOL LoadConsoleMainBg(s32 archiveId, char *paletteName, char *charName, char *s
     screenFiles[0] = FindConsoleFile(archiveId, screenName1);
     screenFiles[1] = FindConsoleFile(archiveId, screenName2);
     chars = LoadNcgrData(charFile);
-    layerBg->mChars = chars->mUnk_14;
-    layerBg->mCharSize = chars->mUnk_10;
+    layerBg->mChars = chars->mRawData;
+    layerBg->mCharSize = chars->mSzByte;
     layerBg->mPalette = LoadNclrData(palette)->mRawData;
     layerBg->mScreenMaps[2] = 0;
     layerBg->mScreenMaps[3] = 0;

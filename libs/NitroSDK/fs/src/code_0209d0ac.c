@@ -695,7 +695,7 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
             }
         }
     } else {
-        text = GetDogSexWord(GetDogSex(GetDogObject(gConsole->mUnk_1dac)), variant);
+        text = GetDogSexWord(GetDogSex(GetDogObject(gConsole->mShopDogIndex)), variant);
     }
     return text;
 }

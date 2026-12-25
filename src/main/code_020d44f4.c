@@ -245,8 +245,8 @@ void UploadMessageWindow(void) {
     gMessageWindow->mFileIndex = 0xffff;
     GX_LoadBGPltt(gMessageWindow->mUnk_1c, 0x1c0, 0x40);
     GXS_LoadBGPltt(gMessageWindow->mUnk_1c, 0x1c0, 0x40);
-    GX_LoadBG3Char(gMessageWindow->mUnk_00->mUnk_14, 0x1800, 0x800);
-    GXS_LoadBG0Char(gMessageWindow->mUnk_00->mUnk_14, 0x1800, 0x800);
+    GX_LoadBG3Char(gMessageWindow->mUnk_00->mRawData, 0x1800, 0x800);
+    GXS_LoadBG0Char(gMessageWindow->mUnk_00->mRawData, 0x1800, 0x800);
     GX_LoadBG3Scr(gMessageWindow->mUnk_04->mUnk_0c, 0, 0x800);
     GXS_LoadBG0Scr(gMessageWindow->mUnk_04->mUnk_0c, 0, 0x800);
     reg_GX_DISPCNT &= ~0x800;

@@ -315,7 +315,7 @@ void func_ov006_02163050(void) {
 void func_ov006_02162ef8(void) {
     s32 v1;
     struct Unkov006_02162ef8C *v2;
-    struct Unk0214cf5cB *v3;
+    struct NNSG2dCharacterData *v3;
 
     if (gAgiMap->mUnk_180 == 0) {
         return;
@@ -327,7 +327,7 @@ void func_ov006_02162ef8(void) {
     v2 = gAgiMap->mUnk_17c;
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v2->mUnk_0c, v2->mUnk_08);
     v3 = gAgiMap->mUnk_174;
-    NNS_GfdRegisterNewVramTransferTask(0x15, 0, v3->mUnk_14, v3->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(0x15, 0, v3->mRawData, v3->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, gAgiMap->mUnk_170->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, gAgiMap->mUnk_178->mRawData, 0x1c0);
     reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & ~3) | 1;

@@ -123,7 +123,7 @@ void QueueMainObjTransfer(struct CellLayer *layer) {
     if (chars == NULL) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, gConsole->mUnk_483c, chars, layer->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0x13, gConsole->mLayer0CharOffset, chars, layer->mCharSize);
     NNS_GfdRegisterNewVramTransferTask(0xe, 0, layer->mPalette, 0x1c0);
     layer->mTransferPending = FALSE;
 }
@@ -152,7 +152,7 @@ void QueueMainKeepObjTransfer(struct CellLayer *layer) {
     if ((console->mTransferMask & 0x40000000) == 0) {
         return;
     }
-    NNS_GfdRegisterNewVramTransferTask(0x13, console->mUnk_4840, layer->mChars, layer->mCharSize);
+    NNS_GfdRegisterNewVramTransferTask(0x13, console->mLayer1CharOffset, layer->mChars, layer->mCharSize);
     NNS_GfdRegisterNewVramTransferTask(0xe, 0x1c0, layer->mPalette, 0x40);
     layer->mTransferPending = FALSE;
 }

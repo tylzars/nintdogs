@@ -7,11 +7,11 @@
 #include "code_0200658c.h"
 #include "screen_data_unpack.h"
 
-void NNS_G2dUnpackBGNCG(struct Unk0214cf5cB *data) {
-    data->mUnk_14 = (void *) (data->mUnk_14 + (s32) data);
+void NNS_G2dUnpackBGNCG(struct NNSG2dCharacterData *data) {
+    data->mRawData = (void *) (data->mRawData + (s32) data);
 }
 
-BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct Unk0214cf5cB **data) {
+BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct NNSG2dCharacterData **data) {
     struct TaggedPart *block;
 
     block = (struct TaggedPart *) FindPartByTag(file, 0x43484152);
@@ -24,6 +24,6 @@ BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct Unk0214cf5cB **dat
     return TRUE;
 }
 
-void NNS_G2dUnpackNCG(struct Unk0214cf5cB *data) {
-    data->mUnk_14 = (void *) (data->mUnk_14 + (s32) data);
+void NNS_G2dUnpackNCG(struct NNSG2dCharacterData *data) {
+    data->mRawData = (void *) (data->mRawData + (s32) data);
 }

@@ -261,7 +261,7 @@ static inline void ReportKeepScreenPress(void) {
 
     gConsole->mKeepPressDone = 4;
     v1 = gConsole;
-    v1->mUnk_1d30 = v1->mScene;
+    v1->mKeepScreenPressScene = v1->mScene;
 }
 
 void ReportKeepPress(struct KeepState *keep) {

@@ -219,7 +219,7 @@ void UpdateDogInfoFieldState(struct Unk0203b934_108 *field) {
             if (TryLeaveIdleField(field) != 0) {
                 return;
             }
-            if (gConsole->mUnk_1dc4 != -1) {
+            if (gConsole->mSavedDogInfoChoice != -1) {
                 return;
             }
             RequestFieldState(field, 2);

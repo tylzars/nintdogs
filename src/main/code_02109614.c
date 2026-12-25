@@ -43,7 +43,7 @@ struct PanelHandlers gScriptNextHandlers = {InitScriptNext,        NopAdvanceScr
                                             SetupScriptNextClose,  AdvanceScriptNextClose};
 
 void ClearScriptNextPressed(void) {
-    gPanel->mUnk_54 = 0;
+    gPanel->mScriptNextPressed = 0;
 }
 
 void InitScriptNext(struct ScriptNextScreen *screen) {

@@ -173,7 +173,7 @@ u16 *GetDsRoundTrickText(s32 entry) {
     struct DsPointText *roundParams;
     s32 roundKind;
 
-    roundParams = &gPanel->mUnk_160;
+    roundParams = &gPanel->mDsPointText;
     roundKind = GetDsRoundKind();
     switch (roundKind) {
         case 1:
@@ -183,7 +183,7 @@ u16 *GetDsRoundTrickText(s32 entry) {
             if (entry == 0xa) {
                 return GetDsTrickText();
             }
-            return GetTrickNameText((&gPanel->mUnk_160.mUnk_04)[entry]);
+            return GetTrickNameText((&gPanel->mDsPointText.mUnk_04)[entry]);
         case 2:
             if (entry == 0xa) {
                 return GetDsTrickText();
@@ -368,7 +368,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                           gScriptPrizeText);
             return gScriptPrizeText;
         case 0x30011:
-            FormatDecimal(gPanel->mUnk_160.mUnk_18, gScriptNumberText);
+            FormatDecimal(gPanel->mDsPointText.mUnk_18, gScriptNumberText);
             return gScriptNumberText;
         case 0x3000b:
             FormatDecimal(GetScriptSceneWork(gConsole)->mUnk_234, gScriptNumberText);

@@ -10,7 +10,7 @@ struct ItemObject;
 struct LightNode;
 struct LightVectorSet;
 struct LightVector;
-struct Unk02140fe8;
+struct FileManager;
 struct Unk0215a070;
 
 struct LightVector {

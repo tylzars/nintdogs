@@ -135,7 +135,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
         case 4:
         case 0xc:
         case 0xe:
-            console->mUnk_48b0 = 1;
+            console->mClockLoaded = 1;
             LoadClockFiles(&console->mClock3d, heap, RefreshClockDesign());
             if (IsClockShown() != 0) {
                 if (IsClockStyleA() != 0) {
@@ -158,7 +158,7 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
         case 0xb:
         default:
             RequestPanel(0);
-            console->mUnk_48b0 = 0;
+            console->mClockLoaded = 0;
             break;
     }
     InitTextBoxPool(&console->mTextBoxPool);
@@ -172,32 +172,32 @@ struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     switch (kindForScene) {
         case 1:
             first = gConsole;
-            if (!first->mUnk_b0) {
+            if (!first->mUpdateBlocked) {
                 first->mNextScene = 0x1;
             }
             break;
         case 0xd:
             second = gConsole;
-            if (!second->mUnk_b0) {
+            if (!second->mUpdateBlocked) {
                 second->mNextScene = 0x29;
             }
             break;
         case 0xf:
             third = gConsole;
-            if (!third->mUnk_b0) {
+            if (!third->mUpdateBlocked) {
                 third->mNextScene = 0x2a;
             }
             break;
         case 0xb:
             fourth = gConsole;
-            if (!fourth->mUnk_b0) {
+            if (!fourth->mUpdateBlocked) {
                 fourth->mNextScene = 0x27;
             }
             break;
     }
     UpdateConsoleSceneChange();
     if (console->mMode == 0xf) {
-        gConsole->mUnk_4848 = 0x2400;
+        gConsole->mLayer3CharOffset = 0x2400;
         gConsole->mKeep.mBackButtonBlocked = 1;
     }
     return console;
@@ -213,7 +213,7 @@ void InitConsole(struct Console *console) {
     u16 b4;
 
     console->mState = 0;
-    console->mUnk_b0 = 0;
+    console->mUpdateBlocked = 0;
     console->mNextScene = 0xffffffff;
     console->mScene = 0;
     console->mHandlers = gConsoleSceneHandlers[0];
@@ -238,12 +238,12 @@ void InitConsole(struct Console *console) {
     console->mFadeLevel = 0;
     console->mFadePerFrame = 2;
     console->mTouchBlocked = 0;
-    gConsole->mUnk_4840 = 0x6400;
-    gConsole->mUnk_4848 = 0x1e400;
-    gConsole->mUnk_483c = 0;
-    gConsole->mUnk_4844 = 0;
+    gConsole->mLayer1CharOffset = 0x6400;
+    gConsole->mLayer3CharOffset = 0x1e400;
+    gConsole->mLayer0CharOffset = 0;
+    gConsole->mLayer2CharOffset = 0;
     ClearCircleWipe(&console->mTextBoxPool.mUnk_7358);
-    console->mUnk_48b0 = 0;
+    console->mClockLoaded = 0;
     state = gConsole;
     dateTime = &state->mClock;
     dateTime->mChanged = 0;
@@ -271,7 +271,7 @@ void InitConsole(struct Console *console) {
     console->mKeepPressDone = 0;
     console->mMainMenuChoice = 0;
     console->mMapChoice = 0;
-    console->mUnk_4864 = 0;
+    console->mEnterDone = 0;
     console->mLeaveDone = 0;
     console->mActionRequested = 0;
     b4 = 0;
@@ -288,7 +288,7 @@ void RequestConsoleScene(s32 sceneId) {
     struct Console *console;
 
     console = gConsole;
-    if (console->mUnk_b0 != 0) {
+    if (console->mUpdateBlocked != 0) {
         return;
     }
     if (sceneId < 0) {
@@ -306,8 +306,8 @@ void ChangeConsoleScene(s32 sceneId) {
     u16 b0;
 
     handlers = gConsoleSceneHandlers[sceneId];
-    gConsole->mUnk_483c = 0;
-    gConsole->mUnk_4844 = 0;
+    gConsole->mLayer0CharOffset = 0;
+    gConsole->mLayer2CharOffset = 0;
     console = gConsole;
     ClearSubCellStates();
     console->mItemKind = -1;
@@ -316,7 +316,7 @@ void ChangeConsoleScene(s32 sceneId) {
     console->mKeepPressDone = 0;
     console->mMainMenuChoice = 0;
     console->mMapChoice = 0;
-    console->mUnk_4864 = 0;
+    console->mEnterDone = 0;
     console->mLeaveDone = 0;
     console->mActionRequested = 0;
     b0 = 0;
@@ -450,7 +450,7 @@ static inline void DrawConsoleLayerCells(struct Console *console, s32 layer) {
     cells = record->mImages;
     oam = console->mMainOamBuffer;
     if (cells != 0 && (layout = record->mCellLayout) != 0) {
-        DrawCellLayout(cells, layout, oam, console->mCellStates[layer], (&console->mUnk_483c)[layer] >> 7);
+        DrawCellLayout(cells, layout, oam, console->mCellStates[layer], (&console->mLayer0CharOffset)[layer] >> 7);
     }
 }
 
@@ -463,7 +463,8 @@ static inline void QueueConsoleIconUploads(struct CellLayer *layers, s32 layer) 
     for (i = 0; i < 0x12; i++, icon++) {
         if (icon->mTransferPending != 0) {
             icon->mTransferPending = 0;
-            NNS_GfdRegisterNewVramTransferTask(0x13, (charTask = 0xe, gConsole->mUnk_4840) + (icon->mCharIndex << 7),
+            NNS_GfdRegisterNewVramTransferTask(0x13,
+                                               (charTask = 0xe, gConsole->mLayer1CharOffset) + (icon->mCharIndex << 7),
                                                icon->mChars, icon->mCharSize);
             NNS_GfdRegisterNewVramTransferTask(charTask, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
         }

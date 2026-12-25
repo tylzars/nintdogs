@@ -91,7 +91,7 @@ void NopSetupDefaultSceneEnter(void) {}
 void UpdateDefaultSceneEnter(void) {
     gConsole->mState = 0x2;
     gConsole->mSetupMainPending = 1;
-    gConsole->mUnk_4864 = 1;
+    gConsole->mEnterDone = 1;
 }
 
 void NopSetupDefaultSceneLeave(void) {}

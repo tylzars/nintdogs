@@ -70,7 +70,7 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
         }
     }
     PlayDsRoundMusic();
-    roundParams = &gPanel->mUnk_160;
+    roundParams = &gPanel->mDsPointText;
     roundParams->mUnk_04 = trick;
     roundParams->mUnk_18 = seconds;
     roundParams->mText = GetConsoleMessage(0, 0, 0x1af6, 0);
@@ -98,7 +98,7 @@ void StartDsFreeRound(void) {
         }
     }
     PlayDsRoundMusic();
-    roundParams = &gPanel->mUnk_160;
+    roundParams = &gPanel->mDsPointText;
     roundParams->mText = GetConsoleMessage(0, 0, 0x1af7, 0);
     roundParams->mTextRequested = TRUE;
 }
@@ -149,8 +149,8 @@ void OpenDsJudge(void) {
         return;
     }
     windows = gPanel;
-    windows->mUnk_184.mUnk_00 = firstScore / 0xa;
-    scores = &windows->mUnk_184;
+    windows->mDsJudgeScores.mUnk_00 = firstScore / 0xa;
+    scores = &windows->mDsJudgeScores;
     scores->mUnk_04 = secondScore / 0xa;
     scores->mUnk_08 = thirdScore / 0xa;
     scores->mUnk_0c = overall;
@@ -158,11 +158,11 @@ void OpenDsJudge(void) {
 }
 
 s32 GetDsTrickValue(void) {
-    return gConsole->mUnk_11164;
+    return gConsole->mDsTrickValue;
 }
 
 u16 *GetDsTrickText(void) {
-    return gConsole->mUnk_11168;
+    return gConsole->mDsTrickText;
 }
 
 void RequestDsTrickResult(s32 kind, s32 value, u16 *text) {
@@ -194,9 +194,9 @@ void RequestDsRoundDone(void) {
 void ShowDsMiss(u16 *text) {
     gConsole->mScriptData.mState = 2;
     if (gConsole->mScene == 2) {
-        gPanel->mUnk_48 = 1;
+        gPanel->mDsNextBg = 1;
     }
-    gConsole->mUnk_11168 = text;
+    gConsole->mDsTrickText = text;
 }
 
 void ClearDsRequests(void) {
@@ -209,7 +209,7 @@ void ClearDsRequests(void) {
 
 void SetDsPointBg(s32 pointBg) {
     if (gConsole->mScene == 2) {
-        gPanel->mUnk_48 = pointBg;
+        gPanel->mDsNextBg = pointBg;
     }
 }
 
@@ -268,7 +268,7 @@ void RequestMainMenuScene(void) {
 }
 
 void ResetMainMenuSelection(void) {
-    gConsole->mUnk_1ce0 = 0;
+    gConsole->mLastMainMenuChoice = 0;
     gConsole->mMainMenuChoice = 0;
 }
 

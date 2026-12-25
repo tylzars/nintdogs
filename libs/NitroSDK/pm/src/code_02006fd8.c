@@ -110,7 +110,7 @@
 #define CIRCLE_WIPE_LINE_COUNT 0xc0
 #define CIRCLE_WIPE_MAX_RADIUS 0xff000
 #define VRAM_TRANSFER_TASK_COUNT 0x30
-struct Unk0214d758 gSubCircleWipe;
+struct CircleWipeState gSubCircleWipe;
 
 NNSGfdVramTransferTask *gVramTransferQueue;
 
@@ -123,16 +123,18 @@ static inline s32 GetSubWin0Planes_inline(void) {
     return (u32) (*(u8 *) b0 << 0x1b) >> 0x1b;
 }
 
-void SetGrowingWipeBrightness(struct Unk0214d758 *wipe) {
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), -8 - -(wipe->mUnk_06 << 3) / wipe->mUnk_08);
+void SetGrowingWipeBrightness(struct CircleWipeState *wipe) {
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(),
+                            -8 - -(wipe->mWipeFrames << 3) / wipe->mWipeFrameCount);
 }
 
-void SetShrinkingWipeBrightness(struct Unk0214d758 *wipe) {
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), -(wipe->mUnk_06 << 3) / wipe->mUnk_08);
+void SetShrinkingWipeBrightness(struct CircleWipeState *wipe) {
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(),
+                            -(wipe->mWipeFrames << 3) / wipe->mWipeFrameCount);
 }
 
 // HBlank callback: sets the window edges of the next line.
-void SetCircleWipeWindowLine(struct Unk0214d758 *wipe, s32 line) {
+void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line) {
     s32 nextLine;
 
     nextLine = line + 1;
@@ -140,9 +142,9 @@ void SetCircleWipeWindowLine(struct Unk0214d758 *wipe, s32 line) {
         nextLine = 0;
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
-    reg_G2S_DB_WIN0H = (wipe->mUnk_24[nextLine] << 8) & 0xff00 | (wipe->mUnk_1a4[nextLine] & 0xff);
+    reg_G2S_DB_WIN0H = (wipe->mLeftEdges[nextLine] << 8) & 0xff00 | (wipe->mRightEdges[nextLine] & 0xff);
     reg_G2S_DB_WIN0V = CIRCLE_WIPE_LINE_COUNT;
-    if (wipe->mUnk_1a4[nextLine] < 0xff) {
+    if (wipe->mRightEdges[nextLine] < 0xff) {
         return;
     }
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
@@ -150,26 +152,26 @@ void SetCircleWipeWindowLine(struct Unk0214d758 *wipe, s32 line) {
     reg_G2S_DB_WIN1V = CIRCLE_WIPE_LINE_COUNT;
 }
 
-void InitCircleWipe(struct Unk0214d758 *wipe, s32 useWindows) {
+void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows) {
     s32 index;
 
     wipe->mUnk_00 = 0;
     wipe->mUnk_02 = 0;
-    wipe->mUnk_04 = 0;
-    wipe->mUnk_06 = 0;
-    wipe->mUnk_08 = 0;
-    wipe->mUnk_0a = useWindows;
+    wipe->mState = 0;
+    wipe->mWipeFrames = 0;
+    wipe->mWipeFrameCount = 0;
+    wipe->mUseWindows = useWindows;
     wipe->mUnk_0c = NULL;
     wipe->mUnk_10 = NULL;
     wipe->mUnk_14 = NULL;
-    wipe->mUnk_18 = 0;
-    wipe->mUnk_1c = 0;
-    wipe->mUnk_1e = 0;
-    wipe->mUnk_20 = 0;
-    wipe->mUnk_22 = 0;
+    wipe->mMaxRadius = 0;
+    wipe->mCenterX = 0;
+    wipe->mCenterY = 0;
+    wipe->mTopLine = 0;
+    wipe->mBottomLine = 0;
     for (index = 0; index < CIRCLE_WIPE_LINE_COUNT; index++) {
-        wipe->mUnk_24[index] = 0;
-        wipe->mUnk_1a4[index] = 0;
+        wipe->mLeftEdges[index] = 0;
+        wipe->mRightEdges[index] = 0;
     }
 }
 
@@ -177,46 +179,47 @@ void InitSubCircleWipe(void) {
     InitCircleWipe(&gSubCircleWipe, TRUE);
 }
 
-void UpdateGrowingCircleWipe(struct Unk0214d758 *wipe) {
+void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
     s32 i;
     s32 radius;
     s32 radiusSquared;
     s32 pixelRadius;
     s32 halfWidth;
 
-    if (wipe->mUnk_04 == 0) {
+    if (wipe->mState == 0) {
         return;
     }
-    if (wipe->mUnk_04 != 1) {
+    if (wipe->mState != 1) {
         return;
     }
-    wipe->mUnk_06++;
-    if (wipe->mUnk_06 <= wipe->mUnk_08) {
-        radius = wipe->mUnk_18 * wipe->mUnk_06 / wipe->mUnk_08;
+    wipe->mWipeFrames++;
+    if (wipe->mWipeFrames <= wipe->mWipeFrameCount) {
+        radius = wipe->mMaxRadius * wipe->mWipeFrames / wipe->mWipeFrameCount;
         radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
         pixelRadius = radius >> 12;
-        wipe->mUnk_20 = wipe->mUnk_1e - pixelRadius < 0 ? 0 : wipe->mUnk_1e - pixelRadius;
-        wipe->mUnk_22 = wipe->mUnk_1e + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mUnk_1e + pixelRadius;
+        wipe->mTopLine = wipe->mCenterY - pixelRadius < 0 ? 0 : wipe->mCenterY - pixelRadius;
+        wipe->mBottomLine =
+            wipe->mCenterY + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mCenterY + pixelRadius;
         for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
-            halfWidth = (i - wipe->mUnk_1e) << 12;
+            halfWidth = (i - wipe->mCenterY) << 12;
             halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
             if (halfWidth > 0) {
                 halfWidth = FX_Sqrt(halfWidth);
-                wipe->mUnk_24[i] = wipe->mUnk_1c - (halfWidth >> 12);
-                if (wipe->mUnk_24[i] < 0) {
-                    wipe->mUnk_24[i] = 0;
+                wipe->mLeftEdges[i] = wipe->mCenterX - (halfWidth >> 12);
+                if (wipe->mLeftEdges[i] < 0) {
+                    wipe->mLeftEdges[i] = 0;
                 }
-                wipe->mUnk_1a4[i] = wipe->mUnk_1c + (halfWidth >> 12);
-                if (wipe->mUnk_1a4[i] >= 0x100) {
-                    wipe->mUnk_1a4[i] = 0xff;
+                wipe->mRightEdges[i] = wipe->mCenterX + (halfWidth >> 12);
+                if (wipe->mRightEdges[i] >= 0x100) {
+                    wipe->mRightEdges[i] = 0xff;
                 }
             } else {
-                wipe->mUnk_1a4[i] = wipe->mUnk_1c;
-                wipe->mUnk_24[i] = wipe->mUnk_1a4[i];
+                wipe->mRightEdges[i] = wipe->mCenterX;
+                wipe->mLeftEdges[i] = wipe->mRightEdges[i];
             }
         }
     } else {
-        wipe->mUnk_04 = 2;
+        wipe->mState = 2;
         wipe->mUnk_10 = NULL;
         wipe->mUnk_14 = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
@@ -225,46 +228,47 @@ void UpdateGrowingCircleWipe(struct Unk0214d758 *wipe) {
     }
 }
 
-void UpdateShrinkingCircleWipe(struct Unk0214d758 *wipe) {
+void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
     s32 i;
     s32 radius;
     s32 radiusSquared;
     s32 pixelRadius;
     s32 halfWidth;
 
-    if (wipe->mUnk_04 == 0) {
+    if (wipe->mState == 0) {
         return;
     }
-    if (wipe->mUnk_04 != 1) {
+    if (wipe->mState != 1) {
         return;
     }
-    wipe->mUnk_06++;
-    if (wipe->mUnk_06 <= wipe->mUnk_08) {
-        radius = wipe->mUnk_18 - wipe->mUnk_18 * wipe->mUnk_06 / wipe->mUnk_08;
+    wipe->mWipeFrames++;
+    if (wipe->mWipeFrames <= wipe->mWipeFrameCount) {
+        radius = wipe->mMaxRadius - wipe->mMaxRadius * wipe->mWipeFrames / wipe->mWipeFrameCount;
         radiusSquared = MUL_FIXED12_ROUNDED_S64(radius, radius);
         pixelRadius = radius >> 12;
-        wipe->mUnk_20 = wipe->mUnk_1e - pixelRadius < 0 ? 0 : wipe->mUnk_1e - pixelRadius;
-        wipe->mUnk_22 = wipe->mUnk_1e + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mUnk_1e + pixelRadius;
+        wipe->mTopLine = wipe->mCenterY - pixelRadius < 0 ? 0 : wipe->mCenterY - pixelRadius;
+        wipe->mBottomLine =
+            wipe->mCenterY + pixelRadius >= CIRCLE_WIPE_LINE_COUNT ? 0xbf : wipe->mCenterY + pixelRadius;
         for (i = 0; i < CIRCLE_WIPE_LINE_COUNT; i++) {
-            halfWidth = (i - wipe->mUnk_1e) << 12;
+            halfWidth = (i - wipe->mCenterY) << 12;
             halfWidth = radiusSquared - MUL_FIXED12_ROUNDED_S64(halfWidth, halfWidth);
             if (halfWidth > 0) {
                 halfWidth = FX_Sqrt(halfWidth);
-                wipe->mUnk_24[i] = wipe->mUnk_1c - (halfWidth >> 12);
-                if (wipe->mUnk_24[i] < 0) {
-                    wipe->mUnk_24[i] = 0;
+                wipe->mLeftEdges[i] = wipe->mCenterX - (halfWidth >> 12);
+                if (wipe->mLeftEdges[i] < 0) {
+                    wipe->mLeftEdges[i] = 0;
                 }
-                wipe->mUnk_1a4[i] = wipe->mUnk_1c + (halfWidth >> 12);
-                if (wipe->mUnk_1a4[i] >= 0x100) {
-                    wipe->mUnk_1a4[i] = 0xff;
+                wipe->mRightEdges[i] = wipe->mCenterX + (halfWidth >> 12);
+                if (wipe->mRightEdges[i] >= 0x100) {
+                    wipe->mRightEdges[i] = 0xff;
                 }
             } else {
-                wipe->mUnk_1a4[i] = wipe->mUnk_1c;
-                wipe->mUnk_24[i] = wipe->mUnk_1a4[i];
+                wipe->mRightEdges[i] = wipe->mCenterX;
+                wipe->mLeftEdges[i] = wipe->mRightEdges[i];
             }
         }
     } else {
-        wipe->mUnk_04 = 2;
+        wipe->mState = 2;
         wipe->mUnk_10 = NULL;
         wipe->mUnk_14 = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
@@ -294,15 +298,15 @@ static inline void SetSubWin1Planes_inline(s32 planes, s32 effect) {
 }
 
 // With windows on, planes 0x17 show inside the growing circle and planes 8 outside it.
-void StartGrowingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount) {
+void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount) {
     s32 index;
 
     wipe->mUnk_00 = 1;
-    wipe->mUnk_04 = 1;
-    wipe->mUnk_06 = 0;
-    wipe->mUnk_08 = frameCount;
+    wipe->mState = 1;
+    wipe->mWipeFrames = 0;
+    wipe->mWipeFrameCount = frameCount;
     wipe->mUnk_0c = UpdateGrowingCircleWipe;
-    if (wipe->mUnk_0a == 0) {
+    if (wipe->mUseWindows == 0) {
         wipe->mUnk_10 = NULL;
         wipe->mUnk_14 = NULL;
     } else {
@@ -316,37 +320,37 @@ void StartGrowingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, 
         reg_G2S_DB_WIN0V = (centerY << 8) & 0xff00 | (centerY & 0xff);
         G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, GetSubWin0Planes_inline(), -8);
     }
-    wipe->mUnk_18 = CIRCLE_WIPE_MAX_RADIUS;
-    wipe->mUnk_1c = centerX;
-    wipe->mUnk_1e = centerY;
-    wipe->mUnk_20 = 0;
-    wipe->mUnk_22 = 0;
+    wipe->mMaxRadius = CIRCLE_WIPE_MAX_RADIUS;
+    wipe->mCenterX = centerX;
+    wipe->mCenterY = centerY;
+    wipe->mTopLine = 0;
+    wipe->mBottomLine = 0;
     for (index = 0; index < CIRCLE_WIPE_LINE_COUNT; index++) {
-        wipe->mUnk_24[index] = 0;
-        wipe->mUnk_1a4[index] = 0;
+        wipe->mLeftEdges[index] = 0;
+        wipe->mRightEdges[index] = 0;
     }
 }
 
 // With windows on, planes 8 show inside the shrinking circle and planes 0x17 outside it.
-void StartShrinkingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY, s32 frameCount) {
+void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount) {
     s32 index;
 
     wipe->mUnk_00 = 1;
-    wipe->mUnk_04 = 1;
+    wipe->mState = 1;
     index = 0;
-    wipe->mUnk_06 = index;
-    wipe->mUnk_08 = frameCount;
+    wipe->mWipeFrames = index;
+    wipe->mWipeFrameCount = frameCount;
     wipe->mUnk_0c = UpdateShrinkingCircleWipe;
-    if (wipe->mUnk_0a == 0) {
+    if (wipe->mUseWindows == 0) {
         wipe->mUnk_10 = NULL;
         wipe->mUnk_14 = NULL;
     } else {
         for (index = 0; index < CIRCLE_WIPE_LINE_COUNT; index++) {
-            wipe->mUnk_24[index] = 0;
-            wipe->mUnk_1a4[index] = 0xff;
+            wipe->mLeftEdges[index] = 0;
+            wipe->mRightEdges[index] = 0xff;
         }
-        wipe->mUnk_20 = 0;
-        wipe->mUnk_22 = CIRCLE_WIPE_LINE_COUNT;
+        wipe->mTopLine = 0;
+        wipe->mBottomLine = CIRCLE_WIPE_LINE_COUNT;
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
         SetSubWin0Planes_inline(8, TRUE);
         SetSubWin1Planes_inline(0x800, TRUE);
@@ -357,9 +361,9 @@ void StartShrinkingCircleWipe(struct Unk0214d758 *wipe, s32 centerX, s32 centerY
         wipe->mUnk_10 = SetCircleWipeWindowLine;
         wipe->mUnk_14 = SetShrinkingWipeBrightness;
     }
-    wipe->mUnk_18 = CIRCLE_WIPE_MAX_RADIUS;
-    wipe->mUnk_1c = centerX;
-    wipe->mUnk_1e = centerY;
+    wipe->mMaxRadius = CIRCLE_WIPE_MAX_RADIUS;
+    wipe->mCenterX = centerX;
+    wipe->mCenterY = centerY;
 }
 
 void StartGrowingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY) {

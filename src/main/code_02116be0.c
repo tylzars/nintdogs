@@ -206,8 +206,8 @@ void OpenRecordPlayer(struct ItemObject *item) {
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0, &player->mScreenMap->mUnk_0c, 0x400);
     NNS_GfdRegisterNewVramTransferTask(0x1b, 0, &player->mBarScreenMap->mUnk_0c, 0x400);
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, &player->mBaseScreenMap->mUnk_0c, 0x800);
-    NNS_GfdRegisterNewVramTransferTask(0x16, 0, player->mChars->mUnk_14, 0x2000);
-    NNS_GfdRegisterNewVramTransferTask(0x15, 0, player->mBaseChars->mUnk_14, 0x4000);
+    NNS_GfdRegisterNewVramTransferTask(0x16, 0, player->mChars->mRawData, 0x2000);
+    NNS_GfdRegisterNewVramTransferTask(0x15, 0, player->mBaseChars->mRawData, 0x4000);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, player->mObjPalette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, player->mPalette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0x24, &gRecordDiscColors[player->mDiscKind][0], 2);

@@ -54,7 +54,7 @@ BOOL IsScriptNextPressed(void) {
     if (windows->mPanelId != 0xd) {
         return pressed;
     }
-    if (windows->mUnk_58 != 0) {
+    if (windows->mScriptNextRequested != 0) {
         pressed = TRUE;
     }
     return pressed;
@@ -420,8 +420,8 @@ void ShowDcPoints(s32 grade, s32 points) {
     }
     RequestPanel(2);
     manager = gConsole;
-    windowArgs = &manager->mPanel.mUnk_154;
-    manager->mPanel.mUnk_154.mKind = grade;
+    windowArgs = &manager->mPanel.mDcPointNotice;
+    manager->mPanel.mDcPointNotice.mKind = grade;
     windowArgs->mPoints = points;
     windowArgs->mTimer = 0x5a;
     GetScriptSceneWork(gConsole)->mUnk_238 = points;
@@ -491,7 +491,7 @@ void OpenAgPoint(void) {
 
 void SetAgPointBg(s32 pointBg) {
     if (gConsole->mScene == 0x28) {
-        gPanel->mUnk_1c = pointBg;
+        gPanel->mAgNextBg = pointBg;
     }
 }
 
@@ -569,8 +569,8 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     }
     PlayDsRoundMusic();
     windows = gPanel;
-    windows->mUnk_160.mUnk_00 = 1;
-    roundParams = &windows->mUnk_160;
+    windows->mDsPointText.mUnk_00 = 1;
+    roundParams = &windows->mDsPointText;
     roundParams->mUnk_04 = tricks->mTricks[0];
     roundParams->mUnk_08 = tricks->mTricks[0];
     roundParams->mUnk_0c = tricks->mTricks[1];

@@ -73,8 +73,8 @@ struct RecordPlayer {
     /* 080 */ NNSG2dBinaryFileHeader *mBarScreenMapFile;
     /* 084 */ NNSG2dBinaryFileHeader *mBaseScreenMapFile;
     /* 088 */ NNSG2dPaletteData *mObjPalette;
-    /* 08c */ struct Unk0214cf5cB *mChars;
-    /* 090 */ struct Unk0214cf5cB *mBaseChars;
+    /* 08c */ struct NNSG2dCharacterData *mChars;
+    /* 090 */ struct NNSG2dCharacterData *mBaseChars;
     /* 094 */ NNSG2dPaletteData *mPalette;
     /* 098 */ struct Unkov006_02162ef8C *mScreenMap;
     /* 09c */ struct Unkov006_02162ef8C *mBarScreenMap;

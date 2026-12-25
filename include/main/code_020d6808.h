@@ -46,7 +46,7 @@ struct CellLayout;
 struct Unk02081174;
 struct Unk020d467c;
 struct Unk0211cb24;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct Unk02159e9cB;
 struct Unk02159ea0B;
 struct Unk0215a080;
@@ -152,7 +152,7 @@ struct Unkov006_02164264 {
     /* 168 */ void *mUnk_168;
     /* 16c */ void *mUnk_16c;
     /* 170 */ NNSG2dPaletteData *mUnk_170;
-    /* 174 */ struct Unk0214cf5cB *mUnk_174;
+    /* 174 */ struct NNSG2dCharacterData *mUnk_174;
     /* 178 */ NNSG2dPaletteData *mUnk_178;
     /* 17c */ struct Unkov006_02162ef8C *mUnk_17c;
     /* 180 */ s32 mUnk_180;

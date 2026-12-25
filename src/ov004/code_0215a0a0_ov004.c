@@ -189,7 +189,7 @@ void InitWalkMap(void *heap) {
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0x1000, (u8 *) gWalkMap->mUnk_3410->mUnk_0c + 0x200, 0x400);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0xe00, gWalkMap->mUnk_3414->mUnk_0c, 0x200);
     NNS_GfdRegisterNewVramTransferTask(0x1a, 0x1800, (u8 *) gWalkMap->mUnk_3414->mUnk_0c + 0x200, 0x400);
-    NNS_GfdRegisterNewVramTransferTask(0x16, 0, gWalkMap->mUnk_3400->mUnk_14, gWalkMap->mUnk_3400->mUnk_10);
+    NNS_GfdRegisterNewVramTransferTask(0x16, 0, gWalkMap->mUnk_3400->mRawData, gWalkMap->mUnk_3400->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, gWalkMap->mUnk_33fc->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, gWalkMap->mUnk_3404->mRawData, 0x1c0);
     for (i = 0; i < 29; i++) {

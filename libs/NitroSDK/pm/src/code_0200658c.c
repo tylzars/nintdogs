@@ -224,11 +224,11 @@ NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file) {
     return bank;
 }
 
-struct Unk0214cf5cB *LoadNcgrData(NNSG2dBinaryFileHeader *file) {
-    struct Unk0214cf5cB *charData;
+struct NNSG2dCharacterData *LoadNcgrData(NNSG2dBinaryFileHeader *file) {
+    struct NNSG2dCharacterData *charData;
 
     charData = &((struct TaggedPart *) FindPartByTag(file, 0x43484152))->mData;
-    if (((s32) charData->mUnk_14 & 0xf000000) == 0) {
+    if (((s32) charData->mRawData & 0xf000000) == 0) {
         NNS_G2dUnpackBGNCG(charData);
     }
     return charData;
@@ -293,9 +293,9 @@ void InitHeapGroupTags(void *heap) {
     }
 }
 
-struct Unk0214d628B *CreateDebugMonitor(void *heap, struct DebugMonitorParams *params) {
+struct DebugMonitor *CreateDebugMonitor(void *heap, struct DebugMonitorParams *params) {
     u16 prevGroupId;
-    struct Unk0214d628B *monitor;
+    struct DebugMonitor *monitor;
     struct DebugMonitorParams defaultParams;
 
     if (!params) {
@@ -304,14 +304,14 @@ struct Unk0214d628B *CreateDebugMonitor(void *heap, struct DebugMonitorParams *p
         defaultParams.mUnk_02 = 0;
     }
     prevGroupId = NNS_FndSetGroupIDForExpHeap(heap, params->mGroupId);
-    monitor = HeapAlloc(heap, sizeof(struct Unk0214d628B));
+    monitor = HeapAlloc(heap, sizeof(struct DebugMonitor));
     monitor->mUnk_00 = 2;
     monitor->mUnk_04 = 0;
     monitor->mUnk_06 = 0;
-    monitor->mUnk_0a = 0;
-    monitor->mUnk_0c = 0;
+    monitor->mCallbackCount = 0;
+    monitor->mEntryCount = 0;
     monitor->mUnk_0e = 0;
-    monitor->mUnk_10 = 0;
+    monitor->mGroupCount = 0;
     monitor->mUnk_12 = 0xff;
     monitor->mUnk_14 = 0;
     monitor->mUnk_16 = 0;
@@ -321,9 +321,9 @@ struct Unk0214d628B *CreateDebugMonitor(void *heap, struct DebugMonitorParams *p
     monitor->mUnk_1e = 0;
     monitor->mUnk_20 = 0;
     monitor->mUnk_24 = 0;
-    monitor->mUnk_28 = NULL;
-    monitor->mUnk_2c = 0;
-    monitor->mUnk_30 = NULL;
+    monitor->mCallbacks = NULL;
+    monitor->mEntries = 0;
+    monitor->mGroups = NULL;
     monitor->mUnk_34 = 0;
     monitor->mUnk_38 = 0;
     ClearDebugText();
@@ -338,7 +338,7 @@ void NopInitDebugMonitorEntries(void) {}
 
 void NopInitDebugMonitorGroups(void) {}
 
-struct Unk0214d628B **ClearDebugMonitorPointer(void) {
+struct DebugMonitor **ClearDebugMonitorPointer(void) {
     gDebugMonitor = NULL;
     return &gDebugMonitor;
 }
@@ -361,8 +361,8 @@ void MeasureHeapUsage(void) {
     for (index = 0; index < HEAP_GROUP_TAG_COUNT; index++) {
         GetHeapGroupSize(gTaggedHeap, gHeapGroupTags[index].mGroupId);
     }
-    for (index = 0; index < gDebugMonitor->mUnk_10; index++) {
-        GetHeapGroupSize(heap, gDebugMonitor->mUnk_30[index].mUnk_04);
+    for (index = 0; index < gDebugMonitor->mGroupCount; index++) {
+        GetHeapGroupSize(heap, gDebugMonitor->mGroups[index].mGroupId);
     }
 }
 
@@ -404,17 +404,17 @@ void MeasureVramUsage(void) {
     NNS_GfdGetFrmPlttVramState(plttState);
 }
 
-struct Unk0214d628B *gDebugMonitor;
+struct DebugMonitor *gDebugMonitor;
 
 BOOL SetDebugMonitorCallback(u32 index, void (*callback)()) {
     BOOL stored;
-    struct Unk0214d628B *monitor;
+    struct DebugMonitor *monitor;
     s32 *callbacks;
 
     stored = FALSE;
     monitor = gDebugMonitor;
-    callbacks = monitor->mUnk_28;
-    if (callbacks && index < monitor->mUnk_0a) {
+    callbacks = monitor->mCallbacks;
+    if (callbacks && index < monitor->mCallbackCount) {
         callbacks[index] = (s32) callback;
         stored = TRUE;
     }
@@ -423,13 +423,13 @@ BOOL SetDebugMonitorCallback(u32 index, void (*callback)()) {
 
 s32 GetDebugMonitorEntry(u32 index) {
     s32 entry;
-    struct Unk0214d628B *monitor;
+    struct DebugMonitor *monitor;
     s32 entries;
 
     entry = 0;
     monitor = gDebugMonitor;
-    entries = monitor->mUnk_2c;
-    if (entries != 0 && index < monitor->mUnk_0c) {
+    entries = monitor->mEntries;
+    if (entries != 0 && index < monitor->mEntryCount) {
         entry = entries + (index << 5);
     }
     return entry;

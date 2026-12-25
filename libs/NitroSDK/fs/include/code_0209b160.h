@@ -33,7 +33,7 @@ struct Unk020d5e78B;
 struct Unk020d5e78C;
 struct Unk020e565c;
 struct KeepState;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct Unk020cb9f8;
 struct CompeFieldArgs;
 struct TouchButton;
@@ -104,7 +104,7 @@ struct Unk0209b160B {
 };
 
 struct MessageWindow {
-    /* 00 */ struct Unk0214cf5cB *mUnk_00;
+    /* 00 */ struct NNSG2dCharacterData *mUnk_00;
     /* 04 */ struct Unk0209b160B *mUnk_04;
     /* 08 */ struct Unk0209b160B *mUnk_08;
     /* 0c */ struct Unk0209b160B *mUnk_0c;

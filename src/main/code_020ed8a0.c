@@ -61,7 +61,7 @@ static inline void DrawConsoleLayer3Cells(struct Console *console) {
     oam = console->mSubOamBuffer;
     if (IsConsoleHeapRecorded() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
         state = gConsole;
-        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mUnk_4848 >> 7);
+        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[3], state->mLayer3CharOffset >> 7);
     }
 }
 
@@ -78,7 +78,7 @@ static inline void DrawConsoleLayer2Cells(struct Console *console) {
     oam = console->mSubOamBuffer;
     if (IsConsoleHeapRecorded() != 0 && (cells = part->mImages) != 0 && (layout = part->mCellLayout) != 0) {
         state = gConsole;
-        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mUnk_4844 >> 7);
+        DrawCellLayout(cells, layout, oam, &((u8(*)[0x800]) & state->mCellStates)[2], state->mLayer2CharOffset >> 7);
     }
 }
 
@@ -145,8 +145,8 @@ void UpdateConsoleSceneAndSubLayers(void) {
         for (i = 0; i < 0x12; i++) {
             if (icon->mTransferPending != 0) {
                 icon->mTransferPending = 0;
-                NNS_GfdRegisterNewVramTransferTask(0x23, (icon->mCharIndex << 7) + gConsole->mUnk_4844, icon->mChars,
-                                                   icon->mCharSize);
+                NNS_GfdRegisterNewVramTransferTask(0x23, (icon->mCharIndex << 7) + gConsole->mLayer2CharOffset,
+                                                   icon->mChars, icon->mCharSize);
                 NNS_GfdRegisterNewVramTransferTask(0x1e, icon->mPaletteIndex << 5, icon->mPalette, 0x20);
             }
             icon++;
@@ -254,7 +254,7 @@ void UpdateConsole(void) {
     console = gConsole;
     console->mLastTick = now;
     console->mElapsedTime = ((u32) (elapsed * 64000 / 0x82ea * 60000 / 1000000) << 12) / 1000;
-    if (gConsole->mUnk_b0 != 0) {
+    if (gConsole->mUpdateBlocked != 0) {
         return;
     }
     UpdateConsoleSceneChange();
@@ -273,7 +273,7 @@ void UpdateConsole(void) {
 void FinishConsoleSceneEnter(void) {
     gConsole->mState = 0x2;
     gConsole->mSetupMainPending = 1;
-    gConsole->mUnk_4864 = 1;
+    gConsole->mEnterDone = 1;
 }
 
 void UpdateConsoleBeforeTransfer(void) {
@@ -293,7 +293,7 @@ void UpdateConsoleBeforeTransfer(void) {
     if (console == 0) {
         return;
     }
-    if (console->mUnk_b0 != 0) {
+    if (console->mUpdateBlocked != 0) {
         return;
     }
     layers = console->mLayers;

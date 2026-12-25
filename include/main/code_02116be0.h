@@ -11,7 +11,7 @@
 #include "code_0200658c.h"
 #include "main/code_020d6808.h"
 
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct ItemObject;
 struct RecordPlayer;
 struct Unkov006_02162ef8C;

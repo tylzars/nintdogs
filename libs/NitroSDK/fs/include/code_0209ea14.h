@@ -39,7 +39,7 @@ void NopDogColorSelectSceneBeforeTransfer(void);
 
 struct Unk0209f304T;
 struct RecycleGroupScene;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct SceneHandlers;
 
 struct DogColorSelectScene {

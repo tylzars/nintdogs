@@ -59,8 +59,8 @@ void ProcessDsTrickResult(void) {
         return;
     }
     text = request->mUnk_10;
-    manager->mUnk_11164 = request->mUnk_0c;
-    gConsole->mUnk_11168 = text;
+    manager->mDsTrickValue = request->mUnk_0c;
+    gConsole->mDsTrickText = text;
     kind = request->mUnk_08;
     switch (kind) {
         default:

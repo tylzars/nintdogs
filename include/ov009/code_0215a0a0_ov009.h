@@ -7,7 +7,7 @@
 #include "code_02007de4.h"
 
 struct Motion;
-struct Unk0214cf5cB;
+struct NNSG2dCharacterData;
 struct NinlogoAnmView;
 struct NinlogoCamera;
 struct NinlogoWork;
@@ -36,7 +36,7 @@ struct NinlogoWork {
     /* ec */ void *mWinkAnmData;
     /* f0 */ u16 mUnk_f0;
     /* f2 */ u16 mUnk_f2;
-    /* f4 */ struct Unk0214cf5cB *mChars;
+    /* f4 */ struct NNSG2dCharacterData *mChars;
     /* f8 */ NNSG2dPaletteData *mPalette;
     /* fc */ void *mScreenMap;
 };
