@@ -175,8 +175,8 @@ void ComputeDogSizedView(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 d
 void ComputeDogView19(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
 void RandomizeDogView(void);
 void ComputeRandomDogView(struct CameraView *view, s32 dogIndex);
-void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB,
-                          struct CameraView *eyeView, s32 aspect, s32 minFov, s32 maxFov);
+void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB, Vec3 *eyePos,
+                          s32 aspect, s32 minFov, s32 maxFov);
 void RandomizeItemView(void);
 void ComputeRandomItemView(void *view, s32 dogIndex, struct ItemObject *item, s32 aspect);
 void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach);

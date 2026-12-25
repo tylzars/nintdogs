@@ -24,7 +24,7 @@ void SplitVoiceIntoKeys8Bit(void *work, struct VoiceClip *voice, s32 bankId, s32
 }
 
 // Decodes part of a recording, starting from the saved state before it.
-void DecodeVoiceRange(s32 voice, struct WaveData *wave, u32 start, u32 end, s32 outOffset) {
+void DecodeVoiceRange(struct VoiceClip *voice, struct WaveData *wave, u32 start, u32 end, s32 outOffset) {
     u32 sampleCount;
     s8 *codes;
     u32 chunkSize;
@@ -40,7 +40,7 @@ void DecodeVoiceRange(s32 voice, struct WaveData *wave, u32 start, u32 end, s32 
     s16 pair[4];
 
     sampleCount = gVoiceSampleCount;
-    codes = (s8 *) voice + 0xc;
+    codes = (s8 *) &voice->mDecoderState;
     chunkSize = sampleCount / VOICE_CHECKPOINT_COUNT;
     samples = wave->mSamples;
     checkpoint = start / chunkSize;

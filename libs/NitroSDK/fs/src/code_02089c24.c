@@ -51,7 +51,7 @@ s32 StartRecordSound(s32 kind, s32 position, s32 volume) {
         if (kind == 0x64) {
             wave = gVoiceWave;
             MI_CpuFill8(wave, 0, 0x9c4c);
-            PrepareVoicePlayback(wave, (s32) gVoice, 0x5d, 0, position);
+            PrepareVoicePlayback(wave, gVoice, 0x5d, 0, position);
         } else {
             noiseHandle = &gMusic.mRecordNoiseHandle;
             NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 6);

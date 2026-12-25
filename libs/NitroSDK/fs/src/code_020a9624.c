@@ -95,7 +95,7 @@ static inline void SetUpAxis_inline(Vec3 *upDir) {
 }
 
 void SetDragVelocity(struct FieldControl *control, void *pos, s32 sideFactor, s32 upFactor, s32 forwardFactor,
-                     struct Motion *motion) {
+                     Vec3 *velocity) {
     Vec3 *cameraPtr;
     Vec3 *forwardPtr;
     s32 dragY;
@@ -118,15 +118,15 @@ void SetDragVelocity(struct FieldControl *control, void *pos, s32 sideFactor, s3
     GetClampedDragDelta(control, &deltaX, &deltaY);
     dragY = deltaY;
     dragX = deltaX;
-    motion->mVelocity.x = 0;
-    motion->mVelocity.y = 0;
-    motion->mVelocity.z = 0;
-    AddScaledVec3(-MUL_FIXED12_ROUNDED(sideFactor, dragX), &sideDir, &motion->mVelocity, &motion->mVelocity);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(upFactor, dragY), &upDir, &motion->mVelocity, &motion->mVelocity);
+    velocity->x = 0;
+    velocity->y = 0;
+    velocity->z = 0;
+    AddScaledVec3(-MUL_FIXED12_ROUNDED(sideFactor, dragX), &sideDir, velocity, velocity);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(upFactor, dragY), &upDir, velocity, velocity);
     if (dragY < 0) {
         dragY = -(dragY >> 1);
     }
-    AddScaledVec3(MUL_FIXED12_ROUNDED(forwardFactor, dragY), &forwardDir, &motion->mVelocity, &motion->mVelocity);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(forwardFactor, dragY), &forwardDir, velocity, velocity);
 }
 
 // Reflects a velocity off a surface and scales it by the restitution.

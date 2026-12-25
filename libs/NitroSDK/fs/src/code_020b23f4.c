@@ -147,7 +147,7 @@ void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swi
     if ((gFieldControl->mTouch.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
         return;
     }
-    SetDragVelocity(control, &item->mMotion.mPos, swipeXScale, swipeYScale, aheadScale, &item->mMotion);
+    SetDragVelocity(control, &item->mMotion.mPos, swipeXScale, swipeYScale, aheadScale, &item->mMotion.mVelocity);
     viewAxis = gFieldControl->mCamera->mCamera.mForward;
     viewX = viewAxis.x;
     item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, viewScale);

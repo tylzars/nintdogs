@@ -218,7 +218,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     field = gFieldControl;
     if ((field->mTouch.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
         view.mAxis = field->mCamera->mCamera.mForward;
-        SetDragVelocity(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion);
+        SetDragVelocity(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion.mVelocity);
         viewX = view.mAxis.x;
         item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, 0x1ec);
         viewZ = view.mAxis.z;

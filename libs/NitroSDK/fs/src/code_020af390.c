@@ -215,8 +215,9 @@ void SetRopeSegmentMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx, s32 segment) 
     MtxFx43 pitchMtx;
     MtxFx43 yawMtx;
     MtxFx43 rollMtx;
+    struct ItemObject *item = (struct ItemObject *) gCurrentModelObject;
 
-    points = ((struct ItemObject *) gCurrentModelObject)->mWork;
+    points = item->mWork;
     VEC_Subtract(&points[segment + 1], &points[segment], &direction);
     length = VEC_Mag(&direction);
     temp = direction.z;

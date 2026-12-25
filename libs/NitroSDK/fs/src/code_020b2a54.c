@@ -607,8 +607,8 @@ static inline s32 MaxWithFlag_inline(s32 value, s32 other, u32 *tookOther) {
 }
 
 // Frames two spheres from a given camera position
-void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB,
-                          struct CameraView *eyeView, s32 aspect, s32 minFov, s32 maxFov) {
+void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB, Vec3 *eyePos,
+                          s32 aspect, s32 minFov, s32 maxFov) {
     s32 depthA;
     s32 offsetA;
     s32 tanX;
@@ -636,9 +636,9 @@ void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, vo
     middle.x = MUL_FIXED12_ROUNDED_S64(middle.x, 0x800);
     middle.y = MUL_FIXED12_ROUNDED_S64(middle.y, 0x800);
     middle.z = MUL_FIXED12_ROUNDED_S64(middle.z, 0x800);
-    VEC_Subtract(pointA, &eyeView->mPos, &relA);
-    VEC_Subtract(pointB, &eyeView->mPos, &relB);
-    ComputeLevelCameraAxes(&side, &upVector, &forward, &eyeView->mPos, &middle);
+    VEC_Subtract(pointA, eyePos, &relA);
+    VEC_Subtract(pointB, eyePos, &relB);
+    ComputeLevelCameraAxes(&side, &upVector, &forward, eyePos, &middle);
     depthA = VEC_DotProduct(&relA, &forward);
     offsetA = VEC_DotProduct(&relA, &side);
     if (offsetA <= 0) {
@@ -679,7 +679,7 @@ void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, vo
     if (fov > maxFov) {
         fov = maxFov;
     }
-    view->mPos = eyeView->mPos;
+    view->mPos = *eyePos;
     view->mTarget = middle;
     view->mUp.x = 0;
     view->mUp.y = 0x1000;
@@ -727,8 +727,7 @@ void ComputeRandomItemView(void *view, s32 dogIndex, struct ItemObject *item, s3
     GetDogPos(dog, &dogPos);
     itemPosPtr = &itemPos;
     *itemPosPtr = item->mMotion.mPos;
-    ComputeTwoSphereView(view, &dogPos, 0x1000, itemPosPtr, 0xa000, (struct CameraView *) (&eyeView), aspect, 0xa000,
-                         0x3c000);
+    ComputeTwoSphereView(view, &dogPos, 0x1000, itemPosPtr, 0xa000, &eyeView, aspect, 0xa000, 0x3c000);
 }
 
 u16 gRandomItemViewYaw;
@@ -970,7 +969,9 @@ void ComputeAgilityFollowView(struct CameraView *view, s32 dogIndex) {
         ClampVecLength(&toTouch, 0x1e000);
         AddScaledVec3(0x800, &toTouch, &dogTarget, &view->mTarget);
     } else {
-        view->mTarget = ((struct MapToolEntry *) GetMapToolEntry(0, 0))->mPos;
+        struct MapToolEntry *entry = GetMapToolEntry(0, 0);
+
+        view->mTarget = entry->mPos;
     }
     view->mPos = view->mTarget;
     view->mPos.y += gAgilityViewEyeUp;

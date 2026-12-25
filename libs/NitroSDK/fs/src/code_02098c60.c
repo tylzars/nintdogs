@@ -11,7 +11,7 @@ s8 *gVoiceRecordCodes;
 struct VoiceCodecState gVoiceRecordState;
 s8 *gVoiceRecordSamples;
 struct WaveData *gVoiceDecodeWave;
-s32 gVoiceDecodeSource;
+struct VoiceClip *gVoiceDecodeSource;
 s32 gVoiceDecodeOffset;
 BOOL gVoiceCheckpointsBuilt;
 BOOL gVoiceDecodedForRecord;
@@ -29,13 +29,13 @@ void ResetVoiceDecode(void) {
 }
 
 // Saves the codec state at the start of each part, so decoding can begin there.
-void BuildVoiceCheckpoints(s32 voice) {
+void BuildVoiceCheckpoints(struct VoiceClip *voice) {
     u32 position;
     s8 *codes;
     struct VoiceCodecState state;
     s16 pair[4];
 
-    codes = (s8 *) voice + 0xc;
+    codes = (s8 *) &voice->mDecoderState;
     position = 0;
     if (gVoiceCheckpointsBuilt != 0) {
         return;
@@ -72,6 +72,7 @@ void StartVoiceClipRecording(struct WaveData *wave, struct VoiceClip *voice, s32
     s8 *codes;
     s16 pair[2];
     u32 start;
+    struct VoiceCodecState *decoder;
 
     StopMicSampling();
     SetMicSampleRate(pitch * MIC_SAMPLE_RATE / 0x100);
@@ -81,8 +82,9 @@ void StartVoiceClipRecording(struct WaveData *wave, struct VoiceClip *voice, s32
         return;
     }
     waveSamples = wave->mSamples;
-    codes = (s8 *) &voice->mDecoderState;
-    BuildVoiceCheckpoints((s32) voice);
+    decoder = &voice->mDecoderState;
+    codes = (s8 *) decoder;
+    BuildVoiceCheckpoints(voice);
     start = position & ~1;
     gVoiceRecording = TRUE;
     gVoiceRecordSamples = waveSamples + start;
@@ -90,13 +92,13 @@ void StartVoiceClipRecording(struct WaveData *wave, struct VoiceClip *voice, s32
     gVoiceRecordStopping = FALSE;
     if (gVoiceDecodedForRecord == 0) {
         gVoiceDecodedForRecord = TRUE;
-        DecodeVoiceRange((s32) voice, wave, 0, gVoiceSampleCount, 0);
+        DecodeVoiceRange(voice, wave, 0, gVoiceSampleCount, 0);
     }
-    gVoiceRecordState.mPrediction = ((struct VoiceCodecState *) codes)->mPrediction;
-    gVoiceRecordState.mStepIndex = ((struct VoiceCodecState *) codes)->mStepIndex;
+    gVoiceRecordState.mPrediction = decoder->mPrediction;
+    gVoiceRecordState.mStepIndex = decoder->mStepIndex;
     InitVoiceCodecState(&gVoiceRecordState, waveSamples[0]);
-    ((struct VoiceCodecState *) codes)->mPrediction = gVoiceRecordState.mPrediction;
-    ((struct VoiceCodecState *) codes)->mStepIndex = gVoiceRecordState.mStepIndex;
+    decoder->mPrediction = gVoiceRecordState.mPrediction;
+    decoder->mStepIndex = gVoiceRecordState.mStepIndex;
     codes += 4;
     index = start / (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT);
     gVoiceRecordState = gVoiceCheckpoints[index];
@@ -221,7 +223,7 @@ static inline void SetVoiceKeyWave_inline(u32 wave, s32 bankId, s32 instrument, 
 }
 
 // Decodes the first two parts from the start position; the per-frame update decodes the rest.
-void PrepareVoicePlayback(struct WaveData *wave, s32 voice, s32 bankId, s32 instrument, s32 position) {
+void PrepareVoicePlayback(struct WaveData *wave, struct VoiceClip *voice, s32 bankId, s32 instrument, s32 position) {
     s32 start;
     u32 chunk;
     u32 end;

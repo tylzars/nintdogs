@@ -315,7 +315,9 @@ BOOL IsItemStillHigh(struct ItemObject *item) {
 }
 
 s32 GetRopeItemPoint1Height(struct ItemObject *item) {
-    return ((struct RopeItemWork *) item->mWork)->mPoints[1].y;
+    struct RopeItemWork *rope = item->mWork;
+
+    return rope->mPoints[1].y;
 }
 
 BOOL IsDiscJToOItem(struct ItemObject *item) {
@@ -1590,8 +1592,10 @@ void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 
 void RemoveBowlItem(struct ItemObject *item) {
     struct ModelObject *model;
+    struct BowlWork *bowl;
 
-    model = *(struct ModelObject **) item->mWork;
+    bowl = item->mWork;
+    model = bowl->mContentsModel;
     model->mModelFlags |= 1;
     HideItem(item);
 }
@@ -2262,7 +2266,7 @@ void UpdateStringToyDrag(struct ItemObject *item) {
     struct PointChain *chain;
     u8 touchPos[12];
     Vec3 frontPos;
-    u8 releaseVelocity[16];
+    Vec3 releaseVelocity;
 
     control = GetFieldControl(item->mStatus.mControlIndex);
     chain = item->mWork;
@@ -2279,14 +2283,14 @@ void UpdateStringToyDrag(struct ItemObject *item) {
         return;
     }
     SetDragVelocity(control, touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,
-                    (struct Motion *) releaseVelocity);
+                    &releaseVelocity);
     if (chain->mEndsSwapped == 0) {
-        SetChainPointVelocity(chain, 0, releaseVelocity);
+        SetChainPointVelocity(chain, 0, &releaseVelocity);
         SetChainAnchorMode(chain, CHAIN_ANCHOR_START);
     } else {
-        SetChainPointVelocity(chain, 3, releaseVelocity);
+        SetChainPointVelocity(chain, 3, &releaseVelocity);
         SetChainAnchorMode(chain, CHAIN_ANCHOR_END);
     }
-    PlayItemSoundValue(&item->mSound, 4, VEC_Mag((Vec3 *) releaseVelocity));
+    PlayItemSoundValue(&item->mSound, 4, VEC_Mag(&releaseVelocity));
     SetAllDogOnceFlags(RequestItemFree(item));
 }

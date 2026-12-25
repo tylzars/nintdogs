@@ -68,7 +68,7 @@ void SliceVoiceIntoKeys(void *buffer, struct VoiceClip *voice, s32 bankId, s32 i
     s32 index;
     s8 peak;
     s32 level;
-    u8 *waveEnd;
+    s8 *waveEnd;
     s32 padding;
     struct VoiceCodecState state;
     s16 pair[2];
@@ -129,7 +129,7 @@ void SliceVoiceIntoKeys(void *buffer, struct VoiceClip *voice, s32 bankId, s32 i
                 MI_CpuFill8(wave->mSamples, 0, length);
             }
             SetKeyWave_inline(wave, bankId, instrument, key++);
-            waveEnd = (u8 *) &wave->mSamples[length];
+            waveEnd = &wave->mSamples[length];
             padding = 4 - ((u32) waveEnd & 3);
             if (padding == 4) {
                 padding = 0;
@@ -168,6 +168,8 @@ void FadeSamples(void *samples, s32 start, s32 end, s16 startVolume, s16 endVolu
     s32 step;
     u32 i;
     s32 factor;
+    s16 *samples16 = samples;
+    s8 *samples8 = samples;
 
     step = endVolume - startVolume;
     if (is16Bit == 1) {
@@ -179,9 +181,9 @@ void FadeSamples(void *samples, s32 start, s32 end, s16 startVolume, s16 endVolu
     factor = startVolume / fullScale << 0xc;
     for (i = 0; i < end - start; i++) {
         if (is16Bit == 1) {
-            ((s16 *) samples + start)[i] = MultiplyFixed12_inline(((s16 *) samples + start)[i] << 0xc, factor);
+            (samples16 + start)[i] = MultiplyFixed12_inline((samples16 + start)[i] << 0xc, factor);
         } else {
-            ((s8 *) samples + start)[i] = MultiplyFixed12_inline(((s8 *) samples + start)[i] << 0xc, factor);
+            (samples8 + start)[i] = MultiplyFixed12_inline((samples8 + start)[i] << 0xc, factor);
         }
         factor += step;
     }

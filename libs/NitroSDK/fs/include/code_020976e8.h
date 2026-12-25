@@ -42,7 +42,7 @@ extern const s16 gVoiceStepSizes[];
 void SplitVoiceIntoKeys16Bit(struct VoiceSplitBuffer *work, struct VoiceClip *voice, s32 bankId, s32 instrument,
                              u32 keyCount, u8 loop);
 void SplitVoiceIntoKeys8Bit(void *work, struct VoiceClip *voice, s32 bankId, s32 instrument, s32 keyCount, u8 loop);
-void DecodeVoiceRange(s32 voice, struct WaveData *wave, u32 start, u32 end, s32 outOffset);
+void DecodeVoiceRange(struct VoiceClip *voice, struct WaveData *wave, u32 start, u32 end, s32 outOffset);
 BOOL SetInstrumentWave(s32 bankId, s32 instrument, s32 key, const struct WaveData *wave);
 void WriteWaveHeader(struct WaveData *wave, s32 format, u8 loop, s32 rate, s32 loopStart, s32 length);
 s32 EncodeVoiceSamples(s16 *samples, s8 *codes, u32 sampleCount, struct VoiceCodecState *state);
