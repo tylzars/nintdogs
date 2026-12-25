@@ -17,7 +17,7 @@
 #define BEST_RECORDS_STATE_CLOSE_BG 9
 #define BEST_RECORDS_STATE_CLOSE_BUTTONS 0xa
 #define BEST_RECORDS_STATE_LEAVE 0xb
-struct Unk02085ce8;
+struct LabelLayout;
 struct TouchButton;
 struct FriendInfoScene;
 struct BestRecordsScene;
@@ -43,7 +43,7 @@ struct BestRecordsScene {
     /* 4c */ s32 mTargetY;
     /* 50 */ struct TouchButton mButton;
     /* 8c */ BOOL mRowHasRecord[10];
-    /* b4 */ struct Unk02085ce8 *mLabelLayout;
+    /* b4 */ struct LabelLayout *mLabelLayout;
     /* b8 */ BOOL mKeepTouchEnabled;
 };
 

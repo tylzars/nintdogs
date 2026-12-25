@@ -521,13 +521,13 @@ void SetToonTableWrapper(void *table) {
 
 // Time of day 0 to 3 from the clock by the mode; modes other than 0 and 1 give 1.
 s32 ComputeTimeOfDay(s32 mode) {
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     u32 hour;
     u32 minute;
 
     clock = gClockAndTouch;
-    hour = clock->mUnk_2c.mHour;
-    minute = clock->mUnk_2c.mMinute;
+    hour = clock->mTime.mHour;
+    minute = clock->mTime.mMinute;
     switch (mode) {
         case 0:
             if (hour < 6) {

@@ -86,7 +86,7 @@ void UpdateItemUseState(struct Unk0203b934_108 *field) {
                 return;
             }
             EnterNextFieldState(field);
-            gItemManager->mUnk_24 = 1;
+            gItemManager->mFreeItemsRequested = 1;
             if (IsItemReleasedAtOnce(field->mUnk_7c) == 0) {
                 return;
             }

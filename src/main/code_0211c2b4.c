@@ -81,14 +81,14 @@ void BounceBallBOnFloor(struct ItemObject *item, Vec3 *hit) {
     }
     BounceItemOnFloor(item, hit, 0xd9d, 0xe6a, 0);
     random = gItemManager;
-    seed = random->mUnk_00[0] * 0x10dcd + 1;
-    random->mUnk_00[0] = seed;
+    seed = random->mRandomSeed[0] * 0x10dcd + 1;
+    random->mRandomSeed[0] = seed;
     kickSpeed = item->mMotion.mVelocity.y;
     kickX = ((s16) (u16) (seed & 0xfff) << 1) - 0x1000;
     item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(kickSpeed, kickX);
     randomZ = gItemManager;
-    seedZ = randomZ->mUnk_00[0] * 0x10dcd + 1;
-    randomZ->mUnk_00[0] = seedZ;
+    seedZ = randomZ->mRandomSeed[0] * 0x10dcd + 1;
+    randomZ->mRandomSeed[0] = seedZ;
     kickSpeedZ = item->mMotion.mVelocity.y;
     kickZ = ((s16) (u16) (seedZ & 0xfff) << 1) - 0x1000;
     item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(kickSpeedZ, kickZ);

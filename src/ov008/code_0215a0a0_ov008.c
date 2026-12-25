@@ -189,11 +189,11 @@ void InitWinkViewer(void) {
     void *heap;
     struct DisplaySettings *fade;
     struct WinkViewer *viewer;
-    struct Unk020068b4Z brightness;
+    struct DebugMonitorParams brightness;
     struct DisplaySettingsDesc fadeParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    brightness.mUnk_00 = 0xff;
+    brightness.mGroupId = 0xff;
     brightness.mUnk_02 = 0;
     CreateDebugMonitor(heap, &brightness);
     NopInitDebugMonitorCallbacks(heap, 4);

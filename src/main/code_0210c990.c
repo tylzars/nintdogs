@@ -38,9 +38,9 @@ static inline s32 NextBalloonRandom(s32 range) {
     s16 draw;
 
     random = gItemManager;
-    seed = random->mUnk_00[0] * 0x10dcd + 1;
+    seed = random->mRandomSeed[0] * 0x10dcd + 1;
     draw = (u16) (seed & 0xfff);
-    random->mUnk_00[0] = seed;
+    random->mRandomSeed[0] = seed;
     return MUL_FIXED12_ROUNDED(draw, range);
 }
 
@@ -175,7 +175,7 @@ void UpdateBalloonInView(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = down.x;
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
-    if (gItemManager->mUnk_24 != 0) {
+    if (gItemManager->mFreeItemsRequested != 0) {
         RequestItemFree(item);
         return;
     }
@@ -229,7 +229,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = down.y;
     item->mMotion.mRotation.mRows[2].z = down.z;
     field = data_02159e94;
-    if ((field->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
+    if ((field->mUnk_82.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
         view.mAxis = field->mUnk_1c->mCamera.mForward;
         SetDragVelocity(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion);
         viewX = view.mAxis.x;

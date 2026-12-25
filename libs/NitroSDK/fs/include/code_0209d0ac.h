@@ -5,13 +5,13 @@
 #include "code_02085d14.h"
 #include "code_02002e40.h"
 
-struct Unk02085ce8;
+struct LabelLayout;
 struct ShopDetailScene;
 struct ShopScene;
 struct CellLayout;
 
 void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,
-                            struct Unk02085ce8 *labelLayout);
+                            struct LabelLayout *labelLayout);
 void OpenShopLimitMessage(struct ShopDetailScene *scene);
 BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene);
 u16 *GetShopMessageInsert(s32 insertCode, s32 variant);

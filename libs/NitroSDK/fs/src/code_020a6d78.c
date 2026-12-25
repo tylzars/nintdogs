@@ -56,12 +56,12 @@ enum func_020a7400_inline_enum { func_020a7400_inline_enum_0, func_020a7400_inli
 void InitLoadedItems(s16 unused) {
     s32 count;
     s16 i;
-    struct Unk02159e0c *loader;
+    struct ModelLoader *loader;
     struct ItemObject *item;
     s32 arcName;
     struct ItemManager *manager;
     s32 kind;
-    struct Unk02159e0c *initLoader;
+    struct ModelLoader *initLoader;
     s32 shadowlessIndex;
     void (*init)();
     s32 hasShadow;
@@ -69,7 +69,7 @@ void InitLoadedItems(s16 unused) {
     s32 objectCount;
     struct ItemObject *newItem;
 
-    switch (gItemManager->mUnk_22) {
+    switch (gItemManager->mLoadKind) {
         case 0x45:
             count = 7;
             break;
@@ -78,18 +78,18 @@ void InitLoadedItems(s16 unused) {
             break;
     }
     for (i = 0; i < count; i++) {
-        loader = gItemManager->mUnk_28;
-        item = loader->mUnk_1a8[i].mUnk_08;
+        loader = gItemManager->mLoader;
+        item = loader->mObjects[i].mObject;
         arcName = GetModelMountName(loader, i);
         item->mArcName = arcName;
     }
     manager = gItemManager;
     if (manager->mUnk_34 != NULL) {
-        manager->mUnk_34(manager->mUnk_28);
+        manager->mUnk_34(manager->mLoader);
         return;
     }
-    kind = manager->mUnk_22;
-    initLoader = manager->mUnk_28;
+    kind = manager->mLoadKind;
+    initLoader = manager->mLoader;
     {
         void (*initTable[117])() = {InitBallAItem,
                                     InitBallCItem,
@@ -255,8 +255,8 @@ void InitLoadedItems(s16 unused) {
     }
     j = 0;
     while (j < objectCount) {
-        newItem = initLoader->mUnk_1a8[j].mUnk_08;
-        init(newItem, initLoader->mUnk_28);
+        newItem = initLoader->mObjects[j].mObject;
+        init(newItem, initLoader->mHeap);
         newItem->mStatus.mUnk_10 = 0;
         newItem->mItemIndex = gItemManager->mItemCount;
         j++;

@@ -173,10 +173,10 @@ void InitRoadViewer(void) {
     void *heap;
     struct DisplaySettings *settings;
     struct RoadViewer *viewer;
-    struct Unk020068b4Z monitorParams;
+    struct DebugMonitorParams monitorParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    monitorParams.mUnk_00 = 0xff;
+    monitorParams.mGroupId = 0xff;
     monitorParams.mUnk_02 = 0;
     CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);

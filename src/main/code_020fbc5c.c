@@ -59,8 +59,8 @@ void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell) {
     u32 hourAngle;
     u16 hourHandAngle;
 
-    hourAngle = ((gClockAndTouch->mUnk_2c.mHour % 12) << 16) / 12;
-    time = &gClockAndTouch->mUnk_2c;
+    hourAngle = ((gClockAndTouch->mTime.mHour % 12) << 16) / 12;
+    time = &gClockAndTouch->mTime;
     secondAngle = ((time->mSecond << 16) / 60);
     minuteAngle = ((time->mMinute << 16) / 60);
     hourHandAngle = minuteAngle / 12 + hourAngle;

@@ -17,17 +17,17 @@ extern const s16 gDogEffectFrames7[8];
 extern const s16 gDogEffectFrames11[12];
 
 struct NsbcaAnim;
-struct Unk02007344;
+struct SizedTextCanvas;
 struct RTCDate;
 struct RTCTime;
-struct Unk0214d750B;
+struct ClockAndTouch;
 void GetTouchData(TPData *samples, s32 count);
-s32 UploadTextCanvas(struct Unk02007344 *canvas, s32 tileX, s32 tileY);
+s32 UploadTextCanvas(struct SizedTextCanvas *canvas, s32 tileX, s32 tileY);
 BOOL IsRtcDateValid(struct RTCDate *date);
 BOOL IsRtcTimeValid(struct RTCTime *time);
 void StoreRtcReading(RTCResult result, void *arg);
 s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time);
-struct Unk0214d750B *InitClockAndTouch(NNSFndHeapHandle heap);
+struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap);
 s32 UpdateClockAndTouch(void);
 
 #include "render_object_resources_2.h"
@@ -193,7 +193,7 @@ struct DogSoundEmitter {
 
 extern NNSGfdVramTransferTask *gVramTransferQueue;
 
-struct Unk02007344 *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode);
+struct SizedTextCanvas *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode);
 BOOL QueueResPlttTransfer(NNSG3dResTex *tex);
 BOOL QueueResTexTransfer(NNSG3dResTex *tex);
 NNSGfdVramTransferTask **ClearVramTransferQueuePointer(void);

@@ -40,13 +40,13 @@
 #include "screen_data_unpack.h"
 #include "uncompress_to_halfwords.h"
 
-static inline void CopyTrainingLabelPos(struct TextAnchor *xOut, struct TextAnchor *yOut, struct Unk02085ce8B *label) {
-    xOut->mPosition = label->mUnk_00;
-    xOut->mBlockAlign = label->mUnk_00_c;
-    xOut->mLineAlign = label->mUnk_00_e;
-    yOut->mPosition = label->mUnk_02;
-    yOut->mBlockAlign = label->mUnk_02_c;
-    yOut->mLineAlign = label->mUnk_02_e;
+static inline void CopyTrainingLabelPos(struct TextAnchor *xOut, struct TextAnchor *yOut, struct LayoutLabel *label) {
+    xOut->mPosition = label->mX;
+    xOut->mBlockAlign = label->mBlockAlignX;
+    xOut->mLineAlign = label->mLineAlignX;
+    yOut->mPosition = label->mY;
+    yOut->mBlockAlign = label->mBlockAlignY;
+    yOut->mLineAlign = label->mLineAlignY;
 }
 
 static inline void CenterTrainingLabel(struct TextAnchor *posY, s32 height) {
@@ -72,7 +72,7 @@ void PrintTrainingPageText(void) {
     struct TagResult printer;
     struct TextCanvas canvas = {NULL, 0x100, 0xc0, 0, NULL};
     u16 digits[2][3];
-    struct Unk02085ce8B *label;
+    struct LayoutLabel *label;
     u16 *text;
     struct Font *font;
 
@@ -85,26 +85,27 @@ void PrintTrainingPageText(void) {
     font = gFont;
     text = GetMessageTextById(gMessageFiles->mUnk_04[10],
                               gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 0);
-    DrawTaggedTextProportional(&printer, font, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text,
-                               (u8) label->mUnk_06, 0);
+    DrawTaggedTextProportional(&printer, font, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, text,
+                               (u8) label->mColor, 0);
     FormatDecimal(gTrainingPageCounts[gTrainingBook->mUnk_00], digits[0]);
     FormatDecimal(gTrainingBook->mUnk_0c + 1, digits[1]);
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 1);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[0],
-                          label->mUnk_06, 0, 6);
+    DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, digits[0],
+                          label->mColor, 0, 6);
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 2);
     CopyTrainingLabelPos(&labelX, &labelY, label);
-    DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, digits[1],
-                          label->mUnk_06, 0, 6);
+    DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, digits[1],
+                          label->mColor, 0, 6);
     label = GetLayoutLabel(gTrainingBook->mUnk_c168, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mBlockAlign = 0;
     labelY.mLineAlign = 0;
     text = GetMessageTextById(gMessageFiles->mUnk_04[10],
                               gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 1);
-    CenterTrainingLabel(&labelY, GetTextHeight(gFont, text, label->mUnk_05));
-    DrawTaggedTextProportional(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, 1, 0);
+    CenterTrainingLabel(&labelY, GetTextHeight(gFont, text, label->mLineSpacing));
+    DrawTaggedTextProportional(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, text,
+                               1, 0);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mUnk_34, 0x6000);
 }
 

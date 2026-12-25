@@ -3,9 +3,9 @@
 #include "types.h"
 
 struct DogObject;
-struct Unk02139a24;
+struct DogCameraTurnFuncs;
 
-struct Unk02139a24 {
+struct DogCameraTurnFuncs {
     /* 00 */ void (*mUnk_00)();
     /* 04 */ s32 (*mUnk_04)(void *);
     /* 08 */ void (*mUnk_08)();
@@ -29,7 +29,7 @@ void UpdateDogState108(struct DogObject *dog);
 struct DogSaveData;
 struct Unk0202812cC;
 
-extern struct Unk02139a24 gDogCameraTurnFuncs;
+extern struct DogCameraTurnFuncs gDogCameraTurnFuncs;
 extern void (*gDogSubPoseUpdateFuncs[])();
 
 void RewardDogCommandedTrick(struct DogObject *dog, s32 petKind);
@@ -169,51 +169,51 @@ void UpdateDogState160(struct DogObject *dog);
 #include "main/code_020c9720.h"
 
 struct Unk02073888B;
-struct Unk02085ce8;
-struct Unk02085ce8B;
+struct LabelLayout;
+struct LayoutLabel;
 struct Console;
 struct Unk020cb9f8;
 struct SceneHandlers;
 struct IconSlot;
 struct CellLayer;
-struct Unk0210309cY;
-struct Unk0210309cZ;
+struct AffineOamGroupTable;
+struct AffineOamGroup;
 struct RectTable;
 
-struct Unk02085ce8B {
-    /* 00 */ s16 mUnk_00 : 12;
-    /* 00 */ u16 mUnk_00_c : 2;
-    /* 00 */ u16 mUnk_00_e : 2;
-    /* 02 */ s16 mUnk_02 : 12;
-    /* 02 */ u16 mUnk_02_c : 2;
-    /* 02 */ u16 mUnk_02_e : 2;
-    /* 04 */ s8 mUnk_04;
-    /* 05 */ s8 mUnk_05;
-    /* 06 */ u16 mUnk_06 : 8;
-    /* 06 */ u16 mUnk_06_8 : 4;
+struct LayoutLabel {
+    /* 00 */ s16 mX : 12;
+    /* 00 */ u16 mBlockAlignX : 2;
+    /* 00 */ u16 mLineAlignX : 2;
+    /* 02 */ s16 mY : 12;
+    /* 02 */ u16 mBlockAlignY : 2;
+    /* 02 */ u16 mLineAlignY : 2;
+    /* 04 */ s8 mCharSpacing;
+    /* 05 */ s8 mLineSpacing;
+    /* 06 */ u16 mColor : 8;
+    /* 06 */ u16 mPalette : 4;
     /* 06 */ u16 mUnk_06_c : 4;
     /* 08 */ u8 pad_08[0x4];
 };
 
-struct Unk02085ce8 {
+struct LabelLayout {
     /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ struct Unk02085ce8B mUnk_08;
+    /* 6 */ u16 mLabelCount;
+    /* 8 */ struct LayoutLabel mLabels;
 };
 
-struct Unk0210309cZ {
+struct AffineOamGroup {
     /* 00 */ u8 pad_00[0x6];
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ u16 mMtx00;
     /* 08 */ u8 pad_08[0x6];
-    /* 0e */ u16 mUnk_0e;
+    /* 0e */ u16 mMtx01;
     /* 10 */ u8 pad_10[0x6];
-    /* 16 */ u16 mUnk_16;
+    /* 16 */ u16 mMtx10;
     /* 18 */ u8 pad_18[0x6];
-    /* 1e */ u16 mUnk_1e;
+    /* 1e */ u16 mMtx11;
 };
 
-struct Unk0210309cY {
-    /* 0 */ struct Unk0210309cZ mUnk_00[1];
+struct AffineOamGroupTable {
+    /* 0 */ struct AffineOamGroup mGroups[1];
 };
 
 extern struct Console *gConsole;
@@ -247,65 +247,65 @@ void EnterDogState1144(struct DogObject *dog);
 #include "sound_archive_open_and_lookup.h"
 #include "model_set_and_texture_getters.h"
 
-struct Unk020c8b58;
-struct Unk020c8b58B;
-struct Unk020c8b58C;
+struct ModelArchiveSlot;
+struct ModelSlot;
+struct ModelObjectSlot;
 struct ItemObject;
 struct ItemManager;
-struct Unk02159e0c;
+struct ModelLoader;
 struct Unk020ca3a8;
 
-struct Unk020c8b58 {
-    /* 00 */ FSFile mUnk_00;
-    /* 44 */ const char *mUnk_44;
-    /* 48 */ FSArchive *mUnk_48;
+struct ModelArchiveSlot {
+    /* 00 */ FSFile mFile;
+    /* 44 */ const char *mArcName;
+    /* 48 */ FSArchive *mArchive;
 };
 
-struct Unk020c8b58B {
-    /* 0 */ s16 mUnk_00;
+struct ModelSlot {
+    /* 0 */ s16 mArchiveIndex;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ char *mUnk_04;
-    /* 8 */ NNSG3dResFileHeader *mUnk_08;
-    /* c */ struct Unk020ca3a8 *mUnk_0c;
+    /* 4 */ char *mModelName;
+    /* 8 */ NNSG3dResFileHeader *mResFile;
+    /* c */ struct Unk020ca3a8 *mModelRes;
 };
 
-struct Unk020c8b58C {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ struct ItemObject *mUnk_08;
+struct ModelObjectSlot {
+    /* 0 */ u16 mItemId;
+    /* 2 */ s16 mModelIndex;
+    /* 4 */ s32 mObjectSize;
+    /* 8 */ struct ItemObject *mObject;
 };
 
 struct ItemManager {
-    /* 00 */ s32 mUnk_00[1];
+    /* 00 */ s32 mRandomSeed[1];
     /* 04 */ struct ItemObject *mItems[7];
     /* 20 */ s16 mItemCount;
-    /* 22 */ s16 mUnk_22;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ struct Unk02159e0c *mUnk_28;
-    /* 2c */ s16 mUnk_2c;
+    /* 22 */ s16 mLoadKind;
+    /* 24 */ s32 mFreeItemsRequested;
+    /* 28 */ struct ModelLoader *mLoader;
+    /* 2c */ s16 mLoadStatus;
     /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ void (*mUnk_30)(struct Unk02159e0c *);
-    /* 34 */ void (*mUnk_34)(struct Unk02159e0c *);
+    /* 30 */ void (*mUnk_30)(struct ModelLoader *);
+    /* 34 */ void (*mUnk_34)(struct ModelLoader *);
 };
 
-struct Unk02159e0c {
-    /* 000 */ s16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ struct GroupNode mUnk_04;
-    /* 028 */ void *mUnk_28;
+struct ModelLoader {
+    /* 000 */ s16 mState;
+    /* 002 */ u16 mFlags;
+    /* 004 */ struct GroupNode mNode;
+    /* 028 */ void *mHeap;
     /* 02c */ void (*mUnk_2c)();
     /* 030 */ u8 pad_30[0x2];
-    /* 032 */ s16 mUnk_32;
-    /* 034 */ s16 mUnk_34;
-    /* 036 */ s16 mUnk_36;
-    /* 038 */ struct Unk020c8b58 mUnk_38[4];
-    /* 168 */ struct Unk020c8b58B mUnk_168[4];
-    /* 1a8 */ struct Unk020c8b58C mUnk_1a8[16];
-    /* 268 */ s32 mUnk_268;
-    /* 26c */ s32 mUnk_26c;
-    /* 270 */ s32 mUnk_270;
-    /* 274 */ s32 mUnk_274;
+    /* 032 */ s16 mArchiveCount;
+    /* 034 */ s16 mModelCount;
+    /* 036 */ s16 mObjectCount;
+    /* 038 */ struct ModelArchiveSlot mArchives[4];
+    /* 168 */ struct ModelSlot mModels[4];
+    /* 1a8 */ struct ModelObjectSlot mObjects[16];
+    /* 268 */ s32 mTexVramKey;
+    /* 26c */ s32 mTexUsedSize;
+    /* 270 */ s32 mPlttVramKey;
+    /* 274 */ s32 mPlttUsedSize;
 };
 
 extern struct ItemManager *gItemManager;

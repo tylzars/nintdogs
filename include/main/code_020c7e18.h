@@ -8,7 +8,7 @@
 struct DogObject;
 struct Unk020c7c48W;
 struct DogAnmBuffer;
-struct Unk02159e0c;
+struct ModelLoader;
 
 struct DogAnmBuffer {
     /* 0000 */ s16 mBufferCount;

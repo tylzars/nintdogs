@@ -53,7 +53,7 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
     void *nceData;
-    struct Unk02085ce8 *labelLayout;
+    struct LabelLayout *labelLayout;
     NNSG2dBinaryFileHeader *palette;
 
     scene->mUnk_08 = 0;

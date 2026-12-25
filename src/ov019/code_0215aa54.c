@@ -223,11 +223,11 @@ void InitTestRoom(void) {
     void *heap;
     struct DisplaySettings *display;
     struct TestRoomWork *work;
-    struct Unk020068b4Z fillParams;
+    struct DebugMonitorParams fillParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    fillParams.mUnk_00 = 0xff;
+    fillParams.mGroupId = 0xff;
     fillParams.mUnk_02 = 0;
     CreateDebugMonitor(heap, &fillParams);
     NopInitDebugMonitorCallbacks(heap, 4);

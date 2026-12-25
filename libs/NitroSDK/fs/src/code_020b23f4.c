@@ -115,7 +115,7 @@ void HoldItemAheadOfCamera(struct ItemObject *item) {
     control = GetFieldControl(0);
     GetPosAheadOfCamera(item, &item->mMotion.mPos, distance);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
-    if (gItemManager->mUnk_24 != 0) {
+    if (gItemManager->mFreeItemsRequested != 0) {
         RequestItemFree(item);
         return;
     }
@@ -132,7 +132,7 @@ void HoldItemAheadAtDistance(struct ItemObject *item, s32 distance) {
     control = GetFieldControl(0);
     GetPosAheadOfCamera(item, &item->mMotion.mPos, distance);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
-    if (gItemManager->mUnk_24 != 0) {
+    if (gItemManager->mFreeItemsRequested != 0) {
         RequestItemFree(item);
         return;
     }
@@ -164,7 +164,7 @@ void DragOrThrowItemAtDistance(struct ItemObject *item, s32 swipeXScale, s32 swi
     GetPosAheadOfCamera(item, &holdPos, distance);
     GetTouchPointFacingCamera(control, &item->mMotion.mPos, &holdPos);
     GetCameraFacingMtx(item, &item->mMotion.mRotation);
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
         return;
     }
     SetDragVelocity(control, &item->mMotion.mPos, swipeXScale, swipeYScale, aheadScale, &item->mMotion);

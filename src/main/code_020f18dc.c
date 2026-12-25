@@ -306,52 +306,52 @@ void ClearTextBoxByKey(s32 layer, s32 key) {
     FillObjTextBox(boxIndex, 0);
 }
 
-static inline void PrepareTextBoxPrint(s32 layer, s32 key, struct Unk02085ce8B *label, struct TextBox **outBoxes,
+static inline void PrepareTextBoxPrint(s32 layer, s32 key, struct LayoutLabel *label, struct TextBox **outBoxes,
                                        struct TextAnchor *alignX, struct TextAnchor *alignY) {
     alignX->mPosition = 0;
     *outBoxes = &gTextBoxPool->mBoxes;
-    alignX->mBlockAlign = label->mUnk_00_c;
-    alignX->mLineAlign = label->mUnk_00_e;
+    alignX->mBlockAlign = label->mBlockAlignX;
+    alignX->mLineAlign = label->mLineAlignX;
     alignY->mPosition = 0;
-    alignY->mBlockAlign = label->mUnk_02_c;
-    alignY->mLineAlign = label->mUnk_02_e;
-    SetObjTextBoxPalette(layer, FindObjTextBox(layer, key), label->mUnk_06_8);
+    alignY->mBlockAlign = label->mBlockAlignY;
+    alignY->mLineAlign = label->mLineAlignY;
+    SetObjTextBoxPalette(layer, FindObjTextBox(layer, key), label->mPalette);
 }
 
-void PrintTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text) {
-    struct Unk02085ce8B *label;
+void PrintTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, void *text) {
+    struct LayoutLabel *label;
     struct TextAnchor alignX;
     struct TextAnchor alignY;
     struct TextBox *box;
 
     label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
-    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, -1,
-                    0);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
+                    -1, -1, 0);
 }
 
-void PrintTextBoxFixedPitch(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text,
+void PrintTextBoxFixedPitch(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, void *text,
                             s32 pitch) {
-    struct Unk02085ce8B *label;
+    struct LayoutLabel *label;
     struct TextAnchor alignX;
     struct TextAnchor alignY;
     struct TextBox *box;
 
     label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
-    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, pitch,
-                    0);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
+                    -1, pitch, 0);
 }
 
-void PrintTextBoxMessage(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex,
+void PrintTextBoxMessage(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex,
                          struct Unk020cb9f8 *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32)) {
-    struct Unk02085ce8B *label;
+    struct LayoutLabel *label;
     struct TextAnchor alignX;
     struct TextAnchor alignY;
     struct TextBox *box;
 
     label = GetLayoutLabel(labelLayout, labelIndex);
     PrepareTextBoxPrint(layer, boxKey, label, &box, &alignX, &alignY);
-    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05,
-                    GetMessageTextById(messages, messageId, args), label->mUnk_06, -1, -1, insertFunc);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing,
+                    GetMessageTextById(messages, messageId, args), label->mColor, -1, -1, insertFunc);
 }

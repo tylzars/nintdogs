@@ -667,7 +667,7 @@ void ReleaseField(void) {
     ClearDayColorsPointer();
     ClearVramTransferQueuePointer();
     ClearDebugMonitorPointer();
-    func_02003498();
+    ClearFieldHeapCopyPointer();
     setup = gFieldSetup;
     data_02159e74 = NULL;
     if (setup->mUnk_02 == 0xffff) {
@@ -709,7 +709,7 @@ s32 LoadField(void *args) {
     s32 activity;
     s32 slotValue;
     s32 eventKind;
-    struct Unk020068b4Z groupInfo;
+    struct DebugMonitorParams groupInfo;
     struct ItemKey item;
 
     heap = GetHeap(GetCurrentHeapCall());
@@ -717,7 +717,7 @@ s32 LoadField(void *args) {
     if (overlayEntry != 0xffff) {
         LoadOverlayEntry(overlayEntry);
     }
-    groupInfo.mUnk_00 = 8;
+    groupInfo.mGroupId = 8;
     groupInfo.mUnk_02 = 0;
     CreateDebugMonitor(heap, &groupInfo);
     NopInitDebugMonitorCallbacks(heap, 0x12);
@@ -957,7 +957,7 @@ s32 LoadField(void *args) {
         bathSetup = gFieldSetup;
         SetupBathForDog(bathSetup->mUnk_0e, bathSetup->mUnk_10);
     }
-    func_020034ac(heap);
+    SetFieldHeapCopy(heap);
     if ((gFieldSetup->mUnk_00 & 0x8000) == 0) {
         StartMicListening();
     }

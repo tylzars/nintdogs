@@ -167,12 +167,12 @@ s32 RunScanStopScreen(void) {
     s32 running;
     NNSFndHeapHandle heap;
     struct DisplaySettings *object;
-    struct Unk020068b4Z config;
+    struct DebugMonitorParams config;
     struct DisplaySettingsDesc setup;
 
     running = 1;
     heap = GetHeap(GetCurrentHeapCall());
-    config.mUnk_00 = 0xff;
+    config.mGroupId = 0xff;
     config.mUnk_02 = 0;
     CreateDebugMonitor(heap, &config);
     NopInitDebugMonitorCallbacks(heap, 4);

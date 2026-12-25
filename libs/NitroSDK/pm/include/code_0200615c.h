@@ -26,25 +26,25 @@ s32 ReadKeyBitsFromStream(void);
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
 
-struct Unk020068b4Z;
+struct DebugMonitorParams;
 struct OamEntry;
 struct Unk02006cb4;
-struct Unk02007344;
-struct Unk02073a6cB;
+struct SizedTextCanvas;
+struct TaggedPart;
 struct Unk0214cf5cB;
 struct Unk0214d628B;
-struct Unk0214d630;
+struct HeapGroupTag;
 struct Unk0214d670;
-struct Unk0214d750B;
+struct ClockAndTouch;
 
-struct Unk020068b4Z {
-    /* 0 */ u16 mUnk_00;
+struct DebugMonitorParams {
+    /* 0 */ u16 mGroupId;
     /* 2 */ u16 mUnk_02;
 };
 
 struct OamEntry {
     union {
-        /* 0 */ u32 mUnk_00B;
+        /* 0 */ u32 mAttr01;
         struct {
             /* 0 */ u16 mUnk_00;
             /* 2 */ u16 mUnk_02;
@@ -57,27 +57,27 @@ struct OamEntry {
         };
     };
     /* 4 */ u16 mCharAttr;
-    /* 6 */ u16 mUnk_06;
+    /* 6 */ u16 mAffineParam;
 };
 
-struct Unk02007344 {
-    /* 00 */ struct TextCanvas mUnk_00;
-    /* 10 */ u32 mUnk_10;
+struct SizedTextCanvas {
+    /* 00 */ struct TextCanvas mCanvas;
+    /* 10 */ u32 mCharSize;
 };
 
-struct Unk02073a6cB {
-    /* 0 */ NNSG2dBinaryBlockHeader mUnk_00;
-    /* 8 */ struct Unk0214cf5cB mUnk_08;
+struct TaggedPart {
+    /* 0 */ NNSG2dBinaryBlockHeader mHeader;
+    /* 8 */ struct Unk0214cf5cB mData;
 };
 
-struct Unk0214d630 {
-    /* 0 */ void *mUnk_00;
-    /* 4 */ u16 mUnk_04;
+struct HeapGroupTag {
+    /* 0 */ void *mName;
+    /* 4 */ u16 mGroupId;
     /* 6 */ u16 mUnk_06;
 };
 
 struct Unk0214d670 {
-    /* 00 */ void *mUnk_00;
+    /* 00 */ void *mName;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
@@ -89,20 +89,20 @@ struct Unk0214d670 {
     /* 1c */ s32 mUnk_1c;
 };
 
-struct Unk0214d750B {
-    /* 00 */ struct RTCDate mUnk_00;
-    /* 10 */ struct RTCTime mUnk_10;
-    /* 1c */ struct RTCDate mUnk_1c;
-    /* 2c */ struct RTCTime mUnk_2c;
+struct ClockAndTouch {
+    /* 00 */ struct RTCDate mReadDate;
+    /* 10 */ struct RTCTime mReadTime;
+    /* 1c */ struct RTCDate mDate;
+    /* 2c */ struct RTCTime mTime;
     /* 38 */ s32 mUnk_38;
-    /* 3c */ TPData mUnk_3c;
+    /* 3c */ TPData mTouch;
 };
 
 extern void (*const gLoadBgCharFunctions[])(void *, s32, u32);
 extern u8 gDefaultHeapTagName[];
 extern u8 gNoneTagName[];
 extern NNSFndHeapHandle gTaggedHeap;
-extern struct Unk0214d630 gHeapGroupTags[];
-extern struct Unk0214d670 data_0214d670[];
-extern struct Unk0214d750B *gClockAndTouch;
+extern struct HeapGroupTag gHeapGroupTags[];
+extern struct Unk0214d670 gNoneTagTable[];
+extern struct ClockAndTouch *gClockAndTouch;
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);

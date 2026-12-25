@@ -307,7 +307,7 @@ void PrintDogSelectText(void) {
     Unk02085d14 *nceData;
     struct CellLayout *cellLayout;
     s16 i;
-    struct Unk02085ce8 *labelLayout;
+    struct LabelLayout *labelLayout;
     s32 charNo;
     s32 textSlot;
     void *dogName;

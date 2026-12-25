@@ -84,11 +84,11 @@ void InitShopScreen(s32 shopKind) {
     Vec3 *direction;
     struct View3d *sceneAgain;
     struct DualOamBuffers *oam;
-    struct Unk020068b4Z heapGroup;
+    struct DebugMonitorParams heapGroup;
     struct View3dParams sceneParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mGroupId = 0xff;
     heapGroup.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapGroup);
     NopInitDebugMonitorCallbacks(heap, 4);

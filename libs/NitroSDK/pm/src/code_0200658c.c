@@ -55,9 +55,9 @@ u8 gNoneTagName[] = "NONE    ";
 struct EaseFunctions gEaseFunctions = {EaseLinear, EaseSineIn,    EaseSineOut,        EaseSquare,   EaseSquareRoot,
                                        EaseCube,   EaseSineInOut, EaseSineInOutByCos, EaseCubeOutIn};
 u8 gDefaultHeapTagName[] = "UNKNOWN ";
-struct Unk0214d630 gHeapGroupTags[HEAP_GROUP_TAG_COUNT];
+struct HeapGroupTag gHeapGroupTags[HEAP_GROUP_TAG_COUNT];
 NNSFndHeapHandle gTaggedHeap;
-struct Unk0214d670 data_0214d670[7];
+struct Unk0214d670 gNoneTagTable[7];
 
 struct TouchState gTouchState;
 
@@ -201,7 +201,7 @@ void AddOamBufferEntry(struct Unk02006cb4 *buffer, struct OamEntry *source) {
     }
     entries = buffer->mUnk_04;
     entry = &entries[used];
-    entry->mUnk_00B = source->mUnk_00B;
+    entry->mAttr01 = source->mAttr01;
     entry->mCharAttr = source->mCharAttr;
     buffer->mUnk_02++;
 }
@@ -218,7 +218,7 @@ void AddOamBufferCell(struct Unk02006cb4 *buffer, void *cell, s32 *mtx, void *tr
 NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file) {
     NNSG2dCellDataBank *bank;
 
-    bank = (NNSG2dCellDataBank *) &((struct Unk02073a6cB *) FindPartByTag(file, 0x4345424b))->mUnk_08;
+    bank = (NNSG2dCellDataBank *) &((struct TaggedPart *) FindPartByTag(file, 0x4345424b))->mData;
     if ((bank->mPCellDataArrayHead & 0xf000000) == 0) {
         NNS_G2dUnpackNCE(bank);
     }
@@ -228,7 +228,7 @@ NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file) {
 struct Unk0214cf5cB *LoadNcgrData(NNSG2dBinaryFileHeader *file) {
     struct Unk0214cf5cB *charData;
 
-    charData = &((struct Unk02073a6cB *) FindPartByTag(file, 0x43484152))->mUnk_08;
+    charData = &((struct TaggedPart *) FindPartByTag(file, 0x43484152))->mData;
     if (((s32) charData->mUnk_14 & 0xf000000) == 0) {
         NNS_G2dUnpackBGNCG(charData);
     }
@@ -238,7 +238,7 @@ struct Unk0214cf5cB *LoadNcgrData(NNSG2dBinaryFileHeader *file) {
 NNSG2dPaletteData *LoadNclrData(NNSG2dBinaryFileHeader *file) {
     NNSG2dPaletteData *paletteData;
 
-    paletteData = (NNSG2dPaletteData *) &((struct Unk02073a6cB *) FindPartByTag(file, 0x504c5454))->mUnk_08;
+    paletteData = (NNSG2dPaletteData *) &((struct TaggedPart *) FindPartByTag(file, 0x504c5454))->mData;
     if (((s32) paletteData->mRawData & 0xf000000) == 0) {
         NNS_G2dUnpackNCL(paletteData);
     }
@@ -278,33 +278,33 @@ void InitHeapGroupTags(void *heap) {
 
     gTaggedHeap = heap;
     for (index = 0; index < HEAP_GROUP_TAG_COUNT; index++) {
-        gHeapGroupTags[index].mUnk_00 = gDefaultHeapTagName;
-        gHeapGroupTags[index].mUnk_04 = 0xff;
+        gHeapGroupTags[index].mName = gDefaultHeapTagName;
+        gHeapGroupTags[index].mGroupId = 0xff;
         gHeapGroupTags[index].mUnk_06 = 0;
     }
     for (index = 0; index < 7; index++) {
-        data_0214d670[index].mUnk_00 = gNoneTagName;
-        data_0214d670[index].mUnk_04 = 0;
-        data_0214d670[index].mUnk_08 = 0;
-        data_0214d670[index].mUnk_0c = 0;
-        data_0214d670[index].mUnk_10 = 0;
-        data_0214d670[index].mUnk_14 = 0;
-        data_0214d670[index].mUnk_18 = 0;
-        data_0214d670[index].mUnk_1c = 0;
+        gNoneTagTable[index].mName = gNoneTagName;
+        gNoneTagTable[index].mUnk_04 = 0;
+        gNoneTagTable[index].mUnk_08 = 0;
+        gNoneTagTable[index].mUnk_0c = 0;
+        gNoneTagTable[index].mUnk_10 = 0;
+        gNoneTagTable[index].mUnk_14 = 0;
+        gNoneTagTable[index].mUnk_18 = 0;
+        gNoneTagTable[index].mUnk_1c = 0;
     }
 }
 
-struct Unk0214d628B *CreateDebugMonitor(void *heap, struct Unk020068b4Z *params) {
+struct Unk0214d628B *CreateDebugMonitor(void *heap, struct DebugMonitorParams *params) {
     u16 prevGroupId;
     struct Unk0214d628B *monitor;
-    struct Unk020068b4Z defaultParams;
+    struct DebugMonitorParams defaultParams;
 
     if (!params) {
         params = &defaultParams;
-        defaultParams.mUnk_00 = 0;
+        defaultParams.mGroupId = 0;
         defaultParams.mUnk_02 = 0;
     }
-    prevGroupId = NNS_FndSetGroupIDForExpHeap(heap, params->mUnk_00);
+    prevGroupId = NNS_FndSetGroupIDForExpHeap(heap, params->mGroupId);
     monitor = HeapAlloc(heap, sizeof(struct Unk0214d628B));
     monitor->mUnk_00 = 2;
     monitor->mUnk_04 = 0;
@@ -360,7 +360,7 @@ void MeasureHeapUsage(void) {
     GetArena4Heap(call);
     GetHeapFreeSize(heap);
     for (index = 0; index < HEAP_GROUP_TAG_COUNT; index++) {
-        GetHeapGroupSize(gTaggedHeap, gHeapGroupTags[index].mUnk_04);
+        GetHeapGroupSize(gTaggedHeap, gHeapGroupTags[index].mGroupId);
     }
     for (index = 0; index < gDebugMonitor->mUnk_10; index++) {
         GetHeapGroupSize(heap, gDebugMonitor->mUnk_30[index].mUnk_04);

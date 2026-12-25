@@ -130,7 +130,7 @@ void FinishDsHoldRound(void) {
 void AdvanceDsPoint(struct DsPointScreen *screen) {
     struct DsPointText *text;
     s32 frames;
-    struct Unk02085ce8 *font;
+    struct LabelLayout *font;
     s32 timer;
     s32 remaining;
 

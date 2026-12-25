@@ -65,7 +65,7 @@ BOOL IsBubblePresent(struct ItemObject *item) {
     return v1->mPresent > 0;
 }
 
-void CreateBubbleItems(struct Unk02159e0c *list) {
+void CreateBubbleItems(struct ModelLoader *list) {
     s16 i;
     s32 count;
     s32 unused;
@@ -75,15 +75,15 @@ void CreateBubbleItems(struct Unk02159e0c *list) {
     count = GetItemObjectCount(0x45);
     unused = 0;
     for (i = 0; i < count; i++) {
-        item = list->mUnk_1a8[i].mUnk_08;
+        item = list->mObjects[i].mObject;
         item->mStatus.mUnk_10 = 0;
-        InitBubbleItem(item, list->mUnk_28);
+        InitBubbleItem(item, list->mHeap);
         if (i == 0) {
             SetModelPolygonId(&item->mModelObject, 0xa);
             item->mShadow = NULL;
             item->mStatus.mReactionOverride = 0;
         } else {
-            shadow = (&list->mUnk_1a8[count] - 1)[(u32) i].mUnk_08;
+            shadow = (&list->mObjects[count] - 1)[(u32) i].mObject;
             SetItemShadow(item, shadow);
             NNS_G3dMdlSetMdlAlpha(shadow->mModelObject.mModel->mUnk_04.mResMdl, 0, 8);
             SetModelAlpha(&shadow->mModelObject, 8);
@@ -92,7 +92,7 @@ void CreateBubbleItems(struct Unk02159e0c *list) {
     }
 }
 
-void LoadBubbleModels(struct Unk02159e0c *list) {
+void LoadBubbleModels(struct ModelLoader *list) {
     s32 count;
     s32 bubbleCount;
 
@@ -349,8 +349,8 @@ static inline u16 NextBubbleRandom(void) {
     u32 seed;
 
     random = gItemManager;
-    seed = random->mUnk_00[0] * 0x10dcd + 1;
-    random->mUnk_00[0] = seed;
+    seed = random->mRandomSeed[0] * 0x10dcd + 1;
+    random->mRandomSeed[0] = seed;
     return seed & 0xfff;
 }
 

@@ -388,7 +388,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
     void *dog;
     struct DogSaveData *dogData;
     struct Trick *trick;
-    struct Unk0214d750B *saveData;
+    struct ClockAndTouch *saveData;
     s32 dogIndex;
     u16 slot;
     u16 i;
@@ -419,7 +419,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                     trick = &dogData->mTricks[control->mUnk_114];
                     SetTrickName(trick, GetKeyboardText());
                     saveData = gClockAndTouch;
-                    AddTrickLesson(dogData, &saveData->mUnk_1c, &saveData->mUnk_2c);
+                    AddTrickLesson(dogData, &saveData->mDate, &saveData->mTime);
                     SetDogSavePending(dog);
                     return;
                 case 1:

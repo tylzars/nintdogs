@@ -95,12 +95,12 @@ void InitRelayScreen(void) {
     Vec3 *position;
     Vec3 *direction;
     struct Unk02006cb4 *oam;
-    struct Unk020068b4Z heapGroup;
+    struct DebugMonitorParams heapGroup;
     volatile u32 fill;
     struct View3dParams sceneParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mGroupId = 0xff;
     heapGroup.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapGroup);
     NopInitDebugMonitorCallbacks(heap, 4);

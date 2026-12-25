@@ -263,7 +263,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                 ResetKeepButtons();
                 Request2DItemScene();
             }
-            gItemManager->mUnk_24 = 0;
+            gItemManager->mFreeItemsRequested = 0;
             break;
         case 3:
             reg_GX_POWCNT |= 0x8000;

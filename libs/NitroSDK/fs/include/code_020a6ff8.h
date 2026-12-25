@@ -5,10 +5,10 @@
 #include "code_02007de4.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk02159e0c;
+struct ModelLoader;
 struct ItemObject;
 struct DogObject;
-void InitShadowedItems(struct Unk02159e0c *loader, void (*init)());
+void InitShadowedItems(struct ModelLoader *loader, void (*init)());
 void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow);
 void UpdateItem(struct ItemObject *item);
 void DrawItem(struct ItemObject *item);
@@ -23,4 +23,4 @@ BOOL IsItemUpright(struct DogObject *dog, struct ItemObject *item);
 s32 GetPassedItemScaleMask(void *dog, struct ItemObject *item);
 BOOL IsItemReleasedAtOnce(s32 kind);
 s32 CallItemDebugCallback(struct ItemObject *item, s32 row);
-void SetItemLoadCallbacks(void (*queueModels)(struct Unk02159e0c *), void (*initItems)());
+void SetItemLoadCallbacks(void (*queueModels)(struct ModelLoader *), void (*initItems)());

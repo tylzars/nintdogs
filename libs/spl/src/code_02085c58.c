@@ -1,12 +1,12 @@
 #include "code_02085c58.h"
 #include "code_020142a4.h"
 
-struct Unk02085ce8B *GetLayoutLabel(struct Unk02085ce8 *layout, s32 index) {
-    struct Unk02085ce8B *labels;
+struct LayoutLabel *GetLayoutLabel(struct LabelLayout *layout, s32 index) {
+    struct LayoutLabel *labels;
     s32 count;
 
-    labels = &layout->mUnk_08;
-    count = layout->mUnk_06;
+    labels = &layout->mLabels;
+    count = layout->mLabelCount;
     if (index < 0 || index >= count) {
         return NULL;
     }

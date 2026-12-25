@@ -153,7 +153,7 @@ Unk02085d14 *GetLayerNceData(s32 layer) {
     return gConsole->mLayers[layer].mImages;
 }
 
-struct Unk02085ce8 *GetLayerLabelLayout(s32 layer) {
+struct LabelLayout *GetLayerLabelLayout(s32 layer) {
     return gConsole->mLayers[layer].mLabelLayout;
 }
 

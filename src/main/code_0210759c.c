@@ -79,7 +79,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     s32 v9;
     Unk02085d14 *v7;
     struct CellLayout *v8;
-    struct Unk02085ce8 *v10;
+    struct LabelLayout *v10;
     s32 v14;
     s32 v15;
     void *v18;

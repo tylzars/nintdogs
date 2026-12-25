@@ -8,8 +8,8 @@ struct DogFrontLegLengths;
 struct Unk01ffada4_109;
 
 struct DogFrontLegLengths {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+    /* 0 */ s32 mUpperLength;
+    /* 4 */ s32 mLowerLength;
 };
 
 extern struct DogFrontLegLengths data_02139b98[2];
@@ -47,34 +47,34 @@ struct NsbcaAnim;
 struct ItemObject;
 struct DogSaveData;
 
-struct Unk01ffb34cF {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s8 mUnk_04;
-    /* 5 */ s8 mUnk_05;
+struct DogLayerAnim {
+    /* 0 */ u16 mDataId;
+    /* 2 */ s16 mBlendFrameCount;
+    /* 4 */ s8 mSpeed;
+    /* 5 */ s8 mStartMode;
 };
 
-struct Unk01ffb34cG {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct DogAimBlendRate {
+    /* 0 */ s32 mBlendLimit;
+    /* 4 */ s32 mBlendPerFrame;
+    /* 8 */ s32 mFirstBlendPerFrame;
 };
 
-struct Unk01ffb34cI {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
-    /* 3 */ s8 mUnk_03;
+struct DogWinkAnim {
+    /* 0 */ u16 mFileIndex;
+    /* 2 */ s8 mSpeed;
+    /* 3 */ s8 mPlayMode;
 };
 
 extern void (*data_0213a1a4[])();
-extern struct Unk01ffb34cG data_02139f0c[];
+extern struct DogAimBlendRate data_02139f0c[];
 extern void (*data_02139ea8[])(struct DogObject *);
-extern struct Unk01ffb34cI data_02139d50[8];
+extern struct DogWinkAnim data_02139d50[8];
 extern s16 data_02139afc[];
-extern struct Unk01ffb34cF *data_02139b68[];
-extern struct Unk01ffb34cF data_02139f84[];
-extern struct Unk01ffb34cF gDogMouthAnims[];
-extern struct Unk01ffb34cF data_0213a7d0[];
+extern struct DogLayerAnim *data_02139b68[];
+extern struct DogLayerAnim data_02139f84[];
+extern struct DogLayerAnim gDogMouthAnims[];
+extern struct DogLayerAnim data_0213a7d0[];
 extern s16 data_02139aa8[];
 extern s16 gDogSoundAnimLayers[];
 
@@ -961,7 +961,7 @@ void func_ov006_0215c6ec(struct DogObject *a0);
 void UpdateDogState1261(struct DogObject *dog);
 void UpdateDogState1262(struct DogObject *dog);
 void UpdateDogState1263(struct DogObject *dog);
-extern s32 data_02139d70[];
+extern s32 gDogPoseSubPoses[];
 
 extern s16 gDogLayerAnimSlots[];
 extern s16 data_02139c70[][2];

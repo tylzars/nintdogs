@@ -352,8 +352,8 @@ static inline u16 StepItemRandom_inline(void) {
     s32 seed;
 
     manager = gItemManager;
-    seed = manager->mUnk_00[0] * 0x10dcd + 1;
-    manager->mUnk_00[0] = seed;
+    seed = manager->mRandomSeed[0] * 0x10dcd + 1;
+    manager->mRandomSeed[0] = seed;
     return seed;
 }
 

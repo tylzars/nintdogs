@@ -445,12 +445,12 @@ s32 CallItemDebugCallback(struct ItemObject *item, s32 row) {
     return row;
 }
 
-void SetItemLoadCallbacks(void (*queueModels)(struct Unk02159e0c *), void (*initItems)()) {
+void SetItemLoadCallbacks(void (*queueModels)(struct ModelLoader *), void (*initItems)()) {
     gItemManager->mUnk_30 = queueModels;
     gItemManager->mUnk_34 = initItems;
 }
 
-void InitShadowedItems(struct Unk02159e0c *loader, void (*init)()) {
+void InitShadowedItems(struct ModelLoader *loader, void (*init)()) {
     void (*initItem)();
     s16 i;
     s32 count;
@@ -458,7 +458,7 @@ void InitShadowedItems(struct Unk02159e0c *loader, void (*init)()) {
     struct ItemObject *item;
 
     initItem = init;
-    switch (gItemManager->mUnk_22) {
+    switch (gItemManager->mLoadKind) {
         case 0x45:
             count = 7;
             break;
@@ -467,13 +467,13 @@ void InitShadowedItems(struct Unk02159e0c *loader, void (*init)()) {
             break;
     }
     shadowStart = 0;
-    while (loader->mUnk_1a8[shadowStart].mUnk_00 != 0x5e) {
+    while (loader->mObjects[shadowStart].mItemId != 0x5e) {
         shadowStart++;
     }
     for (i = 0; i < count; i++) {
-        item = loader->mUnk_1a8[i].mUnk_08;
-        initItem(item, loader->mUnk_28);
-        SetItemShadow(item, loader->mUnk_1a8[shadowStart + i].mUnk_08);
+        item = loader->mObjects[i].mObject;
+        initItem(item, loader->mHeap);
+        SetItemShadow(item, loader->mObjects[shadowStart + i].mObject);
         item->mStatus.mUnk_10 = 0;
         item->mItemIndex = gItemManager->mItemCount;
         gItemManager->mItems[gItemManager->mItemCount] = item;

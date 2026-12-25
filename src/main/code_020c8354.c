@@ -41,13 +41,13 @@
 
 char *gItemArcMountNames[4] = {"IF0", "IF1", "IF2", "IF3"};
 
-void AllocModelLoaderVram(struct Unk02159e0c *loader) {
-    loader->mUnk_268 = NNS_GfdDefaultFuncAllocTexVram(0x5000, 0, 0);
-    loader->mUnk_270 = NNS_GfdDefaultFuncAllocPlttVram(0xc00, 0, 0);
+void AllocModelLoaderVram(struct ModelLoader *loader) {
+    loader->mTexVramKey = NNS_GfdDefaultFuncAllocTexVram(0x5000, 0, 0);
+    loader->mPlttVramKey = NNS_GfdDefaultFuncAllocPlttVram(0xc00, 0, 0);
 }
 
-void AddModelLoaderToView(struct Unk02159e0c *loader, struct DogObject *view) {
-    AddView3dNode(view, &loader->mUnk_04);
+void AddModelLoaderToView(struct ModelLoader *loader, struct DogObject *view) {
+    AddView3dNode(view, &loader->mNode);
 }
 
 static inline u32 PackTexKey(u32 addr, u32 size) {
@@ -63,15 +63,15 @@ static inline u32 GetVramKeyAddr(u32 key) {
 }
 
 // Runs one step of the loader: read archives, bind textures, create objects, release
-void UpdateModelLoader(struct Unk02159e0c *loader) {
+void UpdateModelLoader(struct ModelLoader *loader) {
     s32 allRead;
     s32 anyModel;
     s16 index;
     s16 modelIndex;
     s16 i;
-    struct Unk020c8b58 *archive;
-    struct Unk020c8b58B *modelSlot;
-    struct Unk020c8b58C *object;
+    struct ModelArchiveSlot *archive;
+    struct ModelSlot *modelSlot;
+    struct ModelObjectSlot *object;
     struct Unk020ca3a8 *modelRes;
     NNSG3dResFileHeader *resFile;
     NNSG3dResTex *tex;
@@ -84,16 +84,16 @@ void UpdateModelLoader(struct Unk02159e0c *loader) {
     char path[64];
 
     allRead = 1;
-    switch (loader->mUnk_00) {
+    switch (loader->mState) {
         case 0:
             break;
         case 1:
-            for (index = 0; index < loader->mUnk_32; index++) {
-                archive = &loader->mUnk_38[index];
-                if (IsFileOpen(&archive->mUnk_00) && !IsFileBusy_inline(&archive->mUnk_00)) {
-                    header = (NNSiFndArchiveHeader *) ((u8 *) archive->mUnk_48 + 0x60);
-                    FS_CloseFile(&archive->mUnk_00);
-                    ArchiveLoadFromMemory(archive->mUnk_48, gItemArcMountNames[index], header);
+            for (index = 0; index < loader->mArchiveCount; index++) {
+                archive = &loader->mArchives[index];
+                if (IsFileOpen(&archive->mFile) && !IsFileBusy_inline(&archive->mFile)) {
+                    header = (NNSiFndArchiveHeader *) ((u8 *) archive->mArchive + 0x60);
+                    FS_CloseFile(&archive->mFile);
+                    ArchiveLoadFromMemory(archive->mArchive, gItemArcMountNames[index], header);
                 } else {
                     allRead = 0;
                 }
@@ -102,23 +102,23 @@ void UpdateModelLoader(struct Unk02159e0c *loader) {
                 return;
             }
             anyModel = 0;
-            for (modelIndex = 0; modelIndex < loader->mUnk_34; modelIndex++) {
-                modelSlot = &loader->mUnk_168[modelIndex];
-                if (modelSlot->mUnk_04 != NULL) {
-                    snprintf(path, 0x40, "%s:%s.nsbmd", gItemArcMountNames[(u16) modelSlot->mUnk_00],
-                             modelSlot->mUnk_04);
-                    modelSlot->mUnk_08 = ArchiveFileGetAddress(path);
-                    modelSlot->mUnk_0c = CreateModelRes(loader->mUnk_28, modelSlot->mUnk_08);
-                    AddModelRes(modelSlot->mUnk_0c);
+            for (modelIndex = 0; modelIndex < loader->mModelCount; modelIndex++) {
+                modelSlot = &loader->mModels[modelIndex];
+                if (modelSlot->mModelName != NULL) {
+                    snprintf(path, 0x40, "%s:%s.nsbmd", gItemArcMountNames[(u16) modelSlot->mArchiveIndex],
+                             modelSlot->mModelName);
+                    modelSlot->mResFile = ArchiveFileGetAddress(path);
+                    modelSlot->mModelRes = CreateModelRes(loader->mHeap, modelSlot->mResFile);
+                    AddModelRes(modelSlot->mModelRes);
                     anyModel = 1;
                 } else {
-                    modelSlot->mUnk_0c = NULL;
+                    modelSlot->mModelRes = NULL;
                 }
             }
-            loader->mUnk_00 = 2;
+            loader->mState = 2;
             if (anyModel != 0) {
-                for (index = 0; index < loader->mUnk_34; index++) {
-                    modelRes = loader->mUnk_168[index].mUnk_0c;
+                for (index = 0; index < loader->mModelCount; index++) {
+                    modelRes = loader->mModels[index].mModelRes;
                     if (modelRes == NULL) {
                         continue;
                     }
@@ -128,12 +128,12 @@ void UpdateModelLoader(struct Unk02159e0c *loader) {
                         texSize = NNS_G3dTexGetRequiredSize(tex);
                         NNS_G3dTex4x4GetRequiredSize(tex);
                         plttSize = NNS_G3dPlttGetRequiredSize(tex);
-                        plttKey = PackPlttKey(loader->mUnk_274 + GetVramKeyAddr(loader->mUnk_270), plttSize);
-                        texKey = PackTexKey(loader->mUnk_26c + GetVramKeyAddr(loader->mUnk_268), texSize);
+                        plttKey = PackPlttKey(loader->mPlttUsedSize + GetVramKeyAddr(loader->mPlttVramKey), plttSize);
+                        texKey = PackTexKey(loader->mTexUsedSize + GetVramKeyAddr(loader->mTexVramKey), texSize);
                         NNS_G3dTexSetTexKey(tex, texKey, 0);
                         NNS_G3dPlttSetPlttKey(tex, plttKey);
-                        loader->mUnk_26c += texSize;
-                        loader->mUnk_274 += plttSize;
+                        loader->mTexUsedSize += texSize;
+                        loader->mPlttUsedSize += plttSize;
                         QueueResTexTransfer(tex);
                         QueueResPlttTransfer(tex);
                     }
@@ -143,19 +143,19 @@ void UpdateModelLoader(struct Unk02159e0c *loader) {
                     }
                 }
             }
-            loader->mUnk_26c = 0;
-            loader->mUnk_274 = 0;
+            loader->mTexUsedSize = 0;
+            loader->mPlttUsedSize = 0;
             break;
         case 2:
-            loader->mUnk_00 = 3;
-            for (i = 0; i < loader->mUnk_36; i++) {
-                object = &loader->mUnk_1a8[i];
-                object->mUnk_08 =
-                    CreateModelObject(loader->mUnk_28, object->mUnk_04, loader->mUnk_168[object->mUnk_02].mUnk_0c);
+            loader->mState = 3;
+            for (i = 0; i < loader->mObjectCount; i++) {
+                object = &loader->mObjects[i];
+                object->mObject = CreateModelObject(loader->mHeap, object->mObjectSize,
+                                                    loader->mModels[object->mModelIndex].mModelRes);
                 if (loader->mUnk_2c != NULL) {
                     loader->mUnk_2c(loader, 0, i);
                 }
-                AddChildNode(&loader->mUnk_04, &object->mUnk_08->mModelObject.mNode);
+                AddChildNode(&loader->mNode, &object->mObject->mModelObject.mNode);
             }
             if (loader->mUnk_2c != NULL) {
                 loader->mUnk_2c(loader, 1, -1);
@@ -164,43 +164,43 @@ void UpdateModelLoader(struct Unk02159e0c *loader) {
         case 3:
             break;
         case 4:
-            loader->mUnk_00 = 0;
-            for (index = 0; index < loader->mUnk_36; index++) {
-                object = &loader->mUnk_1a8[index];
+            loader->mState = 0;
+            for (index = 0; index < loader->mObjectCount; index++) {
+                object = &loader->mObjects[index];
                 if (loader->mUnk_2c != NULL) {
                     loader->mUnk_2c(loader, 2, index);
                 }
-                RemoveChildNode(&loader->mUnk_04, &object->mUnk_08->mModelObject.mNode);
-                object->mUnk_08 = NULL;
+                RemoveChildNode(&loader->mNode, &object->mObject->mModelObject.mNode);
+                object->mObject = NULL;
             }
-            loader->mUnk_36 = 0;
+            loader->mObjectCount = 0;
             if (loader->mUnk_2c != NULL) {
                 loader->mUnk_2c(loader, 3, -1);
             }
-            for (index = 0; index < loader->mUnk_34; index++) {
-                modelSlot = &loader->mUnk_168[index];
-                if (modelSlot->mUnk_0c != NULL) {
-                    RemoveModelRes(modelSlot->mUnk_0c);
+            for (index = 0; index < loader->mModelCount; index++) {
+                modelSlot = &loader->mModels[index];
+                if (modelSlot->mModelRes != NULL) {
+                    RemoveModelRes(modelSlot->mModelRes);
                 }
             }
-            loader->mUnk_34 = 0;
-            for (index = 0; index < loader->mUnk_32; index++) {
-                archive = &loader->mUnk_38[index];
-                ArchiveUnload(archive->mUnk_48);
-                archive->mUnk_48 = NULL;
+            loader->mModelCount = 0;
+            for (index = 0; index < loader->mArchiveCount; index++) {
+                archive = &loader->mArchives[index];
+                ArchiveUnload(archive->mArchive);
+                archive->mArchive = NULL;
             }
-            loader->mUnk_32 = 0;
-            NNS_FndFreeByStateToFrmHeap(loader->mUnk_28, 0x49464348);
-            NNS_FndRecordStateForFrmHeap(loader->mUnk_28, 0x49464348);
+            loader->mArchiveCount = 0;
+            NNS_FndFreeByStateToFrmHeap(loader->mHeap, 0x49464348);
+            NNS_FndRecordStateForFrmHeap(loader->mHeap, 0x49464348);
             break;
     }
 }
 
 // Empties the model and object lists ahead of new requests
-void ResetModelRequests(struct Unk02159e0c *loader) {
-    loader->mUnk_34 = 0;
-    loader->mUnk_36 = 0;
-    loader->mUnk_02 |= 2;
+void ResetModelRequests(struct ModelLoader *loader) {
+    loader->mModelCount = 0;
+    loader->mObjectCount = 0;
+    loader->mFlags |= 2;
 }
 
 static inline void BuildItemArcPath(char *path, s32 prefix, s32 usesPrefix, const char *arcName) {
@@ -212,82 +212,82 @@ static inline void BuildItemArcPath(char *path, s32 prefix, s32 usesPrefix, cons
 }
 
 // Adds an item model and its objects; TRUE when a new archive read starts
-BOOL AddItemModelRequest(struct Unk02159e0c *loader, u16 itemId, s32 objectCount, s32 objectSize) {
+BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount, s32 objectSize) {
     s32 count;
     s32 opened;
     s16 archiveIndex;
     const struct ItemModelName *itemModel;
     const char *arcName;
     s32 slot;
-    struct Unk020c8b58 *archive;
+    struct ModelArchiveSlot *archive;
     s32 fileSize;
     u8 *block;
     s16 modelIndex;
-    struct Unk020c8b58B *modelSlot;
+    struct ModelSlot *modelSlot;
     s16 objectIndex;
-    struct Unk020c8b58C *object;
+    struct ModelObjectSlot *object;
     char path[68];
     enum func_020c83b8_enum { func_020c83b8_enum_0 } noPrefix;
 
     count = itemId;
     itemModel = &data_021304b0[count];
-    count = loader->mUnk_32;
+    count = loader->mArchiveCount;
     opened = 0;
     arcName = itemModel->mArcName;
     slot = -1;
     for (archiveIndex = 0; archiveIndex < count; archiveIndex++) {
-        if (strcmp(loader->mUnk_38[archiveIndex].mUnk_44, arcName) == 0) {
+        if (strcmp(loader->mArchives[archiveIndex].mArcName, arcName) == 0) {
             slot = archiveIndex;
             break;
         }
     }
     if (slot < 0) {
-        loader->mUnk_32++;
-        archive = &loader->mUnk_38[(s16) count];
+        loader->mArchiveCount++;
+        archive = &loader->mArchives[(s16) count];
         slot = count;
-        archive->mUnk_44 = itemModel->mArcName;
+        archive->mArcName = itemModel->mArcName;
         noPrefix = 0;
-        BuildItemArcPath(path, noPrefix, itemModel->mUnk_08, archive->mUnk_44);
-        if (FS_OpenFile(&archive->mUnk_00, path) != 0) {
-            fileSize = archive->mUnk_00.mProp.w.mUnk_08 - archive->mUnk_00.mProp.w.mUnk_04;
-            block = HeapAllocAligned(loader->mUnk_28, ((fileSize + 0xf) & ~0xf) + 0x60, 0x10);
-            FS_ReadFileAsync(&archive->mUnk_00, block + 0x60, fileSize);
-            archive->mUnk_48 = (FSArchive *) block;
+        BuildItemArcPath(path, noPrefix, itemModel->mUnk_08, archive->mArcName);
+        if (FS_OpenFile(&archive->mFile, path) != 0) {
+            fileSize = archive->mFile.mProp.w.mUnk_08 - archive->mFile.mProp.w.mUnk_04;
+            block = HeapAllocAligned(loader->mHeap, ((fileSize + 0xf) & ~0xf) + 0x60, 0x10);
+            FS_ReadFileAsync(&archive->mFile, block + 0x60, fileSize);
+            archive->mArchive = (FSArchive *) block;
             opened = 1;
         }
     }
-    modelIndex = loader->mUnk_34;
-    loader->mUnk_34 = modelIndex + 1;
-    modelSlot = &loader->mUnk_168[modelIndex];
-    modelSlot->mUnk_00 = slot;
-    modelSlot->mUnk_04 = itemModel->mModelName;
-    for (objectIndex = loader->mUnk_36; objectIndex < loader->mUnk_36 + objectCount; objectIndex++) {
-        object = &loader->mUnk_1a8[objectIndex];
-        object->mUnk_00 = itemId;
-        object->mUnk_02 = modelIndex;
-        object->mUnk_04 = objectSize;
-        object->mUnk_08 = NULL;
+    modelIndex = loader->mModelCount;
+    loader->mModelCount = modelIndex + 1;
+    modelSlot = &loader->mModels[modelIndex];
+    modelSlot->mArchiveIndex = slot;
+    modelSlot->mModelName = itemModel->mModelName;
+    for (objectIndex = loader->mObjectCount; objectIndex < loader->mObjectCount + objectCount; objectIndex++) {
+        object = &loader->mObjects[objectIndex];
+        object->mItemId = itemId;
+        object->mModelIndex = modelIndex;
+        object->mObjectSize = objectSize;
+        object->mObject = NULL;
     }
-    loader->mUnk_36 += objectCount;
+    loader->mObjectCount += objectCount;
     return opened;
 }
 
-void StartModelLoad(struct Unk02159e0c *loader) {
-    loader->mUnk_02 &= ~2;
-    loader->mUnk_00 = 1;
+void StartModelLoad(struct ModelLoader *loader) {
+    loader->mFlags &= ~2;
+    loader->mState = 1;
 }
 
-BOOL RequestModelRelease(struct Unk02159e0c *loader) {
+BOOL RequestModelRelease(struct ModelLoader *loader) {
     s32 requested;
 
     requested = 0;
-    if (loader->mUnk_00 == 3) {
+    if (loader->mState == 3) {
         requested = 1;
-        loader->mUnk_00 = 4;
+        loader->mState = 4;
     }
     return requested;
 }
 
-s32 GetModelMountName(struct Unk02159e0c *loader, s32 objectIndex) {
-    return (s32) gItemArcMountNames[loader->mUnk_168[loader->mUnk_1a8[(s16) objectIndex].mUnk_02].mUnk_00];
+s32 GetModelMountName(struct ModelLoader *loader, s32 objectIndex) {
+    return (s32) gItemArcMountNames[loader->mModels[loader->mObjects[(s16) objectIndex].mModelIndex].mArchiveIndex];
 }

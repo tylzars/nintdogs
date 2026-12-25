@@ -366,7 +366,7 @@ void UpdateDraggedWindUpToy(struct ItemObject *item) {
         BlendMtxRotation(&toy->mEaseStartMtx, &toy->mTargetMtx, &item->mMotion.mRotation, ratio);
     } else {
         penFlags = data_02159e94->mUnk_82.mFlags;
-        if ((penFlags & 4) != 0 || gItemManager->mUnk_24 != 0) {
+        if ((penFlags & 4) != 0 || gItemManager->mFreeItemsRequested != 0) {
             RequestItemFree(item);
             return;
         }

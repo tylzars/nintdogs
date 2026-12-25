@@ -78,7 +78,7 @@ static inline s32 IsDateTimeDifferent(struct DateTime *now, struct DateTime *bef
 
 void UpdateConsoleDateTime(void) {
     struct Console *console;
-    struct Unk0214d750B *rtc;
+    struct ClockAndTouch *rtc;
     struct DateTime *previous;
     struct ClockState *dateTime;
     struct RTCDate *date;
@@ -87,8 +87,8 @@ void UpdateConsoleDateTime(void) {
     console = gConsole;
     rtc = gClockAndTouch;
     dateTime = &console->mClock;
-    date = &rtc->mUnk_1c;
-    time = &rtc->mUnk_2c;
+    date = &rtc->mDate;
+    time = &rtc->mTime;
     previous = &dateTime->mPrev;
     dateTime->mNow.mDateHour.mYear = date->mYear + 2000;
     dateTime->mNow.mDateHour.mMonth = date->mMonth;

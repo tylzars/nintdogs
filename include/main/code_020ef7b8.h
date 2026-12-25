@@ -86,7 +86,7 @@ struct ItemListScene {
     /* 1c6c */ struct ItemScrollTable mSavedScroll;
 };
 
-struct Unk02085ce8;
+struct LabelLayout;
 struct ItemScrollTable;
 struct ItemListSceneRequest;
 struct ItemCountText;

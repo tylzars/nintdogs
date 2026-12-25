@@ -213,7 +213,7 @@ void RequestAllDogsRandomTempoAction(void) {
 
     tempo = data_02154350.mUnk_32;
     variant = 7;
-    clock = &gClockAndTouch->mUnk_2c;
+    clock = &gClockAndTouch->mTime;
     if (tempo < -0x28) {
         variant = 1;
     } else if (tempo < 0x28) {

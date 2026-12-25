@@ -117,7 +117,7 @@ void CreateDayColors(void *heap) {
     gDayColors->mUnk_06 = 0;
     gDayColors->mUnk_08 = 0;
     gDayColors->mUnk_0c = NULL;
-    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mUnk_2c.mHour, 1);
+    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, 1);
     SetDebugMonitorCallback(0xd, NopDayColorsCallback);
 }
 
@@ -127,7 +127,7 @@ struct Unk02159ea0B **ClearDayColorsPointer(void) {
 }
 
 void UpdateDayColors(void) {
-    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mUnk_2c.mHour, 0);
+    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, 0);
 }
 
 void NopAgilityCompeTaskCallback(void) {}

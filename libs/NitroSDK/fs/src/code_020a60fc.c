@@ -161,11 +161,11 @@ void ItemLoadCallback(s32 loader, s32 event) {
         case 0:
             break;
         case 1:
-            InitLoadedItems(gItemManager->mUnk_22);
-            gItemManager->mUnk_2c = ITEM_LOAD_DONE;
+            InitLoadedItems(gItemManager->mLoadKind);
+            gItemManager->mLoadStatus = ITEM_LOAD_DONE;
             break;
         case 3:
-            gItemManager->mUnk_2c = ITEM_LOAD_IDLE;
+            gItemManager->mLoadStatus = ITEM_LOAD_IDLE;
             break;
     }
 }
@@ -174,30 +174,30 @@ struct ItemManager *CreateItemManager(s32 *heap) {
     s16 i;
 
     gItemManager = HeapAlloc(heap, sizeof(struct ItemManager));
-    gItemManager->mUnk_00[0] = OS_GetTick();
+    gItemManager->mRandomSeed[0] = OS_GetTick();
     for (i = 0; i < 7; i++) {
         gItemManager->mItems[i] = 0;
     }
     gItemManager->mItemCount = 0;
-    gItemManager->mUnk_22 = -1;
-    gItemManager->mUnk_2c = 0;
-    gItemManager->mUnk_24 = 0;
-    gItemManager->mUnk_28 = CreateModelLoader(heap);
-    gItemManager->mUnk_28->mUnk_2c = ItemLoadCallback;
-    AllocModelLoaderVram(gItemManager->mUnk_28);
+    gItemManager->mLoadKind = -1;
+    gItemManager->mLoadStatus = 0;
+    gItemManager->mFreeItemsRequested = 0;
+    gItemManager->mLoader = CreateModelLoader(heap);
+    gItemManager->mLoader->mUnk_2c = ItemLoadCallback;
+    AllocModelLoaderVram(gItemManager->mLoader);
     SetDebugMonitorCallback(8, PrintItemDebug);
     return gItemManager;
 }
 
 struct ItemManager **ReleaseItemManager(void) {
     ReleaseItems(0);
-    ReleaseModelLoader(gItemManager->mUnk_28);
+    ReleaseModelLoader(gItemManager->mLoader);
     gItemManager = NULL;
     return &gItemManager;
 }
 
 void AddItemsToView3d(struct DogObject *view) {
-    AddModelLoaderToView(gItemManager->mUnk_28, view);
+    AddModelLoaderToView(gItemManager->mLoader, view);
 }
 
 void AddItemToManager(struct ItemObject *item) {
@@ -258,10 +258,10 @@ void ReleaseItems(void) {
         }
     }
     RemoveDogRecentItems();
-    if (RequestModelRelease(gItemManager->mUnk_28) != 0) {
-        gItemManager->mUnk_2c = ITEM_LOAD_UNLOADING;
+    if (RequestModelRelease(gItemManager->mLoader) != 0) {
+        gItemManager->mLoadStatus = ITEM_LOAD_UNLOADING;
     } else {
-        gItemManager->mUnk_2c = ITEM_LOAD_IDLE;
+        gItemManager->mLoadStatus = ITEM_LOAD_IDLE;
     }
     for (j = 0; j < 7; j++) {
         gItemManager->mItems[j] = NULL;
@@ -331,7 +331,7 @@ BOOL IsAnyItemTouchHeld(void) {
 }
 
 void UpdateItemLoader(void) {
-    UpdateModelLoader(gItemManager->mUnk_28);
+    UpdateModelLoader(gItemManager->mLoader);
 }
 
 s32 RunItemDisplayCallbacks(void) {
@@ -368,22 +368,22 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
     struct ItemManager *kindManager;
     s32 newKind;
     struct ItemManager *callbackManager;
-    void (*queueModels)(struct Unk02159e0c *);
+    void (*queueModels)(struct ModelLoader *);
     s16 loadKind;
     u16 objectCount;
     s32 shadowlessIndex;
     u16 modelIndex;
     s32 hasShadow;
-    struct Unk02159e0c *loader;
-    struct Unk02159e0c *plainLoader;
+    struct ModelLoader *loader;
+    struct ModelLoader *plainLoader;
 
     manager = gItemManager;
-    if (manager->mUnk_2c != ITEM_LOAD_IDLE) {
+    if (manager->mLoadStatus != ITEM_LOAD_IDLE) {
         return FALSE;
     }
-    manager->mUnk_22 = kind;
+    manager->mLoadKind = kind;
     kindManager = gItemManager;
-    newKind = kindManager->mUnk_22;
+    newKind = kindManager->mLoadKind;
     switch (newKind) {
         case 0x35:
         case 0x36:
@@ -403,9 +403,9 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
     callbackManager = gItemManager;
     queueModels = callbackManager->mUnk_30;
     if (queueModels != NULL) {
-        queueModels(callbackManager->mUnk_28);
+        queueModels(callbackManager->mLoader);
     } else {
-        loadKind = callbackManager->mUnk_22;
+        loadKind = callbackManager->mLoadKind;
         objectCount = GetItemObjectCount_inline(loadKind);
         shadowlessIndex = loadKind - 0x4f;
         modelIndex = FindItem(0, loadKind)->mUnk_0e;
@@ -439,28 +439,28 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
                 break;
         }
         if (hasShadow != 0) {
-            loader = gItemManager->mUnk_28;
+            loader = gItemManager->mLoader;
             ResetModelRequests(loader);
             AddItemModelRequest(loader, modelIndex, objectCount, 0x218);
             AddItemModelRequest(loader, 0x5e, objectCount, 0x88);
             StartModelLoad(loader);
         } else {
-            plainLoader = gItemManager->mUnk_28;
+            plainLoader = gItemManager->mLoader;
             ResetModelRequests(plainLoader);
             AddItemModelRequest(plainLoader, modelIndex, objectCount, 0x218);
             StartModelLoad(plainLoader);
         }
     }
-    gItemManager->mUnk_2c = ITEM_LOAD_LOADING;
+    gItemManager->mLoadStatus = ITEM_LOAD_LOADING;
     return TRUE;
 }
 
 BOOL IsItemLoaded(void) {
-    return gItemManager->mUnk_2c == ITEM_LOAD_DONE;
+    return gItemManager->mLoadStatus == ITEM_LOAD_DONE;
 }
 
 BOOL IsItemLoadIdle(void) {
-    return gItemManager->mUnk_2c == ITEM_LOAD_IDLE;
+    return gItemManager->mLoadStatus == ITEM_LOAD_IDLE;
 }
 
 // Picks an unused loaded item of the kind, else the one placed longest ago.
@@ -472,7 +472,7 @@ s32 FindItemToPlace(s32 kind) {
     s32 frames;
 
     best = -1;
-    if (gItemManager->mUnk_2c == ITEM_LOAD_DONE) {
+    if (gItemManager->mLoadStatus == ITEM_LOAD_DONE) {
         bestFrames = -1;
         for (i = 0; i < 7; i++) {
             if (i < 0 || gItemManager->mItemCount <= i) {

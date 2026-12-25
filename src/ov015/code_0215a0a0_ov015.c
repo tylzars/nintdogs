@@ -199,11 +199,11 @@ void InitFieldViewer(void) {
     void *heap;
     struct DisplaySettings *display;
     struct FieldViewer *viewer;
-    struct Unk020068b4Z heapParams;
+    struct DebugMonitorParams heapParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mUnk_00 = 0xff;
+    heapParams.mGroupId = 0xff;
     heapParams.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapParams);
     NopInitDebugMonitorCallbacks(heap, 4);

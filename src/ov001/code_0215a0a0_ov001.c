@@ -176,10 +176,10 @@ void InitTrainingScreen(s32 category) {
     NNSFndHeapHandle heap;
     struct Unk02006cb4 *mainOam;
     struct Unk02006cb4 *subOam;
-    struct Unk020068b4Z heapGroup;
+    struct DebugMonitorParams heapGroup;
 
     heap = CreateFrmHeapFromMaxFree(GetHeap(GetCurrentHeapCall()));
-    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mGroupId = 0xff;
     heapGroup.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapGroup);
     NopInitDebugMonitorCallbacks(heap, 4);

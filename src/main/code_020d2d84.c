@@ -39,7 +39,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     s32 fileIndex;
     enum { func_020d3bb0_enum } noRequest;
     u16 *text;
-    struct Unk02007344 *canvas;
+    struct SizedTextCanvas *canvas;
     s32 tagKind;
     struct Unk0209b160B *waitScreen;
     struct Unk0214cf5cB *animChars;
@@ -53,16 +53,16 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     struct Unk0214cf5cB *choiceChars;
     struct Unk0209b160B *choiceBase;
     s32 choiceCount;
-    struct Unk02007344 *singleCanvas;
+    struct SizedTextCanvas *singleCanvas;
     u16 *singleText;
-    struct Unk02007344 *singleView;
+    struct SizedTextCanvas *singleView;
     struct Unk0209b160B *singleScreen;
     s16 choiceIndex;
-    struct Unk02007344 *choiceCanvas;
+    struct SizedTextCanvas *choiceCanvas;
     u16 *choiceText;
     s32 colorIndex;
-    struct Unk02007344 *leftCanvas;
-    struct Unk02007344 *rightCanvas;
+    struct SizedTextCanvas *leftCanvas;
+    struct SizedTextCanvas *rightCanvas;
     struct Unk0209b160B *choiceScreen;
     s32 soundKind;
     struct TextAnchor textPosY;
@@ -83,7 +83,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     text = GetMessageTextById(window->mMessages, window->mMessageId, window->mUnk_80);
     canvas = window->mUnk_5c;
     fill = 0xffff;
-    MIi_CpuClear16(fill, canvas->mUnk_00.mCharBase, canvas->mUnk_10);
+    MIi_CpuClear16(fill, canvas->mCanvas.mCharBase, canvas->mCharSize);
     textPosX.mValue = gMessagePosX;
     {
         struct TextAnchor zeroPosY = {0};
@@ -193,16 +193,16 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                     singleFill =
                         gChoiceColorIndices[0] | ((gChoiceColorIndices[0] << 0xc) | (gChoiceColorIndices[0] << 8) |
                                                   (gChoiceColorIndices[0] << 4));
-                    MIi_CpuClear16(singleFill, singleCanvas->mUnk_00.mCharBase, singleCanvas->mUnk_10);
+                    MIi_CpuClear16(singleFill, singleCanvas->mCanvas.mCharBase, singleCanvas->mCharSize);
                     DrawTaggedTextProportional(&singleResult, gFont, singleCanvas, singlePosX, singlePosY, 1, 1,
                                                singleText, 1, 0);
                     singleView = window->mUnk_68;
                     if (window->mUnk_74 != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, singleView->mUnk_00.mCharBase,
-                                                           singleView->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, singleView->mCanvas.mCharBase,
+                                                           singleView->mCharSize);
                     } else {
-                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, singleView->mUnk_00.mCharBase,
-                                                           singleView->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, singleView->mCanvas.mCharBase,
+                                                           singleView->mCharSize);
                     }
                     singleScreen = gMessageWindow->mUnk_08;
                     QueuePromptRows(window->mUnk_74, singleScreen, 0x180);
@@ -220,25 +220,25 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                         choicePosY.mValue = gChoicePosY;
                         colorIndex = gChoiceColorIndices[choiceIndex];
                         choiceFill = colorIndex | ((colorIndex << 0xc) | (colorIndex << 8) | (colorIndex << 4));
-                        MIi_CpuClear16(choiceFill, choiceCanvas->mUnk_00.mCharBase, choiceCanvas->mUnk_10);
+                        MIi_CpuClear16(choiceFill, choiceCanvas->mCanvas.mCharBase, choiceCanvas->mCharSize);
                         DrawTaggedTextProportional(&choiceResult, gFont, choiceCanvas, choicePosX, choicePosY, 1, 1,
                                                    choiceText, 1, 0);
                     }
                     leftCanvas = window->mUnk_60;
                     if (window->mUnk_74 != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, leftCanvas->mUnk_00.mCharBase,
-                                                           leftCanvas->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, leftCanvas->mCanvas.mCharBase,
+                                                           leftCanvas->mCharSize);
                     } else {
-                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, leftCanvas->mUnk_00.mCharBase,
-                                                           leftCanvas->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, leftCanvas->mCanvas.mCharBase,
+                                                           leftCanvas->mCharSize);
                     }
                     rightCanvas = window->mUnk_64;
                     if (window->mUnk_74 != 0) {
-                        NNS_GfdRegisterNewVramTransferTask(7, 0x1e00, rightCanvas->mUnk_00.mCharBase,
-                                                           rightCanvas->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(7, 0x1e00, rightCanvas->mCanvas.mCharBase,
+                                                           rightCanvas->mCharSize);
                     } else {
-                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1e00, rightCanvas->mUnk_00.mCharBase,
-                                                           rightCanvas->mUnk_10);
+                        NNS_GfdRegisterNewVramTransferTask(0x14, 0x1e00, rightCanvas->mCanvas.mCharBase,
+                                                           rightCanvas->mCharSize);
                     }
                     choiceScreen = gMessageWindow->mUnk_08;
                     QueuePromptRows(window->mUnk_74, choiceScreen, 0);
@@ -247,9 +247,9 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             break;
     }
     if (window->mUnk_74 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mUnk_00.mCharBase, canvas->mUnk_10);
+        NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
     } else {
-        NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mUnk_00.mCharBase, canvas->mUnk_10);
+        NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
     }
     MIi_CpuCopy16(OFFSET_PTR(void, window->mUnk_18->mRawData, 0x1c0), window->mUnk_1c, 0x40);
     if (window->mUnk_74 != 0) {
@@ -433,7 +433,7 @@ void UpdateMessageWindow(void) {
     u32 y;
     s32 ease;
     void *colors;
-    struct Unk02007344 *canvas;
+    struct SizedTextCanvas *canvas;
 
     if (gIsSleeping != 0) {
         return;
@@ -616,7 +616,7 @@ void UpdateMessageWindow(void) {
 
             canvas = gMessageWindow->mUnk_5c;
             fill = 0xffff;
-            MIi_CpuClear16(fill, canvas->mUnk_00.mCharBase, canvas->mUnk_10);
+            MIi_CpuClear16(fill, canvas->mCanvas.mCharBase, canvas->mCharSize);
             window = gMessageWindow;
             nextText = window->mUnk_a0;
             textPosX.mValue = gNextPagePosX;
@@ -627,9 +627,9 @@ void UpdateMessageWindow(void) {
         }
             canvas = gMessageWindow->mUnk_5c;
             if (gMessageWindow->mUnk_74 != 0) {
-                NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mUnk_00.mCharBase, canvas->mUnk_10);
+                NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
             } else {
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mUnk_00.mCharBase, canvas->mUnk_10);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
             }
             gMessageWindow->mState = 7;
             gMessageWindow->mUnk_6e = 0;

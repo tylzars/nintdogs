@@ -232,7 +232,7 @@ void RotateItemView3dModel(void) {
 }
 
 // Item loader callback: poses a loaded model and drops it when unloaded.
-void SetItemView3dModel(struct Unk02159e0c *loader, s32 event, s32 slot) {
+void SetItemView3dModel(struct ModelLoader *loader, s32 event, s32 slot) {
     struct ItemView3d *itemView;
     struct ItemEntry *entry;
     s32 itemId;
@@ -244,7 +244,7 @@ void SetItemView3dModel(struct Unk02159e0c *loader, s32 event, s32 slot) {
     struct ItemView3d *loadedView;
 
     if (event == 0) {
-        gItemView3d->mModel = &loader->mUnk_1a8[(s16) slot].mUnk_08->mModelObject;
+        gItemView3d->mModel = &loader->mObjects[(s16) slot].mObject->mModelObject;
         {
             struct ItemViewAxisX axisX = {{0xc36, -1543, 0x865}};
             struct ItemViewAxisY axisY = {{0, 0xcff, 0x954}};

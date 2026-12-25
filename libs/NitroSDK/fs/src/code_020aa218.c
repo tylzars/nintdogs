@@ -1299,7 +1299,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
 
     control = GetFieldControl(item->mStatus.mUnk_10);
     disc = item->mWork;
-    if (gItemManager->mUnk_24 != 0) {
+    if (gItemManager->mFreeItemsRequested != 0) {
         return RequestItemFree(item);
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
@@ -1501,7 +1501,7 @@ s32 func_020abcf0(s32 item, s32 number) {
     return (number + 2) & 0xff;
 }
 
-void LoadBowlModels(struct Unk02159e0c *loader) {
+void LoadBowlModels(struct ModelLoader *loader) {
     s32 bowlIndex;
 
     ResetModelRequests(loader);
@@ -1531,16 +1531,16 @@ void LoadBowlModels(struct Unk02159e0c *loader) {
     StartModelLoad(loader);
 }
 
-void CreateBowlItem(struct Unk02159e0c *loader) {
+void CreateBowlItem(struct ModelLoader *loader) {
     struct ItemObject *item;
     struct BowlWork *bowl;
     struct ModelObject *model;
 
-    item = loader->mUnk_1a8[0].mUnk_08;
+    item = loader->mObjects[0].mObject;
     item->mStatus.mUnk_10 = 0;
-    InitBowlItem(item, loader->mUnk_28);
+    InitBowlItem(item, loader->mHeap);
     bowl = item->mWork;
-    bowl->mContentsModel = &loader->mUnk_1a8[1].mUnk_08->mModelObject;
+    bowl->mContentsModel = &loader->mObjects[1].mObject->mModelObject;
     model = bowl->mContentsModel;
     model->mModelFlags |= 1;
     HideItem(item);
@@ -2302,7 +2302,7 @@ void UpdateStringToyDrag(struct ItemObject *item) {
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
-    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mUnk_24 == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) != 0 && gItemManager->mFreeItemsRequested == 0) {
         return;
     }
     SetDragVelocity(control, touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,

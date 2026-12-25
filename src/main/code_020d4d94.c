@@ -348,7 +348,7 @@ void UpdateSleep(void) {
     struct Unk02159e7cB *setup;
     s32 kind;
     s32 delayFrames;
-    struct Unk0214d750B *system;
+    struct ClockAndTouch *system;
     s32 shouldWake;
     s32 sleepWay;
 
@@ -389,7 +389,7 @@ void UpdateSleep(void) {
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
             MuteSound(delayFrames);
             system = gClockAndTouch;
-            WriteTimeStamp(&gSleepState->mSleepStamp, &system->mUnk_1c, &system->mUnk_2c);
+            WriteTimeStamp(&gSleepState->mSleepStamp, &system->mDate, &system->mTime);
             if (gDogManager == NULL) {
                 return;
             }

@@ -100,11 +100,11 @@ void InitSlotGraphScreen(void) {
     struct DisplaySettings *display;
     s16 i;
     s16 j;
-    struct Unk020068b4Z heapGroup;
+    struct DebugMonitorParams heapGroup;
     struct DisplaySettingsDesc params;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mGroupId = 0xff;
     heapGroup.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapGroup);
     NopInitDebugMonitorCallbacks(heap, 4);

@@ -98,9 +98,9 @@ void EnterBalloonInView(struct ItemObject *item) {
     Vec3 eyeCopy;
 
     random = gItemManager;
-    seed = random->mUnk_00[0] * 0x10dcd + 1;
+    seed = random->mRandomSeed[0] * 0x10dcd + 1;
     work = item->mWork;
-    random->mUnk_00[0] = seed;
+    random->mRandomSeed[0] = seed;
     look = (u32) ((u16) seed * 3) >> 0x10;
     item->mModelObject.mModelFlags |= 8;
     item->mModelObject.mMatId = look;

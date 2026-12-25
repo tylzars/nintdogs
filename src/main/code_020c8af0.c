@@ -48,7 +48,7 @@
 #define PRINT_FLAG_NAK 0x10
 #define PRINT_FLAG_KAN 0x20
 #define PRINT_FLAG_GKY 0x40
-struct Unk02159e0c *gModelLoader;
+struct ModelLoader *gModelLoader;
 struct SystemFlags gSystemFlags;
 struct Unk020c8d14 gLastProfileId;
 
@@ -223,112 +223,112 @@ BOOL IsLastProfileId(struct Unk020c8d14 *profileId) {
 }
 
 void ReadModelHeapFreeSize(void) {
-    struct Unk02159e0c *loader;
+    struct ModelLoader *loader;
 
     loader = gModelLoader;
     if (!loader) {
         return;
     }
-    GetHeapFreeSize(loader->mUnk_28);
+    GetHeapFreeSize(loader->mHeap);
 }
 
-static inline void InitArchiveSlot(struct Unk020c8b58 *slot) {
-    InitFile(&slot->mUnk_00);
-    slot->mUnk_44 = NULL;
-    slot->mUnk_48 = NULL;
+static inline void InitArchiveSlot(struct ModelArchiveSlot *slot) {
+    InitFile(&slot->mFile);
+    slot->mArcName = NULL;
+    slot->mArchive = NULL;
 }
 
-static inline void InitModelSlot(struct Unk020c8b58B *slot) {
-    slot->mUnk_00 = 0;
+static inline void InitModelSlot(struct ModelSlot *slot) {
+    slot->mArchiveIndex = 0;
     slot->mUnk_02 = 0;
-    slot->mUnk_04 = NULL;
-    slot->mUnk_08 = NULL;
-    slot->mUnk_0c = NULL;
+    slot->mModelName = NULL;
+    slot->mResFile = NULL;
+    slot->mModelRes = NULL;
 }
 
-static inline void InitObjectSlot(struct Unk020c8b58C *slot) {
-    slot->mUnk_00 = 0xffff;
-    slot->mUnk_02 = 0;
-    slot->mUnk_04 = 0;
-    slot->mUnk_08 = NULL;
+static inline void InitObjectSlot(struct ModelObjectSlot *slot) {
+    slot->mItemId = 0xffff;
+    slot->mModelIndex = 0;
+    slot->mObjectSize = 0;
+    slot->mObject = NULL;
 }
 
-static inline void InitArchiveSlots(struct Unk02159e0c *loader) {
+static inline void InitArchiveSlots(struct ModelLoader *loader) {
     s32 i;
-    struct Unk020c8b58 *slot;
+    struct ModelArchiveSlot *slot;
 
-    slot = loader->mUnk_38;
+    slot = loader->mArchives;
     for (i = 0; i < 4; i++) {
         InitArchiveSlot(slot);
         slot++;
     }
 }
-static inline void InitModelSlots(struct Unk02159e0c *loader) {
+static inline void InitModelSlots(struct ModelLoader *loader) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        InitModelSlot(&loader->mUnk_168[i]);
+        InitModelSlot(&loader->mModels[i]);
     }
 }
-static inline void InitObjectSlots(struct Unk02159e0c *loader) {
+static inline void InitObjectSlots(struct ModelLoader *loader) {
     s16 i;
 
     for (i = 0; i < 0x10; i++) {
-        InitObjectSlot(&loader->mUnk_1a8[i]);
+        InitObjectSlot(&loader->mObjects[i]);
     }
 }
-static inline void InitModelSlotsWrapper(struct Unk02159e0c *loader) {
+static inline void InitModelSlotsWrapper(struct ModelLoader *loader) {
     InitModelSlots(loader);
 }
 
-static inline void InitArchiveSlotsWrapper(struct Unk02159e0c *loader) {
+static inline void InitArchiveSlotsWrapper(struct ModelLoader *loader) {
     InitArchiveSlots(loader);
 }
 
-struct Unk02159e0c *CreateModelLoader(void *heap) {
-    struct Unk02159e0c *loader;
+struct ModelLoader *CreateModelLoader(void *heap) {
+    struct ModelLoader *loader;
 
     loader = HeapAlloc(heap, 0x278);
-    loader->mUnk_00 = 0;
-    loader->mUnk_02 = 0;
-    InitGroupNode(&loader->mUnk_04);
-    loader->mUnk_28 = CreateFrmHeapFromFront(heap, 0xc800);
-    NNS_FndRecordStateForFrmHeap(loader->mUnk_28, 0x49464348);
+    loader->mState = 0;
+    loader->mFlags = 0;
+    InitGroupNode(&loader->mNode);
+    loader->mHeap = CreateFrmHeapFromFront(heap, 0xc800);
+    NNS_FndRecordStateForFrmHeap(loader->mHeap, 0x49464348);
     loader->mUnk_2c = NULL;
-    loader->mUnk_32 = 0;
-    loader->mUnk_34 = 0;
-    loader->mUnk_36 = 0;
+    loader->mArchiveCount = 0;
+    loader->mModelCount = 0;
+    loader->mObjectCount = 0;
     InitArchiveSlotsWrapper(loader);
     InitModelSlotsWrapper(loader);
     InitObjectSlots(loader);
-    loader->mUnk_268 = 0;
-    loader->mUnk_270 = 0;
-    loader->mUnk_26c = 0;
-    loader->mUnk_274 = 0;
+    loader->mTexVramKey = 0;
+    loader->mPlttVramKey = 0;
+    loader->mTexUsedSize = 0;
+    loader->mPlttUsedSize = 0;
     SetDebugMonitorCallback(7, ReadModelHeapFreeSize);
     gModelLoader = loader;
     return loader;
 }
 
-void ReleaseModelLoader(struct Unk02159e0c *loader) {
+void ReleaseModelLoader(struct ModelLoader *loader) {
     s16 i;
-    struct Unk020c8b58 *slot;
+    struct ModelArchiveSlot *slot;
     FSArchive *empty;
     FSArchive *archive;
 
     i = 0;
-    if (loader->mUnk_32 <= 0) {
+    if (loader->mArchiveCount <= 0) {
         return;
     }
-    slot = loader->mUnk_38;
+    slot = loader->mArchives;
     empty = NULL;
     do {
-        archive = slot->mUnk_48;
+        archive = slot->mArchive;
         if (archive != NULL) {
             ArchiveUnload(archive);
-            slot->mUnk_48 = empty;
+            slot->mArchive = empty;
         }
         i++;
         slot++;
-    } while (i < loader->mUnk_32);
+    } while (i < loader->mArchiveCount);
 }

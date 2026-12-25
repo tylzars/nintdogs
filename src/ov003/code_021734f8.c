@@ -1938,7 +1938,7 @@ void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 
         if (func_02026de0(dog) != 0) {
             heldItem = GetDogHeldItem(dog);
             if (heldItem) {
-                TryPickDogHeldItemState(dog, heldItem, data_02139d70[pose]);
+                TryPickDogHeldItemState(dog, heldItem, gDogPoseSubPoses[pose]);
                 return;
             }
             PickDogConditionState(dog);

@@ -16,7 +16,7 @@
 void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY, u16 angle, s32 affineIndex,
                       s32 attrBits) {
     struct Unk02006cb4 *oam;
-    struct Unk0210309cZ *affine;
+    struct AffineOamGroup *affine;
     struct CellLayer *record;
     struct ObjRecord *attr;
     struct Unk0206a3dc rotation;
@@ -40,17 +40,17 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
             oam = gConsole->mSubOamBuffer;
             break;
     }
-    affine = &((struct Unk0210309cY *) oam->mUnk_04)->mUnk_00[affineIndex];
+    affine = &((struct AffineOamGroupTable *) oam->mUnk_04)->mGroups[affineIndex];
     MTX_Rot22_(&rotation, FX_SinCosTable_[angle >> 4 << 1], FX_SinCosTable_[(angle >> 4 << 1) + 1]);
     func_0206670c(&scale, scaleX, scaleY);
     ComputeMtx22Product(&rotation, &scale, &matrix);
     record = &gConsole->mLayers[layer];
     attr = GetLayoutEntryFirstRecord(record->mImages, record->mCellLayout->mCells[cell].mImage);
     attr->mAttr01 = (attr->mAttr01 & 0xfe00ff00) | (y & 0xff) | (x & 0x1ff) << 0x10;
-    affine->mUnk_06 = matrix.mUnk_00 >> 4;
-    affine->mUnk_0e = matrix.mUnk_04 >> 4;
-    affine->mUnk_16 = matrix.mUnk_08 >> 4;
-    affine->mUnk_1e = matrix.mUnk_0c >> 4;
+    affine->mMtx00 = matrix.mUnk_00 >> 4;
+    affine->mMtx01 = matrix.mUnk_04 >> 4;
+    affine->mMtx10 = matrix.mUnk_08 >> 4;
+    affine->mMtx11 = matrix.mUnk_0c >> 4;
     attr->mAttr01 = (attr->mAttr01 & 0xc1fffcff) | 0x300 | (affineIndex << 0x19);
     attr->mUnk_04B = (attr->mUnk_04B & ~0xc00) | (attrBits << 0xa);
 }

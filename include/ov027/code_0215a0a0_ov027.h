@@ -5,13 +5,13 @@
 
 struct View3d;
 
-struct Unk02007344;
+struct SizedTextCanvas;
 
 struct CompeTextScreen;
 
 struct CompeTextScreen {
     /* 0 */ struct View3d *mView3d;
-    /* 4 */ struct Unk02007344 *mTextChars;
+    /* 4 */ struct SizedTextCanvas *mTextChars;
     /* 8 */ u16 mScreenMap[1];
 };
 

@@ -61,9 +61,9 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-void PrintTextBoxAt(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, s32 posX, s32 posY,
+void PrintTextBoxAt(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, s32 posX, s32 posY,
                     u16 *text) {
-    struct Unk02085ce8B *label;
+    struct LayoutLabel *label;
     struct TextAnchor alignX;
     struct TextAnchor alignY;
     struct TextBox *box;
@@ -71,19 +71,19 @@ void PrintTextBoxAt(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 
     label = GetLayoutLabel(labelLayout, labelIndex);
     box = &gTextBoxPool->mBoxes;
     alignX.mPosition = posX;
-    alignX.mBlockAlign = label->mUnk_00_c;
-    alignX.mLineAlign = label->mUnk_00_e;
+    alignX.mBlockAlign = label->mBlockAlignX;
+    alignX.mLineAlign = label->mLineAlignX;
     alignY.mPosition = posY;
-    alignY.mBlockAlign = label->mUnk_02_c;
-    alignY.mLineAlign = label->mUnk_02_e;
-    SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mUnk_06_8);
-    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, -1,
-                    0);
+    alignY.mBlockAlign = label->mBlockAlignY;
+    alignY.mLineAlign = label->mLineAlignY;
+    SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mPalette);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
+                    -1, -1, 0);
 }
 
-void PrintTextBoxFixedPitchAt(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, s32 pitch,
+void PrintTextBoxFixedPitchAt(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, s32 pitch,
                               s32 posX, s32 posY, u16 *text) {
-    struct Unk02085ce8B *label;
+    struct LayoutLabel *label;
     struct TextAnchor alignX;
     struct TextAnchor alignY;
     struct TextBox *box;
@@ -91,21 +91,21 @@ void PrintTextBoxFixedPitchAt(s32 layer, struct Unk02085ce8 *labelLayout, s32 bo
     label = GetLayoutLabel(labelLayout, labelIndex);
     box = &gTextBoxPool->mBoxes;
     alignX.mPosition = posX;
-    alignX.mBlockAlign = label->mUnk_00_c;
-    alignX.mLineAlign = label->mUnk_00_e;
+    alignX.mBlockAlign = label->mBlockAlignX;
+    alignX.mLineAlign = label->mLineAlignX;
     alignY.mPosition = posY;
-    alignY.mBlockAlign = label->mUnk_02_c;
-    alignY.mLineAlign = label->mUnk_02_e;
-    SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mUnk_06_8);
-    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mUnk_04, label->mUnk_05, text, label->mUnk_06, -1, pitch,
-                    0);
+    alignY.mBlockAlign = label->mBlockAlignY;
+    alignY.mLineAlign = label->mLineAlignY;
+    SetObjTextBoxPalette(layer, FindObjTextBox(layer, boxKey), label->mPalette);
+    PrintObjTextBox(layer, box, boxKey, alignX, alignY, label->mCharSpacing, label->mLineSpacing, text, label->mColor,
+                    -1, pitch, 0);
 }
 
-void PrintBgTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxIndex, s32 labelIndex, void *text) {
+void PrintBgTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxIndex, s32 labelIndex, void *text) {
     struct TextBox *box;
     s32 labelFlags;
     void *canvas;
-    struct Unk02085ce8B *label;
+    struct LayoutLabel *label;
     s32 spaceX;
     s32 spaceY;
     struct BgTextBoxData *parts;
@@ -118,17 +118,17 @@ void PrintBgTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxIndex, s3
     parts = &box->mData;
     canvas = &parts->mUnk_0c;
     label = GetLayoutLabel(labelLayout, labelIndex);
-    spaceX = label->mUnk_04;
-    spaceY = label->mUnk_05;
-    labelFlags = label->mUnk_06;
+    spaceX = label->mCharSpacing;
+    spaceY = label->mLineSpacing;
+    labelFlags = label->mColor;
     font = gFont;
     alignX.mPosition = 0;
     alignX.mBlockAlign = 0;
-    alignX.mLineAlign = label->mUnk_00_e;
+    alignX.mLineAlign = label->mLineAlignX;
     alignY.mPosition = 0;
     alignY.mBlockAlign = 0;
-    alignY.mLineAlign = label->mUnk_02_e;
-    switch (label->mUnk_00_c) {
+    alignY.mLineAlign = label->mLineAlignY;
+    switch (label->mBlockAlignX) {
         case 1:
             alignX.mPosition +=
                 ((box->mWidth << 3) - GetTaggedTextWidth(font, text, spaceX, GetScriptTagTextWrapper) + 1) / 2;
@@ -137,7 +137,7 @@ void PrintBgTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxIndex, s3
             alignX.mPosition += (box->mWidth << 3) - GetTaggedTextWidth(font, text, spaceX, GetScriptTagTextWrapper);
             break;
     }
-    switch (label->mUnk_02_c) {
+    switch (label->mBlockAlignY) {
         case 1:
             alignY.mPosition += ((box->mHeight << 3) - ComputeTextBlockHeight(font, text, spaceY) + 1) / 2;
             break;

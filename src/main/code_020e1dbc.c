@@ -141,10 +141,10 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     struct FieldModeWork *task;
     s32 purpose;
     struct DogSelectArgs *args;
-    struct Unk0214d750B *walkClock;
-    struct Unk0214d750B *discClock;
-    struct Unk0214d750B *showClock;
-    struct Unk0214d750B *agilityClock;
+    struct ClockAndTouch *walkClock;
+    struct ClockAndTouch *discClock;
+    struct ClockAndTouch *showClock;
+    struct ClockAndTouch *agilityClock;
 
     dog = GetDogObject(dogSlot);
     save = GetDogSaveData(dog);
@@ -162,7 +162,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                 refusal = 0;
             } else {
                 walkClock = gClockAndTouch;
-                if (IsDogRestedForWalk(save, &walkClock->mUnk_1c, &walkClock->mUnk_2c) == 0) {
+                if (IsDogRestedForWalk(save, &walkClock->mDate, &walkClock->mTime) == 0) {
                     refusal = 1;
                 }
             }
@@ -177,7 +177,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                 refusal = 0;
             } else {
                 discClock = gClockAndTouch;
-                if (IsContestLimitReached(save, &discClock->mUnk_1c, &discClock->mUnk_2c) != 0) {
+                if (IsContestLimitReached(save, &discClock->mDate, &discClock->mTime) != 0) {
                     refusal = 2;
                 } else if (GetDogStat(dog, 3) == 0x2710) {
                     refusal = 4;
@@ -193,7 +193,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                 refusal = 0;
             } else {
                 showClock = gClockAndTouch;
-                if (IsContestLimitReached(save, &showClock->mUnk_1c, &showClock->mUnk_2c) != 0) {
+                if (IsContestLimitReached(save, &showClock->mDate, &showClock->mTime) != 0) {
                     refusal = 2;
                 } else if (GetDogStat(dog, 3) == 0x2710) {
                     refusal = 4;
@@ -209,7 +209,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
                 refusal = 0;
             } else {
                 agilityClock = gClockAndTouch;
-                if (IsContestLimitReached(save, &agilityClock->mUnk_1c, &agilityClock->mUnk_2c) != 0) {
+                if (IsContestLimitReached(save, &agilityClock->mDate, &agilityClock->mTime) != 0) {
                     refusal = 2;
                 } else if (save->mAgilityClass <= 0) {
                     refusal = 3;

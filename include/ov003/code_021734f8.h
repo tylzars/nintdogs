@@ -67,7 +67,7 @@ void UpdateDogState903(struct DogObject *dog);
 s32 UpdateDogLookAtTouch(struct DogObject *dog);
 void UpdateDogState902(struct DogObject *dog);
 
-extern s32 data_02139d70[];
+extern s32 gDogPoseSubPoses[];
 
 void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 checkPenPos, s32 setFace, s32 allowPose,
                             s32 allowRubAnim, s32 canEnd, s16 longRubAnimId, s16 rubAnimId, s8 longRubWinkKind,

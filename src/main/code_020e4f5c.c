@@ -442,7 +442,7 @@ static inline void SetWalkNpcRecord_inline(s16 slot, s16 record, s32 value) {
 }
 
 static inline void WriteDogWalkTime_inline(struct Unk020cd6bc *stamp) {
-    WriteTimeStamp(stamp, &gClockAndTouch->mUnk_1c, &gClockAndTouch->mUnk_2c);
+    WriteTimeStamp(stamp, &gClockAndTouch->mDate, &gClockAndTouch->mTime);
 }
 
 void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {

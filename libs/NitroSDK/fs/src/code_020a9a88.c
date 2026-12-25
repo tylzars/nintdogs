@@ -109,7 +109,7 @@ s32 UpdateStringToyPulled(struct ItemObject *item) {
         UpdateStringToyPoints(item, gripPos, touchPos);
     }
     ComputeStringToyRotations(item);
-    if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 1) == 0 || gItemManager->mFreeItemsRequested != 0) {
         return 1;
     }
     if (func_02033eac(dog) == 0 && func_02033e94(dog) == 0) {
@@ -200,7 +200,7 @@ void UpdateStringToyItem(struct ItemObject *item) {
                 UpdateStringToyPoints(item, NULL, aheadPos);
             }
             ComputeStringToyRotations(item);
-            if (gItemManager->mUnk_24 != 0) {
+            if (gItemManager->mFreeItemsRequested != 0) {
                 RequestItemFree(item);
                 return;
             }

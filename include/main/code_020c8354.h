@@ -4,13 +4,13 @@
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk02159e0c;
+struct ModelLoader;
 struct DogObject;
-void AllocModelLoaderVram(struct Unk02159e0c *loader);
-void AddModelLoaderToView(struct Unk02159e0c *loader, struct DogObject *view);
-void UpdateModelLoader(struct Unk02159e0c *loader);
-void ResetModelRequests(struct Unk02159e0c *loader);
-BOOL AddItemModelRequest(struct Unk02159e0c *loader, u16 itemId, s32 objectCount, s32 objectSize);
-void StartModelLoad(struct Unk02159e0c *loader);
-BOOL RequestModelRelease(struct Unk02159e0c *loader);
-s32 GetModelMountName(struct Unk02159e0c *loader, s32 objectIndex);
+void AllocModelLoaderVram(struct ModelLoader *loader);
+void AddModelLoaderToView(struct ModelLoader *loader, struct DogObject *view);
+void UpdateModelLoader(struct ModelLoader *loader);
+void ResetModelRequests(struct ModelLoader *loader);
+BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount, s32 objectSize);
+void StartModelLoad(struct ModelLoader *loader);
+BOOL RequestModelRelease(struct ModelLoader *loader);
+s32 GetModelMountName(struct ModelLoader *loader, s32 objectIndex);

@@ -20,8 +20,8 @@ static inline void CopyCellOamAttrs(const NNSG2dCellDataWithBR *cell, u16 index,
 }
 
 static inline void GetCellOamPosFx32(const struct OamEntry *oam, s32 *pos) {
-    pos[0] = SignExtendCellByte((s16) ((oam->mUnk_00B & 0x1ff0000) >> 0x10)) << 0xc;
-    pos[1] = SignExtendCellByte((s16) (oam->mUnk_00B & 0xff)) << 0xc;
+    pos[0] = SignExtendCellByte((s16) ((oam->mAttr01 & 0x1ff0000) >> 0x10)) << 0xc;
+    pos[1] = SignExtendCellByte((s16) (oam->mAttr01 & 0xff)) << 0xc;
 }
 
 static inline void MulMtx22(const s32 *pSrc, const s32 *mtx, s32 *pDst) {
@@ -43,17 +43,17 @@ static inline void MulMtx22(const s32 *pSrc, const s32 *mtx, s32 *pDst) {
 static inline void SetCellOamAffine(struct OamEntry *oam, u32 effect, s32 affineIndex) {
     switch (effect) {
         default:
-            oam->mUnk_00B = (oam->mUnk_00B & 0xc1fffcff) | effect;
+            oam->mAttr01 = (oam->mAttr01 & 0xc1fffcff) | effect;
             break;
         case 0x100:
         case 0x300:
-            oam->mUnk_00B = (oam->mUnk_00B & 0xc1fffcff) | effect | (affineIndex << 0x19);
+            oam->mAttr01 = (oam->mAttr01 & 0xc1fffcff) | effect | (affineIndex << 0x19);
             break;
     }
 }
 
 static inline void SetCellOamPos(struct OamEntry *oam, s32 x, s32 y) {
-    oam->mUnk_00B = (oam->mUnk_00B & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 0x10);
+    oam->mAttr01 = (oam->mAttr01 & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 0x10);
 }
 
 s32 NNS_G2dMakeCellToOams(struct OamEntry *pDstOams, u32 numDstOam, NNSG2dCellDataWithBR *pCell, s32 *pMtxSR,
@@ -75,7 +75,7 @@ s32 NNS_G2dMakeCellToOams(struct OamEntry *pDstOams, u32 numDstOam, NNSG2dCellDa
             GetCellOamPosFx32(v3, b0);
             if (pMtxSR != 0) {
                 MulMtx22(b0, pMtxSR, b0);
-                v4 = v3->mUnk_00B & 0xc000c000;
+                v4 = v3->mAttr01 & 0xc000c000;
                 v5 = data_021290ec[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
                 v6 = data_021290d4[(s32) (v4 & 0xc000) >> 0xe][(v4 & 0xc0000000) >> 0x1e] >> 1;
                 b0[0] += v5 * (pMtxSR[0] - 0x1000) + pMtxSR[2] * v6;

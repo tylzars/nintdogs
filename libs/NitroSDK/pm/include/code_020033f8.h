@@ -95,8 +95,8 @@ s32 HeapResizeBlock(void *heap, NNSG3dResFileHeader *block, u32 newSize);
 NNSFndHeapHandle CreateFrmHeapFromMaxFree(void *parent);
 void *CreateFrmHeapFromFront(void *parent, s32 size);
 s32 FrmHeapShrinkInParent(void *heap);
-void func_020034ac(NNSFndHeapHandle a0);
-void func_02003498(void);
+void SetFieldHeapCopy(NNSFndHeapHandle a0);
+void ClearFieldHeapCopyPointer(void);
 
 extern struct FrameCallbacks gFrameCallbacks;
 void NopFrameCallback(void);

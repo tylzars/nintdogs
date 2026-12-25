@@ -12,15 +12,15 @@ void NNS_G2dUnpackBGNCG(struct Unk0214cf5cB *data) {
 }
 
 BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct Unk0214cf5cB **data) {
-    struct Unk02073a6cB *block;
+    struct TaggedPart *block;
 
-    block = (struct Unk02073a6cB *) FindPartByTag(file, 0x43484152);
+    block = (struct TaggedPart *) FindPartByTag(file, 0x43484152);
     if (!block) {
         *data = NULL;
         return FALSE;
     }
-    NNS_G2dUnpackNCG(&block->mUnk_08);
-    *data = &block->mUnk_08;
+    NNS_G2dUnpackNCG(&block->mData);
+    *data = &block->mData;
     return TRUE;
 }
 

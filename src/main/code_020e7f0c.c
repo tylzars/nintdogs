@@ -62,10 +62,10 @@ void InitSaveScreen(void) {
     void *heap;
     struct DisplaySettings *display;
     struct SaveScreen *screen;
-    struct Unk020068b4Z displayArgs;
+    struct DebugMonitorParams displayArgs;
 
     heap = GetHeap(GetCurrentHeapCall());
-    displayArgs.mUnk_00 = 0xff;
+    displayArgs.mGroupId = 0xff;
     displayArgs.mUnk_02 = 0;
     CreateDebugMonitor(heap, &displayArgs);
     NopInitDebugMonitorCallbacks(heap, 4);

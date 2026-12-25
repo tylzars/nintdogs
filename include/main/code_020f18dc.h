@@ -6,8 +6,8 @@
 #include "code_02085d14.h"
 #include "code_0209d0ac.h"
 
-struct Unk02007344;
-struct Unk02085ce8;
+struct SizedTextCanvas;
+struct LabelLayout;
 struct TextCanvas;
 struct Unk020cb9f8;
 struct TextBox;
@@ -19,11 +19,11 @@ struct Unk020f240cY {
     /* 0 */ struct ObjRecord mRecords[1];
 };
 
-void PrintTextBoxMessage(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex,
+void PrintTextBoxMessage(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex,
                          struct Unk020cb9f8 *messages, s32 messageId, s32 args, u16 *(*insertFunc)(s32, s32));
-void PrintTextBoxFixedPitch(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text,
+void PrintTextBoxFixedPitch(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, void *text,
                             s32 pitch);
-void PrintTextBox(s32 layer, struct Unk02085ce8 *labelLayout, s32 boxKey, s32 labelIndex, void *text);
+void PrintTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, void *text);
 void ClearTextBoxByKey(s32 layer, s32 key);
 void QueueBgTextBoxUploads(void);
 void FillBgTextBox(s32 layer, s32 boxIndex, s32 color);

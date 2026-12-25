@@ -13,7 +13,7 @@ struct Unk02081174;
 struct Motion;
 struct SoundEmitter;
 struct ItemObject;
-struct Unk02159e0c;
+struct ModelLoader;
 struct BubbleBurstPos;
 struct Unk0215a070;
 
@@ -34,7 +34,7 @@ void EnterBubbleState(struct ItemObject *item);
 void RemoveBubble(struct ItemObject *item);
 void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void RegisterBubbleItemCallbacks(void);
-void LoadBubbleModels(struct Unk02159e0c *list);
-void CreateBubbleItems(struct Unk02159e0c *list);
+void LoadBubbleModels(struct ModelLoader *list);
+void CreateBubbleItems(struct ModelLoader *list);
 BOOL IsBubblePresent(struct ItemObject *item);
 void UpdateCarState(struct ItemObject *item);

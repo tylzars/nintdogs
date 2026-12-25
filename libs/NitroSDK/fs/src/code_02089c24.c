@@ -1259,13 +1259,13 @@ void UpdateDogAnimSound(struct DogSoundEmitter *emitter, Vec3 *pos, s32 *animFra
 
 // Picks one of the 4 voices of a breed by the clock
 s32 PickDogBreedVoice(s32 breed) {
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     struct RTCTime *time;
 
     clock = gClockAndTouch;
-    time = &clock->mUnk_2c;
+    time = &clock->mTime;
     return gDogBreedVoices[breed].mVoices[(
-        s16) (u16) ((u32) ((time->mSecond + (clock->mUnk_2c.mHour + time->mMinute)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
+        s16) (u16) ((u32) ((time->mSecond + (clock->mTime.mHour + time->mMinute)) * 0x10dcd + 1 << 0x10) >> 0x1e)];
 }
 
 void InitDogSound(void *emitterData, s32 dogIndex, struct DogSaveData *saveData) {

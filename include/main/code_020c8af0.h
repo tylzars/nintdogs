@@ -17,7 +17,7 @@ struct NsbcaAnim;
 struct Unk020ca3a8;
 struct View3d;
 struct Unk0213cc90;
-struct Unk02159e0c;
+struct ModelLoader;
 struct SystemFlags;
 struct G3dManager;
 
@@ -65,7 +65,7 @@ struct G3dManager {
     /* 40 */ struct Unk020ca3a8 *mColBModel;
 };
 
-extern struct Unk02159e0c *gModelLoader;
+extern struct ModelLoader *gModelLoader;
 extern struct SystemFlags gSystemFlags;
 extern struct Unk020c8d14 gLastProfileId;
 extern void (*gSavedNodeDescFunc)(struct NNSG3dRS *, u32);
@@ -77,8 +77,8 @@ struct GeBuffer {
 
 extern struct GeBuffer gGeBuffer[];
 
-void ReleaseModelLoader(struct Unk02159e0c *loader);
-struct Unk02159e0c *CreateModelLoader(void *heap);
+void ReleaseModelLoader(struct ModelLoader *loader);
+struct ModelLoader *CreateModelLoader(void *heap);
 void ReadModelHeapFreeSize(void);
 BOOL IsLastProfileId(struct Unk020c8d14 *profileId);
 void SetLastProfileId(struct Unk020c8d14 *profileId);

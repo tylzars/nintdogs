@@ -1,4 +1,4 @@
-data_02000000 kind:data(any) addr:0x02000000
+gArm9TextStart kind:data(any) addr:0x02000000
 Mod kind:function(thumb,size=0x6) addr:0x02000066
 data_0200006c kind:data(any) addr:0x0200006c
 Div kind:function(thumb,size=0x4) addr:0x020000d4
@@ -129,8 +129,8 @@ InitStartupLibraries kind:function(arm,size=0x114) addr:0x0200313c
 RunExceptionScreen kind:function(arm,size=0x1a8) addr:0x02003250
 HBlankIrqHandler kind:function(arm,size=0x84) addr:0x020033f8
 VBlankIrqHandler kind:function(arm,size=0x1c) addr:0x0200347c
-func_02003498 kind:function(arm,size=0x14) addr:0x02003498
-func_020034ac kind:function(arm,size=0x10) addr:0x020034ac
+ClearFieldHeapCopyPointer kind:function(arm,size=0x14) addr:0x02003498
+SetFieldHeapCopy kind:function(arm,size=0x10) addr:0x020034ac
 FrmHeapShrinkInParent kind:function(arm,size=0x34) addr:0x020034bc
 CreateFrmHeapFromFront kind:function(arm,size=0x68) addr:0x020034f0
 CreateFrmHeapFromMaxFree kind:function(arm,size=0xb4) addr:0x02003558
@@ -6749,7 +6749,7 @@ data_02139cfc kind:data(any) addr:0x02139cfc
 data_02139d18 kind:data(any) addr:0x02139d18
 data_02139d34 kind:data(any) addr:0x02139d34
 data_02139d50 kind:data(any) addr:0x02139d50
-data_02139d70 kind:data(any) addr:0x02139d70
+gDogPoseSubPoses kind:data(any) addr:0x02139d70
 data_02139d94 kind:data(any) addr:0x02139d94
 data_02139dd0 kind:data(any) addr:0x02139dd0
 data_02139e0c kind:data(any) addr:0x02139e0c
@@ -10432,7 +10432,7 @@ gPowerMutex kind:bss addr:0x0214cd24
 PMi_RegisterBuffer kind:bss addr:0x0214cd38
 gCurrentHeapCall kind:bss addr:0x0214cd58
 gStartupMemory kind:bss addr:0x0214cd5c
-data_0214cd94 kind:bss addr:0x0214cd94
+gFieldHeapCopy kind:bss addr:0x0214cd94
 gDisplaySettings kind:bss addr:0x0214cd98
 gSubBrightnessFade kind:bss addr:0x0214cd9c
 gMainBrightnessFade kind:bss addr:0x0214ce78
@@ -10447,7 +10447,7 @@ gTouchState kind:bss addr:0x0214d624
 gDebugMonitor kind:bss addr:0x0214d628
 gTaggedHeap kind:bss addr:0x0214d62c
 gHeapGroupTags kind:bss addr:0x0214d630
-data_0214d670 kind:bss addr:0x0214d670
+gNoneTagTable kind:bss addr:0x0214d670
 gClockAndTouch kind:bss addr:0x0214d750
 gVramTransferQueue kind:bss addr:0x0214d754
 gSubCircleWipe kind:bss addr:0x0214d758

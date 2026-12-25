@@ -142,7 +142,7 @@ static inline void WriteFriendRecord(struct FriendProfile *record, struct Friend
         record->mMeetCount = 1;
     }
     record->mUnk_5e = 0;
-    WriteDateTimeBytes(record->mLastMetTime, &gClockAndTouch->mUnk_1c, &gClockAndTouch->mUnk_2c);
+    WriteDateTimeBytes(record->mLastMetTime, &gClockAndTouch->mDate, &gClockAndTouch->mTime);
     record->mLastMetTime[6] = 0;
     record->mLastMetTime[7] = 0;
     for (i = 0; i < 3; i++) {

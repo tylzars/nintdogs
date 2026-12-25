@@ -582,7 +582,7 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
     s32 mode;
     struct Bg23CntFields *fields;
     s32 matrix[4];
-    enum { func_02004f00_enum } screenBase;
+    enum { SCREEN_BASE_ZERO_BG2 } screenBase;
 
     matrix[1] = 0;
     matrix[2] = 0;
@@ -731,7 +731,7 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
     s32 mode;
     struct Bg23CntFields *fields;
     s32 matrix[4];
-    enum { func_0200493c_enum } screenBase;
+    enum { SCREEN_BASE_ZERO_BG3 } screenBase;
 
     matrix[1] = 0;
     matrix[2] = 0;
@@ -833,30 +833,28 @@ static inline void ClearBgPalettes(void) {
     DisplayFillMemoryFast(0, (void *) HW_DB_BG_PLTT, 0x400);
 }
 
-enum func_020042d8_inline4_enum { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
+enum DisplayRegisterField { func_020042d8_inline4_enum_0, func_020042d8_inline4_enum_1 };
 
-static inline void SetBg01Control(vu16 *cntReg, enum func_020042d8_inline4_enum cntVal14,
-                                  enum func_020042d8_inline4_enum colorMode, enum func_020042d8_inline4_enum screenBase,
-                                  enum func_020042d8_inline4_enum charBase,
-                                  enum func_020042d8_inline4_enum overflowMode) {
+static inline void SetBg01Control(vu16 *cntReg, enum DisplayRegisterField cntVal14, enum DisplayRegisterField colorMode,
+                                  enum DisplayRegisterField screenBase, enum DisplayRegisterField charBase,
+                                  enum DisplayRegisterField overflowMode) {
     *cntReg = (u16) ((*cntReg & 0x43) | (cntVal14 << 0xe) | (colorMode << 7) | (screenBase << 8) | (charBase << 2) |
                      (overflowMode << 0xd));
 }
 
-static inline void SetSwapBufferBits(enum func_020042d8_inline4_enum sortMode,
-                                     enum func_020042d8_inline4_enum bufferMode) {
+static inline void SetSwapBufferBits(enum DisplayRegisterField sortMode, enum DisplayRegisterField bufferMode) {
     reg_G3_SWAP_BUFFERS = (bufferMode << 1) | sortMode;
 }
 
-static inline void SetDispcntObjVRamModeChar(vu32 *reg, enum func_020042d8_inline4_enum bits) {
+static inline void SetDispcntObjVRamModeChar(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & 0xffcfffef) | bits;
 }
 
-static inline void SetDisplayObjVramModeBmp(vu32 *reg, enum func_020042d8_inline4_enum bits) {
+static inline void SetDisplayObjVramModeBmp(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & 0xffbfff9f) | bits;
 }
 
-static inline void SetSubDisplayObjVramModeBmp(vu32 *reg, enum func_020042d8_inline4_enum bits) {
+static inline void SetSubDisplayObjVramModeBmp(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & ~0x60) | bits;
 }
 
@@ -1110,7 +1108,7 @@ s32 PrepareDisplayFrame(void) {
 
 struct DisplaySettings *gDisplaySettings;
 
-NNSFndHeapHandle data_0214cd94;
+NNSFndHeapHandle gFieldHeapCopy;
 struct BrightnessFade gSubBrightnessFade;
 struct BrightnessFade gMainBrightnessFade;
 
@@ -1636,12 +1634,12 @@ s32 FrmHeapShrinkInParent(void *heap) {
     return NNS_FndResizeForMBlockExpHeap(NNS_FndFindContainHeap(heap), heap, newSize);
 }
 
-void func_020034ac(NNSFndHeapHandle a0) {
-    data_0214cd94 = a0;
+void SetFieldHeapCopy(NNSFndHeapHandle a0) {
+    gFieldHeapCopy = a0;
 }
 
-void func_02003498(void) {
-    data_0214cd94 = NULL;
+void ClearFieldHeapCopyPointer(void) {
+    gFieldHeapCopy = NULL;
 }
 
 void VBlankIrqHandler(void) {

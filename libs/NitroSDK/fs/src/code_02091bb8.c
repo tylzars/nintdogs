@@ -221,7 +221,7 @@ s32 GetAmbientSeqNo(s32 column) {
     const struct TimeOfDaySeqNos *row;
     s32 month;
 
-    date = &gClockAndTouch->mUnk_1c;
+    date = &gClockAndTouch->mDate;
     areaId = gSoundWork.mAreaId;
     if (areaId == 0x18) {
         row = &gVariantAmbientSeqNos[GetAmbientVariant()];

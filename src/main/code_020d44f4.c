@@ -135,12 +135,12 @@ static inline NNSG2dBinaryFileHeader *FindMessageWindowFile(char *path, const ch
 
 void InitMessageWindow(void *heap) {
     s32 singleColor;
-    struct Unk02007344 *singleCanvas;
-    struct Unk02007344 *choiceCanvas;
+    struct SizedTextCanvas *singleCanvas;
+    struct SizedTextCanvas *choiceCanvas;
     struct MessageWindow *window;
     s16 choiceIndex;
     s32 choiceColor;
-    struct Unk02007344 *textCanvas;
+    struct SizedTextCanvas *textCanvas;
     s32 v15;
     u16 *mapEntries;
     s32 column;
@@ -189,19 +189,19 @@ void InitMessageWindow(void *heap) {
     }
     textCanvas = CreateTextCanvas(heap, 0x12, 0xa, 0);
     textFill = 0xffff;
-    MIi_CpuClear16(textFill, textCanvas->mUnk_00.mCharBase, textCanvas->mUnk_10);
+    MIi_CpuClear16(textFill, textCanvas->mCanvas.mCharBase, textCanvas->mCharSize);
     window->mUnk_5c = textCanvas;
     for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
         choiceColor = gChoiceColorIndices[choiceIndex];
         choiceCanvas = CreateTextCanvas(heap, 8, 2, 0);
         choiceFill = choiceColor | ((choiceColor << 0xc) | (choiceColor << 8) | (choiceColor << 4));
-        MIi_CpuClear16(choiceFill, choiceCanvas->mUnk_00.mCharBase, choiceCanvas->mUnk_10);
+        MIi_CpuClear16(choiceFill, choiceCanvas->mCanvas.mCharBase, choiceCanvas->mCharSize);
         (&window->mUnk_60)[choiceIndex] = choiceCanvas;
     }
     singleCanvas = CreateTextCanvas(heap, 0x10, 2, 0);
     singleColor = gChoiceColorIndices[0];
     singleFill = singleColor | ((singleColor << 0xc) | (singleColor << 8) | (singleColor << 4));
-    MIi_CpuClear16(singleFill, singleCanvas->mUnk_00.mCharBase, singleCanvas->mUnk_10);
+    MIi_CpuClear16(singleFill, singleCanvas->mCanvas.mCharBase, singleCanvas->mCharSize);
     window->mUnk_68 = singleCanvas;
     window->mState = 0;
     window->mUnk_6e = 0;

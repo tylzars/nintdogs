@@ -209,7 +209,7 @@ void UpdateHeardInput(struct Unk0203b934_108 *control) {
     s32 dog;
     s32 dogIndex;
     void *dogData;
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     s32 refusal;
     s32 callValue;
     struct DogSaveData *record;
@@ -230,7 +230,7 @@ void UpdateHeardInput(struct Unk0203b934_108 *control) {
             dogData = GetDogObject(dogIndex);
             record = GetDogSaveData(dogData);
             clock = gClockAndTouch;
-            refusal = GetTrickLessonRefusal(record, &clock->mUnk_1c, &clock->mUnk_2c);
+            refusal = GetTrickLessonRefusal(record, &clock->mDate, &clock->mTime);
             SetDogSavePending(dogData);
             if (refusal == TRICK_REFUSAL_NONE) {
                 if (StartDogTrickLesson(dogData) != 0) {

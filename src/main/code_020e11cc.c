@@ -151,7 +151,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     s32 newClass;
     s16 pointIndex;
     s32 compeKind;
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
 
     dog = GetDogObject(gFieldSetup->mUnk_0e);
     save = GetDogSaveData(dog);
@@ -202,7 +202,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
             break;
     }
     clock = gClockAndTouch;
-    AddContestEntry(save, &clock->mUnk_1c, &clock->mUnk_2c);
+    AddContestEntry(save, &clock->mDate, &clock->mTime);
     SetDogSavePending(dog);
 }
 

@@ -122,7 +122,7 @@ void DrawSubScreenCaptureObjs(void) {
     }
     for (y = 0, charRow = 0; y < 0xc0; y += 0x40, charRow += 8) {
         for (x = 0, charCol = 0; x < 0x100; x += 0x40, charCol += 8) {
-            obj.mUnk_00B = (y & 0xff) | 0xc0000c00 | (x & 0x1ff) << 0x10;
+            obj.mAttr01 = (y & 0xff) | 0xc0000c00 | (x & 0x1ff) << 0x10;
             obj.mCharAttr = (charCol + ((u32) charRow << 5) + 0x100) | 0xfc00;
             AddOamBufferEntry(data_02159e74->mUnk_10, &obj);
         }
@@ -503,10 +503,10 @@ void InitBootScreen(s32 *result) {
     void *subCharFile;
     void *subPlttFile;
     NNSG2dBinaryFileHeader *subScreenFile;
-    struct Unk020068b4Z heapParams;
+    struct DebugMonitorParams heapParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mUnk_00 = 0xff;
+    heapParams.mGroupId = 0xff;
     heapParams.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapParams);
     NopInitDebugMonitorCallbacks(heap, 4);

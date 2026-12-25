@@ -276,7 +276,7 @@ void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid) {
 }
 
 void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isValid) {
-    struct Unk0214d750B *system;
+    struct ClockAndTouch *system;
     struct RegistrySaveData *registry;
     struct OptionSettings *ownerStatus;
     struct RTCTime *time;
@@ -288,8 +288,8 @@ void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isVali
     if (kind == 0) {
         system = gClockAndTouch;
         registry = gSaveData->mMainData;
-        time = &system->mUnk_2c;
-        date = &system->mUnk_1c;
+        time = &system->mTime;
+        date = &system->mDate;
         ownerStatus = &registry->mOwnerStatus;
         clockValue = GetClockOffset();
         OS_GetOwnerInfo(&ownerInfo);
@@ -297,10 +297,10 @@ void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isVali
         OS_GetMacAddress(ownerStatus->mTimeStamp.mUnk_08);
         ownerStatus->mTimeStamp.mUnk_0e = time->mSecond;
         ownerStatus->mTimeStamp.mUnk_0f = time->mMinute;
-        ownerStatus->mTimeStamp.mUnk_10 = system->mUnk_2c.mHour;
+        ownerStatus->mTimeStamp.mUnk_10 = system->mTime.mHour;
         ownerStatus->mTimeStamp.mUnk_11 = date->mDay;
         ownerStatus->mTimeStamp.mUnk_12 = date->mMonth;
-        ownerStatus->mTimeStamp.mUnk_13 = system->mUnk_1c.mYear;
+        ownerStatus->mTimeStamp.mUnk_13 = system->mDate.mYear;
         registry->mDirtyFlags |= 1;
     }
     block = GetSaveBlock(kind, blockIndex);

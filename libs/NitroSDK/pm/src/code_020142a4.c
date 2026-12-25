@@ -4637,8 +4637,9 @@ void RewardDogCommandedTrick(struct DogObject *dog, s32 petKind) {
 
 struct Unk0203b934_108 *gDogFieldControl = NULL;
 struct DogManager *gDogManager = NULL;
-struct Unk02139a24 gDogCameraTurnFuncs = {NopDogCameraTurn,    TurnDogToCamera,          TurnDogRightOfCamera,
-                                          TurnDogLeftOfCamera, TurnDogWideRightOfCamera, TurnDogWideLeftOfCamera};
+struct DogCameraTurnFuncs gDogCameraTurnFuncs = {NopDogCameraTurn,         TurnDogToCamera,
+                                                 TurnDogRightOfCamera,     TurnDogLeftOfCamera,
+                                                 TurnDogWideRightOfCamera, TurnDogWideLeftOfCamera};
 void (*gDogSubPoseUpdateFuncs[6])() = {UpdateDogSubPose,           UpdateDogSubPose,
                                        UpdateDogSubPose,           UpdateDogSubPoseCondition3,
                                        UpdateDogSubPoseCondition4, UpdateDogSubPoseCondition5};

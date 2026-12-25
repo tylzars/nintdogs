@@ -452,7 +452,7 @@ void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed) {
 }
 
 void InitOwnerProfile(struct OwnerProfile *profile) {
-    struct Unk0214d750B *system;
+    struct ClockAndTouch *system;
     struct RTCDate *date;
     struct RTCTime *time;
     s16 nameIndex;
@@ -469,12 +469,12 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
     OS_GetOwnerInfo(&ownerInfo);
     OS_GetMacAddress(macAddress);
     system = gClockAndTouch;
-    date = &system->mUnk_1c;
-    dateTime.mUnk_00B[5] = system->mUnk_1c.mYear;
+    date = &system->mDate;
+    dateTime.mUnk_00B[5] = system->mDate.mYear;
     dateTime.mUnk_00B[4] = date->mMonth;
-    time = &system->mUnk_2c;
+    time = &system->mTime;
     dateTime.mUnk_00B[3] = date->mDay;
-    dateTime.mUnk_00B[2] = system->mUnk_2c.mHour;
+    dateTime.mUnk_00B[2] = system->mTime.mHour;
     nameIndex = 0;
     dateTime.mUnk_00B[1] = time->mMinute;
     macLast = macAddress[5];

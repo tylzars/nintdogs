@@ -2,8 +2,8 @@
     .thumb
 
 // Filler of the secure area, between the calls below.
-    .global data_02000000
-data_02000000:
+    .global gArm9TextStart
+gArm9TextStart:
     .incbin "extract/usa/arm9/arm9.bin", 0x0, 0x66
 // Signed remainder through the BIOS division: swi 9.
     .global Mod

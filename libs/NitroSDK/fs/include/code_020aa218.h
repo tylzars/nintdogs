@@ -47,7 +47,7 @@ struct BowlWork;
 struct DiscWork;
 struct Unk0210d688;
 struct ItemHeldParams;
-struct Unk02159e0c;
+struct ModelLoader;
 struct Unk02081174;
 
 struct BowlWork {
@@ -101,8 +101,8 @@ s32 GetBowlRadius(struct ItemObject *item);
 void ConsumeBowlServings(struct ItemObject *item, s32 amount);
 s32 GetBowlServings(struct ItemObject *item);
 void RegisterBowlItemCallbacks(s32 kind);
-void CreateBowlItem(struct Unk02159e0c *loader);
-void LoadBowlModels(struct Unk02159e0c *loader);
+void CreateBowlItem(struct ModelLoader *loader);
+void LoadBowlModels(struct ModelLoader *loader);
 s32 func_020abcf0(s32 item, s32 number);
 void UpdateDiscState(struct ItemObject *item);
 void CollideDisc(struct ItemObject *item);

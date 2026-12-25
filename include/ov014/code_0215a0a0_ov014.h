@@ -5,7 +5,7 @@
 #include "code_0209be34.h"
 #include "code_02002e40.h"
 
-struct Unk02007344;
+struct SizedTextCanvas;
 struct CameraPathData;
 struct Font;
 struct EventMessageScreen;
@@ -17,7 +17,7 @@ struct EventMessageScreen {
     /* 008 */ struct CameraPathData *mMessageFile;
     /* 00c */ struct Unk020cb9f8 mMessages;
     /* 038 */ struct Unk020cbf5c mWindowState;
-    /* 398 */ struct Unk02007344 *mTextChars;
+    /* 398 */ struct SizedTextCanvas *mTextChars;
     /* 39c */ u16 mScreenMap[1];
 };
 

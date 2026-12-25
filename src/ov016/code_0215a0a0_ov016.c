@@ -77,10 +77,10 @@ const u8 gGridEditorChars[0x400] = {
 void InitGridEditor(void) {
     NNSFndHeapHandle heap;
     struct GridEditor *editor;
-    struct Unk020068b4Z heapParams;
+    struct DebugMonitorParams heapParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mUnk_00 = 0xff;
+    heapParams.mGroupId = 0xff;
     heapParams.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapParams);
     NopInitDebugMonitorCallbacks(heap, 4);

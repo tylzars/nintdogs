@@ -1385,7 +1385,7 @@ BOOL IsBringingDogAway(void) {
 char gTanTasteBNsbcaName[] = "Tan_taste_b.nsbca";
 struct Unk02139c20 gDogEmitterResIds = {{0x1f, 0x1c, 0x1d, 0x1e, 0x1b, 0x20, 0x21, 0x22, 0x23}};
 u16 gDogStat5Limits[9] = {0x7d0, 0x7d0, 0x1770, 0x1770, 0x1770, 0x7d0, 0x7d0, 0x1770, 0x1770};
-struct Unk01ffb34cF gDogMouthAnims[22] = {
+struct DogLayerAnim gDogMouthAnims[22] = {
     {615, 20, 1, 0}, {33, 20, 0, 0},  {33, 10, 1, 0}, {0, 10, 1, 0},  {34, 20, 1, 0}, {35, 20, 1, 0},
     {390, 5, 1, 0},  {394, 5, 1, 0},  {395, 5, 1, 0}, {387, 5, 1, 0}, {577, 5, 1, 0}, {37, 10, 1, 0},
     {37, 10, 1, 0},  {482, 5, 1, 0},  {443, 5, 1, 0}, {387, 5, 2, 0}, {376, 5, 1, 0}, {36, 10, 1, 0},
@@ -1724,7 +1724,7 @@ BOOL IsDogSleepTime(struct DogObject *dog) {
     s16 minutes;
     struct Unk02139a78 spans;
 
-    time = &gClockAndTouch->mUnk_2c;
+    time = &gClockAndTouch->mTime;
     saveData = dog->mSaveData;
     hours = time->mHour - saveData->mUnk_75;
     minutes = ComputeMinuteDiff(time, saveData);
@@ -1822,7 +1822,7 @@ void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1) {
     s32 v4;
 
     {
-        struct RTCTime *v5 = &gClockAndTouch->mUnk_2c;
+        struct RTCTime *v5 = &gClockAndTouch->mTime;
         struct DogSaveData *v6 = a0->mSaveData;
         s16 v7 = v5->mHour - v6->mUnk_75;
         s16 v8 = ComputeMinuteDiff(v5, v6);
@@ -2056,9 +2056,9 @@ void ResetDogBringDelay(struct DogObject *dog) {
 }
 
 static inline void SetRecordDateTime_inline(struct Unk02027f7cD *record) {
-    struct Unk0214d750B *clock = gClockAndTouch;
-    struct RTCTime *time = &clock->mUnk_2c;
-    struct RTCDate *date = &clock->mUnk_1c;
+    struct ClockAndTouch *clock = gClockAndTouch;
+    struct RTCTime *time = &clock->mTime;
+    struct RTCDate *date = &clock->mDate;
 
     record->mUnk_10[5] = date->mYear;
     record->mUnk_10[4] = date->mMonth;
@@ -2919,7 +2919,7 @@ void SaveDogReactionLevels(struct DogObject *dog) {
     s16 recordIndex;
     struct Unk02027f7cD *record;
     struct Unk020d0304 *ownerTag;
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     struct RTCDate *date;
     struct RTCTime *time;
 
@@ -2941,12 +2941,12 @@ void SaveDogReactionLevels(struct DogObject *dog) {
                         record->mUnk_00.mUnk_00.mUnk_04 == ownerTag->mUnk_00.mUnk_04 &&
                         record->mUnk_00.mUnk_08 == ownerTag->mUnk_08 && record->mUnk_00.mUnk_0a == ownerTag->mUnk_0a) {
                         clock = gClockAndTouch;
-                        record->mUnk_10[5] = clock->mUnk_1c.mYear;
-                        date = &clock->mUnk_1c;
+                        record->mUnk_10[5] = clock->mDate.mYear;
+                        date = &clock->mDate;
                         record->mUnk_10[4] = date->mMonth;
                         record->mUnk_10[3] = date->mDay;
-                        time = &clock->mUnk_2c;
-                        record->mUnk_10[2] = clock->mUnk_2c.mHour;
+                        time = &clock->mTime;
+                        record->mUnk_10[2] = clock->mTime.mHour;
                         record->mUnk_10[1] = time->mMinute;
                         record->mUnk_10[0] = time->mSecond;
                         record->mUnk_10[6] = 0;
@@ -3191,7 +3191,7 @@ void (*data_02139ea8[25])(struct DogObject *) = {
 s32 data_02139d18[7] = {0x24000, 0x24000, 0x24000, 0x24000, 0x48000, 0x48000, 0x4000};
 struct DogFrontLegLengths data_02139b98[2] = {{0x73b, 0x5b6}, {0x37b, 0x35a}};
 s16 gDogStartStats[8] = {0x2710, 0, 0, 0x7d0, 0x3e8, 0, 0, 0x1f40};
-struct Unk01ffb34cF data_02139f84[20] = {
+struct DogLayerAnim data_02139f84[20] = {
     {615, 20, 1, 0}, {0, 10, 1, 0},  {53, 10, 1, 0}, {49, 10, 1, 0}, {40, 60, 1, 0}, {46, 60, 1, 0}, {45, 100, 1, 0},
     {44, 100, 1, 0}, {54, 10, 1, 0}, {50, 10, 1, 0}, {41, 10, 1, 0}, {47, 10, 1, 0}, {55, 10, 1, 0}, {51, 10, 1, 0},
     {42, 10, 1, 0},  {48, 10, 1, 0}, {0, 1, 1, 60},  {52, 1, 1, 0},  {43, 1, 1, 0},  {43, 1, 1, 0},
@@ -4118,7 +4118,7 @@ static inline void *GetDogStatsEffects(void) {
 }
 
 Vec3 data_02139af0 = {0, 0x1800, 0x1800};
-struct Unk01ffb34cF data_0213a7d0[98] = {
+struct DogLayerAnim data_0213a7d0[98] = {
     {615, 20, 1, 0},  {390, 20, 1, 0}, {391, 20, 1, 0}, {393, 20, 1, 0},  {392, 20, 1, 0},  {394, 20, 1, 0},
     {395, 20, 1, 0},  {387, 20, 1, 0}, {388, 20, 1, 0}, {389, 20, 1, 0},  {403, 10, 1, 0},  {443, 20, 1, 0},
     {105, 20, 1, 0},  {112, 20, 1, 0}, {111, 20, 1, 0}, {114, 10, 1, 0},  {113, 10, 1, 0},  {468, 20, 2, 0},
@@ -4538,7 +4538,7 @@ void UpdateDogStatsPerMinute(struct DogObject *dog) {
             break;
     }
     {
-        struct RTCTime *time = &gClockAndTouch->mUnk_2c;
+        struct RTCTime *time = &gClockAndTouch->mTime;
         struct DogSaveData *save = dog->mSaveData;
         s16 hours = time->mHour - save->mUnk_75;
         s16 minutes = ComputeMinuteDiff(time, save);
@@ -14245,7 +14245,7 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     s32 variant;
     s16 slot;
     struct Trick *record;
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     struct RTCDate *date;
     struct RTCTime *time;
     s32 dogIndex;
@@ -14260,12 +14260,12 @@ void WriteNewTrickRecord(struct DogObject *dog) {
     record->mCount = 1;
     record->mId = trickId;
     clock = gClockAndTouch;
-    date = &clock->mUnk_1c;
-    record->mUnk_0d = clock->mUnk_1c.mYear;
+    date = &clock->mDate;
+    record->mUnk_0d = clock->mDate.mYear;
     record->mUnk_0c = date->mMonth;
-    time = &clock->mUnk_2c;
+    time = &clock->mTime;
     record->mUnk_0b = date->mDay;
-    record->mUnk_0a = clock->mUnk_2c.mHour;
+    record->mUnk_0a = clock->mTime.mHour;
     record->mUnk_09 = time->mMinute;
     record->mUnk_08 = time->mSecond;
     record->mUnk_0e = 0;
@@ -14340,17 +14340,17 @@ static inline s32 CountLearnedTricks_inline(struct DogObject *dog) {
 }
 
 static inline void StampTrickDate_inline(struct Trick *record) {
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     struct RTCDate *date;
     struct RTCTime *time;
 
     clock = gClockAndTouch;
-    date = &clock->mUnk_1c;
-    record->mUnk_0d = clock->mUnk_1c.mYear;
+    date = &clock->mDate;
+    record->mUnk_0d = clock->mDate.mYear;
     record->mUnk_0c = date->mMonth;
-    time = &clock->mUnk_2c;
+    time = &clock->mTime;
     record->mUnk_0b = date->mDay;
-    record->mUnk_0a = clock->mUnk_2c.mHour;
+    record->mUnk_0a = clock->mTime.mHour;
     record->mUnk_09 = time->mMinute;
     record->mUnk_08 = time->mSecond;
     record->mUnk_0e = 0;
@@ -15400,12 +15400,12 @@ u16 data_02139ac0[5] = {0x1388, 0xfa0, 0xbb8, 0x7d0, 0x3e8};
 char *data_02139ce4[6] = {
     data_02139b08, gWinkBNsbtpName, data_02139b28, gWinkDNsbtpName, data_02139b48, gWinkFNsbtpName,
 };
-struct Unk01ffb34cG data_02139f0c[10] = {
+struct DogAimBlendRate data_02139f0c[10] = {
     {0x1000, 0x80, 0x80},   {0x400, 0x80, 0x80},    {0x800, 0x100, 0x100},   {0x1000, 0x200, 0x200},
     {0x200, 0x40, 0x40},    {0x100, 0x20, 0x20},    {0x1000, 0x1000, 0x19a}, {0x1000, 0x1000, 0x334},
     {0x1000, 0x19a, 0x19a}, {0x1000, 0x334, 0x334},
 };
-struct Unk01ffb34cF *data_02139b68[4] = {0, data_0213a7d0, gDogMouthAnims, data_02139f84};
+struct DogLayerAnim *data_02139b68[4] = {0, data_0213a7d0, gDogMouthAnims, data_02139f84};
 s16 data_0213a100[9][9] = {{-1, 559, 563, 565, 569, 573, 574, 581, 582}, {551, -1, 564, 565, 569, 573, 574, 581, 582},
                            {552, 562, -1, 565, 569, 573, 574, 581, 582}, {553, 559, 563, -1, 570, 575, 576, 583, 584},
                            {554, 559, 563, 566, -1, 577, 578, 583, 584}, {555, 559, 563, 567, 571, -1, 578, 583, 584},
@@ -15590,7 +15590,7 @@ u16 data_02139be4[9] = {200, 100, 300, 100, 900, 200, 200, 900, 900};
 char data_02139b48[] = "wink_e.nsbtp";
 char data_02139b28[] = "wink_c.nsbtp";
 s16 data_02139aa8[5] = {-1, 0, 1, 1, 1};
-s32 data_02139d70[9] = {0, 0, 0, 1, 4, 7, 8, 13, 14};
+s32 gDogPoseSubPoses[9] = {0, 0, 0, 1, 4, 7, 8, 13, 14};
 s32 data_02139ffc[32] = {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1,
                          1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0};
 struct Unk0213aa1c data_0213aa1c[25] = {
@@ -16201,7 +16201,7 @@ u8 data_02139e0c[7][9] = {
     {5, 4, 3, 2, 1, 3, 1, 0, 0}, {5, 4, 3, 2, 1, 3, 1, 0, 0}, {4, 5, 1, 3, 2, 3, 1, 0, 0}, {4, 5, 2, 3, 1, 3, 1, 0, 0},
     {5, 4, 3, 2, 1, 3, 1, 0, 0}, {5, 4, 3, 2, 1, 3, 1, 0, 0}, {3, 3, 3, 3, 3, 3, 3, 0, 0},
 };
-struct Unk01ffb34cI data_02139d50[8] = {
+struct DogWinkAnim data_02139d50[8] = {
     {0, 1, 2}, {1, 1, 1}, {2, 1, 1}, {0, 1, 0}, {0, 1, 0}, {3, 1, 2}, {4, 1, 0}, {5, 1, 0},
 };
 
@@ -16879,16 +16879,16 @@ void UpdateDog(void *object) {
         }
         {
             s16 j;
-            struct Unk01ffb34cG *blendRow;
+            struct DogAimBlendRate *blendRow;
             s32 goal;
             s32 firstStep;
             s32 secondStep;
 
             for (j = 0; j < 2; j++) {
                 blendRow = &data_02139f0c[dog->mAimModes[j]];
-                goal = blendRow->mUnk_00;
-                firstStep = blendRow->mUnk_04;
-                secondStep = blendRow->mUnk_08;
+                goal = blendRow->mBlendLimit;
+                firstStep = blendRow->mBlendPerFrame;
+                secondStep = blendRow->mFirstBlendPerFrame;
                 if ((dog->mAimModes[j] != 0 || (prevChainModes[j] != 8 && prevChainModes[j] != 8)) &&
                     dog->mAimModes[j] != prevChainModes[j]) {
                     dog->mAimBlends[j] = 0;
@@ -17138,11 +17138,11 @@ void UpdateDog(void *object) {
             }
         }
         if (dog->mWinkKind != prevWinkKind) {
-            if (data_02139d50[dog->mWinkKind].mUnk_00 != data_02139d50[prevWinkKind].mUnk_00) {
-                SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[data_02139d50[dog->mWinkKind].mUnk_00]));
+            if (data_02139d50[dog->mWinkKind].mFileIndex != data_02139d50[prevWinkKind].mFileIndex) {
+                SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[data_02139d50[dog->mWinkKind].mFileIndex]));
             }
-            matAnim->mUnk_00.mUnk_00 = data_02139d50[dog->mWinkKind].mUnk_03;
-            matAnim->mUnk_00.mUnk_08 = data_02139d50[dog->mWinkKind].mUnk_02 << 12;
+            matAnim->mUnk_00.mUnk_00 = data_02139d50[dog->mWinkKind].mPlayMode;
+            matAnim->mUnk_00.mUnk_08 = data_02139d50[dog->mWinkKind].mSpeed << 12;
             dog->mCounters.mUnk_0e = 0;
         }
         switch (dog->mWinkKind) {
@@ -17192,7 +17192,7 @@ void UpdateDog(void *object) {
                         resourceId = data_0213b3e0[resourceId].mUnk_00;
                         break;
                     default:
-                        resourceId = data_02139b68[j][(s16) resourceId].mUnk_00;
+                        resourceId = data_02139b68[j][(s16) resourceId].mDataId;
                         break;
                 }
                 if (resourceId < 0x267u) {
@@ -17278,12 +17278,12 @@ void UpdateDog(void *object) {
                                 anmData = dog->mAnimResources[j];
                                 if (anmData) {
                                     startFrame = -1;
-                                    frameStep = data_02139b68[j][dog->mAnimIds[j]].mUnk_04;
+                                    frameStep = data_02139b68[j][dog->mAnimIds[j]].mSpeed;
                                     layerResourceId = dog->mAnimDataIds[j];
                                     loopMode =
                                         (s8) (layerResourceId < 0x267u ? data_0212c9dc[layerResourceId].mUnk_04 : 0);
-                                    blendFrames = data_02139b68[j][dog->mAnimIds[j]].mUnk_02;
-                                    startMode = data_02139b68[j][dog->mAnimIds[j]].mUnk_05;
+                                    blendFrames = data_02139b68[j][dog->mAnimIds[j]].mBlendFrameCount;
+                                    startMode = data_02139b68[j][dog->mAnimIds[j]].mStartMode;
                                 } else {
                                     tableIndex = data_02139aa8[data_02139b78[j].mUnk_00];
                                     while (tableIndex != -1) {
@@ -17302,7 +17302,8 @@ void UpdateDog(void *object) {
                                     if (sourceLayer == 0) {
                                         blendFrames = data_0213b3e0[dog->mAnimIds[sourceLayer]].mUnk_02;
                                     } else {
-                                        blendFrames = data_02139b68[sourceLayer][dog->mAnimIds[sourceLayer]].mUnk_02;
+                                        blendFrames =
+                                            data_02139b68[sourceLayer][dog->mAnimIds[sourceLayer]].mBlendFrameCount;
                                     }
                                     startMode = -1;
                                 }
@@ -17682,9 +17683,9 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         zAxis.y = zAxisY;
         zAxis.z = zAxisZ;
         lowerSize = GetDogScale(dog);
-        lowerBase = data_02139b98[func_02027458(dog)].mUnk_04;
+        lowerBase = data_02139b98[func_02027458(dog)].mLowerLength;
         upperSize = GetDogScale(dog);
-        upperBase = data_02139b98[func_02027458(dog)].mUnk_00;
+        upperBase = data_02139b98[func_02027458(dog)].mUpperLength;
         upperScale = upperSize;
         lowerProduct = (s64) lowerBase * lowerSize + 0x800;
         ComputeMiddleJointPos(&dog->mAimBendPoints[chain], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[chain].x,

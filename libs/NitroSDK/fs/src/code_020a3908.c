@@ -463,7 +463,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
     struct HotelSelectScene *self = scene;
     Unk02085d14 *nceData;
     struct CellLayout *cellLayout;
-    struct Unk02085ce8 *labelLayout;
+    struct LabelLayout *labelLayout;
     struct CellLayer *layerData;
     s32 i;
 

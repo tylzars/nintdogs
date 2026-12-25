@@ -142,10 +142,10 @@ void InitConsoleTestScreen(void) {
     struct DisplaySettings *display;
     s32 kind;
     s32 shownKind;
-    struct Unk020068b4Z heapGroup;
+    struct DebugMonitorParams heapGroup;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mGroupId = 0xff;
     heapGroup.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapGroup);
     NopInitDebugMonitorCallbacks(heap, 4);

@@ -418,12 +418,12 @@ BOOL QueueResPlttTransfer(NNSG3dResTex *tex) {
     return TRUE;
 }
 
-struct Unk02007344 *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode) {
+struct SizedTextCanvas *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode) {
     u16 width;
     u16 height;
     u32 size;
     u8 *chars;
-    struct Unk02007344 *canvas;
+    struct SizedTextCanvas *canvas;
     vu16 fill;
 
     width = widthTiles << 3;
@@ -439,9 +439,9 @@ struct Unk02007344 *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 
     chars = HeapAlloc(heap, size);
     fill = 0;
     MIi_CpuClear16(fill, chars, size);
-    canvas = HeapAlloc(heap, sizeof(struct Unk02007344));
-    InitTextCanvas(&canvas->mUnk_00, chars, width, height, colorMode, 0);
-    canvas->mUnk_10 = size;
+    canvas = HeapAlloc(heap, sizeof(struct SizedTextCanvas));
+    InitTextCanvas(&canvas->mCanvas, chars, width, height, colorMode, 0);
+    canvas->mCharSize = size;
     return canvas;
 }
 
@@ -454,9 +454,9 @@ const s16 gDogEffectFrames11[12] = {6, 0x12, 0x1e, 0x35, 0x40, 0x4d, 0x5a, 0x68,
 
 const s16 gDogEffectFrames7[8] = {0xf, 0x21, 0x33, 0x43, 0x53, 0x7b, 0x8d, -1};
 
-struct Unk0214d750B *gClockAndTouch;
+struct ClockAndTouch *gClockAndTouch;
 
-s32 UploadTextCanvas(struct Unk02007344 *canvas, s32 tileX, s32 tileY) {
+s32 UploadTextCanvas(struct SizedTextCanvas *canvas, s32 tileX, s32 tileY) {
     s32 row;
     s32 tile;
     s32 offset;
@@ -468,11 +468,11 @@ s32 UploadTextCanvas(struct Unk02007344 *canvas, s32 tileX, s32 tileY) {
     void (*load)(void *, s32, u32);
 
     tile = tileX + (tileY << 5);
-    src = canvas->mUnk_00.mCharBase;
-    tileBytes = canvas->mUnk_00.mUnk_08 == 0 ? 0x20 : 0x40;
+    src = canvas->mCanvas.mCharBase;
+    tileBytes = canvas->mCanvas.mUnk_08 == 0 ? 0x20 : 0x40;
     offset = tileBytes * tile;
-    rowCount = canvas->mUnk_00.mHeight >> 3;
-    rowBytes = canvas->mUnk_10 / rowCount;
+    rowCount = canvas->mCanvas.mHeight >> 3;
+    rowBytes = canvas->mCharSize / rowCount;
     row = 0;
     if (rowCount <= 0) {
         return rowBytes;
@@ -480,9 +480,9 @@ s32 UploadTextCanvas(struct Unk02007344 *canvas, s32 tileX, s32 tileY) {
     load = gLoadBgCharFunctions[2];
     do {
         load(src, offset, rowBytes);
-        height = canvas->mUnk_00.mHeight;
+        height = canvas->mCanvas.mHeight;
         row++;
-        src += (canvas->mUnk_00.mWidth >> 3) * tileBytes;
+        src += (canvas->mCanvas.mWidth >> 3) * tileBytes;
         offset += tileBytes << 5;
     } while (row < height >> 3);
     return height;
@@ -548,19 +548,19 @@ static inline BOOL IsRtcTimeValid_inline(struct RTCTime *time) {
 }
 
 void StoreRtcReading(RTCResult result, void *arg) {
-    struct Unk0214d750B *clock = arg;
+    struct ClockAndTouch *clock = arg;
 
     if (result != RTC_RESULT_SUCCESS) {
         return;
     }
-    if (IsRtcDateValid_inline(&clock->mUnk_00) == 0) {
+    if (IsRtcDateValid_inline(&clock->mReadDate) == 0) {
         return;
     }
-    if (IsRtcTimeValid_inline(&clock->mUnk_10) == 0) {
+    if (IsRtcTimeValid_inline(&clock->mReadTime) == 0) {
         return;
     }
-    clock->mUnk_1c = clock->mUnk_00;
-    clock->mUnk_2c = clock->mUnk_10;
+    clock->mDate = clock->mReadDate;
+    clock->mTime = clock->mReadTime;
 }
 
 s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time) {
@@ -578,12 +578,12 @@ s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time) {
     return result;
 }
 
-struct Unk0214d750B *InitClockAndTouch(NNSFndHeapHandle heap) {
-    struct Unk0214d750B *clock;
+struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap) {
+    struct ClockAndTouch *clock;
     struct RTCTime *time;
     TPCalibrateParam calibration;
 
-    clock = HeapAlloc(heap, sizeof(struct Unk0214d750B));
+    clock = HeapAlloc(heap, sizeof(struct ClockAndTouch));
     TP_Init();
     if (TP_GetUserInfo(&calibration) != 0) {
         TP_SetCalibrateParam(&calibration);
@@ -591,45 +591,45 @@ struct Unk0214d750B *InitClockAndTouch(NNSFndHeapHandle heap) {
     SendTouchCommand3(3, 0x1e);
     TP_WaitBusy(8);
     TP_CheckError(8);
-    clock->mUnk_00.mYear = 0;
-    clock->mUnk_00.mMonth = 1;
-    clock->mUnk_00.mDay = 1;
-    clock->mUnk_00.mWeek = 0;
-    clock->mUnk_10.mHour = 0;
-    clock->mUnk_10.mMinute = 0;
-    clock->mUnk_10.mSecond = 0;
-    time = &clock->mUnk_10;
+    clock->mReadDate.mYear = 0;
+    clock->mReadDate.mMonth = 1;
+    clock->mReadDate.mDay = 1;
+    clock->mReadDate.mWeek = 0;
+    clock->mReadTime.mHour = 0;
+    clock->mReadTime.mMinute = 0;
+    clock->mReadTime.mSecond = 0;
+    time = &clock->mReadTime;
     while (GetDateAndTime(clock, time) != RTC_RESULT_SUCCESS) {
     }
-    clock->mUnk_1c = clock->mUnk_00;
-    clock->mUnk_2c = clock->mUnk_10;
+    clock->mDate = clock->mReadDate;
+    clock->mTime = clock->mReadTime;
     clock->mUnk_38 = 0;
-    clock->mUnk_3c.mX = 0;
-    clock->mUnk_3c.mY = 0;
-    clock->mUnk_3c.mTouch = 0;
-    clock->mUnk_3c.mValidity = 3;
+    clock->mTouch.mX = 0;
+    clock->mTouch.mY = 0;
+    clock->mTouch.mTouch = 0;
+    clock->mTouch.mValidity = 3;
     gClockAndTouch = clock;
     return clock;
 }
 
 // Takes a touch sample and asks for the date and time, once per main loop pass.
 s32 UpdateClockAndTouch(void) {
-    struct Unk0214d750B *touchRecord;
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *touchRecord;
+    struct ClockAndTouch *clock;
     TPData sample;
 
     TP_RequestSamplingAsync();
     if (TP_WaitCalibratedResult(&sample) == 0) {
         touchRecord = gClockAndTouch;
-        touchRecord->mUnk_3c = sample;
+        touchRecord->mTouch = sample;
     }
     clock = gClockAndTouch;
-    return GetDateAndTimeAsync(clock, &clock->mUnk_10, StoreRtcReading, clock);
+    return GetDateAndTimeAsync(clock, &clock->mReadTime, StoreRtcReading, clock);
 }
 
 void GetTouchData(TPData *samples, s32 count) {
     s32 index;
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
 
     index = 0;
     if (count <= 0) {
@@ -637,7 +637,7 @@ void GetTouchData(TPData *samples, s32 count) {
     }
     clock = gClockAndTouch;
     do {
-        samples[index] = clock->mUnk_3c;
+        samples[index] = clock->mTouch;
         index++;
     } while (index < count);
 }

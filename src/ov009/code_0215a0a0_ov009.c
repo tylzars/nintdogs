@@ -170,14 +170,14 @@ s32 InitNinlogoScreen(void) {
     struct NinlogoWork *work;
     struct NinlogoWork *winkWork;
     struct NinlogoWork *drawWork;
-    struct Unk020068b4Z heapGroup;
+    struct DebugMonitorParams heapGroup;
     u8 allocWork[16];
     u8 name[16];
     struct DisplaySettingsDesc params;
     enum { func_ov009_0215a47c_enum } resFile;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mUnk_00 = 0xff;
+    heapGroup.mGroupId = 0xff;
     heapGroup.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapGroup);
     NopInitDebugMonitorCallbacks(heap, 5);

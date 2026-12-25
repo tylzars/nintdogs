@@ -54,7 +54,7 @@ struct KeyState {
 };
 
 s32 DC_StoreAll(void);
-extern u8 data_02000000[];
+extern u8 gArm9TextStart[];
 extern const u16 gExceptionScreenKeys[];
 extern struct HeapCall *gCurrentHeapCall;
 extern struct StartupMemory gStartupMemory;
@@ -111,7 +111,7 @@ struct BrightnessFade;
 struct OamEntry;
 struct Unk02006cb4;
 struct Unk0207e314;
-struct Unk02085ce8;
+struct LabelLayout;
 struct ShopParams;
 struct Unk020cbf5c;
 struct BgImage;
@@ -648,7 +648,7 @@ struct CellLayer {
     /* 0c */ Unk02085d14 *mImages;
     /* 10 */ void *mPalette;
     /* 14 */ void *mChars;
-    /* 18 */ struct Unk02085ce8 *mLabelLayout;
+    /* 18 */ struct LabelLayout *mLabelLayout;
     /* 1c */ s32 mCharSize;
     /* 20 */ u16 mCellCount;
     /* 22 */ u16 mImageCount;
@@ -765,7 +765,7 @@ struct Console {
 };
 
 s32 _ll_udiv();
-extern NNSFndHeapHandle data_0214cd94;
+extern NNSFndHeapHandle gFieldHeapCopy;
 extern struct DisplaySettings *gDisplaySettings;
 extern struct BrightnessFade gSubBrightnessFade;
 extern struct BrightnessFade gMainBrightnessFade;

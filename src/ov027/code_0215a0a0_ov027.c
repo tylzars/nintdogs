@@ -69,16 +69,16 @@ void InitCompeTextScreen(void) {
     s32 entry;
     s32 column;
     s32 row;
-    struct Unk02007344 *textChars;
+    struct SizedTextCanvas *textChars;
     void *heap;
     struct DisplaySettings *display;
     struct CompeTextScreen *screen;
     vu16 fill;
-    struct Unk020068b4Z heapParams;
+    struct DebugMonitorParams heapParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mUnk_00 = 0xff;
+    heapParams.mGroupId = 0xff;
     heapParams.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapParams);
     NopInitDebugMonitorCallbacks(heap, 4);
@@ -104,7 +104,7 @@ void InitCompeTextScreen(void) {
     screen->mTextChars = CreateTextCanvas(heap, 0x20, 0x18, 0);
     textChars = screen->mTextChars;
     fill = 0;
-    MIi_CpuClear16(fill, textChars->mUnk_00.mCharBase, textChars->mUnk_10);
+    MIi_CpuClear16(fill, textChars->mCanvas.mCharBase, textChars->mCharSize);
     for (row = 0; row < 0x18; row++) {
         for (column = 0; column < 0x20; column++) {
             entry = column + row * 0x20;
@@ -138,10 +138,10 @@ void UpdateCompeTextScreen(void) {
 }
 
 void UploadCompeText(void) {
-    struct Unk02007344 *textChars;
+    struct SizedTextCanvas *textChars;
 
     textChars = gCompeTextScreen->mTextChars;
-    func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
+    func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
     UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
 }
 
@@ -149,7 +149,7 @@ void UploadCompeText(void) {
 s32 RunCompeTextScreen(void) {
     BOOL running;
     u8 drawRecord[24];
-    struct Unk02007344 *textChars;
+    struct SizedTextCanvas *textChars;
 
     running = TRUE;
     InitCompeTextScreen();
@@ -169,7 +169,7 @@ s32 RunCompeTextScreen(void) {
         }
         FinishDisplayFrame();
         textChars = gCompeTextScreen->mTextChars;
-        func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
+        func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
         UploadTextCanvas(gCompeTextScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);

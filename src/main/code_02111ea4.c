@@ -48,15 +48,15 @@ struct Unk02111fc4 *gEffects;
 
 // reads the clock and sets the time of day by the lighting mode
 void UpdateTimeOfDay(void) {
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     u32 hour;
     u32 minute;
     s32 timeOfDay;
 
     clock = gClockAndTouch;
-    hour = clock->mUnk_2c.mHour;
+    hour = clock->mTime.mHour;
     gClockHour = hour;
-    minute = clock->mUnk_2c.mMinute;
+    minute = clock->mTime.mMinute;
     gClockMinute = minute;
     switch (gLightingMode) {
         default:

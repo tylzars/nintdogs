@@ -46,7 +46,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene);
 void SetupTrickListSceneMain(struct TrickListScene *scene);
 void NopUpdateTrickListScene(void);
 
-struct Unk02085ce8;
+struct LabelLayout;
 struct FriendListScene;
 struct TrickListConsoleView;
 struct TrickListSceneView;

@@ -10,8 +10,8 @@ extern const u8 gPivotElementIndices[][4];
 // Geometry commands sent after a joint callback, with the joint's matrix.
 struct JointMtxPacket {
     /* 00 */ u32 mCommands;
-    /* 04 */ u32 mUnk_04;
-    /* 08 */ u32 mUnk_08;
+    /* 04 */ u32 mFirstParam;
+    /* 08 */ u32 mSecondParam;
     /* 0c */ MtxFx43 mMtx;
     /* 3c */ Vec3 mScale;
 };

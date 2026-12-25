@@ -45,7 +45,7 @@ static inline struct FriendListScene *GetFriendListScene_inline(struct Console *
 }
 
 void PrintFriendListRow(s32 row, s32 listIndex) {
-    struct Unk02085ce8 *textBg = gConsole->mLayers[2].mLabelLayout;
+    struct LabelLayout *textBg = gConsole->mLayers[2].mLabelLayout;
     struct FriendProfile *record =
         GetFriendRecord((s16) GetFriendListScene_inline(gConsole)->mFriendIndices[listIndex]);
     s32 timesCount = record->mMeetCount;

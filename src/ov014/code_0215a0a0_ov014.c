@@ -70,11 +70,11 @@ void InitEventMessageScreen(void) {
     struct EventMessageScreen *screen;
     s32 column;
     s32 row;
-    struct Unk020068b4Z heapParams;
+    struct DebugMonitorParams heapParams;
     struct DisplaySettingsDesc displayParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mUnk_00 = 0xff;
+    heapParams.mGroupId = 0xff;
     heapParams.mUnk_02 = 0;
     CreateDebugMonitor(heap, &heapParams);
     NopInitDebugMonitorCallbacks(heap, 4);
@@ -150,7 +150,7 @@ static inline void DrawEventMessageChoice(struct TextCanvas *chars, struct Font 
 void UpdateEventMessageScreen(void) {
     s32 value;
     u32 line;
-    struct Unk02007344 *textChars;
+    struct SizedTextCanvas *textChars;
     struct TextAnchor specX;
     struct TextAnchor specY;
     struct TextAnchor choiceSpecX;
@@ -185,7 +185,7 @@ void UpdateEventMessageScreen(void) {
             case 2:
             case 3:
                 textChars = gEventMessageScreen->mTextChars;
-                ClearEventMessageChars(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
+                ClearEventMessageChars(textChars->mCanvas.mCharBase, textChars->mCharSize);
                 break;
         }
     }
@@ -196,7 +196,7 @@ void UpdateEventMessageScreen(void) {
             specX.mPosition = 0x40;
             specX.mBlockAlign = 0;
         }
-        DrawAlignedText(gFont, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct TextAnchor *) &specY, 1, 1,
+        DrawAlignedText(gFont, &gEventMessageScreen->mTextChars->mCanvas, specX, *(struct TextAnchor *) &specY, 1, 1,
                         gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
     }
     if (gEventMessageScreen->mWindowState.mUnk_02 == 5) {
@@ -206,7 +206,7 @@ void UpdateEventMessageScreen(void) {
             value = gEventMessageScreen->mWindowState.mUnk_4c[line];
             choiceSpecY.mPosition = 0x40 + line * 0xc;
             if (value != -1) {
-                DrawEventMessageChoice(&gEventMessageScreen->mTextChars->mUnk_00, gFont, choiceSpecX, choiceSpecY,
+                DrawEventMessageChoice(&gEventMessageScreen->mTextChars->mCanvas, gFont, choiceSpecX, choiceSpecY,
                                        gEventMessageScreen->mWindowState.mUnk_4c[line]);
             }
         }
@@ -214,16 +214,16 @@ void UpdateEventMessageScreen(void) {
 }
 
 void UploadEventMessageText(void) {
-    struct Unk02007344 *textChars;
+    struct SizedTextCanvas *textChars;
 
     textChars = gEventMessageScreen->mTextChars;
-    func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
+    func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
     UploadTextCanvas(gEventMessageScreen->mTextChars, 0, 0);
 }
 
 s32 RunEventMessageScreen(void) {
     BOOL running;
-    struct Unk02007344 *textChars;
+    struct SizedTextCanvas *textChars;
 
     running = TRUE;
     InitEventMessageScreen();
@@ -236,7 +236,7 @@ s32 RunEventMessageScreen(void) {
         }
         FinishDisplayFrame();
         textChars = gEventMessageScreen->mTextChars;
-        func_0208022c(textChars->mUnk_00.mCharBase, textChars->mUnk_10);
+        func_0208022c(textChars->mCanvas.mCharBase, textChars->mCharSize);
         UploadTextCanvas(gEventMessageScreen->mTextChars, 0, 0);
         RecordFrameTimes();
     } while (running != 0);

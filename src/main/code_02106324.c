@@ -91,7 +91,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     s32 v13;
     Unk02085d14 *v11;
     struct CellLayout *v12;
-    struct Unk02085ce8 *v14;
+    struct LabelLayout *v14;
     s32 v18;
     void *v23;
     void *v24;

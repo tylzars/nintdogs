@@ -6,7 +6,7 @@
 #include "matrix_4x3_basic_2.h"
 
 struct DogObject;
-struct Unk02159e0c;
+struct ModelLoader;
 struct ItemObject;
 struct Motion;
 struct SoundEmitter;

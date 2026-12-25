@@ -19,12 +19,12 @@ void SetAllDogsRandomCueAction(void) {
     struct RTCTime *time;
     void *dog;
     s32 seed;
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
 
     variant = 1;
     clock = gClockAndTouch;
-    time = &clock->mUnk_2c;
-    seed = time->mSecond + (clock->mUnk_2c.mHour + time->mMinute);
+    time = &clock->mTime;
+    seed = time->mSecond + (clock->mTime.mHour + time->mMinute);
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && GetDogSoundEmitter(dog)->mUnk_26 < 5) {

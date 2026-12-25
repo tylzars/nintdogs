@@ -213,7 +213,7 @@ void InitWalkMap(void *heap) {
         }
     }
     if (gWalkRun->mIsFirstPass != 0) {
-        gWalkMap->mUnk_36c4->mUnk_2305 = gClockAndTouch->mUnk_2c.mHour >> 2;
+        gWalkMap->mUnk_36c4->mUnk_2305 = gClockAndTouch->mTime.mHour >> 2;
         if (gWalkMap->mUnk_36c4->mUnk_2305 >= 6) {
             gWalkMap->mUnk_36c4->mUnk_2305 = 5;
         }

@@ -133,7 +133,7 @@ static inline u16 NextRandom_inline(u32 *state, s32 range) {
 
 // starts a sequence whose variables are drawn from the clock
 void PlayRandomSequence(void) {
-    struct Unk0214d750B *clock;
+    struct ClockAndTouch *clock;
     NNSSndHeap *heap;
     struct RTCTime *time;
     u32 random;
@@ -141,10 +141,10 @@ void PlayRandomSequence(void) {
 
     heap = gSoundWork.mHeap;
     clock = gClockAndTouch;
-    time = &clock->mUnk_2c;
+    time = &clock->mTime;
     RestoreSoundHeapLevel(0);
     func_0207306c(0x1c, heap);
-    random = time->mSecond + (clock->mUnk_2c.mHour + time->mMinute);
+    random = time->mSecond + (clock->mTime.mHour + time->mMinute);
     NNS_SndArcPlayerStartSeqArc(&gCommonSoundHandle, 0x12, 0);
     NNS_SndPlayerWriteVariable(&gCommonSoundHandle, 0, NextRandom_inline(&random, 6));
     NNS_SndPlayerWriteVariable(&gCommonSoundHandle, 1, NextRandom_inline(&random, 0xa));
