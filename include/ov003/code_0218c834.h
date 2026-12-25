@@ -7,120 +7,120 @@
 struct Unk02081174;
 struct DogObject;
 struct Unk0200cfc8Z;
-struct Unkov003_02198844;
-struct Unkov003_02198844B;
-struct Unkov003_0218c9d4X;
+struct DogQueueGaitTable;
+struct DogGaitLevels;
+struct MapToolPathView;
 
-struct Unkov003_02198844B {
-    /* 00 */ s32 mUnk_00[5];
+struct DogGaitLevels {
+    /* 00 */ s32 mLevels[5];
 };
 
-struct Unkov003_0218c9d4X {
+struct MapToolPathView {
     /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mPathIndex;
 };
 
-struct Unkov003_02198844 {
-    /* 0 */ struct Unkov003_02198844B mUnk_00;
+struct DogQueueGaitTable {
+    /* 0 */ struct DogGaitLevels mGaitLevels;
 };
 
-extern struct Unkov003_02198844 data_ov003_02198844;
+extern struct DogQueueGaitTable gDogQueueGaitLevels;
 
-void func_ov003_0218c834(struct DogObject *a0);
-void func_ov003_0218c9d4(struct DogObject *a0);
-void func_ov003_0218cb50(struct DogObject *a0);
-void func_ov003_0218cbd4(struct DogObject *a0);
-void func_ov003_0218cfd8(struct DogObject *a0);
-void func_ov003_0218d07c(struct DogObject *a0);
-void func_ov003_0218d268(struct DogObject *a0);
-void func_ov003_0218d280(struct DogObject *a0);
-void func_ov003_0218d298(struct DogObject *a0);
-void func_ov003_0218d2dc(struct DogObject *a0);
-void func_ov003_0218d378(struct DogObject *a0);
-void func_ov003_0218d414(struct DogObject *a0);
-void func_ov003_0218d428(struct DogObject *a0);
-void func_ov003_0218d43c(struct DogObject *a0);
-void func_ov003_0218d450(struct DogObject *a0);
-void func_ov003_0218d4b4(struct DogObject *a0);
+void UpdateDogFollowQueueState(struct DogObject *dog);
+void UpdateDogLeadQueueState(struct DogObject *dog);
+void UpdateDogJoinQueueState(struct DogObject *dog);
+void UpdateDogState1080(struct DogObject *dog);
+void UpdateDogState1079(struct DogObject *dog);
+void UpdateDogState1078(struct DogObject *dog);
+void UpdateDogState1077(struct DogObject *dog);
+void UpdateDogState1076(struct DogObject *dog);
+void UpdateDogState1075(struct DogObject *dog);
+void UpdateDogState1074(struct DogObject *dog);
+void UpdateDogState1073(struct DogObject *dog);
+void UpdateDogState1072(struct DogObject *dog);
+void UpdateDogState1071(struct DogObject *dog);
+void UpdateDogState1070(struct DogObject *dog);
+void UpdateDogState1069(struct DogObject *dog);
+void UpdateDogState1068(struct DogObject *dog);
 
-void func_ov003_0218d518(struct DogObject *a0);
-void func_ov003_0218d530(struct DogObject *a0);
-void func_ov003_0218d548(struct DogObject *a0, s32 a1, s32 a2);
-void func_ov003_0218d81c(struct DogObject *a0);
-void func_ov003_0218d95c(struct DogObject *a0);
-void func_ov003_0218db30(struct DogObject *a0);
-void func_ov003_0218dbb0(struct DogObject *a0);
-void func_ov003_0218dc30(struct DogObject *a0);
-void func_ov003_0218dcb8(struct DogObject *a0);
-void func_ov003_0218dd40(struct DogObject *a0);
-void func_ov003_0218ddb0(struct DogObject *a0);
-void func_ov003_0218deb8(struct DogObject *a0);
-void func_ov003_0218dec4(struct DogObject *a0);
-void func_ov003_0218ded0(struct DogObject *a0);
+void UpdateDogState1067(struct DogObject *dog);
+void UpdateDogState1066(struct DogObject *dog);
+void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAnimId);
+void UpdateDogState1065(struct DogObject *dog);
+void UpdateDogState1064(struct DogObject *dog);
+void UpdateDogState1063(struct DogObject *dog);
+void UpdateDogState1062(struct DogObject *dog);
+void UpdateDogState1061(struct DogObject *dog);
+void UpdateDogState1060(struct DogObject *dog);
+void UpdateDogState1059(struct DogObject *dog);
+void UpdateDogState1058(struct DogObject *dog);
+void UpdateDogState1057(struct DogObject *dog);
+void UpdateDogState1056(struct DogObject *dog);
+void UpdateDogTouchedAtBowlState(struct DogObject *dog);
 
-void func_ov003_0218e144(struct DogObject *a0);
-void func_ov003_0218e244(struct DogObject *a0);
-void func_ov003_0218e25c(struct DogObject *a0);
+void UpdateDogState1055(struct DogObject *dog);
+void UpdateDogState1054(struct DogObject *dog);
+void UpdateDogState1053(struct DogObject *dog);
 
 extern void (*gDogFloorEmitterCallbacks[])(struct Unk02081174 *);
 
-void func_ov003_0218e274(struct DogObject *a0, const s16 *a1, s32 a2);
+void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDrift);
 
-void func_ov003_0218ebbc(struct DogObject *a0);
-void func_ov003_0218ec30(struct DogObject *a0);
-void func_ov003_0218eca4(struct DogObject *a0);
-void func_ov003_0218ecd8(struct DogObject *a0);
-void func_ov003_0218ed04(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_ov003_0218f2dc(struct DogObject *a0);
-void func_ov003_0218f2ec(struct DogObject *a0);
-void func_ov003_0218f2fc(struct DogObject *a0);
+void UpdateDogState1052(struct DogObject *dog);
+void UpdateDogState1051(struct DogObject *dog);
+void UpdateDogState1050(struct DogObject *dog);
+void UpdateDogState1049(struct DogObject *dog);
+void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, s32 pulls, s32 changesState);
+void UpdateDogState1048(struct DogObject *dog);
+void UpdateDogState1047(struct DogObject *dog);
+void UpdateDogState1046(struct DogObject *dog);
 
-struct Unkov003_0218fd34Y;
+struct DogItemPosCopy;
 
-struct Unkov003_0218fd34Y {
-    /* 0 */ Vec3 mUnk_00;
+struct DogItemPosCopy {
+    /* 0 */ Vec3 mPos;
     /* c */ s32 pad_0c[1];
 };
 
-extern u16 data_ov003_02198830[];
+extern u16 gDogKindHoldFrameCounts[];
 
-void func_ov003_0218f30c(struct DogObject *a0, s32 a1);
-void func_ov003_0218f848(struct DogObject *a0);
-void func_ov003_0218f8c0(struct DogObject *a0);
-void func_ov003_0218fc44(struct DogObject *a0);
-void func_ov003_0218fd04(struct DogObject *a0);
-void func_ov003_0218fd10(struct DogObject *a0);
-void func_ov003_0218fd1c(struct DogObject *a0);
-void func_ov003_0218fd28(struct DogObject *a0);
-void func_ov003_0218fd34(struct DogObject *a0);
-void func_ov003_0218ffac(struct DogObject *a0);
-void func_ov003_0218ffc0(struct DogObject *a0);
+void UpdateDogHoldItemState(struct DogObject *dog, s32 hops);
+void UpdateDogState1045(struct DogObject *dog);
+void UpdateDogState1044(struct DogObject *dog);
+void UpdateDogState1043(struct DogObject *dog);
+void UpdateDogState1033(struct DogObject *dog);
+void UpdateDogState1032(struct DogObject *dog);
+void UpdateDogState1031(struct DogObject *dog);
+void UpdateDogState1030(struct DogObject *dog);
+void UpdateDogCircleItemState(struct DogObject *dog);
+void UpdateDogState1029(struct DogObject *dog);
+void UpdateDogState1028(struct DogObject *dog);
 
-void func_ov003_0218ffd0(struct DogObject *a0, s32 a1);
-void func_ov003_021902c8(struct DogObject *a0);
-void func_ov003_02190550(struct DogObject *a0);
-void func_ov003_02190834(struct DogObject *a0);
-void func_ov003_0219084c(struct DogObject *a0);
-void func_ov003_02190884(struct DogObject *a0);
-void func_ov003_021908bc(struct DogObject *a0);
-void func_ov003_021908d0(struct DogObject *a0, s32 a1, s32 a2);
+void UpdateDogFollowItemState(struct DogObject *dog, s32 nearAnimId);
+void UpdateDogState1027(struct DogObject *dog);
+void UpdateDogState1026(struct DogObject *dog);
+void UpdateDogState1025(struct DogObject *dog);
+void UpdateDogState1024(struct DogObject *dog);
+void UpdateDogState1023(struct DogObject *dog);
+void UpdateDogState1022(struct DogObject *dog);
+void UpdateDogWatchItemState(struct DogObject *dog, s32 walks, s32 walkFlags);
 
-void func_ov003_02190ba0(struct DogObject *a0);
-void func_ov003_02190d98(struct DogObject *a0);
-void func_ov003_02190f8c(struct DogObject *a0);
-void func_ov003_02191184(struct DogObject *a0);
-void func_ov003_021913c4(struct DogObject *a0);
-void func_ov003_021915ac(struct DogObject *a0);
-void func_ov003_0219178c(struct DogObject *a0);
+void UpdateDogState1021(struct DogObject *dog);
+void UpdateDogState1020(struct DogObject *dog);
+void UpdateDogState1019(struct DogObject *dog);
+void UpdateDogState1018(struct DogObject *dog);
+void UpdateDogState1017(struct DogObject *dog);
+void UpdateDogState1016(struct DogObject *dog);
+void UpdateDogState1015(struct DogObject *dog);
 
-void func_ov003_02191844(struct DogObject *a0);
-void func_ov003_021918f4(struct DogObject *a0);
-void func_ov003_02191b1c(struct DogObject *a0);
-void func_ov003_02191bcc(struct DogObject *a0);
-void func_ov003_02191cf4(struct DogObject *a0);
-void func_ov003_0219219c(struct DogObject *a0);
+void UpdateDogState1014(struct DogObject *dog);
+void UpdateDogState1013(struct DogObject *dog);
+void UpdateDogState1012(struct DogObject *dog);
+void UpdateDogState1011(struct DogObject *dog);
+void UpdateDogState1010(struct DogObject *dog);
+void UpdateDogState1009(struct DogObject *dog);
 
-void func_ov003_02192468(struct DogObject *a0);
+void UpdateDogState1008(struct DogObject *dog);
 void UpdateDogState1007(struct DogObject *dog);
 void UpdateDogState1006(struct DogObject *dog);
 void UpdateDogState1005(struct DogObject *dog);
