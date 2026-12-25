@@ -9,9 +9,9 @@
 #include "screen_data_unpack.h"
 
 struct ItemObject;
-void func_021143d8(struct ItemObject *a0, Vec3 *a1);
-void func_02114374(struct ItemObject *a0, Vec3 *a1);
-void func_02114360(struct ItemObject *a0, Vec3 *a1);
-void func_02114354(struct ItemObject *a0, s32 a1);
-void func_02114208(struct ItemObject *a0);
-void func_02114198(struct ItemObject *a0);
+void BounceBallOffDog(struct ItemObject *item, Vec3 *push);
+void BounceBallOnFloor(struct ItemObject *item, Vec3 *push);
+void BounceBallOffWall(struct ItemObject *item, Vec3 *push);
+void CatchOrFreeBallOnDogTouch(struct ItemObject *item, s32 dogIndex);
+void UpdateBallFlight(struct ItemObject *item);
+void CollideBall(struct ItemObject *item);

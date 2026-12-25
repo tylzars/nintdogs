@@ -77,11 +77,11 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
     if (dog == NULL) {
         return;
     }
-    value = func_02115354(dog);
+    value = GetDogCollarId(dog);
     if (value == -1) {
         value = 0;
     }
-    func_02115084(&collarPos, dog, value);
+    GetDogCollarPos(&collarPos, dog, value);
     func_020bd04c(lead->mUnk_88, 8, &collarPos);
     if (lead->mUnk_a4 == TRUE) {
         Vec3 holdPlanePoint = {0, 0, 0x1000};

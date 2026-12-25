@@ -57,7 +57,7 @@ void UpdateBubbleState(struct ItemObject *item) {
 
 void UpdateBubbleMoveLevel(struct ItemObject *item) {
     item->mStatus.mMoveLevel += 0xc000;
-    func_02112bb8(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, 0, 0, 0);
+    UpdateMoveLevel(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, 0, 0, 0);
 }
 
 void InitBalloonItem(struct ItemObject *item, s32 *heap) {

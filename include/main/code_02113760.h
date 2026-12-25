@@ -12,48 +12,48 @@ struct Unk0214cf5cB;
 struct CellLayout;
 struct ItemObject;
 struct CellState;
-struct Unk02113760B;
-struct Unk02113840W;
+struct PianoWork;
+struct PianoScreenData;
 struct ItemHeldParams;
-struct Unk0214a200;
+struct BallHeldParams;
 
-struct Unk02113760B {
-    /* 000 */ s32 mUnk_00;
+struct PianoWork {
+    /* 000 */ s32 mInstrument;
     /* 004 */ s32 mUnk_04;
-    /* 008 */ s8 mUnk_08;
-    /* 009 */ u8 mUnk_09;
+    /* 008 */ s8 mCameraDogIndex;
+    /* 009 */ u8 mTouchDelayTimer;
     /* 00a */ u8 pad_0a[0x2];
-    /* 00c */ void *mUnk_0c;
-    /* 010 */ struct CellLayout *mUnk_10;
-    /* 014 */ void *mUnk_14;
-    /* 018 */ NNSG2dBinaryFileHeader *mUnk_18;
-    /* 01c */ NNSG2dBinaryFileHeader *mUnk_1c;
-    /* 020 */ NNSG2dBinaryFileHeader *mUnk_20;
-    /* 024 */ NNSG2dBinaryFileHeader *mUnk_24;
-    /* 028 */ NNSG2dPaletteData *mUnk_28;
-    /* 02c */ struct Unk0214cf5cB *mUnk_2c;
-    /* 030 */ NNSG2dPaletteData *mUnk_30;
-    /* 034 */ struct Unk02113840W *mUnk_34;
-    /* 038 */ struct CellState mUnk_38[40];
-    /* 2b8 */ s32 mUnk_2b8;
+    /* 00c */ void *mRects;
+    /* 010 */ struct CellLayout *mCellLayout;
+    /* 014 */ void *mCells;
+    /* 018 */ NNSG2dBinaryFileHeader *mPaletteFile;
+    /* 01c */ NNSG2dBinaryFileHeader *mBgCharsFile;
+    /* 020 */ NNSG2dBinaryFileHeader *mBgPaletteFile;
+    /* 024 */ NNSG2dBinaryFileHeader *mBgScreenMapFile;
+    /* 028 */ NNSG2dPaletteData *mPalette;
+    /* 02c */ struct Unk0214cf5cB *mBgChars;
+    /* 030 */ NNSG2dPaletteData *mBgPalette;
+    /* 034 */ struct PianoScreenData *mBgScreenMap;
+    /* 038 */ struct CellState mCellStates[40];
+    /* 2b8 */ s32 mDisplaySetupPending;
 };
 
-struct Unk02113840W {
+struct PianoScreenData {
     /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 mUnk_0c[0x4];
+    /* 8 */ s32 mSize;
+    /* c */ u8 mData[0x4];
 };
 
-struct Unk0214a200 {
-    /* 0 */ struct ItemHeldParams mUnk_00;
+struct BallHeldParams {
+    /* 0 */ struct ItemHeldParams mParams;
 };
 
-extern struct Unk0214a200 data_0214a200;
+extern struct BallHeldParams gBallHeldParams;
 
-void func_02113760(struct ItemObject *a0);
-void func_021137ec(struct ItemObject *a0);
-void func_02113840(struct ItemObject *a0);
-void func_02113938(struct ItemObject *a0);
-void func_02113e04(struct ItemObject *a0);
+void UpdatePianoDisplay(struct ItemObject *item);
+void DrawPiano(struct ItemObject *item);
+void UpdatePianoState(struct ItemObject *item);
+void UpdatePianoControls(struct ItemObject *item);
+void EnterPianoState(struct ItemObject *item);
 void func_02113e40(struct ItemObject *a0);
-void func_02113e44(struct ItemObject *a0, s32 *a1);
+void InitPianoItem(struct ItemObject *item, s32 *heap);

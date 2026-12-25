@@ -16,24 +16,27 @@
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 #include "main/data_02132260.h"
+#define WORN_ACCE_NONE 0
+#define WORN_ACCE_REQUESTED 1
+#define WORN_ACCE_LOADED 2
 
-struct Unk0215a078B *data_0215a078;
+struct Unk0215a078B *gWornAccessories;
 
-void func_02115c08(struct ItemObject *a0) {
-    UpdateItemSound(&a0->mSound, 0);
+void UpdateRecordItemSound(struct ItemObject *item) {
+    UpdateItemSound(&item->mSound, NULL);
 }
 
-void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2) {
-    void *v1;
-    s32 v2;
+void SetupWornAccessory(struct Unk021153a0 *accessory, s32 row, s32 dogIndex) {
+    void *dog;
+    s32 flagRow;
 
-    a0->mUnk_88 = a1;
-    a0->mUnk_8c = a2;
-    SetNodeUpdateCallback(&a0->mUnk_00.mNode, func_0211576c);
-    v1 = GetDogObject(a2);
-    func_020276a4(v1, 0);
-    v2 = a0->mUnk_88 - 0x23;
-    switch (v2) {
+    accessory->mUnk_88 = row;
+    accessory->mUnk_8c = dogIndex;
+    SetNodeUpdateCallback(&accessory->mUnk_00.mNode, PlaceWornAccessory);
+    dog = GetDogObject(dogIndex);
+    func_020276a4(dog, 0);
+    flagRow = accessory->mUnk_88 - 0x23;
+    switch (flagRow) {
         case 0:
         case 1:
         case 2:
@@ -53,284 +56,286 @@ void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2) {
         case 0x18:
         case 0x19:
         case 0x1a:
-            func_020276a4(v1, 1);
+            func_020276a4(dog, 1);
             break;
     }
 }
 
-void func_02115b04(struct Unk021153a0 *a0) {
-    void *v1;
+void ClearWornAccessoryDogFlag(struct Unk021153a0 *accessory) {
+    void *dog;
 
-    v1 = GetDogObject(a0->mUnk_8c);
-    if (v1 == 0) {
+    dog = GetDogObject(accessory->mUnk_8c);
+    if (dog == NULL) {
         return;
     }
-    func_020276a4(v1, 0);
+    func_020276a4(dog, 0);
 }
 
-static inline void func_0211576c_inline3(struct Unk021153a0 *a0, struct ColorBytes *a1) {
-    if (a0 != 0) {
-        SetModelEmission(&a0->mUnk_00, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
+static inline void SetAccessoryEmission(struct Unk021153a0 *accessory, struct ColorBytes *color) {
+    if (accessory != NULL) {
+        SetModelEmission(&accessory->mUnk_00, (u16) (color->mUnk_00 | (color->mUnk_01 << 5) | (color->mUnk_02 << 10)));
     }
 }
 
-void func_0211576c(struct Unk021153a0 *a0) {
-    void *v2;
-    const struct DogAccessory *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    const struct Unk02115084X *v8;
-    Vec3 b0[4];
+void PlaceWornAccessory(struct Unk021153a0 *object) {
+    void *dog;
+    const struct DogAccessory *row;
+    s32 jointIndex;
+    s32 breed;
+    s32 dogScale;
+    s32 scaleIndex;
+    const struct BreedVec *breedScale;
+    Vec3 points[4];
 
-    v2 = GetDogObject(a0->mUnk_8c);
-    if (v2 == 0) {
+    dog = GetDogObject(object->mUnk_8c);
+    if (dog == NULL) {
         return;
     }
-    v3 = &data_02132514[a0->mUnk_88];
-    v4 = v3->mJointIndex;
-    switch (v3->mKind) {
+    row = &data_02132514[object->mUnk_88];
+    jointIndex = row->mJointIndex;
+    switch (row->mKind) {
         case 0:
             break;
         case 1:
-            if (func_02115060(v2) == 2) {
-                v4 = 0xb;
+            if (GetBreedDogAcceVariant(dog) == 2) {
+                jointIndex = 0xb;
             }
             break;
     }
-    v5 = GetDogBreed(v2);
-    v6 = GetDogScale(v2);
-    if (v5 == 2 && (u32) GetDogVariant(v2) >= 1 && (u32) GetDogVariant(v2) <= 3) {
-        v5 = 0x16;
+    breed = GetDogBreed(dog);
+    dogScale = GetDogScale(dog);
+    if (breed == 2 && (u32) GetDogVariant(dog) >= 1 && (u32) GetDogVariant(dog) <= 3) {
+        breed = 0x16;
     }
-    if (v4 == 0xb) {
-        GetDogNeckPos(v2, &b0[0]);
+    if (jointIndex == 0xb) {
+        GetDogNeckPos(dog, &points[0]);
     }
-    if (v4 == 0xc) {
-        GetDogHeadPos(v2, &b0[0]);
+    if (jointIndex == 0xc) {
+        GetDogHeadPos(dog, &points[0]);
     }
-    GetDogJointRotation(v2, &a0->mUnk_00.mModelMtx, v4);
-    SetVec3_inline(&b0[1], a0->mUnk_00.mModelMtx.mRows[0].x, a0->mUnk_00.mModelMtx.mRows[0].y,
-                   a0->mUnk_00.mModelMtx.mRows[0].z);
-    SetVec3_inline(&b0[2], a0->mUnk_00.mModelMtx.mRows[1].x, a0->mUnk_00.mModelMtx.mRows[1].y,
-                   a0->mUnk_00.mModelMtx.mRows[1].z);
-    SetVec3_inline(&b0[3], a0->mUnk_00.mModelMtx.mRows[2].x, a0->mUnk_00.mModelMtx.mRows[2].y,
-                   a0->mUnk_00.mModelMtx.mRows[2].z);
-    v7 = v3->mScaleTableIndex;
-    if (v7 == 0) {
-        a0->mUnk_00.mScale.x = v6;
-        a0->mUnk_00.mScale.y = v6;
-        a0->mUnk_00.mScale.z = v6;
+    GetDogJointRotation(dog, &object->mUnk_00.mModelMtx, jointIndex);
+    SetVec3_inline(&points[1], object->mUnk_00.mModelMtx.mRows[0].x, object->mUnk_00.mModelMtx.mRows[0].y,
+                   object->mUnk_00.mModelMtx.mRows[0].z);
+    SetVec3_inline(&points[2], object->mUnk_00.mModelMtx.mRows[1].x, object->mUnk_00.mModelMtx.mRows[1].y,
+                   object->mUnk_00.mModelMtx.mRows[1].z);
+    SetVec3_inline(&points[3], object->mUnk_00.mModelMtx.mRows[2].x, object->mUnk_00.mModelMtx.mRows[2].y,
+                   object->mUnk_00.mModelMtx.mRows[2].z);
+    scaleIndex = row->mScaleTableIndex;
+    if (scaleIndex == 0) {
+        object->mUnk_00.mScale.x = dogScale;
+        object->mUnk_00.mScale.y = dogScale;
+        object->mUnk_00.mScale.z = dogScale;
     } else {
-        v8 = &data_02132260[v7].mBreedScales[v5];
-        a0->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(v8->mX, v6);
-        a0->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(v8->mY, v6);
-        a0->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(v8->mZ, v6);
+        breedScale = &data_02132260[scaleIndex].mBreedScales[breed];
+        object->mUnk_00.mScale.x = MUL_FIXED12_ROUNDED(breedScale->mX, dogScale);
+        object->mUnk_00.mScale.y = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
+        object->mUnk_00.mScale.z = MUL_FIXED12_ROUNDED(breedScale->mZ, dogScale);
     }
-    ScaleVec3_inline(&b0[1], v3->mBreedOffsets[v5].mX);
-    ScaleVec3_inline(&b0[2], v3->mBreedOffsets[v5].mY);
-    ScaleVec3_inline(&b0[3], v3->mBreedOffsets[v5].mZ);
-    a0->mUnk_00.mPos.x = b0[0].x + MUL_FIXED12_ROUNDED(v6, b0[1].x + b0[2].x + b0[3].x);
-    a0->mUnk_00.mPos.y = b0[0].y + MUL_FIXED12_ROUNDED(v6, b0[1].y + b0[2].y + b0[3].y);
-    a0->mUnk_00.mPos.z = b0[0].z + MUL_FIXED12_ROUNDED(v6, b0[1].z + b0[2].z + b0[3].z);
-    func_0211576c_inline3(a0, &gEmissionColor);
+    ScaleVec3_inline(&points[1], row->mBreedOffsets[breed].mX);
+    ScaleVec3_inline(&points[2], row->mBreedOffsets[breed].mY);
+    ScaleVec3_inline(&points[3], row->mBreedOffsets[breed].mZ);
+    object->mUnk_00.mPos.x = points[0].x + MUL_FIXED12_ROUNDED(dogScale, points[1].x + points[2].x + points[3].x);
+    object->mUnk_00.mPos.y = points[0].y + MUL_FIXED12_ROUNDED(dogScale, points[1].y + points[2].y + points[3].y);
+    object->mUnk_00.mPos.z = points[0].z + MUL_FIXED12_ROUNDED(dogScale, points[1].z + points[2].z + points[3].z);
+    SetAccessoryEmission(object, &gEmissionColor);
 }
 
-void func_021156e0(s32 a0, s32 a1, s32 a2) {
-    struct Unk021153a0 *v1;
+void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row) {
+    struct Unk021153a0 *accessory;
 
-    switch (a0) {
-        case 0:
-            v1 = func_02115050()->mSlots[a1].mModelObject;
-            func_02115b38(v1, a2, a1);
-            v1->mUnk_90 = func_02114674(a1);
-            data_0215a078->mUnk_08[a1] = v1;
-            data_0215a078->mUnk_00[a1] = 2;
+    switch (event) {
+        case DOG_ACCE_EVENT_LOADED:
+            accessory = GetDogAcce()->mSlots[slot].mModelObject;
+            SetupWornAccessory(accessory, row, slot);
+            accessory->mUnk_90 = GetDogAcceArcName(slot);
+            gWornAccessories->mUnk_08[slot] = accessory;
+            gWornAccessories->mUnk_00[slot] = WORN_ACCE_LOADED;
             break;
-        case 1:
-            data_0215a078->mUnk_08[a1] = 0;
+        case DOG_ACCE_EVENT_UNLOADED:
+            gWornAccessories->mUnk_08[slot] = NULL;
             break;
     }
 }
 
-struct Unk0215a078B *func_021156d0(void) {
-    return data_0215a078;
+struct Unk0215a078B *GetWornAccessories(void) {
+    return gWornAccessories;
 }
 
-struct Unk0215a078B *func_02115658(s32 *a0) {
-    s16 v1;
+struct Unk0215a078B *InitWornAccessories(s32 *heap) {
+    s16 i;
 
-    data_0215a078 = HeapAlloc(a0, 0x14);
-    for (v1 = 0; v1 < 3; v1++) {
-        data_0215a078->mUnk_00[v1] = 0;
-        data_0215a078->mUnk_08[v1] = 0;
+    gWornAccessories = HeapAlloc(heap, 0x14);
+    for (i = 0; i < 3; i++) {
+        gWornAccessories->mUnk_00[i] = WORN_ACCE_NONE;
+        gWornAccessories->mUnk_08[i] = NULL;
     }
-    func_02114e70(a0);
-    func_02114684(func_021156e0);
-    func_02114d44();
-    return data_0215a078;
+    InitDogAcce(heap);
+    SetDogAcceSlotCallback(UpdateWornAccessorySlot);
+    InitDogAcceVram();
+    return gWornAccessories;
 }
 
-struct Unk0215a078B **func_02115630(void) {
-    func_02114ddc();
-    data_0215a078 = 0;
-    return &data_0215a078;
+struct Unk0215a078B **ReleaseWornAccessories(void) {
+    ReleaseDogAcce();
+    gWornAccessories = NULL;
+    return &gWornAccessories;
 }
 
-void func_02115624(struct DogObject *a0) {
-    func_02114d28(a0);
+void AddDogAcceDrawListWrapper(struct DogObject *view) {
+    AddDogAcceDrawList(view);
 }
 
-void func_02115554(void) {
-    s16 v1;
-    struct Unk021153a0 *v2;
-    struct Unk021153a0 *v3;
-    struct Unk021153a0 *v5;
-    struct Unk0215a078B *v6;
-    s32 v7;
-    struct Unk021153a0 *v8;
+void UpdateWornAccessories(void) {
+    s16 i;
+    struct Unk021153a0 *goneNull;
+    struct Unk021153a0 *removedNull;
+    struct Unk021153a0 *goneAccessory;
+    struct Unk0215a078B *record;
+    s32 state;
+    struct Unk021153a0 *removed;
 
-    func_0211493c();
-    v2 = 0;
-    v3 = 0;
-    for (v1 = 0; v1 < 3; v1++) {
-        if (GetDogObject(v1) == 0 && (v5 = data_0215a078->mUnk_08[v1])) {
-            func_02115b04(v5);
-            data_0215a078->mUnk_08[v1] = v2;
+    UpdateDogAcceLoad();
+    goneNull = NULL;
+    removedNull = NULL;
+    for (i = 0; i < 3; i++) {
+        if (GetDogObject(i) == NULL && (goneAccessory = gWornAccessories->mUnk_08[i])) {
+            ClearWornAccessoryDogFlag(goneAccessory);
+            gWornAccessories->mUnk_08[i] = goneNull;
         }
-        v6 = data_0215a078;
-        if (!v6->mUnk_08[v1]) {
-            v7 = v6->mUnk_00[v1];
-            if (v7 != 0 && v7 == 2) {
-                v6->mUnk_00[v1] = 0;
-                v8 = data_0215a078->mUnk_08[v1];
-                if (v8) {
-                    func_02115b04(v8);
-                    data_0215a078->mUnk_08[v1] = v3;
+        record = gWornAccessories;
+        if (!record->mUnk_08[i]) {
+            state = record->mUnk_00[i];
+            if (state != WORN_ACCE_NONE && state == WORN_ACCE_LOADED) {
+                record->mUnk_00[i] = 0;
+                removed = gWornAccessories->mUnk_08[i];
+                if (removed) {
+                    ClearWornAccessoryDogFlag(removed);
+                    gWornAccessories->mUnk_08[i] = removedNull;
                 }
-                func_02114698(v1);
+                UnloadDogAcceSlot(i);
             }
         }
     }
 }
 
-void func_02115548(void) {
-    func_02114820();
+void UploadDogAcceTexturesWrapper(void) {
+    UploadDogAcceTextures();
 }
 
-s32 func_021154b4(s32 a0, s32 a1) {
-    void *v1;
-    struct DogAcceRequest b0;
+BOOL RequestWornAccessory(s32 dogIndex, s32 row) {
+    void *dog;
+    struct DogAcceRequest request;
 
-    v1 = GetDogObject(a0);
-    if (v1 == 0) {
-        return 0;
+    dog = GetDogObject(dogIndex);
+    if (dog == NULL) {
+        return FALSE;
     }
-    b0.mDogIndex = a0;
-    b0.mKind = a1;
-    b0.mVariant = gBreedDogAcceVariants[GetDogBreed(v1)];
-    b0.mObjectSize = 0x94;
-    if (func_021147b8(&b0) != 0) {
-        data_0215a078->mUnk_00[a0] = 1;
-        return 1;
+    request.mDogIndex = dogIndex;
+    request.mKind = row;
+    request.mVariant = gBreedDogAcceVariants[GetDogBreed(dog)];
+    request.mObjectSize = 0x94;
+    if (RequestDogAcce(&request) != 0) {
+        gWornAccessories->mUnk_00[dogIndex] = WORN_ACCE_REQUESTED;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02115428(s32 a0) {
-    struct Unk0215a078B *v1;
-    s32 v2;
-    struct Unk021153a0 *v3;
+BOOL UnloadWornAccessory(s32 dogIndex) {
+    struct Unk0215a078B *record;
+    s32 state;
+    struct Unk021153a0 *accessory;
 
-    v1 = data_0215a078;
-    v2 = v1->mUnk_00[a0];
-    if (v2 == 0) {
-        return 1;
+    record = gWornAccessories;
+    state = record->mUnk_00[dogIndex];
+    if (state == WORN_ACCE_NONE) {
+        return TRUE;
     }
-    if (v2 == 2) {
-        v1->mUnk_00[a0] = 0;
-        v3 = data_0215a078->mUnk_08[a0];
-        if (v3) {
-            func_02115b04(v3);
-            data_0215a078->mUnk_08[a0] = 0;
+    if (state == WORN_ACCE_LOADED) {
+        record->mUnk_00[dogIndex] = WORN_ACCE_NONE;
+        accessory = gWornAccessories->mUnk_08[dogIndex];
+        if (accessory) {
+            ClearWornAccessoryDogFlag(accessory);
+            gWornAccessories->mUnk_08[dogIndex] = NULL;
         }
-        if (func_02114698(a0) != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-void func_021153e4(s32 a0) {
-    s32 v1;
-    struct Unk021153a0 *v2;
-
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = data_0215a078->mUnk_08[v1];
-        if (v2 && a0 == v2->mUnk_8c) {
-            v2->mUnk_00.mModelFlags &= ~1;
+        if (UnloadDogAcceSlot(dogIndex) != 0) {
+            return TRUE;
         }
     }
+    return FALSE;
 }
 
-void func_021153a0(s32 a0) {
-    s32 v1;
-    struct Unk021153a0 *v2;
+void ShowWornAccessories(s32 dogIndex) {
+    s32 i;
+    struct Unk021153a0 *accessory;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = data_0215a078->mUnk_08[v1];
-        if (v2 && a0 == v2->mUnk_8c) {
-            v2->mUnk_00.mModelFlags |= 1;
+    for (i = 0; i < 3; i++) {
+        accessory = gWornAccessories->mUnk_08[i];
+        if (accessory && dogIndex == accessory->mUnk_8c) {
+            accessory->mUnk_00.mModelFlags &= ~1;
         }
     }
 }
 
-s32 func_02115354(struct DogObject *a0) {
-    s32 v1;
+void HideWornAccessories(s32 dogIndex) {
+    s32 i;
+    struct Unk021153a0 *accessory;
 
-    v1 = GetDogWornItemId(a0);
-    if (v1 >= 0 && v1 <= 0xf) {
-        return v1;
+    for (i = 0; i < 3; i++) {
+        accessory = gWornAccessories->mUnk_08[i];
+        if (accessory && dogIndex == accessory->mUnk_8c) {
+            accessory->mUnk_00.mModelFlags |= 1;
+        }
     }
-    if (v1 >= 0x34 && v1 <= 0x37) {
-        return v1;
+}
+
+// The worn item id when it is a collar (rows CollerA to CollerT), else -1.
+s32 GetDogCollarId(struct DogObject *dog) {
+    s32 itemId;
+
+    itemId = GetDogWornItemId(dog);
+    if (itemId >= 0 && itemId <= 0xf) {
+        return itemId;
+    }
+    if (itemId >= 0x34 && itemId <= 0x37) {
+        return itemId;
     }
     return -1;
 }
 
-void func_02115084(Vec3 *a0, void *a1, s32 a2) {
-    s32 v2;
-    s32 v3;
-    const struct DogAccessory *v4;
-    const struct Unk02115084X *v8;
-    s32 v15;
-    Vec3 b0[4];
-    Vec3 b56;
-    Vec3 b68;
-    MtxFx43 b80;
+// Writes the point of a collar row on the dog, placed from the neck joint.
+void GetDogCollarPos(Vec3 *outPos, void *dog, s32 row) {
+    s32 breed;
+    s32 dogScale;
+    const struct DogAccessory *accessory;
+    const struct BreedVec *breedScale;
+    s32 scaleY;
+    Vec3 points[4];
+    Vec3 point;
+    Vec3 result;
+    MtxFx43 joint;
 
-    v2 = GetDogBreed(a1);
-    v3 = GetDogScale(a1);
-    v4 = &data_02132514[a2];
-    GetDogNeckPos(a1, &b0[0]);
-    GetDogJointRotation(a1, &b80, 0xb);
-    SetVec3_inline(&b0[1], b80.mRows[0].x, b80.mRows[0].y, b80.mRows[0].z);
-    SetVec3_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
-    SetVec3_inline(&b0[3], b80.mRows[2].x, b80.mRows[2].y, b80.mRows[2].z);
-    if (v4->mScaleTableIndex == 0) {
-        v15 = v3;
+    breed = GetDogBreed(dog);
+    dogScale = GetDogScale(dog);
+    accessory = &data_02132514[row];
+    GetDogNeckPos(dog, &points[0]);
+    GetDogJointRotation(dog, &joint, 0xb);
+    SetVec3_inline(&points[1], joint.mRows[0].x, joint.mRows[0].y, joint.mRows[0].z);
+    SetVec3_inline(&points[2], joint.mRows[1].x, joint.mRows[1].y, joint.mRows[1].z);
+    SetVec3_inline(&points[3], joint.mRows[2].x, joint.mRows[2].y, joint.mRows[2].z);
+    if (accessory->mScaleTableIndex == 0) {
+        scaleY = dogScale;
     } else {
-        v8 = &data_02132260[v4->mScaleTableIndex].mBreedScales[v2];
-        v15 = MUL_FIXED12_ROUNDED(v8->mY, v3);
+        breedScale = &data_02132260[accessory->mScaleTableIndex].mBreedScales[breed];
+        scaleY = MUL_FIXED12_ROUNDED(breedScale->mY, dogScale);
     }
-    ScaleVec3_inline(&b0[1], v4->mBreedOffsets[v2].mX);
-    ScaleVec3_inline(&b0[2], v4->mBreedOffsets[v2].mY);
-    ScaleVec3_inline(&b0[3], v4->mBreedOffsets[v2].mZ);
-    b56.x = b0[0].x + MUL_FIXED12_ROUNDED(v3, b0[1].x + b0[2].x + b0[3].x);
-    b56.y = b0[0].y + MUL_FIXED12_ROUNDED(v3, b0[1].y + b0[2].y + b0[3].y);
-    b56.z = b0[0].z + MUL_FIXED12_ROUNDED(v3, b0[1].z + b0[2].z + b0[3].z);
-    SetVec3_inline(&b0[2], b80.mRows[1].x, b80.mRows[1].y, b80.mRows[1].z);
-    AddScaledVec3(MUL_FIXED12_ROUNDED(v15, 0x800), &b0[2], &b56, &b68);
-    *a0 = b68;
+    ScaleVec3_inline(&points[1], accessory->mBreedOffsets[breed].mX);
+    ScaleVec3_inline(&points[2], accessory->mBreedOffsets[breed].mY);
+    ScaleVec3_inline(&points[3], accessory->mBreedOffsets[breed].mZ);
+    point.x = points[0].x + MUL_FIXED12_ROUNDED(dogScale, points[1].x + points[2].x + points[3].x);
+    point.y = points[0].y + MUL_FIXED12_ROUNDED(dogScale, points[1].y + points[2].y + points[3].y);
+    point.z = points[0].z + MUL_FIXED12_ROUNDED(dogScale, points[1].z + points[2].z + points[3].z);
+    SetVec3_inline(&points[2], joint.mRows[1].x, joint.mRows[1].y, joint.mRows[1].z);
+    AddScaledVec3(MUL_FIXED12_ROUNDED(scaleY, 0x800), &points[2], &point, &result);
+    *outPos = result;
 }

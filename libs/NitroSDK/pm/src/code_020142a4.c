@@ -1737,7 +1737,7 @@ void EnterDogState1145(struct DogObject *object) {
         object->mFrontAxis.z = FX_SinCosTable_[(entry->mUnk_04 >> 4 << 1) + 1];
     }
     object->mModelObject.mModelFlags &= ~1;
-    func_021153e4(object->mDogIndex);
+    ShowWornAccessories(object->mDogIndex);
     object->mUnk_b5 |= 7;
 }
 
@@ -1748,7 +1748,7 @@ void EnterDogState1146(struct DogObject *dog) {
     StopDogMotion(dog);
     func_020256ec(dog);
     dog->mModelObject.mModelFlags |= 1;
-    func_021153a0(dog->mDogIndex);
+    HideWornAccessories(dog->mDogIndex);
     flags = &dog->mUnk_b5;
     *flags = dog->mUnk_b5 | 3;
     *flags = dog->mUnk_b5 & ~4;

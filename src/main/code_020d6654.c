@@ -80,7 +80,7 @@ s32 UpdateField(void) {
     }
     UpdateDogManager();
     UpdateItemLoader();
-    func_02115554();
+    UpdateWornAccessories();
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_021627e4();
     }

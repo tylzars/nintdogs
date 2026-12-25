@@ -79,7 +79,7 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     item->mRemoveCallback = NopRemoveRecord;
     item->mPreDrawCallback = DrawRecordPlayer;
     item->mDisplayCallback = UpdateRecordDisplay;
-    item->mSoundCallback = func_02115c08;
+    item->mSoundCallback = UpdateRecordItemSound;
     item->mWork = HeapAlloc(heap, 0x158);
     player = item->mWork;
     snprintf(path, 0x40, "%s:record.bnbl", item->mArcName);

@@ -4,13 +4,13 @@
 
 struct DogObject;
 struct DogAccessory;
-struct Unk02115084X;
+struct BreedVec;
 struct DogScaleTable;
 struct Unk021153a0;
 struct ItemObject;
 struct Unk0215a078B;
 
-struct Unk02115084X {
+struct BreedVec {
     /* 0 */ s16 mX;
     /* 2 */ s16 mY;
     /* 4 */ s16 mZ;
@@ -20,32 +20,32 @@ struct DogAccessory {
     /* 00 */ u8 mKind;
     /* 01 */ u8 mScaleTableIndex;
     /* 02 */ u16 mJointIndex;
-    /* 04 */ struct Unk02115084X mBreedOffsets[23];
+    /* 04 */ struct BreedVec mBreedOffsets[23];
     /* 8e */ u8 pad_8e[0x2];
     /* 90 */ char *mArcNames[3];
     /* 9c */ char *mModelNames[3];
 };
 
 struct DogScaleTable {
-    /* 00 */ struct Unk02115084X mBreedScales[23];
+    /* 00 */ struct BreedVec mBreedScales[23];
 };
 
-extern struct Unk0215a078B *data_0215a078;
+extern struct Unk0215a078B *gWornAccessories;
 
-void func_02115084(Vec3 *a0, void *a1, s32 a2);
-s32 func_02115354(struct DogObject *a0);
-void func_021153a0(s32 a0);
-void func_021153e4(s32 a0);
-s32 func_02115428(s32 a0);
-s32 func_021154b4(s32 a0, s32 a1);
-void func_02115548(void);
-void func_02115554(void);
-void func_02115624(struct DogObject *a0);
-struct Unk0215a078B **func_02115630(void);
-struct Unk0215a078B *func_02115658(s32 *a0);
-struct Unk0215a078B *func_021156d0(void);
-void func_021156e0(s32 a0, s32 a1, s32 a2);
-void func_0211576c(struct Unk021153a0 *a0);
-void func_02115b04(struct Unk021153a0 *a0);
-void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2);
-void func_02115c08(struct ItemObject *a0);
+void GetDogCollarPos(Vec3 *outPos, void *dog, s32 row);
+s32 GetDogCollarId(struct DogObject *dog);
+void HideWornAccessories(s32 dogIndex);
+void ShowWornAccessories(s32 dogIndex);
+BOOL UnloadWornAccessory(s32 dogIndex);
+BOOL RequestWornAccessory(s32 dogIndex, s32 row);
+void UploadDogAcceTexturesWrapper(void);
+void UpdateWornAccessories(void);
+void AddDogAcceDrawListWrapper(struct DogObject *view);
+struct Unk0215a078B **ReleaseWornAccessories(void);
+struct Unk0215a078B *InitWornAccessories(s32 *heap);
+struct Unk0215a078B *GetWornAccessories(void);
+void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row);
+void PlaceWornAccessory(struct Unk021153a0 *object);
+void ClearWornAccessoryDogFlag(struct Unk021153a0 *accessory);
+void SetupWornAccessory(struct Unk021153a0 *accessory, s32 row, s32 dogIndex);
+void UpdateRecordItemSound(struct ItemObject *item);

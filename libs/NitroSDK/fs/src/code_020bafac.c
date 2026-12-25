@@ -295,7 +295,7 @@ void UpdateDogCameraMode1(struct Unk020b89fc *camera) {
             if (item == 0) {
                 return;
             }
-            targetDog = func_02113740(item);
+            targetDog = GetPianoCameraDog(item);
             if (targetDog == GetSelectedDogIndex()) {
                 return;
             }

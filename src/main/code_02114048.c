@@ -54,7 +54,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-struct Unk0214a200 data_0214a200 = {{0, 0, 0, 1, 1, 0x4cd}};
+struct BallHeldParams gBallHeldParams = {{0, 0, 0, 1, 1, 0x4cd}};
 
 void UpdateBallState(struct ItemObject *item) {
     s32 state;
@@ -69,16 +69,16 @@ void UpdateBallState(struct ItemObject *item) {
         case 3:
             DragOrThrowItem(item, 0x50, 0x50, 0x70, 0x1ec, 0x800, 4);
             func_020aff08(item, item->mRadius, NULL, NULL,
-                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), func_021143d8,
-                          func_02114374, NULL, (s32(*)()) func_02114360, func_02114354);
+                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceBallOffDog,
+                          BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
             return;
         case 1:
-            func_02114208(item);
+            UpdateBallFlight(item);
             return;
         case 4:
             heldParamsPtr = &heldParams;
-            *heldParamsPtr = data_0214a200.mUnk_00;
-            UpdateCaughtItem(item, func_02114198, heldParamsPtr);
+            *heldParamsPtr = gBallHeldParams.mParams;
+            UpdateCaughtItem(item, CollideBall, heldParamsPtr);
             return;
         case 5:
             UpdateDogHeldItem(item, 0x1000);

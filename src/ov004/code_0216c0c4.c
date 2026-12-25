@@ -188,11 +188,11 @@ void func_ov004_0216c22c(struct Unkov004_0216c680 *a0) {
     s32 v3;
     s32 v4;
     s32 v5;
-    const struct Unk02115084X *v6;
+    const struct BreedVec *v6;
     Vec3 b0[4];
 
     v1 = func_ov004_0216c5a8((s16) a0->mUnk_88);
-    if (v1 && func_02115354(v1) == -1) {
+    if (v1 && GetDogCollarId(v1) == -1) {
         v7 = data_02132514;
         v2 = v7->mJointIndex;
         v3 = GetDogBreed(v1);

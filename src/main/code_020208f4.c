@@ -2833,7 +2833,7 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         }
         gDogManager->mDogs[loader->mUnk_78] = dog;
         if (gFieldSetup->mUnk_00 != 8 && gFieldSetup->mUnk_00 != 0x10 && dog->mSaveData->mWornItemId != -1) {
-            func_021154b4(loader->mUnk_78, dog->mSaveData->mWornItemId);
+            RequestWornAccessory(loader->mUnk_78, dog->mSaveData->mWornItemId);
         }
         trickMask = AttachVoicePatterns(loader->mUnk_78, gDogManager->mTrickVoices[dog->mDogIndex].mUnk_00);
         for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
@@ -2977,8 +2977,8 @@ void ReleaseDog(struct DogObject *dog) {
             gDogManager->mAnimLoadSlot = slot;
         }
     }
-    if (func_021156d0() != NULL) {
-        func_02115428(dog->mDogIndex);
+    if (GetWornAccessories() != NULL) {
+        UnloadWornAccessory(dog->mDogIndex);
     }
     AttachVoicePatterns(dog->mDogIndex, NULL);
     ReleaseDogSound(&dog->mSound);

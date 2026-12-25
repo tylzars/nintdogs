@@ -435,7 +435,7 @@ void *CreateFieldView3d(void *heap) {
     CreateDogAnmBufferPool(heap, CountFieldDogs());
     CreateDogManager(heap);
     CreateItemManager(heap);
-    func_02115658(heap);
+    InitWornAccessories(heap);
     kind = gFieldSetup->mUnk_00;
     switch (kind) {
         case 9:
@@ -574,7 +574,7 @@ void *CreateFieldView3d(void *heap) {
     }
     LoadDogModels(view);
     AddItemsToView3d(view);
-    func_02115624(view);
+    AddDogAcceDrawListWrapper(view);
     hasWalkOverlay = *(&gLoadedOverlayIndex) == 0x16 ? func_ov004_0216cadc() != NULL : 0;
     if (hasWalkOverlay != 0) {
         func_ov004_0216c840(view);
@@ -616,7 +616,7 @@ void ReleaseField(void) {
     if (hasWalkOverlay != 0) {
         func_ov004_0216ca30();
     }
-    func_02115630();
+    ReleaseWornAccessories();
     ReleaseItemManager();
     ClearFieldControlPointer();
     ReleaseDogManager();

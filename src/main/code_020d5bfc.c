@@ -84,7 +84,7 @@ void UploadFieldFrame(void) {
         SetWalkMapBgScroll();
     }
     RunItemDisplayCallbacks();
-    func_02115548();
+    UploadDogAcceTexturesWrapper();
     NNS_GfdDoVramTransfer();
     UploadAllDogTextures();
     if ((data_02159e88->mUnk_04 & 1) != 0) {
@@ -121,7 +121,7 @@ s32 RunField(void *args) {
             SetWalkMapBgScroll();
         }
         RunItemDisplayCallbacks();
-        func_02115548();
+        UploadDogAcceTexturesWrapper();
         NNS_GfdDoVramTransfer();
         UploadAllDogTextures();
         if ((data_02159e88->mUnk_04 & 1) != 0) {

@@ -113,7 +113,7 @@ const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s
 }
 
 struct Unk0214a3d0 *GetItemPhysicsParams(s32 tableIndex) {
-    return &data_0214a3d0[tableIndex];
+    return &gItemPhysicsParams[tableIndex];
 }
 
 void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item) {
@@ -121,7 +121,7 @@ void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item) {
     s16 index;
     s32 value;
 
-    params = &data_0214a3d0[tableIndex];
+    params = &gItemPhysicsParams[tableIndex];
     item->mRadius = params->mUnk_1c;
     item->mHalfExtents = params->mUnk_20;
     item->mHitRadius = params->mUnk_1c;

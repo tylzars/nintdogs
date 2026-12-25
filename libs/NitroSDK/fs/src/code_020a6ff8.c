@@ -242,7 +242,7 @@ void UpdateItem(struct ItemObject *item) {
         GetFieldControl(item->mStatus.mUnk_10);
         VEC_Subtract(&item->mMotion.mPos, &item->mPrevPos, &moved);
         addBoost = data_02159e94->mUnk_34 == -2;
-        func_02112bb8(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
+        UpdateMoveLevel(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
     }
     if (item->mModelObject.mModel != NULL && item) {
         SetModelEmission(&item->mModelObject, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) |

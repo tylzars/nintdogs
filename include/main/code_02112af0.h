@@ -9,44 +9,44 @@ struct Unk02081174;
 struct ItemObject;
 struct Unk020b114cB;
 struct Unk020b89fc;
-struct Unk021131b4Y;
+struct TrophyWork;
 struct ItemHeldParams;
-struct Unk0214a098;
+struct TrophyHeldParams;
 struct Unk0215a070;
 
-struct Unk021131b4Y {
-    /* 0 */ struct Unk0215a070 *mUnk_00;
-    /* 4 */ struct Unk02081174 *mUnk_04;
+struct TrophyWork {
+    /* 0 */ struct Unk0215a070 *mFlightFrames;
+    /* 4 */ struct Unk02081174 *mEmitter;
 };
 
-struct Unk0214a098 {
-    /* 0 */ struct ItemHeldParams mUnk_00;
+struct TrophyHeldParams {
+    /* 0 */ struct ItemHeldParams mParams;
 };
 
-extern struct Unk0214a098 data_0214a098;
+extern struct TrophyHeldParams gTrophyHeldParams;
 
-s32 func_02112af0(s32 a0);
-void func_02112bac(void *a0);
-void func_02112bb8(s32 *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4);
-void func_02112cac(struct ItemObject *a0);
-void func_02112dd0(struct ItemObject *a0);
-void func_02112e44(struct ItemObject *a0);
-void func_02112fb8(struct ItemObject *a0, s32 a1);
-void func_02113030(struct ItemObject *a0, Vec3 *a1);
-void func_02113048(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2);
-void func_02113074(struct ItemObject *a0, Vec3 *a1);
-void func_021130b0(struct ItemObject *a0);
-void func_02113124(struct ItemObject *a0);
-void func_02113184(struct ItemObject *a0, s32 *a1);
-void func_02113194(struct ItemObject *a0, s32 *a1);
-void func_021131a4(struct ItemObject *a0, s32 *a1);
-void func_021131b4(struct ItemObject *a0, s32 *a1, s32 a2);
-void func_02113334(struct ItemObject *a0);
-void func_02113420(struct ItemObject *a0);
+s32 ComputeTimeOfDay(s32 mode);
+void SetToonTableWrapper(void *table);
+void UpdateMoveLevel(s32 *moveLevel, Vec3 *motion, s32 speedShift, s32 addBonus, s32 bonusShift);
+void UpdateTrophyState(struct ItemObject *item);
+void CollideTrophy(struct ItemObject *item);
+void UpdateTrophyFlight(struct ItemObject *item);
+void CatchTrophyOnDogTouch(struct ItemObject *item, s32 dogIndex);
+void BounceTrophyOffWall(struct ItemObject *item, Vec3 *push);
+void BounceTrophyOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation);
+void PushTrophyOffDog(struct ItemObject *item, Vec3 *push);
+void EnterTrophyState(struct ItemObject *object);
+void RemoveTrophyItem(struct ItemObject *item);
+void InitTrophyBRItem(struct ItemObject *item, s32 *heap);
+void InitTrophySVItem(struct ItemObject *item, s32 *heap);
+void InitTrophyGDItem(struct ItemObject *item, s32 *heap);
+void InitTrophyItem(struct ItemObject *item, s32 *heap, s32 kind);
+void UpdateBallCState(struct ItemObject *item);
+void UpdateBallCFlight(struct ItemObject *item);
 void func_0211356c(void);
-void func_02113570(struct ItemObject *a0, Vec3 *a1);
-void func_021135b4(struct ItemObject *a0, Vec3 *a1);
-void func_0211361c(struct ItemObject *a0, Vec3 *a1);
-void func_021136a0(struct ItemObject *a0, NNSFndHeapHandle a1);
-s32 func_02113740(struct ItemObject *a0);
-void func_0211374c(struct ItemObject *a0);
+void BounceBallCOffWall(struct ItemObject *item, Vec3 *push);
+void BounceBallCOnFloor(struct ItemObject *item, Vec3 *push);
+void PushBallCOffDog(struct ItemObject *item, Vec3 *push);
+void InitBallCItem(struct ItemObject *item, NNSFndHeapHandle heap);
+s32 GetPianoCameraDog(struct ItemObject *item);
+void UpdatePianoItemSound(struct ItemObject *item);

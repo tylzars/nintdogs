@@ -758,7 +758,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         Vec3 movement;
 
         VEC_Subtract(&control->mUnk_9c, &control->mUnk_a8, &movement);
-        func_02112bb8(&control->mUnk_50, &movement, 0, control->mUnk_34 != -1, 0);
+        UpdateMoveLevel(&control->mUnk_50, &movement, 0, control->mUnk_34 != -1, 0);
     }
     control->mUnk_10e = -1;
     control->mUnk_110 = -1;

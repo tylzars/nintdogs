@@ -78,7 +78,7 @@ void UpdateBalloonMoveLevel(struct ItemObject *item) {
 
     item->mStatus.mMoveLevel += 0xc000;
     isDragged = item->mStatus.mState == 3;
-    func_02112bb8(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, isDragged << 1, 0, 0);
+    UpdateMoveLevel(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, isDragged << 1, 0, 0);
 }
 
 void InitWindUpToyItem(struct ItemObject *item, s32 *heap) {

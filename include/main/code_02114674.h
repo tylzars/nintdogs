@@ -9,15 +9,18 @@
 struct DogObject;
 struct DogAcceManager;
 struct DogAcceRequest;
-s32 func_02115060(struct DogObject *a0);
-struct DogAcceManager *func_02115050(void);
-void func_02114e70(s32 *a0);
-void func_02114ddc(void);
-void func_02114d44(void);
-void func_02114d28(struct DogObject *a0);
-void func_0211493c(void);
-void func_02114820(void);
-s32 func_021147b8(struct DogAcceRequest *a0);
-s32 func_02114698(s32 a0);
-void *func_02114684(void (*a0)());
-s32 func_02114674(s32 a0);
+s32 GetBreedDogAcceVariant(struct DogObject *dog);
+// events the dog accessory slot callback receives
+#define DOG_ACCE_EVENT_LOADED 0
+#define DOG_ACCE_EVENT_UNLOADED 1
+struct DogAcceManager *GetDogAcce(void);
+void InitDogAcce(s32 *heap);
+void ReleaseDogAcce(void);
+void InitDogAcceVram(void);
+void AddDogAcceDrawList(struct DogObject *view);
+void UpdateDogAcceLoad(void);
+void UploadDogAcceTextures(void);
+BOOL RequestDogAcce(struct DogAcceRequest *request);
+BOOL UnloadDogAcceSlot(s32 slotIndex);
+void *SetDogAcceSlotCallback(void (*callback)());
+s32 GetDogAcceArcName(s32 index);

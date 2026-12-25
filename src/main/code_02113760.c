@@ -52,62 +52,63 @@
 #include "main/code_02112af0.h"
 #include "screen_data_unpack.h"
 #include "vram_transfer_queue.h"
+#define PIANO_CELL_COUNT 0x28
 #include "registers.h"
 
-void func_02113e44(struct ItemObject *a0, s32 *a1) {
-    struct Unk02113760B *v1;
-    s32 v2;
-    char b0[68];
+void InitPianoItem(struct ItemObject *item, s32 *heap) {
+    struct PianoWork *work;
+    s32 i;
+    char path[68];
 
-    InitItem(a0, 0x4f);
-    a0->mEnterStateCallback = func_02113e04;
-    a0->mUpdateStateCallback = func_02113840;
-    a0->mRemoveCallback = func_02113e40;
-    a0->mPreDrawCallback = func_021137ec;
-    a0->mDisplayCallback = func_02113760;
-    a0->mSoundCallback = func_0211374c;
-    a0->mWork = HeapAlloc(a1, 0x2bc);
-    v1 = a0->mWork;
-    snprintf(b0, 0x40, "%s:piano.bnbl", a0->mArcName);
-    v1->mUnk_0c = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:piano.bncl", a0->mArcName);
-    v1->mUnk_10 = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:piano.nce.bncd", a0->mArcName);
-    v1->mUnk_14 = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:piano.NCLR", a0->mArcName);
-    v1->mUnk_18 = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:bg_piano.NCGR", a0->mArcName);
-    v1->mUnk_1c = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:bg_piano.NCLR", a0->mArcName);
-    v1->mUnk_20 = ArchiveFileGetAddress(b0);
-    snprintf(b0, 0x40, "%s:bg_piano.NSCR", a0->mArcName);
-    v1->mUnk_24 = ArchiveFileGetAddress(b0);
-    GetUnpackedPaletteData(v1->mUnk_18, &v1->mUnk_28);
-    GetUnpackedCharData(v1->mUnk_1c, &v1->mUnk_2c);
-    GetUnpackedPaletteData(v1->mUnk_20, &v1->mUnk_30);
-    NNS_G2dGetUnpackedScreenData(v1->mUnk_24, &v1->mUnk_34);
-    for (v2 = 0; v2 < 0x28; v2++) {
-        v1->mUnk_38[v2].mVisible = 1;
-        v1->mUnk_38[v2].mOffsetX = 0;
-        v1->mUnk_38[v2].mOffsetY = 0;
-        v1->mUnk_38[v2].mShiftX = 0;
-        v1->mUnk_38[v2].mShiftY = 0;
-        v1->mUnk_38[v2].mPriority = 1;
+    InitItem(item, 0x4f);
+    item->mEnterStateCallback = EnterPianoState;
+    item->mUpdateStateCallback = UpdatePianoState;
+    item->mRemoveCallback = func_02113e40;
+    item->mPreDrawCallback = DrawPiano;
+    item->mDisplayCallback = UpdatePianoDisplay;
+    item->mSoundCallback = UpdatePianoItemSound;
+    item->mWork = HeapAlloc(heap, 0x2bc);
+    work = item->mWork;
+    snprintf(path, 0x40, "%s:piano.bnbl", item->mArcName);
+    work->mRects = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:piano.bncl", item->mArcName);
+    work->mCellLayout = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:piano.nce.bncd", item->mArcName);
+    work->mCells = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:piano.NCLR", item->mArcName);
+    work->mPaletteFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:bg_piano.NCGR", item->mArcName);
+    work->mBgCharsFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:bg_piano.NCLR", item->mArcName);
+    work->mBgPaletteFile = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:bg_piano.NSCR", item->mArcName);
+    work->mBgScreenMapFile = ArchiveFileGetAddress(path);
+    GetUnpackedPaletteData(work->mPaletteFile, &work->mPalette);
+    GetUnpackedCharData(work->mBgCharsFile, &work->mBgChars);
+    GetUnpackedPaletteData(work->mBgPaletteFile, &work->mBgPalette);
+    NNS_G2dGetUnpackedScreenData(work->mBgScreenMapFile, &work->mBgScreenMap);
+    for (i = 0; i < PIANO_CELL_COUNT; i++) {
+        work->mCellStates[i].mVisible = 1;
+        work->mCellStates[i].mOffsetX = 0;
+        work->mCellStates[i].mOffsetY = 0;
+        work->mCellStates[i].mShiftX = 0;
+        work->mCellStates[i].mShiftY = 0;
+        work->mCellStates[i].mPriority = 1;
     }
-    v1->mUnk_2b8 = 0;
-    v1->mUnk_00 = 0;
-    SetPianoInstrument((s16) v1->mUnk_00);
-    v1->mUnk_08 = -1;
+    work->mDisplaySetupPending = 0;
+    work->mInstrument = 0;
+    SetPianoInstrument((s16) work->mInstrument);
+    work->mCameraDogIndex = -1;
 }
 
 void func_02113e40(struct ItemObject *a0) {}
 
-void func_02113e04(struct ItemObject *a0) {
-    s32 v1;
-    struct Unk02113760B *v2;
+void EnterPianoState(struct ItemObject *item) {
+    s32 state;
+    struct PianoWork *work;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         default:
             break;
         case 0:
@@ -117,229 +118,231 @@ void func_02113e04(struct ItemObject *a0) {
         case 3:
             break;
         case 2:
-            v2 = a0->mWork;
-            v2->mUnk_04 = -1;
-            v2->mUnk_09 = 0x14;
+            work = item->mWork;
+            work->mUnk_04 = -1;
+            work->mTouchDelayTimer = 0x14;
             break;
     }
 }
 
-void func_02113938(struct ItemObject *a0) {
-    struct Unk02113760B *v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct Unk0203b934_108 *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v15;
-    s32 v14;
-    s32 v16;
-    s32 v17;
+// Piano keys, instrument buttons and the button that picks the dog the camera follows.
+void UpdatePianoControls(struct ItemObject *item) {
+    struct PianoWork *work;
+    s32 cell;
+    s32 dogChoice;
+    s32 instrument;
+    s32 delay;
+    struct Unk0203b934_108 *control;
+    s32 rect;
+    s32 instrumentRect;
+    s32 key;
+    s32 pitchOffset;
+    s32 heldKeys;
+    s32 foundDog;
+    s32 dogIndex;
 
-    GetFieldControl(a0->mStatus.mUnk_10);
-    v1 = a0->mWork;
-    a0->mMotion.mPos = data_02159e94->mUnk_1c->mCamera.mPos;
-    for (v2 = 0; v2 < 0x28; v2++) {
-        v1->mUnk_38[v2].mVisible = 1;
+    GetFieldControl(item->mStatus.mUnk_10);
+    work = item->mWork;
+    item->mMotion.mPos = data_02159e94->mUnk_1c->mCamera.mPos;
+    for (cell = 0; cell < PIANO_CELL_COUNT; cell++) {
+        work->mCellStates[cell].mVisible = 1;
     }
-    v1->mUnk_38[36].mVisible = 0;
-    v1->mUnk_38[37].mVisible = 0;
-    v1->mUnk_38[38].mVisible = 0;
-    v1->mUnk_38[39].mVisible = 0;
-    v4 = v1->mUnk_08 + 1;
-    switch (v4) {
+    work->mCellStates[36].mVisible = 0;
+    work->mCellStates[37].mVisible = 0;
+    work->mCellStates[38].mVisible = 0;
+    work->mCellStates[39].mVisible = 0;
+    dogChoice = work->mCameraDogIndex + 1;
+    switch (dogChoice) {
         case 0:
-            v1->mUnk_38[36].mVisible = 1;
+            work->mCellStates[36].mVisible = 1;
             break;
         case 1:
-            v1->mUnk_38[37].mVisible = 1;
+            work->mCellStates[37].mVisible = 1;
             break;
         case 2:
-            v1->mUnk_38[38].mVisible = 1;
+            work->mCellStates[38].mVisible = 1;
             break;
         case 3:
-            v1->mUnk_38[39].mVisible = 1;
+            work->mCellStates[39].mVisible = 1;
             break;
     }
-    v5 = v1->mUnk_00;
-    switch (v5) {
+    instrument = work->mInstrument;
+    switch (instrument) {
         case 0:
-            v1->mUnk_38[31].mVisible = 0;
+            work->mCellStates[31].mVisible = 0;
             break;
         case 1:
-            v1->mUnk_38[32].mVisible = 0;
+            work->mCellStates[32].mVisible = 0;
             break;
         case 2:
-            v1->mUnk_38[33].mVisible = 0;
+            work->mCellStates[33].mVisible = 0;
             break;
         case 3:
-            v1->mUnk_38[34].mVisible = 0;
+            work->mCellStates[34].mVisible = 0;
             break;
         case 4:
-            v1->mUnk_38[35].mVisible = 0;
+            work->mCellStates[35].mVisible = 0;
             break;
     }
-    v6 = v1->mUnk_09;
-    if (v6 != 0) {
-        v1->mUnk_09 = v6 - 1;
+    delay = work->mTouchDelayTimer;
+    if (delay != 0) {
+        work->mTouchDelayTimer = delay - 1;
         return;
     }
-    v7 = data_02159e94;
-    if ((v7->mUnk_82.mFlags & 1) == 0) {
+    control = data_02159e94;
+    if ((control->mUnk_82.mFlags & 1) == 0) {
         return;
     }
-    v8 = RectTableFindContaining(v1->mUnk_0c, v7->mUnk_86 + 0x80, 0x60 - v7->mUnk_88);
-    if (v8 == -1) {
+    rect = RectTableFindContaining(work->mRects, control->mUnk_86 + 0x80, 0x60 - control->mUnk_88);
+    if (rect == -1) {
         return;
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-        v9 = v8 - 0x15;
-        switch (v9) {
+        instrumentRect = rect - 0x15;
+        switch (instrumentRect) {
             case 0:
-                v1->mUnk_00 = 0;
-                SetPianoInstrument((s16) v1->mUnk_00);
+                work->mInstrument = 0;
+                SetPianoInstrument((s16) work->mInstrument);
                 return;
             case 1:
-                v1->mUnk_00 = 1;
-                SetPianoInstrument((s16) v1->mUnk_00);
+                work->mInstrument = 1;
+                SetPianoInstrument((s16) work->mInstrument);
                 return;
             case 2:
-                v1->mUnk_00 = 2;
-                SetPianoInstrument((s16) v1->mUnk_00);
+                work->mInstrument = 2;
+                SetPianoInstrument((s16) work->mInstrument);
                 return;
             case 3:
-                v1->mUnk_00 = 3;
-                SetPianoInstrument((s16) v1->mUnk_00);
+                work->mInstrument = 3;
+                SetPianoInstrument((s16) work->mInstrument);
                 return;
             case 4:
-                v1->mUnk_00 = 4;
-                SetPianoInstrument((s16) v1->mUnk_00);
+                work->mInstrument = 4;
+                SetPianoInstrument((s16) work->mInstrument);
                 return;
             default:
-                if (v8 == 0x1a) {
-                    v16 = 0;
-                    for (v17 = v1->mUnk_08 + 1; v17 < 3; v17++) {
-                        if (GetDogObject((s16) v17) != 0 && GetDogCameraSkipBit(GetDogObject((s16) (s32) v17)) == 0) {
-                            v1->mUnk_08 = v17;
-                            v16 = 1;
-                            v17 = 3;
+                if (rect == 0x1a) {
+                    foundDog = 0;
+                    for (dogIndex = work->mCameraDogIndex + 1; dogIndex < 3; dogIndex++) {
+                        if (GetDogObject((s16) dogIndex) != NULL &&
+                            GetDogCameraSkipBit(GetDogObject((s16) (s32) dogIndex)) == 0) {
+                            work->mCameraDogIndex = dogIndex;
+                            foundDog = 1;
+                            dogIndex = 3;
                             PlayCommonSound(0x4f);
                         }
                     }
-                    if (v16 != 0) {
+                    if (foundDog != 0) {
                         return;
                     }
-                    v1->mUnk_08 = -1;
+                    work->mCameraDogIndex = -1;
                     PlayCommonSound(0x50);
                     return;
                 }
                 break;
         }
     }
-    v10 = -1;
-    switch (v8) {
+    key = -1;
+    switch (rect) {
         case 0:
         case 8:
-            v10 = 0;
+            key = 0;
             break;
         case 1:
         case 9:
-            v10 = 1;
+            key = 1;
             break;
         case 2:
         case 0xa:
-            v10 = 2;
+            key = 2;
             break;
         case 3:
         case 0xb:
-            v10 = 3;
+            key = 3;
             break;
         case 4:
         case 0xc:
-            v10 = 4;
+            key = 4;
             break;
         case 5:
         case 0xd:
-            v10 = 5;
+            key = 5;
             break;
         case 6:
         case 0xe:
-            v10 = 6;
+            key = 6;
             break;
         case 7:
         case 0xf:
-            v10 = 7;
+            key = 7;
             break;
         case 0x10:
-            v10 = 8;
+            key = 8;
             break;
         case 0x11:
-            v10 = 9;
+            key = 9;
             break;
         case 0x12:
-            v10 = 0xa;
+            key = 0xa;
             break;
         case 0x13:
-            v10 = 0xb;
+            key = 0xb;
             break;
         case 0x14:
-            v10 = 0xc;
+            key = 0xc;
             break;
     }
-    if (v10 == -1) {
+    if (key == -1) {
         return;
     }
     {
-        s32 b52[39] = {0x30, 0x32, 0x34, 0x35, 0x37, 0x39, 0x3b, 0x3c, 0x31, 0x33, 0x36, 0x38, 0x3a,
-                       0x3d, 0x3f, 0x41, 0x42, 0x44, 0x46, 0x48, 0x49, 0x3e, 0x40, 0x43, 0x45, 0x47,
-                       0x4a, 0x4c, 0x4e, 0x4f, 0x51, 0x53, 0x55, 0x56, 0x4b, 0x4d, 0x50, 0x52, 0x54};
-        s32 b0[13] = {8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x15, 0x16, 0x17, 0x18, 0x19};
+        s32 pitches[39] = {0x30, 0x32, 0x34, 0x35, 0x37, 0x39, 0x3b, 0x3c, 0x31, 0x33, 0x36, 0x38, 0x3a,
+                           0x3d, 0x3f, 0x41, 0x42, 0x44, 0x46, 0x48, 0x49, 0x3e, 0x40, 0x43, 0x45, 0x47,
+                           0x4a, 0x4c, 0x4e, 0x4f, 0x51, 0x53, 0x55, 0x56, 0x4b, 0x4d, 0x50, 0x52, 0x54};
+        s32 keyCells[13] = {8, 9, 0xa, 0xb, 0xc, 0xd, 0xe, 0xf, 0x15, 0x16, 0x17, 0x18, 0x19};
 
-        v15 = 0xd;
-        v14 = gKeyState.mDown;
-        if ((u16) (v14 & 0x80) != 0 || (u16) (v14 & 2) != 0) {
-            v15 -= 0xd;
+        pitchOffset = 0xd;
+        heldKeys = gKeyState.mDown;
+        if ((u16) (heldKeys & 0x80) != 0 || (u16) (heldKeys & 2) != 0) {
+            pitchOffset -= 0xd;
         }
-        if ((u16) (v14 & 0x40) != 0 || (u16) (v14 & 0x400) != 0) {
-            v15 += 0xd;
+        if ((u16) (heldKeys & 0x40) != 0 || (u16) (heldKeys & 0x400) != 0) {
+            pitchOffset += 0xd;
         }
-        PlayItemSoundLoop(&a0->mSound, b52[v10 + v15]);
-        v1->mUnk_38[b0[v10]].mVisible = 0;
-        v1->mUnk_04 = v8;
-        a0->mStatus.mMoveLevel = 0x1f40000;
+        PlayItemSoundLoop(&item->mSound, pitches[key + pitchOffset]);
+        work->mCellStates[keyCells[key]].mVisible = 0;
+        work->mUnk_04 = rect;
+        item->mStatus.mMoveLevel = 0x1f40000;
     }
 }
 
-void func_02113840(struct ItemObject *a0) {
-    s32 v1;
-    struct Unk02113760B *v2;
-    s32 v3;
-    struct Unk02113840W *v4;
-    struct Unk0214cf5cB *v5;
+void UpdatePianoState(struct ItemObject *item) {
+    s32 state;
+    struct PianoWork *work;
+    s32 cellSize;
+    struct PianoScreenData *screenData;
+    struct Unk0214cf5cB *bgChars;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 2:
             if (Is2DItemScene() == 0) {
                 return;
             }
-            v2 = a0->mWork;
-            RequestItemDrag(a0);
-            v3 = GetLayoutObjDataSize(v2->mUnk_14);
-            NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(v2->mUnk_14), v3);
-            v4 = v2->mUnk_34;
-            NNS_GfdRegisterNewVramTransferTask(0x19, 0, v4->mUnk_0c, v4->mUnk_08);
-            v5 = v2->mUnk_2c;
-            NNS_GfdRegisterNewVramTransferTask(0x15, 0, v5->mUnk_14, v5->mUnk_10);
-            NNS_GfdRegisterNewVramTransferTask(0x1e, 0, v2->mUnk_28->mRawData, 0x1c0);
-            NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v2->mUnk_30->mRawData, 0x1c0);
-            v2->mUnk_2b8 = 1;
+            work = item->mWork;
+            RequestItemDrag(item);
+            cellSize = GetLayoutObjDataSize(work->mCells);
+            NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(work->mCells), cellSize);
+            screenData = work->mBgScreenMap;
+            NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, screenData->mSize);
+            bgChars = work->mBgChars;
+            NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mUnk_14, bgChars->mUnk_10);
+            NNS_GfdRegisterNewVramTransferTask(0x1e, 0, work->mPalette->mRawData, 0x1c0);
+            NNS_GfdRegisterNewVramTransferTask(0x1f, 0, work->mBgPalette->mRawData, 0x1c0);
+            work->mDisplaySetupPending = 1;
             return;
         case 3:
-            func_02113938(a0);
+            UpdatePianoControls(item);
             return;
         case 0:
         case 1:
@@ -348,21 +351,21 @@ void func_02113840(struct ItemObject *a0) {
     }
 }
 
-void func_021137ec(struct ItemObject *a0) {
-    struct Unk02113760B *v1;
+void DrawPiano(struct ItemObject *item) {
+    struct PianoWork *work;
 
-    if (a0->mStatus.mState != 3) {
+    if (item->mStatus.mState != 3) {
         return;
     }
-    v1 = a0->mWork;
-    DrawCellLayout(v1->mUnk_14, v1->mUnk_10, data_02159e74->mUnk_10, &v1->mUnk_38, 0);
+    work = item->mWork;
+    DrawCellLayout(work->mCells, work->mCellLayout, data_02159e74->mUnk_10, &work->mCellStates, 0);
 }
 
-void func_02113760(struct ItemObject *a0) {
-    struct Unk02113760B *v1;
+void UpdatePianoDisplay(struct ItemObject *item) {
+    struct PianoWork *work;
 
-    v1 = a0->mWork;
-    if (v1->mUnk_2b8 == 0) {
+    work = item->mWork;
+    if (work->mDisplaySetupPending == 0) {
         return;
     }
     GXS_SetGraphicsMode(0);
@@ -371,5 +374,5 @@ void func_02113760(struct ItemObject *a0) {
     reg_GXS_DB_DISPCNT |= 0x1200;
     reg_GXS_DB_DISPCNT &= ~0xe000;
     reg_G2S_DB_BLDCNT = 0;
-    v1->mUnk_2b8 = 0;
+    work->mDisplaySetupPending = 0;
 }

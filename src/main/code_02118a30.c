@@ -36,7 +36,7 @@
 #include "main/code_020ca670.h"
 #include "main/code_021181ac.h"
 
-struct Unk0214a3d0 data_0214ad84[1] = {
+struct Unk0214a3d0 gPhotoFramePhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x19a,
      0x4b0,
@@ -49,7 +49,7 @@ struct Unk0214a3d0 data_0214ad84[1] = {
      2,
      0},
 };
-struct Unk0214a3d0 data_0214ad18[1] = {
+struct Unk0214a3d0 gDiamondPhysicsParams[1] = {
     {{-0x52, 0x666, 0x99a, 0x666, 0x99a},
      0xcd,
      0x148,
@@ -62,7 +62,7 @@ struct Unk0214a3d0 data_0214ad18[1] = {
      0,
      2},
 };
-struct Unk0214a3d0 data_0214acac[1] = {
+struct Unk0214a3d0 gGoldPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x578,
@@ -75,7 +75,7 @@ struct Unk0214a3d0 data_0214acac[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 data_0214ac40[1] = {
+struct Unk0214a3d0 gTBearPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x960,
@@ -88,7 +88,7 @@ struct Unk0214a3d0 data_0214ac40[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 data_0214abd4[1] = {
+struct Unk0214a3d0 gCameraPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x578,
@@ -101,7 +101,7 @@ struct Unk0214a3d0 data_0214abd4[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 data_0214ab68[1] = {
+struct Unk0214a3d0 gMeteoPhysicsParams[1] = {
     {{-0x29, 0x99a, 0x99a, 0x800, 0xf33},
      0x4cd,
      0xb33,
@@ -114,7 +114,7 @@ struct Unk0214a3d0 data_0214ab68[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 data_0214aafc[1] = {
+struct Unk0214a3d0 gMoaiPhysicsParams[1] = {
     {{-0x7b, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x7d0,
@@ -127,7 +127,7 @@ struct Unk0214a3d0 data_0214aafc[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 data_0214aa90[1] = {
+struct Unk0214a3d0 gTissuePhysicsParams[1] = {
     {{-0x4a, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x7d0,
@@ -140,22 +140,23 @@ struct Unk0214a3d0 data_0214aa90[1] = {
      1,
      2},
 };
-u8 data_0214a344[] = "Lleg";
-u8 data_0214a34c[] = "Rarm";
-u8 data_0214a364[] = "skl_root";
-u8 data_0214a354[] = "Larm";
-struct Unk0214a3d0 data_0214a874[1] = {{{-82, 0x4cd, 0x666, 0x666, 0x666},
-                                        0x19a,
-                                        0x960,
-                                        0x14cd,
-                                        {0x666, 0x1800, 0x1000},
-                                        0x333,
-                                        {0x9000, 0x9000, 0x29, 0x29, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x400},
-                                        2,
-                                        {0, 0, 0},
-                                        1,
-                                        2}};
-struct Unk0214a3d0 data_0214a808[1] = {
+u8 gDollLlegNodeName[] = "Lleg";
+u8 gDollRarmNodeName[] = "Rarm";
+u8 gDollSklRootNodeName[] = "skl_root";
+u8 gDollLarmNodeName[] = "Larm";
+struct Unk0214a3d0 gShoeBPhysicsParams[1] = {
+    {{-82, 0x4cd, 0x666, 0x666, 0x666},
+     0x19a,
+     0x960,
+     0x14cd,
+     {0x666, 0x1800, 0x1000},
+     0x333,
+     {0x9000, 0x9000, 0x29, 0x29, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x400},
+     2,
+     {0, 0, 0},
+     1,
+     2}};
+struct Unk0214a3d0 gShoeAPhysicsParams[1] = {
     {{-82, 0x99a, 0x99a, 0x99a, 0x99a},
      0x4cd,
      0x708,
@@ -167,9 +168,9 @@ struct Unk0214a3d0 data_0214a808[1] = {
      {0, 0, 0},
      1,
      2}};
-u8 data_0214a35c[] = "neck";
-struct Unk0214a3b8 data_0214a3b8 = {{0, 0, 0, 1, 1, 0x4ce}};
-struct Unk0214a3d0 data_0214a658[1] = {
+u8 gDollNeckNodeName[] = "neck";
+struct PhysicsItemHeldParams gPhysicsItemHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
+struct Unk0214a3d0 gBoxIAPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x19a, 0x99a},
      0x4cd,
      0x960,
@@ -181,7 +182,7 @@ struct Unk0214a3d0 data_0214a658[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 data_0214a6c4[1] = {
+struct Unk0214a3d0 gBoxIBPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x19a, 0x99a},
      0x4cd,
      0x4b0,
@@ -193,7 +194,7 @@ struct Unk0214a3d0 data_0214a6c4[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 data_0214a79c[1] = {
+struct Unk0214a3d0 gBottlePhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x333, 0x99a},
      0x4cd,
      0x4b0,
@@ -205,57 +206,61 @@ struct Unk0214a3d0 data_0214a79c[1] = {
      {0, 0, 0},
      0,
      2}};
-struct Unk0214a3d0 data_0214a8e0[1] = {{{-82, 0x4cd, 0x666, 0x666, 0x99a},
-                                        0x19a,
-                                        0x960,
-                                        0x14cd,
-                                        {0x666, 0x1800, 0x1000},
-                                        0x333,
-                                        {0x9000, 0x9000, 0x29, 0x29, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x400},
-                                        2,
-                                        {0, 0, 0},
-                                        1,
-                                        2}};
-struct Unk0214a3d0 data_0214a514[1] = {{{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
-                                        0x4cd,
-                                        0x708,
-                                        0xccd,
-                                        {0xe66, 0x333, 0x5c3},
-                                        0x29,
-                                        {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
-                                        1,
-                                        {0, 0, 0},
-                                        0,
-                                        0}};
-struct Unk0214a3d0 data_0214a4a8[1] = {{{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
-                                        0x4cd,
-                                        0x708,
-                                        0xccd,
-                                        {0xe66, 0x333, 0x5c3},
-                                        0x29,
-                                        {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
-                                        1,
-                                        {0, 0, 0},
-                                        0,
-                                        0}};
-u8 data_0214a33c[] = "Rleg";
-struct Unk0214a388 data_0214a388[2] = {
+struct Unk0214a3d0 gShoeCPhysicsParams[1] = {
+    {{-82, 0x4cd, 0x666, 0x666, 0x99a},
+     0x19a,
+     0x960,
+     0x14cd,
+     {0x666, 0x1800, 0x1000},
+     0x333,
+     {0x9000, 0x9000, 0x29, 0x29, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x400},
+     2,
+     {0, 0, 0},
+     1,
+     2}};
+struct Unk0214a3d0 gBoneDPhysicsParams[1] = {
+    {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
+     0x4cd,
+     0x708,
+     0xccd,
+     {0xe66, 0x333, 0x5c3},
+     0x29,
+     {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
+     1,
+     {0, 0, 0},
+     0,
+     0}};
+struct Unk0214a3d0 gBoneCPhysicsParams[1] = {
+    {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
+     0x4cd,
+     0x708,
+     0xccd,
+     {0xe66, 0x333, 0x5c3},
+     0x29,
+     {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
+     1,
+     {0, 0, 0},
+     0,
+     0}};
+u8 gDollRlegNodeName[] = "Rleg";
+struct Unk0214a388 gDollNodeLengths[2] = {
     {{0, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000}},
     {{0, 0x2000, 0x2000, 0x2000, 0x2000, 0x2000}},
 };
-struct Unk0214a3d0 data_0214a580[1] = {{{-82, 0x800, 0x99a, 0x4cd, 0x99a},
-                                        0x4cd,
-                                        0x708,
-                                        0xccd,
-                                        {0x1666, 0x333, 0x4cd},
-                                        0x333,
-                                        {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
-                                        1,
-                                        {0, 0, 0},
-                                        0,
-                                        0}};
-struct Unk0214a3a0 data_0214a3a0 = {{0, 0, 0, 1, 1, 0x4ce}};
-struct Unk0214a3d0 data_0214a730[1] = {
+struct Unk0214a3d0 gTwigPhysicsParams[1] = {
+    {{-82, 0x800, 0x99a, 0x4cd, 0x99a},
+     0x4cd,
+     0x708,
+     0xccd,
+     {0x1666, 0x333, 0x4cd},
+     0x333,
+     {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
+     1,
+     {0, 0, 0},
+     0,
+     0}};
+struct DollHeldParams gDollHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
+struct Unk0214a3d0 gBoxICPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x19a, 0x99a},
      0x4cd,
      0x4b0,
@@ -267,7 +272,7 @@ struct Unk0214a3d0 data_0214a730[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 data_0214a94c[1] = {
+struct Unk0214a3d0 gShoeDPhysicsParams[1] = {
     {{-82, 0x666, 0x666, 0x666, 0x99a},
      0x4cd,
      0x708,
@@ -279,32 +284,34 @@ struct Unk0214a3d0 data_0214a94c[1] = {
      {0, 0, 0},
      1,
      2}};
-struct Unk0214a3d0 data_0214a3d0[1] = {{{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
-                                        0x4cd,
-                                        0x708,
-                                        0xccd,
-                                        {0xe66, 0x333, 0x5c3},
-                                        0x29,
-                                        {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
-                                        1,
-                                        {0, 0, 0},
-                                        0,
-                                        0}};
-u8 *data_0214a370[6] = {
-    data_0214a364, data_0214a354, data_0214a34c, data_0214a344, data_0214a33c, data_0214a35c,
+struct Unk0214a3d0 gItemPhysicsParams[1] = {
+    {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
+     0x4cd,
+     0x708,
+     0xccd,
+     {0xe66, 0x333, 0x5c3},
+     0x29,
+     {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
+     1,
+     {0, 0, 0},
+     0,
+     0}};
+u8 *gDollNodeNames[6] = {
+    gDollSklRootNodeName, gDollLarmNodeName, gDollRarmNodeName, gDollLlegNodeName, gDollRlegNodeName, gDollNeckNodeName,
 };
-struct Unk0214a3d0 data_0214a5ec[1] = {{{-20, 0x666, 0x666, 0x19a, 0x99a},
-                                        0x800,
-                                        0xaf0,
-                                        0x199a,
-                                        {0x1000, 0x800, 0x2000},
-                                        0x666,
-                                        {0x333, 0x333, 0x19a, 0x3000, 0x29, 0x29, 0x50, 0x10, 0x70, 0x1ec, 0x800, 0},
-                                        3,
-                                        {0, 0, 0},
-                                        1,
-                                        2}};
-struct Unk0214a3d0 data_0214a9b8[1] = {
+struct Unk0214a3d0 gShuttlePhysicsParams[1] = {
+    {{-20, 0x666, 0x666, 0x19a, 0x99a},
+     0x800,
+     0xaf0,
+     0x199a,
+     {0x1000, 0x800, 0x2000},
+     0x666,
+     {0x333, 0x333, 0x19a, 0x3000, 0x29, 0x29, 0x50, 0x10, 0x70, 0x1ec, 0x800, 0},
+     3,
+     {0, 0, 0},
+     1,
+     2}};
+struct Unk0214a3d0 gShoeEPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x666, 0x99a},
      0x4cd,
      0x708,
@@ -317,18 +324,19 @@ struct Unk0214a3d0 data_0214a9b8[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 data_0214a43c[1] = {{{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
-                                        0x4cd,
-                                        0x708,
-                                        0xccd,
-                                        {0xe66, 0x333, 0x5c3},
-                                        0x29,
-                                        {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
-                                        1,
-                                        {0, 0, 0},
-                                        0,
-                                        0}};
-struct Unk0214a3d0 data_0214aa24[1] = {
+struct Unk0214a3d0 gBoneBPhysicsParams[1] = {
+    {{-82, 0x99a, 0x99a, 0x4cd, 0x99a},
+     0x4cd,
+     0x708,
+     0xccd,
+     {0xe66, 0x333, 0x5c3},
+     0x29,
+     {0x29, 0x29, 0x3000, 0x3000, 0x29, 0x29, 0x50, 0x50, 0x70, 0x1ec, 0x800, 0x800},
+     1,
+     {0, 0, 0},
+     0,
+     0}};
+struct Unk0214a3d0 gEarthPhysicsParams[1] = {
     {{-0x52, 0x666, 0x666, 0x800, 0x99a},
      0x4cd,
      0x7d0,
@@ -341,7 +349,8 @@ struct Unk0214a3d0 data_0214aa24[1] = {
      1,
      2},
 };
-struct Unk0214a3d0 data_0214adf0[12] = {
+// The rest of the item physics table, from the row of BookA on.
+struct Unk0214a3d0 gItemPhysicsParamsFromBookA[12] = {
     {{-0x52, 0x666, 0x666, 0x666, 0x99a},
      0x19a,
      0x578,
@@ -476,64 +485,64 @@ struct Unk0214a3d0 data_0214adf0[12] = {
      0},
 };
 
-void func_0211a134(struct ItemObject *a0) {
-    HideItem(a0);
+void RemovePhysicsItem(struct ItemObject *item) {
+    HideItem(item);
 }
 
-void func_02119ff4(struct ItemObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    Vec3 *v6;
-    Vec3 *v7;
-    struct ItemObject *v9;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void EnterPhysicsItemState(struct ItemObject *object) {
+    s32 state;
+    s32 xAxisZ;
+    s32 xAxisY;
+    s32 yAxisZ;
+    s32 yAxisY;
+    Vec3 *xAxisPtr;
+    Vec3 *zAxisPtr;
+    struct ItemObject *item;
+    Vec3 xAxis;
+    Vec3 yAxis;
+    Vec3 zAxis;
 
-    v9 = a0;
-    v1 = v9->mStatus.mState;
-    switch (v1) {
+    item = object;
+    state = item->mStatus.mState;
+    switch (state) {
         case 0:
-            HideItem(a0);
+            HideItem(object);
             return;
         case 2:
-            ShowItem(a0);
+            ShowItem(object);
             return;
         case 3:
-            v9->mStatus.mMoveLevel = 0;
+            item->mStatus.mMoveLevel = 0;
             return;
         case 1:
-            v2 = v9->mMotion.mRotation.mRows[0].z;
-            v3 = v9->mMotion.mRotation.mRows[0].y;
-            b0.x = v9->mMotion.mRotation.mRows[0].x;
-            b0.y = v3;
-            b0.z = v2;
-            v4 = v9->mMotion.mRotation.mRows[1].z;
-            v5 = v9->mMotion.mRotation.mRows[1].y;
-            b12.x = v9->mMotion.mRotation.mRows[1].x;
-            b12.y = v5;
-            b12.z = v4;
-            VEC_CrossProduct(&b0, &b12, &b24);
-            v6 = &b0;
-            func_02006a20(v6, v6);
-            v7 = &b24;
-            func_02006a20(v7, v7);
-            VEC_CrossProduct(&b24, &b0, &b12);
-            v9->mMotion.mRotation.mRows[0].x = b0.x;
-            v9->mMotion.mRotation.mRows[0].y = b0.y;
-            v9->mMotion.mRotation.mRows[0].z = b0.z;
-            v9->mMotion.mRotation.mRows[1].x = b12.x;
-            v9->mMotion.mRotation.mRows[1].y = b12.y;
-            v9->mMotion.mRotation.mRows[1].z = b12.z;
-            v9->mMotion.mRotation.mRows[2].x = b24.x;
-            v9->mMotion.mRotation.mRows[2].y = b24.y;
-            v9->mMotion.mRotation.mRows[2].z = b24.z;
+            xAxisZ = item->mMotion.mRotation.mRows[0].z;
+            xAxisY = item->mMotion.mRotation.mRows[0].y;
+            xAxis.x = item->mMotion.mRotation.mRows[0].x;
+            xAxis.y = xAxisY;
+            xAxis.z = xAxisZ;
+            yAxisZ = item->mMotion.mRotation.mRows[1].z;
+            yAxisY = item->mMotion.mRotation.mRows[1].y;
+            yAxis.x = item->mMotion.mRotation.mRows[1].x;
+            yAxis.y = yAxisY;
+            yAxis.z = yAxisZ;
+            VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
+            xAxisPtr = &xAxis;
+            func_02006a20(xAxisPtr, xAxisPtr);
+            zAxisPtr = &zAxis;
+            func_02006a20(zAxisPtr, zAxisPtr);
+            VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
+            item->mMotion.mRotation.mRows[0].x = xAxis.x;
+            item->mMotion.mRotation.mRows[0].y = xAxis.y;
+            item->mMotion.mRotation.mRows[0].z = xAxis.z;
+            item->mMotion.mRotation.mRows[1].x = yAxis.x;
+            item->mMotion.mRotation.mRows[1].y = yAxis.y;
+            item->mMotion.mRotation.mRows[1].z = yAxis.z;
+            item->mMotion.mRotation.mRows[2].x = zAxis.x;
+            item->mMotion.mRotation.mRows[2].y = zAxis.y;
+            item->mMotion.mRotation.mRows[2].z = zAxis.z;
             return;
         case 4:
-            StartItemGrip(a0);
+            StartItemGrip(object);
             return;
         case 5:
         case 6:
@@ -544,158 +553,160 @@ void func_02119ff4(struct ItemObject *a0) {
     }
 }
 
-void func_02119fdc(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0210d688 *v1 = a0->mWork;
-    BounceItemOffDog(a0, a1, v1->mUnk_00->mUnk_00[3]);
+void BouncePhysicsItemOffDog(struct ItemObject *item, Vec3 *push) {
+    struct Unk0210d688 *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
 }
 
-void func_02119fa8(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
-    struct Unk0214a3d0 *v1;
+void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
+    struct Unk0214a3d0 *params;
 
-    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
-    BounceAndSettleItem(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
+    params = GetItemPhysicsWork_inline(item)->mUnk_00;
+    BounceAndSettleItem(item, push, restRotation, params->mUnk_00[1], params->mUnk_00[4], 0);
 }
 
-void func_02119f8c(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0214a3d0 **v1 = a0->mWork;
-    BounceItemOffWall(a0, a1, (*v1)->mUnk_00[2], 0);
+void BouncePhysicsItemOffWall(struct ItemObject *item, Vec3 *push) {
+    struct Unk0214a3d0 **v1 = item->mWork;
+    BounceItemOffWall(item, push, (*v1)->mUnk_00[2], 0);
 }
 
-void func_02119f80(struct ItemObject *a0, s32 a1) {
-    CatchOrFreeItemOnDogTouch(a0, a1);
+void CatchOrFreePhysicsItemOnDogTouch(struct ItemObject *item, s32 dogIndex) {
+    CatchOrFreeItemOnDogTouch(item, dogIndex);
 }
 
-static inline void func_02119eb4_inline(s32 *a0) {
-    a0[0] = -a0[0];
-    a0[1] = -a0[1];
-    a0[2] = -a0[2];
+static inline void NegateShuttleVec(s32 *vec) {
+    vec[0] = -vec[0];
+    vec[1] = -vec[1];
+    vec[2] = -vec[2];
 }
 
-void func_02119eb4(struct ItemObject *a0) {
-    Vec3 b0;
-    Vec3 b1;
-    Vec3 b2;
+// The shuttle is turned half a turn about its up axis.
+void TurnShuttleAround(struct ItemObject *item) {
+    Vec3 xAxis;
+    Vec3 yAxis;
+    Vec3 zAxis;
 
-    if (a0->mStatus.mKind != 9) {
+    if (item->mStatus.mKind != 9) {
         return;
     }
-    SetVec3_inline(&b0, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
-                   a0->mMotion.mRotation.mRows[0].z);
-    SetVec3_inline(&b1, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                   a0->mMotion.mRotation.mRows[1].z);
-    SetVec3_inline(&b2, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                   a0->mMotion.mRotation.mRows[2].z);
-    func_02119eb4_inline((s32 *) &b0);
-    func_02119eb4_inline((s32 *) &b2);
-    a0->mMotion.mRotation.mRows[0].x = b0.x;
-    a0->mMotion.mRotation.mRows[0].y = b0.y;
-    a0->mMotion.mRotation.mRows[0].z = b0.z;
-    a0->mMotion.mRotation.mRows[1].x = b1.x;
-    a0->mMotion.mRotation.mRows[1].y = b1.y;
-    a0->mMotion.mRotation.mRows[1].z = b1.z;
-    a0->mMotion.mRotation.mRows[2].x = b2.x;
-    a0->mMotion.mRotation.mRows[2].y = b2.y;
-    a0->mMotion.mRotation.mRows[2].z = b2.z;
+    SetVec3_inline(&xAxis, item->mMotion.mRotation.mRows[0].x, item->mMotion.mRotation.mRows[0].y,
+                   item->mMotion.mRotation.mRows[0].z);
+    SetVec3_inline(&yAxis, item->mMotion.mRotation.mRows[1].x, item->mMotion.mRotation.mRows[1].y,
+                   item->mMotion.mRotation.mRows[1].z);
+    SetVec3_inline(&zAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
+                   item->mMotion.mRotation.mRows[2].z);
+    NegateShuttleVec((s32 *) &xAxis);
+    NegateShuttleVec((s32 *) &zAxis);
+    item->mMotion.mRotation.mRows[0].x = xAxis.x;
+    item->mMotion.mRotation.mRows[0].y = xAxis.y;
+    item->mMotion.mRotation.mRows[0].z = xAxis.z;
+    item->mMotion.mRotation.mRows[1].x = yAxis.x;
+    item->mMotion.mRotation.mRows[1].y = yAxis.y;
+    item->mMotion.mRotation.mRows[1].z = yAxis.z;
+    item->mMotion.mRotation.mRows[2].x = zAxis.x;
+    item->mMotion.mRotation.mRows[2].y = zAxis.y;
+    item->mMotion.mRotation.mRows[2].z = zAxis.z;
 }
 
-void func_02119e98(struct ItemObject *a0) {
-    HoldItemAheadOfCamera(a0);
-    func_02119eb4(a0);
+void UpdateHeldPhysicsItem(struct ItemObject *item) {
+    HoldItemAheadOfCamera(item);
+    TurnShuttleAround(item);
 }
 
-void func_02119dec(struct ItemObject *a0) {
-    struct Unk0214a3d0 *v1;
-    struct Unk02111dac *v2;
+void UpdateDraggedPhysicsItem(struct ItemObject *item) {
+    struct Unk0214a3d0 *params;
+    struct Unk02111dac *work;
 
-    v2 = a0->mWork;
-    v1 = v2->mUnk_00;
-    DragOrThrowItem(a0, v1->mUnk_30[6], v1->mUnk_30[7], v1->mUnk_30[8], v1->mUnk_30[9], v1->mUnk_30[10], 4);
-    func_02119eb4(a0);
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02119fdc, 0, func_02119fa8,
-                  (s32(*)()) func_02119f8c, func_02119f80);
+    work = item->mWork;
+    params = work->mUnk_00;
+    DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
+                    params->mUnk_30[10], 4);
+    TurnShuttleAround(item);
+    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
+                  BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
 }
 
-void func_02119c90(struct ItemObject *a0) {
-    struct Unk02111dac *v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void UpdatePhysicsItemFlight(struct ItemObject *item) {
+    struct Unk02111dac *work;
+    Vec3 *pos;
+    s32 xAxisZ;
+    s32 xAxisY;
+    s32 yAxisZ;
+    s32 yAxisY;
+    Vec3 *xAxisPtr;
+    Vec3 *zAxisPtr;
+    Vec3 xAxis;
+    Vec3 yAxis;
+    Vec3 zAxis;
 
-    v1 = a0->mWork;
-    v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y += v1->mUnk_00->mUnk_00[0];
-    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    RollItem(a0, v1->mUnk_00->mUnk_30[11]);
-    v3 = a0->mMotion.mRotation.mRows[0].z;
-    v4 = a0->mMotion.mRotation.mRows[0].y;
-    b24.x = a0->mMotion.mRotation.mRows[0].x;
-    b24.y = v4;
-    b24.z = v3;
-    v5 = a0->mMotion.mRotation.mRows[1].z;
-    v6 = a0->mMotion.mRotation.mRows[1].y;
-    b36.x = a0->mMotion.mRotation.mRows[1].x;
-    b36.y = v6;
-    b36.z = v5;
-    VEC_CrossProduct(&b24, &b36, &b48);
-    v7 = &b24;
-    func_02006a20(v7, v7);
-    v8 = &b48;
-    func_02006a20(v8, v8);
-    VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b36.x;
-    a0->mMotion.mRotation.mRows[1].y = b36.y;
-    a0->mMotion.mRotation.mRows[1].z = b36.z;
-    a0->mMotion.mRotation.mRows[2].x = b48.x;
-    a0->mMotion.mRotation.mRows[2].y = b48.y;
-    a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02119fdc, 0, func_02119fa8,
-                  (s32(*)()) func_02119f8c, func_02119f80);
+    work = item->mWork;
+    pos = &item->mMotion.mPos;
+    item->mMotion.mVelocity.y += work->mUnk_00->mUnk_00[0];
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    RollItem(item, work->mUnk_00->mUnk_30[11]);
+    xAxisZ = item->mMotion.mRotation.mRows[0].z;
+    xAxisY = item->mMotion.mRotation.mRows[0].y;
+    xAxis.x = item->mMotion.mRotation.mRows[0].x;
+    xAxis.y = xAxisY;
+    xAxis.z = xAxisZ;
+    yAxisZ = item->mMotion.mRotation.mRows[1].z;
+    yAxisY = item->mMotion.mRotation.mRows[1].y;
+    yAxis.x = item->mMotion.mRotation.mRows[1].x;
+    yAxis.y = yAxisY;
+    yAxis.z = yAxisZ;
+    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
+    xAxisPtr = &xAxis;
+    func_02006a20(xAxisPtr, xAxisPtr);
+    zAxisPtr = &zAxis;
+    func_02006a20(zAxisPtr, zAxisPtr);
+    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
+    item->mMotion.mRotation.mRows[0].x = xAxis.x;
+    item->mMotion.mRotation.mRows[0].y = xAxis.y;
+    item->mMotion.mRotation.mRows[0].z = xAxis.z;
+    item->mMotion.mRotation.mRows[1].x = yAxis.x;
+    item->mMotion.mRotation.mRows[1].y = yAxis.y;
+    item->mMotion.mRotation.mRows[1].z = yAxis.z;
+    item->mMotion.mRotation.mRows[2].x = zAxis.x;
+    item->mMotion.mRotation.mRows[2].y = zAxis.y;
+    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
+                  BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
 }
 
-void func_02119c1c(struct ItemObject *a0) {
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02119fdc, 0, func_02119fa8,
-                  (s32(*)()) func_02119f8c, func_02119f80);
+void CollidePhysicsItem(struct ItemObject *item) {
+    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BouncePhysicsItemOffDog, NULL,
+                  BouncePhysicsItemOnFloor, (s32(*)()) BouncePhysicsItemOffWall, CatchOrFreePhysicsItemOnDogTouch);
 }
 
-void func_02119b48(struct ItemObject *a0) {
-    s32 v1;
-    struct ItemHeldParams *v2;
-    struct ItemHeldParams b0;
+void UpdatePhysicsItemState(struct ItemObject *item) {
+    s32 state;
+    struct ItemHeldParams *heldParamsPtr;
+    struct ItemHeldParams heldParams;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 2:
-            func_02119e98(a0);
+            UpdateHeldPhysicsItem(item);
             return;
         case 3:
-            func_02119dec(a0);
+            UpdateDraggedPhysicsItem(item);
             return;
         case 1:
-            func_02119c90(a0);
+            UpdatePhysicsItemFlight(item);
             return;
         case 4:
-            v2 = &b0;
-            *v2 = data_0214a3b8.mUnk_00;
-            UpdateCaughtItem(a0, func_02119c1c, v2);
+            heldParamsPtr = &heldParams;
+            *heldParamsPtr = gPhysicsItemHeldParams.mParams;
+            UpdateCaughtItem(item, CollidePhysicsItem, heldParamsPtr);
             return;
         case 5:
-            UpdateDogHeldItem(a0, 0x1000);
+            UpdateDogHeldItem(item, 0x1000);
             return;
         case 8:
-            UpdatePenGrabbedItem(a0);
+            UpdatePenGrabbedItem(item);
             return;
         case 0:
         case 6:
@@ -705,332 +716,332 @@ void func_02119b48(struct ItemObject *a0) {
     }
 }
 
-static inline struct Unk02111dac *func_02118ff4_inline(struct ItemObject *a0) {
-    return a0->mWork;
+static inline struct Unk02111dac *GetPhysicsItemInitWork(struct ItemObject *item) {
+    return item->mWork;
 }
 
-void func_02119ad4(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 9);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a5ec;
-    ApplyItemPhysicsParams(5, a0);
+void InitShuttleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 9);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gShuttlePhysicsParams;
+    ApplyItemPhysicsParams(5, item);
 }
 
-void func_02119a60(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0xa);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a658;
-    ApplyItemPhysicsParams(6, a0);
+void InitBoxIAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0xa);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gBoxIAPhysicsParams;
+    ApplyItemPhysicsParams(6, item);
 }
 
-void func_021199ec(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0xb);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a6c4;
-    ApplyItemPhysicsParams(7, a0);
+void InitBoxIBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0xb);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gBoxIBPhysicsParams;
+    ApplyItemPhysicsParams(7, item);
 }
 
-void func_02119978(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0xc);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a730;
-    ApplyItemPhysicsParams(8, a0);
+void InitBoxICItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0xc);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gBoxICPhysicsParams;
+    ApplyItemPhysicsParams(8, item);
 }
 
-void func_02119904(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 4);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a3d0;
-    ApplyItemPhysicsParams(0, a0);
+void InitBoneAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 4);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gItemPhysicsParams;
+    ApplyItemPhysicsParams(0, item);
 }
 
-void func_02119890(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 5);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a43c;
-    ApplyItemPhysicsParams(1, a0);
+void InitBoneBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 5);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gBoneBPhysicsParams;
+    ApplyItemPhysicsParams(1, item);
 }
 
-void func_0211981c(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 6);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a4a8;
-    ApplyItemPhysicsParams(2, a0);
+void InitBoneCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 6);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gBoneCPhysicsParams;
+    ApplyItemPhysicsParams(2, item);
 }
 
-void func_021197a8(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 7);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a514;
-    ApplyItemPhysicsParams(3, a0);
+void InitBoneDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 7);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gBoneDPhysicsParams;
+    ApplyItemPhysicsParams(3, item);
 }
 
-void func_02119734(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 8);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a580;
-    ApplyItemPhysicsParams(4, a0);
+void InitTwigItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 8);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gTwigPhysicsParams;
+    ApplyItemPhysicsParams(4, item);
 }
 
-void func_021196c0(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0xd);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a79c;
-    ApplyItemPhysicsParams(9, a0);
+void InitBottleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0xd);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gBottlePhysicsParams;
+    ApplyItemPhysicsParams(9, item);
 }
 
-void func_0211964c(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0xe);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a808;
-    ApplyItemPhysicsParams(0xa, a0);
+void InitShoeAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0xe);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeAPhysicsParams;
+    ApplyItemPhysicsParams(0xa, item);
 }
 
-void func_021195d8(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0xf);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a874;
-    ApplyItemPhysicsParams(0xb, a0);
+void InitShoeBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0xf);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeBPhysicsParams;
+    ApplyItemPhysicsParams(0xb, item);
 }
 
-void func_02119564(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x10);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a8e0;
-    ApplyItemPhysicsParams(0xc, a0);
+void InitShoeCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x10);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeCPhysicsParams;
+    ApplyItemPhysicsParams(0xc, item);
 }
 
-void func_021194f0(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x11);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a94c;
-    ApplyItemPhysicsParams(0xd, a0);
+void InitShoeDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x11);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeDPhysicsParams;
+    ApplyItemPhysicsParams(0xd, item);
 }
 
-void func_0211947c(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x12);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214a9b8;
-    ApplyItemPhysicsParams(0xe, a0);
+void InitShoeEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x12);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gShoeEPhysicsParams;
+    ApplyItemPhysicsParams(0xe, item);
 }
 
-void func_02119408(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x13);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214aa24;
-    ApplyItemPhysicsParams(0xf, a0);
+void InitEarthItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x13);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gEarthPhysicsParams;
+    ApplyItemPhysicsParams(0xf, item);
 }
 
-void func_02119394(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x14);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214aa90;
-    ApplyItemPhysicsParams(0x10, a0);
+void InitTissueItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x14);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gTissuePhysicsParams;
+    ApplyItemPhysicsParams(0x10, item);
 }
 
-void func_02119320(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x15);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214aafc;
-    ApplyItemPhysicsParams(0x11, a0);
+void InitMoaiItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x15);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gMoaiPhysicsParams;
+    ApplyItemPhysicsParams(0x11, item);
 }
 
-void func_021192ac(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x16);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214ab68;
-    ApplyItemPhysicsParams(0x12, a0);
+void InitMeteoItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x16);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gMeteoPhysicsParams;
+    ApplyItemPhysicsParams(0x12, item);
 }
 
-void func_02119238(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x17);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214abd4;
-    ApplyItemPhysicsParams(0x13, a0);
+void InitCameraItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x17);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gCameraPhysicsParams;
+    ApplyItemPhysicsParams(0x13, item);
 }
 
-void func_021191c4(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x18);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214ac40;
-    ApplyItemPhysicsParams(0x14, a0);
+void InitTBearItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x18);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gTBearPhysicsParams;
+    ApplyItemPhysicsParams(0x14, item);
 }
 
-void func_02119150(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x19);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214acac;
-    ApplyItemPhysicsParams(0x15, a0);
+void InitGoldItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x19);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gGoldPhysicsParams;
+    ApplyItemPhysicsParams(0x15, item);
 }
 
-void func_021190dc(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x1a);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214ad18;
-    ApplyItemPhysicsParams(0x16, a0);
+void InitDiamondItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x1a);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gDiamondPhysicsParams;
+    ApplyItemPhysicsParams(0x16, item);
 }
 
-void func_02119068(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x1b);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214ad84;
-    ApplyItemPhysicsParams(0x17, a0);
+void InitPhotoFrameItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x1b);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gPhotoFramePhysicsParams;
+    ApplyItemPhysicsParams(0x17, item);
 }
 
-void func_02118ff4(struct ItemObject *a0, NNSFndHeapHandle a1) {
-    InitItem(a0, 0x1c);
-    a0->mEnterStateCallback = func_02119ff4;
-    a0->mUpdateStateCallback = func_02119b48;
-    a0->mRemoveCallback = func_0211a134;
-    a0->mWork = HeapAlloc(a1, 4);
-    func_02118ff4_inline(a0)->mUnk_00 = data_0214adf0;
-    ApplyItemPhysicsParams(0x18, a0);
+void InitBookAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitItem(item, 0x1c);
+    item->mEnterStateCallback = EnterPhysicsItemState;
+    item->mUpdateStateCallback = UpdatePhysicsItemState;
+    item->mRemoveCallback = RemovePhysicsItem;
+    item->mWork = HeapAlloc(heap, 4);
+    GetPhysicsItemInitWork(item)->mUnk_00 = gItemPhysicsParamsFromBookA;
+    ApplyItemPhysicsParams(0x18, item);
 }
 
-void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4) {
-    struct DollWork *v2;
-    s32 v3;
-    void *v4;
-    u8 *v7;
-    s32 v8;
-    u32 b4[4];
-    struct ItemObject *v9;
+void InitDollItem(void *object, s32 *heap, s32 kind, s32 physicsRow, s32 dollKind) {
+    struct DollWork *work;
+    s32 i;
+    void *nodeDict;
+    u8 *nodeName;
+    s32 rowIndex;
+    u32 nameBuf[4];
+    struct ItemObject *item;
 
-    InitItem(a0, (s16) a2);
-    v9 = a0;
-    v9->mEnterStateCallback = func_02118dd0;
-    v9->mUpdateStateCallback = func_02118a30;
-    v9->mRemoveCallback = func_02118e70;
-    v9->mWork = HeapAlloc(a1, 0x1e8);
-    v2 = v9->mWork;
-    if (a0 != 0) {
-        v4 = &v9->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo;
-        for (v3 = 0; v3 < 6; v3++) {
-            v7 = data_0214a370[v3];
-            b4[0] = 0;
-            b4[1] = 0;
-            b4[2] = 0;
-            b4[3] = 0;
-            snprintf(b4, 0x10, v7);
-            v2->mNodeIds[v3] = NNS_G3dGetResDictIdxByName(v4, b4);
-            SetModelNodeCallback(a0, (s16) v2->mNodeIds[v3], SwingDollNode);
+    InitItem(object, (s16) kind);
+    item = object;
+    item->mEnterStateCallback = EnterDollState;
+    item->mUpdateStateCallback = UpdateDollState;
+    item->mRemoveCallback = RemoveDollItem;
+    item->mWork = HeapAlloc(heap, 0x1e8);
+    work = item->mWork;
+    if (object != NULL) {
+        nodeDict = &item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo;
+        for (i = 0; i < 6; i++) {
+            nodeName = gDollNodeNames[i];
+            nameBuf[0] = 0;
+            nameBuf[1] = 0;
+            nameBuf[2] = 0;
+            nameBuf[3] = 0;
+            snprintf(nameBuf, 0x10, nodeName);
+            work->mNodeIds[i] = NNS_G3dGetResDictIdxByName(nodeDict, nameBuf);
+            SetModelNodeCallback(object, (s16) work->mNodeIds[i], SwingDollNode);
         }
     }
-    v8 = a3;
-    v2->mNodeLengths = data_0214a388[a4].mUnk_00;
-    v2->mPhysicsParams = GetItemPhysicsParams(v8);
-    ApplyItemPhysicsParams(a3, a0);
-    v9->mModelObject.mModelFlags |= 0x10;
+    rowIndex = physicsRow;
+    work->mNodeLengths = gDollNodeLengths[dollKind].mUnk_00;
+    work->mPhysicsParams = GetItemPhysicsParams(rowIndex);
+    ApplyItemPhysicsParams(physicsRow, object);
+    item->mModelObject.mModelFlags |= 0x10;
 }
 
-void func_02118ea4(void *a0, s32 *a1) {
-    func_02118ecc(a0, a1, 0x33, 0x22, 0);
+void InitAlienItem(void *object, s32 *heap) {
+    InitDollItem(object, heap, 0x33, 0x22, 0);
 }
 
-void func_02118e7c(void *a0, s32 *a1) {
-    func_02118ecc(a0, a1, 0x34, 0x23, 1);
+void InitTDollItem(void *object, s32 *heap) {
+    InitDollItem(object, heap, 0x34, 0x23, 1);
 }
 
-void func_02118e70(struct ItemObject *a0) {
-    HideItem(a0);
+void RemoveDollItem(struct ItemObject *item) {
+    HideItem(item);
 }
 
-void func_02118dd0(struct ItemObject *a0) {
-    s32 v1;
-    struct DollWork *v2;
-    s32 v3;
-    struct ItemObject *v10;
+void EnterDollState(struct ItemObject *object) {
+    s32 state;
+    struct DollWork *work;
+    s32 i;
+    struct ItemObject *doll;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = object->mStatus.mState;
+    switch (state) {
         case 0:
-            HideItem(a0);
+            HideItem(object);
             return;
         case 2:
-            v10 = a0;
-            v2 = v10->mWork;
-            for (v3 = 0; v3 < 6; v3++) {
-                v2->mStarted[v3] = 0;
+            doll = object;
+            work = doll->mWork;
+            for (i = 0; i < 6; i++) {
+                work->mStarted[i] = 0;
             }
-            ShowItem(a0);
+            ShowItem(object);
             return;
         case 3:
-            a0->mStatus.mMoveLevel = 0;
+            object->mStatus.mMoveLevel = 0;
             return;
         case 4:
-            StartItemGrip(a0);
+            StartItemGrip(object);
             return;
         case 1:
         case 5:
@@ -1042,114 +1053,115 @@ void func_02118dd0(struct ItemObject *a0) {
     }
 }
 
-void func_02118db8(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0210d688 *v1 = a0->mWork;
-    BounceItemOffDog(a0, a1, v1->mUnk_00->mUnk_00[3]);
+void BounceDollOffDog(struct ItemObject *item, Vec3 *push) {
+    struct Unk0210d688 *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mUnk_00->mUnk_00[3]);
 }
 
-void func_02118d84(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
-    struct Unk0214a3d0 *v1;
+void BounceDollOnFloor(struct ItemObject *item, Vec3 *push, struct Unk020b114cB *restRotation) {
+    struct Unk0214a3d0 *params;
 
-    v1 = GetItemPhysicsWork_inline(a0)->mUnk_00;
-    BounceAndSettleItem(a0, a1, a2, v1->mUnk_00[1], v1->mUnk_00[4], 0);
+    params = GetItemPhysicsWork_inline(item)->mUnk_00;
+    BounceAndSettleItem(item, push, restRotation, params->mUnk_00[1], params->mUnk_00[4], 0);
 }
 
-void func_02118d68(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0214a3d0 **v1 = a0->mWork;
-    BounceItemOffWall(a0, a1, (*v1)->mUnk_00[2], 0);
+void BounceDollOffWall(struct ItemObject *item, Vec3 *push) {
+    struct Unk0214a3d0 **v1 = item->mWork;
+    BounceItemOffWall(item, push, (*v1)->mUnk_00[2], 0);
 }
 
-void func_02118d5c(struct ItemObject *a0, s32 a1) {
-    CatchOrFreeItemOnDogTouch(a0, a1);
+void CatchOrFreeDollOnDogTouch(struct ItemObject *item, s32 dogIndex) {
+    CatchOrFreeItemOnDogTouch(item, dogIndex);
 }
 
-void func_02118c00(struct ItemObject *a0) {
-    struct DollWork *v1;
-    Vec3 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void UpdateDollFlight(struct ItemObject *item) {
+    struct DollWork *work;
+    Vec3 *pos;
+    s32 xAxisZ;
+    s32 xAxisY;
+    s32 yAxisZ;
+    s32 yAxisY;
+    Vec3 *xAxisPtr;
+    Vec3 *zAxisPtr;
+    Vec3 xAxis;
+    Vec3 yAxis;
+    Vec3 zAxis;
 
-    v1 = a0->mWork;
-    v2 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y += v1->mPhysicsParams->mUnk_00[0];
-    VEC_Add(v2, &a0->mMotion.mVelocity, v2);
-    RollItem(a0, v1->mPhysicsParams->mUnk_30[11]);
-    v3 = a0->mMotion.mRotation.mRows[0].z;
-    v4 = a0->mMotion.mRotation.mRows[0].y;
-    b24.x = a0->mMotion.mRotation.mRows[0].x;
-    b24.y = v4;
-    b24.z = v3;
-    v5 = a0->mMotion.mRotation.mRows[1].z;
-    v6 = a0->mMotion.mRotation.mRows[1].y;
-    b36.x = a0->mMotion.mRotation.mRows[1].x;
-    b36.y = v6;
-    b36.z = v5;
-    VEC_CrossProduct(&b24, &b36, &b48);
-    v7 = &b24;
-    func_02006a20(v7, v7);
-    v8 = &b48;
-    func_02006a20(v8, v8);
-    VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b36.x;
-    a0->mMotion.mRotation.mRows[1].y = b36.y;
-    a0->mMotion.mRotation.mRows[1].z = b36.z;
-    a0->mMotion.mRotation.mRows[2].x = b48.x;
-    a0->mMotion.mRotation.mRows[2].y = b48.y;
-    a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02118db8, 0, func_02118d84,
-                  (s32(*)()) func_02118d68, func_02118d5c);
+    work = item->mWork;
+    pos = &item->mMotion.mPos;
+    item->mMotion.mVelocity.y += work->mPhysicsParams->mUnk_00[0];
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    RollItem(item, work->mPhysicsParams->mUnk_30[11]);
+    xAxisZ = item->mMotion.mRotation.mRows[0].z;
+    xAxisY = item->mMotion.mRotation.mRows[0].y;
+    xAxis.x = item->mMotion.mRotation.mRows[0].x;
+    xAxis.y = xAxisY;
+    xAxis.z = xAxisZ;
+    yAxisZ = item->mMotion.mRotation.mRows[1].z;
+    yAxisY = item->mMotion.mRotation.mRows[1].y;
+    yAxis.x = item->mMotion.mRotation.mRows[1].x;
+    yAxis.y = yAxisY;
+    yAxis.z = yAxisZ;
+    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
+    xAxisPtr = &xAxis;
+    func_02006a20(xAxisPtr, xAxisPtr);
+    zAxisPtr = &zAxis;
+    func_02006a20(zAxisPtr, zAxisPtr);
+    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
+    item->mMotion.mRotation.mRows[0].x = xAxis.x;
+    item->mMotion.mRotation.mRows[0].y = xAxis.y;
+    item->mMotion.mRotation.mRows[0].z = xAxis.z;
+    item->mMotion.mRotation.mRows[1].x = yAxis.x;
+    item->mMotion.mRotation.mRows[1].y = yAxis.y;
+    item->mMotion.mRotation.mRows[1].z = yAxis.z;
+    item->mMotion.mRotation.mRows[2].x = zAxis.x;
+    item->mMotion.mRotation.mRows[2].y = zAxis.y;
+    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
+                  BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
 }
 
-void func_02118b8c(struct ItemObject *a0) {
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02118db8, 0, func_02118d84,
-                  (s32(*)()) func_02118d68, func_02118d5c);
+void CollideDoll(struct ItemObject *item) {
+    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                  ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
+                  BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
 }
 
-void func_02118a30(struct ItemObject *a0) {
-    s32 v1;
-    struct Unk0214a3d0 *v2;
-    struct ItemHeldParams *v3;
-    struct ItemHeldParams b24;
-    struct DollWork *v4;
+void UpdateDollState(struct ItemObject *item) {
+    s32 state;
+    struct Unk0214a3d0 *params;
+    struct ItemHeldParams *heldParamsPtr;
+    struct ItemHeldParams heldParams;
+    struct DollWork *work;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 2:
-            HoldItemAheadOfCamera(a0);
+            HoldItemAheadOfCamera(item);
             return;
         case 3:
-            v4 = a0->mWork;
-            v2 = v4->mPhysicsParams;
-            DragOrThrowItem(a0, v2->mUnk_30[6], v2->mUnk_30[7], v2->mUnk_30[8], v2->mUnk_30[9], v2->mUnk_30[10], 4);
-            func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                          ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_02118db8, 0,
-                          func_02118d84, (s32(*)()) func_02118d68, func_02118d5c);
+            work = item->mWork;
+            params = work->mPhysicsParams;
+            DragOrThrowItem(item, params->mUnk_30[6], params->mUnk_30[7], params->mUnk_30[8], params->mUnk_30[9],
+                            params->mUnk_30[10], 4);
+            func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                          ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDollOffDog, NULL,
+                          BounceDollOnFloor, (s32(*)()) BounceDollOffWall, CatchOrFreeDollOnDogTouch);
             return;
         case 1:
-            func_02118c00(a0);
+            UpdateDollFlight(item);
             return;
         case 4:
-            v3 = &b24;
-            *v3 = data_0214a3a0.mUnk_00;
-            UpdateCaughtItem(a0, func_02118b8c, v3);
+            heldParamsPtr = &heldParams;
+            *heldParamsPtr = gDollHeldParams.mParams;
+            UpdateCaughtItem(item, CollideDoll, heldParamsPtr);
             return;
         case 5:
-            UpdateDogHeldItem(a0, 0x1000);
+            UpdateDogHeldItem(item, 0x1000);
             return;
         case 8:
-            UpdatePenGrabbedItem(a0);
+            UpdatePenGrabbedItem(item);
             return;
         case 0:
         case 6:

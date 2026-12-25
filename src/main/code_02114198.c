@@ -54,78 +54,78 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-void func_021143d8(struct ItemObject *a0, Vec3 *a1) {
-    BounceItemOffDog(a0, a1, 0xc00);
+void BounceBallOffDog(struct ItemObject *item, Vec3 *push) {
+    BounceItemOffDog(item, push, 0xc00);
 }
 
-void func_02114374(struct ItemObject *a0, Vec3 *a1) {
-    s32 v1;
+void BounceBallOnFloor(struct ItemObject *item, Vec3 *push) {
+    s32 speedY;
 
-    v1 = a0->mMotion.mVelocity.y;
-    if (v1 <= 0) {
-        v1 = -v1;
+    speedY = item->mMotion.mVelocity.y;
+    if (speedY <= 0) {
+        speedY = -speedY;
     }
-    if (v1 < 0xa4) {
-        BounceItemOnFloor(a0, a1, 0xc00, 0xfae, 0);
+    if (speedY < 0xa4) {
+        BounceItemOnFloor(item, push, 0xc00, 0xfae, 0);
         return;
     }
-    BounceItemOnFloor(a0, a1, 0xc00, 0xe66, 0);
+    BounceItemOnFloor(item, push, 0xc00, 0xe66, 0);
 }
 
-void func_02114360(struct ItemObject *a0, Vec3 *a1) {
-    BounceItemOffWall(a0, a1, 0xc00, 0);
+void BounceBallOffWall(struct ItemObject *item, Vec3 *push) {
+    BounceItemOffWall(item, push, 0xc00, 0);
 }
 
-void func_02114354(struct ItemObject *a0, s32 a1) {
-    CatchOrFreeItemOnDogTouch(a0, a1);
+void CatchOrFreeBallOnDogTouch(struct ItemObject *item, s32 dogIndex) {
+    CatchOrFreeItemOnDogTouch(item, dogIndex);
 }
 
-void func_02114208(struct ItemObject *a0) {
-    Vec3 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    Vec3 *v6;
-    Vec3 *v7;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void UpdateBallFlight(struct ItemObject *item) {
+    Vec3 *pos;
+    s32 xAxisZ;
+    s32 xAxisY;
+    s32 yAxisZ;
+    s32 yAxisY;
+    Vec3 *xAxisPtr;
+    Vec3 *zAxisPtr;
+    Vec3 xAxis;
+    Vec3 yAxis;
+    Vec3 zAxis;
 
-    v1 = &a0->mMotion.mPos;
-    a0->mMotion.mVelocity.y -= 0x52;
-    VEC_Add(v1, &a0->mMotion.mVelocity, v1);
-    RollItem(a0, 0x2802);
-    v2 = a0->mMotion.mRotation.mRows[0].z;
-    v3 = a0->mMotion.mRotation.mRows[0].y;
-    b24.x = a0->mMotion.mRotation.mRows[0].x;
-    b24.y = v3;
-    b24.z = v2;
-    v4 = a0->mMotion.mRotation.mRows[1].z;
-    v5 = a0->mMotion.mRotation.mRows[1].y;
-    b36.x = a0->mMotion.mRotation.mRows[1].x;
-    b36.y = v5;
-    b36.z = v4;
-    VEC_CrossProduct(&b24, &b36, &b48);
-    v6 = &b24;
-    func_02006a20(v6, v6);
-    v7 = &b48;
-    func_02006a20(v7, v7);
-    VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b36.x;
-    a0->mMotion.mRotation.mRows[1].y = b36.y;
-    a0->mMotion.mRotation.mRows[1].z = b36.z;
-    a0->mMotion.mRotation.mRows[2].x = b48.x;
-    a0->mMotion.mRotation.mRows[2].y = b48.y;
-    a0->mMotion.mRotation.mRows[2].z = b48.z;
-    func_020aff08(a0, a0->mRadius, 0, 0, ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_021143d8,
-                  func_02114374, 0, (s32(*)()) func_02114360, func_02114354);
+    pos = &item->mMotion.mPos;
+    item->mMotion.mVelocity.y -= 0x52;
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    RollItem(item, 0x2802);
+    xAxisZ = item->mMotion.mRotation.mRows[0].z;
+    xAxisY = item->mMotion.mRotation.mRows[0].y;
+    xAxis.x = item->mMotion.mRotation.mRows[0].x;
+    xAxis.y = xAxisY;
+    xAxis.z = xAxisZ;
+    yAxisZ = item->mMotion.mRotation.mRows[1].z;
+    yAxisY = item->mMotion.mRotation.mRows[1].y;
+    yAxis.x = item->mMotion.mRotation.mRows[1].x;
+    yAxis.y = yAxisY;
+    yAxis.z = yAxisZ;
+    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
+    xAxisPtr = &xAxis;
+    func_02006a20(xAxisPtr, xAxisPtr);
+    zAxisPtr = &zAxis;
+    func_02006a20(zAxisPtr, zAxisPtr);
+    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
+    item->mMotion.mRotation.mRows[0].x = xAxis.x;
+    item->mMotion.mRotation.mRows[0].y = xAxis.y;
+    item->mMotion.mRotation.mRows[0].z = xAxis.z;
+    item->mMotion.mRotation.mRows[1].x = yAxis.x;
+    item->mMotion.mRotation.mRows[1].y = yAxis.y;
+    item->mMotion.mRotation.mRows[1].z = yAxis.z;
+    item->mMotion.mRotation.mRows[2].x = zAxis.x;
+    item->mMotion.mRotation.mRows[2].y = zAxis.y;
+    item->mMotion.mRotation.mRows[2].z = zAxis.z;
+    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                  BounceBallOffDog, BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
 }
 
-void func_02114198(struct ItemObject *a0) {
-    func_020aff08(a0, a0->mRadius, 0, 0, ComputeItemWallRadius(a0->mStatus.mActiveFrames, a0->mRadius), func_021143d8,
-                  func_02114374, 0, (s32(*)()) func_02114360, func_02114354);
+void CollideBall(struct ItemObject *item) {
+    func_020aff08(item, item->mRadius, NULL, NULL, ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
+                  BounceBallOffDog, BounceBallOnFloor, NULL, (s32(*)()) BounceBallOffWall, CatchOrFreeBallOnDogTouch);
 }
