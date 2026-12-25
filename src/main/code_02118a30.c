@@ -628,7 +628,7 @@ void func_02119c90(struct ItemObject *a0) {
     Vec3 b36;
     Vec3 b48;
 
-    v1 = (struct Unk0210c990 *) a0->mWork;
+    v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);
@@ -1085,7 +1085,7 @@ void func_02118c00(struct ItemObject *a0) {
     Vec3 b36;
     Vec3 b48;
 
-    v1 = (struct Unk0210c990 *) a0->mWork;
+    v1 = a0->mWork;
     v2 = &a0->mMotion.mPos;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y + v1->mUnk_00->mUnk_00[0];
     VEC_Add(v2, &a0->mMotion.mVelocity, v2);

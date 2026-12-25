@@ -65,7 +65,7 @@ void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mUpdateStateCallback = func_ov005_02163980;
     a0->mRemoveCallback = func_ov005_02163fc4;
     a0->mWork = func_020038a8(a1, 0xc);
-    v1 = (struct Unkov005_02164024B *) a0->mWork;
+    v1 = a0->mWork;
     v1->mUnk_00 = -1;
     v1->mUnk_04 = 0;
 }
@@ -77,7 +77,7 @@ void func_ov005_02163fc4(struct ItemObject *a0) {
     struct Unk0215a070 *v4;
     struct Unk0215a070 *v5;
 
-    v1 = (struct Unkov005_02163fc4B *) a0->mWork;
+    v1 = a0->mWork;
     func_020a7460(a0);
     v2 = v1->mUnk_04;
     if (v2 == 0) {
@@ -243,7 +243,7 @@ void func_ov005_021639d8(struct ItemObject *a0) {
         if (v9->mUnk_94 > v10 || v9->mUnk_98 > v10) {
             b48 = data_02159e94->mUnk_1c->mUnk_00.mUnk_30;
             b60 = data_02159e94->mUnk_9c;
-            v15 = func_ov005_02162878((void *) &b48, (void *) &b60);
+            v15 = func_ov005_02162878(&b48, &b60);
             func_ov005_021627bc(v15);
             if (v15 != 0) {
                 b72 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;

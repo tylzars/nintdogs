@@ -362,11 +362,11 @@ s32 func_ov006_0215f240(void *a0) {
     u16 *v2;
     s32 v3;
 
-    v1 = func_02036188((struct DogObject *) a0);
+    v1 = func_02036188(a0);
     if (v1 != 0) {
-        v2 = (u16 *) func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c);
+        v2 = func_0200c488(v1->mUnk_30, (s16) v1->mUnk_2c);
         if (v2 != 0) {
-            v3 = func_02027e3c((struct DogObject *) a0, 0);
+            v3 = func_02027e3c(a0, 0);
             if (*v2 == 2) {
                 if (v3 > 0x1388) {
                     if (v3 + 0x9c40 >= func_02039708_inline(0xc350)) {
@@ -434,7 +434,7 @@ void func_ov006_0215f010(struct DogObject *a0) {
             if (v6 != 0) {
                 VEC_Subtract(&v6->mUnk_08, &a0->mPos, &b0);
                 VEC_Subtract(&gDogManager->mUnk_74, &a0->mPos, &b12);
-                if (func_02009f28((void *) &b0, &b12) != 0) {
+                if (func_02009f28(&b0, &b12) != 0) {
                     v7 = b0.z;
                     v8 = b0.x;
                     v9 = (s64) v7 * v7;

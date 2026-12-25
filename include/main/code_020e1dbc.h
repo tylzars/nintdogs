@@ -27,7 +27,7 @@ struct Unk020e2140 {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ s16 mUnk_04;
     /* 6 */ u16 mUnk_06;
-    /* 8 */ u16 mUnk_08;
+    /* 8 */ s16 mUnk_08;
 };
 
 struct Unk020e2820 {

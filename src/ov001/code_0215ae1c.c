@@ -289,7 +289,7 @@ void func_ov001_0215ae1c(struct Unk0207d42cB **a0, s32 a1) {
         for (j = 0; j < data_ov001_0215c1f0[data_ov001_0215c540->mUnk_00][i]; j++) {
             if ((data_ov001_0215c540->mUnk_c16c + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j] == 0) {
                 (data_ov001_0215c540->mUnk_c16c + data_ov001_0215c244[data_ov001_0215c540->mUnk_00][i])[j] =
-                    (s32 *) func_02003850(data_ov001_0215c540->mUnk_c1e0, 0x10000, 4);
+                    func_02003850(data_ov001_0215c540->mUnk_c1e0, 0x10000, 4);
             }
         }
     }

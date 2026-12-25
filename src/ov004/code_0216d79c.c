@@ -106,10 +106,10 @@ void func_ov004_0216da84(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     }
     MTX_RotX43_(&b132, data_02124e64[v7 >> 4 << 1], data_02124e64[(v7 >> 4 << 1) + 1]);
     MTX_RotY43_(&b180, data_02124e64[v6 >> 4 << 1], data_02124e64[(v6 >> 4 << 1) + 1]);
-    MTX_RotZ43_((u8 *) &b228, data_02124e64[(u16) v8 >> 4 << 1], data_02124e64[((u16) v8 >> 4 << 1) + 1]);
+    MTX_RotZ43_(&b228, data_02124e64[(u16) v8 >> 4 << 1], data_02124e64[((u16) v8 >> 4 << 1) + 1]);
     func_01ff810c(&b132, &b180, &b12);
     func_01ff810c(&b228, &b12, &b12);
-    MTX_Scale43_((u8 *) &b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));
+    MTX_Scale43_(&b60, v4, v4, MUL_FIXED12_ROUNDED_S64(v3, 0x800));
     MI_Copy48B(&b12, a1);
     func_01ff810c(&b60, a1, a1);
     func_01ffb34c_inline5(&a1->mRows[3], b108.x, b108.y, b108.z);
@@ -167,7 +167,7 @@ struct Unkov004_0216d678 *func_ov004_0216d79c(struct Unk0207d42cB **a0, void *a1
     b0.z = 0;
     b0.y = 0x5000;
     func_020bcfc0(v1->mUnk_88, 8, &b0);
-    func_020bd010((struct Unk020bcfb0 *) v1->mUnk_88, 2);
+    func_020bd010(v1->mUnk_88, 2);
     func_020ca7d8(
         &v1->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov004_0216de54),

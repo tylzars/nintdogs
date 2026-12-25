@@ -281,7 +281,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
             }
             break;
     }
-    if (func_020298c0((struct DogObject *) a0, a1, a4, a5) != 0) {
+    if (func_020298c0(a0, a1, a4, a5) != 0) {
         return;
     }
     if (v1 != 0) {

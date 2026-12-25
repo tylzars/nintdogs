@@ -37,7 +37,7 @@ void func_0211800c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mRemoveCallback = func_02117f10;
     a0->mSoundCallback = func_0211789c;
     a0->mWork = func_020038a8(a1, 0x1c);
-    v1 = (struct Unk02117e08 *) a0->mWork;
+    v1 = a0->mWork;
     if (v1 != 0) {
         snprintf(b0, 0x40, "%s:handle_a.nsbca", a0->mArcName);
         v1->mUnk_14 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);

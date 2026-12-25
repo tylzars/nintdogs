@@ -54,7 +54,7 @@ void func_ov005_02165ab0(struct Unk02081174 *a0) {
     Vec3 b8;
 
     v1 = data_ov005_02165fac;
-    v2 = func_01ffdb08(*(s16 *) v1->mWork);
+    v2 = func_01ffdb08(func_ov005_021654d0_inline(v1)->mUnk_00);
     if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
         a0->mUnk_1c &= ~2;
         func_ov005_02165308(v1, &b8);
@@ -85,7 +85,7 @@ void func_ov005_02165944(struct Unk02081174 *a0) {
     Vec3 b0;
     Vec3 b12;
 
-    v1 = func_01ffdb08(*(s16 *) data_ov005_02165fac->mWork);
+    v1 = func_01ffdb08(func_ov005_021654d0_inline(data_ov005_02165fac)->mUnk_00);
     if (v1 != 0) {
         func_0202761c(v1, &b0);
         func_020275cc(v1, &b12);

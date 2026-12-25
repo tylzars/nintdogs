@@ -62,7 +62,7 @@ void func_0210d3dc(struct ItemObject *a0, s32 a1) {
         v1 = v2 < 0x258 ? 1 : 2;
     }
     v6 = 0;
-    if (func_0210d3dc_inline(0x1000) < ((s32 *) &b0)[v1]) {
+    if (func_0210d3dc_inline(0x1000) < b0.mUnk_00[v1]) {
         do {
             v8 = func_01ffdb08(v6);
             if (v8 != 0) {
@@ -116,7 +116,7 @@ void func_0210d178(struct ItemObject *a0) {
                 func_0210d9e8(a0);
             }
         }
-        func_0208b5c4((struct SoundEmitter *) (&a0->mSound), 7);
+        func_0208b5c4(&a0->mSound, 7);
         v1->mUnk_0c = 0;
     } else {
         v1->mUnk_0c = v1->mUnk_0c + 1;
@@ -303,9 +303,9 @@ void func_0210c990(struct ItemObject *a0) {
     func_02044980(a0->mStatus.mUnk_10);
     v1->mUnk_10 = v1->mUnk_10 + 1;
     v2 = 8;
-    if (func_0210cd5c((struct Motion *) (&a0->mMotion.mVelocity.x), 0x19a) != 0) {
+    if (func_0210cd5c(&a0->mMotion, 0x19a) != 0) {
         v2 = 4;
-    } else if (func_0210cd5c((struct Motion *) (&a0->mMotion.mVelocity.x), 0x29) != 0) {
+    } else if (func_0210cd5c(&a0->mMotion, 0x29) != 0) {
         v2 = 6;
     }
     v3 = &a0->mMotion.mPos;

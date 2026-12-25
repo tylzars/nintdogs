@@ -42,7 +42,7 @@ static inline u16 func_0211a1f8_inline(u32 a0, s32 a1) {
     return (u32) (a1 * (u16) (a0 * 0x10dcd + 1)) >> 0x10;
 }
 
-struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
+const struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;
     u16 v5;
@@ -102,9 +102,9 @@ struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2) {
             if (((v9 == 0 && gItemPickEntries[v6].mId == 0x1c) || (v9 == 1 && gItemPickEntries[v6].mId == 0x34) ||
                  (v9 == 1 && gItemPickEntries[v6].mId == 0x35)) &&
                 func_020ce8c4() < 0x4e20) {
-                return (struct ItemPickEntry *) gItemPickEntries;
+                return gItemPickEntries;
             }
-            return (struct ItemPickEntry *) &gItemPickEntries[v6];
+            return &gItemPickEntries[v6];
         }
     }
     return 0;

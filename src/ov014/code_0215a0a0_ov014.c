@@ -162,7 +162,7 @@ void func_ov014_0215a1b8(void) {
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
         data_ov014_0215a840->mUnk_00--;
     }
-    func_020ca618((struct Unk02159e2c *) data_ov014_0215a840->mUnk_04);
+    func_020ca618(data_ov014_0215a840->mUnk_04);
     if (gTouchState.mFlags & 2) {
         func_020ccdc8(&data_ov014_0215a840->mUnk_38);
     }

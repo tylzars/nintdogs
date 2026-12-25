@@ -200,13 +200,12 @@ struct Unk020e565cD {
 struct Unk020e565c {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
-    /* 0004 */ u8 mUnk_04[0x85c];
+    /* 0004 */ struct Unk020cf098 mUnk_04;
     /* 0860 */ struct Unk020e565cC mUnk_860;
     /* 099c */ u8 pad_99c[0x1774];
     /* 2110 */ struct Unk020e565cD mUnk_2110;
     /* 2150 */ u8 pad_2150[0x4c0];
-    /* 2610 */ s16 mUnk_2610;
-    /* 2612 */ s16 mUnk_2612;
+    /* 2610 */ struct Unk020e85f4B mUnk_2610;
     /* 2614 */ struct Unk020cf000 mUnk_2614;
     /* 26b8 */ struct Unk02154228 mUnk_26b8;
     /* 74f0 */ s16 mUnk_74f0;

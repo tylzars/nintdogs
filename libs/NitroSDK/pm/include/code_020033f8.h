@@ -77,7 +77,7 @@ s32 func_020039c8(void);
 void func_020039b8(s32 a0, void (*a1)());
 void func_02003970(NNSFndList *a0, s32 a1, struct Unk02003970 *a2);
 void func_02003908(void *a0, void *a1, s32 a2);
-u8 *func_02003850(void *a0, s32 a1, s32 a2);
+void *func_02003850(void *a0, s32 a1, s32 a2);
 s32 func_020037f4(void *a0);
 s32 func_02003798(NNSFndHeapHandle a0, s32 a1);
 s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u32 a2);

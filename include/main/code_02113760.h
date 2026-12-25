@@ -14,8 +14,6 @@ struct ItemObject;
 struct CellState;
 struct Unk02113760B;
 struct Unk02113840W;
-struct Unk02113840X;
-struct Unk02113840Z;
 struct Unk0213eaa8B;
 struct Unk0214a200;
 
@@ -32,9 +30,9 @@ struct Unk02113760B {
     /* 01c */ NNSG2dBinaryFileHeader *mUnk_1c;
     /* 020 */ NNSG2dBinaryFileHeader *mUnk_20;
     /* 024 */ NNSG2dBinaryFileHeader *mUnk_24;
-    /* 028 */ struct Unk02113840Z *mUnk_28;
+    /* 028 */ NNSG2dPaletteData *mUnk_28;
     /* 02c */ struct Unk0214cf5cB *mUnk_2c;
-    /* 030 */ struct Unk02113840X *mUnk_30;
+    /* 030 */ NNSG2dPaletteData *mUnk_30;
     /* 034 */ struct Unk02113840W *mUnk_34;
     /* 038 */ struct CellState mUnk_38[40];
     /* 2b8 */ s32 mUnk_2b8;
@@ -44,16 +42,6 @@ struct Unk02113840W {
     /* 0 */ s32 pad_00[2];
     /* 8 */ s32 mUnk_08;
     /* c */ u8 mUnk_0c[0x4];
-};
-
-struct Unk02113840X {
-    /* 0 */ s32 pad_00[3];
-    /* c */ void *mUnk_0c;
-};
-
-struct Unk02113840Z {
-    /* 0 */ s32 pad_00[3];
-    /* c */ void *mUnk_0c;
 };
 
 struct Unk0214a200 {

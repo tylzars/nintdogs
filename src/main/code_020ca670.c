@@ -144,7 +144,7 @@ static inline struct Unk020c95fcV *func_020ca9b8_inline(struct ModelObject *a0) 
     return a0->mNsbcaAnims;
 }
 
-void func_020ca9b8(struct ModelObject *a0, struct Unk0207d42cB **a1, s32 a2) {
+void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2) {
     s16 v1;
     s32 v2;
 
@@ -167,7 +167,7 @@ void func_020ca970(struct ModelObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     a0->mNsbtpAnims = func_020c94c0(a1, a2, &a0->mModel->mUnk_04, NNS_G3dGetTex(a0->mModel->mUnk_00->mUnk_08));
 }
 
-void func_020ca944(struct ModelObject *a0, struct Unk0207d42cB **a1, s32 a2) {
+void func_020ca944(struct ModelObject *a0, void *a1, s32 a2) {
     a0->mNsbtaAnimCount = a2;
     a0->mNsbtaAnims = func_020c94ec(a1, a2, &a0->mModel->mUnk_04);
 }

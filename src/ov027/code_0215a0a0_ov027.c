@@ -135,7 +135,7 @@ void func_ov027_0215a24c(void) {
         v1.mUnk_00 = data_ov027_0215a600;
         v1.mUnk_02 = data_ov027_0215a604;
         func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v1.mUnk_00, v1.mUnk_02, 1, 1,
-                      func_020cbbe8((struct Unk020cb9f8 *) data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
+                      func_020cbbe8(data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
     }
 }
 
@@ -163,7 +163,7 @@ s32 func_ov027_0215a0a0(void) {
             struct Unk020861a4Z v3 = {0xa};
 
             func_020cacf0(b28, data_02159e5c, data_ov027_0215a660->mUnk_04, v2, v3, 1, 1,
-                          func_020cbbe8((struct Unk020cb9f8 *) data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
+                          func_020cbbe8(data_02159e30->mUnk_28, 0x27d8, 0), 1, 0);
         }
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;

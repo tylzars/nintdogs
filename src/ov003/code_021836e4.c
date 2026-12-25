@@ -162,7 +162,7 @@ void func_ov003_02183c34(struct DogObject *a0) {
     struct Unkov003_02183c34Z b0;
 
     func_020dc53c(data_0214da80, &a0->mUnk_420, &a0->mUnk_360);
-    VEC_Subtract((&a0->mUnk_420), a0->mUnk_348, &b0.mUnk_00);
+    VEC_Subtract(&a0->mUnk_420, a0->mUnk_348, &b0.mUnk_00);
     v1 = b0.mUnk_00.z;
     v2 = b0.mUnk_00.x;
     v3 = b0.mUnk_00.y;

@@ -521,10 +521,11 @@ u16 *func_0210a4f4(s32 a0, s32 a1) {
         case 0x30000:
             if (a1 == 1) {
                 v13 = data_02159e30->mUnk_38;
-                v1 = func_020cbbe8(v13,
-                                   *(s32 *) ((u8 *) data_02131354 +
-                                             (s16) func_020ce154(data_02159e80->mUnk_04[0])->mUnk_00 * (s16) 0xc + 8),
-                                   1);
+                v1 = func_020cbbe8(
+                    v13,
+                    ((struct Unk020c69a0Z *) data_02131354)[(s16) func_020ce154(data_02159e80->mUnk_04[0])->mUnk_00]
+                        .mUnk_08,
+                    1);
             }
             break;
     }

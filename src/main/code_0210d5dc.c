@@ -173,11 +173,11 @@ void func_0210dae0(struct Unk02081174 *a0) {
 void func_0210d9e8(struct ItemObject *a0) {
     struct Unk0210d178B *v1;
     s32 v2;
-    u8 b0[12];
+    Vec3 b0;
 
     v1 = a0->mWork;
-    func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, (Vec3 *) b0);
-    func_0208b8ac(&a0->mSound, 6, a0->mModelObject.mScale.x, b0);
+    func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b0);
+    func_0208b8ac(&a0->mSound, 6, a0->mModelObject.mScale.x, &b0);
     v1->mUnk_14 = 1;
     data_0215a050 = a0->mModelObject.mScale.x;
     data_0215a054.mUnk_00 = a0->mMotion.mPos;

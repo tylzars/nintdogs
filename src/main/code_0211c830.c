@@ -636,7 +636,7 @@ void func_0211cb24(s32 a0) {
             do {
                 v9 = data_0215a080;
                 if (v2 == data_021318c4[v9->mUnk_14].mUnk_10 && (v10 = v9->mUnk_190[v2].mUnk_00[v4]) != 0) {
-                    func_020ca4f4((&v9->mUnk_230), &v10->mNode);
+                    func_020ca4f4(&v9->mUnk_230, &v10->mNode);
                 }
                 v4++;
             } while (v4 < (s32) v3);
@@ -648,7 +648,7 @@ void func_0211cb24(s32 a0) {
             do {
                 v13 = data_0215a080;
                 if (v2 != data_021318c4[v13->mUnk_14].mUnk_10 && (v14 = v13->mUnk_190[v2].mUnk_00[v4]) != 0) {
-                    func_020ca4f4((&v13->mUnk_230), &v14->mNode);
+                    func_020ca4f4(&v13->mUnk_230, &v14->mNode);
                 }
                 v4++;
             } while (v4 < (s32) v3);

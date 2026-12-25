@@ -165,7 +165,7 @@ void func_ov028_0215b32c(struct Unk020bd9bc *a0) {
     u16 v1;
     u16 v2;
     u16 v3;
-    u8 b2[6];
+    u16 b2[3];
 
     if (a0->mUnk_02 != 0) {
         func_ov028_0215b32c_inline(a0->mUnk_02, a0->mUnk_00);
@@ -180,7 +180,7 @@ void func_ov028_0215b32c(struct Unk020bd9bc *a0) {
     v1 = func_ov028_0215b32c_inline3(v3 + 1);
     if (v1 == 0x16) {
         func_020bfa14(data_ov028_0215c030->mUnk_38, data_ov028_0215c030->mUnk_00);
-        func_020bfc20(func_ov028_0215b2f4, (u16 *) b2);
+        func_020bfc20(func_ov028_0215b2f4, b2);
         return;
     }
     if (v1 == 2) {

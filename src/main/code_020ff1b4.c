@@ -177,7 +177,7 @@ struct Unk02102d24W *func_020ff5e8(s32 a0, s32 a1, s32 a2, NNSG2dBinaryFileHeade
     v4->mChars = v7 + (((struct Unk02102d24W *) GetLayoutEntryFirstRecord(a4, v6))->mUnk_08 << 7);
     v4->mUnk_08 = a3;
     v4->mUnk_0c = a4;
-    v4->mPalette = (u8 *) a5->mRawData + (a7 << 5);
+    v4->mPalette = a5->mRawData + (a7 << 5);
     data_0215a02c = v5;
     v8 = GetLayoutEntry(a4, v5->mUnk_04);
     v9 = v8->mUnk_00[2];
@@ -291,7 +291,7 @@ void func_020ff3ac(struct Console *a0, struct Unk0207d42cB **a1) {
     } else {
         v2 = 0x40000;
     }
-    data_0215a028->mHeap = func_020034f0((s32 *) a1, v2);
+    data_0215a028->mHeap = func_020034f0(a1, v2);
 }
 
 s32 func_020ff358(void) {

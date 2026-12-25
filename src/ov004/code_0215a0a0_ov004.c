@@ -151,7 +151,7 @@ void func_ov004_02161a8c(void *a0) {
                         v3 = func_ov004_02161a8c_inline(0x1f);
                         if (b158[v3] == 0 && b136[((struct Unk020c69a0Z *) data_02131354)[v3].mUnk_00] == 0) {
                             b158[v3] = 1;
-                            b136[*(u16 *) &((struct Unk020c69a0Z *) data_02131354)[v3]] = 1;
+                            b136[((struct Unk020c69a0Z *) data_02131354)[v3].mUnk_00] = 1;
                             b192.mUnk_04[m].mUnk_00 = v3;
                             v2 = 1;
                         }
@@ -811,7 +811,7 @@ static inline s32 func_ov004_0215a3c4_inline(u32 a0, u32 a1) {
 }
 
 static inline u16 func_ov004_021609c0_inline2(s32 a0) {
-    return *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + a0);
+    return *(u16 *) (G2S_GetBG2ScrPtr() + a0);
 }
 
 s32 func_ov004_021609c0(u8 a0, u8 a1) {
@@ -863,7 +863,7 @@ s32 func_ov004_02160654(s32 a0, s32 a1, s32 a2) {
     s32 k;
     u16 v1;
 
-    v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline(a0, a1));
+    v1 = *(u16 *) (G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline(a0, a1));
     v2 = 10;
     if (func_ov004_02160654_inline2(v1) == 0) {
         return 0;
@@ -1557,7 +1557,7 @@ s32 func_ov004_0215e258(void) {
             v3 = data_ov004_0216e3c0->mUnk_36c4->mUnk_01 + y;
             if (v2 >= 0 && v2 <= 0x3f && v3 >= 0 && v3 <= 0x2f &&
                 (func_020208f4_inline8(x) < 2 || func_020208f4_inline8(y) < 2)) {
-                v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
+                v1 = *(u16 *) (G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
                 for (i = 2; i < 8; i++) {
                     for (j = 0; j < data_ov004_0216ddd4[i]; j++) {
                         if (v1 == (data_ov004_0216e3c0->mUnk_11ba[i][j] & 0x3ff)) {
@@ -1575,7 +1575,7 @@ s32 func_ov004_0215e258(void) {
             v3 = data_ov004_0216e3c0->mUnk_36c4->mUnk_01 + y;
             if (v2 >= 0 && v2 <= 0x3f && v3 >= 0 && v3 <= 0x2f) {
                 v35 = 0;
-                v1 = *(u16 *) ((u8 *) G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
+                v1 = *(u16 *) (G2S_GetBG2ScrPtr() + func_ov004_0215e258_inline((u8) v2, (u8) v3)) & 0x3ff;
                 for (j = 0; j < v27; j++) {
                     if (v1 == (data_ov004_0216e3c0->mUnk_11ba[1][j] & 0x3ff)) {
                         v35 = 1;

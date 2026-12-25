@@ -57,7 +57,7 @@ void func_ov009_0215abc0(struct Unkov009_0215a360 *a0) {
     u16 v8;
     s32 v9;
 
-    v1 = (Vec3 *) &a0->mUnk_14;
+    v1 = &a0->mUnk_14.mVelocity;
     v6 = a0->mUnk_6c;
     v7 = a0->mUnk_6e;
     v5 = data_02124e64[(v6 >> 4) * 2 + 1];
@@ -222,7 +222,7 @@ s32 func_ov009_0215a47c(void) {
     data_ov009_0215ad80->mUnk_dc[1] = func_020c7184(v1, 4);
     data_ov009_0215ad80->mUnk_dc[2] = func_020c7184(v1, 0x1e2);
     data_ov009_0215ad80->mUnk_ec = func_020c6ea0("wink_a.nsbtp");
-    NNS_G3dRenderObjInit((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c, v7);
+    NNS_G3dRenderObjInit(&data_ov009_0215ad80->mUnk_7c, v7);
     snprintf(b36, 0x10, "chest");
     NNS_G3dGetResDictIdxByName(&v7->mNodeInfo, b36);
     func_ov009_0215a930(v7, 0, 0);
@@ -279,14 +279,14 @@ s32 func_ov009_0215a47c(void) {
             } while (v11 < v15);
         }
         v16 = data_ov009_0215ad80;
-        NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v16->mUnk_7c, v16->mUnk_d0[v8]);
+        NNS_G3dRenderObjAddAnmObj(&v16->mUnk_7c, v16->mUnk_d0[v8]);
         v8++;
     } while (v8 < 3);
     data_ov009_0215ad80->mUnk_e8 = func_02077f34(b20, data_ov009_0215ad80->mUnk_ec, v7);
     v17 = data_ov009_0215ad80;
     NNS_G3dAnmObjInit(v17->mUnk_e8, v17->mUnk_ec, v7, NNS_G3dGetTex((NNSG3dResFileHeader *) v19));
     v18 = data_ov009_0215ad80;
-    NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *) v18->mUnk_7c, v18->mUnk_e8);
+    NNS_G3dRenderObjAddAnmObj(&v18->mUnk_7c, v18->mUnk_e8);
     GX_LoadBGPltt(data_ov009_0215ad80->mUnk_f8->mRawData, 0, 0x200);
     GX_LoadBG2Char(data_ov009_0215ad80->mUnk_f4->mUnk_14, 0, 0x8000);
     GX_LoadBG2Scr(data_ov009_0215ad80->mUnk_fc, 0, 0x800);
@@ -356,7 +356,7 @@ void func_ov009_0215a14c(void) {
     func_ov009_0215a360(&data_ov009_0215ad80->mUnk_08);
     func_ov009_0215abc0(&data_ov009_0215ad80->mUnk_08);
     v1 = &data_ov009_0215ad80->mUnk_08;
-    v2 = (Vec3 *) &v1->mUnk_14;
+    v2 = &v1->mUnk_14.mVelocity;
     func_020c9c4c_inline(v1->mUnk_00, v1->mUnk_04, v1->mUnk_08, v1->mUnk_0c, v1->mUnk_10);
     v3 = v2 + 1;
     v4 = v2 + 2;
@@ -383,7 +383,7 @@ void func_ov009_0215a14c(void) {
     }
     NNS_G3dGlbSetBaseTrans((const Vec3 *) &b16);
     func_02074910();
-    NNS_G3dDraw((NNSG3dRenderObj *) data_ov009_0215ad80->mUnk_7c);
+    NNS_G3dDraw(&data_ov009_0215ad80->mUnk_7c);
     NNS_G3dGeFlushBuffer();
     func_ov009_0215a14c_inline4();
 }

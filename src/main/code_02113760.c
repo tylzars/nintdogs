@@ -68,7 +68,7 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     a0->mDisplayCallback = func_02113760;
     a0->mSoundCallback = func_0211374c;
     a0->mWork = func_020038a8(a1, 0x2bc);
-    v1 = (struct Unk02113760B *) a0->mWork;
+    v1 = a0->mWork;
     snprintf(b0, 0x40, "%s:piano.bnbl", a0->mArcName);
     v1->mUnk_0c = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:piano.bncl", a0->mArcName);
@@ -83,9 +83,9 @@ void func_02113e44(struct ItemObject *a0, s32 *a1) {
     v1->mUnk_20 = ArchiveFileGetAddress(b0);
     snprintf(b0, 0x40, "%s:bg_piano.NSCR", a0->mArcName);
     v1->mUnk_24 = ArchiveFileGetAddress(b0);
-    func_020739e8(v1->mUnk_18, (NNSG2dPaletteData **) &v1->mUnk_28);
+    func_020739e8(v1->mUnk_18, &v1->mUnk_28);
     func_02073978(v1->mUnk_1c, &v1->mUnk_2c);
-    func_020739e8(v1->mUnk_20, (NNSG2dPaletteData **) &v1->mUnk_30);
+    func_020739e8(v1->mUnk_20, &v1->mUnk_30);
     NNS_G2dGetUnpackedScreenData(v1->mUnk_24, &v1->mUnk_34);
     v3 = 0;
     for (v2 = 0; v2 < 0x28; v2++) {
@@ -314,7 +314,7 @@ void func_02113938(struct ItemObject *a0) {
         if ((u16) (v14 & 0x40) != 0 || (u16) (v14 & 0x400) != 0) {
             v15 += 0xd;
         }
-        func_0208b5c4((struct SoundEmitter *) &a0->mSound, b52[v10 + v15]);
+        func_0208b5c4(&a0->mSound, b52[v10 + v15]);
         v1->mUnk_38[b0[v10]].mVisible = 0;
         v1->mUnk_04 = v8;
         a0->mStatus.mMoveLevel = 0x1f40000;
@@ -342,8 +342,8 @@ void func_02113840(struct ItemObject *a0) {
             NNS_GfdRegisterNewVramTransferTask(0x19, 0, v4->mUnk_0c, v4->mUnk_08);
             v5 = v2->mUnk_2c;
             NNS_GfdRegisterNewVramTransferTask(0x15, 0, v5->mUnk_14, v5->mUnk_10);
-            NNS_GfdRegisterNewVramTransferTask(0x1e, 0, v2->mUnk_28->mUnk_0c, 0x1c0);
-            NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v2->mUnk_30->mUnk_0c, 0x1c0);
+            NNS_GfdRegisterNewVramTransferTask(0x1e, 0, v2->mUnk_28->mRawData, 0x1c0);
+            NNS_GfdRegisterNewVramTransferTask(0x1f, 0, v2->mUnk_30->mRawData, 0x1c0);
             v2->mUnk_2b8 = 1;
             return;
         case 3:

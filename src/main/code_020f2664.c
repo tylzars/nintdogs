@@ -34,7 +34,7 @@ static inline void func_020f2944_inline(void *a0, s32 a1) {
     u16 *v1;
     s32 v2;
 
-    v1 = (u16 *) a0;
+    v1 = a0;
     for (v2 = 0; v2 < a1; v2 += 2) {
         *v1++ = 0;
     }

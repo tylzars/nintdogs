@@ -83,7 +83,7 @@ void func_020ca2bc(struct Unk020ca3a8 *a0) {
     func_0200657c(&a0->mUnk_10);
 }
 
-struct Unk020ca3a8 *func_020ca23c(s32 *a0, NNSG3dResFileHeader *a1) {
+struct Unk020ca3a8 *func_020ca23c(void *a0, NNSG3dResFileHeader *a1) {
     struct Unk020ca3a8 *v1;
 
     v1 = func_020038a8(a0, 0x18);

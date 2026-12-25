@@ -157,13 +157,13 @@ static inline void func_020e58c4_inline(struct Unk020e565c *a0) {
     MIi_CpuClear16(b0, a0, 0x74f8);
     a0->mUnk_00 = 0;
     a0->mUnk_02 = 0;
-    func_020d054c((u16 *) a0->mUnk_04);
+    func_020d054c(&a0->mUnk_04.mUnk_00);
     b2 = 0;
     MIi_CpuClear16(b2, &a0->mUnk_860, 0x18b0);
     b4 = 0;
     MIi_CpuClear16(b4, &a0->mUnk_2110, 0x500);
-    a0->mUnk_2610 = -1;
-    a0->mUnk_2612 = -1;
+    a0->mUnk_2610.mUnk_00 = -1;
+    a0->mUnk_2610.mUnk_02 = -1;
     b6 = 0;
     MIi_CpuClear16(b6, &a0->mUnk_2614, 0xa4);
     a0->mUnk_74f0 = -1;
@@ -175,37 +175,37 @@ void func_020e58c4(struct Unk020e565c *a0) {
 
 void func_020e5830(struct Unkov028_0215bfa8 *a0, s32 a1) {
     struct Unk020e5830 *v1;
-    struct Unk020e5830Z b0;
+    struct Unk020e85f4B b0;
     s32 *v2;
     s32 *v3;
 
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x5a;
-    func_020e565c((struct Unk020e565c *) a0, a1, (struct Unk020e565cB *) (&b0));
+    func_020e565c((struct Unk020e565c *) a0, a1, &b0);
     v1 = &a0->mUnk_04;
-    v2 = (s32 *) &v1->mUnk_640;
+    v2 = &v1->mUnk_640;
     v2[0] = 0xbeef;
     v2[1] = 0xbeef;
     v1->mUnk_64c = 0x13a;
     if (v1->mUnk_64c > 0xea5f) {
         v1->mUnk_64c = 0xea5f;
     }
-    v3 = (s32 *) &a0->mUnk_2614;
+    v3 = &a0->mUnk_2614;
     v3[0] = 0xbeef;
     v3[1] = 0xbeef;
     a0->mUnk_74f0 = 2;
 }
 
-static inline void func_020e565c_inline(struct Unk020e565c *a0, struct Unk020e565cB *a1) {
+static inline void func_020e565c_inline(struct Unk020e565c *a0, struct Unk020e85f4B *a1) {
     if (a1) {
-        *(struct Unk020e565cB *) &a0->mUnk_2610 = *a1;
+        a0->mUnk_2610 = *a1;
         return;
     }
-    a0->mUnk_2610 = -1;
-    a0->mUnk_2612 = -1;
+    a0->mUnk_2610.mUnk_00 = -1;
+    a0->mUnk_2610.mUnk_02 = -1;
 }
 
-void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e565cB *a2) {
+void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e85f4B *a2) {
     s16 v1;
     struct Unk020e565cC *v2;
     struct Unk020e565cD *v3;
@@ -213,7 +213,7 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e565cB *a2) {
     struct Unk020cdee8 *v6;
 
     func_020e58c4_inline(a0);
-    func_020d04c0(a0->mUnk_04, a1);
+    func_020d04c0(&a0->mUnk_04, a1);
     v1 = 0;
     v2 = &a0->mUnk_860;
     v3 = &a0->mUnk_2110;
@@ -385,7 +385,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     struct ItemManager *v3;
-    struct Unkov005_021652cc *v4;
+    struct ItemObject *v4;
     struct Unk0203b934_108 *v5;
 
     v1 = a0->mUnk_2e;
@@ -405,7 +405,7 @@ void func_020e5188(struct Unk0203b934_108 *a0) {
                     return;
                 case 0:
                     v3 = gItemManager;
-                    v4 = (struct Unkov005_021652cc *) (v3->mItemCount <= 0 ? 0 : v3->mItems[0]);
+                    v4 = v3->mItemCount <= 0 ? 0 : v3->mItems[0];
                     if (data_02159eb4->mKeepPressDone == 1) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;

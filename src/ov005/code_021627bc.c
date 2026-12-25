@@ -231,7 +231,7 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     func_020ca4f4(&v9->mUnk_00, &v9->mUnk_84->mNode);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
     func_020782bc(data_ov005_02165fa4->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
-    func_020ca944(data_ov005_02165fa4->mUnk_84, (struct Unk0207d42cB **) a0, 1);
+    func_020ca944(data_ov005_02165fa4->mUnk_84, a0, 1);
     v10 = data_ov005_02165fa4;
     v11 = v10->mUnk_84->mNsbtaAnims;
     func_020c93d4(v11, v10->mUnk_80);

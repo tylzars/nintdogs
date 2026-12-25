@@ -103,7 +103,7 @@ void func_ov028_0215bc1c(void) {
 
 s32 func_ov028_0215bbac(void) {
     struct Unkov028_0215c030 *v1;
-    u8 b0[4];
+    u16 b0[2];
 
     v1 = data_ov028_0215c030;
     if (v1->mUnk_1c != 0) {
@@ -113,7 +113,7 @@ s32 func_ov028_0215bbac(void) {
     data_ov028_0215c030->mUnk_28 = 0;
     data_ov028_0215c030->mUnk_24 = 0;
     data_ov028_0215c030->mUnk_26 = 0;
-    return func_020c0354(func_ov028_0215b684, 2, (u16 *) b0);
+    return func_020c0354(func_ov028_0215b684, 2, b0);
 }
 
 s32 func_ov028_0215bb5c(void) {

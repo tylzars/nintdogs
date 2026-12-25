@@ -158,7 +158,7 @@ struct Unk020f66a4 *func_020f69fc(struct Unk020f66a4 *a0) {
     a0->mUnk_20 = v1;
     a0->mUnk_24 = v1;
     a0->mUnk_34 = v1;
-    *(s16 *) &a0->mUnk_38 = -1;
+    a0->mUnk_38 = -1;
     do {
         a0->mUnk_28[v1] = -1;
         v1++;

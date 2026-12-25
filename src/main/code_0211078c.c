@@ -39,7 +39,7 @@ void func_021108dc(struct ItemObject *a0) {
             a0->mMotion.mPos.x = 0;
             a0->mMotion.mPos.y = 0;
             a0->mMotion.mPos.z = 0;
-            MTX_Identity43_((MtxFx43 *) &a0->mMotion.mRotation);
+            MTX_Identity43_(&a0->mMotion.mRotation);
             func_020a7470(a0);
             break;
     }

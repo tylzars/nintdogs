@@ -702,7 +702,7 @@ void func_ov004_02169804(struct DogObject *a0) {
     if (v4) {
         func_02027644(v4, &a0->mLookTargetPos);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &a0->mMoveTargetPos);
-        v5 = (void *) &a0->mMoveTargetPos;
+        v5 = &a0->mMoveTargetPos;
         func_01ff832c(0x64000, v5, &a0->mPos, v5);
         func_0203910c(a0);
         func_02037130(a0, 0x300);
@@ -1830,7 +1830,7 @@ void func_ov004_021666dc(struct DogObject *a0) {
     s32 v12;
     s32 v19;
     s32 v20;
-    u8 b8[2];
+    s16 b8;
 
     v1 = data_02159e94->mUnk_7a;
     if (v1 < 0 || gItemManager->mItemCount <= v1) {
@@ -1856,7 +1856,7 @@ void func_ov004_021666dc(struct DogObject *a0) {
         a0->mLookTargetPos = *v7;
         func_0203910c(a0);
         func_02037130(a0, 0x300);
-        v5 = func_02036768(a0, v3, &a0->mMoveTargetPos, &a0->mMoveTargetPos, (s16 *) b8);
+        v5 = func_02036768(a0, v3, &a0->mMoveTargetPos, &a0->mMoveTargetPos, &b8);
         v8 = v3->mStatus.mCategory;
         if (v8 != 0x13) {
             if (v8 == 0x14) {

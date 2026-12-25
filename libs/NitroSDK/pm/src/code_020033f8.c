@@ -1410,7 +1410,7 @@ void *func_020038a8(void *a0, u32 a1) {
     return v2;
 }
 
-u8 *func_02003850(void *a0, s32 a1, s32 a2) {
+void *func_02003850(void *a0, s32 a1, s32 a2) {
     s32 v1;
     void *v2;
     NNSiFndHeapHead *v3;

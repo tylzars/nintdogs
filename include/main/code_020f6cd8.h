@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct Unk020ecf08Z;
-
 extern u16 data_02159ec0[];
 extern u16 data_02159ed8[];
 extern u16 data_02159ef0[];

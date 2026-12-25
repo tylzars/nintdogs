@@ -3206,7 +3206,7 @@ s32 func_ov003_021747b4(struct DogObject *a0) {
             break;
     }
     a0->mUnk_48c++;
-    func_0208a418((void *) &a0->mSound, 0x26);
+    func_0208a418(&a0->mSound, 0x26);
     a0->mUnk_b9 = 2;
     if (func_02026de0(a0) != 0) {
         func_0202fa5c(a0);

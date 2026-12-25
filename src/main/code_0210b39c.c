@@ -96,7 +96,7 @@ void func_0210c79c(struct ItemObject *a0, s32 *a1) {
     v1->mUnk_a8 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     snprintf(b0, 0x40, "%s:Toy_a_neji.nsbca", a0->mArcName);
     v1->mUnk_ac = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
-    func_020ca9b8(&a0->mModelObject, (struct Unk0207d42cB **) a1, 2);
+    func_020ca9b8(&a0->mModelObject, a1, 2);
     func_020ca7f0(&a0->mModelObject, 1,
                   (s16) NNS_G3dGetResDictIdxByName((void *) ((u8 *) a0->mModelObject.mModel->mUnk_04.mResMdl + 0x40),
                                                    data_02131664));

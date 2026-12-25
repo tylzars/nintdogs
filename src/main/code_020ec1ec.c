@@ -186,7 +186,7 @@ s32 func_020ec9bc(void) {
     v2 = func_02002e48(func_02002e50());
     b16.mUnk_00 = 0xff;
     b16.mUnk_02 = 0;
-    func_020068b4((s32 *) v2, &b16);
+    func_020068b4(v2, &b16);
     func_020068b0(v2, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(v1, func_020067c8);
@@ -201,7 +201,7 @@ s32 func_020ec9bc(void) {
     b20.mUnk_10 = 0x70;
     v4 = 1;
     v5 = func_0200562c(v2, &b20);
-    func_020055fc((struct Unk02005718 *) &v5->mUnk_2c, v4, 0, 0, v4, 5, v4, 0);
+    func_020055fc(&v5->mUnk_2c, v4, 0, 0, v4, 5, v4, 0);
     func_020042d8(v5);
     func_020058f0();
     func_020c0aec();

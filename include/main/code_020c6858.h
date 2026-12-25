@@ -20,7 +20,7 @@ NNSG3dResFileHeader *func_020c710c(struct Unk0207d42cB **a0);
 void *func_020c7094(struct Unk0207d42cB **a0);
 NNSG3dResFileHeader *func_020c7020(struct Unk0207d42cB **a0, char *a1);
 void *func_020c6f9c(struct Unk0207d42cB **a0, char *a1);
-void func_020c6edc(s32 *a0);
+void func_020c6edc(void *a0);
 void *func_020c6ea0(char *a0);
 struct Unk02140fe8 *func_020c6e68(void);
 NNSG3dResFileHeader *func_020c6df0(struct Unk0207d42cB **a0);

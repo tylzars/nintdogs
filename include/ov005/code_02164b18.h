@@ -10,8 +10,6 @@ void func_ov005_02164b18(struct ItemObject *a0);
 
 struct Unk02081174;
 struct Unkov005_021650cc;
-struct Unkov005_021652cc;
-
 struct Unkov005_021650cc {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
@@ -24,6 +22,10 @@ struct Unkov005_021650cc {
     /* 1a */ u8 pad_1a[0x2];
 };
 
+static inline struct Unkov005_021650cc *func_ov005_021654d0_inline(struct ItemObject *a0) {
+    return a0->mWork;
+}
+
 extern s32 data_ov005_02165f74;
 extern struct ItemObject *data_ov005_02165fac;
 
@@ -31,7 +33,7 @@ void func_ov005_02164d60(struct ItemObject *a0);
 void func_ov005_02164f14(struct ItemObject *a0);
 void func_ov005_02165080(struct ItemObject *a0);
 void func_ov005_021650cc(struct ItemObject *a0);
-s32 func_ov005_021652cc(struct Unkov005_021652cc *a0);
+s32 func_ov005_021652cc(struct ItemObject *a0);
 s32 func_ov005_02165308(struct ItemObject *a0, Vec3 *a1);
 void func_ov005_02165430(struct ItemObject *a0);
 void func_ov005_021654b0(struct ItemObject *a0, s32 *a1);

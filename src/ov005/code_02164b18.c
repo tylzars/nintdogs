@@ -61,7 +61,7 @@ void func_ov005_02165764(struct Unk02081174 *a0) {
     Vec3 b0;
 
     v1 = data_ov005_02165fac;
-    v2 = func_01ffdb08(*(s16 *) v1->mWork);
+    v2 = func_01ffdb08(func_ov005_021654d0_inline(v1)->mUnk_00);
     if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
         v3 = func_02027f68(v2, 7);
         func_ov005_02165308(v1, &b0);
@@ -98,7 +98,7 @@ void func_ov005_02165578(struct Unk02081174 *a0) {
     Vec3 b0;
 
     v1 = data_ov005_02165fac;
-    v2 = func_01ffdb08(*(s16 *) v1->mWork);
+    v2 = func_01ffdb08(func_ov005_021654d0_inline(v1)->mUnk_00);
     if (v2 != 0 && func_ov005_0215eb94(v2) != 0) {
         v3 = func_02027f68(v2, 7);
         func_ov005_02165308(v1, &b0);
@@ -136,7 +136,7 @@ void func_ov005_021654d0(struct ItemObject *a0, s32 *a1, s32 a2) {
     a0->mPlaceCallback = func_ov005_02164b18;
     a0->mRemoveCallback = func_ov005_02165430;
     a0->mWork = func_020038a8(a1, 0x1c);
-    v1 = (struct Unkov005_021650cc *) a0->mWork;
+    v1 = a0->mWork;
     v1->mUnk_00 = -1;
     v1->mUnk_18 = 0;
     for (v2 = 0; v2 < 4; v2++) {
@@ -158,7 +158,7 @@ void func_ov005_02165430(struct ItemObject *a0) {
     struct Unk0215a070 *v3;
     s16 v4;
 
-    v1 = (struct Unkov005_021650cc *) a0->mWork;
+    v1 = a0->mWork;
     func_020a7460(a0);
     v3 = data_0215a070 ? data_0215a070->mUnk_00 : 0;
     if (!v3) {
@@ -180,7 +180,7 @@ s32 func_ov005_02165308(struct ItemObject *a0, Vec3 *a1) {
     s32 v8;
     Vec3 b0;
 
-    v1 = func_01ffdb08(*(s16 *) a0->mWork);
+    v1 = func_01ffdb08(func_ov005_021654d0_inline(a0)->mUnk_00);
     if (v1 == 0) {
         return 0;
     }
@@ -209,8 +209,8 @@ s32 func_ov005_02165308(struct ItemObject *a0, Vec3 *a1) {
     return 0;
 }
 
-s32 func_ov005_021652cc(struct Unkov005_021652cc *a0) {
-    return func_02027f68(func_01ffdb08(*a0->mUnk_214), 7) >= 0x2710;
+s32 func_ov005_021652cc(struct ItemObject *a0) {
+    return func_02027f68(func_01ffdb08(func_ov005_021654d0_inline(a0)->mUnk_00), 7) >= 0x2710;
 }
 
 void func_ov005_021650cc(struct ItemObject *a0) {
@@ -471,7 +471,7 @@ void func_ov005_02164b18(struct ItemObject *a0) {
     Vec3 *v9;
     Vec3 b0;
 
-    v2 = func_01ffdb08(*(s16 *) a0->mWork);
+    v2 = func_01ffdb08(func_ov005_021654d0_inline(a0)->mUnk_00);
     a0->mModelObject.mPos = a0->mMotion.mPos;
     a0->mModelObject.mModelMtx = a0->mMotion.mRotation;
     if (a0->mShadow == 0) {

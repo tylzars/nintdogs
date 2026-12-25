@@ -123,7 +123,7 @@ s32 func_ov005_0215e07c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             case 0x12:
             case 0x14:
             case 0x15:
-                v4 = (s32 *) gDogManager;
+                v4 = &gDogManager->mRandomSeed;
                 v5 = *v4 * 0x10dcd + 1;
                 *v4 = v5;
                 if ((u16) ((u32) (a1 * (u16) v5) >> 0x10) == 0) {
@@ -133,7 +133,7 @@ s32 func_ov005_0215e07c(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
             case 0:
             case 3:
                 if (func_020352ec(a0, 2, 0xa) != 0) {
-                    v6 = (s32 *) gDogManager;
+                    v6 = &gDogManager->mRandomSeed;
                     v7 = *v6 * 0x10dcd + 1;
                     *v6 = v7;
                     v8 = a3 + (u16) ((u32) (a2 * (u16) v7) >> 0x10);

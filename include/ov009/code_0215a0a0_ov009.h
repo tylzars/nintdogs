@@ -29,7 +29,7 @@ struct Unkov009_0215a47cU {
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04;
     /* 08 */ struct Unkov009_0215a360 mUnk_08;
-    /* 7c */ u8 mUnk_7c[0x54];
+    /* 7c */ NNSG3dRenderObj mUnk_7c;
     /* d0 */ NNSG3dAnmObj *mUnk_d0[3];
     /* dc */ void *mUnk_dc[3];
     /* e8 */ NNSG3dAnmObj *mUnk_e8;

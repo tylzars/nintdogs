@@ -202,8 +202,6 @@ struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk02
     return v1;
 }
 
-enum func_020e3078_enum { func_020e3078_enum_0 };
-
 static inline char *func_020e3078_inline(s32 a0) {
     char *v1;
 
@@ -225,9 +223,9 @@ static inline char *func_020e3078_inline(s32 a0) {
 struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2) {
     struct Unk02159e9cB *v1;
     s32 v3;
-    enum func_020e3078_enum v7;
-    enum func_020e3078_enum v8;
-    enum func_020e3078_enum v9;
+    char *v7;
+    char *v8;
+    char *v9;
     char b8[64];
 
     v1 = func_020038a8(a0, 0x3c);
@@ -243,15 +241,15 @@ struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2) {
     v1->mUnk_28 = 0;
     v1->mUnk_2c = 0;
     v1->mUnk_30 = 0;
-    v7 = (enum func_020e3078_enum)(s32) "ncer";
-    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3 = a2 - 1, (u8 *) v7);
-    v1->mUnk_08 = func_02006bd0((NNSG2dBinaryFileHeader *) func_020c7790(b8));
-    v8 = (enum func_020e3078_enum)(s32) "ncgr";
-    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, (u8 *) v8);
-    v1->mUnk_0c = func_02006b9c((NNSG2dBinaryFileHeader *) func_020c7790(b8));
-    v9 = (enum func_020e3078_enum)(s32) "nclr";
-    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, (u8 *) v9);
-    v1->mUnk_10 = func_02006b68((NNSG2dBinaryFileHeader *) func_020c7790(b8));
+    v7 = "ncer";
+    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3 = a2 - 1, v7);
+    v1->mUnk_08 = func_02006bd0(func_020c7790(b8));
+    v8 = "ncgr";
+    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, v8);
+    v1->mUnk_0c = func_02006b9c(func_020c7790(b8));
+    v9 = "nclr";
+    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, v9);
+    v1->mUnk_10 = func_02006b68(func_020c7790(b8));
     v1->mUnk_14 = NNS_G2dGetCellDataByIdx(v1->mUnk_08, 0);
     v1->mUnk_18 = 0x80000;
     v1->mUnk_1c = 0x52000;

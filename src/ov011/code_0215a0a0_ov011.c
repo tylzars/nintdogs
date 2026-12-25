@@ -211,7 +211,7 @@ void func_ov011_0215a76c(void) {
     v2 = func_0200562c(v1, &b20);
     func_020054f8(v2, 0xfc00);
     func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    func_020c6edc((s32 *) v1);
+    func_020c6edc(v1);
     func_020c81b8(v1, 1);
     data_ov011_0215b3c4 = func_ov011_0215ab48(v1);
     func_020042d8(v2);
@@ -349,7 +349,7 @@ void func_ov011_0215a184(void) {
             v7->mUnk_14.mUnk_00 = 0;
         }
     }
-    func_020c7c48((struct Unk020c7c48W *) v1);
+    func_020c7c48(v1);
     G3X_SetToonTable(data_ov011_0215b358);
     func_020ca618(data_ov011_0215b3c4->mUnk_00);
     if (v1->mUnk_94 != 0) {

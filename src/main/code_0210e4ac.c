@@ -247,7 +247,7 @@ void func_0210eb1c(struct ItemObject *a0) {
     struct Unk0215a070 *v4;
     struct Unk02111fc4 *v5;
     struct Unk0215a070 *v6;
-    u8 b0[12];
+    Vec3 b0;
 
     v1 = data_0215a070;
     v2 = a0->mWork;
@@ -268,8 +268,8 @@ void func_0210eb1c(struct ItemObject *a0) {
     }
     func_02081208(v4, 0x14, func_0210ec74);
     v2->mUnk_04 = 0;
-    func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, (Vec3 *) b0);
-    func_0208b908(&a0->mSound, 7, b0);
+    func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b0);
+    func_0208b908(&a0->mSound, 7, &b0);
     func_020afc24(a0);
 }
 

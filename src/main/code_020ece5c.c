@@ -63,7 +63,7 @@ s32 func_020ecffc(u32 a0, u16 *a1) {
     return v2;
 }
 
-s32 func_020ecf08(u32 a0, struct Unk020ecf08Z *a1, s32 a2) {
+s32 func_020ecf08(u32 a0, u16 *a1, s32 a2) {
     s32 v1;
     s32 v6;
     s32 v3;
@@ -94,22 +94,22 @@ s32 func_020ecf08(u32 a0, struct Unk020ecf08Z *a1, s32 a2) {
     if (v2 > 0) {
         do {
             v7 = a0;
-            a1->mUnk_00[v5] = (u16) (a0 % 0xa) + 0x30;
+            a1[v5] = (u16) (a0 % 0xa) + 0x30;
             a0 = v7 / 0xa;
             v5--;
             a2--;
             if (a2 == 0) {
-                a1->mUnk_00[v5] = 0x2e;
+                a1[v5] = 0x2e;
                 v5--;
                 if (a0 == 0) {
                     v6 = v2;
-                    a1->mUnk_00[v5] = 0x30;
+                    a1[v5] = 0x30;
                 }
             }
             v6++;
         } while (v6 < v2);
     }
-    a1->mUnk_02[v2] = 0;
+    (a1 + 1)[v2] = 0;
     return v2 + 1;
 }
 

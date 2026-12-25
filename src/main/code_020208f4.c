@@ -766,7 +766,7 @@ void func_02043bbc(void) {
     s16 v6;
     s32 v7;
     Vec3 *v8;
-    s32 *v9;
+    Vec3 *v9;
     Vec3 *v10;
     u16 b0[1];
     u16 b1[1];
@@ -798,10 +798,10 @@ void func_02043bbc(void) {
     v8->x = 0;
     v8->y = 0;
     v8->z = 0;
-    v9 = &gDogManager->mUnk_80.x;
-    v9[0] = 0;
-    v9[1] = 0;
-    v9[2] = 0;
+    v9 = &gDogManager->mUnk_80;
+    v9->x = 0;
+    v9->y = 0;
+    v9->z = 0;
     v10 = &gDogManager->mUnk_8c;
     v10->x = 0;
     v10->y = 0;
@@ -847,14 +847,14 @@ void func_02043bbc(void) {
     gDogManager->mUnk_0e = 0;
     gDogManager->mUnk_0f = 0;
     gDogManager->mUnk_22 = 0;
-    v9 = &gDogManager->mUnk_73c8.x;
-    v9[0] = 0;
-    v9[1] = 0;
-    v9[2] = 0;
-    v9 = &gDogManager->mUnk_73d4.x;
-    v9[0] = 0;
-    v9[1] = 0;
-    v9[2] = 0;
+    v9 = &gDogManager->mUnk_73c8;
+    v9->x = 0;
+    v9->y = 0;
+    v9->z = 0;
+    v9 = &gDogManager->mUnk_73d4;
+    v9->x = 0;
+    v9->y = 0;
+    v9->z = 0;
     for (v3 = 0; v3 < 9; v3++) {
         gDogManager->mUnk_73e0[v3] = 0;
     }

@@ -82,7 +82,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
     struct Unkov007_0215e7e0 *v9;
     ParentParameter *v10;
     s32 v11;
-    u8 b2[6];
+    u16 b2[3];
 
     v1 = a0->mUnk_02;
     if (v1 != 0) {
@@ -105,7 +105,7 @@ void func_ov007_0215b140(struct Unk020bd9bc *a0) {
             v10 = func_020c0834();
             v10->mBeaconPeriod = func_020bfb6c();
         }
-        func_020bfc20(func_ov007_0215b0f4, (u16 *) b2);
+        func_020bfc20(func_ov007_0215b0f4, b2);
         return;
     }
     if (v7 == 2) {

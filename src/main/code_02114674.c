@@ -190,14 +190,14 @@ void func_0211493c(void) {
                     if (v3 == 0) {
                         return;
                     }
-                    func_02112bac((u16 *) v3);
+                    func_02112bac(v3);
                     return;
                 }
                 v4 = &data_0215a074->mUnk_12c[v1];
                 v5 = &data_0215a074->mUnk_150[v1];
                 snprintf(b72, 0x40, data_0214a23c, data_0214a224[v1], v4->mUnk_00);
                 v4->mUnk_04 = ArchiveFileGetAddress(b72);
-                v4->mUnk_08 = func_020ca23c((s32 *) v5->mUnk_08, v4->mUnk_04);
+                v4->mUnk_08 = func_020ca23c(v5->mUnk_08, v4->mUnk_04);
                 func_020ca368(v4->mUnk_08);
                 data_0215a074->mUnk_02 = v1;
                 data_0215a074->mUnk_00 = 1;

@@ -87,4 +87,4 @@ extern struct ItemView3d *data_0215a07c;
 
 void func_0211a140(s32 a0, struct ItemObject *a1);
 struct Unk0214a3d0 *func_0211a1e4(s32 a0);
-struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2);
+const struct ItemPickEntry *func_0211a1f8(s32 a0, s32 a1, s32 a2);

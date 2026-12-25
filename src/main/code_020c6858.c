@@ -428,7 +428,7 @@ void *func_020c6f9c(struct Unk0207d42cB **a0, char *a1) {
     return v1;
 }
 
-void func_020c6edc(s32 *a0) {
+void func_020c6edc(void *a0) {
     NNSiFndArchiveHeader *v4;
     enum { K1 } v6;
     enum { K0 } v5;

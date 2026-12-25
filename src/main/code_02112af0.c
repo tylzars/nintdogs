@@ -356,7 +356,7 @@ void func_02112e44(struct ItemObject *a0) {
     Vec3 b48;
 
     v1 = &a0->mMotion.mPos;
-    v2 = (u32 *) a0->mWork;
+    v2 = a0->mWork;
     a0->mMotion.mVelocity.y = a0->mMotion.mVelocity.y - 0x52;
     VEC_Add(v1, &a0->mMotion.mVelocity, v1);
     func_020a7ea0(a0, 0x470);
@@ -414,7 +414,7 @@ void func_02112cac(struct ItemObject *a0) {
     struct Unk0213eaa8B b24;
 
     v1 = a0->mStatus.mState;
-    v2 = (struct Unk0210c990 *) a0->mWork;
+    v2 = a0->mWork;
     switch (v1) {
         case 1:
             func_02112e44(a0);
@@ -512,7 +512,7 @@ void func_02112bb8(s32 *a0, Vec3 *a1, s32 a2, s32 a3, s32 a4) {
     }
 }
 
-void func_02112bac(u16 *a0) {
+void func_02112bac(void *a0) {
     G3X_SetToonTable(a0);
 }
 

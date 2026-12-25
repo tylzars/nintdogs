@@ -102,15 +102,15 @@ void func_0210de64(struct ItemObject *a0) {
     s32 v5;
     s16 v6;
     s16 v7;
-    u8 b0[12];
+    Vec3 b0;
 
     v1 = a0->mWork;
     if (v1->mUnk_14 != 0) {
         v1->mUnk_14--;
     } else {
         func_0210de64_inline(a0, 0x14, func_0210ec74);
-        func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, (Vec3 *) b0);
-        func_0208b908((struct SoundEmitter *) &a0->mSound, 7, b0);
+        func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b0);
+        func_0208b908(&a0->mSound, 7, &b0);
         func_020afc24(a0);
         return;
     }

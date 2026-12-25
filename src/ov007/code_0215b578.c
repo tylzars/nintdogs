@@ -552,14 +552,14 @@ void func_ov007_0215be24(void) {
 
 s32 func_ov007_0215bda0(void) {
     struct Unkov007_0215e7e0 *v1;
-    u8 b0[4];
+    u16 b0[2];
 
     v1 = data_ov007_0215e7e0;
     if (v1->mUnk_28 == 0) {
         v1->mUnk_34 = 0;
         data_ov007_0215e7e0->mUnk_30 = 0;
         data_ov007_0215e7e0->mUnk_32 = 0;
-        if (func_020c0720(2, (u16 *) b0) == 0) {
+        if (func_020c0720(2, b0) == 0) {
             return 0;
         }
         return func_020c05a4(func_ov007_0215b8f4, b0);

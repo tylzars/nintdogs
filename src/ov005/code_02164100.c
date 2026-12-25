@@ -80,7 +80,7 @@ void func_ov005_02164a3c(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     a0->mUpdateStateCallback = func_ov005_021640a8;
     a0->mRemoveCallback = func_ov005_021649e0;
     a0->mWork = func_020038a8(a1, 0x24);
-    v1 = (struct Unkov005_0216483cB *) a0->mWork;
+    v1 = a0->mWork;
     v1->mUnk_00 = -1;
     v1->mUnk_20 = 0;
     v1->mUnk_1c = 0;
@@ -175,7 +175,7 @@ void func_ov005_021646c8(struct ItemObject *a0) {
     Vec3 b8;
     Vec3 b20;
 
-    v1 = (struct Unkov005_02164100B *) a0->mWork;
+    v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(v1->mUnk_00);
     func_02027658(v2, &b20);
@@ -233,7 +233,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
     Vec3 b104;
     Vec3 b116;
 
-    v1 = (struct Unkov005_02164100B *) a0->mWork;
+    v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(v1->mUnk_00);
     b32.x = 0;
@@ -296,7 +296,7 @@ void func_ov005_02164100(struct ItemObject *a0) {
             v1->mUnk_1c = 0x1f;
         }
         func_ov005_021646c8_inline(a0, v1->mUnk_1c);
-        func_0208b5c4((struct SoundEmitter *) (&a0->mSound), 6);
+        func_0208b5c4(&a0->mSound, 6);
         if (v36 == 0) {
             v1->mUnk_20->mUnk_1c |= 2;
             return;

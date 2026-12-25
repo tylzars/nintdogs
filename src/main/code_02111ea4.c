@@ -320,7 +320,7 @@ void func_02111fc4(void *a0) {
 
     v1 = data_02159e7c->mUnk_00;
     v2 = (v1 == 8 || v1 == 0x10) ? func_020034f0(a0, 0x4b000) : func_020034f0(a0, 0xb000);
-    v3 = (struct Unk02111fc4 *) func_02003850(v2, 0x10, 4);
+    v3 = func_02003850(v2, 0x10, 4);
     data_0215a070 = v3;
     v3->mUnk_04 = a0;
     data_0215a070->mUnk_08 = v2;
