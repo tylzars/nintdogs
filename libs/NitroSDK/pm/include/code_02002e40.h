@@ -88,7 +88,7 @@ struct StartupMemory {
     /* 34 */ NNSFndHeapHandle mArena4RootHeap;
 };
 
-struct Unk0200658cZ {
+struct TouchSample {
     /* 00 */ u16 mX;
     /* 02 */ u16 mY;
     /* 04 */ u16 mTouch;

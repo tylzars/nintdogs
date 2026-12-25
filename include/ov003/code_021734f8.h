@@ -195,7 +195,7 @@ void UpdateDogScatteredViewSpotRunForSize(struct DogObject *dog);
 BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, s32 walkFlags, BOOL useSubAnim,
                          BOOL canRandomState, BOOL setPointTargets, BOOL pullHard, BOOL checkSide);
 
-static inline void SetDogRandomLevelState_inline(struct DogObject *dog) {
+static inline void SetDogToEdgeByRandomLevel_inline(struct DogObject *dog) {
     s32 level;
 
     level = PickDogRandomLevel(dog);
@@ -225,6 +225,6 @@ static inline void ClearDogActionOne_inline(struct DogObject *dog) {
 }
 
 static inline void PickDogWeightedState_inline(struct DogObject *dog) {
-    SetDogRandomLevelState_inline(dog);
+    SetDogToEdgeByRandomLevel_inline(dog);
     ClearDogActionOne_inline(dog);
 }

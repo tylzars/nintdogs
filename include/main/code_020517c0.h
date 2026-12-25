@@ -4,4 +4,4 @@
 
 struct DogObject;
 
-BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *otherDog);
+BOOL PickDogFacingHopNextAfterThreeGestures(struct DogObject *dog, struct DogObject *otherDog);

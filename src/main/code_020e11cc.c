@@ -218,7 +218,7 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             gFieldControl->mFlags |= FIELD_FLAG_TOUCH;
             gFieldControl->mFlags |= FIELD_FLAG_HEARING;
             RequestCurrentItemLoad();
-            sound = GetAgLevelSoundId();
+            sound = GetAgLevelMusicId();
             if (sound >= 0) {
                 PlayMusicEx(sound, 0x7f, 0);
             }
@@ -315,19 +315,19 @@ void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     score = 0;
     switch (compeClass) {
         case 1:
-            score = PickNewDogRandom_inline(seed, 3) + 0xa;
+            score = PickSeededRandom_inline(seed, 3) + 0xa;
             break;
         case 2:
-            score = PickNewDogRandom_inline(seed, 6) + 0xf;
+            score = PickSeededRandom_inline(seed, 6) + 0xf;
             break;
         case 3:
-            score = PickNewDogRandom_inline(seed, 6) + 0x19;
+            score = PickSeededRandom_inline(seed, 6) + 0x19;
             break;
         case 4:
-            score = PickNewDogRandom_inline(seed, 6) + 0x23;
+            score = PickSeededRandom_inline(seed, 6) + 0x23;
             break;
         case 5:
-            score = PickNewDogRandom_inline(seed, 6) + 0x2d;
+            score = PickSeededRandom_inline(seed, 6) + 0x2d;
             break;
     }
     entrant = compe->mEntrants;
@@ -337,9 +337,9 @@ void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
             entrant->mScore = score;
             entrant->mNpcDogIndex = indices[rank];
             if (entrant->mPlace == 1) {
-                drop = PickNewDogRandom_inline(seed, 2) + 2;
+                drop = PickSeededRandom_inline(seed, 2) + 2;
             } else {
-                drop = PickNewDogRandom_inline(seed, 2) + 2;
+                drop = PickSeededRandom_inline(seed, 2) + 2;
             }
             score -= drop;
         }

@@ -6,9 +6,9 @@
 #include "main/code_020fadd4.h"
 #include "main/code_020ed274.h"
 
-struct PanelHandlers gCountTextFuncs = {InitCountText,       NopCountTextAdvance,   NopCountTextSetupMain,
-                                        NopCountTextMain,    NopCountTextSetupOpen, AdvanceCountTextOpen,
-                                        SetupCountTextClose, AdvanceCountTextClose};
+struct PanelHandlers gSlidingCountTextPanelHandlers = {
+    InitCountText,         NopCountTextAdvance,  NopCountTextSetupMain, NopCountTextMain,
+    NopCountTextSetupOpen, AdvanceCountTextOpen, SetupCountTextClose,   AdvanceCountTextClose};
 
 void BlendMtxRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 ratio) {
     struct Quaternion fromQuat;

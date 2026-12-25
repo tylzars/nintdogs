@@ -430,7 +430,7 @@ void InitTouchState(void) {
 }
 
 void UpdateTouchState(void) {
-    struct Unk0200658cZ sample;
+    struct TouchSample sample;
 
     GetTouchData((TPData *) (&sample), 1);
     if (sample.mTouch == 0) {

@@ -15,7 +15,7 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
     u8 historyIndex;
     s32 peakLevel;
     s32 noiseSum;
-    s32 lowestBin;
+    s32 minBinLevel;
     s32 peak;
     s32 gain;
     s32 floorPeak;
@@ -166,13 +166,13 @@ void ComputeVoiceBandLevels(struct VoicePattern *pattern, s16 *samples, u32 samp
                 }
             }
         }
-        lowestBin = 0xffff;
+        minBinLevel = 0xffff;
         for (i = 1; i < 4; i++) {
-            if (lowestBin > gVoiceSpectrum.mBins[i]) {
-                lowestBin = gVoiceSpectrum.mBins[i];
+            if (minBinLevel > gVoiceSpectrum.mBins[i]) {
+                minBinLevel = gVoiceSpectrum.mBins[i];
             }
         }
-        noiseSum += lowestBin;
+        noiseSum += minBinLevel;
         framePosition += 0x80000;
         if (framePosition >= frameEnd) {
             lowBandsPeak = bandPeaks[0] > bandPeaks[1] ? bandPeaks[0] : bandPeaks[1];

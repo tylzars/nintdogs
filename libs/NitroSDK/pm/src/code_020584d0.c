@@ -333,19 +333,19 @@ void EnterDogSideHopAtOtherDog(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickDogHopSideAnim();
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion180(dog);
-    func_020254dc(dog);
+    PairSetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogPushAtOtherDog(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_PUSH_A;
     dog->mLookMode = DOG_LOOK_TWIST;
     SetDogTurnMotion(dog);
-    func_020254dc(dog);
+    PairSetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogFaceOtherDog(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WAIT_A;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion(dog);
-    func_020254dc(dog);
+    PairSetDogWideCollisionPriority2(dog);
 }

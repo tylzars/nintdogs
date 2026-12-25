@@ -20,7 +20,7 @@ void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, NNSG3dResJntAnm *pResAnm, co
     tagOffsets = pResAnm->mTagOffsets;
     for (nodeIndex = 0; nodeIndex < pResAnm->mNumNode; nodeIndex++) {
         tag = OFFSET_PTR(u32, pResAnm, tagOffsets[nodeIndex]);
-        pAnmObj->mMapData[nodeIndex] = *tag >> 24 | ANM_MAP_DATA_VALID;
+        pAnmObj->mMapData[nodeIndex] = *tag >> 24 | ANIM_MAP_DATA_PRESENT;
     }
 }
 

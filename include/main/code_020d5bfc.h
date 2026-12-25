@@ -4,7 +4,7 @@
 
 void UploadFieldFrame(void);
 s32 RunField(void *args);
-s32 GetAgLevelSoundId(void);
+s32 GetAgLevelMusicId(void);
 void CreateColorSelectDogs(u16 breed);
 BOOL IsColorSelectDogsReady(void);
 void ReleaseColorSelectDogs(void);

@@ -20,7 +20,7 @@ static inline void UpdateConsoleTouchMarker(void) {
     }
 }
 
-static inline void DrawSubLayerCells_inline(struct Console *console, s32 layer) {
+static inline void DrawConsoleSubLayerCells_inline(struct Console *console, s32 layer) {
     struct CellLayer *part;
     struct CellLayer *layers;
     void *oam;
@@ -80,18 +80,18 @@ void UpdateConsoleSceneAndSubLayers(void) {
     }
     if (sceneId == SCENE_WALK_IDLE) {
         UpdateConsoleScene();
-        DrawSubLayerCells_inline(gConsole, 3);
+        DrawConsoleSubLayerCells_inline(gConsole, 3);
         QueueConsoleSubUploads(gConsole->mLayers);
     } else if (sceneId == SCENE_ITEM_2D || sceneId == SCENE_TRAINING_IDLE) {
         UpdateConsoleTouchMarker();
         UpdateConsoleScene();
-        DrawSubLayerCells_inline(gConsole, 3);
+        DrawConsoleSubLayerCells_inline(gConsole, 3);
         QueueConsoleSubUploads(gConsole->mLayers);
     } else {
         UpdateConsoleTouchMarker();
         UpdateConsoleScene();
-        DrawSubLayerCells_inline(gConsole, 3);
-        DrawSubLayerCells_inline(gConsole, 2);
+        DrawConsoleSubLayerCells_inline(gConsole, 3);
+        DrawConsoleSubLayerCells_inline(gConsole, 2);
         QueueConsoleSubUploads(gConsole->mLayers);
         layers = gConsole->mLayers;
         layer2 = &layers[2];

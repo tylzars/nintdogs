@@ -117,7 +117,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     InitNumberDisplay(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, clockState->mNow.mDateHour.mHour, FALSE, 0);
     InitNumberDisplay(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, clockState->mNow.mMinute, FALSE, 0);
     SetCellVisible(CELL_LAYER_SUB, 0x1f, FALSE);
-    isAnalog = IsClockStyleA();
+    isAnalog = IsClockAnalog();
     SetCellListVisible(2, gClockAnalogCells, isAnalog);
     isDigital = !isAnalog;
     SetCellListVisible(2, gClockDigitalCells, isDigital);
@@ -155,7 +155,7 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
         SetNumberDisplayValue(&clock->mYearDigits, time->mNow.mDateHour.mYear);
         SetNumberDisplayValue(&clock->mMonthDigits, time->mNow.mDateHour.mMonth);
         SetNumberDisplayValue(&clock->mDayDigits, time->mNow.mDateHour.mDay);
-        if (!IsClockStyleA()) {
+        if (!IsClockAnalog()) {
             SetNumberDisplayValue(&clock->mHourDigits, time->mNow.mDateHour.mHour);
             SetNumberDisplayValue(&clock->mMinuteDigits, time->mNow.mMinute);
         }

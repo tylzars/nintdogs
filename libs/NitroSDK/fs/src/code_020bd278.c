@@ -15,7 +15,7 @@ void UpdateAgilityFollowCamera(struct AgilityCamera *camera, struct CameraView *
     s32 blend;
     struct CameraView goalView;
     Vec3 velocity;
-    struct CameraView closeGoal;
+    struct CameraView closeGoalView;
 
     camera->mDogIndex = FindNextCameraDog(-1);
     dog = GetDogObject(camera->mDogIndex);
@@ -30,8 +30,8 @@ void UpdateAgilityFollowCamera(struct AgilityCamera *camera, struct CameraView *
     if (camera->mUseCloseView == FALSE) {
         *out = camera->mFollowView;
     } else if (camera->mUseCloseView == TRUE) {
-        ComputeAgilityCloseView(&closeGoal, camera->mDogIndex);
-        BlendCameraView(&camera->mCloseView, &camera->mCloseView, &closeGoal, 0x1000, 0x1000, 0x20);
+        ComputeAgilityCloseView(&closeGoalView, camera->mDogIndex);
+        BlendCameraView(&camera->mCloseView, &camera->mCloseView, &closeGoalView, 0x1000, 0x1000, 0x20);
         *out = camera->mCloseView;
     }
 }

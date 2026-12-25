@@ -121,7 +121,7 @@ void SbcUpdateHintVec_(u32 *hintVector, const NNSG3dAnmObj *animObj) {
 
     while (animObj != NULL) {
         for (mapIndex = 0; mapIndex < animObj->mNumMapData; mapIndex++) {
-            if (animObj->mMapData[mapIndex] & ANM_MAP_DATA_VALID) {
+            if (animObj->mMapData[mapIndex] & ANIM_MAP_DATA_PRESENT) {
                 hintVector[mapIndex >> 5] |= 1 << (mapIndex & 0x1f);
             }
         }

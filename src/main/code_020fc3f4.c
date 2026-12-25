@@ -6,7 +6,7 @@
 
 struct ClockStyle gClockStyles[8] = {{1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {0, 0}, {0, 1}, {0, 2}};
 
-BOOL IsClockStyleA(void) {
+BOOL IsClockAnalog(void) {
     return gClockStyles[gConsole->mClock3d.mClockId].mIsAnalog;
 }
 

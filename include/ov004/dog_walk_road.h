@@ -39,7 +39,7 @@ static inline void EndDogWalkPoop_inline(struct DogObject *dog) {
 
 // Lets the walk go on from the stop the dog was making
 static inline void ResumeDogWalkStop_inline(struct DogObject *dog) {
-    switch (dog->mWalkStopKindS) {
+    switch (dog->mWalkStopKindSigned) {
         case WALK_STOP_OLD_MARK:
             ResumeWalkFromOldMark();
             break;

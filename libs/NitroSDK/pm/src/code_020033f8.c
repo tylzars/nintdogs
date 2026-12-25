@@ -756,15 +756,15 @@ static inline void SetSwapBufferBits(enum DisplayRegisterField sortMode, enum Di
     reg_G3_SWAP_BUFFERS = (bufferMode << 1) | sortMode;
 }
 
-static inline void SetObjVramModeCharBits(vu32 *reg, enum DisplayRegisterField bits) {
+static inline void SetObjVRamModeCharBits(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & 0xffcfffef) | bits;
 }
 
-static inline void SetMainObjVramModeBmpBits(vu32 *reg, enum DisplayRegisterField bits) {
+static inline void SetMainObjVRamModeBmpBits(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & 0xffbfff9f) | bits;
 }
 
-static inline void SetSubObjVramModeBmpBits(vu32 *reg, enum DisplayRegisterField bits) {
+static inline void SetSubObjVRamModeBmpBits(vu32 *reg, enum DisplayRegisterField bits) {
     *reg = (*reg & ~0x60) | bits;
 }
 
@@ -932,12 +932,12 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         ApplyBg3Cnt(&settings->mSubBgRecords.mBg3, FALSE);
     }
     if (settings->mDesc.mMainDisplayMask & DISPLAY_LAYER_OBJ) {
-        SetObjVramModeCharBits(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeChar);
-        SetMainObjVramModeBmpBits(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeBmp);
+        SetObjVRamModeCharBits(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeChar);
+        SetMainObjVRamModeBmpBits(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeBmp);
     }
     if (settings->mDesc.mSubDisplayMask & DISPLAY_LAYER_OBJ) {
-        SetObjVramModeCharBits(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeChar);
-        SetSubObjVramModeBmpBits(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeBmp);
+        SetObjVRamModeCharBits(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeChar);
+        SetSubObjVRamModeBmpBits(&reg_GXS_DB_DISPCNT, settings->mSubBgRecords.mObjVRamModeBmp);
     }
     powerControl = reg_GX_POWCNT | 0x8000;
     reg_GX_POWCNT = powerControl;

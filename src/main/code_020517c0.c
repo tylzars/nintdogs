@@ -22,7 +22,7 @@ static inline BOOL RequestPartnerDogEvent(struct DogObject *dog, struct DogObjec
     return TRUE;
 }
 
-BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogFacingHopNextAfterThreeGestures(struct DogObject *dog, struct DogObject *otherDog) {
     struct DogObject *target;
 
     switch (otherDog->mState) {

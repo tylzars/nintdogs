@@ -202,13 +202,13 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
     layout = settings->mLayout;
     switch (layout) {
         case KEYBOARD_LAYOUT_JP_3:
-            keyboard->mKeyChar = gJpKeyChars3[key];
+            keyboard->mKeyChar = gHiraganaKeyChars[key];
             break;
         case KEYBOARD_LAYOUT_JP_4:
-            keyboard->mKeyChar = gJpKeyChars4[key];
+            keyboard->mKeyChar = gKatakanaKeyChars[key];
             break;
         default:
-            keyboard->mKeyChar = gJpKeyChars3[key];
+            keyboard->mKeyChar = gHiraganaKeyChars[key];
             break;
     }
     keyboard->mKeyIndex = key;
@@ -241,19 +241,19 @@ void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) 
             PlayKeyboardKeySound();
             SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
             StartKeyboardKeyFlash(keyboard);
-            RemapKeyboardLastChar(keyboard, gKey20CharPairs);
+            RemapKeyboardLastChar(keyboard, gDakutenKeyCharPairs);
             break;
         case 0x2b:
             PlayKeyboardKeySound();
             SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
             StartKeyboardKeyFlash(keyboard);
-            RemapKeyboardLastChar(keyboard, gKey2BCharPairs);
+            RemapKeyboardLastChar(keyboard, gHandakutenKeyCharPairs);
             break;
         case 0x36:
             PlayKeyboardKeySound();
             SetKeyboardKeyPalette(keyboard, keyboard->mKeyIndex, 1);
             StartKeyboardKeyFlash(keyboard);
-            RemapKeyboardLastChar(keyboard, gKey36CharPairs);
+            RemapKeyboardLastChar(keyboard, gSmallKanaKeyCharPairs);
             break;
         case 7:
             if (keyboard->mTextLength != 0) {

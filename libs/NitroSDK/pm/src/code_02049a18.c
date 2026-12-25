@@ -88,9 +88,9 @@ void UpdateDogFacingHop(struct DogObject *dog) {
     } else {
         gestureCount = dog->mStateValue;
         if (gestureCount == 1) {
-            PickDogFacingHopNextAtValue1(dog, otherDog);
+            PickDogFacingHopNextAfterOneGesture(dog, otherDog);
         } else if (gestureCount >= 3) {
-            PickDogFacingHopNextFromValue3(dog, otherDog);
+            PickDogFacingHopNextAfterThreeGestures(dog, otherDog);
         }
     }
 }

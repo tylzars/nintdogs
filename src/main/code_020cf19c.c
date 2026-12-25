@@ -311,7 +311,7 @@ s32 RefreshDiscId(void) {
     return discId;
 }
 
-static inline s32 CountOwnedItem_inline(s32 kind, s32 itemId) {
+static inline s32 GetItemCount_inline(s32 kind, s32 itemId) {
     s32 found;
     s16 i;
 
@@ -340,7 +340,7 @@ static inline s32 CountOwnedItem_inline(s32 kind, s32 itemId) {
 }
 
 s32 GetItemCount(s32 kind, s32 itemId) {
-    return CountOwnedItem_inline(kind, itemId);
+    return GetItemCount_inline(kind, itemId);
 }
 
 BOOL HasDisc(void) {
@@ -439,14 +439,14 @@ void AddItem(void *item, s32 amount) {
         slot = &registry->mItems[freeIndex];
         SetItemSlot(slot, key->mItemId, key->mKind, amount);
         if (key->mKind == 0 && key->mItemId == ITEM_KIND_BOOK_A) {
-            if (CountOwnedItem_inline(4, 0x12) <= 0) {
+            if (GetItemCount_inline(4, 0x12) <= 0) {
                 bonusKey.mKind = 4;
                 bonusKey.mItemId = BREED_ID_BOOK_REWARD;
                 AddItem(&bonusKey, 1);
             }
         }
         if (key->mKind == 1 && key->mItemId == ACCESSORY_ID_HEAD_Q) {
-            if (CountOwnedItem_inline(4, 0x13) <= 0) {
+            if (GetItemCount_inline(4, 0x13) <= 0) {
                 bonusKey2.mKind = 4;
                 bonusKey2.mItemId = BREED_ID_HEAD_Q_REWARD;
                 AddItem(&bonusKey2, 1);

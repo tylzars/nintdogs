@@ -14,7 +14,7 @@ struct LeadObject {
     /* b4 */ Vec3 mSideAxis;
     /* c0 */ Vec3 mUpAxis;
     /* cc */ Vec3 mFrontAxis;
-    /* d8 */ s32 mSlackLength;
+    /* d8 */ s32 mChainLength;
     /* dc */ s16 mDogIndex;
     /* de */ u8 pad_de[0x2];
     /* e0 */ BOOL mIsSecondLead;

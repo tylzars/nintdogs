@@ -96,7 +96,7 @@ void OpenClockWindow(void) {
     if (mode != CONSOLE_MODE_DEFAULT && mode != CONSOLE_MODE_PARK_OR_NET_PLAY && mode != CONSOLE_MODE_KENNEL_HOME) {
         return;
     }
-    if (IsClockStyleA()) {
+    if (IsClockAnalog()) {
         if (gPanel->mPanelId == PANEL_ID_ANALOG_CLOCK) {
             return;
         }

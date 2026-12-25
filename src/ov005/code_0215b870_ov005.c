@@ -15,7 +15,7 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusSc
     Vec3 lineStart;
     Vec3 lineEnd;
 
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames++;
     if (IsShowerItemAtIndex_inline(gFieldControl->mItemIndex)) {
         item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
@@ -32,7 +32,7 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 radiusSc
         dog->mCounters.mTouchMoveLevel++;
         return;
     }
-    DecayDogTouchMoveLevel_inline(dog);
+    DecrementDogTouchMoveLevel_inline(dog);
 }
 
 BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
@@ -42,7 +42,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     BOOL stateSet;
 
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;

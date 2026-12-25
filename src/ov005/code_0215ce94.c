@@ -160,7 +160,7 @@ void UpdateDogBrushSitAHeadShake(struct DogObject *dog) {
     BOOL timedOut;
 
     timedOut = dog->mStateFrames > 0x3c;
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (!timedOut) {
@@ -173,7 +173,7 @@ void UpdateDogBrushSitAFungOrUp(struct DogObject *dog) {
     BOOL animEnded;
 
     animEnded = IsDogAnimAtEnd(dog);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (!animEnded) {
@@ -253,12 +253,12 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
         }
     }
     AddDogStrokeStat_inline(dog, gFieldControl);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 0;
     if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        DecayDogTouchMoveLevel_inline(dog);
+        DecrementDogTouchMoveLevel_inline(dog);
     }
     if (animSet) {
         return;

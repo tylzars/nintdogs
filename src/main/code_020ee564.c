@@ -56,7 +56,7 @@ struct Console *CreateConsole(s32 mode, NNSFndHeapHandle heap) {
             console->mClockLoaded = TRUE;
             LoadClockFiles(&console->mClock3d, heap, RefreshClockDesign());
             if (IsClockShown()) {
-                if (IsClockStyleA()) {
+                if (IsClockAnalog()) {
                     RequestPanel(PANEL_ID_ANALOG_CLOCK);
                 } else {
                     RequestPanel(PANEL_ID_DIGITAL_CLOCK);

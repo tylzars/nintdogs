@@ -207,7 +207,7 @@ void SetRopeSegmentMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx, s32 segment) 
     s32 rollAngle;
     s32 deltaX;
     u16 pitchAngle;
-    s32 flat;
+    s32 flatLengthSquared;
     u16 yawAngle;
     Vec3 direction;
     Vec3 startPos;
@@ -221,11 +221,12 @@ void SetRopeSegmentMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx, s32 segment) 
     points = item->mWork;
     VEC_Subtract(&points[segment + 1], &points[segment], &direction);
     length = VEC_Mag(&direction);
-    flat = direction.z;
+    flatLengthSquared = direction.z;
     deltaX = direction.x;
-    flat = MUL_FIXED12_ROUNDED_S64(flat, flat) + MUL_FIXED12_ROUNDED_S64(deltaX, deltaX);
+    flatLengthSquared =
+        MUL_FIXED12_ROUNDED_S64(flatLengthSquared, flatLengthSquared) + MUL_FIXED12_ROUNDED_S64(deltaX, deltaX);
     startPos = points[segment];
-    pitch = FX_Atan2(direction.y, FX_Sqrt(flat));
+    pitch = FX_Atan2(direction.y, FX_Sqrt(flatLengthSquared));
     pitchAngle = -(u16) (((s64) pitch * 0x28be60db9391LL + 0x80000000000LL) >> 44);
     yaw = FX_Atan2(direction.x, direction.z);
     yawAngle = ((s64) yaw * 0x28be60db9391LL + 0x80000000000LL) >> 44;

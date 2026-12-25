@@ -1780,7 +1780,7 @@ static inline void UpdateDogPoseChange_inline(struct DogObject *dog, s32 nextSta
     SetDogState(dog, nextState);
 }
 
-static inline void UpdateDogRiseToRoam_inline(struct DogObject *dog) {
+static inline void UpdateDogRoamAtAnimEnd_inline(struct DogObject *dog) {
     UpdateDogFaceAndLookByCondition(dog);
     UpdateDogTarget(dog, TRUE);
     if (!IsDogAnimAtEnd(dog)) {
@@ -1790,81 +1790,81 @@ static inline void UpdateDogRiseToRoam_inline(struct DogObject *dog) {
 }
 
 void UpdateDogWaitThenRoam(struct DogObject *dog) {
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromSit(struct DogObject *dog) {
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromSitLeft(struct DogObject *dog) {
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromSitRight(struct DogObject *dog) {
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromDown(struct DogObject *dog) {
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromDownLeft(struct DogObject *dog) {
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x111));
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromDownRight(struct DogObject *dog) {
     AddDogFrontVelocityUpToFrame(dog, 0x12, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), -0x111));
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromLieLeft(struct DogObject *dog) {
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromLieRight(struct DogObject *dog) {
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepLeftA(struct DogObject *dog) {
     if (!AddDogSideVelocityUpToFrame(dog, 0x18, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x55))) {
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x7e));
     }
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepRightA(struct DogObject *dog) {
     if (!AddDogSideVelocityUpToFrame(dog, 0x18, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x55))) {
         AddDogSideVelocityBetweenFrames(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x7e));
     }
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepLeftB(struct DogObject *dog) {
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromSleepRightB(struct DogObject *dog) {
     AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x102));
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromBellyUpLeft(struct DogObject *dog) {
     if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0xa3))) {
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x5e));
     }
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogGetUpFromBellyUpRight(struct DogObject *dog) {
     if (!AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0xa3))) {
         AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x5e));
     }
-    UpdateDogRiseToRoam_inline(dog);
+    UpdateDogRoamAtAnimEnd_inline(dog);
 }
 
 void UpdateDogStandToSit(struct DogObject *dog) {

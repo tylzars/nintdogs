@@ -1420,7 +1420,7 @@ void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 itemId) {
     setup->mItemId = itemId;
     AddSelectedFieldDog(setup);
     if (args) {
-        args->mTag = FIELD_ARGS_TAG_BATH;
+        args->mTag = FIELD_ARGS_TAG_BATH_OR_BRUSHING;
         args->mRaisedStat7 = 0;
     }
 }
@@ -1435,7 +1435,7 @@ void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 itemI
     setup->mItemId = itemId;
     AddSelectedFieldDog(setup);
     if (args) {
-        args->mTag = FIELD_ARGS_TAG_BATH;
+        args->mTag = FIELD_ARGS_TAG_BATH_OR_BRUSHING;
         args->mRaisedStat7 = 0;
     }
 }

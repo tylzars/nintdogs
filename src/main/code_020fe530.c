@@ -335,10 +335,10 @@ void PrintKeyboardKeys(struct KeyboardScene *keyboard) {
             PrintKeyChars(layer, keyboard->mKeyTextBox, gUsCapsKeyChars, 4, 0x30);
             break;
         case KEYBOARD_LAYOUT_JP_3:
-            PrintKeyChars(layer, keyboard->mKeyTextBox, gJpKeyChars3, 9, 0x40);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gHiraganaKeyChars, 9, 0x40);
             break;
         case KEYBOARD_LAYOUT_JP_4:
-            PrintKeyChars(layer, keyboard->mKeyTextBox, gJpKeyChars4, 9, 0x40);
+            PrintKeyChars(layer, keyboard->mKeyTextBox, gKatakanaKeyChars, 9, 0x40);
             break;
         case KEYBOARD_LAYOUT_EURO:
             PrintKeyChars(layer, keyboard->mKeyTextBox, gEuroKeyChars, 2, 0x39);

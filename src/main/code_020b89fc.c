@@ -321,5 +321,5 @@ void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera) 
     pulled = camera->mView;
     ApplyCameraPullBack(&camera->mView, &pulled);
     ApplyCameraView(&pulled, fieldCamera);
-    camera->mPrevItemKind = gFieldControl->mItemId;
+    camera->mPrevItemId = gFieldControl->mItemId;
 }

@@ -37,7 +37,7 @@ static inline BOOL TryDogSubPoseAction_inline(struct DogObject *dog, s32 subPose
                                                     : !isDoingTrick && SetDogSubPoseActionState(dog, subPose);
 }
 
-static inline BOOL TryDogHeldOrSubPoseAction_inline(struct DogObject *dog, s32 subPose) {
+static inline BOOL TryDogSubPoseActionEvenInTrick_inline(struct DogObject *dog, s32 subPose) {
     BOOL handled;
 
     handled = TryDogHeldItemEvent_inline(dog);
@@ -86,7 +86,7 @@ static inline BOOL TryEndDogStateByCondition_inline(struct DogObject *dog) {
     }
     dog->mCounters.mAfterCondition5Timer = 0;
     SetDogStat(dog, DOG_STAT_SLEEPINESS, 0);
-    SetDogStateByConditionKind(dog);
+    SetDogToViewSpotByConditionLevel(dog);
     return TRUE;
 }
 
@@ -319,7 +319,7 @@ void UpdateDogBellyUpRightF(struct DogObject *dog) {
 
 void UpdateDogWaitB(struct DogObject *dog) {
 
-    if (TryDogHeldOrSubPoseAction_inline(dog, 0)) {
+    if (TryDogSubPoseActionEvenInTrick_inline(dog, 0)) {
         return;
     }
     SetDogStateAtRandomAfter_inline(dog, 0x28, 0);
@@ -346,7 +346,7 @@ void UpdateDogResA(struct DogObject *dog) {
         dog->mLookTargetPos.y += jitterStep * (PickRandomBelow_inline(0xa) - 5);
         dog->mLookTargetPos.z += jitterStep * (PickRandomBelow_inline(0xa) - 5);
     }
-    if (TryDogHeldOrSubPoseAction_inline(dog, 0)) {
+    if (TryDogSubPoseActionEvenInTrick_inline(dog, 0)) {
         return;
     }
     SetDogStateAtRandomAfter_inline(dog, 0x28, 0);
@@ -616,7 +616,7 @@ static inline void UpdateDogSubAnimWait_inline(struct DogObject *dog, s32 subPos
     }
     UpdateDogSubAnimBySubPose(dog, subPose);
     UpdateDogLookTarget(dog);
-    if (TryDogHeldOrSubPoseAction_inline(dog, subPose)) {
+    if (TryDogSubPoseActionEvenInTrick_inline(dog, subPose)) {
         return;
     }
     frames = dog->mStateFrames;
@@ -1062,7 +1062,7 @@ void UpdateDogBumpedResRightC(struct DogObject *dog) {
     PlayDogBaseAnimToEnd_inline(dog);
 }
 
-static inline void FinishDogEventRes_inline(struct DogObject *dog) {
+static inline void UpdateDogEventResEnd_inline(struct DogObject *dog) {
     SetDogFaceByCondition(dog);
     if (TryDogHeldItemEvent_inline(dog)) {
         return;
@@ -1078,7 +1078,7 @@ void UpdateDogEventResLeftB(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, MUL_FIXED12_ROUNDED_S64(scale, 0x5d));
-    FinishDogEventRes_inline(dog);
+    UpdateDogEventResEnd_inline(dog);
 }
 
 void UpdateDogEventResRightB(struct DogObject *dog) {
@@ -1086,7 +1086,7 @@ void UpdateDogEventResRightB(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, -MUL_FIXED12_ROUNDED_S64(scale, 0x5d));
-    FinishDogEventRes_inline(dog);
+    UpdateDogEventResEnd_inline(dog);
 }
 
 void UpdateDogEventResLeftC(struct DogObject *dog) {
@@ -1094,7 +1094,7 @@ void UpdateDogEventResLeftC(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, MUL_FIXED12_ROUNDED(scale, 0x5d));
-    FinishDogEventRes_inline(dog);
+    UpdateDogEventResEnd_inline(dog);
 }
 
 void UpdateDogEventResRightC(struct DogObject *dog) {
@@ -1102,7 +1102,7 @@ void UpdateDogEventResRightC(struct DogObject *dog) {
 
     scale = GetDogBodySize(dog);
     AddDogSideVelocityUpToFrame(dog, 0xb, -MUL_FIXED12_ROUNDED(scale, 0x5d));
-    FinishDogEventRes_inline(dog);
+    UpdateDogEventResEnd_inline(dog);
 }
 
 void UpdateDogEventThreaten(struct DogObject *dog) {
@@ -1380,7 +1380,7 @@ void UpdateDogRoamWalkOnly(struct DogObject *dog) {
     SetDogSubPoseActionState(dog, DOG_SUB_POSE_STAND);
 }
 
-static inline s32 WalkDogAlongPath_inline(struct DogObject *dog, struct MapToolPoint *point) {
+static inline s32 WalkDogToPathPoint_inline(struct DogObject *dog, struct MapToolPoint *point) {
     s32 easeRate;
     s32 height;
     s32 heightGap;
@@ -1414,7 +1414,7 @@ void UpdateDogBringRunOut(struct DogObject *dog) {
         mapData = gMapToolData;
         path = &mapData->mPaths[(s16) entry->mParam];
         if (path != NULL && (point = &mapData->mPathPoints[(s16) (path->mFirstPointIndex + dog->mStep)]) != NULL) {
-            distanceSquared = WalkDogAlongPath_inline(dog, point);
+            distanceSquared = WalkDogToPathPoint_inline(dog, point);
             if (distanceSquared < GetDogBodySize(dog) * 0x24) {
                 nextStep = dog->mStep + 1;
                 dog->mStep = nextStep;
@@ -1474,7 +1474,7 @@ void UpdateDogBringRunIn(struct DogObject *dog) {
         mapData = gMapToolData;
         path = &mapData->mPaths[(s16) entry->mParam];
         if (path != NULL && (point = &mapData->mPathPoints[(s16) (path->mFirstPointIndex + dog->mStep)]) != NULL) {
-            distanceSquared = WalkDogAlongPath_inline(dog, point);
+            distanceSquared = WalkDogToPathPoint_inline(dog, point);
             if (distanceSquared < GetDogBodySize(dog) * 0x24) {
                 nextStep = dog->mStep + 1;
                 dog->mStep = nextStep;

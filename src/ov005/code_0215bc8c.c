@@ -102,7 +102,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, BOOL testHeld) {
             scaleSquared = GetDogScaleSquared_inline(dog);
             if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x1004))) {
                 dog->mStep = 0;
-                if (IsSpongeInUseAtIndex_inline(gFieldControl->mItemIndex)) {
+                if (IsSpongeItemInUseAtIndex_inline(gFieldControl->mItemIndex)) {
                     SetDogState(dog, DOG_STATE_BATH_WAIT_A_HEAD_SHAKE);
                 } else {
                     SetDogState(dog, DOG_STATE_BATH_TOUCH_HEAD);

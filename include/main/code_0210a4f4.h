@@ -28,7 +28,7 @@ struct MessageTestScene {
     /* a */ u16 mVariant;
 };
 
-extern struct SceneHandlers gMessageTestSceneDesc;
+extern struct SceneHandlers gMessageTestSceneHandlers;
 extern s32 gRecordClass;
 extern s32 gNpcMessageRandom;
 extern s32 gNpcMessageDoneFlags;

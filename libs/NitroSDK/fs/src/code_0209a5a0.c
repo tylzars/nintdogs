@@ -256,8 +256,8 @@ s32 CollectFilteredItems(struct ItemEntry *out, s32 outSize, s32 category) {
     struct ItemEntry *item;
     struct ItemEntry *dest;
     s32 count;
-    s32 firstListedId;
-    s32 secondListedId;
+    s32 careItemId;
+    s32 clockItemId;
 
     item = gItemTable;
     dest = out;
@@ -273,13 +273,12 @@ s32 CollectFilteredItems(struct ItemEntry *out, s32 outSize, s32 category) {
             }
         }
         if (item->mCategory == category && item->mCount > wornCount &&
-            (category != 1 ||
-             ((firstListedId = item->mId) != 0x3e && firstListedId != 0x3f && firstListedId != 0x3c &&
-              firstListedId != 0x3d && firstListedId != 0x65 && firstListedId != 0x66 && firstListedId != 0x67 &&
-              firstListedId != 0x68 && firstListedId != 0x69 && firstListedId != 0x6a)) &&
+            (category != 1 || ((careItemId = item->mId) != 0x3e && careItemId != 0x3f && careItemId != 0x3c &&
+                               careItemId != 0x3d && careItemId != 0x65 && careItemId != 0x66 && careItemId != 0x67 &&
+                               careItemId != 0x68 && careItemId != 0x69 && careItemId != 0x6a)) &&
             (category != 5 ||
-             ((secondListedId = item->mId) != 0 && secondListedId != 1 && secondListedId != 2 && secondListedId != 3 &&
-              secondListedId != 4 && secondListedId != 5 && secondListedId != 6 && secondListedId != 7))) {
+             ((clockItemId = item->mId) != 0 && clockItemId != 1 && clockItemId != 2 && clockItemId != 3 &&
+              clockItemId != 4 && clockItemId != 5 && clockItemId != 6 && clockItemId != 7))) {
             *dest = *item;
             dest++;
             count++;

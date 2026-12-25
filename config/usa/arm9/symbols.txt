@@ -878,7 +878,7 @@ AddDogFrontVelocity kind:function(arm,size=0x9c) addr:0x0202532c
 AgilitySetDogCollision100Priority1 kind:function(arm,size=0x5c) addr:0x020253c8
 SetDogCollision66Priority1 kind:function(arm,size=0x5c) addr:0x02025424
 SetDogCollision100Priority3 kind:function(arm,size=0x5c) addr:0x02025480
-func_020254dc kind:function(arm,size=0x5c) addr:0x020254dc
+PairSetDogWideCollisionPriority2 kind:function(arm,size=0x5c) addr:0x020254dc
 SetDogWideCollisionPriority2 kind:function(arm,size=0x5c) addr:0x02025538
 SetDogWideCollisionPriority3 kind:function(arm,size=0x5c) addr:0x02025594
 SetDogCollision180Priority0 kind:function(arm,size=0x50) addr:0x020255f0
@@ -1551,8 +1551,8 @@ SetDogEvent15State kind:function(arm,size=0x78) addr:0x020511a8
 GetDogBodyPointKind kind:function(arm,size=0x224) addr:0x02051220
 IsDogBesideReplyStandOrSitState kind:function(arm,size=0x28) addr:0x02051444
 PickDogFacingHopFollowNext kind:function(arm,size=0x354) addr:0x0205146c
-PickDogFacingHopNextFromValue3 kind:function(arm,size=0x78c) addr:0x020517c0
-PickDogFacingHopNextAtValue1 kind:function(arm,size=0x144) addr:0x02051f4c
+PickDogFacingHopNextAfterThreeGestures kind:function(arm,size=0x78c) addr:0x020517c0
+PickDogFacingHopNextAfterOneGesture kind:function(arm,size=0x144) addr:0x02051f4c
 PickDogEvent14State kind:function(arm,size=0x2bc) addr:0x02052090
 SetDogEvent13State kind:function(arm,size=0x68) addr:0x0205234c
 PickDogCallDogFollowNext kind:function(arm,size=0x310) addr:0x020523b4
@@ -4431,7 +4431,7 @@ MoveDogToHotel kind:function(arm,size=0x134) addr:0x020d60c8
 ReleaseColorSelectDogs kind:function(arm,size=0x70) addr:0x020d61fc
 IsColorSelectDogsReady kind:function(arm,size=0x6c) addr:0x020d626c
 CreateColorSelectDogs kind:function(arm,size=0xac) addr:0x020d62d8
-GetAgLevelSoundId kind:function(arm,size=0x50) addr:0x020d6384
+GetAgLevelMusicId kind:function(arm,size=0x50) addr:0x020d6384
 RunField kind:function(arm,size=0x1cc) addr:0x020d63d4
 UploadFieldFrame kind:function(arm,size=0xb4) addr:0x020d65a0
 UpdateField kind:function(arm,size=0x1b4) addr:0x020d6654
@@ -5170,7 +5170,7 @@ DrawCellLayout kind:function(arm,size=0x1a8) addr:0x020fbf44
 DrawCellImage kind:function(arm,size=0x190) addr:0x020fc0ec
 DrawClockHands kind:function(arm,size=0x178) addr:0x020fc27c
 LoadClockFiles kind:function(arm,size=0x128) addr:0x020fc3f4
-IsClockStyleA kind:function(arm,size=0x24) addr:0x020fc51c
+IsClockAnalog kind:function(arm,size=0x24) addr:0x020fc51c
 UpdateKeyboardSceneLeave kind:function(arm,size=0x1c) addr:0x020fc540
 SetupKeyboardSceneLeave kind:function(arm,size=0xc) addr:0x020fc55c
 UpdateKeyboardSceneEnter kind:function(arm,size=0xc) addr:0x020fc568
@@ -8971,7 +8971,7 @@ gLiveTestSceneHandlers kind:data(any) addr:0x02144df8
 @4331 kind:data(any) addr:0x02144e90 local
 @4332 kind:data(any) addr:0x02144e94 local
 gScriptSlideObjectIds kind:data(any) addr:0x02144ea4
-gScriptScene kind:data(any) addr:0x02144eb0
+gScriptSceneHandlers kind:data(any) addr:0x02144eb0
 @4659 kind:data(any) addr:0x02144ee4 local
 @4660 kind:data(any) addr:0x02144ef4 local
 @4661 kind:data(any) addr:0x02144f04 local
@@ -9413,14 +9413,14 @@ gShowerModePanelHandlers kind:data(any) addr:0x02146390
 gUsShiftKeyChars kind:data(any) addr:0x02146708
 gUsCapsKeyChars kind:data(any) addr:0x02146778
 gUsKeyChars kind:data(any) addr:0x021467e8
-gJpKeyChars3 kind:data(any) addr:0x02146858
-gJpKeyChars4 kind:data(any) addr:0x021468dc
+gHiraganaKeyChars kind:data(any) addr:0x02146858
+gKatakanaKeyChars kind:data(any) addr:0x021468dc
 gEuroKeyChars kind:data(any) addr:0x02146960
 gMarkKeyChars6 kind:data(any) addr:0x021469e4
 gMarkKeyChars7 kind:data(any) addr:0x02146a68
-gKey2BCharPairs kind:data(any) addr:0x02146aec
-gKey36CharPairs kind:data(any) addr:0x02146b94
-gKey20CharPairs kind:data(any) addr:0x02146c4c
+gHandakutenKeyCharPairs kind:data(any) addr:0x02146aec
+gSmallKanaKeyCharPairs kind:data(any) addr:0x02146b94
+gDakutenKeyCharPairs kind:data(any) addr:0x02146c4c
 gFightSceneHandlers kind:data(any) addr:0x02146dec
 gAgiMapSceneHandlers kind:data(any) addr:0x02146e20
 gThirdNoDogCells kind:data(any) addr:0x02146e54
@@ -9532,7 +9532,7 @@ gScriptNextHandlers kind:data(any) addr:0x02147580
 @4240 kind:data(any) addr:0x021475c8 local
 @4241 kind:data(any) addr:0x021475dc local
 gTitleSlideCells kind:data(any) addr:0x021475ec
-gTitleSceneDesc kind:data(any) addr:0x021475f4
+gTitleSceneHandlers kind:data(any) addr:0x021475f4
 @5860 kind:data(any) addr:0x02147628 local
 @5861 kind:data(any) addr:0x0214763c local
 @5862 kind:data(any) addr:0x02147650 local
@@ -9571,12 +9571,12 @@ gTitleSceneDesc kind:data(any) addr:0x021475f4
 @5895 kind:data(any) addr:0x02147900 local
 gDigitalClockPal1Cells kind:data(any) addr:0x02147918
 gDigitalClockPal0Cells kind:data(any) addr:0x02147920
-gDigitalClockFuncs kind:data(any) addr:0x02147938
+gDigitalClockPanelHandlers kind:data(any) addr:0x02147938
 gRecordCount kind:data(any) addr:0x02147958
 gRecordClass kind:data(any) addr:0x0214795c
 gRecordIndex kind:data(any) addr:0x02147960
-gMessageTestSceneDesc kind:data(any) addr:0x02147964
-gCountTextFuncs kind:data(any) addr:0x02147998
+gMessageTestSceneHandlers kind:data(any) addr:0x02147964
+gSlidingCountTextPanelHandlers kind:data(any) addr:0x02147998
 @4290 kind:data(any) addr:0x021479b8 local
 @4291 kind:data(any) addr:0x021479c8 local
 @4292 kind:data(any) addr:0x021479dc local

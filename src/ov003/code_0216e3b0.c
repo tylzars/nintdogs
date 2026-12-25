@@ -17,7 +17,7 @@ void EnterDogTargetHeldItem(struct DogObject *dog) {
     dog->mItemGripFlags |= DOG_GRIP_KEEP;
 }
 
-static inline void JoinDogBringItemFrontRow_inline(struct DogObject *dog) {
+static inline void AddDogBringItemToFrontRow_inline(struct DogObject *dog) {
     s32 fieldMode;
 
     SetDogWideCollisionPriority3(dog);
@@ -36,7 +36,7 @@ void EnterDogBringItemWalk(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogWalkMotion(dog);
-    JoinDogBringItemFrontRow_inline(dog);
+    AddDogBringItemToFrontRow_inline(dog);
 }
 
 void EnterDogBringItemTrot(struct DogObject *dog) {
@@ -45,7 +45,7 @@ void EnterDogBringItemTrot(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = FIELD_MODE_DISC_DOG_COMPE;
     SetDogTrotMotion(dog);
-    JoinDogBringItemFrontRow_inline(dog);
+    AddDogBringItemToFrontRow_inline(dog);
 }
 
 void EnterDogBringItemRunA(struct DogObject *dog) {
@@ -54,7 +54,7 @@ void EnterDogBringItemRunA(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunAMotion(dog);
-    JoinDogBringItemFrontRow_inline(dog);
+    AddDogBringItemToFrontRow_inline(dog);
 }
 
 void EnterDogBringItemRunD(struct DogObject *dog) {
@@ -63,7 +63,7 @@ void EnterDogBringItemRunD(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunDMotion(dog);
-    JoinDogBringItemFrontRow_inline(dog);
+    AddDogBringItemToFrontRow_inline(dog);
 }
 
 void EnterDogBringItemRunB(struct DogObject *dog) {
@@ -72,7 +72,7 @@ void EnterDogBringItemRunB(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunBMotion(dog);
-    JoinDogBringItemFrontRow_inline(dog);
+    AddDogBringItemToFrontRow_inline(dog);
 }
 
 void EnterDogBringItemRunC(struct DogObject *dog) {
@@ -81,7 +81,7 @@ void EnterDogBringItemRunC(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogRunCMotion(dog);
-    JoinDogBringItemFrontRow_inline(dog);
+    AddDogBringItemToFrontRow_inline(dog);
 }
 
 void EnterDogChaseItemWalk(struct DogObject *dog) {

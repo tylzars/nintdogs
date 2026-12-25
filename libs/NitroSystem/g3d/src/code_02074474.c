@@ -5,7 +5,7 @@ void updateHintVec_(u32 *pVec, const NNSG3dAnmObj *pAnmObj) {
 
     while (pAnmObj != NULL) {
         for (mapIndex = 0; mapIndex < pAnmObj->mNumMapData; mapIndex++) {
-            if (pAnmObj->mMapData[mapIndex] & ANM_MAP_DATA_VALID) {
+            if (pAnmObj->mMapData[mapIndex] & ANIM_MAP_DATA_PRESENT) {
                 pVec[mapIndex >> 5] |= 1 << (mapIndex & 31);
             }
         }

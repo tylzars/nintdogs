@@ -131,7 +131,7 @@ void UpdateShopWhileFading(void) {
     UpdateConsole();
 }
 
-static inline void TransferShopFrame_inline(void) {
+static inline void UploadShopFrame_inline(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
     void (*callback)(struct CircleWipeState *);
@@ -150,7 +150,7 @@ static inline void TransferShopFrame_inline(void) {
 }
 
 void DrawShopWhileFading(void) {
-    TransferShopFrame_inline();
+    UploadShopFrame_inline();
 }
 
 s32 RunShopScreen(s32 shopKind) {
@@ -172,7 +172,7 @@ s32 RunShopScreen(s32 shopKind) {
             running = FALSE;
         }
         FinishDisplayFrame();
-        TransferShopFrame_inline();
+        UploadShopFrame_inline();
         RecordFrameTimes();
     }
     StartFadeToFadedPositive(0x1e);

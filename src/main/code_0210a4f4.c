@@ -25,19 +25,19 @@
 #define NPC_MESSAGE_DONE_THIRSTY 2
 #define NPC_MESSAGE_DONE_DIRTY 4
 
-struct SceneHandlers gMessageTestSceneDesc = {0,
-                                              '@@@@',
-                                              'Test',
-                                              InitMessageTestScene,
-                                              NopMessageTestUpdate,
-                                              NopMessageTestSetupMain,
-                                              UpdateMessageTestMain,
-                                              NopMessageTestSceneBeforeTransfer,
-                                              (s32(*)()) NopMessageTestSceneAfterTransfer,
-                                              NopSetupMessageTestSceneEnter,
-                                              UpdateMessageTestSceneEnter,
-                                              SetupMessageTestSceneLeave,
-                                              UpdateMessageTestSceneLeave};
+struct SceneHandlers gMessageTestSceneHandlers = {0,
+                                                  '@@@@',
+                                                  'Test',
+                                                  InitMessageTestScene,
+                                                  NopMessageTestUpdate,
+                                                  NopMessageTestSetupMain,
+                                                  UpdateMessageTestMain,
+                                                  NopMessageTestSceneBeforeTransfer,
+                                                  (s32(*)()) NopMessageTestSceneAfterTransfer,
+                                                  NopSetupMessageTestSceneEnter,
+                                                  UpdateMessageTestSceneEnter,
+                                                  SetupMessageTestSceneLeave,
+                                                  UpdateMessageTestSceneLeave};
 
 s32 gRecordIndex = -1;
 s32 gRecordClass = -1;

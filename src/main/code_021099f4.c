@@ -113,19 +113,19 @@ void UpdateTitleScene(struct TitleScene *scene) {
     UpdateSlide(&scene->mSlide, FALSE);
 }
 
-struct SceneHandlers gTitleSceneDesc = {0,
-                                        'e@@@',
-                                        'Titl',
-                                        InitTitleScene,
-                                        UpdateTitleScene,
-                                        SetupTitleSceneMain,
-                                        UpdateTitleSceneMain,
-                                        NopTitleSceneBeforeTransfer,
-                                        (s32(*)()) NopTitleSceneAfterTransfer,
-                                        SetupTitleSceneEnter,
-                                        UpdateTitleSceneEnter,
-                                        SetupTitleSceneLeave,
-                                        UpdateTitleSceneLeave};
+struct SceneHandlers gTitleSceneHandlers = {0,
+                                            'e@@@',
+                                            'Titl',
+                                            InitTitleScene,
+                                            UpdateTitleScene,
+                                            SetupTitleSceneMain,
+                                            UpdateTitleSceneMain,
+                                            NopTitleSceneBeforeTransfer,
+                                            (s32(*)()) NopTitleSceneAfterTransfer,
+                                            SetupTitleSceneEnter,
+                                            UpdateTitleSceneEnter,
+                                            SetupTitleSceneLeave,
+                                            UpdateTitleSceneLeave};
 
 void SetupTitleSceneMain(struct TitleScene *scene) {
     scene->mStateFrames = 0;

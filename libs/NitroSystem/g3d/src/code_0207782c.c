@@ -47,7 +47,7 @@ void NNS_G3dGeBufferOP_N(s32 command, void *parameters, s32 parameterCount) {
     if (NNS_G3dGeBuffer != NULL) {
         if (NNS_G3dFlagGXDmaAsync) {
             wordCount = NNS_G3dGeBuffer[0];
-            if ((u32) (wordCount + 1 + parameterCount) <= GEOMETRY_BUFFER_COMMAND_WORDS) {
+            if ((u32) (wordCount + 1 + parameterCount) <= GE_BUFFER_COMMAND_WORDS) {
                 NNS_G3dGeBuffer[0] = wordCount + 1;
                 (NNS_G3dGeBuffer + 1)[wordCount] = command;
                 if (parameterCount == 0) {

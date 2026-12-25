@@ -329,7 +329,7 @@ static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
 }
 
 // A key, the touch screen or a sound at the microphone.
-static inline BOOL HasSleepInput(void) {
+static inline BOOL HasWakeInput(void) {
     return (u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) != 0 || (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0 ||
            gMicRecognizer->mUnmatchedSound;
 }
@@ -346,7 +346,7 @@ void UpdateSleep(void) {
         backlightOn = sleepState->mBacklightOn;
         if (backlightOn) {
             if (backlightOn == TRUE) {
-                if (HasSleepInput()) {
+                if (HasWakeInput()) {
                     sleepState->mNoInputFrames = 0;
                 } else {
                     sleepState->mNoInputFrames++;
@@ -355,7 +355,7 @@ void UpdateSleep(void) {
                     gSleepState->mBacklightOn = FALSE;
                 }
             }
-        } else if (HasSleepInput() && PM_SetBackLight(2, 1) == 0) {
+        } else if (HasWakeInput() && PM_SetBackLight(2, 1) == 0) {
             gSleepState->mBacklightOn = TRUE;
             gSleepState->mNoInputFrames = 0;
         }

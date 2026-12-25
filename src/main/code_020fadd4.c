@@ -12,11 +12,20 @@
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
 
-struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,       &gCountNumberPanelHandlers, &gDcPointPanelHandlers,
-                                     &gCountTxtPanelHandlers,    &gCountTextFuncs,           &gDcEndPanelHandlers,
-                                     &gAnalogClockPanelHandlers, &gDigitalClockFuncs,        &gShowerModePanelHandlers,
-                                     &gDogShowPointHandlers,     &gDogShowJudgeHandlers,     &gAgCountHandlers,
-                                     &gAgPointHandlers,          &gScriptNextHandlers};
+struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,
+                                     &gCountNumberPanelHandlers,
+                                     &gDcPointPanelHandlers,
+                                     &gCountTxtPanelHandlers,
+                                     &gSlidingCountTextPanelHandlers,
+                                     &gDcEndPanelHandlers,
+                                     &gAnalogClockPanelHandlers,
+                                     &gDigitalClockPanelHandlers,
+                                     &gShowerModePanelHandlers,
+                                     &gDogShowPointHandlers,
+                                     &gDogShowJudgeHandlers,
+                                     &gAgCountHandlers,
+                                     &gAgPointHandlers,
+                                     &gScriptNextHandlers};
 
 struct PanelState *gPanel;
 

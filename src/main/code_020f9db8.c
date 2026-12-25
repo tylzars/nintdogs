@@ -391,19 +391,19 @@ void UpdateDogShowScript(struct ScriptScene *script) {
     }
 }
 
-struct SceneHandlers gScriptScene = {0,
-                                     'pt@@',
-                                     'Scri',
-                                     InitScriptScene,
-                                     UpdateScriptScene,
-                                     NopSetupScriptSceneMain,
-                                     UpdateScriptSceneMain,
-                                     NopScriptSceneBeforeTransfer,
-                                     (s32(*)()) NopScriptSceneAfterTransfer,
-                                     SetupScriptSceneEnter,
-                                     UpdateScriptSceneEnter,
-                                     SetupScriptSceneLeave,
-                                     UpdateScriptSceneLeave};
+struct SceneHandlers gScriptSceneHandlers = {0,
+                                             'pt@@',
+                                             'Scri',
+                                             InitScriptScene,
+                                             UpdateScriptScene,
+                                             NopSetupScriptSceneMain,
+                                             UpdateScriptSceneMain,
+                                             NopScriptSceneBeforeTransfer,
+                                             (s32(*)()) NopScriptSceneAfterTransfer,
+                                             SetupScriptSceneEnter,
+                                             UpdateScriptSceneEnter,
+                                             SetupScriptSceneLeave,
+                                             UpdateScriptSceneLeave};
 
 void ClearScriptText(void) {
     s32 boxIndex;

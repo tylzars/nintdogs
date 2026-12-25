@@ -7,7 +7,7 @@ struct DogObject;
 void UpdateDogToViewSpotPickGait(struct DogObject *dog);
 void UpdateDogFaceByCondition(struct DogObject *dog);
 
-static inline void SetDogViewSpotGaitState_inline(struct DogObject *dog) {
+static inline void SetDogToViewSpotByConditionLevel_inline(struct DogObject *dog) {
     switch (GetDogConditionLevel(dog)) {
         case 0:
             SetDogState(dog, DOG_STATE_TO_VIEW_SPOT_WALK);

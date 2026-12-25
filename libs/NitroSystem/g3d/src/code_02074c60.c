@@ -21,17 +21,17 @@ BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 n
 
     if (!anmObj->mNext) {
         singleMapValue = anmObj->mMapData[nodeId];
-        if ((singleMapValue & ANM_MAP_DATA_STATE_MASK) != ANM_MAP_DATA_VALID) {
+        if ((singleMapValue & ANIM_MAP_DATA_STATE_MASK) != ANIM_MAP_DATA_PRESENT) {
             return FALSE;
         }
-        anmObj->mFuncAnm(result, anmObj, singleMapValue & ANM_MAP_DATA_INDEX_MASK);
+        anmObj->mFuncAnm(result, anmObj, singleMapValue & ANIM_MAP_DATA_INDEX_MASK);
         return TRUE;
     }
     totalWeight = 0;
     count = 0;
     currentAnmObj = anmObj;
     do {
-        if ((currentAnmObj->mMapData[nodeId] & ANM_MAP_DATA_STATE_MASK) == ANM_MAP_DATA_VALID) {
+        if ((currentAnmObj->mMapData[nodeId] & ANIM_MAP_DATA_STATE_MASK) == ANIM_MAP_DATA_PRESENT) {
             totalWeight += currentAnmObj->mRatio;
             count++;
             lastAnmObj = currentAnmObj;
@@ -42,7 +42,7 @@ BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 n
         return FALSE;
     }
     if (count == 1) {
-        lastAnmObj->mFuncAnm(result, lastAnmObj, lastAnmObj->mMapData[nodeId] & ANM_MAP_DATA_INDEX_MASK);
+        lastAnmObj->mFuncAnm(result, lastAnmObj, lastAnmObj->mMapData[nodeId] & ANIM_MAP_DATA_INDEX_MASK);
         return TRUE;
     }
     zero = 0;
@@ -50,8 +50,8 @@ BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 n
     result->mFlag = -1;
     do {
         mapValue = anmObj->mMapData[nodeId];
-        if ((mapValue & ANM_MAP_DATA_STATE_MASK) == ANM_MAP_DATA_VALID && anmObj->mRatio > 0) {
-            anmObj->mFuncAnm(&animResult, anmObj, mapValue & ANM_MAP_DATA_INDEX_MASK);
+        if ((mapValue & ANIM_MAP_DATA_STATE_MASK) == ANIM_MAP_DATA_PRESENT && anmObj->mRatio > 0) {
+            anmObj->mFuncAnm(&animResult, anmObj, mapValue & ANIM_MAP_DATA_INDEX_MASK);
             weight = totalWeight == FIXED12_UNIT ? anmObj->mRatio : FX_Div(anmObj->mRatio, totalWeight);
             blendScaleVec_(&result->mScale, &animResult.mScale, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE);
             blendScaleVec_(&result->mScaleEx0, &animResult.mScaleEx0, weight,

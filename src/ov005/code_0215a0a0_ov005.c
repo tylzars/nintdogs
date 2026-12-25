@@ -104,7 +104,7 @@ static inline BOOL TrySetDogBathWaitE_inline(struct DogObject *dog, s16 itemInde
 }
 
 BOOL UpdateDogBathReaction(struct DogObject *dog, BOOL isDone) {
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     if (SetDogStateByTouchPoint(dog, FALSE)) {
@@ -169,7 +169,7 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
                       &dog->mEarDragPoints[earIndex]);
     }
     AddDogStat(dog, 5, 0xa);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 0;
     if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
@@ -232,12 +232,12 @@ void UpdateDogBathTouchTail(struct DogObject *dog) {
         dog->mStateValue4++;
     }
     AddDogStat(dog, 5, 0xa);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 0;
     if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        DecayDogTouchMoveLevel_inline(dog);
+        DecrementDogTouchMoveLevel_inline(dog);
     }
     if (dog->mStateValue4 > 5) {
         SetDogState(dog, DOG_STATE_BATH_WAIT_A);

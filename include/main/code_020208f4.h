@@ -460,7 +460,7 @@ struct DogObject {
     /* 0b6 */ u8 mOnceFlags;
     union {
         /* 0b7 */ u8 mWalkStopKind;
-        /* 0b7 */ s8 mWalkStopKindS;
+        /* 0b7 */ s8 mWalkStopKindSigned;
     };
     /* 0b8 */ u8 mSleepEventCount;
     /* 0b9 */ s8 mCursorKind;
@@ -1271,7 +1271,7 @@ void SetDogWideCollisionPriority0(struct DogObject *dog);
 void SetDogCollision180Priority0(struct DogObject *dog);
 void SetDogWideCollisionPriority3(struct DogObject *dog);
 void SetDogWideCollisionPriority2(struct DogObject *dog);
-void func_020254dc(struct DogObject *dog);
+void PairSetDogWideCollisionPriority2(struct DogObject *dog);
 void SetDogCollision100Priority3(struct DogObject *dog);
 void SetDogCollision66Priority1(struct DogObject *dog);
 void AgilitySetDogCollision100Priority1(struct DogObject *dog);
@@ -1640,7 +1640,7 @@ static inline s32 TryStartDogStepPlay_inline(struct DogObject *dog) {
     }
 }
 
-static inline u16 PickNewDogRandom_inline(s32 *seed, s32 limit) {
+static inline u16 PickSeededRandom_inline(s32 *seed, s32 limit) {
     s32 next;
 
     next = *seed * 0x10dcd + 1;

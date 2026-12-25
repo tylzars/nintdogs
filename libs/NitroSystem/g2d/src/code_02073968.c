@@ -7,7 +7,7 @@ void NNS_G2dUnpackBGNCG(struct NNSG2dCharacterData *data) {
 BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct NNSG2dCharacterData **data) {
     struct TaggedPart *block;
 
-    block = (struct TaggedPart *) FindPartByTag(file, GRAPHICS_BLOCK_CHAR);
+    block = (struct TaggedPart *) FindPartByTag(file, BLOCK_TAG_CHAR);
     if (!block) {
         *data = NULL;
         return FALSE;

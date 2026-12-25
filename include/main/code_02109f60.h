@@ -11,7 +11,7 @@ struct DigitalClock {
     /* 80 */ struct NumberDisplay mMinuteNumber;
 };
 
-extern struct PanelHandlers gDigitalClockFuncs;
+extern struct PanelHandlers gDigitalClockPanelHandlers;
 extern u16 gDigitalClockPal1Cells[];
 extern u16 gDigitalClockPal0Cells[];
 

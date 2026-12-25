@@ -153,7 +153,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
     s16 leaveX;
     s32 minOffsetX;
     s32 allArrived;
-    s32 blendFrames;
+    s32 scaledBlendLevel;
     s32 scrollTravel;
     s32 pickedRow;
 
@@ -296,8 +296,8 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
             }
             return;
         case FRIEND_LIST_STATE_LEAVE:
-            blendFrames = 0x10 - scene->mStateFrames << 4;
-            scene->mBgBlendLevel = blendFrames / 0x10;
+            scaledBlendLevel = 0x10 - scene->mStateFrames << 4;
+            scene->mBgBlendLevel = scaledBlendLevel / 0x10;
             scrollTravel = scene->mStateFrames * 0x60;
             scene->mBgScrollY = -0x20 - scrollTravel / 0x10;
             scene->mStateFrames++;

@@ -101,7 +101,7 @@ void EnterDogMeetCall(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_CALL_ST;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     WalkSetDogTurnMotion111Decay668(dog);
-    func_020254dc(dog);
+    PairSetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogMeetWaitC(struct DogObject *dog) {
@@ -116,7 +116,7 @@ void EnterDogMeetStandToDown(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     WalkSetDogTurnMotion111Decay668(dog);
-    func_020254dc(dog);
+    PairSetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogMeetDown(struct DogObject *dog) {
@@ -124,7 +124,7 @@ void EnterDogMeetDown(struct DogObject *dog) {
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     WalkSetDogTurnMotion111Decay668(dog);
-    func_020254dc(dog);
+    PairSetDogWideCollisionPriority2(dog);
 }
 
 void EnterDogMeetSmellDog(struct DogObject *dog) {
@@ -177,7 +177,7 @@ void StartDogWalkStop(struct DogObject *dog, s32 stopKind) {
 void EndDogWalkStop(struct DogObject *dog, BOOL shouldMark) {
     s32 stopKind;
 
-    stopKind = dog->mWalkStopKindS;
+    stopKind = dog->mWalkStopKindSigned;
     switch (stopKind) {
         case WALK_STOP_OLD_MARK:
             ResumeWalkFromOldMark();
@@ -189,5 +189,5 @@ void EndDogWalkStop(struct DogObject *dog, BOOL shouldMark) {
             ResumeWalkFromRandomStop();
             break;
     }
-    dog->mWalkStopKindS = 0;
+    dog->mWalkStopKindSigned = 0;
 }

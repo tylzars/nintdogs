@@ -297,7 +297,7 @@ void InitDogCamera(struct DogCamera *camera) {
     } else {
         camera->mFieldViewPending = FALSE;
     }
-    camera->mPrevItemKind = -1;
+    camera->mPrevItemId = -1;
     switch (GetFieldCameraMode()) {
         case 0:
             startPos.x = 0;

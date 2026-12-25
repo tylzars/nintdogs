@@ -64,9 +64,9 @@
 
 // Fields of NNSG3dAnmObj.mMapData: bit 8 says there is data, bits 8 and 9 together must read VALID to blend it, the
 // low byte is its index in the animation.
-#define ANM_MAP_DATA_VALID 0x100
-#define ANM_MAP_DATA_STATE_MASK 0x300
-#define ANM_MAP_DATA_INDEX_MASK 0xff
+#define ANIM_MAP_DATA_PRESENT 0x100
+#define ANIM_MAP_DATA_STATE_MASK 0x300
+#define ANIM_MAP_DATA_INDEX_MASK 0xff
 
 typedef struct NNSG3dAnmObj NNSG3dAnmObj;
 

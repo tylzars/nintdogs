@@ -235,7 +235,7 @@ void EnterDogCallDog(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_CALL_ST;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTurnMotion180DecayCD0(dog);
-    func_020254dc(dog);
+    PairSetDogWideCollisionPriority2(dog);
     SetSettledDogTrickCandidate(dog, 0x38, 1);
 }
 

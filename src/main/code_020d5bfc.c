@@ -28,7 +28,7 @@
 #include "vram_transfer_queue.h"
 #include "main/code_020dbb00.h"
 
-static inline void UploadFieldGraphics(void) {
+static inline void UploadFieldFrame_inline(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
     void (*callback)(struct CircleWipeState *);
@@ -56,7 +56,7 @@ static inline void UploadFieldGraphics(void) {
 }
 
 void UploadFieldFrame(void) {
-    UploadFieldGraphics();
+    UploadFieldFrame_inline();
 }
 
 s32 RunField(void *args) {
@@ -70,7 +70,7 @@ s32 RunField(void *args) {
         PrepareDisplayFrame();
         UpdateField();
         FinishDisplayFrame();
-        UploadFieldGraphics();
+        UploadFieldFrame_inline();
         RecordFrameTimes();
     }
     result = modeWork->mNextActivity;
@@ -95,7 +95,7 @@ s32 RunField(void *args) {
     return result;
 }
 
-s32 GetAgLevelSoundId(void) {
+s32 GetAgLevelMusicId(void) {
     s32 soundId;
 
     soundId = -1;

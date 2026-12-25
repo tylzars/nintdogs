@@ -4,7 +4,7 @@
 #include "code_02006fd8.h"
 
 void UpdateDogToViewSpotPickGait(struct DogObject *dog) {
-    SetDogViewSpotGaitState_inline(dog);
+    SetDogToViewSpotByConditionLevel_inline(dog);
 }
 
 void UpdateDogFaceByCondition(struct DogObject *dog) {

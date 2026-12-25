@@ -9,7 +9,7 @@ struct TitleScene {
     /* 28 */ s32 mStateFrames;
 };
 
-extern struct SceneHandlers gTitleSceneDesc;
+extern struct SceneHandlers gTitleSceneHandlers;
 
 extern u16 gTitleSlideCells[];
 

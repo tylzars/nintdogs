@@ -60,7 +60,7 @@ BOOL FindEntryByPath(FSFile *file) {
     BOOL findDirectory;
     struct FSDirEntry entry;
     const u8 *path;
-    u32 separator;
+    u32 value;
     s32 nameLength;
     u32 firstChar;
     FileCommandData *result;
@@ -69,10 +69,10 @@ BOOL FindEntryByPath(FSFile *file) {
     path = file->mPath;
     TranslateCommand(file, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
     for (firstChar = *path; firstChar != 0; path += (*path != 0) ? 1 : 0, firstChar = *path) {
-        for (nameLength = 0; separator = path[nameLength], IsPathNameChar_inline(separator); nameLength++) {
+        for (nameLength = 0; value = path[nameLength], IsPathNameChar_inline(value); nameLength++) {
         }
-        if (separator != 0 || findDirectory) {
-            separator = 1;
+        if (value != 0 || findDirectory) {
+            value = 1;
         }
         if (nameLength == 0) {
             return ARCHIVE_RESULT_FAILED;
@@ -99,9 +99,9 @@ BOOL FindEntryByPath(FSFile *file) {
             if (TranslateCommand(file, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
                 return ARCHIVE_RESULT_FAILED;
             }
-        } while (separator != entry.mIsDirectory || nameLength != entry.mNameLength ||
+        } while (value != entry.mIsDirectory || nameLength != entry.mNameLength ||
                  FSi_StrNICmp(path, entry.mName, nameLength) != 0);
-        if (separator != 0) {
+        if (value != 0) {
             file->mArg = entry.mId;
             path += nameLength;
             TranslateCommand(file, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);

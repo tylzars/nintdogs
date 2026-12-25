@@ -87,7 +87,7 @@ struct DogCamera {
     /* 6c */ BOOL mIsHeld;
     /* 70 */ BOOL mFieldViewPending;
     /* 74 */ u16 mCircleAngle;
-    /* 76 */ s16 mPrevItemKind;
+    /* 76 */ s16 mPrevItemId;
 };
 
 extern s32 gCameraEditCommand;

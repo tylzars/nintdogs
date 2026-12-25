@@ -92,12 +92,12 @@ void UpdateDogBrushEarDragLeft(struct DogObject *dog) {
     AddScaledVec3(MulBrushLookOffset_inline(GetDogScale(dog), 0xa - stylusY >> 3), &cameraSide, &dog->mLookTargetPos,
                   &dog->mLookTargetPos);
     AddDogStrokeStat_inline(dog, gFieldControl);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 0;
     if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        DecayDogTouchMoveLevel_inline(dog);
+        DecrementDogTouchMoveLevel_inline(dog);
     }
     SetDogFaceForCondition2(dog);
     if (isBrushed) {
@@ -139,12 +139,12 @@ void UpdateDogBrushTail(struct DogObject *dog) {
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MAIN, 0x2f);
     }
     AddDogStrokeStat_inline(dog, gFieldControl);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 0;
     if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel = 0xc;
     } else {
-        DecayDogTouchMoveLevel_inline(dog);
+        DecrementDogTouchMoveLevel_inline(dog);
     }
     SetDogFaceForCondition2(dog);
     if (dog->mStep <= 5) {

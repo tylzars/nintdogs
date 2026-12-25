@@ -47,7 +47,7 @@ BOOL PickDogEvent14State(struct DogObject *dog) {
     return FALSE;
 }
 
-BOOL PickDogFacingHopNextAtValue1(struct DogObject *dog, struct DogObject *otherDog) {
+BOOL PickDogFacingHopNextAfterOneGesture(struct DogObject *dog, struct DogObject *otherDog) {
     switch (otherDog->mState) {
         default:
             switch (PickDogPairReaction(dog, otherDog)) {

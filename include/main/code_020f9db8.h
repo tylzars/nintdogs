@@ -45,7 +45,7 @@ struct ScriptScene {
 };
 
 extern u16 gScriptSlideObjectIds[6];
-extern struct SceneHandlers gScriptScene;
+extern struct SceneHandlers gScriptSceneHandlers;
 
 s32 GetDogShowRoundKind(void);
 s32 GetDogShowLastRoundKind(void);

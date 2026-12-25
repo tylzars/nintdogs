@@ -222,7 +222,7 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
     }
     itemIndex = gFieldControl->mItemIndex;
     item = GetDogCameraMode1Item_inline(itemIndex);
-    if (camera->mPrevItemKind != gFieldControl->mItemId) {
+    if (camera->mPrevItemId != gFieldControl->mItemId) {
         switch (GetItemCategory(gFieldControl->mItemId)) {
             case 0xb:
                 RequestItemCategory11Camera(camera);

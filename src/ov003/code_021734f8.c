@@ -951,7 +951,7 @@ void UpdateDogWatchFocusDogState(struct DogObject *dog, s32 watchMode) {
         return;
     }
     if (GetSelectedDogIndex() == -1) {
-        SetDogViewSpotGaitState_inline(dog);
+        SetDogToViewSpotByConditionLevel_inline(dog);
     } else {
         if (dog->mStateValue3 != 0) {
             return;
@@ -1024,7 +1024,7 @@ void UpdateDogFaceCameraState(struct DogObject *dog, s32 timeStep) {
     if (!canGoToViewSpot) {
         return;
     }
-    SetDogViewSpotGaitState_inline(dog);
+    SetDogToViewSpotByConditionLevel_inline(dog);
 }
 
 void UpdateDogFaceCameraWait(struct DogObject *dog) {
@@ -1105,7 +1105,7 @@ void UpdateDogFaceOrLungeState(struct DogObject *dog, s32 firstLungeFrame, s32 l
         ClearDogAction(dog);
     }
     if (isSwappedAction) {
-        SetDogViewSpotGaitState_inline(dog);
+        SetDogToViewSpotByConditionLevel_inline(dog);
     } else {
         if (IsDogDoingTrick(dog, DOG_TRICK_CALL)) {
             StartDogFocus(dog);

@@ -19,7 +19,7 @@ u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, void *ppScrD
     NNSG2dBinaryBlockHeader **ppBlock = ppScrData;
     NNSG2dBinaryBlockHeader *part;
 
-    part = FindPartByTag(pNscrFile, GRAPHICS_BLOCK_SCRN);
+    part = FindPartByTag(pNscrFile, BLOCK_TAG_SCRN);
     if (part != NULL) {
         *ppBlock = part + 1;
         return TRUE;

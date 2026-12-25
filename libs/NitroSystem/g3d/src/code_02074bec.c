@@ -10,7 +10,7 @@ BOOL NNSi_G3dAnmBlendVis(NNSG3dVisAnmResult *result, NNSG3dAnmObj *anmObj, u32 n
         u32 mapValue = anmObj->mMapData[nodeId];
 
         if (mapValue & 0x100) {
-            anmObj->mFuncAnm(&visResult, anmObj, mapValue & ANM_MAP_DATA_INDEX_MASK);
+            anmObj->mFuncAnm(&visResult, anmObj, mapValue & ANIM_MAP_DATA_INDEX_MASK);
             result->mIsVisible |= visResult.mIsVisible;
             blended = TRUE;
         }

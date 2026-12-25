@@ -206,7 +206,7 @@ void UpdateLead(struct LeadObject *lead) {
                 lead->mSegmentLength = maxSegmentLength;
             }
         }
-        lead->mSlackLength = lead->mSegmentLength * 9;
+        lead->mChainLength = lead->mSegmentLength * 9;
         GetDogHeadPos(dog, &bodyPoints[0]);
         GetDogChestPos(dog, &bodyPoints[1]);
         GetDogWaistOffsetPos(dog, &bodyPoints[2]);

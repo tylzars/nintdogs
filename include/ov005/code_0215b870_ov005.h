@@ -28,11 +28,11 @@ static inline BOOL IsShowerItemAtIndex_inline(s32 itemIndex) {
     return IsShowerItem_inline(GetItemOrNull_inline2(itemIndex));
 }
 
-static inline BOOL IsSpongeInUseAtIndex_inline(s32 itemIndex) {
+static inline BOOL IsSpongeItemInUseAtIndex_inline(s32 itemIndex) {
     return IsSpongeItemInUse_inline(GetItemOrNull_inline2(itemIndex));
 }
 
-static inline void CountDogNoTouchFrames_inline(struct DogObject *dog) {
+static inline void UpdateDogNoTouchFrames_inline(struct DogObject *dog) {
     if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
@@ -55,7 +55,7 @@ static inline s32 SumStylusMove_inline(struct FieldControl *control) {
     return moveX + moveY;
 }
 
-static inline void DecayDogTouchMoveLevel_inline(struct DogObject *dog) {
+static inline void DecrementDogTouchMoveLevel_inline(struct DogObject *dog) {
     s32 level;
 
     level = dog->mCounters.mTouchMoveLevel;

@@ -84,7 +84,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
             }
         }
     }
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     scaleSquared = GetDogScaleSquared_inline(dog);
     if (!IsTouchHeldNear(gDogFieldControl, point, MUL_FIXED12_ROUNDED(scaleSquared, radiusScale))) {
         dog->mCounters.mOffPointFrames++;
@@ -94,7 +94,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
     if (SumStylusMove_inline(gFieldControl) > 2) {
         dog->mCounters.mTouchMoveLevel++;
     } else {
-        DecayDogTouchMoveLevel_inline(dog);
+        DecrementDogTouchMoveLevel_inline(dog);
     }
     level = dog->mCounters.mTouchMoveLevel;
     if (level > 0x3c) {
@@ -128,7 +128,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
         return;
     }
     itemIndex = gFieldControl->mItemIndex;
-    if (!IsSpongeInUseAtIndex_inline(itemIndex) && !IsShowerItemAtIndex_inline(itemIndex)) {
+    if (!IsSpongeItemInUseAtIndex_inline(itemIndex) && !IsShowerItemAtIndex_inline(itemIndex)) {
         return;
     }
     if (dog->mConditionKind != 2) {
@@ -184,7 +184,7 @@ void UpdateDogBathTouchChest(struct DogObject *dog) {
     }
     SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
-    if (IsSpongeInUseAtIndex_inline(gFieldControl->mItemIndex) && dog->mStateFrames > 0x64) {
+    if (IsSpongeItemInUseAtIndex_inline(gFieldControl->mItemIndex) && dog->mStateFrames > 0x64) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:
@@ -224,7 +224,7 @@ void UpdateDogBathTouchWaist(struct DogObject *dog) {
     }
     SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                    NNS_G3dGlb.mCameraMtx.mRows[2].z);
-    if (IsSpongeInUseAtIndex_inline(gFieldControl->mItemIndex) && dog->mStateFrames > 0x64) {
+    if (IsSpongeItemInUseAtIndex_inline(gFieldControl->mItemIndex) && dog->mStateFrames > 0x64) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:

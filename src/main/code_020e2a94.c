@@ -120,13 +120,13 @@ void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
             entrant->mScore = PickAgilityRivalScore(&seed, compeClass, rank);
             switch (rank) {
                 case 1:
-                    entrant->mTime = -(s16) (PickNewDogRandom_inline(&seed, 0x12d) + 0x258);
+                    entrant->mTime = -(s16) (PickSeededRandom_inline(&seed, 0x12d) + 0x258);
                     break;
                 case 2:
-                    entrant->mTime = -(s16) (PickNewDogRandom_inline(&seed, 0x12c) + 0x12c);
+                    entrant->mTime = -(s16) (PickSeededRandom_inline(&seed, 0x12c) + 0x12c);
                     break;
                 case 3:
-                    entrant->mTime = -(s16) PickNewDogRandom_inline(&seed, 0x12c);
+                    entrant->mTime = -(s16) PickSeededRandom_inline(&seed, 0x12c);
                     break;
             }
             entrant->mTimeOverLimit = entrant->mTime;

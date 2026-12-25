@@ -2,9 +2,9 @@
 #include "registers.h"
 #include "main/code_020ee564.h"
 
-struct PanelHandlers gDigitalClockFuncs = {InitDigitalClock,          AdvanceDigitalClock,     NopDigitalClockSetupMain,
-                                           AdvanceDigitalClockMain,   SetupDigitalClockOpen,   AdvanceDigitalClockOpen,
-                                           NopDigitalClockSetupClose, AdvanceDigitalClockClose};
+struct PanelHandlers gDigitalClockPanelHandlers = {
+    InitDigitalClock,      AdvanceDigitalClock,     NopDigitalClockSetupMain,  AdvanceDigitalClockMain,
+    SetupDigitalClockOpen, AdvanceDigitalClockOpen, NopDigitalClockSetupClose, AdvanceDigitalClockClose};
 
 u16 gDigitalClockPal1Cells[4] = {0, 1, 0xffff, 0};
 u16 gDigitalClockPal0Cells[12] = {0xf, 0xe, 0x15, 0x10, 0x12, 0x11, 0x13, 0x14, 0x16, 0x17, 0xffff, 0};

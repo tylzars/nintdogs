@@ -21,7 +21,7 @@ void UpdateDogBrushCounters(struct DogObject *dog, Vec3 *point, s32 radiusScale,
     Vec3 lineEnd;
     Vec3 cameraFront;
 
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames++;
     control = gFieldControl;
     itemIndex = control->mItemIndex;
@@ -132,7 +132,7 @@ BOOL UpdateDogBrushFace(struct DogObject *dog, s32 anim3Range, s32 pickRange, s3
 
 void UpdateDogBrushSitA(struct DogObject *dog) {
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
@@ -149,7 +149,7 @@ void UpdateDogBrushSitA(struct DogObject *dog) {
 
 void UpdateDogBrushSitLeftB(struct DogObject *dog) {
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
@@ -166,7 +166,7 @@ void UpdateDogBrushSitLeftB(struct DogObject *dog) {
 
 void UpdateDogBrushSitRightB(struct DogObject *dog) {
     GetTouchTargetPos(gDogFieldControl, &dog->mLookTargetPos);
-    CountDogNoTouchFrames_inline(dog);
+    UpdateDogNoTouchFrames_inline(dog);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;

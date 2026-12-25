@@ -3,7 +3,7 @@
 #include "main/code_020dbb00.h"
 #include "ov003/code_02172200.h"
 
-BOOL SetDogStateByConditionKind(struct DogObject *dog) {
+BOOL SetDogToViewSpotByConditionLevel(struct DogObject *dog) {
     s32 level;
 
     level = GetDogConditionLevel(dog);

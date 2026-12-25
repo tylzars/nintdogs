@@ -133,7 +133,7 @@ BOOL PowerOnWireless(void (*callback)(), void *error) {
     return StartWirelessRequest("WM_PowerOn", WM_PowerOn, callback, error);
 }
 
-static inline BOOL SetWirelessIdle_inline(u16 resultCode) {
+static inline BOOL TrySetWirelessIdle_inline(u16 resultCode) {
     if (resultCode == 0) {
         gWirelessBusy = FALSE;
         gWirelessState = WIRELESS_STATE_IDLE;
@@ -143,7 +143,7 @@ static inline BOOL SetWirelessIdle_inline(u16 resultCode) {
 }
 
 BOOL FinishWirelessPowerOn(WirelessMessage *result) {
-    if (SetWirelessIdle_inline(result->mResultCode)) {
+    if (TrySetWirelessIdle_inline(result->mResultCode)) {
         if (gWirelessAllowedChannels == 0) {
             gWirelessAllowedChannels = WM_GetAllowedChannel();
         }
@@ -184,7 +184,7 @@ BOOL InitWirelessAndPowerOn(void (*callback)(), u16 dmaNo, u16 *error) {
 }
 
 BOOL FinishWirelessInitAndPowerOn(WirelessMessage *result) {
-    if (SetWirelessIdle_inline(result->mResultCode)) {
+    if (TrySetWirelessIdle_inline(result->mResultCode)) {
         if (gWirelessAllowedChannels == 0) {
             gWirelessAllowedChannels = WM_GetAllowedChannel();
         }

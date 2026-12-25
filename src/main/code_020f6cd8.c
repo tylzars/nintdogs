@@ -79,7 +79,7 @@ u16 *GetTrickNameText(s32 trickBit) {
 }
 
 // TRUE for place 1 when first place is tied: the second of the two tied entries.
-static inline BOOL IsTiedPlace_inline(s32 place) {
+static inline BOOL IsSecondTiedForFirst_inline(s32 place) {
     if (gFieldWork->mCompeArgs->mTiedForFirst && place == 1) {
         return TRUE;
     }
@@ -112,7 +112,7 @@ void *GetCompeScoreText(s32 place) {
                     points = 0;
                 }
             } else {
-                discSameIndex = IsTiedPlace_inline(place);
+                discSameIndex = IsSecondTiedForFirst_inline(place);
                 points = FindCompeEntrant(place, discSameIndex)->mScore;
             }
             FormatDecimal(points, gScriptScoreText);
@@ -126,7 +126,7 @@ void *GetCompeScoreText(s32 place) {
                     score = 0;
                 }
             } else {
-                agilitySameIndex = IsTiedPlace_inline(place);
+                agilitySameIndex = IsSecondTiedForFirst_inline(place);
                 entrant = FindCompeEntrant(place, agilitySameIndex);
                 scaledFrames = (s16) entrant->mTimeOverLimit * (s16) 0x64;
                 timeHundredths = scaledFrames / 0x3c;
@@ -147,7 +147,7 @@ void *GetCompeScoreText(s32 place) {
                     showPoints = 0;
                 }
             } else {
-                showSameIndex = IsTiedPlace_inline(place);
+                showSameIndex = IsSecondTiedForFirst_inline(place);
                 showPoints = FindCompeEntrant(place, showSameIndex)->mScore;
             }
             FormatDecimalWithPoint(showPoints, gScriptScoreText, 2);
@@ -271,7 +271,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetOwnerName();
             }
-            isSecondTied = IsTiedPlace_inline(entry);
+            isSecondTied = IsSecondTiedForFirst_inline(entry);
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isSecondTied)->mNpcDogIndex].mNameMessageId,
@@ -280,7 +280,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetDogName(gFieldSetup->mDogIndex);
             }
-            isSecondTied = IsTiedPlace_inline(entry);
+            isSecondTied = IsSecondTiedForFirst_inline(entry);
             return GetMessageTextById(
                 gMessageFiles->mMessages[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isSecondTied)->mNpcDogIndex].mNameMessageId,
@@ -289,7 +289,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 return GetBreedName(GetDogBreedBySlot(gFieldSetup->mDogIndex));
             }
-            isSecondTied = IsTiedPlace_inline(entry);
+            isSecondTied = IsSecondTiedForFirst_inline(entry);
             return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isSecondTied)->mNpcDogIndex].mBreed);
         case SCRIPT_TAG_SEX_WORD:
             return GetDogSexWord(GetDogSexBySlot(gFieldSetup->mDogIndex), entry);
@@ -327,7 +327,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 hundredths = (s16) value * 0x64 / 0x3c;
                 FormatDecimalWithPoint(hundredths, gScriptTimeText, 2);
             } else {
-                isSecondTied = IsTiedPlace_inline(entry);
+                isSecondTied = IsSecondTiedForFirst_inline(entry);
                 FormatDecimalWithPoint(FindCompeEntrant(entry, isSecondTied)->mTime * 0x64 / 0x3c, gScriptTimeText, 2);
             }
             return gScriptTimeText;

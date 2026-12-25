@@ -125,7 +125,7 @@ void StartAgilityRun(void) {
 
     RequestFieldState(gFieldControl, FIELD_STATE_AGILITY_RUN);
     StartFieldLeave(gFieldControl, FIELD_LEAVE_NONE);
-    musicId = GetAgLevelSoundId();
+    musicId = GetAgLevelMusicId();
     if (musicId >= 0) {
         PlayMusicEx(musicId, 0x7f, 0);
     }

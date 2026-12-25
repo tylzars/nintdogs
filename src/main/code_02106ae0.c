@@ -32,7 +32,7 @@ void QueueHomeClockImages(void) {
     }
     clock3d = &gConsole->mClock3d;
     paletteData = LoadNclrData(clock3d->mPalette);
-    if (IsClockStyleA()) {
+    if (IsClockAnalog()) {
         palette0 = GetCellPalette(2, 0x10);
         palette1 = GetCellPalette(2, 0x11);
         palette2 = GetCellPalette(2, 0x12);

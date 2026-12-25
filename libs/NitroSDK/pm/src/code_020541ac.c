@@ -5,18 +5,18 @@
 BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 extraChoices;
-    BOOL isSecondPointStepped;
+    BOOL isSmellingTail;
 
     otherState = otherDog->mState;
     switch (otherState) {
         default:
             extraChoices = 0;
             if (dog->mState == DOG_STATE_APPROACH_DOG_SECOND_POINT && dog->mStep != 0) {
-                isSecondPointStepped = TRUE;
+                isSmellingTail = TRUE;
             } else {
-                isSecondPointStepped = FALSE;
+                isSmellingTail = FALSE;
             }
-            if (isSecondPointStepped && otherState == DOG_STATE_APPROACHED_WAIT) {
+            if (isSmellingTail && otherState == DOG_STATE_APPROACHED_WAIT) {
                 extraChoices = 5;
             }
             switch (PickDogPairReaction(dog, otherDog)) {

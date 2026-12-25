@@ -185,7 +185,7 @@ void UpdateEmissionColor(void) {
     BlendColors(&fromColor.mRed, &destColor.mRed, &gEmissionColor.mRed, weight);
 }
 
-static inline s32 GetLightColorIndex(s32 lightId) {
+static inline s32 GetLightIndex(s32 lightId) {
     if (lightId == 0) {
         return 0;
     }
@@ -213,7 +213,7 @@ void UpdateTimeOfDayLight(struct LightNode *light) {
         UpdateTimeOfDay();
     }
     lightId = light->mLightId;
-    lightIndex = GetLightColorIndex(lightId);
+    lightIndex = GetLightIndex(lightId);
     light->mColor = ComputeLightColor(lightSet, lightIndex);
     light->mDirX = gLightVectorSets[lightSet].mVectors[lightIndex].mX;
     light->mDirY = gLightVectorSets[lightSet].mVectors[lightIndex].mY;
@@ -242,7 +242,7 @@ struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
         gPrevTimeOfDay = 4;
         UpdateTimeOfDay();
     }
-    lightIndex = GetLightColorIndex(light->mLightId);
+    lightIndex = GetLightIndex(light->mLightId);
     light->mColor = ComputeLightColor(lightSet, lightIndex);
     light->mDirX = gLightVectorSets[lightSet].mVectors[lightIndex].mX;
     light->mDirY = gLightVectorSets[lightSet].mVectors[lightIndex].mY;

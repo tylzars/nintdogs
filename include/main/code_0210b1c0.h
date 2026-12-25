@@ -7,7 +7,7 @@ struct CountText {
     /* 4 */ s32 mOpenFrames;
 };
 
-extern struct PanelHandlers gCountTextFuncs;
+extern struct PanelHandlers gSlidingCountTextPanelHandlers;
 
 void BlendMtxRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 ratio);
 void InitCountText(struct CountText *text);

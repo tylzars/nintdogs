@@ -19,5 +19,5 @@ struct Clock3d {
 
 extern struct ClockStyle gClockStyles[];
 
-BOOL IsClockStyleA(void);
+BOOL IsClockAnalog(void);
 BOOL LoadClockFiles(struct Clock3d *clock, NNSFndHeapHandle heap, s32 newStyle);
