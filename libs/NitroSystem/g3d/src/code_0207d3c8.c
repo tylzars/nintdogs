@@ -3,7 +3,7 @@
 #include "code_0207d42c.h"
 #include "heap_expanded_allocator.h"
 
-void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), struct HeapGroupSize *a2) {
+void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), void *a2) {
     NNSiFndExpHeapMBlockHead *v1;
     NNSiFndExpHeapMBlockHead *v2;
 

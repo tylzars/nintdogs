@@ -286,7 +286,7 @@ void UpdatePianoState(struct ItemObject *item) {
     s32 state;
     struct PianoWork *work;
     s32 cellSize;
-    struct PianoScreenData *screenData;
+    struct ScreenMapData *screenData;
     struct NNSG2dCharacterData *bgChars;
 
     state = item->mStatus.mState;
@@ -300,7 +300,7 @@ void UpdatePianoState(struct ItemObject *item) {
             cellSize = GetLayoutObjDataSize(work->mCells);
             NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(work->mCells), cellSize);
             screenData = work->mBgScreenMap;
-            NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, screenData->mSize);
+            NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, screenData->mDataSize);
             bgChars = work->mBgChars;
             NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mRawData, bgChars->mSzByte);
             NNS_GfdRegisterNewVramTransferTask(0x1e, 0, work->mPalette->mRawData, 0x1c0);

@@ -487,10 +487,10 @@ void InitBootScreen(s32 *result) {
     NNS_G2dGetUnpackedScreenData(subScreenFile, &gBootScreen->mSubScreenMap);
     InitDisplayFromSettings(display);
     GX_LoadBG2Char(gBootScreen->mMainChars->mRawData, 0, 0x8000);
-    GX_LoadBG2Scr(&gBootScreen->mMainScreenMap->mData, 0, 0x800);
+    GX_LoadBG2Scr(gBootScreen->mMainScreenMap->mData, 0, 0x800);
     GX_LoadBGPltt(gBootScreen->mMainPalette->mRawData, 0, 0x40);
     GXS_LoadBG2Char(gBootScreen->mSubChars->mRawData, 0, 0x8000);
-    GXS_LoadBG2Scr(&gBootScreen->mSubScreenMap->mData, 0, 0x800);
+    GXS_LoadBG2Scr(gBootScreen->mSubScreenMap->mData, 0, 0x800);
     GXS_LoadBGPltt(gBootScreen->mSubPalette->mRawData, 0, 0x1c0);
     UploadMessageWindow();
     WaitIrqAndTurnOnDisplays();

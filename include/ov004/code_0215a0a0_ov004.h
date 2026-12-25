@@ -4,6 +4,7 @@
 #include "main/code_02102570.h"
 #include "main/data_02131b24.h"
 #include "graphic_resource_unpack.h"
+#include "screen_data_unpack.h"
 
 struct WalkNpcLevels {
     /* 0 */ s32 mLevels[8];
@@ -138,11 +139,11 @@ struct WalkMap {
     /* 33fc */ NNSG2dPaletteData *mObjPalette;
     /* 3400 */ struct NNSG2dCharacterData *mChars;
     /* 3404 */ NNSG2dPaletteData *mPalette;
-    /* 3408 */ struct Unkov004_0216e3c0D *mBlockScreenMap0;
-    /* 340c */ struct Unkov004_0216e3c0D *mBlockScreenMap1;
-    /* 3410 */ struct Unkov004_0216e3c0D *mBlockScreenMap2;
-    /* 3414 */ struct Unkov004_0216e3c0D *mBlockScreenMap3;
-    /* 3418 */ struct Unkov004_0216e3c0D *mMarkScreenMap;
+    /* 3408 */ struct ScreenMapData *mBlockScreenMap0;
+    /* 340c */ struct ScreenMapData *mBlockScreenMap1;
+    /* 3410 */ struct ScreenMapData *mBlockScreenMap2;
+    /* 3414 */ struct ScreenMapData *mBlockScreenMap3;
+    /* 3418 */ struct ScreenMapData *mMarkScreenMap;
     /* 341c */ struct CellState mCellStates[42];
     /* 36bc */ void *mHeap;
     /* 36c0 */ s32 mRandomSeed;

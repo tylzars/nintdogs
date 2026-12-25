@@ -21,11 +21,6 @@ struct ImageObj {
     /* a */ u16 mUnitCount;
 };
 
-struct ListScroll {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ u16 mScroll;
-};
-
 struct ArchiveSlot {
     /* 0 */ s32 mId;
     /* 4 */ s32 mFileSize;

@@ -5,7 +5,7 @@
 
 struct ItemScrollTable {
     /* 0 */ s32 mUnk_00;
-    /* 4 */ u16 mScrollByKind[2];
+    /* 4 */ u16 mScrollByKind[6];
 };
 
 struct ItemListSceneRequest {

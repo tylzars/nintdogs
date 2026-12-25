@@ -9,8 +9,7 @@ struct BgTextBoxData {
     /* 004 */ u16 *mScreenMap;
     /* 008 */ u16 mMapX;
     /* 00a */ u16 mMapY;
-    /* 00c */ s32 mCanvas;
-    /* 010 */ u8 pad_10[0xc];
+    /* 00c */ struct TextCanvas mCanvas;
     /* 01c */ u16 mTileStart;
     /* 01e */ u16 mPalette;
     /* 020 */ s32 mBgUploadPending;

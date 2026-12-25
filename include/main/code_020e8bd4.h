@@ -7,11 +7,6 @@ struct FieldModeWork;
 struct DogSaveData;
 struct ItemKey;
 
-struct Unkov004_0216e3c0D {
-    /* 0 */ s32 pad_00[3];
-    /* c */ u16 mData[1];
-};
-
 void UpdateNewItemStep(struct FieldControl *control);
 void UpdateNewItemFieldState(struct FieldControl *control);
 u16 *GetVoiceMessageInsert(s32 tag, s32 a1);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "main/code_020ff1b4.h"
+#include "main/code_020f0254.h"
 #include "main/data_021479ec.h"
 #include "code_0209fc40.h"
 
@@ -32,12 +33,13 @@ struct AccessoryListScene {
     /* 0094 */ struct ItemEntry mItems[70];
     /* 0954 */ s16 mWornItemIds[3];
     /* 095a */ s16 mOtherWornItemIds[3];
-    /* 0960 */ s16 mStartWornItemIds[2396];
+    /* 0960 */ s16 mStartWornItemIds[3];
+    /* 0966 */ u8 pad_966[0x12b2];
     /* 1c18 */ s16 mTouchX;
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0x50];
-    /* 1c6c */ struct ListScroll mSavedScroll;
-    /* 1c7a */ u8 pad_1c7a[0x6];
+    /* 1c6c */ struct ItemScrollTable mSavedScroll;
+    /* 1c7c */ u8 pad_1c7c[0x4];
     /* 1c80 */ s16 mFocusItemId;
 };
 

@@ -50,7 +50,7 @@ void PrintTextBoxFixedPitchAt(s32 layer, struct LabelLayout *labelLayout, s32 bo
 void PrintBgTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxIndex, s32 labelIndex, void *text) {
     struct TextBox *box;
     s32 labelFlags;
-    void *canvas;
+    struct TextCanvas *canvas;
     struct LayoutLabel *label;
     s32 spaceX;
     s32 spaceY;

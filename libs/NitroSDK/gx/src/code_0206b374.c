@@ -5,7 +5,7 @@
 #include "code_0206cbc4.h"
 #include "code_02068744.h"
 
-void GXS_LoadBG2Scr(struct Unk020d467c *src, s32 offset, u32 size) {
+void GXS_LoadBG2Scr(void *src, s32 offset, u32 size) {
     u8 *v1;
     s32 v2;
 

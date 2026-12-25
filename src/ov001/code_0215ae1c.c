@@ -251,8 +251,8 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     NNS_G2dGetUnpackedScreenData(textScreenFile, &textScreen);
     objSize = GetLayoutObjDataSize(gTrainingBook->mImages);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gTrainingBook->mImages), objSize);
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, bgScreen->mData.mUnk_00, bgScreen->mDataSize);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, textScreen->mData.mUnk_00, textScreen->mDataSize);
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, bgScreen->mData, bgScreen->mDataSize);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, textScreen->mData, textScreen->mDataSize);
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, bgChars->mRawData, bgChars->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, objPalette->mRawData, 0x1c0);
     NNS_GfdRegisterNewVramTransferTask(0x1f, 0, bgPalette->mRawData, 0x1c0);

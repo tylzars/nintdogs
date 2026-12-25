@@ -22,15 +22,9 @@ struct PianoWork {
     /* 028 */ NNSG2dPaletteData *mPalette;
     /* 02c */ struct NNSG2dCharacterData *mBgChars;
     /* 030 */ NNSG2dPaletteData *mBgPalette;
-    /* 034 */ struct PianoScreenData *mBgScreenMap;
+    /* 034 */ struct ScreenMapData *mBgScreenMap;
     /* 038 */ struct CellState mCellStates[40];
     /* 2b8 */ s32 mDisplaySetupPending;
-};
-
-struct PianoScreenData {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mSize;
-    /* c */ u8 mData[0x4];
 };
 
 void InitPianoItem(struct ItemObject *item, s32 *heap);

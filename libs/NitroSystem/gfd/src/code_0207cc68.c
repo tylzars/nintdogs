@@ -161,7 +161,7 @@ void DoTransfer2dBG1ScrSub(void *pSrc, s32 offset, s32 szByte) {
     GXS_LoadBG1Scr(pSrc, offset, szByte);
 }
 
-void DoTransfer2dBG2ScrSub(struct Unk020d467c *pSrc, s32 offset, s32 szByte) {
+void DoTransfer2dBG2ScrSub(void *pSrc, s32 offset, s32 szByte) {
     GXS_LoadBG2Scr(pSrc, offset, szByte);
 }
 
@@ -169,7 +169,7 @@ void DoTransfer2dBG3ScrSub(void *pSrc, s32 offset, s32 szByte) {
     GXS_LoadBG3Scr(pSrc, offset, szByte);
 }
 
-void DoTransfer2dBG2BmpSub(struct Unk020d467c *pSrc, s32 offset, s32 szByte) {
+void DoTransfer2dBG2BmpSub(void *pSrc, s32 offset, s32 szByte) {
     GXS_LoadBG2Scr(pSrc, offset, szByte);
 }
 

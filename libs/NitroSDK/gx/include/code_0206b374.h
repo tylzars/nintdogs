@@ -2,11 +2,7 @@
 
 #include "types.h"
 
-struct Unk020d467c {
-    /* 0 */ u8 mUnk_00[0x2];
-};
-
-void GXS_LoadBG2Scr(struct Unk020d467c *src, s32 offset, u32 size);
+void GXS_LoadBG2Scr(void *src, s32 offset, u32 size);
 void GX_LoadBG3Scr(void *src, s32 offset, u32 size);
 void GXS_LoadBG3Scr(void *src, s32 offset, u32 size);
 void GX_LoadBG0Char(void *src, s32 offset, u32 size);

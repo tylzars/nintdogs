@@ -189,9 +189,9 @@ void OpenRecordPlayer(struct ItemObject *item) {
     RequestItemDrag(item);
     dataSize = GetLayoutObjDataSize(player->mImages);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(player->mImages), dataSize);
-    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, &player->mScreenMap->mData, 0x400);
-    NNS_GfdRegisterNewVramTransferTask(0x1b, 0, &player->mBarScreenMap->mData, 0x400);
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &player->mBaseScreenMap->mData, 0x800);
+    NNS_GfdRegisterNewVramTransferTask(0x1a, 0, player->mScreenMap->mData, 0x400);
+    NNS_GfdRegisterNewVramTransferTask(0x1b, 0, player->mBarScreenMap->mData, 0x400);
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, player->mBaseScreenMap->mData, 0x800);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, player->mChars->mRawData, 0x2000);
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, player->mBaseChars->mRawData, 0x4000);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, player->mObjPalette->mRawData, 0x1c0);

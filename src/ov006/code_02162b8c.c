@@ -303,7 +303,7 @@ void func_ov006_02162ef8(void) {
     v1 = GetLayoutObjDataSize(gAgiMap->mObjCellData);
     NNS_GfdRegisterNewVramTransferTask(0x23, 0, GetLayoutObjData(gAgiMap->mObjCellData), v1);
     v2 = gAgiMap->mBgScreenMap;
-    NNS_GfdRegisterNewVramTransferTask(0x19, 0, &v2->mData, v2->mDataSize);
+    NNS_GfdRegisterNewVramTransferTask(0x19, 0, v2->mData, v2->mDataSize);
     v3 = gAgiMap->mBgChars;
     NNS_GfdRegisterNewVramTransferTask(0x15, 0, v3->mRawData, v3->mSzByte);
     NNS_GfdRegisterNewVramTransferTask(0x1e, 0, gAgiMap->mObjPalette->mRawData, 0x1c0);

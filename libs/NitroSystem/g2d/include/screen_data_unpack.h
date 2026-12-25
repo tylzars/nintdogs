@@ -22,7 +22,7 @@ typedef struct NNSG2dBinaryBlockHeader {
 struct ScreenMapData {
     /* 0 */ u8 pad_00[0x8];
     /* 8 */ s32 mDataSize;
-    /* c */ struct Unk020d467c mData;
+    /* c */ u16 mData[1];
 };
 
 struct Unk0209b160B {

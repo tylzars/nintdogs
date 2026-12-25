@@ -156,7 +156,7 @@ void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
     font = gFont;
     SetFallbackChar(font, 0xe011);
-    DrawChar(font, (struct TextCanvas *) &box->mData.mCanvas, posX, posY, code, color);
+    DrawChar(font, &box->mData.mCanvas, posX, posY, code, color);
     box->mData.mBgUploadPending = 1;
 }
 
@@ -225,7 +225,7 @@ void InitBgTextBoxMap(s32 layer, struct TextBox *box) {
         }
     }
     box->mChars = (u8 *) GetBgTextBoxChars(gTextBoxPool, parts);
-    InitTextCanvas((struct TextCanvas *) &parts->mCanvas, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
+    InitTextCanvas(&parts->mCanvas, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
     parts->mBgUploadPending = 1;
 }
 

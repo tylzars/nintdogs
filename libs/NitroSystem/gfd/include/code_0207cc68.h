@@ -2,8 +2,6 @@
 
 #include "code_0207cf7c.h"
 
-struct Unk020d467c;
-
 extern void (*const gTransferFunctions[])();
 
 void DoTransfer3dTex(void *pSrc, s32 offset, s32 szByte);
@@ -32,9 +30,9 @@ void DoTransfer2dBG2CharSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dBG3CharSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dBG0ScrSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dBG1ScrSub(void *pSrc, s32 offset, s32 szByte);
-void DoTransfer2dBG2ScrSub(struct Unk020d467c *pSrc, s32 offset, s32 szByte);
+void DoTransfer2dBG2ScrSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dBG3ScrSub(void *pSrc, s32 offset, s32 szByte);
-void DoTransfer2dBG2BmpSub(struct Unk020d467c *pSrc, s32 offset, s32 szByte);
+void DoTransfer2dBG2BmpSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dBG3BmpSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dObjPlttSub(void *pSrc, s32 offset, s32 szByte);
 void DoTransfer2dBGPlttSub(void *pSrc, s32 offset, s32 szByte);

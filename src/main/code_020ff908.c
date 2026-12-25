@@ -33,7 +33,7 @@ struct SceneHandlers gAccessoryListSceneHandlers = {0,
 // Loads the accessory list and records what each dog wears
 void InitAccessoryListScene(struct AccessoryListScene *list) {
     s16 *focusItemId;
-    struct ListScroll *savedScroll;
+    struct ItemScrollTable *savedScroll;
     NNSG2dBinaryFileHeader *rects;
     void *cellLayout;
     NNSG2dBinaryFileHeader *labelLayout;
@@ -156,14 +156,14 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     SetCellVisible(2, 0x29, 0);
     focusId = *focusItemId;
     if (focusId != -1 && (focusIndex = FindItemIndexById(list->mItems, list->mItemCount, focusId)) >= 0) {
-        savedScroll->mScroll = focusIndex;
+        savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = focusIndex;
     }
     {
         struct ListRowCells rowCells = {{7, 0, 0x13, 0xc, 0x19, 0x1e, 0x23, 0x2b, 0x30, 0x35, 0x3a, 0x3f, 0x44}};
         struct ScrollBarLayout area = {0x49, 0, 0x4c, 0x8a};
 
         InitScrollList(&list->mList, SetupAccessoryRow, &area, rowCells.mCells, 0xd, 5, 0x30, list->mItemCount,
-                       (s16) savedScroll->mScroll);
+                       (s16) savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY]);
     }
     SetCellOffset(2, 0x18, -0xff, 0);
     SetCellOffset(2, 0x52, -0xff, 0);
@@ -195,7 +195,7 @@ const u16 gDogIconCells[4] = {0x44, 0x3f, 0x3a, 0};
 // Steps the accessory list: touches, the detail view and going back
 void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
     s32 state;
-    struct ListScroll *savedScroll;
+    struct ItemScrollTable *savedScroll;
     struct Console *console;
     s32 rect;
     s32 buttonRow;
@@ -301,7 +301,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 SetCellOffset(2, (u16) (buttonRowCell + gWornMarkCells[list->mButtonDog]), 1, 1);
                 list->mState = ACCESSORY_STATE_PRESSED;
                 SetKeepTouchEnabled(0);
-                savedScroll->mScroll = list->mList.mScroll;
+                savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = list->mList.mScroll;
                 return;
             }
             iconRow = list->mIconRow;
@@ -315,7 +315,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             iconRowCell = GetScrollListRowSlot(&list->mList, list->mIconRow);
             PlayCommonSound(0x18);
             SetCellImage(2, iconRowCell + 0xc, GetCellImage(2, 0x11));
-            savedScroll->mScroll = list->mList.mScroll;
+            savedScroll->mScrollByKind[ITEM_CATEGORY_ACCESSORY] = list->mList.mScroll;
             list->mState = ACCESSORY_STATE_PRESSED;
             SetKeepTouchEnabled(0);
             return;
