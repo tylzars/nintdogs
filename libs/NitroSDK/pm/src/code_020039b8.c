@@ -4,11 +4,11 @@
 #include "code_02002e40.h"
 #include "code_02006fd8.h"
 #include "code_020075e4.h"
-#include "code_02068744.h"
+#include "graphics_init_and_modes.h"
 #include "registers.h"
-#include "code_0207eb80.h"
-#include "code_0206a91c.h"
-#include "tick_counter_and_alarm_init.h"
+#include "interrupt_wait_handlers.h"
+#include "geometry_engine_reset.h"
+#include "tick_counter_timer_reservation.h"
 
 struct FrameCallbacks gFrameCallbacks = {(s32(*)()) NopFrameCallback, NopFrameCallback, (s32(*)()) NopFrameCallback,
                                          NopFrameCallback};

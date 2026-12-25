@@ -7,7 +7,7 @@
 #include "main/code_02103da8.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020ec610.h"

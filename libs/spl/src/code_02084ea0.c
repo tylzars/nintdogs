@@ -1,6 +1,6 @@
 #include "code_02084ea0.h"
-#include "code_020680a0.h"
-#include "code_020681a8.h"
+#include "short_vector_cross_product.h"
+#include "short_vector_dot_product.h"
 #include "code_02080f80.h"
 
 void SPLAnim_ChildAlpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {

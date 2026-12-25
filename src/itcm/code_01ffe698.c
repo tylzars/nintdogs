@@ -3,7 +3,7 @@
 #include "code_02075030.h"
 #include "code_0207782c.h"
 #include "code_02077a28.h"
-#include "geometry_clear_fog_and_matrix_stack.h"
+#include "clip_vector_matrix_readback.h"
 #include "registers.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca670.h"

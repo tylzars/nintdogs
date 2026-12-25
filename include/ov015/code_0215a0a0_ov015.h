@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_02071e20.h"
-#include "fixed_vector_math_4.h"
+#include "short_vector_normalize.h"
 #include "code_020742bc.h"
 
 struct ViewerDog;

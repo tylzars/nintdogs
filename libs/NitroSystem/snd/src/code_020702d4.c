@@ -1,8 +1,8 @@
 #include "code_020702d4.h"
 #include "code_020737fc.h"
-#include "code_020c531c.h"
-#include "code_020c4fd4.h"
-#include "code_020021f8.h"
+#include "sound_command_queue.h"
+#include "sound_timer_channel_commands.h"
+#include "sleep_callback_add_delete.h"
 #include "sound_command_requests.h"
 #include "code_02070430.h"
 

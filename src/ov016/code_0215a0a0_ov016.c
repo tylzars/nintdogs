@@ -4,12 +4,12 @@
 #include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_0200658c.h"
-#include "code_020652a4.h"
-#include "code_0206b7ec.h"
-#include "code_0206b9f4.h"
+#include "card_common_init.h"
+#include "background_screen_loading.h"
+#include "palette_obj_oam_loading.h"
 #include "ov016/code_0215ad08.h"
 #include "registers.h"
-#include "code_0206b374.h"
+#include "background_character_loading.h"
 #include "code_02002e40.h"
 
 struct GridEditor *gGridEditor;

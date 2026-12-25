@@ -1,4 +1,4 @@
-#include "code_02068744.h"
+#include "graphics_init_and_modes.h"
 #include "main/code_02103da8.h"
 #include "vram_transfer_queue.h"
 #include "registers.h"

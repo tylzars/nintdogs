@@ -2,7 +2,7 @@
 #include "code_0204c904.h"
 #include "code_0204d5d4.h"
 #include "code_020523b4.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "main/code_020526c4.h"
 
 static inline BOOL IsDogCircleState_inline(s32 state) {

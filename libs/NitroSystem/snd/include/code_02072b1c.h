@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_heap_dispose_callback.h"
-#include "code_020c5e0c.h"
+#include "wave_data_and_bank_access.h"
 #include "sound_fader.h"
 #include "code_02071e20.h"
 

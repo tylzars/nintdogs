@@ -15,7 +15,7 @@
 #include "main/code_020d44f4.h"
 #include "vram_transfer_queue.h"
 #include "sin_cos_table.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02002e40.h"
 
 #define ROAD_VIEWER_BLOCK_COUNT 4

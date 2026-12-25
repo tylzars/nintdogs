@@ -1,8 +1,8 @@
 #include "main/code_020b0180.h"
-#include "code_02067c84.h"
-#include "code_02067ef8.h"
-#include "code_0206810c.h"
-#include "code_020681f8.h"
+#include "fixed_divide_and_inverse.h"
+#include "vector_length_and_normalize.h"
+#include "vector_cross_product.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020a7924.h"
 #include "itcm/code_01ff8058.h"
 

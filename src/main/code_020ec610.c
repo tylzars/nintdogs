@@ -13,7 +13,7 @@
 #include "main/code_020fc540.h"
 #include "registers.h"
 #include "main/code_020ee564.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "main/code_020cab80.h"
 
 // Frames waited for a press before the wait ends

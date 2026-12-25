@@ -1,7 +1,7 @@
 #include "code_0207a6a0.h"
 #include "code_020786f4.h"
 #include "code_02078674.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "animation_lookup.h"
 #include "code_02073dc4.h"
 

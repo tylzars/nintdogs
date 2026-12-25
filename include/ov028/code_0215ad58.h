@@ -2,7 +2,7 @@
 
 #include "file_archive_access.h"
 #include "ov028/code_0215b9a4.h"
-#include "code_0206dc00.h"
+#include "block_transfer_replies.h"
 
 struct NetData;
 

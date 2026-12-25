@@ -1,6 +1,6 @@
 #include "fixed_arctangent.h"
-#include "code_02067c84.h"
-#include "code_02068654.h"
+#include "fixed_divide_and_inverse.h"
+#include "arctangent_index_of_ratio.h"
 
 s32 FX_Div(s32 numer, s32 denom);
 

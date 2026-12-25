@@ -1,8 +1,8 @@
 #include "code_02061db0.h"
 #include "code_0205e39c.h"
-#include "code_0207ff8c.h"
+#include "mutex_try_lock.h"
 #include "reentrant_thread_mutex.h"
-#include "code_0207f3ec.h"
+#include "thread_creation_and_scheduling.h"
 #include "critical_regions.h"
 #include "microphone_result_store_callback.h"
 

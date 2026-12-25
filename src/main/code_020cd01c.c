@@ -1,8 +1,8 @@
 #include "main/code_020cd01c.h"
 #include "code_02006fd8.h"
-#include "code_02080d64.h"
-#include "code_02080df4.h"
-#include "reset_interrupts_halt_5.h"
+#include "clock_offset_getter.h"
+#include "mac_address_getter.h"
+#include "owner_info_getter.h"
 #include "main/code_020d0928.h"
 
 const s32 gDaysInMonth[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};

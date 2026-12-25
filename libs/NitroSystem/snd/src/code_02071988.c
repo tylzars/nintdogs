@@ -1,8 +1,8 @@
 #include "code_02071988.h"
-#include "code_020652a4.h"
+#include "card_common_init.h"
 #include "code_02071254.h"
 #include "code_020737fc.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 
 // Captures the sound output into the buffer and plays it back.
 BOOL StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 volume) {

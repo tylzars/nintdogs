@@ -1,10 +1,10 @@
 #include "main/code_020ae7b8.h"
 #include "main/code_020208f4.h"
-#include "code_02067ef8.h"
-#include "code_020681f8.h"
+#include "vector_length_and_normalize.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020a7924.h"
 #include "code_020b1bec.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "main/code_020dc7dc.h"
 #include "code_020af390.h"
 

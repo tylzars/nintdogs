@@ -1,6 +1,6 @@
 #include "ov004/code_0216279c.h"
 #include "ov004/dog_walk_road.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 
 static inline void UpdateDogWalkPulledDrag_inline(struct DogObject *dog) {
     Vec3 offset;

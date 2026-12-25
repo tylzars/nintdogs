@@ -1,9 +1,9 @@
 #include "code_02005928.h"
 #include "code_020033f8.h"
 #include "code_020075e4.h"
-#include "code_02068744.h"
+#include "graphics_init_and_modes.h"
 #include "registers.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 
 void NopFrameCallback(void) {}
 

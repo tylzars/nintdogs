@@ -1,6 +1,6 @@
 #include "code_020b182c.h"
 #include "main/code_020208f4.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020a60fc.h"
 
 static inline s32 ComputeDogHitLevel_inline(Vec3 *toDog, struct ItemObject *item) {

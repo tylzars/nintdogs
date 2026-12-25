@@ -1,5 +1,5 @@
-#include "code_02087034.h"
-#include "code_02087f84.h"
+#include "file_command_dispatch.h"
+#include "file_open_read_and_seek.h"
 
 void CopyArchiveTableBytes(SyncReadParam *param, void *dst, u32 length);
 s32 TranslateCommand(FSFile *file, u32 command);

@@ -1,8 +1,8 @@
 #include "code_02083954.h"
 #include "registers.h"
-#include "code_02067028.h"
+#include "matrix_4x3_concat_multiply.h"
 #include "code_02083d2c.h"
-#include "background_pointer_getters.h"
+#include "geometry_matrix_commands.h"
 #include "sin_cos_table.h"
 #include "code_02080f80.h"
 

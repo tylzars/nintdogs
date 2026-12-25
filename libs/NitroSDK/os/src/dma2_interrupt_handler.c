@@ -1,5 +1,5 @@
 #include "dma2_interrupt_handler.h"
-#include "code_0207ec80.h"
+#include "interrupt_callback_dispatch.h"
 
 void OSi_IrqCallback(int index);
 

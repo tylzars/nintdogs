@@ -13,7 +13,7 @@
 #include "main/code_020e0cd8.h"
 #include "main/code_0210531c.h"
 #include "registers.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020df848.h"

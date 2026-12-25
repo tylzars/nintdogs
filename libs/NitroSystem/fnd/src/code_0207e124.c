@@ -1,6 +1,6 @@
 #include "code_0207e124.h"
-#include "code_02087530.h"
-#include "code_02087670.h"
+#include "archive_unload.h"
+#include "archive_name_release.h"
 
 void FS_ReleaseArchiveName(FSArchive *arc);
 

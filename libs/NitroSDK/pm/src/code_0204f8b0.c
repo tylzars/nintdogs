@@ -1,7 +1,7 @@
 #include "code_0204f8b0.h"
 #include "code_02009bc0.h"
 #include "main/code_020208f4.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 
 BOOL PickDogEvent17State(struct DogObject *dog) {
     return TryStartDogStepPlay_inline(dog);

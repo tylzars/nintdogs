@@ -3,7 +3,7 @@
 #include "code_0204d5d4.h"
 #include "code_02052e30.h"
 #include "code_02053508.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "main/code_0204dd00.h"
 
 static inline BOOL IsDogInSmellInviteState_inline(struct DogObject *dog) {

@@ -1,10 +1,10 @@
 #include "card_removal_handling.h"
 #include "registers.h"
-#include "code_02000ee8.h"
-#include "code_02080ca4.h"
-#include "code_02002754.h"
+#include "cartridge_library_init.h"
+#include "terminate_by_endless_halt.h"
+#include "power_off_and_amplifier.h"
 #include "arm_fifo_messaging.h"
-#include "code_02066588.h"
+#include "card_pulled_out_notify.h"
 
 u32 PM_ForceToPowerOff(void);
 void OS_Terminate(void);

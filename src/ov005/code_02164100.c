@@ -10,7 +10,7 @@
 #include "code_020a7924.h"
 #include "code_020a7ea0.h"
 #include "code_020b23f4.h"
-#include "fixed_vector_operations.h"
+#include "vector_distance.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020c9180.h"
 #include "ov005/code_02160ecc.h"

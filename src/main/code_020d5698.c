@@ -1,7 +1,7 @@
 #include "main/code_020d5698.h"
 #include "main/code_020d4d94.h"
 #include "code_020033f8.h"
-#include "code_02065194.h"
+#include "card_enable_and_result.h"
 #include "code_020c089c.h"
 #include "code_020c0ec0.h"
 #include "code_020c1b80.h"

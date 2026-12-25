@@ -1,5 +1,5 @@
 #include "console_type_detection.h"
-#include "code_0206da94.h"
+#include "clock_init_and_commands.h"
 
 s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *callbackArg);
 void RtcWaitBusy(void);

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0206dc00.h"
+#include "block_transfer_replies.h"
 #include "wireless_library_init_and_messaging.h"
 
 struct WirelessLinkEvent;

@@ -1,6 +1,6 @@
-#include "code_020887bc.h"
-#include "code_020888e0.h"
-#include "code_02088a84.h"
+#include "overlay_end_and_unload.h"
+#include "overlay_start.h"
+#include "overlay_info_image_load.h"
 
 void FS_StartOverlay(FSOverlayInfo *info);
 BOOL LoadOverlayImage(FSOverlayInfo *info);

@@ -6,12 +6,12 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_0205ece8.h"
-#include "code_02067ef8.h"
-#include "code_020681f8.h"
+#include "vector_length_and_normalize.h"
+#include "vector_add_subtract_dot.h"
 #include "code_0207e0d0.h"
 #include "code_0208e824.h"
 #include "itcm/code_01ff8058.h"
-#include "code_0206810c.h"
+#include "vector_cross_product.h"
 #include "sin_cos_table.h"
 
 char *gAgilityBarBPrefix = "NAG";

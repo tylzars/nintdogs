@@ -1,5 +1,5 @@
 #include "code_020ae350.h"
-#include "code_02067ef8.h"
+#include "vector_length_and_normalize.h"
 #include "code_020a6ff8.h"
 #include "code_020a7ea0.h"
 #include "main/code_020ae7b8.h"

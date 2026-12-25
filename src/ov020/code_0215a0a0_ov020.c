@@ -9,7 +9,7 @@
 #include "main/code_020c6858.h"
 #include "main/code_020c9180.h"
 #include "ov004/code_0216c22c.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c8c80.h"
 #include "code_02002e40.h"

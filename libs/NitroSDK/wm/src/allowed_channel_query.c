@@ -1,0 +1,12 @@
+#include "allowed_channel_query.h"
+#include "console_type_detection.h"
+#include "wireless_library_init_and_messaging.h"
+
+s32 WMi_CheckInitialized(void);
+
+u16 WM_GetAllowedChannel(void) {
+    if (WMi_CheckInitialized() != 0) {
+        return ALLOWED_CHANNEL_NOT_READY;
+    }
+    return SYSTEM_WORK_PTR->mNvramUserInfo.mAllowedChannel;
+}

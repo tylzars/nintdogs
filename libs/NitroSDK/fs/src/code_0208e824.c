@@ -6,10 +6,10 @@
 #include "code_02088dd0.h"
 #include "code_02091bb8.h"
 #include "code_02094d9c.h"
-#include "fixed_vector_operations.h"
+#include "vector_distance.h"
 #include "data_0212941c.h"
 #include "data_0213cf48.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "code_0208c3e0.h"
 
 #define AMBIENT_STATUS_ON 0

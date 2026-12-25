@@ -1,6 +1,6 @@
 #include "ov004/code_02162b90.h"
 #include "ov004/dog_walk_road.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 
 void UpdateDogWalkPoopEndPoopC(struct DogObject *dog) {
     HoldDogWalkRoad_inline(dog);

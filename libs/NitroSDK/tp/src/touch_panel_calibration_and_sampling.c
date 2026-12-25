@@ -1,7 +1,7 @@
 #include "registers.h"
-#include "code_02065194.h"
+#include "card_enable_and_result.h"
 #include "arm_fifo_messaging.h"
-#include "touch_panel_init_and_replies.h"
+#include "touch_panel_library_init.h"
 
 u32 OS_DisableInterrupts(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);

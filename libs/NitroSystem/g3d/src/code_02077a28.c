@@ -2,7 +2,7 @@
 #include "code_0207782c.h"
 #include "geometry_flush_and_node_opcodes.h"
 #include "registers.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 
 void NNS_G3dGeFlushBuffer(void) {
     s32 *commandBuffer;

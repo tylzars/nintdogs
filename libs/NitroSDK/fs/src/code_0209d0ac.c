@@ -10,7 +10,7 @@
 #include "main/code_020ff0dc.h"
 #include "code_02088dd0.h"
 #include "code_0208e824.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "main/code_020208f4.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020d5bfc.h"

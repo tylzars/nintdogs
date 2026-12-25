@@ -1,14 +1,14 @@
 #include "microphone_result_store_callback.h"
 #include "arm_fifo_messaging.h"
-#include "code_020645f0.h"
-#include "code_0206c768.h"
-#include "code_0206d090.h"
-#include "fifo_callback_and_command_translation.h"
+#include "indication_and_port_callbacks.h"
+#include "dma_word_fill_copy.h"
+#include "pxi_library_init.h"
+#include "fifo_init_and_callbacks.h"
 #include "console_type_detection.h"
-#include "code_020652a4.h"
-#include "code_020649cc.h"
-#include "code_0206cbc4.h"
-#include "code_02080ca4.h"
+#include "card_common_init.h"
+#include "wireless_state_connection_and_data_requests.h"
+#include "cpu_halfword_copy_clear.h"
+#include "terminate_by_endless_halt.h"
 
 OSMessage gWirelessRequestSlots[10];
 WirelessRequestBlock gWirelessRequestBuffers[10] __attribute__((aligned(32)));

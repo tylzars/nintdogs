@@ -1,15 +1,15 @@
 #include "code_02071254.h"
 #include "wireless_library_init_and_messaging.h"
-#include "code_020c4fd4.h"
-#include "code_020c531c.h"
-#include "code_020c4f44.h"
-#include "code_020c4f88.h"
-#include "code_020652a4.h"
+#include "sound_timer_channel_commands.h"
+#include "sound_command_queue.h"
+#include "sound_alarm_setup_command.h"
+#include "sound_capture_setup_command.h"
+#include "card_common_init.h"
 #include "code_020702d4.h"
 #include "code_020737fc.h"
 #include "sound_command_requests.h"
 #include "sound_fader.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 
 BOOL sIsThreadCreated;
 s32 sCurEffectInfo;

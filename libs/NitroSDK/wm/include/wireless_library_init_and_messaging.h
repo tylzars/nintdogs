@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0207fd18.h"
+#include "blocking_message_queue.h"
 
 // callbacks declare fewer or different parameter types.
 typedef struct WirelessMessage WirelessMessage;

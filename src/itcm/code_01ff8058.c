@@ -1,6 +1,6 @@
 #include "itcm/code_01ff8058.h"
-#include "code_02067c84.h"
-#include "code_0206810c.h"
+#include "fixed_divide_and_inverse.h"
+#include "vector_cross_product.h"
 #include "code_020a7924.h"
 #include "fixed_arctangent.h"
 #include "sin_cos_table.h"

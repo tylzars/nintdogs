@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020649cc.h"
+#include "wireless_state_connection_and_data_requests.h"
 
 struct JoyTestWireless {
     /* 00 */ ParentParameter *mParentParam;

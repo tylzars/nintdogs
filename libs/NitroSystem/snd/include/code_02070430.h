@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020c5e0c.h"
+#include "wave_data_and_bank_access.h"
 #include "sound_sequence_players.h"
 
 typedef struct NNSSndPlayer {

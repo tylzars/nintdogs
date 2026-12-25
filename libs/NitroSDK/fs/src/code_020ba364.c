@@ -3,7 +3,7 @@
 #include "code_020a54c0.h"
 #include "code_020b6a24.h"
 #include "code_020b7674.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "sin_cos_table.h"
 
 BOOL InsertCameraPathKeyAfter(struct CameraPathData *path, s32 index, struct CameraPathKey *key, s32 limit) {

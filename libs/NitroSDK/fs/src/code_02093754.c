@@ -1,6 +1,6 @@
 #include "code_02093754.h"
 #include "code_02093e00.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "main/code_02092f14.h"
 
 static inline void CountLoudPeaks_inline(s32 peak, u32 *loudCount, s32 *fullCount) {

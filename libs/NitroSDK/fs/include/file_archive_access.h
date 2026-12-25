@@ -1,7 +1,7 @@
 #pragma once
 
-#include "code_020649cc.h"
-#include "code_020647a0.h"
+#include "wireless_state_connection_and_data_requests.h"
+#include "wireless_scan_and_connect.h"
 
 #define WIRELESS_STATE_NOT_INITIALIZE 0
 #define WIRELESS_STATE_READY 1

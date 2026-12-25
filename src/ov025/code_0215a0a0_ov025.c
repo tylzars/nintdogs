@@ -6,8 +6,8 @@
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_02006a20.h"
-#include "code_02065194.h"
-#include "code_020681f8.h"
+#include "card_enable_and_result.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020c089c.h"
 #include "code_020c0ec0.h"
 #include "code_020c1b80.h"
@@ -15,7 +15,7 @@
 #include "main/code_020c8af0.h"
 #include "main/code_020c8c80.h"
 #include "main/code_020c9180.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02002e40.h"
 
 s16 gSurechigaiTestSendCount;

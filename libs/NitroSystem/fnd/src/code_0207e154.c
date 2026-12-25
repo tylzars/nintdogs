@@ -1,8 +1,8 @@
 #include "code_0207e154.h"
 #include "code_02062294.h"
-#include "code_020875f8.h"
-#include "code_02087670.h"
-#include "code_02087708.h"
+#include "archive_image_load.h"
+#include "archive_name_release.h"
+#include "archive_name_registration.h"
 #include "linked_list_add_remove_and_walk.h"
 
 BOOL ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header) {

@@ -8,7 +8,7 @@
 #include "vram_alloc_joint_srt.h"
 #include "data_02151ec0.h"
 #include "code_0207a9f8.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 
 void (*gTexMatrixFillTableNoReset[8])() = {
     FillTexMtxNoResetScaleRotateTranslate,

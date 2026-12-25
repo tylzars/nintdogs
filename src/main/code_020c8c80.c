@@ -2,8 +2,8 @@
 #include "main/code_020c8af0.h"
 #include "code_020033f8.h"
 #include "code_02061f00.h"
-#include "code_020643cc.h"
-#include "reset_interrupts_halt_5.h"
+#include "nvram_mac_address_check.h"
+#include "owner_info_getter.h"
 #include "main/code_020ca670.h"
 
 #define PRINT_FLAG_ITM 1

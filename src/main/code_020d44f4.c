@@ -5,15 +5,15 @@
 #include "code_02007344.h"
 #include "code_02006a20.h"
 #include "code_0205ece8.h"
-#include "code_0206b7ec.h"
-#include "code_0206b9f4.h"
+#include "background_screen_loading.h"
+#include "palette_obj_oam_loading.h"
 #include "code_02073968.h"
 #include "code_0207e0d0.h"
-#include "display_blend_affine_setup.h"
+#include "blend_brightness_change.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020d2d84.h"
 #include "registers.h"
-#include "code_0206b374.h"
+#include "background_character_loading.h"
 
 char *gMsgWinNarcPath = "/MsgWin/msgwin.narc";
 void *gMsgWinArchiveName = "MSW";

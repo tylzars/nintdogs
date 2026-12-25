@@ -1,6 +1,6 @@
 #include "main/code_02092f14.h"
-#include "code_02067c84.h"
-#include "code_02080ca4.h"
+#include "fixed_divide_and_inverse.h"
+#include "terminate_by_endless_halt.h"
 #include "code_02093754.h"
 #include "code_02093e00.h"
 

@@ -2,9 +2,9 @@
 #include "code_0205e954.h"
 #include "code_020637b4.h"
 #include "code_020638d0.h"
-#include "code_0207ff8c.h"
+#include "mutex_try_lock.h"
 #include "reentrant_thread_mutex.h"
-#include "code_0207f3ec.h"
+#include "thread_creation_and_scheduling.h"
 #include "critical_regions.h"
 
 void (*gExitTailCallback)(void);

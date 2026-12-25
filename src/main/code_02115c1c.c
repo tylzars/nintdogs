@@ -1,6 +1,6 @@
 #include "main/code_02115c1c.h"
-#include "code_0206670c.h"
-#include "code_02068744.h"
+#include "matrix_2x2_basic.h"
+#include "graphics_init_and_modes.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020d6808.h"
 #include "main/code_020fbc5c.h"

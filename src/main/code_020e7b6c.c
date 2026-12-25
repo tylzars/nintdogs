@@ -1,6 +1,6 @@
 #include "main/code_020e7b6c.h"
 #include "main/code_020e7324.h"
-#include "code_02002754.h"
+#include "power_off_and_amplifier.h"
 #include "code_02004270.h"
 #include "code_020039b8.h"
 #include "code_02007344.h"

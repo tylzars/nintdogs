@@ -1,5 +1,5 @@
 #include "ov005/code_0215ef18.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "ov005/code_0215ee78.h"
 #include "code_02080f80.h"
 

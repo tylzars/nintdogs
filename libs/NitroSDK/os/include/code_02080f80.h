@@ -1,7 +1,7 @@
 #pragma once
 
-#include "fixed_vector_math_4.h"
-#include "matrix_4x3_basic_2.h"
+#include "short_vector_normalize.h"
+#include "matrix_4x3_axis_inverse.h"
 #include "code_02085a98.h"
 
 #define EFFECT_BUBBLE_BURST 0x14

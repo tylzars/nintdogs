@@ -1,7 +1,7 @@
 #include "main/code_020d25ac.h"
-#include "code_02065134.h"
-#include "code_02065194.h"
-#include "code_02065508.h"
+#include "card_backup_lock.h"
+#include "card_enable_and_result.h"
+#include "card_rom_backup_access.h"
 #include "main/code_020d0928.h"
 
 enum EndWaitTimer { END_WAIT_TIMER_NONE };

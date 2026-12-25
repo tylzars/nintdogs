@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_0206dc00.h"
+#include "block_transfer_replies.h"
 #include "code_020be950.h"
 
 #define BLOCK_PACKET_SIZE 0x200

@@ -1,6 +1,6 @@
 #include "power_request_lock_and_callback.h"
-#include "code_02065194.h"
-#include "code_02002cb8.h"
+#include "card_enable_and_result.h"
+#include "power_library_init.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

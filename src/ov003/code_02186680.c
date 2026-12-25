@@ -1,6 +1,6 @@
 #include "ov003/code_02186680.h"
-#include "code_02067c84.h"
-#include "code_020681f8.h"
+#include "fixed_divide_and_inverse.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020a54c0.h"
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0217fa7c.h"

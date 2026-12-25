@@ -19,7 +19,7 @@
 #include "main/code_020eacb8.h"
 #include "main/code_020ec1ec.h"
 #include "main/code_020ec610.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_0200658c.h"
 
 struct FieldModeWork *gFieldModeWork;

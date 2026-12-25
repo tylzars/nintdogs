@@ -1,5 +1,5 @@
 #include "code_020a6ff8.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020a5ee4.h"
 #include "code_020a60fc.h"
 #include "itcm/code_01ffde40.h"

@@ -1,5 +1,5 @@
 #include "code_020726e0.h"
-#include "code_020c6494.h"
+#include "sound_bank_wave_archive.h"
 #include "sound_archive_data_loading.h"
 #include "sound_command_requests.h"
 

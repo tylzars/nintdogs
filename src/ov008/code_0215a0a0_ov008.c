@@ -6,15 +6,15 @@
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_02006a20.h"
-#include "code_02067d44.h"
-#include "code_0206810c.h"
+#include "vector_multiply_add.h"
+#include "vector_cross_product.h"
 #include "itcm/code_01ffde40.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c8c80.h"
 #include "main/code_020c9180.h"
 #include "main/code_020ca670.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02002e40.h"
 
 char gWinkNsbtpName[32] = "wink_a.nsbtp";

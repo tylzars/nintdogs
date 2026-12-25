@@ -1,8 +1,8 @@
 #include "console_type_detection.h"
-#include "code_0207f0e4.h"
+#include "cartridge_lock.h"
 #include "main/code_020d0928.h"
-#include "code_02065194.h"
-#include "code_0207fd10.h"
+#include "card_enable_and_result.h"
+#include "emulator_run_check.h"
 
 u32 OS_IsRunOnEmulator(void);
 s32 OS_TryLockCartridge(u16 lockID);

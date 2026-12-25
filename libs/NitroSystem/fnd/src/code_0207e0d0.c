@@ -1,5 +1,5 @@
 #include "code_0207e0d0.h"
-#include "code_02087f84.h"
+#include "file_open_read_and_seek.h"
 #include "code_0207e154.h"
 
 void *ArchiveFileGetAddress(char *path) {

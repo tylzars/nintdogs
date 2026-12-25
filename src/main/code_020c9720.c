@@ -2,17 +2,17 @@
 #include "code_0200615c.h"
 #include "code_02006a20.h"
 #include "code_020a54c0.h"
-#include "code_02067c84.h"
-#include "code_0206a9a4.h"
-#include "code_0206810c.h"
-#include "code_020681f8.h"
+#include "fixed_divide_and_inverse.h"
+#include "geometry_init_and_lookat.h"
+#include "vector_cross_product.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020745a8.h"
 #include "code_02074888.h"
 #include "code_02077aa8.h"
 #include "main/code_020c9180.h"
 #include "texture_pattern_anim_lookup.h"
 #include "sin_cos_table.h"
-#include "code_02066d64.h"
+#include "matrix_3x3_scale_axis.h"
 
 s16 gDefaultBlendFrameCount = 0x1e;
 s32 gDualScreenGap = 0x15c;

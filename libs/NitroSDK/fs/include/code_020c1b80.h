@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020649cc.h"
+#include "wireless_state_connection_and_data_requests.h"
 
 extern const ParentParameter gBlockParentParam;
 extern UserGameInfo gBlockGameInfo;

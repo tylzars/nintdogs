@@ -2,7 +2,7 @@
 
 #include "code_02071e20.h"
 #include "code_020b23f4.h"
-#include "matrix_4x3_basic_2.h"
+#include "matrix_4x3_axis_inverse.h"
 
 struct ItemObject;
 struct RestRotation;

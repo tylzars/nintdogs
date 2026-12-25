@@ -12,7 +12,7 @@
 #include "main/code_02102e30.h"
 #include "main/code_0211fa88.h"
 #include "main/code_0211e104.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "code_02085c58.h"
 #include "main/code_020ee564.h"
 #include "vram_transfer_queue.h"

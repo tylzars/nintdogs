@@ -1,11 +1,11 @@
 #include "code_020972d4.h"
-#include "code_02001ef4.h"
-#include "code_02001f04.h"
-#include "code_0200216c.h"
-#include "code_0200273c.h"
-#include "code_02002cb8.h"
+#include "microphone_last_sample_address.h"
+#include "microphone_auto_sampling_stop.h"
+#include "microphone_library_init.h"
+#include "amplifier_gain.h"
+#include "power_library_init.h"
 #include "wireless_library_init_and_messaging.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 
 #define MUTE_TIMER_UNTIL_RESUME 0xff
 

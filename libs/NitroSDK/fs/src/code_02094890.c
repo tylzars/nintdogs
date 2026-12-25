@@ -1,6 +1,6 @@
 #include "code_02094890.h"
 #include "code_0207d4dc.h"
-#include "code_020652a4.h"
+#include "card_common_init.h"
 #include "code_0209295c.h"
 #include "code_02093754.h"
 #include "code_0207d6f4.h"

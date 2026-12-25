@@ -1,5 +1,5 @@
 #include "code_02079d3c.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 #include "code_02075030.h"
 #include "code_02079730.h"
 #include "linked_list_add_remove_and_walk.h"

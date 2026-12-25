@@ -1,10 +1,10 @@
 #include "code_02074c60.h"
-#include "code_02067c84.h"
-#include "code_02067ef8.h"
-#include "code_0206810c.h"
+#include "fixed_divide_and_inverse.h"
+#include "vector_length_and_normalize.h"
+#include "vector_cross_product.h"
 #include "code_02074f64.h"
 #include "code_0207a9f8.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 
 BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     s32 singleMapValue;

@@ -1,6 +1,6 @@
 #include "code_02083d2c.h"
 #include "code_020852e0.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "code_02080f80.h"
 
 u32 gSplRandomState;

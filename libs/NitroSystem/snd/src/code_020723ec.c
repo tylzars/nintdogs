@@ -1,6 +1,6 @@
 #include "code_020723ec.h"
 #include "code_02072340.h"
-#include "code_020c6494.h"
+#include "sound_bank_wave_archive.h"
 #include "sound_command_requests.h"
 #include "wireless_library_init_and_messaging.h"
 #include "code_0207dee4.h"

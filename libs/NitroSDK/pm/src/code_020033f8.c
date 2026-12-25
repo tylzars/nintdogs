@@ -18,8 +18,8 @@
 #include "heap_frame_allocator.h"
 #include "heap_list_common_head.h"
 #include "code_0207d6f4.h"
-#include "code_0207ec80.h"
-#include "code_0207eea0.h"
+#include "interrupt_callback_dispatch.h"
+#include "interrupt_handler_getter.h"
 
 enum DisplayRegisterField { DISPLAY_REGISTER_FIELD_0, DISPLAY_REGISTER_FIELD_1 };
 

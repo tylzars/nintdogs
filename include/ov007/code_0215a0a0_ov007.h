@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020649cc.h"
+#include "wireless_state_connection_and_data_requests.h"
 
 // Link states, named as the debug print names them.
 #define P2P_STATE_HW_OFF 0

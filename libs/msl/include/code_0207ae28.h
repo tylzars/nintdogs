@@ -1,8 +1,8 @@
 #pragma once
 
 #include "code_020742bc.h"
-#include "matrix_4x3_basic_2.h"
-#include "matrix_concat_and_fixed_division.h"
+#include "matrix_4x3_axis_inverse.h"
+#include "matrix_4x4_concat.h"
 
 struct TexMtx43Command {
     /* 00 */ u32 mCommand;

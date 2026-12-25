@@ -2,13 +2,13 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "code_02006a20.h"
-#include "code_0206b9f4.h"
-#include "code_02087e70.h"
-#include "code_02087f84.h"
-#include "code_0206b7ec.h"
+#include "palette_obj_oam_loading.h"
+#include "file_read_calls.h"
+#include "file_open_read_and_seek.h"
+#include "background_screen_loading.h"
 #include "code_02073968.h"
 #include "code_0205ece8.h"
-#include "code_0206b374.h"
+#include "background_character_loading.h"
 
 struct NNSG2dCharacterData *gDebugFontChars;
 

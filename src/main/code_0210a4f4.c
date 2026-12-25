@@ -5,7 +5,7 @@
 #include "main/code_020cbdac.h"
 #include "main/code_020ece5c.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "main/data_02131330.h"
 #include "main/code_020ee564.h"
 #include "main/code_020cab80.h"

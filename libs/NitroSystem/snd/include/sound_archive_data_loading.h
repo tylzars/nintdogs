@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020c5e0c.h"
+#include "wave_data_and_bank_access.h"
 #include "code_02071e20.h"
 
 SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr);

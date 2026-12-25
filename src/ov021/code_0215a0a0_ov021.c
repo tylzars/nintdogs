@@ -6,13 +6,13 @@
 #include "code_0200615c.h"
 #include "code_0200658c.h"
 #include "code_02006a20.h"
-#include "code_02067c84.h"
-#include "code_0206b9f4.h"
+#include "fixed_divide_and_inverse.h"
+#include "palette_obj_oam_loading.h"
 #include "main/code_020c6858.h"
 #include "registers.h"
 #include "code_02073968.h"
 #include "code_02073acc.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02002e40.h"
 
 char gClockNcgrName[12] = "/clock.ncgr";

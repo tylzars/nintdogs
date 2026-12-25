@@ -1,7 +1,7 @@
 #pragma once
 
 #include "code_020742bc.h"
-#include "matrix_concat_and_fixed_division.h"
+#include "matrix_4x4_concat.h"
 
 extern s32 (*NNS_GfdDefaultFuncAllocTexVram)();
 extern s32 (*NNS_GfdDefaultFuncFreeTexVram)();

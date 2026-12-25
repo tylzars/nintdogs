@@ -1,5 +1,5 @@
 #include "code_02074794.h"
-#include "code_02067028.h"
+#include "matrix_4x3_concat_multiply.h"
 #include "code_020748c0.h"
 
 void MTX_Concat43(const MtxFx43 *lhs, const MtxFx43 *rhs, MtxFx43 *result);

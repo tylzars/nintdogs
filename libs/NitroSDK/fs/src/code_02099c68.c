@@ -4,7 +4,7 @@
 #include "code_02094d9c.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020cf19c.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "main/data_021479ec.h"
 #include "main/code_020fe530.h"
 

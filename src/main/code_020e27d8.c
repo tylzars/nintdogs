@@ -2,7 +2,7 @@
 #include "main/code_020e1dbc.h"
 #include "code_020033f8.h"
 #include "main/code_020e2a94.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "sin_cos_table.h"
 #include "main/code_02111ea4.h"
 

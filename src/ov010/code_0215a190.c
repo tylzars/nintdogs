@@ -1,6 +1,6 @@
 #include "ov010/code_0215a190.h"
-#include "code_02067ef8.h"
-#include "code_0206c768.h"
+#include "vector_length_and_normalize.h"
+#include "dma_word_fill_copy.h"
 #include "code_02094d9c.h"
 #include "code_02099660.h"
 #include "main/code_020c665c.h"

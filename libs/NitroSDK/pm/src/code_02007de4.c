@@ -1,7 +1,7 @@
 #include "code_020852e0.h"
 #include "itcm/code_01ff8058.h"
 #include "code_020a5ee4.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "code_02081aec.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"

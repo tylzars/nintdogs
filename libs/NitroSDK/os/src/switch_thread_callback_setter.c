@@ -1,5 +1,5 @@
-#include "code_02065194.h"
-#include "code_0207f3ec.h"
+#include "card_enable_and_result.h"
+#include "thread_creation_and_scheduling.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

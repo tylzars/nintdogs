@@ -1,6 +1,6 @@
 #include "current_matrix_read.h"
-#include "code_0206a9a4.h"
-#include "geometry_clear_fog_and_matrix_stack.h"
+#include "geometry_init_and_lookat.h"
+#include "clip_vector_matrix_readback.h"
 #include "itcm/code_01ffe698.h"
 #include "registers.h"
 #include "code_02074a80.h"

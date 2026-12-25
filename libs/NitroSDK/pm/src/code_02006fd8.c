@@ -1,11 +1,11 @@
 #include "code_02006fd8.h"
 #include "code_020033f8.h"
-#include "code_020015c8.h"
-#include "code_020016e8.h"
-#include "code_02001830.h"
-#include "code_0206da94.h"
-#include "touch_panel_init_and_replies.h"
-#include "touch_panel_sampling.h"
+#include "touch_calibrated_result_read.h"
+#include "touch_calibration_set.h"
+#include "touch_calibration_from_user_settings.h"
+#include "clock_init_and_commands.h"
+#include "touch_panel_library_init.h"
+#include "touch_sampling_request.h"
 
 struct ClockAndTouch *gClockAndTouch;
 

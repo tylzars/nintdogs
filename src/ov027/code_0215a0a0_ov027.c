@@ -8,10 +8,10 @@
 #include "code_02007344.h"
 #include "code_0200658c.h"
 #include "code_02006a20.h"
-#include "code_020652a4.h"
-#include "code_020681f8.h"
-#include "code_0206b7ec.h"
-#include "code_0206b9f4.h"
+#include "card_common_init.h"
+#include "vector_add_subtract_dot.h"
+#include "background_screen_loading.h"
+#include "palette_obj_oam_loading.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c8c80.h"
@@ -21,7 +21,7 @@
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020d2aa8.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02002e40.h"
 
 const struct TextAnchor gCompeTextSpecX = {0x80};

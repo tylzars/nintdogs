@@ -1,6 +1,6 @@
 #include "code_02079f2c.h"
 #include "animation_lookup.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "code_020745a8.h"
 #include "code_02073dc4.h"

@@ -4,7 +4,7 @@
 #include "code_02009bc0.h"
 #include "main/code_020208f4.h"
 #include "code_0205ece8.h"
-#include "code_02068744.h"
+#include "graphics_init_and_modes.h"
 #include "code_02073968.h"
 #include "code_020739e8.h"
 #include "code_0207e0d0.h"

@@ -1,6 +1,6 @@
 #include "code_02080f80.h"
 #include "code_0205eb60.h"
-#include "code_02065508.h"
+#include "card_rom_backup_access.h"
 
 const u8 gScanDataSignature[4] = {0xf, 0, 0, 0};
 

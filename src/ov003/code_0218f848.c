@@ -4,7 +4,7 @@
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0218c400.h"
 #include "main/code_020dc7dc.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "code_020748c0.h"
 #include "code_020a54c0.h"
 #include "code_02007de4.h"

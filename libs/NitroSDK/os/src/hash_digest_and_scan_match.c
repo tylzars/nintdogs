@@ -1,6 +1,6 @@
 #include "hash_digest_and_scan_match.h"
-#include "code_020652a4.h"
-#include "code_020647a0.h"
+#include "card_common_init.h"
+#include "wireless_scan_and_connect.h"
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);

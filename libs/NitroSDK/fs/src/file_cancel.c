@@ -1,6 +1,6 @@
 #include "file_cancel.h"
-#include "code_02065194.h"
-#include "code_02087f84.h"
+#include "card_enable_and_result.h"
+#include "file_open_read_and_seek.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

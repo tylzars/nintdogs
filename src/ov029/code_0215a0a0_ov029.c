@@ -5,7 +5,7 @@
 #include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_02007344.h"
-#include "code_0206b9f4.h"
+#include "palette_obj_oam_loading.h"
 #include "main/code_020c9180.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
@@ -16,7 +16,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02006a20.h"
 
 struct CompeEndScreen *gCompeEndScreen;

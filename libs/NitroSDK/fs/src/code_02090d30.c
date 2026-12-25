@@ -1,7 +1,7 @@
 #include "code_02091bb8.h"
 #include "main/code_020208f4.h"
 #include "code_0205ece8.h"
-#include "code_02087f84.h"
+#include "file_open_read_and_seek.h"
 #include "code_02094d9c.h"
 
 #define TUNE_NOTE_GAP_NONE 0xffff

@@ -2,7 +2,7 @@
 #include "code_020033f8.h"
 #include "main/code_020e11cc.h"
 #include "main/code_020e3708.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "main/code_020208f4.h"
 
 static inline s32 PickRandomBit(s32 *seed) {

@@ -6,7 +6,7 @@
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02165944.h"
 #include "code_020b23f4.h"
-#include "fixed_vector_operations.h"
+#include "vector_distance.h"
 #include "main/code_02111ea4.h"
 #include "code_020a54c0.h"
 #include "ov005/code_02164b18.h"

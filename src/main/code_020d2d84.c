@@ -10,7 +10,7 @@
 #include "registers.h"
 #include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020d4d94.h"
 #include "code_02073968.h"

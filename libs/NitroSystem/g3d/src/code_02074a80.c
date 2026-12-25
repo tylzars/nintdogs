@@ -1,7 +1,7 @@
 #include "code_02074a80.h"
 #include "current_matrix_read.h"
 #include "main/code_020208f4.h"
-#include "code_02066d64.h"
+#include "matrix_3x3_scale_axis.h"
 #include "code_020748c0.h"
 
 void MTX_Identity43_(MtxFx43 *dst);

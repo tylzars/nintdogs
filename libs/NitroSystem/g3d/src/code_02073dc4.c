@@ -1,7 +1,7 @@
 #include "code_02073dc4.h"
-#include "code_0206bd0c.h"
+#include "texture_and_clear_image_loading.h"
 #include "linked_list_add_remove_and_walk.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "animation_lookup.h"
 
 void GX_EndLoadTexPltt(void);

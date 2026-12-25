@@ -1,7 +1,7 @@
 #include "code_02005e68.h"
-#include "code_02064280.h"
-#include "code_02064584.h"
-#include "code_020645f0.h"
+#include "link_level_beacon_period.h"
+#include "wireless_status_read.h"
+#include "indication_and_port_callbacks.h"
 #include "ov007/code_0215a9cc.h"
 
 struct P2pWork *gP2pWork = NULL;

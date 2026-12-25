@@ -13,7 +13,7 @@
 #include "main/code_02111ea4.h"
 #include "code_020a60fc.h"
 #include "main/code_020dc7dc.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "code_02080f80.h"
 #include "code_02009bc0.h"
 #include "code_0200c564.h"

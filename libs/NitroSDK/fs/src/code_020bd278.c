@@ -1,6 +1,6 @@
 #include "code_020bd278.h"
 #include "main/code_020208f4.h"
-#include "code_02067ef8.h"
+#include "vector_length_and_normalize.h"
 #include "code_020b23f4.h"
 #include "code_020ba0b0.h"
 #include "code_020bd3bc.h"

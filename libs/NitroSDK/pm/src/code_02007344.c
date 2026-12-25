@@ -2,7 +2,7 @@
 #include "code_02006fd8.h"
 #include "code_020033f8.h"
 #include "vram_transfer_queue.h"
-#include "code_0206b374.h"
+#include "background_character_loading.h"
 
 NNSGfdVramTransferTask *gVramTransferQueue;
 

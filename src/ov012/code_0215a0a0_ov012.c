@@ -5,8 +5,8 @@
 #include "code_020039b8.h"
 #include "code_0200615c.h"
 #include "code_02007344.h"
-#include "code_020681f8.h"
-#include "code_02080df4.h"
+#include "vector_add_subtract_dot.h"
+#include "mac_address_getter.h"
 #include "main/code_020c8af0.h"
 #include "main/code_020c8c80.h"
 #include "main/code_020c9180.h"
@@ -19,7 +19,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02006a20.h"
 
 u16 gConsoleTestText[16] = {0x30c6, 0x30b9, 0x30c8};

@@ -1,5 +1,5 @@
 #include "vram_lock_init_and_release.h"
-#include "code_02065194.h"
+#include "card_enable_and_result.h"
 
 extern u16 OSi_vramLockId[9];
 extern u32 gVramLockedBanks;

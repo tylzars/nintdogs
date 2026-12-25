@@ -1,6 +1,6 @@
 #include "Wireless/wireless_measure_start.h"
-#include "code_020645f0.h"
-#include "code_02064698.h"
+#include "indication_and_port_callbacks.h"
+#include "wireless_disconnect_request.h"
 #include "code_02080f80.h"
 #include "hash_digest_and_scan_match.h"
 

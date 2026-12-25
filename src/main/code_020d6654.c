@@ -1,6 +1,6 @@
 #include "main/code_020d6654.h"
 #include "code_0200615c.h"
-#include "code_0206a9a4.h"
+#include "geometry_init_and_lookat.h"
 #include "code_020a60fc.h"
 #include "geometry_mtx44_load.h"
 #include "main/code_020e2a94.h"

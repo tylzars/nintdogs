@@ -14,7 +14,7 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "code_02073968.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02002e40.h"
 #define WARNING_STATE_FADE_IN 0
 #define WARNING_STATE_WARNING 1

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "fixed_vector_math_4.h"
+#include "short_vector_normalize.h"
 
 // A particle, linked through mNext and mPrev, with its offset, velocity, angle, life and age.
 typedef struct ParticleInstance {

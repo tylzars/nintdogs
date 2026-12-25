@@ -3,7 +3,7 @@
 #include "ov003/code_0218f848.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dc7dc.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "main/code_020dc074.h"
 #include "code_020a54c0.h"
 #include "code_02006fd8.h"

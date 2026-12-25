@@ -1,8 +1,8 @@
 #include "main/code_02097cdc.h"
-#include "code_020652a4.h"
+#include "card_common_init.h"
 #include "code_02088dd0.h"
 #include "code_020985d0.h"
-#include "code_020c608c.h"
+#include "bank_instrument_read_write.h"
 #include "code_02098c60.h"
 
 // Cuts the recording at its loud stretches and hands the pieces out to the keys of an instrument.

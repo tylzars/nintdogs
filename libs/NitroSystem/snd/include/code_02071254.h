@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_capture_state_init.h"
-#include "code_0207fd18.h"
+#include "blocking_message_queue.h"
 
 struct EffectInfo {
     /* 00 */ CaptureParam *mCap;

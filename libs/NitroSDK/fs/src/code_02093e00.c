@@ -1,7 +1,7 @@
 #include "code_02094890.h"
-#include "code_02067c84.h"
+#include "fixed_divide_and_inverse.h"
 #include "code_02093754.h"
-#include "code_02080ca4.h"
+#include "terminate_by_endless_halt.h"
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
 

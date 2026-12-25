@@ -8,7 +8,7 @@
 #include "code_0200658c.h"
 #include "main/code_020208f4.h"
 #include "code_0205ece8.h"
-#include "code_0206a6b4.h"
+#include "toon_table_clear_color.h"
 #include "itcm/code_01ffde40.h"
 #include "code_02088dd0.h"
 #include "main/code_020c6858.h"
@@ -19,7 +19,7 @@
 #include "main/data_02130384.h"
 #include "main/data_0212c9dc.h"
 #include "code_020a6ff8.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 #include "code_02002e40.h"
 #include "main/code_020c8c80.h"
 

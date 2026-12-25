@@ -1,5 +1,5 @@
 #include "code_020033f8.h"
-#include "code_020645f0.h"
+#include "indication_and_port_callbacks.h"
 #include "ov028/code_0215ad58.h"
 
 struct JoyTestWireless *gJoyTestWireless;

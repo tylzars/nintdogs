@@ -2,8 +2,8 @@
 #include "code_02090d30.h"
 #include "code_0205ece8.h"
 #include "code_02073090.h"
-#include "code_02087e70.h"
-#include "code_02087f84.h"
+#include "file_read_calls.h"
+#include "file_open_read_and_seek.h"
 #include "data_0212941c.h"
 #include "code_02070430.h"
 

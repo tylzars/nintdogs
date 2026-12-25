@@ -12,7 +12,7 @@
 #include "main/code_020f8f04.h"
 #include "ov006/code_02160088.h"
 #include "ov006/code_02162a30.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"

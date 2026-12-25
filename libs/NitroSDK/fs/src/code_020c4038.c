@@ -3,7 +3,7 @@
 #include "code_020a6ff8.h"
 #include "code_020c348c.h"
 #include "code_020c3b7c.h"
-#include "tick_counter_and_alarm_init.h"
+#include "tick_counter_timer_reservation.h"
 #include "main/code_0211a140.h"
 
 void InitPotAItem(struct ItemObject *item, NNSFndHeapHandle heap) {

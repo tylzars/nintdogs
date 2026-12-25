@@ -77,7 +77,6 @@ PATH_COMPILERS = {
     # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
     "libs/NitroSDK/pm/": "1.2/sp2p3",
     "libs/NitroSDK/fs/": "1.2/sp2p3",
-    "libs/NitroSDK/fs/src/code_020867a8.c": "1.2/base",
     "libs/NitroSDK/pm/src/power_": "1.2/base",
     "src/main/code_02081e6c.c": "1.2/base",
     "src/main/code_020f130c.c": "1.2/b56",
@@ -101,6 +100,20 @@ PATH_COMPILERS = {
     "src/main/code_02117310.c": "1.2/b56",
     "src/main/code_0211e344.c": "1.2/b56",
     "src/ov027/code_0215a0a0_ov027.c": "1.2/b56",
+    "libs/NitroSDK/fs/src/directory_path_lookup.c": "1.2/base",
+    "libs/NitroSDK/init/src/autoload_callback.c": "1.2/sp2p3",
+    "libs/NitroSDK/init/src/backward_decompress_and_autoload.s": "1.2/sp2p3",
+    "libs/NitroSDK/init/src/cp15_init.s": "1.2/sp2p3",
+    "libs/NitroSDK/init/src/init_cpu_clear32.s": "1.2/sp2p3",
+    "libs/NitroSDK/init/src/program_entry.s": "1.2/sp2p3",
+    "libs/NitroSDK/init/src/startup_hook.c": "1.2/sp2p3",
+    "libs/NitroSDK/os/src/bios_calls.s": "1.2/sp2p3",
+    "libs/NitroSDK/pm/src/power_management_commands.c": "1.2/sp2p3",
+    "libs/NitroSDK/pm/src/power_off_and_amplifier.c": "1.2/sp2p3",
+    "libs/NitroSDK/pm/src/power_register_read.c": "1.2/sp2p3",
+    "libs/NitroSDK/pm/src/power_register_write.c": "1.2/sp2p3",
+    "libs/NitroSDK/pm/src/power_register_write_async.c": "1.2/sp2p3",
+    "libs/NitroSDK/pm/src/sleep_callback_add_delete.c": "1.2/base",
 }
 # Flags from CC_FLAGS that sources under these paths must not get.
 PATH_DROP_FLAGS = {
@@ -108,9 +121,22 @@ PATH_DROP_FLAGS = {
     # Game code in library folders and library code in src/, told apart by its byte stores (docs/compiler.md).
     "libs/NitroSDK/pm/": [],
     "libs/NitroSDK/fs/": [],
-    "libs/NitroSDK/fs/src/code_020867a8.c": ["-avoid_byte strb"],
     "libs/NitroSDK/pm/src/power_": ["-avoid_byte strb"],
     "src/main/code_02081e6c.c": ["-avoid_byte strb"],
+    "libs/NitroSDK/fs/src/directory_path_lookup.c": ["-avoid_byte strb"],
+    "libs/NitroSDK/init/src/autoload_callback.c": [],
+    "libs/NitroSDK/init/src/backward_decompress_and_autoload.s": [],
+    "libs/NitroSDK/init/src/cp15_init.s": [],
+    "libs/NitroSDK/init/src/init_cpu_clear32.s": [],
+    "libs/NitroSDK/init/src/program_entry.s": [],
+    "libs/NitroSDK/init/src/startup_hook.c": [],
+    "libs/NitroSDK/os/src/bios_calls.s": [],
+    "libs/NitroSDK/pm/src/power_management_commands.c": [],
+    "libs/NitroSDK/pm/src/power_off_and_amplifier.c": [],
+    "libs/NitroSDK/pm/src/power_register_read.c": [],
+    "libs/NitroSDK/pm/src/power_register_write.c": [],
+    "libs/NitroSDK/pm/src/power_register_write_async.c": [],
+    "libs/NitroSDK/pm/src/sleep_callback_add_delete.c": ["-avoid_byte strb"],
 }
 # Flags added for sources under these paths. A game with Thumb code: "src/": ["-thumb"], with an empty list for an
 # ARM-only folder or file. An ARM function inside a Thumb file can be written between `#pragma thumb off` and

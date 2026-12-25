@@ -1,10 +1,10 @@
 #include "code_0207cc68.h"
-#include "code_0206ae88.h"
-#include "code_020652a4.h"
-#include "code_0206b374.h"
-#include "code_0206b7ec.h"
-#include "code_0206b9f4.h"
-#include "code_0206bd0c.h"
+#include "extended_palette_loading.h"
+#include "card_common_init.h"
+#include "background_character_loading.h"
+#include "background_screen_loading.h"
+#include "palette_obj_oam_loading.h"
+#include "texture_and_clear_image_loading.h"
 
 void (*const gTransferFunctions[36])() = {
     DoTransfer3dTex,

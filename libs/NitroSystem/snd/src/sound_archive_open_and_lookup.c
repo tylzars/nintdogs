@@ -1,6 +1,6 @@
 #include "sound_archive_open_and_lookup.h"
-#include "code_02087cd8.h"
-#include "code_02087e70.h"
+#include "archive_find_memory_read.h"
+#include "file_read_calls.h"
 
 NNSSndArc *sCurrent;
 BOOL SeekFile(FSFile *file, s32 offset, s32 mode);

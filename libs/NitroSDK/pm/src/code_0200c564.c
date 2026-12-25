@@ -1,6 +1,6 @@
 #include "code_0200c564.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020681f8.h"
+#include "vector_add_subtract_dot.h"
 #include "main/code_020554bc.h"
 #include "code_0208cc84.h"
 #include "code_020a5ee4.h"

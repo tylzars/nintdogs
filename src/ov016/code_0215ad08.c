@@ -2,7 +2,7 @@
 #include "code_020033f8.h"
 #include "code_02005928.h"
 #include "code_02004270.h"
-#include "code_0206906c.h"
+#include "vram_bank_assign.h"
 
 void NopGridEditorCallback(void) {}
 

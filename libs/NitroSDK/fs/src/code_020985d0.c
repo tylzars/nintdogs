@@ -1,8 +1,8 @@
 #include "code_020985d0.h"
-#include "code_02065508.h"
-#include "code_02067c84.h"
+#include "card_rom_backup_access.h"
+#include "fixed_divide_and_inverse.h"
 #include "code_02088dd0.h"
-#include "code_020c608c.h"
+#include "bank_instrument_read_write.h"
 #include "code_02098c60.h"
 
 void SetVoiceInstrument(struct VoiceClip *voice, s32 bankId, s32 instrument) {

@@ -10,7 +10,7 @@
 #include "main/code_02108470.h"
 #include "main/code_02108e70.h"
 #include "main/code_02109614.h"
-#include "code_0206cbc4.h"
+#include "cpu_halfword_copy_clear.h"
 
 struct PanelHandlers *gPanels[14] = {&gEmptyPanelHandlers,
                                      &gCountNumberPanelHandlers,

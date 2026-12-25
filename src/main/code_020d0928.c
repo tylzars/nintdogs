@@ -1,8 +1,8 @@
 #include "main/code_020d0928.h"
 #include "code_020033f8.h"
 #include "code_02006fd8.h"
-#include "code_02065134.h"
-#include "code_02065508.h"
+#include "card_backup_lock.h"
+#include "card_rom_backup_access.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020d25ac.h"
 

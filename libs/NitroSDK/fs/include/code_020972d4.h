@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_02001fb8.h"
+#include "microphone_auto_sampling_start.h"
 
 struct MicSampleBlock {
     /* 0 */ s16 mSampleCount;

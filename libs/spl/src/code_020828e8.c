@@ -1,6 +1,6 @@
 #include "code_020828e8.h"
-#include "background_pointer_getters.h"
-#include "code_02067028.h"
+#include "geometry_matrix_commands.h"
+#include "matrix_4x3_concat_multiply.h"
 #include "main/code_020208f4.h"
 #include "code_02083c80.h"
 #include "code_02083d2c.h"

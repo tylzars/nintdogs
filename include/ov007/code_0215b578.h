@@ -1,7 +1,7 @@
 #pragma once
 
-#include "code_020649cc.h"
-#include "code_0206dc00.h"
+#include "wireless_state_connection_and_data_requests.h"
+#include "block_transfer_replies.h"
 
 #define BT_STATE_READY 0
 #define BT_STATE_RUN 1
