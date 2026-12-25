@@ -7,64 +7,64 @@
 #include "code_02080f80.h"
 
 void SPLDraw_Billboard(struct SPLManager *mgr, ParticleInstance *ptcl) {
-    Vec3 v2;
-    MtxFx43 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    u16 v9;
-    u16 v10;
-    s32 v11;
-    MtxFx43 *v12;
+    Vec3 viewPos;
+    MtxFx43 billboardMtx;
+    s32 alpha;
+    s32 width;
+    s32 height;
+    s32 sinAngle;
+    s32 cosAngle;
+    u16 particleColor;
+    u16 emitterColor;
+    s32 baseScale;
+    MtxFx43 *viewMtx;
 
-    v11 = mgr->mRenderStateEmitter->mResource->mHeader->mBaseScale;
-    v12 = mgr->mRenderStateViewMatrix;
-    v4 = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1)) >> 5;
-    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 24) | (mgr->mMiscPolygonAttr | 0xc0) | (v4 << 16);
+    baseScale = mgr->mRenderStateEmitter->mResource->mHeader->mBaseScale;
+    viewMtx = mgr->mRenderStateViewMatrix;
+    alpha = (ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1)) >> 5;
+    reg_G3_POLYGON_ATTR = (ptcl->mPolygonId << 24) | (mgr->mMiscPolygonAttr | 0xc0) | (alpha << 16);
     reg_G3_POLYGON_ATTR;
-    if (v4 == 0) {
+    if (alpha == 0) {
         return;
     }
-    v6 = ptcl->mSize;
-    v5 = MUL_FIXED12_ROUNDED(v6, v11);
+    height = ptcl->mSize;
+    width = MUL_FIXED12_ROUNDED(height, baseScale);
     switch (mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mScaleMode) {
         case 0:
-            v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
-            v6 = MUL_FIXED12_ROUNDED(v6, ptcl->mScale);
+            width = MUL_FIXED12_ROUNDED(width, ptcl->mScale);
+            height = MUL_FIXED12_ROUNDED(height, ptcl->mScale);
             break;
         case 1:
-            v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
+            width = MUL_FIXED12_ROUNDED(width, ptcl->mScale);
             break;
         case 2:
-            v6 = MUL_FIXED12_ROUNDED(v6, ptcl->mScale);
+            height = MUL_FIXED12_ROUNDED(height, ptcl->mScale);
             break;
     }
-    v2.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
-    v2.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
-    v2.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
-    MTX_MultVec43(&v2, v12, &v2);
-    v7 = SIN_OF_ANGLE(ptcl->mAngle);
-    v8 = COS_OF_ANGLE(ptcl->mAngle);
-    v3.mRows[0].x = MUL_FIXED12_ROUNDED(v8, v5);
-    v3.mRows[1].x = MUL_FIXED12_ROUNDED(-v7, v6);
-    v3.mRows[2].x = 0;
-    v3.mRows[3].x = v2.x;
-    v3.mRows[0].y = MUL_FIXED12_ROUNDED(v7, v5);
-    v3.mRows[1].y = MUL_FIXED12_ROUNDED(v8, v6);
-    v3.mRows[2].y = 0;
-    v3.mRows[3].y = v2.y;
-    v3.mRows[0].z = 0;
-    v3.mRows[1].z = 0;
-    v3.mRows[2].z = 0x1000;
-    v3.mRows[3].z = v2.z;
+    viewPos.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    viewPos.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    viewPos.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
+    MTX_MultVec43(&viewPos, viewMtx, &viewPos);
+    sinAngle = SIN_OF_ANGLE(ptcl->mAngle);
+    cosAngle = COS_OF_ANGLE(ptcl->mAngle);
+    billboardMtx.mRows[0].x = MUL_FIXED12_ROUNDED(cosAngle, width);
+    billboardMtx.mRows[1].x = MUL_FIXED12_ROUNDED(-sinAngle, height);
+    billboardMtx.mRows[2].x = 0;
+    billboardMtx.mRows[3].x = viewPos.x;
+    billboardMtx.mRows[0].y = MUL_FIXED12_ROUNDED(sinAngle, width);
+    billboardMtx.mRows[1].y = MUL_FIXED12_ROUNDED(cosAngle, height);
+    billboardMtx.mRows[2].y = 0;
+    billboardMtx.mRows[3].y = viewPos.y;
+    billboardMtx.mRows[0].z = 0;
+    billboardMtx.mRows[1].z = 0;
+    billboardMtx.mRows[2].z = 0x1000;
+    billboardMtx.mRows[3].z = viewPos.z;
     reg_G3_MTX_IDENTITY = 0;
-    G3_MultMtx43(&v3);
-    v9 = ptcl->mColor;
-    v10 = mgr->mRenderStateEmitter->mColor;
-    reg_G3_COLOR = (u16) ((((v9 & 0x1f) * (v10 & 0x1f)) >> 5) | ((((v9 & 0x3e0) * (v10 & 0x3e0)) >> 15) << 5) |
-                          ((((v9 & 0x7c00) * (v10 & 0x7c00)) >> 25) << 10));
+    G3_MultMtx43(&billboardMtx);
+    particleColor = ptcl->mColor;
+    emitterColor = mgr->mRenderStateEmitter->mColor;
+    reg_G3_COLOR = (u16) ((((particleColor & 0x1f) * (emitterColor & 0x1f)) >> 5) | ((((particleColor & 0x3e0) * (emitterColor & 0x3e0)) >> 15) << 5) |
+                          ((((particleColor & 0x7c00) * (emitterColor & 0x7c00)) >> 25) << 10));
     SPLUtil_DrawXYPlane((u8) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mTexCoordUShift,
                         (u8) mgr->mRenderStateEmitter->mResource->mHeader->mDrawParams.mTexCoordVShift);
 }

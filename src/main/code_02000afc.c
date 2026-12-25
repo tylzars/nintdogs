@@ -1,5 +1,5 @@
 #include "main/code_02000afc.h"
 
-s32 NitroStartUp(s32 a0) {
-    return a0;
+s32 NitroStartUp(s32 value) {
+    return value;
 }

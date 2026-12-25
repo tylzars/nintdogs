@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 NitroStartUp(s32 a0);
+s32 NitroStartUp(s32 value);

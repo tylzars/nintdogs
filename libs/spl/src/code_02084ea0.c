@@ -4,10 +4,10 @@
 #include "code_02080f80.h"
 
 void SPLAnim_ChildAlpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
-    s32 v1;
+    s32 scaledAlpha;
 
-    v1 = (0xff - lifeRate) * 0x1f;
-    ptcl->mAnimAlpha = (u16) (v1 / 0xff);
+    scaledAlpha = (0xff - lifeRate) * 0x1f;
+    ptcl->mAnimAlpha = (u16) (scaledAlpha / 0xff);
 }
 
 static inline void ComputeAxisCrossProduct(const Vec3s16 *lhs, const Vec3s16 *rhs, Vec3s16 *out) {
@@ -17,88 +17,88 @@ static inline void ComputeAxisCrossProduct(const Vec3s16 *lhs, const Vec3s16 *rh
 }
 
 void SPLEmitter_ComputeOrthogonalAxes(struct ParticleEmitter *emtr) {
-    s32 v1;
-    s32 v2;
-    Vec3s16 b0 = {0, 0x1000, 0};
-    Vec3s16 b6;
+    s32 axisType;
+    s32 dot;
+    Vec3s16 upAxis = {0, 0x1000, 0};
+    Vec3s16 axis;
 
-    v1 = emtr->mResource->mHeader->mFlags.mAxis;
-    switch (v1) {
+    axisType = emtr->mResource->mHeader->mFlags.mAxis;
+    switch (axisType) {
         case 2:
-            b6.x = 0x1000;
-            b6.y = 0;
-            b6.z = 0;
+            axis.x = 0x1000;
+            axis.y = 0;
+            axis.z = 0;
             break;
         case 1:
-            b6.x = 0;
-            b6.y = 0x1000;
-            b6.z = 0;
+            axis.x = 0;
+            axis.y = 0x1000;
+            axis.z = 0;
             break;
         case 0:
-            b6.x = 0;
-            b6.y = 0;
-            b6.z = 0x1000;
+            axis.x = 0;
+            axis.y = 0;
+            axis.z = 0x1000;
             break;
         default:
-            VEC_Fx16Normalize(&emtr->mDirection, &b6);
+            VEC_Fx16Normalize(&emtr->mDirection, &axis);
             break;
     }
-    v2 = VEC_Fx16DotProduct(&b0, &b6);
-    if (v2 == 0x1000 || v2 == -0x1000) {
-        b0.x = 0x1000;
-        b0.y = 0;
-        b0.z = 0;
+    dot = VEC_Fx16DotProduct(&upAxis, &axis);
+    if (dot == 0x1000 || dot == -0x1000) {
+        upAxis.x = 0x1000;
+        upAxis.y = 0;
+        upAxis.z = 0;
     }
-    ComputeAxisCrossProduct(&b6, &b0, &emtr->mAxisX);
-    ComputeAxisCrossProduct(&b6, &emtr->mAxisX, &emtr->mAxisY);
+    ComputeAxisCrossProduct(&axis, &upAxis, &emtr->mAxisX);
+    ComputeAxisCrossProduct(&axis, &emtr->mAxisX, &emtr->mAxisY);
     VEC_Fx16Normalize(&emtr->mAxisX, &emtr->mAxisX);
     VEC_Fx16Normalize(&emtr->mAxisY, &emtr->mAxisY);
 }
 
 void SPLUtil_TiltCoordinates(Vec3 *ptclPos, Vec3 *pos, struct ParticleEmitter *emtr) {
-    Vec3s16 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    Vec3s16 b0;
+    Vec3s16 *crossPtr;
+    s32 posZForX;
+    s32 crossX;
+    s32 posXForX;
+    s32 firstAxisX;
+    s32 posYForX;
+    s32 secondAxisX;
+    s32 posZForY;
+    s32 crossY;
+    s32 posXForY;
+    s32 firstAxisY;
+    s32 posYForY;
+    s32 secondAxisY;
+    s32 posZForZ;
+    s32 crossZ;
+    s32 posXForZ;
+    s32 firstAxisZ;
+    s32 posYForZ;
+    s32 secondAxisZ;
+    Vec3s16 cross;
 
-    VEC_Fx16CrossProduct(&emtr->mAxisX, &emtr->mAxisY, &b0);
-    v1 = &b0;
-    VEC_Fx16Normalize(v1, v1);
-    v2 = pos->z;
-    v3 = b0.x;
-    v4 = pos->x;
-    v5 = emtr->mAxisX.x;
-    v6 = pos->y;
-    v7 = emtr->mAxisY.x;
-    ptclPos->x = MUL_FIXED12_ROUNDED(v2, v3) + (MUL_FIXED12_ROUNDED(v4, v5) + MUL_FIXED12_ROUNDED(v6, v7));
-    v8 = pos->z;
-    v9 = b0.y;
-    v10 = pos->x;
-    v11 = emtr->mAxisX.y;
-    v12 = pos->y;
-    v13 = emtr->mAxisY.y;
-    ptclPos->y = MUL_FIXED12_ROUNDED(v8, v9) + (MUL_FIXED12_ROUNDED(v10, v11) + MUL_FIXED12_ROUNDED(v12, v13));
-    v14 = pos->z;
-    v15 = b0.z;
-    v16 = pos->x;
-    v17 = emtr->mAxisX.z;
-    v18 = pos->y;
-    v19 = emtr->mAxisY.z;
-    ptclPos->z = MUL_FIXED12_ROUNDED(v14, v15) + (MUL_FIXED12_ROUNDED(v16, v17) + MUL_FIXED12_ROUNDED(v18, v19));
+    VEC_Fx16CrossProduct(&emtr->mAxisX, &emtr->mAxisY, &cross);
+    crossPtr = &cross;
+    VEC_Fx16Normalize(crossPtr, crossPtr);
+    posZForX = pos->z;
+    crossX = cross.x;
+    posXForX = pos->x;
+    firstAxisX = emtr->mAxisX.x;
+    posYForX = pos->y;
+    secondAxisX = emtr->mAxisY.x;
+    ptclPos->x = MUL_FIXED12_ROUNDED(posZForX, crossX) + (MUL_FIXED12_ROUNDED(posXForX, firstAxisX) + MUL_FIXED12_ROUNDED(posYForX, secondAxisX));
+    posZForY = pos->z;
+    crossY = cross.y;
+    posXForY = pos->x;
+    firstAxisY = emtr->mAxisX.y;
+    posYForY = pos->y;
+    secondAxisY = emtr->mAxisY.y;
+    ptclPos->y = MUL_FIXED12_ROUNDED(posZForY, crossY) + (MUL_FIXED12_ROUNDED(posXForY, firstAxisY) + MUL_FIXED12_ROUNDED(posYForY, secondAxisY));
+    posZForZ = pos->z;
+    crossZ = cross.z;
+    posXForZ = pos->x;
+    firstAxisZ = emtr->mAxisX.z;
+    posYForZ = pos->y;
+    secondAxisZ = emtr->mAxisY.z;
+    ptclPos->z = MUL_FIXED12_ROUNDED(posZForZ, crossZ) + (MUL_FIXED12_ROUNDED(posXForZ, firstAxisZ) + MUL_FIXED12_ROUNDED(posYForZ, secondAxisZ));
 }

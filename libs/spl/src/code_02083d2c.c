@@ -20,89 +20,89 @@ static inline s32 ComputeChildSize(s32 size, s32 sizeScale) {
 }
 
 void SPLEmitter_EmitChildren(ParticleInstance *ptcl, struct ParticleEmitter *emtr, struct ParticleList *list) {
-    ParticleInstance *v12;
-    ParticleChildAnim *v2;
-    s32 v4;
-    s32 v5;
-    s32 v13;
+    ParticleInstance *child;
+    ParticleChildAnim *childAnim;
+    s32 childIndex;
+    s32 childCount;
+    s32 velocityScale;
 
-    v2 = emtr->mResource->mChildAnim;
-    v4 = 0;
-    v5 = v2->mChildCount;
-    if (v5 <= 0) {
+    childAnim = emtr->mResource->mChildAnim;
+    childIndex = 0;
+    childCount = childAnim->mChildCount;
+    if (childCount <= 0) {
         return;
     }
     do {
-        v12 = SPLList_PopFront(list);
-        if (!v12) {
+        child = SPLList_PopFront(list);
+        if (!child) {
             return;
         }
-        SPLList_PushFront(&emtr->mChildParticles, v12);
-        v12->mOffset = ptcl->mOffset;
-        v13 = FX_Div(v2->mVelocityScale << 0xc, 0xff000);
-        v12->mVelocity.x = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.x, v13), v2);
-        v12->mVelocity.y = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.y, v13), v2);
-        v12->mVelocity.z = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.z, v13), v2);
-        v12->mEmitterPosition = ptcl->mEmitterPosition;
-        v12->mSize = ComputeChildSize(ptcl->mSize * ptcl->mScale >> 0xc, v2->mSizeScale);
-        v12->mScale = 0x1000;
-        if (v2->mOwnColor) {
-            v12->mColor = v2->mColor;
+        SPLList_PushFront(&emtr->mChildParticles, child);
+        child->mOffset = ptcl->mOffset;
+        velocityScale = FX_Div(childAnim->mVelocityScale << 0xc, 0xff000);
+        child->mVelocity.x = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.x, velocityScale), childAnim);
+        child->mVelocity.y = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.y, velocityScale), childAnim);
+        child->mVelocity.z = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.z, velocityScale), childAnim);
+        child->mEmitterPosition = ptcl->mEmitterPosition;
+        child->mSize = ComputeChildSize(ptcl->mSize * ptcl->mScale >> 0xc, childAnim->mSizeScale);
+        child->mScale = 0x1000;
+        if (childAnim->mOwnColor) {
+            child->mColor = childAnim->mColor;
         } else {
-            v12->mColor = ptcl->mColor;
+            child->mColor = ptcl->mColor;
         }
-        v12->mBaseAlpha = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
-        v12->mAnimAlpha = 31;
-        switch (v2->mInheritAngle) {
+        child->mBaseAlpha = ptcl->mBaseAlpha * (ptcl->mAnimAlpha + 1) >> 5;
+        child->mAnimAlpha = 31;
+        switch (childAnim->mInheritAngle) {
             case 2:
-                v12->mAngle = ptcl->mAngle;
-                v12->mAngleSpeed = ptcl->mAngleSpeed;
+                child->mAngle = ptcl->mAngle;
+                child->mAngleSpeed = ptcl->mAngleSpeed;
                 break;
             case 0:
-                v12->mAngle = 0;
-                v12->mAngleSpeed = 0;
+                child->mAngle = 0;
+                child->mAngleSpeed = 0;
                 break;
             case 1:
-                v12->mAngle = ptcl->mAngle;
-                v12->mAngleSpeed = 0;
+                child->mAngle = ptcl->mAngle;
+                child->mAngleSpeed = 0;
                 break;
         }
-        v12->mLife = v2->mLife;
-        v12->mAge = 0;
-        v12->mTextureIndex = v2->mTextureIndex;
-        v12->mSecondTimeScale = 0xffff / ((s32) ((u32) ptcl->mLife >> 1));
-        v12->mFirstTimeScale = 0xffff / ptcl->mLife;
-        v4++;
-        v12->mSecondTimeOffset = 0;
-    } while (v4 < v2->mChildCount);
+        child->mLife = childAnim->mLife;
+        child->mAge = 0;
+        child->mTextureIndex = childAnim->mTextureIndex;
+        child->mSecondTimeScale = 0xffff / ((s32) ((u32) ptcl->mLife >> 1));
+        child->mFirstTimeScale = 0xffff / ptcl->mLife;
+        childIndex++;
+        child->mSecondTimeOffset = 0;
+    } while (childIndex < childAnim->mChildCount);
 }
 
 static inline void WritePlaneTexCoord(s32 texU, s32 texV) {
     *(volatile s32 *) 0x4000488 = (u16) (s16) (texU >> 8) | ((u16) (s16) (texV >> 8) << 0x10);
 }
 
-void SPLUtil_DrawXYPlane(u8 a0, u8 a1) {
+void SPLUtil_DrawXYPlane(u8 texCoordUShift, u8 texCoordVShift) {
     *(volatile s32 *) 0x4000500 = 1;
     WritePlaneTexCoord(0, 0);
     *(volatile s32 *) 0x4000490 = 0x103c0;
-    WritePlaneTexCoord(0x1000 << a0, 0);
+    WritePlaneTexCoord(0x1000 << texCoordUShift, 0);
     *(volatile s32 *) 0x4000490 = 0x10040;
-    WritePlaneTexCoord(0x1000 << a0, 0x1000 << a1);
+    WritePlaneTexCoord(0x1000 << texCoordUShift, 0x1000 << texCoordVShift);
     *(volatile s32 *) 0x4000490 = 0xf0040;
-    WritePlaneTexCoord(0, 0x1000 << a1);
+    WritePlaneTexCoord(0, 0x1000 << texCoordVShift);
     *(volatile s32 *) 0x4000490 = 0xf03c0;
     *(volatile s32 *) 0x4000504 = 0;
 }
 
-void SPLUtil_DrawXZPlane(s32 a0, s32 a1) {
+void SPLUtil_DrawXZPlane(s32 texCoordUShift, s32 texCoordVShift) {
     *(volatile s32 *) 0x4000500 = 1;
     WritePlaneTexCoord(0, 0);
     *(volatile s32 *) 0x4000490 = 0x40003c0;
-    WritePlaneTexCoord(0x1000 << a0, 0);
+    WritePlaneTexCoord(0x1000 << texCoordUShift, 0);
     *(volatile s32 *) 0x4000490 = 0x4000040;
-    WritePlaneTexCoord(0x1000 << a0, 0x1000 << a1);
+    WritePlaneTexCoord(0x1000 << texCoordUShift, 0x1000 << texCoordVShift);
     *(volatile s32 *) 0x4000490 = 0x3c000040;
-    WritePlaneTexCoord(0, 0x1000 << a1);
+    WritePlaneTexCoord(0, 0x1000 << texCoordVShift);
     *(volatile s32 *) 0x4000490 = 0x3c0003c0;
     *(volatile s32 *) 0x4000504 = 0;
 }

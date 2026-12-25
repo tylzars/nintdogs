@@ -13,31 +13,31 @@ struct LayoutLabel *GetLayoutLabel(struct LabelLayout *layout, s32 index) {
 }
 
 s32 GetLayoutAxisStartX(LayoutAxis axis, s32 size) {
-    s32 v1;
+    s32 start;
 
-    v1 = axis.mPosition;
+    start = axis.mPosition;
     switch (axis.mAlign) {
         case 1:
-            v1 -= (size + 1) / 2;
+            start -= (size + 1) / 2;
             break;
         case 2:
-            v1 -= size;
+            start -= size;
             break;
     }
-    return v1;
+    return start;
 }
 
 s32 GetLayoutAxisStartY(LayoutAxis axis, s32 size) {
-    s32 v1;
+    s32 start;
 
-    v1 = axis.mPosition;
+    start = axis.mPosition;
     switch (axis.mAlign) {
         case 1:
-            v1 -= (size + 1) / 2;
+            start -= (size + 1) / 2;
             break;
         case 2:
-            v1 -= size;
+            start -= size;
             break;
     }
-    return v1;
+    return start;
 }

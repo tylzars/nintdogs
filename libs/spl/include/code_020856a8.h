@@ -28,11 +28,11 @@ struct ParticleBehaviorRandom {
     /* 6 */ u16 mInterval;
 };
 
-void SPLBehavior_ApplyRandom(struct ParticleBehaviorRandom *a0, ParticleInstance *a1, Vec3 *a2);
-void SPLBehavior_ApplyMagnet(struct ParticleBehaviorPoint *a0, ParticleInstance *a1, Vec3 *a2);
-void SPLBehavior_ApplySpin(struct ParticleBehaviorSpin *a0, ParticleInstance *a1);
-void SPLBehavior_ApplyCollisionPlane(struct ParticleBehaviorCollisionPlane *a0, ParticleInstance *a1);
-void SPLBehavior_ApplyConvergence(struct ParticleBehaviorPoint *a0, ParticleInstance *a1);
+void SPLBehavior_ApplyRandom(struct ParticleBehaviorRandom *random, ParticleInstance *ptcl, Vec3 *acc);
+void SPLBehavior_ApplyMagnet(struct ParticleBehaviorPoint *magnet, ParticleInstance *ptcl, Vec3 *acc);
+void SPLBehavior_ApplySpin(struct ParticleBehaviorSpin *spin, ParticleInstance *ptcl);
+void SPLBehavior_ApplyCollisionPlane(struct ParticleBehaviorCollisionPlane *plane, ParticleInstance *ptcl);
+void SPLBehavior_ApplyConvergence(struct ParticleBehaviorPoint *convergence, ParticleInstance *ptcl);
 void MTX_RotX33_(MtxFx33 *a0, s32 a1, s32 a2);
 void MTX_RotY33_(MtxFx33 *a0, s32 a1, s32 a2);
 void MTX_RotZ33_(MtxFx33 *a0, s32 a1, s32 a2);
