@@ -22,6 +22,11 @@
 #define CELL_XFORM_SET_ROT_Z 4
 #define CELL_XFORM_SET_MOVE 8
 
+// Bit 0 of NNSG2dCellDataBank.mCellBankAttr: each cell ends with its bounds.
+#define CELL_BANK_ATTR_HAS_BOUNDS 1
+// Size of a cell without its bounds.
+#define CELL_SIZE_WITHOUT_BOUNDS 8
+
 // Two words.
 typedef struct NNSG2dCellVramTransferData {
     /* 00 */ u32 mSrcDataOffset;

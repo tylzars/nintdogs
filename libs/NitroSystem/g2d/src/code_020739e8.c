@@ -3,7 +3,7 @@
 BOOL GetUnpackedPaletteData(NNSG2dBinaryFileHeader *file, NNSG2dPaletteData **data) {
     NNSG2dBinaryBlockHeader *block;
 
-    block = FindPartByTag(file, 0x504c5454);
+    block = FindPartByTag(file, GRAPHICS_BLOCK_PLTT);
     if (block == NULL) {
         *data = NULL;
         return FALSE;

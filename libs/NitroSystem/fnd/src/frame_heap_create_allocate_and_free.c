@@ -1,7 +1,5 @@
 #include "code_0207def0.h"
 
-void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
-
 // Records both allocation positions under tagName in a 16-byte entry taken from the front; returns 0 when there is no
 // room for it.
 BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
@@ -11,8 +9,8 @@ BOOL NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
 
     frmHeap = FRAME_HEAP_HEAD(heap);
     oldHead = frmHeap->mHeadAllocator;
-    state = AllocFromHead_(frmHeap, 0x10, 4);
-    if (state == 0) {
+    state = AllocFromHead_(frmHeap, sizeof(NNSiFndFrmHeapState), 4);
+    if (state == NULL) {
         return FALSE;
     }
     state->mTagName = tagName;
@@ -27,17 +25,16 @@ BOOL NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     NNSiFndFrmHeapState *state;
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRM_HEAP_BODY(heap);
+    frmHeap = FRAME_HEAP_HEAD(heap);
     state = frmHeap->mState;
-    if (tagName != 0 && state != 0) {
-        do {
+    if (tagName != 0) {
+        for (; state != NULL; state = state->mPrevState) {
             if (state->mTagName == tagName) {
                 break;
             }
-            state = state->mPrevState;
-        } while (state != 0);
+        }
     }
-    if (state == 0) {
+    if (state == NULL) {
         return FALSE;
     }
     frmHeap->mHeadAllocator = state->mHeadAllocator;

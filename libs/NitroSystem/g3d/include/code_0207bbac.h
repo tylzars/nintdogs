@@ -1,5 +1,6 @@
 #pragma once
 
 #include "code_020742bc.h"
+#include "matrix_concat_and_fixed_division.h"
 
-void FillTexMtxNoResetTranslate(s32 *a, NNSG3dMatAnmResult *b);
+void FillTexMtxNoResetTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult);

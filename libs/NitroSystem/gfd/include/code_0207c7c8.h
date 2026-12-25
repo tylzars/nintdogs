@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void NNS_GfdInitFrmTexVramManager(u32 numBanks, s32 useAsDefault);
+void NNS_GfdInitFrmTexVramManager(u32 numBanks, BOOL useAsDefault);

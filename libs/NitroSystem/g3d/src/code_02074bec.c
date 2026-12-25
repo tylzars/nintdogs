@@ -3,18 +3,18 @@
 // Combines the visibility animations of every animation object of the list for one node.
 BOOL NNSi_G3dAnmBlendVis(NNSG3dVisAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     NNSG3dVisAnmResult visResult;
-    BOOL ret = FALSE;
+    BOOL blended = FALSE;
 
-    result->mIsVisible = 0;
+    result->mIsVisible = FALSE;
     do {
         u32 mapValue = anmObj->mMapData[nodeId];
 
         if (mapValue & 0x100) {
-            anmObj->mFuncAnm(&visResult, anmObj, mapValue & 0xff);
+            anmObj->mFuncAnm(&visResult, anmObj, mapValue & ANM_MAP_DATA_INDEX_MASK);
             result->mIsVisible |= visResult.mIsVisible;
-            ret = TRUE;
+            blended = TRUE;
         }
         anmObj = anmObj->mNext;
-    } while (anmObj != 0);
-    return ret;
+    } while (anmObj != NULL);
+    return blended;
 }

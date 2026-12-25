@@ -3,15 +3,12 @@
 void updateHintVec_(u32 *pVec, const NNSG3dAnmObj *pAnmObj) {
     s32 mapIndex;
 
-    if (pAnmObj == 0) {
-        return;
-    }
-    do {
+    while (pAnmObj != NULL) {
         for (mapIndex = 0; mapIndex < pAnmObj->mNumMapData; mapIndex++) {
-            if (pAnmObj->mMapData[mapIndex] & 0x100) {
+            if (pAnmObj->mMapData[mapIndex] & ANM_MAP_DATA_VALID) {
                 pVec[mapIndex >> 5] |= 1 << (mapIndex & 31);
             }
         }
         pAnmObj = pAnmObj->mNext;
-    } while (pAnmObj != 0);
+    }
 }

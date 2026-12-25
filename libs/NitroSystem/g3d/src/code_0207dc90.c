@@ -7,7 +7,7 @@ u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle heap, void *memBlock, u32 size) {
     u32 oldSize;
     u8 *newEnd;
 
-    frameHeap = FRM_HEAP_BODY(heap);
+    frameHeap = FRAME_HEAP_HEAD(heap);
     if (size == 0) {
         size = 1;
     }
@@ -21,7 +21,7 @@ u32 ResizeFrameHeapHeadBlock(NNSFndHeapHandle heap, void *memBlock, u32 size) {
         if (newEnd - frameHeap->mTailAllocator > 0) {
             return 0;
         }
-        if (((u16) (heap->mAttribute & 0xff) & 1) != 0) {
+        if ((u16) (heap->mAttribute & HEAP_OPTION_FLAG_MASK) & HEAP_OPTION_ZERO_CLEAR) {
             vu32 zero = 0;
             MIi_CpuClear32(zero, frameHeap->mHeadAllocator, size - oldSize);
         }

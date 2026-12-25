@@ -74,10 +74,11 @@ u32 GetTexSRTAnmSinCosVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, u32 data
     const FxPairS16 *values;
     u32 lastStep;
     u32 sample;
+    u32 nextSample;
     s32 sinValue;
-    s32 sSub;
+    s32 sinNext;
     s32 cosValue;
-    s32 cSub;
+    s32 cosNext;
 
     if (info & 0x20000000) {
         return data;
@@ -104,18 +105,18 @@ u32 GetTexSRTAnmSinCosVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, u32 data
             }
             if (frame & 1) {
                 if (frame & 2) {
-                    lastStep = frame >> 2;
-                    sample = lastStep + 1;
+                    nextSample = frame >> 2;
+                    sample = nextSample + 1;
                 } else {
                     sample = frame >> 2;
-                    lastStep = sample + 1;
+                    nextSample = sample + 1;
                 }
                 sinValue = values[sample].mFirst;
-                sSub = values[lastStep].mFirst;
+                sinNext = values[nextSample].mFirst;
                 cosValue = values[sample].mSecond;
-                cSub = values[lastStep].mSecond;
-                sinValue = sinValue * 3 + sSub;
-                cosValue = cosValue * 3 + cSub;
+                cosNext = values[nextSample].mSecond;
+                sinValue = sinValue * 3 + sinNext;
+                cosValue = cosValue * 3 + cosNext;
                 return (sinValue >> 2 & 0xffff) | (cosValue >> 2 << 16);
             }
             sample = frame >> 2;
@@ -127,8 +128,8 @@ single:
     return ((const u32 *) values)[frame];
 half:
     sinValue = values[sample].mFirst;
-    sSub = (values + sample)[1].mFirst;
+    sinNext = (values + sample)[1].mFirst;
     cosValue = (values + sample)->mSecond;
-    cSub = (values + sample)[1].mSecond;
-    return (((sinValue + sSub) >> 1) & 0xffff) | ((cosValue + cSub) >> 1 << 16);
+    cosNext = (values + sample)[1].mSecond;
+    return (((sinValue + sinNext) >> 1) & 0xffff) | ((cosValue + cosNext) >> 1 << 16);
 }

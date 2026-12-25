@@ -8,22 +8,22 @@
 #include "registers.h"
 #include "code_02068744.h"
 
-s32 NNS_G3dFlagUseFastDma;
+BOOL NNS_G3dFlagUseFastDma;
 s32 *NNS_G3dGeBuffer;
 
 volatile u32 NNS_G3dFlagGXDmaAsync;
 
 void simpleUnlock_(s32 *target) {
-    *target = 0;
+    *target = FALSE;
 }
 
-s32 NNS_G3dGeUseFastDma(s32 enabled) {
+BOOL NNS_G3dGeUseFastDma(BOOL enabled) {
     NNS_G3dFlagUseFastDma = enabled;
     return enabled;
 }
 
 void NNS_G3dGeSendDL(u8 *commands, u32 commandLength) {
-    s32 useFastDma;
+    BOOL useFastDma;
 
     if (commandLength < 0x100 || GXi_DmaId == -1) {
         NNS_G3dGeBufferOP_N(*(u32 *) commands, commands + 4, (commandLength >> 2) - 1);
@@ -31,8 +31,8 @@ void NNS_G3dGeSendDL(u8 *commands, u32 commandLength) {
     }
     NNS_G3dGeFlushBuffer();
     useFastDma = NNS_G3dFlagUseFastDma;
-    NNS_G3dFlagGXDmaAsync = 1;
-    if (useFastDma != 0) {
+    NNS_G3dFlagGXDmaAsync = TRUE;
+    if (useFastDma) {
         MI_SendGXCommandAsyncFast(GXi_DmaId, commands, commandLength, (void (*)(u32)) simpleUnlock_,
                                   (u32) &NNS_G3dFlagGXDmaAsync);
         return;
@@ -40,13 +40,14 @@ void NNS_G3dGeSendDL(u8 *commands, u32 commandLength) {
     MI_SendGXCommandAsync(GXi_DmaId, commands, commandLength, (void (*)()) simpleUnlock_, (u32) &NNS_G3dFlagGXDmaAsync);
 }
 
+// NNS_G3dGeBuffer holds the number of buffered words, then the words.
 void NNS_G3dGeBufferOP_N(s32 command, void *parameters, s32 parameterCount) {
     s32 wordCount;
 
-    if (NNS_G3dGeBuffer != 0) {
-        if (NNS_G3dFlagGXDmaAsync != 0) {
+    if (NNS_G3dGeBuffer != NULL) {
+        if (NNS_G3dFlagGXDmaAsync) {
             wordCount = NNS_G3dGeBuffer[0];
-            if ((u32) (wordCount + 1 + parameterCount) <= 0xc0) {
+            if ((u32) (wordCount + 1 + parameterCount) <= GEOMETRY_BUFFER_COMMAND_WORDS) {
                 NNS_G3dGeBuffer[0] = wordCount + 1;
                 (NNS_G3dGeBuffer + 1)[wordCount] = command;
                 if (parameterCount == 0) {
@@ -59,10 +60,10 @@ void NNS_G3dGeBufferOP_N(s32 command, void *parameters, s32 parameterCount) {
         }
         if (NNS_G3dGeBuffer[0] != 0) {
             NNS_G3dGeFlushBuffer();
-        } else if (NNS_G3dFlagGXDmaAsync != 0) {
+        } else if (NNS_G3dFlagGXDmaAsync) {
             NNS_G3dGeWaitSendDL();
         }
-    } else if (NNS_G3dFlagGXDmaAsync != 0) {
+    } else if (NNS_G3dFlagGXDmaAsync) {
         NNS_G3dGeWaitSendDL();
     }
     reg_G3X_GXFIFO = command;

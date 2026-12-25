@@ -10,6 +10,20 @@ struct TexMtxCommand {
     /* 48 */ u32 mMtxModePosVec;
 };
 
+// Scales the texture matrix by the magnification of the result.
+static inline void ApplyTexMtxMagnification_inline(MtxFx44 *matrix, const NNSG3dMatAnmResult *matAnmResult) {
+    if (matAnmResult->mMagW != FIXED12_UNIT) {
+        matrix->mRows[0].x = MUL_FIXED12_NO_ROUND(matAnmResult->mMagW, matrix->mRows[0].x);
+        matrix->mRows[0].y = MUL_FIXED12_NO_ROUND(matAnmResult->mMagW, matrix->mRows[0].y);
+        matrix->mRows[3].x = MUL_FIXED12_NO_ROUND(matAnmResult->mMagW, matrix->mRows[3].x);
+    }
+    if (matAnmResult->mMagH != FIXED12_UNIT) {
+        matrix->mRows[1].x = MUL_FIXED12_NO_ROUND(matAnmResult->mMagH, matrix->mRows[1].x);
+        matrix->mRows[1].y = MUL_FIXED12_NO_ROUND(matAnmResult->mMagH, matrix->mRows[1].y);
+        matrix->mRows[3].y = MUL_FIXED12_NO_ROUND(matAnmResult->mMagH, matrix->mRows[3].y);
+    }
+}
+
 extern void (*calcTexMtx_[])();
 
 void texmtxCalc_flagTRS_(MtxFx44 *matrix);

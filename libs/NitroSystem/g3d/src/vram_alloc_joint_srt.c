@@ -1,10 +1,10 @@
 #include "vram_alloc_joint_srt.h"
 
-void FillTexMtxNoResetScale(s32 *a, NNSG3dMatAnmResult *b) {
-    a[0] = b->mScaleST[0];
-    a[5] = b->mScaleST[1];
-    a[1] = 0;
-    a[12] = ((0x1000 - b->mScaleST[0]) * b->mOrigWidth) << 3;
-    a[13] = ((0x1000 - b->mScaleST[1]) * b->mOrigHeight) << 3;
-    a[4] = 0;
+void FillTexMtxNoResetScale(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
+    matrix->mRows[0].x = matAnmResult->mScaleST[0];
+    matrix->mRows[1].y = matAnmResult->mScaleST[1];
+    matrix->mRows[0].y = 0;
+    matrix->mRows[3].x = ((FIXED12_UNIT - matAnmResult->mScaleST[0]) * matAnmResult->mOrigWidth) << 3;
+    matrix->mRows[3].y = ((FIXED12_UNIT - matAnmResult->mScaleST[1]) * matAnmResult->mOrigHeight) << 3;
+    matrix->mRows[1].x = 0;
 }

@@ -3,8 +3,6 @@
 #include "code_02002e40.h"
 #include "code_0207d42c.h"
 
-void MIi_CpuClear32(u32 data, void *dest, u32 size);
-
 NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) {
     NNSiFndHeapHead *heap;
     NNSiFndExpHeapHead *expHeap;
@@ -19,11 +17,11 @@ NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) 
     expHeap->mFeature &= ~1;
     range.mStart = heap->mHeapStart;
     range.mEnd = heap->mHeapEnd;
-    block = InitMBlock(&range, 0x4652);
+    block = InitMBlock(&range, EXP_HEAP_MBLOCK_FREE);
     expHeap->mMbFreeList.mHead = block;
     expHeap->mMbFreeList.mTail = block;
-    expHeap->mMbUsedList.mHead = 0;
-    expHeap->mMbUsedList.mTail = 0;
+    expHeap->mMbUsedList.mHead = NULL;
+    expHeap->mMbUsedList.mTail = NULL;
     return heap;
 }
 
@@ -47,25 +45,19 @@ void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *expHeap, NNSiFndExpHeapMBl
     if ((u32) freeRegion.mEnd - (u32) freeRegion.mStart < EXP_HEAP_MIN_FREE_BLOCK_SIZE) {
         freeRegion.mEnd = freeRegion.mStart;
     } else {
-        prev = InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&freeRegion, 0x4652), prev);
+        prev = InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&freeRegion, EXP_HEAP_MBLOCK_FREE), prev);
     }
     if ((u32) rightRegion.mEnd - (u32) rightRegion.mStart < EXP_HEAP_MIN_FREE_BLOCK_SIZE) {
         rightRegion.mStart = rightRegion.mEnd;
     } else {
-        InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&rightRegion, 0x4652), prev);
+        InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&rightRegion, EXP_HEAP_MBLOCK_FREE), prev);
     }
     clearSize = (u32) rightRegion.mStart - (u32) freeRegion.mEnd;
-    {
-        volatile u32 zero;
-
-        if ((u16) (((NNSiFndHeapHead *) expHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
-            zero = 0;
-            MIi_CpuClear32(zero, freeRegion.mEnd, clearSize);
-        }
-    }
+    ClearIfZeroClearHeap_inline((NNSiFndHeapHead *) expHeap - 1, freeRegion.mEnd, clearSize);
     usedRegion.mStart = usedBlock;
     usedRegion.mEnd = rightRegion.mStart;
-    usedBlock = InitMBlock(&usedRegion, 0x5544);
+    usedBlock = InitMBlock(&usedRegion, EXP_HEAP_MBLOCK_USED);
+    // mAttribute: bit 15 the direction, bits 8 to 14 the padding in front of the header, bits 0 to 7 the group ID.
     usedBlock->mAttribute &= ~0x8000;
     usedBlock->mAttribute |= (direction & 1) << 15;
     {
@@ -98,12 +90,12 @@ void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment) {
     u32 firstFit;
 
     expHeap = EXP_HEAP_HEAD(heap);
-    firstFit = (u16) (expHeap->mFeature & 1) == 0 ? 1 : 0;
+    firstFit = (u16) (expHeap->mFeature & 1) == 0 ? TRUE : FALSE;
     block = expHeap->mMbFreeList.mHead;
-    bestBlock = 0;
+    bestBlock = NULL;
     bestStart = 0;
     bestSize = -1;
-    if (block != 0) {
+    if (block != NULL) {
         mask = alignment - 1;
         do {
             start = (mask + ((u32) (block + 1))) & ~mask;
@@ -112,7 +104,7 @@ void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment) {
                 bestBlock = block;
                 bestSize = blockSize;
                 bestStart = start;
-                if (firstFit != 0) {
+                if (firstFit) {
                     break;
                 }
                 if (blockSize == size) {
@@ -120,10 +112,10 @@ void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment) {
                 }
             }
             block = block->mMBHeadNext;
-        } while (block != 0);
+        } while (block != NULL);
     }
-    if (bestBlock == 0) {
-        return 0;
+    if (bestBlock == NULL) {
+        return NULL;
     }
     return AllocUsedBlockFromFreeBlock(expHeap, bestBlock, (void *) bestStart, size, 0);
 }
@@ -143,24 +135,22 @@ void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment) {
     u32 firstFit;
 
     expHeap = EXP_HEAP_HEAD(heap);
-    firstFit = (u16) (expHeap->mFeature & 1) == 0 ? 1 : 0;
+    firstFit = (u16) (expHeap->mFeature & 1) == 0 ? TRUE : FALSE;
     bestSize = -1;
-    bestBlock = 0;
+    bestBlock = NULL;
     block = expHeap->mMbFreeList.mTail;
     bestStart = 0;
-    if (block != 0) {
+    if (block != NULL) {
         mask = ~(alignment - 1);
         do {
-            u32 size0 = block->mBlockSize;
-
-            blockSize = size0;
+            blockSize = block->mBlockSize;
             start = (blockSize + ((u32) (block + 1)) - size) & mask;
             offset = start - ((u32) (block + 1));
             if (offset >= 0 && bestSize > blockSize) {
                 bestBlock = block;
                 bestSize = (u32) blockSize;
                 bestStart = start;
-                if (firstFit != 0) {
+                if (firstFit) {
                     break;
                 }
                 if (blockSize == size) {
@@ -168,10 +158,10 @@ void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment) {
                 }
             }
             block = block->mMBHeadPrev;
-        } while (block != 0);
+        } while (block != NULL);
     }
-    if (bestBlock == 0) {
-        return 0;
+    if (bestBlock == NULL) {
+        return NULL;
     }
     return AllocUsedBlockFromFreeBlock(expHeap, bestBlock, (void *) bestStart, size, 1);
 }
@@ -184,9 +174,8 @@ BOOL RecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region) {
     NNSiFndExpHeapMBlockHead *prev;
 
     merged = *region;
-    prev = 0;
-    block = expHeap->mMbFreeList.mHead;
-    while (block != 0) {
+    prev = NULL;
+    for (block = expHeap->mMbFreeList.mHead; block != NULL; block = block->mMBHeadNext) {
         if ((void *) block < region->mStart) {
             prev = block;
         } else {
@@ -196,9 +185,8 @@ BOOL RecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region) {
             }
             break;
         }
-        block = block->mMBHeadNext;
     }
-    if (prev != 0) {
+    if (prev != NULL) {
         u32 end = prev->mBlockSize + ((u32) (prev + 1));
 
         if (end == (u32) region->mStart) {
@@ -207,10 +195,10 @@ BOOL RecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region) {
         }
     }
     if ((u32) merged.mEnd - (u32) merged.mStart < EXP_HEAP_MIN_FREE_BLOCK_SIZE) {
-        return 0;
+        return FALSE;
     }
-    InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&merged, 0x4652), prev);
-    return 1;
+    InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&merged, EXP_HEAP_MBLOCK_FREE), prev);
+    return TRUE;
 }
 
 // Sets up an Exp heap in the memory of size bytes at startAddress, or returns NULL when it is too small.
@@ -219,8 +207,10 @@ NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFla
 
     bufferEnd = (void *) ((size + (u32) startAddress) & ~3);
     startAddress = (void *) (((u32) startAddress + 3) & ~3);
-    if (startAddress > bufferEnd || (u32) bufferEnd - (u32) startAddress < 0x4c) {
-        return 0;
+    if (startAddress > bufferEnd || (u32) bufferEnd - (u32) startAddress < sizeof(NNSiFndHeapHead) +
+                                                                               sizeof(NNSiFndExpHeapHead) +
+                                                                               sizeof(NNSiFndExpHeapMBlockHead) + 4) {
+        return NULL;
     }
     return InitExpHeap(startAddress, bufferEnd, optFlag);
 }

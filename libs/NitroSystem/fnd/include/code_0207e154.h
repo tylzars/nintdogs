@@ -20,4 +20,4 @@ struct NNSFndArchive {
     /* 58 */ u8 *mFileImage;
 };
 
-s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header);
+BOOL ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header);

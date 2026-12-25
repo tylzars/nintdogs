@@ -17,14 +17,14 @@ NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry) 
     NNSSndSeqArcSeqInfo *record;
 
     if (entry < 0) {
-        return 0;
+        return NULL;
     }
     if (entry >= archive->mCount) {
-        return 0;
+        return NULL;
     }
-    record = PTR_AT(NNSSndSeqArcSeqInfo, archive->mInfo, entry * 12);
+    record = PTR_AT(NNSSndSeqArcSeqInfo, archive->mInfo, entry * sizeof(*record));
     if (record->mOffset == -1) {
-        return 0;
+        return NULL;
     }
     return record;
 }

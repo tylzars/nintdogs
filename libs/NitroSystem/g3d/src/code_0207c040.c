@@ -1,10 +1,10 @@
 #include "code_0207c040.h"
 
-void FillTexMtxAfterResetScale(s32 *a, NNSG3dMatAnmResult *b) {
-    a[0] = b->mScaleST[0];
-    a[5] = b->mScaleST[1];
-    a[1] = 0;
-    a[12] = 0;
-    a[13] = (-b->mOrigHeight * (b->mScaleST[1] - 0x1000)) << 4;
-    a[4] = 0;
+void FillTexMtxAfterResetScale(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
+    matrix->mRows[0].x = matAnmResult->mScaleST[0];
+    matrix->mRows[1].y = matAnmResult->mScaleST[1];
+    matrix->mRows[0].y = 0;
+    matrix->mRows[3].x = 0;
+    matrix->mRows[3].y = (-matAnmResult->mOrigHeight * (matAnmResult->mScaleST[1] - FIXED12_UNIT)) << 4;
+    matrix->mRows[1].x = 0;
 }

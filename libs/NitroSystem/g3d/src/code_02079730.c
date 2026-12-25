@@ -27,21 +27,21 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
     if ((flags & NODE_FLAG_MOVE_OMITTED) == 0) {
         rotData += 6;
     }
-    if ((flags & 2) == 0) {
-        if ((flags & 8) != 0) {
-            pivot = (flags & 0xf0) >> 4;
+    if ((flags & NODE_DATA_ROT_OMITTED) == 0) {
+        if (flags & NODE_DATA_ROT_TWO_VALUES) {
+            pivot = (flags & NODE_DATA_ROT_FIXED_INDEX_MASK) >> 4;
             first = rotData[0];
             second = rotData[1];
             MI_Zero36B(out->mRot.mElements);
-            pivotValue = (node->mFlag & NODE_DATA_ROT_FIXED_NEGATIVE) != 0 ? -0x1000 : 0x1000;
+            pivotValue = (node->mFlag & NODE_DATA_ROT_FIXED_NEGATIVE) ? -FIXED12_UNIT : FIXED12_UNIT;
             out->mRot.mElements[pivot] = pivotValue;
             out->mRot.mElements[gRotPivotIndices[pivot].mFirstElement] = first;
             out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[0]] = second;
-            if ((node->mFlag & NODE_DATA_ROT_FLIP_SECOND) != 0) {
+            if (node->mFlag & NODE_DATA_ROT_FLIP_SECOND) {
                 second = -second;
             }
             out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[1]] = second;
-            if ((node->mFlag & NODE_DATA_ROT_FLIP_FIRST) != 0) {
+            if (node->mFlag & NODE_DATA_ROT_FLIP_FIRST) {
                 first = -first;
             }
             out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[2]] = first;
@@ -65,12 +65,6 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
     BOOL interpolate;
     u32 flags;
     const u32 *cursor;
-    s32 row1Z;
-    s32 row0Y;
-    s32 row0X;
-    s32 row1Y;
-    s32 row0Z;
-    s32 row1X;
     s32 scaleX[2];
     s32 scaleY[2];
     s32 scaleZ[2];
@@ -82,15 +76,15 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
         return;
     }
     cursor++;
-    if ((frame & 0xfff) != 0 && (jntAnm->mFlag & 1) != 0) {
-        interpolate = 1;
+    if ((frame & FIXED12_FRACTION_MASK) != 0 && (jntAnm->mFlag & JOINT_ANIM_BLEND_FRAMES)) {
+        interpolate = TRUE;
     } else {
-        interpolate = 0;
+        interpolate = FALSE;
     }
     out->mFlag = 0;
     if ((flags & 6) == 0) {
         if ((flags & 8) == 0) {
-            if (interpolate != 0) {
+            if (interpolate) {
                 getTransDataEx_(&out->mTrans.x, frame, cursor, jntAnm);
             } else {
                 getTransData_(&out->mTrans.x, frame, cursor, jntAnm);
@@ -100,7 +94,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             out->mTrans.x = *cursor++;
         }
         if ((flags & 0x10) == 0) {
-            if (interpolate != 0) {
+            if (interpolate) {
                 getTransDataEx_(&out->mTrans.y, frame, cursor, jntAnm);
             } else {
                 getTransData_(&out->mTrans.y, frame, cursor, jntAnm);
@@ -110,7 +104,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             out->mTrans.y = *cursor++;
         }
         if ((flags & 0x20) == 0) {
-            if (interpolate != 0) {
+            if (interpolate) {
                 getTransDataEx_(&out->mTrans.z, frame, cursor, jntAnm);
             } else {
                 getTransData_(&out->mTrans.z, frame, cursor, jntAnm);
@@ -126,7 +120,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
     }
     if ((flags & 0xc0) == 0) {
         if ((flags & 0x100) == 0) {
-            if (interpolate != 0) {
+            if (interpolate) {
                 getRotDataEx_(&out->mRot, frame, cursor, jntAnm);
             } else {
                 getRotData_(&out->mRot, frame, cursor, jntAnm);
@@ -134,18 +128,10 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             cursor += 2;
         } else {
             if (getRotDataByIdx_(&out->mRot, OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3),
-                                 OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5), *cursor) != 0) {
-                row1Z = out->mRot.mRows[1].z;
-                row0X = out->mRot.mRows[0].x;
-                row1X = out->mRot.mRows[1].x;
-                row0Z = out->mRot.mRows[0].z;
-                row0Y = out->mRot.mRows[0].y;
-                row1Y = out->mRot.mRows[1].y;
-                out->mRot.mRows[2].x = row0Y * row1Z - row0Z * row1Y >> 0xc;
-                out->mRot.mRows[2].y = row0Z * row1X - row0X * row1Z >> 0xc;
-                out->mRot.mRows[2].z = row0X * row1Y - row0Y * row1X >> 0xc;
+                                 OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5), *cursor)) {
+                ComputeMtxThirdRow_inline(&out->mRot);
             }
-            cursor += 1;
+            cursor++;
         }
     } else if ((flags & 0x40) != 0) {
         out->mFlag |= JOINT_RESULT_NO_ROT;
@@ -154,7 +140,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
     }
     if ((flags & 0x600) == 0) {
         if ((flags & 0x800) == 0) {
-            if (interpolate != 0) {
+            if (interpolate) {
                 getScaleDataEx_(scaleX, frame, cursor, jntAnm);
             } else {
                 getScaleData_(scaleX, frame, cursor, jntAnm);
@@ -166,7 +152,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             scale[1].x = cursor[1];
         }
         if ((flags & 0x1000) == 0) {
-            if (interpolate != 0) {
+            if (interpolate) {
                 getScaleDataEx_(scaleY, frame, cursor + 2, jntAnm);
             } else {
                 getScaleData_(scaleY, frame, cursor + 2, jntAnm);
@@ -178,7 +164,7 @@ void getJntSRTAnmResult_(const NNSG3dResJntAnm *jntAnm, u32 dataIdx, s32 frame, 
             scale[1].y = cursor[3];
         }
         if ((flags & 0x2000) == 0) {
-            if (interpolate != 0) {
+            if (interpolate) {
                 getScaleDataEx_(scaleZ, frame, cursor + 4, jntAnm);
             } else {
                 getScaleData_(scaleZ, frame, cursor + 4, jntAnm);

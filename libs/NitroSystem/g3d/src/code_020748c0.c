@@ -30,7 +30,7 @@ void WriteG3dCameraWithBase(void) {
     ComputeInverseMtx33(&NNS_G3dGlb.mPrmBaseRot, &invBaseRot.mAxes);
     NNS_G3dGeBufferOP_N(0x17, &invBaseRot, 0xc);
     NNS_G3dGeBufferOP_N(NNS_G3dGlb.mCmd1, (u32 *) &NNS_G3dGlb.mCmd1 + 1, 0xe);
-    NNS_G3dGeBufferOP_N(0x15, 0, 0);
+    NNS_G3dGeBufferOP_N(0x15, NULL, 0);
     NNS_G3dGeBufferOP_N(0x2a, &NNS_G3dGlb.mPrmTexImageParam, 1);
     flag = NNS_G3dGlb.mFlag | 1;
     NNS_G3dGlb.mFlag = flag;

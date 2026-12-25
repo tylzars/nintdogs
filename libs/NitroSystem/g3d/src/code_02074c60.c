@@ -6,7 +6,7 @@
 #include "code_02002e40.h"
 #include "code_0207a9f8.h"
 
-s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
+BOOL NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 nodeId) {
     s32 singleMapValue;
     Vec3 *thirdRow;
     Vec3 *firstRow;
@@ -21,17 +21,17 @@ s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 no
 
     if (!anmObj->mNext) {
         singleMapValue = anmObj->mMapData[nodeId];
-        if ((singleMapValue & 0x300) != 0x100) {
-            return 0;
+        if ((singleMapValue & ANM_MAP_DATA_STATE_MASK) != ANM_MAP_DATA_VALID) {
+            return FALSE;
         }
-        anmObj->mFuncAnm(result, anmObj, singleMapValue & 0xff);
-        return 1;
+        anmObj->mFuncAnm(result, anmObj, singleMapValue & ANM_MAP_DATA_INDEX_MASK);
+        return TRUE;
     }
     totalWeight = 0;
     count = 0;
     currentAnmObj = anmObj;
     do {
-        if ((currentAnmObj->mMapData[nodeId] & 0x300) == 0x100) {
+        if ((currentAnmObj->mMapData[nodeId] & ANM_MAP_DATA_STATE_MASK) == ANM_MAP_DATA_VALID) {
             totalWeight += currentAnmObj->mRatio;
             count++;
             lastAnmObj = currentAnmObj;
@@ -39,35 +39,37 @@ s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 no
         currentAnmObj = currentAnmObj->mNext;
     } while (currentAnmObj);
     if (totalWeight == 0) {
-        return 0;
+        return FALSE;
     }
     if (count == 1) {
-        lastAnmObj->mFuncAnm(result, lastAnmObj, lastAnmObj->mMapData[nodeId] & 0xff);
-        return 1;
+        lastAnmObj->mFuncAnm(result, lastAnmObj, lastAnmObj->mMapData[nodeId] & ANM_MAP_DATA_INDEX_MASK);
+        return TRUE;
     }
     zero = 0;
-    MIi_CpuClearFast(zero, result, 0x58);
+    MIi_CpuClearFast(zero, result, sizeof(*result));
     result->mFlag = -1;
     do {
         mapValue = anmObj->mMapData[nodeId];
-        if ((mapValue & 0x300) == 0x100 && anmObj->mRatio > 0) {
-            anmObj->mFuncAnm(&animResult, anmObj, mapValue & 0xff);
-            weight = totalWeight == 0x1000 ? anmObj->mRatio : FX_Div(anmObj->mRatio, totalWeight);
+        if ((mapValue & ANM_MAP_DATA_STATE_MASK) == ANM_MAP_DATA_VALID && anmObj->mRatio > 0) {
+            anmObj->mFuncAnm(&animResult, anmObj, mapValue & ANM_MAP_DATA_INDEX_MASK);
+            weight = totalWeight == FIXED12_UNIT ? anmObj->mRatio : FX_Div(anmObj->mRatio, totalWeight);
             blendScaleVec_(&result->mScale, &animResult.mScale, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE);
-            blendScaleVec_(&result->mScaleEx0, &animResult.mScaleEx0, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE_EX0);
-            blendScaleVec_(&result->mScaleEx1, &animResult.mScaleEx1, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE_EX1);
+            blendScaleVec_(&result->mScaleEx0, &animResult.mScaleEx0, weight,
+                           animResult.mFlag & JOINT_RESULT_NO_SCALE_EX0);
+            blendScaleVec_(&result->mScaleEx1, &animResult.mScaleEx1, weight,
+                           animResult.mFlag & JOINT_RESULT_NO_SCALE_EX1);
             if ((animResult.mFlag & JOINT_RESULT_NO_MOVE) == 0) {
-                result->mTrans.x += (s32) ((s64) weight * animResult.mTrans.x >> 12);
-                result->mTrans.y += (s32) ((s64) weight * animResult.mTrans.y >> 12);
-                result->mTrans.z += (s32) ((s64) weight * animResult.mTrans.z >> 12);
+                result->mTrans.x += MUL_FIXED12_NO_ROUND(weight, animResult.mTrans.x);
+                result->mTrans.y += MUL_FIXED12_NO_ROUND(weight, animResult.mTrans.y);
+                result->mTrans.z += MUL_FIXED12_NO_ROUND(weight, animResult.mTrans.z);
             }
             if ((animResult.mFlag & JOINT_RESULT_NO_ROT) == 0) {
-                result->mRot.mElements[0] += (weight * animResult.mRot.mElements[0] >> 0xc);
-                result->mRot.mElements[1] += (weight * animResult.mRot.mElements[1] >> 0xc);
-                result->mRot.mElements[2] += (weight * animResult.mRot.mElements[2] >> 0xc);
-                result->mRot.mElements[3] += (weight * animResult.mRot.mElements[3] >> 0xc);
-                result->mRot.mElements[4] += (weight * animResult.mRot.mElements[4] >> 0xc);
-                result->mRot.mElements[5] += (weight * animResult.mRot.mElements[5] >> 0xc);
+                result->mRot.mElements[0] += FROM_FIXED12(weight * animResult.mRot.mElements[0]);
+                result->mRot.mElements[1] += FROM_FIXED12(weight * animResult.mRot.mElements[1]);
+                result->mRot.mElements[2] += FROM_FIXED12(weight * animResult.mRot.mElements[2]);
+                result->mRot.mElements[3] += FROM_FIXED12(weight * animResult.mRot.mElements[3]);
+                result->mRot.mElements[4] += FROM_FIXED12(weight * animResult.mRot.mElements[4]);
+                result->mRot.mElements[5] += FROM_FIXED12(weight * animResult.mRot.mElements[5]);
             } else {
                 result->mRot.mElements[0] += weight;
                 result->mRot.mElements[4] += weight;
@@ -76,11 +78,12 @@ s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 no
         }
         anmObj = anmObj->mNext;
     } while (anmObj);
+// Makes the summed matrix a rotation again: orthogonal rows of unit length.
     VEC_CrossProduct(&result->mRot.mRows[0], &result->mRot.mRows[1], &result->mRot.mRows[2]);
     firstRow = &result->mRot.mRows[0];
     VEC_Normalize(firstRow, firstRow);
     thirdRow = &result->mRot.mRows[2];
     VEC_Normalize(thirdRow, thirdRow);
     VEC_CrossProduct(&result->mRot.mRows[2], &result->mRot.mRows[0], &result->mRot.mRows[1]);
-    return 1;
+    return TRUE;
 }

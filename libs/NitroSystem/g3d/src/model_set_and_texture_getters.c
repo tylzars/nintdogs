@@ -17,7 +17,7 @@ NNSG3dResTex *NNS_G3dGetTex(NNSG3dResFileHeader *file) {
         if (file->mSigVal == TEXTURE_FILE_TAG_WORD) {
             return PTR_AT(NNSG3dResTex, file, blocks[0]);
         }
-        return 0;
+        return NULL;
     }
     return PTR_AT(NNSG3dResTex, file, blocks[1]);
 }

@@ -20,7 +20,7 @@ void NNSi_G3dAnmObjInitNsBca(NNSG3dAnmObj *pAnmObj, NNSG3dResJntAnm *pResAnm, co
     tagOffsets = pResAnm->mTagOffsets;
     for (nodeIndex = 0; nodeIndex < pResAnm->mNumNode; nodeIndex++) {
         tag = OFFSET_PTR(u32, pResAnm, tagOffsets[nodeIndex]);
-        pAnmObj->mMapData[nodeIndex] = *tag >> 24 | 0x100;
+        pAnmObj->mMapData[nodeIndex] = *tag >> 24 | ANM_MAP_DATA_VALID;
     }
 }
 
@@ -32,7 +32,7 @@ void NNSi_G3dAnmCalcNsBca(NNSG3dJntAnmResult *pResult, NNSG3dAnmObj *pAnmObj, u3
 
     jntAnm = pAnmObj->mResAnm;
     clampedFrame = pAnmObj->mFrame;
-    end = jntAnm->mNumFrame << 12;
+    end = TO_FIXED12(jntAnm->mNumFrame);
     if (clampedFrame >= end) {
         clampedFrame = end - 1;
     } else if (clampedFrame < 0) {

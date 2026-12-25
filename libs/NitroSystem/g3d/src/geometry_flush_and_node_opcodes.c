@@ -2,6 +2,6 @@
 #include "code_0207782c.h"
 
 void NNS_G3dGeWaitSendDL(void) {
-    while (NNS_G3dFlagGXDmaAsync != 0) {
+    while (NNS_G3dFlagGXDmaAsync) {
     }
 }

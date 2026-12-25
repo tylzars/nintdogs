@@ -53,7 +53,7 @@ typedef struct NNSG3dResDictPlttData {
 void NNS_G3dPlttLoad(NNSG3dResTex *tex, BOOL execBeginEnd);
 void bindMdlTex_Internal_(NNSG3dResMat *materials, NNSG3dResDictTexToMatIdxData *binding, NNSG3dResTex *tex,
                           NNSG3dResDictTexData *texEntry);
-int NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex);
+BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex);
 void bindMdlPltt_Internal_(NNSG3dResMat *materials, NNSG3dResDictTexToMatIdxData *binding, NNSG3dResTex *tex,
                            NNSG3dResDictPlttData *plttEntry);
 u32 NNS_G3dBindMdlPltt(NNSG3dResMdl *mdl, NNSG3dResTex *tex);

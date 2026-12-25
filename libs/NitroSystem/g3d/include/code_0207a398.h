@@ -2,6 +2,9 @@
 
 #include "code_0207a498.h"
 
+// A packed sine and cosine pair (sine low, cosine high) of no rotation.
+#define TEX_SRT_NO_ROTATION 0x10000000
+
 typedef struct NNSG3dResDictTexSRTAnmData {
     /* 00 */ u32 mScaleS;
     /* 04 */ u32 mScaleSEx;

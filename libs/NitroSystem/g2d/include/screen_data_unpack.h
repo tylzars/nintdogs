@@ -4,6 +4,11 @@
 
 #define FONT_FILE_MAGIC 0x4e465452
 
+// NNSG2dBinaryBlockHeader.mKind values, the ASCII tags "CHAR", "PLTT" and "SCRN" as words.
+#define GRAPHICS_BLOCK_CHAR 0x43484152
+#define GRAPHICS_BLOCK_PLTT 0x504c5454
+#define GRAPHICS_BLOCK_SCRN 0x5343524e
+
 typedef struct NNSG2dBinaryFileHeader {
     /* 00 */ u32 mSignature;
     /* 04 */ u16 mByteOrder;

@@ -3,11 +3,6 @@
 #include "code_0207d42c.h"
 #include "code_0207d6f4.h"
 
-void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
-void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);
-BOOL RecycleRegion(NNSiFndExpHeapHead *expHeap, const NNSiMemRegion *region);
-void MIi_CpuClear32(u32 data, void *dest, u32 size);
-
 // Allocates size bytes, rounded up to a multiple of 4 and at least 4, from the front of the heap, or from the back when
 // alignment is negative.
 void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) {
@@ -45,13 +40,12 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 siz
     if (size > oldSize) {
         freeBlock = expHeap->mMbFreeList.mHead;
         blockEnd = oldSize + ((u32) (blockHead + 1));
-        while (freeBlock != 0) {
+        for (; freeBlock != NULL; freeBlock = freeBlock->mMBHeadNext) {
             if ((u32) freeBlock == blockEnd) {
                 break;
             }
-            freeBlock = freeBlock->mMBHeadNext;
         }
-        if (freeBlock == 0 || size > oldSize + 0x10 + freeBlock->mBlockSize) {
+        if (freeBlock == NULL || size > oldSize + sizeof(*freeBlock) + freeBlock->mBlockSize) {
             return 0;
         }
         GetRegionOfMBlock(&freeRegion, freeBlock);
@@ -64,22 +58,15 @@ u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 siz
         }
         blockHead->mBlockSize = (u32) freeRegion.mStart - (u32) memBlock;
         if ((u32) freeRegion.mEnd - (u32) freeRegion.mStart >= EXP_HEAP_MIN_FREE_BLOCK_SIZE) {
-            InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&freeRegion, 0x4652), prev);
+            InsertMBlock(&expHeap->mMbFreeList, InitMBlock(&freeRegion, EXP_HEAP_MBLOCK_FREE), prev);
         }
         clearSize = (u32) freeRegion.mStart - freeStart;
-        {
-            volatile u32 zero;
-
-            if ((u16) (heap->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
-                zero = 0;
-                MIi_CpuClear32(zero, (void *) freeStart, clearSize);
-            }
-        }
+        ClearIfZeroClearHeap_inline(heap, (void *) freeStart, clearSize);
     } else {
         cutRegion.mStart = (void *) (size + (u32) memBlock);
         cutRegion.mEnd = (void *) (blockHead->mBlockSize + ((u32) (blockHead + 1)));
         blockHead->mBlockSize = size;
-        if (RecycleRegion(expHeap, &cutRegion) == 0) {
+        if (!RecycleRegion(expHeap, &cutRegion)) {
             blockHead->mBlockSize = oldSize;
         }
     }

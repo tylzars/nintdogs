@@ -21,7 +21,7 @@ void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, NNSG3dResTexSRTAnm *pResAnm,
         dictEntries = OFFSET_PTR(NNSG3dResDictEntryHeader, &pResAnm->mDict, pResAnm->mDict.mOfsEntry);
         matIdx = NNS_G3dGetResDictIdxByName(&resMat->mDict, DICT_ENTRY_NAME(dictEntries, entryIndex));
         if (matIdx >= 0) {
-            pAnmObj->mMapData[matIdx] = entryIndex | 0x100;
+            pAnmObj->mMapData[matIdx] = entryIndex | ANM_MAP_DATA_VALID;
         }
     }
 }

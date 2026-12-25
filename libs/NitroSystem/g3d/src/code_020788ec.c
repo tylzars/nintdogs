@@ -4,6 +4,7 @@
 #include "linked_list_add_remove_and_walk.h"
 #include "code_0207a498.h"
 
+// desc[0] is the track format, desc[1] the offset of its keys; frame is fixed point.
 void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     s32 sample0;
     u32 lastStep;
@@ -19,9 +20,9 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
     values16 = OFFSET_PTR(const s16, jntAnm, desc[1]);
     values32 = OFFSET_PTR(const s32, jntAnm, desc[1]);
     info = desc[0];
-    if (info & 0xc0000000) {
-        lastStep = (info & 0x1fff0000) >> 16;
-        if (info & 0x40000000) {
+    if (info & JOINT_TRACK_STEP_MASK) {
+        lastStep = (info & JOINT_TRACK_LAST_FRAME_MASK) >> 16;
+        if (info & JOINT_TRACK_HALF_RATE) {
             if (frameIndex & 1) {
                 if (frameIndex > lastStep) {
                     frameIndex = (lastStep >> 1) + 1;
@@ -46,7 +47,7 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
                         indexA = frameIndex >> 2;
                         indexB = indexA + 1;
                     }
-                    if (info & 0x20000000) {
+                    if (info & JOINT_TRACK_16BIT) {
                         sample0 = values16[indexA];
                         sample1 = values16[indexB];
                         *out = (sample0 + sample0 + sample0 + sample1) >> 2;
@@ -63,7 +64,7 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
                 goto single;
             }
         }
-        if (info & 0x20000000) {
+        if (info & JOINT_TRACK_16BIT) {
             sample0 = values16[indexA];
             sample1 = (&values16[indexA])[1];
             *out = (sample0 + sample1) >> 1;
@@ -75,7 +76,7 @@ void getTransData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
         return;
     }
 single:
-    if (info & 0x20000000) {
+    if (info & JOINT_TRACK_16BIT) {
         *out = values16[frameIndex];
     } else {
         *out = values32[frameIndex];
@@ -84,8 +85,8 @@ single:
 
 // Maps a frame to its key index; a track may keep only every second or fourth frame.
 static inline u32 GetJointKeyIndex(u32 info, u32 frame) {
-    if (info & 0xc0000000) {
-        if (info & 0x40000000) {
+    if (info & JOINT_TRACK_STEP_MASK) {
+        if (info & JOINT_TRACK_HALF_RATE) {
             frame = (frame & 1) + (frame >> 1);
         } else {
             frame = (frame & 3) + (frame >> 2);
@@ -114,16 +115,18 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         frameIndex = GetJointKeyIndex(info, frameIndex);
         if (jntAnm->mFlag & JOINT_ANIM_WRAP_AROUND) {
             stepBits = frame & FIXED12_FRACTION_MASK;
-            if (info & 0x20000000) {
+            if (info & JOINT_TRACK_16BIT) {
                 sample0 = values16[frameIndex];
                 fraction = values16[0];
             } else {
                 sample0 = values32[frameIndex];
                 fraction = values32[0];
             }
-            *out = sample0 + ((stepBits * (fraction - sample0)) >> 12);
+            // Blends from the last key to the first: here stepBits is the fraction of the frame and fraction the first
+            // key.
+            *out = sample0 + FROM_FIXED12(stepBits * (fraction - sample0));
         } else {
-            if (info & 0x20000000) {
+            if (info & JOINT_TRACK_16BIT) {
                 *out = values16[frameIndex];
             } else {
                 *out = values32[frameIndex];
@@ -131,9 +134,9 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         }
         return;
     }
-    if (info & 0xc0000000) {
-        lastStep = (info & 0x1fff0000) >> 16;
-        if (info & 0x40000000) {
+    if (info & JOINT_TRACK_STEP_MASK) {
+        lastStep = (info & JOINT_TRACK_LAST_FRAME_MASK) >> 16;
+        if (info & JOINT_TRACK_HALF_RATE) {
             if (frameIndex >= lastStep) {
                 frameIndex = lastStep >> 1;
                 goto last;
@@ -158,18 +161,18 @@ void getTransDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         step = 1;
         stepBits = 0;
     }
-    if (info & 0x20000000) {
+    if (info & JOINT_TRACK_16BIT) {
         sample0 = values16[frameIndex];
         sample1 = (&values16[frameIndex])[1];
     } else {
         sample0 = values32[frameIndex];
         sample1 = (&values32[frameIndex])[1];
     }
-    *out = (sample0 * step + ((fraction * (sample1 - sample0)) >> 12)) >> stepBits;
+    *out = (sample0 * step + FROM_FIXED12(fraction * (sample1 - sample0))) >> stepBits;
 }
 
 static inline void GetScaleByIdx(s32 *dst, u32 info, const FxPairS16 *table16, const FxPairS32 *table32, u32 index) {
-    if (info & 0x20000000) {
+    if (info & JOINT_TRACK_16BIT) {
         dst[0] = table16[index].mFirst;
         dst[1] = table16[index].mSecond;
     } else {
@@ -194,9 +197,9 @@ void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
     values16 = OFFSET_PTR(const FxPairS16, jntAnm, desc[1]);
     values32 = OFFSET_PTR(const FxPairS32, jntAnm, desc[1]);
     info = desc[0];
-    if (info & 0xc0000000) {
-        lastStep = (info & 0x1fff0000) >> 16;
-        if (info & 0x40000000) {
+    if (info & JOINT_TRACK_STEP_MASK) {
+        lastStep = (info & JOINT_TRACK_LAST_FRAME_MASK) >> 16;
+        if (info & JOINT_TRACK_HALF_RATE) {
             if (frameIndex & 1) {
                 if (frameIndex > lastStep) {
                     frameIndex = (lastStep >> 1) + 1;
@@ -221,7 +224,7 @@ void getScaleData_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *
                     indexA = frameIndex >> 2;
                     frameIndex = indexA + 1;
                 }
-                if (info & 0x20000000) {
+                if (info & JOINT_TRACK_16BIT) {
                     pair16 = values16 + indexA;
                     first = values16[indexA].mFirst;
                     second = values16[frameIndex].mFirst;
@@ -249,7 +252,7 @@ single:
     GetScaleByIdx(out, info, values16, values32, frameIndex);
     return;
 half:
-    if (info & 0x20000000) {
+    if (info & JOINT_TRACK_16BIT) {
         pair16 = values16 + indexA;
         out[0] = (pair16->mFirst + pair16[1].mFirst) >> 1;
         out[1] = (pair16->mSecond + pair16[1].mSecond) >> 1;
@@ -288,9 +291,9 @@ void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         GetScaleByIdx(out, info, values16, values32, frameIndex);
         return;
     }
-    if (info & 0xc0000000) {
-        lastStep = (info & 0x1fff0000) >> 16;
-        if (info & 0x40000000) {
+    if (info & JOINT_TRACK_STEP_MASK) {
+        lastStep = (info & JOINT_TRACK_LAST_FRAME_MASK) >> 16;
+        if (info & JOINT_TRACK_HALF_RATE) {
             if (frameIndex >= lastStep) {
                 frameIndex = lastStep >> 1;
                 nextIndex = frameIndex + 1;
@@ -320,7 +323,7 @@ void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         step = 1;
         stepBits = 0;
     }
-    if (info & 0x20000000) {
+    if (info & JOINT_TRACK_16BIT) {
         scale0 = values16[frameIndex].mFirst;
         invScale0 = values16[frameIndex].mSecond;
         scale1 = values16[nextIndex].mFirst;
@@ -331,27 +334,8 @@ void getScaleDataEx_(s32 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         scale1 = values32[nextIndex].mFirst;
         invScale1 = values32[nextIndex].mSecond;
     }
-    out[0] = (scale0 * step + ((fraction * (scale1 - scale0)) >> 12)) >> stepBits;
-    out[1] = (invScale0 * step + ((fraction * (invScale1 - invScale0)) >> 12)) >> stepBits;
-}
-
-static inline void ComputeMtxThirdRow(MtxFx33 *rot) {
-    s32 first0;
-    s32 first1;
-    s32 first2;
-    s32 second0;
-    s32 second1;
-    s32 second2;
-
-    second2 = rot->mRows[1].z;
-    first0 = rot->mRows[0].x;
-    second0 = rot->mRows[1].x;
-    first2 = rot->mRows[0].z;
-    first1 = rot->mRows[0].y;
-    second1 = rot->mRows[1].y;
-    rot->mRows[2].x = (first1 * second2 - first2 * second1) >> 12;
-    rot->mRows[2].y = (first2 * second0 - first0 * second2) >> 12;
-    rot->mRows[2].z = (first0 * second1 - first1 * second0) >> 12;
+    out[0] = (scale0 * step + FROM_FIXED12(fraction * (scale1 - scale0))) >> stepBits;
+    out[1] = (invScale0 * step + FROM_FIXED12(fraction * (invScale1 - invScale0))) >> stepBits;
 }
 
 void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
@@ -366,16 +350,16 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
     int pairIndex;
     u32 firstIndex;
     u32 secondIndex;
-    int needsCross;
+    BOOL needsCross;
 
     frameIndex = FROM_FIXED12(frame);
     rot3Table = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot3);
     rot5Table = OFFSET_PTR(const s16, jntAnm, jntAnm->mOfsRot5);
     info = desc[0];
     values = OFFSET_PTR(const u16, jntAnm, desc[1]);
-    if (info & 0xc0000000) {
-        lastStep = (info & 0x1fff0000) >> 16;
-        if (info & 0x40000000) {
+    if (info & JOINT_TRACK_STEP_MASK) {
+        lastStep = (info & JOINT_TRACK_LAST_FRAME_MASK) >> 16;
+        if (info & JOINT_TRACK_HALF_RATE) {
             if (frameIndex & 1) {
                 if (frameIndex > lastStep) {
                     frameIndex = (lastStep >> 1) + 1;
@@ -393,7 +377,7 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
                     goto single;
                 }
                 if (frameIndex & 1) {
-                    needsCross = 0;
+                    needsCross = FALSE;
                     if (frameIndex & 2) {
                         secondIndex = frameIndex >> 2;
                         firstIndex = secondIndex + 1;
@@ -411,13 +395,13 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
                     out->mRows[1].z = out->mRows[1].z * 3 + startMtx.mRows[1].z;
                     VEC_Normalize(&out->mRows[0], &out->mRows[0]);
                     VEC_Normalize(&out->mRows[1], &out->mRows[1]);
-                    if (needsCross == 0) {
+                    if (!needsCross) {
                         out->mRows[2].x = out->mRows[2].x * 3 + startMtx.mRows[2].x;
                         out->mRows[2].y = out->mRows[2].y * 3 + startMtx.mRows[2].y;
                         out->mRows[2].z = out->mRows[2].z * 3 + startMtx.mRows[2].z;
                         VEC_Normalize(&out->mRows[2], &out->mRows[2]);
                     } else {
-                        ComputeMtxThirdRow(out);
+                        ComputeMtxThirdRow_inline(out);
                     }
                     return;
                 }
@@ -427,7 +411,7 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
                 goto single;
             }
         }
-        needsCross = 0;
+        needsCross = FALSE;
         needsCross |= getRotDataByIdx_(out, rot3Table, rot5Table, values[pairIndex]);
         needsCross |= getRotDataByIdx_(&endMtx, rot3Table, rot5Table, *(values + pairIndex + 1));
         out->mRows[0].x += endMtx.mRows[0].x;
@@ -438,43 +422,36 @@ void getRotData_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm
         out->mRows[1].z += endMtx.mRows[1].z;
         VEC_Normalize(&out->mRows[0], &out->mRows[0]);
         VEC_Normalize(&out->mRows[1], &out->mRows[1]);
-        if (needsCross == 0) {
+        if (!needsCross) {
             out->mRows[2].x += endMtx.mRows[2].x;
             out->mRows[2].y += endMtx.mRows[2].y;
             out->mRows[2].z += endMtx.mRows[2].z;
             VEC_Normalize(&out->mRows[2], &out->mRows[2]);
         } else {
-            ComputeMtxThirdRow(out);
+            ComputeMtxThirdRow_inline(out);
         }
         return;
     }
 single:
-    if (getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex]) == 0) {
+    if (!getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex])) {
         return;
     }
-    ComputeMtxThirdRow(out);
+    ComputeMtxThirdRow_inline(out);
 }
 
 void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntAnm *jntAnm) {
     s32 row2ZStart;
-    s32 row0Y;
     u32 lastStep;
     MtxFx33 startMtx;
     MtxFx33 endMtx;
-    u32 needsCross;
-    s32 row1Z;
-    s32 row1X;
-    s32 row1Y;
+    BOOL needsCross;
     u32 info;
     const s16 *rot3Table;
-    s32 row1ZSaved;
     const s16 *rot5Table;
     u32 frameIndex;
     s32 fraction;
     s32 step;
-    s32 row0X;
     const u16 *values;
-    s32 row0Z;
     u32 nextIndex;
 
     frameIndex = FROM_FIXED12(frame);
@@ -488,15 +465,15 @@ void getRotDataEx_(MtxFx33 *out, s32 frame, const u32 *desc, const NNSG3dResJntA
             nextIndex = 0;
             goto interp1;
         }
-        if (getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex]) == 0) {
+        if (!getRotDataByIdx_(out, rot3Table, rot5Table, values[frameIndex])) {
             return;
         }
-        ComputeMtxThirdRow(out);
+        ComputeMtxThirdRow_inline(out);
         return;
     }
-    if (info & 0xc0000000) {
-        lastStep = (info & 0x1fff0000) >> 16;
-        if (info & 0x40000000) {
+    if (info & JOINT_TRACK_STEP_MASK) {
+        lastStep = (info & JOINT_TRACK_LAST_FRAME_MASK) >> 16;
+        if (info & JOINT_TRACK_HALF_RATE) {
             if (frameIndex >= lastStep) {
                 frameIndex = lastStep >> 1;
                 nextIndex = frameIndex + 1;
@@ -525,33 +502,26 @@ interp1:
     step = 1;
     fraction = frame & FIXED12_FRACTION_MASK;
 interp:
-    needsCross = 0;
+    needsCross = FALSE;
     needsCross |= getRotDataByIdx_(&startMtx, rot3Table, rot5Table, values[frameIndex]);
     needsCross |= getRotDataByIdx_(&endMtx, rot3Table, rot5Table, values[nextIndex]);
-    out->mRows[0].x = startMtx.mRows[0].x * step + ((fraction * (endMtx.mRows[0].x - startMtx.mRows[0].x)) >> 12);
-    out->mRows[0].y = startMtx.mRows[0].y * step + ((fraction * (endMtx.mRows[0].y - startMtx.mRows[0].y)) >> 12);
-    out->mRows[0].z = startMtx.mRows[0].z * step + ((fraction * (endMtx.mRows[0].z - startMtx.mRows[0].z)) >> 12);
-    out->mRows[1].x = startMtx.mRows[1].x * step + ((fraction * (endMtx.mRows[1].x - startMtx.mRows[1].x)) >> 12);
-    out->mRows[1].y = startMtx.mRows[1].y * step + ((fraction * (endMtx.mRows[1].y - startMtx.mRows[1].y)) >> 12);
-    out->mRows[1].z = startMtx.mRows[1].z * step + ((fraction * (endMtx.mRows[1].z - startMtx.mRows[1].z)) >> 12);
+    out->mRows[0].x = startMtx.mRows[0].x * step + FROM_FIXED12(fraction * (endMtx.mRows[0].x - startMtx.mRows[0].x));
+    out->mRows[0].y = startMtx.mRows[0].y * step + FROM_FIXED12(fraction * (endMtx.mRows[0].y - startMtx.mRows[0].y));
+    out->mRows[0].z = startMtx.mRows[0].z * step + FROM_FIXED12(fraction * (endMtx.mRows[0].z - startMtx.mRows[0].z));
+    out->mRows[1].x = startMtx.mRows[1].x * step + FROM_FIXED12(fraction * (endMtx.mRows[1].x - startMtx.mRows[1].x));
+    out->mRows[1].y = startMtx.mRows[1].y * step + FROM_FIXED12(fraction * (endMtx.mRows[1].y - startMtx.mRows[1].y));
+    out->mRows[1].z = startMtx.mRows[1].z * step + FROM_FIXED12(fraction * (endMtx.mRows[1].z - startMtx.mRows[1].z));
     VEC_Normalize(&out->mRows[0], &out->mRows[0]);
     VEC_Normalize(&out->mRows[1], &out->mRows[1]);
-    if (needsCross == 0) {
-        out->mRows[2].x = startMtx.mRows[2].x * step + ((fraction * (endMtx.mRows[2].x - startMtx.mRows[2].x)) >> 12);
-        out->mRows[2].y = startMtx.mRows[2].y * step + ((fraction * (endMtx.mRows[2].y - startMtx.mRows[2].y)) >> 12);
+    if (!needsCross) {
+        out->mRows[2].x =
+            startMtx.mRows[2].x * step + FROM_FIXED12(fraction * (endMtx.mRows[2].x - startMtx.mRows[2].x));
+        out->mRows[2].y =
+            startMtx.mRows[2].y * step + FROM_FIXED12(fraction * (endMtx.mRows[2].y - startMtx.mRows[2].y));
         row2ZStart = startMtx.mRows[2].z;
-        out->mRows[2].z = startMtx.mRows[2].z * step + ((fraction * (endMtx.mRows[2].z - row2ZStart)) >> 12);
+        out->mRows[2].z = startMtx.mRows[2].z * step + FROM_FIXED12(fraction * (endMtx.mRows[2].z - row2ZStart));
         VEC_Normalize(&out->mRows[2], &out->mRows[2]);
     } else {
-        row1ZSaved = out->mRows[1].z;
-        row0X = out->mRows[0].x;
-        row0Z = out->mRows[0].z;
-        row1Z = row1ZSaved;
-        row1X = out->mRows[1].x;
-        row0Y = out->mRows[0].y;
-        row1Y = out->mRows[1].y;
-        out->mRows[2].x = (row0Y * row1Z - row0Z * row1Y) >> 12;
-        out->mRows[2].y = (row0Z * row1X - row0X * row1Z) >> 12;
-        out->mRows[2].z = (row0X * row1Y - row0Y * row1X) >> 12;
+        ComputeMtxThirdRow_inline(out);
     }
 }

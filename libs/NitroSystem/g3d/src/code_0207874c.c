@@ -12,14 +12,17 @@ BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3Table, const s16 *rot5Table, 
     s32 secondValue;
     s16 lowBits;
 
+    // Bit 15 selects the three-value table (a pivot element and two values); otherwise five values hold two rows,
+    // with the sixth element packed into their low three bits.
     elements = out->mElements;
     if (rotIndex & 0x8000) {
-        elements[0] = elements[1] = elements[2] = elements[3] = elements[4] = elements[5] = elements[6] = elements[7] = elements[8] = 0;
+        elements[0] = elements[1] = elements[2] = elements[3] = elements[4] = elements[5] = elements[6] = elements[7] =
+            elements[8] = 0;
         rotEntry = &rot3Table[(rotIndex & 0x7fff) * 3];
         fixedIndex = rotEntry[0] & 0xf;
         value = rotEntry[1];
         secondValue = rotEntry[2];
-        elements[fixedIndex] = (rotEntry[0] & 0x10) ? -0x1000 : 0x1000;
+        elements[fixedIndex] = (rotEntry[0] & 0x10) ? -FIXED12_UNIT : FIXED12_UNIT;
         elements[gRotPivotIndices[fixedIndex].mFirstElement] = value;
         elements[gRotPivotIndices[fixedIndex].mOtherElements[0]] = secondValue;
         elements[gRotPivotIndices[fixedIndex].mOtherElements[1]] = (rotEntry[0] & 0x20) ? -secondValue : secondValue;

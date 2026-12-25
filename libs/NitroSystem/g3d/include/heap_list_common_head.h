@@ -1,5 +1,5 @@
 #pragma once
 
-#include "linked_list_add_remove_and_walk.h"
+#include "types.h"
 
-u32 NNS_FndGetSizeForMBlockExpHeap(NNSFndList *a);
+u32 NNS_FndGetSizeForMBlockExpHeap(const void *memBlock);

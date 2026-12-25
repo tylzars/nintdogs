@@ -1,9 +1,6 @@
 #include "code_0207def0.h"
 #include "code_02002e40.h"
 
-void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
-void MIi_CpuClear32(u32 data, void *dest, u32 size);
-
 // Sets up a frame heap over startAddress to endAddress with nothing allocated.
 NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag) {
     NNSiFndHeapHead *heap;
@@ -14,17 +11,8 @@ NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, u16 optFlag
     NNSi_FndInitHeapHead(heap, HEAP_SIGNATURE_FRAME_HEAP, frmHeap + 1, endAddress, optFlag);
     frmHeap->mHeadAllocator = heap->mHeapStart;
     frmHeap->mTailAllocator = heap->mHeapEnd;
-    frmHeap->mState = 0;
+    frmHeap->mState = NULL;
     return heap;
-}
-
-static inline void AllocFromHead__inline(NNSiFndFrmHeapHead *frmHeap, void *dst, u32 size) {
-    volatile u32 zero;
-
-    if ((u16) (((NNSiFndHeapHead *) frmHeap - 1)->mAttribute & HEAP_OPTION_FLAG_MASK) & 1) {
-        zero = 0;
-        MIi_CpuClear32(zero, dst, size);
-    }
 }
 
 // Takes size bytes from the front of the free memory, aligned to alignment, and returns them or NULL.
@@ -40,10 +28,10 @@ void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
     start = (mask + oldHead) & ~mask;
     end = size + start;
     if (end > (u32) frmHeap->mTailAllocator) {
-        return 0;
+        return NULL;
     }
     clearSize = end - oldHead;
-    AllocFromHead__inline(frmHeap, (void *) oldHead, clearSize);
+    ClearIfZeroClearHeap_inline((NNSiFndHeapHead *) frmHeap - 1, (void *) oldHead, clearSize);
     frmHeap->mHeadAllocator = (u8 *) end;
     return (void *) start;
 }
@@ -59,10 +47,10 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
     mask = alignment - 1;
     start = (u8 *) (((u32) oldTail - size) & ~mask);
     if (start < frmHeap->mHeadAllocator) {
-        return 0;
+        return NULL;
     }
     clearSize = oldTail - start;
-    AllocFromHead__inline(frmHeap, start, clearSize);
+    ClearIfZeroClearHeap_inline((NNSiFndHeapHead *) frmHeap - 1, start, clearSize);
     frmHeap->mTailAllocator = start;
     return start;
 }
@@ -70,9 +58,9 @@ void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment) {
 void FreeHead(NNSiFndHeapHead *heap) {
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRM_HEAP_BODY(heap);
+    frmHeap = FRAME_HEAP_HEAD(heap);
     frmHeap->mHeadAllocator = heap->mHeapStart;
-    frmHeap->mState = 0;
+    frmHeap->mState = NULL;
 }
 
 // Frees everything taken from the back of the heap, also in the recorded states.
@@ -80,11 +68,9 @@ void FreeTail(NNSiFndHeapHead *heap) {
     NNSiFndFrmHeapState *state;
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRM_HEAP_BODY(heap);
-    state = frmHeap->mState;
-    while (state != 0) {
+    frmHeap = FRAME_HEAP_HEAD(heap);
+    for (state = frmHeap->mState; state != NULL; state = state->mPrevState) {
         state->mTailAllocator = heap->mHeapEnd;
-        state = state->mPrevState;
     }
     frmHeap->mTailAllocator = heap->mHeapEnd;
 }
@@ -95,8 +81,9 @@ NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFla
 
     bufferEnd = (void *) ((size + (u32) startAddress) & ~3);
     startAddress = (void *) (((u32) startAddress + 3) & ~3);
-    if (startAddress > bufferEnd || (u32) bufferEnd - (u32) startAddress < 0x30) {
-        return 0;
+    if (startAddress > bufferEnd ||
+        (u32) bufferEnd - (u32) startAddress < sizeof(NNSiFndHeapHead) + sizeof(NNSiFndFrmHeapHead)) {
+        return NULL;
     }
     return InitFrameHeap(startAddress, bufferEnd, optFlag);
 }

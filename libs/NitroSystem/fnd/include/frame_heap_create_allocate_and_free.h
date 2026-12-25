@@ -3,9 +3,6 @@
 #include "code_02071e20.h"
 
 // The frame heap head sits right after the common head.
-#define FRM_HEAP_BODY(heap) ((NNSiFndFrmHeapHead *) (1 + (heap)))
-
-// The frame heap head sits right after the common head.
 #define FRAME_HEAP_HEAD(heap) ((NNSiFndFrmHeapHead *) ((heap) + 1))
 
 // A state recorded in a frame heap: the tag name and both allocation positions, chained through mPrevState.

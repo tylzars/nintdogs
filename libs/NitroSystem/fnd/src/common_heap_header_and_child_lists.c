@@ -1,11 +1,7 @@
 #include "common_heap_header_and_child_lists.h"
 
-void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
 NNSFndList gHeapList;
 extern u32 gHeapListInitialized;
-void NNS_FndInitList(NNSFndList *list, u16 offset);
-void NNS_FndAppendListObject(NNSFndList *list, void *object);
-void NNS_FndRemoveListObject(NNSFndList *list, void *object);
 
 u32 gHeapListInitialized;
 
@@ -14,18 +10,17 @@ NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock) {
     NNSiFndHeapHead *candidate;
     NNSiFndHeapHead *child;
 
-    candidate = NNS_FndGetNextListObject(list, 0);
-    while (candidate != 0) {
+    for (candidate = NNS_FndGetNextListObject(list, NULL); candidate != NULL;
+         candidate = NNS_FndGetNextListObject(list, candidate)) {
         if (candidate->mHeapStart <= memBlock && memBlock < candidate->mHeapEnd) {
             child = FindContainHeap(&candidate->mChildList, memBlock);
-            if (child == 0) {
+            if (child == NULL) {
                 child = candidate;
             }
             return child;
         }
-        candidate = NNS_FndGetNextListObject(list, candidate);
     }
-    return 0;
+    return NULL;
 }
 
 // Returns the child list of the heap that contains heap, or the root list.
@@ -35,7 +30,7 @@ NNSFndList *FindListContainHeap(NNSiFndHeapHead *heap) {
 
     list = &gHeapList;
     container = FindContainHeap(list, heap);
-    if (container != 0) {
+    if (container != NULL) {
         list = &container->mChildList;
     }
     return list;
@@ -50,9 +45,9 @@ void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart,
     heap->mAttribute &= ~HEAP_OPTION_FLAG_MASK;
     heap->mAttribute |= optFlag & HEAP_OPTION_FLAG_MASK;
     NNS_FndInitList(&heap->mChildList, 4);
-    if (gHeapListInitialized == 0) {
+    if (!gHeapListInitialized) {
         NNS_FndInitList(&gHeapList, 4);
-        gHeapListInitialized = 1;
+        gHeapListInitialized = TRUE;
     }
     NNS_FndAppendListObject(FindListContainHeap(heap), heap);
 }

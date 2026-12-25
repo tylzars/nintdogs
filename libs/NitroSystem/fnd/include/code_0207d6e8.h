@@ -1,3 +1,5 @@
 #pragma once
 
-void NNS_FndDestroyExpHeap(void *heap);
+#include "code_02071e20.h"
+
+void NNS_FndDestroyExpHeap(NNSFndHeapHandle heap);

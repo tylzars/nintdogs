@@ -5,9 +5,9 @@
 void FS_ReleaseArchiveName(FSArchive *arc);
 
 u32 ArchiveUnload(FSArchive *archive) {
-    if (FS_UnloadArchive(archive) == 0) {
-        return 0;
+    if (!FS_UnloadArchive(archive)) {
+        return FALSE;
     }
     FS_ReleaseArchiveName(archive);
-    return 1;
+    return TRUE;
 }

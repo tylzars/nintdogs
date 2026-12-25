@@ -6,7 +6,7 @@
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap) {
     NNSiFndFrmHeapHead *frmHeap;
 
-    frmHeap = FRM_HEAP_BODY(heap);
+    frmHeap = FRAME_HEAP_HEAD(heap);
     if (heap->mHeapEnd - frmHeap->mTailAllocator != 0) {
         return 0;
     }

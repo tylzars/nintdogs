@@ -7,16 +7,15 @@
 void GX_EndLoadTexPltt(void);
 void GX_LoadTexPltt(const void *src, u32 offset, u32 size);
 s32 FX_Div(s32 numer, s32 denom);
-void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
 
 void NNS_G3dPlttLoad(NNSG3dResTex *tex, BOOL execBeginEnd) {
-    if (execBeginEnd != 0) {
+    if (execBeginEnd) {
         GX_BeginLoadTexPltt();
     }
     GX_LoadTexPltt(OFFSET_PTR(u8, tex, tex->mPlttInfo.mOfsPlttData),
                    (tex->mPlttInfo.mVramKey & VRAM_HANDLE_OFFSET_MASK) << 3, tex->mPlttInfo.mSizePltt << 3);
     tex->mPlttInfo.mFlag |= 1;
-    if (execBeginEnd != 0) {
+    if (execBeginEnd) {
         GX_EndLoadTexPltt();
     }
 }
@@ -43,18 +42,21 @@ void bindMdlTex_Internal_(NNSG3dResMat *materials, NNSG3dResDictTexToMatIdxData 
         matEntry = OFFSET_PTR(NNSG3dResMatData, materials, *DICT_ENTRY(u32, table, matIndices[matIndex]));
         matEntry->mTexImageParam |= texEntry->mTexImageParam + keyOffset;
         width = texEntry->mExtraParam & TEX_SIZE_FIELD_MASK;
-        height = (texEntry->mExtraParam >> 11) & 0x7ff;
-        matEntry->mMagW = (width == matEntry->mOrigWidth) ? FIXED12_UNIT : FX_Div(TO_FIXED12(width), TO_FIXED12(matEntry->mOrigWidth));
-        matEntry->mMagH = (height == matEntry->mOrigHeight) ? FIXED12_UNIT : FX_Div(TO_FIXED12(height), TO_FIXED12(matEntry->mOrigHeight));
+        height = (texEntry->mExtraParam >> 11) & TEX_SIZE_FIELD_MASK;
+        matEntry->mMagW = (width == matEntry->mOrigWidth) ? FIXED12_UNIT
+                                                          : FX_Div(TO_FIXED12(width), TO_FIXED12(matEntry->mOrigWidth));
+        matEntry->mMagH = (height == matEntry->mOrigHeight)
+                              ? FIXED12_UNIT
+                              : FX_Div(TO_FIXED12(height), TO_FIXED12(matEntry->mOrigHeight));
     }
     binding->mFlag |= 1;
 }
 
 // Returns 0 when the texture has no entry for one of the names.
-int NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
+BOOL NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     NNSG3dResMat *materials;
     NNSG3dResDict *list;
-    int result;
+    BOOL result;
     u32 entryIndex;
     void *texEntry;
     NNSG3dResDictEntryHeader *table;
@@ -62,18 +64,18 @@ int NNS_G3dBindMdlTex(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
 
     materials = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
     list = OFFSET_PTR(NNSG3dResDict, materials, materials->mOfsDictTexToMatList);
-    result = 1;
+    result = TRUE;
     for (entryIndex = 0; entryIndex < list->mNumEntry; entryIndex++) {
         table = OFFSET_PTR(NNSG3dResDictEntryHeader, list, list->mOfsEntry);
         texEntry = NNS_G3dGetResDataByName(&tex->mDict, DICT_ENTRY_NAME(table, entryIndex));
-        if (texEntry != 0) {
+        if (texEntry != NULL) {
             table = OFFSET_PTR(NNSG3dResDictEntryHeader, list, list->mOfsEntry);
             binding = DICT_ENTRY(NNSG3dResDictTexToMatIdxData, table, entryIndex);
             if ((binding->mFlag & 1) == 0) {
                 bindMdlTex_Internal_(materials, binding, tex, texEntry);
             }
         } else {
-            result = 0;
+            result = FALSE;
         }
     }
     return result;
@@ -92,6 +94,7 @@ void bindMdlPltt_Internal_(NNSG3dResMat *materials, NNSG3dResDictTexToMatIdxData
     matIndices = OFFSET_PTR(u8, materials, binding->mOffset);
     keyOffset = (u16) tex->mPlttInfo.mVramKey;
     plttOffset = plttEntry->mOffset;
+    // With bit 0 of mFlag clear the palette base counts in units twice as large.
     if ((plttEntry->mFlag & 1) == 0) {
         keyOffset = (keyOffset << 15) >> 16;
         plttOffset = (plttOffset << 15) >> 16;
@@ -115,20 +118,21 @@ u32 NNS_G3dBindMdlPltt(NNSG3dResMdl *mdl, NNSG3dResTex *tex) {
     NNSG3dResDictTexToMatIdxData *binding;
 
     materials = OFFSET_PTR(NNSG3dResMat, mdl, mdl->mOfsMat);
-    result = 1;
+    result = TRUE;
     entryIndex = 0;
     list = OFFSET_PTR(NNSG3dResDict, materials, materials->mOfsDictPlttToMatList);
     for (; entryIndex < list->mNumEntry; entryIndex++) {
         table = OFFSET_PTR(NNSG3dResDictEntryHeader, list, list->mOfsEntry);
-        plttEntry = NNS_G3dGetResDataByName(OFFSET_PTR(NNSG3dResDict, tex, tex->mPlttInfo.mOfsDict), DICT_ENTRY_NAME(table, entryIndex));
-        if (plttEntry != 0) {
+        plttEntry = NNS_G3dGetResDataByName(OFFSET_PTR(NNSG3dResDict, tex, tex->mPlttInfo.mOfsDict),
+                                            DICT_ENTRY_NAME(table, entryIndex));
+        if (plttEntry != NULL) {
             table = OFFSET_PTR(NNSG3dResDictEntryHeader, list, list->mOfsEntry);
             binding = DICT_ENTRY(NNSG3dResDictTexToMatIdxData, table, entryIndex);
             if ((binding->mFlag & 1) == 0) {
                 bindMdlPltt_Internal_(materials, binding, tex, plttEntry);
             }
         } else {
-            result = 0;
+            result = FALSE;
         }
     }
     return result;
@@ -141,7 +145,7 @@ u32 NNS_G3dBindMdlSet(NNSG3dResMdlSet *mdlSet, NNSG3dResTex *tex) {
     NNSG3dResDictEntryHeader *table;
     NNSG3dResMdl *model;
 
-    result = 1;
+    result = TRUE;
     for (modelIndex = 0; modelIndex < mdlSet->mDict.mNumEntry; modelIndex++) {
         table = OFFSET_PTR(NNSG3dResDictEntryHeader, &mdlSet->mDict, mdlSet->mDict.mOfsEntry);
         model = OFFSET_PTR(NNSG3dResMdl, mdlSet, *DICT_ENTRY(u32, table, modelIndex));

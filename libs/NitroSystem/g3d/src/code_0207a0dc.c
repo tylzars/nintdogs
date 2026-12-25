@@ -3,8 +3,6 @@
 #include "sound_archive_open_and_lookup.h"
 #include "code_0207a398.h"
 
-void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u16 idx, u32 frame, NNSG3dMatAnmResult *pResult);
-
 void NNSi_G3dAnmCalcNsBta(NNSG3dMatAnmResult *pResult, const NNSG3dAnmObj *pAnmObj, u32 dataIdx) {
     GetTexSRTAnm_(pAnmObj->mResAnm, dataIdx, FROM_FIXED12(pAnmObj->mFrame), pResult);
     pResult->mPrmTexImage &= ~TEXCOORD_SOURCE_MASK;
@@ -52,8 +50,10 @@ u16 GetMatColAnmValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame) {
                 sampleNext = frame + 1;
             }
             color = values[frame];
-            return ((color & 0x7c1f) * 3 + ((u32) values[sampleNext] & 0x7c1f)) >> 2 & 0x7c1f |
-                   ((color & 0x3e0) * 3 + ((u32) values[sampleNext] & 0x3e0)) >> 2 & 0x3e0;
+            return ((color & COLOR15_RED_BLUE_MASK) * 3 + ((u32) values[sampleNext] & COLOR15_RED_BLUE_MASK)) >> 2 &
+                       COLOR15_RED_BLUE_MASK |
+                   ((color & COLOR15_GREEN_MASK) * 3 + ((u32) values[sampleNext] & COLOR15_GREEN_MASK)) >> 2 &
+                       COLOR15_GREEN_MASK;
         }
         sample = frame >> 2;
         goto half;
@@ -62,6 +62,6 @@ u16 GetMatColAnmValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame) {
 half:
     color = values[sample];
     colorNext = (&values[sample])[1];
-    return ((color & 0x7c1f) + (colorNext & 0x7c1f)) >> 1 & 0x7c1f |
-           ((color & 0x3e0) + (colorNext & 0x3e0)) >> 1 & 0x3e0;
+    return ((color & COLOR15_RED_BLUE_MASK) + (colorNext & COLOR15_RED_BLUE_MASK)) >> 1 & COLOR15_RED_BLUE_MASK |
+           ((color & COLOR15_GREEN_MASK) + (colorNext & COLOR15_GREEN_MASK)) >> 1 & COLOR15_GREEN_MASK;
 }

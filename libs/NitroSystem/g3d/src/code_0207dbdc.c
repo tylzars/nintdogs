@@ -12,12 +12,12 @@ NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHea
 
     prev = block->mMBHeadPrev;
     next = block->mMBHeadNext;
-    if (prev != 0) {
+    if (prev != NULL) {
         prev->mMBHeadNext = next;
     } else {
         list->mHead = next;
     }
-    if (next != 0) {
+    if (next != NULL) {
         next->mMBHeadPrev = prev;
     } else {
         list->mTail = prev;
@@ -26,25 +26,25 @@ NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHea
 }
 
 // Links a block into list after prev, or at the start when prev is NULL, and returns it.
-NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
+NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block,
                                        NNSiFndExpHeapMBlockHead *prev) {
     NNSiFndExpHeapMBlockHead *next;
 
-    target->mMBHeadPrev = prev;
-    if (prev != 0) {
+    block->mMBHeadPrev = prev;
+    if (prev != NULL) {
         next = prev->mMBHeadNext;
-        prev->mMBHeadNext = target;
+        prev->mMBHeadNext = block;
     } else {
         next = list->mHead;
-        list->mHead = target;
+        list->mHead = block;
     }
-    target->mMBHeadNext = next;
-    if (next != 0) {
-        next->mMBHeadPrev = target;
+    block->mMBHeadNext = next;
+    if (next != NULL) {
+        next->mMBHeadPrev = block;
     } else {
-        list->mTail = target;
+        list->mTail = block;
     }
-    return target;
+    return block;
 }
 
 NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature) {
@@ -54,7 +54,7 @@ NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *region, u16 signature)
     newBlock->mSignature = signature;
     newBlock->mAttribute = 0;
     newBlock->mBlockSize = (u32) region->mEnd - (u32) (newBlock + 1);
-    newBlock->mMBHeadPrev = 0;
-    newBlock->mMBHeadNext = 0;
+    newBlock->mMBHeadPrev = NULL;
+    newBlock->mMBHeadNext = NULL;
     return newBlock;
 }

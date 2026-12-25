@@ -10,7 +10,7 @@ void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
     u32 vramAddr;
     u8 *plttIdxData;
 
-    if (execBeginEnd != 0) {
+    if (execBeginEnd) {
         GX_BeginLoadTex();
     }
     texSize = pTex->mTexInfo.mSizeTex << 3;
@@ -25,11 +25,12 @@ void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
         vramAddr = keyAddr << 3;
         plttIdxData = OFFSET_PTR(u8, pTex, pTex->mTex4x4Info.mOfsTexPlttIdx);
         GX_LoadTex(OFFSET_PTR(u8, pTex, pTex->mTex4x4Info.mOfsTex), vramAddr, tex4x4Size);
+        // The palette index data is half the size of the texel data and its address follows from the texel address.
         GX_LoadTex(plttIdxData, 0x20000 + (((keyAddr << 3) & 0x1ffff) >> 1) + ((vramAddr & 0x40000) >> 2),
                    tex4x4Size >> 1);
         pTex->mTex4x4Info.mFlag |= 1;
     }
-    if (execBeginEnd != 0) {
+    if (execBeginEnd) {
         GX_EndLoadTex();
     }
 }

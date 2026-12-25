@@ -2,4 +2,4 @@
 
 #include "code_020742bc.h"
 
-void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, s32 enable, s32 bits);
+void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, BOOL enable, s32 bits);

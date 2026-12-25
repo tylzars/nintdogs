@@ -9,6 +9,8 @@ u16 GetMatColAnmuAlphaValue_(const NNSG3dResMatCAnm *pAnm, u32 info, u32 frame) 
     if (info & 0x20000000) {
         return info;
     }
+    // info: a constant (bit 29) or the offset of the values, kept for every, every second or every fourth frame up
+    // to the frame in bits 16 to 28.
     values = PTR_AT(const u8, pAnm, info & 0xffff);
     if (!(info & 0xc0000000)) {
         return values[frame];

@@ -10,6 +10,12 @@
 
 #define ARCHIVE_HEADER_VERSION 0x100
 
+#define ARCHIVE_BLOCK_FAT 0x46415442
+#define ARCHIVE_BLOCK_FNT 0x464e5442
+#define ARCHIVE_BLOCK_IMAGE 0x46494d47
+// Size of the kind and size words in front of each block's data.
+#define ARCHIVE_BLOCK_HEADER_SIZE 8
+
 typedef struct NNSiFndArchiveHeader {
     /* 00 */ u32 mSignature;
     /* 04 */ u16 mByteOrder;

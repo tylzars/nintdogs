@@ -6,9 +6,9 @@ void *ArchiveFileGetAddress(char *path) {
     void *address;
     FSFile file;
 
-    address = 0;
+    address = NULL;
     InitFile(&file);
-    if (FS_OpenFile(&file, path) != 0) {
+    if (FS_OpenFile(&file, path)) {
         address = ((struct NNSFndArchive *) file.mArc)->mFileImage + file.mProp.w.mUnk_04;
         FS_CloseFile(&file);
     }

@@ -4,6 +4,13 @@
 
 #define JOINT_ANIM_WRAP_AROUND 0x2
 
+// Fields of a track's format word: keys every second (HALF_RATE) or else every fourth frame when the step bits are
+// set, up to the last such frame; keys of 16 bits instead of 32.
+#define JOINT_TRACK_STEP_MASK 0xc0000000
+#define JOINT_TRACK_HALF_RATE 0x40000000
+#define JOINT_TRACK_16BIT 0x20000000
+#define JOINT_TRACK_LAST_FRAME_MASK 0x1fff0000
+
 typedef struct NNSG3dResJntAnm {
     /* 00 */ NNSG3dResAnmHeader mAnmHeader;
     /* 04 */ u16 mNumFrame;

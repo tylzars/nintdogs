@@ -57,7 +57,7 @@ void *NNS_G3dGetResDataByName(const void *dict, const u32 *name) {
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
 // Dictionaries of 16 or more entries are searched through their tree.

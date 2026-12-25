@@ -2,7 +2,7 @@
 #include "code_02073dc4.h"
 #include "linked_list_add_remove_and_walk.h"
 
-void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, s32 enable, s32 bits) {
+void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, BOOL enable, s32 bits) {
     u32 matCount;
     u32 i;
     NNSG3dResMat *mat;
@@ -14,7 +14,7 @@ void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, s32 enable, s32 bits) {
     for (i = 0; i < matCount; i++) {
         entry = OFFSET_PTR(NNSG3dResDictEntryHeader, &mat->mDict, mat->mDict.mOfsEntry);
         matData = OFFSET_PTR(NNSG3dResMatData, mat, *DICT_ENTRY(u32, entry, i));
-        if (enable != 0) {
+        if (enable) {
             matData->mPolyAttrMask |= bits;
         } else {
             matData->mPolyAttrMask &= ~bits;

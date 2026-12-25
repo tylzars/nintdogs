@@ -8,7 +8,7 @@ void NNS_G3dGeFlushBuffer(void) {
     s32 *commandBuffer;
     s32 wordCount;
 
-    if (NNS_G3dFlagGXDmaAsync != 0) {
+    if (NNS_G3dFlagGXDmaAsync) {
         NNS_G3dGeWaitSendDL();
     }
     commandBuffer = NNS_G3dGeBuffer;

@@ -5,45 +5,35 @@
 #include "code_02087708.h"
 #include "linked_list_add_remove_and_walk.h"
 
-s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header) {
+BOOL ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *header) {
     struct ArchiveFatBlock *fatBlock;
     struct ArchiveBlockHeader *fntBlock;
     struct ArchiveBlockHeader *imageBlock;
     s32 blockIndex;
     struct ArchiveBlockHeader *block;
-    s32 signature;
     u8 *fileImage;
     struct NNSFndArchive *loadedArchive;
 
-    fatBlock = 0;
-    fntBlock = 0;
-    imageBlock = 0;
-    if (ArchiveHeaderMatches(header) == 0) {
-        return (s32) fatBlock;
+    fatBlock = NULL;
+    fntBlock = NULL;
+    imageBlock = NULL;
+    if (!ArchiveHeaderMatches(header)) {
+        return FALSE;
     }
-    blockIndex = 0;
     block = OFFSET_PTR(struct ArchiveBlockHeader, header, header->mHeaderSize);
-    if ((s32) header->mDataBlocks > 0) {
-        do {
-            signature = block->mKind;
-            switch (signature) {
-                default:
-                    switch (signature) {
-                        case 0x464e5442:
-                            fntBlock = block;
-                            break;
-                    }
-                    break;
-                case 0x46415442:
-                    fatBlock = (struct ArchiveFatBlock *) block;
-                    break;
-                case 0x46494d47:
-                    imageBlock = block;
-                    break;
-            }
-            blockIndex++;
-            block = OFFSET_PTR(struct ArchiveBlockHeader, block, block->mSize);
-        } while (blockIndex < header->mDataBlocks);
+    for (blockIndex = 0; blockIndex < header->mDataBlocks; blockIndex++) {
+        switch (block->mKind) {
+            case ARCHIVE_BLOCK_FNT:
+                fntBlock = block;
+                break;
+            case ARCHIVE_BLOCK_FAT:
+                fatBlock = (struct ArchiveFatBlock *) block;
+                break;
+            case ARCHIVE_BLOCK_IMAGE:
+                imageBlock = block;
+                break;
+        }
+        block = OFFSET_PTR(struct ArchiveBlockHeader, block, block->mSize);
     }
     loadedArchive = archive;
     InitArchive(&loadedArchive->mFsArchive);
@@ -51,13 +41,14 @@ s32 ArchiveLoadFromMemory(void *archive, char *name, NNSiFndArchiveHeader *heade
     loadedArchive->mFatData = fatBlock;
     fileImage = (u8 *) (imageBlock + 1);
     loadedArchive->mFileImage = fileImage;
-    if (RegisterArchiveName(&loadedArchive->mFsArchive, name, strlen(name)) == 0) {
-        return 0;
+    if (!RegisterArchiveName(&loadedArchive->mFsArchive, name, strlen(name))) {
+        return FALSE;
     }
-    if (LoadArchive(&loadedArchive->mFsArchive, fileImage, (u8 *) (fatBlock + 1) - fileImage, fatBlock->mHeader.mSize - sizeof(*fatBlock), (u8 *) (fntBlock + 1) - fileImage,
-                    fntBlock->mSize - 8, 0, 0) != 0) {
-        return 1;
+    if (LoadArchive(&loadedArchive->mFsArchive, fileImage, (u8 *) (fatBlock + 1) - fileImage,
+                    fatBlock->mHeader.mSize - sizeof(*fatBlock), (u8 *) (fntBlock + 1) - fileImage,
+                    fntBlock->mSize - ARCHIVE_BLOCK_HEADER_SIZE, 0, 0)) {
+        return TRUE;
     }
     FS_ReleaseArchiveName(&loadedArchive->mFsArchive);
-    return 0;
+    return FALSE;
 }

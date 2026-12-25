@@ -37,7 +37,7 @@ void NNS_G3dAnmObjInit(NNSG3dAnmObj *anmObj, void *resAnm, const NNSG3dResMdl *r
 
     anmObj->mFrame = 0;
     anmObj->mResAnm = resAnm;
-    anmObj->mNext = 0;
+    anmObj->mNext = NULL;
     anmObj->mPriority = MODEL_ANIM_PRIORITY_INITIAL;
     anmObj->mRatio = FIXED12_UNIT;
     anmObj->mResTex = resTex;

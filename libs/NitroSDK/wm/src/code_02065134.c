@@ -5,11 +5,11 @@
 
 void CARD_UnlockRom(u16 lockId) {
     OS_UnlockCard(lockId);
-    UnlockResource(lockId, 1);
+    UnlockResource(lockId, TRANSFER_TARGET_ROM);
 }
 
 void CARD_LockBackup(s32 lockId) {
-    LockResource(lockId, 2);
+    LockResource(lockId, TRANSFER_TARGET_BACKUP);
 }
 
 void CARD_UnlockBackup(s32 lockId) {

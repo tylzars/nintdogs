@@ -19,6 +19,6 @@ void NNSi_G3dAnmObjInitNsBva(NNSG3dAnmObj *pAnmObj, void *pResAnm, NNSG3dResMdl 
     pAnmObj->mNumMapData = pResMdl->mInfo.mNumNode;
     pAnmObj->mResAnm = pResAnm;
     for (i = 0; i < pAnmObj->mNumMapData; i++) {
-        pAnmObj->mMapData[i] = i | 0x100;
+        pAnmObj->mMapData[i] = i | ANM_MAP_DATA_VALID;
     }
 }

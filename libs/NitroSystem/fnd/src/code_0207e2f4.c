@@ -24,14 +24,14 @@ void InitExpHeapAllocator(struct HeapAllocator *allocator, struct NNSiFndHeapHea
     allocator->mFuncs = &gExpHeapAllocatorFuncs;
     allocator->mHeap = heap;
     allocator->mAlignment = alignment;
-    allocator->mUnk_0c = 0;
+    allocator->mUnused = 0;
 }
 
 void InitFrmHeapAllocator(struct HeapAllocator *allocator, struct NNSiFndHeapHead *heap, s32 alignment) {
     allocator->mFuncs = &gFrmHeapAllocatorFuncs;
     allocator->mHeap = heap;
     allocator->mAlignment = alignment;
-    allocator->mUnk_0c = 0;
+    allocator->mUnused = 0;
 }
 
 const struct HeapAllocatorFuncs gFrmHeapAllocatorFuncs = {AllocFromFrmHeapAllocator, NopFreeToFrmHeapAllocator};

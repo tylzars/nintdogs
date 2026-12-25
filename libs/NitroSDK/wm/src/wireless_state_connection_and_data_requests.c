@@ -12,7 +12,7 @@ s32 GetMPSendBufferSize(void) {
         return 0;
     }
     DC_InvalidateRange(&work->mStatusArea->mMpFlag, 4);
-    if (work->mStatusArea->mMpFlag == 1) {
+    if (work->mStatusArea->mMpFlag == TRUE) {
         return 0;
     }
     DC_InvalidateRange(&work->mStatusArea->mMpSendSize, 4);
@@ -28,7 +28,7 @@ s32 GetMPReceiveBufferSize(void) {
         return 0;
     }
     DC_InvalidateRange(&work->mStatusArea->mMpFlag, 4);
-    if (work->mStatusArea->mMpFlag == 1) {
+    if (work->mStatusArea->mMpFlag == TRUE) {
         return 0;
     }
     DC_InvalidateRange(&work->mStatusArea->mOwnMemberIndex, 2);

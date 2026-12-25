@@ -2,6 +2,10 @@
 
 #include "code_02079fe8.h"
 
+// The two outer and the middle five-bit channel of a 15-bit colour, mixed separately so no carry spills over.
+#define COLOR15_RED_BLUE_MASK 0x7c1f
+#define COLOR15_GREEN_MASK 0x3e0
+
 #define TEXCOORD_SOURCE_MASK 0xc0000000
 
 #define TEXCOORD_SOURCE_MODEL 0x40000000

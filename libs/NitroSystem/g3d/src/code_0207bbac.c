@@ -1,10 +1,10 @@
 #include "code_0207bbac.h"
 
-void FillTexMtxNoResetTranslate(s32 *a, NNSG3dMatAnmResult *b) {
-    a[0] = 0x1000;
-    a[5] = 0x1000;
-    a[1] = 0;
-    a[12] = (-b->mTransST[0] * b->mOrigWidth) << 4;
-    a[13] = (b->mTransST[1] * b->mOrigHeight) << 4;
-    a[4] = 0;
+void FillTexMtxNoResetTranslate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
+    matrix->mRows[0].x = FIXED12_UNIT;
+    matrix->mRows[1].y = FIXED12_UNIT;
+    matrix->mRows[0].y = 0;
+    matrix->mRows[3].x = (-matAnmResult->mTransST[0] * matAnmResult->mOrigWidth) << 4;
+    matrix->mRows[3].y = (matAnmResult->mTransST[1] * matAnmResult->mOrigHeight) << 4;
+    matrix->mRows[1].x = 0;
 }

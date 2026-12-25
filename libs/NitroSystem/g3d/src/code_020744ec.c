@@ -1,41 +1,37 @@
 #include "code_020744ec.h"
 
+// Puts the list that starts at item into the list in front of the first object of the same or a later priority.
 void addLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item) {
-    NNSG3dAnmObj *c;
-    NNSG3dAnmObj *d;
-    NNSG3dAnmObj *e;
+    NNSG3dAnmObj *current;
+    NNSG3dAnmObj *next;
+    NNSG3dAnmObj *tail;
 
-    c = *head;
-    if (c == 0) {
+    current = *head;
+    if (current == NULL) {
         *head = item;
         return;
     }
-    d = c->mNext;
-    if (d == 0) {
-        if (c->mPriority > item->mPriority) {
-            e = item;
-            while (e->mNext != 0) {
-                e = e->mNext;
+    next = current->mNext;
+    if (next == NULL) {
+        if (current->mPriority > item->mPriority) {
+            for (tail = item; tail->mNext != NULL; tail = tail->mNext) {
             }
-            e->mNext = c;
+            tail->mNext = current;
             *head = item;
             return;
         }
-        c->mNext = item;
+        current->mNext = item;
         return;
     }
-    while (d != 0) {
-        if (d->mPriority >= item->mPriority) {
-            e = item;
-            while (e->mNext != 0) {
-                e = e->mNext;
+    for (; next != NULL; next = next->mNext) {
+        if (next->mPriority >= item->mPriority) {
+            for (tail = item; tail->mNext != NULL; tail = tail->mNext) {
             }
-            c->mNext = item;
-            e->mNext = d;
+            current->mNext = item;
+            tail->mNext = next;
             return;
         }
-        c = d;
-        d = d->mNext;
+        current = next;
     }
-    c->mNext = item;
+    current->mNext = item;
 }

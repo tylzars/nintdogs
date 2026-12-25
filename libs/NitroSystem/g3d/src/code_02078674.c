@@ -3,17 +3,18 @@
 NNSG3dResTexPatAnmFV *NNSi_G3dGetTexPatAnmFV(const NNSG3dResTexPatAnm *pPatAnm, u32 idx, u32 frame) {
     NNSG3dResDictTexPatAnmData *patData;
     NNSG3dResTexPatAnmFV *frames;
-    u32 cur;
+    u32 fvIndex;
 
+    // Starts from an estimate of the key and steps to the last one that starts at or before the frame.
     patData = NNSi_G3dGetTexPatAnmDataByIdx(pPatAnm, idx);
-    cur = patData->mRatioDataFrame;
+    fvIndex = patData->mRatioDataFrame;
     frames = OFFSET_PTR(NNSG3dResTexPatAnmFV, pPatAnm, patData->mOffset);
-    cur = (cur * frame) >> 12;
-    while (cur != 0 && frames[cur].mIdxFrame >= frame) {
-        cur--;
+    fvIndex = (fvIndex * frame) >> 12;
+    while (fvIndex != 0 && frames[fvIndex].mIdxFrame >= frame) {
+        fvIndex--;
     }
-    while (cur + 1 < patData->mNumFV && (&frames[cur])[1].mIdxFrame <= frame) {
-        cur++;
+    while (fvIndex + 1 < patData->mNumFV && (&frames[fvIndex])[1].mIdxFrame <= frame) {
+        fvIndex++;
     }
-    return &frames[cur];
+    return &frames[fvIndex];
 }

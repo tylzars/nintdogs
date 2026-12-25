@@ -7,8 +7,6 @@
 #include "code_02077a28.h"
 
 void MTX_Copy44To43_(const MtxFx44 *src, MtxFx43 *dst);
-void NNS_G3dGeFlushBuffer(void);
-void NNS_G3dGlbInit(void);
 
 // Reads the current position and vector matrices back from the geometry engine; either pointer may be NULL.
 void NNS_G3dGetCurrentMtx(MtxFx43 *pos, void *vec) {
@@ -18,12 +16,12 @@ void NNS_G3dGetCurrentMtx(MtxFx43 *pos, void *vec) {
     reg_G3_MTX_MODE = 0;
     reg_G3_MTX_PUSH = 0;
     reg_G3_MTX_IDENTITY = 0;
-    if (pos != 0) {
+    if (pos != NULL) {
         while (G3X_GetClipMtx(&clipMtx) != 0) {
         }
         MTX_Copy44To43_(&clipMtx, pos);
     }
-    if (vec != 0) {
+    if (vec != NULL) {
         while (G3X_GetVectorMtx(vec) != 0) {
         }
     }

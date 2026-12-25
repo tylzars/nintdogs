@@ -11,7 +11,7 @@ struct HeapAllocator {
     /* 0 */ const struct HeapAllocatorFuncs *mFuncs;
     /* 4 */ NNSFndHeapHandle mHeap;
     /* 8 */ s32 mAlignment;
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mUnused; // set to 0 and not read
 };
 
 extern const struct HeapAllocatorFuncs gFrmHeapAllocatorFuncs;

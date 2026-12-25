@@ -4,4 +4,4 @@
 
 struct NNSiFndHeapHead;
 
-void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*visitor)(), void *groupSize);
+void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*visitor)(), void *userParam);

@@ -5,9 +5,7 @@
 #include "animation_lookup.h"
 #include "code_02073dc4.h"
 
-void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
 s32 FX_Div(s32 numer, s32 denom);
-NNSG3dResTexPatAnmFV *NNSi_G3dGetTexPatAnmFV(const NNSG3dResTexPatAnm *pPatAnm, u32 idx, u32 frame);
 
 void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatAnmResult *pResult) {
     const NNSG3dResDictTexData *texEntry;
@@ -30,13 +28,13 @@ void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatA
     width = texEntry->mExtraParam & TEX_SIZE_FIELD_MASK;
     height = TEX_SIZE_FIELD_MASK & (texEntry->mExtraParam >> 11);
     if (width == pResult->mOrigWidth) {
-        width = 0x1000;
+        width = FIXED12_UNIT;
     } else {
         width = FX_Div(TO_FIXED12(width), TO_FIXED12(pResult->mOrigWidth));
     }
     pResult->mMagW = width;
     if (height == pResult->mOrigHeight) {
-        height = 0x1000;
+        height = FIXED12_UNIT;
     } else {
         height = FX_Div(TO_FIXED12(height), TO_FIXED12(pResult->mOrigHeight));
     }

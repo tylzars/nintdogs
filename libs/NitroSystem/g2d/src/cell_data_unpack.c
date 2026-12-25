@@ -2,21 +2,21 @@
 #include "linked_list_add_remove_and_walk.h"
 
 NNSG2dCellOAMAttrData *GetPtrOamArrayHead_(NNSG2dCellDataBank *bank) {
-    if (bank->mCellBankAttr & 1) {
+    if (bank->mCellBankAttr & CELL_BANK_ATTR_HAS_BOUNDS) {
         return OFFSET_PTR(NNSG2dCellOAMAttrData, bank->mPCellDataArrayHead,
                           bank->mNumCells * sizeof(NNSG2dCellDataWithBR));
     }
-    return OFFSET_PTR(NNSG2dCellOAMAttrData, bank->mPCellDataArrayHead, bank->mNumCells * 8);
+    return OFFSET_PTR(NNSG2dCellOAMAttrData, bank->mPCellDataArrayHead, bank->mNumCells * CELL_SIZE_WITHOUT_BOUNDS);
 }
 
 NNSG2dCellDataWithBR *NNS_G2dGetCellDataByIdx(NNSG2dCellDataBank *bank, u32 idx) {
     if (idx >= bank->mNumCells) {
-        return 0;
+        return NULL;
     }
-    if (bank->mCellBankAttr & 1) {
+    if (bank->mCellBankAttr & CELL_BANK_ATTR_HAS_BOUNDS) {
         return (NNSG2dCellDataWithBR *) bank->mPCellDataArrayHead + idx;
     }
-    return (NNSG2dCellDataWithBR *) (bank->mPCellDataArrayHead + idx * 8);
+    return (NNSG2dCellDataWithBR *) (bank->mPCellDataArrayHead + idx * CELL_SIZE_WITHOUT_BOUNDS);
 }
 
 void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {
@@ -31,7 +31,7 @@ void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {
         cell = NNS_G2dGetCellDataByIdx(bank, cellIndex);
         cell->mPOamAttrArray = OFFSET_PTR(NNSG2dCellOAMAttrData, cell->mPOamAttrArray, (u32) oamHead);
     }
-    if (bank->mPVramTransferData != 0) {
+    if (bank->mPVramTransferData != NULL) {
         bank->mPVramTransferData = OFFSET_PTR(NNSG2dVramTransferData, bank->mPVramTransferData, (u32) bank);
         transfer = bank->mPVramTransferData;
         transfer->mPCellTransferDataArray =

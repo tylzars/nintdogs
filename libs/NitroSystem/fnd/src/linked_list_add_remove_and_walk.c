@@ -2,8 +2,8 @@
 
 // Empties list and sets the offset of the links in its elements.
 void NNS_FndInitList(NNSFndList *list, u16 offset) {
-    list->mHead = 0;
-    list->mTail = 0;
+    list->mHead = NULL;
+    list->mTail = NULL;
     list->mCount = 0;
     list->mLinkOffset = offset;
 }
@@ -13,8 +13,8 @@ void SetFirstObject(NNSFndList *list, void *object) {
     NNSFndLink *links;
 
     links = PTR_AT(NNSFndLink, object, list->mLinkOffset);
-    links->mNextObject = 0;
-    links->mPrevObject = 0;
+    links->mNextObject = NULL;
+    links->mPrevObject = NULL;
     list->mHead = object;
     list->mTail = object;
     list->mCount++;
@@ -24,14 +24,14 @@ void SetFirstObject(NNSFndList *list, void *object) {
 void NNS_FndAppendListObject(NNSFndList *list, void *object) {
     NNSFndLink *links;
 
-    if (list->mHead == 0) {
+    if (list->mHead == NULL) {
         SetFirstObject(list, object);
         return;
     }
     links = OFFSET_PTR(NNSFndLink, object, list->mLinkOffset);
     links->mPrevObject = list->mTail;
-    links->mNextObject = 0;
-    (OFFSET_PTR(NNSFndLink, list->mTail, list->mLinkOffset))->mNextObject = object;
+    links->mNextObject = NULL;
+    OFFSET_PTR(NNSFndLink, list->mTail, list->mLinkOffset)->mNextObject = object;
     list->mTail = object;
     list->mCount++;
 }
@@ -40,14 +40,14 @@ void NNS_FndAppendListObject(NNSFndList *list, void *object) {
 void NNS_FndPrependListObject(NNSFndList *list, void *object) {
     NNSFndLink *links;
 
-    if (list->mHead == 0) {
+    if (list->mHead == NULL) {
         SetFirstObject(list, object);
         return;
     }
     links = OFFSET_PTR(NNSFndLink, object, list->mLinkOffset);
-    links->mPrevObject = 0;
+    links->mPrevObject = NULL;
     links->mNextObject = list->mHead;
-    (OFFSET_PTR(NNSFndLink, list->mHead, list->mLinkOffset))->mPrevObject = object;
+    OFFSET_PTR(NNSFndLink, list->mHead, list->mLinkOffset)->mPrevObject = object;
     list->mHead = object;
     list->mCount++;
 }
@@ -58,7 +58,7 @@ void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object) {
     NNSFndLink *links;
     void *prevElement;
 
-    if (target == 0) {
+    if (target == NULL) {
         NNS_FndAppendListObject(list, object);
         return;
     }
@@ -68,11 +68,11 @@ void NNS_FndInsertListObject(NNSFndList *list, void *target, void *object) {
     }
     linkOffset = list->mLinkOffset;
     links = OFFSET_PTR(NNSFndLink, object, linkOffset);
-    prevElement = (OFFSET_PTR(NNSFndLink, target, linkOffset))->mPrevObject;
+    prevElement = OFFSET_PTR(NNSFndLink, target, linkOffset)->mPrevObject;
     links->mPrevObject = prevElement;
     links->mNextObject = target;
-    (OFFSET_PTR(NNSFndLink, prevElement, linkOffset))->mNextObject = object;
-    (OFFSET_PTR(NNSFndLink, target, list->mLinkOffset))->mPrevObject = object;
+    OFFSET_PTR(NNSFndLink, prevElement, linkOffset)->mNextObject = object;
+    OFFSET_PTR(NNSFndLink, target, list->mLinkOffset)->mPrevObject = object;
     list->mCount++;
 }
 
@@ -83,33 +83,33 @@ void NNS_FndRemoveListObject(NNSFndList *list, void *object) {
 
     links = OFFSET_PTR(NNSFndLink, object, list->mLinkOffset);
     neighbor = links->mPrevObject;
-    if (neighbor == 0) {
+    if (neighbor == NULL) {
         list->mHead = links->mNextObject;
     } else {
-        (OFFSET_PTR(NNSFndLink, neighbor, list->mLinkOffset))->mNextObject = links->mNextObject;
+        OFFSET_PTR(NNSFndLink, neighbor, list->mLinkOffset)->mNextObject = links->mNextObject;
     }
     neighbor = links->mNextObject;
-    if (neighbor == 0) {
+    if (neighbor == NULL) {
         list->mTail = links->mPrevObject;
     } else {
-        (OFFSET_PTR(NNSFndLink, neighbor, list->mLinkOffset))->mPrevObject = links->mPrevObject;
+        OFFSET_PTR(NNSFndLink, neighbor, list->mLinkOffset)->mPrevObject = links->mPrevObject;
     }
-    links->mPrevObject = 0;
-    links->mNextObject = 0;
+    links->mPrevObject = NULL;
+    links->mNextObject = NULL;
     list->mCount--;
 }
 
 void *NNS_FndGetNextListObject(NNSFndList *list, void *object) {
-    if (object == 0) {
+    if (object == NULL) {
         return list->mHead;
     }
-    return (PTR_AT(NNSFndLink, object, list->mLinkOffset))->mNextObject;
+    return PTR_AT(NNSFndLink, object, list->mLinkOffset)->mNextObject;
 }
 
 // Returns the element before object, or the last element when object is NULL.
 void *NNS_FndGetPrevListObject(NNSFndList *list, void *object) {
-    if (object == 0) {
+    if (object == NULL) {
         return list->mTail;
     }
-    return (PTR_AT(NNSFndLink, object, list->mLinkOffset))->mPrevObject;
+    return PTR_AT(NNSFndLink, object, list->mLinkOffset)->mPrevObject;
 }

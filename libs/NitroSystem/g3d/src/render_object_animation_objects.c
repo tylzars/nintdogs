@@ -1,27 +1,25 @@
 #include "render_object_animation_objects.h"
 
 BOOL removeLink_(NNSG3dAnmObj **head, NNSG3dAnmObj *item) {
-    NNSG3dAnmObj *d;
-    NNSG3dAnmObj *c;
+    NNSG3dAnmObj *next;
+    NNSG3dAnmObj *current;
 
-    c = *head;
-    if (c == 0) {
-        return 0;
+    current = *head;
+    if (current == NULL) {
+        return FALSE;
     }
-    if (c == item) {
-        *head = c->mNext;
-        item->mNext = 0;
-        return 1;
+    if (current == item) {
+        *head = current->mNext;
+        item->mNext = NULL;
+        return TRUE;
     }
-    d = c->mNext;
-    while (d != 0) {
-        if (d == item) {
-            c->mNext = d->mNext;
-            d->mNext = 0;
-            return 1;
+    for (next = current->mNext; next != NULL; next = next->mNext) {
+        if (next == item) {
+            current->mNext = next->mNext;
+            next->mNext = NULL;
+            return TRUE;
         }
-        c = d;
-        d = d->mNext;
+        current = next;
     }
-    return 0;
+    return FALSE;
 }

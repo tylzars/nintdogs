@@ -16,27 +16,27 @@ void FillTexMtxNoResetScaleRotate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmRes
     s32 y;
     s32 x;
 
-    widthFixed = matAnmResult->mOrigWidth << 0xc;
-    heightFixed = matAnmResult->mOrigHeight << 0xc;
+    widthFixed = TO_FIXED12(matAnmResult->mOrigWidth);
+    heightFixed = TO_FIXED12(matAnmResult->mOrigHeight);
     FX_DivAsync(heightFixed, widthFixed);
     cosine = matAnmResult->mSinCosR[1];
     scaleS = matAnmResult->mScaleST[0];
     sine = matAnmResult->mSinCosR[0];
     scaleT = matAnmResult->mScaleST[1];
-    scaleSCos = (s32) ((s64) scaleS * cosine >> 12);
-    scaleSSin = (s32) ((s64) scaleS * sine >> 12);
-    scaleTCos = (s32) ((s64) scaleT * cosine >> 12);
-    scaleTSin = (s32) ((s64) scaleT * sine >> 12);
+    scaleSCos = MUL_FIXED12_NO_ROUND(scaleS, cosine);
+    scaleSSin = MUL_FIXED12_NO_ROUND(scaleS, sine);
+    scaleTCos = MUL_FIXED12_NO_ROUND(scaleT, cosine);
+    scaleTSin = MUL_FIXED12_NO_ROUND(scaleT, sine);
     matrix->mRows[0].x = scaleSCos;
     matrix->mRows[1].y = scaleTCos;
-    matrix->mRows[0].y = scaleTSin * FX_GetDivResult() >> 0xc;
+    matrix->mRows[0].y = FROM_FIXED12(scaleTSin * FX_GetDivResult());
     FX_DivAsync(widthFixed, heightFixed);
     width = matAnmResult->mOrigWidth;
     y = -matAnmResult->mOrigHeight << 0xb;
     x = -width << 0xb;
     matrix->mRows[3].x = (s32) (((s64) scaleSCos * x - (s64) scaleSSin * y) >> 8) + (width << 0xf);
     matrix->mRows[3].y = (s32) (((s64) scaleTSin * x + (s64) scaleTCos * y) >> 8) + (matAnmResult->mOrigHeight << 0xf);
-    matrix->mRows[1].x = -scaleSSin * FX_GetDivResult() >> 0xc;
+    matrix->mRows[1].x = FROM_FIXED12(-scaleSSin * FX_GetDivResult());
 }
 
 void FillTexMtxNoResetRotate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
@@ -50,12 +50,12 @@ void FillTexMtxNoResetRotate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) 
     s32 cosineY;
     s32 sineY;
 
-    widthFixed = matAnmResult->mOrigWidth << 0xc;
-    heightFixed = matAnmResult->mOrigHeight << 0xc;
+    widthFixed = TO_FIXED12(matAnmResult->mOrigWidth);
+    heightFixed = TO_FIXED12(matAnmResult->mOrigHeight);
     FX_DivAsync(heightFixed, widthFixed);
     matrix->mRows[0].x = matAnmResult->mSinCosR[1];
     matrix->mRows[1].y = matAnmResult->mSinCosR[1];
-    matrix->mRows[0].y = matAnmResult->mSinCosR[0] * FX_GetDivResult() >> 0xc;
+    matrix->mRows[0].y = FROM_FIXED12(matAnmResult->mSinCosR[0] * FX_GetDivResult());
     FX_DivAsync(widthFixed, heightFixed);
     width = matAnmResult->mOrigWidth;
     x = -width << 0xb;
@@ -66,5 +66,5 @@ void FillTexMtxNoResetRotate(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) 
     cosineY = matAnmResult->mSinCosR[1];
     sineY = matAnmResult->mSinCosR[0];
     matrix->mRows[3].y = (s32) (((s64) sineY * x + (s64) cosineY * y) >> 8) + (matAnmResult->mOrigHeight << 0xf);
-    matrix->mRows[1].x = -matAnmResult->mSinCosR[0] * FX_GetDivResult() >> 0xc;
+    matrix->mRows[1].x = FROM_FIXED12(-matAnmResult->mSinCosR[0] * FX_GetDivResult());
 }

@@ -26,7 +26,7 @@ s32 GetSbcCommandSize(struct SbcCommand *command) {
         return -1;
     }
     if (size == 0) {
-        return opcode == 9 ? (command->mParentId + 1) * 3 : -1;
+        return opcode == SBC_NODEMIX ? (command->mParentId + 1) * 3 : -1;
     }
     return size;
 }
@@ -39,7 +39,7 @@ struct SbcCommand *FindSbcCommand(struct SbcCommand *sbc, s32 opcode) {
 
     command = sbc;
     current = command->mOpcode & 0x1f;
-    if (current != 1) {
+    if (current != SBC_RET) {
         wanted = opcode & 0x1f;
         do {
             if (wanted == current) {
@@ -47,7 +47,7 @@ struct SbcCommand *FindSbcCommand(struct SbcCommand *sbc, s32 opcode) {
             }
             command = (struct SbcCommand *) ((u8 *) command + GetSbcCommandSize(command));
             current = command->mOpcode & 0x1f;
-        } while (current != 1);
+        } while (current != SBC_RET);
     }
     return NULL;
 }
@@ -59,8 +59,8 @@ s32 GetSbcChildNodeIds(u8 *childIds, void *sbc, s32 parentId) {
     s32 child;
 
     count = 0;
-    command = FindSbcCommand(sbc, 6);
-    while (command != NULL) {
+    for (command = FindSbcCommand(sbc, SBC_NODEDESC); command != NULL;
+         command = FindSbcCommand((struct SbcCommand *) ((u8 *) command + GetSbcCommandSize(command)), SBC_NODEDESC)) {
         parent = command->mParentId;
         if (parent == parentId) {
             child = command->mNodeId;
@@ -69,30 +69,29 @@ s32 GetSbcChildNodeIds(u8 *childIds, void *sbc, s32 parentId) {
                 count++;
             }
         }
-        command = FindSbcCommand((struct SbcCommand *) ((u8 *) command + GetSbcCommandSize(command)), 6);
     }
     return count;
 }
 
-s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
-    s32 texOk;
+BOOL NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
+    BOOL texOk;
     NNSG3dResTex *tex;
     s32 texSize;
     s32 tex4x4Size;
     s32 plttSize;
-    s32 tex4x4Ok;
-    s32 plttOk;
+    BOOL tex4x4Ok;
+    BOOL plttOk;
     s32 texKey;
     s32 tex4x4Key;
     s32 plttKey;
     NNSG3dResMdlSet *modelSet;
 
     switch (file->mSigVal) {
-        case 0x30444d42:
-        case 0x30585442:
-            texOk = 1;
-            tex4x4Ok = 1;
-            plttOk = 1;
+        case FILE_SIGNATURE_MODEL:
+        case FILE_SIGNATURE_TEXTURE:
+            texOk = TRUE;
+            tex4x4Ok = TRUE;
+            plttOk = TRUE;
             tex = NNS_G3dGetTex(file);
             if (tex) {
                 texSize = NNS_G3dTexGetRequiredSize(tex);
@@ -101,7 +100,7 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
                 if (texSize != 0) {
                     texKey = NNS_GfdDefaultFuncAllocTexVram(texSize, 0, 0);
                     if (texKey == 0) {
-                        texOk = 0;
+                        texOk = FALSE;
                     }
                 } else {
                     texKey = 0;
@@ -109,7 +108,7 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
                 if (tex4x4Size != 0) {
                     tex4x4Key = NNS_GfdDefaultFuncAllocTexVram(tex4x4Size, 1, 0);
                     if (tex4x4Key == 0) {
-                        tex4x4Ok = 0;
+                        tex4x4Ok = FALSE;
                     }
                 } else {
                     tex4x4Key = 0;
@@ -117,37 +116,37 @@ s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
                 if (plttSize != 0) {
                     plttKey = NNS_GfdDefaultFuncAllocPlttVram(plttSize, tex->mTex4x4Info.mFlag & 0x8000, 0);
                     if (plttKey == 0) {
-                        plttOk = 0;
+                        plttOk = FALSE;
                     }
                 } else {
                     plttKey = 0;
                 }
-                if (texOk == 0 || tex4x4Ok == 0 || plttOk == 0) {
+                if (!texOk || !tex4x4Ok || !plttOk) {
                     NNS_GfdDefaultFuncFreePlttVram(plttKey);
                     NNS_GfdDefaultFuncFreeTexVram(tex4x4Key);
                     NNS_GfdDefaultFuncFreeTexVram(texKey);
-                    return 0;
+                    return FALSE;
                 }
                 NNS_G3dTexSetTexKey(tex, texKey, tex4x4Key);
                 NNS_G3dPlttSetPlttKey(tex, plttKey);
-                NNS_G3dTexLoad(tex, 1);
-                NNS_G3dPlttLoad(tex, 1);
+                NNS_G3dTexLoad(tex, TRUE);
+                NNS_G3dPlttLoad(tex, TRUE);
             }
-            if (file->mSigVal == 0x30444d42) {
+            if (file->mSigVal == FILE_SIGNATURE_MODEL) {
                 modelSet = NNS_G3dGetMdlSet(file);
                 if (tex) {
                     NNS_G3dBindMdlSet(modelSet, tex);
                 }
             }
-            return 1;
-        case 0x30414342:
-        case 0x30414d42:
-        case 0x30415442:
-        case 0x30415642:
-        case 0x30505442:
-            return 1;
+            return TRUE;
+        case FILE_SIGNATURE_JOINT_ANIM:
+        case FILE_SIGNATURE_MATERIAL_COLOR_ANIM:
+        case FILE_SIGNATURE_TEXTURE_SRT_ANIM:
+        case FILE_SIGNATURE_VISIBILITY_ANIM:
+        case FILE_SIGNATURE_TEXTURE_PATTERN_ANIM:
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 

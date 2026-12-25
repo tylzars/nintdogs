@@ -17,7 +17,7 @@ void NNS_G3dMdlSetMdlDiff(NNSG3dResMdl *mdl, u32 matId, u32 color) {
     NNSG3dResMatData *data;
 
     data = GetMatDataByIdx(mdl, matId);
-    data->mDiffAmb = (data->mDiffAmb & -0x8000) | color;
+    data->mDiffAmb = (data->mDiffAmb & ~COLOR15_MASK) | color;
 }
 
 // Sets the ambient color of one material.
@@ -25,7 +25,7 @@ void NNS_G3dMdlSetMdlAmb(NNSG3dResMdl *mdl, u32 matId, u32 color) {
     NNSG3dResMatData *data;
 
     data = GetMatDataByIdx(mdl, matId);
-    data->mDiffAmb = (data->mDiffAmb & 0x8000ffff) | (color << 16);
+    data->mDiffAmb = (data->mDiffAmb & ~(COLOR15_MASK << 16)) | (color << 16);
 }
 
 // Sets the specular color of one material.
@@ -33,7 +33,7 @@ void NNS_G3dMdlSetMdlSpec(NNSG3dResMdl *mdl, u32 matId, u32 color) {
     NNSG3dResMatData *data;
 
     data = GetMatDataByIdx(mdl, matId);
-    data->mSpecEmi = (data->mSpecEmi & -0x8000) | color;
+    data->mSpecEmi = (data->mSpecEmi & ~COLOR15_MASK) | color;
 }
 
 // Sets the emission color of one material.
@@ -41,7 +41,7 @@ void NNS_G3dMdlSetMdlEmi(NNSG3dResMdl *mdl, u32 matId, u32 color) {
     NNSG3dResMatData *data;
 
     data = GetMatDataByIdx(mdl, matId);
-    data->mSpecEmi = (data->mSpecEmi & 0x8000ffff) | (color << 16);
+    data->mSpecEmi = (data->mSpecEmi & ~(COLOR15_MASK << 16)) | (color << 16);
 }
 
 // Sets the light enable mask of one material.

@@ -1,13 +1,13 @@
 #include "code_02073968.h"
 
 void NNS_G2dUnpackBGNCG(struct NNSG2dCharacterData *data) {
-    data->mRawData = (void *) (data->mRawData + (s32) data);
+    data->mRawData = data->mRawData + (s32) data;
 }
 
 BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct NNSG2dCharacterData **data) {
     struct TaggedPart *block;
 
-    block = (struct TaggedPart *) FindPartByTag(file, 0x43484152);
+    block = (struct TaggedPart *) FindPartByTag(file, GRAPHICS_BLOCK_CHAR);
     if (!block) {
         *data = NULL;
         return FALSE;
@@ -18,5 +18,5 @@ BOOL GetUnpackedCharData(NNSG2dBinaryFileHeader *file, struct NNSG2dCharacterDat
 }
 
 void NNS_G2dUnpackNCG(struct NNSG2dCharacterData *data) {
-    data->mRawData = (void *) (data->mRawData + (s32) data);
+    data->mRawData = data->mRawData + (s32) data;
 }

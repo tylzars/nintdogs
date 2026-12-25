@@ -24,7 +24,7 @@ void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u16 idx, u32 frame, NNSG3d
         flag &= ~MAT_RESULT_TEX_NO_TRANSLATION;
     }
     rotation = GetTexSRTAnmSinCosVal_(pTexAnm, srtData->mRot, srtData->mRotEx, frame);
-    if (rotation == 0x10000000) {
+    if (rotation == TEX_SRT_NO_ROTATION) {
         flag |= MAT_RESULT_TEX_NO_ROTATION;
     } else {
         pResult->mSinCosR[0] = rotation;
@@ -33,7 +33,7 @@ void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u16 idx, u32 frame, NNSG3d
     }
     valueS = GetTexSRTAnmVectorVal_(pTexAnm, srtData->mScaleS, srtData->mScaleSEx, frame);
     valueT = GetTexSRTAnmVectorVal_(pTexAnm, srtData->mScaleT, srtData->mScaleTEx, frame);
-    if (valueS == 0x1000 && valueT == 0x1000) {
+    if (valueS == FIXED12_UNIT && valueT == FIXED12_UNIT) {
         flag |= MAT_RESULT_TEX_UNIT_SCALE;
     } else {
         pResult->mScaleST[0] = valueS;

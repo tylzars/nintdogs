@@ -22,12 +22,10 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMa
 
     posScale = resMdl->mInfo.mPosScale;
     if (posScale != FIXED12_UNIT) {
-        scale.x = posScale;
-        scale.y = posScale;
-        scale.z = posScale;
+        FillVec3_inline2(&scale, posScale);
         NNS_G3dGeBufferOP_N(0x1b, &scale, 3);
     }
-    if (sendMat != 0) {
+    if (sendMat) {
         matBlock = OFFSET_PTR(NNSG3dResMat, resMdl, resMdl->mOfsMat);
         entries = OFFSET_PTR(NNSG3dResDictEntryHeader, &matBlock->mDict, matBlock->mDict.mOfsEntry);
         matData = OFFSET_PTR(NNSG3dResMatData, matBlock, *DICT_ENTRY(u32, entries, matId));
@@ -83,9 +81,7 @@ void NNS_G3dDraw1Mat1Shp(NNSG3dResMdl *resMdl, u32 matId, u32 shpId, BOOL sendMa
     NNS_G3dGeSendDL(OFFSET_PTR(u8, shpData, shpData->mOfsDL), shpData->mSizeDL);
     posScale = resMdl->mInfo.mInvPosScale;
     if (posScale != FIXED12_UNIT) {
-        invScale.x = posScale;
-        invScale.y = posScale;
-        invScale.z = posScale;
+        FillVec3_inline2(&invScale, posScale);
         NNS_G3dGeBufferOP_N(0x1b, &invScale, 3);
     }
 }

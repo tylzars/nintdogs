@@ -3,7 +3,7 @@
 #include "code_0207c870.h"
 #include "frame_texture_vram_alloc.h"
 
-void NNS_GfdInitFrmTexVramManager(u32 numBanks, s32 useAsDefault) {
+void NNS_GfdInitFrmTexVramManager(u32 numBanks, BOOL useAsDefault) {
     if (numBanks <= 2) {
         NNSi_GfdSetTexNrmSearchArray(4, 3, 2, 0, 1);
     } else {
@@ -11,7 +11,7 @@ void NNS_GfdInitFrmTexVramManager(u32 numBanks, s32 useAsDefault) {
     }
     frmExVramMan_ = numBanks;
     NNS_GfdResetFrmTexVramState();
-    if (useAsDefault == 0) {
+    if (!useAsDefault) {
         return;
     }
     NNS_GfdDefaultFuncAllocTexVram = (s32(*)()) NNS_GfdAllocFrmTexVram;

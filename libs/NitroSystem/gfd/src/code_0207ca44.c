@@ -4,10 +4,10 @@
 #include "texture_vram_key_and_range_save.h"
 #include "code_0207c208.h"
 
-void NNS_GfdInitFrmPlttVramManager(s32 szByte, s32 useAsDefault) {
+void NNS_GfdInitFrmPlttVramManager(s32 szByte, BOOL useAsDefault) {
     s_managerState_.mSzTotal = szByte;
     NNS_GfdResetFrmPlttVramState();
-    if (useAsDefault == 0) {
+    if (!useAsDefault) {
         return;
     }
     NNS_GfdDefaultFuncAllocPlttVram = (s32(*)()) NNS_GfdAllocFrmPlttVram;

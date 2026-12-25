@@ -1,15 +1,15 @@
 #include "code_020786f4.h"
 #include "sound_archive_open_and_lookup.h"
 
-void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b) {
-    NNSG3dResAnmSet *p = PTR_AT(NNSG3dResAnmSet, a, *PTR_AT(s32, a, a->mHeaderSize));
-    NNSG3dResDictEntryHeader *d = PTR_AT(NNSG3dResDictEntryHeader, &p->mDict, p->mDict.mOfsEntry);
-    s32 *e = PTR_AT(s32, d->mData, d->mSizeUnit * b);
+void *GetFileEntryByIndex(NNSG3dResFileHeader *file, u32 index) {
+    NNSG3dResAnmSet *animSet = PTR_AT(NNSG3dResAnmSet, file, *PTR_AT(s32, file, file->mHeaderSize));
+    NNSG3dResDictEntryHeader *entries = PTR_AT(NNSG3dResDictEntryHeader, &animSet->mDict, animSet->mDict.mOfsEntry);
+    s32 *offset = PTR_AT(s32, entries->mData, entries->mSizeUnit * index);
 
-    if (e != 0) {
-        return OFFSET_PTR(void, p, *e);
+    if (offset != NULL) {
+        return OFFSET_PTR(void, animSet, *offset);
     }
-    return 0;
+    return NULL;
 }
 
 const u32 *NNSi_G3dGetTexPatAnmTexNameByIdx(const NNSG3dResTexPatAnm *pPatAnm, u8 texIdx) {

@@ -6,27 +6,28 @@ void getMdlScale_(NNSG3dJntAnmResult *out) {
     u32 flags;
     NNSG3dResDict *nodeInfo;
     NNSG3dResDictEntryHeader *table;
-    NNSG3dRS *rs;
+    NNSG3dRS *renderState;
     u32 nodeOfs;
     u8 *scalePtr;
-    u8 *cmd;
+    u8 *command;
 
-    rs = NNS_G3dRS;
-    nodeInfo = rs->mResNodeInfo;
-    cmd = rs->mC;
+    renderState = NNS_G3dRS;
+    nodeInfo = renderState->mResNodeInfo;
+    command = renderState->mC;
     table = OFFSET_PTR(NNSG3dResDictEntryHeader, nodeInfo, nodeInfo->mOfsEntry);
-    nodeOfs = *DICT_ENTRY(u32, table, cmd[1]);
+    nodeOfs = *DICT_ENTRY(u32, table, command[1]);
     flags = *OFFSET_PTR(u16, nodeInfo, nodeOfs);
+    // The scale values follow the translation and rotation values the node has.
     scalePtr = (u8 *) nodeInfo + nodeOfs + 4;
-    if (!(flags & 1)) {
+    if (!(flags & NODE_DATA_MOVE_OMITTED)) {
         scalePtr += 0xc;
     }
-    if (!(flags & 2)) {
-        if (flags & 8) {
+    if (!(flags & NODE_DATA_ROT_OMITTED)) {
+        if (flags & NODE_DATA_ROT_TWO_VALUES) {
             scalePtr += 4;
         } else {
             scalePtr += 0x10;
         }
     }
-    rs->mFuncJntScale(out, scalePtr, cmd, flags);
+    renderState->mFuncJntScale(out, scalePtr, command, flags);
 }

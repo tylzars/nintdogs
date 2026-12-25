@@ -17,7 +17,7 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment) 
     mask = Abs(alignment);
     bestSize = 0;
     bestOffset = -1;
-    for (block = EXP_HEAP_HEAD(heap)->mMbFreeList.mHead; block != 0; block = block->mMBHeadNext) {
+    for (block = EXP_HEAP_HEAD(heap)->mMbFreeList.mHead; block != NULL; block = block->mMBHeadNext) {
         blockStart = (u32) (block + 1);
         alignedStart = ((u32) (mask - 1) + blockStart) & ~(mask - 1);
         blockEnd = block->mBlockSize + blockStart;
