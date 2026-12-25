@@ -16,7 +16,7 @@
 #include "ov005/code_02160ecc.h"
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02163980.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"
 #include "code_020a54c0.h"

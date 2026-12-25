@@ -13,7 +13,7 @@
 #include "code_020b1bec.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020a8df4.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "main/code_02111ea4.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_0211194c.h"

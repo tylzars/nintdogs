@@ -1,4 +1,4 @@
-#include "particle_system.h"
+#include "particle_rotate_y.h"
 
 void SPLUtil_RotateY(s32 sinValue, s32 cosValue, MtxFx43 *mtx) {
     mtx->mRows[0].x = cosValue;

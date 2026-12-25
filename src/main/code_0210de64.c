@@ -1,5 +1,5 @@
 #include "main/code_0210de64.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "code_020033f8.h"
 #include "vector_add_subtract_dot.h"
 #include "code_020a5ee4.h"

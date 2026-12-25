@@ -78,7 +78,6 @@ PATH_COMPILERS = {
     "libs/NitroSDK/pm/": "1.2/sp2p3",
     "libs/NitroSDK/fs/": "1.2/sp2p3",
     "libs/NitroSDK/pm/src/power_": "1.2/base",
-    "src/main/code_02081e6c.c": "1.2/base",
     "src/main/code_020f130c.c": "1.2/b56",
     # Files that copy struct arguments without moving sp (docs/compiler.md).
     "src/main/code_020d2d84.c": "1.2/b56",
@@ -122,7 +121,6 @@ PATH_DROP_FLAGS = {
     "libs/NitroSDK/pm/": [],
     "libs/NitroSDK/fs/": [],
     "libs/NitroSDK/pm/src/power_": ["-avoid_byte strb"],
-    "src/main/code_02081e6c.c": ["-avoid_byte strb"],
     "libs/NitroSDK/fs/src/directory_path_lookup.c": ["-avoid_byte strb"],
     "libs/NitroSDK/init/src/autoload_callback.c": [],
     "libs/NitroSDK/init/src/backward_decompress_and_autoload.s": [],

@@ -1,4 +1,4 @@
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 
 void SPLAnim_ChildScale(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     s32 scale;

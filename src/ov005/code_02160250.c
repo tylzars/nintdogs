@@ -1,9 +1,9 @@
 #include "ov005/code_02160250.h"
 #include "main/code_020208f4.h"
-#include "code_02081aec.h"
+#include "particle_draw_vram_alloc.h"
 #include "ov005/code_0215ee78.h"
 #include "ov005/code_02160ecc.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "code_02080f80.h"
 
 void UpdateBathEmitter21(struct ParticleEmitter *emitter) {

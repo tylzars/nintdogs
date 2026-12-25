@@ -2,7 +2,7 @@
 #include "code_02007de4.h"
 #include "code_02009bc0.h"
 #include "main/code_020208f4.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "code_02080f80.h"
 
 s32 GetAgilityObstacleRadius(s32 kind, BOOL isWide) {

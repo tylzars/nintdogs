@@ -1,5 +1,5 @@
 #include "main/code_0210e4ac.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "code_020033f8.h"
 #include "model_material_set.h"
 #include "vector_cross_product.h"

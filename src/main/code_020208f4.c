@@ -1,4 +1,4 @@
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "code_020a5ee4.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ff8a30.h"

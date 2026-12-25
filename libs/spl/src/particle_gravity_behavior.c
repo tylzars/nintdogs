@@ -1,4 +1,4 @@
-#include "code_02085a64.h"
+#include "particle_gravity_behavior.h"
 
 void SPLBehavior_ApplyGravity(Vec3s16 *gravity, void *ptcl, Vec3 *acc) {
     acc->x += gravity->x;

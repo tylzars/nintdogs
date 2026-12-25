@@ -1,7 +1,7 @@
 #pragma once
 
 #include "matrix_4x3_axis_inverse.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 
 struct SPLManager;
 

@@ -1,4 +1,4 @@
-#include "code_020827fc.h"
+#include "particle_texture_bind.h"
 
 void SPLUtil_SetTexture(ParticleTexture *tex) {
     ParticleTextureParam texParam;

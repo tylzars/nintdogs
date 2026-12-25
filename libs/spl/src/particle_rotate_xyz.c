@@ -1,4 +1,4 @@
-#include "code_02083c80.h"
+#include "particle_rotate_xyz.h"
 
 // Rotation about the (1, 1, 1) axis: 0x555 is 1/3 and 0x93d is the square root of 1/3.
 void SPLUtil_RotateXYZ(s32 sinValue, s32 cosValue, MtxFx43 *mtx) {

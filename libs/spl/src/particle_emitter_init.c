@@ -1,5 +1,5 @@
-#include "code_02082690.h"
-#include "code_020852e0.h"
+#include "particle_emitter_init.h"
+#include "particle_child_scale_anim.h"
 #include "code_02080f80.h"
 
 void SPLUtil_SetTextureNop(void) {}

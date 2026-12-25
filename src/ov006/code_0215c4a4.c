@@ -8,7 +8,7 @@
 #include "ov006/code_021609f4.h"
 #include "main/code_020f8f04.h"
 #include "sin_cos_table.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "main/code_020d6808.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_02111ea4.h"

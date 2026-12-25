@@ -1,5 +1,5 @@
-#include "code_0208532c.h"
-#include "code_02083d2c.h"
+#include "particle_alpha_texture_anim.h"
+#include "particle_child_emission.h"
 
 void SPLAnim_Alpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     ParticleAlphaAnim *alphaAnim;

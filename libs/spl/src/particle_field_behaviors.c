@@ -1,5 +1,5 @@
-#include "code_020856a8.h"
-#include "code_02083d2c.h"
+#include "particle_field_behaviors.h"
+#include "particle_child_emission.h"
 #include "sin_cos_table.h"
 
 void SPLBehavior_ApplyRandom(struct ParticleBehaviorRandom *random, ParticleInstance *ptcl, Vec3 *acc) {

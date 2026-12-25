@@ -2,7 +2,7 @@
 
 #include "short_vector_normalize.h"
 #include "matrix_4x3_axis_inverse.h"
-#include "code_02085a98.h"
+#include "particle_linked_list.h"
 
 #define EFFECT_BUBBLE_BURST 0x14
 #define EFFECT_BATH_DROP 0x34

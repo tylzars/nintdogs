@@ -1,13 +1,13 @@
-#include "code_02081118.h"
+#include "particle_manager.h"
 #include "code_02080f80.h"
-#include "code_020827fc.h"
+#include "particle_texture_bind.h"
 #include "card_rom_backup_access.h"
 #include "texture_and_clear_image_loading.h"
-#include "code_02081aec.h"
-#include "code_02082690.h"
-#include "code_020856a8.h"
-#include "code_02085a64.h"
-#include "main/code_02081e6c.h"
+#include "particle_draw_vram_alloc.h"
+#include "particle_emitter_init.h"
+#include "particle_field_behaviors.h"
+#include "particle_gravity_behavior.h"
+#include "particle_emitter_update.h"
 
 struct SPLManager *SPLManager_Create(void *(*alloc)(u32), s32 maxEmitters, s32 maxParticles, s32 fixPolyId,
                                      u16 minPolyId, u16 maxPolyId) {

@@ -1,6 +1,6 @@
-#include "code_02085b94.h"
+#include "particle_random_vectors.h"
 #include "vector_length_and_normalize.h"
-#include "code_02083d2c.h"
+#include "particle_child_emission.h"
 
 void SPLRandom_VecFx32(Vec3 *vec) {
     vec->x = (s32) ADVANCE_PARTICLE_RANDOM() >> 8;

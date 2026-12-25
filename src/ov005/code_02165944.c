@@ -1,7 +1,7 @@
 #include "ov005/code_02165944.h"
-#include "code_020852e0.h"
+#include "particle_child_scale_anim.h"
 #include "code_02080f80.h"
-#include "code_02081aec.h"
+#include "particle_draw_vram_alloc.h"
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
 

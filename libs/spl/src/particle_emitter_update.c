@@ -1,12 +1,12 @@
-#include "main/code_02081e6c.h"
+#include "particle_emitter_update.h"
 #include "code_02080f80.h"
-#include "code_02083d2c.h"
-#include "code_02084ea0.h"
-#include "code_0208532c.h"
-#include "code_0208546c.h"
-#include "code_02085618.h"
-#include "code_02084164.h"
-#include "code_020827fc.h"
+#include "particle_child_emission.h"
+#include "particle_emitter_axes.h"
+#include "particle_alpha_texture_anim.h"
+#include "particle_color_anim.h"
+#include "particle_scale_anim.h"
+#include "particle_emission.h"
+#include "particle_texture_bind.h"
 
 void UpdateParticleEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr, s32 unused) {
     ParticleInstance *next;

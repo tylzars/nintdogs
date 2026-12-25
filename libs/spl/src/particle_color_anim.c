@@ -1,4 +1,4 @@
-#include "code_0208546c.h"
+#include "particle_color_anim.h"
 
 void SPLAnim_Color(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     ParticleColorAnim *colorAnim;
