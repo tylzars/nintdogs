@@ -926,12 +926,6 @@ void func_ov019_0215d7e8(void) {}
 
 void func_ov019_0215d7e4(void) {}
 
-static inline void func_ov019_0215cf7c_inline2(Vec3 *a0, s32 a1) {
-    a0->x = func_01ff9600_inline(a0->x, a1);
-    a0->y = func_01ff9600_inline(a0->y, a1);
-    a0->z = func_01ff9600_inline(a0->z, a1);
-}
-
 static inline struct Unkov019_0215b1dc *func_ov019_0215cf7c_inline3(s16 a0) {
     if (a0 < 0 || a0 >= 0x32) {
         return NULL;

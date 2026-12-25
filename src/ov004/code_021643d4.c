@@ -1326,7 +1326,7 @@ static inline s32 func_ov004_02167b88_inline3(struct DogObject *a0, struct ItemO
     return 0;
 }
 
-static inline void func_ov004_02167b88_inline4(struct DogObject *a0) {
+static inline void func_ov004_021666dc_inline3(struct DogObject *a0) {
     u16 b0[5];
 
     b0[0] = data_ov004_0216e2fc[0];
@@ -1385,11 +1385,11 @@ s32 func_ov004_02167b88(struct DogObject *a0, s32 a1, s32 a2) {
         return 1;
     }
     if (a2 != 0 && func_0203535c(a0) != 0) {
-        func_ov004_02167b88_inline4(a0);
+        func_ov004_021666dc_inline3(a0);
         return 1;
     }
     if (a0->mStateFrames > 0x3c && func_02039708_inline(0x64) == 0) {
-        func_ov004_02167b88_inline4(a0);
+        func_ov004_021666dc_inline3(a0);
         return 1;
     }
     return 0;
@@ -1504,41 +1504,6 @@ void func_ov004_02167750(struct DogObject *a0) {
     func_ov004_0216786c(a0, 3, 0x4b4, 0);
 }
 
-static inline void func_ov004_02167384_inline(struct DogObject *a0) {
-    u16 b0[5];
-
-    b0[0] = data_ov004_0216e2fc[0];
-    b0[1] = data_ov004_0216e2fc[1];
-    b0[2] = data_ov004_0216e2fc[2];
-    b0[3] = data_ov004_0216e2fc[3];
-    b0[4] = data_ov004_0216e2fc[4];
-    if (func_ov004_0216cadc() != 0) {
-        func_ov004_0216c5f4(1);
-    }
-    func_020a5860();
-    if (func_02039708_inline(b0[a0->mUnk_8e]) == 0) {
-        switch (func_02039708_inline(5)) {
-            case 0:
-                func_0203e5e8(a0, 0x4ac);
-                break;
-            case 1:
-                func_0203e5e8(a0, 0x4ad);
-                break;
-            case 2:
-                func_0203e5e8(a0, 0x4ae);
-                break;
-            case 3:
-                func_0203e5e8(a0, 0x4af);
-                break;
-            case 4:
-                func_0203e5e8(a0, 0x4b0);
-                break;
-        }
-    } else {
-        func_ov004_0216a2dc(a0);
-    }
-}
-
 s32 func_ov004_02167384(struct DogObject *a0, s32 a1) {
     s32 v1;
     s32 v2;
@@ -1574,7 +1539,7 @@ s32 func_ov004_02167384(struct DogObject *a0, s32 a1) {
         }
     }
     if (v1 < func_02028114(a0) << 2 || a0->mMoveTargetPos.x < -(func_02028114(a0) << 2)) {
-        func_ov004_02167384_inline(a0);
+        func_ov004_021666dc_inline3(a0);
         return 1;
     }
     return 0;
@@ -1779,41 +1744,6 @@ s32 func_ov004_02166cac(void *a0, struct ItemObject *a1, s32 a2, s32 a3) {
     }
     func_0203e5e8(a0, 0x4c0);
     return 1;
-}
-
-static inline void func_ov004_021666dc_inline3(struct DogObject *a0) {
-    u16 b0[5];
-
-    b0[0] = data_ov004_0216e2fc[0];
-    b0[1] = data_ov004_0216e2fc[1];
-    b0[2] = data_ov004_0216e2fc[2];
-    b0[3] = data_ov004_0216e2fc[3];
-    b0[4] = data_ov004_0216e2fc[4];
-    if (func_ov004_0216cadc() != 0) {
-        func_ov004_0216c5f4(1);
-    }
-    func_020a5860();
-    if (func_02039708_inline(b0[a0->mUnk_8e]) == 0) {
-        switch (func_02039708_inline(5)) {
-            case 0:
-                func_0203e5e8(a0, 0x4ac);
-                break;
-            case 1:
-                func_0203e5e8(a0, 0x4ad);
-                break;
-            case 2:
-                func_0203e5e8(a0, 0x4ae);
-                break;
-            case 3:
-                func_0203e5e8(a0, 0x4af);
-                break;
-            case 4:
-                func_0203e5e8(a0, 0x4b0);
-                break;
-        }
-    } else {
-        func_ov004_0216a2dc(a0);
-    }
 }
 
 void func_ov004_021666dc(struct DogObject *a0) {

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
+#include "main/code_020208f4.h"
 
 struct ItemObject;
 void func_ov005_02164c20(struct ItemObject *a0);
@@ -41,3 +42,22 @@ void func_ov005_021654c0(struct ItemObject *a0, s32 *a1);
 void func_ov005_021654d0(struct ItemObject *a0, s32 *a1, s32 a2);
 void func_ov005_02165578(struct Unk02081174 *a0);
 void func_ov005_02165764(struct Unk02081174 *a0);
+
+static inline s32 func_ov005_0215ce94_inline2(s32 a0) {
+    struct ItemObject *v0;
+
+    v0 = func_02035c9c_inline(a0);
+    if (v0 != 0 && v0->mStatus.mCategory == 8) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 func_ov005_0215ce94_inline4(struct DogObject *a0, void *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
+    s32 v0;
+    s32 v1;
+
+    v0 = func_02028120(a0);
+    v1 = func_02028120(a0);
+    return func_0200b890(a1, a2, a3) < func_01ff86bc_inline2(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
+}

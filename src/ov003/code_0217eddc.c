@@ -9,26 +9,6 @@
 #include "ov003/code_02181da0.h"
 #include "ov003/code_0218227c.h"
 
-static inline void func_ov003_0217f694_inline2(struct DogObject *a0) {
-    if (func_020dc448(data_0214da80, &a0->mUnk_378, MUL_FIXED12_ROUNDED(func_ov003_021766e8_inline2(a0), 0x1004)) !=
-            0 ||
-        func_020dc448(data_0214da80, &a0->mUnk_384, MUL_FIXED12_ROUNDED(func_ov003_021766e8_inline2(a0), 0x14d2)) !=
-            0 ||
-        func_020dc448(data_0214da80, a0->mUnk_348, MUL_FIXED12_ROUNDED(func_ov003_021766e8_inline2(a0), 0x14d2)) != 0) {
-        a0->mCounters.mUnk_1c = 0;
-        a0->mCounters.mUnk_1e = 1;
-    } else {
-        a0->mCounters.mUnk_1c = 1;
-        a0->mCounters.mUnk_1e = 0;
-    }
-    if (a0->mCounters.mUnk_1c == 0) {
-        a0->mUnk_b9 = 1;
-    } else {
-        a0->mUnk_b9 = 0;
-    }
-    func_ov003_02189ca8(a0, func_0202dabc(a0));
-}
-
 static inline void func_ov003_0217f694_inline3(struct DogObject *a0, s32 a1) {
     func_ov003_0217f694_inline2(a0);
     func_0202f694(a0);

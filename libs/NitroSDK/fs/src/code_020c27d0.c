@@ -61,13 +61,6 @@ s32 data_02140bcc = 0xa000;
 
 s32 data_02140c10 = 0xa000;
 
-static inline s32 func_020c2fec_inline(s32 a0, s32 a1) {
-    s32 v1;
-
-    v1 = ((s32) rand() << 12) / 0x7fff;
-    return a0 + func_01ff9600_inline(a1 - a0, v1);
-}
-
 void func_020c2fec(struct Unk020c2d2c *a0, s32 a1) {
     a0->mUnk_2c = a1;
     if (data_02159e78->mUnk_06 != 0x12) {

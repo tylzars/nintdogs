@@ -21,13 +21,6 @@
 #include "itcm/code_01ff8058.h"
 #include "scan_text_random.h"
 
-static inline s32 func_020ba16c_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
-        return func_02006a20(a0, a0);
-    }
-    return 0;
-}
-
 void func_020ba16c(struct Unk020b8774B *a0, struct Unk020b8774B *a1, struct Unk020b8774B *a2, s32 a3, s32 a4, s32 a5) {
     a0->mUnk_00.x = a1->mUnk_00.x + MUL_FIXED12_ROUNDED(a3, a2->mUnk_00.x - a1->mUnk_00.x);
     a0->mUnk_00.y = a1->mUnk_00.y + MUL_FIXED12_ROUNDED(a3, a2->mUnk_00.y - a1->mUnk_00.y);
@@ -38,7 +31,7 @@ void func_020ba16c(struct Unk020b8774B *a0, struct Unk020b8774B *a1, struct Unk0
     a0->mUnk_18.x = a1->mUnk_18.x + MUL_FIXED12_ROUNDED(a4, a2->mUnk_18.x - a1->mUnk_18.x);
     a0->mUnk_18.y = a1->mUnk_18.y + MUL_FIXED12_ROUNDED(a4, a2->mUnk_18.y - a1->mUnk_18.y);
     a0->mUnk_18.z = a1->mUnk_18.z + MUL_FIXED12_ROUNDED(a4, a2->mUnk_18.z - a1->mUnk_18.z);
-    if (func_020ba16c_inline(&a0->mUnk_18) == 0) {
+    if (func_01ff89d0_inline(&a0->mUnk_18) == 0) {
         a0->mUnk_18 = a2->mUnk_18;
     }
     a0->mUnk_24 = func_020b8384(a1->mUnk_24, a2->mUnk_24, a5, 23);

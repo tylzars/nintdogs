@@ -10,16 +10,6 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-static inline s32 func_ov005_0215eb94_inline2(s32 a0) {
-    struct ItemObject *v0;
-
-    v0 = func_02035c9c_inline(a0);
-    if (v0 != 0 && v0->mStatus.mCategory == 8) {
-        return 1;
-    }
-    return 0;
-}
-
 static inline s32 func_ov005_0215eb94_inline3(Vec3 *a0, Vec3 *a1) {
     struct Unk0203b934_108 *v0;
     struct ItemObject *v1;
@@ -29,7 +19,7 @@ static inline s32 func_ov005_0215eb94_inline3(Vec3 *a0, Vec3 *a1) {
 
     v0 = data_02159e94;
     v2 = v0->mUnk_7a;
-    if (func_ov005_0215eb94_inline2(v2) != 0 && (v0->mUnk_82.mFlags & 1) != 0) {
+    if (func_ov005_0215ce94_inline2(v2) != 0 && (v0->mUnk_82.mFlags & 1) != 0) {
         v1 = func_02035c9c_inline(v2);
         if (v1 != 0 && func_ov005_02165308(v1, a0) != 0) {
             b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
@@ -40,15 +30,6 @@ static inline s32 func_ov005_0215eb94_inline3(Vec3 *a0, Vec3 *a1) {
         }
     }
     return 0;
-}
-
-static inline s32 func_ov005_0215eb94_inline5(struct DogObject *a0, void *a1, Vec3 *a2, Vec3 *a3, s32 a4) {
-    s32 v0;
-    s32 v1;
-
-    v0 = func_02028120(a0);
-    v1 = func_02028120(a0);
-    return func_0200b890(a1, a2, a3) < func_01ff86bc_inline2(MUL_FIXED12_ROUNDED_S64(v1, v0), a4);
 }
 
 s32 func_ov005_0215eb94(struct DogObject *a0) {
@@ -64,15 +45,15 @@ s32 func_ov005_0215eb94(struct DogObject *a0) {
     v2 = 0;
     if (v1 >= 0x451 && v1 <= 0x46a) {
         if (func_ov005_0215eb94_inline3(&b0, &b12) != 0) {
-            if (func_ov005_0215eb94_inline5(a0, a0->mUnk_348, &b0, &b12,
+            if (func_ov005_0215ce94_inline4(a0, a0->mUnk_348, &b0, &b12,
                                             data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_60)) {
                 v2 = 1;
             }
-            if (func_ov005_0215eb94_inline5(a0, &a0->mUnk_384, &b0, &b12,
+            if (func_ov005_0215ce94_inline4(a0, &a0->mUnk_384, &b0, &b12,
                                             data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_5c)) {
                 v2 = 1;
             }
-            if (func_ov005_0215eb94_inline5(a0, &a0->mUnk_2dc, &b0, &b12,
+            if (func_ov005_0215ce94_inline4(a0, &a0->mUnk_2dc, &b0, &b12,
                                             data_0213aa1c[a0->mSaveData->mUnk_00].mUnk_58)) {
                 v2 = 1;
             }

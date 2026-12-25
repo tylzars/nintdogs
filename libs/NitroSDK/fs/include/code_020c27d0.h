@@ -2,6 +2,7 @@
 
 #include "types.h"
 #include "matrix_4x3_basic_2.h"
+#include "scan_text_random.h"
 
 struct DogObject;
 struct Unk021555f4;
@@ -44,3 +45,10 @@ void func_020c2d14(struct Unk020c2d2c *a0, s32 a1);
 void func_020c2d2c(struct Unk020c2d2c *a0, struct Unk021555f4 *a1);
 void func_020c2ea8(struct Unk020c2d2c *a0, struct Unk021555f4 *a1);
 void func_020c2fec(struct Unk020c2d2c *a0, s32 a1);
+
+static inline s32 func_020c2fec_inline(s32 a0, s32 a1) {
+    s32 v1;
+
+    v1 = ((s32) rand() << 12) / 0x7fff;
+    return a0 + func_01ff9600_inline(a1 - a0, v1);
+}

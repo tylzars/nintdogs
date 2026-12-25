@@ -18,21 +18,6 @@ s32 func_0205234c(struct DogObject *a0) {
     return 1;
 }
 
-static inline s32 func_02052090_inline3(struct DogObject *a0, s32 a1) {
-    s32 v1;
-
-    v1 = a0->mState;
-    if (func_0204c448_inline(a0, v1, a1)) {
-        return 1;
-    }
-    if (func_0204b020_inline2(v1)) {
-        if (func_0204c448_inline(a0, a0->mPrevState, a1)) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 s32 func_02052090(struct DogObject *a0) {
     struct DogObject *v1;
     s32 v2;
@@ -64,7 +49,7 @@ s32 func_02052090(struct DogObject *a0) {
             break;
         case 1:
             v7 = func_020276f8(v1);
-            if (func_02052090_inline3(a0, v7) != 0) {
+            if (func_0204c448_inline3(a0, v7) != 0) {
                 func_0203e5e8(a0, 0x291);
                 return 1;
             }

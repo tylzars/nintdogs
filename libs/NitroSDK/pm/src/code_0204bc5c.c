@@ -31,21 +31,6 @@ void func_0204c8a8(struct DogObject *a0) {
     func_0204c904(a0, 3);
 }
 
-static inline s32 func_0204c448_inline3(struct DogObject *a0, s32 a1) {
-    s32 v1;
-
-    v1 = a0->mState;
-    if (func_0204c448_inline(a0, v1, a1)) {
-        return 1;
-    }
-    if (func_0204b020_inline2(v1)) {
-        if (func_0204c448_inline(a0, a0->mPrevState, a1)) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 void func_0204c448(struct DogObject *a0, s32 a1, s32 a2) {
     s32 v1;
     s32 v2;

@@ -332,14 +332,6 @@ void func_020e1628(s16 *a0, u32 a1, s32 *a2) {
     }
 }
 
-static inline u16 func_020e1398_inline(s32 *a0, s32 a1) {
-    s32 v1;
-
-    v1 = *a0 * 0x10dcd + 1;
-    *a0 = v1;
-    return (u32) (a1 * (u16) v1) >> 0x10;
-}
-
 static inline void func_020e1398_inline2(s16 *a0, u32 a1, s32 *a2) {
     s16 v1;
     u32 v2;
@@ -384,19 +376,19 @@ void func_020e1398(struct Unk020d9b88 *a0, s32 a1) {
     v9 = 0;
     switch (a1) {
         case 1:
-            v9 = func_020e1398_inline(v1, 3) + 0xa;
+            v9 = func_02044384_inline(v1, 3) + 0xa;
             break;
         case 2:
-            v9 = func_020e1398_inline(v1, 6) + 0xf;
+            v9 = func_02044384_inline(v1, 6) + 0xf;
             break;
         case 3:
-            v9 = func_020e1398_inline(v1, 6) + 0x19;
+            v9 = func_02044384_inline(v1, 6) + 0x19;
             break;
         case 4:
-            v9 = func_020e1398_inline(v1, 6) + 0x23;
+            v9 = func_02044384_inline(v1, 6) + 0x23;
             break;
         case 5:
-            v9 = func_020e1398_inline(v1, 6) + 0x2d;
+            v9 = func_02044384_inline(v1, 6) + 0x2d;
             break;
     }
     v10 = a0->mUnk_18;
@@ -406,9 +398,9 @@ void func_020e1398(struct Unk020d9b88 *a0, s32 a1) {
             v10->mUnk_04 = v9;
             v10->mUnk_02 = b0[v11];
             if (v10->mUnk_00 == 1) {
-                v13 = func_020e1398_inline(v1, 2) + 2;
+                v13 = func_02044384_inline(v1, 2) + 2;
             } else {
-                v13 = func_020e1398_inline(v1, 2) + 2;
+                v13 = func_02044384_inline(v1, 2) + 2;
             }
             v9 -= v13;
         }

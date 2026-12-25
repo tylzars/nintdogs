@@ -35,13 +35,6 @@ void func_01ff8a30(struct NNSG3dRS *a0, MtxFx43 *a1) {
     func_01ff8894(a1, &v1->mWorldMtx, &v1->mUnk_360);
 }
 
-static inline s32 func_01ff89d0_inline(Vec3 *a0) {
-    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
-        return func_02006a20(a0, a0);
-    }
-    return 0;
-}
-
 s32 func_01ff89d0(Vec3 *a0) {
     return func_01ff89d0_inline(a0) != 0;
 }

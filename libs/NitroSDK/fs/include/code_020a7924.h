@@ -97,3 +97,10 @@ static inline void func_020b3708_inline(Vec3 *a0) {
         func_02006a20(a0, a0);
     }
 }
+
+static inline s32 func_01ff89d0_inline(Vec3 *a0) {
+    if ((s64) a0->x * a0->x + (s64) a0->y * a0->y + (s64) a0->z * a0->z >= data_02124d24) {
+        return func_02006a20(a0, a0);
+    }
+    return 0;
+}

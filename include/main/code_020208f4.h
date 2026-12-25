@@ -2390,3 +2390,69 @@ static inline s32 func_02048360_inline2(s32 a0) {
     }
     return 0;
 }
+
+static inline s32 func_0205146c_inline2(struct DogObject *a0) {
+    struct DogObject *v1;
+
+    v1 = func_02036258(a0);
+    if ((func_0204469c() & 0x20) == 0) {
+        return func_0202fa5c(a0);
+    }
+    if (!v1) {
+        return 0;
+    }
+    switch (func_02039708_inline(2)) {
+        case 0:
+            func_0203e5e8(a0, 0x2cd);
+            return 1;
+        case 1:
+            func_0203e5e8(a0, 0x2ce);
+            return 1;
+    }
+    return 0;
+}
+
+static inline s32 func_0204c448_inline3(struct DogObject *a0, s32 a1) {
+    s32 v1;
+
+    v1 = a0->mState;
+    if (func_0204c448_inline(a0, v1, a1)) {
+        return 1;
+    }
+    if (func_0204b020_inline2(v1)) {
+        if (func_0204c448_inline(a0, a0->mPrevState, a1)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static inline s32 func_0204e900_inline4(struct DogObject *a0) {
+    struct DogObject *v1;
+
+    v1 = func_02036258(a0);
+    if ((func_0204469c() & 0x20) == 0) {
+        return func_0202fa5c(a0);
+    }
+    if (!v1) {
+        return 0;
+    }
+    switch (func_02039708_inline(2)) {
+        case 0:
+            func_0203e5e8(a0, 0x2cd);
+            return 1;
+        case 1:
+            func_0203e5e8(a0, 0x2ce);
+            return 1;
+        default:
+            return 0;
+    }
+}
+
+static inline u16 func_02044384_inline(s32 *a0, s32 a1) {
+    s32 v1;
+
+    v1 = *a0 * 0x10dcd + 1;
+    *a0 = v1;
+    return (u32) (a1 * (u16) v1) >> 0x10;
+}

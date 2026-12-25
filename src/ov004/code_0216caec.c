@@ -44,12 +44,6 @@ static inline void func_ov004_0216caec_inline4(Vec3 *a0) {
     a0->z = -a0->z;
 }
 
-static inline void func_ov004_0216caec_inline5(Vec3 *a0, s32 a1) {
-    a0->x = func_01ff9600_inline(a0->x, a1);
-    a0->y = func_01ff9600_inline(a0->y, a1);
-    a0->z = func_01ff9600_inline(a0->z, a1);
-}
-
 static inline void func_ov004_0216caec_inline6(Vec3 *a0) {
     a0->x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     a0->y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
@@ -207,8 +201,8 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
         v8 = data_02159e94->mUnk_98;
         func_ov004_0216caec_inline6(&b240);
         func_ov004_0216caec_inline7(&b252);
-        func_ov004_0216caec_inline5(&b240, v7);
-        func_ov004_0216caec_inline5(&b252, v8);
+        func_ov019_0215cf7c_inline2(&b240, v7);
+        func_ov019_0215cf7c_inline2(&b252, v8);
         VEC_Add(&b240, &b252, &b240);
         if (a0->mUnk_a4 == 1 && VEC_DotProduct(&b240, &a0->mUnk_cc) < 0 && v7 * v7 + v8 * v8 > 100) {
             a0->mUnk_a0 = func_01ff9600_inline(a0->mUnk_a0, 0x400);
@@ -247,7 +241,7 @@ void func_ov004_0216caec(struct Unkov004_0216d678 *a0) {
                     func_01ff832c(FX_Div(b312[j], FX_Sqrt(v3)), &b368, &b356, &b356);
                 }
             }
-            func_ov004_0216caec_inline5(&b356, 0x200);
+            func_ov019_0215cf7c_inline2(&b356, 0x200);
             func_020bd018((struct Unk020bcfb0 *) a0->mUnk_88, i, &b356);
         }
         if (a0->mUnk_e0 == 0 && func_ov004_0216c5e0() != 0) {

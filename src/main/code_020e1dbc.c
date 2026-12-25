@@ -37,12 +37,6 @@ struct Unk02144490 data_02144490[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x45
 
 void func_020e2a90(void) {}
 
-static inline void func_020e2924_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
-    a0->x = a1;
-    a0->y = a2;
-    a0->z = a3;
-}
-
 static inline void *func_020e2924_inline2(void) {
     if (data_0215a070) {
         return data_0215a070->mUnk_00;
@@ -68,8 +62,8 @@ void func_020e2924(void) {
     v7 = MUL_FIXED12_ROUNDED(v3, 0x17000) + 0xc000;
     v8 = data_02124e64[(u16) (v2 * 0x10dcd + 1) >> 4 << 1];
     v9 = data_02124e64[((u16) (v2 * 0x10dcd + 1) >> 4 << 1) + 1];
-    func_020e2924_inline(&b0, MUL_FIXED12_ROUNDED(v7, v8), (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000,
-                         MUL_FIXED12_ROUNDED(v7, v9));
+    func_01ffb34c_inline5(&b0, MUL_FIXED12_ROUNDED(v7, v8), (s32) ((((s64) v4 << 0x10) + 0x800) >> 12) + 0x16000,
+                          MUL_FIXED12_ROUNDED(v7, v9));
     v5 = func_020e2924_inline2();
     SPLManager_CreateEmitter(v5, 0xc, &b0);
     SPLManager_CreateEmitter(v5, 0xb, &b0);

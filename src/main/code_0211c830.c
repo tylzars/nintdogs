@@ -283,7 +283,7 @@ void func_0211d8f4(s32 a0, s32 a1, s32 *a2, s32 *a3) {
     }
 }
 
-static inline s16 func_0211d2d8_inline(void) {
+static inline s16 func_0211cce0_inline(void) {
     struct Unk0215a080 *v1;
     s32 v2;
 
@@ -393,7 +393,7 @@ void func_0211d2d8(void) {
                 if (v7 <= v8 + (v8 >> 1)) {
                     v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
                     v4->mNode.mListFlags &= ~1;
-                    v4->mPos.x = v9 + (v8 << 1) + func_01ff86bc_inline2(func_0211d2d8_inline(), v9);
+                    v4->mPos.x = v9 + (v8 << 1) + func_01ff86bc_inline2(func_0211cce0_inline(), v9);
                 }
             } else {
                 v8 = data_02131888[i];
@@ -401,7 +401,7 @@ void func_0211d2d8(void) {
                 if (v7 <= v9) {
                     v4 = data_0215a080->mUnk_50[i][b24].mUnk_00[b28];
                     v4->mNode.mListFlags &= ~1;
-                    v4->mPos.x = func_01ff86bc_inline2(func_0211d2d8_inline(), v9) + (v8 << 1);
+                    v4->mPos.x = func_01ff86bc_inline2(func_0211cce0_inline(), v9) + (v8 << 1);
                 }
             }
         }
@@ -536,16 +536,6 @@ void func_0211ceec(void) {
 
 void func_0211ced0(struct DogObject *a0) {
     func_020ca670(a0, &data_0215a080->mUnk_230);
-}
-
-static inline s16 func_0211cce0_inline(void) {
-    struct Unk0215a080 *v1;
-    s32 v2;
-
-    v1 = data_0215a080;
-    v2 = v1->mUnk_254 * 0x10dcd + 1;
-    v1->mUnk_254 = v2;
-    return (u16) (v2 & 0xfff);
 }
 
 void func_0211cce0(s32 a0) {

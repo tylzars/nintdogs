@@ -182,3 +182,9 @@ static inline s32 func_020387f0_inline2(s32 a0) {
 static inline s32 func_020b89fc_inline2(s32 a0, s32 a1, s32 a2) {
     return a0 + MUL_FIXED12_ROUNDED(a2, a1 - a0);
 }
+
+static inline void func_ov019_0215cf7c_inline2(Vec3 *a0, s32 a1) {
+    a0->x = func_01ff9600_inline(a0->x, a1);
+    a0->y = func_01ff9600_inline(a0->y, a1);
+    a0->z = func_01ff9600_inline(a0->z, a1);
+}
