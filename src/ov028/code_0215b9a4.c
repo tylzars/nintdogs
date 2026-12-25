@@ -11,42 +11,42 @@
 #include "ov028/code_0215a0a0_ov028.h"
 #include "ov028/code_0215ad58.h"
 
-struct Unkov028_0215c030 *data_ov028_0215c030;
+struct JoyTestWireless *gJoyTestWireless;
 
-void func_ov028_0215be08(s32 *a0, ParentParameter *a1) {
-    struct Unkov028_0215c030 *v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
+void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam) {
+    struct JoyTestWireless *wireless;
+    s32 sendSize;
+    s32 childSize;
+    u32 recvSize;
+    u32 parentRecvSize;
 
-    v1 = func_020038a8(a0, 0x3c);
-    data_ov028_0215c030 = v1;
-    v1->mUnk_1c = 0;
-    data_ov028_0215c030->mUnk_00 = a1;
-    data_ov028_0215c030->mUnk_30 = 0;
-    data_ov028_0215c030->mUnk_14 = 0;
-    data_ov028_0215c030->mUnk_18 = 0;
-    v2 = (a1->mParentMaxSize + 0x23) & ~0x1f;
-    v3 = (a1->mChildMaxSize + 0x21) & ~0x1f;
-    if (v2 <= v3) {
-        v2 = v3;
+    wireless = func_020038a8(heap, 0x3c);
+    gJoyTestWireless = wireless;
+    wireless->mState = JOY_TEST_WIRELESS_STOPPED;
+    gJoyTestWireless->mParentParam = parentParam;
+    gJoyTestWireless->mSendReady = FALSE;
+    gJoyTestWireless->mReceiveCallback = NULL;
+    gJoyTestWireless->mEventCallback = NULL;
+    sendSize = (parentParam->mParentMaxSize + 0x23) & ~0x1f;
+    childSize = (parentParam->mChildMaxSize + 0x21) & ~0x1f;
+    if (sendSize <= childSize) {
+        sendSize = childSize;
     }
-    data_ov028_0215c030->mUnk_04 = v2;
-    data_ov028_0215c030->mUnk_08 = func_02003850(a0, data_ov028_0215c030->mUnk_04, 0x20);
-    v4 = ((a1->mChildMaxSize + 0xe) * a1->mMaxEntry + 0x29 & ~0x1f) << 1;
-    v5 = ((a1->mParentMaxSize + 0x55) & ~0x1f) << 1;
-    if (v4 <= v5) {
-        v4 = v5;
+    gJoyTestWireless->mSendBufferSize = sendSize;
+    gJoyTestWireless->mSendBuffer = func_02003850(heap, gJoyTestWireless->mSendBufferSize, 0x20);
+    recvSize = ((parentParam->mChildMaxSize + 0xe) * parentParam->mMaxEntry + 0x29 & ~0x1f) << 1;
+    parentRecvSize = ((parentParam->mParentMaxSize + 0x55) & ~0x1f) << 1;
+    if (recvSize <= parentRecvSize) {
+        recvSize = parentRecvSize;
     }
-    data_ov028_0215c030->mUnk_0c = v4;
-    data_ov028_0215c030->mUnk_10 = func_02003850(a0, data_ov028_0215c030->mUnk_0c, 0x20);
-    data_ov028_0215c030->mUnk_38 = 0;
-    data_ov028_0215c030->mUnk_2c = 0;
+    gJoyTestWireless->mRecvBufferSize = recvSize;
+    gJoyTestWireless->mRecvBuffer = func_02003850(heap, gJoyTestWireless->mRecvBufferSize, 0x20);
+    gJoyTestWireless->mBestChannel = 0;
+    gJoyTestWireless->mResetPending = 0;
     func_020c0840();
 }
 
-static inline void func_ov028_0215bc84_inline(void) {
+static inline void RequestJoyTestWirelessReset(void) {
     func_020bf8c0();
     switch (func_020c080c()) {
         case 4:
@@ -57,92 +57,92 @@ static inline void func_ov028_0215bc84_inline(void) {
         case 9:
         case 0xa:
         case 0xb:
-            data_ov028_0215c030->mUnk_1c = 3;
-            data_ov028_0215c030->mUnk_20 = 1;
+            gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
+            gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
             SetJoyTestResetPending();
             break;
     }
 }
 
-void func_ov028_0215bc84(void) {
-    u8 b0[4];
+void ReleaseJoyTestWireless(void) {
+    u8 status[4];
 
-    if (data_ov028_0215c030->mUnk_28 != 0) {
-        data_ov028_0215c030->mUnk_28 = 0;
-        data_ov028_0215c030->mUnk_24 = 0;
-        data_ov028_0215c030->mUnk_26 = 0;
+    if (gJoyTestWireless->mHasError != 0) {
+        gJoyTestWireless->mHasError = FALSE;
+        gJoyTestWireless->mErrorCode = 0;
+        gJoyTestWireless->mUnk_26 = 0;
     }
-    switch (data_ov028_0215c030->mUnk_1c) {
-        case 0:
-        case 1:
+    switch (gJoyTestWireless->mState) {
+        case JOY_TEST_WIRELESS_STOPPED:
+        case JOY_TEST_WIRELESS_IDLE:
             break;
-        case 3:
-            func_ov028_0215bc84_inline();
+        case JOY_TEST_WIRELESS_BUSY:
+            RequestJoyTestWirelessReset();
             break;
-        case 2:
-            func_ov028_0215bc84_inline();
+        case JOY_TEST_WIRELESS_PARENT:
+            RequestJoyTestWirelessReset();
             break;
     }
-    if (data_ov028_0215c030->mUnk_1c != 1) {
+    if (gJoyTestWireless->mState != JOY_TEST_WIRELESS_IDLE) {
         return;
     }
-    data_ov028_0215c030->mUnk_1c = 0;
-    func_020c02ac(func_ov028_0215b654, b0);
+    gJoyTestWireless->mState = JOY_TEST_WIRELESS_STOPPED;
+    func_020c02ac(ReceiveJoyTestEndReply, status);
 }
 
-void func_ov028_0215bc1c(void) {
-    s32 v1;
-    u8 b0[4];
+void UpdateJoyTestWireless(void) {
+    s32 request;
+    u8 status[4];
 
-    v1 = data_ov028_0215c030->mUnk_2c;
-    if (v1 != 0 && v1 == 1 && func_020bfe50(func_ov028_0215b4b4, b0) != 0) {
-        data_ov028_0215c030->mUnk_1c = 3;
+    request = gJoyTestWireless->mResetPending;
+    if (request != 0 && request == 1 && func_020bfe50(ReceiveJoyTestResetReply, status) != 0) {
+        gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
     }
-    data_ov028_0215c030->mUnk_2c = 0;
+    gJoyTestWireless->mResetPending = 0;
 }
 
-s32 func_ov028_0215bbac(void) {
-    struct Unkov028_0215c030 *v1;
-    u16 b0[2];
+s32 StartJoyTestWireless(void) {
+    struct JoyTestWireless *wireless;
+    u16 status[2];
 
-    v1 = data_ov028_0215c030;
-    if (v1->mUnk_1c != 0) {
+    wireless = gJoyTestWireless;
+    if (wireless->mState != JOY_TEST_WIRELESS_STOPPED) {
         return 0;
     }
-    v1->mUnk_20 = 1;
-    data_ov028_0215c030->mUnk_28 = 0;
-    data_ov028_0215c030->mUnk_24 = 0;
-    data_ov028_0215c030->mUnk_26 = 0;
-    return func_020c0354(func_ov028_0215b684, 2, b0);
+    wireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
+    gJoyTestWireless->mHasError = FALSE;
+    gJoyTestWireless->mErrorCode = 0;
+    gJoyTestWireless->mUnk_26 = 0;
+    return func_020c0354(ReceiveJoyTestInitializeReply, 2, status);
 }
 
-s32 func_ov028_0215bb5c(void) {
-    struct Unkov028_0215c030 *v1;
-    u8 b0[4];
+s32 StopJoyTestWireless(void) {
+    struct JoyTestWireless *wireless;
+    u8 status[4];
 
-    v1 = data_ov028_0215c030;
-    if (v1->mUnk_1c != 1) {
+    wireless = gJoyTestWireless;
+    if (wireless->mState != JOY_TEST_WIRELESS_IDLE) {
         return 0;
     }
-    v1->mUnk_1c = 0;
-    return func_020c02ac(func_ov028_0215b654, b0);
+    wireless->mState = JOY_TEST_WIRELESS_STOPPED;
+    return func_020c02ac(ReceiveJoyTestEndReply, status);
 }
 
-static inline s32 func_ov028_0215b9a4_inline(void) {
-    s32 v1;
+static inline BOOL TrySetJoyTestIndCallback(void) {
+    s32 result;
 
-    v1 = SetIndCallback((WirelessMessageCallback) func_ov028_0215b650);
-    if (v1 != 0) {
-        SetJoyTestError(v1, 0x80);
-        return 0;
+    result = SetIndCallback((WirelessMessageCallback) NopJoyTestIndCallback);
+    if (result != 0) {
+        SetJoyTestError(result, 0x80);
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_ov028_0215b9a4(void) {
-    data_ov028_0215c030->mUnk_20 = 2;
-    data_ov028_0215c030->mUnk_1c = 3;
-    if (func_ov028_0215b9a4_inline() == 0) {
+void StartJoyTestParent(void) {
+    gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_PARENT;
+    gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
+    if (TrySetJoyTestIndCallback() == 0) {
         return;
     }
     StartJoyTestChannelMeasure_inline();

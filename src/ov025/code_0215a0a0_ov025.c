@@ -27,137 +27,138 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 
-s16 data_ov025_0215a7e0;
-s16 data_ov025_0215a7e4;
-s32 data_ov025_0215a7e8;
-s32 *data_ov025_0215a7f4;
-s32 *data_ov025_0215a7ec;
-struct Unk02159e2c **data_ov025_0215a7f0;
+s16 gSurechigaiTestSendCount;
+s16 gSurechigaiTestState;
+s32 gSurechigaiTestStep;
+s32 *gSurechigaiTestSendData;
+s32 *gSurechigaiTestRecvData;
+struct Unk02159e2c **gSurechigaiTestView3d;
 
-void func_ov025_0215a5d0(void) {
-    void *v1;
-    s32 *v2;
-    struct Unk0200562c *v3;
-    struct Unk02159e2c **v4;
-    void *v5;
-    struct Unk020c9e1c *v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 *v9;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
-    struct Unk020c90bc b60;
+void InitSurechigaiTest(void) {
+    void *heap;
+    s32 *recvData;
+    struct Unk0200562c *display;
+    struct Unk02159e2c **viewSlot;
+    void *view;
+    struct Unk020c9e1c *camera;
+    Vec3 *target;
+    Vec3 *position;
+    Vec3 *direction;
+    struct Unk020068b4Z heapParams;
+    struct Unk02005e08 displayParams;
+    struct Unk020c90bc viewParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(1, func_02006890);
     func_020066f0(2, func_020067c8);
     func_020066f0(3, func_02006724);
-    data_ov025_0215a7f4 = func_020038a8(v1, 0x74f8);
-    v2 = func_020038a8(v1, 0x74f8);
-    data_ov025_0215a7ec = v2;
-    func_020c1b80(v1, v2, 0x74f8);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0e = 8;
-    b20.mUnk_16 = 7;
-    b20.mUnk_18 = 0x10;
-    b20.mUnk_10 = 0x40;
-    v3 = func_0200562c(v1, &b20);
-    func_020055fc(&v3->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    v4 = func_020038a8(v1, 4);
-    *v4 = 0;
-    data_ov025_0215a7f0 = v4;
-    func_020042d8(v3);
-    func_020c9304(v1);
+    gSurechigaiTestSendData = func_020038a8(heap, SURECHIGAI_TEST_DATA_SIZE);
+    recvData = func_020038a8(heap, SURECHIGAI_TEST_DATA_SIZE);
+    gSurechigaiTestRecvData = recvData;
+    func_020c1b80(heap, recvData, SURECHIGAI_TEST_DATA_SIZE);
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 1;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_0e = 8;
+    displayParams.mUnk_16 = 7;
+    displayParams.mUnk_18 = 0x10;
+    displayParams.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &displayParams);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    viewSlot = func_020038a8(heap, 4);
+    *viewSlot = NULL;
+    gSurechigaiTestView3d = viewSlot;
+    func_020042d8(display);
+    func_020c9304(heap);
     func_020ca2ec();
-    func_020c9154(&b60);
-    v5 = func_020c90bc(v1, &b60);
-    v6 = func_020ca604(v5);
-    v7 = &v6->mUnk_3c;
-    v6->mUnk_3c.x = 0;
-    v7->y = 0x400;
-    v7->z = 0;
-    v6->mUnk_30.x = 0;
-    v8 = &v6->mUnk_30;
-    v8->y = 0x3000;
-    v8->z = 0x7000;
-    VEC_Subtract(v7, v8, &v6->mUnk_48);
-    v9 = &v6->mUnk_48;
-    func_02006a20(v9, v9);
-    *data_ov025_0215a7f0 = v5;
+    func_020c9154(&viewParams);
+    view = func_020c90bc(heap, &viewParams);
+    camera = func_020ca604(view);
+    target = &camera->mUnk_3c;
+    camera->mUnk_3c.x = 0;
+    target->y = 0x400;
+    target->z = 0;
+    camera->mUnk_30.x = 0;
+    position = &camera->mUnk_30;
+    position->y = 0x3000;
+    position->z = 0x7000;
+    VEC_Subtract(target, position, &camera->mUnk_48);
+    direction = &camera->mUnk_48;
+    func_02006a20(direction, direction);
+    *gSurechigaiTestView3d = view;
     func_020058f0();
 }
 
-void func_ov025_0215a5a0(void) {
-    func_020ca618(*data_ov025_0215a7f0);
-    func_ov025_0215a0a0();
+void UpdateSurechigaiTestScreen(void) {
+    func_020ca618(*gSurechigaiTestView3d);
+    UpdateSurechigaiTestState();
     func_020c19ac();
 }
 
-void func_ov025_0215a59c(void) {}
+void NopSurechigaiTestUpload(void) {}
 
-s32 func_ov025_0215a4d0(void) {
-    s32 v1;
+// test screen that exchanges a block of test data with another console over wireless (SURECHIGAI-test)
+s32 RunSurechigaiTest(void) {
+    BOOL running;
 
-    v1 = 1;
-    func_ov025_0215a5d0();
+    running = TRUE;
+    InitSurechigaiTest();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618(*data_ov025_0215a7f0);
-        func_ov025_0215a0a0();
+        func_020ca618(*gSurechigaiTestView3d);
+        UpdateSurechigaiTestState();
         func_020c19ac();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov025_0215a5a0, func_ov025_0215a59c);
+    func_02003aa0(UpdateSurechigaiTestScreen, NopSurechigaiTestUpload);
     func_020c1b3c();
     func_020c92d8();
     func_02004270();
     func_02006894();
-    data_ov025_0215a7f0 = 0;
+    gSurechigaiTestView3d = NULL;
     return 0;
 }
 
-void func_ov025_0215a3cc(s32 a0) {
-    s32 v1;
-    void *v2;
-    s32 v3;
+void SetSurechigaiTestState(s32 state) {
+    s32 sendCount;
+    void *buffer;
+    s32 bufferAddress;
 
-    data_ov025_0215a7e4 = a0;
-    switch (a0) {
-        case 0:
+    gSurechigaiTestState = state;
+    switch (state) {
+        case SURECHIGAI_TEST_STATE_OFF:
             func_020bf148();
             return;
-        case 1:
+        case SURECHIGAI_TEST_STATE_ON:
             func_020bf1c4();
             return;
-        case 2:
+        case SURECHIGAI_TEST_STATE_CANCELED:
             func_020c19f4();
             return;
-        case 3:
-            v1 = data_ov025_0215a7e0 + 1;
-            v2 = data_ov025_0215a7f4;
-            data_ov025_0215a7e0 = v1;
-            sprintf(v2, "S%2d SURECHIGAI-test\n", data_ov025_0215a7e0, v1);
-            v3 = (s32) data_ov025_0215a7f4;
-            sprintf((char *) (v3 + 0x74f5), "S%2d\n", data_ov025_0215a7e0, v3);
+        case SURECHIGAI_TEST_STATE_EXCHANGE:
+            sendCount = gSurechigaiTestSendCount + 1;
+            buffer = gSurechigaiTestSendData;
+            gSurechigaiTestSendCount = sendCount;
+            sprintf(buffer, "S%2d SURECHIGAI-test\n", gSurechigaiTestSendCount, sendCount);
+            bufferAddress = (s32) gSurechigaiTestSendData;
+            sprintf((char *) (bufferAddress + 0x74f5), "S%2d\n", gSurechigaiTestSendCount, bufferAddress);
             func_020c1b28(0);
-            func_020c1b0c(data_ov025_0215a7f4, 0x74f8);
-            data_ov025_0215a7e8 = 0;
+            func_020c1b0c(gSurechigaiTestSendData, SURECHIGAI_TEST_DATA_SIZE);
+            gSurechigaiTestStep = SURECHIGAI_TEST_STEP_START;
             return;
-        case 4:
+        case SURECHIGAI_TEST_STATE_DONE:
             func_020c19f4();
             return;
         default:
@@ -165,113 +166,113 @@ void func_ov025_0215a3cc(s32 a0) {
     }
 }
 
-void func_ov025_0215a244(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void UpdateSurechigaiTestExchange(void) {
+    s32 interrupts;
+    s32 exchangeDone;
+    s32 recvDone;
+    BOOL needsReset;
+    s32 step;
+    BOOL ready;
 
-    v1 = OS_DisableInterrupts();
-    v2 = func_020c1750();
-    v3 = func_020c1794();
-    v4 = IsBlockP2pLinkError20_inline();
-    OS_RestoreInterrupts(v1);
-    v5 = data_ov025_0215a7e8;
-    switch (v5) {
-        case 0:
+    interrupts = OS_DisableInterrupts();
+    exchangeDone = func_020c1750();
+    recvDone = func_020c1794();
+    needsReset = IsBlockP2pLinkError20_inline();
+    OS_RestoreInterrupts(interrupts);
+    step = gSurechigaiTestStep;
+    switch (step) {
+        case SURECHIGAI_TEST_STEP_START:
             if (func_020c1a70() != 0) {
-                data_ov025_0215a7e8 = 1;
+                gSurechigaiTestStep = SURECHIGAI_TEST_STEP_REQUEST;
             }
             break;
-        case 1:
-            v6 = 0;
+        case SURECHIGAI_TEST_STEP_REQUEST:
+            ready = FALSE;
             if (func_020c1848() != 0) {
                 if (func_020c1780() != 0) {
-                    v6 = 1;
+                    ready = TRUE;
                 }
             } else if (func_020c1824() != 0) {
-                v6 = 1;
+                ready = TRUE;
             }
-            if (v6 != 0 && func_020c17a8() != 0) {
-                data_ov025_0215a7e8 = 2;
+            if (ready != 0 && func_020c17a8() != 0) {
+                gSurechigaiTestStep = SURECHIGAI_TEST_STEP_RECEIVE;
             }
             break;
-        case 2:
+        case SURECHIGAI_TEST_STEP_RECEIVE:
             if (func_020bee78() != 0) {
-                if (v3 != 0) {
-                    data_ov025_0215a7e8 = 3;
+                if (recvDone != 0) {
+                    gSurechigaiTestStep = SURECHIGAI_TEST_STEP_DONE;
                 }
-            } else if (v2 != 0) {
-                data_ov025_0215a7e8 = 3;
+            } else if (exchangeDone != 0) {
+                gSurechigaiTestStep = SURECHIGAI_TEST_STEP_DONE;
             }
             break;
-        case 3:
-            func_ov025_0215a3cc(4);
+        case SURECHIGAI_TEST_STEP_DONE:
+            SetSurechigaiTestState(SURECHIGAI_TEST_STATE_DONE);
             break;
     }
-    if (data_ov025_0215a7e8 == 3) {
+    if (gSurechigaiTestStep == SURECHIGAI_TEST_STEP_DONE) {
         return;
     }
     if ((u16) (gKeyState.mPressed & 2) != 0) {
-        func_ov025_0215a3cc(2);
+        SetSurechigaiTestState(SURECHIGAI_TEST_STATE_CANCELED);
         return;
     }
-    if (v4 == 0) {
+    if (needsReset == 0) {
         return;
     }
     func_020c19f4();
-    data_ov025_0215a7e8 = 0;
+    gSurechigaiTestStep = SURECHIGAI_TEST_STEP_START;
 }
 
-s32 func_ov025_0215a0a0(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 UpdateSurechigaiTestState(void) {
+    s32 state;
+    BOOL doneNeedsReset;
+    BOOL canceledNeedsReset;
 
-    v1 = data_ov025_0215a7e4;
-    switch (v1) {
-        case 0:
+    state = gSurechigaiTestState;
+    switch (state) {
+        case SURECHIGAI_TEST_STATE_OFF:
             if (func_020c1964() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
-                func_ov025_0215a3cc(1);
+                SetSurechigaiTestState(SURECHIGAI_TEST_STATE_ON);
             }
             break;
-        case 1:
+        case SURECHIGAI_TEST_STATE_ON:
             if (func_020c1988() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
-                func_ov025_0215a3cc(3);
+                SetSurechigaiTestState(SURECHIGAI_TEST_STATE_EXCHANGE);
             }
             break;
-        case 3:
-            func_ov025_0215a244();
+        case SURECHIGAI_TEST_STATE_EXCHANGE:
+            UpdateSurechigaiTestExchange();
             break;
-        case 4:
+        case SURECHIGAI_TEST_STATE_DONE:
             if (func_020c189c() == 1) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
-                    func_ov025_0215a3cc(0);
+                    SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
-                v2 = IsBlockP2pLinkError20_inline();
-                if (v2 != 0) {
+                doneNeedsReset = IsBlockP2pLinkError20_inline();
+                if (doneNeedsReset != 0) {
                     func_020c19f4();
                 }
             }
             break;
-        case 2:
+        case SURECHIGAI_TEST_STATE_CANCELED:
             if (func_020c189c() == 1) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
-                    func_ov025_0215a3cc(0);
+                    SetSurechigaiTestState(SURECHIGAI_TEST_STATE_OFF);
                 }
             } else {
-                v3 = IsBlockP2pLinkError20_inline();
-                if (v3 != 0) {
+                canceledNeedsReset = IsBlockP2pLinkError20_inline();
+                if (canceledNeedsReset != 0) {
                     func_020c19f4();
                 }
             }
             break;
     }
     if ((u16) (gKeyState.mPressed & 8) != 0) {
-        data_ov025_0215a7e4 = 2;
+        gSurechigaiTestState = SURECHIGAI_TEST_STATE_CANCELED;
         func_020c19f4();
     }
     func_020c0e70(3);

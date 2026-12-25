@@ -12,12 +12,12 @@
 #include "ov016/code_0215ad08.h"
 #include "registers.h"
 
-struct Unkov016_0215b260B *data_ov016_0215b260;
+struct GridEditor *gGridEditor;
 
-const u16 data_ov016_0215ae44[12] = {
+const u16 gGridEditorPalette[12] = {
     0x4f30, 0x4f54, 0x471f, 0x2ebf, 0x575f, 0x18c6, 0x0000, 0x318c, 0x7fff, 0x25be, 0x259a, 0x0000,
 };
-const u8 data_ov016_0215ae5c[0x400] = {
+const u8 gGridEditorChars[0x400] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x11, 0x00, 0x10, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x11, 0x00, 0x01, 0x00, 0x01, 0x00, 0x11, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x22, 0x22, 0x22, 0x32, 0x42, 0x24,
     0x24, 0x32, 0x42, 0x22, 0x22, 0x32, 0x42, 0x22, 0x22, 0x32, 0x42, 0x22, 0x22, 0x32, 0x22, 0x22, 0x22, 0x32, 0x22,
@@ -74,270 +74,273 @@ const u8 data_ov016_0215ae5c[0x400] = {
     0xa8, 0x88, 0x88, 0x88, 0xa8, 0x88, 0x88, 0x88, 0xa8, 0x88, 0x88, 0x88, 0xa8, 0x88, 0x88, 0x88, 0xa8,
 };
 
-void func_ov016_0215ac04(void) {
-    struct Unk0207d42cB **v1;
-    struct Unkov016_0215b260B *v2;
-    struct Unk020068b4Z b0;
+void InitGridEditor(void) {
+    struct Unk0207d42cB **heap;
+    struct GridEditor *editor;
+    struct Unk020068b4Z heapParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b0.mUnk_00 = 0xff;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov016_0215ae40);
-    func_020042d8(func_ov016_0215ad08(v1));
+    func_020066f0(3, NopGridEditorCallback);
+    func_020042d8(CreateGridEditorDisplay(heap));
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
-    v2 = func_020038a8(v1, 0xe10);
-    data_ov016_0215b260 = v2;
-    v2->mUnk_00 = v1;
-    data_ov016_0215b260->mUnk_d04 = 8;
-    data_ov016_0215b260->mUnk_d08 = 8;
-    GX_LoadBG2Char(data_ov016_0215ae5c, 0, 0x400);
-    GX_LoadBGPltt(data_ov016_0215ae44, 0, 0x20);
-    func_ov016_0215a4f0();
+    editor = func_020038a8(heap, 0xe10);
+    gGridEditor = editor;
+    editor->mHeap = heap;
+    gGridEditor->mWidth = 8;
+    gGridEditor->mHeight = 8;
+    GX_LoadBG2Char(gGridEditorChars, 0, 0x400);
+    GX_LoadBGPltt(gGridEditorPalette, 0, 0x20);
+    InitGridEditorMap();
     func_020058f0();
 }
 
-static inline s32 func_ov016_0215a7a4_inline(const struct TouchState *a0) {
-    return a0->mFlags & 1;
+static inline s32 IsGridEditorTouchDown(const struct TouchState *touch) {
+    return touch->mFlags & 1;
 }
 
-void func_ov016_0215a7a4(void) {
-    const struct TouchState *v7;
-    s32 v4;
-    s32 v3;
-    s32 v8;
-    s32 v1;
-    s32 v2;
-    enum func_ov016_0215a7a4_enum { func_ov016_0215a7a4_enum0 } v5, v6;
+void UpdateGridEditor(void) {
+    const struct TouchState *touch;
+    s32 marginHeight;
+    s32 value;
+    s32 marginWidth;
+    s32 tile;
+    s32 row;
+    enum func_ov016_0215a7a4_enum { func_ov016_0215a7a4_enum0 } touchX, touchY;
 
-    v7 = &gTouchState;
-    if (func_ov016_0215a7a4_inline(v7) != 0) {
-        v5 = v7->mX;
-        v6 = v7->mY;
-        v1 = (s32) v5 / 8 - 8;
-        v2 = (s32) v6 / 8 - 8;
-        if (v1 >= 0 && v1 < data_ov016_0215b260->mUnk_d04 && v2 >= 0 && v2 < data_ov016_0215b260->mUnk_d08) {
-            if ((v7->mFlags & 2) != 0) {
-                if (data_ov016_0215b260->mUnk_c04[v2][v1] == 0) {
-                    data_ov016_0215b260->mUnk_e0c = 1;
+    touch = &gTouchState;
+    if (IsGridEditorTouchDown(touch) != 0) {
+        touchX = touch->mX;
+        touchY = touch->mY;
+        tile = (s32) touchX / 8 - 8;
+        row = (s32) touchY / 8 - 8;
+        if (tile >= 0 && tile < gGridEditor->mWidth && row >= 0 && row < gGridEditor->mHeight) {
+            if ((touch->mFlags & 2) != 0) {
+                if (gGridEditor->mCells[row][tile] == 0) {
+                    gGridEditor->mDragFill = TRUE;
                 } else {
-                    data_ov016_0215b260->mUnk_e0c = 0;
+                    gGridEditor->mDragFill = FALSE;
                 }
             }
-            if (data_ov016_0215b260->mUnk_e0c != 0) {
-                data_ov016_0215b260->mUnk_c04[v2][v1] = 1;
-                data_ov016_0215b260->mUnk_04[((v2 + 8) << 5) + v1 + 8] = 2;
+            if (gGridEditor->mDragFill != 0) {
+                gGridEditor->mCells[row][tile] = 1;
+                gGridEditor->mScreenMap[((row + 8) << 5) + tile + 8] = GRID_TILE_FILLED;
             } else {
-                data_ov016_0215b260->mUnk_c04[v2][v1] = 0;
-                data_ov016_0215b260->mUnk_04[((v2 + 8) << 5) + v1 + 8] = 1;
+                gGridEditor->mCells[row][tile] = 0;
+                gGridEditor->mScreenMap[((row + 8) << 5) + tile + 8] = GRID_TILE_EMPTY;
             }
         }
     }
     if ((u16) (gKeyState.mDown & 0x200) != 0 && (u16) (gKeyState.mPressed & 2) != 0) {
-        func_ov016_0215a428();
+        ClearGridCells();
     }
     if ((u16) (gKeyState.mPressed & 0x20) != 0) {
-        if (data_ov016_0215b260->mUnk_d04 > 1) {
-            v4 = (data_ov016_0215b260->mUnk_d08 + 1) / 2;
-            for (v1 = 0; v1 < data_ov016_0215b260->mUnk_d08 + v4; v1++) {
-                data_ov016_0215b260->mUnk_04[((v1 + 8 - v4) << 5) + data_ov016_0215b260->mUnk_d04 + 7] = 0;
+        if (gGridEditor->mWidth > 1) {
+            marginHeight = (gGridEditor->mHeight + 1) / 2;
+            for (tile = 0; tile < gGridEditor->mHeight + marginHeight; tile++) {
+                gGridEditor->mScreenMap[((tile + 8 - marginHeight) << 5) + gGridEditor->mWidth + 7] = GRID_TILE_BLANK;
             }
-            if (data_ov016_0215b260->mUnk_d04 % 2 == 1) {
-                v3 = (data_ov016_0215b260->mUnk_d04 + 1) / 2;
-                for (v1 = 0; v1 < data_ov016_0215b260->mUnk_d08; v1++) {
-                    data_ov016_0215b260->mUnk_04[((v1 + 8) << 5) + 8 - v3] = 0;
+            if (gGridEditor->mWidth % 2 == 1) {
+                value = (gGridEditor->mWidth + 1) / 2;
+                for (tile = 0; tile < gGridEditor->mHeight; tile++) {
+                    gGridEditor->mScreenMap[((tile + 8) << 5) + 8 - value] = GRID_TILE_BLANK;
                 }
             }
-            data_ov016_0215b260->mUnk_d04--;
+            gGridEditor->mWidth--;
         }
     }
     if ((u16) (gKeyState.mPressed & 0x10) != 0) {
-        if (data_ov016_0215b260->mUnk_d04 < 0x10) {
-            for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
-                data_ov016_0215b260->mUnk_04[((v3 + 8) << 5) + data_ov016_0215b260->mUnk_d04 + 8] =
-                    data_ov016_0215b260->mUnk_c04[v3][data_ov016_0215b260->mUnk_d04] + 1;
+        if (gGridEditor->mWidth < GRID_SIZE_MAX) {
+            for (value = 0; value < gGridEditor->mHeight; value++) {
+                gGridEditor->mScreenMap[((value + 8) << 5) + gGridEditor->mWidth + 8] =
+                    gGridEditor->mCells[value][gGridEditor->mWidth] + GRID_TILE_EMPTY;
             }
-            data_ov016_0215b260->mUnk_d04++;
+            gGridEditor->mWidth++;
         }
     }
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
-        if (data_ov016_0215b260->mUnk_d08 > 1) {
-            v8 = (data_ov016_0215b260->mUnk_d04 + 1) / 2;
-            for (v1 = 0; v1 < data_ov016_0215b260->mUnk_d04 + v8; v1++) {
-                data_ov016_0215b260->mUnk_04[((data_ov016_0215b260->mUnk_d08 + 7) << 5) + v1 + 8 - v8] = 0;
+        if (gGridEditor->mHeight > 1) {
+            marginWidth = (gGridEditor->mWidth + 1) / 2;
+            for (tile = 0; tile < gGridEditor->mWidth + marginWidth; tile++) {
+                gGridEditor->mScreenMap[((gGridEditor->mHeight + 7) << 5) + tile + 8 - marginWidth] = GRID_TILE_BLANK;
             }
-            if (data_ov016_0215b260->mUnk_d08 % 2 == 1) {
-                v4 = (data_ov016_0215b260->mUnk_d08 + 1) / 2;
-                for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d04; v3++) {
-                    data_ov016_0215b260->mUnk_04[((8 - v4) << 5) + v3 + 8] = 0;
+            if (gGridEditor->mHeight % 2 == 1) {
+                marginHeight = (gGridEditor->mHeight + 1) / 2;
+                for (value = 0; value < gGridEditor->mWidth; value++) {
+                    gGridEditor->mScreenMap[((8 - marginHeight) << 5) + value + 8] = GRID_TILE_BLANK;
                 }
             }
-            data_ov016_0215b260->mUnk_d08--;
+            gGridEditor->mHeight--;
         }
     }
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-        if (data_ov016_0215b260->mUnk_d08 < 0x10) {
-            for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d04; v3++) {
-                data_ov016_0215b260->mUnk_04[((data_ov016_0215b260->mUnk_d08 + 8) << 5) + v3 + 8] =
-                    data_ov016_0215b260->mUnk_c04[data_ov016_0215b260->mUnk_d08][v3] + 1;
+        if (gGridEditor->mHeight < GRID_SIZE_MAX) {
+            for (value = 0; value < gGridEditor->mWidth; value++) {
+                gGridEditor->mScreenMap[((gGridEditor->mHeight + 8) << 5) + value + 8] =
+                    gGridEditor->mCells[gGridEditor->mHeight][value] + GRID_TILE_EMPTY;
             }
-            data_ov016_0215b260->mUnk_d08++;
+            gGridEditor->mHeight++;
         }
     }
-    func_ov016_0215a0a0();
+    RefreshGridRunCounts();
 }
 
-void func_ov016_0215a760(void) {
-    func_0208022c(data_ov016_0215b260->mUnk_04, 0x600);
-    GX_LoadBG2Scr(data_ov016_0215b260->mUnk_04, 0, 0x600);
+void UploadGridEditorMap(void) {
+    func_0208022c(gGridEditor->mScreenMap, 0x600);
+    GX_LoadBG2Scr(gGridEditor->mScreenMap, 0, 0x600);
 }
 
-s32 func_ov016_0215a6a8(void) {
-    s32 v1;
+s32 RunGridEditor(void) {
+    BOOL running;
 
-    v1 = 1;
-    func_ov016_0215ac04();
+    running = TRUE;
+    InitGridEditor();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov016_0215a7a4();
+        UpdateGridEditor();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
-        func_0208022c(data_ov016_0215b260->mUnk_04, 0x600);
-        GX_LoadBG2Scr(data_ov016_0215b260->mUnk_04, 0, 0x600);
+        func_0208022c(gGridEditor->mScreenMap, 0x600);
+        GX_LoadBG2Scr(gGridEditor->mScreenMap, 0, 0x600);
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov016_0215a7a4, func_ov016_0215a760);
+    func_02003aa0(UpdateGridEditor, UploadGridEditorMap);
     func_02004270();
     func_02006894();
     return 0;
 }
 
-void func_ov016_0215a4f0(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void InitGridEditorMap(void) {
+    s32 row;
+    s32 column;
+    s32 marginWidth;
+    s32 marginHeight;
 
-    v3 = (data_ov016_0215b260->mUnk_d04 + 1) / 2;
-    v4 = (data_ov016_0215b260->mUnk_d08 + 1) / 2;
-    for (v1 = 0; v1 < 0x18; v1++) {
-        for (v2 = 0; v2 < 0x20; v2++) {
-            data_ov016_0215b260->mUnk_04[v1 * 0x20 + v2] = 0;
+    marginWidth = (gGridEditor->mWidth + 1) / 2;
+    marginHeight = (gGridEditor->mHeight + 1) / 2;
+    for (row = 0; row < 0x18; row++) {
+        for (column = 0; column < 0x20; column++) {
+            gGridEditor->mScreenMap[row * 0x20 + column] = GRID_TILE_BLANK;
         }
     }
-    for (v1 = 0; v1 < v4; v1++) {
-        for (v2 = 0; v2 < data_ov016_0215b260->mUnk_d04; v2++) {
-            data_ov016_0215b260->mUnk_04[((v1 - v4 + 8) << 5) + v2 + 8] = 8;
+    for (row = 0; row < marginHeight; row++) {
+        for (column = 0; column < gGridEditor->mWidth; column++) {
+            gGridEditor->mScreenMap[((row - marginHeight + 8) << 5) + column + 8] = GRID_TILE_NUMBER;
         }
     }
-    for (v1 = 0; v1 < data_ov016_0215b260->mUnk_d08; v1++) {
-        for (v2 = 0; v2 < v3; v2++) {
-            data_ov016_0215b260->mUnk_04[((v1 + 8) << 5) + v2 - v3 + 8] = 8;
+    for (row = 0; row < gGridEditor->mHeight; row++) {
+        for (column = 0; column < marginWidth; column++) {
+            gGridEditor->mScreenMap[((row + 8) << 5) + column - marginWidth + 8] = GRID_TILE_NUMBER;
         }
     }
-    for (v1 = 0; v1 < data_ov016_0215b260->mUnk_d08; v1++) {
-        for (v2 = 0; v2 < data_ov016_0215b260->mUnk_d04; v2++) {
-            data_ov016_0215b260->mUnk_04[((v1 + 8) << 5) + v2 + 8] = 1;
+    for (row = 0; row < gGridEditor->mHeight; row++) {
+        for (column = 0; column < gGridEditor->mWidth; column++) {
+            gGridEditor->mScreenMap[((row + 8) << 5) + column + 8] = GRID_TILE_EMPTY;
         }
     }
-    func_ov016_0215a428();
+    ClearGridCells();
 }
 
-void func_ov016_0215a428(void) {
-    s32 v2;
-    s32 v1;
+void ClearGridCells(void) {
+    s32 x;
+    s32 y;
 
-    for (v1 = 0; v1 < 0x10; v1++) {
-        for (v2 = 0; v2 < 0x10; v2++) {
-            data_ov016_0215b260->mUnk_c04[v1][v2] = 0;
+    for (y = 0; y < GRID_SIZE_MAX; y++) {
+        for (x = 0; x < GRID_SIZE_MAX; x++) {
+            gGridEditor->mCells[y][x] = 0;
         }
     }
-    for (v1 = 0; v1 < data_ov016_0215b260->mUnk_d08; v1++) {
-        for (v2 = 0; v2 < data_ov016_0215b260->mUnk_d04; v2++) {
-            data_ov016_0215b260->mUnk_04[((v1 + 8) << 5) + v2 + 8] = 1;
+    for (y = 0; y < gGridEditor->mHeight; y++) {
+        for (x = 0; x < gGridEditor->mWidth; x++) {
+            gGridEditor->mScreenMap[((y + 8) << 5) + x + 8] = GRID_TILE_EMPTY;
         }
     }
-    func_ov016_0215a0a0();
+    RefreshGridRunCounts();
 }
 
-void func_ov016_0215a0a0(void) {
-    s32 v1;
-    s32 v7;
-    s32 v8;
-    s32 v5;
-    s32 v2;
-    s32 v6;
-    s32 v4;
-    s32 v3;
+// count the runs of filled cells in each column and row and put the numbers on the map
+void RefreshGridRunCounts(void) {
+    s32 columnSlots;
+    s32 columnSlot;
+    s32 rowSlot;
+    s32 runLength;
+    s32 rowSlots;
+    BOOL inRun;
+    s32 cell;
+    s32 line;
 
-    v2 = (data_ov016_0215b260->mUnk_d04 + 1) / 2;
-    v1 = (data_ov016_0215b260->mUnk_d08 + 1) / 2;
-    for (v3 = 0; v3 < v1; v3++) {
-        for (v4 = 0; v4 < data_ov016_0215b260->mUnk_d04; v4++) {
-            data_ov016_0215b260->mUnk_d0c[v3][v4] = 0;
+    rowSlots = (gGridEditor->mWidth + 1) / 2;
+    columnSlots = (gGridEditor->mHeight + 1) / 2;
+    for (line = 0; line < columnSlots; line++) {
+        for (cell = 0; cell < gGridEditor->mWidth; cell++) {
+            gGridEditor->mColumnRunCounts[line][cell] = 0;
         }
     }
-    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
-        for (v4 = 0; v4 < v2; v4++) {
-            data_ov016_0215b260->mUnk_d8c[v3][v4] = 0;
+    for (line = 0; line < gGridEditor->mHeight; line++) {
+        for (cell = 0; cell < rowSlots; cell++) {
+            gGridEditor->mRowRunCounts[line][cell] = 0;
         }
     }
-    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d04; v3++) {
-        v5 = 0;
-        v6 = 0;
-        v7 = v1 - 1;
-        for (v4 = data_ov016_0215b260->mUnk_d08 - 1; v4 >= 0; v4--) {
-            if (data_ov016_0215b260->mUnk_c04[v4][v3] == 0 && v6 != 0) {
-                data_ov016_0215b260->mUnk_d0c[v7][v3] = v5;
-                v5 = 0;
-                v6 = 0;
-                v7--;
+    for (line = 0; line < gGridEditor->mWidth; line++) {
+        runLength = 0;
+        inRun = FALSE;
+        columnSlot = columnSlots - 1;
+        for (cell = gGridEditor->mHeight - 1; cell >= 0; cell--) {
+            if (gGridEditor->mCells[cell][line] == 0 && inRun != 0) {
+                gGridEditor->mColumnRunCounts[columnSlot][line] = runLength;
+                runLength = 0;
+                inRun = FALSE;
+                columnSlot--;
             }
-            if (data_ov016_0215b260->mUnk_c04[v4][v3] == 1) {
-                v5++;
-                v6 = 1;
-                if (v4 == 0) {
-                    data_ov016_0215b260->mUnk_d0c[v7][v3] = v5;
+            if (gGridEditor->mCells[cell][line] == 1) {
+                runLength++;
+                inRun = TRUE;
+                if (cell == 0) {
+                    gGridEditor->mColumnRunCounts[columnSlot][line] = runLength;
                 }
             }
         }
     }
-    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
-        v5 = 0;
-        v6 = 0;
-        v8 = v2 - 1;
-        for (v4 = data_ov016_0215b260->mUnk_d04 - 1; v4 >= 0; v4--) {
-            if (data_ov016_0215b260->mUnk_c04[v3][v4] == 0 && v6 != 0) {
-                data_ov016_0215b260->mUnk_d8c[v3][v8] = v5;
-                v5 = 0;
-                v6 = 0;
-                v8--;
+    for (line = 0; line < gGridEditor->mHeight; line++) {
+        runLength = 0;
+        inRun = FALSE;
+        rowSlot = rowSlots - 1;
+        for (cell = gGridEditor->mWidth - 1; cell >= 0; cell--) {
+            if (gGridEditor->mCells[line][cell] == 0 && inRun != 0) {
+                gGridEditor->mRowRunCounts[line][rowSlot] = runLength;
+                runLength = 0;
+                inRun = FALSE;
+                rowSlot--;
             }
-            if (data_ov016_0215b260->mUnk_c04[v3][v4] == 1) {
-                v5++;
-                v6 = 1;
-                if (v4 == 0) {
-                    data_ov016_0215b260->mUnk_d8c[v3][v8] = v5;
+            if (gGridEditor->mCells[line][cell] == 1) {
+                runLength++;
+                inRun = TRUE;
+                if (cell == 0) {
+                    gGridEditor->mRowRunCounts[line][rowSlot] = runLength;
                 }
             }
         }
     }
-    for (v3 = 0; v3 < v1; v3++) {
-        for (v4 = 0; v4 < data_ov016_0215b260->mUnk_d04; v4++) {
-            data_ov016_0215b260->mUnk_04[((v3 - v1 + 8) << 5) + v4 + 8] = data_ov016_0215b260->mUnk_d0c[v3][v4] + 8;
+    for (line = 0; line < columnSlots; line++) {
+        for (cell = 0; cell < gGridEditor->mWidth; cell++) {
+            gGridEditor->mScreenMap[((line - columnSlots + 8) << 5) + cell + 8] =
+                gGridEditor->mColumnRunCounts[line][cell] + GRID_TILE_NUMBER;
         }
     }
-    for (v3 = 0; v3 < data_ov016_0215b260->mUnk_d08; v3++) {
-        for (v4 = 0; v4 < v2; v4++) {
-            data_ov016_0215b260->mUnk_04[((v3 + 8) << 5) + v4 - v2 + 8] = data_ov016_0215b260->mUnk_d8c[v3][v4] + 8;
+    for (line = 0; line < gGridEditor->mHeight; line++) {
+        for (cell = 0; cell < rowSlots; cell++) {
+            gGridEditor->mScreenMap[((line + 8) << 5) + cell - rowSlots + 8] =
+                gGridEditor->mRowRunCounts[line][cell] + GRID_TILE_NUMBER;
         }
     }
 }

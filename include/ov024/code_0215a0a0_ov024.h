@@ -2,10 +2,12 @@
 
 #include "types.h"
 
-extern s16 data_ov024_0215a400;
-extern void **data_ov024_0215a404;
+// frames counted down after the scan reports a find
+#define SCAN_FOUND_FRAMES 0x12c
+extern s16 gScanFoundTimer;
+extern void **gScanScreenView3d;
 
-s32 func_ov024_0215a0a0(void);
-void func_ov024_0215a1c0(void);
-void func_ov024_0215a1c4(void);
-void func_ov024_0215a258(void);
+s32 RunScanScreen(void);
+void NopScanScreenUpload(void);
+void UpdateScanScreen(void);
+void InitScanScreen(void);

@@ -31,221 +31,221 @@
 #include "main/code_020cc580.h"
 #include "main/code_020cce14.h"
 
-u16 data_ov014_0215a800[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
-struct Unkov014_0215a4c4Z *data_ov014_0215a840;
+u16 gEventMessagePalette[16] = {0, 0, 0x1f, 0x3e0, 0x7c00};
+struct EventMessageScreen *gEventMessageScreen;
 
-void func_ov014_0215a7ec(void) {}
+void NopEventMessageCallback(void) {}
 
-void *func_ov014_0215a71c(struct Unk0207d42cB **a0) {
-    struct Unk020ca3a8 *v1;
-    void *v2;
-    struct Unk020c9e1c *v3;
-    Vec3 *v4;
-    struct Unk020c9f38 *v5;
-    struct Unk020c90bc b0;
+void *CreateEventMessageView3d(struct Unk0207d42cB **heap) {
+    struct Unk020ca3a8 *modelResource;
+    void *view;
+    struct Unk020c9e1c *camera;
+    Vec3 *direction;
+    struct Unk020c9f38 *node;
+    struct Unk020c90bc sceneParams;
 
-    func_020c9304(a0);
-    v1 = func_020ca3a8(a0, func_020c74f0(a0, 0));
+    func_020c9304(heap);
+    modelResource = func_020ca3a8(heap, func_020c74f0(heap, 0));
     func_020ca2ec();
-    func_020c9154(&b0);
-    v2 = func_020c90bc(a0, &b0);
-    v3 = func_020ca604(v2);
-    v3->mUnk_3c.x = 0;
-    v3->mUnk_3c.y = 0x400;
-    v3->mUnk_3c.z = 0;
-    v3->mUnk_30.x = 0;
-    v3->mUnk_30.y = 0x3000;
-    v3->mUnk_30.z = 0x7000;
-    VEC_Subtract(&v3->mUnk_3c, &v3->mUnk_30, &v3->mUnk_48);
-    v4 = &v3->mUnk_48;
-    func_02006a20(v4, v4);
-    v5 = func_020ca5d4(v2, 0);
-    func_020ca4f4(v5, func_020caa6c(a0, 0x88, v1));
-    return v2;
+    func_020c9154(&sceneParams);
+    view = func_020c90bc(heap, &sceneParams);
+    camera = func_020ca604(view);
+    camera->mUnk_3c.x = 0;
+    camera->mUnk_3c.y = 0x400;
+    camera->mUnk_3c.z = 0;
+    camera->mUnk_30.x = 0;
+    camera->mUnk_30.y = 0x3000;
+    camera->mUnk_30.z = 0x7000;
+    VEC_Subtract(&camera->mUnk_3c, &camera->mUnk_30, &camera->mUnk_48);
+    direction = &camera->mUnk_48;
+    func_02006a20(direction, direction);
+    node = func_020ca5d4(view, 0);
+    func_020ca4f4(node, func_020caa6c(heap, 0x88, modelResource));
+    return view;
 }
 
-void func_ov014_0215a4c4(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    struct Unkov014_0215a4c4Z *v3;
-    s32 v5;
-    s32 v4;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
+void InitEventMessageScreen(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    struct EventMessageScreen *screen;
+    s32 column;
+    s32 row;
+    struct Unk020068b4Z heapParams;
+    struct Unk02005e08 displayParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov014_0215a7ec);
-    func_020c77e0(v1, 3);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 5;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0e = 8;
-    b20.mUnk_16 = 7;
-    b20.mUnk_18 = 0x10;
-    b20.mUnk_10 = 0x40;
-    v2 = func_0200562c(v1, &b20);
-    func_020055fc(&v2->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
-    func_020055a4(&v2->mUnk_2c, 1, 0, 0, 0, 0x18, 1);
-    v3 = func_020038a8(v1, 0x99c);
-    v3->mUnk_00 = -1;
-    v3->mUnk_04 = 0;
-    v3->mUnk_08 = func_020c7790("/event.bmg");
-    func_020cbc38(&v3->mUnk_0c, v3->mUnk_08);
-    func_020cce14(&v3->mUnk_38);
-    func_020ccd00(&v3->mUnk_38, &v3->mUnk_0c, 0x13f5, 1);
-    v3->mUnk_398 = func_020073e4(v1, 0x20, 0x18, 0);
-    data_ov014_0215a840 = v3;
-    func_020042d8(v2);
-    data_ov014_0215a840->mUnk_04 = func_ov014_0215a71c(v1);
-    GX_LoadBGPltt(data_ov014_0215a800, 0, 0x20);
-    for (v4 = 0; v4 < 0x18; v4++) {
-        for (v5 = 0; v5 < 0x20; v5++) {
-            data_ov014_0215a840->mUnk_39c[v4 * 0x20 + v5] = v4 * 0x20 + v5;
+    func_020066f0(3, NopEventMessageCallback);
+    func_020c77e0(heap, 3);
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 5;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_0e = 8;
+    displayParams.mUnk_16 = 7;
+    displayParams.mUnk_18 = 0x10;
+    displayParams.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &displayParams);
+    func_020055fc(&display->mUnk_2c, 2, 0, 0, 1, 5, 1, 0);
+    func_020055a4(&display->mUnk_2c, 1, 0, 0, 0, 0x18, 1);
+    screen = func_020038a8(heap, 0x99c);
+    screen->mSelectedChoice = -1;
+    screen->mView3d = NULL;
+    screen->mMessageFile = func_020c7790("/event.bmg");
+    func_020cbc38(&screen->mMessages, screen->mMessageFile);
+    func_020cce14(&screen->mWindowState);
+    func_020ccd00(&screen->mWindowState, &screen->mMessages, 0x13f5, 1);
+    screen->mTextChars = func_020073e4(heap, 0x20, 0x18, 0);
+    gEventMessageScreen = screen;
+    func_020042d8(display);
+    gEventMessageScreen->mView3d = CreateEventMessageView3d(heap);
+    GX_LoadBGPltt(gEventMessagePalette, 0, 0x20);
+    for (row = 0; row < 0x18; row++) {
+        for (column = 0; column < 0x20; column++) {
+            gEventMessageScreen->mScreenMap[row * 0x20 + column] = row * 0x20 + column;
         }
     }
-    func_0208022c(data_ov014_0215a840->mUnk_39c, 0x600);
-    GX_LoadBG2Scr(data_ov014_0215a840->mUnk_39c, 0, 0x600);
+    func_0208022c(gEventMessageScreen->mScreenMap, 0x600);
+    GX_LoadBG2Scr(gEventMessageScreen->mScreenMap, 0, 0x600);
     func_020058f0();
 }
 
-static inline void func_ov014_0215a1b8_inline2(void *a0, u32 a1) {
-    u16 *v1;
-    u32 v2;
+static inline void ZeroEventMessageHalfwords(void *dest, u32 size) {
+    u16 *halfword;
+    u32 offset;
 
-    v1 = a0;
-    for (v2 = 0; v2 < a1; v2 += 2) {
-        *v1++ = 0;
+    halfword = dest;
+    for (offset = 0; offset < size; offset += 2) {
+        *halfword++ = 0;
     }
 }
 
-static inline struct Unk020861a4Z func_ov014_0215a1b8_inline(void) {
-    struct Unk020861a4Z v1;
+static inline struct Unk020861a4Z MakeZeroTextSpec(void) {
+    struct Unk020861a4Z spec;
 
-    func_ov014_0215a1b8_inline2(&v1, sizeof(v1));
-    return v1;
+    ZeroEventMessageHalfwords(&spec, sizeof(spec));
+    return spec;
 }
 
-static inline void func_ov014_0215a1b8_inline3(void *a0, u32 a1) {
-    volatile u16 b0;
+static inline void ClearEventMessageChars(void *dest, u32 size) {
+    volatile u16 fill;
 
-    b0 = 0;
-    MIi_CpuClear16(b0, a0, a1);
+    fill = 0;
+    MIi_CpuClear16(fill, dest, size);
 }
 
-static inline void func_ov014_0215a1b8_inline4(struct Unk02086528 *a0, struct Unk02085e88 *a1, struct Unk020861a4Z a2,
-                                               struct Unk020861a4Z a3, s32 a4) {
-    func_02086004(a1, a0, a2, a3, 1, 1, func_020cbc18(&data_ov014_0215a840->mUnk_0c, a4),
-                  data_ov014_0215a840->mUnk_38.mUnk_14);
+static inline void DrawEventMessageChoice(struct Unk02086528 *chars, struct Unk02085e88 *font,
+                                          struct Unk020861a4Z specX, struct Unk020861a4Z specY, s32 messageId) {
+    func_02086004(font, chars, specX, specY, 1, 1, func_020cbc18(&gEventMessageScreen->mMessages, messageId),
+                  gEventMessageScreen->mWindowState.mUnk_14);
 }
 
-void func_ov014_0215a1b8(void) {
-    s32 v1;
-    u32 v2;
-    struct Unk02007344 *v4;
-    struct Unk020861a4Z b1;
-    struct Unk020861a4Z b2;
-    struct Unk020861a4Z b3;
-    struct Unk020861a4Z b4;
+void UpdateEventMessageScreen(void) {
+    s32 value;
+    u32 line;
+    struct Unk02007344 *textChars;
+    struct Unk020861a4Z specX;
+    struct Unk020861a4Z specY;
+    struct Unk020861a4Z choiceSpecX;
+    struct Unk020861a4Z choiceSpecY;
 
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
-        data_ov014_0215a840->mUnk_00++;
+        gEventMessageScreen->mSelectedChoice++;
     }
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-        data_ov014_0215a840->mUnk_00--;
+        gEventMessageScreen->mSelectedChoice--;
     }
-    func_020ca618(data_ov014_0215a840->mUnk_04);
+    func_020ca618(gEventMessageScreen->mView3d);
     if (gTouchState.mFlags & 2) {
-        func_020ccdc8(&data_ov014_0215a840->mUnk_38);
+        func_020ccdc8(&gEventMessageScreen->mWindowState);
     }
-    v1 = func_020cbf5c(&data_ov014_0215a840->mUnk_38);
-    if (data_ov014_0215a840->mUnk_38.mUnk_00 == 3) {
+    value = func_020cbf5c(&gEventMessageScreen->mWindowState);
+    if (gEventMessageScreen->mWindowState.mUnk_00 == 3) {
         if (gTouchState.mFlags & 1) {
-            data_ov014_0215a840->mUnk_38.mUnk_44 = 1;
+            gEventMessageScreen->mWindowState.mUnk_44 = 1;
         }
-    } else if (data_ov014_0215a840->mUnk_38.mUnk_00 == 4) {
-    } else if (data_ov014_0215a840->mUnk_38.mUnk_00 == 5) {
+    } else if (gEventMessageScreen->mWindowState.mUnk_00 == 4) {
+    } else if (gEventMessageScreen->mWindowState.mUnk_00 == 5) {
         if ((u16) (gKeyState.mDown & 1) != 0) {
-            data_ov014_0215a840->mUnk_38.mUnk_48 = data_ov014_0215a840->mUnk_00;
+            gEventMessageScreen->mWindowState.mUnk_48 = gEventMessageScreen->mSelectedChoice;
         }
-    } else if (data_ov014_0215a840->mUnk_38.mUnk_00 == 2) {
+    } else if (gEventMessageScreen->mWindowState.mUnk_00 == 2) {
         if ((u16) (gKeyState.mDown & 1) != 0) {
-            func_020ccc5c(&data_ov014_0215a840->mUnk_38);
+            func_020ccc5c(&gEventMessageScreen->mWindowState);
         }
     } else {
-        switch (data_ov014_0215a840->mUnk_38.mUnk_02) {
+        switch (gEventMessageScreen->mWindowState.mUnk_02) {
             case 2:
             case 3:
-                v4 = data_ov014_0215a840->mUnk_398;
-                func_ov014_0215a1b8_inline3(v4->mUnk_00.mUnk_00, v4->mUnk_10);
+                textChars = gEventMessageScreen->mTextChars;
+                ClearEventMessageChars(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
                 break;
         }
     }
-    if (v1 != 0) {
-        b1 = func_ov014_0215a1b8_inline();
-        b2 = func_ov014_0215a1b8_inline();
-        if (data_ov014_0215a840->mUnk_38.mUnk_08 & 1) {
-            b1.mUnk_00_0 = 0x40;
-            b1.mUnk_00_12 = 0;
+    if (value != 0) {
+        specX = MakeZeroTextSpec();
+        specY = MakeZeroTextSpec();
+        if (gEventMessageScreen->mWindowState.mUnk_08 & 1) {
+            specX.mUnk_00_0 = 0x40;
+            specX.mUnk_00_12 = 0;
         }
-        func_02086004(data_02159e5c, &data_ov014_0215a840->mUnk_398->mUnk_00, b1, *(struct Unk020861a4Z *) &b2, 1, 1,
-                      data_ov014_0215a840->mUnk_38.mUnk_5a, data_ov014_0215a840->mUnk_38.mUnk_14);
+        func_02086004(data_02159e5c, &gEventMessageScreen->mTextChars->mUnk_00, specX, *(struct Unk020861a4Z *) &specY,
+                      1, 1, gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
     }
-    if (data_ov014_0215a840->mUnk_38.mUnk_02 == 5) {
-        b3 = func_ov014_0215a1b8_inline();
-        b4 = func_ov014_0215a1b8_inline();
-        for (v2 = 0; v2 < 3; v2++) {
-            v1 = data_ov014_0215a840->mUnk_38.mUnk_4c[v2];
-            b4.mUnk_00_0 = 0x40 + v2 * 0xc;
-            if (v1 != -1) {
-                func_ov014_0215a1b8_inline4(&data_ov014_0215a840->mUnk_398->mUnk_00, data_02159e5c, b3, b4,
-                                            data_ov014_0215a840->mUnk_38.mUnk_4c[v2]);
+    if (gEventMessageScreen->mWindowState.mUnk_02 == 5) {
+        choiceSpecX = MakeZeroTextSpec();
+        choiceSpecY = MakeZeroTextSpec();
+        for (line = 0; line < 3; line++) {
+            value = gEventMessageScreen->mWindowState.mUnk_4c[line];
+            choiceSpecY.mUnk_00_0 = 0x40 + line * 0xc;
+            if (value != -1) {
+                DrawEventMessageChoice(&gEventMessageScreen->mTextChars->mUnk_00, data_02159e5c, choiceSpecX,
+                                       choiceSpecY, gEventMessageScreen->mWindowState.mUnk_4c[line]);
             }
         }
     }
 }
 
-void func_ov014_0215a170(void) {
-    struct Unk02007344 *v1;
+void UploadEventMessageText(void) {
+    struct Unk02007344 *textChars;
 
-    v1 = data_ov014_0215a840->mUnk_398;
-    func_0208022c(v1->mUnk_00.mUnk_00, v1->mUnk_10);
-    func_02007344(data_ov014_0215a840->mUnk_398, 0, 0);
+    textChars = gEventMessageScreen->mTextChars;
+    func_0208022c(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+    func_02007344(gEventMessageScreen->mTextChars, 0, 0);
 }
 
-s32 func_ov014_0215a0a0(void) {
-    s32 v1;
-    struct Unk02007344 *v2;
+s32 RunEventMessageScreen(void) {
+    BOOL running;
+    struct Unk02007344 *textChars;
 
-    v1 = 1;
-    func_ov014_0215a4c4();
+    running = TRUE;
+    InitEventMessageScreen();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov014_0215a1b8();
+        UpdateEventMessageScreen();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
-        v2 = data_ov014_0215a840->mUnk_398;
-        func_0208022c(v2->mUnk_00.mUnk_00, v2->mUnk_10);
-        func_02007344(data_ov014_0215a840->mUnk_398, 0, 0);
+        textChars = gEventMessageScreen->mTextChars;
+        func_0208022c(textChars->mUnk_00.mUnk_00, textChars->mUnk_10);
+        func_02007344(gEventMessageScreen->mTextChars, 0, 0);
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov014_0215a1b8, func_ov014_0215a170);
+    func_02003aa0(UpdateEventMessageScreen, UploadEventMessageText);
     func_020c92d8();
     func_02004270();
     func_02006894();
     func_020c7740();
-    data_ov014_0215a840 = 0;
+    gEventMessageScreen = NULL;
     return 0;
 }

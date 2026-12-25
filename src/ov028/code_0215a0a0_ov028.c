@@ -33,200 +33,203 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-u8 data_ov028_0215bf80[32] = "JoyTestBlockData";
-s16 data_ov028_0215bfa0;
-struct Unkov028_0215bfa8 *data_ov028_0215bfb0;
-struct Unkov028_0215bfb4P data_ov028_0215bfb4;
-struct Unkov028_0215bfa8 *data_ov028_0215bfa8;
-struct Unkov028_0215bfa8 *data_ov028_0215bfac;
-s32 data_ov028_0215bfa4;
-s64 data_ov028_0215bfb8;
+u8 gJoyTestBlockDataName[32] = "JoyTestBlockData";
+s16 gJoyTestState;
+struct Unkov028_0215bfa8 *gJoyTestSendData;
+struct JoyTestTransferPointer gJoyTestTransfer;
+struct Unkov028_0215bfa8 *gJoyTestRecvData;
+struct Unkov028_0215bfa8 *gJoyTestView3d;
+s32 gJoyTestStep;
+s64 gJoyTestDataRequestTick;
 
-s32 func_ov028_0215ad34(void) {
-    return func_ov028_0215b7f8() != 0;
+BOOL IsJoyTestWirelessStarted(void) {
+    return GetJoyTestWirelessState() != JOY_TEST_WIRELESS_STOPPED;
 }
 
-s32 func_ov028_0215ad10(void) {
-    return func_ov028_0215b7f8() == 0;
+BOOL IsJoyTestWirelessStopped(void) {
+    return GetJoyTestWirelessState() == JOY_TEST_WIRELESS_STOPPED;
 }
 
-s32 func_ov028_0215ac4c(void) {
-    s32 v1;
+s32 GetJoyTestStatus(void) {
+    s32 state;
 
-    if (func_ov028_0215b790() != 0) {
-        return 5;
+    if (HasJoyTestError() != 0) {
+        return JOY_TEST_STATUS_ERROR;
     }
-    v1 = func_ov028_0215b7f8();
-    switch (v1) {
-        case 0:
-            return 0;
-        case 1:
-            return 1;
-        case 2:
-            if (func_ov028_0215b7a4() != 0) {
-                return !data_ov028_0215bfb4.mUnk_00->mUnk_00 ? 2 : 4;
+    state = GetJoyTestWirelessState();
+    switch (state) {
+        case JOY_TEST_WIRELESS_STOPPED:
+            return JOY_TEST_STATUS_OFF;
+        case JOY_TEST_WIRELESS_IDLE:
+            return JOY_TEST_STATUS_IDLE;
+        case JOY_TEST_WIRELESS_PARENT:
+            if (IsJoyTestChildConnected() != 0) {
+                return !gJoyTestTransfer.mTransfer->mRequestState ? JOY_TEST_STATUS_READY : JOY_TEST_STATUS_REQUESTED;
             }
-            return 3;
-        case 3:
-            return 3;
+            return JOY_TEST_STATUS_WAITING;
+        case JOY_TEST_WIRELESS_BUSY:
+            return JOY_TEST_STATUS_WAITING;
         default:
-            return 5;
+            return JOY_TEST_STATUS_ERROR;
     }
 }
 
-s32 func_ov028_0215ac28(void) {
-    return func_ov028_0215b7f8() == 2;
+BOOL IsJoyTestParentRunning(void) {
+    return GetJoyTestWirelessState() == JOY_TEST_WIRELESS_PARENT;
 }
 
-s32 func_ov028_0215abac(void) {
-    struct Unkov028_0215bfb4 *v1;
-    s32 v2;
+BOOL TryRequestJoyTestBlock(void) {
+    struct JoyTestTransfer *transfer;
+    BOOL accepted;
 
-    if (func_ov028_0215b7a4() == 0) {
-        return 0;
+    if (IsJoyTestChildConnected() == 0) {
+        return FALSE;
     }
-    v1 = data_ov028_0215bfb4.mUnk_00;
-    if (v1->mUnk_00) {
-        return 0;
+    transfer = gJoyTestTransfer.mTransfer;
+    if (transfer->mRequestState) {
+        return FALSE;
     }
-    if (TryRequestBlockCount(v1->mUnk_106, (u32) func_ov028_0215a714) != 0) {
-        v2 = 0x1;
-        data_ov028_0215bfb4.mUnk_00->mUnk_00 = v2;
+    if (TryRequestBlockCount(transfer->mTargetBitmap, (u32) ReceiveJoyTestBlockReply) != 0) {
+// TRUE is also the request state while a request is out
+        accepted = TRUE;
+        gJoyTestTransfer.mTransfer->mRequestState = accepted;
     } else {
-        v2 = 0;
+        accepted = FALSE;
     }
-    return v2;
+    return accepted;
 }
 
-s32 func_ov028_0215ab98(void) {
-    return data_ov028_0215bfb4.mUnk_00->mUnk_108;
+BOOL IsJoyTestBlockSent(void) {
+    return gJoyTestTransfer.mTransfer->mSendDone;
 }
 
-s32 func_ov028_0215ab68(void) {
-    struct Unkov028_0215bfb4 *v1;
+BOOL IsJoyTestExchangeDone(void) {
+    struct JoyTestTransfer *transfer;
 
-    v1 = data_ov028_0215bfb4.mUnk_00;
-    if (v1->mUnk_108 == 1 && v1->mUnk_10c == 1) {
-        return 1;
+    transfer = gJoyTestTransfer.mTransfer;
+    if (transfer->mSendDone == TRUE && transfer->mRecvDone == TRUE) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_ov028_0215ab24(s32 a0, u8 *a1, s32 a2) {
-    if (func_ov028_0215b7f8() != 2) {
+void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size) {
+    if (GetJoyTestWirelessState() != JOY_TEST_WIRELESS_PARENT) {
         return;
     }
-    if (a1 == 0) {
+    if (data == NULL) {
         return;
     }
-    WBT_MpParentRecvHook(a1, a2, a0);
+    WBT_MpParentRecvHook(data, size, aid);
 }
 
-static inline void func_ov028_0215a8f8_inline(void) {
-    u16 v1;
+static inline void SendJoyTestPacket(void) {
+    u16 size;
 
-    v1 = WBT_MpParentSendHook(data_ov028_0215bfb4.mUnk_00->mUnk_38, 0x200);
-    func_ov028_0215b6dc(data_ov028_0215bfb4.mUnk_00->mUnk_38, v1);
+    size = WBT_MpParentSendHook(gJoyTestTransfer.mTransfer->mSendPacket, 0x200);
+    SendJoyTestData(gJoyTestTransfer.mTransfer->mSendPacket, size);
 }
 
-void func_ov028_0215a8f8(struct Unk020c1388Z *a0) {
-    s32 v1;
-    s32 v2;
+void ReceiveJoyTestWirelessEvent(struct Unk020c1388Z *event) {
+    s32 state;
+    s32 i;
 
-    v1 = func_ov028_0215b7f8();
-    switch (a0->mUnk_00) {
+    state = GetJoyTestWirelessState();
+    switch (event->mUnk_00) {
         case 8:
-            if (v1 != 2) {
+            if (state != JOY_TEST_WIRELESS_PARENT) {
                 return;
             }
-            WBT_InitParent(0x80, 0x20, (void (*)()) func_ov028_0215a714);
-            data_ov028_0215bfb4.mUnk_00->mUnk_106 = 2;
-            data_ov028_0215bfb4.mUnk_00->mUnk_108 = 0;
-            data_ov028_0215bfb4.mUnk_00->mUnk_10c = 0;
-            for (v2 = 0; v2 < 0x10; v2++) {
-                data_ov028_0215bfb4.mUnk_00->mUnk_3c[v2] = 0;
+            WBT_InitParent(0x80, 0x20, (void (*)()) ReceiveJoyTestBlockReply);
+            gJoyTestTransfer.mTransfer->mTargetBitmap = 2;
+            gJoyTestTransfer.mTransfer->mSendDone = FALSE;
+            gJoyTestTransfer.mTransfer->mRecvDone = FALSE;
+            for (i = 0; i < 0x10; i++) {
+                gJoyTestTransfer.mTransfer->mRecvBuffers[i] = NULL;
             }
-            data_ov028_0215bfb4.mUnk_00->mUnk_3c[1] = data_ov028_0215bfb4.mUnk_00->mUnk_11c;
-            WBT_RegisterBlock(&data_ov028_0215bfb4.mUnk_00->mUnk_04, 0x438, data_ov028_0215bf80,
-                              data_ov028_0215bfb4.mUnk_00->mUnk_114, data_ov028_0215bfb4.mUnk_00->mUnk_118, 0);
-            if (a0->mUnk_08 != 7) {
+            gJoyTestTransfer.mTransfer->mRecvBuffers[1] = gJoyTestTransfer.mTransfer->mRecvData;
+            WBT_RegisterBlock(&gJoyTestTransfer.mTransfer->mSendBlockInfo, 0x438, gJoyTestBlockDataName,
+                              gJoyTestTransfer.mTransfer->mSendData, gJoyTestTransfer.mTransfer->mSendSize, 0);
+            if (event->mUnk_08 != 7) {
                 return;
             }
-            func_ov028_0215a8f8_inline();
+            SendJoyTestPacket();
             return;
         case 0xc:
-            WBT_SetOwnAid(func_ov028_0215b7ec());
+            WBT_SetOwnAid(GetJoyTestAid());
             return;
         case 1:
             CancelRequestForAids(0xffff);
             WBT_End();
-            data_ov028_0215bfb4.mUnk_00->mUnk_00 = 0;
+            gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
         case 0xe:
-            if (a0->mUnk_04 != 0xa) {
+            if (event->mUnk_04 != 0xa) {
                 return;
             }
-            if (v1 != 2) {
+            if (state != JOY_TEST_WIRELESS_PARENT) {
                 return;
             }
-            func_ov028_0215a8f8_inline();
+            SendJoyTestPacket();
             return;
         case 0xf:
-            if (v1 != 2) {
+            if (state != JOY_TEST_WIRELESS_PARENT) {
                 return;
             }
-            func_ov028_0215a8f8_inline();
+            SendJoyTestPacket();
             return;
     }
 }
 
-void func_ov028_0215a714(struct Unkov007_0215c54c *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unkov028_0215bfb4 *v3;
-    struct Unkov028_0215bfb4 *v4;
-    struct Unkov028_0215a714B *v5;
+void ReceiveJoyTestBlockReply(struct Unkov007_0215c54c *message) {
+    s32 aid;
+    s32 command;
+    struct JoyTestTransfer *transfer;
+    struct JoyTestTransfer *dataTransfer;
+    struct JoyTestBlockInfo *info;
 
-    v1 = WBT_AidbitmapToAid(a0->mUnk_0a);
-    v2 = a0->mUnk_04;
-    switch (v2) {
+    aid = WBT_AidbitmapToAid(message->mUnk_0a);
+    command = message->mUnk_04;
+    switch (command) {
         case 8:
-            if (a0->mUnk_14 < 0x3e8) {
+            if (message->mUnk_14 < 0x3e8) {
                 return;
             }
-            data_ov028_0215bfb4.mUnk_00->mUnk_00 = 0;
-            data_ov028_0215bfb4.mUnk_00->mUnk_108 = 1;
+            gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
+            gJoyTestTransfer.mTransfer->mSendDone = TRUE;
             return;
         case 3:
-            if (a0->mUnk_08 != 0) {
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            v3 = data_ov028_0215bfb4.mUnk_00;
-            if (TryRequestBlockNode(v3->mUnk_106, 0, v3->mUnk_7c, (u32) func_ov028_0215a714) == 0) {
-                data_ov028_0215bfb4.mUnk_00->mUnk_00 = 0x2;
+            transfer = gJoyTestTransfer.mTransfer;
+            if (TryRequestBlockNode(transfer->mTargetBitmap, 0, transfer->mBlockInfos,
+                                    (u32) ReceiveJoyTestBlockReply) == 0) {
+                gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_REFUSED;
             }
             return;
         case 7:
-            if (a0->mUnk_08 != 0) {
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            v4 = data_ov028_0215bfb4.mUnk_00;
-            v5 = v4->mUnk_7c[v1];
-            if (TryRequestBlockData(v4->mUnk_106, v5->mUnk_00, v4->mUnk_3c, v5->mUnk_04, v4->mUnk_bc,
-                                    (u32) func_ov028_0215a714) == 0) {
-                data_ov028_0215bfb4.mUnk_00->mUnk_00 = 0x2;
+            dataTransfer = gJoyTestTransfer.mTransfer;
+            info = dataTransfer->mBlockInfos[aid];
+            if (TryRequestBlockData(dataTransfer->mTargetBitmap, info->mBlockId, dataTransfer->mRecvBuffers,
+                                    info->mBlockSize, dataTransfer->mPacketBitmaps,
+                                    (u32) ReceiveJoyTestBlockReply) == 0) {
+                gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_REFUSED;
                 return;
             }
-            data_ov028_0215bfb8 = OS_GetTick();
+            gJoyTestDataRequestTick = OS_GetTick();
             return;
         case 5:
-            if (a0->mUnk_08 != 0) {
+            if (message->mUnk_08 != 0) {
                 return;
             }
-            data_ov028_0215bfb4.mUnk_00->mUnk_00 = 0;
-            data_ov028_0215bfb4.mUnk_00->mUnk_10c = 1;
+            gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
+            gJoyTestTransfer.mTransfer->mRecvDone = TRUE;
             return;
         case 0x10:
-            data_ov028_0215bfb4.mUnk_00->mUnk_00 = 0;
+            gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
             return;
         case 0:
         case 1:
@@ -245,217 +248,217 @@ void func_ov028_0215a714(struct Unkov007_0215c54c *a0) {
     }
 }
 
-void func_ov028_0215a710(s32 a0) {}
+void NopJoyTest(s32 a0) {}
 
-void func_ov028_0215a528(void) {
-    void *v1;
-    void *v2;
-    struct Unk0200562c *v3;
-    struct Unkov028_0215bfa8 *v4;
-    void *v5;
-    struct Unk020c9e1c *v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    Vec3 *v9;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
-    struct Unk020c90bc b60;
+void InitJoyTest(void) {
+    void *heap;
+    void *recvData;
+    struct Unk0200562c *display;
+    struct Unkov028_0215bfa8 *viewSlot;
+    void *view;
+    struct Unk020c9e1c *camera;
+    Vec3 *target;
+    Vec3 *position;
+    Vec3 *direction;
+    struct Unk020068b4Z heapParams;
+    struct Unk02005e08 displayParams;
+    struct Unk020c90bc viewParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(1, func_02006890);
     func_020066f0(2, func_020067c8);
     func_020066f0(3, func_02006724);
-    data_ov028_0215bfb0 = func_020038a8(v1, 0x74f8);
-    v2 = func_020038a8(v1, 0x74f8);
-    data_ov028_0215bfa8 = v2;
-    func_ov028_0215ae88(v1, v2, 0x74f8);
-    func_020e5830(*(&data_ov028_0215bfb0), 0);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0e = 8;
-    b20.mUnk_16 = 7;
-    b20.mUnk_18 = 0x10;
-    b20.mUnk_10 = 0x40;
-    v3 = func_0200562c(v1, &b20);
-    func_020055fc(&v3->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    v4 = func_020038a8(v1, 4);
-    v4->mUnk_00 = 0;
-    *(&data_ov028_0215bfac) = v4;
-    func_020042d8(v3);
-    func_020c9304(v1);
+    gJoyTestSendData = func_020038a8(heap, JOY_TEST_DATA_SIZE);
+    recvData = func_020038a8(heap, JOY_TEST_DATA_SIZE);
+    gJoyTestRecvData = recvData;
+    InitJoyTestTransfer(heap, recvData, JOY_TEST_DATA_SIZE);
+    func_020e5830(*(&gJoyTestSendData), 0);
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 1;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_0e = 8;
+    displayParams.mUnk_16 = 7;
+    displayParams.mUnk_18 = 0x10;
+    displayParams.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &displayParams);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    viewSlot = func_020038a8(heap, 4);
+    viewSlot->mUnk_00 = NULL;
+    *(&gJoyTestView3d) = viewSlot;
+    func_020042d8(display);
+    func_020c9304(heap);
     func_020ca2ec();
-    func_020c9154(&b60);
-    v5 = func_020c90bc(v1, &b60);
-    v6 = func_020ca604(v5);
-    v7 = &v6->mUnk_3c;
-    v6->mUnk_3c.x = 0;
-    v7->y = 0x400;
-    v7->z = 0;
-    v6->mUnk_30.x = 0;
-    v8 = &v6->mUnk_30;
-    v8->y = 0x3000;
-    v8->z = 0x7000;
-    VEC_Subtract(v7, v8, &v6->mUnk_48);
-    v9 = &v6->mUnk_48;
-    func_02006a20(v9, v9);
-    data_ov028_0215bfac->mUnk_00 = v5;
+    func_020c9154(&viewParams);
+    view = func_020c90bc(heap, &viewParams);
+    camera = func_020ca604(view);
+    target = &camera->mUnk_3c;
+    camera->mUnk_3c.x = 0;
+    target->y = 0x400;
+    target->z = 0;
+    camera->mUnk_30.x = 0;
+    position = &camera->mUnk_30;
+    position->y = 0x3000;
+    position->z = 0x7000;
+    VEC_Subtract(target, position, &camera->mUnk_48);
+    direction = &camera->mUnk_48;
+    func_02006a20(direction, direction);
+    gJoyTestView3d->mUnk_00 = view;
     func_020058f0();
 }
 
-void func_ov028_0215a4f8(void) {
-    func_020ca618(data_ov028_0215bfac->mUnk_00);
-    func_ov028_0215a0a0();
-    func_ov028_0215ad58();
+void UpdateJoyTestScreen(void) {
+    func_020ca618(gJoyTestView3d->mUnk_00);
+    UpdateJoyTestState();
+    UpdateJoyTestTransfer();
 }
 
-void func_ov028_0215a4f4(void) {}
+void NopJoyTestUpload(void) {}
 
-s32 func_ov028_0215a428(void) {
-    s32 v1;
+s32 RunJoyTest(void) {
+    BOOL running;
 
-    v1 = 1;
-    func_ov028_0215a528();
+    running = TRUE;
+    InitJoyTest();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618(data_ov028_0215bfac->mUnk_00);
-        func_ov028_0215a0a0();
-        func_ov028_0215ad58();
+        func_020ca618(gJoyTestView3d->mUnk_00);
+        UpdateJoyTestState();
+        UpdateJoyTestTransfer();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov028_0215a4f8, func_ov028_0215a4f4);
-    func_ov028_0215ae44();
+    func_02003aa0(UpdateJoyTestScreen, NopJoyTestUpload);
+    ReleaseJoyTestTransfer();
     func_020c92d8();
     func_02004270();
     func_02006894();
-    data_ov028_0215bfac = 0;
+    gJoyTestView3d = NULL;
     return 0;
 }
 
-void func_ov028_0215a380(s32 a0) {
-    data_ov028_0215bfa0 = a0;
-    switch (a0) {
-        case 0:
-            func_ov028_0215bb5c();
+void SetJoyTestState(s32 state) {
+    gJoyTestState = state;
+    switch (state) {
+        case JOY_TEST_STATE_OFF:
+            StopJoyTestWireless();
             return;
-        case 1:
-            func_ov028_0215bbac();
+        case JOY_TEST_STATE_ON:
+            StartJoyTestWireless();
             return;
-        case 2:
-            func_ov028_0215ad8c();
+        case JOY_TEST_STATE_CANCELED:
+            ResetJoyTestTransfer();
             return;
-        case 3:
-            func_ov028_0215ae28(data_ov028_0215bfb0, 0x74f8);
-            data_ov028_0215bfa4 = 0;
+        case JOY_TEST_STATE_EXCHANGE:
+            SetJoyTestSendData(gJoyTestSendData, JOY_TEST_DATA_SIZE);
+            gJoyTestStep = JOY_TEST_STEP_START;
             return;
-        case 4:
-            func_ov028_0215ad8c();
+        case JOY_TEST_STATE_DONE:
+            ResetJoyTestTransfer();
             return;
         default:
             return;
     }
 }
 
-static inline s32 func_ov028_0215a0a0_inline(void) {
-    if (func_ov028_0215ac4c() == 5) {
-        switch (func_ov028_0215b77c()) {
+static inline BOOL ShouldResetJoyTest(void) {
+    if (GetJoyTestStatus() == JOY_TEST_STATUS_ERROR) {
+        switch (GetJoyTestErrorCode()) {
             case 0x14:
-                return 1;
+                return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-void func_ov028_0215a240(void) {
-    s32 v1;
+void UpdateJoyTestExchange(void) {
+    s32 step;
 
-    v1 = data_ov028_0215bfa4;
-    switch (v1) {
-        case 0:
-            if (func_ov028_0215add8() != 0) {
-                data_ov028_0215bfa4 = 1;
+    step = gJoyTestStep;
+    switch (step) {
+        case JOY_TEST_STEP_START:
+            if (StartJoyTestTransfer() != 0) {
+                gJoyTestStep = JOY_TEST_STEP_REQUEST;
             }
             break;
-        case 1:
-            if (func_ov028_0215ac28() != 0 && func_ov028_0215ab98() != 0 && func_ov028_0215abac() != 0) {
-                data_ov028_0215bfa4 = 2;
+        case JOY_TEST_STEP_REQUEST:
+            if (IsJoyTestParentRunning() != 0 && IsJoyTestBlockSent() != 0 && TryRequestJoyTestBlock() != 0) {
+                gJoyTestStep = JOY_TEST_STEP_RECEIVE;
             }
             break;
-        case 2:
-            if (func_ov028_0215ab68() != 0) {
-                data_ov028_0215bfa4 = 3;
+        case JOY_TEST_STEP_RECEIVE:
+            if (IsJoyTestExchangeDone() != 0) {
+                gJoyTestStep = JOY_TEST_STEP_DONE;
             }
             break;
-        case 3:
-            if (func_ov028_0215ac4c() == 5) {
-                func_ov028_0215b77c();
+        case JOY_TEST_STEP_DONE:
+            if (GetJoyTestStatus() == JOY_TEST_STATUS_ERROR) {
+                GetJoyTestErrorCode();
             }
-            func_ov028_0215a380(4);
+            SetJoyTestState(JOY_TEST_STATE_DONE);
             break;
     }
-    if (data_ov028_0215bfa4 == 3) {
+    if (gJoyTestStep == JOY_TEST_STEP_DONE) {
         return;
     }
     if ((u16) (gKeyState.mPressed & 2) != 0) {
-        func_ov028_0215a380(2);
+        SetJoyTestState(JOY_TEST_STATE_CANCELED);
         return;
     }
-    if (func_ov028_0215a0a0_inline() == 0) {
+    if (ShouldResetJoyTest() == 0) {
         return;
     }
-    func_ov028_0215ad8c();
-    data_ov028_0215bfa4 = 0;
+    ResetJoyTestTransfer();
+    gJoyTestStep = JOY_TEST_STEP_START;
 }
 
-void func_ov028_0215a0a0(void) {
-    switch (data_ov028_0215bfa0) {
-        case 0:
-            if (func_ov028_0215ad10() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
-                func_ov028_0215a380(1);
+void UpdateJoyTestState(void) {
+    switch (gJoyTestState) {
+        case JOY_TEST_STATE_OFF:
+            if (IsJoyTestWirelessStopped() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+                SetJoyTestState(JOY_TEST_STATE_ON);
             }
             break;
-        case 1:
-            if (func_ov028_0215ad34() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
-                func_ov028_0215a380(3);
+        case JOY_TEST_STATE_ON:
+            if (IsJoyTestWirelessStarted() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+                SetJoyTestState(JOY_TEST_STATE_EXCHANGE);
             }
             break;
-        case 3:
-            func_ov028_0215a240();
+        case JOY_TEST_STATE_EXCHANGE:
+            UpdateJoyTestExchange();
             break;
-        case 4:
-            if (func_ov028_0215ac4c() == 1) {
+        case JOY_TEST_STATE_DONE:
+            if (GetJoyTestStatus() == JOY_TEST_STATUS_IDLE) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
-                    func_ov028_0215a380(0);
+                    SetJoyTestState(JOY_TEST_STATE_OFF);
                 }
-            } else if (func_ov028_0215a0a0_inline() != 0) {
-                func_ov028_0215ad8c();
+            } else if (ShouldResetJoyTest() != 0) {
+                ResetJoyTestTransfer();
             }
             break;
-        case 2:
-            if (func_ov028_0215ac4c() == 1) {
+        case JOY_TEST_STATE_CANCELED:
+            if (GetJoyTestStatus() == JOY_TEST_STATUS_IDLE) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
-                    func_ov028_0215a380(0);
+                    SetJoyTestState(JOY_TEST_STATE_OFF);
                 }
-            } else if (func_ov028_0215a0a0_inline() != 0) {
-                func_ov028_0215ad8c();
+            } else if (ShouldResetJoyTest() != 0) {
+                ResetJoyTestTransfer();
             }
             break;
     }
     if ((u16) (gKeyState.mPressed & 8) != 0) {
-        data_ov028_0215bfa0 = 2;
-        func_ov028_0215ad8c();
+        gJoyTestState = JOY_TEST_STATE_CANCELED;
+        ResetJoyTestTransfer();
     }
-    func_ov028_0215a710(3);
+    NopJoyTest(3);
 }

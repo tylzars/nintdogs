@@ -2,29 +2,35 @@
 
 #include "types.h"
 
+// tiles of the grid on the screen map; the number tiles count up from the zero tile
+#define GRID_TILE_BLANK 0
+#define GRID_TILE_EMPTY 1
+#define GRID_TILE_FILLED 2
+#define GRID_TILE_NUMBER 8
+#define GRID_SIZE_MAX 0x10
 struct Unk0207d42cB;
 
-struct Unkov016_0215b260B;
+struct GridEditor;
 
-struct Unkov016_0215b260B {
-    /* 000 */ struct Unk0207d42cB **mUnk_00;
-    /* 004 */ u16 mUnk_04[0x600];
-    /* c04 */ u8 mUnk_c04[16][16];
-    /* d04 */ s32 mUnk_d04;
-    /* d08 */ s32 mUnk_d08;
-    /* d0c */ u8 mUnk_d0c[8][16];
-    /* d8c */ u8 mUnk_d8c[16][8];
-    /* e0c */ s32 mUnk_e0c;
+struct GridEditor {
+    /* 000 */ struct Unk0207d42cB **mHeap;
+    /* 004 */ u16 mScreenMap[0x600];
+    /* c04 */ u8 mCells[16][16];
+    /* d04 */ s32 mWidth;
+    /* d08 */ s32 mHeight;
+    /* d0c */ u8 mColumnRunCounts[8][16];
+    /* d8c */ u8 mRowRunCounts[16][8];
+    /* e0c */ BOOL mDragFill;
 };
 
-extern const u16 data_ov016_0215ae44[];
-extern const u8 data_ov016_0215ae5c[];
-extern struct Unkov016_0215b260B *data_ov016_0215b260;
+extern const u16 gGridEditorPalette[];
+extern const u8 gGridEditorChars[];
+extern struct GridEditor *gGridEditor;
 
-void func_ov016_0215a0a0(void);
-void func_ov016_0215a428(void);
-void func_ov016_0215a4f0(void);
-s32 func_ov016_0215a6a8(void);
-void func_ov016_0215a760(void);
-void func_ov016_0215a7a4(void);
-void func_ov016_0215ac04(void);
+void RefreshGridRunCounts(void);
+void ClearGridCells(void);
+void InitGridEditorMap(void);
+s32 RunGridEditor(void);
+void UploadGridEditorMap(void);
+void UpdateGridEditor(void);
+void InitGridEditor(void);

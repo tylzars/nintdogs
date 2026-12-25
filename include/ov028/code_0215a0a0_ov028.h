@@ -4,85 +4,108 @@
 #include "code_020649cc.h"
 #include "code_0206dc00.h"
 
+// states of the test screen
+#define JOY_TEST_STATE_OFF 0
+#define JOY_TEST_STATE_ON 1
+#define JOY_TEST_STATE_CANCELED 2
+#define JOY_TEST_STATE_EXCHANGE 3
+#define JOY_TEST_STATE_DONE 4
+// steps of the exchange state
+#define JOY_TEST_STEP_START 0
+#define JOY_TEST_STEP_REQUEST 1
+#define JOY_TEST_STEP_RECEIVE 2
+#define JOY_TEST_STEP_DONE 3
+// states of the block request
+#define JOY_TEST_REQUEST_NONE 0
+// connection status the test screen reads
+#define JOY_TEST_STATUS_OFF 0
+#define JOY_TEST_STATUS_IDLE 1
+#define JOY_TEST_STATUS_READY 2
+#define JOY_TEST_STATUS_WAITING 3
+#define JOY_TEST_STATUS_REQUESTED 4
+#define JOY_TEST_STATUS_ERROR 5
+#define JOY_TEST_DATA_SIZE 0x74f8
+// request state after a follow-up request was refused; 1 (TRUE) means a request is out
+#define JOY_TEST_REQUEST_REFUSED 2
 struct Unk020c1388Z;
 struct Unkov007_0215c54c;
-struct Unkov028_0215a714B;
+struct JoyTestBlockInfo;
 struct Unkov028_0215bfa8;
-struct Unkov028_0215bfb4;
-struct Unkov028_0215bfb4P;
-struct Unkov028_0215c030;
+struct JoyTestTransfer;
+struct JoyTestTransferPointer;
+struct JoyTestWireless;
 
-struct Unkov028_0215a714B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct JoyTestBlockInfo {
+    /* 0 */ s32 mBlockId;
+    /* 4 */ s32 mBlockSize;
 };
 
-struct Unkov028_0215bfb4P {
-    /* 0 */ struct Unkov028_0215bfb4 *mUnk_00;
+struct JoyTestTransferPointer {
+    /* 0 */ struct JoyTestTransfer *mTransfer;
 };
 
-struct Unkov028_0215bfb4 {
-    /* 000 */ s32 mUnk_00;
-    /* 004 */ WBTBlockInfoList mUnk_04;
-    /* 038 */ u8 *mUnk_38;
-    /* 03c */ void *mUnk_3c[16];
-    /* 07c */ struct Unkov028_0215a714B *mUnk_7c[16];
-    /* 0bc */ void *mUnk_bc[16];
+struct JoyTestTransfer {
+    /* 000 */ s32 mRequestState;
+    /* 004 */ WBTBlockInfoList mSendBlockInfo;
+    /* 038 */ u8 *mSendPacket;
+    /* 03c */ void *mRecvBuffers[16];
+    /* 07c */ struct JoyTestBlockInfo *mBlockInfos[16];
+    /* 0bc */ void *mPacketBitmaps[16];
     /* 0fc */ u8 pad_fc[0xa];
-    /* 106 */ u16 mUnk_106;
-    /* 108 */ s32 mUnk_108;
-    /* 10c */ s32 mUnk_10c;
-    /* 110 */ s32 mUnk_110;
-    /* 114 */ struct Unkov028_0215bfa8 *mUnk_114;
-    /* 118 */ s32 mUnk_118;
-    /* 11c */ void *mUnk_11c;
+    /* 106 */ u16 mTargetBitmap;
+    /* 108 */ BOOL mSendDone;
+    /* 10c */ BOOL mRecvDone;
+    /* 110 */ s32 mRecvSize;
+    /* 114 */ struct Unkov028_0215bfa8 *mSendData;
+    /* 118 */ s32 mSendSize;
+    /* 11c */ void *mRecvData;
 };
 
-struct Unkov028_0215c030 {
-    /* 00 */ ParentParameter *mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void *mUnk_10;
-    /* 14 */ void (*mUnk_14)();
-    /* 18 */ void (*mUnk_18)();
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ u16 mUnk_24;
+struct JoyTestWireless {
+    /* 00 */ ParentParameter *mParentParam;
+    /* 04 */ s32 mSendBufferSize;
+    /* 08 */ void *mSendBuffer;
+    /* 0c */ s32 mRecvBufferSize;
+    /* 10 */ void *mRecvBuffer;
+    /* 14 */ void (*mReceiveCallback)();
+    /* 18 */ void (*mEventCallback)();
+    /* 1c */ s32 mState;
+    /* 20 */ s32 mTargetState;
+    /* 24 */ u16 mErrorCode;
     /* 26 */ u16 mUnk_26;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s16 mUnk_2c;
+    /* 28 */ BOOL mHasError;
+    /* 2c */ s16 mResetPending;
     /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ s32 mUnk_30;
+    /* 30 */ BOOL mSendReady;
     /* 34 */ s32 pad_34[1];
-    /* 38 */ u16 mUnk_38;
-    /* 3a */ u16 mUnk_3a;
+    /* 38 */ u16 mBestChannel;
+    /* 3a */ u16 mBestBusyRatio;
 };
 
-extern u8 data_ov028_0215bf80[];
-extern s16 data_ov028_0215bfa0;
-extern s32 data_ov028_0215bfa4;
-extern struct Unkov028_0215bfa8 *data_ov028_0215bfa8;
-extern struct Unkov028_0215bfa8 *data_ov028_0215bfac;
-extern struct Unkov028_0215bfa8 *data_ov028_0215bfb0;
-extern struct Unkov028_0215bfb4P data_ov028_0215bfb4;
-extern s64 data_ov028_0215bfb8;
+extern u8 gJoyTestBlockDataName[];
+extern s16 gJoyTestState;
+extern s32 gJoyTestStep;
+extern struct Unkov028_0215bfa8 *gJoyTestRecvData;
+extern struct Unkov028_0215bfa8 *gJoyTestView3d;
+extern struct Unkov028_0215bfa8 *gJoyTestSendData;
+extern struct JoyTestTransferPointer gJoyTestTransfer;
+extern s64 gJoyTestDataRequestTick;
 
-void func_ov028_0215a0a0(void);
-void func_ov028_0215a240(void);
-void func_ov028_0215a380(s32 a0);
-s32 func_ov028_0215a428(void);
-void func_ov028_0215a4f4(void);
-void func_ov028_0215a4f8(void);
-void func_ov028_0215a528(void);
-void func_ov028_0215a710(s32 a0);
-void func_ov028_0215a714(struct Unkov007_0215c54c *a0);
-void func_ov028_0215a8f8(struct Unk020c1388Z *a0);
-void func_ov028_0215ab24(s32 a0, u8 *a1, s32 a2);
-s32 func_ov028_0215ab68(void);
-s32 func_ov028_0215ab98(void);
-s32 func_ov028_0215abac(void);
-s32 func_ov028_0215ac28(void);
-s32 func_ov028_0215ac4c(void);
-s32 func_ov028_0215ad10(void);
-s32 func_ov028_0215ad34(void);
+void UpdateJoyTestState(void);
+void UpdateJoyTestExchange(void);
+void SetJoyTestState(s32 state);
+s32 RunJoyTest(void);
+void NopJoyTestUpload(void);
+void UpdateJoyTestScreen(void);
+void InitJoyTest(void);
+void NopJoyTest(s32 a0);
+void ReceiveJoyTestBlockReply(struct Unkov007_0215c54c *message);
+void ReceiveJoyTestWirelessEvent(struct Unk020c1388Z *event);
+void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size);
+BOOL IsJoyTestExchangeDone(void);
+BOOL IsJoyTestBlockSent(void);
+BOOL TryRequestJoyTestBlock(void);
+BOOL IsJoyTestParentRunning(void);
+s32 GetJoyTestStatus(void);
+BOOL IsJoyTestWirelessStopped(void);
+BOOL IsJoyTestWirelessStarted(void);

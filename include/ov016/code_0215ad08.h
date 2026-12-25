@@ -5,5 +5,5 @@
 struct Unk0200562c;
 struct Unk0207d42cB;
 
-struct Unk0200562c *func_ov016_0215ad08(struct Unk0207d42cB **a0);
-void func_ov016_0215ae40(void);
+struct Unk0200562c *CreateGridEditorDisplay(struct Unk0207d42cB **heap);
+void NopGridEditorCallback(void);

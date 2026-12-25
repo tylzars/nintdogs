@@ -6,25 +6,25 @@ struct Unk0200562c;
 struct Unk0207d42cB;
 struct Console;
 struct Unk02006cb4;
-struct Unkov029_0215a388Z;
+struct CompeKind5Screen;
 
-struct Unkov029_0215a388Z {
+struct CompeKind5Screen {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
-    /* 14 */ struct Console *mUnk_14;
-    /* 18 */ struct Unk02006cb4 *mUnk_18;
-    /* 1c */ struct Unk02006cb4 *mUnk_1c;
+    /* 14 */ struct Console *mConsole;
+    /* 18 */ struct Unk02006cb4 *mMainOam;
+    /* 1c */ struct Unk02006cb4 *mSubOam;
 };
 
-extern struct Unkov029_0215a388Z *data_ov029_0215a540;
+extern struct CompeKind5Screen *gCompeKind5Screen;
 
-s32 func_ov029_0215a0a0(void);
-void func_ov029_0215a1e4(void);
-void func_ov029_0215a248(void);
-void func_ov029_0215a2c4(void);
-void func_ov029_0215a388(void *a0, s32 a1);
-struct Unk0200562c *func_ov029_0215a444(struct Unk0207d42cB **a0);
-void func_ov029_0215a534(void);
+s32 RunCompeKind5Screen(void);
+void UploadCompeKind5Screen(void);
+void UpdateCompeKind5Screen(void);
+void InitCompeKind5Screen(void);
+void CreateCompeKind5Screen(void *heap, s32 archiveIndex);
+struct Unk0200562c *CreateCompeKind5Display(struct Unk0207d42cB **heap);
+void NopCompeKind5Callback(void);

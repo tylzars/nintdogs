@@ -19,130 +19,130 @@
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 
-s16 data_ov024_0215a400;
-void **data_ov024_0215a404;
+s16 gScanFoundTimer;
+void **gScanScreenView3d;
 
-void func_ov024_0215a258(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    void **v3;
-    void *v4;
-    struct Unk020c9e1c *v5;
-    Vec3 *v6;
-    Vec3 *v7;
-    Vec3 *v8;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
-    struct Unk020c90bc b60;
+void InitScanScreen(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    void **viewSlot;
+    void *view;
+    struct Unk020c9e1c *camera;
+    Vec3 *target;
+    Vec3 *position;
+    Vec3 *direction;
+    struct Unk020068b4Z heapParams;
+    struct Unk02005e08 displayParams;
+    struct Unk020c90bc viewParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(1, func_02006890);
     func_020066f0(2, func_020067c8);
     func_020066f0(3, func_02006724);
     func_020c0e24();
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0e = 8;
-    b20.mUnk_16 = 7;
-    b20.mUnk_18 = 0x10;
-    b20.mUnk_10 = 0x40;
-    v2 = func_0200562c(v1, &b20);
-    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    v3 = func_020038a8(v1, 4);
-    *v3 = 0;
-    data_ov024_0215a404 = v3;
-    func_020042d8(v2);
-    func_020c9304(v1);
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 1;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_0e = 8;
+    displayParams.mUnk_16 = 7;
+    displayParams.mUnk_18 = 0x10;
+    displayParams.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &displayParams);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    viewSlot = func_020038a8(heap, 4);
+    *viewSlot = NULL;
+    gScanScreenView3d = viewSlot;
+    func_020042d8(display);
+    func_020c9304(heap);
     func_020ca2ec();
-    func_020c9154(&b60);
-    v4 = func_020c90bc(v1, &b60);
-    v5 = func_020ca604(v4);
-    v6 = &v5->mUnk_3c;
-    v5->mUnk_3c.x = 0;
-    v6->y = 0x400;
-    v6->z = 0;
-    v5->mUnk_30.x = 0;
-    v7 = &v5->mUnk_30;
-    v7->y = 0x3000;
-    v7->z = 0x7000;
-    VEC_Subtract(v6, v7, &v5->mUnk_48);
-    v8 = &v5->mUnk_48;
-    func_02006a20(v8, v8);
-    *data_ov024_0215a404 = v4;
+    func_020c9154(&viewParams);
+    view = func_020c90bc(heap, &viewParams);
+    camera = func_020ca604(view);
+    target = &camera->mUnk_3c;
+    camera->mUnk_3c.x = 0;
+    target->y = 0x400;
+    target->z = 0;
+    camera->mUnk_30.x = 0;
+    position = &camera->mUnk_30;
+    position->y = 0x3000;
+    position->z = 0x7000;
+    VEC_Subtract(target, position, &camera->mUnk_48);
+    direction = &camera->mUnk_48;
+    func_02006a20(direction, direction);
+    *gScanScreenView3d = view;
     func_020058f0();
 }
 
-void func_ov024_0215a1c4(void) {
-    s32 v1;
-    s16 *v2;
-    s32 v3;
+void UpdateScanScreen(void) {
+    s32 pressed;
+    s16 *timer;
+    s32 frames;
 
-    func_020ca618(*data_ov024_0215a404);
-    v1 = gKeyState.mPressed;
-    if ((u16) (v1 & 1) != 0) {
+    func_020ca618(*gScanScreenView3d);
+    pressed = gKeyState.mPressed;
+    if ((u16) (pressed & 1) != 0) {
         func_020c0b00();
-    } else if ((u16) (v1 & 2) != 0) {
+    } else if ((u16) (pressed & 2) != 0) {
         func_020c0aec();
     }
     func_020c0898();
     if (func_020c0e08() != 0) {
-        data_ov024_0215a400 = 0x12c;
+        gScanFoundTimer = SCAN_FOUND_FRAMES;
     }
-    v2 = &data_ov024_0215a400;
-    v3 = *v2;
-    if (v3 > 0) {
-        *v2 = v3 - 1;
+    timer = &gScanFoundTimer;
+    frames = *timer;
+    if (frames > 0) {
+        *timer = frames - 1;
     }
-    func_020c089c(v2);
+    func_020c089c(timer);
 }
 
-void func_ov024_0215a1c0(void) {}
+void NopScanScreenUpload(void) {}
 
-s32 func_ov024_0215a0a0(void) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+s32 RunScanScreen(void) {
+    BOOL running;
+    s32 pressed;
+    s32 timer;
 
-    v1 = 1;
-    func_ov024_0215a258();
+    running = TRUE;
+    InitScanScreen();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618(*data_ov024_0215a404);
-        v2 = gKeyState.mPressed;
-        if ((u16) (v2 & 1) != 0) {
+        func_020ca618(*gScanScreenView3d);
+        pressed = gKeyState.mPressed;
+        if ((u16) (pressed & 1) != 0) {
             func_020c0b00();
-        } else if ((u16) (v2 & 2) != 0) {
+        } else if ((u16) (pressed & 2) != 0) {
             func_020c0aec();
         }
         func_020c0898();
         if (func_020c0e08() != 0) {
-            data_ov024_0215a400 = 0x12c;
+            gScanFoundTimer = SCAN_FOUND_FRAMES;
         }
-        v3 = data_ov024_0215a400;
-        if (v3 > 0) {
-            v3--;
-            data_ov024_0215a400 = v3;
+        timer = gScanFoundTimer;
+        if (timer > 0) {
+            timer--;
+            gScanFoundTimer = timer;
         }
-        func_020c089c(v3);
+        func_020c089c(timer);
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov024_0215a1c4, func_ov024_0215a1c0);
+    func_02003aa0(UpdateScanScreen, NopScanScreenUpload);
     func_020c92d8();
     func_02004270();
     func_02006894();
-    data_ov024_0215a404 = 0;
+    gScanScreenView3d = NULL;
     return 0;
 }

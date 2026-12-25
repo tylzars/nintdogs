@@ -6,6 +6,11 @@
 #include "file_archive_access.h"
 #include "ov028/code_0215a0a0_ov028.h"
 
+// states of the wireless connection, also used for the state to reach
+#define JOY_TEST_WIRELESS_STOPPED 0
+#define JOY_TEST_WIRELESS_IDLE 1
+#define JOY_TEST_WIRELESS_PARENT 2
+#define JOY_TEST_WIRELESS_BUSY 3
 struct Unk020bd758;
 struct Unk020bd9bc;
 struct Unk020bd8fc;
@@ -15,83 +20,84 @@ struct Unk020bfe18;
 struct Unk020c0278;
 struct Unk020c02d0;
 struct Unkov028_0215bfa8;
-struct Unkov028_0215bfb4;
-struct Unkov028_0215c030;
+struct JoyTestTransfer;
+struct JoyTestWireless;
 
-extern const ParentParameter data_ov028_0215bf24;
-extern UserGameInfo data_ov028_0215bfc0;
-extern struct Unkov028_0215c030 *data_ov028_0215c030;
+extern const ParentParameter gJoyTestParentParam;
+extern UserGameInfo gJoyTestGameInfo;
+extern struct JoyTestWireless *gJoyTestWireless;
 
-void func_ov028_0215ad58(void);
-void func_ov028_0215ad8c(void);
-s32 func_ov028_0215add8(void);
-void func_ov028_0215ae28(struct Unkov028_0215bfa8 *a0, s32 a1);
-void *func_ov028_0215ae44(void);
-void func_ov028_0215ae88(s32 *a0, void *a1, s32 a2);
-void func_ov028_0215af9c(void);
-void func_ov028_0215afa0(struct Unk020bd758 *a0);
-void func_ov028_0215b088(s32 a0);
-void func_ov028_0215b0cc(struct Unk020bd8fc *a0);
-void func_ov028_0215b180(struct Unk020be218 *a0);
-void func_ov028_0215b2f4(struct Unk020bfbe8 *a0);
-void func_ov028_0215b32c(struct Unk020bd9bc *a0);
-void func_ov028_0215b4b4(struct Unk020bfe18 *a0);
-void func_ov028_0215b650(void);
-void func_ov028_0215b654(struct Unk020c0278 *a0);
-void func_ov028_0215b684(struct Unk020c02d0 *a0);
-void func_ov028_0215b6b4(void (*a0)());
-void *func_ov028_0215b6c8(void (*a0)());
-void func_ov028_0215b6dc(void *a0, u16 a1);
-s32 func_ov028_0215b77c(void);
-s32 func_ov028_0215b790(void);
-s32 func_ov028_0215b7a4(void);
-s32 func_ov028_0215b7ec(void);
-s32 func_ov028_0215b7f8(void);
-void func_ov028_0215b80c(void);
-s32 func_ov028_0215b964(void);
+void UpdateJoyTestTransfer(void);
+void ResetJoyTestTransfer(void);
+BOOL StartJoyTestTransfer(void);
+void SetJoyTestSendData(struct Unkov028_0215bfa8 *data, s32 size);
+void *ReleaseJoyTestTransfer(void);
+void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize);
+void NopJoyTestTransferCallback(void);
+void ReceiveJoyTestPortData(struct Unk020bd758 *event);
+void ReceiveJoyTestSendReply(s32 reply);
+void ReceiveJoyTestStartMpReply(struct Unk020bd8fc *reply);
+void ReceiveJoyTestParentReply(struct Unk020be218 *reply);
+void ReceiveJoyTestParamReply(struct Unk020bfbe8 *reply);
+void ReceiveJoyTestMeasureReply(struct Unk020bd9bc *reply);
+void ReceiveJoyTestResetReply(struct Unk020bfe18 *reply);
+void NopJoyTestIndCallback(void);
+void ReceiveJoyTestEndReply(struct Unk020c0278 *reply);
+void ReceiveJoyTestInitializeReply(struct Unk020c02d0 *reply);
+void SetJoyTestEventCallback(void (*callback)());
+void *SetJoyTestReceiveCallback(void (*callback)());
+void SendJoyTestData(void *data, u16 size);
+s32 GetJoyTestErrorCode(void);
+BOOL HasJoyTestError(void);
+BOOL IsJoyTestChildConnected(void);
+s32 GetJoyTestAid(void);
+s32 GetJoyTestWirelessState(void);
+void ResetJoyTestWireless(void);
+BOOL TryStartJoyTestParent(void);
 
 static inline void SetJoyTestError(u16 error, u16 api) {
-    if (data_ov028_0215c030->mUnk_28 == 1) {
+    if (gJoyTestWireless->mHasError == TRUE) {
         return;
     }
-    data_ov028_0215c030->mUnk_28 = 1;
-    data_ov028_0215c030->mUnk_24 = error;
-    data_ov028_0215c030->mUnk_26 = api;
+    gJoyTestWireless->mHasError = TRUE;
+    gJoyTestWireless->mErrorCode = error;
+    gJoyTestWireless->mUnk_26 = api;
 }
 
 static inline void SetJoyTestResetPending(void) {
-    if (data_ov028_0215c030->mUnk_2c == 0) {
-        data_ov028_0215c030->mUnk_2c = 1;
+    if (gJoyTestWireless->mResetPending == 0) {
+        gJoyTestWireless->mResetPending = 1;
     }
 }
 
-static inline u16 func_ov028_0215b32c_inline3(u16 a0) {
-    s32 v1;
-    u16 b0;
+// measure the next allowed channel from this one on
+static inline u16 MeasureNextJoyTestChannel(u16 channel) {
+    s32 allowedMask;
+    u16 status;
 
-    v1 = func_020bfa64();
-    if (v1 == 0x8000) {
+    allowedMask = func_020bfa64();
+    if (allowedMask == 0x8000) {
         return 3;
     }
-    if (v1 == 0) {
+    if (allowedMask == 0) {
         return 0x15;
     }
-    while (((1 << (a0 - 1)) & v1) == 0) {
-        a0++;
-        if (a0 > 0x10) {
+    while (((1 << (channel - 1)) & allowedMask) == 0) {
+        channel++;
+        if (channel > 0x10) {
             return 0x16;
         }
     }
-    func_020bfa74((void (*)()) func_ov028_0215b32c, a0, &b0);
-    return b0;
+    func_020bfa74((void (*)()) ReceiveJoyTestMeasureReply, channel, &status);
+    return status;
 }
 
 static inline void StartJoyTestChannelMeasure_inline(void) {
     u16 result;
 
-    data_ov028_0215c030->mUnk_38 = 0;
-    data_ov028_0215c030->mUnk_3a = 0x65;
-    result = func_ov028_0215b32c_inline3(1);
+    gJoyTestWireless->mBestChannel = 0;
+    gJoyTestWireless->mBestBusyRatio = 0x65;
+    result = MeasureNextJoyTestChannel(1);
     if (result == 0x16) {
         SetJoyTestError(result, 0x1e);
         return;

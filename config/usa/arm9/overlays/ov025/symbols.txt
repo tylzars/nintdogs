@@ -1,15 +1,15 @@
-func_ov025_0215a0a0 kind:function(arm,size=0x1a4) addr:0x0215a0a0
-func_ov025_0215a244 kind:function(arm,size=0x188) addr:0x0215a244
-func_ov025_0215a3cc kind:function(arm,size=0x104) addr:0x0215a3cc
-func_ov025_0215a4d0 kind:function(arm,size=0xcc) addr:0x0215a4d0
-func_ov025_0215a59c kind:function(arm,size=0x4) addr:0x0215a59c
-func_ov025_0215a5a0 kind:function(arm,size=0x30) addr:0x0215a5a0
-func_ov025_0215a5d0 kind:function(arm,size=0x1d8) addr:0x0215a5d0
+UpdateSurechigaiTestState kind:function(arm,size=0x1a4) addr:0x0215a0a0
+UpdateSurechigaiTestExchange kind:function(arm,size=0x188) addr:0x0215a244
+SetSurechigaiTestState kind:function(arm,size=0x104) addr:0x0215a3cc
+RunSurechigaiTest kind:function(arm,size=0xcc) addr:0x0215a4d0
+NopSurechigaiTestUpload kind:function(arm,size=0x4) addr:0x0215a59c
+UpdateSurechigaiTestScreen kind:function(arm,size=0x30) addr:0x0215a5a0
+InitSurechigaiTest kind:function(arm,size=0x1d8) addr:0x0215a5d0
 @4381 kind:data(any) addr:0x0215a7c0 local
 @4382 kind:data(any) addr:0x0215a7d8 local
-data_ov025_0215a7e0 kind:bss addr:0x0215a7e0
-data_ov025_0215a7e4 kind:bss addr:0x0215a7e4
-data_ov025_0215a7e8 kind:bss addr:0x0215a7e8
-data_ov025_0215a7ec kind:bss addr:0x0215a7ec
-data_ov025_0215a7f0 kind:bss addr:0x0215a7f0
-data_ov025_0215a7f4 kind:bss addr:0x0215a7f4
+gSurechigaiTestSendCount kind:bss addr:0x0215a7e0
+gSurechigaiTestState kind:bss addr:0x0215a7e4
+gSurechigaiTestStep kind:bss addr:0x0215a7e8
+gSurechigaiTestRecvData kind:bss addr:0x0215a7ec
+gSurechigaiTestView3d kind:bss addr:0x0215a7f0
+gSurechigaiTestSendData kind:bss addr:0x0215a7f4

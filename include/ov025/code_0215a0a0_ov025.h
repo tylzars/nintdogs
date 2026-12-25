@@ -2,19 +2,31 @@
 
 #include "types.h"
 
+// states of the test screen
+#define SURECHIGAI_TEST_STATE_OFF 0
+#define SURECHIGAI_TEST_STATE_ON 1
+#define SURECHIGAI_TEST_STATE_CANCELED 2
+#define SURECHIGAI_TEST_STATE_EXCHANGE 3
+#define SURECHIGAI_TEST_STATE_DONE 4
+// steps of the exchange state
+#define SURECHIGAI_TEST_STEP_START 0
+#define SURECHIGAI_TEST_STEP_REQUEST 1
+#define SURECHIGAI_TEST_STEP_RECEIVE 2
+#define SURECHIGAI_TEST_STEP_DONE 3
+#define SURECHIGAI_TEST_DATA_SIZE 0x74f8
 struct Unk02159e2c;
 
-extern s16 data_ov025_0215a7e0;
-extern s16 data_ov025_0215a7e4;
-extern s32 data_ov025_0215a7e8;
-extern s32 *data_ov025_0215a7ec;
-extern struct Unk02159e2c **data_ov025_0215a7f0;
-extern s32 *data_ov025_0215a7f4;
+extern s16 gSurechigaiTestSendCount;
+extern s16 gSurechigaiTestState;
+extern s32 gSurechigaiTestStep;
+extern s32 *gSurechigaiTestRecvData;
+extern struct Unk02159e2c **gSurechigaiTestView3d;
+extern s32 *gSurechigaiTestSendData;
 
-s32 func_ov025_0215a0a0(void);
-void func_ov025_0215a244(void);
-void func_ov025_0215a3cc(s32 a0);
-s32 func_ov025_0215a4d0(void);
-void func_ov025_0215a59c(void);
-void func_ov025_0215a5a0(void);
-void func_ov025_0215a5d0(void);
+s32 UpdateSurechigaiTestState(void);
+void UpdateSurechigaiTestExchange(void);
+void SetSurechigaiTestState(s32 state);
+s32 RunSurechigaiTest(void);
+void NopSurechigaiTestUpload(void);
+void UpdateSurechigaiTestScreen(void);
+void InitSurechigaiTest(void);

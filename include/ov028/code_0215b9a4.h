@@ -4,11 +4,11 @@
 #include "code_020649cc.h"
 #include "ov028/code_0215a0a0_ov028.h"
 
-void func_ov028_0215b9a4(void);
-s32 func_ov028_0215bb5c(void);
-s32 func_ov028_0215bbac(void);
-void func_ov028_0215bc1c(void);
-void func_ov028_0215bc84(void);
-void func_ov028_0215be08(s32 *a0, ParentParameter *a1);
+void StartJoyTestParent(void);
+s32 StopJoyTestWireless(void);
+s32 StartJoyTestWireless(void);
+void UpdateJoyTestWireless(void);
+void ReleaseJoyTestWireless(void);
+void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam);
 
-extern struct Unkov028_0215c030 *data_ov028_0215c030;
+extern struct JoyTestWireless *gJoyTestWireless;

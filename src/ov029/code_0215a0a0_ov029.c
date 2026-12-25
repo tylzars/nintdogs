@@ -33,126 +33,127 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 
-struct Unkov029_0215a388Z *data_ov029_0215a540;
+struct CompeKind5Screen *gCompeKind5Screen;
 
-void func_ov029_0215a534(void) {}
+void NopCompeKind5Callback(void) {}
 
-struct Unk0200562c *func_ov029_0215a444(struct Unk0207d42cB **a0) {
-    struct Unk0200562c *v1;
-    struct Unk02005e08 b16;
+struct Unk0200562c *CreateCompeKind5Display(struct Unk0207d42cB **heap) {
+    struct Unk0200562c *display;
+    struct Unk02005e08 displayParams;
 
-    func_02005e08(&b16);
-    b16.mUnk_02 = 0x17;
-    b16.mUnk_06 = 1;
-    b16.mUnk_08 = 0;
-    b16.mUnk_0e = 4;
-    b16.mUnk_0a = 1;
-    b16.mUnk_16 = 3;
-    b16.mUnk_18 = 0x10;
-    b16.mUnk_10 = 0x60;
-    b16.mUnk_1c = 0x180;
-    b16.mUnk_1e = 8;
-    func_020d4660(&b16);
-    v1 = func_0200562c(a0, &b16);
-    func_020075b8(a0);
-    func_020054cc(v1, 0x200010);
-    func_020055fc(&v1->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
-    func_020055a4(&v1->mUnk_78, 2, 0, 0, 0, 2, 1);
-    func_020d45fc(v1);
-    return v1;
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 0x17;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_0e = 4;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_16 = 3;
+    displayParams.mUnk_18 = 0x10;
+    displayParams.mUnk_10 = 0x60;
+    displayParams.mUnk_1c = 0x180;
+    displayParams.mUnk_1e = 8;
+    func_020d4660(&displayParams);
+    display = func_0200562c(heap, &displayParams);
+    func_020075b8(heap);
+    func_020054cc(display, 0x200010);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 0, 0, 1, 0);
+    func_020055a4(&display->mUnk_78, 2, 0, 0, 0, 2, 1);
+    func_020d45fc(display);
+    return display;
 }
 
-void func_ov029_0215a388(void *a0, s32 a1) {
-    struct Unkov029_0215a388Z *v1;
+void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
+    struct CompeKind5Screen *screen;
 
-    func_020cbea0(a0, 4);
-    func_020cbea0(a0, 5);
-    func_020cbea0(a0, 6);
-    func_020c77e0(a0, a1);
-    v1 = func_020038a8(a0, 0x20);
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = func_020eed44(5, a0);
-    v1->mUnk_18 = func_02006cb4(a0, 0x80);
-    v1->mUnk_1c = func_02006cb4(a0, 0x80);
-    func_020ed584(v1->mUnk_18);
-    func_020ed56c(v1->mUnk_1c);
-    data_ov029_0215a540 = v1;
+    func_020cbea0(heap, 4);
+    func_020cbea0(heap, 5);
+    func_020cbea0(heap, 6);
+    func_020c77e0(heap, archiveIndex);
+    screen = func_020038a8(heap, 0x20);
+    screen->mUnk_00 = 0;
+    screen->mUnk_04 = 0;
+    screen->mUnk_08 = 0;
+    screen->mUnk_0c = 0;
+    screen->mUnk_10 = 0;
+    screen->mConsole = func_020eed44(5, heap);
+    screen->mMainOam = func_02006cb4(heap, 0x80);
+    screen->mSubOam = func_02006cb4(heap, 0x80);
+    func_020ed584(screen->mMainOam);
+    func_020ed56c(screen->mSubOam);
+    gCompeKind5Screen = screen;
 }
 
-void func_ov029_0215a2c4(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    struct Unk020068b4Z b0;
+void InitCompeKind5Screen(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    struct Unk020068b4Z heapParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b0.mUnk_00 = 0xff;
-    b0.mUnk_02 = 0;
-    func_020068b4(v1, &b0);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov029_0215a534);
-    v2 = func_ov029_0215a444(v1);
-    func_ov029_0215a388(v1, 3);
-    func_020042d8(v2);
+    func_020066f0(3, NopCompeKind5Callback);
+    display = CreateCompeKind5Display(heap);
+    CreateCompeKind5Screen(heap, 3);
+    func_020042d8(display);
     func_020d44f4();
     RequestLiveTestScene();
     func_020058f0();
     reg_GX_POWCNT = reg_GX_POWCNT & ~0x8000;
 }
 
-void func_ov029_0215a248(void) {
-    ResetOamBuffer_inline(data_ov029_0215a540->mUnk_18);
-    ResetOamBuffer_inline(data_ov029_0215a540->mUnk_1c);
+void UpdateCompeKind5Screen(void) {
+    ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
+    ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
     func_020edc68();
 }
 
-void func_ov029_0215a1e4(void) {
-    struct Unk02006cb4 *v1;
-    struct Unk02006cb4 *v2;
+void UploadCompeKind5Screen(void) {
+    struct Unk02006cb4 *mainOam;
+    struct Unk02006cb4 *subOam;
 
-    v1 = data_ov029_0215a540->mUnk_18;
-    GX_LoadOAM(v1->mUnk_04, 0, v1->mUnk_00 << 3);
-    v2 = data_ov029_0215a540->mUnk_1c;
-    GXS_LoadOAM(v2->mUnk_04, 0, v2->mUnk_00 << 3);
+    mainOam = gCompeKind5Screen->mMainOam;
+    GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+    subOam = gCompeKind5Screen->mSubOam;
+    GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
     func_020ed8a0();
     NNS_GfdDoVramTransfer();
     func_020ed7b8();
 }
 
-s32 func_ov029_0215a0a0(void) {
-    s32 v1;
-    struct Unk02006cb4 *v6;
-    struct Unk02006cb4 *v7;
+// screen of the compe archive that runs a console made with kind 5
+s32 RunCompeKind5Screen(void) {
+    BOOL running;
+    struct Unk02006cb4 *mainOam;
+    struct Unk02006cb4 *subOam;
 
-    v1 = 1;
-    func_ov029_0215a2c4();
+    running = TRUE;
+    InitCompeKind5Screen();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        ResetOamBuffer_inline(data_ov029_0215a540->mUnk_18);
-        ResetOamBuffer_inline(data_ov029_0215a540->mUnk_1c);
+        ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
+        ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
         func_020edc68();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
-        v6 = data_ov029_0215a540->mUnk_18;
-        GX_LoadOAM(v6->mUnk_04, 0, v6->mUnk_00 << 3);
-        v7 = data_ov029_0215a540->mUnk_1c;
-        GXS_LoadOAM(v7->mUnk_04, 0, v7->mUnk_00 << 3);
+        mainOam = gCompeKind5Screen->mMainOam;
+        GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+        subOam = gCompeKind5Screen->mSubOam;
+        GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
         func_020ed8a0();
         NNS_GfdDoVramTransfer();
         func_020ed7b8();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov029_0215a248, func_ov029_0215a1e4);
+    func_02003aa0(UpdateCompeKind5Screen, UploadCompeKind5Screen);
     func_020075a4();
     func_020ed790();
     func_020c92d8();
@@ -160,6 +161,6 @@ s32 func_ov029_0215a0a0(void) {
     func_020cbd60();
     func_02004270();
     func_02006894();
-    *(&data_ov029_0215a540) = 0;
+    *(&gCompeKind5Screen) = NULL;
     return 0;
 }
