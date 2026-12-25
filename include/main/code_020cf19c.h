@@ -10,8 +10,8 @@ struct RTCTime;
 struct TimeStamp;
 struct DogSaveData;
 struct TrickSound;
-struct Unk020d5e78B;
-struct Unk020d5e78C;
+struct TrickVoice;
+struct TrickPattern;
 
 #define TRICK_REFUSAL_NONE -1
 #define TRICK_REFUSAL_LESSONS 0
@@ -31,11 +31,11 @@ BOOL HasDisc(void);
 s32 GetItemCount(s32 kind, s32 itemId);
 s32 RefreshDiscId(void);
 BOOL HasGiftableItem(void);
-void SetHotelTrickPattern(struct Unk020d5e78C *pattern, s32 hotelSlot, s32 trickIndex);
+void SetHotelTrickPattern(struct TrickPattern *pattern, s32 hotelSlot, s32 trickIndex);
 void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex);
 void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex);
 void GetDogTrickPattern(void *dest, s32 dogSlot, s32 trickIndex);
-void SetHotelTrickVoice(struct Unk020d5e78B *voice, s32 hotelSlot, s32 trickIndex);
+void SetHotelTrickVoice(struct TrickVoice *voice, s32 hotelSlot, s32 trickIndex);
 void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex);
 void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex);
 void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex);

@@ -84,7 +84,7 @@
 #include "main/data_02130fb0.h"
 #include "main/data_021314d4.h"
 
-struct Unk02159e74B *data_02159e74;
+struct FieldWork *gFieldWork;
 
 struct Unk02159e80B *gWalkData;
 
@@ -124,7 +124,7 @@ void DrawSubScreenCaptureObjs(void) {
         for (x = 0, charCol = 0; x < 0x100; x += 0x40, charCol += 8) {
             obj.mAttr01 = (y & 0xff) | 0xc0000c00 | (x & 0x1ff) << 0x10;
             obj.mCharAttr = (charCol + ((u32) charRow << 5) + 0x100) | 0xfc00;
-            AddOamBufferEntry(data_02159e74->mUnk_10, &obj);
+            AddOamBufferEntry(gFieldWork->mSubOam, &obj);
         }
     }
 }

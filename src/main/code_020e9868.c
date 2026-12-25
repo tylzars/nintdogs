@@ -447,7 +447,7 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
             if (window->mIsClosed == 0) {
                 return;
             }
-            promptKind = window->mUnk_94;
+            promptKind = window->mPromptKind;
             answer = promptKind == 3 || promptKind == 4 ? window->mChoice : 0;
             switch (answer) {
                 default:

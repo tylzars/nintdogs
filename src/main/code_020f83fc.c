@@ -140,7 +140,7 @@ void OpenDsJudge(void) {
     u32 firstScore;
     struct CompeFieldArgs *result;
 
-    result = data_02159e74->mUnk_34;
+    result = gFieldWork->mCompeArgs;
     firstScore = GetFirstJudgeTotal(result);
     secondScore = GetSecondJudgeTotal(result);
     thirdScore = GetThirdJudgeTotal(result);
@@ -423,7 +423,7 @@ s32 GetScriptLine(void) {
 }
 
 void SetScriptLineByTimeLeft(s32 a0) {
-    if ((u16) data_02159e74->mUnk_04->mTimer != 0) {
+    if ((u16) gFieldWork->mModeWork->mTimer != 0) {
         gConsole->mScriptData.mNextLineId = 0xa;
         return;
     }

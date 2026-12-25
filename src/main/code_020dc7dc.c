@@ -378,7 +378,7 @@ s32 CanHearInDogShowRound(void) {
     s32 inState;
 
     allowed = 0;
-    work = data_02159e74->mUnk_04;
+    work = gFieldWork->mModeWork;
     inState = work->mKind == 6 ? work->mState == 0x803 : 0;
     if (inState != 0) {
         allowed = 1;
@@ -1037,7 +1037,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             } else {
                 SetBringingDogReadyIfNone((s8) gFieldSetup->mGuestDogIndex);
             }
-            netFlag = data_02159e74->mUnk_38 ? data_02159e74->mUnk_38->mUnk_04 : 0;
+            netFlag = gFieldWork->mNetArgs ? gFieldWork->mNetArgs->mUnk_04 : 0;
             if (netFlag != 0) {
                 control->mPendingRequest = 1;
             }
@@ -1116,7 +1116,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 0;
             control->mInputCallback = GetFieldTapInput;
             reg_GX_POWCNT &= ~0x8000;
-            if (data_02159e74->mUnk_00 != 0) {
+            if (gFieldWork->mCompeClass != 0) {
                 control->mState = 27;
             } else {
                 control->mState = 28;
@@ -1149,7 +1149,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 0;
             control->mState = 34;
             hasNetItem = 0;
-            if (data_02159e74->mUnk_38 != NULL && data_02159e74->mUnk_38->mItem.mKind != -1) {
+            if (gFieldWork->mNetArgs != NULL && gFieldWork->mNetArgs->mItem.mKind != -1) {
                 hasNetItem = 1;
             }
             if (hasNetItem != 0) {

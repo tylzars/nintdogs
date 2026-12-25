@@ -278,7 +278,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
                 return;
             }
             freeSlot = FindFreeDogSlot();
-            AddDog(data_02159e74->mUnk_24[work->mChosenDogIndex], freeSlot);
+            AddDog(gFieldWork->mDogs[work->mChosenDogIndex], freeSlot);
             WriteSaveEntryFooter(0, 0, 0);
             slot = freeSlot;
             WriteSaveEntryFooter(1, slot, 0);

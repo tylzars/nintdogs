@@ -329,7 +329,7 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, s32 a2, s32 a3) {
 s32 func_ov006_0215f3e4(struct DogObject *a0) {
     s32 v1;
 
-    if (data_02159e74->mUnk_00 != 0 && a0->mPartnerDogIndex >= gDogManager->mObstacleCount) {
+    if (gFieldWork->mCompeClass != 0 && a0->mPartnerDogIndex >= gDogManager->mObstacleCount) {
         SetDogState(a0, 0x4d4);
         return 1;
     }
@@ -560,7 +560,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     } else {
         a0->mStep = 0;
     }
-    if (a0->mStep > 0x12c && data_02159e74->mUnk_00 == 0) {
+    if (a0->mStep > 0x12c && gFieldWork->mCompeClass == 0) {
         SetDogTarget(a0, (s16) (PickRandomBelow_inline(gMapToolData->mEntryGroups[11].mCount) + 0xd));
         if (GetDogTargetSpot(a0) != 0) {
             switch (PickRandomBelow_inline(4)) {
@@ -673,7 +673,7 @@ s32 func_ov006_0215e870(struct DogObject *a0, struct MapToolEntry *a1, s32 a2, s
         }
     }
     if (a2 != 0) {
-        if (data_02159e74->mUnk_00 == 0) {
+        if (gFieldWork->mCompeClass == 0) {
             return 1;
         }
         v11 = a0->mPartnerDogIndex;
@@ -1225,7 +1225,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
             if (DoesFloorSegmentCross(&b76[(long) v20], &b100[(long) v20], &a0->mPos, &b124) != 0) {
                 v40 = MUL_FIXED12_ROUNDED(v15, a0->mPosChange.x) + MUL_FIXED12_ROUNDED(v16, a0->mPosChange.z);
                 v40 = v40 > 0 ? 1 : 0;
-                if (data_02159e74->mUnk_00 == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
+                if (gFieldWork->mCompeClass == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
                     a0->mStep++;
                 }
                 AddDogAgilitySkill(a0, 0, v18);
@@ -1580,7 +1580,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 v30 = v8->mPointCount;
                 v31 = a0->mStep;
                 if (v31 == v30 - 1) {
-                    if (data_02159e74->mUnk_00 == 0 || v5->mUnk_20 != -1) {
+                    if (gFieldWork->mCompeClass == 0 || v5->mUnk_20 != -1) {
                         v4 = 1;
                     } else {
                         v4 = 0;

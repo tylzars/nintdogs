@@ -71,9 +71,9 @@ void UploadFieldFrame(void) {
     struct OamBuffer *subOam;
     void (*callback)(struct CircleWipeState *);
 
-    mainOam = data_02159e74->mUnk_0c;
+    mainOam = gFieldWork->mMainOam;
     GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
-    subOam = data_02159e74->mUnk_10;
+    subOam = gFieldWork->mSubOam;
     GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
     UpdateConsoleBeforeTransfer();
     callback = gSubCircleWipe.mUnk_14;
@@ -104,13 +104,13 @@ s32 RunField(void *args) {
     LoadField(args);
     ResumeVoiceSampling();
     StartFadeToClear(0xf);
-    for (modeWork = data_02159e74->mUnk_04; modeWork->mDone == 0; modeWork = data_02159e74->mUnk_04) {
+    for (modeWork = gFieldWork->mModeWork; modeWork->mDone == 0; modeWork = gFieldWork->mModeWork) {
         PrepareDisplayFrame();
         UpdateField();
         FinishDisplayFrame();
-        mainOam = data_02159e74->mUnk_0c;
+        mainOam = gFieldWork->mMainOam;
         GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
-        subOam = data_02159e74->mUnk_10;
+        subOam = gFieldWork->mSubOam;
         GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
         UpdateConsoleBeforeTransfer();
         callback = gSubCircleWipe.mUnk_14;
@@ -157,7 +157,7 @@ s32 GetAgLevelSoundId(void) {
     s32 soundId;
 
     soundId = -1;
-    switch (data_02159e74->mUnk_00) {
+    switch (gFieldWork->mCompeClass) {
         case 1:
         case 2:
             soundId = 1;
@@ -180,8 +180,8 @@ void CreateColorSelectDogs(u16 breed) {
     s32 seed;
 
     seed = OS_GetTick();
-    for (index = 0; index < data_02159e74->mUnk_20; index++) {
-        dog = data_02159e74->mUnk_24[index];
+    for (index = 0; index < gFieldWork->mDogCount; index++) {
+        dog = gFieldWork->mDogs[index];
         model = GetDogLoader(index);
         InitRandomDog(dog, &seed, breed);
         SetDogSaveData(index, dog);
@@ -197,7 +197,7 @@ BOOL IsColorSelectDogsReady(void) {
     struct DogLoader *model;
 
     isReady = TRUE;
-    for (index = 0; index < data_02159e74->mUnk_20; index++) {
+    for (index = 0; index < gFieldWork->mDogCount; index++) {
         model = GetDogLoader(index);
         if (model && model->mModelObject == NULL) {
             isReady = FALSE;
@@ -211,7 +211,7 @@ void ReleaseColorSelectDogs(void) {
     s16 index;
     struct DogLoader *model;
 
-    for (index = 0; index < data_02159e74->mUnk_20; index++) {
+    for (index = 0; index < gFieldWork->mDogCount; index++) {
         model = GetDogLoader(index);
         if (model != NULL) {
             RequestDogModelRelease(model);
@@ -223,77 +223,77 @@ void ReleaseColorSelectDogs(void) {
 
 void MoveDogToHotel(s32 dogIndex) {
     s32 hotelSlot;
-    struct Unk020d5e78 *buffer;
+    struct DogMoveBuffer *buffer;
     s16 trickIndex;
     volatile u16 voiceFill;
     volatile u16 patternFill;
 
     hotelSlot = FindFreeHotelDogSlot();
-    buffer = data_02159e74->mUnk_30;
+    buffer = gFieldWork->mDogMoveBuffer;
     CopyDog(buffer, dogIndex);
-    buffer->mUnk_00.mWornItemId = -1;
-    SetHotelDog(&buffer->mUnk_00, hotelSlot);
-    ResetDogRecord(&buffer->mUnk_00);
+    buffer->mDog.mWornItemId = -1;
+    SetHotelDog(&buffer->mDog, hotelSlot);
+    ResetDogRecord(&buffer->mDog);
     SetDog(buffer, dogIndex);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
-        GetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
-        SetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
+        GetDogTrickVoice(&buffer->mVoice, dogIndex, trickIndex);
+        SetHotelTrickVoice(&buffer->mVoice, hotelSlot, trickIndex);
         voiceFill = 0;
-        MIi_CpuClear16(voiceFill, &buffer->mUnk_85c, 0x13c);
-        SetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
-        GetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
-        SetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
+        MIi_CpuClear16(voiceFill, &buffer->mVoice, 0x13c);
+        SetDogTrickVoice(&buffer->mVoice, dogIndex, trickIndex);
+        GetDogTrickPattern(&buffer->mPattern, dogIndex, trickIndex);
+        SetHotelTrickPattern(&buffer->mPattern, hotelSlot, trickIndex);
         patternFill = 0;
-        MIi_CpuClear16(patternFill, &buffer->mUnk_998, 0x40);
-        SetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
+        MIi_CpuClear16(patternFill, &buffer->mPattern, 0x40);
+        SetDogTrickPattern(&buffer->mPattern, dogIndex, trickIndex);
     }
 }
 
 void MoveDogHome(s32 hotelSlot) {
     s32 dogIndex;
-    struct Unk020d5e78 *buffer;
+    struct DogMoveBuffer *buffer;
     s16 trickIndex;
     volatile u16 voiceFill;
     volatile u16 patternFill;
 
     dogIndex = FindFreeDogSlot();
-    buffer = data_02159e74->mUnk_30;
+    buffer = gFieldWork->mDogMoveBuffer;
     MIi_CpuCopy16(GetHotelDog(hotelSlot), buffer, 0x85c);
     SetDog(buffer, dogIndex);
-    ResetDogRecord(&buffer->mUnk_00);
-    SetHotelDog(&buffer->mUnk_00, hotelSlot);
+    ResetDogRecord(&buffer->mDog);
+    SetHotelDog(&buffer->mDog, hotelSlot);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
-        GetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
-        SetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
+        GetHotelTrickVoice(&buffer->mVoice, hotelSlot, trickIndex);
+        SetDogTrickVoice(&buffer->mVoice, dogIndex, trickIndex);
         voiceFill = 0;
-        MIi_CpuClear16(voiceFill, &buffer->mUnk_85c, 0x13c);
-        SetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
-        GetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
-        SetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
+        MIi_CpuClear16(voiceFill, &buffer->mVoice, 0x13c);
+        SetHotelTrickVoice(&buffer->mVoice, hotelSlot, trickIndex);
+        GetHotelTrickPattern(&buffer->mPattern, hotelSlot, trickIndex);
+        SetDogTrickPattern(&buffer->mPattern, dogIndex, trickIndex);
         patternFill = 0;
-        MIi_CpuClear16(patternFill, &buffer->mUnk_998, 0x40);
-        SetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
+        MIi_CpuClear16(patternFill, &buffer->mPattern, 0x40);
+        SetHotelTrickPattern(&buffer->mPattern, hotelSlot, trickIndex);
     }
 }
 
 void SwapHotelDog(s32 dogIndex, s32 hotelSlot) {
-    struct Unk020d5e78 *buffer;
+    struct DogMoveBuffer *buffer;
     s16 trickIndex;
 
-    buffer = data_02159e74->mUnk_30;
+    buffer = gFieldWork->mDogMoveBuffer;
     CopyDog(buffer, dogIndex);
-    buffer->mUnk_00.mWornItemId = -1;
+    buffer->mDog.mWornItemId = -1;
     SetDog(GetHotelDog(hotelSlot), dogIndex);
-    SetHotelDog(&buffer->mUnk_00, hotelSlot);
+    SetHotelDog(&buffer->mDog, hotelSlot);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
-        GetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
-        GetHotelTrickVoice(&buffer->mUnk_9d8, hotelSlot, trickIndex);
-        SetDogTrickVoice(&buffer->mUnk_9d8, dogIndex, trickIndex);
-        SetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);
-        GetDogTrickPattern(&buffer->mUnk_998, dogIndex, trickIndex);
-        GetHotelTrickPattern(&buffer->mUnk_b14, hotelSlot, trickIndex);
-        SetDogTrickPattern(&buffer->mUnk_b14, dogIndex, trickIndex);
-        SetHotelTrickPattern(&buffer->mUnk_998, hotelSlot, trickIndex);
+        GetDogTrickVoice(&buffer->mVoice, dogIndex, trickIndex);
+        GetHotelTrickVoice(&buffer->mSwapVoice, hotelSlot, trickIndex);
+        SetDogTrickVoice(&buffer->mSwapVoice, dogIndex, trickIndex);
+        SetHotelTrickVoice(&buffer->mVoice, hotelSlot, trickIndex);
+        GetDogTrickPattern(&buffer->mPattern, dogIndex, trickIndex);
+        GetHotelTrickPattern(&buffer->mSwapPattern, hotelSlot, trickIndex);
+        SetDogTrickPattern(&buffer->mSwapPattern, dogIndex, trickIndex);
+        SetHotelTrickPattern(&buffer->mPattern, hotelSlot, trickIndex);
     }
 }
 
@@ -307,7 +307,7 @@ struct Unk020e3708B *FindCompeEntrant(s32 key, s32 sameIndex) {
 
     found = NULL;
     groupPos = 0;
-    entrant = data_02159e74->mUnk_34->mEntrants;
+    entrant = gFieldWork->mCompeArgs->mEntrants;
     groupKey = -1;
     for (index = 0; index < 4; index++) {
         entrantKey = entrant->mUnk_00;
@@ -332,7 +332,7 @@ void LoadHomeDogIntoField(s32 dogIndex) {
     struct DogSaveData *dog;
     struct DogLoader *model;
 
-    dog = data_02159e74->mUnk_24[0];
+    dog = gFieldWork->mDogs[0];
     model = GetDogLoader(0);
     CopyDog(dog, dogIndex);
     SetDogSaveData(0, dog);
@@ -346,7 +346,7 @@ void LoadHotelDogIntoField(s32 hotelSlot) {
     struct DogSaveData *dog;
     struct DogLoader *model;
 
-    dog = data_02159e74->mUnk_24[0];
+    dog = gFieldWork->mDogs[0];
     model = GetDogLoader(0);
     MIi_CpuCopy16(GetHotelDog(hotelSlot), dog, 0x85c);
     SetDogSaveData(0, dog);
@@ -360,7 +360,7 @@ void ReleaseHotelSelectDogs(void) {
     s16 index;
     struct DogLoader *model;
 
-    for (index = 0; index < data_02159e74->mUnk_20; index++) {
+    for (index = 0; index < gFieldWork->mDogCount; index++) {
         model = GetDogLoader(index);
         if (model) {
             RequestDogModelRelease(model);

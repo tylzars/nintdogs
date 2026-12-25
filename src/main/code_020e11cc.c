@@ -156,7 +156,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     dog = GetDogObject(gFieldSetup->mDogIndex);
     save = GetDogSaveData(dog);
     place = compe->mUnk_04;
-    compeClass = data_02159e74->mUnk_00;
+    compeClass = gFieldWork->mCompeClass;
     newClass = compeClass;
     switch (compeClass) {
         case 1:
@@ -182,23 +182,23 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     if (newClass != compeClass) {
         SetDogContestClass(save, gFieldSetup->mCompeKind, newClass);
     }
-    AddMoney(LookupCompePrizeMoney(gFieldSetup->mCompeKind, data_02159e74->mUnk_00, place));
+    AddMoney(LookupCompePrizeMoney(gFieldSetup->mCompeKind, gFieldWork->mCompeClass, place));
     pointIndex = place - 1;
     if (pointIndex < 0 || pointIndex >= 3) {
         pointIndex = 3;
     }
     AddDogAndTrainerPoints(dog, gCompePlacePoints[pointIndex]);
-    RecordDogContestResult(save, gFieldSetup->mCompeKind, data_02159e74->mUnk_00, place);
+    RecordDogContestResult(save, gFieldSetup->mCompeKind, gFieldWork->mCompeClass, place);
     compeKind = gFieldSetup->mCompeKind;
     switch (compeKind) {
         case 0:
-            SetBestContestRecord(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_08, 0);
+            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mUnk_08, 0);
             break;
         case 1:
-            SetBestContestRecord(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_0e, compe->mUnk_0c);
+            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mUnk_0e, compe->mUnk_0c);
             break;
         case 2:
-            SetBestContestRecord(save, compeKind, data_02159e74->mUnk_00, place, compe->mUnk_10, 0);
+            SetBestContestRecord(save, compeKind, gFieldWork->mCompeClass, place, compe->mUnk_10, 0);
             break;
     }
     clock = gClockAndTouch;

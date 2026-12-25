@@ -582,7 +582,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 return;
             }
             scene->mState = -1;
-            *(s32 *) &data_02159e74->mUnk_04->mUnk_20 = 1;
+            *(s32 *) &gFieldWork->mModeWork->mUnk_20 = 1;
             return;
         case HOTEL_SELECT_STATE_RUN_ACTION:
             saveAction = *action;

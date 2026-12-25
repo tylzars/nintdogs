@@ -192,25 +192,25 @@ void StartDogShowRound(struct DogShowModeWork *work) {
     roundIndex = work->mRoundIndex;
     switch (roundIndex) {
         case 0:
-            PickDogShowTrickList(work, 2, data_02159e74->mUnk_00);
+            PickDogShowTrickList(work, 2, gFieldWork->mCompeClass);
             StartDsListRound(&work->mTrickList, work->mListCount);
             break;
         case 1:
-            PickDogShowHoldTrick(work, 0, data_02159e74->mUnk_00);
+            PickDogShowHoldTrick(work, 0, gFieldWork->mCompeClass);
             frames = work->mHoldFrameCount;
             StartDsHoldRound(work->mHoldTrick, (s16) (frames / 0x3c));
             break;
         case 2:
-            PickDogShowTrickList(work, 3, data_02159e74->mUnk_00);
+            PickDogShowTrickList(work, 3, gFieldWork->mCompeClass);
             StartDsListRound(&work->mTrickList, work->mListCount);
             break;
         case 3:
-            PickDogShowHoldTrick(work, 1, data_02159e74->mUnk_00);
+            PickDogShowHoldTrick(work, 1, gFieldWork->mCompeClass);
             holdFrames = work->mHoldFrameCount;
             StartDsHoldRound(work->mHoldTrick, (s16) (holdFrames / 0x3c));
             break;
         case 4:
-            dogClass = data_02159e74->mUnk_00;
+            dogClass = gFieldWork->mCompeClass;
             switch (dogClass) {
                 case 1:
                     work->mValueLimit = 3;

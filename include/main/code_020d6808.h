@@ -179,15 +179,15 @@ void *CreateFieldView3d(void *heap);
 #include "main/code_020ce1d4.h"
 #include "code_0209b160.h"
 struct Unk020e565c;
-struct Unk02159e74B;
+struct FieldWork;
 
 struct Unk020e565c {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
     /* 0004 */ struct DogSaveData mUnk_04;
-    /* 0860 */ struct Unk020d5e78B mUnk_860;
+    /* 0860 */ struct TrickVoice mUnk_860;
     /* 099c */ u8 pad_99c[0x1774];
-    /* 2110 */ struct Unk020d5e78C mUnk_2110;
+    /* 2110 */ struct TrickPattern mUnk_2110;
     /* 2150 */ u8 pad_2150[0x4c0];
     /* 2610 */ struct ItemKey mUnk_2610;
     /* 2614 */ struct FriendProfile mUnk_2614;
@@ -201,6 +201,6 @@ extern s16 gForcedColNumber;
 
 void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level);
 void *GetAgLevelName(s32 level);
-struct Unk02159e74B *CreateFieldWork(void *heap, void *args);
+struct FieldWork *CreateFieldWork(void *heap, void *args);
 void CompareOwnerMacCallback(void);
 void NopFieldEntryCallback(void);

@@ -131,22 +131,22 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
     if (gMessageWindow->mState == 2) {
         if (gMessageWindow->mState == 2) {
             gMessageWindow->mState = 3;
-            gMessageWindow->mUnk_6e = 0;
+            gMessageWindow->mStateFrames = 0;
         }
     }
     zero = func_020d2c64_enum_0;
-    gMessageWindow->mUnk_76 = (u16) isMainScreen;
+    gMessageWindow->mNextIsMainScreen = (u16) isMainScreen;
     gMessageWindow->mFileIndex = fileIndex;
     gMessageWindow->mMessageId = messageIndex;
-    gMessageWindow->mUnk_80 = insertArg;
+    gMessageWindow->mMessageVariant = insertArg;
     gMessageWindow->mUnk_84 = insertCallback;
     gMessageWindow->mMessages = NULL;
-    gMessageWindow->mUnk_94 = -1;
-    gMessageWindow->mUnk_96 = -1;
-    gMessageWindow->mUnk_98 = zero;
+    gMessageWindow->mPromptKind = -1;
+    gMessageWindow->mBlendColorIndex = -1;
+    gMessageWindow->mEndWaitTimer = zero;
     gMessageWindow->mChoice = -1;
-    gMessageWindow->mUnk_9c = -1;
-    gMessageWindow->mUnk_a0 = NULL;
+    gMessageWindow->mForcedChoice = -1;
+    gMessageWindow->mNextPageText = NULL;
     window = gMessageWindow;
     window->mIsClosed = 0;
     return window;
@@ -155,7 +155,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
 void CloseMessageWindow(void) {
     if (gMessageWindow->mState == 2) {
         gMessageWindow->mState = 3;
-        gMessageWindow->mUnk_6e = 0;
+        gMessageWindow->mStateFrames = 0;
     }
 }
 

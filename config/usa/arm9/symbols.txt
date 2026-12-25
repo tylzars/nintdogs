@@ -10803,7 +10803,7 @@ gMessageWindow kind:bss addr:0x02159e64
 gSleepState kind:bss addr:0x02159e68
 gBlockExchange kind:bss addr:0x02159e6c
 gForcedColNumber kind:bss addr:0x02159e70
-data_02159e74 kind:bss addr:0x02159e74
+gFieldWork kind:bss addr:0x02159e74
 gField kind:bss addr:0x02159e78
 gFieldSetup kind:bss addr:0x02159e7c
 gWalkData kind:bss addr:0x02159e80

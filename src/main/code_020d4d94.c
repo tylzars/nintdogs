@@ -466,41 +466,41 @@ static inline void SetWindowRect(vu16 *regH, vu16 *regV, s32 left, s32 top, s32 
 }
 
 void SetupMessageWindowSlideIn(struct MessageWindow *window) {
-    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
+    if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
         *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 | 0x800;
         *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
         SetWindowControl(&reg_G2_WININ, 0x1f, 1);
         SetWindowControl(&reg_G2_WINOUT, 0x17, 1);
-        SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mUnk_92, 0xff, 0xc0);
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mUnk_92 << 0x10);
+        SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
+        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
+    if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
         *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x100;
         *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
         SetWindowControl(&reg_G2S_DB_WININ, 0x1f, 1);
         SetWindowControl(&reg_G2S_DB_WINOUT, 0x1e, 1);
-        SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mUnk_92, 0xff, 0xc0);
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mUnk_92 << 0x10);
+        SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
+        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if (window->mUnk_74 != 0) {
-        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x37, window->mUnk_90);
+    if (window->mIsMainScreen != 0) {
+        G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x37, window->mBrightness);
         return;
     }
-    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3e, window->mUnk_90);
+    G2x_SetBlendBrightness_(&reg_G2S_DB_BLDCNT, 0x3e, window->mBrightness);
 }
 
 void UpdateMessageWindowSlideIn(struct MessageWindow *window) {
-    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
-        SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mUnk_92, 0xff, 0xbf);
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mUnk_92 << 0x10);
+    if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
+        SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mScrollY, 0xff, 0xbf);
+        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if ((window->mUnk_78 & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
-        SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mUnk_92, 0xff, 0xc0);
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mUnk_92 << 0x10);
+    if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
+        SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
+        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mScrollY << 0x10);
     }
-    if (window->mUnk_74 != 0) {
-        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mUnk_90);
+    if (window->mIsMainScreen != 0) {
+        G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mBrightness);
         return;
     }
-    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, window->mUnk_90);
+    G2x_ChangeBlendBrightness_(&reg_G2S_DB_BLDCNT, window->mBrightness);
 }

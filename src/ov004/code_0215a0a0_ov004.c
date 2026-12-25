@@ -2560,13 +2560,13 @@ void DrawWalkRouteHead(void) {
         }
         entry.mOffsetX = gWalkMap->mUnk_3394 + 4;
         entry.mOffsetY = gWalkMap->mUnk_3398 + 4;
-        DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &entry, 0, cell);
+        DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &entry, 0, cell);
         return;
     }
     if (gWalkMap->mUnk_12f4 != 0) {
         entry.mOffsetX = (gWalkMap->mUnk_36c4->mUnk_00 << 3) - gWalkMap->mUnk_36c4->mUnk_02 + 4;
         entry.mOffsetY = (gWalkMap->mUnk_36c4->mUnk_01 << 3) - gWalkMap->mUnk_36c4->mUnk_04 + 4;
-        DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &entry, 0, 0xe);
+        DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &entry, 0, 0xe);
         return;
     }
     entry.mOffsetX = (gWalkMap->mUnk_36c4->mUnk_00 << 3) - gWalkMap->mUnk_36c4->mUnk_02 + 0xe;
@@ -2581,16 +2581,16 @@ void DrawWalkRouteHead(void) {
         }
         hintEntry.mOffsetX = entry.mOffsetX - 0x12;
         hintEntry.mOffsetY = entry.mOffsetY - 0xc + nextXOrBob;
-        DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &hintEntry, 0, 0xd);
+        DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &hintEntry, 0, 0xd);
     }
-    DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &entry, 0,
+    DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &entry, 0,
                    gWalkMap->mUnk_0c != 0 ? 0xb : 0xc);
     if (gWalkMap->mUnk_20 == 0) {
         return;
     }
     entry.mOffsetX = (gWalkMap->mUnk_36c4->mUnk_00 << 3) - gWalkMap->mUnk_36c4->mUnk_02 + 4;
     entry.mOffsetY = (gWalkMap->mUnk_36c4->mUnk_01 << 3) - gWalkMap->mUnk_36c4->mUnk_04 + 4;
-    DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &entry, 0,
+    DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &entry, 0,
                    gWalkMap->mUnk_0c != 0 ? 9 : 0xa);
 }
 
@@ -2637,7 +2637,7 @@ void DrawWalkPairSpots(void) {
                 }
                 entry.mOffsetX = (x << 3) - gWalkMap->mUnk_36c4->mUnk_02 + 4;
                 entry.mOffsetY = (gWalkMap->mUnk_33b0[i][j][1] << 3) - gWalkMap->mUnk_36c4->mUnk_04 + 4;
-                DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &entry, 0, cell);
+                DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &entry, 0, cell);
             }
         }
     }
@@ -2673,7 +2673,7 @@ void DrawWalkFindSpots(void) {
             if (map2->mUnk_36c4->mUnk_2270[i] == 0) {
                 cell = 2;
             }
-            DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &wrapper, 0, cell);
+            DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &wrapper, 0, cell);
         }
     }
     for (j = 0; j < 8; j++) {
@@ -2691,7 +2691,7 @@ void DrawWalkFindSpots(void) {
                 if (status == 2) {
                     cell2 = 3;
                 }
-                DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &entry, 0, cell2);
+                DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &entry, 0, cell2);
             }
         }
     }
@@ -2788,7 +2788,7 @@ void DrawWalkMapLayout(void) {
         }
     }
     map8 = gWalkMap;
-    DrawCellLayout(map8->mUnk_33d8, map8->mUnk_33d4, data_02159e74->mUnk_10, map8->mUnk_341c, 0);
+    DrawCellLayout(map8->mUnk_33d8, map8->mUnk_33d4, gFieldWork->mSubOam, map8->mUnk_341c, 0);
 }
 
 const u8 gWalkAreaTileCounts[8] = {0, 5, 9, 9, 6, 0x12, 4, 7};
@@ -2809,8 +2809,7 @@ void DrawWalkMap(void) {
             }
             trailEntry.mOffsetX = (gWalkMap->mUnk_33c1[i].mUnk_00 << 3) - gWalkMap->mUnk_36c4->mUnk_02 + 4;
             trailEntry.mOffsetY = (gWalkMap->mUnk_33c1[i].mUnk_01 << 3) - gWalkMap->mUnk_36c4->mUnk_04 + 4;
-            DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &trailEntry, 0,
-                           cell + 0x24);
+            DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &trailEntry, 0, cell + 0x24);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -2826,7 +2825,7 @@ void DrawWalkMap(void) {
             if (gWalkMap->mUnk_36c4->mUnk_229e[i] == 0) {
                 cell = 4;
             }
-            DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, data_02159e74->mUnk_10, &meetEntry, 0, cell);
+            DrawLayoutCell(gWalkMap->mUnk_33d8, gWalkMap->mUnk_33d4, gFieldWork->mSubOam, &meetEntry, 0, cell);
         }
     }
     DrawWalkPairSpots();

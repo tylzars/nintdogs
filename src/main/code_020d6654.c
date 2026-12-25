@@ -63,9 +63,9 @@ s32 UpdateField(void) {
     MtxFx43 viewMatrix;
 
     UpdateDayColors();
-    data_02159e74->mUnk_04->mUpdate(data_02159e74->mUnk_04);
-    ResetOamBuffer(data_02159e74->mUnk_0c);
-    ResetOamBuffer(data_02159e74->mUnk_10);
+    gFieldWork->mModeWork->mUpdate(gFieldWork->mModeWork);
+    ResetOamBuffer(gFieldWork->mMainOam);
+    ResetOamBuffer(gFieldWork->mSubOam);
     if (gConsole) {
         UpdateConsole();
     }
@@ -81,11 +81,11 @@ s32 UpdateField(void) {
     UpdateDogManager();
     UpdateItemLoader();
     UpdateWornAccessories();
-    if (data_02159e74->mUnk_14 != 0) {
+    if (gFieldWork->mAgilityObjects != 0) {
         NopUpdateAgilityObjects();
     }
-    DrawView3d(data_02159e74->mUnk_08);
-    camera = GetView3dCamera(data_02159e74->mUnk_08);
+    DrawView3d(gFieldWork->mView3d);
+    camera = GetView3dCamera(gFieldWork->mView3d);
     UpdateEffects();
     if ((NNS_G3dGlb.mFlag & 1) == 0) {
         reg_G3_MTX_MODE = 0;

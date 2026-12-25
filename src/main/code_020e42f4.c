@@ -197,8 +197,8 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     u16 dogKind;
     void *dog;
 
-    dogData = GetNetDataDog(data_02159e74->mUnk_1c);
-    item = GetNetDataItem(data_02159e74->mUnk_1c);
+    dogData = GetNetDataDog(gFieldWork->mReceivedNetData);
+    item = GetNetDataItem(gFieldWork->mReceivedNetData);
     dog = GetDogObject(gFieldSetup->mDogIndex);
     trickIndex = LearnTrickFromDog(GetDogSaveData(dog), dogData);
     if (trickIndex >= 0) {
@@ -209,8 +209,8 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     if (item->mKind != -1) {
         AddItem(item, 1);
     }
-    AddFriendRecord(GetNetDataOwnerProfile(data_02159e74->mUnk_1c));
-    data = data_02159e74->mUnk_1c;
+    AddFriendRecord(GetNetDataOwnerProfile(gFieldWork->mReceivedNetData));
+    data = gFieldWork->mReceivedNetData;
     if (data->mUnk_26b8.mIsRecorded != 0) {
         voice = gPartnerVoice;
         SetLastProfileId(&GetNetDataOwnerProfile(data)->mUnk_00.mUnk_00);
@@ -221,11 +221,11 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     if (args) {
         args->mUnk_04 = data->mUnk_26b8.mIsRecorded;
     }
-    profile = &GetNetDataOwnerProfile(data_02159e74->mUnk_1c)->mUnk_00.mUnk_00;
-    address = GetNetDataMacAddress(data_02159e74->mUnk_1c);
+    profile = &GetNetDataOwnerProfile(gFieldWork->mReceivedNetData)->mUnk_00.mUnk_00;
+    address = GetNetDataMacAddress(gFieldWork->mReceivedNetData);
     if (IsNewUnlockSender(profile, address) != 0) {
-        dogKind = GetNetDataDog(data_02159e74->mUnk_1c)->mBreed;
-        senderKind = data_02159e74->mUnk_1c->mUnk_74f0;
+        dogKind = GetNetDataDog(gFieldWork->mReceivedNetData)->mBreed;
+        senderKind = gFieldWork->mReceivedNetData->mUnk_74f0;
         if (GetItemCount(4, (s16) dogKind) <= 0) {
             AddItemAndUnlock(profile, address, dogKind, 1);
         } else if (senderKind != 2 && dogKind != 0x12) {
@@ -273,7 +273,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
                 case 0:
                     work->mStep = 4;
                     OpenMessageWindow(9, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
-                    StartBlockExchange(data_02159e74->mUnk_18, 0x74f8);
+                    StartBlockExchange(gFieldWork->mSendNetData, 0x74f8);
                     SetMusicMode(1);
                     return;
                 case 1:
@@ -325,7 +325,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             if (gBlockExchange->mState != BLOCK_EXCHANGE_STATE_DONE) {
                 return;
             }
-            if (data_02159e74->mUnk_1c->mUnk_74f0 != 0x7d0) {
+            if (gFieldWork->mReceivedNetData->mUnk_74f0 != 0x7d0) {
                 ApplyNetPartnerData(work);
                 return;
             }

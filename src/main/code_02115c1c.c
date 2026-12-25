@@ -50,7 +50,7 @@ void DrawRecordPlayer(struct ItemObject *item) {
         return;
     }
     player = item->mWork;
-    DrawCellLayout(player->mImages, player->mCellLayout, data_02159e74->mUnk_10, player->mCells, 0);
+    DrawCellLayout(player->mImages, player->mCellLayout, gFieldWork->mSubOam, player->mCells, 0);
 }
 
 // sets up the sub screen once, then turns the disc and arm backgrounds

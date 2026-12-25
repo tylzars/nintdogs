@@ -252,7 +252,7 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
             }
             break;
     }
-    if (data_02159e74->mUnk_00 != 0) {
+    if (gFieldWork->mCompeClass != 0) {
         if (courseEvent != 0) {
             obstacleIndex = GetAgilityStartedOrder();
             if (obstacleIndex == control->mNextObstacleOrder) {
@@ -297,7 +297,7 @@ void UpdateAgilityRunFieldState(struct FieldControl *control) {
                 return;
             }
             OpenPendingFieldMessage(control);
-            if (data_02159e74->mUnk_00 == 0) {
+            if (gFieldWork->mCompeClass == 0) {
                 control->mRunStep = 1;
             } else {
                 control->mRunStep = 0;

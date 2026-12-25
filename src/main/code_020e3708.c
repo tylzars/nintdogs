@@ -220,7 +220,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             if (AreBrightnessFadesClear() == 0) {
                 return;
             }
-            if (data_02159e74->mUnk_00 != 0) {
+            if (gFieldWork->mCompeClass != 0) {
                 task->mState = 0x701;
             } else {
                 task->mState = 0x706;

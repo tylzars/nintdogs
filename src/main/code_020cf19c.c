@@ -229,7 +229,7 @@ void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex) {
     sound->mSaveFlags |= 1;
 }
 
-void SetHotelTrickVoice(struct Unk020d5e78B *voice, s32 hotelSlot, s32 trickIndex) {
+void SetHotelTrickVoice(struct TrickVoice *voice, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 
@@ -267,7 +267,7 @@ void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex) {
     sound->mSaveFlags |= 1;
 }
 
-void SetHotelTrickPattern(struct Unk020d5e78C *pattern, s32 hotelSlot, s32 trickIndex) {
+void SetHotelTrickPattern(struct TrickPattern *pattern, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
     struct TrickSound *sound;
 

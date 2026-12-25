@@ -363,10 +363,10 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = GetScriptBreedBranch();
             break;
         case 0x13f2:
-            branch = (u16) (data_02159e74->mUnk_34->mUnk_04 - 1);
+            branch = (u16) (gFieldWork->mCompeArgs->mUnk_04 - 1);
             break;
         case 0x13f3:
-            if (data_02159e74->mUnk_34->mUnk_06 != 0) {
+            if (gFieldWork->mCompeArgs->mUnk_06 != 0) {
                 branch = 0;
             } else {
                 branch = 1;
@@ -434,7 +434,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = v11 == 0 ? 0 : v11 < 0xa ? 1 : v11 < 0x46 ? 2 : 3;
             break;
         case 0x13ef:
-            v12 = data_02159e74->mUnk_04->mTimer + 0x3b;
+            v12 = gFieldWork->mModeWork->mTimer + 0x3b;
             v13 = v12 / 0x3c;
             branch = v13 == 0 ? 0 : v13 <= 0xa ? 1 : v13 <= 0x14 ? 2 : v13 <= 0x1e ? 3 : 4;
             break;
@@ -449,7 +449,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 5:
-            v17 = data_02159e74->mUnk_00;
+            v17 = gFieldWork->mCompeClass;
             switch (v17) {
                 case 1:
                     branch = 0;
@@ -476,7 +476,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x1770:
-            v18 = data_02159e74->mUnk_04;
+            v18 = gFieldWork->mModeWork;
             v19 = v18->mKind == 6 ? v18->mUnk_20 : 0;
             branch = (u16) v19;
             break;

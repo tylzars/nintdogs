@@ -124,7 +124,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             OpenMessageWindow(2, 0xc32, NULL, GetFieldTagText, NULL);
             return;
         case 5:
-            if (gMessageWindow->mUnk_ac != 0) {
+            if (gMessageWindow->mIsDismissed != 0) {
                 PlayCommonSound(0x29);
             }
             if (gMessageWindow->mIsClosed == 0) {

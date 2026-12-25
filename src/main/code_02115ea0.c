@@ -24,7 +24,7 @@
 #include "sin_cos_table.h"
 
 static inline s32 IsRecordMessageReady(void) {
-    return gMessageWindow->mState != 0 && gMessageWindow->mUnk_74 != 0;
+    return gMessageWindow->mState != 0 && gMessageWindow->mIsMainScreen != 0;
 }
 
 static inline void SetRecordArmFromSound(struct ItemObject *item) {

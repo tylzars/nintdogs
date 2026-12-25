@@ -80,8 +80,8 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
         return noRequest;
     }
     window->mMessages = gMessageFiles->mUnk_04[fileIndex];
-    text = GetMessageTextById(window->mMessages, window->mMessageId, window->mUnk_80);
-    canvas = window->mUnk_5c;
+    text = GetMessageTextById(window->mMessages, window->mMessageId, window->mMessageVariant);
+    canvas = window->mTextCanvas;
     fill = 0xffff;
     MIi_CpuClear16(fill, canvas->mCanvas.mCharBase, canvas->mCharSize);
     textPosX.mValue = gMessagePosX;
@@ -91,74 +91,74 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
         textPosY = zeroPosY;
     }
     textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, text, 5, window->mUnk_84)) / 2;
-    window->mUnk_a0 = DrawTaggedTextProportional(&tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, text, 9,
-                                                 window->mUnk_84);
-    window->mUnk_78 = 0;
-    window->mUnk_74 = window->mUnk_76;
-    if (window->mUnk_74 != 0) {
-        window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_MAIN;
+    window->mNextPageText = DrawTaggedTextProportional(&tagResult, gFont, window->mTextCanvas, textPosX, textPosY, 1, 5,
+                                                       text, 9, window->mUnk_84);
+    window->mScreenFlags = 0;
+    window->mIsMainScreen = window->mNextIsMainScreen;
+    if (window->mIsMainScreen != 0) {
+        window->mScreenFlags = window->mScreenFlags | MESSAGE_WINDOW_SCREEN_MAIN;
     } else {
-        window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_SUB;
+        window->mScreenFlags = window->mScreenFlags | MESSAGE_WINDOW_SCREEN_SUB;
     }
-    window->mUnk_96 = -1;
+    window->mBlendColorIndex = -1;
     tagKind = tagResult.mKind;
     switch (tagKind) {
         case 0:
-            window->mUnk_94 = 0;
-            window->mUnk_98 = tagResult.mEndWaitFrameCount;
-            waitScreen = gMessageWindow->mUnk_04;
-            QueuePromptRows(window->mUnk_74, waitScreen, 0x480);
+            window->mPromptKind = 0;
+            window->mEndWaitTimer = tagResult.mEndWaitFrameCount;
+            waitScreen = gMessageWindow->mBaseScreenMap;
+            QueuePromptRows(window->mIsMainScreen, waitScreen, 0x480);
             break;
         case 3:
-            window->mUnk_94 = 5;
-            window->mUnk_98 = tagResult.mEndWaitFrameCount;
-            window->mUnk_70 = 0;
-            window->mUnk_72 = 0;
-            animChars = gMessageWindow->mUnk_00;
-            if (window->mUnk_74 != 0) {
+            window->mPromptKind = 5;
+            window->mEndWaitTimer = tagResult.mEndWaitFrameCount;
+            window->mAnimFrames = 0;
+            window->mAnimFrameIndex = 0;
+            animChars = gMessageWindow->mChars;
+            if (window->mIsMainScreen != 0) {
                 NNS_GfdRegisterNewVramTransferTask(7, 0x1800, OFFSET_PTR(void, animChars->mRawData, 0x800), 0x800);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, OFFSET_PTR(void, animChars->mRawData, 0x800), 0x800);
             }
-            animScreen = gMessageWindow->mUnk_14;
-            QueuePromptRows(window->mUnk_74, animScreen, 0);
+            animScreen = gMessageWindow->mAnimScreenMap;
+            QueuePromptRows(window->mIsMainScreen, animScreen, 0);
             break;
         case 1:
             isButtonOnOtherScreen = 0;
-            if (window->mUnk_74 != 0) {
+            if (window->mIsMainScreen != 0) {
                 if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                     isButtonOnOtherScreen = 1;
                 }
             } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
                 isButtonOnOtherScreen = 1;
             }
-            window->mUnk_98 = 0;
+            window->mEndWaitTimer = 0;
             if (isButtonOnOtherScreen == 0) {
-                window->mUnk_94 = 1;
-                buttonChars = gMessageWindow->mUnk_00;
-                if (window->mUnk_74 != 0) {
+                window->mPromptKind = 1;
+                buttonChars = gMessageWindow->mChars;
+                if (window->mIsMainScreen != 0) {
                     NNS_GfdRegisterNewVramTransferTask(7, 0x1800, buttonChars->mRawData, 0x800);
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, buttonChars->mRawData, 0x800);
                 }
-                baseScreen = gMessageWindow->mUnk_04;
-                if (window->mUnk_74 != 0) {
+                baseScreen = gMessageWindow->mBaseScreenMap;
+                if (window->mIsMainScreen != 0) {
                     NNS_GfdRegisterNewVramTransferTask(0xb, 0, baseScreen->mUnk_0c[0], 0x800);
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0x18, 0, baseScreen->mUnk_0c[0], 0x800);
                 }
-                buttonScreen = gMessageWindow->mUnk_0c;
-                QueuePromptRows(window->mUnk_74, buttonScreen, 0x480);
+                buttonScreen = gMessageWindow->mButtonScreenMap;
+                QueuePromptRows(window->mIsMainScreen, buttonScreen, 0x480);
             } else {
-                window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_MAIN;
-                window->mUnk_78 = window->mUnk_78 | MESSAGE_WINDOW_SCREEN_SUB;
-                window->mUnk_94 = 2;
-                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, gMessageWindow->mUnk_00->mRawData, 0x800);
-                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, gMessageWindow->mUnk_00->mRawData, 0x800);
-                promptBaseScreen = gMessageWindow->mUnk_04;
-                QueuePromptRows(window->mUnk_74, promptBaseScreen, 0x480);
-                otherButtonScreen = gMessageWindow->mUnk_0c;
-                if (window->mUnk_74 == 0) {
+                window->mScreenFlags = window->mScreenFlags | MESSAGE_WINDOW_SCREEN_MAIN;
+                window->mScreenFlags = window->mScreenFlags | MESSAGE_WINDOW_SCREEN_SUB;
+                window->mPromptKind = 2;
+                NNS_GfdRegisterNewVramTransferTask(7, 0x1800, gMessageWindow->mChars->mRawData, 0x800);
+                NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, gMessageWindow->mChars->mRawData, 0x800);
+                promptBaseScreen = gMessageWindow->mBaseScreenMap;
+                QueuePromptRows(window->mIsMainScreen, promptBaseScreen, 0x480);
+                otherButtonScreen = gMessageWindow->mButtonScreenMap;
+                if (window->mIsMainScreen == 0) {
                     NNS_GfdRegisterNewVramTransferTask(0xb, 0, otherButtonScreen->mUnk_0c[0], 0x800);
                 } else {
                     NNS_GfdRegisterNewVramTransferTask(0x18, 0, otherButtonScreen->mUnk_0c[0], 0x800);
@@ -166,15 +166,15 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             }
             break;
         case 2:
-            window->mUnk_98 = 0;
-            choiceChars = gMessageWindow->mUnk_00;
-            if (window->mUnk_74 != 0) {
+            window->mEndWaitTimer = 0;
+            choiceChars = gMessageWindow->mChars;
+            if (window->mIsMainScreen != 0) {
                 NNS_GfdRegisterNewVramTransferTask(7, 0x1800, choiceChars->mRawData, 0x800);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, choiceChars->mRawData, 0x800);
             }
-            choiceBase = gMessageWindow->mUnk_04;
-            if (window->mUnk_74 != 0) {
+            choiceBase = gMessageWindow->mBaseScreenMap;
+            if (window->mIsMainScreen != 0) {
                 NNS_GfdRegisterNewVramTransferTask(0xb, 0, choiceBase->mUnk_0c[0], 0x800);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x18, 0, choiceBase->mUnk_0c[0], 0x800);
@@ -185,8 +185,8 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                     struct TextAnchor singlePosX;
                     struct TextAnchor singlePosY;
 
-                    window->mUnk_94 = 4;
-                    singleCanvas = window->mUnk_68;
+                    window->mPromptKind = 4;
+                    singleCanvas = window->mSingleChoiceCanvas;
                     singleText = GetMessageText(window->mMessages, tagResult.mArgs[0]);
                     singlePosX.mValue = gSingleChoicePosX;
                     singlePosY.mValue = gSingleChoicePosY;
@@ -196,25 +196,25 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                     MIi_CpuClear16(singleFill, singleCanvas->mCanvas.mCharBase, singleCanvas->mCharSize);
                     DrawTaggedTextProportional(&singleResult, gFont, singleCanvas, singlePosX, singlePosY, 1, 1,
                                                singleText, 1, 0);
-                    singleView = window->mUnk_68;
-                    if (window->mUnk_74 != 0) {
+                    singleView = window->mSingleChoiceCanvas;
+                    if (window->mIsMainScreen != 0) {
                         NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, singleView->mCanvas.mCharBase,
                                                            singleView->mCharSize);
                     } else {
                         NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, singleView->mCanvas.mCharBase,
                                                            singleView->mCharSize);
                     }
-                    singleScreen = gMessageWindow->mUnk_08;
-                    QueuePromptRows(window->mUnk_74, singleScreen, 0x180);
+                    singleScreen = gMessageWindow->mChoiceScreenMap;
+                    QueuePromptRows(window->mIsMainScreen, singleScreen, 0x180);
                     break;
                 }
                 case 2:
-                    window->mUnk_94 = 3;
+                    window->mPromptKind = 3;
                     for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
                         struct TextAnchor choicePosX;
                         struct TextAnchor choicePosY;
 
-                        choiceCanvas = (&window->mUnk_60)[choiceIndex];
+                        choiceCanvas = (&window->mLeftChoiceCanvas)[choiceIndex];
                         choiceText = GetMessageText(window->mMessages, tagResult.mArgs[choiceIndex]);
                         choicePosX.mValue = gChoicePosX;
                         choicePosY.mValue = gChoicePosY;
@@ -224,38 +224,38 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                         DrawTaggedTextProportional(&choiceResult, gFont, choiceCanvas, choicePosX, choicePosY, 1, 1,
                                                    choiceText, 1, 0);
                     }
-                    leftCanvas = window->mUnk_60;
-                    if (window->mUnk_74 != 0) {
+                    leftCanvas = window->mLeftChoiceCanvas;
+                    if (window->mIsMainScreen != 0) {
                         NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, leftCanvas->mCanvas.mCharBase,
                                                            leftCanvas->mCharSize);
                     } else {
                         NNS_GfdRegisterNewVramTransferTask(0x14, 0x1c00, leftCanvas->mCanvas.mCharBase,
                                                            leftCanvas->mCharSize);
                     }
-                    rightCanvas = window->mUnk_64;
-                    if (window->mUnk_74 != 0) {
+                    rightCanvas = window->mRightChoiceCanvas;
+                    if (window->mIsMainScreen != 0) {
                         NNS_GfdRegisterNewVramTransferTask(7, 0x1e00, rightCanvas->mCanvas.mCharBase,
                                                            rightCanvas->mCharSize);
                     } else {
                         NNS_GfdRegisterNewVramTransferTask(0x14, 0x1e00, rightCanvas->mCanvas.mCharBase,
                                                            rightCanvas->mCharSize);
                     }
-                    choiceScreen = gMessageWindow->mUnk_08;
-                    QueuePromptRows(window->mUnk_74, choiceScreen, 0);
+                    choiceScreen = gMessageWindow->mChoiceScreenMap;
+                    QueuePromptRows(window->mIsMainScreen, choiceScreen, 0);
                     break;
             }
             break;
     }
-    if (window->mUnk_74 != 0) {
+    if (window->mIsMainScreen != 0) {
         NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
     } else {
         NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
     }
-    MIi_CpuCopy16(OFFSET_PTR(void, window->mUnk_18->mRawData, 0x1c0), window->mUnk_1c, 0x40);
-    if (window->mUnk_74 != 0) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, window->mUnk_1c, 0x40);
+    MIi_CpuCopy16(OFFSET_PTR(void, window->mPalette->mRawData, 0x1c0), window->mColors, 0x40);
+    if (window->mIsMainScreen != 0) {
+        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, window->mColors, 0x40);
     } else {
-        NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, window->mUnk_1c, 0x40);
+        NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, window->mColors, 0x40);
     }
     soundKind = tagResult.mSoundIndex;
     switch (soundKind) {
@@ -269,7 +269,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             PlayCommonSound(0xb);
             break;
     }
-    window->mUnk_76 = 0;
+    window->mNextIsMainScreen = 0;
     window->mFileIndex = 0xffff;
     return TRUE;
 }
@@ -324,12 +324,12 @@ void BlendChoiceColor(s32 choice, s32 frame, s32 frameCount) {
     }
     window = gMessageWindow;
     color = red | (green << 5) | (blue << 0xa);
-    dest = &window->mUnk_1c[choice + 0x1d];
-    window->mUnk_1c[choice + 0xd] = color;
+    dest = &window->mColors[choice + 0x1d];
+    window->mColors[choice + 0xd] = color;
     *dest = color;
     uploadWindow = gMessageWindow;
-    dest = uploadWindow->mUnk_1c;
-    if (uploadWindow->mUnk_74 != 0) {
+    dest = uploadWindow->mColors;
+    if (uploadWindow->mIsMainScreen != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, dest, 0x40);
         return;
     }
@@ -360,21 +360,22 @@ void BlendTextColors(s32 frame, s32 frameCount) {
         if (frame == 0) {
             startWindow = gMessageWindow;
             window = startWindow;
-            startColor = *OFFSET_PTR(u16, OFFSET_PTR(u8, startWindow->mUnk_18->mRawData, 0x1c0) + colorIndex * 2, 0x12);
+            startColor =
+                *OFFSET_PTR(u16, OFFSET_PTR(u8, startWindow->mPalette->mRawData, 0x1c0) + colorIndex * 2, 0x12);
             red = startColor & 0x1f;
             green = (startColor & 0x3e0) >> 5;
             blue = (startColor & 0x7c00) >> 0xa;
         } else if (frame == frameCount) {
             endWindow = gMessageWindow;
             window = endWindow;
-            endColor = *OFFSET_PTR(u16, endWindow->mUnk_18->mRawData, 0x1de);
+            endColor = *OFFSET_PTR(u16, endWindow->mPalette->mRawData, 0x1de);
             red = endColor & 0x1f;
             green = (endColor & 0x3e0) >> 5;
             blue = (endColor & 0x7c00) >> 0xa;
         } else {
             midWindow = gMessageWindow;
             window = midWindow;
-            colors = OFFSET_PTR(void, midWindow->mUnk_18->mRawData, 0x1c0);
+            colors = OFFSET_PTR(void, midWindow->mPalette->mRawData, 0x1c0);
             endEntry = *OFFSET_PTR(u16, colors, 0x1e);
             startEntry = *OFFSET_PTR(u16, colors + colorIndex * 2, 0x12);
             startRed = (startEntry & 0x1f) << 0x10;
@@ -386,11 +387,11 @@ void BlendTextColors(s32 frame, s32 frameCount) {
             blue =
                 frame * (((endEntry & 0x7c00) << 6 >> 0x10) - (startBlue >> 0x10)) / frameCount + (startBlue >> 0x10);
         }
-        window->mUnk_1c[colorIndex + 9] = red | (green << 5) | (blue << 0xa);
+        window->mColors[colorIndex + 9] = red | (green << 5) | (blue << 0xa);
     }
     uploadWindow = gMessageWindow;
-    buffer = uploadWindow->mUnk_1c;
-    if (uploadWindow->mUnk_74 != 0) {
+    buffer = uploadWindow->mColors;
+    if (uploadWindow->mIsMainScreen != 0) {
         NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, buffer, 0x40);
         return;
     }
@@ -439,55 +440,55 @@ void UpdateMessageWindow(void) {
         return;
     }
     isDismissed = 0;
-    gMessageWindow->mUnk_ac = isDismissed;
+    gMessageWindow->mIsDismissed = isDismissed;
     switch (gMessageWindow->mState) {
         case 0:
             if (PrintMessageWindow(gMessageWindow) == 0) {
                 return;
             }
             gMessageWindow->mState = 1;
-            gMessageWindow->mUnk_6e = 0;
+            gMessageWindow->mStateFrames = 0;
             gMessageWindow->mUnk_8c = SetupMessageWindowSlideIn;
-            gMessageWindow->mUnk_90 = 0;
-            gMessageWindow->mUnk_92 = -0xc0;
+            gMessageWindow->mBrightness = 0;
+            gMessageWindow->mScrollY = -0xc0;
             LowerMusicForMessage();
             break;
         case 1:
-            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
-            if (gMessageWindow->mUnk_6e >= 0xf) {
+            gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
+            if (gMessageWindow->mStateFrames >= 0xf) {
                 gMessageWindow->mState = 2;
-                gMessageWindow->mUnk_6e = 0;
+                gMessageWindow->mStateFrames = 0;
                 gMessageWindow->mUnk_8c = FinishMessageWindowSlideIn;
-                gMessageWindow->mUnk_90 = -8;
-                gMessageWindow->mUnk_92 = 0;
+                gMessageWindow->mBrightness = -8;
+                gMessageWindow->mScrollY = 0;
                 return;
             }
             gMessageWindow->mUnk_8c = UpdateMessageWindowSlideIn;
-            gMessageWindow->mUnk_90 = -(gMessageWindow->mUnk_6e * 8) / 15;
-            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
-            gMessageWindow->mUnk_92 = (MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12) - 0xc0;
+            gMessageWindow->mBrightness = -(gMessageWindow->mStateFrames * 8) / 15;
+            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mStateFrames << 12, 0xf000));
+            gMessageWindow->mScrollY = (MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12) - 0xc0;
             break;
         case 2:
-            switch (gMessageWindow->mUnk_94) {
+            switch (gMessageWindow->mPromptKind) {
                 case 0:
-                    if (gMessageWindow->mUnk_98 > 0) {
-                        gMessageWindow->mUnk_98 = gMessageWindow->mUnk_98 - 1;
-                        if (gMessageWindow->mUnk_98 <= 0) {
+                    if (gMessageWindow->mEndWaitTimer > 0) {
+                        gMessageWindow->mEndWaitTimer = gMessageWindow->mEndWaitTimer - 1;
+                        if (gMessageWindow->mEndWaitTimer <= 0) {
                             isDismissed = 1;
                         }
                     }
                     break;
                 case 5:
-                    gMessageWindow->mUnk_70 = gMessageWindow->mUnk_70 + 1;
-                    if (gMessageWindow->mUnk_70 >= 9) {
-                        gMessageWindow->mUnk_70 = 0;
-                        gMessageWindow->mUnk_72 = (gMessageWindow->mUnk_72 + 1) % 3;
-                        QueuePromptRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_14,
-                                        gMessageWindow->mUnk_72 * 0x180u);
+                    gMessageWindow->mAnimFrames = gMessageWindow->mAnimFrames + 1;
+                    if (gMessageWindow->mAnimFrames >= 9) {
+                        gMessageWindow->mAnimFrames = 0;
+                        gMessageWindow->mAnimFrameIndex = (gMessageWindow->mAnimFrameIndex + 1) % 3;
+                        QueuePromptRows(gMessageWindow->mIsMainScreen, gMessageWindow->mAnimScreenMap,
+                                        gMessageWindow->mAnimFrameIndex * 0x180u);
                     }
-                    if (gMessageWindow->mUnk_98 > 0) {
-                        gMessageWindow->mUnk_98 = gMessageWindow->mUnk_98 - 1;
-                        if (gMessageWindow->mUnk_98 <= 0) {
+                    if (gMessageWindow->mEndWaitTimer > 0) {
+                        gMessageWindow->mEndWaitTimer = gMessageWindow->mEndWaitTimer - 1;
+                        if (gMessageWindow->mEndWaitTimer <= 0) {
                             isDismissed = 1;
                         }
                     }
@@ -501,7 +502,7 @@ void UpdateMessageWindow(void) {
                         }
                     }
                     if (isDismissed != 0) {
-                        QueuePromptRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
+                        QueuePromptRows(gMessageWindow->mIsMainScreen, gMessageWindow->mPressedButtonScreenMap, 0x480);
                         PlayCommonSound(0xe);
                     }
                     break;
@@ -514,38 +515,39 @@ void UpdateMessageWindow(void) {
                         }
                     }
                     if (isDismissed != 0) {
-                        QueueOtherButtonRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_10, 0x480);
+                        QueueOtherButtonRows(gMessageWindow->mIsMainScreen, gMessageWindow->mPressedButtonScreenMap,
+                                             0x480);
                         PlayCommonSound(0xe);
                     }
                     break;
                 case 3:
-                    if (gMessageWindow->mUnk_9c >= 0) {
-                        gMessageWindow->mChoice = gMessageWindow->mUnk_9c;
-                        gMessageWindow->mUnk_9c = -1;
+                    if (gMessageWindow->mForcedChoice >= 0) {
+                        gMessageWindow->mChoice = gMessageWindow->mForcedChoice;
+                        gMessageWindow->mForcedChoice = -1;
                     } else {
                         gMessageWindow->mChoice = GetTouchedChoice();
                     }
                     if (gMessageWindow->mChoice >= 0) {
                         isDismissed = 1;
                         if (gMessageWindow->mChoice != 0) {
-                            gMessageWindow->mUnk_96 = 0;
+                            gMessageWindow->mBlendColorIndex = 0;
                             PlayCommonSound(1);
                         } else {
-                            gMessageWindow->mUnk_96 = 1;
+                            gMessageWindow->mBlendColorIndex = 1;
                             PlayCommonSound(0);
                         }
                     }
                     break;
                 case 4:
-                    if (gMessageWindow->mUnk_9c < 0) {
+                    if (gMessageWindow->mForcedChoice < 0) {
                         gMessageWindow->mChoice = GetTouchedSingleChoice();
                     } else {
-                        gMessageWindow->mChoice = gMessageWindow->mUnk_9c;
-                        gMessageWindow->mUnk_9c = -1;
+                        gMessageWindow->mChoice = gMessageWindow->mForcedChoice;
+                        gMessageWindow->mForcedChoice = -1;
                     }
                     if (gMessageWindow->mChoice >= 0) {
                         isDismissed = 1;
-                        gMessageWindow->mUnk_96 = 1;
+                        gMessageWindow->mBlendColorIndex = 1;
                         PlayCommonSound(0xc);
                     }
                     break;
@@ -555,56 +557,56 @@ void UpdateMessageWindow(void) {
             }
             if (gMessageWindow->mState == 2) {
                 gMessageWindow->mState = 3;
-                gMessageWindow->mUnk_6e = 0;
+                gMessageWindow->mStateFrames = 0;
             }
-            gMessageWindow->mUnk_ac = 1;
+            gMessageWindow->mIsDismissed = 1;
             break;
         case 3:
-            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
-            if (gMessageWindow->mUnk_96 >= 0) {
-                BlendChoiceColor(gMessageWindow->mUnk_96, gMessageWindow->mUnk_6e, 0xa);
+            gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
+            if (gMessageWindow->mBlendColorIndex >= 0) {
+                BlendChoiceColor(gMessageWindow->mBlendColorIndex, gMessageWindow->mStateFrames, 0xa);
             }
-            if (gMessageWindow->mUnk_6e < 0xa) {
+            if (gMessageWindow->mStateFrames < 0xa) {
                 return;
             }
             gMessageWindow->mState = 4;
-            gMessageWindow->mUnk_6e = 0;
-            switch (gMessageWindow->mUnk_94) {
+            gMessageWindow->mStateFrames = 0;
+            switch (gMessageWindow->mPromptKind) {
                 case 1:
-                    QueuePromptRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
+                    QueuePromptRows(gMessageWindow->mIsMainScreen, gMessageWindow->mButtonScreenMap, 0x480);
                     break;
                 case 2:
-                    QueueOtherButtonRows(gMessageWindow->mUnk_74, gMessageWindow->mUnk_0c, 0x480);
+                    QueueOtherButtonRows(gMessageWindow->mIsMainScreen, gMessageWindow->mButtonScreenMap, 0x480);
                     break;
             }
             break;
         case 4:
-            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
-            if (gMessageWindow->mUnk_96 >= 0) {
-                s16 fadeFrame = 0xa - gMessageWindow->mUnk_6e;
-                BlendChoiceColor(gMessageWindow->mUnk_96, fadeFrame, 0xa);
+            gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
+            if (gMessageWindow->mBlendColorIndex >= 0) {
+                s16 fadeFrame = 0xa - gMessageWindow->mStateFrames;
+                BlendChoiceColor(gMessageWindow->mBlendColorIndex, fadeFrame, 0xa);
             }
-            if (gMessageWindow->mUnk_6e < 0xa) {
+            if (gMessageWindow->mStateFrames < 0xa) {
                 return;
             }
-            if (gMessageWindow->mUnk_a0 == 0) {
+            if (gMessageWindow->mNextPageText == 0) {
                 gMessageWindow->mState = 8;
-                gMessageWindow->mUnk_6e = 0;
+                gMessageWindow->mStateFrames = 0;
                 gMessageWindow->mUnk_8c = SetupMessageWindowSlideOut;
                 RestoreMusicForMessage();
                 return;
             }
             gMessageWindow->mState = 5;
-            gMessageWindow->mUnk_6e = 0;
+            gMessageWindow->mStateFrames = 0;
             break;
         case 5:
-            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
-            BlendTextColors(gMessageWindow->mUnk_6e, 0x14);
-            if (gMessageWindow->mUnk_6e < 0x14) {
+            gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
+            BlendTextColors(gMessageWindow->mStateFrames, 0x14);
+            if (gMessageWindow->mStateFrames < 0x14) {
                 return;
             }
             gMessageWindow->mState = 6;
-            gMessageWindow->mUnk_6e = 0;
+            gMessageWindow->mStateFrames = 0;
             break;
         case 6: {
             struct TextAnchor textPosY;
@@ -614,62 +616,62 @@ void UpdateMessageWindow(void) {
             u16 *nextText;
             u8 tagResult[24];
 
-            canvas = gMessageWindow->mUnk_5c;
+            canvas = gMessageWindow->mTextCanvas;
             fill = 0xffff;
             MIi_CpuClear16(fill, canvas->mCanvas.mCharBase, canvas->mCharSize);
             window = gMessageWindow;
-            nextText = window->mUnk_a0;
+            nextText = window->mNextPageText;
             textPosX.mValue = gNextPagePosX;
             textPosY = GetZeroTextAnchor();
             textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, nextText, 5, window->mUnk_84)) / 2;
-            window->mUnk_a0 = DrawTaggedTextProportional(tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5,
-                                                         nextText, 9, window->mUnk_84);
+            window->mNextPageText = DrawTaggedTextProportional(tagResult, gFont, window->mTextCanvas, textPosX,
+                                                               textPosY, 1, 5, nextText, 9, window->mUnk_84);
         }
-            canvas = gMessageWindow->mUnk_5c;
-            if (gMessageWindow->mUnk_74 != 0) {
+            canvas = gMessageWindow->mTextCanvas;
+            if (gMessageWindow->mIsMainScreen != 0) {
                 NNS_GfdRegisterNewVramTransferTask(7, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
             }
             gMessageWindow->mState = 7;
-            gMessageWindow->mUnk_6e = 0;
+            gMessageWindow->mStateFrames = 0;
             break;
         case 7:
-            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
+            gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
             {
-                s16 revealFrame = 0x14 - gMessageWindow->mUnk_6e;
+                s16 revealFrame = 0x14 - gMessageWindow->mStateFrames;
                 BlendTextColors(revealFrame, 0x14);
             }
-            if (gMessageWindow->mUnk_6e < 0x14) {
+            if (gMessageWindow->mStateFrames < 0x14) {
                 return;
             }
             gMessageWindow->mState = 2;
-            gMessageWindow->mUnk_6e = 0;
-            MIi_CpuCopy16(OFFSET_PTR(void, gMessageWindow->mUnk_18->mRawData, 0x1c0), gMessageWindow->mUnk_1c, 0x40);
-            colors = gMessageWindow->mUnk_1c;
-            if (gMessageWindow->mUnk_74 != 0) {
+            gMessageWindow->mStateFrames = 0;
+            MIi_CpuCopy16(OFFSET_PTR(void, gMessageWindow->mPalette->mRawData, 0x1c0), gMessageWindow->mColors, 0x40);
+            colors = gMessageWindow->mColors;
+            if (gMessageWindow->mIsMainScreen != 0) {
                 NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, colors, 0x40);
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, colors, 0x40);
             }
             break;
         case 8:
-            gMessageWindow->mUnk_6e = gMessageWindow->mUnk_6e + 1;
-            if (gMessageWindow->mUnk_6e >= 0xf) {
+            gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
+            if (gMessageWindow->mStateFrames >= 0xf) {
                 gMessageWindow->mState = 0;
-                gMessageWindow->mUnk_6e = 0;
+                gMessageWindow->mStateFrames = 0;
                 gMessageWindow->mUnk_8c = FinishMessageWindowSlideOut;
-                gMessageWindow->mUnk_90 = 0;
-                gMessageWindow->mUnk_92 = 0xc0;
+                gMessageWindow->mBrightness = 0;
+                gMessageWindow->mScrollY = 0xc0;
                 if (gMessageWindow->mFileIndex == 0xffff) {
                     gMessageWindow->mIsClosed = 1;
                 }
                 return;
             }
             gMessageWindow->mUnk_8c = UpdateMessageWindowSlideOut;
-            gMessageWindow->mUnk_90 = -8 - -(gMessageWindow->mUnk_6e * 8) / 15;
-            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mUnk_6e << 12, 0xf000));
-            gMessageWindow->mUnk_92 = MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12;
+            gMessageWindow->mBrightness = -8 - -(gMessageWindow->mStateFrames * 8) / 15;
+            ease = gEaseFunctions.mSineInOut(FX_Div(gMessageWindow->mStateFrames << 12, 0xf000));
+            gMessageWindow->mScrollY = MUL_FIXED12_ROUNDED(ease, 0xc0000) >> 12;
             break;
     }
 }

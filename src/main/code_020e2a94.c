@@ -284,7 +284,7 @@ void UpdateCompeLogo(void) {
     if (logo == NULL) {
         return;
     }
-    oam = data_02159e74->mUnk_0c;
+    oam = gFieldWork->mMainOam;
     if (logo->mUnk_00 == 1) {
         logo->mUnk_04++;
         if (gCompeLogo->mUnk_04 > 0) {
@@ -387,8 +387,8 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             task->mState = 0x602;
             task->mStateFrames = 0;
             StartFadeToClear(0xf);
-            RequestPlaceItemLoad(data_02159e74->mUnk_34->mUnk_04);
-            place = data_02159e74->mUnk_34->mUnk_04;
+            RequestPlaceItemLoad(gFieldWork->mCompeArgs->mUnk_04);
+            place = gFieldWork->mCompeArgs->mUnk_04;
             if (place >= 1 && place <= 3) {
                 Vec3 b0 = {0, 0xc000, 0};
 
@@ -398,9 +398,9 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
                 SPLManager_CreateEmitter(manager, 6, &b0);
                 SPLManager_CreateEmitter(manager, 7, &b0);
             }
-            OpenDcEndWindow((s16) (data_02159e74->mUnk_34->mUnk_04 - 1));
+            OpenDcEndWindow((s16) (gFieldWork->mCompeArgs->mUnk_04 - 1));
             sound = 7;
-            soundPlace = data_02159e74->mUnk_34->mUnk_04;
+            soundPlace = gFieldWork->mCompeArgs->mUnk_04;
             if (soundPlace >= 1 && soundPlace <= 3) {
                 sound = 6;
             }

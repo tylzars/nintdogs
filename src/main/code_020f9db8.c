@@ -109,7 +109,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
     if (script->mScript.mFinished == 0) {
         return;
     }
-    if (script->mUnk_230 == 0 && data_02159e74->mUnk_04->mTimer <= 0) {
+    if (script->mUnk_230 == 0 && gFieldWork->mModeWork->mTimer <= 0) {
         line = params->mLineId;
         if (line == 0xe) {
             return;
@@ -123,7 +123,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
     lineCase = params->mLineId - 9;
     switch (lineCase) {
         case 0:
-            if ((u16) data_02159e74->mUnk_04->mTimer != 0) {
+            if ((u16) gFieldWork->mModeWork->mTimer != 0) {
                 params->mLineId = 0xd;
                 return;
             }
@@ -134,7 +134,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
             StartScriptLine(script, 0xc);
             return;
         case 4:
-            if ((u16) data_02159e74->mUnk_04->mTimer != 0) {
+            if ((u16) gFieldWork->mModeWork->mTimer != 0) {
                 return;
             }
             StartScriptLine(script, 0xe);
@@ -187,7 +187,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
     struct Unk020f9f54 *params;
 
     params = &script->mUnk_1c48;
-    roundedFrames = data_02159e74->mUnk_04->mTimer + 0x3b;
+    roundedFrames = gFieldWork->mModeWork->mTimer + 0x3b;
     script->mSecondsRemaining = roundedFrames / 0x3c;
     if (script->mWatchTimeLimit != 0 && script->mSecondsRemaining <= 0) {
         roundKind = params->mUnk_00;

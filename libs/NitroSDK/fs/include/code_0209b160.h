@@ -28,9 +28,9 @@ struct ShopTextBox;
 struct MessageWindow;
 struct Unk0209b160B;
 struct SizedTextCanvas;
-struct Unk020d5e78;
-struct Unk020d5e78B;
-struct Unk020d5e78C;
+struct DogMoveBuffer;
+struct TrickVoice;
+struct TrickPattern;
 struct Unk020e565c;
 struct KeepState;
 struct NNSG2dCharacterData;
@@ -51,7 +51,7 @@ struct Unk0211e344M;
 struct PanelHandlers;
 struct ItemEntry;
 struct ModelLoader;
-struct Unk02159e74B;
+struct FieldWork;
 struct ItemView3d;
 struct SceneHandlers;
 
@@ -104,59 +104,59 @@ struct Unk0209b160B {
 };
 
 struct MessageWindow {
-    /* 00 */ struct NNSG2dCharacterData *mUnk_00;
-    /* 04 */ struct Unk0209b160B *mUnk_04;
-    /* 08 */ struct Unk0209b160B *mUnk_08;
-    /* 0c */ struct Unk0209b160B *mUnk_0c;
-    /* 10 */ struct Unk0209b160B *mUnk_10;
-    /* 14 */ struct Unk0209b160B *mUnk_14;
-    /* 18 */ NNSG2dPaletteData *mUnk_18;
-    /* 1c */ u16 mUnk_1c[0x20];
-    /* 5c */ struct SizedTextCanvas *mUnk_5c;
-    /* 60 */ struct SizedTextCanvas *mUnk_60;
-    /* 64 */ struct SizedTextCanvas *mUnk_64;
-    /* 68 */ struct SizedTextCanvas *mUnk_68;
+    /* 00 */ struct NNSG2dCharacterData *mChars;
+    /* 04 */ struct Unk0209b160B *mBaseScreenMap;
+    /* 08 */ struct Unk0209b160B *mChoiceScreenMap;
+    /* 0c */ struct Unk0209b160B *mButtonScreenMap;
+    /* 10 */ struct Unk0209b160B *mPressedButtonScreenMap;
+    /* 14 */ struct Unk0209b160B *mAnimScreenMap;
+    /* 18 */ NNSG2dPaletteData *mPalette;
+    /* 1c */ u16 mColors[0x20];
+    /* 5c */ struct SizedTextCanvas *mTextCanvas;
+    /* 60 */ struct SizedTextCanvas *mLeftChoiceCanvas;
+    /* 64 */ struct SizedTextCanvas *mRightChoiceCanvas;
+    /* 68 */ struct SizedTextCanvas *mSingleChoiceCanvas;
     /* 6c */ s16 mState;
-    /* 6e */ s16 mUnk_6e;
-    /* 70 */ s16 mUnk_70;
-    /* 72 */ s16 mUnk_72;
-    /* 74 */ s16 mUnk_74;
-    /* 76 */ s16 mUnk_76;
-    /* 78 */ u16 mUnk_78;
+    /* 6e */ s16 mStateFrames;
+    /* 70 */ s16 mAnimFrames;
+    /* 72 */ s16 mAnimFrameIndex;
+    /* 74 */ s16 mIsMainScreen;
+    /* 76 */ s16 mNextIsMainScreen;
+    /* 78 */ u16 mScreenFlags;
     /* 7a */ u16 mFileIndex;
     /* 7c */ s32 mMessageId;
-    /* 80 */ s32 mUnk_80;
+    /* 80 */ s32 mMessageVariant;
     /* 84 */ u16 *(*mUnk_84)(s32, s32);
     /* 88 */ struct Unk020cb9f8 *mMessages;
     /* 8c */ void (*mUnk_8c)(struct MessageWindow *);
-    /* 90 */ s16 mUnk_90;
-    /* 92 */ s16 mUnk_92;
-    /* 94 */ s16 mUnk_94;
-    /* 96 */ s16 mUnk_96;
-    /* 98 */ s16 mUnk_98;
+    /* 90 */ s16 mBrightness;
+    /* 92 */ s16 mScrollY;
+    /* 94 */ s16 mPromptKind;
+    /* 96 */ s16 mBlendColorIndex;
+    /* 98 */ s16 mEndWaitTimer;
     /* 9a */ s16 mChoice;
-    /* 9c */ s16 mUnk_9c;
+    /* 9c */ s16 mForcedChoice;
     /* 9e */ u8 pad_9e[0x2];
-    /* a0 */ u16 *mUnk_a0;
+    /* a0 */ u16 *mNextPageText;
     /* a4 */ s32 mIsClosed;
     /* a8 */ s32 mUnk_a8;
-    /* ac */ s32 mUnk_ac;
+    /* ac */ s32 mIsDismissed;
 };
 
-struct Unk020d5e78B {
+struct TrickVoice {
     /* 0 */ u8 pad_00[0x13c];
 };
 
-struct Unk020d5e78C {
+struct TrickPattern {
     /* 0 */ u8 pad_00[0x40];
 };
 
-struct Unk020d5e78 {
-    /* 000 */ struct DogSaveData mUnk_00;
-    /* 85c */ struct Unk020d5e78B mUnk_85c;
-    /* 998 */ struct Unk020d5e78C mUnk_998;
-    /* 9d8 */ struct Unk020d5e78B mUnk_9d8;
-    /* b14 */ struct Unk020d5e78C mUnk_b14;
+struct DogMoveBuffer {
+    /* 000 */ struct DogSaveData mDog;
+    /* 85c */ struct TrickVoice mVoice;
+    /* 998 */ struct TrickPattern mPattern;
+    /* 9d8 */ struct TrickVoice mSwapVoice;
+    /* b14 */ struct TrickPattern mSwapPattern;
 };
 
 struct Unk0211e344F {
@@ -243,22 +243,22 @@ struct PanelHandlers {
     /* 1c */ void (*mAdvanceClose)();
 };
 
-struct Unk02159e74B {
-    /* 00 */ s16 mUnk_00;
+struct FieldWork {
+    /* 00 */ s16 mCompeClass;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct FieldModeWork *mUnk_04;
-    /* 08 */ struct View3d *mUnk_08;
-    /* 0c */ struct OamBuffer *mUnk_0c;
-    /* 10 */ struct OamBuffer *mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ struct Unk020e565c *mUnk_18;
-    /* 1c */ struct Unk020e565c *mUnk_1c;
-    /* 20 */ s16 mUnk_20;
+    /* 04 */ struct FieldModeWork *mModeWork;
+    /* 08 */ struct View3d *mView3d;
+    /* 0c */ struct OamBuffer *mMainOam;
+    /* 10 */ struct OamBuffer *mSubOam;
+    /* 14 */ s32 mAgilityObjects;
+    /* 18 */ struct Unk020e565c *mSendNetData;
+    /* 1c */ struct Unk020e565c *mReceivedNetData;
+    /* 20 */ s16 mDogCount;
     /* 22 */ u8 pad_22[0x2];
-    /* 24 */ struct DogSaveData *mUnk_24[3];
-    /* 30 */ struct Unk020d5e78 *mUnk_30;
-    /* 34 */ struct CompeFieldArgs *mUnk_34;
-    /* 38 */ struct NetFieldArgs *mUnk_38;
+    /* 24 */ struct DogSaveData *mDogs[3];
+    /* 30 */ struct DogMoveBuffer *mDogMoveBuffer;
+    /* 34 */ struct CompeFieldArgs *mCompeArgs;
+    /* 38 */ struct NetFieldArgs *mNetArgs;
 };
 
 struct ItemView3d {
@@ -278,7 +278,7 @@ struct ItemView3d {
 extern struct SceneHandlers gKennelTopSceneHandlers;
 extern s32 gKennelIntroShown;
 extern struct MessageWindow *gMessageWindow;
-extern struct Unk02159e74B *data_02159e74;
+extern struct FieldWork *gFieldWork;
 
 void UpdateKennelTopSceneEnter(struct KennelTopScene *scene);
 void SetupKennelTopSceneEnter(struct KennelTopScene *scene);

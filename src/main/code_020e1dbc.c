@@ -149,7 +149,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     dog = GetDogObject(dogSlot);
     save = GetDogSaveData(dog);
     refusal = -1;
-    task = data_02159e74->mUnk_04;
+    task = gFieldWork->mModeWork;
     if (task->mKind != 7) {
         purpose = 0;
     } else {
@@ -264,7 +264,7 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
                 OpenMessageWindow(0, message->mMessageId, message->mVariant, GetPickedDogNameInsert, 0);
             } else {
                 field->mRunStep = 2;
-                OpenMessageWindow(0, 0x44d, GetDogSelectMessageVariant(data_02159e74->mUnk_04), GetPickedDogNameInsert,
+                OpenMessageWindow(0, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork), GetPickedDogNameInsert,
                                   0);
             }
             SetSelectedDog(GetPickedDogIndex());

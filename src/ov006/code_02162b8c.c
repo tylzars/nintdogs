@@ -232,7 +232,7 @@ void func_ov006_02163050(void) {
     if (v1->mUnk_184 == 0) {
         return;
     }
-    if (data_02159e74->mUnk_00 != 0) {
+    if (gFieldWork->mCompeClass != 0) {
         for (v4 = 0; v4 < gAgiMap->mUnk_00; v4++) {
             v7 = 1;
             for (v8 = 0; v8 < 2; v8++) {
@@ -267,7 +267,7 @@ void func_ov006_02163050(void) {
             DrawLayoutCell(v17->mUnk_15c, v17->mUnk_158, gConsole->mSubOamBuffer, &b16, 0, 0x28);
         }
     }
-    if (data_02159e74->mUnk_00 != 0 && (v19 = gAgiMap->mUnk_00 - 1) >= 0) {
+    if (gFieldWork->mCompeClass != 0 && (v19 = gAgiMap->mUnk_00 - 1) >= 0) {
         do {
             for (v20 = 0; v20 < 2; v20++) {
                 v24 = gAgiMap;

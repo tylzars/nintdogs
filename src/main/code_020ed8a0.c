@@ -198,7 +198,7 @@ void UpdateConsoleTouchEnabled(void) {
     gate2 = 0;
     gate3 = 0;
     allowed = 1;
-    if (data_02159e74 != 0) {
+    if (gFieldWork != 0) {
         record = gFieldControl;
         if (record->mStep != 1 && record->mState != 0x2d) {
             allowed = 0;
@@ -216,7 +216,7 @@ void UpdateConsoleTouchEnabled(void) {
     if (mainOnTop != 0) {
         covered = 0;
         box = gMessageWindow;
-        if (box->mState != 0 && box->mUnk_74 == 0) {
+        if (box->mState != 0 && box->mIsMainScreen == 0) {
             covered = 1;
         }
         if (covered != 0) {
@@ -225,7 +225,7 @@ void UpdateConsoleTouchEnabled(void) {
     } else {
         coveredSub = 0;
         boxSub = gMessageWindow;
-        if (boxSub->mState != 0 && boxSub->mUnk_74 != 0) {
+        if (boxSub->mState != 0 && boxSub->mIsMainScreen != 0) {
             coveredSub = 1;
         }
         if (coveredSub != 0) {

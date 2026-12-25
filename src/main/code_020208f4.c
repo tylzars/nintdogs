@@ -2867,7 +2867,7 @@ void ApplyCompeExitStats(struct DogObject *dog) {
 void ApplyFieldExitStats(struct DogObject *dog) {
     switch (gFieldSetup->mMode) {
         case 3:
-            if (data_02159e74->mUnk_00 == 0) {
+            if (gFieldWork->mCompeClass == 0) {
                 SetExitDogStat(dog, 1, 0);
                 SetExitDogStat(dog, 5, 0);
             } else {

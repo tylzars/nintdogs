@@ -336,7 +336,7 @@ void PrintDogSelectText(void) {
         }
     }
     messages = gMessageFiles->mUnk_04[0];
-    record = data_02159e74->mUnk_04;
+    record = gFieldWork->mModeWork;
     messageIndex = 0;
     if (record->mKind != 7) {
         kind = 0;

@@ -358,7 +358,7 @@ void DrawPiano(struct ItemObject *item) {
         return;
     }
     work = item->mWork;
-    DrawCellLayout(work->mCells, work->mCellLayout, data_02159e74->mUnk_10, &work->mCellStates, 0);
+    DrawCellLayout(work->mCells, work->mCellLayout, gFieldWork->mSubOam, &work->mCellStates, 0);
 }
 
 void UpdatePianoDisplay(struct ItemObject *item) {
