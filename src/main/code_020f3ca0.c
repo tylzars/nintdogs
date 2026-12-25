@@ -34,34 +34,34 @@
 #include "main/code_02108470.h"
 #include "registers.h"
 
-u16 data_02144ce0[4] = {0x17, 0x18, 0xffff, 0};
+u16 gKeepBackButtonCells[4] = {0x17, 0x18, 0xffff, 0};
 u16 data_02144ce8[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
 
-s32 func_020f4818(void) {
-    struct Console *v1;
-    s32 v2;
-    struct Unk020ee564 *v3;
-    s32 v4;
-    char *v5;
-    s32 v6;
+BOOL LoadKeepItemIcon(void) {
+    struct Console *console;
+    s32 isDone;
+    struct Unk020ee564 *mainLayout;
+    s32 itemId;
+    char *itemStem;
+    s32 archiveId;
 
-    v1 = data_02159eb4;
-    v2 = 1;
-    v3 = &((struct Unk020edfdc *) v1->mLayers)->mUnk_294;
-    if (v1->mKeep.mOtherButtonsHidden == 0 && (v4 = data_02159e94->mUnk_7e) >= 0) {
-        if (v3->mUnk_00 != 0) {
-            v2 = 0;
+    console = data_02159eb4;
+    isDone = 1;
+    mainLayout = &((struct Unk020edfdc *) console->mLayers)->mUnk_294;
+    if (console->mKeep.mOtherButtonsHidden == 0 && (itemId = data_02159e94->mUnk_7e) >= 0) {
+        if (mainLayout->mUnk_00 != 0) {
+            isDone = 0;
         } else {
-            v5 = func_020ff880(0, v4);
+            itemStem = func_020ff880(0, itemId);
             if (func_020ff0c8() != 0) {
-                v6 = func_020ff8a0(func_020ff59c(0, v4)->mCategory);
-                func_020ff1b4(v6);
-                func_020ff75c(v6, 1, 0x1b, v5, 2);
-                func_02102d24(v2, 0x1b, 2);
+                archiveId = func_020ff8a0(func_020ff59c(0, itemId)->mCategory);
+                func_020ff1b4(archiveId);
+                func_020ff75c(archiveId, 1, 0x1b, itemStem, 2);
+                func_02102d24(isDone, 0x1b, 2);
             }
         }
     }
-    return v2;
+    return isDone;
 }
 
 void func_020f45a8(struct KeepState *a0) {
@@ -89,7 +89,7 @@ void func_020f45a8(struct KeepState *a0) {
         return;
     }
     v2 = 0;
-    if (gItemManager != 0) {
+    if (gItemManager != NULL) {
         v2 = func_020dc654();
     }
     switch (v2) {
@@ -112,7 +112,7 @@ void func_020f45a8(struct KeepState *a0) {
             }
             break;
     }
-    if (a0->mItemIconPending != 0 && func_020f4818() != 0) {
+    if (a0->mItemIconPending != 0 && LoadKeepItemIcon() != 0) {
         a0->mItemIconPending = 0;
     }
     v3 = 0;
@@ -155,11 +155,11 @@ void func_020f45a8(struct KeepState *a0) {
     func_02102c14(3, 0x1d, v8);
 }
 
-void func_020f434c(struct KeepState *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void HideKeepCells(struct KeepState *a0) {
+    s32 subIndex;
+    s32 subOff;
+    s32 mainIndex;
+    s32 mainOff;
 
     func_02102c14(3, 0x19, 0);
     func_02102c14(3, 0x1a, 0);
@@ -185,12 +185,12 @@ void func_020f434c(struct KeepState *a0) {
     func_02102c14(3, 0x18, 0);
     func_02102c14(3, 0x24, 0);
     func_02102c14(3, 0x25, 0);
-    v1 = 0;
-    v2 = 0;
+    subIndex = 0;
+    subOff = 0;
     do {
-        func_02102c14(3, (u16) (v1 + 0xd), v2);
-        v1++;
-    } while (v1 < 0xa);
+        func_02102c14(3, (u16) (subIndex + 0xd), subOff);
+        subIndex++;
+    } while (subIndex < 0xa);
     func_02102c14(1, 0x1f, 0);
     func_02102c14(1, 0x20, 0);
     func_02102c14(1, 0x22, 0);
@@ -198,81 +198,81 @@ void func_020f434c(struct KeepState *a0) {
     func_02102c14(1, 0x18, 0);
     func_02102c14(1, 0x24, 0);
     func_02102c14(1, 0x25, 0);
-    v3 = 0;
-    v4 = 0;
+    mainIndex = 0;
+    mainOff = 0;
     do {
-        func_02102c14(1, (u16) (v3 + 0xd), v4);
-        v3++;
-    } while (v3 < 0xa);
+        func_02102c14(1, (u16) (mainIndex + 0xd), mainOff);
+        mainIndex++;
+    } while (mainIndex < 0xa);
 }
 
-struct CellState *func_020f4084(u32 a0) {
-    s32 v16;
-    s32 v18;
-    u32 v15;
-    s32 v19;
-    s32 v25;
-    s32 v24;
-    s32 v27;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    u16 b0[9] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
-    u16 b18[10] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16};
+struct CellState *ShowKeepNumber(u32 value) {
+    s32 index;
+    s32 digitCount;
+    u32 divisor;
+    s32 digitIndex;
+    s32 zeroCell;
+    s32 padIndex;
+    s32 hideIndex;
+    s32 rightX;
+    s32 shift;
+    s32 moveIndex;
+    u16 digitCells[9] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    u16 sourceCells[10] = {0xd, 0xe, 0xf, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16};
 
-    v15 = 1;
-    v16 = 0;
+    divisor = 1;
+    index = 0;
     do {
-        func_02102c14(3, b0[v16], v15);
-        v16++;
-    } while (v16 < 9);
+        func_02102c14(3, digitCells[index], divisor);
+        index++;
+    } while (index < 9);
     func_02102c14(3, 0xb, 1);
     func_02102c14(3, 0xc, 1);
     func_02102c14(3, 0xa, 1);
-    v18 = func_0209afe4(a0, 9);
-    v19 = 0;
-    if (v18 > 0) {
+    digitCount = func_0209afe4(value, 9);
+    digitIndex = 0;
+    if (digitCount > 0) {
         do {
-            func_02103240(3, b0[v19], func_02103268(3, b18[a0 / v15 % 10]));
-            v15 *= 0xa;
-            v19++;
-        } while (v19 < v18);
+            func_02103240(3, digitCells[digitIndex], func_02103268(3, sourceCells[value / divisor % 10]));
+            divisor *= 0xa;
+            digitIndex++;
+        } while (digitIndex < digitCount);
     }
-    v24 = v18;
-    if (v18 < 9) {
-        v25 = b18[0];
+    padIndex = digitCount;
+    if (digitCount < 9) {
+        zeroCell = sourceCells[0];
         do {
-            func_02103240(3, b0[v24], func_02103268(3, v25));
-            v24++;
-        } while (v24 < 9);
+            func_02103240(3, digitCells[padIndex], func_02103268(3, zeroCell));
+            padIndex++;
+        } while (padIndex < 9);
     }
-    if (v18 < 3) {
-        v18 = 3;
+    if (digitCount < 3) {
+        digitCount = 3;
     }
-    v27 = v18;
-    if (v18 < 9) {
+    hideIndex = digitCount;
+    if (digitCount < 9) {
         do {
-            func_02102c14(3, b0[v27], 0);
-            v27++;
-        } while (v27 < 9);
+            func_02102c14(3, digitCells[hideIndex], 0);
+            hideIndex++;
+        } while (hideIndex < 9);
     }
     func_02102c14(3, 0xc, 0);
-    if (a0 < 0x186a0) {
+    if (value < 0x186a0) {
         func_02102c14(3, 0xb, 0);
     }
-    v29 = func_0210306c(3, 9);
-    v30 = v29 - func_0210306c(3, b0[v18 - 1]);
-    v31 = 0;
+    rightX = func_0210306c(3, 9);
+    shift = rightX - func_0210306c(3, digitCells[digitCount - 1]);
+    moveIndex = 0;
     do {
-        func_02102df4(3, b0[v31], (s16) v30, 0);
-        v31++;
-    } while (v31 < 9);
-    func_02102df4(3, 0xb, (s16) v30, 0);
-    func_02102df4(3, 0xc, (s16) v30, 0);
-    func_02102df4(3, 0xa, (s16) v30, 0);
+        func_02102df4(3, digitCells[moveIndex], (s16) shift, 0);
+        moveIndex++;
+    } while (moveIndex < 9);
+    func_02102df4(3, 0xb, (s16) shift, 0);
+    func_02102df4(3, 0xc, (s16) shift, 0);
+    func_02102df4(3, 0xa, (s16) shift, 0);
 }
 
-void func_020f3fb0(void) {
+void HideKeepNumber(void) {
     func_02102c14(3, 1, 0);
     func_02102c14(3, 2, 0);
     func_02102c14(3, 3, 0);
@@ -287,53 +287,53 @@ void func_020f3fb0(void) {
     func_02102c14(3, 0xa, 0);
 }
 
-void func_020f3e10(struct KeepState *a0, s32 a1) {
-    s32 v1;
-    volatile u16 b28;
+void InitKeep(struct KeepState *keep, s32 isEnabled) {
+    s32 flag;
+    volatile u16 zero;
 
-    b28 = 0;
-    MIi_CpuClear16(b28, a0, 0x22c);
-    a0->mEnabled = a1;
-    v1 = 1;
-    a0->mTouchEnabled = v1;
+    zero = 0;
+    MIi_CpuClear16(zero, keep, 0x22c);
+    keep->mEnabled = isEnabled;
+    flag = 1;
+    keep->mTouchEnabled = flag;
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
-        v1 = 0;
+        flag = 0;
     }
-    a0->mTouchOnMain = v1;
-    a0->mUnk_48 = 0;
-    a0->mUnk_4c = 0;
-    a0->mItemIconVisible = 0;
-    a0->mPrevItemIconVisible = 0;
-    a0->mItemIconPending = 0;
-    a0->mUnk_5c = 0;
-    a0->mUnk_60 = 0;
-    a0->mBackButtonVisible = 1;
-    a0->mUseAltBackButton = 0;
-    func_02107ebc(&a0->mSubBackButton, 3, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&a0->mMainBackButton, 1, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&a0->mUnk_e4, 3, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&a0->mUnk_120, 1, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    func_02107ebc(&a0->mUnk_15c, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    keep->mTouchOnMain = flag;
+    keep->mUnk_48 = 0;
+    keep->mUnk_4c = 0;
+    keep->mItemIconVisible = 0;
+    keep->mPrevItemIconVisible = 0;
+    keep->mItemIconPending = 0;
+    keep->mUnk_5c = 0;
+    keep->mUnk_60 = 0;
+    keep->mBackButtonVisible = 1;
+    keep->mUseAltBackButton = 0;
+    func_02107ebc(&keep->mSubBackButton, 3, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    func_02107ebc(&keep->mMainBackButton, 1, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    func_02107ebc(&keep->mUnk_e4, 3, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    func_02107ebc(&keep->mUnk_120, 1, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    func_02107ebc(&keep->mUnk_15c, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
 }
 
-void func_020f3ca0(struct KeepState *a0) {
-    if (a0->mEnabled != 0) {
-        a0->mBackButtonVisible = 1;
-        a0->mTouchEnabled = 1;
-        a0->mItemIconPending = 0;
-        func_020f434c(a0);
-        func_020f4084(data_02159eb4->mMoney);
+void SetupKeep(struct KeepState *keep) {
+    if (keep->mEnabled != 0) {
+        keep->mBackButtonVisible = 1;
+        keep->mTouchEnabled = 1;
+        keep->mItemIconPending = 0;
+        HideKeepCells(keep);
+        ShowKeepNumber(data_02159eb4->mMoney);
         HideMoneyCounter();
         data_02159eb4->mKeep.mOtherButtonsHidden = 1;
-        func_02108378(&a0->mSubBackSlide, 3, data_02144ce0, 0x17, -0x40, 0, 0x10);
-        func_02108378(&a0->mMainBackSlide, 1, data_02144ce0, 0x17, -0x40, 0, 0x10);
-        func_021083fc(&a0->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
-        func_021083fc(&a0->mUnk_1f8, 1, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
-        func_021080b8(&a0->mSubBackSlide);
-        func_021080b8(&a0->mMainBackSlide);
-        func_021080b8(&a0->mUnk_1d8);
-        func_021080b8(&a0->mUnk_1f8);
-        func_020f335c(0);
+        func_02108378(&keep->mSubBackSlide, 3, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
+        func_02108378(&keep->mMainBackSlide, 1, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
+        func_021083fc(&keep->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
+        func_021083fc(&keep->mUnk_1f8, 1, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
+        func_021080b8(&keep->mSubBackSlide);
+        func_021080b8(&keep->mMainBackSlide);
+        func_021080b8(&keep->mUnk_1d8);
+        func_021080b8(&keep->mUnk_1f8);
+        SetKeepBlink(0);
         return;
     }
     func_02102770(1, 0);

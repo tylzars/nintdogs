@@ -51,12 +51,12 @@ const struct Unk02144484B *data_02144484[3] = {&data_021315c0, &data_021315ac, &
 void func_020e1d68(struct Unk020e1d68 *a0) {
     s32 v1;
 
-    v1 = a0->mUnk_04;
+    v1 = a0->mState;
     switch (v1) {
         default:
             return;
         case 0:
-            a0->mUnk_04 = 0x200;
+            a0->mState = 0x200;
             a0->mUnk_06 = 0;
             return;
         case 0x200:

@@ -49,41 +49,41 @@
 #include "screen_data_unpack.h"
 #include "main/code_020f7694.h"
 
-void func_020f8248(struct Unk020f8248Z *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
-    Unk02085d14 *v5;
+void InitLiveTestScene(struct Unk020f8248Z *liveTest) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *cells;
+    NNSG2dBinaryFileHeader *palette;
+    Unk02085d14 *nceData;
 
     func_020ff1b4(9);
     func_020f9a28();
-    v1 = func_020ff0dc(9, "/script.bnbl");
-    v2 = func_020ff0dc(9, "/script.bncl");
-    v3 = func_020ff0dc(9, "/script.nce.bncd");
-    v4 = func_020ff0dc(9, "/script.NCLR");
-    func_0210350c(2, v1);
-    func_02103540(2, v2);
-    func_0210334c(2, v3);
-    func_021032f0(2, v4);
+    rects = func_020ff0dc(9, "/script.bnbl");
+    cellLayout = func_020ff0dc(9, "/script.bncl");
+    cells = func_020ff0dc(9, "/script.nce.bncd");
+    palette = func_020ff0dc(9, "/script.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_0210334c(2, cells);
+    func_021032f0(2, palette);
     func_02102640();
     func_02102c14(2, 3, 1);
     func_02102c14(2, 4, 1);
     func_02102df4(2, 3, 0, 0);
     func_02102df4(2, 4, 0, 0);
     func_020f2774();
-    v5 = func_021032b0(2);
-    func_020f2314(0, v5, func_021032d0(2), 4, 0);
+    nceData = func_021032b0(2);
+    func_020f2314(0, nceData, func_021032d0(2), 4, 0);
     ClearScriptText();
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 1;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
     func_020ed458(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     func_020fa2b0(1);
     func_020ed59c(2, 2, 5);
-    a0->mUnk_00 = 0;
-    a0->mUnk_0c = 0x1f4;
-    a0->mUnk_0e = 0;
-    a0->mUnk_1c10 = 0;
-    a0->mUnk_1c16 = 0;
-    a0->mUnk_1c14 = 0;
+    liveTest->mStateFrames = 0;
+    liveTest->mMessageId = 0x1f4;
+    liveTest->mVariantIndex = 0;
+    liveTest->mIsPaging = FALSE;
+    liveTest->mPageIndex = 0;
+    liveTest->mPageCount = 0;
 }

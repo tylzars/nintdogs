@@ -9,14 +9,14 @@ struct KeepState;
 
 extern s16 data_02159ebc;
 
-void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
-                   s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8);
-void func_020f335c(s32 a0);
-void func_020f34fc(struct KeepState *a0);
-void func_020f3414(struct KeepState *a0);
-void func_020f3568(struct KeepState *a0);
-void func_020f389c(s32 a0, struct KeepState *a1, s16 a2, s16 a3);
+void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struct Unk020861a4Z posX,
+                     struct Unk020861a4Z posY, s32 charSpacing, s32 lineSpacing, u16 *text, s32 color, s32 charNumber);
+void SetKeepBlink(s32 blinkKind);
+void UpdateKeep(struct KeepState *keepArg);
+void UpdateKeepCells(struct KeepState *keep);
+void UpdateKeepTouch(struct KeepState *keep);
+void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY);
 void func_020f39a4(struct KeepState *a0);
 void func_020f3abc(struct KeepState *a0);
-void func_020f3c6c(struct KeepState *a0);
-void func_020f3c80(struct KeepState *a0);
+void HideKeepBackButton(struct KeepState *keep);
+void EnableKeepTouch(struct KeepState *keep);

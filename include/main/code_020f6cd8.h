@@ -4,11 +4,11 @@
 
 extern u16 data_02159ec0[];
 extern u16 data_02159ed8[];
-extern u16 data_02159ef0[];
-extern u16 data_02159f08[];
+extern u16 gScriptTimeText[];
+extern u16 gScriptNumberText[];
 
-void func_020f6cd8(void);
-void *func_020f6d34(s32 a0, s32 a1);
+void InitScriptWindow(void);
+void *GetScriptTagText(s32 tag, s32 entry);
 void *func_020f7178();
 u16 *func_020f71f8(s32 a0);
 void *func_020f72ec(s32 a0);

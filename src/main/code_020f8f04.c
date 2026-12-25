@@ -96,12 +96,12 @@ s32 func_020f9b30(s32 slot) {
 }
 
 void ResetKeepButtons(void) {
-    func_020f3c80(&data_02159eb4->mKeep);
+    EnableKeepTouch(&data_02159eb4->mKeep);
     data_02159eb4->mKeepPress = 0;
 }
 
 void ConsoleResetKeepButtons(void) {
-    func_020f3c80(&data_02159eb4->mKeep);
+    EnableKeepTouch(&data_02159eb4->mKeep);
     data_02159eb4->mKeepPress = 0;
 }
 
@@ -109,7 +109,7 @@ void func_020f9a28(void) {
     struct Console *manager;
     s32 mode;
 
-    func_020f3c6c(&data_02159eb4->mKeep);
+    HideKeepBackButton(&data_02159eb4->mKeep);
     manager = data_02159eb4;
     mode = manager->mMode;
     if (mode == 9) {
@@ -121,7 +121,7 @@ void func_020f9a28(void) {
     if (!manager) {
         return;
     }
-    func_020f3fb0();
+    HideKeepNumber();
     func_02102c14(3, 0, 0);
 }
 
@@ -379,7 +379,7 @@ s32 IsDcScriptCountCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mUnk_0c.mUnk_10;
+        cue = GetScriptSceneWork(manager)->mScript.mUnk_10;
     }
     return cue;
 }
@@ -394,7 +394,7 @@ s32 IsDcScriptResultCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mUnk_0c.mUnk_14;
+        cue = GetScriptSceneWork(manager)->mScript.mUnk_14;
     }
     return cue;
 }
@@ -461,7 +461,7 @@ s32 IsAgScriptCountCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mUnk_0c.mUnk_10;
+        cue = GetScriptSceneWork(manager)->mScript.mUnk_10;
     }
     return cue;
 }
@@ -499,7 +499,7 @@ void ShowAgTimeOut(void) {
         return;
     }
     func_020eea98(2);
-    data_02159eb4->mScriptData.mUnk_08 = 0x11;
+    data_02159eb4->mScriptData.mNextLineId = 0x11;
     func_020fb044(3);
 }
 
@@ -508,7 +508,7 @@ void ShowAgCourseDone(void) {
         return;
     }
     func_020eea98(2);
-    data_02159eb4->mScriptData.mUnk_08 = 0x12;
+    data_02159eb4->mScriptData.mNextLineId = 0x12;
     func_020fb044(4);
 }
 
@@ -532,7 +532,7 @@ s32 IsDsScriptCountCue(void) {
         return cue;
     }
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mUnk_0c.mUnk_10;
+        cue = GetScriptSceneWork(manager)->mScript.mUnk_10;
     }
     return cue;
 }
@@ -554,7 +554,7 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
-    data_02159eb4->mScriptData.mUnk_10 = 8;
+    data_02159eb4->mScriptData.mState = 8;
     SetDsListCount(count);
     func_020fb044(9);
     manager = data_02159eb4;

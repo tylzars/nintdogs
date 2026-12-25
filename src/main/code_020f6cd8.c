@@ -42,9 +42,9 @@
 #include "main/data_02131330.h"
 
 u16 data_02159ec0[12];
-u16 data_02159ef0[12];
+u16 gScriptTimeText[12];
 u16 data_02159ed8[12];
-u16 data_02159f08[128];
+u16 gScriptNumberText[128];
 
 u16 *func_020f75b0(s32 a0) {
     s32 v1;
@@ -252,7 +252,7 @@ void *func_020f7178(s32 a0) {
     s32 v3;
 
     v1 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e));
-    v2 = 0;
+    v2 = NULL;
     v3 = data_02159e7c->mUnk_06;
     switch (v3) {
         default:
@@ -267,119 +267,122 @@ void *func_020f7178(s32 a0) {
             v2 = &v1->mUnk_7d8;
             break;
     }
-    func_020ecffc(v2->mUnk_04, data_02159f08);
-    return data_02159f08;
+    func_020ecffc(v2->mUnk_04, gScriptNumberText);
+    return gScriptNumberText;
 }
 
-void *func_020f6d34(s32 a0, s32 a1) {
-    void *v1;
-    s32 v2;
-    s32 v3;
-    s16 v4;
-    s32 v5;
-    struct Unk020f6d34 *v6;
+void *GetScriptTagText(s32 tag, s32 entry) {
+    void *text;
+    s32 isAlternate;
+    s32 value;
+    s16 hundredths;
+    s32 messageId;
+    struct Unk020f6d34 *record;
 
-    v1 = (u8 *) L"[\x30ab\x30cd\x3061\x3083\x3093]";
-    switch (a0) {
+    text = (u8 *) L"[\x30ab\x30cd\x3061\x3083\x3093]";
+    switch (tag) {
         case 0x30000:
-            if (a1 == 0) {
+            if (entry == 0) {
                 return func_020ce86c();
             }
-            if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
-                v2 = 1;
+            if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
+                isAlternate = 1;
             } else {
-                v2 = 0;
+                isAlternate = 0;
             }
-            return func_020cbbe8(data_02159e30->mUnk_38,
-                                 ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_08, 1);
+            return func_020cbbe8(
+                data_02159e30->mUnk_38,
+                ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(entry, isAlternate)->mUnk_02].mUnk_08, 1);
         case 0x30002:
-            if (a1 == 0) {
+            if (entry == 0) {
                 return GetDogName(data_02159e7c->mUnk_0e);
             }
-            if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
-                v2 = 1;
+            if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
+                isAlternate = 1;
             } else {
-                v2 = 0;
+                isAlternate = 0;
             }
-            return func_020cbbe8(data_02159e30->mUnk_38,
-                                 ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_08, 0);
+            return func_020cbbe8(
+                data_02159e30->mUnk_38,
+                ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(entry, isAlternate)->mUnk_02].mUnk_08, 0);
         case 0x30003:
-            if (a1 == 0) {
+            if (entry == 0) {
                 return func_020cac38(func_020f9b30(data_02159e7c->mUnk_0e));
             }
-            if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
-                v2 = 1;
+            if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
+                isAlternate = 1;
             } else {
-                v2 = 0;
+                isAlternate = 0;
             }
-            return func_020cac38(((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(a1, v2)->mUnk_02].mUnk_00);
+            return func_020cac38(
+                ((struct Unk020c69a0Z *) data_02131354)[func_020d5df4(entry, isAlternate)->mUnk_02].mUnk_00);
         case 0x30005:
-            return func_020cabcc(func_020f9b58(data_02159e7c->mUnk_0e), a1);
+            return func_020cabcc(func_020f9b58(data_02159e7c->mUnk_0e), entry);
         case 0x30008:
-            return func_020f73ec(a1);
+            return func_020f73ec(entry);
         case 0x3000d:
-            return func_020f72ec(a1);
+            return func_020f72ec(entry);
         case 0x3000e:
-            v3 = data_02159e7c->mUnk_06;
-            v5 = 0;
-            switch (v3) {
+            value = data_02159e7c->mUnk_06;
+            messageId = 0;
+            switch (value) {
                 default:
-                    if (v3 == 2) {
-                        v5 = 0x578;
+                    if (value == 2) {
+                        messageId = 0x578;
                     }
                     break;
                 case 0:
-                    v5 = 0x579;
+                    messageId = 0x579;
                     break;
                 case 1:
-                    v5 = 0x57a;
+                    messageId = 0x57a;
                     break;
             }
-            return func_020cbbe8(data_02159e30->mUnk_04[0], v5, 0);
+            return func_020cbbe8(data_02159e30->mUnk_04[0], messageId, 0);
         case 0x3000f:
-            return func_020f71f8(a1);
+            return func_020f71f8(entry);
         case 0x30010:
-            if (a1 == 0) {
-                v6 = data_02159e74->mUnk_34;
-                if (v6) {
-                    v3 = v6->mUnk_0c;
+            if (entry == 0) {
+                record = data_02159e74->mUnk_34;
+                if (record) {
+                    value = record->mUnk_0c;
                 } else {
-                    v3 = 0;
+                    value = 0;
                 }
-                v4 = (s16) v3 * (s16) 0x64 / 0x3c;
-                func_020ecf08(v4, data_02159ef0, 2);
+                hundredths = (s16) value * (s16) 0x64 / 0x3c;
+                func_020ecf08(hundredths, gScriptTimeText, 2);
             } else {
-                if (data_02159e74->mUnk_34->mUnk_06 != 0 && a1 == 1) {
-                    v2 = 1;
+                if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
+                    isAlternate = 1;
                 } else {
-                    v2 = 0;
+                    isAlternate = 0;
                 }
-                func_020ecf08((s16) func_020d5df4(a1, v2)->mUnk_06 * (s16) 0x64 / 0x3c, data_02159ef0, 2);
+                func_020ecf08((s16) func_020d5df4(entry, isAlternate)->mUnk_06 * (s16) 0x64 / 0x3c, gScriptTimeText, 2);
             }
-            return data_02159ef0;
+            return gScriptTimeText;
         case 0x30012:
-            if (a1 == 0) {
-                a1 = data_02159e74->mUnk_34->mUnk_04;
+            if (entry == 0) {
+                entry = data_02159e74->mUnk_34->mUnk_04;
             }
-            func_020ecffc(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, a1) / 100, data_02159ed8);
+            func_020ecffc(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, entry) / 100, data_02159ed8);
             return data_02159ed8;
         case 0x30011:
-            func_020ecffc(data_0215a008->mUnk_160.mUnk_18, data_02159f08);
-            return data_02159f08;
+            func_020ecffc(data_0215a008->mUnk_160.mUnk_18, gScriptNumberText);
+            return gScriptNumberText;
         case 0x3000b:
-            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_234, data_02159f08);
-            return data_02159f08;
+            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_234, gScriptNumberText);
+            return gScriptNumberText;
         case 0x30009:
-            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_238, data_02159f08);
-            return data_02159f08;
+            func_020ecffc(GetScriptSceneWork(data_02159eb4)->mUnk_238, gScriptNumberText);
+            return gScriptNumberText;
         case 0x30013:
-            return func_020f7178(a1);
+            return func_020f7178(entry);
     }
-    return v1;
+    return text;
 }
 
-void func_020f6cd8(void) {
+void InitScriptWindow(void) {
     func_020cce14(&data_02159eb4->mMessageWindow);
-    data_02159eb4->mMessageWindow.mUnk_24 = func_020f7694;
-    data_02159eb4->mMessageWindow.mUnk_28 = (u16 * (*) (u32, u32)) func_020f6d34;
+    data_02159eb4->mMessageWindow.mUnk_24 = GetScriptBranchIndex;
+    data_02159eb4->mMessageWindow.mUnk_28 = (u16 * (*) (u32, u32)) GetScriptTagText;
 }

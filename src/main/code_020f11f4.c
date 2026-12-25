@@ -76,7 +76,7 @@ struct SceneHandlers data_02144c2c = {0,
                                       func_020f11f4};
 
 u16 *func_020f1300(s32 a0, s32 a1) {
-    return func_020f6d34(a0, a1);
+    return GetScriptTagText(a0, a1);
 }
 
 void func_020f1294(void) {

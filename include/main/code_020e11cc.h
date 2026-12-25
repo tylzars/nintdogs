@@ -48,7 +48,7 @@ struct Unk020e16d8Z {
 
 struct Unk020e1d68 {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ u16 mState;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mUnk_0c;

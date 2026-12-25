@@ -55,7 +55,7 @@ void ProcessDsTrickResult(void) {
     manager = data_02159eb4;
     script = GetScriptSceneWork(manager);
     request = &script->mUnk_254;
-    if (script->mUnk_240 == 0) {
+    if (script->mWatchTimeLimit == 0) {
         return;
     }
     text = request->mUnk_10;
@@ -67,16 +67,16 @@ void ProcessDsTrickResult(void) {
             return;
         case 0:
             SetScriptLine(0x1b);
-            data_02159eb4->mScriptData.mUnk_10 = 0xa;
+            data_02159eb4->mScriptData.mState = 0xa;
             return;
         case 1:
             SetScriptLine(0x1f);
-            data_02159eb4->mScriptData.mUnk_10 = 0xf;
+            data_02159eb4->mScriptData.mState = 0xf;
             func_020f4b4c();
             return;
         case 2:
             SetScriptLine(0x25);
-            data_02159eb4->mScriptData.mUnk_10 = 0x14;
+            data_02159eb4->mScriptData.mState = 0x14;
             if ((u32) GetDsTrickValue() < 4) {
                 SetDsPointBg(2);
                 return;

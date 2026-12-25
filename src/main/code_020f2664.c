@@ -221,7 +221,7 @@ void func_020f2a18(s32 a0, struct Unk020f1e64 *a1, s32 a2, struct Unk020861a4Z a
             v33 = a9;
             b42.mUnk_00_0 = v31 - v10->mUnk_154[v25];
             if (v33 > 0) {
-                func_020f30a4(v1, v26, b40, b42, v3, v6, v7, a8, v33);
+                DrawNthTextChar(v1, v26, b40, b42, v3, v6, v7, a8, v33);
             } else if (v8 > 0) {
                 func_020f2e84(v1, v26, b40, b42, v3, v6, v7, a8, v8);
             } else {

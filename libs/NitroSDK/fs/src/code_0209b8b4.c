@@ -234,12 +234,12 @@ void func_0209b8b4(struct Unk0209ba74 *a0) {
         }
         v5 = func_020cef48();
         data_02159eb4->mMoney = v5;
-        func_020f4084(v5);
+        ShowKeepNumber(v5);
         data_02159eb4->mLeaveDone = 1;
     } else {
         v3 = func_020cef48();
         data_02159eb4->mMoney = v3;
-        func_020f4084(v3);
+        ShowKeepNumber(v3);
         data_02159eb4->mLeaveDone = 1;
     }
 }

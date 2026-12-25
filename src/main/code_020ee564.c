@@ -165,9 +165,9 @@ struct Console *func_020eed44(s32 a0, struct Unk0207d42cB **a1) {
     }
     func_020f2708(&v1->mTextBoxPool);
     if (v1->mMode == 1) {
-        func_020f3e10(&data_02159eb4->mKeep, 0);
+        InitKeep(&data_02159eb4->mKeep, 0);
     } else {
-        func_020f3e10(&data_02159eb4->mKeep, 1);
+        InitKeep(&data_02159eb4->mKeep, 1);
     }
     func_020066f0(0xe, func_020ed274);
     v4 = v1->mMode;
@@ -278,7 +278,7 @@ void func_020eeac4(struct Console *a0) {
     a0->mActionRequested = 0;
     *(u16 *) &b4 = 0;
     MIi_CpuClear16(*(u16 *) &b4, a0->mTextBuffer, 0x400);
-    func_020f6cd8();
+    InitScriptWindow();
     v4 = data_02159eb4;
     v4->mTransferMask |= -1;
     func_021024a8();
@@ -336,7 +336,7 @@ void func_020ee910(s32 a0) {
     v3 = data_02159eb4;
     if (v3->mMode != 1) {
         func_02102340(0x18, v3);
-        func_020f3ca0(&data_02159eb4->mKeep);
+        SetupKeep(&data_02159eb4->mKeep);
     }
     func_02103614(2);
     func_021024a8();

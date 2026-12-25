@@ -77,7 +77,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_118 = 1;
             a0->mUnk_30 = 0;
-            func_020f335c(1);
+            SetKeepBlink(1);
             return;
         case 1:
             if (func_020b2a08() != 0 && a0->mUnk_30 <= 0) {
@@ -93,7 +93,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             a0->mUnk_118 = 2;
             a0->mUnk_30 = 0;
             func_020d2c64(2, 0xc27, 0, func_020ec610, 0);
-            func_020f335c(0);
+            SetKeepBlink(0);
             return;
         case 2:
             if (data_02159e64->mUnk_a4 == 0) {
@@ -313,7 +313,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             a0->mUnk_118 = 0x12;
             a0->mUnk_30 = 0;
-            func_020f335c(2);
+            SetKeepBlink(2);
             SetKeepTouchEnabled(0);
             func_020d2c64(2, 0xc4e, 2, func_020ec610, 0);
             return;
@@ -333,7 +333,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             func_020dec04(a0, 1);
             a0->mUnk_118 = 0x13;
             a0->mUnk_30 = 0;
-            func_020f335c(0);
+            SetKeepBlink(0);
             SetKeepTouchEnabled(1);
             return;
         case 0x13:

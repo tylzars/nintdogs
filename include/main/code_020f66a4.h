@@ -8,27 +8,27 @@ struct Unk020f6becZ;
 struct SceneHandlers;
 
 struct Unk020f6becZ {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
+    /* 00 */ s32 mStateFrames;
+    /* 04 */ s32 mBounceCount;
+    /* 08 */ s32 mOffsetY;
+    /* 0c */ s32 mVelocityY;
+    /* 10 */ s32 mState;
 };
 
-extern struct SceneHandlers data_02144d1c;
+extern struct SceneHandlers gOpeningSceneHandlers;
 
-void func_020f66a4(struct Unk020f66a4 *a0);
-void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1);
+void UpdateScriptMessage(struct Unk020f66a4 *player);
+void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window);
 void func_020f6908(struct Unk020cbf5c *a0);
-void func_020f69e0(struct Unk020f66a4 *a0);
-struct Unk020f66a4 *func_020f69fc(struct Unk020f66a4 *a0);
-void func_020f6a4c(struct Unk020f6becZ *a0);
-void func_020f6a7c(void);
-void func_020f6a80(struct Unk020f6becZ *a0);
-void func_020f6ab8(void);
-void func_020f6abc(void);
-void func_020f6ac0(void);
-void func_020f6ac4(void);
-void func_020f6ac8(void);
-void func_020f6acc(struct Unk020f6becZ *a0);
-void func_020f6bec(struct Unk020f6becZ *a0);
+void InitScriptMessage(struct Unk020f66a4 *player);
+struct Unk020f66a4 *ResetScriptMessage(struct Unk020f66a4 *player);
+void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames);
+void NopSetupOpeningSceneLeave(void);
+void UpdateOpeningSceneEnter(struct Unk020f6becZ *frames);
+void NopSetupOpeningSceneEnter(void);
+void NopOpeningSceneAfterTransfer(void);
+void NopOpeningSceneBeforeTransfer(void);
+void NopUpdateOpeningSceneMain(void);
+void NopSetupOpeningSceneMain(void);
+void UpdateOpeningScene(struct Unk020f6becZ *opening);
+void InitOpeningScene(struct Unk020f6becZ *opening);

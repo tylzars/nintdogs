@@ -36,139 +36,145 @@
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
 #include "main/code_02103658.h"
+// Motion states of the opening scene's moving cell
+#define OPENING_STATE_WAIT 0
+// Speed shrinks toward 0
+#define OPENING_STATE_EASE_OUT 1
+// Speed grows until the offset is above 0
+#define OPENING_STATE_EASE_IN 2
 #include "screen_data_unpack.h"
 
-struct SceneHandlers data_02144d1c = {0,
-                                      'ing@',
-                                      'Open',
-                                      func_020f6bec,
-                                      func_020f6acc,
-                                      func_020f6ac8,
-                                      func_020f6ac4,
-                                      func_020f6ac0,
-                                      (s32(*)()) func_020f6abc,
-                                      func_020f6ab8,
-                                      func_020f6a80,
-                                      func_020f6a7c,
-                                      func_020f6a4c};
+struct SceneHandlers gOpeningSceneHandlers = {0,
+                                              'ing@',
+                                              'Open',
+                                              InitOpeningScene,
+                                              UpdateOpeningScene,
+                                              NopSetupOpeningSceneMain,
+                                              NopUpdateOpeningSceneMain,
+                                              NopOpeningSceneBeforeTransfer,
+                                              (s32(*)()) NopOpeningSceneAfterTransfer,
+                                              NopSetupOpeningSceneEnter,
+                                              UpdateOpeningSceneEnter,
+                                              NopSetupOpeningSceneLeave,
+                                              UpdateOpeningSceneLeave};
 
-void func_020f6bec(struct Unk020f6becZ *a0) {
-    NNSG2dBinaryFileHeader *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
+void InitOpeningScene(struct Unk020f6becZ *opening) {
+    NNSG2dBinaryFileHeader *rects;
+    NNSG2dBinaryFileHeader *cellLayout;
+    void *cells;
+    NNSG2dBinaryFileHeader *palette;
 
     data_02159eb4->mUnk_483c = 0;
-    v1 = func_020ff0dc(0, "/opening_d.bnbl");
-    v2 = func_020ff0dc(0, "/opening_d.bncl");
-    v3 = func_020ff0dc(0, "/opening_d.nce.bncd");
-    v4 = func_020ff0dc(0, "/opening_d.NCLR");
-    func_0210350c(0, v1);
-    func_02103540(0, v2);
-    func_0210334c(0, v3);
-    func_021032f0(0, v4);
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
-    a0->mUnk_0c = 0;
-    a0->mUnk_10 = 0;
+    rects = func_020ff0dc(0, "/opening_d.bnbl");
+    cellLayout = func_020ff0dc(0, "/opening_d.bncl");
+    cells = func_020ff0dc(0, "/opening_d.nce.bncd");
+    palette = func_020ff0dc(0, "/opening_d.NCLR");
+    func_0210350c(0, rects);
+    func_02103540(0, cellLayout);
+    func_0210334c(0, cells);
+    func_021032f0(0, palette);
+    opening->mStateFrames = 0;
+    opening->mBounceCount = 0;
+    opening->mOffsetY = 0;
+    opening->mVelocityY = 0;
+    opening->mState = OPENING_STATE_WAIT;
     func_020ed458(0, "/opening_u.NCLR", "/opening_u.NCGR", "", "/opening_u.NSCR");
 }
 
-void func_020f6acc(struct Unk020f6becZ *a0) {
-    s32 v1;
+void UpdateOpeningScene(struct Unk020f6becZ *opening) {
+    s32 state;
 
-    v1 = a0->mUnk_10;
-    switch (v1) {
-        case 0:
-            a0->mUnk_00 = a0->mUnk_00 + 1;
-            if (a0->mUnk_00 == 0x4b) {
-                a0->mUnk_0c = -0x1000;
-                a0->mUnk_00 = 0;
-                a0->mUnk_10 = 1;
+    state = opening->mState;
+    switch (state) {
+        case OPENING_STATE_WAIT:
+            opening->mStateFrames = opening->mStateFrames + 1;
+            if (opening->mStateFrames == 0x4b) {
+                opening->mVelocityY = -0x1000;
+                opening->mStateFrames = 0;
+                opening->mState = OPENING_STATE_EASE_OUT;
             }
             break;
-        case 1:
-            a0->mUnk_0c = a0->mUnk_0c + 0x80;
-            a0->mUnk_08 = a0->mUnk_08 + a0->mUnk_0c;
-            if (a0->mUnk_0c > 0) {
-                a0->mUnk_10 = 2;
-                a0->mUnk_0c = 0;
+        case OPENING_STATE_EASE_OUT:
+            opening->mVelocityY = opening->mVelocityY + 0x80;
+            opening->mOffsetY = opening->mOffsetY + opening->mVelocityY;
+            if (opening->mVelocityY > 0) {
+                opening->mState = OPENING_STATE_EASE_IN;
+                opening->mVelocityY = 0;
             }
             break;
-        case 2:
-            a0->mUnk_0c = a0->mUnk_0c + 0x800;
-            a0->mUnk_08 = a0->mUnk_08 + a0->mUnk_0c;
-            if (a0->mUnk_08 > 0) {
-                if (a0->mUnk_04 != 0) {
-                    a0->mUnk_0c = 0;
-                    a0->mUnk_08 = 0;
-                    a0->mUnk_04 = 0;
-                    a0->mUnk_10 = 0;
+        case OPENING_STATE_EASE_IN:
+            opening->mVelocityY = opening->mVelocityY + 0x800;
+            opening->mOffsetY = opening->mOffsetY + opening->mVelocityY;
+            if (opening->mOffsetY > 0) {
+                if (opening->mBounceCount != 0) {
+                    opening->mVelocityY = 0;
+                    opening->mOffsetY = 0;
+                    opening->mBounceCount = 0;
+                    opening->mState = OPENING_STATE_WAIT;
                 } else {
-                    a0->mUnk_0c = -0x3000;
-                    a0->mUnk_08 = 0;
-                    a0->mUnk_04 = a0->mUnk_04 + 1;
+                    opening->mVelocityY = -0x3000;
+                    opening->mOffsetY = 0;
+                    opening->mBounceCount = opening->mBounceCount + 1;
                 }
             }
             break;
     }
-    func_02102df4(0, 0, 0, a0->mUnk_08 << 4 >> 0x10);
+    func_02102df4(0, 0, 0, opening->mOffsetY << 4 >> 0x10);
 }
 
-void func_020f6ac8(void) {}
+void NopSetupOpeningSceneMain(void) {}
 
-void func_020f6ac4(void) {}
+void NopUpdateOpeningSceneMain(void) {}
 
-void func_020f6ac0(void) {}
+void NopOpeningSceneBeforeTransfer(void) {}
 
-void func_020f6abc(void) {}
+void NopOpeningSceneAfterTransfer(void) {}
 
-void func_020f6ab8(void) {}
+void NopSetupOpeningSceneEnter(void) {}
 
-void func_020f6a80(struct Unk020f6becZ *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 <= 0x10) {
+void UpdateOpeningSceneEnter(struct Unk020f6becZ *frames) {
+    frames->mStateFrames = frames->mStateFrames + 1;
+    if (frames->mStateFrames <= 0x10) {
         return;
     }
     func_020edc34();
 }
 
-void func_020f6a7c(void) {}
+void NopSetupOpeningSceneLeave(void) {}
 
-void func_020f6a4c(struct Unk020f6becZ *a0) {
-    a0->mUnk_00 = a0->mUnk_00 + 1;
-    if (a0->mUnk_00 > 0x10) {
+void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames) {
+    frames->mStateFrames = frames->mStateFrames + 1;
+    if (frames->mStateFrames > 0x10) {
         data_02159eb4->mLeaveDone = 1;
     }
 }
 
-struct Unk020f66a4 *func_020f69fc(struct Unk020f66a4 *a0) {
-    u32 v1;
+struct Unk020f66a4 *ResetScriptMessage(struct Unk020f66a4 *player) {
+    u32 index;
 
-    v1 = 0;
-    a0->mUnk_00 = v1;
-    a0->mUnk_04 = v1;
-    a0->mUnk_08 = v1;
-    a0->mUnk_0c = v1;
-    a0->mUnk_10 = v1;
-    a0->mUnk_14 = v1;
-    a0->mUnk_18 = v1;
-    a0->mUnk_1c = v1;
-    a0->mUnk_20 = v1;
-    a0->mUnk_24 = v1;
-    a0->mUnk_34 = v1;
-    a0->mUnk_38 = -1;
+    index = 0;
+    player->mEnabled = index;
+    player->mUnk_04 = index;
+    player->mUnk_08 = index;
+    player->mFinished = index;
+    player->mUnk_10 = index;
+    player->mUnk_14 = index;
+    player->mUnk_18 = index;
+    player->mTalkKind = index;
+    player->mMessageFileIndex = index;
+    player->mUnk_24 = index;
+    player->mUnk_34 = index;
+    player->mUnk_38 = -1;
     do {
-        a0->mUnk_28[v1] = -1;
-        v1++;
-    } while (v1 < 3);
-    return a0;
+        player->mUnk_28[index] = -1;
+        index++;
+    } while (index < 3);
+    return player;
 }
 
-void func_020f69e0(struct Unk020f66a4 *a0) {
-    func_020f69fc(a0);
-    func_020f6cd8();
+void InitScriptMessage(struct Unk020f66a4 *player) {
+    ResetScriptMessage(player);
+    InitScriptWindow();
 }
 
 void func_020f6908(struct Unk020cbf5c *a0) {
@@ -223,98 +229,98 @@ void func_020f6908(struct Unk020cbf5c *a0) {
     }
 }
 
-void func_020f67d8(struct Unk020f66a4 *a0, struct Unk020cbf5c *a1) {
-    s32 v1;
-    s32 v2;
+void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window) {
+    s32 command;
+    s32 argument;
 
-    v1 = a1->mUnk_02;
-    switch (v1) {
+    command = window->mUnk_02;
+    switch (command) {
         case 2:
         case 3:
             ClearScriptText();
             break;
         case 4:
-            v2 = a1->mUnk_12;
-            switch (v2) {
+            argument = window->mUnk_12;
+            switch (argument) {
                 case 1:
-                    a0->mUnk_1c = 1;
+                    player->mTalkKind = 1;
                     break;
                 case 3:
-                    a0->mUnk_1c = 2;
+                    player->mTalkKind = 2;
                     break;
                 case 4:
-                    a0->mUnk_1c = 1;
+                    player->mTalkKind = 1;
                     break;
                 default:
-                    a0->mUnk_1c = 0;
+                    player->mTalkKind = 0;
                     break;
             }
-            func_020fa2b0(a0->mUnk_1c);
+            func_020fa2b0(player->mTalkKind);
             break;
         case 6:
-            a0->mUnk_10 = 1;
+            player->mUnk_10 = 1;
             break;
         case 8:
-            a0->mUnk_14 = 1;
+            player->mUnk_14 = 1;
             break;
         case 9:
-            func_0208fd08(a1->mUnk_1c);
+            func_0208fd08(window->mUnk_1c);
             break;
         case 0xa:
-            func_0208de24(a1->mUnk_1c);
+            func_0208de24(window->mUnk_1c);
             break;
         case 0xb:
-            a0->mUnk_18 = 1;
+            player->mUnk_18 = 1;
             break;
         case 1:
             func_020f7b94();
             break;
         case 0xc:
-            func_020f6908(a1);
+            func_020f6908(window);
             break;
     }
-    if (a1->mUnk_00 != 3) {
+    if (window->mUnk_00 != 3) {
         return;
     }
     if (IsScriptNextPressed() == 0) {
         return;
     }
-    a1->mUnk_44 = 1;
+    window->mUnk_44 = 1;
     SetScriptNextOpen(0);
 }
 
-void func_020f66a4(struct Unk020f66a4 *a0) {
-    struct Console *v1;
-    struct Unk020cbf5c *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void UpdateScriptMessage(struct Unk020f66a4 *player) {
+    struct Console *console;
+    struct Unk020cbf5c *window;
+    s32 windowState;
+    s32 touchBits;
+    s32 windowFlags;
+    s32 isTouched;
+    s32 isWaitingNext;
 
-    v1 = data_02159eb4;
-    v2 = &v1->mMessageWindow;
-    if (a0->mUnk_00 == 0) {
+    console = data_02159eb4;
+    window = &console->mMessageWindow;
+    if (player->mEnabled == 0) {
         return;
     }
-    v3 = v2->mUnk_00;
-    v7 = v3 == 3 ? 1 : 0;
-    v4 = gTouchState.mFlags;
-    v5 = v2->mUnk_08;
-    v6 = (v4 & 2) != 0;
-    if ((v5 & 2) == 0 && v6 != 0 && !v7) {
-        func_020ccdc8(v2);
+    windowState = window->mUnk_00;
+    isWaitingNext = windowState == 3 ? 1 : 0;
+    touchBits = gTouchState.mFlags;
+    windowFlags = window->mUnk_08;
+    isTouched = (touchBits & 2) != 0;
+    if ((windowFlags & 2) == 0 && isTouched != 0 && !isWaitingNext) {
+        func_020ccdc8(window);
     }
-    if (func_020cbf5c(v2) != 0) {
-        func_020f2850(0, 4, 2, 2, 1, 3, data_02159eb4->mMessageWindow.mUnk_5a, v2->mUnk_14, v2->mUnk_58, 0);
-        func_020f4f18(a0->mUnk_1c);
+    if (func_020cbf5c(window) != 0) {
+        func_020f2850(0, 4, 2, 2, 1, 3, data_02159eb4->mMessageWindow.mUnk_5a, window->mUnk_14, window->mUnk_58, 0);
+        PlayTalkSound(player->mTalkKind);
     }
-    func_020f67d8(a0, v2);
-    if (v2->mUnk_00 == 2) {
-        a0->mUnk_0c = 1;
-        a0->mUnk_34 = 0;
-        a0->mUnk_00 = 0;
+    ProcessScriptCommand(player, window);
+    if (window->mUnk_00 == 2) {
+        player->mFinished = TRUE;
+        player->mUnk_34 = 0;
+        player->mEnabled = FALSE;
     } else {
-        a0->mUnk_34 = 0;
+        player->mUnk_34 = 0;
     }
 }

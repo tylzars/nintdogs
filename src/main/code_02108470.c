@@ -118,7 +118,7 @@ void func_021086a4(struct Unk021086a4Z *a0) {
 }
 
 void func_0210867c(void) {
-    data_02159eb4->mScriptData.mUnk_10 = 0x11;
+    data_02159eb4->mScriptData.mState = 0x11;
     SetDsPointBg(1);
 }
 

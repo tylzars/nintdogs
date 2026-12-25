@@ -18,8 +18,8 @@ void func_020f4f64(s32 a0) {
     func_0208ff8c(a0);
 }
 
-void func_020f4f18(s32 a0) {
-    switch (a0) {
+void PlayTalkSound(s32 talkKind) {
+    switch (talkKind) {
         default:
             return;
         case 1:
@@ -150,7 +150,7 @@ void func_020f4d40(void) {
     func_0208ff8c(0x12);
 }
 
-void func_020f4d30(void) {
+void PlayKeepBlinkSound(void) {
     func_0208ff8c(0x46);
 }
 
@@ -255,7 +255,7 @@ void func_020f4afc(void) {
     func_0208ff8c(0x4e);
 }
 
-static inline void func_020f49e0_inline(void) {
+static inline void ReportKeepScreenPress(void) {
     struct Console *v1;
 
     data_02159eb4->mKeepPressDone = 4;
@@ -263,59 +263,59 @@ static inline void func_020f49e0_inline(void) {
     v1->mUnk_1d30 = v1->mScene;
 }
 
-void func_020f49e0(struct KeepState *a0) {
-    if (func_02107d0c(&a0->mSubBackButton) != 0) {
+void ReportKeepPress(struct KeepState *keep) {
+    if (func_02107d0c(&keep->mSubBackButton) != 0) {
         data_02159eb4->mKeepPressDone = 1;
         return;
     }
-    if (func_02107d0c(&a0->mMainBackButton) != 0) {
+    if (func_02107d0c(&keep->mMainBackButton) != 0) {
         data_02159eb4->mKeepPressDone = 1;
         return;
     }
-    if (func_02107d0c(&a0->mUnk_e4) != 0) {
-        func_020f49e0_inline();
+    if (func_02107d0c(&keep->mUnk_e4) != 0) {
+        ReportKeepScreenPress();
         return;
     }
-    if (func_02107d0c(&a0->mUnk_120) != 0) {
-        func_020f49e0_inline();
+    if (func_02107d0c(&keep->mUnk_120) != 0) {
+        ReportKeepScreenPress();
         return;
     }
-    if (func_02107d0c(&a0->mUnk_15c) != 0) {
+    if (func_02107d0c(&keep->mUnk_15c) != 0) {
         data_02159eb4->mTouchBlocked = 0;
         data_02159eb4->mKeepPressDone = 3;
     }
 }
 
-void func_020f48ec(struct KeepState *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void UpdateKeepBackButton(struct KeepState *keep) {
+    s32 showSub;
+    s32 showMain;
+    s32 useVariant;
+    s32 screenId;
 
-    v1 = 0;
-    v2 = 0;
-    if (a0->mBackButtonVisible != 0 && a0->mBackButtonBlocked == 0 && (v2 = a0->mTouchOnMain) == 0) {
-        v1 = 1;
+    showSub = 0;
+    showMain = 0;
+    if (keep->mBackButtonVisible != 0 && keep->mBackButtonBlocked == 0 && (showMain = keep->mTouchOnMain) == 0) {
+        showSub = 1;
     }
-    if (a0->mMainBackButton.mState == 4) {
-        func_02102c14(1, 0x17, v2);
+    if (keep->mMainBackButton.mState == 4) {
+        func_02102c14(1, 0x17, showMain);
     } else {
-        func_02107b64(&a0->mMainBackButton, v2);
+        func_02107b64(&keep->mMainBackButton, showMain);
     }
-    if (a0->mMainBackButton.mState == 4) {
-        func_02102c14(3, 0x17, v1);
+    if (keep->mMainBackButton.mState == 4) {
+        func_02102c14(3, 0x17, showSub);
     } else {
-        func_02107b64(&a0->mSubBackButton, v1);
+        func_02107b64(&keep->mSubBackButton, showSub);
     }
-    v3 = 0;
-    v4 = data_02159eb4->mScene;
-    if (v4 == 4 || v4 == 5 || v4 == 0xa) {
-        v3 = 1;
+    useVariant = 0;
+    screenId = data_02159eb4->mScene;
+    if (screenId == 4 || screenId == 5 || screenId == 0xa) {
+        useVariant = 1;
     }
-    a0->mUseAltBackButton = v3;
-    if (v3 == 0) {
+    keep->mUseAltBackButton = useVariant;
+    if (useVariant == 0) {
         return;
     }
-    func_02102c14(1, 0x18, v2);
-    func_02102c14(3, 0x18, v1);
+    func_02102c14(1, 0x18, showMain);
+    func_02102c14(3, 0x18, showSub);
 }

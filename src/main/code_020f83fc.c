@@ -58,7 +58,7 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
     if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
-    data_02159eb4->mScriptData.mUnk_10 = 0xe;
+    data_02159eb4->mScriptData.mState = 0xe;
     func_020fb044(9);
     manager = data_02159eb4;
     if (manager->mScene == 2) {
@@ -86,7 +86,7 @@ void StartDsFreeRound(void) {
     if (data_02159eb4->mMode == 6 && data_0215a008->mPanelId != 9) {
         func_020fb044(9);
     }
-    data_02159eb4->mScriptData.mUnk_10 = 0x13;
+    data_02159eb4->mScriptData.mState = 0x13;
     func_020fb044(9);
     manager = data_02159eb4;
     if (manager->mScene == 2) {
@@ -171,7 +171,7 @@ void RequestDsTrickResult(s32 kind, s32 value, s32 text) {
 
     script = GetScriptSceneWork(data_02159eb4);
     request = &script->mUnk_254;
-    if (script->mUnk_268.mUnk_00 != 0) {
+    if (script->mUnk_268.mEnabled != 0) {
         return;
     }
     request->mUnk_00 = TRUE;
@@ -187,12 +187,12 @@ void RequestDsRoundDone(void) {
 
     script = GetScriptSceneWork(data_02159eb4);
     request = &script->mUnk_268;
-    request->mUnk_00 = 1;
-    request->mUnk_04 = 0x1e;
+    request->mEnabled = 1;
+    request->mTimer = 0x1e;
 }
 
 void ShowDsMiss(s32 text) {
-    data_02159eb4->mScriptData.mUnk_10 = 2;
+    data_02159eb4->mScriptData.mState = 2;
     if (data_02159eb4->mScene == 2) {
         data_0215a008->mUnk_48 = 1;
     }
@@ -204,7 +204,7 @@ void ClearDsRequests(void) {
 
     script = GetScriptSceneWork(data_02159eb4);
     script->mUnk_254.mUnk_00 = FALSE;
-    script->mUnk_268.mUnk_00 = FALSE;
+    script->mUnk_268.mEnabled = FALSE;
 }
 
 void SetDsPointBg(s32 pointBg) {
@@ -221,10 +221,10 @@ void ShowDsRoundEnd(void) {
         default:
             return;
         case 2:
-            data_02159eb4->mScriptData.mUnk_10 = 0x12;
+            data_02159eb4->mScriptData.mState = 0x12;
             return;
         case 1:
-            data_02159eb4->mScriptData.mUnk_10 = 0xd;
+            data_02159eb4->mScriptData.mState = 0xd;
             return;
     }
 }
@@ -236,7 +236,7 @@ s32 IsScriptEndCue(void) {
     cue = 0;
     manager = data_02159eb4;
     if (manager->mScene == 2) {
-        cue = GetScriptSceneWork(manager)->mUnk_0c.mUnk_18;
+        cue = GetScriptSceneWork(manager)->mScript.mUnk_18;
     }
     return cue;
 }
@@ -374,11 +374,11 @@ s32 GetPickedDogIndex(void) {
 
 void RequestScriptScene(s32 line) {
     func_020eea98(2);
-    data_02159eb4->mScriptData.mUnk_08 = line;
+    data_02159eb4->mScriptData.mNextLineId = line;
 }
 
 void SetScriptLine(s32 line) {
-    data_02159eb4->mScriptData.mUnk_08 = line;
+    data_02159eb4->mScriptData.mNextLineId = line;
 }
 
 s32 IsScriptTextDone(void) {
@@ -388,7 +388,7 @@ s32 IsScriptTextDone(void) {
     done = 1;
     manager = data_02159eb4;
     if (manager->mScene == 2) {
-        done = GetScriptSceneWork(manager)->mUnk_0c.mUnk_0c;
+        done = GetScriptSceneWork(manager)->mScript.mFinished;
     }
     return done;
 }
@@ -417,17 +417,17 @@ s32 GetScriptLine(void) {
     line = 0;
     manager = data_02159eb4;
     if (manager->mScene == 2) {
-        line = manager->mScriptData.mUnk_0c;
+        line = manager->mScriptData.mLineId;
     }
     return line;
 }
 
 void SetScriptLineByTimeLeft(s32 a0) {
     if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
-        data_02159eb4->mScriptData.mUnk_08 = 0xa;
+        data_02159eb4->mScriptData.mNextLineId = 0xa;
         return;
     }
-    data_02159eb4->mScriptData.mUnk_08 = 0xc;
+    data_02159eb4->mScriptData.mNextLineId = 0xc;
 }
 
 void ConsoleRequestHomeClockScene(void) {
@@ -451,14 +451,14 @@ void ShowMoneyCounter(void) {
     func_02102c14(3, 0, 1);
     money = func_020cef48();
     data_02159eb4->mMoney = money;
-    func_020f4084(money);
+    ShowKeepNumber(money);
 }
 
 void HideMoneyCounter(void) {
     if (!data_02159eb4) {
         return;
     }
-    func_020f3fb0();
+    HideKeepNumber();
     func_02102c14(3, 0, 0);
 }
 

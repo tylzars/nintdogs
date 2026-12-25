@@ -33,17 +33,17 @@
 
 s16 data_02159ebc;
 
-void func_020f3c80(struct KeepState *a0) {
-    if (a0->mEnabled != 0) {
-        a0->mTouchEnabled = 1;
-        a0->mItemIconPending = 0;
-        a0->mPrevItemIconVisible = 0;
+void EnableKeepTouch(struct KeepState *keep) {
+    if (keep->mEnabled != 0) {
+        keep->mTouchEnabled = 1;
+        keep->mItemIconPending = 0;
+        keep->mPrevItemIconVisible = 0;
     }
 }
 
-void func_020f3c6c(struct KeepState *a0) {
-    if (a0->mEnabled != 0) {
-        a0->mBackButtonVisible = 0;
+void HideKeepBackButton(struct KeepState *keep) {
+    if (keep->mEnabled != 0) {
+        keep->mBackButtonVisible = 0;
     }
 }
 
@@ -185,73 +185,73 @@ void func_020f39a4(struct KeepState *a0) {
     func_02102c14(1, 0x23, v2);
 }
 
-void func_020f389c(s32 a0, struct KeepState *a1, s16 a2, s16 a3) {
-    s32 v2;
-    s32 v1;
-    s32 v3;
+void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY) {
+    s32 isVisible;
+    s32 slideState;
+    s32 isBlocked;
 
-    if (a0 == 1) {
-        v1 = a1->mMainBackSlide.mState;
-    } else if (a0 == 3) {
-        v1 = a1->mSubBackSlide.mState;
+    if (layout == 1) {
+        slideState = keep->mMainBackSlide.mState;
+    } else if (layout == 3) {
+        slideState = keep->mSubBackSlide.mState;
     }
-    v2 = a1->mBackButtonVisible;
-    if (v2 == 0) {
+    isVisible = keep->mBackButtonVisible;
+    if (isVisible == 0) {
         return;
     }
-    if (v1 != 3) {
+    if (slideState != 3) {
         return;
     }
-    v3 = a1->mBackButtonBlocked;
-    if (v3 != 0) {
+    isBlocked = keep->mBackButtonBlocked;
+    if (isBlocked != 0) {
         return;
     }
-    if (a1->mTouchEnabled != 0) {
-        if (a1->mUseAltBackButton != 0) {
+    if (keep->mTouchEnabled != 0) {
+        if (keep->mUseAltBackButton != 0) {
             func_020f4dc0();
         } else {
             func_020f4dd0();
         }
     }
-    if (a0 == 1) {
-        if (func_02107e14(&a1->mMainBackButton, a2, a3) != 0) {
+    if (layout == 1) {
+        if (func_02107e14(&keep->mMainBackButton, touchX, touchY) != 0) {
             data_02159eb4->mKeepPress = 1;
         }
-    } else if (a0 == 3 && func_02107e14(&a1->mSubBackButton, a2, a3) != 0) {
+    } else if (layout == 3 && func_02107e14(&keep->mSubBackButton, touchX, touchY) != 0) {
         data_02159eb4->mKeepPress = 1;
     }
-    a1->mTouchEnabled = 0;
+    keep->mTouchEnabled = 0;
 }
 
-void func_020f3568(struct KeepState *a0) {
-    s16 v2;
-    s16 v3;
-    s32 v1;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
+void UpdateKeepTouch(struct KeepState *keep) {
+    s16 touchX;
+    s16 touchY;
+    s32 otherHit;
+    s32 subHit;
+    s32 isSubNotBack;
+    s32 mainHit;
+    s32 isMainNotBack;
 
-    v1 = 0;
-    data_02159eb4->mKeepPress = v1;
+    otherHit = 0;
+    data_02159eb4->mKeepPress = otherHit;
     if ((gTouchState.mFlags & 2) == 0) {
         return;
     }
-    v2 = (s16) (s32) gTouchState.mX;
-    v3 = (s16) (s32) gTouchState.mY;
-    if (a0->mTouchOnMain != 0) {
-        v6 = func_021027bc(1, v2, v3);
-        v7 = v1;
-        if (func_021027bc(1, v2, v3) != 0) {
-            v7 = 1;
+    touchX = (s16) (s32) gTouchState.mX;
+    touchY = (s16) (s32) gTouchState.mY;
+    if (keep->mTouchOnMain != 0) {
+        mainHit = func_021027bc(1, touchX, touchY);
+        isMainNotBack = otherHit;
+        if (func_021027bc(1, touchX, touchY) != 0) {
+            isMainNotBack = 1;
         }
-        switch (v6) {
+        switch (mainHit) {
             case 0:
-                func_020f389c(1, a0, v2, v3);
+                PressKeepBackButton(1, keep, touchX, touchY);
                 break;
             case 1:
-                if (a0->mOtherButtonsHidden == 0 && func_020dc654() != 0) {
-                    if (a0->mItemIconVisible != 0) {
+                if (keep->mOtherButtonsHidden == 0 && func_020dc654() != 0) {
+                    if (keep->mItemIconVisible != 0) {
                         func_020f4f64(0x23);
                     } else {
                         func_020f4f64(0x24);
@@ -261,143 +261,143 @@ void func_020f3568(struct KeepState *a0) {
                 }
                 break;
             case 2:
-                if (a0->mUnk_5c != 0 && func_020eefc0() != 0 && func_02107e14(&a0->mUnk_15c, v2, v3) != 0) {
+                if (keep->mUnk_5c != 0 && func_020eefc0() != 0 && func_02107e14(&keep->mUnk_15c, touchX, touchY) != 0) {
                     func_020f4f64(0x29);
                     data_02159eb4->mTouchBlocked = 1;
                 }
                 break;
             case 3:
-                if (a0->mOtherButtonsHidden == 0 && func_02107e14(&a0->mUnk_120, v2, v3) != 0) {
+                if (keep->mOtherButtonsHidden == 0 && func_02107e14(&keep->mUnk_120, touchX, touchY) != 0) {
                     func_020f4d90();
-                    a0->mTouchEnabled = 0;
+                    keep->mTouchEnabled = 0;
                     data_02159eb4->mKeepPress = 4;
                 }
                 break;
             default:
-                v1 = 1;
+                otherHit = 1;
                 break;
         }
-        if (v1 == 0) {
+        if (otherHit == 0) {
             return;
         }
-        if (v7 == 0) {
+        if (isMainNotBack == 0) {
             return;
         }
         data_02159eb4->mKeepPress = 5;
         return;
     }
-    v4 = func_021027bc(3, v2, v3);
-    v5 = 0;
-    if (func_021027bc(3, v2, v3) != 0) {
-        v5 = 1;
+    subHit = func_021027bc(3, touchX, touchY);
+    isSubNotBack = 0;
+    if (func_021027bc(3, touchX, touchY) != 0) {
+        isSubNotBack = 1;
     }
-    switch (v4) {
+    switch (subHit) {
         case 0:
-            func_020f389c(3, a0, v2, v3);
+            PressKeepBackButton(3, keep, touchX, touchY);
             break;
         case 2:
-            if (a0->mUnk_60 != 0 && func_020eefc0() != 0 && func_02107e14(&a0->mUnk_15c, v2, v3) != 0) {
+            if (keep->mUnk_60 != 0 && func_020eefc0() != 0 && func_02107e14(&keep->mUnk_15c, touchX, touchY) != 0) {
                 func_020f4f64(0x29);
                 data_02159eb4->mTouchBlocked = 1;
             }
             break;
         case 3:
-            if (a0->mOtherButtonsHidden == 0 && func_02107e14(&a0->mUnk_e4, v2, v3) != 0) {
+            if (keep->mOtherButtonsHidden == 0 && func_02107e14(&keep->mUnk_e4, touchX, touchY) != 0) {
                 func_020f4d90();
-                a0->mTouchEnabled = 0;
+                keep->mTouchEnabled = 0;
                 data_02159eb4->mKeepPress = 4;
             }
             break;
         default:
-            v1 = 1;
+            otherHit = 1;
             break;
     }
-    if (v1 == 0) {
+    if (otherHit == 0) {
         return;
     }
-    if (v5 == 0) {
+    if (isSubNotBack == 0) {
         return;
     }
     data_02159eb4->mKeepPress = 5;
 }
 
-void func_020f34fc(struct KeepState *a0) {
-    struct KeepState *v1;
+void UpdateKeep(struct KeepState *keepArg) {
+    struct KeepState *keep;
 
-    v1 = a0;
-    v1->mTouchOnMain = (reg_GX_POWCNT & 0x8000) >> 15 == 0 ? 1 : 0;
-    if (v1->mTouchOnMain != v1->mPrevTouchOnMain) {
-        v1->mPrevTouchOnMain = v1->mTouchOnMain;
-        v1->mTouchOnMainChanged = 1;
+    keep = keepArg;
+    keep->mTouchOnMain = (reg_GX_POWCNT & 0x8000) >> 15 == 0 ? 1 : 0;
+    if (keep->mTouchOnMain != keep->mPrevTouchOnMain) {
+        keep->mPrevTouchOnMain = keep->mTouchOnMain;
+        keep->mTouchOnMainChanged = 1;
     } else {
-        v1->mTouchOnMainChanged = 0;
+        keep->mTouchOnMainChanged = 0;
     }
-    if (v1->mEnabled == 0) {
+    if (keep->mEnabled == 0) {
         return;
     }
-    func_020f3414(v1);
+    UpdateKeepCells(keep);
 }
 
-void func_020f3414(struct KeepState *a0) {
-    func_020f45a8(a0);
-    func_020f48ec(a0);
-    func_020f3abc(a0);
-    func_020f39a4(a0);
-    if (a0->mTouchEnabled != 0) {
-        func_020f3568(a0);
+void UpdateKeepCells(struct KeepState *keep) {
+    func_020f45a8(keep);
+    UpdateKeepBackButton(keep);
+    func_020f3abc(keep);
+    func_020f39a4(keep);
+    if (keep->mTouchEnabled != 0) {
+        UpdateKeepTouch(keep);
     }
-    func_020f49e0(a0);
-    func_02107f2c(&a0->mSubBackSlide, 1);
-    func_02107f2c(&a0->mMainBackSlide, 1);
-    func_02107f2c(&a0->mUnk_1d8, 0);
-    func_02107f2c(&a0->mUnk_1f8, 0);
-    if (a0->mBlinkEnabled == 0) {
+    ReportKeepPress(keep);
+    func_02107f2c(&keep->mSubBackSlide, 1);
+    func_02107f2c(&keep->mMainBackSlide, 1);
+    func_02107f2c(&keep->mUnk_1d8, 0);
+    func_02107f2c(&keep->mUnk_1f8, 0);
+    if (keep->mBlinkEnabled == 0) {
         return;
     }
-    *(s32 *) ((u8 *) a0 + 0x21c) = a0->mBlinkFrames + 1;
-    if (a0->mBlinkFrames >= 0x3c) {
-        a0->mBlinkFrames = 0;
-        func_020f4d30();
+    *(s32 *) ((u8 *) keep + 0x21c) = keep->mBlinkFrames + 1;
+    if (keep->mBlinkFrames >= 0x3c) {
+        keep->mBlinkFrames = 0;
+        PlayKeepBlinkSound();
     }
-    if (a0->mBlinkFrames < 0x1e) {
-        func_02102c14(a0->mBlinkLayer, a0->mBlinkCell, 1);
+    if (keep->mBlinkFrames < 0x1e) {
+        func_02102c14(keep->mBlinkLayer, keep->mBlinkCell, 1);
         return;
     }
-    func_02102c14(a0->mBlinkLayer, a0->mBlinkCell, 0);
+    func_02102c14(keep->mBlinkLayer, keep->mBlinkCell, 0);
 }
 
-void func_020f335c(s32 a0) {
-    s32 v4;
-    s32 v3;
-    struct KeepState *v2;
-    s32 v1;
+void SetKeepBlink(s32 blinkKind) {
+    s32 cell;
+    s32 layout;
+    struct KeepState *keep;
+    s32 isBlinking;
 
-    v1 = 0;
-    v2 = &data_02159eb4->mKeep;
-    v2->mBlinkKind = a0;
-    v2->mBlinkFrames = v1;
-    v3 = 3;
-    v4 = 0xffff;
-    if (a0 != 1) {
-        if (a0 == 2) {
-            v1 = 1;
-            v3 = 1;
-            v4 = 0x24;
+    isBlinking = 0;
+    keep = &data_02159eb4->mKeep;
+    keep->mBlinkKind = blinkKind;
+    keep->mBlinkFrames = isBlinking;
+    layout = 3;
+    cell = 0xffff;
+    if (blinkKind != 1) {
+        if (blinkKind == 2) {
+            isBlinking = 1;
+            layout = 1;
+            cell = 0x24;
         }
     } else {
-        v1 = 1;
-        v4 = 0x25;
+        isBlinking = 1;
+        cell = 0x25;
     }
-    v2->mBlinkEnabled = v1;
-    v2->mBlinkLayer = v3;
-    v2->mBlinkCell = v4;
+    keep->mBlinkEnabled = isBlinking;
+    keep->mBlinkLayer = layout;
+    keep->mBlinkCell = cell;
     func_02102c14(3, 0x24, 0);
     func_02102c14(1, 0x24, 0);
     func_02102c14(3, 0x25, 0);
     func_02102c14(1, 0x25, 0);
 }
 
-static inline s32 func_020f30a4_inline(struct Unk02085e88 *a0, u16 a1) {
+static inline s32 FindGlyphIndexForNthDraw(struct Unk02085e88 *a0, u16 a1) {
     s32 v2;
     s32 v1;
     s32 v4;
@@ -434,63 +434,63 @@ static inline s32 func_020f30a4_inline(struct Unk02085e88 *a0, u16 a1) {
     return v7;
 }
 
-void func_020f30a4(struct Unk02085e88 *a0, struct Unk02086528 *a1, struct Unk020861a4Z a2, struct Unk020861a4Z a3,
-                   s32 a4, s32 a5, u16 *a6, s32 a7, s32 a8) {
-    u16 v7;
-    s32 v6;
-    s32 v1;
-    s32 b20;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v2;
+void DrawNthTextChar(struct Unk02085e88 *font, struct Unk02086528 *canvas, struct Unk020861a4Z posX,
+                     struct Unk020861a4Z posY, s32 charSpacing, s32 lineSpacing, u16 *text, s32 color, s32 charNumber) {
+    u16 glyph;
+    s32 lineX;
+    s32 width;
+    s32 lineWidth;
+    s32 drawX;
+    s32 drawY;
+    s32 align;
+    s32 height;
 
-    v1 = func_02085ef8(a0, a6, a4);
-    v2 = func_02085ecc(a0, a6, a5);
-    v3 = func_020866b4(a2, v1);
-    v4 = func_0208666c(a3, v2);
-    v5 = a2.mUnk_00_14;
-    switch (v5) {
+    width = func_02085ef8(font, text, charSpacing);
+    height = func_02085ecc(font, text, lineSpacing);
+    drawX = func_020866b4(posX, width);
+    drawY = func_0208666c(posY, height);
+    align = posX.mUnk_00_14;
+    switch (align) {
         case 1:
-            v3 += (v1 + 1) / 2;
+            drawX += (width + 1) / 2;
             break;
         case 2:
-            v3 += v1;
+            drawX += width;
             break;
     }
-    v6 = v3;
-    func_02085f54(a0, a6, &b20, a4);
-    switch (v5) {
+    lineX = drawX;
+    func_02085f54(font, text, &lineWidth, charSpacing);
+    switch (align) {
         case 1:
-            v3 -= (b20 + 1) / 2;
+            drawX -= (lineWidth + 1) / 2;
             break;
         case 2:
-            v3 -= b20;
+            drawX -= lineWidth;
             break;
     }
-    if (*a6 == 0) {
+    if (*text == 0) {
         return;
     }
     do {
-        a8--;
-        if (*a6 == 0xa) {
-            v3 = v6;
-            func_02085f54(a0, a6 + 1, &b20, a4);
-            switch (v5) {
+        charNumber--;
+        if (*text == 0xa) {
+            drawX = lineX;
+            func_02085f54(font, text + 1, &lineWidth, charSpacing);
+            switch (align) {
                 case 1:
-                    v3 = v6 - (b20 + 1) / 2;
+                    drawX = lineX - (lineWidth + 1) / 2;
                     break;
                 case 2:
-                    v3 = v6 - b20;
+                    drawX = lineX - lineWidth;
                     break;
             }
-            v4 += a0->mUnk_17 + a5;
-        } else if (*a6 != 0xd) {
-            v7 = func_020f30a4_inline(a0, *a6);
-            if (a8 == 0) {
-                func_020861e0(a0, a1, v3 - a0->mUnk_0c[v7].mUnk_00, v4, v7, a7);
+            drawY += font->mUnk_17 + lineSpacing;
+        } else if (*text != 0xd) {
+            glyph = FindGlyphIndexForNthDraw(font, *text);
+            if (charNumber == 0) {
+                func_020861e0(font, canvas, drawX - font->mUnk_0c[glyph].mUnk_00, drawY, glyph, color);
             }
-            v3 += a4 + a0->mUnk_0c[v7].mUnk_01;
+            drawX += charSpacing + font->mUnk_0c[glyph].mUnk_01;
         }
-    } while (*++a6 != 0);
+    } while (*++text != 0);
 }

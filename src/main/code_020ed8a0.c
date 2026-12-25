@@ -261,7 +261,7 @@ void func_020edc68(void) {
     data_02159eb4->mKeepPress = 0;
     data_02159eb4->mKeepPressDone = 0;
     func_020eddbc();
-    func_020f34fc(&data_02159eb4->mKeep);
+    UpdateKeep(&data_02159eb4->mKeep);
     func_020ee564();
     func_020edfdc();
 }

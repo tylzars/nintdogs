@@ -102,8 +102,8 @@ void InitScriptSlide(struct Unk020f4f70 *script) {
         slide++;
         nextId++;
     } while (count < 0x14);
-    script->mUnk_00 = 0;
-    func_020ece5c(2, &script->mUnk_f0, script->mUnk_00, 0x10);
+    script->mSlideLevel = 0;
+    func_020ece5c(2, &script->mUnk_f0, script->mSlideLevel, 0x10);
 }
 
 void UpdateDcScript(struct Unk020f4f70 *script) {
@@ -112,51 +112,51 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
     s32 lineCase;
 
     params = &script->mUnk_1c48;
-    if (script->mUnk_0c.mUnk_0c == 0) {
+    if (script->mScript.mFinished == 0) {
         return;
     }
     if (script->mUnk_230 == 0 && data_02159e74->mUnk_04->mUnk_02 <= 0) {
-        line = params->mUnk_0c;
+        line = params->mLineId;
         if (line == 0xe) {
             return;
         }
         if (line == 0xf) {
             return;
         }
-        func_020f4f70(script, 0xe);
+        StartScriptLine(script, 0xe);
         return;
     }
-    lineCase = params->mUnk_0c - 9;
+    lineCase = params->mLineId - 9;
     switch (lineCase) {
         case 0:
             if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
-                params->mUnk_0c = 0xd;
+                params->mLineId = 0xd;
                 return;
             }
             if (script->mUnk_23c != 0) {
                 return;
             }
             script->mUnk_23c = TRUE;
-            func_020f4f70(script, 0xc);
+            StartScriptLine(script, 0xc);
             return;
         case 4:
             if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
                 return;
             }
-            func_020f4f70(script, 0xe);
+            StartScriptLine(script, 0xe);
             return;
         case 3:
-            func_020f4f70(script, 0xe);
+            StartScriptLine(script, 0xe);
             return;
         case 1:
-            func_020f4f70(script, 0xb);
+            StartScriptLine(script, 0xb);
             return;
         case 2:
-            params->mUnk_0c = 0;
+            params->mLineId = 0;
             script->mUnk_230 = FALSE;
             return;
         default:
-            params->mUnk_0c = 0;
+            params->mLineId = 0;
             return;
         case 5:
             return;
@@ -164,7 +164,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
 }
 
 s32 GetDsListIndex(void) {
-    return (s16) (GetScriptSceneWork(data_02159eb4)->mUnk_270 - 1);
+    return (s16) (GetScriptSceneWork(data_02159eb4)->mListNumber - 1);
 }
 
 void SetDsListCount(s32 count) {
@@ -174,8 +174,8 @@ void SetDsListCount(s32 count) {
     manager = data_02159eb4;
     script = GetScriptSceneWork(manager);
     if (manager->mScene == 2) {
-        script->mUnk_270 = 1;
-        script->mUnk_272 = count;
+        script->mListNumber = 1;
+        script->mListCount = count;
     }
 }
 
@@ -194,155 +194,155 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
 
     params = &script->mUnk_1c48;
     roundedFrames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
-    script->mUnk_274 = roundedFrames / 0x3c;
-    if (script->mUnk_240 != 0 && script->mUnk_274 <= 0) {
+    script->mSecondsRemaining = roundedFrames / 0x3c;
+    if (script->mWatchTimeLimit != 0 && script->mSecondsRemaining <= 0) {
         roundKind = params->mUnk_00;
         if (roundKind == 3) {
-            params->mUnk_10 = 0x17;
-            script->mUnk_240 = FALSE;
+            params->mState = 0x17;
+            script->mWatchTimeLimit = FALSE;
         } else if ((u32) (roundKind - 1) <= 1) {
-            params->mUnk_10 = 5;
+            params->mState = 5;
             func_020fb044(3);
             func_020f4ea0();
-            script->mUnk_240 = FALSE;
+            script->mWatchTimeLimit = FALSE;
         }
     }
     doneRequest = &script->mUnk_268;
-    if (script->mUnk_268.mUnk_00 != 0 && (doneRequest->mUnk_04 = doneRequest->mUnk_04 - 1) <= 0) {
+    if (script->mUnk_268.mEnabled != 0 && (doneRequest->mTimer = doneRequest->mTimer - 1) <= 0) {
         SetDsPointBg(3);
-        doneRequest->mUnk_00 = FALSE;
+        doneRequest->mEnabled = FALSE;
     }
     trickRequest = &script->mUnk_254;
     if (script->mUnk_254.mUnk_00 != 0 && (trickRequest->mUnk_04 = trickRequest->mUnk_04 - 1) <= 0) {
         ProcessDsTrickResult();
         trickRequest->mUnk_00 = FALSE;
     }
-    step = params->mUnk_10;
+    step = params->mState;
     switch (step) {
         case 1:
-            idleFrames = script->mUnk_244;
-            script->mUnk_244 = idleFrames + 1;
+            idleFrames = script->mWaitFrames;
+            script->mWaitFrames = idleFrames + 1;
             if (idleFrames < 0x12c) {
                 return;
             }
             if (idleFrames < 0x258) {
-                func_020f4f70(script, 0x15);
+                StartScriptLine(script, 0x15);
                 return;
             }
             if (idleFrames < 0x384) {
-                func_020f4f70(script, 0x16);
+                StartScriptLine(script, 0x16);
                 return;
             }
             if (idleFrames < 0x4b0) {
-                func_020f4f70(script, 0x17);
+                StartScriptLine(script, 0x17);
                 return;
             }
             if (idleFrames < 0x5dc) {
-                func_020f4f70(script, 0x18);
+                StartScriptLine(script, 0x18);
                 return;
             }
             if (idleFrames >= 0x708) {
                 return;
             }
-            func_020f4f70(script, 0x19);
+            StartScriptLine(script, 0x19);
             return;
         case 2:
-            func_020f4f70(script, 0);
-            params->mUnk_10 = 3;
+            StartScriptLine(script, 0);
+            params->mState = 3;
             return;
         case 3:
-            func_020f4f70(script, 0x1a);
-            params->mUnk_10 = 4;
+            StartScriptLine(script, 0x1a);
+            params->mState = 4;
             return;
         case 4:
-            if (script->mUnk_0c.mUnk_0c == 0) {
+            if (script->mScript.mFinished == 0) {
                 return;
             }
-            script->mUnk_1c48.mUnk_10 = 1;
-            script->mUnk_244 = 0;
+            script->mUnk_1c48.mState = 1;
+            script->mWaitFrames = 0;
             return;
         case 5:
-            func_020f4f70(script, 0x1e);
-            params->mUnk_10 = 7;
+            StartScriptLine(script, 0x1e);
+            params->mState = 7;
             return;
         case 6:
             endRoundKind = params->mUnk_00;
             if (endRoundKind == 4) {
-                params->mUnk_10 = 7;
+                params->mState = 7;
                 return;
             }
             if (endRoundKind == 1) {
-                func_020f4f70(script, 0x1c);
+                StartScriptLine(script, 0x1c);
             } else if (endRoundKind == 2) {
-                func_020f4f70(script, 0x24);
+                StartScriptLine(script, 0x24);
             }
-            params->mUnk_10 = 7;
+            params->mState = 7;
             script->mUnk_24c = 0;
             return;
         case 7:
             params->mUnk_00 = 4;
             return;
         case 8:
-            func_020f4f70(script, 0x14);
-            script->mUnk_240 = TRUE;
-            params->mUnk_10 = 9;
+            StartScriptLine(script, 0x14);
+            script->mWatchTimeLimit = TRUE;
+            params->mState = 9;
             return;
         case 9:
-            if (script->mUnk_0c.mUnk_0c == 0) {
+            if (script->mScript.mFinished == 0) {
                 return;
             }
-            script->mUnk_1c48.mUnk_10 = 1;
-            script->mUnk_244 = 0;
+            script->mUnk_1c48.mState = 1;
+            script->mWaitFrames = 0;
             return;
         case 0xa:
-            func_020f4f70(script, 0x1b);
-            params->mUnk_10 = 0xb;
-            if (script->mUnk_270 < script->mUnk_272) {
+            StartScriptLine(script, 0x1b);
+            params->mState = 0xb;
+            if (script->mListNumber < script->mListCount) {
                 SetDsPointBg(2);
             }
-            script->mUnk_270 = script->mUnk_270 + 1;
+            script->mListNumber = script->mListNumber + 1;
             return;
         case 0xb:
-            if (script->mUnk_0c.mUnk_0c == 0) {
+            if (script->mScript.mFinished == 0) {
                 return;
             }
-            if (script->mUnk_270 <= script->mUnk_272) {
-                params->mUnk_10 = 0xc;
+            if (script->mListNumber <= script->mListCount) {
+                params->mState = 0xc;
                 return;
             }
-            script->mUnk_1c48.mUnk_10 = 1;
-            script->mUnk_244 = 0;
+            script->mUnk_1c48.mState = 1;
+            script->mWaitFrames = 0;
             return;
         case 0xc:
-            if (script->mUnk_274 >= 4) {
-                func_020f4f70(script, 0x1d);
+            if (script->mSecondsRemaining >= 4) {
+                StartScriptLine(script, 0x1d);
             }
-            script->mUnk_1c48.mUnk_10 = 1;
-            script->mUnk_244 = 0;
+            script->mUnk_1c48.mState = 1;
+            script->mWaitFrames = 0;
             return;
         case 0xd:
-            if (script->mUnk_0c.mUnk_0c == 0) {
+            if (script->mScript.mFinished == 0) {
                 return;
             }
-            func_020f4f70(script, 0x1c);
-            params->mUnk_10 = 7;
+            StartScriptLine(script, 0x1c);
+            params->mState = 7;
             return;
         case 0xe:
-            func_020f4f70(script, 0x14);
-            script->mUnk_240 = TRUE;
-            if (script->mUnk_0c.mUnk_0c != 0) {
-                script->mUnk_1c48.mUnk_10 = 1;
-                script->mUnk_244 = 0;
+            StartScriptLine(script, 0x14);
+            script->mWatchTimeLimit = TRUE;
+            if (script->mScript.mFinished != 0) {
+                script->mUnk_1c48.mState = 1;
+                script->mWaitFrames = 0;
             }
             return;
         case 0xf:
-            func_020f4f70(script, 0x1f);
-            script->mUnk_248 = 0;
-            params->mUnk_10 = 0x10;
+            StartScriptLine(script, 0x1f);
+            script->mHoldFrames = 0;
+            params->mState = 0x10;
             return;
         case 0x10:
-            waitFrames = script->mUnk_248;
-            script->mUnk_248 = waitFrames + 1;
+            waitFrames = script->mHoldFrames;
+            script->mHoldFrames = waitFrames + 1;
             if ((u32) waitFrames >= (u32) (data_0215a008->mUnk_160.mUnk_18 * 0x3c)) {
                 return;
             }
@@ -350,70 +350,70 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
                 return;
             }
             if (waitFrames < 0x262) {
-                func_020f4f70(script, 0x20);
+                StartScriptLine(script, 0x20);
                 return;
             }
             if (waitFrames < 0x38e) {
-                func_020f4f70(script, 0x21);
+                StartScriptLine(script, 0x21);
                 return;
             }
             if (waitFrames >= 0x4ba) {
                 return;
             }
-            func_020f4f70(script, 0x22);
+            StartScriptLine(script, 0x22);
             return;
         case 0x11:
-            func_020f4f70(script, 0x23);
+            StartScriptLine(script, 0x23);
             return;
         case 0x12:
-            func_020f4f70(script, 0x24);
-            params->mUnk_10 = 7;
+            StartScriptLine(script, 0x24);
+            params->mState = 7;
             return;
         case 0x13:
-            script->mUnk_240 = TRUE;
-            func_020f4f70(script, 0x14);
-            if (script->mUnk_0c.mUnk_0c == 0) {
+            script->mWatchTimeLimit = TRUE;
+            StartScriptLine(script, 0x14);
+            if (script->mScript.mFinished == 0) {
                 return;
             }
-            script->mUnk_1c48.mUnk_10 = 1;
-            script->mUnk_244 = 0;
+            script->mUnk_1c48.mState = 1;
+            script->mWaitFrames = 0;
             return;
         case 0x14:
-            func_020f4f70(script, 0x25);
-            params->mUnk_10 = 0x15;
+            StartScriptLine(script, 0x25);
+            params->mState = 0x15;
             return;
         case 0x15:
-            if (script->mUnk_0c.mUnk_0c == 0) {
+            if (script->mScript.mFinished == 0) {
                 return;
             }
-            if (script->mUnk_274 >= 4) {
-                func_020f4f70(script, 0x1d);
+            if (script->mSecondsRemaining >= 4) {
+                StartScriptLine(script, 0x1d);
             }
-            params->mUnk_10 = 0x16;
+            params->mState = 0x16;
             return;
         case 0x17:
-            script->mUnk_240 = FALSE;
-            func_020f4f70(script, 0x26);
+            script->mWatchTimeLimit = FALSE;
+            StartScriptLine(script, 0x26);
             func_020fb044(3);
             func_020f4b5c();
-            params->mUnk_10 = 0x18;
+            params->mState = 0x18;
             return;
         case 0x18:
-            if (script->mUnk_0c.mUnk_0c == 0) {
+            if (script->mScript.mFinished == 0) {
                 return;
             }
-            params->mUnk_10 = 0x19;
-            script->mUnk_250 = 0x5a;
+            params->mState = 0x19;
+            script->mJudgeTimer = 0x5a;
             func_020f4bec();
             func_020fb008();
             return;
         case 0x19:
-            endTimer = script->mUnk_250;
+            endTimer = script->mJudgeTimer;
             if (endTimer > 0) {
-                script->mUnk_250 = endTimer - 1;
+                script->mJudgeTimer = endTimer - 1;
                 return;
             }
-            params->mUnk_10 = 0x1a;
+            params->mState = 0x1a;
             OpenDsJudge();
             return;
         case 0x1a:
@@ -424,7 +424,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
             if (windows->mState != 3) {
                 return;
             }
-            func_020f4f70(script, 0x27);
+            StartScriptLine(script, 0x27);
             return;
         case 0:
         case 0x16:
@@ -501,23 +501,23 @@ void InitScriptScene(struct Unk020f4f70 *state) {
         manager->mUnk_483c = 0x2000;
     }
     func_020ff1b4(9);
-    state->mUnk_00 = 0;
+    state->mSlideLevel = 0;
     state->mUnk_08 = 0;
     state->mUnk_230 = FALSE;
     state->mUnk_234 = 0;
     state->mUnk_238 = 0;
-    state->mUnk_240 = FALSE;
-    state->mUnk_244 = 0;
-    state->mUnk_248 = 0;
+    state->mWatchTimeLimit = FALSE;
+    state->mWaitFrames = 0;
+    state->mHoldFrames = 0;
     state->mUnk_24c = 0;
-    state->mUnk_250 = 0;
+    state->mJudgeTimer = 0;
     state->mUnk_23c = FALSE;
     b4 = 0;
     MIi_CpuClear16(b4, &state->mUnk_254, 0x14);
     b6 = 0;
     MIi_CpuClear16(b6, &state->mUnk_268, 8);
     lineChanged = 0;
-    if (params->mUnk_0c != params->mUnk_08) {
+    if (params->mLineId != params->mNextLineId) {
         lineChanged = 1;
     }
     if (lineChanged != 0) {
@@ -539,7 +539,7 @@ void InitScriptScene(struct Unk020f4f70 *state) {
     func_020f2664(canvas, 0);
     func_020f2254(0, canvas, 0xe);
     reloadBg = 0;
-    if (params->mUnk_0c != params->mUnk_08) {
+    if (params->mLineId != params->mNextLineId) {
         reloadBg = 1;
     }
     if (reloadBg != 0) {
@@ -563,7 +563,7 @@ void InitScriptScene(struct Unk020f4f70 *state) {
             break;
     }
     InitScriptSlide(state);
-    line = params->mUnk_08;
+    line = params->mNextLineId;
     switch (line) {
         case 4:
         case 5:
@@ -589,9 +589,9 @@ void InitScriptScene(struct Unk020f4f70 *state) {
             OpenDsPoint();
             break;
     }
-    func_020f69e0(&state->mUnk_0c);
-    func_020f4f70(state, params->mUnk_08);
-    params->mUnk_08 = 0;
+    InitScriptMessage(&state->mScript);
+    StartScriptLine(state, params->mNextLineId);
+    params->mNextLineId = 0;
     func_020f98f8(0);
 }
 
@@ -614,12 +614,12 @@ void UpdateScriptSceneMain(struct Unk020f4f70 *script) {
     s32 mode;
 
     params = &script->mUnk_1c48;
-    line = params->mUnk_08;
+    line = params->mNextLineId;
     if (line != 0) {
-        func_020f4f70(script, line);
-        params->mUnk_08 = 0;
+        StartScriptLine(script, line);
+        params->mNextLineId = 0;
     }
-    func_020f66a4(&script->mUnk_0c);
+    UpdateScriptMessage(&script->mScript);
     mode = data_02159eb4->mMode;
     switch (mode) {
         case 5:
@@ -645,15 +645,15 @@ void NopScriptSceneBeforeTransfer(void) {}
 void NopScriptSceneAfterTransfer(void) {}
 
 void SetupScriptSceneEnter(struct Unk020f4f70 *script) {
-    script->mUnk_00 = 0;
+    script->mSlideLevel = 0;
     func_02003d80(0x10);
 }
 
 void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {
     s32 level;
 
-    script->mUnk_00 = script->mUnk_00 + 1;
-    level = script->mUnk_00;
+    script->mSlideLevel = script->mSlideLevel + 1;
+    level = script->mSlideLevel;
     if (level > 0x10) {
         func_020edc34();
         return;
@@ -662,14 +662,14 @@ void UpdateScriptSceneEnter(struct Unk020f4f70 *script) {
 }
 
 void SetupScriptSceneLeave(struct Unk020f4f70 *script) {
-    script->mUnk_00 = 0x10;
+    script->mSlideLevel = 0x10;
 }
 
 void UpdateScriptSceneLeave(struct Unk020f4f70 *script) {
     s32 level;
 
-    script->mUnk_00 = script->mUnk_00 - 1;
-    level = script->mUnk_00;
+    script->mSlideLevel = script->mSlideLevel - 1;
+    level = script->mSlideLevel;
     if (level < 0) {
         data_02159eb4->mLeaveDone = TRUE;
         return;

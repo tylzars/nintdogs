@@ -4,8 +4,8 @@
 
 struct KeepState;
 
-void func_020f48ec(struct KeepState *a0);
-void func_020f49e0(struct KeepState *a0);
+void UpdateKeepBackButton(struct KeepState *keep);
+void ReportKeepPress(struct KeepState *keep);
 void func_020f4afc(void);
 void func_020f4b0c(void);
 void func_020f4b1c(void);
@@ -26,7 +26,7 @@ void func_020f4c3c(void);
 void func_020f4c4c(void);
 void func_020f4c98(void);
 void func_020f4ce4(void);
-void func_020f4d30(void);
+void PlayKeepBlinkSound(void);
 void func_020f4d40(void);
 void func_020f4d50(void);
 void func_020f4d60(void);
@@ -52,5 +52,5 @@ void func_020f4e90(void);
 void func_020f4ea0(void);
 void func_020f4eb0(void);
 void func_020f4ec0(s32 a0);
-void func_020f4f18(s32 a0);
+void PlayTalkSound(s32 talkKind);
 void func_020f4f64(s32 a0);
