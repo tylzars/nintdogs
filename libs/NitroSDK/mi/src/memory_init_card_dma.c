@@ -1,7 +1,7 @@
 #include "memory_init_card_dma.h"
 #include "registers.h"
 #include "dma_async_copy_control.h"
-#include "code_01ffdbd0.h"
+#include "dma_transfer_start.h"
 
 void MI_SetWramBank(u32 bank);
 void MI_StopDma(u32 dmaNo);

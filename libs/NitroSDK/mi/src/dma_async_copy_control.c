@@ -3,7 +3,7 @@
 #include "card_enable_and_result.h"
 #include "interrupt_callbacks_and_enable_mask.h"
 #include "terminate_by_endless_halt.h"
-#include "code_01ffdbd0.h"
+#include "dma_transfer_start.h"
 
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg);
 void StartDmaTransfer(u32 channelIndex, const void *source, u32 destination, u32 control);

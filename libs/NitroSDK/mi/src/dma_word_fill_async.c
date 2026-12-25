@@ -3,7 +3,7 @@
 #include "dma_async_copy_control.h"
 #include "registers.h"
 #include "card_enable_and_result.h"
-#include "card_block_read_and_reset_boot.h"
+#include "dma_start_interrupts_unmasked.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

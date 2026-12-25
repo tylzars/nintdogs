@@ -1,7 +1,7 @@
 #include "dma_halfword_copy.h"
 #include "registers.h"
 #include "dma_async_copy_control.h"
-#include "code_01ffdbd0.h"
+#include "dma_transfer_start.h"
 
 void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control);
 void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir);

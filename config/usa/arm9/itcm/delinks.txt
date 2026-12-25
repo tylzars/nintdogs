@@ -17,17 +17,17 @@ src/itcm/code_01ff8a30.c:
     .text       start:0x01ff8a30 end:0x01ff8aa0
 
 // provisional: file name and boundaries
-libs/itcm/src/dma_transfer_start_and_card_reboot.c:
+libs/itcm/src/dma_dummy_start_unmasked.c:
     complete
     .text       start:0x01ffdb38 end:0x01ffdb98
 
 // provisional: file name and boundaries
-libs/itcm/src/card_block_read_and_reset_boot.c:
+libs/itcm/src/dma_start_interrupts_unmasked.c:
     complete
     .text       start:0x01ffdb98 end:0x01ffdbd0
 
 // provisional: file name and boundaries
-libs/itcm/src/code_01ffdbd0.c:
+libs/itcm/src/dma_transfer_start.c:
     complete
     .text       start:0x01ffdbd0 end:0x01ffdc94
 

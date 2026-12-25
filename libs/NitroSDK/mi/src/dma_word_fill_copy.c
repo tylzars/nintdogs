@@ -2,8 +2,8 @@
 #include "registers.h"
 #include "card_enable_and_result.h"
 #include "dma_async_copy_control.h"
-#include "code_01ffdbd0.h"
-#include "dma_transfer_start_and_card_reboot.h"
+#include "dma_transfer_start.h"
+#include "dma_dummy_start_unmasked.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

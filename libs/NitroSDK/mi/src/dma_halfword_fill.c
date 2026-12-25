@@ -1,7 +1,7 @@
 #include "dma_halfword_fill.h"
 #include "registers.h"
 #include "card_enable_and_result.h"
-#include "dma_transfer_start_and_card_reboot.h"
+#include "dma_dummy_start_unmasked.h"
 
 static inline void WaitDmaIdle(s32 dmaNo) {
     vu32 *dmaCnt = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
