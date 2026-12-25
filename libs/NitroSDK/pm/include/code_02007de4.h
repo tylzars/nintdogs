@@ -118,7 +118,7 @@ void UpdateDogState1148(struct DogObject *dog);
 void UpdateDogState1149(struct DogObject *dog);
 void UpdateDogState1150(struct DogObject *dog);
 void UpdateDogState1151(struct DogObject *dog);
-void func_0200c564(struct DogObject *dog, Vec3 *target);
+void UpdateDogRandomAim(struct DogObject *dog, Vec3 *target);
 void SetMapToolData(void *data);
 void *GetMapToolEntry(s32 group, s32 index);
 struct WanderPoint *CreateWanderPoint();

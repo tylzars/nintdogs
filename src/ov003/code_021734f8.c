@@ -3566,7 +3566,7 @@ BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, 
             dog->mStateValue -= 10;
         }
         if (setPointTargets != 0) {
-            func_0200c564(dog, &followPos);
+            UpdateDogRandomAim(dog, &followPos);
         }
     }
     SetRandomDogSubAnimOrAngle(dog, useSubAnim);

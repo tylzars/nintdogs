@@ -2593,7 +2593,7 @@ void UpdateDogState1151(struct DogObject *dog) {
     }
 }
 
-void func_0200c564(struct DogObject *dog, Vec3 *target) {
+void UpdateDogRandomAim(struct DogObject *dog, Vec3 *target) {
     u16 roll;
     s8 i;
     roll = PickRandomBelow_inline(0x64);
@@ -3503,148 +3503,164 @@ void (*gEmitter108Point2Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emit
                                                                    SetupDog2Emitter108Point2};
 void (*gDogEmitter51Callbacks[3])(struct ParticleEmitter *) = {SetupDog0Emitter51, SetupDog1Emitter51,
                                                                SetupDog2Emitter51};
-struct ActionTrick data_021386ac[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1190, 1190}};
-struct ActionTrick data_02138634[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 939, 939}};
-struct ActionTrick data_02138684[2] = {{0, 1, 0, 0, 0, -1, -1}, {0, 1, 0, 0, 0, -1, -1}};
-struct ActionTrick data_02138670[2] = {{0x8, 5, 3, 1, 0, -1, -1}, {0x8, 5, 3, 1, 0, 456, 457}};
-struct ActionTrick data_02138698[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 923, 923}};
-struct ActionTrick data_021386e8[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 599, 599}};
-struct ActionTrick data_02138774[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1143, 1143}};
-struct ActionTrick data_02138648[2] = {{0, 3, 3, 1, 6, -1, -1}, {0, 3, 3, 1, 6, 433, 433}};
-struct ActionTrick data_021386c0[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1208, 1208}};
-struct ActionTrick data_021386d4[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 15, 15}};
-struct ActionTrick data_02138620[2] = {{0, 4, 3, 1, 8, -1, -1}, {0, 4, 3, 1, 8, 435, 435}};
-struct ActionTrick data_021386fc[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1189, 1189}};
-struct ActionTrick data_02138710[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 632}};
-struct ActionTrick data_02138724[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 912, 912}};
-struct ActionTrick data_0213860c[2] = {{0, 2, 3, 0, 0, -1, -1}, {0, 2, 3, 0, 0, 455, 455}};
-struct ActionTrick data_02138738[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 622}};
-struct ActionTrick data_0213874c[2] = {{0, 2, 3, 0, 0, -1, -1}, {0, 2, 3, 0, 0, 326, 326}};
-struct ActionTrick data_02138760[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1164, 1163}};
-struct ActionTrick data_0213865c[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 5, 3, 0, 0, 155, 155}};
-struct ActionTrick data_02138788[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1164, 1164}};
-struct ActionTrick data_021385bc[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 649}};
-struct ActionTrick data_021385e4[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 717}};
-struct ActionTrick data_021385a8[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 642}};
-struct ActionTrick data_02138530[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 623}};
-struct ActionTrick data_021385d0[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 655}};
-struct ActionTrick data_02138544[2] = {{0x40, 5, 3, 1, 2, -1, -1}, {0x40, 5, 3, 1, 2, 461, 461}};
-struct ActionTrick data_021385f8[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 765}};
-struct ActionTrick data_0213851c[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 661}};
-struct ActionTrick data_02138594[2] = {{0, 4, 3, 1, 7, -1, -1}, {0, 4, 3, 1, 7, 434, 434}};
-struct ActionTrick data_02138558[2] = {{0x40, 5, 3, 1, 3, -1, -1}, {0x40, 5, 3, 1, 3, 468, 468}};
-struct ActionTrick data_0213856c[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 1035, 1035}};
-struct ActionTrick data_02138580[2] = {{0, 2, 3, 1, 5, -1, -1}, {0, 2, 3, 1, 5, 441, 441}};
-struct ActionTrick data_0213887c[3] = {
+struct ActionTrick gTrick69Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1190, 1190}};
+struct ActionTrick gTrick64Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 939, 939}};
+struct ActionTrick gNoTrickVariants[2] = {{0, 1, 0, 0, 0, -1, -1}, {0, 1, 0, 0, 0, -1, -1}};
+struct ActionTrick gTrick28Variants[2] = {{0x8, 5, 3, 1, 0, -1, -1}, {0x8, 5, 3, 1, 0, 456, 457}};
+struct ActionTrick gTrick41Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 923, 923}};
+struct ActionTrick gTrick76Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 599, 599}};
+struct ActionTrick gTrick73Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1143, 1143}};
+struct ActionTrick gTrick20Variants[2] = {{0, 3, 3, 1, 6, -1, -1}, {0, 3, 3, 1, 6, 433, 433}};
+struct ActionTrick gTrick70Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1208, 1208}};
+struct ActionTrick gTrick75Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 15, 15}};
+struct ActionTrick gTrick22Variants[2] = {{0, 4, 3, 1, 8, -1, -1}, {0, 4, 3, 1, 8, 435, 435}};
+struct ActionTrick gTrick68Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1189, 1189}};
+struct ActionTrick gTrick54Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 632}};
+struct ActionTrick gTrick40Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 912, 912}};
+struct ActionTrick gTrick27Variants[2] = {{0, 2, 3, 0, 0, -1, -1}, {0, 2, 3, 0, 0, 455, 455}};
+struct ActionTrick gTrick61Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 622}};
+struct ActionTrick gTrick26Variants[2] = {{0, 2, 3, 0, 0, -1, -1}, {0, 2, 3, 0, 0, 326, 326}};
+struct ActionTrick gTrick67Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1164, 1163}};
+struct ActionTrick gTrick53Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 5, 3, 0, 0, 155, 155}};
+struct ActionTrick gTrick65Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1164, 1164}};
+struct ActionTrick gTrick56Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 649}};
+struct ActionTrick gTrick59Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 717}};
+struct ActionTrick gTrick55Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 642}};
+struct ActionTrick gTrick62Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 623}};
+struct ActionTrick gTrick57Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 655}};
+struct ActionTrick gTrick30Variants[2] = {{0x40, 5, 3, 1, 2, -1, -1}, {0x40, 5, 3, 1, 2, 461, 461}};
+struct ActionTrick gTrick60Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 765}};
+struct ActionTrick gTrick58Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 776, 661}};
+struct ActionTrick gTrick21Variants[2] = {{0, 4, 3, 1, 7, -1, -1}, {0, 4, 3, 1, 7, 434, 434}};
+struct ActionTrick gTrick34Variants[2] = {{0x40, 5, 3, 1, 3, -1, -1}, {0x40, 5, 3, 1, 3, 468, 468}};
+struct ActionTrick gTrick39Variants[2] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 1035, 1035}};
+struct ActionTrick gTrick19Variants[2] = {{0, 2, 3, 1, 5, -1, -1}, {0, 2, 3, 1, 5, 441, 441}};
+struct ActionTrick gTrick29Variants[3] = {
     {0x20, 5, 3, 1, 1, -1, -1}, {0x20, 5, 3, 1, 1, 459, 459}, {0x20, 5, 3, 1, 1, 460, 460}};
-struct ActionTrick data_0213889c[3] = {
+struct ActionTrick gTrick31Variants[3] = {
     {0x10, 5, 3, 1, 0, -1, -1}, {0x10, 5, 3, 1, 7, 462, 462}, {0x10, 5, 3, 1, 8, 463, 463}};
-struct ActionTrick data_021388dc[3] = {
+struct ActionTrick gTrick33Variants[3] = {
     {0x40, 5, 3, 1, 0, -1, -1}, {0x40, 5, 3, 1, 7, 466, 466}, {0x40, 5, 3, 1, 8, 467, 467}};
-struct ActionTrick data_021388fc[3] = {{0, 3, 3, 1, 6, -1, -1}, {0, 3, 3, 1, 6, 395, 395}, {0, 3, 3, 1, 6, 377, 377}};
-struct ActionTrick data_0213893c[3] = {
+struct ActionTrick gTrick14Variants[3] = {
+    {0, 3, 3, 1, 6, -1, -1}, {0, 3, 3, 1, 6, 395, 395}, {0, 3, 3, 1, 6, 377, 377}};
+struct ActionTrick gTrick37Variants[3] = {
     {0x40, 3, 3, 0, 0, -1, -1}, {0x40, 3, 3, 0, 0, 911, 911}, {0x40, 3, 3, 0, 0, 913, 913}};
-struct ActionTrick data_0213895c[3] = {
+struct ActionTrick gTrick38Variants[3] = {
     {0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 1040, 1042}, {0, 4, 3, 0, 0, 1041, 1042}};
-struct ActionTrick data_0213899c[3] = {
+struct ActionTrick gTrick3Variants[3] = {
     {0x1, 1, 2, 1, 3, -1, -1}, {0x1, 1, 2, 1, 3, 239, 239}, {0x1, 2, 3, 1, 3, 329, 329}};
-struct ActionTrick data_021389bc[3] = {
+struct ActionTrick gTrick43Variants[3] = {
     {0x10, 1, 3, 0, 0, -1, -1}, {0x10, 5, 3, 0, 13, 129, 129}, {0x10, 5, 3, 0, 14, 130, 130}};
-struct ActionTrick data_021389fc[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 103, 117}, {0, 4, 3, 0, 0, 104, 118}};
-struct ActionTrick data_02138a1c[3] = {{0, 1, 3, 0, 2, -1, -1}, {0, 4, 3, 0, 2, 107, 119}, {0, 4, 3, 0, 3, 108, 120}};
-struct ActionTrick data_02138a5c[3] = {
+struct ActionTrick gTrick44Variants[3] = {
+    {0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 103, 117}, {0, 4, 3, 0, 0, 104, 118}};
+struct ActionTrick gTrick45Variants[3] = {
+    {0, 1, 3, 0, 2, -1, -1}, {0, 4, 3, 0, 2, 107, 119}, {0, 4, 3, 0, 3, 108, 120}};
+struct ActionTrick gTrick9Variants[3] = {
     {0x8, 4, 2, 1, 1, -1, -1}, {0x8, 4, 2, 1, 1, 237, 237}, {0x8, 4, 2, 1, 2, 238, 238}};
-struct ActionTrick data_02138a7c[3] = {{0, 1, 3, 0, 5, -1, -1}, {0, 4, 3, 0, 5, 111, 121}, {0, 4, 3, 0, 6, 112, 122}};
-struct ActionTrick data_02138abc[3] = {{0, 3, 3, 1, 5, -1, -1}, {0, 3, 3, 1, 5, 403, 403}, {0, 3, 3, 1, 5, 385, 385}};
-struct ActionTrick data_02138adc[3] = {
+struct ActionTrick gTrick46Variants[3] = {
+    {0, 1, 3, 0, 5, -1, -1}, {0, 4, 3, 0, 5, 111, 121}, {0, 4, 3, 0, 6, 112, 122}};
+struct ActionTrick gTrick13Variants[3] = {
+    {0, 3, 3, 1, 5, -1, -1}, {0, 3, 3, 1, 5, 403, 403}, {0, 3, 3, 1, 5, 385, 385}};
+struct ActionTrick gTrick42Variants[3] = {
     {0x10, 1, 3, 0, 0, -1, -1}, {0x10, 5, 3, 0, 13, 115, 125}, {0x10, 5, 3, 0, 14, 116, 126}};
-struct ActionTrick data_02138b1c[3] = {{0, 1, 3, 0, 5, -1, -1}, {0, 4, 3, 0, 5, 139, 147}, {0, 4, 3, 0, 6, 140, 148}};
-struct ActionTrick data_02138b3c[3] = {{0, 2, 3, 0, 0, -1, -1}, {0, 2, 3, 0, 0, 427, 427}, {0, 2, 3, 0, 0, 436, 436}};
-struct ActionTrick data_02138b7c[3] = {
+struct ActionTrick gTrick49Variants[3] = {
+    {0, 1, 3, 0, 5, -1, -1}, {0, 4, 3, 0, 5, 139, 147}, {0, 4, 3, 0, 6, 140, 148}};
+struct ActionTrick gTrick18Variants[3] = {
+    {0, 2, 3, 0, 0, -1, -1}, {0, 2, 3, 0, 0, 427, 427}, {0, 2, 3, 0, 0, 436, 436}};
+struct ActionTrick gTrick5Variants[3] = {
     {0x10, 2, 2, 1, 4, -1, -1}, {0x10, 2, 2, 1, 5, 241, 241}, {0x10, 2, 3, 1, 5, 331, 331}};
-struct ActionTrick data_02138b9c[3] = {
+struct ActionTrick gTrick7Variants[3] = {
     {0x10, 3, 2, 1, 7, -1, -1}, {0x10, 3, 2, 1, 7, 243, 243}, {0x10, 3, 3, 1, 7, 333, 333}};
-struct ActionTrick data_0213879c[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 94, 94}, {0, 4, 3, 0, 0, 97, 97}};
-struct ActionTrick data_021387bc[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 95, 95}, {0, 4, 3, 0, 0, 98, 98}};
-struct ActionTrick data_021387dc[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 236, 236}, {0, 1, 3, 0, 0, 599, 599}};
-struct ActionTrick data_021387fc[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 96, 96}, {0, 3, 3, 0, 0, 99, 99}};
-struct ActionTrick data_0213881c[3] = {{0, 2, 3, 1, 3, -1, -1}, {0, 2, 3, 1, 3, 355, 361}, {0, 2, 3, 1, 3, 356, 362}};
-struct ActionTrick data_0213883c[3] = {{0, 3, 3, 1, 4, -1, -1}, {0, 3, 3, 1, 4, 357, 363}, {0, 3, 3, 1, 4, 358, 364}};
-struct ActionTrick data_0213885c[3] = {
+struct ActionTrick gTrick50Variants[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 94, 94}, {0, 4, 3, 0, 0, 97, 97}};
+struct ActionTrick gTrick51Variants[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 4, 3, 0, 0, 95, 95}, {0, 4, 3, 0, 0, 98, 98}};
+struct ActionTrick gTrick74Variants[3] = {
+    {0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 236, 236}, {0, 1, 3, 0, 0, 599, 599}};
+struct ActionTrick gTrick52Variants[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 96, 96}, {0, 3, 3, 0, 0, 99, 99}};
+struct ActionTrick gTrick24Variants[3] = {
+    {0, 2, 3, 1, 3, -1, -1}, {0, 2, 3, 1, 3, 355, 361}, {0, 2, 3, 1, 3, 356, 362}};
+struct ActionTrick gTrick25Variants[3] = {
+    {0, 3, 3, 1, 4, -1, -1}, {0, 3, 3, 1, 4, 357, 363}, {0, 3, 3, 1, 4, 358, 364}};
+struct ActionTrick gTrick6Variants[3] = {
     {0x10, 2, 2, 1, 4, -1, -1}, {0x10, 2, 2, 1, 6, 242, 242}, {0x10, 2, 3, 1, 6, 332, 332}};
-struct ActionTrick data_021388bc[3] = {
+struct ActionTrick gTrick32Variants[3] = {
     {0x20, 5, 3, 1, 0, -1, -1}, {0x20, 5, 3, 1, 7, 464, 464}, {0x20, 5, 3, 1, 8, 465, 465}};
-struct ActionTrick data_0213891c[3] = {{0, 3, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 915, 915}, {0, 4, 3, 0, 0, 910, 910}};
-struct ActionTrick data_0213897c[3] = {
+struct ActionTrick gTrick36Variants[3] = {
+    {0, 3, 3, 0, 0, -1, -1}, {0, 3, 3, 0, 0, 915, 915}, {0, 4, 3, 0, 0, 910, 910}};
+struct ActionTrick gTrick47Variants[3] = {
     {0, 1, 3, 0, 13, -1, -1}, {0, 4, 3, 0, 13, 123, 123}, {0, 4, 3, 0, 14, 124, 124}};
-struct ActionTrick data_021389dc[3] = {
+struct ActionTrick gTrick8Variants[3] = {
     {0x10, 3, 2, 1, 7, -1, -1}, {0x10, 3, 2, 1, 8, 244, 244}, {0x10, 3, 3, 1, 8, 334, 334}};
-struct ActionTrick data_02138a3c[3] = {{0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 952, 952}, {0, 1, 3, 0, 0, 953, 953}};
-struct ActionTrick data_02138a9c[3] = {{0, 5, 3, 1, 1, -1, -1}, {0, 5, 3, 1, 1, 353, 359}, {0, 5, 3, 1, 1, 354, 360}};
-struct ActionTrick data_02138afc[3] = {
+struct ActionTrick gTrick63Variants[3] = {
+    {0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 952, 952}, {0, 1, 3, 0, 0, 953, 953}};
+struct ActionTrick gTrick23Variants[3] = {
+    {0, 5, 3, 1, 1, -1, -1}, {0, 5, 3, 1, 1, 353, 359}, {0, 5, 3, 1, 1, 354, 360}};
+struct ActionTrick gTrick4Variants[3] = {
     {0x4, 2, 2, 1, 4, -1, -1}, {0x4, 2, 2, 1, 4, 240, 240}, {0x4, 2, 3, 1, 4, 330, 330}};
-struct ActionTrick data_02138b5c[3] = {{0, 5, 3, 1, 1, -1, -1}, {0, 5, 3, 1, 1, 390, 390}, {0, 5, 3, 1, 1, 399, 399}};
-struct ActionTrick data_02138cd4[4] = {
+struct ActionTrick gTrick17Variants[3] = {
+    {0, 5, 3, 1, 1, -1, -1}, {0, 5, 3, 1, 1, 390, 390}, {0, 5, 3, 1, 1, 399, 399}};
+struct ActionTrick gTuneTrickVariants[4] = {
     {0, 1, 3, 1, 3, -1, -1}, {0, 4, 3, 1, 3, 1080, 1080}, {0, 4, 3, 1, 3, 1080, 1080}, {0, 4, 3, 1, 3, 1080, 1080}};
-struct ActionTrick data_02138bbc[4] = {
+struct ActionTrick gTrick66Variants[4] = {
     {0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1164, 1158}, {0, 1, 3, 0, 0, 1164, 1159}, {0, 1, 3, 0, 0, 1164, 1160}};
-struct ActionTrick data_02138be4[4] = {
+struct ActionTrick gTrick1Variants[4] = {
     {0, 1, 4, 0, 0, -1, -1}, {0, 1, 4, 0, 0, 777, 599}, {0, 1, 4, 0, 0, 777, 599}, {0, 1, 4, 0, 0, 777, 599}};
-struct ActionTrick data_02138c0c[4] = {
+struct ActionTrick gTrick71Variants[4] = {
     {0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1223, 1147}, {0, 1, 3, 0, 0, 1224, 1147}, {0, 1, 3, 0, 0, 1225, 1147}};
-struct ActionTrick data_02138c34[4] = {
+struct ActionTrick gTrick72Variants[4] = {
     {0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1223, 1226}, {0, 1, 3, 0, 0, 1224, 1226}, {0, 1, 3, 0, 0, 1225, 1226}};
-struct ActionTrick data_02138c5c[4] = {
+struct ActionTrick gTrick77Variants[4] = {
     {0, 1, 3, 0, 0, -1, -1}, {0, 1, 3, 0, 0, 1144, 1144}, {0, 1, 3, 0, 0, 1145, 1145}, {0, 1, 3, 0, 0, 1150, 1150}};
-struct ActionTrick data_02138c84[4] = {
+struct ActionTrick gTrick15Variants[4] = {
     {0, 4, 3, 1, 7, -1, -1}, {0, 4, 3, 1, 7, 396, 396}, {0, 4, 3, 1, 7, 405, 405}, {0, 4, 3, 1, 7, 378, 378}};
-struct ActionTrick data_02138cac[4] = {
+struct ActionTrick gTrick16Variants[4] = {
     {0, 4, 3, 1, 8, -1, -1}, {0, 4, 3, 1, 8, 397, 397}, {0, 4, 3, 1, 8, 406, 406}, {0, 4, 3, 1, 8, 379, 379}};
-struct ActionTrick data_02138d98[5] = {{0, 1, 3, 0, 0, -1, -1},
-                                       {0, 4, 3, 0, 2, 131, 143},
-                                       {0, 4, 3, 0, 3, 132, 144},
-                                       {0, 4, 3, 0, 2, 133, 145},
-                                       {0, 4, 3, 0, 3, 134, 146}};
-struct ActionTrick data_02138cfc[5] = {{0, 1, 3, 0, 0, -1, -1},
-                                       {0, 3, 3, 0, 0, 1081, 599},
-                                       {0, 3, 3, 0, 0, 1081, 599},
-                                       {0, 3, 3, 0, 0, 1081, 599},
-                                       {0, 3, 3, 0, 0, 1081, 599}};
-struct ActionTrick data_02138d30[5] = {{0x2, 2, 3, 1, 0, -1, -1},
-                                       {0x2, 2, 3, 1, 0, 389, 389},
-                                       {0x2, 2, 3, 1, 0, 398, 398},
-                                       {0x2, 2, 3, 1, 0, 371, 371},
-                                       {0x2, 2, 3, 1, 0, 380, 380}};
-struct ActionTrick data_02138d64[5] = {{0, 3, 3, 1, 4, -1, -1},
-                                       {0, 3, 3, 1, 4, 393, 393},
-                                       {0, 3, 3, 1, 4, 402, 402},
-                                       {0, 3, 3, 1, 4, 375, 375},
-                                       {0, 3, 3, 1, 4, 384, 384}};
-struct ActionTrick data_02138dcc[7] = {
+struct ActionTrick gTrick48Variants[5] = {{0, 1, 3, 0, 0, -1, -1},
+                                          {0, 4, 3, 0, 2, 131, 143},
+                                          {0, 4, 3, 0, 3, 132, 144},
+                                          {0, 4, 3, 0, 2, 133, 145},
+                                          {0, 4, 3, 0, 3, 134, 146}};
+struct ActionTrick gTrick78Variants[5] = {{0, 1, 3, 0, 0, -1, -1},
+                                          {0, 3, 3, 0, 0, 1081, 599},
+                                          {0, 3, 3, 0, 0, 1081, 599},
+                                          {0, 3, 3, 0, 0, 1081, 599},
+                                          {0, 3, 3, 0, 0, 1081, 599}};
+struct ActionTrick gTrick10Variants[5] = {{0x2, 2, 3, 1, 0, -1, -1},
+                                          {0x2, 2, 3, 1, 0, 389, 389},
+                                          {0x2, 2, 3, 1, 0, 398, 398},
+                                          {0x2, 2, 3, 1, 0, 371, 371},
+                                          {0x2, 2, 3, 1, 0, 380, 380}};
+struct ActionTrick gTrick12Variants[5] = {{0, 3, 3, 1, 4, -1, -1},
+                                          {0, 3, 3, 1, 4, 393, 393},
+                                          {0, 3, 3, 1, 4, 402, 402},
+                                          {0, 3, 3, 1, 4, 375, 375},
+                                          {0, 3, 3, 1, 4, 384, 384}};
+struct ActionTrick gTrick11Variants[7] = {
     {0x2, 2, 3, 1, 0, -1, -1},   {0x2, 2, 3, 1, 3, 392, 392}, {0x2, 2, 3, 1, 3, 401, 401}, {0x2, 3, 3, 1, 3, 407, 407},
     {0x2, 3, 3, 1, 3, 408, 408}, {0x2, 2, 3, 1, 3, 374, 374}, {0x2, 2, 3, 1, 3, 383, 383}};
-struct ActionTrick data_02138e14[9] = {
+struct ActionTrick gTrick35Variants[9] = {
     {0x20, 3, 3, 0, 0, -1, -1},   {0x20, 2, 3, 0, 0, 924, 932}, {0x20, 2, 3, 0, 0, 925, 932},
     {0x20, 3, 3, 0, 0, 926, 933}, {0x20, 3, 3, 0, 0, 927, 933}, {0x20, 4, 3, 0, 0, 928, 934},
     {0x20, 4, 3, 0, 0, 929, 934}, {0x20, 5, 3, 0, 0, 930, 935}, {0x20, 5, 3, 0, 0, 931, 935}};
-struct ActionTrick data_02138e70[10] = {{0, 1, 4, 1, 0, -1, -1},   {0, 1, 4, 1, 0, 445, 445}, {0, 1, 4, 1, 1, 446, 446},
-                                        {0, 1, 4, 1, 2, 447, 447}, {0, 1, 4, 1, 3, 448, 448}, {0, 1, 4, 1, 4, 449, 449},
-                                        {0, 1, 4, 1, 5, 450, 450}, {0, 1, 4, 1, 6, 451, 451}, {0, 1, 4, 1, 7, 452, 452},
-                                        {0, 1, 4, 1, 8, 453, 453}};
+struct ActionTrick gTrick2Variants[10] = {
+    {0, 1, 4, 1, 0, -1, -1},   {0, 1, 4, 1, 0, 445, 445}, {0, 1, 4, 1, 1, 446, 446}, {0, 1, 4, 1, 2, 447, 447},
+    {0, 1, 4, 1, 3, 448, 448}, {0, 1, 4, 1, 4, 449, 449}, {0, 1, 4, 1, 5, 450, 450}, {0, 1, 4, 1, 6, 451, 451},
+    {0, 1, 4, 1, 7, 452, 452}, {0, 1, 4, 1, 8, 453, 453}};
 struct ActionTrickTable gDogTrickVariantTables = {
-    {data_02138684, data_02138be4, data_02138e70, data_0213899c, data_02138afc, data_02138b7c, data_0213885c,
-     data_02138b9c, data_021389dc, data_02138a5c, data_02138d30, data_02138dcc, data_02138d64, data_02138abc,
-     data_021388fc, data_02138c84, data_02138cac, data_02138b5c, data_02138b3c, data_02138580, data_02138648,
-     data_02138594, data_02138620, data_02138a9c, data_0213881c, data_0213883c, data_0213874c, data_0213860c,
-     data_02138670, data_0213887c, data_02138544, data_0213889c, data_021388bc, data_021388dc, data_02138558,
-     data_02138e14, data_0213891c, data_0213893c, data_0213895c, data_0213856c, data_02138724, data_02138698,
-     data_02138adc, data_021389bc, data_021389fc, data_02138a1c, data_02138a7c, data_0213897c, data_02138d98,
-     data_02138b1c, data_0213879c, data_021387bc, data_021387fc, data_0213865c, data_02138710, data_021385a8,
-     data_021385bc, data_021385d0, data_0213851c, data_021385e4, data_021385f8, data_02138738, data_02138530,
-     data_02138a3c, data_02138634, data_02138788, data_02138bbc, data_02138760, data_021386fc, data_021386ac,
-     data_021386c0, data_02138c0c, data_02138c34, data_02138774, data_021387dc, data_021386d4, data_021386e8,
-     data_02138c5c, data_02138cfc},
-    data_02138cd4};
+    {gNoTrickVariants, gTrick1Variants,  gTrick2Variants,  gTrick3Variants,  gTrick4Variants,  gTrick5Variants,
+     gTrick6Variants,  gTrick7Variants,  gTrick8Variants,  gTrick9Variants,  gTrick10Variants, gTrick11Variants,
+     gTrick12Variants, gTrick13Variants, gTrick14Variants, gTrick15Variants, gTrick16Variants, gTrick17Variants,
+     gTrick18Variants, gTrick19Variants, gTrick20Variants, gTrick21Variants, gTrick22Variants, gTrick23Variants,
+     gTrick24Variants, gTrick25Variants, gTrick26Variants, gTrick27Variants, gTrick28Variants, gTrick29Variants,
+     gTrick30Variants, gTrick31Variants, gTrick32Variants, gTrick33Variants, gTrick34Variants, gTrick35Variants,
+     gTrick36Variants, gTrick37Variants, gTrick38Variants, gTrick39Variants, gTrick40Variants, gTrick41Variants,
+     gTrick42Variants, gTrick43Variants, gTrick44Variants, gTrick45Variants, gTrick46Variants, gTrick47Variants,
+     gTrick48Variants, gTrick49Variants, gTrick50Variants, gTrick51Variants, gTrick52Variants, gTrick53Variants,
+     gTrick54Variants, gTrick55Variants, gTrick56Variants, gTrick57Variants, gTrick58Variants, gTrick59Variants,
+     gTrick60Variants, gTrick61Variants, gTrick62Variants, gTrick63Variants, gTrick64Variants, gTrick65Variants,
+     gTrick66Variants, gTrick67Variants, gTrick68Variants, gTrick69Variants, gTrick70Variants, gTrick71Variants,
+     gTrick72Variants, gTrick73Variants, gTrick74Variants, gTrick75Variants, gTrick76Variants, gTrick77Variants,
+     gTrick78Variants},
+    gTuneTrickVariants};
 
 s32 FindDogEmitterSlot(struct DogObject *dog, s32 resourceId, s32 anchor) {
     s16 i;

@@ -1858,7 +1858,7 @@ void UpdateDogState990(struct DogObject *dog) {
                 deltaZ2 = delta.z;
                 dog->mVelocity.z += MUL_FIXED12_ROUNDED(deltaZ2, pull);
             }
-            func_0200c564(dog, &dog->mFaceTargetPos);
+            UpdateDogRandomAim(dog, &dog->mFaceTargetPos);
         }
     }
     if (otherDog) {
