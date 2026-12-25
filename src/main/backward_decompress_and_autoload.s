@@ -7,9 +7,9 @@
 // added by decompressing. Flag bytes, bit 7 first: 0 = one literal byte, 1 = a 2-byte match (length (high nibble) +
 // 3, offset (12 bits) + 2, counted up from the output). Then invalidates the instruction cache and cleans and
 // invalidates the data cache over the output.
-    .global func_02000914
-    .type func_02000914, @function
-func_02000914:
+    .global MIi_UncompressBackward
+    .type MIi_UncompressBackward, @function
+MIi_UncompressBackward:
     // r0 = 0: nothing compressed
     cmp r0, #0
     beq func_02000914_return
@@ -77,7 +77,7 @@ func_02000914_flush_line:
     ldmfd sp!, {r4, r5, r6, r7}
 func_02000914_return:
     bx lr
-    .size func_02000914, . - func_02000914
+    .size MIi_UncompressBackward, . - MIi_UncompressBackward
 
 // Copies the autoload blocks listed in the start-up parameters (list start, list end, the data to copy): each entry
 // is 3 words (destination, size to copy, size cleared after it). Copies the words, zeroes the cleared part, then

@@ -37,7 +37,7 @@ IsDebugger kind:function(thumb,size=0x4) addr:0x02000766
 data_0200076a kind:data(any) addr:0x0200076a
 Entry kind:function(arm,size=0x100) addr:0x02000800
 INITi_CpuClear32 kind:function(arm,size=0x14) addr:0x02000900
-func_02000914 kind:function(arm,size=0xa4) addr:0x02000914
+MIi_UncompressBackward kind:function(arm,size=0xa4) addr:0x02000914
 func_020009b8 kind:function(arm,size=0x58) addr:0x020009b8
 AutoloadCallback kind:function(arm,size=0x4) addr:0x02000a10
 init_cp15 kind:function(arm,size=0xe8) addr:0x02000a14
@@ -3128,7 +3128,7 @@ LoadMusicBoxFile kind:function(arm,size=0xa4) addr:0x02091aa8
 InitMusicBox kind:function(arm,size=0x6c) addr:0x02091b4c
 GetAmbientSeqArcNo kind:function(arm,size=0x54) addr:0x02091bb8
 GetAmbientSeqNo kind:function(arm,size=0xd8) addr:0x02091c0c
-func_02091ce4 kind:function(arm,size=0x38) addr:0x02091ce4
+RequestAllDogsSubAnim3 kind:function(arm,size=0x38) addr:0x02091ce4
 RequestAllDogsSoundAction kind:function(arm,size=0xf0) addr:0x02091d1c
 RaiseAllDogsStat kind:function(arm,size=0x78) addr:0x02091e0c
 RequestDogSoundReaction kind:function(arm,size=0x88) addr:0x02091e84
@@ -5974,9 +5974,9 @@ gKeepSoundAreaMask kind:data(any) addr:0x02129374
 gDogAnimVolumes kind:data(any) addr:0x02129378
 gDogSoundSets kind:data(any) addr:0x0212938c
 gDogBreedVoices kind:data(any) addr:0x021293b0
-data_02129414 kind:data(any) addr:0x02129414
-data_0212941c kind:data(any) addr:0x0212941c
-data_02129424 kind:data(any) addr:0x02129424
+gPianoGroupNos kind:data(any) addr:0x02129414
+gMusicBoxSeqIndices kind:data(any) addr:0x0212941c
+gAreaSounds kind:data(any) addr:0x02129424
 data_02129425 kind:data(any) addr:0x02129425
 data_02129426 kind:data(any) addr:0x02129426
 data_02129427 kind:data(any) addr:0x02129427
@@ -6575,19 +6575,19 @@ gDefaultHeapTagName kind:data(any) addr:0x02134f6c
 gNoneTagName kind:data(any) addr:0x02134f78
 gEaseFunctions kind:data(any) addr:0x02134f84
 data_02134fa8 kind:data(any) addr:0x02134fa8
-data_02134fc4 kind:data(any) addr:0x02134fc4
-data_02135014 kind:data(any) addr:0x02135014
-data_021350a4 kind:data(any) addr:0x021350a4
+gDogTopDriftStatRanges kind:data(any) addr:0x02134fc4
+gDogScoreThresholds kind:data(any) addr:0x02135014
+gDogTraitRanges kind:data(any) addr:0x021350a4
 data_021350ba kind:data(any) addr:0x021350ba
-data_02135154 kind:data(any) addr:0x02135154
-data_02135274 kind:data(any) addr:0x02135274
+gDogLevelWeights kind:data(any) addr:0x02135154
+gDogStatDeltas kind:data(any) addr:0x02135274
 data_02135276 kind:data(any) addr:0x02135276
 data_02135278 kind:data(any) addr:0x02135278
 data_0213527a kind:data(any) addr:0x0213527a
-data_02135464 kind:data(any) addr:0x02135464
-data_021357d4 kind:data(any) addr:0x021357d4
-data_02135cc4 kind:data(any) addr:0x02135cc4
-data_02137084 kind:data(any) addr:0x02137084
+gDogBreedDriftStatRanges kind:data(any) addr:0x02135464
+gDogStateStatRows kind:data(any) addr:0x021357d4
+gDogStateEnterFuncs kind:data(any) addr:0x02135cc4
+gDogStateUpdateFuncs kind:data(any) addr:0x02137084
 gDogEmitter51Callbacks kind:data(any) addr:0x02138444
 gDogFloorEmitterCallbacks kind:data(any) addr:0x02138450
 gEmitter109Point2Callbacks kind:data(any) addr:0x0213845c
@@ -6688,9 +6688,9 @@ gTrick35Variants kind:data(any) addr:0x02138e14
 gTrick2Variants kind:data(any) addr:0x02138e70
 gDogTrickVariantTables kind:data(any) addr:0x02138ed4
 data_02139014 kind:data(any) addr:0x02139014
-data_02139044 kind:data(any) addr:0x02139044
-data_021390a8 kind:data(any) addr:0x021390a8
-data_0213942c kind:data(any) addr:0x0213942c
+gDogKindRelations kind:data(any) addr:0x02139044
+gDogPairReactions kind:data(any) addr:0x021390a8
+gDogBreedRelations kind:data(any) addr:0x0213942c
 @7428 kind:data(any) addr:0x021399d0 local
 @7231 kind:data(any) addr:0x021399dc local
 @7426 kind:data(any) addr:0x021399e8 local
@@ -6701,73 +6701,73 @@ gDogCameraTurnFuncs kind:data(any) addr:0x02139a24
 @8476 kind:data(any) addr:0x02139a3c local
 @16683 kind:data(any) addr:0x02139a40 local
 @16338 kind:data(any) addr:0x02139a44 local
-data_02139a48 kind:data(any) addr:0x02139a48
+gIsElapsedTimePending kind:data(any) addr:0x02139a48
 gDummyNsbcaName kind:data(any) addr:0x02139a4c
 @16336 kind:data(any) addr:0x02139a54 local
 gDogSoundAnimLayers kind:data(any) addr:0x02139a5c
 @7542 kind:data(any) addr:0x02139a64 local
 @7707 kind:data(any) addr:0x02139a6c local
-data_02139a78 kind:data(any) addr:0x02139a78
+gDogSleepMinutes kind:data(any) addr:0x02139a78
 gDogLayerAnimSlots kind:data(any) addr:0x02139a84
 gDogRecentTargetFrameCounts kind:data(any) addr:0x02139a90
-data_02139a9c kind:data(any) addr:0x02139a9c
-data_02139aa8 kind:data(any) addr:0x02139aa8
-data_02139ab4 kind:data(any) addr:0x02139ab4
-data_02139ac0 kind:data(any) addr:0x02139ac0
-data_02139acc kind:data(any) addr:0x02139acc
+gDogRubFrameLimits kind:data(any) addr:0x02139a9c
+gDogNsbcaParentSlots kind:data(any) addr:0x02139aa8
+gDogAnimNodeIds kind:data(any) addr:0x02139ab4
+gDogStat0Limits kind:data(any) addr:0x02139ac0
+gDogStat2Limits kind:data(any) addr:0x02139acc
 @16244 kind:data(any) addr:0x02139ad8 local
-data_02139ae4 kind:data(any) addr:0x02139ae4
-data_02139af0 kind:data(any) addr:0x02139af0
-data_02139afc kind:data(any) addr:0x02139afc
-data_02139b08 kind:data(any) addr:0x02139b08
+gDogLessonLowerOffset kind:data(any) addr:0x02139ae4
+gDogLessonUpperOffset kind:data(any) addr:0x02139af0
+gDogWinkOdds kind:data(any) addr:0x02139afc
+gWinkANsbtpName kind:data(any) addr:0x02139b08
 gWinkBNsbtpName kind:data(any) addr:0x02139b18
-data_02139b28 kind:data(any) addr:0x02139b28
+gWinkCNsbtpName kind:data(any) addr:0x02139b28
 gWinkDNsbtpName kind:data(any) addr:0x02139b38
-data_02139b48 kind:data(any) addr:0x02139b48
+gWinkENsbtpName kind:data(any) addr:0x02139b48
 gWinkFNsbtpName kind:data(any) addr:0x02139b58
-data_02139b68 kind:data(any) addr:0x02139b68
-data_02139b78 kind:data(any) addr:0x02139b78
+gDogLayerAnimTables kind:data(any) addr:0x02139b68
+gDogLayerNsbcaSlots kind:data(any) addr:0x02139b78
 gDogStartStats kind:data(any) addr:0x02139b88
-data_02139b98 kind:data(any) addr:0x02139b98
-data_02139ba8 kind:data(any) addr:0x02139ba8
-data_02139bbc kind:data(any) addr:0x02139bbc
+gDogAimBoneLengths kind:data(any) addr:0x02139b98
+gDogStat1Limits kind:data(any) addr:0x02139ba8
+gDogStat6Limits kind:data(any) addr:0x02139bbc
 @9189 kind:data(any) addr:0x02139bd0 local
-data_02139be4 kind:data(any) addr:0x02139be4
-data_02139bf8 kind:data(any) addr:0x02139bf8
+gDogCondition3Odds kind:data(any) addr:0x02139be4
+gTanTasteANsbcaName kind:data(any) addr:0x02139bf8
 gTanTasteBNsbcaName kind:data(any) addr:0x02139c0c
 gDogEmitterResIds kind:data(any) addr:0x02139c20
 gDogStat5Limits kind:data(any) addr:0x02139c34
 gDogStat5HighLimits kind:data(any) addr:0x02139c48
 gTanBreathANsbcaName kind:data(any) addr:0x02139c5c
-data_02139c70 kind:data(any) addr:0x02139c70
-data_02139c84 kind:data(any) addr:0x02139c84
-data_02139c9c kind:data(any) addr:0x02139c9c
-data_02139cb4 kind:data(any) addr:0x02139cb4
-data_02139ccc kind:data(any) addr:0x02139ccc
-data_02139ce4 kind:data(any) addr:0x02139ce4
-data_02139cfc kind:data(any) addr:0x02139cfc
-data_02139d18 kind:data(any) addr:0x02139d18
-data_02139d34 kind:data(any) addr:0x02139d34
-data_02139d50 kind:data(any) addr:0x02139d50
+gDogNsbcaSoundTracks kind:data(any) addr:0x02139c70
+gTanBreathStANsbcaName kind:data(any) addr:0x02139c84
+gTanBreathStANsbcaNameCopy kind:data(any) addr:0x02139c9c
+gDogBaseAnimMotionFuncs kind:data(any) addr:0x02139cb4
+gDogTanNsbcaNames kind:data(any) addr:0x02139ccc
+gDogWinkNsbtpNames kind:data(any) addr:0x02139ce4
+gDogNearDistanceSquaredLimits kind:data(any) addr:0x02139cfc
+gDogMidDistanceSquaredLimits kind:data(any) addr:0x02139d18
+gDogFarDistanceSquaredLimits kind:data(any) addr:0x02139d34
+gDogWinkAnims kind:data(any) addr:0x02139d50
 gDogPoseSubPoses kind:data(any) addr:0x02139d70
-data_02139d94 kind:data(any) addr:0x02139d94
+gDogNsbcaLinkedSlots kind:data(any) addr:0x02139d94
 gDogSubPosePoses kind:data(any) addr:0x02139dd0
 gDogKindLevels kind:data(any) addr:0x02139e0c
 data_02139e1e kind:data(any) addr:0x02139e1e
 data_02139e27 kind:data(any) addr:0x02139e27
 gDogEventPriorities kind:data(any) addr:0x02139e4c
-data_02139ea8 kind:data(any) addr:0x02139ea8
-data_02139f0c kind:data(any) addr:0x02139f0c
-data_02139f84 kind:data(any) addr:0x02139f84
-data_02139ffc kind:data(any) addr:0x02139ffc
+gDogLookTargetFuncs kind:data(any) addr:0x02139ea8
+gDogAimModeBlends kind:data(any) addr:0x02139f0c
+gDogEarAnims kind:data(any) addr:0x02139f84
+gFieldScoreRows kind:data(any) addr:0x02139ffc
 gDogMouthAnims kind:data(any) addr:0x0213a07c
-data_0213a100 kind:data(any) addr:0x0213a100
-data_0213a1a4 kind:data(any) addr:0x0213a1a4
-data_0213a25c kind:data(any) addr:0x0213a25c
-data_0213a36c kind:data(any) addr:0x0213a36c
-data_0213a47c kind:data(any) addr:0x0213a47c
-data_0213a60c kind:data(any) addr:0x0213a60c
-data_0213a7d0 kind:data(any) addr:0x0213a7d0
+gDogPoseToPoseStates kind:data(any) addr:0x0213a100
+gDogEventFuncs kind:data(any) addr:0x0213a1a4
+gDogSubPoseToPoseStates kind:data(any) addr:0x0213a25c
+gDogPoseToSubPoseStates kind:data(any) addr:0x0213a36c
+gDogLookModeBlends kind:data(any) addr:0x0213a47c
+gDogSubPoseToSubPoseStates kind:data(any) addr:0x0213a60c
+gDogLayer1Anims kind:data(any) addr:0x0213a7d0
 data_0213aa1c kind:data(any) addr:0x0213aa1c
 data_0213aa24 kind:data(any) addr:0x0213aa24
 data_0213aa28 kind:data(any) addr:0x0213aa28
@@ -6776,7 +6776,7 @@ data_0213aa64 kind:data(any) addr:0x0213aa64
 data_0213aa74 kind:data(any) addr:0x0213aa74
 data_0213aa78 kind:data(any) addr:0x0213aa78
 data_0213aa7c kind:data(any) addr:0x0213aa7c
-data_0213b3e0 kind:data(any) addr:0x0213b3e0
+gDogMainAnims kind:data(any) addr:0x0213b3e0
 @18635 kind:data(any) addr:0x0213c700 local
 gStdioFiles kind:data(any) addr:0x0213c70c
 @96 kind:data(any) addr:0x0213c7f0 local
@@ -7363,9 +7363,9 @@ gFrisbeeOpening1DgcName kind:data(any) addr:0x0213ef20
 gAgilityOpening1DgcName kind:data(any) addr:0x0213ef38
 gDogShowOpening1DgcName kind:data(any) addr:0x0213ef50
 gDogShowOpening2DgcName kind:data(any) addr:0x0213ef68
-data_0213ef80 kind:data(any) addr:0x0213ef80
-data_0213f5ec kind:data(any) addr:0x0213f5ec
-data_0213fc58 kind:data(any) addr:0x0213fc58
+gItemScoreWeights kind:data(any) addr:0x0213ef80
+gItemReactionWeights kind:data(any) addr:0x0213f5ec
+gItemDriftStatBonuses kind:data(any) addr:0x0213fc58
 data_02140000 kind:data(any) addr:0x02140000
 gAgilityFollowBlendPerSpeed kind:data(any) addr:0x021402c4
 gAgilityFollowBlendBase kind:data(any) addr:0x021402c8
@@ -10622,8 +10622,8 @@ gVoiceWave kind:bss addr:0x021542fc
 gItemSoundWork kind:bss addr:0x02154300
 data_02154314 kind:bss addr:0x02154314
 gMusicMode kind:bss addr:0x02154330
-data_0215433c kind:bss addr:0x0215433c
-data_02154350 kind:bss addr:0x02154350
+gJingle kind:bss addr:0x0215433c
+gMusic kind:bss addr:0x02154350
 data_02154354 kind:bss addr:0x02154354
 data_02154358 kind:bss addr:0x02154358
 gTalkVolumePercent kind:bss addr:0x02154460
@@ -10641,7 +10641,7 @@ gVoiceHeap kind:bss addr:0x021545e0
 gCaptureChunkCount kind:bss addr:0x021545e4
 gVoiceState kind:bss addr:0x021545e8
 gShortSoundTimer kind:bss addr:0x021545ec
-data_021545f0 kind:bss addr:0x021545f0
+gCaptureStartPeak kind:bss addr:0x021545f0
 gRecordPeak kind:bss addr:0x021545f4
 gCapturePeakFloor kind:bss addr:0x021545f8
 gCapturePeak kind:bss addr:0x021545fc
@@ -10660,7 +10660,7 @@ gMicBuffer kind:bss addr:0x0215462c
 data_02154630 kind:bss addr:0x02154630
 gResumeSampling kind:bss addr:0x02154634
 gPendingVoiceMask kind:bss addr:0x02154638
-data_0215463c kind:bss addr:0x0215463c
+gCaptureNoiseLevel kind:bss addr:0x0215463c
 gVoiceNoiseLevel kind:bss addr:0x02154640
 gVoiceSoundLevel kind:bss addr:0x02154644
 gQuietChunkCount kind:bss addr:0x02154648

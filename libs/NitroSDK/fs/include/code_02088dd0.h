@@ -27,7 +27,7 @@ struct SndHeapLevels {
 struct SoundWork {
     /* 00 */ NNSSndHeap *mHeap;
     /* 04 */ NNSSndHeap *mSubHeap;
-    /* 08 */ struct SndHeapLevels mUnk_08;
+    /* 08 */ struct SndHeapLevels mHeapLevels;
     /* 14 */ s16 mBaseHeapLevel;
     /* 16 */ s16 mSeqHeapLevel;
     /* 18 */ u16 mAreaId;
@@ -43,7 +43,7 @@ struct SoundWork {
     /* 38 */ s32 mIsChimeLocked;
     /* 3c */ u16 mChimeFrames;
     /* 3e */ s16 mScreenSoundKind;
-    /* 40 */ s32 mUnk_40;
+    /* 40 */ s32 mIsOnWalk;
 };
 
 extern struct VoiceClip *gPartnerVoice;
@@ -79,7 +79,7 @@ struct ItemSoundWork {
     /* 00 */ s16 mRecordKind;
     /* 02 */ s16 mPianoInstrument;
     /* 04 */ s16 mSetupKind;
-    /* 06 */ s16 mUnk_06;
+    /* 06 */ s16 mItemKind;
     /* 08 */ struct NNSSndSeqPlayer *mPosPlayer;
     /* 0c */ struct NNSSndSeqPlayer *mVariablePosPlayer;
     /* 10 */ struct WaveData *mMicBuffer;
@@ -161,8 +161,8 @@ struct DogVoiceRow {
 
 struct DogAnimData {
     /* 0 */ char *mFileName;
-    /* 4 */ u8 mUnk_04;
-    /* 5 */ u8 mUnk_05;
+    /* 4 */ u8 mLoopMode;
+    /* 5 */ u8 mVariantOffset;
     /* 6 */ u8 mIsInArchive;
     /* 7 */ u8 pad_07;
     /* 8 */ u8 mTailPoseIndices[4];
@@ -215,8 +215,8 @@ struct MusicBoxData {
 extern const s32 gKeepSoundAreaMask;
 extern u8 gPitchCentPath[];
 
-extern struct Unk0215433c data_0215433c;
-extern struct Unk02154350 data_02154350;
+extern struct Unk0215433c gJingle;
+extern struct Unk02154350 gMusic;
 
 #include "code_02070ddc.h"
 
@@ -224,7 +224,7 @@ static inline void SetTrackVolume_inline(struct NNSSndSeqPlayer **handle, u32 tr
     struct Unk02154350 *sound;
     s16 i;
 
-    sound = &data_02154350;
+    sound = &gMusic;
     NNS_SndPlayerSetTrackVolume(handle, tracks, volume);
     for (i = 0; i < 0x10; i++) {
         if ((u16) (1 << i) & tracks) {
@@ -234,7 +234,7 @@ static inline void SetTrackVolume_inline(struct NNSSndSeqPlayer **handle, u32 tr
 }
 
 static inline s32 IsItemMusicActive_inline(void) {
-    if (data_02154350.mUnk_04 != 0 || data_02154350.mUnk_2c != 0) {
+    if (gMusic.mUnk_04 != 0 || gMusic.mUnk_2c != 0) {
         return 1;
     }
     return 0;

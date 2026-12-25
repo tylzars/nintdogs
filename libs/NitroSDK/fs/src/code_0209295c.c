@@ -211,7 +211,7 @@ void RequestAllDogsRandomTempoAction(void) {
     void *dog;
     s32 seed;
 
-    tempo = data_02154350.mUnk_32;
+    tempo = gMusic.mUnk_32;
     variant = 7;
     clock = &gClockAndTouch->mTime;
     if (tempo < -0x28) {

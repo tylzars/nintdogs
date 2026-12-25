@@ -8,7 +8,7 @@ s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 extern OverlayDigest gOverlayDigests[];
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size);
-void func_02000914(u8 *a);
+void MIi_UncompressBackward(u8 *a);
 
 void FS_StartOverlay(FSOverlayInfo *info) {
     s32 binarySize;
@@ -31,7 +31,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
         }
     }
     if (info->mCompressedSizeAndFlags.bytes[3] & 1) {
-        func_02000914(info->mRamAddress + binarySize);
+        MIi_UncompressBackward(info->mRamAddress + binarySize);
     }
     func_0208022c(info->mRamAddress, info->mRamSize);
     initFunc = info->mSinitInit;

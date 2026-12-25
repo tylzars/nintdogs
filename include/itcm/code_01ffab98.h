@@ -12,7 +12,7 @@ struct DogFrontLegLengths {
     /* 4 */ s32 mLowerLength;
 };
 
-extern struct DogFrontLegLengths data_02139b98[2];
+extern struct DogFrontLegLengths gDogAimBoneLengths[2];
 
 void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
 void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
@@ -66,16 +66,16 @@ struct DogWinkAnim {
     /* 3 */ s8 mPlayMode;
 };
 
-extern void (*data_0213a1a4[])();
-extern struct DogAimBlendRate data_02139f0c[];
-extern void (*data_02139ea8[])(struct DogObject *);
-extern struct DogWinkAnim data_02139d50[8];
-extern s16 data_02139afc[];
-extern struct DogLayerAnim *data_02139b68[];
-extern struct DogLayerAnim data_02139f84[];
+extern void (*gDogEventFuncs[])();
+extern struct DogAimBlendRate gDogAimModeBlends[];
+extern void (*gDogLookTargetFuncs[])(struct DogObject *);
+extern struct DogWinkAnim gDogWinkAnims[8];
+extern s16 gDogWinkOdds[];
+extern struct DogLayerAnim *gDogLayerAnimTables[];
+extern struct DogLayerAnim gDogEarAnims[];
 extern struct DogLayerAnim gDogMouthAnims[];
-extern struct DogLayerAnim data_0213a7d0[];
-extern s16 data_02139aa8[];
+extern struct DogLayerAnim gDogLayer1Anims[];
+extern s16 gDogNsbcaParentSlots[];
 extern s16 gDogSoundAnimLayers[];
 
 void UpdateDog(void *object);
@@ -964,8 +964,8 @@ void UpdateDogState1263(struct DogObject *dog);
 extern s32 gDogPoseSubPoses[];
 
 extern s16 gDogLayerAnimSlots[];
-extern s16 data_02139c70[][2];
-extern s16 data_02139d94[][6];
+extern s16 gDogNsbcaSoundTracks[][2];
+extern s16 gDogNsbcaLinkedSlots[][6];
 
 void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 resourceId, s32 startFrame, s16 frameStep,
                      s32 loopMode, s16 startMode, s16 blendFrames);

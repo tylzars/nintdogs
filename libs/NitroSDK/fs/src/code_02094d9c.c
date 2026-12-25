@@ -170,7 +170,7 @@ void StartVoiceLessonListening(s32 dogIndex) {
         data_02154600 = 0xbb8;
     }
     count = data_02154600;
-    data_021545f0 = count / 2 * 3;
+    gCaptureStartPeak = count / 2 * 3;
     gCaptureChunkCount = 0;
     data_02154600 = 0;
     gVoiceStatus = -1;
@@ -335,13 +335,13 @@ s32 data_02154628;
 s32 data_02154620;
 s16 gRecordPeak;
 s16 data_02154600;
-s16 data_021545f0;
+s16 gCaptureStartPeak;
 s16 gCapturePeak;
 s8 gCaptureChunkCount;
 u8 gVoiceState;
 s8 gShortSoundTimer;
 s32 gPendingVoiceMask;
-u32 data_0215463c;
+u32 gCaptureNoiseLevel;
 s32 gStrictDetectTimer;
 s32 gVoiceSoundLevel;
 s32 gQuietChunkCount;
@@ -534,9 +534,9 @@ void UpdateVoiceRecognizer(void) {
         case VOICE_STATE_LESSON_LISTENING:
             if (isVoice == 1) {
                 gVoiceEndPos = NULL;
-                data_021545f0 = chunk->mPeak;
-                gCapturePeak = data_021545f0;
-                gCapturePeakFloor = data_021545f0;
+                gCaptureStartPeak = chunk->mPeak;
+                gCapturePeak = gCaptureStartPeak;
+                gCapturePeakFloor = gCaptureStartPeak;
                 gCaptureChunkCount = 0;
                 gShortSoundTimer = 0;
                 if (state == VOICE_STATE_LISTENING) {
@@ -544,7 +544,7 @@ void UpdateVoiceRecognizer(void) {
                 } else {
                     gVoiceState = VOICE_STATE_LESSON_CAPTURING;
                 }
-                data_0215463c = gVoiceNoiseLevel;
+                gCaptureNoiseLevel = gVoiceNoiseLevel;
             } else {
                 gRecordPos = gRecordSamples;
             }
@@ -874,7 +874,7 @@ BOOL DetectVoiceSound(s16 *samples, s32 *level, s32 noiseLevel) {
     s32 isLoud;
     u32 total;
     u32 bin13;
-    enum func_02094f74_enum { func_02094f74_enum_0 } isShaped;
+    enum VoiceShape { VOICE_SHAPE_NONE } isShaped;
     s32 gainMode;
     u32 lowBins;
     u32 threshold;

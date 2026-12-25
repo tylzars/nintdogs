@@ -26,10 +26,10 @@ struct ParticleEmitter;
 struct DogManager;
 
 extern char gTanTasteBNsbcaName[];
-extern char data_02139bf8[];
-extern char data_02139c9c[];
+extern char gTanTasteANsbcaName[];
+extern char gTanBreathStANsbcaNameCopy[];
 extern char gTanBreathANsbcaName[];
-extern char data_02139c84[];
+extern char gTanBreathStANsbcaName[];
 
 BOOL StartDogTrickLesson(struct DogObject *dog);
 void EnableTrickVoice(void);
@@ -43,8 +43,8 @@ struct DogEmitterResIds {
     /* 00 */ s16 mResIds[9];
 };
 
-extern Vec3 data_02139ae4;
-extern Vec3 data_02139af0;
+extern Vec3 gDogLessonLowerOffset;
+extern Vec3 gDogLessonUpperOffset;
 extern struct DogEmitterResIds gDogEmitterResIds;
 
 void StartDogLessonEffect(struct DogObject *dog);
@@ -307,8 +307,8 @@ void NopDogJumpedRope();
 void NopDogHoldItem();
 void PullDogByLead(struct DogObject *dog);
 
-extern s16 data_0213a25c[][15];
-extern s16 data_0213a60c[][15];
+extern s16 gDogSubPoseToPoseStates[][15];
+extern s16 gDogSubPoseToSubPoseStates[][15];
 
 void GetDogFaceTargetPos(struct DogObject *dog, Vec3 *targetPos);
 void GetDogViewSpot(struct DogObject *dog, Vec3 *spot, Vec3 *viewPos);
@@ -392,8 +392,8 @@ BOOL SetDogTouchActionState(struct DogObject *dog, s32 pose);
 BOOL SetDogPoseActionState(struct DogObject *dogArg, s32 pose);
 BOOL SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose);
 
-extern s16 data_0213a100[][9];
-extern s16 data_0213a36c[][9];
+extern s16 gDogPoseToPoseStates[][9];
+extern s16 gDogPoseToSubPoseStates[][9];
 
 BOOL SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject *item, s32 apply);
 void AdvanceDogAction13(struct DogObject *dog);
@@ -415,7 +415,7 @@ s32 GetSwipeSector(s32 pose, u32 angle);
 
 BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle);
 
-extern u16 data_02139a9c[];
+extern u16 gDogRubFrameLimits[];
 
 BOOL SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames);
 BOOL PickDogCondition45RubState(struct DogObject *dog, s32 pose);
@@ -432,10 +432,10 @@ struct DogKindLevelWeights {
     /* 0 */ struct DogLevelWeights mKindWeights[9];
 };
 
-extern u16 data_02139acc[];
-extern u16 data_02139bbc[];
-extern u16 data_02139be4[];
-extern s32 data_02139ffc[];
+extern u16 gDogStat2Limits[];
+extern u16 gDogStat6Limits[];
+extern u16 gDogCondition3Odds[];
+extern s32 gFieldScoreRows[];
 
 void TurnDogWideLeftOfCamera(void *dogArg);
 void TurnDogWideRightOfCamera(void *dogArg);
@@ -500,7 +500,7 @@ struct DogLayerNsbcaAnims {
     /* 2 */ s16 mSecondNsbcaIndex;
 };
 
-extern struct DogLayerNsbcaAnims data_02139b78[];
+extern struct DogLayerNsbcaAnims gDogLayerNsbcaSlots[];
 
 BOOL IsDogSkippingItemContact(struct DogObject *dog);
 BOOL IsDogJustLanded(struct DogObject *dog);
@@ -580,10 +580,10 @@ void SetDogNearestPartner(struct DogObject *dog, s32 unused);
 
 s32 AccelerateDogToTarget(void *dogObject, s32 flags, s32 speedLevel);
 
-extern void (*data_02139cb4[])(struct DogObject *);
-extern s32 data_02139cfc[];
-extern s32 data_02139d18[];
-extern s32 data_02139d34[];
+extern void (*gDogBaseAnimMotionFuncs[])(struct DogObject *);
+extern s32 gDogNearDistanceSquaredLimits[];
+extern s32 gDogMidDistanceSquaredLimits[];
+extern s32 gDogFarDistanceSquaredLimits[];
 
 s32 UpdateDogWalkToTarget(struct DogObject *dog, s32 flags);
 
@@ -1606,7 +1606,7 @@ struct WornAccessorySet {
     /* 8 */ struct WornAccessory *mAccessories[1];
 };
 
-extern char *data_02139ccc[];
+extern char *gDogTanNsbcaNames[];
 
 void ResetDogStat6(struct DogObject *dog);
 void SetDogCommandedTrick(struct DogObject *dog, s32 trickIndex);
@@ -1640,16 +1640,16 @@ struct DogLookBlendParams {
 };
 
 s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
-extern s32 data_02139a48;
-extern s16 data_02139ab4[];
-extern char data_02139b08[];
+extern s32 gIsElapsedTimePending;
+extern s16 gDogAnimNodeIds[];
+extern char gWinkANsbtpName[];
 extern char gWinkBNsbtpName[];
-extern char data_02139b28[];
+extern char gWinkCNsbtpName[];
 extern char gWinkDNsbtpName[];
-extern char data_02139b48[];
+extern char gWinkENsbtpName[];
 extern char gWinkFNsbtpName[];
-extern char *data_02139ce4[];
-extern struct DogLookBlendParams data_0213a47c[25];
+extern char *gDogWinkNsbtpNames[];
+extern struct DogLookBlendParams gDogLookModeBlends[25];
 
 void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease);
 
@@ -1672,9 +1672,9 @@ struct DogKindSleepMinutes {
     /* 0 */ s16 mKindMinutes[5];
 };
 
-extern struct DogKindSleepMinutes data_02139a78;
-extern u16 data_02139ac0[];
-extern u16 data_02139ba8[];
+extern struct DogKindSleepMinutes gDogSleepMinutes;
+extern u16 gDogStat0Limits[];
+extern u16 gDogStat1Limits[];
 extern u16 gDogStat5Limits[];
 
 BOOL IsDogSleepTime(struct DogObject *dog);

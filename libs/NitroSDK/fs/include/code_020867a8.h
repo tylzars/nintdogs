@@ -5,9 +5,9 @@
 
 struct FSDirEntry {
     /* 00 */ FileCommandData mUnk_00;
-    /* 0c */ u32 mUnk_0c;
-    /* 10 */ u32 mUnk_10;
-    /* 14 */ u8 mUnk_14[0x80];
+    /* 0c */ u32 mIsDirectory;
+    /* 10 */ u32 mNameLength;
+    /* 14 */ u8 mName[0x80];
 };
 
 extern u8 gArchivePathDelimiter[];

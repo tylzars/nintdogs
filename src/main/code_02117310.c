@@ -156,7 +156,7 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     player->mIsDisplayPending = FALSE;
     player->mSoundPosCount = 0x7f;
     player->mSoundLength = GetRecordLength(item->mStatus.mKind);
-    soundPos = data_02154350.mUnk_3c >> 8;
+    soundPos = gMusic.mUnk_3c >> 8;
     if (soundPos > 0) {
         player->mIsDiscSpinning = TRUE;
         armAngle = soundPos * 0x11c7 / player->mSoundLength + RECORD_ARM_ANGLE_PLAY_START;
@@ -164,10 +164,10 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
             armAngle = RECORD_ARM_ANGLE_MAX;
         }
         player->mArmAngle = armAngle;
-        speedScaled = data_02154350.mUnk_32 + 0x100 << 0xa;
+        speedScaled = gMusic.mUnk_32 + 0x100 << 0xa;
         player->mDiscAnglePerFrame = speedScaled / 0x100;
         sliderHalf = player->mSpeedSliderMax - player->mSpeedSliderMin >> 1;
-        player->mSpeedSliderOffset = sliderHalf * -data_02154350.mUnk_32 / 100;
+        player->mSpeedSliderOffset = sliderHalf * -gMusic.mUnk_32 / 100;
         player->mCells[0].mShiftY = player->mSpeedSliderOffset;
     } else {
         player->mIsDiscSpinning = FALSE;

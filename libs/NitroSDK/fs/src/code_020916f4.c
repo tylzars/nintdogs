@@ -99,7 +99,7 @@ void TurnMusicBox(s32 turn) {
     progress = box->mNoteProgress;
     noteIndex = box->mNoteIndices;
     handle = &box->mHandle;
-    seqIndex = data_0212941c[boxNo];
+    seqIndex = gMusicBoxSeqIndices[boxNo];
     data = box->mData;
     progress[boxNo] += turn;
     progress += boxNo;

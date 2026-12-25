@@ -3,7 +3,7 @@
     .extern OSi_IrqThreadQueue
     .extern __call_static_initializers
     .extern INITi_CpuClear32
-    .extern func_02000914
+    .extern MIi_UncompressBackward
     .extern func_020009b8
     .extern NitroStartUp
     .extern _fp_init
@@ -59,7 +59,7 @@ Entry:
     // decompress backwards from the end address in word 5 of the start-up parameters
     ldr r1, Entry_parameters
     ldr r0, [r1, #20]
-    bl func_02000914
+    bl MIi_UncompressBackward
     // copy the autoload blocks into place
     bl func_020009b8
     // clear the bss: words 3 and 4 of the start-up parameters are its start and end

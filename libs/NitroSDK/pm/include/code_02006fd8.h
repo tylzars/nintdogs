@@ -156,7 +156,7 @@ extern struct ActionTrick gTrick11Variants[7];
 extern struct ActionTrick gTrick35Variants[9];
 extern struct ActionTrick gTrick2Variants[10];
 extern struct ActionTrickTable gDogTrickVariantTables;
-extern struct DogLayer0Anim data_0213b3e0[612];
+extern struct DogLayer0Anim gDogMainAnims[612];
 
 struct Motion {
     /* 00 */ Vec3 mVelocity;

@@ -29,7 +29,7 @@ static inline s32 IsRecordMessageReady(void) {
 
 static inline void SetRecordArmFromSound(struct ItemObject *item) {
     struct RecordPlayer *player = item->mWork;
-    s32 soundPos = data_02154350.mUnk_3c >> 8;
+    s32 soundPos = gMusic.mUnk_3c >> 8;
     u16 armAngle;
 
     if (soundPos != -1) {
@@ -47,7 +47,7 @@ static inline void PlayRecordArmNoise(struct ItemObject *item) {
     s32 soundPos;
 
     if (player->mState == RECORD_STATE_IDLE || player->mState == RECORD_STATE_DRAG_SLIDER) {
-        soundPos = data_02154350.mUnk_3c >> 8;
+        soundPos = gMusic.mUnk_3c >> 8;
         if (player->mArmAngle > 0x17d2 && soundPos == -1) {
             PlayRecordEndNoise();
         }
@@ -173,7 +173,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     }
     if (item->mStatus.mKind == 0x64) {
         if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START && player->mArmAngle <= RECORD_ARM_ANGLE_MAX &&
-            player->mState != RECORD_STATE_DRAG_ARM && data_02154350.mUnk_3c >> 8 != -1) {
+            player->mState != RECORD_STATE_DRAG_ARM && gMusic.mUnk_3c >> 8 != -1) {
             player->mBlinkFrames++;
             if (player->mBlinkFrames > 0x1e) {
                 player->mBlinkFrames = 0;
@@ -382,7 +382,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
                 if (speed > 100) {
                     speed = 100;
                 }
-                data_02154350.mUnk_32 = speed;
+                gMusic.mUnk_32 = speed;
                 player->mDiscAnglePerFrame = (speed + 0x100) * 0x400 / 0x100;
                 SetRecordModulation(player->mGrabTouchX - (x >> 12));
                 return;

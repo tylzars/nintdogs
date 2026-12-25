@@ -9,6 +9,6 @@ void UpdateMusicCueReaction(void);
 void RequestDogSoundReaction(struct DogObject *dog);
 void RaiseAllDogsStat(s32 statIndex);
 void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, s32 setNow);
-void func_02091ce4(void);
+void RequestAllDogsSubAnim3(void);
 s32 GetAmbientSeqNo(s32 column);
 s32 GetAmbientSeqArcNo(void);

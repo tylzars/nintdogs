@@ -19,19 +19,19 @@ s32 ReadNextDirectoryItem(FSFile *file) {
     readParam.mArc = file->mArc;
     readParam.mPos = file->mProp.h.mPos;
     CopyArchiveTableBytes(&readParam, &lengthBuf, 1);
-    entry->mUnk_10 = lengthBuf & FS_NAME_MAX;
-    entry->mUnk_0c = (lengthBuf >> 7) & 1;
-    nameLength = entry->mUnk_10;
+    entry->mNameLength = lengthBuf & FS_NAME_MAX;
+    entry->mIsDirectory = (lengthBuf >> 7) & 1;
+    nameLength = entry->mNameLength;
     if (nameLength == 0) {
         return ARCHIVE_RESULT_FAILED;
     }
     if (file->mArg.e.mSkipString != 0) {
         readParam.mPos += nameLength;
     } else {
-        CopyArchiveTableBytes(&readParam, entry->mUnk_14, nameLength);
-        entry->mUnk_14[entry->mUnk_10] = 0;
+        CopyArchiveTableBytes(&readParam, entry->mName, nameLength);
+        entry->mName[entry->mNameLength] = 0;
     }
-    if (entry->mUnk_0c != 0) {
+    if (entry->mIsDirectory != 0) {
         CopyArchiveTableBytes(&readParam, &dirId, 2);
         entry->mUnk_00.h.mArc = file->mArc;
         entry->mUnk_00.h.mOwnId = dirId & 0xfff;
@@ -99,8 +99,8 @@ s32 FindEntryByPath(FSFile *file) {
             if (TranslateCommand(file, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
                 return ARCHIVE_RESULT_FAILED;
             }
-        } while (value != entry.mUnk_0c || nameLength != entry.mUnk_10 ||
-                 FSi_StrNICmp(path, entry.mUnk_14, nameLength) != 0);
+        } while (value != entry.mIsDirectory || nameLength != entry.mNameLength ||
+                 FSi_StrNICmp(path, entry.mName, nameLength) != 0);
         if (value != 0) {
             file->mArg = entry.mUnk_00;
             path += nameLength;
@@ -121,7 +121,7 @@ s32 FindEntryByPath(FSFile *file) {
     return ARCHIVE_RESULT_SUCCESS;
 }
 
-enum func_020867a8_enum { func_020867a8_enum_0 };
+enum PathOffset { PATH_OFFSET_START };
 
 static inline s32 IsFileDirectory_inline(FSFile *file) {
     return (file->mStat & FILE_STAT_IS_DIRECTORY) ? 1 : 0;
@@ -174,7 +174,7 @@ s32 BuildFullPath(FSFile *file) {
                 dirFile.mArg.e.mEntry = &entry;
                 dirFile.mArg.e.mSkipString = 1;
                 while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
-                    if (entry.mUnk_0c == 0 && entry.mUnk_00.d.mId.mFileId == fileId) {
+                    if (entry.mIsDirectory == 0 && entry.mUnk_00.d.mId.mFileId == fileId) {
                         dirId = dirFile.mProp.h.mOwnId;
                         break;
                     }
@@ -197,7 +197,7 @@ s32 BuildFullPath(FSFile *file) {
         }
         pathLength += 2;
         if (fileId != FS_NO_DIR) {
-            pathLength += entry.mUnk_10;
+            pathLength += entry.mNameLength;
         }
         childId = dirId;
         if (dirId != 0) {
@@ -207,8 +207,8 @@ s32 BuildFullPath(FSFile *file) {
                 dirFile.mArg.e.mEntry = &entry;
                 dirFile.mArg.e.mSkipString = 1;
                 while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
-                    if (entry.mUnk_0c != 0 && entry.mUnk_00.h.mOwnId == childId) {
-                        pathLength += entry.mUnk_10 + 1;
+                    if (entry.mIsDirectory != 0 && entry.mUnk_00.h.mOwnId == childId) {
+                        pathLength += entry.mNameLength + 1;
                         break;
                     }
                 }
@@ -227,7 +227,7 @@ s32 BuildFullPath(FSFile *file) {
         return ARCHIVE_RESULT_FAILED;
     }
     {
-        enum func_020867a8_enum offset = func_020867a8_enum_0;
+        enum PathOffset offset = PATH_OFFSET_START;
         s32 nameSize = GetArchiveNameLength_inline(arc->mName);
 
         MI_CpuCopy8(arc, buf, nameSize);
@@ -238,14 +238,14 @@ s32 BuildFullPath(FSFile *file) {
         dirFile.mArg.e.mEntry = &entry;
         dirFile.mArg.e.mSkipString = 0;
         while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
-            if (entry.mUnk_0c == 0 && entry.mUnk_00.d.mId.mFileId == fileId) {
+            if (entry.mIsDirectory == 0 && entry.mUnk_00.d.mId.mFileId == fileId) {
                 break;
             }
         }
         {
-            u32 entryLength = entry.mUnk_10 + 1;
+            u32 entryLength = entry.mNameLength + 1;
 
-            MI_CpuCopy8(entry.mUnk_14, buf + pos - entryLength, entryLength);
+            MI_CpuCopy8(entry.mName, buf + pos - entryLength, entryLength);
             pos -= entryLength;
         }
     } else {
@@ -259,10 +259,10 @@ s32 BuildFullPath(FSFile *file) {
         (buf + pos)[-1] = '/';
         pos--;
         while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
-            if (entry.mUnk_0c != 0 && entry.mUnk_00.h.mOwnId == dirId) {
-                u32 dirNameLength = entry.mUnk_10;
+            if (entry.mIsDirectory != 0 && entry.mUnk_00.h.mOwnId == dirId) {
+                u32 dirNameLength = entry.mNameLength;
 
-                MI_CpuCopy8(entry.mUnk_14, buf + pos - dirNameLength, dirNameLength);
+                MI_CpuCopy8(entry.mName, buf + pos - dirNameLength, dirNameLength);
                 pos -= dirNameLength;
                 break;
             }

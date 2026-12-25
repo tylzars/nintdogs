@@ -37,8 +37,8 @@
 #include "code_02080b4c.h"
 #include "code_02070e1c.h"
 
-struct Unk0215433c data_0215433c;
-struct Unk02154350 data_02154350;
+struct Unk0215433c gJingle;
+struct Unk02154350 gMusic;
 
 const struct ItemSoundKind gCarASoundKind = {93,
                                              29,
@@ -379,7 +379,7 @@ void PlayJingle(s32 seqNo) {
 
     work = &gSoundWork;
     heap = work->mSubHeap;
-    jingle = &data_0215433c;
+    jingle = &gJingle;
     if (seqNo == -1) {
         return;
     }
@@ -403,7 +403,7 @@ void PlayJingleByIndex(s32 index) {
     seqNo = gJingleSeqNos[index];
     work = &gSoundWork;
     heap = work->mSubHeap;
-    jingle = &data_0215433c;
+    jingle = &gJingle;
     if (seqNo == -1) {
         return;
     }
@@ -426,7 +426,7 @@ void UpdateMusicDogNotes(void) {
     s32 note;
     s16 *noteOut;
 
-    music = &data_02154350;
+    music = &gMusic;
     if (music->mUnk_36 != 0) {
         return;
     }
@@ -454,7 +454,7 @@ void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames) {
     s32 current;
     s32 divisor;
 
-    music = &data_02154350;
+    music = &gMusic;
     if (frames == 0) {
         NNS_SndPlayerSetTrackVolume(handle, trackMask, volume);
         return;
@@ -487,12 +487,12 @@ void InitMusic(void) {
     s16 dog;
     s16 track;
 
-    music = &data_02154350;
+    music = &gMusic;
     mode = &gMusicMode;
-    jingle = &data_0215433c;
+    jingle = &gJingle;
     func_02070efc(&music->mUnk_00);
-    func_02070efc(&data_02154350.mUnk_04);
-    func_02070efc(&data_02154350.mUnk_08);
+    func_02070efc(&gMusic.mUnk_04);
+    func_02070efc(&gMusic.mUnk_08);
     func_02070efc(&jingle->mUnk_00);
     music->mUnk_0c = 0x7f;
     music->mUnk_1a = 0;
@@ -547,7 +547,7 @@ static inline s32 MoveMusicVolume_inline(s32 volume, s32 frames) {
     s32 fadeFrames;
     s32 elapsed;
 
-    music = &data_02154350;
+    music = &gMusic;
     if (music->mUnk_00) {
         music->mUnk_0c = volume;
         if (music->mUnk_1c != 0) {
@@ -569,7 +569,7 @@ static inline s32 MoveMusicPercent_inline2(s32 percent, s32 frames) {
     s32 fadeFrames;
     s32 elapsed;
 
-    music = &data_02154350;
+    music = &gMusic;
     music->mUnk_0e = percent;
     if (music->mUnk_00) {
         if (music->mUnk_1c != 0) {
@@ -591,7 +591,7 @@ static inline s32 MoveItemMusicPercent_inline2(s32 percent, s32 frames) {
     struct NNSSndSeqPlayer **handle;
     s32 scaled;
 
-    music = &data_02154350;
+    music = &gMusic;
     handle = &music->mUnk_04;
     music->mUnk_24 = percent;
     if (*handle) {
@@ -607,7 +607,7 @@ static inline s32 StopMusic_inline(s32 frames) {
     s32 stoppedRecord;
     struct NNSSndSeqPlayer *handle;
 
-    music = &data_02154350;
+    music = &gMusic;
     stoppedRecord = StopRecordSound(frames);
     handle = music->mUnk_00;
     gMusicMode.mMode = -1;
@@ -638,9 +638,9 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
     struct Unk02154350 *music;
     struct MusicModeState *mode;
 
-    music = &data_02154350;
+    music = &gMusic;
     mode = &gMusicMode;
-    if (seqNo == 5 && gSoundWork.mUnk_40 != 0) {
+    if (seqNo == 5 && gSoundWork.mIsOnWalk != 0) {
         return FALSE;
     }
     if (music->mUnk_00 != NULL) {
@@ -671,11 +671,11 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
             music->mUnk_1a = frames;
         }
         if (music->mUnk_10c != 0) {
-            data_02154350.mUnk_0e = 0x3c;
-            data_02154350.mUnk_10 = 0x3c;
+            gMusic.mUnk_0e = 0x3c;
+            gMusic.mUnk_10 = 0x3c;
         } else {
-            data_02154350.mUnk_0e = 0x64;
-            data_02154350.mUnk_10 = 0x64;
+            gMusic.mUnk_0e = 0x64;
+            gMusic.mUnk_10 = 0x64;
         }
     }
     SetTrackVolume_inline(&music->mUnk_00, 0xffff, 0x7f);
@@ -694,20 +694,20 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
             music->mUnk_104 = 0;
         }
     }
-    data_0215433c.mUnk_10 = 1;
+    gJingle.mUnk_10 = 1;
     return TRUE;
 }
 
 BOOL PlayAreaMusic(void) {
     s32 seqNo;
 
-    seqNo = data_02129424[gSoundWork.mAreaId].mUnk_03;
+    seqNo = gAreaSounds[gSoundWork.mAreaId].mUnk_03;
     RestoreSoundHeapLevel(2);
     func_02073034(seqNo, gSoundWork.mHeap);
     SaveSoundHeapLevel(3);
-    data_02154350.mUnk_0c = 0x5a;
-    NNS_SndArcPlayerStartSeq(&data_02154350.mUnk_00, seqNo);
-    NNS_SndPlayerMoveVolume(&data_02154350.mUnk_00, 0x5a, 0);
+    gMusic.mUnk_0c = 0x5a;
+    NNS_SndArcPlayerStartSeq(&gMusic.mUnk_00, seqNo);
+    NNS_SndPlayerMoveVolume(&gMusic.mUnk_00, 0x5a, 0);
     return TRUE;
 }
 
@@ -738,7 +738,7 @@ BOOL SetMusicMode(s16 mode) {
     s32 isTrack3On;
 
     state = &gMusicMode;
-    music = &data_02154350;
+    music = &gMusic;
     if (mode == state->mMode) {
         return FALSE;
     }
@@ -746,7 +746,7 @@ BOOL SetMusicMode(s16 mode) {
         switch (mode) {
             case 1:
                 gMusicMode.mMode = mode;
-                gSoundWork.mUnk_40 = 1;
+                gSoundWork.mIsOnWalk = 1;
                 isTrack3On = state->mIsTrack3On;
                 if (isTrack3On != 0 || state->mIsTrack5On != 0) {
                     if (isTrack3On != 0) {
@@ -803,7 +803,7 @@ void LowerMusicForMessage(void) {
     struct Unk02154350 *music;
     s32 areaId;
 
-    music = &data_02154350;
+    music = &gMusic;
     areaId = gSoundWork.mAreaId;
     if (gSoundWork.mIsMuted == 0) {
         PlayCommonSound(7);
@@ -825,7 +825,7 @@ void LowerMusicForMessage(void) {
     }
     MoveMusicPercent_inline2(0x3c, 0x1e);
     MoveItemMusicPercent_inline2(0x3c, 0x1e);
-    data_02154350.mUnk_10 = 0x3c;
+    gMusic.mUnk_10 = 0x3c;
     music->mUnk_10c = 1;
 }
 
@@ -833,7 +833,7 @@ void RestoreMusicForMessage(void) {
     struct Unk02154350 *music;
     s32 areaId;
 
-    music = &data_02154350;
+    music = &gMusic;
     areaId = gSoundWork.mAreaId;
     if (gSoundWork.mIsMuted == 0) {
         PlayCommonSound(8);
@@ -855,7 +855,7 @@ void RestoreMusicForMessage(void) {
     }
     MoveMusicPercent_inline2(0x64, 0x3c);
     MoveItemMusicPercent_inline2(0x64, 0x3c);
-    data_02154350.mUnk_10 = 0x64;
+    gMusic.mUnk_10 = 0x64;
     music->mUnk_10c = 0;
 }
 
@@ -864,7 +864,7 @@ static inline s32 MoveItemMusicVolume_inline(s32 volume, s32 frames) {
     struct NNSSndSeqPlayer **handle;
     s32 scaled;
 
-    music = &data_02154350;
+    music = &gMusic;
     handle = &music->mUnk_04;
     music->mUnk_22 = volume;
     if (*handle) {
@@ -884,8 +884,8 @@ void UpdateMusic(void) {
     s32 change;
     s32 current;
 
-    jingle = &data_0215433c;
-    music = &data_02154350;
+    jingle = &gJingle;
+    music = &gMusic;
     if (jingle->mUnk_0c != 0 && jingle->mUnk_00 == NULL) {
         if (music->mUnk_00) {
             NNS_SndPlayerMoveVolume(&music->mUnk_00, music->mUnk_0c, jingle->mUnk_08);
@@ -939,8 +939,8 @@ BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume) {
     NNSSndHeap *subHeap;
     NNSSndHeap *heap;
 
-    music = &data_02154350;
-    jingle = &data_0215433c;
+    music = &gMusic;
+    jingle = &gJingle;
     switch (seqNo) {
         case 0x1f:
             if (jingle->mUnk_10 == 0) {
@@ -977,8 +977,8 @@ BOOL RequestItemMusic(s32 seqNo) {
     struct NNSSndSeqPlayer **handle;
     s16 dog;
 
-    music = &data_02154350;
-    handle = &data_02154350.mUnk_04;
+    music = &gMusic;
+    handle = &gMusic.mUnk_04;
     if (music->mUnk_2c != 0 && *handle) {
         if (seqNo == GetSndSeqNo(handle)) {
             return FALSE;
@@ -1000,7 +1000,7 @@ BOOL RequestItemMusic(s32 seqNo) {
 BOOL StopItemMusic(s32 frames) {
     struct Unk02154350 *music;
 
-    music = &data_02154350;
+    music = &gMusic;
     if (music->mUnk_2c != 0) {
         func_02070f88(&music->mUnk_04, frames);
         music->mUnk_2c = 0;
@@ -1018,13 +1018,13 @@ void UpdateItemMusic(Vec3 *pos) {
     s32 distance;
     s32 volume;
 
-    music = &data_02154350;
+    music = &gMusic;
     handle = &music->mUnk_04;
     if (music->mUnk_2c == 0) {
         return;
     }
-    nearDistance = data_02129424[gSoundWork.mAreaId].mUnk_04;
-    farDistance = data_02129424[gSoundWork.mAreaId].mUnk_05;
+    nearDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_04;
+    farDistance = gAreaSounds[gSoundWork.mAreaId].mUnk_05;
     if (music->mUnk_28 != 0) {
         NNS_SndArcPlayerStartSeq(handle, music->mUnk_26);
         SetTrackVolume_inline(handle, 0xffff, 0x7f);
@@ -1059,7 +1059,7 @@ void SetItemMusicSpeed(s32 speed) {
     struct Unk02154350 *music;
     struct NNSSndSeqPlayer **handle;
 
-    music = &data_02154350;
+    music = &gMusic;
     handle = &music->mUnk_04;
     if (!*handle) {
         return;
@@ -1087,7 +1087,7 @@ BOOL MoveItemMusicPercent(s32 percent, s32 frames) {
 }
 
 void SetItemMusicTempo(s32 tempo) {
-    func_02070cec(&data_02154350.mUnk_04, tempo);
+    func_02070cec(&gMusic.mUnk_04, tempo);
 }
 
 static inline s32 DoesRecordMatchDog_inline(s32 recordNo, s32 dogValue) {
@@ -1131,7 +1131,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
     struct DogObject *dog;
     void *otherDog;
 
-    music = &data_02154350;
+    music = &gMusic;
     seqNo = data_0213cf48[kind]->mSeqNo;
     dogNo = 0;
     music->mUnk_36 = dogNo;
@@ -1172,10 +1172,10 @@ static inline s32 MoveMusicPercent_inline3(s32 percent, s32 frames) {
     s32 scaled;
     s32 fadeFrames;
     s32 elapsed;
-    enum { func_0208cc84_enum } storedPercent;
+    enum { MUSIC_PERCENT_SILENT } storedPercent;
     void *handle;
 
-    music = &data_02154350;
+    music = &gMusic;
     storedPercent = percent;
     handle = music->mUnk_00;
     if (frames != 0) {
@@ -1203,7 +1203,7 @@ s32 RestartRecordSound(void) {
     s32 kind;
     s32 isStarted;
 
-    music = &data_02154350;
+    music = &gMusic;
     volume = music->mUnk_0c;
     kind = gItemSoundWork.mRecordKind;
     music->mUnk_36 = 1;

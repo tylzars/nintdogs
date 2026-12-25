@@ -151,8 +151,8 @@ static inline BOOL CanDogsReactToSound_inline(void) {
     s32 kind;
 
     if (GetVoiceStatus() != -0xb) {
-        if (gSoundWork.mUnk_40 == 0 && (kind = gSoundWork.mScreenSoundKind) != 1 && kind != 2 &&
-            (kind = gItemSoundWork.mUnk_06) != 0x3e && kind != 0x3f) {
+        if (gSoundWork.mIsOnWalk == 0 && (kind = gSoundWork.mScreenSoundKind) != 1 && kind != 2 &&
+            (kind = gItemSoundWork.mItemKind) != 0x3e && kind != 0x3f) {
             return TRUE;
         }
     }
@@ -203,7 +203,7 @@ void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, s32 setNow) {
     }
 }
 
-void func_02091ce4(void) {
+void RequestAllDogsSubAnim3(void) {
     s16 dogIndex;
     void *dog;
 
@@ -262,7 +262,7 @@ s32 GetAmbientSeqArcNo(void) {
 
     areaId = gSoundWork.mAreaId;
     if (areaId != 0x18) {
-        return data_02129424[areaId].mUnk_02;
+        return gAreaSounds[areaId].mUnk_02;
     }
     return gVariantAmbientSeqArcNos[GetAmbientVariant()];
 }

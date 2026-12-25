@@ -44,7 +44,7 @@ void RequestAllDogsTempoAction(void) {
     s32 dogVariant;
     void *dog;
 
-    tempo = data_02154350.mUnk_32;
+    tempo = gMusic.mUnk_32;
     variant = 4;
     if (tempo < -0x28) {
         variant = 1;

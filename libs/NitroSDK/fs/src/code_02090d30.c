@@ -401,7 +401,7 @@ BOOL IsUnrecognizedTunePlayed(struct DogObject *dog) {
 
     recorder = &gTuneRecorder;
     if (recorder->mIsTunePending != 0 && recorder->mIsUnrecognizedTune != 0 && IsDogInPatternTrickState(dog) != 0 &&
-        gItemSoundWork.mUnk_06 == 0x4f) {
+        gItemSoundWork.mItemKind == 0x4f) {
         return TRUE;
     }
     return FALSE;

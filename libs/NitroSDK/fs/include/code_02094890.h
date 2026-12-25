@@ -88,7 +88,7 @@ extern s32 gFftReal[];
 extern s32 gVoiceSkipTimer;
 extern s16 *gLateSoundPos;
 extern s32 data_02154620;
-extern u32 data_0215463c;
+extern u32 gCaptureNoiseLevel;
 extern u32 gVoiceNoiseLevel;
 extern s32 gVoiceSoundLevel;
 extern s32 gQuietChunkCount;
@@ -134,7 +134,7 @@ struct MicSampleBlock {
 extern u32 gLessonVoiceMask;
 extern u8 gMicBlockClearPending;
 extern s32 gMicAmpGain;
-extern s16 data_021545f0;
+extern s16 gCaptureStartPeak;
 extern s32 data_02154628;
 extern s16 *gMicBuffer;
 extern s32 data_02154630;

@@ -120,12 +120,12 @@ static inline void SetShortDelayCue_inline(void *state, s32 cue) {
     if (cue > 0x24) {
         return;
     }
-    SetPendingCue_inline(reaction, cue, 0, (0x64 - data_02154350.mUnk_32) >> 1);
+    SetPendingCue_inline(reaction, cue, 0, (0x64 - gMusic.mUnk_32) >> 1);
 }
 
 static inline void SetLongDelayCue_inline(void *state, s32 cue) {
     struct MusicCueReaction *reaction = state;
-    enum { func_020920d4_enum } setsAction;
+    enum { MUSIC_CUE_SHORT } setsAction;
 
     if (cue < 0x1e) {
         return;
@@ -134,7 +134,7 @@ static inline void SetLongDelayCue_inline(void *state, s32 cue) {
         return;
     }
     setsAction = 1;
-    SetPendingCue_inline(reaction, cue, setsAction, ((0x64 - data_02154350.mUnk_32) * 3) >> 2);
+    SetPendingCue_inline(reaction, cue, setsAction, ((0x64 - gMusic.mUnk_32) * 3) >> 2);
 }
 
 void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
@@ -182,7 +182,7 @@ void ReactDogsToMusicCue(struct NNSSndSeqPlayer **cuePlayer, s16 *lastCue) {
             RequestAllDogsAction_inline(0, 0);
             return;
     }
-    if (data_02154350.mUnk_36 != 0) {
+    if (gMusic.mUnk_36 != 0) {
         return;
     }
     cueIndex = cue - 0xa;
