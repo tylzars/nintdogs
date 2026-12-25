@@ -43,20 +43,20 @@ void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam) {
     gJoyTestWireless->mRecvBuffer = HeapAllocAligned(heap, gJoyTestWireless->mRecvBufferSize, 0x20);
     gJoyTestWireless->mBestChannel = 0;
     gJoyTestWireless->mResetPending = 0;
-    func_020c0840();
+    ResetWirelessState();
 }
 
 static inline void RequestJoyTestWirelessReset(void) {
-    func_020bf8c0();
-    switch (func_020c080c()) {
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
+    ReadWirelessStatusWrapper();
+    switch (GetWirelessState()) {
+        case WIRELESS_STATE_PARENT:
+        case WIRELESS_STATE_MP_PARENT:
+        case WIRELESS_STATE_MP_PARENT_KS:
+        case WIRELESS_STATE_SCAN:
+        case WIRELESS_STATE_CHILD:
+        case WIRELESS_STATE_MP_CHILD:
+        case WIRELESS_STATE_MP_CHILD_KS:
+        case WIRELESS_STATE_DCF_CHILD:
             gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
             gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
             SetJoyTestResetPending();
@@ -87,7 +87,7 @@ void ReleaseJoyTestWireless(void) {
         return;
     }
     gJoyTestWireless->mState = JOY_TEST_WIRELESS_STOPPED;
-    func_020c02ac(ReceiveJoyTestEndReply, status);
+    ReleaseWireless(ReceiveJoyTestEndReply, status);
 }
 
 void UpdateJoyTestWireless(void) {
@@ -95,7 +95,7 @@ void UpdateJoyTestWireless(void) {
     u8 status[4];
 
     request = gJoyTestWireless->mResetPending;
-    if (request != 0 && request == 1 && func_020bfe50(ReceiveJoyTestResetReply, status) != 0) {
+    if (request != 0 && request == 1 && ResetWireless(ReceiveJoyTestResetReply, status) != 0) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
     }
     gJoyTestWireless->mResetPending = 0;
@@ -113,7 +113,7 @@ s32 StartJoyTestWireless(void) {
     gJoyTestWireless->mHasError = FALSE;
     gJoyTestWireless->mErrorCode = 0;
     gJoyTestWireless->mUnk_26 = 0;
-    return func_020c0354(ReceiveJoyTestInitializeReply, 2, status);
+    return InitWirelessAndPowerOn(ReceiveJoyTestInitializeReply, 2, status);
 }
 
 s32 StopJoyTestWireless(void) {
@@ -125,7 +125,7 @@ s32 StopJoyTestWireless(void) {
         return 0;
     }
     wireless->mState = JOY_TEST_WIRELESS_STOPPED;
-    return func_020c02ac(ReceiveJoyTestEndReply, status);
+    return ReleaseWireless(ReceiveJoyTestEndReply, status);
 }
 
 static inline BOOL TrySetJoyTestIndCallback(void) {

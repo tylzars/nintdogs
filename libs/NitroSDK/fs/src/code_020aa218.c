@@ -1793,10 +1793,10 @@ void GetStringToyPlayerEndPos(struct ItemObject *item, Vec3 *outPos) {
 
     chain = item->mWork;
     if (chain->mEndsSwapped == 0) {
-        func_020bd064(chain, 0, outPos);
+        GetChainPointPos(chain, 0, outPos);
         return;
     }
-    func_020bd064(chain, 3, outPos);
+    GetChainPointPos(chain, 3, outPos);
 }
 
 void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
@@ -1863,8 +1863,8 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         outMtx->mRows[3].z = temp;
     } else {
         scale = FX_Div(0xb33, 0x1000);
-        func_020bd064(chain, 0, &endPos);
-        func_020bd064(chain, 1, &nextPos);
+        GetChainPointPos(chain, 0, &endPos);
+        GetChainPointPos(chain, 1, &nextPos);
         VEC_Subtract(&nextPos, &endPos, &endDir);
         if (LENGTH_SQUARED(endDir) >= gMinNormalizeLengthSquared) {
             NormalizeAndGetLength(&endDir, &endDir);
@@ -1952,7 +1952,7 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
         outMtx->mRows[3].z = temp;
     } else {
         scale = FX_Div(0xb33, 0x1000);
-        func_020bd064(chain, 3, &endPos);
+        GetChainPointPos(chain, 3, &endPos);
         MI_Copy48B(&chain->mSegmentMtx[2], outMtx);
         MTX_Scale43_(&endScaleMtx, scale, scale, scale);
         ConcatMtx43(&endScaleMtx, outMtx, outMtx);
@@ -1976,8 +1976,8 @@ void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 endPos;
 
     chain = ((struct ItemObject *) data_027c0b64)->mWork;
-    func_020bd064(chain, 0, &startPos);
-    func_020bd064(chain, 1, &endPos);
+    GetChainPointPos(chain, 0, &startPos);
+    GetChainPointPos(chain, 1, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
     width = MUL_FIXED12_ROUNDED_S64(unitScale, 0xb33);
     length = VEC_Distance(&endPos, &startPos);
@@ -2003,8 +2003,8 @@ void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 endPos;
 
     chain = ((struct ItemObject *) data_027c0b64)->mWork;
-    func_020bd064(chain, 1, &startPos);
-    func_020bd064(chain, 2, &endPos);
+    GetChainPointPos(chain, 1, &startPos);
+    GetChainPointPos(chain, 2, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
     width = MUL_FIXED12_ROUNDED_S64(unitScale, 0xb33);
     length = VEC_Distance(&endPos, &startPos);
@@ -2030,8 +2030,8 @@ void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     Vec3 endPos;
 
     chain = ((struct ItemObject *) data_027c0b64)->mWork;
-    func_020bd064(chain, 2, &startPos);
-    func_020bd064(chain, 3, &endPos);
+    GetChainPointPos(chain, 2, &startPos);
+    GetChainPointPos(chain, 3, &endPos);
     unitScale = FX_Div(0x1000, 0x1000);
     width = MUL_FIXED12_ROUNDED_S64(unitScale, 0xb33);
     length = VEC_Distance(&endPos, &startPos);
@@ -2058,7 +2058,7 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mGripOffsetKind = 3;
     item->mWork = HeapAlloc(heap, 0xb0);
     chain = item->mWork;
-    func_020bd108(chain, heap, 4, 0xb33);
+    InitPointChain(chain, heap, 4, 0xb33);
     chain->mEndsSwapped = 0;
     SetModelNodeCallback(
         &item->mModelObject,
@@ -2104,7 +2104,7 @@ void EnterStringToyState(struct ItemObject *item) {
             ShowItem(item);
             item->mModelObject.mModelFlags |= 0x10;
             GetPosAheadOfCamera(item, &frontPos, 0x8000);
-            func_020bd080(chain, &frontPos);
+            PlacePointChain(chain, &frontPos);
             chain->mEndsSwapped = 0;
             return;
         case 3:
@@ -2147,41 +2147,42 @@ void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin) {
 
     chain = item->mWork;
     for (pointIndex = 0; pointIndex < 4; pointIndex++) {
-        func_020bcfb0(chain, pointIndex);
+        UnpinChainPoint(chain, pointIndex);
     }
     if (startPin != NULL && endPin != NULL) {
-        func_020bcfc0(chain, 0, startPin);
-        func_020bcfc0(chain, 3, endPin);
-        func_020bd010(chain, 2);
+        PinChainPoint(chain, 0, startPin);
+        PinChainPoint(chain, 3, endPin);
+        SetChainAnchorMode(chain, CHAIN_ANCHOR_BOTH);
     } else if (startPin != NULL) {
-        func_020bcfc0(chain, 0, startPin);
-        func_020bd010(chain, 0);
+        PinChainPoint(chain, 0, startPin);
+        SetChainAnchorMode(chain, CHAIN_ANCHOR_START);
     } else if (endPin != NULL) {
-        func_020bcfc0(chain, 3, endPin);
-        func_020bd010(chain, 1);
+        PinChainPoint(chain, 3, endPin);
+        SetChainAnchorMode(chain, CHAIN_ANCHOR_END);
     }
-    func_020bcf5c(chain);
-    func_020bccdc(chain, gStringToyVelocityScale, gStringToyGravity);
-    if (func_020bcbb4(chain, gStringToyPointRadius, gStringToyFloorKeepScale) != 0) {
+    StoreChainPrevPositions(chain);
+    MovePointChain(chain, gStringToyVelocityScale, gStringToyGravity);
+    if (CollideChainFloor(chain, gStringToyPointRadius, gStringToyFloorKeepScale) != 0) {
         floorChain = item->mWork;
         if (item->mStatus.mState == 1) {
-            func_020bd030(floorChain, 2, &floorVelocity);
+            GetChainPointVelocity(floorChain, 2, &floorVelocity);
             PlayItemSoundValue(&item->mSound, 0, VEC_Mag(&floorVelocity));
         }
     }
-    if (func_020bcaf0(chain, gStringToyPointRadius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000)) != 0) {
+    if (CollideChainWall(chain, gStringToyPointRadius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000)) !=
+        0) {
         edgeChain = item->mWork;
         if (item->mStatus.mState == 1) {
-            func_020bd030(edgeChain, 2, &edgeVelocity);
+            GetChainPointVelocity(edgeChain, 2, &edgeVelocity);
             PlayItemSoundValue(&item->mSound, 1, VEC_Mag(&edgeVelocity));
         }
     }
-    func_020bcdf0(chain, 0);
-    func_020bcf5c(chain);
+    AddChainMoveToVelocity(chain, 0);
+    StoreChainPrevPositions(chain);
     SolveChainConstraints(chain);
-    func_020bcdf0(chain, gStringToyPushGain);
-    func_020bd064(chain, 2, &item->mMotion.mPos);
-    func_020bd030(chain, 2, &item->mMotion.mVelocity);
+    AddChainMoveToVelocity(chain, gStringToyPushGain);
+    GetChainPointPos(chain, 2, &item->mMotion.mPos);
+    GetChainPointVelocity(chain, 2, &item->mMotion.mVelocity);
 }
 
 void CollideStringToyWithDogs(struct ItemObject *item) {
@@ -2198,7 +2199,7 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
     isHit = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog && dogIndex != item->mStatus.mHolderIndex && func_020bc9d4(chain, dogIndex, gStringToyDogRadius)) {
+        if (dog && dogIndex != item->mStatus.mHolderIndex && CollideChainDog(chain, dogIndex, gStringToyDogRadius)) {
             isHit = 1;
             if (item->mStatus.mState == 1) {
                 speedY = item->mMotion.mVelocity.y;
@@ -2214,14 +2215,14 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
     if (isHit) {
         hitChain = item->mWork;
         if (item->mStatus.mState == 1) {
-            func_020bd030(hitChain, 2, &velocity);
+            GetChainPointVelocity(hitChain, 2, &velocity);
             PlayItemSoundValue(&item->mSound, 2, VEC_Mag(&velocity));
         }
     }
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog && dogIndex != item->mStatus.mHolderIndex && func_020bc938(chain, dogIndex, gStringToyGrabRadius) &&
-            IsDogInCatchWindow(dog) && RollDogCatch(dog)) {
+        if (dog && dogIndex != item->mStatus.mHolderIndex &&
+            IsDogTouchingChain(chain, dogIndex, gStringToyGrabRadius) && IsDogInCatchWindow(dog) && RollDogCatch(dog)) {
             switch (item->mStatus.mState) {
                 case 3:
                     RequestItemDragGrab(item, 0x2ccc, dogIndex);
@@ -2259,8 +2260,8 @@ void ComputeStringToyRotations(struct ItemObject *item) {
     chain = item->mWork;
     GetDogObject(item->mStatus.mHolderIndex);
     for (segment = 0; segment < 3; segment++) {
-        func_020bd064(chain, segment, &startPos);
-        func_020bd064(chain, segment + 1, &endPos);
+        GetChainPointPos(chain, segment, &startPos);
+        GetChainPointPos(chain, segment + 1, &endPos);
         VEC_Subtract(&endPos, &startPos, &direction);
         deltaZ = direction.z;
         deltaX = direction.x;
@@ -2307,11 +2308,11 @@ void UpdateStringToyDrag(struct ItemObject *item) {
     SetDragVelocity(control, touchPos, gStringToyThrowSideScale, gStringToyThrowUpScale, gStringToyThrowForwardScale,
                     (struct Motion *) releaseVelocity);
     if (chain->mEndsSwapped == 0) {
-        func_020bd018(chain, 0, releaseVelocity);
-        func_020bd010(chain, 0);
+        SetChainPointVelocity(chain, 0, releaseVelocity);
+        SetChainAnchorMode(chain, CHAIN_ANCHOR_START);
     } else {
-        func_020bd018(chain, 3, releaseVelocity);
-        func_020bd010(chain, 1);
+        SetChainPointVelocity(chain, 3, releaseVelocity);
+        SetChainAnchorMode(chain, CHAIN_ANCHOR_END);
     }
     PlayItemSoundValue(&item->mSound, 4, VEC_Mag((Vec3 *) releaseVelocity));
     SetAllDogOnceFlags(RequestItemFree(item));

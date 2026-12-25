@@ -13,7 +13,7 @@ static inline u16 MeasureNextP2pChannel(u16 first) {
     u16 result;
 
     channel = first;
-    allowed = func_020bfa64();
+    allowed = GetWirelessAllowedChannels();
     if (allowed == 0x8000) {
         return 3;
     }
@@ -31,7 +31,7 @@ static inline u16 MeasureNextP2pChannel(u16 first) {
             }
         }
     }
-    func_020bfa74(ReceiveP2pMeasureReply, channel, &result);
+    StartWirelessMeasureChannel(ReceiveP2pMeasureReply, channel, &result);
     return result;
 }
 

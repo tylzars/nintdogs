@@ -91,7 +91,7 @@ void UpdateScanScreen(void) {
     } else if ((u16) (pressed & 2) != 0) {
         func_020c0aec();
     }
-    func_020c0898();
+    NopWireless();
     if (func_020c0e08() != 0) {
         gScanFoundTimer = SCAN_FOUND_FRAMES;
     }
@@ -122,7 +122,7 @@ s32 RunScanScreen(void) {
         } else if ((u16) (pressed & 2) != 0) {
             func_020c0aec();
         }
-        func_020c0898();
+        NopWireless();
         if (func_020c0e08() != 0) {
             gScanFoundTimer = SCAN_FOUND_FRAMES;
         }

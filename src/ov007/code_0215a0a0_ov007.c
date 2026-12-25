@@ -15,7 +15,7 @@
 #include "ov007/code_0215a9cc.h"
 
 struct P2pWork *gP2pWork = NULL;
-struct Unkov007_0215a7d8Y gP2pConnectSsid = {0};
+struct WirelessSsid gP2pConnectSsid = {0};
 
 char *gP2pStateNames[6] = {"HW_OFF", "HW_ON", "PARENT", "CHILD", "BUSY", "ERROR"};
 
@@ -26,7 +26,7 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
     u8 buffer[2];
     u16 connectResult;
 
-    if (func_020bfff4(reply) == 0) {
+    if (FinishWirelessStopScan(reply) == 0) {
         return;
     }
     work = gP2pWork;
@@ -35,7 +35,7 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
         default:
             return;
         case P2P_STATE_HW_ON:
-            func_020c0448(ReceiveP2pPowerOffReply, buffer);
+            PowerOffWireless(ReceiveP2pPowerOffReply, buffer);
             return;
         case P2P_STATE_PARENT:
             work->mChannel = 0;
@@ -54,10 +54,10 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
             gP2pConnectSsid.mUnk_00 = 3;
             gP2pConnectSsid.mUnk_01 = 6;
             gP2pConnectSsid.mUnk_02 = 0;
-            if (func_020bff2c(ReceiveP2pConnectReply, &gP2pConnectSsid, &connectResult) == 0) {
+            if (StartWirelessConnect(ReceiveP2pConnectReply, &gP2pConnectSsid, &connectResult) == 0) {
                 return;
             }
-            gP2pWork->mChannel = func_020c081c()->mUnk_36;
+            gP2pWork->mChannel = GetWirelessScanResult()->mChannel;
             return;
     }
 }
@@ -66,7 +66,7 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
     s32 (*callback)();
     u16 result;
 
-    if (func_020bfecc(reply) != 0) {
+    if (FinishWirelessConnect(reply) != 0) {
         switch (gP2pWork->mTargetState) {
             case P2P_STATE_HW_ON:
             case P2P_STATE_PARENT:
@@ -88,8 +88,8 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
                         if (result != 0) {
                             return;
                         }
-                        func_020bfd2c(ReceiveP2pStartMpReply, gP2pWork->mRecvBuffer, (u16) gP2pWork->mRecvBufferSize,
-                                      gP2pWork->mSendBuffer, gP2pWork->mSendBufferSize, 0, &result);
+                        StartWirelessMp(ReceiveP2pStartMpReply, gP2pWork->mRecvBuffer, (u16) gP2pWork->mRecvBufferSize,
+                                        gP2pWork->mSendBuffer, gP2pWork->mSendBufferSize, 0, &result);
                         return;
                     case 9:
                         SetP2pError(0x14, 0xc);
@@ -131,7 +131,7 @@ void ReceiveP2pStartMpReply(WirelessMessage *reply) {
     struct P2pWork *startedWork;
     s32 (*callback)();
 
-    if (func_020bfcc4(reply) == 0) {
+    if (FinishWirelessStartMp(reply) == 0) {
         return;
     }
     event = reply->mState;
@@ -248,7 +248,7 @@ void ReceiveP2pData(WirelessMessage *message) {
 
 static inline BOOL IsP2pStatusConnected(void) {
     if (gP2pWork->mState == P2P_STATE_PARENT) {
-        if (func_020c07ec() != 0) {
+        if (GetWirelessChildMask() != 0) {
             return TRUE;
         }
     } else if (gP2pWork->mState == P2P_STATE_CHILD) {
@@ -264,18 +264,18 @@ u8 PrintP2pStatus(u8 line) {
         return line;
     }
     if (WM_ReadStatus(&wmStatus) == 0) {
-        PrintDebugText(0, line, "WM_STAT = %d, %s\n", wmStatus.mState, func_020bf960(wmStatus.mState));
-        PrintDebugText(1, line + 1, "API = %d, %s\n", wmStatus.mUnk_02, func_020bf910(wmStatus.mUnk_02));
+        PrintDebugText(0, line, "WM_STAT = %d, %s\n", wmStatus.mState, GetWirelessEventName(wmStatus.mState));
+        PrintDebugText(1, line + 1, "API = %d, %s\n", wmStatus.mUnk_02, GetWirelessApiName(wmStatus.mUnk_02));
         line += 2;
     } else {
         PrintDebugText(0, line, "WM not Initialized\n");
         line += 1;
     }
-    PrintDebugText(0, line, "%s", func_020bf8cc());
+    PrintDebugText(0, line, "%s", GetWirelessStateName());
     PrintDebugText(0, line + 2, "CUR:%s TAR:%s", gP2pStateNames[gP2pWork->mState],
                    gP2pStateNames[gP2pWork->mTargetState]);
     PrintDebugText(1, line + 3, "CNCT:%1d ", IsP2pStatusConnected());
-    PrintDebugText(1, line + 4, "AID:%02d CHAN:%02d LNK:%1d", func_020c07fc(), gP2pWork->mChannel, GetLinkLevel());
+    PrintDebugText(1, line + 4, "AID:%02d CHAN:%02d LNK:%1d", GetWirelessAid(), gP2pWork->mChannel, GetLinkLevel());
     PrintDebugText(1, line + 5, "ERR:%1d CODE:%2d API:%2d", gP2pWork->mHasError, gP2pWork->mErrorCode,
                    gP2pWork->mErrorApi);
     line += 6;

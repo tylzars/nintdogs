@@ -2,31 +2,35 @@
 
 #include "types.h"
 #include "code_02071e20.h"
+#define CHAIN_ANCHOR_BOTH 2
+#define CHAIN_ANCHOR_START 0
+#define CHAIN_ANCHOR_END 1
+#define CHAIN_ANCHOR_BOTH_END_FIRST 3
 struct FieldCamera;
 struct PointChain;
 struct Unk020b8774B;
 struct AgilityCamera;
 
-extern s32 data_021402c4;
-extern s32 data_021402c8;
-extern s32 data_021402cc;
+extern s32 gAgilityFollowBlendPerSpeed;
+extern s32 gAgilityFollowBlendBase;
+extern s32 gAgilityFollowBlendMax;
 
-void func_020bc788(struct PointChain *a0);
-s32 func_020bc938(struct PointChain *a0, s32 a1, s32 a2);
-s32 func_020bc9d4(struct PointChain *a0, s32 a1, s32 a2);
-s32 func_020bcaf0(struct PointChain *a0, s32 a1, s32 a2);
-s32 func_020bcbb4(struct PointChain *a0, s32 a1, s32 a2);
-void func_020bccdc(struct PointChain *a0, s32 a1, s32 a2);
-void func_020bcdf0(struct PointChain *a0, s32 a1);
-void func_020bcf5c(struct PointChain *a0);
-void func_020bcfb0(struct PointChain *a0, s32 a1);
-void func_020bcfc0(void *a0, s32 a1, void *a2);
-void func_020bd010(void *a0, s32 a1);
-void func_020bd018(struct PointChain *a0, s32 a1, void *a2);
-void func_020bd030(struct PointChain *a0, s32 a1, void *a2);
-void func_020bd04c(void *a0, s32 a1, void *a2);
-void func_020bd064(void *a0, s32 a1, void *a2);
-void func_020bd080(struct PointChain *a0, Vec3 *a1);
-void func_020bd108(struct PointChain *a0, NNSFndHeapHandle a1, s32 a2, s32 a3);
-void func_020bd1d8(struct AgilityCamera *a0, s32 a1);
-void func_020bd200(struct AgilityCamera *a0, struct FieldCamera *a1);
+void ConstrainChainFromStart(struct PointChain *chain);
+s32 IsDogTouchingChain(struct PointChain *chain, s32 dogIndex, s32 margin);
+s32 CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin);
+s32 CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius);
+s32 CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction);
+void MovePointChain(struct PointChain *chain, s32 decay, s32 gravity);
+void AddChainMoveToVelocity(struct PointChain *chain, s32 scale);
+void StoreChainPrevPositions(struct PointChain *chain);
+void UnpinChainPoint(struct PointChain *chain, s32 index);
+void PinChainPoint(void *object, s32 index, void *posArg);
+void SetChainAnchorMode(void *object, s32 anchorMode);
+void SetChainPointVelocity(struct PointChain *chain, s32 index, void *velocityArg);
+void GetChainPointVelocity(struct PointChain *chain, s32 index, void *outArg);
+void SetChainPointPos(void *object, s32 index, void *posArg);
+void GetChainPointPos(void *object, s32 index, void *outArg);
+void PlacePointChain(struct PointChain *chain, Vec3 *top);
+void InitPointChain(struct PointChain *chain, NNSFndHeapHandle heap, s32 pointCount, s32 spacing);
+void PrintAgilityCameraDebug(struct AgilityCamera *camera, s32 line);
+void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out);

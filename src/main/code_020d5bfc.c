@@ -380,10 +380,10 @@ void UpdateFrameStart(void) {
     if (CARD_IsPulledOut() != 0) {
         isEndStarted = 0;
         while (1) {
-            if (isEndStarted == 0 && func_020bf6c4() != 0) {
+            if (isEndStarted == 0 && ShutDownWireless() != 0) {
                 isEndStarted = 1;
             }
-            if (isEndStarted != 0 && IsMultiBootParentInactive() != 0) {
+            if (isEndStarted != 0 && IsWirelessOff() != 0) {
                 CARD_TerminateForPulledOut();
             }
             OS_WaitIrq(1, 1);

@@ -154,7 +154,7 @@ void GetFieldCameraPos(Vec3 *pos) {
             *pos = camera->mCamera.mPos;
             return;
         case 0xa:
-            func_020bd634(&camera->mAgilityCamera, pos);
+            GetAgilityCameraPos(&camera->mAgilityCamera, pos);
             return;
         case 0xe:
         case 0xf:
@@ -298,19 +298,19 @@ void SetDogCameraViewChoice(s32 choice) {
 }
 
 void SetAgilityCameraMarkerView(void) {
-    func_020bd648(&gFieldCamera->mAgilityCamera, 1);
+    SetAgilityCameraState(&gFieldCamera->mAgilityCamera, AGILITY_CAMERA_FIXED);
 }
 
 void SetAgilityCameraFollowView(void) {
-    func_020bd648(&gFieldCamera->mAgilityCamera, 2);
+    SetAgilityCameraState(&gFieldCamera->mAgilityCamera, AGILITY_CAMERA_FOLLOW);
 }
 
 void ShowAgilityCameraCloseView(s32 unused) {
-    func_020bd5f0(&gFieldCamera->mAgilityCamera, unused);
+    StartAgilityDogView(&gFieldCamera->mAgilityCamera, unused);
 }
 
 void HideAgilityCameraCloseView(void) {
-    func_020bd5e4(&gFieldCamera->mAgilityCamera);
+    StopAgilityDogView(&gFieldCamera->mAgilityCamera);
 }
 
 void SetDogShowCameraState(s32 choice) {
@@ -369,7 +369,7 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
                 InitItemCamera(&camera->mItemCamera, camera);
                 break;
             case FIELD_CAMERA_CONTROL_AGILITY:
-                func_020bd4d4(&camera->mAgilityCamera, camera);
+                InitAgilityCamera(&camera->mAgilityCamera, camera);
                 break;
             case FIELD_CAMERA_CONTROL_DOG_SHOW:
                 func_020c348c(&camera->mDogShowCamera, camera);
@@ -406,7 +406,7 @@ void UpdateFieldCamera(struct FieldCamera *camera) {
             UpdateItemCamera(&camera->mItemCamera, camera);
             break;
         case FIELD_CAMERA_CONTROL_AGILITY:
-            func_020bd200(&camera->mAgilityCamera, camera);
+            UpdateAgilityCamera(&camera->mAgilityCamera, camera);
             break;
         case FIELD_CAMERA_CONTROL_DOG_SHOW:
             func_020c2d2c(&camera->mDogShowCamera, camera);
@@ -450,7 +450,7 @@ void PrintFieldCameraDebug(void) {
             PrintItemCameraDebug(&camera->mItemCamera, 4);
             return;
         case FIELD_CAMERA_CONTROL_AGILITY:
-            func_020bd1d8(&camera->mAgilityCamera, 4);
+            PrintAgilityCameraDebug(&camera->mAgilityCamera, 4);
             return;
         case FIELD_CAMERA_CONTROL_DOG_SHOW:
             func_020c2d14(&camera->mDogShowCamera, 4);

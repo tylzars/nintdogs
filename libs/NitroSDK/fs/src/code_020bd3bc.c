@@ -20,56 +20,59 @@
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 
-void func_020bdc54(WirelessMessage *a0) {
-    u8 b0[2];
-    u16 b2[1];
+void ReceiveWirelessEndScanReply(WirelessMessage *result) {
+    u8 errorBuf[2];
+    u16 connectError[1];
 
-    if (func_020bfff4(a0) == 0) {
+    if (FinishWirelessStopScan(result) == 0) {
         return;
     }
-    switch (data_02155660->mUnk_24) {
-        case 1:
-            func_020c0448(func_020be920, b0);
+    switch (gWirelessLink->mNextState) {
+        case WIRELESS_LINK_READY:
+            PowerOffWireless(ReceiveWirelessPowerOffReply, errorBuf);
             return;
-        case 2:
+        case WIRELESS_LINK_PARENT:
             StartWirelessChannelMeasure_inline();
             return;
-        case 3:
-            if (func_020bff2c(func_020bd9bc, data_02155660->mUnk_54 == 1 ? &data_02155660->mUnk_58 : 0, b2) == 0) {
+        case WIRELESS_LINK_CHILD:
+            if (StartWirelessConnect(ReceiveWirelessConnectEvent,
+                                     gWirelessLink->mIsListedParent == TRUE ? &gWirelessLink->mConnectSsid : NULL,
+                                     connectError) == 0) {
                 return;
             }
-            data_02155660->mUnk_3c = func_020c081c()->mUnk_36;
+            gWirelessLink->mChannel = GetWirelessScanResult()->mChannel;
             return;
     }
 }
 
-void func_020bd9bc(WirelessMessage *a0) {
-    u16 b12;
+void ReceiveWirelessConnectEvent(WirelessMessage *result) {
+    u16 error;
 
-    if (func_020bfecc(a0) != 0) {
-        switch (data_02155660->mUnk_24) {
-            case 1:
-            case 2:
+    if (FinishWirelessConnect(result) != 0) {
+        switch (gWirelessLink->mNextState) {
+            case WIRELESS_LINK_READY:
+            case WIRELESS_LINK_PARENT:
                 RequestWirelessReset_inline();
                 break;
-            case 3:
-                switch (a0->mReplyState) {
-                    case 7:
-                        if (data_02155660->mUnk_18 != 0) {
-                            data_02155660->mUnk_18(a0);
+            case WIRELESS_LINK_CHILD:
+                switch (result->mReplyState) {
+                    case WIRELESS_EVENT_CONNECTED:
+                        if (gWirelessLink->mEventCallback != NULL) {
+                            gWirelessLink->mEventCallback(result);
                         }
-                        if (data_02155660->mUnk_20 == 3) {
+                        if (gWirelessLink->mState == WIRELESS_LINK_CHILD) {
                             return;
                         }
-                        b12 = SetPortCallback(5, func_020bd758, 0);
-                        if (b12 != 0) {
+                        error = SetPortCallback(WIRELESS_LINK_PORT, ReceiveWirelessPortEvent, NULL);
+                        if (error != 0) {
                             return;
                         }
-                        func_020bfd2c(func_020bd8fc, data_02155660->mUnk_10, (u16) data_02155660->mUnk_0c,
-                                      data_02155660->mUnk_08, data_02155660->mUnk_04, 0, &b12);
+                        StartWirelessMp(ReceiveWirelessMpReply, gWirelessLink->mRecvBuffer,
+                                        (u16) gWirelessLink->mRecvSize, gWirelessLink->mSendBuffer,
+                                        gWirelessLink->mSendSize, 0, &error);
                         return;
-                    case 9:
-                        SetWirelessError_inline(0x14, 0xc);
+                    case WIRELESS_EVENT_DISCONNECTED:
+                        SetWirelessError_inline(0x14, WIRELESS_API_START_CONNECT);
                         return;
                     case 0:
                     case 1:
@@ -84,240 +87,240 @@ void func_020bd9bc(WirelessMessage *a0) {
                 break;
         }
     } else {
-        if (data_02155660->mUnk_40 == 1) {
+        if (gWirelessLink->mAutoConnect == TRUE) {
             RequestWirelessReset_inline();
             return;
         }
-        if (a0->mResultCode == 0xb) {
-            SetWirelessError_inline(a0->mResultCode, a0->mCommand);
-        } else if (a0->mResultCode == 0xc) {
-            SetWirelessError_inline(a0->mResultCode, a0->mCommand);
-        } else if (a0->mResultCode == 1) {
-            SetWirelessError_inline(a0->mResultCode, a0->mCommand);
+        if (result->mResultCode == 0xb) {
+            SetWirelessError_inline(result->mResultCode, result->mCommand);
+        } else if (result->mResultCode == 0xc) {
+            SetWirelessError_inline(result->mResultCode, result->mCommand);
+        } else if (result->mResultCode == 1) {
+            SetWirelessError_inline(result->mResultCode, result->mCommand);
         }
     }
 }
 
-void func_020bd8fc(WirelessMessage *a0) {
-    if (func_020bfcc4(a0) == 0) {
+void ReceiveWirelessMpReply(WirelessMessage *result) {
+    if (FinishWirelessStartMp(result) == 0) {
         return;
     }
-    switch (a0->mState) {
-        case 0xa:
-            switch (data_02155660->mUnk_24) {
-                case 1:
+    switch (result->mState) {
+        case WIRELESS_EVENT_MP_START:
+            switch (gWirelessLink->mNextState) {
+                case WIRELESS_LINK_READY:
                     RequestWirelessReset_inline();
                     return;
-                case 2:
-                case 3:
-                    data_02155660->mUnk_34 = 1;
-                    data_02155660->mUnk_20 = data_02155660->mUnk_24;
-                    if (data_02155660->mUnk_18 != 0) {
-                        data_02155660->mUnk_18(a0);
+                case WIRELESS_LINK_PARENT:
+                case WIRELESS_LINK_CHILD:
+                    gWirelessLink->mCanSend = TRUE;
+                    gWirelessLink->mState = gWirelessLink->mNextState;
+                    if (gWirelessLink->mEventCallback != NULL) {
+                        gWirelessLink->mEventCallback(result);
                     }
                     return;
             }
             break;
-        case 0xb:
+        case WIRELESS_EVENT_MPEND_IND:
             break;
-        case 0xc:
+        case WIRELESS_EVENT_MP_IND:
             break;
     }
 }
 
-void func_020bd8b8(s32 a0) {
-    void (*v1)();
+void ReceiveWirelessSendReply(s32 record) {
+    void (*callback)();
 
-    data_02155660->mUnk_34 = 1;
-    v1 = data_02155660->mUnk_18;
-    if (v1 == 0) {
+    gWirelessLink->mCanSend = TRUE;
+    callback = gWirelessLink->mEventCallback;
+    if (callback == NULL) {
         return;
     }
-    v1(a0);
+    callback(record);
 }
 
-void func_020bd758(WirelessMessage *a0) {
-    s32 v1;
-    struct Unk02155660 *v2;
-    s32 v3;
-    void (*v4)();
-    void (*v5)();
-    struct Unk02155660 *v6;
-    s32 v7;
-    void (*v8)();
-    void (*v9)();
+void ReceiveWirelessPortEvent(WirelessMessage *event) {
+    s32 stateCode;
+    struct WirelessLinkWork *link;
+    s32 linkState;
+    void (*onParent)();
+    void (*onChild)();
+    struct WirelessLinkWork *lostLink;
+    s32 lostLinkState;
+    void (*onParentLost)();
+    void (*onChildLost)();
 
-    if (a0->mResultCode != 0) {
+    if (event->mResultCode != 0) {
         return;
     }
-    v1 = a0->mState;
-    if (v1 == 7) {
+    stateCode = event->mState;
+    if (stateCode == WIRELESS_EVENT_CONNECTED) {
         return;
     }
-    switch (v1) {
+    switch (stateCode) {
         default:
             return;
-        case 0x15:
-            v2 = data_02155660;
-            v3 = v2->mUnk_20;
-            switch (v3) {
+        case WIRELESS_EVENT_PORT_RECV:
+            link = gWirelessLink;
+            linkState = link->mState;
+            switch (linkState) {
                 default:
                     return;
-                case 2:
-                    v4 = v2->mUnk_14;
-                    if (v4 == 0) {
+                case WIRELESS_LINK_PARENT:
+                    onParent = link->mReceiveCallback;
+                    if (onParent == NULL) {
                         return;
                     }
-                    v4(a0->mAid, a0->mData, a0->mLength);
+                    onParent(event->mAid, event->mData, event->mLength);
                     return;
-                case 3:
-                    v5 = v2->mUnk_14;
-                    if (v5 == 0) {
+                case WIRELESS_LINK_CHILD:
+                    onChild = link->mReceiveCallback;
+                    if (onChild == NULL) {
                         return;
                     }
-                    v5(0, a0->mData, a0->mLength);
+                    onChild(0, event->mData, event->mLength);
                     return;
             }
             break;
-        case 9:
-            v6 = data_02155660;
-            v7 = v6->mUnk_20;
-            switch (v7) {
+        case WIRELESS_EVENT_DISCONNECTED:
+            lostLink = gWirelessLink;
+            lostLinkState = lostLink->mState;
+            switch (lostLinkState) {
                 default:
                     return;
-                case 2:
-                    v8 = v6->mUnk_14;
-                    if (v8 == 0) {
+                case WIRELESS_LINK_PARENT:
+                    onParentLost = lostLink->mReceiveCallback;
+                    if (onParentLost == NULL) {
                         return;
                     }
-                    v8(a0->mAid, 0, 0);
+                    onParentLost(event->mAid, 0, 0);
                     return;
-                case 3:
-                    v9 = v6->mUnk_14;
-                    if (v9 == 0) {
+                case WIRELESS_LINK_CHILD:
+                    onChildLost = lostLink->mReceiveCallback;
+                    if (onChildLost == NULL) {
                         return;
                     }
-                    v9(0, 0, 0);
+                    onChildLost(0, 0, 0);
                     return;
             }
             break;
     }
 }
 
-u8 func_020bd6c4(u8 a0) {
-    WMStatus b0;
+u8 PrintWirelessLinkStatus(u8 line) {
+    WMStatus status;
 
-    if (data_02155660 == 0) {
-        return a0;
+    if (gWirelessLink == NULL) {
+        return line;
     }
-    if (WM_ReadStatus(&b0) == 0) {
-        a0 += 2;
+    if (WM_ReadStatus(&status) == 0) {
+        line += 2;
     } else {
-        a0 += 1;
+        line += 1;
     }
-    a0 += 6;
-    if (data_02155660->mUnk_40 == 1 && data_02155660->mUnk_20 == 2) {
-        a0 += 1;
+    line += 6;
+    if (gWirelessLink->mAutoConnect == TRUE && gWirelessLink->mState == WIRELESS_LINK_PARENT) {
+        line += 1;
     }
-    return a0 + 1;
+    return line + 1;
 }
 
-static inline void func_020bd648_inline(struct AgilityCamera *a0, s32 a1) {
-    s32 v1;
+static inline void SetAgilityCameraState_inline(struct AgilityCamera *camera, s32 state) {
+    s32 current;
 
-    a0->mState = a1;
-    v1 = a0->mState;
-    switch (v1) {
+    camera->mState = state;
+    current = camera->mState;
+    switch (current) {
         default:
             return;
-        case 0:
-            a0->mOrbitAngle = 0;
+        case AGILITY_CAMERA_ORBIT:
+            camera->mOrbitAngle = 0;
             return;
-        case 1:
-            a0->mDogIndex = (s16) FindNextCameraDog(-1);
+        case AGILITY_CAMERA_FIXED:
+            camera->mDogIndex = (s16) FindNextCameraDog(-1);
             return;
-        case 2:
-            a0->mDogIndex = (s16) FindNextCameraDog(-1);
-            ComputeAgilityFollowView(&a0->mFollowView, a0->mDogIndex);
-            a0->mUseCloseView = 0;
+        case AGILITY_CAMERA_FOLLOW:
+            camera->mDogIndex = (s16) FindNextCameraDog(-1);
+            ComputeAgilityFollowView(&camera->mFollowView, camera->mDogIndex);
+            camera->mUseCloseView = FALSE;
             return;
     }
 }
 
-void func_020bd648(struct AgilityCamera *a0, s32 a1) {
-    func_020bd648_inline(a0, a1);
+void SetAgilityCameraState(struct AgilityCamera *camera, s32 state) {
+    SetAgilityCameraState_inline(camera, state);
 }
 
-void func_020bd634(struct AgilityCamera *a0, Vec3 *a1) {
-    *a1 = a0->mFollowView.mUnk_00;
+void GetAgilityCameraPos(struct AgilityCamera *camera, Vec3 *out) {
+    *out = camera->mFollowView.mUnk_00;
 }
 
-void func_020bd5f0(struct AgilityCamera *a0) {
-    s32 v1;
+void StartAgilityDogView(struct AgilityCamera *camera) {
+    s32 dogIndex;
 
-    if (a0->mState != 2) {
+    if (camera->mState != AGILITY_CAMERA_FOLLOW) {
         return;
     }
-    v1 = a0->mDogIndex;
-    if (v1 == -1) {
+    dogIndex = camera->mDogIndex;
+    if (dogIndex == -1) {
         return;
     }
-    ComputeAgilityCloseView(&a0->mCloseView, v1);
-    a0->mUseCloseView = 1;
+    ComputeAgilityCloseView(&camera->mCloseView, dogIndex);
+    camera->mUseCloseView = TRUE;
 }
 
-void func_020bd5e4(struct AgilityCamera *a0) {
-    a0->mUseCloseView = 0;
+void StopAgilityDogView(struct AgilityCamera *camera) {
+    camera->mUseCloseView = FALSE;
 }
 
-void func_020bd4d4(struct AgilityCamera *a0) {
+void InitAgilityCamera(struct AgilityCamera *camera) {
     if (GetFieldCameraMode() == 0xa) {
-        func_020bd648_inline(a0, 0);
+        SetAgilityCameraState_inline(camera, AGILITY_CAMERA_ORBIT);
     } else {
         if (GetFieldCameraMode() != 0xb) {
             return;
         }
-        func_020bd648_inline(a0, 2);
+        SetAgilityCameraState_inline(camera, AGILITY_CAMERA_FOLLOW);
     }
 }
 
-void func_020bd3bc(struct AgilityCamera *a0, struct Unk020b8774B *a1) {
-    struct Unk020bd3bcZ *v1;
-    const s16 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    const s16 *v6;
-    MtxFx43 *v7;
-    const s16 *v8;
-    MtxFx43 *v9;
-    s32 v10;
-    s32 v11;
-    Vec3 b0;
-    Vec3 b12;
-    MtxFx43 b24;
-    MtxFx43 b72;
+void ComputeAgilityFixedView(struct AgilityCamera *camera, struct Unk020b8774B *out) {
+    struct MapToolPoseView *entry;
+    const s16 *table;
+    s32 xIndex;
+    s32 rotY;
+    s32 rotZ;
+    const s16 *yTable;
+    MtxFx43 *xMtx;
+    const s16 *zTable;
+    MtxFx43 *rotMtx;
+    s32 dirY;
+    s32 dirZ;
+    Vec3 eye;
+    Vec3 dir;
+    MtxFx43 rotation;
+    MtxFx43 axisMtx;
 
-    v1 = GetMapToolEntry(0, 0);
-    v2 = FX_SinCosTable_;
-    v3 = v1->mUnk_02 >> 4 << 1;
-    v4 = v1->mUnk_04;
-    v5 = v1->mUnk_06;
-    MTX_RotX43_(&b24, v2[v3], v2[v3 + 1]);
-    v6 = FX_SinCosTable_;
-    MTX_RotY43_(&b72, v6[v4 >> 4 << 1], v6[(v4 >> 4 << 1) + 1]);
-    v7 = &b24;
-    ConcatMtx43(v7, &b72, v7);
-    v8 = FX_SinCosTable_;
-    MTX_RotZ43_(&b72, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
-    v9 = &b24;
-    ConcatMtx43(v9, &b72, v9);
-    v10 = b24.mRows[2].y;
-    b12.x = b24.mRows[2].x;
-    v11 = b24.mRows[2].z;
-    b12.y = v10;
-    b12.z = v11;
-    VEC_MultAdd(0x1e000, &b12, &v1->mUnk_08, &b0);
-    b0.y = 0x5000;
-    ComputeDogView4(a1, &b0, a0->mDogIndex);
+    entry = GetMapToolEntry(0, 0);
+    table = FX_SinCosTable_;
+    xIndex = entry->mRotX >> 4 << 1;
+    rotY = entry->mRotY;
+    rotZ = entry->mRotZ;
+    MTX_RotX43_(&rotation, table[xIndex], table[xIndex + 1]);
+    yTable = FX_SinCosTable_;
+    MTX_RotY43_(&axisMtx, yTable[rotY >> 4 << 1], yTable[(rotY >> 4 << 1) + 1]);
+    xMtx = &rotation;
+    ConcatMtx43(xMtx, &axisMtx, xMtx);
+    zTable = FX_SinCosTable_;
+    MTX_RotZ43_(&axisMtx, zTable[rotZ >> 4 << 1], zTable[(rotZ >> 4 << 1) + 1]);
+    rotMtx = &rotation;
+    ConcatMtx43(rotMtx, &axisMtx, rotMtx);
+    dirY = rotation.mRows[2].y;
+    dir.x = rotation.mRows[2].x;
+    dirZ = rotation.mRows[2].z;
+    dir.y = dirY;
+    dir.z = dirZ;
+    VEC_MultAdd(0x1e000, &dir, &entry->mPos, &eye);
+    eye.y = 0x5000;
+    ComputeDogView4(out, &eye, camera->mDogIndex);
 }

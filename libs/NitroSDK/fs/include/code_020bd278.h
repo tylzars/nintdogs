@@ -4,4 +4,4 @@
 
 struct AgilityCamera;
 struct Unk020b8774B;
-void func_020bd278(struct AgilityCamera *a0, struct Unk020b8774B *a1);
+void UpdateAgilityFollowCamera(struct AgilityCamera *camera, struct Unk020b8774B *out);

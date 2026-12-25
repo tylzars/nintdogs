@@ -6,11 +6,11 @@
 #include "file_archive_access.h"
 #include "code_020c089c.h"
 
-static inline u16 func_020bdc54_inline(u16 channel) {
+static inline u16 StartNextWirelessMeasure_inline(u16 channel) {
     s32 allowed;
     u16 error;
 
-    allowed = func_020bfa64();
+    allowed = GetWirelessAllowedChannels();
     if (allowed == 0x8000) {
         return 3;
     }
@@ -23,58 +23,58 @@ static inline u16 func_020bdc54_inline(u16 channel) {
             return 0x16;
         }
     }
-    func_020bfa74(func_020be518, channel, &error);
+    StartWirelessMeasureChannel(ReceiveWirelessMeasureReply, channel, &error);
     return error;
 }
 
 static inline void StartWirelessChannelMeasure_inline(void) {
     u16 result;
 
-    data_02155660->mUnk_3c = 0;
-    data_02155660->mUnk_3e = 0x65;
-    result = func_020bdc54_inline(1);
+    gWirelessLink->mChannel = 0;
+    gWirelessLink->mBestChannelLoad = 0x65;
+    result = StartNextWirelessMeasure_inline(1);
     if (result == 0x16) {
-        SetWirelessError_inline(result, 0x1e);
+        SetWirelessError_inline(result, WIRELESS_API_MEASURE_CHANNEL);
         return;
     }
     if (result == 2) {
         return;
     }
-    SetWirelessError_inline(result, 0x1e);
+    SetWirelessError_inline(result, WIRELESS_API_MEASURE_CHANNEL);
 }
 
 static inline void StartWirelessNextChannelScan_inline(void) {
     ScanParam *scanParam;
     u16 result;
 
-    data_02155660->mUnk_3c = func_020bfba4(data_02155660->mUnk_3c);
-    func_020bf9a8(data_02155660->mUnk_3c);
-    if (data_02155660->mUnk_40 == 1) {
-        scanParam = func_020c0828();
-        scanParam->mMaxChannelTime = func_020bfb34();
+    gWirelessLink->mChannel = GetWirelessNextChannel(gWirelessLink->mChannel);
+    SetWirelessScanParam(gWirelessLink->mChannel);
+    if (gWirelessLink->mAutoConnect == TRUE) {
+        scanParam = GetWirelessScanParam();
+        scanParam->mMaxChannelTime = PickWirelessShortScanPeriod();
     }
-    if (func_020c0088(func_020bde30, &result) != 0) {
+    if (StartWirelessScan(ReceiveWirelessScanReply, &result) != 0) {
         return;
     }
-    SetWirelessError_inline(result, 0xa);
+    SetWirelessError_inline(result, WIRELESS_API_START_SCAN);
 }
 
-static inline void func_020bde30_inline3(void) {
+static inline void StopWirelessScanForReply_inline(void) {
     u8 errorBuf[2];
 
-    func_020c002c(func_020bdc54, errorBuf);
+    StopWirelessScan(ReceiveWirelessEndScanReply, errorBuf);
 }
 
-static inline s32 func_020bde30_inline2(void) {
+static inline s32 TrySwitchToWirelessParent_inline(void) {
     u8 unused[4];
 
-    if (data_02155660->mUnk_40 != 0 && data_02155660->mUnk_50 <= 0) {
-        data_02155660->mUnk_48++;
-        if (data_02155660->mUnk_48 > data_02155660->mUnk_4a) {
-            data_02155660->mUnk_48 = 0;
-            data_02155660->mUnk_24 = 2;
-            data_02155660->mUnk_54 = 0;
-            func_020bde30_inline3();
+    if (gWirelessLink->mAutoConnect != FALSE && gWirelessLink->mPlainPeerBlockTimer <= 0) {
+        gWirelessLink->mScanMissCount++;
+        if (gWirelessLink->mScanMissCount > gWirelessLink->mScanMissLimit) {
+            gWirelessLink->mScanMissCount = 0;
+            gWirelessLink->mNextState = WIRELESS_LINK_PARENT;
+            gWirelessLink->mIsListedParent = FALSE;
+            StopWirelessScanForReply_inline();
             return 1;
         }
     }

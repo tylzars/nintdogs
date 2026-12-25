@@ -5,7 +5,7 @@
 
 struct Unk0203b934_108;
 struct FieldModeWork;
-struct Unk020e4538;
+struct NetConnectModeWork;
 struct BathOrBrushingModeWork;
 struct BathOrBrushingFieldArgs;
 struct WalkModeWork;
@@ -39,9 +39,9 @@ extern u16 gEmptyNetConnectText[];
 
 void UpdateMapFieldState(struct Unk0203b934_108 *control);
 struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args);
-void UpdateNetConnectModeWork(struct Unk020e4538 *work);
-void UpdateNetConnectSearch(struct Unk020e4538 *work);
-void ApplyNetPartnerData(struct Unk020e4538 *work);
+void UpdateNetConnectModeWork(struct NetConnectModeWork *work);
+void UpdateNetConnectSearch(struct NetConnectModeWork *work);
+void ApplyNetPartnerData(struct NetConnectModeWork *work);
 u16 *GetNetConnectMessageInsert(s32 tag, s32 variant);
 void NopNetConnectModeWork(void);
 void UpdateNetConnectFieldState(struct Unk0203b934_108 *control);

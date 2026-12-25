@@ -76,8 +76,8 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
     ComputeStringToyRotations(item);
     testChain = item->mWork;
     control = GetFieldControl(item->mStatus.mUnk_10);
-    func_020bd064(testChain, 1, &point1);
-    func_020bd064(testChain, 2, &point2);
+    GetChainPointPos(testChain, 1, &point1);
+    GetChainPointPos(testChain, 2, &point2);
     isTouched = IsTouchPressedNear(control, &point1, 0xe66) != 0 ? 1 : IsTouchPressedNear(control, &point2, 0xe66) != 0;
     if (isTouched != 0) {
         RequestStringToyPenGrab(item, 0x2ccc);
@@ -206,8 +206,8 @@ void UpdateStringToyItem(struct ItemObject *item) {
             }
             testChain = item->mWork;
             control = GetFieldControl(item->mStatus.mUnk_10);
-            func_020bd064(testChain, 1, &point1);
-            func_020bd064(testChain, 2, point2);
+            GetChainPointPos(testChain, 1, &point1);
+            GetChainPointPos(testChain, 2, point2);
             isTouched =
                 IsTouchPressedNear(control, &point1, 0xe66) != 0 ? 1 : IsTouchPressedNear(control, point2, 0xe66) != 0;
             if (isTouched == 0) {

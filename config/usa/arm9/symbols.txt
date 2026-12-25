@@ -3757,124 +3757,124 @@ UpdateItemCamera kind:function(arm,size=0x118) addr:0x020bc45c
 InitItemCamera kind:function(arm,size=0xc) addr:0x020bc574
 SolveChainConstraints kind:function(arm,size=0x68) addr:0x020bc580
 ConstrainChainFromEnd kind:function(arm,size=0x1a0) addr:0x020bc5e8
-func_020bc788 kind:function(arm,size=0x1b0) addr:0x020bc788
-func_020bc938 kind:function(arm,size=0x9c) addr:0x020bc938
-func_020bc9d4 kind:function(arm,size=0x11c) addr:0x020bc9d4
-func_020bcaf0 kind:function(arm,size=0xc4) addr:0x020bcaf0
-func_020bcbb4 kind:function(arm,size=0x128) addr:0x020bcbb4
-func_020bccdc kind:function(arm,size=0x114) addr:0x020bccdc
-func_020bcdf0 kind:function(arm,size=0x16c) addr:0x020bcdf0
-func_020bcf5c kind:function(arm,size=0x54) addr:0x020bcf5c
-func_020bcfb0 kind:function(arm,size=0x10) addr:0x020bcfb0
-func_020bcfc0 kind:function(arm,size=0x50) addr:0x020bcfc0
-func_020bd010 kind:function(arm,size=0x8) addr:0x020bd010
-func_020bd018 kind:function(arm,size=0x18) addr:0x020bd018
-func_020bd030 kind:function(arm,size=0x1c) addr:0x020bd030
-func_020bd04c kind:function(arm,size=0x18) addr:0x020bd04c
-func_020bd064 kind:function(arm,size=0x1c) addr:0x020bd064
-func_020bd080 kind:function(arm,size=0x88) addr:0x020bd080
-func_020bd108 kind:function(arm,size=0xd0) addr:0x020bd108
-func_020bd1d8 kind:function(arm,size=0x28) addr:0x020bd1d8
-func_020bd200 kind:function(arm,size=0x78) addr:0x020bd200
-func_020bd278 kind:function(arm,size=0x144) addr:0x020bd278
-func_020bd3bc kind:function(arm,size=0x118) addr:0x020bd3bc
-func_020bd4d4 kind:function(arm,size=0x110) addr:0x020bd4d4
-func_020bd5e4 kind:function(arm,size=0xc) addr:0x020bd5e4
-func_020bd5f0 kind:function(arm,size=0x44) addr:0x020bd5f0
-func_020bd634 kind:function(arm,size=0x14) addr:0x020bd634
-func_020bd648 kind:function(arm,size=0x7c) addr:0x020bd648
-func_020bd6c4 kind:function(arm,size=0x94) addr:0x020bd6c4
-func_020bd758 kind:function(arm,size=0x160) addr:0x020bd758
-func_020bd8b8 kind:function(arm,size=0x44) addr:0x020bd8b8
-func_020bd8fc kind:function(arm,size=0xc0) addr:0x020bd8fc
-func_020bd9bc kind:function(arm,size=0x298) addr:0x020bd9bc
-func_020bdc54 kind:function(arm,size=0x1dc) addr:0x020bdc54
-func_020bde30 kind:function(arm,size=0x3e8) addr:0x020bde30
-func_020be218 kind:function(arm,size=0x2b4) addr:0x020be218
-func_020be4cc kind:function(arm,size=0x4c) addr:0x020be4cc
-func_020be518 kind:function(arm,size=0x1ac) addr:0x020be518
-func_020be6c4 kind:function(arm,size=0x258) addr:0x020be6c4
-func_020be91c kind:function(arm,size=0x4) addr:0x020be91c
-func_020be920 kind:function(arm,size=0x30) addr:0x020be920
-func_020be950 kind:function(arm,size=0x314) addr:0x020be950
-func_020bec64 kind:function(arm,size=0x30) addr:0x020bec64
-func_020bec94 kind:function(arm,size=0x38) addr:0x020bec94
-func_020beccc kind:function(arm,size=0x30) addr:0x020beccc
-func_020becfc kind:function(arm,size=0x14) addr:0x020becfc
-func_020bed10 kind:function(arm,size=0x14) addr:0x020bed10
-func_020bed24 kind:function(arm,size=0x14) addr:0x020bed24
-func_020bed38 kind:function(arm,size=0xa0) addr:0x020bed38
-func_020bedd8 kind:function(arm,size=0xa0) addr:0x020bedd8
-func_020bee78 kind:function(arm,size=0x14) addr:0x020bee78
-func_020bee8c kind:function(arm,size=0x14) addr:0x020bee8c
-func_020beea0 kind:function(arm,size=0x14) addr:0x020beea0
-func_020beeb4 kind:function(arm,size=0x60) addr:0x020beeb4
-func_020bef14 kind:function(arm,size=0xc) addr:0x020bef14
-func_020bef20 kind:function(arm,size=0x14) addr:0x020bef20
-func_020bef34 kind:function(arm,size=0x15c) addr:0x020bef34
-func_020bf090 kind:function(arm,size=0xb8) addr:0x020bf090
-func_020bf148 kind:function(arm,size=0x7c) addr:0x020bf148
-func_020bf1c4 kind:function(arm,size=0x90) addr:0x020bf1c4
-func_020bf254 kind:function(arm,size=0x18c) addr:0x020bf254
-func_020bf3e0 kind:function(arm,size=0x19c) addr:0x020bf3e0
-func_020bf57c kind:function(arm,size=0x12c) addr:0x020bf57c
-IsMultiBootParentInactive kind:function(arm,size=0x1c) addr:0x020bf6a8
-func_020bf6c4 kind:function(arm,size=0x15c) addr:0x020bf6c4
-func_020bf820 kind:function(arm,size=0x34) addr:0x020bf820
-func_020bf854 kind:function(arm,size=0x34) addr:0x020bf854
-func_020bf888 kind:function(arm,size=0x38) addr:0x020bf888
-func_020bf8c0 kind:function(arm,size=0xc) addr:0x020bf8c0
-func_020bf8cc kind:function(arm,size=0x1c) addr:0x020bf8cc
-func_020bf8e8 kind:function(arm,size=0x28) addr:0x020bf8e8
-func_020bf910 kind:function(arm,size=0x50) addr:0x020bf910
-func_020bf960 kind:function(arm,size=0x1c) addr:0x020bf960
-func_020bf97c kind:function(arm,size=0x2c) addr:0x020bf97c
-func_020bf9a8 kind:function(arm,size=0x6c) addr:0x020bf9a8
-func_020bfa14 kind:function(arm,size=0x50) addr:0x020bfa14
-func_020bfa64 kind:function(arm,size=0x10) addr:0x020bfa64
-func_020bfa74 kind:function(arm,size=0x88) addr:0x020bfa74
-func_020bfafc kind:function(arm,size=0x38) addr:0x020bfafc
-func_020bfb34 kind:function(arm,size=0x38) addr:0x020bfb34
-func_020bfb6c kind:function(arm,size=0x38) addr:0x020bfb6c
-func_020bfba4 kind:function(arm,size=0x44) addr:0x020bfba4
-func_020bfbe8 kind:function(arm,size=0x38) addr:0x020bfbe8
-func_020bfc20 kind:function(arm,size=0xa4) addr:0x020bfc20
-func_020bfcc4 kind:function(arm,size=0x68) addr:0x020bfcc4
-func_020bfd2c kind:function(arm,size=0xec) addr:0x020bfd2c
-func_020bfe18 kind:function(arm,size=0x38) addr:0x020bfe18
-func_020bfe50 kind:function(arm,size=0x7c) addr:0x020bfe50
-func_020bfecc kind:function(arm,size=0x60) addr:0x020bfecc
-func_020bff2c kind:function(arm,size=0xc8) addr:0x020bff2c
-func_020bfff4 kind:function(arm,size=0x38) addr:0x020bfff4
-func_020c002c kind:function(arm,size=0x24) addr:0x020c002c
-func_020c0050 kind:function(arm,size=0x38) addr:0x020c0050
-func_020c0088 kind:function(arm,size=0xf0) addr:0x020c0088
-func_020c0178 kind:function(arm,size=0x84) addr:0x020c0178
-func_020c01fc kind:function(arm,size=0x7c) addr:0x020c01fc
-func_020c0278 kind:function(arm,size=0x34) addr:0x020c0278
-func_020c02ac kind:function(arm,size=0x24) addr:0x020c02ac
-func_020c02d0 kind:function(arm,size=0x84) addr:0x020c02d0
-func_020c0354 kind:function(arm,size=0xbc) addr:0x020c0354
-func_020c0410 kind:function(arm,size=0x38) addr:0x020c0410
-func_020c0448 kind:function(arm,size=0x24) addr:0x020c0448
-func_020c046c kind:function(arm,size=0x84) addr:0x020c046c
-func_020c04f0 kind:function(arm,size=0x24) addr:0x020c04f0
-func_020c0514 kind:function(arm,size=0x34) addr:0x020c0514
-func_020c0548 kind:function(arm,size=0x24) addr:0x020c0548
-func_020c056c kind:function(arm,size=0x38) addr:0x020c056c
-func_020c05a4 kind:function(arm,size=0x24) addr:0x020c05a4
-func_020c05c8 kind:function(arm,size=0xb0) addr:0x020c05c8
-func_020c0678 kind:function(arm,size=0xa8) addr:0x020c0678
-func_020c0720 kind:function(arm,size=0xa8) addr:0x020c0720
-func_020c07c8 kind:function(arm,size=0x24) addr:0x020c07c8
-func_020c07ec kind:function(arm,size=0x10) addr:0x020c07ec
-func_020c07fc kind:function(arm,size=0x10) addr:0x020c07fc
-func_020c080c kind:function(arm,size=0x10) addr:0x020c080c
-func_020c081c kind:function(arm,size=0xc) addr:0x020c081c
-func_020c0828 kind:function(arm,size=0xc) addr:0x020c0828
-func_020c0834 kind:function(arm,size=0xc) addr:0x020c0834
-func_020c0840 kind:function(arm,size=0x58) addr:0x020c0840
-func_020c0898 kind:function(arm,size=0x4) addr:0x020c0898
+ConstrainChainFromStart kind:function(arm,size=0x1b0) addr:0x020bc788
+IsDogTouchingChain kind:function(arm,size=0x9c) addr:0x020bc938
+CollideChainDog kind:function(arm,size=0x11c) addr:0x020bc9d4
+CollideChainWall kind:function(arm,size=0xc4) addr:0x020bcaf0
+CollideChainFloor kind:function(arm,size=0x128) addr:0x020bcbb4
+MovePointChain kind:function(arm,size=0x114) addr:0x020bccdc
+AddChainMoveToVelocity kind:function(arm,size=0x16c) addr:0x020bcdf0
+StoreChainPrevPositions kind:function(arm,size=0x54) addr:0x020bcf5c
+UnpinChainPoint kind:function(arm,size=0x10) addr:0x020bcfb0
+PinChainPoint kind:function(arm,size=0x50) addr:0x020bcfc0
+SetChainAnchorMode kind:function(arm,size=0x8) addr:0x020bd010
+SetChainPointVelocity kind:function(arm,size=0x18) addr:0x020bd018
+GetChainPointVelocity kind:function(arm,size=0x1c) addr:0x020bd030
+SetChainPointPos kind:function(arm,size=0x18) addr:0x020bd04c
+GetChainPointPos kind:function(arm,size=0x1c) addr:0x020bd064
+PlacePointChain kind:function(arm,size=0x88) addr:0x020bd080
+InitPointChain kind:function(arm,size=0xd0) addr:0x020bd108
+PrintAgilityCameraDebug kind:function(arm,size=0x28) addr:0x020bd1d8
+UpdateAgilityCamera kind:function(arm,size=0x78) addr:0x020bd200
+UpdateAgilityFollowCamera kind:function(arm,size=0x144) addr:0x020bd278
+ComputeAgilityFixedView kind:function(arm,size=0x118) addr:0x020bd3bc
+InitAgilityCamera kind:function(arm,size=0x110) addr:0x020bd4d4
+StopAgilityDogView kind:function(arm,size=0xc) addr:0x020bd5e4
+StartAgilityDogView kind:function(arm,size=0x44) addr:0x020bd5f0
+GetAgilityCameraPos kind:function(arm,size=0x14) addr:0x020bd634
+SetAgilityCameraState kind:function(arm,size=0x7c) addr:0x020bd648
+PrintWirelessLinkStatus kind:function(arm,size=0x94) addr:0x020bd6c4
+ReceiveWirelessPortEvent kind:function(arm,size=0x160) addr:0x020bd758
+ReceiveWirelessSendReply kind:function(arm,size=0x44) addr:0x020bd8b8
+ReceiveWirelessMpReply kind:function(arm,size=0xc0) addr:0x020bd8fc
+ReceiveWirelessConnectEvent kind:function(arm,size=0x298) addr:0x020bd9bc
+ReceiveWirelessEndScanReply kind:function(arm,size=0x1dc) addr:0x020bdc54
+ReceiveWirelessScanReply kind:function(arm,size=0x3e8) addr:0x020bde30
+ReceiveWirelessParentEvent kind:function(arm,size=0x2b4) addr:0x020be218
+ReceiveWirelessParamReply kind:function(arm,size=0x4c) addr:0x020be4cc
+ReceiveWirelessMeasureReply kind:function(arm,size=0x1ac) addr:0x020be518
+ReceiveWirelessResetReply kind:function(arm,size=0x258) addr:0x020be6c4
+NopWirelessIndication kind:function(arm,size=0x4) addr:0x020be91c
+ReceiveWirelessPowerOffReply kind:function(arm,size=0x30) addr:0x020be920
+ReceiveWirelessPowerOnReply kind:function(arm,size=0x314) addr:0x020be950
+ReceiveWirelessEndReply kind:function(arm,size=0x30) addr:0x020bec64
+ReceiveStopPowerOnReply kind:function(arm,size=0x38) addr:0x020bec94
+ReceiveWirelessEnableReply kind:function(arm,size=0x30) addr:0x020beccc
+SetWirelessScanCallback kind:function(arm,size=0x14) addr:0x020becfc
+SetWirelessEventCallback kind:function(arm,size=0x14) addr:0x020bed10
+SetWirelessReceiveCallback kind:function(arm,size=0x14) addr:0x020bed24
+SendWirelessChildData kind:function(arm,size=0xa0) addr:0x020bed38
+SendWirelessParentData kind:function(arm,size=0xa0) addr:0x020bedd8
+IsWirelessListedParent kind:function(arm,size=0x14) addr:0x020bee78
+GetWirelessLinkError kind:function(arm,size=0x14) addr:0x020bee8c
+HasWirelessLinkError kind:function(arm,size=0x14) addr:0x020beea0
+IsWirelessLinkConnected kind:function(arm,size=0x60) addr:0x020beeb4
+GetWirelessLinkAid kind:function(arm,size=0xc) addr:0x020bef14
+GetWirelessLinkState kind:function(arm,size=0x14) addr:0x020bef20
+DisconnectWirelessLink kind:function(arm,size=0x15c) addr:0x020bef34
+StartWirelessAutoConnect kind:function(arm,size=0xb8) addr:0x020bf090
+StopWirelessLink kind:function(arm,size=0x7c) addr:0x020bf148
+StartWirelessLink kind:function(arm,size=0x90) addr:0x020bf1c4
+UpdateWirelessLink kind:function(arm,size=0x18c) addr:0x020bf254
+DisconnectOrStopWirelessLink kind:function(arm,size=0x19c) addr:0x020bf3e0
+InitWirelessLink kind:function(arm,size=0x12c) addr:0x020bf57c
+IsWirelessOff kind:function(arm,size=0x1c) addr:0x020bf6a8
+ShutDownWireless kind:function(arm,size=0x15c) addr:0x020bf6c4
+ReceiveShutDownPowerOnReply kind:function(arm,size=0x34) addr:0x020bf820
+ReceiveShutDownResetReply kind:function(arm,size=0x34) addr:0x020bf854
+ReceiveShutDownEndReply kind:function(arm,size=0x38) addr:0x020bf888
+ReadWirelessStatusWrapper kind:function(arm,size=0xc) addr:0x020bf8c0
+GetWirelessStateName kind:function(arm,size=0x1c) addr:0x020bf8cc
+ReadWirelessStatus kind:function(arm,size=0x28) addr:0x020bf8e8
+GetWirelessApiName kind:function(arm,size=0x50) addr:0x020bf910
+GetWirelessEventName kind:function(arm,size=0x1c) addr:0x020bf960
+IsWirelessScanGgidMatch kind:function(arm,size=0x2c) addr:0x020bf97c
+SetWirelessScanParam kind:function(arm,size=0x6c) addr:0x020bf9a8
+InitWirelessParentParam kind:function(arm,size=0x50) addr:0x020bfa14
+GetWirelessAllowedChannels kind:function(arm,size=0x10) addr:0x020bfa64
+StartWirelessMeasureChannel kind:function(arm,size=0x88) addr:0x020bfa74
+PickWirelessLongScanPeriod kind:function(arm,size=0x38) addr:0x020bfafc
+PickWirelessShortScanPeriod kind:function(arm,size=0x38) addr:0x020bfb34
+PickWirelessBeaconPeriod kind:function(arm,size=0x38) addr:0x020bfb6c
+GetWirelessNextChannel kind:function(arm,size=0x44) addr:0x020bfba4
+FinishWirelessSetParentParam kind:function(arm,size=0x38) addr:0x020bfbe8
+SetWirelessParentParam kind:function(arm,size=0xa4) addr:0x020bfc20
+FinishWirelessStartMp kind:function(arm,size=0x68) addr:0x020bfcc4
+StartWirelessMp kind:function(arm,size=0xec) addr:0x020bfd2c
+FinishWirelessReset kind:function(arm,size=0x38) addr:0x020bfe18
+ResetWireless kind:function(arm,size=0x7c) addr:0x020bfe50
+FinishWirelessConnect kind:function(arm,size=0x60) addr:0x020bfecc
+StartWirelessConnect kind:function(arm,size=0xc8) addr:0x020bff2c
+FinishWirelessStopScan kind:function(arm,size=0x38) addr:0x020bfff4
+StopWirelessScan kind:function(arm,size=0x24) addr:0x020c002c
+FinishWirelessStartScan kind:function(arm,size=0x38) addr:0x020c0050
+StartWirelessScan kind:function(arm,size=0xf0) addr:0x020c0088
+FinishWirelessStartParent kind:function(arm,size=0x84) addr:0x020c0178
+StartWirelessParent kind:function(arm,size=0x7c) addr:0x020c01fc
+FinishWirelessRelease kind:function(arm,size=0x34) addr:0x020c0278
+ReleaseWireless kind:function(arm,size=0x24) addr:0x020c02ac
+FinishWirelessInitAndPowerOn kind:function(arm,size=0x84) addr:0x020c02d0
+InitWirelessAndPowerOn kind:function(arm,size=0xbc) addr:0x020c0354
+FinishWirelessPowerOff kind:function(arm,size=0x38) addr:0x020c0410
+PowerOffWireless kind:function(arm,size=0x24) addr:0x020c0448
+FinishWirelessPowerOn kind:function(arm,size=0x84) addr:0x020c046c
+PowerOnWireless kind:function(arm,size=0x24) addr:0x020c04f0
+FinishWirelessDisable kind:function(arm,size=0x34) addr:0x020c0514
+DisableWireless kind:function(arm,size=0x24) addr:0x020c0548
+FinishWirelessEnable kind:function(arm,size=0x38) addr:0x020c056c
+EnableWireless kind:function(arm,size=0x24) addr:0x020c05a4
+StartWirelessRequest kind:function(arm,size=0xb0) addr:0x020c05c8
+DeinitWireless kind:function(arm,size=0xa8) addr:0x020c0678
+InitWireless kind:function(arm,size=0xa8) addr:0x020c0720
+AddWirelessChild kind:function(arm,size=0x24) addr:0x020c07c8
+GetWirelessChildMask kind:function(arm,size=0x10) addr:0x020c07ec
+GetWirelessAid kind:function(arm,size=0x10) addr:0x020c07fc
+GetWirelessState kind:function(arm,size=0x10) addr:0x020c080c
+GetWirelessScanResult kind:function(arm,size=0xc) addr:0x020c081c
+GetWirelessScanParam kind:function(arm,size=0xc) addr:0x020c0828
+GetWirelessParentParam kind:function(arm,size=0xc) addr:0x020c0834
+ResetWirelessState kind:function(arm,size=0x58) addr:0x020c0840
+NopWireless kind:function(arm,size=0x4) addr:0x020c0898
 func_020c089c kind:function(arm,size=0x21c) addr:0x020c089c
 func_020c0ab8 kind:function(arm,size=0x34) addr:0x020c0ab8
 func_020c0aec kind:function(arm,size=0x14) addr:0x020c0aec
@@ -6432,7 +6432,7 @@ gRopeJoint07Name kind:data(any) addr:0x0212c03c
 gRopeJoint10Name kind:data(any) addr:0x0212c04c
 data_0212c05c kind:data(any) addr:0x0212c05c
 data_0212c170 kind:data(any) addr:0x0212c170
-data_0212c5b8 kind:data(any) addr:0x0212c5b8
+gWirelessTurnPatterns kind:data(any) addr:0x0212c5b8
 data_0212c5c8 kind:data(any) addr:0x0212c5c8
 gVolumeDecibelTable kind:data(any) addr:0x0212c608
 VolumeTable kind:data(any) addr:0x0212c708
@@ -7367,95 +7367,95 @@ data_0213ef80 kind:data(any) addr:0x0213ef80
 data_0213f5ec kind:data(any) addr:0x0213f5ec
 data_0213fc58 kind:data(any) addr:0x0213fc58
 data_02140000 kind:data(any) addr:0x02140000
-data_021402c4 kind:data(any) addr:0x021402c4
-data_021402c8 kind:data(any) addr:0x021402c8
-data_021402cc kind:data(any) addr:0x021402cc
-data_021402d0 kind:data(any) addr:0x021402d0 local
-data_021402d4 kind:data(any) addr:0x021402d4
-data_021402d8 kind:data(any) addr:0x021402d8 local
-data_021402e8 kind:data(any) addr:0x021402e8 local
-data_021402f8 kind:data(any) addr:0x021402f8 local
-data_02140308 kind:data(any) addr:0x02140308 local
-data_02140318 kind:data(any) addr:0x02140318 local
-data_02140328 kind:data(any) addr:0x02140328
-data_02140338 kind:data(any) addr:0x02140338 local
-data_02140348 kind:data(any) addr:0x02140348 local
-data_02140358 kind:data(any) addr:0x02140358 local
-data_02140368 kind:data(any) addr:0x02140368 local
-data_0214037c kind:data(any) addr:0x0214037c local
-data_02140390 kind:data(any) addr:0x02140390 local
-data_021403a4 kind:data(any) addr:0x021403a4 local
-data_021403b8 kind:data(any) addr:0x021403b8 local
-data_021403cc kind:data(any) addr:0x021403cc local
-data_021403e0 kind:data(any) addr:0x021403e0 local
-data_021403f4 kind:data(any) addr:0x021403f4 local
-data_02140408 kind:data(any) addr:0x02140408 local
-data_0214041c kind:data(any) addr:0x0214041c local
-data_02140430 kind:data(any) addr:0x02140430 local
-data_02140444 kind:data(any) addr:0x02140444 local
-data_02140458 kind:data(any) addr:0x02140458 local
-data_0214046c kind:data(any) addr:0x0214046c local
-data_02140480 kind:data(any) addr:0x02140480 local
-data_02140494 kind:data(any) addr:0x02140494 local
-data_021404a8 kind:data(any) addr:0x021404a8 local
-data_021404bc kind:data(any) addr:0x021404bc local
-data_021404d0 kind:data(any) addr:0x021404d0 local
-data_021404e4 kind:data(any) addr:0x021404e4 local
-data_021404f8 kind:data(any) addr:0x021404f8 local
-data_0214050c kind:data(any) addr:0x0214050c local
-data_02140520 kind:data(any) addr:0x02140520 local
-data_02140534 kind:data(any) addr:0x02140534 local
-data_02140548 kind:data(any) addr:0x02140548 local
-data_0214055c kind:data(any) addr:0x0214055c local
-data_02140574 kind:data(any) addr:0x02140574 local
-data_0214058c kind:data(any) addr:0x0214058c local
-data_021405a4 kind:data(any) addr:0x021405a4 local
-data_021405bc kind:data(any) addr:0x021405bc local
-data_021405d4 kind:data(any) addr:0x021405d4 local
-data_021405ec kind:data(any) addr:0x021405ec local
-data_02140604 kind:data(any) addr:0x02140604 local
-data_0214061c kind:data(any) addr:0x0214061c local
-data_02140634 kind:data(any) addr:0x02140634 local
-data_0214064c kind:data(any) addr:0x0214064c local
-data_02140664 kind:data(any) addr:0x02140664 local
-data_0214067c kind:data(any) addr:0x0214067c local
-data_02140694 kind:data(any) addr:0x02140694 local
-data_021406ac kind:data(any) addr:0x021406ac local
-data_021406c4 kind:data(any) addr:0x021406c4 local
-data_021406dc kind:data(any) addr:0x021406dc local
-data_021406f4 kind:data(any) addr:0x021406f4 local
-data_0214070c kind:data(any) addr:0x0214070c local
-data_02140724 kind:data(any) addr:0x02140724 local
-data_0214073c kind:data(any) addr:0x0214073c local
-data_02140754 kind:data(any) addr:0x02140754 local
-data_0214076c kind:data(any) addr:0x0214076c local
-data_02140784 kind:data(any) addr:0x02140784 local
-data_0214079c kind:data(any) addr:0x0214079c local
-data_021407b4 kind:data(any) addr:0x021407b4 local
-data_021407cc kind:data(any) addr:0x021407cc local
-data_021407e4 kind:data(any) addr:0x021407e4 local
-data_021407fc kind:data(any) addr:0x021407fc local
-data_02140814 kind:data(any) addr:0x02140814 local
-data_0214082c kind:data(any) addr:0x0214082c local
-data_02140844 kind:data(any) addr:0x02140844 local
-data_0214085c kind:data(any) addr:0x0214085c local
-data_02140878 kind:data(any) addr:0x02140878 local
-data_02140894 kind:data(any) addr:0x02140894 local
-data_021408b0 kind:data(any) addr:0x021408b0 local
-data_021408cc kind:data(any) addr:0x021408cc local
-data_021408e8 kind:data(any) addr:0x021408e8 local
-data_02140904 kind:data(any) addr:0x02140904 local
-data_02140920 kind:data(any) addr:0x02140920 local
-data_0214093c kind:data(any) addr:0x0214093c local
-data_02140958 kind:data(any) addr:0x02140958 local
-data_02140974 kind:data(any) addr:0x02140974 local
-data_02140990 kind:data(any) addr:0x02140990 local
-data_021409ac kind:data(any) addr:0x021409ac local
-data_021409c8 kind:data(any) addr:0x021409c8 local
-data_021409e4 kind:data(any) addr:0x021409e4 local
-data_02140a04 kind:data(any) addr:0x02140a04
-data_02140a34 kind:data(any) addr:0x02140a34
-data_02140a90 kind:data(any) addr:0x02140a90
+gAgilityFollowBlendPerSpeed kind:data(any) addr:0x021402c4
+gAgilityFollowBlendBase kind:data(any) addr:0x021402c8
+gAgilityFollowBlendMax kind:data(any) addr:0x021402cc
+gWirelessNoName kind:data(any) addr:0x021402d0 local
+gWirelessApiUndefinedPtr kind:data(any) addr:0x021402d4
+gWirelessApiEndName kind:data(any) addr:0x021402d8 local
+gWirelessApiResetName kind:data(any) addr:0x021402e8 local
+gWirelessStateScanName kind:data(any) addr:0x021402f8 local
+gWirelessStateIdleName kind:data(any) addr:0x02140308 local
+gWirelessApiEndKsName kind:data(any) addr:0x02140318 local
+gWirelessExtraApiNames kind:data(any) addr:0x02140328
+gWirelessApiEndMpName kind:data(any) addr:0x02140338 local
+gWirelessStateStopName kind:data(any) addr:0x02140348 local
+gWirelessApiEnableName kind:data(any) addr:0x02140358 local
+gWirelessApiUndefinedName kind:data(any) addr:0x02140368 local
+gWirelessStateChildName kind:data(any) addr:0x0214037c local
+gWirelessApiEndDcfName kind:data(any) addr:0x02140390 local
+gWirelessApiDisableName kind:data(any) addr:0x021403a4 local
+gWirelessStateReadyName kind:data(any) addr:0x021403b8 local
+gWirelessApiPowerOnName kind:data(any) addr:0x021403cc local
+gWirelessApiStartMpName kind:data(any) addr:0x021403e0 local
+gWirelessApiStartKsName kind:data(any) addr:0x021403f4 local
+gWirelessStateParentName kind:data(any) addr:0x02140408 local
+gWirelessApiEndScanName kind:data(any) addr:0x0214041c local
+gWirelessApiPowerOffName kind:data(any) addr:0x02140430 local
+gWirelessApiPortRecvName kind:data(any) addr:0x02140444 local
+gWirelessApiStartDcfName kind:data(any) addr:0x02140458 local
+gWirelessApiPortSendName kind:data(any) addr:0x0214046c local
+gWirelessApiValarmMpName kind:data(any) addr:0x02140480 local
+gWirelessApiSetEntryName kind:data(any) addr:0x02140494 local
+gWirelessApiEndParentName kind:data(any) addr:0x021404a8 local
+gWirelessApiStartScanName kind:data(any) addr:0x021404bc local
+gWirelessApiIndicationName kind:data(any) addr:0x021404d0 local
+gWirelessApiSetWepkeyName kind:data(any) addr:0x021404e4 local
+gWirelessApiGetKeysetName kind:data(any) addr:0x021404f8 local
+gWirelessEventMpIndName kind:data(any) addr:0x0214050c local
+gWirelessApiDisconnectName kind:data(any) addr:0x02140520 local
+gWirelessApiInitializeName kind:data(any) addr:0x02140534 local
+gWirelessStateMpChildName kind:data(any) addr:0x02140548 local
+gWirelessApiSetMpFreqName kind:data(any) addr:0x0214055c local
+gWirelessApiSetPParamName kind:data(any) addr:0x02140574 local
+gWirelessStateDcfChildName kind:data(any) addr:0x0214058c local
+gWirelessStateMpParentName kind:data(any) addr:0x021405a4 local
+gWirelessApiReadStatusName kind:data(any) addr:0x021405bc local
+gWirelessEventDcfIndName kind:data(any) addr:0x021405d4 local
+gWirelessApiSetMpDataName kind:data(any) addr:0x021405ec local
+gWirelessApiAutoDeauthName kind:data(any) addr:0x02140604 local
+gWirelessApiStartParentName kind:data(any) addr:0x0214061c local
+gWirelessApiSetDcfDataName kind:data(any) addr:0x02140634 local
+gWirelessApiSetGameinfoName kind:data(any) addr:0x0214064c local
+gWirelessEventMpStartName kind:data(any) addr:0x02140664 local
+gWirelessApiSetLifetimeName kind:data(any) addr:0x0214067c local
+gWirelessStateMpChildKsName kind:data(any) addr:0x02140694 local
+gWirelessApiStartConnectName kind:data(any) addr:0x021406ac local
+gWirelessApiKickMpChildName kind:data(any) addr:0x021406c4 local
+gWirelessEventConnectedName kind:data(any) addr:0x021406dc local
+gWirelessEventMpendIndName kind:data(any) addr:0x021406f4 local
+gWirelessApiStopTestmodeName kind:data(any) addr:0x0214070c local
+gWirelessEventMpackIndName kind:data(any) addr:0x02140724 local
+gWirelessEventDcfStartName kind:data(any) addr:0x0214073c local
+gWirelessEventPortSendName kind:data(any) addr:0x02140754 local
+gWirelessEventPortRecvName kind:data(any) addr:0x0214076c local
+gWirelessApiGetWCounterName kind:data(any) addr:0x02140784 local
+gWirelessApiKickMpParentName kind:data(any) addr:0x0214079c local
+gWirelessApiKickMpResumeName kind:data(any) addr:0x021407b4 local
+gWirelessStateMpParentKsName kind:data(any) addr:0x021407cc local
+gWirelessEventScanStartName kind:data(any) addr:0x021407e4 local
+gWirelessApiSetBeaconIndName kind:data(any) addr:0x021407fc local
+gWirelessApiStartTestmodeName kind:data(any) addr:0x02140814 local
+gWirelessApiInitWCounterName kind:data(any) addr:0x0214082c local
+gWirelessEventFifoErrorName kind:data(any) addr:0x02140844 local
+gWirelessApiAutoDisconnectName kind:data(any) addr:0x0214085c local
+gWirelessEventBeaconSentName kind:data(any) addr:0x02140878 local
+gWirelessEventBeaconLostName kind:data(any) addr:0x02140894 local
+gWirelessEventBeaconRecvName kind:data(any) addr:0x021408b0 local
+gWirelessApiMeasureChannelName kind:data(any) addr:0x021408cc local
+gWirelessEventReassociateName kind:data(any) addr:0x021408e8 local
+gWirelessEventParentStartName kind:data(any) addr:0x02140904 local
+gWirelessEventParentFoundName kind:data(any) addr:0x02140920 local
+gWirelessEventDisconnectedName kind:data(any) addr:0x0214093c local
+gWirelessEventDisassociateName kind:data(any) addr:0x02140958 local
+gWirelessEventAuthenticateName kind:data(any) addr:0x02140974 local
+gWirelessStateNotInitializeName kind:data(any) addr:0x02140990 local
+gWirelessApiSetBeaconPeriodName kind:data(any) addr:0x021409ac local
+gWirelessEventConnectStartName kind:data(any) addr:0x021409c8 local
+gWirelessEventParentNotFoundName kind:data(any) addr:0x021409e4 local
+gWirelessStateNames kind:data(any) addr:0x02140a04
+gWirelessEventNames kind:data(any) addr:0x02140a34
+gWirelessApiNames kind:data(any) addr:0x02140a90
 @915 kind:data(any) addr:0x02140b34 local
 @924 kind:data(any) addr:0x02140b38 local
 @1005 kind:data(any) addr:0x02140b3c local
@@ -10738,18 +10738,18 @@ gRandomDogViewHeight kind:bss addr:0x02155630
 gCameraEditPlaying kind:bss addr:0x02155634
 gCameraEditPath kind:bss addr:0x02155638
 gCameraEditOrbit kind:bss addr:0x0215563c
-data_02155660 kind:bss addr:0x02155660
-data_02155664 kind:bss addr:0x02155664
-data_02155668 kind:bss addr:0x02155668
-data_0215566c kind:bss addr:0x0215566c
-data_02155670 kind:bss addr:0x02155670
-data_02155674 kind:bss addr:0x02155674
-gMultiBootParentActive kind:bss addr:0x02155678
-data_0215567c kind:bss addr:0x0215567c
-data_02155680 kind:bss addr:0x02155680
-data_021556a0 kind:bss addr:0x021556a0
-data_021556e0 kind:bss addr:0x021556e0
-data_021557a0 kind:bss addr:0x021557a0
+gWirelessLink kind:bss addr:0x02155660
+gWirelessChildMask kind:bss addr:0x02155664
+gWirelessAllowedChannels kind:bss addr:0x02155668
+gWirelessShuttingDown kind:bss addr:0x0215566c
+gWirelessAid kind:bss addr:0x02155670
+gWirelessTgid kind:bss addr:0x02155674
+gWirelessState kind:bss addr:0x02155678
+gWirelessBusy kind:bss addr:0x0215567c
+gWirelessScanParam kind:bss addr:0x02155680
+gWirelessParentParam kind:bss addr:0x021556a0
+gWirelessScanResult kind:bss addr:0x021556e0
+gWirelessSystemBuffer kind:bss addr:0x021557a0
 data_02156ea0 kind:bss addr:0x02156ea0
 data_02156ea4 kind:bss addr:0x02156ea4
 data_02156ea8 kind:bss addr:0x02156ea8

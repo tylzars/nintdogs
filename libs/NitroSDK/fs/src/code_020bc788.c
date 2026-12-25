@@ -29,299 +29,299 @@
 #include "code_020bd3bc.h"
 #include "itcm/code_01ffab98.h"
 
-void func_020bd200(struct AgilityCamera *a0, struct FieldCamera *a1) {
-    s32 v1;
-    struct Unk020b8774B b0;
+void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out) {
+    s32 state;
+    struct Unk020b8774B view;
 
-    v1 = a0->mState;
-    switch (v1) {
-        case 0:
-            a0->mOrbitAngle += 0x20;
-            ComputeFieldCircleView(&b0, a0->mOrbitAngle);
+    state = camera->mState;
+    switch (state) {
+        case AGILITY_CAMERA_ORBIT:
+            camera->mOrbitAngle += 0x20;
+            ComputeFieldCircleView(&view, camera->mOrbitAngle);
             break;
-        case 1:
-            func_020bd3bc(a0, &b0);
+        case AGILITY_CAMERA_FIXED:
+            ComputeAgilityFixedView(camera, &view);
             break;
-        case 2:
-            func_020bd278(a0, &b0);
+        case AGILITY_CAMERA_FOLLOW:
+            UpdateAgilityFollowCamera(camera, &view);
             break;
     }
-    ApplyCameraView(&b0, a1);
+    ApplyCameraView(&view, out);
 }
 
-void func_020bd1d8(struct AgilityCamera *a0, s32 a1) {
-    s32 v1;
+void PrintAgilityCameraDebug(struct AgilityCamera *camera, s32 line) {
+    s32 nextLine;
 
-    v1 = (a1 + 2) & 0xff;
-    if (a0->mState == 2) {
-        v1 = (v1 + 1) & 0xff;
+    nextLine = (line + 2) & 0xff;
+    if (camera->mState == AGILITY_CAMERA_FOLLOW) {
+        nextLine = (nextLine + 1) & 0xff;
     }
-    PrintCameraViewDebug(&a0->mFollowView, v1);
+    PrintCameraViewDebug(&camera->mFollowView, nextLine);
 }
 
-void func_020bd108(struct PointChain *a0, NNSFndHeapHandle a1, s32 a2, s32 a3) {
+void InitPointChain(struct PointChain *chain, NNSFndHeapHandle heap, s32 pointCount, s32 spacing) {
     s32 i;
-    u32 v1;
+    u32 vecBytes;
 
-    v1 = a2 * 0xc;
-    a0->mPositions = HeapAlloc(a1, v1);
-    a0->mPrevPositions = HeapAlloc(a1, v1);
-    a0->mVelocities = HeapAlloc(a1, v1);
-    a0->mPinned = HeapAlloc(a1, (a2 << 2));
-    a0->mPointCount = a2;
-    for (i = 0; i < a2; i++) {
-        SetVec3_inline(&a0->mPositions[i], 0, -i * a3, 0);
-        SetVec3_inline(&a0->mVelocities[i], 0, 0, 0);
-        a0->mPinned[i] = 0;
+    vecBytes = pointCount * 0xc;
+    chain->mPositions = HeapAlloc(heap, vecBytes);
+    chain->mPrevPositions = HeapAlloc(heap, vecBytes);
+    chain->mVelocities = HeapAlloc(heap, vecBytes);
+    chain->mPinned = HeapAlloc(heap, (pointCount << 2));
+    chain->mPointCount = pointCount;
+    for (i = 0; i < pointCount; i++) {
+        SetVec3_inline(&chain->mPositions[i], 0, -i * spacing, 0);
+        SetVec3_inline(&chain->mVelocities[i], 0, 0, 0);
+        chain->mPinned[i] = FALSE;
     }
-    a0->mAnchorMode = 0;
-    a0->mSegmentLength = a3;
+    chain->mAnchorMode = 0;
+    chain->mSegmentLength = spacing;
 }
 
-void func_020bd080(struct PointChain *a0, Vec3 *a1) {
-    s32 i;
-
-    for (i = 0; i < a0->mPointCount; i++) {
-        SetVec3_inline(&a0->mPositions[i], a1->x, a1->y - i * a0->mSegmentLength, a1->z);
-        SetVec3_inline(&a0->mVelocities[i], 0, 0, 0);
-    }
-}
-
-void func_020bd064(void *a0, s32 a1, void *a2) {
-    struct PointChain *v2 = a0;
-    Vec3 *v1 = a2;
-
-    *v1 = v2->mPositions[a1];
-}
-
-void func_020bd04c(void *a0, s32 a1, void *a2) {
-    struct PointChain *v2 = a0;
-    Vec3 *v1 = a2;
-
-    v2->mPositions[a1] = *v1;
-}
-
-void func_020bd030(struct PointChain *a0, s32 a1, void *a2) {
-    Vec3 *v1 = a2;
-
-    *v1 = a0->mVelocities[a1];
-}
-
-void func_020bd018(struct PointChain *a0, s32 a1, void *a2) {
-    Vec3 *v1 = a2;
-
-    a0->mVelocities[a1] = *v1;
-}
-
-void func_020bd010(void *a0, s32 a1) {
-    struct PointChain *v1 = a0;
-
-    v1->mAnchorMode = a1;
-}
-
-void func_020bcfc0(void *a0, s32 a1, void *a2) {
-    struct PointChain *v3 = a0;
-    Vec3 *v1 = a2;
-    Vec3 *v2;
-
-    v3->mPositions[a1] = *v1;
-    v2 = &v3->mVelocities[a1];
-    v2->x = 0;
-    v2->y = 0;
-    v2->z = 0;
-    v3->mPinned[a1] = 1;
-}
-
-void func_020bcfb0(struct PointChain *a0, s32 a1) {
-    a0->mPinned[a1] = 0;
-}
-
-void func_020bcf5c(struct PointChain *a0) {
+void PlacePointChain(struct PointChain *chain, Vec3 *top) {
     s32 i;
 
-    for (i = 0; i < a0->mPointCount; i++) {
-        a0->mPrevPositions[i] = a0->mPositions[i];
+    for (i = 0; i < chain->mPointCount; i++) {
+        SetVec3_inline(&chain->mPositions[i], top->x, top->y - i * chain->mSegmentLength, top->z);
+        SetVec3_inline(&chain->mVelocities[i], 0, 0, 0);
     }
 }
 
-static inline void func_020bccdc_inline(Vec3 *a0, s64 a1) {
-    a0->x = MUL_FIXED12_ROUNDED(a0->x, a1);
-    a0->y = MUL_FIXED12_ROUNDED(a0->y, a1);
-    a0->z = MUL_FIXED12_ROUNDED(a0->z, a1);
+void GetChainPointPos(void *object, s32 index, void *outArg) {
+    struct PointChain *chain = object;
+    Vec3 *out = outArg;
+
+    *out = chain->mPositions[index];
 }
 
-void func_020bcdf0(struct PointChain *a0, s32 a1) {
-    s32 i;
-    Vec3 *v1;
-    Vec3 v2;
+void SetChainPointPos(void *object, s32 index, void *posArg) {
+    struct PointChain *chain = object;
+    Vec3 *pos = posArg;
 
-    for (i = 0; i < a0->mPointCount; i++) {
-        if (a0->mPinned[i] == 1) {
+    chain->mPositions[index] = *pos;
+}
+
+void GetChainPointVelocity(struct PointChain *chain, s32 index, void *outArg) {
+    Vec3 *out = outArg;
+
+    *out = chain->mVelocities[index];
+}
+
+void SetChainPointVelocity(struct PointChain *chain, s32 index, void *velocityArg) {
+    Vec3 *velocity = velocityArg;
+
+    chain->mVelocities[index] = *velocity;
+}
+
+void SetChainAnchorMode(void *object, s32 anchorMode) {
+    struct PointChain *chain = object;
+
+    chain->mAnchorMode = anchorMode;
+}
+
+void PinChainPoint(void *object, s32 index, void *posArg) {
+    struct PointChain *chain = object;
+    Vec3 *pos = posArg;
+    Vec3 *velocity;
+
+    chain->mPositions[index] = *pos;
+    velocity = &chain->mVelocities[index];
+    velocity->x = 0;
+    velocity->y = 0;
+    velocity->z = 0;
+    chain->mPinned[index] = TRUE;
+}
+
+void UnpinChainPoint(struct PointChain *chain, s32 index) {
+    chain->mPinned[index] = FALSE;
+}
+
+void StoreChainPrevPositions(struct PointChain *chain) {
+    s32 i;
+
+    for (i = 0; i < chain->mPointCount; i++) {
+        chain->mPrevPositions[i] = chain->mPositions[i];
+    }
+}
+
+static inline void ScaleChainVector_inline(Vec3 *vec, s64 scale) {
+    vec->x = MUL_FIXED12_ROUNDED(vec->x, scale);
+    vec->y = MUL_FIXED12_ROUNDED(vec->y, scale);
+    vec->z = MUL_FIXED12_ROUNDED(vec->z, scale);
+}
+
+void AddChainMoveToVelocity(struct PointChain *chain, s32 scale) {
+    s32 i;
+    Vec3 *velocity;
+    Vec3 delta;
+
+    for (i = 0; i < chain->mPointCount; i++) {
+        if (chain->mPinned[i] == TRUE) {
             continue;
         }
-        VEC_Subtract(&a0->mPositions[i], &a0->mPrevPositions[i], &v2);
-        func_020bccdc_inline(&v2, a1);
-        VEC_Add(&a0->mVelocities[i], &v2, &a0->mVelocities[i]);
-        v1 = &a0->mVelocities[i];
-        if ((v1->x > 0 ? v1->x : -v1->x) < 0x29) {
-            v1->x = 0;
+        VEC_Subtract(&chain->mPositions[i], &chain->mPrevPositions[i], &delta);
+        ScaleChainVector_inline(&delta, scale);
+        VEC_Add(&chain->mVelocities[i], &delta, &chain->mVelocities[i]);
+        velocity = &chain->mVelocities[i];
+        if ((velocity->x > 0 ? velocity->x : -velocity->x) < 0x29) {
+            velocity->x = 0;
         }
-        if ((v1->y > 0 ? v1->y : -v1->y) < 0x29) {
-            v1->y = 0;
+        if ((velocity->y > 0 ? velocity->y : -velocity->y) < 0x29) {
+            velocity->y = 0;
         }
-        if ((v1->z > 0 ? v1->z : -v1->z) < 0x29) {
-            v1->z = 0;
+        if ((velocity->z > 0 ? velocity->z : -velocity->z) < 0x29) {
+            velocity->z = 0;
         }
     }
 }
 
-void func_020bccdc(struct PointChain *a0, s32 a1, s32 a2) {
+void MovePointChain(struct PointChain *chain, s32 decay, s32 gravity) {
     s32 i;
 
-    for (i = 0; i < a0->mPointCount; i++) {
-        if (a0->mPinned[i] == 1) {
+    for (i = 0; i < chain->mPointCount; i++) {
+        if (chain->mPinned[i] == TRUE) {
             continue;
         }
-        func_020bccdc_inline(&a0->mVelocities[i], a1);
-        a0->mVelocities[i].y -= a2;
-        VEC_Add(&a0->mPositions[i], &a0->mVelocities[i], &a0->mPositions[i]);
+        ScaleChainVector_inline(&chain->mVelocities[i], decay);
+        chain->mVelocities[i].y -= gravity;
+        VEC_Add(&chain->mPositions[i], &chain->mVelocities[i], &chain->mPositions[i]);
     }
 }
 
-s32 func_020bcbb4(struct PointChain *a0, s32 a1, s32 a2) {
+s32 CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction) {
     s32 i;
-    s32 v1;
-    Vec3 v2;
+    s32 hit;
+    Vec3 push;
 
-    v1 = 0;
-    for (i = 0; i < a0->mPointCount; i++) {
-        if (a0->mPinned[i] == 1) {
+    hit = 0;
+    for (i = 0; i < chain->mPointCount; i++) {
+        if (chain->mPinned[i] == TRUE) {
             continue;
         }
-        v2.x = 0;
-        v2.y = 0;
-        v2.z = 0;
-        if (AddFloorPush(&a0->mPositions[i], a1, &v2) != 0) {
-            VEC_Add(&a0->mPositions[i], &v2, &a0->mPositions[i]);
-            if (a0->mVelocities[i].y < 0) {
-                a0->mVelocities[i].y = 0;
+        push.x = 0;
+        push.y = 0;
+        push.z = 0;
+        if (AddFloorPush(&chain->mPositions[i], floorY, &push) != 0) {
+            VEC_Add(&chain->mPositions[i], &push, &chain->mPositions[i]);
+            if (chain->mVelocities[i].y < 0) {
+                chain->mVelocities[i].y = 0;
             }
-            a0->mVelocities[i].x = MUL_FIXED12_ROUNDED_S64(a0->mVelocities[i].x, a2);
-            a0->mVelocities[i].z = MUL_FIXED12_ROUNDED_S64(a0->mVelocities[i].z, a2);
-            v1 = 1;
+            chain->mVelocities[i].x = MUL_FIXED12_ROUNDED_S64(chain->mVelocities[i].x, friction);
+            chain->mVelocities[i].z = MUL_FIXED12_ROUNDED_S64(chain->mVelocities[i].z, friction);
+            hit = 1;
         }
     }
-    return v1;
+    return hit;
 }
 
-s32 func_020bcaf0(struct PointChain *a0, s32 a1, s32 a2) {
-    s32 v1;
+s32 CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
+    s32 hit;
     s32 i;
-    Vec3 *v2;
-    Vec3 *v3;
-    Vec3 b8;
-    u8 b20[16];
+    Vec3 *sides;
+    Vec3 *positions;
+    Vec3 push;
+    u8 sidesWork[16];
 
-    v1 = 0;
-    for (i = 0; i < a0->mPointCount; i++) {
-        if (a0->mPinned[i] != 1) {
-            b8.x = 0;
-            b8.y = 0;
-            b8.z = 0;
-            v3 = a0->mPositions;
-            v2 = (Vec3 *) b20;
-            v2->x = 0;
-            v2->y = 0;
-            v2->z = 0;
-            if (AddUnblockedWallPush(&v3[i], a1, a2, &b8, v2) != 0) {
-                VEC_Add(&a0->mPositions[i], &b8, &a0->mPositions[i]);
-                v1 = 1;
+    hit = 0;
+    for (i = 0; i < chain->mPointCount; i++) {
+        if (chain->mPinned[i] != TRUE) {
+            push.x = 0;
+            push.y = 0;
+            push.z = 0;
+            positions = chain->mPositions;
+            sides = (Vec3 *) sidesWork;
+            sides->x = 0;
+            sides->y = 0;
+            sides->z = 0;
+            if (AddUnblockedWallPush(&positions[i], floorY, radius, &push, sides) != 0) {
+                VEC_Add(&chain->mPositions[i], &push, &chain->mPositions[i]);
+                hit = 1;
             }
         }
     }
-    return v1;
+    return hit;
 }
 
-s32 func_020bc9d4(struct PointChain *a0, s32 a1, s32 a2) {
-    s32 v1;
-    struct DogObject *v2;
+s32 CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin) {
+    s32 hit;
+    struct DogObject *dog;
     s32 i;
-    Vec3 v3;
+    Vec3 push;
 
-    v1 = 0;
-    v2 = GetDogObject(a1);
-    if (v2 == 0) {
-        return 0;
+    hit = 0;
+    dog = GetDogObject(dogIndex);
+    if (dog == NULL) {
+        return FALSE;
     }
-    for (i = 0; i < a0->mPointCount; i++) {
-        v3.x = 0;
-        v3.y = 0;
-        v3.z = 0;
-        if (PushOutOfDogBody(v2, &a0->mPositions[i], a2, &v3) != 0) {
-            if (LENGTH_SQUARED(v3) >= gMinNormalizeLengthSquared) {
-                VEC_Add(&a0->mPositions[i], &v3, &a0->mPositions[i]);
-                a0->mVelocities[i].x += v3.x >> 3;
-                a0->mVelocities[i].z += v3.z >> 3;
+    for (i = 0; i < chain->mPointCount; i++) {
+        push.x = 0;
+        push.y = 0;
+        push.z = 0;
+        if (PushOutOfDogBody(dog, &chain->mPositions[i], margin, &push) != 0) {
+            if (LENGTH_SQUARED(push) >= gMinNormalizeLengthSquared) {
+                VEC_Add(&chain->mPositions[i], &push, &chain->mPositions[i]);
+                chain->mVelocities[i].x += push.x >> 3;
+                chain->mVelocities[i].z += push.z >> 3;
             }
-            v1 = 1;
+            hit = 1;
         }
     }
-    return v1;
+    return hit;
 }
 
-s32 func_020bc938(struct PointChain *a0, s32 a1, s32 a2) {
-    s32 v1;
+s32 IsDogTouchingChain(struct PointChain *chain, s32 dogIndex, s32 margin) {
+    s32 hit;
     s32 i;
-    struct DogObject *v2;
-    Vec3 v3;
+    struct DogObject *dog;
+    Vec3 push;
 
-    v1 = 0;
-    v2 = GetDogObject(a1);
-    if (v2 == 0) {
-        return v1;
+    hit = 0;
+    dog = GetDogObject(dogIndex);
+    if (dog == NULL) {
+        return hit;
     }
-    for (i = 0; i < a0->mPointCount; i++) {
-        v3.x = 0;
-        v3.y = 0;
-        v3.z = 0;
-        if (PushOutOfDogFront(v2, &a0->mPositions[i], a2, &v3) != 0) {
-            v1 = 1;
+    for (i = 0; i < chain->mPointCount; i++) {
+        push.x = 0;
+        push.y = 0;
+        push.z = 0;
+        if (PushOutOfDogFront(dog, &chain->mPositions[i], margin, &push) != 0) {
+            hit = 1;
         }
     }
-    return v1;
+    return hit;
 }
 
-void func_020bc788(struct PointChain *a0) {
+void ConstrainChainFromStart(struct PointChain *chain) {
     s32 i;
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    Vec3 *v4;
-    Vec3 *v5;
-    Vec3 v6;
+    s32 spacing;
+    s32 minSpacing;
+    s32 length;
+    Vec3 *point;
+    Vec3 *prevPoint;
+    Vec3 delta;
 
-    for (i = 1; i <= a0->mPointCount - 1; i++) {
-        if (a0->mPinned[i] == 1) {
+    for (i = 1; i <= chain->mPointCount - 1; i++) {
+        if (chain->mPinned[i] == TRUE) {
             continue;
         }
-        v1 = a0->mSegmentLength;
-        v2 = a0->mSegmentLength * 99 / 100;
-        v4 = (Vec3 *) ((u8 *) a0->mPositions + i * (s32) sizeof(Vec3));
-        v5 = (Vec3 *) ((u8 *) a0->mPositions + (i - 1) * (s32) sizeof(Vec3));
-        VEC_Subtract(v4, v5, &v6);
-        v3 = VEC_Mag(&v6);
-        if (v3 > v1) {
-            v3 = FX_Div(v1, v3);
-            v6.x = MUL_FIXED12_ROUNDED(v6.x, v3);
-            v6.y = MUL_FIXED12_ROUNDED(v6.y, v3);
-            v6.z = MUL_FIXED12_ROUNDED(v6.z, v3);
-            VEC_Add(v5, &v6, v4);
-        } else if (v3 < v2) {
-            v3 = FX_Div(v2, v3);
-            v6.x = MUL_FIXED12_ROUNDED(v6.x, v3);
-            v6.y = MUL_FIXED12_ROUNDED(v6.y, v3);
-            v6.z = MUL_FIXED12_ROUNDED(v6.z, v3);
-            VEC_Add(v5, &v6, v4);
+        spacing = chain->mSegmentLength;
+        minSpacing = chain->mSegmentLength * 99 / 100;
+        point = (Vec3 *) ((u8 *) chain->mPositions + i * (s32) sizeof(Vec3));
+        prevPoint = (Vec3 *) ((u8 *) chain->mPositions + (i - 1) * (s32) sizeof(Vec3));
+        VEC_Subtract(point, prevPoint, &delta);
+        length = VEC_Mag(&delta);
+        if (length > spacing) {
+            length = FX_Div(spacing, length);
+            delta.x = MUL_FIXED12_ROUNDED(delta.x, length);
+            delta.y = MUL_FIXED12_ROUNDED(delta.y, length);
+            delta.z = MUL_FIXED12_ROUNDED(delta.z, length);
+            VEC_Add(prevPoint, &delta, point);
+        } else if (length < minSpacing) {
+            length = FX_Div(minSpacing, length);
+            delta.x = MUL_FIXED12_ROUNDED(delta.x, length);
+            delta.y = MUL_FIXED12_ROUNDED(delta.y, length);
+            delta.z = MUL_FIXED12_ROUNDED(delta.z, length);
+            VEC_Add(prevPoint, &delta, point);
         }
     }
 }

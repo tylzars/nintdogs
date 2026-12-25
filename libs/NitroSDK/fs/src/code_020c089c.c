@@ -24,12 +24,12 @@ s32 data_02156eb8;
 s32 func_020c0e70(u8 a0) {
     u8 v1;
 
-    v1 = func_020bd6c4(a0) + 5;
-    switch (func_020bef20()) {
-        case 2:
+    v1 = PrintWirelessLinkStatus(a0) + 5;
+    switch (GetWirelessLinkState()) {
+        case WIRELESS_LINK_PARENT:
             v1 = func_020c0f74(v1);
             break;
-        case 3:
+        case WIRELESS_LINK_CHILD:
             v1 = func_020c0ec0(v1);
             break;
     }
@@ -37,7 +37,7 @@ s32 func_020c0e70(u8 a0) {
 }
 
 void func_020c0e24(void) {
-    func_020c0840();
+    ResetWirelessState();
     data_02156eb4 = 0;
     data_02156eb0 = 0;
     data_02156ea4 = 0;
@@ -49,13 +49,13 @@ s32 func_020c0e08(void) {
 }
 
 void func_020c0ddc(WirelessMessage *a0) {
-    if (func_020c056c(a0) != 0) {
+    if (FinishWirelessEnable(a0) != 0) {
         data_02156eb8 = 1;
     }
 }
 
 void func_020c0db0(WirelessMessage *a0) {
-    if (func_020c0514(a0) != 0) {
+    if (FinishWirelessDisable(a0) != 0) {
         data_02156eb0 = 1;
     }
 }
@@ -66,23 +66,23 @@ void func_020c0d08(WirelessMessage *a0) {
     u16 b0[1];
     u8 b2[6];
 
-    if (func_020c046c(a0) == 0) {
+    if (FinishWirelessPowerOn(a0) == 0) {
         return;
     }
-    func_020bf9a8(data_02156ea4);
-    data_02156ea4 = func_020bfba4(data_02156ea4);
-    func_020c0828()->mChannel = data_02156ea4;
-    v1 = func_020c0828();
-    v1->mMaxChannelTime = func_020bfafc();
-    v2 = func_020c0088(func_020c0ba4, b0) != 0;
+    SetWirelessScanParam(data_02156ea4);
+    data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
+    GetWirelessScanParam()->mChannel = data_02156ea4;
+    v1 = GetWirelessScanParam();
+    v1->mMaxChannelTime = PickWirelessLongScanPeriod();
+    v2 = StartWirelessScan(func_020c0ba4, b0) != 0;
     if (v2 != 0) {
         return;
     }
-    func_020c0448(func_020c0cdc, b2);
+    PowerOffWireless(func_020c0cdc, b2);
 }
 
 void func_020c0cdc(WirelessMessage *a0) {
-    if (func_020c0410(a0) != 0) {
+    if (FinishWirelessPowerOff(a0) != 0) {
         data_02156eb8 = 1;
     }
 }
@@ -92,31 +92,31 @@ void func_020c0ba4(WirelessMessage *a0) {
     u16 b2[1];
     u16 b4[2];
 
-    if (func_020c0050(a0) == 0) {
+    if (FinishWirelessStartScan(a0) == 0) {
         return;
     }
     if (data_02156eb4 != 0) {
-        func_020c002c(func_020c0b6c, b0);
+        StopWirelessScan(func_020c0b6c, b0);
         return;
     }
     switch (a0->mReplyState) {
         case 5:
-            if (IsScanGameInfoMatch(func_020c081c()) != 0) {
+            if (IsScanGameInfoMatch(GetWirelessScanResult()) != 0) {
                 data_02156ea0 = 2;
             }
-            DC_InvalidateRange(func_020c081c(), 0xc0);
-            data_02156ea4 = func_020bfba4(data_02156ea4);
-            func_020c0828()->mChannel = data_02156ea4;
-            func_020c0828()->mMaxChannelTime = func_020bfafc();
-            if (func_020c0088(func_020c0ba4, b2) != 0) {
+            DC_InvalidateRange(GetWirelessScanResult(), 0xc0);
+            data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
+            GetWirelessScanParam()->mChannel = data_02156ea4;
+            GetWirelessScanParam()->mMaxChannelTime = PickWirelessLongScanPeriod();
+            if (StartWirelessScan(func_020c0ba4, b2) != 0) {
                 return;
             }
             break;
         case 4:
-            data_02156ea4 = func_020bfba4(data_02156ea4);
-            func_020c0828()->mChannel = data_02156ea4;
-            func_020c0828()->mMaxChannelTime = func_020bfafc();
-            func_020c0088(func_020c0ba4, b4);
+            data_02156ea4 = GetWirelessNextChannel(data_02156ea4);
+            GetWirelessScanParam()->mChannel = data_02156ea4;
+            GetWirelessScanParam()->mMaxChannelTime = PickWirelessLongScanPeriod();
+            StartWirelessScan(func_020c0ba4, b4);
             break;
     }
 }
@@ -124,14 +124,14 @@ void func_020c0ba4(WirelessMessage *a0) {
 void func_020c0b6c(WirelessMessage *a0) {
     u8 b0[4];
 
-    if (func_020bfff4(a0) == 0) {
+    if (FinishWirelessStopScan(a0) == 0) {
         return;
     }
-    func_020c0448(func_020c0cdc, b0);
+    PowerOffWireless(func_020c0cdc, b0);
 }
 
 void func_020c0b00(void) {
-    func_020c0840();
+    ResetWirelessState();
     data_02156eb4 = 0;
     data_02156eb0 = 0;
     data_02156ea4 = 0;
@@ -161,8 +161,8 @@ void func_020c089c(void) {
     switch (data_02156eac) {
         case 0:
             if (data_02156eb8 == 0 && data_02156ebc == 1) {
-                if (data_02156eb8 == 0 && func_020c0720(2, b2) != 0) {
-                    func_020c05a4(func_020c0ddc, b2);
+                if (data_02156eb8 == 0 && InitWireless(2, b2) != 0) {
+                    EnableWireless(func_020c0ddc, b2);
                 }
                 data_02156eac = 1;
             }
@@ -171,7 +171,7 @@ void func_020c089c(void) {
             if (data_02156eb8 == 1) {
                 if (data_02156ebc == 0) {
                     if (data_02156eb8 == 1) {
-                        func_020c0548(func_020c0db0, b4);
+                        DisableWireless(func_020c0db0, b4);
                     }
                     data_02156eac = 0;
                 } else {
@@ -180,7 +180,7 @@ void func_020c089c(void) {
                         data_02156ea8 = 0x3c;
                         if (data_02156eb8 == 1) {
                             data_02156eb4 = 0;
-                            if (func_020c04f0(func_020c0d08, b6) != 0) {
+                            if (PowerOnWireless(func_020c0d08, b6) != 0) {
                                 data_02156eb8 = 2;
                             }
                         }
@@ -206,7 +206,7 @@ void func_020c089c(void) {
             break;
     }
     if (data_02156eb0 == 1) {
-        func_020c0678(b0);
+        DeinitWireless(b0);
         data_02156eb0 = 0;
         data_02156eb8 = 0;
     }

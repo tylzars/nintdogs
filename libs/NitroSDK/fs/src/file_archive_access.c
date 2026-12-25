@@ -20,734 +20,754 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-u8 data_021557a0[5888] __attribute__((aligned(32)));
+u8 gWirelessSystemBuffer[5888] __attribute__((aligned(32)));
 
-void func_020c0898(void) {}
+void NopWireless(void) {}
 
-void func_020c0840(void) {
-    gMultiBootParentActive = 0;
-    data_0215567c = 0;
-    data_0215566c = 0;
-    data_02155670 = 0;
-    data_02155664 = 0;
-    data_02155668 = 0;
+void ResetWirelessState(void) {
+    gWirelessState = WIRELESS_STATE_NOT_INITIALIZE;
+    gWirelessBusy = 0;
+    gWirelessShuttingDown = 0;
+    gWirelessAid = 0;
+    gWirelessChildMask = 0;
+    gWirelessAllowedChannels = 0;
 }
 
-ParentParameter *func_020c0834(void) {
-    return &data_021556a0;
+ParentParameter *GetWirelessParentParam(void) {
+    return &gWirelessParentParam;
 }
 
-ScanParam *func_020c0828(void) {
-    return &data_02155680;
+ScanParam *GetWirelessScanParam(void) {
+    return &gWirelessScanParam;
 }
 
-struct Unk021556e0 *func_020c081c(void) {
-    return &data_021556e0;
+struct WirelessScanResult *GetWirelessScanResult(void) {
+    return &gWirelessScanResult;
 }
 
-s32 func_020c080c(void) {
-    return gMultiBootParentActive;
+s32 GetWirelessState(void) {
+    return gWirelessState;
 }
 
-s32 func_020c07fc(void) {
-    return data_02155670;
+s32 GetWirelessAid(void) {
+    return gWirelessAid;
 }
 
-s32 func_020c07ec(void) {
-    return data_02155664;
+s32 GetWirelessChildMask(void) {
+    return gWirelessChildMask;
 }
 
-void func_020c07c8(s32 a0) {
-    data_02155664 |= (u16) (1 << a0);
+void AddWirelessChild(s32 aid) {
+    gWirelessChildMask |= (u16) (1 << aid);
 }
 
-s32 func_020c0720(u16 a0, u16 *a1) {
-    s32 v1;
+s32 InitWireless(u16 dmaNo, u16 *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a1 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    *a1 = WM_Init(data_021557a0, a0);
-    if (*a1 == 0) {
-        gMultiBootParentActive = 1;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error = WM_Init(gWirelessSystemBuffer, dmaNo);
+    if (*error == 0) {
+        gWirelessState = WIRELESS_STATE_READY;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020c0678(u16 *a0) {
-    s32 v1;
+s32 DeinitWireless(u16 *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a0 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    *a0 = WM_Finish();
-    if (*a0 == 0) {
-        gMultiBootParentActive = 0;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error = WM_Finish();
+    if (*error == 0) {
+        gWirelessState = WIRELESS_STATE_NOT_INITIALIZE;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020c05c8(char *a0, s32 (*a1)(), void (*a2)(), u16 *a3) {
-    s32 v1;
+s32 StartWirelessRequest(char *apiName, s32 (*request)(), void (*callback)(), u16 *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a3 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    *a3 = a1(a2);
-    if (*a3 == 2) {
-        data_0215567c = 1;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error = request(callback);
+    if (*error == WIRELESS_CALL_QUEUED) {
+        gWirelessBusy = 1;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020c05a4(void (*a0)(), void *a1) {
-    return func_020c05c8("WM_Enable", WM_Enable, a0, a1);
+s32 EnableWireless(void (*callback)(), void *error) {
+    return StartWirelessRequest("WM_Enable", WM_Enable, callback, error);
 }
 
-s32 func_020c056c(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 2;
-        return 1;
+s32 FinishWirelessEnable(WirelessMessage *result) {
+    if (result->mResultCode == 0) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_STOP;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020c0548(void (*a0)(), void *a1) {
-    func_020c05c8("WM_Disable", WM_Disable, a0, a1);
+void DisableWireless(void (*callback)(), void *error) {
+    StartWirelessRequest("WM_Disable", WM_Disable, callback, error);
 }
 
-s32 func_020c0514(WirelessMessage *a0) {
-    if (a0->mResultCode != 0) {
-        return 0;
+s32 FinishWirelessDisable(WirelessMessage *result) {
+    if (result->mResultCode != 0) {
+        return FALSE;
     }
-    data_0215567c = 0;
-    gMultiBootParentActive = 1;
-    return 1;
+    gWirelessBusy = 0;
+    gWirelessState = WIRELESS_STATE_READY;
+    return TRUE;
 }
 
-s32 func_020c04f0(void (*a0)(), void *a1) {
-    return func_020c05c8("WM_PowerOn", WM_PowerOn, a0, a1);
+s32 PowerOnWireless(void (*callback)(), void *error) {
+    return StartWirelessRequest("WM_PowerOn", WM_PowerOn, callback, error);
 }
 
-static inline void func_020c046c_inline2(s32 a0, s32 a1) {
-    data_0215567c = a0;
-    gMultiBootParentActive = a1;
+static inline void SetWirelessBusyState_inline(s32 busy, s32 state) {
+    gWirelessBusy = busy;
+    gWirelessState = state;
 }
 
-static inline s32 func_020c046c_inline(u16 a0) {
-    if (a0 != 0) {
-        return 0;
+static inline s32 FinishWirelessPowerOn_inline(u16 errorCode) {
+    if (errorCode != 0) {
+        return FALSE;
     }
-    func_020c046c_inline2(0, 3);
-    return 1;
+    SetWirelessBusyState_inline(0, WIRELESS_STATE_IDLE);
+    return TRUE;
 }
 
-s32 func_020c046c(WirelessMessage *a0) {
-    s32 v1;
+s32 FinishWirelessPowerOn(WirelessMessage *result) {
+    s32 isSuccess;
 
-    if (a0->mResultCode == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 3;
-        v1 = 1;
+    if (result->mResultCode == 0) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_IDLE;
+        isSuccess = 1;
     } else {
-        v1 = 0;
+        isSuccess = 0;
     }
-    if (v1 != 0) {
-        if (data_02155668 == 0) {
-            data_02155668 = WM_GetAllowedChannel();
+    if (isSuccess != 0) {
+        if (gWirelessAllowedChannels == 0) {
+            gWirelessAllowedChannels = WM_GetAllowedChannel();
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_020c0448(void (*a0)(), void *a1) {
-    func_020c05c8("WM_PowerOff", WM_PowerOff, a0, a1);
+void PowerOffWireless(void (*callback)(), void *error) {
+    StartWirelessRequest("WM_PowerOff", WM_PowerOff, callback, error);
 }
 
-s32 func_020c0410(WirelessMessage *a0) {
-    s32 a;
-    if (!(a = a0->mResultCode != 0)) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 2;
-        return 1;
+s32 FinishWirelessPowerOff(WirelessMessage *result) {
+    s32 failed;
+    if (!(failed = result->mResultCode != 0)) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_STOP;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020c0354(void (*a0)(), u16 a1, u16 *a2) {
-    s32 v1;
+s32 InitWirelessAndPowerOn(void (*callback)(), u16 dmaNo, u16 *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a2 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    *a2 = WM_Initialize(data_021557a0, (WirelessMessageCallback) a0, a1);
-    if (*a2 == 2) {
-        data_0215567c = 1;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error = WM_Initialize(gWirelessSystemBuffer, (WirelessMessageCallback) callback, dmaNo);
+    if (*error == WIRELESS_CALL_QUEUED) {
+        gWirelessBusy = 1;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020c02d0(WirelessMessage *a0) {
-    s32 v1;
+s32 FinishWirelessInitAndPowerOn(WirelessMessage *result) {
+    s32 isSuccess;
 
-    if (a0->mResultCode == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 3;
-        v1 = 1;
+    if (result->mResultCode == 0) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_IDLE;
+        isSuccess = 1;
     } else {
-        v1 = 0;
+        isSuccess = 0;
     }
-    if (v1 != 0) {
-        if (data_02155668 == 0) {
-            data_02155668 = WM_GetAllowedChannel();
+    if (isSuccess != 0) {
+        if (gWirelessAllowedChannels == 0) {
+            gWirelessAllowedChannels = WM_GetAllowedChannel();
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020c02ac(void (*a0)(), void *a1) {
-    return func_020c05c8("WM_End", WM_End, a0, a1);
+s32 ReleaseWireless(void (*callback)(), void *error) {
+    return StartWirelessRequest("WM_End", WM_End, callback, error);
 }
 
-s32 func_020c0278(WirelessMessage *a0) {
-    if (a0->mResultCode != 0) {
-        return 0;
+s32 FinishWirelessRelease(WirelessMessage *result) {
+    if (result->mResultCode != 0) {
+        return FALSE;
     }
-    data_0215567c = 0;
-    gMultiBootParentActive = 0;
-    return 1;
+    gWirelessBusy = 0;
+    gWirelessState = WIRELESS_STATE_NOT_INITIALIZE;
+    return TRUE;
 }
 
-u16 data_0215566c;
-u16 data_02155664;
-u16 data_02155668;
-u16 data_02155674;
+u16 gWirelessShuttingDown;
+u16 gWirelessChildMask;
+u16 gWirelessAllowedChannels;
+u16 gWirelessTgid;
 
-u16 data_02155670;
+u16 gWirelessAid;
 
-static char data_021402d0[] = "N/A";
-static char data_021402d8[] = "WM_APIID_END";
-static char data_021402e8[] = "WM_APIID_RESET";
-static char data_02140358[] = "WM_APIID_ENABLE";
-static char data_02140308[] = "WMUT_STATE_IDLE";
-static char data_02140348[] = "WMUT_STATE_STOP";
-static char data_02140338[] = "WM_APIID_END_MP";
-static char data_021402f8[] = "WMUT_STATE_SCAN";
-static char data_02140318[] = "WM_APIID_END_KS";
-static char data_0214037c[] = "WMUT_STATE_CHILD";
-static char data_02140390[] = "WM_APIID_END_DCF";
-static char data_021403b8[] = "WMUT_STATE_READY";
-static char data_02140368[] = "WM_APIID_UNKNOWN";
-static char data_021403a4[] = "WM_APIID_DISABLE";
-static char data_021403e0[] = "WM_APIID_START_MP";
-static char data_0214041c[] = "WM_APIID_END_SCAN";
-static char data_02140408[] = "WMUT_STATE_PARENT";
-static char data_021403f4[] = "WM_APIID_START_KS";
-static char data_021403cc[] = "WM_APIID_POWER_ON";
-static char data_02140430[] = "WM_APIID_POWER_OFF";
-static char data_02140444[] = "WM_APIID_PORT_RECV";
-static char data_02140458[] = "WM_APIID_START_DCF";
-static char data_02140494[] = "WM_APIID_SET_ENTRY";
-static char data_02140480[] = "WM_APIID_VALARM_MP";
-static char data_0214046c[] = "WM_APIID_PORT_SEND";
-static char data_021404bc[] = "WM_APIID_START_SCAN";
-static char data_02140548[] = "WMUT_STATE_MP_CHILD";
-static char data_021404d0[] = "WM_APIID_INDICATION";
-static char data_021404e4[] = "WM_APIID_SET_WEPKEY";
-static char data_021404f8[] = "WM_APIID_GET_KEYSET";
-static char data_021404a8[] = "WM_APIID_END_PARENT";
-static char data_0214050c[] = "WM_STATECODE_MP_IND";
-static char data_02140520[] = "WM_APIID_DISCONNECT";
-static char data_02140534[] = "WM_APIID_INITIALIZE";
-static char data_02140604[] = "WM_APIID_AUTO_DEAUTH";
-static char data_0214055c[] = "WM_APIID_SET_MP_FREQ";
-static char data_02140574[] = "WM_APIID_SET_P_PARAM";
-static char data_0214058c[] = "WMUT_STATE_DCF_CHILD";
-static char data_021405ec[] = "WM_APIID_SET_MP_DATA";
-static char data_021405a4[] = "WMUT_STATE_MP_PARENT";
-static char data_021405bc[] = "WM_APIID_READ_STATUS";
-static char data_021405d4[] = "WM_STATECODE_DCF_IND";
-static char data_0214061c[] = "WM_APIID_START_PARENT";
-static char data_02140634[] = "WM_APIID_SET_DCF_DATA";
-static char data_0214064c[] = "WM_APIID_SET_GAMEINFO";
-static char data_02140664[] = "WM_STATECODE_MP_START";
-static char data_0214067c[] = "WM_APIID_SET_LIFETIME";
-static char data_02140694[] = "WMUT_STATE_MP_CHILD_KS";
-static char data_021406ac[] = "WM_APIID_START_CONNECT";
-static char data_021406c4[] = "WM_APIID_KICK_MP_CHILD";
-static char data_021406dc[] = "WM_STATECODE_CONNECTED";
-static char data_021406f4[] = "WM_STATECODE_MPEND_IND";
-static char data_0214070c[] = "WM_APIID_STOP_TESTMODE";
-static char data_02140724[] = "WM_STATECODE_MPACK_IND";
-static char data_0214073c[] = "WM_STATECODE_DCF_START";
-static char data_02140754[] = "WM_STATECODE_PORT_SEND";
-static char data_0214076c[] = "WM_STATECODE_PORT_RECV";
-static char data_02140784[] = "WM_APIID_GET_W_COUNTER";
-static char data_0214079c[] = "WM_APIID_KICK_MP_PARENT";
-static char data_021407b4[] = "WM_APIID_KICK_MP_RESUME";
-static char data_021407cc[] = "WMUT_STATE_MP_PARENT_KS";
-static char data_021407e4[] = "WM_STATECODE_SCAN_START";
-static char data_021407fc[] = "WM_APIID_SET_BEACON_IND";
-static char data_02140814[] = "WM_APIID_START_TESTMODE";
-static char data_0214082c[] = "WM_APIID_INIT_W_COUNTER";
-static char data_02140844[] = "WM_STATECODE_FIFO_ERROR";
-static char data_0214085c[] = "WM_APIID_AUTO_DISCONNECT";
-static char data_02140878[] = "WM_STATECODE_BEACON_SENT";
-static char data_02140894[] = "WM_STATECODE_BEACON_LOST";
-static char data_021408b0[] = "WM_STATECODE_BEACON_RECV";
-static char data_021408cc[] = "WM_APIID_MEASURE_CHANNEL";
-static char data_021408e8[] = "WM_STATECODE_REASSOCIATE";
-static char data_02140904[] = "WM_STATECODE_PARENT_START";
-static char data_02140920[] = "WM_STATECODE_PARENT_FOUND";
-static char data_0214093c[] = "WM_STATECODE_DISCONNECTED";
-static char data_02140958[] = "WM_STATECODE_DISASSOCIATE";
-static char data_02140974[] = "WM_STATECODE_AUTHENTICATE";
-static char data_02140990[] = "WMUT_STATE_NOT_INITIALIZE";
-static char data_021409ac[] = "WM_APIID_SET_BEACON_PERIOD";
-static char data_021409c8[] = "WM_STATECODE_CONNECT_START";
-static char data_021409e4[] = "WM_STATECODE_PARENT_NOT_FOUND";
+static char gWirelessNoName[] = "N/A";
+static char gWirelessApiEndName[] = "WM_APIID_END";
+static char gWirelessApiResetName[] = "WM_APIID_RESET";
+static char gWirelessApiEnableName[] = "WM_APIID_ENABLE";
+static char gWirelessStateIdleName[] = "WMUT_STATE_IDLE";
+static char gWirelessStateStopName[] = "WMUT_STATE_STOP";
+static char gWirelessApiEndMpName[] = "WM_APIID_END_MP";
+static char gWirelessStateScanName[] = "WMUT_STATE_SCAN";
+static char gWirelessApiEndKsName[] = "WM_APIID_END_KS";
+static char gWirelessStateChildName[] = "WMUT_STATE_CHILD";
+static char gWirelessApiEndDcfName[] = "WM_APIID_END_DCF";
+static char gWirelessStateReadyName[] = "WMUT_STATE_READY";
+static char gWirelessApiUndefinedName[] = "WM_APIID_UNKNOWN";
+static char gWirelessApiDisableName[] = "WM_APIID_DISABLE";
+static char gWirelessApiStartMpName[] = "WM_APIID_START_MP";
+static char gWirelessApiEndScanName[] = "WM_APIID_END_SCAN";
+static char gWirelessStateParentName[] = "WMUT_STATE_PARENT";
+static char gWirelessApiStartKsName[] = "WM_APIID_START_KS";
+static char gWirelessApiPowerOnName[] = "WM_APIID_POWER_ON";
+static char gWirelessApiPowerOffName[] = "WM_APIID_POWER_OFF";
+static char gWirelessApiPortRecvName[] = "WM_APIID_PORT_RECV";
+static char gWirelessApiStartDcfName[] = "WM_APIID_START_DCF";
+static char gWirelessApiSetEntryName[] = "WM_APIID_SET_ENTRY";
+static char gWirelessApiValarmMpName[] = "WM_APIID_VALARM_MP";
+static char gWirelessApiPortSendName[] = "WM_APIID_PORT_SEND";
+static char gWirelessApiStartScanName[] = "WM_APIID_START_SCAN";
+static char gWirelessStateMpChildName[] = "WMUT_STATE_MP_CHILD";
+static char gWirelessApiIndicationName[] = "WM_APIID_INDICATION";
+static char gWirelessApiSetWepkeyName[] = "WM_APIID_SET_WEPKEY";
+static char gWirelessApiGetKeysetName[] = "WM_APIID_GET_KEYSET";
+static char gWirelessApiEndParentName[] = "WM_APIID_END_PARENT";
+static char gWirelessEventMpIndName[] = "WM_STATECODE_MP_IND";
+static char gWirelessApiDisconnectName[] = "WM_APIID_DISCONNECT";
+static char gWirelessApiInitializeName[] = "WM_APIID_INITIALIZE";
+static char gWirelessApiAutoDeauthName[] = "WM_APIID_AUTO_DEAUTH";
+static char gWirelessApiSetMpFreqName[] = "WM_APIID_SET_MP_FREQ";
+static char gWirelessApiSetPParamName[] = "WM_APIID_SET_P_PARAM";
+static char gWirelessStateDcfChildName[] = "WMUT_STATE_DCF_CHILD";
+static char gWirelessApiSetMpDataName[] = "WM_APIID_SET_MP_DATA";
+static char gWirelessStateMpParentName[] = "WMUT_STATE_MP_PARENT";
+static char gWirelessApiReadStatusName[] = "WM_APIID_READ_STATUS";
+static char gWirelessEventDcfIndName[] = "WM_STATECODE_DCF_IND";
+static char gWirelessApiStartParentName[] = "WM_APIID_START_PARENT";
+static char gWirelessApiSetDcfDataName[] = "WM_APIID_SET_DCF_DATA";
+static char gWirelessApiSetGameinfoName[] = "WM_APIID_SET_GAMEINFO";
+static char gWirelessEventMpStartName[] = "WM_STATECODE_MP_START";
+static char gWirelessApiSetLifetimeName[] = "WM_APIID_SET_LIFETIME";
+static char gWirelessStateMpChildKsName[] = "WMUT_STATE_MP_CHILD_KS";
+static char gWirelessApiStartConnectName[] = "WM_APIID_START_CONNECT";
+static char gWirelessApiKickMpChildName[] = "WM_APIID_KICK_MP_CHILD";
+static char gWirelessEventConnectedName[] = "WM_STATECODE_CONNECTED";
+static char gWirelessEventMpendIndName[] = "WM_STATECODE_MPEND_IND";
+static char gWirelessApiStopTestmodeName[] = "WM_APIID_STOP_TESTMODE";
+static char gWirelessEventMpackIndName[] = "WM_STATECODE_MPACK_IND";
+static char gWirelessEventDcfStartName[] = "WM_STATECODE_DCF_START";
+static char gWirelessEventPortSendName[] = "WM_STATECODE_PORT_SEND";
+static char gWirelessEventPortRecvName[] = "WM_STATECODE_PORT_RECV";
+static char gWirelessApiGetWCounterName[] = "WM_APIID_GET_W_COUNTER";
+static char gWirelessApiKickMpParentName[] = "WM_APIID_KICK_MP_PARENT";
+static char gWirelessApiKickMpResumeName[] = "WM_APIID_KICK_MP_RESUME";
+static char gWirelessStateMpParentKsName[] = "WMUT_STATE_MP_PARENT_KS";
+static char gWirelessEventScanStartName[] = "WM_STATECODE_SCAN_START";
+static char gWirelessApiSetBeaconIndName[] = "WM_APIID_SET_BEACON_IND";
+static char gWirelessApiStartTestmodeName[] = "WM_APIID_START_TESTMODE";
+static char gWirelessApiInitWCounterName[] = "WM_APIID_INIT_W_COUNTER";
+static char gWirelessEventFifoErrorName[] = "WM_STATECODE_FIFO_ERROR";
+static char gWirelessApiAutoDisconnectName[] = "WM_APIID_AUTO_DISCONNECT";
+static char gWirelessEventBeaconSentName[] = "WM_STATECODE_BEACON_SENT";
+static char gWirelessEventBeaconLostName[] = "WM_STATECODE_BEACON_LOST";
+static char gWirelessEventBeaconRecvName[] = "WM_STATECODE_BEACON_RECV";
+static char gWirelessApiMeasureChannelName[] = "WM_APIID_MEASURE_CHANNEL";
+static char gWirelessEventReassociateName[] = "WM_STATECODE_REASSOCIATE";
+static char gWirelessEventParentStartName[] = "WM_STATECODE_PARENT_START";
+static char gWirelessEventParentFoundName[] = "WM_STATECODE_PARENT_FOUND";
+static char gWirelessEventDisconnectedName[] = "WM_STATECODE_DISCONNECTED";
+static char gWirelessEventDisassociateName[] = "WM_STATECODE_DISASSOCIATE";
+static char gWirelessEventAuthenticateName[] = "WM_STATECODE_AUTHENTICATE";
+static char gWirelessStateNotInitializeName[] = "WMUT_STATE_NOT_INITIALIZE";
+static char gWirelessApiSetBeaconPeriodName[] = "WM_APIID_SET_BEACON_PERIOD";
+static char gWirelessEventConnectStartName[] = "WM_STATECODE_CONNECT_START";
+static char gWirelessEventParentNotFoundName[] = "WM_STATECODE_PARENT_NOT_FOUND";
 
-char *data_021402d4 = data_02140368;
+char *gWirelessApiUndefinedPtr = gWirelessApiUndefinedName;
 
-char *data_02140328[4] = {
-    data_021404d0,
-    data_0214046c,
-    data_02140444,
-    data_021405bc,
+char *gWirelessExtraApiNames[4] = {
+    gWirelessApiIndicationName,
+    gWirelessApiPortSendName,
+    gWirelessApiPortRecvName,
+    gWirelessApiReadStatusName,
 };
 
-char *data_02140a04[12] = {
-    data_02140990, data_021403b8, data_02140348, data_02140308, data_02140408, data_021405a4,
-    data_021407cc, data_021402f8, data_0214037c, data_02140548, data_02140694, data_0214058c,
+char *gWirelessStateNames[12] = {
+    gWirelessStateNotInitializeName, gWirelessStateReadyName,     gWirelessStateStopName,
+    gWirelessStateIdleName,          gWirelessStateParentName,    gWirelessStateMpParentName,
+    gWirelessStateMpParentKsName,    gWirelessStateScanName,      gWirelessStateChildName,
+    gWirelessStateMpChildName,       gWirelessStateMpChildKsName, gWirelessStateDcfChildName,
 };
 
-char *data_02140a34[23] = {
-    data_02140904, data_021402d0, data_02140878, data_021407e4, data_021409e4, data_02140920,
-    data_021409c8, data_021406dc, data_02140894, data_0214093c, data_02140664, data_021406f4,
-    data_0214050c, data_02140724, data_0214073c, data_021405d4, data_021408b0, data_02140958,
-    data_021408e8, data_02140974, data_02140754, data_0214076c, data_02140844,
+char *gWirelessEventNames[23] = {
+    gWirelessEventParentStartName,    gWirelessNoName,
+    gWirelessEventBeaconSentName,     gWirelessEventScanStartName,
+    gWirelessEventParentNotFoundName, gWirelessEventParentFoundName,
+    gWirelessEventConnectStartName,   gWirelessEventConnectedName,
+    gWirelessEventBeaconLostName,     gWirelessEventDisconnectedName,
+    gWirelessEventMpStartName,        gWirelessEventMpendIndName,
+    gWirelessEventMpIndName,          gWirelessEventMpackIndName,
+    gWirelessEventDcfStartName,       gWirelessEventDcfIndName,
+    gWirelessEventBeaconRecvName,     gWirelessEventDisassociateName,
+    gWirelessEventReassociateName,    gWirelessEventAuthenticateName,
+    gWirelessEventPortSendName,       gWirelessEventPortRecvName,
+    gWirelessEventFifoErrorName,
 };
 
-char *data_02140a90[41] = {
-    data_02140534, data_021402e8, data_021402d8, data_02140358, data_021403a4, data_021403cc, data_02140430,
-    data_02140574, data_0214061c, data_021404a8, data_021404bc, data_0214041c, data_021406ac, data_02140520,
-    data_021403e0, data_021405ec, data_02140338, data_02140458, data_02140634, data_02140390, data_021404e4,
-    data_021403f4, data_02140318, data_021404f8, data_0214064c, data_021407fc, data_02140814, data_0214070c,
-    data_02140480, data_0214067c, data_021408cc, data_0214082c, data_02140784, data_02140494, data_02140604,
-    data_0214055c, data_021409ac, data_0214085c, data_0214079c, data_021406c4, data_021407b4,
+char *gWirelessApiNames[41] = {
+    gWirelessApiInitializeName,      gWirelessApiResetName,          gWirelessApiEndName,
+    gWirelessApiEnableName,          gWirelessApiDisableName,        gWirelessApiPowerOnName,
+    gWirelessApiPowerOffName,        gWirelessApiSetPParamName,      gWirelessApiStartParentName,
+    gWirelessApiEndParentName,       gWirelessApiStartScanName,      gWirelessApiEndScanName,
+    gWirelessApiStartConnectName,    gWirelessApiDisconnectName,     gWirelessApiStartMpName,
+    gWirelessApiSetMpDataName,       gWirelessApiEndMpName,          gWirelessApiStartDcfName,
+    gWirelessApiSetDcfDataName,      gWirelessApiEndDcfName,         gWirelessApiSetWepkeyName,
+    gWirelessApiStartKsName,         gWirelessApiEndKsName,          gWirelessApiGetKeysetName,
+    gWirelessApiSetGameinfoName,     gWirelessApiSetBeaconIndName,   gWirelessApiStartTestmodeName,
+    gWirelessApiStopTestmodeName,    gWirelessApiValarmMpName,       gWirelessApiSetLifetimeName,
+    gWirelessApiMeasureChannelName,  gWirelessApiInitWCounterName,   gWirelessApiGetWCounterName,
+    gWirelessApiSetEntryName,        gWirelessApiAutoDeauthName,     gWirelessApiSetMpFreqName,
+    gWirelessApiSetBeaconPeriodName, gWirelessApiAutoDisconnectName, gWirelessApiKickMpParentName,
+    gWirelessApiKickMpChildName,     gWirelessApiKickMpResumeName,
 };
 
-s32 gMultiBootParentActive;
-s32 data_0215567c;
-ScanParam data_02155680 __attribute__((aligned(32)));
-ParentParameter data_021556a0 __attribute__((aligned(32)));
-struct Unk021556e0 data_021556e0 __attribute__((aligned(32)));
+s32 gWirelessState;
+s32 gWirelessBusy;
+ScanParam gWirelessScanParam __attribute__((aligned(32)));
+ParentParameter gWirelessParentParam __attribute__((aligned(32)));
+struct WirelessScanResult gWirelessScanResult __attribute__((aligned(32)));
 
-s32 func_020c01fc(void (*a0)(), void *a1) {
-    s32 v1;
+s32 StartWirelessParent(void (*callback)(), void *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (func_020c05c8("WM_StartParent", (s32(*)()) WM_StartParent, a0, a1) != 0) {
-        data_02155670 = 0;
-        data_02155664 = 0;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    interrupts = OS_DisableInterrupts();
+    if (StartWirelessRequest("WM_StartParent", (s32(*)()) WM_StartParent, callback, error) != 0) {
+        gWirelessAid = 0;
+        gWirelessChildMask = 0;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020c0178(WirelessMessage *a0) {
-    s32 v1;
+s32 FinishWirelessStartParent(WirelessMessage *event) {
+    s32 stateCode;
 
-    if (a0->mResultCode == 0) {
-        v1 = a0->mReplyState;
-        if (v1 == 0) {
-            data_0215567c = 0;
-            gMultiBootParentActive = 4;
-        } else if (v1 != 7 && v1 == 9) {
-            data_02155664 &= ~(u16) (1 << a0->mUnk_10);
+    if (event->mResultCode == 0) {
+        stateCode = event->mReplyState;
+        if (stateCode == WIRELESS_EVENT_PARENT_START) {
+            gWirelessBusy = 0;
+            gWirelessState = WIRELESS_STATE_PARENT;
+        } else if (stateCode != WIRELESS_EVENT_CONNECTED && stateCode == WIRELESS_EVENT_DISCONNECTED) {
+            gWirelessChildMask &= ~(u16) (1 << event->mUnk_10);
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020c0088(void (*a0)(), u16 *a1) {
-    s32 v1;
-    s32 v2;
+s32 StartWirelessScan(void (*callback)(), u16 *error) {
+    s32 interrupts;
+    s32 channels;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a1 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    v2 = data_02155668;
-    if (v2 == 0x8000) {
-        *a1 = 3;
-        OS_RestoreInterrupts(v1);
-        return 0;
+    channels = gWirelessAllowedChannels;
+    if (channels == 0x8000) {
+        *error = 3;
+        OS_RestoreInterrupts(interrupts);
+        return FALSE;
     }
-    if (v2 == 0) {
-        *a1 = 0x15;
-        OS_RestoreInterrupts(v1);
-        return 0;
+    if (channels == 0) {
+        *error = 0x15;
+        OS_RestoreInterrupts(interrupts);
+        return FALSE;
     }
-    *a1 = StartScan((WirelessMessageCallback) a0, &data_02155680);
-    if (*a1 == 2) {
-        data_0215567c = 1;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error = StartScan((WirelessMessageCallback) callback, &gWirelessScanParam);
+    if (*error == WIRELESS_CALL_QUEUED) {
+        gWirelessBusy = 1;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020c0050(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 7;
-        return 1;
+s32 FinishWirelessStartScan(WirelessMessage *event) {
+    if (event->mResultCode == 0) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_SCAN;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020c002c(void (*a0)(), void *a1) {
-    return func_020c05c8("WM_EndScan", WM_EndScan, a0, a1);
+s32 StopWirelessScan(void (*callback)(), void *error) {
+    return StartWirelessRequest("WM_EndScan", WM_EndScan, callback, error);
 }
 
-s32 func_020bfff4(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 3;
-        return 1;
+s32 FinishWirelessStopScan(WirelessMessage *result) {
+    if (result->mResultCode == 0) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_IDLE;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020bff2c(void (*a0)(), struct Unkov007_0215a7d8Y *a1, u16 *a2) {
-    s32 v1;
+s32 StartWirelessConnect(void (*callback)(), struct WirelessSsid *ssid, u16 *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a2 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    *a2 = StartConnectEx((WirelessMessageCallback) a0, &data_021556e0, a1, 1, 0);
-    if (*a2 == 2) {
-        data_0215567c = 1;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error = StartConnectEx((WirelessMessageCallback) callback, &gWirelessScanResult, ssid, 1, 0);
+    if (*error == WIRELESS_CALL_QUEUED) {
+        gWirelessBusy = 1;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020bfecc(WirelessMessage *a0) {
-    s32 v1;
+s32 FinishWirelessConnect(WirelessMessage *result) {
+    s32 stateCode;
 
-    if (a0->mResultCode == 0) {
-        v1 = a0->mReplyState;
-        if (v1 == 6) {
-            data_0215567c = 0;
-            gMultiBootParentActive = 8;
-        } else if (v1 == 7) {
-            data_02155670 = a0->mUnk_0a;
+    if (result->mResultCode == 0) {
+        stateCode = result->mReplyState;
+        if (stateCode == WIRELESS_EVENT_CONNECT_START) {
+            gWirelessBusy = 0;
+            gWirelessState = WIRELESS_STATE_CHILD;
+        } else if (stateCode == WIRELESS_EVENT_CONNECTED) {
+            gWirelessAid = result->mUnk_0a;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020bfe50(void (*a0)(), void *a1) {
-    s32 v1;
+s32 ResetWireless(void (*callback)(), void *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (func_020c05c8("WM_Reset", WM_Reset, a0, a1) != 0) {
-        data_02155670 = 0;
-        data_02155664 = 0;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    interrupts = OS_DisableInterrupts();
+    if (StartWirelessRequest("WM_Reset", WM_Reset, callback, error) != 0) {
+        gWirelessAid = 0;
+        gWirelessChildMask = 0;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020bfe18(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 3;
-        return 1;
+s32 FinishWirelessReset(WirelessMessage *result) {
+    if (result->mResultCode == 0) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_IDLE;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020bfd2c(void (*a0)(), void *a1, s32 a2, void *a3, u16 a4, s16 a5, u16 *a6) {
-    s32 v1;
+s32 StartWirelessMp(void (*callback)(), void *recvBuffer, s32 recvSize, void *sendBuffer, u16 sendSize, s16 csOff,
+                    u16 *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a6 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    *a6 = StartMPEx((WirelessMessageCallback) a0, a1, a2, a3, a4, a5, 0, 0, 0, 0, 0);
-    if (*a6 == 2) {
-        data_0215567c = 1;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error =
+        StartMPEx((WirelessMessageCallback) callback, recvBuffer, recvSize, sendBuffer, sendSize, csOff, 0, 0, 0, 0, 0);
+    if (*error == WIRELESS_CALL_QUEUED) {
+        gWirelessBusy = 1;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020bfcc4(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        if (a0->mState == 0xa) {
-            data_0215567c = 0;
-            if (gMultiBootParentActive == 8) {
-                gMultiBootParentActive = 9;
-            } else if (gMultiBootParentActive == 4) {
-                gMultiBootParentActive = 5;
+s32 FinishWirelessStartMp(WirelessMessage *result) {
+    if (result->mResultCode == 0) {
+        if (result->mState == WIRELESS_EVENT_MP_START) {
+            gWirelessBusy = 0;
+            if (gWirelessState == WIRELESS_STATE_CHILD) {
+                gWirelessState = WIRELESS_STATE_MP_CHILD;
+            } else if (gWirelessState == WIRELESS_STATE_PARENT) {
+                gWirelessState = WIRELESS_STATE_MP_PARENT;
             }
         }
-        return 1;
+        return TRUE;
     }
-    data_0215567c = 0;
-    return 0;
+    gWirelessBusy = 0;
+    return FALSE;
 }
 
-s32 func_020bfc20(void (*a0)(), u16 *a1) {
-    s32 v1;
+s32 SetWirelessParentParam(void (*callback)(), u16 *error) {
+    s32 interrupts;
 
-    v1 = OS_DisableInterrupts();
-    if (data_0215567c == 1 || data_0215566c == 1) {
-        *a1 = 0x17;
-        return 0;
+    interrupts = OS_DisableInterrupts();
+    if (gWirelessBusy == 1 || gWirelessShuttingDown == 1) {
+        *error = 0x17;
+        return FALSE;
     }
-    *a1 = WM_SetParentParameter((WirelessMessageCallback) a0, &data_021556a0);
-    if (*a1 == 2) {
-        data_0215567c = 1;
-        OS_RestoreInterrupts(v1);
-        return 1;
+    *error = WM_SetParentParameter((WirelessMessageCallback) callback, &gWirelessParentParam);
+    if (*error == WIRELESS_CALL_QUEUED) {
+        gWirelessBusy = 1;
+        OS_RestoreInterrupts(interrupts);
+        return TRUE;
     }
-    OS_RestoreInterrupts(v1);
-    return 0;
+    OS_RestoreInterrupts(interrupts);
+    return FALSE;
 }
 
-s32 func_020bfbe8(WirelessMessage *a0) {
-    if (a0->mResultCode == 0) {
-        data_0215567c = 0;
-        gMultiBootParentActive = 3;
-        return 1;
+s32 FinishWirelessSetParentParam(WirelessMessage *result) {
+    if (result->mResultCode == 0) {
+        gWirelessBusy = 0;
+        gWirelessState = WIRELESS_STATE_IDLE;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020bfba4(u32 a0) {
-    s32 v1;
+s32 GetWirelessNextChannel(u32 channel) {
+    s32 allowed;
 
-    v1 = data_02155668;
-    if (v1 == 0) {
+    allowed = gWirelessAllowedChannels;
+    if (allowed == 0) {
         return 0;
     }
     do {
-        a0 = (u16) (a0 + 1);
-        if (a0 > 0x10) {
-            a0 = 1;
+        channel = (u16) (channel + 1);
+        if (channel > 0x10) {
+            channel = 1;
         }
-    } while (((s32) v1 & (1 << a0 - 1)) == 0);
-    return a0;
+    } while (((s32) allowed & (1 << channel - 1)) == 0);
+    return channel;
 }
 
-s32 func_020bfb6c(void) {
+s32 PickWirelessBeaconPeriod(void) {
     return (u16) ((u16) (OS_GetTick() % 10) + 90);
 }
 
-s32 func_020bfb34(void) {
+s32 PickWirelessShortScanPeriod(void) {
     return (u16) ((u16) (OS_GetTick() % 10) + 150);
 }
 
-s32 func_020bfafc(void) {
+s32 PickWirelessLongScanPeriod(void) {
     return (u16) ((u16) (OS_GetTick() % 10) + 300);
 }
 
-s32 func_020bfa74(void (*a0)(), u16 a1, u16 *a2) {
-    s32 v1;
+s32 StartWirelessMeasureChannel(void (*callback)(), u16 channel, u16 *error) {
+    s32 allowed;
 
-    v1 = data_02155668;
-    if (v1 == 0x8000) {
-        *a2 = 3;
-        return 0;
+    allowed = gWirelessAllowedChannels;
+    if (allowed == 0x8000) {
+        *error = 3;
+        return FALSE;
     }
-    if (v1 == 0) {
-        *a2 = 0x15;
-        return 0;
+    if (allowed == 0) {
+        *error = 0x15;
+        return FALSE;
     }
-    *a2 = MeasureChannel((WirelessMessageCallback) a0, 3, 0x11, a1, 0x1e);
-    return *a2 == 2;
+    *error = MeasureChannel((WirelessMessageCallback) callback, 3, 0x11, channel, 0x1e);
+    return *error == WIRELESS_CALL_QUEUED;
 }
 
-s32 func_020bfa64(void) {
-    return data_02155668;
+s32 GetWirelessAllowedChannels(void) {
+    return gWirelessAllowedChannels;
 }
 
-void func_020bfa14(s32 a0, const ParentParameter *a1) {
-    s32 v1;
+void InitWirelessParentParam(s32 channel, const ParentParameter *param) {
+    s32 tgid;
 
-    MIi_CpuCopy32(a1, &data_021556a0, 0x40);
-    data_021556a0.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
-    v1 = data_02155674;
-    data_021556a0.mChannel = a0;
-    data_02155674 = v1 + 1;
-    data_021556a0.mTgid = data_02155674;
+    MIi_CpuCopy32(param, &gWirelessParentParam, 0x40);
+    gWirelessParentParam.mBeaconPeriod = WM_GetDispersionBeaconPeriod();
+    tgid = gWirelessTgid;
+    gWirelessParentParam.mChannel = channel;
+    gWirelessTgid = tgid + 1;
+    gWirelessParentParam.mTgid = gWirelessTgid;
 }
 
-void func_020bf9a8(s32 a0) {
-    s32 v1;
+void SetWirelessScanParam(s32 channel) {
+    s32 period;
 
-    data_02155680.mChannel = a0;
-    data_02155680.mScanBuf = &data_021556e0;
-    v1 = WM_GetDispersionScanPeriod();
-    data_02155680.mBssid[0] = 0xff;
-    data_02155680.mBssid[1] = 0xff;
-    data_02155680.mBssid[2] = 0xff;
-    data_02155680.mBssid[3] = 0xff;
-    data_02155680.mBssid[4] = 0xff;
-    data_02155680.mBssid[5] = 0xff;
-    data_02155680.mMaxChannelTime = v1;
+    gWirelessScanParam.mChannel = channel;
+    gWirelessScanParam.mScanBuf = &gWirelessScanResult;
+    period = WM_GetDispersionScanPeriod();
+    gWirelessScanParam.mBssid[0] = 0xff;
+    gWirelessScanParam.mBssid[1] = 0xff;
+    gWirelessScanParam.mBssid[2] = 0xff;
+    gWirelessScanParam.mBssid[3] = 0xff;
+    gWirelessScanParam.mBssid[4] = 0xff;
+    gWirelessScanParam.mBssid[5] = 0xff;
+    gWirelessScanParam.mMaxChannelTime = period;
 }
 
-s32 func_020bf97c(s32 a0) {
-    if (data_021556e0.mUnk_3c >= 8 && data_021556e0.mUnk_44 == a0) {
-        return 1;
+s32 IsWirelessScanGgidMatch(s32 ggid) {
+    if (gWirelessScanResult.mGameInfoLength >= 8 && gWirelessScanResult.mGgid == ggid) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void *func_020bf960(u32 a0) {
-    return a0 < 0x17 ? data_02140a34[a0] : "N/A";
+void *GetWirelessEventName(u32 code) {
+    return code < 0x17 ? gWirelessEventNames[code] : "N/A";
 }
 
-void *func_020bf910(u32 a0) {
-    if (a0 < 0x29) {
-        return data_02140a90[a0];
+void *GetWirelessApiName(u32 apiId) {
+    if (apiId < 0x29) {
+        return gWirelessApiNames[apiId];
     }
-    if (a0 >= 0x80 && a0 < 0x84) {
-        return data_02140328[a0 - 0x80];
+    if (apiId >= 0x80 && apiId < 0x84) {
+        return gWirelessExtraApiNames[apiId - 0x80];
     }
-    return a0 == 0xff ? data_021402d4 : "N/A";
+    return apiId == 0xff ? gWirelessApiUndefinedPtr : "N/A";
 }
 
-s32 func_020bf8e8(s32 a0, void *a1, s32 a2, s32 a3) {
-    WMStatus b0;
+s32 ReadWirelessStatus(s32 unused, void *unused2, s32 unused3, s32 unused4) {
+    WMStatus status;
 
-    return WM_ReadStatus(&b0);
+    return WM_ReadStatus(&status);
 }
 
-s32 func_020bf8cc(void) {
-    return (s32) data_02140a04[gMultiBootParentActive];
+s32 GetWirelessStateName(void) {
+    return (s32) gWirelessStateNames[gWirelessState];
 }
 
-s32 func_020bf8c0(s32 a0, void *a1, s32 a2, s32 a3) {
-    return func_020bf8e8(a0, a1, a2, a3);
+s32 ReadWirelessStatusWrapper(s32 unused, void *unused2, s32 unused3, s32 unused4) {
+    return ReadWirelessStatus(unused, unused2, unused3, unused4);
 }
 
-void func_020bf888(WirelessMessage *a0) {
-    if (a0->mResultCode != 0) {
+void ReceiveShutDownEndReply(WirelessMessage *result) {
+    if (result->mResultCode != 0) {
         return;
     }
-    data_0215566c = 0;
-    data_0215567c = 0;
-    gMultiBootParentActive = 0;
+    gWirelessShuttingDown = 0;
+    gWirelessBusy = 0;
+    gWirelessState = WIRELESS_STATE_NOT_INITIALIZE;
 }
 
-void func_020bf854(WirelessMessage *a0) {
-    if (a0->mResultCode != 0) {
+void ReceiveShutDownResetReply(WirelessMessage *result) {
+    if (result->mResultCode != 0) {
         return;
     }
-    WM_End((WirelessMessageCallback) func_020bf888);
+    WM_End((WirelessMessageCallback) ReceiveShutDownEndReply);
 }
 
-void func_020bf820(WirelessMessage *a0) {
-    if (a0->mResultCode != 0) {
+void ReceiveShutDownPowerOnReply(WirelessMessage *result) {
+    if (result->mResultCode != 0) {
         return;
     }
-    WM_End((WirelessMessageCallback) func_020bf888);
+    WM_End((WirelessMessageCallback) ReceiveShutDownEndReply);
 }
 
-s32 func_020bf6c4(void) {
-    s32 v1;
+s32 ShutDownWireless(void) {
+    s32 state;
 
-    v1 = gMultiBootParentActive;
-    if (v1 != 0) {
-        data_0215566c = 1;
+    state = gWirelessState;
+    if (state != 0) {
+        gWirelessShuttingDown = 1;
     }
-    if (data_0215567c == 1) {
-        return 0;
+    if (gWirelessBusy == 1) {
+        return FALSE;
     }
-    switch (v1) {
-        case 0:
-            return 1;
-        case 1:
+    switch (state) {
+        case WIRELESS_STATE_NOT_INITIALIZE:
+            return TRUE;
+        case WIRELESS_STATE_READY:
             if (WM_Finish() == 0) {
-                data_0215566c = 0;
-                data_0215567c = 0;
-                gMultiBootParentActive = 0;
-                return 1;
+                gWirelessShuttingDown = 0;
+                gWirelessBusy = 0;
+                gWirelessState = WIRELESS_STATE_NOT_INITIALIZE;
+                return TRUE;
             }
             break;
-        case 2:
-            if (WM_PowerOn((WirelessMessageCallback) func_020bf820) == 2) {
-                data_0215567c = 1;
-                return 1;
+        case WIRELESS_STATE_STOP:
+            if (WM_PowerOn((WirelessMessageCallback) ReceiveShutDownPowerOnReply) == WIRELESS_CALL_QUEUED) {
+                gWirelessBusy = 1;
+                return TRUE;
             }
             break;
-        case 3:
-            if (WM_End((WirelessMessageCallback) func_020bf888) == 2) {
-                data_0215567c = 1;
-                return 1;
+        case WIRELESS_STATE_IDLE:
+            if (WM_End((WirelessMessageCallback) ReceiveShutDownEndReply) == WIRELESS_CALL_QUEUED) {
+                gWirelessBusy = 1;
+                return TRUE;
             }
             break;
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
-            if (WM_Reset((WirelessMessageCallback) func_020bf854) == 2) {
-                data_0215567c = 1;
-                return 1;
+        case WIRELESS_STATE_PARENT:
+        case WIRELESS_STATE_MP_PARENT:
+        case WIRELESS_STATE_MP_PARENT_KS:
+        case WIRELESS_STATE_SCAN:
+        case WIRELESS_STATE_CHILD:
+        case WIRELESS_STATE_MP_CHILD:
+        case WIRELESS_STATE_MP_CHILD_KS:
+        case WIRELESS_STATE_DCF_CHILD:
+            if (WM_Reset((WirelessMessageCallback) ReceiveShutDownResetReply) == WIRELESS_CALL_QUEUED) {
+                gWirelessBusy = 1;
+                return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-u32 IsMultiBootParentInactive(void) {
-    return gMultiBootParentActive == 0;
+u32 IsWirelessOff(void) {
+    return gWirelessState == WIRELESS_STATE_NOT_INITIALIZE;
 }

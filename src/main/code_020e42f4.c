@@ -184,7 +184,7 @@ u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
 }
 
 // Learns a trick from the partner's dog and takes in the item, friend record and voice.
-void ApplyNetPartnerData(struct Unk020e4538 *work) {
+void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     struct NetFieldArgs *args;
     u8 *address;
     s32 senderKind;
@@ -217,7 +217,7 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
         CopyNetDataVoice(voice, data);
         UsePartnerVoice();
     }
-    args = work->mUnk_1c;
+    args = work->mArgs;
     if (args) {
         args->mUnk_04 = data->mUnk_26b8.mIsRecorded;
     }
@@ -232,13 +232,13 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
             AddSenderKindUnlock(profile, address, senderKind, 1);
         }
     }
-    work->mUnk_04 = NET_CONNECT_WORK_RECEIVED;
-    work->mUnk_06 = 0;
+    work->mState = NET_CONNECT_WORK_RECEIVED;
+    work->mStateFrames = 0;
     OpenMessageWindow(9, 0x27dc, NULL, GetNetConnectMessageInsert, NULL);
 }
 
 // Asks to search, exchanges the data blocks with the partner and waits for the result.
-void UpdateNetConnectSearch(struct Unk020e4538 *work) {
+void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
     s32 step;
     struct MessageWindow *window;
     s32 choice;
@@ -247,18 +247,18 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
     struct BlockExchange *exchange;
     struct MessageWindow *messageWindow;
 
-    step = work->mUnk_20;
+    step = work->mStep;
     switch (step) {
         case 0:
-            work->mUnk_06++;
+            work->mStateFrames++;
             if (func_020c1964() == 0) {
                 return;
             }
-            if (work->mUnk_06 < 0x14) {
+            if (work->mStateFrames < 0x14) {
                 return;
             }
-            work->mUnk_06 = 0;
-            work->mUnk_20 = 1;
+            work->mStateFrames = 0;
+            work->mStep = 1;
             OpenMessageWindow(9, 0x27d8, NULL, GetNetConnectMessageInsert, NULL);
             return;
         case 1:
@@ -271,30 +271,30 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
                 default:
                     return;
                 case 0:
-                    work->mUnk_20 = 4;
+                    work->mStep = 4;
                     OpenMessageWindow(9, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
                     StartBlockExchange(data_02159e74->mUnk_18, 0x74f8);
                     SetMusicMode(1);
                     return;
                 case 1:
-                    work->mUnk_20 = 2;
+                    work->mStep = 2;
                     OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                     return;
             }
             break;
         case 2:
-            if (func_020bf6c4() != 0) {
-                work->mUnk_20 = 3;
+            if (ShutDownWireless() != 0) {
+                work->mStep = 3;
             }
             return;
         case 3:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            work->mUnk_04 = NET_CONNECT_WORK_FINISH;
-            work->mUnk_06 = 0;
-            work->mUnk_18 = 9;
-            args = work->mUnk_1c;
+            work->mState = NET_CONNECT_WORK_FINISH;
+            work->mStateFrames = 0;
+            work->mNextActivity = 9;
+            args = work->mArgs;
             itemIds = &args->mItem;
             if (args->mItem.mUnk_00 == -1) {
                 return;
@@ -304,11 +304,11 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
         case 4:
             exchange = gBlockExchange;
             if (exchange->mCompleted != 0) {
-                work->mUnk_20 = 5;
+                work->mStep = 5;
                 return;
             }
             if (exchange->mState == BLOCK_EXCHANGE_STATE_CANCELED) {
-                work->mUnk_20 = 2;
+                work->mStep = 2;
                 OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                 return;
             }
@@ -329,8 +329,8 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
                 ApplyNetPartnerData(work);
                 return;
             }
-            work->mUnk_04 = NET_CONNECT_WORK_GO_HOME;
-            work->mUnk_06 = 0;
+            work->mState = NET_CONNECT_WORK_GO_HOME;
+            work->mStateFrames = 0;
             OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
             return;
         default:
@@ -338,14 +338,14 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
     }
 }
 
-void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
+void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
     s32 state;
 
-    state = work->mUnk_04;
+    state = work->mState;
     switch (state) {
         case 0:
-            work->mUnk_04 = NET_CONNECT_WORK_SEARCH;
-            work->mUnk_06 = 0;
+            work->mState = NET_CONNECT_WORK_SEARCH;
+            work->mStateFrames = 0;
             return;
         case NET_CONNECT_WORK_SEARCH:
             UpdateNetConnectSearch(work);
@@ -354,16 +354,16 @@ void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            work->mUnk_04 = NET_CONNECT_WORK_SAVING;
+            work->mState = NET_CONNECT_WORK_SAVING;
             OpenMessageWindow(0, 0x4b0, NULL, GetNetConnectMessageInsert, NULL);
             return;
         case NET_CONNECT_WORK_GO_HOME:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            work->mUnk_04 = NET_CONNECT_WORK_FINISH;
-            work->mUnk_06 = 0;
-            work->mUnk_18 = 9;
+            work->mState = NET_CONNECT_WORK_FINISH;
+            work->mStateFrames = 0;
+            work->mNextActivity = 9;
             return;
         case NET_CONNECT_WORK_SAVING:
             if (gMessageWindow->mState != 2) {
@@ -377,18 +377,18 @@ void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
             QueueSaveEntry(1, (u16) gFieldSetup->mUnk_0e, 0, 1);
             QueueSaveEntry(6, 0, 0, 1);
             WaitSaveQueue();
-            work->mUnk_04 = NET_CONNECT_WORK_FINISH;
-            work->mUnk_06 = 0;
-            work->mUnk_18 = 0xc;
+            work->mState = NET_CONNECT_WORK_FINISH;
+            work->mStateFrames = 0;
+            work->mNextActivity = 0xc;
             CloseMessageWindow();
             return;
         case NET_CONNECT_WORK_FINISH:
-            work->mUnk_06++;
-            if (IsMultiBootParentInactive() == 0 && work->mUnk_06 < 0xb4) {
+            work->mStateFrames++;
+            if (IsWirelessOff() == 0 && work->mStateFrames < 0xb4) {
                 return;
             }
-            work->mUnk_04 = 1;
-            work->mUnk_0c = 1;
+            work->mState = 1;
+            work->mDone = 1;
             if (gSystemFlags.mUnk_02 == 0) {
                 return;
             }

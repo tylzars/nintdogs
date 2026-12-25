@@ -6,39 +6,39 @@
 #include "file_archive_access.h"
 #include "code_020c089c.h"
 
-struct Unk02155660 *data_02155660;
+struct WirelessLinkWork *gWirelessLink;
 
-void func_020bf57c(s32 *a0, const ParentParameter *a1) {
-    struct Unk02155660 *v1;
-    s32 v2;
-    s32 v3;
-    u32 v4;
-    u32 v5;
+void InitWirelessLink(s32 *heap, const ParentParameter *parentParam) {
+    struct WirelessLinkWork *link;
+    s32 sendSize;
+    s32 childSize;
+    u32 recvSize;
+    u32 childRecvSize;
 
-    v1 = HeapAlloc(a0, sizeof(struct Unk02155660));
-    data_02155660 = v1;
-    v1->mUnk_20 = 0;
-    data_02155660->mUnk_00 = a1;
-    data_02155660->mUnk_34 = 0;
-    data_02155660->mUnk_14 = 0;
-    data_02155660->mUnk_18 = 0;
-    data_02155660->mUnk_1c = 0;
-    v2 = (a1->mParentMaxSize + 0x23) & ~0x1f;
-    v3 = (a1->mChildMaxSize + 0x21) & ~0x1f;
-    if (v2 <= v3) {
-        v2 = v3;
+    link = HeapAlloc(heap, sizeof(struct WirelessLinkWork));
+    gWirelessLink = link;
+    link->mState = WIRELESS_LINK_OFF;
+    gWirelessLink->mParentParam = parentParam;
+    gWirelessLink->mCanSend = FALSE;
+    gWirelessLink->mReceiveCallback = NULL;
+    gWirelessLink->mEventCallback = NULL;
+    gWirelessLink->mScanCallback = NULL;
+    sendSize = (parentParam->mParentMaxSize + 0x23) & ~0x1f;
+    childSize = (parentParam->mChildMaxSize + 0x21) & ~0x1f;
+    if (sendSize <= childSize) {
+        sendSize = childSize;
     }
-    data_02155660->mUnk_04 = v2;
-    data_02155660->mUnk_08 = HeapAllocAligned(a0, data_02155660->mUnk_04, 0x20);
-    v4 = ((a1->mChildMaxSize + 0xe) * a1->mMaxEntry + 0x29 & ~0x1f) << 1;
-    v5 = ((a1->mParentMaxSize + 0x55) & ~0x1f) << 1;
-    if (v4 <= v5) {
-        v4 = v5;
+    gWirelessLink->mSendSize = sendSize;
+    gWirelessLink->mSendBuffer = HeapAllocAligned(heap, gWirelessLink->mSendSize, 0x20);
+    recvSize = ((parentParam->mChildMaxSize + 0xe) * parentParam->mMaxEntry + 0x29 & ~0x1f) << 1;
+    childRecvSize = ((parentParam->mParentMaxSize + 0x55) & ~0x1f) << 1;
+    if (recvSize <= childRecvSize) {
+        recvSize = childRecvSize;
     }
-    data_02155660->mUnk_0c = v4;
-    data_02155660->mUnk_10 = HeapAllocAligned(a0, data_02155660->mUnk_0c, 0x20);
-    data_02155660->mUnk_3c = 0;
-    data_02155660->mUnk_40 = 0;
-    data_02155660->mUnk_30 = 0;
-    func_020c0840();
+    gWirelessLink->mRecvSize = recvSize;
+    gWirelessLink->mRecvBuffer = HeapAllocAligned(heap, gWirelessLink->mRecvSize, 0x20);
+    gWirelessLink->mChannel = 0;
+    gWirelessLink->mAutoConnect = FALSE;
+    gWirelessLink->mResetRequested = 0;
+    ResetWirelessState();
 }

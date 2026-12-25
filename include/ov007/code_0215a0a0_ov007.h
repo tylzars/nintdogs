@@ -5,7 +5,7 @@
 #include "code_020649cc.h"
 #include "code_020bd3bc.h"
 
-struct Unkov007_0215a7d8Y;
+struct WirelessSsid;
 // Link states, named as the debug print names them.
 #define P2P_STATE_HW_OFF 0
 #define P2P_STATE_HW_ON 1
@@ -48,7 +48,7 @@ struct P2pWork {
 
 extern char *gP2pStateNames[6];
 extern struct P2pWork *gP2pWork;
-extern struct Unkov007_0215a7d8Y gP2pConnectSsid;
+extern struct WirelessSsid gP2pConnectSsid;
 
 u8 PrintP2pStatus(u8 line);
 void ReceiveP2pData(WirelessMessage *message);

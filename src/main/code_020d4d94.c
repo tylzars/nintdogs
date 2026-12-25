@@ -130,7 +130,7 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
             }
             break;
         case 4:
-            if (func_020bee78() != 0) {
+            if (IsWirelessListedParent() != 0) {
                 if (isOneReady != 0) {
                     exchange->mStep = 5;
                 }
@@ -184,7 +184,7 @@ void UpdateBlockExchange(void) {
             break;
         case BLOCK_EXCHANGE_STATE_TRANSFERRED:
             if (func_020c189c() == 1) {
-                func_020bf148();
+                StopWirelessLink();
                 exchange->mState = BLOCK_EXCHANGE_STATE_DONE;
             } else if (IsBlockP2pLinkError20_inline() != 0) {
                 func_020c19f4();
@@ -206,7 +206,7 @@ void ReleaseBlockExchange(void) {
 }
 
 void StartBlockExchange(void *data, s32 size) {
-    func_020bf1c4();
+    StartWirelessLink();
     gBlockExchange->mState = BLOCK_EXCHANGE_STATE_TRANSFER;
     gBlockExchange->mStep = 1;
     gBlockExchange->mData = data;

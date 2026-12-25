@@ -81,8 +81,8 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
 
     lead = (struct Unkov004_0216d678 *) data_027c0b64;
     dog = GetLeadDogObject(lead->mUnk_dc);
-    func_020bd064(&lead->mUnk_88, segment, &start);
-    func_020bd064(&lead->mUnk_88, segment + 1, &end);
+    GetChainPointPos(&lead->mUnk_88, segment, &start);
+    GetChainPointPos(&lead->mUnk_88, segment + 1, &end);
     VEC_Subtract(&end, &start, &dir);
     length = VEC_Mag(&dir);
     if (dog != NULL) {
@@ -157,14 +157,14 @@ struct Unkov004_0216d678 *CreateLead(NNSFndHeapHandle heap, void *model) {
     lead->mUnk_a8.x = 0;
     lead->mUnk_a8.y = 0x6000;
     lead->mUnk_a8.z = 0;
-    func_020bd108((struct PointChain *) lead->mUnk_88, heap, 9, 0x99a);
-    func_020bd080((struct PointChain *) lead->mUnk_88, &lead->mUnk_a8);
-    func_020bcfc0(lead->mUnk_88, 0, &lead->mUnk_a8);
+    InitPointChain((struct PointChain *) lead->mUnk_88, heap, 9, 0x99a);
+    PlacePointChain((struct PointChain *) lead->mUnk_88, &lead->mUnk_a8);
+    PinChainPoint(lead->mUnk_88, 0, &lead->mUnk_a8);
     dogEndPos.x = 0;
     dogEndPos.z = 0;
     dogEndPos.y = 0x5000;
-    func_020bcfc0(lead->mUnk_88, 8, &dogEndPos);
-    func_020bd010(lead->mUnk_88, 2);
+    PinChainPoint(lead->mUnk_88, 8, &dogEndPos);
+    SetChainAnchorMode(lead->mUnk_88, CHAIN_ANCHOR_BOTH);
     SetModelNodeCallback(
         &lead->mUnk_00,
         (s16) NNS_G3dGetResDictIdxByName(&lead->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, gLead01Name), SetLead01Mtx);

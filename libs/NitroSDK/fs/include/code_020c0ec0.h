@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_0206dc00.h"
 struct Unk020c1388Z;
-struct Unk02156ec0;
+struct BlockP2pWork;
 
 struct Unk020c1388Z {
     /* 0 */ u16 mUnk_00;
@@ -14,7 +14,7 @@ struct Unk020c1388Z {
 };
 
 extern u8 data_02140b9c[];
-extern struct Unk02156ec0 *data_02156ec0;
+extern struct BlockP2pWork *data_02156ec0;
 extern s64 data_02156ec4;
 extern s32 data_02156ecc[];
 
@@ -38,14 +38,14 @@ void func_020c19ac(void);
 s32 func_020c19f4(void);
 s32 func_020c1a70(void);
 void func_020c1b0c(s32 *a0, s32 a1);
-void func_020c1b28(struct Unk02156ec0 *a0);
+void func_020c1b28(struct BlockP2pWork *a0);
 void func_020c1b3c(void);
 
 #include "code_020be950.h"
 
 static inline s32 IsBlockP2pLinkError20_inline(void) {
     if (func_020c189c() == 5) {
-        switch (func_020bee8c()) {
+        switch (GetWirelessLinkError()) {
             case 0x14:
                 return 1;
         }

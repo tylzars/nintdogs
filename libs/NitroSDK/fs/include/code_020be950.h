@@ -2,32 +2,32 @@
 
 #include "types.h"
 #include "wireless_library_init_and_messaging.h"
-struct Unk0212c5b8;
+struct WirelessTurnPattern;
 
-struct Unk0212c5b8 {
-    /* 0 */ u8 mUnk_00[4];
+struct WirelessTurnPattern {
+    /* 0 */ u8 mIsParentTurn[4];
 };
 
-extern const struct Unk0212c5b8 data_0212c5b8[];
+extern const struct WirelessTurnPattern gWirelessTurnPatterns[];
 
-void func_020be950(WirelessMessage *a0);
-void func_020bec64(WirelessMessage *a0);
-void func_020bec94(WirelessMessage *a0);
-void func_020beccc(WirelessMessage *a0);
-void func_020becfc(void (*a0)());
-void func_020bed10(void (*a0)());
-void func_020bed24(void (*a0)());
-void func_020bed38(void *a0, u16 a1);
-void func_020bedd8(void *a0, u16 a1);
-s32 func_020bee78(void);
-s32 func_020bee8c(void);
-s32 func_020beea0(void);
-s32 func_020beeb4(void);
-s32 func_020bef14(void);
-s32 func_020bef20(void);
-void func_020bef34(void);
-s32 func_020bf090(void);
-s32 func_020bf148(void);
-s32 func_020bf1c4(void);
-void func_020bf254(void);
-void func_020bf3e0(s32 a0);
+void ReceiveWirelessPowerOnReply(WirelessMessage *result);
+void ReceiveWirelessEndReply(WirelessMessage *result);
+void ReceiveStopPowerOnReply(WirelessMessage *result);
+void ReceiveWirelessEnableReply(WirelessMessage *result);
+void SetWirelessScanCallback(void (*callback)());
+void SetWirelessEventCallback(void (*callback)());
+void SetWirelessReceiveCallback(void (*callback)());
+void SendWirelessChildData(void *data, u16 size);
+void SendWirelessParentData(void *data, u16 size);
+s32 IsWirelessListedParent(void);
+s32 GetWirelessLinkError(void);
+s32 HasWirelessLinkError(void);
+s32 IsWirelessLinkConnected(void);
+s32 GetWirelessLinkAid(void);
+s32 GetWirelessLinkState(void);
+void DisconnectWirelessLink(void);
+s32 StartWirelessAutoConnect(void);
+s32 StopWirelessLink(void);
+s32 StartWirelessLink(void);
+void UpdateWirelessLink(void);
+void DisconnectOrStopWirelessLink(s32 unused);

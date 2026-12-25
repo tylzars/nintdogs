@@ -274,7 +274,7 @@ BOOL ShouldAcceptRelayParent(void) {
     u8 *bssid;
 
     skipBssid = gRelayP2pWork->mSkipBssid;
-    bssid = func_020c081c()->mUnk_04;
+    bssid = GetWirelessScanResult()->mUnk_04;
     return memcmp(bssid, skipBssid, 6) != 0;
 }
 
@@ -501,7 +501,7 @@ void InitP2p(s32 *heap, ParentParameter *parentParam) {
     gP2pWork->mChannel = 0;
     gP2pWork->mAutoRole = 0;
     gP2pWork->mResetPending = 0;
-    func_020c0840();
+    ResetWirelessState();
 }
 
 void UpdateP2p(void) {
@@ -515,7 +515,7 @@ void UpdateP2p(void) {
     u8 buffer[4];
 
     request = gP2pWork->mResetPending;
-    if (request != 0 && request == 1 && func_020bfe50(ReceiveP2pResetReply, buffer) != 0) {
+    if (request != 0 && request == 1 && ResetWireless(ReceiveP2pResetReply, buffer) != 0) {
         gP2pWork->mState = P2P_STATE_BUSY;
     }
     gP2pWork->mResetPending = 0;
@@ -526,7 +526,7 @@ void UpdateP2p(void) {
     if (work->mState != P2P_STATE_PARENT) {
         return;
     }
-    if (func_020c07ec() != 0) {
+    if (GetWirelessChildMask() != 0) {
         return;
     }
     timerWork = gP2pWork;
@@ -562,10 +562,10 @@ BOOL StartP2pHardware(void) {
         work->mHasError = FALSE;
         gP2pWork->mErrorCode = 0;
         gP2pWork->mErrorApi = 0;
-        if (func_020c0720(2, buffer) == 0) {
+        if (InitWireless(2, buffer) == 0) {
             return FALSE;
         }
-        return func_020c05a4(ReceiveP2pEnableReply, buffer);
+        return EnableWireless(ReceiveP2pEnableReply, buffer);
     }
     return FALSE;
 }
@@ -577,7 +577,7 @@ BOOL StopP2pHardware(void) {
     work = gP2pWork;
     if (work->mState == P2P_STATE_HW_ON) {
         work->mState = P2P_STATE_BUSY;
-        if (func_020c04f0(ReceiveP2pShutdownPowerOnReply, buffer) == 0) {
+        if (PowerOnWireless(ReceiveP2pShutdownPowerOnReply, buffer) == 0) {
             return FALSE;
         }
         gP2pWork->mTargetState = P2P_STATE_HW_OFF;
@@ -597,7 +597,7 @@ BOOL StartP2pAsChild(void) {
     work->mAutoRole = 0;
     gP2pWork->mTargetState = P2P_STATE_CHILD;
     gP2pWork->mState = P2P_STATE_BUSY;
-    func_020c04f0(ReceiveP2pPowerOnReply, buffer);
+    PowerOnWireless(ReceiveP2pPowerOnReply, buffer);
     return TRUE;
 }
 
@@ -619,18 +619,18 @@ void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
         case P2P_STATE_HW_ON:
             break;
         case P2P_STATE_BUSY:
-            func_020bf8c0();
-            wmState = func_020c080c();
+            ReadWirelessStatusWrapper();
+            wmState = GetWirelessState();
             switch (wmState) {
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
+                case WIRELESS_STATE_IDLE:
+                case WIRELESS_STATE_PARENT:
+                case WIRELESS_STATE_MP_PARENT:
+                case WIRELESS_STATE_MP_PARENT_KS:
+                case WIRELESS_STATE_SCAN:
+                case WIRELESS_STATE_CHILD:
+                case WIRELESS_STATE_MP_CHILD:
+                case WIRELESS_STATE_MP_CHILD_KS:
+                case WIRELESS_STATE_DCF_CHILD:
                     gP2pWork->mState = P2P_STATE_BUSY;
                     gP2pWork->mTargetState = P2P_STATE_HW_ON;
                     resetWork = gP2pWork;
@@ -642,18 +642,18 @@ void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2) {
             break;
         case P2P_STATE_PARENT:
         case P2P_STATE_CHILD:
-            func_020bf8c0();
-            connectedState = func_020c080c();
+            ReadWirelessStatusWrapper();
+            connectedState = GetWirelessState();
             switch (connectedState) {
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
+                case WIRELESS_STATE_IDLE:
+                case WIRELESS_STATE_PARENT:
+                case WIRELESS_STATE_MP_PARENT:
+                case WIRELESS_STATE_MP_PARENT_KS:
+                case WIRELESS_STATE_SCAN:
+                case WIRELESS_STATE_CHILD:
+                case WIRELESS_STATE_MP_CHILD:
+                case WIRELESS_STATE_MP_CHILD_KS:
+                case WIRELESS_STATE_DCF_CHILD:
                     gP2pWork->mState = P2P_STATE_BUSY;
                     gP2pWork->mTargetState = P2P_STATE_HW_ON;
                     busyWork = gP2pWork;
@@ -671,7 +671,7 @@ s32 GetP2pState(void) {
 }
 
 s32 GetP2pAid(void) {
-    return func_020c07fc();
+    return GetWirelessAid();
 }
 
 BOOL IsP2pConnected(void) {
@@ -679,7 +679,7 @@ BOOL IsP2pConnected(void) {
 
     state = gP2pWork->mState;
     if (state == P2P_STATE_PARENT) {
-        if (func_020c07ec() != 0) {
+        if (GetWirelessChildMask() != 0) {
             return TRUE;
         }
     } else if (state == P2P_STATE_CHILD) {
@@ -699,7 +699,7 @@ s32 GetP2pErrorCode(void) {
 void SendP2pParentData(void *data, u16 size) {
     struct P2pWork *work;
 
-    if (size > func_020c0834()->mParentMaxSize) {
+    if (size > GetWirelessParentParam()->mParentMaxSize) {
         return;
     }
     work = gP2pWork;
@@ -715,7 +715,7 @@ void SendP2pParentData(void *data, u16 size) {
 void SendP2pChildData(void *data, u16 size) {
     struct P2pWork *work;
 
-    if (size > func_020c081c()->mUnk_4e) {
+    if (size > GetWirelessScanResult()->mChildMaxSize) {
         return;
     }
     work = gP2pWork;
@@ -745,7 +745,7 @@ void SetP2pGameFoundCallback(s32 (*callback)()) {
 }
 
 void ReceiveP2pEnableReply(WirelessMessage *reply) {
-    if (func_020c056c(reply) != 0) {
+    if (FinishWirelessEnable(reply) != 0) {
         gP2pWork->mState = P2P_STATE_HW_ON;
     }
 }
@@ -753,14 +753,14 @@ void ReceiveP2pEnableReply(WirelessMessage *reply) {
 void ReceiveP2pShutdownPowerOnReply(WirelessMessage *reply) {
     u8 buffer[4];
 
-    if (func_020c046c(reply) == 0) {
+    if (FinishWirelessPowerOn(reply) == 0) {
         return;
     }
-    func_020c02ac(ReceiveP2pEndReply, buffer);
+    ReleaseWireless(ReceiveP2pEndReply, buffer);
 }
 
 void ReceiveP2pEndReply(WirelessMessage *reply) {
-    if (func_020c0278(reply) != 0) {
+    if (FinishWirelessRelease(reply) != 0) {
         gP2pWork->mState = P2P_STATE_HW_OFF;
     }
 }
@@ -780,7 +780,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
     u8 buffer[2];
     u16 result;
 
-    if (func_020c046c(reply) == 0) {
+    if (FinishWirelessPowerOn(reply) == 0) {
         return;
     }
     target = gP2pWork->mTargetState;
@@ -788,7 +788,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
         default:
             return;
         case P2P_STATE_HW_ON:
-            func_020c0448(ReceiveP2pPowerOffReply, buffer);
+            PowerOffWireless(ReceiveP2pPowerOffReply, buffer);
             return;
         case P2P_STATE_PARENT:
             indResult = SetIndCallback((WirelessMessageCallback) NopP2pIndication);
@@ -836,13 +836,13 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
             if (childDone == 0) {
                 return;
             }
-            gP2pWork->mChannel = func_020bfba4(gP2pWork->mChannel);
-            func_020bf9a8(gP2pWork->mChannel);
+            gP2pWork->mChannel = GetWirelessNextChannel(gP2pWork->mChannel);
+            SetWirelessScanParam(gP2pWork->mChannel);
             if (gP2pWork->mAutoRole == 1) {
-                scanParam = func_020c0828();
-                scanParam->mMaxChannelTime = func_020bfb34();
+                scanParam = GetWirelessScanParam();
+                scanParam->mMaxChannelTime = PickWirelessShortScanPeriod();
             }
-            if (func_020c0088(ReceiveP2pScanReply, &result) != 0) {
+            if (StartWirelessScan(ReceiveP2pScanReply, &result) != 0) {
                 return;
             }
             SetP2pError(result, 0xa);

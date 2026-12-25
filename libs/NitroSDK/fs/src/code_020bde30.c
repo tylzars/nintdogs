@@ -9,174 +9,176 @@
 #include "code_020c089c.h"
 #include "hash_digest_and_scan_match.h"
 
-void func_020be920(WirelessMessage *a0) {
-    if (func_020c0410(a0) != 0) {
-        data_02155660->mUnk_20 = 1;
+void ReceiveWirelessPowerOffReply(WirelessMessage *result) {
+    if (FinishWirelessPowerOff(result) != 0) {
+        gWirelessLink->mState = WIRELESS_LINK_READY;
     }
 }
 
-void func_020be91c(void) {}
+void NopWirelessIndication(void) {}
 
-void func_020be6c4(WirelessMessage *a0) {
-    u8 b0[2];
+void ReceiveWirelessResetReply(WirelessMessage *result) {
+    u8 errorBuf[2];
 
-    if (func_020bfe18(a0) == 0) {
+    if (FinishWirelessReset(result) == 0) {
         return;
     }
-    if (data_02155660->mUnk_18 != 0) {
-        data_02155660->mUnk_18(a0);
+    if (gWirelessLink->mEventCallback != NULL) {
+        gWirelessLink->mEventCallback(result);
     }
-    switch (data_02155660->mUnk_24) {
-        case 1:
-            func_020c0448(func_020be920, b0);
+    switch (gWirelessLink->mNextState) {
+        case WIRELESS_LINK_READY:
+            PowerOffWireless(ReceiveWirelessPowerOffReply, errorBuf);
             return;
-        case 2:
+        case WIRELESS_LINK_PARENT:
             StartWirelessChannelMeasure_inline();
             return;
-        case 3:
+        case WIRELESS_LINK_CHILD:
             StartWirelessNextChannelScan_inline();
             return;
     }
 }
 
-void func_020be518(WirelessMessage *a0) {
-    u16 v1;
-    u16 v2;
-    u16 v3;
-    u16 b2[3];
+void ReceiveWirelessMeasureReply(WirelessMessage *result) {
+    u16 error;
+    u16 load;
+    u16 channel;
+    u16 errorBuf[3];
 
-    if (a0->mResultCode != 0) {
-        SetWirelessError_inline(a0->mResultCode, a0->mCommand);
+    if (result->mResultCode != 0) {
+        SetWirelessError_inline(result->mResultCode, result->mCommand);
         return;
     }
-    v2 = a0->mUnk_0a;
-    v3 = a0->mReplyState;
-    if (data_02155660->mUnk_3e > v2) {
-        data_02155660->mUnk_3e = v2;
-        data_02155660->mUnk_3c = v3;
+    load = result->mUnk_0a;
+    channel = result->mReplyState;
+    if (gWirelessLink->mBestChannelLoad > load) {
+        gWirelessLink->mBestChannelLoad = load;
+        gWirelessLink->mChannel = channel;
     }
-    v1 = func_020bdc54_inline(v3 + 1);
-    if (v1 == 0x16) {
-        func_020bfa14(data_02155660->mUnk_3c, data_02155660->mUnk_00);
-        if (data_02155660->mUnk_40 == 1) {
-            func_020c0834()->mBeaconPeriod = func_020bfb6c();
+    error = StartNextWirelessMeasure_inline(channel + 1);
+    if (error == 0x16) {
+        InitWirelessParentParam(gWirelessLink->mChannel, gWirelessLink->mParentParam);
+        if (gWirelessLink->mAutoConnect == TRUE) {
+            GetWirelessParentParam()->mBeaconPeriod = PickWirelessBeaconPeriod();
         }
-        func_020bfc20(func_020be4cc, b2);
+        SetWirelessParentParam(ReceiveWirelessParamReply, errorBuf);
         return;
     }
-    if (v1 == 2) {
+    if (error == 2) {
         return;
     }
-    SetWirelessError_inline(v1, 0x1e);
+    SetWirelessError_inline(error, WIRELESS_API_MEASURE_CHANNEL);
 }
 
-void func_020be4cc(WirelessMessage *a0) {
-    u8 b0[4];
+void ReceiveWirelessParamReply(WirelessMessage *result) {
+    u8 errorBuf[4];
 
-    if (func_020bfbe8(a0) == 0) {
+    if (FinishWirelessSetParentParam(result) == 0) {
         return;
     }
-    data_02155660->mUnk_70 = 0x384;
-    func_020c01fc(func_020be218, b0);
+    gWirelessLink->mTurnTimer = WIRELESS_PARENT_TURN_TIME;
+    StartWirelessParent(ReceiveWirelessParentEvent, errorBuf);
 }
 
-void func_020be218(WirelessMessage *a0) {
-    s32 v1;
-    s32 v2;
-    u16 b12;
+void ReceiveWirelessParentEvent(WirelessMessage *event) {
+    s32 isAllowedSsid;
+    s32 error;
+    u16 portError;
 
-    if (func_020c0178(a0) == 0) {
+    if (FinishWirelessStartParent(event) == 0) {
         return;
     }
-    switch (a0->mReplyState) {
-        case 0:
-            switch (data_02155660->mUnk_24) {
-                case 1:
+    switch (event->mReplyState) {
+        case WIRELESS_EVENT_PARENT_START:
+            switch (gWirelessLink->mNextState) {
+                case WIRELESS_LINK_READY:
                     RequestWirelessReset_inline();
                     return;
-                case 2:
-                    b12 = SetPortCallback(5, func_020bd758, 0);
-                    if (b12 != 0) {
+                case WIRELESS_LINK_PARENT:
+                    portError = SetPortCallback(WIRELESS_LINK_PORT, ReceiveWirelessPortEvent, NULL);
+                    if (portError != 0) {
                         return;
                     }
-                    func_020bfd2c(func_020bd8fc, data_02155660->mUnk_10, (u16) data_02155660->mUnk_0c,
-                                  data_02155660->mUnk_08, data_02155660->mUnk_04, 0, &b12);
+                    StartWirelessMp(ReceiveWirelessMpReply, gWirelessLink->mRecvBuffer, (u16) gWirelessLink->mRecvSize,
+                                    gWirelessLink->mSendBuffer, gWirelessLink->mSendSize, 0, &portError);
                     return;
-                case 3:
+                case WIRELESS_LINK_CHILD:
                     RequestWirelessReset_inline();
                     return;
             }
             return;
-        case 2:
+        case WIRELESS_EVENT_BEACON_SENT:
             return;
-        case 7:
-            if (data_02155660->mUnk_50 > 0) {
-                v1 = a0->mPeerBytes[0] == 3 && a0->mPeerBytes[1] == 6 && a0->mPeerBytes[2] == 0;
-                if (v1 == 0) {
-                    v2 = WM_Disconnect(0, a0->mUnk_10);
-                    if (v2 == 2) {
+        case WIRELESS_EVENT_CONNECTED:
+            if (gWirelessLink->mPlainPeerBlockTimer > 0) {
+                isAllowedSsid = event->mPeerBytes[0] == 3 && event->mPeerBytes[1] == 6 && event->mPeerBytes[2] == 0;
+                if (isAllowedSsid == 0) {
+                    error = WM_Disconnect(NULL, event->mUnk_10);
+                    if (error == WIRELESS_CALL_QUEUED) {
                         return;
                     }
-                    SetWirelessError_inline(v2, 0xd);
+                    SetWirelessError_inline(error, WIRELESS_API_DISCONNECT);
                     return;
                 }
             }
-            if (data_02155660->mUnk_18 != 0) {
-                data_02155660->mUnk_18(a0);
+            if (gWirelessLink->mEventCallback != NULL) {
+                gWirelessLink->mEventCallback(event);
             }
-            func_020c07c8(a0->mUnk_10);
+            AddWirelessChild(event->mUnk_10);
             return;
-        case 9:
-            if (data_02155660->mUnk_40 == 0) {
+        case WIRELESS_EVENT_DISCONNECTED:
+            if (gWirelessLink->mAutoConnect == FALSE) {
                 return;
             }
-            if (func_020c07ec() != 0) {
+            if (GetWirelessChildMask() != 0) {
                 return;
             }
-            SetWirelessError_inline(0x14, 8);
+            SetWirelessError_inline(0x14, WIRELESS_API_START_PARENT);
             return;
     }
 }
 
-void func_020bde30(WirelessMessage *a0) {
-    u8 b4[2];
-    u8 b6[2];
-    u8 b8[2];
-    u8 b18[14];
+void ReceiveWirelessScanReply(WirelessMessage *event) {
+    u8 errorBuf[2];
+    u8 listedError[2];
+    u8 plainError[2];
+    u8 ssidData[14];
 
-    if (func_020c0050(a0) == 0) {
+    if (FinishWirelessStartScan(event) == 0) {
         return;
     }
-    switch (data_02155660->mUnk_24) {
-        case 1:
+    switch (gWirelessLink->mNextState) {
+        case WIRELESS_LINK_READY:
             RequestWirelessReset_inline();
             return;
-        case 2:
-            func_020c002c(func_020bdc54, b4);
+        case WIRELESS_LINK_PARENT:
+            StopWirelessScan(ReceiveWirelessEndScanReply, errorBuf);
             return;
-        case 3:
-            switch (a0->mReplyState) {
-                case 5:
-                    if (IsScanGameInfoMatch(func_020c081c()) != 0 && data_02155660->mUnk_1c != 0) {
-                        data_02155660->mUnk_1c(func_020c081c());
+        case WIRELESS_LINK_CHILD:
+            switch (event->mReplyState) {
+                case WIRELESS_EVENT_PARENT_FOUND:
+                    if (IsScanGameInfoMatch(GetWirelessScanResult()) != 0 && gWirelessLink->mScanCallback != NULL) {
+                        gWirelessLink->mScanCallback(GetWirelessScanResult());
                     }
-                    if (FindScanGgid(0x400058, func_020c081c(), &data_02155660->mUnk_58, 5, b18) == 0) {
-                        data_02155660->mUnk_54 = 1;
-                        func_020c002c(func_020bdc54, b6);
-                    } else if (data_02155660->mUnk_50 <= 0 && func_020bf97c(0x400058) != 0 &&
-                               (func_020c081c()->mUnk_4b & 1) != 0) {
-                        data_02155660->mUnk_54 = 0;
-                        func_020c002c(func_020bdc54, b8);
+                    if (FindScanGgid(WIRELESS_LINK_GGID, GetWirelessScanResult(), &gWirelessLink->mConnectSsid, 5,
+                                     ssidData) == 0) {
+                        gWirelessLink->mIsListedParent = TRUE;
+                        StopWirelessScan(ReceiveWirelessEndScanReply, listedError);
+                    } else if (gWirelessLink->mPlainPeerBlockTimer <= 0 &&
+                               IsWirelessScanGgidMatch(WIRELESS_LINK_GGID) != 0 &&
+                               (GetWirelessScanResult()->mAttribute & WIRELESS_ATTRIBUTE_ENTRY) != 0) {
+                        gWirelessLink->mIsListedParent = FALSE;
+                        StopWirelessScan(ReceiveWirelessEndScanReply, plainError);
                     } else {
-                        if (func_020bde30_inline2() != 0) {
+                        if (TrySwitchToWirelessParent_inline() != 0) {
                             return;
                         }
                         StartWirelessNextChannelScan_inline();
                     }
-                    DC_InvalidateRange(func_020c081c(), 0xc0);
+                    DC_InvalidateRange(GetWirelessScanResult(), 0xc0);
                     return;
-                case 4:
-                    if (func_020bde30_inline2() != 0) {
+                case WIRELESS_EVENT_PARENT_NOT_FOUND:
+                    if (TrySwitchToWirelessParent_inline() != 0) {
                         return;
                     }
                     StartWirelessNextChannelScan_inline();

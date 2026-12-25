@@ -73,19 +73,19 @@ void SolveChainConstraints(struct PointChain *rope) {
 
     order = rope->mAnchorMode;
     switch (order) {
-        case 0:
-            func_020bc788(rope);
+        case CHAIN_ANCHOR_START:
+            ConstrainChainFromStart(rope);
             return;
-        case 1:
+        case CHAIN_ANCHOR_END:
             ConstrainChainFromEnd(rope);
             return;
-        case 2:
-            func_020bc788(rope);
+        case CHAIN_ANCHOR_BOTH:
+            ConstrainChainFromStart(rope);
             ConstrainChainFromEnd(rope);
             return;
-        case 3:
+        case CHAIN_ANCHOR_BOTH_END_FIRST:
             ConstrainChainFromEnd(rope);
-            func_020bc788(rope);
+            ConstrainChainFromStart(rope);
             return;
         default:
             return;

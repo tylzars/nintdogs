@@ -139,10 +139,10 @@ void SetSurechigaiTestState(s32 state) {
     gSurechigaiTestState = state;
     switch (state) {
         case SURECHIGAI_TEST_STATE_OFF:
-            func_020bf148();
+            StopWirelessLink();
             return;
         case SURECHIGAI_TEST_STATE_ON:
-            func_020bf1c4();
+            StartWirelessLink();
             return;
         case SURECHIGAI_TEST_STATE_CANCELED:
             func_020c19f4();
@@ -200,7 +200,7 @@ void UpdateSurechigaiTestExchange(void) {
             }
             break;
         case SURECHIGAI_TEST_STEP_RECEIVE:
-            if (func_020bee78() != 0) {
+            if (IsWirelessListedParent() != 0) {
                 if (recvDone != 0) {
                     gSurechigaiTestStep = SURECHIGAI_TEST_STEP_DONE;
                 }

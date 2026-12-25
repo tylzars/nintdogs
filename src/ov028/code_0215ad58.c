@@ -46,16 +46,16 @@ void ResetJoyTestWireless(void) {
         case JOY_TEST_WIRELESS_IDLE:
             break;
         case JOY_TEST_WIRELESS_BUSY:
-            func_020bf8c0();
-            switch (func_020c080c()) {
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
+            ReadWirelessStatusWrapper();
+            switch (GetWirelessState()) {
+                case WIRELESS_STATE_PARENT:
+                case WIRELESS_STATE_MP_PARENT:
+                case WIRELESS_STATE_MP_PARENT_KS:
+                case WIRELESS_STATE_SCAN:
+                case WIRELESS_STATE_CHILD:
+                case WIRELESS_STATE_MP_CHILD:
+                case WIRELESS_STATE_MP_CHILD_KS:
+                case WIRELESS_STATE_DCF_CHILD:
                     gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
                     gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
                     SetJoyTestResetPending();
@@ -63,16 +63,16 @@ void ResetJoyTestWireless(void) {
             }
             break;
         case JOY_TEST_WIRELESS_PARENT:
-            func_020bf8c0();
-            switch (func_020c080c()) {
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
-                case 9:
-                case 0xa:
-                case 0xb:
+            ReadWirelessStatusWrapper();
+            switch (GetWirelessState()) {
+                case WIRELESS_STATE_PARENT:
+                case WIRELESS_STATE_MP_PARENT:
+                case WIRELESS_STATE_MP_PARENT_KS:
+                case WIRELESS_STATE_SCAN:
+                case WIRELESS_STATE_CHILD:
+                case WIRELESS_STATE_MP_CHILD:
+                case WIRELESS_STATE_MP_CHILD_KS:
+                case WIRELESS_STATE_DCF_CHILD:
                     gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
                     gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
                     SetJoyTestResetPending();
@@ -87,11 +87,11 @@ s32 GetJoyTestWirelessState(void) {
 }
 
 s32 GetJoyTestAid(void) {
-    return func_020c07fc();
+    return GetWirelessAid();
 }
 
 BOOL IsJoyTestChildConnected(void) {
-    if (gJoyTestWireless->mState == JOY_TEST_WIRELESS_PARENT && func_020c07ec() != 0) {
+    if (gJoyTestWireless->mState == JOY_TEST_WIRELESS_PARENT && GetWirelessChildMask() != 0) {
         return TRUE;
     }
     return FALSE;
@@ -108,7 +108,7 @@ s32 GetJoyTestErrorCode(void) {
 void SendJoyTestData(void *data, u16 size) {
     struct JoyTestWireless *wireless;
 
-    if (size > func_020c0834()->mParentMaxSize) {
+    if (size > GetWirelessParentParam()->mParentMaxSize) {
         return;
     }
     wireless = gJoyTestWireless;
@@ -131,13 +131,13 @@ void SetJoyTestEventCallback(void (*callback)()) {
 }
 
 void ReceiveJoyTestInitializeReply(WirelessMessage *reply) {
-    if (func_020c02d0(reply) != 0) {
+    if (FinishWirelessInitAndPowerOn(reply) != 0) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_IDLE;
     }
 }
 
 void ReceiveJoyTestEndReply(WirelessMessage *reply) {
-    if (func_020c0278(reply) != 0) {
+    if (FinishWirelessRelease(reply) != 0) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_STOPPED;
     }
 }
@@ -145,7 +145,7 @@ void ReceiveJoyTestEndReply(WirelessMessage *reply) {
 void NopJoyTestIndCallback(void) {}
 
 void ReceiveJoyTestResetReply(WirelessMessage *reply) {
-    if (func_020bfe18(reply) == 0) {
+    if (FinishWirelessReset(reply) == 0) {
         return;
     }
     if (gJoyTestWireless->mEventCallback != NULL) {
@@ -180,8 +180,8 @@ void ReceiveJoyTestMeasureReply(WirelessMessage *reply) {
     }
     result = MeasureNextJoyTestChannel(channel + 1);
     if (result == 0x16) {
-        func_020bfa14(gJoyTestWireless->mBestChannel, gJoyTestWireless->mParentParam);
-        func_020bfc20(ReceiveJoyTestParamReply, status);
+        InitWirelessParentParam(gJoyTestWireless->mBestChannel, gJoyTestWireless->mParentParam);
+        SetWirelessParentParam(ReceiveJoyTestParamReply, status);
         return;
     }
     if (result == 2) {
@@ -193,16 +193,16 @@ void ReceiveJoyTestMeasureReply(WirelessMessage *reply) {
 void ReceiveJoyTestParamReply(WirelessMessage *reply) {
     u8 status[4];
 
-    if (func_020bfbe8(reply) == 0) {
+    if (FinishWirelessSetParentParam(reply) == 0) {
         return;
     }
-    func_020c01fc(ReceiveJoyTestParentReply, status);
+    StartWirelessParent(ReceiveJoyTestParentReply, status);
 }
 
 void ReceiveJoyTestParentReply(WirelessMessage *reply) {
     u16 result;
 
-    if (func_020c0178(reply) == 0) {
+    if (FinishWirelessStartParent(reply) == 0) {
         return;
     }
     switch (reply->mReplyState) {
@@ -216,9 +216,9 @@ void ReceiveJoyTestParentReply(WirelessMessage *reply) {
                     if (result != 0) {
                         return;
                     }
-                    func_020bfd2c(ReceiveJoyTestStartMpReply, gJoyTestWireless->mRecvBuffer,
-                                  (u16) gJoyTestWireless->mRecvBufferSize, gJoyTestWireless->mSendBuffer,
-                                  gJoyTestWireless->mSendBufferSize, 0, &result);
+                    StartWirelessMp(ReceiveJoyTestStartMpReply, gJoyTestWireless->mRecvBuffer,
+                                    (u16) gJoyTestWireless->mRecvBufferSize, gJoyTestWireless->mSendBuffer,
+                                    gJoyTestWireless->mSendBufferSize, 0, &result);
                     return;
             }
             return;
@@ -228,7 +228,7 @@ void ReceiveJoyTestParentReply(WirelessMessage *reply) {
             if (gJoyTestWireless->mEventCallback != NULL) {
                 gJoyTestWireless->mEventCallback(reply);
             }
-            func_020c07c8(reply->mUnk_10);
+            AddWirelessChild(reply->mUnk_10);
             return;
         case 9:
             return;
@@ -242,7 +242,7 @@ void ReceiveJoyTestStartMpReply(WirelessMessage *reply) {
     struct JoyTestWireless *startedWireless;
     void (*callback)();
 
-    if (func_020bfcc4(reply) == 0) {
+    if (FinishWirelessStartMp(reply) == 0) {
         return;
     }
     state = reply->mState;

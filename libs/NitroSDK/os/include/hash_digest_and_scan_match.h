@@ -2,6 +2,6 @@
 
 #include "types.h"
 
-struct Unk021556e0;
+struct WirelessScanResult;
 
-s32 IsScanGameInfoMatch(struct Unk021556e0 *a);
+s32 IsScanGameInfoMatch(struct WirelessScanResult *a);

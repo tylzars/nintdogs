@@ -67,7 +67,7 @@ static inline u16 MeasureNextJoyTestChannel(u16 channel) {
     s32 allowedMask;
     u16 status;
 
-    allowedMask = func_020bfa64();
+    allowedMask = GetWirelessAllowedChannels();
     if (allowedMask == 0x8000) {
         return 3;
     }
@@ -80,7 +80,7 @@ static inline u16 MeasureNextJoyTestChannel(u16 channel) {
             return 0x16;
         }
     }
-    func_020bfa74((void (*)()) ReceiveJoyTestMeasureReply, channel, &status);
+    StartWirelessMeasureChannel((void (*)()) ReceiveJoyTestMeasureReply, channel, &status);
     return status;
 }
 

@@ -82,7 +82,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         value = 0;
     }
     GetDogCollarPos(&collarPos, dog, value);
-    func_020bd04c(lead->mUnk_88, 8, &collarPos);
+    SetChainPointPos(lead->mUnk_88, 8, &collarPos);
     if (lead->mUnk_a4 == TRUE) {
         Vec3 holdPlanePoint = {0, 0, 0x1000};
         Vec3 holdPlaneNormal = {0, 0, 0x1000};
@@ -187,7 +187,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         Vec3 freeEnd;
 
         AddScaledVec3(0x1000, &lead->mUnk_cc, &lead->mUnk_a8, &freeEnd);
-        func_020bd04c(lead->mUnk_88, 0, &freeEnd);
+        SetChainPointPos(lead->mUnk_88, 0, &freeEnd);
     }
     if (dog != NULL) {
         Vec3 sideShift;
@@ -230,7 +230,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         }
         for (i = 0; i < 8; i++) {
             SetVec3_inline(&push, 0, 0, 0);
-            func_020bd064(lead->mUnk_88, i, &chainPoint);
+            GetChainPointPos(lead->mUnk_88, i, &chainPoint);
             for (j = 0; j < 4; j++) {
                 VEC_Subtract(&chainPoint, &bodyPoints[j], &apart);
                 if (apart.y < 0) {
@@ -246,16 +246,16 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
                 }
             }
             ScaleRopeVec_inline(&push, 0x200);
-            func_020bd018((struct PointChain *) lead->mUnk_88, i, &push);
+            SetChainPointVelocity((struct PointChain *) lead->mUnk_88, i, &push);
         }
         if (lead->mUnk_e0 == FALSE && IsLeadTouchEnabled() != 0) {
             PullDogByLead(dog);
         }
     }
-    func_020bcf5c((struct PointChain *) lead->mUnk_88);
-    func_020bccdc((struct PointChain *) lead->mUnk_88, 0xfd7, 0x7b);
-    func_020bcbb4((struct PointChain *) lead->mUnk_88, 0x19a, 0xccd);
+    StoreChainPrevPositions((struct PointChain *) lead->mUnk_88);
+    MovePointChain((struct PointChain *) lead->mUnk_88, 0xfd7, 0x7b);
+    CollideChainFloor((struct PointChain *) lead->mUnk_88, 0x19a, 0xccd);
     SolveChainConstraints((struct PointChain *) lead->mUnk_88);
-    func_020bcdf0((struct PointChain *) lead->mUnk_88, 0xcd);
+    AddChainMoveToVelocity((struct PointChain *) lead->mUnk_88, 0xcd);
     UpdateModelAnims(lead);
 }
