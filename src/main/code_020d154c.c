@@ -117,7 +117,7 @@ void func_020d218c(void) {
     }
 }
 
-void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
+void func_020d1db0(struct SaveArea *a0, s32 a1) {
     s32 v1;
     void *v2;
     struct Unk020d1cdcZ *v30;
@@ -153,8 +153,8 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     struct RTCTime b28;
     OwnerInfo b40;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_10[0] + v1 * a1;
+    v1 = a0->mEntrySize;
+    v2 = a0->mBuffers[0] + v1 * a1;
     b0 = 0;
     MIi_CpuClear16(b0, v2, v1);
     v30 = v2 + v1 - 8;
@@ -270,13 +270,13 @@ void func_020d1db0(struct Unk020d154c *a0, s32 a1) {
     }
 }
 
-void func_020d1cdc(struct Unk020d154c *a0, s32 a1, s32 a2) {
+void func_020d1cdc(struct SaveArea *a0, s32 a1, s32 a2) {
     s32 v1;
     u8 *v2;
     struct Unk020d1cdcZ *v3;
 
-    v1 = a0->mUnk_04;
-    v2 = a0->mUnk_10[0] + v1 * a1;
+    v1 = a0->mEntrySize;
+    v2 = a0->mBuffers[0] + v1 * a1;
     v3 = (struct Unk020d1cdcZ *) (v2 + v1) - 1;
     if ((v3->mUnk_06 & 1) == 0) {
         return;
@@ -303,7 +303,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
     struct RTCTime *v7;
     struct RTCDate *v8;
     s64 v9;
-    struct Unk020d154c *v10;
+    struct SaveArea *v10;
     OwnerInfo b12;
 
     v1 = a1;
@@ -328,7 +328,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
         v5->mUnk_6ae = v5->mUnk_6ae | 1;
     }
     v10 = func_020d28d8(a0, v1);
-    if (!v10->mUnk_10[0]) {
+    if (!v10->mBuffers[0]) {
         return;
     }
     func_020d1cdc(v10, v2, v3);
@@ -397,12 +397,12 @@ void func_020d19f0(s32 a0) {
     }
 }
 
-void func_020d19c4(struct Unk020d154c *a0, s32 a1, s32 a2) {
+void func_020d19c4(struct SaveArea *a0, s32 a1, s32 a2) {
     func_020d1db0(a0, a1);
     func_020d1cdc(a0, a1, a2);
 }
 
-s32 func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
+s32 func_020d18ac(struct SaveArea *a0, s32 a1, s32 a2) {
     void *v3;
     void *v5;
     s32 v1;
@@ -410,14 +410,14 @@ s32 func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
     s32 v2;
     enum { func_020d18ac_enum } v6;
 
-    v1 = a0->mUnk_04;
+    v1 = a0->mEntrySize;
     v2 = v1 * a1;
-    v3 = a0->mUnk_10[0] + v2;
-    v5 = a0->mUnk_10[1] + v2;
+    v3 = a0->mBuffers[0] + v2;
+    v5 = a0->mBuffers[1] + v2;
     v4 = v3 + v1 - 8;
     v6 = func_020d18ac_enum;
     if (a2 != 0) {
-        func_020d18ac_inline(a0->mUnk_08 + v2, v3, v5, v1, a2);
+        func_020d18ac_inline(a0->mCardOffset + v2, v3, v5, v1, a2);
         return v6;
     }
     if ((v4->mUnk_06 & 2) == 0) {
@@ -426,11 +426,11 @@ s32 func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2) {
     v4->mUnk_06 &= ~2;
     v4->mUnk_06 = 0;
     MIi_CpuCopy16(v3, v5, v1);
-    func_020d18ac_inline(a0->mUnk_08 + v2, v3, v5, v1, a2);
+    func_020d18ac_inline(a0->mCardOffset + v2, v3, v5, v1, a2);
     return 1;
 }
 
-s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
+s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3) {
     const struct Unk020d17a8Y *v1;
     s32 v2;
     s32 v3;
@@ -445,15 +445,15 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     CARD_LockBackup(data_02159e34);
     a0->mUnk_00 = a2;
     a0->mUnk_02 = v1->mUnk_08;
-    a0->mUnk_04 = v1->mUnk_04;
-    a0->mUnk_08 = a3;
+    a0->mEntrySize = v1->mUnk_04;
+    a0->mCardOffset = a3;
     a0->mUnk_0c = a1;
-    a0->mUnk_10[0] = v4;
-    a0->mUnk_10[1] = v4 + v2;
-    func_020659e4(a3, a0->mUnk_10[0], v2, 0, 0, 1);
+    a0->mBuffers[0] = v4;
+    a0->mBuffers[1] = v4 + v2;
+    func_020659e4(a3, a0->mBuffers[0], v2, 0, 0, 1);
     CARD_WaitBackupAsync();
     v7 = CARD_GetResultCode();
-    func_020659e4(a3 + 0x20000, a0->mUnk_10[1], v2, 0, 0, 1);
+    func_020659e4(a3 + 0x20000, a0->mBuffers[1], v2, 0, 0, 1);
     CARD_WaitBackupAsync();
     v8 = CARD_GetResultCode();
     if (v7 != 0 || v8 != 0) {
@@ -463,7 +463,7 @@ s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3) {
     return v3;
 }
 
-s32 func_020d154c(struct Unk020d154c *a0) {
+s32 func_020d154c(struct SaveArea *a0) {
     s32 v3;
     struct Unk020d1cdcZ *v21;
     struct Unk020d1cdcZ *v30;
@@ -479,13 +479,13 @@ s32 func_020d154c(struct Unk020d154c *a0) {
     struct Unk020d1cdcZ *v20;
 
     v3 = 0;
-    v4 = a0->mUnk_04;
+    v4 = a0->mEntrySize;
     for (v1 = 0; v1 < (u32) a0->mUnk_02; v1++) {
         v14 = 0;
         v16 = 0;
-        v15 = a0->mUnk_04 * v1;
-        v17 = a0->mUnk_10[0] + v15;
-        v19 = a0->mUnk_10[1] + v15;
+        v15 = a0->mEntrySize * v1;
+        v17 = a0->mBuffers[0] + v15;
+        v19 = a0->mBuffers[1] + v15;
         v20 = (struct Unk020d1cdcZ *) (v17 + v4);
         v23 = 0;
         v22 = 0;

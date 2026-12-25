@@ -40,13 +40,13 @@
 #include "main/code_02103658.h"
 #include "screen_data_unpack.h"
 
-static inline struct Unk020a4f9c *func_020a5334_inline(struct Console *a0) {
-    return (struct Unk020a4f9c *) a0->mSceneWork;
+static inline struct FriendListScene *func_020a5334_inline(struct Console *a0) {
+    return (struct FriendListScene *) a0->mSceneWork;
 }
 
 void func_020a5334(s32 a0, s32 a1) {
     struct Unk02085ce8 *v2 = data_02159eb4->mLayers[2].mLabelLayout;
-    struct Unk020cf000 *v3 = func_020cd9cc((s16) func_020a5334_inline(data_02159eb4)->mUnk_8c[a1]);
+    struct Unk020cf000 *v3 = func_020cd9cc((s16) func_020a5334_inline(data_02159eb4)->mFriendIndices[a1]);
     s32 v4 = v3->mUnk_5c;
     u16 b24[19] = {0};
     u16 b16[4] = {0};

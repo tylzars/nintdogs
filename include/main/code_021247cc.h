@@ -4,33 +4,33 @@
 
 struct Unk0207d42cB;
 struct ItemObject;
-struct Unk021247cc;
+struct BestRecordsSceneView;
 struct Unk021247ccB;
-struct Unk02131aa0;
+struct RankCellIds;
 
 struct Unk021247ccB {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
 };
 
-struct Unk021247cc {
-    /* 00 */ s32 mUnk_00;
+struct BestRecordsSceneView {
+    /* 00 */ s32 mState;
     /* 04 */ u8 pad_04[0x8];
-    /* 0c */ s16 mUnk_0c;
+    /* 0c */ s16 mKind;
     /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ struct Unk021247ccB mUnk_10[15];
+    /* 10 */ struct Unk021247ccB mButtonShifts[15];
     /* 88 */ u8 pad_88[0x4];
-    /* 8c */ s32 mUnk_8c[1];
+    /* 8c */ BOOL mRowHasRecord[1];
 };
 
-struct Unk02131aa0 {
-    /* 0 */ u8 mUnk_00[3];
+struct RankCellIds {
+    /* 0 */ u8 mIds[3];
 };
 
-extern const struct Unk02131aa0 data_02131aa0[];
-extern const s32 data_02131acc[3];
+extern const struct RankCellIds gBestRecordsRankCellIds[];
+extern const s32 gWalkItemRadii[3];
 
-void func_021247cc(void *a0);
-void func_021248fc(struct Unk021247cc *a0);
-void func_021249c8(struct ItemObject *a0);
-void func_02124a00(struct ItemObject *a0);
+void UpdateBestRecordsCells(void *work);
+void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene);
+void MarkWalkItemReached(struct ItemObject *item);
+void UpdateWalkItemState(struct ItemObject *item);

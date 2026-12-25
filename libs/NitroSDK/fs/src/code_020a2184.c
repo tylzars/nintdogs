@@ -73,33 +73,33 @@ void func_020a21bc(struct Unk020a2428 *a0) {
     b5 = 0;
     b6 = 1;
     for (i = 0; i < 5; i++) {
-        if (a0->mUnk_24[i].mUnk_04 == 0) {
-            a0->mUnk_24[i].mUnk_00 -= 0x10;
+        if (a0->mRowSlides[i].mIsDone == 0) {
+            a0->mRowSlides[i].mOffsetX -= 0x10;
             if (i % 2 == 0) {
-                v2 = -a0->mUnk_24[i].mUnk_00;
+                v2 = -a0->mRowSlides[i].mOffsetX;
                 if (v2 < -0x80) {
                     v2 = -0x80;
                 } else if (v2 > 0x80) {
                     v2 = 0x80;
                 }
-                func_02102df4(2, a0->mUnk_4c[i / 2].mUnk_00, v2, b0);
-                func_02102df4(2, a0->mUnk_4c[i / 2].mUnk_02, v2, b1);
-                func_02102df4(2, a0->mUnk_4c[i / 2].mUnk_04, v2, b2);
+                func_02102df4(2, a0->mHomeDogCells[i / 2].mButtonCellId, v2, b0);
+                func_02102df4(2, a0->mHomeDogCells[i / 2].mIconCellId, v2, b1);
+                func_02102df4(2, a0->mHomeDogCells[i / 2].mNameCellId, v2, b2);
             }
-            v3 = a0->mUnk_24[i].mUnk_00;
+            v3 = a0->mRowSlides[i].mOffsetX;
             if (v3 < -0x80) {
                 v3 = -0x80;
             } else if (v3 > 0x80) {
                 v3 = 0x80;
             }
-            func_02102df4(2, a0->mUnk_64[i].mUnk_00, v3, b3);
-            func_02102df4(2, a0->mUnk_64[i].mUnk_02, v3, b4);
-            func_02102df4(2, a0->mUnk_64[i].mUnk_04, v3, b5);
-            if (a0->mUnk_24[i].mUnk_00 == 0) {
-                a0->mUnk_24[i].mUnk_04 = b6;
+            func_02102df4(2, a0->mHotelDogCells[i].mButtonCellId, v3, b3);
+            func_02102df4(2, a0->mHotelDogCells[i].mIconCellId, v3, b4);
+            func_02102df4(2, a0->mHotelDogCells[i].mNameCellId, v3, b5);
+            if (a0->mRowSlides[i].mOffsetX == 0) {
+                a0->mRowSlides[i].mIsDone = b6;
             }
         }
-        v1 &= a0->mUnk_24[i].mUnk_04;
+        v1 &= a0->mRowSlides[i].mIsDone;
     }
     if (v1 == 0) {
         return;

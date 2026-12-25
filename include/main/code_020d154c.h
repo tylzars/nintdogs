@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020d154c;
+struct SaveArea;
 struct Unk020d17a8Y;
 struct Unk020d1cdcZ;
 struct Unk020d21e4;
@@ -22,15 +22,15 @@ struct Unk020d1cdcZ {
 
 extern const struct Unk020d17a8Y data_02130e50[];
 
-s32 func_020d154c(struct Unk020d154c *a0);
-s32 func_020d17a8(struct Unk020d154c *a0, s32 *a1, s32 a2, s32 a3);
-s32 func_020d18ac(struct Unk020d154c *a0, s32 a1, s32 a2);
-void func_020d19c4(struct Unk020d154c *a0, s32 a1, s32 a2);
+s32 func_020d154c(struct SaveArea *a0);
+s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3);
+s32 func_020d18ac(struct SaveArea *a0, s32 a1, s32 a2);
+void func_020d19c4(struct SaveArea *a0, s32 a1, s32 a2);
 void func_020d19f0(s32 a0);
 void func_020d1b24(s32 a0);
 void func_020d1b74(s32 a0);
 void func_020d1bc4(s32 a0, s32 a1, s32 a2);
 void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3);
-void func_020d1cdc(struct Unk020d154c *a0, s32 a1, s32 a2);
-void func_020d1db0(struct Unk020d154c *a0, s32 a1);
+void func_020d1cdc(struct SaveArea *a0, s32 a1, s32 a2);
+void func_020d1db0(struct SaveArea *a0, s32 a1);
 void func_020d218c(void);

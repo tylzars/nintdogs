@@ -202,93 +202,93 @@ void func_020cfa30(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a
 }
 
 void func_020cf9d8(void *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(v2->mUnk_04, a0, 0x13c);
 }
 
 void func_020cf980(void *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(v2->mUnk_04, a0, 0x13c);
 }
 
 void func_020cf924(void *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(a0, v2->mUnk_04, 0x13c);
     v2->mUnk_186 |= 1;
 }
 
 void func_020cf8c8(struct Unk020d5e78B *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(a0, v2->mUnk_04, 0x13c);
     v2->mUnk_186 |= 1;
 }
 
 void func_020cf870(void *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(v2->mUnk_140, a0, 0x40);
 }
 
 void func_020cf818(void *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(v2->mUnk_140, a0, 0x40);
 }
 
 void func_020cf7bc(void *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(a0, v2->mUnk_140, 0x40);
     v2->mUnk_186 |= 1;
 }
 
 void func_020cf760(struct Unk020d5e78C *a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
     u8 *v3;
     struct Unk020cf9d8 *v2;
 
     v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mUnk_10[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mUnk_04 * (u16) a2);
+    v3 = v1->mBuffers[0];
+    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
     MIi_CpuCopy16(a0, v2->mUnk_140, 0x40);
     v2->mUnk_186 |= 1;
 }

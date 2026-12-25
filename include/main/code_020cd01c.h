@@ -101,29 +101,29 @@ struct Unk02159e38B {
     /* 000a */ u8 pad_0a[0x2];
     /* 000c */ struct Unk020d25acZ mUnk_0c[0x100];
     union {
-        /* 140c */ struct Unk020d154c mUnk_140c;
+        /* 140c */ struct SaveArea mUnk_140c;
         struct {
             /* 140c */ u8 pad_140c[0x10];
             /* 141c */ struct Unk020ce118 *mUnk_141c;
         };
     };
     union {
-        /* 1424 */ struct Unk020d154c mUnk_1424;
+        /* 1424 */ struct SaveArea mUnk_1424;
         struct {
             /* 1424 */ u8 pad_1424[0x10];
             /* 1434 */ struct Unk020cd974 *mUnk_1434;
         };
     };
-    /* 143c */ struct Unk020d154c mUnk_143c[6];
+    /* 143c */ struct SaveArea mUnk_143c[6];
     union {
-        /* 14cc */ struct Unk020d154c mUnk_14cc;
+        /* 14cc */ struct SaveArea mUnk_14cc;
         struct {
             /* 14cc */ u8 pad_14cc[0x10];
             /* 14dc */ struct Unk020ce0a8 *mUnk_14dc;
         };
     };
-    /* 14e4 */ struct Unk020d154c mUnk_14e4[5];
-    /* 155c */ struct Unk020d154c mUnk_155c[4];
+    /* 14e4 */ struct SaveArea mUnk_14e4[5];
+    /* 155c */ struct SaveArea mUnk_155c[4];
 };
 
 extern const s32 data_02130de0[];

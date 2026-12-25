@@ -13,21 +13,21 @@ void func_020a2420(void) {}
 void func_020a237c(struct Unk020a2428 *a0) {
     s32 v1;
 
-    func_02102080(0x14, a0->mUnk_1c18, a0->mUnk_1c1a);
-    v1 = a0->mUnk_1cf4;
+    func_02102080(0x14, a0->mTouchX, a0->mTouchY);
+    v1 = a0->mHotelAction;
     switch (v1) {
-        case 0:
-            a0->mUnk_14 = 0x2526;
+        case HOTEL_ACTION_SWAP:
+            a0->mMessageId = 0x2526;
             break;
-        case 1:
-            a0->mUnk_14 = 0x2526;
+        case HOTEL_ACTION_BOARD:
+            a0->mMessageId = 0x2526;
             break;
-        case 2:
-            a0->mUnk_14 = 0x2530;
+        case HOTEL_ACTION_PICK_UP:
+            a0->mMessageId = 0x2530;
             break;
-        case 3:
-            a0->mUnk_14 = 0x2544;
+        case HOTEL_ACTION_ERASE:
+            a0->mMessageId = 0x2544;
             break;
     }
-    func_020d2c64(8, a0->mUnk_14, 0, 0, 1);
+    func_020d2c64(8, a0->mMessageId, 0, 0, 1);
 }

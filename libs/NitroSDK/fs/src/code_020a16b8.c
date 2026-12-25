@@ -177,7 +177,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
                             func_020d2c64(8, 0x2520, 0, 0, 0);
                         }
                         func_02102c14(2, 4, 1);
-                        *v2 = 0;
+                        *v2 = HOTEL_ACTION_SWAP;
                         break;
                     case 1:
                         if (func_020d04f8() <= 1) {
@@ -188,7 +188,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
                             func_020d2c64(8, 0x251f, 0, 0, 0);
                         }
                         func_02102c14(2, 5, 1);
-                        *v2 = 1;
+                        *v2 = HOTEL_ACTION_BOARD;
                         break;
                     case 2:
                         if (func_020cdf80() == 0) {
@@ -199,7 +199,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
                             func_020d2c64(8, 0x2521, 0, 0, 0);
                         }
                         func_02102c14(2, 6, 1);
-                        *v2 = 2;
+                        *v2 = HOTEL_ACTION_PICK_UP;
                         break;
                     case 3:
                         if (func_020d04f8() <= 1 && func_020cdf80() == 0) {
@@ -207,7 +207,7 @@ void func_020a1a3c(struct Unk020a1a3c *a0) {
                             func_020d2c64(8, 0x2522, 0, 0, 0);
                         }
                         func_02102c14(2, 7, 1);
-                        *v2 = 3;
+                        *v2 = HOTEL_ACTION_ERASE;
                         break;
                 }
             }

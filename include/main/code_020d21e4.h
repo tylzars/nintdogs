@@ -5,7 +5,7 @@
 
 struct Unk0207d42cB;
 struct Unk0209d90cW;
-struct Unk020d154c;
+struct SaveArea;
 struct Unk020d21e4;
 struct Unk020d2394Y;
 struct Unk020cf098;
@@ -36,9 +36,9 @@ struct Unk020d21e4 {
 };
 
 struct Unk020cdee8 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u8 mUnk_02;
-    /* 03 */ u8 mUnk_03;
+    /* 00 */ u16 mBreed;
+    /* 02 */ u8 mVariant;
+    /* 03 */ u8 mMarkKind;
     /* 04 */ u16 mUnk_04[8];
 };
 
@@ -81,9 +81,9 @@ void func_020d21e4(struct Unk020d21e4 *a0);
 void func_020d2394(struct Unk020cf098 *a0, s32 *a1, s32 a2);
 s32 func_020d25ac(s32 a0);
 void func_020d28b0(s32 a0, void *a1, s32 a2, void (*a3)(void *), void *a4);
-struct Unk020d154c *func_020d28d8(s32 a0, s32 a1);
-void *func_020d29d4(struct Unk020d154c *a0, s32 a1);
-void *func_020d29e4(struct Unk020d154c *a0, s32 a1);
+struct SaveArea *func_020d28d8(s32 a0, s32 a1);
+void *func_020d29d4(struct SaveArea *a0, s32 a1);
+void *func_020d29e4(struct SaveArea *a0, s32 a1);
 void func_020d29f4(s32 *a0, s32 a1, s32 a2);
 void func_020d2aa8(void);
 void func_020d2afc(s32 a0);

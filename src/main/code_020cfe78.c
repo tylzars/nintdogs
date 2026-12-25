@@ -48,19 +48,19 @@ void func_020d08ac(void) {
 }
 
 void func_020d087c(s32 a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
 
     v1 = func_020d28d8(a0, a1);
-    if (v1->mUnk_10[0] != 0) {
+    if (v1->mBuffers[0] != 0) {
         func_020d19c4(v1, a2, 1);
     }
 }
 
 void func_020d084c(s32 a0, s32 a1, s32 a2) {
-    struct Unk020d154c *v1;
+    struct SaveArea *v1;
 
     v1 = func_020d28d8(a0, a1);
-    if (v1->mUnk_10[0] != 0) {
+    if (v1->mBuffers[0] != 0) {
         func_020d19c4(v1, a2, 0);
     }
 }
@@ -171,7 +171,7 @@ s32 func_020d04f8(void) {
 
     v1 = 0;
     for (v3 = 0; v3 < 3; v3++) {
-        v4 = data_02159e38->mUnk_143c[v3].mUnk_10[0];
+        v4 = data_02159e38->mUnk_143c[v3].mBuffers[0];
         if (v4->mUnk_04.mUnk_00 != 0xffff) {
             v1 = (s16) (v1 + 1);
         }
@@ -182,21 +182,21 @@ s32 func_020d04f8(void) {
 void func_020d04c0(void *a0, s32 a1) {
     struct Unk020d049cZ *v1;
 
-    v1 = data_02159e38->mUnk_143c[(s16) a1].mUnk_10[0];
+    v1 = data_02159e38->mUnk_143c[(s16) a1].mBuffers[0];
     MIi_CpuCopy16(&v1->mUnk_04, a0, 0x85c);
 }
 
 struct Unk020cf098 *func_020d049c(s32 a0) {
     struct Unk020d049cZ *v1;
 
-    v1 = data_02159e38->mUnk_143c[(s16) a0].mUnk_10[0];
+    v1 = data_02159e38->mUnk_143c[(s16) a0].mBuffers[0];
     return &v1->mUnk_04;
 }
 
 void func_020d0454(void *a0, s32 a1) {
     struct Unk020d049cZ *v1;
 
-    v1 = data_02159e38->mUnk_143c[(s16) a1].mUnk_10[0];
+    v1 = data_02159e38->mUnk_143c[(s16) a1].mBuffers[0];
     MIi_CpuCopy16(a0, &v1->mUnk_04, 0x85c);
     v1->mUnk_8fe = v1->mUnk_8fe | 1;
 }
@@ -205,7 +205,7 @@ void func_020d03ec(s32 a0) {
     struct Unk020d049cZ *v1;
     volatile u16 b0;
 
-    v1 = data_02159e38->mUnk_143c[(s16) a0].mUnk_10[0];
+    v1 = data_02159e38->mUnk_143c[(s16) a0].mBuffers[0];
     b0 = 0;
     MIi_CpuClear16(b0, &v1->mUnk_04, 0x85c);
     v1->mUnk_04.mUnk_00 = 0xffff;
@@ -219,7 +219,7 @@ void func_020d03b4(s32 a0) {
     struct Unk020d049cZ *v2;
     enum func_020d03b4_inline_enum v3;
     v1 = 0;
-    v2 = data_02159e38->mUnk_143c[(s16) a0].mUnk_10[0];
+    v2 = data_02159e38->mUnk_143c[(s16) a0].mBuffers[0];
     v3 = (enum func_020d03b4_inline_enum)(-1);
     v2->mUnk_04.mUnk_06 = v3;
     v2->mUnk_8fe = v2->mUnk_8fe | 1;
@@ -244,7 +244,7 @@ void func_020d0304(struct Unk020cf098 *a0, s32 a1) {
     struct Unk020d0304 *v3;
     u32 v6;
 
-    v1 = data_02159e38->mUnk_143c[(s16) a1].mUnk_10[0];
+    v1 = data_02159e38->mUnk_143c[(s16) a1].mBuffers[0];
     v2 = &v1->mUnk_04;
     MIi_CpuCopy16(a0, v2, 0x85c);
     v3 = &v2->mUnk_640B;
@@ -290,7 +290,7 @@ s32 func_020d0248(void) {
 
     v3 = -1;
     for (v2 = 0; v2 < 3; v2++) {
-        v1 = data_02159e38->mUnk_143c[v2].mUnk_10[0];
+        v1 = data_02159e38->mUnk_143c[v2].mBuffers[0];
         if (v1->mUnk_04.mUnk_00 == 0xffff) {
             v3 = v2;
             break;
@@ -306,7 +306,7 @@ s32 func_020d01f8(void) {
 
     v3 = 0;
     for (v2 = 0; v2 < 3; v2++) {
-        v1 = data_02159e38->mUnk_143c[v2].mUnk_10[0];
+        v1 = data_02159e38->mUnk_143c[v2].mBuffers[0];
         if (v1->mUnk_04.mUnk_00 != 0xffff) {
             v3 = 1;
             break;

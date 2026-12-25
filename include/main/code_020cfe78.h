@@ -10,7 +10,7 @@ struct Unk020cf098;
 struct Unk020cfe48;
 struct Unk020d049cZ;
 struct Unk020d0668;
-struct Unk020d154c;
+struct SaveArea;
 
 struct Unk020d049cZ {
     /* 000 */ s32 pad_00[1];

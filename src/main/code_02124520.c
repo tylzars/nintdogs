@@ -37,70 +37,70 @@
 struct SceneHandlers data_0214bcbc = {0,
                                       'c@@@',
                                       'OpRe',
-                                      func_02124520,
-                                      func_02123cf8,
-                                      func_02123cf4,
-                                      func_0212375c,
-                                      func_021235a0,
-                                      (s32(*)()) func_0212359c,
-                                      func_02123598,
-                                      func_0212358c,
-                                      func_02123588,
-                                      func_0212356c};
+                                      InitBestRecordsScene,
+                                      NopUpdateBestRecordsScene,
+                                      NopSetupBestRecordsSceneMain,
+                                      UpdateBestRecordsSceneMain,
+                                      BestRecordsSceneBeforeTransfer,
+                                      (s32(*)()) NopBestRecordsSceneAfterTransfer,
+                                      NopSetupBestRecordsSceneEnter,
+                                      UpdateBestRecordsSceneEnter,
+                                      NopSetupBestRecordsSceneLeave,
+                                      UpdateBestRecordsSceneLeave};
 
-void func_02124520(struct Unk0212375c *a0) {
-    s32 v1;
-    NNSG2dBinaryFileHeader *v5;
-    void *v6;
-    void *v7;
-    struct Unk02085ce8 *v8;
-    NNSG2dBinaryFileHeader *v9;
+void InitBestRecordsScene(struct BestRecordsScene *scene) {
+    s32 i;
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    void *nceData;
+    struct Unk02085ce8 *labelLayout;
+    NNSG2dBinaryFileHeader *palette;
 
-    a0->mUnk_08 = 0;
-    a0->mUnk_00 = 0;
-    a0->mUnk_04 = a0->mUnk_00;
-    for (v1 = 0; v1 < 3; v1++) {
-        a0->mUnk_10[v1].mUnk_00 = data_02131aac[v1];
-        a0->mUnk_10[v1].mUnk_04 = 0;
+    scene->mUnk_08 = 0;
+    scene->mState = BEST_RECORDS_STATE_ENTER;
+    scene->mNextState = scene->mState;
+    for (i = 0; i < 3; i++) {
+        scene->mButtonShifts[i].mX = gBestRecordsButtonHiddenX[i];
+        scene->mButtonShifts[i].mY = 0;
     }
-    a0->mUnk_34 = 0x64000;
-    a0->mUnk_38 = 0;
-    a0->mUnk_3c = 0;
-    for (v1 = 0; v1 < 4; v1++) {
-        a0->mUnk_8c[v1] = 0;
+    scene->mBgScrollY = 0x64000;
+    scene->mBgBlendLevel = 0;
+    scene->mObjBlendLevel = 0;
+    for (i = 0; i < 4; i++) {
+        scene->mRowHasRecord[i] = FALSE;
     }
     func_020ff1b4(0x17);
-    v5 = func_020ff0dc(0x17, "/bestRecords.bnbl");
-    v6 = func_020ff0dc(0x17, "/bestRecords.bncl");
-    v7 = func_020ff0dc(0x17, "/fs_bestRecords_obj.nce.bncd");
-    v8 = func_020ff0dc(0x17, "/bestRecords.bnll");
-    v9 = func_020ff0dc(0x17, "/fs_bestRecords_obj.NCLR");
-    func_0210350c(2, v5);
-    func_02103540(2, v6);
-    func_0210334c(2, v7);
-    func_021032f0(2, v9);
-    a0->mUnk_b4 = v8;
+    rects = func_020ff0dc(0x17, "/bestRecords.bnbl");
+    cellLayout = func_020ff0dc(0x17, "/bestRecords.bncl");
+    nceData = func_020ff0dc(0x17, "/fs_bestRecords_obj.nce.bncd");
+    labelLayout = func_020ff0dc(0x17, "/bestRecords.bnll");
+    palette = func_020ff0dc(0x17, "/fs_bestRecords_obj.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, palette);
+    scene->mLabelLayout = labelLayout;
     func_020f2774();
-    for (v1 = 0; v1 < 4; v1++) {
-        func_020f2314(0, v7, v6, data_02131a9c[v1], 0);
-        func_020f2314(0, v7, v6, data_02131a90[v1], 0);
+    for (i = 0; i < 4; i++) {
+        func_020f2314(0, nceData, cellLayout, gBestRecordsNameCellIds[i], 0);
+        func_020f2314(0, nceData, cellLayout, gBestRecordsScoreCellIds[i], 0);
     }
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020ed458(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
                   "/fs_option_bg.NSCR");
-    a0->mUnk_4c = func_0210303c(2, 0x1b) << 0xc;
-    for (v1 = 0; v1 < 3; v1++) {
-        a0->mUnk_40[v1] = func_0210303c(2, data_02131a80[v1]) << 0xc;
-        a0->mUnk_28[v1] = (a0->mUnk_40[v1] - a0->mUnk_4c) / 20;
+    scene->mTargetY = func_0210303c(2, 0x1b) << 0xc;
+    for (i = 0; i < 3; i++) {
+        scene->mButtonY[i] = func_0210303c(2, gBestRecordsButtonCellIds[i]) << 0xc;
+        scene->mButtonYPerFrame[i] = (scene->mButtonY[i] - scene->mTargetY) / 20;
     }
-    for (v1 = 0; v1 < 0x14; v1++) {
-        func_02102c34(2, data_02131ab8[v1], 1);
+    for (i = 0; i < 0x14; i++) {
+        func_02102c34(2, gBestRecordsCellIds[i], 1);
     }
-    func_021247cc(a0);
+    UpdateBestRecordsCells(scene);
     func_020f97b8();
     func_020f9874();
-    SetKeepTouchEnabled(0);
+    SetKeepTouchEnabled(FALSE);
     NNS_FndRecordStateForFrmHeap(func_020ff0ac(), 0x4e464948);
     func_0208ff8c(0x38);
 }

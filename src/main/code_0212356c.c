@@ -32,287 +32,288 @@
 #include "main/code_02124a64.h"
 #include "registers.h"
 
-const u8 data_02131a80[4] = {0x18, 0x19, 0x1a, 0};
-const u8 data_02131a84[4] = {0, 1, 2, 0};
+const u8 gBestRecordsButtonCellIds[4] = {0x18, 0x19, 0x1a, 0};
+const u8 gBestRecordsButtonRectIds[4] = {0, 1, 2, 0};
 
-void func_02123cf8(void) {}
+void NopUpdateBestRecordsScene(void) {}
 
-void func_02123cf4(void) {}
+void NopSetupBestRecordsSceneMain(void) {}
 
-void func_0212375c(struct Unk0212375c *a0) {
-    s32 v1;
-    s32 v3;
-    s32 v2;
-    struct Console *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    u16 v16;
-    u16 v17;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v32;
-    s32 v33;
-    s32 v36;
-    s32 v37;
+void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
+    s32 state;
+    s32 i;
+    BOOL slideDone;
+    struct Console *console;
+    s32 touchX;
+    s32 touchY;
+    s32 unused;
+    s32 rect;
+    u16 idlePalette;
+    u16 pressedPalette;
+    BOOL riseDone;
+    s32 button;
+    s32 targetY;
+    s32 hiddenX;
+    BOOL showDone;
+    BOOL objDone;
+    BOOL objGone;
+    BOOL hideDone;
+    BOOL returnDone;
+    s32 returnButton;
+    BOOL leaveDone;
+    s32 leaveButton;
 
-    a0->mUnk_00 = a0->mUnk_04;
-    v1 = a0->mUnk_00;
-    switch (v1) {
-        case 0:
-            v2 = 1;
-            for (v3 = 0; v3 < 3; v3++) {
-                a0->mUnk_10[v3].mUnk_00 += 0x10000;
-                if (a0->mUnk_10[v3].mUnk_00 >= 0) {
-                    a0->mUnk_10[v3].mUnk_00 = 0;
+    scene->mState = scene->mNextState;
+    state = scene->mState;
+    switch (state) {
+        case BEST_RECORDS_STATE_ENTER:
+            slideDone = TRUE;
+            for (i = 0; i < 3; i++) {
+                scene->mButtonShifts[i].mX += 0x10000;
+                if (scene->mButtonShifts[i].mX >= 0) {
+                    scene->mButtonShifts[i].mX = 0;
                 } else {
-                    v2 = 0;
+                    slideDone = FALSE;
                 }
             }
-            if (v2 != 0) {
-                a0->mUnk_04 = 1;
+            if (slideDone != 0) {
+                scene->mNextState = BEST_RECORDS_STATE_MAIN;
             }
             break;
-        case 1:
-            SetKeepTouchEnabled(1);
-            v6 = data_02159eb4;
-            if (v6->mKeepPress == 1) {
-                a0->mUnk_04 = 3;
+        case BEST_RECORDS_STATE_MAIN:
+            SetKeepTouchEnabled(TRUE);
+            console = data_02159eb4;
+            if (console->mKeepPress == 1) {
+                scene->mNextState = BEST_RECORDS_STATE_BACK;
                 return;
             }
-            if (v6->mSubTouchEnabled != 0) {
-                v7 = gTouchState.mX;
-                v8 = gTouchState.mY;
+            if (console->mSubTouchEnabled != 0) {
+                touchX = gTouchState.mX;
+                touchY = gTouchState.mY;
                 if ((gTouchState.mFlags & 2) != 0) {
-                    v10 = func_021027bc(2, v7, v8);
-                    for (v3 = 0; v3 < 3; v3++) {
-                        if (v10 == data_02131a84[v3]) {
-                            v16 = (u16) v3;
-                            v17 = (u16) (v3 + 6);
-                            InitButton(&a0->mUnk_50, 2, data_02131a80[v3], 1, v16, v17, 0, 0, 0, 0xa, 0xa);
-                            PressButton(&a0->mUnk_50, v7, v8);
-                            a0->mUnk_0c = v3;
-                            a0->mUnk_04 = 2;
-                            SetKeepTouchEnabled(0);
+                    rect = func_021027bc(2, touchX, touchY);
+                    for (i = 0; i < 3; i++) {
+                        if (rect == gBestRecordsButtonRectIds[i]) {
+                            idlePalette = (u16) i;
+                            pressedPalette = (u16) (i + 6);
+                            InitButton(&scene->mButton, 2, gBestRecordsButtonCellIds[i], 1, idlePalette, pressedPalette,
+                                       0, 0, 0, 0xa, 0xa);
+                            PressButton(&scene->mButton, touchX, touchY);
+                            scene->mKind = i;
+                            scene->mNextState = BEST_RECORDS_STATE_PRESS;
+                            SetKeepTouchEnabled(FALSE);
                             func_0208ff8c(2);
                         }
                     }
                 }
             }
             break;
-        case 2:
-            if (UpdateButton(&a0->mUnk_50) != 0) {
+        case BEST_RECORDS_STATE_PRESS:
+            if (UpdateButton(&scene->mButton) != NULL) {
                 func_020f9800();
-                a0->mUnk_04 = 4;
+                scene->mNextState = BEST_RECORDS_STATE_OPEN_BUTTONS;
             }
             break;
-        case 3:
+        case BEST_RECORDS_STATE_BACK:
             if (data_02159eb4->mKeepPressDone == 1) {
-                a0->mUnk_04 = 0xb;
+                scene->mNextState = BEST_RECORDS_STATE_LEAVE;
                 func_020f9800();
                 NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
                 func_0208ff8c(0x3b);
             }
             break;
-        case 4:
-            v20 = 1;
-            for (v21 = 0; v21 < 3; v21++) {
-                if (v21 == a0->mUnk_0c) {
-                    a0->mUnk_10[v21].mUnk_04 -= a0->mUnk_28[v21];
-                    v22 = a0->mUnk_4c - a0->mUnk_40[v21];
-                    if (a0->mUnk_10[v21].mUnk_04 <= v22) {
-                        a0->mUnk_10[v21].mUnk_04 = v22;
+        case BEST_RECORDS_STATE_OPEN_BUTTONS:
+            riseDone = TRUE;
+            for (button = 0; button < 3; button++) {
+                if (button == scene->mKind) {
+                    scene->mButtonShifts[button].mY -= scene->mButtonYPerFrame[button];
+                    targetY = scene->mTargetY - scene->mButtonY[button];
+                    if (scene->mButtonShifts[button].mY <= targetY) {
+                        scene->mButtonShifts[button].mY = targetY;
                     } else {
-                        v20 = 0;
+                        riseDone = FALSE;
                     }
                 } else {
-                    a0->mUnk_10[v21].mUnk_00 -= 0x10000;
-                    v23 = data_02131aac[v21];
-                    if (a0->mUnk_10[v21].mUnk_00 <= v23) {
-                        a0->mUnk_10[v21].mUnk_00 = v23;
+                    scene->mButtonShifts[button].mX -= 0x10000;
+                    hiddenX = gBestRecordsButtonHiddenX[button];
+                    if (scene->mButtonShifts[button].mX <= hiddenX) {
+                        scene->mButtonShifts[button].mX = hiddenX;
                     } else {
-                        v20 = 0;
+                        riseDone = FALSE;
                     }
                 }
             }
-            if (v20 != 0) {
-                a0->mUnk_04 = 5;
-                func_02123cfc(a0);
+            if (riseDone != 0) {
+                scene->mNextState = BEST_RECORDS_STATE_OPEN_BG;
+                PrintBestRecords(scene);
                 func_0208ff8c(0x39);
             }
             break;
-        case 5:
-            v24 = 1;
-            a0->mUnk_34 -= 0x6aaa;
-            if (a0->mUnk_34 <= 0) {
-                a0->mUnk_34 = 0;
+        case BEST_RECORDS_STATE_OPEN_BG:
+            showDone = TRUE;
+            scene->mBgScrollY -= 0x6aaa;
+            if (scene->mBgScrollY <= 0) {
+                scene->mBgScrollY = 0;
             } else {
-                v24 = 0;
+                showDone = FALSE;
             }
-            a0->mUnk_38 += 0x1111;
-            if (a0->mUnk_38 >= 0x10000) {
-                a0->mUnk_38 = 0x10000;
+            scene->mBgBlendLevel += 0x1111;
+            if (scene->mBgBlendLevel >= 0x10000) {
+                scene->mBgBlendLevel = 0x10000;
             } else {
-                v24 = 0;
+                showDone = FALSE;
             }
-            if (v24 != 0) {
-                a0->mUnk_04 = 6;
+            if (showDone != 0) {
+                scene->mNextState = BEST_RECORDS_STATE_OPEN_OBJ;
             }
             break;
-        case 6:
-            v27 = 1;
-            a0->mUnk_3c += 0x2492;
-            if (a0->mUnk_3c >= 0x10000) {
-                a0->mUnk_3c = 0x10000;
+        case BEST_RECORDS_STATE_OPEN_OBJ:
+            objDone = TRUE;
+            scene->mObjBlendLevel += 0x2492;
+            if (scene->mObjBlendLevel >= 0x10000) {
+                scene->mObjBlendLevel = 0x10000;
             } else {
-                v27 = 0;
+                objDone = FALSE;
             }
-            if (v27 != 0) {
-                a0->mUnk_04 = 7;
+            if (objDone != 0) {
+                scene->mNextState = BEST_RECORDS_STATE_SHOWN;
                 func_020f9874();
-                a0->mUnk_b8 = 1;
+                scene->mKeepTouchEnabled = TRUE;
             }
             break;
-        case 7:
+        case BEST_RECORDS_STATE_SHOWN:
             if (data_02159eb4->mKeepPress == 1) {
-                a0->mUnk_b8 = 0;
+                scene->mKeepTouchEnabled = FALSE;
             }
-            if (a0->mUnk_b8 != 0) {
-                SetKeepTouchEnabled(1);
+            if (scene->mKeepTouchEnabled != 0) {
+                SetKeepTouchEnabled(TRUE);
             }
             if (data_02159eb4->mKeepPressDone == 1) {
-                a0->mUnk_04 = 8;
+                scene->mNextState = BEST_RECORDS_STATE_CLOSE_OBJ;
                 func_020f9800();
-                SetKeepTouchEnabled(0);
+                SetKeepTouchEnabled(FALSE);
                 func_0208ff8c(0x3a);
             }
             break;
-        case 8:
-            v28 = 1;
-            a0->mUnk_3c -= 0x2492;
-            if (a0->mUnk_3c <= 0) {
-                a0->mUnk_3c = 0;
+        case BEST_RECORDS_STATE_CLOSE_OBJ:
+            objGone = TRUE;
+            scene->mObjBlendLevel -= 0x2492;
+            if (scene->mObjBlendLevel <= 0) {
+                scene->mObjBlendLevel = 0;
             } else {
-                v28 = 0;
+                objGone = FALSE;
             }
-            if (v28 != 0) {
-                a0->mUnk_04 = 9;
+            if (objGone != 0) {
+                scene->mNextState = BEST_RECORDS_STATE_CLOSE_BG;
             }
             break;
-        case 9:
-            v29 = 1;
-            a0->mUnk_34 += 0x6aaa;
-            if (a0->mUnk_34 >= 0x64000) {
-                a0->mUnk_34 = 0x64000;
+        case BEST_RECORDS_STATE_CLOSE_BG:
+            hideDone = TRUE;
+            scene->mBgScrollY += 0x6aaa;
+            if (scene->mBgScrollY >= 0x64000) {
+                scene->mBgScrollY = 0x64000;
             } else {
-                v29 = 0;
+                hideDone = FALSE;
             }
-            a0->mUnk_38 -= 0x1111;
-            if (a0->mUnk_38 <= 0) {
-                a0->mUnk_38 = 0;
+            scene->mBgBlendLevel -= 0x1111;
+            if (scene->mBgBlendLevel <= 0) {
+                scene->mBgBlendLevel = 0;
             } else {
-                v29 = 0;
+                hideDone = FALSE;
             }
-            if (v29 != 0) {
-                a0->mUnk_04 = 0xa;
+            if (hideDone != 0) {
+                scene->mNextState = BEST_RECORDS_STATE_CLOSE_BUTTONS;
                 func_020f9874();
                 func_0208ff8c(0x38);
             }
             break;
-        case 0xa:
-            v32 = 1;
-            for (v33 = 0; v33 < 3; v33++) {
-                if (v33 == a0->mUnk_0c) {
-                    a0->mUnk_10[v33].mUnk_04 += a0->mUnk_28[v33];
-                    if (a0->mUnk_10[v33].mUnk_04 >= 0) {
-                        a0->mUnk_10[v33].mUnk_04 = 0;
+        case BEST_RECORDS_STATE_CLOSE_BUTTONS:
+            returnDone = TRUE;
+            for (returnButton = 0; returnButton < 3; returnButton++) {
+                if (returnButton == scene->mKind) {
+                    scene->mButtonShifts[returnButton].mY += scene->mButtonYPerFrame[returnButton];
+                    if (scene->mButtonShifts[returnButton].mY >= 0) {
+                        scene->mButtonShifts[returnButton].mY = 0;
                     } else {
-                        v32 = 0;
+                        returnDone = FALSE;
                     }
                 } else {
-                    a0->mUnk_10[v33].mUnk_00 += 0x10000;
-                    if (a0->mUnk_10[v33].mUnk_00 >= 0) {
-                        a0->mUnk_10[v33].mUnk_00 = 0;
+                    scene->mButtonShifts[returnButton].mX += 0x10000;
+                    if (scene->mButtonShifts[returnButton].mX >= 0) {
+                        scene->mButtonShifts[returnButton].mX = 0;
                     } else {
-                        v32 = 0;
+                        returnDone = FALSE;
                     }
                 }
             }
-            if (v32 != 0) {
-                a0->mUnk_04 = 1;
+            if (returnDone != 0) {
+                scene->mNextState = BEST_RECORDS_STATE_MAIN;
             }
             break;
-        case 0xb:
-            v36 = 1;
-            for (v37 = 0; v37 < 3; v37++) {
-                a0->mUnk_10[v37].mUnk_00 -= 0x10000;
-                if (a0->mUnk_10[v37].mUnk_00 <= -0x100000) {
-                    a0->mUnk_10[v37].mUnk_00 = -0x100000;
+        case BEST_RECORDS_STATE_LEAVE:
+            leaveDone = TRUE;
+            for (leaveButton = 0; leaveButton < 3; leaveButton++) {
+                scene->mButtonShifts[leaveButton].mX -= 0x10000;
+                if (scene->mButtonShifts[leaveButton].mX <= -0x100000) {
+                    scene->mButtonShifts[leaveButton].mX = -0x100000;
                 } else {
-                    v36 = 0;
+                    leaveDone = FALSE;
                 }
             }
-            if (v36 != 0) {
+            if (leaveDone != 0) {
                 func_020eea98(0xf);
             }
             break;
     }
-    func_021247cc(a0);
+    UpdateBestRecordsCells(scene);
 }
 
-void func_021235a0(struct Unk0212375c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+void BestRecordsSceneBeforeTransfer(struct BestRecordsScene *scene) {
+    s32 state;
+    s32 bgBlend;
+    s32 objState;
+    s32 objBlend;
+    s32 windowState;
+    s32 bgState;
 
-    SetSubBg1Offset_inline(0, -a0->mUnk_34 >> 0xc);
-    v1 = a0->mUnk_00;
-    if (v1 == 5 || v1 == 9) {
-        v2 = a0->mUnk_38 >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 6, v2, 0x10 - v2);
+    SetSubBg1Offset_inline(0, -scene->mBgScrollY >> 0xc);
+    state = scene->mState;
+    if (state == BEST_RECORDS_STATE_OPEN_BG || state == BEST_RECORDS_STATE_CLOSE_BG) {
+        bgBlend = scene->mBgBlendLevel >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 6, bgBlend, 0x10 - bgBlend);
     }
-    v3 = a0->mUnk_00;
-    if (v3 == 6 || v3 == 8) {
-        v4 = a0->mUnk_3c >> 0xc;
-        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 2, v4, 0x10 - v4);
+    objState = scene->mState;
+    if (objState == BEST_RECORDS_STATE_OPEN_OBJ || objState == BEST_RECORDS_STATE_CLOSE_OBJ) {
+        objBlend = scene->mObjBlendLevel >> 0xc;
+        G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0, 2, objBlend, 0x10 - objBlend);
     }
-    v5 = a0->mUnk_00;
-    if (v5 == 5 || v5 == 9) {
+    windowState = scene->mState;
+    if (windowState == BEST_RECORDS_STATE_OPEN_BG || windowState == BEST_RECORDS_STATE_CLOSE_BG) {
         reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f) | 0x1f) | 0x20;
         reg_G2S_DB_WININ = (u32) ((reg_G2S_DB_WININ & ~0x3f00) | 0x1f00) | 0x2000;
         reg_G2S_DB_WINOUT = (u32) ((reg_G2S_DB_WINOUT & ~0x3f) | 0x1d) | 0x20;
-        SetSubWindow0Rect_inline(0x0, a0->mUnk_34 >> 0xc, 0x96, 0xc0);
-        SetSubWindow1Rect_inline(0x64, a0->mUnk_34 >> 0xc, 0x0, 0xc0);
+        SetSubWindow0Rect_inline(0x0, scene->mBgScrollY >> 0xc, 0x96, 0xc0);
+        SetSubWindow1Rect_inline(0x64, scene->mBgScrollY >> 0xc, 0x0, 0xc0);
         reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x6000;
     }
-    v6 = a0->mUnk_00;
-    if (v6 >= 5 && v6 <= 9) {
+    bgState = scene->mState;
+    if (bgState >= BEST_RECORDS_STATE_OPEN_BG && bgState <= BEST_RECORDS_STATE_CLOSE_BG) {
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT | 0x200;
         return;
     }
     reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0x200;
 }
 
-void func_0212359c(void) {}
+void NopBestRecordsSceneAfterTransfer(void) {}
 
-void func_02123598(void) {}
+void NopSetupBestRecordsSceneEnter(void) {}
 
-void func_0212358c(void) {
+void UpdateBestRecordsSceneEnter(void) {
     func_020edc34();
 }
 
-void func_02123588(void) {}
+void NopSetupBestRecordsSceneLeave(void) {}
 
-void func_0212356c(void) {
+void UpdateBestRecordsSceneLeave(void) {
     data_02159eb4->mLeaveDone = 1;
 }

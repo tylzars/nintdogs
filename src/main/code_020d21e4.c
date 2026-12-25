@@ -248,16 +248,16 @@ void func_020d29f4(s32 *a0, s32 a1, s32 a2) {
     v2->mUnk_04 = v1 ^ 0xffff;
 }
 
-void *func_020d29e4(struct Unk020d154c *a0, s32 a1) {
-    return a0->mUnk_10[0] + a0->mUnk_04 * a1;
+void *func_020d29e4(struct SaveArea *a0, s32 a1) {
+    return a0->mBuffers[0] + a0->mEntrySize * a1;
 }
 
-void *func_020d29d4(struct Unk020d154c *a0, s32 a1) {
-    return a0->mUnk_10[1] + a0->mUnk_04 * a1;
+void *func_020d29d4(struct SaveArea *a0, s32 a1) {
+    return a0->mBuffers[1] + a0->mEntrySize * a1;
 }
 
-struct Unk020d154c *func_020d28d8(s32 a0, s32 a1) {
-    struct Unk020d154c *v1;
+struct SaveArea *func_020d28d8(s32 a0, s32 a1) {
+    struct SaveArea *v1;
 
     v1 = 0;
     switch (a0) {
@@ -294,22 +294,22 @@ s32 func_020d25ac(s32 a0) {
     struct Unk02159e38B *v1;
     s32 v2;
     struct Unk020d25acZ *v3;
-    struct Unk020d154c *v4;
+    struct SaveArea *v4;
     s32 v5;
     struct Unk02159e38B *v6;
     struct Unk02159e38B *v7;
     s32 v8;
     struct Unk02159e38B *v9;
     struct Unk020d25acZ *v10;
-    struct Unk020d154c *v11;
+    struct SaveArea *v11;
     struct Unk020d25acZ *v12;
-    struct Unk020d154c *v13;
+    struct SaveArea *v13;
     s32 v14;
     struct Unk02159e38B *v15;
     struct Unk02159e38B *v16;
     s32 v17;
     struct Unk020d25acZ *v18;
-    struct Unk020d154c *v19;
+    struct SaveArea *v19;
     struct Unk02159e38B *v20;
 
     v1 = data_02159e38;
@@ -324,7 +324,7 @@ s32 func_020d25ac(s32 a0) {
                 v1->mUnk_08 = 1;
                 if (v3->mUnk_10 != 0) {
                     v4 = func_020d28d8(0, 0);
-                    func_020d29f4(func_020d29e4(v4, 0), v4->mUnk_04, 1);
+                    func_020d29f4(func_020d29e4(v4, 0), v4->mEntrySize, 1);
                 }
                 func_020d28b0(v3->mUnk_00, v3->mUnk_04, v3->mUnk_0c, 0, 0);
                 break;
@@ -345,14 +345,14 @@ s32 func_020d25ac(s32 a0) {
                         v10 = &v9->mUnk_0c[v9->mUnk_04];
                         if (v10->mUnk_10 != 0) {
                             v11 = func_020d28d8(0, 0);
-                            func_020d29f4(func_020d29d4(v11, 0), v11->mUnk_04, 1);
+                            func_020d29f4(func_020d29d4(v11, 0), v11->mEntrySize, 1);
                         }
                         func_020d28b0(v10->mUnk_00 + 0x20000, v10->mUnk_08, v10->mUnk_0c, 0, 0);
                     } else {
                         v12 = &v7->mUnk_0c[(s16) v8];
                         if (v12->mUnk_10 != 0) {
                             v13 = func_020d28d8(0, 0);
-                            func_020d29f4(func_020d29e4(v13, 0), v13->mUnk_04, 1);
+                            func_020d29f4(func_020d29e4(v13, 0), v13->mEntrySize, 1);
                         }
                         func_020d28b0(v12->mUnk_00, v12->mUnk_04, v12->mUnk_0c, 0, 0);
                     }
@@ -374,7 +374,7 @@ s32 func_020d25ac(s32 a0) {
                         v18 = &v16->mUnk_0c[(s16) v17];
                         if (v18->mUnk_10 != 0) {
                             v19 = func_020d28d8(0, 0);
-                            func_020d29f4(func_020d29d4(v19, 0), v19->mUnk_04, 1);
+                            func_020d29f4(func_020d29d4(v19, 0), v19->mEntrySize, 1);
                         }
                         func_020d28b0(v18->mUnk_00 + 0x20000, v18->mUnk_08, v18->mUnk_0c, 0, 0);
                     }

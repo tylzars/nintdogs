@@ -53,7 +53,7 @@ void func_ov004_0216b28c(struct DogObject *a0) {
     v4->mRandomSeed = v5;
     func_02028174(a0);
     a0->mSaveData->mUnk_70 = (u16) ((u32) ((u16) v5 * 0x14) >> 0x10) + 0x75;
-    func_021249c8(v3);
+    MarkWalkItemReached(v3);
 }
 
 void func_ov004_0216b258(struct DogObject *a0) {

@@ -29,117 +29,120 @@
 #include "main/code_021232d0.h"
 #include "main/code_0212356c.h"
 
-const u8 data_02131a98[4] = {4, 5, 6, 7};
+const u8 gBestRecordsScoreLabelIds[4] = {4, 5, 6, 7};
 
-const u8 data_02131a94[4] = {0, 1, 2, 3};
-const u8 data_02131a90[4] = {16, 17, 18, 19};
-const u8 data_02131a8c[4] = {20, 21, 22, 23};
+const u8 gBestRecordsNameLabelIds[4] = {0, 1, 2, 3};
+const u8 gBestRecordsScoreCellIds[4] = {16, 17, 18, 19};
+const u8 gBestRecordsIconCellIds[4] = {20, 21, 22, 23};
 
-const u8 data_02131a88[4] = {2, 3, 4, 5};
-const u8 data_02131a9c[4] = {12, 13, 14, 15};
+const u8 gBestRecordsRecordNumbers[4] = {2, 3, 4, 5};
+const u8 gBestRecordsNameCellIds[4] = {12, 13, 14, 15};
 
-static inline u16 *func_02123cfc_inline(s32 a0, s32 a1, s32 a2) {
-    return a0 < a1    ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, 0)
-           : a0 == a1 ? func_020cbbe8(data_02159e30->mUnk_04[0], a2, 1)
-                      : func_020cbbe8(data_02159e30->mUnk_04[0], a2, 2);
+// Picks the message form for a count below, at or above the limit.
+static inline u16 *GetBestRecordsCountText(s32 count, s32 limit, s32 messageId) {
+    return count < limit    ? func_020cbbe8(data_02159e30->mUnk_04[0], messageId, NULL)
+           : count == limit ? func_020cbbe8(data_02159e30->mUnk_04[0], messageId, 1)
+                            : func_020cbbe8(data_02159e30->mUnk_04[0], messageId, 2);
 }
 
-static inline void func_02123cfc_inline2(u16 *a0, u16 *a1) {
-    s32 v0 = 0;
+static inline void CopyBestRecordsText(u16 *out, u16 *text) {
+    s32 pos = 0;
 
-    while (a1[v0] != 0) {
-        a0[v0] = a1[v0];
-        v0++;
+    while (text[pos] != 0) {
+        out[pos] = text[pos];
+        pos++;
     }
-    a0[v0] = a1[v0];
+    out[pos] = text[pos];
 }
 
-static inline void func_02123cfc_inline3(u16 *a0, s32 a1, s32 a2, s32 a3) {
-    u16 v0[3];
+// Writes value (at most 99) as two characters at pos, padded with padChar.
+static inline void WriteBestRecordsDigits(u16 *text, s32 pos, s32 value, s32 padChar) {
+    u16 digits[3];
 
-    if (a2 > 0x63) {
-        a2 = 0x63;
+    if (value > 0x63) {
+        value = 0x63;
     }
-    func_020ecffc(a2, v0);
-    a0[a1] = v0[0];
-    *(a0 + a1 + 1) = v0[1];
-    if (a2 < 0xa) {
-        *(a0 + a1 + 1) = a0[a1];
-        a0[a1] = a3;
+    func_020ecffc(value, digits);
+    text[pos] = digits[0];
+    *(text + pos + 1) = digits[1];
+    if (value < 0xa) {
+        *(text + pos + 1) = text[pos];
+        text[pos] = padChar;
     }
 }
 
-void func_02123cfc(struct Unk0212375c *a0) {
-    s32 v8;
-    struct Unk020cd92c *v29;
-    s32 v31;
-    s32 v45;
-    struct Unk02123cfc_108 b164;
-    u16 b176[66];
+void PrintBestRecords(struct BestRecordsScene *scene) {
+    s32 row;
+    struct Unk020cd92c *record;
+    s32 pos;
+    s32 hundredths;
+    struct Unk02123cfc_108 icon;
+    u16 text[66];
 
     NNS_FndFreeByStateToFrmHeap(func_020ff0ac(), 0x4e464948);
     NNS_FndRecordStateForFrmHeap(func_020ff0ac(), 0x4e464948);
-    for (v8 = 0; v8 < 4; v8++) {
-        v29 = func_020cd92c(a0->mUnk_0c, data_02131a88[v8]);
-        func_020f1d00(0, data_02131a9c[v8]);
-        func_020f1d00(0, data_02131a90[v8]);
-        if (v29->mUnk_00 == 0xffff) {
-            func_020f1ba4(0, a0->mUnk_b4, data_02131a9c[v8], data_02131a94[v8],
-                          func_020cbbe8(data_02159e30->mUnk_04[0], 0x586, 0));
-            func_020f1ba4(0, a0->mUnk_b4, data_02131a90[v8], data_02131a98[v8],
-                          func_020cbbe8(data_02159e30->mUnk_04[0], 0x587, 0));
-            a0->mUnk_8c[v8] = 0;
+    for (row = 0; row < 4; row++) {
+        record = func_020cd92c(scene->mKind, gBestRecordsRecordNumbers[row]);
+        func_020f1d00(0, gBestRecordsNameCellIds[row]);
+        func_020f1d00(0, gBestRecordsScoreCellIds[row]);
+        if (record->mUnk_00 == 0xffff) {
+            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
+                          func_020cbbe8(data_02159e30->mUnk_04[0], 0x586, NULL));
+            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row],
+                          func_020cbbe8(data_02159e30->mUnk_04[0], 0x587, NULL));
+            scene->mRowHasRecord[row] = FALSE;
         } else {
-            v31 = 0;
-            func_020f1ba4(0, a0->mUnk_b4, data_02131a9c[v8], data_02131a94[v8], v29->mUnk_04);
-            a0->mUnk_8c[v8] = (u16 *) 1;
-            func_020c6a7c(func_020ff0ac(), v29->mUnk_00, v29->mUnk_02, &b164);
-            func_020ff5e8(2, data_02131a8c[v8], v8 + 9, b164.mUnk_00, b164.mUnk_04, b164.mUnk_08, 0, 0);
-            switch (a0->mUnk_0c) {
+            pos = 0;
+            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsNameCellIds[row], gBestRecordsNameLabelIds[row],
+                          record->mUnk_04);
+            scene->mRowHasRecord[row] = TRUE;
+            func_020c6a7c(func_020ff0ac(), record->mUnk_00, record->mUnk_02, &icon);
+            func_020ff5e8(2, gBestRecordsIconCellIds[row], row + 9, icon.mUnk_00, icon.mUnk_04, icon.mUnk_08, 0, 0);
+            switch (scene->mKind) {
                 case 0:
-                    func_02123cfc_inline2(b176, func_02123cfc_inline(v29->mUnk_16, 1, 0x588));
-                    while (b176[v31] != 0x30) {
-                        v31++;
+                    CopyBestRecordsText(text, GetBestRecordsCountText(record->mUnk_16, 1, 0x588));
+                    while (text[pos] != 0x30) {
+                        pos++;
                     }
-                    func_02123cfc_inline3(b176, v31, v29->mUnk_16, 0x20);
+                    WriteBestRecordsDigits(text, pos, record->mUnk_16, 0x20);
                     break;
                 case 1:
-                    func_02123cfc_inline2(b176, func_020cbbe8(data_02159e30->mUnk_04[0], 0x589, 0));
-                    v45 = v29->mUnk_18 * 0x64 / 0x3c;
-                    while (b176[v31] != 0x30) {
-                        v31++;
+                    CopyBestRecordsText(text, func_020cbbe8(data_02159e30->mUnk_04[0], 0x589, NULL));
+                    hundredths = record->mUnk_18 * 0x64 / 0x3c;
+                    while (text[pos] != 0x30) {
+                        pos++;
                     }
-                    func_02123cfc_inline3(b176, v31, v45 / 0x64, 0x20);
-                    v31 += 2;
-                    while (b176[v31] != 0x30) {
-                        v31++;
+                    WriteBestRecordsDigits(text, pos, hundredths / 0x64, 0x20);
+                    pos += 2;
+                    while (text[pos] != 0x30) {
+                        pos++;
                     }
-                    func_02123cfc_inline3(b176, v31, v45 % 0x64, 0x30);
-                    v31 += 2;
-                    while (b176[v31] != 0x30) {
-                        v31++;
+                    WriteBestRecordsDigits(text, pos, hundredths % 0x64, 0x30);
+                    pos += 2;
+                    while (text[pos] != 0x30) {
+                        pos++;
                     }
-                    func_02123cfc_inline3(b176, v31, -v29->mUnk_16 / 0x64, 0x20);
-                    v31 += 2;
-                    while (b176[v31] != 0x30) {
-                        v31++;
+                    WriteBestRecordsDigits(text, pos, -record->mUnk_16 / 0x64, 0x20);
+                    pos += 2;
+                    while (text[pos] != 0x30) {
+                        pos++;
                     }
-                    func_02123cfc_inline3(b176, v31, -v29->mUnk_16 % 0x64, 0x30);
+                    WriteBestRecordsDigits(text, pos, -record->mUnk_16 % 0x64, 0x30);
                     break;
                 case 2:
-                    func_02123cfc_inline2(b176, func_02123cfc_inline(v29->mUnk_16, 0x64, 0x58a));
-                    while (b176[v31] != 0x30) {
-                        v31++;
+                    CopyBestRecordsText(text, GetBestRecordsCountText(record->mUnk_16, 0x64, 0x58a));
+                    while (text[pos] != 0x30) {
+                        pos++;
                     }
-                    func_02123cfc_inline3(b176, v31, v29->mUnk_16 / 0x64, 0x20);
-                    v31 += 2;
-                    while (b176[v31] != 0x30) {
-                        v31++;
+                    WriteBestRecordsDigits(text, pos, record->mUnk_16 / 0x64, 0x20);
+                    pos += 2;
+                    while (text[pos] != 0x30) {
+                        pos++;
                     }
-                    func_02123cfc_inline3(b176, v31, v29->mUnk_16 % 0x64, 0x30);
+                    WriteBestRecordsDigits(text, pos, record->mUnk_16 % 0x64, 0x30);
                     break;
             }
-            func_020f1ba4(0, a0->mUnk_b4, data_02131a90[v8], data_02131a98[v8], b176);
+            func_020f1ba4(0, scene->mLabelLayout, gBestRecordsScoreCellIds[row], gBestRecordsScoreLabelIds[row], text);
         }
     }
 }

@@ -51,336 +51,337 @@
 #include "main/code_020ed8a0.h"
 #include "registers.h"
 
-u16 data_0213e5f8[4] = {0xc, 0, 6, 0};
+u16 gFriendListRowCellIds[4] = {0xc, 0, 6, 0};
 
-void func_020a4fbc(struct Unk020a4f9c *a0) {
-    s32 *v1;
-    NNSG2dBinaryFileHeader *v2;
-    void *v3;
-    NNSG2dBinaryFileHeader *v4;
-    void *v5;
-    NNSG2dBinaryFileHeader *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 *v10;
-    struct Unk020cf000 *v11;
-    s32 v12;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s16 v22;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    u16 b24[4];
+void InitFriendListScene(struct FriendListScene *scene) {
+    s32 *savedScroll;
+    NNSG2dBinaryFileHeader *rects;
+    void *cellLayout;
+    NNSG2dBinaryFileHeader *labelLayout;
+    void *nceData;
+    NNSG2dBinaryFileHeader *palette;
+    s32 row;
+    s32 layer;
+    s32 record;
+    s32 *count;
+    struct Unk020cf000 *profile;
+    s32 index;
+    s32 firstCell;
+    s32 secondCell;
+    s32 thirdCell;
+    s16 rowX;
+    s32 zeroX;
+    s32 firstY;
+    s32 secondY;
+    s32 thirdY;
+    s32 barCell;
+    s32 barY;
+    s32 friendCount;
+    s32 soundId;
+    u16 cellIds[4];
 
-    v1 = &a0->mUnk_1d18;
+    savedScroll = &scene->mSavedScroll;
     func_020ff1b4(0x43);
-    v2 = func_020ff0dc(0x43, "/friendList.bnbl");
-    v3 = func_020ff0dc(0x43, "/friendList.bncl");
-    v4 = func_020ff0dc(0x43, "/friendList.bnll");
-    v5 = func_020ff0dc(0x43, "/fs_friendList_obj.nce.bncd");
-    v6 = func_020ff0dc(0x43, "/fs_friendList_obj.NCLR");
-    func_0210350c(2, v2);
-    func_02103540(2, v3);
-    func_021034d8(2, v4);
-    func_0210334c(2, v5);
-    func_021032f0(2, v6);
+    rects = func_020ff0dc(0x43, "/friendList.bnbl");
+    cellLayout = func_020ff0dc(0x43, "/friendList.bncl");
+    labelLayout = func_020ff0dc(0x43, "/friendList.bnll");
+    nceData = func_020ff0dc(0x43, "/fs_friendList_obj.nce.bncd");
+    palette = func_020ff0dc(0x43, "/fs_friendList_obj.NCLR");
+    func_0210350c(2, rects);
+    func_02103540(2, cellLayout);
+    func_021034d8(2, labelLayout);
+    func_0210334c(2, nceData);
+    func_021032f0(2, palette);
     func_020ed458(0x43, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
                   "/fs_option_bg.NSCR");
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     data_02159eb4->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     func_020f2774();
-    v7 = 0;
-    v8 = 0;
+    row = 0;
+    layer = 0;
     do {
-        func_020f2314(v8, v5, v3, v7 + 0xc, v8);
-        v7++;
-    } while (v7 < 6);
-    v9 = 0;
-    a0->mUnk_68 = v9;
-    v10 = &a0->mUnk_68;
+        func_020f2314(layer, nceData, cellLayout, row + 0xc, layer);
+        row++;
+    } while (row < 6);
+    record = 0;
+    scene->mFriendCount = record;
+    count = &scene->mFriendCount;
     do {
-        v11 = func_020cd9cc((s16) v9);
-        if (v11->mUnk_00.mUnk_00.mUnk_00 != 0 || v11->mUnk_00.mUnk_00.mUnk_04 != 0) {
-            v12 = a0->mUnk_68;
-            *v10 = *v10 + 1;
-            a0->mUnk_8c[v12] = v9;
+        profile = func_020cd9cc((s16) record);
+        if (profile->mUnk_00.mUnk_00.mUnk_00 != 0 || profile->mUnk_00.mUnk_00.mUnk_04 != 0) {
+            index = scene->mFriendCount;
+            *count = *count + 1;
+            scene->mFriendIndices[index] = record;
         }
-        v9++;
-    } while (v9 < 0x32);
+        record++;
+    } while (record < 0x32);
     if (data_02159eb4->mPrevScene != 0x14) {
-        *v1 = 0;
+        *savedScroll = 0;
     }
-    v14 = *(const u16 *) &data_0213e5f8[0];
-    v15 = *(const u16 *) &data_0213e5f8[1];
-    v16 = *(const u16 *) &data_0213e5f8[2];
+    firstCell = *(const u16 *) &gFriendListRowCellIds[0];
+    secondCell = *(const u16 *) &gFriendListRowCellIds[1];
+    thirdCell = *(const u16 *) &gFriendListRowCellIds[2];
     {
-        struct Unk0209ff1cY b32 = {0x12, 0, 0x4d, 0x95};
+        struct Unk0209ff1cY barLayout = {0x12, 0, 0x4d, 0x95};
 
-        b24[0] = v14;
-        b24[1] = v15;
-        b24[2] = v16;
-        func_0209ff1c(&a0->mUnk_00, func_020a5334, &b32, b24, 3, 6, 0x28, a0->mUnk_68, *v1);
+        cellIds[0] = firstCell;
+        cellIds[1] = secondCell;
+        cellIds[2] = thirdCell;
+        func_0209ff1c(&scene->mScrollList, func_020a5334, &barLayout, cellIds, 3, 6, 0x28, scene->mFriendCount,
+                      *savedScroll);
     }
-    v7 = 0;
-    a0->mUnk_74 = -0x80;
-    v18 = 0;
-    v19 = 0;
-    v20 = 0;
-    v21 = 0;
+    row = 0;
+    scene->mBgScrollY = -0x80;
+    zeroX = 0;
+    firstY = 0;
+    secondY = 0;
+    thirdY = 0;
     do {
-        if (a0->mUnk_68 > v7) {
-            a0->mUnk_7c[v7] = -0x100 - v7 * 0x40;
+        if (scene->mFriendCount > row) {
+            scene->mRowOffsetX[row] = -0x100 - row * 0x40;
         } else {
-            a0->mUnk_7c[v7] = v18;
+            scene->mRowOffsetX[row] = zeroX;
         }
-        v22 = a0->mUnk_7c[v7];
-        func_02102df4(2, (u16) (v7 + 0xd), v22, v19);
-        func_02102df4(2, (u16) (v7 + 1), v22, v20);
-        func_02102df4(2, (u16) (v7 + 7), v22, v21);
-        v7++;
-    } while (v7 < 4);
-    v23 = 0;
-    v24 = 0;
+        rowX = scene->mRowOffsetX[row];
+        func_02102df4(2, (u16) (row + 0xd), rowX, firstY);
+        func_02102df4(2, (u16) (row + 1), rowX, secondY);
+        func_02102df4(2, (u16) (row + 7), rowX, thirdY);
+        row++;
+    } while (row < 4);
+    barCell = 0;
+    barY = 0;
     do {
-        func_02102df4(2, (u16) (v23 + 0x12), 0x100, v24);
-        v23++;
-    } while (v23 < 9);
+        func_02102df4(2, (u16) (barCell + 0x12), 0x100, barY);
+        barCell++;
+    } while (barCell < 9);
     func_020f97b8();
     func_020f9874();
-    SetKeepTouchEnabled(0);
-    v25 = a0->mUnk_68;
-    v26 = -1;
-    if (v25 == 1) {
-        v26 = 0x47;
-    } else if (v25 == 2) {
-        v26 = 0x48;
-    } else if (v25 == 3) {
-        v26 = 0x49;
-    } else if (v25 >= 4) {
-        v26 = 0x4a;
+    SetKeepTouchEnabled(FALSE);
+    friendCount = scene->mFriendCount;
+    soundId = -1;
+    if (friendCount == 1) {
+        soundId = 0x47;
+    } else if (friendCount == 2) {
+        soundId = 0x48;
+    } else if (friendCount == 3) {
+        soundId = 0x49;
+    } else if (friendCount >= 4) {
+        soundId = 0x4a;
     }
-    if (v26 <= 0) {
+    if (soundId <= 0) {
         return;
     }
-    func_0208ff8c(v26);
+    func_0208ff8c(soundId);
 }
 
-void func_020a4fb8(void) {}
+void NopUpdateFriendListScene(void) {}
 
-void func_020a4f9c(struct Unk020a4f9c *a0) {
-    a0->mUnk_70 = 0;
-    a0->mUnk_78 = 0;
-    a0->mUnk_6c = -1;
-    a0->mUnk_f0 = 0;
+void SetupFriendListSceneMain(struct FriendListScene *scene) {
+    scene->mStateFrames = 0;
+    scene->mBgBlendLevel = 0;
+    scene->mTouchedRow = -1;
+    scene->mState = FRIEND_LIST_STATE_ENTER;
 }
 
-static inline void func_020a4964_inline(s16 a0) {
-    s32 v1;
+static inline void OffsetFriendListScrollBar(s16 offsetX) {
+    s32 cell;
 
-    for (v1 = 0; v1 < 9; v1++) {
-        func_02102df4(2, (u16) (v1 + 0x12), a0, 0);
+    for (cell = 0; cell < 9; cell++) {
+        func_02102df4(2, (u16) (cell + 0x12), offsetX, 0);
     }
 }
 
-void func_020a4964(struct Unk020a4f9c *a0) {
-    s32 v1;
-    s32 *v2;
-    s32 v3;
-    s32 v4;
-    s32 v6;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s16 v17;
-    s32 v18;
-    struct Console *v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s16 v29;
-    s32 v30;
-    s32 v31;
-    s32 v32;
-    s32 v37;
-    s32 v38;
-    s32 v39;
+void UpdateFriendListSceneMain(struct FriendListScene *scene) {
+    s32 state;
+    s32 *savedScroll;
+    s32 scaledFrames;
+    s32 framesLeft;
+    s32 row;
+    s32 zeroX;
+    s32 unusedZero;
+    s32 secondY;
+    s32 thirdY;
+    BOOL notArrived;
+    BOOL arrived;
+    s32 rowX;
+    s32 firstY;
+    s32 clampedX;
+    s16 offsetX;
+    s32 isArrived;
+    struct Console *console;
+    s32 rect;
+    s32 touchedRow;
+    s32 slot;
+    s32 pressedSlot;
+    s16 leaveX;
+    s32 leaveFirstY;
+    s32 leaveSecondY;
+    s32 leaveThirdY;
+    s32 workValue;
+    s32 workProduct;
+    s32 pickedRow;
 
-    v1 = a0->mUnk_f0;
-    v2 = &a0->mUnk_1d18;
-    switch (v1) {
-        case 0:
-            v3 = a0->mUnk_70 << 4;
-            a0->mUnk_78 = v3 / 0x10;
-            v4 = (0x10 - a0->mUnk_70) * 0x60;
-            a0->mUnk_74 = -0x20 - v4 / 0x10;
-            a0->mUnk_70 = a0->mUnk_70 + 1;
-            if (a0->mUnk_70 == 0x10) {
-                a0->mUnk_70 = 0;
-                a0->mUnk_f0 = 1;
+    state = scene->mState;
+    savedScroll = &scene->mSavedScroll;
+    switch (state) {
+        case FRIEND_LIST_STATE_ENTER:
+            scaledFrames = scene->mStateFrames << 4;
+            scene->mBgBlendLevel = scaledFrames / 0x10;
+            framesLeft = (0x10 - scene->mStateFrames) * 0x60;
+            scene->mBgScrollY = -0x20 - framesLeft / 0x10;
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames == 0x10) {
+                scene->mStateFrames = 0;
+                scene->mState = FRIEND_LIST_STATE_ROWS_IN;
             }
             return;
-        case 1:
-            v37 = 0;
-            v6 = 0;
-            v38 = 1;
-            v8 = 0;
-            v9 = 0;
-            v10 = 0;
-            v11 = 0;
-            v12 = 0;
-            v13 = 1;
+        case FRIEND_LIST_STATE_ROWS_IN:
+            workValue = 0;
+            row = 0;
+            workProduct = 1;
+            zeroX = 0;
+            unusedZero = 0;
+            secondY = 0;
+            thirdY = 0;
+            notArrived = FALSE;
+            arrived = TRUE;
             do {
-                v14 = a0->mUnk_7c[v6];
-                v15 = 0;
-                if (v14 < 0) {
-                    a0->mUnk_7c[v6] = v14 + 0x10;
+                rowX = scene->mRowOffsetX[row];
+                firstY = 0;
+                if (rowX < 0) {
+                    scene->mRowOffsetX[row] = rowX + 0x10;
                 } else {
-                    a0->mUnk_7c[v6] = v8;
+                    scene->mRowOffsetX[row] = zeroX;
                 }
-                v16 = a0->mUnk_7c[v6];
-                if (v16 < -0x100) {
-                    v16 = -0x100;
+                clampedX = scene->mRowOffsetX[row];
+                if (clampedX < -0x100) {
+                    clampedX = -0x100;
                 }
-                v17 = v16;
-                func_02102df4(2, (u16) (v6 + 0xd), v17, v15);
-                func_02102df4(2, (u16) (v6 + 1), v17, v10);
-                func_02102df4(2, (u16) (v6 + 7), v17, v11);
-                if (v17 == 0) {
-                    v18 = v13;
+                offsetX = clampedX;
+                func_02102df4(2, (u16) (row + 0xd), offsetX, firstY);
+                func_02102df4(2, (u16) (row + 1), offsetX, secondY);
+                func_02102df4(2, (u16) (row + 7), offsetX, thirdY);
+                if (offsetX == 0) {
+                    isArrived = arrived;
                 } else {
-                    v18 = v12;
+                    isArrived = notArrived;
                 }
-                v6++;
-                v38 &= v18;
-                if (v37 > v17) {
-                    v37 = v17;
+                row++;
+                workProduct &= isArrived;
+                if (workValue > offsetX) {
+                    workValue = offsetX;
                 }
-            } while (v6 < 4);
-            func_020a4964_inline(-v37 / 8);
-            if (v38 == 0) {
+            } while (row < 4);
+            OffsetFriendListScrollBar(-workValue / 8);
+            if (workProduct == 0) {
                 return;
             }
-            SetKeepTouchEnabled(1);
-            a0->mUnk_f0 = 2;
+            SetKeepTouchEnabled(TRUE);
+            scene->mState = FRIEND_LIST_STATE_MAIN;
             return;
-        case 2:
-            func_0209fea8(&a0->mUnk_00);
-            v23 = data_02159eb4;
-            if (v23->mKeepPress == 1) {
-                a0->mUnk_f0 = 5;
+        case FRIEND_LIST_STATE_MAIN:
+            func_0209fea8(&scene->mScrollList);
+            console = data_02159eb4;
+            if (console->mKeepPress == 1) {
+                scene->mState = FRIEND_LIST_STATE_BACK;
                 return;
             }
-            if (v23->mSubTouchEnabled == 0) {
+            if (console->mSubTouchEnabled == 0) {
                 return;
             }
-            v24 = func_021027bc(2, gTouchState.mX, gTouchState.mY);
+            rect = func_021027bc(2, gTouchState.mX, gTouchState.mY);
             if ((gTouchState.mFlags & 2) == 0) {
                 return;
             }
-            switch (v24) {
+            switch (rect) {
                 case 3:
-                    a0->mUnk_6c = 0;
+                    scene->mTouchedRow = 0;
                     break;
                 case 4:
-                    a0->mUnk_6c = 1;
+                    scene->mTouchedRow = 1;
                     break;
                 case 5:
-                    a0->mUnk_6c = 2;
+                    scene->mTouchedRow = 2;
                     break;
                 case 6:
-                    a0->mUnk_6c = 3;
+                    scene->mTouchedRow = 3;
                     break;
             }
-            v25 = a0->mUnk_6c;
-            if (v25 >= 0 && func_0209fe74(&a0->mUnk_00, v25) >= 0) {
-                v26 = func_0209fe48(&a0->mUnk_00, a0->mUnk_6c);
-                func_02102d24(2, (u16) (v26 + 6), 2);
-                func_02102df4(2, (u16) (v26 + 0xc), 2, 2);
-                func_02102df4(2, (u16) (u32) (v26 + 6), 2, 2);
+            touchedRow = scene->mTouchedRow;
+            if (touchedRow >= 0 && func_0209fe74(&scene->mScrollList, touchedRow) >= 0) {
+                slot = func_0209fe48(&scene->mScrollList, scene->mTouchedRow);
+                func_02102d24(2, (u16) (slot + 6), 2);
+                func_02102df4(2, (u16) (slot + 0xc), 2, 2);
+                func_02102df4(2, (u16) (u32) (slot + 6), 2, 2);
                 func_0208ff8c(2);
-                *v2 = a0->mUnk_00.mUnk_48;
-                a0->mUnk_f0 = 3;
+                *savedScroll = scene->mScrollList.mUnk_48;
+                scene->mState = FRIEND_LIST_STATE_FLASH;
                 return;
             }
-            a0->mUnk_6c = -1;
+            scene->mTouchedRow = -1;
             return;
-        case 3:
-            a0->mUnk_70 = a0->mUnk_70 + 1;
-            if (a0->mUnk_70 <= 0xa) {
+        case FRIEND_LIST_STATE_FLASH:
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            v27 = func_0209fe48(&a0->mUnk_00, a0->mUnk_6c);
-            SetKeepTouchEnabled(0);
-            func_02102d24(2, (u16) (v27 + 6), 1);
-            func_02102df4(2, (u16) (v27 + 0xc), 0, 0);
-            func_02102df4(2, (u16) (u32) (v27 + 6), 0, 0);
-            a0->mUnk_70 = 0;
-            a0->mUnk_f0 = 4;
+            pressedSlot = func_0209fe48(&scene->mScrollList, scene->mTouchedRow);
+            SetKeepTouchEnabled(FALSE);
+            func_02102d24(2, (u16) (pressedSlot + 6), 1);
+            func_02102df4(2, (u16) (pressedSlot + 0xc), 0, 0);
+            func_02102df4(2, (u16) (u32) (pressedSlot + 6), 0, 0);
+            scene->mStateFrames = 0;
+            scene->mState = FRIEND_LIST_STATE_PICKED;
             return;
-        case 4:
-            a0->mUnk_70 = a0->mUnk_70 + 1;
-            if (a0->mUnk_70 <= 0xa) {
+        case FRIEND_LIST_STATE_PICKED:
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             func_020f9800();
-            a0->mUnk_70 = 0;
-            a0->mUnk_f0 = 6;
+            scene->mStateFrames = 0;
+            scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
-        case 5:
+        case FRIEND_LIST_STATE_BACK:
             if (data_02159eb4->mKeepPressDone != 1) {
                 return;
             }
-            SetKeepTouchEnabled(0);
+            SetKeepTouchEnabled(FALSE);
             func_020f9800();
-            a0->mUnk_f0 = 6;
+            scene->mState = FRIEND_LIST_STATE_ROWS_OUT;
             return;
-        case 6:
-            v6 = 0;
-            a0->mUnk_7c[0] = a0->mUnk_7c[0] - 0x10;
-            v29 = a0->mUnk_7c[0];
-            v30 = 0;
-            v31 = 0;
-            v32 = 0;
+        case FRIEND_LIST_STATE_ROWS_OUT:
+            row = 0;
+            scene->mRowOffsetX[0] = scene->mRowOffsetX[0] - 0x10;
+            leaveX = scene->mRowOffsetX[0];
+            leaveFirstY = 0;
+            leaveSecondY = 0;
+            leaveThirdY = 0;
             do {
-                func_02102df4(2, (u16) (v6 + 0xc), v29, v30);
-                func_02102df4(2, (u16) v6, v29, v31);
-                func_02102df4(2, (u16) (v6 + 6), v29, v32);
-                v6++;
-            } while (v6 < 6);
-            func_020a4964_inline(-v29 / 8);
-            if (a0->mUnk_7c[0] == -0x100) {
-                a0->mUnk_70 = 0;
-                a0->mUnk_f0 = 7;
+                func_02102df4(2, (u16) (row + 0xc), leaveX, leaveFirstY);
+                func_02102df4(2, (u16) row, leaveX, leaveSecondY);
+                func_02102df4(2, (u16) (row + 6), leaveX, leaveThirdY);
+                row++;
+            } while (row < 6);
+            OffsetFriendListScrollBar(-leaveX / 8);
+            if (scene->mRowOffsetX[0] == -0x100) {
+                scene->mStateFrames = 0;
+                scene->mState = FRIEND_LIST_STATE_LEAVE;
             }
             return;
-        case 7:
-            v37 = 0x10 - a0->mUnk_70 << 4;
-            a0->mUnk_78 = v37 / 0x10;
-            v38 = a0->mUnk_70 * 0x60;
-            a0->mUnk_74 = -0x20 - v38 / 0x10;
-            a0->mUnk_70 = a0->mUnk_70 + 1;
-            if (a0->mUnk_70 != 0x10) {
+        case FRIEND_LIST_STATE_LEAVE:
+            workValue = 0x10 - scene->mStateFrames << 4;
+            scene->mBgBlendLevel = workValue / 0x10;
+            workProduct = scene->mStateFrames * 0x60;
+            scene->mBgScrollY = -0x20 - workProduct / 0x10;
+            scene->mStateFrames = scene->mStateFrames + 1;
+            if (scene->mStateFrames != 0x10) {
                 return;
             }
-            v39 = a0->mUnk_6c;
-            if (v39 >= 0) {
-                RequestFriendInfoScene(a0->mUnk_8c[func_0209fe74(&a0->mUnk_00, v39)]);
+            pickedRow = scene->mTouchedRow;
+            if (pickedRow >= 0) {
+                RequestFriendInfoScene(scene->mFriendIndices[func_0209fe74(&scene->mScrollList, pickedRow)]);
                 return;
             }
             RequestOptionTopScene();
@@ -390,63 +391,63 @@ void func_020a4964(struct Unk020a4f9c *a0) {
     }
 }
 
-struct SceneHandlers data_0213e610 = {0,
-                                      'List',
-                                      'Frnd',
-                                      func_020a4fbc,
-                                      func_020a4fb8,
-                                      func_020a4f9c,
-                                      func_020a4964,
-                                      func_020a47d0,
-                                      (s32(*)()) func_020a47cc,
-                                      func_020a47c8,
-                                      func_020a47bc,
-                                      func_020a47b8,
-                                      func_020a479c};
+struct SceneHandlers gFriendListSceneHandlers = {0,
+                                                 'List',
+                                                 'Frnd',
+                                                 InitFriendListScene,
+                                                 NopUpdateFriendListScene,
+                                                 SetupFriendListSceneMain,
+                                                 UpdateFriendListSceneMain,
+                                                 FriendListSceneBeforeTransfer,
+                                                 (s32(*)()) NopFriendListSceneAfterTransfer,
+                                                 NopSetupFriendListSceneEnter,
+                                                 UpdateFriendListSceneEnter,
+                                                 NopSetupFriendListSceneLeave,
+                                                 UpdateFriendListSceneLeave};
 
-void func_020a47d0(struct Unk020a4f9c *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void FriendListSceneBeforeTransfer(struct FriendListScene *scene) {
+    s32 state;
+    s32 scroll;
+    s32 scrollY;
+    s32 blend;
 
     if (data_02159eb4->mState == 2) {
         func_020ed280(2, 2, 1);
-        v1 = a0->mUnk_f0;
-        if (v1 == 0 || v1 == 7) {
-            v3 = a0->mUnk_74;
-            SetWindowPlanes_inline(&reg_G2S_DB_WININ, 6, 1);
+        state = scene->mState;
+        if (state == FRIEND_LIST_STATE_ENTER || state == FRIEND_LIST_STATE_LEAVE) {
+            scrollY = scene->mBgScrollY;
+            SetWindowPlanes_inline(&reg_G2S_DB_WININ, 6, TRUE);
             reg_G2S_DB_WINOUT = (reg_G2S_DB_WINOUT & ~0x3f) | 0x14;
             reg_G2S_DB_WIN0H = 0xff;
-            reg_G2S_DB_WIN0V = (-v3 << 8) & 0xff00 | 0xc4;
+            reg_G2S_DB_WIN0V = (-scrollY << 8) & 0xff00 | 0xc4;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
-            v4 = a0->mUnk_78;
-            G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, v4, 0x10 - v4);
+            blend = scene->mBgBlendLevel;
+            G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, blend, 0x10 - blend);
         } else {
-            v2 = func_0209fe30(&a0->mUnk_00) % 0x50;
+            scroll = func_0209fe30(&scene->mScrollList) % 0x50;
             reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
             reg_G2S_DB_BLDCNT = 0;
-            v3 = -0x20 - v2;
+            scrollY = -0x20 - scroll;
         }
     } else {
-        v3 = 0;
-        func_020ed280(2, 2, v3);
+        scrollY = 0;
+        func_020ed280(2, 2, scrollY);
         reg_GXS_DB_DISPCNT = reg_GXS_DB_DISPCNT & ~0xe000;
-        reg_G2S_DB_BLDCNT = v3;
+        reg_G2S_DB_BLDCNT = scrollY;
     }
-    reg_G2S_DB_BG1OFS = 0x1ff0000 & (v3 << 0x10);
+    reg_G2S_DB_BG1OFS = 0x1ff0000 & (scrollY << 0x10);
 }
 
-void func_020a47cc(void) {}
+void NopFriendListSceneAfterTransfer(void) {}
 
-void func_020a47c8(void) {}
+void NopSetupFriendListSceneEnter(void) {}
 
-void func_020a47bc(void) {
+void UpdateFriendListSceneEnter(void) {
     func_020edc34();
 }
 
-void func_020a47b8(void) {}
+void NopSetupFriendListSceneLeave(void) {}
 
-void func_020a479c(void) {
+void UpdateFriendListSceneLeave(void) {
     data_02159eb4->mLeaveDone = 1;
 }

@@ -7,59 +7,66 @@
 #include "code_02005e68.h"
 #include "code_020033f8.h"
 
+#define TRICK_LIST_STATE_MAIN 0
+#define TRICK_LIST_STATE_FLASH 1
+#define TRICK_LIST_STATE_ASK 2
+#define TRICK_LIST_STATE_BACK 3
+#define TRICK_LIST_STATE_CONFIRM 4
+#define TRICK_LIST_STATE_FORGET 5
+#define TRICK_LIST_STATE_VIEW_ONLY 6
 struct Unk020a2428;
-struct Unk020a3cacZ;
-struct Unk020a3e2c;
+struct DogName;
+struct TrickListScene;
 
-struct Unk020a3e2c {
-    /* 0000 */ struct Unk0209fea8 mUnk_00;
-    /* 0068 */ s16 mUnk_68[16];
-    /* 0088 */ s32 mUnk_88;
-    /* 008c */ s32 mUnk_8c;
-    /* 0090 */ s32 mUnk_90;
-    /* 0094 */ s32 mUnk_94;
+struct TrickListScene {
+    /* 0000 */ struct Unk0209fea8 mScrollList;
+    /* 0068 */ s16 mTrickIndices[16];
+    /* 0088 */ s32 mTrickCount;
+    /* 008c */ s32 mTouchedRow;
+    /* 0090 */ s32 mStateFrames;
+    /* 0094 */ s32 mState;
     /* 0098 */ u8 pad_0098[0x1c78];
-    /* 1d10 */ s32 mUnk_1d10[2];
+    /* 1d10 */ s32 mParams[2];
 };
 
-extern struct SceneHandlers data_0213e4f4;
+extern struct SceneHandlers gTrickListSceneHandlers;
 
-void func_020a3908(struct Unk020a2428 *a0);
-s32 func_020a3b78(struct Unk020a2428 *a0, s32 a1);
-s32 func_020a3c0c(struct Unk020a2428 *a0, s32 a1);
-u16 *func_020a3c68(s32 a0, s32 a1);
-u16 *func_020a3cac(s32 a0, s32 a1);
-void func_020a3d38(void);
-void func_020a3d6c(void);
-void func_020a3d8c(void);
-void func_020a3db8(void);
-void func_020a3dc8(void);
-void func_020a3dcc(struct Unk020a3e2c *a0);
-void func_020a3e2c(struct Unk020a3e2c *a0);
-void func_020a42c0(struct Unk020a3e2c *a0);
-void func_020a42e0(void);
+void SetupHotelSelectDogs(struct Unk020a2428 *scene);
+BOOL TryPickHotelDog(struct Unk020a2428 *scene, s32 rect);
+BOOL TryPickHomeDog(struct Unk020a2428 *scene, s32 rect);
+u16 *GetHotelSwapTagText(s32 tag, s32 occurrence);
+u16 *GetHotelSelectTagText(s32 tag, s32 a1);
+void UpdateTrickListSceneLeave(void);
+void SetupTrickListSceneLeave(void);
+void UpdateTrickListSceneEnter(void);
+void SetupTrickListSceneEnter(void);
+void NopTrickListSceneAfterTransfer(void);
+void TrickListSceneBeforeTransfer(struct TrickListScene *scene);
+void UpdateTrickListSceneMain(struct TrickListScene *scene);
+void SetupTrickListSceneMain(struct TrickListScene *scene);
+void NopUpdateTrickListScene(void);
 
 struct Unk02085ce8;
-struct Unk020a4f9c;
-struct Unk020a4704Y;
-struct Unk020a4704Z;
+struct FriendListScene;
+struct TrickListConsoleView;
+struct TrickListSceneView;
 struct SceneHandlers;
 
-struct Unk020a4704Z {
-    /* 00 */ struct Unk0209fea8 mUnk_00;
-    /* 68 */ s16 mUnk_68[18];
-    /* 8c */ s32 mUnk_8c;
+struct TrickListSceneView {
+    /* 00 */ struct Unk0209fea8 mScrollList;
+    /* 68 */ s16 mTrickIndices[18];
+    /* 8c */ s32 mTouchedRow;
 };
 
-struct Unk020a4704Y {
+struct TrickListConsoleView {
     /* 0000 */ s32 pad_00[49];
-    /* 00c4 */ struct Unk020a4704Z mUnk_c4;
+    /* 00c4 */ struct TrickListSceneView mScene;
     /* 0154 */ s32 pad_154[1824];
-    /* 1dd4 */ s32 mUnk_1dd4;
+    /* 1dd4 */ s32 mDogIndex;
 };
 
-extern u16 data_0213e4dc[];
+extern u16 gTrickListRowCellIds[];
 
-void func_020a42e4(struct Unk020a3e2c *a0);
-void func_020a4680(s32 a0, s32 a1);
-u16 *func_020a4704(s32 a0, s32 a1);
+void InitTrickListScene(struct TrickListScene *scene);
+void PrintTrickListRow(s32 row, s32 entry);
+u16 *GetTrickListTagText(s32 tag, s32 a1);

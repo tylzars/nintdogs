@@ -27,17 +27,17 @@
 #include "main/code_02124520.h"
 #include "ov004/code_0215a0a0_ov004.h"
 
-const s32 data_02131aac[3] = {-0x100000, -0x140000, -0x180000};
-const struct Unk02131aa0 data_02131aa0[4] = {{{0, 1, 2}}, {{3, 4, 5}}, {{6, 7, 8}}, {{9, 10, 11}}};
-const u8 data_02131ab8[20] = {
+const s32 gBestRecordsButtonHiddenX[3] = {-0x100000, -0x140000, -0x180000};
+const struct RankCellIds gBestRecordsRankCellIds[4] = {{{0, 1, 2}}, {{3, 4, 5}}, {{6, 7, 8}}, {{9, 10, 11}}};
+const u8 gBestRecordsCellIds[20] = {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
 };
 
-void func_02124a00(struct ItemObject *a0) {
-    switch (a0->mStatus.mState) {
+void UpdateWalkItemState(struct ItemObject *item) {
+    switch (item->mStatus.mState) {
         case 1:
-            a0->mMotion.mPos.x = a0->mMotion.mPos.x - func_0211c9e4();
-            if (a0->mMotion.mPos.x >= -func_0211c9dc()) {
+            item->mMotion.mPos.x = item->mMotion.mPos.x - func_0211c9e4();
+            if (item->mMotion.mPos.x >= -func_0211c9dc()) {
                 return;
             }
             func_020e0c84(data_02159e94);
@@ -48,82 +48,83 @@ void func_02124a00(struct ItemObject *a0) {
     }
 }
 
-void func_021249c8(struct ItemObject *a0) {
-    s32 *v1;
+void MarkWalkItemReached(struct ItemObject *item) {
+    s32 *isReached;
 
-    v1 = a0->mWork;
-    if (*v1 != 0) {
+    isReached = item->mWork;
+    if (*isReached != 0) {
         return;
     }
-    *v1 = 1;
+    *isReached = TRUE;
     func_ov004_0215a1d0();
 }
 
-void func_021248fc(struct Unk021247cc *a0) {
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    const u8 *v5;
-    const struct Unk02131aa0 *v1;
-    const struct Unk02131aa0 *v6;
-    s32 v7;
-    s32 v8;
+void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {
+    s32 hideRow;
+    s32 hidden;
+    s32 i;
+    const u8 *recordNumber;
+    const struct RankCellIds *cells;
+    const struct RankCellIds *rowCells;
+    s32 row;
+    s32 place;
 
-    v1 = data_02131aa0;
-    v2 = 0;
-    v3 = 0;
+    cells = gBestRecordsRankCellIds;
+    hideRow = 0;
+    hidden = 0;
     do {
-        for (v4 = 0; v4 < 3; v4++) {
-            func_02102c14(2, v1->mUnk_00[v4], v3);
+        for (i = 0; i < 3; i++) {
+            func_02102c14(2, cells->mIds[i], hidden);
         }
-        v2++;
-        v1++;
-    } while (v2 < 4);
-    if ((u32) (a0->mUnk_00 - 6) > 2) {
+        hideRow++;
+        cells++;
+    } while (hideRow < 4);
+    if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) > 2) {
         return;
     }
-    v5 = data_02131a88;
-    v6 = data_02131aa0;
-    v7 = 0;
+    recordNumber = gBestRecordsRecordNumbers;
+    rowCells = gBestRecordsRankCellIds;
+    row = 0;
     do {
-        v8 = func_020cd92c(a0->mUnk_0c, *v5)->mUnk_14;
-        if (v8 >= 1 && v8 <= 3) {
-            func_02102c14(2, v6->mUnk_00[v8 - 1], 1);
+        place = func_020cd92c(scene->mKind, *recordNumber)->mUnk_14;
+        if (place >= 1 && place <= 3) {
+            func_02102c14(2, rowCells->mIds[place - 1], TRUE);
         }
-        v7++;
-        v5++;
-        v6++;
-    } while (v7 < 4);
+        row++;
+        recordNumber++;
+        rowCells++;
+    } while (row < 4);
 }
 
-void func_021247cc(void *a0) {
-    struct Unk021247cc *v1;
+void UpdateBestRecordsCells(void *work) {
+    struct BestRecordsSceneView *scene;
     s32 i;
-    const u8 *v2;
+    const u8 *cellId;
 
-    v1 = a0;
-    v2 = data_02131a80;
+    scene = work;
+    cellId = gBestRecordsButtonCellIds;
     for (i = 0; i < 3; i++) {
-        func_02102ecc(2, *v2, (s16) (v1->mUnk_10[i].mUnk_00 >> 12), (s16) (v1->mUnk_10[i].mUnk_04 >> 12));
-        v2++;
+        func_02102ecc(2, *cellId, (s16) (scene->mButtonShifts[i].mUnk_00 >> 12),
+                      (s16) (scene->mButtonShifts[i].mUnk_04 >> 12));
+        cellId++;
     }
-    v2 = data_02131ab8;
+    cellId = gBestRecordsCellIds;
     for (i = 0; i < 0x14; i++) {
-        if ((u32) (v1->mUnk_00 - 6) <= 2) {
-            func_02102c14(2, *v2, 1);
+        if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2) {
+            func_02102c14(2, *cellId, TRUE);
         } else {
-            func_02102c14(2, *v2, 0);
+            func_02102c14(2, *cellId, FALSE);
         }
-        v2++;
+        cellId++;
     }
-    v2 = data_02131a8c;
+    cellId = gBestRecordsIconCellIds;
     for (i = 0; i < 4; i++) {
-        if ((u32) (v1->mUnk_00 - 6) <= 2 && v1->mUnk_8c[i] != 0) {
-            func_02102c14(2, *v2, 1);
+        if ((u32) (scene->mState - BEST_RECORDS_STATE_OPEN_OBJ) <= 2 && scene->mRowHasRecord[i] != 0) {
+            func_02102c14(2, *cellId, TRUE);
         } else {
-            func_02102c14(2, *v2, 0);
+            func_02102c14(2, *cellId, FALSE);
         }
-        v2++;
+        cellId++;
     }
-    func_021248fc(v1);
+    UpdateBestRecordsRankCells(scene);
 }

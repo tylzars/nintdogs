@@ -23,16 +23,16 @@ struct Unk02159e38B *data_02159e38;
 u16 data_02159e34;
 void *data_02159e3c;
 
-static inline void func_020d135c_inline(struct Unk020d154c *a0) {
+static inline void func_020d135c_inline(struct SaveArea *a0) {
     s16 i;
 
     a0->mUnk_00 = 0xffff;
     a0->mUnk_02 = 0;
-    a0->mUnk_04 = 0;
-    a0->mUnk_08 = 0;
+    a0->mEntrySize = 0;
+    a0->mCardOffset = 0;
     a0->mUnk_0c = 0;
     for (i = 0; i < 2; i++) {
-        a0->mUnk_10[i] = 0;
+        a0->mBuffers[i] = 0;
     }
 }
 
@@ -91,7 +91,7 @@ static inline s32 func_020d1164_inline(s32 a0, s32 a1) {
 
 s32 func_020d1164(void *a0, s32 a1, s32 a2) {
     s32 v1;
-    struct Unk020d154c *v2;
+    struct SaveArea *v2;
     s32 v3;
     s32 v4;
 
@@ -121,7 +121,7 @@ s32 func_020d1164(void *a0, s32 a1, s32 a2) {
             v3 = func_020d1164_inline(0xa400, a2 * 0x1ea0);
             break;
     }
-    if (!v2->mUnk_10[0]) {
+    if (!v2->mBuffers[0]) {
         v1 = func_020d17a8(v2, a0, a1, v3);
         v4 = func_020d154c(v2);
         if (v1 == 0) {
@@ -186,17 +186,17 @@ s32 func_020d0f88(void *a0) {
     return v5;
 }
 
-static inline void func_020d0cc8_inline(struct Unk020d154c *a0) {
+static inline void func_020d0cc8_inline(struct SaveArea *a0) {
     s16 i;
 
     if (a0->mUnk_0c != data_02159e3c) {
         a0->mUnk_00 = 0xffff;
         a0->mUnk_02 = 0;
-        a0->mUnk_04 = 0;
-        a0->mUnk_08 = 0;
+        a0->mEntrySize = 0;
+        a0->mCardOffset = 0;
         a0->mUnk_0c = 0;
         for (i = 0; i < 2; i++) {
-            a0->mUnk_10[i] = 0;
+            a0->mBuffers[i] = 0;
         }
     }
 }
@@ -218,11 +218,11 @@ void func_020d0cc8(void) {
 
 s32 func_020d0c6c(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v1;
-    struct Unk020d154c *v2;
+    struct SaveArea *v2;
 
     v1 = 0;
     v2 = func_020d28d8(a0, a1);
-    if (v2->mUnk_10[0] && (a3 != 0 || v2->mUnk_0c != data_02159e3c)) {
+    if (v2->mBuffers[0] && (a3 != 0 || v2->mUnk_0c != data_02159e3c)) {
         v1 = func_020d18ac(v2, a2, 0);
     }
     return v1;
@@ -232,26 +232,26 @@ s32 func_020d0928(s32 a0) {
     s32 v1;
     struct Unk02159e38B *v2;
     s32 v3;
-    struct Unk020d154c *v4;
-    struct Unk020d154c *v5;
+    struct SaveArea *v4;
+    struct SaveArea *v5;
     u16 v6;
     s32 v7;
-    struct Unk020d154c *v8;
+    struct SaveArea *v8;
     u16 v11;
     s32 v10;
     u16 v9;
-    struct Unk020d154c *v12;
-    struct Unk020d154c *v13;
-    struct Unk020d154c *v14;
+    struct SaveArea *v12;
+    struct SaveArea *v13;
+    struct SaveArea *v14;
     u16 v15;
     s32 v16;
-    struct Unk020d154c *v17;
+    struct SaveArea *v17;
     u32 v18;
     s32 v19;
     u16 v20;
-    struct Unk020d154c *v21;
+    struct SaveArea *v21;
     u32 v22;
-    struct Unk020d154c *v23;
+    struct SaveArea *v23;
     struct Unk020d1cdcZ *v24;
 
     v1 = 0;
@@ -263,12 +263,12 @@ s32 func_020d0928(s32 a0) {
     CARD_LockBackup(data_02159e34);
     v3 = 0;
     v4 = func_020d28d8(v3, v3);
-    if (v4->mUnk_10[0] != 0 && (a0 != 0 || v4->mUnk_0c != data_02159e3c)) {
+    if (v4->mBuffers[0] != 0 && (a0 != 0 || v4->mUnk_0c != data_02159e3c)) {
         v3 = func_020d18ac(v4, 0, 0);
     }
     if (v3 != 0) {
         v5 = func_020d28d8(0, 0);
-        v24 = v5->mUnk_10[0] + v5->mUnk_04 - 8;
+        v24 = v5->mBuffers[0] + v5->mEntrySize - 8;
         if (v24->mUnk_00 == 0x544f5458) {
             v1 = 1;
         }
@@ -277,7 +277,7 @@ s32 func_020d0928(s32 a0) {
     v7 = 0;
     do {
         v8 = func_020d28d8(1, v6);
-        if (v8->mUnk_10[0] != 0 && (a0 != 0 || v8->mUnk_0c != data_02159e3c)) {
+        if (v8->mBuffers[0] != 0 && (a0 != 0 || v8->mUnk_0c != data_02159e3c)) {
             func_020d18ac(v8, v7, v7);
         }
         v6++;
@@ -287,25 +287,25 @@ s32 func_020d0928(s32 a0) {
     do {
         for (v11 = 0; v11 < 0x14; v11++) {
             v12 = func_020d28d8(2, v9);
-            if (v12->mUnk_10[0] != 0 && (a0 != 0 || v12->mUnk_0c != data_02159e3c)) {
+            if (v12->mBuffers[0] != 0 && (a0 != 0 || v12->mUnk_0c != data_02159e3c)) {
                 func_020d18ac(v12, v11, v10);
             }
         }
         v9++;
     } while (v9 < 3);
     v13 = func_020d28d8(6, 0);
-    if (v13->mUnk_10[0] != 0 && (a0 != 0 || v13->mUnk_0c != data_02159e3c)) {
+    if (v13->mBuffers[0] != 0 && (a0 != 0 || v13->mUnk_0c != data_02159e3c)) {
         func_020d18ac(v13, 0, 0);
     }
     v14 = func_020d28d8(3, 0);
-    if (v14->mUnk_10[0] != 0 && (a0 != 0 || v14->mUnk_0c != data_02159e3c)) {
+    if (v14->mBuffers[0] != 0 && (a0 != 0 || v14->mUnk_0c != data_02159e3c)) {
         func_020d18ac(v14, 0, 0);
     }
     v15 = 0;
     v16 = 0;
     do {
         v17 = func_020d28d8(4, v15);
-        if (v17->mUnk_10[0] != 0 && (a0 != 0 || v17->mUnk_0c != data_02159e3c)) {
+        if (v17->mBuffers[0] != 0 && (a0 != 0 || v17->mUnk_0c != data_02159e3c)) {
             func_020d18ac(v17, v16, v16);
         }
         v15++;
@@ -315,7 +315,7 @@ s32 func_020d0928(s32 a0) {
     do {
         for (v20 = 0; v20 < 0x14; v20++) {
             v21 = func_020d28d8(5, v18);
-            if (v21->mUnk_10[0] != 0 && (a0 != 0 || v21->mUnk_0c != data_02159e3c)) {
+            if (v21->mBuffers[0] != 0 && (a0 != 0 || v21->mUnk_0c != data_02159e3c)) {
                 func_020d18ac(v21, v20, v19);
             }
         }
@@ -326,7 +326,7 @@ s32 func_020d0928(s32 a0) {
         return v22;
     }
     v23 = func_020d28d8(0, 0);
-    if (v23->mUnk_10[0] == 0) {
+    if (v23->mBuffers[0] == 0) {
         return (s32) v23;
     }
     return func_020d18ac(v23, 0, 1);

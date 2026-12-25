@@ -7,6 +7,13 @@
 #include "code_020033f8.h"
 #include "main/code_020ec1ec.h"
 
+#define FRIEND_INFO_STATE_BG_IN 0
+#define FRIEND_INFO_STATE_OBJ_IN 1
+#define FRIEND_INFO_STATE_MAIN 2
+#define FRIEND_INFO_STATE_OBJ_OUT 3
+#define FRIEND_INFO_STATE_BG_OUT 4
+#define FRIEND_INFO_STATE_PRESS 5
+#define FRIEND_INFO_STATE_CONFIRM_ERASE 6
 struct NumberDisplay;
 struct TouchButton;
 struct Unk021229f8;
@@ -23,12 +30,12 @@ struct Unk021229f8 {
     /* 0008 */ s32 mUnk_08;
     /* 000c */ s32 mUnk_0c;
     /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
+    /* 0014 */ s32 mCellShiftX;
     /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
-    /* 0020 */ s32 mUnk_20;
+    /* 001c */ BOOL mBackPressed;
+    /* 0020 */ s32 mButtonShiftX;
     /* 0024 */ struct TouchButton mUnk_24;
-    /* 0060 */ s32 mUnk_60;
+    /* 0060 */ BOOL mErasePending;
     /* 0064 */ struct NumberDisplay mUnk_64;
     /* 008c */ struct NumberDisplay mUnk_8c;
     /* 00b4 */ struct NumberDisplay mUnk_b4;
@@ -39,13 +46,13 @@ struct Unk021229f8 {
 extern const u8 data_02131a5c[];
 extern struct SceneHandlers data_0214bbbc;
 
-void func_021228f4(void);
-void func_02122910(void);
-void func_02122914(void);
-void func_02122940(void);
-void func_02122944(void);
-void func_02122948(struct Unk021229f8 *a0);
-void func_021229f8(struct Unk021229f8 *a0);
-void func_02122d4c(void);
-void func_02122d50(void);
-void func_02122d54(struct Unk021229f8 *a0);
+void UpdateFriendInfoSceneLeave(void);
+void NopSetupFriendInfoSceneLeave(void);
+void UpdateFriendInfoSceneEnter(void);
+void NopSetupFriendInfoSceneEnter(void);
+void NopFriendInfoSceneAfterTransfer(void);
+void FriendInfoSceneBeforeTransfer(struct Unk021229f8 *scene);
+void UpdateFriendInfoSceneMain(struct Unk021229f8 *scene);
+void NopSetupFriendInfoSceneMain(void);
+void NopUpdateFriendInfoScene(void);
+void InitFriendInfoScene(struct Unk021229f8 *scene);

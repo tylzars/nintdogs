@@ -3,66 +3,88 @@
 #include "types.h"
 #include "code_0209d0ac.h"
 
+#define HOTEL_ACTION_SWAP 0
+#define HOTEL_ACTION_BOARD 1
+#define HOTEL_ACTION_PICK_UP 2
+#define HOTEL_ACTION_ERASE 3
+#define PICK_SOURCE_HOME 0
+#define PICK_SOURCE_HOTEL 1
+#define PICK_SOURCE_BOTH 2
+#define HOTEL_SELECT_STATE_MAIN 0
+#define HOTEL_SELECT_STATE_FLASH 1
+#define HOTEL_SELECT_STATE_CONFIRM 2
+#define HOTEL_SELECT_STATE_CONFIRM_ERASE 3
+#define HOTEL_SELECT_STATE_REFUSED 4
+#define HOTEL_SELECT_STATE_BACK 5
+#define HOTEL_SELECT_STATE_SHOW_HOTEL 6
+#define HOTEL_SELECT_STATE_SAVE_WAIT 7
+#define HOTEL_SELECT_STATE_DONE_MESSAGE 8
+#define HOTEL_SELECT_STATE_RUN_ACTION 9
+#define HOTEL_SELECT_STATE_SHOW_DOG_WAIT 0xa
+#define HOTEL_SELECT_STATE_SHOW_DOG 0xb
+#define HOTEL_SELECT_STATE_HIDE_DOG_WAIT 0xc
+#define HOTEL_SELECT_STATE_HIDE_DOG 0xd
 struct Unk020a2428;
-struct Unk020a3cacZ;
-struct Unk020d154c;
+struct DogName;
+struct SaveArea;
 
-struct Unk020a2428A {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
+struct HotelRowSlide {
+    /* 0 */ s32 mOffsetX;
+    /* 4 */ BOOL mIsDone;
 };
 
-struct Unk020a2428B {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+struct DogRowCells {
+    /* 0 */ u16 mButtonCellId;
+    /* 2 */ u16 mIconCellId;
+    /* 4 */ u16 mNameCellId;
+    /* 6 */ u16 mNameLabelId;
 };
 
-struct Unk020a3cacZ {
+struct DogName {
     /* 0 */ u16 mUnk_00[8];
 };
 
 struct Unk020a2428 {
     /* 0000 */ s32 mUnk_00;
-    /* 0004 */ s32 mUnk_04;
-    /* 0008 */ s32 mUnk_08;
-    /* 000c */ s32 mUnk_0c;
-    /* 0010 */ s32 mUnk_10;
-    /* 0014 */ s32 mUnk_14;
-    /* 0018 */ s32 mUnk_18;
-    /* 001c */ s32 mUnk_1c;
+    /* 0004 */ s32 mHomeDogCount;
+    /* 0008 */ s32 mHotelDogCount;
+    /* 000c */ s32 mHomeDogIndex;
+    /* 0010 */ s32 mHotelDogIndex;
+    /* 0014 */ s32 mMessageId;
+    /* 0018 */ BOOL mShowHotelPending;
+    /* 001c */ s32 mPickSource;
     /* 0020 */ s32 mUnk_20;
-    /* 0024 */ struct Unk020a2428A mUnk_24[5];
-    /* 004c */ struct Unk020a2428B mUnk_4c[3];
-    /* 0064 */ struct Unk020a2428B mUnk_64[5];
-    /* 008c */ struct Unk02123cfc_108 mUnk_8c[3];
-    /* 00b0 */ struct Unk02123cfc_108 mUnk_b0[5];
-    /* 00ec */ struct Unk020a3cacZ mUnk_ec[3];
-    /* 011c */ struct Unk020a3cacZ mUnk_11c[5];
+    /* 0024 */ struct HotelRowSlide mRowSlides[5];
+    /* 004c */ struct DogRowCells mHomeDogCells[3];
+    /* 0064 */ struct DogRowCells mHotelDogCells[5];
+    /* 008c */ struct Unk02123cfc_108 mHomeDogIcons[3];
+    /* 00b0 */ struct Unk02123cfc_108 mHotelDogIcons[5];
+    /* 00ec */ struct DogName mHomeDogNames[3];
+    /* 011c */ struct DogName mHotelDogNames[5];
     /* 016c */ u8 pad_16c[0x1aac];
-    /* 1c18 */ s16 mUnk_1c18;
-    /* 1c1a */ s16 mUnk_1c1a;
+    /* 1c18 */ s16 mTouchX;
+    /* 1c1a */ s16 mTouchY;
     /* 1c1c */ u8 pad_1c1c[0xd8];
-    /* 1cf4 */ s32 mUnk_1cf4;
+    /* 1cf4 */ s32 mHotelAction;
 };
 
-struct Unk020d154c {
+// Save records of one kind: mBuffers[0] is the data, mBuffers[1] its mirror.
+struct SaveArea {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u16 mUnk_02;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
+    /* 04 */ s32 mEntrySize;
+    /* 08 */ s32 mCardOffset;
     /* 0c */ s32 *mUnk_0c;
-    /* 10 */ void *mUnk_10[2];
+    /* 10 */ void *mBuffers[2];
 };
 
-void func_020a2428(struct Unk020a2428 *a0, s32 a1);
+void UpdateHotelSelectSceneMain(struct Unk020a2428 *scene, s32 pickedCell);
 
-void func_020a31f4(struct Unk020a2428 *a0);
-void func_020a3228(void);
+void SetupHotelSelectSceneMain(struct Unk020a2428 *scene);
+void NopUpdateHotelSelectScene(void);
 
 struct SceneHandlers;
 
 extern struct SceneHandlers data_0213e26c;
 
-void func_020a322c(struct Unk020a2428 *a0);
+void InitHotelSelectScene(struct Unk020a2428 *scene);

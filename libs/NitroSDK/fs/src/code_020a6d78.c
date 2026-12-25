@@ -210,9 +210,9 @@ void func_020a6df8(s16 a0) {
                              func_ov005_02164a3c,
                              func_020c2a4c,
                              func_020c2a3c,
-                             func_02124c80,
-                             func_02124bf0,
-                             func_02124b60};
+                             InitWalkItem72,
+                             InitWalkItem73,
+                             InitWalkItem74};
 
         v12 = v8 - 0x4f;
         v13 = b0[v8];
