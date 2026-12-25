@@ -114,50 +114,50 @@ data_ov006_02163d5c kind:data(any) addr:0x02163d5c
 data_ov006_02163d84 kind:data(any) addr:0x02163d84
 data_ov006_02163e40 kind:data(any) addr:0x02163e40
 data_ov006_02163e48 kind:data(any) addr:0x02163e48
-@5797 kind:data(any) addr:0x02163e54 local
-@5794 kind:data(any) addr:0x02163e6c local
+@5961 kind:data(any) addr:0x02163e54 local
+@5958 kind:data(any) addr:0x02163e6c local
 data_ov006_02163e84 kind:data(any) addr:0x02163e84
-@6158 kind:data(any) addr:0x02163e9c local
-@5452 kind:data(any) addr:0x02163eb4 local
+@6322 kind:data(any) addr:0x02163e9c local
+@5618 kind:data(any) addr:0x02163eb4 local
 gAgilityHurdleAPrefix kind:data(any) addr:0x02163eb8
-@5754 kind:data(any) addr:0x02163ebc local
-@5755 kind:data(any) addr:0x02163ed4 local
-@5449 kind:data(any) addr:0x02163ee8 local
+@5920 kind:data(any) addr:0x02163ebc local
+@5921 kind:data(any) addr:0x02163ed4 local
+@5615 kind:data(any) addr:0x02163ee8 local
 gAgilityHurdleBPrefix kind:data(any) addr:0x02163eec
-@5732 kind:data(any) addr:0x02163ef0 local
-@5733 kind:data(any) addr:0x02163f08 local
-@5501 kind:data(any) addr:0x02163f1c local
+@5898 kind:data(any) addr:0x02163ef0 local
+@5899 kind:data(any) addr:0x02163f08 local
+@5667 kind:data(any) addr:0x02163f1c local
 gAgilitySeesawPrefix kind:data(any) addr:0x02163f20
-@5713 kind:data(any) addr:0x02163f24 local
-@5714 kind:data(any) addr:0x02163f3c local
+@5879 kind:data(any) addr:0x02163f24 local
+@5880 kind:data(any) addr:0x02163f3c local
 gAgilityBarBPrefix kind:data(any) addr:0x02163f54
-@5449 kind:data(any) addr:0x02163f58 local
-@5455 kind:data(any) addr:0x02163f5c local
-@5456 kind:data(any) addr:0x02163f64 local
-@5453 kind:data(any) addr:0x02163f6c local
-@5454 kind:data(any) addr:0x02163f74 local
-@5457 kind:data(any) addr:0x02163f7c local
-@5452 kind:data(any) addr:0x02163f84 local
-@5451 kind:data(any) addr:0x02163f8c local
-@5450 kind:data(any) addr:0x02163f94 local
+@5615 kind:data(any) addr:0x02163f58 local
+@5621 kind:data(any) addr:0x02163f5c local
+@5622 kind:data(any) addr:0x02163f64 local
+@5619 kind:data(any) addr:0x02163f6c local
+@5620 kind:data(any) addr:0x02163f74 local
+@5623 kind:data(any) addr:0x02163f7c local
+@5618 kind:data(any) addr:0x02163f84 local
+@5617 kind:data(any) addr:0x02163f8c local
+@5616 kind:data(any) addr:0x02163f94 local
 gAgilityBarBJointNames kind:data(any) addr:0x02163f9c
-@5826 kind:data(any) addr:0x02163fbc local
-@5294 kind:data(any) addr:0x02163fd0 local
+@5991 kind:data(any) addr:0x02163fbc local
+@5460 kind:data(any) addr:0x02163fd0 local
 data_ov006_02163fd4 kind:data(any) addr:0x02163fd4
-@5334 kind:data(any) addr:0x02163fd8 local
+@5500 kind:data(any) addr:0x02163fd8 local
 gAgilityArchiveName kind:data(any) addr:0x02163ff0
-@5294 kind:data(any) addr:0x02163ff4 local
-@5308 kind:data(any) addr:0x02163ff8 local
-@5378 kind:data(any) addr:0x0216400c local
+@5460 kind:data(any) addr:0x02163ff4 local
+@5474 kind:data(any) addr:0x02163ff8 local
+@5544 kind:data(any) addr:0x0216400c local
 data_ov006_02164024 kind:data(any) addr:0x02164024
-@5053 kind:data(any) addr:0x02164028 local
-@5515 kind:data(any) addr:0x0216402c local
-@5516 kind:data(any) addr:0x02164044 local
-@5517 kind:data(any) addr:0x02164054 local
-@5518 kind:data(any) addr:0x0216406c local
-@5519 kind:data(any) addr:0x02164080 local
-@5520 kind:data(any) addr:0x02164094 local
-@5521 kind:data(any) addr:0x021640a8 local
+@5185 kind:data(any) addr:0x02164028 local
+@5647 kind:data(any) addr:0x0216402c local
+@5648 kind:data(any) addr:0x02164044 local
+@5649 kind:data(any) addr:0x02164054 local
+@5650 kind:data(any) addr:0x0216406c local
+@5651 kind:data(any) addr:0x02164080 local
+@5652 kind:data(any) addr:0x02164094 local
+@5653 kind:data(any) addr:0x021640a8 local
 gAgilityBarBJointIds kind:bss addr:0x021640c0
 gAgilityBarBMtxs kind:bss addr:0x021640e0
 data_ov006_02164260 kind:bss addr:0x02164260

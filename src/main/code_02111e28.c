@@ -27,7 +27,7 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void InitBiscuitItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct Unk02111dac *work;
 
     InitItem(item, 0x3a);

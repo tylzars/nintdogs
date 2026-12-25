@@ -111,7 +111,7 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, gOptionSystemBoxIds[loopIndex], 0);
         ClearTextBoxByKey(0, gOptionSystemBoxIds[loopIndex]);
         PrintTextBox(0, labelLayout, gOptionSystemBoxIds[loopIndex], gOptionSystemLabelIds[loopIndex],
-                     func_020cbbe8(data_02159e30->mUnk_30, 0xc9, loopIndex));
+                     func_020cbbe8(data_02159e30->mUnk_04[11], 0xc9, loopIndex));
     }
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;

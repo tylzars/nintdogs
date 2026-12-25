@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "screen_data_unpack.h"
 
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct Unk020dc008;
 struct CompeFieldArgs;
 struct Unk021444acB;
@@ -35,7 +35,7 @@ struct Unk02159e9cB {
 extern struct Unk02159e9cB *gCompeLogo;
 
 void UpdateScriptState(struct Unk0203b934_108 *field);
-struct Unk020dc008 *CreateCompeEndTask(struct Unk0207d42cB **heap);
+struct Unk020dc008 *CreateCompeEndTask(NNSFndHeapHandle heap);
 void UpdateCompeEndTask(struct Unk020dc008 *task);
 void NopCompeEndTaskCallback(void);
 struct Unk02159e9cB **ClearCompeLogoPointer(void);
@@ -43,6 +43,6 @@ void StartCompeLogo(void);
 void UpdateCompeLogo(void);
 void UploadCompeLogo(void);
 struct Unk02159e9cB *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass);
-struct Unk020dc008 *CreateAgilityCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct CompeFieldArgs *compe);
+struct Unk020dc008 *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
 void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass);
 s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival);

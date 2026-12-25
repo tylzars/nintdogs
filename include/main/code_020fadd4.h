@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#include "code_02002e40.h"
+
 #include "main/code_020ec1ec.h"
 // Steps of a panel from taking it to closing it
 #define PANEL_STATE_CLOSED 0
@@ -34,12 +36,6 @@ struct CountNumberPanel {
 struct Unk020fb590 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
-};
-
-struct PointNotice {
-    /* 0 */ s32 mKind;
-    /* 4 */ s32 mPoints;
-    /* 8 */ s32 mTimer;
 };
 
 struct DcPointPanel {

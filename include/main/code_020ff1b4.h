@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "graphic_resource_unpack.h"
 #include "code_02085d14.h"
 #include "code_0209d0ac.h"
 #include "screen_data_unpack.h"
 
-struct Unk0207d42cB;
 struct ArchiveName;
 struct Unk020ff1b4Y;
 struct ImageObj;
@@ -38,7 +38,7 @@ void *LoadConsoleArchive(s32 archiveId);
 void Build2DArchivePath(char *path, s32 size, char *name);
 void ReleaseConsoleArchives(void);
 s32 RecordConsoleHeapState(void);
-void InitConsoleArchives(struct Console *archives, struct Unk0207d42cB **heap);
+void InitConsoleArchives(struct Console *archives, NNSFndHeapHandle heap);
 s32 CopyOwnedItems(s32 category, void *output, u16 capacity);
 void RefreshItemCounts(void);
 struct ItemEntry *FindItem(s32 kind, s32 itemId);

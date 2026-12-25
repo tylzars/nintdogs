@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_020aa218.h"
 
 struct Motion;
-struct Unk0207d42cB;
 struct Unk02081174;
 struct ItemObject;
 struct Unk020b114cB;
@@ -47,6 +47,6 @@ void func_0211356c(void);
 void func_02113570(struct ItemObject *a0, Vec3 *a1);
 void func_021135b4(struct ItemObject *a0, Vec3 *a1);
 void func_0211361c(struct ItemObject *a0, Vec3 *a1);
-void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_021136a0(struct ItemObject *a0, NNSFndHeapHandle a1);
 s32 func_02113740(struct ItemObject *a0);
 void func_0211374c(struct ItemObject *a0);

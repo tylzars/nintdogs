@@ -148,7 +148,7 @@ void UpdateFieldMode8005Work(struct Unk020ecb28 *work) {
     }
 }
 
-struct Unk020ecb28 *CreateFieldMode8005Work(struct Unk0207d42cB **heap) {
+struct Unk020ecb28 *CreateFieldMode8005Work(NNSFndHeapHandle heap) {
     struct Unk020ecb28 *work;
 
     work = func_020038a8(heap, 0x20);
@@ -163,7 +163,7 @@ struct Unk020ecb28 *CreateFieldMode8005Work(struct Unk0207d42cB **heap) {
 
 s32 RunScanStopScreen(void) {
     s32 running;
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk0200562c *object;
     struct Unk020068b4Z config;
     struct Unk02005e08 setup;
@@ -324,7 +324,7 @@ void UpdateFieldMode11Work(struct Unk020dc008 *work) {
     }
 }
 
-struct Unk020dc008 *CreateFieldMode11Work(struct Unk0207d42cB **heap) {
+struct Unk020dc008 *CreateFieldMode11Work(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
     work = func_020038a8(heap, 0x1c);

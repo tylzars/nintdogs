@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
 struct DogObject;
-struct Unk0207d42cB;
 struct Unk02081174;
 struct ItemObject;
 struct Unk0215a070;
@@ -55,6 +55,6 @@ void func_ov005_02163d34(struct ItemObject *a0);
 void func_ov005_02163e70(struct ItemObject *a0);
 void func_ov005_02163ebc(struct ItemObject *a0);
 void func_ov005_02163fc4(struct ItemObject *a0);
-void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_ov005_02164024(struct ItemObject *a0, NNSFndHeapHandle a1);
 void func_ov005_02164090(struct Unk02081174 *a0);
 void func_ov005_021640a8(struct ItemObject *a0);

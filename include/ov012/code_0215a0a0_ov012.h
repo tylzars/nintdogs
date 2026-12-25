@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct View3d;
 struct Unk0200562c;
 struct Unk02006cb4;
-struct Unk0207d42cB;
 struct Console;
 struct ConsoleTestWork;
 
@@ -28,7 +28,7 @@ s32 RunConsoleTestScreen(void);
 void DrawConsoleTestWhileFading(void);
 void UpdateConsoleTestWhileFading(void);
 void InitConsoleTestScreen(void);
-struct View3d *CreateConsoleTestScene(struct Unk0207d42cB **heap);
+struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap);
 void InitConsoleTestWork(void *heap, s32 archiveKind);
-struct Unk0200562c *CreateConsoleTestDisplay(struct Unk0207d42cB **heap);
+struct Unk0200562c *CreateConsoleTestDisplay(NNSFndHeapHandle heap);
 void NopConsoleTestCallback3(void);

@@ -84,7 +84,8 @@ void PrintTrainingPageText(void) {
     label = func_02085ce8(gTrainingBook->mUnk_c168, 0);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     font = gFont;
-    text = func_020cbbe8(data_02159e30->mUnk_2c, gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 0);
+    text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
+                         0);
     func_020cacf0(&printer, font, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, (u8) label->mUnk_06,
                   0);
     FormatDecimal(gTrainingPageCounts[gTrainingBook->mUnk_00], digits[0]);
@@ -101,7 +102,8 @@ void PrintTrainingPageText(void) {
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mUnk_00_12 = 0;
     labelY.mUnk_00_14 = 0;
-    text = func_020cbbe8(data_02159e30->mUnk_2c, gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5, 1);
+    text = func_020cbbe8(data_02159e30->mUnk_04[10], gTrainingBook->mUnk_00 * 100 + 0x2af8 + gTrainingBook->mUnk_0c * 5,
+                         1);
     CenterTrainingLabel(&labelY, func_020cb514(gFont, text, label->mUnk_05));
     func_020cacf0(&printer, gFont, &canvas, labelX, labelY, label->mUnk_04, label->mUnk_05, text, 1, 0);
     NNS_GfdRegisterNewVramTransferTask(0x16, 0, gTrainingBook->mUnk_34, 0x6000);
@@ -177,7 +179,7 @@ void UpdateTrainingCategoryCells(void) {
     }
 }
 
-static inline void *LoadTrainingSubFile(struct Unk0207d42cB **heap, char *name) {
+static inline void *LoadTrainingSubFile(NNSFndHeapHandle heap, char *name) {
     u8 dir[10];
     char path[64];
 
@@ -186,7 +188,7 @@ static inline void *LoadTrainingSubFile(struct Unk0207d42cB **heap, char *name) 
     return LoadFileToHeap(heap, path);
 }
 
-static inline void *LoadTrainingFileFromDir(struct Unk0207d42cB **heap, char *name, char *subDir) {
+static inline void *LoadTrainingFileFromDir(NNSFndHeapHandle heap, char *name, char *subDir) {
     u8 dir[10];
     char path[64];
 
@@ -195,7 +197,7 @@ static inline void *LoadTrainingFileFromDir(struct Unk0207d42cB **heap, char *na
     return LoadFileToHeap(heap, path);
 }
 
-void InitTrainingBook(struct Unk0207d42cB **heap, s32 category) {
+void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     s32 i;
     s32 j;
     void *objPaletteFile;

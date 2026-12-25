@@ -43,7 +43,7 @@
 #include "render_object_resources_2.h"
 #include "sound_archive_open_and_lookup.h"
 
-void InitBallAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallState;
@@ -60,7 +60,7 @@ void InitBallAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
     item->mModelObject.mShpId = 0;
 }
 
-void InitBallDItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitBallDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 2);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallState;

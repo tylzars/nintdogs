@@ -200,12 +200,12 @@ gBathPoint4Offset kind:data(any) addr:0x02165eac
 gBathPoint1Offset kind:data(any) addr:0x02165eb0
 gBathPoint0Offset kind:data(any) addr:0x02165eb4
 gBathPartPercents kind:data(any) addr:0x02165eb8
-@5663 kind:data(any) addr:0x02165ec4 local
-@5664 kind:data(any) addr:0x02165ec8 local
-@5665 kind:data(any) addr:0x02165ee0 local
-@5666 kind:data(any) addr:0x02165ef4 local
-@5667 kind:data(any) addr:0x02165ef8 local
-@5668 kind:data(any) addr:0x02165f0c local
+@5829 kind:data(any) addr:0x02165ec4 local
+@5830 kind:data(any) addr:0x02165ec8 local
+@5831 kind:data(any) addr:0x02165ee0 local
+@5832 kind:data(any) addr:0x02165ef4 local
+@5833 kind:data(any) addr:0x02165ef8 local
+@5834 kind:data(any) addr:0x02165f0c local
 data_ov005_02165f10 kind:data(any) addr:0x02165f10
 data_ov005_02165f14 kind:data(any) addr:0x02165f14
 data_ov005_02165f18 kind:data(any) addr:0x02165f18
@@ -218,7 +218,7 @@ gShowerTiltMax kind:data(any) addr:0x02165f40
 gShowerTiltMin kind:data(any) addr:0x02165f44
 gShowerScale kind:data(any) addr:0x02165f48
 gShowerSplashOffset kind:data(any) addr:0x02165f4c
-@5816 kind:data(any) addr:0x02165f50 local
+@5824 kind:data(any) addr:0x02165f50 local
 gShowerNsbtaPath kind:data(any) addr:0x02165f5c
 gBrushShadowScale kind:data(any) addr:0x02165f70
 gBrushScale kind:data(any) addr:0x02165f74

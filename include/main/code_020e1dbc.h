@@ -1,11 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct Unk020dc008;
-struct Unk020e1d68;
 struct CompeLogoTask;
 struct Unk020e2924Z;
 struct DogSelectRefusalMessage;
@@ -37,9 +36,9 @@ struct DogSelectRefusalMessage {
 
 extern struct DogSelectRefusalMessage gDogSelectRefusalMessages[];
 
-void ApplyFieldExitRequest(struct Unk020e1d68 *task);
+void ApplyFieldExitRequest(struct Unk020dc008 *task);
 void NopFieldExitTaskCallback(void);
-struct Unk020dc008 *CreateDogSelectTask(struct Unk0207d42cB **heap, void *args);
+struct Unk020dc008 *CreateDogSelectTask(NNSFndHeapHandle heap, void *args);
 s32 GetDogSelectMessageVariant(struct Unk020dc008 *task);
 void UpdateDogSelectTask(struct Unk020dc008 *task);
 void SetDogSelectTaskResult(struct Unk020dc008 *task);
@@ -48,7 +47,7 @@ void UpdateDogSelectState(struct Unk0203b934_108 *field);
 void UpdateDogSelectPrompt(struct Unk0203b934_108 *field);
 s32 GetDogSelectRefusal(s32 dogSlot);
 u16 *GetPickedDogNameInsert(s32 tag, s32 a1);
-struct CompeLogoTask *CreateCompeLogoTask(struct Unk0207d42cB **heap);
+struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap);
 void UpdateCompeLogoTask(struct CompeLogoTask *task);
 void EmitCompeLogoEffects(void);
 void NopCompeLogoTaskCallback(void);

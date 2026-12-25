@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_020861e0.h"
 #include "main/code_020f4f70.h"
 #include "graphic_resource_unpack.h"
@@ -10,8 +11,6 @@
 struct Unk02002e48;
 struct Unk02002fe8Z;
 struct Unk021540d0;
-struct Unk0207d42cB;
-struct Unk0207d42cC;
 struct KeyState;
 
 struct Unk02002e48 {
@@ -32,18 +31,6 @@ struct Unk02002fe8Z {
     /* 14 */ NNSFndHeapHandle mUnk_14;
     /* 18 */ struct Unk02002e48 mUnk_18;
     /* 34 */ NNSFndHeapHandle mUnk_34;
-};
-
-struct Unk0207d42cC {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unk0207d42cB {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ struct Unk0207d42cB *mUnk_0c;
-    /* 10 */ struct Unk0207d42cC mUnk_10;
 };
 
 struct KeyState {
@@ -127,7 +114,6 @@ struct Unk02085ce8;
 struct ShopParams;
 struct Unk020cbf5c;
 struct BgImage;
-struct Unk020ee564;
 struct DateHour;
 struct DateTime;
 struct TextBox;
@@ -136,9 +122,7 @@ struct ObjTextBoxData;
 struct Unk020f240cY;
 struct KeepState;
 struct Unk020f8ca0;
-struct Unk020f8f04B;
-struct Unk020f931c;
-struct Unk020f94a4;
+struct DsPointText;
 struct Unk020fbcb0;
 struct CellState;
 struct Clock3d;
@@ -266,6 +250,37 @@ struct Unk0207e314 {
     /* c */ s32 mUnk_0c;
 };
 
+struct DogSelectPick {
+    /* 0 */ s32 mEnabled;
+    /* 4 */ s16 mDogIndex;
+};
+
+struct KeyboardSettings {
+    /* 0 */ s32 mLayout;
+    /* 4 */ s32 mSizeKind;
+    /* 8 */ s32 mCanCancel;
+    /* c */ u16 *mInitialText;
+};
+
+struct PointNotice {
+    /* 0 */ s32 mKind;
+    /* 4 */ s32 mPoints;
+    /* 8 */ s32 mTimer;
+};
+
+struct DsPointText {
+    /* 00 */ s32 mUnk_00;
+    /* 04 */ s32 mUnk_04;
+    /* 08 */ s32 mUnk_08;
+    /* 0c */ s32 mUnk_0c;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ u16 mUnk_14;
+    /* 16 */ u8 pad_16[0x2];
+    /* 18 */ s32 mUnk_18;
+    /* 1c */ u16 *mText;
+    /* 20 */ s32 mTextRequested;
+};
+
 struct ShopParams {
     /* 00 */ s32 mShopKind;
     /* 04 */ s32 mItemGroup;
@@ -338,14 +353,6 @@ struct CellState {
     /* a */ s16 mShiftX;
     /* c */ s16 mShiftY;
     /* e */ u8 pad_0e[0x2];
-};
-
-struct Unk020ee564 {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ s32 mUnk_10;
 };
 
 struct IconSlot {
@@ -492,42 +499,11 @@ struct KeepState {
     /* 22a */ u8 pad_22a[0x2];
 };
 
-struct Unk020f87f4X {
-    /* 0 */ s32 mEnabled;
-    /* 4 */ s16 mDogIndex;
-};
-
-struct Unk020f94a4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ u8 *mUnk_0c;
-};
-
 struct Unk020f8ca0 {
     /* 0 */ s32 mUnk_00;
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
-};
-
-struct Unk020f8f04B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
-    /* 16 */ u8 pad_16[0x2];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ u16 *mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
-
-struct Unk020f931c {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
 };
 
 struct ItemEntry {
@@ -665,8 +641,8 @@ struct PanelState {
     /* 054 */ s32 mUnk_54;
     /* 058 */ s32 mUnk_58;
     /* 05c */ u8 pad_5c[0xf8];
-    /* 154 */ struct Unk020f931c mUnk_154;
-    /* 160 */ struct Unk020f8f04B mUnk_160;
+    /* 154 */ struct PointNotice mUnk_154;
+    /* 160 */ struct DsPointText mUnk_160;
     /* 184 */ struct Unk020f8ca0 mUnk_184;
     /* 194 */ u8 pad_194[0x4];
     /* 198 */ s32 mOpenDone;
@@ -710,12 +686,12 @@ struct Console {
     /* 01cf4 */ u16 mItemListStartItemId;
     /* 01cf6 */ u8 pad_1cf6[0x16];
     /* 01d0c */ struct Unk020f9f54 mScriptData;
-    /* 01d20 */ struct Unk020f94a4 mKeyboardSettings;
+    /* 01d20 */ struct KeyboardSettings mKeyboardSettings;
     /* 01d30 */ s32 mUnk_1d30;
     /* 01d34 */ u8 pad_1d34[0x10];
     /* 01d44 */ u16 mAccessoryFocusItemId;
     /* 01d46 */ u8 pad_1d46[0x2];
-    /* 01d48 */ struct Unk020f87f4X mDogSelectPick;
+    /* 01d48 */ struct DogSelectPick mDogSelectPick;
     /* 01d50 */ u8 pad_1d50[0x4];
     /* 01d54 */ s32 mUnk_1d54;
     /* 01d58 */ u8 pad_1d58[0x4];
@@ -797,7 +773,7 @@ struct Console {
 };
 
 s32 _ll_udiv();
-extern struct Unk0207d42cB **data_0214cd94;
+extern NNSFndHeapHandle data_0214cd94;
 extern struct Unk0200562c *data_0214cd98;
 extern struct Unk02005988 data_0214cd9c;
 extern struct Unk02005988 data_0214ce78;

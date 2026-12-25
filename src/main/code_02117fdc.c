@@ -21,7 +21,7 @@
 #include "main/code_02117310.h"
 #include "main/code_0211789c.h"
 
-void InitMBoxAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitMBoxAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x46);
     InitMBoxItem(item, heap);
 }

@@ -130,7 +130,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     s32 v14;
     s16 contestCol;
     s32 v16;
-    struct Unk020ceb98 *itemSlot;
+    struct OwnedItem *itemSlot;
     s16 slotIndex;
     s32 zero;
     s16 itemPos;
@@ -144,7 +144,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     volatile u16 blockFill;
     volatile u16 dogFill;
     volatile u16 hotelFill;
-    struct Unk020d6808W item;
+    struct Unk02131554 item;
     struct RTCDate date;
     struct RTCTime time;
     OwnerInfo ownerInfo;
@@ -208,9 +208,9 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             itemSlot = registry->mUnk_248;
             zero = 0;
             for (slotIndex = 0; slotIndex < 0xc8; slotIndex++, itemSlot++) {
-                itemSlot->mUnk_00 = -1;
-                itemSlot->mUnk_02 = -1;
-                itemSlot->mUnk_03 = zero;
+                itemSlot->mId = -1;
+                itemSlot->mKind = -1;
+                itemSlot->mCount = zero;
             }
             item.mUnk_00 = 2;
             item.mUnk_02 = zero;

@@ -1,13 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
 struct View3d;
 struct NNSG3dRS;
-struct Unk0207d42cB;
 struct DogSoundEmitter;
 struct DogSaveData;
 struct Unk020c7c48W;
@@ -65,9 +65,9 @@ s32 RunDogViewer(void);
 void UploadDogViewerTex(void);
 void UpdateDogViewer(void);
 void InitDogViewer(void);
-void *CreateDogViewerView3d(struct Unk0207d42cB **heap);
-struct LightNode *CreateDogViewerLight(struct Unk0207d42cB **heap, s32 lightIndex);
-struct DogViewer *CreateDogViewer(struct Unk0207d42cB **heap);
+void *CreateDogViewerView3d(NNSFndHeapHandle heap);
+struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex);
+struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap);
 void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload);
 void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
 void RotateDogViewerTail2(struct NNSG3dRS *unused, MtxFx43 *jointMtx);

@@ -132,7 +132,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     ResetTextBoxes();
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x15, 0);
     ClearTextBoxByKey(0, 0x15);
-    PrintTextBoxMessage(0, labelLayout, 0x15, 0, data_02159e30->mUnk_0c, 0xf6e, NULL, GetTrickListTagText);
+    PrintTextBoxMessage(0, labelLayout, 0x15, 0, data_02159e30->mUnk_04[2], 0xf6e, NULL, GetTrickListTagText);
     for (row = 0; row < 6; row++) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0x16, 0);
     }

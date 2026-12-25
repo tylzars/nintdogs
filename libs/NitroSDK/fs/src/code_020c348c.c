@@ -38,8 +38,8 @@
 #include "scan_text_random.h"
 
 void func_020c3b60(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk020c3b60C **v1 = a0->mWork;
-    func_020b103c(a0, a1, (*v1)->mUnk_08, 0);
+    struct Unk0214a3d0 **v1 = a0->mWork;
+    func_020b103c(a0, a1, (*v1)->mUnk_00[2], 0);
 }
 
 void func_020c3b54(struct ItemObject *a0, s32 a1) {

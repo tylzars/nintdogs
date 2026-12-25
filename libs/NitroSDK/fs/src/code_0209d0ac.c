@@ -84,10 +84,10 @@ struct SceneHandlers gShopSceneHandlers = {0,
                                            UpdateShopSceneEnter,
                                            SetupShopSceneLeave,
                                            UpdateShopSceneLeave};
-const struct Unk0209e17cC gShopUpBg00Names = {data_0213dd74, data_0213dc6c, data_0213dc84};
+const struct BgFileNames gShopUpBg00Names = {data_0213dd74, data_0213dc6c, data_0213dc84};
 static char data_0213dd14[] = "/ht_shopUp_bg_03.NCLR";
-const struct Unk0209e17cC gShopUpBg02Names = {data_0213dcb4, data_0213dccc, data_0213dcfc};
-const struct Unk0209e17cC gShopUpBg03Names = {data_0213dd14, data_0213dd44, data_0213dd5c};
+const struct BgFileNames gShopUpBg02Names = {data_0213dcb4, data_0213dccc, data_0213dcfc};
+const struct BgFileNames gShopUpBg03Names = {data_0213dd14, data_0213dd44, data_0213dd5c};
 struct ScrollBarLayout gShopScrollBarLayout = {0x2c, 0, 0x4c, 0x8a};
 static char data_0213dbcc[] = "/ht_shop_bg_00.NCLR";
 static char data_0213dbb8[] = "/ht_shop_bg_02.NCLR";
@@ -96,7 +96,7 @@ static char data_0213dbf4[] = "/ht_shop_obj_03.NCLR";
 static char data_0213dc0c[] = "/ht_shop_obj_02.NCLR";
 static char data_0213db40[] = "/ht_shop_bg_03.NCLR";
 static char data_0213dd2c[] = "/ht_shopUp_bg_05.NSCR";
-const struct Unk0209e17cC gShopUpBg05Names = {data_0213dc9c, data_0213dce4, data_0213dd2c};
+const struct BgFileNames gShopUpBg05Names = {data_0213dc9c, data_0213dce4, data_0213dd2c};
 static char data_0213dba4[] = "/ht_shop_bg_01.NCGR";
 static char data_0213dc24[] = "/ht_shop_obj_00.NCLR";
 static char data_0213db2c[] = "/ht_shop_bg_02.NCGR";
@@ -111,7 +111,7 @@ const struct ShopListFileNames gShopListFileNames[5] = {{data_0213dc54, data_021
 
 void InitShopScene(struct ShopScene *scene) {
     s32 v1;
-    struct Unk0209dc90X *params;
+    struct ShopParams *params;
     const struct ShopListFileNames *fileNames;
     s32 shopKind;
     s32 itemMask;
@@ -127,7 +127,7 @@ void InitShopScene(struct ShopScene *scene) {
     NNSG2dBinaryFileHeader *palette;
     u32 bgKind;
     s32 bgArchive;
-    const struct Unk0209e17cC *bgNames;
+    const struct BgFileNames *bgNames;
     char *screenName;
     s32 row;
     s32 prevScene;
@@ -380,7 +380,7 @@ void SetupShopSceneMain(struct ShopScene *scene) {
 
 void UpdateShopSceneMain(struct ShopScene *scene) {
     s32 state;
-    struct Unk0209dc90X *params;
+    struct ShopParams *params;
     struct Console *console;
     s32 touchX;
     s32 touchY;
@@ -462,7 +462,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             SetKeepTouchEnabled(0);
-            *(struct Unk0209ba74Z *) &params->mItemKind = *(struct Unk0209ba74Z *) &scene->mItems[itemIndex];
+            *(struct Unk02131554 *) &params->mItemKind = *(struct Unk02131554 *) &scene->mItems[itemIndex];
             params->mScroll = scene->mList.mScroll;
             scene->mState = 2;
             return;
@@ -631,7 +631,7 @@ void SetupShopSceneLeave(struct ShopScene *scene) {
 
 void UpdateShopSceneLeave(struct ShopScene *scene) {
     struct Console *console;
-    struct Unk0209dc90X *params;
+    struct ShopParams *params;
     s32 nextScene;
 
     console = gConsole;
@@ -783,7 +783,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     struct ShopParams *params;
     s32 found;
     s32 entryIndex;
-    struct Unk0209d0acW *entry;
+    struct OwnedItem *entry;
     s32 ownedCount;
     s32 ownedTens;
     s32 dogNumber;
@@ -830,15 +830,15 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     found = 0;
     for (entryIndex = found; entryIndex < 0xc8; entryIndex++) {
         entry = GetItemSlot((s16) entryIndex);
-        if (entry->mUnk_02 == params->mItemKind && entry->mUnk_00 == params->mItemId) {
+        if (entry->mKind == params->mItemKind && entry->mId == params->mItemId) {
             found = 1;
-            scene->mOwnedCount = entry->mUnk_03;
+            scene->mOwnedCount = entry->mCount;
             if (params->mItemGroup == 4) {
                 dogNumber = 0;
                 while (dogNumber < CountDogs()) {
                     currentDog = dogNumber;
                     dogNumber++;
-                    if (entry->mUnk_00 == func_0209a238(currentDog)->mWornItemId) {
+                    if (entry->mId == func_0209a238(currentDog)->mWornItemId) {
                         scene->mOwnedCount--;
                     }
                 }

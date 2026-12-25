@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 #include "graphic_resource_unpack.h"
 
 struct Unk020d8674;
 struct GroupNode;
-struct Unk0207d42cB;
 struct Unk020d9938C;
 struct NetPartnerData;
 struct Unk02159e78B;
@@ -15,10 +15,10 @@ extern s32 gFieldModelDrop;
 
 s32 func_020d8594(void);
 s32 func_020d85bc(void);
-void CreateFieldModels(struct Unk0207d42cB **heap, struct GroupNode *parent);
-void LoadFieldModelFiles(struct Unk0207d42cB **heap);
+void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent);
+void LoadFieldModelFiles(NNSFndHeapHandle heap);
 struct Unk02159e78B **ClearFieldPointer(void);
-struct Unk02159e78B *CreateField(struct Unk0207d42cB **heap, s32 fieldKind, s32 dogClass);
+struct Unk02159e78B *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass);
 void InitField(struct Unk02159e78B *field, s32 fieldKind, s32 dogClass);
 s32 LookupFieldIndex(s32 fieldKind, s32 dogClass);
 s32 LookupTheaterFieldIndex(s32 dogClass);
@@ -59,7 +59,7 @@ struct NetFieldArgs {
 
 struct DogSelectArgs {
     /* 0 */ s32 mTag;
-    /* 4 */ u16 mPurpose;
+    /* 4 */ s16 mPurpose;
     /* 6 */ s16 mDogIndex;
     /* 8 */ s16 mClass;
     /* a */ u8 pad_0a[0x2];
@@ -99,13 +99,13 @@ void InitCompeFieldArgs(struct CompeFieldArgs *a0);
 void SetupWalkParkField(s32 dog);
 void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result);
 void SetupKennelIntroField(void);
-struct Unk02159e7cB *CreateFieldSetup(struct Unk0207d42cB **heap);
+struct Unk02159e7cB *CreateFieldSetup(NNSFndHeapHandle heap);
 void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode);
 void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 value6);
 void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, s32 keepIds);
 void SetWalkRoadId(s32 roadId);
 void ClearWalkDataPointer(void);
-void CreateWalkData(struct Unk0207d42cB **heap);
+void CreateWalkData(NNSFndHeapHandle heap);
 void ResetWalkData(void);
 
 struct Unk0214cf5cB;
@@ -154,8 +154,8 @@ extern char gNinlogoDNscrName[];
 void InitBootScreen(s32 *result);
 
 void UpdateBootScreenPrompt(struct BootScreen *screen);
-struct Unk0200562c *CreateBootScreenDisplay(struct Unk0207d42cB **heap);
-struct BootScreen *CreateBootScreen(struct Unk0207d42cB **heap, s32 *result);
+struct Unk0200562c *CreateBootScreenDisplay(NNSFndHeapHandle heap);
+struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result);
 
 struct ItemUseCount;
 struct ScreenSwap;

@@ -2,7 +2,6 @@
 
 #include "types.h"
 
-struct Unk0207d42cB;
 struct ItemObject;
 struct BestRecordsSceneView;
 struct Unk021247ccB;

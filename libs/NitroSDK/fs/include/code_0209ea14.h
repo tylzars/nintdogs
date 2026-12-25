@@ -38,7 +38,6 @@ void NopDogColorSelectSceneBeforeTransfer(void);
 #include "screen_data_unpack.h"
 
 struct Unk0209f304T;
-struct Unk0209f304V;
 struct RecycleGroupScene;
 struct Unk0214cf5cB;
 struct SceneHandlers;
@@ -57,13 +56,6 @@ struct DogColorSelectScene {
 
 struct Unk0209f304T {
     /* 0 */ u16 mUnk_00[3];
-};
-
-struct Unk0209f304V {
-    /* 00 */ s32 pad_00[34];
-    /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
-    /* 8c */ Unk02085d14 *mUnk_8c;
-    /* 90 */ NNSG2dPaletteData *mUnk_90;
 };
 
 struct RecycleGroupScene {

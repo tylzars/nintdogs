@@ -1102,7 +1102,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
     s32 zSeed;
     s16 zRoll;
     s16 pick;
-    struct Unk02024148B *target;
+    struct Unkov006_0215e870 *target;
     s32 distanceSquared;
 
     dog = object;
@@ -1564,7 +1564,7 @@ void UpdateDogState608(struct DogObject *dog) {
     s32 handled;
     struct DogObject *targetDog;
     struct ItemObject *targetItem;
-    struct Unk02024148B *targetObject;
+    struct Unkov006_0215e870 *targetObject;
     s32 hasTarget10;
 
     scale = func_02028114(dog);
@@ -2016,7 +2016,7 @@ static inline void ClearDogTrick40Or41_inline(struct DogObject *dog) {
 }
 
 void UpdateDogState1132To1135(struct DogObject *dog) {
-    struct Unk02024148B *targetObject;
+    struct Unkov006_0215e870 *targetObject;
     s32 touchedIndex;
     struct DogObject *otherDog;
     s8 i;
@@ -2196,7 +2196,7 @@ void func_0200d404(struct DogObject *a0) {
 
 void func_0200d20c(struct DogObject *a0) {
     s32 v1;
-    struct Unk0200cfc8V *v2;
+    struct Unkov006_0215e870 *v2;
     struct Unk0214da7c *v3;
     struct Unk0200cfc8Z *v4;
     struct Unk0200cfc8X *v5;
@@ -2265,7 +2265,7 @@ void func_0200d20c(struct DogObject *a0) {
 
 void func_0200cfc8(struct DogObject *a0) {
     s32 v1;
-    struct Unk0200cfc8V *v2;
+    struct Unkov006_0215e870 *v2;
     struct Unk0214da7c *v3;
     struct Unk0200cfc8Z *v4;
     struct Unk0200cfc8X *v5;
@@ -2639,7 +2639,7 @@ void *func_0200c488(s32 a0, s32 a1) {
     return gMapToolData->mUnk_14 + (a1 + gMapToolData->mUnk_20[a0].mUnk_00 << 0x10 >> 0xa);
 }
 
-struct Unk0200c360 *func_0200c360(struct Unk0207d42cB **a0) {
+struct Unk0200c360 *func_0200c360(NNSFndHeapHandle a0) {
     struct Unk0200c360 *v1;
     s32 *v2;
     s32 v3;

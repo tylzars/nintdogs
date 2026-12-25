@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct KennelIntroTask;
 
 struct KennelIntroTask {
@@ -32,6 +32,6 @@ void AddItemById(s32 itemId, s32 count);
 void UpdateDiscDogCompeState(struct Unk0203b934_108 *field);
 void RequestCurrentItemLoad(void);
 void InitDiscDogCompeState(struct Unk0203b934_108 *field);
-struct KennelIntroTask *CreateKennelIntroTask(struct Unk0207d42cB **heap);
+struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap);
 void UpdateKennelIntroTask(struct KennelIntroTask *task);
 void UpdateKennelIntroTaps(struct KennelIntroTask *task);

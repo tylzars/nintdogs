@@ -48,15 +48,15 @@ const struct Unk02144484B gAgilityPrizes = {data_02144658, data_0214464c, data_0
 const struct Unk02144484B gDogShowPrizes = {data_0214461c, data_02144610, data_02144604, data_021445f8, data_021446a0};
 const struct Unk02144484B *gCompePrizeTables[3] = {&gDiscDogPrizes, &gAgilityPrizes, &gDogShowPrizes};
 
-void UpdateFieldExitTask(struct Unk020e1d68 *task) {
+void UpdateFieldExitTask(struct Unk020dc008 *task) {
     s32 step;
 
-    step = task->mState;
+    step = task->mUnk_04;
     switch (step) {
         default:
             return;
         case 0:
-            task->mState = 0x200;
+            task->mUnk_04 = 0x200;
             task->mUnk_06 = 0;
             return;
         case 0x200:
@@ -65,7 +65,7 @@ void UpdateFieldExitTask(struct Unk020e1d68 *task) {
     }
 }
 
-struct Unk020dc008 *CreateFieldExitTask(struct Unk0207d42cB **heap, void *args) {
+struct Unk020dc008 *CreateFieldExitTask(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *task;
 
     task = func_020038a8(heap, 0x20);
@@ -206,7 +206,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     func_02028174(dog);
 }
 
-void UpdateDiscDogCompeTask(struct Unk020e16d8Z *task) {
+void UpdateDiscDogCompeTask(struct Unk020dc008 *task) {
     struct Unk0203b934_108 *startField;
     struct Unk0203b934_108 *startField2;
     s32 sound;
@@ -398,7 +398,7 @@ void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     }
 }
 
-struct Unk020dc008 *CreateDiscDogCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct CompeFieldArgs *compe) {
+struct Unk020dc008 *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe) {
     struct Unk020dc008 *task;
     struct CompeFieldArgs *args;
 

@@ -75,7 +75,7 @@ const u8 gGridEditorChars[0x400] = {
 };
 
 void InitGridEditor(void) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct GridEditor *editor;
     struct Unk020068b4Z heapParams;
 

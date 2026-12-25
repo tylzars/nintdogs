@@ -72,7 +72,7 @@ void UpdateAccessoryViewerDogAnims(void *dog) {
     UpdateModelAnims(dog);
 }
 
-struct View3d *CreateAccessoryViewerView3d(struct Unk0207d42cB **heap) {
+struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     struct Unk020ca3a8 *emptyRes;
     struct Unk020ca3a8 *fieldRes;
     void *view3d;

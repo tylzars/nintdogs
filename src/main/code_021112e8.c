@@ -121,7 +121,7 @@ void func_02111798(struct ItemObject *a0) {
 
 void func_02111780(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0210d688 *v1 = a0->mWork;
-    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_0c);
+    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_00[3]);
 }
 
 void func_0211174c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
@@ -132,8 +132,8 @@ void func_0211174c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
 }
 
 void func_02111730(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk020c3b60C **v1 = a0->mWork;
-    func_020b103c(a0, a1, (*v1)->mUnk_08, 0);
+    struct Unk0214a3d0 **v1 = a0->mWork;
+    func_020b103c(a0, a1, (*v1)->mUnk_00[2], 0);
 }
 
 void func_02111724(struct ItemObject *a0, s32 a1) {

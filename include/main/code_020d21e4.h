@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 
-struct Unk0207d42cB;
 struct MessageWindow;
 struct SaveArea;
 struct OwnerProfile;
@@ -91,7 +91,7 @@ void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid);
 void ReleaseOverlayEntry(void);
 void LoadOverlayEntry(s32 entryIndex);
 s32 RunOverlayEntry(s32 entryIndex, void *argument);
-void LoadFont(struct Unk0207d42cB **heap);
+void LoadFont(NNSFndHeapHandle heap);
 void ResetMessageWindow(void);
 void CloseMessageWindow(void);
 struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,

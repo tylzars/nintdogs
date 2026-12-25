@@ -50,7 +50,7 @@ s32 func_02113740(struct ItemObject *a0) {
     return v1->mUnk_08;
 }
 
-void func_021136a0(struct ItemObject *a0, struct Unk0207d42cB **a1) {
+void func_021136a0(struct ItemObject *a0, NNSFndHeapHandle a1) {
     InitItem(a0, 1);
     a0->mEnterStateCallback = EnterBallState;
     a0->mUpdateStateCallback = func_02113334;

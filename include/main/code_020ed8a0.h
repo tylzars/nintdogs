@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -72,7 +73,7 @@ struct Unkov001_0215c540 {
     /* c16c */ s32 *mUnk_c16c[14];
     /* c1a4 */ void *mUnk_c1a4[14];
     /* c1dc */ s32 mUnk_c1dc;
-    /* c1e0 */ struct Unk0207d42cB **mUnk_c1e0;
+    /* c1e0 */ NNSFndHeapHandle mUnk_c1e0;
 };
 
 void UpdateConsoleBeforeTransfer(void);

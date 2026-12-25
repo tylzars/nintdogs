@@ -8,7 +8,6 @@
 #include "code_020ba0b0.h"
 
 struct Motion;
-struct Unk0207d42cB;
 struct Unk020b8774B;
 struct Unk020b3b60;
 struct Unk020b777cB;

@@ -1,16 +1,16 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02085e80.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
 struct ItemObject;
-struct Unk0207d42cB;
-void InitMBoxBItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitMBoxItem48(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitMBoxEItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitMBoxCItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitMBoxBItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitMBoxItem48(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitMBoxEItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitMBoxCItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void RemoveMBoxItem(struct ItemObject *item);
 void EnterMBoxState(struct ItemObject *item);
 void UpdateMBoxAnim(struct ItemObject *item);

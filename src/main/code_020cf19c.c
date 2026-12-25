@@ -280,14 +280,14 @@ void SetHotelTrickPattern(struct Unk020d5e78C *pattern, s32 hotelSlot, s32 trick
 BOOL HasGiftableItem(void) {
     BOOL found;
     s16 i;
-    struct Unk020ceb98 *slot;
+    struct OwnedItem *slot;
     struct ItemEntry *item;
 
     found = FALSE;
     for (i = 0; i < 0xc8; i++) {
         slot = &gSaveData->mMainData->mUnk_248[i];
-        if (slot->mUnk_03 > 0) {
-            item = FindItem(slot->mUnk_02, slot->mUnk_00);
+        if (slot->mCount > 0) {
+            item = FindItem(slot->mKind, slot->mId);
             if (item->mCategory != 7 && item->mShopBits != 0x80) {
                 found = TRUE;
                 break;
@@ -305,7 +305,7 @@ s32 RefreshDiscId(void) {
     s8 count;
     s8 kind;
     s16 itemId;
-    struct Unk020ceb98 *slot;
+    struct OwnedItem *slot;
     struct Unk020ce118 *registry;
 
     owned = 0;
@@ -313,9 +313,9 @@ s32 RefreshDiscId(void) {
     lowestId = 0x89;
     for (i = 0; i < 0xc8; i++) {
         slot = &gSaveData->mMainData->mUnk_248[i];
-        count = slot->mUnk_03;
-        itemId = slot->mUnk_00;
-        kind = slot->mUnk_02;
+        count = slot->mCount;
+        itemId = slot->mId;
+        kind = slot->mKind;
         if (count > 0 && kind == 0 && GetItemCategory(itemId) == 5) {
             if (lowestId > itemId) {
                 lowestId = itemId;
@@ -341,20 +341,20 @@ static inline s32 CountItem2(s32 kind, s32 itemId) {
 
     found = 0;
     for (i = 0; i < 0xc8; i++) {
-        struct Unk020ceb98 *slot;
+        struct OwnedItem *slot;
         s32 offset = i * 4;
         s32 slotId;
         s32 slotKind;
         s32 slotCount;
 
         if (i != 0) {
-            slot = (struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + offset);
+            slot = (struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + offset);
         } else {
-            slot = (struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4);
+            slot = (struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4);
         }
-        slotId = slot->mUnk_00;
-        slotKind = slot->mUnk_02;
-        slotCount = slot->mUnk_03;
+        slotId = slot->mId;
+        slotKind = slot->mKind;
+        slotCount = slot->mCount;
         if (slotCount > 0 && slotKind == kind && slotId == itemId) {
             found = slotCount;
             break;
@@ -373,14 +373,14 @@ BOOL HasDisc(void) {
     s8 kind;
     s16 itemId;
     s16 i;
-    struct Unk020ceb98 *slot;
+    struct OwnedItem *slot;
 
     found = FALSE;
     for (i = 0; i < 0xc8; i++) {
         slot = &gSaveData->mMainData->mUnk_248[i];
-        count = slot->mUnk_03;
-        itemId = slot->mUnk_00;
-        kind = slot->mUnk_02;
+        count = slot->mCount;
+        itemId = slot->mId;
+        kind = slot->mKind;
         if (count > 0 && kind == 0 && GetItemCategory(itemId) == 5) {
             found = TRUE;
             break;
@@ -389,23 +389,23 @@ BOOL HasDisc(void) {
     return found;
 }
 
-void *GetItemSlot(s32 index) {
+struct OwnedItem *GetItemSlot(s32 index) {
     return &gSaveData->mMainData->mUnk_248[index];
 }
 
-static inline void SetItemSlot(struct Unk020ceb98 *slot, s16 itemId, s32 kind, s8 count) {
-    slot->mUnk_00 = itemId;
-    slot->mUnk_02 = kind;
-    slot->mUnk_03 = count;
-    switch (slot->mUnk_02) {
+static inline void SetItemSlot(struct OwnedItem *slot, s16 itemId, s32 kind, s8 count) {
+    slot->mId = itemId;
+    slot->mKind = kind;
+    slot->mCount = count;
+    switch (slot->mKind) {
         case 3:
-            if (slot->mUnk_03 > 2) {
-                slot->mUnk_03 = 2;
+            if (slot->mCount > 2) {
+                slot->mCount = 2;
             }
             break;
         case 4:
-            if (slot->mUnk_03 > 1) {
-                slot->mUnk_03 = 1;
+            if (slot->mCount > 1) {
+                slot->mCount = 1;
             }
             break;
     }
@@ -417,7 +417,7 @@ void AddItem(void *item, s32 amount) {
     s32 freeIndex;
     struct Unk020ce118 *registry;
     s16 i;
-    struct Unk020ceb98 *slot;
+    struct OwnedItem *slot;
     s32 oldCount;
     s16 newCount;
     s32 slotId;
@@ -433,9 +433,9 @@ void AddItem(void *item, s32 amount) {
     registry = gSaveData->mMainData;
     for (i = 0; i < 0xc8; i++) {
         slot = &registry->mUnk_248[i];
-        if (slot->mUnk_03 > 0) {
-            slotId = slot->mUnk_00;
-            if (key->mUnk_00 == slot->mUnk_02 && key->mUnk_02 == slotId) {
+        if (slot->mCount > 0) {
+            slotId = slot->mId;
+            if (key->mUnk_00 == slot->mKind && key->mUnk_02 == slotId) {
                 foundIndex = i;
                 break;
             }
@@ -445,7 +445,7 @@ void AddItem(void *item, s32 amount) {
     }
     if (foundIndex >= 0) {
         slot = &registry->mUnk_248[foundIndex];
-        oldCount = slot->mUnk_03;
+        oldCount = slot->mCount;
         if (amount > 0) {
             newCount = oldCount + amount;
             if (newCount > 0x63) {
@@ -455,7 +455,7 @@ void AddItem(void *item, s32 amount) {
             newCount = oldCount + amount;
         }
         if (newCount > 0) {
-            SetItemSlot(slot, slot->mUnk_00, slot->mUnk_02, newCount);
+            SetItemSlot(slot, slot->mId, slot->mKind, newCount);
         } else {
             SetItemSlot(slot, -1, -1, newCount);
         }

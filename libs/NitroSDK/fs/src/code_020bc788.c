@@ -59,7 +59,7 @@ void func_020bd1d8(struct Unk020bd200 *a0, s32 a1) {
     func_020ba164(&a0->mUnk_08, v1);
 }
 
-void func_020bd108(struct PointChain *a0, struct Unk0207d42cB **a1, s32 a2, s32 a3) {
+void func_020bd108(struct PointChain *a0, NNSFndHeapHandle a1, s32 a2, s32 a3) {
     s32 i;
     u32 v1;
 

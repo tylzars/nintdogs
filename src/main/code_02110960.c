@@ -18,8 +18,8 @@
 const u8 gHeliPrANodeName[16] = "Heli_pr_a";
 const u8 gHeliPrBNodeName[16] = "Heli_pr_b";
 
-void InitHeliItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 kind) {
-    struct Unk020aaa80C *work;
+void InitHeliItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
+    struct HeliWork *work;
 
     InitItem(item, (s16) kind);
     item->mWork = func_020038a8(heap, 0x18);
@@ -32,10 +32,10 @@ void InitHeliItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 kind)
     item->mMotion.mPos.x = 0;
     item->mMotion.mPos.y = 0;
     item->mMotion.mPos.z = 0;
-    work->mUnk_04 = 0;
-    work->mUnk_08 = 0;
-    work->mUnk_0c = 0;
-    work->mUnk_00 = 0;
+    work->mLiftLevel = 0;
+    work->mRotorPerFrame = 0;
+    work->mRotorAngle = 0;
+    work->mFlightFrames = 0;
     if (kind == 0x43) {
         item->mStatus.mReactionOverride = 1;
     }

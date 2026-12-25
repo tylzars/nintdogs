@@ -258,7 +258,7 @@ void UpdateTimeOfDayLight(struct LightNode *light) {
 }
 
 // allocates a light node whose color follows the time of day
-struct LightNode *CreateTimeOfDayLight(struct Unk0207d42cB **heap, s32 lightId) {
+struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
     struct LightNode *light;
     s32 lightSet;
     struct Unk02159e78B *field;
@@ -319,7 +319,7 @@ s32 AllocEffectPlttVram(s32 size, s32 is4Color) {
 
 void CreateEffects(void *parentHeap) {
     s32 scene;
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk02111fc4 *effects;
     s32 sceneId;
 

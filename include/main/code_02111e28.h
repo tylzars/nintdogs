@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
 struct Unk02111fc4;
-struct Unk0207d42cB;
 struct ItemObject;
 struct LightNode;
 struct LightVectorSet;
@@ -33,4 +33,4 @@ extern s8 gTimeOfDay;
 extern u32 gClockMinute;
 extern s32 gClockHour;
 
-void InitBiscuitItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap);

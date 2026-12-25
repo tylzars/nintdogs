@@ -90,36 +90,36 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             break;
         case 0x30006:
             item = &data_02159e94->mUnk_104;
-            text = func_020cbbe8(data_02159e30->mUnk_10, FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, NULL);
+            text = func_020cbbe8(data_02159e30->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, NULL);
             break;
         case 0x30014:
             item = &data_02159e94->mUnk_104;
-            text = func_020cbbe8(data_02159e30->mUnk_10, FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, 1);
+            text = func_020cbbe8(data_02159e30->mUnk_04[3], FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, 1);
             break;
         case 0x30015:
             item = &data_02159e94->mUnk_104;
             kind = FindItem(item->mUnk_00, item->mUnk_02)->mCategory;
             switch (kind) {
                 case 0:
-                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 1);
+                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 1);
                     break;
                 case 1:
-                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 3);
+                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 3);
                     break;
                 case 2:
-                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 4);
+                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 4);
                     break;
                 case 3:
-                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 0);
+                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 0);
                     break;
                 case 4:
-                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 2);
+                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 2);
                     break;
                 case 5:
-                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 5);
+                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 5);
                     break;
                 case 6:
-                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 6);
+                    text = func_020cbbe8(data_02159e30->mUnk_04[3], 0xfa0, 6);
                     break;
                 default:
                     text = gEmptyItemKindText;

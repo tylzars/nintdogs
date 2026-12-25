@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct View3d;
 struct Unk0200562c;
-struct Unk0207d42cB;
 struct Unk02006cb4;
 struct DualOamBuffers;
 
@@ -20,5 +20,5 @@ s32 RunShopScreen(s32 shopKind);
 void DrawShopWhileFading(void);
 void UpdateShopWhileFading(void);
 void InitShopScreen(s32 shopKind);
-struct Unk0200562c *CreateShopDisplay(struct Unk0207d42cB **heap);
+struct Unk0200562c *CreateShopDisplay(NNSFndHeapHandle heap);
 void NopShopCallback3(void);

@@ -81,7 +81,8 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
             break;
         case 0x30006:
             console = gConsole;
-            text = func_020cbbe8(data_02159e30->mUnk_10, FindItem(console->mItemKind, console->mItemId)->mMessageId, 0);
+            text =
+                func_020cbbe8(data_02159e30->mUnk_04[3], FindItem(console->mItemKind, console->mItemId)->mMessageId, 0);
             break;
     }
     return text;
@@ -255,7 +256,7 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateNetItemModeWork(struct Unk0207d42cB **heap, void *args) {
+struct Unk020dc008 *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *work;
 
     work = func_020038a8(heap, 0x20);
@@ -290,7 +291,7 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateWalkMeetModeWork(struct Unk0207d42cB **heap) {
+struct Unk020dc008 *CreateWalkMeetModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
     work = func_020038a8(heap, 0x20);
@@ -488,7 +489,7 @@ void UpdateCommentEntryFieldState(struct Unk0203b934_108 *control) {
     }
 }
 
-struct Unk0200562c *CreateSaveScreenDisplay(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateSaveScreenDisplay(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 displayArgs;
 

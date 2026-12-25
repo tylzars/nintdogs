@@ -29,7 +29,7 @@ s32 func_02099660(void);
 
 struct Unk020cd6bc;
 struct DogSaveData;
-struct Unk020ceb98;
+struct OwnedItem;
 struct Unk02027f7cD;
 struct Unk020d0010;
 struct Unk020c8d14;

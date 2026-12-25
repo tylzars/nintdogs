@@ -136,7 +136,7 @@ void AddMoney(s32 amount) {
     registry->mDirtyFlags |= 1;
 }
 
-void OrderInterior(s32 interiorId) {
+void OrderInterior(u16 interiorId) {
     struct Unk020ce118 *registry;
     struct OptionSettings *status;
     u64 rtcOffset;
@@ -239,9 +239,9 @@ static inline s32 CountItem(s32 kind, s32 itemId) {
 
     count = 0;
     for (i = 0; i < 0xc8; i++) {
-        s32 slotId = ((struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mUnk_00;
-        s32 slotKind = ((struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mUnk_02;
-        s32 slotCount = ((struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mUnk_03;
+        s32 slotId = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mId;
+        s32 slotKind = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mKind;
+        s32 slotCount = ((struct OwnedItem *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mCount;
 
         if (slotCount > 0 && slotKind == kind && slotId == itemId) {
             count = slotCount;

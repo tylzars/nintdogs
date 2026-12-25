@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -11,7 +12,6 @@
 #include "sound_archive_open_and_lookup.h"
 
 struct DogSaveData;
-struct Unk0207d42cB;
 struct KennelDogEntry;
 struct NpcDogEntry;
 struct Unk020c7020Z;
@@ -68,4 +68,4 @@ void StartMicListening(void);
 void StopMicRecording(s32 entryIndex);
 void StartMicRecording(void);
 void UpdateMicRecognizer(void);
-struct Unk02158ac4 *InitMicRecognizer(struct Unk0207d42cB **heap);
+struct Unk02158ac4 *InitMicRecognizer(NNSFndHeapHandle heap);

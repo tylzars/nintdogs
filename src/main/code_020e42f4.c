@@ -73,7 +73,7 @@ void UpdateWalkModeWork(struct WalkModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateWalkModeWork(struct Unk0207d42cB **heap) {
+struct Unk020dc008 *CreateWalkModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
     work = func_020038a8(heap, 0x20);
@@ -127,7 +127,7 @@ void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work) {
     }
 }
 
-struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(struct Unk0207d42cB **heap, void *args) {
+struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args) {
     struct BathOrBrushingModeWork *work;
 
     work = func_020038a8(heap, 0x24);
@@ -399,7 +399,7 @@ void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
     }
 }
 
-struct Unk020dc008 *CreateNetConnectModeWork(struct Unk0207d42cB **heap, void *args) {
+struct Unk020dc008 *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *work;
 
     work = func_020038a8(heap, 0x24);

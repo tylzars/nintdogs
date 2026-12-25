@@ -39,7 +39,7 @@
 
 struct BallBHeldParams gBallBHeldParams = {{0, 0, 0, 1, 1, 0x4ce}};
 
-void InitBallBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitBallBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 3);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallBState;

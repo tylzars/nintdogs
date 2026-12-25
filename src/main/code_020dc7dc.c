@@ -1145,7 +1145,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_24 = 0;
             control->mUnk_26 = 34;
             hasNetItem = 0;
-            if (data_02159e74->mUnk_38 != NULL && data_02159e74->mUnk_38->mUnk_08 != -1) {
+            if (data_02159e74->mUnk_38 != NULL && data_02159e74->mUnk_38->mItem.mUnk_00 != -1) {
                 hasNetItem = 1;
             }
             if (hasNetItem != 0) {

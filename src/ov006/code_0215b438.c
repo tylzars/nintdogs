@@ -16,13 +16,13 @@
 #include "sin_cos_table.h"
 
 static inline BOOL GetAgilitySeesawPath(struct Unkov006_0215e870 *obstacle, struct Unkov006_0215e870 **outPlacement,
-                                        struct Unk0200c488 **outPath) {
+                                        struct Unk0200cfc8Z **outPath) {
     struct Unkov006_0215e870 *placement;
     if (obstacle != NULL) {
         placement = func_0200c488(obstacle->mUnk_30, (s16) obstacle->mUnk_2c);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = (struct Unk0200c488 *) &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
+            *outPath = &gMapToolData->mUnk_18[(s16) placement->mUnk_20];
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -45,7 +45,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     s32 stamina;
     s16 i;
     s32 hasPath;
-    struct Unk0200c488 *path;
+    struct Unk0200cfc8Z *path;
     Vec3 *pointPos;
     s32 rowIndex;
     Vec3 *touchPos;

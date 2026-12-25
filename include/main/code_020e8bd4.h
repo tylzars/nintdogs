@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02002e40.h"
 #include "graphic_resource_unpack.h"
 #include "code_020c1b80.h"
@@ -11,31 +12,15 @@ struct DogSaveData;
 struct CellState;
 struct CellLayout;
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct Unk020dc008;
 struct Unk020e85f4B;
-struct Unk020e9204;
 struct NpcMessageId;
 struct Unk0214cf5cB;
 struct Unkov004_0215ad34;
-struct Unkov004_0215ad34B;
-struct Unkov004_0215b240;
-struct Unkov004_0215b240B;
 struct Unkov004_0215b5a4;
 struct Unkov004_0216e3c0B;
 struct Unkov004_0216e3c0C;
 struct Unkov004_0216e3c0D;
-
-struct Unk020e9204 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ u8 pad_08[0x2];
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-};
 
 struct NpcMessageId {
     /* 0 */ u16 mMessageId;
@@ -45,21 +30,6 @@ struct NpcMessageId {
 struct Unkov004_0215ad34 {
     /* 0 */ u8 mUnk_00;
     /* 1 */ u8 mUnk_01;
-};
-
-struct Unkov004_0215ad34B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x1];
-};
-
-struct Unkov004_0215b240 {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x1];
-};
-
-struct Unkov004_0215b240B {
-    /* 0 */ u8 mUnk_00;
-    /* 1 */ u8 mUnk_01[0x1];
 };
 
 struct Unkov004_0215b5a4 {
@@ -74,9 +44,9 @@ struct Unkov004_0215b5a4 {
     /* 1264 */ u8 mUnk_1264[0x800];
     /* 1a64 */ u8 mUnk_1a64[0x800];
     /* 2264 */ s32 mUnk_2264;
-    /* 2268 */ struct Unkov004_0215b240 mUnk_2268[4];
+    /* 2268 */ struct Unkov004_0215ad34 mUnk_2268[4];
     /* 2270 */ s8 mUnk_2270[5];
-    /* 2275 */ struct Unkov004_0215b240B mUnk_2275[8];
+    /* 2275 */ struct Unkov004_0215ad34 mUnk_2275[8];
     union {
         /* 2285 */ s8 mUnk_2285[8];
         /* 2285 */ s8 mUnk_2285B[4][2];
@@ -85,7 +55,7 @@ struct Unkov004_0215b5a4 {
         /* 228d */ s8 mUnk_228d[9];
         /* 228d */ s8 mUnk_228dB[4][2];
     };
-    /* 2296 */ struct Unkov004_0215ad34B mUnk_2296[4];
+    /* 2296 */ struct Unkov004_0215ad34 mUnk_2296[4];
     /* 229e */ s8 mUnk_229e[4];
     /* 22a2 */ s8 mUnk_22a2;
     /* 22a3 */ s8 mUnk_22a3;
@@ -94,8 +64,7 @@ struct Unkov004_0215b5a4 {
     /* 22a6 */ u8 pad_22a6[0x2];
     /* 22a8 */ s32 mUnk_22a8[7];
     /* 22c4 */ s8 mUnk_22c4;
-    /* 22c5 */ u8 mUnk_22c5[1];
-    /* 22c6 */ u8 pad_22c6[0x3f];
+    /* 22c5 */ u8 mUnk_22c5[64];
     /* 2305 */ u8 mUnk_2305;
     /* 2306 */ u8 mUnk_2306;
     /* 2307 */ u8 pad_2307[0x1];
@@ -140,8 +109,7 @@ struct Unkov004_0216e3c0B {
     /* 0020 */ s32 mUnk_20;
     /* 0024 */ s32 mUnk_24;
     /* 0028 */ u16 mUnk_28[300][5];
-    /* 0be0 */ u16 mUnk_be0[28];
-    /* 0c18 */ u16 mUnk_c18;
+    /* 0be0 */ u16 mUnk_be0[29];
     /* 0c1a */ u16 mUnk_c1a[10][72];
     /* 11ba */ u16 mUnk_11ba[8][18];
     /* 12da */ struct Unkov004_0216e3c0C mUnk_12da[5];
@@ -186,36 +154,7 @@ struct Unkov004_0216e3c0B {
     /* 3410 */ struct Unkov004_0216e3c0D *mUnk_3410;
     /* 3414 */ struct Unkov004_0216e3c0D *mUnk_3414;
     /* 3418 */ struct Unkov004_0216e3c0D *mUnk_3418;
-    /* 341c */ struct CellState mUnk_341c[16];
-    /* 351c */ s32 pad_351c[2];
-    /* 3524 */ s16 mUnk_3524;
-    /* 3526 */ u8 pad_3526[0xe];
-    /* 3534 */ s16 mUnk_3534;
-    /* 3536 */ u8 pad_3536[0xe];
-    /* 3544 */ s16 mUnk_3544;
-    /* 3546 */ u8 pad_3546[0xe];
-    /* 3554 */ s16 mUnk_3554;
-    /* 3556 */ u8 pad_3556[0xe];
-    /* 3564 */ s16 mUnk_3564;
-    /* 3566 */ u8 pad_3566[0xe];
-    /* 3574 */ s16 mUnk_3574;
-    /* 3576 */ u8 pad_3576[0xe];
-    /* 3584 */ s16 mUnk_3584;
-    /* 3586 */ u8 pad_3586[0xe];
-    /* 3594 */ s16 mUnk_3594;
-    /* 3596 */ u8 pad_3596[0x26];
-    /* 35bc */ s32 mUnk_35bc;
-    /* 35c0 */ s32 pad_35c0[3];
-    /* 35cc */ s32 mUnk_35cc;
-    /* 35d0 */ s32 pad_35d0[3];
-    /* 35dc */ s32 mUnk_35dc;
-    /* 35e0 */ s32 pad_35e0[3];
-    /* 35ec */ s32 mUnk_35ec;
-    /* 35f0 */ s32 pad_35f0[3];
-    /* 35fc */ s32 mUnk_35fc;
-    /* 3600 */ s32 pad_3600[3];
-    /* 360c */ s32 mUnk_360c;
-    /* 3610 */ s32 pad_3610[43];
+    /* 341c */ struct CellState mUnk_341c[42];
     /* 36bc */ void *mUnk_36bc;
     /* 36c0 */ s32 mUnk_36c0;
     /* 36c4 */ struct Unkov004_0215b5a4 *mUnk_36c4;
@@ -228,8 +167,8 @@ BOOL HasNetPartnerItem(void);
 void StoreNetPartnerData(struct DogSaveData *dogData, struct Unk020e85f4B *item);
 void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control);
 u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant);
-struct Unk020dc008 *CreateKennelModeWork(struct Unk0207d42cB **heap);
-void UpdateKennelModeWork(struct Unk020e9204 *work);
+struct Unk020dc008 *CreateKennelModeWork(NNSFndHeapHandle heap);
+void UpdateKennelModeWork(struct Unk020dc008 *work);
 void NopKennelModeWork(void);
 void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control);
 u16 *GetVoiceMessageInsert(s32 tag, s32 a1);

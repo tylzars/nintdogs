@@ -100,27 +100,27 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 break;
             case 1:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_24, record->mBreed + 0x2396, NULL));
+                             func_020cbbe8(data_02159e30->mUnk_04[8], record->mBreed + 0x2396, NULL));
                 break;
             case 2:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf5b, 0));
+                             func_020cbbe8(data_02159e30->mUnk_04[2], 0xf5b, 0));
                 break;
             case 3:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf5c, 0));
+                             func_020cbbe8(data_02159e30->mUnk_04[2], 0xf5c, 0));
                 break;
             case 4:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf3e, 0));
+                             func_020cbbe8(data_02159e30->mUnk_04[2], 0xf3e, 0));
                 break;
             case 5:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf3d, 0));
+                             func_020cbbe8(data_02159e30->mUnk_04[2], 0xf3d, 0));
                 break;
             case 6:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf46, 0));
+                             func_020cbbe8(data_02159e30->mUnk_04[2], 0xf46, 0));
                 break;
             case 7:
                 if (IsOwnDog(record) != 0) {
@@ -184,7 +184,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
 
                 for (j = 0; j < 5; j++) {
                     if (stat <= limits7.mLimits[j]) {
-                        message = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3e, variants7.mVariants[j]);
+                        message = func_020cbbe8(data_02159e30->mUnk_04[2], 0xf3e, variants7.mVariants[j]);
                         k = 0;
                         length = 0;
                         while (message[k] != 0) {
@@ -193,9 +193,9 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                             length++;
                         }
                         if (GetDogBrushType(dog) == 0) {
-                            message = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3f, 0);
+                            message = func_020cbbe8(data_02159e30->mUnk_04[2], 0xf3f, 0);
                         } else {
-                            message = func_020cbbe8(data_02159e30->mUnk_0c, 0xf3f, 1);
+                            message = func_020cbbe8(data_02159e30->mUnk_04[2], 0xf3f, 1);
                         }
                         k = 0;
                         while (message[k] != 0) {
@@ -219,7 +219,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 for (j = 0; j < 4; j++) {
                     if (stat <= limits3.mLimits[j]) {
                         PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                                     func_020cbbe8(data_02159e30->mUnk_0c, 0xf3d, variants3.mVariants[j]));
+                                     func_020cbbe8(data_02159e30->mUnk_04[2], 0xf3d, variants3.mVariants[j]));
                         j = 4;
                     }
                 }
@@ -227,7 +227,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
             }
             case 11:
                 if (record->mUnk_70 != -1) {
-                    struct Unk020cb9f8 *messages = data_02159e30->mUnk_10;
+                    struct Unk020cb9f8 *messages = data_02159e30->mUnk_04[3];
                     struct ItemEntry *item = FindItem(0, record->mUnk_70);
 
                     PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
@@ -236,7 +236,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 break;
             case 12:
                 PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                             func_020cbbe8(data_02159e30->mUnk_0c, 0xf40, 0));
+                             func_020cbbe8(data_02159e30->mUnk_04[2], 0xf40, 0));
                 break;
             case 13: {
                 struct StatLimits limits4 = gDogInfoStat4Limits;
@@ -247,7 +247,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                 for (j = 0; j < 4; j++) {
                     if (stat <= limits4.mLimits[j]) {
                         PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i],
-                                     func_020cbbe8(data_02159e30->mUnk_0c, 0xf40, variants4.mVariants[j]));
+                                     func_020cbbe8(data_02159e30->mUnk_04[2], 0xf40, variants4.mVariants[j]));
                         j = 4;
                     }
                 }

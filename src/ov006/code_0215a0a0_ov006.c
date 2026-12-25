@@ -10,7 +10,7 @@ void UpdateDogState1263(struct DogObject *dog) {
 }
 
 void UpdateAgilityDogWander(struct DogObject *dog) {
-    struct Unk02024148B *spot;
+    struct Unkov006_0215e870 *spot;
     Vec3 *spotPos;
 
     spot = func_02036164(dog);

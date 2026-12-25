@@ -37,7 +37,7 @@ ParentParameter *func_020c0834(void) {
     return &data_021556a0;
 }
 
-struct Unk02155680 *func_020c0828(void) {
+ScanParam *func_020c0828(void) {
     return &data_02155680;
 }
 
@@ -362,7 +362,7 @@ char *data_02140a90[41] = {
 
 s32 gMultiBootParentActive;
 s32 data_0215567c;
-struct Unk02155680 data_02155680 __attribute__((aligned(32)));
+ScanParam data_02155680 __attribute__((aligned(32)));
 ParentParameter data_021556a0 __attribute__((aligned(32)));
 struct Unk021556e0 data_021556e0 __attribute__((aligned(32)));
 
@@ -628,16 +628,16 @@ void func_020bfa14(s32 a0, const ParentParameter *a1) {
 void func_020bf9a8(s32 a0) {
     s32 v1;
 
-    data_02155680.mUnk_04 = a0;
-    data_02155680.mUnk_00 = &data_021556e0;
+    data_02155680.mChannel = a0;
+    data_02155680.mScanBuf = &data_021556e0;
     v1 = WM_GetDispersionScanPeriod();
-    data_02155680.mUnk_08 = 0xff;
-    data_02155680.mUnk_09 = 0xff;
-    data_02155680.mUnk_0a = 0xff;
-    data_02155680.mUnk_0b = 0xff;
-    data_02155680.mUnk_0c = 0xff;
-    data_02155680.mUnk_0d = 0xff;
-    data_02155680.mUnk_06 = v1;
+    data_02155680.mBssid[0] = 0xff;
+    data_02155680.mBssid[1] = 0xff;
+    data_02155680.mBssid[2] = 0xff;
+    data_02155680.mBssid[3] = 0xff;
+    data_02155680.mBssid[4] = 0xff;
+    data_02155680.mBssid[5] = 0xff;
+    data_02155680.mMaxChannelTime = v1;
 }
 
 s32 func_020bf97c(s32 a0) {

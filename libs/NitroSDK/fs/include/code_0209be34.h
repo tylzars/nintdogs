@@ -71,19 +71,7 @@ struct Unk020cba74 {
 
 struct Unk02159e30B {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ struct Unk020cb9f8 *mUnk_04[2];
-    /* 0c */ struct Unk020cb9f8 *mUnk_0c;
-    /* 10 */ struct Unk020cb9f8 *mUnk_10;
-    /* 14 */ struct Unk020cb9f8 *mUnk_14;
-    /* 18 */ struct Unk020cb9f8 *mUnk_18;
-    /* 1c */ struct Unk020cb9f8 *mUnk_1c;
-    /* 20 */ struct Unk020cb9f8 *mUnk_20;
-    /* 24 */ struct Unk020cb9f8 *mUnk_24;
-    /* 28 */ struct Unk020cb9f8 *mUnk_28;
-    /* 2c */ struct Unk020cb9f8 *mUnk_2c;
-    /* 30 */ struct Unk020cb9f8 *mUnk_30;
-    /* 34 */ u8 pad_34[0x4];
-    /* 38 */ struct Unk020cb9f8 *mUnk_38;
+    /* 04 */ struct Unk020cb9f8 *mUnk_04[14];
 };
 
 extern const struct BgFileNames gShopUpBokasiBg00Names;

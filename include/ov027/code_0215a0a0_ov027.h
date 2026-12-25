@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct View3d;
 
 struct Unk02007344;
 
-struct Unk0207d42cB;
 struct CompeTextScreen;
 
 struct CompeTextScreen {
@@ -24,5 +24,5 @@ s32 RunCompeTextScreen(void);
 void UploadCompeText(void);
 void UpdateCompeTextScreen(void);
 void InitCompeTextScreen(void);
-void *CreateCompeTextView3d(struct Unk0207d42cB **heap);
+void *CreateCompeTextView3d(NNSFndHeapHandle heap);
 void NopCompeTextCallback(void);

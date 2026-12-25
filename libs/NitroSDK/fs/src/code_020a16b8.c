@@ -93,7 +93,7 @@ void InitDogHotelTopScene(void) {
                       "/ht_shopUp_bg_04.NSCR");
     SetConsoleMessageFile(2, 1, 8);
     ResetTextBoxes();
-    text = func_020cbbe8(data_02159e30->mUnk_24, 0x251d, 0);
+    text = func_020cbbe8(data_02159e30->mUnk_04[8], 0x251d, 0);
     FindOrCreateObjTextBox(0, nceData, cellLayout, 8, 0);
     ClearTextBoxByKey(0, 8);
     PrintTextBox(0, labelLayout, 8, 0, text);
@@ -250,7 +250,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             return;
         case 6:
             if (gConsole->mKeepPressDone == 1) {
-                data_02159e74->mUnk_04->mUnk_1c = (struct CompeFieldArgs *) 0x1;
+                data_02159e74->mUnk_04->mUnk_1c = (void *) 0x1;
             }
             return;
         case 0:

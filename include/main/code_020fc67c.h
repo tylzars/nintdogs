@@ -16,13 +16,6 @@ struct KeyFlash {
     /* 2 */ s16 mTimer;
 };
 
-struct KeyboardSettings {
-    /* 0 */ s32 mLayout;
-    /* 4 */ s32 mSizeKind;
-    /* 8 */ s32 mCanCancel;
-    /* c */ u16 *mInitialText;
-};
-
 struct KeyboardScene {
     /* 0000 */ s32 mResult;
     /* 0004 */ s32 mDrawFrames;

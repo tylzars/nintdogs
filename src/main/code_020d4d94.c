@@ -72,7 +72,7 @@ void RunGame(void) {
     }
 }
 
-void CreateBlockExchange(struct Unk0207d42cB **heap, void *receiveBuffer, s32 size) {
+void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
     struct BlockExchange *exchange;
 
     exchange = func_020038a8(heap, 0x14);
@@ -216,7 +216,7 @@ void StartBlockExchange(void *data, s32 size) {
 
 void NopFieldCallback(void) {}
 
-void CreateSleepState(struct Unk0207d42cB **heap) {
+void CreateSleepState(NNSFndHeapHandle heap) {
     struct SleepState *sleepState;
     volatile u16 fill;
     u32 backlight;

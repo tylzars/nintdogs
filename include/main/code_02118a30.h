@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "code_020aa218.h"
 
-struct Unk0207d42cB;
 struct ItemObject;
 struct Unk020b114cB;
 struct ItemHeldParams;
@@ -44,17 +44,17 @@ void func_02118e70(struct ItemObject *a0);
 void func_02118e7c(void *a0, s32 *a1);
 void func_02118ea4(void *a0, s32 *a1);
 void func_02118ecc(void *a0, s32 *a1, s32 a2, s32 a3, s32 a4);
-void func_02118ff4(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119068(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021190dc(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119150(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021191c4(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119238(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021192ac(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119320(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119394(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119408(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_0211947c(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_02118ff4(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119068(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_021190dc(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119150(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_021191c4(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119238(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_021192ac(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119320(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119394(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119408(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_0211947c(struct ItemObject *a0, NNSFndHeapHandle a1);
 
 struct Unk0214a3b8;
 
@@ -78,20 +78,20 @@ extern struct Unk0214a3d0 data_0214a874[];
 extern struct Unk0214a3d0 data_0214a8e0[];
 extern struct Unk0214a3d0 data_0214a94c[];
 
-void func_021194f0(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119564(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021195d8(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_0211964c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021196c0(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119734(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021197a8(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_0211981c(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119890(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119904(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119978(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_021199ec(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119a60(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_02119ad4(struct ItemObject *a0, struct Unk0207d42cB **a1);
+void func_021194f0(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119564(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_021195d8(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_0211964c(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_021196c0(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119734(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_021197a8(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_0211981c(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119890(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119904(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119978(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_021199ec(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119a60(struct ItemObject *a0, NNSFndHeapHandle a1);
+void func_02119ad4(struct ItemObject *a0, NNSFndHeapHandle a1);
 void func_02119b48(struct ItemObject *a0);
 void func_02119c1c(struct ItemObject *a0);
 void func_02119c90(struct ItemObject *a0);

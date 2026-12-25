@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_0210f100.h"
 
 struct NNSG3dRS;
-struct Unk0207d42cB;
 struct SoundEmitter;
 struct ItemObject;
 struct CarWork;
@@ -34,6 +34,8 @@ struct HeliWork {
     /* 4 */ s32 mLiftLevel;
     /* 8 */ s32 mRotorPerFrame;
     /* c */ u16 mRotorAngle;
+    /* 10 */ s32 mUnk_10;
+    /* 14 */ s32 mUnk_14;
 };
 
 void BounceCarOffWall(struct ItemObject *item, Vec3 *push);
@@ -41,10 +43,10 @@ void SnapCarToFloor(struct ItemObject *item);
 void BounceCarOffDog(struct ItemObject *item, Vec3 *push);
 s32 TurnCar(struct ItemObject *item, s32 turn);
 void EnterCarState(struct ItemObject *item);
-void InitCarCItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitCarBItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitCarAItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitCarItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 kind);
+void InitCarCItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitCarBItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitCarAItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind);
 void RotateHeliPrB(struct NNSG3dRS *unused, MtxFx43 *mtx);
 void RotateHeliPrA(struct NNSG3dRS *unused, MtxFx43 *mtx);
 void UpdateHeliState(struct ItemObject *item);

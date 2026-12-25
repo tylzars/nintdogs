@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_020a6d78.h"
 #include "code_020a6ff8.h"
 
@@ -12,13 +13,12 @@
 #define LIGHTING_MODE_DAY_NIGHT 1
 #define LIGHTING_MODE_FIXED_DAY 2
 struct LightNode;
-struct Unk0207d42cB;
 struct Unk02111fc4;
 void UpdateTimeOfDay(void);
 s32 ComputeLightColor(s32 lightSet, s32 lightIndex);
 void UpdateEmissionColor(void);
 void UpdateTimeOfDayLight(struct LightNode *light);
-struct LightNode *CreateTimeOfDayLight(struct Unk0207d42cB **heap, s32 lightId);
+struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId);
 void SetLightingMode(s32 mode);
 s32 GetTimeOfDay(void);
 void *AllocEffectMemory(u32 size);

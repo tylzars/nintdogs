@@ -56,6 +56,7 @@
 #include "main/code_020f48ec.h"
 #include "main/code_02100c38.h"
 #include "main/code_02115084.h"
+#include "main/code_020d8594.h"
 
 u16 gDogSelectDog2Cells[4] = {2, 5, 9, 0xffff};
 u16 gDogSelectDog0Cells[4] = {0, 3, 7, 0xffff};
@@ -310,6 +311,7 @@ void PrintDogSelectText(void) {
     s32 textSlot;
     void *dogName;
     struct Unk020dc008 *record;
+    struct DogSelectArgs *args;
     struct Unk020cb9f8 *messages;
     s32 messageIndex;
     s32 kind;
@@ -335,7 +337,12 @@ void PrintDogSelectText(void) {
     messages = data_02159e30->mUnk_04[0];
     record = data_02159e74->mUnk_04;
     messageIndex = 0;
-    kind = record->mUnk_00 != 7 ? 0 : record->mUnk_1c->mUnk_04;
+    if (record->mUnk_00 != 7) {
+        kind = 0;
+    } else {
+        args = record->mUnk_1c;
+        kind = args->mPurpose;
+    }
     switch (kind) {
         case 0:
         case 6:

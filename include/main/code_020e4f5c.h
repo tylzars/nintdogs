@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct DogSaveData;
 struct DogSelectArgs;
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct FriendProfile;
 struct Unk020dc008;
 struct WalkModeWork;
@@ -27,7 +27,7 @@ void NopWalkModeWork(void);
 void UpdateBrushingFieldState(struct Unk0203b934_108 *control);
 void UpdateBathFieldState(struct Unk0203b934_108 *control);
 u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1);
-struct Unk020dc008 *CreateNetPlayModeWork(struct Unk0207d42cB **heap);
+struct Unk020dc008 *CreateNetPlayModeWork(NNSFndHeapHandle heap);
 void UpdateNetPlayModeWork(struct NetPlayModeWork *work);
 void NopNetPlayModeWork(void);
 void ResetNetPartnerData(struct NetPartnerData *partner);

@@ -50,7 +50,7 @@ void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx) {
 
 void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload) {
     struct DogViewerModel *model;
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
 
     if (isUnload != 0) {
         return;
@@ -77,7 +77,7 @@ void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload) {
     model->mTailAngleZ = 0;
 }
 
-struct DogViewer *CreateDogViewer(struct Unk0207d42cB **heap) {
+struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
     struct DogViewer *viewer;
     u16 zero;
 
@@ -105,7 +105,7 @@ struct DogViewer *CreateDogViewer(struct Unk0207d42cB **heap) {
     return viewer;
 }
 
-struct LightNode *CreateDogViewerLight(struct Unk0207d42cB **heap, s32 lightIndex) {
+struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex) {
     struct LightNode *light;
 
     light = func_020038a8(heap, 0x30);
@@ -129,7 +129,7 @@ struct LightNode *CreateDogViewerLight(struct Unk0207d42cB **heap, s32 lightInde
     return light;
 }
 
-void *CreateDogViewerView3d(struct Unk0207d42cB **heap) {
+void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
     struct ModelObject *shadow;
     struct DogViewer *soundViewer;
     struct DogSoundEmitter *sound;
@@ -184,7 +184,7 @@ void *CreateDogViewerView3d(struct Unk0207d42cB **heap) {
 }
 
 void InitDogViewer(void) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk0200562c *display;
     struct Unk020068b4Z heapParams;
     struct Unk02005e08 displayParams;

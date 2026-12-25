@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "main/code_020c9720.h"
 #include "main/code_020208f4.h"
 #include "code_0207353c.h"
@@ -8,7 +9,6 @@
 #include "frame_heap_create_allocate_and_free.h"
 
 struct DogObject;
-struct Unk0207d42cB;
 struct Unk02087e90;
 struct ItemObject;
 struct DogAcceSlot;
@@ -63,5 +63,5 @@ extern struct DogAcceManager *gDogAcce;
 
 void EnterBallState(struct ItemObject *itemArg);
 void RemoveBallItem(struct ItemObject *item);
-void InitBallDItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitBallAItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitBallDItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap);

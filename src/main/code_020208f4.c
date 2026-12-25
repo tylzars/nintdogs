@@ -754,7 +754,7 @@ void ResetDogManager(void) {
     s8 slot;
     s8 trick;
     s8 index;
-    struct Unk02024148B *firstEntry;
+    struct Unkov006_0215e870 *firstEntry;
     struct Unk02043bbcD *entry;
     s16 entryIndex;
     s32 entryCount;
@@ -892,8 +892,8 @@ static inline u8 *GetSetupDogTrickVoice_inline(u32 dogIndex, s32 trickIndex) {
     return voice;
 }
 
-struct DogManager *CreateDogManager(struct Unk0207d42cB **heap) {
-    struct Unk0207d42cB **loaderHeap;
+struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
+    NNSFndHeapHandle loaderHeap;
     s8 i;
     s8 trick;
     u8 *voice;
@@ -1513,7 +1513,7 @@ void RemoveDogFromQueue(s32 dogIndex) {
     gDogManager->mQueuePos[dogIndex] = -1;
 }
 
-void CreateFieldControlAndWanderPoint(struct Unk0207d42cB **heap, struct GroupNode *node) {
+void CreateFieldControlAndWanderPoint(NNSFndHeapHandle heap, struct GroupNode *node) {
     struct Unk0203b934_108 *control;
     s32 mode;
     struct DogManager *manager;
@@ -1530,7 +1530,7 @@ void CreateFieldControlAndWanderPoint(struct Unk0207d42cB **heap, struct GroupNo
     func_020ca4f4(node, &gDogManager->mWanderPoint->mUnk_00);
 }
 
-void CreateDogShadowsAndTan(struct Unk0207d42cB **heap, struct GroupNode *node) {
+void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node) {
     void *collisionNode;
     struct Unk0203e3b4 *shadow;
     s16 i;
@@ -1603,7 +1603,7 @@ struct DogManager **ReleaseDogManager(void) {
     return &gDogManager;
 }
 
-struct Unk0203e1d4 *CreateDogTanObject(struct Unk0207d42cB **heap) {
+struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap) {
     struct Unk0203e1d4 *tan;
     struct Unk0203e1d4 *tanAlias;
     struct DogObject *dog;
@@ -2099,7 +2099,7 @@ static inline struct Trick *GetSavedDogTrick_inline(struct DogObject *dog, s32 t
 }
 
 static inline void PlaceDogAtMapEntry_inline(struct DogObject *dog, s32 group, s32 index) {
-    struct Unk02024148B *entry = func_0200c488(group, index);
+    struct Unkov006_0215e870 *entry = func_0200c488(group, index);
 
     if (entry != NULL) {
         dog->mPos = entry->mUnk_08;
@@ -5114,7 +5114,7 @@ static inline s32 func_02038094_inline2(s32 a0) {
 void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     Vec3 b1;
     struct DogObject *v4;
-    struct Unk02024148B *v5;
+    struct Unkov006_0215e870 *v5;
     s32 v1;
     s32 v2;
     s32 v3;
@@ -6323,7 +6323,7 @@ struct Unkov006_0215e870 *func_02036188(struct DogObject *a0) {
     return func_0200c488(9, (s16) (a0->mTargetId - 0x2d));
 }
 
-struct Unk02024148B *func_02036164(struct DogObject *a0) {
+struct Unkov006_0215e870 *func_02036164(struct DogObject *a0) {
     return func_0200c488(0xb, (s16) (a0->mTargetId - 0xd));
 }
 
@@ -6480,7 +6480,7 @@ void func_02035c9c(void *a0, s32 *a1, BOOL a2, BOOL a3) {
 void func_02035b44(void *a0, s32 *a1, BOOL a2, BOOL a3) {
     s16 i;
     struct DogObject *v1;
-    struct Unk02024148B *v2;
+    struct Unkov006_0215e870 *v2;
     s32 v3;
 
     v1 = a0;
@@ -13944,8 +13944,8 @@ void UpdateDogCollisions(void) {
     struct DogObject *dogA;
     struct DogObject *dogB;
     struct DogObject *dog;
-    struct Unk02024148B *collider;
-    struct Unk02024148B *seesaw;
+    struct Unkov006_0215e870 *collider;
+    struct Unkov006_0215e870 *seesaw;
     MtxFx43 *seesawMtx;
     s16 seesawIndex;
     s32 newY;
@@ -14041,8 +14041,8 @@ void UpdateDogCollisions(void) {
                 collider = func_0200c488(6, k);
                 if (collider && collider->mUnk_20 == 1) {
                     if (func_0200a638(&dog->mPos, &dog->mPrevPos, dog->mCollisionRadius, &dog->mPushOffset,
-                                      &collider->mUnk_08, collider->mUnk_04, collider->mUnk_18, collider->mUnk_14,
-                                      collider->mUnk_1c)) {
+                                      &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y, collider->mUnk_14.x,
+                                      collider->mUnk_14.z)) {
                         dog->mCollisionFlags |= 0x20000000;
                     }
                 }
@@ -14058,8 +14058,8 @@ void UpdateDogCollisions(void) {
                 collider = func_0200c488(6, k);
                 if (collider && collider->mUnk_20 == 0) {
                     if (func_0200aa64(&center, &prevCenter, dog->mCollisionRadius, &dog->mPushOffset,
-                                      &collider->mUnk_08, collider->mUnk_04, collider->mUnk_18, collider->mUnk_14,
-                                      collider->mUnk_1c)) {
+                                      &collider->mUnk_08, collider->mUnk_04, collider->mUnk_14.y, collider->mUnk_14.x,
+                                      collider->mUnk_14.z)) {
                         dog->mCollisionFlags |= 0x20000000;
                     }
                 }
@@ -14074,7 +14074,7 @@ void UpdateDogCollisions(void) {
                 if (!collider) {
                     continue;
                 }
-                reach = dog->mCollisionRadius + collider->mUnk_14;
+                reach = dog->mCollisionRadius + collider->mUnk_14.x;
                 offsetX = sphereTestCenter.x - collider->mUnk_08.x;
                 if ((offsetX > 0 ? offsetX : -offsetX) >= reach) {
                     continue;
@@ -14113,8 +14113,8 @@ void UpdateDogCollisions(void) {
                 }
                 seesawMtx = GetAgilitySeesawMtx((s16) seesaw->mUnk_20);
                 switch (func_02009f80(&seesawTestCenter, &prevSeesawTestCenter, dog->mCollisionRadius,
-                                      &dog->mPushOffset, seesawMtx, seesaw->mUnk_18, seesaw->mUnk_14, seesaw->mUnk_1c,
-                                      dog->mState == 0x4ec ? 1 : 0)) {
+                                      &dog->mPushOffset, seesawMtx, seesaw->mUnk_14.y, seesaw->mUnk_14.x,
+                                      seesaw->mUnk_14.z, dog->mState == 0x4ec ? 1 : 0)) {
                     case 1:
                         dog->mCollisionFlags |= 0x20000000;
                         dog->mCollisionFlags |= 0x40000000;

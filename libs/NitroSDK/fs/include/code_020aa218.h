@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "main/code_020208f4.h"
 
 struct ItemObject;
@@ -13,7 +14,6 @@ void UpdateStringToyDrag(struct ItemObject *item);
 #include "code_02007de4.h"
 
 struct ModelObject;
-struct Unk0207d42cB;
 struct PointChain;
 
 extern const u8 gStringToyJoint03Name[];
@@ -31,7 +31,7 @@ extern struct ModelObject *data_027c0b64;
 void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin);
 void EnterStringToyState(struct ItemObject *item);
 void func_020aaa7c(struct ItemObject *a0);
-void InitStringToyItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void SetStringToySegment2Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
 void SetStringToySegment1Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
 void SetStringToySegment0Mtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx);
@@ -45,8 +45,6 @@ struct Motion;
 struct SoundEmitter;
 struct BowlWork;
 struct DiscWork;
-struct Unk020c3b60C;
-struct Unk020c3f04;
 struct Unk0210d688;
 struct ItemHeldParams;
 struct Unk02159e0c;
@@ -80,18 +78,8 @@ struct ItemHeldParams {
     /* 14 */ s32 mKnockAddY;
 };
 
-struct Unk020c3b60C {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk020c3f04 {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ s32 mUnk_0c;
-};
-
 struct Unk0210d688 {
-    /* 00 */ struct Unk020c3f04 *mUnk_00;
+    /* 00 */ struct Unk0214a3d0 *mUnk_00;
     /* 04 */ u8 pad_04[0x10];
     /* 14 */ s32 mUnk_14;
 };
@@ -108,7 +96,7 @@ void BounceBowlOffDog(struct ItemObject *item, Vec3 *push);
 void EnterBowlState(struct ItemObject *item);
 void PlaceBowlOnFloor(struct ItemObject *item);
 void RemoveBowlItem(struct ItemObject *item);
-void InitBowlItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitBowlItem(struct ItemObject *item, NNSFndHeapHandle heap);
 s32 GetBowlRadius(struct ItemObject *item);
 void ConsumeBowlServings(struct ItemObject *item, s32 amount);
 s32 GetBowlServings(struct ItemObject *item);
@@ -186,21 +174,21 @@ extern struct Unk0213eac0 gDiscShapes[];
 void EnterDiscState(struct ItemObject *item);
 void StartDiscCatch(struct ItemObject *item);
 void func_020ad6f8(struct ItemObject *a0);
-void InitFrisbeeGItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeOItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeNItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeMItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeLItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeKItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeJItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeIItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeHItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeFItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeEItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeDItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeCItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeBItem(struct ItemObject *item, struct Unk0207d42cB **heap);
-void InitFrisbeeAItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitFrisbeeGItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeOItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeNItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeMItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeLItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeKItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeJItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeIItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeHItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeFItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeEItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeDItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeCItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeBItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitFrisbeeAItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void ClassifyDiscThrow(struct ItemObject *item, struct Motion *motion, Vec3 *upAxis, s32 swipeX, s32 swipeY);
 
 struct RopeItemWork;

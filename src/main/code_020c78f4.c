@@ -214,7 +214,7 @@ u32 OpenFileFastWrapper(FSFile *file, FSFileID fileId) {
     return OpenFileFast(file, fileId);
 }
 
-void *LoadFileToHeap(struct Unk0207d42cB **heap, char *path) {
+void *LoadFileToHeap(NNSFndHeapHandle heap, char *path) {
     void *data;
     u32 size;
     struct Unk020c7020Z file;

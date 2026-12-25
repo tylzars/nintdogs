@@ -221,7 +221,7 @@ struct Unk02140fe8 *GetSystemIni(void) {
     return gFileManager.mUnk_00->mUnk_14;
 }
 
-void *LoadFieldModel(struct Unk0207d42cB **heap, s32 field) {
+void *LoadFieldModel(NNSFndHeapHandle heap, s32 field) {
     void *model;
     char *name;
     enum { K0 } prefix;
@@ -251,7 +251,7 @@ void *LoadFieldModel(struct Unk0207d42cB **heap, s32 field) {
     return model;
 }
 
-NNSG3dResFileHeader *LoadFieldVrModel(struct Unk0207d42cB **heap, s32 field) {
+NNSG3dResFileHeader *LoadFieldVrModel(NNSFndHeapHandle heap, s32 field) {
     const struct Unk02130fb0 *info;
     char path[64];
     u32 size;
@@ -273,7 +273,7 @@ NNSG3dResFileHeader *LoadFieldVrModel(struct Unk0207d42cB **heap, s32 field) {
     return model;
 }
 
-void *LoadFieldNsbca(struct Unk0207d42cB **heap, s32 field) {
+void *LoadFieldNsbca(NNSFndHeapHandle heap, s32 field) {
     void *anim;
     void *path;
     u32 size;
@@ -304,7 +304,7 @@ void *LoadFieldNsbca(struct Unk0207d42cB **heap, s32 field) {
     return anim;
 }
 
-void *LoadFieldNsbma(struct Unk0207d42cB **heap, s32 field) {
+void *LoadFieldNsbma(NNSFndHeapHandle heap, s32 field) {
     const struct Unk02130fb0 *info;
     void *anim;
     u32 size;
@@ -342,7 +342,7 @@ void BuildDogArcPath(char *path, s32 pathSize, s32 breed, s32 variant) {
     snprintf(path, pathSize, "/DogArc/%s.narc", code);
 }
 
-void *LoadDogAnm(struct Unk0207d42cB **heap, s32 animId) {
+void *LoadDogAnm(NNSFndHeapHandle heap, s32 animId) {
     void *anim;
     u32 size;
     NNSG3dResFileHeader *resource;
@@ -362,7 +362,7 @@ void *LoadDogAnm(struct Unk0207d42cB **heap, s32 animId) {
     return anim;
 }
 
-NNSG3dResFileHeader *LoadDogShadowModel(struct Unk0207d42cB **heap) {
+NNSG3dResFileHeader *LoadDogShadowModel(NNSFndHeapHandle heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
@@ -380,7 +380,7 @@ NNSG3dResFileHeader *LoadDogShadowModel(struct Unk0207d42cB **heap) {
     return model;
 }
 
-void *LoadDogTanModel(struct Unk0207d42cB **heap) {
+void *LoadDogTanModel(NNSFndHeapHandle heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
@@ -398,7 +398,7 @@ void *LoadDogTanModel(struct Unk0207d42cB **heap) {
     return model;
 }
 
-NNSG3dResFileHeader *LoadNsbmdFile(struct Unk0207d42cB **heap, char *path) {
+NNSG3dResFileHeader *LoadNsbmdFile(NNSFndHeapHandle heap, char *path) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
@@ -414,7 +414,7 @@ NNSG3dResFileHeader *LoadNsbmdFile(struct Unk0207d42cB **heap, char *path) {
     return model;
 }
 
-void *LoadFirstFileEntry(struct Unk0207d42cB **heap, char *path) {
+void *LoadFirstFileEntry(NNSFndHeapHandle heap, char *path) {
     void *entry;
     u32 size;
     NNSG3dResFileHeader *resource;
@@ -475,7 +475,7 @@ struct Unk02140fe8 *ReleaseDogKeepArchive(void) {
     return manager;
 }
 
-NNSG3dResFileHeader *LoadDebugColAModel(struct Unk0207d42cB **heap) {
+NNSG3dResFileHeader *LoadDebugColAModel(NNSFndHeapHandle heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
@@ -493,7 +493,7 @@ NNSG3dResFileHeader *LoadDebugColAModel(struct Unk0207d42cB **heap) {
     return model;
 }
 
-NNSG3dResFileHeader *LoadDebugColBModel(struct Unk0207d42cB **heap) {
+NNSG3dResFileHeader *LoadDebugColBModel(NNSFndHeapHandle heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
@@ -606,7 +606,7 @@ struct DogSaveData *LoadNpcDog(s32 *heap, s32 index) {
         FS_ReadFile(&file, dog, size);
         FS_CloseFile(&file);
     }
-    SetDogName(dog, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
+    SetDogName(dog, func_020cbbe8(data_02159e30->mUnk_04[13], entry->mNameMessageId, NULL));
     dog->mUnk_66 = entry->mUnk_04;
     ResetDogOwner(dog);
     return dog;
@@ -632,7 +632,7 @@ void LoadKennelDog(struct DogSaveData **dog, u8 (**info)[0x13c], s32 *heap, s32 
         FS_ReadFile(&file, dogData, size);
         FS_CloseFile(&file);
     }
-    SetDogName(dogData, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
+    SetDogName(dogData, func_020cbbe8(data_02159e30->mUnk_04[13], entry->mNameMessageId, NULL));
     dogData->mUnk_66 = entry->mUnk_04;
     ResetDogOwner(dogData);
     *dog = dogData;

@@ -6,7 +6,7 @@ CreateCompeTextView3d kind:function(arm,size=0xd0) addr:0x0215a52c
 NopCompeTextCallback kind:function(arm,size=0x4) addr:0x0215a5fc
 gCompeTextSpecX kind:data(any) addr:0x0215a600
 gCompeTextSpecY kind:data(any) addr:0x0215a604
-@4071 kind:data(any) addr:0x0215a620 local
-@4073 kind:data(any) addr:0x0215a624 local
+@4215 kind:data(any) addr:0x0215a620 local
+@4217 kind:data(any) addr:0x0215a624 local
 gCompeTextPalette kind:data(any) addr:0x0215a628
 gCompeTextScreen kind:bss addr:0x0215a660

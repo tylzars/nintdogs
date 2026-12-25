@@ -144,7 +144,7 @@ BOOL IsTrainingDone(void) {
 
 void NopTrainingCallback3(void) {}
 
-struct Unk0200562c *CreateTrainingDisplay(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateTrainingDisplay(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 params;
 
@@ -173,7 +173,7 @@ struct Unk0200562c *CreateTrainingDisplay(struct Unk0207d42cB **heap) {
 }
 
 void InitTrainingScreen(s32 category) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk02006cb4 *mainOam;
     struct Unk02006cb4 *subOam;
     struct Unk020068b4Z heapGroup;

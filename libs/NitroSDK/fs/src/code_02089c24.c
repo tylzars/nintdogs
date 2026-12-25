@@ -1102,19 +1102,19 @@ const struct DogVoiceRow gDogBreedVoices[25] = {
     {{0, 1, 2, 3}},      {{0, 1, 2, 3}},      {{0x10, 8, 9, 4}},     {{0, 1, 0xa, 0xb}},  {{0, 5, 0xc, 6}},
     {{4, 8, 0xb, 0xd}},  {{1, 5, 0xc, 6}},    {{0, 1, 2, 3}},        {{0, 1, 2, 3}},      {{0, 1, 2, 3}}};
 
-void ReleaseItemSound(struct DogSoundEmitter *emitter) {
+void ReleaseItemSound(struct SoundEmitter *emitter) {
     s16 i;
     struct ItemSoundWork *const work = &gItemSoundWork;
     u16 slotBit;
     NNSSndSeqPlayer **handle;
-    for (i = 0; i < emitter->mUnk_00; i++) {
-        handle = &emitter->mUnk_18[i];
+    for (i = 0; i < emitter->mPlayerCount; i++) {
+        handle = &emitter->mPlayers[i];
         slotBit = 1 << i;
         if (handle) {
             func_02070f88(handle, 0);
-            emitter->mUnk_06 &= ~slotBit;
-            emitter->mUnk_04 &= ~slotBit;
-            emitter->mUnk_26 &= ~slotBit;
+            emitter->mRefreshFlags &= ~slotBit;
+            emitter->mLoopFlags &= ~slotBit;
+            emitter->mRequestValueFlags &= ~slotBit;
         }
     }
     StopItemMusic(0);
@@ -1132,7 +1132,7 @@ void ReleaseItemSound(struct DogSoundEmitter *emitter) {
     work->mHeldFrames = 0;
     gItemSoundWork.mUnk_06 = -1;
     DiscardTune(-1);
-    ReleaseEmitterPlayers(emitter);
+    ReleaseEmitterPlayers((struct DogSoundEmitter *) emitter);
 }
 
 void SetPianoInstrument(s32 instrument) {

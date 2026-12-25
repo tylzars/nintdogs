@@ -78,7 +78,7 @@ char gDbgfontNcgrPath[] = "/Kernel/dbgfont.NCGR";
 char gDbgfontNclrPath[] = "/Kernel/dbgfont.NCLR";
 
 void InitGame(void) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
 
     heap = func_02002e48(func_02002e50());
     func_02006984(heap, 0);

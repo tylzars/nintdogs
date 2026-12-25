@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -8,7 +9,6 @@
 
 struct View3d;
 struct Motion;
-struct Unk0207d42cB;
 struct Unk020ca3a8;
 struct TouchPointCopy;
 struct TestItem;
@@ -49,7 +49,7 @@ void GetCameraPos(struct TestRoomControl *control, Vec3 *out);
 s32 GetTouchDragY(struct TestRoomControl *control);
 s32 GetTouchDragX(struct TestRoomControl *control);
 s32 GetDominoMode(struct TestRoomControl *control);
-struct TestRoomControl *CreateTestRoomControl(struct Unk0207d42cB **heap, s16 index);
+struct TestRoomControl *CreateTestRoomControl(NNSFndHeapHandle heap, s16 index);
 struct TestRoomControl *GetTestRoomControl(s32 index);
 void *GetTestItemModel(struct TestItem *item);
 void ResetTestItem(struct TestItem *item);
@@ -184,7 +184,7 @@ void NopEnterAssemblyBaseState3(void);
 void NopEnterAssemblyBaseState2(void);
 void NopEnterAssemblyBaseState1(void);
 void NopEnterAssemblyBaseState0(void);
-void SetupAssemblyBase(struct TestItem *item, struct Unk0207d42cB **heap);
+void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap);
 void UpdateStick(struct TestItem *item);
 void NopUpdateStickState5(void);
 void NopUpdateStickState4(void);
@@ -200,7 +200,7 @@ void NopEnterStickState3(void);
 void NopEnterStickState2(void);
 void NopEnterStickState1(void);
 void NopEnterStickState0(void);
-void SetupStick(struct TestItem *item, struct Unk0207d42cB **heap);
+void SetupStick(struct TestItem *item, NNSFndHeapHandle heap);
 void UpdateDomino(struct TestItem *item);
 void NopUpdateDominoState7(void);
 

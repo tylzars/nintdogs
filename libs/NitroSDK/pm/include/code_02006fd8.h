@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "fixed_vector_math_4.h"
 #include "code_02093754.h"
 #include "code_02002e40.h"
@@ -20,14 +21,13 @@ struct Unk02007344;
 struct RTCDate;
 struct RTCTime;
 struct Unk0214d750B;
-struct Unk0207d42cB;
 void func_02006fd8(TPData *a0, s32 a1);
 s32 func_02007344(struct Unk02007344 *a0, s32 a1, s32 a2);
 s32 func_020072f4(struct RTCDate *a0);
 s32 func_020072c0(struct RTCTime *a0);
 void func_020071e0(RTCResult a0, void *a1);
 s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1);
-struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0);
+struct Unk0214d750B *func_020070b0(NNSFndHeapHandle a0);
 s32 func_02007040(void);
 
 #include "render_object_resources_2.h"
@@ -193,11 +193,11 @@ struct DogSoundEmitter {
 
 extern NNSGfdVramTransferTask *data_0214d754;
 
-struct Unk02007344 *func_020073e4(struct Unk0207d42cB **a0, s32 a1, s32 a2, s32 a3);
+struct Unk02007344 *func_020073e4(NNSFndHeapHandle a0, s32 a1, s32 a2, s32 a3);
 s32 func_02007494(NNSG3dResTex *a0);
 s32 func_020074e0(NNSG3dResTex *a0);
 NNSGfdVramTransferTask **func_020075a4(void);
-NNSGfdVramTransferTask **func_020075b8(struct Unk0207d42cB **a0);
+NNSGfdVramTransferTask **func_020075b8(NNSFndHeapHandle a0);
 void func_020075e4(s32 a0, s32 a1, s32 a2);
 void func_020075fc(s32 a0, s32 a1, s32 a2);
 void func_02007614(struct Unk0214d758 *a0, s32 a1, s32 a2, s32 a3);
@@ -231,6 +231,7 @@ extern void (*data_021384f8[])(struct Unk02081174 *);
 struct Unk020b8774B;
 struct Unk020ce1d4;
 struct Unk020dcb40;
+struct Unk020a72f0B;
 struct Unk020e85f4B;
 struct Unk020ea1a0;
 
@@ -387,7 +388,6 @@ struct Unk020ea1a0 {
 extern struct Unk0203b934_108 *data_02159e94;
 
 struct Unk0200ccc4Z;
-struct Unk0200cfc8V;
 struct Unk0200cfc8X;
 struct Unk0200cfc8Z;
 struct Unk020b89fc;
@@ -398,17 +398,10 @@ struct Unk020c93d4;
 struct Unk020ca3a8;
 struct Unk020ca970;
 struct Unk020d8674;
-struct Unk0210c79c;
-struct Unk0210c79cB;
 struct Unk0214a388;
 struct Unk0214a3d0;
 struct Unk02159e78B;
 struct AnimFrameState;
-
-struct Unk0200cfc8V {
-    /* 00 */ s32 pad_00[8];
-    /* 20 */ s32 mUnk_20;
-};
 
 struct Unk0200cfc8X {
     /* 00 */ Vec3 mUnk_00;
@@ -496,11 +489,6 @@ struct Unkov008_0215a444 {
     /* 88 */ s32 mUnk_88;
 };
 
-struct Unk0210c79cB {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s16 mUnk_04;
-};
-
 struct Unk020ca3a8 {
     /* 00 */ void *mUnk_00;
     /* 04 */ u16 mUnk_04;
@@ -519,21 +507,6 @@ struct Unk020d8674 {
     /* 00 */ struct ModelObject mUnk_00;
     /* 88 */ s32 mUnk_88;
     /* 8c */ void *mUnk_8c;
-};
-
-struct Unk0210c79c {
-    /* 000 */ struct Unk0214a3d0 *mUnk_00;
-    /* 004 */ s32 mUnk_04;
-    /* 008 */ s32 mUnk_08;
-    /* 00c */ u8 pad_0c[0x10];
-    /* 01c */ s32 mUnk_1c[6];
-    /* 034 */ u8 pad_34[0x6c];
-    /* 0a0 */ struct AnimFrameState *mUnk_a0;
-    /* 0a4 */ struct Unk0210c79cB *mUnk_a4;
-    /* 0a8 */ s32 mUnk_a8;
-    /* 0ac */ s32 mUnk_ac;
-    /* 0b0 */ u8 pad_b0[0x134];
-    /* 1e4 */ struct Unk0214a388 *mUnk_1e4;
 };
 
 struct Unk0214a388 {
@@ -990,7 +963,7 @@ struct ItemObject {
     /* 190 */ struct SoundEmitter mSound;
     /* 1dc */ u16 mUnk_1dc;
     /* 1de */ u8 pad_1de[0x2];
-    /* 1e0 */ s32 mUnk_1e0;
+    /* 1e0 */ struct Unk020a72f0B *mUnk_1e0;
     /* 1e4 */ s32 pad_1e4[2];
     /* 1ec */ s32 mArcName;
     /* 1f0 */ void (*mRemoveCallback)(struct ItemObject *);
@@ -1284,7 +1257,7 @@ struct Unk021444acB {
 struct Unk02111fc4 {
     /* 00 */ struct Unk0215a070 *mUnk_00;
     /* 04 */ struct Unk02081174 *mUnk_04;
-    /* 08 */ struct Unk0207d42cB **mUnk_08;
+    /* 08 */ NNSFndHeapHandle mUnk_08;
     /* 0c */ struct Unk02081174 *mUnk_0c;
 };
 

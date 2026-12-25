@@ -7,14 +7,13 @@
 struct View3d;
 struct Unk0200562c;
 struct Unk02006cb4;
-struct Unk0207d42cB;
 struct RelayP2pWork;
 struct RelayRecord;
 struct RelayScreen;
 
 struct RelayRecord {
     /* 0000 */ u8 pad_00[0x74f2];
-    /* 74f2 */ u8 mMacAddress[1];
+    /* 74f2 */ u8 mMacAddress[6];
 };
 
 struct RelayScreen {

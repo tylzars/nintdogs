@@ -17,12 +17,13 @@ struct ModelObject;
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
+#include "main/code_020cd9f0.h"
+#include "main/code_020d8594.h"
 
 struct DogSaveData;
 struct Unk02006cb4;
 struct KennelTopScene;
 struct ShopDetailScene;
-struct Unk0209ba74Z;
 struct ShopTextBox;
 struct MessageWindow;
 struct Unk0209b160B;
@@ -30,9 +31,6 @@ struct Unk02007344;
 struct Unk020d5e78;
 struct Unk020d5e78B;
 struct Unk020d5e78C;
-struct Unk020d5e78D;
-struct Unk020d5e78E;
-struct Unk020dcbf0C;
 struct Unk020e565c;
 struct KeepState;
 struct Unk0214cf5cB;
@@ -99,11 +97,6 @@ struct ShopDetailScene {
     /* 1cea */ u16 mDogMessageVariants[3];
 };
 
-struct Unk0209ba74Z {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
-
 struct Unk0209b160B {
     /* 00 */ u8 pad_00[0x8];
     /* 08 */ u32 mUnk_08;
@@ -151,36 +144,19 @@ struct MessageWindow {
 };
 
 struct Unk020d5e78B {
-    /* 0 */ u8 pad_00[0x1];
+    /* 0 */ u8 pad_00[0x13c];
 };
 
 struct Unk020d5e78C {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unk020d5e78D {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-struct Unk020d5e78E {
-    /* 0 */ u8 pad_00[0x1];
+    /* 0 */ u8 pad_00[0x40];
 };
 
 struct Unk020d5e78 {
     /* 000 */ struct DogSaveData mUnk_00;
     /* 85c */ struct Unk020d5e78B mUnk_85c;
-    /* 85d */ u8 pad_85d[0x13b];
     /* 998 */ struct Unk020d5e78C mUnk_998;
-    /* 999 */ u8 pad_999[0x3f];
-    /* 9d8 */ struct Unk020d5e78D mUnk_9d8;
-    /* 9d9 */ u8 pad_9d9[0x13b];
-    /* b14 */ struct Unk020d5e78E mUnk_b14;
-};
-
-struct Unk020dcbf0C {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s16 mUnk_08;
+    /* 9d8 */ struct Unk020d5e78B mUnk_9d8;
+    /* b14 */ struct Unk020d5e78C mUnk_b14;
 };
 
 struct Unk0211e344F {
@@ -282,7 +258,7 @@ struct Unk02159e74B {
     /* 24 */ struct DogSaveData *mUnk_24[3];
     /* 30 */ struct Unk020d5e78 *mUnk_30;
     /* 34 */ struct CompeFieldArgs *mUnk_34;
-    /* 38 */ struct Unk020dcbf0C *mUnk_38;
+    /* 38 */ struct NetFieldArgs *mUnk_38;
 };
 
 struct ItemView3d {

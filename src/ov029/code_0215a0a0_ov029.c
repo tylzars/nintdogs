@@ -37,7 +37,7 @@ struct CompeKind5Screen *gCompeKind5Screen;
 
 void NopCompeKind5Callback(void) {}
 
-struct Unk0200562c *CreateCompeKind5Display(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateCompeKind5Display(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 displayParams;
 

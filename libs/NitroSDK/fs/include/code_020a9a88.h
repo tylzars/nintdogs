@@ -16,9 +16,7 @@ struct PointChain {
     /* 16 */ u8 pad_16[0x2];
     /* 18 */ s32 mSegmentLength;
     /* 1c */ s32 mEndsSwapped;
-    /* 20 */ MtxFx43 mSegmentMtx;
-    /* 50 */ u8 pad_50[0x30];
-    /* 80 */ MtxFx43 mUnk_80;
+    /* 20 */ MtxFx43 mSegmentMtx[3];
 };
 
 extern s32 gStringToyGrabRadius;

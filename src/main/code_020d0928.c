@@ -51,7 +51,7 @@ void ResetSaveBlocks(struct Unk02159e38B *save) {
     }
 }
 
-void InitSaveData(struct Unk0207d42cB **heap) {
+void InitSaveData(NNSFndHeapHandle heap) {
     struct Unk02159e38B *save;
 
     save = func_020038a8(heap, 0x15d4);
@@ -63,7 +63,7 @@ void InitSaveData(struct Unk0207d42cB **heap) {
     gSaveData = save;
 }
 
-void InitSaveSystem(struct Unk0207d42cB **heap) {
+void InitSaveSystem(NNSFndHeapHandle heap) {
     s32 lockId;
 
     lockId = OS_GetLockID();

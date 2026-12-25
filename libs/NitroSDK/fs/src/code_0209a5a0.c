@@ -33,7 +33,7 @@ void func_0209b114(void) {
 }
 
 s32 func_0209b034(struct ItemEntry *a0, s32 a1) {
-    struct Unk020ceb98 *v5;
+    struct OwnedItem *v5;
     s32 v4;
     s32 v3;
     s32 v2;
@@ -51,7 +51,7 @@ s32 func_0209b034(struct ItemEntry *a0, s32 a1) {
             v3 = 0;
             for (v4 = 0; v4 < 0xc8; v4++) {
                 v5 = GetItemSlot((s16) v4);
-                if (a0->mKind == v5->mUnk_02 && a0->mId == v5->mUnk_00 && v5->mUnk_03 > 1) {
+                if (a0->mKind == v5->mKind && a0->mId == v5->mId && v5->mCount > 1) {
                     v3 = 1;
                     break;
                 }

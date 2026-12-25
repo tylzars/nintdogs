@@ -4,8 +4,9 @@
 #include "matrix_4x3_basic_2.h"
 #include "code_020742bc.h"
 
+struct Unk0214a3d0;
 struct DollWork {
-    /* 000 */ s32 mPhysicsParams;
+    /* 000 */ struct Unk0214a3d0 *mPhysicsParams;
     /* 004 */ s32 mNodeIds[6];
     /* 01c */ s32 mStarted[6];
     /* 034 */ MtxFx43 mNodeMtxs[6];

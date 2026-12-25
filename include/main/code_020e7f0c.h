@@ -7,7 +7,6 @@
 struct NetFieldArgs;
 struct Unk0200562c;
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct Unk020dc008;
 struct WalkMeetModeWork;
 struct NetItemModeWork;

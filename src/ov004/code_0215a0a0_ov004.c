@@ -376,7 +376,7 @@ void InitWalkSpots(void) {
             pick = InitWalkSpots_inline3(&findCounts[i]);
             used[pick] = 1;
             gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_00 = positions[i][pick][0];
-            gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_01[0] = positions[i][pick][1];
+            gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_01 = positions[i][pick][1];
             gWalkMap->mUnk_36c4->mUnk_2270[i] = 1;
         }
         for (k = 0; k < 2; k++) {
@@ -390,7 +390,7 @@ void InitWalkSpots(void) {
             } while (chosen == 0);
             used[pick] = 1;
             (&gWalkMap->mUnk_36c4->mUnk_2275[i * 2])[k].mUnk_00 = positions[i][pick][0];
-            (&gWalkMap->mUnk_36c4->mUnk_2275[i * 2])[k].mUnk_01[0] = positions[i][pick][1];
+            (&gWalkMap->mUnk_36c4->mUnk_2275[i * 2])[k].mUnk_01 = positions[i][pick][1];
             gWalkMap->mUnk_36c4->mUnk_2285B[i][k] = 1;
             gWalkMap->mUnk_36c4->mUnk_228dB[i][k] = 0;
         }
@@ -398,7 +398,7 @@ void InitWalkSpots(void) {
             pick = InitWalkSpots_inline2(used, count);
             used[pick] = 1;
             gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_00 = positions[i][pick][0];
-            gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01[0] = positions[i][pick][1];
+            gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01 = positions[i][pick][1];
             if (gWalkMeetNpcs[gWalkMap->mUnk_36c4->mUnk_2305].mNpcs[i] >= 0) {
                 gWalkMap->mUnk_36c4->mUnk_229e[i] = 1;
             } else {
@@ -877,7 +877,7 @@ BOOL DrawWalkRouteTile(s32 x, s32 y, s32 routeTile) {
     if (tileType == WALK_TILE_PLAIN) {
         RemoveWalkRouteStep_inline2(gWalkMap->mUnk_be0[routeTile], GetWalkMapRoadArea_inline(x, y));
     } else if (tileType == WALK_TILE_PLACE) {
-        RemoveWalkRouteStep_inline2(gWalkMap->mUnk_c18, GetWalkMapRoadArea_inline(x, y));
+        RemoveWalkRouteStep_inline2(gWalkMap->mUnk_be0[28], GetWalkMapRoadArea_inline(x, y));
     } else {
         RemoveWalkRouteStep_inline2(gWalkMap->mUnk_be0[(joinTable.mTiles - 2)[tileType][routeTile]],
                                     GetWalkMapRoadArea_inline(x, y));
@@ -2306,7 +2306,7 @@ void UpdateWalkAlongRoute(void) {
             for (i = 0; i < 4; i++) {
                 if (gWalkMap->mUnk_36c4->mUnk_2270[i] == 1) {
                     s32 giftDx = gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_00 - x;
-                    s32 giftDy = gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_01[0] - y;
+                    s32 giftDy = gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_01 - y;
 
                     if (GetAbsValue_inline(giftDx) <= 1 && GetAbsValue_inline(giftDy) <= 1) {
                         gWalkMap->mUnk_36c4->mUnk_2270[4] = i;
@@ -2314,8 +2314,7 @@ void UpdateWalkAlongRoute(void) {
                         gWalkMap->mUnk_36c4->mUnk_2315 = 1;
                         StopRoadProgress();
                         if (GetAbsValue_inline(gWalkMap->mUnk_1c - gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_00) < 0xd &&
-                            GetAbsValue_inline(gWalkMap->mUnk_1d - gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_01[0]) <
-                                0xd) {
+                            GetAbsValue_inline(gWalkMap->mUnk_1d - gWalkMap->mUnk_36c4->mUnk_2268[i].mUnk_01) < 0xd) {
                             gWalkMap->mUnk_33a0 = *PickRandomItem(0, 0, 0);
                         } else {
                             gWalkMap->mUnk_33a0 = *PickRandomItem(func_02027c48(dog), 0, 0);
@@ -2332,7 +2331,7 @@ void UpdateWalkAlongRoute(void) {
             for (i = 0; i < 8; i++) {
                 if (gWalkMap->mUnk_36c4->mUnk_2285[i] == 1) {
                     s32 itemDx = gWalkMap->mUnk_36c4->mUnk_2275[i].mUnk_00 - x;
-                    s32 itemDy = gWalkMap->mUnk_36c4->mUnk_2275[i].mUnk_01[0] - y;
+                    s32 itemDy = gWalkMap->mUnk_36c4->mUnk_2275[i].mUnk_01 - y;
 
                     if (GetAbsValue_inline(itemDx) <= 1 && GetAbsValue_inline(itemDy) <= 1) {
                         gWalkMap->mUnk_36c4->mUnk_228d[8] = i;
@@ -2346,7 +2345,7 @@ void UpdateWalkAlongRoute(void) {
 
                             if (GetAbsValue_inline(gWalkMap->mUnk_1c - gWalkMap->mUnk_36c4->mUnk_2275[i].mUnk_00) <
                                     0xd &&
-                                GetAbsValue_inline(gWalkMap->mUnk_1d - gWalkMap->mUnk_36c4->mUnk_2275[i].mUnk_01[0]) <
+                                GetAbsValue_inline(gWalkMap->mUnk_1d - gWalkMap->mUnk_36c4->mUnk_2275[i].mUnk_01) <
                                     0xd) {
                                 map->mUnk_33a0 = *PickRandomItem(0, 0, 2);
                             } else {
@@ -2364,12 +2363,12 @@ void UpdateWalkAlongRoute(void) {
             for (i = 0; i < 4; i++) {
                 if (gWalkMap->mUnk_36c4->mUnk_229e[i] == 1) {
                     s32 meetDx = gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_00 - x;
-                    s32 meetDy = gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01[0] - y;
+                    s32 meetDy = gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01 - y;
 
                     if (GetAbsValue_inline(meetDx) <= 1 && GetAbsValue_inline(meetDy) <= 1) {
                         gWalkMap->mUnk_36c4->mUnk_22a2 = i;
                         j = HighlightWalkMarksAt(gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_00,
-                                                 gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01[0]);
+                                                 gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01);
                         {
                             struct WalkNpcLevels levels = gWalkNpcLevels;
                             s32 level = levels.mLevels[gWalkMeetNpcs[gWalkMap->mUnk_36c4->mUnk_2305].mNpcs[i]];
@@ -2672,7 +2671,7 @@ void DrawWalkFindSpots(void) {
             route = map2->mUnk_36c4;
             wrapper.mCell.mOffsetX = (route->mUnk_2268[i].mUnk_00 << 3) - route->mUnk_02 + 4;
             route2 = map2->mUnk_36c4;
-            wrapper.mCell.mOffsetY = (route2->mUnk_2268[i].mUnk_01[0] << 3) - route2->mUnk_04 + 4;
+            wrapper.mCell.mOffsetY = (route2->mUnk_2268[i].mUnk_01 << 3) - route2->mUnk_04 + 4;
             if (map2->mUnk_36c4->mUnk_2270[i] == 0) {
                 cell = 2;
             }
@@ -2688,7 +2687,7 @@ void DrawWalkFindSpots(void) {
             cell2 = 2;
             entry.mOffsetX = (route3->mUnk_2275[j].mUnk_00 << 3) - route3->mUnk_02 + 4;
             route4 = map3->mUnk_36c4;
-            entry.mOffsetY = (route4->mUnk_2275[j].mUnk_01[0] << 3) - route4->mUnk_04 + 4;
+            entry.mOffsetY = (route4->mUnk_2275[j].mUnk_01 << 3) - route4->mUnk_04 + 4;
             status = map3->mUnk_36c4->mUnk_228d[j];
             if (status != 0) {
                 if (status == 2) {
@@ -2723,17 +2722,17 @@ void DrawWalkMapLayout(void) {
     map = gWalkMap;
     barScaled = 0x12c - (map->mUnk_24 - map->mUnk_36c4->mUnk_08) << 7;
     barPos = barScaled / 0x12c;
-    map->mUnk_3564 = barPos;
-    gWalkMap->mUnk_3574 = barPos;
-    gWalkMap->mUnk_3584 = barPos;
-    gWalkMap->mUnk_3594 = barPos;
+    map->mUnk_341c[20].mOffsetY = barPos;
+    gWalkMap->mUnk_341c[21].mOffsetY = barPos;
+    gWalkMap->mUnk_341c[22].mOffsetY = barPos;
+    gWalkMap->mUnk_341c[23].mOffsetY = barPos;
     map2 = gWalkMap;
     baseScaled = 0x12c - map2->mUnk_24 << 7;
     basePos = baseScaled / 0x12c;
-    map2->mUnk_3524 = basePos;
-    gWalkMap->mUnk_3534 = basePos;
-    gWalkMap->mUnk_3544 = basePos;
-    gWalkMap->mUnk_3554 = basePos;
+    map2->mUnk_341c[16].mOffsetY = basePos;
+    gWalkMap->mUnk_341c[17].mOffsetY = basePos;
+    gWalkMap->mUnk_341c[18].mOffsetY = basePos;
+    gWalkMap->mUnk_341c[19].mOffsetY = basePos;
     {
         s32 cellIds[17] = {0xf,  0x18, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f, 0x10,
                            0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x19};
@@ -2757,17 +2756,17 @@ void DrawWalkMapLayout(void) {
         map5 = gWalkMap;
         if (map5->mUnk_33b8 < 0xa) {
             if (map5->mUnk_0c != 0) {
-                map5->mUnk_35ec = 0;
-                gWalkMap->mUnk_35fc = 1;
+                map5->mUnk_341c[29].mVisible = 0;
+                gWalkMap->mUnk_341c[30].mVisible = 1;
             } else {
-                map5->mUnk_35ec = 1;
-                gWalkMap->mUnk_35fc = 0;
+                map5->mUnk_341c[29].mVisible = 1;
+                gWalkMap->mUnk_341c[30].mVisible = 0;
             }
-            gWalkMap->mUnk_360c = 0;
+            gWalkMap->mUnk_341c[31].mVisible = 0;
         } else {
-            map5->mUnk_360c = 1;
-            gWalkMap->mUnk_35ec = 0;
-            gWalkMap->mUnk_35fc = 0;
+            map5->mUnk_341c[31].mVisible = 1;
+            gWalkMap->mUnk_341c[29].mVisible = 0;
+            gWalkMap->mUnk_341c[30].mVisible = 0;
         }
         map6 = gWalkMap;
         timer2 = map6->mUnk_33b9;
@@ -2777,17 +2776,17 @@ void DrawWalkMapLayout(void) {
         map7 = gWalkMap;
         if (map7->mUnk_33b9 < 0xa) {
             if (map7->mUnk_0c != 0) {
-                map7->mUnk_35bc = 1;
-                gWalkMap->mUnk_35cc = 0;
+                map7->mUnk_341c[26].mVisible = 1;
+                gWalkMap->mUnk_341c[27].mVisible = 0;
             } else {
-                map7->mUnk_35bc = 0;
-                gWalkMap->mUnk_35cc = 1;
+                map7->mUnk_341c[26].mVisible = 0;
+                gWalkMap->mUnk_341c[27].mVisible = 1;
             }
-            gWalkMap->mUnk_35dc = 0;
+            gWalkMap->mUnk_341c[28].mVisible = 0;
         } else {
-            map7->mUnk_35dc = 1;
-            gWalkMap->mUnk_35bc = 0;
-            gWalkMap->mUnk_35cc = 0;
+            map7->mUnk_341c[28].mVisible = 1;
+            gWalkMap->mUnk_341c[26].mVisible = 0;
+            gWalkMap->mUnk_341c[27].mVisible = 0;
         }
     }
     map8 = gWalkMap;
@@ -2825,7 +2824,7 @@ void DrawWalkMap(void) {
                 cell = 1;
             }
             meetEntry.mOffsetX = (gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_00 << 3) - gWalkMap->mUnk_36c4->mUnk_02 + 4;
-            meetEntry.mOffsetY = (gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01[0] << 3) - gWalkMap->mUnk_36c4->mUnk_04 + 4;
+            meetEntry.mOffsetY = (gWalkMap->mUnk_36c4->mUnk_2296[i].mUnk_01 << 3) - gWalkMap->mUnk_36c4->mUnk_04 + 4;
             if (gWalkMap->mUnk_36c4->mUnk_229e[i] == 0) {
                 cell = 4;
             }

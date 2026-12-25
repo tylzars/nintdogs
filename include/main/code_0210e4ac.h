@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "main/code_0210d5dc.h"
 
 struct Unk02081174;
@@ -10,7 +11,6 @@ struct Unk02081174;
 #include "code_02089c24.h"
 
 struct Motion;
-struct Unk0207d42cB;
 struct SoundEmitter;
 struct ItemObject;
 struct Unk02159e0c;
@@ -32,7 +32,7 @@ void PlaceBubbleRecycleEmitter(struct Unk02081174 *emitter);
 void PlaceBubbleBurstEmitter(struct Unk02081174 *emitter);
 void EnterBubbleState(struct ItemObject *item);
 void RemoveBubble(struct ItemObject *item);
-void InitBubbleItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void RegisterBubbleItemCallbacks(void);
 void LoadBubbleModels(struct Unk02159e0c *list);
 void CreateBubbleItems(struct Unk02159e0c *list);

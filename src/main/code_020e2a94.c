@@ -181,7 +181,7 @@ void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     }
 }
 
-struct Unk020dc008 *CreateAgilityCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct CompeFieldArgs *compe) {
+struct Unk020dc008 *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe) {
     struct Unk020dc008 *task;
     struct CompeFieldArgs *args;
 
@@ -415,7 +415,7 @@ void UpdateCompeEndTask(struct Unk020dc008 *task) {
     }
 }
 
-struct Unk020dc008 *CreateCompeEndTask(struct Unk0207d42cB **heap) {
+struct Unk020dc008 *CreateCompeEndTask(NNSFndHeapHandle heap) {
     struct Unk020dc008 *task;
 
     task = func_020038a8(heap, 0x20);

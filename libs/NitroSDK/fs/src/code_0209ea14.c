@@ -55,7 +55,7 @@ static inline void ShowDogColorSelectDogs(void) {
     s32 firstCell;
     s32 secondCell;
     void *dog;
-    struct Unk0209f304V *icon;
+    struct Unk020c7c48W *icon;
     s32 cell;
     s32 dogIndex;
     s32 isFirstShown;

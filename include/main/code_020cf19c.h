@@ -3,6 +3,7 @@
 #include "types.h"
 #include "code_02099660.h"
 #include "code_02099c68.h"
+#include "main/code_020dc7dc.h"
 
 struct RTCDate;
 struct RTCTime;
@@ -25,7 +26,7 @@ struct TrickSound {
 };
 
 void AddItem(void *item, s32 amount);
-void *GetItemSlot(s32 index);
+struct OwnedItem *GetItemSlot(s32 index);
 BOOL HasDisc(void);
 s32 GetItemCount(s32 kind, s32 itemId);
 s32 RefreshDiscId(void);

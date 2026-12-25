@@ -28,7 +28,7 @@ struct Unkov004_0216e3c4B *func_ov004_0216cadc(void) {
     return data_ov004_0216e3c4;
 }
 
-struct Unkov004_0216e3c4B *func_ov004_0216ca44(struct Unk0207d42cB **a0) {
+struct Unkov004_0216e3c4B *func_ov004_0216ca44(NNSFndHeapHandle a0) {
     struct Unkov004_0216e3c4B *v1;
     struct Unkov004_0216e3c4B *v2;
 
@@ -54,7 +54,7 @@ struct Unkov004_0216e3c4B **func_ov004_0216ca30(void) {
     return &data_ov004_0216e3c4;
 }
 
-void func_ov004_0216c85c(struct Unk0207d42cB **a0) {
+void func_ov004_0216c85c(NNSFndHeapHandle a0) {
     FSArchive *v1;
     char b0[0x40];
     char b1[0x40];
@@ -170,7 +170,7 @@ struct DogObject *func_ov004_0216c5a8(s32 a0) {
     return GetDogObject(a0);
 }
 
-struct Unkov004_0216c680 *func_ov004_0216c550(struct Unk0207d42cB **a0, void *a1) {
+struct Unkov004_0216c680 *func_ov004_0216c550(NNSFndHeapHandle a0, void *a1) {
     struct Unkov004_0216c680 *v1;
 
     v1 = func_020caa6c(a0, 0x8c, a1);

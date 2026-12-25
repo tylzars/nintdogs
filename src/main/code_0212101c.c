@@ -186,7 +186,7 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     for (boxIndex = 0; boxIndex < 2; boxIndex++) {
         FindOrCreateObjTextBox(0, buttonImages, buttonLayout, *boxId, 0);
         ClearTextBoxByKey(0, *boxId);
-        PrintTextBox(0, labelLayout, *boxId, *labelId, func_020cbbe8(data_02159e30->mUnk_30, 0xc9, boxIndex));
+        PrintTextBox(0, labelLayout, *boxId, *labelId, func_020cbbe8(data_02159e30->mUnk_04[11], 0xc9, boxIndex));
         boxId++;
         labelId++;
     }
@@ -194,8 +194,8 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     FindOrCreateObjTextBox(0, buttonImages, buttonLayout, 0x1f, 0);
     ClearTextBoxByKey(0, 0x1e);
     ClearTextBoxByKey(0, 0x1f);
-    PrintTextBox(0, labelLayout, 0x1e, 2, func_020cbbe8(data_02159e30->mUnk_30, 0x2f76, 0));
-    PrintTextBox(0, labelLayout, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_30, 0x2f77, 0));
+    PrintTextBox(0, labelLayout, 0x1e, 2, func_020cbbe8(data_02159e30->mUnk_04[11], 0x2f76, 0));
+    PrintTextBox(0, labelLayout, 0x1f, 3, func_020cbbe8(data_02159e30->mUnk_04[11], 0x2f77, 0));
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 4;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 0;
     LoadConsoleSubBg(0x15, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",

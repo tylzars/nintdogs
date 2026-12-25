@@ -21,7 +21,7 @@ s32 PlayItemSoundLoopValue(struct SoundEmitter *emitter, s32 soundIndex, s32 val
 BOOL StartItemMicRecording(struct SoundEmitter *emitter);
 BOOL PlayItemMicRecording(struct SoundEmitter *emitter);
 void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos);
-void ReleaseItemSound(struct DogSoundEmitter *emitter);
+void ReleaseItemSound(struct SoundEmitter *emitter);
 void SetPianoInstrument(s32 instrument);
 void SetDogSoundAnim(struct DogSoundEmitter *emitter, s32 track, s32 animId, s32 isReversed);
 void UpdateDogAnimSound(struct DogSoundEmitter *emitter, Vec3 *pos, s32 *animFrames, s32 volumeIndex);

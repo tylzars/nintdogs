@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -10,7 +11,6 @@
 #include "code_0200658c.h"
 
 struct Unk021555f4;
-struct Unk0207d42cB;
 struct Unk020ca3a8;
 struct NsbcaAnim;
 struct OrbitCamera;
@@ -68,21 +68,21 @@ extern s32 gDualScreenGap;
 extern u8 gDefaultModelResName[];
 extern u8 gEmptyModelResName[];
 
-struct NsbcaAnim *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj);
+struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
 void AdvanceAnimFrame(void *object);
 struct OrbitCamera *CreateOrbitCamera(s32 *heap);
 void UpdateOrbitCamera(struct OrbitCamera *camera);
 void ComputeViewPos(struct Unk021555f4 *camera, void *point, Vec3 *viewPos);
 void UpdateCamera(void *node);
-struct Camera *CreateCamera(struct Unk0207d42cB **heap);
+struct Camera *CreateCamera(NNSFndHeapHandle heap);
 void InitCamera(struct Camera *camera);
 void InitGroupNode(void *node);
-void *CreateGroupNode(struct Unk0207d42cB **heap);
+void *CreateGroupNode(NNSFndHeapHandle heap);
 void UpdateLight(struct LightNode *light);
 void InitLight(struct LightNode *light, s32 lightId);
-struct LightNode *CreateLight(struct Unk0207d42cB **heap, s32 lightId);
+struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId);
 void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap);
-void InitBlendMtxs(struct Unk0210efa4B *model, struct Unk0207d42cB **heap);
+void InitBlendMtxs(struct Unk0210efa4B *model, NNSFndHeapHandle heap);
 struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 unused);
 void SetModelRes(struct Unk020ca3a8 *modelRes, NNSG3dResFileHeader *resource);
 struct Unk020ca3a8 *CreateModelRes(void *heap, NNSG3dResFileHeader *resource);

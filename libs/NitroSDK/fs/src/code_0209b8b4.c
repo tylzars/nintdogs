@@ -59,7 +59,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
     s32 messageArg;
     s32 messageId;
     s32 pressedCell;
-    struct Unk0209ba74Z itemKey;
+    struct Unk02131554 itemKey;
 
     state = scene->mState;
     singleItem = &scene->mSingleItem;

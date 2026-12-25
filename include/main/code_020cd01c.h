@@ -12,6 +12,7 @@
 #include "main/code_020a2428.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020cd9f0.h"
+#include "main/code_020dc7dc.h"
 
 struct Unk020cd6bc;
 struct RTCTime;
@@ -21,7 +22,6 @@ struct Unk020ce0a8;
 struct Unk020ce118;
 struct Unk020ce1d4;
 struct OptionSettings;
-struct Unk020ceb98;
 struct FriendProfile;
 struct DogSaveData;
 struct Unk02159e38B;
@@ -72,12 +72,6 @@ struct OptionSettings {
     /* 40 */ u8 pad_40[0x14];
 };
 
-struct Unk020ceb98 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
-    /* 3 */ s8 mUnk_03;
-};
-
 struct Unk020ce118 {
     /* 000 */ s16 mUnk_00;
     /* 002 */ u8 pad_02[0x2];
@@ -85,7 +79,7 @@ struct Unk020ce118 {
     /* 060 */ struct OptionSettings mUnk_60;
     /* 0b4 */ struct Unk020ce174 mWalkData;
     /* 0f8 */ struct ContestRecord mContestRecords[3][4];
-    /* 248 */ struct Unk020ceb98 mUnk_248[0xc8];
+    /* 248 */ struct OwnedItem mUnk_248[0xc8];
     /* 568 */ struct Unk020ce1d4 mUnk_568[0x14];
     /* 6a8 */ s32 mUnk_6a8;
     /* 6ac */ u8 pad_6ac[0x2];

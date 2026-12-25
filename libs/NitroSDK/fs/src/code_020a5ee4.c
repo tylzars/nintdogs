@@ -77,7 +77,7 @@ struct Unk021555f4 *func_020a5fcc(void) {
     return data_021555f4;
 }
 
-struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
+struct Unk021555f4 *func_020a5ee4(NNSFndHeapHandle a0) {
     struct Unk021555f4 *v1;
 
     data_021555f4 = func_020038a8(a0, 0x340);

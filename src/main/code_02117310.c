@@ -52,7 +52,7 @@ static inline s32 GetRecordSliderY(const struct RecordPlayer *player) {
     return player->mSpeedSliderY;
 }
 
-void InitRecordItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 discKind) {
+void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind) {
     struct RecordPlayer *player;
     s32 cellIndex;
     enum { func_02117310_enum } knobCell;

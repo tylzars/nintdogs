@@ -776,7 +776,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
     struct P2pWork *childWork;
     u16 childError;
     s32 childDone;
-    struct Unk02155680 *scanParam;
+    ScanParam *scanParam;
     u8 buffer[2];
     u16 result;
 
@@ -840,7 +840,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
             func_020bf9a8(gP2pWork->mChannel);
             if (gP2pWork->mAutoRole == 1) {
                 scanParam = func_020c0828();
-                scanParam->mUnk_06 = func_020bfb34();
+                scanParam->mMaxChannelTime = func_020bfb34();
             }
             if (func_020c0088(ReceiveP2pScanReply, &result) != 0) {
                 return;

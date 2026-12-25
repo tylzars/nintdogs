@@ -39,7 +39,7 @@
 #include "main/code_0211a140.h"
 #include "main/code_0211a420.h"
 
-void InitJerkyItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitJerkyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct Unk02111dac *work;
 
     InitItem(item, 0x3b);
@@ -120,7 +120,7 @@ void EnterTreatState(struct ItemObject *item) {
 
 void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec) {
     struct Unk0210d688 *v1 = item->mWork;
-    func_020b15c0(item, pushVec, v1->mUnk_00->mUnk_0c);
+    func_020b15c0(item, pushVec, v1->mUnk_00->mUnk_00[3]);
 }
 
 void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct Unk020b114cB *rotation) {
@@ -131,8 +131,8 @@ void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct Unk020b11
 }
 
 void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec) {
-    struct Unk020c3b60C **v1 = item->mWork;
-    func_020b103c(item, pushVec, (*v1)->mUnk_08, 0);
+    struct Unk0214a3d0 **v1 = item->mWork;
+    func_020b103c(item, pushVec, (*v1)->mUnk_00[2], 0);
 }
 
 // gives the treat to a dog that accepts it and removes the item

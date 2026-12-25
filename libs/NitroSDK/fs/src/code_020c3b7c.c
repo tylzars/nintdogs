@@ -96,7 +96,7 @@ void func_020c3f1c(struct ItemObject *a0) {
 
 void func_020c3f04(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0210d688 *v1 = a0->mWork;
-    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_0c);
+    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_00[3]);
 }
 
 void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {

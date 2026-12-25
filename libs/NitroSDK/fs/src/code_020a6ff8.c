@@ -301,8 +301,8 @@ BOOL IsItemUnused(struct ItemObject *item) {
     return FALSE;
 }
 
-void ReleaseItem(struct Unk020a72f0 *item) {
-    s32 (*removeItem)();
+void ReleaseItem(struct ItemObject *item) {
+    void (*removeItem)(struct ItemObject *);
     struct ItemObject *shadow;
     struct ItemObject *hiddenShadow;
     struct Unk020a72f0B *v4;
@@ -310,41 +310,41 @@ void ReleaseItem(struct Unk020a72f0 *item) {
     if (!item) {
         return;
     }
-    removeItem = item->mUnk_190B.mUnk_60;
+    removeItem = item->mRemoveCallback;
     if (removeItem != NULL) {
         removeItem(item);
     }
-    item->mUnk_94 = -1;
-    item->mUnk_20 |= 1;
-    item->mUnk_01 |= 1;
-    shadow = item->mUnk_18c;
+    item->mStatus.mKind = -1;
+    item->mModelObject.mModelFlags |= 1;
+    item->mModelObject.mNode.mListFlags |= 1;
+    shadow = item->mShadow;
     if (shadow) {
         shadow->mModelObject.mModelFlags |= 1;
-        hiddenShadow = item->mUnk_18c;
+        hiddenShadow = item->mShadow;
         hiddenShadow->mModelObject.mNode.mListFlags |= 1;
     }
-    item->mUnk_90 = 0;
-    item->mUnk_8a = 0;
-    item->mUnk_98 = -1;
-    item->mUnk_8c = -1;
-    item->mUnk_9a = -1;
-    item->mUnk_8e = -1;
-    item->mUnk_9c = -1;
-    item->mUnk_9e = 0;
-    item->mUnk_190B.mUnk_64 = 0;
-    item->mUnk_190B.mUnk_68 = 0;
-    item->mUnk_190B.mUnk_6c = 0;
-    item->mUnk_190B.mUnk_60 = NULL;
-    item->mUnk_190.mUnk_74[1] = 0;
-    item->mUnk_190.mUnk_74[2] = 0;
-    item->mUnk_190.mUnk_84 = 0;
-    ReleaseItemSound(&item->mUnk_190);
-    v4 = item->mUnk_190B.mUnk_50[0];
+    item->mStatus.mState = 0;
+    item->mNextState = 0;
+    item->mStatus.mHolderIndex = -1;
+    item->mStatus.mNextHolderIndex = -1;
+    item->mStatus.mSecondHolderIndex = -1;
+    item->mStatus.mNextSecondHolderIndex = -1;
+    item->mStatus.mUnk_10 = -1;
+    item->mStatus.mPlacedFrames = 0;
+    item->mEnterStateCallback = 0;
+    item->mUpdateStateCallback = 0;
+    item->mPlaceCallback = 0;
+    item->mRemoveCallback = NULL;
+    item->mDisplayCallback = 0;
+    item->mPreDrawCallback = 0;
+    item->mWork = 0;
+    ReleaseItemSound(&item->mSound);
+    v4 = item->mUnk_1e0;
     if (!v4) {
         return;
     }
     v4->mUnk_1c = 1;
-    item->mUnk_190B.mUnk_50[0] = NULL;
+    item->mUnk_1e0 = NULL;
 }
 
 BOOL IsDogBigEnoughForItem(void *dog, struct ItemObject *item) {

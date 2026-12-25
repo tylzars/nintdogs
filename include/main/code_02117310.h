@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02085e80.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct Unk0207d42cB;
 struct LayoutImageSize;
 struct SoundEmitter;
 struct ItemObject;
@@ -46,4 +46,4 @@ struct RecordArmTip {
     /* 1 */ u8 mY;
 };
 
-void InitRecordItem(struct ItemObject *item, struct Unk0207d42cB **heap, s32 discKind);
+void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind);

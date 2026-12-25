@@ -42,22 +42,22 @@
 #include "screen_data_unpack.h"
 #include "code_02074848.h"
 
-void InitMBoxBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitMBoxBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x47);
     InitMBoxItem(item, heap);
 }
 
-void InitMBoxItem48(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitMBoxItem48(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x48);
     InitMBoxItem(item, heap);
 }
 
-void InitMBoxEItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitMBoxEItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x49);
     InitMBoxItem(item, heap);
 }
 
-void InitMBoxCItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitMBoxCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x4a);
     InitMBoxItem(item, heap);
 }

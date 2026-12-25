@@ -115,8 +115,6 @@ void LoadSoundGroup(s32 groupNo, void *heap);
 
 #include "code_02071e20.h"
 
-struct Unk0207d42cB;
-struct Unk02089ccc;
 struct DogSoundEmitter;
 struct SoundEmitter;
 struct TuneRecorder;
@@ -139,7 +137,7 @@ extern const s16 gDogAnimVolumes[];
 extern u16 gDogTrackMask;
 extern NNSSndArc gSoundArc;
 
-void InitSound(struct Unk0207d42cB **parentHeap);
+void InitSound(NNSFndHeapHandle parentHeap);
 
 struct DogSaveData;
 struct AnimSoundTrack;

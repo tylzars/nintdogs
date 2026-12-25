@@ -173,7 +173,7 @@ s32 GetAgLevelSoundId(void) {
     return soundId;
 }
 
-void CreateColorSelectDogs(s32 breed) {
+void CreateColorSelectDogs(u16 breed) {
     s16 index;
     struct DogSaveData *dog;
     struct Unk020c7c48W *model;

@@ -2,6 +2,7 @@
 
 #include "code_020742bc.h"
 #include "types.h"
+#include "code_02071e20.h"
 #include "main/code_020d21e4.h"
 #include "code_02088dd0.h"
 #include "cell_data_unpack.h"
@@ -11,14 +12,8 @@
 
 struct Unk020c93d4;
 struct Unk020ca3a8;
-struct Unk020d6808W;
 struct Unk0210efa4B;
 struct Unkov005_02165fa4;
-
-struct Unk020d6808W {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-};
 
 struct Unkov005_02165fa4 {
     /* 00 */ struct GroupNode mUnk_00;
@@ -182,40 +177,29 @@ void *CreateFieldView3d(void *heap);
 
 #include "main/code_020cd9f0.h"
 #include "main/code_020ce1d4.h"
-
-struct Unk0207d42cB;
+#include "code_0209b160.h"
 struct Unk020e565c;
-struct Unk020e565cC;
-struct Unk020e565cD;
 struct Unk02159e74B;
-
-struct Unk020e565cC {
-    /* 0 */ u8 pad_00[0x13c];
-};
-
-struct Unk020e565cD {
-    /* 0 */ u8 pad_00[0x40];
-};
 
 struct Unk020e565c {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
     /* 0004 */ struct DogSaveData mUnk_04;
-    /* 0860 */ struct Unk020e565cC mUnk_860;
+    /* 0860 */ struct Unk020d5e78B mUnk_860;
     /* 099c */ u8 pad_99c[0x1774];
-    /* 2110 */ struct Unk020e565cD mUnk_2110;
+    /* 2110 */ struct Unk020d5e78C mUnk_2110;
     /* 2150 */ u8 pad_2150[0x4c0];
     /* 2610 */ struct Unk020e85f4B mUnk_2610;
     /* 2614 */ struct FriendProfile mUnk_2614;
     /* 26b8 */ struct VoiceClip mUnk_26b8;
     /* 74f0 */ s16 mUnk_74f0;
-    /* 74f2 */ u8 mUnk_74f2[0x4];
+    /* 74f2 */ u8 mUnk_74f2[0x6];
 };
 
 extern s16 gForcedAgLevel;
 extern s16 gForcedColNumber;
 
-void LoadFieldColFile(struct Unk0207d42cB **heap, s32 mapIndex, s32 level);
+void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level);
 void *GetAgLevelName(s32 level);
 struct Unk02159e74B *CreateFieldWork(void *heap, void *args);
 void CompareOwnerMacCallback(void);

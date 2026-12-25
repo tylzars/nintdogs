@@ -59,10 +59,10 @@ void UpdateCarState(struct ItemObject *item) {
 }
 
 BOOL IsBubblePresent(struct ItemObject *item) {
-    struct Unk0210f094 *v1;
+    struct BubbleWork *v1;
 
     v1 = item->mWork;
-    return v1->mUnk_04 > 0;
+    return v1->mPresent > 0;
 }
 
 void CreateBubbleItems(struct Unk02159e0c *list) {
@@ -109,7 +109,7 @@ void RegisterBubbleItemCallbacks(void) {
     SetItemLoadCallbacks(LoadBubbleModels, CreateBubbleItems);
 }
 
-void InitBubbleItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitBubbleItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct BubbleWork *work;
 
     InitItem(item, 0x45);
@@ -162,8 +162,8 @@ void EnterBubbleState(struct ItemObject *item) {
     struct ItemObject *hiddenShadow;
     struct ItemObject *shownShadow;
     struct ItemObject *drawnShadow;
-    struct Unk0210dbb4 *restWork;
-    struct Unk0210dbb4 *flyWork;
+    struct BubbleWork *restWork;
+    struct BubbleWork *flyWork;
 
     state = item->mStatus.mState;
     switch (state) {
@@ -176,7 +176,7 @@ void EnterBubbleState(struct ItemObject *item) {
             return;
         case 2:
             restWork = item->mWork;
-            restWork->mUnk_14 = 0;
+            restWork->mLifeTimer = 0;
             if (item->mItemIndex == 0) {
                 ShowItem(item);
                 return;
@@ -188,7 +188,7 @@ void EnterBubbleState(struct ItemObject *item) {
             return;
         case 1:
             flyWork = item->mWork;
-            flyWork->mUnk_14 = 0x12c0;
+            flyWork->mLifeTimer = 0x12c0;
             item->mStatus.mReactionOverride = 2;
             item->mStatus.mMoveLevel = 0x7d0000;
             shownShadow = item->mShadow;

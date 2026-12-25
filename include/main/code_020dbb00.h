@@ -1,10 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk0207d42cB;
-struct CompeFieldArgs;
 struct Unk020dc008;
 struct Unk020dc008 {
     /* 00 */ s16 mUnk_00;
@@ -17,14 +16,14 @@ struct Unk020dc008 {
     /* 10 */ void (*mUnk_10)();
     /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 mUnk_18;
-    /* 1c */ struct CompeFieldArgs *mUnk_1c;
+    /* 1c */ void *mUnk_1c;
     /* 20 */ s16 mUnk_20;
 };
 
 extern struct Unk020dc008 *data_02159e8c;
 
 void CreateFieldDisplay(void *heap);
-void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, void *args);
+void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *args);
 void InitFieldModeWork(void *work);
 void RunFieldModeWorkCallback(void);
 void UpdateFieldItemLoad(struct Unk0203b934_108 *control);

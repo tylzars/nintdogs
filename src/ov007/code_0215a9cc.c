@@ -24,7 +24,7 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
     struct P2pWork *work;
     s32 target;
     u16 measureResult;
-    struct Unk02155680 *scanParam;
+    ScanParam *scanParam;
     u8 buffer[2];
     u16 result;
 
@@ -61,7 +61,7 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
             func_020bf9a8(gP2pWork->mChannel);
             if (gP2pWork->mAutoRole == 1) {
                 scanParam = func_020c0828();
-                scanParam->mUnk_06 = func_020bfb34();
+                scanParam->mMaxChannelTime = func_020bfb34();
             }
             if (func_020c0088(ReceiveP2pScanReply, &result) != 0) {
                 return;
@@ -213,13 +213,13 @@ static inline s32 TrySwitchP2pToParent(void) {
 }
 
 static inline void ScanNextP2pChannel(u16 *result) {
-    struct Unk02155680 *scanParam;
+    ScanParam *scanParam;
 
     gP2pWork->mChannel = func_020bfba4(gP2pWork->mChannel);
     func_020bf9a8(gP2pWork->mChannel);
     if (gP2pWork->mAutoRole == 1) {
         scanParam = func_020c0828();
-        scanParam->mUnk_06 = func_020bfb34();
+        scanParam->mMaxChannelTime = func_020bfb34();
     }
     if (func_020c0088(ReceiveP2pScanReply, result) == 0) {
         SetP2pError(*result, 0xa);

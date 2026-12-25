@@ -301,7 +301,7 @@ void RollItem(struct ItemObject *item, s32 rollRate) {
     ConcatMtx43(rotation, &turnMtx, rotation);
 }
 
-void CreateCameraOrbit(struct Unk0207d42cB **heap) {
+void CreateCameraOrbit(NNSFndHeapHandle heap) {
     gCameraOrbit = func_020038a8(heap, 0x18);
 }
 

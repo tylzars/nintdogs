@@ -51,7 +51,7 @@ struct View3d *gShopScene;
 
 void NopShopCallback3(void) {}
 
-struct Unk0200562c *CreateShopDisplay(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateShopDisplay(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 params;
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "frame_heap_create_allocate_and_free.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
@@ -10,21 +11,20 @@
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
-struct Unk0207d42cB;
 struct Unk02140fe8;
 struct DogIconImages;
 struct DogSaveData;
 void BuildDogArcPath(char *path, s32 pathSize, s32 breed, s32 variant);
-void *LoadDogAnm(struct Unk0207d42cB **heap, s32 animId);
-NNSG3dResFileHeader *LoadDogShadowModel(struct Unk0207d42cB **heap);
-void *LoadDogTanModel(struct Unk0207d42cB **heap);
-NNSG3dResFileHeader *LoadNsbmdFile(struct Unk0207d42cB **heap, char *path);
-void *LoadFirstFileEntry(struct Unk0207d42cB **heap, char *path);
+void *LoadDogAnm(NNSFndHeapHandle heap, s32 animId);
+NNSG3dResFileHeader *LoadDogShadowModel(NNSFndHeapHandle heap);
+void *LoadDogTanModel(NNSFndHeapHandle heap);
+NNSG3dResFileHeader *LoadNsbmdFile(NNSFndHeapHandle heap, char *path);
+void *LoadFirstFileEntry(NNSFndHeapHandle heap, char *path);
 void LoadDogKeepArchive(void *heap);
 void *FindDogKeepEntry(char *name);
 struct Unk02140fe8 *ReleaseDogKeepArchive(void);
-NNSG3dResFileHeader *LoadDebugColAModel(struct Unk0207d42cB **heap);
-NNSG3dResFileHeader *LoadDebugColBModel(struct Unk0207d42cB **heap);
+NNSG3dResFileHeader *LoadDebugColAModel(NNSFndHeapHandle heap);
+NNSG3dResFileHeader *LoadDebugColBModel(NNSFndHeapHandle heap);
 s32 LoadOwnerIconImage(NNSFndHeapHandle heap, s32 iconNo, struct DogIconImages *image);
 void LoadDogIconImage(NNSFndHeapHandle heap, s32 breed, s32 variant, struct DogIconImages *image);
 struct DogSaveData *LoadNpcDog(s32 *heap, s32 index);
@@ -59,10 +59,10 @@ extern char *gSceneDirMountNames[];
 extern char *gSceneDirArchiveNames[];
 
 void BuildDogArcCode(u8 *code, s32 codeSize, s32 breed, s32 variant);
-void *LoadFieldNsbma(struct Unk0207d42cB **heap, s32 field);
-void *LoadFieldNsbca(struct Unk0207d42cB **heap, s32 field);
-NNSG3dResFileHeader *LoadFieldVrModel(struct Unk0207d42cB **heap, s32 field);
-void *LoadFieldModel(struct Unk0207d42cB **heap, s32 field);
+void *LoadFieldNsbma(NNSFndHeapHandle heap, s32 field);
+void *LoadFieldNsbca(NNSFndHeapHandle heap, s32 field);
+NNSG3dResFileHeader *LoadFieldVrModel(NNSFndHeapHandle heap, s32 field);
+void *LoadFieldModel(NNSFndHeapHandle heap, s32 field);
 struct Unk02140fe8 *GetSystemIni(void);
 void *InitFileManager(void *heap);
 struct Unk02140fe8 *ReleaseSceneDirArchive(void);

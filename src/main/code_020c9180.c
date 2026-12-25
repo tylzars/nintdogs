@@ -84,7 +84,7 @@ void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource) {
     anim->mUnk_14.mFrameIndex = 0;
 }
 
-static inline NNSG3dAnmObj *AllocMatAnmObj(struct Unk0207d42cB **heap, NNSG3dRenderObj *renderObj) {
+static inline NNSG3dAnmObj *AllocMatAnmObj(NNSFndHeapHandle heap, NNSG3dRenderObj *renderObj) {
     NNSG3dAnmObj *anmObj;
     u32 size;
     vu32 zero;
@@ -115,7 +115,7 @@ static inline void InitMatAnim(struct Unk020c93d4 *anim, s32 kind, NNSG3dRenderO
     anim->mUnk_1c = tex;
 }
 
-struct Unk020c93d4 *CreateMatAnims(struct Unk0207d42cB **heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
+struct Unk020c93d4 *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
                                    NNSG3dResTex *tex) {
     struct Unk020c93d4 *anims;
     NNSG3dAnmObj *anmObj;
@@ -129,16 +129,15 @@ struct Unk020c93d4 *CreateMatAnims(struct Unk0207d42cB **heap, s32 kind, s32 cou
     return anims;
 }
 
-struct Unk020c93d4 *CreateNsbtaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
+struct Unk020c93d4 *CreateNsbtaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {
     return CreateMatAnims(heap, MAT_ANIM_NSBTA, count, renderObj, NULL);
 }
 
-struct Unk020c93d4 *CreateNsbtpAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj,
-                                     NNSG3dResTex *tex) {
+struct Unk020c93d4 *CreateNsbtpAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj, NNSG3dResTex *tex) {
     return CreateMatAnims(heap, MAT_ANIM_NSBTP, count, renderObj, tex);
 }
 
-struct Unk020c93d4 *CreateNsbmaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
+struct Unk020c93d4 *CreateNsbmaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {
     return CreateMatAnims(heap, MAT_ANIM_NSBMA, count, renderObj, NULL);
 }
 
@@ -163,7 +162,7 @@ void SetMatAnim(struct Unk020c93d4 *anim, void *resource) {
     ResetMatAnim(anim, 0);
 }
 
-struct G3dManager *InitG3dManager(struct Unk0207d42cB **heap) {
+struct G3dManager *InitG3dManager(NNSFndHeapHandle heap) {
     struct G3dManager *manager;
 
     gG3dManager = func_020038a8(heap, 0x44);
@@ -191,7 +190,7 @@ struct Unk0213cc90 *ReleaseG3dManager(void) {
     return &data_0213cc90;
 }
 
-void InitPolygonIdRanges(struct Unk0207d42cB **heap, s32 count) {
+void InitPolygonIdRanges(NNSFndHeapHandle heap, s32 count) {
     s32 i;
     struct PolygonIdRange *range;
 

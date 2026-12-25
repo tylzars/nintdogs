@@ -8,7 +8,6 @@
 struct Unk02006cb4;
 struct DcPointPanel;
 struct CellState;
-struct Unk0207d42cB;
 struct Unk020fbca0;
 struct Unk020fbcb0;
 struct LayoutCell;

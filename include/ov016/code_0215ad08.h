@@ -1,9 +1,8 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct Unk0200562c;
-struct Unk0207d42cB;
-
-struct Unk0200562c *CreateGridEditorDisplay(struct Unk0207d42cB **heap);
+struct Unk0200562c *CreateGridEditorDisplay(NNSFndHeapHandle heap);
 void NopGridEditorCallback(void);

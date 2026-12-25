@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
 
 struct NNSG3dRS;
-struct Unk0207d42cB;
 struct Unkov004_0216d678;
 
 extern const u8 gLeadJoint05Name[];
@@ -16,7 +16,7 @@ extern const u8 gLeadJoint02Name[];
 extern const u8 gLeadJoint03Name[];
 extern const u8 gLeadJoint07Name[];
 
-struct Unkov004_0216d678 *CreateLead(struct Unk0207d42cB **heap, void *model);
+struct Unkov004_0216d678 *CreateLead(NNSFndHeapHandle heap, void *model);
 void SetLeadJoint08Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx);
 void SetLeadJoint07Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx);
 void SetLeadJoint06Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx);

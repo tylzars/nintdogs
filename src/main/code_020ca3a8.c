@@ -77,7 +77,7 @@ void *func_020ca5d4(void *a0, s32 a1) {
     return NNS_FndGetNthListObject(&v1->mNodeList, a1);
 }
 
-struct ObjectNode *func_020ca574(struct Unk0207d42cB **a0) {
+struct ObjectNode *func_020ca574(NNSFndHeapHandle a0) {
     struct ObjectNode *v1;
 
     v1 = func_020038a8(a0, 0x1c);
@@ -156,7 +156,7 @@ void func_020ca4a8(struct ObjectNode *a0, void (*a1)()) {
     a0->mDrawCallback = a1;
 }
 
-NNSFndList *func_020ca484(struct Unk0207d42cB **a0) {
+NNSFndList *func_020ca484(NNSFndHeapHandle a0) {
     NNSFndList *v1;
 
     v1 = func_020038a8(a0, 0xc);

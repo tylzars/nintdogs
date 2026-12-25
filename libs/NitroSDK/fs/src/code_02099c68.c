@@ -95,14 +95,14 @@ void func_0209a3ac(s32 a0) {
 }
 
 s32 func_0209a348(struct ItemEntry *a0) {
-    struct Unk020ceb98 *v3;
+    struct OwnedItem *v3;
     s32 v2;
     s32 v1;
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
         v3 = GetItemSlot((s16) v2);
-        if (a0->mKind == v3->mUnk_02 && a0->mId == v3->mUnk_00 && v3->mUnk_03 > 1) {
+        if (a0->mKind == v3->mKind && a0->mId == v3->mId && v3->mCount > 1) {
             v1 = 1;
             break;
         }

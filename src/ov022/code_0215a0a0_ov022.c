@@ -87,7 +87,7 @@ void func_ov022_0215a598(struct ModelObject *a0) {
     UpdateModelAnims(a0);
 }
 
-struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
+struct Unk0200562c *func_ov022_0215a4e8(NNSFndHeapHandle a0) {
     struct Unk0200562c *v1;
     struct Unk02005e08 b16;
 
@@ -108,7 +108,7 @@ struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0) {
     return v1;
 }
 
-struct View3d *func_ov022_0215a268(struct Unk0207d42cB **a0) {
+struct View3d *func_ov022_0215a268(NNSFndHeapHandle a0) {
     struct View3d *v5;
     struct Unk020ca3a8 *v1;
     struct Unk020ca3a8 *v2;

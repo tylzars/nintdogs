@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
 #include "code_0207d6f4.h"
 #include "thread_creation_and_scheduling.h"
@@ -15,7 +16,6 @@ struct Unk02005e08;
 struct Unk02005988;
 struct Unk02005718;
 struct Unk0200562c;
-struct Unk0207d42cB;
 struct Unk02004f00;
 struct Unk02003970;
 void func_02005928(void);
@@ -36,7 +36,7 @@ void func_02005988(struct Unk02005988 *a0);
 s32 func_020058f0(void);
 void func_02005718(struct Unk02005718 *a0, s32 a1);
 void func_02005690(struct Unk0200562c *a0, struct Unk02005e08 *a1);
-struct Unk0200562c *func_0200562c(struct Unk0207d42cB **a0, struct Unk02005e08 *a1);
+struct Unk0200562c *func_0200562c(NNSFndHeapHandle a0, struct Unk02005e08 *a1);
 void func_020055fc(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_020055cc(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 void func_020055a4(struct Unk02005718 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -81,10 +81,10 @@ void *func_02003850(void *a0, s32 a1, s32 a2);
 s32 func_020037f4(void *a0);
 s32 func_02003798(NNSFndHeapHandle a0, s32 a1);
 s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u32 a2);
-struct Unk0207d42cB **func_02003558(void *a0);
+NNSFndHeapHandle func_02003558(void *a0);
 void *func_020034f0(void *a0, s32 a1);
 s32 func_020034bc(void *a0);
-void func_020034ac(struct Unk0207d42cB **a0);
+void func_020034ac(NNSFndHeapHandle a0);
 void func_02003498(void);
 
 extern struct Unk02003fa4X data_02134f5c;

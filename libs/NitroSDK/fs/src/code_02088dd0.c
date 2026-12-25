@@ -70,7 +70,7 @@ static inline void SaveHeapLevel_inline(s32 level) {
     levels->mTopLevel = level;
 }
 
-void InitSound(struct Unk0207d42cB **parentHeap) {
+void InitSound(NNSFndHeapHandle parentHeap) {
     NNSSndHeap *heapBuffer;
     void *subHeapBuffer;
     s16 i;

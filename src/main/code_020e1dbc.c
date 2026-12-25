@@ -20,6 +20,7 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020d21e4.h"
+#include "main/code_020d8594.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
 #include "main/code_020dedf8.h"
@@ -111,7 +112,7 @@ void UpdateCompeLogoTask(struct CompeLogoTask *task) {
     }
 }
 
-struct CompeLogoTask *CreateCompeLogoTask(struct Unk0207d42cB **heap) {
+struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap) {
     struct CompeLogoTask *task;
 
     task = func_020038a8(heap, 0x20);
@@ -139,6 +140,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     s32 refusal;
     struct Unk020dc008 *task;
     s32 purpose;
+    struct DogSelectArgs *args;
     struct Unk0214d750B *walkClock;
     struct Unk0214d750B *discClock;
     struct Unk0214d750B *showClock;
@@ -148,7 +150,12 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     save = func_0202816c(dog);
     refusal = -1;
     task = data_02159e74->mUnk_04;
-    purpose = task->mUnk_00 != 7 ? 0 : task->mUnk_1c->mUnk_04;
+    if (task->mUnk_00 != 7) {
+        purpose = 0;
+    } else {
+        args = task->mUnk_1c;
+        purpose = args->mPurpose;
+    }
     switch (purpose) {
         case 6:
             if (IsDogSettledIn(save) == 0) {
@@ -345,7 +352,7 @@ void UpdateDogSelectState(struct Unk0203b934_108 *field) {
 void NopDogSelectTaskCallback(void) {}
 
 void SetDogSelectTaskResult(struct Unk020dc008 *task) {
-    struct CompeFieldArgs *args;
+    struct DogSelectArgs *args;
     s32 dogSlot;
     struct DogSaveData *save;
     s32 purpose;
@@ -359,32 +366,32 @@ void SetDogSelectTaskResult(struct Unk020dc008 *task) {
     if (!args) {
         return;
     }
-    args->mUnk_06 = data_02159e94->mUnk_6c;
+    args->mDogIndex = data_02159e94->mUnk_6c;
     dogSlot = data_02159e94->mUnk_6c;
     if (dogSlot >= 0) {
         save = func_0202816c(GetDogObject(dogSlot));
-        purpose = args->mUnk_04;
+        purpose = args->mPurpose;
         switch (purpose) {
             case 1:
-                args->mUnk_08 = save->mDiscDogClass;
+                args->mClass = save->mDiscDogClass;
                 return;
             case 2:
             case 6:
-                args->mUnk_08 = save->mAgilityClass;
+                args->mClass = save->mAgilityClass;
                 return;
             case 3:
-                args->mUnk_08 = save->mDogShowClass;
+                args->mClass = save->mDogShowClass;
                 return;
             case 0:
             case 4:
             case 5:
             default:
-                args->mUnk_08 = -1;
+                args->mClass = -1;
                 return;
         }
         return;
     }
-    args->mUnk_08 = -1;
+    args->mClass = -1;
 }
 
 void UpdateDogSelectTask(struct Unk020dc008 *task) {
@@ -406,9 +413,11 @@ void UpdateDogSelectTask(struct Unk020dc008 *task) {
 
 s32 GetDogSelectMessageVariant(struct Unk020dc008 *task) {
     s32 variant;
+    struct DogSelectArgs *args;
 
     variant = 0;
-    switch (task->mUnk_1c->mUnk_04) {
+    args = task->mUnk_1c;
+    switch (args->mPurpose) {
         case 0:
             return variant;
         case 1:
@@ -430,7 +439,7 @@ s32 GetDogSelectMessageVariant(struct Unk020dc008 *task) {
     return variant;
 }
 
-struct Unk020dc008 *CreateDogSelectTask(struct Unk0207d42cB **heap, void *args) {
+struct Unk020dc008 *CreateDogSelectTask(NNSFndHeapHandle heap, void *args) {
     struct Unk020dc008 *task;
 
     task = func_020038a8(heap, 0x20);
@@ -444,47 +453,47 @@ struct Unk020dc008 *CreateDogSelectTask(struct Unk0207d42cB **heap, void *args) 
 
 void NopFieldExitTaskCallback(void) {}
 
-void ApplyFieldExitRequest(struct Unk020e1d68 *task) {
+void ApplyFieldExitRequest(struct Unk020dc008 *task) {
     s32 request;
-    struct CompeFieldArgs *args;
-    struct CompeFieldArgs *secondArgs;
-    struct CompeFieldArgs *thirdArgs;
-    struct CompeFieldArgs *lastArgs;
+    struct HomeFieldArgs *args;
+    struct HomeFieldArgs *secondArgs;
+    struct HomeFieldArgs *thirdArgs;
+    struct HomeFieldArgs *lastArgs;
 
     request = data_02159e94->mUnk_100;
     switch (request) {
         case 1:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 2;
             break;
         case 7:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 9;
             break;
         case 3:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 5;
             break;
         case 4:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 6;
             break;
         case 5:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 7;
             break;
         case 6:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 8;
             break;
         case 8:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0xa;
             args = task->mUnk_1c;
@@ -493,7 +502,7 @@ void ApplyFieldExitRequest(struct Unk020e1d68 *task) {
             }
             break;
         case 9:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0xb;
             secondArgs = task->mUnk_1c;
@@ -502,7 +511,7 @@ void ApplyFieldExitRequest(struct Unk020e1d68 *task) {
             }
             break;
         case 0x14:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0x18;
             thirdArgs = task->mUnk_1c;
@@ -511,37 +520,37 @@ void ApplyFieldExitRequest(struct Unk020e1d68 *task) {
             }
             break;
         case 0xa:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0xd;
             break;
         case 0xc:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0xf;
             break;
         case 0xd:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0x10;
             break;
         case 0xe:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0x11;
             break;
         case 0x10:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0x13;
             break;
         case 0x11:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0x14;
             break;
         case 0x13:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             task->mUnk_18 = 0x16;
             lastArgs = task->mUnk_1c;
@@ -549,10 +558,11 @@ void ApplyFieldExitRequest(struct Unk020e1d68 *task) {
                 return;
             }
             lastArgs->mUnk_04 = data_02159e94->mUnk_11a;
-            task->mUnk_1c->mUnk_06 = data_02159e94->mUnk_11c;
+            lastArgs = task->mUnk_1c;
+            lastArgs->mUnk_06 = data_02159e94->mUnk_11c;
             break;
         case 2:
-            task->mState = 1;
+            task->mUnk_04 = 1;
             task->mUnk_0c = 1;
             break;
         default:

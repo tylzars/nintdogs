@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
 #include "main/code_020d2d84.h"
 #include "code_020703a4.h"
@@ -15,7 +16,6 @@ struct Unk020861a4Z;
 struct ObjectNode;
 struct ModelObject;
 struct NsbcaAnim;
-struct Unk0207d42cB;
 struct View3d;
 u16 *func_020cacf0();
 u16 *func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
@@ -25,9 +25,9 @@ u16 *func_020cabcc(s32 a0, u32 a1);
 s32 func_020cab80(u16 *a0);
 s32 func_020caae0(struct ModelObject *a0);
 void *func_020caa6c(void *a0, u32 a1, void *a2);
-void func_020caa40(struct ModelObject *a0, struct Unk0207d42cB **a1);
+void func_020caa40(struct ModelObject *a0, NNSFndHeapHandle a1);
 void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2);
-void func_020ca970(struct ModelObject *a0, struct Unk0207d42cB **a1, s32 a2);
+void func_020ca970(struct ModelObject *a0, NNSFndHeapHandle a1, s32 a2);
 void func_020ca944(struct ModelObject *a0, void *a1, s32 a2);
 void func_020ca918(struct ModelObject *a0, void *a1, s32 a2);
 void func_020ca864(struct ModelObject *a0, s32 a1, struct NsbcaAnim *a2);

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct DogHotelModeWork;
 
 struct DogHotelModeWork {
@@ -31,7 +31,7 @@ void UpdateTrickLearnedFieldState(struct Unk0203b934_108 *control);
 s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex);
 u16 *GetTrickMessageInsert(s32 tag, s32 variant);
 s32 RunKennel(s32 withIntro);
-struct DogHotelModeWork *CreateDogHotelModeWork(struct Unk0207d42cB **heap);
+struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap);
 void UpdateDogHotelModeWork(struct DogHotelModeWork *work);
 void NopDogHotelModeWork(void);
 void SetTutorialDogAction(s32 action);

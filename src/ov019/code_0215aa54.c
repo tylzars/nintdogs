@@ -1533,7 +1533,7 @@ void UpdateDomino(struct TestItem *item) {
     gDominoUpdateFuncs[item->mState](item);
 }
 
-void SetupStick(struct TestItem *item, struct Unk0207d42cB **heap) {
+void SetupStick(struct TestItem *item, NNSFndHeapHandle heap) {
     Vec3 *work;
     struct ModelObject *model;
     struct ModelObject *shownModel;
@@ -1727,7 +1727,7 @@ void UpdateStick(struct TestItem *item) {
     gStickUpdateFuncs[item->mState](item);
 }
 
-void SetupAssemblyBase(struct TestItem *item, struct Unk0207d42cB **heap) {
+void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
     Vec3 *work;
     struct ModelObject *model;
     struct ModelObject *shownModel;
@@ -2460,7 +2460,7 @@ struct TestRoomControl *GetTestRoomControl(s32 index) {
     return GetTestRoomObjects()->mControls[index];
 }
 
-struct TestRoomControl *CreateTestRoomControl(struct Unk0207d42cB **heap, s16 index) {
+struct TestRoomControl *CreateTestRoomControl(NNSFndHeapHandle heap, s16 index) {
     struct TestRoomControl *control;
 
     control = func_020038a8(heap, 0xc4);

@@ -46,7 +46,7 @@
 #define RELAY_STATE_FINISH 4
 #include "registers.h"
 
-struct Unk0200562c *CreateRelayDisplay(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateRelayDisplay(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 params;
 
@@ -183,7 +183,7 @@ struct Unk02006cb4 *GetRelayOam(void) {
     return screen ? screen->mSubOam : NULL;
 }
 
-void InitRelayRecords(struct Unk0207d42cB **heap) {
+void InitRelayRecords(NNSFndHeapHandle heap) {
     struct RelayRecord *received;
     s16 i;
     s32 empty;

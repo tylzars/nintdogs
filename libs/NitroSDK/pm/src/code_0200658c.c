@@ -168,7 +168,7 @@ s32 func_02006d24(s32 a0) {
     return MUL_FIXED12_ROUNDED(v4, 0x800) + 0x800;
 }
 
-struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1) {
+struct Unk02006cb4 *func_02006cb4(NNSFndHeapHandle a0, s32 a1) {
     struct Unk02006cb4 *v1;
     vu32 v2;
 

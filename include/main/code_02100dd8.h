@@ -59,11 +59,6 @@ struct CellState;
 struct CircleWipe;
 struct SceneHandlers;
 
-struct DogSelectPick {
-    /* 0 */ s32 mEnabled;
-    /* 4 */ s16 mDogIndex;
-};
-
 struct DogSelectScene {
     /* 0000 */ s32 mStateFrames;
     /* 0004 */ struct TouchButton mDogButtons[3];

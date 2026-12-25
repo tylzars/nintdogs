@@ -57,7 +57,7 @@ void func_ov005_02164090(struct Unk02081174 *a0) {
     a0->mUnk_5a = GetBathCleanColor();
 }
 
-void func_ov005_02164024(struct ItemObject *a0, struct Unk0207d42cB **a1) {
+void func_ov005_02164024(struct ItemObject *a0, NNSFndHeapHandle a1) {
     struct Unkov005_02163ebc *v1;
 
     InitItem(a0, 0x6e);

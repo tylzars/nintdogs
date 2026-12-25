@@ -12,7 +12,6 @@ u32 IsMultiBootParentInactive(void);
 
 struct NetFieldArgs;
 struct Unk020e4538;
-struct Unk02155680;
 struct Unk021556e0;
 struct Unkov007_0215a7d8Y;
 
@@ -39,7 +38,7 @@ extern char *data_02140328[4];
 extern char *data_02140a04[12];
 extern char *data_02140a34[23];
 extern char *data_02140a90[41];
-extern struct Unk02155680 data_02155680;
+extern ScanParam data_02155680;
 extern ParentParameter data_021556a0;
 extern struct Unk021556e0 data_021556e0;
 extern s32 gMultiBootParentActive;
@@ -136,7 +135,7 @@ s32 func_020c07ec(void);
 s32 func_020c07fc(void);
 s32 func_020c080c(void);
 struct Unk021556e0 *func_020c081c(void);
-struct Unk02155680 *func_020c0828(void);
+ScanParam *func_020c0828(void);
 ParentParameter *func_020c0834(void);
 void func_020c0840(void);
 void func_020c0898(void);

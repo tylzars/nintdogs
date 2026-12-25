@@ -451,7 +451,7 @@ void func_02005690(struct Unk0200562c *a0, struct Unk02005e08 *a1) {
     a0->mUnk_c0 = 0;
 }
 
-struct Unk0200562c *func_0200562c(struct Unk0207d42cB **a0, struct Unk02005e08 *a1) {
+struct Unk0200562c *func_0200562c(NNSFndHeapHandle a0, struct Unk02005e08 *a1) {
     struct Unk0200562c *v1;
     struct Unk020054dcB *v2;
 
@@ -1070,7 +1070,7 @@ s32 func_0200412c(void) {
 
 struct Unk0200562c *data_0214cd98;
 
-struct Unk0207d42cB **data_0214cd94;
+NNSFndHeapHandle data_0214cd94;
 struct Unk02005988 data_0214cd9c;
 struct Unk02005988 data_0214ce78;
 
@@ -1536,7 +1536,7 @@ NNSFndHeapHandle func_0200360c(void *a0) {
     return NNS_FndCreateExpHeapEx(v4, v2, 1);
 }
 
-struct Unk0207d42cB **func_02003558(void *a0) {
+NNSFndHeapHandle func_02003558(void *a0) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -1564,7 +1564,7 @@ struct Unk0207d42cB **func_02003558(void *a0) {
             v4 = NNS_FndAllocFromFrmHeapEx(a0, v2, 4);
             break;
     }
-    return (struct Unk0207d42cB **) NNS_FndCreateFrmHeapEx(v4, v2, 1);
+    return NNS_FndCreateFrmHeapEx(v4, v2, 1);
 }
 
 void *func_020034f0(void *a0, s32 a1) {
@@ -1593,7 +1593,7 @@ s32 func_020034bc(void *a0) {
     return NNS_FndResizeForMBlockExpHeap(NNS_FndFindContainHeap(a0), a0, v1);
 }
 
-void func_020034ac(struct Unk0207d42cB **a0) {
+void func_020034ac(NNSFndHeapHandle a0) {
     data_0214cd94 = a0;
 }
 

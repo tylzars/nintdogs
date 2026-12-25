@@ -53,7 +53,7 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
     struct Console *manager;
     s32 kind;
     struct Unk020f9f54 *kindState;
-    struct Unk020f8f04B *roundParams;
+    struct DsPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
         RequestPanel(9);
@@ -73,15 +73,15 @@ void StartDsHoldRound(s32 trick, s32 seconds) {
     roundParams = &gPanel->mUnk_160;
     roundParams->mUnk_04 = trick;
     roundParams->mUnk_18 = seconds;
-    roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af6, 0);
-    roundParams->mUnk_20 = TRUE;
+    roundParams->mText = GetConsoleMessage(0, 0, 0x1af6, 0);
+    roundParams->mTextRequested = TRUE;
 }
 
 void StartDsFreeRound(void) {
     struct Console *manager;
     s32 kind;
     struct Unk020f9f54 *kindState;
-    struct Unk020f8f04B *roundParams;
+    struct DsPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
         RequestPanel(9);
@@ -99,8 +99,8 @@ void StartDsFreeRound(void) {
     }
     func_020f4bfc();
     roundParams = &gPanel->mUnk_160;
-    roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af7, 0);
-    roundParams->mUnk_20 = TRUE;
+    roundParams->mText = GetConsoleMessage(0, 0, 0x1af7, 0);
+    roundParams->mTextRequested = TRUE;
 }
 
 static inline s16 GetFirstJudgeTotal(struct CompeFieldArgs *result) {
@@ -338,7 +338,7 @@ void RequestDogSelectScene(void) {
 
 void ResetDogSelection(void) {
     struct Console *manager;
-    struct Unk020f87f4X *selection;
+    struct DogSelectPick *selection;
     struct Console *reloadedManager;
     struct KeepState *buttons;
 

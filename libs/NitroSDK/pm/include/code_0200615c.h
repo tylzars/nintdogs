@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct NNSFndLink;
 struct TouchState;
@@ -27,7 +28,6 @@ struct OamEntry;
 struct Unk02006cb4;
 struct Unk02007344;
 struct Unk02073a6cB;
-struct Unk0207d42cB;
 struct Unk0214cf5cB;
 struct Unk0214d628B;
 struct Unk0214d630;

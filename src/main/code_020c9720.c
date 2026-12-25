@@ -153,7 +153,7 @@ static inline NNSG3dResMdl *GetModelResMdl(struct Unk0210efa4B *model) {
     return resMdl;
 }
 
-void InitBlendMtxs(struct Unk0210efa4B *model, struct Unk0207d42cB **heap) {
+void InitBlendMtxs(struct Unk0210efa4B *model, NNSFndHeapHandle heap) {
     MtxFx43 *mtx;
     s32 i;
 
@@ -176,7 +176,7 @@ void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap) {
     func_020036c0(heap, resource, (u8 *) tex + tex->mTexInfo.mOfsTex - (u8 *) resource);
 }
 
-struct LightNode *CreateLight(struct Unk0207d42cB **heap, s32 lightId) {
+struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId) {
     struct LightNode *light;
 
     light = func_020038a8(heap, 0x30);
@@ -209,7 +209,7 @@ void UpdateLight(struct LightNode *light) {
     NNS_G3dGlbLightColor(light->mLightId, light->mColor);
 }
 
-void *CreateGroupNode(struct Unk0207d42cB **heap) {
+void *CreateGroupNode(NNSFndHeapHandle heap) {
     struct GroupNode *group;
 
     group = func_020038a8(heap, 0x24);
@@ -262,7 +262,7 @@ void InitCamera(struct Camera *camera) {
     camera->mFar = 0x190000;
 }
 
-struct Camera *CreateCamera(struct Unk0207d42cB **heap) {
+struct Camera *CreateCamera(NNSFndHeapHandle heap) {
     struct Camera *camera;
 
     camera = func_020038a8(heap, 0x7c);
@@ -429,7 +429,7 @@ void AdvanceAnimFrame(void *object) {
     }
 }
 
-static inline NNSG3dAnmObj *AllocJointAnmObj(struct Unk0207d42cB **heap, NNSG3dRenderObj *renderObj) {
+static inline NNSG3dAnmObj *AllocJointAnmObj(NNSFndHeapHandle heap, NNSG3dRenderObj *renderObj) {
     NNSG3dAnmObj *anmObj;
     u32 size;
     vu32 zero;
@@ -460,7 +460,7 @@ static inline void InitNsbcaAnim(struct NsbcaAnim *anim, NNSG3dRenderObj *render
     anim->mUnk_14.mFrameIndex = 0;
 }
 
-struct NsbcaAnim *CreateNsbcaAnims(struct Unk0207d42cB **heap, s32 count, NNSG3dRenderObj *renderObj) {
+struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj) {
     struct NsbcaAnim *anims;
     NNSG3dAnmObj *anmObj;
     s16 i;

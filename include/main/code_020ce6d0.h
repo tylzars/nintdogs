@@ -34,7 +34,7 @@ s32 ReturnFalseSaveData(void);
 s32 GetInteriorId(void);
 BOOL IsInteriorOrderPending(void);
 BOOL TryFinishInteriorOrder(void);
-void OrderInterior(s32 interiorId);
+void OrderInterior(u16 interiorId);
 void AddMoney(s32 amount);
 void SetMoney(s32 money);
 s32 GetMoney(void);

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct Unk020dc008;
 struct Unk020ecb28;
 struct Unk020ecc60;
@@ -46,7 +46,7 @@ extern u16 gEmptyFieldTagText[];
 void AddStarterItems(void);
 BOOL func_020ec38c(struct Unk0203b934_108 *a0);
 u16 *GetFieldTagText(s32 tag, s32 which);
-struct Unk020dc008 *CreateFieldMode11Work(struct Unk0207d42cB **heap);
+struct Unk020dc008 *CreateFieldMode11Work(NNSFndHeapHandle heap);
 void UpdateFieldMode11Work(struct Unk020dc008 *work);
 void NopFieldMode11Work(void);
 void UpdateFieldState31(struct Unk0203b934_108 *field);
@@ -54,7 +54,7 @@ void UpdateFieldState32(struct Unk0203b934_108 *field);
 void UpdateFieldState30(struct Unk0203b934_108 *field);
 void UpdateDogInfoFieldState(struct Unk0203b934_108 *field);
 s32 RunScanStopScreen(void);
-struct Unk020ecb28 *CreateFieldMode8005Work(struct Unk0207d42cB **heap);
+struct Unk020ecb28 *CreateFieldMode8005Work(NNSFndHeapHandle heap);
 void UpdateFieldMode8005Work(struct Unk020ecb28 *work);
 void NopFieldMode8005Work(void);
 void SetSubBg2BlendLevel(s32 level);

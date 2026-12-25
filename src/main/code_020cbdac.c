@@ -21,7 +21,7 @@ char *data_02143b9c[14] = {"stat.bmg",    "etc.bmg",     "main.bmg",    "item.bm
                            "dogshow.bmg", "agility.bmg", "walking.bmg", "shop.bmg",  "net.bmg",
                            "video.bmg",   "option.bmg",  "test.bmg",    "npcdog.bmg"};
 
-void func_020cbea0(struct Unk0207d42cB **a0, s32 a1) {
+void func_020cbea0(NNSFndHeapHandle a0, s32 a1) {
     struct Unk020cb9f8 *v1;
     enum { func_020cbea0_enum } v3;
     s32 v2;

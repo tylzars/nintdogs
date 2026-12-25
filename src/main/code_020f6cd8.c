@@ -169,7 +169,7 @@ void *func_020f73ec(s32 a0) {
 }
 
 void *func_020f72ec(s32 a0) {
-    struct Unk020f8f04B *v1;
+    struct DsPointText *v1;
     s32 v2;
 
     v1 = &gPanel->mUnk_160;
@@ -290,7 +290,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 isAlternate = 0;
             }
             return func_020cbbe8(
-                data_02159e30->mUnk_38,
+                data_02159e30->mUnk_04[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 1);
         case 0x30002:
             if (entry == 0) {
@@ -302,7 +302,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 isAlternate = 0;
             }
             return func_020cbbe8(
-                data_02159e30->mUnk_38,
+                data_02159e30->mUnk_04[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 0);
         case 0x30003:
             if (entry == 0) {

@@ -109,7 +109,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     u16 nextVariant;
     s32 nextVarResult;
 
-    texts = data_02159e30->mUnk_20;
+    texts = data_02159e30->mUnk_04[7];
     if ((u16) (gKeyState.mPressed & 0x40) != 0) {
         nextId = scene->mMessageId;
         do {
@@ -518,7 +518,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             break;
         case 0x30000:
             if (tagIndex == 1) {
-                nameTexts = data_02159e30->mUnk_38;
+                nameTexts = data_02159e30->mUnk_04[13];
                 text = func_020cbbe8(
                     nameTexts,
                     ((struct NpcDogEntry *) gNpcDogs)[func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00]

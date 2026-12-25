@@ -22,12 +22,6 @@ void func_020b2a54(struct DogObject *a0, Vec3 *a1);
 struct Motion;
 struct Unk020b3b60;
 struct Unk020b89fc;
-struct Unk0210f094;
-
-struct Unk0210f094 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s32 mUnk_04;
-};
 
 extern s32 data_0213ec48;
 extern s32 data_0213ec60;

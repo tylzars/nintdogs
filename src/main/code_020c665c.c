@@ -40,7 +40,7 @@
 #define MIC_INPUT_TIMER_FRAMES 0xa
 struct Unk02158ac4 *gMicRecognizer;
 
-struct Unk02158ac4 *InitMicRecognizer(struct Unk0207d42cB **heap) {
+struct Unk02158ac4 *InitMicRecognizer(NNSFndHeapHandle heap) {
     struct Unk02158ac4 *work;
     struct Unk02158ac4 *recognizer;
 

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 
-struct Unk0207d42cB;
 struct MessageWindow;
 struct SleepState;
 struct BlockExchange;
@@ -51,12 +51,12 @@ s32 *SetSleeping(void);
 s64 GetSleepSeconds(void);
 void UpdateSleep(void);
 void RunScreenOffLoop(void);
-void CreateSleepState(struct Unk0207d42cB **heap);
+void CreateSleepState(NNSFndHeapHandle heap);
 void NopFieldCallback(void);
 void StartBlockExchange(void *data, s32 size);
 void ReleaseBlockExchange(void);
 void UpdateBlockExchange(void);
 void RequestBlockExchangeCancel(void);
 s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange);
-void CreateBlockExchange(struct Unk0207d42cB **heap, void *receiveBuffer, s32 size);
+void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size);
 void RunGame(void);

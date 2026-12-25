@@ -138,7 +138,7 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                     PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i], commentFirstLine);
                     break;
                 case 5:
-                    messages = data_02159e30->mUnk_30;
+                    messages = data_02159e30->mUnk_04[11];
                     PrintTextBox(0, labelLayout, boxIds.mIds[i], labelIds.mIds[i],
                                  func_020cbbe8(messages, GetTrainerRank(profile->mUnk_00.mUnk_08) + 0x2f45, NULL));
                     break;

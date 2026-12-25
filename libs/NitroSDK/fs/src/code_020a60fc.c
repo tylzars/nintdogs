@@ -239,17 +239,17 @@ struct ItemObject *FindDogHeldItem(s32 dogIndex) {
     return NULL;
 }
 
-static inline struct Unk020a72f0 *GetItemAt_inline(s32 index) {
+static inline struct ItemObject *GetItemAt_inline(s32 index) {
     if (index < 0 || gItemManager->mItemCount <= index) {
         return NULL;
     }
-    return (struct Unk020a72f0 *) gItemManager->mItems[index];
+    return gItemManager->mItems[index];
 }
 
 void ReleaseItems(void) {
     s16 i;
     struct ItemManager *v2;
-    struct Unk020a72f0 *item;
+    struct ItemObject *item;
     u8 v4;
     s16 j;
     struct ItemManager *v6;

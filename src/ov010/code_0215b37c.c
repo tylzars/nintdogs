@@ -25,7 +25,7 @@
 
 void NopSlotGraphCallback0(void) {}
 
-struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
+struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
     struct SlotGraphView *view;
     s32 row;
     s32 col;
@@ -96,7 +96,7 @@ struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
 }
 
 void InitSlotGraphScreen(void) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk0200562c *display;
     s16 i;
     s16 j;

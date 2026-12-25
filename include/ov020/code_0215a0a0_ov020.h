@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct View3d;
 struct ModelObject;
 struct Unkov008_0215a444;
 
-struct Unk0207d42cB;
 struct AccessoryViewer;
 
 struct AccessoryViewer {
@@ -24,7 +24,7 @@ s32 RunAccessoryViewer(void);
 void NopDrawAccessoryViewerWhileFading(void);
 void UpdateAccessoryViewerWhileFading(void);
 void InitAccessoryViewer(void);
-struct View3d *CreateAccessoryViewerView3d(struct Unk0207d42cB **heap);
+struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap);
 void UpdateAccessoryViewerDogAnims(void *dog);
 struct OrbitCamera *CreateAccessoryViewerCamera(s32 *heap);
 void UpdateAccessoryViewerCamera(struct OrbitCamera *camera);

@@ -208,8 +208,8 @@ static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct Unk020
 // Fills the block sent to the partner: dog, tricks, item, profile, friend dogs, voice and MAC address.
 void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *item) {
     s16 trick;
-    struct Unk020e565cC *voice;
-    struct Unk020e565cD *pattern;
+    struct Unk020d5e78B *voice;
+    struct Unk020d5e78C *pattern;
     s16 friendIndex;
     struct FriendDog *friendDog;
 
@@ -290,7 +290,7 @@ void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateNetPlayModeWork(struct Unk0207d42cB **heap) {
+struct Unk020dc008 *CreateNetPlayModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
     work = func_020038a8(heap, 0x20);

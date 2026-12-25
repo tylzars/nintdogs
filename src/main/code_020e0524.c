@@ -139,7 +139,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
     }
 }
 
-struct KennelIntroTask *CreateKennelIntroTask(struct Unk0207d42cB **heap) {
+struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
     struct KennelIntroTask *task;
 
     task = func_020038a8(heap, 0x28);

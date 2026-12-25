@@ -324,7 +324,7 @@ static inline u16 ComputeTickRandom(s32 range) {
     return (u32) ((u16) random * range) >> 0x10;
 }
 
-void LoadFieldColFile(struct Unk0207d42cB **heap, s32 mapIndex, s32 level) {
+void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level) {
     const struct Unk02130fb0 *mapInfo;
     struct Unk02159e7cB *setup;
     s32 kind;
@@ -396,14 +396,14 @@ void *CreateFieldView3d(void *heap) {
     struct Unk020d9938C *dogSlot;
     s32 slotFlags;
     struct DogObject *view;
-    struct Unk0207d42cB **viewHeap;
+    NNSFndHeapHandle viewHeap;
     struct Unk02159e7cB *setup;
     s32 setupKind;
     s32 compeKind;
     void *dogHeap;
-    struct Unk0207d42cB **fieldHeap;
+    NNSFndHeapHandle fieldHeap;
     struct GroupNode *firstNode;
-    struct Unk0207d42cB **modelHeap;
+    NNSFndHeapHandle modelHeap;
     s32 hasWalkOverlay;
     struct GroupNode *groupNode;
     s32 hasBathOverlay;
@@ -693,7 +693,7 @@ char *gFieldTagNames[10] = {gUnidentifiedTagName, gGamesysTagName, gTagName2d,  
                             gAcceTagName,         gFieldTagName,   gTagName3dscene, gDebugTagName, gEffectTagName};
 
 s32 LoadField(void *args) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     s32 overlayEntry;
     u16 groupIndex;
     u16 tagIndex;
@@ -713,7 +713,7 @@ s32 LoadField(void *args) {
     s32 slotValue;
     s32 eventKind;
     struct Unk020068b4Z groupInfo;
-    struct Unk020d6808W item;
+    struct Unk02131554 item;
 
     heap = func_02002e48(func_02002e50());
     overlayEntry = gFieldSetup->mUnk_02;

@@ -9,7 +9,6 @@
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 
-struct Unk0207d42cB;
 struct ItemObject;
 struct ItemLoaderSlotView;
 struct ItemLoaderView;

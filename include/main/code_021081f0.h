@@ -12,16 +12,9 @@ struct CellSlide;
 struct DsPointText;
 struct DsPointScreen;
 struct DsJudgeScreen;
-struct Unk02108a98B;
+struct Unk020f8ca0;
 struct AgCountScreen;
 struct PanelHandlers;
-
-struct DsPointText {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 pad_04[0x18];
-    /* 1c */ void *mText;
-    /* 20 */ s32 mTextRequested;
-};
 
 struct DsPointScreen {
     /* 000 */ s32 mUnk_00;
@@ -37,13 +30,6 @@ struct DsPointScreen {
     /* 150 */ struct DsPointText mText;
 };
 
-struct Unk02108a98B {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
-};
-
 struct DsJudgeScreen {
     /* 000 */ s32 mUnk_00;
     /* 004 */ s32 mStateFrames;
@@ -56,7 +42,7 @@ struct DsJudgeScreen {
     /* 0e8 */ struct CellSlide mUnk_e8;
     /* 108 */ struct CellSlide mUnk_108;
     /* 128 */ u8 pad_128[0x4c];
-    /* 174 */ struct Unk02108a98B mUnk_174;
+    /* 174 */ struct Unk020f8ca0 mUnk_174;
 };
 
 struct AgCountScreen {

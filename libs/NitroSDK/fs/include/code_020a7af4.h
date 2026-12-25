@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -14,7 +15,6 @@
 #define CAMERA_ORBIT_MODE_FIXED 2
 #define ITEM_HOLD_EASE_FRAMES 6
 struct ItemObject;
-struct Unk0207d42cB;
 void UpdateHeldItem(struct ItemObject *item);
 void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift);
 void SetItemBumpVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift);
@@ -22,7 +22,7 @@ void GetItemPosAheadOfCamera(struct ItemObject *item, void *pos);
 void GetPosAheadOfCamera(struct ItemObject *item, void *pos, s32 distance);
 void GetCameraFacingMtx(struct ItemObject *item, MtxFx43 *mtx);
 void RollItem(struct ItemObject *item, s32 rollRate);
-void CreateCameraOrbit(struct Unk0207d42cB **heap);
+void CreateCameraOrbit(NNSFndHeapHandle heap);
 void ClearCameraOrbitPointer(void);
 s32 GetCameraViewDistance(void);
 s32 GetCameraOrbitRadius(void);

@@ -44,14 +44,14 @@ static inline void StartWirelessChannelMeasure_inline(void) {
 }
 
 static inline void StartWirelessNextChannelScan_inline(void) {
-    struct Unk02155680 *scanParam;
+    ScanParam *scanParam;
     u16 result;
 
     data_02155660->mUnk_3c = func_020bfba4(data_02155660->mUnk_3c);
     func_020bf9a8(data_02155660->mUnk_3c);
     if (data_02155660->mUnk_40 == 1) {
         scanParam = func_020c0828();
-        scanParam->mUnk_06 = func_020bfb34();
+        scanParam->mMaxChannelTime = func_020bfb34();
     }
     if (func_020c0088(func_020bde30, &result) != 0) {
         return;

@@ -8,7 +8,7 @@
 
 void NopGridEditorCallback(void) {}
 
-struct Unk0200562c *CreateGridEditorDisplay(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateGridEditorDisplay(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 displayParams;
 

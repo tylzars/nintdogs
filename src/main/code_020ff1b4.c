@@ -278,7 +278,7 @@ s32 CopyOwnedItems(s32 category, void *output, u16 capacity) {
     return count;
 }
 
-void InitConsoleArchives(struct Console *archives, struct Unk0207d42cB **heap) {
+void InitConsoleArchives(struct Console *archives, NNSFndHeapHandle heap) {
     s32 size;
     s32 mode;
     volatile u16 zero;

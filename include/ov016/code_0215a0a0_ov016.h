@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 // tiles of the grid on the screen map; the number tiles count up from the zero tile
 #define GRID_TILE_BLANK 0
@@ -8,12 +9,10 @@
 #define GRID_TILE_FILLED 2
 #define GRID_TILE_NUMBER 8
 #define GRID_SIZE_MAX 0x10
-struct Unk0207d42cB;
-
 struct GridEditor;
 
 struct GridEditor {
-    /* 000 */ struct Unk0207d42cB **mHeap;
+    /* 000 */ NNSFndHeapHandle mHeap;
     /* 004 */ u16 mScreenMap[0x600];
     /* c04 */ u8 mCells[16][16];
     /* d04 */ s32 mWidth;

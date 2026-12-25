@@ -58,7 +58,7 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     void *objBank;
     NNSG2dBinaryFileHeader *layout;
     NNSG2dBinaryFileHeader *rects;
-    struct Unk02108a98B *values;
+    struct Unk020f8ca0 *values;
 
     screen->mStateFrames = 0;
     screen->mUnk_00 = 0;
@@ -107,7 +107,7 @@ void SetupDsJudgeOpen(struct DsJudgeScreen *screen) {
 
 void AdvanceDsJudgeOpen(struct DsJudgeScreen *screen, s32 a1) {
     s32 row;
-    struct Unk02108a98B *values;
+    struct Unk020f8ca0 *values;
     u32 fourthValue;
 
     values = &screen->mUnk_174;

@@ -17,11 +17,11 @@
 #include "main/code_02110104.h"
 #include "main/code_02110960.h"
 
-void InitHeliAItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitHeliAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitHeliItem(item, heap, 0x43);
 }
 
-void InitHeliBItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitHeliBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitHeliItem(item, heap, 0x44);
 }
 

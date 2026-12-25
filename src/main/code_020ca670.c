@@ -134,7 +134,7 @@ void *func_020caa6c(void *a0, u32 a1, void *a2) {
     return v1;
 }
 
-void func_020caa40(struct ModelObject *a0, struct Unk0207d42cB **a1) {
+void func_020caa40(struct ModelObject *a0, NNSFndHeapHandle a1) {
     a0->mModelFlags = a0->mModelFlags | 2;
     a0->mModel->mUnk_04.mFuncBlendJnt = BlendJointAnim;
     InitBlendMtxs(a0->mModel, a1);
@@ -156,7 +156,7 @@ void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2) {
     func_020ca864(a0, 0, a0->mNsbcaAnims);
 }
 
-void func_020ca970(struct ModelObject *a0, struct Unk0207d42cB **a1, s32 a2) {
+void func_020ca970(struct ModelObject *a0, NNSFndHeapHandle a1, s32 a2) {
     a0->mNsbtpAnimCount = a2;
     a0->mNsbtpAnims = CreateNsbtpAnims(a1, a2, &a0->mModel->mUnk_04, NNS_G3dGetTex(a0->mModel->mUnk_00->mUnk_08));
 }

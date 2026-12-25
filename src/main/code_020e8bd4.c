@@ -232,7 +232,7 @@ void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
 
 void NopKennelModeWork(void) {}
 
-void UpdateKennelModeWork(struct Unk020e9204 *work) {
+void UpdateKennelModeWork(struct Unk020dc008 *work) {
     s32 state;
     s32 choice;
     s32 freeSlot;
@@ -293,7 +293,7 @@ void UpdateKennelModeWork(struct Unk020e9204 *work) {
     }
 }
 
-struct Unk020dc008 *CreateKennelModeWork(struct Unk0207d42cB **heap) {
+struct Unk020dc008 *CreateKennelModeWork(NNSFndHeapHandle heap) {
     struct Unk020dc008 *work;
 
     work = func_020038a8(heap, 0x1c);
@@ -339,7 +339,7 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
             text = func_0202816c(dog)->mName;
         }
     } else if (variant == 1) {
-        messageFile = data_02159e30->mUnk_38;
+        messageFile = data_02159e30->mUnk_04[13];
         text = func_020cbbe8(
             messageFile,
             ((struct NpcDogEntry *) gNpcDogs)[func_020ce154(gWalkData->mNpcRecordIndices[0])->mUnk_00].mNameMessageId,

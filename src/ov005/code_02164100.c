@@ -71,7 +71,7 @@ static inline void InitShowerNsbtaAnim(struct Unk020c93d4 *anim, struct NNSG3dRe
     anim->mUnk_08 = 0x1000;
 }
 
-void InitShowerItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct ShowerWork *work;
     char path[68];
 

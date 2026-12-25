@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct View3d;
 struct ItemObject;
 
 struct Unk0200562c;
-struct Unk0207d42cB;
 struct ModelObject;
 struct OrbitCamera;
 struct Unk020ca3a8;
@@ -32,8 +32,8 @@ s32 func_ov022_0215a0a0(void);
 void func_ov022_0215a158(void);
 void func_ov022_0215a164(void);
 void func_ov022_0215a180(void);
-struct View3d *func_ov022_0215a268(struct Unk0207d42cB **a0);
-struct Unk0200562c *func_ov022_0215a4e8(struct Unk0207d42cB **a0);
+struct View3d *func_ov022_0215a268(NNSFndHeapHandle a0);
+struct Unk0200562c *func_ov022_0215a4e8(NNSFndHeapHandle a0);
 void func_ov022_0215a598(struct ModelObject *a0);
 void func_ov022_0215a5dc(struct ModelObject *a0);
 void func_ov022_0215a5fc(void *a0);

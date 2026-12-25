@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02002e40.h"
 #include "code_02005e68.h"
 #include "code_020033f8.h"
@@ -11,7 +12,6 @@
 #include "real_time_clock_requests.h"
 
 struct Unk02006cb4;
-struct Unk0207d42cB;
 struct OamEntry;
 struct Unk0214cf5cB;
 struct Unk0214d628B;
@@ -26,7 +26,7 @@ s32 func_02006e3c(s32 a0);
 s32 func_02006dfc(s32 a0);
 s32 func_02006db4(s32 a0);
 s32 func_02006d24(s32 a0);
-struct Unk02006cb4 *func_02006cb4(struct Unk0207d42cB **a0, s32 a1);
+struct Unk02006cb4 *func_02006cb4(NNSFndHeapHandle a0, s32 a1);
 void func_02006c64(struct Unk02006cb4 *a0, struct OamEntry *a1);
 void func_02006c04(struct Unk02006cb4 *a0, void *a1, s32 *a2, void *a3, u16 a4, s32 a5);
 NNSG2dCellDataBank *func_02006bd0(NNSG2dBinaryFileHeader *a0);

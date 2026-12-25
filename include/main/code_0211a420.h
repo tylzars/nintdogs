@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_0209b160.h"
 #include "code_0209b8b4.h"
 #include "code_020c1b80.h"
@@ -12,14 +13,13 @@
 struct View3d;
 struct OptionTopScene;
 struct ItemView3d;
-struct Unk0207d42cB;
 struct ItemLoaderView;
 void SetupOptionTopSceneEnter(void);
 void UpdateOptionTopSceneEnter(void);
 void NopSetupOptionTopSceneLeave(void);
 void UpdateOptionTopSceneLeave(struct OptionTopScene *scene);
 BOOL IsItemView3dCreated(void);
-struct ItemView3d *CreateItemView3d(struct Unk0207d42cB **heap, struct View3d *view);
+struct ItemView3d *CreateItemView3d(NNSFndHeapHandle heap, struct View3d *view);
 struct ItemView3d **ReleaseItemView3d(void);
 void InitItemView3dVram(void);
 void AddItemView3dDrawList(void);

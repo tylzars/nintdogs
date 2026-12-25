@@ -29,7 +29,7 @@
 
 const s32 gWalkItemRadii[3] = {0x829, 0xa3d, 0x9c3};
 
-void InitWalkItem72(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitWalkItem72(struct ItemObject *item, NNSFndHeapHandle heap) {
     s32 *flag;
     s32 radius;
 
@@ -50,7 +50,7 @@ void InitWalkItem72(struct ItemObject *item, struct Unk0207d42cB **heap) {
     item->mGripOffsetKind = 1;
 }
 
-void InitWalkItem73(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitWalkItem73(struct ItemObject *item, NNSFndHeapHandle heap) {
     s32 *flag;
     s32 radius;
 
@@ -71,7 +71,7 @@ void InitWalkItem73(struct ItemObject *item, struct Unk0207d42cB **heap) {
     item->mGripOffsetKind = 1;
 }
 
-void InitWalkItem74(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitWalkItem74(struct ItemObject *item, NNSFndHeapHandle heap) {
     s32 *flag;
     s32 radius;
 

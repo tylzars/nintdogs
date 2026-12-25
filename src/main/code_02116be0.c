@@ -27,107 +27,107 @@ const u16 gRecordDiscColors[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},
                                      {0x14a5, 0x398c, 0x43c4, 0x26a6},
                                      {0x73de, 0x5f18, 0x2a9e, 0x3efc}};
 
-void InitRecordItem50(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem50(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x50);
     InitRecordItem(item, heap, 0);
 }
 
-void InitRecordItem51(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem51(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x51);
     InitRecordItem(item, heap, 0);
 }
 
-void InitRecordItem52(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem52(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x52);
     InitRecordItem(item, heap, 0);
 }
 
-void InitRecordItem53(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem53(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x53);
     InitRecordItem(item, heap, 0);
 }
 
-void InitRecordItem54(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem54(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x54);
     InitRecordItem(item, heap, 0);
 }
 
-void InitRecordItem55(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem55(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x55);
     InitRecordItem(item, heap, 1);
 }
 
-void InitRecordItem56(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem56(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x56);
     InitRecordItem(item, heap, 1);
 }
 
-void InitRecordItem57(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem57(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x57);
     InitRecordItem(item, heap, 1);
 }
 
-void InitRecordItem58(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem58(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x58);
     InitRecordItem(item, heap, 1);
 }
 
-void InitRecordItem59(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem59(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x59);
     InitRecordItem(item, heap, 1);
 }
 
-void InitRecordItem5a(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem5a(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x5a);
     InitRecordItem(item, heap, 1);
 }
 
-void InitRecordItem5b(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem5b(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x5b);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem5c(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem5c(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x5c);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem5d(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem5d(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x5d);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem5e(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem5e(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x5e);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem5f(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem5f(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x5f);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem60(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem60(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x60);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem61(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem61(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x61);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem62(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem62(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x62);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem63(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem63(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x63);
     InitRecordItem(item, heap, 2);
 }
 
-void InitRecordItem64(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitRecordItem64(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0x64);
     InitRecordItem(item, heap, 3);
 }

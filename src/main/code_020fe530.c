@@ -322,11 +322,11 @@ s32 GetKeyboardResult(void) {
 }
 
 void SetKeyboardSizeKind(s32 sizeKind) {
-    gConsole->mKeyboardSettings.mUnk_04 = sizeKind;
+    gConsole->mKeyboardSettings.mSizeKind = sizeKind;
 }
 
 void SetKeyboardStartLayout(s32 layout) {
-    gConsole->mKeyboardSettings.mUnk_00 = layout;
+    gConsole->mKeyboardSettings.mLayout = layout;
 }
 
 static inline void PrintKeyChars(struct CellLayer *layer, s32 textBox, u16 *chars, s32 firstKey, s32 lastKey) {

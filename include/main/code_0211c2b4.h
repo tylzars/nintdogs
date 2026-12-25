@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_020aa218.h"
 
 struct DogObject;
-struct Unk0207d42cB;
 struct ItemObject;
 struct RoadCopyCounts;
 struct RoadAreaModels;
@@ -40,4 +40,4 @@ void GrabBallB(struct ItemObject *item, s32 dogIndex);
 void BounceBallBOffWall(struct ItemObject *item, Vec3 *push);
 void BounceBallBOnFloor(struct ItemObject *item, Vec3 *hit);
 void BounceBallBOffDog(struct ItemObject *item, Vec3 *push);
-void InitBallBItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void InitBallBItem(struct ItemObject *item, NNSFndHeapHandle heap);

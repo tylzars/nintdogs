@@ -317,13 +317,13 @@ void RequestLiveTestScene(void) {
 }
 
 void RequestKeyboardScene(s32 entryKind, s32 a1, void *text) {
-    struct Unk020f94a4 *request;
+    struct KeyboardSettings *request;
     s32 keyboardType;
     s32 mode;
 
     request = &gConsole->mKeyboardSettings;
-    request->mUnk_0c = text;
-    request->mUnk_08 = a1;
+    request->mInitialText = text;
+    request->mCanCancel = a1;
     keyboardType = KEYBOARD_SIZE_LONG;
     if (entryKind <= 8) {
         keyboardType = KEYBOARD_SIZE_SHORT;
@@ -413,7 +413,7 @@ s32 IsDcCountTxtOpen(void) {
 
 void ShowDcPoints(s32 grade, s32 points) {
     struct Console *manager;
-    struct Unk020f931c *windowArgs;
+    struct PointNotice *windowArgs;
 
     if (gConsole->mMode != 5) {
         return;
@@ -421,9 +421,9 @@ void ShowDcPoints(s32 grade, s32 points) {
     RequestPanel(2);
     manager = gConsole;
     windowArgs = &manager->mPanel.mUnk_154;
-    manager->mPanel.mUnk_154.mUnk_00 = grade;
-    windowArgs->mUnk_04 = points;
-    windowArgs->mUnk_08 = 0x5a;
+    manager->mPanel.mUnk_154.mKind = grade;
+    windowArgs->mPoints = points;
+    windowArgs->mTimer = 0x5a;
     GetScriptSceneWork(gConsole)->mUnk_238 = points;
 }
 
@@ -550,7 +550,7 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     s32 kind;
     struct Unk020f9f54 *kindState;
     struct PanelState *windows;
-    struct Unk020f8f04B *roundParams;
+    struct DsPointText *roundParams;
 
     if (gConsole->mMode == 6 && gPanel->mPanelId != 9) {
         RequestPanel(9);
@@ -577,9 +577,9 @@ void StartDsListRound(struct DsTrickList *tricks, s32 count) {
     roundParams->mUnk_10 = tricks->mTricks[2];
     roundParams->mUnk_14 = count;
     if (count == 2) {
-        roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af4, 0);
+        roundParams->mText = GetConsoleMessage(0, 0, 0x1af4, 0);
     } else {
-        roundParams->mUnk_1c = GetConsoleMessage(0, 0, 0x1af5, 0);
+        roundParams->mText = GetConsoleMessage(0, 0, 0x1af5, 0);
     }
-    roundParams->mUnk_20 = TRUE;
+    roundParams->mTextRequested = TRUE;
 }

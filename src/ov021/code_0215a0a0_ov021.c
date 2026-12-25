@@ -43,7 +43,7 @@ struct ObjTest *CreateObjTest(void *heap) {
 }
 
 void InitObjTest(void) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk0200562c *display;
     struct Unk020068b4Z heapParams;
     struct Unk02005e08 displayParams;

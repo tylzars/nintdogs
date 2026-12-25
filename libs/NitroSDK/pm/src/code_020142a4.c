@@ -1262,7 +1262,7 @@ void EnterDogState598(struct DogObject *dog) {
 void EnterDogState599(struct DogObject *dogArg) {
     s32 mode;
     s16 entryIndex;
-    struct Unk02024148B *entry;
+    struct Unkov006_0215e870 *entry;
     struct DogManager *manager;
     s32 seed;
     s16 xRoll;
@@ -1674,7 +1674,7 @@ void EnterDogState1141(struct DogObject *dog) {
 }
 
 void EnterDogState1142(struct DogObject *dog) {
-    struct Unk02024148B *spot;
+    struct Unkov006_0215e870 *spot;
 
     dog->mNextAnimIds[0] = 0x90;
     dog->mLookMode = 2;
@@ -1724,7 +1724,7 @@ void EnterDogState1144(struct DogObject *dog) {
 }
 
 void EnterDogState1145(struct DogObject *object) {
-    struct Unk02024148B *entry;
+    struct Unkov006_0215e870 *entry;
 
     object->mNextAnimIds[0] = 0x13;
     SetDogRunAMotion(object);

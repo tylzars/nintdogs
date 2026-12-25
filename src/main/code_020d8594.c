@@ -438,7 +438,7 @@ void UpdateBootScreenPrompt(struct BootScreen *screen) {
     }
 }
 
-struct Unk0200562c *CreateBootScreenDisplay(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateBootScreenDisplay(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 params;
 
@@ -460,7 +460,7 @@ struct Unk0200562c *CreateBootScreenDisplay(struct Unk0207d42cB **heap) {
     return display;
 }
 
-struct BootScreen *CreateBootScreen(struct Unk0207d42cB **heap, s32 *result) {
+struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result) {
     struct BootScreen *screen;
     volatile u16 zero;
     volatile u16 zero2;
@@ -495,7 +495,7 @@ char gNinlogoNscrName[] = "/ninlogo.NSCR";
 s32 gFieldModelDrop = 0x199;
 
 void InitBootScreen(s32 *result) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk0200562c *display;
     void *charFile;
     void *plttFile;
@@ -1084,7 +1084,7 @@ void ResetWalkData(void) {
     ResetWalkDataFields();
 }
 
-void CreateWalkData(struct Unk0207d42cB **heap) {
+void CreateWalkData(NNSFndHeapHandle heap) {
     gWalkData = func_020038a8(heap, 0x10);
     ResetWalkDataFields();
 }
@@ -1182,7 +1182,7 @@ void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode) {
     }
 }
 
-struct Unk02159e7cB *CreateFieldSetup(struct Unk0207d42cB **heap) {
+struct Unk02159e7cB *CreateFieldSetup(NNSFndHeapHandle heap) {
     struct Unk02159e7cB *setup;
 
     setup = func_020038a8(heap, 0x5c);
@@ -1812,7 +1812,7 @@ void InitField(struct Unk02159e78B *field, s32 fieldKind, s32 dogClass) {
     field->mUnk_0c = MUL_FIXED12_ROUNDED(depth, scale);
 }
 
-struct Unk02159e78B *CreateField(struct Unk0207d42cB **heap, s32 fieldKind, s32 dogClass) {
+struct Unk02159e78B *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass) {
     struct Unk02159e78B *field;
 
     field = func_020038a8(heap, 0x2c);
@@ -1831,7 +1831,7 @@ struct Unk02159e78B **ClearFieldPointer(void) {
     return &gField;
 }
 
-void LoadFieldModelFiles(struct Unk0207d42cB **heap) {
+void LoadFieldModelFiles(NNSFndHeapHandle heap) {
     NNSG3dResFileHeader *modelFile;
     struct Unk02159e78B *modelField;
     struct Unk020ca3a8 *model;
@@ -1868,7 +1868,7 @@ void LoadFieldModelFiles(struct Unk0207d42cB **heap) {
     gField->mUnk_28 = 0;
 }
 
-void CreateFieldModels(struct Unk0207d42cB **heap, struct GroupNode *parent) {
+void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     void *model;
     struct Unk020d8674 *modelObject;
     struct NsbcaAnim *jointAnim;

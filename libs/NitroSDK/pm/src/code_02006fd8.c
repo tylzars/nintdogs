@@ -364,7 +364,7 @@ void func_020075e4(s32 a0, s32 a1, s32 a2) {
     func_02007614(&data_0214d758, a1, a2, a0);
 }
 
-NNSGfdVramTransferTask **func_020075b8(struct Unk0207d42cB **a0) {
+NNSGfdVramTransferTask **func_020075b8(NNSFndHeapHandle a0) {
     NNSGfdVramTransferTask *v1;
 
     v1 = func_020038a8(a0, 0x300);
@@ -411,7 +411,7 @@ s32 func_02007494(NNSG3dResTex *a0) {
     return 1;
 }
 
-struct Unk02007344 *func_020073e4(struct Unk0207d42cB **a0, s32 a1, s32 a2, s32 a3) {
+struct Unk02007344 *func_020073e4(NNSFndHeapHandle a0, s32 a1, s32 a2, s32 a3) {
     u16 v1;
     u16 v2;
     u32 v3;
@@ -570,7 +570,7 @@ s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1) {
     return v1;
 }
 
-struct Unk0214d750B *func_020070b0(struct Unk0207d42cB **a0) {
+struct Unk0214d750B *func_020070b0(NNSFndHeapHandle a0) {
     struct Unk0214d750B *v1;
     struct RTCTime *v2;
     TPCalibrateParam b0;

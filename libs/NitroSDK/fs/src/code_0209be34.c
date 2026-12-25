@@ -614,7 +614,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         dog = GetDogObject(*dogIndex);
         v30 = func_02027554(dog);
         infoText = func_020cbbe8(
-            data_02159e30->mUnk_24, messageIds.mUnk_00[v30][func_020280f0(dog)],
+            data_02159e30->mUnk_04[8], messageIds.mUnk_00[v30][func_020280f0(dog)],
             (((struct DogMessageVariants *) dogIndex)->mVariants[((struct DogMessageVariants *) dogIndex)->mDogIndex]));
     } else {
         infoText = CopyConsoleMessage(2, messageFile, item->mMessageId, 1);
@@ -641,8 +641,8 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
             messageId = 0xca;
             break;
     }
-    labelText = func_020cbbe8(data_02159e30->mUnk_24, messageId, 0);
-    otherLabelText = func_020cbbe8(data_02159e30->mUnk_24, 0xca, 1);
+    labelText = func_020cbbe8(data_02159e30->mUnk_04[8], messageId, 0);
+    otherLabelText = func_020cbbe8(data_02159e30->mUnk_04[8], 0xca, 1);
     PrintTextBox(0, labelLayout, scene->mTextBoxes[6].mCell, scene->mTextBoxes[6].mLabel, labelText);
     PrintTextBox(0, labelLayout, scene->mTextBoxes[7].mCell, scene->mTextBoxes[7].mLabel, otherLabelText);
     shownKind = params->mShopKind;

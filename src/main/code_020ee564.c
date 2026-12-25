@@ -108,7 +108,7 @@ BOOL func_020eefc0(void) {
     return 1;
 }
 
-struct Console *CreateConsole(s32 kind, struct Unk0207d42cB **heap) {
+struct Console *CreateConsole(s32 kind, NNSFndHeapHandle heap) {
     struct Console *console;
     s32 kindSwitch;
     s32 kindForScene;

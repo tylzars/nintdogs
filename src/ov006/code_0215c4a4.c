@@ -871,19 +871,19 @@ void func_ov006_0215e148(struct DogObject *a0) {
     }
 }
 
-static inline s32 func_ov006_0215dc14_inline(struct Unkov006_0215e870 *a0, struct Unk0200c488 **a1) {
+static inline s32 func_ov006_0215dc14_inline(struct Unkov006_0215e870 *a0, struct Unk0200cfc8Z **a1) {
     struct Unkov006_0215e870 *v4;
 
     if (a0 != 0 && (v4 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c)) != 0 &&
-        (*a1 = (struct Unk0200c488 *) &gMapToolData->mUnk_18[(s16) v4->mUnk_20]) != 0) {
+        (*a1 = &gMapToolData->mUnk_18[(s16) v4->mUnk_20]) != 0) {
         return 1;
     }
     return 0;
 }
 
-static inline s32 func_ov006_0215dc14_inline2(struct Unkov006_0215e870 *a0, s32 a1, struct Unk0200c488 **a2,
+static inline s32 func_ov006_0215dc14_inline2(struct Unkov006_0215e870 *a0, s32 a1, struct Unk0200cfc8Z **a2,
                                               Vec3 **a3) {
-    struct Unk0200c488 *v5;
+    struct Unk0200cfc8Z *v5;
     s32 v6;
     s32 v7;
 
@@ -909,7 +909,7 @@ static inline s32 func_ov006_0215dc14_inline2(struct Unkov006_0215e870 *a0, s32 
 
 void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     struct Unkov006_0215e870 *v2;
-    struct Unk0200c488 *v5;
+    struct Unk0200cfc8Z *v5;
     Vec3 *v8;
     s32 v11;
     s32 v14;
@@ -1403,14 +1403,14 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
 }
 
 static inline BOOL func_ov006_0215c720_inline(struct Unkov006_0215e870 *a0, struct Unkov006_0215e870 **a1,
-                                              struct Unk0200c488 **a2) {
+                                              struct Unk0200cfc8Z **a2) {
     struct Unkov006_0215e870 *v1;
 
     if (a0 != 0) {
         v1 = func_0200c488(a0->mUnk_30, (s16) a0->mUnk_2c);
         *a1 = v1;
         if (v1 != 0) {
-            *a2 = (struct Unk0200c488 *) &gMapToolData->mUnk_18[(s16) v1->mUnk_20];
+            *a2 = &gMapToolData->mUnk_18[(s16) v1->mUnk_20];
             if (*a2 != 0) {
                 return TRUE;
             }
@@ -1419,11 +1419,11 @@ static inline BOOL func_ov006_0215c720_inline(struct Unkov006_0215e870 *a0, stru
     return FALSE;
 }
 
-static inline s32 func_ov006_0215c720_inline3(const struct Unk0200c488 *a0) {
+static inline s32 func_ov006_0215c720_inline3(const struct Unk0200cfc8Z *a0) {
     return a0->mUnk_02;
 }
 
-static inline s16 func_ov006_0215c720_inline4(struct Unk0200c488 *a0, s16 a1) {
+static inline s16 func_ov006_0215c720_inline4(struct Unk0200cfc8Z *a0, s16 a1) {
     if (a1 < 0) {
         a1 = 0;
     }
@@ -1451,7 +1451,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
     s32 v4;
     struct Unkov006_0215e870 *v5;
     struct Unkov006_0215e870 *v7;
-    struct Unk0200c488 *v8;
+    struct Unk0200cfc8Z *v8;
     Vec3 *v16;
     s16 v10;
     Vec3 *v11;

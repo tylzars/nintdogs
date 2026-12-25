@@ -164,7 +164,7 @@ void ResetMessageWindow(void) {
     gMessageWindow->mFileIndex = 0xffff;
 }
 
-void LoadFont(struct Unk0207d42cB **heap) {
+void LoadFont(NNSFndHeapHandle heap) {
     struct Unk02085e88 *font;
     char path[64];
 

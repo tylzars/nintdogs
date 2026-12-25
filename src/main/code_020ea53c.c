@@ -182,7 +182,7 @@ void UpdateDogHotelModeWork(struct DogHotelModeWork *work) {
     }
 }
 
-struct DogHotelModeWork *CreateDogHotelModeWork(struct Unk0207d42cB **heap) {
+struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap) {
     struct DogHotelModeWork *work;
 
     work = func_020038a8(heap, 0x24);
@@ -199,7 +199,7 @@ struct DogHotelModeWork *CreateDogHotelModeWork(struct Unk0207d42cB **heap) {
 s32 RunKennel(s32 withIntro) {
     s32 result;
     s32 running;
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     s32 exitCode;
     struct Unk02002e48 task;
 

@@ -1,8 +1,7 @@
 #pragma once
 
 #include "types.h"
-
-struct Unk0207d42cB;
+#include "code_02071e20.h"
 struct Unk02159e38B;
 struct SaveArea;
 
@@ -22,6 +21,6 @@ s32 LoadRegistryBlock(void);
 s32 LoadSaveBlock(void *heap, s32 kind, s32 index);
 BOOL IsSaveCardOk(void);
 BOOL IsSaveQueueBusy(void);
-void InitSaveSystem(struct Unk0207d42cB **heap);
-void InitSaveData(struct Unk0207d42cB **heap);
+void InitSaveSystem(NNSFndHeapHandle heap);
+void InitSaveData(NNSFndHeapHandle heap);
 void ResetSaveBlocks(struct Unk02159e38B *save);

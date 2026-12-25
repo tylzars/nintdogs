@@ -28,7 +28,7 @@ static inline struct AnimFrameState *GetMBoxAnimState(struct NsbcaAnim *anim) {
     return &anim->mUnk_14;
 }
 
-void InitMBoxItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+void InitMBoxItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     struct MBoxWork *work;
     char path[64];
 

@@ -88,7 +88,7 @@ void RemoveBalloon(struct ItemObject *item) {
 void EnterBalloonInView(struct ItemObject *item) {
     struct ItemManager *random;
     s32 seed;
-    struct Unk0210dbb4 *work;
+    struct Unk0210d178B *work;
     u16 look;
     Vec3 *eye;
     Vec3 *flat;
@@ -139,7 +139,7 @@ void EnterBalloonInView(struct ItemObject *item) {
 
 void EnterBalloonState(struct ItemObject *item) {
     s32 state;
-    struct Unk0210dbb4 *work;
+    struct Unk0210d178B *work;
 
     state = item->mStatus.mState;
     switch (state) {
@@ -181,7 +181,7 @@ void BurstBalloon(struct ItemObject *item) {
     work->mUnk_14 = 1;
     gBalloonBurstScale = item->mModelObject.mScale.x;
     gBalloonBurstPos.mPos = item->mMotion.mPos;
-    look = (s32) work->mUnk_00;
+    look = work->mUnk_00;
     switch (look) {
         case 0:
             func_02081208(work->mUnk_18, 1, PlaceBalloonBurstEmitter);
@@ -291,7 +291,7 @@ void PushBalloonFromItems(struct ItemObject *item, s32 radius) {
 }
 
 void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
-    struct Unk0210d688 *work;
+    struct Unk0210d178B *work;
     s32 speed;
     s32 scale;
     s32 volume;

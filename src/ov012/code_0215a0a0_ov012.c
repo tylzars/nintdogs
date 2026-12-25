@@ -45,7 +45,7 @@ struct ConsoleTestWork *gConsoleTestWork;
 
 void NopConsoleTestCallback3(void) {}
 
-struct Unk0200562c *CreateConsoleTestDisplay(struct Unk0207d42cB **heap) {
+struct Unk0200562c *CreateConsoleTestDisplay(NNSFndHeapHandle heap) {
     struct Unk0200562c *display;
     struct Unk02005e08 params;
 
@@ -113,7 +113,7 @@ void InitConsoleTestWork(void *heap, s32 archiveKind) {
     gConsoleTestWork = work;
 }
 
-struct View3d *CreateConsoleTestScene(struct Unk0207d42cB **heap) {
+struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap) {
     struct View3d *scene;
     struct Camera *camera;
     Vec3 *direction;
@@ -138,7 +138,7 @@ struct View3d *CreateConsoleTestScene(struct Unk0207d42cB **heap) {
 }
 
 void InitConsoleTestScreen(void) {
-    struct Unk0207d42cB **heap;
+    NNSFndHeapHandle heap;
     struct Unk0200562c *display;
     s32 kind;
     s32 shownKind;

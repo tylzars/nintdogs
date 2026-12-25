@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
@@ -89,17 +90,6 @@ void ClearDogTrickSlot(struct DogObject *dog, s32 slot);
 struct Trick *GetDogTrickRecord(struct DogObject *dog, s32 slot);
 s32 GetTrickLessonResult(void);
 void NopDogManagerCallback(void);
-
-struct Unk02024148B {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ Vec3 mUnk_08;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ s32 mUnk_1c;
-    /* 20 */ s32 mUnk_20;
-};
 
 void UpdateDogCollisions(void);
 
@@ -191,72 +181,12 @@ void func_02026bdc(struct DogObject *dog);
 #include "code_020742bc.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk01ff9428;
-struct Unk01ff9428B;
-struct Unk01ff9600;
-struct Unk01ff9600B;
-struct Unk01ffac04;
-struct Unk01ffada4;
-struct Unk01ffada4B;
-struct Unk01ffada4X;
-struct Unk01ffada4Y;
-struct Unk01ffb044B;
 struct NsbcaAnim;
 struct Unk020c93d4;
 struct DogSoundEmitter;
-struct Unk0210fff0;
 struct ItemObject;
 struct Unk021390a8;
 struct Unk02139e4c;
-
-struct Unk01ff9428 {
-    /* 0 */ u8 pad_00[0xc];
-};
-
-struct Unk01ff9428B {
-    /* 0 */ u8 pad_00[0x30];
-};
-
-struct Unk01ff9600 {
-    /* 0 */ u8 pad_00[0xc];
-};
-
-struct Unk01ff9600B {
-    /* 0 */ u8 pad_00[0x30];
-};
-
-struct Unk01ffac04 {
-    /* 0 */ u8 pad_00[0x30];
-};
-
-struct Unk01ffada4 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk01ffada4B {
-    /* 0 */ u8 pad_00[0x30];
-};
-
-struct Unk01ffada4X {
-    /* 0 */ s32 pad_00[12];
-};
-
-struct Unk01ffada4Y {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-};
-
-struct Unk01ffb044B {
-    /* 0 */ u8 pad_00[0x30];
-};
-
-struct Unk0210fff0 {
-    /* 0 */ u8 pad_00[0xc];
-    /* c */ u16 mUnk_0c;
-};
 
 struct Unk021390a8 {
     /* 0 */ s32 mUnk_00[15];
@@ -402,12 +332,6 @@ s32 func_0202958c(struct DogObject *a0);
 s32 func_02029874(struct DogObject *a0, s32 a1);
 
 s32 func_020298c0(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
-
-struct Unkov003_0218e144;
-
-struct Unkov003_0218e144 {
-    /* 0 */ u8 pad_00[0xc];
-};
 
 void func_0202a0bc(void *a0);
 s32 func_0202a308(struct DogObject *a0);
@@ -640,7 +564,7 @@ void func_02035fd8(void *a0);
 void func_02036054(void);
 s32 func_02036114(struct DogObject *a0, s32 a1);
 s32 func_0203614c(struct DogObject *a0);
-struct Unk02024148B *func_02036164(struct DogObject *a0);
+struct Unkov006_0215e870 *func_02036164(struct DogObject *a0);
 struct Unkov006_0215e870 *func_02036188(struct DogObject *a0);
 struct ItemObject *func_020361ac(struct DogObject *a0);
 struct DogObject *func_020361f0(struct DogObject *a0);
@@ -1628,7 +1552,6 @@ struct Unk0203e1d4;
 struct Unk0203e3b4;
 struct Unk0203e5f0;
 struct NNSSndSeqPlayer;
-struct Unk02089ccc;
 struct Unk020a72f0B;
 struct NsbcaAnim;
 struct Unk020c95fcX;
@@ -1645,15 +1568,6 @@ struct Unk0203e1d4 {
     /* 88 */ s16 mUnk_88;
     /* 8a */ s16 mUnk_8a;
     /* 8c */ MtxFx43 mUnk_8c[3];
-};
-
-struct Unk02089ccc {
-    /* 00 */ u8 pad_00[0x50];
-    /* 50 */ struct Unk020a72f0B *mUnk_50[4];
-    /* 60 */ s32 (*mUnk_60)();
-    /* 64 */ s32 mUnk_64;
-    /* 68 */ s32 mUnk_68;
-    /* 6c */ s32 mUnk_6c;
 };
 
 struct Unk020a72f0B {
@@ -1706,7 +1620,6 @@ void func_0203e860(struct DogObject *a0);
 void func_0203eb70(struct DogObject *a0);
 
 struct Unk020aaa80B;
-struct Unk020aaa80C;
 struct Unk0210efa4B;
 
 struct Unk020aaa80B {
@@ -1714,18 +1627,6 @@ struct Unk020aaa80B {
     /* 08 */ NNSG3dResMdl *mUnk_08;
     /* 0c */ s32 pad_0c[20];
     /* 5c */ s32 mUnk_5c;
-};
-
-struct Unk020aaa80C {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u16 mUnk_0c;
-    /* 0e */ u8 pad_0e[0x2];
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s32 mUnk_1c;
 };
 
 struct Unk0203ec80K {
@@ -1788,7 +1689,6 @@ s32 GetDogStat5HighLimit(struct DogObject *dog);
 #include "code_02058408.h"
 
 struct Unk02072054;
-struct Unk0207d42cB;
 struct Unk0207e0d0;
 struct Unk02087f84;
 struct Unk020c7c48;
@@ -1830,8 +1730,8 @@ struct Unk020c7c48W {
     /* 02 */ u16 mUnk_02;
     /* 04 */ FSFile mUnk_04;
     /* 48 */ struct GroupNode mUnk_48;
-    /* 6c */ struct Unk0207d42cB **mUnk_6c;
-    /* 70 */ struct Unk0207d42cB **mUnk_70;
+    /* 6c */ NNSFndHeapHandle mUnk_6c;
+    /* 70 */ NNSFndHeapHandle mUnk_70;
     /* 74 */ s32 (*mUnk_74)();
     /* 78 */ s16 mUnk_78;
     /* 7a */ u16 mUnk_7a;
@@ -1854,11 +1754,11 @@ struct Unk020c7c48W {
 s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
 
-struct Unk0203e1d4 *CreateDogTanObject(struct Unk0207d42cB **heap);
+struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap);
 struct DogManager **ReleaseDogManager(void);
 void WriteBackDog(s32 dogIndex);
-void CreateDogShadowsAndTan(struct Unk0207d42cB **heap, struct GroupNode *node);
-void CreateFieldControlAndWanderPoint(struct Unk0207d42cB **heap, struct GroupNode *node);
+void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node);
+void CreateFieldControlAndWanderPoint(NNSFndHeapHandle heap, struct GroupNode *node);
 void RemoveDogFromQueue(s32 dogIndex);
 s32 AddDogToQueue(s32 dogIndex);
 s32 GetDogQueuePos(s32 dogIndex);
@@ -1884,7 +1784,7 @@ void UpdateItemPlayState(void);
 void LoadDogModels(struct DogObject *node);
 void AllocDogVram(void);
 void AddDogModelRes(void *heap);
-struct DogManager *CreateDogManager(struct Unk0207d42cB **heap);
+struct DogManager *CreateDogManager(NNSFndHeapHandle heap);
 
 struct Unk02043bbcB;
 struct Unk02043bbcC;

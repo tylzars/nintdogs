@@ -363,7 +363,7 @@ void InitFieldModeWork(void *work) {
     v2->mUnk_14 = NULL;
 }
 
-void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, void *args) {
+void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *args) {
     void *work;
 
     work = NULL;

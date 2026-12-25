@@ -1,12 +1,9 @@
 #pragma once
 
 #include "types.h"
-
-struct Unk0207d42cB;
+#include "code_02071e20.h"
 struct CompeFieldArgs;
 struct Unk020dc008;
-struct Unk020e16d8Z;
-struct Unk020e1d68;
 struct Unk020e3708B;
 struct Unk02144484B;
 
@@ -33,29 +30,6 @@ struct CompeFieldArgs {
     /* 18 */ struct Unk020e3708B mEntrants[4];
 };
 
-struct Unk020e16d8Z {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ u8 pad_0a[0x2];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 pad_10[3];
-    /* 1c */ struct CompeFieldArgs *mUnk_1c;
-};
-
-struct Unk020e1d68 {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mState;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct CompeFieldArgs *mUnk_1c;
-};
-
 struct Unk02144484B {
     /* 00 */ s32 *mUnk_00;
     /* 04 */ s32 *mUnk_04;
@@ -72,13 +46,13 @@ extern const struct Unk02144484B *gCompePrizeTables[];
 
 void PlaySoundAtTouch(void);
 void NopKennelIntroTaskCallback(void);
-struct Unk020dc008 *CreateDiscDogCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct CompeFieldArgs *compe);
+struct Unk020dc008 *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
 void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass);
 void ShuffleIndices(s16 *indices, u32 count, s32 *seed);
-void UpdateDiscDogCompeTask(struct Unk020e16d8Z *task);
+void UpdateDiscDogCompeTask(struct Unk020dc008 *task);
 void ApplyCompeResult(void *task, struct CompeFieldArgs *compe);
 s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score);
 s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place);
 void NopDiscDogCompeTaskCallback(void);
-struct Unk020dc008 *CreateFieldExitTask(struct Unk0207d42cB **heap, void *args);
-void UpdateFieldExitTask(struct Unk020e1d68 *task);
+struct Unk020dc008 *CreateFieldExitTask(NNSFndHeapHandle heap, void *args);
+void UpdateFieldExitTask(struct Unk020dc008 *task);

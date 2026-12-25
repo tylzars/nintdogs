@@ -66,7 +66,7 @@ void func_020c82a0(void) {
 
 void func_020c829c(void) {}
 
-void func_020c81b8(struct Unk0207d42cB **a0, s32 a1) {
+void func_020c81b8(NNSFndHeapHandle a0, s32 a1) {
     struct Unk02158accB *v1;
     s16 v2;
     struct Unk02158accB *v4;

@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk0207d42cB;
 struct Unk020dc008;
 struct Unk020e4538;
 struct BathOrBrushingModeWork;
@@ -38,16 +38,16 @@ struct WalkModeWork {
 extern u16 gEmptyNetConnectText[];
 
 void UpdateMapFieldState(struct Unk0203b934_108 *control);
-struct Unk020dc008 *CreateNetConnectModeWork(struct Unk0207d42cB **heap, void *args);
+struct Unk020dc008 *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args);
 void UpdateNetConnectModeWork(struct Unk020e4538 *work);
 void UpdateNetConnectSearch(struct Unk020e4538 *work);
 void ApplyNetPartnerData(struct Unk020e4538 *work);
 u16 *GetNetConnectMessageInsert(s32 tag, s32 variant);
 void NopNetConnectModeWork(void);
 void UpdateNetConnectFieldState(struct Unk0203b934_108 *control);
-struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(struct Unk0207d42cB **heap, void *args);
+struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args);
 void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work);
 void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work);
 void NopBathOrBrushingModeWork(void);
-struct Unk020dc008 *CreateWalkModeWork(struct Unk0207d42cB **heap);
+struct Unk020dc008 *CreateWalkModeWork(NNSFndHeapHandle heap);
 void UpdateWalkModeWork(struct WalkModeWork *work);

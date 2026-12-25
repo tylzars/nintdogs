@@ -144,7 +144,7 @@ void SetLeadJoint08Mtx(struct NNSG3dRS *unused, MtxFx43 *mtx) {
     SetLeadSegmentMtx(unused, mtx, 7);
 }
 
-struct Unkov004_0216d678 *CreateLead(struct Unk0207d42cB **heap, void *model) {
+struct Unkov004_0216d678 *CreateLead(NNSFndHeapHandle heap, void *model) {
     struct Unkov004_0216d678 *lead;
     Vec3 dogEndPos;
 

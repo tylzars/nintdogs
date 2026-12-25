@@ -61,7 +61,7 @@ void func_020c0db0(WirelessMessage *a0) {
 }
 
 void func_020c0d08(WirelessMessage *a0) {
-    struct Unk02155680 *v1;
+    ScanParam *v1;
     s32 v2;
     u16 b0[1];
     u8 b2[6];
@@ -71,9 +71,9 @@ void func_020c0d08(WirelessMessage *a0) {
     }
     func_020bf9a8(data_02156ea4);
     data_02156ea4 = func_020bfba4(data_02156ea4);
-    func_020c0828()->mUnk_04 = data_02156ea4;
+    func_020c0828()->mChannel = data_02156ea4;
     v1 = func_020c0828();
-    v1->mUnk_06 = func_020bfafc();
+    v1->mMaxChannelTime = func_020bfafc();
     v2 = func_020c0088(func_020c0ba4, b0) != 0;
     if (v2 != 0) {
         return;
@@ -106,16 +106,16 @@ void func_020c0ba4(WirelessMessage *a0) {
             }
             DC_InvalidateRange(func_020c081c(), 0xc0);
             data_02156ea4 = func_020bfba4(data_02156ea4);
-            func_020c0828()->mUnk_04 = data_02156ea4;
-            func_020c0828()->mUnk_06 = func_020bfafc();
+            func_020c0828()->mChannel = data_02156ea4;
+            func_020c0828()->mMaxChannelTime = func_020bfafc();
             if (func_020c0088(func_020c0ba4, b2) != 0) {
                 return;
             }
             break;
         case 4:
             data_02156ea4 = func_020bfba4(data_02156ea4);
-            func_020c0828()->mUnk_04 = data_02156ea4;
-            func_020c0828()->mUnk_06 = func_020bfafc();
+            func_020c0828()->mChannel = data_02156ea4;
+            func_020c0828()->mMaxChannelTime = func_020bfafc();
             func_020c0088(func_020c0ba4, b4);
             break;
     }

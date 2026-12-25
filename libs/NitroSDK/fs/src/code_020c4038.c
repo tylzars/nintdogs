@@ -57,7 +57,7 @@ static inline void func_020c4abc_inline(struct Unk020c93d4 *a0) {
     a0->mUnk_0c = 0;
 }
 
-void func_020c4abc(struct ItemObject *a0, struct Unk0207d42cB **a1) {
+void func_020c4abc(struct ItemObject *a0, NNSFndHeapHandle a1) {
     struct Unk020c4abc *v1;
     struct NsbcaAnim *v2;
     struct Unk020c93d4 *v3;
@@ -164,7 +164,7 @@ void func_020c4938(struct ItemObject *a0) {
 
 void func_020c4920(struct ItemObject *a0, Vec3 *a1) {
     struct Unk0210d688 *v1 = a0->mWork;
-    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_0c);
+    func_020b15c0(a0, a1, v1->mUnk_00->mUnk_00[3]);
 }
 
 void func_020c48ec(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
@@ -175,8 +175,8 @@ void func_020c48ec(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
 }
 
 void func_020c48d0(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk020c3b60C **v1 = a0->mWork;
-    func_020b103c(a0, a1, (*v1)->mUnk_08, 0);
+    struct Unk0214a3d0 **v1 = a0->mWork;
+    func_020b103c(a0, a1, (*v1)->mUnk_00[2], 0);
 }
 
 void func_020c48c4(struct ItemObject *a0, s32 a1) {
@@ -338,7 +338,7 @@ void func_020c4408(struct ItemObject *a0) {
     }
 }
 
-void func_020c4394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
+void func_020c4394(struct ItemObject *a0, NNSFndHeapHandle a1) {
     struct Unk020c3b7c *v1;
 
     InitItem(a0, 0x1d);
@@ -351,7 +351,7 @@ void func_020c4394(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     ApplyItemPhysicsParams(0x1b, a0);
 }
 
-void func_020c4320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
+void func_020c4320(struct ItemObject *a0, NNSFndHeapHandle a1) {
     struct Unk020c3b7c *v1;
 
     InitItem(a0, 0x1e);
@@ -364,7 +364,7 @@ void func_020c4320(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     ApplyItemPhysicsParams(0x1c, a0);
 }
 
-void func_020c42ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
+void func_020c42ac(struct ItemObject *a0, NNSFndHeapHandle a1) {
     struct Unk020c3b7c *v1;
 
     InitItem(a0, 0x1f);
@@ -377,7 +377,7 @@ void func_020c42ac(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     ApplyItemPhysicsParams(0x1d, a0);
 }
 
-void func_020c4238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
+void func_020c4238(struct ItemObject *a0, NNSFndHeapHandle a1) {
     struct Unk020c3b7c *v1;
 
     InitItem(a0, 0x20);

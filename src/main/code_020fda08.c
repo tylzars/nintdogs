@@ -86,7 +86,7 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, s32 playSou
     char cellPath[64];
     char labelPath[68];
 
-    gConsole->mKeyboardSettings.mUnk_00 = layout;
+    gConsole->mKeyboardSettings.mLayout = layout;
     settings = &keyboard->mSettings;
     if (playSound != 0) {
         func_020f4e40();
@@ -290,7 +290,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     func_020f9a28();
     SetConsoleMessageFile(2, 0, 0);
     InitKeyboardText(keyboard);
-    SetupKeyboardLayout(keyboard, gConsole->mKeyboardSettings.mUnk_00, 0);
+    SetupKeyboardLayout(keyboard, gConsole->mKeyboardSettings.mLayout, 0);
     source = settings->mInitialText;
     if (source) {
         for (count = 0; *source != 0 && count < keyboard->mTextCapacity - 1; count++, source++) {

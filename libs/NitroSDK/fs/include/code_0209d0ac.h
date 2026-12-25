@@ -7,17 +7,9 @@
 
 struct Unk02085ce8;
 struct ShopDetailScene;
-struct Unk0209d0acW;
 struct ShopScene;
-struct Unk0209dc90X;
 struct CellLayout;
 struct Unk020ff1b4Y;
-
-struct Unk0209d0acW {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s8 mUnk_02;
-    /* 3 */ s8 mUnk_03;
-};
 
 void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,
                             struct Unk02085ce8 *labelLayout);
@@ -63,17 +55,6 @@ struct ScrollList {
     /* 64 */ s32 mIsButtonHeld;
 };
 
-struct Unk0209dc90X {
-    /* 00 */ s32 mShopKind;
-    /* 04 */ s32 mItemGroup;
-    /* 08 */ u16 mItemKind;
-    /* 0a */ u16 mItemId;
-    /* 0c */ s32 mScroll;
-    /* 10 */ s32 mPriceRollRequested;
-    /* 14 */ s32 mGreetingShown;
-    /* 18 */ s32 mExitRequested;
-};
-
 struct DogIconImages {
     /* 0 */ NNSG2dBinaryFileHeader *mCellLayout;
     /* 4 */ Unk02085d14 *mNceData;
@@ -94,7 +75,7 @@ struct ShopScene {
     /* 1c18 */ s16 mTouchX;
     /* 1c1a */ s16 mTouchY;
     /* 1c1c */ s32 pad_1c1c[41];
-    /* 1cc0 */ struct Unk0209dc90X mShopParams;
+    /* 1cc0 */ struct ShopParams mShopParams;
     /* 1cdc */ u8 pad_1cdc[0xe];
     /* 1cea */ u16 mDogMessageVariants[3];
 };
@@ -104,17 +85,13 @@ void SetupShopSceneMain(struct ShopScene *scene);
 void NopUpdateShopScene(void);
 
 #include "screen_data_unpack.h"
+#include "main/code_020dc7dc.h"
+#include "code_0209be34.h"
 
 struct ObjRecord;
 struct DogIconImages;
 struct Unk0214cf5cB;
 struct SceneHandlers;
-
-struct Unk0209e17cC {
-    /* 0 */ char *mNclrName;
-    /* 4 */ char *mNcgrName;
-    /* 8 */ char *mNscrName;
-};
 
 struct ShopListFileNames {
     /* 0 */ char *mObjNclrName;
@@ -139,10 +116,10 @@ struct ObjRecord {
     /* a */ u8 pad_0a[0x2];
 };
 
-extern const struct Unk0209e17cC gShopUpBg00Names;
-extern const struct Unk0209e17cC gShopUpBg02Names;
-extern const struct Unk0209e17cC gShopUpBg03Names;
-extern const struct Unk0209e17cC gShopUpBg05Names;
+extern const struct BgFileNames gShopUpBg00Names;
+extern const struct BgFileNames gShopUpBg02Names;
+extern const struct BgFileNames gShopUpBg03Names;
+extern const struct BgFileNames gShopUpBg05Names;
 extern const struct ShopListFileNames gShopListFileNames[];
 extern struct ScrollBarLayout gShopScrollBarLayout;
 extern struct SceneHandlers gShopSceneHandlers;

@@ -129,7 +129,7 @@ void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog) {
     UpdateModelAnims(dog);
 }
 
-void *CreateFieldViewerView3d(struct Unk0207d42cB **heap) {
+void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     struct Unk020ca3a8 *fieldRes;
     struct Unk020ca3a8 *emptyRes;
     void *view3d;

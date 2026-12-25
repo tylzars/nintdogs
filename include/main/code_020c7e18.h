@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
 #include "sound_archive_open_and_lookup.h"
 
 struct DogObject;
-struct Unk0207d42cB;
 struct Unk020c7c48W;
 struct Unk02158accB;
 struct Unk02159e0c;
@@ -39,6 +39,6 @@ s32 func_020c8000(struct Unk020c7c48W *a0);
 void func_020c8050(void *a0, struct DogObject *a1);
 struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3);
 struct Unk02158accB **func_020c81a4(void);
-void func_020c81b8(struct Unk0207d42cB **a0, s32 a1);
+void func_020c81b8(NNSFndHeapHandle a0, s32 a1);
 void func_020c829c(void);
 void func_020c82a0(void);

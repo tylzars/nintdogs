@@ -151,7 +151,7 @@ void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
     UpdateModelAnims(model);
 }
 
-struct View3d *CreateWinkViewerView3d(struct Unk0207d42cB **heap) {
+struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
     struct Unk020ca3a8 *emptyRes;
     struct Unk020ca3a8 *fieldRes;
     struct View3d *view;

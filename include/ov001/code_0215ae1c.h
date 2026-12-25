@@ -7,8 +7,7 @@
 #define TRAINING_CATEGORY_CARE 4
 #define TRAINING_CATEGORY_NET 5
 #include "types.h"
-
-struct Unk0207d42cB;
+#include "code_02071e20.h"
 
 struct TrainingPrefixes {
     /* 00 */ char *mPrefixes[6];
@@ -17,7 +16,7 @@ struct TrainingPrefixes {
 extern const u8 gTrainingPageCounts[];
 extern const u8 gTrainingPictureIds[][14];
 
-void InitTrainingBook(struct Unk0207d42cB **heap, s32 category);
+void InitTrainingBook(NNSFndHeapHandle heap, s32 category);
 
 struct Unkov001_0215ba74;
 

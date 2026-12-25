@@ -1,11 +1,11 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "fixed_vector_math_4.h"
 #include "code_020742bc.h"
 #include "matrix_4x3_basic_2.h"
 
-struct Unk0207d42cB;
 struct ModelObject;
 struct FieldViewer;
 struct Unkov015_0215ab50;
@@ -41,7 +41,7 @@ s32 RunFieldViewer(void);
 void NopDrawFieldViewerWhileFading(void);
 void UpdateFieldViewer(void);
 void InitFieldViewer(void);
-void *CreateFieldViewerView3d(struct Unk0207d42cB **heap);
+void *CreateFieldViewerView3d(NNSFndHeapHandle heap);
 void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog);
 void NopFieldViewerCallback3(void);
 void SetFieldViewerSkyColors(NNSG3dRS *renderState);

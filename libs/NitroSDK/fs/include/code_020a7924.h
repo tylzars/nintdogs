@@ -9,7 +9,6 @@
 #include "code_020a6ff8.h"
 
 struct Motion;
-struct Unk0207d42cB;
 struct SoundEmitter;
 struct ItemObject;
 struct Unk020ad6fcB;

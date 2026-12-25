@@ -1,12 +1,12 @@
 #pragma once
 
 #include "types.h"
+#include "code_02071e20.h"
 #include "code_02006fd8.h"
 #include "model_set_and_texture_getters.h"
 #include "render_object_resources_2.h"
 #include "code_020703a4.h"
 
-struct Unk0207d42cB;
 struct Unk020c8d14;
 struct View3dParams;
 struct ObjectNode;
@@ -87,5 +87,5 @@ void ReadSystemIniWrapper(void *text);
 void ReadSystemIni(u8 *text);
 void ReadSystemIniLine(u8 *line);
 void InitSystemGlobals(void);
-void *CreateView3d(struct Unk0207d42cB **heap, struct View3dParams *params);
+void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params);
 void InitView3dParams(struct View3dParams *params);
