@@ -45,7 +45,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
         }
     }
     if (trigger & 0x10) {
-        if (CTRDG_IsExisting() == 0) {
+        if (!CTRDG_IsExisting()) {
             trigger &= ~0x10;
         }
     }
@@ -66,7 +66,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     while (vblankCount == ReadVblankCount()) {
     }
     sleepParam = (u16) (trigger | (top << 5) | (bottom << 6));
-    while (PMi_SendSleepStart(sleepParam, logic | keyPattern) != 0) {
+    while (PMi_SendSleepStart(sleepParam, logic | keyPattern)) {
     }
     OS_Halt();
     OS_SpinWait(0x332340);
@@ -77,7 +77,7 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
     }
     if (forceOff == 0) {
         if (lcd == 1) {
-            PMi_SetLCDPower(1, 1, 1, 0);
+            PMi_SetLCDPower(1, 1, TRUE, FALSE);
             GX_DispOn();
         } else {
             PMi_SetLED(1);

@@ -42,7 +42,7 @@ BOOL CreateVoiceDictionary(struct VoiceDictionary **dictionary, u32 entryCount) 
     struct VoiceDictionary *dict;
     u32 index;
 
-    if (dictionary) {
+    if (dictionary != NULL) {
         dict = NNS_FndAllocFromExpHeapEx(gVoiceHeap, entryCount * 0x18 + 0x94, 4);
         dict->mEntryCount = entryCount;
         for (index = 0; index < entryCount; index++) {
@@ -57,7 +57,7 @@ BOOL CreateVoiceDictionary(struct VoiceDictionary **dictionary, u32 entryCount) 
 }
 
 void ClearVoiceDictionaryPointer(struct VoiceDictionary **dictionary) {
-    if (dictionary) {
+    if (dictionary != NULL) {
         *dictionary = NULL;
     }
 }
@@ -68,11 +68,11 @@ void CopyInputToVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex) 
     struct VoiceEntry *input;
     struct VoiceEntry *entry;
 
-    if (!dictionary) {
+    if (dictionary == NULL) {
         return;
     }
     dict = *dictionary;
-    if (!dict) {
+    if (dict == NULL) {
         return;
     }
     if (entryIndex >= dict->mEntryCount) {

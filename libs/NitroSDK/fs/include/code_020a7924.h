@@ -95,15 +95,15 @@ static inline s32 TryNormalizeVec3_inline(Vec3 *vec) {
     return 0;
 }
 
-static inline s32 PushAboveFloor_inline(struct ItemObject *item, s32 floorY, Vec3 *offset) {
+static inline BOOL PushAboveFloor_inline(struct ItemObject *item, s32 floorY, Vec3 *offset) {
     s32 height;
 
     height = item->mMotion.mPos.y;
     if (height < floorY) {
         offset->y = offset->y + (floorY - height);
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline void SetItemScale_inline(struct ItemObject *item, s32 value) {

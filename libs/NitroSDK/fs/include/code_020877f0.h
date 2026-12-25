@@ -2,5 +2,5 @@
 
 #include "file_command_handlers.h"
 
-u32 SendArchiveCommand(FSFile *file, u32 command);
+BOOL SendArchiveCommand(FSFile *file, u32 command);
 void NotifyArchiveAsyncEnd(FSArchive *arc, s32 result);

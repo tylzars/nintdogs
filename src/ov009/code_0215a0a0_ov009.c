@@ -195,8 +195,8 @@ s32 InitNinlogoScreen(void) {
     gNinlogoWork->mPalette = LoadNclrData(paletteFile);
     gNinlogoWork->mScreenMap = screenData;
     InitDisplayFromSettings(display);
-    NNS_GfdInitFrmTexVramManager(4, 1);
-    NNS_GfdInitFrmPlttVramManager(0x8000, 1);
+    NNS_GfdInitFrmTexVramManager(4, TRUE);
+    NNS_GfdInitFrmPlttVramManager(0x8000, TRUE);
     resFile = NINLOGO_RES_FILE_NONE;
     NNS_G3dResDefaultSetup((NNSG3dResFileHeader *) resFile);
     modelSet = NNS_G3dGetMdlSet((NNSG3dResFileHeader *) resFile);
@@ -212,7 +212,7 @@ s32 InitNinlogoScreen(void) {
     NNS_G3dGetResDictIdxByName(&model->mNodeInfo, name);
     WalkModelSbcTree(model, 0, 0);
     InitHeapAllocator(allocWork, heap, 4);
-    zero = 0;
+    zero = NULL;
     for (i = 0; i < 3; i++) {
         gNinlogoWork->mJointAnms[i] = AllocAnmObj(allocWork, gNinlogoWork->mJointAnmData[0], model);
         NNS_G3dAnmObjInit(gNinlogoWork->mJointAnms[i], gNinlogoWork->mJointAnmData[i], model, zero);
@@ -373,7 +373,7 @@ void UpdateNinlogoScreen(void) {
 void NopDrawNinlogoWhileFading(void) {}
 
 s32 RunNinlogoScreen(void) {
-    s32 running;
+    BOOL running;
 
     running = TRUE;
     InitNinlogoScreen();
@@ -381,7 +381,7 @@ s32 RunNinlogoScreen(void) {
     while (running != 0) {
         PrepareDisplayFrame();
         UpdateNinlogoScreen();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

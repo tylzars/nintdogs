@@ -26,7 +26,7 @@ static inline void func_ov006_0215f7d8_inline3(s32 a0, s32 a1, s32 a2) {
     }
 }
 
-static inline s32 func_ov006_0215f7d8_inline4(struct FieldControl *a0, struct MapToolEntry *a1, BOOL a2) {
+static inline BOOL func_ov006_0215f7d8_inline4(struct FieldControl *a0, struct MapToolEntry *a1, BOOL a2) {
     return IsTouchHeldNear(a0, &a1->mPos, GetAgilityObstacleRadius(a1->mKind, a2));
 }
 
@@ -81,9 +81,9 @@ static inline BOOL func_ov006_0215f7d8_inline10(s32 a0) {
 static inline BOOL func_ov006_0215f7d8_inline11(struct MapToolEntry *a0) {
     struct MapToolEntry *v1;
 
-    if (a0 != 0) {
+    if (a0 != NULL) {
         v1 = GetMapToolEntry(a0->mKind, (s16) a0->mKindIndex);
-        if (v1 != 0 && &gMapToolData->mPaths[(s16) v1->mUnk_20] != 0) {
+        if (v1 != NULL && &gMapToolData->mPaths[(s16) v1->mUnk_20] != NULL) {
             return TRUE;
         }
     }
@@ -95,7 +95,7 @@ static inline void func_ov006_0215f7d8_inline13(void) {
     struct ParticleEmitter *v2 = v1->mTouchNearEmitter;
     Vec3 *v3;
 
-    if (!v2) {
+    if (v2 == NULL) {
         return;
     }
     v3 = &v1->mTouchNearPos;
@@ -109,7 +109,7 @@ static inline void func_ov006_0215f7d8_inline14(void) {
     struct ParticleEmitter *v2 = v1->mTouchFloorEmitter;
     Vec3 *v3;
 
-    if (!v2) {
+    if (v2 == NULL) {
         return;
     }
     v3 = &v1->mTouchFloorPos;
@@ -155,7 +155,7 @@ void func_ov006_0215f7d8(void) {
     }
     for (i = 0; i < gMapToolData->mEntryGroups[9].mCount; i++) {
         v4 = GetMapToolEntry(9, i);
-        if (v4) {
+        if (v4 != NULL) {
             v7 = GetDogAgilitySkill(v2, data_ov006_02163e40[v4->mKind]) << 9;
             gDogManager->mObstaclePulls[i] -= 0xa000;
             if (gDogManager->mObstaclePulls[i] < v7) {
@@ -196,7 +196,7 @@ void func_ov006_0215f7d8(void) {
 
                 for (j = 0; j < gMapToolData->mEntryGroups[8].mCount; j++) {
                     struct MapToolEntry *v14 = GetMapToolEntry(8, j);
-                    if (v14 && v5->mKindIndex == v14->mUnk_20) {
+                    if (v14 != NULL && v5->mKindIndex == v14->mUnk_20) {
                         v6 = GetAgilitySeesawMtx((s16) v14->mUnk_20);
                         SetVec3_inline(&b88, v6->mRows[1].x, v6->mRows[1].y, v6->mRows[1].z);
                         GetTouchPointOnPlane(gDogFieldControl, &b64, &v2->mPos, &b88);
@@ -204,7 +204,7 @@ void func_ov006_0215f7d8(void) {
                         b76.y = 0xa000;
                         b64.y = 0;
                         if (CollideWithOrientedBox(&b64, &b76, 0x2000, &b100, v6, v14->mScale.y, v14->mScale.x,
-                                                   v14->mScale.z, 1)) {
+                                                   v14->mScale.z, TRUE)) {
                             b100.y -= 0x1c00;
                         }
                         VEC_Add(&b64, &b100, &gDogManager->mTouchNearPos);
@@ -217,20 +217,20 @@ void func_ov006_0215f7d8(void) {
     if (gFieldControl->mTouch.mFlags & 2) {
         {
             struct DogManager *v15 = gDogManager;
-            if (!v15->mTouchNearEmitter) {
+            if (v15->mTouchNearEmitter == NULL) {
                 v15->mTouchNearEmitter =
-                    SPLManager_CreateEmitter(gEffects ? gEffects->mManager : 0, 0x61, &v15->mTouchNearPos);
+                    SPLManager_CreateEmitter(gEffects != NULL ? gEffects->mManager : NULL, 0x61, &v15->mTouchNearPos);
             }
         }
         {
             struct DogManager *v15 = gDogManager;
-            if (!v15->mTouchFloorEmitter) {
+            if (v15->mTouchFloorEmitter == NULL) {
                 v15->mTouchFloorEmitter =
-                    SPLManager_CreateEmitter(gEffects ? gEffects->mManager : 0, 0x64, &v15->mTouchFloorPos);
+                    SPLManager_CreateEmitter(gEffects != NULL ? gEffects->mManager : NULL, 0x64, &v15->mTouchFloorPos);
             }
         }
-        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x62, PlaceAgilityTouchEmitter);
-        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x63, PlaceAgilityTouchEmitter);
+        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x62, PlaceAgilityTouchEmitter);
+        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x63, PlaceAgilityTouchEmitter);
         {
             Vec3 b112;
             ComputeViewPos(GetFieldCamera(), &gDogManager->mTouchPos, &b112);
@@ -260,16 +260,16 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, BOOL a2, BOOL a3) {
 
     for (v2 = 0; v2 < gMapToolData->mEntryGroups[9].mCount; v2++) {
         v1 = GetMapToolEntry(9, v2);
-        if (v1 == 0) {
+        if (v1 == NULL) {
             continue;
         }
         VEC_Subtract(&v1->mPos, &a0->mPos, &b0);
-        if (IsFloorDotPositive(&a0->mFrontAxis, &b0) == 0) {
+        if (!IsFloorDotPositive(&a0->mFrontAxis, &b0)) {
             continue;
         }
         v4 = MUL_FIXED12_ROUNDED(b0.x, b0.x) + MUL_FIXED12_ROUNDED(b0.z, b0.z);
         v5 = gDogFieldControl;
-        if (IsTouchHeldNear(v5, &v1->mPos, GetAgilityObstacleRadius(v1->mKind, 1)) != 0) {
+        if (IsTouchHeldNear(v5, &v1->mPos, GetAgilityObstacleRadius(v1->mKind, 1))) {
             if (gFieldControl->mTouch.mFlags & 2) {
                 if (((struct DogObject *) a0)->mPartnerDogIndex == func_ov006_0215f524_inline(a0, v1)) {
                     gDogManager->mObstaclePulls[v2] += 0x1f40000;
@@ -292,45 +292,45 @@ void func_ov006_0215f524(struct DogObject *a0, s32 *a1, BOOL a2, BOOL a3) {
         if (v4 >= *a1) {
             continue;
         }
-        if (a2 == 0 || IsDogTargetNotRecent(a0, (s16) (v2 + 0x2d)) != 0) {
+        if (!a2 || IsDogTargetNotRecent(a0, (s16) (v2 + 0x2d))) {
             *a1 = v4;
             SetDogTarget(a0, (s16) (v2 + 0x2d));
         }
-        if (a3 != 0) {
+        if (a3) {
             a0->mLookTargetPos = v1->mPos;
         }
     }
 }
 
-s32 func_ov006_0215f3e4(struct DogObject *a0) {
+BOOL func_ov006_0215f3e4(struct DogObject *a0) {
     s32 v1;
 
     if (gFieldWork->mCompeClass != 0 && a0->mPartnerDogIndex >= gDogManager->mObstacleCount) {
         SetDogState(a0, 0x4d4);
-        return 1;
+        return TRUE;
     }
     v1 = GetDogScoreLevelRow3(a0, GetDogAgilitySkill(a0, 0));
     switch (v1) {
         case 0:
             SetDogState(a0, 0x4dd);
-            return 1;
+            return TRUE;
         case 1:
             SetDogState(a0, 0x4de);
-            return 1;
+            return TRUE;
         case 2:
             SetDogState(a0, 0x4df);
-            return 1;
+            return TRUE;
         case 3:
             SetDogState(a0, 0x4e0);
-            return 1;
+            return TRUE;
         case 4:
             SetDogState(a0, 0x4e1);
-            return 1;
+            return TRUE;
         case 5:
             SetDogState(a0, 0x4e2);
-            return 1;
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
@@ -340,9 +340,9 @@ s32 func_ov006_0215f240(void *a0) {
     s32 v3;
 
     v1 = GetDogTargetGroup9Entry(a0);
-    if (v1 != 0) {
+    if (v1 != NULL) {
         v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex);
-        if (v2 != 0) {
+        if (v2 != NULL) {
             v3 = GetDogAgilitySkill(a0, 0);
             if (*v2 == 2) {
                 if (v3 > 0x1388) {
@@ -377,7 +377,7 @@ void func_ov006_0215f214(struct DogObject *a0) {
 }
 
 void func_ov006_0215f1c8(struct DogObject *a0) {
-    if (a0->mNextAnimIds[0] == 0x209 && IsDogAnimAtEnd(a0) != 0) {
+    if (a0->mNextAnimIds[0] == 0x209 && IsDogAnimAtEnd(a0)) {
         SetDogNextAnim(a0, 0, 0x28);
     }
     SetDogFaceForCondition4(a0);
@@ -400,14 +400,14 @@ void func_ov006_0215f010(struct DogObject *a0) {
     Vec3 b0;
     Vec3 b12;
 
-    v1 = 0;
+    v1 = NULL;
     v3 = 0x384000;
     for (v2 = 0; v2 < gMapToolData->mEntryGroups[11].mCount; v2++) {
         v6 = GetMapToolEntry(0xb, v2);
-        if (v6 != 0) {
+        if (v6 != NULL) {
             VEC_Subtract(&v6->mPos, &a0->mPos, &b0);
             VEC_Subtract(&gDogManager->mTouchPos, &a0->mPos, &b12);
-            if (IsFloorDotPositive(&b0, &b12) != 0) {
+            if (IsFloorDotPositive(&b0, &b12)) {
                 v7 = b0.z;
                 v8 = b0.x;
                 v11 = MUL_FIXED12_ROUNDED(v8, v8) + MUL_FIXED12_ROUNDED(v7, v7);
@@ -418,7 +418,7 @@ void func_ov006_0215f010(struct DogObject *a0) {
             }
         }
     }
-    if (v1 == 0) {
+    if (v1 == NULL) {
         return;
     }
     v13 = GetDogAgilitySkill(a0, 0);
@@ -431,34 +431,34 @@ void func_ov006_0215f010(struct DogObject *a0) {
 
 enum AgilityRadius { AGILITY_RADIUS_NONE };
 
-static inline s32 func_ov006_0215ead0_inline2(void *a0, struct MapToolEntry *a1) {
+static inline BOOL func_ov006_0215ead0_inline2(void *a0, struct MapToolEntry *a1) {
     s32 v1;
 
-    if (a1 == 0) {
-        return 0;
+    if (a1 == NULL) {
+        return FALSE;
     }
     switch (a1->mKind) {
         case AGILITY_KIND_HURDLE_A:
         case AGILITY_KIND_HURDLE_B:
             SetDogState(a0, 0x4e3);
-            return 1;
+            return TRUE;
         case AGILITY_KIND_TUNNEL:
             SetDogState(a0, 0x4e8);
-            return 1;
+            return TRUE;
         case AGILITY_KIND_SEESAW:
             v1 = GetDogAgilitySkill(a0, 2);
             if (v1 < PickRandomBelow_inline(0x3e8)) {
                 SetDogState(a0, 0x4ed);
-                return 1;
+                return TRUE;
             } else {
                 SetDogState(a0, 0x4ec);
-                return 1;
+                return TRUE;
             }
         case AGILITY_KIND_BAR_B:
             SetDogState(a0, 0x4ee);
-            return 1;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 static inline s16 func_ov006_0215ead0_inline3(struct MapToolEntry *a0, s32 a1) {
@@ -493,8 +493,8 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     a0->mTargetId = -1;
     func_ov006_0215f524(a0, &b0, TRUE, TRUE);
     v2 = &gDogManager->mTouchPos;
-    if (v2 != 0 && (v3 = MeasureSquaredFloorDistance(v2, &a0->mPos) - ((s32 *) v2)[9]) < b0) {
-        if (IsDogTargetNotRecent(a0, 0xc) != 0) {
+    if (v2 != NULL && (v3 = MeasureSquaredFloorDistance(v2, &a0->mPos) - ((s32 *) v2)[9]) < b0) {
+        if (IsDogTargetNotRecent(a0, 0xc)) {
             b0 = v3;
             SetDogTarget(a0, 0xc);
         }
@@ -508,13 +508,13 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     v5 = (enum AgilityRadius) 0;
     v7 = 0;
     v9 = 0x3e8000;
-    if (v4 != 0) {
+    if (v4 != NULL) {
         a0->mMoveTargetPos = v4->mPos;
         v12 = gFieldControl->mMoveLevel;
         v7 = GetDogAgilitySkill(a0, v5) + (v12 * 3 >> 0xf);
         v5 = (enum AgilityRadius) GetAgilityObstacleRadius(v4->mKind, v5);
         v9 = MeasureSquaredFloorDistance(&v4->mPos, &a0->mPos);
-    } else if (v10 != 0) {
+    } else if (v10 != NULL) {
         a0->mMoveTargetPos = *v10;
         v11 = gFieldControl->mMoveLevel;
         v7 = GetDogAgilitySkill(a0, v5) + (v11 * 3 >> 0xf);
@@ -530,7 +530,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     }
     if (a0->mStep > 0x12c && gFieldWork->mCompeClass == 0) {
         SetDogTarget(a0, (s16) (PickRandomBelow_inline(gMapToolData->mEntryGroups[11].mCount) + 0xd));
-        if (GetDogTargetSpot(a0) != 0) {
+        if (GetDogTargetSpot(a0) != NULL) {
             switch (PickRandomBelow_inline(4)) {
                 case 0:
                     SetDogState(a0, 0x4d5);
@@ -552,13 +552,13 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     if (v9 >= v5) {
         return;
     }
-    if (func_ov006_0215ead0_inline2(a0, v4) == 0) {
+    if (!func_ov006_0215ead0_inline2(a0, v4)) {
         return;
     }
     v18 = func_ov006_0215ead0_inline3(v4, a0->mPartnerDogIndex);
     v20 = GetMapToolEntry(9, (s16) v4->mLinkedIndex);
     v21 = -1;
-    if (v20 != 0) {
+    if (v20 != NULL) {
         v21 = func_ov006_0215ead0_inline3(v20, a0->mPartnerDogIndex);
     }
     if (v18 == a0->mPartnerDogIndex) {
@@ -620,27 +620,27 @@ s32 func_ov006_0215e870(struct DogObject *a0, struct MapToolEntry *a1, BOOL a2, 
     v5 = a1->mUnk_20;
     v6 = GetMapToolEntry(9, (s16) a1->mLinkedIndex);
     v7 = -1;
-    if (v6 != 0) {
+    if (v6 != NULL) {
         v7 = v6->mUnk_20;
         if (a0->mPartnerDogIndex > v7 && (v8 = v6->mUnk_24) >= 0) {
             v7 = v8;
         }
     }
-    if (a3 != 0) {
+    if (a3) {
         HideAgilityCameraCloseView();
     }
-    if (a2 == 0) {
+    if (!a2) {
         for (v9 = 0; v9 < gMapToolData->mEntryGroups[9].mCount; v9++) {
             gDogManager->mObstaclePulls[v9] = 0;
         }
         gDogManager->mTouchStrength = 0;
         FinishDogTarget(a0);
-        if (v3 != 0) {
+        if (v3 != NULL) {
             SetDogTarget(a0, (s16) (a1->mLinkedIndex + 0x2d));
             FinishDogTarget(a0);
         }
     }
-    if (a2 != 0) {
+    if (a2) {
         if (gFieldWork->mCompeClass == 0) {
             return 1;
         }
@@ -673,7 +673,7 @@ void func_ov006_0215e148(struct DogObject *a0) {
     u16 v13;
     u16 v16;
 
-    if (IsDogAnimAtEnd(a0) == 0) {
+    if (!IsDogAnimAtEnd(a0)) {
         return;
     }
     v1 = a0->mKind;
@@ -839,23 +839,23 @@ void func_ov006_0215e148(struct DogObject *a0) {
     }
 }
 
-static inline s32 func_ov006_0215dc14_inline(struct MapToolEntry *a0, struct MapToolPath **a1) {
+static inline BOOL func_ov006_0215dc14_inline(struct MapToolEntry *a0, struct MapToolPath **a1) {
     struct MapToolEntry *v4;
 
-    if (a0 != 0 && (v4 = GetMapToolEntry(a0->mKind, (s16) a0->mKindIndex)) != 0 &&
-        (*a1 = &gMapToolData->mPaths[(s16) v4->mUnk_20]) != 0) {
-        return 1;
+    if (a0 != NULL && (v4 = GetMapToolEntry(a0->mKind, (s16) a0->mKindIndex)) != NULL &&
+        (*a1 = &gMapToolData->mPaths[(s16) v4->mUnk_20]) != NULL) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 GetAgilityPathPoint_inline(struct MapToolEntry *entry, s32 pointIndex, struct MapToolPath **outPath,
-                                             Vec3 **outPoint) {
+static inline BOOL GetAgilityPathPoint_inline(struct MapToolEntry *entry, s32 pointIndex, struct MapToolPath **outPath,
+                                              Vec3 **outPoint) {
     struct MapToolPath *path;
     s32 pointCount;
     s32 reversed;
 
-    if (func_ov006_0215dc14_inline(entry, outPath) != 0) {
+    if (func_ov006_0215dc14_inline(entry, outPath)) {
         path = *outPath;
         pointCount = path->mPointCount;
         if (pointIndex < 0) {
@@ -870,22 +870,22 @@ static inline s32 GetAgilityPathPoint_inline(struct MapToolEntry *entry, s32 poi
         } else if (reversed == 1) {
             *outPoint = &gMapToolData->mPathPoints[(s16) (path->mFirstPointIndex + pointCount - 1 - pointIndex)].mPos;
         }
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, BOOL a4, BOOL a5) {
     struct MapToolEntry *v2;
     struct MapToolPath *v5;
     Vec3 *v8;
-    s32 v11;
+    BOOL v11;
     s32 v14;
     s32 v15;
     Vec3 b0;
 
     v2 = GetDogTargetGroup9Entry(a0);
-    if (GetAgilityPathPoint_inline(v2, a3, &v5, &v8) != 0) {
+    if (GetAgilityPathPoint_inline(v2, a3, &v5, &v8)) {
         v11 = IsTouchHeldNear(gDogFieldControl, v8, 0x19000);
         switch (a0->mStateValue2) {
             case 0:
@@ -895,10 +895,10 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, BOOL a4, 
                 if (a0->mTurnKind == 0) {
                     func_ov006_0215e148(a0);
                 }
-                if (v11 != 0) {
+                if (v11) {
                     if ((gFieldControl->mTouch.mFlags & 2) != 0) {
                         a0->mStateValue += 0xc8;
-                        if (a4 != 0) {
+                        if (a4) {
                             SetDogNextAnim(a0, 0, 0x11);
                             SetDogWalkMotion(a0);
                         }
@@ -918,9 +918,9 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, BOOL a4, 
                     a0->mStateValue2 = 3;
                     return;
                 }
-                if (IsDogAgainstObstacle(a0) != 0) {
+                if (IsDogAgainstObstacle(a0)) {
                     VEC_Subtract(v8, &a0->mPos, &b0);
-                    if (IsFloorDotPositive(&b0, &a0->mFrontAxis) == 0) {
+                    if (!IsFloorDotPositive(&b0, &a0->mFrontAxis)) {
                         return;
                     }
                     SetDogNextAnim(a0, 0, 0x167);
@@ -930,10 +930,10 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, BOOL a4, 
                     a0->mStateValue2 = 2;
                     return;
                 }
-                if (v11 != 0) {
+                if (v11) {
                     return;
                 }
-                if (a5 == 0) {
+                if (!a5) {
                     return;
                 }
                 if ((gFieldControl->mTouch.mFlags & 1) == 0) {
@@ -947,7 +947,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, BOOL a4, 
                 a0->mMoveTargetPos = gDogManager->mTouchPos;
                 SetDogFaceTargetAhead(a0);
                 UpdateDogWalkToTarget(a0, 0x310);
-                if (v11 != 0) {
+                if (v11) {
                     SetDogNextAnim(a0, 0, 0x11);
                     SetDogWalkMotion(a0);
                     a0->mStateValue2 = 0;
@@ -966,7 +966,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, BOOL a4, 
                 UpdateDogWalkToTarget(a0, 0x100);
                 v15 = GetDogBodySize(a0);
                 AddDogFrontVelocityBetweenFrames(a0, 9, 0x11, MulFixedRoundedWide_inline(v15, -0x276));
-                if (IsDogAnimAtEnd(a0) == 0) {
+                if (!IsDogAnimAtEnd(a0)) {
                     return;
                 }
                 SetDogNextAnim(a0, 0, 0);
@@ -974,7 +974,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, BOOL a4, 
                 a0->mStateValue2 = 0;
                 return;
             case 3:
-                if (IsDogAgainstObstacle(a0) == 0 && IsDogLayerAnimAtEnd(a0, 1) == 0) {
+                if (!IsDogAgainstObstacle(a0) && !IsDogLayerAnimAtEnd(a0, 1)) {
                     return;
                 }
                 SetDogState(a0, a2);
@@ -1014,9 +1014,9 @@ void func_ov006_0215d798(struct DogObject *a0) {
     v4 = 0;
     v5 = FALSE;
     v6 = 0x2710000;
-    if (v2 != 0) {
+    if (v2 != NULL) {
         v7 = GetMapToolEntry(v2->mKind, (s16) v2->mKindIndex);
-        if (v7 != 0) {
+        if (v7 != NULL) {
             v8 = (v7->mRotY >> 4) * 2;
             v9 = FX_SinCosTable_[v8];
             v10 = FX_SinCosTable_[v8 + 1];
@@ -1076,7 +1076,7 @@ void func_ov006_0215d798(struct DogObject *a0) {
         SetDogState(a0, func_ov006_0215f240(a0));
         return;
     }
-    if (v5 != 0 && v1 < v4) {
+    if (v5 && v1 < v4) {
         v38 = GetDogAgilitySkill(a0, 0);
         if (v38 < PickRandomBelow_inline(0x3e8)) {
             SetDogState(a0, 0x4e7);
@@ -1131,13 +1131,13 @@ void func_ov006_0215d188(struct DogObject *a0) {
 
     v1 = 0;
     v2 = GetDogTargetGroup9Entry(a0);
-    if (v2 && (v5 = v4 = GetMapToolEntry(v2->mKind, (s16) v2->mKindIndex)) != 0 &&
-        &gMapToolData->mPaths[(s16) v4->mUnk_20] != 0) {
+    if (v2 != NULL && (v5 = v4 = GetMapToolEntry(v2->mKind, (s16) v2->mKindIndex)) != NULL &&
+        &gMapToolData->mPaths[(s16) v4->mUnk_20] != NULL) {
         v6 = TRUE;
     } else {
         v6 = FALSE;
     }
-    if (v6 != 0) {
+    if (v6) {
         if ((gFieldControl->mTouch.mFlags & 1) != 0) {
             b64.mUnk_00 = gDogManager->mTouchPos;
             v7 = a0->mMoveTargetPos.x;
@@ -1175,7 +1175,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
             v19 = v2->mKindIndex;
             v1 = 1;
             v18 = 0x28;
-            if (IsAgilityHurdleAKnockedDown((s16) v19) != 0) {
+            if (IsAgilityHurdleAKnockedDown((s16) v19)) {
                 a0->mStep--;
                 a0->mStateValue3 = 1;
             }
@@ -1190,7 +1190,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
             b76[v20].mUnk_00.z += (v15 << 3) + v16 * b56[v20];
             b100[v20].mUnk_00.x += (v16 << 3) + v15 * b56[v20];
             b100[v20].mUnk_00.z += v16 * b56[v20] - (v15 << 3);
-            if (DoesFloorSegmentCross(&b76[(long) v20], &b100[(long) v20], &a0->mPos, &b124) != 0) {
+            if (DoesFloorSegmentCross(&b76[(long) v20], &b100[(long) v20], &a0->mPos, &b124)) {
                 v40 = MUL_FIXED12_ROUNDED(v15, a0->mPosChange.x) + MUL_FIXED12_ROUNDED(v16, a0->mPosChange.z);
                 v40 = v40 > 0 ? 1 : 0;
                 if (gFieldWork->mCompeClass == 0 || (v11 == 0 && v40 != 0) || (v11 == 1 && v40 == 0)) {
@@ -1207,7 +1207,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
         a0->mStateValue = v43 + 1;
     }
     if (a0->mStateValue2 == 0 &&
-        (a0->mStateValue > v1 + 7 || IsDogAnimAtEnd(a0) != 0 || (a0->mStateValue3 != 0 && a0->mStateFrames > 0x1e))) {
+        (a0->mStateValue > v1 + 7 || IsDogAnimAtEnd(a0) || (a0->mStateValue3 != 0 && a0->mStateFrames > 0x1e))) {
         v44 = v2;
         a0->mStateValue2 = 1;
         v45 = func_ov006_0215e870(a0, v44, TRUE, TRUE);
@@ -1247,7 +1247,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
                 break;
         }
     }
-    if (IsDogAnimAtEnd(a0) == 0) {
+    if (!IsDogAnimAtEnd(a0)) {
         return;
     }
     func_ov006_0215e870(a0, v2, FALSE, FALSE);
@@ -1258,10 +1258,10 @@ void func_ov006_0215d188(struct DogObject *a0) {
 void func_ov006_0215d0fc(struct DogObject *a0) {
     s32 v1;
 
-    if (IsDogAnimFrameAtLeast(a0, 1) != 0) {
+    if (IsDogAnimFrameAtLeast(a0, 1)) {
         SetDogShortLeapMotion(a0);
     }
-    if (IsDogAnimFrame(a0, 1) != 0) {
+    if (IsDogAnimFrame(a0, 1)) {
         v1 = GetDogBodySize(a0);
         a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x20);
         a0->mVelocity.y = a0->mGravity * -0xc;
@@ -1272,10 +1272,10 @@ void func_ov006_0215d0fc(struct DogObject *a0) {
 void func_ov006_0215d070(struct DogObject *a0) {
     s32 v1;
 
-    if (IsDogAnimFrameAtLeast(a0, 0xa) != 0) {
+    if (IsDogAnimFrameAtLeast(a0, 0xa)) {
         SetDogMidLeapMotion(a0);
     }
-    if (IsDogAnimFrame(a0, 0xa) != 0) {
+    if (IsDogAnimFrame(a0, 0xa)) {
         v1 = GetDogBodySize(a0);
         a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x70);
         a0->mVelocity.y = a0->mGravity * -0xe;
@@ -1286,10 +1286,10 @@ void func_ov006_0215d070(struct DogObject *a0) {
 void func_ov006_0215cfe4(struct DogObject *a0) {
     s32 v1;
 
-    if (IsDogAnimFrameAtLeast(a0, 0xa) != 0) {
+    if (IsDogAnimFrameAtLeast(a0, 0xa)) {
         SetDogLongLeapMotion(a0);
     }
-    if (IsDogAnimFrame(a0, 0xa) != 0) {
+    if (IsDogAnimFrame(a0, 0xa)) {
         v1 = GetDogBodySize(a0);
         a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xa0);
         a0->mVelocity.y = -(a0->mGravity << 4);
@@ -1329,7 +1329,7 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
     v3 = 0;
     v4 = 0;
     v5 = FALSE;
-    if (v2 != 0) {
+    if (v2 != NULL) {
         v7 = v2->mRotY;
         v9 = SIN_OF_ANGLE(v7);
         v8 = COS_OF_ANGLE(v7);
@@ -1359,7 +1359,7 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
         }
         SetDogBaseAnimByScoreRow3(a0, GetDogAgilitySkill(a0, 1));
     }
-    if (v5 != 0 && v1 < v4) {
+    if (v5 && v1 < v4) {
         SetDogState(a0, 0x4e9);
         return;
     }
@@ -1374,12 +1374,12 @@ static inline BOOL GetAgilityTunnelPath_inline(struct MapToolEntry *entry, struc
                                                struct MapToolPath **outPath) {
     struct MapToolEntry *row;
 
-    if (entry != 0) {
+    if (entry != NULL) {
         row = GetMapToolEntry(entry->mKind, (s16) entry->mKindIndex);
         *outRow = row;
-        if (row != 0) {
+        if (row != NULL) {
             *outPath = &gMapToolData->mPaths[(s16) row->mUnk_20];
-            if (*outPath != 0) {
+            if (*outPath != NULL) {
                 return TRUE;
             }
         }
@@ -1444,7 +1444,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
     v3 = FALSE;
     v4 = FALSE;
     v5 = GetDogTargetGroup9Entry(a0);
-    if (GetAgilityTunnelPath_inline(v5, &v7, &v8) != 0) {
+    if (GetAgilityTunnelPath_inline(v5, &v7, &v8)) {
         v9 = FALSE;
         v10 = 0;
         if (GetAgilityPathCount(v8) > 0) {
@@ -1466,7 +1466,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 if (v10 == v17) {
                     b20 = *v11;
                 }
-                if (IsTouchHeldNear(gDogFieldControl, v11, 0x9000) != 0) {
+                if (IsTouchHeldNear(gDogFieldControl, v11, 0x9000)) {
                     v18 = gFieldControl;
                     v3 = TRUE;
                     if ((v18->mTouch.mFlags & 2) != 0) {
@@ -1490,7 +1490,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 v10++;
             } while (v10 < v8->mPointCount);
         }
-        if (v3 == 0) {
+        if (!v3) {
             a0->mStateValue -= 0x14;
         }
         if (a0->mStateValue < 0) {
@@ -1558,14 +1558,14 @@ void func_ov006_0215c720(struct DogObject *a0) {
         }
     }
     ClearDogAction(a0);
-    if (v2 != 0) {
+    if (v2) {
         v32 = func_ov006_0215e870(a0, v5, TRUE, TRUE);
         switch (v32) {
             case 0:
             case 3:
                 break;
             case 1:
-                if (v4 != 0) {
+                if (v4) {
                     gDogManager->mObstacleResult = 3;
                     v33 = gDogManager;
                     v33->mClearStreak++;
@@ -1592,7 +1592,7 @@ void func_ov006_0215c720(struct DogObject *a0) {
                 break;
         }
     }
-    if (v1 == 0) {
+    if (!v1) {
         return;
     }
     func_ov006_0215e870(a0, v5, FALSE, FALSE);
@@ -1626,7 +1626,7 @@ void func_ov006_0215c4a4(struct DogObject *a0) {
     v3 = 0;
     v4 = 0;
     v5 = FALSE;
-    if (v2 != 0) {
+    if (v2 != NULL) {
         v7 = v2->mRotY;
         v16 = (v7 >> 4) * 2;
         {
@@ -1661,7 +1661,7 @@ void func_ov006_0215c4a4(struct DogObject *a0) {
             SetDogBaseAnimByScoreRow3(a0, GetDogAgilitySkill(a0, 2));
         }
     }
-    if (v5 != 0 && v1 < v4) {
+    if (v5 && v1 < v4) {
         v15 = GetDogAgilitySkill(a0, 2);
         if (v15 < PickRandomBelow_inline(0x3e8)) {
             SetDogState(a0, 0x4ed);

@@ -19,8 +19,8 @@ void InitArchive(FSArchive *arc);
 s32 OS_GetLockID(void);
 char gRomArchiveLabel[4] = "rom";
 
-u32 LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
-                FS_ARCHIVE_WRITE_FUNC write);
+BOOL LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FS_ARCHIVE_READ_FUNC read,
+                 FS_ARCHIVE_WRITE_FUNC write);
 u32 fsi_default_dma_no;
 s32 ReadDummyCallback(FSArchive *a0, void *a1, u32 a2, u32 a3);
 void CARD_Init(void);
@@ -32,7 +32,7 @@ OverlayTableImage fsi_ovt7;
 OverlayTableImage fsi_ovt9;
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-u32 ResumeArchive(FSArchive *arc);
+BOOL ResumeArchive(FSArchive *arc);
 u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size);
 
 // Archive callback that rejects every command.
@@ -56,7 +56,7 @@ void FSi_InitRom(u32 dmaNo) {
         fsi_ovt7.mData = -1;
         fsi_ovt7.mSize = 0;
         SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
-        LoadArchive(&fsi_arc_rom, 0, 0, 0, 0, 0, ReadDummyCallback, WriteDummyCallback);
+        LoadArchive(&fsi_arc_rom, NULL, 0, 0, 0, 0, ReadDummyCallback, WriteDummyCallback);
     } else {
         const CARDRomRegion *const v1 = GetNameTableRegion();
         const CARDRomRegion *const v2 = GetFileTableRegion();
@@ -64,7 +64,7 @@ void FSi_InitRom(u32 dmaNo) {
         if (v1->mOffset == -1 || v1->mOffset == 0 || v2->mOffset == -1 || v2->mOffset == 0) {
             return;
         }
-        LoadArchive(&fsi_arc_rom, 0, v2->mOffset, v2->mLength, v1->mOffset, v1->mLength, FSi_ReadRomCallback,
+        LoadArchive(&fsi_arc_rom, NULL, v2->mOffset, v2->mLength, v1->mOffset, v1->mLength, FSi_ReadRomCallback,
                     WriteDummyCallback);
     }
 }
@@ -72,13 +72,13 @@ void FSi_InitRom(u32 dmaNo) {
 u32 SetDefaultFsDma(u32 dmaNo) {
     u32 enabled;
     u32 prevDmaNo;
-    u32 wasRunning;
+    BOOL wasRunning;
 
     enabled = OS_DisableInterrupts();
     prevDmaNo = fsi_default_dma_no;
     wasRunning = SuspendArchive(&fsi_arc_rom);
     fsi_default_dma_no = dmaNo;
-    if (wasRunning != 0) {
+    if (wasRunning) {
         ResumeArchive(&fsi_arc_rom);
     }
     OS_RestoreInterrupts(enabled);

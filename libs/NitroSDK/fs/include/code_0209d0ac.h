@@ -21,7 +21,7 @@ struct ShopScene {
     /* 0068 */ struct ItemEntry mItems[70];
     /* 0928 */ s32 mItemCount;
     /* 092c */ s32 mStateFrames;
-    /* 0930 */ s32 mDogLoadStarted;
+    /* 0930 */ BOOL mDogLoadStarted;
     /* 0934 */ s32 mArchiveId;
     /* 0938 */ s32 mState;
     /* 093c */ u16 mPressCell;

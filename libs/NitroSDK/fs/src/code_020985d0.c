@@ -11,13 +11,13 @@ void SetVoiceInstrument(struct VoiceClip *voice, s32 bankId, s32 instrument) {
     SNDInstData *instPtr;
     SNDInstData inst;
 
-    WriteWaveHeader((struct WaveData *) voice, VOICE_WAVE_4BIT, 0, MIC_SAMPLE_RATE, 0, gVoiceSampleCount);
+    WriteWaveHeader((struct WaveData *) voice, VOICE_WAVE_4BIT, FALSE, MIC_SAMPLE_RATE, 0, gVoiceSampleCount);
     info = ArcGetBankInfo(bankId);
-    if (!info) {
+    if (info == NULL) {
         return;
     }
     bank = ArcGetFileAddress(info->mFileId);
-    if (!bank) {
+    if (bank == NULL) {
         return;
     }
     ReadBankInstData(bank, instrument, 0x3c, &inst);
@@ -94,7 +94,7 @@ void SliceVoiceIntoKeys(void *buffer, struct VoiceClip *voice, s32 bankId, s32 i
             carried = 0;
             found = FALSE;
             lastSample = *(wave->mSamples + length - 1);
-            while (extraCount < searchLimit && found == 0 && gVoiceSampleCount - position >= sliceLength) {
+            while (extraCount < searchLimit && !found && gVoiceSampleCount - position >= sliceLength) {
                 DecodeVoiceSamples(codes++, pair, 2, &state);
                 sample = pair[0] >> 8;
                 wave->mSamples[length] = sample;
@@ -104,7 +104,7 @@ void SliceVoiceIntoKeys(void *buffer, struct VoiceClip *voice, s32 bankId, s32 i
                 }
                 prevSample = sample;
                 sample = pair[1] >> 8;
-                if (found == 0) {
+                if (!found) {
                     wave->mSamples[length] = sample;
                     length++;
                     if ((prevSample >= 0 && sample < 0) || (prevSample < 0 && sample >= 0)) {
@@ -117,7 +117,7 @@ void SliceVoiceIntoKeys(void *buffer, struct VoiceClip *voice, s32 bankId, s32 i
                 extraCount += 2;
                 position += 2;
             }
-            WriteWaveHeader(wave, VOICE_WAVE_8BIT, 1, MIC_SAMPLE_RATE, 0, length);
+            WriteWaveHeader(wave, VOICE_WAVE_8BIT, TRUE, MIC_SAMPLE_RATE, 0, length);
             peak = 0;
             for (index = 0; index < length; index++) {
                 level = wave->mSamples[index];
@@ -154,7 +154,7 @@ void SliceVoiceIntoKeys(void *buffer, struct VoiceClip *voice, s32 bankId, s32 i
         length += 2;
     }
     for (; key + instrument * 0x64 < keyCount; key += 2) {
-        WriteWaveHeader(wave, VOICE_WAVE_8BIT, 1, MIC_SAMPLE_RATE, 0, length);
+        WriteWaveHeader(wave, VOICE_WAVE_8BIT, TRUE, MIC_SAMPLE_RATE, 0, length);
         SetKeyWave_inline(wave, bankId, instrument, key);
     }
 }
@@ -163,7 +163,7 @@ static inline s32 MultiplyFixed12_inline(s64 sample, s64 factor) {
     return FROM_FIXED12(MUL_FIXED12_ROUNDED_S64(sample, factor));
 }
 
-void FadeSamples(void *samples, s32 start, s32 end, s16 startVolume, s16 endVolume, s32 is16Bit) {
+void FadeSamples(void *samples, s32 start, s32 end, s16 startVolume, s16 endVolume, BOOL is16Bit) {
     s32 fullScale;
     s32 step;
     u32 i;
@@ -172,7 +172,7 @@ void FadeSamples(void *samples, s32 start, s32 end, s16 startVolume, s16 endVolu
     s8 *samples8 = samples;
 
     step = endVolume - startVolume;
-    if (is16Bit == 1) {
+    if (is16Bit == TRUE) {
         fullScale = 0x7fff;
     } else {
         fullScale = 0xff;
@@ -180,7 +180,7 @@ void FadeSamples(void *samples, s32 start, s32 end, s16 startVolume, s16 endVolu
     step = FX_Div(FX_Div(TO_FIXED12(step), TO_FIXED12(end - start)), TO_FIXED12(fullScale));
     factor = TO_FIXED12(startVolume / fullScale);
     for (i = 0; i < end - start; i++) {
-        if (is16Bit == 1) {
+        if (is16Bit == TRUE) {
             (samples16 + start)[i] = MultiplyFixed12_inline(TO_FIXED12((samples16 + start)[i]), factor);
         } else {
             (samples8 + start)[i] = MultiplyFixed12_inline(TO_FIXED12((samples8 + start)[i]), factor);

@@ -99,7 +99,7 @@ s32 RunSurechigaiTest(void) {
         DrawView3d(*gSurechigaiTestView3d);
         UpdateSurechigaiTestState();
         UpdateBlockP2p();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
@@ -138,7 +138,7 @@ void SetSurechigaiTestState(s32 state) {
             sprintf(buffer, "S%2d SURECHIGAI-test\n", gSurechigaiTestSendCount, sendCount);
             bufferAddress = (s32) gSurechigaiTestSendData;
             sprintf((char *) (bufferAddress + 0x74f5), "S%2d\n", gSurechigaiTestSendCount, bufferAddress);
-            func_020c1b28(0);
+            func_020c1b28(NULL);
             SetBlockP2pSendData(gSurechigaiTestSendData, SURECHIGAI_TEST_DATA_SIZE);
             gSurechigaiTestStep = SURECHIGAI_TEST_STEP_START;
             return;
@@ -152,8 +152,8 @@ void SetSurechigaiTestState(s32 state) {
 
 void UpdateSurechigaiTestExchange(void) {
     s32 interrupts;
-    s32 exchangeDone;
-    s32 recvDone;
+    BOOL exchangeDone;
+    BOOL recvDone;
     BOOL needsReset;
     s32 step;
     BOOL ready;
@@ -166,29 +166,29 @@ void UpdateSurechigaiTestExchange(void) {
     step = gSurechigaiTestStep;
     switch (step) {
         case SURECHIGAI_TEST_STEP_START:
-            if (StartBlockP2p() != 0) {
+            if (StartBlockP2p()) {
                 gSurechigaiTestStep = SURECHIGAI_TEST_STEP_REQUEST;
             }
             break;
         case SURECHIGAI_TEST_STEP_REQUEST:
             ready = FALSE;
-            if (IsBlockP2pParent() != 0) {
-                if (IsBlockP2pSendDone() != 0) {
+            if (IsBlockP2pParent()) {
+                if (IsBlockP2pSendDone()) {
                     ready = TRUE;
                 }
-            } else if (IsBlockP2pChild() != 0) {
+            } else if (IsBlockP2pChild()) {
                 ready = TRUE;
             }
-            if (ready != 0 && StartBlockP2pTransfer() != 0) {
+            if (ready && StartBlockP2pTransfer()) {
                 gSurechigaiTestStep = SURECHIGAI_TEST_STEP_RECEIVE;
             }
             break;
         case SURECHIGAI_TEST_STEP_RECEIVE:
-            if (IsWirelessListedParent() != 0) {
-                if (recvDone != 0) {
+            if (IsWirelessListedParent()) {
+                if (recvDone) {
                     gSurechigaiTestStep = SURECHIGAI_TEST_STEP_DONE;
                 }
-            } else if (exchangeDone != 0) {
+            } else if (exchangeDone) {
                 gSurechigaiTestStep = SURECHIGAI_TEST_STEP_DONE;
             }
             break;
@@ -203,14 +203,14 @@ void UpdateSurechigaiTestExchange(void) {
         SetSurechigaiTestState(SURECHIGAI_TEST_STATE_CANCELED);
         return;
     }
-    if (needsReset == 0) {
+    if (!needsReset) {
         return;
     }
     StopBlockP2p();
     gSurechigaiTestStep = SURECHIGAI_TEST_STEP_START;
 }
 
-s32 UpdateSurechigaiTestState(void) {
+BOOL UpdateSurechigaiTestState(void) {
     s32 state;
     BOOL doneNeedsReset;
     BOOL canceledNeedsReset;
@@ -218,12 +218,12 @@ s32 UpdateSurechigaiTestState(void) {
     state = gSurechigaiTestState;
     switch (state) {
         case SURECHIGAI_TEST_STATE_OFF:
-            if (IsBlockP2pHardwareOff() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsBlockP2pHardwareOff() && (u16) (gKeyState.mPressed & 1) != 0) {
                 SetSurechigaiTestState(SURECHIGAI_TEST_STATE_ON);
             }
             break;
         case SURECHIGAI_TEST_STATE_ON:
-            if (IsBlockP2pHardwareOn() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsBlockP2pHardwareOn() && (u16) (gKeyState.mPressed & 1) != 0) {
                 SetSurechigaiTestState(SURECHIGAI_TEST_STATE_EXCHANGE);
             }
             break;
@@ -237,7 +237,7 @@ s32 UpdateSurechigaiTestState(void) {
                 }
             } else {
                 doneNeedsReset = IsBlockP2pLinkError20_inline();
-                if (doneNeedsReset != 0) {
+                if (doneNeedsReset) {
                     StopBlockP2p();
                 }
             }
@@ -249,7 +249,7 @@ s32 UpdateSurechigaiTestState(void) {
                 }
             } else {
                 canceledNeedsReset = IsBlockP2pLinkError20_inline();
-                if (canceledNeedsReset != 0) {
+                if (canceledNeedsReset) {
                     StopBlockP2p();
                 }
             }

@@ -14,11 +14,11 @@ s32 SND_GetCurrentCommandTag(void);
 BOOL SND_FlushCommand(u32 flags);
 void SND_WaitForCommandProc(u32 tag);
 void InitFile(FSFile *file);
-u32 OpenFileFast(FSFile *file, FSFileID fileId);
+BOOL OpenFileFast(FSFile *file, FSFileID fileId);
 void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
 void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-u32 SeekFile(FSFile *file, s32 offset, s32 mode);
+BOOL SeekFile(FSFile *file, s32 offset, s32 mode);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
 s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 

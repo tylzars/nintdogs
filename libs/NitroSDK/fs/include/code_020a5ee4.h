@@ -13,9 +13,9 @@ struct FieldCamera *CreateFieldCamera(NNSFndHeapHandle heap);
 static inline void RequestDogCameraView2_inline(struct DogObject *dog) {
     struct DogCamera *view;
 
-    if (IsSelectedOrFocusDog(dog) != 0) {
+    if (IsSelectedOrFocusDog(dog)) {
         view = &GetFieldCamera()->mDogCamera;
-        view->mIsHeld = 0;
+        view->mIsHeld = FALSE;
         RequestCameraView(2, dog->mDogIndex);
     }
 }

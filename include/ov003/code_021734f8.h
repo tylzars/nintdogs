@@ -106,8 +106,8 @@ void UpdateDogState861(struct DogObject *dog);
 void UpdateDogFaceCameraState(struct DogObject *dog, s32 timeStep);
 void UpdateDogState862(struct DogObject *dog);
 void UpdateDogState863(struct DogObject *dog);
-void UpdateDogFaceOrLungeState(struct DogObject *dog, s32 firstLungeFrame, s32 lastLungeFrame, s32 canLunge,
-                               s32 canFocus, s32 canEnd, s32 touchLookMode, s32 idleLookMode);
+void UpdateDogFaceOrLungeState(struct DogObject *dog, s32 firstLungeFrame, s32 lastLungeFrame, BOOL canLunge,
+                               BOOL canFocus, BOOL canEnd, s32 touchLookMode, s32 idleLookMode);
 void UpdateDogState864(struct DogObject *dog);
 void UpdateDogState865(struct DogObject *dog);
 void UpdateDogState866(struct DogObject *dog);
@@ -136,11 +136,11 @@ void UpdateDogState888(struct DogObject *dog);
 void UpdateDogState889(struct DogObject *dog);
 void UpdateDogState890(struct DogObject *dog);
 void UpdateDogState891(struct DogObject *dog);
-void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, s32 checkPenPos, s32 setFace, s32 allowPose,
-                            s32 allowRubAnim, s32 canEnd, s16 longRubAnimId, s16 rubAnimId, s8 longRubWinkKind,
-                            s8 rubWinkKind);
+void UpdateDogRubbableState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL checkPenPos, BOOL setFace,
+                            BOOL allowPose, BOOL allowRubAnim, BOOL canEnd, s16 longRubAnimId, s16 rubAnimId,
+                            s8 longRubWinkKind, s8 rubWinkKind);
 void UpdateDogState902(struct DogObject *dog);
-s32 UpdateDogLookAtTouch(struct DogObject *dog);
+BOOL UpdateDogLookAtTouch(struct DogObject *dog);
 void UpdateDogState903(struct DogObject *dog);
 void UpdateDogState904(struct DogObject *dog);
 void UpdateDogState905(struct DogObject *dog);
@@ -148,7 +148,7 @@ void NopUpdateDogState906(struct DogObject *dog);
 void UpdateDogState907(struct DogObject *dog);
 void UpdateDogState908(struct DogObject *dog);
 void UpdateDogState909(struct DogObject *dog);
-void UpdateDogState910And915(struct DogObject *dog, s32 useNearTarget);
+void UpdateDogState910And915(struct DogObject *dog, BOOL useNearTarget);
 void UpdateDogState910(struct DogObject *dog);
 void UpdateDogState911(struct DogObject *dog);
 void UpdateDogState912(struct DogObject *dog);
@@ -187,5 +187,5 @@ void UpdateDogState940(struct DogObject *dog);
 void UpdateDogState941(struct DogObject *dog);
 void UpdateDogState942(struct DogObject *dog);
 void UpdateDogState943(struct DogObject *dog);
-BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, s32 walkFlags, s32 useSubAnim,
-                         s32 canRandomState, s32 setPointTargets, s32 pullHard, s32 checkSide);
+BOOL UpdateDogFollowItem(struct DogObject *dog, s32 stateBase, s32 heightLevel, s32 walkFlags, BOOL useSubAnim,
+                         BOOL canRandomState, BOOL setPointTargets, BOOL pullHard, BOOL checkSide);

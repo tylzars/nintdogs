@@ -100,7 +100,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     return;
                 case 3:
                     SetMoney(scene->mMoney - scene->mQuantity * price);
-                    if (HasSeveralOfItem(item) == 0) {
+                    if (!HasSeveralOfItem(item)) {
                         AddItem(&itemKey, (s16) scene->mQuantity);
                     }
                     OrderInterior(itemKey.mItemId);
@@ -125,7 +125,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     messageArg = 0;
                     if (confirmKind == 4) {
                         messageId = 0x238f;
-                        if (HasAnyDog() == 0) {
+                        if (!HasAnyDog()) {
                             messageArg = 1;
                         }
                     } else if (confirmKind == 3) {
@@ -135,9 +135,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     scene->mState = 3;
                     return;
                 case 1:
-                    pressedCell = scene->mSingleItem == 0       ? scene->mIsCanceled == FALSE ? 9 : 0xc
-                                  : scene->mIsCanceled == FALSE ? 2
-                                                                : 5;
+                    pressedCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
                     SetCellVisible(2, pressedCell, FALSE);
                     scene->mState = 0;
                     return;
@@ -170,10 +168,10 @@ void SetupShopDetailSceneEnter(struct ShopDetailScene *scene) {
 }
 
 void UpdateShopDetailSceneEnter(void) {
-    if (IsCircleWipeDone() == 0) {
+    if (!IsCircleWipeDone()) {
         return;
     }
-    if (IsMainBrightnessFadeClear() == 0) {
+    if (!IsMainBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -200,7 +198,7 @@ void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
         return;
     }
     if (console->mNextScene == 0x17) {
-        if (IsMainBrightnessFadeFaded() == 0) {
+        if (!IsMainBrightnessFadeFaded()) {
             return;
         }
         shopKind = *shopKindPtr;

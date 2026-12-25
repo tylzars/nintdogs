@@ -165,7 +165,7 @@ s32 GetNthOwnDogIndex(s32 rank) {
     index = -1;
     do {
         for (index++;
-             index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) != 0 || GetDogAbsentBit(dog) != 0);
+             index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(dog) != 0);
              index++) {
         }
     } while (count++ < rank);
@@ -185,8 +185,8 @@ void *GetNthOwnDog(s32 rank) {
     count = 0;
     index = -1;
     do {
-        for (index++; index < 3 && ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) != 0 ||
-                                    GetDogAbsentBit(fieldDog) != 0);
+        for (index++; index < 3 &&
+                      ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(fieldDog) != 0);
              index++) {
         }
     } while (count++ < rank);
@@ -236,7 +236,7 @@ void FormatDateTimeText(u8 *date, u16 *text) {
 BOOL DetectMicMidBandSound(void) {
     u32 total;
 
-    if (IsMicSampling() == 0) {
+    if (!IsMicSampling()) {
         return FALSE;
     }
     total = gVoiceBandStats.mTotalSum;

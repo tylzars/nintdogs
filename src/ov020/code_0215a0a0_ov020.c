@@ -144,10 +144,10 @@ s32 RunAccessoryViewer(void) {
     isRunning = TRUE;
     InitAccessoryViewer();
     StartFadeToClear(0x1e);
-    while (isRunning != 0) {
+    while (isRunning) {
         PrepareDisplayFrame();
         DrawView3d(gAccessoryViewer->mView3d);
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = FALSE;
         }
         FinishDisplayFrame();

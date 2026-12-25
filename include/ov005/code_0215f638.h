@@ -12,5 +12,5 @@ void UpdateBathEmitter56And57(struct ParticleEmitter *emitter);
 void CreateBathEmitters(s32 dogIndex);
 void DeleteBathEmitters(void);
 s32 GetBathEmitterColor(s32 ratio);
-void SetBathEmitter55Emitting(s32 emitting);
-void SetBathEmitters56And57Emitting(s32 emitting);
+void SetBathEmitter55Emitting(BOOL emitting);
+void SetBathEmitters56And57Emitting(BOOL emitting);

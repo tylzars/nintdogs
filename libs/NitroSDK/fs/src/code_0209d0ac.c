@@ -259,8 +259,8 @@ void InitShopScene(struct ShopScene *scene) {
     }
     greetingKind = params->mShopKind;
     if (greetingKind == 1) {
-        if (params->mGreetingShown == 0) {
-            OpenMessageWindow(8, 0x2581, 0, 0, FALSE);
+        if (!params->mGreetingShown) {
+            OpenMessageWindow(8, 0x2581, 0, NULL, FALSE);
             params->mGreetingShown = TRUE;
         }
     } else {
@@ -275,13 +275,13 @@ void InitShopScene(struct ShopScene *scene) {
                 break;
             case 4:
                 messageId = 0x238d;
-                if (HasAnyDog() == 0) {
+                if (!HasAnyDog()) {
                     messageArg = 1;
                 }
                 break;
         }
-        if (params->mGreetingShown == 0 && messageId != 0) {
-            OpenMessageWindow(8, messageId, messageArg, 0, TRUE);
+        if (!params->mGreetingShown && messageId != 0) {
+            OpenMessageWindow(8, messageId, messageArg, NULL, TRUE);
             params->mGreetingShown = TRUE;
         }
     }
@@ -358,7 +358,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
     s32 choiceOrIndex;
     s32 random;
     s32 backKind;
-    s32 isSliding;
+    BOOL isSliding;
     s32 windowState;
 
     state = scene->mState;
@@ -368,7 +368,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            OpenMessageWindow(8, 0x2580, 0, 0, TRUE);
+            OpenMessageWindow(8, 0x2580, 0, NULL, TRUE);
             scene->mState = 5;
             return;
         case 1:
@@ -382,7 +382,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                     scene->mState = 4;
                     return;
                 }
-                OpenMessageWindow(8, 0x2582, 0, 0, FALSE);
+                OpenMessageWindow(8, 0x2582, 0, NULL, FALSE);
                 scene->mState = 3;
                 return;
             }
@@ -493,12 +493,12 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             }
             break;
         case 5:
-            isSliding = 1;
+            isSliding = TRUE;
             windowState = gMessageWindow->mState;
             if (windowState != 1 && windowState != 8) {
-                isSliding = 0;
+                isSliding = FALSE;
             }
-            if (isSliding != 0) {
+            if (isSliding) {
                 return;
             }
             SetKeepTouchEnabled(TRUE);
@@ -538,27 +538,27 @@ void SetupShopSceneEnter(struct ShopScene *scene) {
 }
 
 void UpdateShopSceneEnter(void) {
-    s32 isSliding;
+    BOOL isSliding;
     s32 windowState;
 
     switch (gConsole->mPrevScene - 0x18) {
         case 0:
-            if (IsCircleWipeDone() == 0) {
+            if (!IsCircleWipeDone()) {
                 return;
             }
             FinishConsoleSceneEnter();
             RequestCircleWipeEnd();
             break;
         case 2:
-            if (IsCircleWipeDone() == 0) {
+            if (!IsCircleWipeDone()) {
                 return;
             }
-            isSliding = 1;
+            isSliding = TRUE;
             windowState = gMessageWindow->mState;
             if (windowState != 1 && windowState != 8) {
-                isSliding = 0;
+                isSliding = FALSE;
             }
-            if (isSliding != 0) {
+            if (isSliding) {
                 return;
             }
             FinishConsoleSceneEnter();
@@ -566,10 +566,10 @@ void UpdateShopSceneEnter(void) {
             break;
         case 1:
         case 3:
-            if (IsCircleWipeDone() == 0) {
+            if (!IsCircleWipeDone()) {
                 return;
             }
-            if (IsMainBrightnessFadeClear() == 0) {
+            if (!IsMainBrightnessFadeClear()) {
                 return;
             }
             FinishConsoleSceneEnter();
@@ -610,21 +610,21 @@ void UpdateShopSceneLeave(struct ShopScene *scene) {
     nextScene = console->mNextScene;
     switch (nextScene) {
         case 0x1b:
-            if (scene->mDogLoadStarted != 0) {
-                if (IsColorSelectDogsReady() == 0) {
+            if (scene->mDogLoadStarted) {
+                if (!IsColorSelectDogsReady()) {
                     return;
                 }
                 gConsole->mLeaveDone = TRUE;
                 return;
             }
-            if (IsMainBrightnessFadeFaded() == 0) {
+            if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
             CreateColorSelectDogs(params->mItemId);
             scene->mDogLoadStarted = TRUE;
             break;
         case 0x19:
-            if (IsMainBrightnessFadeFaded() == 0) {
+            if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
             gConsole->mLeaveDone = TRUE;
@@ -642,7 +642,7 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
     struct ShopParams *params;
 
     params = &gConsole->mShopParams;
-    text = 0;
+    text = NULL;
     item = FindItem(params->mItemKind, params->mItemId);
     if (insertCode != 0x30005) {
         if (insertCode == 0x30006) {
@@ -667,44 +667,44 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
 
 BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
     struct ShopParams *params;
-    s32 canTrade;
+    BOOL canTrade;
     s32 price;
     s32 shopKind;
 
     params = &scene->mShopParams;
-    canTrade = 0;
+    canTrade = FALSE;
     price = GetShopPrice(FindItem(params->mItemKind, params->mItemId), scene->mShopParams.mShopKind);
     if (scene->mQuantity != 0) {
         shopKind = params->mShopKind;
         switch (shopKind) {
             case 2:
                 if (scene->mQuantity * price + scene->mMoney <= MONEY_MAX) {
-                    canTrade = 1;
+                    canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2455, 1, 0, FALSE);
+                    OpenMessageWindow(8, 0x2455, 1, NULL, FALSE);
                 }
                 break;
             case 4:
                 if (CountDogs() >= 3) {
-                    OpenMessageWindow(8, 0x2390, 0, 0, FALSE);
+                    OpenMessageWindow(8, 0x2390, 0, NULL, FALSE);
                 } else if (scene->mMoney - price >= 0) {
-                    canTrade = 1;
+                    canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2329, 0, 0, FALSE);
+                    OpenMessageWindow(8, 0x2329, 0, NULL, FALSE);
                 }
                 break;
             case 3:
                 if (scene->mMoney - scene->mQuantity * price >= 0) {
-                    canTrade = 1;
+                    canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2329, 0, 0, FALSE);
+                    OpenMessageWindow(8, 0x2329, 0, NULL, FALSE);
                 }
                 break;
             default:
                 if (scene->mMoney - scene->mQuantity * price >= 0) {
-                    canTrade = 1;
+                    canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2329, 0, 0, FALSE);
+                    OpenMessageWindow(8, 0x2329, 0, NULL, FALSE);
                 }
                 break;
         }
@@ -739,7 +739,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     if (messageId == 0) {
         return;
     }
-    OpenMessageWindow(8, messageId, messageArg, 0, FALSE);
+    OpenMessageWindow(8, messageId, messageArg, NULL, FALSE);
 }
 
 void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout,
@@ -756,14 +756,14 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
     struct ShopParams *priceParams;
     s32 price;
     s32 quantity;
-    s32 canAdd;
+    BOOL canAdd;
     s32 buyQuantity;
     s32 startQuantity;
     s32 tens;
     struct ShopParams *shownParams;
     s32 shownPrice;
     s32 sellQuantity;
-    s32 canAddMore;
+    BOOL canAddMore;
     s32 moreBuyQuantity;
     u16 ownedText[4];
     u16 noneText[4];
@@ -834,18 +834,18 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
     price = GetShopPrice(FindItem(priceParams->mItemKind, priceParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == 2) {
         quantity = scene->mQuantity;
-        canAdd = 0;
+        canAdd = FALSE;
         if (quantity < scene->mOwnedCount && (quantity + 1) * price + scene->mMoney <= MONEY_MAX) {
-            canAdd = 1;
+            canAdd = TRUE;
         }
     } else {
         buyQuantity = scene->mQuantity;
-        canAdd = 0;
+        canAdd = FALSE;
         if (buyQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (buyQuantity + 1) * price) {
-            canAdd = 1;
+            canAdd = TRUE;
         }
     }
-    if (canAdd != 0) {
+    if (canAdd) {
         scene->mQuantity++;
     }
     startQuantity = scene->mQuantity;
@@ -867,18 +867,18 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, str
     shownPrice = GetShopPrice(FindItem(shownParams->mItemKind, shownParams->mItemId), scene->mShopParams.mShopKind);
     if (scene->mShopParams.mShopKind == 2) {
         sellQuantity = scene->mQuantity;
-        canAddMore = 0;
+        canAddMore = FALSE;
         if (sellQuantity < scene->mOwnedCount && (sellQuantity + 1) * shownPrice + scene->mMoney <= MONEY_MAX) {
-            canAddMore = 1;
+            canAddMore = TRUE;
         }
     } else {
         moreBuyQuantity = scene->mQuantity;
-        canAddMore = 0;
+        canAddMore = FALSE;
         if (moreBuyQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (moreBuyQuantity + 1) * shownPrice) {
-            canAddMore = 1;
+            canAddMore = TRUE;
         }
     }
-    if (canAddMore == 0) {
+    if (!canAddMore) {
         SetCellVisible(2, 6, TRUE);
     }
     if (scene->mQuantity <= 0) {

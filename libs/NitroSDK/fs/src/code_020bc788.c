@@ -171,10 +171,10 @@ void MovePointChain(struct PointChain *chain, s32 decay, s32 gravity) {
 
 BOOL CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction) {
     s32 i;
-    s32 hit;
+    BOOL hit;
     Vec3 push;
 
-    hit = 0;
+    hit = FALSE;
     for (i = 0; i < chain->mPointCount; i++) {
         if (chain->mPinned[i] == TRUE) {
             continue;
@@ -182,28 +182,28 @@ BOOL CollideChainFloor(struct PointChain *chain, s32 floorY, s32 friction) {
         push.x = 0;
         push.y = 0;
         push.z = 0;
-        if (AddFloorPush(&chain->mPositions[i], floorY, &push) != 0) {
+        if (AddFloorPush(&chain->mPositions[i], floorY, &push)) {
             VEC_Add(&chain->mPositions[i], &push, &chain->mPositions[i]);
             if (chain->mVelocities[i].y < 0) {
                 chain->mVelocities[i].y = 0;
             }
             chain->mVelocities[i].x = MUL_FIXED12_ROUNDED_S64(chain->mVelocities[i].x, friction);
             chain->mVelocities[i].z = MUL_FIXED12_ROUNDED_S64(chain->mVelocities[i].z, friction);
-            hit = 1;
+            hit = TRUE;
         }
     }
     return hit;
 }
 
 BOOL CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
-    s32 hit;
+    BOOL hit;
     s32 i;
     Vec3 *sides;
     Vec3 *positions;
     Vec3 push;
     u8 sidesWork[16];
 
-    hit = 0;
+    hit = FALSE;
     for (i = 0; i < chain->mPointCount; i++) {
         if (chain->mPinned[i] != TRUE) {
             push.x = 0;
@@ -214,9 +214,9 @@ BOOL CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
             sides->x = 0;
             sides->y = 0;
             sides->z = 0;
-            if (AddUnblockedWallPush(&positions[i], floorY, radius, &push, sides) != 0) {
+            if (AddUnblockedWallPush(&positions[i], floorY, radius, &push, sides)) {
                 VEC_Add(&chain->mPositions[i], &push, &chain->mPositions[i]);
-                hit = 1;
+                hit = TRUE;
             }
         }
     }
@@ -224,12 +224,12 @@ BOOL CollideChainWall(struct PointChain *chain, s32 floorY, s32 radius) {
 }
 
 BOOL CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin) {
-    s32 hit;
+    BOOL hit;
     struct DogObject *dog;
     s32 i;
     Vec3 push;
 
-    hit = 0;
+    hit = FALSE;
     dog = GetDogObject(dogIndex);
     if (dog == NULL) {
         return FALSE;
@@ -238,25 +238,25 @@ BOOL CollideChainDog(struct PointChain *chain, s32 dogIndex, s32 margin) {
         push.x = 0;
         push.y = 0;
         push.z = 0;
-        if (PushOutOfDogBody(dog, &chain->mPositions[i], margin, &push) != 0) {
+        if (PushOutOfDogBody(dog, &chain->mPositions[i], margin, &push)) {
             if (LENGTH_SQUARED(push) >= gMinNormalizeLengthSquared) {
                 VEC_Add(&chain->mPositions[i], &push, &chain->mPositions[i]);
                 chain->mVelocities[i].x += push.x >> 3;
                 chain->mVelocities[i].z += push.z >> 3;
             }
-            hit = 1;
+            hit = TRUE;
         }
     }
     return hit;
 }
 
 BOOL IsDogTouchingChain(struct PointChain *chain, s32 dogIndex, s32 margin) {
-    s32 hit;
+    BOOL hit;
     s32 i;
     struct DogObject *dog;
     Vec3 push;
 
-    hit = 0;
+    hit = FALSE;
     dog = GetDogObject(dogIndex);
     if (dog == NULL) {
         return hit;
@@ -265,8 +265,8 @@ BOOL IsDogTouchingChain(struct PointChain *chain, s32 dogIndex, s32 margin) {
         push.x = 0;
         push.y = 0;
         push.z = 0;
-        if (PushOutOfDogFront(dog, &chain->mPositions[i], margin, &push) != 0) {
-            hit = 1;
+        if (PushOutOfDogFront(dog, &chain->mPositions[i], margin, &push)) {
+            hit = TRUE;
         }
     }
     return hit;

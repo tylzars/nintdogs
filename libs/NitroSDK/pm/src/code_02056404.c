@@ -17,7 +17,7 @@ BOOL PickDogCondition1PairState(struct DogObject *dog, struct DogObject *otherDo
                     if ((GetDogPairActionMask() & 4) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target) {
+                    if (target == NULL) {
                         return FALSE;
                     }
                     SetDogState(dog, 0x289);

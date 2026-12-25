@@ -14,10 +14,10 @@ u32 PM_GetBackLight(u32 *top, u32 *bottom) {
     if (result != 0) {
         return result;
     }
-    if (top != 0) {
+    if (top != NULL) {
         *top = (registerValue & 8) != 0 ? 1 : 0;
     }
-    if (bottom != 0) {
+    if (bottom != NULL) {
         *bottom = (registerValue & 4) != 0 ? 1 : 0;
     }
     return result;
@@ -25,6 +25,6 @@ u32 PM_GetBackLight(u32 *top, u32 *bottom) {
 
 // Sends one word on tag 8, retrying until the FIFO accepts it.
 void PMi_SendPxiData(u32 data) {
-    while (PXI_SendWordByFifo(8, data, 0) != 0) {
+    while (PXI_SendWordByFifo(8, data, FALSE) != 0) {
     }
 }

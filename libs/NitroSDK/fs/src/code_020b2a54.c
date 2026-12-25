@@ -355,7 +355,7 @@ s32 gFixedViewTargetZ;
 
 // Camera that watches an item
 void ComputeItemView(struct CameraView *view, Vec3 *eyePos, struct ItemObject *item) {
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     view->mPos = *eyePos;
@@ -711,7 +711,7 @@ void ComputeRandomItemView(void *view, s32 dogIndex, struct ItemObject *item, s3
     Vec3 origin;
 
     dog = GetDogObject(dogIndex);
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     yaw = gRandomItemViewYaw;
@@ -880,7 +880,7 @@ void ComputeItemHeadingView(struct CameraView *view, struct ItemObject *item) {
     s32 axisZ;
     s32 axisY;
 
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     itemPos = item->mMotion.mPos;
@@ -917,14 +917,14 @@ void ComputeItemFollowView(struct CameraView *view, struct ItemObject *item) {
     Vec3 itemPos;
     Vec3 shift;
 
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     kind = item->mStatus.mKind;
     if (kind != 0x40 && kind != 0x41 && kind != 0x42) {
         return;
     }
-    if (IsBubblePresent(item) != 0) {
+    if (IsBubblePresent(item)) {
         itemPos = item->mMotion.mPos;
         VEC_Subtract(&itemPos, &view->mTarget, &shift);
         VEC_Add(&view->mPos, &shift, &view->mPos);

@@ -5,7 +5,7 @@
 #include "ov007/code_0215b578.h"
 
 void ReceiveP2pPowerOffReply(WirelessMessage *reply) {
-    if (FinishWirelessPowerOff(reply) != 0) {
+    if (FinishWirelessPowerOff(reply)) {
         gP2pWork->mState = P2P_STATE_HW_ON;
     }
 }
@@ -21,7 +21,7 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
     u8 buffer[2];
     u16 result;
 
-    if (FinishWirelessReset(reply) == 0) {
+    if (!FinishWirelessReset(reply)) {
         return;
     }
     callback = gP2pWork->mEventCallback;
@@ -56,7 +56,7 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
                 scanParam = GetWirelessScanParam();
                 scanParam->mMaxChannelTime = PickWirelessShortScanPeriod();
             }
-            if (StartWirelessScan(ReceiveP2pScanReply, &result) != 0) {
+            if (StartWirelessScan(ReceiveP2pScanReply, &result)) {
                 return;
             }
             SetP2pError(result, 0xa);
@@ -115,7 +115,7 @@ void ReceiveP2pMeasureReply(WirelessMessage *reply) {
 void ReceiveP2pParentParamReply(WirelessMessage *reply) {
     u8 buffer[4];
 
-    if (FinishWirelessSetParentParam(reply) == 0) {
+    if (!FinishWirelessSetParentParam(reply)) {
         return;
     }
     gP2pWork->mParentTimer = 0x384;
@@ -126,7 +126,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
     u16 result;
     s32 disconnectResult;
 
-    if (FinishWirelessStartParent(event) == 0) {
+    if (!FinishWirelessStartParent(event)) {
         return;
     }
     switch (event->mReplyState) {
@@ -138,7 +138,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
                     }
                     break;
                 case P2P_STATE_PARENT:
-                    result = SetPortCallback(5, (WirelessMessageCallback) ReceiveP2pData, 0);
+                    result = SetPortCallback(5, (WirelessMessageCallback) ReceiveP2pData, NULL);
                     if (result != 0) {
                         return;
                     }
@@ -156,7 +156,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
             break;
         case 7:
             if (gP2pWork->mChildFilterCallback != NULL && gP2pWork->mChildFilterCallback(event) == 0) {
-                disconnectResult = WM_Disconnect(0, event->mChildAid);
+                disconnectResult = WM_Disconnect(NULL, event->mChildAid);
                 if (disconnectResult == 2) {
                     return;
                 }
@@ -190,7 +190,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
     }
 }
 
-static inline s32 TrySwitchP2pToParent(void) {
+static inline BOOL TrySwitchP2pToParent(void) {
     u8 buffer[2];
 
     if (gP2pWork->mAutoRole != 0) {
@@ -214,7 +214,7 @@ static inline void ScanNextP2pChannel(u16 *result) {
         scanParam = GetWirelessScanParam();
         scanParam->mMaxChannelTime = PickWirelessShortScanPeriod();
     }
-    if (StartWirelessScan(ReceiveP2pScanReply, result) == 0) {
+    if (!StartWirelessScan(ReceiveP2pScanReply, result)) {
         SetP2pError(*result, 0xa);
     }
 }
@@ -227,7 +227,7 @@ void ReceiveP2pScanReply(WirelessMessage *reply) {
     u16 retryResult;
     u16 doneResult;
 
-    if (FinishWirelessStartScan(reply) == 0) {
+    if (!FinishWirelessStartScan(reply)) {
         return;
     }
     switch (gP2pWork->mTargetState) {
@@ -246,13 +246,13 @@ void ReceiveP2pScanReply(WirelessMessage *reply) {
                 default:
                     return;
                 case 5:
-                    if (IsScanGameInfoMatch(GetWirelessScanResult()) != 0 && gP2pWork->mGameFoundCallback != NULL) {
+                    if (IsScanGameInfoMatch(GetWirelessScanResult()) && gP2pWork->mGameFoundCallback != NULL) {
                         gP2pWork->mGameFoundCallback(GetWirelessScanResult());
                     }
-                    if (IsWirelessScanGgidMatch(RELAY_GGID) != 0 && (GetWirelessScanResult()->mAttribute & 1) != 0) {
+                    if (IsWirelessScanGgidMatch(RELAY_GGID) && (GetWirelessScanResult()->mAttribute & 1) != 0) {
                         filter = gP2pWork->mParentFilterCallback;
                         if (filter != NULL && filter(reply) == 0) {
-                            if (TrySwitchP2pToParent() != 0) {
+                            if (TrySwitchP2pToParent()) {
                                 return;
                             }
                             ScanNextP2pChannel(&result);
@@ -260,7 +260,7 @@ void ReceiveP2pScanReply(WirelessMessage *reply) {
                         }
                         StopWirelessScan(ReceiveP2pEndScanReply, endBuffer);
                     } else {
-                        if (TrySwitchP2pToParent() != 0) {
+                        if (TrySwitchP2pToParent()) {
                             return;
                         }
                         ScanNextP2pChannel(&retryResult);
@@ -268,7 +268,7 @@ void ReceiveP2pScanReply(WirelessMessage *reply) {
                     DC_InvalidateRange(GetWirelessScanResult(), 0xc0);
                     return;
                 case 4:
-                    if (TrySwitchP2pToParent() != 0) {
+                    if (TrySwitchP2pToParent()) {
                         return;
                     }
                     ScanNextP2pChannel(&doneResult);

@@ -29,7 +29,7 @@ void UpdateBrushEmitter111(struct ParticleEmitter *emitter) {
 
     brush = gBrushItem;
     dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
-    if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
+    if (dog != NULL && IsHeldItemRubbingDog(dog)) {
         cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
         emitter->mPosition.x = tipPos.x + emitter->mResource->mHeader->mPositionOffset.x;
@@ -66,7 +66,7 @@ void UpdateBrushEmitter112(struct ParticleEmitter *emitter) {
 
     brush = gBrushItem;
     dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
-    if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
+    if (dog != NULL && IsHeldItemRubbingDog(dog)) {
         cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
         emitter->mPosition.x = tipPos.x + emitter->mResource->mHeader->mPositionOffset.x;
@@ -127,12 +127,12 @@ void RemoveBrushItem(struct ItemObject *item) {
 
     work = item->mWork;
     HideItem(item);
-    splMgr = gEffects ? gEffects->mManager : NULL;
-    if (!splMgr) {
+    splMgr = gEffects != NULL ? gEffects->mManager : NULL;
+    if (splMgr == NULL) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        SPLManager_DeleteEmitter(gEffects ? gEffects->mManager : NULL, (&work->mEmitter87)[i]);
+        SPLManager_DeleteEmitter(gEffects != NULL ? gEffects->mManager : NULL, (&work->mEmitter87)[i]);
         (&work->mEmitter87)[i] = NULL;
     }
 }
@@ -376,7 +376,7 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     if ((gFieldControl->mTouch.mFlags & 2) != 0) {
         PlayItemSound(&item->mSound, 5);
     }
-    if (IsHeldItemRubbingDog(dog) != 0) {
+    if (IsHeldItemRubbingDog(dog)) {
         touch = gFieldControl;
         moveY = touch->mTouchMoveY;
         moveX = touch->mTouchMoveX;

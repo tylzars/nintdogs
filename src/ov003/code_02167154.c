@@ -282,7 +282,7 @@ void EnterDogState456(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x125;
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
-    if (IsSelectedOrFocusDog(dog) == 0) {
+    if (!IsSelectedOrFocusDog(dog)) {
         return;
     }
     RequestCameraView(0xa, dog->mDogIndex);
@@ -294,7 +294,7 @@ void EnterDogState457(struct DogObject *dog) {
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     SetSettledDogTrickCandidate(dog, 0x1c, 1);
-    if (IsSelectedOrFocusDog(dog) == 0) {
+    if (!IsSelectedOrFocusDog(dog)) {
         return;
     }
     RequestCameraView(0xa, dog->mDogIndex);

@@ -10,7 +10,7 @@ void UpdateDogState1237(struct DogObject *dog);
 void UpdateDogState1238(struct DogObject *dog);
 void UpdateDogState1239(struct DogObject *dog);
 void UpdateDogState1240(struct DogObject *dog);
-void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWander);
+void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWander);
 void UpdateDogState1241(struct DogObject *dog);
 void UpdateDogState1242(struct DogObject *dog);
 void UpdateDogState1243(struct DogObject *dog);

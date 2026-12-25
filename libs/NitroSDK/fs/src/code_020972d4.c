@@ -29,7 +29,7 @@ MICAutoParam *InitMicSampling(s16 *buffer, s32 size) {
     gMicAutoParam.mBuffer = buffer;
     gMicAutoParam.mSize = size;
     gMicAutoParam.mRate = 0x105d;
-    gMicAutoParam.mLoopEnable = 1;
+    gMicAutoParam.mLoopEnable = TRUE;
     gMicAutoParam.mFullCallback = NULL;
     gMicInitialized = TRUE;
     gMicSampleBlock.mSampleCount = 0;
@@ -48,10 +48,10 @@ s32 SetMicSampleRate(u32 samplesPerSecond) {
 }
 
 void StartMicSampling(void) {
-    if (gMicInitialized == 0) {
+    if (!gMicInitialized) {
         return;
     }
-    if (gMicSampling != 0) {
+    if (gMicSampling) {
         return;
     }
     MIC_StartAutoSampling(&gMicAutoParam);
@@ -60,10 +60,10 @@ void StartMicSampling(void) {
 }
 
 void StopMicSampling(void) {
-    if (gMicInitialized == 0) {
+    if (!gMicInitialized) {
         return;
     }
-    if (gMicSampling == 0) {
+    if (!gMicSampling) {
         return;
     }
     MIC_StopAutoSampling();
@@ -105,7 +105,7 @@ struct MicSampleBlock *ReadMicSamples(void) {
         if (gMicMuteTimer != 0xff) {
             gMicMuteTimer--;
         }
-    } else if (gMicInitialized != 0 && gMicSampling != 0 && gMicSkipTimer == 0) {
+    } else if (gMicInitialized && gMicSampling && gMicSkipTimer == 0) {
         end = MIC_GetLastSamplingAddress();
         peak = 0;
         peakIndex = 0;

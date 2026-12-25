@@ -219,16 +219,16 @@ void NopDrawWinkViewerWhileFading(void) {}
 
 // Viewer for the dog animations and the wink texture; START leaves.
 s32 RunWinkViewer(void) {
-    s32 isRunning;
+    BOOL isRunning;
 
-    isRunning = 1;
+    isRunning = TRUE;
     InitWinkViewer();
     StartFadeToClear(0x1e);
-    while (isRunning != 0) {
+    while (isRunning) {
         PrepareDisplayFrame();
         DrawView3d(gWinkViewer->mView3d);
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            isRunning = 0;
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
+            isRunning = FALSE;
         }
         FinishDisplayFrame();
         RecordFrameTimes();

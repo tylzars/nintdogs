@@ -10,8 +10,7 @@
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     struct DogCamera *camera;
 
-    if ((gFieldControl->mTouch.mFlags & 2) != 0 && IsDogTrickTeachable() == 0 && GetTrickLessonResult() == 0 &&
-        skipTaps == 0) {
+    if ((gFieldControl->mTouch.mFlags & 2) != 0 && !IsDogTrickTeachable() && GetTrickLessonResult() == 0 && !skipTaps) {
         dog->mTapCount++;
     }
     if ((gFieldControl->mTouch.mFlags & 1) == 0) {
@@ -25,20 +24,20 @@ void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps) {
     if (dog->mTapCount < 4) {
         return;
     }
-    if (IsMode11Settle2Dog(dog) != 0) {
+    if (IsMode11Settle2Dog(dog)) {
         return;
     }
-    if (IsMode11Settle4Dog(dog) != 0) {
+    if (IsMode11Settle4Dog(dog)) {
         return;
     }
-    if (IsDogTrickTeachable() != 0) {
+    if (IsDogTrickTeachable()) {
         return;
     }
     if (GetTrickLessonResult() != 0) {
         return;
     }
     dog->mTapCount = 0;
-    if (IsSelectedOrFocusDog(dog) == 0) {
+    if (!IsSelectedOrFocusDog(dog)) {
         return;
     }
     RequestCameraView(1, -1);
@@ -78,7 +77,7 @@ BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 
                 break;
             case 0:
             case 3:
-                if (IsDogLayerAnimFrameAtLeast(dog, 2, 0xa) != 0) {
+                if (IsDogLayerAnimFrameAtLeast(dog, 2, 0xa)) {
                     switch (mouthBase + PickRubFaceRandom_inline(mouthRange)) {
                         case 0:
                             SetDogNextAnim(dog, 2, 0x15);
@@ -267,7 +266,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
     scale = GetDogScale(dog);
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x1004)) == 0) {
+    if (!IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x1004))) {
         dog->mCounters.mOffPointFrames++;
     } else {
         dog->mCounters.mOffPointFrames = 0;
@@ -300,7 +299,7 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
         PickDogNextState(dog);
         return;
     }
-    if (ShouldDogStopAttending(dog) != 0) {
+    if (ShouldDogStopAttending(dog)) {
         CancelFocusDogReservation(dog->mDogIndex);
         level = PickDogRandomLevel(dog);
         switch (level) {
@@ -321,13 +320,13 @@ void UpdateDogFocusTouch(struct DogObject *dog) {
             ClearDogAction(dog);
             return;
         }
-        if (IsDogDoingTrick(dog, 1) == 0) {
+        if (!IsDogDoingTrick(dog, 1)) {
             return;
         }
         ClearDogAction(dog);
         return;
     }
-    if (IsAnotherDogFocused(dog) != 0) {
+    if (IsAnotherDogFocused(dog)) {
         CancelFocusDogReservation(dog->mDogIndex);
         SetDogState(dog, 0x35a);
         RemoveDogFromFrontRow(dog);

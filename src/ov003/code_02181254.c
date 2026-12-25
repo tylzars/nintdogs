@@ -7,7 +7,7 @@ void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextSt
     AddDogSideVelocityBetweenFrames(dog, startFrame, endFrame, sideSpeed);
     UpdateDogBodyTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, nextState);
@@ -16,12 +16,12 @@ void UpdateDogTimedSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextSt
 void UpdateDogTwoSideMovesState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 startFrame, s16 endFrame,
                                 s32 sideSpeed, s16 secondStartFrame, s16 secondEndFrame, s32 secondSideSpeed) {
 
-    if (AddDogSideVelocityBetweenFrames(dog, startFrame, endFrame, sideSpeed) == 0) {
+    if (!AddDogSideVelocityBetweenFrames(dog, startFrame, endFrame, sideSpeed)) {
         AddDogSideVelocityBetweenFrames(dog, secondStartFrame, secondEndFrame, secondSideSpeed);
     }
     UpdateDogBodyTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, nextState);
@@ -30,18 +30,18 @@ void UpdateDogTwoSideMovesState(struct DogObject *dog, s32 faceKind, s32 nextSta
 void UpdateDogState551(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
-    if (IsDogAnimAtEnd(dog) != 0) {
+    if (IsDogAnimAtEnd(dog)) {
         SetDogState(dog, 0xed);
     }
 }
 
 void UpdateDogState552(struct DogObject *dog) {
-    if (AddDogFrontVelocityUpToFrame(dog, 0x17, MulFixedRoundedWide_inline(GetDogBodySize(dog), -249)) == 0) {
+    if (!AddDogFrontVelocityUpToFrame(dog, 0x17, MulFixedRoundedWide_inline(GetDogBodySize(dog), -249))) {
         AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, MulFixedRoundedWide_inline(GetDogBodySize(dog), 0x4a));
     }
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
-    if (IsDogAnimAtEnd(dog) != 0) {
+    if (IsDogAnimAtEnd(dog)) {
         SetDogState(dog, 0xee);
     }
 }
@@ -49,7 +49,7 @@ void UpdateDogState552(struct DogObject *dog) {
 void UpdateDogState553(struct DogObject *dog) {
     UpdateDogBodyTouch(dog);
     TurnDogToCamera(dog);
-    if (IsDogAnimAtEnd(dog) != 0) {
+    if (IsDogAnimAtEnd(dog)) {
         SetDogState(dog, 0xef);
     }
 }

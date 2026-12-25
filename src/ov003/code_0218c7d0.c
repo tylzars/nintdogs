@@ -2,7 +2,7 @@
 #include "ov003/code_0218c834.h"
 
 void UpdateDogState1084(struct DogObject *dog) {
-    if (IsDogAtBoundary(dog) != 0) {
+    if (IsDogAtBoundary(dog)) {
         SetDogMoveTargetToPos(dog);
     }
     UpdateDogWalkToTarget(dog, 0x300);

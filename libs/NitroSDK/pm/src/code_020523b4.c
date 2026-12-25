@@ -10,12 +10,12 @@ BOOL PickDogState650Next(struct DogObject *dog) {
         FinishDogTarget(dog);
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         FinishDogTarget(dog);
         return SetDogState599(dog);
     }
-    if (IsDogCollidingWithDog(dog, GetDogIndex(target)) != 0) {
-        if (IsDogKindReplaced(target) != 0) {
+    if (IsDogCollidingWithDog(dog, GetDogIndex(target))) {
+        if (IsDogKindReplaced(target)) {
             return PickState656State717Or718(dog);
         } else {
             reaction = PickDogPairReaction(dog, target);

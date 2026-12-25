@@ -37,7 +37,7 @@ void InitRelayP2p(void *heap, struct RelayRecord *recvData, s32 dataSize) {
     relay->mRecvData = recvData;
     gRelayP2pWork->mBlockDataSize = dataSize;
     gRelayP2pWork->mTargetBitmap = 1;
-    gRelayP2pWork->mSendData = 0;
+    gRelayP2pWork->mSendData = NULL;
     gRelayP2pWork->mSendDataSize = 0;
     for (i = 0; i < 2; i++) {
         gRelayP2pWork->mRecvBuffers[i] = NULL;

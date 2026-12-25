@@ -12,7 +12,7 @@ void UpdateDogMoveAsideState(struct DogObject *dog) {
         SetDogTurnMotionA0(dog);
     }
     UpdateDogWalkToTarget(dog, 0x300);
-    if (TryStartDogTouchState(dog, 0, 0x1ff, 0) == 0 && dog->mTurnKind == 0) {
+    if (!TryStartDogTouchState(dog, 0, 0x1ff, 0) && dog->mTurnKind == 0) {
         SetDogState(dog, 0xec);
     }
 }
@@ -29,7 +29,7 @@ void UpdateDogSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, 
     AddDogSideVelocity(dog, sideSpeed);
     UpdateDogBodyTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, nextState);

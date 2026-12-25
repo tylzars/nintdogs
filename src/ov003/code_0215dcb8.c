@@ -40,9 +40,12 @@ void EnterDogState60(struct DogObject *dog) {
 }
 
 static inline void EnterDogState61Common_inline(struct DogObject *dog) {
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x73,
+                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x72,
+                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x74,
+                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(0x51);
 }

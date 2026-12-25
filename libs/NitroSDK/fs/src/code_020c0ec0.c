@@ -101,7 +101,7 @@ BOOL IsBlockP2pHardwareOff(void) {
 
 // Returns one of the BLOCK_STATUS values for the link.
 s32 GetBlockP2pStatus(void) {
-    if (HasWirelessLinkError() != 0) {
+    if (HasWirelessLinkError()) {
         return BLOCK_STATUS_ERROR;
     }
     switch (GetWirelessLinkState()) {
@@ -111,7 +111,7 @@ s32 GetBlockP2pStatus(void) {
             return BLOCK_STATUS_HW_ON;
         case WIRELESS_LINK_PARENT:
         case WIRELESS_LINK_CHILD:
-            if (IsWirelessLinkConnected() != 0) {
+            if (IsWirelessLinkConnected()) {
                 return gBlockP2p->mRequestState == BLOCK_BT_READY ? BLOCK_STATUS_CONNECT : BLOCK_STATUS_BUSY_BT;
             }
             return BLOCK_STATUS_BUSY;
@@ -123,10 +123,10 @@ s32 GetBlockP2pStatus(void) {
 
 BOOL IsPictoChatTimerActive(void) {
     struct BlockP2pWork *work;
-    s32 isActive;
+    BOOL isActive;
 
     work = gBlockP2p;
-    if (!work) {
+    if (work == NULL) {
         return FALSE;
     }
     if (work->mPictoChatTimer > 0) {
@@ -149,14 +149,14 @@ BOOL StartBlockP2pTransfer(void) {
     struct BlockP2pWork *work;
     s32 isStarted;
 
-    if (IsWirelessLinkConnected() == 0) {
+    if (!IsWirelessLinkConnected()) {
         return FALSE;
     }
     work = gBlockP2p;
     if (work->mRequestState != BLOCK_BT_READY) {
         return FALSE;
     }
-    if (TryRequestBlockCount(work->mTargetMask, (u32) ReceiveBlockP2pMessage) != 0) {
+    if (TryRequestBlockCount(work->mTargetMask, (u32) ReceiveBlockP2pMessage)) {
         isStarted = 1;
         gBlockP2p->mRequestState = isStarted;
     } else {
@@ -305,15 +305,15 @@ void ReceiveBlockP2pMessage(WBTCommand *message) {
             gBlockP2p->mSendDone = TRUE;
             return;
         case BLOCK_EVENT_BLOCK_COUNT:
-            if (IsWirelessListedParent() != 0) {
+            if (IsWirelessListedParent()) {
                 gBlockP2p->mBlockCount = message->mData.mSync.mNumOfList;
                 gBlockP2p->mBlockIndex = 0;
             }
             if (message->mTargetBmp != 0) {
                 return;
             }
-            if (TryRequestBlockNode(gBlockP2p->mTargetMask, 0, gBlockP2p->mNodeBuffers, (u32) ReceiveBlockP2pMessage) ==
-                0) {
+            if (!TryRequestBlockNode(gBlockP2p->mTargetMask, 0, gBlockP2p->mNodeBuffers,
+                                     (u32) ReceiveBlockP2pMessage)) {
                 gBlockP2p->mRequestState = BLOCK_BT_ERROR;
             }
             return;
@@ -321,22 +321,22 @@ void ReceiveBlockP2pMessage(WBTCommand *message) {
             if (message->mTargetBmp != 0) {
                 return;
             }
-            if (IsWirelessListedParent() != 0 &&
-                ReadBlockForGgid(gBlockP2p->mNodeBuffers[aid], WIRELESS_LINK_GGID, 0) == 0) {
+            if (IsWirelessListedParent() &&
+                ReadBlockForGgid(gBlockP2p->mNodeBuffers[aid], WIRELESS_LINK_GGID, NULL) == 0) {
                 gBlockP2p->mBlockIndex++;
                 if (gBlockP2p->mBlockIndex >= gBlockP2p->mBlockCount) {
                     gBlockP2p->mRequestState = BLOCK_BT_ERROR;
                     return;
                 }
-                if (TryRequestBlockNode(gBlockP2p->mTargetMask, gBlockP2p->mBlockIndex, gBlockP2p->mNodeBuffers,
-                                        (u32) ReceiveBlockP2pMessage) == 0) {
+                if (!TryRequestBlockNode(gBlockP2p->mTargetMask, gBlockP2p->mBlockIndex, gBlockP2p->mNodeBuffers,
+                                         (u32) ReceiveBlockP2pMessage)) {
                     gBlockP2p->mRequestState = BLOCK_BT_ERROR;
                 }
                 return;
             }
             node = gBlockP2p->mNodeBuffers[aid];
-            if (TryRequestBlockData(gBlockP2p->mTargetMask, node->mId, gBlockP2p->mDataBuffers, node->mBlockSize,
-                                    gBlockP2p->mPacketBitmaps, (u32) ReceiveBlockP2pMessage) == 0) {
+            if (!TryRequestBlockData(gBlockP2p->mTargetMask, node->mId, gBlockP2p->mDataBuffers, node->mBlockSize,
+                                     gBlockP2p->mPacketBitmaps, (u32) ReceiveBlockP2pMessage)) {
                 gBlockP2p->mRequestState = BLOCK_BT_ERROR;
                 return;
             }
@@ -383,7 +383,7 @@ u8 PrintBlockP2pParentData(u8 line) {
     s32 first;
     s32 second;
 
-    if (WBT_GetCurrentDownloadProgress(BLOCK_ID, WBT_AidbitmapToAid(gBlockP2p->mTargetMask), &first, &second) != 0) {
+    if (WBT_GetCurrentDownloadProgress(BLOCK_ID, WBT_AidbitmapToAid(gBlockP2p->mTargetMask), &first, &second)) {
         line++;
     }
     line += 1;
@@ -404,7 +404,7 @@ u8 PrintBlockP2pChildData(u8 line) {
     s32 first;
     s32 second;
 
-    if (WBT_GetCurrentDownloadProgress(BLOCK_ID, WBT_AidbitmapToAid(gBlockP2p->mTargetMask), &first, &second) != 0) {
+    if (WBT_GetCurrentDownloadProgress(BLOCK_ID, WBT_AidbitmapToAid(gBlockP2p->mTargetMask), &first, &second)) {
         line++;
     }
     line += 2;

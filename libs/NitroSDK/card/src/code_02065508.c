@@ -23,7 +23,7 @@ void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon) {
     FinishCardRomRead();
 }
 
-void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync) {
+void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, BOOL isAsync) {
     CARDiCommon *const v1 = &gAccessState;
     RomStat *const v2 = &gCardRomStat;
     u32 v3;

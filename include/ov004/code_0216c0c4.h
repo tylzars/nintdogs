@@ -37,7 +37,7 @@ s32 HideLeadsAndCollars(void);
 void ResetAndShowLeads(void);
 struct LeadObject *GetDogLead(s32 dogIndex);
 BOOL IsFirstLeadHeld(void);
-BOOL SetLeadTouchEnabled(s32 isEnabled);
+BOOL SetLeadTouchEnabled(BOOL isEnabled);
 BOOL IsLeadTouchEnabled(void);
 struct DogObject *GetLeadDogObject(s32 dogIndex);
 struct CollarObject *CreateCollar(NNSFndHeapHandle heap, void *modelRes);

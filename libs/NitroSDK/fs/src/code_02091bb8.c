@@ -95,7 +95,7 @@ void UpdateMusicCueReaction(void) {
                 break;
         }
     }
-    if (reaction->mIsCuePending == 0) {
+    if (!reaction->mIsCuePending) {
         return;
     }
     reaction->mCueDelayTimer--;
@@ -120,7 +120,7 @@ void UpdateMusicCueReaction(void) {
             RequestAllDogsSoundAction(0x22, 1, reaction->mIsLongCue);
             break;
     }
-    reaction->mIsCuePending = 0;
+    reaction->mIsCuePending = FALSE;
 }
 
 static inline BOOL CanDogsReactToSound_inline(void) {
@@ -136,7 +136,7 @@ static inline BOOL CanDogsReactToSound_inline(void) {
 }
 
 void RequestDogSoundReaction(struct DogObject *dog) {
-    if (CanDogsReactToSound_inline() == 0) {
+    if (!CanDogsReactToSound_inline()) {
         return;
     }
     RequestDogActionIfFree(dog, 0x4b, 1);
@@ -158,19 +158,19 @@ void RaiseAllDogsStat(s32 statIndex) {
     }
 }
 
-void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, s32 setNow) {
+void RequestAllDogsSoundAction(s32 actionOffset, s32 variant, BOOL setNow) {
     void *dog;
     s16 action;
     s16 dogIndex;
 
-    if (CanDogsReactToSound_inline() == 0) {
+    if (!CanDogsReactToSound_inline()) {
         return;
     }
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL && GetDogSoundEmitter(dog)->mVolumeIndex < 5) {
             action = actionOffset + 0xcu;
-            if (setNow != 0) {
+            if (setNow) {
                 SetDogActionIfFree(dog, action, variant);
             } else {
                 RequestDogActionIfFree(dog, action, variant);

@@ -51,7 +51,7 @@ void UpdateBrushEmitter87(struct ParticleEmitter *emitter) {
 
     brush = gBrushItem;
     dog = GetDogObject(GetGroomItemWork_inline(brush)->mDogIndex);
-    if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
+    if (dog != NULL && IsHeldItemRubbingDog(dog)) {
         emitter->mFlags &= ~2;
         GetBrushTipPos(brush, &tipPos);
         tipPos.z = GetDogScale(dog);

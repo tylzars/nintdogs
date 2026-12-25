@@ -17,14 +17,14 @@ u16 gDogItemWaitDelayFrames[10] = {0xf0, 0x12c, 0x3c, 0xb4, 0x78, 0xf0, 0xf0, 0x
 BOOL SetDogBringItemState(struct DogObject *dog, struct ItemObject *item) {
     BOOL wasSet;
 
-    if (IsItemFarFromCamera(dog, item, 1) != 0) {
+    if (IsItemFarFromCamera(dog, item, TRUE)) {
         if ((dog->mOnceFlags & 0x10) != 0) {
             dog->mOnceFlags &= ~0x10;
             wasSet = TRUE;
         } else {
             wasSet = FALSE;
         }
-        if (wasSet != FALSE) {
+        if (wasSet) {
             AddDogSkill(dog, 4, 0x32);
         }
     }
@@ -58,13 +58,13 @@ BOOL ShouldDogWaitForDraggedItem(struct DogObject *dog, struct ItemObject *item,
     if (category == 0xe) {
         return FALSE;
     }
-    if (IsDogBigEnoughForItem(dog, item) == 0) {
+    if (!IsDogBigEnoughForItem(dog, item)) {
         return FALSE;
     }
     skill = GetDogSkill(dog, 0);
     fieldMode = gFieldSetup->mMode;
     isParkOrDisc = fieldMode == 0xa ? TRUE : fieldMode == 1;
-    if (isParkOrDisc == FALSE) {
+    if (!isParkOrDisc) {
         delayFrames = gDogItemWaitDelayFrames[dog->mCurrentKind];
         return stateTime >= delayFrames;
     }
@@ -80,14 +80,14 @@ BOOL TryPickDogTargetItemState(struct DogObject *dog) {
     s16 level;
 
     item = GetDogTargetItem(dog);
-    if (item && IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL && !IsItemUnavailable_inline(item)) {
         switch (GetDogItemReaction(dog, item)) {
             case 1:
             case 2:
-                if (TryStopDogRun(dog) != 0) {
+                if (TryStopDogRun(dog)) {
                     return TRUE;
                 }
-                if (ShouldDogWaitForDraggedItem(dog, item, dog->mStateCounter) != FALSE) {
+                if (ShouldDogWaitForDraggedItem(dog, item, dog->mStateCounter)) {
                     level = GetDogScoreLevel(dog, GetDogSkill(dog, 0));
                     if (level > 2) {
                         level = 2;
@@ -98,7 +98,7 @@ BOOL TryPickDogTargetItemState(struct DogObject *dog) {
                 SetDogState(dog, (s16) (GetDogScoreLevel(dog, GetDogSkill(dog, 1)) + 0x3c0));
                 return TRUE;
             case 0:
-                if (TryStopDogRun(dog) != 0) {
+                if (TryStopDogRun(dog)) {
                     return TRUE;
                 }
                 SetDogState(dog, (s16) (GetDogTargetItemLevel(dog) + 0x3cd));
@@ -187,7 +187,7 @@ static inline BOOL TryClearDogOnceFlag_inline(struct DogObject *dog, u8 flag) {
 }
 
 BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius, struct ItemObject *item) {
-    s32 isDiscJToO;
+    BOOL isDiscJToO;
     s32 value;
     s32 category;
     s32 reaction;
@@ -197,11 +197,11 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
     Vec3 pos;
     Vec3 itemPos;
 
-    if (item) {
+    if (item != NULL) {
         value = item->mStatus.mState;
         if (!(value == 0 || value == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0)) {
             reaction = GetDogItemReaction(dog, item);
-            if (IsItemFarFromCamera(dog, item, 1) != 0) {
+            if (IsItemFarFromCamera(dog, item, TRUE)) {
                 if (TryClearDogOnceFlag_inline(dog, 2)) {
                     AddDogSkill(dog, 1, 0x32);
                     AddDogSkill(dog, 0, 0x19);
@@ -231,7 +231,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                         default:
                             return FALSE;
                         case 1:
-                            if (RollDogHighCatch(dog) != 0) {
+                            if (RollDogHighCatch(dog)) {
                                 isDiscJToO = IsDiscJToOItem(item);
                                 value = GetDogBodySize(dog);
                                 value = MUL_FIXED12_ROUNDED(radius + 0x4000, value);
@@ -241,7 +241,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                                 if (TryClearDogOnceFlag_inline(dog, 4)) {
                                     AddDogSkill(dog, 2, 0x32);
                                 }
-                                if (isDiscJToO != 0) {
+                                if (isDiscJToO) {
                                     SetDogState(dog, 0x3e9);
                                 } else {
                                     SetDogState(dog, 0x3e4);
@@ -250,7 +250,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                             }
                             return FALSE;
                         case 2:
-                            if (RollDogHighCatch(dog) != 0) {
+                            if (RollDogHighCatch(dog)) {
                                 value = GetDogBodySize(dog);
                                 value = MUL_FIXED12_ROUNDED(radius + 0x9000, value);
                                 if (distanceSq >= MUL_FIXED12_ROUNDED(value, value)) {
@@ -264,7 +264,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                             }
                             return FALSE;
                         case 3:
-                            if (RollDogHighCatch(dog) != 0) {
+                            if (RollDogHighCatch(dog)) {
                                 value = GetDogBodySize(dog);
                                 value = MUL_FIXED12_ROUNDED(radius + 0x6000, value);
                                 if (distanceSq >= MUL_FIXED12_ROUNDED(value, value)) {
@@ -380,7 +380,7 @@ BOOL TryStartDogNearItemState(struct DogObject *dog, s32 distanceSq, s32 radius,
                     switch (reaction) {
                         case 2:
                             itemPos = item->mMotion.mPos;
-                            if (DoesDogPassChance(dog, 0) != 0) {
+                            if (DoesDogPassChance(dog, 0)) {
                                 switch (GetDogItemHeightLevel(dog, itemPos.y)) {
                                     case 0:
                                     default:
@@ -541,9 +541,9 @@ BOOL TryStartDogRandomItemState(struct DogObject *dog, s32 distanceSq, s32 radiu
     s32 reach;
     s32 bodySize;
 
-    if (item) {
+    if (item != NULL) {
         reaction = GetDogItemReaction(dog, item);
-        if (IsDogInCondition5(dog) != 0 || IsDogInCondition4(dog) != 0) {
+        if (IsDogInCondition5(dog) || IsDogInCondition4(dog)) {
             return FALSE;
         }
         category = item->mStatus.mCategory;
@@ -627,10 +627,10 @@ BOOL TryPickDogState982To985(struct DogObject *dog, struct ItemObject *item) {
     u16 coin2;
     u16 roll;
 
-    if (!item) {
+    if (item == NULL) {
         return FALSE;
     }
-    if (DoesDogPassChance(dog, 1) != 0) {
+    if (DoesDogPassChance(dog, 1)) {
         coin = PickRandomBelow_inline(2);
         switch (coin) {
             case 0:
@@ -721,12 +721,12 @@ static inline BOOL TryGiveUpDogCircleItem_inline(struct DogObject *dog, struct I
     if (dog->mPendingEventKind == 0x23) {
         return FALSE;
     }
-    if (item == NULL || IsItemUnavailable_inline(item) != FALSE) {
+    if (item == NULL || IsItemUnavailable_inline(item)) {
         SetDogState(dog, 0x5d);
         FinishDogTarget(dog);
         return TRUE;
     }
-    if (IsDogItemTimeUp(dog, item) == 0) {
+    if (!IsDogItemTimeUp(dog, item)) {
         return FALSE;
     }
     PickDogConditionState(dog);
@@ -746,11 +746,11 @@ static inline BOOL IsDogParkOrDiscField_inline(void) {
     s32 fieldMode;
 
     fieldMode = gFieldSetup->mMode;
-    return fieldMode == 0xa ? 1 : fieldMode == 1;
+    return fieldMode == 0xa ? TRUE : fieldMode == 1;
 }
 
 static inline BOOL RollDogBringItem_inline(s32 skill) {
-    if (IsDogParkOrDiscField_inline() == FALSE) {
+    if (!IsDogParkOrDiscField_inline()) {
         return FALSE;
     }
     if (skill < 0x3e8) {
@@ -766,10 +766,10 @@ static inline BOOL RollDogBringItem_inline(s32 skill) {
 }
 
 BOOL TryPickDogState982To984(struct DogObject *dog, struct ItemObject *item) {
-    if (!item) {
+    if (item == NULL) {
         return FALSE;
     }
-    if (DoesDogPassChance(dog, 1) != 0) {
+    if (DoesDogPassChance(dog, 1)) {
         switch (PickRandomBelow_inline(2)) {
             case 0:
                 if ((GetPassedItemScaleMask(dog, item) & 1) != 0) {
@@ -818,7 +818,7 @@ BOOL TryPickDogHeldItemState(struct DogObject *dog, struct ItemObject *item, s32
         case 1:
         case 2:
         case 3:
-            if (DoesDogPassChance(dog, 1) != 0 && (GetPassedItemScaleMask(dog, item) & 1) != 0) {
+            if (DoesDogPassChance(dog, 1) && (GetPassedItemScaleMask(dog, item) & 1) != 0) {
                 SetDogState(dog, 0x3d6);
                 return TRUE;
             }
@@ -833,7 +833,7 @@ BOOL TryPickDogHeldItemState(struct DogObject *dog, struct ItemObject *item, s32
         case 0xa:
         case 0xd:
         case 0xe:
-            if (DoesDogPassChance(dog, 1) != 0 && (GetPassedItemScaleMask(dog, item) & 2) != 0) {
+            if (DoesDogPassChance(dog, 1) && (GetPassedItemScaleMask(dog, item) & 2) != 0) {
                 SetDogState(dog, 0x3d7);
                 return TRUE;
             }
@@ -909,19 +909,19 @@ BOOL TryEndDogCatchState(struct DogObject *dog, BOOL canEnd) {
     s32 skill;
 
     if (dog->mPendingEventKind == 0x25) {
-        if (TryClearDogOnceFlag_inline2(dog, 8) != FALSE) {
+        if (TryClearDogOnceFlag_inline2(dog, 8)) {
             AddDogSkill(dog, 3, 0x19);
         }
         dog->mLookMode = 0;
         dog->mItemGripFlags = 5;
     }
     dog->mStateCounter++;
-    if (TryProcessDogPendingEvent(dog) != FALSE) {
+    if (TryProcessDogPendingEvent(dog)) {
         return TRUE;
     }
-    if (canEnd != FALSE) {
+    if (canEnd) {
         heldItem = GetDogHeldItem(dog);
-        if (heldItem) {
+        if (heldItem != NULL) {
             category = heldItem->mStatus.mCategory;
             switch (category) {
                 case 3:
@@ -934,10 +934,10 @@ BOOL TryEndDogCatchState(struct DogObject *dog, BOOL canEnd) {
                     return TRUE;
                 default:
                     skill = GetDogSkill(dog, 4);
-                    if (RollDogBringItem_inline(skill) != FALSE) {
+                    if (RollDogBringItem_inline(skill)) {
                         dog->mStateCounter = 0;
-                        if (IsItemFarFromCamera(dog, heldItem, 1) != 0) {
-                            if (TryClearDogOnceFlag_inline2(dog, 0x10) != FALSE) {
+                        if (IsItemFarFromCamera(dog, heldItem, TRUE)) {
+                            if (TryClearDogOnceFlag_inline2(dog, 0x10)) {
                                 AddDogSkill(dog, 4, 0x32);
                             }
                         }
@@ -954,7 +954,7 @@ BOOL TryEndDogCatchState(struct DogObject *dog, BOOL canEnd) {
             dog->mPendingEventKind = 0;
             return TRUE;
         }
-        if (TryPickDogTargetItemState(dog) != FALSE) {
+        if (TryPickDogTargetItemState(dog)) {
             return TRUE;
         }
         return PickDogConditionState(dog);
@@ -968,13 +968,13 @@ BOOL TryEndDogItemHold(struct DogObject *dog) {
 
     item = GetDogTargetItem(dog);
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return TRUE;
     }
-    if (TryProcessDogPendingEvent(dog) != FALSE) {
+    if (TryProcessDogPendingEvent(dog)) {
         return TRUE;
     }
-    if (item && GetDogItemReaction(dog, item) != 2) {
+    if (item != NULL && GetDogItemReaction(dog, item) != 2) {
         TryPickDogTargetItemState(dog);
         return TRUE;
     }
@@ -998,7 +998,7 @@ void UpdateDogState952(struct DogObject *dog) {
     struct ItemObject *item;
 
     item = GetItemOrNull_inline(gFieldControl->mItemIndex);
-    if (item && IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL && !IsItemUnavailable_inline(item)) {
         if (item->mStatus.mCategory == 0 && (GetBowlServings(item) == 0 || GetDogStat(dog, 3) <= 0x12c)) {
             SetDogState599(dog);
         } else if (item->mStatus.mCategory == 1 && (GetBowlServings(item) == 0 || GetDogStat(dog, 4) <= 0x96)) {
@@ -1039,10 +1039,10 @@ void UpdateDogState953(struct DogObject *dog) {
     struct ItemObject *item;
 
     item = GetDogHeldItem(dog);
-    if (item && IsDogItemUnusable953_inline(item) == FALSE) {
+    if (item != NULL && !IsDogItemUnusable953_inline(item)) {
         SetDogTarget(dog, (s16) (item->mItemIndex + 3));
-        if (IsItemFarFromCamera(dog, item, 1) != 0) {
-            if (TryClearDogBringFlag_inline(dog) != FALSE) {
+        if (IsItemFarFromCamera(dog, item, TRUE)) {
+            if (TryClearDogBringFlag_inline(dog)) {
                 AddDogSkill(dog, 4, 0x32);
             }
         }
@@ -1061,7 +1061,7 @@ void UpdateDogState954(struct DogObject *dog) {
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
     RequestEventForTouchingDogs(dog);
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -1082,7 +1082,7 @@ void UpdateDogState955(struct DogObject *dog) {
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
     RequestEventForTouchingDogs(dog);
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -1103,7 +1103,7 @@ void UpdateDogState956(struct DogObject *dog) {
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
     RequestEventForTouchingDogs(dog);
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -1124,7 +1124,7 @@ void UpdateDogState957(struct DogObject *dog) {
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
     RequestEventForTouchingDogs(dog);
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -1145,7 +1145,7 @@ void UpdateDogState958(struct DogObject *dog) {
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
     RequestEventForTouchingDogs(dog);
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -1166,7 +1166,7 @@ void UpdateDogState959(struct DogObject *dog) {
     distance = MoveDogTowardCamera(dog);
     SetDogBaseAnimByScore(dog, GetDogSkill(dog, 4));
     RequestEventForTouchingDogs(dog);
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
@@ -1199,7 +1199,7 @@ void UpdateDogPushPriority(struct DogObject *dog, struct ItemObject *item) {
     }
     noOtherChaser = TRUE;
     for (i = 0; i < 3; i++) {
-        if (i != dog->mDogIndex && (otherDog = GetDogObject(i))) {
+        if (i != dog->mDogIndex && (otherDog = GetDogObject(i)) != NULL) {
             otherState = otherDog->mState;
             isChaser = ((otherState < 0x3c0 || otherState > 0x3c6) && (u16) (s16) (otherState + 0xfffffbe3) > 1) ||
                                otherDog->mPushPriority != 2
@@ -1211,7 +1211,7 @@ void UpdateDogPushPriority(struct DogObject *dog, struct ItemObject *item) {
             }
         }
     }
-    if (noOtherChaser == FALSE) {
+    if (!noOtherChaser) {
         return;
     }
     SetDogWideCollisionPriority2(dog);
@@ -1223,20 +1223,20 @@ void UpdateDogState960To965(struct DogObject *dog) {
     s32 distanceSq;
     u16 rangeIndex;
     s32 fieldMode;
-    s32 isParkOrDisc;
+    BOOL isParkOrDisc;
     s32 isParkOrDisc2;
     Vec3 *target;
     s16 motionKind;
 
     radius = 0;
     fieldMode = gFieldSetup->mMode;
-    isParkOrDisc = fieldMode == 0xa ? 1 : fieldMode == 1;
+    isParkOrDisc = fieldMode == 0xa ? TRUE : fieldMode == 1;
     isParkOrDisc2 = isParkOrDisc != 0;
     rangeIndex = isParkOrDisc2;
     UpdateDogItemTarget(dog);
     UpdateDogLookTarget(dog);
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         UpdateDogPushPriority(dog, item);
         radius = item->mRadius;
         target = &dog->mMoveTargetPos;
@@ -1255,26 +1255,26 @@ void UpdateDogState960To965(struct DogObject *dog) {
             dog->mBaseAnimId = 0x11;
         }
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
-    if (item && GetDogItemReaction(dog, item) == 0) {
+    if (item != NULL && GetDogItemReaction(dog, item) == 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
-    if (IsDogAtMoveTarget(dog) != 0) {
+    if (IsDogAtMoveTarget(dog)) {
         SetDogState(dog, 0x3c6);
         return;
     }
     if (distanceSq < MulFixedRoundedWide_inline(radius + gDogRandomItemRange[rangeIndex], GetDogBodySize(dog)) &&
-        TryStartDogRandomItemState(dog, distanceSq, radius, item) != FALSE) {
+        TryStartDogRandomItemState(dog, distanceSq, radius, item)) {
         return;
     }
     if (distanceSq >= MulFixedRoundedWide_inline(radius + gDogNearItemRange[rangeIndex], GetDogBodySize(dog))) {
@@ -1316,7 +1316,7 @@ void UpdateDogState966(struct DogObject *dog) {
     u16 category;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         target = &dog->mMoveTargetPos;
         *target = item->mMotion.mPos;
         dog->mFaceTargetPos = *target;
@@ -1324,27 +1324,27 @@ void UpdateDogState966(struct DogObject *dog) {
     }
     UpdateDogItemTarget(dog);
     UpdateDogLookTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
-    if (item && GetDogItemReaction(dog, item) == 0) {
+    if (item != NULL && GetDogItemReaction(dog, item) == 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
-    if (IsDogNearMoveTarget(dog) != 0) {
+    if (IsDogNearMoveTarget(dog)) {
         return;
     }
-    if (item && (category = item->mStatus.mCategory) <= 1) {
+    if (item != NULL && (category = item->mStatus.mCategory) <= 1) {
         radius = item->mRadius;
         distanceSq = PredictDogItemPos(dog, item, &dog->mMoveTargetPos, &dog->mMoveTargetPos, &motionKind);
-        if (TryStartDogNearItemState(dog, distanceSq, radius, item) == FALSE) {
+        if (!TryStartDogNearItemState(dog, distanceSq, radius, item)) {
             TryPickDogTargetItemState(dog);
         }
     } else {
@@ -1383,7 +1383,7 @@ void UpdateDogState967To972(struct DogObject *dog) {
     nearGround = 0;
     UpdateDogLookTarget(dog);
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         clampedPos = dog->mPos;
         mtx00 = NNS_G3dGlb.mCameraMtx.mRows[0].x;
         cameraPos = gFieldControl->mCamera->mCamera.mPos;
@@ -1437,14 +1437,14 @@ void UpdateDogState967To972(struct DogObject *dog) {
             dog->mStep++;
         }
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     if (awayFromCamera != 0 || nearGround != 0 || dog->mStep > 8) {
@@ -1499,7 +1499,7 @@ void UpdateDogState973To976(struct DogObject *dog) {
     UpdateDogLookTarget(dog);
     SetDogBaseAnimByItem(dog);
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         itemPos = &pos;
         (*itemPos) = item->mMotion.mPos;
         frontZ = item->mMotion.mRotation.mRows[2].z;
@@ -1509,17 +1509,17 @@ void UpdateDogState973To976(struct DogObject *dog) {
         front.z = frontZ;
         UpdateDogKeepAway(dog, itemPos, &front);
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
-    if (item && GetDogItemReaction(dog, item) != 0) {
+    if (item != NULL && GetDogItemReaction(dog, item) != 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
@@ -1569,15 +1569,15 @@ void UpdateDogState977To980(struct DogObject *dog) {
         zAxis.z = 0x1000;
         UpdateDogKeepAway(dog, &origin, &zAxis);
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         SetDogPartnerIndex(dog, -1);
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         SetDogPartnerIndex(dog, -1);
         return;
     }
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         SetDogPartnerIndex(dog, -1);
         return;
     }
@@ -1608,17 +1608,17 @@ static inline void UpdateDogState987To989_inline(struct DogObject *dog) {
     if (item != NULL) {
         dog->mLookTargetPos = item->mMotion.mPos;
     }
-    if (TryStartDogAction(dog, 4, TRUE) != 0) {
+    if (TryStartDogAction(dog, 4, TRUE)) {
         return;
     }
     if (dog->mStateFrames <= 0x64) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -1654,10 +1654,10 @@ void UpdateDogState981(struct DogObject *dog) {
             case 0x17e:
                 SetDogMoveTargetToPos(dog);
                 dog->mFaceTargetPos = dog->mLookTargetPos;
-                if (IsDogAnimFrameAtMost(dog, 0xd) != 0) {
+                if (IsDogAnimFrameAtMost(dog, 0xd)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogNextAnim(dog, 0, 0x17f);
                 }
                 break;
@@ -1670,10 +1670,10 @@ void UpdateDogState981(struct DogObject *dog) {
             case 0x182:
                 SetDogMoveTargetToPos(dog);
                 dog->mFaceTargetPos = dog->mLookTargetPos;
-                if (IsDogAnimFrameAtLeast(dog, 0x14) != 0 && IsDogAnimFrameAtMost(dog, 0x28) != 0) {
+                if (IsDogAnimFrameAtLeast(dog, 0x14) && IsDogAnimFrameAtMost(dog, 0x28)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogNextAnim(dog, 0, 0x17f);
                     SetDogTurnMotion1C0DecayCD0(dog);
                 }
@@ -1681,13 +1681,13 @@ void UpdateDogState981(struct DogObject *dog) {
         }
     }
     (dog->mStateCounter)++;
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if (dog->mStateFrames > 0xc8 && PickRandomBelow_inline(0xc8) == 0) {
@@ -1713,16 +1713,16 @@ void UpdateDogState982To985(struct DogObject *dog, s32 pose, BOOL canRepick) {
 
     item = GetDogTargetItem(dog);
     (dog->mStateCounter)++;
-    if (TryStartDogAction(dog, pose, TRUE) != 0) {
+    if (TryStartDogAction(dog, pose, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
-    if (TryEndDogItemHold(dog) != FALSE) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
-    if (canRepick != FALSE && dog->mStateFrames > 0xc8 && PickRandomBelow_inline(0xc8) == 0) {
+    if (canRepick && dog->mStateFrames > 0xc8 && PickRandomBelow_inline(0xc8) == 0) {
         TryPickDogState982To984(dog, item);
         return;
     }
@@ -1759,17 +1759,17 @@ void UpdateDogState986(struct DogObject *dog) {
     if (item != NULL) {
         dog->mLookTargetPos = item->mMotion.mPos;
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
     if (dog->mStateFrames <= 0x64) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -1794,7 +1794,7 @@ static inline BOOL TryGiveUpDogItem1078_inline(struct DogObject *dog, struct Ite
     if (dog->mPendingEventKind == 0x23) {
         return FALSE;
     }
-    if (item == NULL || IsItemUnavailable_inline(item) != FALSE) {
+    if (item == NULL || IsItemUnavailable_inline(item)) {
         SetDogState(dog, 0x5d);
         FinishDogTarget(dog);
         return TRUE;
@@ -1819,8 +1819,8 @@ void UpdateDogState990(struct DogObject *dog) {
 
     item = GetDogTargetItem(dog);
     otherDog = GetDogPartnerDog(dog);
-    if (otherDog && item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (otherDog != NULL && item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             SetDogMoveTargetToPos(dog);
             GetDogMouthPos(otherDog, &dog->mFaceTargetPos);
             UpdateDogWalkToTarget(dog, 0x300);
@@ -1842,7 +1842,7 @@ void UpdateDogState990(struct DogObject *dog) {
             UpdateDogRandomAim(dog, &dog->mFaceTargetPos);
         }
     }
-    if (otherDog) {
+    if (otherDog != NULL) {
         if (PickRandomBelow_inline(0x190) == 0) {
             dog->mItemGripFlags = 1;
             otherDog->mItemGripFlags = 0;
@@ -1852,12 +1852,12 @@ void UpdateDogState990(struct DogObject *dog) {
     PlayDogSoundLoop(&dog->mSound, 0x27);
     TryStartDogAction(dog, 0, TRUE);
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         dog->mPendingEventKind = 0;
         SetDogPartnerIndex(dog, -1);
         return;
     }
-    if (!otherDog) {
+    if (otherDog == NULL) {
         PickDogConditionState(dog);
         FinishDogTarget(dog);
         dog->mPendingEventKind = 0;
@@ -1906,8 +1906,8 @@ void UpdateDogState991And992(struct DogObject *dog) {
 
     item = GetDogTargetItem(dog);
     otherDog = GetDogPartnerDog(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             SetDogMoveTargetToPos(dog);
             GetDogMouthPos(otherDog, &dog->mFaceTargetPos);
             dog->mLookTargetPos = item->mMotion.mPos;
@@ -1915,17 +1915,17 @@ void UpdateDogState991And992(struct DogObject *dog) {
         }
     }
     SetRandomDogSubAnimOrAngle(dog, TRUE);
-    if (otherDog && otherDog->mState == 0x3de) {
+    if (otherDog != NULL && otherDog->mState == 0x3de) {
         bodySize = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 5, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != FALSE) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         dog->mPendingEventKind = 0;
         SetDogPartnerIndex(dog, -1);
         return;
     }
-    if (!otherDog) {
+    if (otherDog == NULL) {
         PickDogConditionState(dog);
         FinishDogTarget(dog);
         dog->mPendingEventKind = 0;
@@ -1954,7 +1954,7 @@ void UpdateDogState991And992(struct DogObject *dog) {
             SetDogPartnerIndex(dog, -1);
             return;
         case 0:
-            if (IsDogAnimAtEnd(dog) == 0) {
+            if (!IsDogAnimAtEnd(dog)) {
                 return;
             }
             SetDogState(dog, 0x3de);
@@ -1986,7 +1986,7 @@ void UpdateDogState994(struct DogObject *dog) {
     if (dog->mMoveState == 0) {
         SetDogRunUpMotion(dog);
         walkFlags = 0x100;
-    } else if (IsDogAnimFrameAtMost(dog, 0x13) != 0) {
+    } else if (IsDogAnimFrameAtMost(dog, 0x13)) {
         SetDogDashMotion(dog);
         walkFlags = 0x112;
     } else {
@@ -1994,8 +1994,8 @@ void UpdateDogState994(struct DogObject *dog) {
         walkFlags = 0x100;
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2013,17 +2013,17 @@ void UpdateDogState995(struct DogObject *dog) {
 
     if (dog->mMoveState == 0) {
         SetDogSlowRunUpMotion(dog);
-    } else if (IsDogAnimFrameAtLeast(dog, 0x15) != 0) {
+    } else if (IsDogAnimFrameAtLeast(dog, 0x15)) {
         SetDogSlowDashMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 0x18) != 0) {
+    if (IsDogAnimFrame(dog, 0x18)) {
         bodySize = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x50);
         dog->mVelocity.y = -(dog->mGravity << 4);
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2041,17 +2041,17 @@ void UpdateDogState997(struct DogObject *dog) {
 
     if (dog->mMoveState == 0) {
         SetDogSlowRunUpMotion(dog);
-    } else if (IsDogAnimFrameAtLeast(dog, 8) != 0) {
+    } else if (IsDogAnimFrameAtLeast(dog, 8)) {
         SetDogSlowDashMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 0xa) != 0) {
+    if (IsDogAnimFrame(dog, 0xa)) {
         bodySize = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x41);
         dog->mVelocity.y = dog->mGravity * -0x11;
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2069,17 +2069,17 @@ void UpdateDogState999(struct DogObject *dog) {
 
     if (dog->mMoveState == 0) {
         SetDogSlowRunUpMotion(dog);
-    } else if (IsDogAnimFrameAtLeast(dog, 8) != 0) {
+    } else if (IsDogAnimFrameAtLeast(dog, 8)) {
         SetDogSlowDashMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 0xa) != 0) {
+    if (IsDogAnimFrame(dog, 0xa)) {
         bodySize = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x40);
         dog->mVelocity.y = -(dog->mGravity << 4);
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2097,17 +2097,17 @@ void UpdateDogState996(struct DogObject *dog) {
 
     if (dog->mMoveState == 0) {
         SetDogRunUpMotion(dog);
-    } else if (IsDogAnimFrameAtLeast(dog, 0x15) != 0) {
+    } else if (IsDogAnimFrameAtLeast(dog, 0x15)) {
         SetDogDashMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 0x18) != 0) {
+    if (IsDogAnimFrame(dog, 0x18)) {
         bodySize = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x50);
         dog->mVelocity.y = -(dog->mGravity << 4);
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2125,17 +2125,17 @@ void UpdateDogState998(struct DogObject *dog) {
 
     if (dog->mMoveState == 0) {
         SetDogRunUpMotion(dog);
-    } else if (IsDogAnimFrameAtLeast(dog, 8) != 0) {
+    } else if (IsDogAnimFrameAtLeast(dog, 8)) {
         SetDogDashMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 0xa) != 0) {
+    if (IsDogAnimFrame(dog, 0xa)) {
         bodySize = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x41);
         dog->mVelocity.y = dog->mGravity * -0x11;
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2153,17 +2153,17 @@ void UpdateDogState1000(struct DogObject *dog) {
 
     if (dog->mMoveState == 0) {
         SetDogRunUpMotion(dog);
-    } else if (IsDogAnimFrameAtLeast(dog, 8) != 0) {
+    } else if (IsDogAnimFrameAtLeast(dog, 8)) {
         SetDogDashMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 0xa) != 0) {
+    if (IsDogAnimFrame(dog, 0xa)) {
         bodySize = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x40);
         dog->mVelocity.y = -(dog->mGravity << 4);
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2181,17 +2181,17 @@ void UpdateDogState1001(struct DogObject *dog) {
 
     if (dog->mMoveState == 0) {
         SetDogRunUpMotion(dog);
-    } else if (IsDogAnimFrameAtLeast(dog, 9) != 0) {
+    } else if (IsDogAnimFrameAtLeast(dog, 9)) {
         SetDogDashMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 0xb) != 0) {
+    if (IsDogAnimFrame(dog, 0xb)) {
         bodySize = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(bodySize, -0x42);
         dog->mVelocity.y = dog->mGravity * -0x15;
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2209,15 +2209,15 @@ void UpdateDogState1002(struct DogObject *dog) {
     struct ItemObject *item;
     Vec3 *target;
 
-    walkFlags = dog->mMoveState == 0 ? 0x100 : IsDogAnimFrameAtMost(dog, 0xa) != 0 ? 0x112 : 0x100;
+    walkFlags = dog->mMoveState == 0 ? 0x100 : IsDogAnimFrameAtMost(dog, 0xa) ? 0x112 : 0x100;
     bodySize = GetDogBodySize(dog);
-    if (AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED(bodySize, 0x500)) == 0) {
+    if (!AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED(bodySize, 0x500))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityUpToFrame(dog, 0x22, MUL_FIXED12_ROUNDED(bodySize2, 0x140));
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             *target = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2233,8 +2233,8 @@ void UpdateDogState1003(struct DogObject *dog) {
     Vec3 *target;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2250,8 +2250,8 @@ void UpdateDogState1004(struct DogObject *dog) {
     Vec3 *target;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2267,8 +2267,8 @@ void UpdateDogState1005(struct DogObject *dog) {
     Vec3 *target;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2284,8 +2284,8 @@ void UpdateDogState1006(struct DogObject *dog) {
     Vec3 *target;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2301,8 +2301,8 @@ void UpdateDogState1007(struct DogObject *dog) {
     Vec3 *target;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == FALSE) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             target = &dog->mMoveTargetPos;
             (*target) = item->mMotion.mPos;
             dog->mFaceTargetPos = *target;
@@ -2318,7 +2318,7 @@ void UpdateDogState1008(struct DogObject *dog) {
     s32 waitFrames;
     Vec3 *faceTarget;
     s32 freeFrames;
-    s32 isHolderOrEvent35;
+    BOOL isHolderOrEvent35;
 
     item = GetDogTargetItem(dog);
     waitFrames = dog->mStateFrames;
@@ -2333,15 +2333,15 @@ void UpdateDogState1008(struct DogObject *dog) {
             waitFrames = freeFrames;
         }
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     isHolderOrEvent35 = dog->mDogIndex == item->mStatus.mHolderIndex || dog->mPendingEventKind == 0x23;
-    if (TryEndDogCatchState(dog, isHolderOrEvent35) != 0) {
+    if (TryEndDogCatchState(dog, isHolderOrEvent35)) {
         return;
     }
     if (waitFrames <= 0x3c - FROM_FIXED12(GetDogSkill(dog, 0) * 0xf6)) {
@@ -2359,65 +2359,65 @@ static inline BOOL TryClearDogOnceFlag1009_inline(struct DogObject *dog) {
 }
 
 void UpdateDogState1009(struct DogObject *dog) {
-    s32 isAwayFromCamera;
+    BOOL isAwayFromCamera;
     struct ItemObject *item;
-    s32 isItemLow;
-    s32 isHolderOrEvent35;
+    BOOL isItemLow;
+    BOOL isHolderOrEvent35;
     Vec3 itemDelta;
     Vec3 cameraDelta;
 
     item = GetDogTargetItem(dog);
-    isAwayFromCamera = 0;
-    isItemLow = 0;
-    if (item) {
+    isAwayFromCamera = FALSE;
+    isItemLow = FALSE;
+    if (item != NULL) {
         SetDogMoveTargetToPos(dog);
         dog->mLookTargetPos = item->mMotion.mPos;
         dog->mFaceTargetPos = gFieldControl->mCamera->mCamera.mPos;
         UpdateDogWalkToTarget(dog, 0x392);
         VEC_Subtract(&dog->mLookTargetPos, &dog->mPos, &itemDelta);
         VEC_Subtract(&dog->mFaceTargetPos, &dog->mPos, &cameraDelta);
-        if (IsFloorDotPositive(&itemDelta, &cameraDelta) == 0) {
-            isAwayFromCamera = 1;
+        if (!IsFloorDotPositive(&itemDelta, &cameraDelta)) {
+            isAwayFromCamera = TRUE;
         }
         isItemLow = dog->mLookTargetPos.y < 0x800;
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     isHolderOrEvent35 = dog->mDogIndex == item->mStatus.mHolderIndex || dog->mPendingEventKind == 0x23;
-    if (TryEndDogCatchState(dog, isHolderOrEvent35) != 0) {
+    if (TryEndDogCatchState(dog, isHolderOrEvent35)) {
         return;
     }
-    if (item && GetDogItemReaction(dog, item) == 0) {
+    if (item != NULL && GetDogItemReaction(dog, item) == 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
-    if (isAwayFromCamera != 0 || isItemLow != 0) {
+    if (isAwayFromCamera || isItemLow) {
         TryPickDogTargetItemState(dog);
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (TryClearDogOnceFlag1009_inline(dog) != 0) {
+    if (TryClearDogOnceFlag1009_inline(dog)) {
         AddDogSkill(dog, 0, 0x19);
     }
     SetDogState(dog, 0x3f2);
 }
 
 void UpdateDogState1010(struct DogObject *dog) {
-    s32 isAwayFromCamera;
+    BOOL isAwayFromCamera;
     struct ItemObject *item;
-    s32 isItemLow;
+    BOOL isItemLow;
     Vec3 *itemPosPtr;
-    s32 isTowardCamera;
+    BOOL isTowardCamera;
     s32 itemState;
     s32 deltaZ;
     s32 deltaX;
@@ -2432,7 +2432,7 @@ void UpdateDogState1010(struct DogObject *dog) {
     s32 flightFrames;
     s32 drop;
     s32 predictedY;
-    s32 isHolderOrEvent35;
+    BOOL isHolderOrEvent35;
     Vec3 cameraPos;
     Vec3 itemPos;
     Vec3 itemDelta;
@@ -2441,9 +2441,9 @@ void UpdateDogState1010(struct DogObject *dog) {
     Vec3 toJoint;
 
     item = GetDogTargetItem(dog);
-    isAwayFromCamera = 0;
-    isItemLow = 0;
-    if (item) {
+    isAwayFromCamera = FALSE;
+    isItemLow = FALSE;
+    if (item != NULL) {
         cameraPos = gFieldControl->mCamera->mCamera.mPos;
         SetDogMoveTargetToPos(dog);
         itemPosPtr = &itemPos;
@@ -2456,10 +2456,10 @@ void UpdateDogState1010(struct DogObject *dog) {
         VEC_Subtract(&itemPos, &dog->mPos, &itemDelta);
         VEC_Subtract(&cameraPos, &dog->mPos, &cameraDelta);
         isTowardCamera = IsFloorDotPositive(&itemDelta, &cameraDelta);
-        if (isTowardCamera == 0) {
-            isAwayFromCamera = 1;
+        if (!isTowardCamera) {
+            isAwayFromCamera = TRUE;
         } else {
-            isAwayFromCamera = 0;
+            isAwayFromCamera = FALSE;
         }
         itemState = item->mStatus.mState;
         if (itemState == 3) {
@@ -2496,25 +2496,25 @@ void UpdateDogState1010(struct DogObject *dog) {
         }
         UpdateDogWalkToTarget(dog, 0x392);
     }
-    if (TryStartDogAction(dog, 1, TRUE) != 0) {
+    if (TryStartDogAction(dog, 1, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     isHolderOrEvent35 = dog->mDogIndex == item->mStatus.mHolderIndex || dog->mPendingEventKind == 0x23;
-    if (TryEndDogCatchState(dog, isHolderOrEvent35) != 0) {
+    if (TryEndDogCatchState(dog, isHolderOrEvent35)) {
         return;
     }
-    if (item && GetDogItemReaction(dog, item) == 0) {
+    if (item != NULL && GetDogItemReaction(dog, item) == 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
-    if (isAwayFromCamera == 0 && isItemLow == 0) {
+    if (!isAwayFromCamera && !isItemLow) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -2525,17 +2525,17 @@ void UpdateDogState1011(struct DogObject *dog) {
     struct ItemObject *item;
     Vec3 *moveTarget;
 
-    if (IsDogAnimFrameAtLeast(dog, 0x14) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0x14)) {
         StopDogMotion(dog);
     }
-    if (IsDogAnimFrame(dog, 1) != 0) {
+    if (IsDogAnimFrame(dog, 1)) {
         size = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(size, -0x9a);
         dog->mVelocity.y = dog->mGravity * -0xb;
     }
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == 0) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             moveTarget = &dog->mMoveTargetPos;
             *moveTarget = item->mMotion.mPos;
             dog->mFaceTargetPos = *moveTarget;
@@ -2551,8 +2551,8 @@ void UpdateDogState1012(struct DogObject *dog) {
     Vec3 *moveTarget;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == 0) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             moveTarget = &dog->mMoveTargetPos;
             (*moveTarget) = item->mMotion.mPos;
             dog->mFaceTargetPos = *moveTarget;
@@ -2584,14 +2584,14 @@ void UpdateDogState1013(struct DogObject *dog) {
         dog->mLookTargetPos = dog->mMoveTargetPos;
         itemRadius = item->mRadius;
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     farRange = itemRadius + 0x10000;
@@ -2613,8 +2613,8 @@ void UpdateDogState1014(struct DogObject *dog) {
     Vec3 *moveTarget;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == 0) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             moveTarget = &dog->mMoveTargetPos;
             (*moveTarget) = item->mMotion.mPos;
             dog->mFaceTargetPos = *moveTarget;
@@ -2655,22 +2655,22 @@ void UpdateDogState1016(struct DogObject *dog) {
     Vec3 itemPos;
 
     item = GetDogTargetItem(dog);
-    if (item) {
-        if (IsItemUnavailable_inline(item) == 0) {
+    if (item != NULL) {
+        if (!IsItemUnavailable_inline(item)) {
             dog->mLookTargetPos = item->mMotion.mPos;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     itemPosPtr = &itemPos;
@@ -2687,20 +2687,20 @@ void UpdateDogState1017(struct DogObject *dog) {
     AddDogFrontVelocityFromFrame(dog, 9, MUL_FIXED12_ROUNDED(size, 0x200));
     item = GetDogTargetItem(dog);
     if (item != NULL) {
-        if (IsItemUnavailable_inline(item) == 0) {
+        if (!IsItemUnavailable_inline(item)) {
             SetDogMoveTargetToPos(dog);
             dog->mFaceTargetPos = item->mMotion.mPos;
             UpdateDogWalkToTarget(dog, 0x300);
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -2712,26 +2712,26 @@ void UpdateDogState1018(struct DogObject *dog) {
     struct ItemObject *item;
 
     frontSize = GetDogBodySize(dog);
-    if (AddDogFrontVelocityBetweenFrames(dog, 0xf, 0x1e, MUL_FIXED12_ROUNDED(frontSize, 0xb8)) == 0) {
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xf, 0x1e, MUL_FIXED12_ROUNDED(frontSize, 0xb8))) {
         backSize = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x29, 0x38, MUL_FIXED12_ROUNDED(backSize, -0xb8));
     }
     item = GetDogTargetItem(dog);
     if (item != NULL) {
-        if (IsItemUnavailable_inline(item) == 0) {
+        if (!IsItemUnavailable_inline(item)) {
             SetDogMoveTargetToPos(dog);
             dog->mFaceTargetPos = item->mMotion.mPos;
             UpdateDogWalkToTarget(dog, 0x300);
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -2745,20 +2745,20 @@ void UpdateDogState1019(struct DogObject *dog) {
     AddDogFrontVelocityBetweenFrames(dog, 5, 0x11, MUL_FIXED12_ROUNDED(size, -0x276));
     item = GetDogTargetItem(dog);
     if (item != NULL) {
-        if (IsItemUnavailable_inline(item) == 0) {
+        if (!IsItemUnavailable_inline(item)) {
             SetDogMoveTargetToPos(dog);
             dog->mFaceTargetPos = item->mMotion.mPos;
             UpdateDogWalkToTarget(dog, 0x300);
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -2772,20 +2772,20 @@ void UpdateDogState1020(struct DogObject *dog) {
     AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED(size, 0x1eb));
     item = GetDogTargetItem(dog);
     if (item != NULL) {
-        if (IsItemUnavailable_inline(item) == 0) {
+        if (!IsItemUnavailable_inline(item)) {
             SetDogMoveTargetToPos(dog);
             dog->mFaceTargetPos = item->mMotion.mPos;
             UpdateDogWalkToTarget(dog, 0x300);
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     TryPickDogTargetItemState(dog);
@@ -2799,27 +2799,27 @@ void UpdateDogState1021(struct DogObject *dog) {
     AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(size, 0x1eb));
     item = GetDogTargetItem(dog);
     if (item != NULL) {
-        if (IsItemUnavailable_inline(item) == 0) {
+        if (!IsItemUnavailable_inline(item)) {
             SetDogMoveTargetToPos(dog);
             dog->mFaceTargetPos = item->mMotion.mPos;
             UpdateDogWalkToTarget(dog, 0x300);
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     TryPickDogTargetItemState(dog);
 }
 
 // Looks at the target item, turning or walking to it, and leaves on a reaction or once near.
-void UpdateDogWatchItemState(struct DogObject *dog, s32 walks, s32 walkFlags) {
+void UpdateDogWatchItemState(struct DogObject *dog, BOOL walks, s32 walkFlags) {
     struct ItemObject *item;
     s32 distanceSquared;
     Vec3 *lookTarget;
@@ -2830,7 +2830,7 @@ void UpdateDogWatchItemState(struct DogObject *dog, s32 walks, s32 walkFlags) {
     if (item != NULL) {
         lookTarget = &dog->mLookTargetPos;
         *(lookTarget) = item->mMotion.mPos;
-        if (walks != 0) {
+        if (walks) {
             dog->mMoveTargetPos = *(lookTarget);
             SetDogFaceTargetAhead(dog);
             distanceSquared = UpdateDogWalkToTarget(dog, walkFlags);
@@ -2841,14 +2841,14 @@ void UpdateDogWatchItemState(struct DogObject *dog, s32 walks, s32 walkFlags) {
             distanceSquared = MeasureSquaredFloorDistance(lookTarget, &dog->mPos);
         }
     }
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, item) != 0) {
+    if (TrySetDogConditionState(dog, item)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, item) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, item)) {
         return;
     }
     if (item != NULL && GetDogItemReaction(dog, item) != 0) {
@@ -2951,14 +2951,14 @@ void UpdateDogState1026(struct DogObject *dog) {
         }
     }
     targetItem = GetDogTargetItem(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, targetItem) != 0) {
+    if (TrySetDogConditionState(dog, targetItem)) {
         return;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogCircleItem_inline(dog, targetItem) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, targetItem)) {
         return;
     }
     if (targetItem != NULL && GetDogItemReaction(dog, targetItem) == 0) {
@@ -2983,7 +2983,7 @@ void UpdateDogState1027(struct DogObject *dog) {
     struct ItemObject *targetItem;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         moveTarget = &dog->mMoveTargetPos;
         *moveTarget = item->mMotion.mPos;
         dog->mLookTargetPos = *moveTarget;
@@ -3012,17 +3012,17 @@ void UpdateDogState1027(struct DogObject *dog) {
         }
     }
     targetItem = GetDogTargetItem(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, targetItem) != 0) {
+    if (TrySetDogConditionState(dog, targetItem)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, targetItem) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, targetItem)) {
         return;
     }
-    if (targetItem && GetDogItemReaction(dog, targetItem) == 0) {
+    if (targetItem != NULL && GetDogItemReaction(dog, targetItem) == 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
@@ -3044,7 +3044,7 @@ void UpdateDogFollowItemState(struct DogObject *dog, s32 nearAnimId) {
     struct ItemObject *targetItem;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         dog->mMoveTargetPos = item->mMotion.mPos;
         SetDogFaceTargetAhead(dog);
         UpdateDogWalkToTarget(dog, 0x312);
@@ -3070,22 +3070,22 @@ void UpdateDogFollowItemState(struct DogObject *dog, s32 nearAnimId) {
             }
         }
     }
-    if (dog->mStep != 0 && IsDogAnimFrameAtLeast(dog, 0x32) != 0) {
+    if (dog->mStep != 0 && IsDogAnimFrameAtLeast(dog, 0x32)) {
         scale = GetDogScale(dog);
         dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(scale, 0x233c);
     }
     targetItem = GetDogTargetItem(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, targetItem) != 0) {
+    if (TrySetDogConditionState(dog, targetItem)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, targetItem) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, targetItem)) {
         return;
     }
-    if (targetItem && GetDogItemReaction(dog, targetItem) == 0) {
+    if (targetItem != NULL && GetDogItemReaction(dog, targetItem) == 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
@@ -3118,7 +3118,7 @@ void UpdateDogCircleItemState(struct DogObject *dog) {
     struct DogItemPosCopy itemPosCopy;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         itemPosCopyPtr = &itemPosCopy;
         itemPosCopyPtr->mPos = item->mMotion.mPos;
         dog->mLookTargetPos = itemPosCopyPtr->mPos;
@@ -3140,17 +3140,17 @@ void UpdateDogCircleItemState(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x392);
     }
     targetItem = GetDogTargetItem(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, targetItem) != 0) {
+    if (TrySetDogConditionState(dog, targetItem)) {
         return;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogCircleItem_inline(dog, targetItem) != 0) {
+    if (TryGiveUpDogCircleItem_inline(dog, targetItem)) {
         return;
     }
-    if (targetItem && GetDogItemReaction(dog, targetItem) == 0) {
+    if (targetItem != NULL && GetDogItemReaction(dog, targetItem) == 0) {
         TryPickDogTargetItemState(dog);
         return;
     }
@@ -3180,7 +3180,7 @@ void UpdateDogState1043(struct DogObject *dog) {
     s32 scaledFrames;
 
     MoveDogTowardCamera(dog);
-    if (TryEndDogItemHold(dog) != 0) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
     if (dog->mStateFrames < 0x50) {
@@ -3245,7 +3245,7 @@ void UpdateDogState1044(struct DogObject *dog) {
     Vec3 penPoint;
 
     if (GetDogTargetItem(dog) != NULL) {
-        if (gFieldControl->mTouchOffsetY > -0xa && IsTouchHeldNearDog_inline(dog) != 0) {
+        if (gFieldControl->mTouchOffsetY > -0xa && IsTouchHeldNearDog_inline(dog)) {
             dog->mStep = 0;
         } else {
             dog->mStep++;
@@ -3289,7 +3289,7 @@ void UpdateDogState1044(struct DogObject *dog) {
         if (dog->mStateValue > 0x28) {
             dog->mWinkKind = 4;
             dog->mSwingKind = 9;
-            if (TryClearDogOnceFlag1044_inline(dog) != 0) {
+            if (TryClearDogOnceFlag1044_inline(dog)) {
                 AddDogSkill(dog, 5, 0x19);
                 StartDogPetEffect(dog, dog->mDogIndex, 0, -1, FALSE);
             }
@@ -3306,11 +3306,11 @@ void UpdateDogState1044(struct DogObject *dog) {
     } else {
         dog->mCursorKind = 0;
     }
-    if (TryEndDogItemHold(dog) != 0) {
+    if (TryEndDogItemHold(dog)) {
         CancelFocusDogReservation(dog->mDogIndex);
         return;
     }
-    if (IsFieldDogCameraInState18() != 0) {
+    if (IsFieldDogCameraInState18()) {
         return;
     }
     ClearDogAction(dog);
@@ -3328,7 +3328,7 @@ void UpdateDogState1045(struct DogObject *dog) {
         PickDogWeightedState(dog);
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     ClearDogAction(dog);
@@ -3344,9 +3344,9 @@ static inline void ScaleDogHoldVector_inline(Vec3 *axis, s32 length, Vec3 *resul
 }
 
 // Holding states: the dog looks at the touched point while a timer runs down.
-void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
-    s32 isPastRight;
-    s32 isPastLeft;
+void UpdateDogHoldItemState(struct DogObject *dog, BOOL hops) {
+    BOOL isPastRight;
+    BOOL isPastLeft;
     Vec3 *lookTarget;
     void *lookTargetPtr;
     Vec3 *lookTargetAgain;
@@ -3368,8 +3368,8 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
     Vec3 sideAxis;
     Vec3 toLook;
 
-    isPastRight = 0;
-    isPastLeft = 0;
+    isPastRight = FALSE;
+    isPastLeft = FALSE;
     TurnDogToCamera(dog);
     lookTarget = &dog->mLookTargetPos;
     *(lookTarget) = gFieldControl->mTouchPos;
@@ -3391,13 +3391,13 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
     AddScaledVec3(0x300c, &upPart, lookTargetPtr, lookTargetPtr);
     lookTargetAgain = &dog->mLookTargetPos;
     VEC_Add(&backPart, lookTargetAgain, lookTargetAgain);
-    if (hops != 0) {
-        if (IsDogAnimFrame(dog, 7) != 0) {
+    if (hops) {
+        if (IsDogAnimFrame(dog, 7)) {
             size = GetDogBodySize(dog);
             dog->mGravity = MUL_FIXED12_ROUNDED(size, -0xf);
             dog->mVelocity.y = dog->mGravity * -9;
         }
-        if (IsDogAnimFrameAtLeast(dog, 7) != 0 && IsDogAnimFrameAtMost(dog, 0x19) != 0) {
+        if (IsDogAnimFrameAtLeast(dog, 7) && IsDogAnimFrameAtMost(dog, 0x19)) {
             pullY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
             pullZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
             pullAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -3417,9 +3417,9 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
         VEC_Subtract(&dog->mLookTargetPos, &dog->mPos, &toLook);
         sideDistance = VEC_DotProduct(&sideAxis, &toLook);
         if (sideDistance > 0x2000) {
-            isPastRight = 1;
+            isPastRight = TRUE;
         } else if (sideDistance < -0x2000) {
-            isPastLeft = 1;
+            isPastLeft = TRUE;
         }
     }
     switch (PickRandomBelow_inline(0x1e)) {
@@ -3435,10 +3435,10 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
     }
     PlayDogSoundLoop(&dog->mSound, 0x27);
     (dog->mStateCounter2)--;
-    if (TryEndDogItemHold(dog) != 0) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
-    if (IsFieldDogCameraInState18() == 0) {
+    if (!IsFieldDogCameraInState18()) {
         ClearDogAction(dog);
         RemoveDogFromFrontRow(dog);
         PickDogConditionState(dog);
@@ -3450,18 +3450,18 @@ void UpdateDogHoldItemState(struct DogObject *dog, s32 hops) {
         SetDogState(dog, 0x415);
         return;
     }
-    if (isPastRight != 0) {
+    if (isPastRight) {
         SetDogState(dog, 0x417);
         return;
     }
-    if (isPastLeft != 0) {
+    if (isPastLeft) {
         SetDogState(dog, 0x418);
         return;
     }
-    if (hops == 0) {
+    if (!hops) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x416);
@@ -3480,7 +3480,7 @@ void UpdateDogState1048(struct DogObject *dog) {
 }
 
 // The dog holds the item and looks at the pulled end; with pulls set it tugs against it.
-void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, s32 pulls, s32 changesState) {
+void UpdateDogTugItemState(struct DogObject *dog, BOOL randomSubAnim, BOOL jumps, BOOL pulls, BOOL changesState) {
     struct ItemObject *item;
     s32 slack;
     Vec3 *lookTarget;
@@ -3550,12 +3550,12 @@ void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, 
     VEC_Add(&backPart, lookTargetAgain, lookTargetAgain);
     VEC_Subtract(&endPos, &dog->mMouthPos, &toEnd);
     sideDistance = VEC_DotProduct(&rightAxis, &toEnd);
-    if (jumps != 0) {
+    if (jumps) {
         size = GetDogBodySize(dog);
         dog->mGravity = MUL_FIXED12_ROUNDED(size, -0xf);
         dog->mVelocity.y = dog->mGravity * -9;
     }
-    if (pulls != 0) {
+    if (pulls) {
         GetDogViewSpot(dog, &spot, NULL);
         spotDepth = VEC_DotProduct(&backAxis, &spot);
         backX = backAxis.x;
@@ -3588,10 +3588,10 @@ void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, 
     SetRandomDogSubAnimOrAngle(dog, randomSubAnim);
     PlayDogSoundLoop(&dog->mSound, 0x27);
     dog->mStateCounter2--;
-    if (TryEndDogItemHold(dog) != 0) {
+    if (TryEndDogItemHold(dog)) {
         return;
     }
-    if (IsFieldDogCameraInState18() == 0) {
+    if (!IsFieldDogCameraInState18()) {
         ClearDogAction(dog);
         RemoveDogFromFrontRow(dog);
         PickDogConditionState(dog);
@@ -3603,7 +3603,7 @@ void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, 
         SetDogState(dog, 0x415);
         return;
     }
-    if (changesState == 0) {
+    if (!changesState) {
         return;
     }
     switch (PickRandomBelow_inline(7)) {
@@ -3628,34 +3628,34 @@ void UpdateDogState1049(struct DogObject *dog) {
 }
 
 void UpdateDogState1050(struct DogObject *dog) {
-    UpdateDogTugItemState(dog, 1, 0, 1, IsDogAnimAtEnd(dog));
+    UpdateDogTugItemState(dog, TRUE, FALSE, TRUE, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState1051(struct DogObject *dog) {
-    s32 pulls;
-    s32 jumps;
+    BOOL pulls;
+    BOOL jumps;
 
-    pulls = IsDogAnimFrameAtLeast(dog, 7) != 0 && IsDogAnimFrameAtMost(dog, 0x19) != 0;
+    pulls = IsDogAnimFrameAtLeast(dog, 7) && IsDogAnimFrameAtMost(dog, 0x19);
     jumps = IsDogAnimFrame(dog, 7);
-    UpdateDogTugItemState(dog, 0, jumps, pulls, IsDogAnimAtEnd(dog));
+    UpdateDogTugItemState(dog, FALSE, jumps, pulls, IsDogAnimAtEnd(dog));
 }
 
 void UpdateDogState1052(struct DogObject *dog) {
-    s32 pulls;
-    s32 jumps;
+    BOOL pulls;
+    BOOL jumps;
 
-    pulls = IsDogAnimFrameAtLeast(dog, 7) != 0 && IsDogAnimFrameAtMost(dog, 0x19) != 0;
+    pulls = IsDogAnimFrameAtLeast(dog, 7) && IsDogAnimFrameAtMost(dog, 0x19);
     jumps = IsDogAnimFrame(dog, 7);
-    UpdateDogTugItemState(dog, 0, jumps, pulls, IsDogAnimAtEnd(dog));
+    UpdateDogTugItemState(dog, FALSE, jumps, pulls, IsDogAnimAtEnd(dog));
 }
 
-void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDrift) {
+void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altDrift) {
     struct ItemObject *item;
     s32 reach;
     s32 distanceSquared;
     s32 bowlRadius;
     s32 scale;
-    s32 isCycleDone;
+    BOOL isCycleDone;
     s32 itemKind;
     s32 amountTaken;
     s32 bowlKindIndex;
@@ -3674,21 +3674,21 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
             bowlRadius = GetBowlRadius(item);
             reach = MUL_FIXED12_ROUNDED(bowlRadius, 0x1200);
         }
-        if (IsDogAnimFrame(dog, eventFrames[dog->mStateValue]) != 0) {
+        if (IsDogAnimFrame(dog, eventFrames[dog->mStateValue])) {
             scale = GetDogScale(dog);
-            isCycleDone = 0;
+            isCycleDone = FALSE;
             itemKind = item->mStatus.mKind;
             amountTaken = MUL_FIXED12_ROUNDED(scale, 0x666);
             (dog->mStateValue)++;
             if (eventFrames[dog->mStateValue] == -1) {
                 dog->mStateValue = 0;
-                isCycleDone = 1;
+                isCycleDone = TRUE;
             }
             if (dog->mStateFrames > 0x14) {
                 bowlKindIndex = itemKind - 0x35;
                 switch (bowlKindIndex) {
                     case 0:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x65,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x65,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x50);
                         AddDogStat(dog, 3, -0x1e);
@@ -3696,8 +3696,8 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 2, 0x32);
                         AddDogStat(dog, 5, -0x64);
                         AddDogCondition2Level(dog, -0x3c);
-                        if (isCycleDone != 0) {
-                            if (altDrift != 0) {
+                        if (isCycleDone) {
+                            if (altDrift) {
                                 AddDogDriftStat(dog, 1, -2);
                                 AddDogDriftStat(dog, 2, 2);
                                 AddDogDriftStat(dog, 4, -2);
@@ -3713,7 +3713,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 1:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x68,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x68,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x5a);
                         AddDogStat(dog, 3, -0x1e);
@@ -3721,8 +3721,8 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 2, 0x32);
                         AddDogStat(dog, 5, -0x96);
                         AddDogCondition2Level(dog, -0x50);
-                        if (isCycleDone != 0) {
-                            if (altDrift != 0) {
+                        if (isCycleDone) {
+                            if (altDrift) {
                                 AddDogDriftStat(dog, 1, -4);
                                 AddDogDriftStat(dog, 2, 4);
                                 AddDogDriftStat(dog, 4, -4);
@@ -3738,7 +3738,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 2:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x67,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x67,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x64);
                         AddDogStat(dog, 3, -0x1e);
@@ -3746,8 +3746,8 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         AddDogStat(dog, 2, 0x32);
                         AddDogStat(dog, 5, -0xc8);
                         AddDogCondition2Level(dog, -0x64);
-                        if (isCycleDone != 0) {
-                            if (altDrift != 0) {
+                        if (isCycleDone) {
+                            if (altDrift) {
                                 AddDogDriftStat(dog, 1, -6);
                                 AddDogDriftStat(dog, 2, 6);
                             } else {
@@ -3761,15 +3761,15 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 3:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x66,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x66,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x32);
                         AddDogStat(dog, 4, -0x14);
                         AddDogStat(dog, 1, -0x32);
                         AddDogStat(dog, 5, -0x32);
                         AddDogCondition2Level(dog, -0x14);
-                        if (isCycleDone != 0) {
-                            if (altDrift != 0) {
+                        if (isCycleDone) {
+                            if (altDrift) {
                                 AddDogDriftStat(dog, 1, -1);
                                 AddDogDriftStat(dog, 2, 1);
                                 AddDogDriftStat(dog, 4, -1);
@@ -3785,15 +3785,15 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
                         }
                         break;
                     case 4:
-                        CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x69,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x69,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, 0, 0x3c);
                         AddDogStat(dog, 4, -0x14);
                         AddDogStat(dog, 1, -0x32);
                         AddDogStat(dog, 5, -0x96);
                         AddDogCondition2Level(dog, -0x28);
-                        if (isCycleDone != 0) {
-                            if (altDrift != 0) {
+                        if (isCycleDone) {
+                            if (altDrift) {
                                 AddDogDriftStat(dog, 1, -2);
                                 AddDogDriftStat(dog, 2, 2);
                             } else {
@@ -3813,11 +3813,11 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDr
         }
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != 0) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
-        if (IsTouchHeldNearDog_inline(dog) != 0) {
+        if (IsTouchHeldNearDog_inline(dog)) {
             SetDogState(dog, 0x41f);
             return;
         }
@@ -3863,10 +3863,10 @@ void UpdateDogState1055(struct DogObject *dog) {
         dog->mLookTargetPos = item->mMotion.mPos;
     }
     (dog->mStateCounter)++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != 0) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     StartDogStat3State(dog);
@@ -3888,7 +3888,7 @@ void UpdateDogTouchedAtBowlState(struct DogObject *dog) {
     Vec3 cameraPos;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         dog->mLookTargetPos = item->mMotion.mPos;
     }
     rightY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
@@ -3905,7 +3905,7 @@ void UpdateDogTouchedAtBowlState(struct DogObject *dog) {
     *cameraPosPtr = gFieldControl->mCamera->mCamera.mPos;
     AddScaledVec3(0x3000, &penPoint, cameraPosPtr, lookTarget);
     dog->mLookTargetPos.y += penPoint.y * 3 - 0x5000;
-    if (IsDotPositive(&penPoint, &rightAxis) != 0) {
+    if (IsDotPositive(&penPoint, &rightAxis)) {
         dog->mHeadTwistAngle = 0xf400;
     } else {
         dog->mHeadTwistAngle = 0xc00;
@@ -3913,13 +3913,13 @@ void UpdateDogTouchedAtBowlState(struct DogObject *dog) {
     scale = GetDogScale(dog);
     otherScale = GetDogScale(dog);
     squaredScale = MUL_FIXED12_ROUNDED(otherScale, scale);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(squaredScale, 0x1004)) == 0) {
+    if (!IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(squaredScale, 0x1004))) {
         dog->mStep++;
     } else {
         dog->mStep = 0;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != 0) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         return;
     }
     if (dog->mStep > 0x14) {
@@ -3946,7 +3946,7 @@ void UpdateDogState1058(struct DogObject *dog) {
     u16 stateRoll;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         moveTarget = &dog->mMoveTargetPos;
         (*moveTarget) = item->mMotion.mPos;
         dog->mFaceTargetPos = *moveTarget;
@@ -3979,7 +3979,7 @@ void UpdateDogState1059(struct DogObject *dog) {
     Vec3 *moveTarget;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         moveTarget = &dog->mMoveTargetPos;
         (*moveTarget) = item->mMotion.mPos;
         dog->mFaceTargetPos = *moveTarget;
@@ -3994,7 +3994,7 @@ void UpdateDogState1059(struct DogObject *dog) {
 void UpdateDogState1060(struct DogObject *dog) {
     u16 stateRoll;
 
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     stateRoll = PickRandomBelow_inline(2);
@@ -4013,7 +4013,7 @@ void UpdateDogState1060(struct DogObject *dog) {
 void UpdateDogState1061(struct DogObject *dog) {
     u16 stateRoll;
 
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     stateRoll = PickRandomBelow_inline(2);
@@ -4074,7 +4074,7 @@ void UpdateDogState1064(struct DogObject *dog) {
     }
     UpdateDogLookTarget(dog);
     (dog->mStateCounter)++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != 0) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         return;
     }
     holderIndex = item->mStatus.mHolderIndex;
@@ -4096,10 +4096,10 @@ void UpdateDogState1064(struct DogObject *dog) {
 void UpdateDogState1065(struct DogObject *dog) {
     struct ItemObject *item;
     s32 itemState;
-    s32 isUnavailable;
+    BOOL isUnavailable;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         SetDogMoveTargetToPos(dog);
         dog->mFaceTargetPos = gFieldControl->mCamera->mCamera.mPos;
         GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &dog->mMouthPos);
@@ -4116,11 +4116,11 @@ void UpdateDogState1065(struct DogObject *dog) {
     if (dog->mPendingEventKind == 0x23) {
         return;
     }
-    if (item) {
+    if (item != NULL) {
         itemState = item->mStatus.mState;
         isUnavailable =
-            itemState == 0 || itemState == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
-        if (isUnavailable == 0) {
+            itemState == 0 || itemState == 2 ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
+        if (!isUnavailable) {
             return;
         }
     }
@@ -4128,14 +4128,14 @@ void UpdateDogState1065(struct DogObject *dog) {
     FinishDogTarget(dog);
 }
 
-void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAnimId) {
+void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAnimId) {
     struct ItemObject *item;
     s32 backY;
     s32 backZ;
     Vec3 backAxis;
 
     item = GetDogTargetItem(dog);
-    if (item) {
+    if (item != NULL) {
         dog->mFaceTargetPos = gFieldControl->mCamera->mCamera.mPos;
         backY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
         backZ = NNS_G3dGlb.mCameraMtx.mRows[2].z;
@@ -4166,7 +4166,7 @@ void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAni
         dog->mPendingEventKind = 0;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != 0) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         RemoveDogFromFrontRow(dog);
         return;
     }
@@ -4175,16 +4175,16 @@ void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAni
         dog->mPendingEventKind = 0;
         return;
     }
-    if (skipsEvent33 == 0 && dog->mPendingEventKind == 0x21) {
+    if (!skipsEvent33 && dog->mPendingEventKind == 0x21) {
         ProcessDogEvent33(dog);
         dog->mPendingEventKind = 0;
         RemoveDogFromFrontRow(dog);
         return;
     }
-    if (waitAnimId != -1 && skipsEvent33 == 0) {
+    if (waitAnimId != -1 && !skipsEvent33) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     StartRandomDogState1066(dog);
@@ -4299,7 +4299,7 @@ void UpdateDogState1075(struct DogObject *dog) {
     if (dog->mPendingEventKind == 0x20) {
         dog->mPendingEventKind = 0;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x436);
@@ -4329,7 +4329,7 @@ void UpdateDogState1078(struct DogObject *dog) {
 
     item = GetDogTargetItem(dog);
     distanceSquared = 0;
-    if (item) {
+    if (item != NULL) {
         moveTarget = &dog->mMoveTargetPos;
         *moveTarget = gFieldControl->mCamera->mCamera.mPos;
         backY = NNS_G3dGlb.mCameraMtx.mRows[1].z;
@@ -4344,7 +4344,7 @@ void UpdateDogState1078(struct DogObject *dog) {
         rightAxis.y = rightY;
         rightAxis.z = rightZ;
         AddScaledVec3(-0x23000, &backAxis, moveTarget, moveTarget);
-        if (IsFloorDotPositive(&dog->mPos, &rightAxis) != 0) {
+        if (IsFloorDotPositive(&dog->mPos, &rightAxis)) {
             rightTarget = &dog->mMoveTargetPos;
             AddScaledVec3(0xf000, &rightAxis, rightTarget, rightTarget);
         } else {
@@ -4358,7 +4358,7 @@ void UpdateDogState1078(struct DogObject *dog) {
         dog->mPendingEventKind = 0;
     }
     dog->mStateCounter++;
-    if (TryGiveUpDogItem1078_inline(dog, item) != 0) {
+    if (TryGiveUpDogItem1078_inline(dog, item)) {
         return;
     }
     if (distanceSquared >= GetDogBodySize(dog) * 0xa) {
@@ -4380,7 +4380,7 @@ void UpdateDogState1079(struct DogObject *dog) {
     if (dog->mPendingEventKind == 0x22) {
         dog->mPendingEventKind = 0;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x438);
@@ -4436,11 +4436,11 @@ void UpdateDogState1080(struct DogObject *dog) {
         case 0x10f:
         case 0x110:
             dog->mPendingEventKind = 0;
-            if (IsDogAnimFrame(dog, (s16) dog->mStep) != 0) {
+            if (IsDogAnimFrame(dog, (s16) dog->mStep)) {
                 PlayDogSoundPitch(&dog->mSound, dog->mStateValue, dog->mEventValue);
                 AddDogDriftStatFrom5(dog, 2, 0x32);
             }
-            if (IsDogAnimAtEnd(dog) != 0) {
+            if (IsDogAnimAtEnd(dog)) {
                 SetDogNextAnim(dog, 0, 0x14d);
                 dog->mLookMode = 5;
                 dog->mStep = 0;
@@ -4448,7 +4448,7 @@ void UpdateDogState1080(struct DogObject *dog) {
             }
             break;
     }
-    if (dog->mStateFrames > 0xa && IsDogPatternTrickAction(dog) != 0) {
+    if (dog->mStateFrames > 0xa && IsDogPatternTrickAction(dog)) {
         variant = dog->mActionVariant;
         switch (variant) {
             case 1:
@@ -4467,17 +4467,17 @@ void UpdateDogState1080(struct DogObject *dog) {
                 if (recordPatternIndex != dog->mStateValue3) {
                     record = GetDogTrickRecord(dog, FindDogTrickSlot(dog, GetDogActionTrickId(dog), 1));
                     dog->mStateValue3 = recordPatternIndex;
-                    if (record) {
+                    if (record != NULL) {
                         StartDogTrickPatternPart(dog, recordPatternIndex, record->mCount);
                     }
                 }
                 break;
         }
     }
-    if (TryStartDogAction(dog, 1, FALSE) != 0) {
+    if (TryStartDogAction(dog, 1, FALSE)) {
         return;
     }
-    if (IsDogPatternTrickAction(dog) == 0 && SetDogSubPoseActionState(dog, 1) != 0) {
+    if (!IsDogPatternTrickAction(dog) && SetDogSubPoseActionState(dog, 1)) {
         return;
     }
     dog->mStateValue2--;
@@ -4537,7 +4537,7 @@ void UpdateDogLeadQueueState(struct DogObject *dog) {
         }
     }
     gaitLevels = gDogQueueGaitLevels.mGaitLevels;
-    if (IsDogDoingTrick(dog, 0x4e) != 0) {
+    if (IsDogDoingTrick(dog, 0x4e)) {
         dog->mStateValue = dog->mActionVariant;
         dog->mStateValue2 = 0xb4 - dog->mActionVariant * 0x1e;
         ClearDogAction(dog);
@@ -4548,7 +4548,7 @@ void UpdateDogLeadQueueState(struct DogObject *dog) {
         return;
     }
     RemoveDogFromQueue(dog->mDogIndex);
-    if (IsDogDoingTrick(dog, 0x4e) != 0) {
+    if (IsDogDoingTrick(dog, 0x4e)) {
         ClearDogAction(dog);
     }
     SetDogState599(dog);
@@ -4560,7 +4560,7 @@ void UpdateDogFollowQueueState(struct DogObject *dog) {
     struct DogGaitLevels gaitLevels;
 
     targetDog = GetDogTargetDog(dog);
-    if (targetDog) {
+    if (targetDog != NULL) {
         GetDogTailOffsetPos(targetDog, &dog->mMoveTargetPos);
         GetDogFrontAxis(targetDog, &frontAxis);
         AddScaledVec3(-(GetDogScale(targetDog) << 2), &frontAxis, &dog->mMoveTargetPos, &dog->mMoveTargetPos);
@@ -4568,17 +4568,17 @@ void UpdateDogFollowQueueState(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x102);
     }
     gaitLevels = gDogQueueGaitLevels.mGaitLevels;
-    if (IsDogDoingTrick(dog, 0x4e) != 0) {
+    if (IsDogDoingTrick(dog, 0x4e)) {
         dog->mStateValue = dog->mActionVariant;
         dog->mStateValue2 = 0xb4 - dog->mActionVariant * 0x1e;
         ClearDogAction(dog);
     }
     SetDogBaseAnimByLevel(dog, gaitLevels.mLevels[dog->mStateValue]);
-    if (targetDog && IsDogStillQueued_inline(targetDog) != 0) {
+    if (targetDog != NULL && IsDogStillQueued_inline(targetDog)) {
         return;
     }
     RemoveDogFromQueue(dog->mDogIndex);
-    if (IsDogDoingTrick(dog, 0x4e) != 0) {
+    if (IsDogDoingTrick(dog, 0x4e)) {
         ClearDogAction(dog);
     }
     SetDogState599(dog);

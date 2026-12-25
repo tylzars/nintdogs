@@ -7,7 +7,7 @@
 BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange) {
     s32 conditionKind;
 
-    if (!otherDog) {
+    if (otherDog == NULL) {
         return FALSE;
     }
     conditionKind = dog->mConditionKind;
@@ -32,7 +32,7 @@ BOOL PickDogEvent7State(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 1) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     roll = PickRandomBelow_inline(2);
@@ -53,7 +53,7 @@ static inline BOOL PickEvent8State636Or637(struct DogObject *dog, struct DogObje
     u16 roll;
 
     otherIndex = GetDogIndex(otherDog);
-    if (IsDogChasing_inline(dog, otherIndex) != 0) {
+    if (IsDogChasing_inline(dog, otherIndex)) {
         SetDogState(dog, 0x27c);
         return TRUE;
     }
@@ -82,13 +82,13 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
     s32 secondReaction;
 
     target = GetDogTargetDog(dog);
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     if (GetDogAnimSubPose(dog) >= 0xd) {
         return FALSE;
     }
-    if (IsDogKindReplaced(dog) != 0) {
+    if (IsDogKindReplaced(dog)) {
         return PickEvent8State636Or637(dog, target);
     } else {
         reaction = PickDogReaction(dog, target);
@@ -145,7 +145,7 @@ BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog
                     if ((GetDogPairActionMask() & 2) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target642) {
+                    if (target642 == NULL) {
                         return FALSE;
                     }
                     SetDogState(dog, 0x282);
@@ -155,7 +155,7 @@ BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog
                     if ((GetDogPairActionMask() & 4) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target649) {
+                    if (target649 == NULL) {
                         return FALSE;
                     }
                     SetDogState(dog, 0x289);
@@ -165,7 +165,7 @@ BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog
                     if ((GetDogPairActionMask() & 8) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target655) {
+                    if (target655 == NULL) {
                         return FALSE;
                     }
                     SetDogState(dog, 0x28f);
@@ -175,7 +175,7 @@ BOOL PickDogState632To633At180(struct DogObject *dog, struct DogObject *otherDog
                     if ((GetDogPairActionMask() & 0x10) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target661) {
+                    if (target661 == NULL) {
                         return FALSE;
                     }
                     dog->mEventValue = PickDogReaction(dog, target661);

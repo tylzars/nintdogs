@@ -154,7 +154,7 @@ struct OamBuffer *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries) {
     vu32 fill;
 
     buffer = HeapAlloc(heap, sizeof(struct OamBuffer));
-    if (buffer) {
+    if (buffer != NULL) {
         buffer->mMaxEntries = maxEntries;
         buffer->mEntryCount = 0;
         buffer->mEntries = HeapAlloc(heap, (maxEntries << 3));
@@ -273,7 +273,7 @@ struct DebugMonitor *CreateDebugMonitor(void *heap, struct DebugMonitorParams *p
     struct DebugMonitor *monitor;
     struct DebugMonitorParams defaultParams;
 
-    if (!params) {
+    if (params == NULL) {
         params = &defaultParams;
         defaultParams.mGroupId = 0;
         defaultParams.mUnk_02 = 0;
@@ -389,7 +389,7 @@ BOOL SetDebugMonitorCallback(u32 index, void (*callback)()) {
     stored = FALSE;
     monitor = gDebugMonitor;
     callbacks = monitor->mCallbacks;
-    if (callbacks && index < monitor->mCallbackCount) {
+    if (callbacks != NULL && index < monitor->mCallbackCount) {
         callbacks[index] = (s32) callback;
         stored = TRUE;
     }

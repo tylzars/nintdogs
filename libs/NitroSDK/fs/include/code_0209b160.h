@@ -5,7 +5,7 @@
 struct KennelTopScene {
     /* 0000 */ s32 mFadeFrames;
     /* 0004 */ s32 mStateFrames;
-    /* 0008 */ s32 mShowsIntro;
+    /* 0008 */ BOOL mShowsIntro;
     /* 000c */ s32 mState;
     /* 0010 */ s32 mChoice;
     /* 0014 */ u8 pad_0014[0x1c04];
@@ -16,7 +16,7 @@ struct KennelTopScene {
 };
 
 extern struct SceneHandlers gKennelTopSceneHandlers;
-extern s32 gKennelIntroShown;
+extern BOOL gKennelIntroShown;
 
 void InitKennelTopScene(void);
 void NopUpdateKennelTopScene(void);

@@ -70,8 +70,8 @@ static inline void SetJoyTestError(u16 error, u16 api) {
 }
 
 static inline void SetJoyTestResetPending(void) {
-    if (gJoyTestWireless->mResetPending == 0) {
-        gJoyTestWireless->mResetPending = 1;
+    if (!gJoyTestWireless->mResetPending) {
+        gJoyTestWireless->mResetPending = TRUE;
     }
 }
 

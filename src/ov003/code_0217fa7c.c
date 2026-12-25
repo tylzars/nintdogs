@@ -10,7 +10,7 @@ void UpdateDogState563(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = GetDogBodySize(dog);
-    if (AddDogFrontVelocityUpToFrame(dog, 0x17, -MUL_FIXED12_ROUNDED(moveScale, -0xf9)) == 0) {
+    if (!AddDogFrontVelocityUpToFrame(dog, 0x17, -MUL_FIXED12_ROUNDED(moveScale, -0xf9))) {
         moveScale = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(moveScale, 0x4a));
     }

@@ -150,7 +150,7 @@ s32 RunCompeTextScreen(void) {
             DrawTaggedTextProportional(drawRecord, gFont, gCompeTextScreen->mTextChars, specX, specY, 1, 1,
                                        GetMessageTextById(gMessageFiles->mMessages[9], 0x27d8, 0), 1, 0);
         }
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

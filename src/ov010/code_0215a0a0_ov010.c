@@ -13,15 +13,15 @@ void UploadSlotGraph(void) {
 }
 
 s32 RunSlotGraphScreen(void) {
-    s32 running;
+    BOOL running;
 
     running = TRUE;
     InitSlotGraphScreen();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         UpdateSlotGraphScreen();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

@@ -28,18 +28,18 @@ static inline BOOL GetAgilitySeesawPath(struct MapToolEntry *obstacle, struct Ma
 
 // Dog state: walking the seesaw, led by the pen.
 void UpdateDogState1260(struct DogObject *dog) {
-    s32 reachedPoint;
-    s32 isTooTired;
-    s32 isTouchAlongBoard;
-    s32 isTouchAcross;
-    s32 isTouched;
+    BOOL reachedPoint;
+    BOOL isTooTired;
+    BOOL isTouchAlongBoard;
+    BOOL isTouchAcross;
+    BOOL isTouched;
     s32 seesawIndex;
     MtxFx43 *boardMtx;
     struct MapToolEntry *obstacle;
     struct MapToolEntry *placement;
     s32 stamina;
     s16 i;
-    s32 hasPath;
+    BOOL hasPath;
     struct MapToolPath *path;
     Vec3 *pointPos;
     s32 rowIndex;
@@ -65,11 +65,11 @@ void UpdateDogState1260(struct DogObject *dog) {
     Vec3 pointOffset;
     Vec3 boardSide;
 
-    isTooTired = 0;
-    isTouchAlongBoard = 0;
-    isTouchAcross = 0;
-    reachedPoint = 0;
-    isTouched = 0;
+    isTooTired = FALSE;
+    isTouchAlongBoard = FALSE;
+    isTouchAcross = FALSE;
+    reachedPoint = FALSE;
+    isTouched = FALSE;
     seesawIndex = 0;
     boardMtx = NULL;
     stamina = GetDogAgilitySkill(dog, 2);
@@ -96,10 +96,10 @@ void UpdateDogState1260(struct DogObject *dog) {
                             if (dog->mStateValue > 0x3e8 - stamina && dog->mStateValue < 0x4b0 - stamina) {
                                 dog->mStateValue = 0x4b0 - stamina;
                             }
-                            if (IsFloorDotPositive(&boardAxis, &toTouch) != 0) {
-                                isTouchAlongBoard = 1;
+                            if (IsFloorDotPositive(&boardAxis, &toTouch)) {
+                                isTouchAlongBoard = TRUE;
                             } else {
-                                isTouchAcross = 1;
+                                isTouchAcross = TRUE;
                             }
                         }
                     }
@@ -126,7 +126,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                         raised = *pointPos;
                         raised.y += 0xa000;
                         CollideWithOrientedBox(pointPos, &raised, 0x2000, offset, boardMtx, seesawRow->mScale.y,
-                                               seesawRow->mScale.x, seesawRow->mScale.z, 1);
+                                               seesawRow->mScale.x, seesawRow->mScale.z, TRUE);
                         VEC_Add(pointPos, offset, &target);
                         if (pointIndex == dog->mStep) {
                             dog->mMoveTargetPos = target;
@@ -143,10 +143,10 @@ void UpdateDogState1260(struct DogObject *dog) {
         dog->mFaceTargetPos.x = FX_SinCosTable_[placement->mRotY >> 4 << 1] * 0xa + dog->mPos.x;
         dog->mFaceTargetPos.y = dog->mPos.y;
         dog->mFaceTargetPos.z = FX_SinCosTable_[(placement->mRotY >> 4 << 1) + 1] * 0xa + dog->mPos.z;
-        if (isTouchAlongBoard == 0 && isTouchAcross == 0) {
+        if (!isTouchAlongBoard && !isTouchAcross) {
             dog->mStateValue -= 0x14;
             if (dog->mStep > 1 && dog->mStateValue3 == 0 && (gFieldControl->mTouch.mFlags & 1) != 0) {
-                isTouched = 1;
+                isTouched = TRUE;
             }
         }
         if (dog->mStateValue < 0) {
@@ -164,12 +164,12 @@ void UpdateDogState1260(struct DogObject *dog) {
             case 0:
                 dogSize = GetDogBodySize(dog);
                 distance = AccelerateDogToTarget(dog, 0x100, pace);
-                reachedPoint = distance < MUL_FIXED12_ROUNDED(dogSize, 0x4000) ? 1 : 0;
+                reachedPoint = distance < MUL_FIXED12_ROUNDED(dogSize, 0x4000) ? TRUE : FALSE;
                 if (stamina < 0x3e8) {
                     dog->mLookMode = 5;
                     dog->mSwingKind = 6;
                 }
-                if (isTouched != 0) {
+                if (isTouched) {
                     switch (pace) {
                         case 0:
                             SetDogNextAnim(dog, 0, 0x11);
@@ -197,12 +197,12 @@ void UpdateDogState1260(struct DogObject *dog) {
                             break;
                     }
                     dog->mStateValue2 = 4;
-                } else if (isTouchAcross != 0) {
+                } else if (isTouchAcross) {
                     SetDogNextAnim(dog, 0, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mStateValue2 = 3;
-                } else if (isTooTired != 0) {
+                } else if (isTooTired) {
                     SetDogNextAnim(dog, 0, 0x162);
                     SetDogNextAnim(dog, 3, GetDogBreedEarAnimId(dog));
                     SetDogTurnMotion(dog);
@@ -215,7 +215,7 @@ void UpdateDogState1260(struct DogObject *dog) {
             case 1:
             case 2:
             case 3:
-                if (isTouched != 0) {
+                if (isTouched) {
                     switch (pace) {
                         case 0:
                             SetDogNextAnim(dog, 0, 0x11);
@@ -243,7 +243,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             break;
                     }
                     dog->mStateValue2 = 4;
-                } else if (isTouchAcross == 0 && (dog->mStateValue2 = step - 1) == 0) {
+                } else if (!isTouchAcross && (dog->mStateValue2 = step - 1) == 0) {
                     SetDogNextAnim(dog, 0, 0x11);
                     SetDogWalkMotion(dog);
                     dog->mLookMode = 0;
@@ -253,12 +253,12 @@ void UpdateDogState1260(struct DogObject *dog) {
                 dog->mMoveTargetPos = gDogManager->mTouchPos;
                 SetDogFaceTargetAhead(dog);
                 UpdateDogWalkToTarget(dog, 0x310);
-                if (isTouchAcross != 0) {
+                if (isTouchAcross) {
                     SetDogNextAnim(dog, 0, 0);
                     SetDogTurnMotion(dog);
                     dog->mLookMode = 3;
                     dog->mStateValue2 = 3;
-                } else if (isTouchAlongBoard != 0) {
+                } else if (isTouchAlongBoard) {
                     SetDogNextAnim(dog, 0, 0x11);
                     SetDogWalkMotion(dog);
                     dog->mLookMode = 0;
@@ -279,7 +279,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                         break;
                 }
                 UpdateDogWalkToTarget(dog, 0x100);
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     pick = PickRandomBelow_inline(8);
                     switch (pick) {
                         case 0:
@@ -316,7 +316,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                             break;
                     }
                 }
-                if (isTouched != 0) {
+                if (isTouched) {
                     switch (pace) {
                         case 0:
                             SetDogNextAnim(dog, 0, 0x11);
@@ -345,7 +345,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                     }
                     SetDogNextAnim(dog, 3, 0);
                     dog->mStateValue2 = 4;
-                } else if (isTooTired == 0) {
+                } else if (!isTooTired) {
                     SetDogNextAnim(dog, 0, 0x11);
                     SetDogNextAnim(dog, 3, 0);
                     SetDogWalkMotion(dog);
@@ -354,7 +354,7 @@ void UpdateDogState1260(struct DogObject *dog) {
                 }
                 break;
             case 6:
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogNextAnim(dog, 0, 0x14);
                     SetDogRunDMotion(dog);
                     dog->mLookMode = 0;
@@ -378,13 +378,13 @@ void UpdateDogState1260(struct DogObject *dog) {
                 UpdateDogWalkToTarget(dog, 0x310);
                 break;
         }
-        if (reachedPoint != 0) {
+        if (reachedPoint) {
             (dog->mStep)++;
             AddDogAgilitySkill(dog, 2, 0x1e);
         }
     }
     ClearDogAction(dog);
-    if (dog->mStateValue3 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mKindIndex) != 0) {
+    if (dog->mStateValue3 == 0 && IsAgilitySeesawTippedOver((s16) obstacle->mKindIndex)) {
         dog->mStateValue3 = 1;
         AddDogAgilitySkill(dog, 2, 0x1e);
         if (stamina < PickRandomBelow_inline(0x7d0)) {
@@ -394,10 +394,10 @@ void UpdateDogState1260(struct DogObject *dog) {
             dog->mStateValue2 = 6;
         }
     }
-    if (IsDogOnSeesaw(dog, seesawIndex) != 0) {
+    if (IsDogOnSeesaw(dog, seesawIndex)) {
         return;
     }
-    if (IsDogOnFloor(dog) == 0) {
+    if (!IsDogOnFloor(dog)) {
         return;
     }
     if (dog->mStep <= 1) {

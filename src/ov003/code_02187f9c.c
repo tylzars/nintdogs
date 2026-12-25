@@ -218,15 +218,15 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
             VEC_Subtract(&secondTouchOffset, &dog->mChestOffsetPos, &secondTouchOffset);
             VEC_Subtract(&dog->mChestOffsetPos, &dog->mWaistPos, &lookOffset);
             lookOffset.y += 0x400;
-            if ((mirrored != 0 ? -VEC_DotProduct(&secondTouchOffset, &secondRight)
-                               : VEC_DotProduct(&secondTouchOffset, &secondRight)) > 0) {
+            if ((mirrored ? -VEC_DotProduct(&secondTouchOffset, &secondRight)
+                          : VEC_DotProduct(&secondTouchOffset, &secondRight)) > 0) {
                 AddScaledVec3(0x2000, &lookOffset, &secondTouchOffset, &lookOffset);
             }
             AddScaledVec3(0x14000, &lookOffset, &secondCameraPos, &dog->mLookTargetPos);
             if (VEC_DotProduct(&secondTouchOffset, &secondUp) > 0) {
-                dog->mHeadTwistAngle = mirrored != 0 ? 0x5000 : -0x5000;
+                dog->mHeadTwistAngle = mirrored ? 0x5000 : -0x5000;
             } else {
-                dog->mHeadTwistAngle = mirrored != 0 ? 0x4000 : -0x4000;
+                dog->mHeadTwistAngle = mirrored ? 0x4000 : -0x4000;
             }
             break;
         case 7:
@@ -244,17 +244,17 @@ void UpdateDogTouchPoint1State(struct DogObject *dog, s32 pose, s32 checkMask) {
                            NNS_G3dGlb.mCameraMtx.mRows[2].z);
             GetTouchPointFacingCamera(gDogFieldControl, &thirdTouchOffset, &dog->mNeckPos);
             VEC_Subtract(&thirdTouchOffset, &dog->mNeckPos, &thirdTouchOffset);
-            AddScaledVec3(mirrored != 0 ? -0x4000 : 0x4000, &thirdRight, &dog->mChestOffsetPos, &dog->mLookTargetPos);
+            AddScaledVec3(mirrored ? -0x4000 : 0x4000, &thirdRight, &dog->mChestOffsetPos, &dog->mLookTargetPos);
             AddScaledVec3(-0x800, &thirdUp, &dog->mLookTargetPos, &dog->mLookTargetPos);
-            amount = mirrored != 0 ? -(VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3)
-                                   : VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3;
+            amount = mirrored ? -(VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3)
+                              : VEC_DotProduct(&thirdTouchOffset, &thirdRight) >> 3;
             AddScaledVec3((0x12c - amount) * 0x29, &thirdDepth, &dog->mLookTargetPos, &dog->mLookTargetPos);
             if (VEC_DotProduct(&thirdTouchOffset, &thirdUp) > 0) {
                 amount = (s16) dog->mHeadTwistAngle;
                 dog->mHeadTwistAngle = amount + FROM_FIXED12(dog->mLookBlend * -amount);
             } else {
                 amount = (s16) dog->mHeadTwistAngle;
-                goalAngle = mirrored != 0 ? -0x1800 : 0x1800;
+                goalAngle = mirrored ? -0x1800 : 0x1800;
                 dog->mHeadTwistAngle = amount + FROM_FIXED12(dog->mLookBlend * (goalAngle - amount));
             }
             break;

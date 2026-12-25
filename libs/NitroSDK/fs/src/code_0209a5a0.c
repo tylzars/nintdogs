@@ -44,7 +44,7 @@ s32 GetShopPrice(struct ItemEntry *item, s32 shopKind) {
                     break;
                 }
             }
-            price = hasSeveral != 0 ? 0 : item->mPrice;
+            price = hasSeveral ? 0 : item->mPrice;
             break;
         default:
             price = item->mPrice;
@@ -153,7 +153,7 @@ s32 CollectShopItems(struct ItemEntry *out, s32 outSize, s32 shopBits) {
                 isListed = TRUE;
             }
         }
-        if (isListed != 0) {
+        if (isListed) {
             *dest = *item;
             dest++;
             count++;

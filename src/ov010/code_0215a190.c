@@ -39,15 +39,15 @@ static inline void DrawSlotGraphUpperCurve(u16 *values, s32 start, s32 count, s3
                 for (; step < length; step += 0x1000) {
                     drawX += delta.x;
                     drawY += delta.y;
-                    DrawSlotGraphPen(FROM_FIXED12(drawX), FROM_FIXED12(drawY), 0, delta.x > 0 ? 0 : 1,
-                                     delta.y > 0 ? 0 : 1);
+                    DrawSlotGraphPen(FROM_FIXED12(drawX), FROM_FIXED12(drawY), 0, delta.x > 0 ? FALSE : TRUE,
+                                     delta.y > 0 ? FALSE : TRUE);
                 }
             } else if (length != 0) {
-                DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
+                DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? FALSE : TRUE, delta.y > 0 ? FALSE : TRUE);
             }
         } else {
-            DrawSlotGraphPen(pointX, pointY, 0, 1, 1);
-            DrawSlotGraphPen(pointX, pointY, 0, 0, 0);
+            DrawSlotGraphPen(pointX, pointY, 0, TRUE, TRUE);
+            DrawSlotGraphPen(pointX, pointY, 0, FALSE, FALSE);
         }
         prevX = pointX;
         prevY = pointY;
@@ -85,15 +85,15 @@ static inline void DrawSlotGraphLowerCurve(u16 *values, s32 start, s32 count, s3
                 for (; step < length; step += 0x1000) {
                     drawX += delta.x;
                     drawY += delta.y;
-                    DrawSlotGraphPen(FROM_FIXED12(drawX), FROM_FIXED12(drawY), 0, delta.x > 0 ? 0 : 1,
-                                     delta.y > 0 ? 0 : 1);
+                    DrawSlotGraphPen(FROM_FIXED12(drawX), FROM_FIXED12(drawY), 0, delta.x > 0 ? FALSE : TRUE,
+                                     delta.y > 0 ? FALSE : TRUE);
                 }
             } else if (length != 0) {
-                DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? 0 : 1, delta.y > 0 ? 0 : 1);
+                DrawSlotGraphPen(pointX, pointY, 0, delta.x > 0 ? FALSE : TRUE, delta.y > 0 ? FALSE : TRUE);
             }
         } else {
-            DrawSlotGraphPen(pointX, pointY, 0, 1, 1);
-            DrawSlotGraphPen(pointX, pointY, 0, 0, 0);
+            DrawSlotGraphPen(pointX, pointY, 0, TRUE, TRUE);
+            DrawSlotGraphPen(pointX, pointY, 0, FALSE, FALSE);
         }
         prevX = pointX;
         prevY = pointY;
@@ -135,7 +135,7 @@ void UpdateSlotGraphScreen(void) {
             }
         }
         if (gSlotGraphView->mMicMode == 2) {
-            i = gMicRecognizer != 0 ? gMicRecognizer->mLastResult : -1;
+            i = gMicRecognizer != NULL ? gMicRecognizer->mLastResult : -1;
             if (i >= 0 && i < 20) {
                 gSlotGraphView->mSelectedSlot = i;
             }
@@ -171,7 +171,7 @@ void UpdateSlotGraphScreen(void) {
     }
     if ((u16) (gKeyState.mPressed & 0x800) != 0) {
         gSlotGraphView->mCurrentShift = 0;
-        if ((u16) (gKeyState.mDown & 0x200) != 0 && EraseFirstDogVoiceEntry(gSlotGraphView->mSelectedSlot) != 0) {
+        if ((u16) (gKeyState.mDown & 0x200) != 0 && EraseFirstDogVoiceEntry(gSlotGraphView->mSelectedSlot)) {
             gSlotGraphView->mVariant = 0;
             gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
                 GetEntryUpperEnvelope(gSlotGraphView->mSelectedSlot, 0);
@@ -197,7 +197,7 @@ void UpdateSlotGraphScreen(void) {
     gSlotGraphView->mUnk_04 = 0x5f;
     gSlotGraphView->mColor = 3;
     for (i = 0; i < 256; i++) {
-        DrawSlotGraphPen(i, 0x5f, 0, 0, 0);
+        DrawSlotGraphPen(i, 0x5f, 0, FALSE, FALSE);
     }
     gSlotGraphView->mColor = 2;
     if (gSlotGraphView->mShowSlotCurves) {

@@ -15,12 +15,12 @@ BOOL UpdateDogPoseState(struct DogObject *dog, s32 pose, s32 pressMask, BOOL isD
     } else {
         dog->mCursorKind = FALSE;
     }
-    isTouchState = SetDogTouchActionState(dog, pose) != 0 ? TRUE : TryStartDogTouchState(dog, pose, pressMask, 0) != 0;
-    if (isTouchState != 0) {
+    isTouchState = SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, pressMask, 0) != 0;
+    if (isTouchState) {
         return TRUE;
     }
-    if (isDone != 0) {
-        if (IsMode11Settle4Dog(dog) != 0) {
+    if (isDone) {
+        if (IsMode11Settle4Dog(dog)) {
             SetDogState(dog, (s16) (pose + 0xec));
             return TRUE;
         }

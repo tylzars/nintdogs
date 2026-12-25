@@ -112,7 +112,7 @@ void EnterDogState949(struct DogObject *dog) {
     itemState = item->mStatus.mState;
     isUnavailable =
         (itemState == 0 || itemState == 2) ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
-    if (isUnavailable != 0) {
+    if (isUnavailable) {
         return;
     }
     touchPtr = &touchPos;

@@ -48,17 +48,17 @@ static inline struct BrushItemWork *GetGroomItemWork_inline(struct ItemObject *i
     return item->mWork;
 }
 
-static inline s32 IsState1130ItemCategory8(s32 itemIndex) {
+static inline BOOL IsState1130ItemCategory8(s32 itemIndex) {
     struct ItemObject *item;
 
     item = GetItemOrNull_inline2(itemIndex);
-    if (item != 0 && item->mStatus.mCategory == 8) {
-        return 1;
+    if (item != NULL && item->mStatus.mCategory == 8) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsNearState1130Line(struct DogObject *dog, void *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
+static inline BOOL IsNearState1130Line(struct DogObject *dog, void *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
     s32 sizeA;
     s32 sizeB;
 
@@ -68,7 +68,7 @@ static inline s32 IsNearState1130Line(struct DogObject *dog, void *point, Vec3 *
            MulFixedRoundedWide_inline(MUL_FIXED12_ROUNDED_S64(sizeB, sizeA), factor);
 }
 
-static inline s32 GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
+static inline BOOL GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
     struct FieldControl *touchInput;
     struct ItemObject *item;
     Vec3 cameraFront;
@@ -77,15 +77,15 @@ static inline s32 GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
 
     touchInput = gFieldControl;
     itemIndex = touchInput->mItemIndex;
-    if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mTouch.mFlags & 1) != 0) {
+    if (IsState1130ItemCategory8(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
         item = GetItemOrNull_inline2(itemIndex);
-        if (item != 0 && GetBrushTipPos(item, itemPos) != 0) {
+        if (item != NULL && GetBrushTipPos(item, itemPos)) {
             cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
             cameraFront.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
             cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
             VEC_Add(itemPos, &cameraFront, linePoint);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

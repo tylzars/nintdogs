@@ -125,7 +125,7 @@ void func_ov006_02163980(struct DogObject *a0) {
     a0->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(a0);
     v1 = GetDogTargetGroup9Entry(a0);
-    if (v1 && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex))) {
+    if (v1 != NULL && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex)) != NULL) {
         a0->mMoveTargetPos = v2->mPos;
         v3 = a0->mMoveTargetPos.x;
         a0->mMoveTargetPos.x = v3 + (v3 - a0->mPos.x) * 0xa;
@@ -145,7 +145,7 @@ void func_ov006_021638d8(struct DogObject *a0) {
     a0->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(a0);
     v1 = GetDogTargetGroup9Entry(a0);
-    if (v1 && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex))) {
+    if (v1 != NULL && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex)) != NULL) {
         a0->mMoveTargetPos = v2->mPos;
         v3 = a0->mMoveTargetPos.x;
         a0->mMoveTargetPos.x = v3 + (v3 - a0->mPos.x) * 0xa;
@@ -165,7 +165,7 @@ void func_ov006_02163830(struct DogObject *a0) {
     a0->mIsDecayForced = TRUE;
     SetDogWideCollisionPriority1(a0);
     v1 = GetDogTargetGroup9Entry(a0);
-    if (v1 && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex))) {
+    if (v1 != NULL && (v2 = GetMapToolEntry(v1->mKind, (s16) v1->mKindIndex)) != NULL) {
         a0->mMoveTargetPos = v2->mPos;
         v3 = a0->mMoveTargetPos.x;
         a0->mMoveTargetPos.x = v3 + (v3 - a0->mPos.x) * 0xa;

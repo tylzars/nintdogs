@@ -51,7 +51,7 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     obstacle->mPlacement = placement;
     obstacle->mWork = HeapAlloc(heap, 0x30);
     hurdle = obstacle->mWork;
-    if (!hurdle) {
+    if (hurdle == NULL) {
         return;
     }
     snprintf(path, 0x40, "%s:Ag_Hurdle_a.nsbmd", gAgilityHurdleAPrefix);
@@ -217,7 +217,7 @@ void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle) {
     VEC_Add(&hurdle->mHurdle->mPos, &hurdle->mBarOffset, &hurdle->mBar->mPos);
 }
 
-s32 IsAgilityHurdleAKnockedDown(s32 index) {
+BOOL IsAgilityHurdleAKnockedDown(s32 index) {
     struct AgilityHurdleA *hurdle;
 
     GetMapToolEntry(AGILITY_KIND_HURDLE_A, index);
@@ -279,7 +279,7 @@ s32 GetAgilityTimeLimit(void) {
 
     limits = GetMapToolEntry(0x11, 0);
     dog = GetDogObject(gDogManager->mOwnDogIndex);
-    if (limits && dog != NULL) {
+    if (limits != NULL && dog != NULL) {
         dogClass = GetDogSizeClass(dog);
         switch (dogClass) {
             case 0:
@@ -297,7 +297,7 @@ void PlaceAgilityTouchEmitter(struct ParticleEmitter *emitter) {
     struct DogManager *dogManager;
     Vec3 *touchPos;
 
-    if (!emitter) {
+    if (emitter == NULL) {
         return;
     }
     dogManager = gDogManager;

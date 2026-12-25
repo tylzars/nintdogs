@@ -33,7 +33,7 @@ extern Vec3 data_ov006_02163e48;
 
 void func_ov006_0215f7d8(void);
 void func_ov006_0215f524(struct DogObject *a0, s32 *a1, BOOL a2, BOOL a3);
-s32 func_ov006_0215f3e4(struct DogObject *a0);
+BOOL func_ov006_0215f3e4(struct DogObject *a0);
 s32 func_ov006_0215f240(void *a0);
 void func_ov006_0215f214(struct DogObject *a0);
 void func_ov006_0215f1c8(struct DogObject *a0);

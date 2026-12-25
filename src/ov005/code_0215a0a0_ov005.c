@@ -100,32 +100,32 @@ void UpdateDogState1094(struct DogObject *dog) {
     UpdateDogState1092To1094(dog, &dog->mTailTipPos, 0x802);
 }
 
-static inline s32 IsSpongeItemInUse_inline(struct ItemObject *item) {
-    if (item != 0 && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
-        return 1;
+static inline BOOL IsSpongeItemInUse_inline(struct ItemObject *item) {
+    if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsShowerItem_inline(struct ItemObject *item) {
-    if (item != 0 && item->mStatus.mCategory == 0xa) {
-        return 1;
+static inline BOOL IsShowerItem_inline(struct ItemObject *item) {
+    if (item != NULL && item->mStatus.mCategory == 0xa) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 TrySetDogState1088_inline(struct DogObject *dog, s16 itemIndex) {
+static inline BOOL TrySetDogState1088_inline(struct DogObject *dog, s16 itemIndex) {
     if (IsSpongeItemInUse_inline(GetItemOrNullShort_inline(itemIndex)) ||
         IsShowerItem_inline(GetItemOrNullShort_inline(itemIndex))) {
         if (dog->mConditionKind == 2 && GetDogStat(dog, 5) > GetDogStat5HighLimit(dog)) {
             SetDogState(dog, 0x440);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-BOOL UpdateDogState1095To1101(struct DogObject *dog, s32 isDone) {
+BOOL UpdateDogState1095To1101(struct DogObject *dog, BOOL isDone) {
     if ((gFieldControl->mTouch.mFlags & 1) == 0) {
         dog->mCounters.mNoTouchFrames++;
     } else {
@@ -133,11 +133,11 @@ BOOL UpdateDogState1095To1101(struct DogObject *dog, s32 isDone) {
     }
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    if (SetDogStateByTouchPoint(dog, FALSE) != 0) {
+    if (SetDogStateByTouchPoint(dog, FALSE)) {
         return TRUE;
     }
-    if (isDone != 0) {
-        if (TrySetDogState1088_inline(dog, gFieldControl->mItemIndex) == 0) {
+    if (isDone) {
+        if (!TrySetDogState1088_inline(dog, gFieldControl->mItemIndex)) {
             SetDogState(dog, 0x43d);
             return TRUE;
         }
@@ -228,7 +228,7 @@ void UpdateDogEarDragState(struct DogObject *dog, s16 earIndex) {
     scale3 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale3, scale2);
     releaseRadiusSquared = MUL_FIXED12_ROUNDED(scaleSquared, 0x334);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mTouchPoints[earIndex], releaseRadiusSquared) == 0) {
+    if (!IsTouchHeldNear(gDogFieldControl, &dog->mTouchPoints[earIndex], releaseRadiusSquared)) {
         SetDogState(dog, 0x43d);
         return;
     }
@@ -266,13 +266,13 @@ void UpdateDogState1104(struct DogObject *dog) {
 
     GetTouchPointFacingCamera(gDogFieldControl, &dog->mTailAimPoint, &dog->mTailTipPos);
     dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
-    if (dog->mNextAnimIds[0] == 0x15c && IsDogAnimAtEnd(dog) != 0) {
+    if (dog->mNextAnimIds[0] == 0x15c && IsDogAnimAtEnd(dog)) {
         SetDogNextAnim(dog, 0, 0x15d);
     }
     scale = GetDogScale(dog);
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
-    if (IsTouchHeldNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x802)) != 0) {
+    if (IsTouchHeldNear(gDogFieldControl, &dog->mTailTipPos, MUL_FIXED12_ROUNDED(scaleSquared, 0x802))) {
         dog->mStateValue4 = 0;
         dog->mStateValue5++;
         dog->mStateValue6 += GetAbsValue_inline(gFieldControl->mTouchMoveX);

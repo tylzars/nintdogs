@@ -249,7 +249,7 @@ void UpdateFieldViewer(void) {
 
     DrawView3d(gFieldViewer->mView3d);
     viewCamera = GetView3dCamera(gFieldViewerView3d);
-    G3i_LookAt_(&viewCamera->mPos, &viewCamera->mUp, &viewCamera->mTarget, 1, &lookAt);
+    G3i_LookAt_(&viewCamera->mPos, &viewCamera->mUp, &viewCamera->mTarget, TRUE, &lookAt);
     DrawEffects(&lookAt);
     camera = GetView3dCamera(gFieldViewerView3d);
     {
@@ -343,10 +343,10 @@ s32 RunFieldViewer(void) {
     isRunning = TRUE;
     InitFieldViewer();
     StartFadeToClear(0x1e);
-    while (isRunning != 0) {
+    while (isRunning) {
         PrepareDisplayFrame();
         UpdateFieldViewer();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = FALSE;
         }
         FinishDisplayFrame();

@@ -28,6 +28,6 @@ extern struct JoyTestWireless *gJoyTestWireless;
 void CreateJoyTestWireless(s32 *heap, ParentParameter *parentParam);
 void ReleaseJoyTestWireless(void);
 void UpdateJoyTestWireless(void);
-s32 StartJoyTestWireless(void);
-s32 StopJoyTestWireless(void);
+BOOL StartJoyTestWireless(void);
+BOOL StopJoyTestWireless(void);
 void StartJoyTestParent(void);

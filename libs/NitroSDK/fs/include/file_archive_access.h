@@ -107,4 +107,4 @@ void ReceiveShutDownEndReply(WirelessMessage *result);
 void ReceiveShutDownResetReply(WirelessMessage *result);
 void ReceiveShutDownPowerOnReply(WirelessMessage *result);
 BOOL ShutDownWireless(void);
-u32 IsWirelessOff(void);
+BOOL IsWirelessOff(void);

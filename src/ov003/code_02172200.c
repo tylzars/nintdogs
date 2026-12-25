@@ -21,12 +21,12 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
     done = dog->mStep != 0 && dog->mStateFrames > 0x78;
     stateChanged = FALSE;
     if (anim == -1) {
-        if (IsDogLayerAnimAtEnd(dog, 1) != 0) {
+        if (IsDogLayerAnimAtEnd(dog, 1)) {
             dog->mStep = 1;
             dog->mWinkKind = 0;
             SetDogNextAnim(dog, 1, 0);
         }
-    } else if (IsDogAnimAtEnd(dog) != 0) {
+    } else if (IsDogAnimAtEnd(dog)) {
         dog->mStep = 1;
         dog->mWinkKind = 0;
         SetDogNextAnim(dog, 0, anim);
@@ -60,7 +60,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
         point = dog->mEventVector;
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             scale = GetDogScale(dog);
-            if (IsTouchHeldNear(gDogFieldControl, &point, MUL_FIXED12_ROUNDED_S64(scale, 0xcd0)) != 0) {
+            if (IsTouchHeldNear(gDogFieldControl, &point, MUL_FIXED12_ROUNDED_S64(scale, 0xcd0))) {
                 slot = FindDogEmitterSlot(dog, 0x13, 0);
                 GetTouchPointFacingCamera(gDogFieldControl, &point, &point);
                 dog->mEventVector = point;
@@ -79,7 +79,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
                 scaleA = GetDogScale(dog);
                 scaleB = GetDogScale(dog);
                 scaleSq = MUL_FIXED12_ROUNDED_S64(scaleB, scaleA);
-                if (IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos, MUL_FIXED12_ROUNDED_S64(scaleSq, 0x19a)) != 0) {
+                if (IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos, MUL_FIXED12_ROUNDED_S64(scaleSq, 0x19a))) {
                     DeleteDogEmitterByResource(dog, 0x13, 0);
                     CreateDogSizedEmitter(dog, 0x12, 3, NULL, 1);
                     SetDogNextAnim(dog, 2, 0xd);
@@ -92,7 +92,7 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
             }
         }
     }
-    if (done != 0) {
+    if (done) {
         DeleteDogEmitterByResource(dog, 0x4f, 0);
         DeleteDogEmitterByResource(dog, 0x49, 0);
         DeleteDogEmitterByResource(dog, 0x4a, 0);
@@ -103,8 +103,8 @@ BOOL UpdateDogLessonPose(struct DogObject *dog, s32 learnedState, s32 anim, s32 
         DeleteDogEmitterByResource(dog, 0x13, 0);
         DeleteDogEmitterByResource(dog, 0x12, 3);
     }
-    if (done != 0) {
-        if (stateChanged == 0 && IsMode11Settle4Dog(dog) != 0) {
+    if (done) {
+        if (!stateChanged && IsMode11Settle4Dog(dog)) {
             SetTutorialDogAction(1);
         }
     }
@@ -120,11 +120,11 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
     anim = dog->mNextAnimIds[layer];
     done = FALSE;
     if (enterAnimA == anim) {
-        if (IsDogLayerAnimAtEnd(dog, layer) != 0) {
+        if (IsDogLayerAnimAtEnd(dog, layer)) {
             SetDogNextAnim(dog, layer, heldAnimA);
         }
     } else if (enterAnimB == anim) {
-        if (IsDogLayerAnimAtEnd(dog, layer) != 0) {
+        if (IsDogLayerAnimAtEnd(dog, layer)) {
             SetDogNextAnim(dog, layer, heldAnimB);
         }
     } else if (heldAnimA == anim || heldAnimB == anim) {
@@ -133,7 +133,7 @@ BOOL UpdateDogPoseAnim(struct DogObject *dog, s32 layer, s32 enterAnimA, s32 ent
             done = TRUE;
         }
     }
-    if (done != 0 && IsMode11Settle4Dog(dog) != 0) {
+    if (done && IsMode11Settle4Dog(dog)) {
         SetTutorialDogAction(2);
     }
     return done;

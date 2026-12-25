@@ -30,7 +30,7 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     obstacle->mPlacement = placement;
     obstacle->mWork = HeapAlloc(heap, 0x60);
     hurdle = obstacle->mWork;
-    if (!hurdle) {
+    if (hurdle == NULL) {
         return;
     }
     snprintf(path, 0x40, "%s:Ag_Hurdle_b.nsbmd", gAgilityHurdleBPrefix);

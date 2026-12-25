@@ -42,18 +42,18 @@ s32 FindItemToPlace(s32 kind);
 
 static inline struct ItemObject *GetItemOrNull_inline2(s32 index) {
     if (index < 0 || gItemManager->mItemCount <= index) {
-        return 0;
+        return NULL;
     }
     return gItemManager->mItems[index];
 }
 
 static inline struct ItemObject *GetItemOrNullShort_inline(s16 index) {
     if (index < 0 || gItemManager->mItemCount <= index) {
-        return 0;
+        return NULL;
     }
     return gItemManager->mItems[index];
 }
 
 static inline struct ItemObject *GetItemOrNull_inline(s32 index) {
-    return index < 0 || gItemManager->mItemCount <= index ? 0 : gItemManager->mItems[index];
+    return index < 0 || gItemManager->mItemCount <= index ? NULL : gItemManager->mItems[index];
 }

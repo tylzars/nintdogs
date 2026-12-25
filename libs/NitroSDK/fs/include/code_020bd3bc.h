@@ -60,7 +60,7 @@ static inline void SetWirelessError_inline(u16 error, u16 api) {
 }
 
 static inline void RequestWirelessReset_inline(void) {
-    if (gWirelessLink->mResetRequested == 0) {
-        gWirelessLink->mResetRequested = 1;
+    if (!gWirelessLink->mResetRequested) {
+        gWirelessLink->mResetRequested = TRUE;
     }
 }

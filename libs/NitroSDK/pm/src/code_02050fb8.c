@@ -11,12 +11,12 @@ BOOL PickDogState656Next(struct DogObject *dog) {
         FinishDogTarget(dog);
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         FinishDogTarget(dog);
         return SetDogState599(dog);
     }
-    if (IsDogCollidingWithDog(dog, GetDogIndex(target)) != 0) {
-        if (IsDogKindReplaced(target) != 0) {
+    if (IsDogCollidingWithDog(dog, GetDogIndex(target))) {
+        if (IsDogKindReplaced(target)) {
             highKindReaction = PickDogPairReaction(dog, target);
             switch (highKindReaction) {
                 case 1:
@@ -75,19 +75,19 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
         return 4;
     }
     if ((u16) (s16) (state - 0x2b1) <= 1) {
-        if (IsDogAnimFrameAtLeast(dog, 0x10) != 0 && IsDogAnimFrameAtMost(dog, 0x36) != 0) {
+        if (IsDogAnimFrameAtLeast(dog, 0x10) && IsDogAnimFrameAtMost(dog, 0x36)) {
             return 3;
         }
         return 1;
     }
     if ((u16) (s16) (state + 0xfffffd45) <= 1) {
-        if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x3a) != 0) {
+        if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x3a)) {
             return 3;
         }
         return 1;
     }
     if (state == 0x2c4 || state == 0x2c9) {
-        if (IsDogAnimFrameAtLeast(dog, 8) != 0 && IsDogAnimFrameAtMost(dog, 0x30) != 0) {
+        if (IsDogAnimFrameAtLeast(dog, 8) && IsDogAnimFrameAtMost(dog, 0x30)) {
             return 3;
         }
         return 1;
@@ -105,7 +105,7 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
     } else {
         isInRange = FALSE;
     }
-    if (isInRange != 0) {
+    if (isInRange) {
         result = 1;
     } else {
         result = 0;
@@ -120,7 +120,7 @@ BOOL SetDogEvent15State(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 0x10) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     dog->mEventValue = PickDogReaction(dog, target);

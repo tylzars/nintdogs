@@ -37,7 +37,7 @@ void BuildVoiceCheckpoints(struct VoiceClip *voice) {
 
     codes = (s8 *) &voice->mDecoderState;
     position = 0;
-    if (gVoiceCheckpointsBuilt != 0) {
+    if (gVoiceCheckpointsBuilt) {
         return;
     }
     MI_CpuCopy8(codes, &state, 4);
@@ -78,7 +78,7 @@ void StartVoiceClipRecording(struct WaveData *wave, struct VoiceClip *voice, s32
     SetMicSampleRate(pitch * MIC_SAMPLE_RATE / 0x100);
     StartMicSampling();
     position = (position * gVoiceSampleCount) / 0x7f;
-    if (!voice) {
+    if (voice == NULL) {
         return;
     }
     waveSamples = wave->mSamples;
@@ -90,7 +90,7 @@ void StartVoiceClipRecording(struct WaveData *wave, struct VoiceClip *voice, s32
     gVoiceRecordSamples = waveSamples + start;
     gVoiceRecordPos = start;
     gVoiceRecordStopping = FALSE;
-    if (gVoiceDecodedForRecord == 0) {
+    if (!gVoiceDecodedForRecord) {
         gVoiceDecodedForRecord = TRUE;
         DecodeVoiceRange(voice, wave, 0, gVoiceSampleCount, 0);
     }
@@ -136,7 +136,7 @@ void FinishVoiceRecording(void) {
 }
 
 void StopVoiceClipRecording(void) {
-    if (gVoiceRecording == 0) {
+    if (!gVoiceRecording) {
         return;
     }
     gVoiceRecordStopping = TRUE;
@@ -152,7 +152,7 @@ void UpdateVoiceRecording(void) {
     s32 mixed;
     s16 pair[2];
 
-    if (gVoiceRecording != 0) {
+    if (gVoiceRecording) {
         block = GetMicSamples();
         count = gVoiceSampleCount - gVoiceRecordPos;
         data_02154e40 = 1;
@@ -207,7 +207,7 @@ static inline void SetVoiceKeyWave_inline(u32 wave, s32 bankId, s32 instrument, 
     SNDInstData inst;
 
     info = ArcGetBankInfo(bankId);
-    if (!info) {
+    if (info == NULL) {
         return;
     }
     bank = ArcGetFileAddress(info->mFileId);
@@ -245,6 +245,7 @@ void PrepareVoicePlayback(struct WaveData *wave, struct VoiceClip *voice, s32 ba
     gVoiceDecodeOffset = gVoiceDecodedParts * (gVoiceSampleCount / VOICE_CHECKPOINT_COUNT) - (position & ~1);
     gVoiceDecodeSource = voice;
     gVoiceDecodeWave = wave;
-    WriteWaveHeader(wave, VOICE_WAVE_8BIT, 0, MIC_SAMPLE_RATE, 0, gVoiceSampleCount / 0x64 * 0x64 - (position & ~1));
+    WriteWaveHeader(wave, VOICE_WAVE_8BIT, FALSE, MIC_SAMPLE_RATE, 0,
+                    gVoiceSampleCount / 0x64 * 0x64 - (position & ~1));
     SetVoiceKeyWave_inline((u32) wave, bankId, instrument, 0x3c);
 }

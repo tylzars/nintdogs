@@ -75,7 +75,7 @@ s32 GetBathCleanColor(void) {
 // Per frame: foam on each part, falling drops, the dog's coat stat and the steam.
 void UpdateBath(void) {
     s16 part;
-    s32 hasFoam;
+    BOOL hasFoam;
     void *dog;
     s16 washedPart;
     s16 doneCount;
@@ -110,13 +110,13 @@ void UpdateBath(void) {
     if (dog == NULL) {
         return;
     }
-    hasFoam = 0;
+    hasFoam = FALSE;
     for (part = 0; part < 6; part++) {
         UpdateBathPartEmitters(part, gBath->mFoam[part],
                                FX_Div(TO_FIXED12(gBath->mWashed[part] + gBath->mRinsed[part]),
                                       TO_FIXED12(gBathPartPercents[part] * 0x64)));
         if (gBath->mFoam[part] != 0) {
-            hasFoam = 1;
+            hasFoam = TRUE;
         }
     }
     UpdateBathRinse();
@@ -135,8 +135,8 @@ void UpdateBath(void) {
     if (bathWork->mIsComplete && (timer = bathWork->mCompleteTimer) > 0) {
         bathWork->mCompleteTimer = timer - 1;
     }
-    if (gBath->mCleanTotal >= 0x2329 && hasFoam == 0) {
-        SetBathEmitter55Emitting(1);
+    if (gBath->mCleanTotal >= 0x2329 && !hasFoam) {
+        SetBathEmitter55Emitting(TRUE);
         finishedWork = gBath;
         if (!finishedWork->mIsComplete) {
             finishedWork->mIsComplete = TRUE;
@@ -144,7 +144,7 @@ void UpdateBath(void) {
             StopMusic(0xb4);
         }
     } else {
-        SetBathEmitter55Emitting(0);
+        SetBathEmitter55Emitting(FALSE);
     }
     foamTotal = 0;
     foamWork = gBath;
@@ -152,17 +152,17 @@ void UpdateBath(void) {
         foam = foamWork->mFoam[foamPart];
         foamTotal += foam;
     }
-    if (IsDogInState1088(dog) != 0) {
+    if (IsDogInState1088(dog)) {
         gBath->mState1088Frames++;
     } else {
         gBath->mState1088Frames = 0;
     }
     shakeFrames = gBath->mState1088Frames;
     if (shakeFrames > 0x13 && shakeFrames < 0x45 && foamTotal < 0x1000) {
-        SetBathEmitters56And57Emitting(1);
+        SetBathEmitters56And57Emitting(TRUE);
         PlayAreaLoopSound(1);
     } else {
-        SetBathEmitters56And57Emitting(0);
+        SetBathEmitters56And57Emitting(FALSE);
     }
     target = &steamPos;
     *target = gFieldControl->mCamera->mCamera.mPos;
@@ -203,7 +203,7 @@ struct Bath *GetBathRootNode(void) {
     struct Bath *bathWork;
 
     bathWork = gBath;
-    return bathWork ? (struct Bath *) &bathWork->mRootNode : bathWork;
+    return bathWork != NULL ? (struct Bath *) &bathWork->mRootNode : bathWork;
 }
 
 void GetBathEmitterPoint(void *dog, s32 emitterPoint, Vec3 *outPos) {
@@ -596,20 +596,20 @@ void DropBathParticle(struct ParticleEmitter *emitter, s32 part) {
     struct SPLManager *splMgr;
 
     count = 1;
-    if (!emitter) {
+    if (emitter == NULL) {
         return;
     }
     if ((s32) rand() < 0x5998) {
         return;
     }
     particle = emitter->mParticles.mFront;
-    if (!particle) {
+    if (particle == NULL) {
         return;
     }
-    for (next = particle->mNext; next; next = next->mNext) {
+    for (next = particle->mNext; next != NULL; next = next->mNext) {
         particle = next;
     }
-    while (count > 0 && particle) {
+    while (count > 0 && particle != NULL) {
         bathEmitters = gBathEmitters;
         prev = particle->mPrev;
         bathEmitters->mEmitter52Pos.x = particle->mOffset.x + particle->mEmitterPosition.x;
@@ -619,7 +619,7 @@ void DropBathParticle(struct ParticleEmitter *emitter, s32 part) {
         colorWork = gBathEmitters;
         colorWork->mEmitter52Color = colorWork->mPartColors[part];
         particleSys = gEffects;
-        splMgr = particleSys ? particleSys->mManager : NULL;
+        splMgr = particleSys != NULL ? particleSys->mManager : NULL;
         CreateEmitterAtOrigin(splMgr, 0x34, UpdateBathEmitter52);
         count--;
         particle->mAge = particle->mLife;
@@ -630,7 +630,7 @@ void DropBathParticle(struct ParticleEmitter *emitter, s32 part) {
 void UpdateBathRinse(void) {
     s16 i;
     struct BathEmitters *bathEmitters;
-    s32 hasSound;
+    BOOL hasSound;
     s32 *level;
     s32 lowered;
 
@@ -665,7 +665,7 @@ void UpdateBathRinse(void) {
             }
         }
     }
-    hasSound = 0;
+    hasSound = FALSE;
     for (i = 0; i < 4; i++) {
         level = &(&gBathEmitters->mEmitter36Level)[i];
         lowered = *level - 0xe;
@@ -674,10 +674,10 @@ void UpdateBathRinse(void) {
         }
         *level = lowered;
         if (*level > 0) {
-            hasSound = 1;
+            hasSound = TRUE;
         }
     }
-    if (hasSound != 0) {
+    if (hasSound) {
         PlayAreaLoopSound(0);
     }
     gBathEmitters->mRinsedPartMask = 0;

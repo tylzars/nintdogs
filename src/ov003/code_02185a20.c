@@ -26,11 +26,11 @@ static inline void UpdateDogState361To364_inline(struct DogObject *dog, s32 pose
     } else {
         dog->mCursorKind = FALSE;
     }
-    isTouchState = SetDogTouchActionState(dog, pose) != 0 ? TRUE : TryStartDogTouchState(dog, pose, 0x1f, 0) != 0;
-    if (isTouchState != 0) {
+    isTouchState = SetDogTouchActionState(dog, pose) ? TRUE : TryStartDogTouchState(dog, pose, 0x1f, 0) != 0;
+    if (isTouchState) {
         return;
     }
-    if (isPicked == 0) {
+    if (!isPicked) {
         return;
     }
     SetDogState(dog, nextState);
@@ -221,9 +221,9 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     s32 holdFrames;
 
     isDone = FALSE;
-    isCommanded = dog->mIsTrickCommanded != FALSE && IsDogDoingTrickVariant(dog, trickId, variant) != 0;
+    isCommanded = dog->mIsTrickCommanded && IsDogDoingTrickVariant(dog, trickId, variant);
     isOtherTrick = FALSE;
-    if (isCommanded == 0 && IsDogDoingAnyTrick(dog) != 0) {
+    if (!isCommanded && IsDogDoingAnyTrick(dog)) {
         isOtherTrick = TRUE;
     }
     UpdateDogTapCameraReset(dog, TRUE);
@@ -231,7 +231,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     otherScale = GetDogScale(dog);
     sidePoint = &(&dog->mTouchPoints[2])[(s16) side];
     squaredScale = MUL_FIXED12_ROUNDED_S64(otherScale, scale);
-    if (IsTouchHeldNear(gDogFieldControl, sidePoint, MUL_FIXED12_ROUNDED(squaredScale, 0xcd)) == 0) {
+    if (!IsTouchHeldNear(gDogFieldControl, sidePoint, MUL_FIXED12_ROUNDED(squaredScale, 0xcd))) {
         dog->mCounters.mOffPointFrames++;
     } else {
         dog->mCounters.mOffPointFrames = 0;
@@ -256,7 +256,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
     step = dog->mStep;
     switch (step) {
         case 0:
-            if (IsDogAnimFrameAtLeast(dog, startFrame) != 0) {
+            if (IsDogAnimFrameAtLeast(dog, startFrame)) {
                 SetDogNextAnim(dog, 0, startAnimId);
                 dog->mStep++;
             }
@@ -264,25 +264,25 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
         case 1:
             holdFrames = GetDogTrickHoldFrames(dog);
             dog->mStateValue++;
-            if (dog->mStateValue > holdFrames || isOtherTrick != 0) {
+            if (dog->mStateValue > holdFrames || isOtherTrick) {
                 SetDogNextAnim(dog, 0, endAnimId);
                 dog->mStep++;
             }
             break;
         case 2:
-            if (IsDogAnimAtEnd(dog) != 0) {
+            if (IsDogAnimAtEnd(dog)) {
                 isDone = TRUE;
             }
             break;
     }
-    if (TryStartDogTouchState(dog, pose, pressMask, holdMask) != 0) {
+    if (TryStartDogTouchState(dog, pose, pressMask, holdMask)) {
         return;
     }
-    if (isDone != 0) {
+    if (isDone) {
         SetDogState(dog, (s16) (pose + 0xec));
         return;
     }
-    if (isCommanded != 0) {
+    if (isCommanded) {
         dog->mTrickHeldFrames++;
         if (dog->mCounters.mOffPointFrames != 0) {
             return;
@@ -294,7 +294,7 @@ void UpdateDogTrickState(struct DogObject *dog, s32 pose, s32 trickId, s32 varia
         SetDogState(dog, (s16) (pose + 0x1a2));
         return;
     }
-    if (isOtherTrick != 0) {
+    if (isOtherTrick) {
         return;
     }
     if (dog->mStateFrames <= 1) {

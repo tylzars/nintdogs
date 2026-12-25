@@ -25,4 +25,4 @@ void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct MapTo
 void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle);
 void UpdateAgilitySeesawWrapper(struct AgilityObstacle *obstacle);
 MtxFx43 *GetAgilitySeesawMtx(s32 index);
-s32 IsAgilitySeesawTippedOver(s32 index);
+BOOL IsAgilitySeesawTippedOver(s32 index);

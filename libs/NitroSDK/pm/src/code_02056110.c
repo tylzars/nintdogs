@@ -19,7 +19,7 @@ BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *othe
                     if ((GetDogPairActionMask() & 4) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target649) {
+                    if (target649 == NULL) {
                         return FALSE;
                     }
                     SetDogState(dog, 0x289);
@@ -29,7 +29,7 @@ BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *othe
                     if ((GetDogPairActionMask() & 8) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target655) {
+                    if (target655 == NULL) {
                         return FALSE;
                     }
                     SetDogState(dog, 0x28f);

@@ -11,7 +11,7 @@ BOOL PickDogEvent17State(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 0x20) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     roll = PickRandomBelow_inline(2);
@@ -111,7 +111,7 @@ BOOL PickDogEvent18State(struct DogObject *dog) {
     struct DogObject *target;
 
     target = GetDogTargetDog(dog);
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     if (IsDogKindReplaced(dog)) {
@@ -173,7 +173,7 @@ BOOL PickDogState718To727Next(struct DogObject *dog) {
             if ((GetDogPairActionMask() & 0x20) == 0) {
                 return PickDogConditionState(dog);
             }
-            if (!target) {
+            if (target == NULL) {
                 return FALSE;
             }
             againRoll = PickRandomBelow_inline(2);
@@ -198,7 +198,7 @@ BOOL SetDogEvent19State(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 0x40) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     SetDogState(dog, 0x2fd);

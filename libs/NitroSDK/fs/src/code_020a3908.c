@@ -130,7 +130,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
         InitScrollList(&scene->mScrollList, PrintTrickListRow, &barLayout, cellIds, 3, 6, 0x28, scene->mTrickCount,
                        params[1]);
     }
-    if (IsGuestDog((s16) params[0]) != 0) {
+    if (IsGuestDog((s16) params[0])) {
         for (hiddenCell = 0; hiddenCell < 6; hiddenCell++) {
             SetCellVisible(2, (u16) (hiddenCell + 9), FALSE);
         }
@@ -305,7 +305,7 @@ void SetupTrickListSceneEnter(void) {
 }
 
 void UpdateTrickListSceneEnter(void) {
-    if (IsSubBrightnessFadeClear() == 0) {
+    if (!IsSubBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -449,7 +449,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
 
         homeDog = GetNthHomeDog(i);
         homePalette = 0;
-        if (homeDog) {
+        if (homeDog != NULL) {
             FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[i].mNameCellId, 0);
             ClearTextBoxByKey(boxLayer, self->mHomeDogCells[i].mNameCellId);
             PrintTextBox(printLayer, labelLayout, self->mHomeDogCells[i].mNameCellId,
@@ -473,7 +473,7 @@ void SetupHotelSelectDogs(struct HotelSelectScene *scene) {
 
         hotelDog = GetNthHotelDog(i);
         hotelPalette = 0;
-        if (hotelDog) {
+        if (hotelDog != NULL) {
             s32 entry = i + 3;
 
             FindOrCreateObjTextBox(0, nceData, cellLayout, self->mHomeDogCells[entry].mNameCellId, 0);

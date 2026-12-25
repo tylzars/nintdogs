@@ -37,7 +37,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
     s32 touchY;
     struct Console *console;
     s32 windowState;
-    s32 isSliding;
+    BOOL isSliding;
     struct ShopParams *params;
     s32 state;
 
@@ -47,12 +47,12 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
         default:
             return;
         case 0:
-            isSliding = 1;
+            isSliding = TRUE;
             windowState = gMessageWindow->mState;
             if (windowState != 1 && windowState != 8) {
-                isSliding = 0;
+                isSliding = FALSE;
             }
-            if (isSliding != 0) {
+            if (isSliding) {
                 return;
             }
             console = gConsole;
@@ -142,7 +142,7 @@ void SetupRecycleGroupSceneEnter(struct RecycleGroupScene *scene) {
 
 void UpdateRecycleGroupSceneEnter(void) {
     if (gConsole->mPrevScene == 0x17) {
-        if (IsCircleWipeDone() == 0) {
+        if (!IsCircleWipeDone()) {
             return;
         }
         FinishConsoleSceneEnter();

@@ -7,6 +7,6 @@ extern FileCommandData gCurrentDirectory;
 
 void FS_ReleaseArchiveName(FSArchive *arc);
 
-static inline s32 HasArchiveFlag_inline(FSArchive *archive, u32 flag) {
-    return (archive->mFlag & flag) ? 1 : 0;
+static inline BOOL HasArchiveFlag_inline(FSArchive *archive, u32 flag) {
+    return (archive->mFlag & flag) ? TRUE : FALSE;
 }

@@ -160,13 +160,13 @@ void UpdateBrightnessFade(struct BrightnessFade *fade) {
 void UpdateBrightnessWipe(struct BrightnessFade *fade) {
     s32 state;
     s32 line;
-    s32 inDone;
+    BOOL inDone;
     s32 inFlippedLine;
     s32 inBand;
     s32 inFrames;
     s32 inSteps;
     s32 inScaledSteps;
-    s32 outDone;
+    BOOL outDone;
     s32 outBand;
     s32 outFlippedLine;
     s32 outFrames;
@@ -180,7 +180,7 @@ void UpdateBrightnessWipe(struct BrightnessFade *fade) {
             if (fade->mWipeDelayTimer > 0) {
                 return;
             }
-            inDone = 1;
+            inDone = TRUE;
             line = 0;
             fade->mFadeFrames++;
             for (; line < 0xc0; line++) {
@@ -199,17 +199,17 @@ void UpdateBrightnessWipe(struct BrightnessFade *fade) {
                     inScaledSteps = inSteps << 4;
                     fade->mLineBrightness[line] = BRIGHTNESS_LEVEL_FADED - inScaledSteps / 8;
                     if (fade->mLineBrightness[line] > BRIGHTNESS_LEVEL_CLEAR) {
-                        inDone = 0;
+                        inDone = FALSE;
                     }
                 } else {
                     fade->mLineBrightness[line] = BRIGHTNESS_LEVEL_FADED;
-                    inDone = 0;
+                    inDone = FALSE;
                 }
                 if (!fade->mPositive) {
                     fade->mLineBrightness[line] = -fade->mLineBrightness[line];
                 }
             }
-            if (inDone == 0) {
+            if (!inDone) {
                 return;
             }
             fade->mState = BRIGHTNESS_FADE_CLEAR;
@@ -217,7 +217,7 @@ void UpdateBrightnessWipe(struct BrightnessFade *fade) {
             fade->mHBlankCallback = NULL;
             return;
         case BRIGHTNESS_FADE_TO_FADED:
-            outDone = 1;
+            outDone = TRUE;
             line = 0;
             fade->mFadeFrames++;
             for (; line < 0xc0; line++) {
@@ -236,17 +236,17 @@ void UpdateBrightnessWipe(struct BrightnessFade *fade) {
                     outScaledSteps = outSteps << 4;
                     fade->mLineBrightness[line] = outScaledSteps / 8;
                     if (fade->mLineBrightness[line] < BRIGHTNESS_LEVEL_FADED) {
-                        outDone = 0;
+                        outDone = FALSE;
                     }
                 } else {
                     fade->mLineBrightness[line] = 0;
-                    outDone = 0;
+                    outDone = FALSE;
                 }
                 if (!fade->mPositive) {
                     fade->mLineBrightness[line] = -fade->mLineBrightness[line];
                 }
             }
-            if (outDone != 0) {
+            if (outDone) {
                 fade->mState = BRIGHTNESS_FADE_FADED;
                 fade->mBrightness = BRIGHTNESS_LEVEL_FADED;
                 fade->mHBlankCallback = NULL;
@@ -308,7 +308,7 @@ void InitBrightnessFades(void) {
 s32 WaitIrqAndTurnOnDisplays(void) {
     s32 dispCnt;
 
-    OS_WaitIrq(1, 1);
+    OS_WaitIrq(TRUE, 1);
     GX_DispOn();
     dispCnt = reg_GXS_DB_DISPCNT | 0x10000;
     reg_GXS_DB_DISPCNT = dispCnt;
@@ -546,7 +546,7 @@ void SetSubObjVRamModeChar(struct DisplaySettings *settings, s32 value) {
     settings->mSubBgRecords.mObjVRamModeChar = value;
 }
 
-void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
+void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
     s32 mode;
     struct Bg23CntFields *fields;
     s32 matrix[4];
@@ -560,7 +560,7 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
     fields = &cnt->mFields;
     switch (mode) {
         case BG23_MODE_TEXT:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 *(volatile s32 *) 0x4000018 = 0;
                 reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
                 if (fields->mBgCntMosaic != 0) {
@@ -583,7 +583,7 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
             return;
         case BG23_MODE_AFFINE:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
                 if (fields->mBgCntMosaic != 0) {
@@ -606,7 +606,7 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
                 if (fields->mBgCntMosaic != 0) {
@@ -631,7 +631,7 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_256_BMP:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
                 if (fields->mBgCntMosaic != 0) {
@@ -656,7 +656,7 @@ void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_DC_BMP:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG2PA, matrix, 0, 0, 0, 0);
                 reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | fields->mBgCntLow2;
                 if (fields->mBgCntMosaic != 0) {
@@ -695,7 +695,7 @@ static inline void SetBg3PriorityAndMosaic(vu16 *cntReg, struct Bg23CntFields *f
     }
 }
 
-void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
+void ApplyBg3Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen) {
     s32 mode;
     struct Bg23CntFields *fields;
     s32 matrix[4];
@@ -709,7 +709,7 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
     fields = &cnt->mFields;
     switch (mode) {
         case BG23_MODE_TEXT:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 *(volatile s32 *) 0x400001c = 0;
                 SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal7Or13 << 7) |
@@ -722,7 +722,7 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal7Or13 << 7) | (fields->mBgCntVal8 << 8) | (fields->mBgCntVal2 << 2);
             return;
         case BG23_MODE_AFFINE:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 reg_G2_BG3CNT = (fields->mBgCntVal14 << 0xe) | (reg_G2_BG3CNT & 0x43) | (fields->mBgCntVal8 << 8) |
@@ -735,7 +735,7 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal2 << 2) | (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_AFFINE_NO_CHAR_BASE:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 screenBase = fields->mBgCntVal8;
@@ -750,7 +750,7 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_256_BMP:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 screenBase = fields->mBgCntVal8;
@@ -765,7 +765,7 @@ void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen) {
                                 (fields->mBgCntVal7Or13 << 0xd);
             return;
         case BG23_MODE_DC_BMP:
-            if (isMainScreen != 0) {
+            if (isMainScreen) {
                 G2x_SetBGyAffine_(&reg_G2_BG3PA, matrix, 0, 0, 0, 0);
                 SetBg3PriorityAndMosaic(&reg_G2_BG3CNT, fields);
                 screenBase = fields->mBgCntVal8;
@@ -923,7 +923,7 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         g3xParams = settings->mG3xParams;
         SetSwapBufferBits(g3xParams->mSortMode, g3xParams->mBufferMode);
         clearColor = settings->mG3xParams->mClearColor;
-        G3X_SetClearColor((u16) (clearColor & 0x7fff), (u8) ((clearColor & 0x8000) >> 0xf), 0x7fff, 0x3f, 0);
+        G3X_SetClearColor((u16) (clearColor & 0x7fff), (u8) ((clearColor & 0x8000) >> 0xf), 0x7fff, 0x3f, FALSE);
     }
     if ((settings->mDesc.mMainDisplayMask & 1) != 0) {
         mainBg0 = &settings->mMainBgRecords.mBg0;
@@ -978,16 +978,16 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
                        subBg1->mBgCntVal2, subBg1->mBgCntVal13);
     }
     if ((settings->mDesc.mMainDisplayMask & 4) != 0) {
-        ApplyBg2Cnt(&settings->mMainBgRecords.mBg2, 1);
+        ApplyBg2Cnt(&settings->mMainBgRecords.mBg2, TRUE);
     }
     if ((settings->mDesc.mSubDisplayMask & 4) != 0) {
-        ApplyBg2Cnt(&settings->mSubBgRecords.mBg2, 0);
+        ApplyBg2Cnt(&settings->mSubBgRecords.mBg2, FALSE);
     }
     if ((settings->mDesc.mMainDisplayMask & 8) != 0) {
-        ApplyBg3Cnt(&settings->mMainBgRecords.mBg3, 1);
+        ApplyBg3Cnt(&settings->mMainBgRecords.mBg3, TRUE);
     }
     if ((settings->mDesc.mSubDisplayMask & 8) != 0) {
-        ApplyBg3Cnt(&settings->mSubBgRecords.mBg3, 0);
+        ApplyBg3Cnt(&settings->mSubBgRecords.mBg3, FALSE);
     }
     if ((settings->mDesc.mMainDisplayMask & 0x10) != 0) {
         SetDispcntObjVRamModeChar(&reg_GX_DISPCNT, settings->mMainBgRecords.mObjVRamModeChar);
@@ -1117,7 +1117,7 @@ s32 FinishDisplayFrame(void) {
     scaled = elapsed * 0xfa00;
     waitSettings->mTimeBeforeWait = _ll_udiv(scaled, 0x82ea, 0);
     for (waitIndex = 0; waitIndex < gDisplaySettings->mDesc.mWaitIrqCount; waitIndex++) {
-        OS_WaitIrq(1, 1);
+        OS_WaitIrq(TRUE, 1);
     }
     effectCallback = gSubCircleWipe.mUpdateCallback;
     if (effectCallback != NULL) {
@@ -1482,7 +1482,7 @@ void HeapDestroy(void *heap) {
             break;
     }
     parentHeap = NNS_FndFindContainHeap(heap);
-    if (!parentHeap) {
+    if (parentHeap == NULL) {
         return;
     }
     parentSignature = *parentHeap;

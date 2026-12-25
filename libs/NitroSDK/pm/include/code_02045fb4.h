@@ -17,7 +17,7 @@ void UpdateDogState736(struct DogObject *dog);
 void UpdateDogState737(struct DogObject *dog);
 void UpdateDogState738(struct DogObject *dog);
 void UpdateDogState739(struct DogObject *dog);
-BOOL TryEndDogState740To760(struct DogObject *dog, s32 variant, s32 lookAtTarget);
+BOOL TryEndDogState740To760(struct DogObject *dog, s32 variant, BOOL lookAtTarget);
 void UpdateDogState740(struct DogObject *dog);
 void UpdateDogState741(struct DogObject *dog);
 BOOL TryPickDogState742And743Next(void *dog);

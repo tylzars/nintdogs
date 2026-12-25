@@ -16,7 +16,7 @@ void EnterDogState1054(struct DogObject *dog) {
     SetDogCurrentSpeeds(dog);
     SetDogCollisionRadius190(dog);
     item = GetDogTargetItem(dog);
-    if (item && item->mStatus.mCategory == 0) {
+    if (item != NULL && item->mStatus.mCategory == 0) {
         itemKind = item->mStatus.mKind;
         SetDogSavePending(dog);
         dog->mSaveData->mLastItemId = itemKind;

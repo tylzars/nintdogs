@@ -66,13 +66,11 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
         return;
     }
     if (rect == scene->mConfirmRect) {
-        if (CanShopTradeOrRefuse(scene) == 0) {
+        if (!CanShopTradeOrRefuse(scene)) {
             return;
         }
         messageArg = 0;
-        confirmCell = scene->mSingleItem == 0       ? scene->mIsCanceled == FALSE ? 9 : 0xc
-                      : scene->mIsCanceled == FALSE ? 2
-                                                    : 5;
+        confirmCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
         SetCellVisible(2, confirmCell, TRUE);
         scene->mTouchX = touchX;
         scene->mTouchY = touchY;
@@ -106,7 +104,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     }
     scene->mIsCanceled = TRUE;
     scene->mState = 1;
-    cancelCell = scene->mSingleItem == 0 ? scene->mIsCanceled == FALSE ? 9 : 0xc : scene->mIsCanceled == FALSE ? 2 : 5;
+    cancelCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
     SetCellVisible(2, cancelCell, TRUE);
     PlayCommonSound(0x1e);
     scene->mTouchX = touchX;
@@ -127,7 +125,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     struct ItemEntry *item;
     s32 rect;
     s32 pressedOrBlocked;
-    s32 isHeld;
+    BOOL isHeld;
     enum { K0 } one;
     s32 price;
     s32 changed;
@@ -145,8 +143,8 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
     params = &scene->mShopParams;
     item = FindItem(params->mItemKind, params->mItemId);
     rect = FindRectAtPoint(2, gTouchState.mX, gTouchState.mY);
-    pressedOrBlocked = gConsole->mSubTouchEnabled != FALSE && (gTouchState.mFlags & 2) != 0;
-    isHeld = gConsole->mSubTouchEnabled != FALSE && (gTouchState.mFlags & 2) == 0;
+    pressedOrBlocked = gConsole->mSubTouchEnabled && (gTouchState.mFlags & 2) != 0;
+    isHeld = gConsole->mSubTouchEnabled && (gTouchState.mFlags & 2) == 0;
     changed = 0;
     SetCellVisible(2, 4, FALSE);
     SetCellVisible(2, 5, FALSE);
@@ -185,7 +183,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
             }
             break;
         case SHOP_REPEAT_ADD:
-            if (isHeld != 0 && rect == 0) {
+            if (isHeld && rect == 0) {
                 scene->mHeldFrames++;
                 if (scene->mHeldFrames > 0x5a) {
                     for (i = 0xa - scene->mQuantity % 0xa, one = 1; i > 0 && CanAddShopQuantity(scene); i--) {
@@ -208,7 +206,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
             }
             break;
         case SHOP_REPEAT_SUBTRACT:
-            if (isHeld != 0 && rect == 1) {
+            if (isHeld && rect == 1) {
                 scene->mHeldFrames++;
                 if (scene->mHeldFrames > 0x5a) {
                     for (j = scene->mQuantity % 0xa; j > 0 && scene->mQuantity > 0; j--) {
@@ -232,7 +230,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
             }
             break;
         case SHOP_REPEAT_ADD_TEN:
-            if (isHeld != 0 && rect == 0) {
+            if (isHeld && rect == 0) {
                 scene->mHeldFrames++;
                 if ((scene->mHeldFrames - 0x5a) % 0xf == 0) {
                     k = 0xa;
@@ -249,7 +247,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
             }
             break;
         case SHOP_REPEAT_SUBTRACT_TEN:
-            if (isHeld != 0 && rect == 1) {
+            if (isHeld && rect == 1) {
                 scene->mHeldFrames++;
                 if ((scene->mHeldFrames - 0x5a) % 0xf == 0) {
                     for (stepsLeft = 0xa; stepsLeft > 0 && scene->mQuantity > 0; stepsLeft--) {
@@ -477,7 +475,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     item = FindItem(itemKind, itemId);
     value = 0;
     bgArchive = 0;
-    bgNames = 0;
+    bgNames = NULL;
     fileNames = &gShopDetailFileNames[scene->mShopParams.mShopKind];
     switch (scene->mShopParams.mShopKind) {
         case 0:

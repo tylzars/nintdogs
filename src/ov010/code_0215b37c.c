@@ -64,9 +64,9 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
         }
         AttachVoicePatterns(table, records);
         if (table == 0) {
-            SetOrToggleVoiceEntryBits(table, 0xfffff, 1);
+            SetOrToggleVoiceEntryBits(table, 0xfffff, TRUE);
         } else {
-            SetOrToggleVoiceEntryBits(table, -0xc0000001, 0);
+            SetOrToggleVoiceEntryBits(table, -0xc0000001, FALSE);
         }
         records += 0x14;
     }
@@ -147,7 +147,7 @@ static inline void SetSlotGraphPixel(s32 x, s32 y) {
         (gSlotGraphView->mColor << (pixelX << 2));
 }
 
-void DrawSlotGraphPen(s32 x, s32 y, s32 filled, s32 drawLeft, s32 drawTop) {
+void DrawSlotGraphPen(s32 x, s32 y, s32 filled, BOOL drawLeft, BOOL drawTop) {
     s32 extraHeight;
     s32 width;
     s32 extraWidth;
@@ -202,11 +202,11 @@ void DrawSlotGraphPen(s32 x, s32 y, s32 filled, s32 drawLeft, s32 drawTop) {
         }
     } else {
         for (i = left; i <= right; i++) {
-            edgeY = drawTop != 0 ? top : bottom;
+            edgeY = drawTop ? top : bottom;
             SetSlotGraphPixel(i, edgeY);
         }
         for (j = top; j <= bottom; j++) {
-            edgeX = drawLeft != 0 ? left : right;
+            edgeX = drawLeft ? left : right;
             SetSlotGraphPixel(edgeX, j);
         }
     }

@@ -15,11 +15,11 @@ void FS_ReleaseArchiveName(FSArchive *arc) {
     }
     enabled = OS_DisableInterrupts();
     next = arc->mNext;
-    if (next) {
+    if (next != NULL) {
         next->mPrev = arc->mPrev;
     }
     prev = arc->mPrev;
-    if (prev) {
+    if (prev != NULL) {
         prev->mNext = arc->mNext;
     }
     arc->mName = 0;

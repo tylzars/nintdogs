@@ -10,10 +10,10 @@ void UpdateDogState1166(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogConditionStateForMode(dog);
@@ -27,17 +27,17 @@ void UpdateDogState1167(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -47,7 +47,7 @@ void UpdateDogState1167(struct DogObject *dog) {
 void UpdateDogState1168(struct DogObject *dog) {
     Vec3 offset;
 
-    if (IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtMost(dog, 0x12)) {
         TurnDogFrontAxis(dog, 0x100);
     }
     dog->mEventValue = 0;
@@ -55,17 +55,17 @@ void UpdateDogState1168(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -75,7 +75,7 @@ void UpdateDogState1168(struct DogObject *dog) {
 void UpdateDogState1169(struct DogObject *dog) {
     Vec3 offset;
 
-    if (IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtMost(dog, 0x12)) {
         TurnDogFrontAxis(dog, 0xff00);
     }
     dog->mEventValue = 0;
@@ -83,17 +83,17 @@ void UpdateDogState1169(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -108,17 +108,17 @@ void UpdateDogState1170(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -133,17 +133,17 @@ void UpdateDogState1171(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -153,7 +153,7 @@ void UpdateDogState1171(struct DogObject *dog) {
 void UpdateDogState1172(struct DogObject *dog) {
     Vec3 offset;
 
-    if (IsDogAnimFrameAtMost(dog, 0x16) != 0) {
+    if (IsDogAnimFrameAtMost(dog, 0x16)) {
         TurnDogFrontAxis(dog, 0xc0);
     }
     dog->mEventValue = 0;
@@ -161,17 +161,17 @@ void UpdateDogState1172(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -181,7 +181,7 @@ void UpdateDogState1172(struct DogObject *dog) {
 void UpdateDogState1173(struct DogObject *dog) {
     Vec3 offset;
 
-    if (IsDogAnimFrameAtMost(dog, 0x16) != 0) {
+    if (IsDogAnimFrameAtMost(dog, 0x16)) {
         TurnDogFrontAxis(dog, 0xff40);
     }
     dog->mEventValue = 0;
@@ -189,17 +189,17 @@ void UpdateDogState1173(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -214,17 +214,17 @@ void UpdateDogState1174(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
-    if (IsDogAnimFrameAtLeast(dog, 0xc) != 0 && IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0xc) && IsDogAnimFrameAtMost(dog, 0x12)) {
         if (PickRandomBelow_inline(0xb4) == 0) {
             StartDogSideState1175(dog, &offset);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogNextAnim(dog, 0, 0x138);
@@ -239,14 +239,14 @@ void UpdateDogState1175(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
     SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
     UpdateDogWalkToTarget(dog, 0x300);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, (s16) (PickRandomBelow_inline(3) + 0x499));
@@ -260,14 +260,14 @@ void UpdateDogState1176(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
     SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
     UpdateDogWalkToTarget(dog, 0x300);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, (s16) (PickRandomBelow_inline(3) + 0x499));

@@ -238,7 +238,7 @@ void UpdateDogViewer(void) {
 
     loader = gDogViewer->mDogLoader;
     prevAnim = gDogViewer->mAnimIndex;
-    if (gDogViewer->mViewInputEnabled != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+    if (gDogViewer->mViewInputEnabled && (u16) (gKeyState.mPressed & 1) != 0) {
         if (loader->mModelObject != NULL) {
             RequestDogModelRelease(loader);
         } else {
@@ -262,14 +262,14 @@ void UpdateDogViewer(void) {
     if ((u16) (gKeyState.mPressed & 0x2000) != 0) {
         gDogViewer->mViewInputEnabled ^= 1;
     }
-    if ((u16) (gKeyState.mPressed & 4) != 0 && gDogViewer->mViewInputEnabled != 0) {
+    if ((u16) (gKeyState.mPressed & 4) != 0 && gDogViewer->mViewInputEnabled) {
         gDogViewer->mPaused ^= 1;
     }
     if (gDogViewer->mPrevSoundSetId != gDogViewer->mSoundSetId) {
         LoadAreaSound(gDogViewer->mSoundSetId);
         gDogViewer->mPrevSoundSetId = gDogViewer->mSoundSetId;
     }
-    if (gDogViewer->mViewInputEnabled == 0) {
+    if (!gDogViewer->mViewInputEnabled) {
         if ((u16) (gKeyState.mPressed & 0x40) != 0) {
             gDogViewer->mTailAngleRow++;
             if (gDogViewer->mTailAngleRow >= DOG_VIEWER_TAIL_ROW_COUNT) {
@@ -356,10 +356,10 @@ s32 RunDogViewer(void) {
     isRunning = TRUE;
     InitDogViewer();
     StartFadeToClear(0x1e);
-    while (isRunning != 0) {
+    while (isRunning) {
         PrepareDisplayFrame();
         UpdateDogViewer();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = FALSE;
         }
         FinishDisplayFrame();

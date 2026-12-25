@@ -8,7 +8,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
                 void (*onDog)(), void (*onFloor)(), void (*onBoxFloor)(), s32 (*onWall)(), void (*onCatch)()) {
     s16 i;
     Vec3 *pushPtr;
-    s32 touched;
+    BOOL touched;
     s32 state;
     void *dog;
     s32 holderIndex;
@@ -21,7 +21,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
     u8 rotation[48];
     Vec3 wallPush;
 
-    touched = 0;
+    touched = FALSE;
     FillVec3_inline(&dogPush, 0);
     pushPtr = &dogPush;
     state = item->mStatus.mState;
@@ -29,17 +29,16 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             holderIndex = item->mStatus.mHolderIndex;
-            if (dog != NULL && i != holderIndex && IsDogIkakuState(dog) == 0) {
-                if (PushOutOfDogBody(dog, &item->mMotion.mPos, radius, pushPtr) != 0) {
+            if (dog != NULL && i != holderIndex && !IsDogIkakuState(dog)) {
+                if (PushOutOfDogBody(dog, &item->mMotion.mPos, radius, pushPtr)) {
                     item->mContactFlags |= 1 << (i + 3);
-                    touched = 1;
+                    touched = TRUE;
                 }
-                if (IsDogInCatchWindow(dog) != 0 && item->mStatus.mContactTimer == 0 &&
-                    (item->mContactFlags & 7) == 0 &&
-                    PushOutOfDogFront(dog, &item->mMotion.mPos, radius, pushPtr) != 0) {
+                if (IsDogInCatchWindow(dog) && item->mStatus.mContactTimer == 0 && (item->mContactFlags & 7) == 0 &&
+                    PushOutOfDogFront(dog, &item->mMotion.mPos, radius, pushPtr)) {
                     item->mContactFlags |= (1 << i);
                     onCatch(item, i);
-                    touched = 1;
+                    touched = TRUE;
                 }
                 if (item->mStatus.mState == 4 || item->mNextState == 4) {
                     dogPush.x = 0;
@@ -48,7 +47,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
                 }
             }
         }
-        if (touched != 0) {
+        if (touched) {
             onDog(item, &dogPush);
         }
     }
@@ -58,10 +57,10 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
         floorPushPtr->y = 0;
         floorPushPtr->z = 0;
         if (onBoxFloor != NULL) {
-            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation) != 0) {
+            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation)) {
                 onBoxFloor(item, &floorPush, rotation);
             }
-        } else if (PushAboveFloor_inline(item, radius, &floorPush) != 0) {
+        } else if (PushAboveFloor_inline(item, radius, &floorPush)) {
             onFloor(item, &floorPush);
         }
     }

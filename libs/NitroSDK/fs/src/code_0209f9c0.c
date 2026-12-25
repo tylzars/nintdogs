@@ -52,7 +52,7 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     ShowMoneyCounter();
     SetKeepTouchEnabled(FALSE);
     if (*greetingShown == 0) {
-        OpenMessageWindow(8, 0x2457, 0, 0, TRUE);
+        OpenMessageWindow(8, 0x2457, 0, NULL, TRUE);
         *greetingShown = TRUE;
     }
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;

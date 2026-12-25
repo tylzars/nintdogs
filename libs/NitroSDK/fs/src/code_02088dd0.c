@@ -45,12 +45,12 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     NNS_SndInit();
     work->mHeap = NNS_SndHeapCreate(heapBuffer, 0xa0000);
     work->mSubHeap = NNS_SndHeapCreate(subHeapBuffer, 0x1b800);
-    ArcInit(&gSoundArc, "/Audio/sound_data.sdat", work->mHeap, 0);
+    ArcInit(&gSoundArc, "/Audio/sound_data.sdat", work->mHeap, FALSE);
     NNS_SndArcPlayerSetup(work->mHeap);
-    gVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, 0, 0, 0);
-    gPartnerVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, 0, 0, 0);
+    gVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, NULL, NULL, 0);
+    gPartnerVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, NULL, NULL, 0);
     func_02072340(work->mSubHeap);
-    ArcInit(&gSoundArc, "/Audio/sound_data.sdat", work->mSubHeap, 0);
+    ArcInit(&gSoundArc, "/Audio/sound_data.sdat", work->mSubHeap, FALSE);
     NNS_SndArcPlayerSetup(work->mSubHeap);
     work->mBaseHeapLevel = NNS_SndHeapSaveState(work->mSubHeap);
     work->mSeqHeapLevel = -1;
@@ -301,7 +301,7 @@ void MuteSound(s32 fadeFrames) {
     s16 i;
     void *dog;
 
-    if (gDogManager) {
+    if (gDogManager != NULL) {
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             if (dog != NULL) {
@@ -343,7 +343,7 @@ s32 PlayScreenOffDogSound(void) {
 }
 
 BOOL IsScreenOffSoundPlaying(void) {
-    if (IsScreenOffChimePlaying() != 0 || gSoundWork.mScreenOffPlayer != NULL) {
+    if (IsScreenOffChimePlaying() || gSoundWork.mScreenOffPlayer != NULL) {
         return TRUE;
     }
     return FALSE;
@@ -400,7 +400,7 @@ struct VoiceClip *gPartnerVoice;
 struct VoiceClip *gVoice;
 struct SoundWork gSoundWork;
 
-s32 IsVoiceRecorded(void) {
+BOOL IsVoiceRecorded(void) {
     return gVoice->mIsRecorded;
 }
 
@@ -435,7 +435,7 @@ void StopPartnerVoice(void) {
 
 // Returns FALSE for 3600 frames after it last returned TRUE
 BOOL TryLockChime(void) {
-    s32 isNewLock;
+    BOOL isNewLock;
 
     if (gSoundWork.mIsChimeLocked) {
         isNewLock = FALSE;

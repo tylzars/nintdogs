@@ -237,10 +237,10 @@ void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene) {
 }
 
 void UpdateDogColorSelectSceneEnter(void) {
-    if (IsCircleWipeDone() == 0) {
+    if (!IsCircleWipeDone()) {
         return;
     }
-    if (IsMainBrightnessFadeClear() == 0) {
+    if (!IsMainBrightnessFadeClear()) {
         return;
     }
     FinishConsoleSceneEnter();
@@ -262,7 +262,7 @@ void UpdateDogColorSelectSceneLeave(void) {
         return;
     }
     if (console->mNextScene == 0x17) {
-        if (IsMainBrightnessFadeFaded() == 0) {
+        if (!IsMainBrightnessFadeFaded()) {
             return;
         }
         ReleaseColorSelectDogs();
@@ -319,7 +319,7 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
         if (params->mItemGroup == 4) {
             for (dogNumber = 0; dogNumber < CountDogs(); dogNumber++) {
                 dog = GetNthHomeDog(dogNumber);
-                if (dog && item->mId == dog->mWornItemId) {
+                if (dog != NULL && item->mId == dog->mWornItemId) {
                     ownedCount--;
                 }
             }

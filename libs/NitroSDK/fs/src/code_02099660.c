@@ -73,7 +73,7 @@ void WorkerRecognizeVoiceLoop(void *arg) {
 }
 
 void InitRecognizeThread(void) {
-    if (gRecognizeThreadCreated != 0) {
+    if (gRecognizeThreadCreated) {
         return;
     }
     InitMessageQueue(&gRecognizeRequestQueue, gRecognizeRequestMessages, 1);
@@ -84,7 +84,7 @@ void InitRecognizeThread(void) {
     gRecognizeThreadCreated = TRUE;
 }
 
-s32 RequestRecognize(s32 mask, s32 kind) {
+BOOL RequestRecognize(s32 mask, s32 kind) {
     return SendMessage(&gRecognizeRequestQueue, (OSMessage) (mask + kind), 0);
 }
 
@@ -150,7 +150,7 @@ s32 SetMicWaveSeconds(s32 seconds) {
 }
 
 void StartMicWaveRecording(struct WaveData *wave) {
-    if (!wave) {
+    if (wave == NULL) {
         return;
     }
     gMicWaveRecording = TRUE;
@@ -169,9 +169,9 @@ void UpdateMicWaveRecording(void) {
     u32 count;
     u32 index;
     s32 sample;
-    s32 stopRequested;
+    BOOL stopRequested;
 
-    if (gMicWaveRecording == 0) {
+    if (!gMicWaveRecording) {
         return;
     }
     block = GetMicSamples();
@@ -195,13 +195,13 @@ void UpdateMicWaveRecording(void) {
     }
     stopRequested = gMicWaveStopRequested;
     gMicWaveSampleCount += count;
-    if (stopRequested == 1) {
+    if (stopRequested == TRUE) {
         gMicWaveRecording = FALSE;
     }
 }
 
 void SetMicWaveInstrument(struct WaveData *wave, s32 bankId, s32 instrument) {
-    WriteWaveHeader(wave, VOICE_WAVE_8BIT, 0, MIC_SAMPLE_RATE, 0, gMicWaveSampleCount);
+    WriteWaveHeader(wave, VOICE_WAVE_8BIT, FALSE, MIC_SAMPLE_RATE, 0, gMicWaveSampleCount);
     SetInstrumentWave(bankId, instrument, 0x3c, wave);
 }
 

@@ -61,7 +61,7 @@ extern struct ClockAndTouch *gClockAndTouch;
 void SetGrowingWipeBrightness(struct CircleWipeState *wipe);
 void SetShrinkingWipeBrightness(struct CircleWipeState *wipe);
 void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line);
-void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows);
+void InitCircleWipe(struct CircleWipeState *wipe, BOOL useWindows);
 void InitSubCircleWipe(void);
 void UpdateGrowingCircleWipe(struct CircleWipeState *wipe);
 void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe);

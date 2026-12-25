@@ -12,12 +12,12 @@ void UpdateTrainingState(void) {
     s32 value;
     s32 x;
     s32 y;
-    s32 done;
+    BOOL done;
 
     gTrainingBook->mState = gTrainingBook->mNextState;
     switch (gTrainingBook->mState) {
         case 0:
-            if (IsSubBrightnessFadeClear() != 0) {
+            if (IsSubBrightnessFadeClear()) {
                 gTrainingBook->mNextState = 1;
             }
             break;
@@ -65,14 +65,14 @@ void UpdateTrainingState(void) {
             }
             break;
         case 3:
-            done = 1;
+            done = TRUE;
             if (gTrainingBook->mSlideDirection == 0) {
                 gTrainingBook->mSlideX += 0xcccc;
                 if (gTrainingBook->mSlideX >= 0x100000) {
                     gTrainingBook->mSlideX = 0x100000;
                     gTrainingBook->mPrevButtonDown = FALSE;
                 } else {
-                    done = 0;
+                    done = FALSE;
                 }
             } else {
                 gTrainingBook->mSlideX -= 0xcccc;
@@ -80,22 +80,22 @@ void UpdateTrainingState(void) {
                     gTrainingBook->mSlideX = -0x100000;
                     gTrainingBook->mNextButtonDown = FALSE;
                 } else {
-                    done = 0;
+                    done = FALSE;
                 }
             }
             gTrainingBook->mPrevButtonShiftX -= 0xcccc;
             if (gTrainingBook->mPrevButtonShiftX <= -0x28000) {
                 gTrainingBook->mPrevButtonShiftX = -0x28000;
             } else {
-                done = 0;
+                done = FALSE;
             }
             gTrainingBook->mNextButtonShiftX += 0xcccc;
             if (gTrainingBook->mNextButtonShiftX >= 0x28000) {
                 gTrainingBook->mNextButtonShiftX = 0x28000;
             } else {
-                done = 0;
+                done = FALSE;
             }
-            if (done != 0) {
+            if (done) {
                 gTrainingBook->mPage = gTrainingBook->mNextPage;
                 PrintTrainingPageText();
                 gTrainingBook->mSlideX = 0;
@@ -103,19 +103,19 @@ void UpdateTrainingState(void) {
             }
             break;
         case 4:
-            done = 1;
+            done = TRUE;
             gTrainingBook->mTextAlpha += 0x2aaa;
             if (gTrainingBook->mTextAlpha >= 0x10000) {
                 gTrainingBook->mTextAlpha = 0x10000;
             } else {
-                done = 0;
+                done = FALSE;
             }
             if (gTrainingBook->mPage > 0) {
                 gTrainingBook->mPrevButtonShiftX += 0xcccc;
                 if (gTrainingBook->mPrevButtonShiftX >= 0) {
                     gTrainingBook->mPrevButtonShiftX = 0;
                 } else {
-                    done = 0;
+                    done = FALSE;
                 }
             }
             if (gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
@@ -123,10 +123,10 @@ void UpdateTrainingState(void) {
                 if (gTrainingBook->mNextButtonShiftX <= 0) {
                     gTrainingBook->mNextButtonShiftX = 0;
                 } else {
-                    done = 0;
+                    done = FALSE;
                 }
             }
-            if (done != 0) {
+            if (done) {
                 gTrainingBook->mSlideDirection = -1;
                 gTrainingBook->mNextState = 1;
             }
@@ -136,7 +136,7 @@ void UpdateTrainingState(void) {
                 StartFadeToFadedPositive(30);
                 StopMusic(30);
             }
-            if (AreBrightnessFadesFaded() != 0) {
+            if (AreBrightnessFadesFaded()) {
                 gTrainingBook->mDone = TRUE;
             }
             break;

@@ -2,7 +2,7 @@
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
 
-void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
+void UpdateDogCircleDog(struct DogObject *dog, void *other, BOOL canSendEvent) {
     s32 step;
     s32 posX;
     s32 xOffset;
@@ -52,7 +52,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             stopSeed = &gDogManager->mRandomSeed;
             stopRoll = *stopSeed * 0x10dcd + 1;
             *stopSeed = stopRoll;
-            if ((u16) ((u32) ((u16) stopRoll * 0x64) >> 0x10) != 0 && IsDogAgainstObstacle(dog) == 0) {
+            if ((u16) ((u32) ((u16) stopRoll * 0x64) >> 0x10) != 0 && !IsDogAgainstObstacle(dog)) {
                 return;
             }
             if (MUL_FIXED12_ROUNDED(xOffset, xOffset) + MUL_FIXED12_ROUNDED(zOffset, zOffset) >
@@ -129,7 +129,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             GetDogPos(other, &dog->mMoveTargetPos);
             SetDogFaceTargetAhead(dog);
             UpdateDogWalkToTarget(dog, 0x300);
-            if (IsDogAnimAtEnd(dog) != 0) {
+            if (IsDogAnimAtEnd(dog)) {
                 SetDogNextAnim(dog, 0, 0x13);
                 SetDogNextAnim(dog, 1, 0);
                 SetDogRunAMotion(dog);
@@ -137,13 +137,13 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
                 dog->mLookMode = 7;
                 dog->mStep = 0;
             }
-            if (canSendEvent == 0) {
+            if (!canSendEvent) {
                 return;
             }
-            if (IsDogAnimFrameAtLeast(dog, 0xa) == 0) {
+            if (!IsDogAnimFrameAtLeast(dog, 0xa)) {
                 return;
             }
-            if (IsDogCollidingWithDog(dog, GetDogIndex(other)) == 0) {
+            if (!IsDogCollidingWithDog(dog, GetDogIndex(other))) {
                 return;
             }
             eventSeed = &gDogManager->mRandomSeed;
@@ -167,7 +167,7 @@ void UpdateDogLookAroundDog(struct DogObject *dog, struct DogObject *other) {
     Vec3 *lowTarget2;
     Vec3 *lowOppositeTarget;
 
-    if (!other) {
+    if (other == NULL) {
         return;
     }
     step = dog->mStep;

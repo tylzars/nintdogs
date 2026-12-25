@@ -4,26 +4,26 @@
 #include "code_020879f4.h"
 
 BOOL FS_WaitAsync(FSFile *file) {
-    s32 needsRun;
+    BOOL needsRun;
     u32 enabled;
-    s32 isBusy;
-    s32 isStillBusy;
+    BOOL isBusy;
+    BOOL isStillBusy;
 
-    needsRun = 0;
+    needsRun = FALSE;
     enabled = OS_DisableInterrupts();
     isBusy = (file->mStat & 1) != 0;
-    if (isBusy != 0) {
+    if (isBusy) {
         needsRun = file->mArc->mList.mNext != file;
-        if (needsRun != 0) {
+        if (needsRun) {
             file->mStat |= 4;
         }
         do {
             SleepThread(&file->mQueue);
             isStillBusy = (file->mStat & 1) != 0;
-        } while (isStillBusy != 0);
+        } while (isStillBusy);
     }
     OS_RestoreInterrupts(enabled);
-    if (needsRun != 0) {
+    if (needsRun) {
         return FSi_ExecuteSyncCommand(file);
     }
     return file->mError == 0;

@@ -4,7 +4,7 @@
 
 struct DogObject;
 
-BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, s32 needsInviteState);
+BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, BOOL needsInviteState);
 void UpdateDogState636(struct DogObject *dog);
 void UpdateDogState637(struct DogObject *dog);
 void UpdateDogState638(struct DogObject *dog);

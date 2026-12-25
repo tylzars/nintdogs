@@ -153,7 +153,7 @@ void UpdateObjTest(void) {
         objTest->mPositions[1] = touchPos;
     }
     ResetOamBuffer_inline(gObjTest->mOam);
-    AddOamBufferCell(gObjTest->mOam, gObjTest->mCell, 0, gObjTest->mPositions, 0, 0);
+    AddOamBufferCell(gObjTest->mOam, gObjTest->mCell, NULL, gObjTest->mPositions, 0, 0);
 }
 
 void UploadObjTestOam(void) {
@@ -170,10 +170,10 @@ s32 RunObjTest(void) {
     running = TRUE;
     InitObjTest();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         UpdateObjTest();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

@@ -6,29 +6,29 @@
 
 FSFile *NextCommand(FSArchive *arc) {
     u32 enabled;
-    s32 isCanceling;
+    BOOL isCanceling;
     FSFile *file;
     FSFile *nextFile;
-    s32 isCanceled;
-    s32 isStopRequested;
-    s32 isStopped;
+    BOOL isCanceled;
+    BOOL isStopRequested;
+    BOOL isStopped;
     FSFile *firstFile;
-    s32 isRunning;
-    s32 isFirstRun;
-    s32 isSync;
-    s32 isStillRunning;
-    s32 isStopPending;
+    BOOL isRunning;
+    BOOL isFirstRun;
+    BOOL isSync;
+    BOOL isStillRunning;
+    BOOL isStopPending;
     FSFile tempFile;
 
     enabled = OS_DisableInterrupts();
     isCanceling = (arc->mFlag & ARCHIVE_FLAG_CANCEL_PENDING) != 0;
-    if (isCanceling != 0) {
+    if (isCanceling) {
         arc->mFlag &= ~ARCHIVE_FLAG_CANCEL_PENDING;
         file = arc->mList.mNext;
-        while (file != 0) {
+        while (file != NULL) {
             nextFile = file->mLink.mNext;
             isCanceled = (file->mStat & FS_FILE_CANCEL_REQUESTED) != 0;
-            if (isCanceled != 0) {
+            if (isCanceled) {
                 if (arc->mList.mNext == file) {
                     arc->mList.mNext = nextFile;
                 }
@@ -41,20 +41,20 @@ FSFile *NextCommand(FSArchive *arc) {
         }
     }
     isStopRequested = (arc->mFlag & FS_ARCHIVE_STOP_REQUESTED) != 0;
-    if (isStopRequested == 0) {
+    if (!isStopRequested) {
         isStopped = (arc->mFlag & FS_ARCHIVE_STOPPED) != 0;
-        if (isStopped == 0 && (firstFile = arc->mList.mNext) != NULL) {
+        if (!isStopped && (firstFile = arc->mList.mNext) != NULL) {
             isRunning = (arc->mFlag & ARCHIVE_FLAG_RUNNING) != 0;
             isFirstRun = isRunning == 0;
-            if (isFirstRun != 0) {
+            if (isFirstRun) {
                 arc->mFlag |= ARCHIVE_FLAG_RUNNING;
             }
             OS_RestoreInterrupts(enabled);
-            if (isFirstRun != 0 && (arc->mProcFlag & (1 << ARCHIVE_COMMAND_START_RUN)) != 0) {
+            if (isFirstRun && (arc->mProcFlag & (1 << ARCHIVE_COMMAND_START_RUN)) != 0) {
                 arc->mProc(firstFile, ARCHIVE_COMMAND_START_RUN);
             }
             isSync = (firstFile->mStat & FILE_STAT_SYNC) != 0;
-            if (isSync == 0) {
+            if (!isSync) {
                 return firstFile;
             }
             WakeupThread(&firstFile->mQueue);
@@ -62,7 +62,7 @@ FSFile *NextCommand(FSArchive *arc) {
         }
     }
     isStillRunning = (arc->mFlag & ARCHIVE_FLAG_RUNNING) != 0;
-    if (isStillRunning != 0) {
+    if (isStillRunning) {
         arc->mFlag &= ~ARCHIVE_FLAG_RUNNING;
         if ((arc->mProcFlag & (1 << ARCHIVE_COMMAND_STOP_RUN)) != 0) {
             InitFile(&tempFile);
@@ -71,7 +71,7 @@ FSFile *NextCommand(FSArchive *arc) {
         }
     }
     isStopPending = (arc->mFlag & FS_ARCHIVE_STOP_REQUESTED) != 0;
-    if (isStopPending != 0) {
+    if (isStopPending) {
         arc->mFlag &= ~FS_ARCHIVE_STOP_REQUESTED;
         arc->mFlag |= FS_ARCHIVE_STOPPED;
         WakeupThread(&arc->mStatQ);
@@ -84,17 +84,17 @@ void FSi_ExecuteAsyncCommand(FSFile *firstFile) {
     FSFile *file;
     FSArchive *arc;
     u32 enabled;
-    s32 isSync;
+    BOOL isSync;
 
     file = firstFile;
     arc = file->mArc;
-    if (!file) {
+    if (file == NULL) {
         return;
     }
     do {
         enabled = OS_DisableInterrupts();
         isSync = (file->mStat & FILE_STAT_SYNC) != 0;
-        if (isSync != 0) {
+        if (isSync) {
             WakeupThread(&file->mQueue);
             return;
         }
@@ -104,5 +104,5 @@ void FSi_ExecuteAsyncCommand(FSFile *firstFile) {
             return;
         }
         file = NextCommand(arc);
-    } while (file);
+    } while (file != NULL);
 }

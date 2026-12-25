@@ -42,62 +42,62 @@ void UpdateBathPartEmitters(s32 part, s32 level, s32 ratio) {
     switch (part) {
         case 0:
             emitter42 = gBathEmitters->mEmitter42;
-            if (emitter42) {
+            if (emitter42 != NULL) {
                 SetBathPartEmitter(emitter42, part, level, -0x6000, 0x19);
             }
             emitter21 = gBathEmitters->mEmitter21;
-            if (emitter21) {
+            if (emitter21 != NULL) {
                 SetBathPartEmitter(emitter21, part, level, -0x41000, 0x64);
             }
             emitter22 = gBathEmitters->mEmitter22;
-            if (!emitter22) {
+            if (emitter22 == NULL) {
                 return;
             }
             SetBathPartEmitter(emitter22, part, level, -0x66000, 0xa7);
             return;
         case 1:
             emitter43 = gBathEmitters->mEmitter43Part1;
-            if (!emitter43) {
+            if (emitter43 == NULL) {
                 return;
             }
             SetBathPartEmitter(emitter43, part, level, -0x6000, 0x19);
             return;
         case 2:
             emitter43b = gBathEmitters->mEmitter43Part2;
-            if (!emitter43b) {
+            if (emitter43b == NULL) {
                 return;
             }
             SetBathPartEmitter(emitter43b, part, level, -0x8000, 0x19);
             return;
         case 3:
             emitter23 = gBathEmitters->mEmitter23;
-            if (emitter23) {
+            if (emitter23 != NULL) {
                 SetBathPartEmitter(emitter23, part, level, -0x66000, 0xa7);
             }
             emitter24 = gBathEmitters->mEmitter24;
-            if (!emitter24) {
+            if (emitter24 == NULL) {
                 return;
             }
             SetBathPartEmitter(emitter24, part, level, -0x5c000, 0xa7);
             return;
         case 4:
             emitter25 = gBathEmitters->mEmitter25;
-            if (emitter25) {
+            if (emitter25 != NULL) {
                 SetBathPartEmitter(emitter25, part, level, -0x5e000, 0xa7);
             }
             emitter26 = gBathEmitters->mEmitter26;
-            if (!emitter26) {
+            if (emitter26 == NULL) {
                 return;
             }
             SetBathPartEmitter(emitter26, part, level, -0x57000, 0xa7);
             return;
         case 5:
             emitter44 = gBathEmitters->mEmitter44;
-            if (emitter44) {
+            if (emitter44 != NULL) {
                 SetBathPartEmitter(emitter44, part, level, -0x39000, 0xa7);
             }
             emitter45 = gBathEmitters->mEmitter45;
-            if (!emitter45) {
+            if (emitter45 == NULL) {
                 return;
             }
             SetBathPartEmitter(emitter45, part, level, -0xa000, 0xff);

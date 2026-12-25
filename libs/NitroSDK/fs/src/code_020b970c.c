@@ -146,7 +146,7 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
     command = gCameraEditCommand + 1;
     switch (command) {
         case 1:
-            if (AddCameraPathKey(gCameraEditPath->mFirstData, &gCameraEditKey, 0x80) != 0) {
+            if (AddCameraPathKey(gCameraEditPath->mFirstData, &gCameraEditKey, 0x80)) {
                 addPath = gCameraEditPath;
                 addPath->mKeyIndex = addPath->mData->mKeyCount - 1;
             }
@@ -155,8 +155,7 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
             afterPath = gCameraEditPath;
             afterData = afterPath->mFirstData;
             afterIndex = afterPath->mKeyIndex;
-            if (afterData->mKeyCount > 0 &&
-                InsertCameraPathKeyAfter(afterData, afterIndex, &gCameraEditKey, 0x80) != 0) {
+            if (afterData->mKeyCount > 0 && InsertCameraPathKeyAfter(afterData, afterIndex, &gCameraEditKey, 0x80)) {
                 IncrementCameraPathKey(gCameraEditPath);
             }
             break;
@@ -170,7 +169,7 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
             break;
         case 4:
             removePath = gCameraEditPath;
-            if (RemoveCameraPathKey(removePath->mFirstData, removePath->mKeyIndex) != 0) {
+            if (RemoveCameraPathKey(removePath->mFirstData, removePath->mKeyIndex)) {
                 DecrementCameraPathKey(gCameraEditPath);
                 changed = 1;
             }
@@ -210,22 +209,22 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
             changed = 1;
             break;
         case 0xb:
-            if (IncrementCameraPathKey(gCameraEditPath) != 0) {
+            if (IncrementCameraPathKey(gCameraEditPath)) {
                 changed = 1;
             }
             break;
         case 0xc:
-            if (DecrementCameraPathKey(gCameraEditPath) != 0) {
+            if (DecrementCameraPathKey(gCameraEditPath)) {
                 changed = 1;
             }
             break;
         case 0xd:
-            if (IncrementCameraPathFrame(gCameraEditPath) != 0) {
+            if (IncrementCameraPathFrame(gCameraEditPath)) {
                 changed = 1;
             }
             break;
         case 0xe:
-            if (DecrementCameraPathFrame(gCameraEditPath) != 0) {
+            if (DecrementCameraPathFrame(gCameraEditPath)) {
                 changed = 1;
             }
             break;
@@ -249,7 +248,7 @@ void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCa
         SetCameraEditOrbitFromView(&gCameraEditKey.mView, &gCameraEditOrbit);
     }
     if (gCameraEditPlaying != 0) {
-        if (IncrementCameraPathFrame(gCameraEditPath) != 0) {
+        if (IncrementCameraPathFrame(gCameraEditPath)) {
             ComputeCameraPathView(gCameraEditPath);
             GetCameraPathView(gCameraEditPath, &gCameraEditKey.mView);
             ApplyCameraView(&gCameraEditKey.mView, fieldCamera);
@@ -296,7 +295,7 @@ void InitDogCamera(struct DogCamera *camera) {
     camera->mCutRequested = TRUE;
     camera->mTargetEaseTimer = 0;
     camera->mEaseStartTarget = camera->mView.mTarget;
-    if (DoesAnyDogHaveSetupBit2() != 0) {
+    if (DoesAnyDogHaveSetupBit2()) {
         camera->mFieldViewPending = TRUE;
     } else {
         camera->mFieldViewPending = FALSE;

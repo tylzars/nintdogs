@@ -49,7 +49,7 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mIsHolderNotified = FALSE;
     SetupItemSound(&item->mSound, item->mStatus.mKind);
     item->mUnk_1dc = 0;
-    item->mUnk_1e0 = 0;
+    item->mUnk_1e0 = NULL;
     item->mEnterStateCallback = NULL;
     item->mUpdateStateCallback = NULL;
     item->mPlaceCallback = NULL;
@@ -64,7 +64,7 @@ void InitItem(struct ItemObject *item, s32 kind) {
     if (item->mModelObject.mModel == NULL) {
         return;
     }
-    if (item) {
+    if (item != NULL) {
         SetModelEmission(&item->mModelObject,
                          (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }

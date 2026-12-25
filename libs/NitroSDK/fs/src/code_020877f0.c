@@ -9,11 +9,11 @@
 #include "code_02088380.h"
 #include "code_02087670.h"
 
-static inline s32 HasFileStat_inline(FSFile *file, u32 mask) {
-    return (file->mStat & mask) ? 1 : 0;
+static inline BOOL HasFileStat_inline(FSFile *file, u32 mask) {
+    return (file->mStat & mask) ? TRUE : FALSE;
 }
 
-u32 SendArchiveCommand(FSFile *file, u32 command) {
+BOOL SendArchiveCommand(FSFile *file, u32 command) {
     FSArchive *arc;
     u32 commandBit;
     u32 enabled;
@@ -27,7 +27,7 @@ u32 SendArchiveCommand(FSFile *file, u32 command) {
     if (arc->mFlag & ARCHIVE_FLAG_UNLOADING) {
         FSi_ReleaseCommand(file, ARCHIVE_RESULT_CANCELED);
         OS_RestoreInterrupts(enabled);
-        return 0;
+        return FALSE;
     }
     if (commandBit & ARCHIVE_SYNC_COMMAND_BITS_MASK) {
         file->mStat |= FILE_STAT_SYNC;
@@ -41,12 +41,12 @@ u32 SendArchiveCommand(FSFile *file, u32 command) {
         }
         if (!HasFileStat_inline(file, FILE_STAT_SYNC)) {
             FSi_ExecuteAsyncCommand(file);
-            return 1;
+            return TRUE;
         }
     } else {
         if (!HasFileStat_inline(file, FILE_STAT_SYNC)) {
             OS_RestoreInterrupts(enabled);
-            return 1;
+            return TRUE;
         }
         do {
             SleepThread(&file->mQueue);
@@ -57,19 +57,19 @@ u32 SendArchiveCommand(FSFile *file, u32 command) {
 }
 
 void NotifyArchiveAsyncEnd(FSArchive *arc, s32 result) {
-    s32 isAsync;
+    BOOL isAsync;
     FSFile *waitingFile;
     u32 enabled;
     FSFile *file;
     FSFile *nextFile;
 
     isAsync = (arc->mFlag & FS_ARCHIVE_ASYNC_BUSY) != 0;
-    if (isAsync != 0) {
+    if (isAsync) {
         file = arc->mList.mNext;
         arc->mFlag &= ~FS_ARCHIVE_ASYNC_BUSY;
         FSi_ReleaseCommand(file, result);
         nextFile = NextCommand(arc);
-        if (!nextFile) {
+        if (nextFile == NULL) {
             return;
         }
         FSi_ExecuteAsyncCommand(nextFile);

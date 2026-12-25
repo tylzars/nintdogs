@@ -131,7 +131,7 @@ static inline void UpdateDogState585And586(struct DogObject *dog) {
     s32 mode;
     s32 roll;
 
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     mode = gFieldSetup->mMode;

@@ -7,7 +7,7 @@ void UpdateDogState673(struct DogObject *dog) {
 }
 
 static inline void UpdateDogState674AtRandom_inline(struct DogObject *dog, s32 kind) {
-    s32 isDone;
+    BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
     UpdateDogState673To716Ex(dog, kind, isDone);
 }
@@ -122,7 +122,7 @@ static inline void UpdateDogState693And703_inline(void *dog, s32 firstFrame, s32
     s32 bodySize2;
 
     bodySize = GetDogBodySize(dog);
-    if (AddDogFrontVelocityBetweenFrames(dog, firstFrame, lastFrame, MUL_FIXED12_ROUNDED_S64(bodySize, 0x5c)) == 0) {
+    if (!AddDogFrontVelocityBetweenFrames(dog, firstFrame, lastFrame, MUL_FIXED12_ROUNDED_S64(bodySize, 0x5c))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityBetweenFrames(dog, nextFirstFrame, nextLastFrame, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x76));
     }
@@ -142,7 +142,7 @@ void UpdateDogState695(struct DogObject *dog) {
     s32 bodySize2;
 
     bodySize = GetDogBodySize(dog);
-    if (AddDogSideVelocityUpToFrame(dog, 0x16, MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d)) == 0) {
+    if (!AddDogSideVelocityUpToFrame(dog, 0x16, MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0xba));
     }
@@ -154,7 +154,7 @@ void UpdateDogState696(struct DogObject *dog) {
     s32 bodySize2;
 
     bodySize = GetDogBodySize(dog);
-    if (AddDogSideVelocityUpToFrame(dog, 0x16, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d)) == 0) {
+    if (!AddDogSideVelocityUpToFrame(dog, 0x16, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x5d))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0xba));
     }

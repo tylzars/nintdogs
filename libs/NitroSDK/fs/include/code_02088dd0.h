@@ -64,7 +64,7 @@ struct SoundWork *UsePartnerVoice(void);
 struct VoiceClip *GetActiveVoice(void);
 void StopVoiceRecording(void);
 void EraseVoice(void);
-s32 IsVoiceRecorded(void);
+BOOL IsVoiceRecorded(void);
 BOOL PlayFriendInfoVoice(void);
 BOOL PlayMessageVoice(void);
 void StopPartnerVoice(void);
@@ -83,9 +83,9 @@ static inline void SetTrackVolume_inline(struct NNSSndSeqPlayer **handle, u32 tr
     }
 }
 
-static inline s32 IsItemMusicActive_inline(void) {
-    if (gMusic.mItemMusicHandle != 0 || gMusic.mIsItemMusicOn != 0) {
-        return 1;
+static inline BOOL IsItemMusicActive_inline(void) {
+    if (gMusic.mItemMusicHandle != NULL || gMusic.mIsItemMusicOn) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

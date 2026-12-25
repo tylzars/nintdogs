@@ -113,7 +113,7 @@ BOOL PickDogCurrentKindState(struct DogObject *dog) {
             }
             break;
         case 6:
-            if (IsMode11Settle4Dog(dog) != 0) {
+            if (IsMode11Settle4Dog(dog)) {
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
                         SetDogState(dog, 0x386);
@@ -144,7 +144,7 @@ BOOL PickDogCurrentKindState(struct DogObject *dog) {
             }
             break;
         case 8:
-            if (IsMode11Settle4Dog(dog) != 0) {
+            if (IsMode11Settle4Dog(dog)) {
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
                         SetDogState(dog, 0x395);

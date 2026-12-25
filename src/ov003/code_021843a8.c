@@ -11,7 +11,7 @@
 void UpdateDogState412And421(struct DogObject *dog, s32 side) {
     s32 animOffset;
 
-    if (UpdateDogSideHold(dog, 3, side) != 0) {
+    if (UpdateDogSideHold(dog, 3, side)) {
         if (gFieldControl->mTouchOffsetY < 0xa) {
             SetDogNextAnim(dog, 0, (s16) (side + 0x1b8));
             if (dog->mStateFrames <= 0x1e) {
@@ -54,7 +54,7 @@ void UpdateDogState412And421(struct DogObject *dog, s32 side) {
             dog->mAimModes[1] = 0;
             return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0xef);
@@ -67,7 +67,7 @@ void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side) {
     Vec3 xAxis;
     Vec3 offset;
 
-    if (UpdateDogSideHold(dog, pose, side) != 0) {
+    if (UpdateDogSideHold(dog, pose, side)) {
         xAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].x;
         xAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
         xAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
@@ -75,7 +75,7 @@ void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side) {
         xAxis.z = xAxisZ;
         VEC_Subtract(&dog->mWaistPos, &dog->mHandPos[(s16) side], &offset);
         passesDotTest = side != 0 ? IsDotPositive(&xAxis, &offset) == 0 : IsDotPositive(&xAxis, &offset);
-        if (passesDotTest != 0) {
+        if (passesDotTest) {
             SetDogNextAnim(dog, 0, (s16) (0x83 - side));
             return;
         }
@@ -86,7 +86,7 @@ void UpdateDogSideHoldByCameraX(struct DogObject *dog, s32 pose, s32 side) {
 }
 
 void UpdateDogSideHoldOrExit(struct DogObject *dog, s32 pose, s32 side) {
-    if (UpdateDogSideHold(dog, pose, side) != 0) {
+    if (UpdateDogSideHold(dog, pose, side)) {
         return;
     }
     SetDogState(dog, (s16) (pose + 0xec));
@@ -330,7 +330,7 @@ void UpdateDogState445(struct DogObject *dog) {
     } else {
         dog->mCursorKind = FALSE;
     }
-    if (isAnimEnd == 0) {
+    if (!isAnimEnd) {
         return;
     }
     SetDogState(dog, 0xec);
@@ -350,7 +350,7 @@ void UpdateDogState446(struct DogObject *dog) {
     } else {
         dog->mCursorKind = FALSE;
     }
-    if (isAnimEnd == 0) {
+    if (!isAnimEnd) {
         return;
     }
     SetDogState(dog, 0xed);
@@ -370,7 +370,7 @@ void UpdateDogState447(struct DogObject *dog) {
     } else {
         dog->mCursorKind = FALSE;
     }
-    if (isAnimEnd == 0) {
+    if (!isAnimEnd) {
         return;
     }
     SetDogState(dog, 0xee);
@@ -390,7 +390,7 @@ void UpdateDogState448(struct DogObject *dog) {
     } else {
         dog->mCursorKind = FALSE;
     }
-    if (isAnimEnd == 0) {
+    if (!isAnimEnd) {
         return;
     }
     SetDogState(dog, 0xef);
@@ -410,7 +410,7 @@ void UpdateDogState449(struct DogObject *dog) {
     } else {
         dog->mCursorKind = FALSE;
     }
-    if (isAnimEnd == 0) {
+    if (!isAnimEnd) {
         return;
     }
     SetDogState(dog, 0xf0);
@@ -430,7 +430,7 @@ void UpdateDogState450(struct DogObject *dog) {
     } else {
         dog->mCursorKind = FALSE;
     }
-    if (isAnimEnd == 0) {
+    if (!isAnimEnd) {
         return;
     }
     SetDogState(dog, 0xf1);

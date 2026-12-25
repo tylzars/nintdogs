@@ -6,14 +6,14 @@
 #include "code_020a54c0.h"
 
 void UpdateDogState1117(struct DogObject *dog) {
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x452);
 }
 
 void UpdateDogState1118(struct DogObject *dog) {
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x45f);
@@ -31,14 +31,14 @@ void UpdateDogState1119(struct DogObject *dog) {
 }
 
 void UpdateDogState1120(struct DogObject *dog) {
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x453);
 }
 
 void UpdateDogState1121(struct DogObject *dog) {
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x462);
@@ -57,7 +57,7 @@ void UpdateDogState1122(struct DogObject *dog) {
 }
 
 void UpdateDogState1123(struct DogObject *dog) {
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x453);
@@ -106,7 +106,7 @@ void UpdateDogState1126(struct DogObject *dog) {
         }
     }
     UpdateDogBrushCounters(dog, &dog->mHeadPos, 0x668, NULL, 0);
-    if (UpdateDogBrushFace(dog, 0x3c, 0xc, 0) == 0) {
+    if (!UpdateDogBrushFace(dog, 0x3c, 0xc, 0)) {
         SetDogFaceForCondition0(dog);
     }
     dog->mStateCounter++;
@@ -164,7 +164,7 @@ void UpdateDogState1127(struct DogObject *dog) {
         case 0x1b7:
         case 0x1bc:
         case 0x1bd:
-            if (IsDogAnimAtEnd(dog) != 0) {
+            if (IsDogAnimAtEnd(dog)) {
                 SetDogNextAnim(dog, 0, 0x2d);
             }
             break;
@@ -191,7 +191,7 @@ void UpdateDogState1127(struct DogObject *dog) {
         }
     }
     UpdateDogBrushCounters(dog, &dog->mChestOffsetPos, 0x802, dog->mWaistTailOffsetPos, 0x802);
-    if (UpdateDogBrushFace(dog, 0x3c, 0xc, 0) == 0) {
+    if (!UpdateDogBrushFace(dog, 0x3c, 0xc, 0)) {
         SetDogFaceForCondition0(dog);
     }
     dog->mStateCounter++;
@@ -215,7 +215,7 @@ void UpdateDogState1124(struct DogObject *dog) {
     }
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    if (timedOut == 0) {
+    if (!timedOut) {
         return;
     }
     SetDogState(dog, 0x451);
@@ -232,7 +232,7 @@ void UpdateDogState1125(struct DogObject *dog) {
     }
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    if (animEnded == 0) {
+    if (!animEnded) {
         return;
     }
     SetDogState(dog, 0x451);
@@ -273,9 +273,9 @@ void UpdateDogState1130(struct DogObject *dog) {
     } else {
         touchInput = gFieldControl;
         itemIndex = touchInput->mItemIndex;
-        if (IsState1130ItemCategory8(itemIndex) != 0 && (touchInput->mTouch.mFlags & 1) != 0) {
+        if (IsState1130ItemCategory8(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
             item = GetItemOrNull_inline2(itemIndex);
-            if (item && GetBrushTipPos(item, &itemPos) != 0) {
+            if (item != NULL && GetBrushTipPos(item, &itemPos)) {
                 GetDogJointWorldMtx(dog, &jointMtxA, 2);
                 GetDogJointWorldMtx(dog, &jointMtxB, 4);
                 SetVec3_inline(&jointPosA, jointMtxA.mRows[3].x, jointMtxA.mRows[3].y, jointMtxA.mRows[3].z);
@@ -363,7 +363,7 @@ void UpdateDogState1130(struct DogObject *dog) {
             dog->mCounters.mTouchMoveLevel = timer - 1;
         }
     }
-    if (animSet != 0) {
+    if (animSet) {
         return;
     }
     switch (step) {

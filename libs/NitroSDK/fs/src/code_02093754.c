@@ -16,7 +16,7 @@ BOOL ComputeVoiceEnvelope(struct VoicePattern *pattern, s16 *samples, s32 sample
     s32 upper;
     s32 slot;
     s32 lower;
-    s32 isValid;
+    BOOL isValid;
     s32 smoothUpper;
     s32 smoothLower;
     s32 fullCount;

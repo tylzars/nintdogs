@@ -71,7 +71,7 @@ static inline s32 GetDefaultCameraState_inline(void) {
     s32 category;
 
     category = GetItemCategory(gFieldControl->mItemId);
-    return ((category == 0 || category == 1) && IsAnyItemInUse() != 0) ? 3 : 2;
+    return ((category == 0 || category == 1) && IsAnyItemInUse()) ? 3 : 2;
 }
 
 static inline void SetDogCameraIdle_inline(struct DogCamera *camera) {
@@ -179,7 +179,7 @@ void SetupDogCameraMode1(struct DogCamera *camera) {
     state = GetDefaultCameraState_inline();
     RequestDogCameraState(camera, state, -1, CAMERA_BLEND_DEFAULT);
     camera->mIsHeld = FALSE;
-    if (IsAnyItemInUse() == 0) {
+    if (!IsAnyItemInUse()) {
         return;
     }
     category = GetItemCategory(gFieldControl->mItemId);
@@ -195,22 +195,22 @@ void SetupDogCameraMode1(struct DogCamera *camera) {
     }
 }
 
-static inline s32 IsDogActionCameraState_inline(s32 state) {
+static inline BOOL IsDogActionCameraState_inline(s32 state) {
     switch (state) {
         case 6:
         case 8:
         case 10:
         case 12:
         case 14:
-            return 1;
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
 static inline void *GetDogCameraMode1Item_inline(s32 index) {
     if (index < 0 || gItemManager->mItemCount <= index) {
-        return 0;
+        return NULL;
     }
     return gItemManager->mItems[index];
 }
@@ -267,20 +267,20 @@ void UpdateDogCameraMode1(struct DogCamera *camera) {
     }
     switch (GetItemCategory(gFieldControl->mItemId)) {
         case 0xb:
-            if (IsAnyItemInUse() != 0) {
+            if (IsAnyItemInUse()) {
                 UpdateItemCategory11Camera(camera);
                 return;
             }
             break;
         case 0xc:
-            if (IsAnyItemInUse() != 0) {
+            if (IsAnyItemInUse()) {
                 UpdateItemCategory12Camera(camera);
                 return;
             }
             break;
         case 0x11:
             SetCameraOrbitMode(CAMERA_ORBIT_MODE_INPUT);
-            if (item == 0) {
+            if (item == NULL) {
                 return;
             }
             targetDog = GetPianoCameraDog(item);
@@ -319,11 +319,11 @@ BOOL AddCameraPathKey(struct CameraPathData *path, struct CameraPathKey *key, s3
     count = path->mKeyCount;
     keys = path->mKeys;
     if (count - 1 >= limit) {
-        return 0;
+        return FALSE;
     }
     keys[count] = *key;
     path->mKeyCount++;
-    return 1;
+    return TRUE;
 }
 
 BOOL InsertCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPathKey *key, s32 limit) {
@@ -341,7 +341,7 @@ BOOL InsertCameraPathKey(struct CameraPathData *path, s32 index, struct CameraPa
             source[1] = *source;
         }
         keys[index] = *key;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }

@@ -13,7 +13,7 @@ BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     state = dog->mState;
     nearItem = FALSE;
     if (state >= 0x451 && state <= 0x46a) {
-        if (GetHeldStateItemLine(&itemPos, &linePoint) != 0) {
+        if (GetHeldStateItemLine(&itemPos, &linePoint)) {
             if (IsNearState1130Line(dog, dog->mWaistTailOffsetPos, &itemPos, &linePoint,
                                     gDogBreedParams[dog->mSaveData->mBreed].mWaistRubRadiusSquared)) {
                 nearItem = TRUE;
@@ -28,7 +28,7 @@ BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
             }
         }
     }
-    if (nearItem != 0) {
+    if (nearItem) {
         touchInput = gFieldControl;
         moveY = touchInput->mTouchMoveY;
         moveX = touchInput->mTouchMoveX;

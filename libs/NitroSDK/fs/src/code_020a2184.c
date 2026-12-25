@@ -15,7 +15,7 @@ void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     }
     RequestCircleWipeEnd();
     for (i = 0; i < 5; i++) {
-        if (scene->mRowSlides[i].mIsDone == 0) {
+        if (!scene->mRowSlides[i].mIsDone) {
             scene->mRowSlides[i].mOffsetX -= 0x10;
             if (i % 2 == 0) {
                 x = -scene->mRowSlides[i].mOffsetX;
@@ -38,7 +38,7 @@ void UpdateHotelSelectSceneEnter(struct HotelSelectScene *scene) {
             SetCellOffset(2, scene->mHotelDogCells[i].mIconCellId, rowX, 0);
             SetCellOffset(2, scene->mHotelDogCells[i].mNameCellId, rowX, 0);
             if (scene->mRowSlides[i].mOffsetX == 0) {
-                scene->mRowSlides[i].mIsDone = 1;
+                scene->mRowSlides[i].mIsDone = TRUE;
             }
         }
         allArrived &= scene->mRowSlides[i].mIsDone;

@@ -155,8 +155,8 @@ void SetG3xSwapBits(struct DisplaySettings *settings, s32 sortMode, s32 bufferMo
 void SetSubObjVRamModeBmp(struct DisplaySettings *settings, s32 value);
 void SetMainObjVRamModeChar(struct DisplaySettings *settings, s32 value);
 void SetSubObjVRamModeChar(struct DisplaySettings *settings, s32 value);
-void ApplyBg2Cnt(struct Bg23Cnt *cnt, s32 isMainScreen);
-void ApplyBg3Cnt(struct Bg23Cnt *cnt, s32 isMainScreen);
+void ApplyBg2Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen);
+void ApplyBg3Cnt(struct Bg23Cnt *cnt, BOOL isMainScreen);
 s32 InitDisplayFromSettings(struct DisplaySettings *settings);
 struct DisplaySettings **DisableAllBanksAndNullDisplaySettings(void);
 s32 RunFrames(s32 frameCount);

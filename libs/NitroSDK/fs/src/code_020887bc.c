@@ -22,18 +22,18 @@ void FS_EndOverlay(FSOverlayInfo *info) {
         totalSize = info->mRamSize + info->mBssSize;
         end = start + info->mRamSize;
         bssEnd = end + (totalSize - info->mRamSize);
-        removedHead = 0;
-        removedTail = 0;
+        removedHead = NULL;
+        removedTail = NULL;
         enabled = OS_DisableInterrupts();
-        keptPrev = 0;
+        keptPrev = NULL;
         head = gGlobalDestructorChain;
         entry = head;
-        while (entry != 0) {
+        while (entry != NULL) {
             destructor = (u32) entry->mDtor;
             next = entry->mNext;
             object = entry->mObj;
             if ((destructor >= start && destructor < end) || (object >= end && object < bssEnd)) {
-                if (removedTail != 0) {
+                if (removedTail != NULL) {
                     removedTail->mNext = entry;
                 } else {
                     removedHead = entry;
@@ -42,9 +42,9 @@ void FS_EndOverlay(FSOverlayInfo *info) {
                     gGlobalDestructorChain = next;
                     head = next;
                 }
-                entry->mNext = 0;
+                entry->mNext = NULL;
                 removedTail = entry;
-                if (keptPrev != 0) {
+                if (keptPrev != NULL) {
                     keptPrev->mNext = next;
                 }
             } else {
@@ -53,20 +53,20 @@ void FS_EndOverlay(FSOverlayInfo *info) {
             entry = next;
         }
         OS_RestoreInterrupts(enabled);
-        if (removedHead == 0) {
+        if (removedHead == NULL) {
             return;
         }
         do {
             next = removedHead->mNext;
-            if (removedHead->mDtor != 0) {
+            if (removedHead->mDtor != NULL) {
                 removedHead->mDtor(removedHead->mObj);
             }
             removedHead = next;
-        } while (removedHead != 0);
+        } while (removedHead != NULL);
     }
 }
 
-u32 FS_UnloadOverlayImage(FSOverlayInfo *info) {
+BOOL FS_UnloadOverlayImage(FSOverlayInfo *info) {
     FS_EndOverlay(info);
     return (u32) 1;
 }

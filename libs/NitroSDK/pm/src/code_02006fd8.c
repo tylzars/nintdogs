@@ -58,7 +58,7 @@ void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line) {
     reg_G2S_DB_WIN1V = CIRCLE_WIPE_LINE_COUNT;
 }
 
-void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows) {
+void InitCircleWipe(struct CircleWipeState *wipe, BOOL useWindows) {
     s32 index;
 
     wipe->mUnk_00 = FALSE;
@@ -183,21 +183,21 @@ void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
     }
 }
 
-static inline void SetSubWin0Planes_inline(s32 planes, s32 effect) {
+static inline void SetSubWin0Planes_inline(s32 planes, BOOL effect) {
     u32 value;
 
     value = (reg_G2S_DB_WININ & ~0x3f) | planes;
-    if (effect != 0) {
+    if (effect) {
         value |= 0x20;
     }
     reg_G2S_DB_WININ = value;
 }
 
-static inline void SetSubWin1Planes_inline(s32 planes, s32 effect) {
+static inline void SetSubWin1Planes_inline(s32 planes, BOOL effect) {
     u32 value;
 
     value = (reg_G2S_DB_WININ & ~0x3f00) | planes;
-    if (effect != 0) {
+    if (effect) {
         value |= 0x2000;
     }
     reg_G2S_DB_WININ = value;
@@ -212,7 +212,7 @@ void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cente
     wipe->mWipeFrames = 0;
     wipe->mWipeFrameCount = frameCount;
     wipe->mUpdateCallback = UpdateGrowingCircleWipe;
-    if (wipe->mUseWindows == 0) {
+    if (!wipe->mUseWindows) {
         wipe->mHBlankCallback = NULL;
         wipe->mBeforeTransferCallback = NULL;
     } else {
@@ -247,7 +247,7 @@ void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cen
     wipe->mWipeFrames = index;
     wipe->mWipeFrameCount = frameCount;
     wipe->mUpdateCallback = UpdateShrinkingCircleWipe;
-    if (wipe->mUseWindows == 0) {
+    if (!wipe->mUseWindows) {
         wipe->mHBlankCallback = NULL;
         wipe->mBeforeTransferCallback = NULL;
     } else {
@@ -350,7 +350,7 @@ struct SizedTextCanvas *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, 
     fill = 0;
     MIi_CpuClear16(fill, chars, size);
     canvas = HeapAlloc(heap, sizeof(struct SizedTextCanvas));
-    InitTextCanvas(&canvas->mCanvas, chars, width, height, colorMode, 0);
+    InitTextCanvas(&canvas->mCanvas, chars, width, height, colorMode, NULL);
     canvas->mCharSize = size;
     return canvas;
 }
@@ -421,7 +421,7 @@ BOOL IsRtcTimeValid(struct RTCTime *time) {
         return FALSE;
     }
     if (time->mMinute >= 0x3c) {
-        return 0;
+        return FALSE;
     }
     return time->mSecond < 0x3c;
 }
@@ -463,10 +463,10 @@ void StoreRtcReading(RTCResult result, void *arg) {
     if (result != RTC_RESULT_SUCCESS) {
         return;
     }
-    if (IsRtcDateValid_inline(&clock->mReadDate) == 0) {
+    if (!IsRtcDateValid_inline(&clock->mReadDate)) {
         return;
     }
-    if (IsRtcTimeValid_inline(&clock->mReadTime) == 0) {
+    if (!IsRtcTimeValid_inline(&clock->mReadTime)) {
         return;
     }
     clock->mDate = clock->mReadDate;
@@ -495,7 +495,7 @@ struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap) {
 
     clock = HeapAlloc(heap, sizeof(struct ClockAndTouch));
     TP_Init();
-    if (TP_GetUserInfo(&calibration) != 0) {
+    if (TP_GetUserInfo(&calibration)) {
         TP_SetCalibrateParam(&calibration);
     }
     SendTouchCommand3(3, 0x1e);
@@ -529,7 +529,7 @@ s32 UpdateClockAndTouch(void) {
     TPData sample;
 
     TP_RequestSamplingAsync();
-    if (TP_WaitCalibratedResult(&sample) == 0) {
+    if (!TP_WaitCalibratedResult(&sample)) {
         touchRecord = gClockAndTouch;
         touchRecord->mTouch = sample;
     }

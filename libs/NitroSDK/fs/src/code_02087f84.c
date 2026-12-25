@@ -5,31 +5,31 @@
 #include "code_02087edc.h"
 #include "rom_archive_init_and_callbacks.h"
 
-extern u32 is_init;
+extern BOOL is_init;
 void FSi_InitRom(u32 dmaNo);
-u32 SendArchiveCommand(FSFile *a0, u32 a1);
+BOOL SendArchiveCommand(FSFile *a0, u32 a1);
 BOOL FS_WaitAsync(FSFile *a0);
 
-u32 is_init;
+BOOL is_init;
 
 void FS_Init(u32 dmaNo) {
-    if (is_init != 0) {
+    if (is_init) {
         return;
     }
-    is_init = 1;
+    is_init = TRUE;
     FSi_InitRom(dmaNo);
 }
 
 void InitFile(FSFile *file) {
-    file->mLink.mPrev = 0;
+    file->mLink.mPrev = NULL;
     file->mLink.mNext = file->mLink.mPrev;
     file->mQueue = 0;
-    file->mArc = 0;
+    file->mArc = NULL;
     file->mCommand = 14;
     file->mStat = 0;
 }
 
-u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
+BOOL FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
     FileCommandData startDir;
     FSArchive *arc;
     s32 nameLen;
@@ -48,11 +48,11 @@ u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
             }
             if (path[nameLen] == ':') {
                 arc = FS_FindArchive((const char *) path, nameLen);
-                if (arc == 0) {
-                    return 0;
+                if (arc == NULL) {
+                    return FALSE;
                 }
                 if (((arc->mFlag & 2) ? 1 : 0) == 0) {
-                    return 0;
+                    return FALSE;
                 }
                 startDir.h.mArc = arc;
                 startDir.h.mPos = 0;
@@ -69,17 +69,17 @@ u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
     file->mArc = startDir.h.mArc;
     file->mPath = path;
     file->mArg = startDir;
-    if (dir != 0) {
-        file->mFindDirectory = 1;
+    if (dir != NULL) {
+        file->mFindDirectory = TRUE;
         file->mResult = dir;
     } else {
-        file->mFindDirectory = 0;
+        file->mFindDirectory = FALSE;
         file->mResult = result;
     }
     return SendArchiveCommand(file, 4);
 }
 
-s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
+s32 ReadFileCore(FSFile *file, void *dst, s32 len, BOOL isAsync) {
     s32 requestedLen = len;
     s32 startPos = file->mPosition;
     s32 endPos = file->mProp.p.mEndPos;
@@ -92,12 +92,12 @@ s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
     }
     file->mArg.w.mUnk_04 = requestedLen;
     file->mArg.w.mUnk_08 = len;
-    if (isAsync == 0) {
+    if (!isAsync) {
         file->mStat |= 4;
     }
     SendArchiveCommand(file, 0);
-    if (isAsync == 0) {
-        if (FS_WaitAsync(file) != 0) {
+    if (!isAsync) {
+        if (FS_WaitAsync(file)) {
             len = file->mPosition - startPos;
         } else {
             len = -1;
@@ -106,45 +106,45 @@ s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
     return len;
 }
 
-u32 ConvertPathToFileID(FSFileID *fileId, const char *path) {
+BOOL ConvertPathToFileID(FSFileID *fileId, const char *path) {
     FSFile file;
 
     InitFile(&file);
-    return FindPath(&file, (const u8 *) path, fileId, 0) != 0;
+    return FindPath(&file, (const u8 *) path, fileId, NULL) != 0;
 }
 
-u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId) {
+BOOL OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId) {
     file->mArc = arc;
     file->mArg.w.mUnk_08 = fileId;
     file->mArg.w.mUnk_00 = start;
     file->mArg.w.mUnk_04 = end;
-    if (SendArchiveCommand(file, 7) == 0) {
-        return 0;
+    if (!SendArchiveCommand(file, 7)) {
+        return FALSE;
     }
     file->mStat |= 0x10;
     file->mStat &= ~0x20;
-    return 1;
+    return TRUE;
 }
 
-u32 OpenFileFast(FSFile *file, FSFileID fileId) {
-    if (fileId.mArc == 0) {
-        return 0;
+BOOL OpenFileFast(FSFile *file, FSFileID fileId) {
+    if (fileId.mArc == NULL) {
+        return FALSE;
     }
     file->mArc = fileId.mArc;
     file->mArg.d.mId = fileId;
-    if (SendArchiveCommand(file, 6) == 0) {
-        return 0;
+    if (!SendArchiveCommand(file, 6)) {
+        return FALSE;
     }
     file->mStat |= 0x10;
     file->mStat &= ~0x20;
-    return 1;
+    return TRUE;
 }
 
 BOOL FS_OpenFile(FSFile *file, const char *path) {
     FSFileID fileID;
 
-    if (ConvertPathToFileID(&fileID, path) != 0) {
-        if (OpenFileFast(file, fileID) != 0) {
+    if (ConvertPathToFileID(&fileID, path)) {
+        if (OpenFileFast(file, fileID)) {
             return TRUE;
         }
     }
@@ -152,10 +152,10 @@ BOOL FS_OpenFile(FSFile *file, const char *path) {
 }
 
 BOOL FS_CloseFile(FSFile *file) {
-    if (SendArchiveCommand(file, 8) == 0) {
+    if (!SendArchiveCommand(file, 8)) {
         return FALSE;
     }
-    file->mArc = 0;
+    file->mArc = NULL;
     file->mCommand = ARCHIVE_COMMAND_INDEX_UNSET;
     file->mStat &= ~(FILE_STATUS_BIT_IS_FILE | FILE_STATUS_BIT_IS_DIRECTORY);
     return TRUE;

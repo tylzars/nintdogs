@@ -35,7 +35,7 @@ void LoadMusicBoxFile(struct MusicBoxData *data, s32 boxNo) {
     box = &gMusicBox;
     InitFile(&file);
     snprintf(path, 0x80, "/Audio/%s.mbox", gMusicBoxNames[boxNo]);
-    if (FS_OpenFile(&file, path) == 0) {
+    if (!FS_OpenFile(&file, path)) {
         return;
     }
     FS_ReadFile(&file, data, file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04);
@@ -156,12 +156,12 @@ void UpdateMusicBox(void) {
     struct NNSSndSeqPlayer **handle;
 
     box = &gMusicBox;
-    if (box->mIsLoaded == 0) {
+    if (!box->mIsLoaded) {
         return;
     }
-    if (box->mIsTurned == 0) {
+    if (!box->mIsTurned) {
         handle = &box->mHandle;
-        if (box->mBoxNo == 3 && *handle) {
+        if (box->mBoxNo == 3 && *handle != NULL) {
             func_02070f88(handle, 0xa);
             NNS_SndHandleReleaseSeq(handle);
         }
@@ -173,7 +173,7 @@ void CloseMusicBox(void) {
     struct MusicBoxPlayer *box;
 
     box = &gMusicBox;
-    if (box->mIsLoaded != 0) {
+    if (box->mIsLoaded) {
         box->mIsLoaded = FALSE;
     }
 }

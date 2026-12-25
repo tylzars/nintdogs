@@ -4,14 +4,14 @@
 #include "ov005/code_02164b18.h"
 #include "code_020a54c0.h"
 
-static inline s32 IsState1128BrushItem_inline(struct ItemObject *item) {
-    if (item && item->mStatus.mCategory == 8) {
-        return 1;
+static inline BOOL IsState1128BrushItem_inline(struct ItemObject *item) {
+    if (item != NULL && item->mStatus.mCategory == 8) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
+static inline BOOL GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
     struct FieldControl *control;
     s16 itemIndex;
     struct ItemObject *item;
@@ -20,16 +20,16 @@ static inline s32 GetBrushTipLine_inline(Vec3 *lineStart, Vec3 *lineEnd) {
     control = gFieldControl;
     itemIndex = control->mItemIndex;
     item = GetItemOrNull_inline(itemIndex);
-    if (IsState1128BrushItem_inline(item) != 0 && (control->mTouch.mFlags & 1) != 0) {
+    if (IsState1128BrushItem_inline(item) && (control->mTouch.mFlags & 1) != 0) {
         item = GetItemOrNull_inline(itemIndex);
-        if (item && GetBrushTipPos(item, lineStart) != 0) {
+        if (item != NULL && GetBrushTipPos(item, lineStart)) {
             SetVec3_inline(&cameraFront, NNS_G3dGlb.mCameraMtx.mRows[0].z, NNS_G3dGlb.mCameraMtx.mRows[1].z,
                            NNS_G3dGlb.mCameraMtx.mRows[2].z);
             VEC_Add(lineStart, &cameraFront, lineEnd);
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 static inline s32 SumStylusMove_inline(struct FieldControl *control) {
@@ -77,7 +77,7 @@ void UpdateDogState1128(struct DogObject *dog) {
     Vec3 cameraFront;
 
     isBrushed = FALSE;
-    if (GetBrushTipLine_inline(&lineStart, &lineEnd) != 0) {
+    if (GetBrushTipLine_inline(&lineStart, &lineEnd)) {
         scale = GetDogScale(dog);
         scale2 = GetDogScale(dog);
         scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
@@ -140,7 +140,7 @@ void UpdateDogState1128(struct DogObject *dog) {
         }
     }
     SetDogFaceForCondition2(dog);
-    if (isBrushed != 0) {
+    if (isBrushed) {
         return;
     }
     roll = PickRandomBelow_inline(6);
@@ -171,7 +171,7 @@ void UpdateDogState1129(struct DogObject *dog) {
     Vec3 lineEnd;
 
     dog->mStep++;
-    if (GetBrushTipLine_inline(&lineStart, &lineEnd) != 0) {
+    if (GetBrushTipLine_inline(&lineStart, &lineEnd)) {
         scale = GetDogScale(dog);
         scale2 = GetDogScale(dog);
         scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
@@ -182,7 +182,7 @@ void UpdateDogState1129(struct DogObject *dog) {
         }
     }
     dog->mLookTargetPos = gFieldControl->mCamera->mCamera.mPos;
-    if (dog->mNextAnimIds[0] == 0x21c && IsDogAnimAtEnd(dog) != 0) {
+    if (dog->mNextAnimIds[0] == 0x21c && IsDogAnimAtEnd(dog)) {
         SetDogNextAnim(dog, 0, 0x2f);
     }
     control = gFieldControl;

@@ -25,9 +25,9 @@ struct WarningPalette {
 
 extern struct WarningScreen *gWarningScreen;
 
-s32 LoadWarningImages(void *heap);
+BOOL LoadWarningImages(void *heap);
 void InitWarningDisplay(void);
 void InitWarningScreen(void);
-s32 UpdateWarningPulse(void);
+BOOL UpdateWarningPulse(void);
 BOOL UpdateWarningScreen(void);
 s32 RunWarningScreen(void);

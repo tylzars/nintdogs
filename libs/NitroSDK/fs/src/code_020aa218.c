@@ -109,7 +109,7 @@ void UpdateHeldRopeItem(struct ItemObject *item) {
         GetPosAheadOfCamera(item, &heldPos, 0xb000);
         if (item->mStatus.mState == 2) {
             rope->mPoints[0] = heldPos;
-            if (IsTouchPressedNear(control, rope->mPoints, 0x4000) != 0) {
+            if (IsTouchPressedNear(control, rope->mPoints, 0x4000)) {
                 RequestItemDrag(item);
                 PlayItemSound(&item->mSound, 5);
             }
@@ -179,8 +179,8 @@ void UpdateRopeItemState(struct ItemObject *item) {
             push.z = 0;
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 dog = GetDogObject(dogIndex);
-                if (dog != NULL && IsDogInCatchWindow(dog) != 0 &&
-                    PushOutOfDogFront(dog, &rope->mPoints[10], 0x4000, &push) != 0) {
+                if (dog != NULL && IsDogInCatchWindow(dog) &&
+                    PushOutOfDogFront(dog, &rope->mPoints[10], 0x4000, &push)) {
                     RequestItemState(item, 6, dogIndex, -1);
                     return;
                 }
@@ -202,14 +202,14 @@ void PlaceRopeItem(struct ItemObject *item) {
     struct ItemObject *shadow;
     struct ItemObject *shadowAgain;
 
-    if (item) {
+    if (item != NULL) {
         item->mModelObject.mPos.x = 0;
         item->mModelObject.mPos.y = 0;
         item->mModelObject.mPos.z = 0;
         MTX_Identity43_(&item->mModelObject.mModelMtx);
     }
     shadow = item->mShadow;
-    if (!shadow) {
+    if (shadow == NULL) {
         return;
     }
     shadow->mModelObject.mModelFlags |= 1;
@@ -219,7 +219,7 @@ void PlaceRopeItem(struct ItemObject *item) {
 
 void UpdateRopeMoveLevel(struct ItemObject *item) {
     s32 velX;
-    s32 isFast;
+    BOOL isFast;
     s32 velY;
     s32 velZ;
     u32 absX;
@@ -235,21 +235,21 @@ void UpdateRopeMoveLevel(struct ItemObject *item) {
     velocity = v5->mVelocities[5];
     velX = velocity.x;
     if (velX > 0x2000) {
-        isFast = 1;
+        isFast = TRUE;
     } else if (velX < -0x2000) {
-        isFast = 1;
+        isFast = TRUE;
     } else {
         velY = velocity.y;
         if (velY > 0x2000) {
-            isFast = 1;
+            isFast = TRUE;
         } else if (velY < -0x2000) {
-            isFast = 1;
+            isFast = TRUE;
         } else {
             velZ = velocity.z;
-            isFast = velZ > 0x2000 ? 1 : velZ < -0x2000;
+            isFast = velZ > 0x2000 ? TRUE : velZ < -0x2000;
         }
     }
-    if (isFast == 0) {
+    if (!isFast) {
         absY = velocity.y;
         absX = velocity.x;
         if (absY <= 0) {
@@ -1142,7 +1142,7 @@ void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex) {
     if (dog == NULL) {
         return;
     }
-    if (ShouldDogTakeItem(item, dogIndex) == 0) {
+    if (!ShouldDogTakeItem(item, dogIndex)) {
         return;
     }
     state = item->mStatus.mState;
@@ -1156,7 +1156,7 @@ void CatchOrFreeDiscOnDogTouch(struct ItemObject *item, s32 dogIndex) {
             break;
         case 1:
         case 3:
-            if (IsDogInHighCatch(dog) != 0 || IsDogInCatchState1001(dog) != 0) {
+            if (IsDogInHighCatch(dog) || IsDogInCatchState1001(dog)) {
                 ScoreDiscCatch(2);
             } else {
                 ScoreDiscCatch(1);
@@ -1319,7 +1319,7 @@ s32 UpdateDiscDrag(struct ItemObject *item) {
         item->mMotion.mRotation.mRows[2].z = forwardAxis.z;
         SetDiscMinUpSlope_inline(disc, upAxis.y, GetDiscPlaneLength_inline(upAxis.x, upAxis.z));
         dog = GetDogObject(GetNextDogIndex(-1));
-        if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
+        if (dog != NULL && IsDogInCatchState1001(dog)) {
             return CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                                         ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                                         BounceDiscOffDog, NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall,
@@ -1379,7 +1379,7 @@ void CollideDisc(struct ItemObject *item) {
     void *dog;
 
     dog = GetDogObject(GetNextDogIndex(-1));
-    if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
+    if (dog != NULL && IsDogInCatchState1001(dog)) {
         CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                              ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius), BounceDiscOffDog, NULL,
                              BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall, CatchOrFreeDiscOnDogTouch);
@@ -1420,7 +1420,7 @@ void UpdateDiscState(struct ItemObject *item) {
                     break;
             }
             dog = GetDogObject(GetNextDogIndex(-1));
-            if (dog != NULL && IsDogInCatchState1001(dog) != 0) {
+            if (dog != NULL && IsDogInCatchState1001(dog)) {
                 CollideItemLongReach(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
                                      ComputeItemWallRadius(item->mStatus.mActiveFrames, item->mRadius),
                                      BounceDiscOffDog, NULL, BounceDiscOnFloor, (s32(*)()) BounceDiscOffWall,
@@ -1619,7 +1619,7 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
     SetVec3_inline(&bowl->mContentsModel->mScale, bowl->mScale, bowl->mScale, bowl->mScale);
     bowl->mContentsModel->mScale.y = 0;
     shownModel = bowl->mContentsModel;
-    if (shownModel) {
+    if (shownModel != NULL) {
         SetModelEmission(shownModel,
                          (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }
@@ -1688,11 +1688,11 @@ s32 MultiplyBowlValue(s32 first, s32 second) {
 
 void UpdatePlacedBowl(struct ItemObject *item) {
     struct BowlWork *bowl;
-    s32 isHit;
+    BOOL isHit;
     s16 dogIndex;
     Vec3 *pushPtr;
     void *dog;
-    s32 isTouching;
+    BOOL isTouching;
     s32 maxRadius;
     Vec3 *edgePtr;
     struct BowlWork *bowlAgain;
@@ -1703,18 +1703,18 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     Vec3 edgePush;
 
     bowl = item->mWork;
-    isHit = 0;
+    isHit = FALSE;
     pushPtr = (Vec3 *) &push.x;
     pushPtr->x = 0;
     pushPtr->y = 0;
     pushPtr->z = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != NULL && IsDogSkippingItemContact(dog) == 0) {
+        if (dog != NULL && !IsDogSkippingItemContact(dog)) {
             isTouching = PushOutOfDogBody(dog, &item->mMotion.mPos.x, bowl->mDogPushRadius[dogIndex], &push);
-            if (isTouching != 0) {
+            if (isTouching) {
                 item->mContactFlags |= 1 << (dogIndex + 3);
-                isHit = 1;
+                isHit = TRUE;
             }
             maxRadius = MultiplyBowlValue(bowl->mRadius, 0x1000);
             bowl->mDogPushRadius[dogIndex] += 0x52;
@@ -1723,7 +1723,7 @@ void UpdatePlacedBowl(struct ItemObject *item) {
             }
         }
     }
-    if (isHit != 0) {
+    if (isHit) {
         push.y = 0;
         BounceBowlOffDog(item, &push);
     }
@@ -1731,7 +1731,7 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     edgePtr->x = 0;
     edgePtr->y = 0;
     edgePtr->z = 0;
-    if (ComputeBowlEdgePush(&item->mMotion.mPos.x, &edgePush) != 0) {
+    if (ComputeBowlEdgePush(&item->mMotion.mPos.x, &edgePush)) {
         BounceBowlOffWall(item, &edgePush);
     }
     bowlAgain = item->mWork;
@@ -1746,7 +1746,7 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     SetVec3_inline(&model->mPos, item->mMotion.mPos.x, 0xfffffe66, item->mMotion.mPos.z);
     model->mScale.y = height;
     model->mModelMtx = item->mMotion.mRotation;
-    if (model) {
+    if (model != NULL) {
         SetModelEmission(model,
                          (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }
@@ -1802,10 +1802,10 @@ void SetStringToyEnd0JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     holder = NULL;
     if (chain->mEndsSwapped == TRUE && dog) {
         holder = dog;
-    } else if (!chain->mEndsSwapped && item->mStatus.mState == 7 && dog) {
+    } else if (!chain->mEndsSwapped && item->mStatus.mState == 7 && dog != NULL) {
         holder = GetDogObject(item->mStatus.mSecondHolderIndex);
     }
-    if (holder) {
+    if (holder != NULL) {
         scale = FX_Div(0xb33, 0x1000);
         GetDogJointRotation(holder, &jointMtx, 0xc);
         axes[0].x = jointMtx.mRows[0].x;
@@ -1881,12 +1881,12 @@ void SetStringToyEnd1JointMtx(struct NNSG3dRS *jointArg, MtxFx43 *outMtx) {
     chain = item->mWork;
     dog = GetDogObject(item->mStatus.mHolderIndex);
     holder = NULL;
-    if (!chain->mEndsSwapped && dog) {
+    if (!chain->mEndsSwapped && dog != NULL) {
         holder = dog;
     } else if (chain->mEndsSwapped == TRUE && item->mStatus.mState == 7 && dog) {
         holder = GetDogObject(item->mStatus.mSecondHolderIndex);
     }
-    if (holder) {
+    if (holder != NULL) {
         scale = FX_Div(0xb33, 0x1000);
         GetDogJointRotation(holder, &jointMtx, 0xc);
         axes[0].x = jointMtx.mRows[0].x;
@@ -2139,15 +2139,14 @@ void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin) {
     }
     StoreChainPrevPositions(chain);
     MovePointChain(chain, gStringToyVelocityScale, gStringToyGravity);
-    if (CollideChainFloor(chain, gStringToyPointRadius, gStringToyFloorKeepScale) != 0) {
+    if (CollideChainFloor(chain, gStringToyPointRadius, gStringToyFloorKeepScale)) {
         floorChain = item->mWork;
         if (item->mStatus.mState == 1) {
             GetChainPointVelocity(floorChain, 2, &floorVelocity);
             PlayItemSoundValue(&item->mSound, 0, VEC_Mag(&floorVelocity));
         }
     }
-    if (CollideChainWall(chain, gStringToyPointRadius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000)) !=
-        0) {
+    if (CollideChainWall(chain, gStringToyPointRadius, ComputeItemWallRadius(item->mStatus.mActiveFrames, 0x1000))) {
         edgeChain = item->mWork;
         if (item->mStatus.mState == 1) {
             GetChainPointVelocity(edgeChain, 2, &edgeVelocity);
@@ -2165,7 +2164,7 @@ void UpdateStringToyPoints(struct ItemObject *item, u8 *startPin, u8 *endPin) {
 void CollideStringToyWithDogs(struct ItemObject *item) {
     struct PointChain *chain;
     s16 dogIndex;
-    s32 isHit;
+    BOOL isHit;
     struct DogObject *dog;
     s32 speedY;
     struct PointChain *hitChain;
@@ -2173,11 +2172,12 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
 
     chain = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    isHit = 0;
+    isHit = FALSE;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog && dogIndex != item->mStatus.mHolderIndex && CollideChainDog(chain, dogIndex, gStringToyDogRadius)) {
-            isHit = 1;
+        if (dog != NULL && dogIndex != item->mStatus.mHolderIndex &&
+            CollideChainDog(chain, dogIndex, gStringToyDogRadius)) {
+            isHit = TRUE;
             if (item->mStatus.mState == 1) {
                 speedY = item->mMotion.mVelocity.y;
                 if (speedY <= 0) {
@@ -2198,7 +2198,7 @@ void CollideStringToyWithDogs(struct ItemObject *item) {
     }
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog && dogIndex != item->mStatus.mHolderIndex &&
+        if (dog != NULL && dogIndex != item->mStatus.mHolderIndex &&
             IsDogTouchingChain(chain, dogIndex, gStringToyGrabRadius) && IsDogInCatchWindow(dog) && RollDogCatch(dog)) {
             switch (item->mStatus.mState) {
                 case 3:

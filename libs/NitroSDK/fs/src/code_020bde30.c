@@ -5,7 +5,7 @@
 #include "hash_digest_and_scan_match.h"
 
 void ReceiveWirelessPowerOffReply(WirelessMessage *result) {
-    if (FinishWirelessPowerOff(result) != 0) {
+    if (FinishWirelessPowerOff(result)) {
         gWirelessLink->mState = WIRELESS_LINK_READY;
     }
 }
@@ -15,7 +15,7 @@ void NopWirelessIndication(void) {}
 void ReceiveWirelessResetReply(WirelessMessage *result) {
     u8 errorBuf[2];
 
-    if (FinishWirelessReset(result) == 0) {
+    if (!FinishWirelessReset(result)) {
         return;
     }
     if (gWirelessLink->mEventCallback != NULL) {
@@ -68,7 +68,7 @@ void ReceiveWirelessMeasureReply(WirelessMessage *result) {
 void ReceiveWirelessParamReply(WirelessMessage *result) {
     u8 errorBuf[4];
 
-    if (FinishWirelessSetParentParam(result) == 0) {
+    if (!FinishWirelessSetParentParam(result)) {
         return;
     }
     gWirelessLink->mTurnTimer = WIRELESS_PARENT_TURN_TIME;
@@ -76,11 +76,11 @@ void ReceiveWirelessParamReply(WirelessMessage *result) {
 }
 
 void ReceiveWirelessParentEvent(WirelessMessage *event) {
-    s32 isAllowedSsid;
+    BOOL isAllowedSsid;
     s32 error;
     u16 portError;
 
-    if (FinishWirelessStartParent(event) == 0) {
+    if (!FinishWirelessStartParent(event)) {
         return;
     }
     switch (event->mReplyState) {
@@ -107,7 +107,7 @@ void ReceiveWirelessParentEvent(WirelessMessage *event) {
         case WIRELESS_EVENT_CONNECTED:
             if (gWirelessLink->mPlainPeerBlockTimer > 0) {
                 isAllowedSsid = event->mPeerBytes[0] == 3 && event->mPeerBytes[1] == 6 && event->mPeerBytes[2] == 0;
-                if (isAllowedSsid == 0) {
+                if (isAllowedSsid == FALSE) {
                     error = WM_Disconnect(NULL, event->mChildAid);
                     if (error == WIRELESS_CALL_QUEUED) {
                         return;
@@ -122,7 +122,7 @@ void ReceiveWirelessParentEvent(WirelessMessage *event) {
             AddWirelessChild(event->mChildAid);
             return;
         case WIRELESS_EVENT_DISCONNECTED:
-            if (gWirelessLink->mAutoConnect == FALSE) {
+            if (!gWirelessLink->mAutoConnect) {
                 return;
             }
             if (GetWirelessChildMask() != 0) {
@@ -139,7 +139,7 @@ void ReceiveWirelessScanReply(WirelessMessage *event) {
     u8 plainError[2];
     u8 ssidData[14];
 
-    if (FinishWirelessStartScan(event) == 0) {
+    if (!FinishWirelessStartScan(event)) {
         return;
     }
     switch (gWirelessLink->mNextState) {
@@ -152,7 +152,7 @@ void ReceiveWirelessScanReply(WirelessMessage *event) {
         case WIRELESS_LINK_CHILD:
             switch (event->mReplyState) {
                 case WIRELESS_EVENT_PARENT_FOUND:
-                    if (IsScanGameInfoMatch(GetWirelessScanResult()) != 0 && gWirelessLink->mScanCallback != NULL) {
+                    if (IsScanGameInfoMatch(GetWirelessScanResult()) && gWirelessLink->mScanCallback != NULL) {
                         gWirelessLink->mScanCallback(GetWirelessScanResult());
                     }
                     if (FindScanGgid(WIRELESS_LINK_GGID, GetWirelessScanResult(), &gWirelessLink->mConnectSsid, 5,
@@ -160,12 +160,12 @@ void ReceiveWirelessScanReply(WirelessMessage *event) {
                         gWirelessLink->mIsListedParent = TRUE;
                         StopWirelessScan(ReceiveWirelessEndScanReply, listedError);
                     } else if (gWirelessLink->mPlainPeerBlockTimer <= 0 &&
-                               IsWirelessScanGgidMatch(WIRELESS_LINK_GGID) != 0 &&
+                               IsWirelessScanGgidMatch(WIRELESS_LINK_GGID) &&
                                (GetWirelessScanResult()->mAttribute & WIRELESS_ATTRIBUTE_ENTRY) != 0) {
                         gWirelessLink->mIsListedParent = FALSE;
                         StopWirelessScan(ReceiveWirelessEndScanReply, plainError);
                     } else {
-                        if (TrySwitchToWirelessParent_inline() != 0) {
+                        if (TrySwitchToWirelessParent_inline()) {
                             return;
                         }
                         StartWirelessNextChannelScan_inline();
@@ -173,7 +173,7 @@ void ReceiveWirelessScanReply(WirelessMessage *event) {
                     DC_InvalidateRange(GetWirelessScanResult(), 0xc0);
                     return;
                 case WIRELESS_EVENT_PARENT_NOT_FOUND:
-                    if (TrySwitchToWirelessParent_inline() != 0) {
+                    if (TrySwitchToWirelessParent_inline()) {
                         return;
                     }
                     StartWirelessNextChannelScan_inline();

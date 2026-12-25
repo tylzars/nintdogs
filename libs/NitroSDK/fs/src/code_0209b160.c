@@ -28,7 +28,7 @@ struct SceneHandlers gKennelTopSceneHandlers = {0,
                                                 NopSetupKennelTopSceneLeave,
                                                 UpdateKennelTopSceneLeave};
 
-s32 gKennelIntroShown;
+BOOL gKennelIntroShown;
 
 void InitKennelTopScene(void) {
     NNSG2dBinaryFileHeader *rects;
@@ -68,7 +68,7 @@ void SetupKennelTopSceneMain(struct KennelTopScene *scene) {
 
 void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
     s32 state;
-    s32 isSliding;
+    BOOL isSliding;
     s32 windowState;
     struct Console *console;
     s32 touchX;
@@ -78,12 +78,12 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
     state = scene->mState;
     switch (state) {
         case 2:
-            isSliding = 1;
+            isSliding = TRUE;
             windowState = gMessageWindow->mState;
             if (windowState != 1 && windowState != 8) {
-                isSliding = 0;
+                isSliding = FALSE;
             }
-            if (isSliding != 0) {
+            if (isSliding) {
                 return;
             }
             console = gConsole;
@@ -156,7 +156,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            OpenMessageWindow(8, 0x238c, 1, 0, TRUE);
+            OpenMessageWindow(8, 0x238c, 1, NULL, TRUE);
             scene->mState = 2;
             return;
         case 0:
@@ -190,17 +190,17 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (*greetingShown == 0) {
-        if (HasAnyDog() == 0 && gKennelIntroShown == 0) {
-            OpenMessageWindow(8, 0x235a, 0, 0, FALSE);
+        if (!HasAnyDog() && !gKennelIntroShown) {
+            OpenMessageWindow(8, 0x235a, 0, NULL, FALSE);
             gConsole->mFadeLevel = 0x10;
             gKennelIntroShown = TRUE;
             scene->mShowsIntro = TRUE;
         } else {
-            OpenMessageWindow(8, 0x238c, 0, 0, TRUE);
+            OpenMessageWindow(8, 0x238c, 0, NULL, TRUE);
         }
         *greetingShown = TRUE;
     }
-    if (HasAnyDog() != 0) {
+    if (HasAnyDog()) {
         ResetKeepButtons();
     } else {
         HideKeepBackAndNumber();
@@ -212,7 +212,7 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
 void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
     s32 state;
 
-    if (scene->mShowsIntro != 0) {
+    if (scene->mShowsIntro) {
         scene->mState = 6;
         func_02102c34(2, 0, 0);
         func_02102c34(2, 2, 0);
@@ -221,7 +221,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
         FinishConsoleSceneEnter();
         return;
     }
-    if (gConsole->mPrevScene == 0x17 && IsCircleWipeDone() == 0) {
+    if (gConsole->mPrevScene == 0x17 && !IsCircleWipeDone()) {
         return;
     }
     RequestCircleWipeEnd();

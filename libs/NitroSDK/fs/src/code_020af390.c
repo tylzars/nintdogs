@@ -27,7 +27,7 @@ const u8 gRopeJoint10Name[16] = "joint10";
 s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents, void *faceWeights, s32 wallRadius,
                          void (*onDog)(), void (*onFloor)(), void (*onBoxFloor)(), s32 (*onWall)(), void (*onCatch)()) {
     s16 i;
-    s32 touched;
+    BOOL touched;
     void *dog;
     s32 catchRadius;
     Vec3 *pushPtr;
@@ -42,7 +42,7 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
     u8 rotation[48];
     Vec3 wallPush;
 
-    touched = 0;
+    touched = FALSE;
     FillVec3_inline(&dogPush, 0);
     pushPtr = &dogPush;
     state = item->mStatus.mState;
@@ -51,17 +51,16 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             holderIndex = item->mStatus.mHolderIndex;
-            if (dog != NULL && i != holderIndex && IsDogIkakuState(dog) == 0) {
-                if (PushOutOfDogBody(dog, &item->mMotion.mPos, radius, pushPtr) != 0) {
+            if (dog != NULL && i != holderIndex && !IsDogIkakuState(dog)) {
+                if (PushOutOfDogBody(dog, &item->mMotion.mPos, radius, pushPtr)) {
                     item->mContactFlags |= 1 << (i + 3);
-                    touched = 1;
+                    touched = TRUE;
                 }
-                if (IsDogInCatchWindow(dog) != 0 && item->mStatus.mContactTimer == 0 &&
-                    (item->mContactFlags & 7) == 0 &&
-                    PushOutOfDogFront(dog, &item->mMotion.mPos, catchRadius, pushPtr) != 0) {
+                if (IsDogInCatchWindow(dog) && item->mStatus.mContactTimer == 0 && (item->mContactFlags & 7) == 0 &&
+                    PushOutOfDogFront(dog, &item->mMotion.mPos, catchRadius, pushPtr)) {
                     item->mContactFlags |= (1 << i);
                     onCatch(item, i);
-                    touched = 1;
+                    touched = TRUE;
                 }
                 if (item->mStatus.mState == 4 || item->mNextState == 4) {
                     dogPush.x = 0;
@@ -70,7 +69,7 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
                 }
             }
         }
-        if (touched != 0) {
+        if (touched) {
             onDog(item, &dogPush);
         }
     }
@@ -80,10 +79,10 @@ s32 CollideItemLongReach(struct ItemObject *item, s32 radius, void *halfExtents,
         floorPushPtr->y = 0;
         floorPushPtr->z = 0;
         if (onBoxFloor != NULL) {
-            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation) != 0) {
+            if (ComputeItemFloorContact(item, halfExtents, faceWeights, floorPushPtr, rotation)) {
                 onBoxFloor(item, &floorPush, rotation);
             }
-        } else if (PushAboveFloor_inline(item, radius, &floorPush) != 0) {
+        } else if (PushAboveFloor_inline(item, radius, &floorPush)) {
             onFloor(item, &floorPush);
         }
     }
@@ -119,7 +118,7 @@ BOOL RequestItemFree(struct ItemObject *item) {
 BOOL RequestItemDogCatch(struct ItemObject *item, s32 dogIndex) {
     void *dog;
 
-    if (RequestItemState(item, 4, dogIndex, -1) != 0) {
+    if (RequestItemState(item, 4, dogIndex, -1)) {
         dog = GetDogObject(dogIndex);
         switch (item->mStatus.mState) {
             case 6:
@@ -135,7 +134,7 @@ BOOL RequestItemDogCatch(struct ItemObject *item, s32 dogIndex) {
 }
 
 BOOL RequestItemDogHold(struct ItemObject *item) {
-    if (RequestItemState(item, 5, item->mStatus.mHolderIndex, -1) != 0) {
+    if (RequestItemState(item, 5, item->mStatus.mHolderIndex, -1)) {
         if (item->mStatus.mState == 8) {
             RequestDogEvent(GetDogObject(item->mStatus.mHolderIndex), 0x2d);
         }
@@ -147,7 +146,7 @@ BOOL RequestItemDogHold(struct ItemObject *item) {
 BOOL RequestItemPenGrab(struct ItemObject *item, s32 eventValue) {
     void *dog;
 
-    if (RequestItemState(item, 8, item->mStatus.mHolderIndex, -1) == 0) {
+    if (!RequestItemState(item, 8, item->mStatus.mHolderIndex, -1)) {
         return FALSE;
     }
     dog = GetDogObject(item->mStatus.mHolderIndex);
@@ -159,7 +158,7 @@ BOOL RequestItemPenGrab(struct ItemObject *item, s32 eventValue) {
 BOOL RequestStringToyPenGrab(struct ItemObject *item, s32 eventValue) {
     void *dog;
 
-    if (RequestItemState(item, 8, item->mStatus.mHolderIndex, -1) == 0) {
+    if (!RequestItemState(item, 8, item->mStatus.mHolderIndex, -1)) {
         return FALSE;
     }
     dog = GetDogObject(item->mStatus.mHolderIndex);
@@ -171,7 +170,7 @@ BOOL RequestStringToyPenGrab(struct ItemObject *item, s32 eventValue) {
 BOOL RequestItemDragGrab(struct ItemObject *item, s32 eventValue, s32 dogIndex) {
     void *dog;
 
-    if (RequestItemState(item, 6, dogIndex, -1) == 0) {
+    if (!RequestItemState(item, 6, dogIndex, -1)) {
         return FALSE;
     }
     dog = GetDogObject(dogIndex);
@@ -184,7 +183,7 @@ BOOL RequestItemDogsGrab(struct ItemObject *item, s32 eventValue, s32 otherDogIn
     void *dog;
     void *otherDog;
 
-    if (RequestItemState(item, 7, item->mStatus.mHolderIndex, otherDogIndex) != 0) {
+    if (RequestItemState(item, 7, item->mStatus.mHolderIndex, otherDogIndex)) {
         dog = GetDogObject(item->mStatus.mHolderIndex);
         otherDog = GetDogObject(otherDogIndex);
         RequestDogEvent(dog, 0x26);
@@ -317,7 +316,7 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
         points[11].y = 0;
         points[11].z = 0;
     }
-    if (item) {
+    if (item != NULL) {
         item->mModelObject.mScale.x = 0x1000;
         item->mModelObject.mScale.y = 0x1000;
         item->mModelObject.mScale.z = 0x1000;

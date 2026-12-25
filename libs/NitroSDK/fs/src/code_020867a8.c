@@ -7,7 +7,7 @@
 
 u8 gArchivePathDelimiter[] = ":/";
 
-s32 ReadNextDirectoryItem(FSFile *file) {
+BOOL ReadNextDirectoryItem(FSFile *file) {
     struct FSDirEntry *entry;
     s32 nameLength;
     u8 lengthBuf;
@@ -24,7 +24,7 @@ s32 ReadNextDirectoryItem(FSFile *file) {
     if (nameLength == 0) {
         return ARCHIVE_RESULT_FAILED;
     }
-    if (file->mArg.e.mSkipString != 0) {
+    if (file->mArg.e.mSkipString) {
         readParam.mPos += nameLength;
     } else {
         CopyArchiveTableBytes(&readParam, entry->mName, nameLength);
@@ -45,18 +45,18 @@ s32 ReadNextDirectoryItem(FSFile *file) {
     return ARCHIVE_RESULT_SUCCESS;
 }
 
-static inline int IsPathNameChar_inline(u32 nameChar) {
-    int result;
+static inline BOOL IsPathNameChar_inline(u32 nameChar) {
+    BOOL result;
 
-    result = 0;
+    result = FALSE;
     if (nameChar != 0 && nameChar != '/' && nameChar != '\\') {
-        result = 1;
+        result = TRUE;
     }
     return result;
 }
 
-s32 FindEntryByPath(FSFile *file) {
-    u32 findDirectory;
+BOOL FindEntryByPath(FSFile *file) {
+    BOOL findDirectory;
     struct FSDirEntry entry;
     const u8 *path;
     u32 value;
@@ -70,7 +70,7 @@ s32 FindEntryByPath(FSFile *file) {
     for (firstChar = *path; firstChar != 0; path += (*path != 0) ? 1 : 0, firstChar = *path) {
         for (nameLength = 0; value = path[nameLength], IsPathNameChar_inline(value); nameLength++) {
         }
-        if (value != 0 || findDirectory != 0) {
+        if (value != 0 || findDirectory) {
             value = 1;
         }
         if (nameLength == 0) {
@@ -93,7 +93,7 @@ s32 FindEntryByPath(FSFile *file) {
             return ARCHIVE_RESULT_FAILED;
         }
         file->mArg.e.mEntry = &entry;
-        file->mArg.e.mSkipString = 0;
+        file->mArg.e.mSkipString = FALSE;
         do {
             if (TranslateCommand(file, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
                 return ARCHIVE_RESULT_FAILED;
@@ -105,7 +105,7 @@ s32 FindEntryByPath(FSFile *file) {
             path += nameLength;
             TranslateCommand(file, ARCHIVE_COMMAND_MOVE_DIR_CURSOR);
         } else {
-            if (findDirectory != 0) {
+            if (findDirectory) {
                 return ARCHIVE_RESULT_FAILED;
             }
             result = file->mResult;
@@ -113,7 +113,7 @@ s32 FindEntryByPath(FSFile *file) {
             return ARCHIVE_RESULT_SUCCESS;
         }
     }
-    if (findDirectory == 0) {
+    if (!findDirectory) {
         return ARCHIVE_RESULT_FAILED;
     }
     *file->mResult = file->mProp;
@@ -122,8 +122,8 @@ s32 FindEntryByPath(FSFile *file) {
 
 enum PathOffset { PATH_OFFSET_START };
 
-static inline s32 IsFileDirectory_inline(FSFile *file) {
-    return (file->mStat & FILE_STAT_IS_DIRECTORY) ? 1 : 0;
+static inline BOOL IsFileDirectory_inline(FSFile *file) {
+    return (file->mStat & FILE_STAT_IS_DIRECTORY) ? TRUE : FALSE;
 }
 
 static inline s32 GetArchiveNameLength_inline(u32 name) {
@@ -136,7 +136,7 @@ static inline s32 GetArchiveNameLength_inline(u32 name) {
     return 3;
 }
 
-s32 BuildFullPath(FSFile *file) {
+BOOL BuildFullPath(FSFile *file) {
     FSArchive *arc;
     FileCommandData *arg;
     u32 dirId;
@@ -171,7 +171,7 @@ s32 BuildFullPath(FSFile *file) {
                     dirCount = dirFile.mParentId;
                 }
                 dirFile.mArg.e.mEntry = &entry;
-                dirFile.mArg.e.mSkipString = 1;
+                dirFile.mArg.e.mSkipString = TRUE;
                 while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
                     if (entry.mIsDirectory == 0 && entry.mId.d.mId.mFileId == fileId) {
                         dirId = dirFile.mProp.h.mOwnId;
@@ -204,7 +204,7 @@ s32 BuildFullPath(FSFile *file) {
             do {
                 SetFileDirectoryByNumber(&dirFile, dirFile.mParentId);
                 dirFile.mArg.e.mEntry = &entry;
-                dirFile.mArg.e.mSkipString = 1;
+                dirFile.mArg.e.mSkipString = TRUE;
                 while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
                     if (entry.mIsDirectory != 0 && entry.mId.h.mOwnId == childId) {
                         pathLength += entry.mNameLength + 1;
@@ -235,7 +235,7 @@ s32 BuildFullPath(FSFile *file) {
     SetFileDirectoryByNumber(&dirFile, dirId);
     if (fileId != FS_NO_DIR) {
         dirFile.mArg.e.mEntry = &entry;
-        dirFile.mArg.e.mSkipString = 0;
+        dirFile.mArg.e.mSkipString = FALSE;
         while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {
             if (entry.mIsDirectory == 0 && entry.mId.d.mId.mFileId == fileId) {
                 break;
@@ -254,7 +254,7 @@ s32 BuildFullPath(FSFile *file) {
     while (dirId != 0) {
         SetFileDirectoryByNumber(&dirFile, dirFile.mParentId);
         dirFile.mArg.e.mEntry = &entry;
-        dirFile.mArg.e.mSkipString = 0;
+        dirFile.mArg.e.mSkipString = FALSE;
         (buf + pos)[-1] = '/';
         pos--;
         while (TranslateCommand(&dirFile, ARCHIVE_COMMAND_LIST_DIR_ENTRY) == ARCHIVE_RESULT_SUCCESS) {

@@ -131,7 +131,7 @@ void InitRelayScreen(void) {
 }
 
 static inline struct OamBuffer *GetRelayScreenOam(void) {
-    return gRelayScreen ? gRelayScreen->mSubOam : NULL;
+    return gRelayScreen != NULL ? gRelayScreen->mSubOam : NULL;
 }
 
 void RunRelayScreen(void) {
@@ -164,13 +164,13 @@ struct OamBuffer *GetRelayOam(void) {
     struct RelayScreen *screen;
 
     screen = gRelayScreen;
-    return screen ? screen->mSubOam : NULL;
+    return screen != NULL ? screen->mSubOam : NULL;
 }
 
 void InitRelayRecords(NNSFndHeapHandle heap) {
     struct RelayRecord *received;
     s16 i;
-    s32 empty;
+    BOOL empty;
     struct ParticleEmitter *npcFile;
 
     gRelayRecord = HeapAlloc(heap, 0x74f8);
@@ -179,14 +179,14 @@ void InitRelayRecords(NNSFndHeapHandle heap) {
     InitRelayP2p(heap, received, 0x74f8);
     gRelayExchangeCount = 0;
     NopInitRelayRecords(gRelayRecord);
-    empty = 1;
+    empty = TRUE;
     for (i = 0; i < 6; i++) {
         if (gRelayRecord->mMacAddress[(u32) i] != 0) {
-            empty = 0;
+            empty = FALSE;
             break;
         }
     }
-    if (empty == 0) {
+    if (!empty) {
         return;
     }
     npcFile = LoadFileToHeap(heap, gUtadaNetName);
@@ -228,10 +228,10 @@ static inline BOOL HasRelayDisconnectError(void) {
 
 void UpdateRelayExchange(void) {
     u32 interrupts;
-    s32 done;
-    s32 disconnected;
+    BOOL done;
+    BOOL disconnected;
     s32 step;
-    s32 combo;
+    BOOL combo;
     s32 keys;
     s32 error;
 
@@ -242,33 +242,33 @@ void UpdateRelayExchange(void) {
     step = gRelayExchangeStep;
     switch (step) {
         case 0:
-            if (StartRelayP2p() != 0) {
+            if (StartRelayP2p()) {
                 gRelayExchangeStep = 1;
             }
             break;
         case 1:
-            combo = 0;
+            combo = FALSE;
             if ((u16) (gKeyState.mPressed & 0x200) != 0) {
                 keys = gKeyState.mDown;
                 if ((u16) (keys & 1) != 0 && (u16) (keys & 2) != 0 && (u16) (keys & 0x400) != 0 &&
                     (u16) (keys & 0x800) != 0) {
-                    combo = 1;
+                    combo = TRUE;
                 }
             }
-            if (combo != 0) {
+            if (combo) {
                 NopSaveData();
             }
-            if (IsRelayP2pChild() != 0) {
+            if (IsRelayP2pChild()) {
                 if (memcmp(gRelayRecord->mMacAddress, GetWirelessScanResult()->mMacAddress, 6) == 0) {
                     SetRelayState(RELAY_STATE_RESTART);
                 }
-                if (StartRelayBlockTransfer() != 0) {
+                if (StartRelayBlockTransfer()) {
                     gRelayExchangeStep = 2;
                 }
             }
             break;
         case 2:
-            if (done != 0) {
+            if (done) {
                 gRelayExchangeStep = 3;
             }
             break;
@@ -279,7 +279,7 @@ void UpdateRelayExchange(void) {
     if (gRelayExchangeStep == 3) {
         return;
     }
-    if (disconnected != 0) {
+    if (disconnected) {
         StopRelayP2p();
         gRelayExchangeStep = 0;
         return;
@@ -302,13 +302,13 @@ void UpdateRelayFinish(void) {
             NopRelayReceivedRecord(gRelayRecvRecord);
         }
         NopUpdateRelayFinish();
-        OpenMessageWindow(0, 0x4b1, 0, 0, FALSE);
+        OpenMessageWindow(0, 0x4b1, 0, NULL, FALSE);
         WriteSaveEntryFooter(0, 0, 0);
         StartSaveQueue();
-        QueueSaveEntry(0, 0, 0, 1);
+        QueueSaveEntry(0, 0, 0, TRUE);
         gRelayExchangeCount++;
         SetRelayState(RELAY_STATE_WAIT_OFF);
-    } else if (HasRelayDisconnectError() != 0) {
+    } else if (HasRelayDisconnectError()) {
         StopRelayP2p();
     }
 }
@@ -316,13 +316,13 @@ void UpdateRelayFinish(void) {
 void UpdateRelayScreen(void) {
     switch (gRelayState) {
         case RELAY_STATE_WAIT_OFF:
-            if (IsRelayP2pHardwareOff() != 0 && AdvanceSaveQueue() != 0) {
+            if (IsRelayP2pHardwareOff() && AdvanceSaveQueue()) {
                 CloseMessageWindow();
                 SetRelayState(RELAY_STATE_ENABLE);
             }
             break;
         case RELAY_STATE_ENABLE:
-            if (IsRelayP2pHardwareOn() != 0) {
+            if (IsRelayP2pHardwareOn()) {
                 SetRelayState(RELAY_STATE_EXCHANGE);
             }
             break;
@@ -336,7 +336,7 @@ void UpdateRelayScreen(void) {
             if (GetRelayP2pStatus() == RELAY_P2P_STATUS_HW_ON) {
                 SetRelayState(RELAY_STATE_WAIT_OFF);
             } else {
-                if (HasRelayDisconnectError() != 0) {
+                if (HasRelayDisconnectError()) {
                     StopRelayP2p();
                 }
             }

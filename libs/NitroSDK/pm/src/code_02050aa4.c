@@ -9,9 +9,9 @@ static inline s16 IsEvent16OtherOnMinusSide(struct DogObject *dog, struct DogObj
     if (MulFixedRoundedWide_inline(otherPos.x - dog->mPos.x, dog->mSideAxis.x) +
             MulFixedRoundedWide_inline(otherPos.z - dog->mPos.z, dog->mSideAxis.z) <=
         0) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
@@ -19,7 +19,7 @@ BOOL PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
         case 1:
         case 2:
         case 3:
-            if (IsEvent16OtherOnMinusSide(dog, otherDog) == 0) {
+            if (!IsEvent16OtherOnMinusSide(dog, otherDog)) {
                 SetDogState(dog, 0x2b0);
             } else {
                 SetDogState(dog, 0x2af);
@@ -45,14 +45,14 @@ BOOL PickDogEvent16LowState(struct DogObject *dog, struct DogObject *otherDog) {
         case 0:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    if (IsEvent16OtherOnMinusSide(dog, otherDog) == 0) {
+                    if (!IsEvent16OtherOnMinusSide(dog, otherDog)) {
                         SetDogState(dog, 0x2a8);
                     } else {
                         SetDogState(dog, 0x2a7);
                     }
                     return TRUE;
                 case 1:
-                    if (IsEvent16OtherOnMinusSide(dog, otherDog) == 0) {
+                    if (!IsEvent16OtherOnMinusSide(dog, otherDog)) {
                         SetDogState(dog, 0x2a6);
                     } else {
                         SetDogState(dog, 0x2a5);
@@ -69,10 +69,10 @@ BOOL PickDogEvent16State(struct DogObject *dog) {
     s32 reaction;
 
     target = GetDogTargetDog(dog);
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
-    if (IsDogKindReplaced(dog) != 0) {
+    if (IsDogKindReplaced(dog)) {
         dog->mEventValue = 1;
         return PickDogEvent16LowState(dog, target);
     }
@@ -95,12 +95,12 @@ BOOL PickDogState662To665At250(struct DogObject *dog, struct DogObject *otherDog
     s32 highPairReaction;
     s32 pairReaction;
 
-    if (PickDogReaction(otherDog, dog) >= 1 && IsDogKindReplaced(otherDog) == 0) {
+    if (PickDogReaction(otherDog, dog) >= 1 && !IsDogKindReplaced(otherDog)) {
         isOtherHighReaction = TRUE;
     } else {
         isOtherHighReaction = FALSE;
     }
-    if (isOtherHighReaction != 0) {
+    if (isOtherHighReaction) {
         highPairReaction = PickDogPairReaction(dog, otherDog);
         switch (highPairReaction) {
             case -1:

@@ -80,7 +80,7 @@ void EnterDogState1015(struct DogObject *dog) {
             SetDogSavePending(dog);
             dog->mSaveData->mLastItemId = 0x3a;
             AddDogStat(dog, 5, 0xfffff448);
-            if (shouldLowerStat != FALSE) {
+            if (shouldLowerStat) {
                 AddDogStat(dog, 3, -0xc8);
             }
             AddDogDriftStat(dog, 0, 5);
@@ -95,7 +95,7 @@ void EnterDogState1015(struct DogObject *dog) {
             SetDogSavePending(dog);
             dog->mSaveData->mLastItemId = 0x3b;
             SetDogStat(dog, 5, 0);
-            if (shouldLowerStat != FALSE) {
+            if (shouldLowerStat) {
                 AddDogStat(dog, 3, -0x190);
             }
             AddDogDriftStat(dog, 0, 0xa);
@@ -369,7 +369,7 @@ void EnterDogState1053(struct DogObject *dog) {
     SetDogCurrentSpeeds(dog);
     SetDogCollisionRadius190(dog);
     item = GetDogTargetItem(dog);
-    if (item && item->mStatus.mCategory == 0) {
+    if (item != NULL && item->mStatus.mCategory == 0) {
         itemKind = item->mStatus.mKind;
         SetDogSavePending(dog);
         dog->mSaveData->mLastItemId = itemKind;

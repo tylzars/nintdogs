@@ -10,8 +10,8 @@ struct KeyState gKeyState;
 struct KeyStream gKeyStream;
 
 void ClearListLink(struct NNSFndLink *link) {
-    link->mPrevObject = 0;
-    link->mNextObject = 0;
+    link->mPrevObject = NULL;
+    link->mNextObject = NULL;
 }
 
 void UpdateKeyState(s32 keys, struct KeyState *keyState) {

@@ -37,7 +37,7 @@ void RequestDogHitEvent(struct ItemObject *item, struct DogObject *dog, s32 leve
     if (gFieldSetup->mMode == 1) {
         return;
     }
-    if (IsDogInCatchWindow(dog) != 0) {
+    if (IsDogInCatchWindow(dog)) {
         return;
     }
     switch (level) {

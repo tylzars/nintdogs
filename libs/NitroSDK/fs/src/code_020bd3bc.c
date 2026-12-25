@@ -14,7 +14,7 @@ void ReceiveWirelessEndScanReply(WirelessMessage *result) {
     u8 errorBuf[2];
     u16 connectError[1];
 
-    if (FinishWirelessStopScan(result) == 0) {
+    if (!FinishWirelessStopScan(result)) {
         return;
     }
     switch (gWirelessLink->mNextState) {
@@ -25,9 +25,9 @@ void ReceiveWirelessEndScanReply(WirelessMessage *result) {
             StartWirelessChannelMeasure_inline();
             return;
         case WIRELESS_LINK_CHILD:
-            if (StartWirelessConnect(ReceiveWirelessConnectEvent,
-                                     gWirelessLink->mIsListedParent == TRUE ? &gWirelessLink->mConnectSsid : NULL,
-                                     connectError) == 0) {
+            if (!StartWirelessConnect(ReceiveWirelessConnectEvent,
+                                      gWirelessLink->mIsListedParent == TRUE ? &gWirelessLink->mConnectSsid : NULL,
+                                      connectError)) {
                 return;
             }
             gWirelessLink->mChannel = GetWirelessScanResult()->mChannel;
@@ -38,7 +38,7 @@ void ReceiveWirelessEndScanReply(WirelessMessage *result) {
 void ReceiveWirelessConnectEvent(WirelessMessage *result) {
     u16 error;
 
-    if (FinishWirelessConnect(result) != 0) {
+    if (FinishWirelessConnect(result)) {
         switch (gWirelessLink->mNextState) {
             case WIRELESS_LINK_READY:
             case WIRELESS_LINK_PARENT:
@@ -92,7 +92,7 @@ void ReceiveWirelessConnectEvent(WirelessMessage *result) {
 }
 
 void ReceiveWirelessMpReply(WirelessMessage *result) {
-    if (FinishWirelessStartMp(result) == 0) {
+    if (!FinishWirelessStartMp(result)) {
         return;
     }
     switch (result->mState) {

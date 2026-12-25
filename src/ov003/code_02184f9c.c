@@ -144,7 +144,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
         otherScale = GetDogScale(dog);
         squaredScale = MUL_FIXED12_ROUNDED(otherScale, radiusScale);
         if (IsTouchHeldNear(gDogFieldControl, &dog->mTouchPoints[2] + sideIndex,
-                            MUL_FIXED12_ROUNDED(squaredScale, 0x334)) != 0) {
+                            MUL_FIXED12_ROUNDED(squaredScale, 0x334))) {
             isHeld = TRUE;
         }
     }
@@ -152,7 +152,7 @@ BOOL UpdateDogSideHold(struct DogObject *dog, s32 pose, s32 side) {
 }
 
 void UpdateDogSideHoldBelowNeck(struct DogObject *dog, s32 pose, s32 side) {
-    if (UpdateDogSideHold(dog, pose, side) != 0) {
+    if (UpdateDogSideHold(dog, pose, side)) {
         if (dog->mAimPoints[(s16) side].y > dog->mNeckPos.y) {
             dog->mAimPoints[(s16) side].y = dog->mNeckPos.y;
         }
@@ -169,7 +169,7 @@ void UpdateDogState410And419(struct DogObject *dog, s32 side) {
     Vec3 yAxis;
     Vec3 offset;
 
-    if (UpdateDogSideHold(dog, 1, side) != 0) {
+    if (UpdateDogSideHold(dog, 1, side)) {
         yAxisY = NNS_G3dGlb.mCameraMtx.mRows[1].y;
         yAxisZ = NNS_G3dGlb.mCameraMtx.mRows[2].y;
         yAxis.x = NNS_G3dGlb.mCameraMtx.mRows[0].y;
@@ -178,7 +178,7 @@ void UpdateDogState410And419(struct DogObject *dog, s32 side) {
         VEC_Subtract(&dog->mPos, &dog->mTouchPoints[2] + (s16) side, &offset);
         scale = GetDogScale(dog);
         offset.y += MUL_FIXED12_ROUNDED(scale, 0x1c00);
-        if (IsDotPositive(&yAxis, &offset) != 0) {
+        if (IsDotPositive(&yAxis, &offset)) {
             turnKind = dog->mTurnKind;
             switch (turnKind) {
                 case 0:
@@ -207,7 +207,7 @@ void UpdateDogState410And419(struct DogObject *dog, s32 side) {
             return;
         }
         SetDogNextAnim(dog, 0, (s16) (side + 0x1b0));
-        if (IsDogAnimAtEnd(dog) == 0) {
+        if (!IsDogAnimAtEnd(dog)) {
             return;
         }
         SetDogNextAnim(dog, 0, 0x1b);

@@ -72,12 +72,12 @@ void ReceiveBlockP2pMessage(WBTCommand *message);
 u8 PrintBlockP2pParentData(u8 line);
 u8 PrintBlockP2pChildData(u8 line);
 
-static inline s32 IsBlockP2pLinkError20_inline(void) {
+static inline BOOL IsBlockP2pLinkError20_inline(void) {
     if (GetBlockP2pStatus() == 5) {
         switch (GetWirelessLinkError()) {
             case 0x14:
-                return 1;
+                return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }

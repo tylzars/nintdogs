@@ -281,7 +281,7 @@ void SetMapToolData(void *data);
 void *GetMapToolEntry(s32 group, s32 index);
 struct WanderPoint *CreateWanderPoint();
 void AdvanceWanderPoint(struct WanderPoint *point);
-s32 IsWanderPointActive(struct WanderPoint *point);
+BOOL IsWanderPointActive(struct WanderPoint *point);
 void GetWanderPointPos(struct WanderPoint *point, Vec3 *pos);
 void ComputeMiddleJointPos(Vec3 *out, s32 startX, s32 startY, s32 startZ, s32 endX, s32 endY, s32 endZ, s32 startLength,
                            s32 endLength, s32 bendX, s32 bendY, s32 bendZ);
@@ -298,7 +298,7 @@ BOOL CollideWithTurnedBox(const Vec3 *pos, const Vec3 *prevPos, s32 radius, Vec3
 BOOL ClampIntoTurnedBox(const Vec3 *pos, const Vec3 *prevPos, s32 radius, Vec3 *pushOffset, const Vec3 *center,
                         u16 angle, s32 height, s32 width, s32 depth);
 s32 CollideWithOrientedBox(Vec3 *pos, Vec3 *prevPos, s32 radius, Vec3 *pushOffset, MtxFx43 *boxMtx, s32 boxHeight,
-                           s32 width, s32 depth, s32 canStep);
+                           s32 width, s32 depth, BOOL canStep);
 BOOL IsFloorDotPositive(Vec3 *first, Vec3 *second);
 BOOL IsDotPositive(Vec3 *first, Vec3 *second);
 s32 GetFrontOrSideSector(Vec3 *direction, Vec3 *frontAxis, Vec3 *sideAxis);

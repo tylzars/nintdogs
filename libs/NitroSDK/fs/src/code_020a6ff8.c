@@ -17,7 +17,7 @@ void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow) {
     struct ItemObject *shapeShadow;
 
     item->mShadow = shadow;
-    if (!item->mShadow) {
+    if (item->mShadow == NULL) {
         return;
     }
     SetModelPolygonId(&item->mShadow->mModelObject, TakePolygonId(1));
@@ -83,7 +83,7 @@ void UpdateItem(struct ItemObject *item) {
     void (*playSound)(struct ItemObject *);
     struct FieldCamera *camera;
     void (*moveLevel)(struct ItemObject *);
-    s32 addBoost;
+    BOOL addBoost;
     Vec3 viewPos;
     Vec3 moved;
 
@@ -97,7 +97,7 @@ void UpdateItem(struct ItemObject *item) {
         item->mStatus.mHolderIndex = item->mStatus.mNextHolderIndex;
         item->mStatus.mSecondHolderIndex = item->mStatus.mNextSecondHolderIndex;
         shadow = item->mShadow;
-        if (shadow) {
+        if (shadow != NULL) {
             if (item->mStatus.mState == 0) {
                 shadow->mModelObject.mModelFlags |= 1;
                 hiddenShadow = item->mShadow;
@@ -163,7 +163,7 @@ void UpdateItem(struct ItemObject *item) {
         item->mModelObject.mPos = *pos;
         item->mModelObject.mModelMtx = item->mMotion.mRotation;
         placedShadow = item->mShadow;
-        if (placedShadow) {
+        if (placedShadow != NULL) {
             placedShadow->mModelObject.mPos = *pos;
             item->mShadow->mModelObject.mPos.y = 0;
         }
@@ -190,7 +190,7 @@ void UpdateItem(struct ItemObject *item) {
         addBoost = gFieldControl->mHeardIndex == -2;
         UpdateMoveLevel(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
     }
-    if (item->mModelObject.mModel != NULL && item) {
+    if (item->mModelObject.mModel != NULL && item != NULL) {
         SetModelEmission(&item->mModelObject,
                          (u16) (gEmissionColor.mRed | (gEmissionColor.mGreen << 5) | (gEmissionColor.mBlue << 0xa)));
     }
@@ -253,7 +253,7 @@ void ReleaseItem(struct ItemObject *item) {
     struct ItemObject *hiddenShadow;
     struct Unk020a72f0B *v4;
 
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     removeItem = item->mRemoveCallback;
@@ -264,7 +264,7 @@ void ReleaseItem(struct ItemObject *item) {
     item->mModelObject.mModelFlags |= 1;
     item->mModelObject.mNode.mListFlags |= 1;
     shadow = item->mShadow;
-    if (shadow) {
+    if (shadow != NULL) {
         shadow->mModelObject.mModelFlags |= 1;
         hiddenShadow = item->mShadow;
         hiddenShadow->mModelObject.mNode.mListFlags |= 1;
@@ -277,16 +277,16 @@ void ReleaseItem(struct ItemObject *item) {
     item->mStatus.mNextSecondHolderIndex = -1;
     item->mStatus.mControlIndex = -1;
     item->mStatus.mPlacedFrames = 0;
-    item->mEnterStateCallback = 0;
-    item->mUpdateStateCallback = 0;
-    item->mPlaceCallback = 0;
+    item->mEnterStateCallback = NULL;
+    item->mUpdateStateCallback = NULL;
+    item->mPlaceCallback = NULL;
     item->mRemoveCallback = NULL;
-    item->mDisplayCallback = 0;
-    item->mPreDrawCallback = 0;
-    item->mWork = 0;
+    item->mDisplayCallback = NULL;
+    item->mPreDrawCallback = NULL;
+    item->mWork = NULL;
     ReleaseItemSound(&item->mSound);
     v4 = item->mUnk_1e0;
-    if (!v4) {
+    if (v4 == NULL) {
         return;
     }
     v4->mUnk_1c = 1;

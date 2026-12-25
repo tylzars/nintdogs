@@ -28,4 +28,4 @@ void NopSurechigaiTestUpload(void);
 s32 RunSurechigaiTest(void);
 void SetSurechigaiTestState(s32 state);
 void UpdateSurechigaiTestExchange(void);
-s32 UpdateSurechigaiTestState(void);
+BOOL UpdateSurechigaiTestState(void);

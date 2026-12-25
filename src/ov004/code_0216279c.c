@@ -13,7 +13,7 @@ static inline void UpdateDogState1179_inline(struct DogObject *dog) {
     dog->mAimPoints[0].x = dog->mAimPoints[0].x - dog->mEventValue;
     dog->mAimPoints[1].x = dog->mAimPoints[1].x - dog->mEventValue;
     dog->mStateCounter = dog->mStateCounter + 1;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
@@ -46,23 +46,23 @@ void UpdateDogState1180(struct DogObject *dog) {
     dog->mAimPoints[0].x -= dog->mEventValue;
     dog->mAimPoints[1].x -= dog->mEventValue;
     dog->mStateCounter++;
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetRoadScrollSpeed(dog->mEventValue);
     }
     offset = dog->mEventVector;
     SetDogMoveTargetToPos(dog);
     VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
     UpdateDogWalkToTarget(dog, 0x300);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogConditionStateForMode(dog);
 }
 
 BOOL IsWalkMapLoaded(void) {
-    s32 loaded;
+    BOOL loaded;
 
-    if (gWalkMap) {
+    if (gWalkMap != NULL) {
         loaded = TRUE;
     } else {
         loaded = FALSE;

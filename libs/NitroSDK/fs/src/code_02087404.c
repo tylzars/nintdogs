@@ -8,7 +8,7 @@ BOOL FS_CloseFile(FSFile *file);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 s32 FSi_ReadMemoryCore(FSArchive *archive, void *dst, u32 pos, u32 size);
 void InitFile(FSFile *file);
-u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
+BOOL OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
 s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 
 u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size) {
@@ -21,7 +21,7 @@ u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size) {
     if (totalSize <= size) {
         u8 *cursor = (u8 *) ((mem + 0x1f) & ~0x1f);
         InitFile(&file);
-        if (OpenFileDirect(&file, arc, arc->mFat, arc->mFat + arc->mFatSize, -1) != 0) {
+        if (OpenFileDirect(&file, arc, arc->mFat, arc->mFat + arc->mFatSize, -1)) {
             if (FS_ReadFile(&file, cursor, arc->mFatSize) < 0) {
                 MI_CpuFill8(cursor, 0, arc->mFatSize);
             }
@@ -29,7 +29,7 @@ u32 LoadArchiveTables(FSArchive *arc, u32 mem, u32 size) {
         }
         arc->mFat = (u32) cursor;
         cursor += arc->mFatSize;
-        if (OpenFileDirect(&file, arc, arc->mFnt, arc->mFnt + arc->mFntSize, -1) != 0) {
+        if (OpenFileDirect(&file, arc, arc->mFnt, arc->mFnt + arc->mFntSize, -1)) {
             if (FS_ReadFile(&file, cursor, arc->mFntSize) < 0) {
                 MI_CpuFill8(cursor, 0, arc->mFntSize);
             }

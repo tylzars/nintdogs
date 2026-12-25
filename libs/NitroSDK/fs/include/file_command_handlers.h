@@ -35,7 +35,7 @@ typedef union FileCommandData {
     } h;
     struct {
         /* 00 */ struct FSDirEntry *mEntry;
-        /* 04 */ u32 mSkipString;
+        /* 04 */ BOOL mSkipString;
         /* 08 */ u32 mUnk_08;
     } e;
     struct {
@@ -92,7 +92,7 @@ struct FSFile {
     };
     /* 2c */ FileCommandData mArg;
     /* 38 */ const u8 *mPath;
-    /* 3c */ u32 mFindDirectory;
+    /* 3c */ BOOL mFindDirectory;
     /* 40 */ FileCommandData *mResult;
 };
 

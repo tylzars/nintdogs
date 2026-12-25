@@ -26,11 +26,11 @@ void GetTitleCameraPos(struct TitleCamera *titleCamera, Vec3 *pos) {
 }
 
 BOOL IsFirstTitlePathAtEnd(struct TitleCamera *titleCamera) {
-    if (!titleCamera->mPath.mData) {
-        return 0;
+    if (titleCamera->mPath.mData == NULL) {
+        return FALSE;
     }
     if (titleCamera->mState != 1) {
-        return 0;
+        return FALSE;
     }
     return IsCameraPathAtEnd(&titleCamera->mPath);
 }
@@ -108,7 +108,7 @@ s32 PrintTitleCameraDebug(struct TitleCamera *titleCamera, s32 line) {
     s32 state;
 
     PrintCameraPathDebug(&titleCamera->mPath, PrintCameraViewDebug(&titleCamera->mPath.mView, line));
-    if (titleCamera->mPath.mData != 0 && titleCamera->mState == 1) {
+    if (titleCamera->mPath.mData != NULL && titleCamera->mState == 1) {
         IsCameraPathAtEnd(&titleCamera->mPath);
     }
     data = (s32) titleCamera->mPath.mData;

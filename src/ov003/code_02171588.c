@@ -54,7 +54,7 @@ void UpdateDogState31(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -70,7 +70,7 @@ void UpdateDogState32(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -86,7 +86,7 @@ void UpdateDogState33(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -102,7 +102,7 @@ void UpdateDogState34(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -118,7 +118,7 @@ void UpdateDogState35(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -134,7 +134,7 @@ void UpdateDogState36(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -150,7 +150,7 @@ void UpdateDogState37(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -166,7 +166,7 @@ void UpdateDogState38(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -182,7 +182,7 @@ void UpdateDogState39(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -198,7 +198,7 @@ void UpdateDogState40(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -214,7 +214,7 @@ void UpdateDogState41(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);
@@ -230,7 +230,7 @@ void UpdateDogState42(struct DogObject *dog) {
     if (state >= 0x10 && state <= 0x1e) {
         return;
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     RequestDogCameraView2_inline(dog);

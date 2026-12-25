@@ -143,7 +143,7 @@ void InitConsoleTestScreen(void) {
             RequestTestScene();
             break;
         case 1:
-            RequestKeyboardScene(7, 1, 0);
+            RequestKeyboardScene(7, 1, NULL);
             break;
         case 2:
             RequestItemListScene(0, -1);
@@ -211,15 +211,15 @@ void DrawConsoleTestWhileFading(void) {
 }
 
 s32 RunConsoleTestScreen(void) {
-    s32 running;
+    BOOL running;
 
     running = TRUE;
     InitConsoleTestScreen();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         UpdateConsoleTestFrame();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

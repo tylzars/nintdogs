@@ -40,7 +40,7 @@ void EnterDogState1220(struct DogObject *dog) {
     SetDogCollisionRadius190(dog);
     itemIndex = gFieldControl->mItemIndex;
     item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     dogManager = gDogManager;

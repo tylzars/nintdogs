@@ -51,7 +51,7 @@ struct Bath *InitBath(s32 *heap);
 void ClearBathPointer(void);
 void AddBathView3dNode(void *view);
 void SetupBathForDog(s32 dogIndex, s32 shampooItemId);
-s32 GetBathPartSphereId(s32 part, s32 facesLeft);
+s32 GetBathPartSphereId(s32 part, BOOL facesLeft);
 BOOL AreAllBathPartsWashed(void);
 BOOL IsBathCompleteTimerDone(void);
 BOOL IsBathComplete(void);

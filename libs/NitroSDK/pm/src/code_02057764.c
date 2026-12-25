@@ -15,14 +15,14 @@ BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *
         case 2:
             switch (PickRandomBelow_inline(extraRollRange + 1)) {
                 case 0:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
-                    if (other) {
+                    if (other != NULL) {
                         dog->mOtherDogIndex = GetDogIndex(other);
                         level2 = PickDogRandomLevel(dog);
                         switch (level2) {
@@ -42,7 +42,7 @@ BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *
                     }
                     return FALSE;
                 default:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     GetDogPos(other, &otherPos2);
@@ -52,21 +52,21 @@ BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *
         case 1:
             switch (PickRandomBelow_inline(extraRollRange + 2)) {
                 case 0:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
-                    if (other && GetDogAnimSubPose(dog) == 0) {
+                    if (other != NULL && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = GetDogIndex(other);
                         SetDogState(dog, 0x305);
                         return TRUE;
                     }
                     return FALSE;
                 case 2:
-                    if (other) {
+                    if (other != NULL) {
                         dog->mOtherDogIndex = GetDogIndex(other);
                         level1 = PickDogRandomLevel(dog);
                         switch (level1) {
@@ -86,7 +86,7 @@ BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *
                     }
                     return FALSE;
                 default:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     GetDogPos(other, &otherPos1);
@@ -96,28 +96,28 @@ BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *
         case 0:
             switch (PickRandomBelow_inline(extraRollRange + 3)) {
                 case 0:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x306);
                     return TRUE;
                 case 2:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     dog->mOtherDogIndex = GetDogIndex(other);
                     SetDogState(dog, 0x307);
                     return TRUE;
                 case 3:
-                    if (other) {
+                    if (other != NULL) {
                         dog->mOtherDogIndex = GetDogIndex(other);
                         level0 = PickDogRandomLevel(dog);
                         switch (level0) {
@@ -137,7 +137,7 @@ BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *
                     }
                     return FALSE;
                 default:
-                    if (!other) {
+                    if (other == NULL) {
                         return FALSE;
                     }
                     GetDogPos(other, &otherPos0);

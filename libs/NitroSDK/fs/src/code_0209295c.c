@@ -38,7 +38,7 @@ s32 CompareVoiceBands(struct VoicePattern *input, struct VoicePattern *entry) {
     s32 maxMissRun;
     s32 maxGap;
     s32 lastMatch;
-    s32 rejected;
+    BOOL rejected;
     s32 halfMatches;
     s32 partialCount;
     s32 halfway;
@@ -79,7 +79,7 @@ s32 CompareVoiceBands(struct VoicePattern *input, struct VoicePattern *entry) {
         maxMissRun = 0;
         maxGap = 0;
         lastMatch = -1;
-        rejected = 0;
+        rejected = FALSE;
         partialCount = 0;
         frameCount = 0x1e - ABS(shift);
         frame = 0;
@@ -154,7 +154,7 @@ s32 CompareVoiceBands(struct VoicePattern *input, struct VoicePattern *entry) {
                 entryFrame++;
                 if (frame == halfway) {
                     if (matchCount < quarter) {
-                        rejected = 1;
+                        rejected = TRUE;
                     }
                     halfMatches = matchCount;
                 }
@@ -165,19 +165,19 @@ s32 CompareVoiceBands(struct VoicePattern *input, struct VoicePattern *entry) {
             maxGap = frame - lastMatch;
         }
         if (matchCount - halfMatches < frameCount / 4) {
-            rejected = 1;
+            rejected = TRUE;
         }
         matchCount -= maxMissRun;
         if (matchCount < 0) {
             matchCount = 0;
         }
-        if (maxMissRun < 8 && rejected == 0) {
+        if (maxMissRun < 8 && !rejected) {
             score = TO_FIXED12(cleanCount * (matchCount * agreeCount)) / 0x6978 - (partialCount + maxGap << 8);
             passCount++;
         } else {
             score = 0;
         }
-        if (bestScore < score && rejected == 0) {
+        if (bestScore < score && !rejected) {
             bestScore = score;
         }
         if (shift >= 0 && passCount + (maxShift - shift) < maxShift) {

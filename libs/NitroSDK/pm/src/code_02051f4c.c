@@ -8,7 +8,7 @@ BOOL SetDogEvent13State(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 8) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     SetDogState(dog, 0x28f);
@@ -22,13 +22,13 @@ BOOL PickDogEvent14State(struct DogObject *dog) {
     s32 targetIndex;
 
     target = GetDogTargetDog(dog);
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     if (GetDogAnimSubPose(dog) >= 0xd) {
         return FALSE;
     }
-    if (IsDogKindReplaced(dog) != 0) {
+    if (IsDogKindReplaced(dog)) {
         SetDogState(dog, 0x292);
         return TRUE;
     }
@@ -46,7 +46,7 @@ BOOL PickDogEvent14State(struct DogObject *dog) {
             break;
         case 1:
             targetIndex = GetDogIndex(target);
-            if (IsDogChasing_inline(dog, targetIndex) != 0) {
+            if (IsDogChasing_inline(dog, targetIndex)) {
                 SetDogState(dog, 0x291);
                 return TRUE;
             }

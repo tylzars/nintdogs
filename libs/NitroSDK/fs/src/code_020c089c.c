@@ -50,13 +50,13 @@ BOOL IsPictoChatFound(void) {
 }
 
 void ReceivePictoChatScanEnableReply(WirelessMessage *reply) {
-    if (FinishWirelessEnable(reply) != 0) {
+    if (FinishWirelessEnable(reply)) {
         gPictoChatWirelessState = PICTOCHAT_RADIO_ENABLED;
     }
 }
 
 void ReceivePictoChatScanDisableReply(WirelessMessage *reply) {
-    if (FinishWirelessDisable(reply) != 0) {
+    if (FinishWirelessDisable(reply)) {
         gPictoChatDeinitPending = TRUE;
     }
 }
@@ -64,11 +64,11 @@ void ReceivePictoChatScanDisableReply(WirelessMessage *reply) {
 // Picks the next channel once the radio is on and starts a scan.
 void ReceivePictoChatScanPowerOnReply(WirelessMessage *reply) {
     ScanParam *params;
-    s32 isStarted;
+    BOOL isStarted;
     u16 scanBuf[1];
     u8 powerOffBuf[6];
 
-    if (FinishWirelessPowerOn(reply) == 0) {
+    if (!FinishWirelessPowerOn(reply)) {
         return;
     }
     SetWirelessScanParam(gPictoChatScanChannel);
@@ -77,14 +77,14 @@ void ReceivePictoChatScanPowerOnReply(WirelessMessage *reply) {
     params = GetWirelessScanParam();
     params->mMaxChannelTime = PickWirelessLongScanPeriod();
     isStarted = StartWirelessScan(ReceivePictoChatScanReply, scanBuf) != 0;
-    if (isStarted != 0) {
+    if (isStarted) {
         return;
     }
     PowerOffWireless(ReceivePictoChatScanPowerOffReply, powerOffBuf);
 }
 
 void ReceivePictoChatScanPowerOffReply(WirelessMessage *reply) {
-    if (FinishWirelessPowerOff(reply) != 0) {
+    if (FinishWirelessPowerOff(reply)) {
         gPictoChatWirelessState = PICTOCHAT_RADIO_ENABLED;
     }
 }
@@ -95,7 +95,7 @@ void ReceivePictoChatScanReply(WirelessMessage *reply) {
     u16 scanBuf[1];
     u16 rescanBuf[2];
 
-    if (FinishWirelessStartScan(reply) == 0) {
+    if (!FinishWirelessStartScan(reply)) {
         return;
     }
     if (gPictoChatScanEndPending) {
@@ -104,14 +104,14 @@ void ReceivePictoChatScanReply(WirelessMessage *reply) {
     }
     switch (reply->mReplyState) {
         case 5:
-            if (IsScanGameInfoMatch(GetWirelessScanResult()) != 0) {
+            if (IsScanGameInfoMatch(GetWirelessScanResult())) {
                 gPictoChatFoundTimer = PICTOCHAT_FOUND_FRAMES;
             }
             DC_InvalidateRange(GetWirelessScanResult(), 0xc0);
             gPictoChatScanChannel = GetWirelessNextChannel(gPictoChatScanChannel);
             GetWirelessScanParam()->mChannel = gPictoChatScanChannel;
             GetWirelessScanParam()->mMaxChannelTime = PickWirelessLongScanPeriod();
-            if (StartWirelessScan(ReceivePictoChatScanReply, scanBuf) != 0) {
+            if (StartWirelessScan(ReceivePictoChatScanReply, scanBuf)) {
                 return;
             }
             break;
@@ -127,7 +127,7 @@ void ReceivePictoChatScanReply(WirelessMessage *reply) {
 void ReceivePictoChatScanEndReply(WirelessMessage *reply) {
     u8 buf[4];
 
-    if (FinishWirelessStopScan(reply) == 0) {
+    if (!FinishWirelessStopScan(reply)) {
         return;
     }
     PowerOffWireless(ReceivePictoChatScanPowerOffReply, buf);
@@ -149,7 +149,7 @@ void StopPictoChatScan(void) {
 }
 
 BOOL IsPictoChatScanStopped(void) {
-    if (gPictoChatScanEnabled == FALSE && gPictoChatWirelessState == PICTOCHAT_RADIO_OFF) {
+    if (!gPictoChatScanEnabled && gPictoChatWirelessState == PICTOCHAT_RADIO_OFF) {
         return TRUE;
     }
     return FALSE;
@@ -165,7 +165,7 @@ void UpdatePictoChatScan(void) {
     switch (gPictoChatScanState) {
         case PICTOCHAT_SCAN_OFF:
             if (gPictoChatWirelessState == PICTOCHAT_RADIO_OFF && gPictoChatScanEnabled == TRUE) {
-                if (gPictoChatWirelessState == PICTOCHAT_RADIO_OFF && InitWireless(2, enableBuf) != 0) {
+                if (gPictoChatWirelessState == PICTOCHAT_RADIO_OFF && InitWireless(2, enableBuf)) {
                     EnableWireless(ReceivePictoChatScanEnableReply, enableBuf);
                 }
                 gPictoChatScanState = PICTOCHAT_SCAN_WAIT;
@@ -173,7 +173,7 @@ void UpdatePictoChatScan(void) {
             break;
         case PICTOCHAT_SCAN_WAIT:
             if (gPictoChatWirelessState == PICTOCHAT_RADIO_ENABLED) {
-                if (gPictoChatScanEnabled == FALSE) {
+                if (!gPictoChatScanEnabled) {
                     if (gPictoChatWirelessState == PICTOCHAT_RADIO_ENABLED) {
                         DisableWireless(ReceivePictoChatScanDisableReply, disableBuf);
                     }
@@ -184,7 +184,7 @@ void UpdatePictoChatScan(void) {
                         gPictoChatScanTimer = PICTOCHAT_SCAN_FRAMES;
                         if (gPictoChatWirelessState == PICTOCHAT_RADIO_ENABLED) {
                             gPictoChatScanEndPending = FALSE;
-                            if (PowerOnWireless(ReceivePictoChatScanPowerOnReply, powerOnBuf) != 0) {
+                            if (PowerOnWireless(ReceivePictoChatScanPowerOnReply, powerOnBuf)) {
                                 gPictoChatWirelessState = PICTOCHAT_RADIO_POWERED;
                             }
                         }
@@ -195,7 +195,7 @@ void UpdatePictoChatScan(void) {
             break;
         case PICTOCHAT_SCAN_ON:
             if (gPictoChatWirelessState == PICTOCHAT_RADIO_POWERED) {
-                if (gPictoChatScanEnabled == FALSE) {
+                if (!gPictoChatScanEnabled) {
                     gPictoChatScanState = PICTOCHAT_SCAN_WAIT;
                     gPictoChatScanEndPending = TRUE;
                 } else {

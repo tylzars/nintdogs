@@ -24,7 +24,7 @@ void UpdateDogState557(struct DogObject *dog) {
     DriveDogFrontAndSideForAomStD(dog, -1);
     UpdateDogTouch569(dog);
     TurnDogWideRightOfCamera(dog);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0xf3);
@@ -34,7 +34,7 @@ void UpdateDogState558(struct DogObject *dog) {
     DriveDogFrontAndSideForAomStD(dog, 1);
     UpdateDogTouch569(dog);
     TurnDogWideLeftOfCamera(dog);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0xf4);

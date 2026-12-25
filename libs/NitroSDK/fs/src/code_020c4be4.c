@@ -16,7 +16,7 @@ void UpdateItemHolderCamera(void *camera) {
 
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     if (upDogIndex == -1) {

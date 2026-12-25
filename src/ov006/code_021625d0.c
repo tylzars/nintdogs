@@ -16,8 +16,8 @@ void NopUpdateAgilityObjects(void) {}
 
 void func_ov006_021627a8(void) {
     ArchiveUnload(gAgilityObjects->mArchive);
-    gAgilityObjects->mArchive = 0;
-    gAgilityObjects = 0;
+    gAgilityObjects->mArchive = NULL;
+    gAgilityObjects = NULL;
 }
 
 void func_ov006_0216278c(struct DogObject *a0) {
@@ -26,7 +26,7 @@ void func_ov006_0216278c(struct DogObject *a0) {
 
 void func_ov006_02162744(struct AgilityObstacle *a0) {
     InitObjectNode(&a0->mNode, 0xff);
-    a0->mUpdateCallback = 0;
+    a0->mUpdateCallback = NULL;
     SetNodeUpdateCallback(&a0->mNode, func_ov006_02162718);
     AddChildNode(&gAgilityObjects->mRootNode, &a0->mNode);
 }
@@ -35,7 +35,7 @@ void func_ov006_02162718(struct AgilityObstacle *a0) {
     s32 (*v1)();
 
     v1 = a0->mUpdateCallback;
-    if (v1 == 0) {
+    if (v1 == NULL) {
         return;
     }
     v1(a0);
@@ -52,7 +52,7 @@ void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct MapToolEntr
     a0->mPlacement = a2;
     a0->mWork = HeapAlloc(a1, 4);
     v1 = a0->mWork;
-    if (!v1) {
+    if (v1 == NULL) {
         return;
     }
     snprintf(b0, 0x40, "%s:Ag_Tunnnel_a.nsbmd", data_ov006_02163fd4);

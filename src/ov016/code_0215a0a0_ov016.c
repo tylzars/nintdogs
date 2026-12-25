@@ -124,7 +124,7 @@ void UpdateGridEditor(void) {
                     gGridEditor->mDragFill = FALSE;
                 }
             }
-            if (gGridEditor->mDragFill != 0) {
+            if (gGridEditor->mDragFill) {
                 gGridEditor->mCells[row][tile] = 1;
                 gGridEditor->mScreenMap[((row + 8) << 5) + tile + 8] = GRID_TILE_FILLED;
             } else {
@@ -198,10 +198,10 @@ s32 RunGridEditor(void) {
     running = TRUE;
     InitGridEditor();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         UpdateGridEditor();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
@@ -292,7 +292,7 @@ void RefreshGridRunCounts(void) {
         inRun = FALSE;
         columnSlot = columnSlots - 1;
         for (cell = gGridEditor->mHeight - 1; cell >= 0; cell--) {
-            if (gGridEditor->mCells[cell][line] == 0 && inRun != 0) {
+            if (gGridEditor->mCells[cell][line] == 0 && inRun) {
                 gGridEditor->mColumnRunCounts[columnSlot][line] = runLength;
                 runLength = 0;
                 inRun = FALSE;
@@ -312,7 +312,7 @@ void RefreshGridRunCounts(void) {
         inRun = FALSE;
         rowSlot = rowSlots - 1;
         for (cell = gGridEditor->mWidth - 1; cell >= 0; cell--) {
-            if (gGridEditor->mCells[line][cell] == 0 && inRun != 0) {
+            if (gGridEditor->mCells[line][cell] == 0 && inRun) {
                 gGridEditor->mRowRunCounts[line][rowSlot] = runLength;
                 runLength = 0;
                 inRun = FALSE;

@@ -77,7 +77,7 @@ void UpdateTrainingBook(void) {
     struct TrainingBook *work;
 
     book = gTrainingBook;
-    if (!book) {
+    if (book == NULL) {
         return;
     }
     UpdateTrainingState();
@@ -93,7 +93,7 @@ void DrawTrainingBook(void) {
     s32 i;
     s32 j;
 
-    if (!gTrainingBook) {
+    if (gTrainingBook == NULL) {
         return;
     }
     reg_G2S_DB_BG1OFS = FROM_FIXED12(-gTrainingBook->mSlideX) & 0x1ff;
@@ -201,16 +201,16 @@ void DrawTrainingWhileFading(void) {
 }
 
 s32 RunTrainingBook(s32 category) {
-    s32 running;
+    BOOL running;
 
     running = TRUE;
     InitTrainingScreen(category);
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         UpdateTrainingBook();
         UpdateConsole();
-        if (IsTrainingDone() != 0) {
+        if (IsTrainingDone()) {
             running = FALSE;
         }
         FinishDisplayFrame();

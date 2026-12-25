@@ -48,7 +48,7 @@ void UpdateDogHeldItem(struct ItemObject *item, s32 grabArg) {
     control = GetFieldControl(0);
     UpdateHeldItem(item);
     hitRadius = item->mHitRadius;
-    if (IsTouchPressedNear(control, &item->mMotion.mPos, (hitRadius >> 1) + (hitRadius >> 3)) != 0) {
+    if (IsTouchPressedNear(control, &item->mMotion.mPos, (hitRadius >> 1) + (hitRadius >> 3))) {
         RequestItemPenGrab(item, grabArg);
         return;
     }

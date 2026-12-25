@@ -178,9 +178,9 @@ void UpdateDogState272To280(struct DogObject *dog, s32 pose) {
     } else {
         GetTouchPointFacingCamera(gDogFieldControl, &dog->mLookTargetPos, &dog->mMouthPos);
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 &&
-            IsTouchHeldNear(gDogFieldControl, &dog->mMouthPos,
-                            MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(GetDogScale(dog), GetDogScale(dog)),
-                                                       0x19a)) != 0) {
+            IsTouchHeldNear(
+                gDogFieldControl, &dog->mMouthPos,
+                MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(GetDogScale(dog), GetDogScale(dog)), 0x19a))) {
             effectSlot = GetDogEffectSlot(dog->mDogIndex);
             if (effectSlot == 0x14) {
                 AddDogDriftStat(dog, isDone, -0x19);
@@ -190,18 +190,18 @@ void UpdateDogState272To280(struct DogObject *dog, s32 pose) {
                 AddDogDriftStat(dog, 4, 0x19);
             } else if (effectSlot == 0) {
                 firstTrick = GetDogTrickRecord(dog, effectSlot);
-                if (firstTrick) {
+                if (firstTrick != NULL) {
                     SetDogSavePending(dog);
                     firstTrick->mCount += 0x32;
                 }
                 AddDogDriftStat(dog, 1, -0xa);
                 AddDogDriftStat(dog, 2, 0xa);
-            } else if (effectSlot != -1 && (slotTrick = GetDogTrickRecord(dog, effectSlot))) {
+            } else if (effectSlot != -1 && (slotTrick = GetDogTrickRecord(dog, effectSlot)) != NULL) {
                 SetDogSavePending(dog);
                 slotTrick->mCount += 0x32;
             }
             StopDogPetOrTouchEffect();
-            CreateDogSizedEmitter(dog, 0x77, 3, 0, 1);
+            CreateDogSizedEmitter(dog, 0x77, 3, NULL, 1);
             SetDogNextAnim(dog, 2, 0xd);
             dog->mStateValue = 0x5a;
             isDone = 0;

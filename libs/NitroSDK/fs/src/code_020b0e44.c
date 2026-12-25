@@ -51,7 +51,7 @@ void BounceItemOffDog(struct ItemObject *item, Vec3 *push, s32 restitution) {
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         if (item->mContactFlags & (1 << (dogSlot + 3))) {
             dog = GetDogObject(dogSlot);
-            if (dog) {
+            if (dog != NULL) {
                 HitDogWithItem(dog, item);
             }
         }
@@ -346,11 +346,11 @@ static inline BOOL ShouldDogTakeItem_inline(struct ItemObject *item, s32 dogInde
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (dog != NULL && IsDogBigEnoughForItem(dog, item) != 0) {
+    if (dog != NULL && IsDogBigEnoughForItem(dog, item)) {
         if (item->mMotion.mPos.y < item->mRadius << 1) {
             return TRUE;
         }
-        if (RollDogCatch(dog) != 0) {
+        if (RollDogCatch(dog)) {
             if (item->mStatus.mState == 3) {
                 if (StepItemRandom_inline() < 0x4000) {
                     return TRUE;
@@ -372,7 +372,7 @@ void CatchOrFreeItemOnDogTouch(struct ItemObject *item, s32 dogIndex) {
     if (GetDogObject(dogIndex) == NULL) {
         return;
     }
-    if (ShouldDogTakeItem_inline(item, dogIndex) == 0) {
+    if (!ShouldDogTakeItem_inline(item, dogIndex)) {
         return;
     }
     switch (item->mStatus.mState) {

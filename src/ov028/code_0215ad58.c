@@ -21,7 +21,7 @@ BOOL TryStartJoyTestParent(void) {
 }
 
 void ResetJoyTestWireless(void) {
-    if (gJoyTestWireless->mHasError != 0) {
+    if (gJoyTestWireless->mHasError) {
         gJoyTestWireless->mHasError = FALSE;
         gJoyTestWireless->mErrorCode = 0;
         gJoyTestWireless->mUnk_26 = 0;
@@ -97,11 +97,11 @@ void SendJoyTestData(void *data, u16 size) {
         return;
     }
     wireless = gJoyTestWireless;
-    if (wireless->mSendReady == FALSE) {
+    if (!wireless->mSendReady) {
         return;
     }
     wireless->mSendReady = FALSE;
-    if (SetMPDataToPortEx((WirelessMessageCallback) ReceiveJoyTestSendReply, 0, data, size, 0xffff, 5, 2) != 2) {
+    if (SetMPDataToPortEx((WirelessMessageCallback) ReceiveJoyTestSendReply, NULL, data, size, 0xffff, 5, 2) != 2) {
         gJoyTestWireless->mSendReady = TRUE;
     }
 }
@@ -116,13 +116,13 @@ void SetJoyTestEventCallback(void (*callback)()) {
 }
 
 void ReceiveJoyTestInitializeReply(WirelessMessage *reply) {
-    if (FinishWirelessInitAndPowerOn(reply) != 0) {
+    if (FinishWirelessInitAndPowerOn(reply)) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_IDLE;
     }
 }
 
 void ReceiveJoyTestEndReply(WirelessMessage *reply) {
-    if (FinishWirelessRelease(reply) != 0) {
+    if (FinishWirelessRelease(reply)) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_STOPPED;
     }
 }
@@ -130,7 +130,7 @@ void ReceiveJoyTestEndReply(WirelessMessage *reply) {
 void NopJoyTestIndCallback(void) {}
 
 void ReceiveJoyTestResetReply(WirelessMessage *reply) {
-    if (FinishWirelessReset(reply) == 0) {
+    if (!FinishWirelessReset(reply)) {
         return;
     }
     if (gJoyTestWireless->mEventCallback != NULL) {
@@ -178,7 +178,7 @@ void ReceiveJoyTestMeasureReply(WirelessMessage *reply) {
 void ReceiveJoyTestParamReply(WirelessMessage *reply) {
     u8 status[4];
 
-    if (FinishWirelessSetParentParam(reply) == 0) {
+    if (!FinishWirelessSetParentParam(reply)) {
         return;
     }
     StartWirelessParent(ReceiveJoyTestParentReply, status);
@@ -187,7 +187,7 @@ void ReceiveJoyTestParamReply(WirelessMessage *reply) {
 void ReceiveJoyTestParentReply(WirelessMessage *reply) {
     u16 result;
 
-    if (FinishWirelessStartParent(reply) == 0) {
+    if (!FinishWirelessStartParent(reply)) {
         return;
     }
     switch (reply->mReplyState) {
@@ -227,7 +227,7 @@ void ReceiveJoyTestStartMpReply(WirelessMessage *reply) {
     struct JoyTestWireless *startedWireless;
     void (*callback)();
 
-    if (FinishWirelessStartMp(reply) == 0) {
+    if (!FinishWirelessStartMp(reply)) {
         return;
     }
     state = reply->mState;
@@ -357,7 +357,7 @@ void *ReleaseJoyTestTransfer(void) {
     struct JoyTestTransfer *transfer;
 
     transfer = gJoyTestTransfer.mTransfer;
-    if (!transfer) {
+    if (transfer == NULL) {
         return transfer;
     }
     WBT_End();
@@ -395,7 +395,7 @@ void ResetJoyTestTransfer(void) {
 }
 
 void UpdateJoyTestTransfer(void) {
-    if (!gJoyTestTransfer.mTransfer) {
+    if (gJoyTestTransfer.mTransfer == NULL) {
         return;
     }
     UpdateJoyTestWireless();

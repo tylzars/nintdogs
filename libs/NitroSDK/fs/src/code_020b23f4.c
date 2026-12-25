@@ -15,7 +15,7 @@ BOOL DoesAnyDogReact(void) {
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && IsDogReacting(dog) != 0) {
+        if (dog != NULL && IsDogReacting(dog)) {
             return TRUE;
         }
     }
@@ -69,7 +69,7 @@ s32 GetUpStateDogIndex(void) {
 
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
         dog = GetDogObject(dogSlot);
-        if (dog != NULL && IsDogUpState(dog) != 0) {
+        if (dog != NULL && IsDogUpState(dog)) {
             return dogSlot;
         }
     }
@@ -99,7 +99,7 @@ void HoldItemAheadOfCamera(struct ItemObject *item) {
         RequestItemFree(item);
         return;
     }
-    if (IsTouchPressedNear(control, &item->mMotion.mPos, item->mHitRadius) == 0) {
+    if (!IsTouchPressedNear(control, &item->mMotion.mPos, item->mHitRadius)) {
         return;
     }
     RequestItemDrag(item);
@@ -116,7 +116,7 @@ void HoldItemAheadAtDistance(struct ItemObject *item, s32 distance) {
         RequestItemFree(item);
         return;
     }
-    if (IsTouchPressedNear(control, &item->mMotion.mPos, item->mHitRadius) == 0) {
+    if (!IsTouchPressedNear(control, &item->mMotion.mPos, item->mHitRadius)) {
         return;
     }
     RequestItemDrag(item);

@@ -14,7 +14,7 @@ struct DogViewer *gDogViewer;
 void NopDogViewerCallback3(void) {}
 
 void UpdateDogViewerCamera(struct OrbitCamera *camera) {
-    if (gDogViewer->mViewInputEnabled != 0) {
+    if (gDogViewer->mViewInputEnabled) {
         if ((u16) (gKeyState.mDown & 0x40) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
             camera->mPitch = 0x3f00;
         }
@@ -89,14 +89,14 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
         viewer->mPrevSoundSlot = soundSlot;
         SetDogViewerModelSoundAnim(0);
     }
-    if (IsNextDogAnmLoaded(gDogViewer->mDogLoader, 0) != 0) {
+    if (IsNextDogAnmLoaded(gDogViewer->mDogLoader, 0)) {
         SetModelNsbcaAnim(&model->mModelObject, GetNextDogAnm(gDogViewer->mDogLoader, 0));
         SetDogViewerModelSoundAnim(0);
         anim->mFrameState.mPlayMode = 0;
         ReleaseDogAnimBuffer(gDogViewer->mDogLoader, 0);
         SwapDogAnimBuffer(gDogViewer->mDogLoader, 0);
     }
-    if (gDogViewer->mPaused != 0) {
+    if (gDogViewer->mPaused) {
         repeatKeys = gKeyState.mRepeat;
         frameStep = 0;
         if ((u16) (repeatKeys & 0x400) != 0) {

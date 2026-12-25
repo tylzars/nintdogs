@@ -24,9 +24,9 @@ u32 RegisterArchiveName(FSArchive *arc, const char *name, s32 nameLen) {
 
     result = 0;
     enabled = OS_DisableInterrupts();
-    if (FS_FindArchive(name, nameLen) == 0) {
+    if (FS_FindArchive(name, nameLen) == NULL) {
         tail = arc_list;
-        if (tail == 0) {
+        if (tail == NULL) {
             arc_list = arc;
             currentDirectory = &gCurrentDirectory;
             currentDirectory->h.mArc = arc;
@@ -35,7 +35,7 @@ u32 RegisterArchiveName(FSArchive *arc, const char *name, s32 nameLen) {
             currentDirectory->h.mOwnId = result;
         } else {
             next = tail->mNext;
-            while (next != 0) {
+            while (next != NULL) {
                 tail = next;
                 next = next->mNext;
             }

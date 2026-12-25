@@ -15,7 +15,7 @@ s32 GetMusicBoxFileSize(s32 boxNo) {
 
     InitFile(&file);
     snprintf(path, 0x80, "/Audio/%s.mbox", gMusicBoxNames[boxNo]);
-    return FS_OpenFile(&file, path) != 0 ? file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04 : 0;
+    return FS_OpenFile(&file, path) ? file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04 : 0;
 }
 
 BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick) {
@@ -64,7 +64,7 @@ struct TuneNote *gDogTrickPattern;
 struct TuneRecorder gTuneRecorder;
 
 void RequestRecordDogAction(void) {
-    RequestAllDogsSoundAction(0x4f, 2, 0);
+    RequestAllDogsSoundAction(0x4f, 2, FALSE);
 }
 
 void RequestDogNoteEvent(struct DogObject *dog, s32 note) {
@@ -280,7 +280,7 @@ static inline s16 FindDogTrickPattern_inline(s32 trickMask, s32 dog) {
     s16 trick;
 
     for (trick = 0; trick < 0x14; trick++) {
-        if ((trickMask & (1 << trick)) != 0 && DoesDogTrickPatternMatch(dog, trick) != 0) {
+        if ((trickMask & (1 << trick)) != 0 && DoesDogTrickPatternMatch(dog, trick)) {
             return trick;
         }
     }
@@ -370,7 +370,7 @@ BOOL IsUnrecognizedTunePlayed(struct DogObject *dog) {
     struct TuneRecorder *recorder;
 
     recorder = &gTuneRecorder;
-    if (recorder->mIsTunePending && recorder->mIsUnrecognizedTune && IsDogInPatternTrickState(dog) != 0 &&
+    if (recorder->mIsTunePending && recorder->mIsUnrecognizedTune && IsDogInPatternTrickState(dog) &&
         gItemSoundWork.mItemKind == 0x4f) {
         return TRUE;
     }

@@ -169,9 +169,9 @@ void CollideStringToyWithDogs(struct ItemObject *item);
 void ComputeStringToyRotations(struct ItemObject *item);
 void UpdateStringToyDrag(struct ItemObject *item);
 
-static inline s32 IsItemUnavailable_inline(struct ItemObject *item) {
+static inline BOOL IsItemUnavailable_inline(struct ItemObject *item) {
     s32 state;
 
     state = item->mStatus.mState;
-    return state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
+    return state == 0 || state == 2 ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
 }

@@ -9,13 +9,13 @@ static inline void UpdateDogState469Common_inline(struct DogObject *dog, s32 fra
     BOOL isFrameReached;
 
     isFrameReached = IsDogAnimFrameAtLeast(dog, frame);
-    UpdateDogTapCameraReset(dog, 0);
+    UpdateDogTapCameraReset(dog, FALSE);
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
-    if (isFrameReached == FALSE) {
+    if (!isFrameReached) {
         return;
     }
-    if (IsSelectedOrFocusDog(dog) != 0) {
+    if (IsSelectedOrFocusDog(dog)) {
         RequestCameraView(4, dog->mDogIndex);
         SetDogCameraHoldByFocus(dog);
     }
@@ -33,21 +33,21 @@ static inline void UpdateDogState466And467_inline(struct DogObject *dog, s32 ang
     switch (animId) {
         case 0x191:
         case 0x192:
-            if (IsDogAnimAtEnd(dog) != 0) {
+            if (IsDogAnimAtEnd(dog)) {
                 SetDogNextAnim(dog, 0, 0x193);
             }
             break;
         case 0x193:
-            if (IsDogAnimFrameAtLeast(dog, 1) != 0) {
+            if (IsDogAnimFrameAtLeast(dog, 1)) {
                 isEndAnimStarted = TRUE;
             }
             break;
     }
     IncrementDogTrickHeldFrames(dog);
-    if (ClearDogOtherAction(dog, 2) != 0) {
+    if (ClearDogOtherAction(dog, 2)) {
         return;
     }
-    if (isEndAnimStarted == FALSE) {
+    if (!isEndAnimStarted) {
         return;
     }
     SetDogStateByRandomLevel_inline(dog);
@@ -63,10 +63,10 @@ void UpdateDogState463(struct DogObject *dog) {
 
 void UpdateDogState464(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (ClearDogOtherAction(dog, 7) != 0) {
+    if (ClearDogOtherAction(dog, 7)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0xf3);
@@ -74,10 +74,10 @@ void UpdateDogState464(struct DogObject *dog) {
 
 void UpdateDogState465(struct DogObject *dog) {
     IncrementDogTrickHeldFrames(dog);
-    if (ClearDogOtherAction(dog, 8) != 0) {
+    if (ClearDogOtherAction(dog, 8)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0xf4);
@@ -97,18 +97,18 @@ void UpdateDogState468(struct DogObject *dog) {
     s32 thirdSize;
 
     firstSize = GetDogBodySize(dog);
-    if (AddDogFrontVelocityUpToFrame(dog, 0xc, MUL_FIXED12_ROUNDED(firstSize, 0xaf)) == 0) {
+    if (!AddDogFrontVelocityUpToFrame(dog, 0xc, MUL_FIXED12_ROUNDED(firstSize, 0xaf))) {
         secondSize = GetDogBodySize(dog);
-        if (AddDogFrontVelocityBetweenFrames(dog, 0xc, 0x31, MUL_FIXED12_ROUNDED(secondSize, -0x1d8)) == 0) {
+        if (!AddDogFrontVelocityBetweenFrames(dog, 0xc, 0x31, MUL_FIXED12_ROUNDED(secondSize, -0x1d8))) {
             thirdSize = GetDogBodySize(dog);
             AddDogFrontVelocityBetweenFrames(dog, 0x31, 0x49, MUL_FIXED12_ROUNDED(thirdSize, 0x69));
         }
     }
     IncrementDogTrickHeldFrames(dog);
-    if (ClearDogOtherAction(dog, 2) != 0) {
+    if (ClearDogOtherAction(dog, 2)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogStateByRandomLevel_inline(dog);
@@ -164,14 +164,14 @@ BOOL UpdateDogPoseWaitState(struct DogObject *dog, s32 pose, s32 touchMask, BOOL
     } else {
         dog->mCursorKind = FALSE;
     }
-    if (TryStartDogTouchState(dog, pose, touchMask, 0) != 0) {
+    if (TryStartDogTouchState(dog, pose, touchMask, 0)) {
         return TRUE;
     }
-    if (isAnimAtEnd != 0) {
+    if (isAnimAtEnd) {
         SetDogState(dog, (s16) (pose + 0xec));
         return TRUE;
     }
-    if (isTimedOut == FALSE) {
+    if (!isTimedOut) {
         return FALSE;
     }
     SetDogPoseEndState(dog, pose);

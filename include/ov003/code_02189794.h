@@ -12,11 +12,11 @@ void UpdateDogFocusTouch(struct DogObject *dog);
 
 static inline void UpdateDogTouch569(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
-                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
+                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x1004)) ||
         IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
-                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
+                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) ||
         IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
-                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
+                        MUL_FIXED12_ROUNDED(GetDogScaleSquared_inline(dog), 0x14d2))) {
         dog->mCounters.mOffPointFrames = 0;
         dog->mCounters.mTouchMoveLevel = 1;
     } else {
@@ -34,7 +34,7 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
 static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState) {
     UpdateDogTouch569(dog);
     TurnDogToCamera(dog);
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, nextState);
@@ -42,11 +42,11 @@ static inline void UpdateDogUntilAnimEnd569(struct DogObject *dog, s32 nextState
 
 static inline void UpdateDogBodyTouch(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,
-                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x1004)) != 0 ||
+                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x1004)) ||
         IsTouchHeldNear(gDogFieldControl, &dog->mChestOffsetPos,
-                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0 ||
+                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) ||
         IsTouchHeldNear(gDogFieldControl, dog->mWaistTailOffsetPos,
-                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2)) != 0) {
+                        MulFixedRoundedWide_inline(GetDogScaleSquared_inline(dog), 0x14d2))) {
         dog->mCounters.mOffPointFrames = 0;
         dog->mCounters.mTouchMoveLevel = 1;
     } else {

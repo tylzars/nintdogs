@@ -16,7 +16,7 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
     u8 buffer[2];
     u16 connectResult;
 
-    if (FinishWirelessStopScan(reply) == 0) {
+    if (!FinishWirelessStopScan(reply)) {
         return;
     }
     work = gP2pWork;
@@ -44,7 +44,7 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
             gP2pConnectSsid.mTagFirst = 3;
             gP2pConnectSsid.mTagSecond = 6;
             gP2pConnectSsid.mTagThird = 0;
-            if (StartWirelessConnect(ReceiveP2pConnectReply, &gP2pConnectSsid, &connectResult) == 0) {
+            if (!StartWirelessConnect(ReceiveP2pConnectReply, &gP2pConnectSsid, &connectResult)) {
                 return;
             }
             gP2pWork->mChannel = GetWirelessScanResult()->mChannel;
@@ -56,7 +56,7 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
     s32 (*callback)();
     u16 result;
 
-    if (FinishWirelessConnect(reply) != 0) {
+    if (FinishWirelessConnect(reply)) {
         switch (gP2pWork->mTargetState) {
             case P2P_STATE_HW_ON:
             case P2P_STATE_PARENT:
@@ -74,7 +74,7 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
                         if (gP2pWork->mState == P2P_STATE_CHILD) {
                             return;
                         }
-                        result = SetPortCallback(5, (WirelessMessageCallback) ReceiveP2pData, 0);
+                        result = SetPortCallback(5, (WirelessMessageCallback) ReceiveP2pData, NULL);
                         if (result != 0) {
                             return;
                         }
@@ -121,7 +121,7 @@ void ReceiveP2pStartMpReply(WirelessMessage *reply) {
     struct P2pWork *startedWork;
     s32 (*callback)();
 
-    if (FinishWirelessStartMp(reply) == 0) {
+    if (!FinishWirelessStartMp(reply)) {
         return;
     }
     event = reply->mState;
@@ -250,7 +250,7 @@ static inline BOOL IsP2pStatusConnected(void) {
 u8 PrintP2pStatus(u8 line) {
     WMStatus wmStatus;
 
-    if (gP2pWork == 0) {
+    if (gP2pWork == NULL) {
         return line;
     }
     if (WM_ReadStatus(&wmStatus) == 0) {

@@ -8,14 +8,14 @@
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
 
-static inline s32 IsTouchCounterItemCategory10(s32 itemIndex) {
+static inline BOOL IsTouchCounterItemCategory10(s32 itemIndex) {
     struct ItemObject *item;
 
     item = GetItemOrNull_inline2(itemIndex);
-    if (item && item->mStatus.mCategory == 0xa) {
-        return 1;
+    if (item != NULL && item->mStatus.mCategory == 0xa) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) {
@@ -35,9 +35,9 @@ void UpdateDogTouchMoveCounters(struct DogObject *dog, Vec3 *point, s32 factor) 
         dog->mCounters.mNoTouchFrames = 0;
     }
     dog->mCounters.mOffPointFrames++;
-    if (IsTouchCounterItemCategory10(gFieldControl->mItemIndex) != 0) {
+    if (IsTouchCounterItemCategory10(gFieldControl->mItemIndex)) {
         item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
-        if (item && GetShowerSprayLine(item, &lineStart, &lineEnd) != 0) {
+        if (item != NULL && GetShowerSprayLine(item, &lineStart, &lineEnd)) {
             sizeA = GetDogScale(dog);
             sizeB = GetDogScale(dog);
             if (MeasureSquaredDistanceToLine(point, &lineStart, &lineEnd) <
@@ -80,7 +80,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
     dog->mCounters.mOffPointFrames = 1;
     dog->mCounters.mTouchMoveLevel = 0;
     dog->mStateCounter++;
-    if (IsTouchCounterItemCategory10(gFieldControl->mItemIndex) == 0 || (dog->mStep = dog->mStep + 1) > 0x12c) {
+    if (!IsTouchCounterItemCategory10(gFieldControl->mItemIndex) || (dog->mStep = dog->mStep + 1) > 0x12c) {
         lookMode = dog->mLookMode;
         switch (lookMode) {
             case 0:
@@ -112,7 +112,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
         dog->mLookMode = 5;
         AddScaledVec3(GetDogScale(dog) << 2, &dog->mFrontAxis, &dog->mPos, &dog->mLookTargetPos);
     }
-    if (SetDogStateByTouchPoint(dog, 1) != 0) {
+    if (SetDogStateByTouchPoint(dog, TRUE)) {
         stateSet = TRUE;
     } else {
         stateSet = FALSE;

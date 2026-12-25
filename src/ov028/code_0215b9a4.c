@@ -58,7 +58,7 @@ static inline void RequestJoyTestWirelessReset(void) {
 void ReleaseJoyTestWireless(void) {
     u8 status[4];
 
-    if (gJoyTestWireless->mHasError != 0) {
+    if (gJoyTestWireless->mHasError) {
         gJoyTestWireless->mHasError = FALSE;
         gJoyTestWireless->mErrorCode = 0;
         gJoyTestWireless->mUnk_26 = 0;
@@ -82,23 +82,23 @@ void ReleaseJoyTestWireless(void) {
 }
 
 void UpdateJoyTestWireless(void) {
-    s32 request;
+    BOOL request;
     u8 status[4];
 
     request = gJoyTestWireless->mResetPending;
-    if (request != 0 && request == 1 && ResetWireless(ReceiveJoyTestResetReply, status) != 0) {
+    if (request != 0 && request == TRUE && ResetWireless(ReceiveJoyTestResetReply, status) != 0) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
     }
     gJoyTestWireless->mResetPending = FALSE;
 }
 
-s32 StartJoyTestWireless(void) {
+BOOL StartJoyTestWireless(void) {
     struct JoyTestWireless *wireless;
     u16 status[2];
 
     wireless = gJoyTestWireless;
     if (wireless->mState != JOY_TEST_WIRELESS_STOPPED) {
-        return 0;
+        return FALSE;
     }
     wireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
     gJoyTestWireless->mHasError = FALSE;
@@ -107,13 +107,13 @@ s32 StartJoyTestWireless(void) {
     return InitWirelessAndPowerOn(ReceiveJoyTestInitializeReply, 2, status);
 }
 
-s32 StopJoyTestWireless(void) {
+BOOL StopJoyTestWireless(void) {
     struct JoyTestWireless *wireless;
     u8 status[4];
 
     wireless = gJoyTestWireless;
     if (wireless->mState != JOY_TEST_WIRELESS_IDLE) {
-        return 0;
+        return FALSE;
     }
     wireless->mState = JOY_TEST_WIRELESS_STOPPED;
     return ReleaseWireless(ReceiveJoyTestEndReply, status);
@@ -133,7 +133,7 @@ static inline BOOL TrySetJoyTestIndCallback(void) {
 void StartJoyTestParent(void) {
     gJoyTestWireless->mTargetState = JOY_TEST_WIRELESS_PARENT;
     gJoyTestWireless->mState = JOY_TEST_WIRELESS_BUSY;
-    if (TrySetJoyTestIndCallback() == 0) {
+    if (!TrySetJoyTestIndCallback()) {
         return;
     }
     StartJoyTestChannelMeasure_inline();

@@ -9,7 +9,7 @@ static inline BOOL PickCondition0State632(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 1) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     switch (PickRandomBelow_inline(2)) {
@@ -31,7 +31,7 @@ static inline BOOL SetCondition0State765(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 0x40) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     SetDogState(dog, 0x2fd);
@@ -53,7 +53,7 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
                     if ((GetDogPairActionMask() & 8) == 0) {
                         return PickDogConditionState(dog);
                     }
-                    if (!target) {
+                    if (target == NULL) {
                         return FALSE;
                     }
                     SetDogState(dog, 0x28f);

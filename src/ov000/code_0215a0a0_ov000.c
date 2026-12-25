@@ -121,7 +121,7 @@ void InitShopScreen(s32 shopKind) {
 }
 
 void UpdateShopWhileFading(void) {
-    if (IsItemView3dCreated() != 0) {
+    if (IsItemView3dCreated()) {
         UpdateItemView3d();
     }
     ResetOamBuffer_inline(gShopOamBuffers->mMainOam);
@@ -148,7 +148,7 @@ void DrawShopWhileFading(void) {
 }
 
 s32 RunShopScreen(s32 shopKind) {
-    s32 running;
+    BOOL running;
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
     void (*callback)(struct CircleWipeState *);
@@ -156,9 +156,9 @@ s32 RunShopScreen(s32 shopKind) {
     running = TRUE;
     InitShopScreen(shopKind);
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
-        if (IsItemView3dCreated() != 0) {
+        if (IsItemView3dCreated()) {
             UpdateItemView3d();
         }
         ResetOamBuffer_inline(gShopOamBuffers->mMainOam);

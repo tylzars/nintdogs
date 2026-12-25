@@ -73,10 +73,10 @@ void UpdateLead(struct LeadObject *lead) {
         Vec3 holdPlaneNormal = {0, 0, 0x1000};
 
         GetTouchPointOnPlane(touchInput, &lead->mFreeEndPos, &holdPlanePoint, &holdPlaneNormal);
-        if ((gFieldControl->mTouch.mFlags & 1) == 0 || IsLeadTouchEnabled() == 0) {
+        if ((gFieldControl->mTouch.mFlags & 1) == 0 || !IsLeadTouchEnabled()) {
             lead->mIsHeld = FALSE;
         }
-    } else if (lead->mIsHeld == FALSE) {
+    } else if (!lead->mIsHeld) {
         xValue = lead->mFreeEndPos.x;
         limit = xValue - collarPos.x;
         value = MulFixedRounded_inline(GetDogScale(dog), 0x99a) * 9;
@@ -88,7 +88,7 @@ void UpdateLead(struct LeadObject *lead) {
             }
         }
         lead->mFreeEndPos.x += (xValue - lead->mFreeEndPos.x) / 10;
-        if (IsLeadTouchEnabled() != 0) {
+        if (IsLeadTouchEnabled()) {
             Vec3 cameraPos;
             Vec3 cameraDir;
             Vec3 cameraUp;
@@ -140,8 +140,7 @@ void UpdateLead(struct LeadObject *lead) {
                 }
             }
         }
-        if (lead->mIsSecondLead == FALSE && IsLeadTouchEnabled() != 0 &&
-            IsTouchPressedNear(touchInput, &lead->mFreeEndPos, 0xccd) != 0) {
+        if (!lead->mIsSecondLead && IsLeadTouchEnabled() && IsTouchPressedNear(touchInput, &lead->mFreeEndPos, 0xccd)) {
             Vec3 soundPos;
 
             ComputeViewPos(GetFieldCamera(), &lead->mFreeEndPos, &soundPos);
@@ -233,7 +232,7 @@ void UpdateLead(struct LeadObject *lead) {
             ScaleRopeVec_inline(&push, 0x200);
             SetChainPointVelocity((struct PointChain *) lead->mChain, i, &push);
         }
-        if (lead->mIsSecondLead == FALSE && IsLeadTouchEnabled() != 0) {
+        if (!lead->mIsSecondLead && IsLeadTouchEnabled()) {
             PullDogByLead(dog);
         }
     }

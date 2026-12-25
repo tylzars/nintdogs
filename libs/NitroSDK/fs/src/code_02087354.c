@@ -5,11 +5,11 @@
 
 BOOL SuspendArchive(FSArchive *arc) {
     s32 enabled;
-    s32 wasRunning;
+    BOOL wasRunning;
 
     enabled = OS_DisableInterrupts();
     wasRunning = !HasArchiveFlag_inline(arc, 8);
-    if (wasRunning != 0) {
+    if (wasRunning) {
         if (HasArchiveFlag_inline(arc, 0x10)) {
             arc->mFlag |= 0x40;
             do {

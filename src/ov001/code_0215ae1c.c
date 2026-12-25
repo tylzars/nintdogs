@@ -71,11 +71,11 @@ void PrintTrainingPageText(void) {
     label = GetLayoutLabel(gTrainingBook->mLabelLayout, 1);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, digits[0],
-                          label->mColor, 0, 6);
+                          label->mColor, NULL, 6);
     label = GetLayoutLabel(gTrainingBook->mLabelLayout, 2);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     DrawTaggedTextWrapper(&printer, gFont, &canvas, labelX, labelY, label->mCharSpacing, label->mLineSpacing, digits[1],
-                          label->mColor, 0, 6);
+                          label->mColor, NULL, 6);
     label = GetLayoutLabel(gTrainingBook->mLabelLayout, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mBlockAlign = 0;
@@ -259,7 +259,7 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     PrintTrainingPageText();
     for (i = 0; i < 14; i++) {
         gTrainingBook->mPictures[i] = NULL;
-        gTrainingBook->mPicturePalettes[i] = 0;
+        gTrainingBook->mPicturePalettes[i] = NULL;
     }
     for (i = 0; i < gTrainingPageCounts[gTrainingBook->mCategory]; i++) {
         for (j = 0; j < gTrainingFrameCounts[gTrainingBook->mCategory][i]; j++) {

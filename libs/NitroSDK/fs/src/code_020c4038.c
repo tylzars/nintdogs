@@ -189,7 +189,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
     OffsetToyBirdPos_inline(offsetY, &axisY, &item->mMotion.mPos);
     OffsetToyBirdPos_inline(gToyBirdOffsetZ, &axisZ, &item->mMotion.mPos);
     if ((gFieldControl->mTouch.mFlags & 1) != 0 && !gItemManager->mFreeItemsRequested && item->mNextState == 3 &&
-        IsMicWaveRecording() != 0) {
+        IsMicWaveRecording()) {
         return;
     }
     if (work->mRecordingPlayed) {
@@ -200,7 +200,7 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
     jointAnim->mFrameState.mFrameIndex = 0;
     patternAnim->mPlayMode.mFrameIndex = 0;
     PlayItemSound(&item->mSound, 8);
-    work->mRecordingPlayed = 0x1;
+    work->mRecordingPlayed = TRUE;
     PlayItemMicRecording(&item->mSound);
 }
 

@@ -30,7 +30,7 @@ extern BOOL gRecognizeThreadRunning;
 
 void WorkerRecognizeVoiceLoop(void *arg);
 void InitRecognizeThread(void);
-s32 RequestRecognize(s32 mask, s32 kind);
+BOOL RequestRecognize(s32 mask, s32 kind);
 s32 PollRecognizeDone(void);
 s32 WaitRecognizeDone(void);
 void PlayRecordedVoiceIfAsked(void);

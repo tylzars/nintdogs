@@ -16,7 +16,7 @@ extern u32 fsi_digest_key_len;
 
 u32 fsi_digest_key_len = 0x40;
 
-u32 FSi_CompareDigest(const OverlayDigest *a0, const u8 *a1, u32 a2) {
+BOOL FSi_CompareDigest(const OverlayDigest *a0, const u8 *a1, u32 a2) {
     u8 b0[0x14];
     u8 b20[0x40];
     u32 i;

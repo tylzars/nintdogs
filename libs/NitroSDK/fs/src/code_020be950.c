@@ -26,7 +26,7 @@ static inline void ResetWirelessLink_inline(void) {
 }
 
 static inline void DisconnectWirelessLink_inline(void) {
-    if (gWirelessLink->mHasError != 0) {
+    if (gWirelessLink->mHasError) {
         gWirelessLink->mHasError = FALSE;
         gWirelessLink->mErrorCode = 0;
         gWirelessLink->mErrorApi = 0;
@@ -53,7 +53,7 @@ void DisconnectOrStopWirelessLink(s32 unused) {
         return;
     }
     gWirelessLink->mState = WIRELESS_LINK_BUSY;
-    if (PowerOnWireless(ReceiveStopPowerOnReply, errorBuf) != 0) {
+    if (PowerOnWireless(ReceiveStopPowerOnReply, errorBuf)) {
         gWirelessLink->mNextState = WIRELESS_LINK_OFF;
     }
 }
@@ -62,7 +62,7 @@ void UpdateWirelessLink(void) {
     u8 errorBuf[4];
 
     if (gWirelessLink->mResetRequested && gWirelessLink->mResetRequested == TRUE &&
-        ResetWireless(ReceiveWirelessResetReply, errorBuf) != 0) {
+        ResetWireless(ReceiveWirelessResetReply, errorBuf)) {
         gWirelessLink->mState = WIRELESS_LINK_BUSY;
     }
     gWirelessLink->mResetRequested = FALSE;
@@ -106,7 +106,7 @@ BOOL StartWirelessLink(void) {
         gWirelessLink->mErrorCode = 0;
         gWirelessLink->mErrorApi = 0;
         gWirelessLink->mPlainPeerBlockTimer = 0xb4;
-        if (InitWireless(2, errorBuf) == 0) {
+        if (!InitWireless(2, errorBuf)) {
             return FALSE;
         }
         return EnableWireless(ReceiveWirelessEnableReply, errorBuf);
@@ -119,7 +119,7 @@ BOOL StopWirelessLink(void) {
 
     if (gWirelessLink->mState == WIRELESS_LINK_READY) {
         gWirelessLink->mState = WIRELESS_LINK_BUSY;
-        if (PowerOnWireless(ReceiveStopPowerOnReply, errorBuf) == 0) {
+        if (!PowerOnWireless(ReceiveStopPowerOnReply, errorBuf)) {
             return FALSE;
         }
         gWirelessLink->mNextState = WIRELESS_LINK_OFF;
@@ -184,7 +184,7 @@ BOOL IsWirelessListedParent(void) {
 }
 
 static inline void SendWirelessData_inline(void *data, u16 size) {
-    if (gWirelessLink->mCanSend == FALSE) {
+    if (!gWirelessLink->mCanSend) {
         return;
     }
     gWirelessLink->mCanSend = FALSE;
@@ -221,7 +221,7 @@ void SetWirelessScanCallback(void (*callback)()) {
 }
 
 void ReceiveWirelessEnableReply(WirelessMessage *result) {
-    if (FinishWirelessEnable(result) != 0) {
+    if (FinishWirelessEnable(result)) {
         gWirelessLink->mState = WIRELESS_LINK_READY;
     }
 }
@@ -229,14 +229,14 @@ void ReceiveWirelessEnableReply(WirelessMessage *result) {
 void ReceiveStopPowerOnReply(WirelessMessage *result) {
     u8 errorBuf[4];
 
-    if (FinishWirelessPowerOn(result) == 0) {
+    if (!FinishWirelessPowerOn(result)) {
         return;
     }
     ReleaseWireless(ReceiveWirelessEndReply, errorBuf);
 }
 
 void ReceiveWirelessEndReply(WirelessMessage *result) {
-    if (FinishWirelessRelease(result) != 0) {
+    if (FinishWirelessRelease(result)) {
         gWirelessLink->mState = WIRELESS_LINK_OFF;
     }
 }
@@ -255,7 +255,7 @@ static inline BOOL SetWirelessIndCallback_inline(void) {
 void ReceiveWirelessPowerOnReply(WirelessMessage *result) {
     u8 errorBuf[2];
 
-    if (FinishWirelessPowerOn(result) == 0) {
+    if (!FinishWirelessPowerOn(result)) {
         return;
     }
     switch (gWirelessLink->mNextState) {
@@ -263,13 +263,13 @@ void ReceiveWirelessPowerOnReply(WirelessMessage *result) {
             PowerOffWireless(ReceiveWirelessPowerOffReply, errorBuf);
             return;
         case WIRELESS_LINK_PARENT:
-            if (SetWirelessIndCallback_inline() == 0) {
+            if (!SetWirelessIndCallback_inline()) {
                 return;
             }
             StartWirelessChannelMeasure_inline();
             return;
         case WIRELESS_LINK_CHILD:
-            if (SetWirelessIndCallback_inline() == 0) {
+            if (!SetWirelessIndCallback_inline()) {
                 return;
             }
             StartWirelessNextChannelScan_inline();

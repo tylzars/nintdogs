@@ -3,27 +3,27 @@
 #include "code_02088a84.h"
 
 void FS_StartOverlay(FSOverlayInfo *info);
-u32 LoadOverlayImage(FSOverlayInfo *info);
-u32 LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
-u32 FS_UnloadOverlayImage(FSOverlayInfo *a0);
+BOOL LoadOverlayImage(FSOverlayInfo *info);
+BOOL LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index);
+BOOL FS_UnloadOverlayImage(FSOverlayInfo *a0);
 
 // Loads an overlay and starts it.
-u32 FS_LoadOverlay(u32 selector, u32 index) {
+BOOL FS_LoadOverlay(u32 selector, u32 index) {
     FSOverlayInfo info;
 
-    if (LoadOverlayInfo(&info, selector, index) == 0 || LoadOverlayImage(&info) == 0) {
-        return 0;
+    if (!LoadOverlayInfo(&info, selector, index) || !LoadOverlayImage(&info)) {
+        return FALSE;
     }
     FS_StartOverlay(&info);
-    return 1;
+    return TRUE;
 }
 
 // Ends a loaded overlay.
-u32 FS_UnloadOverlay(u32 selector, u32 index) {
+BOOL FS_UnloadOverlay(u32 selector, u32 index) {
     FSOverlayInfo info;
 
-    if (LoadOverlayInfo(&info, selector, index) == 0 || FS_UnloadOverlayImage(&info) == 0) {
-        return 0;
+    if (!LoadOverlayInfo(&info, selector, index) || !FS_UnloadOverlayImage(&info)) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }

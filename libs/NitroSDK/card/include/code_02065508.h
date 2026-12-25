@@ -6,7 +6,7 @@
 extern RomStat gCardRomStat;
 
 void CARDi_ReadRomSyncCore(CARDiCommon *taskCommon);
-void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, s32 isAsync);
+void CARDi_ReadRom(u32 dma, u32 src, u8 *dst, u32 len, void (*callback)(void *), void *callbackArg, BOOL isAsync);
 void CARD_WaitRomAsync(void);
 void CARD_Init(void);
 void FinishCardTask(CARDiCommon *common);

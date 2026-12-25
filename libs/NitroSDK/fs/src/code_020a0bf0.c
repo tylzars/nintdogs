@@ -105,21 +105,21 @@ BOOL AdvanceScrollListShift(struct ScrollList *list) {
 }
 
 static inline BOOL IsPointInBox(s32 x, s32 y, const s16 *centerX, const s16 *centerY, s32 halfWidth, s32 halfHeight) {
-    s32 isInside;
-    s32 isBelowTop;
-    s32 isInX;
+    BOOL isInside;
+    BOOL isBelowTop;
+    BOOL isInX;
 
-    isInside = 0;
-    isBelowTop = 0;
-    isInX = 0;
+    isInside = FALSE;
+    isBelowTop = FALSE;
+    isInX = FALSE;
     if (*centerX - halfWidth <= x && x <= *centerX + halfWidth) {
-        isInX = 1;
+        isInX = TRUE;
     }
-    if (isInX != 0 && *centerY - halfHeight <= y) {
-        isBelowTop = 1;
+    if (isInX && *centerY - halfHeight <= y) {
+        isBelowTop = TRUE;
     }
-    if (isBelowTop != 0 && y <= *centerY + halfHeight) {
-        isInside = 1;
+    if (isBelowTop && y <= *centerY + halfHeight) {
+        isInside = TRUE;
     }
     return isInside;
 }
@@ -139,10 +139,10 @@ void UpdateScrollListInput(struct ScrollList *list) {
     s32 touchX;
     s32 touchY;
     s32 rect;
-    s32 pressedUp;
-    s32 pressedDown;
-    s32 onUp;
-    s32 onDown;
+    BOOL pressedUp;
+    BOOL pressedDown;
+    BOOL onUp;
+    BOOL onDown;
     s32 firstRect;
     u16 knobCell;
     u32 width;
@@ -177,46 +177,46 @@ void UpdateScrollListInput(struct ScrollList *list) {
     touchY = gTouchState.mY;
     rect = FindRectAtPoint(2, touchX, touchY);
     firstRect = list->mBarLayout.mFirstRect;
-    onUp = 1;
+    onUp = TRUE;
     if (firstRect + 1 != rect && (u16) (gKeyState.mDown & 0x40) == 0) {
-        onUp = 0;
+        onUp = FALSE;
     }
-    onDown = 1;
+    onDown = TRUE;
     if (firstRect != rect && (u16) (gKeyState.mDown & 0x80) == 0) {
-        onDown = 0;
+        onDown = FALSE;
     }
-    pressedUp = 0;
-    if (onUp != 0 && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x40) != 0)) {
-        pressedUp = 1;
+    pressedUp = FALSE;
+    if (onUp && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x40) != 0)) {
+        pressedUp = TRUE;
     }
-    pressedDown = 0;
-    if (onDown != 0 && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x80) != 0)) {
-        pressedDown = 1;
+    pressedDown = FALSE;
+    if (onDown && ((gTouchState.mFlags & 2) != 0 || (u16) (gKeyState.mPressed & 0x80) != 0)) {
+        pressedDown = TRUE;
     }
-    if ((onUp != 0 && list->mIsButtonHeld) || pressedUp != 0) {
+    if ((onUp && list->mIsButtonHeld) || pressedUp) {
         list->mIsButtonHeld = TRUE;
         if (list->mScrollGoal > 0) {
             list->mScrollGoal--;
             StartScrollListStep(list);
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 4), TRUE);
-            if (pressedUp != 0) {
+            if (pressedUp) {
                 PlayCommonSound(0x27);
             }
-        } else if (pressedUp != 0) {
+        } else if (pressedUp) {
             PlayCommonSound(0x1f);
         }
-    } else if ((onDown != 0 && list->mIsButtonHeld) || pressedDown != 0) {
+    } else if ((onDown && list->mIsButtonHeld) || pressedDown) {
         list->mIsButtonHeld = TRUE;
         if (list->mScrollGoal < list->mItemCount - list->mSlotCount + 2) {
             list->mScrollGoal++;
             StartScrollListStep(list);
             SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 1), TRUE);
-            if (pressedDown != 0) {
+            if (pressedDown) {
                 PlayCommonSound(0x27);
             }
-        } else if (pressedDown != 0) {
+        } else if (pressedDown) {
             PlayCommonSound(0x1f);
         }
     } else {
@@ -260,7 +260,7 @@ void UpdateScrollListStep(struct ScrollList *list) {
     s32 knobY;
     s32 shiftY;
 
-    if (AdvanceScrollListShift(list) == 0) {
+    if (!AdvanceScrollListShift(list)) {
         return;
     }
     if (list->mScrollGoal > list->mScroll) {

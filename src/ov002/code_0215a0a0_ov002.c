@@ -25,12 +25,12 @@ static inline void LocateWarningImage(struct WarningImage *image, NNSG2dBinaryFi
 
     image->mPalette = LoadNclrData(paletteFile)->mRawData;
     image->mChars = LoadNcgrData(charFile)->mRawData;
-    if (NNS_G2dGetUnpackedScreenData(screenFile, &screen) != 0) {
+    if (NNS_G2dGetUnpackedScreenData(screenFile, &screen)) {
         image->mScreenMap = screen->mData;
     }
 }
 
-s32 LoadWarningImages(void *heap) {
+BOOL LoadWarningImages(void *heap) {
     FSArchive *archive;
     NNSG2dBinaryFileHeader *paletteFile;
     NNSG2dBinaryFileHeader *charFile;
@@ -114,7 +114,7 @@ void InitWarningScreen(void) {
     WaitIrqAndTurnOnDisplays();
 }
 
-s32 UpdateWarningPulse(void) {
+BOOL UpdateWarningPulse(void) {
     struct WarningScreen *screen;
     struct WarningPalette *palette;
     struct WarningScreen *current;
@@ -149,7 +149,7 @@ BOOL UpdateWarningScreen(void) {
     state = screen->mState;
     switch (state) {
         case WARNING_STATE_FADE_IN:
-            if (AreBrightnessFadesClear() != 0) {
+            if (AreBrightnessFadesClear()) {
                 gWarningScreen->mState = running;
                 gWarningScreen->mStateFrames = 0;
             }
@@ -196,7 +196,7 @@ BOOL UpdateWarningScreen(void) {
             }
             break;
         case WARNING_STATE_EXIT:
-            if (AreBrightnessFadesFaded() != 0) {
+            if (AreBrightnessFadesFaded()) {
                 running = FALSE;
             }
             break;
@@ -205,7 +205,7 @@ BOOL UpdateWarningScreen(void) {
 }
 
 s32 RunWarningScreen(void) {
-    s32 running;
+    BOOL running;
 
     InitWarningScreen();
     StartFadeToClear(0x1e);
@@ -215,7 +215,7 @@ s32 RunWarningScreen(void) {
         FinishDisplayFrame();
         NNS_GfdDoVramTransfer();
         RecordFrameTimes();
-    } while (running != 0);
+    } while (running);
     ClearVramTransferQueuePointer();
     ReleaseSceneDirArchive();
     DisableAllBanksAndNullDisplaySettings();

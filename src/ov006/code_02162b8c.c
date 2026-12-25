@@ -174,7 +174,7 @@ void func_ov006_0216341c(s32 *a0) {
 }
 
 struct AgiMap **func_ov006_02163408(void) {
-    gAgiMap = 0;
+    gAgiMap = NULL;
     return &gAgiMap;
 }
 
@@ -224,14 +224,14 @@ void func_ov006_02163050(void) {
                     }
                 }
             }
-            if (v7 != 0) {
+            if (v7) {
                 gAgiMap->mBlinkFrames[v4] = 0;
             }
         }
     }
     for (v4 = 0; v4 < 3; v4++) {
         v15 = GetDogObject((s16) v4);
-        if (v15 != 0) {
+        if (v15 != NULL) {
             GetDogPos(v15, &b32);
             v16 = gField;
             b16.mOffsetX = b32.x * 0x84 / v16->mRadius + 0x80;
@@ -386,7 +386,7 @@ void func_ov006_02162b8c(void) {
                 gAgiMap->mMarkKinds[gAgiMap->mMarkCount] = v21;
                 v15 = TRUE;
             }
-            if (v15 != 0) {
+            if (v15) {
                 gAgiMap->mMarkCount++;
             }
         }

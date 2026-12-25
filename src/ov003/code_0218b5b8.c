@@ -3,7 +3,7 @@
 #include "ov003/code_0218bd5c.h"
 
 static inline BOOL PickDogCondition4Or5State(struct DogObject *dog) {
-    if (IsDogKindReplaced(dog) == 0) {
+    if (!IsDogKindReplaced(dog)) {
         switch (PickRandomBelow_inline(2)) {
             case 0:
                 SetDogState(dog, 0x38c);
@@ -36,7 +36,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
         case 0:
             return PickDogCurrentKindState(dog);
         case 1:
-            if (IsDogKindReplaced(dog) == 0) {
+            if (!IsDogKindReplaced(dog)) {
                 switch (PickRandomBelow_inline(4)) {
                     case 0:
                         SetDogState(dog, 0x388);
@@ -56,7 +56,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
             }
             return FALSE;
         case 2:
-            if (IsDogKindReplaced(dog) == 0) {
+            if (!IsDogKindReplaced(dog)) {
                 switch (PickRandomBelow_inline(3)) {
                     case 0:
                         SetDogState(dog, 0x392);
@@ -73,7 +73,7 @@ BOOL PickDogRandomState(struct DogObject *dog) {
             }
             return FALSE;
         case 3:
-            if (IsDogKindReplaced(dog) == 0) {
+            if (!IsDogKindReplaced(dog)) {
                 SetDogState(dog, 0x38c);
                 return TRUE;
             }

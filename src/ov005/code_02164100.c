@@ -64,7 +64,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     work->mDogIndex = -1;
     work->mSplashEmitter = NULL;
     work->mWaterAlpha = 0;
-    SetAllMaterialPolyAttrMaskBits(item->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x1f0000);
+    SetAllMaterialPolyAttrMaskBits(item->mModelObject.mModel->mRenderObj.mResMdl, TRUE, 0x1f0000);
     CreateModelNsbtaAnims(&item->mModelObject, heap, 1);
     snprintf(path, 0x40, gShowerNsbtaPath, item->mArcName);
     InitShowerNsbtaAnim(item->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(path), 0));
@@ -83,11 +83,11 @@ void RemoveShowerItem(struct ItemObject *item) {
         return;
     }
     particleSys = gEffects;
-    splMgr = particleSys ? particleSys->mManager : NULL;
-    if (!splMgr) {
+    splMgr = particleSys != NULL ? particleSys->mManager : NULL;
+    if (splMgr == NULL) {
         return;
     }
-    splManager = particleSys ? particleSys->mManager : NULL;
+    splManager = particleSys != NULL ? particleSys->mManager : NULL;
     SPLManager_DeleteEmitter(splManager, emitter);
     work->mSplashEmitter = NULL;
 }
@@ -141,7 +141,8 @@ void EnterShowerItemState(struct ItemObject *item) {
             zeroPos->x = 0;
             zeroPos->y = 0;
             zeroPos->z = 0;
-            work->mSplashEmitter = SPLManager_CreateEmitter(gEffects ? gEffects->mManager : NULL, 0x29, &splashPos);
+            work->mSplashEmitter =
+                SPLManager_CreateEmitter(gEffects != NULL ? gEffects->mManager : NULL, 0x29, &splashPos);
             work->mSplashEmitter->mFlags |= 2;
             work->mWaterAlpha = 0;
             return;

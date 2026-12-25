@@ -166,7 +166,7 @@ s32 PlaySound(s32 seqArcNo, s32 index) {
 
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
-        if (pool->mPlayers[slot] && seqArcNo == pool->mSeqArcNos[slot] && index == pool->mSoundIndices[slot]) {
+        if (pool->mPlayers[slot] != NULL && seqArcNo == pool->mSeqArcNos[slot] && index == pool->mSoundIndices[slot]) {
             if (seqArcNo == 0x37) {
                 if (index != 0 && index != 1 && index != 2) {
                     return -1;
@@ -222,7 +222,7 @@ s32 PlayLoopSound(s32 seqArcNo, s32 index, s32 volume, s32 frames) {
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
         slotBit = 1 << slot;
-        if ((pool->mLoopFlags & slotBit) != 0 && index == pool->mSoundIndices[slot] && pool->mPlayers[slot]) {
+        if ((pool->mLoopFlags & slotBit) != 0 && index == pool->mSoundIndices[slot] && pool->mPlayers[slot] != NULL) {
             pool->mRefreshFlags |= slotBit;
             return slot;
         }
@@ -250,7 +250,7 @@ s32 PlaySoundIfNotPlaying(s32 seqArcNo, s32 index) {
 
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
-        if (pool->mPlayers[slot] && seqArcNo == pool->mSeqArcNos[slot] && index == pool->mSoundIndices[slot]) {
+        if (pool->mPlayers[slot] != NULL && seqArcNo == pool->mSeqArcNos[slot] && index == pool->mSoundIndices[slot]) {
             return -1;
         }
     }
@@ -270,7 +270,7 @@ s32 StopRampedSound(s32 frames) {
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
         slotBit = 1 << slot;
-        if (pool->mPlayers[slot] && (pool->mRampFlags & slotBit) != 0) {
+        if (pool->mPlayers[slot] != NULL && (pool->mRampFlags & slotBit) != 0) {
             func_02070f88(&pool->mPlayers[slot], frames);
             keepMask = ~slotBit;
             pool->mRampFlags &= keepMask;
@@ -287,7 +287,7 @@ s32 MoveSoundVolume(s32 seqArcNo, s32 index, s32 volume, s32 frames) {
 
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
-        if (pool->mPlayers[slot]) {
+        if (pool->mPlayers[slot] != NULL) {
             if (seqArcNo == pool->mSeqArcNos[slot] && index == pool->mSoundIndices[slot]) {
                 NNS_SndPlayerMoveVolume(&pool->mPlayers[slot], volume, frames);
                 pool->mVolumes[slot] = volume;
@@ -304,7 +304,7 @@ void FadeOutSounds(s32 frames) {
 
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
-        if (pool->mPlayers[slot]) {
+        if (pool->mPlayers[slot] != NULL) {
             NNS_SndPlayerMoveVolume(&pool->mPlayers[slot], 0, frames);
         }
     }
@@ -316,7 +316,7 @@ void RestoreSoundVolumes(s32 frames) {
 
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
-        if (pool->mPlayers[slot]) {
+        if (pool->mPlayers[slot] != NULL) {
             NNS_SndPlayerMoveVolume(&pool->mPlayers[slot], pool->mVolumes[slot], frames);
         }
     }
@@ -333,7 +333,7 @@ s32 PlayCommonSound(s32 index) {
             }
             break;
         case 0x7b:
-            if (TryLockChime() == 0) {
+            if (!TryLockChime()) {
                 return -1;
             }
             break;
@@ -411,14 +411,14 @@ void StopCommonSound(s32 index, s32 frames) {
 }
 
 BOOL PlayScreenOffChime(void) {
-    s32 isPlaying;
+    BOOL isPlaying;
 
-    if (gCommonSoundHandle) {
-        isPlaying = 1;
+    if (gCommonSoundHandle != NULL) {
+        isPlaying = TRUE;
     } else {
-        isPlaying = 0;
+        isPlaying = FALSE;
     }
-    if (isPlaying == 0 || (isPlaying != 0 && GetSndSeqArcIndex(&gCommonSoundHandle) != 0x7b)) {
+    if (!isPlaying || (isPlaying && GetSndSeqArcIndex(&gCommonSoundHandle) != 0x7b)) {
         MoveMusicPercentEx(0, 0);
         NNS_SndArcPlayerStartSeqArc(&gCommonSoundHandle, SEQ_ARC_COMMON, 0x7b);
         return TRUE;
@@ -427,7 +427,7 @@ BOOL PlayScreenOffChime(void) {
 }
 
 BOOL IsScreenOffChimePlaying(void) {
-    if (gCommonSoundHandle && GetSndSeqArcIndex(&gCommonSoundHandle) == 0x7b) {
+    if (gCommonSoundHandle != NULL && GetSndSeqArcIndex(&gCommonSoundHandle) == 0x7b) {
         return TRUE;
     }
     return FALSE;
@@ -446,7 +446,7 @@ BOOL IsKeepButtonSoundPlaying(void) {
 BOOL PlayTalkSoundByIndex(s32 index) {
     s32 scaled;
 
-    if (gTalkSoundHandle[0]) {
+    if (gTalkSoundHandle[0] != NULL) {
         return FALSE;
     }
     NNS_SndArcPlayerStartSeqArc(gTalkSoundHandle, SEQ_ARC_COMMON, index);
@@ -458,8 +458,8 @@ BOOL PlayTalkSoundByIndex(s32 index) {
 void PlayItemPickSound(s32 itemType, s32 itemKind) {
     const struct ItemSoundKind *soundKind;
 
-    if (itemType == 0 && (soundKind = gItemSoundKinds[itemKind]) && itemKind != gItemSoundWork.mRecordKind) {
-        if (soundKind->mSeqArcNo == 0x30 && StopRecordSound(0x1e) != 0) {
+    if (itemType == 0 && (soundKind = gItemSoundKinds[itemKind]) != NULL && itemKind != gItemSoundWork.mRecordKind) {
+        if (soundKind->mSeqArcNo == 0x30 && StopRecordSound(0x1e)) {
             NNS_SndArcPlayerStartSeqArc(&gMusic.mRecordNoiseHandle, 0x30, 9);
         }
         gMusic.mIsReactionLimited = 1;
@@ -511,7 +511,7 @@ s32 StartSoundAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, Vec3 
     if (seqArcNo == 49 && index == 3) {
         PlaySound(49, 5);
     }
-    if (*handle) {
+    if (*handle != NULL) {
         distance = ComputeSoundDistance(pos);
         if ((u32) distance <= nearDistance) {
             volume = 127;
@@ -601,7 +601,7 @@ s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level) {
                     dogPos = NULL;
                     for (i = 0; i < 3; i++) {
                         dog = GetDogObject(i);
-                        if (dog) {
+                        if (dog != NULL) {
                             dogPos = &GetDogSoundEmitter(dog)->mPos;
                             break;
                         }
@@ -660,7 +660,7 @@ s32 StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index
 
     kind = -1;
     NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index);
-    if (*handle) {
+    if (*handle != NULL) {
         switch (seqArcNo) {
             case 42:
                 kind = 78;
@@ -712,7 +712,7 @@ s32 PlayLoopSoundAt(s32 seqArcNo, s32 index, Vec3 *pos) {
     slot = PlayLoopSound(seqArcNo, index, 127, 0);
     if (slot != -1) {
         handle = &gSoundPool.mPlayers[slot];
-        if (*handle) {
+        if (*handle != NULL) {
             areaId = gSoundWork.mAreaId;
             farDistance = gAreaSounds[areaId].mFarDistance;
             distance = ComputeSoundDistance(pos);
@@ -745,7 +745,7 @@ static inline void StopAreaSound_inline(s32 index) {
     func_02070f18(seqArcNo, index, 10);
 }
 
-static inline s32 IsAreaSound6Playing_inline(s32 seqArcNo) {
+static inline BOOL IsAreaSound6Playing_inline(s32 seqArcNo) {
     struct SoundPool *pool;
     struct NNSSndSeqPlayer **handle;
     s16 i;
@@ -754,13 +754,13 @@ static inline s32 IsAreaSound6Playing_inline(s32 seqArcNo) {
         pool = &gSoundPool;
         for (i = 0; i < SOUND_PLAYER_COUNT; i++) {
             handle = &pool->mPlayers[i];
-            if (*handle && seqArcNo == GetSndSeqArcNo(handle) && GetSndSeqArcIndex(handle) == 6) {
-                return 1;
+            if (*handle != NULL && seqArcNo == GetSndSeqArcNo(handle) && GetSndSeqArcIndex(handle) == 6) {
+                return TRUE;
             }
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 PlayAreaSound(s32 index) {
@@ -851,14 +851,14 @@ s32 MoveAreaSoundVolume(s32 index, s32 volume, s32 frames) {
     return MoveSoundVolume(seqArcNo, index, volume, frames);
 }
 
-static inline s32 IsKeepButtonSoundPlaying_inline(void) {
+static inline BOOL IsKeepButtonSoundPlaying_inline(void) {
     s32 index;
 
     index = GetSndSeqArcIndex(&gCommonSoundHandle);
     if (index == 4 || index == 5 || index == 62) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 s32 PlayAreaSoundAt(s32 index, void *pos) {
@@ -927,11 +927,11 @@ BOOL PlayDragSound(s32 length, s32 touchX) {
     pool = &gSoundPool;
     handle = &gSoundPool.mDragPlayer;
     pool->mDragIdleFrames = 0;
-    if (!*handle && pool->mIsDragPlaying == 0) {
+    if (*handle == NULL && !pool->mIsDragPlaying) {
         NNS_SndArcPlayerStartSeqArc(handle, 0x43, 0);
         pool->mIsDragPlaying = TRUE;
     }
-    if (*handle && pool->mIsDragPlaying != 0) {
+    if (*handle != NULL && pool->mIsDragPlaying) {
         func_02070d7c(handle, gSoundTrackMask, (touchX >> 1) - 0x40);
         NNS_SndPlayerWriteVariable(handle, 0xe, (s16) length);
         return TRUE;
@@ -1004,7 +1004,7 @@ void MoveAmbientVolume(s32 volume, s32 frames) {
     struct NNSSndSeqPlayer **handle;
 
     handle = &gAmbientSound.mHandle;
-    if (!*handle) {
+    if (*handle == NULL) {
         return;
     }
     NNS_SndPlayerMoveVolume(handle, volume, frames);
@@ -1065,13 +1065,13 @@ void UpdateAmbient(void) {
             PlayAmbientEffect(value);
         }
     }
-    if (ambient->mIsLongEffectWatched != 0) {
+    if (ambient->mIsLongEffectWatched) {
         watched = ambient->mWatchedHandle;
-        if (watched && *watched != NULL) {
+        if (watched != NULL && *watched != NULL) {
             index = GetSndSeqArcIndex(watched);
             if ((index == 1 || (u32) (index - 0x28) <= 1) &&
                 (ambient->mWatchFrames = ambient->mWatchFrames + 1) > 0x3c) {
-                RequestAllDogsSoundAction(0x35, 1, 0);
+                RequestAllDogsSoundAction(0x35, 1, FALSE);
                 ambient->mIsLongEffectWatched = FALSE;
                 ambient->mWatchFrames = 0;
                 ambient->mWatchedHandle = NULL;
@@ -1082,9 +1082,9 @@ void UpdateAmbient(void) {
             ambient->mWatchedHandle = NULL;
         }
     }
-    if (ambient->mIsCueWatched != 0) {
+    if (ambient->mIsCueWatched) {
         cueSource = ambient->mCueHandle;
-        if (cueSource && *cueSource != NULL) {
+        if (cueSource != NULL && *cueSource != NULL) {
             switch (GetSndSeqArcIndex(cueSource)) {
                 case 2:
                 case 30:

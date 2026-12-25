@@ -7,8 +7,8 @@ static inline void EnterDogState281Common_inline(struct DogObject *dog, s32 pose
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogActionCamera(dog, pose);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
     ClearDogTrickCandidate(dog);
 }

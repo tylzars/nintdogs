@@ -36,7 +36,7 @@ BOOL IsJoyTestWirelessStopped(void) {
 s32 GetJoyTestStatus(void) {
     s32 state;
 
-    if (HasJoyTestError() != 0) {
+    if (HasJoyTestError()) {
         return JOY_TEST_STATUS_ERROR;
     }
     state = GetJoyTestWirelessState();
@@ -46,7 +46,7 @@ s32 GetJoyTestStatus(void) {
         case JOY_TEST_WIRELESS_IDLE:
             return JOY_TEST_STATUS_IDLE;
         case JOY_TEST_WIRELESS_PARENT:
-            if (IsJoyTestChildConnected() != 0) {
+            if (IsJoyTestChildConnected()) {
                 return !gJoyTestTransfer.mTransfer->mRequestState ? JOY_TEST_STATUS_READY : JOY_TEST_STATUS_REQUESTED;
             }
             return JOY_TEST_STATUS_WAITING;
@@ -65,14 +65,14 @@ BOOL TryRequestJoyTestBlock(void) {
     struct JoyTestTransfer *transfer;
     BOOL accepted;
 
-    if (IsJoyTestChildConnected() == 0) {
+    if (!IsJoyTestChildConnected()) {
         return FALSE;
     }
     transfer = gJoyTestTransfer.mTransfer;
     if (transfer->mRequestState) {
         return FALSE;
     }
-    if (TryRequestBlockCount(transfer->mTargetBitmap, (u32) ReceiveJoyTestBlockReply) != 0) {
+    if (TryRequestBlockCount(transfer->mTargetBitmap, (u32) ReceiveJoyTestBlockReply)) {
 // TRUE is also the request state while a request is out
         accepted = TRUE;
         gJoyTestTransfer.mTransfer->mRequestState = accepted;
@@ -185,8 +185,8 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
                 return;
             }
             transfer = gJoyTestTransfer.mTransfer;
-            if (TryRequestBlockNode(transfer->mTargetBitmap, 0, transfer->mBlockInfos,
-                                    (u32) ReceiveJoyTestBlockReply) == 0) {
+            if (!TryRequestBlockNode(transfer->mTargetBitmap, 0, transfer->mBlockInfos,
+                                     (u32) ReceiveJoyTestBlockReply)) {
                 gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_REFUSED;
             }
             return;
@@ -196,9 +196,8 @@ void ReceiveJoyTestBlockReply(WBTCommand *message) {
             }
             dataTransfer = gJoyTestTransfer.mTransfer;
             info = dataTransfer->mBlockInfos[aid];
-            if (TryRequestBlockData(dataTransfer->mTargetBitmap, info->mBlockId, dataTransfer->mRecvBuffers,
-                                    info->mBlockSize, dataTransfer->mPacketBitmaps,
-                                    (u32) ReceiveJoyTestBlockReply) == 0) {
+            if (!TryRequestBlockData(dataTransfer->mTargetBitmap, info->mBlockId, dataTransfer->mRecvBuffers,
+                                     info->mBlockSize, dataTransfer->mPacketBitmaps, (u32) ReceiveJoyTestBlockReply)) {
                 gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_REFUSED;
                 return;
             }
@@ -309,12 +308,12 @@ s32 RunJoyTest(void) {
     running = TRUE;
     InitJoyTest();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         DrawView3d(gJoyTestView3d->mView3d);
         UpdateJoyTestState();
         UpdateJoyTestTransfer();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
@@ -370,17 +369,17 @@ void UpdateJoyTestExchange(void) {
     step = gJoyTestStep;
     switch (step) {
         case JOY_TEST_STEP_START:
-            if (StartJoyTestTransfer() != 0) {
+            if (StartJoyTestTransfer()) {
                 gJoyTestStep = JOY_TEST_STEP_REQUEST;
             }
             break;
         case JOY_TEST_STEP_REQUEST:
-            if (IsJoyTestParentRunning() != 0 && IsJoyTestBlockSent() != 0 && TryRequestJoyTestBlock() != 0) {
+            if (IsJoyTestParentRunning() && IsJoyTestBlockSent() && TryRequestJoyTestBlock()) {
                 gJoyTestStep = JOY_TEST_STEP_RECEIVE;
             }
             break;
         case JOY_TEST_STEP_RECEIVE:
-            if (IsJoyTestExchangeDone() != 0) {
+            if (IsJoyTestExchangeDone()) {
                 gJoyTestStep = JOY_TEST_STEP_DONE;
             }
             break;
@@ -398,7 +397,7 @@ void UpdateJoyTestExchange(void) {
         SetJoyTestState(JOY_TEST_STATE_CANCELED);
         return;
     }
-    if (ShouldResetJoyTest() == 0) {
+    if (!ShouldResetJoyTest()) {
         return;
     }
     ResetJoyTestTransfer();
@@ -408,12 +407,12 @@ void UpdateJoyTestExchange(void) {
 void UpdateJoyTestState(void) {
     switch (gJoyTestState) {
         case JOY_TEST_STATE_OFF:
-            if (IsJoyTestWirelessStopped() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsJoyTestWirelessStopped() && (u16) (gKeyState.mPressed & 1) != 0) {
                 SetJoyTestState(JOY_TEST_STATE_ON);
             }
             break;
         case JOY_TEST_STATE_ON:
-            if (IsJoyTestWirelessStarted() != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+            if (IsJoyTestWirelessStarted() && (u16) (gKeyState.mPressed & 1) != 0) {
                 SetJoyTestState(JOY_TEST_STATE_EXCHANGE);
             }
             break;
@@ -425,7 +424,7 @@ void UpdateJoyTestState(void) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
                     SetJoyTestState(JOY_TEST_STATE_OFF);
                 }
-            } else if (ShouldResetJoyTest() != 0) {
+            } else if (ShouldResetJoyTest()) {
                 ResetJoyTestTransfer();
             }
             break;
@@ -434,7 +433,7 @@ void UpdateJoyTestState(void) {
                 if ((u16) (gKeyState.mPressed & 1) != 0) {
                     SetJoyTestState(JOY_TEST_STATE_OFF);
                 }
-            } else if (ShouldResetJoyTest() != 0) {
+            } else if (ShouldResetJoyTest()) {
                 ResetJoyTestTransfer();
             }
             break;

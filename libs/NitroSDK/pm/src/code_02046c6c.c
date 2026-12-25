@@ -17,13 +17,13 @@ void UpdateDogState706(struct DogObject *dog) {
 }
 
 void UpdateDogState707(struct DogObject *dog) {
-    s32 isDone;
+    BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
     UpdateDogState673To716Ex(dog, 7, isDone);
 }
 
 void UpdateDogState708(struct DogObject *dog) {
-    s32 isDone;
+    BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
     UpdateDogState673To716Ex(dog, 7, isDone);
 }
@@ -33,7 +33,7 @@ void UpdateDogState709(struct DogObject *dog) {
     s32 bodySize2;
 
     bodySize = GetDogBodySize(dog);
-    if (AddDogSideVelocityUpToFrame(dog, 0x16, -MUL_FIXED12_ROUNDED(bodySize, 0x5d)) == 0) {
+    if (!AddDogSideVelocityUpToFrame(dog, 0x16, -MUL_FIXED12_ROUNDED(bodySize, 0x5d))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, -MUL_FIXED12_ROUNDED(bodySize2, 0xba));
     }
@@ -49,13 +49,13 @@ void UpdateDogState711(struct DogObject *dog) {
 }
 
 void UpdateDogState712(struct DogObject *dog) {
-    s32 isDone;
+    BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
     UpdateDogState673To716Ex(dog, 8, isDone);
 }
 
 void UpdateDogState713(struct DogObject *dog) {
-    s32 isDone;
+    BOOL isDone;
     isDone = PickRandomBelow_inline(0x32) == 0;
     UpdateDogState673To716Ex(dog, 8, isDone);
 }
@@ -65,7 +65,7 @@ void UpdateDogState714(struct DogObject *dog) {
     s32 bodySize2;
 
     bodySize = GetDogBodySize(dog);
-    if (AddDogSideVelocityUpToFrame(dog, 0x16, MUL_FIXED12_ROUNDED(bodySize, 0x5d)) == 0) {
+    if (!AddDogSideVelocityUpToFrame(dog, 0x16, MUL_FIXED12_ROUNDED(bodySize, 0x5d))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogSideVelocityBetweenFrames(dog, 0x17, 0x2c, MUL_FIXED12_ROUNDED(bodySize2, 0xba));
     }
@@ -88,12 +88,12 @@ static inline BOOL TryEndDogState719To727_inline(struct DogObject *dog) {
         FinishDogTarget(dog);
         return PickDogConditionState(dog);
     }
-    if (!targetDog) {
+    if (targetDog == NULL) {
         FinishDogTarget(dog);
         return SetDogState599(dog);
     }
     if (PickRandomBelow_inline(0x64) == 0) {
-        if (IsDogKindReplaced(dog) != 0) {
+        if (IsDogKindReplaced(dog)) {
             return FALSE;
         }
         switch (PickDogPairReaction(dog, targetDog)) {
@@ -122,13 +122,13 @@ static inline BOOL IsDogState729To764_inline(s32 state) {
     return state >= 0x2d9 && state <= 0x2fc;
 }
 
-BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt) {
+BOOL UpdateDogState717To727(struct DogObject *dog, BOOL canInterrupt) {
     struct DogObject *targetDog;
     s32 distanceSquared;
 
     targetDog = GetDogTargetDog(dog);
     distanceSquared = 0;
-    if (targetDog) {
+    if (targetDog != NULL) {
         SetDogMoveTargetToPos(dog);
         if (dog->mStep == 0) {
             GetDogHeadPos(targetDog, &dog->mFaceTargetPos);
@@ -142,20 +142,20 @@ BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt) {
         }
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return TRUE;
     }
-    if (canInterrupt != 0 && TrySetDogConditionState(dog, NULL) != 0) {
+    if (canInterrupt && TrySetDogConditionState(dog, NULL)) {
         return TRUE;
     }
-    if (canInterrupt != 0 && TryStartDogTargetState(dog, FALSE) != 0) {
+    if (canInterrupt && TryStartDogTargetState(dog, FALSE)) {
         return TRUE;
     }
-    if (!targetDog || (canInterrupt != 0 && (IsDogState729To764_inline(targetDog->mState) == 0 ||
-                                             distanceSquared > GetDogScale(dog) << 4))) {
+    if (targetDog == NULL || (canInterrupt && (IsDogState729To764_inline(targetDog->mState) == FALSE ||
+                                               distanceSquared > GetDogScale(dog) << 4))) {
         return SetDogState599(dog);
     }
-    if (canInterrupt != 0 && TryEndDogState719To727_inline(dog) != 0) {
+    if (canInterrupt && TryEndDogState719To727_inline(dog)) {
         return TRUE;
     }
     if (dog->mPendingEventKind == 0x1e) {
@@ -166,10 +166,10 @@ BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt) {
 }
 
 void UpdateDogState717(struct DogObject *dog) {
-    if (UpdateDogState717To727(dog, FALSE) != 0) {
+    if (UpdateDogState717To727(dog, FALSE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x2ce);
@@ -181,21 +181,21 @@ void UpdateDogState718(struct DogObject *dog) {
     s32 bodySize2;
 
     targetDog = GetDogTargetDog(dog);
-    if (targetDog && IsDogCollidingWithDog(dog, GetDogIndex(targetDog)) != 0 && IsDogAnimFrameAtMost(dog, 0x28) != 0 &&
+    if (targetDog != NULL && IsDogCollidingWithDog(dog, GetDogIndex(targetDog)) && IsDogAnimFrameAtMost(dog, 0x28) &&
         dog->mStateValue == 0) {
         dog->mStateValue = 1;
         SetDogTarget(targetDog, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(targetDog, 0x12);
     }
     bodySize = GetDogBodySize(dog);
-    if (AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED(bodySize, 0x500)) == 0) {
+    if (!AddDogFrontVelocityUpToFrame(dog, 0x12, MUL_FIXED12_ROUNDED(bodySize, 0x500))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityUpToFrame(dog, 0x22, MUL_FIXED12_ROUNDED(bodySize2, 0x140));
     }
-    if (UpdateDogState717To727(dog, FALSE) != 0) {
+    if (UpdateDogState717To727(dog, FALSE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogState718To727Next(dog);
@@ -206,10 +206,10 @@ void UpdateDogState719(struct DogObject *dog) {
 
     bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityFromFrame(dog, 9, MUL_FIXED12_ROUNDED(bodySize, 0x200));
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogState718To727Next(dog);
@@ -220,10 +220,10 @@ void UpdateDogState720(struct DogObject *dog) {
 
     bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityBetweenFrames(dog, 9, 0x11, MUL_FIXED12_ROUNDED(bodySize, -0x276));
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogState718To727Next(dog);
@@ -234,10 +234,10 @@ void UpdateDogState721(struct DogObject *dog) {
 
     bodySize = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED(bodySize, 0x1eb));
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogState718To727Next(dog);
@@ -248,20 +248,20 @@ void UpdateDogState722(struct DogObject *dog) {
 
     bodySize = GetDogBodySize(dog);
     AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(bodySize, 0x1eb));
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogState718To727Next(dog);
 }
 
 void UpdateDogState723(struct DogObject *dog) {
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogState718To727Next(dog);
@@ -269,7 +269,7 @@ void UpdateDogState723(struct DogObject *dog) {
 
 void UpdateDogState724(struct DogObject *dog) {
 
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
     if (PickRandomBelow_inline(0x32) != 0) {
@@ -283,10 +283,10 @@ void UpdateDogState725(struct DogObject *dog) {
 
     bodySize = GetDogBodySize(dog);
     AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(bodySize, 0x117));
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     PickDogState718To727Next(dog);
@@ -294,7 +294,7 @@ void UpdateDogState725(struct DogObject *dog) {
 
 void UpdateDogState726(struct DogObject *dog) {
 
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
     if (PickRandomBelow_inline(0x32) != 0) {
@@ -305,7 +305,7 @@ void UpdateDogState726(struct DogObject *dog) {
 
 void UpdateDogState727(struct DogObject *dog) {
 
-    if (UpdateDogState717To727(dog, TRUE) != 0) {
+    if (UpdateDogState717To727(dog, TRUE)) {
         return;
     }
     if (PickRandomBelow_inline(0x32) != 0) {

@@ -78,7 +78,7 @@ BOOL SetDogStateByLookHeight(struct DogObject *dog) {
 }
 
 BOOL PickDogCondition3State(struct DogObject *dog) {
-    if (IsDogCondition3VeryHigh(dog) != 0) {
+    if (IsDogCondition3VeryHigh(dog)) {
         switch (PickRandomBelow_inline(3)) {
             case 0:
                 SetDogState(dog, 0x375);
@@ -148,11 +148,11 @@ BOOL PickDogNextState(struct DogObject *dog) {
         SetDogState(dog, 0xec);
         return TRUE;
     }
-    if (IsDogCameraLow() == 0) {
+    if (!IsDogCameraLow()) {
         SetDogState(dog, 0x35e);
         return TRUE;
     }
-    if (IsDogKindReplaced(dog) != 0) {
+    if (IsDogKindReplaced(dog)) {
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             SetDogState(dog, 0x35f);
             return TRUE;

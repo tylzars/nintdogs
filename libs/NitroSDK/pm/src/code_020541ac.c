@@ -17,7 +17,7 @@ BOOL PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog
             } else {
                 isState633Stepped = FALSE;
             }
-            if (isState633Stepped != 0 && otherState == 0x27c) {
+            if (isState633Stepped && otherState == 0x27c) {
                 extraChoices = 5;
             }
             reaction = PickDogPairReaction(dog, otherDog);
@@ -117,7 +117,7 @@ BOOL PickDogState632To633At800(struct DogObject *dog, struct DogObject *otherDog
     otherState = otherDog->mState;
     switch (otherState) {
         default:
-            if (IsDogKindReplaced(otherDog) != 0) {
+            if (IsDogKindReplaced(otherDog)) {
                 FinishDogTarget(dog);
                 return SetDogState599(dog);
             }

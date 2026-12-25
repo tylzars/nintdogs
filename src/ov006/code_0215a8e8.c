@@ -47,8 +47,8 @@ static inline struct MapToolPoint *GetAgilityBarBPathPoint(struct MapToolPath *p
 
 // Dog state: weaving through the bars along their path.
 void UpdateDogState1262(struct DogObject *dog) {
-    s32 isDone;
-    s32 isOutside;
+    BOOL isDone;
+    BOOL isOutside;
     s32 stamina;
     struct MapToolEntry *obstacle;
     struct MapToolEntry *placement;
@@ -70,8 +70,8 @@ void UpdateDogState1262(struct DogObject *dog) {
     Vec3 gateStart;
     Vec3 gateEnd;
 
-    isDone = 0;
-    isOutside = 0;
+    isDone = FALSE;
+    isOutside = FALSE;
     stamina = GetDogAgilitySkill(dog, 3);
     obstacle = GetDogTargetGroup9Entry(dog);
     if (GetAgilityBarBPath(obstacle, &placement, &path)) {
@@ -91,14 +91,14 @@ void UpdateDogState1262(struct DogObject *dog) {
                     MulFixedRounded_inline(speed, 0x1000)) {
                     dog->mStep++;
                     if (dog->mStep >= path->mPointCount) {
-                        isDone = 1;
+                        isDone = TRUE;
                     }
                 }
                 if (dog->mStep >= 3 && dog->mStep < path->mPointCount - 3) {
                     touchPos = gDogManager->mTouchPos;
                     if ((gFieldControl->mTouch.mFlags & 1) != 0 &&
-                        IsPointInTurnedRect(&touchPos, &placement->mPos, SIN_OF_ANGLE(placement->mRotY),
-                                            COS_OF_ANGLE(placement->mRotY), 0xa000, 0x32000) == 0) {
+                        !IsPointInTurnedRect(&touchPos, &placement->mPos, SIN_OF_ANGLE(placement->mRotY),
+                                             COS_OF_ANGLE(placement->mRotY), 0xa000, 0x32000)) {
                         dog->mStateValue2 = 1;
                     } else if (PickRandomBelow_inline(100) == 0) {
                         if ((stamina < 5000 && stamina + 4000 < PickRandomBelow_inline(10000)) ||
@@ -132,9 +132,9 @@ void UpdateDogState1262(struct DogObject *dog) {
                     SetDogBaseAnim(dog, 1);
                 }
                 if (dog->mStateFrames > 100 &&
-                    IsPointInTurnedRect(&dog->mPos, &placement->mPos, SIN_OF_ANGLE(placement->mRotY),
-                                        COS_OF_ANGLE(placement->mRotY), 0xf000, 0x32000) == 0) {
-                    isOutside = 1;
+                    !IsPointInTurnedRect(&dog->mPos, &placement->mPos, SIN_OF_ANGLE(placement->mRotY),
+                                         COS_OF_ANGLE(placement->mRotY), 0xf000, 0x32000)) {
+                    isOutside = TRUE;
                 }
                 if ((gFieldControl->mTouch.mFlags & 1) == 0) {
                     dog->mStateValue++;
@@ -159,7 +159,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 } else if (dog->mStateValue > 60) {
                     for (i = dog->mStep + 1; i < GetAgilityPathCount(path); i++) {
                         point = GetAgilityBarBPathPoint(path, obstacle, i);
-                        if (IsTouchHeldNear(gDogFieldControl, point, 0x24000) != 0) {
+                        if (IsTouchHeldNear(gDogFieldControl, point, 0x24000)) {
                             SetDogNextAnim(dog, 0, 0x11);
                             SetDogWalkMotion(dog);
                             dog->mStateValue2 = 0;
@@ -189,7 +189,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                     gateEnd.z -= gateDirZ;
                     gateStart.x += gateDirX;
                     gateStart.z += gateDirZ;
-                    if (DoesFloorSegmentCross(&gateStart, &gateEnd, &dog->mPos, &prevPos) != 0) {
+                    if (DoesFloorSegmentCross(&gateStart, &gateEnd, &dog->mPos, &prevPos)) {
                         barBit = 1 << j;
                         if (dog->mStateValue3 > barBit || (dog->mStateValue3 & barBit) != 0 ||
                             ((j & 1) != 0 ? -side : side) > 0) {
@@ -204,7 +204,7 @@ void UpdateDogState1262(struct DogObject *dog) {
         }
     }
     ClearDogAction(dog);
-    if (isDone != 0 || isOutside != 0) {
+    if (isDone || isOutside) {
         switch (func_ov006_0215e870(dog, obstacle, TRUE, TRUE)) {
             case 0:
                 break;

@@ -12,21 +12,21 @@ void UpdateDogState662(struct DogObject *dog) {
     if (UpdateDogBesideTarget(dog, &targetHeight, TRUE, 0xb4, 0xb4, 0x29a)) {
         return;
     }
-    if (IsDogAnimFrameAtLeast(dog, 0x14) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0x14)) {
         scale = GetDogScale(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale, 0x300c)) {
             SetDogState(dog, 0x299);
             return;
         }
     }
-    if (IsDogAnimFrameAtLeast(dog, 0x2d) != 0) {
+    if (IsDogAnimFrameAtLeast(dog, 0x2d)) {
         scale2 = GetDogScale(dog);
         if (targetHeight > MUL_FIXED12_ROUNDED_S64(scale2, 0x1cd4)) {
             SetDogState(dog, 0x297);
             return;
         }
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x298);
@@ -88,7 +88,7 @@ void UpdateDogState666(struct DogObject *dog) {
     s32 bodySize2;
 
     bodySize = GetDogBodySize(dog);
-    if (AddDogFrontVelocityBetweenFrames(dog, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(bodySize, 0x28)) == 0) {
+    if (!AddDogFrontVelocityBetweenFrames(dog, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(bodySize, 0x28))) {
         bodySize2 = GetDogBodySize(dog);
         AddDogFrontVelocityFromFrame(dog, 0x15, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x66));
     }
@@ -115,7 +115,7 @@ static inline void SetDogState717Or718AtAnimEnd_inline(struct DogObject *dog) {
     struct DogObject *targetDog;
     u16 roll;
 
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     targetDog = GetDogTargetDog(dog);
@@ -123,7 +123,7 @@ static inline void SetDogState717Or718AtAnimEnd_inline(struct DogObject *dog) {
         PickDogConditionState(dog);
         return;
     }
-    if (!targetDog) {
+    if (targetDog == NULL) {
         return;
     }
     roll = PickRandomBelow_inline(2);
@@ -152,7 +152,7 @@ void UpdateDogState672(struct DogObject *dog) {
 }
 
 static inline s32 PickDogWinkKind_inline(struct DogObject *dog, u32 frames) {
-    if (dog) {
+    if (dog != NULL) {
         switch ((s8) dog->mEventValue) {
             case 2:
                 return frames < 0x64 ? 3 : 4;
@@ -191,19 +191,19 @@ void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, FALSE) != 0) {
+    if (TryStartDogAction(dog, 0xf, FALSE)) {
         SetDogState693Or703_inline(dog, kind);
     } else {
-        if (TrySetDogConditionState(dog, NULL) != 0) {
+        if (TrySetDogConditionState(dog, NULL)) {
             return;
         }
-        if (TryStartDogTargetState(dog, FALSE) != 0) {
+        if (TryStartDogTargetState(dog, FALSE)) {
             return;
         }
-        if (!targetDog || !IsDogState661To665_inline(targetDog->mState)) {
+        if (targetDog == NULL || !IsDogState661To665_inline(targetDog->mState)) {
             SetDogState693Or703_inline(dog, kind);
         } else {
-            if (IsDogAnimAtEnd(dog) == 0) {
+            if (!IsDogAnimAtEnd(dog)) {
                 return;
             }
             PickDogState673To716Next(dog, targetDog, kind);
@@ -212,25 +212,25 @@ void UpdateDogState673To716(struct DogObject *dog, s32 kind) {
     }
 }
 
-void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, s32 isDone) {
+void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, BOOL isDone) {
     struct DogObject *targetDog;
 
     targetDog = GetDogTargetDog(dog);
     dog->mWinkKind = PickDogWinkKind_inline(dog, dog->mStateFrames);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0xf, FALSE) != 0) {
+    if (TryStartDogAction(dog, 0xf, FALSE)) {
         SetDogState693Or703_inline(dog, kind);
     } else {
-        if (TrySetDogConditionState(dog, NULL) != 0) {
+        if (TrySetDogConditionState(dog, NULL)) {
             return;
         }
-        if (TryStartDogTargetState(dog, FALSE) != 0) {
+        if (TryStartDogTargetState(dog, FALSE)) {
             return;
         }
-        if (!targetDog || !IsDogState661To665_inline(targetDog->mState)) {
+        if (targetDog == NULL || !IsDogState661To665_inline(targetDog->mState)) {
             SetDogState693Or703_inline(dog, kind);
         } else {
-            if (isDone == 0) {
+            if (!isDone) {
                 return;
             }
             PickDogState673To716Next(dog, targetDog, kind);

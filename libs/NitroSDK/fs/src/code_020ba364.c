@@ -21,9 +21,9 @@ BOOL InsertCameraPathKeyAfter(struct CameraPathData *path, s32 index, struct Cam
             source[1] = *source;
         }
         *(keys + index + 1) = *key;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL RemoveCameraPathKey(struct CameraPathData *path, s32 index) {
@@ -36,17 +36,17 @@ BOOL RemoveCameraPathKey(struct CameraPathData *path, s32 index) {
     i = index;
     keys = path->mKeys;
     if (count <= 1) {
-        return 0;
+        return FALSE;
     }
     if (i < 0 && count - 1 < i) {
-        return 0;
+        return FALSE;
     }
     for (; i <= path->mKeyCount - 2; i++) {
         dest = &keys[i];
         dest[0] = dest[1];
     }
     path->mKeyCount--;
-    return 1;
+    return TRUE;
 }
 
 struct CameraPath *InitCameraPath(struct CameraPath *path) {
@@ -69,7 +69,7 @@ void SeekCameraPathEnd(struct CameraPath *path) {
     struct CameraPathData *data;
 
     data = path->mData;
-    if (data) {
+    if (data != NULL) {
         path->mKeyIndex = data->mKeyCount - 1;
     } else {
         path->mKeyIndex = 0;
@@ -104,11 +104,11 @@ BOOL IncrementCameraPathFrame(struct CameraPath *path) {
             path->mKeyFrames = 0;
             path->mKeyIndex++;
         }
-        return 1;
+        return TRUE;
     }
     path->mKeyIndex = lastIndex;
     path->mKeyFrames = 0;
-    return 0;
+    return FALSE;
 }
 
 BOOL DecrementCameraPathFrame(struct CameraPath *path) {
@@ -124,12 +124,12 @@ BOOL DecrementCameraPathFrame(struct CameraPath *path) {
         if (index == 0) {
             path->mKeyIndex = 0;
             path->mKeyFrames = 0;
-            return 0;
+            return FALSE;
         }
         path->mKeyIndex = index - 1;
         path->mKeyFrames = keys[path->mKeyIndex].mFrameCount - 1;
     }
-    return 1;
+    return TRUE;
 }
 
 BOOL IncrementCameraPathKey(struct CameraPath *path) {
@@ -139,18 +139,18 @@ BOOL IncrementCameraPathKey(struct CameraPath *path) {
     if (index < path->mData->mKeyCount - 1) {
         path->mKeyIndex = index + 1;
         path->mKeyFrames = 0;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL DecrementCameraPathKey(struct CameraPath *path) {
     if (path->mKeyIndex > 0) {
         path->mKeyIndex--;
         path->mKeyFrames = 0;
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL IsCameraPathAtEnd(struct CameraPath *path) {
@@ -230,17 +230,17 @@ void ComputeHermitePathView(struct CameraPath *path) {
     nextTarget = &nextKey->mView.mTarget;
     if (index == 0) {
         prevTime = 0;
-        prevKey = 0;
-        prevTarget = 0;
+        prevKey = NULL;
+        prevTarget = NULL;
     } else {
         prevKey = &keys[index - 1];
         prevTime = -key[-1].mFrameCount;
         prevTarget = &prevKey->mView.mTarget;
     }
     if (index + 1 >= data->mKeyCount - 1) {
-        afterKey = 0;
+        afterKey = NULL;
         afterTime = length;
-        afterTarget = 0;
+        afterTarget = NULL;
     } else {
         afterKey = &keys[index + 2];
         afterTime = length + (keys + index)[1].mFrameCount;

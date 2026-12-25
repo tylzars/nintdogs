@@ -16,4 +16,4 @@ void UpdateDogState670(struct DogObject *dog);
 void UpdateDogState671(struct DogObject *dog);
 void UpdateDogState672(struct DogObject *dog);
 void UpdateDogState673To716(struct DogObject *dog, s32 kind);
-void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, s32 isDone);
+void UpdateDogState673To716Ex(struct DogObject *dog, s32 kind, BOOL isDone);

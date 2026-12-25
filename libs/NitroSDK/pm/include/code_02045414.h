@@ -6,7 +6,7 @@ struct DogObject;
 
 void UpdateDogState750(struct DogObject *dog);
 void UpdateDogState751(struct DogObject *dog);
-void UpdateDogState752To760(struct DogObject *dog, s32 variant, s32 pushFrame, Vec3 *testPoint, s32 changeState,
+void UpdateDogState752To760(struct DogObject *dog, s32 variant, s32 pushFrame, Vec3 *testPoint, BOOL changeState,
                             s16 nextState);
 void UpdateDogState752(struct DogObject *dog);
 void UpdateDogState753(struct DogObject *dog);

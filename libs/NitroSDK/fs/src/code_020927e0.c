@@ -58,8 +58,8 @@ void ResetMusicCueReaction(void) {
     gMusicCueReaction.mPrevRecency = 0;
     gMusicCueReaction.mRecency = 0;
     gMusicCueReaction.mFramesSinceCue = 0xffff;
-    gMusicCueReaction.mIsCuePending = 0;
+    gMusicCueReaction.mIsCuePending = FALSE;
     gMusicCueReaction.mCueDelayTimer = 0xffff;
     gMusicCueReaction.mPendingCue = 0x7fff;
-    gMusicCueReaction.mIsLongCue = 0;
+    gMusicCueReaction.mIsLongCue = FALSE;
 }

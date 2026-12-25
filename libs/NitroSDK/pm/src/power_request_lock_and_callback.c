@@ -38,9 +38,9 @@ void PMi_CallCallbackAndUnlock(u32 result) {
     if (lock != 0) {
         (&PMi_Work)->mLock = 0;
     }
-    if (cb == 0) {
+    if (cb == NULL) {
         return;
     }
-    (&PMi_Work)->mCallback = 0;
+    (&PMi_Work)->mCallback = NULL;
     cb(result, arg);
 }

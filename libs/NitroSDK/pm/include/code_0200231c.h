@@ -12,7 +12,7 @@
 #define PM_IRQ_BIT20 0x100000
 #define PM_RETRY_WAIT 0xa3a47
 
-BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
+BOOL PMi_SetLCDPower(u32 sw, u32 led, BOOL skip, BOOL isSync);
 BOOL PM_SetLCDPower(u32 sw);
 BOOL PM_GetLCDPower(void);
 void PMi_PrependList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info);

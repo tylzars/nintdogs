@@ -37,10 +37,10 @@ void UpdateDogState15(struct DogObject *dog) {
                 break;
         }
     }
-    if (IsDogDoingTrick(dog, 0x4b) != 0) {
+    if (IsDogDoingTrick(dog, 0x4b)) {
         return;
     }
-    if (SetDogSubPoseActionState(dog, 0) == 0) {
+    if (!SetDogSubPoseActionState(dog, 0)) {
         return;
     }
     ClearDogAction(dog);

@@ -27,7 +27,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
     NNSG3dJntAnmResult *jointResult;
     NNSG3dJntAnmResult *recorded;
     s32 nodeIndex;
-    s32 cached;
+    BOOL cached;
     NNSG3dRenderObj *renderObj;
     NNSG3dAnmObj *anmObj;
     u8 *dictBytes;
@@ -89,9 +89,9 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         jointResult = &recorded[nodeIndex];
         cached = (renderState->mFlag & 0x80) == 0;
     } else {
-        cached = 0;
+        cached = FALSE;
     }
-    if (cached == 0) {
+    if (!cached) {
         jointResult->mFlag = 0;
         renderObj = renderState->mRenderObj;
         anmObj = renderObj->mAnmJnt;

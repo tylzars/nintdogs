@@ -4,4 +4,4 @@
 
 extern const u8 fsi_def_digest_key[0x40];
 
-u32 FSi_CompareDigest(const OverlayDigest *a0, const u8 *a1, u32 a2);
+BOOL FSi_CompareDigest(const OverlayDigest *a0, const u8 *a1, u32 a2);

@@ -75,7 +75,7 @@ void InitWalkMap(void *heap) {
     s32 i;
     s32 j;
     s32 row;
-    s32 found;
+    BOOL found;
     s16 pick;
     long entry;
 
@@ -120,17 +120,17 @@ void InitWalkMap(void *heap) {
                 npcUsed[i] = 0;
             }
             for (entry = 0; entry < 8; entry++) {
-                found = 0;
+                found = FALSE;
                 if (entry == 7) {
                     walkData.mNpcEntries[entry].mNpcDogIndex = 0x1f;
                 } else {
-                    while (found == 0) {
+                    while (!found) {
                         pick = InitWalkMap_inline(0x1f);
                         if (npcUsed[pick] == 0 && breedUsed[((struct NpcDogEntry *) gNpcDogs)[pick].mBreed] == 0) {
                             npcUsed[pick] = 1;
                             breedUsed[((struct NpcDogEntry *) gNpcDogs)[pick].mBreed] = 1;
                             walkData.mNpcEntries[entry].mNpcDogIndex = pick;
-                            found = 1;
+                            found = TRUE;
                         }
                     }
                 }
@@ -253,7 +253,7 @@ void InitWalkMap(void *heap) {
         gWalkMap->mRoute->mUntouchedTotalBalance = 0;
     }
     NNS_GfdDoVramTransfer();
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         SetupRoadArea(GetWalkMapRoadArea());
     }
 }
@@ -280,13 +280,13 @@ static inline u16 InitWalkSpots_inline3(const s32 *range) {
 
 static inline s32 InitWalkSpots_inline2(const s8 *used, s32 count) {
     s32 pick;
-    s32 found;
+    BOOL found;
 
-    found = 0;
+    found = FALSE;
     while (found == 0) {
         pick = PickWalkRandomStops_inline((u16) count);
         if (used[pick] == 0) {
-            found = 1;
+            found = TRUE;
         }
     }
     return pick;
@@ -305,7 +305,7 @@ void InitWalkSpots(void) {
     s32 tileCount;
     s32 count;
     s32 found;
-    s32 chosen;
+    BOOL chosen;
     s32 *countPtr;
     s32 findCounts[4];
     s8 used[20];
@@ -350,12 +350,12 @@ void InitWalkSpots(void) {
             gWalkMap->mRoute->mItemBoxStates[i] = 1;
         }
         for (k = 0; k < 2; k++) {
-            chosen = 0;
+            chosen = FALSE;
             count = findCounts[i];
             while (chosen == 0) {
                 pick = PickWalkRandomStops_inline((u16) count);
                 if (((const s8 *) used)[pick] == 0) {
-                    chosen = 1;
+                    chosen = TRUE;
                 }
             }
             used[pick] = 1;
@@ -576,10 +576,10 @@ void ResetWalkRoute(void) {
     NNS_GfdRegisterNewVramTransferTask(0x19, 0, gWalkMap->mRoute->mScreen, 0x2000);
 }
 
-BOOL MoveWalkMapPageToRoute(s32 apply) {
+BOOL MoveWalkMapPageToRoute(BOOL apply) {
     s32 origin;
     s32 pos;
-    s32 needed = 0;
+    BOOL needed = FALSE;
     s32 axis;
     struct WalkMap *map;
     s32 page;
@@ -603,15 +603,15 @@ BOOL MoveWalkMapPageToRoute(s32 apply) {
                 size = sizes[axis];
                 pos = (&map->mRoute->mTileX)[axis];
                 if (pos >= size + origin - 3 && pos < origin + (size + (size >> 1)) - 3) {
-                    if (apply != 0) {
+                    if (apply) {
                         axisMap->mPageCol = 1;
                     }
-                    needed = 1;
+                    needed = TRUE;
                 } else if (pos >= origin + (size + (size >> 1)) - 3) {
-                    if (apply != 0) {
+                    if (apply) {
                         axisMap->mPageCol = 2;
                     }
-                    needed = 1;
+                    needed = TRUE;
                 }
                 break;
             case 1:
@@ -620,15 +620,15 @@ BOOL MoveWalkMapPageToRoute(s32 apply) {
                 half = size >> 1;
                 pos = (&map->mRoute->mTileX)[axis];
                 if (pos < origin + (size >> 1) + 3) {
-                    if (apply != 0) {
+                    if (apply) {
                         axisMap->mPageCol = 0;
                     }
-                    needed = 1;
+                    needed = TRUE;
                 } else if (pos >= origin + (size + half) - 3) {
-                    if (apply != 0) {
+                    if (apply) {
                         axisMap->mPageCol = 2;
                     }
-                    needed = 1;
+                    needed = TRUE;
                 }
                 break;
             case 2:
@@ -636,15 +636,15 @@ BOOL MoveWalkMapPageToRoute(s32 apply) {
                 size = sizes[axis];
                 pos = (&map->mRoute->mTileX)[axis];
                 if (pos < origin + (size >> 1) + 3) {
-                    if (apply != 0) {
+                    if (apply) {
                         axisMap->mPageCol = 0;
                     }
-                    needed = 1;
+                    needed = TRUE;
                 } else if (pos < size + origin + 3) {
-                    if (apply != 0) {
+                    if (apply) {
                         axisMap->mPageCol = 1;
                     }
-                    needed = 1;
+                    needed = TRUE;
                 }
                 break;
         }
@@ -699,7 +699,7 @@ void RewindWalkRouteStep(void) {
             }
         }
     }
-    if ((gTouchState.mFlags & 1) == 0 && MoveWalkMapPageToRoute(1) != 0) {
+    if ((gTouchState.mFlags & 1) == 0 && MoveWalkMapPageToRoute(TRUE)) {
         map5 = gWalkMap;
         column = map5->mPageCol;
         scrollGoal = &map5->mScrollGoalX;
@@ -800,15 +800,15 @@ BOOL CanWalkRouteEnterPlace(u8 x, u8 y) {
     return TRUE;
 }
 
-static inline s32 DrawWalkRouteTile_inline2(u16 tile) {
+static inline BOOL DrawWalkRouteTile_inline2(u16 tile) {
     s32 i;
 
     for (i = 0; i < gWalkTileCounts.mCounts[WALK_TILE_BLOCKED]; i++) {
         if ((tile & 0x3ff) == (gWalkMap->mTypeTiles[WALK_TILE_BLOCKED][i] & 0x3ff)) {
-            return 0;
+            return FALSE;
         }
     }
-    return 1;
+    return TRUE;
 }
 
 static inline void RemoveWalkRouteStep_inline2(u16 tile, s32 offset) {
@@ -826,7 +826,7 @@ BOOL DrawWalkRouteTile(s32 x, s32 y, s32 routeTile) {
 
     tile = *(u16 *) (G2S_GetBG2ScrPtr() + GetWalkMapRoadArea_inline(x, y));
     tileType = 10;
-    if (DrawWalkRouteTile_inline2(tile) == 0) {
+    if (!DrawWalkRouteTile_inline2(tile)) {
         return FALSE;
     }
     for (i = 1; i < 10; i++) {
@@ -1142,7 +1142,7 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
             if (!ExtendWalkRouteTo_inline2(goalX, goalY, tileCount)) {
                 return;
             }
-            if (CanWalkRouteEnterPlace(goalX, goalY) == 0) {
+            if (!CanWalkRouteEnterPlace(goalX, goalY)) {
                 return;
             }
             StepWalkRouteTo(goalX, goalY);
@@ -1165,16 +1165,16 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
                 error -= 0x1000;
             }
         }
-        if (ExtendWalkRouteTo_inline2(*x, *y, tileCount) && CanWalkRouteEnterPlace(*x, *y) != 0) {
+        if (ExtendWalkRouteTo_inline2(*x, *y, tileCount) && CanWalkRouteEnterPlace(*x, *y)) {
             StepWalkRouteTo(*x, *y);
         } else if (*x != prevX && *y != prevY) {
             if (deltaX > deltaY) {
-                if (ExtendWalkRouteTo_inline2(*x, prevY, tileCount) && CanWalkRouteEnterPlace(*x, prevY) != 0) {
+                if (ExtendWalkRouteTo_inline2(*x, prevY, tileCount) && CanWalkRouteEnterPlace(*x, prevY)) {
                     *y = prevY;
                     StepWalkRouteTo(*x, *y);
                     return;
                 }
-                if (ExtendWalkRouteTo_inline2(prevX, *y, tileCount) && CanWalkRouteEnterPlace(prevX, *y) != 0) {
+                if (ExtendWalkRouteTo_inline2(prevX, *y, tileCount) && CanWalkRouteEnterPlace(prevX, *y)) {
                     *x = prevX;
                     StepWalkRouteTo(*x, *y);
                     return;
@@ -1183,12 +1183,12 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
                 *y = prevY;
                 return;
             } else {
-                if (ExtendWalkRouteTo_inline2(prevX, *y, tileCount) && CanWalkRouteEnterPlace(prevX, *y) != 0) {
+                if (ExtendWalkRouteTo_inline2(prevX, *y, tileCount) && CanWalkRouteEnterPlace(prevX, *y)) {
                     *x = prevX;
                     StepWalkRouteTo(*x, *y);
                     return;
                 }
-                if (ExtendWalkRouteTo_inline2(*x, prevY, tileCount) && CanWalkRouteEnterPlace(*x, prevY) != 0) {
+                if (ExtendWalkRouteTo_inline2(*x, prevY, tileCount) && CanWalkRouteEnterPlace(*x, prevY)) {
                     *y = prevY;
                     StepWalkRouteTo(*x, *y);
                     return;
@@ -1199,14 +1199,13 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
             }
         } else if (*x != prevX) {
             if (signY != 0) {
-                if (ExtendWalkRouteTo_inline2(*x, *y + signY, tileCount) &&
-                    CanWalkRouteEnterPlace(*x, *y + signY) != 0) {
+                if (ExtendWalkRouteTo_inline2(*x, *y + signY, tileCount) && CanWalkRouteEnterPlace(*x, *y + signY)) {
                     *y += signY;
                     StepWalkRouteTo(*x, *y);
                     return;
                 }
                 if (ExtendWalkRouteTo_inline2(prevX, *y + signY, tileCount) &&
-                    CanWalkRouteEnterPlace(prevX, *y + signY) != 0) {
+                    CanWalkRouteEnterPlace(prevX, *y + signY)) {
                     *x = prevX;
                     *y += signY;
                     StepWalkRouteTo(*x, *y);
@@ -1217,14 +1216,13 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
             return;
         } else if (*y != prevY) {
             if (signX != 0) {
-                if (ExtendWalkRouteTo_inline2(*x + signX, *y, tileCount) &&
-                    CanWalkRouteEnterPlace(*x + signX, *y) != 0) {
+                if (ExtendWalkRouteTo_inline2(*x + signX, *y, tileCount) && CanWalkRouteEnterPlace(*x + signX, *y)) {
                     *x += signX;
                     StepWalkRouteTo(*x, *y);
                     return;
                 }
                 if (ExtendWalkRouteTo_inline2(*x + signX, prevY, tileCount) &&
-                    CanWalkRouteEnterPlace(*x + signX, prevY) != 0) {
+                    CanWalkRouteEnterPlace(*x + signX, prevY)) {
                     *x += signX;
                     *y = prevY;
                     StepWalkRouteTo(*x, *y);
@@ -1238,7 +1236,7 @@ void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY) {
 }
 
 BOOL MoveWalkMapPageByKeys(void) {
-    s32 changed;
+    BOOL changed;
     s32 keys;
     struct WalkMap *map;
     s32 column;
@@ -1252,14 +1250,14 @@ BOOL MoveWalkMapPageByKeys(void) {
     struct WalkMap *map4;
     u32 row2;
 
-    changed = 0;
+    changed = FALSE;
     keys = gKeyState.mDown;
     if ((u16) (keys & 0x20) != 0 || (u16) (keys & 0x800) != 0) {
         map = gWalkMap;
         column = map->mPageCol;
         if (column != 0) {
             map->mPageCol = column - 1;
-            changed = 1;
+            changed = TRUE;
         }
     }
     keys2 = gKeyState.mDown;
@@ -1268,7 +1266,7 @@ BOOL MoveWalkMapPageByKeys(void) {
         column2 = map2->mPageCol;
         if (column2 < 2) {
             map2->mPageCol = column2 + 1;
-            changed = 1;
+            changed = TRUE;
         }
     }
     keys3 = gKeyState.mDown;
@@ -1277,7 +1275,7 @@ BOOL MoveWalkMapPageByKeys(void) {
         row = map3->mPageRow;
         if (row != 0) {
             map3->mPageRow = row - 1;
-            changed = 1;
+            changed = TRUE;
         }
     }
     keys4 = gKeyState.mDown;
@@ -1288,7 +1286,7 @@ BOOL MoveWalkMapPageByKeys(void) {
     row2 = map4->mPageRow;
     if (row2 < 2) {
         map4->mPageRow = row2 + 1;
-        changed = 1;
+        changed = TRUE;
     }
     return changed;
 }
@@ -1332,7 +1330,7 @@ void PickWalkRandomStops(void) {
     s32 slot;
     s32 count;
     s32 limit;
-    s32 valid;
+    BOOL valid;
     u16 step;
     u32 x;
     u32 y;
@@ -1396,7 +1394,7 @@ void PickWalkRandomStops(void) {
         return;
     }
     do {
-        valid = 1;
+        valid = TRUE;
         step = PickWalkRandomStops_inline((u16) gWalkMap->mRoute->mStepCount);
         x = gWalkMap->mRoute->mSteps[step][0];
         y = gWalkMap->mRoute->mSteps[step][1];
@@ -1415,17 +1413,17 @@ void PickWalkRandomStops(void) {
         map = gWalkMap;
         for (kind = 0; kind < 5; kind++) {
             if (tile == (map->mTypeTiles[WALK_TILE_PLACE][kind] & 0x3ff)) {
-                valid = 0;
+                valid = FALSE;
             }
         }
         pointCount = map->mMarkPointCount;
         for (j = 0; j < pointCount; j++) {
             pointY = map->mMarkPoints[j][1];
             if (x == map->mMarkPoints[j][0] && y == pointY) {
-                valid = 0;
+                valid = FALSE;
             }
         }
-        if (valid != 0) {
+        if (valid) {
             tries = 0;
             map->mRoute->mRandomStops[chosen] = step;
             chosen++;
@@ -1485,7 +1483,7 @@ s32 GetWalkMapRoadArea(void) {
     s32 tileY;
     s32 j;
     u16 tile;
-    s32 isOpen;
+    BOOL isOpen;
     s32 openCount;
     s32 areaNear[8];
     struct WalkOpenSides openSides = gWalkOpenSidesInit.mSides;
@@ -1516,14 +1514,14 @@ s32 GetWalkMapRoadArea(void) {
             tileX = gWalkMap->mRoute->mTileX + x;
             tileY = gWalkMap->mRoute->mTileY + y;
             if (tileX >= 0 && tileX <= 0x3f && tileY >= 0 && tileY <= 0x2f) {
-                isOpen = 0;
+                isOpen = FALSE;
                 tile = CanWalkRouteEnterPlace_inline2(GetWalkMapRoadArea_inline((u8) tileX, (u8) tileY)) & 0x3ff;
                 for (j = 0; j < openCount; j++) {
                     if (tile == (gWalkMap->mAreaTiles[1][j] & 0x3ff)) {
-                        isOpen = 1;
+                        isOpen = TRUE;
                     }
                 }
-                if (isOpen == 0) {
+                if (!isOpen) {
                     if (GetAbsValue_inline(x) <= 1 && y <= 0) {
                         openSides.mUp = 0;
                     }
@@ -1716,7 +1714,7 @@ void UpdateWalkRouteDraw(void) {
     s32 tileX;
     s32 tileY;
     s32 touchY;
-    s32 changed;
+    BOOL changed;
     s32 button;
     s16 i;
     s32 tempX;
@@ -1724,8 +1722,8 @@ void UpdateWalkRouteDraw(void) {
     s32 countOrAtEdge;
     s32 step;
     s32 nearest;
-    s32 onStep;
-    s32 adjacent;
+    BOOL onStep;
+    BOOL adjacent;
     struct WalkRoute *route;
     struct TouchState *touch = &gTouchState;
 
@@ -1733,10 +1731,10 @@ void UpdateWalkRouteDraw(void) {
     tileY = -1;
     touchX = touch->mX;
     touchY = touch->mY;
-    changed = 0;
+    changed = FALSE;
     button = -1;
     for (i = 0; i < 1; i++) {
-        if (GetFieldControl(i) != 0) {
+        if (GetFieldControl(i) != NULL) {
             i = 1;
         }
     }
@@ -1821,8 +1819,8 @@ void UpdateWalkRouteDraw(void) {
         if (((touch->mFlags & 2) || gWalkMap->mIsRewinding) && gWalkMap->mRewindTimer == 0) {
             countOrAtEdge = gWalkMap->mRoute->mStepCount;
             if (countOrAtEdge > 0) {
-                onStep = 0;
-                adjacent = 0;
+                onStep = FALSE;
+                adjacent = FALSE;
                 nearest = -1;
                 for (step = 0; step < gWalkMap->mRoute->mStepCount; step++) {
                     tempX = GetAbsValue_inline(tileX - gWalkMap->mRoute->mSteps[step][0]);
@@ -1830,11 +1828,11 @@ void UpdateWalkRouteDraw(void) {
                     tempX += tempY;
                     if (tempX == 0) {
                         nearest = step;
-                        onStep = 1;
-                    } else if (tempX == 1 && onStep == 0) {
+                        onStep = TRUE;
+                    } else if (tempX == 1 && !onStep) {
                         nearest = step;
-                        adjacent = 1;
-                    } else if (tempX == 2 && onStep == 0 && adjacent == 0) {
+                        adjacent = TRUE;
+                    } else if (tempX == 2 && !onStep && !adjacent) {
                         nearest = step;
                     }
                 }
@@ -1869,19 +1867,19 @@ void UpdateWalkRouteDraw(void) {
         gWalkMap->mIsRewinding = FALSE;
     }
     if (!(touch->mFlags & 1) && !gWalkMap->mIsPageLocked) {
-        changed = MoveWalkMapPageToRoute(1);
-        if (changed != 0) {
+        changed = MoveWalkMapPageToRoute(TRUE);
+        if (changed) {
             gWalkMap->mIsPageLocked = FALSE;
         }
     }
-    if (changed == 0 && !gWalkMap->mIsDrawing && !gWalkMap->mIsRewinding && (touch->mFlags & 2)) {
+    if (!changed && !gWalkMap->mIsDrawing && !gWalkMap->mIsRewinding && (touch->mFlags & 2)) {
         tempX = touchX >> 3;
         tempY = touchY >> 3;
         countOrAtEdge = 0;
         if (tempX < 5) {
             if (gWalkMap->mPageCol != 0) {
                 gWalkMap->mPageCol--;
-                changed = 1;
+                changed = TRUE;
             } else {
                 countOrAtEdge = 1;
             }
@@ -1889,7 +1887,7 @@ void UpdateWalkRouteDraw(void) {
         if (tempX >= 29) {
             if (gWalkMap->mPageCol < 2) {
                 gWalkMap->mPageCol++;
-                changed = 1;
+                changed = TRUE;
             } else {
                 countOrAtEdge = 1;
             }
@@ -1897,7 +1895,7 @@ void UpdateWalkRouteDraw(void) {
         if (tempY < 3) {
             if (gWalkMap->mPageRow != 0) {
                 gWalkMap->mPageRow--;
-                changed = 1;
+                changed = TRUE;
             } else {
                 countOrAtEdge = 1;
             }
@@ -1905,26 +1903,26 @@ void UpdateWalkRouteDraw(void) {
         if (tempY >= 21) {
             if (gWalkMap->mPageRow < 2) {
                 gWalkMap->mPageRow++;
-                changed = 1;
+                changed = TRUE;
             } else {
                 countOrAtEdge = 1;
             }
         }
-        if (changed != 0 || countOrAtEdge != 0) {
+        if (changed || countOrAtEdge != 0) {
             gWalkMap->mIsPageLocked = TRUE;
-        } else if (MoveWalkMapPageToRoute(0) != 0) {
-            MoveWalkMapPageToRoute(1);
-            changed = 1;
+        } else if (MoveWalkMapPageToRoute(FALSE)) {
+            MoveWalkMapPageToRoute(TRUE);
+            changed = TRUE;
             gWalkMap->mIsPageLocked = FALSE;
         }
     }
-    if (!gWalkMap->mIsDrawing && !gWalkMap->mIsRewinding && changed == 0) {
+    if (!gWalkMap->mIsDrawing && !gWalkMap->mIsRewinding && !changed) {
         changed = MoveWalkMapPageByKeys();
-        if (changed != 0) {
+        if (changed) {
             gWalkMap->mIsPageLocked = TRUE;
         }
     }
-    if (changed != 0) {
+    if (changed) {
         UpdateWalkRouteConfirm_inline2(&gWalkMap->mPageCol, &gWalkMap->mScrollGoalX);
         gWalkMap->mScrollStartX = gWalkMap->mRoute->mScrollX;
         gWalkMap->mScrollStartY = gWalkMap->mRoute->mScrollY;
@@ -1946,7 +1944,7 @@ void UpdateWalkMapPageScroll(void) {
     struct WalkMap *map;
     struct WalkMap *map2;
     s32 frames;
-    s32 done;
+    BOOL done;
     struct WalkMap *map3;
     s32 rate;
     struct WalkMap *map4;
@@ -1960,14 +1958,14 @@ void UpdateWalkMapPageScroll(void) {
     map2 = gWalkMap;
     frames = map2->mScrollFrames;
     if (frames >= 0x1e) {
-        done = 1;
+        done = TRUE;
         map2->mRoute->mScrollX = map2->mScrollGoalX;
         map3 = gWalkMap;
         map3->mRoute->mScrollY = map3->mScrollGoalY;
     } else {
         rate = FX_Div(TO_FIXED12(frames), 0x1e000);
         map4 = gWalkMap;
-        done = 0;
+        done = FALSE;
         scrollY = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalY - map4->mScrollStartY)) +
                   TO_FIXED12(map4->mScrollStartY);
         scrollX = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalX - map4->mScrollStartX)) +
@@ -1975,7 +1973,7 @@ void UpdateWalkMapPageScroll(void) {
         map4->mRoute->mScrollX = FROM_FIXED12(scrollX + 0x800);
         gWalkMap->mRoute->mScrollY = FROM_FIXED12(scrollY + 0x800);
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     gWalkMap->mIsDrawing = FALSE;
@@ -2047,7 +2045,7 @@ void UpdateWalkRouteConfirm(void) {
             if (band > 5) {
                 band = 5;
             }
-            if (IsAltWalkMarkRangeUsed() != 0) {
+            if (IsAltWalkMarkRangeUsed()) {
                 gWalkMap->mRoute->mMarkMax =
                     altRanges.mRanges[band][0] +
                     UpdateWalkAlongRoute_inline(altRanges.mRanges[band][1] - altRanges.mRanges[band][0] + 1);
@@ -2086,7 +2084,7 @@ void UpdateWalkRouteConfirm(void) {
         return;
     }
     if (!gWalkMap->mIsConfirmScrolling) {
-        if (MoveWalkMapPageByKeys() == 0) {
+        if (!MoveWalkMapPageByKeys()) {
             return;
         }
         UpdateWalkRouteConfirm_inline2(&gWalkMap->mPageCol, &gWalkMap->mScrollGoalX);
@@ -2105,7 +2103,7 @@ void UpdateWalkStartScroll(void) {
     struct WalkMap *map;
     struct WalkMap *map2;
     s32 frames;
-    s32 done;
+    BOOL done;
     struct WalkMap *map3;
     s32 rate;
     struct WalkMap *map4;
@@ -2121,14 +2119,14 @@ void UpdateWalkStartScroll(void) {
     map2 = gWalkMap;
     frames = map2->mScrollFrames;
     if (frames >= 0x1e) {
-        done = 1;
+        done = TRUE;
         map2->mRoute->mScrollX = map2->mScrollGoalX;
         map3 = gWalkMap;
         map3->mRoute->mScrollY = map3->mScrollGoalY;
     } else {
         rate = FX_Div(TO_FIXED12(frames), 0x1e000);
         map4 = gWalkMap;
-        done = 0;
+        done = FALSE;
         scrollY = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalY - map4->mScrollStartY)) +
                   TO_FIXED12(map4->mScrollStartY);
         scrollX = MUL_FIXED12_ROUNDED(rate, TO_FIXED12(map4->mScrollGoalX - map4->mScrollStartX)) +
@@ -2136,7 +2134,7 @@ void UpdateWalkStartScroll(void) {
         map4->mRoute->mScrollX = FROM_FIXED12(scrollX + 0x800);
         gWalkMap->mRoute->mScrollY = FROM_FIXED12(scrollY + 0x800);
     }
-    if (done == 0) {
+    if (!done) {
         return;
     }
     map5 = gWalkMap;
@@ -2149,7 +2147,7 @@ void UpdateWalkStartScroll(void) {
 }
 
 void UpdateWalkAlongRoute(void) {
-    s32 handled = 0;
+    BOOL handled = FALSE;
     void *dog = GetDogObject(gWalkRun->mDogIndex);
     s32 i;
     s32 j;
@@ -2180,7 +2178,7 @@ void UpdateWalkAlongRoute(void) {
     if (gWalkMap->mEvent != -1) {
         return;
     }
-    if (IsRoadLoaded() != 0) {
+    if (IsRoadLoaded()) {
         gWalkMap->mStepProgress = UpdateRoadStepProgress();
     }
     if (gWalkMap->mRoute->mWalkedSteps < gWalkMap->mRoute->mStepCount) {
@@ -2250,17 +2248,17 @@ void UpdateWalkAlongRoute(void) {
                         GetDogSaveData(dog)->mWalkStepMax = j;
                         SetDogSavePending(dog);
                         StopMusic(0xb4);
-                        handled = 1;
+                        handled = TRUE;
                         break;
                     case 1:
                         SetDogAction(dog, 0x54, 1);
                         gWalkMap->mEvent = 4;
-                        handled = 1;
+                        handled = TRUE;
                         break;
                     case 2:
                         SetDogAction(dog, 0x54, 2);
                         gWalkMap->mEvent = 3;
-                        handled = 1;
+                        handled = TRUE;
                         break;
                     case 3:
                         gWalkMap->mRoute->mPairIndex = 0;
@@ -2270,12 +2268,12 @@ void UpdateWalkAlongRoute(void) {
                         }
                         SetDogAction(dog, 0x54, 2);
                         gWalkMap->mEvent = 2;
-                        handled = 1;
+                        handled = TRUE;
                         break;
                 }
             }
         }
-        if (handled == 0) {
+        if (!handled) {
             for (i = 0; i < 4; i++) {
                 if (gWalkMap->mRoute->mItemBoxStates[i] == 1) {
                     s32 giftDx = gWalkMap->mRoute->mItemBoxSpots[i].mX - x;
@@ -2295,12 +2293,12 @@ void UpdateWalkAlongRoute(void) {
                         SetDogAction(dog, 0x53, 1);
                         MoveMusicVolumeEx(0, 0x96);
                         i = 4;
-                        handled = 1;
+                        handled = TRUE;
                     }
                 }
             }
         }
-        if (handled == 0) {
+        if (!handled) {
             for (i = 0; i < 8; i++) {
                 if (gWalkMap->mRoute->mRoadItemPresent[i] == 1) {
                     s32 itemDx = gWalkMap->mRoute->mRoadItemSpots[i].mX - x;
@@ -2311,7 +2309,7 @@ void UpdateWalkAlongRoute(void) {
                         gWalkMap->mFindKind = 1;
                         gWalkMap->mRoute->mIsStopped = TRUE;
                         StopRoadProgress();
-                        handled = 1;
+                        handled = TRUE;
                         i = 8;
                         if (UpdateWalkAlongRoute_inline(2) == 0) {
                             struct WalkMap *map = gWalkMap;
@@ -2330,7 +2328,7 @@ void UpdateWalkAlongRoute(void) {
                 }
             }
         }
-        if (handled == 0) {
+        if (!handled) {
             for (i = 0; i < 4; i++) {
                 if (gWalkMap->mRoute->mMeetStates[i] == 1) {
                     s32 meetDx = gWalkMap->mRoute->mMeetSpots[i].mX - x;
@@ -2365,37 +2363,37 @@ void UpdateWalkAlongRoute(void) {
                         StopRoadProgress();
                         gWalkMap->mRoute->mIsAfterMeet = TRUE;
                         i = 4;
-                        handled = 1;
+                        handled = TRUE;
                     }
                 }
             }
         }
-        if (handled == 0) {
+        if (!handled) {
             for (i = 0; i < 7; i++) {
                 if (gWalkMap->mRoute->mWalkedSteps == gWalkMap->mRoute->mMarkStops[i]) {
                     StartDogWalkStop(dog, WALK_STOP_NEW_MARK);
                     gWalkMap->mRoute->mMarkStopIndex = i;
                     gWalkMap->mRoute->mIsStopped = TRUE;
                     StopRoadProgress();
-                    handled = 1;
+                    handled = TRUE;
                     SetMusicMode(4);
                     i = 7;
                 }
             }
         }
-        if (handled == 0) {
+        if (!handled) {
             for (i = 0; i < 3; i++) {
                 if (gWalkMap->mRoute->mWalkedSteps == gWalkMap->mRoute->mRandomStops[i]) {
                     StartDogWalkStop(dog, WALK_STOP_RANDOM);
                     gWalkMap->mRoute->mIsStopped = TRUE;
                     StopRoadProgress();
-                    handled = 1;
+                    handled = TRUE;
                     SetMusicMode(3);
                     i = 7;
                 }
             }
         }
-        if (handled == 0) {
+        if (!handled) {
             u32 screenIndex = UpdateWalkAlongRoute_inline2(x, y) >> 1;
             u16 markTile = gWalkMap->mMarkScreen[screenIndex];
             for (i = 1; i < 4; i++) {
@@ -2448,7 +2446,7 @@ void UpdateWalkMap(void) {
     struct WalkMap *map3;
     struct WalkMap *map4;
     u32 frame;
-    s32 blink;
+    BOOL blink;
     s32 state;
     s32 i;
     struct WalkMap *map5;
@@ -2556,14 +2554,14 @@ void DrawWalkRouteHead(void) {
         DrawLayoutCell(gWalkMap->mNceData, gWalkMap->mCellLayout, gFieldWork->mSubOam, &hintEntry, 0, 0xd);
     }
     DrawLayoutCell(gWalkMap->mNceData, gWalkMap->mCellLayout, gFieldWork->mSubOam, &entry, 0,
-                   gWalkMap->mBlinkToggle != FALSE ? 0xb : 0xc);
+                   gWalkMap->mBlinkToggle ? 0xb : 0xc);
     if (!gWalkMap->mIsDrawing) {
         return;
     }
     entry.mOffsetX = (gWalkMap->mRoute->mTileX << 3) - gWalkMap->mRoute->mScrollX + 4;
     entry.mOffsetY = (gWalkMap->mRoute->mTileY << 3) - gWalkMap->mRoute->mScrollY + 4;
     DrawLayoutCell(gWalkMap->mNceData, gWalkMap->mCellLayout, gFieldWork->mSubOam, &entry, 0,
-                   gWalkMap->mBlinkToggle != FALSE ? 9 : 0xa);
+                   gWalkMap->mBlinkToggle ? 9 : 0xa);
 }
 
 struct WalkMeetStepGains gWalkMeetStepGains = {{{-3, 0, 3}, {0, 0, 2}, {0, 0, 1}}};
@@ -2991,7 +2989,7 @@ void EndWalkNpcMeet(void) {
     ClearWalkMarkHighlights();
 }
 
-void EndWalkMarkStop(s32 leaveMark) {
+void EndWalkMarkStop(BOOL leaveMark) {
     struct WalkRoute *route;
     u32 x;
     u32 y;
@@ -3007,7 +3005,7 @@ void EndWalkMarkStop(s32 leaveMark) {
     struct WalkMap *map;
     struct WalkRoute *route2;
 
-    if (leaveMark != 0) {
+    if (leaveMark) {
         route = gWalkMap->mRoute;
         x = route->mSteps[route->mMarkStops[route->mMarkStopIndex]][0];
         y = route->mSteps[route->mMarkStops[route->mMarkStopIndex]][1];

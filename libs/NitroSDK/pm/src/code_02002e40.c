@@ -46,7 +46,7 @@ void RunExceptionScreen(struct ExceptionContext *context) {
     sequenceDone = FALSE;
     matchCount = sequenceDone;
     resetValue = sequenceDone;
-    while (sequenceDone == FALSE) {
+    while (!sequenceDone) {
         ReadKeysIntoKeyState();
         pressed = gKeyState.mPressed;
         if ((u16) (pressed & 0xff3) != 0) {
@@ -60,7 +60,7 @@ void RunExceptionScreen(struct ExceptionContext *context) {
                 matchCount = resetValue;
             }
         }
-        OS_WaitIrq(1, 1);
+        OS_WaitIrq(TRUE, 1);
     }
     if (GetBgVramBanks() == 0) {
         GX_SetBankForBG(4);
@@ -108,8 +108,8 @@ void InitStartupLibraries(void) {
     reg_OS_IME;
     reg_OS_IME = 1;
     OS_EnableInterrupts();
-    GX_VBlankIntr(1);
-    GX_HBlankIntr(1);
+    GX_VBlankIntr(TRUE);
+    GX_HBlankIntr(TRUE);
     InitPower();
     PM_SetAmp(1);
     PM_SetAmpGain(2);

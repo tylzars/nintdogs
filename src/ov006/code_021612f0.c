@@ -188,7 +188,7 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
     if (dog != NULL) {
         seesaw->mDogFrames++;
         if ((seesaw->mDogFrames & 7) == 0) {
-            if (IsDogOnSeesaw(dog, (s16) seesaw->mIndex) == 0) {
+            if (!IsDogOnSeesaw(dog, (s16) seesaw->mIndex)) {
                 seesaw->mTiltPerFrame += 6;
             } else {
                 GetDogPos(dog, &dogPos);
@@ -313,7 +313,7 @@ MtxFx43 *GetAgilitySeesawMtx(s32 index) {
     return mtx;
 }
 
-s32 IsAgilitySeesawTippedOver(s32 index) {
+BOOL IsAgilitySeesawTippedOver(s32 index) {
     struct AgilitySeesaw *seesaw;
 
     GetMapToolEntry(AGILITY_KIND_SEESAW, index);

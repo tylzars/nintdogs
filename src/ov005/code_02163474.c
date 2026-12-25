@@ -54,7 +54,7 @@ void InitSpongeItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mWork = HeapAlloc(heap, 0xc);
     work = item->mWork;
     work->mDogIndex = -1;
-    work->mEmitter = 0;
+    work->mEmitter = NULL;
 }
 
 void RemoveSpongeItem(struct ItemObject *item) {
@@ -71,11 +71,11 @@ void RemoveSpongeItem(struct ItemObject *item) {
         return;
     }
     effects = gEffects;
-    splManager = effects ? effects->mManager : NULL;
-    if (!splManager) {
+    splManager = effects != NULL ? effects->mManager : NULL;
+    if (splManager == NULL) {
         return;
     }
-    splManager2 = effects ? effects->mManager : NULL;
+    splManager2 = effects != NULL ? effects->mManager : NULL;
     SPLManager_DeleteEmitter(splManager2, emitter);
     work->mEmitter = NULL;
 }
@@ -111,7 +111,7 @@ void EnterSpongeItemState2(struct ItemObject *item) {
     zeroPtr->x = 0;
     zeroPtr->y = 0;
     zeroPtr->z = 0;
-    if (gEffects) {
+    if (gEffects != NULL) {
         splManager = gEffects->mManager;
     }
     work->mEmitter = SPLManager_CreateEmitter(splManager, 0x28, &zeroPos);

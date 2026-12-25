@@ -4,27 +4,27 @@
 #include "code_02087034.h"
 #include "code_02087354.h"
 
-static inline s32 IsArchiveLoaded_inline(FSArchive *arc) {
-    return (arc->mFlag & 2) ? 1 : 0;
+static inline BOOL IsArchiveLoaded_inline(FSArchive *arc) {
+    return (arc->mFlag & 2) ? TRUE : FALSE;
 }
 
 BOOL FS_UnloadArchive(FSArchive *arc) {
     u32 enabled;
     FSFile *file;
     FSFile *nextFile;
-    s32 suspendedHere;
+    BOOL suspendedHere;
 
     enabled = OS_DisableInterrupts();
     if (IsArchiveLoaded_inline(arc)) {
         arc->mFlag;
         suspendedHere = SuspendArchive(arc);
         arc->mFlag |= 0x80;
-        for (file = arc->mList.mNext; file != 0; file = nextFile) {
+        for (file = arc->mList.mNext; file != NULL; file = nextFile) {
             nextFile = file->mLink.mNext;
             FSi_ReleaseCommand(file, 3);
         }
         arc->mList.mNext = NULL;
-        if (suspendedHere != 0) {
+        if (suspendedHere) {
             ResumeArchive(arc);
         }
         arc->mBase = NULL;

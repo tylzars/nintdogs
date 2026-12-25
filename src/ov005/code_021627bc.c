@@ -189,7 +189,7 @@ struct Bath *InitBath(s32 *heap) {
     char path[68];
 
     bath = gBath;
-    if (bath) {
+    if (bath != NULL) {
         return bath;
     }
     newBath = HeapAlloc(heap, 0x90);
@@ -209,8 +209,8 @@ struct Bath *InitBath(s32 *heap) {
     ArchiveUnload(archive);
     gBath->mSteamModel = CreateModelObject(heap, 0x88, gBath->mSteamModelRes);
     AddChildNode(&gBath->mRootNode, &gBath->mSteamModel->mNode);
-    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, 1, 0x1f0000);
-    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, 1, 0x3f000000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, 0x1f0000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, 0x3f000000);
     CreateModelNsbtaAnims(gBath->mSteamModel, heap, 1);
     texAnim = gBath->mSteamModel->mNsbtaAnims;
     SetMatAnim(texAnim, gBath->mSteamNsbta);
@@ -279,7 +279,7 @@ void SetupBathForDog(s32 dogIndex, s32 shampooItemId) {
     gBath->mCompleteTimer = 0;
 }
 
-s32 GetBathPartSphereId(s32 part, s32 facesLeft) {
+s32 GetBathPartSphereId(s32 part, BOOL facesLeft) {
     switch (part) {
         case 0:
             return 0;
@@ -288,9 +288,9 @@ s32 GetBathPartSphereId(s32 part, s32 facesLeft) {
         case 2:
             return 2;
         case 3:
-            return facesLeft != 0 ? 3 : 4;
+            return facesLeft ? 3 : 4;
         case 4:
-            return facesLeft != 0 ? 5 : 6;
+            return facesLeft ? 5 : 6;
         case 5:
             return 7;
     }

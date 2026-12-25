@@ -7,13 +7,13 @@ void RemoveFileLink(FSFile *file) {
 
     prev = file->mLink.mPrev;
     next = file->mLink.mNext;
-    if (prev) {
+    if (prev != NULL) {
         prev->mLink.mNext = next;
     }
-    if (next) {
+    if (next != NULL) {
         next->mLink.mPrev = prev;
     }
-    file->mLink.mPrev = 0;
+    file->mLink.mPrev = NULL;
     file->mLink.mNext = file->mLink.mPrev;
 }
 
@@ -25,16 +25,16 @@ void AppendFileLink(FSFile *file, FSFile *list) {
 
     prev = file->mLink.mPrev;
     next = file->mLink.mNext;
-    if (prev) {
+    if (prev != NULL) {
         prev->mLink.mNext = next;
     }
-    if (next) {
+    if (next != NULL) {
         next->mLink.mPrev = prev;
     }
-    for (node = list->mLink.mNext; node; node = node->mLink.mNext) {
+    for (node = list->mLink.mNext; node != NULL; node = node->mLink.mNext) {
         list = node;
     }
     list->mLink.mNext = file;
     file->mLink.mPrev = list;
-    file->mLink.mNext = 0;
+    file->mLink.mNext = NULL;
 }

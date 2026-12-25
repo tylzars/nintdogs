@@ -82,15 +82,15 @@ void UpdateDogState1240(struct DogObject *dog) {
     UpdateAgilityDogWander(dog);
 }
 
-void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWander) {
-    UpdateDogTarget(dog, 0);
+void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWander) {
+    UpdateDogTarget(dog, FALSE);
     gDogManager->mTouchPos = dog->mPos;
     if (dog->mAction == 9) {
         func_ov006_0215f3e4(dog);
         ClearDogAction(dog);
         return;
     }
-    if (mayChangeWait != 0 && dog->mStateFrames > 0x3c) {
+    if (mayChangeWait && dog->mStateFrames > 0x3c) {
         switch (PickRandomBelow_inline(4)) {
             case 0:
                 SetDogState(dog, 0x4d9);
@@ -106,7 +106,7 @@ void UpdateAgilityDogWait(struct DogObject *dog, s32 mayChangeWait, s32 mayWande
                 return;
         }
     } else {
-        if (mayWander == 0) {
+        if (!mayWander) {
             return;
         }
         if (dog->mStateFrames <= 0x3c) {
@@ -143,29 +143,29 @@ void UpdateDogState1242(struct DogObject *dog) {
 }
 
 void UpdateDogState1243(struct DogObject *dog) {
-    s32 isPenNear;
+    BOOL isPenNear;
     s32 dogSize;
-    s32 mayWander;
-    s32 isAway;
-    s32 mayChangeWait;
+    BOOL mayWander;
+    BOOL isAway;
+    BOOL mayChangeWait;
 
-    isPenNear = 0;
+    isPenNear = FALSE;
     dogSize = GetDogBodySize(dog);
-    if (AddDogFrontVelocityBetweenFrames(dog, 0x4d, 0x60, MUL_FIXED12_ROUNDED(dogSize, 0x81)) != 0 ||
-        AddDogFrontVelocityBetweenFrames(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x81)) != 0) {
-        isPenNear = 1;
+    if (AddDogFrontVelocityBetweenFrames(dog, 0x4d, 0x60, MUL_FIXED12_ROUNDED(dogSize, 0x81)) ||
+        AddDogFrontVelocityBetweenFrames(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED(GetDogBodySize(dog), 0x81))) {
+        isPenNear = TRUE;
     }
-    mayWander = 0;
+    mayWander = FALSE;
     isAway = isPenNear == 0;
-    if (isAway != 0) {
+    if (isAway) {
         if (PickRandomBelow_inline(0xc8) == 0) {
-            mayWander = 1;
+            mayWander = TRUE;
         }
     }
-    mayChangeWait = 0;
-    if (isAway != 0) {
+    mayChangeWait = FALSE;
+    if (isAway) {
         if (PickRandomBelow_inline(0xc8) == 0) {
-            mayChangeWait = 1;
+            mayChangeWait = TRUE;
         }
     }
     UpdateAgilityDogWait(dog, mayChangeWait, mayWander);

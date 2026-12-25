@@ -6,26 +6,26 @@
 #include "code_020681f8.h"
 #include "main/code_020526c4.h"
 
-static inline s32 IsDogState642To644_inline(s32 state) {
+static inline BOOL IsDogState642To644_inline(s32 state) {
     if (state >= 0x282 && state <= 0x284) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsDogInCircleState_inline(struct DogObject *dog) {
+static inline BOOL IsDogInCircleState_inline(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
     if (IsDogState642To644_inline(state)) {
-        return 1;
+        return TRUE;
     }
     if (IsDogState601To607_inline(state)) {
         if (IsDogState642To644_inline(dog->mPrevState)) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void UpdateDogState645(struct DogObject *dog) {
@@ -34,17 +34,17 @@ void UpdateDogState645(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
+    if (TrySetDogConditionState(dog, NULL)) {
         return;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
+    if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other) {
-        if (IsDogInCircleState_inline(other) != 0) {
+    if (other != NULL) {
+        if (IsDogInCircleState_inline(other)) {
             return;
         }
     }
@@ -52,21 +52,21 @@ void UpdateDogState645(struct DogObject *dog) {
     SetDogState599(dog);
 }
 
-static inline s32 TryEndDogCircleReply_inline(struct DogObject *dog, struct DogObject *other) {
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
-        return 1;
+static inline BOOL TryEndDogCircleReply_inline(struct DogObject *dog, struct DogObject *other) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
+        return TRUE;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
-        return 1;
+    if (TrySetDogConditionState(dog, NULL)) {
+        return TRUE;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
-        return 1;
+    if (TryStartDogTargetState(dog, FALSE)) {
+        return TRUE;
     }
-    if (!other || IsDogInCircleState_inline(other) == 0) {
+    if (other == NULL || !IsDogInCircleState_inline(other)) {
         FinishDogTarget(dog);
         return SetDogState599(dog);
     }
-    return 0;
+    return FALSE;
 }
 
 void UpdateDogState646(struct DogObject *dog) {
@@ -74,7 +74,7 @@ void UpdateDogState646(struct DogObject *dog) {
     Vec3 otherPos;
 
     other = GetDogTargetDog(dog);
-    if (other) {
+    if (other != NULL) {
         GetDogPos(other, &otherPos);
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
         GetDogHeadPos(other, &dog->mLookTargetPos);
@@ -82,7 +82,7 @@ void UpdateDogState646(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryEndDogCircleReply_inline(dog, other) != 0) {
+    if (TryEndDogCircleReply_inline(dog, other)) {
         return;
     }
     if (dog->mStateFrames <= 0x78) {
@@ -98,17 +98,17 @@ void UpdateDogState647(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     UpdateDogCircleDog(dog, other, TRUE);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
+    if (TrySetDogConditionState(dog, NULL)) {
         return;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
+    if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other) {
-        if (IsDogInCircleState_inline(other) != 0) {
+    if (other != NULL) {
+        if (IsDogInCircleState_inline(other)) {
             return;
         }
     }
@@ -123,23 +123,23 @@ void UpdateDogState648(struct DogObject *dog) {
     other = GetDogTargetDog(dog);
     size = GetDogBodySize(dog);
     AddDogFrontVelocityBetweenFrames(dog, 0x10, 0x26, MUL_FIXED12_ROUNDED(size, 0x117));
-    if (other) {
+    if (other != NULL) {
         SetDogMoveTargetToPos(dog);
         GetDogHeadPos(other, &dog->mFaceTargetPos);
         UpdateDogWalkToTarget(dog, 0x300);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
+    if (TrySetDogConditionState(dog, NULL)) {
         return;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
+    if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other) {
-        if (IsDogInCircleState_inline(other) != 0) {
+    if (other != NULL) {
+        if (IsDogInCircleState_inline(other)) {
             return;
         }
     }
@@ -153,12 +153,12 @@ void UpdateDogState649(struct DogObject *dog) {
 
     other = GetDogTargetDog(dog);
     UpdateDogRandomGesture(dog, other);
-    if (other && dog->mStateFrames == 0x1e) {
+    if (other != NULL && dog->mStateFrames == 0x1e) {
         SetDogTarget(other, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(other, 0xc);
     }
     UpdateDogItemTarget(dog);
-    if (TryEndDogPairState_inline(dog, other) != 0) {
+    if (TryEndDogPairState_inline(dog, other)) {
         return;
     }
     other = GetDogTargetDog(dog);
@@ -168,7 +168,7 @@ void UpdateDogState649(struct DogObject *dog) {
         PickDogConditionState(dog);
         return;
     }
-    if (!other) {
+    if (other == NULL) {
         FinishDogTarget(dog);
         SetDogState599(dog);
         return;
@@ -186,29 +186,29 @@ void UpdateDogState649(struct DogObject *dog) {
 
 void UpdateDogState650(struct DogObject *dog) {
     struct DogObject *other;
-    s32 isDone;
+    BOOL isDone;
 
     other = GetDogTargetDog(dog);
-    if (other) {
+    if (other != NULL) {
         GetDogHeadPos(other, &dog->mMoveTargetPos);
         SetDogFaceTargetAhead(dog);
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
-        isDone = 1;
-    } else if (TrySetDogConditionState(dog, NULL) != 0) {
-        isDone = 1;
-    } else if (TryStartDogTargetState(dog, FALSE) != 0) {
-        isDone = 1;
-    } else if (other) {
-        isDone = 0;
+    if (TryStartDogAction(dog, 0, TRUE)) {
+        isDone = TRUE;
+    } else if (TrySetDogConditionState(dog, NULL)) {
+        isDone = TRUE;
+    } else if (TryStartDogTargetState(dog, FALSE)) {
+        isDone = TRUE;
+    } else if (other != NULL) {
+        isDone = FALSE;
     } else {
         SetDogState599(dog);
         FinishDogTarget(dog);
-        isDone = 1;
+        isDone = TRUE;
     }
-    if (isDone != 0) {
+    if (isDone) {
         return;
     }
     PickDogState650Next(dog);
@@ -217,28 +217,28 @@ void UpdateDogState650(struct DogObject *dog) {
 void UpdateDogState651(struct DogObject *dog) {
     struct DogObject *other;
     s32 otherState;
-    s32 isInState649Or650;
+    BOOL isInState649Or650;
 
     other = GetDogTargetDog(dog);
     UpdateDogLookAroundDog(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
+    if (TrySetDogConditionState(dog, NULL)) {
         return;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
+    if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other) {
+    if (other != NULL) {
         otherState = other->mState;
         if (otherState >= 0x289 && otherState <= 0x28a) {
-            isInState649Or650 = 1;
+            isInState649Or650 = TRUE;
         } else {
-            isInState649Or650 = 0;
+            isInState649Or650 = FALSE;
         }
-        if (isInState649Or650 != 0) {
+        if (isInState649Or650) {
             return;
         }
     }
@@ -249,11 +249,11 @@ void UpdateDogState651(struct DogObject *dog) {
 void UpdateDogState652(struct DogObject *dog) {
     struct DogObject *other;
     s32 otherState;
-    s32 isInState649Or650;
+    BOOL isInState649Or650;
     Vec3 otherPos;
 
     other = GetDogTargetDog(dog);
-    if (other) {
+    if (other != NULL) {
         GetDogPos(other, &otherPos);
         VEC_Subtract(&dog->mPos, &otherPos, &dog->mMoveTargetPos);
         GetDogHeadPos(other, &dog->mLookTargetPos);
@@ -261,23 +261,23 @@ void UpdateDogState652(struct DogObject *dog) {
         UpdateDogWalkToTarget(dog, 0x302);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
+    if (TrySetDogConditionState(dog, NULL)) {
         return;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
+    if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other) {
+    if (other != NULL) {
         otherState = other->mState;
         if (otherState >= 0x289 && otherState <= 0x28a) {
-            isInState649Or650 = 1;
+            isInState649Or650 = TRUE;
         } else {
-            isInState649Or650 = 0;
+            isInState649Or650 = FALSE;
         }
-        if (isInState649Or650 != 0) {
+        if (isInState649Or650) {
             return;
         }
     }
@@ -288,28 +288,28 @@ void UpdateDogState652(struct DogObject *dog) {
 void UpdateDogState653(struct DogObject *dog) {
     struct DogObject *other;
     s32 otherState;
-    s32 isInState649Or650;
+    BOOL isInState649Or650;
 
     other = GetDogTargetDog(dog);
     UpdateDogRandomGesture(dog, other);
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
+    if (TrySetDogConditionState(dog, NULL)) {
         return;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
+    if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (other) {
+    if (other != NULL) {
         otherState = other->mState;
         if (otherState >= 0x289 && otherState <= 0x28a) {
-            isInState649Or650 = 1;
+            isInState649Or650 = TRUE;
         } else {
-            isInState649Or650 = 0;
+            isInState649Or650 = FALSE;
         }
-        if (isInState649Or650 != 0) {
+        if (isInState649Or650) {
             return;
         }
     }

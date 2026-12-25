@@ -116,12 +116,12 @@ s32 RunCompeKind5Screen(void) {
     running = TRUE;
     InitCompeKind5Screen();
     StartFadeToClear(0x1e);
-    while (running != 0) {
+    while (running) {
         PrepareDisplayFrame();
         ResetOamBuffer_inline(gCompeKind5Screen->mMainOam);
         ResetOamBuffer_inline(gCompeKind5Screen->mSubOam);
         UpdateConsole();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

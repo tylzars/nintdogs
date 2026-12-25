@@ -4,7 +4,7 @@
 
 struct DogObject;
 
-BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState);
+BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, BOOL setState);
 void UpdateDogState523(struct DogObject *dog);
 void UpdateDogState524(struct DogObject *dog);
 void UpdateDogState525And526(struct DogObject *dog);

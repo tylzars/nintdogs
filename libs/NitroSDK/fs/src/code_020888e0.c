@@ -10,24 +10,24 @@ void OS_Terminate(void);
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info);
 extern OverlayDigest gOverlayDigests[];
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
-u32 FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size);
+BOOL FSi_CompareDigest(const OverlayDigest *expected, const u8 *data, u32 size);
 void MIi_UncompressBackward(u8 *a);
 
 void FS_StartOverlay(FSOverlayInfo *info) {
     s32 binarySize;
-    u32 isValid;
+    BOOL isValid;
     void (**initFunc)(void);
     void (**initEnd)(void);
 
     binarySize = FSi_GetOverlayBinarySize(info);
     if (SYSTEM_WORK_PTR->mWmBootBuf.mBootType == 2) {
-        isValid = 0;
+        isValid = FALSE;
         if (info->mCompressedSizeAndFlags.bytes[3] & 2) {
             if (info->mId < (&SDK_OVERLAY_DIGEST_END - gOverlayDigests)) {
                 isValid = FSi_CompareDigest(&gOverlayDigests[info->mId], info->mRamAddress, binarySize);
             }
         }
-        if (isValid == 0) {
+        if (!isValid) {
             MI_CpuFill8(info->mRamAddress, 0, binarySize);
             OS_Terminate();
             return;
@@ -40,7 +40,7 @@ void FS_StartOverlay(FSOverlayInfo *info) {
     initFunc = info->mSinitInit;
     initEnd = info->mSinitInitEnd;
     for (; initFunc < initEnd; initFunc++) {
-        if (*initFunc != 0) {
+        if (*initFunc != NULL) {
             (*initFunc)();
         }
     }

@@ -44,7 +44,7 @@ void UpdateOpeningCamera(struct CameraPath *path, struct FieldCamera *fieldCamer
 
 void PrintOpeningCameraDebug(struct CameraPath *path, s32 line) {
     PrintCameraPathDebug(path, PrintCameraViewDebug(&path->mView, line));
-    if (!path->mData) {
+    if (path->mData == NULL) {
         return;
     }
     IsCameraPathAtEnd(path);
@@ -68,12 +68,12 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
     modeState = &camera->mUnk_60B;
     GetFieldControl(0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    if (IsAnyItemAwaitOrDrag() != 0) {
+    if (IsAnyItemAwaitOrDrag()) {
         modeState->mNextState = DOG_CAMERA_MODE3_ITEM;
         camera->mIsHeld = FALSE;
     } else if (camera->mIsHeld == TRUE) {
         modeState->mNextState = DOG_CAMERA_MODE3_HOLD;
-    } else if (IsAnyItemInUse() != 0) {
+    } else if (IsAnyItemInUse()) {
         modeState->mNextState = DOG_CAMERA_MODE3_ITEM;
     } else {
         modeState->mNextState = DOG_CAMERA_MODE3_DOGS;
@@ -108,26 +108,26 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
     }
 }
 
-static inline s32 IsItemState3To1_inline(const struct ItemObject *item) {
+static inline BOOL IsItemState3To1_inline(const struct ItemObject *item) {
     if (item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsOtherItemViewChange_inline(const struct ItemObject *item) {
+static inline BOOL IsOtherItemViewChange_inline(const struct ItemObject *item) {
     if ((item->mStatus.mPrevUpdateState == 3 || item->mStatus.mPrevUpdateState == 6 ||
          item->mStatus.mPrevUpdateState == 8) &&
         item->mStatus.mState == 4) {
-        return 1;
+        return TRUE;
     }
     if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 7) {
-        return 1;
+        return TRUE;
     }
     if (item->mStatus.mPrevUpdateState == 5 && item->mStatus.mState == 1) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, s32 restState) {

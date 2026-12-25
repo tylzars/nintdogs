@@ -36,7 +36,7 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
     void *dog;
     struct PointChain *testChain;
     void *control;
-    s32 isTouched;
+    BOOL isTouched;
     u8 gripPos[12];
     Vec3 point1;
     Vec3 point2;
@@ -58,8 +58,8 @@ void UpdateStringToyDogHeld(struct ItemObject *item) {
     control = GetFieldControl(item->mStatus.mControlIndex);
     GetChainPointPos(testChain, 1, &point1);
     GetChainPointPos(testChain, 2, &point2);
-    isTouched = IsTouchPressedNear(control, &point1, 0xe66) != 0 ? 1 : IsTouchPressedNear(control, &point2, 0xe66) != 0;
-    if (isTouched != 0) {
+    isTouched = IsTouchPressedNear(control, &point1, 0xe66) ? TRUE : IsTouchPressedNear(control, &point2, 0xe66) != 0;
+    if (isTouched) {
         RequestStringToyPenGrab(item, 0x2ccc);
         return;
     }
@@ -127,7 +127,7 @@ void UpdateStringToyShared(struct ItemObject *item) {
         return;
     }
     if (GetDogKeepsGripBit(dog) != 0) {
-        if (RequestItemDogCatch(item, item->mStatus.mHolderIndex) == 0) {
+        if (!RequestItemDogCatch(item, item->mStatus.mHolderIndex)) {
             return;
         }
         RequestDogEvent(dog, 0x27);
@@ -135,7 +135,7 @@ void UpdateStringToyShared(struct ItemObject *item) {
         return;
     }
     if (GetDogKeepsGripBit(otherDog) != 0) {
-        if (RequestItemDogCatch(item, item->mStatus.mSecondHolderIndex) == 0) {
+        if (!RequestItemDogCatch(item, item->mStatus.mSecondHolderIndex)) {
             return;
         }
         RequestDogEvent(dog, 0x28);
@@ -156,7 +156,7 @@ void UpdateStringToyItem(struct ItemObject *item) {
     struct PointChain *chain;
     struct PointChain *testChain;
     void *control;
-    s32 isTouched;
+    BOOL isTouched;
     s32 dragGrabResult;
     s32 holdGrabResult;
     u8 aheadPos[12];
@@ -189,8 +189,8 @@ void UpdateStringToyItem(struct ItemObject *item) {
             GetChainPointPos(testChain, 1, &point1);
             GetChainPointPos(testChain, 2, point2);
             isTouched =
-                IsTouchPressedNear(control, &point1, 0xe66) != 0 ? 1 : IsTouchPressedNear(control, point2, 0xe66) != 0;
-            if (isTouched == 0) {
+                IsTouchPressedNear(control, &point1, 0xe66) ? TRUE : IsTouchPressedNear(control, point2, 0xe66) != 0;
+            if (!isTouched) {
                 return;
             }
             RequestItemDrag(item);
@@ -256,14 +256,14 @@ void PlaceStringToyItem(struct ItemObject *item) {
     struct ItemObject *shadow;
     struct ItemObject *hiddenShadow;
 
-    if (item) {
+    if (item != NULL) {
         item->mModelObject.mPos.x = 0;
         item->mModelObject.mPos.y = 0;
         item->mModelObject.mPos.z = 0;
         MTX_Identity43_(&item->mModelObject.mModelMtx);
     }
     shadow = item->mShadow;
-    if (!shadow) {
+    if (shadow == NULL) {
         return;
     }
     shadow->mModelObject.mModelFlags |= 1;

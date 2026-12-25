@@ -101,7 +101,7 @@ static inline struct ParticleEmitter *CreateBathEmitter(s32 resourceId, Vec3 *po
     struct EffectSystem *effects;
 
     effects = gEffects;
-    return SPLManager_CreateEmitter(effects ? effects->mManager : 0, resourceId, pos);
+    return SPLManager_CreateEmitter(effects != NULL ? effects->mManager : NULL, resourceId, pos);
 }
 
 void CreateBathEmitters(s32 dogIndex) {
@@ -242,25 +242,25 @@ s32 GetBathEmitterColor(s32 ratio) {
     return 0x7fff;
 }
 
-void SetBathEmitter55Emitting(s32 emitting) {
+void SetBathEmitter55Emitting(BOOL emitting) {
     struct ParticleEmitter *emitter;
 
     emitter = gBathEmitters->mEmitter55;
-    if (!emitter) {
+    if (emitter == NULL) {
         return;
     }
     emitter->mEmissionStopped = emitting == 0;
 }
 
-void SetBathEmitters56And57Emitting(s32 emitting) {
+void SetBathEmitters56And57Emitting(BOOL emitting) {
     struct ParticleEmitter *emitter;
 
     emitter = gBathEmitters->mEmitter56;
-    if (emitter) {
+    if (emitter != NULL) {
         emitter->mEmissionStopped = emitting == 0;
     }
     emitter = gBathEmitters->mEmitter57;
-    if (!emitter) {
+    if (emitter == NULL) {
         return;
     }
     emitter->mEmissionStopped = emitting == 0;

@@ -184,7 +184,7 @@ void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward
     Vec3 toDogMin;
     Vec3 toDogMax;
 
-    if (item) {
+    if (item != NULL) {
         itemRadius = item->mRadius + 0x1000;
         AddScaledVec3(-itemRadius, side, &item->mMotion.mPos, minPoint);
         AddScaledVec3(itemRadius, side, &item->mMotion.mPos, maxPoint);
@@ -207,7 +207,7 @@ void FindViewEdgePoints(Vec3 *minPoint, Vec3 *maxPoint, Vec3 *eye, Vec3 *forward
     }
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
-        if (dog != 0 && GetDogCameraSkipBit(dog) == 0) {
+        if (dog != NULL && GetDogCameraSkipBit(dog) == 0) {
             GetDogCameraTarget(dog, &dogPos);
             GetDogVelocity(dog, &velocity);
             radius = GetDogViewMargin(dogIndex) + 0x1000;
@@ -280,7 +280,7 @@ void ComputeDogsAndItemView(struct CameraView *view, Vec3 *orbit, s32 aspect, st
     if (dogCount == 0) {
         return;
     }
-    if (item != 0) {
+    if (item != NULL) {
         VEC_Add(&item->mMotion.mPos, &center, &center);
         center.x = MUL_FIXED12_ROUNDED(center.x, 0x800);
         center.y = MUL_FIXED12_ROUNDED(center.y, 0x800);
@@ -329,7 +329,7 @@ void ComputeDogsAndItemView(struct CameraView *view, Vec3 *orbit, s32 aspect, st
     }
     angle = ComputeAtanIdx(tangent);
     view->mFov = ((s64) angle * 0x1680000 + 0x80000) >> 20;
-    if (dogCount == 1 && item == 0) {
+    if (dogCount == 1 && item == NULL) {
         view->mFov = gCameraOneDogFov;
     } else {
         maxFov = gDogsAndItemViewMaxFov;

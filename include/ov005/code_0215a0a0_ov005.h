@@ -13,7 +13,7 @@ void UpdateDogState1092To1094(struct DogObject *dog, Vec3 *point, s32 radiusScal
 void UpdateDogState1092(struct DogObject *dog);
 void UpdateDogState1093(struct DogObject *dog);
 void UpdateDogState1094(struct DogObject *dog);
-BOOL UpdateDogState1095To1101(struct DogObject *dog, s32 isDone);
+BOOL UpdateDogState1095To1101(struct DogObject *dog, BOOL isDone);
 void UpdateDogState1095(struct DogObject *dog);
 void UpdateDogState1096(struct DogObject *dog);
 void UpdateDogState1097(struct DogObject *dog);

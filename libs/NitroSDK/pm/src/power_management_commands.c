@@ -1,3 +1,4 @@
+#include "types.h"
 #include "power_management_commands.h"
 
 // Puts info last in *listp.
@@ -5,17 +6,17 @@ void PMi_AppendList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     PMSleepCallbackInfo *last;
     PMSleepCallbackInfo *next;
 
-    if (listp == 0) {
+    if (listp == NULL) {
         return;
     }
     last = *listp;
-    if (last == 0) {
-        info->mNext = 0;
+    if (last == NULL) {
+        info->mNext = NULL;
         *listp = info;
         return;
     }
     next = last->mNext;
-    while (next != 0) {
+    while (next != NULL) {
         last = next;
         next = next->mNext;
     }
@@ -28,12 +29,12 @@ void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     PMSleepCallbackInfo *current;
     PMSleepCallbackInfo *previous;
 
-    if (listp == 0) {
+    if (listp == NULL) {
         return;
     }
     current = *listp;
     previous = current;
-    while (current != 0) {
+    while (current != NULL) {
         if (current == info) {
             if (current == previous) {
                 *listp = current->mNext;
@@ -49,7 +50,7 @@ void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
 
 // Calls PMSleepCallbackInfo.mCallback with mArg for each entry of the list.
 void PMi_ExecuteList(PMSleepCallbackInfo *list) {
-    for (; list != 0; list = list->mNext) {
+    for (; list != NULL; list = list->mNext) {
         list->mCallback(list->mArg);
     }
 }

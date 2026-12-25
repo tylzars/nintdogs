@@ -13,7 +13,7 @@ BOOL PickDogState632To633Next(struct DogObject *dog) {
         FinishDogTarget(dog);
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         FinishDogTarget(dog);
         return SetDogState599(dog);
     }
@@ -38,11 +38,11 @@ BOOL PickDogState634Next(struct DogObject *dog) {
         FinishDogTarget(dog);
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         FinishDogTarget(dog);
         return SetDogState599(dog);
     }
-    if (IsDogAnimAtEnd(target) != 0) {
+    if (IsDogAnimAtEnd(target)) {
         reaction = PickDogPairReaction(dog, target);
         switch (reaction) {
             case 1:
@@ -76,7 +76,7 @@ BOOL SetDogEvent9State(struct DogObject *dog) {
     if ((GetDogPairActionMask() & 2) == 0) {
         return PickDogConditionState(dog);
     }
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     SetDogState(dog, 0x282);
@@ -90,13 +90,13 @@ BOOL PickDogEvent10State(struct DogObject *dog) {
     s32 secondReaction;
 
     target = GetDogTargetDog(dog);
-    if (!target) {
+    if (target == NULL) {
         return FALSE;
     }
     if (GetDogAnimSubPose(dog) >= 0xd) {
         return FALSE;
     }
-    if (IsDogKindReplaced(dog) != 0) {
+    if (IsDogKindReplaced(dog)) {
         SetDogState(dog, 0x286);
         return TRUE;
     }
@@ -107,7 +107,7 @@ BOOL PickDogEvent10State(struct DogObject *dog) {
             return TRUE;
         case 1:
             targetIndex = GetDogIndex(target);
-            if (IsDogChasing_inline(dog, targetIndex) != 0) {
+            if (IsDogChasing_inline(dog, targetIndex)) {
                 SetDogState(dog, 0x285);
                 return TRUE;
             }

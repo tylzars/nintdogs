@@ -3,28 +3,28 @@
 #include "power_request_lock_and_callback.h"
 #include "code_02002cb8.h"
 
-BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
+BOOL PMi_SetLCDPower(u32 sw, u32 led, BOOL skip, BOOL isSync);
 void PMi_SendPxiData(u32 data);
 BOOL PMi_Lock(void);
 
-s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData) {
-    if (PMi_Lock() == 0) {
-        return 1;
+BOOL PMi_SendSleepStart(u32 trigger, u16 keyIntrData) {
+    if (!PMi_Lock()) {
+        return TRUE;
     }
-    PMi_SyncFlag = 0;
+    PMi_SyncFlag = FALSE;
     PMi_SendPxiData(0x03006000);
-    while (PMi_SyncFlag == 0) {
+    while (!PMi_SyncFlag) {
     }
-    PMi_SyncFlag = 0;
-    PMi_SleepEndFlag = 0;
-    PMi_SetLCDPower(0, 2, 0, 0);
+    PMi_SyncFlag = FALSE;
+    PMi_SleepEndFlag = FALSE;
+    PMi_SetLCDPower(0, 2, FALSE, FALSE);
     PMi_SendPxiData((trigger & 0xff) | 0x02006100);
     PMi_SendPxiData((keyIntrData & 0xffff) | 0x01010000);
-    return 0;
+    return FALSE;
 }
 
 u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg) {
-    if (PMi_Lock() == 0) {
+    if (!PMi_Lock()) {
         return 1;
     }
     PMi_Work.mCallback = callback;
@@ -35,7 +35,7 @@ u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg) {
 }
 
 u32 PMi_ReadRegisterAsync(u32 registerAddr, u16 *buffer, PMCallback callback, void *arg) {
-    if (PMi_Lock() == 0) {
+    if (!PMi_Lock()) {
         return 1;
     }
     PMi_RegisterBuffer[registerAddr].mFlag = 0;

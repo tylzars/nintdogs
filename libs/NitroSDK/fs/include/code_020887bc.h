@@ -3,4 +3,4 @@
 #include "overlay_load_start_and_unload.h"
 
 void FS_EndOverlay(FSOverlayInfo *info);
-u32 FS_UnloadOverlayImage(FSOverlayInfo *info);
+BOOL FS_UnloadOverlayImage(FSOverlayInfo *info);

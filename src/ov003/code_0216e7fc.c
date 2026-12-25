@@ -6,7 +6,7 @@
 void UpdateDogState304(struct DogObject *dog) {
     u32 entryId;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0x64) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -20,7 +20,7 @@ void UpdateDogState304(struct DogObject *dog) {
 void UpdateDogState305(struct DogObject *dog) {
     u32 entryId;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0x64) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -34,7 +34,7 @@ void UpdateDogState305(struct DogObject *dog) {
 void UpdateDogState306(struct DogObject *dog) {
     u32 entryId;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0x64) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -48,7 +48,7 @@ void UpdateDogState306(struct DogObject *dog) {
 void UpdateDogState307(struct DogObject *dog) {
     u32 entryId;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0x64) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0x64)) {
         return;
     }
     entryId = dog->mLessonTrickId;
@@ -62,12 +62,12 @@ void UpdateDogState307(struct DogObject *dog) {
 void UpdateDogState308(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1ee, 0x1ef, 0x1fa, 0x1fb, 0xa)) {
         return;
     }
     SetDogState(dog, 0xec);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -76,12 +76,12 @@ void UpdateDogState308(struct DogObject *dog) {
 void UpdateDogState309(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
         return;
     }
     SetDogState(dog, 0xed);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -90,12 +90,12 @@ void UpdateDogState309(struct DogObject *dog) {
 void UpdateDogState310(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
         return;
     }
     SetDogState(dog, 0xee);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -104,12 +104,12 @@ void UpdateDogState310(struct DogObject *dog) {
 void UpdateDogState311(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f0, 0x1f1, 0x1fc, 0x1fd, 0xa)) {
         return;
     }
     SetDogState(dog, 0xef);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -118,12 +118,12 @@ void UpdateDogState311(struct DogObject *dog) {
 void UpdateDogState312(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 1, 0x49, 0x4a, 0x4b, 0x4c, 0xa)) {
         return;
     }
     SetDogState(dog, 0xf0);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -132,12 +132,12 @@ void UpdateDogState312(struct DogObject *dog) {
 void UpdateDogState313(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f2, 0x1f3, 0x1fe, 0x1ff, 0xa)) {
         return;
     }
     SetDogState(dog, 0xf1);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -146,12 +146,12 @@ void UpdateDogState313(struct DogObject *dog) {
 void UpdateDogState314(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f4, 0x1f5, 0x200, 0x201, 0xa)) {
         return;
     }
     SetDogState(dog, 0xf2);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -160,12 +160,12 @@ void UpdateDogState314(struct DogObject *dog) {
 void UpdateDogState315(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f6, 0x1f7, 0x202, 0x203, 0xa)) {
         return;
     }
     SetDogState(dog, 0xf3);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);
@@ -174,12 +174,12 @@ void UpdateDogState315(struct DogObject *dog) {
 void UpdateDogState316(struct DogObject *dog) {
     struct Trick *record;
 
-    if (UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0xa) == 0) {
+    if (!UpdateDogPoseAnim(dog, 0, 0x1f8, 0x1f9, 0x204, 0x205, 0xa)) {
         return;
     }
     SetDogState(dog, 0xf4);
     record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
-    if (!record) {
+    if (record == NULL) {
         return;
     }
     SetDogAction(dog, (s16) (record->mId + 0xc), record->mVariantVotes[0]);

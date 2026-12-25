@@ -11,9 +11,9 @@ void MI_CpuFill8(void *dstp, u32 data, u32 size);
 void IC_InvalidateRange(void *startAddr, u32 nBytes);
 BOOL FS_CloseFile(FSFile *file);
 void InitFile(FSFile *file);
-u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
+BOOL OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
 s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
-u32 OpenFileFast(FSFile *file, FSFileID fileId);
+BOOL OpenFileFast(FSFile *file, FSFileID fileId);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {
@@ -45,8 +45,8 @@ void FS_GetOverlayFileID(FSFileID *fileID, FSOverlayInfo *info) {
     *fileID = id;
 }
 
-u32 LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
-                        u32 ovt7Offset, u32 ovt7Length) {
+BOOL LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive *arc, u32 ovt9Offset, u32 ovt9Length,
+                         u32 ovt7Offset, u32 ovt7Length) {
     FSFile file;
     FSFileID id;
     u32 off;
@@ -62,29 +62,29 @@ u32 LoadOverlayInfoCore(FSOverlayInfo *info, u32 selector, u32 index, FSArchive 
     }
     off = index << 5;
     if (off >= v1) {
-        return 0;
+        return FALSE;
     }
     InitFile(&file);
-    if (OpenFileDirect(&file, arc, v0 + off, v0 + v1, -1) == 0) {
-        return 0;
+    if (!OpenFileDirect(&file, arc, v0 + off, v0 + v1, -1)) {
+        return FALSE;
     }
     if (FS_ReadFile(&file, info, 0x20) != 0x20) {
         FS_CloseFile(&file);
-        return 0;
+        return FALSE;
     }
     FS_CloseFile(&file);
     info->mTarget = selector;
     FS_GetOverlayFileID(&id, info);
-    if (OpenFileFast(&file, id) == 0) {
-        return 0;
+    if (!OpenFileFast(&file, id)) {
+        return FALSE;
     }
     info->mFileOffset = file.mProp.w.mUnk_04;
     info->mFileLength = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
     FS_CloseFile(&file);
-    return 1;
+    return TRUE;
 }
 
-u32 LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
+BOOL LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     FSFile file;
     FSFileID id;
     OverlayTableImage *table;
@@ -98,41 +98,41 @@ u32 LoadOverlayInfo(FSOverlayInfo *info, u32 selector, u32 index) {
     }
     if (table->mData != 0) {
         if ((index << 5) >= table->mSize) {
-            return 0;
+            return FALSE;
         }
         MI_CpuCopy8((u8 *) table->mData + (index << 5), info, 0x20);
         info->mTarget = selector;
         InitFile(&file);
         FS_GetOverlayFileID(&id, info);
-        if (OpenFileFast(&file, id) == 0) {
-            return 0;
+        if (!OpenFileFast(&file, id)) {
+            return FALSE;
         }
         info->mFileOffset = file.mProp.w.mUnk_04;
         info->mFileLength = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
         FS_CloseFile(&file);
-        return 1;
+        return TRUE;
     } else {
         return LoadOverlayInfoCore(info, selector, index, &fsi_arc_rom, ovt9Region->mOffset, ovt9Region->mLength,
                                    ovt7Region->mOffset, ovt7Region->mLength);
     }
 }
 
-u32 LoadOverlayImage(FSOverlayInfo *info) {
+BOOL LoadOverlayImage(FSOverlayInfo *info) {
     FSFileID fileId;
     FSFile file;
     s32 binarySize;
 
     InitFile(&file);
     FS_GetOverlayFileID(&fileId, info);
-    if (OpenFileFast(&file, fileId) == 0) {
-        return 0;
+    if (!OpenFileFast(&file, fileId)) {
+        return FALSE;
     }
     binarySize = FSi_GetOverlayBinarySize(info);
     FS_ClearOverlayImage(info);
     if (binarySize != FS_ReadFile(&file, info->mRamAddress, binarySize)) {
         FS_CloseFile(&file);
-        return 0;
+        return FALSE;
     }
     FS_CloseFile(&file);
-    return 1;
+    return TRUE;
 }

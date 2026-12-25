@@ -37,7 +37,7 @@ void InitLoadedItems(s16 unused) {
     struct ModelLoader *initLoader;
     s32 shadowlessIndex;
     void (*init)();
-    s32 hasShadow;
+    BOOL hasShadow;
     s16 j;
     s32 objectCount;
     struct ItemObject *newItem;
@@ -117,15 +117,15 @@ void InitLoadedItems(s16 unused) {
                                     InitTdogItem,
                                     InitAlienItem,
                                     InitTDollItem,
-                                    0,
-                                    0,
-                                    0,
-                                    0,
-                                    0,
+                                    NULL,
+                                    NULL,
+                                    NULL,
+                                    NULL,
+                                    NULL,
                                     InitBiscuitItem,
                                     InitJerkyItem,
-                                    0,
-                                    0,
+                                    NULL,
+                                    NULL,
                                     InitBrushBItem,
                                     InitBrushAItem,
                                     InitCarAItem,
@@ -133,14 +133,14 @@ void InitLoadedItems(s16 unused) {
                                     InitCarCItem,
                                     InitHeliAItem,
                                     InitHeliBItem,
-                                    0,
+                                    NULL,
                                     InitMBoxAItem,
                                     InitMBoxBItem,
                                     InitMBoxItem48,
                                     InitMBoxEItem,
                                     InitMBoxCItem,
                                     InitWindUpToyItem,
-                                    0,
+                                    NULL,
                                     InitToyBirdItem,
                                     InitRopeItem,
                                     InitPianoItem,
@@ -165,12 +165,12 @@ void InitLoadedItems(s16 unused) {
                                     InitRecordItem62,
                                     InitRecordItem63,
                                     InitRecordItem64,
-                                    0,
-                                    0,
-                                    0,
-                                    0,
-                                    0,
-                                    0,
+                                    NULL,
+                                    NULL,
+                                    NULL,
+                                    NULL,
+                                    NULL,
+                                    NULL,
                                     InitTrophyGDItem,
                                     InitTrophySVItem,
                                     InitTrophyBRItem,
@@ -208,13 +208,13 @@ void InitLoadedItems(s16 unused) {
         case 0x13:
         case 0x14:
         case 0x15:
-            hasShadow = 0;
+            hasShadow = FALSE;
             break;
         default:
-            hasShadow = 1;
+            hasShadow = TRUE;
             break;
     }
-    if (hasShadow != 0) {
+    if (hasShadow) {
         InitShadowedItems(initLoader, init);
         return;
     }

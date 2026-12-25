@@ -13,7 +13,7 @@ s32 PlaceFieldItem(s32 a0, s32 kind, s32 state) {
 
     index = FindItemToPlace(kind);
     item = GetItemOrNull_inline2(index);
-    if (!item) {
+    if (item == NULL) {
         return -1;
     }
     item->mStatus.mControlIndex = a0;
@@ -31,12 +31,12 @@ void PrintItemDebug(void) {
     firstLine = 1;
     line = firstLine + 6;
     for (i = 0; i < gItemManager->mItemCount; i++) {
-        if (GetItemOrNull_inline2(i)) {
+        if (GetItemOrNull_inline2(i) != NULL) {
             line++;
         }
     }
     item = GetItemOrNull_inline2(0);
-    if (item) {
+    if (item != NULL) {
         CallItemDebugCallback(item, (u8) (line + 1));
     }
 }

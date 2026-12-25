@@ -1,7 +1,7 @@
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
 
-static inline s32 IsNearHeldStateLine(struct DogObject *dog, Vec3 *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
+static inline BOOL IsNearHeldStateLine(struct DogObject *dog, Vec3 *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
     s32 sizeA;
     s32 sizeB;
 
@@ -15,7 +15,7 @@ BOOL SetDogStateByHeldItem(struct DogObject *dog, s32 stateSet) {
     Vec3 itemPos;
     Vec3 linePoint;
 
-    if (GetHeldStateItemLine(&itemPos, &linePoint) != 0) {
+    if (GetHeldStateItemLine(&itemPos, &linePoint)) {
         if (stateSet == 1) {
             if (IsNearHeldStateLine(dog, &dog->mTouchPoints[0], &itemPos, &linePoint, 0x4ce)) {
                 SetDogState(dog, 0x468);

@@ -22,7 +22,7 @@ struct Leads *CreateLeads(NNSFndHeapHandle heap) {
     struct Leads *newLeads;
 
     leads = gLeads;
-    if (leads) {
+    if (leads != NULL) {
         return leads;
     }
     newLeads = HeapAlloc(heap, 0x48);
@@ -137,13 +137,13 @@ BOOL IsFirstLeadHeld(void) {
     struct LeadObject *lead;
 
     leads = gLeads;
-    if (leads && (lead = leads->mFirstLead)) {
+    if (leads != NULL && (lead = leads->mFirstLead) != NULL) {
         return IsLeadHeld(lead);
     }
     return FALSE;
 }
 
-BOOL SetLeadTouchEnabled(s32 isEnabled) {
+BOOL SetLeadTouchEnabled(BOOL isEnabled) {
     gLeads->mTouchEnabled = isEnabled;
     return isEnabled;
 }
@@ -153,7 +153,7 @@ BOOL IsLeadTouchEnabled(void) {
 }
 
 struct DogObject *GetLeadDogObject(s32 dogIndex) {
-    if (!gDogManager) {
+    if (gDogManager == NULL) {
         return NULL;
     }
     return GetDogObject(dogIndex);
@@ -181,7 +181,7 @@ void UpdateCollar(struct CollarObject *collar) {
     Vec3 posAndAxes[4];
 
     dog = GetLeadDogObject((s16) collar->mDogIndex);
-    if (dog && GetDogCollarId(dog) == -1) {
+    if (dog != NULL && GetDogCollarId(dog) == -1) {
         accessory = gDogAccessories;
         jointIndex = accessory->mJointIndex;
         breed = GetDogBreed(dog);

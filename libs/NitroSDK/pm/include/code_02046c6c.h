@@ -17,7 +17,7 @@ void UpdateDogState713(struct DogObject *dog);
 void UpdateDogState714(struct DogObject *dog);
 void UpdateDogState715(struct DogObject *dog);
 void UpdateDogState716(struct DogObject *dog);
-BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt);
+BOOL UpdateDogState717To727(struct DogObject *dog, BOOL canInterrupt);
 void UpdateDogState717(struct DogObject *dog);
 void UpdateDogState718(struct DogObject *dog);
 void UpdateDogState719(struct DogObject *dog);

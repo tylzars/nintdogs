@@ -4,7 +4,7 @@
 
 struct DogHotelMenu {
     /* 0 */ s32 mChoice;
-    /* 4 */ s32 mGreetingShown;
+    /* 4 */ BOOL mGreetingShown;
 };
 
 struct DogHotelTopScene {

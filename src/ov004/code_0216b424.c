@@ -58,7 +58,7 @@ void EnterDogState1164(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    if (IsTakeWalkActive() != 0) {
+    if (IsTakeWalkActive()) {
         dog->mMoveTargetPos.x = 0;
         dog->mMoveTargetPos.y = 0;
         dog->mMoveTargetPos.z = GetDogBodySize(dog) * -3;

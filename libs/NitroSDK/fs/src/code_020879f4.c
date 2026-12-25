@@ -14,7 +14,7 @@ BOOL FSi_ExecuteSyncCommand(FSFile *file) {
 
     FSi_ReleaseCommand(file, TranslateCommand(file, file->mCommand));
     next = NextCommand(file->mArc);
-    if (next != 0) {
+    if (next != NULL) {
         FSi_ExecuteAsyncCommand(next);
     }
     return file->mError == ARCHIVE_COMMAND_RESULT_SUCCESS;

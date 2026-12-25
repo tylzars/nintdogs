@@ -87,7 +87,7 @@ void UpdateItemCamera(struct ItemCamera *itemCamera, struct FieldCamera *fieldCa
         case 0:
             ComputeMapToolView(&itemCamera->mView, 0, 0xa000);
             ApplyCameraView(&itemCamera->mView, fieldCamera);
-            if (!item) {
+            if (item == NULL) {
                 return;
             }
             itemCamera->mState = 1;

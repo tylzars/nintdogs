@@ -9,7 +9,7 @@ void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
 
-u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
+BOOL SeekFile(FSFile *file, s32 offset, s32 mode) {
     switch (mode) {
         case 0:
             offset += file->mProp.p.mStartPos;
@@ -21,7 +21,7 @@ u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
             offset += file->mProp.p.mEndPos;
             break;
         default:
-            return 0;
+            return FALSE;
     }
     if (offset < file->mProp.p.mStartPos) {
         offset = file->mProp.p.mStartPos;
@@ -30,7 +30,7 @@ u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
         offset = file->mProp.p.mEndPos;
     }
     file->mPosition = offset;
-    return 1;
+    return TRUE;
 }
 
 // Packs a name of at most three characters into a word, one byte each, upper case folded to lower; a longer name gives
@@ -76,7 +76,7 @@ FSArchive *FS_FindArchive(const char *name, s32 nameLen) {
     packedName = FSi_GetPackedName((const u8 *) name, nameLen);
     enabled = OS_DisableInterrupts();
     arc = arc_list;
-    while (arc != 0 && arc->mName != packedName) {
+    while (arc != NULL && arc->mName != packedName) {
         arc = arc->mNext;
     }
     OS_RestoreInterrupts(enabled);

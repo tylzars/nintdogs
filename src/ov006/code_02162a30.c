@@ -54,11 +54,11 @@ struct AgiMap *SetAgiMapVisible(s32 isVisible) {
 
     map = gAgiMap;
     if (!map->mVisible) {
-        if (isVisible != 0) {
+        if (isVisible) {
             map->mGraphicsEnabled = TRUE;
             func_ov006_02162b8c();
         }
-    } else if (isVisible == 0) {
+    } else if (!isVisible) {
         map->mGraphicsEnabled = FALSE;
     }
     mapReload = gAgiMap;

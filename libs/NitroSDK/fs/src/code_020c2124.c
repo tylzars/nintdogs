@@ -26,8 +26,8 @@ void UpdateItemBoxState(struct ItemObject *item) {
         case 1:
             dog = GetDogObject(gWalkRun->mDogIndex);
             item->mMotion.mPos.x -= GetRoadScrollPerFrame();
-            if (dog != NULL && IsDogInCatchWindow(dog) != 0 &&
-                PushOutOfDogFront(dog, &item->mMotion.mPos, 0x5ec, &pushedPos) != 0) {
+            if (dog != NULL && IsDogInCatchWindow(dog) &&
+                PushOutOfDogFront(dog, &item->mMotion.mPos, 0x5ec, &pushedPos)) {
                 RequestItemDogCatch(item, gWalkRun->mDogIndex);
                 MoveMusicVolumeEx(0, 0x96);
             } else if (item->mMotion.mPos.x < -GetRoadEdgeX()) {
@@ -118,7 +118,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
     GetFieldControl(0);
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
-    if (!item) {
+    if (item == NULL) {
         return;
     }
     if (item->mStatus.mState == 2 || item->mStatus.mState == 3 || item->mStatus.mState == 6) {
@@ -176,7 +176,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
             gDiscCameraTimers.mHighShotTimer = 0xc8;
             return;
         }
-        if (gDiscCameraTimers.mHighShotTimer == 0 && IsItemStillHigh(item) == 0) {
+        if (gDiscCameraTimers.mHighShotTimer == 0 && !IsItemStillHigh(item)) {
             RequestDogCameraState(camera, 2, signalDogIndex, CAMERA_BLEND_DEFAULT);
             RequestDogCameraCut(camera);
             return;
@@ -191,7 +191,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
         gDiscCameraTimers.mSignalShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;
     }
-    if (IsItemStillHigh(item) != 0) {
+    if (IsItemStillHigh(item)) {
         RequestDogCameraState(camera, 0x16, FindNextCameraDog(-1), CAMERA_BLEND_DEFAULT);
         RequestDogCameraCut(camera);
         gDiscCameraTimers.mCatchShotTimer = DISC_CAMERA_TIMER_OFF;

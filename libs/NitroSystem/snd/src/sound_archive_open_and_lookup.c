@@ -3,7 +3,7 @@
 #include "code_02087e70.h"
 
 NNSSndArc *sCurrent;
-u32 SeekFile(FSFile *file, s32 offset, s32 mode);
+BOOL SeekFile(FSFile *file, s32 offset, s32 mode);
 s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 
 NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo) {

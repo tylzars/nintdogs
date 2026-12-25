@@ -118,7 +118,7 @@ void SwingHeldItem(struct ItemObject *item) {
     forward.z = forwardZ;
     scale = GetDogScale(dog);
     AddScaledVec3(gripLength + MUL_FIXED12_ROUNDED(reach->mSwingReach, scale), &forward, &dogPos, &target);
-    if (IsDogSwingFlingFrame(dog) != 0) {
+    if (IsDogSwingFlingFrame(dog)) {
         GetDogModelMtx(dog, &flingMtx);
         flingX = flingMtx.mRows[2].x;
         flingZ = flingMtx.mRows[2].z;
@@ -138,7 +138,7 @@ void SwingHeldItem(struct ItemObject *item) {
         ballPushOut->x = 0;
         ballPushOut->y = 0;
         ballPushOut->z = 0;
-        if (AddFloorPush(&item->mMotion.mPos, item->mRadius, ballPushOut) == 0) {
+        if (!AddFloorPush(&item->mMotion.mPos, item->mRadius, ballPushOut)) {
             return;
         }
         BounceItemOnFloor(item, &ballPush, 0x333, 0x99a, -1);
@@ -148,7 +148,7 @@ void SwingHeldItem(struct ItemObject *item) {
     boxPushOut->x = 0;
     boxPushOut->y = 0;
     boxPushOut->z = 0;
-    if (ComputeItemFloorContact(item, &item->mHalfExtents, &item->mFaceWeights, boxPushOut, &floorMtx) == 0) {
+    if (!ComputeItemFloorContact(item, &item->mHalfExtents, &item->mFaceWeights, boxPushOut, &floorMtx)) {
         return;
     }
     BounceAndSettleItem(item, &boxPush, &floorMtx, 0x333, 0x99a, -1);

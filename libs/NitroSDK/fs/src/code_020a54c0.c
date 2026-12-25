@@ -75,7 +75,7 @@ s32 GetSelectedDogIndex(void) {
     s32 control;
 
     camera = gFieldCamera;
-    if (camera) {
+    if (camera != NULL) {
         control = camera->mControl;
         switch (control) {
             case FIELD_CAMERA_CONTROL_DOG:

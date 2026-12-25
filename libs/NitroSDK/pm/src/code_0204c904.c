@@ -58,7 +58,7 @@ void SetDogRandomGesture(struct DogObject *dog) {
     }
 }
 
-s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
+BOOL UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
     s32 gesture;
     s32 gravitySize;
     s32 plusRangeSize;
@@ -73,13 +73,13 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
                 SetDogMoveTargetToPos(dog);
                 GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
-                if (IsDogAnimFrameAtMost(dog, 0xd) != 0) {
+                if (IsDogAnimFrameAtMost(dog, 0xd)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogRandomGesture(dog);
                 }
-                return 0;
+                return FALSE;
             case 1:
             case 2:
             case 9:
@@ -87,25 +87,25 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
                 if (PickRandomBelow_inline(0x50) == 0) {
                     SetDogRandomGesture(dog);
                 }
-                return 1;
+                return TRUE;
             case 3:
                 SetDogMoveTargetToPos(dog);
                 GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
-                if (IsDogAnimFrameAtLeast(dog, 0x14) != 0 && IsDogAnimFrameAtMost(dog, 0x28) != 0) {
+                if (IsDogAnimFrameAtLeast(dog, 0x14) && IsDogAnimFrameAtMost(dog, 0x28)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogRandomGesture(dog);
                 }
-                return 0;
+                return FALSE;
             case 4:
             case 5:
                 SetDogMoveTargetToPos(dog);
                 GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
                 UpdateDogWalkToTarget(dog, 0x300);
-                if (IsDogAnimFrame(dog, 8) != 0) {
+                if (IsDogAnimFrame(dog, 8)) {
                     gravitySize = GetDogBodySize(dog);
                     dog->mGravity = MUL_FIXED12_ROUNDED(gravitySize, -0x31);
                     dog->mVelocity.y = dog->mGravity * -5;
@@ -117,27 +117,27 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
                     minusRangeSize = GetDogBodySize(dog);
                     AddDogSideVelocityBetweenFrames(dog, 8, 0x1a, -MUL_FIXED12_ROUNDED(minusRangeSize, 0x13e));
                 }
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogRandomGesture(dog);
                 }
-                return 0;
+                return FALSE;
             case 6:
                 SetDogMoveTargetToPos(dog);
                 GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
-                if (IsDogAnimFrameAtLeast(dog, 3) != 0) {
+                if (IsDogAnimFrameAtLeast(dog, 3)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogRandomGesture(dog);
                 }
-                return 0;
+                return FALSE;
             case 7:
             case 8:
                 SetDogMoveTargetToPos(dog);
                 GetDogHeadPos(other, &dog->mFaceTargetPos);
                 dog->mLookTargetPos = dog->mFaceTargetPos;
-                if (IsDogAnimFrameAtLeast(dog, 3) != 0) {
+                if (IsDogAnimFrameAtLeast(dog, 3)) {
                     UpdateDogWalkToTarget(dog, 0x300);
                 }
                 if (dog->mStateValue2 == 7) {
@@ -147,13 +147,13 @@ s32 UpdateDogRandomGesture(struct DogObject *dog, struct DogObject *other) {
                     minusStartSize = GetDogBodySize(dog);
                     AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED(minusStartSize, 0x1eb));
                 }
-                if (IsDogAnimAtEnd(dog) != 0) {
+                if (IsDogAnimAtEnd(dog)) {
                     SetDogRandomGesture(dog);
                 }
-                return 0;
+                return FALSE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
@@ -193,10 +193,10 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             SetDogMoveTargetToPos(dog);
             GetDogHeadPos(other, &dog->mFaceTargetPos);
             dog->mLookTargetPos = dog->mFaceTargetPos;
-            if (IsDogAnimFrameAtMost(dog, 0x1a) != 0) {
+            if (IsDogAnimFrameAtMost(dog, 0x1a)) {
                 UpdateDogWalkToTarget(dog, 0x300);
             }
-            if (IsDogAnimAtEnd(dog) == 0) {
+            if (!IsDogAnimAtEnd(dog)) {
                 return;
             }
             SetDogNextAnim(dog, 0, 8);
@@ -207,10 +207,10 @@ void UpdateDogFacingGesture(struct DogObject *dog, void *other) {
             SetDogMoveTargetToPos(dog);
             GetDogHeadPos(other, &dog->mFaceTargetPos);
             dog->mLookTargetPos = dog->mFaceTargetPos;
-            if (IsDogAnimFrameAtMost(dog, 0x12) != 0) {
+            if (IsDogAnimFrameAtMost(dog, 0x12)) {
                 UpdateDogWalkToTarget(dog, 0x300);
             }
-            if (IsDogAnimAtEnd(dog) == 0) {
+            if (!IsDogAnimAtEnd(dog)) {
                 return;
             }
             SetDogNextAnim(dog, 0, 8);
@@ -248,26 +248,26 @@ BOOL TryStartDogState606Or607(struct DogObject *dog) {
     return FALSE;
 }
 
-static inline s32 IsDogFleeState_inline(s32 state) {
+static inline BOOL IsDogFleeState_inline(s32 state) {
     if (state >= 0x270 && state <= 0x273) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 IsDogFleeing_inline(struct DogObject *dog) {
+static inline BOOL IsDogFleeing_inline(struct DogObject *dog) {
     s32 state;
 
     state = dog->mState;
     if (IsDogFleeState_inline(state)) {
-        return 1;
+        return TRUE;
     }
     if (IsDogState601To607_inline(state)) {
         if (IsDogFleeState_inline(dog->mPrevState)) {
-            return 1;
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
 void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
@@ -281,7 +281,7 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
     aheadIndex = -1;
     otherIndex = -1;
     other = GetDogTargetDog(dog);
-    if (other) {
+    if (other != NULL) {
         GetDogHeadPos(other, &dog->mMoveTargetPos);
         dog->mLookTargetPos = dog->mMoveTargetPos;
         SetDogFaceTargetAhead(dog);
@@ -290,16 +290,16 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         otherIndex = GetDogIndex(other);
     }
     UpdateDogItemTarget(dog);
-    if (TryStartDogAction(dog, 0, TRUE) != 0) {
+    if (TryStartDogAction(dog, 0, TRUE)) {
         return;
     }
-    if (TrySetDogConditionState(dog, NULL) != 0) {
+    if (TrySetDogConditionState(dog, NULL)) {
         return;
     }
-    if (TryStartDogTargetState(dog, FALSE) != 0) {
+    if (TryStartDogTargetState(dog, FALSE)) {
         return;
     }
-    if (!other) {
+    if (other == NULL) {
         PickDogSubPoseConditionState(dog, 0);
         return;
     }
@@ -312,15 +312,15 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         SetDogDodgeState(dog, &aheadPos, aheadIndex);
         return;
     }
-    if (TryEndDogChase(dog, chaseKind) != 0) {
+    if (TryEndDogChase(dog, chaseKind)) {
         return;
     }
-    if (IsDogFleeing_inline(other) == 0 || dog->mStateFrames <= 0x12c ||
-        (distance >= GetDogBodySize(dog) && IsDogCollidingWithDog(dog, GetDogIndex(other)) == 0)) {
-        if (IsDogFleeing_inline(other) != 0) {
+    if (!IsDogFleeing_inline(other) || dog->mStateFrames <= 0x12c ||
+        (distance >= GetDogBodySize(dog) && !IsDogCollidingWithDog(dog, GetDogIndex(other)))) {
+        if (IsDogFleeing_inline(other)) {
             return;
         }
-        if (distance >= GetDogBodySize(dog) && IsDogCollidingWithDog(dog, GetDogIndex(other)) == 0) {
+        if (distance >= GetDogBodySize(dog) && !IsDogCollidingWithDog(dog, GetDogIndex(other))) {
             return;
         }
     }

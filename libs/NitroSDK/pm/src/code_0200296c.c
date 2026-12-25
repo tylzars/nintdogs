@@ -6,7 +6,7 @@ void PMi_SendPxiData(u32 data);
 BOOL PMi_Lock(void);
 
 u32 PMi_WriteRegisterAsync(u32 registerAddr, u32 data, PMCallback callback, void *arg) {
-    if (PMi_Lock() == 0) {
+    if (!PMi_Lock()) {
         return 1;
     }
     PMi_Work.mCallback = callback;

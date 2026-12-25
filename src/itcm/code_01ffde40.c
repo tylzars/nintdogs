@@ -110,7 +110,7 @@ BOOL ComputeJointAnimResult(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, s3
 BOOL BlendJointAnim(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 jointIndex) {
     struct Model *model;
     struct NsbcaAnim *joint;
-    s32 computed;
+    BOOL computed;
     MtxFx43 *keptMtx;
     s32 weight;
 
@@ -137,7 +137,7 @@ void UpdateModelAnims(void *node) {
     struct MatAnim *nsbtaAnim;
     struct MatAnim *nsbmaAnim;
     struct NsbcaAnim *nsbcaAnim;
-    s32 blending;
+    BOOL blending;
 
     object = node;
     gCurrentModelObject = object;

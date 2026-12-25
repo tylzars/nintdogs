@@ -271,7 +271,7 @@ void InitItemBoxItem(struct ItemObject *item, s32 *heap, s32 kind) {
     item->mUpdateStateCallback = UpdateItemBoxState;
     item->mRemoveCallback = NopRemoveItemBoxItem;
     item->mWork = HeapAlloc(heap, 4);
-    if (item->mWork) {
+    if (item->mWork != NULL) {
         work = item->mWork;
         work->mPhysicsParams = NULL;
     }

@@ -6,13 +6,13 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     s32 reaction;
 
     other = GetDogTargetDog(dog);
-    if (!other) {
+    if (other == NULL) {
         return FALSE;
     }
     if (GetDogAnimSubPose(dog) >= 0xd) {
         return FALSE;
     }
-    if (IsDogKindReplaced(dog) != 0) {
+    if (IsDogKindReplaced(dog)) {
         if (GetDogAnimSubPose(dog) == 0) {
             SetDogState(dog, 0x2fe);
         }

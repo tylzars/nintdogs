@@ -117,7 +117,7 @@ void UpdateDogState1018(struct DogObject *dog);
 void UpdateDogState1019(struct DogObject *dog);
 void UpdateDogState1020(struct DogObject *dog);
 void UpdateDogState1021(struct DogObject *dog);
-void UpdateDogWatchItemState(struct DogObject *dog, s32 walks, s32 walkFlags);
+void UpdateDogWatchItemState(struct DogObject *dog, BOOL walks, s32 walkFlags);
 void UpdateDogState1022(struct DogObject *dog);
 void UpdateDogState1023(struct DogObject *dog);
 void UpdateDogState1024(struct DogObject *dog);
@@ -135,16 +135,16 @@ void UpdateDogState1033(struct DogObject *dog);
 void UpdateDogState1043(struct DogObject *dog);
 void UpdateDogState1044(struct DogObject *dog);
 void UpdateDogState1045(struct DogObject *dog);
-void UpdateDogHoldItemState(struct DogObject *dog, s32 hops);
+void UpdateDogHoldItemState(struct DogObject *dog, BOOL hops);
 void UpdateDogState1046(struct DogObject *dog);
 void UpdateDogState1047(struct DogObject *dog);
 void UpdateDogState1048(struct DogObject *dog);
-void UpdateDogTugItemState(struct DogObject *dog, s32 randomSubAnim, s32 jumps, s32 pulls, s32 changesState);
+void UpdateDogTugItemState(struct DogObject *dog, BOOL randomSubAnim, BOOL jumps, BOOL pulls, BOOL changesState);
 void UpdateDogState1049(struct DogObject *dog);
 void UpdateDogState1050(struct DogObject *dog);
 void UpdateDogState1051(struct DogObject *dog);
 void UpdateDogState1052(struct DogObject *dog);
-void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, s32 altDrift);
+void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altDrift);
 void UpdateDogState1053(struct DogObject *dog);
 void UpdateDogState1054(struct DogObject *dog);
 void UpdateDogState1055(struct DogObject *dog);
@@ -159,7 +159,7 @@ void UpdateDogState1062(struct DogObject *dog);
 void UpdateDogState1063(struct DogObject *dog);
 void UpdateDogState1064(struct DogObject *dog);
 void UpdateDogState1065(struct DogObject *dog);
-void UpdateDogRopeItemState(struct DogObject *dog, s32 skipsEvent33, s32 waitAnimId);
+void UpdateDogRopeItemState(struct DogObject *dog, BOOL skipsEvent33, s32 waitAnimId);
 void UpdateDogState1066(struct DogObject *dog);
 void UpdateDogState1067(struct DogObject *dog);
 void UpdateDogState1068(struct DogObject *dog);
@@ -179,14 +179,14 @@ void UpdateDogJoinQueueState(struct DogObject *dog);
 void UpdateDogLeadQueueState(struct DogObject *dog);
 void UpdateDogFollowQueueState(struct DogObject *dog);
 
-static inline s32 TryDogHeldItemEvent_inline(struct DogObject *dog) {
+static inline BOOL TryDogHeldItemEvent_inline(struct DogObject *dog) {
     struct ItemObject *item;
     s32 itemState;
     s32 condition;
     s32 condition2;
 
     item = GetDogHeldItem(dog);
-    if (item) {
+    if (item != NULL) {
         SetDogNextAnim(dog, 2, 1);
         itemState = item->mStatus.mState;
         switch (itemState) {
@@ -205,15 +205,15 @@ static inline s32 TryDogHeldItemEvent_inline(struct DogObject *dog) {
         }
         return TryProcessDogPendingEvent(dog);
     }
-    return 0;
+    return FALSE;
 }
 
 static inline void UpdateDogTimedPoseWaitState_inline(struct DogObject *dog, s32 pose, s32 touchMask) {
-    s32 timedOut;
+    BOOL timedOut;
 
     if (dog->mStateFrames == 0x50) {
         SetDogNextAnim(dog, 1, 0);
     }
     timedOut = dog->mStateFrames > 0x64;
-    UpdateDogPoseWaitState(dog, pose, touchMask, 0, timedOut);
+    UpdateDogPoseWaitState(dog, pose, touchMask, FALSE, timedOut);
 }

@@ -16,7 +16,7 @@ void EnterDogState776(struct DogObject *dog) {
 }
 
 BOOL TrySetDogState771(struct DogObject *dog, struct DogObject *other) {
-    if (TryStopDogRun(dog) == 0 && other != NULL) {
+    if (!TryStopDogRun(dog) && other != NULL) {
         dog->mOtherDogIndex = GetDogIndex(other);
         SetDogState(dog, 0x303);
         return TRUE;

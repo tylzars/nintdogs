@@ -161,7 +161,7 @@ struct ItemManager *CreateItemManager(s32 *heap) {
     gItemManager = HeapAlloc(heap, sizeof(struct ItemManager));
     gItemManager->mRandomSeed[0] = OS_GetTick();
     for (i = 0; i < 7; i++) {
-        gItemManager->mItems[i] = 0;
+        gItemManager->mItems[i] = NULL;
     }
     gItemManager->mItemCount = 0;
     gItemManager->mLoadKind = -1;
@@ -200,7 +200,7 @@ struct ItemObject *FindDogHeldItem(s32 dogIndex) {
     s16 i;
     struct ItemObject *item;
     s32 state;
-    s32 isSkipped;
+    BOOL isSkipped;
 
     for (i = 0; i < 7; i++) {
         if (i < 0 || gItemManager->mItemCount <= i) {
@@ -208,10 +208,10 @@ struct ItemObject *FindDogHeldItem(s32 dogIndex) {
         } else {
             item = gItemManager->mItems[i];
         }
-        if (item) {
+        if (item != NULL) {
             state = item->mStatus.mState;
-            isSkipped = state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
-            if (isSkipped == 0) {
+            isSkipped = state == 0 || state == 2 ? TRUE : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
+            if (!isSkipped) {
                 if (dogIndex == item->mStatus.mHolderIndex) {
                     return item;
                 }
@@ -236,7 +236,7 @@ void ReleaseItems(void) {
         }
     }
     RemoveDogRecentItems();
-    if (RequestModelRelease(gItemManager->mLoader) != 0) {
+    if (RequestModelRelease(gItemManager->mLoader)) {
         gItemManager->mLoadStatus = ITEM_LOAD_UNLOADING;
     } else {
         gItemManager->mLoadStatus = ITEM_LOAD_IDLE;
@@ -257,7 +257,7 @@ BOOL IsAnyItemInUse(void) {
         } else {
             item = gItemManager->mItems[i];
         }
-        if (item && IsItemUnused(item) == 0) {
+        if (item != NULL && !IsItemUnused(item)) {
             return TRUE;
         }
     }
@@ -272,7 +272,7 @@ BOOL IsAnyItemAwaitOrDrag(void) {
     manager = gItemManager;
     for (i = 0; i < 7; i++) {
         item = i < 0 || manager->mItemCount <= i ? NULL : manager->mItems[i];
-        if (item && (u16) (s16) (item->mStatus.mState - 2) <= 1) {
+        if (item != NULL && (u16) (s16) (item->mStatus.mState - 2) <= 1) {
             return TRUE;
         }
     }
@@ -293,14 +293,14 @@ BOOL IsAnyItemTouchHeld(void) {
         } else {
             item = manager->mItems[i];
         }
-        if (item) {
+        if (item != NULL) {
             state = item->mStatus.mState;
             if (state == 3 || state == 6 || state == 8) {
                 isHeld = TRUE;
             } else {
                 isHeld = FALSE;
             }
-            if (isHeld != FALSE) {
+            if (isHeld) {
                 return TRUE;
             }
         }
@@ -324,7 +324,7 @@ s32 RunItemDisplayCallbacks(void) {
         } else {
             item = gItemManager->mItems[i];
         }
-        if (item && (display = item->mDisplayCallback) != NULL) {
+        if (item != NULL && (display = item->mDisplayCallback) != NULL) {
             display(item);
         }
         next = i + 1 << 0x10;
@@ -351,7 +351,7 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
     u16 objectCount;
     s32 shadowlessIndex;
     u16 modelIndex;
-    s32 hasShadow;
+    BOOL hasShadow;
     struct ModelLoader *loader;
     struct ModelLoader *plainLoader;
 
@@ -410,13 +410,13 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
             case 0x13:
             case 0x14:
             case 0x15:
-                hasShadow = 0;
+                hasShadow = FALSE;
                 break;
             default:
-                hasShadow = 1;
+                hasShadow = TRUE;
                 break;
         }
-        if (hasShadow != 0) {
+        if (hasShadow) {
             loader = gItemManager->mLoader;
             ResetModelRequests(loader);
             AddItemModelRequest(loader, modelIndex, objectCount, 0x218);
@@ -458,8 +458,8 @@ s32 FindItemToPlace(s32 kind) {
             } else {
                 item = gItemManager->mItems[i];
             }
-            if (item && kind == item->mStatus.mKind) {
-                if (IsItemUnused(item) != 0) {
+            if (item != NULL && kind == item->mStatus.mKind) {
+                if (IsItemUnused(item)) {
                     bestFrames = 0xffff;
                     best = i;
                 } else {

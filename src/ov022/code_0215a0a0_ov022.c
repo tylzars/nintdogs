@@ -202,7 +202,7 @@ s32 RunRoadViewer(void) {
     while (running != 0) {
         PrepareDisplayFrame();
         DrawView3d(gRoadViewer->mView3d);
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

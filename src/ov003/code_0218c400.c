@@ -43,7 +43,7 @@ BOOL PickDogWeightedState(struct DogObject *dog) {
     }
     if (dog->mAction == 1) {
         ClearDogAction(dog);
-    } else if (IsDogDoingTrick(dog, 1) != 0) {
+    } else if (IsDogDoingTrick(dog, 1)) {
         ClearDogAction(dog);
     }
     return TRUE;

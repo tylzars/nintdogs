@@ -215,7 +215,7 @@ s32 RunEventMessageScreen(void) {
     while (running != 0) {
         PrepareDisplayFrame();
         UpdateEventMessageScreen();
-        if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();

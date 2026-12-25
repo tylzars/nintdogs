@@ -53,7 +53,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     s32 mode;
     s32 pickedMode;
     struct TestItem *droppedDomino;
-    s32 isTouchPressed;
+    BOOL isTouchPressed;
     s32 modeNow;
     s32 heldKeys;
     u32 angleX;
@@ -91,13 +91,13 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     Vec3 origin;
     Vec3 planeNormal;
 
-    if (!control) {
+    if (control == NULL) {
         return;
     }
     camera = GetView3dCamera(gCurrentView3d);
     fovSin = 0;
     fovCos = 0x1000;
-    if (camera) {
+    if (camera != NULL) {
         control->mCameraPos = camera->mPos;
         control->mCameraTarget = camera->mTarget;
         control->mCameraForward = camera->mForward;
@@ -112,7 +112,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     control->mTouchPressed = isPressed;
     isReleased = (gTouchState.mFlags & 4) != 0;
     control->mTouchReleased = isReleased;
-    if (control->mTouchDown != 0) {
+    if (control->mTouchDown) {
         touch = &gTouchState;
         screenX = touch->mX - 0x7f;
         screenY = 0x5f - touch->mY;
@@ -127,21 +127,21 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             control->mTouchY = screenY;
         }
     }
-    if (control) {
+    if (control != NULL) {
         rightZ = control->mCameraMtx.mRows[2].x;
         rightY = control->mCameraMtx.mRows[1].x;
         rightDir.x = control->mCameraMtx.mRows[0].x;
         rightDir.y = rightY;
         rightDir.z = rightZ;
     }
-    if (control) {
+    if (control != NULL) {
         upZ = control->mCameraMtx.mRows[2].y;
         upY = control->mCameraMtx.mRows[1].y;
         upDir.x = control->mCameraMtx.mRows[0].y;
         upDir.y = upY;
         upDir.z = upZ;
     }
-    if (control) {
+    if (control != NULL) {
         backZ = control->mCameraMtx.mRows[2].z;
         backY = control->mCameraMtx.mRows[1].z;
         backDir.x = control->mCameraMtx.mRows[0].z;
@@ -187,13 +187,13 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             if (ball == NULL) {
                 return;
             }
-            if (ball != NULL && isKeyPressed != 0) {
+            if (ball != NULL && isKeyPressed) {
                 control->mItemIndex = 0;
                 SetTestItemControlIndex(ball, control->mIndex);
                 RequestTestItemKind(ball, TEST_ITEM_BALL);
                 SetTestItemState(ball, 2);
             }
-            if ((GetTestItemState(ball) == 0 || GetTestItemState(ball) == 7) && control->mTouchPressed != 0) {
+            if ((GetTestItemState(ball) == 0 || GetTestItemState(ball) == 7) && control->mTouchPressed) {
                 control->mItemIndex = 0;
                 SetTestItemControlIndex(ball, control->mIndex);
                 SetTestItemState(ball, 2);
@@ -244,7 +244,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             if (rope == NULL) {
                 return;
             }
-            if (isKeyPressed == 0) {
+            if (!isKeyPressed) {
                 return;
             }
             control->mItemIndex = 0;
@@ -253,7 +253,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             SetTestItemState(rope, 3);
             return;
         case TEST_ITEM_DOMINO:
-            if (isKeyPressed != 0) {
+            if (isKeyPressed) {
                 for (index = 0; index < 0x32; index++) {
                     domino = GetTestItem(index);
                     SetTestItemControlIndex(domino, control->mIndex);
@@ -269,7 +269,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 control->mDominoMode = 1;
             }
             pickedMode = control->mDominoMode;
-            if (control->mTouchPressed != 0 && pickedMode == 2) {
+            if (control->mTouchPressed && pickedMode == 2) {
                 control->mPrevItemIndex = control->mItemIndex;
                 control->mItemIndex++;
                 if (control->mItemIndex >= TEST_ITEM_COUNT) {
@@ -282,9 +282,9 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 }
             }
             isTouchPressed = control->mTouchPressed;
-            if (((isTouchPressed != 0 && ((modeNow = control->mDominoMode) == 2 || modeNow == 3)) ||
-                 (isTouchPressed != 0 && control->mDominoMode == 1)) &&
-                control) {
+            if (((isTouchPressed && ((modeNow = control->mDominoMode) == 2 || modeNow == 3)) ||
+                 (isTouchPressed && control->mDominoMode == 1)) &&
+                control != NULL) {
                 origin.x = 0;
                 origin.y = 0;
                 origin.z = 0;
@@ -354,7 +354,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             if (stick == NULL) {
                 return;
             }
-            if (isKeyPressed == 0) {
+            if (!isKeyPressed) {
                 return;
             }
             control->mItemIndex = 0;
@@ -367,7 +367,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             if (assemblyBase == NULL) {
                 return;
             }
-            if (isKeyPressed == 0) {
+            if (!isKeyPressed) {
                 return;
             }
             control->mItemIndex = 0;

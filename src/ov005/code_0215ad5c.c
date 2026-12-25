@@ -18,7 +18,7 @@ void UpdateDogState1085(struct DogObject *dog) {
     BOOL isShower;
     u16 roll;
 
-    if (UpdateDogLookAndTouch(dog) != 0) {
+    if (UpdateDogLookAndTouch(dog)) {
         return;
     }
     itemIndex = gFieldControl->mItemIndex;
@@ -27,12 +27,12 @@ void UpdateDogState1085(struct DogObject *dog) {
     } else {
         item = gItemManager->mItems[itemIndex];
     }
-    if (item && item->mStatus.mCategory == 0xa) {
+    if (item != NULL && item->mStatus.mCategory == 0xa) {
         isShower = TRUE;
     } else {
         isShower = FALSE;
     }
-    if (isShower != 0) {
+    if (isShower) {
         return;
     }
     roll = PickRandomBelow_inline(0x64);
@@ -49,20 +49,20 @@ void UpdateDogState1085(struct DogObject *dog) {
 }
 
 void UpdateDogState1086(struct DogObject *dog) {
-    if (UpdateDogLookAndTouch(dog) != 0) {
+    if (UpdateDogLookAndTouch(dog)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x43d);
 }
 
 void UpdateDogState1087(struct DogObject *dog) {
-    if (UpdateDogLookAndTouch(dog) != 0) {
+    if (UpdateDogLookAndTouch(dog)) {
         return;
     }
-    if (IsDogAnimAtEnd(dog) == 0) {
+    if (!IsDogAnimAtEnd(dog)) {
         return;
     }
     SetDogState(dog, 0x43d);
@@ -131,7 +131,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
     scale = GetDogScale(dog);
     scale2 = GetDogScale(dog);
     scaleSquared = MUL_FIXED12_ROUNDED(scale2, scale);
-    if (IsTouchHeldNear(gDogFieldControl, point, MUL_FIXED12_ROUNDED(scaleSquared, radiusScale)) == 0) {
+    if (!IsTouchHeldNear(gDogFieldControl, point, MUL_FIXED12_ROUNDED(scaleSquared, radiusScale))) {
         dog->mCounters.mOffPointFrames++;
     } else {
         dog->mCounters.mOffPointFrames = 0;
@@ -162,7 +162,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
                     SetDogNextAnim(dog, 2, 3);
                 }
             }
-        } else if (IsDogLayerAnimFrameAtLeast(dog, 2, 0xa) != 0) {
+        } else if (IsDogLayerAnimFrameAtLeast(dog, 2, 0xa)) {
             SetDogNextAnim(dog, 2, 4);
         }
     } else if (moveTimer2 > 0x14) {
@@ -180,7 +180,7 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
         SetDogState(dog, 0x440);
         return;
     }
-    if (((gFieldControl->mTouch.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE) != 0) {
+    if (((gFieldControl->mTouch.mFlags & 2) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE)) {
         return;
     }
     itemIndex = gFieldControl->mItemIndex;
@@ -189,15 +189,15 @@ void UpdateDogState1089To1091(struct DogObject *dog, Vec3 *point, s32 radiusScal
     } else {
         item = gItemManager->mItems[itemIndex];
     }
-    isSponge = item && item->mStatus.mCategory == 9 && item->mStatus.mState == 3;
-    if (isSponge == 0) {
+    isSponge = item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3;
+    if (isSponge == FALSE) {
         if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
             item2 = NULL;
         } else {
             item2 = gItemManager->mItems[itemIndex];
         }
-        isShower = item2 && item2->mStatus.mCategory == 0xa;
-        if (isShower == 0) {
+        isShower = item2 != NULL && item2->mStatus.mCategory == 0xa;
+        if (isShower == FALSE) {
             return;
         }
     }
@@ -273,12 +273,12 @@ void UpdateDogState1090(struct DogObject *dog) {
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     control2 = gFieldControl;
     item = GetItemOrNull_inline2(control2->mItemIndex);
-    if (item && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
+    if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
         isSponge = TRUE;
     } else {
         isSponge = FALSE;
     }
-    if (isSponge != 0 && dog->mStateFrames > 0x64) {
+    if (isSponge && dog->mStateFrames > 0x64) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:
@@ -335,12 +335,12 @@ void UpdateDogState1091(struct DogObject *dog) {
     cameraFront.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
     control2 = gFieldControl;
     item = GetItemOrNull_inline2(control2->mItemIndex);
-    if (item && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
+    if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
         isSponge = TRUE;
     } else {
         isSponge = FALSE;
     }
-    if (isSponge != 0 && dog->mStateFrames > 0x64) {
+    if (isSponge && dog->mStateFrames > 0x64) {
         sector = GetFrontOrSideSector(&cameraFront, &dog->mFrontAxis, &dog->mSideAxis);
         switch (sector) {
             case 1:

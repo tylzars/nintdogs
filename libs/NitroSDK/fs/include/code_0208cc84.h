@@ -181,4 +181,4 @@ BOOL MoveItemMusicVolume(s32 volume, s32 frames);
 BOOL MoveItemMusicPercent(s32 percent, s32 frames);
 void SetItemMusicTempo(s32 tempo);
 void StartRecordSoundAt(s32 kind, s32 position);
-s32 RestartRecordSound(void);
+BOOL RestartRecordSound(void);

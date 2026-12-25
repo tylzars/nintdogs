@@ -26,7 +26,7 @@ s32 StoreVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex, s16 *sa
     s32 result;
     struct VoiceEntry *entry;
 
-    if (!dictionary || !(dict = *dictionary)) {
+    if (dictionary == NULL || (dict = *dictionary) == NULL) {
         return 0;
     }
     if (entryIndex >= dict->mEntryCount) {
@@ -51,7 +51,7 @@ BOOL EraseVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex) {
     struct VoiceEntry *entry;
     struct VoiceDictionary *dict;
 
-    if (!dictionary || !(dict = *dictionary)) {
+    if (dictionary == NULL || (dict = *dictionary) == NULL) {
         return FALSE;
     }
     if (entryIndex >= dict->mEntryCount) {

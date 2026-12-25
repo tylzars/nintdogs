@@ -17,9 +17,9 @@ void GetDogCameraOrbitPos(struct DogCamera *camera, Vec3 *pos) {
 
 BOOL IsDogCameraEyeLow(struct DogCamera *camera) {
     if (camera->mState == 0x11 && camera->mView.mPos.y < 0xa000) {
-        return 1;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
 BOOL IsDogCameraInState18(struct DogCamera *camera) {
@@ -30,7 +30,7 @@ void SetDogCameraSelectedDog(struct DogCamera *camera, s32 dogIndex) {
     void *dog;
 
     dog = GetDogObject(dogIndex);
-    if (dog == 0) {
+    if (dog == NULL) {
         return;
     }
     if (GetDogCameraSkipBit(dog) != 0) {
@@ -136,7 +136,7 @@ void ApplyCameraPullBack(struct CameraView *view, void *result) {
     Vec3 viewDir;
     s32 timer;
 
-    if (DoesAnyDogSignal1() != 0) {
+    if (DoesAnyDogSignal1()) {
         gCameraPullBackTimer = -1;
     }
     if (gCameraPullBackTimer == -1) {
