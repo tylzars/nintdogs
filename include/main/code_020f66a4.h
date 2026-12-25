@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020cbf5c;
+struct ScriptWindow;
 struct Unk020f66a4;
 struct Unk020f6becZ;
 struct SceneHandlers;
@@ -18,8 +18,8 @@ struct Unk020f6becZ {
 extern struct SceneHandlers gOpeningSceneHandlers;
 
 void UpdateScriptMessage(struct Unk020f66a4 *player);
-void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window);
-void ApplyScriptCameraChoice(struct Unk020cbf5c *window);
+void ProcessScriptCommand(struct Unk020f66a4 *player, struct ScriptWindow *window);
+void ApplyScriptCameraChoice(struct ScriptWindow *window);
 void InitScriptMessage(struct Unk020f66a4 *player);
 struct Unk020f66a4 *ResetScriptMessage(struct Unk020f66a4 *player);
 void UpdateOpeningSceneLeave(struct Unk020f6becZ *frames);

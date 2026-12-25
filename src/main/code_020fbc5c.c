@@ -75,7 +75,7 @@ void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell) {
     }
 }
 
-s32 DrawCellImage(Unk02085d14 *nceData, struct Unk02006cb4 *oamBuffer, LayoutAxis baseX, LayoutAxis baseY, s32 image,
+s32 DrawCellImage(Unk02085d14 *nceData, struct OamBuffer *oamBuffer, LayoutAxis baseX, LayoutAxis baseY, s32 image,
                   s32 charOffset, s32 priority, s32 unused) {
     s32 width;
     s32 objIndex;
@@ -106,7 +106,7 @@ s32 DrawCellImage(Unk02085d14 *nceData, struct Unk02006cb4 *oamBuffer, LayoutAxi
         entry.mCharAttr = (entry.mCharAttr & ~0xc00) | priority << 0xa;
         entry.mX += screenX;
         entry.mY += screenY;
-        if (oamBuffer->mUnk_02 <= 0x78) {
+        if (oamBuffer->mEntryCount <= 0x78) {
             AddOamBufferEntry(oamBuffer, &entry);
         }
     }

@@ -21,7 +21,7 @@ struct ModelObject;
 #include "main/code_020d8594.h"
 
 struct DogSaveData;
-struct Unk02006cb4;
+struct OamBuffer;
 struct KennelTopScene;
 struct ShopDetailScene;
 struct ShopTextBox;
@@ -248,8 +248,8 @@ struct Unk02159e74B {
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ struct FieldModeWork *mUnk_04;
     /* 08 */ struct View3d *mUnk_08;
-    /* 0c */ struct Unk02006cb4 *mUnk_0c;
-    /* 10 */ struct Unk02006cb4 *mUnk_10;
+    /* 0c */ struct OamBuffer *mUnk_0c;
+    /* 10 */ struct OamBuffer *mUnk_10;
     /* 14 */ s32 mUnk_14;
     /* 18 */ struct Unk020e565c *mUnk_18;
     /* 1c */ struct Unk020e565c *mUnk_1c;

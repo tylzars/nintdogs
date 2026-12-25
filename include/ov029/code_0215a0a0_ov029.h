@@ -5,7 +5,7 @@
 
 struct DisplaySettings;
 struct Console;
-struct Unk02006cb4;
+struct OamBuffer;
 struct CompeKind5Screen;
 
 struct CompeKind5Screen {
@@ -15,8 +15,8 @@ struct CompeKind5Screen {
     /* 0c */ s32 mUnk_0c;
     /* 10 */ s32 mUnk_10;
     /* 14 */ struct Console *mConsole;
-    /* 18 */ struct Unk02006cb4 *mMainOam;
-    /* 1c */ struct Unk02006cb4 *mSubOam;
+    /* 18 */ struct OamBuffer *mMainOam;
+    /* 1c */ struct OamBuffer *mSubOam;
 };
 
 extern struct CompeKind5Screen *gCompeKind5Screen;

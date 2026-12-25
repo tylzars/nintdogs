@@ -28,7 +28,7 @@ s32 ReadKeyBitsFromStream(void);
 
 struct DebugMonitorParams;
 struct OamEntry;
-struct Unk02006cb4;
+struct OamBuffer;
 struct SizedTextCanvas;
 struct TaggedPart;
 struct Unk0214cf5cB;

@@ -5,7 +5,7 @@
 
 struct View3d;
 struct DisplaySettings;
-struct Unk02006cb4;
+struct OamBuffer;
 struct Console;
 struct ConsoleTestWork;
 
@@ -17,8 +17,8 @@ struct ConsoleTestWork {
     /* 10 */ s32 mTouchX;
     /* 14 */ s32 mTouchY;
     /* 18 */ struct Console *mConsole;
-    /* 1c */ struct Unk02006cb4 *mMainOam;
-    /* 20 */ struct Unk02006cb4 *mSubOam;
+    /* 1c */ struct OamBuffer *mMainOam;
+    /* 20 */ struct OamBuffer *mSubOam;
 };
 
 extern u16 gConsoleTestText[16];

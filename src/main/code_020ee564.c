@@ -98,7 +98,7 @@ BOOL IsKeepTrickButtonAllowed(void) {
 
     console = gConsole;
     zero = (enum func_020eefc0_inline_enum)(0);
-    if (console->mKeep.mUnk_10 != 0) {
+    if (console->mKeep.mTrickButtonBlocked != 0) {
         return zero;
     }
     kind = console->mMode;
@@ -338,7 +338,7 @@ void ChangeConsoleScene(s32 sceneId) {
     }
     ClearLayer(2);
     func_021024a8();
-    gConsole->mLayers[0].mBgImage.mUnk_20 = 1;
+    gConsole->mLayers[0].mBgImage.mBgCntLow2 = 1;
     handlers->mInit(&gConsole->mSceneWork);
     gConsole->mState = 1;
     gConsole->mSetupEnterPending = 1;

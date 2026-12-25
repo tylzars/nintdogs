@@ -273,15 +273,15 @@ void ReportKeepPress(struct KeepState *keep) {
         gConsole->mKeepPressDone = 1;
         return;
     }
-    if (UpdateButton(&keep->mUnk_e4) != 0) {
+    if (UpdateButton(&keep->mSubItemButton) != 0) {
         ReportKeepScreenPress();
         return;
     }
-    if (UpdateButton(&keep->mUnk_120) != 0) {
+    if (UpdateButton(&keep->mMainItemButton) != 0) {
         ReportKeepScreenPress();
         return;
     }
-    if (UpdateButton(&keep->mUnk_15c) != 0) {
+    if (UpdateButton(&keep->mTrickButton) != 0) {
         gConsole->mTouchBlocked = FALSE;
         gConsole->mKeepPressDone = 3;
     }

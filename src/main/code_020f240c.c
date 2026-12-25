@@ -54,7 +54,7 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *
 
     chars = gTextBoxPool->mUnk_7348;
     entryIndex = cellLayout->mCells[cellEntry].mImage;
-    parts = &box->mUnk_18B;
+    parts = &box->mObjData;
     objCount = GetLayoutEntryRecordCount(cells, entryIndex);
     size = GetLayoutEntry(cells, entryIndex);
     parts->mObjs = GetLayoutEntryFirstRecord(cells, entryIndex);
@@ -67,12 +67,12 @@ void InitObjTextBox(struct TextBox *box, Unk02085d14 *cells, struct CellLayout *
     box->mChars = chars;
     box->mLayer = layer;
     parts->mCellEntry = entryIndex;
-    box->mUnk_18B.mKey = cellEntry;
+    box->mObjData.mKey = cellEntry;
     parts->mObjCount = objCount;
     parts->mVramOffset = vramBase + (firstChar << 7);
     i = 0;
     if (objCount > 0) {
-        partsAlias = &box->mUnk_18B;
+        partsAlias = &box->mObjData;
         for (; i < objCount; i++) {
             attr = parts->mObjs->mRecords[i].mAttr01;
             shape = (attr >> 0x1e) + ((attr << 0x10) >> 0x1e << 2);

@@ -176,7 +176,7 @@ void InitScriptMessage(struct Unk020f66a4 *player) {
 }
 
 // Sets the camera view that the script choice picks, by the current camera mode.
-void ApplyScriptCameraChoice(struct Unk020cbf5c *window) {
+void ApplyScriptCameraChoice(struct ScriptWindow *window) {
     s32 cameraMode;
     s32 followChoice;
     s32 viewChoice;
@@ -187,7 +187,7 @@ void ApplyScriptCameraChoice(struct Unk020cbf5c *window) {
         default:
             return;
         case 7:
-            followChoice = window->mUnk_16;
+            followChoice = window->mCameraChoice;
             switch (followChoice) {
                 default:
                     return;
@@ -200,7 +200,7 @@ void ApplyScriptCameraChoice(struct Unk020cbf5c *window) {
             }
             break;
         case 0xa:
-            viewChoice = window->mUnk_16;
+            viewChoice = window->mCameraChoice;
             switch (viewChoice) {
                 default:
                     return;
@@ -213,7 +213,7 @@ void ApplyScriptCameraChoice(struct Unk020cbf5c *window) {
             }
             break;
         case 0xe:
-            showChoice = window->mUnk_16;
+            showChoice = window->mCameraChoice;
             switch (showChoice) {
                 default:
                     return;
@@ -228,18 +228,18 @@ void ApplyScriptCameraChoice(struct Unk020cbf5c *window) {
     }
 }
 
-void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window) {
+void ProcessScriptCommand(struct Unk020f66a4 *player, struct ScriptWindow *window) {
     s32 command;
     s32 argument;
 
-    command = window->mUnk_02;
+    command = window->mCommand;
     switch (command) {
         case 2:
         case 3:
             ClearScriptText();
             break;
         case 4:
-            argument = window->mUnk_12;
+            argument = window->mTalkTag;
             switch (argument) {
                 case 1:
                     player->mTalkKind = 1;
@@ -263,10 +263,10 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window
             player->mUnk_14 = 1;
             break;
         case 9:
-            SetTalkVolumePercent(window->mUnk_1c);
+            SetTalkVolumePercent(window->mVolumePercent);
             break;
         case 0xa:
-            MoveMusicPercent(window->mUnk_1c);
+            MoveMusicPercent(window->mVolumePercent);
             break;
         case 0xb:
             player->mUnk_18 = 1;
@@ -278,19 +278,19 @@ void ProcessScriptCommand(struct Unk020f66a4 *player, struct Unk020cbf5c *window
             ApplyScriptCameraChoice(window);
             break;
     }
-    if (window->mUnk_00 != 3) {
+    if (window->mState != 3) {
         return;
     }
     if (IsScriptNextPressed() == 0) {
         return;
     }
-    window->mUnk_44 = 1;
+    window->mAdvanceRequested = 1;
     SetScriptNextOpen(0);
 }
 
 void UpdateScriptMessage(struct Unk020f66a4 *player) {
     struct Console *console;
-    struct Unk020cbf5c *window;
+    struct ScriptWindow *window;
     s32 windowState;
     s32 touchBits;
     s32 windowFlags;
@@ -302,20 +302,21 @@ void UpdateScriptMessage(struct Unk020f66a4 *player) {
     if (player->mEnabled == 0) {
         return;
     }
-    windowState = window->mUnk_00;
+    windowState = window->mState;
     isWaitingNext = windowState == 3 ? 1 : 0;
     touchBits = gTouchState.mFlags;
-    windowFlags = window->mUnk_08;
+    windowFlags = window->mFlags;
     isTouched = (touchBits & 2) != 0;
     if ((windowFlags & 2) == 0 && isTouched != 0 && !isWaitingNext) {
         TryHurryScriptWindow(window);
     }
     if (UpdateScriptWindow(window) != 0) {
-        PrintObjTextBoxNthChar(0, 4, 2, 2, 1, 3, gConsole->mMessageWindow.mUnk_5a, window->mUnk_14, window->mUnk_58, 0);
+        PrintObjTextBoxNthChar(0, 4, 2, 2, 1, 3, gConsole->mMessageWindow.mChars, window->mTextColor,
+                               window->mCharCount, 0);
         PlayTalkSound(player->mTalkKind);
     }
     ProcessScriptCommand(player, window);
-    if (window->mUnk_00 == 2) {
+    if (window->mState == 2) {
         player->mFinished = TRUE;
         player->mUnk_34 = 0;
         player->mEnabled = FALSE;

@@ -2,11 +2,11 @@
 
 #include "types.h"
 
-struct Unk020cc510;
-struct Unk020cbf5c;
+struct NodePicks;
+struct ScriptWindow;
 struct FlowNode;
-struct Unk020cc510 *FindOrAddNodePicks(struct Unk020cbf5c *window, struct FlowNode *node);
-s32 PickRandomBranch(struct Unk020cbf5c *window, u16 branchCount);
-void ProcessScriptWindowBranch(struct Unk020cbf5c *window);
-void ProcessScriptWindowEvent(struct Unk020cbf5c *window);
-s32 UpdateScriptWindow(struct Unk020cbf5c *window);
+struct NodePicks *FindOrAddNodePicks(struct ScriptWindow *window, struct FlowNode *node);
+s32 PickRandomBranch(struct ScriptWindow *window, u16 branchCount);
+void ProcessScriptWindowBranch(struct ScriptWindow *window);
+void ProcessScriptWindowEvent(struct ScriptWindow *window);
+s32 UpdateScriptWindow(struct ScriptWindow *window);

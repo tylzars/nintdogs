@@ -136,7 +136,7 @@ void QueueMainBg2Transfer(struct BgImage *image) {
     if (image->mScreenMaps[0] == NULL) {
         return;
     }
-    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | image->mUnk_20;
+    reg_G2_BG2CNT = (reg_G2_BG2CNT & ~3) | image->mBgCntLow2;
     reg_G2_BG2CNT &= ~0x40;
     reg_G2_BG2CNT = (reg_G2_BG2CNT & 0x43) | 0x80c;
     NNS_GfdRegisterNewVramTransferTask(6, 0, image->mChars, image->mCharSize);

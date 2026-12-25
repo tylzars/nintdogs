@@ -179,8 +179,8 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     objData = GetLayoutObjData(nceData);
     record = GetLayoutEntryFirstRecord(nceData, image);
     freeSlot->mChars = objData + (record->mCharIndex << 7);
-    freeSlot->mUnk_08 = layout;
-    freeSlot->mUnk_0c = nceData;
+    freeSlot->mCellLayout = layout;
+    freeSlot->mImages = nceData;
     freeSlot->mPalette = palette->mRawData + (paletteIndex << 5);
     gLastLayoutCell = source;
     imageRange = GetLayoutEntry(nceData, source->mImage);

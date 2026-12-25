@@ -174,45 +174,44 @@ s32 EaseCubeOutIn(s32 progress) {
 
 #define OAM_BUFFER_CLEAR_VALUE 0xc0
 // An OAM buffer: entries are collected here and copied to OAM later.
-struct Unk02006cb4 *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries) {
-    struct Unk02006cb4 *buffer;
+struct OamBuffer *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries) {
+    struct OamBuffer *buffer;
     vu32 fill;
 
-    buffer = HeapAlloc(heap, sizeof(struct Unk02006cb4));
+    buffer = HeapAlloc(heap, sizeof(struct OamBuffer));
     if (buffer) {
-        buffer->mUnk_00 = maxEntries;
-        buffer->mUnk_02 = 0;
-        buffer->mUnk_04 = HeapAlloc(heap, (maxEntries << 3));
-        buffer->mUnk_02 = 0;
+        buffer->mMaxEntries = maxEntries;
+        buffer->mEntryCount = 0;
+        buffer->mEntries = HeapAlloc(heap, (maxEntries << 3));
+        buffer->mEntryCount = 0;
         fill = OAM_BUFFER_CLEAR_VALUE;
-        MIi_CpuClear32(fill, buffer->mUnk_04, buffer->mUnk_00 << 3);
+        MIi_CpuClear32(fill, buffer->mEntries, buffer->mMaxEntries << 3);
     }
     return buffer;
 }
 
-void AddOamBufferEntry(struct Unk02006cb4 *buffer, struct OamEntry *source) {
+void AddOamBufferEntry(struct OamBuffer *buffer, struct OamEntry *source) {
     u32 used;
     struct OamEntry *entries;
     struct OamEntry *entry;
 
-    used = buffer->mUnk_02;
-    if (used >= buffer->mUnk_00) {
+    used = buffer->mEntryCount;
+    if (used >= buffer->mMaxEntries) {
         return;
     }
-    entries = buffer->mUnk_04;
+    entries = buffer->mEntries;
     entry = &entries[used];
     entry->mAttr01 = source->mAttr01;
     entry->mCharAttr = source->mCharAttr;
-    buffer->mUnk_02++;
+    buffer->mEntryCount++;
 }
 
-void AddOamBufferCell(struct Unk02006cb4 *buffer, void *cell, s32 *mtx, void *trans, u16 affineIndex,
-                      s32 doubleAffine) {
+void AddOamBufferCell(struct OamBuffer *buffer, void *cell, s32 *mtx, void *trans, u16 affineIndex, s32 doubleAffine) {
     s32 used;
 
-    used = buffer->mUnk_02;
-    buffer->mUnk_02 += NNS_G2dMakeCellToOams(buffer->mUnk_04 + used, (u16) (buffer->mUnk_00 - used), cell, mtx, trans,
-                                             affineIndex, doubleAffine);
+    used = buffer->mEntryCount;
+    buffer->mEntryCount += NNS_G2dMakeCellToOams(buffer->mEntries + used, (u16) (buffer->mMaxEntries - used), cell, mtx,
+                                                 trans, affineIndex, doubleAffine);
 }
 
 NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file) {

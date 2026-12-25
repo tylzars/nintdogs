@@ -158,14 +158,14 @@ void UpdateShopWhileFading(void) {
 }
 
 void DrawShopWhileFading(void) {
-    struct Unk02006cb4 *mainOam;
-    struct Unk02006cb4 *subOam;
+    struct OamBuffer *mainOam;
+    struct OamBuffer *subOam;
     void (*callback)(struct Unk0214d758 *);
 
     mainOam = gShopOamBuffers->mMainOam;
-    GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+    GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
     subOam = gShopOamBuffers->mSubOam;
-    GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
+    GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
     UpdateConsoleBeforeTransfer();
     callback = gSubCircleWipe.mUnk_14;
     if (callback != NULL) {
@@ -177,8 +177,8 @@ void DrawShopWhileFading(void) {
 
 s32 RunShopScreen(s32 shopKind) {
     s32 running;
-    struct Unk02006cb4 *mainOam;
-    struct Unk02006cb4 *subOam;
+    struct OamBuffer *mainOam;
+    struct OamBuffer *subOam;
     void (*callback)(struct Unk0214d758 *);
 
     running = TRUE;
@@ -198,9 +198,9 @@ s32 RunShopScreen(s32 shopKind) {
         }
         FinishDisplayFrame();
         mainOam = gShopOamBuffers->mMainOam;
-        GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+        GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
         subOam = gShopOamBuffers->mSubOam;
-        GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
+        GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
         UpdateConsoleBeforeTransfer();
         callback = gSubCircleWipe.mUnk_14;
         if (callback != NULL) {

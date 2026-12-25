@@ -87,8 +87,8 @@ void UpdateKeepItemCells(struct KeepState *keep) {
         SetCellVisible(1, 0x1b, shownState);
         SetCellVisible(1, 0x1d, shownState);
         SetCellVisible(3, 0x1d, shownState);
-        HideButton(&keep->mUnk_120);
-        HideButton(&keep->mUnk_e4);
+        HideButton(&keep->mMainItemButton);
+        HideButton(&keep->mSubItemButton);
         return;
     }
     itemState = 0;
@@ -136,17 +136,17 @@ void UpdateKeepItemCells(struct KeepState *keep) {
     SetCellVisible(1, 0x1b, (keep->mItemIconVisible));
     keep->mPrevItemIconVisible = keep->mItemIconVisible;
     onMain = keep->mTouchOnMain;
-    buttonState = keep->mUnk_120.mState;
+    buttonState = keep->mMainItemButton.mState;
     onSub = (onMain == 0);
     if (buttonState == 4) {
         SetCellVisible(1, 0x1c, onMain);
     } else {
-        SetButtonVisible(&keep->mUnk_120, onMain);
+        SetButtonVisible(&keep->mMainItemButton, onMain);
     }
-    if (keep->mUnk_e4.mState == BUTTON_STATE_DISABLED) {
+    if (keep->mSubItemButton.mState == BUTTON_STATE_DISABLED) {
         SetCellVisible(3, 0x1c, onSub);
     } else {
-        SetButtonVisible(&keep->mUnk_e4, onSub);
+        SetButtonVisible(&keep->mSubItemButton, onSub);
     }
     if (gConsole->mScene == 3) {
         SetCellVisible(1, 0x1d, 0);
@@ -283,20 +283,20 @@ void InitKeep(struct KeepState *keep, s32 isEnabled) {
         flag = 0;
     }
     keep->mTouchOnMain = flag;
-    keep->mUnk_48 = 0;
-    keep->mUnk_4c = 0;
+    keep->mWirelessCellBlinking = 0;
+    keep->mWirelessBlinkTimer = 0;
     keep->mItemIconVisible = 0;
     keep->mPrevItemIconVisible = 0;
     keep->mItemIconPending = 0;
-    keep->mUnk_5c = 0;
-    keep->mUnk_60 = 0;
+    keep->mMainTrickButtonVisible = 0;
+    keep->mSubTrickButtonVisible = 0;
     keep->mBackButtonVisible = 1;
     keep->mUseAltBackButton = 0;
     InitButton(&keep->mSubBackButton, 3, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
     InitButton(&keep->mMainBackButton, 1, 0x17, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    InitButton(&keep->mUnk_e4, 3, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    InitButton(&keep->mUnk_120, 1, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
-    InitButton(&keep->mUnk_15c, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mSubItemButton, 3, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mMainItemButton, 1, 0x1c, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
+    InitButton(&keep->mTrickButton, 1, 0x1e, 0, 0, 0, 1, 2, 2, 0xa, 0xa);
 }
 
 void SetupKeep(struct KeepState *keep) {
@@ -310,12 +310,12 @@ void SetupKeep(struct KeepState *keep) {
         gConsole->mKeep.mOtherButtonsHidden = 1;
         InitSlideByOffset(&keep->mSubBackSlide, 3, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
         InitSlideByOffset(&keep->mMainBackSlide, 1, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
-        InitSlide(&keep->mUnk_1d8, 3, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
-        InitSlide(&keep->mUnk_1f8, 1, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
+        InitSlide(&keep->mSubItemSlide, 3, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
+        InitSlide(&keep->mMainItemSlide, 1, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
         PlaceSlideIn(&keep->mSubBackSlide);
         PlaceSlideIn(&keep->mMainBackSlide);
-        PlaceSlideIn(&keep->mUnk_1d8);
-        PlaceSlideIn(&keep->mUnk_1f8);
+        PlaceSlideIn(&keep->mSubItemSlide);
+        PlaceSlideIn(&keep->mMainItemSlide);
         SetKeepBlink(0);
         return;
     }

@@ -92,7 +92,7 @@ s32 FindOrCreateObjTextBox(s32 layer, Unk02085d14 *cells, struct CellLayout *cel
         freeBox = &gTextBoxPool->mBoxes;
         for (i = 0; i < 0x18; i++) {
             if (freeBox->mUsed != 0 && freeBox->mIsObj != 0) {
-                count += freeBox->mUnk_18B.mTileCount;
+                count += freeBox->mObjData.mTileCount;
             }
             freeBox++;
         }
@@ -113,7 +113,7 @@ void SetObjTextBoxPalette(s32 layer, s32 boxIndex, s32 palette) {
     if (boxIndex < 0 || boxIndex > 0x18) {
         return;
     }
-    parts = &boxes[boxIndex].mUnk_18B;
+    parts = &boxes[boxIndex].mObjData;
     i = 0;
     if (parts->mObjCount > 0) {
         do {
@@ -163,7 +163,7 @@ s32 CountObjTextBoxTiles(void) {
     box = &gTextBoxPool->mBoxes;
     for (i = 0; i < 0x18; i++) {
         if (box->mUsed != 0 && box->mIsObj != 0) {
-            tiles += box->mUnk_18B.mTileCount;
+            tiles += box->mObjData.mTileCount;
         }
         box++;
     }
@@ -177,7 +177,7 @@ void PrintBgTextBoxChar(s32 layer, s32 boxIndex, s32 posX, s32 posY, u16 code, s
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
     font = gFont;
     SetFallbackChar(font, 0xe011);
-    DrawChar(font, (struct TextCanvas *) &box->mData.mUnk_0c, posX, posY, code, color);
+    DrawChar(font, (struct TextCanvas *) &box->mData.mCanvas, posX, posY, code, color);
     box->mData.mBgUploadPending = 1;
 }
 
@@ -246,7 +246,7 @@ void InitBgTextBoxMap(s32 layer, struct TextBox *box) {
         }
     }
     box->mChars = (u8 *) GetBgTextBoxChars(gTextBoxPool, parts);
-    InitTextCanvas((struct TextCanvas *) &parts->mUnk_0c, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
+    InitTextCanvas((struct TextCanvas *) &parts->mCanvas, box->mChars, (u16) (width << 3), (u16) (height << 3), 0, 0);
     parts->mBgUploadPending = 1;
 }
 

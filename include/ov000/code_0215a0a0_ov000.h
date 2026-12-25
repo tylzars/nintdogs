@@ -5,12 +5,12 @@
 
 struct View3d;
 struct DisplaySettings;
-struct Unk02006cb4;
+struct OamBuffer;
 struct DualOamBuffers;
 
 struct DualOamBuffers {
-    /* 0 */ struct Unk02006cb4 *mMainOam;
-    /* 4 */ struct Unk02006cb4 *mSubOam;
+    /* 0 */ struct OamBuffer *mMainOam;
+    /* 4 */ struct OamBuffer *mSubOam;
 };
 
 extern struct View3d *gShopScene;

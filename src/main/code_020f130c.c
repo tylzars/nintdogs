@@ -116,7 +116,7 @@ void PrintBgTextBox(s32 layer, struct LabelLayout *labelLayout, s32 boxIndex, s3
 
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
     parts = &box->mData;
-    canvas = &parts->mUnk_0c;
+    canvas = &parts->mCanvas;
     label = GetLayoutLabel(labelLayout, labelIndex);
     spaceX = label->mCharSpacing;
     spaceY = label->mLineSpacing;

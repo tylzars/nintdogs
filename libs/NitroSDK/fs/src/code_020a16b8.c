@@ -123,7 +123,7 @@ void InitDogHotelTopScene(void) {
     SetCellVisible(2, 7, 0);
     ResetKeepButtons();
     SetKeepTouchEnabled(0);
-    gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
+    gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;
 }
 
 void NopUpdateDogHotelTopScene(void) {}

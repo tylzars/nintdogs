@@ -8,7 +8,7 @@
 #define OBJ_TEST_LEAD_LAST 1
 #define OBJ_TEST_LEAD_AVERAGE 2
 #define OBJ_TEST_HISTORY_COUNT 5
-struct Unk02006cb4;
+struct OamBuffer;
 struct Unk0214cf5cB;
 struct ObjTest;
 struct ObjTestPoint;
@@ -21,7 +21,7 @@ struct ObjTestPoint {
 struct ObjTest {
     /* 00 */ s32 mUnk_00;
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct Unk02006cb4 *mOam;
+    /* 08 */ struct OamBuffer *mOam;
     /* 0c */ NNSG2dCellDataBank *mCellBank;
     /* 10 */ struct Unk0214cf5cB *mChars;
     /* 14 */ NNSG2dPaletteData *mPalette;

@@ -31,7 +31,7 @@ struct StartupMemory {
     /* 10 */ void *mArenaLo;
     /* 14 */ NNSFndHeapHandle mHeap;
     /* 18 */ struct HeapCall mRootHeapCall;
-    /* 34 */ NNSFndHeapHandle mUnk_34;
+    /* 34 */ NNSFndHeapHandle mArena4RootHeap;
 };
 
 struct KeyState {
@@ -109,11 +109,11 @@ struct FrameCallbacks;
 struct Bg01Cnt;
 struct BrightnessFade;
 struct OamEntry;
-struct Unk02006cb4;
-struct Unk0207e314;
+struct OamBuffer;
+struct HeapAllocator;
 struct LabelLayout;
 struct ShopParams;
-struct Unk020cbf5c;
+struct ScriptWindow;
 struct BgImage;
 struct DateHour;
 struct DateTime;
@@ -236,16 +236,16 @@ struct BrightnessFade {
     /* 1a */ s8 mLineBrightness[0xc0];
 };
 
-struct Unk02006cb4 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ struct OamEntry *mUnk_04;
+struct OamBuffer {
+    /* 0 */ u16 mMaxEntries;
+    /* 2 */ u16 mEntryCount;
+    /* 4 */ struct OamEntry *mEntries;
 };
 
-struct Unk0207e314 {
-    /* 0 */ const struct HeapAllocatorFuncs *mUnk_00;
-    /* 4 */ NNSFndHeapHandle mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct HeapAllocator {
+    /* 0 */ const struct HeapAllocatorFuncs *mFuncs;
+    /* 4 */ NNSFndHeapHandle mHeap;
+    /* 8 */ s32 mAlignment;
     /* c */ s32 mUnk_0c;
 };
 
@@ -291,48 +291,48 @@ struct ShopParams {
     /* 18 */ s32 mExitRequested;
 };
 
-struct Unk020cc510 {
-    /* 0 */ struct FlowNode *mUnk_00;
-    /* 4 */ u16 mUnk_04;
+struct NodePicks {
+    /* 0 */ struct FlowNode *mNode;
+    /* 4 */ u16 mPickedMask;
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk020cbf5c {
-    /* 000 */ s16 mUnk_00;
-    /* 002 */ u16 mUnk_02;
-    /* 004 */ s16 mUnk_04;
-    /* 006 */ s16 mUnk_06;
-    /* 008 */ u16 mUnk_08;
-    /* 00a */ s16 mUnk_0a;
-    /* 00c */ s16 mUnk_0c;
-    /* 00e */ s16 mUnk_0e;
-    /* 010 */ s16 mUnk_10;
-    /* 012 */ u16 mUnk_12;
-    /* 014 */ s16 mUnk_14;
-    /* 016 */ u16 mUnk_16;
-    /* 018 */ s16 mUnk_18;
-    /* 01a */ s16 mUnk_1a;
-    /* 01c */ u16 mUnk_1c;
+struct ScriptWindow {
+    /* 000 */ s16 mState;
+    /* 002 */ u16 mCommand;
+    /* 004 */ s16 mCharFrameCount;
+    /* 006 */ s16 mCharFrames;
+    /* 008 */ u16 mFlags;
+    /* 00a */ s16 mWaitTimer;
+    /* 00c */ s16 mPageWaitFrameCount;
+    /* 00e */ s16 mHurryTimer;
+    /* 010 */ s16 mCapitalizeNext;
+    /* 012 */ u16 mTalkTag;
+    /* 014 */ s16 mTextColor;
+    /* 016 */ u16 mCameraChoice;
+    /* 018 */ s16 mNodePickCount;
+    /* 01a */ s16 mPageWaitEnabled;
+    /* 01c */ u16 mVolumePercent;
     /* 01e */ u8 pad_1e[0x2];
-    /* 020 */ s32 mUnk_20;
+    /* 020 */ s32 mStartNodeIndex;
     /* 024 */ s32 (*mUnk_24)();
     /* 028 */ u16 *(*mUnk_28)(u32, u32);
-    /* 02c */ struct Unk020cb9f8 *mUnk_2c;
-    /* 030 */ struct FlowNode *mUnk_30;
-    /* 034 */ u16 mUnk_34;
+    /* 02c */ struct Unk020cb9f8 *mMessages;
+    /* 030 */ struct FlowNode *mNode;
+    /* 034 */ u16 mTextDepth;
     /* 036 */ u8 pad_36[0x2];
-    /* 038 */ u16 *mUnk_38[2];
-    /* 040 */ s32 mUnk_40;
-    /* 044 */ u16 mUnk_44;
-    /* 046 */ u16 mUnk_46;
-    /* 048 */ s16 mUnk_48;
+    /* 038 */ u16 *mTexts[2];
+    /* 040 */ s32 mRandomSeed;
+    /* 044 */ u16 mAdvanceRequested;
+    /* 046 */ u16 mChoiceCount;
+    /* 048 */ s16 mChoice;
     /* 04a */ u8 pad_4a[0x2];
-    /* 04c */ s32 mUnk_4c[3];
-    /* 058 */ s16 mUnk_58;
-    /* 05a */ u16 mUnk_5a[0x100];
+    /* 04c */ s32 mChoiceValues[3];
+    /* 058 */ s16 mCharCount;
+    /* 05a */ u16 mChars[0x100];
     /* 25a */ u8 pad_25a[0x2];
-    /* 25c */ struct Unk020cc510 mUnk_25c[0x20];
-    /* 35c */ s32 mUnk_35c;
+    /* 25c */ struct NodePicks mNodePicks[0x20];
+    /* 35c */ s32 mHurryBlocked;
 };
 
 struct BgImage {
@@ -341,7 +341,7 @@ struct BgImage {
     /* 08 */ void *mChars;
     /* 0c */ struct Unk02073888B *mPalette;
     /* 10 */ u16 *mScreenMaps[4];
-    /* 20 */ s32 mUnk_20;
+    /* 20 */ s32 mBgCntLow2;
 };
 
 struct CellState {
@@ -357,8 +357,8 @@ struct CellState {
 struct IconSlot {
     /* 00 */ s32 mTransferPending;
     /* 04 */ void *mChars;
-    /* 08 */ NNSG2dBinaryFileHeader *mUnk_08;
-    /* 0c */ Unk02085d14 *mUnk_0c;
+    /* 08 */ NNSG2dBinaryFileHeader *mCellLayout;
+    /* 0c */ Unk02085d14 *mImages;
     /* 10 */ void *mPalette;
     /* 14 */ s32 mCharSize;
     /* 18 */ s32 mCharIndex;
@@ -382,7 +382,7 @@ struct BgTextBoxData {
     /* 004 */ u16 *mScreenMap;
     /* 008 */ u16 mMapX;
     /* 00a */ u16 mMapY;
-    /* 00c */ s32 mUnk_0c;
+    /* 00c */ s32 mCanvas;
     /* 010 */ u8 pad_10[0xc];
     /* 01c */ u16 mTileStart;
     /* 01e */ u16 mPalette;
@@ -417,7 +417,7 @@ struct TextBox {
     /* 14 */ s32 mCharSize;
     union {
         /* 18 */ struct BgTextBoxData mData;
-        /* 18 */ struct ObjTextBoxData mUnk_18B;
+        /* 18 */ struct ObjTextBoxData mObjData;
     };
 };
 
@@ -466,30 +466,30 @@ struct KeepState {
     /* 004 */ s32 mTouchEnabled;
     /* 008 */ s32 mBackButtonBlocked;
     /* 00c */ s32 mOtherButtonsHidden;
-    /* 010 */ s32 mUnk_10;
+    /* 010 */ s32 mTrickButtonBlocked;
     /* 014 */ s32 mTouchOnMain;
     /* 018 */ s32 mPrevTouchOnMain;
     /* 01c */ s32 mTouchOnMainChanged;
     /* 020 */ u8 pad_20[0x28];
-    /* 048 */ s32 mUnk_48;
-    /* 04c */ s16 mUnk_4c;
+    /* 048 */ s32 mWirelessCellBlinking;
+    /* 04c */ s16 mWirelessBlinkTimer;
     /* 04e */ u8 pad_4e[0x2];
     /* 050 */ s32 mItemIconVisible;
     /* 054 */ s32 mPrevItemIconVisible;
     /* 058 */ s32 mItemIconPending;
-    /* 05c */ s32 mUnk_5c;
-    /* 060 */ s32 mUnk_60;
+    /* 05c */ s32 mMainTrickButtonVisible;
+    /* 060 */ s32 mSubTrickButtonVisible;
     /* 064 */ s32 mBackButtonVisible;
     /* 068 */ s32 mUseAltBackButton;
     /* 06c */ struct TouchButton mSubBackButton;
     /* 0a8 */ struct TouchButton mMainBackButton;
-    /* 0e4 */ struct TouchButton mUnk_e4;
-    /* 120 */ struct TouchButton mUnk_120;
-    /* 15c */ struct TouchButton mUnk_15c;
+    /* 0e4 */ struct TouchButton mSubItemButton;
+    /* 120 */ struct TouchButton mMainItemButton;
+    /* 15c */ struct TouchButton mTrickButton;
     /* 198 */ struct CellSlide mSubBackSlide;
     /* 1b8 */ struct CellSlide mMainBackSlide;
-    /* 1d8 */ struct CellSlide mUnk_1d8;
-    /* 1f8 */ struct CellSlide mUnk_1f8;
+    /* 1d8 */ struct CellSlide mSubItemSlide;
+    /* 1f8 */ struct CellSlide mMainItemSlide;
     /* 218 */ s32 mBlinkKind;
     /* 21c */ s32 mBlinkFrames;
     /* 220 */ s32 mBlinkEnabled;
@@ -706,8 +706,8 @@ struct Console {
     /* 01dd0 */ s32 mDogReportDogIndex;
     /* 01dd4 */ s32 mTrickListDogIndex;
     /* 01dd8 */ u8 pad_1dd8[0xc];
-    /* 01de4 */ struct Unk02006cb4 *mMainOamBuffer;
-    /* 01de8 */ struct Unk02006cb4 *mSubOamBuffer;
+    /* 01de4 */ struct OamBuffer *mMainOamBuffer;
+    /* 01de8 */ struct OamBuffer *mSubOamBuffer;
     /* 01dec */ struct CellLayer mLayers[4];
     /* 0283c */ struct CellState mCellStates[4][0x80];
     /* 0483c */ u32 mUnk_483c;
@@ -742,7 +742,7 @@ struct Console {
     /* 048c0 */ s32 mMainMenuChoice;
     /* 048c4 */ s32 mMapChoice;
     /* 048c8 */ u16 mTextBuffer[0x200];
-    /* 04cc8 */ struct Unk020cbf5c mMessageWindow;
+    /* 04cc8 */ struct ScriptWindow mMessageWindow;
     /* 05028 */ struct KeepState mKeep;
     /* 05254 */ struct PanelState mPanel;
     /* 053f4 */ struct ClockState mClock;
@@ -866,31 +866,31 @@ extern struct Unk0214d628B *gDebugMonitor;
 
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
-static inline void ResetOamBuffer_inline(struct Unk02006cb4 *buffer) {
+static inline void ResetOamBuffer_inline(struct OamBuffer *buffer) {
     vu32 fillValue;
 
-    buffer->mUnk_02 = 0;
+    buffer->mEntryCount = 0;
     fillValue = 0xc0;
-    MIi_CpuClear32(fillValue, buffer->mUnk_04, buffer->mUnk_00 << 3);
+    MIi_CpuClear32(fillValue, buffer->mEntries, buffer->mMaxEntries << 3);
 }
 
-static inline void ResetScriptWindowText_inline(struct Unk020cbf5c *window) {
+static inline void ResetScriptWindowText_inline(struct ScriptWindow *window) {
     s32 i;
     u32 j;
 
-    window->mUnk_08 = 0;
-    window->mUnk_1a = 1;
-    window->mUnk_0c = 0x1e;
-    window->mUnk_10 = 0;
-    window->mUnk_14 = 1;
-    window->mUnk_04 = gCharFrameCounts[5];
-    for (i = 0; i < window->mUnk_58; i++) {
-        window->mUnk_5a[i] = 0;
+    window->mFlags = 0;
+    window->mPageWaitEnabled = 1;
+    window->mPageWaitFrameCount = 0x1e;
+    window->mCapitalizeNext = 0;
+    window->mTextColor = 1;
+    window->mCharFrameCount = gCharFrameCounts[5];
+    for (i = 0; i < window->mCharCount; i++) {
+        window->mChars[i] = 0;
     }
-    window->mUnk_58 = 0;
-    window->mUnk_34 = 0;
+    window->mCharCount = 0;
+    window->mTextDepth = 0;
     for (j = 0; j < 2; j++) {
-        window->mUnk_38[j] = 0;
+        window->mTexts[j] = 0;
     }
 }
 

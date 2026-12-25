@@ -119,11 +119,11 @@ void SetConsoleMessageFile(s32 layer, s32 fileIndex, s32 sourceIndex) {
     gConsole->mLayers[layer].mMessages[fileIndex] = gMessageFiles->mUnk_04[sourceIndex];
 }
 
-void SetConsoleMainOamBuffer(struct Unk02006cb4 *oam) {
+void SetConsoleMainOamBuffer(struct OamBuffer *oam) {
     gConsole->mMainOamBuffer = oam;
 }
 
-struct Unk02006cb4 *SetConsoleSubOamBuffer(struct Unk02006cb4 *oam) {
+struct OamBuffer *SetConsoleSubOamBuffer(struct OamBuffer *oam) {
     gConsole->mSubOamBuffer = oam;
     return oam;
 }

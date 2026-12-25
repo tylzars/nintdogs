@@ -4,8 +4,8 @@
 
 struct Unk02081174;
 struct Unk020cb9f8;
-struct Unk020cbf5c;
-struct Unk020cc510;
+struct ScriptWindow;
+struct NodePicks;
 struct FlowNode;
 struct Unk02159e30B;
 

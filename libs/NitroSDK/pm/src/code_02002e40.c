@@ -181,9 +181,9 @@ void InitStartup(void) {
     arenaSize = (u32) OS_GetArenaLo(4);
     arenaSize = (u32) OS_GetArenaHi(4) - arenaSize;
     if (arenaSize == 0) {
-        gStartupMemory.mUnk_34 = NULL;
+        gStartupMemory.mArena4RootHeap = NULL;
     } else {
-        gStartupMemory.mUnk_34 = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), arenaSize, 1);
+        gStartupMemory.mArena4RootHeap = NNS_FndCreateExpHeapEx(OS_GetArenaLo(4), arenaSize, 1);
     }
     InitHeapCall(&gStartupMemory.mRootHeapCall, NULL);
     gStartupMemory.mRootHeapCall.mName = (s32) "MainProc";
@@ -200,7 +200,7 @@ NNSFndHeapHandle GetArenaHeap(void) {
 }
 
 NNSFndHeapHandle GetArena4RootHeap(void) {
-    return gStartupMemory.mUnk_34;
+    return gStartupMemory.mArena4RootHeap;
 }
 
 void InitHeapCall(struct HeapCall *call, s32 (*func)()) {

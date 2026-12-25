@@ -246,7 +246,7 @@ void StartKeepItemSlideIn(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    StartSlidePairIn_inline(&buttons->mUnk_1d8, &buttons->mUnk_1f8);
+    StartSlidePairIn_inline(&buttons->mSubItemSlide, &buttons->mMainItemSlide);
 }
 
 void StartKeepItemSlideOut(void) {
@@ -258,7 +258,7 @@ void StartKeepItemSlideOut(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    StartSlidePairOut_inline(&buttons->mUnk_1d8, &buttons->mUnk_1f8);
+    StartSlidePairOut_inline(&buttons->mSubItemSlide, &buttons->mMainItemSlide);
 }
 
 void PlaceKeepItemSlideOut(void) {
@@ -270,8 +270,8 @@ void PlaceKeepItemSlideOut(void) {
     if (manager->mKeep.mEnabled == 0) {
         return;
     }
-    PlaceSlideOut(&buttons->mUnk_1d8);
-    PlaceSlideOut(&buttons->mUnk_1f8);
+    PlaceSlideOut(&buttons->mSubItemSlide);
+    PlaceSlideOut(&buttons->mMainItemSlide);
 }
 
 void SetKeepItemSlideDelay(s32 frames) {
@@ -281,8 +281,8 @@ void SetKeepItemSlideDelay(s32 frames) {
     manager = gConsole;
     buttons = &manager->mKeep;
     if (manager->mKeep.mEnabled != 0) {
-        buttons->mUnk_1d8.mDelayFrameCount = (s64) frames;
-        buttons->mUnk_1f8.mDelayFrameCount = frames;
+        buttons->mSubItemSlide.mDelayFrameCount = (s64) frames;
+        buttons->mMainItemSlide.mDelayFrameCount = frames;
     }
 }
 

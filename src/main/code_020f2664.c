@@ -157,7 +157,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
         insertFunc = GetScriptTagTextWrapper;
     }
     for (i = 0; i < 0x18; i++) {
-        if (box->mLayer == layer && box->mUsed != 0 && box->mIsObj != 0 && key == box->mUnk_18B.mKey) {
+        if (box->mLayer == layer && box->mUsed != 0 && box->mIsObj != 0 && key == box->mObjData.mKey) {
             found = i;
             break;
         }
@@ -166,7 +166,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
     if (found < 0) {
         return;
     }
-    parts = &box->mUnk_18B;
+    parts = &box->mObjData;
     alignKindX = alignX.mBlockAlign;
     switch (alignKindX) {
         case 0:

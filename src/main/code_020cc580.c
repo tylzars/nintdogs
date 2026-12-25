@@ -15,37 +15,37 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-s32 TryHurryScriptWindow(struct Unk020cbf5c *window) {
+s32 TryHurryScriptWindow(struct ScriptWindow *window) {
     BOOL hurried;
 
     hurried = FALSE;
-    if (window->mUnk_0e <= 0 && window->mUnk_35c == 0) {
+    if (window->mHurryTimer <= 0 && window->mHurryBlocked == 0) {
         hurried = TRUE;
-        window->mUnk_04 = gCharFrameCounts[10];
-        window->mUnk_0e = 0x1e;
-        window->mUnk_08 |= 2;
+        window->mCharFrameCount = gCharFrameCounts[10];
+        window->mHurryTimer = 0x1e;
+        window->mFlags |= 2;
     }
     return hurried;
 }
 
-void StartScriptWindow(struct Unk020cbf5c *window, struct Unk020cb9f8 *file, s32 groupId, s32 labelId) {
+void StartScriptWindow(struct ScriptWindow *window, struct Unk020cb9f8 *file, s32 groupId, s32 labelId) {
     s32 node;
 
     node = FindFlowNodeIndex(file, groupId, labelId);
-    window->mUnk_00 = 1;
-    window->mUnk_2c = file;
-    window->mUnk_20 = node;
-    window->mUnk_30 = GetFlowNode(file, node);
+    window->mState = 1;
+    window->mMessages = file;
+    window->mStartNodeIndex = node;
+    window->mNode = GetFlowNode(file, node);
     ResetScriptWindowText_inline(window);
 }
 
-void ResetScriptWindow(struct Unk020cbf5c *window) {
-    window->mUnk_00 = 1;
-    window->mUnk_30 = GetFlowNode(window->mUnk_2c, window->mUnk_20);
+void ResetScriptWindow(struct ScriptWindow *window) {
+    window->mState = 1;
+    window->mNode = GetFlowNode(window->mMessages, window->mStartNodeIndex);
     ResetScriptWindowText_inline(window);
 }
 
-void ProcessScriptWindowTag(struct Unk020cbf5c *window) {
+void ProcessScriptWindowTag(struct ScriptWindow *window) {
     u16 *tag;
     u32 head;
     u32 firstWord;
@@ -60,7 +60,7 @@ void ProcessScriptWindowTag(struct Unk020cbf5c *window) {
     u32 firstByte;
 
     advance = 1;
-    tag = window->mUnk_38[window->mUnk_34];
+    tag = window->mTexts[window->mTextDepth];
     head = tag[1];
     firstWord = tag[3];
     code = ((u16) (head >> 8) << 16) | tag[2];
@@ -72,112 +72,112 @@ void ProcessScriptWindowTag(struct Unk020cbf5c *window) {
 
     switch (code) {
         case 0:
-            window->mUnk_00 = 3;
-            window->mUnk_02 = advance;
-            window->mUnk_1a = 0;
+            window->mState = 3;
+            window->mCommand = advance;
+            window->mPageWaitEnabled = 0;
             break;
         case 1:
-            if (window->mUnk_1a != 1) {
-                window->mUnk_02 = 2;
-                for (i = 0; i < window->mUnk_58; i++) {
-                    window->mUnk_5a[i] = 0;
+            if (window->mPageWaitEnabled != 1) {
+                window->mCommand = 2;
+                for (i = 0; i < window->mCharCount; i++) {
+                    window->mChars[i] = 0;
                 }
-                window->mUnk_58 = 0;
+                window->mCharCount = 0;
             } else {
-                window->mUnk_00 = 7;
-                window->mUnk_0a = window->mUnk_0c;
+                window->mState = 7;
+                window->mWaitTimer = window->mPageWaitFrameCount;
             }
             break;
         case 2:
-            if ((window->mUnk_08 & 2) == 0) {
-                window->mUnk_00 = 4;
-                window->mUnk_0a = firstWord;
+            if ((window->mFlags & 2) == 0) {
+                window->mState = 4;
+                window->mWaitTimer = firstWord;
             }
             break;
         case 8:
-            window->mUnk_00 = 4;
-            window->mUnk_0a = firstWord;
+            window->mState = 4;
+            window->mWaitTimer = firstWord;
             break;
         case 3:
             if (firstByte != 0 && firstByte < 11) {
-                window->mUnk_04 = gCharFrameCounts[firstByte];
+                window->mCharFrameCount = gCharFrameCounts[firstByte];
             }
             break;
         case 4:
-            window->mUnk_0c = firstWord;
+            window->mPageWaitFrameCount = firstWord;
             break;
         case 7:
             switch (firstWord) {
                 case 0:
-                    window->mUnk_02 = 6;
+                    window->mCommand = 6;
                     break;
                 case 1:
-                    window->mUnk_02 = 7;
+                    window->mCommand = 7;
                     break;
                 case 2:
-                    window->mUnk_02 = 8;
+                    window->mCommand = 8;
                     break;
             }
             break;
         case 9:
-            window->mUnk_10 = advance;
+            window->mCapitalizeNext = advance;
             break;
         case 0x60000:
-            window->mUnk_02 = 9;
-            window->mUnk_1c = firstWord;
+            window->mCommand = 9;
+            window->mVolumePercent = firstWord;
             break;
         case 0x10000:
-            window->mUnk_02 = 4;
-            window->mUnk_12 = advance;
+            window->mCommand = 4;
+            window->mTalkTag = advance;
             break;
         case 0x10001:
-            window->mUnk_02 = 4;
-            window->mUnk_12 = 2;
+            window->mCommand = 4;
+            window->mTalkTag = 2;
             break;
         case 0x10002:
-            window->mUnk_02 = 4;
-            window->mUnk_12 = 3;
+            window->mCommand = 4;
+            window->mTalkTag = 3;
             break;
         case 0x10003:
-            window->mUnk_02 = 4;
-            window->mUnk_12 = 4;
+            window->mCommand = 4;
+            window->mTalkTag = 4;
             break;
         case 0x40000:
-            window->mUnk_08 |= 1;
+            window->mFlags |= 1;
             break;
         case 0x60001:
-            window->mUnk_02 = 10;
-            window->mUnk_1c = firstWord;
+            window->mCommand = 10;
+            window->mVolumePercent = firstWord;
             break;
         case 0x70000:
-            window->mUnk_00 = 5;
-            window->mUnk_02 = 5;
-            window->mUnk_46 = 2;
-            window->mUnk_48 = -1;
-            window->mUnk_4c[0] = firstArg;
-            window->mUnk_4c[1] = secondArg;
-            window->mUnk_4c[2] = -1;
+            window->mState = 5;
+            window->mCommand = 5;
+            window->mChoiceCount = 2;
+            window->mChoice = -1;
+            window->mChoiceValues[0] = firstArg;
+            window->mChoiceValues[1] = secondArg;
+            window->mChoiceValues[2] = -1;
             break;
         case 0x70001:
-            window->mUnk_00 = 5;
-            window->mUnk_02 = 5;
-            window->mUnk_48 = -1;
-            window->mUnk_46 = 3;
-            window->mUnk_4c[0] = firstArg;
-            window->mUnk_4c[1] = secondArg;
-            window->mUnk_4c[2] = thirdArg;
+            window->mState = 5;
+            window->mCommand = 5;
+            window->mChoice = -1;
+            window->mChoiceCount = 3;
+            window->mChoiceValues[0] = firstArg;
+            window->mChoiceValues[1] = secondArg;
+            window->mChoiceValues[2] = thirdArg;
             break;
         case 0x70002:
-            window->mUnk_00 = 5;
-            window->mUnk_02 = 5;
-            window->mUnk_46 = advance;
-            window->mUnk_48 = -1;
-            window->mUnk_4c[0] = firstArg;
-            window->mUnk_4c[1] = -1;
-            window->mUnk_4c[2] = -1;
+            window->mState = 5;
+            window->mCommand = 5;
+            window->mChoiceCount = advance;
+            window->mChoice = -1;
+            window->mChoiceValues[0] = firstArg;
+            window->mChoiceValues[1] = -1;
+            window->mChoiceValues[2] = -1;
             break;
         case 0xff0000:
-            window->mUnk_14 = firstByte + 1;
+            window->mTextColor = firstByte + 1;
             break;
         case 0x30000:
         case 0x30002:
@@ -199,27 +199,27 @@ void ProcessScriptWindowTag(struct Unk020cbf5c *window) {
         case 0x30015:
             insert = window->mUnk_28(code, firstByte);
             advance = 0;
-            window->mUnk_38[window->mUnk_34] = (u16 *) (tagLength + (u32) window->mUnk_38[window->mUnk_34]);
-            window->mUnk_34++;
-            window->mUnk_38[window->mUnk_34] = insert;
+            window->mTexts[window->mTextDepth] = (u16 *) (tagLength + (u32) window->mTexts[window->mTextDepth]);
+            window->mTextDepth++;
+            window->mTexts[window->mTextDepth] = insert;
             break;
     }
     if (advance == 0) {
         return;
     }
-    window->mUnk_38[window->mUnk_34] = (u16 *) (tagLength + (u32) window->mUnk_38[window->mUnk_34]);
+    window->mTexts[window->mTextDepth] = (u16 *) (tagLength + (u32) window->mTexts[window->mTextDepth]);
     switch (code) {
         case 0:
         case 1:
-            insert = window->mUnk_38[window->mUnk_34];
+            insert = window->mTexts[window->mTextDepth];
             if (*insert == MESSAGE_CHAR_NEWLINE) {
-                window->mUnk_38[window->mUnk_34] = insert + 1;
+                window->mTexts[window->mTextDepth] = insert + 1;
             }
             break;
     }
 }
 
-s32 UpdateScriptWindowText(struct Unk020cbf5c *window) {
+s32 UpdateScriptWindowText(struct ScriptWindow *window) {
     BOOL ready;
     struct FlowNode *node;
     BOOL typed;
@@ -229,52 +229,52 @@ s32 UpdateScriptWindowText(struct Unk020cbf5c *window) {
 
     ready = FALSE;
     typed = FALSE;
-    node = window->mUnk_30;
-    if (!window->mUnk_38[window->mUnk_34]) {
-        window->mUnk_02 = 3;
-        window->mUnk_38[window->mUnk_34] = GetMessageText(window->mUnk_2c, node->mMessageIndex);
+    node = window->mNode;
+    if (!window->mTexts[window->mTextDepth]) {
+        window->mCommand = 3;
+        window->mTexts[window->mTextDepth] = GetMessageText(window->mMessages, node->mMessageIndex);
         return typed;
     } else {
-        window->mUnk_06++;
-        if (window->mUnk_06 >= window->mUnk_04) {
-            window->mUnk_06 = ready;
+        window->mCharFrames++;
+        if (window->mCharFrames >= window->mCharFrameCount) {
+            window->mCharFrames = ready;
             ready = TRUE;
         }
         if (ready != 0) {
-            code = *window->mUnk_38[window->mUnk_34];
+            code = *window->mTexts[window->mTextDepth];
             if (code == MESSAGE_CHAR_TAG) {
                 ProcessScriptWindowTag(window);
             } else {
-                if (window->mUnk_10 != 0) {
+                if (window->mCapitalizeNext != 0) {
                     code = GetUpperCaseChar(code);
-                    window->mUnk_10 = 0;
+                    window->mCapitalizeNext = 0;
                 }
                 if (code != 0) {
-                    window->mUnk_5a[window->mUnk_58] = code;
-                    window->mUnk_58++;
+                    window->mChars[window->mCharCount] = code;
+                    window->mCharCount++;
                 }
                 typed = TRUE;
                 if (code == 0) {
-                    depth = window->mUnk_34;
+                    depth = window->mTextDepth;
                     if (depth == 0) {
-                        if (window->mUnk_1a != 1) {
+                        if (window->mPageWaitEnabled != 1) {
                             nextNode = node->mParam;
                             if (nextNode != 0xffff) {
-                                window->mUnk_30 = GetFlowNode(window->mUnk_2c, nextNode);
+                                window->mNode = GetFlowNode(window->mMessages, nextNode);
                                 ResetScriptWindowText_inline(window);
                             } else {
-                                window->mUnk_00 = 2;
+                                window->mState = 2;
                             }
                         } else {
-                            window->mUnk_00 = 6;
-                            window->mUnk_0a = window->mUnk_0c;
+                            window->mState = 6;
+                            window->mWaitTimer = window->mPageWaitFrameCount;
                         }
                     } else {
-                        window->mUnk_38[depth] = NULL;
-                        window->mUnk_34--;
+                        window->mTexts[depth] = NULL;
+                        window->mTextDepth--;
                     }
                 } else {
-                    (*(u16 **) ((u8 *) window + window->mUnk_34 * 4 + 0x38))++;
+                    (*(u16 **) ((u8 *) window + window->mTextDepth * 4 + 0x38))++;
                 }
             }
         }

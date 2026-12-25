@@ -5,7 +5,7 @@
 #include "code_0209b8b4.h"
 #include "screen_data_unpack.h"
 
-struct Unk02006cb4;
+struct OamBuffer;
 struct Unk02073888B;
 struct Unk020cb9f8;
 struct SlidingCell;

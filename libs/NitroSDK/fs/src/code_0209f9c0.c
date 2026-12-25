@@ -89,5 +89,5 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
         OpenMessageWindow(8, 0x2457, 0, 0, 1);
         *greetingShown = TRUE;
     }
-    gConsole->mLayers[0].mBgImage.mUnk_20 = 3;
+    gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;
 }

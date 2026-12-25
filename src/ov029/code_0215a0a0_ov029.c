@@ -113,13 +113,13 @@ void UpdateCompeKind5Screen(void) {
 }
 
 void UploadCompeKind5Screen(void) {
-    struct Unk02006cb4 *mainOam;
-    struct Unk02006cb4 *subOam;
+    struct OamBuffer *mainOam;
+    struct OamBuffer *subOam;
 
     mainOam = gCompeKind5Screen->mMainOam;
-    GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+    GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
     subOam = gCompeKind5Screen->mSubOam;
-    GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
+    GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
     UpdateConsoleBeforeTransfer();
     NNS_GfdDoVramTransfer();
     UpdateConsoleAfterTransfer();
@@ -128,8 +128,8 @@ void UploadCompeKind5Screen(void) {
 // screen of the compe archive that runs a console made with kind 5
 s32 RunCompeKind5Screen(void) {
     BOOL running;
-    struct Unk02006cb4 *mainOam;
-    struct Unk02006cb4 *subOam;
+    struct OamBuffer *mainOam;
+    struct OamBuffer *subOam;
 
     running = TRUE;
     InitCompeKind5Screen();
@@ -144,9 +144,9 @@ s32 RunCompeKind5Screen(void) {
         }
         FinishDisplayFrame();
         mainOam = gCompeKind5Screen->mMainOam;
-        GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+        GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
         subOam = gCompeKind5Screen->mSubOam;
-        GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
+        GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
         UpdateConsoleBeforeTransfer();
         NNS_GfdDoVramTransfer();
         UpdateConsoleAfterTransfer();

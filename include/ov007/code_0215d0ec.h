@@ -5,11 +5,11 @@
 #include "ov007/code_0215a0a0_ov007.h"
 
 struct DisplaySettings;
-struct Unk02006cb4;
+struct OamBuffer;
 struct DisplaySettings *CreateRelayDisplay(NNSFndHeapHandle heap);
 void InitRelayScreen(void);
 void RunRelayScreen(void);
-struct Unk02006cb4 *GetRelayOam(void);
+struct OamBuffer *GetRelayOam(void);
 void InitRelayRecords(NNSFndHeapHandle heap);
 void SetRelayState(s32 state);
 void UpdateRelayExchange(void);

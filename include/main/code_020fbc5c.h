@@ -6,14 +6,14 @@
 #include "code_0209b160.h"
 #define CLOCK_HAND_NONE 0xffff
 
-struct Unk02006cb4;
+struct OamBuffer;
 struct CellLayout;
 struct CellState;
 struct Unk020fbca0;
 extern struct PanelHandlers gDcEndPanelHandlers;
 
 void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell);
-s32 DrawCellImage(Unk02085d14 *nceData, struct Unk02006cb4 *oamBuffer, LayoutAxis baseX, LayoutAxis baseY, s32 image,
+s32 DrawCellImage(Unk02085d14 *nceData, struct OamBuffer *oamBuffer, LayoutAxis baseX, LayoutAxis baseY, s32 image,
                   s32 charOffset, s32 priority, s32 unused);
 s32 DrawCellLayout(void *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset);
 s32 DrawLayoutCell(Unk02085d14 *nceData, struct CellLayout *layout, void *oamBuffer, void *cellStates, s32 charOffset,

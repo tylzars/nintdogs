@@ -94,7 +94,7 @@ void InitRelayScreen(void) {
     Vec3 *target;
     Vec3 *position;
     Vec3 *direction;
-    struct Unk02006cb4 *oam;
+    struct OamBuffer *oam;
     struct DebugMonitorParams heapGroup;
     volatile u32 fill;
     struct View3dParams sceneParams;
@@ -132,9 +132,9 @@ void InitRelayScreen(void) {
     UploadMessageWindow();
     gRelayScreen->mSubOam = CreateOamBuffer(heap, 0x80);
     oam = gRelayScreen->mSubOam;
-    oam->mUnk_02 = 0;
+    oam->mEntryCount = 0;
     fill = 0xc0;
-    MIi_CpuClear32(fill, oam->mUnk_04, oam->mUnk_00 << 3);
+    MIi_CpuClear32(fill, oam->mEntries, oam->mMaxEntries << 3);
     CreateVramTransferQueue(heap);
     InitRelayView(heap);
     reg_GX_DISPCNT |= 0x200;
@@ -146,12 +146,12 @@ void InitRelayScreen(void) {
     WaitIrqAndTurnOnDisplays();
 }
 
-static inline struct Unk02006cb4 *GetRelayScreenOam(void) {
+static inline struct OamBuffer *GetRelayScreenOam(void) {
     return gRelayScreen ? gRelayScreen->mSubOam : NULL;
 }
 
 void RunRelayScreen(void) {
-    struct Unk02006cb4 *oam;
+    struct OamBuffer *oam;
     u32 size;
     volatile u32 fill;
 
@@ -163,12 +163,12 @@ void RunRelayScreen(void) {
         UpdateRelayScreen();
         UpdateRelayView();
         FinishDisplayFrame();
-        size = GetRelayScreenOam()->mUnk_00 << 3;
-        GXS_LoadOAM(GetRelayScreenOam()->mUnk_04, 0, size);
+        size = GetRelayScreenOam()->mMaxEntries << 3;
+        GXS_LoadOAM(GetRelayScreenOam()->mEntries, 0, size);
         oam = gRelayScreen->mSubOam;
-        oam->mUnk_02 = 0;
+        oam->mEntryCount = 0;
         fill = 0xc0;
-        MIi_CpuClear32(fill, oam->mUnk_04, oam->mUnk_00 << 3);
+        MIi_CpuClear32(fill, oam->mEntries, oam->mMaxEntries << 3);
         UploadDebugTextScreen();
         ClearDebugText();
         NNS_GfdDoVramTransfer();
@@ -176,7 +176,7 @@ void RunRelayScreen(void) {
     }
 }
 
-struct Unk02006cb4 *GetRelayOam(void) {
+struct OamBuffer *GetRelayOam(void) {
     struct RelayScreen *screen;
 
     screen = gRelayScreen;

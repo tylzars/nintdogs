@@ -5,7 +5,7 @@
 #include "code_02085d14.h"
 #include "code_02085e80.h"
 
-struct Unk02006cb4;
+struct OamBuffer;
 struct DcPointPanel;
 struct CellState;
 struct Unk020fbca0;

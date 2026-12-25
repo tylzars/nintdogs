@@ -6,7 +6,7 @@
 
 struct View3d;
 struct DisplaySettings;
-struct Unk02006cb4;
+struct OamBuffer;
 struct RelayP2pWork;
 struct RelayRecord;
 struct RelayScreen;
@@ -18,7 +18,7 @@ struct RelayRecord {
 
 struct RelayScreen {
     /* 0 */ struct View3d *mScene;
-    /* 4 */ struct Unk02006cb4 *mSubOam;
+    /* 4 */ struct OamBuffer *mSubOam;
 };
 
 extern const ParentParameter gP2pParentParam;

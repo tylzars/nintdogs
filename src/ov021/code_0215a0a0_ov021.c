@@ -163,15 +163,15 @@ void UpdateObjTest(void) {
 }
 
 void UploadObjTestOam(void) {
-    struct Unk02006cb4 *oam;
+    struct OamBuffer *oam;
 
     oam = gObjTest->mOam;
-    GX_LoadOAM(oam->mUnk_04, 0, oam->mUnk_00 << 3);
+    GX_LoadOAM(oam->mEntries, 0, oam->mMaxEntries << 3);
 }
 
 s32 RunObjTest(void) {
     BOOL running;
-    struct Unk02006cb4 *oam;
+    struct OamBuffer *oam;
 
     running = TRUE;
     InitObjTest();
@@ -184,7 +184,7 @@ s32 RunObjTest(void) {
         }
         FinishDisplayFrame();
         oam = gObjTest->mOam;
-        GX_LoadOAM(oam->mUnk_04, 0, oam->mUnk_00 << 3);
+        GX_LoadOAM(oam->mEntries, 0, oam->mMaxEntries << 3);
         RecordFrameTimes();
     }
     StartFadeToFadedNegative(0x3c);

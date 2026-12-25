@@ -57,52 +57,52 @@ s32 IsNewDaySinceStamp(struct Unk020cd6bc *stamp, struct RTCDate *date, struct R
     return newDay;
 }
 
-void InitScriptWindowState(struct Unk020cbf5c *window) {
+void InitScriptWindowState(struct ScriptWindow *window) {
     s32 i;
-    struct Unk020cc510 *entry;
+    struct NodePicks *entry;
     u32 depth;
 
-    window->mUnk_00 = 0;
-    window->mUnk_02 = 0;
-    window->mUnk_04 = 5;
-    window->mUnk_06 = window->mUnk_04;
-    window->mUnk_08 = 0;
-    window->mUnk_0a = 0;
-    window->mUnk_0c = 0x1e;
-    window->mUnk_0e = 0;
-    window->mUnk_10 = 0;
-    window->mUnk_12 = 0;
-    window->mUnk_14 = 1;
-    window->mUnk_16 = 0;
-    window->mUnk_18 = 0;
-    window->mUnk_1a = 1;
-    window->mUnk_1c = 0x64;
-    window->mUnk_20 = -1;
+    window->mState = 0;
+    window->mCommand = 0;
+    window->mCharFrameCount = 5;
+    window->mCharFrames = window->mCharFrameCount;
+    window->mFlags = 0;
+    window->mWaitTimer = 0;
+    window->mPageWaitFrameCount = 0x1e;
+    window->mHurryTimer = 0;
+    window->mCapitalizeNext = 0;
+    window->mTalkTag = 0;
+    window->mTextColor = 1;
+    window->mCameraChoice = 0;
+    window->mNodePickCount = 0;
+    window->mPageWaitEnabled = 1;
+    window->mVolumePercent = 0x64;
+    window->mStartNodeIndex = -1;
     window->mUnk_24 = NULL;
     window->mUnk_28 = NULL;
-    window->mUnk_2c = NULL;
-    window->mUnk_30 = NULL;
-    window->mUnk_34 = 0;
+    window->mMessages = NULL;
+    window->mNode = NULL;
+    window->mTextDepth = 0;
     for (depth = 0; depth < 2; depth++) {
-        window->mUnk_38[depth] = NULL;
+        window->mTexts[depth] = NULL;
     }
-    window->mUnk_40 = OS_GetTick();
-    window->mUnk_44 = 0;
-    window->mUnk_46 = 0;
-    window->mUnk_48 = -1;
+    window->mRandomSeed = OS_GetTick();
+    window->mAdvanceRequested = 0;
+    window->mChoiceCount = 0;
+    window->mChoice = -1;
     for (i = 0; i < 3; i++) {
-        window->mUnk_4c[i] = -1;
+        window->mChoiceValues[i] = -1;
     }
-    window->mUnk_58 = 0;
+    window->mCharCount = 0;
     for (i = 0; i < 0x100; i++) {
-        window->mUnk_5a[i] = 0;
+        window->mChars[i] = 0;
     }
-    entry = window->mUnk_25c;
+    entry = window->mNodePicks;
     for (i = 0; i < 0x20; i++) {
-        entry->mUnk_00 = NULL;
-        entry->mUnk_04 = 0;
+        entry->mNode = NULL;
+        entry->mPickedMask = 0;
         entry->mUnk_06 = 0;
         entry++;
     }
-    window->mUnk_35c = 0;
+    window->mHurryBlocked = 0;
 }

@@ -51,9 +51,9 @@ static inline void HideOamEntries(void *entries, u32 size) {
     MIi_CpuClear32(fill, entries, size);
 }
 
-static inline void ResetOamBuffer(struct Unk02006cb4 *oamBuffer) {
-    oamBuffer->mUnk_02 = 0;
-    HideOamEntries(oamBuffer->mUnk_04, oamBuffer->mUnk_00 << 3);
+static inline void ResetOamBuffer(struct OamBuffer *oamBuffer) {
+    oamBuffer->mEntryCount = 0;
+    HideOamEntries(oamBuffer->mEntries, oamBuffer->mMaxEntries << 3);
 }
 
 s32 UpdateField(void) {

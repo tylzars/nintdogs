@@ -5,35 +5,35 @@
 #include "code_0207d4dc.h"
 #include "code_0207de5c.h"
 
-void *AllocFromExpHeapAllocator(struct Unk0207e314 *allocator, u32 size) {
-    return NNS_FndAllocFromExpHeapEx(allocator->mUnk_04, size, allocator->mUnk_08);
+void *AllocFromExpHeapAllocator(struct HeapAllocator *allocator, u32 size) {
+    return NNS_FndAllocFromExpHeapEx(allocator->mHeap, size, allocator->mAlignment);
 }
 
-void FreeToExpHeapAllocator(struct Unk0207e314 *allocator, void *block) {
-    NNS_FndFreeToExpHeap(allocator->mUnk_04, block);
+void FreeToExpHeapAllocator(struct HeapAllocator *allocator, void *block) {
+    NNS_FndFreeToExpHeap(allocator->mHeap, block);
 }
 
-void *AllocFromFrmHeapAllocator(struct Unk0207e314 *allocator, u32 size) {
-    return NNS_FndAllocFromFrmHeapEx(allocator->mUnk_04, size, allocator->mUnk_08);
+void *AllocFromFrmHeapAllocator(struct HeapAllocator *allocator, u32 size) {
+    return NNS_FndAllocFromFrmHeapEx(allocator->mHeap, size, allocator->mAlignment);
 }
 
 void NopFreeToFrmHeapAllocator(void) {}
 
-void *AllocFromAllocator(struct Unk0207e314 *allocator, s32 size) {
-    return allocator->mUnk_00->mAlloc(allocator, size);
+void *AllocFromAllocator(struct HeapAllocator *allocator, s32 size) {
+    return allocator->mFuncs->mAlloc(allocator, size);
 }
 
-void InitExpHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment) {
-    allocator->mUnk_00 = &gExpHeapAllocatorFuncs;
-    allocator->mUnk_04 = heap;
-    allocator->mUnk_08 = alignment;
+void InitExpHeapAllocator(struct HeapAllocator *allocator, struct NNSiFndHeapHead *heap, s32 alignment) {
+    allocator->mFuncs = &gExpHeapAllocatorFuncs;
+    allocator->mHeap = heap;
+    allocator->mAlignment = alignment;
     allocator->mUnk_0c = 0;
 }
 
-void InitFrmHeapAllocator(struct Unk0207e314 *allocator, struct NNSiFndHeapHead *heap, s32 alignment) {
-    allocator->mUnk_00 = &gFrmHeapAllocatorFuncs;
-    allocator->mUnk_04 = heap;
-    allocator->mUnk_08 = alignment;
+void InitFrmHeapAllocator(struct HeapAllocator *allocator, struct NNSiFndHeapHead *heap, s32 alignment) {
+    allocator->mFuncs = &gFrmHeapAllocatorFuncs;
+    allocator->mHeap = heap;
+    allocator->mAlignment = alignment;
     allocator->mUnk_0c = 0;
 }
 

@@ -139,8 +139,8 @@ void UpdateKeepTrickButton(struct KeepState *keep) {
             SetCellVisible(3, 0x1e, 1);
             break;
     }
-    keep->mUnk_5c = mainState;
-    keep->mUnk_60 = subState;
+    keep->mMainTrickButtonVisible = mainState;
+    keep->mSubTrickButtonVisible = subState;
 }
 
 // With wireless search on, blinks the Keep's wireless cell for a while after a signal
@@ -156,8 +156,8 @@ void UpdateKeepWirelessCell(struct KeepState *keep) {
     CopyOwnerStatus(&status);
     if (status.mPictoChatSearch != 0) {
         if (IsPictoChatFound() != 0 || IsPictoChatTimerActive() != 0) {
-            if (keep->mUnk_48 == 0) {
-                keep->mUnk_4c = KEEP_WIRELESS_BLINK_FRAMES;
+            if (keep->mWirelessCellBlinking == 0) {
+                keep->mWirelessBlinkTimer = KEEP_WIRELESS_BLINK_FRAMES;
             }
             gWirelessCellTimer = KEEP_WIRELESS_CELL_FRAMES;
             if (GetWirelessSearch() == 1) {
@@ -167,19 +167,19 @@ void UpdateKeepWirelessCell(struct KeepState *keep) {
         markTimer = gWirelessCellTimer;
         if (markTimer > 0) {
             gWirelessCellTimer = markTimer - 1;
-            keep->mUnk_48 = 1;
+            keep->mWirelessCellBlinking = 1;
         } else {
-            keep->mUnk_48 = 0;
+            keep->mWirelessCellBlinking = 0;
         }
         subVisible = keep->mTouchOnMain;
-        keep->mUnk_4c = keep->mUnk_4c - 1;
+        keep->mWirelessBlinkTimer = keep->mWirelessBlinkTimer - 1;
         mainVisible = subVisible == 0 ? 1 : 0;
-        blinkTimer = keep->mUnk_4c;
+        blinkTimer = keep->mWirelessBlinkTimer;
         if (blinkTimer < 0) {
-            if (keep->mUnk_48 != 0) {
-                keep->mUnk_4c = KEEP_WIRELESS_BLINK_FRAMES;
+            if (keep->mWirelessCellBlinking != 0) {
+                keep->mWirelessBlinkTimer = KEEP_WIRELESS_BLINK_FRAMES;
             } else {
-                keep->mUnk_4c = 0;
+                keep->mWirelessBlinkTimer = 0;
             }
             mainVisible = subVisible = 0;
         } else if (blinkTimer <= 0xf) {
@@ -266,14 +266,14 @@ void UpdateKeepTouch(struct KeepState *keep) {
                 }
                 break;
             case 2:
-                if (keep->mUnk_5c != 0 && IsKeepTrickButtonAllowed() != 0 &&
-                    PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
+                if (keep->mMainTrickButtonVisible != 0 && IsKeepTrickButtonAllowed() != 0 &&
+                    PressButton(&keep->mTrickButton, touchX, touchY) != 0) {
                     PlayCommonSoundWrapper(0x29);
                     gConsole->mTouchBlocked = 1;
                 }
                 break;
             case 3:
-                if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_120, touchX, touchY) != 0) {
+                if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mMainItemButton, touchX, touchY) != 0) {
                     PlayKeepItemButtonSound();
                     keep->mTouchEnabled = 0;
                     gConsole->mKeepPress = 4;
@@ -302,14 +302,14 @@ void UpdateKeepTouch(struct KeepState *keep) {
             PressKeepBackButton(3, keep, touchX, touchY);
             break;
         case 2:
-            if (keep->mUnk_60 != 0 && IsKeepTrickButtonAllowed() != 0 &&
-                PressButton(&keep->mUnk_15c, touchX, touchY) != 0) {
+            if (keep->mSubTrickButtonVisible != 0 && IsKeepTrickButtonAllowed() != 0 &&
+                PressButton(&keep->mTrickButton, touchX, touchY) != 0) {
                 PlayCommonSoundWrapper(0x29);
                 gConsole->mTouchBlocked = 1;
             }
             break;
         case 3:
-            if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mUnk_e4, touchX, touchY) != 0) {
+            if (keep->mOtherButtonsHidden == 0 && PressButton(&keep->mSubItemButton, touchX, touchY) != 0) {
                 PlayKeepItemButtonSound();
                 keep->mTouchEnabled = 0;
                 gConsole->mKeepPress = 4;
@@ -354,8 +354,8 @@ void UpdateKeepCells(struct KeepState *keep) {
     ReportKeepPress(keep);
     UpdateSlide(&keep->mSubBackSlide, 1);
     UpdateSlide(&keep->mMainBackSlide, 1);
-    UpdateSlide(&keep->mUnk_1d8, 0);
-    UpdateSlide(&keep->mUnk_1f8, 0);
+    UpdateSlide(&keep->mSubItemSlide, 0);
+    UpdateSlide(&keep->mMainItemSlide, 0);
     if (keep->mBlinkEnabled == 0) {
         return;
     }

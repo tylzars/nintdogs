@@ -275,7 +275,7 @@ void UploadCompeLogo(void) {
 
 void UpdateCompeLogo(void) {
     struct Unk02159e9cB *logo;
-    struct Unk02006cb4 *oam;
+    struct OamBuffer *oam;
     s32 frames;
     s32 firstPos[2];
     s32 secondPos[2];

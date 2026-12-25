@@ -144,7 +144,7 @@ static inline void ClearEventMessageChars(void *dest, u32 size) {
 static inline void DrawEventMessageChoice(struct TextCanvas *chars, struct Font *font, struct TextAnchor specX,
                                           struct TextAnchor specY, s32 messageId) {
     DrawAlignedText(font, chars, specX, specY, 1, 1, GetMessageText(&gEventMessageScreen->mMessages, messageId),
-                    gEventMessageScreen->mWindowState.mUnk_14);
+                    gEventMessageScreen->mWindowState.mTextColor);
 }
 
 void UpdateEventMessageScreen(void) {
@@ -167,21 +167,21 @@ void UpdateEventMessageScreen(void) {
         TryHurryScriptWindow(&gEventMessageScreen->mWindowState);
     }
     value = UpdateScriptWindow(&gEventMessageScreen->mWindowState);
-    if (gEventMessageScreen->mWindowState.mUnk_00 == 3) {
+    if (gEventMessageScreen->mWindowState.mState == 3) {
         if (gTouchState.mFlags & 1) {
-            gEventMessageScreen->mWindowState.mUnk_44 = 1;
+            gEventMessageScreen->mWindowState.mAdvanceRequested = 1;
         }
-    } else if (gEventMessageScreen->mWindowState.mUnk_00 == 4) {
-    } else if (gEventMessageScreen->mWindowState.mUnk_00 == 5) {
+    } else if (gEventMessageScreen->mWindowState.mState == 4) {
+    } else if (gEventMessageScreen->mWindowState.mState == 5) {
         if ((u16) (gKeyState.mDown & 1) != 0) {
-            gEventMessageScreen->mWindowState.mUnk_48 = gEventMessageScreen->mSelectedChoice;
+            gEventMessageScreen->mWindowState.mChoice = gEventMessageScreen->mSelectedChoice;
         }
-    } else if (gEventMessageScreen->mWindowState.mUnk_00 == 2) {
+    } else if (gEventMessageScreen->mWindowState.mState == 2) {
         if ((u16) (gKeyState.mDown & 1) != 0) {
             ResetScriptWindow(&gEventMessageScreen->mWindowState);
         }
     } else {
-        switch (gEventMessageScreen->mWindowState.mUnk_02) {
+        switch (gEventMessageScreen->mWindowState.mCommand) {
             case 2:
             case 3:
                 textChars = gEventMessageScreen->mTextChars;
@@ -192,22 +192,22 @@ void UpdateEventMessageScreen(void) {
     if (value != 0) {
         specX = MakeZeroTextSpec();
         specY = MakeZeroTextSpec();
-        if (gEventMessageScreen->mWindowState.mUnk_08 & 1) {
+        if (gEventMessageScreen->mWindowState.mFlags & 1) {
             specX.mPosition = 0x40;
             specX.mBlockAlign = 0;
         }
         DrawAlignedText(gFont, &gEventMessageScreen->mTextChars->mCanvas, specX, *(struct TextAnchor *) &specY, 1, 1,
-                        gEventMessageScreen->mWindowState.mUnk_5a, gEventMessageScreen->mWindowState.mUnk_14);
+                        gEventMessageScreen->mWindowState.mChars, gEventMessageScreen->mWindowState.mTextColor);
     }
-    if (gEventMessageScreen->mWindowState.mUnk_02 == 5) {
+    if (gEventMessageScreen->mWindowState.mCommand == 5) {
         choiceSpecX = MakeZeroTextSpec();
         choiceSpecY = MakeZeroTextSpec();
         for (line = 0; line < 3; line++) {
-            value = gEventMessageScreen->mWindowState.mUnk_4c[line];
+            value = gEventMessageScreen->mWindowState.mChoiceValues[line];
             choiceSpecY.mPosition = 0x40 + line * 0xc;
             if (value != -1) {
                 DrawEventMessageChoice(&gEventMessageScreen->mTextChars->mCanvas, gFont, choiceSpecX, choiceSpecY,
-                                       gEventMessageScreen->mWindowState.mUnk_4c[line]);
+                                       gEventMessageScreen->mWindowState.mChoiceValues[line]);
             }
         }
     }

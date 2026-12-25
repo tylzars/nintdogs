@@ -67,14 +67,14 @@
 #include "vram_transfer_queue.h"
 
 void UploadFieldFrame(void) {
-    struct Unk02006cb4 *mainOam;
-    struct Unk02006cb4 *subOam;
+    struct OamBuffer *mainOam;
+    struct OamBuffer *subOam;
     void (*callback)(struct Unk0214d758 *);
 
     mainOam = data_02159e74->mUnk_0c;
-    GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+    GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
     subOam = data_02159e74->mUnk_10;
-    GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
+    GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
     UpdateConsoleBeforeTransfer();
     callback = gSubCircleWipe.mUnk_14;
     if (callback != NULL) {
@@ -95,8 +95,8 @@ void UploadFieldFrame(void) {
 
 s32 RunField(void *args) {
     struct FieldModeWork *modeWork;
-    struct Unk02006cb4 *mainOam;
-    struct Unk02006cb4 *subOam;
+    struct OamBuffer *mainOam;
+    struct OamBuffer *subOam;
     void (*callback)(struct Unk0214d758 *);
     s32 result;
     s32 kind;
@@ -109,9 +109,9 @@ s32 RunField(void *args) {
         UpdateField();
         FinishDisplayFrame();
         mainOam = data_02159e74->mUnk_0c;
-        GX_LoadOAM(mainOam->mUnk_04, 0, mainOam->mUnk_00 << 3);
+        GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
         subOam = data_02159e74->mUnk_10;
-        GXS_LoadOAM(subOam->mUnk_04, 0, subOam->mUnk_00 << 3);
+        GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
         UpdateConsoleBeforeTransfer();
         callback = gSubCircleWipe.mUnk_14;
         if (callback != NULL) {

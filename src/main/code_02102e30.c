@@ -15,7 +15,7 @@
 
 void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY, u16 angle, s32 affineIndex,
                       s32 attrBits) {
-    struct Unk02006cb4 *oam;
+    struct OamBuffer *oam;
     struct AffineOamGroup *affine;
     struct CellLayer *record;
     struct ObjRecord *attr;
@@ -40,7 +40,7 @@ void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY,
             oam = gConsole->mSubOamBuffer;
             break;
     }
-    affine = &((struct AffineOamGroupTable *) oam->mUnk_04)->mGroups[affineIndex];
+    affine = &((struct AffineOamGroupTable *) oam->mEntries)->mGroups[affineIndex];
     MTX_Rot22_(&rotation, FX_SinCosTable_[angle >> 4 << 1], FX_SinCosTable_[(angle >> 4 << 1) + 1]);
     func_0206670c(&scale, scaleX, scaleY);
     ComputeMtx22Product(&rotation, &scale, &matrix);

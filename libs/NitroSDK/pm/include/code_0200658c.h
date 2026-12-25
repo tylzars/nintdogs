@@ -11,7 +11,7 @@
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
 
-struct Unk02006cb4;
+struct OamBuffer;
 struct OamEntry;
 struct Unk0214cf5cB;
 struct Unk0214d628B;
@@ -26,9 +26,9 @@ s32 EaseSquare(s32 progress);
 s32 EaseSquareRoot(s32 progress);
 s32 EaseCube(s32 progress);
 s32 EaseCubeOutIn(s32 progress);
-struct Unk02006cb4 *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries);
-void AddOamBufferEntry(struct Unk02006cb4 *buffer, struct OamEntry *source);
-void AddOamBufferCell(struct Unk02006cb4 *buffer, void *cell, s32 *mtx, void *trans, u16 affineIndex, s32 doubleAffine);
+struct OamBuffer *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries);
+void AddOamBufferEntry(struct OamBuffer *buffer, struct OamEntry *source);
+void AddOamBufferCell(struct OamBuffer *buffer, void *cell, s32 *mtx, void *trans, u16 affineIndex, s32 doubleAffine);
 NNSG2dCellDataBank *LoadNcerData(NNSG2dBinaryFileHeader *file);
 struct Unk0214cf5cB *LoadNcgrData(NNSG2dBinaryFileHeader *file);
 NNSG2dPaletteData *LoadNclrData(NNSG2dBinaryFileHeader *file);

@@ -22,21 +22,21 @@
 const s16 gCharFrameCounts[12] = {1, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 0};
 
 // Which random branches this node has already taken.
-struct Unk020cc510 *FindOrAddNodePicks(struct Unk020cbf5c *window, struct FlowNode *node) {
-    struct Unk020cc510 *table;
+struct NodePicks *FindOrAddNodePicks(struct ScriptWindow *window, struct FlowNode *node) {
+    struct NodePicks *table;
     s32 i;
-    struct Unk020cc510 *found;
+    struct NodePicks *found;
     s32 count;
-    struct Unk020cc510 *entry;
+    struct NodePicks *entry;
 
-    count = window->mUnk_18;
+    count = window->mNodePickCount;
     count = (s16) count;
     found = NULL;
     i = 0;
     if (count > 0) {
-        entry = window->mUnk_25c;
+        entry = window->mNodePicks;
         do {
-            if (entry->mUnk_00 == node) {
+            if (entry->mNode == node) {
                 found = entry;
                 break;
             }
@@ -45,17 +45,17 @@ struct Unk020cc510 *FindOrAddNodePicks(struct Unk020cbf5c *window, struct FlowNo
         } while (i < count);
     }
     if (!found) {
-        table = window->mUnk_25c;
-        table[count].mUnk_00 = node;
+        table = window->mNodePicks;
+        table[count].mNode = node;
         found = &table[count];
-        found->mUnk_04 = 0;
-        window->mUnk_18++;
+        found->mPickedMask = 0;
+        window->mNodePickCount++;
     }
     return found;
 }
 
-s32 PickRandomBranch(struct Unk020cbf5c *window, u16 branchCount) {
-    struct Unk020cc510 *picks;
+s32 PickRandomBranch(struct ScriptWindow *window, u16 branchCount) {
+    struct NodePicks *picks;
     s32 branch;
     u16 i;
     u16 unusedCount;
@@ -63,26 +63,26 @@ s32 PickRandomBranch(struct Unk020cbf5c *window, u16 branchCount) {
     s32 seed;
 
     branch = 0xffff;
-    picks = FindOrAddNodePicks(window, window->mUnk_30);
+    picks = FindOrAddNodePicks(window, window->mNode);
     unusedCount = 0;
     for (i = 0; i < branchCount; i++) {
-        if ((picks->mUnk_04 & (1 << i)) == 0) {
+        if ((picks->mPickedMask & (1 << i)) == 0) {
             unusedCount++;
         }
     }
     if (unusedCount == 0) {
-        picks->mUnk_04 = 0;
+        picks->mPickedMask = 0;
         unusedCount = branchCount;
     }
-    seed = window->mUnk_40 * 0x10dcd + 1;
-    window->mUnk_40 = seed;
+    seed = window->mRandomSeed * 0x10dcd + 1;
+    window->mRandomSeed = seed;
     target = (u32) (unusedCount * (u16) seed) >> 0x10;
     unusedCount = 0;
     for (i = 0; i < branchCount; i++) {
-        if ((picks->mUnk_04 & (1 << i)) == 0) {
+        if ((picks->mPickedMask & (1 << i)) == 0) {
             if (unusedCount == target) {
                 branch = i;
-                picks->mUnk_04 |= 1 << i;
+                picks->mPickedMask |= 1 << i;
                 break;
             }
             unusedCount++;
@@ -91,7 +91,7 @@ s32 PickRandomBranch(struct Unk020cbf5c *window, u16 branchCount) {
     return branch;
 }
 
-void ProcessScriptWindowBranch(struct Unk020cbf5c *window) {
+void ProcessScriptWindowBranch(struct ScriptWindow *window) {
     struct FlowNode *node;
     s32 branch;
     s32 condition;
@@ -101,18 +101,18 @@ void ProcessScriptWindowBranch(struct Unk020cbf5c *window) {
     struct Unk020cb9f8 *file;
     s32 nextNode;
 
-    node = window->mUnk_30;
+    node = window->mNode;
     branch = 0xffff;
     condition = node->mParam;
     branchCount = node->mVariant;
     switch (condition) {
         case 2:
         case 3:
-            branch = (u16) window->mUnk_48;
+            branch = (u16) window->mChoice;
             break;
         case 1:
             linkCount = 0;
-            file = window->mUnk_2c;
+            file = window->mMessages;
             for (i = 0; i < branchCount; i++) {
                 if (file->mUnk_1c[node->mFirstLinkIndex + i] == branch) {
                     break;
@@ -130,50 +130,50 @@ void ProcessScriptWindowBranch(struct Unk020cbf5c *window) {
     if (branch == 0xffff) {
         return;
     }
-    file = window->mUnk_2c;
+    file = window->mMessages;
     nextNode = file->mUnk_1c[node->mFirstLinkIndex + branch];
     if (nextNode != 0xffff) {
-        window->mUnk_30 = GetFlowNode(file, nextNode);
+        window->mNode = GetFlowNode(file, nextNode);
         ResetScriptWindowText_inline(window);
     } else {
-        window->mUnk_00 = 2;
+        window->mState = 2;
     }
 }
 
-void ProcessScriptWindowEvent(struct Unk020cbf5c *window) {
+void ProcessScriptWindowEvent(struct ScriptWindow *window) {
     struct FlowNode *node;
     s32 eventKind;
     struct Unk020cb9f8 *file;
     s32 nextNode;
 
-    node = window->mUnk_30;
+    node = window->mNode;
     eventKind = node->mVariant;
     switch (eventKind) {
         case 0:
-            window->mUnk_02 = 6;
+            window->mCommand = 6;
             break;
         case 1:
-            window->mUnk_02 = 0xb;
+            window->mCommand = 0xb;
             break;
         case 2:
-            window->mUnk_02 = 8;
+            window->mCommand = 8;
             break;
         case 3:
-            window->mUnk_02 = 0xc;
-            window->mUnk_16 = node->mParam;
+            window->mCommand = 0xc;
+            window->mCameraChoice = node->mParam;
             break;
     }
-    file = window->mUnk_2c;
+    file = window->mMessages;
     nextNode = file->mUnk_1c[node->mMessageIndex];
     if (nextNode != 0xffff) {
-        window->mUnk_30 = GetFlowNode(file, nextNode);
+        window->mNode = GetFlowNode(file, nextNode);
         ResetScriptWindowText_inline(window);
     } else {
-        window->mUnk_00 = 2;
+        window->mState = 2;
     }
 }
 
-s32 UpdateScriptWindow(struct Unk020cbf5c *window) {
+s32 UpdateScriptWindow(struct ScriptWindow *window) {
     BOOL typed;
     s32 hurryTimer;
     s32 state;
@@ -182,16 +182,16 @@ s32 UpdateScriptWindow(struct Unk020cbf5c *window) {
     s32 clearIndex;
 
     typed = FALSE;
-    window->mUnk_02 = typed;
-    hurryTimer = window->mUnk_0e;
+    window->mCommand = typed;
+    hurryTimer = window->mHurryTimer;
     if (hurryTimer > 0) {
-        window->mUnk_0e = hurryTimer - 1;
+        window->mHurryTimer = hurryTimer - 1;
     }
-    state = window->mUnk_00;
+    state = window->mState;
     switch (state) {
         case 1:
             typed = FALSE;
-            nodeKind = window->mUnk_30->mKind;
+            nodeKind = window->mNode->mKind;
             switch (nodeKind) {
                 case FLOW_NODE_MESSAGE:
                     typed = UpdateScriptWindowText(window);
@@ -205,52 +205,52 @@ s32 UpdateScriptWindow(struct Unk020cbf5c *window) {
             }
             break;
         case 3:
-            if (window->mUnk_44 != 0) {
-                window->mUnk_00 = 1;
-                window->mUnk_08 &= ~1;
-                window->mUnk_08 &= ~2;
-                window->mUnk_02 = 2;
-                for (i = 0; i < window->mUnk_58; i++) {
-                    window->mUnk_5a[i] = 0;
+            if (window->mAdvanceRequested != 0) {
+                window->mState = 1;
+                window->mFlags &= ~1;
+                window->mFlags &= ~2;
+                window->mCommand = 2;
+                for (i = 0; i < window->mCharCount; i++) {
+                    window->mChars[i] = 0;
                 }
-                window->mUnk_58 = 0;
-                window->mUnk_04 = gCharFrameCounts[5];
+                window->mCharCount = 0;
+                window->mCharFrameCount = gCharFrameCounts[5];
             }
             break;
         case 4:
-            window->mUnk_0a--;
-            if (window->mUnk_0a <= 0) {
-                window->mUnk_00 = 1;
+            window->mWaitTimer--;
+            if (window->mWaitTimer <= 0) {
+                window->mState = 1;
             }
             break;
         case 5:
-            if (window->mUnk_48 >= 0) {
-                window->mUnk_00 = 1;
+            if (window->mChoice >= 0) {
+                window->mState = 1;
             }
             break;
         case 6:
-            window->mUnk_0a--;
-            if (window->mUnk_0a <= 0) {
-                window->mUnk_00 = 1;
-                window->mUnk_1a = 0;
+            window->mWaitTimer--;
+            if (window->mWaitTimer <= 0) {
+                window->mState = 1;
+                window->mPageWaitEnabled = 0;
             }
             break;
         case 7:
-            window->mUnk_0a--;
-            if (window->mUnk_0a <= 0) {
-                window->mUnk_00 = 1;
-                window->mUnk_08 = 0;
-                window->mUnk_1a = 1;
-                window->mUnk_0c = 0x1e;
-                window->mUnk_04 = gCharFrameCounts[5];
-                window->mUnk_02 = 2;
-                for (clearIndex = 0; clearIndex < window->mUnk_58; clearIndex++) {
-                    window->mUnk_5a[clearIndex] = 0;
+            window->mWaitTimer--;
+            if (window->mWaitTimer <= 0) {
+                window->mState = 1;
+                window->mFlags = 0;
+                window->mPageWaitEnabled = 1;
+                window->mPageWaitFrameCount = 0x1e;
+                window->mCharFrameCount = gCharFrameCounts[5];
+                window->mCommand = 2;
+                for (clearIndex = 0; clearIndex < window->mCharCount; clearIndex++) {
+                    window->mChars[clearIndex] = 0;
                 }
-                window->mUnk_58 = 0;
+                window->mCharCount = 0;
             }
             break;
     }
-    window->mUnk_44 = 0;
+    window->mAdvanceRequested = 0;
     return typed;
 }

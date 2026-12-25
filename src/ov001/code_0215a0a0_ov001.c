@@ -134,8 +134,8 @@ void DrawTrainingBook(void) {
         gTrainingBook->mUnk_c1dc = FALSE;
     }
     G2x_SetBlendAlpha_(&reg_G2_BLDCNT, 8, 4, gTrainingBook->mUnk_c13c >> 12, 16 - (gTrainingBook->mUnk_c13c >> 12));
-    GX_LoadOAM(gConsole->mMainOamBuffer->mUnk_04, 0, gConsole->mMainOamBuffer->mUnk_00 << 3);
-    GXS_LoadOAM(gConsole->mSubOamBuffer->mUnk_04, 0, gConsole->mSubOamBuffer->mUnk_00 << 3);
+    GX_LoadOAM(gConsole->mMainOamBuffer->mEntries, 0, gConsole->mMainOamBuffer->mMaxEntries << 3);
+    GXS_LoadOAM(gConsole->mSubOamBuffer->mEntries, 0, gConsole->mSubOamBuffer->mMaxEntries << 3);
 }
 
 BOOL IsTrainingDone(void) {
@@ -174,8 +174,8 @@ struct DisplaySettings *CreateTrainingDisplay(NNSFndHeapHandle heap) {
 
 void InitTrainingScreen(s32 category) {
     NNSFndHeapHandle heap;
-    struct Unk02006cb4 *mainOam;
-    struct Unk02006cb4 *subOam;
+    struct OamBuffer *mainOam;
+    struct OamBuffer *subOam;
     struct DebugMonitorParams heapGroup;
 
     heap = CreateFrmHeapFromMaxFree(GetHeap(GetCurrentHeapCall()));

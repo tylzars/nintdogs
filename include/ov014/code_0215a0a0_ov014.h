@@ -16,7 +16,7 @@ struct EventMessageScreen {
     /* 004 */ void *mView3d;
     /* 008 */ struct CameraPathData *mMessageFile;
     /* 00c */ struct Unk020cb9f8 mMessages;
-    /* 038 */ struct Unk020cbf5c mWindowState;
+    /* 038 */ struct ScriptWindow mWindowState;
     /* 398 */ struct SizedTextCanvas *mTextChars;
     /* 39c */ u16 mScreenMap[1];
 };
