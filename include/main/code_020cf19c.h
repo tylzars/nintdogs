@@ -8,36 +8,40 @@ struct RTCDate;
 struct RTCTime;
 struct Unk020cd6bc;
 struct Unk020cf098;
-struct Unk020cf9d8;
+struct TrickSound;
 struct Unk020d5e78B;
 struct Unk020d5e78C;
 
-struct Unk020cf9d8 {
+#define TRICK_REFUSAL_NONE -1
+#define TRICK_REFUSAL_LESSONS 0
+#define TRICK_REFUSAL_LIST_FULL 1
+// one trick's sound record; a dog has 20
+struct TrickSound {
     /* 000 */ u8 pad_00[0x4];
-    /* 004 */ u8 mUnk_04[0x13c];
-    /* 140 */ u8 mUnk_140[0x40];
+    /* 004 */ u8 mVoice[0x13c];
+    /* 140 */ u8 mPattern[0x40];
     /* 180 */ u8 pad_180[0x6];
-    /* 186 */ u16 mUnk_186;
+    /* 186 */ u16 mSaveFlags;
 };
 
-void func_020cf19c(void *a0, s32 a1);
-void *func_020cf4e4(s32 a0);
-s32 func_020cf504(void);
-s32 func_020cf588(s32 a0, s32 a1);
-s32 func_020cf600(void);
-s32 func_020cf6d4(void);
-void func_020cf760(struct Unk020d5e78C *a0, s32 a1, s32 a2);
-void func_020cf7bc(void *a0, s32 a1, s32 a2);
-void func_020cf818(void *a0, s32 a1, s32 a2);
-void func_020cf870(void *a0, s32 a1, s32 a2);
-void func_020cf8c8(struct Unk020d5e78B *a0, s32 a1, s32 a2);
-void func_020cf924(void *a0, s32 a1, s32 a2);
-void func_020cf980(void *a0, s32 a1, s32 a2);
-void func_020cf9d8(void *a0, s32 a1, s32 a2);
-void func_020cfa30(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
-s32 func_020cfb38(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
-void func_020cfb98(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
-s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
-s32 func_020cfdc0(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2);
-s32 func_020cfe34(struct Unk020cf098 *a0);
-void func_020cfe48(struct Unk020cf098 *a0, s32 a1);
+void AddItem(void *item, s32 amount);
+void *GetItemSlot(s32 index);
+BOOL HasDisc(void);
+s32 GetItemCount(s32 kind, s32 itemId);
+s32 RefreshDiscId(void);
+BOOL HasGiftableItem(void);
+void SetHotelTrickPattern(struct Unk020d5e78C *pattern, s32 hotelSlot, s32 trickIndex);
+void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex);
+void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex);
+void GetDogTrickPattern(void *dest, s32 dogSlot, s32 trickIndex);
+void SetHotelTrickVoice(struct Unk020d5e78B *voice, s32 hotelSlot, s32 trickIndex);
+void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex);
+void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex);
+void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex);
+void AddContestEntry(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
+BOOL IsContestLimitReached(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
+void AddTrickLesson(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
+s32 GetTrickLessonRefusal(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
+BOOL IsDogRestedForWalk(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time);
+BOOL IsDogSettledIn(struct Unk020cf098 *dog);
+void KeepOnlyTrick(struct Unk020cf098 *dog, s32 keepIndex);

@@ -226,7 +226,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
                 } while (v4 < v18);
             }
             for (v19 = 0; v19 < v18; v19++) {
-                func_020d054c(&v1->mUnk_24[v19]->mUnk_00);
+                ResetDogRecord(&v1->mUnk_24[v19]->mUnk_00);
                 v18 = v1->mUnk_20;
             }
             v19 = 0;
@@ -256,7 +256,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
         case 0xe:
             v1->mUnk_20 = 1;
             v1->mUnk_24[0] = func_020038a8(a0, 0x85c);
-            func_020d054c(&v1->mUnk_24[0]->mUnk_00);
+            ResetDogRecord(&v1->mUnk_24[0]->mUnk_00);
             for (v29 = 0; v29 < v1->mUnk_20; v29++) {
                 v32 = &data_02159e7c->mUnk_20[v29];
                 v33 = v1->mUnk_24[v29];
@@ -270,7 +270,7 @@ struct Unk02159e74B *func_020d7f64(void *a0, void *a1) {
     if (data_02159e7c->mUnk_00 == 0xe) {
         v1->mUnk_30 = func_020038a8(a0, 0xb54);
         v34 = v1->mUnk_30;
-        func_020d054c(&v34->mUnk_00.mUnk_00);
+        ResetDogRecord(&v34->mUnk_00.mUnk_00);
         b0 = 0;
         MIi_CpuClear16(b0, &v34->mUnk_85c, 0x13c);
         b2 = 0;
@@ -641,16 +641,16 @@ void func_020d73dc(void) {
     switch (v3) {
         case 6:
             func_020d1bc4(0, 0, 0);
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
-            func_020d08c8();
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
+            WaitSaveQueue();
             break;
         case 7:
             if (data_02159e74->mUnk_04->mUnk_18 != 0xc) {
                 func_020d1bc4(0, 0, 0);
-                func_020d08e8();
-                func_020d0c6c(0, 0, 0, 1);
-                func_020d08c8();
+                StartSaveQueue();
+                QueueSaveEntry(0, 0, 0, 1);
+                WaitSaveQueue();
             }
             break;
         case 1:
@@ -659,14 +659,14 @@ void func_020d73dc(void) {
             if (data_02159e74->mUnk_00 != 0) {
                 func_020d1bc4(0, 0, 0);
                 func_020d1bc4(1, (u16) data_02159e7c->mUnk_0e, 0);
-                func_020d08e8();
-                func_020d0c6c(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
-                func_020d0c6c(0, 0, 0, 1);
-                func_020d08c8();
+                StartSaveQueue();
+                QueueSaveEntry(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
+                QueueSaveEntry(0, 0, 0, 1);
+                WaitSaveQueue();
             }
             break;
     }
-    func_020d08ac();
+    ResetTempSaveBlocksWrapper();
     ReleaseG3dManager();
     func_020d56f0();
     func_020dbab8();
@@ -797,8 +797,8 @@ s32 func_020d6808(void *a0) {
             func_020cbea0(v1, 8);
             func_020cbea0(v1, 1);
             for (v6 = 0; v6 < 5; v6++) {
-                func_020d1164(v1, 4, v6);
-                func_020d1164(v1, 5, v6);
+                LoadSaveBlock(v1, 4, v6);
+                LoadSaveBlock(v1, 5, v6);
             }
             break;
         case 0xa:
@@ -959,7 +959,7 @@ s32 func_020d6808(void *a0) {
         v13 = data_02159e7c->mUnk_10;
         b4.mUnk_00 = 0;
         b4.mUnk_02 = v13;
-        func_020cf19c(&b4, -1);
+        AddItem(&b4, -1);
         v14 = data_02159e7c;
         func_ov005_02162a24(v14->mUnk_0e, v14->mUnk_10);
     }
@@ -986,7 +986,7 @@ s32 func_020d6808(void *a0) {
                     func_0208d438(0x1f, 0x7f);
                     break;
                 case 8:
-                    if (func_020ced04() != 0) {
+                    if (IsInteriorOrderPending() != 0) {
                         func_0208d438(0x1f, 0x7f);
                     }
                     break;

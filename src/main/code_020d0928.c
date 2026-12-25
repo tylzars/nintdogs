@@ -14,306 +14,306 @@
 #include "main/code_020d154c.h"
 #include "main/code_020d21e4.h"
 
-struct RTCTime data_02159e40;
-struct RTCDate data_02159e4c;
+struct RTCTime gBootTime;
+struct RTCDate gBootDate;
 
-s32 data_02143c0c = 1;
-struct Unk02159e38B *data_02159e38;
+BOOL gSaveCardOk = TRUE;
+struct Unk02159e38B *gSaveData;
 
-u16 data_02159e34;
-void *data_02159e3c;
+u16 gSaveLockId;
+void *gSaveHeap;
 
-static inline void func_020d135c_inline(struct SaveArea *a0) {
+static inline void ResetSaveBlock(struct SaveArea *block) {
     s16 i;
 
-    a0->mUnk_00 = 0xffff;
-    a0->mUnk_02 = 0;
-    a0->mEntrySize = 0;
-    a0->mCardOffset = 0;
-    a0->mUnk_0c = 0;
+    block->mUnk_00 = 0xffff;
+    block->mUnk_02 = 0;
+    block->mEntrySize = 0;
+    block->mCardOffset = 0;
+    block->mUnk_0c = NULL;
     for (i = 0; i < 2; i++) {
-        a0->mBuffers[i] = 0;
+        block->mBuffers[i] = NULL;
     }
 }
 
-void func_020d135c(struct Unk02159e38B *a0) {
-    s16 v1;
+void ResetSaveBlocks(struct Unk02159e38B *save) {
+    s16 i;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        func_020d135c_inline(&a0->mUnk_143c[v1]);
-        func_020d135c_inline(&(&a0->mUnk_143c[3])[v1]);
+    for (i = 0; i < 3; i++) {
+        ResetSaveBlock(&save->mUnk_143c[i]);
+        ResetSaveBlock(&(&save->mUnk_143c[3])[i]);
     }
-    func_020d135c_inline(&a0->mUnk_140c);
-    func_020d135c_inline(&a0->mUnk_14cc);
-    for (v1 = 0; v1 < 5; v1++) {
-        func_020d135c_inline(&a0->mUnk_14e4[v1]);
-        func_020d135c_inline(&a0->mUnk_155c[v1]);
+    ResetSaveBlock(&save->mUnk_140c);
+    ResetSaveBlock(&save->mUnk_14cc);
+    for (i = 0; i < 5; i++) {
+        ResetSaveBlock(&save->mUnk_14e4[i]);
+        ResetSaveBlock(&save->mUnk_155c[i]);
     }
 }
 
-void func_020d131c(struct Unk0207d42cB **a0) {
-    struct Unk02159e38B *v1;
+void InitSaveData(struct Unk0207d42cB **heap) {
+    struct Unk02159e38B *save;
 
-    v1 = func_020038a8(a0, 0x15d4);
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = 0;
-    v1->mUnk_06 = 0;
-    v1->mUnk_08 = 0;
-    func_020d135c(v1);
-    data_02159e38 = v1;
+    save = func_020038a8(heap, 0x15d4);
+    save->mUnk_00 = 0;
+    save->mUnk_04 = 0;
+    save->mUnk_06 = 0;
+    save->mUnk_08 = 0;
+    ResetSaveBlocks(save);
+    gSaveData = save;
 }
 
-void func_020d12b0(struct Unk0207d42cB **a0) {
-    s32 v1;
+void InitSaveSystem(struct Unk0207d42cB **heap) {
+    s32 lockId;
 
-    v1 = OS_GetLockID();
-    func_0200718c(&data_02159e4c, &data_02159e40);
-    data_02159e34 = v1;
+    lockId = OS_GetLockID();
+    func_0200718c(&gBootDate, &gBootTime);
+    gSaveLockId = lockId;
     CARD_IdentifyBackup(0x1202);
-    func_020d131c(a0);
-    data_02159e3c = func_020034f0(a0, 0x14c00);
+    InitSaveData(heap);
+    gSaveHeap = func_020034f0(heap, 0x14c00);
 }
 
-s32 func_020d129c(void) {
-    return data_02159e38->mUnk_00;
+BOOL IsSaveQueueBusy(void) {
+    return gSaveData->mUnk_00;
 }
 
-s32 func_020d128c(void) {
-    return data_02143c0c;
+BOOL IsSaveCardOk(void) {
+    return gSaveCardOk;
 }
 
-static inline s32 func_020d1164_inline(s32 a0, s32 a1) {
-    enum { func_020d1164_enum } v1;
+static inline s32 AddSaveOffset(s32 base, s32 offset) {
+    enum { func_020d1164_enum } zero;
 
-    v1 = 0;
-    return v1 + a0 + a1;
+    zero = 0;
+    return zero + base + offset;
 }
 
-s32 func_020d1164(void *a0, s32 a1, s32 a2) {
-    s32 v1;
-    struct SaveArea *v2;
-    s32 v3;
-    s32 v4;
+s32 LoadSaveBlock(void *heap, s32 kind, s32 index) {
+    s32 result;
+    struct SaveArea *block;
+    s32 cardOffset;
+    s32 checkResult;
 
-    v1 = 0;
-    v3 = 0;
-    v2 = func_020d28d8(a1, a2);
-    switch (a1) {
+    result = 0;
+    cardOffset = 0;
+    block = func_020d28d8(kind, index);
+    switch (kind) {
         case 0:
-            v3 = func_020d1164_inline(0x13e00, 0);
+            cardOffset = AddSaveOffset(0x13e00, 0);
             break;
         case 1:
-            v3 = func_020d1164_inline(0, a2 * 0x900);
+            cardOffset = AddSaveOffset(0, index * 0x900);
             break;
         case 2:
-            v3 = func_020d1164_inline(0x1b00, a2 * 0x1ea0);
+            cardOffset = AddSaveOffset(0x1b00, index * 0x1ea0);
             break;
         case 6:
-            v3 = func_020d1164_inline(0x14500, 0);
+            cardOffset = AddSaveOffset(0x14500, 0);
             break;
         case 3:
-            v3 = func_020d1164_inline(0x16600, 0);
+            cardOffset = AddSaveOffset(0x16600, 0);
             break;
         case 4:
-            v3 = func_020d1164_inline(0x7700, a2 * 0x900);
+            cardOffset = AddSaveOffset(0x7700, index * 0x900);
             break;
         case 5:
-            v3 = func_020d1164_inline(0xa400, a2 * 0x1ea0);
+            cardOffset = AddSaveOffset(0xa400, index * 0x1ea0);
             break;
     }
-    if (!v2->mBuffers[0]) {
-        v1 = func_020d17a8(v2, a0, a1, v3);
-        v4 = func_020d154c(v2);
-        if (v1 == 0) {
-            v1 = v4;
+    if (!block->mBuffers[0]) {
+        result = func_020d17a8(block, heap, kind, cardOffset);
+        checkResult = func_020d154c(block);
+        if (result == 0) {
+            result = checkResult;
         }
     }
-    if (v1 == 3) {
-        data_02143c0c = 0;
+    if (result == 3) {
+        gSaveCardOk = FALSE;
     }
-    return v1;
+    return result;
 }
 
-s32 func_020d1144(void) {
-    return func_020d1164(data_02159e3c, 0, 0);
+s32 LoadRegistryBlock(void) {
+    return LoadSaveBlock(gSaveHeap, 0, 0);
 }
 
-s32 func_020d1124(void) {
-    return func_020d1164(data_02159e3c, 6, 0);
+s32 LoadFriendBlock(void) {
+    return LoadSaveBlock(gSaveHeap, 6, 0);
 }
 
-s32 func_020d1100(s32 a0) {
-    return func_020d1164(data_02159e3c, 1, (u16) a0);
+s32 LoadDogBlock(s32 dogSlot) {
+    return LoadSaveBlock(gSaveHeap, 1, (u16) dogSlot);
 }
 
-s32 func_020d10dc(s32 a0) {
-    return func_020d1164(data_02159e3c, 2, (u16) a0);
+s32 LoadSoundColBlock(s32 dogSlot) {
+    return LoadSaveBlock(gSaveHeap, 2, (u16) dogSlot);
 }
 
-s32 func_020d10ac(void) {
-    s32 v1;
+BOOL IsRegistryValid(void) {
+    BOOL valid;
 
-    v1 = 0;
-    if (data_02159e38->mMainData->mUnk_6a8 == 0x444f473f) {
-        v1 = 1;
+    valid = FALSE;
+    if (gSaveData->mMainData->mUnk_6a8 == 0x444f473f) {
+        valid = TRUE;
     }
-    return v1;
+    return valid;
 }
 
-s32 func_020d0f88(void *a0) {
-    u16 v1;
-    u16 v2;
-    u16 v3;
-    u32 v4;
-    u32 v5;
+s32 LoadAllSaveBlocks(void *heap) {
+    u16 dogSlot;
+    u16 soundSlot;
+    u16 hotelSlot;
+    u32 hotelSound;
+    u32 next;
 
-    func_020d1164(data_02159e3c, 0, 0);
-    func_020d1164(data_02159e3c, 6, 0);
-    for (v1 = 0; v1 < 3; v1++) {
-        func_020d1164(data_02159e3c, 1, (u16) (s16) v1);
+    LoadSaveBlock(gSaveHeap, 0, 0);
+    LoadSaveBlock(gSaveHeap, 6, 0);
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        LoadSaveBlock(gSaveHeap, 1, (u16) (s16) dogSlot);
     }
-    for (v2 = 0; v2 < 3; v2++) {
-        func_020d1164(data_02159e3c, 2, (u16) (s16) v2);
+    for (soundSlot = 0; soundSlot < 3; soundSlot++) {
+        LoadSaveBlock(gSaveHeap, 2, (u16) (s16) soundSlot);
     }
-    func_020d1164(a0, 3, 0);
-    for (v3 = 0; v3 < 5; v3++) {
-        func_020d1164(a0, 4, v3);
+    LoadSaveBlock(heap, 3, 0);
+    for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
+        LoadSaveBlock(heap, 4, hotelSlot);
     }
-    for (v4 = 0; v4 < 5; v4 = v5 >> 0x10) {
-        func_020d1164(a0, 5, v4);
-        v5 = v4 + 1 << 0x10;
+    for (hotelSound = 0; hotelSound < 5; hotelSound = next >> 0x10) {
+        LoadSaveBlock(heap, 5, hotelSound);
+        next = hotelSound + 1 << 0x10;
     }
-    return v5;
+    return next;
 }
 
-static inline void func_020d0cc8_inline(struct SaveArea *a0) {
+static inline void ResetTempSaveBlock(struct SaveArea *block) {
     s16 i;
 
-    if (a0->mUnk_0c != data_02159e3c) {
-        a0->mUnk_00 = 0xffff;
-        a0->mUnk_02 = 0;
-        a0->mEntrySize = 0;
-        a0->mCardOffset = 0;
-        a0->mUnk_0c = 0;
+    if (block->mUnk_0c != gSaveHeap) {
+        block->mUnk_00 = 0xffff;
+        block->mUnk_02 = 0;
+        block->mEntrySize = 0;
+        block->mCardOffset = 0;
+        block->mUnk_0c = NULL;
         for (i = 0; i < 2; i++) {
-            a0->mBuffers[i] = 0;
+            block->mBuffers[i] = NULL;
         }
     }
 }
 
-void func_020d0cc8(void) {
-    s16 v1;
+void ResetTempSaveBlocks(void) {
+    s16 i;
 
-    func_020d0cc8_inline(&data_02159e38->mUnk_140c);
-    for (v1 = 0; v1 < 3; v1++) {
-        func_020d0cc8_inline(&data_02159e38->mUnk_143c[v1]);
-        func_020d0cc8_inline(&(&data_02159e38->mUnk_143c[3])[v1]);
+    ResetTempSaveBlock(&gSaveData->mUnk_140c);
+    for (i = 0; i < 3; i++) {
+        ResetTempSaveBlock(&gSaveData->mUnk_143c[i]);
+        ResetTempSaveBlock(&(&gSaveData->mUnk_143c[3])[i]);
     }
-    func_020d0cc8_inline(&data_02159e38->mUnk_14cc);
-    for (v1 = 0; v1 < 5; v1++) {
-        func_020d0cc8_inline(&data_02159e38->mUnk_14e4[v1]);
-        func_020d0cc8_inline(&data_02159e38->mUnk_155c[v1]);
+    ResetTempSaveBlock(&gSaveData->mUnk_14cc);
+    for (i = 0; i < 5; i++) {
+        ResetTempSaveBlock(&gSaveData->mUnk_14e4[i]);
+        ResetTempSaveBlock(&gSaveData->mUnk_155c[i]);
     }
 }
 
-s32 func_020d0c6c(s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 v1;
-    struct SaveArea *v2;
+s32 QueueSaveEntry(s32 kind, s32 index, s32 entry, s32 always) {
+    s32 queued;
+    struct SaveArea *block;
 
-    v1 = 0;
-    v2 = func_020d28d8(a0, a1);
-    if (v2->mBuffers[0] && (a3 != 0 || v2->mUnk_0c != data_02159e3c)) {
-        v1 = func_020d18ac(v2, a2, 0);
+    queued = 0;
+    block = func_020d28d8(kind, index);
+    if (block->mBuffers[0] && (always != 0 || block->mUnk_0c != gSaveHeap)) {
+        queued = func_020d18ac(block, entry, 0);
     }
-    return v1;
+    return queued;
 }
 
-s32 func_020d0928(s32 a0) {
-    s32 v1;
-    struct Unk02159e38B *v2;
-    s32 v3;
-    struct SaveArea *v4;
-    struct SaveArea *v5;
-    u16 v6;
-    struct SaveArea *v8;
-    u16 v11;
-    u16 v9;
-    struct SaveArea *v12;
-    struct SaveArea *v13;
-    struct SaveArea *v14;
-    u16 v15;
-    struct SaveArea *v17;
-    u32 v18;
-    u16 v20;
-    struct SaveArea *v21;
-    u32 v22;
-    struct SaveArea *v23;
-    struct BlockFooter *v24;
+s32 QueueAllSaveData(s32 always) {
+    s32 registryInvalid;
+    struct Unk02159e38B *save;
+    s32 queued;
+    struct SaveArea *registry;
+    struct SaveArea *again;
+    u16 dogSlot;
+    struct SaveArea *dogBlock;
+    u16 soundEntry;
+    u16 soundSlot;
+    struct SaveArea *soundBlock;
+    struct SaveArea *friends;
+    struct SaveArea *voice;
+    u16 hotelSlot;
+    struct SaveArea *hotelBlock;
+    u32 hotelSoundSlot;
+    u16 hotelSoundEntry;
+    struct SaveArea *hotelSoundBlock;
+    u32 nextSlot;
+    struct SaveArea *last;
+    struct BlockFooter *footer;
 
-    v1 = 0;
-    data_02159e38->mUnk_00 = 1;
-    v2 = data_02159e38;
-    v2->mUnk_04 = v1;
-    v2->mUnk_06 = v1;
-    v2->mUnk_08 = v1;
-    CARD_LockBackup(data_02159e34);
-    v3 = 0;
-    v4 = func_020d28d8(v3, v3);
-    if (v4->mBuffers[0] != 0 && (a0 != 0 || v4->mUnk_0c != data_02159e3c)) {
-        v3 = func_020d18ac(v4, 0, 0);
+    registryInvalid = 0;
+    gSaveData->mUnk_00 = 1;
+    save = gSaveData;
+    save->mUnk_04 = registryInvalid;
+    save->mUnk_06 = registryInvalid;
+    save->mUnk_08 = registryInvalid;
+    CARD_LockBackup(gSaveLockId);
+    queued = 0;
+    registry = func_020d28d8(queued, queued);
+    if (registry->mBuffers[0] != NULL && (always != 0 || registry->mUnk_0c != gSaveHeap)) {
+        queued = func_020d18ac(registry, 0, 0);
     }
-    if (v3 != 0) {
-        v5 = func_020d28d8(0, 0);
-        v24 = v5->mBuffers[0] + v5->mEntrySize - 8;
-        if (v24->mMagic == 0x544f5458) {
-            v1 = 1;
+    if (queued != 0) {
+        again = func_020d28d8(0, 0);
+        footer = again->mBuffers[0] + again->mEntrySize - 8;
+        if (footer->mMagic == 0x544f5458) {
+            registryInvalid = 1;
         }
     }
-    for (v6 = 0; v6 < 3; v6++) {
-        v8 = func_020d28d8(1, v6);
-        if (v8->mBuffers[0] != 0 && (a0 != 0 || v8->mUnk_0c != data_02159e3c)) {
-            func_020d18ac(v8, 0, 0);
+    for (dogSlot = 0; dogSlot < 3; dogSlot++) {
+        dogBlock = func_020d28d8(1, dogSlot);
+        if (dogBlock->mBuffers[0] != NULL && (always != 0 || dogBlock->mUnk_0c != gSaveHeap)) {
+            func_020d18ac(dogBlock, 0, 0);
         }
     }
-    for (v9 = 0; v9 < 3; v9++) {
-        for (v11 = 0; v11 < 0x14; v11++) {
-            v12 = func_020d28d8(2, v9);
-            if (v12->mBuffers[0] != 0 && (a0 != 0 || v12->mUnk_0c != data_02159e3c)) {
-                func_020d18ac(v12, v11, 0);
+    for (soundSlot = 0; soundSlot < 3; soundSlot++) {
+        for (soundEntry = 0; soundEntry < 0x14; soundEntry++) {
+            soundBlock = func_020d28d8(2, soundSlot);
+            if (soundBlock->mBuffers[0] != NULL && (always != 0 || soundBlock->mUnk_0c != gSaveHeap)) {
+                func_020d18ac(soundBlock, soundEntry, 0);
             }
         }
     }
-    v13 = func_020d28d8(6, 0);
-    if (v13->mBuffers[0] != 0 && (a0 != 0 || v13->mUnk_0c != data_02159e3c)) {
-        func_020d18ac(v13, 0, 0);
+    friends = func_020d28d8(6, 0);
+    if (friends->mBuffers[0] != NULL && (always != 0 || friends->mUnk_0c != gSaveHeap)) {
+        func_020d18ac(friends, 0, 0);
     }
-    v14 = func_020d28d8(3, 0);
-    if (v14->mBuffers[0] != 0 && (a0 != 0 || v14->mUnk_0c != data_02159e3c)) {
-        func_020d18ac(v14, 0, 0);
+    voice = func_020d28d8(3, 0);
+    if (voice->mBuffers[0] != NULL && (always != 0 || voice->mUnk_0c != gSaveHeap)) {
+        func_020d18ac(voice, 0, 0);
     }
-    for (v15 = 0; v15 < 5; v15++) {
-        v17 = func_020d28d8(4, v15);
-        if (v17->mBuffers[0] != 0 && (a0 != 0 || v17->mUnk_0c != data_02159e3c)) {
-            func_020d18ac(v17, 0, 0);
+    for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
+        hotelBlock = func_020d28d8(4, hotelSlot);
+        if (hotelBlock->mBuffers[0] != NULL && (always != 0 || hotelBlock->mUnk_0c != gSaveHeap)) {
+            func_020d18ac(hotelBlock, 0, 0);
         }
     }
-    v18 = 0;
+    hotelSoundSlot = 0;
     do {
-        for (v20 = 0; v20 < 0x14; v20++) {
-            v21 = func_020d28d8(5, v18);
-            if (v21->mBuffers[0] != 0 && (a0 != 0 || v21->mUnk_0c != data_02159e3c)) {
-                func_020d18ac(v21, v20, 0);
+        for (hotelSoundEntry = 0; hotelSoundEntry < 0x14; hotelSoundEntry++) {
+            hotelSoundBlock = func_020d28d8(5, hotelSoundSlot);
+            if (hotelSoundBlock->mBuffers[0] != NULL && (always != 0 || hotelSoundBlock->mUnk_0c != gSaveHeap)) {
+                func_020d18ac(hotelSoundBlock, hotelSoundEntry, 0);
             }
         }
-        v22 = v18 + 1 << 0x10;
-        v18 = v22 >> 0x10;
-    } while (v18 < 5);
-    if (v1 == 0) {
-        return v22;
+        nextSlot = hotelSoundSlot + 1 << 0x10;
+        hotelSoundSlot = nextSlot >> 0x10;
+    } while (hotelSoundSlot < 5);
+    if (registryInvalid == 0) {
+        return nextSlot;
     }
-    v23 = func_020d28d8(0, 0);
-    if (v23->mBuffers[0] == 0) {
-        return (s32) v23;
+    last = func_020d28d8(0, 0);
+    if (last->mBuffers[0] == NULL) {
+        return (s32) last;
     }
-    return func_020d18ac(v23, 0, 1);
+    return func_020d18ac(last, 0, 1);
 }

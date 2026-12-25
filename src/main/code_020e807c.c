@@ -247,7 +247,7 @@ void func_020e85f4(struct Unk020e85f4 *a0) {
             if (v3->mUnk_104.mUnk_00 == -1) {
                 return;
             }
-            func_020cf19c(v4, -1);
+            AddItem(v4, -1);
             return;
     }
 }
@@ -419,7 +419,7 @@ void func_020e81fc(struct Unk0203b934_108 *a0) {
                         func_020d2c64(2, 0xc3a, 0, func_020e8318, 0);
                         ResetKeyboardInput();
                     } else {
-                        func_020ce7e8(GetKeyboardText());
+                        SetOwnerName(GetKeyboardText());
                         v3 = 1;
                     }
                 }
@@ -460,7 +460,7 @@ void func_020e814c(struct Unk0203b934_108 *a0) {
             v3 = 0;
             if (v2 != KEYBOARD_RESULT_CANCELLED) {
                 if (v2 == KEYBOARD_RESULT_CONFIRMED) {
-                    func_020ce748(GetKeyboardText());
+                    SetOwnerComment(GetKeyboardText());
                     v3 = 1;
                 }
             } else {

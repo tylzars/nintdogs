@@ -184,7 +184,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 if (firstDog != 0) {
                     firstData = func_0202816c(firstDog);
                     if (firstData->mUnk_78[0] != 0) {
-                        if (func_020d0298(firstData) != 0) {
+                        if (IsOwnDog(firstData) != 0) {
                             firstCanPress = 1;
                         } else if (firstData->mUnk_640.mUnk_00 != 0xffff || firstData->mUnk_640.mUnk_04 != 0xffff) {
                             firstCanPress = 1;
@@ -203,7 +203,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 if (secondDog != 0) {
                     secondData = func_0202816c(secondDog);
                     if (secondData->mUnk_78[0] != 0) {
-                        if (func_020d0298(secondData) != 0) {
+                        if (IsOwnDog(secondData) != 0) {
                             secondCanPress = 1;
                         } else if (secondData->mUnk_640.mUnk_00 != 0xffff || secondData->mUnk_640.mUnk_04 != 0xffff) {
                             secondCanPress = 1;
@@ -222,7 +222,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 if (thirdDog != 0) {
                     thirdData = func_0202816c(thirdDog);
                     if (thirdData->mUnk_78[0] != 0) {
-                        if (func_020d0298(thirdData) != 0) {
+                        if (IsOwnDog(thirdData) != 0) {
                             thirdCanPress = 1;
                         } else if (thirdData->mUnk_640.mUnk_00 != 0xffff || thirdData->mUnk_640.mUnk_04 != 0xffff) {
                             thirdCanPress = 1;

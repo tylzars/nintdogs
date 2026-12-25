@@ -191,7 +191,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         }
     }
     for (saveIndex = 0; saveIndex < 3; saveIndex++) {
-        record = func_020d049c((s16) saveIndex);
+        record = GetDog((s16) saveIndex);
         liveDog = func_01ffdb08((s16) (s32) saveIndex);
         if (record != NULL && record->mUnk_00 != 0xffff &&
             (liveDog == NULL || func_020449c4((s16) (u32) saveIndex) != 0 || func_02033ed0(liveDog) != 0)) {
@@ -474,12 +474,12 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
                 func_02041e98((s8) dogIndex);
                 func_020d1bc4(1, (u16) (s16) dogIndex, 0);
             }
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
             for (dogIndex2 = 0; dogIndex2 < 3; dogIndex2++) {
-                func_020d0c6c(1, (u16) (s16) dogIndex2, 0, 1);
+                QueueSaveEntry(1, (u16) (s16) dogIndex2, 0, 1);
             }
-            func_020d08c8();
+            WaitSaveQueue();
             list->mState = ACCESSORY_STATE_CHANGED_END;
             func_020d2c38();
             return;

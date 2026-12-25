@@ -108,7 +108,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
                      "/ht_dogHotelSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_838 = 5;
     gConsole->mTextBoxPool.mUnk_6b18.mUnk_83c = 1;
-    scene->mHomeDogCount = func_020d04f8();
+    scene->mHomeDogCount = CountDogs();
     scene->mHotelDogCount = func_020cdf80();
     scene->mHotelDogIndex = -1;
     scene->mHomeDogIndex = scene->mHotelDogIndex;
@@ -243,18 +243,18 @@ void SetupHotelSelectSceneMain(struct HotelSelectScene *scene) {
 static inline void WriteHotelDogRecords(u16 dogIndex) {
     u16 i;
 
-    func_020d0c6c(4, dogIndex, 0, 1);
+    QueueSaveEntry(4, dogIndex, 0, 1);
     for (i = 0; i < 0x14; i++) {
-        func_020d0c6c(5, dogIndex, i, 1);
+        QueueSaveEntry(5, dogIndex, i, 1);
     }
 }
 
 static inline void WriteHomeDogRecords(u16 dogIndex) {
     u16 i;
 
-    func_020d0c6c(1, dogIndex, 0, 1);
+    QueueSaveEntry(1, dogIndex, 0, 1);
     for (i = 0; i < 0x14; i++) {
-        func_020d0c6c(2, dogIndex, i, 1);
+        QueueSaveEntry(2, dogIndex, i, 1);
     }
 }
 
@@ -407,7 +407,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 default:
                     return;
                 case PICK_SOURCE_HOME:
-                    if (func_020cfe34(func_0209a238(scene->mHomeDogIndex)) != 0) {
+                    if (IsDogSettledIn(func_0209a238(scene->mHomeDogIndex)) != 0) {
                         askAction = *action;
                         if (askAction != HOTEL_ACTION_SWAP && askAction != HOTEL_ACTION_BOARD) {
                             if (askAction == HOTEL_ACTION_ERASE) {
@@ -434,7 +434,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     if (scene->mHomeDogCount == 1 && scene->mHomeDogIndex == 0) {
                         scene->mState = HOTEL_SELECT_STATE_REFUSED;
                         messageId = 0x2522;
-                    } else if (scene->mHomeDogIndex >= 0 && func_020cfe34(homeDog) == 0) {
+                    } else if (scene->mHomeDogIndex >= 0 && IsDogSettledIn(homeDog) == 0) {
                         scene->mState = HOTEL_SELECT_STATE_REFUSED;
                         messageId = 0x2524;
                     } else {
@@ -550,7 +550,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            if (func_020d08b8() == NULL) {
+            if (AdvanceSaveQueue() == NULL) {
                 return;
             }
             scene->mState = HOTEL_SELECT_STATE_DONE_MESSAGE;
@@ -600,11 +600,11 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 case HOTEL_ACTION_ERASE:
                     homePick = scene->mHomeDogIndex;
                     if (homePick >= 0) {
-                        func_020d06c8(func_0209a2c8(homePick));
+                        ResetDogSaveData(func_0209a2c8(homePick));
                     } else {
                         hotelPick = scene->mHotelDogIndex;
                         if (hotelPick >= 0) {
-                            func_020d0678(func_0209a1b8(hotelPick));
+                            ResetHotelSaveData(func_0209a1b8(hotelPick));
                         }
                     }
                     break;
@@ -616,8 +616,8 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
                 func_020d1b24(hotelSlot);
             }
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
             writeAction = *action;
             switch (writeAction) {
                 case HOTEL_ACTION_SWAP:

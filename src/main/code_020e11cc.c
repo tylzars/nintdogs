@@ -180,15 +180,15 @@ void func_020e198c(void *a0, struct Unk020d9b88 *a1) {
             break;
     }
     if (v5 != v4) {
-        func_020d00dc(v2, data_02159e7c->mUnk_06, v5);
+        SetDogContestClass(v2, data_02159e7c->mUnk_06, v5);
     }
-    func_020ceeac(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, v3));
+    AddMoney(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, v3));
     v6 = v3 - 1;
     if (v6 < 0 || v6 >= 3) {
         v6 = 3;
     }
     func_02027bcc(v1, data_021315a4[v6]);
-    func_020d0010(v2, data_02159e7c->mUnk_06, data_02159e74->mUnk_00, v3);
+    RecordDogContestResult(v2, data_02159e7c->mUnk_06, data_02159e74->mUnk_00, v3);
     v7 = data_02159e7c->mUnk_06;
     switch (v7) {
         case 0:
@@ -202,7 +202,7 @@ void func_020e198c(void *a0, struct Unk020d9b88 *a1) {
             break;
     }
     v8 = data_0214d750;
-    func_020cfa30(v2, &v8->mUnk_1c, &v8->mUnk_2c);
+    AddContestEntry(v2, &v8->mUnk_1c, &v8->mUnk_2c);
     func_02028174(v1);
 }
 

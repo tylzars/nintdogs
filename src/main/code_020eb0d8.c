@@ -68,7 +68,7 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            if (func_020ce710() == 1) {
+            if (GetTutorialStage() == 1) {
                 func_02027cbc(func_01ffdb08(a0->mUnk_11c), 1);
                 a0->mUnk_118 = 0x1f;
                 a0->mUnk_11c = -1;
@@ -252,8 +252,8 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
                     v12 = func_0202816c(v11);
                     a0->mUnk_118 = 0xe;
                     func_020d2c64(0, 0x4b0, 0, func_020ec610, 0);
-                    func_020d0174(v12, GetKeyboardText());
-                    if (func_020ce710() == 1) {
+                    SetDogName(v12, GetKeyboardText());
+                    if (GetTutorialStage() == 1) {
                         func_02027cbc(v11, 5);
                     } else {
                         func_02027cbc(v11, 3);
@@ -274,17 +274,17 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             func_02041e98((s8) v13);
             func_020d1b74(v13);
             func_020d1bc4(0, 0, 0);
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
             v14 = (u16) data_02159e94->mUnk_11c;
-            func_020d0c6c(1, v14, 0, 1);
+            QueueSaveEntry(1, v14, 0, 1);
             for (v15 = 0; v15 < 0x14; v15++) {
-                func_020d0c6c(2, v14, v15, 1);
+                QueueSaveEntry(2, v14, v15, 1);
             }
-            func_020d08c8();
+            WaitSaveQueue();
             func_020d2c38();
             a0->mUnk_118 = 0xf;
-            if (func_020ce710() == 1) {
+            if (GetTutorialStage() == 1) {
                 func_020d2c64(2, 0xc3b, 1, func_020ec610, 0);
                 return;
             }
@@ -485,21 +485,21 @@ void func_020eb0d8(struct Unk0203b934_108 *a0) {
             }
             v26 = func_01ffdb08(a0->mUnk_11c);
             func_020ce674(2);
-            func_020ce6d0(1);
+            RaiseTutorialStage(1);
             func_02027cbc(v26, 5);
             func_02028174(v26);
             func_02041e98((s8) data_02159e94->mUnk_11c);
             func_020ec1ec();
             func_020d1b74(data_02159e94->mUnk_11c);
             func_020d1bc4(0, 0, 0);
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
             v27 = (u16) data_02159e94->mUnk_11c;
-            func_020d0c6c(1, v27, 0, 1);
+            QueueSaveEntry(1, v27, 0, 1);
             for (v28 = 0; v28 < 0x14; v28++) {
-                func_020d0c6c(2, v27, v28, 1);
+                QueueSaveEntry(2, v27, v28, 1);
             }
-            func_020d08c8();
+            WaitSaveQueue();
             func_020d2c38();
             a0->mUnk_118 = 0x1f;
             a0->mUnk_2e = 2;

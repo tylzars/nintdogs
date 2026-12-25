@@ -25,465 +25,466 @@
 #include "tick_counter_and_alarm_init.h"
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
+#define WALK_REST_SECONDS 0x708
 
-void func_020cfe48(struct Unk020cf098 *a0, s32 a1) {
-    s16 v1;
+void KeepOnlyTrick(struct Unk020cf098 *dog, s32 keepIndex) {
+    s16 i;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        if (v1 != a1) {
-            a0->mUnk_7e8[v1] = 0;
+    for (i = 0; i < 8; i++) {
+        if (i != keepIndex) {
+            dog->mUnk_7e8[i] = 0;
         }
     }
 }
 
-s32 func_020cfe34(struct Unk020cf098 *a0) {
-    s32 v1;
+BOOL IsDogSettledIn(struct Unk020cf098 *dog) {
+    BOOL settled;
 
-    v1 = 0;
-    if (a0->mUnk_72 >= 5) {
-        v1 = 1;
+    settled = FALSE;
+    if (dog->mUnk_72 >= 5) {
+        settled = TRUE;
     }
-    return v1;
+    return settled;
 }
 
-s32 func_020cfdc0(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    s32 v1;
+BOOL IsDogRestedForWalk(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+    BOOL rested;
 
-    v1 = 0;
-    if (func_020cd6bc(&a0->mUnk_834) != 0) {
-        if (func_020cd01c(&a0->mUnk_834, a1, a2) >= 0x708) {
-            v1 = 1;
+    rested = FALSE;
+    if (func_020cd6bc(&dog->mUnk_834) != 0) {
+        if (func_020cd01c(&dog->mUnk_834, date, time) >= WALK_REST_SECONDS) {
+            rested = TRUE;
         }
     } else {
-        v1 = 1;
+        rested = TRUE;
     }
-    return v1;
+    return rested;
 }
 
-s32 func_020cfcd4(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    struct Unk020cd6bc *v1;
-    s32 v2;
-    s16 v3;
-    s16 v4;
-    struct Unk020208f4K *v5;
-    s32 v6;
-    s16 v7;
-    s16 v8;
-    struct Unk020208f4K *v9;
-    s32 v10;
+s32 GetTrickLessonRefusal(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+    struct Unk020cd6bc *stamp;
+    s32 refusal;
+    s16 known;
+    s16 i;
+    struct Unk020208f4K *trick;
+    s32 learned;
+    s16 newDayKnown;
+    s16 j;
+    struct Unk020208f4K *newDayTrick;
+    s32 newDayLearned;
 
-    v1 = &a0->mUnk_848;
-    v2 = -1;
-    if (func_020cd6bc(v1) != 0) {
-        if (func_020ccf24(v1, a1, a2) == 0) {
-            if (a0->mUnk_6e >= a0->mUnk_6f) {
-                v2 = 0;
+    stamp = &dog->mUnk_848;
+    refusal = TRICK_REFUSAL_NONE;
+    if (func_020cd6bc(stamp) != 0) {
+        if (func_020ccf24(stamp, date, time) == 0) {
+            if (dog->mUnk_6e >= dog->mUnk_6f) {
+                refusal = TRICK_REFUSAL_LESSONS;
             } else {
-                v3 = 0;
-                v5 = a0->mUnk_90;
-                for (v4 = 0; v4 < 0x14; v4++) {
-                    v6 = v5->mUnk_28[0];
-                    v5++;
-                    if (v6 != 0) {
-                        v3++;
+                known = 0;
+                trick = dog->mUnk_90;
+                for (i = 0; i < 0x14; i++) {
+                    learned = trick->mUnk_28[0];
+                    trick++;
+                    if (learned != 0) {
+                        known++;
                     }
                 }
-                if (v3 >= 0xf) {
-                    v2 = 1;
+                if (known >= 0xf) {
+                    refusal = TRICK_REFUSAL_LIST_FULL;
                 }
             }
         } else {
-            v7 = 0;
-            v9 = a0->mUnk_90;
-            for (v8 = 0; v8 < 0x14; v8++) {
-                v10 = v9->mUnk_28[0];
-                v9++;
-                if (v10 != 0) {
-                    v7++;
+            newDayKnown = 0;
+            newDayTrick = dog->mUnk_90;
+            for (j = 0; j < 0x14; j++) {
+                newDayLearned = newDayTrick->mUnk_28[0];
+                newDayTrick++;
+                if (newDayLearned != 0) {
+                    newDayKnown++;
                 }
             }
-            if (v7 >= 0xf) {
-                v2 = 1;
+            if (newDayKnown >= 0xf) {
+                refusal = TRICK_REFUSAL_LIST_FULL;
             }
         }
     }
-    return v2;
+    return refusal;
 }
 
-static inline u16 func_020cfb98_inline(u32 a0, s32 a1) {
-    return (u32) ((u16) (a0 * 0x10dcd + 1) * a1) >> 0x10;
+static inline u16 PickRandomBelow(u32 seed, s32 range) {
+    return (u32) ((u16) (seed * 0x10dcd + 1) * range) >> 0x10;
 }
 
-void func_020cfb98(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    struct Unk020cd6bc *v1;
-    u16 v2;
-    u64 v5;
-    OwnerInfo b0;
+void AddTrickLesson(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+    struct Unk020cd6bc *stamp;
+    u16 extra;
+    u64 rtcOffset;
+    OwnerInfo ownerInfo;
 
-    v1 = &a0->mUnk_848;
-    if (func_020cd6bc(v1) != 0) {
-        if (func_020ccf24(v1, a1, a2) != 0) {
-            v2 = func_020cfb98_inline(OS_GetTick(), 2);
-            a0->mUnk_6e = 1;
-            a0->mUnk_6f = v2 + 3;
+    stamp = &dog->mUnk_848;
+    if (func_020cd6bc(stamp) != 0) {
+        if (func_020ccf24(stamp, date, time) != 0) {
+            extra = PickRandomBelow(OS_GetTick(), 2);
+            dog->mUnk_6e = 1;
+            dog->mUnk_6f = extra + 3;
         } else {
-            a0->mUnk_6e++;
-            if (a0->mUnk_6e >= a0->mUnk_6f) {
-                a0->mUnk_6e = a0->mUnk_6f;
+            dog->mUnk_6e++;
+            if (dog->mUnk_6e >= dog->mUnk_6f) {
+                dog->mUnk_6e = dog->mUnk_6f;
             }
         }
     } else {
-        a0->mUnk_6e = 1;
+        dog->mUnk_6e = 1;
     }
-    v5 = func_02080d64();
-    OS_GetOwnerInfo(&b0);
-    v1->mUnk_00 = v5 & 0xffffffff;
-    v1->mUnk_04 = (v5 >> 32) & 0xffffffff;
-    OS_GetMacAddress(v1->mUnk_08);
-    v1->mUnk_0e = a2->mSecond;
-    v1->mUnk_0f = a2->mMinute;
-    v1->mUnk_10 = a2->mHour;
-    v1->mUnk_11 = a1->mDay;
-    v1->mUnk_12 = a1->mMonth;
-    v1->mUnk_13 = a1->mYear;
+    rtcOffset = func_02080d64();
+    OS_GetOwnerInfo(&ownerInfo);
+    stamp->mUnk_00 = rtcOffset & 0xffffffff;
+    stamp->mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(stamp->mUnk_08);
+    stamp->mUnk_0e = time->mSecond;
+    stamp->mUnk_0f = time->mMinute;
+    stamp->mUnk_10 = time->mHour;
+    stamp->mUnk_11 = date->mDay;
+    stamp->mUnk_12 = date->mMonth;
+    stamp->mUnk_13 = date->mYear;
 }
 
-s32 func_020cfb38(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    s32 v2;
-    struct Unk020cd6bc *v1;
+BOOL IsContestLimitReached(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+    BOOL reached;
+    struct Unk020cd6bc *stamp;
 
-    v1 = &a0->mUnk_7f8;
-    v2 = 0;
-    if (func_020cd6bc(v1) != 0 && func_020ccf24(v1, a1, a2) == 0 && a0->mUnk_8a >= 3) {
-        v2 = 1;
+    stamp = &dog->mUnk_7f8;
+    reached = FALSE;
+    if (func_020cd6bc(stamp) != 0 && func_020ccf24(stamp, date, time) == 0 && dog->mUnk_8a >= 3) {
+        reached = TRUE;
     }
-    return v2;
+    return reached;
 }
 
-void func_020cfa30(struct Unk020cf098 *a0, struct RTCDate *a1, struct RTCTime *a2) {
-    struct Unk020cd6bc *v1;
-    s8 *v2;
-    u64 v3;
-    OwnerInfo b0;
+void AddContestEntry(struct Unk020cf098 *dog, struct RTCDate *date, struct RTCTime *time) {
+    struct Unk020cd6bc *stamp;
+    s8 *entries;
+    u64 rtcOffset;
+    OwnerInfo ownerInfo;
 
-    v1 = &a0->mUnk_7f8;
-    if (func_020cd6bc(v1) != 0) {
-        if (func_020ccf24(v1, a1, a2) != 0) {
-            a0->mUnk_8a = 1;
+    stamp = &dog->mUnk_7f8;
+    if (func_020cd6bc(stamp) != 0) {
+        if (func_020ccf24(stamp, date, time) != 0) {
+            dog->mUnk_8a = 1;
         } else {
-            v2 = &a0->mUnk_8a;
-            *v2 = a0->mUnk_8a + 1;
-            if (a0->mUnk_8a >= 3) {
-                *v2 = 3;
+            entries = &dog->mUnk_8a;
+            *entries = dog->mUnk_8a + 1;
+            if (dog->mUnk_8a >= 3) {
+                *entries = 3;
             }
         }
     } else {
-        a0->mUnk_8a = 1;
+        dog->mUnk_8a = 1;
     }
-    v3 = func_02080d64();
-    OS_GetOwnerInfo(&b0);
-    v1->mUnk_00 = v3 & 0xffffffff;
-    v1->mUnk_04 = (v3 >> 32) & 0xffffffff;
-    OS_GetMacAddress(v1->mUnk_08);
-    v1->mUnk_0e = a2->mSecond;
-    v1->mUnk_0f = a2->mMinute;
-    v1->mUnk_10 = a2->mHour;
-    v1->mUnk_11 = a1->mDay;
-    v1->mUnk_12 = a1->mMonth;
-    v1->mUnk_13 = a1->mYear;
+    rtcOffset = func_02080d64();
+    OS_GetOwnerInfo(&ownerInfo);
+    stamp->mUnk_00 = rtcOffset & 0xffffffff;
+    stamp->mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(stamp->mUnk_08);
+    stamp->mUnk_0e = time->mSecond;
+    stamp->mUnk_0f = time->mMinute;
+    stamp->mUnk_10 = time->mHour;
+    stamp->mUnk_11 = date->mDay;
+    stamp->mUnk_12 = date->mMonth;
+    stamp->mUnk_13 = date->mYear;
 }
 
-void func_020cf9d8(void *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(v2->mUnk_04, a0, 0x13c);
+    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(sound->mVoice, dest, 0x13c);
 }
 
-void func_020cf980(void *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(v2->mUnk_04, a0, 0x13c);
+    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(sound->mVoice, dest, 0x13c);
 }
 
-void func_020cf924(void *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(a0, v2->mUnk_04, 0x13c);
-    v2->mUnk_186 |= 1;
+    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(voice, sound->mVoice, 0x13c);
+    sound->mSaveFlags |= 1;
 }
 
-void func_020cf8c8(struct Unk020d5e78B *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void SetHotelTrickVoice(struct Unk020d5e78B *voice, s32 hotelSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(a0, v2->mUnk_04, 0x13c);
-    v2->mUnk_186 |= 1;
+    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(voice, sound->mVoice, 0x13c);
+    sound->mSaveFlags |= 1;
 }
 
-void func_020cf870(void *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void GetDogTrickPattern(void *dest, s32 dogSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(v2->mUnk_140, a0, 0x40);
+    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(sound->mPattern, dest, 0x40);
 }
 
-void func_020cf818(void *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(v2->mUnk_140, a0, 0x40);
+    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(sound->mPattern, dest, 0x40);
 }
 
-void func_020cf7bc(void *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &(&data_02159e38->mUnk_143c[3])[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(a0, v2->mUnk_140, 0x40);
-    v2->mUnk_186 |= 1;
+    block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(pattern, sound->mPattern, 0x40);
+    sound->mSaveFlags |= 1;
 }
 
-void func_020cf760(struct Unk020d5e78C *a0, s32 a1, s32 a2) {
-    struct SaveArea *v1;
-    u8 *v3;
-    struct Unk020cf9d8 *v2;
+void SetHotelTrickPattern(struct Unk020d5e78C *pattern, s32 hotelSlot, s32 trickIndex) {
+    struct SaveArea *block;
+    u8 *data;
+    struct TrickSound *sound;
 
-    v1 = &data_02159e38->mUnk_155c[(s16) a1];
-    v3 = v1->mBuffers[0];
-    v2 = (struct Unk020cf9d8 *) (v3 + v1->mEntrySize * (u16) a2);
-    MIi_CpuCopy16(a0, v2->mUnk_140, 0x40);
-    v2->mUnk_186 |= 1;
+    block = &gSaveData->mUnk_155c[(s16) hotelSlot];
+    data = block->mBuffers[0];
+    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    MIi_CpuCopy16(pattern, sound->mPattern, 0x40);
+    sound->mSaveFlags |= 1;
 }
 
-s32 func_020cf6d4(void) {
-    s32 v1;
-    s16 v2;
-    struct Unk020ceb98 *v3;
-    struct ItemEntry *v4;
+BOOL HasGiftableItem(void) {
+    BOOL found;
+    s16 i;
+    struct Unk020ceb98 *slot;
+    struct ItemEntry *item;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = &data_02159e38->mMainData->mUnk_248[v2];
-        if (v3->mUnk_03 > 0) {
-            v4 = FindItem(v3->mUnk_02, v3->mUnk_00);
-            if (v4->mCategory != 7 && v4->mShopBits != 0x80) {
-                v1 = 1;
+    found = FALSE;
+    for (i = 0; i < 0xc8; i++) {
+        slot = &gSaveData->mMainData->mUnk_248[i];
+        if (slot->mUnk_03 > 0) {
+            item = FindItem(slot->mUnk_02, slot->mUnk_00);
+            if (item->mCategory != 7 && item->mShopBits != 0x80) {
+                found = TRUE;
                 break;
             }
         }
     }
-    return v1;
+    return found;
 }
 
-s32 func_020cf600(void) {
-    s32 v3;
-    s32 v4;
-    s16 v2;
-    s32 v1;
-    s8 v6;
-    s8 v7;
-    s16 v9;
-    struct Unk020ceb98 *v5;
-    struct Unk020ce118 *v8;
+s32 RefreshDiscId(void) {
+    s32 discId;
+    s32 lowestId;
+    s16 i;
+    s32 owned;
+    s8 count;
+    s8 kind;
+    s16 itemId;
+    struct Unk020ceb98 *slot;
+    struct Unk020ce118 *registry;
 
-    v1 = 0;
-    v3 = data_02159e38->mMainData->mUnk_60.mUnk_1e;
-    v4 = 0x89;
-    for (v2 = 0; v2 < 0xc8; v2++) {
-        v5 = &data_02159e38->mMainData->mUnk_248[v2];
-        v6 = v5->mUnk_03;
-        v9 = v5->mUnk_00;
-        v7 = v5->mUnk_02;
-        if (v6 > 0 && v7 == 0 && func_020a6b10(v9) == 5) {
-            if (v4 > v9) {
-                v4 = v9;
+    owned = 0;
+    discId = gSaveData->mMainData->mUnk_60.mUnk_1e;
+    lowestId = 0x89;
+    for (i = 0; i < 0xc8; i++) {
+        slot = &gSaveData->mMainData->mUnk_248[i];
+        count = slot->mUnk_03;
+        itemId = slot->mUnk_00;
+        kind = slot->mUnk_02;
+        if (count > 0 && kind == 0 && func_020a6b10(itemId) == 5) {
+            if (lowestId > itemId) {
+                lowestId = itemId;
             }
-            if (v3 == v9) {
-                v1 = 1;
+            if (discId == itemId) {
+                owned = 1;
                 break;
             }
         }
     }
-    if (v1 == 0) {
-        v3 = v4;
-        v8 = data_02159e38->mMainData;
-        v8->mUnk_60.mUnk_1e = v4;
-        v8->mDirtyFlags |= 1;
+    if (owned == 0) {
+        discId = lowestId;
+        registry = gSaveData->mMainData;
+        registry->mUnk_60.mUnk_1e = lowestId;
+        registry->mDirtyFlags |= 1;
     }
-    return v3;
+    return discId;
 }
 
-static inline s32 func_020cf588_inline(s32 a0, s32 a1) {
-    s32 v1;
-    s16 v2;
+static inline s32 CountItem2(s32 kind, s32 itemId) {
+    s32 found;
+    s16 i;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 0xc8; v2++) {
-        struct Unk020ceb98 *v7;
-        s32 v8 = v2 * 4;
-        s32 v5;
-        s32 v6;
-        s32 v4;
+    found = 0;
+    for (i = 0; i < 0xc8; i++) {
+        struct Unk020ceb98 *slot;
+        s32 offset = i * 4;
+        s32 slotId;
+        s32 slotKind;
+        s32 slotCount;
 
-        if (v2 != 0) {
-            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mMainData->mUnk_248 + v8);
+        if (i != 0) {
+            slot = (struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + offset);
         } else {
-            v7 = (struct Unk020ceb98 *) ((u8 *) data_02159e38->mMainData->mUnk_248 + v2 * 4);
+            slot = (struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4);
         }
-        v5 = v7->mUnk_00;
-        v6 = v7->mUnk_02;
-        v4 = v7->mUnk_03;
-        if (v4 > 0 && v6 == a0 && v5 == a1) {
-            v1 = v4;
+        slotId = slot->mUnk_00;
+        slotKind = slot->mUnk_02;
+        slotCount = slot->mUnk_03;
+        if (slotCount > 0 && slotKind == kind && slotId == itemId) {
+            found = slotCount;
             break;
         }
     }
-    return v1;
+    return found;
 }
 
-s32 func_020cf588(s32 a0, s32 a1) {
-    return func_020cf588_inline(a0, a1);
+s32 GetItemCount(s32 kind, s32 itemId) {
+    return CountItem2(kind, itemId);
 }
 
-s32 func_020cf504(void) {
-    s32 v1;
-    s8 v6;
-    s8 v7;
-    s16 v9;
-    s16 v2;
-    struct Unk020ceb98 *v3;
+BOOL HasDisc(void) {
+    BOOL found;
+    s8 count;
+    s8 kind;
+    s16 itemId;
+    s16 i;
+    struct Unk020ceb98 *slot;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = &data_02159e38->mMainData->mUnk_248[v2];
-        v6 = v3->mUnk_03;
-        v9 = v3->mUnk_00;
-        v7 = v3->mUnk_02;
-        if (v6 > 0 && v7 == 0 && func_020a6b10(v9) == 5) {
-            v1 = 1;
+    found = FALSE;
+    for (i = 0; i < 0xc8; i++) {
+        slot = &gSaveData->mMainData->mUnk_248[i];
+        count = slot->mUnk_03;
+        itemId = slot->mUnk_00;
+        kind = slot->mUnk_02;
+        if (count > 0 && kind == 0 && func_020a6b10(itemId) == 5) {
+            found = TRUE;
             break;
         }
     }
-    return v1;
+    return found;
 }
 
-void *func_020cf4e4(s32 a0) {
-    return &data_02159e38->mMainData->mUnk_248[a0];
+void *GetItemSlot(s32 index) {
+    return &gSaveData->mMainData->mUnk_248[index];
 }
 
-static inline void func_020cf19c_inline(struct Unk020ceb98 *a0, s16 a1, s32 a2, s8 a3) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_02 = a2;
-    a0->mUnk_03 = a3;
-    switch (a0->mUnk_02) {
+static inline void SetItemSlot(struct Unk020ceb98 *slot, s16 itemId, s32 kind, s8 count) {
+    slot->mUnk_00 = itemId;
+    slot->mUnk_02 = kind;
+    slot->mUnk_03 = count;
+    switch (slot->mUnk_02) {
         case 3:
-            if (a0->mUnk_03 > 2) {
-                a0->mUnk_03 = 2;
+            if (slot->mUnk_03 > 2) {
+                slot->mUnk_03 = 2;
             }
             break;
         case 4:
-            if (a0->mUnk_03 > 1) {
-                a0->mUnk_03 = 1;
+            if (slot->mUnk_03 > 1) {
+                slot->mUnk_03 = 1;
             }
             break;
     }
 }
 
-void func_020cf19c(void *a0, s32 a1) {
-    struct Unk02131554 *v5;
-    s32 v1;
-    s32 v2;
-    struct Unk020ce118 *v3;
-    s16 v4;
-    struct Unk020ceb98 *v7;
-    s32 v8;
-    s16 v9;
-    s32 v10;
-    struct Unk02131554 b0;
-    struct Unk02131554 b4;
+void AddItem(void *item, s32 amount) {
+    struct Unk02131554 *key;
+    s32 foundIndex;
+    s32 freeIndex;
+    struct Unk020ce118 *registry;
+    s16 i;
+    struct Unk020ceb98 *slot;
+    s32 oldCount;
+    s16 newCount;
+    s32 slotId;
+    struct Unk02131554 bonusKey;
+    struct Unk02131554 bonusKey2;
 
-    if (a1 == 0) {
+    if (amount == 0) {
         return;
     }
-    v5 = a0;
-    v1 = -1;
-    v2 = -1;
-    v3 = data_02159e38->mMainData;
-    for (v4 = 0; v4 < 0xc8; v4++) {
-        v7 = &v3->mUnk_248[v4];
-        if (v7->mUnk_03 > 0) {
-            v10 = v7->mUnk_00;
-            if (v5->mUnk_00 == v7->mUnk_02 && v5->mUnk_02 == v10) {
-                v1 = v4;
+    key = item;
+    foundIndex = -1;
+    freeIndex = -1;
+    registry = gSaveData->mMainData;
+    for (i = 0; i < 0xc8; i++) {
+        slot = &registry->mUnk_248[i];
+        if (slot->mUnk_03 > 0) {
+            slotId = slot->mUnk_00;
+            if (key->mUnk_00 == slot->mUnk_02 && key->mUnk_02 == slotId) {
+                foundIndex = i;
                 break;
             }
-        } else if (v2 < 0) {
-            v2 = v4;
+        } else if (freeIndex < 0) {
+            freeIndex = i;
         }
     }
-    if (v1 >= 0) {
-        v7 = &v3->mUnk_248[v1];
-        v8 = v7->mUnk_03;
-        if (a1 > 0) {
-            v9 = v8 + a1;
-            if (v9 > 0x63) {
-                v9 = 0x63;
+    if (foundIndex >= 0) {
+        slot = &registry->mUnk_248[foundIndex];
+        oldCount = slot->mUnk_03;
+        if (amount > 0) {
+            newCount = oldCount + amount;
+            if (newCount > 0x63) {
+                newCount = 0x63;
             }
         } else {
-            v9 = v8 + a1;
+            newCount = oldCount + amount;
         }
-        if (v9 > 0) {
-            func_020cf19c_inline(v7, v7->mUnk_00, v7->mUnk_02, v9);
+        if (newCount > 0) {
+            SetItemSlot(slot, slot->mUnk_00, slot->mUnk_02, newCount);
         } else {
-            func_020cf19c_inline(v7, -1, -1, v9);
+            SetItemSlot(slot, -1, -1, newCount);
         }
     } else {
-        v7 = &v3->mUnk_248[v2];
-        func_020cf19c_inline(v7, v5->mUnk_02, v5->mUnk_00, a1);
-        if (v5->mUnk_00 == 0 && v5->mUnk_02 == 0x1c) {
-            if (func_020cf588_inline(4, 0x12) <= 0) {
-                b0.mUnk_00 = 4;
-                b0.mUnk_02 = 0x12;
-                func_020cf19c(&b0, 1);
+        slot = &registry->mUnk_248[freeIndex];
+        SetItemSlot(slot, key->mUnk_02, key->mUnk_00, amount);
+        if (key->mUnk_00 == 0 && key->mUnk_02 == 0x1c) {
+            if (CountItem2(4, 0x12) <= 0) {
+                bonusKey.mUnk_00 = 4;
+                bonusKey.mUnk_02 = 0x12;
+                AddItem(&bonusKey, 1);
             }
         }
-        if (v5->mUnk_00 == 1 && v5->mUnk_02 == 0x3a) {
-            if (func_020cf588_inline(4, 0x13) <= 0) {
-                b4.mUnk_00 = 4;
-                b4.mUnk_02 = 0x13;
-                func_020cf19c(&b4, 1);
+        if (key->mUnk_00 == 1 && key->mUnk_02 == 0x3a) {
+            if (CountItem2(4, 0x13) <= 0) {
+                bonusKey2.mUnk_00 = 4;
+                bonusKey2.mUnk_02 = 0x13;
+                AddItem(&bonusKey2, 1);
             }
         }
     }
-    v3->mDirtyFlags |= 1;
+    registry->mDirtyFlags |= 1;
 }

@@ -132,7 +132,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             func_020dec04(a0, 0);
             func_0204262c();
             if (data_02159e7c->mUnk_00 != 0xb) {
-                func_020cf19c(&a0->mUnk_104.mUnk_00, 1);
+                AddItem(&a0->mUnk_104.mUnk_00, 1);
             }
             a0->mUnk_104.mUnk_00 = -1;
             a0->mUnk_104.mUnk_02 = -1;
@@ -175,7 +175,7 @@ u16 *func_020e9510(s32 a0, s32 a1) {
 
     v1 = 0;
     if (a0 == 0x30000) {
-        v1 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+        v1 = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
     }
     return v1;
 }
@@ -275,15 +275,15 @@ void func_020e9204(struct Unk020e9204 *a0) {
             if (a0->mUnk_06 < 0x3c) {
                 return;
             }
-            v3 = func_020d0248();
-            func_020d0304(data_02159e74->mUnk_24[a0->mUnk_0a], v3);
+            v3 = FindFreeDogSlot();
+            AddDog(data_02159e74->mUnk_24[a0->mUnk_0a], v3);
             func_020d1bc4(0, 0, 0);
             v4 = v3;
             func_020d1bc4(1, v4, 0);
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
-            func_020d0c6c(1, v4, 0, 1);
-            func_020d08c8();
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(1, v4, 0, 1);
+            WaitSaveQueue();
             a0->mUnk_04 = 1;
             a0->mUnk_0c = 1;
             func_020d2c38();

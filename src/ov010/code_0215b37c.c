@@ -71,7 +71,7 @@ struct SlotGraphView *CreateSlotGraphView(struct Unk0207d42cB **heap) {
     records = view->mSlotRecords[0];
     for (table = 0; table < 3; table++) {
         for (entry = 0; entry < 0x14; entry++) {
-            func_020cf9d8(&records[entry], table, entry);
+            GetDogTrickVoice(&records[entry], table, entry);
         }
         func_02094e54(table, records);
         if (table == 0) {
@@ -124,10 +124,10 @@ void InitSlotGraphScreen(void) {
     func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 0, 0, 0);
     func_020055a4(&display->mUnk_2c, 0, 0, 0, 0, 5, 1);
     for (i = 0; i < 3; i++) {
-        func_020d1164(heap, 1, (u16) i);
+        LoadSaveBlock(heap, 1, (u16) i);
     }
     for (j = 0; j < 3; j++) {
-        func_020d1164(heap, 2, (u16) j);
+        LoadSaveBlock(heap, 2, (u16) j);
     }
     gSlotGraphView = CreateSlotGraphView(heap);
     func_020042d8(display);

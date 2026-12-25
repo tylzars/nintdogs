@@ -194,8 +194,7 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
     dog = func_01ffdb08((s16) dogIndex);
     if (dog != 0) {
         dogData = func_0202816c(dog);
-        if ((dogData->mUnk_640.mUnk_00 == 0xffff && dogData->mUnk_640.mUnk_04 == 0xffff) ||
-            func_020d0298(dogData) == 0) {
+        if ((dogData->mUnk_640.mUnk_00 == 0xffff && dogData->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(dogData) == 0) {
             isNotOwn = 1;
         }
     }
@@ -211,7 +210,7 @@ BOOL func_02106e6c(s32 slot) {
     dog = func_01ffdb08((s16) slot);
     if (dog != 0) {
         data = func_0202816c(dog);
-        if ((data->mUnk_640.mUnk_00 == 0xffff && data->mUnk_640.mUnk_04 == 0xffff) || func_020d0298(data) == 0) {
+        if ((data->mUnk_640.mUnk_00 == 0xffff && data->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(data) == 0) {
             unmatched = 1;
         }
     }

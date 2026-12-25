@@ -87,7 +87,7 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     scene->mNextState = scene->mState;
     scene->mSlideY = 0x64000;
     scene->mBlendLevel = 0;
-    func_020cf170(&scene->mProfile);
+    CopyOwnerProfile(&scene->mProfile);
     scene->mSavedChoice = -2;
     LoadConsoleArchive(0x14);
     for (index = 1; index <= 8; index++) {
@@ -215,7 +215,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             break;
         case 2:
             if (UpdateButton(&scene->mButton) != NULL) {
-                func_020cf170(&storedProfile);
+                CopyOwnerProfile(&storedProfile);
                 if (storedProfile.mIconNo >= 9 && scene->mProfile.mIconNo < 9) {
                     func_020d2c64(0xb, 0x2f79, NULL, NULL, NULL);
                     scene->mNextState = 3;
@@ -230,7 +230,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             message = gMessageWindow;
             if (message->mIsClosed != 0) {
                 if (message->mChoice == 1) {
-                    func_020cf170(&reloadedProfile);
+                    CopyOwnerProfile(&reloadedProfile);
                     scene->mProfile.mIconNo = reloadedProfile.mIconNo;
                 }
                 func_02003c00(0x14);

@@ -272,7 +272,7 @@ void func_020d5430(void) {
     reg_GX_POWCNT &= 0xfffffdf1;
     do {
         func_0200412c();
-        if ((func_020c0e08() != 0 || func_020c186c() != 0) && func_020cec94() == 1) {
+        if ((func_020c0e08() != 0 || func_020c186c() != 0) && GetWirelessSearch() == 1) {
             if (v2 <= 0) {
                 v3 = 1;
                 v2 = 0xe10;
@@ -328,7 +328,7 @@ static inline s32 func_020d50a4_inline(struct Unk02159e68B *a0) {
     if (a0->mUnk_06 < func_020d50a4_inline2(data_02159e7c)) {
         return 0;
     }
-    if (func_020d129c() != 0) {
+    if (IsSaveQueueBusy() != 0) {
         return 0;
     }
     if (data_0214cd98 == 0) {

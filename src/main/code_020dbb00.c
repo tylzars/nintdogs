@@ -260,7 +260,7 @@ void func_020dc1f4(s32 a0) {
     s32 v1;
 
     v1 = func_020a6b10(a0);
-    if ((v1 == 2 || v1 == 7 || v1 == 0xf) && func_020cf588(0, a0) > 0) {
+    if ((v1 == 2 || v1 == 7 || v1 == 0xf) && GetItemCount(0, a0) > 0) {
         data_02159e94->mUnk_7e = a0;
     }
     data_02159e94->mUnk_7c = -1;

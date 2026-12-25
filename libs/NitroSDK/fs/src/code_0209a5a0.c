@@ -50,7 +50,7 @@ s32 func_0209b034(struct ItemEntry *a0, s32 a1) {
         case 3:
             v3 = 0;
             for (v4 = 0; v4 < 0xc8; v4++) {
-                v5 = func_020cf4e4((s16) v4);
+                v5 = GetItemSlot((s16) v4);
                 if (a0->mKind == v5->mUnk_02 && a0->mId == v5->mUnk_00 && v5->mUnk_03 > 1) {
                     v3 = 1;
                     break;
@@ -184,14 +184,14 @@ static inline struct Unk020cf098 *func_0209a9fc_inline(s32 a0) {
     v3 = -1;
     v2 = 0;
     do {
-        for (v3++; v3 < 3 && func_020d049c(v3)->mUnk_00 == 0xffff; v3++) {
+        for (v3++; v3 < 3 && GetDog(v3)->mUnk_00 == 0xffff; v3++) {
         }
     } while (v2++ < a0);
     if (v3 >= 3) {
         v3 = -1;
     }
     if (v3 >= 0) {
-        v1 = func_020d049c(v3);
+        v1 = GetDog(v3);
     }
     return v1;
 }
@@ -211,7 +211,7 @@ s32 func_0209a9fc(struct ItemEntry *a0, s32 a1, s32 a2) {
     while (v1->mCategory != -1) {
         v6 = 0;
         if (a2 == 4) {
-            for (v7 = 0; v7 < func_020d04f8(); v7++) {
+            for (v7 = 0; v7 < CountDogs(); v7++) {
                 if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
                     v6++;
                 }
@@ -242,7 +242,7 @@ s32 func_0209a868(struct ItemEntry *a0, s32 a1, s32 a2) {
     while (v1->mCategory != -1) {
         v6 = 0;
         if (a2 == 4) {
-            for (v7 = 0; v7 < func_020d04f8(); v7++) {
+            for (v7 = 0; v7 < CountDogs(); v7++) {
                 if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
                     v6++;
                 }
@@ -278,7 +278,7 @@ s32 func_0209a64c(struct ItemEntry *a0, s32 a1, s32 a2) {
     while (v1->mCategory != -1) {
         v6 = 0;
         if (a2 == 4) {
-            for (v7 = 0; v7 < func_020d04f8(); v7++) {
+            for (v7 = 0; v7 < CountDogs(); v7++) {
                 if (v1->mId == func_0209a9fc_inline(v7)->mUnk_06) {
                     v6++;
                 }
@@ -306,7 +306,7 @@ s32 func_0209a5a0(struct ItemEntry *a0, s32 a1, s32 a2) {
 
     v1 = a0;
     v2 = 0;
-    v4 = func_020cece8();
+    v4 = GetInteriorId();
     v3 = gItemTable;
     RefreshItemCounts();
     while (v3->mCategory != -1) {

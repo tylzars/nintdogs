@@ -87,7 +87,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
 
     scene->mUnk_08 = 0;
     request = &scene->mRequest;
-    func_020cf170(&scene->mProfile);
+    CopyOwnerProfile(&scene->mProfile);
     scene->mRequest.mSavedChoice = -2;
     LoadConsoleArchive(0x13);
     LoadOwnerIconImage(GetConsoleArchiveHeap(), scene->mProfile.mUnk_58B, &scene->mIconImage);
@@ -146,7 +146,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 case 0x15:
                     messages = data_02159e30->mUnk_30;
                     PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],
-                                 func_020cbbe8(messages, func_020ce888(scene->mProfile.mUnk_08) + 0x2f45, zero3));
+                                 func_020cbbe8(messages, GetTrainerRank(scene->mProfile.mUnk_08) + 0x2f45, zero3));
                     break;
                 case 0x3a:
                     PrintTextBox(0, labelLayout, boxIds[box], labelIds[box],

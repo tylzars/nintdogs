@@ -353,7 +353,7 @@ u16 *func_020ec610(s32 a0, s32 a1) {
     v4 = a0;
     switch (v4) {
         case 0x30000:
-            v1 = func_020ce86c();
+            v1 = GetOwnerName();
             break;
         case 0x30002:
             v1 = a1 != 0 ? GetKeyboardText() : func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c))->mUnk_78;
@@ -386,7 +386,7 @@ s32 func_020ec38c(struct Unk0203b934_108 *a0) {
     void *v13;
 
     v1 = 0;
-    v2 = func_020ce710();
+    v2 = GetTutorialStage();
     if (data_02159e7c->mUnk_00 != 0) {
         return v1;
     }
@@ -486,34 +486,34 @@ void func_020ec1ec(void) {
     v1 = func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c));
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x64;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x65;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x66;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x67;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x68;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x69;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x6a;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x38;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x35;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     switch (v1->mUnk_03) {
         case 1:
             b0.mUnk_00 = 1;
@@ -524,8 +524,8 @@ void func_020ec1ec(void) {
             b0.mUnk_02 = 4;
             break;
     }
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
     b0.mUnk_00 = 0;
     b0.mUnk_02 = 0x45;
-    func_020cf19c(&b0, 1);
+    AddItem(&b0, 1);
 }

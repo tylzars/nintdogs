@@ -181,7 +181,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                         *choice = HOTEL_ACTION_SWAP;
                         break;
                     case 1:
-                        if (func_020d04f8() <= 1) {
+                        if (CountDogs() <= 1) {
                             scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x251e, 0, 0, 0);
                         } else if (func_020cdf80() >= 5) {
@@ -195,7 +195,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                         if (func_020cdf80() == 0) {
                             scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x2520, 0, 0, 0);
-                        } else if (func_020d04f8() >= 3) {
+                        } else if (CountDogs() >= 3) {
                             scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x2521, 0, 0, 0);
                         }
@@ -203,7 +203,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                         *choice = HOTEL_ACTION_PICK_UP;
                         break;
                     case 3:
-                        if (func_020d04f8() <= 1 && func_020cdf80() == 0) {
+                        if (CountDogs() <= 1 && func_020cdf80() == 0) {
                             scene->mIsRefused = TRUE;
                             func_020d2c64(8, 0x2522, 0, 0, 0);
                         }
@@ -265,7 +265,7 @@ void DogHotelTopSceneBeforeTransfer(struct DogHotelTopScene *scene) {
     s32 state;
     s32 level;
 
-    if (func_020d128c() == 0) {
+    if (IsSaveCardOk() == 0) {
         return;
     }
     state = scene->mState;
@@ -288,7 +288,7 @@ void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     if (gConsole->mPrevScene == 0x1d) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
-    if (func_020d128c() == 0) {
+    if (IsSaveCardOk() == 0) {
         func_020d2c64(1, 0x838, 0, 0, 0);
         gConsole->mFadeLevel = 0x10;
         return;
@@ -304,7 +304,7 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
     s32 state;
     s32 slideX;
 
-    if (func_020d128c() == 0) {
+    if (IsSaveCardOk() == 0) {
         return;
     }
     if (gConsole->mPrevScene == 0x1d || func_020039e4() == 0) {

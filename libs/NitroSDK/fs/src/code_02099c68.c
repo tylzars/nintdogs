@@ -104,7 +104,7 @@ s32 func_0209a348(struct ItemEntry *a0) {
 
     v1 = 0;
     for (v2 = 0; v2 < 0xc8; v2++) {
-        v3 = func_020cf4e4((s16) v2);
+        v3 = GetItemSlot((s16) v2);
         if (a0->mKind == v3->mUnk_02 && a0->mId == v3->mUnk_00 && v3->mUnk_03 > 1) {
             v1 = 1;
             break;
@@ -120,7 +120,7 @@ s32 func_0209a2c8(s32 a0) {
     v1 = 0;
     v2 = -1;
     do {
-        for (v2++; v2 < 3 && func_020d049c(v2)->mUnk_00 == 0xffff; v2++) {
+        for (v2++; v2 < 3 && GetDog(v2)->mUnk_00 == 0xffff; v2++) {
         }
     } while (v1++ < a0);
     if (v2 >= 3) {
@@ -138,14 +138,14 @@ struct Unk020cf098 *func_0209a238(s32 a0) {
     v2 = 0;
     v3 = -1;
     do {
-        for (v3++; v3 < 3 && func_020d049c(v3)->mUnk_00 == 0xffff; v3++) {
+        for (v3++; v3 < 3 && GetDog(v3)->mUnk_00 == 0xffff; v3++) {
         }
     } while (v2++ < a0);
     if (v3 >= 3) {
         v3 = -1;
     }
     if (v3 >= 0) {
-        v1 = func_020d049c(v3);
+        v1 = GetDog(v3);
     }
     return v1;
 }

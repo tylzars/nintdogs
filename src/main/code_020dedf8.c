@@ -158,7 +158,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             v5 = a0->mUnk_118;
             switch (v5) {
                 case 0:
-                    if (func_020ce710() >= 1) {
+                    if (GetTutorialStage() >= 1) {
                         func_020d2c64(2, 0xc26, 1, func_020ec610, 0);
                     } else {
                         func_020d2c64(2, 0xc26, 0, func_020ec610, 0);
@@ -281,11 +281,11 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             break;
         case 0xe:
             reg_GX_POWCNT |= 0x8000;
-            RequestKeyboardScene(0xb, 1, func_020ce86c());
+            RequestKeyboardScene(0xb, 1, GetOwnerName());
             break;
         case 0xf:
             reg_GX_POWCNT |= 0x8000;
-            RequestKeyboardScene(0x1b, 1, func_020ce7cc());
+            RequestKeyboardScene(0x1b, 1, GetOwnerComment());
             break;
         case 0x15:
             reg_GX_POWCNT |= 0x8000;
@@ -312,7 +312,7 @@ void func_020dedf8(struct Unk0203b934_108 *a0) {
             func_ov004_0215a8ec();
             break;
         case 0x2b:
-            v10 = func_020ce8c4();
+            v10 = GetTrainerPoints();
             if (v10 <= 0x77) {
                 func_020d2c64(7, 0x1f5e, 0, func_020e5f6c, 0);
             } else if (v10 <= 0x12b) {

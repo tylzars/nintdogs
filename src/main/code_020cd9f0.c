@@ -28,29 +28,29 @@ void func_020ce1a0(struct Unk020cd6bc *a0, s32 a1, s32 a2, u8 *a3) {
 }
 
 void func_020ce174(void *a0) {
-    MIi_CpuCopy16(data_02159e38->mMainData->mWalkData, a0, 0x44);
+    MIi_CpuCopy16(gSaveData->mMainData->mWalkData, a0, 0x44);
 }
 
 struct Unk020ce154B *func_020ce154(s32 a0) {
-    return &data_02159e38->mMainData->mUnk_b8[a0];
+    return &gSaveData->mMainData->mUnk_b8[a0];
 }
 
 void func_020ce118(void *a0) {
     struct Unk020ce118 *v1;
 
-    v1 = data_02159e38->mMainData;
+    v1 = gSaveData->mMainData;
     MIi_CpuCopy16(a0, v1->mWalkData, 0x44);
     v1->mDirtyFlags |= 1;
 }
 
 void func_020ce0e8(struct Unk02154228 *a0) {
-    MIi_CpuCopy16(&data_02159e38->mUnk_14dc->mUnk_04, a0, 0x4e38);
+    MIi_CpuCopy16(&gSaveData->mUnk_14dc->mUnk_04, a0, 0x4e38);
 }
 
 void func_020ce0a8(struct Unk02154228 *a0) {
     struct Unk020ce0a8 *v1;
 
-    v1 = data_02159e38->mUnk_14dc;
+    v1 = gSaveData->mUnk_14dc;
     MIi_CpuCopy16(a0, &v1->mUnk_04, 0x4e38);
     v1->mDirtyFlags |= 1;
 }
@@ -58,14 +58,14 @@ void func_020ce0a8(struct Unk02154228 *a0) {
 struct Unk020cf098 *func_020ce084(s32 a0) {
     struct Unk020cdfd4Z *v1;
 
-    v1 = data_02159e38->mUnk_14e4[(s16) a0].mBuffers[0];
+    v1 = gSaveData->mUnk_14e4[(s16) a0].mBuffers[0];
     return &v1->mUnk_04;
 }
 
 void func_020ce03c(struct Unk020cf098 *a0, s32 a1) {
     struct Unk020cdfd4Z *v1;
 
-    v1 = data_02159e38->mUnk_14e4[(s16) a1].mBuffers[0];
+    v1 = gSaveData->mUnk_14e4[(s16) a1].mBuffers[0];
     MIi_CpuCopy16(a0, &v1->mUnk_04, 0x85c);
     v1->mUnk_8fe |= 1;
 }
@@ -74,7 +74,7 @@ void func_020cdfd4(s32 a0) {
     struct Unk020cdfd4Z *v1;
     volatile u16 b0;
 
-    v1 = data_02159e38->mUnk_14e4[(s16) a0].mBuffers[0];
+    v1 = gSaveData->mUnk_14e4[(s16) a0].mBuffers[0];
     b0 = 0;
     MIi_CpuClear16(b0, &v1->mUnk_04, 0x85c);
     v1->mUnk_04.mUnk_00 = 0xffff;
@@ -88,7 +88,7 @@ s32 func_020cdf80(void) {
 
     v1 = 0;
     for (v3 = 0; v3 < 5; v3++) {
-        v4 = data_02159e38->mUnk_14e4[v3].mBuffers[0];
+        v4 = gSaveData->mUnk_14e4[v3].mBuffers[0];
         if (v4->mUnk_04.mUnk_00 != 0xffff) {
             v1++;
         }
@@ -103,7 +103,7 @@ s32 func_020cdf30(void) {
 
     v1 = -1;
     for (v2 = 0; v2 < 5; v2++) {
-        v3 = data_02159e38->mUnk_14e4[v2].mBuffers[0];
+        v3 = gSaveData->mUnk_14e4[v2].mBuffers[0];
         if (v3->mUnk_04.mUnk_00 == 0xffff) {
             v1 = v2;
             break;
@@ -171,7 +171,7 @@ void func_020cd9f0(struct FriendProfile *a0) {
 
     v1 = -1;
     v2 = -1;
-    v3 = data_02159e38->mRecordData;
+    v3 = gSaveData->mRecordData;
     v6 = -1;
     b4.mUnk_00 = 0;
     b4.mUnk_04 = 0;
@@ -183,7 +183,8 @@ void func_020cd9f0(struct FriendProfile *a0) {
                 v1 = v4;
                 break;
             }
-            if ((b4.mUnk_00 == 0 && b4.mUnk_04 == 0) || func_020d058c((struct Unk020d0668 *) v7->mUnk_60, &b4) != 0) {
+            if ((b4.mUnk_00 == 0 && b4.mUnk_04 == 0) ||
+                IsDateTimeBefore((struct Unk020d0668 *) v7->mUnk_60, &b4) != 0) {
                 v6 = v4;
                 b4 = *(struct Unk020d0668 *) v7->mUnk_60;
             }

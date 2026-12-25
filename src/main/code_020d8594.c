@@ -276,32 +276,32 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     struct Unk020db208Z b4[4];
 
     v1 = 1;
-    if (func_020d1144() == 1) {
+    if (LoadRegistryBlock() == 1) {
         a0->mUnk_0c = v1;
         return 0;
     }
-    if (func_020d1124() == 1) {
+    if (LoadFriendBlock() == 1) {
         v1 = 0;
     }
-    if (func_020d1164(a0->mUnk_2c, 3, 0) == 1) {
+    if (LoadSaveBlock(a0->mUnk_2c, 3, 0) == 1) {
         v1 = 0;
     }
     for (v3 = 0; v3 < 3; v3++) {
-        if (func_020d1100(v3) == 1) {
+        if (LoadDogBlock(v3) == 1) {
             v1 = 0;
         }
     }
     for (v4 = 0; v4 < 3; v4++) {
-        v5 = func_020d049c(v4);
-        v6 = func_020d10dc(v4);
+        v5 = GetDog(v4);
+        v6 = LoadSoundColBlock(v4);
         if (v5->mUnk_00 != 0xffff && v6 == 1) {
-            func_020d03ec(v4);
+            ResetDog(v4);
             v1 = 0;
         }
     }
     func_020db208_inline(b4);
     for (v9 = 0; v9 < 3; v9++) {
-        v11 = func_020d049c(v9);
+        v11 = GetDog(v9);
         if (v11->mUnk_00 != 0xffff && (v12 = v11->mUnk_06) >= 0) {
             v13 = -1;
             for (v14 = 0; v14 < 3; v14++) {
@@ -328,11 +328,11 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     v18 = b4;
     for (v17 = 0; v17 < 3; v17++) {
         v19 = v18->mUnk_00;
-        if (v19 >= 0 && v18->mUnk_03 > func_020cf588(1, v19)) {
+        if (v19 >= 0 && v18->mUnk_03 > GetItemCount(1, v19)) {
             for (v20 = 0; v20 < 3; v20++) {
-                v21 = func_020d049c(v20);
+                v21 = GetDog(v20);
                 if (v21->mUnk_00 != 0xffff && v21->mUnk_06 == v18->mUnk_00) {
-                    func_020d03b4(v20);
+                    RemoveDogAccessory(v20);
                 }
             }
         }
@@ -340,13 +340,13 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     }
     v23 = 0;
     for (v22 = 0; v22 < 5; v22++) {
-        if (func_020d1164(a0->mUnk_2c, 4, (u16) v22) == 1) {
+        if (LoadSaveBlock(a0->mUnk_2c, 4, (u16) v22) == 1) {
             v1 = 0;
         }
         v25 = func_020ce084(v22);
         if (v25->mUnk_00 != 0xffff) {
             for (v26 = 0; v26 < 3; v26++) {
-                v27 = func_020d049c(v26);
+                v27 = GetDog(v26);
                 if (v25->mUnk_640.mUnk_00 == v27->mUnk_640.mUnk_00 && v25->mUnk_640.mUnk_04 == v27->mUnk_640.mUnk_04) {
                     if (v25->mUnk_648 == v27->mUnk_640B.mUnk_08 && v25->mUnk_64a == v27->mUnk_640B.mUnk_0a) {
                         func_020cdfd4(v22);
@@ -358,14 +358,14 @@ s32 func_020db208(struct Unk02159e84 *a0) {
     }
     for (v28 = 0; v28 < 5; v28++) {
         v29 = func_020ce084(v28);
-        v30 = func_020d1164(a0->mUnk_2c, 5, (u16) v28);
+        v30 = LoadSaveBlock(a0->mUnk_2c, 5, (u16) v28);
         if (v29->mUnk_00 != 0xffff && v30 == 1) {
             func_020cdfd4(v28);
             v1 = 0;
         }
     }
-    if (func_020d01f8() == 0 && func_020cef64() != 0) {
-        func_020ceef8(data_021314ec);
+    if (HasAnyDog() == 0 && IsMoneyBelowStart() != 0) {
+        SetMoney(data_021314ec);
     }
     return v1;
 }
@@ -377,7 +377,7 @@ void func_020db09c(struct Unk02159e84 *a0) {
     struct RTCTime b20;
 
     for (v2 = 0; v2 < 3; v2++) {
-        v5 = func_020d049c(v2);
+        v5 = GetDog(v2);
         if (v5->mUnk_00 != 0xffff) {
             func_0200718c(&b4, &b20);
             if (func_020cd6bc(&v5->mUnk_7f8) != 0) {
@@ -392,18 +392,18 @@ void func_020db09c(struct Unk02159e84 *a0) {
         }
     }
     func_020d218c();
-    if (func_020ced34() != 0) {
+    if (TryFinishInteriorOrder() != 0) {
         func_020dfb04();
     }
     func_020ce0e8(data_02154228);
-    func_02096e4c(func_020cec44());
-    if (func_020ceb08() != 0) {
+    func_02096e4c(GetMicGain());
+    if (IsBacklightAutoOffEnabled() != 0) {
         data_02159e68->mUnk_00 |= 1;
         data_02159e68->mUnk_08 = 0;
     } else {
         data_02159e68->mUnk_00 &= ~1;
     }
-    a0->mUnk_28 = func_020d01f8();
+    a0->mUnk_28 = HasAnyDog();
     a0->mUnk_04 = 0xd;
     a0->mUnk_06 = 0;
 }
@@ -433,7 +433,7 @@ void func_020dafd8(struct Unk02159e84 *a0) {
         case 1:
             a0->mUnk_04 = 0x11;
             a0->mUnk_06 = 0;
-            func_020cec60();
+            DisableWirelessSearch();
             return;
     }
 }
@@ -542,15 +542,15 @@ void func_020dac24(s32 *a0) {
 }
 
 static inline void func_020da558_inline(struct Unk02159e84 *a0) {
-    func_020d0f88(a0->mUnk_2c);
-    if (func_020d128c() != 0) {
+    LoadAllSaveBlocks(a0->mUnk_2c);
+    if (IsSaveCardOk() != 0) {
         a0->mUnk_04 = 5;
         a0->mUnk_06 = 0;
         func_020d2c64(1, 0x835, 1, 0, 0);
         func_0208ff8c(0x43);
-        func_020d084c(0, 0, 0);
-        func_020d08e8();
-        func_020d0c6c(0, 0, 0, 1);
+        InvalidateSaveEntry(0, 0, 0);
+        StartSaveQueue();
+        QueueSaveEntry(0, 0, 0, 1);
     } else {
         a0->mUnk_04 = 9;
         a0->mUnk_06 = 0;
@@ -619,19 +619,19 @@ void func_020da558(void) {
             }
             break;
         case 5:
-            if (func_020d08b8() == 0) {
+            if (AdvanceSaveQueue() == 0) {
                 return;
             }
             v1->mUnk_04 = 6;
             v1->mUnk_06 = 0;
-            func_020d0718();
-            func_020d0928(1);
+            ResetAllSaveData();
+            QueueAllSaveData(1);
             break;
         case 6:
-            if (func_020d08b8() == 0) {
+            if (AdvanceSaveQueue() == 0) {
                 return;
             }
-            if (func_020d10ac() != 0) {
+            if (IsRegistryValid() != 0) {
                 v1->mUnk_04 = 10;
                 v1->mUnk_06 = 0;
                 func_020d2c38();
@@ -639,13 +639,13 @@ void func_020da558(void) {
             } else {
                 v1->mUnk_04 = 7;
                 v1->mUnk_06 = 0;
-                func_020d087c(0, 0, 0);
-                func_020d08e8();
-                func_020d0c6c(0, 0, 0, 1);
+                ResetSaveEntry(0, 0, 0);
+                StartSaveQueue();
+                QueueSaveEntry(0, 0, 0, 1);
             }
             break;
         case 7:
-            if (func_020d08b8() == 0) {
+            if (AdvanceSaveQueue() == 0) {
                 return;
             }
             v1->mUnk_04 = 10;
@@ -657,7 +657,7 @@ void func_020da558(void) {
             s32 v2;
 
             v2 = func_020db208(v1);
-            if (func_020d128c() != 0) {
+            if (IsSaveCardOk() != 0) {
                 if (v2 != 0) {
                     v1->mUnk_04 = 10;
                     v1->mUnk_06 = 0;
@@ -694,14 +694,14 @@ void func_020da558(void) {
                 func_020d19f0(1);
                 func_020d2c64(1, 0x835, 1, 0, 0);
                 func_0208ff8c(0x43);
-                func_020d0928(1);
+                QueueAllSaveData(1);
             }
             break;
         case 10:
             func_020db09c(v1);
             break;
         case 13:
-            if (func_020cec94() == 0) {
+            if (GetWirelessSearch() == 0) {
                 v1->mUnk_04 = 17;
                 v1->mUnk_06 = 0;
                 return;
@@ -760,7 +760,7 @@ s32 func_020da4a0(s32 *a0) {
     if (data_02159e84->mUnk_28 == 0) {
         v1 = 1;
     }
-    func_020d0cc8();
+    ResetTempSaveBlocks();
     func_020d2c10();
     func_020075a4();
     func_020cbd60();
@@ -1746,7 +1746,7 @@ s32 func_020d8ba4(s32 a0, s32 a1) {
     v1 = 0xffff;
     switch (a0) {
         case 0:
-            v1 = func_020cece8();
+            v1 = GetInteriorId();
             break;
         case 1:
             v1 = func_020d8d2c(a1);
@@ -1825,7 +1825,7 @@ struct Unk02159e78B *func_020d8a40(struct Unk0207d42cB **a0, s32 a1, s32 a2) {
 
     v1 = func_020038a8(a0, 0x2c);
     func_020d8abc(v1, a1, a2);
-    if (data_02159e7c->mUnk_00 == 0xd && func_020d01f8() == 0) {
+    if (data_02159e7c->mUnk_00 == 0xd && HasAnyDog() == 0) {
         func_020893f8(0);
     } else {
         func_02089640(v1->mUnk_06);

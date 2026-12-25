@@ -350,7 +350,7 @@ struct ObjRecord *DrawShopRow(s32 slot, s32 itemIndex) {
     if (params->mUnk_00 == 2) {
         ownedCount = item->mCount;
         if (params->mUnk_04 == 4) {
-            for (dogNumber = 0; dogNumber < func_020d04f8(); dogNumber++) {
+            for (dogNumber = 0; dogNumber < CountDogs(); dogNumber++) {
                 dog = func_0209a238(dogNumber);
                 if (dog && item->mId == dog->mUnk_06) {
                     ownedCount--;

@@ -39,7 +39,7 @@ s32 RunSlotGraphScreen(void) {
     func_02003aa0(UpdateSlotGraphScreen, UploadSlotGraph);
     ReleaseG3dManager();
     func_02004270();
-    func_020d08ac();
+    ResetTempSaveBlocksWrapper();
     func_02006894();
     gSlotGraphView = NULL;
     return 0;

@@ -17,441 +17,446 @@
 #include "reset_interrupts_halt_5.h"
 #include "main/data_021314d4.h"
 
-const s32 data_02130e14[15] = {0x63,   0x12b,  0x3e7,  0x7cf,  0xbb7,   0x1387,  0x1b57, 0x270f,
-                               0x3a97, 0x4e1f, 0x752f, 0xc34f, 0x1116f, 0x1869e, 0x1869f};
+#define TRAINER_POINTS_MAX 0x1869f
+#define INTERIOR_ORDER_SECONDS 0x15180
+const s32 gTrainerRankMaxPoints[15] = {0x63,   0x12b,  0x3e7,   0x7cf,   0xbb7,
+                                       0x1387, 0x1b57, 0x270f,  0x3a97,  0x4e1f,
+                                       0x752f, 0xc34f, 0x1116f, 0x1869e, TRAINER_POINTS_MAX};
 
-void func_020cf170(struct OwnerProfile *a0) {
-    MIi_CpuCopy16(&data_02159e38->mMainData->mUnk_04, a0, 0x5c);
+void CopyOwnerProfile(struct OwnerProfile *dest) {
+    MIi_CpuCopy16(&gSaveData->mMainData->mUnk_04, dest, 0x5c);
 }
 
-void func_020cf134(struct OwnerProfile *a0) {
-    struct Unk020ce118 *v1;
+void SetOwnerProfile(struct OwnerProfile *profile) {
+    struct Unk020ce118 *registry;
 
-    v1 = data_02159e38->mMainData;
-    MIi_CpuCopy16(a0, &v1->mUnk_04, 0x5c);
-    v1->mDirtyFlags |= 1;
+    registry = gSaveData->mMainData;
+    MIi_CpuCopy16(profile, &registry->mUnk_04, 0x5c);
+    registry->mDirtyFlags |= 1;
 }
 
-struct FriendProfile *func_020cf098(struct Unk020cf098 *a0) {
-    struct FriendProfile *v1;
-    s16 v2;
-    struct Unk020c8d14 *v3;
-    s32 v5;
-    struct FriendProfile *v4;
+struct FriendProfile *FindFriendByDogOwner(struct Unk020cf098 *dog) {
+    struct FriendProfile *found;
+    s16 i;
+    struct Unk020c8d14 *ownerId;
+    BOOL used;
+    struct FriendProfile *entry;
 
-    v1 = 0;
-    v3 = &a0->mUnk_640;
-    v4 = data_02159e38->mRecordData->mRecords;
-    for (v2 = 0; v2 < 0x32; v2++, v4++) {
-        v5 = 1;
-        if (v4->mUnk_00.mUnk_00.mUnk_00 == 0 && v4->mUnk_00.mUnk_00.mUnk_04 == 0) {
-            v5 = 0;
+    found = NULL;
+    ownerId = &dog->mUnk_640;
+    entry = gSaveData->mRecordData->mRecords;
+    for (i = 0; i < 0x32; i++, entry++) {
+        used = TRUE;
+        if (entry->mUnk_00.mUnk_00.mUnk_00 == 0 && entry->mUnk_00.mUnk_00.mUnk_04 == 0) {
+            used = FALSE;
         }
-        if (v5 && v4->mUnk_00.mUnk_00.mUnk_00 == v3->mUnk_00 && v4->mUnk_00.mUnk_00.mUnk_04 == v3->mUnk_04) {
-            v1 = v4;
+        if (used && entry->mUnk_00.mUnk_00.mUnk_00 == ownerId->mUnk_00 &&
+            entry->mUnk_00.mUnk_00.mUnk_04 == ownerId->mUnk_04) {
+            found = entry;
             break;
         }
     }
-    return v1;
+    return found;
 }
 
-struct FriendProfile *func_020cf000(struct Unk020ce1d4 *a0) {
-    struct FriendProfile *v1;
-    s16 v2;
-    s32 v5;
-    struct FriendProfile *v3;
+struct FriendProfile *FindFriendByUnlock(struct Unk020ce1d4 *unlock) {
+    struct FriendProfile *found;
+    s16 i;
+    BOOL used;
+    struct FriendProfile *entry;
 
-    v1 = 0;
-    v3 = data_02159e38->mRecordData->mRecords;
-    for (v2 = 0; v2 < 0x32; v2++, v3++) {
-        v5 = 1;
-        if (v3->mUnk_00.mUnk_00.mUnk_00 == 0 && v3->mUnk_00.mUnk_00.mUnk_04 == 0) {
-            v5 = 0;
+    found = NULL;
+    entry = gSaveData->mRecordData->mRecords;
+    for (i = 0; i < 0x32; i++, entry++) {
+        used = TRUE;
+        if (entry->mUnk_00.mUnk_00.mUnk_00 == 0 && entry->mUnk_00.mUnk_00.mUnk_04 == 0) {
+            used = FALSE;
         }
-        if (v5 && v3->mUnk_00.mUnk_00.mUnk_00 == a0->mUnk_00.mUnk_00 &&
-            v3->mUnk_00.mUnk_00.mUnk_04 == a0->mUnk_00.mUnk_04) {
-            v1 = v3;
+        if (used && entry->mUnk_00.mUnk_00.mUnk_00 == unlock->mUnk_00.mUnk_00 &&
+            entry->mUnk_00.mUnk_00.mUnk_04 == unlock->mUnk_00.mUnk_04) {
+            found = entry;
             break;
         }
     }
-    return v1;
+    return found;
 }
 
-void func_020cefd4(struct OptionSettings *a0) {
-    MIi_CpuCopy16(&data_02159e38->mMainData->mUnk_60, a0, 0x54);
+void CopyOwnerStatus(struct OptionSettings *dest) {
+    MIi_CpuCopy16(&gSaveData->mMainData->mUnk_60, dest, 0x54);
 }
 
-void func_020cef98(struct OptionSettings *a0) {
-    struct Unk020ce118 *v1;
+void SetOwnerStatus(struct OptionSettings *status) {
+    struct Unk020ce118 *registry;
 
-    v1 = data_02159e38->mMainData;
-    MIi_CpuCopy16(a0, &v1->mUnk_60, 0x54);
-    v1->mDirtyFlags |= 1;
+    registry = gSaveData->mMainData;
+    MIi_CpuCopy16(status, &registry->mUnk_60, 0x54);
+    registry->mDirtyFlags |= 1;
 }
 
-s32 func_020cef64(void) {
-    s32 v1;
+BOOL IsMoneyBelowStart(void) {
+    BOOL below;
 
-    v1 = 0;
-    if (data_02159e38->mMainData->mUnk_60.mUnk_18 < data_021314ec) {
-        v1 = 1;
+    below = FALSE;
+    if (gSaveData->mMainData->mUnk_60.mUnk_18 < data_021314ec) {
+        below = TRUE;
     }
-    return v1;
+    return below;
 }
 
-s32 func_020cef48(void) {
-    return data_02159e38->mMainData->mUnk_60.mUnk_18;
+s32 GetMoney(void) {
+    return gSaveData->mMainData->mUnk_60.mUnk_18;
 }
 
-void func_020ceef8(s32 a0) {
-    struct Unk020ce118 *v1;
-    struct OptionSettings *v2;
+void SetMoney(s32 money) {
+    struct Unk020ce118 *registry;
+    struct OptionSettings *status;
 
-    v1 = data_02159e38->mMainData;
-    v2 = &v1->mUnk_60;
-    if (v2->mUnk_18 == a0) {
+    registry = gSaveData->mMainData;
+    status = &registry->mUnk_60;
+    if (status->mUnk_18 == money) {
         return;
     }
-    v2->mUnk_18 = a0;
-    if (v2->mUnk_18 > 0x5f5e0ff) {
-        v2->mUnk_18 = 0x5f5e0ff;
+    status->mUnk_18 = money;
+    if (status->mUnk_18 > MONEY_MAX) {
+        status->mUnk_18 = MONEY_MAX;
     }
-    v1->mDirtyFlags |= 1;
+    registry->mDirtyFlags |= 1;
 }
 
-void func_020ceeac(s32 a0) {
-    struct Unk020ce118 *v1;
-    struct OptionSettings *v2;
+void AddMoney(s32 amount) {
+    struct Unk020ce118 *registry;
+    struct OptionSettings *status;
 
-    v1 = data_02159e38->mMainData;
-    v2 = &v1->mUnk_60;
-    v2->mUnk_18 += a0;
-    if (v2->mUnk_18 > 0x5f5e0ff) {
-        v2->mUnk_18 = 0x5f5e0ff;
+    registry = gSaveData->mMainData;
+    status = &registry->mUnk_60;
+    status->mUnk_18 += amount;
+    if (status->mUnk_18 > MONEY_MAX) {
+        status->mUnk_18 = MONEY_MAX;
     }
-    v1->mDirtyFlags |= 1;
+    registry->mDirtyFlags |= 1;
 }
 
-void func_020cedd4(s32 a0) {
-    struct Unk020ce118 *v1;
-    struct OptionSettings *v2;
-    u64 v3;
-    struct RTCDate b0;
-    struct RTCTime b16;
-    OwnerInfo b28;
+void OrderInterior(s32 interiorId) {
+    struct Unk020ce118 *registry;
+    struct OptionSettings *status;
+    u64 rtcOffset;
+    struct RTCDate date;
+    struct RTCTime time;
+    OwnerInfo ownerInfo;
 
-    v1 = data_02159e38->mMainData;
-    v2 = &v1->mUnk_60;
-    if (v2->mUnk_20 == a0) {
+    registry = gSaveData->mMainData;
+    status = &registry->mUnk_60;
+    if (status->mUnk_20 == interiorId) {
         return;
     }
-    v2->mUnk_20 = a0;
-    func_0200718c(&b0, &b16);
-    v3 = func_02080d64();
-    OS_GetOwnerInfo(&b28);
-    v2->mUnk_2c.mUnk_00 = v3 & 0xffffffff;
-    v2->mUnk_2c.mUnk_04 = (v3 >> 32) & 0xffffffff;
-    OS_GetMacAddress(v2->mUnk_2c.mUnk_08);
-    v2->mUnk_2c.mUnk_0e = b16.mSecond;
-    v2->mUnk_2c.mUnk_0f = b16.mMinute;
-    v2->mUnk_2c.mUnk_10 = b16.mHour;
-    v2->mUnk_2c.mUnk_11 = b0.mDay;
-    v2->mUnk_2c.mUnk_12 = b0.mMonth;
-    v2->mUnk_2c.mUnk_13 = b0.mYear;
-    v1->mDirtyFlags |= 1;
+    status->mUnk_20 = interiorId;
+    func_0200718c(&date, &time);
+    rtcOffset = func_02080d64();
+    OS_GetOwnerInfo(&ownerInfo);
+    status->mUnk_2c.mUnk_00 = rtcOffset & 0xffffffff;
+    status->mUnk_2c.mUnk_04 = (rtcOffset >> 32) & 0xffffffff;
+    OS_GetMacAddress(status->mUnk_2c.mUnk_08);
+    status->mUnk_2c.mUnk_0e = time.mSecond;
+    status->mUnk_2c.mUnk_0f = time.mMinute;
+    status->mUnk_2c.mUnk_10 = time.mHour;
+    status->mUnk_2c.mUnk_11 = date.mDay;
+    status->mUnk_2c.mUnk_12 = date.mMonth;
+    status->mUnk_2c.mUnk_13 = date.mYear;
+    registry->mDirtyFlags |= 1;
 }
 
-s32 func_020ced34(void) {
-    s32 v1;
-    struct Unk020ce118 *v2;
-    struct OptionSettings *v3;
-    struct RTCDate b0;
-    struct RTCTime b16;
+BOOL TryFinishInteriorOrder(void) {
+    BOOL finished;
+    struct Unk020ce118 *registry;
+    struct OptionSettings *status;
+    struct RTCDate date;
+    struct RTCTime time;
 
-    v1 = 0;
-    v2 = data_02159e38->mMainData;
-    v3 = &v2->mUnk_60;
-    if (v3->mUnk_20 != 0xffff) {
-        func_0200718c(&b0, &b16);
-        if ((func_020cd01c(&v3->mUnk_2c, &b0, &b16)) >= (0x15180)) {
-            v3->mUnk_1c = v3->mUnk_20;
-            v3->mUnk_20 = 0xffff;
-            v1 = 1;
-            v2->mDirtyFlags |= 1;
+    finished = FALSE;
+    registry = gSaveData->mMainData;
+    status = &registry->mUnk_60;
+    if (status->mUnk_20 != 0xffff) {
+        func_0200718c(&date, &time);
+        if ((func_020cd01c(&status->mUnk_2c, &date, &time)) >= (INTERIOR_ORDER_SECONDS)) {
+            status->mUnk_1c = status->mUnk_20;
+            status->mUnk_20 = 0xffff;
+            finished = TRUE;
+            registry->mDirtyFlags |= 1;
         }
     }
-    return v1;
+    return finished;
 }
 
-s32 func_020ced04(void) {
-    s32 v1;
+BOOL IsInteriorOrderPending(void) {
+    BOOL pending;
 
-    v1 = 0;
-    if (data_02159e38->mMainData->mUnk_60.mUnk_20 != 0xffff) {
-        v1 = 1;
+    pending = FALSE;
+    if (gSaveData->mMainData->mUnk_60.mUnk_20 != 0xffff) {
+        pending = TRUE;
     }
-    return v1;
+    return pending;
 }
 
-s32 func_020cece8(void) {
-    return data_02159e38->mMainData->mUnk_60.mUnk_1c;
+s32 GetInteriorId(void) {
+    return gSaveData->mMainData->mUnk_60.mUnk_1c;
 }
 
-s32 func_020cece0(void) {
+s32 ReturnFalseSaveData(void) {
     return 0;
 }
 
-s32 func_020cecdc(s32 a0) {
-    return a0;
+s32 NopSaveData(s32 value) {
+    return value;
 }
 
-void func_020cecb0(s32 a0) {
-    struct Unk020ce118 *v1;
+void SetDiscId(s32 discId) {
+    struct Unk020ce118 *registry;
 
-    v1 = data_02159e38->mMainData;
-    v1->mUnk_60.mUnk_1e = a0;
-    v1->mDirtyFlags |= 1;
+    registry = gSaveData->mMainData;
+    registry->mUnk_60.mUnk_1e = discId;
+    registry->mDirtyFlags |= 1;
 }
 
-s32 func_020cec94(void) {
-    return data_02159e38->mMainData->mUnk_60.mUnk_28;
+s32 GetWirelessSearch(void) {
+    return gSaveData->mMainData->mUnk_60.mUnk_28;
 }
 
-void func_020cec60(void) {
-    struct Unk020ce118 *v1;
+void DisableWirelessSearch(void) {
+    struct Unk020ce118 *registry;
 
-    v1 = data_02159e38->mMainData;
-    v1->mUnk_60.mUnk_28 = 0;
-    v1->mDirtyFlags |= 1;
+    registry = gSaveData->mMainData;
+    registry->mUnk_60.mUnk_28 = 0;
+    registry->mDirtyFlags |= 1;
 }
 
-s32 func_020cec44(void) {
-    return data_02159e38->mMainData->mUnk_60.mUnk_24;
+s32 GetMicGain(void) {
+    return gSaveData->mMainData->mUnk_60.mUnk_24;
 }
 
-static inline s32 func_020ceb98_inline(s32 a0, s32 a1) {
-    s32 v1;
-    s16 v2;
+static inline s32 CountItem(s32 kind, s32 itemId) {
+    s32 count;
+    s16 i;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 0xc8; v2++) {
-        s32 v5 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mMainData->mUnk_248 + v2 * 4))->mUnk_00;
-        s32 v6 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mMainData->mUnk_248 + v2 * 4))->mUnk_02;
-        s32 v4 = ((struct Unk020ceb98 *) ((u8 *) data_02159e38->mMainData->mUnk_248 + v2 * 4))->mUnk_03;
+    count = 0;
+    for (i = 0; i < 0xc8; i++) {
+        s32 slotId = ((struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mUnk_00;
+        s32 slotKind = ((struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mUnk_02;
+        s32 slotCount = ((struct Unk020ceb98 *) ((u8 *) gSaveData->mMainData->mUnk_248 + i * 4))->mUnk_03;
 
-        if (v4 > 0 && v6 == a0 && v5 == a1) {
-            v1 = v4;
+        if (slotCount > 0 && slotKind == kind && slotId == itemId) {
+            count = slotCount;
             break;
         }
     }
-    return v1;
+    return count;
 }
 
-s32 func_020ceb98(void) {
-    struct Unk020ce118 *v3;
-    struct OptionSettings *v4;
-    s32 v1;
+s32 RefreshClockDesign(void) {
+    struct Unk020ce118 *registry;
+    struct OptionSettings *status;
+    s32 count;
 
-    v3 = data_02159e38->mMainData;
-    v4 = &v3->mUnk_60;
-    v1 = func_020ceb98_inline(2, v4->mUnk_25);
-    if (v1 <= 0) {
-        v4->mUnk_25 = 0;
-        v3->mDirtyFlags |= 1;
+    registry = gSaveData->mMainData;
+    status = &registry->mUnk_60;
+    count = CountItem(2, status->mUnk_25);
+    if (count <= 0) {
+        status->mUnk_25 = 0;
+        registry->mDirtyFlags |= 1;
     }
-    return v4->mUnk_25;
+    return status->mUnk_25;
 }
 
-void func_020ceb58(s32 a0) {
-    struct Unk020ce118 *v1;
-    struct OptionSettings *v2;
+void SetClockDesign(s32 design) {
+    struct Unk020ce118 *registry;
+    struct OptionSettings *status;
 
-    v1 = data_02159e38->mMainData;
-    v2 = &v1->mUnk_60;
-    if (v2->mUnk_25 == a0) {
+    registry = gSaveData->mMainData;
+    status = &registry->mUnk_60;
+    if (status->mUnk_25 == design) {
         return;
     }
-    v2->mUnk_25 = a0;
-    v1->mDirtyFlags |= 1;
+    status->mUnk_25 = design;
+    registry->mDirtyFlags |= 1;
 }
 
-s32 func_020ceb30(void) {
-    return data_02159e38->mMainData->mUnk_60.mShowClock != 0;
+BOOL IsClockShown(void) {
+    return gSaveData->mMainData->mUnk_60.mShowClock != 0;
 }
 
-s32 func_020ceb08(void) {
-    return data_02159e38->mMainData->mUnk_60.mUnk_29 != 0;
+BOOL IsBacklightAutoOffEnabled(void) {
+    return gSaveData->mMainData->mUnk_60.mUnk_29 != 0;
 }
 
-static inline void func_020ce8e0_inline2(struct Unk02131554 *a0, s16 a1, s16 a2) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_02 = a2;
+static inline void SetItemKey(struct Unk02131554 *key, s16 kind, s16 itemId) {
+    key->mUnk_00 = kind;
+    key->mUnk_02 = itemId;
 }
 
-static inline void func_020ce8e0_inline(struct Unk020ce1d4 *a0, struct Unk020c8d14 *a1, const u8 *a2, s32 a3, s32 a4) {
-    s32 v1;
-    volatile u16 b0;
+static inline void SetUnlock(struct Unk020ce1d4 *unlock, struct Unk020c8d14 *sender, const u8 *mac, s32 state,
+                             s32 index) {
+    s32 i;
+    volatile u16 zero;
 
-    if (a1) {
-        a0->mUnk_00 = *a1;
+    if (sender) {
+        unlock->mUnk_00 = *sender;
     } else {
-        b0 = 0;
-        MIi_CpuClear16(b0, a0, 8);
+        zero = 0;
+        MIi_CpuClear16(zero, unlock, 8);
     }
-    for (v1 = 0; v1 < 6; v1 = (s16) (v1 + 1)) {
-        if (a2) {
-            a0->mUnk_08[v1] = a2[v1];
+    for (i = 0; i < 6; i = (s16) (i + 1)) {
+        if (mac) {
+            unlock->mUnk_08[i] = mac[i];
         } else {
-            a0->mUnk_08[v1] = 0;
+            unlock->mUnk_08[i] = 0;
         }
     }
-    a0->mUnk_0e = a3;
-    a0->mUnk_0f = a4;
+    unlock->mUnk_0e = state;
+    unlock->mUnk_0f = index;
 }
 
-void func_020ce8e0(s32 a0) {
-    struct Unk020ce118 *v1;
-    struct OwnerProfile *v3;
-    s32 v6;
-    s16 v14;
-    s32 v10;
-    s32 v11;
-    s16 v12;
-    s32 v13;
-    s16 v9;
-    const struct Unk02131554 *v15;
-    struct Unk020ce1d4 *v16;
-    struct Unk02131554 b14;
-    enum { func_020ce8e0_enum } v17;
-    u8 *v18;
+void AddTrainerPoints(s32 amount) {
+    struct Unk020ce118 *registry;
+    struct OwnerProfile *profile;
+    s32 oldPoints;
+    s16 index;
+    s32 newLevel;
+    s32 points;
+    s16 i;
+    s32 limit;
+    s16 level;
+    const struct Unk02131554 *key;
+    struct Unk020ce1d4 *unlock;
+    struct Unk02131554 itemKey;
+    enum { func_020ce8e0_enum } sender;
+    u8 *mac;
 
-    v1 = data_02159e38->mMainData;
-    v3 = &v1->mUnk_04;
-    v6 = v3->mUnk_08;
-    v3->mUnk_08 += a0;
-    if (v3->mUnk_08 > 0x1869f) {
-        v3->mUnk_08 = 0x1869f;
-    } else if (v3->mUnk_08 < 0) {
-        v3->mUnk_08 = 0;
+    registry = gSaveData->mMainData;
+    profile = &registry->mUnk_04;
+    oldPoints = profile->mUnk_08;
+    profile->mUnk_08 += amount;
+    if (profile->mUnk_08 > TRAINER_POINTS_MAX) {
+        profile->mUnk_08 = TRAINER_POINTS_MAX;
+    } else if (profile->mUnk_08 < 0) {
+        profile->mUnk_08 = 0;
     }
-    v9 = v1->mUnk_60.mUnk_16;
-    if (v9 < 0x14) {
-        v10 = 0;
-        v11 = v3->mUnk_08;
-        for (v12 = 0; v12 < 0x14; v12++) {
-            v13 = data_02131504[v12];
-            if (v13 < 0 || v11 < v13) {
+    level = registry->mUnk_60.mUnk_16;
+    if (level < 0x14) {
+        newLevel = 0;
+        points = profile->mUnk_08;
+        for (i = 0; i < 0x14; i++) {
+            limit = data_02131504[i];
+            if (limit < 0 || points < limit) {
                 break;
             }
-            v10 = v12;
+            newLevel = i;
         }
-        if (v10 > 0x14) {
-            v10 = 0x14;
+        if (newLevel > 0x14) {
+            newLevel = 0x14;
         }
-        if (v10 > v9) {
-            v14 = v9 + 1;
-            if (v14 <= v10) {
-                v15 = &data_02131554[v14];
-                v16 = &v1->mUnk_568[v14];
+        if (newLevel > level) {
+            index = level + 1;
+            if (index <= newLevel) {
+                key = &data_02131554[index];
+                unlock = &registry->mUnk_568[index];
                 do {
-                    if (v14 < 0x14 && v15->mUnk_00 != -1 && v16->mUnk_0e == 0) {
-                        v17 = 0;
-                        v18 = 0;
-                        func_020ce8e0_inline(v16, (struct Unk020c8d14 *) v17, v18, 2, v14);
-                        func_020ce8e0_inline2(&b14, v15->mUnk_00, v15->mUnk_02);
-                        func_020cf19c(&b14, 1);
+                    if (index < 0x14 && key->mUnk_00 != -1 && unlock->mUnk_0e == 0) {
+                        sender = 0;
+                        mac = NULL;
+                        SetUnlock(unlock, (struct Unk020c8d14 *) sender, mac, 2, index);
+                        SetItemKey(&itemKey, key->mUnk_00, key->mUnk_02);
+                        AddItem(&itemKey, 1);
                     }
-                    v14++;
-                    v15++;
-                    v16++;
-                } while (v14 <= v10);
+                    index++;
+                    key++;
+                    unlock++;
+                } while (index <= newLevel);
             }
-            v1->mUnk_60.mUnk_16 = v10;
-            v1->mDirtyFlags |= 1;
+            registry->mUnk_60.mUnk_16 = newLevel;
+            registry->mDirtyFlags |= 1;
         }
     }
-    if (v6 != v3->mUnk_08) {
-        v1->mDirtyFlags |= 1;
+    if (oldPoints != profile->mUnk_08) {
+        registry->mDirtyFlags |= 1;
     }
 }
 
-s32 func_020ce8c4(void) {
-    return data_02159e38->mMainData->mUnk_04.mUnk_08;
+s32 GetTrainerPoints(void) {
+    return gSaveData->mMainData->mUnk_04.mUnk_08;
 }
 
-s32 func_020ce888(s32 a0) {
-    s32 v1;
-    s16 v2;
+s32 GetTrainerRank(s32 points) {
+    s32 rank;
+    s16 i;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 0xf; v2++) {
-        if (a0 <= data_02130e14[v2]) {
-            v1 = v2;
+    rank = 0;
+    for (i = 0; i < 0xf; i++) {
+        if (points <= gTrainerRankMaxPoints[i]) {
+            rank = i;
             break;
         }
     }
-    return v1;
+    return rank;
 }
 
-void *func_020ce86c(void) {
-    return data_02159e38->mMainData->mUnk_04.mNickName;
+void *GetOwnerName(void) {
+    return gSaveData->mMainData->mUnk_04.mNickName;
 }
 
-void func_020ce7e8(u16 *a0) {
-    struct OwnerProfile *v1;
-    s16 v2;
-    s16 v3;
+void SetOwnerName(u16 *name) {
+    struct OwnerProfile *profile;
+    s16 i;
+    s16 j;
 
-    v1 = &data_02159e38->mMainData->mUnk_04;
-    for (v2 = 0; v2 < 0xb; v2++) {
-        v1->mNickName[v2] = 0;
+    profile = &gSaveData->mMainData->mUnk_04;
+    for (i = 0; i < 0xb; i++) {
+        profile->mNickName[i] = 0;
     }
-    for (v3 = 0; v3 < 0xa; v3++, a0++) {
-        if (*a0 == 0) {
+    for (j = 0; j < 0xa; j++, name++) {
+        if (*name == 0) {
             return;
         }
-        v1->mNickName[v3] = *a0;
+        profile->mNickName[j] = *name;
     }
 }
 
-u16 *func_020ce7cc(void) {
-    return data_02159e38->mMainData->mUnk_04.mComment;
+u16 *GetOwnerComment(void) {
+    return gSaveData->mMainData->mUnk_04.mComment;
 }
 
-void func_020ce748(u16 *a0) {
-    struct OwnerProfile *v1;
-    s16 v2;
-    s16 v3;
+void SetOwnerComment(u16 *comment) {
+    struct OwnerProfile *profile;
+    s16 i;
+    s16 j;
 
-    v1 = &data_02159e38->mMainData->mUnk_04;
-    for (v2 = 0; v2 < 0x1b; v2++) {
-        v1->mComment[v2] = 0;
+    profile = &gSaveData->mMainData->mUnk_04;
+    for (i = 0; i < 0x1b; i++) {
+        profile->mComment[i] = 0;
     }
-    for (v3 = 0; v3 < 0x1a; v3++, a0++) {
-        if (*a0 == 0) {
+    for (j = 0; j < 0x1a; j++, comment++) {
+        if (*comment == 0) {
             return;
         }
-        v1->mComment[v3] = *a0;
+        profile->mComment[j] = *comment;
     }
 }
 
-struct OwnerProfile *func_020ce72c(void) {
-    return &data_02159e38->mMainData->mUnk_04;
+struct OwnerProfile *GetOwnerProfile(void) {
+    return &gSaveData->mMainData->mUnk_04;
 }
 
-s32 func_020ce710(void) {
-    return data_02159e38->mMainData->mUnk_60.mUnk_27;
+s32 GetTutorialStage(void) {
+    return gSaveData->mMainData->mUnk_60.mUnk_27;
 }
 
-void func_020ce6d0(s32 a0) {
-    struct Unk020ce118 *v1;
-    struct OptionSettings *v2;
+void RaiseTutorialStage(s32 stage) {
+    struct Unk020ce118 *registry;
+    struct OptionSettings *status;
 
-    v1 = data_02159e38->mMainData;
-    v2 = &v1->mUnk_60;
-    if (a0 <= v2->mUnk_27) {
+    registry = gSaveData->mMainData;
+    status = &registry->mUnk_60;
+    if (stage <= status->mUnk_27) {
         return;
     }
-    v2->mUnk_27 = a0;
-    v1->mDirtyFlags |= 1;
+    status->mUnk_27 = stage;
+    registry->mDirtyFlags |= 1;
 }

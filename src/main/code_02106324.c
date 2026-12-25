@@ -155,7 +155,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
             v25 = func_0202816c(v23);
             if (v25->mUnk_640.mUnk_00 == 0xffff && v25->mUnk_640.mUnk_04 == 0xffff) {
                 PrintTextBox(0, v14, v13 + 0x17, v13 + 3, v24);
-            } else if (func_020d0298(v25) != 0) {
+            } else if (IsOwnDog(v25) != 0) {
                 PrintTextBox(0, v14, v13 + 0x17, v13, v24);
             } else {
                 PrintTextBox(0, v14, v13 + 0x17, v13 + 6, v24);
@@ -188,7 +188,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
         if (v31 != 0) {
             v32 = func_0202816c(v31);
             if (v32->mUnk_78[0] != 0) {
-                if (func_020d0298(v32) != 0) {
+                if (IsOwnDog(v32) != 0) {
                     v30 = 1;
                 } else if (v32->mUnk_640.mUnk_00 != 0xffff || v32->mUnk_640.mUnk_04 != 0xffff) {
                     v30 = 1;

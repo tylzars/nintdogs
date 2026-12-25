@@ -124,7 +124,7 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
         SetCellShift(2, gOptionSystemExitSlideCellIds[loopIndex], scene->mExitSlideX << 4 >> 0x10,
                      scene->mExitSlideY << 4 >> 0x10);
     }
-    func_020cefd4(&scene->mSettings);
+    CopyOwnerStatus(&scene->mSettings);
     scene->mSavedSettings = scene->mSettings;
     for (index = 0; index < 4; index++) {
         switch (index) {
@@ -391,7 +391,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             if (gone != 0) {
                 *k = -1;
                 if (scene->mExitButtonIndex == 0) {
-                    func_020cef98(&scene->mSettings);
+                    SetOwnerStatus(&scene->mSettings);
                     if (scene->mSettings.mUnk_29 == 0) {
                         data_02159e68->mUnk_00 &= ~1;
                     } else {

@@ -136,8 +136,8 @@ struct Console *CreateConsole(s32 kind, struct Unk0207d42cB **heap) {
         case 0xc:
         case 0xe:
             console->mUnk_48b0 = 1;
-            LoadClockFiles(&console->mClock3d, heap, func_020ceb98());
-            if (func_020ceb30() != 0) {
+            LoadClockFiles(&console->mClock3d, heap, RefreshClockDesign());
+            if (IsClockShown() != 0) {
                 if (IsClockStyleA() != 0) {
                     RequestPanel(6);
                 } else {
@@ -262,7 +262,7 @@ void InitConsole(struct Console *console) {
     console->mCursorX = 0;
     console->mCursorY = 0;
     console->mCursorVisible = 1;
-    console->mMoney = func_020cef48();
+    console->mMoney = GetMoney();
     ClearAllCellStates();
     ClearSubCellStates();
     console->mItemKind = -1;

@@ -158,7 +158,7 @@ struct Unk020e0e90 *func_020e0e38(struct Unk0207d42cB **a0) {
 void func_020e0dfc(struct Unk0203b934_108 *a0) {
     a0->mUnk_24 = 2;
     a0->mUnk_26 = 0x1a;
-    a0->mUnk_7c = func_020cf600();
+    a0->mUnk_7c = RefreshDiscId();
     reg_GX_POWCNT &= ~0x8000;
 }
 
@@ -214,7 +214,7 @@ void func_020e0cb0(s32 a0, s32 a1) {
 
     b0.mUnk_02 = a0;
     b0.mUnk_00 = 0;
-    func_020cf19c(&b0, a1);
+    AddItem(&b0, a1);
 }
 
 static inline void func_020e0af4_inline(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
@@ -248,7 +248,7 @@ s32 func_020e0c00(struct Unk0203b934_108 *a0) {
         v5 = a0->mUnk_7c;
         b0.mUnk_00 = 0;
         b0.mUnk_02 = v5;
-        func_020cf19c(&b0, v2);
+        AddItem(&b0, v2);
     }
     return v2;
 }
@@ -276,7 +276,7 @@ void func_020e0af4(struct Unk0203b934_108 *a0) {
             case 7:
             case 0xf:
                 func_020e0af4_inline2(&b0, 0, a0->mUnk_7c);
-                func_020cf19c(&b0, 1);
+                AddItem(&b0, 1);
                 break;
             case 0:
             case 1:
@@ -285,7 +285,7 @@ void func_020e0af4(struct Unk0203b934_108 *a0) {
                 if (v5) {
                     v6 = func_020abb3c(v5) << 4 >> 0x10;
                     func_020e0af4_inline2(&b4, 0, a0->mUnk_7c);
-                    func_020cf19c(&b4, v6);
+                    AddItem(&b4, v6);
                 }
                 break;
         }
@@ -312,7 +312,7 @@ void func_020e0abc(void) {
 static inline void func_020e0524_inline(struct Unk02131554 *a0, s32 a1, s32 a2) {
     a0->mUnk_00 = 0;
     a0->mUnk_02 = a1;
-    func_020cf19c(a0, a2);
+    AddItem(a0, a2);
 }
 
 static inline s32 IsOneScreenFadeItem(s32 a0) {
@@ -421,7 +421,7 @@ void func_020e0524(struct Unk0203b934_108 *a0) {
                             v20 = func_020abb3c(v18) << 4 >> 0x10;
                             func_020e0524_inline(&b12, a0->mUnk_7c, v20);
                         }
-                        if (func_020cf588(0, a0->mUnk_7c) <= 0) {
+                        if (GetItemCount(0, a0->mUnk_7c) <= 0) {
                             a0->mUnk_7e = -1;
                         }
                         break;

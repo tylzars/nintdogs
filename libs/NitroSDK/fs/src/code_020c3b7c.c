@@ -158,7 +158,7 @@ void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
         v2 = a0->mMotion.mVelocity.y;
         func_0208b8ac(&a0->mSound, 6, v2 > 0 ? v2 : -v2, &b20);
         func_0208b81c(&a0->mSound, (s16) v1->mUnk_08, &b20);
-        func_020ceeac(v1->mUnk_04);
+        AddMoney(v1->mUnk_04);
         func_020afc54(a0);
     } else {
         func_020b114c(a0, a1, a2, v1->mUnk_00->mUnk_00[1], v1->mUnk_00->mUnk_00[4], 0);

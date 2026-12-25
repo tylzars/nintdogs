@@ -36,7 +36,7 @@ void NopSetupOwnerIconSceneLeave(void) {}
 
 void UpdateOwnerIconSceneLeave(struct OwnerIconScene *scene) {
     if (scene->mExitButtonIndex == 0) {
-        func_020cf134(&scene->mProfile);
+        SetOwnerProfile(&scene->mProfile);
     }
     gConsole->mLeaveDone = 1;
 }

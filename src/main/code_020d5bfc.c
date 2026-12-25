@@ -230,22 +230,22 @@ void func_020d60c8(s32 a0) {
 
     v1 = func_020cdf30();
     v2 = data_02159e74->mUnk_30;
-    func_020d04c0(v2, a0);
+    CopyDog(v2, a0);
     v2->mUnk_00.mUnk_06 = -1;
     func_020ce03c(&v2->mUnk_00, v1);
-    func_020d054c(&v2->mUnk_00.mUnk_00);
-    func_020d0454(v2, a0);
+    ResetDogRecord(&v2->mUnk_00.mUnk_00);
+    SetDog(v2, a0);
     for (v3 = 0; v3 < 0x14; v3++) {
-        func_020cf9d8(&v2->mUnk_85c, a0, v3);
-        func_020cf8c8(&v2->mUnk_85c, v1, v3);
+        GetDogTrickVoice(&v2->mUnk_85c, a0, v3);
+        SetHotelTrickVoice(&v2->mUnk_85c, v1, v3);
         b0 = 0;
         MIi_CpuClear16(b0, &v2->mUnk_85c, 0x13c);
-        func_020cf924(&v2->mUnk_85c, a0, v3);
-        func_020cf870(&v2->mUnk_998, a0, v3);
-        func_020cf760(&v2->mUnk_998, v1, v3);
+        SetDogTrickVoice(&v2->mUnk_85c, a0, v3);
+        GetDogTrickPattern(&v2->mUnk_998, a0, v3);
+        SetHotelTrickPattern(&v2->mUnk_998, v1, v3);
         b1 = 0;
         MIi_CpuClear16(b1, &v2->mUnk_998, 0x40);
-        func_020cf7bc(&v2->mUnk_998, a0, v3);
+        SetDogTrickPattern(&v2->mUnk_998, a0, v3);
     }
 }
 
@@ -256,23 +256,23 @@ void func_020d5f94(s32 a0) {
     volatile u16 b0;
     volatile u16 b1;
 
-    v1 = func_020d0248();
+    v1 = FindFreeDogSlot();
     v2 = data_02159e74->mUnk_30;
     MIi_CpuCopy16(func_020ce084(a0), v2, 0x85c);
-    func_020d0454(v2, v1);
-    func_020d054c(&v2->mUnk_00.mUnk_00);
+    SetDog(v2, v1);
+    ResetDogRecord(&v2->mUnk_00.mUnk_00);
     func_020ce03c(&v2->mUnk_00, a0);
     for (v3 = 0; v3 < 0x14; v3++) {
-        func_020cf980(&v2->mUnk_85c, a0, v3);
-        func_020cf924(&v2->mUnk_85c, v1, v3);
+        GetHotelTrickVoice(&v2->mUnk_85c, a0, v3);
+        SetDogTrickVoice(&v2->mUnk_85c, v1, v3);
         b0 = 0;
         MIi_CpuClear16(b0, &v2->mUnk_85c, 0x13c);
-        func_020cf8c8(&v2->mUnk_85c, a0, v3);
-        func_020cf818(&v2->mUnk_998, a0, v3);
-        func_020cf7bc(&v2->mUnk_998, v1, v3);
+        SetHotelTrickVoice(&v2->mUnk_85c, a0, v3);
+        GetHotelTrickPattern(&v2->mUnk_998, a0, v3);
+        SetDogTrickPattern(&v2->mUnk_998, v1, v3);
         b1 = 0;
         MIi_CpuClear16(b1, &v2->mUnk_998, 0x40);
-        func_020cf760(&v2->mUnk_998, a0, v3);
+        SetHotelTrickPattern(&v2->mUnk_998, a0, v3);
     }
 }
 
@@ -281,19 +281,19 @@ void func_020d5e78(s32 a0, s32 a1) {
     s16 v2;
 
     v1 = data_02159e74->mUnk_30;
-    func_020d04c0(v1, a0);
+    CopyDog(v1, a0);
     v1->mUnk_00.mUnk_06 = -1;
-    func_020d0454(func_020ce084(a1), a0);
+    SetDog(func_020ce084(a1), a0);
     func_020ce03c(&v1->mUnk_00, a1);
     for (v2 = 0; v2 < 0x14; v2++) {
-        func_020cf9d8(&v1->mUnk_85c, a0, v2);
-        func_020cf980(&v1->mUnk_9d8, a1, v2);
-        func_020cf924(&v1->mUnk_9d8, a0, v2);
-        func_020cf8c8(&v1->mUnk_85c, a1, v2);
-        func_020cf870(&v1->mUnk_998, a0, v2);
-        func_020cf818(&v1->mUnk_b14, a1, v2);
-        func_020cf7bc(&v1->mUnk_b14, a0, v2);
-        func_020cf760(&v1->mUnk_998, a1, v2);
+        GetDogTrickVoice(&v1->mUnk_85c, a0, v2);
+        GetHotelTrickVoice(&v1->mUnk_9d8, a1, v2);
+        SetDogTrickVoice(&v1->mUnk_9d8, a0, v2);
+        SetHotelTrickVoice(&v1->mUnk_85c, a1, v2);
+        GetDogTrickPattern(&v1->mUnk_998, a0, v2);
+        GetHotelTrickPattern(&v1->mUnk_b14, a1, v2);
+        SetDogTrickPattern(&v1->mUnk_b14, a0, v2);
+        SetHotelTrickPattern(&v1->mUnk_998, a1, v2);
     }
 }
 
@@ -334,7 +334,7 @@ void func_020d5d94(s32 a0) {
 
     v1 = data_02159e74->mUnk_24[0];
     v2 = func_020449ac(0);
-    func_020d04c0(v1, a0);
+    CopyDog(v1, a0);
     func_02044710(0, v1);
     if (!v2) {
         return;

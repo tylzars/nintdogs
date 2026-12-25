@@ -283,7 +283,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
     switch (tag) {
         case 0x30000:
             if (entry == 0) {
-                return func_020ce86c();
+                return GetOwnerName();
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                 isAlternate = 1;

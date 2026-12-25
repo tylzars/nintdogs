@@ -15,14 +15,14 @@
 const s32 gDaysInMonth[13] = {0, 0x1f, 0x1c, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f, 0x1f, 0x1e, 0x1f, 0x1e, 0x1f};
 
 struct FriendProfile *func_020cd9cc(s32 a0) {
-    return &data_02159e38->mRecordData->mRecords[(s16) a0];
+    return &gSaveData->mRecordData->mRecords[(s16) a0];
 }
 
 void func_020cd974(s32 a0) {
     struct Unk020cd974 *v1;
     volatile u16 v2;
 
-    v1 = data_02159e38->mRecordData;
+    v1 = gSaveData->mRecordData;
     v2 = 0;
     MIi_CpuClear16(v2, &v1->mRecords[(s16) a0], sizeof(struct FriendProfile));
     v1->mDirtyFlags |= 1;
@@ -33,7 +33,7 @@ struct ContestRecord *func_020cd92c(s32 a0, s32 a1) {
 
     v1 = 0;
     if (a1 >= 2 && a1 <= 5) {
-        v1 = &data_02159e38->mMainData->mContestRecords[(s16) a0][(s16) (a1 - 2)];
+        v1 = &gSaveData->mMainData->mContestRecords[(s16) a0][(s16) (a1 - 2)];
     }
     return v1;
 }
@@ -79,7 +79,7 @@ void func_020cd76c(struct Unk020cf098 *a0, s32 a1, s32 a2, s32 a3, s16 a4, s16 a
     if (a2 > 5) {
         return;
     }
-    v1 = &data_02159e38->mMainData->mContestRecords[(s16) a1][(s16) (a2 - 2)];
+    v1 = &gSaveData->mMainData->mContestRecords[(s16) a1][(s16) (a2 - 2)];
     if (func_020cd884(v1, a1, a3, a4, a5) == 0) {
         return;
     }
@@ -302,8 +302,8 @@ s64 func_020cd01c(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2
             }
         }
     } else {
-        func_020cd624_inline(a0, &data_02159e4c, &data_02159e40);
-        v4 = func_020cd01c_inline3(&data_02159e4c, &data_02159e40, a1, a2);
+        func_020cd624_inline(a0, &gBootDate, &gBootTime);
+        v4 = func_020cd01c_inline3(&gBootDate, &gBootTime, a1, a2);
     }
     if (v4 <= 0) {
         v4 = 0;

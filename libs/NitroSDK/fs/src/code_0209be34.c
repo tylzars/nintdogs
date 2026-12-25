@@ -142,7 +142,7 @@ static inline BOOL CanAddShopQuantity(struct ShopDetailScene *scene) {
     s32 price = func_0209b034(FindItem(params->mItemKind, params->mItemId), params->mShopKind);
 
     if (params->mShopKind == 2) {
-        return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= 0x5f5e0ff;
+        return scene->mQuantity < scene->mOwnedCount && (scene->mQuantity + 1) * price + scene->mMoney <= MONEY_MAX;
     }
     return scene->mQuantity < 0x63 - scene->mOwnedCount && scene->mMoney >= (scene->mQuantity + 1) * price;
 }
@@ -596,7 +596,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         SetConsoleMessageFile(2, 0, 3);
     }
     SetConsoleMessageFile(2, 1, 8);
-    scene->mMoney = func_020cef48();
+    scene->mMoney = GetMoney();
     ResetTextBoxes();
     if (*singleItem == 0) {
         InitShopDetailQuantity(scene, nceData, cellLayout, labelLayout);

@@ -151,26 +151,26 @@ s32 func_020e251c(s32 a0) {
     v5 = v4->mUnk_00 != 7 ? 0 : v4->mUnk_1c->mUnk_04;
     switch (v5) {
         case 6:
-            if (func_020cfe34(v2) == 0) {
+            if (IsDogSettledIn(v2) == 0) {
                 v3 = 0;
             } else {
                 v6 = data_0214d750;
-                if (func_020cfdc0(v2, &v6->mUnk_1c, &v6->mUnk_2c) == 0) {
+                if (IsDogRestedForWalk(v2, &v6->mUnk_1c, &v6->mUnk_2c) == 0) {
                     v3 = 1;
                 }
             }
             break;
         case 7:
-            if (func_020cfe34(v2) == 0) {
+            if (IsDogSettledIn(v2) == 0) {
                 v3 = 0;
             }
             break;
         case 1:
-            if (func_020cfe34(v2) == 0) {
+            if (IsDogSettledIn(v2) == 0) {
                 v3 = 0;
             } else {
                 v7 = data_0214d750;
-                if (func_020cfb38(v2, &v7->mUnk_1c, &v7->mUnk_2c) != 0) {
+                if (IsContestLimitReached(v2, &v7->mUnk_1c, &v7->mUnk_2c) != 0) {
                     v3 = 2;
                 } else if (func_02027f68(v1, 3) == 0x2710) {
                     v3 = 4;
@@ -182,11 +182,11 @@ s32 func_020e251c(s32 a0) {
             }
             break;
         case 3:
-            if (func_020cfe34(v2) == 0) {
+            if (IsDogSettledIn(v2) == 0) {
                 v3 = 0;
             } else {
                 v8 = data_0214d750;
-                if (func_020cfb38(v2, &v8->mUnk_1c, &v8->mUnk_2c) != 0) {
+                if (IsContestLimitReached(v2, &v8->mUnk_1c, &v8->mUnk_2c) != 0) {
                     v3 = 2;
                 } else if (func_02027f68(v1, 3) == 0x2710) {
                     v3 = 4;
@@ -198,11 +198,11 @@ s32 func_020e251c(s32 a0) {
             }
             break;
         case 2:
-            if (func_020cfe34(v2) == 0) {
+            if (IsDogSettledIn(v2) == 0) {
                 v3 = 0;
             } else {
                 v9 = data_0214d750;
-                if (func_020cfb38(v2, &v9->mUnk_1c, &v9->mUnk_2c) != 0) {
+                if (IsContestLimitReached(v2, &v9->mUnk_1c, &v9->mUnk_2c) != 0) {
                     v3 = 2;
                 } else if (v2->mUnk_6a <= 0) {
                     v3 = 3;
@@ -217,7 +217,7 @@ s32 func_020e251c(s32 a0) {
             break;
         case 4:
         case 5:
-            if (func_020cfe34(v2) == 0) {
+            if (IsDogSettledIn(v2) == 0) {
                 v3 = 0;
             }
             break;

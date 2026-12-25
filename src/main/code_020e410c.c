@@ -64,7 +64,7 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
                     a0->mUnk_100 = 4;
                     break;
                 case 0:
-                    if (func_020cf504() != 0) {
+                    if (HasDisc() != 0) {
                         a0->mUnk_2e = 2;
                         a0->mUnk_30 = 0;
                         a0->mUnk_100 = 3;

@@ -260,25 +260,25 @@ struct SaveArea *func_020d28d8(s32 a0, s32 a1) {
     v1 = 0;
     switch (a0) {
         case 1:
-            v1 = &data_02159e38->mUnk_143c[a1];
+            v1 = &gSaveData->mUnk_143c[a1];
             break;
         case 2:
-            v1 = &(&data_02159e38->mUnk_143c[3])[a1];
+            v1 = &(&gSaveData->mUnk_143c[3])[a1];
             break;
         case 0:
-            v1 = &data_02159e38->mUnk_140c;
+            v1 = &gSaveData->mUnk_140c;
             break;
         case 6:
-            v1 = &data_02159e38->mUnk_1424;
+            v1 = &gSaveData->mUnk_1424;
             break;
         case 3:
-            v1 = &data_02159e38->mUnk_14cc;
+            v1 = &gSaveData->mUnk_14cc;
             break;
         case 4:
-            v1 = &data_02159e38->mUnk_14e4[a1];
+            v1 = &gSaveData->mUnk_14e4[a1];
             break;
         case 5:
-            v1 = &data_02159e38->mUnk_155c[a1];
+            v1 = &gSaveData->mUnk_155c[a1];
             break;
     }
     return v1;
@@ -310,7 +310,7 @@ s32 func_020d25ac(s32 a0) {
     struct SaveArea *v19;
     struct Unk02159e38B *v20;
 
-    v1 = data_02159e38;
+    v1 = gSaveData;
     if (v1->mUnk_00 == 0) {
         return 1;
     }
@@ -332,14 +332,14 @@ s32 func_020d25ac(s32 a0) {
                     v5 = 0;
                 }
                 if (v5 != 0) {
-                    v6 = data_02159e38;
+                    v6 = gSaveData;
                     v6->mUnk_04++;
-                    v7 = data_02159e38;
+                    v7 = gSaveData;
                     v8 = v7->mUnk_04;
                     if (v8 >= v7->mUnk_06) {
                         v7->mUnk_08 = 2;
-                        data_02159e38->mUnk_04 = 0;
-                        v9 = data_02159e38;
+                        gSaveData->mUnk_04 = 0;
+                        v9 = gSaveData;
                         v10 = &v9->mUnk_0c[v9->mUnk_04];
                         if (v10->mHasChecksum != 0) {
                             v11 = func_020d28d8(0, 0);
@@ -362,9 +362,9 @@ s32 func_020d25ac(s32 a0) {
                     v14 = 0;
                 }
                 if (v14 != 0) {
-                    v15 = data_02159e38;
+                    v15 = gSaveData;
                     v15->mUnk_04++;
-                    v16 = data_02159e38;
+                    v16 = gSaveData;
                     v17 = v16->mUnk_04;
                     if (v17 >= v16->mUnk_06) {
                         v16->mUnk_08 = 3;
@@ -382,11 +382,11 @@ s32 func_020d25ac(s32 a0) {
                 break;
         }
     }
-    if (data_02159e38->mUnk_08 == 3) {
-        CARD_UnlockBackup(data_02159e34);
-        data_02159e38->mUnk_00 = 0;
+    if (gSaveData->mUnk_08 == 3) {
+        CARD_UnlockBackup(gSaveLockId);
+        gSaveData->mUnk_00 = 0;
     }
-    v20 = data_02159e38;
+    v20 = gSaveData;
     return v20->mUnk_04 == v20->mUnk_06;
 }
 

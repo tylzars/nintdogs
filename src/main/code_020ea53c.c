@@ -416,9 +416,9 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
                     v4 = func_01ffdb08(a0->mUnk_112);
                     v5 = func_0202816c(v4);
                     v6 = &v5->mUnk_90[*&a0->mUnk_114];
-                    func_020d0108(v6, GetKeyboardText());
+                    SetTrickName(v6, GetKeyboardText());
                     v7 = data_0214d750;
-                    func_020cfb98(v5, &v7->mUnk_1c, &v7->mUnk_2c);
+                    AddTrickLesson(v5, &v7->mUnk_1c, &v7->mUnk_2c);
                     func_02028174(v4);
                     return;
                 case 1:
@@ -436,14 +436,14 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
             func_02041e98((s8) v8);
             func_020d1b74(v8);
             func_020d1bc4(0, 0, 0);
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
             v9 = v8;
-            func_020d0c6c(1, v9, 0, 1);
+            QueueSaveEntry(1, v9, 0, 1);
             for (v10 = 0; v10 < 0x14; v10++) {
-                func_020d0c6c(2, v9, v10, 1);
+                QueueSaveEntry(2, v9, v10, 1);
             }
-            func_020d08c8();
+            WaitSaveQueue();
             func_020d2c38();
             func_020decd0(a0, 0x19);
             func_020dec04(a0, 0);

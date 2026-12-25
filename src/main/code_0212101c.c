@@ -168,7 +168,7 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
             sceneArg->mArrowPressed[field][direction] = 0;
         }
     }
-    func_020cf170(&sceneArg->mProfile);
+    CopyOwnerProfile(&sceneArg->mProfile);
     *savedChoice = -2;
     LoadConsoleArchive(0x15);
     buttonRects = FindConsoleFile(0x15, "/birth.bnbl");

@@ -148,14 +148,14 @@ void func_020f39a4(struct KeepState *a0) {
 
     v1 = 0;
     v2 = v1;
-    func_020cefd4(&b0);
+    CopyOwnerStatus(&b0);
     if (b0.mUnk_28 != 0) {
         if (func_020c0e08() != 0 || func_020c186c() != 0) {
             if (a0->mUnk_48 == 0) {
                 a0->mUnk_4c = 0x78;
             }
             data_02159ebc = 0x258;
-            if (func_020cec94() == 1) {
+            if (GetWirelessSearch() == 1) {
                 func_020f4e30();
             }
         }

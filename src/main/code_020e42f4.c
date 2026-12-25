@@ -190,14 +190,14 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     v1 = func_020e5654(data_02159e74->mUnk_1c);
     v2 = func_020e5644(data_02159e74->mUnk_1c);
     v3 = func_01ffdb08(data_02159e7c->mUnk_0e);
-    v4 = func_020cfe78(func_0202816c(v3), v1);
+    v4 = LearnTrickFromDog(func_0202816c(v3), v1);
     if (v4 >= 0) {
         func_02028174(v3);
     }
-    func_020cfe48(v1, v4);
+    KeepOnlyTrick(v1, v4);
     func_020e8bfc(v1, v2);
     if (v2->mUnk_00 != -1) {
-        func_020cf19c(v2, 1);
+        AddItem(v2, 1);
     }
     func_020cd9f0(func_020e5634(data_02159e74->mUnk_1c));
     v5 = data_02159e74->mUnk_1c;
@@ -216,7 +216,7 @@ void func_020e4a84(struct Unk020e4538 *a0) {
     if (func_020ce510(v8, v9) != 0) {
         v10 = func_020e5654(data_02159e74->mUnk_1c)->mUnk_00;
         v11 = data_02159e74->mUnk_1c->mUnk_74f0;
-        if (func_020cf588(4, (s16) v10) <= 0) {
+        if (GetItemCount(4, (s16) v10) <= 0) {
             func_020ce3dc(v8, v9, v10, 1);
         } else if (v11 != 2 && v10 != 0x12) {
             func_020ce250(v8, v9, v11, 1);
@@ -288,7 +288,7 @@ void func_020e477c(struct Unk020e4538 *a0) {
             if (v4->mUnk_08 == -1) {
                 return;
             }
-            func_020cf19c(v5, 1);
+            AddItem(v5, 1);
             return;
         case 4:
             v6 = data_02159e6c;
@@ -361,11 +361,11 @@ void func_020e4538(struct Unk020e4538 *a0) {
             func_020d1bc4(0, 0, 0);
             func_020d1bc4(1, (u16) data_02159e7c->mUnk_0e, 0);
             func_020d1bc4(6, 0, 0);
-            func_020d08e8();
-            func_020d0c6c(0, 0, 0, 1);
-            func_020d0c6c(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
-            func_020d0c6c(6, 0, 0, 1);
-            func_020d08c8();
+            StartSaveQueue();
+            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
+            QueueSaveEntry(6, 0, 0, 1);
+            WaitSaveQueue();
             a0->mUnk_04 = 0x904;
             a0->mUnk_06 = 0;
             a0->mUnk_18 = 0xc;
@@ -437,7 +437,7 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
             v3 = v2->mMapChoice;
             switch (v3) {
                 case 1:
-                    if (func_020ced04() == 0) {
+                    if (IsInteriorOrderPending() == 0) {
                         a0->mUnk_100 = 0xc;
                         return;
                     }

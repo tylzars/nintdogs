@@ -141,7 +141,7 @@ void InitShopScene(struct ShopScene *scene) {
     s32 reformRow;
     struct Console *console;
 
-    v1 = func_020ce8c4();
+    v1 = GetTrainerPoints();
     params = &scene->mShopParams;
     fileNames = &gShopListFileNames[scene->mShopParams.mShopKind];
     if (params->mPriceRollRequested != 0) {
@@ -315,7 +315,7 @@ void InitShopScene(struct ShopScene *scene) {
                 break;
             case 4:
                 messageId = 0x238d;
-                if (func_020d01f8() == 0) {
+                if (HasAnyDog() == 0) {
                     messageArg = 1;
                 }
                 break;
@@ -718,14 +718,14 @@ BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
         shopKind = params->mShopKind;
         switch (shopKind) {
             case 2:
-                if (scene->mQuantity * price + scene->mMoney <= 0x5f5e0ff) {
+                if (scene->mQuantity * price + scene->mMoney <= MONEY_MAX) {
                     canTrade = 1;
                 } else {
                     func_020d2c64(8, 0x2455, 1, 0, 0);
                 }
                 break;
             case 4:
-                if (func_020d04f8() >= 3) {
+                if (CountDogs() >= 3) {
                     func_020d2c64(8, 0x2390, 0, 0, 0);
                 } else if (scene->mMoney - price >= 0) {
                     canTrade = 1;
@@ -764,7 +764,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     messageId = 0;
     messageArg = 0;
     if (scene->mShopParams.mShopKind == 2) {
-        if ((scene->mQuantity + 1) * price + scene->mMoney > 0x5f5e0ff) {
+        if ((scene->mQuantity + 1) * price + scene->mMoney > MONEY_MAX) {
             messageId = 0x2455;
             messageArg = 1;
         }
@@ -834,20 +834,20 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
                  CopyConsoleMessage(2, 1, 0x2328, 0));
     found = 0;
     for (entryIndex = found; entryIndex < 0xc8; entryIndex++) {
-        entry = func_020cf4e4((s16) entryIndex);
+        entry = GetItemSlot((s16) entryIndex);
         if (entry->mUnk_02 == params->mItemKind && entry->mUnk_00 == params->mItemId) {
             found = 1;
             scene->mOwnedCount = entry->mUnk_03;
             if (params->mItemGroup == 4) {
                 dogNumber = 0;
-                if (func_020d04f8() > 0) {
+                if (CountDogs() > 0) {
                     do {
                         currentDog = dogNumber;
                         dogNumber++;
                         if (entry->mUnk_00 == func_0209a238(currentDog)->mUnk_06) {
                             scene->mOwnedCount--;
                         }
-                    } while (dogNumber < func_020d04f8());
+                    } while (dogNumber < CountDogs());
                 }
             }
             ownedCount = scene->mOwnedCount;
@@ -877,7 +877,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     if (scene->mShopParams.mShopKind == 2) {
         quantity = scene->mQuantity;
         canAdd = 0;
-        if (quantity < scene->mOwnedCount && (quantity + 1) * price + scene->mMoney <= 0x5f5e0ff) {
+        if (quantity < scene->mOwnedCount && (quantity + 1) * price + scene->mMoney <= MONEY_MAX) {
             canAdd = 1;
         }
     } else {
@@ -910,7 +910,7 @@ void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData,
     if (scene->mShopParams.mShopKind == 2) {
         sellQuantity = scene->mQuantity;
         canAddMore = 0;
-        if (sellQuantity < scene->mOwnedCount && (sellQuantity + 1) * shownPrice + scene->mMoney <= 0x5f5e0ff) {
+        if (sellQuantity < scene->mOwnedCount && (sellQuantity + 1) * shownPrice + scene->mMoney <= MONEY_MAX) {
             canAddMore = 1;
         }
     } else {

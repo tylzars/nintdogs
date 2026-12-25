@@ -270,7 +270,7 @@ void func_020e3708(struct Unk020e3708 *a0) {
             v5 = func_01ffdb08(data_02159e7c->mUnk_0e);
             v6 = func_0202816c(v5);
             if (v6->mUnk_6a == 0) {
-                func_020d00dc(v6, 1, 1);
+                SetDogContestClass(v6, 1, 1);
                 func_02028174(v5);
             }
             a0->mUnk_04 = 1;

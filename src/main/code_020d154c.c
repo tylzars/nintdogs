@@ -58,14 +58,14 @@ static inline void func_020d18ac_inline(s32 a0, void *a1, void *a2, s32 a3, s32 
     struct Unk02159e38B *v1;
     struct SaveEntry *v2;
 
-    v1 = data_02159e38;
+    v1 = gSaveData;
     v2 = &v1->mUnk_0c[v1->mUnk_06];
     v2->mOffset = a0;
     v2->mData = a1;
     v2->mMirrorData = a2;
     v2->mSize = a3;
     v2->mHasChecksum = a4;
-    data_02159e38->mUnk_06++;
+    gSaveData->mUnk_06++;
 }
 
 static inline u16 func_020d1cdc_inline(u8 *a0, u32 a1) {
@@ -111,7 +111,7 @@ static inline s32 func_020d154c_inline2(const struct BlockFooter *a0, u8 *a1, u3
 void func_020d218c(void) {
     struct OwnerProfile *v1;
 
-    v1 = &data_02159e38->mMainData->mUnk_04;
+    v1 = &gSaveData->mMainData->mUnk_04;
     if (v1->mUnk_00.mUnk_00 == 0 && v1->mUnk_00.mUnk_04 == 0) {
         func_020d21e4(v1);
     }
@@ -218,23 +218,23 @@ void func_020d1db0(struct SaveArea *a0, s32 a1) {
             }
             b6.mUnk_00 = 2;
             b6.mUnk_02 = v19;
-            func_020cf19c(&b6, 1);
+            AddItem(&b6, 1);
             b6.mUnk_00 = 3;
             b6.mUnk_02 = v8;
-            func_020cf19c(&b6, 2);
+            AddItem(&b6, 2);
             v21 = data_021314dc;
             for (v20 = 0; v20 < v21; v20++) {
                 v23 = data_021314f0[v20];
                 b6.mUnk_00 = 3;
                 b6.mUnk_02 = v23;
-                func_020cf19c(&b6, 1);
+                AddItem(&b6, 1);
             }
             v25 = data_021314d4;
             for (v24 = 0; v24 < v25; v24++) {
                 v27 = data_021314f8[v24];
                 b6.mUnk_00 = 4;
                 b6.mUnk_02 = v27;
-                func_020cf19c(&b6, 1);
+                AddItem(&b6, 1);
             }
             v29 = v3->mUnk_568;
             v19 = 0;
@@ -293,7 +293,7 @@ void func_020d1bd4(s32 a0, s32 a1, s32 a2, s32 a3) {
 
     if (a0 == 0) {
         v4 = data_0214d750;
-        v5 = data_02159e38->mMainData;
+        v5 = gSaveData->mMainData;
         v7 = &v4->mUnk_2c;
         v8 = &v4->mUnk_1c;
         v6 = &v5->mUnk_60;
@@ -416,7 +416,7 @@ s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3) {
     v2 = v1->mSize * v1->mCount;
     v3 = 0;
     v4 = func_020038a8(a1, (v2 << 1));
-    CARD_LockBackup(data_02159e34);
+    CARD_LockBackup(gSaveLockId);
     a0->mUnk_00 = a2;
     a0->mUnk_02 = v1->mCount;
     a0->mEntrySize = v1->mSize;
@@ -433,7 +433,7 @@ s32 func_020d17a8(struct SaveArea *a0, s32 *a1, s32 a2, s32 a3) {
     if (v7 != 0 || v8 != 0) {
         v3 = 3;
     }
-    CARD_UnlockBackup(data_02159e34);
+    CARD_UnlockBackup(gSaveLockId);
     return v3;
 }
 

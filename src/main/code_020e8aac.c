@@ -74,7 +74,7 @@ s32 func_020e8aac(struct Unk020d9518 *a0) {
     v1->mUnk_260c.mUnk_00 = -1;
     ((struct Unk020e85f4B *) v3)->mUnk_02 = -1;
     data_02159eb0 = v1;
-    if (func_020cf6d4() != 0) {
+    if (HasGiftableItem() != 0) {
         func_020d93e0(a0->mUnk_06);
         func_02002fc0(&b0, func_020d63d4);
         func_02002e60(&b0, &b28);

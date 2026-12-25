@@ -94,7 +94,7 @@ void func_020d5a70(void) {
     InitFileManager(v1);
     ReadSystemIniWrapper(GetSystemIni());
     func_020070b0(v1);
-    func_020d12b0(v1);
+    InitSaveSystem(v1);
     func_020d5610(v1);
     InitMicRecognizer(v1);
     func_02089a4c(v1);

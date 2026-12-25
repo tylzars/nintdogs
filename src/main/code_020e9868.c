@@ -64,7 +64,7 @@ u16 *func_020ea260(s32 a0, s32 a1) {
     v2 = data_021445e8;
     switch ((u32) a0) {
         case 0x30000:
-            v2 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+            v2 = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
             break;
         case 0x30002:
             if (a1 == 0) {
@@ -137,7 +137,7 @@ u16 *func_020ea1a0(s32 a0, s32 a1) {
     v1 = data_021445e4;
     switch (a0) {
         case 0x30000:
-            v2 = func_020cf000(data_02159e94->mUnk_140);
+            v2 = FindFriendByUnlock(data_02159e94->mUnk_140);
             if (v2) {
                 v1 = v2->mUnk_00.mNickName;
             }
@@ -176,7 +176,7 @@ s32 func_020ea058(void *a0) {
             func_0208e824(0x3d);
         }
         if (v4 >= 0x2710 && data_02159e7c->mUnk_00 == 0) {
-            func_020cffa8(func_0202816c(v3), -1);
+            SetDogItem(func_0202816c(v3), -1);
             func_02028174(v3);
             func_020426ec();
         } else {
@@ -209,7 +209,7 @@ s32 func_020e9f10(struct Unk0203b934_108 *a0) {
             v4 = v2->mUnk_0e;
             switch (v4) {
                 case 1:
-                    if (func_020cf000(data_02159e94->mUnk_140) != 0) {
+                    if (FindFriendByUnlock(data_02159e94->mUnk_140) != 0) {
                         v5 = v3->mUnk_00;
                         switch (v5) {
                             case 3:

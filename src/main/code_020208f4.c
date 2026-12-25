@@ -773,7 +773,7 @@ void func_02043bbc(void) {
         gDogManager->mDogLoaders[v1] = 0;
         gDogManager->mDogs[v1] = 0;
         gDogManager->mUnk_740c[v1] = 0;
-        func_020d054c(&gDogManager->mDogSaveData[v1].mUnk_00);
+        ResetDogRecord(&gDogManager->mDogSaveData[v1].mUnk_00);
         for (v2 = 0; v2 < 0x14; v2++) {
             *(u16 *) b0 = 0;
             MIi_CpuClear16(*(u16 *) b0, &gDogManager->mUnk_1ab8[v1].mUnk_00[v2], 0x13c);
@@ -929,10 +929,10 @@ struct DogManager *func_0204386c(s32 *a0) {
                 if (gDogManager->mUnk_06 == -1) {
                     gDogManager->mUnk_06 = v2;
                 }
-                func_020d04c0(&gDogManager->mDogSaveData[v2], v2);
+                CopyDog(&gDogManager->mDogSaveData[v2], v2);
                 for (v3 = 0; v3 < 0x14; v3++) {
-                    func_020cf9d8(&gDogManager->mUnk_1ab8[v2].mUnk_00[v3], v2, v3);
-                    func_020cf870(gDogManager->mUnk_64c8[v2].mUnk_00[v3], v2, v3);
+                    GetDogTrickVoice(&gDogManager->mUnk_1ab8[v2].mUnk_00[v3], v2, v3);
+                    GetDogTrickPattern(gDogManager->mUnk_64c8[v2].mUnk_00[v3], v2, v3);
                 }
             }
             gDogManager->mDogLoaders[v2] = func_020c8068(v1, 0, 0x9ec, v2);
@@ -1569,13 +1569,13 @@ void func_02041e98(s32 a0) {
     func_0203e860(v1);
     func_0203e6b8(v1);
     if (v1->mSaveDataPending) {
-        func_020d0454(&gDogManager->mDogSaveData[a0], a0);
+        SetDog(&gDogManager->mDogSaveData[a0], a0);
         v1->mSaveDataPending = 0;
     }
     for (v2 = 0; v2 < 0x14; v2++) {
         if (v1->mEntrySavePending[v2]) {
-            func_020cf924(&gDogManager->mUnk_1ab8[a0].mUnk_00[v2], a0, v2);
-            func_020cf7bc(gDogManager->mUnk_64c8[a0].mUnk_00[v2], a0, v2);
+            SetDogTrickVoice(&gDogManager->mUnk_1ab8[a0].mUnk_00[v2], a0, v2);
+            SetDogTrickPattern(gDogManager->mUnk_64c8[a0].mUnk_00[v2], a0, v2);
             v1->mEntrySavePending[v2] = 0;
         }
     }
@@ -2586,7 +2586,7 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
                 v15 = func_0203ec80_inline3(i);
                 if (func_0203ec80_inline3(i) != NULL) {
                     v18 = &v15->mUnk_640B;
-                    func_020d0668(&v17);
+                    ClearDateTime(&v17);
                     for (v11 = 0; v11 < 0x10; v11++) {
                         struct Unk02027f7cD *v10 = &v5->mSaveData->mUnk_650[v11];
 
@@ -2600,7 +2600,7 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
                                 v14 = 1;
                             }
                             if ((v17.mUnk_00 == 0 && v17.mUnk_04 == 0) ||
-                                func_020d058c((struct Unk020d0668 *) v10->mUnk_10, &v17) != 0) {
+                                IsDateTimeBefore((struct Unk020d0668 *) v10->mUnk_10, &v17) != 0) {
                                 v12 = v11;
                                 v17 = *(struct Unk020d0668 *) v10->mUnk_10;
                             }
@@ -4268,7 +4268,7 @@ void func_0203aa00(struct DogObject *a0) {
             v3->mUnk_64e = 0x2710;
         }
         if (gDogManager->mUnk_1c[a0->mDogIndex] == 0) {
-            func_020ce8e0(1);
+            AddTrainerPoints(1);
         }
         a0->mSaveDataPending = 1;
         v5 = a0->mSaveData;
@@ -4614,10 +4614,10 @@ void func_020399e8(struct DogObject *a0) {
             }
         }
         if (a0->mSaveData->mUnk_88 >= 0x2710 && gDogManager->mUnk_1c[a0->mDogIndex] == 0) {
-            func_020ce8e0(-2);
+            AddTrainerPoints(-2);
         }
         if (a0->mSaveData->mUnk_18[7] <= 0 && gDogManager->mUnk_1c[a0->mDogIndex] == 0) {
-            func_020ce8e0(-1);
+            AddTrainerPoints(-1);
         }
     }
     {
@@ -12545,7 +12545,7 @@ void func_02027bcc(struct DogObject *a0, s32 a1) {
     if (gDogManager->mUnk_1c[a0->mDogIndex] != 0) {
         return;
     }
-    func_020ce8e0(a1);
+    AddTrainerPoints(a1);
 }
 
 void func_02027b28(struct DogObject *a0, s32 a1) {
@@ -14183,7 +14183,7 @@ void func_0202405c(struct DogObject *a0, struct Unk020208f4K *a1) {
     for (v2 = 0; v2 < 0xb; v2++) {
         a1->mUnk_12[v2] = 0;
     }
-    func_020d0668(&a1->mUnk_08B);
+    ClearDateTime(&a1->mUnk_08B);
     a1->mUnk_04 = 0;
 }
 
@@ -14572,11 +14572,12 @@ s32 func_0202333c(struct DogObject *a0) {
         }
     }
     v3 = -1;
-    func_020d0668(&b8);
+    ClearDateTime(&b8);
     for (v4 = 0; v4 < 0x14; v4++) {
         v6 = func_020219c8_inline(a0, v4);
-        if (func_02023778_inline(a0, v6) != 2 && ((b8.mUnk_00 == 0 && b8.mUnk_04 == 0) ||
-                                                  func_020d058c(&((struct Unk020208f4K *) v6)->mUnk_08B, &b8) != 0)) {
+        if (func_02023778_inline(a0, v6) != 2 &&
+            ((b8.mUnk_00 == 0 && b8.mUnk_04 == 0) ||
+             IsDateTimeBefore(&((struct Unk020208f4K *) v6)->mUnk_08B, &b8) != 0)) {
             v3 = v4;
             b8 = ((struct Unk020208f4K *) v6)->mUnk_08B;
         }

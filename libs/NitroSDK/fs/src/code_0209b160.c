@@ -219,7 +219,7 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (*greetingShown == 0) {
-        if (func_020d01f8() == 0 && gKennelIntroShown == 0) {
+        if (HasAnyDog() == 0 && gKennelIntroShown == 0) {
             func_020d2c64(8, 0x235a, 0, 0, 0);
             gConsole->mFadeLevel = 0x10;
             gKennelIntroShown = TRUE;
@@ -229,7 +229,7 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
         }
         *greetingShown = TRUE;
     }
-    if (func_020d01f8() != 0) {
+    if (HasAnyDog() != 0) {
         ResetKeepButtons();
     } else {
         func_020f9a28();

@@ -607,9 +607,9 @@ struct Unk020cf098 *LoadNpcDog(s32 *heap, s32 index) {
         func_02087e70(&file, dog, size);
         FS_CloseFile(&file);
     }
-    func_020d0174(dog, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
+    SetDogName(dog, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
     dog->mUnk_66 = entry->mUnk_04;
-    func_020d01e0(dog);
+    ResetDogOwner(dog);
     return dog;
 }
 
@@ -633,9 +633,9 @@ void LoadKennelDog(struct Unk020cf098 **dog, u8 (**info)[0x13c], s32 *heap, s32 
         func_02087e70(&file, dogData, size);
         FS_CloseFile(&file);
     }
-    func_020d0174(dogData, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
+    SetDogName(dogData, func_020cbbe8(data_02159e30->mUnk_38, entry->mNameMessageId, NULL));
     dogData->mUnk_66 = entry->mUnk_04;
-    func_020d01e0(dogData);
+    ResetDogOwner(dogData);
     *dog = dogData;
     snprintf(path, 0x40, "/NPC/kenneldog_%d.sci", index);
     infoData = NULL;

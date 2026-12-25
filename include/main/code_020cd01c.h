@@ -127,9 +127,9 @@ struct Unk02159e38B {
 };
 
 extern const s32 gDaysInMonth[];
-extern struct Unk02159e38B *data_02159e38;
-extern struct RTCTime data_02159e40;
-extern struct RTCDate data_02159e4c;
+extern struct Unk02159e38B *gSaveData;
+extern struct RTCTime gBootTime;
+extern struct RTCDate gBootDate;
 
 s64 func_020cd01c(struct Unk020cd6bc *a0, struct RTCDate *a1, struct RTCTime *a2);
 s32 func_020cd418(struct RTCDate *a0, struct RTCDate *a1);

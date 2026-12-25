@@ -155,7 +155,7 @@ static inline void func_020e58c4_inline(struct Unk020e565c *a0) {
     MIi_CpuClear16(b0, a0, 0x74f8);
     a0->mUnk_00 = 0;
     a0->mUnk_02 = 0;
-    func_020d054c(&a0->mUnk_04.mUnk_00);
+    ResetDogRecord(&a0->mUnk_04.mUnk_00);
     b2 = 0;
     MIi_CpuClear16(b2, &a0->mUnk_860, 0x18b0);
     b4 = 0;
@@ -211,22 +211,22 @@ void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e85f4B *a2) {
     struct FriendDog *v6;
 
     func_020e58c4_inline(a0);
-    func_020d04c0(&a0->mUnk_04, a1);
+    CopyDog(&a0->mUnk_04, a1);
     v1 = 0;
     v2 = &a0->mUnk_860;
     v3 = &a0->mUnk_2110;
     do {
-        func_020cf9d8(v2, a1, v1);
-        func_020cf870(v3, a1, v1);
+        GetDogTrickVoice(v2, a1, v1);
+        GetDogTrickPattern(v3, a1, v1);
         v1++;
         v2++;
         v3++;
     } while (v1 < 0x14);
     func_020e565c_inline(a0, a2);
-    func_020cf170(&a0->mUnk_2614.mUnk_00);
+    CopyOwnerProfile(&a0->mUnk_2614.mUnk_00);
     v6 = a0->mUnk_2614.mUnk_68;
     for (v5 = 0; v5 < 3; v5++) {
-        func_020cdee8(v6, func_020d049c(v5));
+        func_020cdee8(v6, GetDog(v5));
         v6++;
     }
     MIi_CpuCopy16(data_02154228, &a0->mUnk_26b8, 0x4e38);
@@ -258,7 +258,7 @@ void func_020e559c(struct Unk02159eb0B *a0) {
     u8 b0[2];
     u8 b2[6];
 
-    func_020d054c((u16 *) a0->mUnk_00);
+    ResetDogRecord((u16 *) a0->mUnk_00);
     *(u16 *) b0 = 0;
     MIi_CpuClear16(*(u16 *) b0, a0->mUnk_85c, 0x18b0);
     *(u16 *) b2 = 0;

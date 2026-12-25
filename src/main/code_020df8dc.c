@@ -109,7 +109,7 @@ s32 func_020e03ac(struct Unk0203b934_108 *a0, s32 a1) {
             v1++;
         }
     }
-    v3 = func_020cf588(0, a1);
+    v3 = GetItemCount(0, a1);
     if (v3 > v1) {
         v3 = v1;
     }
@@ -181,7 +181,7 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
             v3 = func_020a6b10(a1);
             switch (v3) {
                 case 5:
-                    func_020cecb0(a1);
+                    SetDiscId(a1);
                     break;
                 case 2:
                 case 7:
@@ -272,7 +272,7 @@ void func_020dff0c(struct Unk0203b934_108 *a0) {
             }
             break;
         case 2:
-            func_020cf588(v2, v3);
+            GetItemCount(v2, v3);
             switch (v2) {
                 default:
                     return;
@@ -289,7 +289,7 @@ void func_020dff0c(struct Unk0203b934_108 *a0) {
                         case 5:
                         case 6:
                         case 7:
-                            func_020ceb58(v3);
+                            SetClockDesign(v3);
                             a0->mUnk_2e = 2;
                             a0->mUnk_30 = 0;
                             a0->mUnk_100 = 7;
@@ -455,7 +455,7 @@ void func_020dfb04(void) {
 }
 
 void func_020dfaf8(void) {
-    func_020ce72c();
+    GetOwnerProfile();
 }
 
 u16 *func_020dfa74(s32 a0, s32 a1) {
@@ -517,7 +517,7 @@ u16 *func_020df8dc(s32 a0, s32 a1) {
     switch (a0) {
         case 0x30000:
             if (a1 == 1) {
-                v1 = func_020cf098(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+                v1 = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
             }
             break;
         case 0x30002:

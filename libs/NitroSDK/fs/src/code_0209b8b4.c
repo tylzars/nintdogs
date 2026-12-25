@@ -117,27 +117,27 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             tradeKind = params->mShopKind;
             switch (tradeKind) {
                 case 2:
-                    func_020ceef8(scene->mQuantity * price + scene->mMoney);
-                    func_020cf19c(&itemKey, (s16) -scene->mQuantity);
+                    SetMoney(scene->mQuantity * price + scene->mMoney);
+                    AddItem(&itemKey, (s16) -scene->mQuantity);
                     RequestShopScene(params->mShopKind);
                     return;
                 case 4:
-                    func_020ceef8(scene->mMoney - scene->mQuantity * price);
+                    SetMoney(scene->mMoney - scene->mQuantity * price);
                     data_02159e74->mUnk_04->mUnk_0a = *dogIndex;
                     return;
                 case 3:
-                    func_020ceef8(scene->mMoney - scene->mQuantity * price);
+                    SetMoney(scene->mMoney - scene->mQuantity * price);
                     if (func_0209a348(item) == 0) {
-                        func_020cf19c(&itemKey, (s16) scene->mQuantity);
+                        AddItem(&itemKey, (s16) scene->mQuantity);
                     }
-                    func_020cedd4(itemKey.mUnk_02);
+                    OrderInterior(itemKey.mUnk_02);
                     func_0208920c(0x1e);
                     params->mExitRequested = TRUE;
                     scene->mState = -1;
                     return;
                 default:
-                    func_020ceef8(scene->mMoney - scene->mQuantity * price);
-                    func_020cf19c(&itemKey, (s16) scene->mQuantity);
+                    SetMoney(scene->mMoney - scene->mQuantity * price);
+                    AddItem(&itemKey, (s16) scene->mQuantity);
                     RequestShopScene(params->mShopKind);
                     return;
             }
@@ -152,7 +152,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     messageArg = 0;
                     if (confirmKind == 4) {
                         messageId = 0x238f;
-                        if (func_020d01f8() == 0) {
+                        if (HasAnyDog() == 0) {
                             messageArg = 1;
                         }
                     } else if (confirmKind == 3) {
@@ -234,12 +234,12 @@ void UpdateShopDetailSceneLeave(struct ShopDetailScene *scene) {
         if (shopKind != 4 && shopKind != 3) {
             HideItemView3dModel();
         }
-        moneyNow = func_020cef48();
+        moneyNow = GetMoney();
         gConsole->mMoney = moneyNow;
         ShowKeepNumber(moneyNow);
         gConsole->mLeaveDone = 1;
     } else {
-        money = func_020cef48();
+        money = GetMoney();
         gConsole->mMoney = money;
         ShowKeepNumber(money);
         gConsole->mLeaveDone = 1;

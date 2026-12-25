@@ -449,7 +449,7 @@ void ShowMoneyCounter(void) {
         return;
     }
     SetCellVisible(3, 0, 1);
-    money = func_020cef48();
+    money = GetMoney();
     gConsole->mMoney = money;
     ShowKeepNumber(money);
 }

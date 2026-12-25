@@ -103,7 +103,7 @@ const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s
             if (((kind == 0 && gItemPickEntries[index].mId == 0x1c) ||
                  (kind == 1 && gItemPickEntries[index].mId == 0x34) ||
                  (kind == 1 && gItemPickEntries[index].mId == 0x35)) &&
-                func_020ce8c4() < 0x4e20) {
+                GetTrainerPoints() < 0x4e20) {
                 return gItemPickEntries;
             }
             return &gItemPickEntries[index];

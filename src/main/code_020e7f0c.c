@@ -75,7 +75,7 @@ void func_020e7f0c(void) {
     LoadSceneDirArchive(v1, 0);
     func_020cbea0(v1, 1);
     if (func_02088fa4() != 0) {
-        func_020d1164(v1, 3, 0);
+        LoadSaveBlock(v1, 3, 0);
     }
     v2 = func_020e807c(v1);
     func_020075b8(v1);
@@ -88,7 +88,7 @@ void func_020e7f0c(void) {
     data_02159eac = v3;
     func_020042d8(v2);
     func_020d44f4();
-    if (func_020d128c() != 0) {
+    if (IsSaveCardOk() != 0) {
         func_020d2c64(0, 0x4b1, 0, 0, 0);
         func_0208ff8c(0x43);
     } else {

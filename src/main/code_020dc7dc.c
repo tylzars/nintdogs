@@ -229,23 +229,23 @@ void func_020de854(struct Unk0203b934_108 *a0) {
             v8 = func_01ffdb08(v7);
             v12 = func_0202816c(v8);
             v9 = data_0214d750;
-            v10 = func_020cfcd4(v12, &v9->mUnk_1c, &v9->mUnk_2c);
+            v10 = GetTrickLessonRefusal(v12, &v9->mUnk_1c, &v9->mUnk_2c);
             func_02028174(v8);
-            if (v10 == -1) {
+            if (v10 == TRICK_REFUSAL_NONE) {
                 if (func_020219c8(v8) != 0) {
                     a0->mUnk_34 = -4;
                     a0->mUnk_38 |= (1 << v7);
                 }
             } else {
                 switch (v10) {
-                    case 0:
+                    case TRICK_REFUSAL_LESSONS:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                             func_020d2c64(2, 0xc1c, 0, func_020dfa74, 0);
                         } else {
                             func_020d2c64(2, 0xc1c, 0, func_020dfa74, 1);
                         }
                         break;
-                    case 1:
+                    case TRICK_REFUSAL_LIST_FULL:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
                             func_020d2c64(2, 0xc1c, 1, func_020dfa74, 0);
                         } else {
@@ -855,8 +855,8 @@ struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1) {
     v1->mUnk_11a = 0;
     v1->mUnk_11c = -1;
     v1->mUnk_11e = -1;
-    v2 = func_020d049c(0)->mUnk_72;
-    if (func_020ce710() < 1 && v2 >= 3 && v2 <= 4) {
+    v2 = GetDog(0)->mUnk_72;
+    if (GetTutorialStage() < 1 && v2 >= 3 && v2 <= 4) {
         v1->mUnk_120 = 0x708;
         v1->mUnk_122 = 0x2a30;
     } else {
@@ -919,7 +919,7 @@ struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1) {
                         }
                         break;
                     case 7:
-                        if (func_020ced04() != 0) {
+                        if (IsInteriorOrderPending() != 0) {
                             v1->mUnk_26 = 2;
                             RequestHomeScene();
                         } else {
@@ -1066,7 +1066,7 @@ struct Unk0203b934_108 *func_020dcbf0(void *a0, s32 a1) {
                 case 2:
                     v1->mUnk_118 = 3;
                     v1->mUnk_11c = data_02159e7c->mUnk_0e;
-                    if (func_020d049c(v1->mUnk_11c)->mUnk_78[0] != 0) {
+                    if (GetDog(v1->mUnk_11c)->mUnk_78[0] != 0) {
                         v1->mUnk_128.mUnk_00 = 2;
                         v1->mUnk_128.mUnk_02 = 0;
                         v1->mUnk_128.mUnk_04 = 0xc45;
@@ -1232,7 +1232,7 @@ struct Unk0203b934_108 **func_020dcbdc(void) {
 }
 
 struct OwnedItem *func_020dcbd0(s32 a0) {
-    return func_020cf4e4(a0);
+    return GetItemSlot(a0);
 }
 
 struct Unk0203b934_108 *data_02159e94;

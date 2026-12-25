@@ -329,7 +329,7 @@ void func_0210aad0(struct NpcMessage *message) {
     s32 value;
     s32 variant;
 
-    value = func_020ce8c4();
+    value = GetTrainerPoints();
     variant = value < 0x3e8 ? 0 : value < 0x1388 ? 1 : value < 0x3a98 ? 2 : value < 0xc350 ? 3 : 4;
     message->mMessageId.mVariant = variant;
 }

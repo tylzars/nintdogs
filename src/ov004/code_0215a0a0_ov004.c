@@ -2279,7 +2279,7 @@ void func_ov004_0215ba94(void) {
                         func_02027ed0(v2, 7, (s16) (-data_ov004_0216e3c0->mUnk_36c4->mUnk_2264 * 2));
                         func_02027bcc(v2, (u16) (data_ov004_0216e3c0->mUnk_36c4->mUnk_2264 / 2));
                         if (data_ov004_0216e3c0->mUnk_36c4->mUnk_2319 < 0) {
-                            func_020ce8e0(-0xa);
+                            AddTrainerPoints(-0xa);
                         }
                         j = data_ov004_0216e3c0->mUnk_36c4->mUnk_2314 + func_0202816c(v2)->mUnk_76;
                         if (j >= 0x12c) {

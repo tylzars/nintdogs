@@ -123,13 +123,13 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
                              func_020cbbe8(data_02159e30->mUnk_0c, 0xf46, 0));
                 break;
             case 7:
-                if (func_020d0298(record) != 0) {
+                if (IsOwnDog(record) != 0) {
                     struct OwnerProfile profile;
 
-                    func_020cf170(&profile);
+                    CopyOwnerProfile(&profile);
                     PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], profile.mNickName);
                 } else {
-                    struct FriendProfile *owner = func_020cf098(record);
+                    struct FriendProfile *owner = FindFriendByDogOwner(record);
 
                     if (owner != NULL) {
                         PrintTextBox(0, labelLayout, gDogInfoBoxIds[i], gDogInfoLabelIds[i], owner->mUnk_00.mNickName);

@@ -272,7 +272,7 @@ void UpdateRelayExchange(void) {
                 }
             }
             if (combo != 0) {
-                func_020cecdc();
+                NopSaveData();
             }
             if (IsRelayP2pChild() != 0) {
                 if (memcmp(gRelayRecord->mMacAddress, (u8 *) func_020c081c() + 4, 6) == 0) {
@@ -313,15 +313,15 @@ void UpdateRelayExchange(void) {
 
 void UpdateRelayFinish(void) {
     if (GetRelayP2pStatus() == RELAY_P2P_STATUS_HW_ON) {
-        if (func_020cece0() == 0) {
+        if (ReturnFalseSaveData() == 0) {
             MIi_CpuCopy16(gRelayRecvRecord, gRelayRecord, 0x74f8);
             func_020ce664(gRelayRecvRecord);
         }
         func_020ce660();
         func_020d2c64(0, 0x4b1, 0, 0, 0);
         func_020d1bc4(0, 0, 0);
-        func_020d08e8();
-        func_020d0c6c(0, 0, 0, 1);
+        StartSaveQueue();
+        QueueSaveEntry(0, 0, 0, 1);
         gRelayExchangeCount++;
         SetRelayState(RELAY_STATE_WAIT_OFF);
     } else if (HasRelayDisconnectError() != 0) {
@@ -332,7 +332,7 @@ void UpdateRelayFinish(void) {
 void UpdateRelayScreen(void) {
     switch (gRelayState) {
         case RELAY_STATE_WAIT_OFF:
-            if (IsRelayP2pHardwareOff() != 0 && func_020d08b8() != 0) {
+            if (IsRelayP2pHardwareOff() != 0 && AdvanceSaveQueue() != 0) {
                 func_020d2c38();
                 SetRelayState(RELAY_STATE_ENABLE);
             }
