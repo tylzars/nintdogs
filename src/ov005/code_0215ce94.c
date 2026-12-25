@@ -4,7 +4,7 @@
 #include "ov005/code_0215db2c.h"
 #include "ov005/code_0215e51c.h"
 #include "ov005/code_02164b18.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_02006fd8.h"
 #include "code_0200f8d0.h"
 

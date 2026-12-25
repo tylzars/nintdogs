@@ -2,10 +2,10 @@
 #include "fixed_divide_and_inverse.h"
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a60fc.h"
 #include "code_020b23f4.h"
-#include "code_020ba0b0.h"
+#include "Camera/camera_editor_view.h"
 #include "code_020bc788.h"
 #include "main/code_020dc7dc.h"
 

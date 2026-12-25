@@ -2,7 +2,7 @@
 #include "main/code_020208f4.h"
 #include "layout_rect_hit_test.h"
 #include "code_02088dd0.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "fixed_arctangent.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_020f94a4.h"

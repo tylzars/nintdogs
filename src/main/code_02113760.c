@@ -19,7 +19,7 @@
 #include "registers.h"
 #include "main/code_020d6808.h"
 #include "main/code_020dc7dc.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #define PIANO_CELL_COUNT 0x28
 
 void InitPianoItem(struct ItemObject *item, s32 *heap) {

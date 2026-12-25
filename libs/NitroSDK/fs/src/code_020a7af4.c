@@ -3,9 +3,9 @@
 #include "code_0200615c.h"
 #include "code_02007de4.h"
 #include "code_02009bc0.h"
-#include "code_020b7674.h"
+#include "Camera/camera_spline_math.h"
 #include "main/code_020d8594.h"
-#include "code_020b81d8.h"
+#include "Camera/title_and_free_camera.h"
 
 s32 gCameraOrbitDefaultHeight = 0x6000;
 s32 gCameraOrbitBaseRadius = 0x6000;

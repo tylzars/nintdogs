@@ -11,11 +11,11 @@
 #include "ov005/code_02164100.h"
 #include "particle_child_scale_anim.h"
 #include "main/code_02111ea4.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a7924.h"
 #include "main/code_020dc074.h"
-#include "code_020c2b08.h"
+#include "Camera/show_and_meet_cameras.h"
 #include "code_02080f80.h"
 
 s16 gSpongeMinStylusMove = 4;

@@ -1,5 +1,5 @@
 #include "ov003/code_0216fc78.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "code_02006fd8.h"
 
 static inline void RequestDogTrickAction_inline(struct DogObject *dog) {

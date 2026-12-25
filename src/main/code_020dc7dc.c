@@ -5,7 +5,7 @@
 #include "code_02009bc0.h"
 #include "code_02097004.h"
 #include "code_02094d9c.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "main/code_020c665c.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_020df8dc.h"

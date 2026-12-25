@@ -5,7 +5,7 @@
 #include "fixed_divide_and_inverse.h"
 #include "vector_multiply_add.h"
 #include "code_0208e824.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "main/code_020cd76c.h"
 #include "main/code_020d5bfc.h"
 #include "main/code_020e0cd8.h"

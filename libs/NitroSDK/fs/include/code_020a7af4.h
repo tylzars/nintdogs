@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_archive_setup.h"
-#include "code_020b2a54.h"
+#include "Camera/camera_view_compositions.h"
 
 #define CAMERA_ORBIT_MODE_INPUT 0
 #define CAMERA_ORBIT_MODE_DEFAULT_HEIGHT 1

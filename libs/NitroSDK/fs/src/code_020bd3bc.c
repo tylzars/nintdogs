@@ -1,9 +1,9 @@
 #include "code_02007de4.h"
 #include "code_02009bc0.h"
 #include "vector_multiply_add.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020b23f4.h"
-#include "code_020b60d4.h"
+#include "Camera/fixed_eye_dog_views.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 

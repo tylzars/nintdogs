@@ -4,7 +4,7 @@
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02188bb0.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_020dc7dc.h"
 #include "global_camera_base_transform.h"
 #include "ov003/code_0218c834.h"

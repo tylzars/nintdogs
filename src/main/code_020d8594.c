@@ -7,7 +7,7 @@
 #include "vram_bank_reset.h"
 #include "vram_bank_assign.h"
 #include "code_02094d9c.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020d0928.h"
 #include "main/code_020d2aa8.h"

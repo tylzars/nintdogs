@@ -5,7 +5,7 @@
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
 #include "code_0208e824.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "code_020bc788.h"
 #include "itcm/code_01ff8058.h"
 #include "itcm/code_01ffde40.h"

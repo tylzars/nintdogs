@@ -1,4 +1,4 @@
-#include "code_020b60d4.h"
+#include "Camera/fixed_eye_dog_views.h"
 
 s32 gDogView5EyeHeightKind0 = 0x6000;
 s32 gDogView5TargetHeightScaleKind0 = 0x14cd;

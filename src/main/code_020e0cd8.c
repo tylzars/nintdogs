@@ -3,7 +3,7 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "code_0208e824.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_020cf19c.h"
 #include "main/code_020dedf8.h"
 #include "main/code_020df848.h"

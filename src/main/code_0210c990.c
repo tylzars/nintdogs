@@ -13,7 +13,7 @@
 #include "code_020b1bec.h"
 #include "main/code_0210d5dc.h"
 #include "main/code_020dc7dc.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a60fc.h"
 #include "main/code_020dc074.h"
 

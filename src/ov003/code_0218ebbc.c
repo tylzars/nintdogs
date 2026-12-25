@@ -5,7 +5,7 @@
 #include "main/code_020dc7dc.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_0200f8d0.h"
 
 // The camera matrix columns

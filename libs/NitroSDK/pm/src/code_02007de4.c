@@ -1,6 +1,6 @@
 #include "particle_child_scale_anim.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "fixed_divide_and_inverse.h"
 #include "particle_draw_vram_alloc.h"
 #include "main/code_020dc7dc.h"

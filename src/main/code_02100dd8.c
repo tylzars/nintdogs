@@ -4,7 +4,7 @@
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "code_02099c68.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_02115084.h"
 #include "main/code_020ee564.h"
 #include "main/code_02101448.h"

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "main/code_020c9720.h"
-#include "code_020b970c.h"
+#include "Camera/camera_editor.h"
 #include "code_020bc448.h"
 #include "code_020bd3bc.h"
 #include "code_020c1ce0.h"

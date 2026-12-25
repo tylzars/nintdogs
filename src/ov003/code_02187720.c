@@ -6,7 +6,7 @@
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02188bb0.h"
 #include "registers.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_020dc7dc.h"
 #include "global_camera_base_transform.h"
 #include "code_02006fd8.h"

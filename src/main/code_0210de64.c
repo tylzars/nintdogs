@@ -2,7 +2,7 @@
 #include "particle_child_scale_anim.h"
 #include "code_020033f8.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "code_020af930.h"
 #include "code_020b1bec.h"
 #include "main/code_0210e47c.h"

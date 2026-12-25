@@ -3,7 +3,7 @@
 #include "code_0200658c.h"
 #include "code_02009bc0.h"
 #include "main/code_020208f4.h"
-#include "code_020c2b08.h"
+#include "Camera/show_and_meet_cameras.h"
 #include "bounded_string_print.h"
 #include "material_poly_attr_mask.h"
 #include "texture_pattern_anim_names.h"

@@ -9,7 +9,7 @@
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "itcm/code_01ff8058.h"
 #include "ov019/code_0215aa54.h"
 #include "sin_cos_table.h"

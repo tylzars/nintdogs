@@ -3168,13 +3168,13 @@ libs/NitroSDK/fs/src/code_020a5334.c:
     .text       start:0x020a5334 end:0x020a54c0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a54c0.c:
+src/Camera/field_camera_control.c:
     complete
     .text       start:0x020a54c0 end:0x020a5ee4
     .bss        start:0x021555f4 end:0x021555f8
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a5ee4.c:
+src/Camera/field_camera_creation.c:
     complete
     .text       start:0x020a5ee4 end:0x020a60fc
     .data       start:0x0213e718 end:0x0213e71c
@@ -3308,31 +3308,31 @@ libs/NitroSDK/fs/src/code_020b23f4.c:
     .text       start:0x020b23f4 end:0x020b2a54
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b2a54.c:
+src/Camera/camera_view_compositions.c:
     complete
     .text       start:0x020b2a54 end:0x020b60d4
     .data       start:0x0213ec38 end:0x0213ee50
     .bss        start:0x0215561c end:0x02155634
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b60d4.c:
+src/Camera/fixed_eye_dog_views.c:
     complete
     .text       start:0x020b60d4 end:0x020b6a24
     .data       start:0x0213ee50 end:0x0213eeb4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b6a24.c:
+src/Camera/all_dogs_framing_view.c:
     complete
     .text       start:0x020b6a24 end:0x020b7674
     .data       start:0x0213eeb4 end:0x0213eec0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b7674.c:
+src/Camera/camera_spline_math.c:
     complete
     .text       start:0x020b7674 end:0x020b81d8
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b81d8.c:
+src/Camera/title_and_free_camera.c:
     complete
     .text       start:0x020b81d8 end:0x020b89fc
     .data       start:0x0213eec0 end:0x0213eedc
@@ -3349,19 +3349,19 @@ libs/NitroSDK/fs/src/code_020b9384.c:
     .data       start:0x0213eedc end:0x0213eee0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b970c.c:
+src/Camera/camera_editor.c:
     complete
     .text       start:0x020b970c end:0x020ba0b0
     .data       start:0x0213eee0 end:0x0213ef14
     .bss        start:0x02155634 end:0x02155660
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020ba0b0.c:
+src/Camera/camera_editor_view.c:
     complete
     .text       start:0x020ba0b0 end:0x020ba364
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020ba364.c:
+src/Camera/camera_path_playback.c:
     complete
     .text       start:0x020ba364 end:0x020bafac
 
@@ -3392,7 +3392,7 @@ libs/NitroSDK/fs/src/code_020bc788.c:
     .text       start:0x020bc788 end:0x020bd278
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bd278.c:
+src/Camera/agility_follow_camera.c:
     complete
     .text       start:0x020bd278 end:0x020bd3bc
     .data       start:0x021402c4 end:0x021402d0
@@ -3473,7 +3473,7 @@ libs/NitroSDK/fs/src/code_020c27d0.c:
     .text       start:0x020c27d0 end:0x020c2b08
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c2b08.c:
+src/Camera/show_and_meet_cameras.c:
     complete
     .text       start:0x020c2b08 end:0x020c348c
     .data       start:0x02140bcc end:0x02140c14
@@ -3501,7 +3501,7 @@ libs/NitroSDK/fs/src/code_020c4408.c:
     .data       start:0x02140c14 end:0x02140c54
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c4be4.c:
+src/Camera/item_holder_camera.c:
     complete
     .text       start:0x020c4be4 end:0x020c4cb4
 

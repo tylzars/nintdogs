@@ -1,6 +1,6 @@
 #include "main/code_020df8dc.h"
 #include "main/code_020208f4.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
 #include "main/code_020cf19c.h"

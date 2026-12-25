@@ -2,7 +2,7 @@
 
 #include "fixed_divide_and_inverse.h"
 #include "arctangent_index_of_ratio.h"
-#include "code_020b2a54.h"
+#include "Camera/camera_view_compositions.h"
 #include "vector_distance.h"
 #include "main/code_020208f4.h"
 

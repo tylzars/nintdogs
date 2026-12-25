@@ -1,10 +1,10 @@
-#include "code_020b6a24.h"
+#include "Camera/all_dogs_framing_view.h"
 #include "vector_length_and_normalize.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
 #include "code_020a7924.h"
-#include "code_020b60d4.h"
-#include "code_020b7674.h"
+#include "Camera/fixed_eye_dog_views.h"
+#include "Camera/camera_spline_math.h"
 #include "itcm/code_01ff8058.h"
 
 s32 gCameraGroundTargetDistance = 0x19000;

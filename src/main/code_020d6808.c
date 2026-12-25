@@ -9,7 +9,7 @@
 #include "main/code_020ce1d4.h"
 #include "tick_counter_timer_reservation.h"
 #include "main/data_02130fb0.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "code_020a60fc.h"
 #include "main/code_020c7e18.h"
 #include "main/code_020c9180.h"

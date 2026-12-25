@@ -1,5 +1,5 @@
 #include "main/code_0210759c.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020f18dc.h"
 #include "main/code_020f94a4.h"

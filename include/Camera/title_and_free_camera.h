@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020ba364.h"
+#include "Camera/camera_path_playback.h"
 
 struct DogCamera;
 struct FieldCamera;

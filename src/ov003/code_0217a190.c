@@ -6,7 +6,7 @@
 #include "code_0200f8d0.h"
 #include "main/code_020dc074.h"
 #include "main/code_020dc7dc.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a7924.h"
 #include "code_02006fd8.h"
 

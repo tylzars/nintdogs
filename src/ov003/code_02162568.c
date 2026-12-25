@@ -4,7 +4,7 @@
 #include "fixed_arctangent.h"
 #include "main/code_020208f4.h"
 #include "ov003/code_0216bda8.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "sin_cos_table.h"
 #include "main/code_020dc7dc.h"
 #include "global_camera_base_transform.h"

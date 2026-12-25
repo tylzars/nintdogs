@@ -2,7 +2,7 @@
 #include "code_02009bc0.h"
 #include "main/code_020208f4.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
 

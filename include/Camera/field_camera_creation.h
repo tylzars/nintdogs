@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_020208f4.h"
 
 extern u16 gFieldCameraDebugSlot;

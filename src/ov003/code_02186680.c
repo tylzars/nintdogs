@@ -1,7 +1,7 @@
 #include "ov003/code_02186680.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02185a20.h"

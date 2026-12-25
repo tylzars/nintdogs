@@ -1,6 +1,6 @@
-#include "code_020ba0b0.h"
+#include "Camera/camera_editor_view.h"
 #include "vector_length_and_normalize.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a7924.h"
 #include "code_020b23f4.h"
 #include "code_020bafac.h"

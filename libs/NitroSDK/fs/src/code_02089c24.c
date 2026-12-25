@@ -14,7 +14,7 @@
 #include "sound_heap_allocation_and_levels.h"
 #include "code_02094d9c.h"
 #include "main/code_020208f4.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "data_0212941c.h"
 #include "main/data_0212c9dc.h"
 #include "registers.h"

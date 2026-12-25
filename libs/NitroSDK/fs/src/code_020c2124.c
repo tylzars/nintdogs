@@ -3,7 +3,7 @@
 #include "code_020a7af4.h"
 #include "code_020b23f4.h"
 #include "code_020b9384.h"
-#include "code_020b970c.h"
+#include "Camera/camera_editor.h"
 #include "main/code_020dc7dc.h"
 #include "code_020a60fc.h"
 #include "main/code_020208f4.h"

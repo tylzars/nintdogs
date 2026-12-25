@@ -8,7 +8,7 @@
 #include "ov003/code_0216bcb0.h"
 #include "vector_add_subtract_dot.h"
 #include "global_camera_base_transform.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a7924.h"
 #include "code_02006fd8.h"
 

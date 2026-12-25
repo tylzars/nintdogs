@@ -8,10 +8,10 @@
 #include "code_020b23f4.h"
 #include "vector_distance.h"
 #include "main/code_02111ea4.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "ov005/code_02164b18.h"
 #include "main/code_020dc074.h"
-#include "code_020c2b08.h"
+#include "Camera/show_and_meet_cameras.h"
 #include "code_02080f80.h"
 
 s32 gBrushBMinHeight = 0x4cd;

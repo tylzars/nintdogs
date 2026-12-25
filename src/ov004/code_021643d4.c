@@ -2,7 +2,7 @@
 #include "ov004/dog_walk_road.h"
 #include "fixed_arctangent.h"
 #include "code_0204e4c4.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "ov004/code_0216c22c.h"
 #include "itcm/code_01ff8058.h"
 #include "code_0204c904.h"

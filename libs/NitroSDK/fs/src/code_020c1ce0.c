@@ -1,7 +1,7 @@
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "code_020b23f4.h"
 #include "code_020bafac.h"
-#include "code_020ba0b0.h"
+#include "Camera/camera_editor_view.h"
 #include "code_020c089c.h"
 
 void SetupAllDogsCamera(void *camera) {

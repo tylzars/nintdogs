@@ -4,7 +4,7 @@
 #include "main/code_020208f4.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a6ff8.h"
 #include "code_020a85bc.h"
 #include "code_020a8a94.h"

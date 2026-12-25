@@ -1,7 +1,7 @@
 #include "code_020033f8.h"
 #include "code_0200615c.h"
 #include "code_02006a20.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "fixed_divide_and_inverse.h"
 #include "geometry_init_and_lookat.h"
 #include "vector_cross_product.h"

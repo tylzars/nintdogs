@@ -1,6 +1,6 @@
 #include "ov003/code_02167154.h"
 #include "main/code_020208f4.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_02006fd8.h"
 
 void EnterDogSettleBowStand(struct DogObject *dog) {

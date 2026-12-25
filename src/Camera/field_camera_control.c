@@ -1,4 +1,4 @@
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020a7af4.h"
 #include "code_020b23f4.h"
 #include "code_020b9384.h"
@@ -7,7 +7,7 @@
 #include "code_020c2124.h"
 #include "code_020c348c.h"
 #include "main/code_020b89fc.h"
-#include "code_020c2b08.h"
+#include "Camera/show_and_meet_cameras.h"
 
 struct FieldCamera *gFieldCamera;
 

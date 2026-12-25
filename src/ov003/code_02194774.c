@@ -1,7 +1,7 @@
 #include "ov003/code_02194774.h"
 #include "ov003/code_02195e78.h"
 #include "ov003/code_0218f848.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "registers.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dc7dc.h"

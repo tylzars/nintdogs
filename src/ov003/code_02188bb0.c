@@ -4,7 +4,7 @@
 #include "ov003/code_0218a244.h"
 #include "ov003/code_0218c400.h"
 #include "registers.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "global_camera_base_transform.h"
 #include "code_02006fd8.h"
 

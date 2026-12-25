@@ -1,7 +1,7 @@
 #pragma once
 
 #include "random_number_sequence.h"
-#include "code_020b2a54.h"
+#include "Camera/camera_view_compositions.h"
 
 struct ItemObject;
 

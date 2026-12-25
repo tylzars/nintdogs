@@ -1,14 +1,14 @@
 #include "code_020bc788.h"
-#include "code_020bd278.h"
+#include "Camera/agility_follow_camera.h"
 #include "code_020033f8.h"
 #include "code_02007344.h"
 #include "main/code_020208f4.h"
 #include "fixed_divide_and_inverse.h"
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "code_020b1bec.h"
-#include "code_020ba0b0.h"
+#include "Camera/camera_editor_view.h"
 
 void UpdateAgilityCamera(struct AgilityCamera *camera, struct FieldCamera *out) {
     struct CameraView view;

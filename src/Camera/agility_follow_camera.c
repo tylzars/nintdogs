@@ -1,8 +1,8 @@
-#include "code_020bd278.h"
+#include "Camera/agility_follow_camera.h"
 #include "main/code_020208f4.h"
 #include "vector_length_and_normalize.h"
 #include "code_020b23f4.h"
-#include "code_020ba0b0.h"
+#include "Camera/camera_editor_view.h"
 #include "code_020bd3bc.h"
 
 s32 gAgilityFollowBlendBase = 0x52;

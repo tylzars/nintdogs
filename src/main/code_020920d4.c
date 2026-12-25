@@ -4,7 +4,7 @@
 #include "code_02091bb8.h"
 #include "code_020927e0.h"
 #include "code_02094d9c.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "main/code_020dc7dc.h"
 
 static inline void RequestAllDogsEvent_inline(s32 eventKind) {

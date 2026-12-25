@@ -1,10 +1,10 @@
-#include "code_020b7674.h"
+#include "Camera/camera_spline_math.h"
 #include "code_02007344.h"
 #include "code_02006a20.h"
 #include "vector_length_and_normalize.h"
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020b81d8.h"
+#include "Camera/title_and_free_camera.h"
 #include "fixed_arctangent.h"
 #include "sin_cos_table.h"
 

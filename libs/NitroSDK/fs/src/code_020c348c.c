@@ -7,7 +7,7 @@
 #include "code_020b0e44.h"
 #include "code_020b1bec.h"
 #include "code_020c27d0.h"
-#include "code_020c2b08.h"
+#include "Camera/show_and_meet_cameras.h"
 #include "code_020c4038.h"
 #include "main/code_020d8594.h"
 #include "main/code_020dc7dc.h"

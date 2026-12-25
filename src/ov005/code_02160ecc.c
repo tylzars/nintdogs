@@ -4,7 +4,7 @@
 #include "fixed_divide_and_inverse.h"
 #include "vector_add_subtract_dot.h"
 #include "code_0208cc84.h"
-#include "code_020a5ee4.h"
+#include "Camera/field_camera_creation.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_0215c670.h"
 #include "ov005/code_0215ee78.h"

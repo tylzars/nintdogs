@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020b2a54.h"
+#include "Camera/camera_view_compositions.h"
 
 struct PointChain;
 struct FieldCamera;

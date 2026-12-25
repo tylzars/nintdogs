@@ -1,8 +1,8 @@
 #include "code_02007344.h"
 #include "code_02006a20.h"
-#include "code_020a54c0.h"
-#include "code_020b6a24.h"
-#include "code_020b7674.h"
+#include "Camera/field_camera_control.h"
+#include "Camera/all_dogs_framing_view.h"
+#include "Camera/camera_spline_math.h"
 #include "fixed_divide_and_inverse.h"
 #include "sin_cos_table.h"
 

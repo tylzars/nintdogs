@@ -1,6 +1,6 @@
 #include "ov003/code_0218ac1c.h"
 #include "main/code_020208f4.h"
-#include "code_020a54c0.h"
+#include "Camera/field_camera_control.h"
 #include "ov003/code_0218b5b8.h"
 #include "registers.h"
 #include "main/code_020dc7dc.h"
