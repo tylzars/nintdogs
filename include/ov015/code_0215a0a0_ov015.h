@@ -7,15 +7,15 @@
 
 struct Unk0207d42cB;
 struct ModelObject;
-struct Unkov015_0215a51cZ;
+struct FieldViewer;
 struct Unkov015_0215ab50;
 
-struct Unkov015_0215a51cZ {
-    /* 00 */ void *mUnk_00;
-    /* 04 */ struct Unkov008_0215a444 *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
+struct FieldViewer {
+    /* 00 */ void *mView3d;
+    /* 04 */ struct Unkov008_0215a444 *mDog;
+    /* 08 */ void *mWaitAnm;
+    /* 0c */ void *mWalkAnm;
+    /* 10 */ void *mSitAnm;
 };
 
 struct Unkov015_0215ab50 {
@@ -24,24 +24,24 @@ struct Unkov015_0215ab50 {
     /* 8 */ s32 mUnk_08;
 };
 
-extern const u8 data_ov015_0215ab28[];
-extern Vec3s16 data_ov015_0215ab40;
-extern Vec3s16 data_ov015_0215ab48;
-extern s32 data_ov015_0215ab80;
-extern struct Unkov015_0215ab50 data_ov015_0215ab50;
-extern Vec3 data_ov015_0215ab68;
-extern struct Unkov008_0215a444 *data_ov015_0215ab84;
-extern void *data_ov015_0215ab88;
-extern struct Unkov015_0215a51cZ *data_ov015_0215ab8c;
-extern struct Unkov015_0215ab50 data_ov015_0215ab90;
-extern struct Unkov015_0215ab50 data_ov015_0215ab9c;
-extern struct Unkov015_0215ab50 data_ov015_0215aba8;
+extern const u8 gSkyMaterialName[];
+extern Vec3s16 gFieldViewerAxisNegY;
+extern Vec3s16 gFieldViewerAxisNegX;
+extern s32 gFieldViewerEffectId;
+extern struct Unkov015_0215ab50 gSkyAmbientColor;
+extern Vec3 gFieldViewerFollowOffset;
+extern struct Unkov008_0215a444 *gFieldViewerFollowTarget;
+extern void *gFieldViewerView3d;
+extern struct FieldViewer *gFieldViewer;
+extern struct Unkov015_0215ab50 gSkyDiffuseColor;
+extern struct Unkov015_0215ab50 gSkySpecularColor;
+extern struct Unkov015_0215ab50 gSkyEmissionColor;
 
-s32 func_ov015_0215a0a0(void);
-void func_ov015_0215a140(void);
-void func_ov015_0215a144(void);
-void func_ov015_0215a51c(void);
-void *func_ov015_0215a678(struct Unk0207d42cB **a0);
-void func_ov015_0215a8b8(struct Unkov008_0215a444 *a0);
-void func_ov015_0215aa3c(void);
-void func_ov015_0215aa40(NNSG3dRS *a0);
+s32 RunFieldViewer(void);
+void NopDrawFieldViewerWhileFading(void);
+void UpdateFieldViewer(void);
+void InitFieldViewer(void);
+void *CreateFieldViewerView3d(struct Unk0207d42cB **heap);
+void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog);
+void NopFieldViewerCallback3(void);
+void SetFieldViewerSkyColors(NNSG3dRS *renderState);

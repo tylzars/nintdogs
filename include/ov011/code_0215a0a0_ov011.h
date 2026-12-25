@@ -12,51 +12,62 @@ struct DogSoundEmitter;
 struct Unk020cf098;
 struct Unk020c7c48W;
 struct LightNode;
-struct Unkov011_0215ac2cB;
-struct Unkov011_0215b3c4B;
-struct Unkov011_0215ac2cB {
-    /* 00 */ struct ModelObject mUnk_00;
-    /* 88 */ s32 mUnk_88;
-    /* 8c */ s32 mUnk_8c;
-    /* 90 */ s32 mUnk_90;
+struct DogViewerModel;
+struct DogViewer;
+struct DogViewerModel {
+    /* 00 */ struct ModelObject mModelObject;
+    /* 88 */ s32 mTail1NodeIndex;
+    /* 8c */ s32 mTail2NodeIndex;
+    /* 90 */ s32 mTail3NodeIndex;
     /* 94 */ u16 mUnk_94;
     /* 96 */ u8 pad_96[0x2];
-    /* 98 */ s32 mUnk_98;
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ s32 mUnk_a0;
+    /* 98 */ s32 mTailEaseRate;
+    /* 9c */ s32 mTailAngleY;
+    /* a0 */ s32 mTailAngleZ;
 };
 
-struct Unkov011_0215b3c4B {
-    /* 000 */ struct View3d *mUnk_00;
-    /* 004 */ struct Unk020c7c48W *mUnk_04;
-    /* 008 */ struct Unk020cf098 mUnk_08;
-    /* 864 */ u16 mUnk_864;
-    /* 866 */ s16 mUnk_866;
-    /* 868 */ s16 mUnk_868;
-    /* 86a */ u16 mUnk_86a;
-    /* 86c */ u16 mUnk_86c;
+struct DogViewer {
+    /* 000 */ struct View3d *mView3d;
+    /* 004 */ struct Unk020c7c48W *mDogLoader;
+    /* 008 */ struct Unk020cf098 mDog;
+    /* 864 */ u16 mAnimIndex;
+    /* 866 */ s16 mSoundSlot;
+    /* 868 */ s16 mPrevSoundSlot;
+    /* 86a */ u16 mSoundSetId;
+    /* 86c */ u16 mPrevSoundSetId;
     /* 86e */ u16 mUnk_86e;
-    /* 870 */ s32 mUnk_870;
-    /* 874 */ s32 mUnk_874;
-    /* 878 */ s16 mUnk_878;
-    /* 87a */ s16 mUnk_87a;
-    /* 87c */ struct DogSoundEmitter mUnk_87c;
+// TRUE: the animation moves only while a step key is held, forward or back.
+    /* 870 */ BOOL mPaused;
+// TRUE: keys turn the camera, change the breed and toggle pause; FALSE: they edit the tail angle table.
+    /* 874 */ BOOL mViewInputEnabled;
+    /* 878 */ s16 mTailAngleRow;
+    /* 87a */ s16 mTailJointIndex;
+    /* 87c */ struct DogSoundEmitter mSound;
 };
 
-extern const u8 data_ov011_0215b328[];
-extern const u8 data_ov011_0215b338[];
-extern const u8 data_ov011_0215b348[];
-extern const u16 data_ov011_0215b358[];
-extern char data_ov011_0215b3a0[];
-extern struct Unkov011_0215b3c4B *data_ov011_0215b3c4;
+// Value of the sound slot that lets every slot follow the animation.
+#define DOG_VIEWER_ALL_SOUND_SLOTS 3
+#define DOG_VIEWER_SOUND_SLOT_COUNT 3
+#define DOG_VIEWER_TAIL_ROW_COUNT 3
+#define DOG_VIEWER_LAST_TAIL_ROW 2
+#define DOG_VIEWER_LAST_TAIL_JOINT 2
+#define DOG_VIEWER_LAST_BREED 0x15u
+#define DOG_VIEWER_ANIM_COUNT 0x267u
+#define DOG_VIEWER_LAST_ANIM 0x266
+extern const u8 gTail2NodeName[];
+extern const u8 gTail1NodeName[];
+extern const u8 gTail3NodeName[];
+extern const u16 gDogViewerToonTable[];
+extern char gKeepNsbcaPathFormat[];
+extern struct DogViewer *gDogViewer;
 
-s32 func_ov011_0215a0a0(void);
-void func_ov011_0215a168(void);
-void func_ov011_0215a184(void);
-void func_ov011_0215a76c(void);
-void *func_ov011_0215a8cc(struct Unk0207d42cB **a0);
-struct LightNode *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1);
-struct Unkov011_0215b3c4B *func_ov011_0215ab48(struct Unk0207d42cB **a0);
-void func_ov011_0215ac2c(struct Unk020c7c48W *a0, s32 a1);
-void func_ov011_0215ad64(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_ov011_0215ad74(struct NNSG3dRS *a0, MtxFx43 *a1);
+s32 RunDogViewer(void);
+void UploadDogViewerTex(void);
+void UpdateDogViewer(void);
+void InitDogViewer(void);
+void *CreateDogViewerView3d(struct Unk0207d42cB **heap);
+struct LightNode *CreateDogViewerLight(struct Unk0207d42cB **heap, s32 lightIndex);
+struct DogViewer *CreateDogViewer(struct Unk0207d42cB **heap);
+void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload);
+void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
+void RotateDogViewerTail2(struct NNSG3dRS *unused, MtxFx43 *jointMtx);

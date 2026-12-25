@@ -7,25 +7,25 @@ struct ModelObject;
 struct Unkov008_0215a444;
 
 struct Unk0207d42cB;
-struct Unkov020_0215a170Z;
+struct AccessoryViewer;
 
-struct Unkov020_0215a170Z {
-    /* 00 */ struct View3d *mUnk_00;
-    /* 04 */ struct Unkov008_0215a444 *mUnk_04;
-    /* 08 */ void *mUnk_08;
-    /* 0c */ void *mUnk_0c;
-    /* 10 */ void *mUnk_10;
+struct AccessoryViewer {
+    /* 00 */ struct View3d *mView3d;
+    /* 04 */ struct Unkov008_0215a444 *mDog;
+    /* 08 */ void *mWaitAnm;
+    /* 0c */ void *mWalkAnm;
+    /* 10 */ void *mSitAnm;
 };
 
-extern char data_ov020_0215a5e0[];
-extern struct Unkov020_0215a170Z *data_ov020_0215a600;
+extern char gAccessoryViewerWinkNsbtpName[];
+extern struct AccessoryViewer *gAccessoryViewer;
 
-s32 func_ov020_0215a0a0(void);
-void func_ov020_0215a150(void);
-void func_ov020_0215a154(void);
-void func_ov020_0215a170(void);
-struct View3d *func_ov020_0215a2bc(struct Unk0207d42cB **a0);
-void func_ov020_0215a45c(void *a0);
-struct OrbitCamera *func_ov020_0215a468(s32 *a0);
-void func_ov020_0215a4a8(struct OrbitCamera *a0);
-void func_ov020_0215a5bc(void);
+s32 RunAccessoryViewer(void);
+void NopDrawAccessoryViewerWhileFading(void);
+void UpdateAccessoryViewerWhileFading(void);
+void InitAccessoryViewer(void);
+struct View3d *CreateAccessoryViewerView3d(struct Unk0207d42cB **heap);
+void UpdateAccessoryViewerDogAnims(void *dog);
+struct OrbitCamera *CreateAccessoryViewerCamera(s32 *heap);
+void UpdateAccessoryViewerCamera(struct OrbitCamera *camera);
+void NopAccessoryViewerCallback3(void);

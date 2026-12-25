@@ -32,360 +32,363 @@
 #include "main/data_02130384.h"
 #include "main/data_0212c9dc.h"
 
-const u8 data_ov011_0215b328[16] = "tail2";
-const u8 data_ov011_0215b348[16] = "tail3";
-const u8 data_ov011_0215b338[16] = "tail1";
-const u16 data_ov011_0215b358[32] = {0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x24,  0x24,  0x24,  0x24,  0x24,
+const u8 gTail2NodeName[16] = "tail2";
+const u8 gTail3NodeName[16] = "tail3";
+const u8 gTail1NodeName[16] = "tail1";
+const u16 gDogViewerToonTable[32] = {0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x24,  0x24,  0x24,  0x24,  0x24,
                                      0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x24,  0x24,  0x24,  0x24,  0x24,
                                      0x24, 0x24, 0x24, 0x24, 0x24, 0x24, 0x444, 0x865, 0xc86, 0x10a7};
-char data_ov011_0215b3a0[32] = "/%s.nsbca";
+char gKeepNsbcaPathFormat[32] = "/%s.nsbca";
 
-void func_ov011_0215ad74(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov011_0215ad94(a0, a1, 1);
+void RotateDogViewerTail2(struct NNSG3dRS *unused, MtxFx43 *jointMtx) {
+    RotateDogViewerTailJoint(unused, jointMtx, 1);
 }
 
-void func_ov011_0215ad64(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov011_0215ad94(a0, a1, 2);
+void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx) {
+    RotateDogViewerTailJoint(unused, jointMtx, 2);
 }
 
-void func_ov011_0215ac2c(struct Unk020c7c48W *a0, s32 a1) {
-    struct Unkov011_0215ac2cB *v1;
-    struct Unk0207d42cB **v2;
+void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload) {
+    struct DogViewerModel *model;
+    struct Unk0207d42cB **heap;
 
-    if (a1 != 0) {
+    if (isUnload != 0) {
         return;
     }
-    v1 = a0->mUnk_94;
-    v2 = a0->mUnk_6c;
-    v1->mUnk_00.mModelFlags |= 4;
-    func_020ca78c(&v1->mUnk_00, 0x5294);
-    func_020ca750(&v1->mUnk_00, 0x4210);
-    func_020ca9b8(&v1->mUnk_00, v2, 1);
-    func_020ca4b0(&v1->mUnk_00.mNode, func_ov011_0215aecc);
-    v1->mUnk_88 = NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov011_0215b338);
-    v1->mUnk_8c = NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov011_0215b328);
-    v1->mUnk_90 = NNS_G3dGetResDictIdxByName(&v1->mUnk_00.mModel->mUnk_04.mResMdl->mNodeInfo, data_ov011_0215b348);
-    func_020ca7d8(&v1->mUnk_00, (s16) v1->mUnk_88, func_ov011_0215ad84);
-    func_020ca7d8(&v1->mUnk_00, (s16) v1->mUnk_8c, func_ov011_0215ad74);
-    func_020ca7d8(&v1->mUnk_00, (s16) v1->mUnk_90, func_ov011_0215ad64);
-    v1->mUnk_94 = 0;
-    v1->mUnk_98 = 0x1000;
-    v1->mUnk_9c = 0;
-    v1->mUnk_a0 = 0;
+    model = loader->mUnk_94;
+    heap = loader->mUnk_6c;
+    model->mModelObject.mModelFlags |= 4;
+    func_020ca78c(&model->mModelObject, 0x5294);
+    func_020ca750(&model->mModelObject, 0x4210);
+    func_020ca9b8(&model->mModelObject, heap, 1);
+    func_020ca4b0(&model->mModelObject.mNode, UpdateDogViewerModel);
+    model->mTail1NodeIndex =
+        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail1NodeName);
+    model->mTail2NodeIndex =
+        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail2NodeName);
+    model->mTail3NodeIndex =
+        NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail3NodeName);
+    func_020ca7d8(&model->mModelObject, (s16) model->mTail1NodeIndex, RotateDogViewerTail1);
+    func_020ca7d8(&model->mModelObject, (s16) model->mTail2NodeIndex, RotateDogViewerTail2);
+    func_020ca7d8(&model->mModelObject, (s16) model->mTail3NodeIndex, RotateDogViewerTail3);
+    model->mUnk_94 = 0;
+    model->mTailEaseRate = 0x1000;
+    model->mTailAngleY = 0;
+    model->mTailAngleZ = 0;
 }
 
-struct Unkov011_0215b3c4B *func_ov011_0215ab48(struct Unk0207d42cB **a0) {
-    struct Unkov011_0215b3c4B *v1;
-    u16 b0;
+struct DogViewer *CreateDogViewer(struct Unk0207d42cB **heap) {
+    struct DogViewer *viewer;
+    u16 zero;
 
-    v1 = func_020038a8(a0, 0x908);
-    v1->mUnk_00 = 0;
-    v1->mUnk_04 = func_020c8068(a0, 0, 0xa4, 0);
-    v1->mUnk_04->mUnk_74 = (s32(*)()) func_ov011_0215ac2c;
-    b0 = 0;
-    MIi_CpuClear16(*(u16 *) &b0, &v1->mUnk_08, 0x85c);
-    v1->mUnk_08.mUnk_00 = 0;
-    v1->mUnk_08.mUnk_08 = 0x1000;
-    v1->mUnk_08.mUnk_0c = 0x1000;
-    v1->mUnk_864 = 0;
-    v1->mUnk_866 = 3;
-    v1->mUnk_868 = v1->mUnk_866;
-    v1->mUnk_86a = 0;
-    v1->mUnk_86c = v1->mUnk_86a;
-    v1->mUnk_86e = 0;
-    v1->mUnk_870 = 0;
-    v1->mUnk_874 = 1;
-    v1->mUnk_878 = 0;
-    v1->mUnk_87a = 0;
-    func_0208a664(&v1->mUnk_87c, 0, &v1->mUnk_08);
-    func_02089640(v1->mUnk_86a);
-    return v1;
+    viewer = func_020038a8(heap, 0x908);
+    viewer->mView3d = NULL;
+    viewer->mDogLoader = func_020c8068(heap, NULL, 0xa4, 0);
+    viewer->mDogLoader->mUnk_74 = (s32(*)()) SetupDogViewerModel;
+    zero = 0;
+    MIi_CpuClear16(*(u16 *) &zero, &viewer->mDog, 0x85c);
+    viewer->mDog.mUnk_00 = 0;
+    viewer->mDog.mUnk_08 = 0x1000;
+    viewer->mDog.mUnk_0c = 0x1000;
+    viewer->mAnimIndex = 0;
+    viewer->mSoundSlot = DOG_VIEWER_ALL_SOUND_SLOTS;
+    viewer->mPrevSoundSlot = viewer->mSoundSlot;
+    viewer->mSoundSetId = 0;
+    viewer->mPrevSoundSetId = viewer->mSoundSetId;
+    viewer->mUnk_86e = 0;
+    viewer->mPaused = FALSE;
+    viewer->mViewInputEnabled = TRUE;
+    viewer->mTailAngleRow = 0;
+    viewer->mTailJointIndex = 0;
+    func_0208a664(&viewer->mSound, 0, &viewer->mDog);
+    func_02089640(viewer->mSoundSetId);
+    return viewer;
 }
 
-struct LightNode *func_ov011_0215aa9c(struct Unk0207d42cB **a0, s32 a1) {
-    struct LightNode *v1;
+struct LightNode *CreateDogViewerLight(struct Unk0207d42cB **heap, s32 lightIndex) {
+    struct LightNode *light;
 
-    v1 = func_020038a8(a0, 0x30);
-    InitLight(v1, a1);
-    if (a1 == 0) {
-        v1->mColor = 0x7fff;
-        v1->mDirX = 0;
-        v1->mDirY = -0x1000;
-        v1->mDirZ = 0;
-    } else if (a1 == 1) {
-        v1->mColor = 0x1ce7;
-        v1->mDirX = -0x1000;
-        v1->mDirY = 0;
-        v1->mDirZ = 0;
+    light = func_020038a8(heap, 0x30);
+    InitLight(light, lightIndex);
+    if (lightIndex == 0) {
+        light->mColor = 0x7fff;
+        light->mDirX = 0;
+        light->mDirY = -0x1000;
+        light->mDirZ = 0;
+    } else if (lightIndex == 1) {
+        light->mColor = 0x1ce7;
+        light->mDirX = -0x1000;
+        light->mDirY = 0;
+        light->mDirZ = 0;
     } else {
-        v1->mColor = 0x1ce7;
-        v1->mDirX = 0;
-        v1->mDirY = 0x1000;
-        v1->mDirZ = 0;
+        light->mColor = 0x1ce7;
+        light->mDirX = 0;
+        light->mDirY = 0x1000;
+        light->mDirZ = 0;
     }
-    return v1;
+    return light;
 }
 
-void *func_ov011_0215a8cc(struct Unk0207d42cB **a0) {
-    struct ModelObject *v5;
-    struct Unkov011_0215b3c4B *v8;
-    struct DogSoundEmitter *v9;
-    s32 v13;
-    struct Unk020ca3a8 *v1;
-    struct Unkov011_0215b3c4B *v6;
-    struct Unk020ca3a8 *v2;
-    struct Unkov011_0215b3c4B *v14;
-    struct GroupNode *v4;
-    void *v3;
-    s32 v10;
-    s32 v7;
-    s32 v12;
-    struct View3dParams b0;
+void *CreateDogViewerView3d(struct Unk0207d42cB **heap) {
+    struct ModelObject *shadow;
+    struct DogViewer *soundViewer;
+    struct DogSoundEmitter *sound;
+    s32 soundSlot;
+    struct Unk020ca3a8 *fieldRes;
+    struct DogViewer *viewer;
+    struct Unk020ca3a8 *shadowRes;
+    struct DogViewer *dogViewer;
+    struct GroupNode *group;
+    void *view3d;
+    s32 anim;
+    s32 slot;
+    s32 slotAnim;
+    struct View3dParams params;
 
-    InitG3dManager(a0);
-    AddModelRes(&data_ov011_0215b3c4->mUnk_04->mUnk_98);
-    v1 = func_020ca3a8(a0, LoadFieldModel(a0, 0));
-    v2 = func_020ca3a8(a0, LoadDogShadowModel(a0));
-    func_020c8000(data_ov011_0215b3c4->mUnk_04);
+    InitG3dManager(heap);
+    AddModelRes(&gDogViewer->mDogLoader->mUnk_98);
+    fieldRes = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    shadowRes = func_020ca3a8(heap, LoadDogShadowModel(heap));
+    func_020c8000(gDogViewer->mDogLoader);
     SetupModelResList();
-    InitView3dParams(&b0);
-    b0.mCameraCallback = (struct ObjectNode * (*) ()) func_ov011_0215b214;
-    b0.mLightCount = 3;
-    b0.mLightCallback = (struct ObjectNode * (*) ()) func_ov011_0215aa9c;
-    v3 = CreateView3d(a0, &b0);
-    v4 = func_020ca5d4(v3, 0);
-    func_020ca4f4(v4, func_020caa6c(a0, 0x88, v1));
-    v5 = func_020caa6c(a0, 0x88, v2);
-    v5->mScale.x = 0xaaa;
-    v5->mScale.y = 0xaaa;
-    v5->mScale.z = 0xaaa;
-    func_020ca4f4(v4, &v5->mNode);
-    func_020c8050(data_ov011_0215b3c4->mUnk_04, v3);
-    v6 = data_ov011_0215b3c4;
-    func_020c7fa4(v6->mUnk_04, v6->mUnk_08.mUnk_00, 0);
-    v8 = data_ov011_0215b3c4;
-    v9 = &v8->mUnk_87c;
-    v10 = v8->mUnk_864;
-    for (v7 = 0; v7 < 3; v7++) {
-        v12 = v10;
-        v13 = data_ov011_0215b3c4->mUnk_866;
-        if (v13 < 3 && v7 != v13) {
-            v12 = 0;
+    InitView3dParams(&params);
+    params.mCameraCallback = (struct ObjectNode * (*) ()) CreateDogViewerCamera;
+    params.mLightCount = 3;
+    params.mLightCallback = (struct ObjectNode * (*) ()) CreateDogViewerLight;
+    view3d = CreateView3d(heap, &params);
+    group = func_020ca5d4(view3d, 0);
+    func_020ca4f4(group, func_020caa6c(heap, 0x88, fieldRes));
+    shadow = func_020caa6c(heap, 0x88, shadowRes);
+    shadow->mScale.x = 0xaaa;
+    shadow->mScale.y = 0xaaa;
+    shadow->mScale.z = 0xaaa;
+    func_020ca4f4(group, &shadow->mNode);
+    func_020c8050(gDogViewer->mDogLoader, view3d);
+    viewer = gDogViewer;
+    func_020c7fa4(viewer->mDogLoader, viewer->mDog.mUnk_00, 0);
+    soundViewer = gDogViewer;
+    sound = &soundViewer->mSound;
+    anim = soundViewer->mAnimIndex;
+    for (slot = 0; slot < 3; slot++) {
+        slotAnim = anim;
+        soundSlot = gDogViewer->mSoundSlot;
+        if (soundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && slot != soundSlot) {
+            slotAnim = 0;
         }
-        func_0208aa80(v9, v7, v12, 0);
+        func_0208aa80(sound, slot, slotAnim, 0);
     }
-    func_02089e1c(&data_ov011_0215b3c4->mUnk_87c);
-    v14 = data_ov011_0215b3c4;
-    func_0208a664(&v14->mUnk_87c, 0, &v14->mUnk_08);
-    return v3;
+    func_02089e1c(&gDogViewer->mSound);
+    dogViewer = gDogViewer;
+    func_0208a664(&dogViewer->mSound, 0, &dogViewer->mDog);
+    return view3d;
 }
 
-void func_ov011_0215a76c(void) {
-    struct Unk0207d42cB **v1;
-    struct Unk0200562c *v2;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
+void InitDogViewer(void) {
+    struct Unk0207d42cB **heap;
+    struct Unk0200562c *display;
+    struct Unk020068b4Z heapParams;
+    struct Unk02005e08 displayParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov011_0215b324);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_16 = 7;
-    b20.mUnk_18 = 0x30;
-    b20.mUnk_0e = 8;
-    b20.mUnk_10 = 0x40;
-    v2 = func_0200562c(v1, &b20);
-    func_020054f8(v2, 0xfc00);
-    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    LoadDogKeepArchive(v1);
-    func_020c81b8(v1, 1);
-    data_ov011_0215b3c4 = func_ov011_0215ab48(v1);
-    func_020042d8(v2);
-    data_ov011_0215b3c4->mUnk_00 = func_ov011_0215a8cc(v1);
+    func_020066f0(3, NopDogViewerCallback3);
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 1;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_16 = 7;
+    displayParams.mUnk_18 = 0x30;
+    displayParams.mUnk_0e = 8;
+    displayParams.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &displayParams);
+    func_020054f8(display, 0xfc00);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    LoadDogKeepArchive(heap);
+    func_020c81b8(heap, 1);
+    gDogViewer = CreateDogViewer(heap);
+    func_020042d8(display);
+    gDogViewer->mView3d = CreateDogViewerView3d(heap);
     func_020058f0();
     func_02006338(0xf03, 0x1e, 2);
 }
 
-static inline void func_ov011_0215a184_inline(s32 a0) {
+static inline void SetDogViewerSoundAnim(s32 a0) {
     struct DogSoundEmitter *v1;
     s32 v2;
     s32 v3;
     s32 v4;
 
-    v2 = data_ov011_0215b3c4->mUnk_864;
-    v1 = &data_ov011_0215b3c4->mUnk_87c;
-    for (v3 = 0; v3 < 3; v3++) {
+    v2 = gDogViewer->mAnimIndex;
+    v1 = &gDogViewer->mSound;
+    for (v3 = 0; v3 < DOG_VIEWER_SOUND_SLOT_COUNT; v3++) {
         v4 = v2;
-        if (data_ov011_0215b3c4->mUnk_866 < 3 && v3 != data_ov011_0215b3c4->mUnk_866) {
+        if (gDogViewer->mSoundSlot < DOG_VIEWER_ALL_SOUND_SLOTS && v3 != gDogViewer->mSoundSlot) {
             v4 = 0;
         }
         func_0208aa80(v1, v3, v4, a0);
     }
 }
 
-void func_ov011_0215a184(void) {
-    struct Unk020c7c48W *v1;
-    u16 v2;
-    u16 v3;
-    s16 *v4;
-    const struct Unk0212c9dc *v5;
-    struct Unkov011_0215ac2cB *v6;
-    struct Unk020c95fcV *v7;
-    s32 v8;
-    const struct DogBreedInfo *v9;
-    struct Unk020c95fcV *v10;
-    s16 v11;
-    char b0[0x40];
-    s32 b1[3];
+void UpdateDogViewer(void) {
+    struct Unk020c7c48W *loader;
+    u16 prevAnim;
+    u16 breed;
+    s16 *angle;
+    const struct Unk0212c9dc *animInfo;
+    struct DogViewerModel *model;
+    struct Unk020c95fcV *modelAnim;
+    s32 i;
+    const struct DogBreedInfo *breedInfo;
+    struct Unk020c95fcV *anims;
+    s16 breedIndex;
+    char path[0x40];
+    s32 frames[3];
 
-    v1 = data_ov011_0215b3c4->mUnk_04;
-    v2 = data_ov011_0215b3c4->mUnk_864;
-    if (data_ov011_0215b3c4->mUnk_874 != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
-        if (v1->mUnk_94 != 0) {
-            func_020c7f84(v1);
+    loader = gDogViewer->mDogLoader;
+    prevAnim = gDogViewer->mAnimIndex;
+    if (gDogViewer->mViewInputEnabled != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
+        if (loader->mUnk_94 != NULL) {
+            func_020c7f84(loader);
         } else {
-            v3 = data_ov011_0215b3c4->mUnk_08.mUnk_00;
-            v9 = &data_02130384[v3];
-            if (data_ov011_0215b3c4->mUnk_08.mUnk_02 < v9->mVariantCount - 1) {
-                data_ov011_0215b3c4->mUnk_08.mUnk_02++;
+            breed = gDogViewer->mDog.mUnk_00;
+            breedInfo = &data_02130384[breed];
+            if (gDogViewer->mDog.mUnk_02 < breedInfo->mVariantCount - 1) {
+                gDogViewer->mDog.mUnk_02++;
             } else {
-                data_ov011_0215b3c4->mUnk_08.mUnk_00 = v3 + 1;
-                if (data_ov011_0215b3c4->mUnk_08.mUnk_00 > 0x15u) {
-                    data_ov011_0215b3c4->mUnk_08.mUnk_00 = 0;
+                gDogViewer->mDog.mUnk_00 = breed + 1;
+                if (gDogViewer->mDog.mUnk_00 > DOG_VIEWER_LAST_BREED) {
+                    gDogViewer->mDog.mUnk_00 = 0;
                 }
-                data_ov011_0215b3c4->mUnk_08.mUnk_02 = 0;
+                gDogViewer->mDog.mUnk_02 = 0;
             }
-            StartDogArcLoad(v1, data_ov011_0215b3c4->mUnk_08.mUnk_00, data_ov011_0215b3c4->mUnk_08.mUnk_02);
-            func_02089e1c(&data_ov011_0215b3c4->mUnk_87c);
-            func_0208a664(&data_ov011_0215b3c4->mUnk_87c, 0, &data_ov011_0215b3c4->mUnk_08);
-            func_ov011_0215a184_inline(0);
+            StartDogArcLoad(loader, gDogViewer->mDog.mUnk_00, gDogViewer->mDog.mUnk_02);
+            func_02089e1c(&gDogViewer->mSound);
+            func_0208a664(&gDogViewer->mSound, 0, &gDogViewer->mDog);
+            SetDogViewerSoundAnim(0);
         }
     }
     if ((u16) (gKeyState.mPressed & 0x2000) != 0) {
-        data_ov011_0215b3c4->mUnk_874 ^= 1;
+        gDogViewer->mViewInputEnabled ^= 1;
     }
-    if ((u16) (gKeyState.mPressed & 4) != 0 && data_ov011_0215b3c4->mUnk_874 != 0) {
-        data_ov011_0215b3c4->mUnk_870 ^= 1;
+    if ((u16) (gKeyState.mPressed & 4) != 0 && gDogViewer->mViewInputEnabled != 0) {
+        gDogViewer->mPaused ^= 1;
     }
-    if (data_ov011_0215b3c4->mUnk_86c != data_ov011_0215b3c4->mUnk_86a) {
-        func_02089640(data_ov011_0215b3c4->mUnk_86a);
-        data_ov011_0215b3c4->mUnk_86c = data_ov011_0215b3c4->mUnk_86a;
+    if (gDogViewer->mPrevSoundSetId != gDogViewer->mSoundSetId) {
+        func_02089640(gDogViewer->mSoundSetId);
+        gDogViewer->mPrevSoundSetId = gDogViewer->mSoundSetId;
     }
-    if (data_ov011_0215b3c4->mUnk_874 == 0) {
+    if (gDogViewer->mViewInputEnabled == 0) {
         if ((u16) (gKeyState.mPressed & 0x40) != 0) {
-            data_ov011_0215b3c4->mUnk_878++;
-            if (data_ov011_0215b3c4->mUnk_878 >= 3) {
-                data_ov011_0215b3c4->mUnk_878 = 0;
+            gDogViewer->mTailAngleRow++;
+            if (gDogViewer->mTailAngleRow >= DOG_VIEWER_TAIL_ROW_COUNT) {
+                gDogViewer->mTailAngleRow = 0;
             }
         }
         if ((u16) (gKeyState.mPressed & 0x80) != 0) {
-            data_ov011_0215b3c4->mUnk_878--;
-            if (data_ov011_0215b3c4->mUnk_878 < 0) {
-                data_ov011_0215b3c4->mUnk_878 = 2;
+            gDogViewer->mTailAngleRow--;
+            if (gDogViewer->mTailAngleRow < 0) {
+                gDogViewer->mTailAngleRow = DOG_VIEWER_LAST_TAIL_ROW;
             }
         }
         if ((u16) (gKeyState.mPressed & 0x10) != 0) {
-            data_ov011_0215b3c4->mUnk_87a++;
-            if (data_ov011_0215b3c4->mUnk_87a > 2) {
-                data_ov011_0215b3c4->mUnk_87a = 0;
+            gDogViewer->mTailJointIndex++;
+            if (gDogViewer->mTailJointIndex > DOG_VIEWER_LAST_TAIL_JOINT) {
+                gDogViewer->mTailJointIndex = 0;
             }
         }
         if ((u16) (gKeyState.mPressed & 0x20) != 0) {
-            data_ov011_0215b3c4->mUnk_87a--;
-            if (data_ov011_0215b3c4->mUnk_87a < 0) {
-                data_ov011_0215b3c4->mUnk_87a = 2;
+            gDogViewer->mTailJointIndex--;
+            if (gDogViewer->mTailJointIndex < 0) {
+                gDogViewer->mTailJointIndex = DOG_VIEWER_LAST_TAIL_JOINT;
             }
         }
-        v11 = (u16) data_ov011_0215b3c4->mUnk_04->mUnk_7a;
-        v4 = &data_0213aa1c[v11].mUnk_16[data_ov011_0215b3c4->mUnk_878][data_ov011_0215b3c4->mUnk_87a];
+        breedIndex = (u16) gDogViewer->mDogLoader->mUnk_7a;
+        angle = &data_0213aa1c[breedIndex].mUnk_16[gDogViewer->mTailAngleRow][gDogViewer->mTailJointIndex];
         if ((u16) (gKeyState.mRepeat & 1) != 0) {
-            (*v4)++;
+            (*angle)++;
         } else if ((u16) (gKeyState.mRepeat & 2) != 0) {
-            (*v4)--;
+            (*angle)--;
         }
         if ((u16) (gKeyState.mRepeat & 0x400) != 0) {
-            *v4 += 0x100;
+            *angle += 0x100;
         } else if ((u16) (gKeyState.mRepeat & 0x800) != 0) {
-            *v4 -= 0x100;
+            *angle -= 0x100;
         }
     }
     if ((u16) (gKeyState.mRepeat & 0x100) != 0) {
-        data_ov011_0215b3c4->mUnk_864++;
-        if (data_ov011_0215b3c4->mUnk_864 >= 0x267u) {
-            data_ov011_0215b3c4->mUnk_864 = 0;
+        gDogViewer->mAnimIndex++;
+        if (gDogViewer->mAnimIndex >= DOG_VIEWER_ANIM_COUNT) {
+            gDogViewer->mAnimIndex = 0;
         }
     }
     if ((u16) (gKeyState.mRepeat & 0x200) != 0) {
-        if (data_ov011_0215b3c4->mUnk_864 != 0) {
-            data_ov011_0215b3c4->mUnk_864--;
+        if (gDogViewer->mAnimIndex != 0) {
+            gDogViewer->mAnimIndex--;
         } else {
-            data_ov011_0215b3c4->mUnk_864 = 0x266;
+            gDogViewer->mAnimIndex = DOG_VIEWER_LAST_ANIM;
         }
     }
-    if (v1->mUnk_94 != 0 && v2 != data_ov011_0215b3c4->mUnk_864) {
-        v5 = &data_0212c9dc[data_ov011_0215b3c4->mUnk_864];
-        if (v5->mUnk_06 == 0) {
-            RequestDogAnim(data_ov011_0215b3c4->mUnk_04, 0, data_ov011_0215b3c4->mUnk_864);
+    if (loader->mUnk_94 != NULL && prevAnim != gDogViewer->mAnimIndex) {
+        animInfo = &data_0212c9dc[gDogViewer->mAnimIndex];
+        if (animInfo->mUnk_06 == 0) {
+            RequestDogAnim(gDogViewer->mDogLoader, 0, gDogViewer->mAnimIndex);
         } else {
-            v6 = data_ov011_0215b3c4->mUnk_04->mUnk_94;
-            v7 = v6->mUnk_00.mNsbcaAnims;
-            snprintf(b0, 0x40, data_ov011_0215b3a0, v5->mUnk_00);
-            func_020ca7c8(&v6->mUnk_00, FindDogKeepEntry(b0));
-            func_ov011_0215a184_inline(0);
-            v7->mUnk_14.mUnk_00 = 0;
+            model = gDogViewer->mDogLoader->mUnk_94;
+            modelAnim = model->mModelObject.mNsbcaAnims;
+            snprintf(path, 0x40, gKeepNsbcaPathFormat, animInfo->mUnk_00);
+            func_020ca7c8(&model->mModelObject, FindDogKeepEntry(path));
+            SetDogViewerSoundAnim(0);
+            modelAnim->mUnk_14.mUnk_00 = 0;
         }
     }
-    UpdateDogLoader(v1);
-    G3X_SetToonTable(data_ov011_0215b358);
-    func_020ca618(data_ov011_0215b3c4->mUnk_00);
-    if (v1->mUnk_94 != 0) {
-        v6 = v1->mUnk_94;
-        v10 = v6->mUnk_00.mNsbcaAnims;
-        for (v8 = 0; v8 < 3; v8++) {
-            b1[v8] = v10->mUnk_14.mFrameIndex;
+    UpdateDogLoader(loader);
+    G3X_SetToonTable(gDogViewerToonTable);
+    func_020ca618(gDogViewer->mView3d);
+    if (loader->mUnk_94 != NULL) {
+        model = loader->mUnk_94;
+        anims = model->mModelObject.mNsbcaAnims;
+        for (i = 0; i < DOG_VIEWER_SOUND_SLOT_COUNT; i++) {
+            frames[i] = anims->mUnk_14.mFrameIndex;
         }
-        func_0208a824(&data_ov011_0215b3c4->mUnk_87c, 0, b1, data_ov011_0215b3c4->mUnk_86e);
+        func_0208a824(&gDogViewer->mSound, NULL, frames, gDogViewer->mUnk_86e);
     }
 }
 
-void func_ov011_0215a168(void) {
-    UploadDogModelTex(data_ov011_0215b3c4->mUnk_04);
+void UploadDogViewerTex(void) {
+    UploadDogModelTex(gDogViewer->mDogLoader);
 }
 
-s32 func_ov011_0215a0a0(void) {
-    s32 v1;
+s32 RunDogViewer(void) {
+    BOOL isRunning;
 
-    v1 = 1;
-    func_ov011_0215a76c();
+    isRunning = TRUE;
+    InitDogViewer();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov011_0215a184();
+        UpdateDogViewer();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            isRunning = FALSE;
         }
         func_02003fa4();
-        UploadDogModelTex(data_ov011_0215b3c4->mUnk_04);
+        UploadDogModelTex(gDogViewer->mDogLoader);
         func_02003eec();
-    } while (v1 != 0);
+    } while (isRunning != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov011_0215a184, func_ov011_0215a168);
+    func_02003aa0(UpdateDogViewer, UploadDogViewerTex);
     ReleaseG3dManager();
     ReleaseDogKeepArchive();
     func_020c81a4();
     func_02004270();
     func_02006894();
-    *(&data_ov011_0215b3c4) = 0;
+    *(&gDogViewer) = NULL;
     func_02006338(0, 0, 0);
     return 0;
 }

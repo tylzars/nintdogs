@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_ov026_0215a0a0(void);
+s32 NopOverlayEntry26(void);

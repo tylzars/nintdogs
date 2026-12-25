@@ -32,211 +32,211 @@
 #include "main/code_020ca670.h"
 #include "sin_cos_table.h"
 
-const u8 data_ov015_0215ab28[16] = "VRsky_a";
-Vec3s16 data_ov015_0215ab48 = {-4096, 0, 0};
-Vec3s16 data_ov015_0215ab40 = {0, -4096, 0};
-struct Unkov015_0215ab50 data_ov015_0215ab50 = {0x1f, 0x1f, 0x1f};
-struct Unkov015_0215ab50 data_ov015_0215ab9c;
-struct Unkov015_0215ab50 data_ov015_0215aba8;
-struct Unkov015_0215ab50 data_ov015_0215ab90;
-struct Unkov008_0215a444 *data_ov015_0215ab84;
-void *data_ov015_0215ab88;
-s32 data_ov015_0215ab80;
-struct Unkov015_0215a51cZ *data_ov015_0215ab8c;
+const u8 gSkyMaterialName[16] = "VRsky_a";
+Vec3s16 gFieldViewerAxisNegX = {-4096, 0, 0};
+Vec3s16 gFieldViewerAxisNegY = {0, -4096, 0};
+struct Unkov015_0215ab50 gSkyAmbientColor = {0x1f, 0x1f, 0x1f};
+struct Unkov015_0215ab50 gSkySpecularColor;
+struct Unkov015_0215ab50 gSkyEmissionColor;
+struct Unkov015_0215ab50 gSkyDiffuseColor;
+struct Unkov008_0215a444 *gFieldViewerFollowTarget;
+void *gFieldViewerView3d;
+s32 gFieldViewerEffectId;
+struct FieldViewer *gFieldViewer;
 
-void func_ov015_0215aa40(NNSG3dRS *a0) {
-    NNSG3dResMdl *v1;
-    s32 v2;
-    s32 v3;
+void SetFieldViewerSkyColors(NNSG3dRS *renderState) {
+    NNSG3dResMdl *model;
+    s32 emission;
+    s32 specular;
 
-    v1 = a0->mRenderObj->mResMdl;
-    if (a0->mCurrentMat !=
-        NNS_G3dGetResDictIdxByName(&((NNSG3dResMat *) ((u8 *) v1 + v1->mOfsMat))->mDict, data_ov015_0215ab28)) {
+    model = renderState->mRenderObj->mResMdl;
+    if (renderState->mCurrentMat !=
+        NNS_G3dGetResDictIdxByName(&((NNSG3dResMat *) ((u8 *) model + model->mOfsMat))->mDict, gSkyMaterialName)) {
         return;
     }
-    v2 = (u16) (data_ov015_0215aba8.mUnk_00 | (data_ov015_0215aba8.mUnk_04 << 5) | (data_ov015_0215aba8.mUnk_08 << 0xa))
-         << 0x10;
-    v3 = data_ov015_0215ab9c.mUnk_00 | (data_ov015_0215ab9c.mUnk_04 << 5) | (data_ov015_0215ab9c.mUnk_08 << 0xa);
-    a0->mMatAnmResult->mPrmMatColor0 =
-        ((u16) (data_ov015_0215ab50.mUnk_00 | (data_ov015_0215ab50.mUnk_04 << 5) | (data_ov015_0215ab50.mUnk_08 << 0xa))
+    emission = (u16) (gSkyEmissionColor.mUnk_00 | (gSkyEmissionColor.mUnk_04 << 5) | (gSkyEmissionColor.mUnk_08 << 0xa))
+               << 0x10;
+    specular = gSkySpecularColor.mUnk_00 | (gSkySpecularColor.mUnk_04 << 5) | (gSkySpecularColor.mUnk_08 << 0xa);
+    renderState->mMatAnmResult->mPrmMatColor0 =
+        ((u16) (gSkyAmbientColor.mUnk_00 | (gSkyAmbientColor.mUnk_04 << 5) | (gSkyAmbientColor.mUnk_08 << 0xa))
          << 0x10) +
-        (u16) (data_ov015_0215ab90.mUnk_00 | (data_ov015_0215ab90.mUnk_04 << 5) | (data_ov015_0215ab90.mUnk_08 << 0xa));
-    a0->mMatAnmResult->mPrmMatColor1 = v2 + (u16) v3;
+        (u16) (gSkyDiffuseColor.mUnk_00 | (gSkyDiffuseColor.mUnk_04 << 5) | (gSkyDiffuseColor.mUnk_08 << 0xa));
+    renderState->mMatAnmResult->mPrmMatColor1 = emission + (u16) specular;
 }
 
-void func_ov015_0215aa3c(void) {}
+void NopFieldViewerCallback3(void) {}
 
-void func_ov015_0215a8b8(struct Unkov008_0215a444 *a0) {
-    Vec3 *v1;
-    Vec3 *v2;
-    struct Unkov008_0215a444 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    Vec3 *v10;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
+void UpdateFieldViewerDog(struct Unkov008_0215a444 *dog) {
+    Vec3 *shiftedPtr;
+    Vec3 *pos;
+    struct Unkov008_0215a444 *target;
+    s32 forwardZ;
+    s32 forwardY;
+    s32 upZ;
+    s32 upY;
+    s32 sideZ;
+    s32 sideY;
+    Vec3 *forwardPtr;
+    Vec3 toTarget;
+    Vec3 shifted;
+    Vec3 forward;
+    Vec3 upDir;
+    Vec3 side;
+    Vec3 facing;
 
-    if (data_ov015_0215ab84 != 0) {
-        v1 = &b12;
-        *v1 = data_ov015_0215ab68;
-        VEC_Add(&a0->mUnk_00.mPos, v1, v1);
-        VEC_Subtract(&data_ov015_0215ab84->mUnk_00.mPos, &b12, &b0);
-        v2 = &a0->mUnk_00.mPos;
-        AddScaledVec3(0x40, &b0, v2, v2);
+    if (gFieldViewerFollowTarget != NULL) {
+        shiftedPtr = &shifted;
+        *shiftedPtr = gFieldViewerFollowOffset;
+        VEC_Add(&dog->mUnk_00.mPos, shiftedPtr, shiftedPtr);
+        VEC_Subtract(&gFieldViewerFollowTarget->mUnk_00.mPos, &shifted, &toTarget);
+        pos = &dog->mUnk_00.mPos;
+        AddScaledVec3(0x40, &toTarget, pos, pos);
     }
-    v3 = data_ov015_0215ab84;
-    if (v3 != 0) {
-        v4 = a0->mUnk_00.mModelMtx.mRows[2].z;
-        v5 = a0->mUnk_00.mModelMtx.mRows[2].y;
-        b24.x = a0->mUnk_00.mModelMtx.mRows[2].x;
-        b24.y = v5;
-        b24.z = v4;
-        v6 = a0->mUnk_00.mModelMtx.mRows[1].z;
-        v7 = a0->mUnk_00.mModelMtx.mRows[1].y;
-        b36.x = a0->mUnk_00.mModelMtx.mRows[1].x;
-        b36.y = v7;
-        b36.z = v6;
-        v8 = a0->mUnk_00.mModelMtx.mRows[0].z;
-        v9 = a0->mUnk_00.mModelMtx.mRows[0].y;
-        b48.x = a0->mUnk_00.mModelMtx.mRows[0].x;
-        b48.y = v9;
-        b48.z = v8;
-        VEC_Subtract(&v3->mUnk_00.mPos, &a0->mUnk_00.mPos, &b60);
-        if (b60.x != 0 || b60.y != 0 || b60.z != 0) {
-            v10 = &b24;
-            *v10 = b60;
-            func_02006a20(v10, v10);
-            VEC_CrossProduct(&b36, &b24, &b48);
+    target = gFieldViewerFollowTarget;
+    if (target != NULL) {
+        forwardZ = dog->mUnk_00.mModelMtx.mRows[2].z;
+        forwardY = dog->mUnk_00.mModelMtx.mRows[2].y;
+        forward.x = dog->mUnk_00.mModelMtx.mRows[2].x;
+        forward.y = forwardY;
+        forward.z = forwardZ;
+        upZ = dog->mUnk_00.mModelMtx.mRows[1].z;
+        upY = dog->mUnk_00.mModelMtx.mRows[1].y;
+        upDir.x = dog->mUnk_00.mModelMtx.mRows[1].x;
+        upDir.y = upY;
+        upDir.z = upZ;
+        sideZ = dog->mUnk_00.mModelMtx.mRows[0].z;
+        sideY = dog->mUnk_00.mModelMtx.mRows[0].y;
+        side.x = dog->mUnk_00.mModelMtx.mRows[0].x;
+        side.y = sideY;
+        side.z = sideZ;
+        VEC_Subtract(&target->mUnk_00.mPos, &dog->mUnk_00.mPos, &facing);
+        if (facing.x != 0 || facing.y != 0 || facing.z != 0) {
+            forwardPtr = &forward;
+            *forwardPtr = facing;
+            func_02006a20(forwardPtr, forwardPtr);
+            VEC_CrossProduct(&upDir, &forward, &side);
         }
-        a0->mUnk_00.mModelMtx.mRows[0].x = b48.x;
-        a0->mUnk_00.mModelMtx.mRows[0].y = b48.y;
-        a0->mUnk_00.mModelMtx.mRows[0].z = b48.z;
-        a0->mUnk_00.mModelMtx.mRows[1].x = b36.x;
-        a0->mUnk_00.mModelMtx.mRows[1].y = b36.y;
-        a0->mUnk_00.mModelMtx.mRows[1].z = b36.z;
-        a0->mUnk_00.mModelMtx.mRows[2].x = b24.x;
-        a0->mUnk_00.mModelMtx.mRows[2].y = b24.y;
-        a0->mUnk_00.mModelMtx.mRows[2].z = b24.z;
+        dog->mUnk_00.mModelMtx.mRows[0].x = side.x;
+        dog->mUnk_00.mModelMtx.mRows[0].y = side.y;
+        dog->mUnk_00.mModelMtx.mRows[0].z = side.z;
+        dog->mUnk_00.mModelMtx.mRows[1].x = upDir.x;
+        dog->mUnk_00.mModelMtx.mRows[1].y = upDir.y;
+        dog->mUnk_00.mModelMtx.mRows[1].z = upDir.z;
+        dog->mUnk_00.mModelMtx.mRows[2].x = forward.x;
+        dog->mUnk_00.mModelMtx.mRows[2].y = forward.y;
+        dog->mUnk_00.mModelMtx.mRows[2].z = forward.z;
     }
-    UpdateModelAnims(a0);
+    UpdateModelAnims(dog);
 }
 
-void *func_ov015_0215a678(struct Unk0207d42cB **a0) {
-    struct Unk020ca3a8 *v1;
-    struct Unk020ca3a8 *v2;
-    void *v3;
-    struct Camera *v4;
-    Vec3 *v5;
-    struct GroupNode *v6;
-    struct ModelObject *v7;
-    struct Unkov008_0215a444 *v8;
-    s32 v9;
-    void *v10;
-    struct View3dParams b4;
+void *CreateFieldViewerView3d(struct Unk0207d42cB **heap) {
+    struct Unk020ca3a8 *fieldRes;
+    struct Unk020ca3a8 *emptyRes;
+    void *view3d;
+    struct Camera *camera;
+    Vec3 *forward;
+    struct GroupNode *group;
+    struct ModelObject *field;
+    struct Unkov008_0215a444 *dog;
+    s32 animKind;
+    void *anim;
+    struct View3dParams params;
 
-    InitG3dManager(a0);
-    v1 = func_020ca3a8(a0, LoadFieldModel(a0, 0));
-    v2 = func_020ca3a8(a0, 0);
-    data_ov015_0215ab8c->mUnk_08 = LoadDogAnm(a0, 0);
-    data_ov015_0215ab8c->mUnk_0c = LoadDogAnm(a0, 4);
-    data_ov015_0215ab8c->mUnk_10 = LoadDogAnm(a0, 0x7b);
+    InitG3dManager(heap);
+    fieldRes = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    emptyRes = func_020ca3a8(heap, NULL);
+    gFieldViewer->mWaitAnm = LoadDogAnm(heap, 0);
+    gFieldViewer->mWalkAnm = LoadDogAnm(heap, 4);
+    gFieldViewer->mSitAnm = LoadDogAnm(heap, 0x7b);
     SetupModelResList();
-    InitView3dParams(&b4);
-    b4.mLightCount = 2;
-    b4.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
-    v3 = CreateView3d(a0, &b4);
-    data_ov015_0215ab88 = v3;
-    v4 = func_020ca604(v3);
-    v4->mTarget.x = 0;
-    v4->mTarget.y = -0x400;
-    v4->mTarget.z = 0;
-    v4->mPos.x = 0;
-    v4->mPos.y = 0x3000;
-    v4->mPos.z = 0x7000;
-    VEC_Subtract(&v4->mTarget, &v4->mPos, &v4->mForward);
-    v5 = &v4->mForward;
-    func_02006a20(v5, v5);
-    v6 = func_020ca5d4(data_ov015_0215ab88, 0);
-    v7 = func_020caa6c(a0, 0x88, v1);
-    NNS_G3dRenderObjSetCallBack(&v7->mModel->mUnk_04, func_ov015_0215aa40, 0, 4, 2);
-    func_020ca4f4(v6, &v7->mNode);
-    v8 = func_020caa6c(a0, 0x8c, v2);
-    v8->mUnk_88 = 1;
-    data_ov015_0215ab8c->mUnk_04 = v8;
-    func_020ca4f4(v6, &v8->mUnk_00.mNode);
-    func_020ca750(&v8->mUnk_00, 0x2108);
-    func_020ca9b8(&v8->mUnk_00, a0, 1);
-    func_020ca970(&v8->mUnk_00, a0, 1);
-    v9 = v8->mUnk_88;
-    v10 = 0;
-    switch (v9) {
+    InitView3dParams(&params);
+    params.mLightCount = 2;
+    params.mLightCallback = (struct ObjectNode * (*) ()) func_02112180;
+    view3d = CreateView3d(heap, &params);
+    gFieldViewerView3d = view3d;
+    camera = func_020ca604(view3d);
+    camera->mTarget.x = 0;
+    camera->mTarget.y = -0x400;
+    camera->mTarget.z = 0;
+    camera->mPos.x = 0;
+    camera->mPos.y = 0x3000;
+    camera->mPos.z = 0x7000;
+    VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
+    forward = &camera->mForward;
+    func_02006a20(forward, forward);
+    group = func_020ca5d4(gFieldViewerView3d, 0);
+    field = func_020caa6c(heap, 0x88, fieldRes);
+    NNS_G3dRenderObjSetCallBack(&field->mModel->mUnk_04, SetFieldViewerSkyColors, NULL, 4, 2);
+    func_020ca4f4(group, &field->mNode);
+    dog = func_020caa6c(heap, 0x8c, emptyRes);
+    dog->mUnk_88 = 1;
+    gFieldViewer->mDog = dog;
+    func_020ca4f4(group, &dog->mUnk_00.mNode);
+    func_020ca750(&dog->mUnk_00, 0x2108);
+    func_020ca9b8(&dog->mUnk_00, heap, 1);
+    func_020ca970(&dog->mUnk_00, heap, 1);
+    animKind = dog->mUnk_88;
+    anim = NULL;
+    switch (animKind) {
         default:
-            if (v9 == 2) {
-                v10 = data_ov015_0215ab8c->mUnk_10;
+            if (animKind == 2) {
+                anim = gFieldViewer->mSitAnm;
             }
             break;
         case 0:
-            v10 = data_ov015_0215ab8c->mUnk_08;
+            anim = gFieldViewer->mWaitAnm;
             break;
         case 1:
-            v10 = data_ov015_0215ab8c->mUnk_0c;
+            anim = gFieldViewer->mWalkAnm;
             break;
     }
-    func_020ca7c8(&v8->mUnk_00, v10);
-    func_020ca4b0(&v8->mUnk_00.mNode, func_ov015_0215a8b8);
-    return data_ov015_0215ab88;
+    func_020ca7c8(&dog->mUnk_00, anim);
+    func_020ca4b0(&dog->mUnk_00.mNode, UpdateFieldViewerDog);
+    return gFieldViewerView3d;
 }
 
-void func_ov015_0215a51c(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    struct Unkov015_0215a51cZ *v3;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
+void InitFieldViewer(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    struct FieldViewer *viewer;
+    struct Unk020068b4Z heapParams;
+    struct Unk02005e08 displayParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    heapParams.mUnk_00 = 0xff;
+    heapParams.mUnk_02 = 0;
+    func_020068b4(heap, &heapParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov015_0215aa3c);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0e = 8;
-    b20.mUnk_16 = 7;
-    b20.mUnk_18 = 0x10;
-    b20.mUnk_10 = 0x40;
-    v2 = func_0200562c(v1, &b20);
-    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    v3 = func_020038a8(v1, 0x14);
-    v3->mUnk_00 = 0;
-    v3->mUnk_04 = 0;
-    v3->mUnk_08 = 0;
-    v3->mUnk_0c = 0;
-    v3->mUnk_10 = 0;
-    data_ov015_0215ab8c = v3;
-    func_020042d8(v2);
-    data_ov015_0215ab8c->mUnk_00 = func_ov015_0215a678(v1);
-    func_02111fc4(v1);
+    func_020066f0(3, NopFieldViewerCallback3);
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 1;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_0e = 8;
+    displayParams.mUnk_16 = 7;
+    displayParams.mUnk_18 = 0x10;
+    displayParams.mUnk_10 = 0x40;
+    display = func_0200562c(heap, &displayParams);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    viewer = func_020038a8(heap, 0x14);
+    viewer->mView3d = NULL;
+    viewer->mDog = NULL;
+    viewer->mWaitAnm = NULL;
+    viewer->mWalkAnm = NULL;
+    viewer->mSitAnm = NULL;
+    gFieldViewer = viewer;
+    func_020042d8(display);
+    gFieldViewer->mView3d = CreateFieldViewerView3d(heap);
+    func_02111fc4(heap);
     func_02111ea4(0);
     func_020058f0();
 }
 
-static inline void func_ov015_0215a144_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
+static inline void AddFieldViewerCameraMove(Vec3 *a0, s32 a1, s32 a2, s32 a3) {
     s32 v1 = a0->x + a1;
     s32 v2 = a0->z + a3;
     s32 v3 = a0->y + a2;
@@ -246,135 +246,137 @@ static inline void func_ov015_0215a144_inline(Vec3 *a0, s32 a1, s32 a2, s32 a3) 
     a0->z = v2;
 }
 
-void func_ov015_0215a144(void) {
-    struct Camera *v1;
-    struct Camera *v8;
-    struct Camera *v9;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Unk0215a070 *v6;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    struct Unk02081174 *v7;
-    Vec3s16 b6;
-    Vec3s16 b7;
-    MtxFx43 b5;
-    MtxFx43 b3;
-    MtxFx43 b4;
-    Vec3 b0;
+void UpdateFieldViewer(void) {
+    struct Camera *camera;
+    struct Camera *viewCamera;
+    struct Camera *moveCamera;
+    s32 yaw;
+    s32 pitch;
+    s32 lift;
+    s32 dolly;
+    struct Unk0215a070 *effects;
+    s32 moveZ;
+    s32 moveY;
+    s32 moveX;
+    struct Unk02081174 *emitter;
+    Vec3s16 negYDir;
+    Vec3s16 negXDir;
+    MtxFx43 lookAt;
+    MtxFx43 pitchMtx;
+    MtxFx43 yawMtx;
+    Vec3 fromTarget;
 
-    func_020ca618(data_ov015_0215ab8c->mUnk_00);
-    v8 = func_020ca604(data_ov015_0215ab88);
-    G3i_LookAt_(&v8->mPos, &v8->mUp, &v8->mTarget, 1, &b5);
-    func_02111f1c(&b5);
-    v1 = func_020ca604(data_ov015_0215ab88);
+    func_020ca618(gFieldViewer->mView3d);
+    viewCamera = func_020ca604(gFieldViewerView3d);
+    G3i_LookAt_(&viewCamera->mPos, &viewCamera->mUp, &viewCamera->mTarget, 1, &lookAt);
+    func_02111f1c(&lookAt);
+    camera = func_020ca604(gFieldViewerView3d);
     {
-        Vec3 b1 = {0, 0x1000, 0};
+        Vec3 yAxis = {0, 0x1000, 0};
 
-        v3 = 0;
-        v2 = 0;
+        pitch = 0;
+        yaw = 0;
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            v2 = -0x100;
+            yaw = -0x100;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            v2 = 0x100;
+            yaw = 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x40) != 0) {
-            v3 = 0x100;
+            pitch = 0x100;
         }
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
-            v3 = -0x100;
+            pitch = -0x100;
         }
-        MTX_RotAxis43(&b3, &v1->mSide, FX_SinCosTable_[(u16) v3 >> 4 << 1], FX_SinCosTable_[((u16) v3 >> 4 << 1) + 1]);
-        MTX_RotAxis43(&b4, &b1, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
+        MTX_RotAxis43(&pitchMtx, &camera->mSide, FX_SinCosTable_[(u16) pitch >> 4 << 1],
+                      FX_SinCosTable_[((u16) pitch >> 4 << 1) + 1]);
+        MTX_RotAxis43(&yawMtx, &yAxis, FX_SinCosTable_[(u16) yaw >> 4 << 1],
+                      FX_SinCosTable_[((u16) yaw >> 4 << 1) + 1]);
     }
-    TransformPoint(&v1->mSide, &b4, &v1->mSide);
-    TransformPoint(&v1->mUp, &b3, &v1->mUp);
-    VEC_Normalize(&v1->mSide, &v1->mSide);
-    VEC_Normalize(&v1->mUp, &v1->mUp);
-    VEC_CrossProduct(&v1->mSide, &v1->mUp, &v1->mForward);
-    VEC_CrossProduct(&v1->mForward, &v1->mSide, &v1->mUp);
-    VEC_Subtract(&v1->mPos, &v1->mTarget, &b0);
-    AddScaledVec3(-VEC_Mag(&b0), &v1->mForward, &v1->mTarget, &v1->mPos);
-    v9 = func_020ca604(data_ov015_0215ab88);
-    v4 = 0;
+    TransformPoint(&camera->mSide, &yawMtx, &camera->mSide);
+    TransformPoint(&camera->mUp, &pitchMtx, &camera->mUp);
+    VEC_Normalize(&camera->mSide, &camera->mSide);
+    VEC_Normalize(&camera->mUp, &camera->mUp);
+    VEC_CrossProduct(&camera->mSide, &camera->mUp, &camera->mForward);
+    VEC_CrossProduct(&camera->mForward, &camera->mSide, &camera->mUp);
+    VEC_Subtract(&camera->mPos, &camera->mTarget, &fromTarget);
+    AddScaledVec3(-VEC_Mag(&fromTarget), &camera->mForward, &camera->mTarget, &camera->mPos);
+    moveCamera = func_020ca604(gFieldViewerView3d);
+    lift = 0;
     if ((u16) (gKeyState.mDown & 2) != 0) {
-        v4 = -0x333;
+        lift = -0x333;
     }
     if ((u16) (gKeyState.mDown & 0x400) != 0) {
-        v4 = 0x333;
+        lift = 0x333;
     }
-    v9->mPos.y += v4;
-    v9->mTarget.y += v4;
-    v9 = func_020ca604(data_ov015_0215ab88);
-    v5 = 0;
+    moveCamera->mPos.y += lift;
+    moveCamera->mTarget.y += lift;
+    moveCamera = func_020ca604(gFieldViewerView3d);
+    dolly = 0;
     if ((u16) (gKeyState.mDown & 0x200) != 0) {
-        v5 = -0x333;
+        dolly = -0x333;
     }
     if ((u16) (gKeyState.mDown & 0x100) != 0) {
-        v5 = 0x333;
+        dolly = 0x333;
     }
-    v10 = MUL_FIXED12_ROUNDED(v5, v9->mForward.z);
-    v11 = MUL_FIXED12_ROUNDED(v5, v9->mForward.y);
-    v12 = MUL_FIXED12_ROUNDED(v5, v9->mForward.x);
-    func_ov015_0215a144_inline(&v9->mPos, v12, v11, v10);
-    v6 = 0;
+    moveZ = MUL_FIXED12_ROUNDED(dolly, moveCamera->mForward.z);
+    moveY = MUL_FIXED12_ROUNDED(dolly, moveCamera->mForward.y);
+    moveX = MUL_FIXED12_ROUNDED(dolly, moveCamera->mForward.x);
+    AddFieldViewerCameraMove(&moveCamera->mPos, moveX, moveY, moveZ);
+    effects = NULL;
     if ((u16) (gKeyState.mPressed & 1) != 0) {
-        Vec3 b2;
-        Vec3 *v13;
+        Vec3 origin;
+        Vec3 *originPtr;
 
-        if (data_0215a070 != 0) {
-            v6 = data_0215a070->mUnk_00;
+        if (data_0215a070 != NULL) {
+            effects = data_0215a070->mUnk_00;
         }
-        v13 = (Vec3 *) &b2.x;
-        v13->x = 0;
-        v13->y = 0;
-        v13->z = 0;
-        func_02081130(v6);
-        v7 = SPLManager_CreateEmitter(v6, data_ov015_0215ab80, &b2);
-        if (v7 != 0) {
-            func_02081118(v6, v7);
+        originPtr = (Vec3 *) &origin.x;
+        originPtr->x = 0;
+        originPtr->y = 0;
+        originPtr->z = 0;
+        func_02081130(effects);
+        emitter = SPLManager_CreateEmitter(effects, gFieldViewerEffectId, &origin);
+        if (emitter != NULL) {
+            func_02081118(effects, emitter);
         }
     }
     func_02111f58();
-    func_020ca5ec(data_ov015_0215ab88, 0);
-    func_020ca5ec(data_ov015_0215ab88, 1);
-    if (data_ov015_0215ab40.x != 0 || data_ov015_0215ab40.y != 0 || data_ov015_0215ab40.z != 0) {
-        VEC_Fx16Normalize(&data_ov015_0215ab40, &b6);
+    func_020ca5ec(gFieldViewerView3d, 0);
+    func_020ca5ec(gFieldViewerView3d, 1);
+    if (gFieldViewerAxisNegY.x != 0 || gFieldViewerAxisNegY.y != 0 || gFieldViewerAxisNegY.z != 0) {
+        VEC_Fx16Normalize(&gFieldViewerAxisNegY, &negYDir);
     }
-    if (data_ov015_0215ab48.x != 0 || data_ov015_0215ab48.y != 0 || data_ov015_0215ab48.z != 0) {
-        VEC_Fx16Normalize(&data_ov015_0215ab48, &b7);
+    if (gFieldViewerAxisNegX.x != 0 || gFieldViewerAxisNegX.y != 0 || gFieldViewerAxisNegX.z != 0) {
+        VEC_Fx16Normalize(&gFieldViewerAxisNegX, &negXDir);
     }
 }
 
-Vec3 data_ov015_0215ab68 = {0, 0, 0x4000};
+Vec3 gFieldViewerFollowOffset = {0, 0, 0x4000};
 
-void func_ov015_0215a140(void) {}
+void NopDrawFieldViewerWhileFading(void) {}
 
-s32 func_ov015_0215a0a0(void) {
-    s32 v1;
+s32 RunFieldViewer(void) {
+    BOOL isRunning;
 
-    v1 = 1;
-    func_ov015_0215a51c();
+    isRunning = TRUE;
+    InitFieldViewer();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_ov015_0215a144();
+        UpdateFieldViewer();
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            isRunning = FALSE;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (isRunning != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov015_0215a144, func_ov015_0215a140);
+    func_02003aa0(UpdateFieldViewer, NopDrawFieldViewerWhileFading);
     ReleaseG3dManager();
     func_02004270();
     func_02006894();
-    *(&data_ov015_0215ab8c) = 0;
+    *(&gFieldViewer) = NULL;
     func_02111f90();
     return 0;
 }

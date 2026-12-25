@@ -1,4 +1,4 @@
-func_ov019_0215a0a0 kind:function(arm,size=0x9b4) addr:0x0215a0a0
+UpdateTestRoomControl kind:function(arm,size=0x9b4) addr:0x0215a0a0
 func_ov019_0215aa54 kind:function(arm,size=0x74) addr:0x0215aa54
 func_ov019_0215aac8 kind:function(arm,size=0x60) addr:0x0215aac8
 func_ov019_0215ab28 kind:function(arm,size=0x18) addr:0x0215ab28

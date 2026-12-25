@@ -22,167 +22,168 @@
 #include "ov011/code_0215a0a0_ov011.h"
 #include "sin_cos_table.h"
 
-struct Unkov011_0215b3c4B *data_ov011_0215b3c4;
+struct DogViewer *gDogViewer;
 
-void func_ov011_0215b324(void) {}
+void NopDogViewerCallback3(void) {}
 
-void func_ov011_0215b254(struct OrbitCamera *a0) {
-    if (data_ov011_0215b3c4->mUnk_874 != 0) {
-        if ((u16) (gKeyState.mDown & 0x40) != 0 && (a0->mPitch = a0->mPitch + 0x100) == 0x4000) {
-            a0->mPitch = 0x3f00;
+void UpdateDogViewerCamera(struct OrbitCamera *camera) {
+    if (gDogViewer->mViewInputEnabled != 0) {
+        if ((u16) (gKeyState.mDown & 0x40) != 0 && (camera->mPitch = camera->mPitch + 0x100) == 0x4000) {
+            camera->mPitch = 0x3f00;
         }
-        if ((u16) (gKeyState.mDown & 0x80) != 0 && (a0->mPitch = a0->mPitch - 0x100) == 0xc000) {
-            a0->mPitch = 0xc100;
+        if ((u16) (gKeyState.mDown & 0x80) != 0 && (camera->mPitch = camera->mPitch - 0x100) == 0xc000) {
+            camera->mPitch = 0xc100;
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            a0->mYaw -= 0x200;
+            camera->mYaw -= 0x200;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            a0->mYaw += 0x200;
+            camera->mYaw += 0x200;
         }
     }
-    UpdateOrbitCamera(a0);
+    UpdateOrbitCamera(camera);
 }
 
-struct OrbitCamera *func_ov011_0215b214(s32 *a0) {
-    struct OrbitCamera *v1;
+struct OrbitCamera *CreateDogViewerCamera(s32 *heap) {
+    struct OrbitCamera *camera;
 
-    v1 = CreateOrbitCamera(a0);
-    v1->mCamera.mTarget.x = 0;
-    v1->mCamera.mTarget.y = 0x2000;
-    v1->mCamera.mTarget.z = 0;
-    func_020ca4b0(&v1->mCamera.mNode, func_ov011_0215b254);
-    v1->mDistance = 0x6000;
-    return v1;
+    camera = CreateOrbitCamera(heap);
+    camera->mCamera.mTarget.x = 0;
+    camera->mCamera.mTarget.y = 0x2000;
+    camera->mCamera.mTarget.z = 0;
+    func_020ca4b0(&camera->mCamera.mNode, UpdateDogViewerCamera);
+    camera->mDistance = 0x6000;
+    return camera;
 }
 
-static inline void func_ov011_0215aecc_inline(s32 a0) {
-    struct Unkov011_0215b3c4B *v1;
+static inline void SetDogViewerModelSoundAnim(s32 a0) {
+    struct DogViewer *v1;
     struct DogSoundEmitter *v3;
     s32 v2;
     s32 v4;
     s32 v5;
     s32 v6;
 
-    v1 = data_ov011_0215b3c4;
+    v1 = gDogViewer;
     v4 = 0;
-    v2 = v1->mUnk_864;
-    v3 = &v1->mUnk_87c;
+    v2 = v1->mAnimIndex;
+    v3 = &v1->mSound;
     do {
         v5 = v2;
-        v6 = data_ov011_0215b3c4->mUnk_866;
-        if (v6 < 3 && v4 != v6) {
+        v6 = gDogViewer->mSoundSlot;
+        if (v6 < DOG_VIEWER_ALL_SOUND_SLOTS && v4 != v6) {
             v5 = 0;
         }
         func_0208aa80(v3, v4, v5, a0);
         v4++;
-    } while (v4 < 3);
+    } while (v4 < DOG_VIEWER_SOUND_SLOT_COUNT);
 }
 
-void func_ov011_0215aecc(struct Unkov011_0215ac2cB *a0) {
-    struct Unk020c95fcV *v1;
-    struct Unkov011_0215b3c4B *v2;
-    s32 v3;
-    s32 v4;
-    struct AnimFrameState *v5;
-    s32 v6;
-    s32 v21;
+void UpdateDogViewerModel(struct DogViewerModel *model) {
+    struct Unk020c95fcV *anim;
+    struct DogViewer *viewer;
+    s32 soundSlot;
+    s32 prevSoundSlot;
+    struct AnimFrameState *playback;
+    s32 frameStep;
+    s32 repeatKeys;
     s32 v34;
-    s32 v35;
-    s32 v36;
-    s32 v37;
-    s32 v38;
-    s32 v39;
-    s32 v40;
+    s32 angleY;
+    s32 deltaY;
+    s32 rateY;
+    s32 angleZ;
+    s32 deltaZ;
+    s32 rateZ;
 
-    v1 = a0->mUnk_00.mNsbcaAnims;
-    v2 = data_ov011_0215b3c4;
-    v3 = v2->mUnk_866;
-    v4 = v2->mUnk_868;
-    v5 = &v1->mUnk_14;
-    v6 = 0x1000;
-    if (v4 != v3) {
-        v2->mUnk_868 = v3;
-        func_ov011_0215aecc_inline(0);
+    anim = model->mModelObject.mNsbcaAnims;
+    viewer = gDogViewer;
+    soundSlot = viewer->mSoundSlot;
+    prevSoundSlot = viewer->mPrevSoundSlot;
+    playback = &anim->mUnk_14;
+    frameStep = 0x1000;
+    if (prevSoundSlot != soundSlot) {
+        viewer->mPrevSoundSlot = soundSlot;
+        SetDogViewerModelSoundAnim(0);
     }
-    if (IsNextDogAnmLoaded(data_ov011_0215b3c4->mUnk_04, 0) != 0) {
-        func_020ca7c8(&a0->mUnk_00, GetNextDogAnm(data_ov011_0215b3c4->mUnk_04, 0));
-        func_ov011_0215aecc_inline(0);
-        v1->mUnk_14.mUnk_00 = 0;
-        ReleaseDogAnimBuffer(data_ov011_0215b3c4->mUnk_04, 0);
-        SwapDogAnimBuffer(data_ov011_0215b3c4->mUnk_04, 0);
+    if (IsNextDogAnmLoaded(gDogViewer->mDogLoader, 0) != 0) {
+        func_020ca7c8(&model->mModelObject, GetNextDogAnm(gDogViewer->mDogLoader, 0));
+        SetDogViewerModelSoundAnim(0);
+        anim->mUnk_14.mUnk_00 = 0;
+        ReleaseDogAnimBuffer(gDogViewer->mDogLoader, 0);
+        SwapDogAnimBuffer(gDogViewer->mDogLoader, 0);
     }
-    if (data_ov011_0215b3c4->mUnk_870 != 0) {
-        v21 = gKeyState.mRepeat;
-        v6 = 0;
-        if ((u16) (v21 & 0x400) != 0) {
-            v6 = 0x1000;
+    if (gDogViewer->mPaused != 0) {
+        repeatKeys = gKeyState.mRepeat;
+        frameStep = 0;
+        if ((u16) (repeatKeys & 0x400) != 0) {
+            frameStep = 0x1000;
         }
-        if ((u16) (v21 & 0x800) != 0) {
-            v6 = -0x1000;
+        if ((u16) (repeatKeys & 0x800) != 0) {
+            frameStep = -0x1000;
         }
         if ((u16) (gKeyState.mPressed & 0x400) != 0) {
-            func_ov011_0215aecc_inline(0);
+            SetDogViewerModelSoundAnim(0);
         }
         if ((u16) (gKeyState.mPressed & 0x800) != 0) {
-            func_ov011_0215aecc_inline(1);
+            SetDogViewerModelSoundAnim(1);
         }
     }
-    v5->mUnk_08 = v6;
-    v35 = a0->mUnk_9c;
-    v36 = -v35;
-    v37 = a0->mUnk_98;
-    a0->mUnk_9c = v35 + MUL_FIXED12_ROUNDED(v36, v37);
-    v38 = a0->mUnk_a0;
-    v39 = -v38;
-    v40 = a0->mUnk_98;
-    a0->mUnk_a0 = v38 + MUL_FIXED12_ROUNDED(v39, v40);
-    a0->mUnk_94++;
-    a0->mUnk_00.mPos.y = -data_ov011_0215b3c0;
-    UpdateModelAnims(a0);
+    playback->mUnk_08 = frameStep;
+    angleY = model->mTailAngleY;
+    deltaY = -angleY;
+    rateY = model->mTailEaseRate;
+    model->mTailAngleY = angleY + MUL_FIXED12_ROUNDED(deltaY, rateY);
+    angleZ = model->mTailAngleZ;
+    deltaZ = -angleZ;
+    rateZ = model->mTailEaseRate;
+    model->mTailAngleZ = angleZ + MUL_FIXED12_ROUNDED(deltaZ, rateZ);
+    model->mUnk_94++;
+    model->mModelObject.mPos.y = -gDogViewerModelOffsetY;
+    UpdateModelAnims(model);
 }
 
-void func_ov011_0215ad94(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
-    s32 v10;
-    void *v5;
-    u16 v11;
-    s32 v4;
-    s32 v3;
-    s32 v1;
-    struct Unkov011_0215b3c4B *v2;
-    const s16 *v12;
-    const s16 *v13;
-    Vec3 b0;
-    Vec3 b12;
-    MtxFx43 b24;
-    MtxFx43 b72;
+void RotateDogViewerTailJoint(struct NNSG3dRS *unused, MtxFx43 *jointMtx, s32 joint) {
+    s32 turnY;
+    void *ptr;
+    u16 turnZ;
+    s32 posX;
+    s32 posY;
+    s32 posZ;
+    struct DogViewer *viewer;
+    const s16 *sinCosY;
+    const s16 *sinCosZ;
+    Vec3 axisY;
+    Vec3 axisZ;
+    MtxFx43 rotY;
+    MtxFx43 rotZ;
 
-    v1 = a1->mRows[3].z;
-    v2 = data_ov011_0215b3c4;
-    v3 = a1->mRows[3].y;
-    v4 = a1->mRows[3].x;
-    v5 = data_027c0b64;
-    SetVec3_inline(&b0, a1->mRows[1].x, a1->mRows[1].y, a1->mRows[1].z);
-    SetVec3_inline(&b12, a1->mRows[2].x, a1->mRows[2].y, a1->mRows[2].z);
-    v10 = (u16) ((struct Unk02027418 *) v5)->mUnk_9c;
-    v11 = ((struct Unk02027418 *) v5)->mUnk_a0 + func_02044788((s16) v2->mUnk_04->mUnk_7a, v2->mUnk_878, a2);
-    if (a2 == 0) {
-        v10 = (u32) (v10 << 0x10 >> 1) >> 0x10;
+    posZ = jointMtx->mRows[3].z;
+    viewer = gDogViewer;
+    posY = jointMtx->mRows[3].y;
+    posX = jointMtx->mRows[3].x;
+    ptr = data_027c0b64;
+    SetVec3_inline(&axisY, jointMtx->mRows[1].x, jointMtx->mRows[1].y, jointMtx->mRows[1].z);
+    SetVec3_inline(&axisZ, jointMtx->mRows[2].x, jointMtx->mRows[2].y, jointMtx->mRows[2].z);
+    turnY = (u16) ((struct Unk02027418 *) ptr)->mUnk_9c;
+    turnZ = ((struct Unk02027418 *) ptr)->mUnk_a0 +
+            func_02044788((s16) viewer->mDogLoader->mUnk_7a, viewer->mTailAngleRow, joint);
+    if (joint == 0) {
+        turnY = (u32) (turnY << 0x10 >> 1) >> 0x10;
     }
-    v12 = FX_SinCosTable_;
-    MTX_RotAxis43(&b24, &b0, v12[v10 >> 4 << 1], v12[(v10 >> 4 << 1) + 1]);
-    v13 = FX_SinCosTable_;
-    MTX_RotAxis43(&b72, &b12, v13[v11 >> 4 << 1], v13[(v11 >> 4 << 1) + 1]);
-    v5 = a1;
-    MTX_Concat43(v5, &b72, v5);
-    MTX_Concat43(v5, &b24, v5);
-    a1->mRows[3].x = v4;
-    a1->mRows[3].y = v3;
-    a1->mRows[3].z = v1;
+    sinCosY = FX_SinCosTable_;
+    MTX_RotAxis43(&rotY, &axisY, sinCosY[turnY >> 4 << 1], sinCosY[(turnY >> 4 << 1) + 1]);
+    sinCosZ = FX_SinCosTable_;
+    MTX_RotAxis43(&rotZ, &axisZ, sinCosZ[turnZ >> 4 << 1], sinCosZ[(turnZ >> 4 << 1) + 1]);
+    ptr = jointMtx;
+    MTX_Concat43(ptr, &rotZ, ptr);
+    MTX_Concat43(ptr, &rotY, ptr);
+    jointMtx->mRows[3].x = posX;
+    jointMtx->mRows[3].y = posY;
+    jointMtx->mRows[3].z = posZ;
 }
 
-void func_ov011_0215ad84(struct NNSG3dRS *a0, MtxFx43 *a1) {
-    func_ov011_0215ad94(a0, a1, 0);
+void RotateDogViewerTail1(struct NNSG3dRS *unused, MtxFx43 *jointMtx) {
+    RotateDogViewerTailJoint(unused, jointMtx, 0);
 }
 
-s32 data_ov011_0215b3c0;
+s32 gDogViewerModelOffsetY;

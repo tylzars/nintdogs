@@ -23,364 +23,366 @@
 #include "ov019/code_0215aa54.h"
 #include "sin_cos_table.h"
 
-void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
-    struct Camera *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct TouchState *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    Vec3 *v20;
-    Vec3 *v21;
-    s32 v22;
-    s32 v23;
-    s16 v24;
-    struct Unkov019_0215b1dc *v25;
-    s32 v26;
-    struct Unkov019_0215b1dc *v27;
-    s32 v28;
-    s32 v29;
-    Vec3 *v30;
-    Vec3 *v31;
-    Vec3 *v32;
-    Vec3 *v33;
-    struct Unkov019_0215b1dc *v34;
-    s16 v35;
-    struct Unkov019_0215b1dc *v37;
-    s32 v38;
-    s32 v39;
-    struct Unkov019_0215b1dc *v40;
-    s32 v41;
-    s32 v42;
-    s32 v43;
-    u32 v44;
-    u32 v45;
-    s32 v46;
-    const s16 *v47;
-    s32 v48;
-    const s16 *v49;
-    s32 v50;
-    const s16 *v51;
-    s32 v52;
-    MtxFx43 *v53;
-    MtxFx43 *v54;
-    MtxFx43 *v55;
-    MtxFx43 *v56;
-    MtxFx43 *v57;
-    s32 v58;
-    s32 v59;
-    Vec3 *v60;
-    Vec3 *v61;
-    struct Unkov019_0215b1dc *v62;
-    struct Unkov019_0215b1dc *v63;
-    Vec3 b4;
-    Vec3 b16;
-    Vec3 b28;
-    Vec3 b40;
-    Vec3 b52;
-    Vec3 b64;
-    Vec3 b76;
-    MtxFx43 b88;
-    MtxFx43 b136;
-    MtxFx43 b184;
-    MtxFx43 b232;
-    Vec3 b280;
-    Vec3 b292;
-    Vec3 b304;
+void UpdateTestRoomControl(struct TestRoomControl *control) {
+    struct Camera *camera;
+    s32 fovSin;
+    s32 fovCos;
+    BOOL isDown;
+    BOOL isPressed;
+    BOOL isReleased;
+    struct TouchState *touch;
+    s32 screenX;
+    s32 screenY;
+    s32 upZ;
+    s32 upY;
+    s32 rightZ;
+    s32 rightY;
+    s32 backZ;
+    s32 backY;
+    s32 depth;
+    s32 tanFov;
+    s32 halfHeight;
+    s32 pixelSize;
+    Vec3 *touchPosUp;
+    Vec3 *touchPosBack;
+    BOOL isKeyPressed;
+    s32 prevKind;
+    s16 i;
+    struct TestItem *item;
+    s32 itemKind;
+    struct TestItem *ball;
+    s32 touchX;
+    s32 push;
+    Vec3 *camPos;
+    Vec3 *flatPtr;
+    Vec3 *forwardPtr;
+    Vec3 *sidePtr;
+    struct TestItem *rope;
+    s16 index;
+    struct TestItem *domino;
+    s32 mode;
+    s32 pickedMode;
+    struct TestItem *droppedDomino;
+    s32 isTouchPressed;
+    s32 modeNow;
+    s32 heldKeys;
+    u32 angleX;
+    u32 angleXNow;
+    s32 turnKeys;
+    const s16 *sinCosX;
+    s32 indexX;
+    const s16 *sinCosY;
+    s32 indexY;
+    const s16 *sinCosZ;
+    s32 indexZ;
+    MtxFx43 *orbitMtx;
+    MtxFx43 *orbitMtxY;
+    MtxFx43 *orbitMtxX;
+    MtxFx43 *orbitMtxZ;
+    MtxFx43 *orbitMtxEnd;
+    s32 posZ;
+    s32 posY;
+    Vec3 *forwardNorm;
+    Vec3 *sideNorm;
+    struct TestItem *stick;
+    struct TestItem *assemblyBase;
+    Vec3 rightDir;
+    Vec3 upDir;
+    Vec3 backDir;
+    Vec3 toTarget;
+    Vec3 flatForward;
+    Vec3 flatSide;
+    Vec3 worldUp;
+    MtxFx43 mtx;
+    MtxFx43 rotXMtx;
+    MtxFx43 rotYMtx;
+    MtxFx43 rotZMtx;
+    Vec3 yAxis;
+    Vec3 origin;
+    Vec3 planeNormal;
 
-    if (!a0) {
+    if (!control) {
         return;
     }
-    v1 = func_020ca604(data_02159e2c);
-    v2 = 0;
-    v3 = 0x1000;
-    if (v1) {
-        a0->mUnk_68 = v1->mPos;
-        a0->mUnk_74 = v1->mTarget;
-        a0->mUnk_80 = v1->mForward;
-        a0->mUnk_8c = NNS_G3dGlb.mCameraMtx;
-        v2 = v1->mFovSin;
-        v3 = v1->mFovCos;
+    camera = func_020ca604(data_02159e2c);
+    fovSin = 0;
+    fovCos = 0x1000;
+    if (camera) {
+        control->mCameraPos = camera->mPos;
+        control->mCameraTarget = camera->mTarget;
+        control->mCameraForward = camera->mForward;
+        control->mCameraMtx = NNS_G3dGlb.mCameraMtx;
+        fovSin = camera->mFovSin;
+        fovCos = camera->mFovCos;
     }
-    a0->mUnk_20 = func_020a5d54();
-    v4 = (gTouchState.mFlags & 1) != 0;
-    a0->mUnk_2c = v4;
-    v5 = (gTouchState.mFlags & 2) != 0;
-    a0->mUnk_30 = v5;
-    v6 = (gTouchState.mFlags & 4) != 0;
-    a0->mUnk_34 = v6;
-    if (a0->mUnk_2c != 0) {
-        v7 = &gTouchState;
-        v8 = v7->mX - 0x7f;
-        v9 = 0x5f - v7->mY;
-        if (v8 <= 0x80 && v8 >= -0x7f && v9 <= 0x5f && v9 >= -0x60) {
-            a0->mUnk_54 = a0->mUnk_4c;
-            a0->mUnk_58 = a0->mUnk_50;
-            a0->mUnk_4c = a0->mUnk_44;
-            a0->mUnk_50 = a0->mUnk_48;
-            a0->mUnk_44 = a0->mUnk_3c;
-            a0->mUnk_48 = a0->mUnk_40;
-            a0->mUnk_3c = v8;
-            a0->mUnk_40 = v9;
+    control->mUnk_20 = func_020a5d54();
+    isDown = (gTouchState.mFlags & 1) != 0;
+    control->mTouchDown = isDown;
+    isPressed = (gTouchState.mFlags & 2) != 0;
+    control->mTouchPressed = isPressed;
+    isReleased = (gTouchState.mFlags & 4) != 0;
+    control->mTouchReleased = isReleased;
+    if (control->mTouchDown != 0) {
+        touch = &gTouchState;
+        screenX = touch->mX - 0x7f;
+        screenY = 0x5f - touch->mY;
+        if (screenX <= 0x80 && screenX >= -0x7f && screenY <= 0x5f && screenY >= -0x60) {
+            control->mOldestTouchX = control->mEarlierTouchX;
+            control->mOldestTouchY = control->mEarlierTouchY;
+            control->mEarlierTouchX = control->mPrevTouchX;
+            control->mEarlierTouchY = control->mPrevTouchY;
+            control->mPrevTouchX = control->mTouchX;
+            control->mPrevTouchY = control->mTouchY;
+            control->mTouchX = screenX;
+            control->mTouchY = screenY;
         }
     }
-    if (a0) {
-        v12 = a0->mUnk_8c.mRows[2].x;
-        v13 = a0->mUnk_8c.mRows[1].x;
-        b4.x = a0->mUnk_8c.mRows[0].x;
-        b4.y = v13;
-        b4.z = v12;
+    if (control) {
+        rightZ = control->mCameraMtx.mRows[2].x;
+        rightY = control->mCameraMtx.mRows[1].x;
+        rightDir.x = control->mCameraMtx.mRows[0].x;
+        rightDir.y = rightY;
+        rightDir.z = rightZ;
     }
-    if (a0) {
-        v10 = a0->mUnk_8c.mRows[2].y;
-        v11 = a0->mUnk_8c.mRows[1].y;
-        b16.x = a0->mUnk_8c.mRows[0].y;
-        b16.y = v11;
-        b16.z = v10;
+    if (control) {
+        upZ = control->mCameraMtx.mRows[2].y;
+        upY = control->mCameraMtx.mRows[1].y;
+        upDir.x = control->mCameraMtx.mRows[0].y;
+        upDir.y = upY;
+        upDir.z = upZ;
     }
-    if (a0) {
-        v14 = a0->mUnk_8c.mRows[2].z;
-        v15 = a0->mUnk_8c.mRows[1].z;
-        b28.x = a0->mUnk_8c.mRows[0].z;
-        b28.y = v15;
-        b28.z = v14;
+    if (control) {
+        backZ = control->mCameraMtx.mRows[2].z;
+        backY = control->mCameraMtx.mRows[1].z;
+        backDir.x = control->mCameraMtx.mRows[0].z;
+        backDir.y = backY;
+        backDir.z = backZ;
     }
-    VEC_Subtract(&v1->mTarget, &v1->mPos, &b40);
-    v16 = VEC_Mag(&b40);
-    v17 = DivideUnlessZero(v2, v3);
-    v18 = MUL_FIXED12_ROUNDED(v16, v17);
-    v19 = MUL_FIXED12_ROUNDED(v18, 0x2b);
-    AddScaledVec3(v19 * a0->mUnk_3c, &b4, &a0->mUnk_68, &a0->mUnk_5c);
-    v20 = &a0->mUnk_5c;
-    AddScaledVec3(v19 * a0->mUnk_40, &b16, v20, v20);
-    v21 = &a0->mUnk_5c;
-    AddScaledVec3(-v16, &b28, v21, v21);
-    v22 = 0;
+    VEC_Subtract(&camera->mTarget, &camera->mPos, &toTarget);
+    depth = VEC_Mag(&toTarget);
+    tanFov = DivideUnlessZero(fovSin, fovCos);
+    halfHeight = MUL_FIXED12_ROUNDED(depth, tanFov);
+    pixelSize = MUL_FIXED12_ROUNDED(halfHeight, 0x2b);
+    AddScaledVec3(pixelSize * control->mTouchX, &rightDir, &control->mCameraPos, &control->mTouchPoint);
+    touchPosUp = &control->mTouchPoint;
+    AddScaledVec3(pixelSize * control->mTouchY, &upDir, touchPosUp, touchPosUp);
+    touchPosBack = &control->mTouchPoint;
+    AddScaledVec3(-depth, &backDir, touchPosBack, touchPosBack);
+    isKeyPressed = FALSE;
     if ((u16) (gKeyState.mPressed & 1) != 0) {
-        v23 = a0->mUnk_26;
-        switch (v23) {
+        prevKind = control->mItemKind;
+        switch (prevKind) {
             case 1:
-                a0->mUnk_26 = 7;
+                control->mItemKind = 7;
                 break;
             case 7:
-                a0->mUnk_26 = 1;
+                control->mItemKind = 1;
                 break;
             default:
-                a0->mUnk_26 = 1;
+                control->mItemKind = 1;
                 break;
         }
-        for (v24 = 0; v24 < 0x32; v24++) {
-            v25 = func_ov019_0215b3e4(v24);
-            if (v25 != 0) {
-                func_ov019_0215ae38(v25);
+        for (i = 0; i < 0x32; i++) {
+            item = func_ov019_0215b3e4(i);
+            if (item != NULL) {
+                func_ov019_0215ae38(item);
             }
         }
-        v22 = 1;
+        isKeyPressed = TRUE;
     }
-    v26 = a0->mUnk_26;
-    switch (v26) {
+    itemKind = control->mItemKind;
+    switch (itemKind) {
         case 1:
-            v27 = func_ov019_0215b3e4(0);
-            if (v27 == 0) {
+            ball = func_ov019_0215b3e4(0);
+            if (ball == NULL) {
                 return;
             }
-            if (v27 != 0 && v22 != 0) {
-                a0->mUnk_22 = 0;
-                func_ov019_0215ae5c(v27, a0->mUnk_1c);
-                func_ov019_0215b1d4(v27, 1);
-                func_ov019_0215b1cc(v27, 2);
+            if (ball != NULL && isKeyPressed != 0) {
+                control->mItemIndex = 0;
+                func_ov019_0215ae5c(ball, control->mIndex);
+                func_ov019_0215b1d4(ball, 1);
+                func_ov019_0215b1cc(ball, 2);
             }
-            if ((func_ov019_0215ae68(v27) == 0 || func_ov019_0215ae68(v27) == 7) && a0->mUnk_30 != 0) {
-                a0->mUnk_22 = 0;
-                func_ov019_0215ae5c(v27, a0->mUnk_1c);
-                func_ov019_0215b1cc(v27, 2);
+            if ((func_ov019_0215ae68(ball) == 0 || func_ov019_0215ae68(ball) == 7) && control->mTouchPressed != 0) {
+                control->mItemIndex = 0;
+                func_ov019_0215ae5c(ball, control->mIndex);
+                func_ov019_0215b1cc(ball, 2);
             }
-            if (func_ov019_0215ae68(v27) != 6) {
+            if (func_ov019_0215ae68(ball) != 6) {
                 return;
             }
-            b52 = v1->mForward;
-            b64 = v1->mSide;
-            v28 = a0->mUnk_3c;
-            v29 = v28 > 0 ? 0x32 - v28 : v28 + 0x32;
-            v30 = &v1->mPos;
-            if (v29 < 0) {
-                v29 = 0;
+            flatForward = camera->mForward;
+            flatSide = camera->mSide;
+            touchX = control->mTouchX;
+            push = touchX > 0 ? 0x32 - touchX : touchX + 0x32;
+            camPos = &camera->mPos;
+            if (push < 0) {
+                push = 0;
             }
-            b52.y = 0;
-            b64.y = 0;
-            b76.x = 0;
-            b76.y = 0x1000;
-            b76.z = 0;
-            AddScaledVec3(v29 << 4, &b52, v30, v30);
-            v31 = &b52;
-            if (v1->mPos.z < -0x15ff8) {
-                v1->mPos.z = -0x15ff8;
+            flatForward.y = 0;
+            flatSide.y = 0;
+            worldUp.x = 0;
+            worldUp.y = 0x1000;
+            worldUp.z = 0;
+            AddScaledVec3(push << 4, &flatForward, camPos, camPos);
+            flatPtr = &flatForward;
+            if (camera->mPos.z < -0x15ff8) {
+                camera->mPos.z = -0x15ff8;
             }
-            if (v1->mPos.z > 0x15ff8) {
-                v1->mPos.z = 0x15ff8;
+            if (camera->mPos.z > 0x15ff8) {
+                camera->mPos.z = 0x15ff8;
             }
-            if (v1->mPos.x < -0x15ff8) {
-                v1->mPos.x = -0x15ff8;
+            if (camera->mPos.x < -0x15ff8) {
+                camera->mPos.x = -0x15ff8;
             }
-            if (v1->mPos.x > 0x15ff8) {
-                v1->mPos.x = 0x15ff8;
+            if (camera->mPos.x > 0x15ff8) {
+                camera->mPos.x = 0x15ff8;
             }
-            AddScaledVec3(-(a0->mUnk_3c << 4 >> 4), &b64, v31, v31);
-            TryNormalizeVec3(&b52);
-            AddScaledVec3(0x8000, &b52, &v1->mPos, &v1->mTarget);
-            v1->mTarget.y = 0x4010;
-            VEC_Subtract(&v1->mTarget, &v1->mPos, &v1->mForward);
-            VEC_CrossProduct(&b76, &v1->mForward, &v1->mSide);
-            v32 = &v1->mForward;
-            func_02006a20(v32, v32);
-            v33 = &v1->mSide;
-            func_02006a20(v33, v33);
+            AddScaledVec3(-(control->mTouchX << 4 >> 4), &flatSide, flatPtr, flatPtr);
+            TryNormalizeVec3(&flatForward);
+            AddScaledVec3(0x8000, &flatForward, &camera->mPos, &camera->mTarget);
+            camera->mTarget.y = 0x4010;
+            VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
+            VEC_CrossProduct(&worldUp, &camera->mForward, &camera->mSide);
+            forwardPtr = &camera->mForward;
+            func_02006a20(forwardPtr, forwardPtr);
+            sidePtr = &camera->mSide;
+            func_02006a20(sidePtr, sidePtr);
             return;
         case 5:
-            v34 = func_ov019_0215b3e4(0);
-            if (v34 == 0) {
+            rope = func_ov019_0215b3e4(0);
+            if (rope == NULL) {
                 return;
             }
-            if (v22 == 0) {
+            if (isKeyPressed == 0) {
                 return;
             }
-            a0->mUnk_22 = 0;
-            func_ov019_0215ae5c(v34, a0->mUnk_1c);
-            func_ov019_0215b1d4(v34, 5);
-            func_ov019_0215b1cc(v34, 3);
+            control->mItemIndex = 0;
+            func_ov019_0215ae5c(rope, control->mIndex);
+            func_ov019_0215b1d4(rope, 5);
+            func_ov019_0215b1cc(rope, 3);
             return;
         case 7:
-            if (v22 != 0) {
-                for (v35 = 0; v35 < 0x32; v35++) {
-                    v37 = func_ov019_0215b3e4(v35);
-                    func_ov019_0215ae5c(v37, a0->mUnk_1c);
-                    func_ov019_0215b1d4(v37, 7);
-                    func_ov019_0215b1cc(v37, 0);
+            if (isKeyPressed != 0) {
+                for (index = 0; index < 0x32; index++) {
+                    domino = func_ov019_0215b3e4(index);
+                    func_ov019_0215ae5c(domino, control->mIndex);
+                    func_ov019_0215b1d4(domino, 7);
+                    func_ov019_0215b1cc(domino, 0);
                 }
             }
             if ((u16) (gKeyState.mPressed & 0x400) != 0) {
-                a0->mUnk_28++;
+                control->mDominoMode++;
             }
-            v38 = a0->mUnk_28;
-            if (v38 < 1 || v38 > 3) {
-                a0->mUnk_28 = 1;
+            mode = control->mDominoMode;
+            if (mode < 1 || mode > 3) {
+                control->mDominoMode = 1;
             }
-            v39 = a0->mUnk_28;
-            if (a0->mUnk_30 != 0 && v39 == 2) {
-                a0->mUnk_24 = a0->mUnk_22;
-                a0->mUnk_22++;
-                if (a0->mUnk_22 >= 0x32) {
-                    a0->mUnk_22 = 0;
+            pickedMode = control->mDominoMode;
+            if (control->mTouchPressed != 0 && pickedMode == 2) {
+                control->mPrevItemIndex = control->mItemIndex;
+                control->mItemIndex++;
+                if (control->mItemIndex >= 0x32) {
+                    control->mItemIndex = 0;
                 }
-                v40 = func_ov019_0215b3e4(a0->mUnk_22);
-                func_ov019_0215b3e4(a0->mUnk_24);
-                if (v40 != 0) {
-                    func_ov019_0215b1cc(v40, 3);
+                droppedDomino = func_ov019_0215b3e4(control->mItemIndex);
+                func_ov019_0215b3e4(control->mPrevItemIndex);
+                if (droppedDomino != NULL) {
+                    func_ov019_0215b1cc(droppedDomino, 3);
                 }
             }
-            v41 = a0->mUnk_30;
-            if (((v41 != 0 && ((v42 = a0->mUnk_28) == 2 || v42 == 3)) || (v41 != 0 && a0->mUnk_28 == 1)) && a0) {
-                b292.x = 0;
-                b292.y = 0;
-                b292.z = 0;
-                b304.x = 0;
-                b304.y = 0x1000;
-                b304.z = 0;
-                func_0200b634(&v1->mTarget, &a0->mUnk_68, &a0->mUnk_5c, &b292, &b304);
+            isTouchPressed = control->mTouchPressed;
+            if (((isTouchPressed != 0 && ((modeNow = control->mDominoMode) == 2 || modeNow == 3)) ||
+                 (isTouchPressed != 0 && control->mDominoMode == 1)) &&
+                control) {
+                origin.x = 0;
+                origin.y = 0;
+                origin.z = 0;
+                planeNormal.x = 0;
+                planeNormal.y = 0x1000;
+                planeNormal.z = 0;
+                func_0200b634(&camera->mTarget, &control->mCameraPos, &control->mTouchPoint, &origin, &planeNormal);
             }
-            v43 = gKeyState.mDown;
-            if ((u16) (v43 & 0x40) != 0) {
-                a0->mUnk_bc -= 0x100;
-            } else if ((u16) (v43 & 0x80) != 0) {
-                a0->mUnk_bc += 0x100;
+            heldKeys = gKeyState.mDown;
+            if ((u16) (heldKeys & 0x40) != 0) {
+                control->mCameraAngleX -= 0x100;
+            } else if ((u16) (heldKeys & 0x80) != 0) {
+                control->mCameraAngleX += 0x100;
             }
-            v44 = a0->mUnk_bc;
-            if (v44 > 0x8000 && v44 < 0xd000) {
-                a0->mUnk_bc = 0xd000;
+            angleX = control->mCameraAngleX;
+            if (angleX > 0x8000 && angleX < 0xd000) {
+                control->mCameraAngleX = 0xd000;
             }
-            v45 = a0->mUnk_bc;
-            if (v45 > 0x8000 && v45 > 0xf800) {
-                a0->mUnk_bc = 0xf800;
+            angleXNow = control->mCameraAngleX;
+            if (angleXNow > 0x8000 && angleXNow > 0xf800) {
+                control->mCameraAngleX = 0xf800;
             }
-            v46 = gKeyState.mDown;
-            if ((u16) (v46 & 0x20) != 0) {
-                a0->mUnk_be -= 0x100;
-            } else if ((u16) (v46 & 0x10) != 0) {
-                a0->mUnk_be += 0x100;
+            turnKeys = gKeyState.mDown;
+            if ((u16) (turnKeys & 0x20) != 0) {
+                control->mCameraAngleY -= 0x100;
+            } else if ((u16) (turnKeys & 0x10) != 0) {
+                control->mCameraAngleY += 0x100;
             }
-            MTX_Identity43_(&b88);
-            v47 = FX_SinCosTable_;
-            v48 = a0->mUnk_bc >> 4 << 1;
-            MTX_RotX43_(&b136, v47[v48], v47[v48 + 1]);
-            v49 = FX_SinCosTable_;
-            v50 = a0->mUnk_be >> 4 << 1;
-            MTX_RotY43_(&b184, v49[v50], v49[v50 + 1]);
-            v51 = FX_SinCosTable_;
-            v52 = a0->mUnk_c0 >> 4 << 1;
-            MTX_RotZ43_(&b232, v51[v52], v51[v52 + 1]);
-            v53 = &b88;
-            func_020676f4(v53, v53, v1->mTarget.x, v1->mTarget.y, v1->mTarget.z);
-            v54 = &b88;
-            ConcatMtx43(&b184, v54, v54);
-            v55 = &b88;
-            ConcatMtx43(&b136, v55, v55);
-            v56 = &b88;
-            ConcatMtx43(&b232, v56, v56);
-            v57 = &b88;
-            func_020676f4(v57, v57, 0, 0, 0x8000);
-            v58 = b88.mRows[3].z;
-            v59 = b88.mRows[3].y;
-            v1->mPos.x = b88.mRows[3].x;
-            v1->mPos.y = v59;
-            v1->mPos.z = v58;
-            VEC_Subtract(&v1->mTarget, &v1->mPos, &v1->mForward);
-            b280.x = 0;
-            b280.z = 0;
-            b280.y = 0x1000;
-            VEC_CrossProduct(&b280, &v1->mForward, &v1->mSide);
-            v60 = &v1->mForward;
-            func_02006a20(v60, v60);
-            v61 = &v1->mSide;
-            func_02006a20(v61, v61);
+            MTX_Identity43_(&mtx);
+            sinCosX = FX_SinCosTable_;
+            indexX = control->mCameraAngleX >> 4 << 1;
+            MTX_RotX43_(&rotXMtx, sinCosX[indexX], sinCosX[indexX + 1]);
+            sinCosY = FX_SinCosTable_;
+            indexY = control->mCameraAngleY >> 4 << 1;
+            MTX_RotY43_(&rotYMtx, sinCosY[indexY], sinCosY[indexY + 1]);
+            sinCosZ = FX_SinCosTable_;
+            indexZ = control->mCameraAngleZ >> 4 << 1;
+            MTX_RotZ43_(&rotZMtx, sinCosZ[indexZ], sinCosZ[indexZ + 1]);
+            orbitMtx = &mtx;
+            func_020676f4(orbitMtx, orbitMtx, camera->mTarget.x, camera->mTarget.y, camera->mTarget.z);
+            orbitMtxY = &mtx;
+            ConcatMtx43(&rotYMtx, orbitMtxY, orbitMtxY);
+            orbitMtxX = &mtx;
+            ConcatMtx43(&rotXMtx, orbitMtxX, orbitMtxX);
+            orbitMtxZ = &mtx;
+            ConcatMtx43(&rotZMtx, orbitMtxZ, orbitMtxZ);
+            orbitMtxEnd = &mtx;
+            func_020676f4(orbitMtxEnd, orbitMtxEnd, 0, 0, 0x8000);
+            posZ = mtx.mRows[3].z;
+            posY = mtx.mRows[3].y;
+            camera->mPos.x = mtx.mRows[3].x;
+            camera->mPos.y = posY;
+            camera->mPos.z = posZ;
+            VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
+            yAxis.x = 0;
+            yAxis.z = 0;
+            yAxis.y = 0x1000;
+            VEC_CrossProduct(&yAxis, &camera->mForward, &camera->mSide);
+            forwardNorm = &camera->mForward;
+            func_02006a20(forwardNorm, forwardNorm);
+            sideNorm = &camera->mSide;
+            func_02006a20(sideNorm, sideNorm);
             return;
         case 8:
-            v62 = func_ov019_0215b3e4(0);
-            if (v62 == 0) {
+            stick = func_ov019_0215b3e4(0);
+            if (stick == NULL) {
                 return;
             }
-            if (v22 == 0) {
+            if (isKeyPressed == 0) {
                 return;
             }
-            a0->mUnk_22 = 0;
-            func_ov019_0215ae5c(v62, a0->mUnk_1c);
-            func_ov019_0215b1d4(v62, 8);
-            func_ov019_0215b1cc(v62, 2);
+            control->mItemIndex = 0;
+            func_ov019_0215ae5c(stick, control->mIndex);
+            func_ov019_0215b1d4(stick, 8);
+            func_ov019_0215b1cc(stick, 2);
             return;
         case 9:
-            v63 = func_ov019_0215b3e4(0);
-            if (v63 == 0) {
+            assemblyBase = func_ov019_0215b3e4(0);
+            if (assemblyBase == NULL) {
                 return;
             }
-            if (v22 == 0) {
+            if (isKeyPressed == 0) {
                 return;
             }
-            a0->mUnk_22 = 0;
-            func_ov019_0215ae5c(v63, a0->mUnk_1c);
-            func_ov019_0215b1d4(v63, 9);
-            func_ov019_0215b1cc(v63, 2);
+            control->mItemIndex = 0;
+            func_ov019_0215ae5c(assemblyBase, control->mIndex);
+            func_ov019_0215b1d4(assemblyBase, 9);
+            func_ov019_0215b1cc(assemblyBase, 2);
             return;
         case 0:
         case 2:
