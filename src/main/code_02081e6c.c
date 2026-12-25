@@ -108,9 +108,9 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
             v13->mVelocity.x += b104.x;
             v13->mVelocity.y += b104.y;
             v13->mVelocity.z += b104.z;
-            v13->mEmitterPosition.x += (v13->mVelocity.x + a1->mUnk_2c.x);
-            v13->mEmitterPosition.y += (v13->mVelocity.y + a1->mUnk_2c.y);
-            v13->mEmitterPosition.z += (v13->mVelocity.z + a1->mUnk_2c.z);
+            v13->mEmitterPosition.x += v13->mVelocity.x + a1->mUnk_2c.x;
+            v13->mEmitterPosition.y += v13->mVelocity.y + a1->mUnk_2c.y;
+            v13->mEmitterPosition.z += v13->mVelocity.z + a1->mUnk_2c.z;
             if (v17 != 0) {
                 v27 = v13->mLife << 0xc;
                 v28 = v3->mStartLifeRate << 0xc;
@@ -173,9 +173,9 @@ void func_02081e6c(struct Unk0215a070 *a0, struct Unk02081174 *a1, s32 a2) {
             v36->mVelocity.x += b104.x;
             v36->mVelocity.y += b104.y;
             v36->mVelocity.z += b104.z;
-            v36->mEmitterPosition.x += (v36->mVelocity.x + a1->mUnk_2c.x);
-            v36->mEmitterPosition.y += (v36->mVelocity.y + a1->mUnk_2c.y);
-            v36->mEmitterPosition.z += (v36->mVelocity.z + a1->mUnk_2c.z);
+            v36->mEmitterPosition.x += v36->mVelocity.x + a1->mUnk_2c.x;
+            v36->mEmitterPosition.y += v36->mVelocity.y + a1->mUnk_2c.y;
+            v36->mEmitterPosition.z += v36->mVelocity.z + a1->mUnk_2c.z;
             if (a1->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
                 v36->mPolygonId = a0->mPolygonIDFix;
             } else {

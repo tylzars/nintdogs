@@ -1107,8 +1107,6 @@ void ReleaseItemSound(struct DogSoundEmitter *emitter) {
     struct ItemSoundWork *const work = &gItemSoundWork;
     u16 slotBit;
     NNSSndSeqPlayer **handle;
-
-    i = 0;
     for (i = 0; i < emitter->mUnk_00; i++) {
         handle = &emitter->mUnk_18[i];
         slotBit = 1 << i;
@@ -1641,7 +1639,7 @@ s32 ComputeSoundPan(Vec3 *pos) {
     enum func_02089c24_inline_enum minPan;
 
     if (pos) {
-        minPan = (enum func_02089c24_inline_enum)((s8) (-0x80));
+        minPan = (enum func_02089c24_inline_enum)((s8) -0x80);
         pan = -(pos->x >> 0xa);
         if (pan < -0x80) {
             return minPan;

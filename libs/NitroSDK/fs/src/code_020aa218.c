@@ -891,7 +891,7 @@ void UpdateDiscGlide(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].x = forwardAxis.x;
     item->mMotion.mRotation.mRows[2].y = forwardAxis.y;
     item->mMotion.mRotation.mRows[2].z = forwardAxis.z;
-    angle = ((s64) disc->mSpinPerFrame * 0x28be60db9391LL + 0x80000000000);
+    angle = (s64) disc->mSpinPerFrame * 0x28be60db9391LL + 0x80000000000;
     MTX_RotAxis43(&spinMtx, &upAxis, sinTable[(u16) ((s32) (angle >> 32) >> 0xc) >> 4 << 1],
                   sinTable[((u16) ((angle >> 32) >> 0xc) >> 4 << 1) + 1]);
     ConcatMtx43(&item->mMotion.mRotation, &spinMtx, &item->mMotion.mRotation);
@@ -951,7 +951,7 @@ void UpdateDiscDropped(struct ItemObject *item) {
     upPtr = &upAxis;
     upZ = item->mMotion.mRotation.mRows[1].z;
     upY = item->mMotion.mRotation.mRows[1].y;
-    temp = (-gDiscPitchPerSpeed);
+    temp = -gDiscPitchPerSpeed;
     upAxis.x = item->mMotion.mRotation.mRows[1].x;
     upAxis.y = upY;
     upAxis.z = upZ;
@@ -997,7 +997,7 @@ void UpdateDiscDropped(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = forwardAxis.y;
     item->mMotion.mRotation.mRows[2].z = forwardAxis.z;
     spinAngle = disc->mSpinPerFrame;
-    angle = ((s64) spinAngle * 0x28be60db9391LL + 0x80000000000);
+    angle = (s64) spinAngle * 0x28be60db9391LL + 0x80000000000;
     MTX_RotAxis43(&spinMtx, &upAxis, sinTable[(u16) ((s32) (angle >> 32) >> 0xc) >> 4 << 1],
                   sinTable[((u16) ((angle >> 32) >> 0xc) >> 4 << 1) + 1]);
     rotation = &item->mMotion.mRotation;
@@ -1106,7 +1106,7 @@ void UpdateDiscBounced(struct ItemObject *item) {
     item->mMotion.mRotation.mRows[2].y = forwardAxis.y;
     item->mMotion.mRotation.mRows[2].z = forwardAxis.z;
     spinAngle = disc->mSpinPerFrame;
-    angle = ((s64) spinAngle * 0x28be60db9391LL + 0x80000000000);
+    angle = (s64) spinAngle * 0x28be60db9391LL + 0x80000000000;
     MTX_RotAxis43(&spinMtx, &upAxis, sinTable[(u16) ((s32) (angle >> 32) >> 0xc) >> 4 << 1],
                   sinTable[((u16) ((angle >> 32) >> 0xc) >> 4 << 1) + 1]);
     rotation = &item->mMotion.mRotation;

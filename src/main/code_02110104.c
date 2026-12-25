@@ -145,7 +145,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
     }
     drop = 0x1000 - lift;
     rise = MUL_FIXED12_ROUNDED_S64(lift, 6);
-    item->mMotion.mVelocity.y += (rise - MUL_FIXED12_ROUNDED_S64(drop, 0x12));
+    item->mMotion.mVelocity.y += rise - MUL_FIXED12_ROUNDED_S64(drop, 0x12);
     velY = &item->mMotion.mVelocity.y;
     if (item->mMotion.mVelocity.y < 0) {
         *velY += rise;

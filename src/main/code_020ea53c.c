@@ -416,7 +416,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                     }
                     dog = GetDogObject(control->mUnk_112);
                     dogData = func_0202816c(dog);
-                    trick = &dogData->mTricks[*&control->mUnk_114];
+                    trick = &dogData->mTricks[control->mUnk_114];
                     SetTrickName(trick, GetKeyboardText());
                     saveData = data_0214d750;
                     AddTrickLesson(dogData, &saveData->mUnk_1c, &saveData->mUnk_2c);

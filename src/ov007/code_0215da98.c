@@ -196,7 +196,7 @@ s32 UpdateRelayView(void) {
     DrawLayoutCell(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
     countView = gRelayView;
     if (countView->mCount < func_020ce66c()) {
-        countView->mGainedTotal += (func_020ce66c() - countView->mCount);
+        countView->mGainedTotal += func_020ce66c() - countView->mCount;
     }
     clampView = gRelayView;
     if (clampView->mGainedTotal < 0) {

@@ -2014,8 +2014,8 @@ void func_ov003_0219339c(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, v1);
         }
     }
@@ -2042,8 +2042,8 @@ void func_ov003_02193260(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, 0x100);
         }
     }
@@ -2070,8 +2070,8 @@ void func_ov003_02193124(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, 0x100);
         }
     }
@@ -2098,8 +2098,8 @@ void func_ov003_02192fe8(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, 0x100);
         }
     }
@@ -2126,8 +2126,8 @@ void func_ov003_02192eac(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, 0x100);
         }
     }
@@ -2154,8 +2154,8 @@ void func_ov003_02192d70(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, 0x100);
         }
     }
@@ -2182,8 +2182,8 @@ void func_ov003_02192c34(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, 0x100);
         }
     }
@@ -2210,8 +2210,8 @@ void func_ov003_02192af8(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v2) == 0) {
             v5 = &a0->mMoveTargetPos;
             (*v5) = v2->mMotion.mPos;
-            a0->mFaceTargetPos = (*v5);
-            a0->mLookTargetPos = (*v5);
+            a0->mFaceTargetPos = *v5;
+            a0->mLookTargetPos = *v5;
             func_02037130(a0, 0x100);
         }
     }
@@ -2253,8 +2253,8 @@ void func_ov003_021928ec(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
-            a0->mFaceTargetPos = (*v4);
-            a0->mLookTargetPos = (*v4);
+            a0->mFaceTargetPos = *v4;
+            a0->mLookTargetPos = *v4;
             func_02037130(a0, 0x100);
         }
     }
@@ -2270,8 +2270,8 @@ void func_ov003_0219283c(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
-            a0->mFaceTargetPos = (*v4);
-            a0->mLookTargetPos = (*v4);
+            a0->mFaceTargetPos = *v4;
+            a0->mLookTargetPos = *v4;
             func_02037130(a0, 0x100);
         }
     }
@@ -2287,8 +2287,8 @@ void func_ov003_0219278c(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
-            a0->mFaceTargetPos = (*v4);
-            a0->mLookTargetPos = (*v4);
+            a0->mFaceTargetPos = *v4;
+            a0->mLookTargetPos = *v4;
             func_02037130(a0, 0x100);
         }
     }
@@ -2304,8 +2304,8 @@ void func_ov003_021926dc(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
-            a0->mFaceTargetPos = (*v4);
-            a0->mLookTargetPos = (*v4);
+            a0->mFaceTargetPos = *v4;
+            a0->mLookTargetPos = *v4;
             func_02037130(a0, 0x100);
         }
     }
@@ -2321,8 +2321,8 @@ void func_ov003_0219262c(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
-            a0->mFaceTargetPos = (*v4);
-            a0->mLookTargetPos = (*v4);
+            a0->mFaceTargetPos = *v4;
+            a0->mLookTargetPos = *v4;
             func_02037130(a0, 0x100);
         }
     }
@@ -2569,8 +2569,8 @@ void func_ov003_02191b1c(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
-            a0->mFaceTargetPos = (*v4);
-            a0->mLookTargetPos = (*v4);
+            a0->mFaceTargetPos = *v4;
+            a0->mLookTargetPos = *v4;
             func_02037130(a0, 0x100);
         }
     }
@@ -2631,8 +2631,8 @@ void func_ov003_02191844(struct DogObject *a0) {
         if (IsItemUnavailable_inline(v1) == 0) {
             v4 = &a0->mMoveTargetPos;
             (*v4) = v1->mMotion.mPos;
-            a0->mFaceTargetPos = (*v4);
-            a0->mLookTargetPos = (*v4);
+            a0->mFaceTargetPos = *v4;
+            a0->mLookTargetPos = *v4;
             func_02037130(a0, 0x100);
         }
     }
@@ -3909,7 +3909,7 @@ void func_ov003_0218ded0(struct DogObject *a0) {
     v7 = &a0->mLookTargetPos;
     *v6 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     AddScaledVec3(0x3000, &b12, v6, v7);
-    a0->mLookTargetPos.y += (b12.y * 3 - 0x5000);
+    a0->mLookTargetPos.y += b12.y * 3 - 0x5000;
     if (func_02009ea8(&b12, &b0) != 0) {
         a0->mHeadTwistAngle = 0xf400;
     } else {
@@ -3954,7 +3954,7 @@ void func_ov003_0218ddb0(struct DogObject *a0) {
     if (v1) {
         v2 = &a0->mMoveTargetPos;
         (*v2) = v1->mMotion.mPos;
-        a0->mFaceTargetPos = (*v2);
+        a0->mFaceTargetPos = *v2;
         func_02037130(a0, 0x300);
     }
     if (a0->mStateFrames <= (0x1000 - func_02028114(a0) >> 8) + 0x19) {
@@ -3987,7 +3987,7 @@ void func_ov003_0218dd40(struct DogObject *a0) {
     if (v1) {
         v2 = &a0->mMoveTargetPos;
         (*v2) = v1->mMotion.mPos;
-        a0->mFaceTargetPos = (*v2);
+        a0->mFaceTargetPos = *v2;
         func_02037130(a0, 0x300);
     }
     if (a0->mStateFrames <= (0x1000 - func_02028114(a0) >> 8) + 0x19) {

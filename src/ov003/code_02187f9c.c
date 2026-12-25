@@ -61,7 +61,7 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             rightAxis.z = rightZ;
             VEC_Subtract(&touchPos, &dog->mHeadPos, &offset);
             AddScaledVec3(0x3000, &offset, &cameraPos, &dog->mLookTargetPos);
-            dog->mLookTargetPos.y += (offset.y * 3 - 0x6000);
+            dog->mLookTargetPos.y += offset.y * 3 - 0x6000;
             if (VEC_DotProduct(&offset, &rightAxis) > 0) {
                 dog->mHeadTwistAngle = 0xf400;
             } else {
@@ -82,7 +82,7 @@ void UpdateDogTouchPoint0State(struct DogObject *dog, s32 pose, s32 checkMask) {
             upAxis.z = upZ;
             VEC_Subtract(touchPtr, pointPtr, upOffsetPtr);
             AddScaledVec3(0x3000, &upOffset, &cameraPos, &dog->mLookTargetPos);
-            dog->mLookTargetPos.y += (upOffset.y * 3 - 0x5000);
+            dog->mLookTargetPos.y += upOffset.y * 3 - 0x5000;
             if (VEC_DotProduct(&upOffset, &upAxis) > 0) {
                 angle = mirrored ? 0x1400 : -0x1400;
                 dog->mHeadTwistAngle = angle;

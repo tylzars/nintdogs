@@ -6027,7 +6027,7 @@ void func_0203688c(void *a0, Vec3 *a1, Vec3 *a2) {
     if (v1->mStep == 0) {
         v4 = MUL_FIXED12_ROUNDED(gField->mUnk_0c, 0xcd0);
         v1->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(a2->x, v4);
-        v1->mMoveTargetPos.y = (a1)->y;
+        v1->mMoveTargetPos.y = a1->y;
         v1->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(a2->z, v4);
         if (v1->mStateValue) {
             v1->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v1->mMoveTargetPos.x, -0x1806);
@@ -17678,7 +17678,7 @@ void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 ch
         upperSize = func_02028120(dog);
         upperBase = data_02139b98[func_02027458(dog)].mUnk_00;
         upperScale = upperSize;
-        lowerProduct = ((s64) lowerBase * lowerSize + 0x800);
+        lowerProduct = (s64) lowerBase * lowerSize + 0x800;
         func_0200baac(&dog->mAimBendPoints[chain], worldPos.x, worldPos.y, worldPos.z, dog->mAimPoints[chain].x,
                       dog->mAimPoints[chain].y, dog->mAimPoints[chain].z, MUL_FIXED12_ROUNDED(upperBase, upperScale),
                       (s32) (lowerProduct >> 12), -yAxis.x, -yAxis.y, -yAxis.z);

@@ -222,7 +222,7 @@ void *LoadFileToHeap(struct Unk0207d42cB **heap, char *path) {
     data = NULL;
     InitFile(&file.mUnk_00);
     if (FS_OpenFile(&file.mUnk_00, path) != 0) {
-        size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
+        size = file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04;
         data = func_020038a8(heap, size);
         FS_ReadFile(&file.mUnk_00, data, size);
         FS_CloseFile(&file.mUnk_00);

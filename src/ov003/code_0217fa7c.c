@@ -48,7 +48,7 @@ void UpdateDogState567(struct DogObject *dog) {
     s64 sideSpeed;
 
     moveScale = func_02028114(dog);
-    sideSpeed = ((s64) moveScale * 0xa3 + 0x800);
+    sideSpeed = (s64) moveScale * 0xa3 + 0x800;
     UpdateDogTimedSideMoveState(dog, 2, 0xf1, 0x14, 0x32, sideSpeed >> 12);
 }
 

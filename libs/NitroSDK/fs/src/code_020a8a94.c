@@ -59,7 +59,7 @@ void GetItemGripPos(struct ItemObject *item, void *dog, void *pos) {
     switch (offsetKind) {
         case 0:
             thickness0 = item->mGripThickness;
-            negated = (1 - (s64) thickness0);
+            negated = 1 - (s64) thickness0;
             AddScaledVec3((negated << 11) >> 12, &axisY, &anchor, pos);
             AddScaledVec3(MUL_FIXED12_ROUNDED(halfValue, -0x400), &axisX, pos, pos);
             return;

@@ -264,13 +264,13 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     axis.z = 0x1000;
     axis.x = 0;
     axis.y = 0;
-    rollFixed = (roll * 0xb60b60b60bLL + 0x80000000000);
+    rollFixed = roll * 0xb60b60b60bLL + 0x80000000000;
     func_020c2be8(&item->mMotion.mRotation, &axis, (u16) ((rollFixed >> 32) >> 0xc));
     tilt = gShowerTiltMin + MulFixedRounded_inline(ratioY, gShowerTiltMax - gShowerTiltMin);
     axis.x = 0x1000;
     axis.y = 0;
     axis.z = 0;
-    tiltFixed = (tilt * 0xb60b60b60bLL + 0x80000000000);
+    tiltFixed = tilt * 0xb60b60b60bLL + 0x80000000000;
     func_020c2be8(&item->mMotion.mRotation, &axis, (u16) ((tiltFixed >> 32) >> 0xc));
     if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
         SetVec3_inline(&frontAxis, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,

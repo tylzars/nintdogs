@@ -218,7 +218,6 @@ void InitShopScene(struct ShopScene *scene) {
             scene->mArchiveId = 0x20;
             break;
         case 4:
-            itemIndex = 0;
             for (itemIndex = 0; itemIndex < scene->mItemCount; itemIndex++) {
                 icon = &scene->mDogIcons[itemIndex];
                 LoadDogIconImage(GetConsoleArchiveHeap(), (u16) scene->mItems[itemIndex].mId,

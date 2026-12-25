@@ -69,5 +69,5 @@ void FS_EndOverlay(FSOverlayInfo *info) {
 
 u32 FS_UnloadOverlayImage(FSOverlayInfo *info) {
     FS_EndOverlay(info);
-    return (u32) (1);
+    return (u32) 1;
 }

@@ -3113,7 +3113,7 @@ s32 func_ov003_021747b4(struct DogObject *a0) {
     v4.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
     v4.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
     v4.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    v5 = *&data_02159e94->mUnk_1c->mUnk_00.mTarget;
+    v5 = data_02159e94->mUnk_1c->mUnk_00.mTarget;
     AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), 0x5000), &v4, &v5, &v6);
     AddScaledVec3(MUL_FIXED12_ROUNDED_S64(func_02028120(a0), -0x2000), &v4, &v5, &v7);
     v8.x = 0;

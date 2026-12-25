@@ -1042,11 +1042,11 @@ s32 func_02004170(s32 a0) {
         v4 = data_0214cd98;
         v4->mUnk_28++;
         v5 = data_0214cd98;
-        v6 = (v3 - v5->mUnk_cc);
+        v6 = v3 - v5->mUnk_cc;
         v7 = v6 * 0xfa00;
         v5->mUnk_d8 = _ll_udiv(v7, 0x82ea, 0);
         v8 = data_0214cd98;
-        v9 = (v3 - v8->mUnk_c4);
+        v9 = v3 - v8->mUnk_c4;
         v10 = v9 * 0xfa00;
         v11 = _ll_udiv(v10, 0x82ea, 0);
         v1--;
@@ -1107,7 +1107,7 @@ s32 func_02003fa4(void) {
         reg_G3_SWAP_BUFFERS = (v6->mUnk_03 << 1) | v6->mUnk_02;
     }
     v7 = data_0214cd98;
-    v8 = (OS_GetTick() - v7->mUnk_c4);
+    v8 = OS_GetTick() - v7->mUnk_c4;
     v9 = v8 * 0xfa00;
     v7->mUnk_d4 = _ll_udiv(v9, 0x82ea, 0);
     for (v10 = 0; v10 < data_0214cd98->mUnk_00.mUnk_00; v10++) {
@@ -1145,11 +1145,11 @@ s32 func_02003eec(void) {
     v2 = data_0214cd98;
     v2->mUnk_28++;
     v3 = data_0214cd98;
-    v4 = (v1 - v3->mUnk_cc);
+    v4 = v1 - v3->mUnk_cc;
     v5 = v4 * 0xfa00;
     v3->mUnk_d8 = _ll_udiv(v5, 0x82ea, 0);
     v6 = data_0214cd98;
-    v7 = (v1 - v6->mUnk_c4);
+    v7 = v1 - v6->mUnk_c4;
     v8 = v7 * 0xfa00;
     v9 = _ll_udiv(v8, 0x82ea, 0);
     v6->mUnk_dc = v9;
@@ -1171,11 +1171,11 @@ s32 func_02003e4c(void) {
     v2 = data_0214cd98;
     v2->mUnk_28++;
     v3 = data_0214cd98;
-    v4 = (v1 - v3->mUnk_cc);
+    v4 = v1 - v3->mUnk_cc;
     v5 = v4 * 0xfa00;
     v3->mUnk_d8 = _ll_udiv(v5, 0x82ea, 0);
     v6 = data_0214cd98;
-    v7 = (v1 - v6->mUnk_c4);
+    v7 = v1 - v6->mUnk_c4;
     v8 = v7 * 0xfa00;
     v9 = _ll_udiv(v8, 0x82ea, 0);
     v6->mUnk_dc = v9;
@@ -1307,11 +1307,11 @@ s32 func_02003aa0(void (*a0)(), void (*a1)()) {
         v4 = data_0214cd98;
         v4->mUnk_28++;
         v5 = data_0214cd98;
-        v6 = (v3 - v5->mUnk_cc);
+        v6 = v3 - v5->mUnk_cc;
         v7 = v6 * 0xfa00;
         v5->mUnk_d8 = _ll_udiv(v7, 0x82ea, 0);
         v8 = data_0214cd98;
-        v9 = (v3 - v8->mUnk_c4);
+        v9 = v3 - v8->mUnk_c4;
         v10 = v9 * 0xfa00;
         v8->mUnk_dc = _ll_udiv(v10, 0x82ea, 0);
     } while (data_0214ce78.mUnk_04 != 0 || (v11 = data_0214cd9c.mUnk_04) != 0);

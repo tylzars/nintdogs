@@ -241,7 +241,7 @@ void UpdateMBoxCrank(struct ItemObject *item) {
             if (angleDelta < 0xe000) {
                 angleDelta = 0xe000;
             }
-            work->mHandleAngle += (0x10000 - angleDelta);
+            work->mHandleAngle += 0x10000 - angleDelta;
             if (work->mHandleAngle >= 0x100000) {
                 work->mHandleAngle -= 0x100000;
             }

@@ -290,7 +290,7 @@ void FindVoiceSpan(s16 *samples, s32 sampleCount, s32 *start, s32 *length) {
         *length = 0;
         return;
     }
-    for (; endPos > (*start + 0x80); endPos -= 0x80) {
+    for (; endPos > *start + 0x80; endPos -= 0x80) {
         loudBins = 0;
         ComputeVoiceSpectrum(&samples[endPos]);
         for (bin = 1; bin < 0x11; bin++) {
@@ -310,7 +310,7 @@ void FindVoiceSpan(s16 *samples, s32 sampleCount, s32 *start, s32 *length) {
             break;
         }
     }
-    if (endPos <= (*start + 0x80)) {
+    if (endPos <= *start + 0x80) {
         *length = 0;
     }
 }

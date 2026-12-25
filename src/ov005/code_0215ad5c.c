@@ -228,7 +228,7 @@ void func_ov005_0215b14c(struct DogObject *a0) {
     b24.z = v2;
     VEC_Subtract(&b12, &a0->mHeadPos, &b36);
     AddScaledVec3(0x3000, &b36, &b0, &a0->mLookTargetPos);
-    a0->mLookTargetPos.y += (b36.y * 3 - 0x6000);
+    a0->mLookTargetPos.y += b36.y * 3 - 0x6000;
     if (VEC_DotProduct(&b36, &b24) > 0) {
         a0->mHeadTwistAngle = 0xf400;
     } else {

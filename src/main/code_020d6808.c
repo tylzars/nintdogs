@@ -153,7 +153,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     volatile u16 swapPatternFill;
     u8(*voices)[0x13c];
 
-    work = (func_020038a8(heap, 0x3c));
+    work = func_020038a8(heap, 0x3c);
     work->mUnk_00 = gFieldSetup->mUnk_08;
     forcedLevel = gForcedAgLevel;
     if (forcedLevel != -1) {

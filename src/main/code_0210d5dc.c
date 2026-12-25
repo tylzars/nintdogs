@@ -243,9 +243,9 @@ void PushBalloonFromItems(struct ItemObject *item, s32 radius) {
                 if (diffX > negReach && (diffY = diff.y) < reach && diffY > negReach && (diffZ = diff.z) < reach &&
                     diffZ > negReach) {
                     if (diffX > 0) {
-                        sum.x += (reach - diffX);
+                        sum.x += reach - diffX;
                     } else {
-                        sum.x += (diffX - reach);
+                        sum.x += diffX - reach;
                     }
                     if (diffY > 0) {
                         sum.y += (reach - diffY << 1);
@@ -253,9 +253,9 @@ void PushBalloonFromItems(struct ItemObject *item, s32 radius) {
                         sum.y += (diffY - reach << 1);
                     }
                     if (diffZ > 0) {
-                        sum.z += (reach - diffZ);
+                        sum.z += reach - diffZ;
                     } else {
-                        sum.z += (diffZ - reach);
+                        sum.z += diffZ - reach;
                     }
                 }
             }

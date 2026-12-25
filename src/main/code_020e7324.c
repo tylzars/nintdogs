@@ -112,7 +112,7 @@ void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass)
         }
         if (candidateCount > 0) {
             pick = GetRandomBelow_inline(&seed, candidateCount);
-            work->mTrickList.mTricks[i] = (candidates)[pick];
+            work->mTrickList.mTricks[i] = candidates[pick];
             previous = ((s32 *) candidates)[pick];
         } else {
             work->mTrickList.mTricks[i] = 4;

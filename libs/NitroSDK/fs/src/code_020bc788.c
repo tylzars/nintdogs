@@ -63,7 +63,7 @@ void func_020bd108(struct PointChain *a0, struct Unk0207d42cB **a1, s32 a2, s32 
     s32 i;
     u32 v1;
 
-    v1 = (a2 * 0xc);
+    v1 = a2 * 0xc;
     a0->mPositions = func_020038a8(a1, v1);
     a0->mPrevPositions = func_020038a8(a1, v1);
     a0->mVelocities = func_020038a8(a1, v1);

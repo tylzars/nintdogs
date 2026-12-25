@@ -756,7 +756,7 @@ void UpdateBathEmitter43Part1(struct Unk02081174 *emitter) {
     dogSize = func_02028120(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(dogSize, 0x800), &frontAxis, &basePos, &endPos);
     sizeForStart = func_02028120(dog);
-    negSize = (1 - (s64) sizeForStart);
+    negSize = 1 - (s64) sizeForStart;
     AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis, &basePos, &startPos);
     sizeForEnd = func_02028120(dog);
     endPos.z += MUL_FIXED12_ROUNDED(sizeForEnd, 0x800);
@@ -795,7 +795,7 @@ void UpdateBathEmitter43Part2(struct Unk02081174 *emitter) {
     frontAxis.mAxis.y = axisY;
     frontAxis.mAxis.z = axisZ;
     dogSize = func_02028120(dog);
-    negSize = (1 - (s64) dogSize);
+    negSize = 1 - (s64) dogSize;
     AddScaledVec3((s32) ((negSize << 11) >> 12), &frontAxis.mAxis, &basePos, &startPos);
     sizeForEnd = func_02028120(dog);
     AddScaledVec3(MUL_FIXED12_ROUNDED(sizeForEnd, -0x1800), &frontAxis.mAxis, &basePos, &endPos);

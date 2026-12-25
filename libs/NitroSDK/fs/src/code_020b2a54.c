@@ -547,7 +547,7 @@ void func_020b4230(void) {
     v2 = rand();
     v3 = (v2 << 0xc) / 0x7fff;
     v4 = MUL_FIXED12_ROUNDED(v3, 0x168000);
-    v5 = ((s64) v4 * 0xb60b60b60bLL + 0x80000000000);
+    v5 = (s64) v4 * 0xb60b60b60bLL + 0x80000000000;
     data_02155620 = (s32) (v5 >> 44);
     if (v1 < 0x3fff) {
         data_02155630 = 0x1000;
@@ -694,7 +694,7 @@ void func_020b3dac(void) {
     v1 = rand();
     v2 = (v1 << 0xc) / 0x7fff;
     v3 = MUL_FIXED12_ROUNDED(v2, 0xf0000) + 0x3c000;
-    v4 = ((s64) v3 * 0xb60b60b60bLL + 0x80000000000);
+    v4 = (s64) v3 * 0xb60b60b60bLL + 0x80000000000;
     data_0215561c = (s32) (v4 >> 44);
     v5 = rand();
     v6 = (v5 << 0xc) / 0x7fff;

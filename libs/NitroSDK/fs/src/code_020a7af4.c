@@ -125,7 +125,7 @@ void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShif
     dir.y = dirY;
     dir.z = dirZ;
     if (item->mPrevUsedGrip == 0) {
-        product = ((s64) dirX * 0x19a + 0x800);
+        product = (s64) dirX * 0x19a + 0x800;
         dir.y = 0;
         item->mMotion.mVelocity.x = (s32) (product >> 12);
         upward = dir.y;
@@ -278,7 +278,7 @@ void RollItem(struct ItemObject *item, s32 rollRate) {
 
     speed = GetPlanarSpeed_inline(item);
     radians = MUL_FIXED12_ROUNDED(speed, rollRate);
-    scaled = ((s64) radians * 0x28be60db9391LL + 0x80000000000);
+    scaled = (s64) radians * 0x28be60db9391LL + 0x80000000000;
     turn = (s32) (scaled >> 32) >> 0xc;
     if (turn <= 2) {
         return;

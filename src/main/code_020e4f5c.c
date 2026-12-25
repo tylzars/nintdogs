@@ -135,7 +135,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 SetupWalkMeetField(args->mDogIndex);
                 func_02002fc0(task, RunField);
                 func_02002e60(task, NULL);
-                gWalkRun->mUnk_04 = (s16) (1);
+                gWalkRun->mUnk_04 = (s16) 1;
                 break;
             case 0x12:
                 RunOverlayEntry(0x15, (void *) 1);
