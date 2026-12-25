@@ -360,9 +360,9 @@ void func_020e5300(struct Unk0203b934_108 *a0) {
                     if (a0->mUnk_7c == v4) {
                         return;
                     }
-                    func_020e0c84(a0);
+                    ResetFieldItem(a0);
                     a0->mUnk_7c = v4;
-                    func_020df848(a0);
+                    RequestFieldItemLoad(a0);
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {

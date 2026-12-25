@@ -4,22 +4,22 @@
 
 struct Unk0203b934_108;
 
-extern s32 data_02144478;
-extern u16 data_0214447c[];
-extern u16 data_02144480[];
+extern s32 gIsTitlePending;
+extern u16 gEmptyMessageInsert[];
+extern u16 gEmptyDogMessageInsert[];
 extern s32 data_02159e98;
 
-u16 *func_020df8dc(s32 a0, s32 a1);
-u16 *func_020df9f4(s32 a0, s32 a1);
-u16 *func_020dfa74(s32 a0, s32 a1);
-void func_020dfaf8(void);
-void func_020dfb04(void);
-s32 *func_020dfb18(void);
-s32 func_020dfb2c(void);
-void func_020dfb3c(struct Unk0203b934_108 *a0);
-void func_020dfbf0(struct Unk0203b934_108 *a0);
-void func_020dfe10(struct Unk0203b934_108 *a0);
-void func_020dff0c(struct Unk0203b934_108 *a0);
-void func_020e004c(struct Unk0203b934_108 *a0, s32 a1);
-s32 func_020e03ac(struct Unk0203b934_108 *a0, s32 a1);
-void func_020e0418(struct Unk0203b934_108 *a0);
+u16 *GetFieldMessageInsert(s32 tag, s32 index);
+u16 *GetFirstDogMessageInsert(s32 tag, s32 index);
+u16 *GetSelectedDogMessageInsert(s32 tag, s32 index);
+void GetOwnerProfileWrapper(void);
+void RequestInteriorNotice(void);
+s32 *ClearTitlePending(void);
+BOOL IsTitlePending(void);
+void UpdateMainMenuState(struct Unk0203b934_108 *field);
+void ApplyMainMenuPick(struct Unk0203b934_108 *field);
+void UpdateItemListState(struct Unk0203b934_108 *field);
+void ApplyItemListPick(struct Unk0203b934_108 *field);
+void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId);
+s32 SetItemServingCount(struct Unk0203b934_108 *field, s32 itemId);
+void UpdateItemUseState(struct Unk0203b934_108 *field);

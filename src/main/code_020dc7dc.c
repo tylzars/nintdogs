@@ -94,7 +94,7 @@ void RequestFieldStateEx(struct Unk0203b934_108 *control, s32 state, s32 arg) {
             return;
         case 0x15:
             *(struct Unk020e85f4B *) &control->mUnk_112 = *(struct Unk020e85f4B *) &control->mUnk_10e;
-            func_020e0af4(control);
+            ReturnFieldItem(control);
             return;
         case 0:
         case 1:
@@ -240,16 +240,16 @@ void func_020de854(struct Unk0203b934_108 *control) {
                 switch (refusal) {
                     case TRICK_REFUSAL_LESSONS:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            OpenMessageWindow(2, 0xc1c, NULL, func_020dfa74, NULL);
+                            OpenMessageWindow(2, 0xc1c, NULL, GetSelectedDogMessageInsert, NULL);
                         } else {
-                            OpenMessageWindow(2, 0xc1c, 0, func_020dfa74, 1);
+                            OpenMessageWindow(2, 0xc1c, 0, GetSelectedDogMessageInsert, 1);
                         }
                         break;
                     case TRICK_REFUSAL_LIST_FULL:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            OpenMessageWindow(2, 0xc1c, 1, func_020dfa74, NULL);
+                            OpenMessageWindow(2, 0xc1c, 1, GetSelectedDogMessageInsert, NULL);
                         } else {
-                            OpenMessageWindow(2, 0xc1c, 1, func_020dfa74, 1);
+                            OpenMessageWindow(2, 0xc1c, 1, GetSelectedDogMessageInsert, 1);
                         }
                         break;
                 }
@@ -526,13 +526,13 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             func_020e9b70(control);
             break;
         case 4:
-            func_020dfb3c(control);
+            UpdateMainMenuState(control);
             break;
         case 5:
-            func_020dfe10(control);
+            UpdateItemListState(control);
             break;
         case 6:
-            func_020e0418(control);
+            UpdateItemUseState(control);
             break;
         case 0xb:
             func_020ec8f8(control);
@@ -553,7 +553,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             func_020e42f4(control);
             break;
         case 8:
-            func_020e4110(control);
+            UpdateCompeSelectState(control);
             break;
         case 9:
             func_020e9a9c(control);
@@ -592,7 +592,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             func_020ea53c(control);
             break;
         case 0x1a:
-            func_020e0cd8(control);
+            UpdateDiscDogCompeState(control);
             break;
         case 0x1b:
             func_020e6378(control);
@@ -613,10 +613,10 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             func_020ec844(control);
             break;
         case 0x21:
-            func_020e2220(control);
+            UpdateDogSelectState(control);
             break;
         case 3:
-            func_020e2a94(control);
+            UpdateScriptState(control);
             break;
         case 0x22:
             func_020e4d04(control);
@@ -881,7 +881,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 8;
             control->mUnk_20 |= 2;
             control->mUnk_4c = func_020de630;
-            if (data_02144478 != 0) {
+            if (gIsTitlePending != 0) {
                 control->mUnk_26 = 1;
                 RequestTitleScene();
             } else {
@@ -1104,7 +1104,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
         case 1:
             control->mUnk_20 |= 0x10;
             control->mUnk_24 = 2;
-            func_020e0dfc(control);
+            InitDiscDogCompeState(control);
             control->mUnk_48 = func_020deb00;
             control->mUnk_4c = func_020de614;
             break;
@@ -1223,7 +1223,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             break;
     }
     data_02159e94 = control;
-    func_020066f0(9, func_020dfaf8);
+    func_020066f0(9, GetOwnerProfileWrapper);
     return control;
 }
 
@@ -1250,9 +1250,9 @@ void OpenPendingFieldMessage(struct Unk0203b934_108 *control) {
         return;
     }
     if (message->mUnk_02 != 0) {
-        OpenMessageWindow(file, message->mUnk_04, NULL, func_020df8dc, 1);
+        OpenMessageWindow(file, message->mUnk_04, NULL, GetFieldMessageInsert, 1);
     } else {
-        OpenMessageWindow(file, message->mUnk_04, NULL, func_020df8dc, NULL);
+        OpenMessageWindow(file, message->mUnk_04, NULL, GetFieldMessageInsert, NULL);
     }
     message->mUnk_00 = 0xffff;
     message->mUnk_02 = 0;
@@ -1292,9 +1292,9 @@ void UpdateFieldMessageTimer(struct Unk0203b934_108 *control) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        OpenMessageWindow(2, 0xc44, NULL, func_020df9f4, NULL);
+        OpenMessageWindow(2, 0xc44, NULL, GetFirstDogMessageInsert, NULL);
     } else {
-        OpenMessageWindow(2, 0xc44, 0, func_020df9f4, 1);
+        OpenMessageWindow(2, 0xc44, 0, GetFirstDogMessageInsert, 1);
     }
     control->mUnk_120 = 0x708;
 }

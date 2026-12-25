@@ -56,7 +56,7 @@ void func_020c26bc(struct ItemObject *a0) {
                 func_020afb54(a0, data_02159ea8->mUnk_02);
                 func_0208deb4(0, 0x96);
             } else if (a0->mMotion.mPos.x < -GetRoadEdgeX()) {
-                func_020e0c84(data_02159e94);
+                ResetFieldItem(data_02159e94);
                 func_ov004_0215a6b4();
             }
             break;

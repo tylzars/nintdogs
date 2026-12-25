@@ -558,7 +558,7 @@ void *CreateFieldView3d(void *heap) {
             func_020a5de0(0);
             break;
     }
-    data_02159ea0->mUnk_0c = func_020ca5ec(view, 0);
+    gDayColors->mUnk_0c = func_020ca5ec(view, 0);
     func_020034bc(viewHeap);
     func_02043794();
     dogHeap = func_02003558(heap);
@@ -635,7 +635,7 @@ void ReleaseField(void) {
     if (gConsole) {
         ReleaseConsole();
     }
-    func_020e2db8();
+    ClearCompeLogoPointer();
     func_020cbd60();
     ReleaseSceneDirArchive();
     kind = data_02159e7c->mUnk_00;
@@ -671,7 +671,7 @@ void ReleaseField(void) {
     ReleaseG3dManager();
     ReleaseBlockExchange();
     ReleaseFieldDisplay();
-    func_020e3c5c();
+    ClearDayColorsPointer();
     func_020075a4();
     func_02006894();
     func_02003498();
@@ -827,7 +827,7 @@ s32 LoadField(void *args) {
     if (setup->mUnk_00 == 7) {
         CreateBlockExchange(heap, work->mUnk_1c, 0x74f8);
     }
-    func_020e3c70(heap);
+    CreateDayColors(heap);
     func_020075b8(heap);
     sceneSetup = data_02159e7c;
     sceneKind = sceneSetup->mUnk_00;
@@ -855,7 +855,7 @@ s32 LoadField(void *args) {
             RequestScriptScene(0x13);
             break;
         case 0xc002:
-            func_020e3078(heap, sceneSetup->mUnk_06, data_02159e74->mUnk_00);
+            CreateCompeLogo(heap, sceneSetup->mUnk_06, data_02159e74->mUnk_00);
             break;
         case 0x8003:
             CreateConsole(5, heap);
@@ -936,7 +936,7 @@ s32 LoadField(void *args) {
         SetConsoleSubOamBuffer(data_02159e74->mUnk_10);
     }
     ApplyFieldDisplay();
-    func_020e3018();
+    UploadCompeLogo();
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         gMessageWindow->mUnk_a8 = 0;
     } else {
@@ -1009,7 +1009,7 @@ s32 LoadField(void *args) {
                     }
                     break;
             }
-            if (func_020dfb2c() != 0) {
+            if (IsTitlePending() != 0) {
                 func_0208e084(0, 0x46, 0);
             }
             break;
@@ -1059,7 +1059,7 @@ s32 LoadField(void *args) {
             break;
     }
     if (data_02159e7c->mUnk_00 == 0) {
-        func_020dfb18();
+        ClearTitlePending();
     }
     return func_020058f0();
 }

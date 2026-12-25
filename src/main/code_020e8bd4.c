@@ -114,7 +114,7 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
             a0->mUnk_102 = 2;
             OpenMessageWindow(2, 0xce7, 0, func_020ea260, 0);
             func_020c2648(v3);
-            func_020e0c84(a0);
+            ResetFieldItem(a0);
             func_0208d438(0x1d, 0x7f);
             return;
         case 2:

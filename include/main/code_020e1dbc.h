@@ -9,9 +9,9 @@ struct Unk020e1d68;
 struct Unk020e2080;
 struct Unk020e20ec;
 struct Unk020e2140;
-struct Unk020e2820;
+struct CompeLogoTask;
 struct Unk020e2924Z;
-struct Unk02144490;
+struct DogSelectRefusalMessage;
 
 struct Unk020e20ec {
     /* 00 */ u8 pad_00[0x4];
@@ -30,7 +30,7 @@ struct Unk020e2140 {
     /* 8 */ s16 mUnk_08;
 };
 
-struct Unk020e2820 {
+struct CompeLogoTask {
     /* 00 */ u16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u16 mUnk_04;
@@ -40,7 +40,7 @@ struct Unk020e2820 {
     /* 10 */ void (*mUnk_10)();
     /* 14 */ void (*mUnk_14)();
     /* 18 */ u8 pad_18[0x4];
-    /* 1c */ s16 mUnk_1c;
+    /* 1c */ s16 mEffectTimer;
 };
 
 struct Unk020e2924Z {
@@ -50,25 +50,25 @@ struct Unk020e2924Z {
     /* c */ s32 pad_0c[1];
 };
 
-struct Unk02144490 {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+struct DogSelectRefusalMessage {
+    /* 0 */ u16 mMessageId;
+    /* 2 */ u16 mVariant;
 };
 
-extern struct Unk02144490 data_02144490[];
+extern struct DogSelectRefusalMessage gDogSelectRefusalMessages[];
 
-void func_020e1dbc(struct Unk020e1d68 *a0);
-void func_020e202c(void);
-struct Unk020dc008 *func_020e2030(struct Unk0207d42cB **a0, void *a1);
-s32 func_020e2080(struct Unk020e2080 *a0);
-void func_020e20ec(struct Unk020e20ec *a0);
-void func_020e2140(struct Unk020e20ec *a0);
-void func_020e221c(void);
-void func_020e2220(struct Unk0203b934_108 *a0);
-void func_020e2284(struct Unk0203b934_108 *a0);
-s32 func_020e251c(s32 a0);
-u16 *func_020e279c(s32 a0, s32 a1);
-struct Unk020e2820 *func_020e27d8(struct Unk0207d42cB **a0);
-void func_020e2820(struct Unk020e2820 *a0);
-void func_020e2924(void);
-void func_020e2a90(void);
+void ApplyFieldExitRequest(struct Unk020e1d68 *task);
+void NopFieldExitTaskCallback(void);
+struct Unk020dc008 *CreateDogSelectTask(struct Unk0207d42cB **heap, void *args);
+s32 GetDogSelectMessageVariant(struct Unk020e2080 *task);
+void UpdateDogSelectTask(struct Unk020e20ec *task);
+void SetDogSelectTaskResult(struct Unk020e20ec *task);
+void NopDogSelectTaskCallback(void);
+void UpdateDogSelectState(struct Unk0203b934_108 *field);
+void UpdateDogSelectPrompt(struct Unk0203b934_108 *field);
+s32 GetDogSelectRefusal(s32 dogSlot);
+u16 *GetPickedDogNameInsert(s32 tag, s32 a1);
+struct CompeLogoTask *CreateCompeLogoTask(struct Unk0207d42cB **heap);
+void UpdateCompeLogoTask(struct CompeLogoTask *task);
+void EmitCompeLogoEffects(void);
+void NopCompeLogoTaskCallback(void);

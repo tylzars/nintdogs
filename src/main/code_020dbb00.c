@@ -130,7 +130,7 @@ void func_020dc5cc(s32 number) {
     if (control->mUnk_7c == -1) {
         return;
     }
-    func_020df848(control);
+    RequestFieldItemLoad(control);
 }
 
 BOOL GetTouchTargetPos(struct Unk0203b934_108 *control, Vec3 *out) {
@@ -369,31 +369,31 @@ void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, v
     work = NULL;
     switch (mode) {
         case 0xc000:
-            work = func_020e0e38(heap);
+            work = CreateKennelIntroTask(heap);
             break;
         case 0:
         case 0xa:
         case 0xf:
         case 0x12:
-            work = func_020e1d20(heap, args);
+            work = CreateFieldExitTask(heap, args);
             break;
         case 0xc:
             work = func_020e8504(heap);
             break;
         case 1:
-            work = func_020e1328(heap, compeArgs, args);
+            work = CreateDiscDogCompeTask(heap, compeArgs, args);
             break;
         case 3:
-            work = func_020e328c(heap, compeArgs, args);
+            work = CreateAgilityCompeTask(heap, compeArgs, args);
             break;
         case 4:
             work = func_020e6438(heap, compeArgs, args);
             break;
         case 2:
-            work = func_020e2030(heap, args);
+            work = CreateDogSelectTask(heap, args);
             break;
         case 0xc002:
-            work = func_020e27d8(heap);
+            work = CreateCompeLogoTask(heap);
             break;
         case 6:
             work = func_020e859c(heap, args);
@@ -402,7 +402,7 @@ void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, v
             work = func_020e44d8(heap, args);
             break;
         case 0x8003:
-            work = func_020e2b64(heap);
+            work = CreateCompeEndTask(heap);
             break;
         case 8:
         case 0x10:

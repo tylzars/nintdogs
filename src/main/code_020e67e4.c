@@ -139,7 +139,7 @@ void func_020e6a44(struct DogShowModeWork *a0) {
         v18 = 0;
     }
     func_020e6be8(a0->mRanking, func_020e6cb4(a0), v12, v16, v18);
-    func_020e198c(a0, a0->mRanking);
+    ApplyCompeResult(a0, a0->mRanking);
     a0->mState = 0x807;
     a0->mStateFrames = 0;
 }

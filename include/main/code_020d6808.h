@@ -176,7 +176,7 @@ struct Unk02159e80B {
 };
 
 extern struct Unk02159e80B *data_02159e80;
-extern struct Unk02159ea0B *data_02159ea0;
+extern struct Unk02159ea0B *gDayColors;
 
 void *CreateFieldView3d(void *heap);
 

@@ -365,7 +365,8 @@ void *GetScriptTagText(s32 tag, s32 entry) {
             if (entry == 0) {
                 entry = data_02159e74->mUnk_34->mUnk_04;
             }
-            FormatDecimal(func_020e1c8c(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, entry) / 100, data_02159ed8);
+            FormatDecimal(LookupCompePrizeMoney(data_02159e7c->mUnk_06, data_02159e74->mUnk_00, entry) / 100,
+                          data_02159ed8);
             return data_02159ed8;
         case 0x30011:
             FormatDecimal(gPanel->mUnk_160.mUnk_18, gScriptNumberText);

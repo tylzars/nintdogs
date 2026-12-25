@@ -34,49 +34,49 @@
 #include "ov006/code_021612f0.h"
 #include "ov006/code_021609f4.h"
 
-void func_020e4110(struct Unk0203b934_108 *a0) {
-    switch (a0->mUnk_2e) {
+void UpdateCompeSelectState(struct Unk0203b934_108 *field) {
+    switch (field->mUnk_2e) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             break;
         case 1:
-            if (TryLeaveIdleField(a0) != 0) {
+            if (TryLeaveIdleField(field) != 0) {
                 return;
             }
-            if (a0->mUnk_2a == 1) {
+            if (field->mUnk_2a == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                a0->mUnk_2a = 0;
+                field->mUnk_2a = 0;
                 ResetCompeSelection();
                 return;
             }
             if (gConsole->mKeepPressDone == 1) {
-                RequestFieldState(a0, 4);
-                StartFieldLeave(a0, 0);
+                RequestFieldState(field, 4);
+                StartFieldLeave(field, 0);
                 func_020f9a28();
                 return;
             }
             switch (gConsole->mCompeChoice) {
                 case 1:
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
-                    a0->mUnk_100 = 4;
+                    field->mUnk_2e = 2;
+                    field->mUnk_30 = 0;
+                    field->mUnk_100 = 4;
                     break;
                 case 0:
                     if (HasDisc() != 0) {
-                        a0->mUnk_2e = 2;
-                        a0->mUnk_30 = 0;
-                        a0->mUnk_100 = 3;
+                        field->mUnk_2e = 2;
+                        field->mUnk_30 = 0;
+                        field->mUnk_100 = 3;
                     } else {
-                        a0->mUnk_2a = 1;
-                        OpenMessageWindow(0, 0x452, 0, 0, 0);
+                        field->mUnk_2a = 1;
+                        OpenMessageWindow(0, 0x452, 0, NULL, 0);
                     }
                     break;
                 case 2:
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
-                    a0->mUnk_100 = 5;
+                    field->mUnk_2e = 2;
+                    field->mUnk_30 = 0;
+                    field->mUnk_100 = 5;
                     break;
             }
             break;
@@ -84,11 +84,11 @@ void func_020e4110(struct Unk0203b934_108 *a0) {
         case 3:
             break;
         case 4:
-            if (IsFieldLeaveDone(a0) != 0) {
-                EnterNextFieldState(a0);
+            if (IsFieldLeaveDone(field) != 0) {
+                EnterNextFieldState(field);
             }
             break;
     }
 }
 
-void func_020e410c(void) {}
+void NopDayColorsCallback(void) {}

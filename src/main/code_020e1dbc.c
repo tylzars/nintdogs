@@ -32,232 +32,233 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct Unk02144490 data_02144490[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},
-                                       {0x451, 1}, {0x451, 2}, {0x451, 3}};
+struct DogSelectRefusalMessage gDogSelectRefusalMessages[7] = {{0x44f, 0}, {0x450, 0}, {0x451, 0}, {0x453, 0},
+                                                               {0x451, 1}, {0x451, 2}, {0x451, 3}};
 
-void func_020e2a90(void) {}
+void NopCompeLogoTaskCallback(void) {}
 
-static inline void *func_020e2924_inline2(void) {
+static inline void *GetCompeLogoEffectManager(void) {
     if (data_0215a070) {
         return data_0215a070->mUnk_00;
     }
-    return 0;
+    return NULL;
 }
 
-void func_020e2924(void) {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s16 v4;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    void *v5;
-    Vec3 b0;
+void EmitCompeLogoEffects(void) {
+    s32 seed;
+    s32 nextSeed;
+    s16 radiusRandom;
+    s16 heightRandom;
+    s32 radius;
+    s32 sine;
+    s32 cosine;
+    void *manager;
+    Vec3 pos;
 
-    v1 = (u32) OS_GetTick() * 0x10dcd + 1;
-    v2 = v1 * 0x10dcd + 1;
-    v3 = (u16) (v2 & 0xfff);
-    v4 = (u16) (v1 & 0xfff);
-    v7 = MUL_FIXED12_ROUNDED(v3, 0x17000) + 0xc000;
-    v8 = FX_SinCosTable_[(u16) (v2 * 0x10dcd + 1) >> 4 << 1];
-    v9 = FX_SinCosTable_[((u16) (v2 * 0x10dcd + 1) >> 4 << 1) + 1];
-    SetVec3_inline(&b0, MUL_FIXED12_ROUNDED(v7, v8), MUL_FIXED12_ROUNDED(v4, 0x10000) + 0x16000,
-                   MUL_FIXED12_ROUNDED(v7, v9));
-    v5 = func_020e2924_inline2();
-    SPLManager_CreateEmitter(v5, 0xc, &b0);
-    SPLManager_CreateEmitter(v5, 0xb, &b0);
-    SPLManager_CreateEmitter(v5, 0xd, &b0);
-    func_0208f0e4(1, &b0);
+    seed = (u32) OS_GetTick() * 0x10dcd + 1;
+    nextSeed = seed * 0x10dcd + 1;
+    radiusRandom = (u16) (nextSeed & 0xfff);
+    heightRandom = (u16) (seed & 0xfff);
+    radius = MUL_FIXED12_ROUNDED(radiusRandom, 0x17000) + 0xc000;
+    sine = FX_SinCosTable_[(u16) (nextSeed * 0x10dcd + 1) >> 4 << 1];
+    cosine = FX_SinCosTable_[((u16) (nextSeed * 0x10dcd + 1) >> 4 << 1) + 1];
+    SetVec3_inline(&pos, MUL_FIXED12_ROUNDED(radius, sine), MUL_FIXED12_ROUNDED(heightRandom, 0x10000) + 0x16000,
+                   MUL_FIXED12_ROUNDED(radius, cosine));
+    manager = GetCompeLogoEffectManager();
+    SPLManager_CreateEmitter(manager, 0xc, &pos);
+    SPLManager_CreateEmitter(manager, 0xb, &pos);
+    SPLManager_CreateEmitter(manager, 0xd, &pos);
+    func_0208f0e4(1, &pos);
 }
 
-void func_020e2820(struct Unk020e2820 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateCompeLogoTask(struct CompeLogoTask *task) {
+    s32 step;
+    s32 frames;
+    s32 timer;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    step = task->mUnk_04;
+    switch (step) {
         default:
             return;
         case 0:
-            a0->mUnk_04 = 0x500;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x500;
+            task->mUnk_06 = 0;
             return;
         case 0x500:
-            a0->mUnk_06++;
-            if (a0->mUnk_06 > 0x1e) {
-                func_020e2dcc();
+            task->mUnk_06++;
+            if (task->mUnk_06 > 0x1e) {
+                StartCompeLogo();
             }
-            v2 = a0->mUnk_06;
-            if (v2 >= 0x1e) {
-                if (v2 % 0x1e == 0) {
-                    a0->mUnk_1c = (u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 0x15) >> 0x10;
+            frames = task->mUnk_06;
+            if (frames >= 0x1e) {
+                if (frames % 0x1e == 0) {
+                    task->mEffectTimer = (u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 0x15) >> 0x10;
                 }
             }
-            v3 = a0->mUnk_1c;
-            if (v3 > 0) {
-                a0->mUnk_1c = v3 - 1;
+            timer = task->mEffectTimer;
+            if (timer > 0) {
+                task->mEffectTimer = timer - 1;
             }
-            if (a0->mUnk_1c == 0) {
-                a0->mUnk_1c = -1;
-                func_020e2924();
+            if (task->mEffectTimer == 0) {
+                task->mEffectTimer = -1;
+                EmitCompeLogoEffects();
             }
-            if (a0->mUnk_06 > 0xc8) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
+            if (task->mUnk_06 > 0xc8) {
+                task->mUnk_04 = 1;
+                task->mUnk_0c = 1;
             }
             return;
     }
 }
 
-struct Unk020e2820 *func_020e27d8(struct Unk0207d42cB **a0) {
-    struct Unk020e2820 *v1;
+struct CompeLogoTask *CreateCompeLogoTask(struct Unk0207d42cB **heap) {
+    struct CompeLogoTask *task;
 
-    v1 = func_020038a8(a0, 0x20);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 3;
-    v1->mUnk_10 = func_020e2820;
-    v1->mUnk_14 = func_020e2a90;
-    v1->mUnk_1c = -1;
-    return v1;
+    task = func_020038a8(heap, 0x20);
+    InitFieldModeWork(task);
+    task->mUnk_00 = 3;
+    task->mUnk_10 = UpdateCompeLogoTask;
+    task->mUnk_14 = NopCompeLogoTaskCallback;
+    task->mEffectTimer = -1;
+    return task;
 }
 
-u16 *func_020e279c(s32 a0, s32 a1) {
-    u16 *v1;
+u16 *GetPickedDogNameInsert(s32 tag, s32 a1) {
+    u16 *name;
 
-    v1 = 0;
-    if (a0 == 0x30002) {
-        v1 = func_0202816c(func_01ffdb08(GetPickedDogIndex()))->mUnk_78;
+    name = NULL;
+    if (tag == 0x30002) {
+        name = func_0202816c(func_01ffdb08(GetPickedDogIndex()))->mUnk_78;
     }
-    return v1;
+    return name;
 }
 
-s32 func_020e251c(s32 a0) {
-    void *v1;
-    struct Unk020cf098 *v2;
-    s32 v3;
-    struct Unk020e2080 *v4;
-    s32 v5;
-    struct Unk0214d750B *v6;
-    struct Unk0214d750B *v7;
-    struct Unk0214d750B *v8;
-    struct Unk0214d750B *v9;
+s32 GetDogSelectRefusal(s32 dogSlot) {
+    void *dog;
+    struct Unk020cf098 *save;
+    s32 refusal;
+    struct Unk020e2080 *task;
+    s32 purpose;
+    struct Unk0214d750B *walkClock;
+    struct Unk0214d750B *discClock;
+    struct Unk0214d750B *showClock;
+    struct Unk0214d750B *agilityClock;
 
-    v1 = func_01ffdb08(a0);
-    v2 = func_0202816c(v1);
-    v3 = -1;
-    v4 = data_02159e74->mUnk_04;
-    v5 = v4->mUnk_00 != 7 ? 0 : v4->mUnk_1c->mUnk_04;
-    switch (v5) {
+    dog = func_01ffdb08(dogSlot);
+    save = func_0202816c(dog);
+    refusal = -1;
+    task = data_02159e74->mUnk_04;
+    purpose = task->mUnk_00 != 7 ? 0 : task->mUnk_1c->mUnk_04;
+    switch (purpose) {
         case 6:
-            if (IsDogSettledIn(v2) == 0) {
-                v3 = 0;
+            if (IsDogSettledIn(save) == 0) {
+                refusal = 0;
             } else {
-                v6 = data_0214d750;
-                if (IsDogRestedForWalk(v2, &v6->mUnk_1c, &v6->mUnk_2c) == 0) {
-                    v3 = 1;
+                walkClock = data_0214d750;
+                if (IsDogRestedForWalk(save, &walkClock->mUnk_1c, &walkClock->mUnk_2c) == 0) {
+                    refusal = 1;
                 }
             }
             break;
         case 7:
-            if (IsDogSettledIn(v2) == 0) {
-                v3 = 0;
+            if (IsDogSettledIn(save) == 0) {
+                refusal = 0;
             }
             break;
         case 1:
-            if (IsDogSettledIn(v2) == 0) {
-                v3 = 0;
+            if (IsDogSettledIn(save) == 0) {
+                refusal = 0;
             } else {
-                v7 = data_0214d750;
-                if (IsContestLimitReached(v2, &v7->mUnk_1c, &v7->mUnk_2c) != 0) {
-                    v3 = 2;
-                } else if (func_02027f68(v1, 3) == 0x2710) {
-                    v3 = 4;
-                } else if (func_02027f68(v1, 4) == 0x2710) {
-                    v3 = 5;
-                } else if (func_02027f68(v1, 7) == 0) {
-                    v3 = 6;
+                discClock = data_0214d750;
+                if (IsContestLimitReached(save, &discClock->mUnk_1c, &discClock->mUnk_2c) != 0) {
+                    refusal = 2;
+                } else if (func_02027f68(dog, 3) == 0x2710) {
+                    refusal = 4;
+                } else if (func_02027f68(dog, 4) == 0x2710) {
+                    refusal = 5;
+                } else if (func_02027f68(dog, 7) == 0) {
+                    refusal = 6;
                 }
             }
             break;
         case 3:
-            if (IsDogSettledIn(v2) == 0) {
-                v3 = 0;
+            if (IsDogSettledIn(save) == 0) {
+                refusal = 0;
             } else {
-                v8 = data_0214d750;
-                if (IsContestLimitReached(v2, &v8->mUnk_1c, &v8->mUnk_2c) != 0) {
-                    v3 = 2;
-                } else if (func_02027f68(v1, 3) == 0x2710) {
-                    v3 = 4;
-                } else if (func_02027f68(v1, 4) == 0x2710) {
-                    v3 = 5;
-                } else if (func_02027f68(v1, 7) == 0) {
-                    v3 = 6;
+                showClock = data_0214d750;
+                if (IsContestLimitReached(save, &showClock->mUnk_1c, &showClock->mUnk_2c) != 0) {
+                    refusal = 2;
+                } else if (func_02027f68(dog, 3) == 0x2710) {
+                    refusal = 4;
+                } else if (func_02027f68(dog, 4) == 0x2710) {
+                    refusal = 5;
+                } else if (func_02027f68(dog, 7) == 0) {
+                    refusal = 6;
                 }
             }
             break;
         case 2:
-            if (IsDogSettledIn(v2) == 0) {
-                v3 = 0;
+            if (IsDogSettledIn(save) == 0) {
+                refusal = 0;
             } else {
-                v9 = data_0214d750;
-                if (IsContestLimitReached(v2, &v9->mUnk_1c, &v9->mUnk_2c) != 0) {
-                    v3 = 2;
-                } else if (v2->mUnk_6a <= 0) {
-                    v3 = 3;
-                } else if (func_02027f68(v1, 3) == 0x2710) {
-                    v3 = 4;
-                } else if (func_02027f68(v1, 4) == 0x2710) {
-                    v3 = 5;
-                } else if (func_02027f68(v1, 7) == 0) {
-                    v3 = 6;
+                agilityClock = data_0214d750;
+                if (IsContestLimitReached(save, &agilityClock->mUnk_1c, &agilityClock->mUnk_2c) != 0) {
+                    refusal = 2;
+                } else if (save->mUnk_6a <= 0) {
+                    refusal = 3;
+                } else if (func_02027f68(dog, 3) == 0x2710) {
+                    refusal = 4;
+                } else if (func_02027f68(dog, 4) == 0x2710) {
+                    refusal = 5;
+                } else if (func_02027f68(dog, 7) == 0) {
+                    refusal = 6;
                 }
             }
             break;
         case 4:
         case 5:
-            if (IsDogSettledIn(v2) == 0) {
-                v3 = 0;
+            if (IsDogSettledIn(save) == 0) {
+                refusal = 0;
             }
             break;
     }
-    return v3;
+    return refusal;
 }
 
-void func_020e2284(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    struct Unk02144490 *v10;
-    s32 v2;
-    s16 v3;
-    s16 v4;
-    struct MessageWindow *v5;
-    s32 v6;
-    s16 v7;
-    s16 v8;
+void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
+    s32 promptStep;
+    struct DogSelectRefusalMessage *message;
+    s32 refusal;
+    s16 dogCount;
+    s16 slot;
+    struct MessageWindow *window;
+    s32 choice;
+    s16 otherCount;
+    s16 otherSlot;
 
-    v1 = a0->mUnk_2a;
-    switch (v1) {
+    promptStep = field->mUnk_2a;
+    switch (promptStep) {
         default:
             return;
         case 0:
             if (gConsole->mKeepPressDone == 1) {
-                a0->mUnk_6c = -2;
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
+                field->mUnk_6c = -2;
+                field->mUnk_2e = 2;
+                field->mUnk_30 = 0;
                 return;
             }
             if (GetPickedDogIndex() < 0) {
                 return;
             }
-            v2 = func_020e251c(GetPickedDogIndex());
-            if (v2 != -1) {
-                v10 = &data_02144490[v2];
-                a0->mUnk_2a = 1;
-                OpenMessageWindow(0, v10->mUnk_00, v10->mUnk_02, func_020e279c, 0);
+            refusal = GetDogSelectRefusal(GetPickedDogIndex());
+            if (refusal != -1) {
+                message = &gDogSelectRefusalMessages[refusal];
+                field->mUnk_2a = 1;
+                OpenMessageWindow(0, message->mMessageId, message->mVariant, GetPickedDogNameInsert, 0);
             } else {
-                a0->mUnk_2a = 2;
-                OpenMessageWindow(0, 0x44d, func_020e2080(data_02159e74->mUnk_04), func_020e279c, 0);
+                field->mUnk_2a = 2;
+                OpenMessageWindow(0, 0x44d, GetDogSelectMessageVariant(data_02159e74->mUnk_04), GetPickedDogNameInsert,
+                                  0);
             }
             func_020a5c0c(GetPickedDogIndex());
             return;
@@ -265,74 +266,74 @@ void func_020e2284(struct Unk0203b934_108 *a0) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            v3 = 0;
-            for (v4 = 0; v4 < 3; v4++) {
-                if (func_01ffdb08(v4) != 0) {
-                    v3++;
+            dogCount = 0;
+            for (slot = 0; slot < 3; slot++) {
+                if (func_01ffdb08(slot) != NULL) {
+                    dogCount++;
                 }
             }
-            if (v3 > 1) {
+            if (dogCount > 1) {
                 ResetDogSelection();
-                a0->mUnk_2a = 0;
+                field->mUnk_2a = 0;
                 func_020a5bf0();
                 return;
             }
-            a0->mUnk_6c = -2;
-            a0->mUnk_2e = 2;
-            a0->mUnk_30 = 0;
+            field->mUnk_6c = -2;
+            field->mUnk_2e = 2;
+            field->mUnk_30 = 0;
             return;
         case 2:
-            v5 = gMessageWindow;
-            if (v5->mIsClosed == 0) {
+            window = gMessageWindow;
+            if (window->mIsClosed == 0) {
                 return;
             }
-            v6 = v5->mChoice;
-            switch (v6) {
+            choice = window->mChoice;
+            switch (choice) {
                 default:
                     return;
                 case 0:
-                    a0->mUnk_6c = GetPickedDogIndex();
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
+                    field->mUnk_6c = GetPickedDogIndex();
+                    field->mUnk_2e = 2;
+                    field->mUnk_30 = 0;
                     return;
                 case 1:
-                    v7 = 0;
-                    for (v8 = 0; v8 < 3; v8++) {
-                        if (func_01ffdb08(v8) != 0) {
-                            v7++;
+                    otherCount = 0;
+                    for (otherSlot = 0; otherSlot < 3; otherSlot++) {
+                        if (func_01ffdb08(otherSlot) != NULL) {
+                            otherCount++;
                         }
                     }
-                    if (v7 > 1) {
+                    if (otherCount > 1) {
                         ResetDogSelection();
-                        a0->mUnk_2a = 0;
+                        field->mUnk_2a = 0;
                         func_020a5bf0();
                         return;
                     }
-                    a0->mUnk_6c = -2;
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
+                    field->mUnk_6c = -2;
+                    field->mUnk_2e = 2;
+                    field->mUnk_30 = 0;
                     return;
             }
             break;
     }
 }
 
-void func_020e2220(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateDogSelectState(struct Unk0203b934_108 *field) {
+    s32 step;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    step = field->mUnk_2e;
+    switch (step) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 1:
-            func_020e2284(a0);
+            UpdateDogSelectPrompt(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(field) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             return;
         case 2:
         case 3:
@@ -341,75 +342,75 @@ void func_020e2220(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e221c(void) {}
+void NopDogSelectTaskCallback(void) {}
 
-void func_020e2140(struct Unk020e20ec *a0) {
-    struct Unk020e2140 *v1;
-    s32 v2;
-    struct Unk020cf098 *v3;
-    s32 v4;
+void SetDogSelectTaskResult(struct Unk020e20ec *task) {
+    struct Unk020e2140 *args;
+    s32 dogSlot;
+    struct Unk020cf098 *save;
+    s32 purpose;
 
     if (data_02159e94->mUnk_6c == -1) {
         return;
     }
-    a0->mUnk_04 = 1;
-    a0->mUnk_0c = 1;
-    v1 = a0->mUnk_1c;
-    if (!v1) {
+    task->mUnk_04 = 1;
+    task->mUnk_0c = 1;
+    args = task->mUnk_1c;
+    if (!args) {
         return;
     }
-    v1->mUnk_06 = data_02159e94->mUnk_6c;
-    v2 = data_02159e94->mUnk_6c;
-    if (v2 >= 0) {
-        v3 = func_0202816c(func_01ffdb08(v2));
-        v4 = v1->mUnk_04;
-        switch (v4) {
+    args->mUnk_06 = data_02159e94->mUnk_6c;
+    dogSlot = data_02159e94->mUnk_6c;
+    if (dogSlot >= 0) {
+        save = func_0202816c(func_01ffdb08(dogSlot));
+        purpose = args->mUnk_04;
+        switch (purpose) {
             case 1:
-                v1->mUnk_08 = v3->mUnk_68;
+                args->mUnk_08 = save->mUnk_68;
                 return;
             case 2:
             case 6:
-                v1->mUnk_08 = v3->mUnk_6a;
+                args->mUnk_08 = save->mUnk_6a;
                 return;
             case 3:
-                v1->mUnk_08 = v3->mUnk_6c;
+                args->mUnk_08 = save->mUnk_6c;
                 return;
             case 0:
             case 4:
             case 5:
             default:
-                v1->mUnk_08 = -1;
+                args->mUnk_08 = -1;
                 return;
         }
         return;
     }
-    v1->mUnk_08 = -1;
+    args->mUnk_08 = -1;
 }
 
-void func_020e20ec(struct Unk020e20ec *a0) {
-    s32 v1;
+void UpdateDogSelectTask(struct Unk020e20ec *task) {
+    s32 step;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    step = task->mUnk_04;
+    switch (step) {
         default:
             return;
         case 0:
-            a0->mUnk_04 = 0x400;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x400;
+            task->mUnk_06 = 0;
             return;
         case 0x400:
-            func_020e2140(a0);
+            SetDogSelectTaskResult(task);
             return;
     }
 }
 
-s32 func_020e2080(struct Unk020e2080 *a0) {
-    s32 v1;
+s32 GetDogSelectMessageVariant(struct Unk020e2080 *task) {
+    s32 variant;
 
-    v1 = 0;
-    switch (a0->mUnk_1c->mUnk_04) {
+    variant = 0;
+    switch (task->mUnk_1c->mUnk_04) {
         case 0:
-            return v1;
+            return variant;
         case 1:
             return 3;
         case 2:
@@ -419,140 +420,140 @@ s32 func_020e2080(struct Unk020e2080 *a0) {
         case 4:
             return 6;
         case 5:
-            v1 = 5;
+            variant = 5;
         case 6:
-            return v1;
+            return variant;
         case 7:
-            v1 = 1;
+            variant = 1;
             break;
     }
-    return v1;
+    return variant;
 }
 
-struct Unk020dc008 *func_020e2030(struct Unk0207d42cB **a0, void *a1) {
-    struct Unk020dc008 *v1;
+struct Unk020dc008 *CreateDogSelectTask(struct Unk0207d42cB **heap, void *args) {
+    struct Unk020dc008 *task;
 
-    v1 = func_020038a8(a0, 0x20);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 7;
-    v1->mUnk_14 = func_020e221c;
-    v1->mUnk_10 = func_020e20ec;
-    v1->mUnk_1c = a1;
-    return v1;
+    task = func_020038a8(heap, 0x20);
+    InitFieldModeWork(task);
+    task->mUnk_00 = 7;
+    task->mUnk_14 = NopDogSelectTaskCallback;
+    task->mUnk_10 = UpdateDogSelectTask;
+    task->mUnk_1c = args;
+    return task;
 }
 
-void func_020e202c(void) {}
+void NopFieldExitTaskCallback(void) {}
 
-void func_020e1dbc(struct Unk020e1d68 *a0) {
-    s32 v1;
-    struct Unk020e1dbc *v2;
-    struct Unk020e1dbc *v3;
-    struct Unk020e1dbc *v4;
-    struct Unk020e1dbc *v5;
+void ApplyFieldExitRequest(struct Unk020e1d68 *task) {
+    s32 request;
+    struct Unk020e1dbc *args;
+    struct Unk020e1dbc *secondArgs;
+    struct Unk020e1dbc *thirdArgs;
+    struct Unk020e1dbc *lastArgs;
 
-    v1 = data_02159e94->mUnk_100;
-    switch (v1) {
+    request = data_02159e94->mUnk_100;
+    switch (request) {
         case 1:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 2;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 2;
             break;
         case 7:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 9;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 9;
             break;
         case 3:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 5;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 5;
             break;
         case 4:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 6;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 6;
             break;
         case 5:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 7;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 7;
             break;
         case 6:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 8;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 8;
             break;
         case 8:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0xa;
-            v2 = a0->mUnk_1c;
-            if (v2) {
-                v2->mUnk_08 = data_02159e94->mUnk_7c;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0xa;
+            args = task->mUnk_1c;
+            if (args) {
+                args->mUnk_08 = data_02159e94->mUnk_7c;
             }
             break;
         case 9:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0xb;
-            v3 = a0->mUnk_1c;
-            if (v3) {
-                v3->mUnk_08 = data_02159e94->mUnk_7c;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0xb;
+            secondArgs = task->mUnk_1c;
+            if (secondArgs) {
+                secondArgs->mUnk_08 = data_02159e94->mUnk_7c;
             }
             break;
         case 0x14:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x18;
-            v4 = a0->mUnk_1c;
-            if (v4) {
-                v4->mUnk_08 = data_02159e94->mUnk_7c;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0x18;
+            thirdArgs = task->mUnk_1c;
+            if (thirdArgs) {
+                thirdArgs->mUnk_08 = data_02159e94->mUnk_7c;
             }
             break;
         case 0xa:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0xd;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0xd;
             break;
         case 0xc:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0xf;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0xf;
             break;
         case 0xd:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x10;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0x10;
             break;
         case 0xe:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x11;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0x11;
             break;
         case 0x10:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x13;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0x13;
             break;
         case 0x11:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x14;
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0x14;
             break;
         case 0x13:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x16;
-            v5 = a0->mUnk_1c;
-            if (!v5) {
+            task->mState = 1;
+            task->mUnk_0c = 1;
+            task->mUnk_18 = 0x16;
+            lastArgs = task->mUnk_1c;
+            if (!lastArgs) {
                 return;
             }
-            v5->mUnk_04 = data_02159e94->mUnk_11a;
-            a0->mUnk_1c->mUnk_06 = data_02159e94->mUnk_11c;
+            lastArgs->mUnk_04 = data_02159e94->mUnk_11a;
+            task->mUnk_1c->mUnk_06 = data_02159e94->mUnk_11c;
             break;
         case 2:
-            a0->mState = 1;
-            a0->mUnk_0c = 1;
+            task->mState = 1;
+            task->mUnk_0c = 1;
             break;
         default:
             break;

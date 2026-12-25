@@ -81,25 +81,25 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     if (control->mUnk_134 != -3) {
                         OpenMessageWindow(2, 0xd50, NULL, NULL, NULL);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        OpenMessageWindow(2, 0xd50, 1, func_020df894, NULL);
+                        OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xd50, 1, func_020df894, 1);
+                        OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, 1);
                     }
                     break;
                 case 3:
                     if (control->mUnk_134 != -3) {
                         OpenMessageWindow(6, 0x1edd, NULL, NULL, 1);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        OpenMessageWindow(6, 0x1ede, NULL, func_020df894, NULL);
+                        OpenMessageWindow(6, 0x1ede, NULL, GetFieldDogNameInsert, NULL);
                     } else {
-                        OpenMessageWindow(6, 0x1ede, 0, func_020df894, 1);
+                        OpenMessageWindow(6, 0x1ede, 0, GetFieldDogNameInsert, 1);
                     }
                     break;
                 case 0xb:
                     if (control->mUnk_130 != -3) {
                         OpenMessageWindow(2, 0xd16, NULL, NULL, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xd17, NULL, func_020df8dc, NULL);
+                        OpenMessageWindow(2, 0xd17, NULL, GetFieldMessageInsert, NULL);
                     }
                     break;
                 case 0x12:

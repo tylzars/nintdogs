@@ -62,14 +62,14 @@ s32 UpdateField(void) {
     u16 keyBits;
     MtxFx43 viewMatrix;
 
-    func_020e3c30();
+    UpdateDayColors();
     data_02159e74->mUnk_04->mUnk_10(data_02159e74->mUnk_04);
     ResetOamBuffer(data_02159e74->mUnk_0c);
     ResetOamBuffer(data_02159e74->mUnk_10);
     if (gConsole) {
         UpdateConsole();
     }
-    func_020e2df4();
+    UpdateCompeLogo();
     if (IsTakeWalkActive() != 0) {
         func_ov004_0215b964();
         func_ov004_0215ad34();

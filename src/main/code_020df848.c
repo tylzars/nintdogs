@@ -7,23 +7,23 @@
 #include "itcm/code_01ffab98.h"
 #include "main/code_020dbb00.h"
 
-u16 *func_020df894(s32 a0, s32 a1) {
-    u16 *v1;
+u16 *GetFieldDogNameInsert(s32 tag, s32 a1) {
+    u16 *name;
 
-    v1 = 0;
-    if (a0 == 0x30002) {
-        v1 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
+    name = NULL;
+    if (tag == 0x30002) {
+        name = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
     }
-    return v1;
+    return name;
 }
 
-void func_020df848(struct Unk0203b934_108 *a0) {
-    if (a0->mUnk_7c == -1) {
+void RequestFieldItemLoad(struct Unk0203b934_108 *field) {
+    if (field->mUnk_7c == -1) {
         return;
     }
-    if (a0->mUnk_76 == 0) {
-        a0->mUnk_76 = 1;
+    if (field->mUnk_76 == 0) {
+        field->mUnk_76 = 1;
         return;
     }
-    RequestFieldItemCreate(a0);
+    RequestFieldItemCreate(field);
 }

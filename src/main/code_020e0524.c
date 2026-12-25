@@ -31,57 +31,57 @@
 #include "main/code_020f8f04.h"
 #include "registers.h"
 
-void func_020e10cc(struct Unk020e0e90 *a0) {
-    s32 v1;
+void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
+    s32 tapTimer;
 
     if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
-        a0->mUnk_1e = 2;
+        task->mTapCount = 2;
         func_0208f350(1);
     }
-    if (a0->mUnk_1e < 2) {
-        a0->mUnk_1c++;
-        v1 = a0->mUnk_20;
-        if (v1 > 0) {
-            a0->mUnk_20 = v1 - 1;
+    if (task->mTapCount < 2) {
+        task->mNoTapFrames++;
+        tapTimer = task->mTapTimer;
+        if (tapTimer > 0) {
+            task->mTapTimer = tapTimer - 1;
         } else {
-            a0->mUnk_1e = 0;
+            task->mTapCount = 0;
         }
-        if ((gTouchState.mFlags & 2) != 0 && a0->mUnk_20 < 0x23) {
-            a0->mUnk_1c = 0;
-            a0->mUnk_1e++;
-            a0->mUnk_20 = 0x2d;
-            func_020e11cc();
+        if ((gTouchState.mFlags & 2) != 0 && task->mTapTimer < 0x23) {
+            task->mNoTapFrames = 0;
+            task->mTapCount++;
+            task->mTapTimer = 0x2d;
+            PlaySoundAtTouch();
         }
     } else {
-        a0->mUnk_22++;
+        task->mEndFrames++;
         if ((gTouchState.mFlags & 2) != 0) {
-            func_020e11cc();
+            PlaySoundAtTouch();
         }
     }
-    if (a0->mUnk_22 < 0x3c) {
+    if (task->mEndFrames < 0x3c) {
         return;
     }
-    a0->mUnk_04 = 0x104;
-    a0->mUnk_06 = 0;
+    task->mUnk_04 = 0x104;
+    task->mUnk_06 = 0;
     func_020d85bc();
     StartFieldCapture();
 }
 
-void func_020e0e90(struct Unk020e0e90 *a0) {
-    switch (a0->mUnk_04) {
+void UpdateKennelIntroTask(struct KennelIntroTask *task) {
+    switch (task->mUnk_04) {
         case 0:
-            a0->mUnk_06++;
-            if (a0->mUnk_06 >= 2) {
-                a0->mUnk_04 = 0x100;
-                a0->mUnk_06 = 0;
+            task->mUnk_06++;
+            if (task->mUnk_06 >= 2) {
+                task->mUnk_04 = 0x100;
+                task->mUnk_06 = 0;
             }
             return;
         case 1:
             return;
         case 0x100:
             if (func_020a59c8() != 0) {
-                a0->mUnk_04 = 0x101;
-                a0->mUnk_06 = 0;
+                task->mUnk_04 = 0x101;
+                task->mUnk_06 = 0;
                 return;
             }
             if ((gTouchState.mFlags & 2) == 0 && (u16) (gKeyState.mPressed & 0xc03) == 0) {
@@ -92,46 +92,46 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
             func_0208ff8c(0x52);
             return;
         case 0x101:
-            a0->mUnk_06++;
-            if (a0->mUnk_06 < 4) {
+            task->mUnk_06++;
+            if (task->mUnk_06 < 4) {
                 return;
             }
-            a0->mUnk_04 = 0x102;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x102;
+            task->mUnk_06 = 0;
             StopFieldCapture(1);
             return;
         case 0x102:
-            a0->mUnk_06++;
-            if (a0->mUnk_06 < 2) {
+            task->mUnk_06++;
+            if (task->mUnk_06 < 2) {
                 return;
             }
-            a0->mUnk_04 = 0x103;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x103;
+            task->mUnk_06 = 0;
             RequestOpeningScene();
             return;
         case 0x103:
-            func_020e10cc(a0);
+            UpdateKennelIntroTaps(task);
             return;
         case 0x104:
-            a0->mUnk_06++;
-            if (a0->mUnk_06 < 0x5a) {
+            task->mUnk_06++;
+            if (task->mUnk_06 < 0x5a) {
                 return;
             }
-            a0->mUnk_04 = 0x105;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x105;
+            task->mUnk_06 = 0;
             func_020a5a00();
             return;
         case 0x105:
-            a0->mUnk_06++;
-            a0->mUnk_04 = 0x106;
-            a0->mUnk_06 = 0;
+            task->mUnk_06++;
+            task->mUnk_04 = 0x106;
+            task->mUnk_06 = 0;
             return;
         case 0x106:
-            a0->mUnk_06++;
-            if (a0->mUnk_06 >= 0x1e) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
-                a0->mUnk_18 = 0x13;
+            task->mUnk_06++;
+            if (task->mUnk_06 >= 0x1e) {
+                task->mUnk_04 = 1;
+                task->mUnk_0c = 1;
+                task->mUnk_18 = 0x13;
             }
             return;
         default:
@@ -139,180 +139,180 @@ void func_020e0e90(struct Unk020e0e90 *a0) {
     }
 }
 
-struct Unk020e0e90 *func_020e0e38(struct Unk0207d42cB **a0) {
-    struct Unk020e0e90 *v1;
+struct KennelIntroTask *CreateKennelIntroTask(struct Unk0207d42cB **heap) {
+    struct KennelIntroTask *task;
 
-    v1 = func_020038a8(a0, 0x28);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 1;
-    v1->mUnk_10 = func_020e0e90;
-    v1->mUnk_14 = func_020e1324;
-    v1->mUnk_1c = 0;
-    v1->mUnk_1e = 0;
-    v1->mUnk_20 = 0;
-    v1->mUnk_22 = 0;
-    v1->mUnk_24 = 0;
-    return v1;
+    task = func_020038a8(heap, 0x28);
+    InitFieldModeWork(task);
+    task->mUnk_00 = 1;
+    task->mUnk_10 = UpdateKennelIntroTask;
+    task->mUnk_14 = NopKennelIntroTaskCallback;
+    task->mNoTapFrames = 0;
+    task->mTapCount = 0;
+    task->mTapTimer = 0;
+    task->mEndFrames = 0;
+    task->mUnk_24 = 0;
+    return task;
 }
 
-void func_020e0dfc(struct Unk0203b934_108 *a0) {
-    a0->mUnk_24 = 2;
-    a0->mUnk_26 = 0x1a;
-    a0->mUnk_7c = RefreshDiscId();
+void InitDiscDogCompeState(struct Unk0203b934_108 *field) {
+    field->mUnk_24 = 2;
+    field->mUnk_26 = 0x1a;
+    field->mUnk_7c = RefreshDiscId();
     reg_GX_POWCNT &= ~0x8000;
 }
 
-void func_020e0de4(void) {
-    func_020df848(data_02159e94);
+void RequestCurrentItemLoad(void) {
+    RequestFieldItemLoad(data_02159e94);
 }
 
-void func_020e0cd8(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    struct ItemObject *v4;
-    s32 v5;
-    s32 v6;
+void UpdateDiscDogCompeState(struct Unk0203b934_108 *field) {
+    s32 step;
+    s32 itemIndex;
+    struct ItemObject *item;
+    s32 isCountFrame;
+    s32 count;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    step = field->mUnk_2e;
+    switch (step) {
         default:
             return;
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 1:
-            v2 = data_02159e94->mUnk_7a;
-            v4 = v2 < 0 || gItemManager->mItemCount <= v2 ? 0 : gItemManager->mItems[v2];
-            if (!v4) {
+            itemIndex = data_02159e94->mUnk_7a;
+            item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
+            if (!item) {
                 return;
             }
-            v5 = v4->mStatus.mPrevUpdateState == 3 && v4->mStatus.mState == 1;
-            if (v5 == 0) {
+            isCountFrame = item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1;
+            if (isCountFrame == 0) {
                 return;
             }
-            a0->mUnk_58 = -2;
-            v6 = a0->mUnk_5a;
-            if (v6 < 0x3e8) {
-                a0->mUnk_5a = v6 + 1;
+            field->mUnk_58 = -2;
+            count = field->mUnk_5a;
+            if (count < 0x3e8) {
+                field->mUnk_5a = count + 1;
             }
-            a0->mUnk_5c = 0;
-            a0->mUnk_60 = 0;
-            a0->mUnk_5e = 1;
+            field->mUnk_5c = 0;
+            field->mUnk_60 = 0;
+            field->mUnk_5e = 1;
             SetScriptLine(8);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(field) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             return;
     }
 }
 
-void func_020e0cb0(s32 a0, s32 a1) {
-    struct Unk02131554 b0;
+void AddItemById(s32 itemId, s32 count) {
+    struct Unk02131554 key;
 
-    b0.mUnk_02 = a0;
-    b0.mUnk_00 = 0;
-    AddItem(&b0, a1);
+    key.mUnk_02 = itemId;
+    key.mUnk_00 = 0;
+    AddItem(&key, count);
 }
 
-static inline void func_020e0af4_inline(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
-    a0->mUnk_76 = a1;
-    a0->mUnk_78 = a2;
+static inline void SetItemLoadState(struct Unk0203b934_108 *field, s32 loadStep, s32 createRequest) {
+    field->mUnk_76 = loadStep;
+    field->mUnk_78 = createRequest;
 }
 
-static inline void func_020e0c84_inline(struct Unk0203b934_108 *a0) {
-    a0->mUnk_7c = -1;
+static inline void ResetFieldItemData(struct Unk0203b934_108 *field) {
+    field->mUnk_7c = -1;
     func_020a6610(0);
-    func_020e0af4_inline(a0, 0, 0);
+    SetItemLoadState(field, 0, 0);
 }
 
-s32 func_020e0c84(struct Unk0203b934_108 *a0) {
-    func_020e0c84_inline(a0);
+s32 ResetFieldItem(struct Unk0203b934_108 *field) {
+    ResetFieldItemData(field);
     return 0;
 }
 
-s32 func_020e0c00(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    struct ItemObject *v4;
-    s32 v5;
-    struct Unk02131554 b0;
+s32 ReturnItemServings(struct Unk0203b934_108 *field) {
+    s32 itemIndex;
+    s32 servings;
+    struct ItemObject *item;
+    s32 itemId;
+    struct Unk02131554 key;
 
-    v1 = a0->mUnk_7a;
-    v2 = 0;
-    v4 = GetItemOrNull_inline2(v1);
-    if (v4) {
-        v2 = func_020abb3c(v4) << 4 >> 0x10;
-        v5 = a0->mUnk_7c;
-        b0.mUnk_00 = 0;
-        b0.mUnk_02 = v5;
-        AddItem(&b0, v2);
+    itemIndex = field->mUnk_7a;
+    servings = 0;
+    item = GetItemOrNull_inline2(itemIndex);
+    if (item) {
+        servings = func_020abb3c(item) << 4 >> 0x10;
+        itemId = field->mUnk_7c;
+        key.mUnk_00 = 0;
+        key.mUnk_02 = itemId;
+        AddItem(&key, servings);
     }
-    return v2;
+    return servings;
 }
 
-static inline void func_020e0af4_inline2(struct Unk02131554 *a0, s32 a1, s32 a2) {
-    a0->mUnk_00 = a1;
-    a0->mUnk_02 = a2;
+static inline void SetFieldItemKey(struct Unk02131554 *key, s32 category, s32 itemId) {
+    key->mUnk_00 = category;
+    key->mUnk_02 = itemId;
 }
 
-void func_020e0af4(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    struct ItemObject *v5;
-    s32 v6;
-    struct Unk02131554 b0;
-    struct Unk02131554 b4;
+void ReturnFieldItem(struct Unk0203b934_108 *field) {
+    s32 itemId;
+    s32 category;
+    s32 itemIndex;
+    struct ItemObject *item;
+    s32 servings;
+    struct Unk02131554 itemKey;
+    struct Unk02131554 servingKey;
 
-    v1 = a0->mUnk_7c;
-    if (v1 != -1) {
-        v2 = func_020a6b10(v1);
-        a0->mUnk_7e = -1;
-        switch (v2) {
+    itemId = field->mUnk_7c;
+    if (itemId != -1) {
+        category = func_020a6b10(itemId);
+        field->mUnk_7e = -1;
+        switch (category) {
             case 2:
             case 7:
             case 0xf:
-                func_020e0af4_inline2(&b0, 0, a0->mUnk_7c);
-                AddItem(&b0, 1);
+                SetFieldItemKey(&itemKey, 0, field->mUnk_7c);
+                AddItem(&itemKey, 1);
                 break;
             case 0:
             case 1:
-                v3 = a0->mUnk_7a;
-                v5 = GetItemOrNull_inline2(v3);
-                if (v5) {
-                    v6 = func_020abb3c(v5) << 4 >> 0x10;
-                    func_020e0af4_inline2(&b4, 0, a0->mUnk_7c);
-                    AddItem(&b4, v6);
+                itemIndex = field->mUnk_7a;
+                item = GetItemOrNull_inline2(itemIndex);
+                if (item) {
+                    servings = func_020abb3c(item) << 4 >> 0x10;
+                    SetFieldItemKey(&servingKey, 0, field->mUnk_7c);
+                    AddItem(&servingKey, servings);
                 }
                 break;
         }
     }
-    func_020e0c84_inline(a0);
+    ResetFieldItemData(field);
 }
 
-static inline void func_020e0abc_inline(void) {
-    s16 v1;
-    void *v2;
+static inline void ResetFieldDogReactions(void) {
+    s16 slot;
+    void *dog;
 
-    for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
-        if (v2 != 0) {
-            func_02026fb8(v2);
+    for (slot = 0; slot < 3; slot++) {
+        dog = func_01ffdb08(slot);
+        if (dog != NULL) {
+            func_02026fb8(dog);
         }
     }
 }
 
-void func_020e0abc(void) {
-    func_020e0abc_inline();
+void ResetAllDogReactions(void) {
+    ResetFieldDogReactions();
 }
 
-static inline void func_020e0524_inline(struct Unk02131554 *a0, s32 a1, s32 a2) {
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = a1;
-    AddItem(a0, a2);
+static inline void AddItemWithKey(struct Unk02131554 *key, s32 itemId, s32 count) {
+    key->mUnk_00 = 0;
+    key->mUnk_02 = itemId;
+    AddItem(key, count);
 }
 
 static inline s32 IsOneScreenFadeItem(s32 a0) {
@@ -355,114 +355,114 @@ static inline s32 IsOneScreenFadeItem(s32 a0) {
     return v2;
 }
 
-static inline void func_020e0524_inline4(struct Unk0203b934_108 *a0, s32 a1, s32 a2) {
-    RequestFieldState(a0, a1);
-    func_020e0abc_inline();
-    if (a2 != 0) {
-        StartFieldLeave(a0, 2);
+static inline void LeaveItemUse(struct Unk0203b934_108 *field, s32 nextState, s32 isOneScreenFade) {
+    RequestFieldState(field, nextState);
+    ResetFieldDogReactions();
+    if (isOneScreenFade != 0) {
+        StartFieldLeave(field, 2);
         return;
     }
-    StartFieldLeave(a0, 1);
+    StartFieldLeave(field, 1);
     func_020f9a28();
 }
 
-void func_020e0524(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
-    s32 v8;
-    s16 v11;
-    s16 v12;
-    void *v13;
-    s32 v14;
-    struct ItemObject *v18;
-    s32 v20;
-    s32 v21;
-    s32 v26;
-    struct Unk02131554 b0;
-    struct Unk02131554 b4;
-    struct Unk02131554 b8;
-    struct Unk02131554 b12;
+void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
+    s32 button;
+    s32 homeOneScreenFade;
+    s32 storedItemId;
+    s32 storedCategory;
+    s16 takeCount;
+    s16 slot;
+    void *dog;
+    s32 heldCategory;
+    struct ItemObject *item;
+    s32 servings;
+    s32 listOneScreenFade;
+    s32 timeoutOneScreenFade;
+    struct Unk02131554 returnKey;
+    struct Unk02131554 takeKey;
+    struct Unk02131554 takeServingKey;
+    struct Unk02131554 returnServingKey;
 
-    if (a0->mUnk_10e >= 0) {
-        RequestFieldState(a0, 0x15);
-        StartFieldLeave(a0, 1);
+    if (field->mUnk_10e >= 0) {
+        RequestFieldState(field, 0x15);
+        StartFieldLeave(field, 1);
         func_020f9a28();
         return;
     }
-    v1 = gConsole->mKeepPressDone;
-    switch (v1) {
+    button = gConsole->mKeepPressDone;
+    switch (button) {
         case 1:
-            v2 = IsOneScreenFadeItem(a0->mUnk_7c);
-            func_020e0524_inline4(a0, 2, v2);
+            homeOneScreenFade = IsOneScreenFadeItem(field->mUnk_7c);
+            LeaveItemUse(field, 2, homeOneScreenFade);
             return;
         case 2:
-            if (a0->mUnk_74 > 0) {
+            if (field->mUnk_74 > 0) {
                 return;
             }
-            if (v1 != 2) {
+            if (button != 2) {
                 return;
             }
-            a0->mUnk_74 = 0x1e;
-            v7 = a0->mUnk_7e;
-            if (v7 == -1) {
-                v14 = func_020a6b10(a0->mUnk_7c);
-                a0->mUnk_7e = a0->mUnk_7c;
-                switch (v14) {
+            field->mUnk_74 = 0x1e;
+            storedItemId = field->mUnk_7e;
+            if (storedItemId == -1) {
+                heldCategory = func_020a6b10(field->mUnk_7c);
+                field->mUnk_7e = field->mUnk_7c;
+                switch (heldCategory) {
                     case 2:
                     case 7:
                     case 0xf:
-                        func_020e0524_inline(&b0, a0->mUnk_7c, 1);
+                        AddItemWithKey(&returnKey, field->mUnk_7c, 1);
                         break;
                     case 0:
                     case 1:
-                        v18 = GetItemOrNull_inline2(a0->mUnk_7a);
-                        if (v18) {
-                            v20 = func_020abb3c(v18) << 4 >> 0x10;
-                            func_020e0524_inline(&b12, a0->mUnk_7c, v20);
+                        item = GetItemOrNull_inline2(field->mUnk_7a);
+                        if (item) {
+                            servings = func_020abb3c(item) << 4 >> 0x10;
+                            AddItemWithKey(&returnServingKey, field->mUnk_7c, servings);
                         }
-                        if (GetItemCount(0, a0->mUnk_7c) <= 0) {
-                            a0->mUnk_7e = -1;
+                        if (GetItemCount(0, field->mUnk_7c) <= 0) {
+                            field->mUnk_7e = -1;
                         }
                         break;
                 }
-                func_020e0c84_inline(a0);
+                ResetFieldItemData(field);
                 return;
             }
-            v8 = func_020a6b10(v7);
-            switch (v8) {
+            storedCategory = func_020a6b10(storedItemId);
+            switch (storedCategory) {
                 case 2:
                 case 7:
                 case 0xf:
-                    func_020e0524_inline(&b4, a0->mUnk_7e, -1);
+                    AddItemWithKey(&takeKey, field->mUnk_7e, -1);
                     break;
                 case 0:
                 case 1:
-                    v11 = -func_020e03ac(a0, a0->mUnk_7e);
-                    func_020e0524_inline(&b8, a0->mUnk_7e, v11);
+                    takeCount = -SetItemServingCount(field, field->mUnk_7e);
+                    AddItemWithKey(&takeServingKey, field->mUnk_7e, takeCount);
                     break;
             }
-            a0->mUnk_7c = a0->mUnk_7e;
-            a0->mUnk_7e = -1;
-            func_020df848(a0);
-            a0->mUnk_70 = 0;
-            for (v12 = 0; v12 < 3; v12++) {
-                v13 = func_01ffdb08(v12);
-                if (v13 != 0) {
-                    func_02026fb8(v13);
+            field->mUnk_7c = field->mUnk_7e;
+            field->mUnk_7e = -1;
+            RequestFieldItemLoad(field);
+            field->mUnk_70 = 0;
+            for (slot = 0; slot < 3; slot++) {
+                dog = func_01ffdb08(slot);
+                if (dog != NULL) {
+                    func_02026fb8(dog);
                 }
             }
             return;
         case 4:
-            v21 = IsOneScreenFadeItem(a0->mUnk_7c);
-            func_020e0524_inline4(a0, 5, v21);
+            listOneScreenFade = IsOneScreenFadeItem(field->mUnk_7c);
+            LeaveItemUse(field, 5, listOneScreenFade);
             return;
         default:
-            if (a0->mUnk_bc < 0xe10) {
+            if (field->mUnk_bc < 0xe10) {
                 return;
             }
-            v26 = IsOneScreenFadeItem(a0->mUnk_7c);
-            func_020e0524_inline4(a0, 2, v26);
+            timeoutOneScreenFade = IsOneScreenFadeItem(field->mUnk_7c);
+            LeaveItemUse(field, 2, timeoutOneScreenFade);
             return;
     }
 }

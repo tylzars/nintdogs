@@ -393,7 +393,7 @@ void ApplySaveData(struct BootScreen *screen) {
     }
     InitOwnerProfileIfEmpty();
     if (TryFinishInteriorOrder() != 0) {
-        func_020dfb04();
+        RequestInteriorNotice();
     }
     func_020ce0e8(data_02154228);
     func_02096e4c(GetMicGain());

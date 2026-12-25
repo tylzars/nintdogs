@@ -72,21 +72,21 @@ struct Unk02144484B {
     /* 10 */ s32 *mUnk_10;
 };
 
-extern const u16 data_021315a4[];
-extern const struct Unk02144484B data_021315ac;
-extern const struct Unk02144484B data_021315c0;
-extern const struct Unk02144484B data_021315d4;
-extern const struct Unk02144484B *data_02144484[];
+extern const u16 gCompePlacePoints[];
+extern const struct Unk02144484B gAgilityPrizes;
+extern const struct Unk02144484B gDiscDogPrizes;
+extern const struct Unk02144484B gDogShowPrizes;
+extern const struct Unk02144484B *gCompePrizeTables[];
 
-void func_020e11cc(void);
-void func_020e1324(void);
-struct Unk020dc008 *func_020e1328(struct Unk0207d42cB **a0, s32 a1, struct Unk020d9b88 *a2);
-void func_020e1398(struct Unk020d9b88 *a0, s32 a1);
-void func_020e1628(s16 *a0, u32 a1, s32 *a2);
-void func_020e16d8(struct Unk020e16d8Z *a0);
-void func_020e198c(void *a0, struct Unk020d9b88 *a1);
-s32 func_020e1be0(struct Unk020d9b88 *a0, s32 a1);
-s32 func_020e1c8c(s32 a0, s32 a1, s32 a2);
-void func_020e1d1c(void);
-struct Unk020dc008 *func_020e1d20(struct Unk0207d42cB **a0, void *a1);
-void func_020e1d68(struct Unk020e1d68 *a0);
+void PlaySoundAtTouch(void);
+void NopKennelIntroTaskCallback(void);
+struct Unk020dc008 *CreateDiscDogCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct Unk020d9b88 *compe);
+void InitDiscDogEntrants(struct Unk020d9b88 *compe, s32 compeClass);
+void ShuffleIndices(s16 *indices, u32 count, s32 *seed);
+void UpdateDiscDogCompeTask(struct Unk020e16d8Z *task);
+void ApplyCompeResult(void *task, struct Unk020d9b88 *compe);
+s32 RankDiscDogCompe(struct Unk020d9b88 *compe, s32 score);
+s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place);
+void NopDiscDogCompeTaskCallback(void);
+struct Unk020dc008 *CreateFieldExitTask(struct Unk0207d42cB **heap, void *args);
+void UpdateFieldExitTask(struct Unk020e1d68 *task);

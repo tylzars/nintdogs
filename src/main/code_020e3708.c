@@ -34,186 +34,186 @@
 #include "ov006/code_021612f0.h"
 #include "ov006/code_021609f4.h"
 
-s32 data_02159ea4;
+s32 gDayColorsHourPerFrame;
 
-u16 data_021445a8 = 0x1f;
-u16 data_021445d4 = 0x1a;
-u16 data_021445d0 = 0xe;
-u16 data_021445cc = 0x19;
-u16 data_021445c8 = 0x1f;
-u16 data_021445c4 = 0x1f;
-u16 data_021445c0 = 3;
-u16 data_021445bc = 4;
-u16 data_021445b8 = 0x1f;
-u16 data_021445b4 = 0x1f;
-u16 data_021445b0 = 8;
-u16 data_021445ac = 0x1f;
-struct Unk02159ea0B *data_02159ea0;
+u16 gDayColorHigh = 0x1f;
+u16 gDawnColorLow = 0x1a;
+u16 gDawnColorMid = 0xe;
+u16 gDawnColorHigh = 0x19;
+u16 gDayColorLow = 0x1f;
+u16 gDayColorMid = 0x1f;
+u16 gNightColorLow = 3;
+u16 gNightColorMid = 4;
+u16 gDuskColorMid = 0x1f;
+u16 gDuskColorHigh = 0x1f;
+u16 gNightColorHigh = 8;
+u16 gDuskColorLow = 0x1f;
+struct Unk02159ea0B *gDayColors;
 
-void func_020e3d00(struct Unk02159ea0B *a0, s32 a1, s32 a2) {
-    s32 v1;
+void AdvanceDayColors(struct Unk02159ea0B *colors, s32 clockHourAddr, s32 isInit) {
+    s32 hour;
 
-    a0->mUnk_00 += data_02159ea4;
-    if (a0->mUnk_00 >= 0x18000) {
-        a0->mUnk_00 -= 0x18000;
+    colors->mUnk_00 += gDayColorsHourPerFrame;
+    if (colors->mUnk_00 >= 0x18000) {
+        colors->mUnk_00 -= 0x18000;
     }
-    v1 = a0->mUnk_00;
-    if (v1 < 0x5000) {
-        a0->mUnk_04 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
-        a0->mUnk_06 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
-        a0->mUnk_08 = 0;
-        a0->mUnk_10 = 3;
-    } else if (v1 < 0x5800) {
-        a0->mUnk_04 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
-        a0->mUnk_06 = data_021445d4 | (data_021445d0 << 5) | (data_021445cc << 10);
-        a0->mUnk_08 = FX_Div(v1 - 0x5000, 0x800);
-        a0->mUnk_10 = 0;
-    } else if (v1 < 0x6800) {
-        a0->mUnk_04 = data_021445d4 | (data_021445d0 << 5) | (data_021445cc << 10);
-        a0->mUnk_06 = data_021445d4 | (data_021445d0 << 5) | (data_021445cc << 10);
-        a0->mUnk_08 = 0;
-        a0->mUnk_10 = 0;
-    } else if (v1 < 0x7000) {
-        a0->mUnk_04 = data_021445d4 | (data_021445d0 << 5) | (data_021445cc << 10);
-        a0->mUnk_06 = data_021445c8 | (data_021445c4 << 5) | (data_021445a8 << 10);
-        a0->mUnk_08 = FX_Div(v1 - 0x6800, 0x800);
-        a0->mUnk_10 = 0;
-    } else if (v1 < 0x11000) {
-        a0->mUnk_04 = data_021445c8 | (data_021445c4 << 5) | (data_021445a8 << 10);
-        a0->mUnk_06 = data_021445c8 | (data_021445c4 << 5) | (data_021445a8 << 10);
-        a0->mUnk_08 = 0;
-        a0->mUnk_10 = 1;
-    } else if (v1 < 0x11800) {
-        a0->mUnk_04 = data_021445c8 | (data_021445c4 << 5) | (data_021445a8 << 10);
-        a0->mUnk_06 = data_021445ac | (data_021445b8 << 5) | (data_021445b4 << 10);
-        a0->mUnk_08 = FX_Div(v1 - 0x11000, 0x800);
-        a0->mUnk_10 = 1;
-    } else if (v1 < 0x12800) {
-        a0->mUnk_04 = data_021445ac | (data_021445b8 << 5) | (data_021445b4 << 10);
-        a0->mUnk_06 = data_021445ac | (data_021445b8 << 5) | (data_021445b4 << 10);
-        a0->mUnk_08 = 0;
-        a0->mUnk_10 = 2;
-    } else if (v1 < 0x13000) {
-        a0->mUnk_04 = data_021445ac | (data_021445b8 << 5) | (data_021445b4 << 10);
-        a0->mUnk_06 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
-        a0->mUnk_08 = FX_Div(v1 - 0x12800, 0x800);
-        a0->mUnk_10 = 2;
+    hour = colors->mUnk_00;
+    if (hour < 0x5000) {
+        colors->mUnk_04 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mUnk_06 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mUnk_08 = 0;
+        colors->mUnk_10 = 3;
+    } else if (hour < 0x5800) {
+        colors->mUnk_04 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mUnk_06 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mUnk_08 = FX_Div(hour - 0x5000, 0x800);
+        colors->mUnk_10 = 0;
+    } else if (hour < 0x6800) {
+        colors->mUnk_04 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mUnk_06 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mUnk_08 = 0;
+        colors->mUnk_10 = 0;
+    } else if (hour < 0x7000) {
+        colors->mUnk_04 = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mUnk_06 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mUnk_08 = FX_Div(hour - 0x6800, 0x800);
+        colors->mUnk_10 = 0;
+    } else if (hour < 0x11000) {
+        colors->mUnk_04 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mUnk_06 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mUnk_08 = 0;
+        colors->mUnk_10 = 1;
+    } else if (hour < 0x11800) {
+        colors->mUnk_04 = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mUnk_06 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mUnk_08 = FX_Div(hour - 0x11000, 0x800);
+        colors->mUnk_10 = 1;
+    } else if (hour < 0x12800) {
+        colors->mUnk_04 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mUnk_06 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mUnk_08 = 0;
+        colors->mUnk_10 = 2;
+    } else if (hour < 0x13000) {
+        colors->mUnk_04 = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mUnk_06 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mUnk_08 = FX_Div(hour - 0x12800, 0x800);
+        colors->mUnk_10 = 2;
     } else {
-        a0->mUnk_04 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
-        a0->mUnk_06 = data_021445c0 | (data_021445bc << 5) | (data_021445b0 << 10);
-        a0->mUnk_08 = 0;
-        a0->mUnk_10 = 3;
+        colors->mUnk_04 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mUnk_06 = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mUnk_08 = 0;
+        colors->mUnk_10 = 3;
     }
 }
 
-void func_020e3c70(void *a0) {
-    struct Unk02159ea0B *v1;
+void CreateDayColors(void *heap) {
+    struct Unk02159ea0B *colors;
 
-    v1 = func_020038a8(a0, 0x14);
-    *(&data_02159ea0) = v1;
-    v1->mUnk_00 = 0xc000;
-    data_02159ea0->mUnk_10 = 0xffff;
-    data_02159ea0->mUnk_04 = 0;
-    data_02159ea0->mUnk_06 = 0;
-    data_02159ea0->mUnk_08 = 0;
-    data_02159ea0->mUnk_0c = 0;
-    func_020e3d00(*(&data_02159ea0), (s32) &data_0214d750->mUnk_2c.mHour, 1);
-    func_020066f0(0xd, func_020e410c);
+    colors = func_020038a8(heap, 0x14);
+    *(&gDayColors) = colors;
+    colors->mUnk_00 = 0xc000;
+    gDayColors->mUnk_10 = 0xffff;
+    gDayColors->mUnk_04 = 0;
+    gDayColors->mUnk_06 = 0;
+    gDayColors->mUnk_08 = 0;
+    gDayColors->mUnk_0c = NULL;
+    AdvanceDayColors(*(&gDayColors), (s32) &data_0214d750->mUnk_2c.mHour, 1);
+    func_020066f0(0xd, NopDayColorsCallback);
 }
 
-struct Unk02159ea0B **func_020e3c5c(void) {
-    data_02159ea0 = 0;
-    return &data_02159ea0;
+struct Unk02159ea0B **ClearDayColorsPointer(void) {
+    gDayColors = NULL;
+    return &gDayColors;
 }
 
-void func_020e3c30(void) {
-    func_020e3d00(*(&data_02159ea0), (s32) &data_0214d750->mUnk_2c.mHour, 0);
+void UpdateDayColors(void) {
+    AdvanceDayColors(*(&gDayColors), (s32) &data_0214d750->mUnk_2c.mHour, 0);
 }
 
-void func_020e3c2c(void) {}
+void NopAgilityCompeTaskCallback(void) {}
 
-static inline s16 func_020e3a7c_inline(s16 a0, s16 a1) {
-    s16 v1;
+static inline s16 ComputeAgilityTotal(s16 score, s16 overFrames) {
+    s16 penalty;
 
-    v1 = a1 * 100 / 60;
-    if (v1 < 0) {
-        v1 = 0;
+    penalty = overFrames * 100 / 60;
+    if (penalty < 0) {
+        penalty = 0;
     }
-    return a0 * 100 - v1;
+    return score * 100 - penalty;
 }
 
-s32 func_020e3a7c(struct Unk020d9b88 *a0, s16 a1, s16 a2) {
-    struct Unk020e3708B *v1;
-    s16 v7;
-    s16 v2;
-    s32 v3;
-    s16 v4;
-    s16 v5;
-    s16 v6;
+s32 RankAgilityCompe(struct Unk020d9b88 *compe, s16 score, s16 time) {
+    struct Unk020e3708B *entrant;
+    s16 rivalTotal;
+    s16 place;
+    s32 isTie;
+    s16 rivalIndex;
+    s16 limit;
+    s16 total;
 
-    v2 = 1;
-    v3 = 0;
-    v5 = (s16) func_ov006_021600ec() * 60;
-    v6 = func_020e3a7c_inline(a1, a2 - v5);
-    for (v4 = 3; v4 >= 1; v4--) {
-        v1 = &a0->mUnk_18[v4];
-        v7 = func_020e3a7c_inline(v1->mUnk_04, v1->mUnk_06 - v5);
-        if (v6 < v7) {
-            v2 = v1->mUnk_00 + 1;
+    place = 1;
+    isTie = 0;
+    limit = (s16) func_ov006_021600ec() * 60;
+    total = ComputeAgilityTotal(score, time - limit);
+    for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
+        entrant = &compe->mUnk_18[rivalIndex];
+        rivalTotal = ComputeAgilityTotal(entrant->mUnk_04, entrant->mUnk_06 - limit);
+        if (total < rivalTotal) {
+            place = entrant->mUnk_00 + 1;
             break;
         }
-        if (v6 == v7) {
-            if (a2 > v1->mUnk_06) {
-                v2 = v1->mUnk_00 + 1;
+        if (total == rivalTotal) {
+            if (time > entrant->mUnk_06) {
+                place = entrant->mUnk_00 + 1;
                 break;
             }
-            if (a2 == v1->mUnk_06) {
-                v2 = v1->mUnk_00;
-                v3 = 1;
+            if (time == entrant->mUnk_06) {
+                place = entrant->mUnk_00;
+                isTie = 1;
                 break;
             }
         }
     }
-    a0->mUnk_04 = v2;
-    a0->mUnk_06 = 0;
-    a0->mUnk_0a = a1;
-    a0->mUnk_0e = v6;
-    a0->mUnk_0c = a2;
-    if (v2 <= 1) {
-        SetCompeFirstEntrant(a0, v2, a1, a2, v3);
-    } else if (v2 < 4) {
-        SetCompeEntrant(a0, v2, a1, a2);
+    compe->mUnk_04 = place;
+    compe->mUnk_06 = 0;
+    compe->mUnk_0a = score;
+    compe->mUnk_0e = total;
+    compe->mUnk_0c = time;
+    if (place <= 1) {
+        SetCompeFirstEntrant(compe, place, score, time, isTie);
+    } else if (place < 4) {
+        SetCompeEntrant(compe, place, score, time);
     }
-    return v2;
+    return place;
 }
 
-static inline void func_020e3708_inline(struct Unk020e3708B *a0, s16 a1) {
-    s16 v1;
-    s32 v3;
-    struct Unk020e3708B *v2;
+static inline void AddAgilityTimeLimit(struct Unk020e3708B *entrants, s16 limit) {
+    s16 entrantIndex;
+    s32 frames;
+    struct Unk020e3708B *entrant;
 
-    v3 = a1;
-    v2 = a0;
-    for (v1 = 0; v1 < 4; v1++) {
-        if (v1 > 0) {
-            v2->mUnk_06 += v3;
+    frames = limit;
+    entrant = entrants;
+    for (entrantIndex = 0; entrantIndex < 4; entrantIndex++) {
+        if (entrantIndex > 0) {
+            entrant->mUnk_06 += frames;
         }
-        v2++;
+        entrant++;
     }
 }
 
-void func_020e3708(struct Unk020e3708 *a0) {
-    switch (a0->mUnk_04) {
+void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
+    switch (task->mUnk_04) {
         case 0: {
-            struct Unk020d9b88 *v1;
+            struct Unk020d9b88 *compe;
 
-            a0->mUnk_04 = 0x700;
-            a0->mUnk_06 = 0;
-            v1 = a0->mUnk_1c;
-            if (v1 == 0) {
+            task->mUnk_04 = 0x700;
+            task->mUnk_06 = 0;
+            compe = task->mUnk_1c;
+            if (compe == NULL) {
                 return;
             }
-            func_020e3708_inline(v1->mUnk_18, (s16) func_ov006_021600ec() * 60);
+            AddAgilityTimeLimit(compe->mUnk_18, (s16) func_ov006_021600ec() * 60);
             break;
         }
         case 0x700:
@@ -221,30 +221,30 @@ void func_020e3708(struct Unk020e3708 *a0) {
                 return;
             }
             if (data_02159e74->mUnk_00 != 0) {
-                a0->mUnk_04 = 0x701;
+                task->mUnk_04 = 0x701;
             } else {
-                a0->mUnk_04 = 0x706;
+                task->mUnk_04 = 0x706;
                 OpenAgPoint();
             }
-            a0->mUnk_06 = 0;
+            task->mUnk_06 = 0;
             break;
         case 0x701:
             if (IsAgScriptCountCue() == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x702;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x702;
+            task->mUnk_06 = 0;
             OpenAgiMapAndCountNumber();
             func_0208df98(0x78);
             func_0208f1fc(0, 0x28, 0x78);
             break;
         case 0x702:
-            a0->mUnk_08--;
-            if (a0->mUnk_08 > 0) {
+            task->mUnk_08--;
+            if (task->mUnk_08 > 0) {
                 return;
             }
-            a0->mUnk_04 = 0x703;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x703;
+            task->mUnk_06 = 0;
             func_0208f350(5);
             data_02159e94->mUnk_20 |= 1;
             data_02159e94->mUnk_20 |= 2;
@@ -254,38 +254,38 @@ void func_020e3708(struct Unk020e3708 *a0) {
             if (data_02159e94->mUnk_6a == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x704;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x704;
+            task->mUnk_06 = 0;
             func_0208df98(0x3c);
             data_02159e94->mUnk_20 &= ~1;
             data_02159e94->mUnk_20 &= ~2;
             break;
         case 0x706: {
-            struct DogObject *v5;
-            struct Unk020cf098 *v6;
+            struct DogObject *dog;
+            struct Unk020cf098 *save;
 
             if (data_02159e94->mUnk_100 == 0) {
                 return;
             }
-            v5 = func_01ffdb08(data_02159e7c->mUnk_0e);
-            v6 = func_0202816c(v5);
-            if (v6->mUnk_6a == 0) {
-                SetDogContestClass(v6, 1, 1);
-                func_02028174(v5);
+            dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+            save = func_0202816c(dog);
+            if (save->mUnk_6a == 0) {
+                SetDogContestClass(save, 1, 1);
+                func_02028174(dog);
             }
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
+            task->mUnk_04 = 1;
+            task->mUnk_0c = 1;
             break;
         }
         case 0x704:
-            a0->mUnk_06++;
-            if (a0->mUnk_06 < 60) {
+            task->mUnk_06++;
+            if (task->mUnk_06 < 60) {
                 return;
             }
-            func_020e3a7c(a0->mUnk_1c, data_02159e94->mUnk_64, data_02159e94->mUnk_68);
-            func_020e198c(a0, a0->mUnk_1c);
-            a0->mUnk_04 = 0x705;
-            a0->mUnk_06 = 0;
+            RankAgilityCompe(task->mUnk_1c, data_02159e94->mUnk_64, data_02159e94->mUnk_68);
+            ApplyCompeResult(task, task->mUnk_1c);
+            task->mUnk_04 = 0x705;
+            task->mUnk_06 = 0;
             if (data_02159e94->mUnk_6a == 1) {
                 ShowAgCourseDone();
             } else {
@@ -294,8 +294,8 @@ void func_020e3708(struct Unk020e3708 *a0) {
             break;
         case 0x705:
             if (IsScriptEndCue() != 0) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
+                task->mUnk_04 = 1;
+                task->mUnk_0c = 1;
             }
             break;
     }

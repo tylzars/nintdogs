@@ -4,5 +4,5 @@
 
 struct Unk0203b934_108;
 
-void func_020df848(struct Unk0203b934_108 *a0);
-u16 *func_020df894(s32 a0, s32 a1);
+void RequestFieldItemLoad(struct Unk0203b934_108 *field);
+u16 *GetFieldDogNameInsert(s32 tag, s32 a1);

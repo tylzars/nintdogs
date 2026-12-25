@@ -33,422 +33,422 @@
 #include "code_02080ba4.h"
 #include "code_02080b4c.h"
 
-struct Unk02159e9cB *data_02159e9c;
+struct Unk02159e9cB *gCompeLogo;
 
-s32 func_020e3474(s32 *a0, s32 a1, s32 a2) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
+    s32 score;
+    s32 random1;
+    s32 random2;
+    s32 random3;
+    s32 random4;
+    s32 random5;
+    s32 random6;
+    s32 random7;
+    s32 random8;
+    s32 random9;
+    s32 random10;
 
-    v1 = -0x64;
-    switch (a1) {
+    score = -0x64;
+    switch (compeClass) {
         case 1:
-            switch (a2) {
+            switch (rival) {
                 case 1:
-                    v1 = -5;
+                    score = -5;
                     break;
                 case 2:
-                    v2 = *a0 * 0x10dcd + 1;
-                    *a0 = v2;
-                    v1 = ((u16) v2 & 1) != 0 ? -5 : -0xa;
+                    random1 = *seed * 0x10dcd + 1;
+                    *seed = random1;
+                    score = ((u16) random1 & 1) != 0 ? -5 : -0xa;
                     break;
                 case 3:
-                    v3 = *a0 * 0x10dcd + 1;
-                    *a0 = v3;
-                    v1 = ((u16) v3 & 1) != 0 ? -0xa : -0xf;
+                    random2 = *seed * 0x10dcd + 1;
+                    *seed = random2;
+                    score = ((u16) random2 & 1) != 0 ? -0xa : -0xf;
                     break;
             }
             break;
         case 2:
-            switch (a2) {
+            switch (rival) {
                 case 1:
-                    v1 = -5;
+                    score = -5;
                     break;
                 case 2:
-                    v4 = *a0 * 0x10dcd + 1;
-                    *a0 = v4;
-                    v1 = ((u16) v4 & 1) != 0 ? -5 : -0xa;
+                    random3 = *seed * 0x10dcd + 1;
+                    *seed = random3;
+                    score = ((u16) random3 & 1) != 0 ? -5 : -0xa;
                     break;
                 case 3:
-                    v5 = *a0 * 0x10dcd + 1;
-                    *a0 = v5;
-                    v1 = ((u16) v5 & 1) != 0 ? -0xa : -0xf;
+                    random4 = *seed * 0x10dcd + 1;
+                    *seed = random4;
+                    score = ((u16) random4 & 1) != 0 ? -0xa : -0xf;
                     break;
             }
             break;
         case 3:
-            switch (a2) {
+            switch (rival) {
                 case 1:
-                    v6 = *a0 * 0x10dcd + 1;
-                    *a0 = v6;
-                    v1 = ((u16) v6 & 1) != 0 ? 0 : -5;
+                    random5 = *seed * 0x10dcd + 1;
+                    *seed = random5;
+                    score = ((u16) random5 & 1) != 0 ? 0 : -5;
                     break;
                 case 2:
-                    v1 = -5;
+                    score = -5;
                     break;
                 case 3:
-                    v7 = *a0 * 0x10dcd + 1;
-                    *a0 = v7;
-                    v1 = ((u16) v7 & 1) != 0 ? -5 : -0xa;
+                    random6 = *seed * 0x10dcd + 1;
+                    *seed = random6;
+                    score = ((u16) random6 & 1) != 0 ? -5 : -0xa;
                     break;
             }
             break;
         case 4:
-            switch (a2) {
+            switch (rival) {
                 case 1:
-                    v8 = *a0 * 0x10dcd + 1;
-                    *a0 = v8;
-                    v1 = ((u16) v8 & 1) != 0 ? 0 : -5;
+                    random7 = *seed * 0x10dcd + 1;
+                    *seed = random7;
+                    score = ((u16) random7 & 1) != 0 ? 0 : -5;
                     break;
                 case 2:
-                    v9 = *a0 * 0x10dcd + 1;
-                    *a0 = v9;
-                    v1 = ((u16) v9 & 1) != 0 ? 0 : -5;
+                    random8 = *seed * 0x10dcd + 1;
+                    *seed = random8;
+                    score = ((u16) random8 & 1) != 0 ? 0 : -5;
                     break;
                 case 3:
-                    v10 = *a0 * 0x10dcd + 1;
-                    *a0 = v10;
-                    v1 = ((u16) v10 & 1) != 0 ? -5 : -0xa;
+                    random9 = *seed * 0x10dcd + 1;
+                    *seed = random9;
+                    score = ((u16) random9 & 1) != 0 ? -5 : -0xa;
                     break;
             }
             break;
         case 5:
-            switch (a2) {
+            switch (rival) {
                 default:
-                    if (a2 == 3) {
-                        v1 = -5;
+                    if (rival == 3) {
+                        score = -5;
                     }
                     break;
                 case 1:
-                    v1 = 0;
+                    score = 0;
                     break;
                 case 2:
-                    v11 = *a0 * 0x10dcd + 1;
-                    *a0 = v11;
-                    v1 = ((u16) v11 & 1) != 0 ? 0 : -5;
+                    random10 = *seed * 0x10dcd + 1;
+                    *seed = random10;
+                    score = ((u16) random10 & 1) != 0 ? 0 : -5;
                     break;
             }
             break;
     }
-    return v1;
+    return score;
 }
 
-void func_020e32fc(struct Unk020d9b88 *a0, s32 a1) {
-    s16 v2;
-    struct Unk020e3708B *v1;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 b0;
-    s16 b4[32];
+void InitAgilityEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
+    s16 rank;
+    struct Unk020e3708B *entrant;
+    s32 random1;
+    s32 random2;
+    s32 random3;
+    s32 seed;
+    s16 indices[32];
 
-    b0 = OS_GetTick();
-    func_020e1628(b4, 0x20, &b0);
-    v1 = a0->mUnk_18;
-    for (v2 = 0; v2 < 4; v2++) {
-        if (v2 > 0) {
-            v1->mUnk_00 = v2;
-            v1->mUnk_02 = b4[v2];
-            v1->mUnk_04 = func_020e3474(&b0, a1, v2);
-            switch (v2) {
+    seed = OS_GetTick();
+    ShuffleIndices(indices, 0x20, &seed);
+    entrant = compe->mUnk_18;
+    for (rank = 0; rank < 4; rank++) {
+        if (rank > 0) {
+            entrant->mUnk_00 = rank;
+            entrant->mUnk_02 = indices[rank];
+            entrant->mUnk_04 = PickAgilityRivalScore(&seed, compeClass, rank);
+            switch (rank) {
                 case 1:
-                    v5 = b0 * 0x10dcd + 1;
-                    b0 = v5;
-                    v1->mUnk_06 = -(s16) ((u16) ((u32) ((u16) v5 * 0x12d) >> 0x10) + 0x258);
+                    random1 = seed * 0x10dcd + 1;
+                    seed = random1;
+                    entrant->mUnk_06 = -(s16) ((u16) ((u32) ((u16) random1 * 0x12d) >> 0x10) + 0x258);
                     break;
                 case 2:
-                    v6 = b0 * 0x10dcd + 1;
-                    b0 = v6;
-                    v1->mUnk_06 = -(s16) ((u16) ((u32) ((u16) v6 * 0x12c) >> 0x10) + 0x12c);
+                    random2 = seed * 0x10dcd + 1;
+                    seed = random2;
+                    entrant->mUnk_06 = -(s16) ((u16) ((u32) ((u16) random2 * 0x12c) >> 0x10) + 0x12c);
                     break;
                 case 3:
-                    v7 = b0 * 0x10dcd + 1;
-                    b0 = v7;
-                    v1->mUnk_06 = -(s16) (u16) ((u32) ((u16) v7 * 0x12c) >> 0x10);
+                    random3 = seed * 0x10dcd + 1;
+                    seed = random3;
+                    entrant->mUnk_06 = -(s16) (u16) ((u32) ((u16) random3 * 0x12c) >> 0x10);
                     break;
             }
-            v1->mUnk_08 = v1->mUnk_06;
+            entrant->mUnk_08 = entrant->mUnk_06;
         }
-        v1++;
+        entrant++;
     }
 }
 
-struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk020d9b88 *a2) {
-    struct Unk020dc008 *v1;
-    struct Unk020d9b88 *v2;
+struct Unk020dc008 *CreateAgilityCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct Unk020d9b88 *compe) {
+    struct Unk020dc008 *task;
+    struct Unk020d9b88 *args;
 
-    v1 = func_020038a8(a0, 0x20);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 5;
-    v1->mUnk_10 = func_020e3708;
-    v1->mUnk_14 = func_020e3c2c;
-    v1->mUnk_02 = 0;
-    v1->mUnk_08 = 0xb4;
-    v1->mUnk_1c = a2;
-    v2 = v1->mUnk_1c;
-    if (v2 != 0) {
-        func_020e32fc(v2, a1);
+    task = func_020038a8(heap, 0x20);
+    InitFieldModeWork(task);
+    task->mUnk_00 = 5;
+    task->mUnk_10 = UpdateAgilityCompeTask;
+    task->mUnk_14 = NopAgilityCompeTaskCallback;
+    task->mUnk_02 = 0;
+    task->mUnk_08 = 0xb4;
+    task->mUnk_1c = compe;
+    args = task->mUnk_1c;
+    if (args != NULL) {
+        InitAgilityEntrants(args, compeClass);
     }
-    return v1;
+    return task;
 }
 
-static inline char *func_020e3078_inline(s32 a0) {
-    char *v1;
+static inline char *GetCompeLogoFileStem(s32 compeKind) {
+    char *stem;
 
-    v1 = 0;
-    switch (a0) {
+    stem = NULL;
+    switch (compeKind) {
         case 0:
-            v1 = "ht_discDogLogo_obj_";
+            stem = "ht_discDogLogo_obj_";
             break;
         case 1:
-            v1 = "ht_agilityLogo_obj_";
+            stem = "ht_agilityLogo_obj_";
             break;
         case 2:
-            v1 = "ht_contestLogo_obj_";
+            stem = "ht_contestLogo_obj_";
             break;
     }
-    return v1;
+    return stem;
 }
 
-struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2) {
-    struct Unk02159e9cB *v1;
-    s32 v3;
-    char *v7;
-    char *v8;
-    char *v9;
-    char b8[64];
+struct Unk02159e9cB *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) {
+    struct Unk02159e9cB *logo;
+    s32 fileNumber;
+    char *cellsExtension;
+    char *charsExtension;
+    char *paletteExtension;
+    char path[64];
 
-    v1 = func_020038a8(a0, 0x3c);
-    v1->mUnk_00 = 0;
-    v1->mUnk_02 = a1;
-    v1->mUnk_04 = 0;
-    v1->mUnk_08 = 0;
-    v1->mUnk_0c = 0;
-    v1->mUnk_10 = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_18 = 0;
-    v1->mUnk_1c = 0;
-    v1->mUnk_28 = 0;
-    v1->mUnk_2c = 0;
-    v1->mUnk_30 = 0;
-    v7 = "ncer";
-    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3 = a2 - 1, v7);
-    v1->mUnk_08 = func_02006bd0(FindSceneDirFile(b8));
-    v8 = "ncgr";
-    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, v8);
-    v1->mUnk_0c = func_02006b9c(FindSceneDirFile(b8));
-    v9 = "nclr";
-    snprintf(b8, 0x40, "/%s%02d.%s", func_020e3078_inline(a1), v3, v9);
-    v1->mUnk_10 = func_02006b68(FindSceneDirFile(b8));
-    v1->mUnk_14 = NNS_G2dGetCellDataByIdx(v1->mUnk_08, 0);
-    v1->mUnk_18 = 0x80000;
-    v1->mUnk_1c = 0x52000;
-    v1->mUnk_20 = -0x100000;
-    v1->mUnk_24 = 0;
-    v1->mUnk_28 = NNS_G2dGetCellDataByIdx(v1->mUnk_08, 1);
-    v1->mUnk_2c = 0x80000;
-    v1->mUnk_30 = 0x82000;
-    v1->mUnk_34 = 0x100000;
-    v1->mUnk_38 = 0;
-    data_02159e9c = v1;
-    return v1;
+    logo = func_020038a8(heap, 0x3c);
+    logo->mUnk_00 = 0;
+    logo->mUnk_02 = compeKind;
+    logo->mUnk_04 = 0;
+    logo->mUnk_08 = NULL;
+    logo->mUnk_0c = NULL;
+    logo->mUnk_10 = NULL;
+    logo->mUnk_14 = NULL;
+    logo->mUnk_18 = 0;
+    logo->mUnk_1c = 0;
+    logo->mUnk_28 = NULL;
+    logo->mUnk_2c = 0;
+    logo->mUnk_30 = 0;
+    cellsExtension = "ncer";
+    snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber = compeClass - 1, cellsExtension);
+    logo->mUnk_08 = func_02006bd0(FindSceneDirFile(path));
+    charsExtension = "ncgr";
+    snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, charsExtension);
+    logo->mUnk_0c = func_02006b9c(FindSceneDirFile(path));
+    paletteExtension = "nclr";
+    snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, paletteExtension);
+    logo->mUnk_10 = func_02006b68(FindSceneDirFile(path));
+    logo->mUnk_14 = NNS_G2dGetCellDataByIdx(logo->mUnk_08, 0);
+    logo->mUnk_18 = 0x80000;
+    logo->mUnk_1c = 0x52000;
+    logo->mUnk_20 = -0x100000;
+    logo->mUnk_24 = 0;
+    logo->mUnk_28 = NNS_G2dGetCellDataByIdx(logo->mUnk_08, 1);
+    logo->mUnk_2c = 0x80000;
+    logo->mUnk_30 = 0x82000;
+    logo->mUnk_34 = 0x100000;
+    logo->mUnk_38 = 0;
+    gCompeLogo = logo;
+    return logo;
 }
 
-void func_020e3018(void) {
-    struct Unk02159e9cB *v1;
+void UploadCompeLogo(void) {
+    struct Unk02159e9cB *logo;
 
-    v1 = data_02159e9c;
-    if (!v1) {
+    logo = gCompeLogo;
+    if (!logo) {
         return;
     }
-    GX_LoadOBJ(v1->mUnk_0c->mUnk_14, 0, 0x4000);
-    GX_LoadOBJPltt(data_02159e9c->mUnk_10->mRawData, 0, 0x100);
+    GX_LoadOBJ(logo->mUnk_0c->mUnk_14, 0, 0x4000);
+    GX_LoadOBJPltt(gCompeLogo->mUnk_10->mRawData, 0, 0x100);
 }
 
-void func_020e2df4(void) {
-    struct Unk02159e9cB *v1;
-    struct Unk02006cb4 *v2;
-    s32 v3;
-    s32 b0[2];
-    s32 b1[2];
+void UpdateCompeLogo(void) {
+    struct Unk02159e9cB *logo;
+    struct Unk02006cb4 *oam;
+    s32 frames;
+    s32 firstPos[2];
+    s32 secondPos[2];
 
-    v1 = data_02159e9c;
-    if (v1 == 0) {
+    logo = gCompeLogo;
+    if (logo == NULL) {
         return;
     }
-    v2 = data_02159e74->mUnk_0c;
-    if (v1->mUnk_00 == 1) {
-        v1->mUnk_04++;
-        if (data_02159e9c->mUnk_04 > 0) {
-            v3 = data_02159e9c->mUnk_04;
-            if (v3 > 20) {
-                v3 = 20;
+    oam = data_02159e74->mUnk_0c;
+    if (logo->mUnk_00 == 1) {
+        logo->mUnk_04++;
+        if (gCompeLogo->mUnk_04 > 0) {
+            frames = gCompeLogo->mUnk_04;
+            if (frames > 20) {
+                frames = 20;
             }
-            if (data_02159e9c->mUnk_02 != 2) {
-                data_02159e9c->mUnk_20 = (v3 << 20) / 20 - 0x100000;
-                data_02159e9c->mUnk_24 = 0;
+            if (gCompeLogo->mUnk_02 != 2) {
+                gCompeLogo->mUnk_20 = (frames << 20) / 20 - 0x100000;
+                gCompeLogo->mUnk_24 = 0;
             } else {
-                data_02159e9c->mUnk_20 = 0;
-                data_02159e9c->mUnk_24 = v3 * 0x60000 / 20 - 0x60000;
+                gCompeLogo->mUnk_20 = 0;
+                gCompeLogo->mUnk_24 = frames * 0x60000 / 20 - 0x60000;
             }
         }
-        if (data_02159e9c->mUnk_04 > 30) {
-            v3 = data_02159e9c->mUnk_04 - 30;
-            if (v3 > 20) {
-                v3 = 20;
+        if (gCompeLogo->mUnk_04 > 30) {
+            frames = gCompeLogo->mUnk_04 - 30;
+            if (frames > 20) {
+                frames = 20;
             }
-            if (data_02159e9c->mUnk_02 != 2) {
-                data_02159e9c->mUnk_34 = 0x100000 - (v3 << 20) / 20;
-                data_02159e9c->mUnk_38 = 0;
+            if (gCompeLogo->mUnk_02 != 2) {
+                gCompeLogo->mUnk_34 = 0x100000 - (frames << 20) / 20;
+                gCompeLogo->mUnk_38 = 0;
             } else {
-                data_02159e9c->mUnk_34 = 0;
-                data_02159e9c->mUnk_38 = 0x60000 - v3 * 0x60000 / 20;
+                gCompeLogo->mUnk_34 = 0;
+                gCompeLogo->mUnk_38 = 0x60000 - frames * 0x60000 / 20;
             }
         }
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf != 0) {
         return;
     }
-    b0[0] = data_02159e9c->mUnk_20 + data_02159e9c->mUnk_18;
-    b0[1] = data_02159e9c->mUnk_24 + data_02159e9c->mUnk_1c;
-    b1[0] = data_02159e9c->mUnk_34 + data_02159e9c->mUnk_2c;
-    b1[1] = data_02159e9c->mUnk_38 + data_02159e9c->mUnk_30;
-    func_02006c04(v2, data_02159e9c->mUnk_14, 0, b0, 0, 0);
-    func_02006c04(v2, data_02159e9c->mUnk_28, 0, b1, 0, 0);
+    firstPos[0] = gCompeLogo->mUnk_20 + gCompeLogo->mUnk_18;
+    firstPos[1] = gCompeLogo->mUnk_24 + gCompeLogo->mUnk_1c;
+    secondPos[0] = gCompeLogo->mUnk_34 + gCompeLogo->mUnk_2c;
+    secondPos[1] = gCompeLogo->mUnk_38 + gCompeLogo->mUnk_30;
+    func_02006c04(oam, gCompeLogo->mUnk_14, NULL, firstPos, 0, 0);
+    func_02006c04(oam, gCompeLogo->mUnk_28, NULL, secondPos, 0, 0);
 }
 
-void func_020e2dcc(void) {
-    struct Unk02159e9cB *v1;
+void StartCompeLogo(void) {
+    struct Unk02159e9cB *logo;
 
-    v1 = data_02159e9c;
-    if (!v1) {
+    logo = gCompeLogo;
+    if (!logo) {
         return;
     }
-    if (v1->mUnk_00 == 0) {
-        v1->mUnk_00 = 1;
+    if (logo->mUnk_00 == 0) {
+        logo->mUnk_00 = 1;
     }
 }
 
-struct Unk02159e9cB **func_020e2db8(void) {
-    data_02159e9c = 0;
-    return &data_02159e9c;
+struct Unk02159e9cB **ClearCompeLogoPointer(void) {
+    gCompeLogo = NULL;
+    return &gCompeLogo;
 }
 
-void func_020e2db4(void) {}
+void NopCompeEndTaskCallback(void) {}
 
-void func_020e2ba4(struct Unk020e2ba4 *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk02111fc4 *v3;
-    struct Unk0215a070 *v4;
-    s32 v6;
-    s32 v7;
+void UpdateCompeEndTask(struct Unk020e2ba4 *task) {
+    s32 step;
+    s32 place;
+    struct Unk02111fc4 *holder;
+    struct Unk0215a070 *manager;
+    s32 sound;
+    s32 soundPlace;
 
-    v1 = a0->mUnk_04;
-    if (v1 <= 0) {
-        if (v1 == 0) {
-            a0->mUnk_04 = 0x600;
-            a0->mUnk_06 = 0;
+    step = task->mUnk_04;
+    if (step <= 0) {
+        if (step == 0) {
+            task->mUnk_04 = 0x600;
+            task->mUnk_06 = 0;
         }
         return;
     }
-    if (v1 > 0x602) {
+    if (step > 0x602) {
         return;
     }
-    if (v1 < 0x600) {
+    if (step < 0x600) {
         return;
     }
-    switch (v1) {
+    switch (step) {
         default:
             return;
         case 0x600:
             if (IsDcScriptResultCue() == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x601;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x601;
+            task->mUnk_06 = 0;
             func_02003c90(0x1e);
             return;
         case 0x601:
             if (func_02003a6c() != 0) {
-                a0->mUnk_06++;
+                task->mUnk_06++;
             }
-            if (a0->mUnk_06 < 0x1e) {
+            if (task->mUnk_06 < 0x1e) {
                 return;
             }
-            a0->mUnk_04 = 0x602;
-            a0->mUnk_06 = 0;
+            task->mUnk_04 = 0x602;
+            task->mUnk_06 = 0;
             func_02003de8(0xf);
             func_020dc5cc(data_02159e74->mUnk_34->mUnk_04);
-            v2 = data_02159e74->mUnk_34->mUnk_04;
-            if (v2 >= 1 && v2 <= 3) {
+            place = data_02159e74->mUnk_34->mUnk_04;
+            if (place >= 1 && place <= 3) {
                 Vec3 b0 = {0, 0xc000, 0};
 
-                v3 = data_0215a070;
-                v4 = v3 ? v3->mUnk_00 : 0;
-                SPLManager_CreateEmitter(v4, 5, &b0);
-                SPLManager_CreateEmitter(v4, 6, &b0);
-                SPLManager_CreateEmitter(v4, 7, &b0);
+                holder = data_0215a070;
+                manager = holder ? holder->mUnk_00 : NULL;
+                SPLManager_CreateEmitter(manager, 5, &b0);
+                SPLManager_CreateEmitter(manager, 6, &b0);
+                SPLManager_CreateEmitter(manager, 7, &b0);
             }
             OpenDcEndWindow((s16) (data_02159e74->mUnk_34->mUnk_04 - 1));
-            v6 = 7;
-            v7 = data_02159e74->mUnk_34->mUnk_04;
-            if (v7 >= 1 && v7 <= 3) {
-                v6 = 6;
+            sound = 7;
+            soundPlace = data_02159e74->mUnk_34->mUnk_04;
+            if (soundPlace >= 1 && soundPlace <= 3) {
+                sound = 6;
             }
-            func_0208d438(v6, 0x7f);
+            func_0208d438(sound, 0x7f);
             return;
         case 0x602:
             if (IsScriptTextDone() != 0) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
+                task->mUnk_04 = 1;
+                task->mUnk_0c = 1;
             }
             return;
     }
 }
 
-struct Unk020dc008 *func_020e2b64(struct Unk0207d42cB **a0) {
-    struct Unk020dc008 *v1;
+struct Unk020dc008 *CreateCompeEndTask(struct Unk0207d42cB **heap) {
+    struct Unk020dc008 *task;
 
-    v1 = func_020038a8(a0, 0x20);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 4;
-    v1->mUnk_10 = func_020e2ba4;
-    v1->mUnk_14 = func_020e2db4;
-    return v1;
+    task = func_020038a8(heap, 0x20);
+    InitFieldModeWork(task);
+    task->mUnk_00 = 4;
+    task->mUnk_10 = UpdateCompeEndTask;
+    task->mUnk_14 = NopCompeEndTaskCallback;
+    return task;
 }
 
-void func_020e2a94(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk0203b934_108 *v3;
+void UpdateScriptState(struct Unk0203b934_108 *field) {
+    s32 step;
+    s32 page;
+    struct Unk0203b934_108 *flagField;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    step = field->mUnk_2e;
+    switch (step) {
         default:
             return;
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 1:
             if (IsScriptTextDone() == 0) {
                 return;
             }
-            v2 = GetScriptLine();
-            switch (v2) {
+            page = GetScriptLine();
+            switch (page) {
                 case 1:
-                    v3 = data_02159e94;
-                    v3->mUnk_20 |= 2;
-                    RequestFieldState(a0, 4);
-                    StartFieldLeave(a0, 0);
+                    flagField = data_02159e94;
+                    flagField->mUnk_20 |= 2;
+                    RequestFieldState(field, 4);
+                    StartFieldLeave(field, 0);
                     CloseScriptScene();
                     func_0208df28(0x4c);
                     return;
@@ -462,7 +462,7 @@ void func_020e2a94(struct Unk0203b934_108 *a0) {
             if (IsIdleScene() == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             return;
     }
 }

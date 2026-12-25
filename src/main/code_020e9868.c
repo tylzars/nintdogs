@@ -184,7 +184,7 @@ s32 func_020ea058(void *a0) {
             RequestFieldState(a0, 0x10);
             StartFieldLeave(a0, 0);
             if (data_02159e7c->mUnk_00 != 9) {
-                func_020e0af4(a0);
+                ReturnFieldItem(a0);
             }
         }
     }

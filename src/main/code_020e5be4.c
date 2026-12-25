@@ -63,7 +63,7 @@ void func_020e6568(struct Unk020d9b88 *a0, s32 a1) {
     s16 b4[32];
 
     b0 = OS_GetTick();
-    func_020e1628(b4, 0x20, &b0);
+    ShuffleIndices(b4, 0x20, &b0);
     v1 = 0;
     switch (a1) {
         case 1:
@@ -517,7 +517,7 @@ void func_020e5be4(struct Unk0203b934_108 *a0) {
                     }
                     a0->mUnk_2a = 1;
                     a0->mUnk_7c = v5;
-                    func_020df848(a0);
+                    RequestFieldItemLoad(a0);
                     return;
                 case 1:
                     if (a0->mUnk_7c == -1) {

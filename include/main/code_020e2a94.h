@@ -41,17 +41,17 @@ struct Unk020e2ba4 {
     /* c */ s32 mUnk_0c;
 };
 
-extern struct Unk02159e9cB *data_02159e9c;
+extern struct Unk02159e9cB *gCompeLogo;
 
-void func_020e2a94(struct Unk0203b934_108 *a0);
-struct Unk020dc008 *func_020e2b64(struct Unk0207d42cB **a0);
-void func_020e2ba4(struct Unk020e2ba4 *a0);
-void func_020e2db4(void);
-struct Unk02159e9cB **func_020e2db8(void);
-void func_020e2dcc(void);
-void func_020e2df4(void);
-void func_020e3018(void);
-struct Unk02159e9cB *func_020e3078(void *a0, s32 a1, s32 a2);
-struct Unk020dc008 *func_020e328c(struct Unk0207d42cB **a0, s32 a1, struct Unk020d9b88 *a2);
-void func_020e32fc(struct Unk020d9b88 *a0, s32 a1);
-s32 func_020e3474(s32 *a0, s32 a1, s32 a2);
+void UpdateScriptState(struct Unk0203b934_108 *field);
+struct Unk020dc008 *CreateCompeEndTask(struct Unk0207d42cB **heap);
+void UpdateCompeEndTask(struct Unk020e2ba4 *task);
+void NopCompeEndTaskCallback(void);
+struct Unk02159e9cB **ClearCompeLogoPointer(void);
+void StartCompeLogo(void);
+void UpdateCompeLogo(void);
+void UploadCompeLogo(void);
+struct Unk02159e9cB *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass);
+struct Unk020dc008 *CreateAgilityCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct Unk020d9b88 *compe);
+void InitAgilityEntrants(struct Unk020d9b88 *compe, s32 compeClass);
+s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival);

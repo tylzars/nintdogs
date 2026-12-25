@@ -43,113 +43,113 @@
 #include "main/code_020f8f04.h"
 
 #pragma explicit_zero_data on
-u16 data_0214447c[2] = {0, 0};
-s32 data_02144478 = 1;
-u16 data_02144480[2] = {0, 0};
+u16 gEmptyMessageInsert[2] = {0, 0};
+s32 gIsTitlePending = 1;
+u16 gEmptyDogMessageInsert[2] = {0, 0};
 #pragma explicit_zero_data off
 
-void func_020e0418(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateItemUseState(struct Unk0203b934_108 *field) {
+    s32 step;
+    s32 isLeaving;
+    s32 isTimedOut;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    step = field->mUnk_2e;
+    switch (step) {
         default:
             return;
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 1:
-            v2 = 0;
-            if (func_020ec38c(a0) != 0) {
-                v2 = 1;
+            isLeaving = 0;
+            if (func_020ec38c(field) != 0) {
+                isLeaving = 1;
             } else {
-                v3 = 0;
-                if (a0->mUnk_134 == -3) {
-                    v3 = 1;
-                    RequestFieldState(a0, 0xa);
-                    StartFieldLeave(a0, v2);
+                isTimedOut = 0;
+                if (field->mUnk_134 == -3) {
+                    isTimedOut = 1;
+                    RequestFieldState(field, 0xa);
+                    StartFieldLeave(field, isLeaving);
                 }
-                if (v3 != 0) {
-                    v2 = 1;
+                if (isTimedOut != 0) {
+                    isLeaving = 1;
                 }
             }
-            if (v2 != 0) {
+            if (isLeaving != 0) {
                 return;
             }
-            UpdateFieldMessageTimer(a0);
-            func_020e0524(a0);
+            UpdateFieldMessageTimer(field);
+            UpdateItemUseButtons(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(field) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             gItemManager->mUnk_24 = 1;
-            if (func_020a7150(a0->mUnk_7c) == 0) {
+            if (func_020a7150(field->mUnk_7c) == 0) {
                 return;
             }
-            a0->mUnk_7c = -1;
+            field->mUnk_7c = -1;
             func_020a6610(0);
-            a0->mUnk_76 = 0;
-            a0->mUnk_78 = 0;
+            field->mUnk_76 = 0;
+            field->mUnk_78 = 0;
             return;
     }
 }
 
-s32 func_020e03ac(struct Unk0203b934_108 *a0, s32 a1) {
-    s16 v1;
-    s16 v2;
-    s32 v3;
+s32 SetItemServingCount(struct Unk0203b934_108 *field, s32 itemId) {
+    s16 dogCount;
+    s16 slot;
+    s32 servings;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 3; v2++) {
-        if (func_01ffdb08(v2) != 0) {
-            v1++;
+    dogCount = 0;
+    for (slot = 0; slot < 3; slot++) {
+        if (func_01ffdb08(slot) != NULL) {
+            dogCount++;
         }
     }
-    v3 = GetItemCount(0, a1);
-    if (v3 > v1) {
-        v3 = v1;
+    servings = GetItemCount(0, itemId);
+    if (servings > dogCount) {
+        servings = dogCount;
     }
-    a0->mUnk_10c = v3;
-    return v3;
+    field->mUnk_10c = servings;
+    return servings;
 }
 
-void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
+    s32 oldItemId;
+    s32 oldCategory;
+    s32 category;
+    s32 rangeIndex;
+    s32 isOutsideRange;
 
-    switch (a1) {
+    switch (itemId) {
         case 0x3c:
         case 0x3d:
             if (func_020dcaec() != 0) {
-                a0->mUnk_7c = a1;
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
-                a0->mUnk_100 = 8;
+                field->mUnk_7c = itemId;
+                field->mUnk_2e = 2;
+                field->mUnk_30 = 0;
+                field->mUnk_100 = 8;
                 return;
             }
-            a0->mUnk_2a = 1;
-            OpenMessageWindow(0, 0x44e, 0, 0, 0);
+            field->mUnk_2a = 1;
+            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             return;
         case -1:
             return;
         case 0x3e:
         case 0x3f:
             if (func_020dcaec() != 0) {
-                a0->mUnk_7c = a1;
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
-                a0->mUnk_100 = 9;
+                field->mUnk_7c = itemId;
+                field->mUnk_2e = 2;
+                field->mUnk_30 = 0;
+                field->mUnk_100 = 9;
                 return;
             }
-            a0->mUnk_2a = 1;
-            OpenMessageWindow(0, 0x44e, 0, 0, 0);
+            field->mUnk_2a = 1;
+            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             return;
         case 0x65:
         case 0x66:
@@ -157,49 +157,49 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
         case 0x68:
         case 0x69:
         case 0x6a:
-            a0->mUnk_7c = a1;
-            a0->mUnk_2e = 2;
-            a0->mUnk_30 = 0;
-            a0->mUnk_100 = 0x14;
+            field->mUnk_7c = itemId;
+            field->mUnk_2e = 2;
+            field->mUnk_30 = 0;
+            field->mUnk_100 = 0x14;
             return;
         default:
-            v1 = a0->mUnk_7c;
-            if (v1 != -1) {
-                v2 = func_020a6b10(v1);
-                switch (v2) {
+            oldItemId = field->mUnk_7c;
+            if (oldItemId != -1) {
+                oldCategory = func_020a6b10(oldItemId);
+                switch (oldCategory) {
                     case 2:
                     case 7:
                     case 0xf:
-                        func_020e0cb0(a0->mUnk_7c, 1);
+                        AddItemById(field->mUnk_7c, 1);
                         break;
                     case 0:
                     case 1:
-                        func_020e0c00(a0);
+                        ReturnItemServings(field);
                         break;
                 }
             }
-            v3 = func_020a6b10(a1);
-            switch (v3) {
+            category = func_020a6b10(itemId);
+            switch (category) {
                 case 5:
-                    SetDiscId(a1);
+                    SetDiscId(itemId);
                     break;
                 case 2:
                 case 7:
                 case 0xf:
-                    func_020e0cb0(a1, -1);
+                    AddItemById(itemId, -1);
                     break;
                 case 0:
                 case 1:
-                    func_020e0cb0(a1, (s16) -func_020e03ac(a0, a1));
+                    AddItemById(itemId, (s16) -SetItemServingCount(field, itemId));
                     break;
             }
-            RequestFieldState(a0, 6);
-            func_020e0c84(a0);
-            a0->mUnk_7c = a1;
-            a0->mUnk_7e = -1;
-            func_020e0abc();
-            v4 = a0->mUnk_7c - 0x4f;
-            switch (v4) {
+            RequestFieldState(field, 6);
+            ResetFieldItem(field);
+            field->mUnk_7c = itemId;
+            field->mUnk_7e = -1;
+            ResetAllDogReactions();
+            rangeIndex = field->mUnk_7c - 0x4f;
+            switch (rangeIndex) {
                 case 0:
                 case 1:
                 case 2:
@@ -222,65 +222,65 @@ void func_020e004c(struct Unk0203b934_108 *a0, s32 a1) {
                 case 0x13:
                 case 0x14:
                 case 0x15:
-                    v5 = 0;
+                    isOutsideRange = 0;
                     break;
                 default:
-                    v5 = 1;
+                    isOutsideRange = 1;
                     break;
             }
-            if (v5 != 0) {
-                StartFieldLeave(a0, 1);
+            if (isOutsideRange != 0) {
+                StartFieldLeave(field, 1);
                 return;
             }
-            StartFieldLeave(a0, 2);
+            StartFieldLeave(field, 2);
             return;
     }
 }
 
-void func_020dff0c(struct Unk0203b934_108 *a0) {
-    struct Console *v1;
-    s32 v2;
-    s32 v3;
-    s16 v4;
-    s32 v5;
+void ApplyItemListPick(struct Unk0203b934_108 *field) {
+    struct Console *console;
+    s32 pickKind;
+    s32 pickId;
+    s16 answer;
+    s32 previousState;
 
-    v1 = gConsole;
-    v2 = v1->mItemKind;
-    v3 = v1->mItemId;
-    v4 = v1->mActionRequested;
-    if (v4 == 0) {
+    console = gConsole;
+    pickKind = console->mItemKind;
+    pickId = console->mItemId;
+    answer = console->mActionRequested;
+    if (answer == 0) {
         return;
     }
-    switch (v4) {
+    switch (answer) {
         default:
             return;
         case 1:
-            v5 = data_02159e90;
-            switch (v5) {
+            previousState = data_02159e90;
+            switch (previousState) {
                 default:
                     return;
                 case 6:
-                    RequestFieldState(a0, 6);
-                    StartFieldLeave(a0, 1);
+                    RequestFieldState(field, 6);
+                    StartFieldLeave(field, 1);
                     func_020f9a28();
                     return;
                 case 2:
-                    RequestFieldState(a0, 2);
-                    StartFieldLeave(a0, 0);
+                    RequestFieldState(field, 2);
+                    StartFieldLeave(field, 0);
                     func_020f9a28();
                     return;
             }
             break;
         case 2:
-            GetItemCount(v2, v3);
-            switch (v2) {
+            GetItemCount(pickKind, pickId);
+            switch (pickKind) {
                 default:
                     return;
                 case 0:
-                    func_020e004c(a0, v3);
+                    UseFieldItem(field, pickId);
                     return;
                 case 2:
-                    switch (v3) {
+                    switch (pickId) {
                         case 0:
                         case 1:
                         case 2:
@@ -289,10 +289,10 @@ void func_020dff0c(struct Unk0203b934_108 *a0) {
                         case 5:
                         case 6:
                         case 7:
-                            SetClockDesign(v3);
-                            a0->mUnk_2e = 2;
-                            a0->mUnk_30 = 0;
-                            a0->mUnk_100 = 7;
+                            SetClockDesign(pickId);
+                            field->mUnk_2e = 2;
+                            field->mUnk_30 = 0;
+                            field->mUnk_100 = 7;
                             break;
                     }
                     return;
@@ -301,43 +301,43 @@ void func_020dff0c(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020dfe10(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateItemListState(struct Unk0203b934_108 *field) {
+    s32 step;
+    s32 isLeaving;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    step = field->mUnk_2e;
+    switch (step) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 1:
-            v2 = 0;
+            isLeaving = 0;
             if (gConsole->mScene != 0xc) {
-                v2 = TryLeaveIdleField(a0);
+                isLeaving = TryLeaveIdleField(field);
             }
-            if (v2 != 0) {
+            if (isLeaving != 0) {
                 return;
             }
-            if (a0->mUnk_2a == 1) {
+            if (field->mUnk_2a == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                a0->mUnk_2a = 0;
+                field->mUnk_2a = 0;
                 gConsole->mActionRequested = 0;
                 ResetItemListSelection();
                 return;
             }
-            func_020dff0c(a0);
+            ApplyItemListPick(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(field) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
-            if (a0->mUnk_26 != 6) {
+            EnterNextFieldState(field);
+            if (field->mUnk_26 != 6) {
                 return;
             }
-            func_020df848(a0);
+            RequestFieldItemLoad(field);
             return;
         case 2:
         case 3:
@@ -346,93 +346,93 @@ void func_020dfe10(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020dfbf0(struct Unk0203b934_108 *a0) {
-    struct Console *v1;
-    s32 v2;
+void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
+    struct Console *console;
+    s32 pick;
 
-    v1 = gConsole;
-    if (v1->mKeepPressDone == 1) {
-        RequestFieldState(a0, 2);
-        StartFieldLeave(a0, 0);
+    console = gConsole;
+    if (console->mKeepPressDone == 1) {
+        RequestFieldState(field, 2);
+        StartFieldLeave(field, 0);
         func_020f9a28();
         return;
     }
-    v2 = v1->mMainMenuChoice;
-    switch (v2) {
+    pick = console->mMainMenuChoice;
+    switch (pick) {
         case 1:
             if (func_020dcaec() != 0) {
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
-                a0->mUnk_100 = 0xa;
+                field->mUnk_2e = 2;
+                field->mUnk_30 = 0;
+                field->mUnk_100 = 0xa;
                 RequestConsoleScene(1);
                 return;
             }
-            a0->mUnk_2a = 1;
-            OpenMessageWindow(0, 0x44e, 0, 0, 0);
+            field->mUnk_2a = 1;
+            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             return;
         case 2:
-            RequestFieldState(a0, 0xc);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(field, 0xc);
+            StartFieldLeave(field, 0);
             return;
         case 3:
-            RequestFieldState(a0, 7);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(field, 7);
+            StartFieldLeave(field, 0);
             return;
         case 4:
             if (IsMacAddressSet() == 0) {
-                a0->mUnk_2a = 1;
-                OpenMessageWindow(2, 0xc81, 0, 0, 0);
+                field->mUnk_2a = 1;
+                OpenMessageWindow(2, 0xc81, 0, NULL, 0);
                 return;
             }
             if (func_020dcaec() == 0) {
-                a0->mUnk_2a = 1;
-                OpenMessageWindow(0, 0x44e, 0, 0, 0);
+                field->mUnk_2a = 1;
+                OpenMessageWindow(0, 0x44e, 0, NULL, 0);
                 return;
             }
-            a0->mUnk_2e = 2;
-            a0->mUnk_30 = 0;
-            a0->mUnk_100 = 6;
+            field->mUnk_2e = 2;
+            field->mUnk_30 = 0;
+            field->mUnk_100 = 6;
             RequestConsoleScene(1);
             return;
         case 5:
             if (func_020dcaec() != 0) {
-                RequestFieldState(a0, 8);
-                StartFieldLeave(a0, 0);
+                RequestFieldState(field, 8);
+                StartFieldLeave(field, 0);
                 return;
             }
-            a0->mUnk_2a = 1;
-            OpenMessageWindow(0, 0x44e, 0, 0, 0);
+            field->mUnk_2a = 1;
+            OpenMessageWindow(0, 0x44e, 0, NULL, 0);
             break;
     }
 }
 
-void func_020dfb3c(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateMainMenuState(struct Unk0203b934_108 *field) {
+    s32 step;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    step = field->mUnk_2e;
+    switch (step) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 1:
-            if (TryLeaveIdleField(a0) != 0) {
+            if (TryLeaveIdleField(field) != 0) {
                 return;
             }
-            if (a0->mUnk_2a == 1) {
+            if (field->mUnk_2a == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                a0->mUnk_2a = 0;
+                field->mUnk_2a = 0;
                 ResetMainMenuSelection();
                 return;
             }
-            func_020dfbf0(a0);
+            ApplyMainMenuPick(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(field) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             return;
         case 2:
         case 3:
@@ -441,112 +441,112 @@ void func_020dfb3c(struct Unk0203b934_108 *a0) {
     }
 }
 
-s32 func_020dfb2c(void) {
-    return data_02144478;
+BOOL IsTitlePending(void) {
+    return gIsTitlePending;
 }
 
-s32 *func_020dfb18(void) {
-    data_02144478 = 0;
-    return &data_02144478;
+s32 *ClearTitlePending(void) {
+    gIsTitlePending = 0;
+    return &gIsTitlePending;
 }
 
-void func_020dfb04(void) {
+void RequestInteriorNotice(void) {
     data_02159e98 = 1;
 }
 
-void func_020dfaf8(void) {
+void GetOwnerProfileWrapper(void) {
     GetOwnerProfile();
 }
 
-u16 *func_020dfa74(s32 a0, s32 a1) {
-    u16 *v1;
-    void *v2;
-    struct DogObject *v3;
+u16 *GetSelectedDogMessageInsert(s32 tag, s32 index) {
+    u16 *text;
+    void *nameDog;
+    struct DogObject *wordDog;
 
-    v1 = data_02144480;
-    switch (a0) {
+    text = gEmptyDogMessageInsert;
+    switch (tag) {
         case 0x30002:
-            v2 = func_01ffdb08(func_020a5d54());
-            if (v2 != 0) {
-                v1 = func_0202816c(v2)->mUnk_78;
+            nameDog = func_01ffdb08(func_020a5d54());
+            if (nameDog != NULL) {
+                text = func_0202816c(nameDog)->mUnk_78;
             }
             break;
         case 0x30005:
-            v3 = func_01ffdb08(func_020a5d54());
-            if (v3 != 0) {
-                v1 = func_020cabcc(func_020280f0(v3), a1);
+            wordDog = func_01ffdb08(func_020a5d54());
+            if (wordDog != NULL) {
+                text = func_020cabcc(func_020280f0(wordDog), index);
             }
             break;
     }
-    return v1;
+    return text;
 }
 
-u16 *func_020df9f4(s32 a0, s32 a1) {
-    u16 *v1;
-    void *v2;
-    struct DogObject *v3;
+u16 *GetFirstDogMessageInsert(s32 tag, s32 index) {
+    u16 *text;
+    void *nameDog;
+    struct DogObject *wordDog;
 
-    v1 = 0;
-    switch (a0) {
+    text = NULL;
+    switch (tag) {
         case 0x30002:
-            v2 = func_01ffdb08(0);
-            if (v2 != 0) {
-                v1 = func_0202816c(v2)->mUnk_78;
+            nameDog = func_01ffdb08(0);
+            if (nameDog != NULL) {
+                text = func_0202816c(nameDog)->mUnk_78;
             }
             break;
         case 0x30005:
-            v3 = func_01ffdb08(0);
-            if (v3 != 0) {
-                v1 = func_020cabcc(func_020280f0(v3), a1);
+            wordDog = func_01ffdb08(0);
+            if (wordDog != NULL) {
+                text = func_020cabcc(func_020280f0(wordDog), index);
             }
             break;
     }
-    return v1;
+    return text;
 }
 
-u16 *func_020df8dc(s32 a0, s32 a1) {
-    s16 v3;
-    struct Unk020d9938C *v4;
-    struct DogObject *v6;
-    u16 *v1;
-    struct Unk02159e7cB *v5;
-    s32 v2;
+u16 *GetFieldMessageInsert(s32 tag, s32 index) {
+    s16 slot;
+    struct Unk020d9938C *fieldDog;
+    struct DogObject *dog;
+    u16 *text;
+    struct Unk02159e7cB *setup;
+    s32 dogSlot;
 
-    v1 = data_0214447c;
-    v2 = 0;
-    switch (a0) {
+    text = gEmptyMessageInsert;
+    dogSlot = 0;
+    switch (tag) {
         case 0x30000:
-            if (a1 == 1) {
-                v1 = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+            if (index == 1) {
+                text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
             }
             break;
         case 0x30002:
-            switch (a1) {
+            switch (index) {
                 case 0:
-                    v4 = data_02159e7c->mUnk_20;
-                    for (v3 = 0; v3 < 3; v3++) {
-                        if ((v4->mUnk_00 & 4) != 0) {
-                            v2 = v3;
+                    fieldDog = data_02159e7c->mUnk_20;
+                    for (slot = 0; slot < 3; slot++) {
+                        if ((fieldDog->mUnk_00 & 4) != 0) {
+                            dogSlot = slot;
                             break;
                         }
-                        v4++;
+                        fieldDog++;
                     }
                     break;
                 case 1:
-                    v5 = data_02159e7c;
-                    if (v5->mUnk_00 == 0xb) {
-                        v2 = v5->mUnk_1c;
+                    setup = data_02159e7c;
+                    if (setup->mUnk_00 == 0xb) {
+                        dogSlot = setup->mUnk_1c;
                     }
                     break;
             }
-            v1 = func_0202816c(func_01ffdb08(v2))->mUnk_78;
+            text = func_0202816c(func_01ffdb08(dogSlot))->mUnk_78;
             break;
         case 0x30005:
-            v6 = func_01ffdb08(func_020a5d54());
-            if (v6 != 0) {
-                v1 = func_020cabcc(func_020280f0(v6), a1);
+            dog = func_01ffdb08(func_020a5d54());
+            if (dog != NULL) {
+                text = func_020cabcc(func_020280f0(dog), index);
             }
             break;
     }
-    return v1;
+    return text;
 }
