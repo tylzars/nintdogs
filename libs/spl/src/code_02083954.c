@@ -45,9 +45,9 @@ void SPLDraw_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
             v6 = MUL_FIXED12_ROUNDED(v6, ptcl->mScale);
             break;
     }
-    v2.x = ptcl->mEmitterPosition.x + ptcl->mOffset.x;
-    v2.y = ptcl->mEmitterPosition.y + ptcl->mOffset.y;
-    v2.z = ptcl->mEmitterPosition.z + ptcl->mOffset.z;
+    v2.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    v2.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    v2.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     MTX_MultVec43(&v2, v12, &v2);
     v7 = SIN_OF_ANGLE(ptcl->mAngle);
     v8 = COS_OF_ANGLE(ptcl->mAngle);

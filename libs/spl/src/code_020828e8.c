@@ -78,9 +78,9 @@ s32 SPLDraw_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     ApplyPolygonAnimScale(ptcl, v7->mDrawParams.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
     MTX_Concat43(&b96, &b48, &b0);
-    b0.mRows[3].x = ptcl->mEmitterPosition.x + ptcl->mOffset.x;
-    b0.mRows[3].y = ptcl->mEmitterPosition.y + ptcl->mOffset.y;
-    b0.mRows[3].z = ptcl->mEmitterPosition.z + ptcl->mOffset.z;
+    b0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    b0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    b0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     G3_LoadMtx43(mgr->mRenderStateViewMatrix);
     G3_MultMtx43(&b0);
     SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mUnk_5a);
@@ -119,9 +119,9 @@ void SPLDraw_Child_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     ApplyPolygonAnimScale(ptcl, v7->mDrawParams.mScaleMode, &v6, &v9);
     MTX_Scale43_(&b96, v9, v6, v6);
     MTX_Concat43(&b48, &b96, &b0);
-    b0.mRows[3].x = ptcl->mEmitterPosition.x + ptcl->mOffset.x;
-    b0.mRows[3].y = ptcl->mEmitterPosition.y + ptcl->mOffset.y;
-    b0.mRows[3].z = ptcl->mEmitterPosition.z + ptcl->mOffset.z;
+    b0.mRows[3].x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    b0.mRows[3].y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    b0.mRows[3].z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     G3_LoadMtx43(mgr->mRenderStateViewMatrix);
     G3_MultMtx43(&b0);
     SetPolygonModulatedColor(ptcl, mgr->mRenderStateEmitter->mUnk_5a);

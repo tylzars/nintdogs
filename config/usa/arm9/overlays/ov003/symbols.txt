@@ -1542,7 +1542,7 @@ SetDogBringItemState kind:function(arm,size=0x90) addr:0x02198730
 gDogNearItemRange kind:data(any) addr:0x021987c0
 gDogRandomItemRange kind:data(any) addr:0x021987c8
 gDogLookModesByCondition kind:data(any) addr:0x021987e0
-@7962 kind:data(any) addr:0x021987e8 local
+@7968 kind:data(any) addr:0x021987e8 local
 gDogUntouchedPoseFrameCounts kind:data(any) addr:0x021987f0
 gDogTouchedPoseFrameCounts kind:data(any) addr:0x021987fc
 gDogStateTimeLimits kind:data(any) addr:0x02198808

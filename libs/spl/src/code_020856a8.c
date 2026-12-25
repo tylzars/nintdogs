@@ -33,9 +33,9 @@ void SPLBehavior_ApplyRandom(struct ParticleBehaviorRandom *a0, ParticleInstance
 }
 
 void SPLBehavior_ApplyMagnet(struct ParticleBehaviorPoint *a0, ParticleInstance *a1, Vec3 *a2) {
-    a2->x += (a0->mFactor * (a0->mPointX - a1->mEmitterPosition.x - a1->mVelocity.x) >> 0xc);
-    a2->y += (a0->mFactor * (a0->mPointY - a1->mEmitterPosition.y - a1->mVelocity.y) >> 0xc);
-    a2->z += (a0->mFactor * (a0->mPointZ - a1->mEmitterPosition.z - a1->mVelocity.z) >> 0xc);
+    a2->x += (a0->mFactor * (a0->mPointX - a1->mOffset.x - a1->mVelocity.x) >> 0xc);
+    a2->y += (a0->mFactor * (a0->mPointY - a1->mOffset.y - a1->mVelocity.y) >> 0xc);
+    a2->z += (a0->mFactor * (a0->mPointZ - a1->mOffset.z - a1->mVelocity.z) >> 0xc);
 }
 
 void SPLBehavior_ApplySpin(struct ParticleBehaviorSpin *a0, ParticleInstance *a1) {
@@ -67,7 +67,7 @@ void SPLBehavior_ApplySpin(struct ParticleBehaviorSpin *a0, ParticleInstance *a1
             MTX_RotZ33_(&b0, v6[v7], v6[v7 + 1]);
             break;
     }
-    v8 = &a1->mEmitterPosition;
+    v8 = &a1->mOffset;
     MTX_MultVec33(v8, &b0, v8);
 }
 
@@ -88,27 +88,27 @@ void SPLBehavior_ApplyCollisionPlane(struct ParticleBehaviorCollisionPlane *a0, 
             return;
         case 0:
             v2 = a0->mPlaneY;
-            v3 = a1->mOffset.y;
-            if (v3 < v2 && v3 + a1->mEmitterPosition.y > v2) {
+            v3 = a1->mEmitterPosition.y;
+            if (v3 < v2 && v3 + a1->mOffset.y > v2) {
                 a1->mAge = a1->mLife;
                 return;
             }
-            if (v3 >= v2 && v3 + a1->mEmitterPosition.y < v2) {
+            if (v3 >= v2 && v3 + a1->mOffset.y < v2) {
                 a1->mAge = a1->mLife;
             }
             return;
         case 1:
             v4 = a0->mPlaneY;
-            v5 = a1->mOffset.y;
-            if (v5 < v4 && v5 + a1->mEmitterPosition.y > v4) {
-                a1->mEmitterPosition.y = v4 - v5;
+            v5 = a1->mEmitterPosition.y;
+            if (v5 < v4 && v5 + a1->mOffset.y > v4) {
+                a1->mOffset.y = v4 - v5;
                 v6 = a1->mVelocity.y;
                 v7 = a0->mBounceFactor;
                 a1->mVelocity.y = -MUL_FIXED12_ROUNDED(v6, v7);
                 return;
             }
-            if (v5 >= v4 && v5 + a1->mEmitterPosition.y < v4) {
-                a1->mEmitterPosition.y = v4 - v5;
+            if (v5 >= v4 && v5 + a1->mOffset.y < v4) {
+                a1->mOffset.y = v4 - v5;
                 v8 = a1->mVelocity.y;
                 v9 = a0->mBounceFactor;
                 a1->mVelocity.y = -MUL_FIXED12_ROUNDED(v8, v9);
@@ -128,16 +128,16 @@ void SPLBehavior_ApplyConvergence(struct Unk020856a8 *a0, ParticleInstance *a1) 
     s32 v8;
     s32 v9;
 
-    v1 = a1->mEmitterPosition.x;
+    v1 = a1->mOffset.x;
     v2 = a0->mUnk_0c;
     v3 = a0->mUnk_00 - v1;
-    a1->mEmitterPosition.x = v1 + MUL_FIXED12_ROUNDED(v2, v3);
-    v4 = a1->mEmitterPosition.y;
+    a1->mOffset.x = v1 + MUL_FIXED12_ROUNDED(v2, v3);
+    v4 = a1->mOffset.y;
     v5 = a0->mUnk_0c;
     v6 = a0->mUnk_04 - v4;
-    a1->mEmitterPosition.y = v4 + MUL_FIXED12_ROUNDED(v5, v6);
-    v7 = a1->mEmitterPosition.z;
+    a1->mOffset.y = v4 + MUL_FIXED12_ROUNDED(v5, v6);
+    v7 = a1->mOffset.z;
     v8 = a0->mUnk_0c;
     v9 = a0->mUnk_08 - v7;
-    a1->mEmitterPosition.z = v7 + MUL_FIXED12_ROUNDED(v8, v9);
+    a1->mOffset.z = v7 + MUL_FIXED12_ROUNDED(v8, v9);
 }

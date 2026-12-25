@@ -96,7 +96,7 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             accel.y = 0;
             accel.x = 0;
             if (followEmitter != 0) {
-                particle->mOffset = emtr->mUnk_20;
+                particle->mEmitterPosition = emtr->mUnk_20;
             }
             for (index = 0; index < behaviorCount; index++) {
                 resource->mBehaviors[index].mApply(resource->mBehaviors[index].mData, particle, &accel);
@@ -108,9 +108,9 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             particle->mVelocity.x += accel.x;
             particle->mVelocity.y += accel.y;
             particle->mVelocity.z += accel.z;
-            particle->mEmitterPosition.x += particle->mVelocity.x + emtr->mUnk_2c.x;
-            particle->mEmitterPosition.y += particle->mVelocity.y + emtr->mUnk_2c.y;
-            particle->mEmitterPosition.z += particle->mVelocity.z + emtr->mUnk_2c.z;
+            particle->mOffset.x += particle->mVelocity.x + emtr->mUnk_2c.x;
+            particle->mOffset.y += particle->mVelocity.y + emtr->mUnk_2c.y;
+            particle->mOffset.z += particle->mVelocity.z + emtr->mUnk_2c.z;
             if (hasChildAnim != 0) {
                 life = particle->mLife << 0xc;
                 startRate = childAnim->mStartLifeRate << 0xc;
@@ -161,7 +161,7 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             accel.y = 0;
             accel.x = 0;
             if (childAnim->mFollowEmitter != 0) {
-                child->mOffset = emtr->mUnk_20;
+                child->mEmitterPosition = emtr->mUnk_20;
             }
             for (behaviorIndex = 0; behaviorIndex < behaviorCount; behaviorIndex++) {
                 resource->mBehaviors[behaviorIndex].mApply(resource->mBehaviors[behaviorIndex].mData, child, &accel);
@@ -173,9 +173,9 @@ void UpdateParticleEmitter(struct Unk0215a070 *mgr, struct Unk02081174 *emtr, s3
             child->mVelocity.x += accel.x;
             child->mVelocity.y += accel.y;
             child->mVelocity.z += accel.z;
-            child->mEmitterPosition.x += child->mVelocity.x + emtr->mUnk_2c.x;
-            child->mEmitterPosition.y += child->mVelocity.y + emtr->mUnk_2c.y;
-            child->mEmitterPosition.z += child->mVelocity.z + emtr->mUnk_2c.z;
+            child->mOffset.x += child->mVelocity.x + emtr->mUnk_2c.x;
+            child->mOffset.y += child->mVelocity.y + emtr->mUnk_2c.y;
+            child->mOffset.z += child->mVelocity.z + emtr->mUnk_2c.z;
             if (emtr->mUnk_18->mHeader->mFlags.mFixedChildPolygonId) {
                 child->mPolygonId = mgr->mPolygonIDFix;
             } else {

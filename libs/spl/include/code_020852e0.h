@@ -7,8 +7,8 @@
 typedef struct ParticleInstance {
     /* 00 */ struct ParticleInstance *mNext;
     /* 04 */ struct ParticleInstance *mPrev;
-    /* 08 */ Vec3 mOffset;
-    /* 14 */ Vec3 mEmitterPosition;
+    /* 08 */ Vec3 mEmitterPosition;
+    /* 14 */ Vec3 mOffset;
     /* 20 */ Vec3 mVelocity;
     /* 2c */ u16 mLife;
     /* 2e */ u16 mAge;

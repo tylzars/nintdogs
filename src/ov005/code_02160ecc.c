@@ -620,10 +620,10 @@ void DropBathParticle(struct Unk02081174 *emitter, s32 part) {
     while (count > 0 && particle) {
         bathEmitters = gBathEmitters;
         prev = particle->mPrev;
-        bathEmitters->mEmitter52Pos.x = particle->mEmitterPosition.x + particle->mOffset.x;
+        bathEmitters->mEmitter52Pos.x = particle->mOffset.x + particle->mEmitterPosition.x;
         dropPos = &bathEmitters->mEmitter52Pos;
-        dropPos->y = particle->mEmitterPosition.y + particle->mOffset.y;
-        dropPos->z = particle->mEmitterPosition.z + particle->mOffset.z;
+        dropPos->y = particle->mOffset.y + particle->mEmitterPosition.y;
+        dropPos->z = particle->mOffset.z + particle->mEmitterPosition.z;
         colorWork = gBathEmitters;
         colorWork->mEmitter52Color = colorWork->mPartColors[part];
         particleSys = gEffects;

@@ -306,46 +306,46 @@ data_ov004_0216df20 kind:data(any) addr:0x0216df20 local
 data_ov004_0216df28 kind:data(any) addr:0x0216df28 local
 data_ov004_0216df30 kind:data(any) addr:0x0216df30 local
 data_ov004_0216df38 kind:data(any) addr:0x0216df38 local
-@6233 kind:data(any) addr:0x0216df40 local
-@6235 kind:data(any) addr:0x0216df48 local
+@6231 kind:data(any) addr:0x0216df40 local
+@6233 kind:data(any) addr:0x0216df48 local
 gWalkMeetStepGains kind:data(any) addr:0x0216df50
-@7701 kind:data(any) addr:0x0216df5c local
-@7764 kind:data(any) addr:0x0216df6c local
-@7777 kind:data(any) addr:0x0216df7c local
-@7656 kind:data(any) addr:0x0216df8c local
-@7688 kind:data(any) addr:0x0216df9c local
-@7603 kind:data(any) addr:0x0216dfac local
-@7631 kind:data(any) addr:0x0216dfbc local
+@7698 kind:data(any) addr:0x0216df5c local
+@7761 kind:data(any) addr:0x0216df6c local
+@7774 kind:data(any) addr:0x0216df7c local
+@7654 kind:data(any) addr:0x0216df8c local
+@7685 kind:data(any) addr:0x0216df9c local
+@7601 kind:data(any) addr:0x0216dfac local
+@7629 kind:data(any) addr:0x0216dfbc local
 gWalkNpcLevels kind:data(any) addr:0x0216dfcc
 gWalkOpenSidesInit kind:data(any) addr:0x0216dfec
 gWalkMarkRangesAlt kind:data(any) addr:0x0216e00c
 gWalkMarkRanges kind:data(any) addr:0x0216e03c
-@5867 kind:data(any) addr:0x0216e06c local
-@7727 kind:data(any) addr:0x0216e0ac local
+@5865 kind:data(any) addr:0x0216e06c local
+@7724 kind:data(any) addr:0x0216e0ac local
 gWalkRouteJoinTiles kind:data(any) addr:0x0216e0f0
-@6515 kind:data(any) addr:0x0216e164 local
-@13040 kind:data(any) addr:0x0216e1d8 local
-@13041 kind:data(any) addr:0x0216e1fc local
-@13042 kind:data(any) addr:0x0216e220 local
-@13043 kind:data(any) addr:0x0216e248 local
-@13044 kind:data(any) addr:0x0216e26c local
-@13045 kind:data(any) addr:0x0216e28c local
-@13046 kind:data(any) addr:0x0216e2b0 local
-@13047 kind:data(any) addr:0x0216e2d0 local
+@6513 kind:data(any) addr:0x0216e164 local
+@13037 kind:data(any) addr:0x0216e1d8 local
+@13038 kind:data(any) addr:0x0216e1fc local
+@13039 kind:data(any) addr:0x0216e220 local
+@13040 kind:data(any) addr:0x0216e248 local
+@13041 kind:data(any) addr:0x0216e26c local
+@13042 kind:data(any) addr:0x0216e28c local
+@13043 kind:data(any) addr:0x0216e2b0 local
+@13044 kind:data(any) addr:0x0216e2d0 local
 gRoadLookModeOddsByDogKind kind:data(any) addr:0x0216e2f0
 gRoadWaitOrSitOddsByDogKind kind:data(any) addr:0x0216e2fc
-@6126 kind:data(any) addr:0x0216e308 local
-@5641 kind:data(any) addr:0x0216e32c local
-@5642 kind:data(any) addr:0x0216e330 local
-@5643 kind:data(any) addr:0x0216e344 local
-@5644 kind:data(any) addr:0x0216e354 local
-@5645 kind:data(any) addr:0x0216e358 local
-@5646 kind:data(any) addr:0x0216e368 local
-@5647 kind:data(any) addr:0x0216e36c local
-@5648 kind:data(any) addr:0x0216e370 local
-@5649 kind:data(any) addr:0x0216e388 local
-@5650 kind:data(any) addr:0x0216e39c local
-@4487 kind:data(any) addr:0x0216e3a0 local
-@4489 kind:data(any) addr:0x0216e3ac local
+@6111 kind:data(any) addr:0x0216e308 local
+@5640 kind:data(any) addr:0x0216e32c local
+@5641 kind:data(any) addr:0x0216e330 local
+@5642 kind:data(any) addr:0x0216e344 local
+@5643 kind:data(any) addr:0x0216e354 local
+@5644 kind:data(any) addr:0x0216e358 local
+@5645 kind:data(any) addr:0x0216e368 local
+@5646 kind:data(any) addr:0x0216e36c local
+@5647 kind:data(any) addr:0x0216e370 local
+@5648 kind:data(any) addr:0x0216e388 local
+@5649 kind:data(any) addr:0x0216e39c local
+@4486 kind:data(any) addr:0x0216e3a0 local
+@4488 kind:data(any) addr:0x0216e3ac local
 gWalkMap kind:bss addr:0x0216e3c0
 gLeads kind:bss addr:0x0216e3c4

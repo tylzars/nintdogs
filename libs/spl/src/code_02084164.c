@@ -62,13 +62,13 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
         SPLList_PushFront(&a0->mUnk_08, v9);
         switch (v2->mFlags.mEmitShape) {
             case 0:
-                v9->mEmitterPosition.x = v9->mEmitterPosition.y = v9->mEmitterPosition.z = 0;
+                v9->mOffset.x = v9->mOffset.y = v9->mOffset.z = 0;
                 break;
             case 1:
-                SPLRandom_VecFx32(&v9->mEmitterPosition);
-                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44);
-                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44);
-                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44);
+                SPLRandom_VecFx32(&v9->mOffset);
+                v9->mOffset.x = MUL_FIXED12_ROUNDED_S64(v9->mOffset.x, a0->mUnk_44);
+                v9->mOffset.y = MUL_FIXED12_ROUNDED_S64(v9->mOffset.y, a0->mUnk_44);
+                v9->mOffset.z = MUL_FIXED12_ROUNDED_S64(v9->mOffset.z, a0->mUnk_44);
                 break;
             case 2: {
                 Vec3 v13;
@@ -77,7 +77,7 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                 v13.x = MUL_FIXED12_ROUNDED_S64(v13.x, a0->mUnk_44);
                 v13.y = MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44);
                 v13.z = 0;
-                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
+                SPLUtil_TiltCoordinates(&v9->mOffset, &v13, a0);
                 break;
             }
             case 3: {
@@ -88,17 +88,17 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                 v13.x = MultiplyEmitValue(SIN_OF_ANGLE(v14), a0->mUnk_44);
                 v13.y = MultiplyEmitValue(COS_OF_ANGLE(v14), a0->mUnk_44);
                 v13.z = 0;
-                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
+                SPLUtil_TiltCoordinates(&v9->mOffset, &v13, a0);
                 break;
             }
             case 4:
-                SPLRandom_VecFx32(&v9->mEmitterPosition);
-                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), AdvanceSignedEmitRandom(0x1000));
-                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), AdvanceSignedEmitRandom(0x1000));
-                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), AdvanceSignedEmitRandom(0x1000));
+                SPLRandom_VecFx32(&v9->mOffset);
+                v9->mOffset.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mOffset.x, a0->mUnk_44),
+                                                        AdvanceSignedEmitRandom(0x1000));
+                v9->mOffset.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mOffset.y, a0->mUnk_44),
+                                                        AdvanceSignedEmitRandom(0x1000));
+                v9->mOffset.z = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mOffset.z, a0->mUnk_44),
+                                                        AdvanceSignedEmitRandom(0x1000));
                 break;
             case 5: {
                 Vec3 v13;
@@ -108,48 +108,48 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                                                 AdvanceSignedEmitRandom(0x1000));
                 v13.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v13.y, a0->mUnk_44),
                                                 AdvanceSignedEmitRandom(0x1000));
-                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
+                SPLUtil_TiltCoordinates(&v9->mOffset, &v13, a0);
                 break;
             }
             case 8: {
                 Vec3s16 v13;
                 Vec3 v14;
 
-                SPLRandom_VecFx32(&v9->mEmitterPosition);
+                SPLRandom_VecFx32(&v9->mOffset);
                 VEC_Fx16CrossProduct(&a0->mUnk_60, &a0->mUnk_66, &v13);
                 v14.x = v13.x;
                 v14.y = v13.y;
                 v14.z = v13.z;
-                if (VEC_DotProduct(&v14, &v9->mEmitterPosition) <= 0) {
-                    v9->mEmitterPosition.x = -v9->mEmitterPosition.x;
-                    v9->mEmitterPosition.y = -v9->mEmitterPosition.y;
-                    v9->mEmitterPosition.z = -v9->mEmitterPosition.z;
+                if (VEC_DotProduct(&v14, &v9->mOffset) <= 0) {
+                    v9->mOffset.x = -v9->mOffset.x;
+                    v9->mOffset.y = -v9->mOffset.y;
+                    v9->mOffset.z = -v9->mOffset.z;
                 }
-                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44);
-                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44);
-                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44);
+                v9->mOffset.x = MUL_FIXED12_ROUNDED_S64(v9->mOffset.x, a0->mUnk_44);
+                v9->mOffset.y = MUL_FIXED12_ROUNDED_S64(v9->mOffset.y, a0->mUnk_44);
+                v9->mOffset.z = MUL_FIXED12_ROUNDED_S64(v9->mOffset.z, a0->mUnk_44);
                 break;
             }
             case 9: {
                 Vec3s16 v13;
                 Vec3 v14;
 
-                SPLRandom_VecFx32(&v9->mEmitterPosition);
+                SPLRandom_VecFx32(&v9->mOffset);
                 VEC_Fx16CrossProduct(&a0->mUnk_60, &a0->mUnk_66, &v13);
                 v14.x = v13.x;
                 v14.y = v13.y;
                 v14.z = v13.z;
-                if (VEC_DotProduct(&v14, &v9->mEmitterPosition) < 0) {
-                    v9->mEmitterPosition.x = -v9->mEmitterPosition.x;
-                    v9->mEmitterPosition.y = -v9->mEmitterPosition.y;
-                    v9->mEmitterPosition.z = -v9->mEmitterPosition.z;
+                if (VEC_DotProduct(&v14, &v9->mOffset) < 0) {
+                    v9->mOffset.x = -v9->mOffset.x;
+                    v9->mOffset.y = -v9->mOffset.y;
+                    v9->mOffset.z = -v9->mOffset.z;
                 }
-                v9->mEmitterPosition.x = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.x, a0->mUnk_44), AdvanceUnitEmitRandom());
-                v9->mEmitterPosition.y = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.y, a0->mUnk_44), AdvanceUnitEmitRandom());
-                v9->mEmitterPosition.z = MUL_FIXED12_ROUNDED_S64(
-                    MUL_FIXED12_ROUNDED_S64(v9->mEmitterPosition.z, a0->mUnk_44), AdvanceUnitEmitRandom());
+                v9->mOffset.x = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mOffset.x, a0->mUnk_44),
+                                                        AdvanceUnitEmitRandom());
+                v9->mOffset.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mOffset.y, a0->mUnk_44),
+                                                        AdvanceUnitEmitRandom());
+                v9->mOffset.z = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mOffset.z, a0->mUnk_44),
+                                                        AdvanceUnitEmitRandom());
                 break;
             }
             case 6: {
@@ -159,7 +159,7 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                 v13.x = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_44);
                 v13.y = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_44);
                 v13.z = (s32) (a0->mUnk_48 * (AdvanceEmitRandom() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
+                SPLUtil_TiltCoordinates(&v9->mOffset, &v13, a0);
                 break;
             }
             case 7: {
@@ -171,7 +171,7 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                 v13.y = MUL_FIXED12_ROUNDED_S64(MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_44),
                                                 AdvanceSignedEmitRandom(0x1000));
                 v13.z = (s32) (a0->mUnk_48 * (AdvanceEmitRandom() >> 0x17) - (a0->mUnk_48 << 8)) >> 8;
-                SPLUtil_TiltCoordinates(&v9->mEmitterPosition, &v13, a0);
+                SPLUtil_TiltCoordinates(&v9->mOffset, &v13, a0);
                 break;
             }
         }
@@ -194,16 +194,16 @@ void SPLEmitter_EmitParticles(struct Unk02081174 *a0, struct ParticleList *a1) {
                 v13.z = MUL_FIXED12_ROUNDED_S64(v9->mVelocity.x, a0->mUnk_60.z) +
                         MUL_FIXED12_ROUNDED_S64(v9->mVelocity.y, a0->mUnk_66.z);
                 VEC_Normalize(&v13, &v12);
-            } else if (v9->mEmitterPosition.x == 0 && v9->mEmitterPosition.y == 0 && v9->mEmitterPosition.z == 0) {
+            } else if (v9->mOffset.x == 0 && v9->mOffset.y == 0 && v9->mOffset.z == 0) {
                 SPLRandom_VecFx32(&v12);
             } else {
-                VEC_Normalize(&v9->mEmitterPosition, &v12);
+                VEC_Normalize(&v9->mOffset, &v12);
             }
             v9->mVelocity.x = MUL_FIXED12_ROUNDED_S64(v12.x, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.x, v11);
             v9->mVelocity.y = MUL_FIXED12_ROUNDED_S64(v12.y, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.y, v11);
             v9->mVelocity.z = MUL_FIXED12_ROUNDED_S64(v12.z, v10) + MUL_FIXED12_ROUNDED_S64(a0->mUnk_3c.z, v11);
         }
-        v9->mOffset = a0->mUnk_20;
+        v9->mEmitterPosition = a0->mUnk_20;
         v9->mSize =
             a0->mUnk_54 * (0xff + v2->mSizeRandom - ((s32) (v2->mSizeRandom * (AdvanceEmitRandom() >> 0x18)) >> 7)) >>
             8;

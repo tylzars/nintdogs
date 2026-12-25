@@ -45,12 +45,12 @@ void SPLEmitter_EmitChildren(ParticleInstance *ptcl, struct Unk02081174 *emtr, s
             return;
         }
         SPLList_PushFront(&emtr->mUnk_10, v12);
-        v12->mEmitterPosition = ptcl->mEmitterPosition;
+        v12->mOffset = ptcl->mOffset;
         v13 = FX_Div(v2->mVelocityScale << 0xc, 0xff000);
         v12->mVelocity.x = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.x, v13), v2);
         v12->mVelocity.y = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.y, v13), v2);
         v12->mVelocity.z = ComputeChildVelocity(MUL_FIXED12_ROUNDED_S64(ptcl->mVelocity.z, v13), v2);
-        v12->mOffset = ptcl->mOffset;
+        v12->mEmitterPosition = ptcl->mEmitterPosition;
         v12->mSize = ComputeChildSize(ptcl->mSize * ptcl->mScale >> 0xc, v2->mSizeScale);
         v12->mScale = 0x1000;
         if (v2->mOwnColor) {

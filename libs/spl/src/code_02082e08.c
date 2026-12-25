@@ -29,9 +29,9 @@ static inline void ComputeBillboardScaleAndPos(struct Unk0215a070 *mgr, Particle
             *scaleY = MUL_FIXED12_ROUNDED(*scaleY, ptcl->mScale);
             break;
     }
-    pos->x = ptcl->mEmitterPosition.x + ptcl->mOffset.x;
-    pos->y = ptcl->mEmitterPosition.y + ptcl->mOffset.y;
-    pos->z = ptcl->mEmitterPosition.z + ptcl->mOffset.z;
+    pos->x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    pos->y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    pos->z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
 }
 
 static inline void BuildDirectionalBillboardMtx(MtxFx43 *mtx, const Vec3 *pos, s32 scaleX, s32 scaleY,
@@ -143,9 +143,9 @@ void SPLDraw_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstance *ptc
             v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
             break;
     }
-    b0.x = ptcl->mEmitterPosition.x + ptcl->mOffset.x;
-    b0.y = ptcl->mEmitterPosition.y + ptcl->mOffset.y;
-    b0.z = ptcl->mEmitterPosition.z + ptcl->mOffset.z;
+    b0.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    b0.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    b0.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     b2 = ptcl->mVelocity;
     b3.x = v8->mRows[0].z;
     b3.y = v8->mRows[1].z;
@@ -216,9 +216,9 @@ void SPLDraw_Child_DirectionalBillboard(struct Unk0215a070 *mgr, ParticleInstanc
             v5 = MUL_FIXED12_ROUNDED(v5, ptcl->mScale);
             break;
     }
-    b0.x = ptcl->mEmitterPosition.x + ptcl->mOffset.x;
-    b0.y = ptcl->mEmitterPosition.y + ptcl->mOffset.y;
-    b0.z = ptcl->mEmitterPosition.z + ptcl->mOffset.z;
+    b0.x = ptcl->mOffset.x + ptcl->mEmitterPosition.x;
+    b0.y = ptcl->mOffset.y + ptcl->mEmitterPosition.y;
+    b0.z = ptcl->mOffset.z + ptcl->mEmitterPosition.z;
     b2 = ptcl->mVelocity;
     b3.x = v8->mRows[0].z;
     b3.y = v8->mRows[1].z;
