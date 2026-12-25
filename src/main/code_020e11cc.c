@@ -90,14 +90,14 @@ s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place) {
 s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score) {
     s32 rivalScore;
     s16 rivalIndex;
-    BOOL isTie;
+    BOOL isTiedForFirst;
     s16 place;
     struct CompeEntrant *entrant;
 
     entrant = compe->mEntrants;
     entrant += 3;
     place = 1;
-    isTie = FALSE;
+    isTiedForFirst = FALSE;
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
         rivalScore = entrant->mScore;
         if (score < rivalScore) {
@@ -106,7 +106,7 @@ s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score) {
         }
         if (score == rivalScore) {
             place = entrant->mPlace;
-            isTie = TRUE;
+            isTiedForFirst = TRUE;
             break;
         }
         entrant--;
@@ -115,7 +115,7 @@ s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score) {
     compe->mTiedForFirst = FALSE;
     compe->mDiscDogScore = score;
     if (place <= 1) {
-        SetCompeFirstEntrant(compe, place, score, 0, isTie);
+        SetCompeFirstEntrant(compe, place, score, 0, isTiedForFirst);
     } else if (place < 4) {
         SetCompeEntrant(compe, place, score, 0);
     }
@@ -187,12 +187,8 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
 }
 
 void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
-    struct FieldControl *startField;
-    struct FieldControl *startField2;
     s32 sound;
     s32 framesLeft;
-    struct FieldControl *endField;
-    struct FieldControl *endField2;
 
     switch (task->mState) {
         case FIELD_WORK_STATE_START:
@@ -219,10 +215,8 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             }
             task->mState = 0x302;
             task->mStateFrames = 0;
-            startField = gFieldControl;
-            startField->mFlags |= FIELD_FLAG_TOUCH;
-            startField2 = gFieldControl;
-            startField2->mFlags |= FIELD_FLAG_HEARING;
+            gFieldControl->mFlags |= FIELD_FLAG_TOUCH;
+            gFieldControl->mFlags |= FIELD_FLAG_HEARING;
             RequestCurrentItemLoad();
             sound = GetAgLevelSoundId();
             if (sound >= 0) {
@@ -243,10 +237,8 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
             }
             task->mState = 0x303;
             task->mStateFrames = 0;
-            endField = gFieldControl;
-            endField->mFlags &= ~FIELD_FLAG_TOUCH;
-            endField2 = gFieldControl;
-            endField2->mFlags &= ~FIELD_FLAG_HEARING;
+            gFieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
+            gFieldControl->mFlags &= ~FIELD_FLAG_HEARING;
             OpenDcCountTxt();
             StopMusic(0x3c);
             MoveAreaSoundVolume(0, 0x6e, 0x78);
@@ -279,33 +271,6 @@ void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
     }
 }
 
-void ShuffleIndices(s16 *indices, u32 count, s32 *seed) {
-    s16 index;
-    u32 position;
-    s32 random;
-    s32 value;
-    s16 other;
-    s32 otherValue;
-
-    for (index = 0; index < count; index++) {
-        indices[index] = index;
-    }
-    position = 0;
-    for (; position < count; position++) {
-        random = *seed * 0x10dcd + 1;
-        *seed = random;
-        other = position + (u16) random % (count - position);
-        value = indices[position];
-        if (value != 0x1f) {
-            otherValue = indices[other];
-            if (otherValue != 0x1f) {
-                indices[position] = otherValue;
-                indices[other] = value;
-            }
-        }
-    }
-}
-
 static inline void ShuffleEntrantIndices(s16 *indices, u32 count, s32 *seed) {
     s16 index;
     u32 position;
@@ -331,6 +296,10 @@ static inline void ShuffleEntrantIndices(s16 *indices, u32 count, s32 *seed) {
             }
         }
     }
+}
+
+void ShuffleIndices(s16 *indices, u32 count, s32 *seed) {
+    ShuffleEntrantIndices(indices, count, seed);
 }
 
 void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {

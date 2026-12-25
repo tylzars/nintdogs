@@ -37,7 +37,11 @@ u16 gNightColorHigh = 8;
 u16 gDuskColorLow = 0x1f;
 struct DayColors *gDayColors;
 
-void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, BOOL isInit) {
+static inline u16 PackColor(u16 low, u16 middle, u16 high) {
+    return low | (middle << 5) | (high << 10);
+}
+
+void AdvanceDayColors(struct DayColors *colors, u32 *clockHour, BOOL isInit) {
     s32 hour;
 
     colors->mHour += gDayColorsHourPerFrame;
@@ -46,48 +50,48 @@ void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, BOOL isInit) 
     }
     hour = colors->mHour;
     if (hour < 0x5000) {
-        colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mFromColor = PackColor(gNightColorLow, gNightColorMid, gNightColorHigh);
+        colors->mToColor = PackColor(gNightColorLow, gNightColorMid, gNightColorHigh);
         colors->mBlend = 0;
         colors->mTimeOfDay = DAY_PERIOD_NIGHT;
     } else if (hour < 0x5800) {
-        colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mToColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mFromColor = PackColor(gNightColorLow, gNightColorMid, gNightColorHigh);
+        colors->mToColor = PackColor(gDawnColorLow, gDawnColorMid, gDawnColorHigh);
         colors->mBlend = FX_Div(hour - 0x5000, 0x800);
         colors->mTimeOfDay = DAY_PERIOD_DAWN;
     } else if (hour < 0x6800) {
-        colors->mFromColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
-        colors->mToColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
+        colors->mFromColor = PackColor(gDawnColorLow, gDawnColorMid, gDawnColorHigh);
+        colors->mToColor = PackColor(gDawnColorLow, gDawnColorMid, gDawnColorHigh);
         colors->mBlend = 0;
         colors->mTimeOfDay = DAY_PERIOD_DAWN;
     } else if (hour < 0x7000) {
-        colors->mFromColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
-        colors->mToColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mFromColor = PackColor(gDawnColorLow, gDawnColorMid, gDawnColorHigh);
+        colors->mToColor = PackColor(gDayColorLow, gDayColorMid, gDayColorHigh);
         colors->mBlend = FX_Div(hour - 0x6800, 0x800);
         colors->mTimeOfDay = DAY_PERIOD_DAWN;
     } else if (hour < 0x11000) {
-        colors->mFromColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
-        colors->mToColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
+        colors->mFromColor = PackColor(gDayColorLow, gDayColorMid, gDayColorHigh);
+        colors->mToColor = PackColor(gDayColorLow, gDayColorMid, gDayColorHigh);
         colors->mBlend = 0;
         colors->mTimeOfDay = DAY_PERIOD_DAY;
     } else if (hour < 0x11800) {
-        colors->mFromColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
-        colors->mToColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mFromColor = PackColor(gDayColorLow, gDayColorMid, gDayColorHigh);
+        colors->mToColor = PackColor(gDuskColorLow, gDuskColorMid, gDuskColorHigh);
         colors->mBlend = FX_Div(hour - 0x11000, 0x800);
         colors->mTimeOfDay = DAY_PERIOD_DAY;
     } else if (hour < 0x12800) {
-        colors->mFromColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
-        colors->mToColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
+        colors->mFromColor = PackColor(gDuskColorLow, gDuskColorMid, gDuskColorHigh);
+        colors->mToColor = PackColor(gDuskColorLow, gDuskColorMid, gDuskColorHigh);
         colors->mBlend = 0;
         colors->mTimeOfDay = DAY_PERIOD_DUSK;
     } else if (hour < 0x13000) {
-        colors->mFromColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
-        colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mFromColor = PackColor(gDuskColorLow, gDuskColorMid, gDuskColorHigh);
+        colors->mToColor = PackColor(gNightColorLow, gNightColorMid, gNightColorHigh);
         colors->mBlend = FX_Div(hour - 0x12800, 0x800);
         colors->mTimeOfDay = DAY_PERIOD_DUSK;
     } else {
-        colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
-        colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
+        colors->mFromColor = PackColor(gNightColorLow, gNightColorMid, gNightColorHigh);
+        colors->mToColor = PackColor(gNightColorLow, gNightColorMid, gNightColorHigh);
         colors->mBlend = 0;
         colors->mTimeOfDay = DAY_PERIOD_NIGHT;
     }
@@ -96,7 +100,7 @@ void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, BOOL isInit) 
 void CreateDayColors(void *heap) {
     struct DayColors *colors;
 
-    colors = HeapAlloc(heap, 0x14);
+    colors = HeapAlloc(heap, sizeof(struct DayColors));
     *(&gDayColors) = colors;
     colors->mHour = 0xc000;
     gDayColors->mTimeOfDay = DAY_PERIOD_NONE;
@@ -104,7 +108,7 @@ void CreateDayColors(void *heap) {
     gDayColors->mToColor = 0;
     gDayColors->mBlend = 0;
     gDayColors->mLight = NULL;
-    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, TRUE);
+    AdvanceDayColors(*(&gDayColors), &gClockAndTouch->mTime.mHour, TRUE);
     SetDebugMonitorCallback(0xd, NopDayColorsCallback);
 }
 
@@ -114,7 +118,7 @@ struct DayColors **ClearDayColorsPointer(void) {
 }
 
 void UpdateDayColors(void) {
-    AdvanceDayColors(*(&gDayColors), (s32) &gClockAndTouch->mTime.mHour, FALSE);
+    AdvanceDayColors(*(&gDayColors), &gClockAndTouch->mTime.mHour, FALSE);
 }
 
 void NopAgilityCompeTaskCallback(void) {}
@@ -133,13 +137,13 @@ s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
     struct CompeEntrant *entrant;
     s16 rivalTotal;
     s16 place;
-    BOOL isTie;
+    BOOL isTiedForFirst;
     s16 rivalIndex;
     s16 limit;
     s16 total;
 
     place = 1;
-    isTie = FALSE;
+    isTiedForFirst = FALSE;
     limit = (s16) GetAgilityTimeLimit() * 60;
     total = ComputeAgilityTotal(score, time - limit);
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
@@ -156,7 +160,7 @@ s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
             }
             if (time == entrant->mTime) {
                 place = entrant->mPlace;
-                isTie = TRUE;
+                isTiedForFirst = TRUE;
                 break;
             }
         }
@@ -167,7 +171,7 @@ s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
     compe->mAgilityTotal = total;
     compe->mAgilityTime = time;
     if (place <= 1) {
-        SetCompeFirstEntrant(compe, place, score, time, isTie);
+        SetCompeFirstEntrant(compe, place, score, time, isTiedForFirst);
     } else if (place < 4) {
         SetCompeEntrant(compe, place, score, time);
     }

@@ -4,6 +4,7 @@
 #include "code_0206b9f4.h"
 #include "code_0208cc84.h"
 #include "main/code_020c6858.h"
+#include "main/code_020208f4.h"
 #include "main/code_020d6808.h"
 #include "main/code_020dbb00.h"
 #include "main/code_020dc7dc.h"
@@ -19,18 +20,16 @@
 
 struct CompeLogo *gCompeLogo;
 
+static inline s32 PickRandomBit(s32 *seed) {
+    s32 next;
+
+    next = *seed * 0x10dcd + 1;
+    *seed = next;
+    return (u16) next & 1;
+}
+
 s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
     s32 score;
-    s32 random1;
-    s32 random2;
-    s32 random3;
-    s32 random4;
-    s32 random5;
-    s32 random6;
-    s32 random7;
-    s32 random8;
-    s32 random9;
-    s32 random10;
 
     score = -0x64;
     switch (compeClass) {
@@ -40,14 +39,10 @@ s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
                     score = -5;
                     break;
                 case 2:
-                    random1 = *seed * 0x10dcd + 1;
-                    *seed = random1;
-                    score = ((u16) random1 & 1) != 0 ? -5 : -0xa;
+                    score = PickRandomBit(seed) != 0 ? -5 : -0xa;
                     break;
                 case 3:
-                    random2 = *seed * 0x10dcd + 1;
-                    *seed = random2;
-                    score = ((u16) random2 & 1) != 0 ? -0xa : -0xf;
+                    score = PickRandomBit(seed) != 0 ? -0xa : -0xf;
                     break;
             }
             break;
@@ -57,50 +52,36 @@ s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
                     score = -5;
                     break;
                 case 2:
-                    random3 = *seed * 0x10dcd + 1;
-                    *seed = random3;
-                    score = ((u16) random3 & 1) != 0 ? -5 : -0xa;
+                    score = PickRandomBit(seed) != 0 ? -5 : -0xa;
                     break;
                 case 3:
-                    random4 = *seed * 0x10dcd + 1;
-                    *seed = random4;
-                    score = ((u16) random4 & 1) != 0 ? -0xa : -0xf;
+                    score = PickRandomBit(seed) != 0 ? -0xa : -0xf;
                     break;
             }
             break;
         case 3:
             switch (rival) {
                 case 1:
-                    random5 = *seed * 0x10dcd + 1;
-                    *seed = random5;
-                    score = ((u16) random5 & 1) != 0 ? 0 : -5;
+                    score = PickRandomBit(seed) != 0 ? 0 : -5;
                     break;
                 case 2:
                     score = -5;
                     break;
                 case 3:
-                    random6 = *seed * 0x10dcd + 1;
-                    *seed = random6;
-                    score = ((u16) random6 & 1) != 0 ? -5 : -0xa;
+                    score = PickRandomBit(seed) != 0 ? -5 : -0xa;
                     break;
             }
             break;
         case 4:
             switch (rival) {
                 case 1:
-                    random7 = *seed * 0x10dcd + 1;
-                    *seed = random7;
-                    score = ((u16) random7 & 1) != 0 ? 0 : -5;
+                    score = PickRandomBit(seed) != 0 ? 0 : -5;
                     break;
                 case 2:
-                    random8 = *seed * 0x10dcd + 1;
-                    *seed = random8;
-                    score = ((u16) random8 & 1) != 0 ? 0 : -5;
+                    score = PickRandomBit(seed) != 0 ? 0 : -5;
                     break;
                 case 3:
-                    random9 = *seed * 0x10dcd + 1;
-                    *seed = random9;
-                    score = ((u16) random9 & 1) != 0 ? -5 : -0xa;
+                    score = PickRandomBit(seed) != 0 ? -5 : -0xa;
                     break;
             }
             break;
@@ -115,9 +96,7 @@ s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
                     score = 0;
                     break;
                 case 2:
-                    random10 = *seed * 0x10dcd + 1;
-                    *seed = random10;
-                    score = ((u16) random10 & 1) != 0 ? 0 : -5;
+                    score = PickRandomBit(seed) != 0 ? 0 : -5;
                     break;
             }
             break;
@@ -128,9 +107,6 @@ s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
 void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     s16 rank;
     struct CompeEntrant *entrant;
-    s32 random1;
-    s32 random2;
-    s32 random3;
     s32 seed;
     s16 indices[32];
 
@@ -144,19 +120,13 @@ void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
             entrant->mScore = PickAgilityRivalScore(&seed, compeClass, rank);
             switch (rank) {
                 case 1:
-                    random1 = seed * 0x10dcd + 1;
-                    seed = random1;
-                    entrant->mTime = -(s16) ((u16) ((u32) ((u16) random1 * 0x12d) >> 0x10) + 0x258);
+                    entrant->mTime = -(s16) (PickNewDogRandom_inline(&seed, 0x12d) + 0x258);
                     break;
                 case 2:
-                    random2 = seed * 0x10dcd + 1;
-                    seed = random2;
-                    entrant->mTime = -(s16) ((u16) ((u32) ((u16) random2 * 0x12c) >> 0x10) + 0x12c);
+                    entrant->mTime = -(s16) (PickNewDogRandom_inline(&seed, 0x12c) + 0x12c);
                     break;
                 case 3:
-                    random3 = seed * 0x10dcd + 1;
-                    seed = random3;
-                    entrant->mTime = -(s16) (u16) ((u32) ((u16) random3 * 0x12c) >> 0x10);
+                    entrant->mTime = -(s16) PickNewDogRandom_inline(&seed, 0x12c);
                     break;
             }
             entrant->mTimeOverLimit = entrant->mTime;
@@ -210,7 +180,7 @@ struct CompeLogo *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) {
     char *paletteExtension;
     char path[64];
 
-    logo = HeapAlloc(heap, 0x3c);
+    logo = HeapAlloc(heap, sizeof(struct CompeLogo));
     logo->mStarted = FALSE;
     logo->mCompeKind = compeKind;
     logo->mSlideFrames = 0;
@@ -224,13 +194,14 @@ struct CompeLogo *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass) {
     logo->mSecondX = 0;
     logo->mSecondY = 0;
     cellsExtension = "ncer";
-    snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber = compeClass - 1, cellsExtension);
+    snprintf(path, sizeof(path), "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber = compeClass - 1,
+             cellsExtension);
     logo->mCells = LoadNcerData(FindSceneDirFile(path));
     charsExtension = "ncgr";
-    snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, charsExtension);
+    snprintf(path, sizeof(path), "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, charsExtension);
     logo->mChars = LoadNcgrData(FindSceneDirFile(path));
     paletteExtension = "nclr";
-    snprintf(path, 0x40, "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, paletteExtension);
+    snprintf(path, sizeof(path), "/%s%02d.%s", GetCompeLogoFileStem(compeKind), fileNumber, paletteExtension);
     logo->mPalette = LoadNclrData(FindSceneDirFile(path));
     logo->mFirstCell = NNS_G2dGetCellDataByIdx(logo->mCells, 0);
     logo->mFirstX = 0x80000;
@@ -331,7 +302,7 @@ void NopCompeEndTaskCallback(void) {}
 void UpdateCompeEndTask(struct FieldModeWork *task) {
     s32 step;
     s32 place;
-    struct EffectSystem *holder;
+    struct EffectSystem *effects;
     struct SPLManager *manager;
     s32 sound;
     s32 soundPlace;
@@ -376,8 +347,8 @@ void UpdateCompeEndTask(struct FieldModeWork *task) {
             if (place >= DOG_SELECT_PURPOSE_DISC_DOG && place <= DOG_SELECT_PURPOSE_DOG_SHOW) {
                 Vec3 emitterPos = {0, 0xc000, 0};
 
-                holder = gEffects;
-                manager = holder ? holder->mManager : NULL;
+                effects = gEffects;
+                manager = effects ? effects->mManager : NULL;
                 SPLManager_CreateEmitter(manager, 5, &emitterPos);
                 SPLManager_CreateEmitter(manager, 6, &emitterPos);
                 SPLManager_CreateEmitter(manager, 7, &emitterPos);
@@ -410,17 +381,16 @@ struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap) {
     return task;
 }
 
-void UpdateScriptState(struct FieldControl *field) {
+void UpdateScriptState(struct FieldControl *control) {
     s32 step;
     s32 page;
-    struct FieldControl *flagField;
 
-    step = field->mStep;
+    step = control->mStep;
     switch (step) {
         default:
             return;
         case FIELD_STEP_ENTER:
-            TryFinishFieldEnter(field);
+            TryFinishFieldEnter(control);
             return;
         case FIELD_STEP_MAIN:
             if (!IsScriptTextDone()) {
@@ -429,10 +399,9 @@ void UpdateScriptState(struct FieldControl *field) {
             page = GetScriptLine();
             switch (page) {
                 case 1:
-                    flagField = gFieldControl;
-                    flagField->mFlags |= FIELD_FLAG_HEARING;
-                    RequestFieldState(field, FIELD_STATE_MAIN_MENU);
-                    StartFieldLeave(field, FIELD_LEAVE_NONE);
+                    gFieldControl->mFlags |= FIELD_FLAG_HEARING;
+                    RequestFieldState(control, FIELD_STATE_MAIN_MENU);
+                    StartFieldLeave(control, FIELD_LEAVE_NONE);
                     CloseScriptScene();
                     MoveMusicVolume(0x4c);
                     return;
@@ -446,7 +415,7 @@ void UpdateScriptState(struct FieldControl *field) {
             if (!IsIdleScene()) {
                 return;
             }
-            EnterNextFieldState(field);
+            EnterNextFieldState(control);
             return;
     }
 }

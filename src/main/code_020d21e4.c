@@ -107,18 +107,22 @@ void RunMessageWindowDisplayCallback(void) {
 
 enum EndWaitTimer { END_WAIT_TIMER_NONE };
 
+static inline void CloseMessageWindow_inline(void) {
+    if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
+        gMessageWindow->mState = MESSAGE_WINDOW_STATE_DISMISS;
+        gMessageWindow->mStateFrames = 0;
+    }
+}
+
 struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 variant, u16 *(*insertCallback)(s32, s32),
                                         BOOL isMainScreen) {
     struct MessageWindow *window;
-    enum EndWaitTimer zero;
+    enum EndWaitTimer endWaitTimer;
 
     if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
-        if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
-            gMessageWindow->mState = MESSAGE_WINDOW_STATE_DISMISS;
-            gMessageWindow->mStateFrames = 0;
-        }
+        CloseMessageWindow_inline();
     }
-    zero = END_WAIT_TIMER_NONE;
+    endWaitTimer = END_WAIT_TIMER_NONE;
     gMessageWindow->mNextIsMainScreen = (u16) isMainScreen;
     gMessageWindow->mFileIndex = fileIndex;
     gMessageWindow->mMessageId = messageIndex;
@@ -127,7 +131,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 var
     gMessageWindow->mMessages = NULL;
     gMessageWindow->mPromptKind = MESSAGE_WINDOW_PROMPT_NONE;
     gMessageWindow->mBlendColorIndex = MESSAGE_HIGHLIGHT_NONE;
-    gMessageWindow->mEndWaitTimer = zero;
+    gMessageWindow->mEndWaitTimer = endWaitTimer;
     gMessageWindow->mChoice = MESSAGE_CHOICE_NONE;
     gMessageWindow->mForcedChoice = -1;
     gMessageWindow->mNextPageText = NULL;
@@ -137,10 +141,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 var
 }
 
 void CloseMessageWindow(void) {
-    if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
-        gMessageWindow->mState = MESSAGE_WINDOW_STATE_DISMISS;
-        gMessageWindow->mStateFrames = 0;
-    }
+    CloseMessageWindow_inline();
 }
 
 void ResetMessageWindow(void) {
@@ -154,7 +155,7 @@ void LoadFont(NNSFndHeapHandle heap) {
 
     font = HeapAlloc(heap, 0x20);
     LoadArchiveToHeap(heap, gFontArchiveNames[0], gFontNarcPaths[0]);
-    snprintf(path, 0x40, "%s:%s.bnfr", gFontArchiveNames[0], gFontStems[0]);
+    snprintf(path, sizeof(path), "%s:%s.bnfr", gFontArchiveNames[0], gFontStems[0]);
     InitFont(font, ArchiveFileGetAddress(path));
     gFont = font;
 }
@@ -163,13 +164,13 @@ s32 RunOverlayEntry(s32 entryIndex, s32 argument) {
     const struct OverlayEntry *entry;
     s32 overlayId;
     s32 result;
-    struct HeapCall task;
+    struct HeapCall call;
 
     entry = &gOverlayEntries[entryIndex];
     overlayId = entry->mOverlayId;
     gLoadedOverlayIndex = overlayId;
-    InitOverlayHeapCall(&task, entry->mRunCallback, overlayId);
-    result = RunHeapCall(&task, (void *) argument);
+    InitOverlayHeapCall(&call, entry->mRunCallback, overlayId);
+    result = RunHeapCall(&call, (void *) argument);
     gLoadedOverlayIndex = OVERLAY_ENTRY_NONE;
     return result;
 }
@@ -193,7 +194,7 @@ void ReleaseOverlayEntry(void) {
     gLoadedOverlayIndex = OVERLAY_ENTRY_NONE;
 }
 
-void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid) {
+void WriteSaveBufferFooter(s32 *buffer, s32 size, BOOL isValid) {
     s32 validValue;
     u32 validCount;
     u32 validPos;
@@ -206,7 +207,7 @@ void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid) {
     sum = 0;
     *buffer = sum;
     footer = (struct BlockFooter *) ((u8 *) buffer + size - 8);
-    if (isValid != 0) {
+    if (isValid) {
         validPos = 0;
         footer->mMagic = SAVE_FOOTER_MAGIC_VALID;
         validCount = size - 4;
@@ -269,7 +270,7 @@ void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(v
     WriteBackup(cardOffset, (s32) data, size, callback, callbackArg, 1);
 }
 
-s32 UpdateSaveQueue(BOOL noWait) {
+BOOL UpdateSaveQueue(BOOL noWait) {
     struct SaveData *saveData;
     s32 writeState;
     struct SaveEntry *entry;
@@ -293,7 +294,7 @@ s32 UpdateSaveQueue(BOOL noWait) {
 
     saveData = gSaveData;
     if (!saveData->mQueueBusy) {
-        return 1;
+        return TRUE;
     }
     if (saveData->mQueueCount > 0) {
         writeState = saveData->mQueueState;
@@ -440,35 +441,32 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
     struct RTCDate *date;
     struct RTCTime *time;
     s16 nameIndex;
-    s32 macLast;
+    s32 macByte5;
     u16 hash;
     s16 commentIndex;
     u8 macAddress[6];
-    union {
-        struct DateTimeStamp mUnk_00;
-        u8 mUnk_00B[8];
-    } dateTime;
+    struct DateTimeStamp dateTime;
     OwnerInfo ownerInfo;
 
     OS_GetOwnerInfo(&ownerInfo);
     OS_GetMacAddress(macAddress);
     system = gClockAndTouch;
     date = &system->mDate;
-    dateTime.mUnk_00B[5] = system->mDate.mYear;
-    dateTime.mUnk_00B[4] = date->mMonth;
+    dateTime.mBytes[5] = system->mDate.mYear;
+    dateTime.mBytes[4] = date->mMonth;
     time = &system->mTime;
-    dateTime.mUnk_00B[3] = date->mDay;
-    dateTime.mUnk_00B[2] = system->mTime.mHour;
+    dateTime.mBytes[3] = date->mDay;
+    dateTime.mBytes[2] = system->mTime.mHour;
     nameIndex = 0;
-    dateTime.mUnk_00B[1] = time->mMinute;
-    macLast = macAddress[5];
-    dateTime.mUnk_00B[0] = time->mSecond;
-    dateTime.mUnk_00B[6] = nameIndex;
-    dateTime.mUnk_00B[7] = nameIndex;
-    profile->mProfileIdBytes[0] = macLast;
+    dateTime.mBytes[1] = time->mMinute;
+    macByte5 = macAddress[5];
+    dateTime.mBytes[0] = time->mSecond;
+    dateTime.mBytes[6] = nameIndex;
+    dateTime.mBytes[7] = nameIndex;
+    profile->mProfileIdBytes[0] = macByte5;
     profile->mProfileIdBytes[1] = macAddress[4];
     profile->mProfileIdBytes[2] = macAddress[3];
-    hash = (dateTime.mUnk_00.mLowWord + dateTime.mUnk_00.mHighWord) * 0x10dcd + 1;
+    hash = (dateTime.mLowWord + dateTime.mHighWord) * 0x10dcd + 1;
     profile->mProfileIdBytes[3] = hash >> 8;
     profile->mProfileIdBytes[4] = macAddress[2];
     profile->mProfileIdBytes[5] = hash;

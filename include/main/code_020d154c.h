@@ -21,6 +21,14 @@ struct BlockInfo {
     /* a */ u8 pad_0a[0x2];
 };
 
+// The magic of a stamped record: a good one, or one stamped as not to be used.
+#define SAVE_FOOTER_MAGIC_VALID 0x444f473f
+#define SAVE_FOOTER_MAGIC_INVALID 0x544f5458
+
+// BlockFooter.mFlags
+#define SAVE_FOOTER_FLAG_UNSTAMPED 1
+#define SAVE_FOOTER_FLAG_CHANGED 2
+
 struct BlockFooter {
     /* 0 */ s32 mMagic;
     /* 4 */ u16 mChecksum;

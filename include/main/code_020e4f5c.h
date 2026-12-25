@@ -14,17 +14,15 @@ struct NetPlayModeWork {
     /* 4 */ u16 mState;
     /* 6 */ u16 mStateFrames;
     /* 8 */ u8 pad_08[0x4];
-    /* c */ s32 mDone;
+    /* c */ BOOL mDone;
 };
 
 struct NetData {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
     /* 0004 */ struct DogSaveData mDog;
-    /* 0860 */ struct VoicePattern mTrickVoices;
-    /* 099c */ u8 pad_99c[0x1774];
-    /* 2110 */ struct TrickPattern mTrickPatterns;
-    /* 2150 */ u8 pad_2150[0x4c0];
+    /* 0860 */ struct VoicePattern mTrickVoices[0x14];
+    /* 2110 */ struct TrickPattern mTrickPatterns[0x14];
     /* 2610 */ struct ItemKey mItem;
     /* 2614 */ struct FriendProfile mOwnerProfile;
     /* 26b8 */ struct VoiceClip mVoice;

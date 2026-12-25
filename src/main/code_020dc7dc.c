@@ -16,6 +16,7 @@
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
+#include "main/code_020df848.h"
 #include "main/code_020e1dbc.h"
 #include "main/code_020e2a94.h"
 #include "main/code_020e410c.h"
@@ -96,11 +97,11 @@ void RequestFieldDogInfo(struct FieldControl *control, s32 dog) {
 }
 
 BOOL TryFinishFieldEnter(struct FieldControl *control) {
-    s32 ready;
+    BOOL ready;
 
-    ready = FIELD_STEP_ENTER;
+    ready = FALSE;
     if (AreBrightnessFadesClear()) {
-        ready = FIELD_STEP_MAIN;
+        ready = TRUE;
         control->mStep = ready;
         control->mStateFrames = 0;
     }
@@ -109,31 +110,31 @@ BOOL TryFinishFieldEnter(struct FieldControl *control) {
 
 void StartFieldLeave(struct FieldControl *control, s32 screens) {
     control->mLeaveScreens = screens;
-    if (screens & TRUE) {
+    if (screens & FIELD_LEAVE_MAIN) {
         StartWipeToFaded();
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
             PlayCommonSound(COMMON_SOUND_FIELD_LEAVE_TOUCH_ON_SUB);
         } else {
             PlayCommonSound(COMMON_SOUND_FIELD_LEAVE_TOUCH_ON_MAIN);
         }
-    } else if (screens & FIELD_LEAVE_SUB_FADE) {
+    } else if (screens & FIELD_LEAVE_SUB) {
         StartSubFadeToFadedPositive(0x14);
     }
 }
 
 BOOL IsFieldLeaveDone(struct FieldControl *control) {
-    s32 fadeFlags;
+    s32 screens;
     BOOL done;
     struct Console *console;
     enum { PREV_SCENE_FIRST } prevScene;
 
-    fadeFlags = control->mLeaveScreens;
+    screens = control->mLeaveScreens;
     done = TRUE;
-    if ((fadeFlags & 1) != 0) {
+    if ((screens & FIELD_LEAVE_MAIN) != 0) {
         if (!AreBrightnessFadesFaded()) {
             done = FALSE;
         }
-    } else if ((fadeFlags & 2) != 0) {
+    } else if ((screens & FIELD_LEAVE_SUB) != 0) {
         if (!IsSubBrightnessFadeFaded()) {
             done = FALSE;
         }
@@ -179,24 +180,25 @@ s32 GetFieldTapInput(void) {
 static inline s32 GetRecognizedIndex(struct MicRecognizer *recognizer) {
     return recognizer ? recognizer->mResult : -1;
 }
+
 // Stores what was heard or tapped this frame; in a lesson, starts it or shows why not
 void UpdateHeardInput(struct FieldControl *control) {
-    s32 keepTimer;
+    s32 recentTimer;
     struct Console *console;
     struct MicRecognizer *voice;
-    s32 dog;
+    s32 resultSlot;
     s32 dogIndex;
-    void *dogData;
+    void *dogObject;
     struct ClockAndTouch *clock;
     s32 refusal;
-    s32 callValue;
-    struct DogSaveData *record;
+    s32 inputReaction;
+    struct DogSaveData *saveData;
 
     control->mHeardDogMask = 0;
     control->mHeardReaction = 0;
-    keepTimer = control->mRecentHeardTimer;
-    if (keepTimer > 0) {
-        control->mRecentHeardTimer = keepTimer - 1;
+    recentTimer = control->mRecentHeardTimer;
+    if (recentTimer > 0) {
+        control->mRecentHeardTimer = recentTimer - 1;
         if (control->mRecentHeardTimer <= 0) {
             control->mRecentHeardDogMask = 0;
         }
@@ -205,13 +207,13 @@ void UpdateHeardInput(struct FieldControl *control) {
     if (console && console->mKeepPressDone == KEEP_PRESS_TRICK) {
         dogIndex = GetSelectedDogIndex();
         if (dogIndex >= 0) {
-            dogData = GetDogObject(dogIndex);
-            record = GetDogSaveData(dogData);
+            dogObject = GetDogObject(dogIndex);
+            saveData = GetDogSaveData(dogObject);
             clock = gClockAndTouch;
-            refusal = GetTrickLessonRefusal(record, &clock->mDate, &clock->mTime);
-            SetDogSavePending(dogData);
+            refusal = GetTrickLessonRefusal(saveData, &clock->mDate, &clock->mTime);
+            SetDogSavePending(dogObject);
             if (refusal == TRICK_REFUSAL_NONE) {
-                if (StartDogTrickLesson(dogData)) {
+                if (StartDogTrickLesson(dogObject)) {
                     control->mHeardIndex = FIELD_HEARD_TRICK_LESSON;
                     control->mHeardDogMask |= (1 << dogIndex);
                 }
@@ -219,14 +221,14 @@ void UpdateHeardInput(struct FieldControl *control) {
                 switch (refusal) {
                     case TRICK_REFUSAL_LESSONS:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, NULL, GetSelectedDogMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 0, GetSelectedDogMessageInsert, FALSE);
                         } else {
                             OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 0, GetSelectedDogMessageInsert, TRUE);
                         }
                         break;
                     case TRICK_REFUSAL_LIST_FULL:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 1, GetSelectedDogMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 1, GetSelectedDogMessageInsert, FALSE);
                         } else {
                             OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 1, GetSelectedDogMessageInsert, TRUE);
                         }
@@ -234,13 +236,13 @@ void UpdateHeardInput(struct FieldControl *control) {
                 }
             }
         }
-    } else if (control->mCanHearCallback(control) != 0) {
+    } else if (control->mCanHearCallback(control)) {
         voice = gMicRecognizer;
         if (GetRecognizedIndex(voice) != -1) {
             control->mHeardIndex = GetRecognizedIndex(voice);
-            dog = gMicRecognizer->mResultSlot;
-            if (dog >= 0) {
-                control->mHeardDogMask |= (1 << dog);
+            resultSlot = gMicRecognizer->mResultSlot;
+            if (resultSlot >= 0) {
+                control->mHeardDogMask |= (1 << resultSlot);
             }
         } else if (voice->mUnmatchedSound) {
             control->mHeardIndex = FIELD_HEARD_SOUND;
@@ -253,8 +255,8 @@ void UpdateHeardInput(struct FieldControl *control) {
     if (control->mHeardIndex != FIELD_HEARD_NONE) {
         return;
     }
-    callValue = control->mInputCallback(control);
-    if (callValue < 0) {
+    inputReaction = control->mInputCallback(control);
+    if (inputReaction < 0) {
         return;
     }
     control->mHeardIndex = FIELD_HEARD_TAP;
@@ -262,7 +264,7 @@ void UpdateHeardInput(struct FieldControl *control) {
     if (control->mRecentHeardDogMask != 0) {
         control->mHeardReaction = 1;
     } else {
-        control->mHeardReaction = callValue;
+        control->mHeardReaction = inputReaction;
     }
     control->mRecentHeardDogMask = control->mHeardDogMask;
     control->mRecentHeardTimer = 0x3c;
@@ -278,7 +280,7 @@ void UpdateDogItemInUse(struct FieldControl *control) {
 
     control->mDogItemUse = 0;
     for (i = 0; i < 3; i++) {
-        if (GetDogObject(i) != NULL && ReturnFalseDogItemUse() != 0) {
+        if (GetDogObject(i) != NULL && ReturnFalseDogItemUse()) {
             control->mDogItemUse = 1;
             return;
         }
@@ -291,7 +293,7 @@ void UpdateDogItemInUse(struct FieldControl *control) {
         }
     }
     itemIndex = gFieldControl->mItemIndex;
-    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
+    item = GetItemOrNull_inline(itemIndex);
     if (!item) {
         return;
     }
@@ -389,8 +391,8 @@ static inline void SetTouchCenterOffset(struct ShortPair *offset, u32 touchX, u3
 void UpdateFieldControl(struct FieldControl *control) {
     struct FieldCamera *camera;
     struct ShortPair *touchOffset;
-    struct MicBlowResult *micInput;
-    BOOL replayed;
+    struct MicBlowResult *blow;
+    BOOL isStarted;
     s32 pixelScale;
     s16 i;
 
@@ -433,7 +435,8 @@ void UpdateFieldControl(struct FieldControl *control) {
         if (control->mTouchTimer != 0) {
             control->mTouchTimer--;
         }
-        if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) == 0 && control->mHeardIndex < 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
+        if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) == 0 && control->mHeardIndex < 0 &&
+            (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             if (control->mNoInputFrames < 0xe10) {
                 control->mNoInputFrames++;
             }
@@ -450,32 +453,32 @@ void UpdateFieldControl(struct FieldControl *control) {
             }
         }
     }
-    micInput = gMicRecognizer->mBlowResult;
+    blow = gMicRecognizer->mBlowResult;
     control->mMicFlags = 0;
-    if (IsShortLoudSoundEnded(micInput) != 0) {
+    if (IsShortLoudSoundEnded(blow)) {
         control->mMicFlags |= FIELD_MIC_SHORT_SOUND;
     }
-    if (IsLoudSoundSustained(micInput) != 0) {
+    if (IsLoudSoundSustained(blow)) {
         control->mMicFlags |= FIELD_MIC_LONG_SOUND;
     }
     if ((control->mFlags & FIELD_FLAG_HEARING) != 0 && control->mStep == FIELD_STEP_MAIN) {
         control->mHeardIndex = FIELD_HEARD_NONE;
         if (control->mNextHeardIndex != FIELD_HEARD_NONE) {
-            replayed = FALSE;
+            isStarted = FALSE;
             if (control->mNextHeardIndex == FIELD_HEARD_TRICK_LESSON) {
                 if (StartDogTrickLesson(GetDogObject(GetSelectedDogIndex()))) {
                     control->mHeardIndex = control->mNextHeardIndex;
                     control->mHeardReaction = control->mNextHeardReaction;
                     control->mHeardDogMask = control->mNextHeardDogMask;
-                    replayed = TRUE;
+                    isStarted = TRUE;
                 }
             } else {
                 control->mHeardIndex = control->mNextHeardIndex;
                 control->mHeardReaction = control->mNextHeardReaction;
                 control->mHeardDogMask = control->mNextHeardDogMask;
-                replayed = TRUE;
+                isStarted = TRUE;
             }
-            if (replayed) {
+            if (isStarted) {
                 control->mNextHeardIndex = FIELD_HEARD_NONE;
                 control->mNextHeardReaction = 0;
                 control->mNextHeardDogMask = 0;
@@ -749,11 +752,11 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     s16 i;
     s16 j;
     struct ItemEntry *item;
-    BOOL netFlag;
+    BOOL hasVoice;
     BOOL hasNetItem;
-    u32 dogState;
+    u32 settleProgress;
 
-    control = HeapAlloc(heap, 0x144);
+    control = HeapAlloc(heap, sizeof(struct FieldControl));
     InitObjectNode(&control->mNode, NODE_KIND_OTHER);
     SetNodeUpdateCallback(&control->mNode, UpdateFieldControl);
     control->mCamera = GetFieldCamera();
@@ -840,8 +843,8 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mTutorialEventKind = TUTORIAL_EVENT_NONE;
     control->mTutorialDogIndex = -1;
     control->mTutorialTrickIndex = -1;
-    dogState = GetDog(0)->mSettleProgress;
-    if (GetTutorialStage() < 1 && dogState >= 3 && dogState <= 4) {
+    settleProgress = GetDog(0)->mSettleProgress;
+    if (GetTutorialStage() < 1 && settleProgress >= 3 && settleProgress <= 4) {
         control->mMessageTimer = 0x708;
         control->mTutorialTimer = 0x2a30;
     } else {
@@ -854,7 +857,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_NONE;
     control->mGuestStayTimer = FIELD_TIMER_OFF;
     control->mLeaveTimer = FIELD_TIMER_OFF;
-    control->mPendingRequest = NULL;
+    control->mPendingRequest = 0;
     control->mUnlockItem = NULL;
     control->mUnlock = NULL;
     switch (gFieldSetup->mMode) {
@@ -1015,8 +1018,8 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             } else {
                 SetBringingDogReadyIfNone((s8) gFieldSetup->mGuestDogIndex);
             }
-            netFlag = gFieldWork->mNetArgs ? gFieldWork->mNetArgs->mHasVoice : FALSE;
-            if (netFlag) {
+            hasVoice = gFieldWork->mNetArgs ? gFieldWork->mNetArgs->mHasVoice : FALSE;
+            if (hasVoice) {
                 control->mPendingRequest = 1;
             }
             break;
@@ -1132,13 +1135,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             }
             if (hasNetItem) {
                 control->mItemId = ITEM_KIND_ITEM_BOX_B;
-                if (control->mItemId != ITEM_KIND_NONE) {
-                    if (control->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
-                        control->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
-                    } else {
-                        RequestFieldItemCreate(control);
-                    }
-                }
+                RequestFieldItemLoad_inline(control);
             }
             break;
         case FIELD_MODE_NET_ITEM:
@@ -1150,13 +1147,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 0;
             control->mState = FIELD_STATE_BATH;
             control->mItemId = ITEM_KIND_SPONGE;
-            if (control->mItemId != ITEM_KIND_NONE) {
-                if (control->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
-                    control->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
-                } else {
-                    RequestFieldItemCreate(control);
-                }
-            }
+            RequestFieldItemLoad_inline(control);
             reg_GX_POWCNT &= ~0x8000;
             break;
         case FIELD_MODE_BRUSHING:
@@ -1164,13 +1155,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 2;
             control->mState = FIELD_STATE_BRUSHING;
             control->mItemId = gFieldSetup->mItemId;
-            if (control->mItemId != ITEM_KIND_NONE) {
-                if (control->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
-                    control->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
-                } else {
-                    RequestFieldItemCreate(control);
-                }
-            }
+            RequestFieldItemLoad_inline(control);
             reg_GX_POWCNT &= ~0x8000;
             break;
         case FIELD_MODE_WALK:
@@ -1179,7 +1164,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 0;
             if (gWalkRun->mIsFirstPass) {
                 control->mState = FIELD_STATE_WALK_ROUTE;
-                OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f41, NULL, NULL, TRUE);
+                OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f41, 0, NULL, TRUE);
             } else {
                 control->mState = FIELD_STATE_WALK_MAP;
                 reg_GX_POWCNT &= ~0x8000;
@@ -1232,9 +1217,9 @@ void OpenPendingFieldMessage(struct FieldControl *control) {
         return;
     }
     if (message->mIsMainScreen) {
-        OpenMessageWindow(file, message->mMessageId, NULL, GetFieldMessageInsert, TRUE);
+        OpenMessageWindow(file, message->mMessageId, 0, GetFieldMessageInsert, TRUE);
     } else {
-        OpenMessageWindow(file, message->mMessageId, NULL, GetFieldMessageInsert, NULL);
+        OpenMessageWindow(file, message->mMessageId, 0, GetFieldMessageInsert, FALSE);
     }
     message->mFileIndex = FIELD_MESSAGE_FILE_NONE;
     message->mIsMainScreen = FALSE;
@@ -1274,7 +1259,7 @@ void UpdateFieldMessageTimer(struct FieldControl *control) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc44, NULL, GetFirstDogMessageInsert, NULL);
+        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc44, 0, GetFirstDogMessageInsert, FALSE);
     } else {
         OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc44, 0, GetFirstDogMessageInsert, TRUE);
     }
@@ -1282,14 +1267,14 @@ void UpdateFieldMessageTimer(struct FieldControl *control) {
 }
 
 BOOL TryLeaveIdleField(struct FieldControl *control) {
-    s32 leaving;
+    BOOL leaving;
 
-    leaving = 0;
+    leaving = FALSE;
     if (control->mNoKeyTouchFrames >= 0x2a30) {
         control->mStep = FIELD_STEP_END_FIELD;
         control->mStateFrames = leaving;
         control->mExitCode = FIELD_EXIT_HOME;
-        leaving = 1;
+        leaving = TRUE;
     }
     return leaving;
 }
@@ -1374,7 +1359,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
         if (catchKind >= 2) {
             bonus = 1;
         }
-        points = bonus + ((rank - 1 << 1) + 1);
+        points = bonus + ((rank - 1) * 2 + 1);
     }
     *rankOut = rank;
     return points;

@@ -26,7 +26,7 @@ static inline void QueuePromptRows(BOOL isMainScreen, struct ScreenMapData *scre
 
 BOOL PrintMessageWindow(struct MessageWindow *window) {
     s32 fileIndex;
-    enum { MESSAGE_PRINT_SKIPPED } noRequest;
+    enum { MESSAGE_PRINT_SKIPPED } skipped;
     u16 *text;
     struct SizedTextCanvas *canvas;
     s32 tagKind;
@@ -64,9 +64,9 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     struct TagResult choiceResult;
 
     fileIndex = window->mFileIndex;
-    noRequest = MESSAGE_PRINT_SKIPPED;
+    skipped = MESSAGE_PRINT_SKIPPED;
     if (fileIndex == 0xffff) {
-        return noRequest;
+        return skipped;
     }
     window->mMessages = gMessageFiles->mMessages[fileIndex];
     text = GetMessageTextById(window->mMessages, window->mMessageId, window->mMessageVariant);
@@ -184,7 +184,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                                                   (gChoiceColorIndices[0] << 4));
                     MIi_CpuClear16(singleFill, singleCanvas->mCanvas.mCharBase, singleCanvas->mCharSize);
                     DrawTaggedTextProportional(&singleResult, gFont, singleCanvas, singlePosX, singlePosY, 1, 1,
-                                               singleText, 1, 0);
+                                               singleText, 1, NULL);
                     singleView = window->mSingleChoiceCanvas;
                     if (window->mIsMainScreen) {
                         NNS_GfdRegisterNewVramTransferTask(7, 0x1c00, singleView->mCanvas.mCharBase,
@@ -211,7 +211,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                         choiceFill = colorIndex | ((colorIndex << 0xc) | (colorIndex << 8) | (colorIndex << 4));
                         MIi_CpuClear16(choiceFill, choiceCanvas->mCanvas.mCharBase, choiceCanvas->mCharSize);
                         DrawTaggedTextProportional(&choiceResult, gFont, choiceCanvas, choicePosX, choicePosY, 1, 1,
-                                                   choiceText, 1, 0);
+                                                   choiceText, 1, NULL);
                     }
                     leftCanvas = window->mLeftChoiceCanvas;
                     if (window->mIsMainScreen) {
@@ -240,11 +240,11 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     } else {
         NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
     }
-    MIi_CpuCopy16(OFFSET_PTR(void, window->mPalette->mRawData, 0x1c0), window->mColors, 0x40);
+    MIi_CpuCopy16(OFFSET_PTR(void, window->mPalette->mRawData, 0x1c0), window->mColors, sizeof(window->mColors));
     if (window->mIsMainScreen) {
-        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, window->mColors, 0x40);
+        NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, window->mColors, sizeof(window->mColors));
     } else {
-        NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, window->mColors, 0x40);
+        NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, window->mColors, sizeof(window->mColors));
     }
     soundKind = tagResult.mSoundIndex;
     switch (soundKind) {
@@ -603,7 +603,7 @@ void UpdateMessageWindow(void) {
             struct TextAnchor textPosX;
             struct MessageWindow *window;
             u16 *nextText;
-            u8 tagResult[24];
+            struct TagResult tagResult;
 
             canvas = gMessageWindow->mTextCanvas;
             fill = 0xffff;
@@ -613,7 +613,7 @@ void UpdateMessageWindow(void) {
             textPosX.mValue = gNextPagePosX;
             textPosY = GetZeroTextAnchor();
             textPosY.mPosition = (0x50 - GetTaggedTextHeight(gFont, nextText, 5, window->mInsertCallback)) / 2;
-            window->mNextPageText = DrawTaggedTextProportional(tagResult, gFont, window->mTextCanvas, textPosX,
+            window->mNextPageText = DrawTaggedTextProportional(&tagResult, gFont, window->mTextCanvas, textPosX,
                                                                textPosY, 1, 5, nextText, 9, window->mInsertCallback);
         }
             canvas = gMessageWindow->mTextCanvas;
@@ -636,7 +636,8 @@ void UpdateMessageWindow(void) {
             }
             gMessageWindow->mState = MESSAGE_WINDOW_STATE_WAIT;
             gMessageWindow->mStateFrames = 0;
-            MIi_CpuCopy16(OFFSET_PTR(void, gMessageWindow->mPalette->mRawData, 0x1c0), gMessageWindow->mColors, 0x40);
+            MIi_CpuCopy16(OFFSET_PTR(void, gMessageWindow->mPalette->mRawData, 0x1c0), gMessageWindow->mColors,
+                          sizeof(gMessageWindow->mColors));
             colors = gMessageWindow->mColors;
             if (gMessageWindow->mIsMainScreen) {
                 NNS_GfdRegisterNewVramTransferTask(0xf, 0x1c0, colors, 0x40);

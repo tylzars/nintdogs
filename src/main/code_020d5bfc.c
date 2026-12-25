@@ -28,7 +28,7 @@
 #include "vram_transfer_queue.h"
 #include "main/code_020dbb00.h"
 
-void UploadFieldFrame(void) {
+static inline void UploadFieldGraphics(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
     void (*callback)(struct CircleWipeState *);
@@ -55,41 +55,22 @@ void UploadFieldFrame(void) {
     UpdateConsoleAfterTransfer();
 }
 
+void UploadFieldFrame(void) {
+    UploadFieldGraphics();
+}
+
 s32 RunField(void *args) {
     struct FieldModeWork *modeWork;
-    struct OamBuffer *mainOam;
-    struct OamBuffer *subOam;
-    void (*callback)(struct CircleWipeState *);
     s32 result;
-    s32 kind;
 
     LoadField(args);
     ResumeVoiceSampling();
     StartFadeToClear(0xf);
-    for (modeWork = gFieldWork->mModeWork; modeWork->mDone == FALSE; modeWork = gFieldWork->mModeWork) {
+    for (modeWork = gFieldWork->mModeWork; !modeWork->mDone; modeWork = gFieldWork->mModeWork) {
         PrepareDisplayFrame();
         UpdateField();
         FinishDisplayFrame();
-        mainOam = gFieldWork->mMainOam;
-        GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
-        subOam = gFieldWork->mSubOam;
-        GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
-        UpdateConsoleBeforeTransfer();
-        callback = gSubCircleWipe.mBeforeTransferCallback;
-        if (callback != NULL) {
-            callback(&gSubCircleWipe);
-        }
-        if (IsTakeWalkActive()) {
-            SetWalkMapBgScroll();
-        }
-        RunItemDisplayCallbacks();
-        UploadDogAcceTexturesWrapper();
-        NNS_GfdDoVramTransfer();
-        UploadAllDogTextures();
-        if ((gScreenSwap->mFlags & 1) != 0) {
-            UpdateFieldCapture();
-        }
-        UpdateConsoleAfterTransfer();
+        UploadFieldGraphics();
         RecordFrameTimes();
     }
     result = modeWork->mNextActivity;
@@ -100,8 +81,7 @@ s32 RunField(void *args) {
         StartFadeToFadedPositive(0x1e);
         StopBackgroundSounds(0x1e);
     }
-    kind = gFieldSetup->mMode;
-    switch (kind) {
+    switch (gFieldSetup->mMode) {
         case FIELD_MODE_DISC_DOG_COMPE:
         case FIELD_MODE_AGILITY:
         case FIELD_MODE_COMPE_END:
@@ -175,7 +155,7 @@ void ReleaseColorSelectDogs(void) {
 
     for (index = 0; index < gFieldWork->mDogCount; index++) {
         model = GetDogLoader(index);
-        if (model != NULL) {
+        if (model) {
             RequestDogModelRelease(model);
             ClearDogPointer((s8) index);
         }
@@ -201,12 +181,12 @@ void MoveDogToHotel(s32 dogIndex) {
         GetDogTrickVoice(&buffer->mVoice, dogIndex, trickIndex);
         SetHotelTrickVoice(&buffer->mVoice, hotelSlot, trickIndex);
         voiceFill = 0;
-        MIi_CpuClear16(voiceFill, &buffer->mVoice, 0x13c);
+        MIi_CpuClear16(voiceFill, &buffer->mVoice, sizeof(buffer->mVoice));
         SetDogTrickVoice(&buffer->mVoice, dogIndex, trickIndex);
         GetDogTrickPattern(&buffer->mPattern, dogIndex, trickIndex);
         SetHotelTrickPattern(&buffer->mPattern, hotelSlot, trickIndex);
         patternFill = 0;
-        MIi_CpuClear16(patternFill, &buffer->mPattern, 0x40);
+        MIi_CpuClear16(patternFill, &buffer->mPattern, sizeof(buffer->mPattern));
         SetDogTrickPattern(&buffer->mPattern, dogIndex, trickIndex);
     }
 }
@@ -220,7 +200,7 @@ void MoveDogHome(s32 hotelSlot) {
 
     dogIndex = FindFreeDogSlot();
     buffer = gFieldWork->mDogMoveBuffer;
-    MIi_CpuCopy16(GetHotelDog(hotelSlot), buffer, 0x85c);
+    MIi_CpuCopy16(GetHotelDog(hotelSlot), buffer, sizeof(buffer->mDog));
     SetDog(buffer, dogIndex);
     ResetDogRecord(&buffer->mDog);
     SetHotelDog(&buffer->mDog, hotelSlot);
@@ -228,12 +208,12 @@ void MoveDogHome(s32 hotelSlot) {
         GetHotelTrickVoice(&buffer->mVoice, hotelSlot, trickIndex);
         SetDogTrickVoice(&buffer->mVoice, dogIndex, trickIndex);
         voiceFill = 0;
-        MIi_CpuClear16(voiceFill, &buffer->mVoice, 0x13c);
+        MIi_CpuClear16(voiceFill, &buffer->mVoice, sizeof(buffer->mVoice));
         SetHotelTrickVoice(&buffer->mVoice, hotelSlot, trickIndex);
         GetHotelTrickPattern(&buffer->mPattern, hotelSlot, trickIndex);
         SetDogTrickPattern(&buffer->mPattern, dogIndex, trickIndex);
         patternFill = 0;
-        MIi_CpuClear16(patternFill, &buffer->mPattern, 0x40);
+        MIi_CpuClear16(patternFill, &buffer->mPattern, sizeof(buffer->mPattern));
         SetHotelTrickPattern(&buffer->mPattern, hotelSlot, trickIndex);
     }
 }
@@ -259,28 +239,28 @@ void SwapHotelDog(s32 dogIndex, s32 hotelSlot) {
     }
 }
 
-struct CompeEntrant *FindCompeEntrant(s32 key, s32 sameIndex) {
+struct CompeEntrant *FindCompeEntrant(s32 place, s32 tieIndex) {
     struct CompeEntrant *found;
     s16 index;
-    s32 groupKey;
-    s32 groupPos;
+    s32 lastPlace;
+    s32 tiePos;
     struct CompeEntrant *entrant;
-    s32 entrantKey;
+    s32 entrantPlace;
 
     found = NULL;
-    groupPos = 0;
+    tiePos = 0;
     entrant = gFieldWork->mCompeArgs->mEntrants;
-    groupKey = -1;
+    lastPlace = -1;
     for (index = 0; index < 4; index++) {
-        entrantKey = entrant->mPlace;
-        if (entrantKey != 0) {
-            if (groupKey != entrantKey) {
-                groupPos = (s32) found;
-                groupKey = entrantKey;
+        entrantPlace = entrant->mPlace;
+        if (entrantPlace != 0) {
+            if (lastPlace != entrantPlace) {
+                tiePos = (s32) found;
+                lastPlace = entrantPlace;
             } else {
-                groupPos = (s16) (groupPos + 1);
+                tiePos = (s16) (tiePos + 1);
             }
-            if (entrantKey == key && sameIndex == groupPos) {
+            if (entrantPlace == place && tieIndex == tiePos) {
                 found = entrant;
                 break;
             }
@@ -310,7 +290,7 @@ void LoadHotelDogIntoField(s32 hotelSlot) {
 
     dog = gFieldWork->mDogs[0];
     model = GetDogLoader(0);
-    MIi_CpuCopy16(GetHotelDog(hotelSlot), dog, 0x85c);
+    MIi_CpuCopy16(GetHotelDog(hotelSlot), dog, sizeof(*dog));
     SetDogSaveData(0, dog);
     if (!model) {
         return;
@@ -339,13 +319,13 @@ s32 NopCardRemoval(void) {
 void UpdateFrameStart(void) {
     BOOL isEndStarted;
 
-    if (CARD_IsPulledOut() != 0) {
+    if (CARD_IsPulledOut()) {
         isEndStarted = FALSE;
-        while (1) {
+        while (TRUE) {
             if (!isEndStarted && ShutDownWireless()) {
                 isEndStarted = TRUE;
             }
-            if (isEndStarted && IsWirelessOff() != 0) {
+            if (isEndStarted && IsWirelessOff()) {
                 CARD_TerminateForPulledOut();
             }
             OS_WaitIrq(1, 1);

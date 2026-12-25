@@ -54,7 +54,7 @@ s32 UpdateField(void) {
     UpdateDogManager();
     UpdateItemLoader();
     UpdateWornAccessories();
-    if (gFieldWork->mAgilityObjects != 0) {
+    if (gFieldWork->mAgilityObjects) {
         NopUpdateAgilityObjects();
     }
     DrawView3d(gFieldWork->mView3d);

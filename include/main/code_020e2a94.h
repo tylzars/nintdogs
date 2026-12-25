@@ -40,4 +40,4 @@ struct CompeLogo **ClearCompeLogoPointer(void);
 void NopCompeEndTaskCallback(void);
 void UpdateCompeEndTask(struct FieldModeWork *task);
 struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap);
-void UpdateScriptState(struct FieldControl *field);
+void UpdateScriptState(struct FieldControl *control);

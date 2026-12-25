@@ -10,7 +10,7 @@ struct BathOrBrushingModeWork {
     /* 04 */ u16 mState;
     /* 06 */ u16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mDone;
+    /* 0c */ BOOL mDone;
     /* 10 */ void (*mUpdate)();
     /* 14 */ void (*mCallback)();
     /* 18 */ s32 mNextActivity;
@@ -23,7 +23,7 @@ struct WalkModeWork {
     /* 04 */ u16 mState;
     /* 06 */ u16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mDone;
+    /* 0c */ BOOL mDone;
     /* 10 */ u8 pad_10[0x8];
     /* 18 */ s32 mNextActivity;
 };
@@ -33,7 +33,7 @@ struct NetConnectModeWork {
     /* 04 */ u16 mState;
     /* 06 */ s16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mDone;
+    /* 0c */ BOOL mDone;
     /* 10 */ u8 pad_10[0x8];
     /* 18 */ s32 mNextActivity;
     /* 1c */ struct NetFieldArgs *mArgs;

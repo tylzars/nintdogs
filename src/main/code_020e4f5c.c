@@ -59,31 +59,29 @@ void UpdateWalkReturnFieldState(struct FieldControl *control) {
 // Runs one walk: field after field until the walk ends.
 s32 RunWalk(struct DogSelectArgs *args) {
     s32 dogIndex;
-    s32 returnValue;
+    s32 result;
     BOOL running;
     void *heap;
     struct WalkRun *walkRun;
-    void *task;
     u32 exitCode;
-    u8 taskWork[32];
+    struct HeapCall call;
 
     dogIndex = args->mDogIndex;
-    returnValue = 0;
+    result = 0;
     running = TRUE;
     heap = GetHeap(GetCurrentHeapCall());
-    walkRun = HeapAlloc(heap, 0x2324);
-    walkRun->mIsFirstPass = running;
+    walkRun = HeapAlloc(heap, sizeof(struct WalkRun));
+    walkRun->mIsFirstPass = TRUE;
     walkRun->mDogIndex = dogIndex;
     walkRun->mIsMeetDone = FALSE;
     gWalkRun = walkRun;
     CreateWalkData(heap);
     ResetNpcMessages();
-    task = taskWork;
     while (running) {
         ResetWalkData();
         SetupWalkField(args->mDogIndex);
-        InitHeapCall(task, RunField);
-        exitCode = RunHeapCall(task, NULL);
+        InitHeapCall(&call, RunField);
+        exitCode = RunHeapCall(&call, NULL);
         gWalkRun->mIsFirstPass = FALSE;
         gWalkRun->mIsMeetDone = FALSE;
         switch (exitCode) {
@@ -92,23 +90,23 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 break;
             case 9:
                 running = FALSE;
-                returnValue = 1;
+                result = 1;
                 break;
             case 6:
                 SetupWalkAgilityField(NULL, args->mDogIndex, args->mClass);
-                InitHeapCall(task, RunField);
-                RunHeapCall(task, NULL);
+                InitHeapCall(&call, RunField);
+                RunHeapCall(&call, NULL);
                 break;
             case 0xe:
                 SetupWalkParkField(args->mDogIndex);
-                InitHeapCall(task, RunField);
-                RunHeapCall(task, NULL);
+                InitHeapCall(&call, RunField);
+                RunHeapCall(&call, NULL);
                 break;
             case 0x15:
                 SetupWalkMeetField(args->mDogIndex);
-                InitHeapCall(task, RunField);
-                RunHeapCall(task, NULL);
-                gWalkRun->mIsMeetDone = (s16) TRUE;
+                InitHeapCall(&call, RunField);
+                RunHeapCall(&call, NULL);
+                gWalkRun->mIsMeetDone = TRUE;
                 break;
             case 0x12:
                 RunOverlayEntry(OVERLAY_ENTRY_SHOP, 1);
@@ -117,7 +115,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
     }
     ClearWalkDataPointer();
     gWalkRun = NULL;
-    return returnValue;
+    return result;
 }
 
 static inline void ResetNetData_inline(struct NetData *data) {
@@ -127,18 +125,18 @@ static inline void ResetNetData_inline(struct NetData *data) {
     volatile u16 profileFill;
 
     dataFill = 0;
-    MIi_CpuClear16(dataFill, data, 0x74f8);
+    MIi_CpuClear16(dataFill, data, sizeof(*data));
     data->mUnk_00 = 0;
     data->mUnk_02 = 0;
     ResetDogRecord(&data->mDog);
     voiceFill = 0;
-    MIi_CpuClear16(voiceFill, &data->mTrickVoices, 0x18b0);
+    MIi_CpuClear16(voiceFill, data->mTrickVoices, sizeof(data->mTrickVoices));
     patternFill = 0;
-    MIi_CpuClear16(patternFill, &data->mTrickPatterns, 0x500);
+    MIi_CpuClear16(patternFill, data->mTrickPatterns, sizeof(data->mTrickPatterns));
     data->mItem.mKind = -1;
     data->mItem.mItemId = -1;
     profileFill = 0;
-    MIi_CpuClear16(profileFill, &data->mOwnerProfile, 0xa4);
+    MIi_CpuClear16(profileFill, &data->mOwnerProfile, sizeof(data->mOwnerProfile));
     data->mSenderKind = -1;
 }
 
@@ -149,23 +147,23 @@ void ResetNetData(struct NetData *data) {
 void BuildJoyTestNetData(struct NetData *data, s32 dogIndex) {
     struct DogSaveData *dogData;
     struct ItemKey item;
-    s32 *dogTestWords;
-    s32 *profileTestWords;
+    s32 *ownerIdWords;
+    s32 *profileIdWords;
 
     item.mKind = 0;
     item.mItemId = 0x5a;
     BuildNetData(data, dogIndex, &item);
     dogData = &data->mDog;
-    dogTestWords = &dogData->mOwnerID.mFirstWord;
-    dogTestWords[0] = 0xbeef;
-    dogTestWords[1] = 0xbeef;
+    ownerIdWords = &dogData->mOwnerID.mFirstWord;
+    ownerIdWords[0] = 0xbeef;
+    ownerIdWords[1] = 0xbeef;
     dogData->mCameraTargetSeconds = 0x13a;
     if (dogData->mCameraTargetSeconds > 0xea5f) {
         dogData->mCameraTargetSeconds = 0xea5f;
     }
-    profileTestWords = &data->mOwnerProfile.mProfile.mProfileId.mFirstWord;
-    profileTestWords[0] = 0xbeef;
-    profileTestWords[1] = 0xbeef;
+    profileIdWords = &data->mOwnerProfile.mProfile.mProfileId.mFirstWord;
+    profileIdWords[0] = 0xbeef;
+    profileIdWords[1] = 0xbeef;
     data->mSenderKind = 2;
 }
 
@@ -189,8 +187,8 @@ void BuildNetData(struct NetData *data, s32 dogIndex, struct ItemKey *item) {
     ResetNetData_inline(data);
     CopyDog(&data->mDog, dogIndex);
     trick = 0;
-    voice = &data->mTrickVoices;
-    pattern = &data->mTrickPatterns;
+    voice = data->mTrickVoices;
+    pattern = data->mTrickPatterns;
     while (trick < 0x14) {
         GetDogTrickVoice(voice, dogIndex, trick);
         GetDogTrickPattern(pattern, dogIndex, trick);
@@ -205,7 +203,7 @@ void BuildNetData(struct NetData *data, s32 dogIndex, struct ItemKey *item) {
         CopyToFriendDog(friendDog, GetDog(friendIndex));
         friendDog++;
     }
-    MIi_CpuCopy16(gVoice, &data->mVoice, 0x4e38);
+    MIi_CpuCopy16(gVoice, &data->mVoice, sizeof(data->mVoice));
     data->mSenderKind = 2;
     OS_GetMacAddress(data->mMacAddress);
 }
@@ -227,7 +225,7 @@ u8 *GetNetDataMacAddress(struct NetData *data) {
 }
 
 void CopyNetDataVoice(struct VoiceClip *voice, struct NetData *data) {
-    MIi_CpuCopy16(&data->mVoice, voice, 0x4e38);
+    MIi_CpuCopy16(&data->mVoice, voice, sizeof(data->mVoice));
 }
 
 void ResetNetPartnerData(struct NetPartnerData *partner) {
@@ -236,9 +234,9 @@ void ResetNetPartnerData(struct NetPartnerData *partner) {
 
     ResetDogRecord(&partner->mDog);
     voiceFill = 0;
-    MIi_CpuClear16(voiceFill, partner->mTrickVoices, 0x18b0);
+    MIi_CpuClear16(voiceFill, partner->mTrickVoices, sizeof(partner->mTrickVoices));
     patternFill = 0;
-    MIi_CpuClear16(patternFill, partner->mTrickPatterns, 0x500);
+    MIi_CpuClear16(patternFill, partner->mTrickPatterns, sizeof(partner->mTrickPatterns));
 }
 
 void NopNetPlayModeWork(void) {}
@@ -257,7 +255,7 @@ void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
         case NET_PLAY_WORK_RUNNING:
             if (gFieldControl->mExitCode == FIELD_EXIT_DONE) {
                 work->mState = 1;
-                work->mDone = 1;
+                work->mDone = TRUE;
             }
             return;
     }
@@ -289,7 +287,6 @@ void UpdateBathFieldState(struct FieldControl *control) {
     s32 step;
     s32 modeChoice;
     s32 itemId;
-    struct FieldControl *fieldControl;
 
     phase = control->mStep;
     switch (phase) {
@@ -317,8 +314,7 @@ void UpdateBathFieldState(struct FieldControl *control) {
                         control->mRunStep = 1;
                         control->mStateFrames = 0;
                         OpenMessageWindow(MESSAGE_FILE_MAIN, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
-                        fieldControl = gFieldControl;
-                        fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
+                        gFieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
                         return;
                     }
                     modeChoice = GetShowerModeChoice();
@@ -358,7 +354,6 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
     s32 step;
     struct ItemManager *itemManager;
     struct ItemObject *brush;
-    struct FieldControl *fieldControl;
 
     phase = control->mStep;
     switch (phase) {
@@ -390,8 +385,7 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
                     control->mRunStep = 1;
                     control->mStateFrames = 0;
                     OpenMessageWindow(MESSAGE_FILE_MAIN, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
-                    fieldControl = gFieldControl;
-                    fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
+                    gFieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
                     return;
                 case 1:
                     if (!gMessageWindow->mIsClosed) {
@@ -422,21 +416,21 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
     s32 meetValue;
     void *dog;
     s16 index;
-    s8 record;
-    u8 records[3];
-    s32 value;
-    s32 recordValue;
+    s8 npc;
+    u8 meetNpcs[3];
+    s32 level;
+    s32 meetLevel;
 
     exitCode = gFieldControl->mExitCode;
     switch (exitCode) {
         case FIELD_EXIT_HOME:
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             work->mNextActivity = NEXT_ACTIVITY_QUIT;
             return;
         case FIELD_EXIT_DONE:
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             work->mNextActivity = NEXT_ACTIVITY_DONE;
             dog = GetDogObject(gFieldSetup->mDogIndex);
             WriteDogWalkTime_inline(&GetDogSaveData(dog)->mWalkStamp);
@@ -444,35 +438,35 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             return;
         case FIELD_EXIT_WALK_PARK:
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             work->mNextActivity = NEXT_ACTIVITY_WALK_PARK;
             for (index = 0; index < 2; index++) {
-                GetWalkPairNpc(index, &record, &value);
-                SetWalkNpcRecord_inline(index, record, value);
+                GetWalkPairNpc(index, &npc, &level);
+                SetWalkNpcRecord_inline(index, npc, level);
             }
             SetWalkRoadId(-1);
             return;
         case FIELD_EXIT_AGILITY:
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             work->mNextActivity = NEXT_ACTIVITY_AGILITY;
             return;
         case FIELD_EXIT_DISCOUNT_SHOP:
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             work->mNextActivity = NEXT_ACTIVITY_DISCOUNT_SHOP;
             return;
         case FIELD_EXIT_WALK_MEET:
             work->mState = 1;
-            work->mDone = 1;
+            work->mDone = TRUE;
             work->mNextActivity = NEXT_ACTIVITY_WALK_MEET;
-            GetWalkMeetNpc(records, &recordValue);
+            GetWalkMeetNpc(meetNpcs, &meetLevel);
             SetWalkRoadId(GetWalkMapRoadAreaWrapper());
-            meetValue = recordValue;
-            gWalkData->mNpcRecordIndices[0] = records[0];
+            meetValue = meetLevel;
+            gWalkData->mNpcRecordIndices[0] = meetNpcs[0];
             gWalkData->mNpcLevels[0] = meetValue;
             gWalkData->mNpcRecordIndices[1] = -1;
-            gWalkData->mSecondNpcLevel = 1;
+            gWalkData->mNpcLevels[1] = 1;
             return;
     }
 }

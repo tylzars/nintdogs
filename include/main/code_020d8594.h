@@ -61,6 +61,13 @@
 struct NetPartnerData;
 struct GroupNode;
 
+// mTag of the argument blocks of the field
+#define FIELD_ARGS_TAG_HOME 0x434e5454
+#define FIELD_ARGS_TAG_COMPE 0x434d5045
+#define FIELD_ARGS_TAG_DOG_SELECT 0x4453454c
+#define FIELD_ARGS_TAG_BATH 0x42415448
+#define FIELD_ARGS_TAG_NET 0x4e455457
+
 struct BathOrBrushingFieldArgs {
     /* 0 */ s32 mTag;
     /* 4 */ s16 mRaisedStat7;
@@ -112,13 +119,14 @@ struct BootScreen {
     /* 024 */ struct ScreenMapData *mSubScreenMap;
     /* 028 */ BOOL mHasDog;
     /* 02c */ void *mSaveHeap;
+// cleared at creation, never read
     /* 030 */ u8 mUnk_30[0x13c];
     /* 16c */ u8 mUnk_16c[0x40];
 };
 
 struct ItemUseCount {
     /* 0 */ s16 mItemId;
-    /* 2 */ u8 mUnk_02;
+    /* 2 */ u8 mKind;
     /* 3 */ s8 mCount;
 };
 
@@ -136,8 +144,7 @@ struct ScreenSwap {
 struct WalkData {
     /* 0 */ s32 mRoadId;
     /* 4 */ s16 mNpcRecordIndices[2];
-    /* 8 */ s32 mNpcLevels[1];
-    /* c */ s32 mSecondNpcLevel;
+    /* 8 */ s32 mNpcLevels[2];
 };
 
 struct CompeEntrant {
@@ -183,6 +190,11 @@ struct Field {
     /* 24 */ void *mNsbma;
     /* 28 */ void *mVrNsbca;
 };
+
+// FieldDogSlot.mFlags; a guest dog's save data is handed to the field
+#define FIELD_DOG_SLOT_USED 1
+#define FIELD_DOG_SLOT_GUEST 2
+#define FIELD_DOG_SLOT_LAST_ACTIVITY 4
 
 struct FieldDogSlot {
     /* 0 */ u16 mFlags;
@@ -236,7 +248,7 @@ s32 ApplyFieldDisplay(void);
 void DrawSubScreenCaptureObjs(void);
 void ToggleFieldCaptureScreen(struct ScreenSwap *fieldDisplay);
 s32 UpdateFieldCapture(void);
-void StopFieldCapture(s32 layout);
+void StopFieldCapture(s32 restoreMode);
 void StartFieldCapture(void);
 BOOL RepairSaveData(struct BootScreen *screen);
 void ApplySaveData(struct BootScreen *screen);
@@ -256,8 +268,8 @@ void ResetWalkData(void);
 void CreateWalkData(NNSFndHeapHandle heap);
 void ClearWalkDataPointer(void);
 void SetWalkRoadId(s32 roadId);
-void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, BOOL keepIds);
-void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 value6);
+void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 score, s32 time, BOOL isTiedForFirst);
+void SetCompeEntrant(struct CompeFieldArgs *compe, s16 place, s32 score, s32 time);
 void ResetFieldSetup(struct FieldSetup *setup, s32 mode);
 struct FieldSetup *CreateFieldSetup(NNSFndHeapHandle heap);
 void SetupKennelIntroField(void);
@@ -274,8 +286,8 @@ void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind);
 struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args);
 void SetupNetItemField(s32 dog);
 void SetupNetConnectField(s32 dog);
-void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10);
-void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10);
+void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 itemId);
+void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 itemId);
 void SetupEventDogField(s32 eventKind, s32 dog);
 void SetupWalkField(s32 dog);
 void SetupWalkMeetField(s32 dog);

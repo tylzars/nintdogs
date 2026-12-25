@@ -96,12 +96,12 @@ s32 GetFieldItemState(void) {
 }
 
 // Requests the item of the given competition place
-void RequestPlaceItemLoad(s32 number) {
+void RequestPlaceItemLoad(s32 place) {
     struct FieldControl *control;
 
-    switch (number) {
+    switch (place) {
         default:
-            if (number == 3) {
+            if (place == 3) {
                 gFieldControl->mItemId = ITEM_KIND_TROPHY_BR;
             }
             break;
@@ -146,7 +146,7 @@ void GetTouchPointAtHeight(struct FieldControl *control, void *out, void *planeP
     Vec3 normal;
 
     normal.x = 0;
-    normal.y = 0x1000;
+    normal.y = FIXED12_UNIT;
     normal.z = 0;
     ComputeLinePlanePoint(out, &control->mCamera->mCamera.mPos, &control->mTouchPos, planePoint, &normal);
 }
@@ -345,7 +345,7 @@ void InitFieldModeWork(void *work) {
     noDog = -1;
     modeWork->mChosenDogIndex = noDog;
     modeWork->mDone = FALSE;
-    modeWork->mNextActivity = NULL;
+    modeWork->mNextActivity = 0;
     modeWork->mUpdate = NULL;
     modeWork->mCallback = NULL;
 }
@@ -429,7 +429,7 @@ void CreateFieldDisplay(void *heap) {
     s32 flagMode;
     struct DisplaySettingsDesc params;
 
-    fieldDisplay = HeapAlloc(heap, 0x14);
+    fieldDisplay = HeapAlloc(heap, sizeof(struct ScreenSwap));
     fieldDisplay->mDisplaySettings = NULL;
     fieldDisplay->mFlags = 0;
     fieldDisplay->mSwapped = 0;

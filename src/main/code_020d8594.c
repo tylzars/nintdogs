@@ -67,16 +67,16 @@ struct FieldWork *gFieldWork;
 struct WalkData *gWalkData;
 
 s32 ReleaseFieldDisplay(void) {
-    s32 value;
+    s32 power;
 
     gScreenSwap = NULL;
     DisableAllBanksAndNullDisplaySettings();
-    value = (reg_GX_POWCNT & 0x8000) >> 0xf;
-    if (value == 0) {
-        value = reg_GX_POWCNT | 0x8000;
-        reg_GX_POWCNT = value;
+    power = (reg_GX_POWCNT & 0x8000) >> 0xf;
+    if (power == 0) {
+        power = reg_GX_POWCNT | 0x8000;
+        reg_GX_POWCNT = power;
     }
-    return value;
+    return power;
 }
 
 s32 ApplyFieldDisplay(void) {
@@ -142,8 +142,8 @@ void ToggleFieldCaptureScreen(struct ScreenSwap *fieldDisplay) {
 }
 
 s32 UpdateFieldCapture(void) {
-    BOOL layerPending;
-    s32 layout;
+    BOOL restorePending;
+    s32 restoreMode;
     struct ScreenSwap *doneDisplay;
     s32 frames;
     s32 framesLeft;
@@ -164,13 +164,13 @@ s32 UpdateFieldCapture(void) {
         camera->mCamera.mScreenHalfBits ^= 1;
         return (s32) camera;
     }
-    layerPending = gScreenSwap->mRestorePending;
-    if (!layerPending) {
-        return layerPending;
+    restorePending = gScreenSwap->mRestorePending;
+    if (!restorePending) {
+        return restorePending;
     }
     GX_SetBankForSubOBJ(8);
-    layout = gScreenSwap->mRestoreMode;
-    switch (layout) {
+    restoreMode = gScreenSwap->mRestoreMode;
+    switch (restoreMode) {
         case 1:
             reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | 0x1300;
             reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0xc00;
@@ -188,12 +188,12 @@ s32 UpdateFieldCapture(void) {
     return (s32) doneDisplay;
 }
 
-void StopFieldCapture(s32 layout) {
+void StopFieldCapture(s32 restoreMode) {
     struct ScreenSwap *fieldDisplay;
     struct FieldCamera *camera;
 
     gScreenSwap->mRestorePending = TRUE;
-    gScreenSwap->mRestoreMode = layout;
+    gScreenSwap->mRestoreMode = restoreMode;
     fieldDisplay = gScreenSwap;
     if (fieldDisplay->mSwapped != 1) {
         fieldDisplay->mSwapTimer = 1;
@@ -218,7 +218,7 @@ static inline void ResetItemUseCounts(struct ItemUseCount *counts) {
 
     zero = 0;
     for (i = 0; i < 3; i++) {
-        counts->mUnk_02 = 1;
+        counts->mKind = 1;
         counts->mItemId = -1;
         counts->mCount = zero;
         counts++;
@@ -244,7 +244,6 @@ BOOL RepairSaveData(struct BootScreen *screen) {
     s16 accessoryDogIndex;
     struct DogSaveData *accessoryDog;
     s16 hotelIndex;
-    s32 unusedZero;
     struct DogSaveData *hotelDog;
     s16 ownedIndex;
     struct DogSaveData *ownedDog;
@@ -316,7 +315,6 @@ BOOL RepairSaveData(struct BootScreen *screen) {
         }
         useCount++;
     }
-    unusedZero = 0;
     for (hotelIndex = 0; hotelIndex < 5; hotelIndex++) {
         if (LoadSaveBlock(screen->mSaveHeap, SAVE_BLOCK_HOTEL_DOG, (u16) hotelIndex) == 1) {
             intact = FALSE;
@@ -327,7 +325,8 @@ BOOL RepairSaveData(struct BootScreen *screen) {
                 ownedDog = GetDog(ownedIndex);
                 if (hotelDog->mOwnerID.mFirstWord == ownedDog->mOwnerID.mFirstWord &&
                     hotelDog->mOwnerID.mSecondWord == ownedDog->mOwnerID.mSecondWord) {
-                    if (hotelDog->mDogSerial == ownedDog->mOwnerTag.mSerial && hotelDog->mSerialRandom == ownedDog->mOwnerTag.mRandomTag) {
+                    if (hotelDog->mDogSerial == ownedDog->mOwnerTag.mSerial &&
+                        hotelDog->mSerialRandom == ownedDog->mOwnerTag.mRandomTag) {
                         ResetHotelDog(hotelIndex);
                         intact = FALSE;
                     }
@@ -403,7 +402,7 @@ void UpdateBootScreenPrompt(struct BootScreen *screen) {
             if (!IsMacAddressSet()) {
                 screen->mState = BOOT_SCREEN_STATE_NO_MAC_NOTICE;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(MESSAGE_FILE_ETC, 0x837, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, 0x837, 0, NULL, FALSE);
                 return;
             }
             screen->mState = BOOT_SCREEN_STATE_SEARCH_START;
@@ -441,27 +440,27 @@ struct DisplaySettings *CreateBootScreenDisplay(NNSFndHeapHandle heap) {
 
 struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result) {
     struct BootScreen *screen;
-    volatile u16 zero;
-    volatile u16 zero2;
+    volatile u16 fill;
+    volatile u16 fill2;
 
-    screen = HeapAlloc(heap, 0x1ac);
+    screen = HeapAlloc(heap, sizeof(struct BootScreen));
     screen->mResult = result;
     screen->mState = BOOT_SCREEN_STATE_FADE_IN;
     screen->mStateFrames = 0;
     screen->mDone = FALSE;
-    screen->mSaveBroken = NULL;
+    screen->mSaveBroken = FALSE;
     screen->mMainChars = NULL;
     screen->mMainPalette = NULL;
     screen->mMainScreenMap = NULL;
     screen->mSubChars = NULL;
     screen->mSubPalette = NULL;
     screen->mSubScreenMap = NULL;
-    screen->mHasDog = NULL;
+    screen->mHasDog = FALSE;
     screen->mSaveHeap = CreateFrmHeapFromFront(heap, 0x40000);
-    zero = 0;
-    MIi_CpuClear16(zero, screen->mUnk_30, 0x13c);
-    zero2 = 0;
-    MIi_CpuClear16(zero2, screen->mUnk_16c, 0x40);
+    fill = 0;
+    MIi_CpuClear16(fill, screen->mUnk_30, sizeof(screen->mUnk_30));
+    fill2 = 0;
+    MIi_CpuClear16(fill2, screen->mUnk_16c, sizeof(screen->mUnk_16c));
     return screen;
 }
 
@@ -482,12 +481,12 @@ void InitBootScreen(s32 *result) {
     void *subCharFile;
     void *subPlttFile;
     NNSG2dBinaryFileHeader *subScreenFile;
-    struct DebugMonitorParams heapParams;
+    struct DebugMonitorParams monitorParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapParams.mGroupId = 0xff;
-    heapParams.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapParams);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -525,7 +524,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
     if (IsSaveCardOk()) {
         screen->mState = BOOT_SCREEN_STATE_ERASE_REGISTRY;
         screen->mStateFrames = 0;
-        OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, 1, NULL, NULL);
+        OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, 1, NULL, FALSE);
         PlayCommonSound(COMMON_SOUND_SAVING);
         InvalidateSaveEntry(0, 0, 0);
         StartSaveQueue();
@@ -533,7 +532,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
     } else {
         screen->mState = BOOT_SCREEN_STATE_CARD_ERROR;
         screen->mStateFrames = 0;
-        OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, NULL, NULL, NULL);
+        OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, 0, NULL, FALSE);
     }
 }
 
@@ -559,7 +558,7 @@ void UpdateBootScreen(void) {
             if ((u16) (gKeyState.mDown & KEY_MASK_SAVE_RESET) == KEY_MASK_SAVE_RESET) {
                 screen->mState = BOOT_SCREEN_STATE_ERASE_ASK;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(MESSAGE_FILE_ETC, 0x834, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, 0x834, 0, NULL, FALSE);
             } else if (screen->mStateFrames >= 10) {
                 screen->mState = BOOT_SCREEN_STATE_REPAIR;
                 screen->mStateFrames = 0;
@@ -575,7 +574,7 @@ void UpdateBootScreen(void) {
                 case MESSAGE_CHOICE_FIRST:
                     screen->mState = BOOT_SCREEN_STATE_ERASE_CONFIRM;
                     screen->mStateFrames = 0;
-                    OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, NULL, NULL, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, 0, NULL, FALSE);
                     break;
                 case MESSAGE_CHOICE_SECOND:
                     screen->mState = BOOT_SCREEN_STATE_REPAIR;
@@ -598,7 +597,7 @@ void UpdateBootScreen(void) {
             }
             break;
         case BOOT_SCREEN_STATE_ERASE_REGISTRY:
-            if (AdvanceSaveQueue() == NULL) {
+            if (!AdvanceSaveQueue()) {
                 return;
             }
             screen->mState = BOOT_SCREEN_STATE_SAVE_ALL;
@@ -607,7 +606,7 @@ void UpdateBootScreen(void) {
             QueueAllSaveData(1);
             break;
         case BOOT_SCREEN_STATE_SAVE_ALL:
-            if (AdvanceSaveQueue() == NULL) {
+            if (!AdvanceSaveQueue()) {
                 return;
             }
             if (IsRegistryValid()) {
@@ -624,7 +623,7 @@ void UpdateBootScreen(void) {
             }
             break;
         case BOOT_SCREEN_STATE_SAVE_REGISTRY:
-            if (AdvanceSaveQueue() == NULL) {
+            if (!AdvanceSaveQueue()) {
                 return;
             }
             screen->mState = BOOT_SCREEN_STATE_APPLY;
@@ -644,11 +643,11 @@ void UpdateBootScreen(void) {
                 }
                 screen->mState = BOOT_SCREEN_STATE_BROKEN_NOTICE;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(MESSAGE_FILE_STAT, 0x4ba, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_STAT, 0x4ba, 0, NULL, FALSE);
             } else {
                 screen->mState = BOOT_SCREEN_STATE_CARD_ERROR;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, 0, NULL, FALSE);
             }
             break;
         }
@@ -659,7 +658,7 @@ void UpdateBootScreen(void) {
             }
             screen->mState = BOOT_SCREEN_STATE_BROKEN_RECOVER;
             screen->mStateFrames = 0;
-            OpenMessageWindow(MESSAGE_FILE_STAT, 0x4bb, NULL, NULL, NULL);
+            OpenMessageWindow(MESSAGE_FILE_STAT, 0x4bb, 0, NULL, FALSE);
             break;
         case BOOT_SCREEN_STATE_BROKEN_RECOVER:
             if (!gMessageWindow->mIsClosed) {
@@ -671,7 +670,7 @@ void UpdateBootScreen(void) {
                 screen->mState = BOOT_SCREEN_STATE_SAVE_ALL;
                 screen->mStateFrames = 0;
                 WriteAllSaveFooters(TRUE);
-                OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, 1, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, 1, NULL, FALSE);
                 PlayCommonSound(COMMON_SOUND_SAVING);
                 QueueAllSaveData(1);
             }
@@ -687,7 +686,7 @@ void UpdateBootScreen(void) {
             }
             screen->mState = BOOT_SCREEN_STATE_SEARCH_PROMPT;
             screen->mStateFrames = 0;
-            OpenMessageWindow(MESSAGE_FILE_ETC, 0x836, NULL, NULL, NULL);
+            OpenMessageWindow(MESSAGE_FILE_ETC, 0x836, 0, NULL, FALSE);
             break;
         case BOOT_SCREEN_STATE_SEARCH_PROMPT:
             UpdateBootScreenPrompt(screen);
@@ -757,26 +756,26 @@ s32 NopGameLoopCall(void) {
 s32 RunDiscDogCompe(void) {
     s32 picked;
     s32 dog;
-    struct HeapCall task;
+    struct HeapCall call;
     struct DogSelectArgs select;
     struct CompeFieldArgs compe;
 
     picked = -1;
     SetupDogSelectField(&select, DOG_SELECT_PURPOSE_DISC_DOG);
-    InitHeapCall(&task, RunField);
-    RunHeapCall(&task, &select);
+    InitHeapCall(&call, RunField);
+    RunHeapCall(&call, &select);
     dog = select.mDogIndex;
     if (dog >= 0) {
         picked = dog;
         SetupCompeLogoField(1, 0, select.mClass);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, NULL);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, NULL);
         SetupDiscDogCompeField(&compe, select.mDogIndex, select.mClass);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, &compe);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, &compe);
         SetupCompeEndField(select.mDogIndex, 0, select.mClass, 1);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, &compe);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, &compe);
     }
     return picked;
 }
@@ -784,26 +783,26 @@ s32 RunDiscDogCompe(void) {
 s32 RunAgilityCompe(void) {
     s32 picked;
     s32 dog;
-    struct HeapCall task;
+    struct HeapCall call;
     struct DogSelectArgs select;
     struct CompeFieldArgs compe;
 
     picked = -1;
     SetupDogSelectField(&select, DOG_SELECT_PURPOSE_AGILITY);
-    InitHeapCall(&task, RunField);
-    RunHeapCall(&task, &select);
+    InitHeapCall(&call, RunField);
+    RunHeapCall(&call, &select);
     dog = select.mDogIndex;
     if (dog >= 0) {
         picked = dog;
         SetupCompeLogoField(2, 1, select.mClass);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, NULL);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, NULL);
         SetupAgilityCompeField(&compe, select.mDogIndex, select.mClass);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, &compe);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, &compe);
         SetupCompeEndField(select.mDogIndex, 1, select.mClass, 2);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, &compe);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, &compe);
     }
     return picked;
 }
@@ -811,26 +810,26 @@ s32 RunAgilityCompe(void) {
 s32 RunDogShow(void) {
     s32 picked;
     s32 dog;
-    struct HeapCall task;
+    struct HeapCall call;
     struct DogSelectArgs select;
     struct CompeFieldArgs compe;
 
     picked = -1;
     SetupDogSelectField(&select, DOG_SELECT_PURPOSE_DOG_SHOW);
-    InitHeapCall(&task, RunField);
-    RunHeapCall(&task, &select);
+    InitHeapCall(&call, RunField);
+    RunHeapCall(&call, &select);
     dog = select.mDogIndex;
     if (dog >= 0) {
         picked = dog;
         SetupCompeLogoField(3, 2, select.mClass);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, NULL);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, NULL);
         SetupDogShowField(&compe, select.mDogIndex, select.mClass);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, &compe);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, &compe);
         SetupCompeEndField(select.mDogIndex, 2, select.mClass, 3);
-        InitHeapCall(&task, RunField);
-        RunHeapCall(&task, &compe);
+        InitHeapCall(&call, RunField);
+        RunHeapCall(&call, &compe);
     }
     return picked;
 }
@@ -859,16 +858,16 @@ void RunGameLoop(void) {
     BOOL netPlayed;
     struct BathOrBrushingFieldArgs bathArgs;
     struct BathOrBrushingFieldArgs brushArgs;
-    struct HeapCall task;
+    struct HeapCall call;
     struct ActivityResult result;
     struct HomeFieldArgs homeArgs;
     struct DogSelectArgs walkSelect;
-    struct HeapCall bathTask;
+    struct HeapCall bathCall;
     struct DogSelectArgs bathSelect;
-    struct HeapCall brushTask;
+    struct HeapCall brushCall;
     struct DogSelectArgs brushSelect;
-    struct HeapCall eventTask;
-    struct HeapCall netTask;
+    struct HeapCall eventCall;
+    struct HeapCall netCall;
     struct DogSelectArgs netSelect;
 
     ResetActivityResult(&result);
@@ -876,14 +875,14 @@ void RunGameLoop(void) {
     while (TRUE) {
         s32 request;
 
-        InitHeapCall(&task, RunField);
+        InitHeapCall(&call, RunField);
         SetupHomeField(&homeArgs, &result);
-        request = RunHeapCall(&task, &homeArgs);
+        request = RunHeapCall(&call, &homeArgs);
         ResetActivityResult(&result);
         switch (request) {
             case 2:
-                InitHeapCall(&task, RunSaveScreen);
-                RunHeapCall(&task, NULL);
+                InitHeapCall(&call, RunSaveScreen);
+                RunHeapCall(&call, NULL);
                 break;
             case 5:
                 result.mDogIndex = RunDiscDogCompe();
@@ -902,14 +901,14 @@ void RunGameLoop(void) {
                 break;
             case 0xd: {
                 SetupDogSelectField(&walkSelect, DOG_SELECT_PURPOSE_WALK);
-                InitHeapCall(&task, RunField);
-                RunHeapCall(&task, &walkSelect);
+                InitHeapCall(&call, RunField);
+                RunHeapCall(&call, &walkSelect);
                 result.mDogIndex = -1;
                 result.mActivity = LAST_ACTIVITY_WALK;
                 result.mIsActivityDone = FALSE;
                 if (walkSelect.mDogIndex >= 0) {
-                    InitHeapCall(&task, RunWalk);
-                    if (RunHeapCall(&task, &walkSelect) != 0) {
+                    InitHeapCall(&call, RunWalk);
+                    if (RunHeapCall(&call, &walkSelect) != 0) {
                         result.mDogIndex = walkSelect.mDogIndex;
                         result.mActivity = LAST_ACTIVITY_WALK;
                         result.mIsActivityDone = TRUE;
@@ -918,42 +917,42 @@ void RunGameLoop(void) {
                 break;
             }
             case 0xa: {
-                s32 bathArg;
+                s32 bathItemId;
                 s16 bathDog;
                 s32 bathStat;
 
-                bathArg = homeArgs.mItemId;
+                bathItemId = homeArgs.mItemId;
                 bathDog = -1;
                 bathStat = 0;
                 SetupDogSelectField(&bathSelect, DOG_SELECT_PURPOSE_BATH);
-                InitHeapCall(&bathTask, RunField);
-                RunHeapCall(&bathTask, &bathSelect);
+                InitHeapCall(&bathCall, RunField);
+                RunHeapCall(&bathCall, &bathSelect);
                 if (bathSelect.mDogIndex >= 0) {
                     bathDog = bathSelect.mDogIndex;
-                    SetupBathField(&bathArgs, bathDog, bathArg);
-                    InitHeapCall(&bathTask, RunField);
-                    RunHeapCall(&bathTask, &bathArgs);
+                    SetupBathField(&bathArgs, bathDog, bathItemId);
+                    InitHeapCall(&bathCall, RunField);
+                    RunHeapCall(&bathCall, &bathArgs);
                     bathStat = bathArgs.mRaisedStat7;
                 }
                 SetActivityResult(&result, bathDog, LAST_ACTIVITY_BATH, bathStat, &homeArgs);
                 break;
             }
             case 0xb: {
-                s32 brushArg;
+                s32 brushItemId;
                 s16 brushDog;
                 s32 brushStat;
 
-                brushArg = homeArgs.mItemId;
+                brushItemId = homeArgs.mItemId;
                 brushDog = -1;
                 brushStat = 0;
                 SetupDogSelectField(&brushSelect, DOG_SELECT_PURPOSE_BRUSHING);
-                InitHeapCall(&brushTask, RunField);
-                RunHeapCall(&brushTask, &brushSelect);
+                InitHeapCall(&brushCall, RunField);
+                RunHeapCall(&brushCall, &brushSelect);
                 if (brushSelect.mDogIndex >= 0) {
                     brushDog = brushSelect.mDogIndex;
-                    SetupBrushingField(&brushArgs, brushDog, brushArg);
-                    InitHeapCall(&brushTask, RunField);
-                    RunHeapCall(&brushTask, &brushArgs);
+                    SetupBrushingField(&brushArgs, brushDog, brushItemId);
+                    InitHeapCall(&brushCall, RunField);
+                    RunHeapCall(&brushCall, &brushArgs);
                     brushStat = brushArgs.mRaisedStat7;
                 }
                 SetActivityResult(&result, brushDog, LAST_ACTIVITY_BRUSHING, brushStat, &homeArgs);
@@ -968,8 +967,8 @@ void RunGameLoop(void) {
                 break;
             case 0x16: {
                 SetupEventDogField(homeArgs.mEventKind, homeArgs.mEventDogIndex);
-                InitHeapCall(&eventTask, RunField);
-                RunHeapCall(&eventTask, NULL);
+                InitHeapCall(&eventCall, RunField);
+                RunHeapCall(&eventCall, NULL);
                 result.mDogIndex = -1;
                 result.mActivity = LAST_ACTIVITY_EVENT_DOG;
                 result.mIsActivityDone = TRUE;
@@ -981,11 +980,11 @@ void RunGameLoop(void) {
                 netDog = -1;
                 netPlayed = FALSE;
                 SetupDogSelectField(&netSelect, DOG_SELECT_PURPOSE_NET_PLAY);
-                InitHeapCall(&netTask, RunField);
-                RunHeapCall(&netTask, &netSelect);
+                InitHeapCall(&netCall, RunField);
+                RunHeapCall(&netCall, &netSelect);
                 if (netSelect.mDogIndex >= 0) {
-                    InitHeapCall(&netTask, RunNetPlay);
-                    if (RunHeapCall(&netTask, &netSelect) == 0xc) {
+                    InitHeapCall(&netCall, RunNetPlay);
+                    if (RunHeapCall(&netCall, &netSelect) == 0xc) {
                         netPlayed = TRUE;
                     }
                     netDog = netSelect.mDogIndex;
@@ -1020,8 +1019,8 @@ void RunGameLoop(void) {
                 BOOL kennelDone;
 
                 kennelDone = FALSE;
-                InitHeapCall(&task, RunKennel);
-                if (RunHeapCall(&task, NULL) != 0) {
+                InitHeapCall(&call, RunKennel);
+                if (RunHeapCall(&call, NULL) != 0) {
                     kennelDone = TRUE;
                 }
                 result.mDogIndex = -1;
@@ -1034,8 +1033,8 @@ void RunGameLoop(void) {
 
                 hotelDone = FALSE;
                 SetupDogHotelField();
-                InitHeapCall(&task, RunField);
-                if (RunHeapCall(&task, NULL) != 1) {
+                InitHeapCall(&call, RunField);
+                if (RunHeapCall(&call, NULL) != 1) {
                     hotelDone = TRUE;
                 }
                 result.mDogIndex = -1;
@@ -1064,7 +1063,7 @@ void ResetWalkData(void) {
 }
 
 void CreateWalkData(NNSFndHeapHandle heap) {
-    gWalkData = HeapAlloc(heap, 0x10);
+    gWalkData = HeapAlloc(heap, sizeof(struct WalkData));
     ResetWalkDataFields();
 }
 
@@ -1076,16 +1075,16 @@ void SetWalkRoadId(s32 roadId) {
     gWalkData->mRoadId = roadId;
 }
 
-void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, BOOL keepIds) {
+void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 score, s32 time, BOOL isTiedForFirst) {
     struct CompeEntrant *entry;
     s16 i;
 
     compe->mEntrants[0].mPlace = place;
     entry = compe->mEntrants;
     entry->mNpcDogIndex = -2;
-    entry->mScore = value4;
-    entry->mTime = value6;
-    if (!keepIds) {
+    entry->mScore = score;
+    entry->mTime = time;
+    if (!isTiedForFirst) {
         for (i = 1; i < 4; i++) {
             compe->mEntrants[i].mPlace++;
         }
@@ -1094,16 +1093,16 @@ void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s
     }
 }
 
-void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 value6) {
+void SetCompeEntrant(struct CompeFieldArgs *compe, s16 place, s32 score, s32 time) {
     struct CompeEntrant *entrants;
     struct CompeEntrant *entry;
 
     entrants = compe->mEntrants;
-    entrants[index].mPlace = index;
-    entry = &entrants[index];
+    entrants[place].mPlace = place;
+    entry = &entrants[place];
     entry->mNpcDogIndex = -2;
-    entry->mScore = value4;
-    entry->mTime = value6;
+    entry->mScore = score;
+    entry->mTime = time;
 }
 
 void ResetFieldSetup(struct FieldSetup *setup, s32 mode) {
@@ -1164,7 +1163,7 @@ void ResetFieldSetup(struct FieldSetup *setup, s32 mode) {
 struct FieldSetup *CreateFieldSetup(NNSFndHeapHandle heap) {
     struct FieldSetup *setup;
 
-    setup = HeapAlloc(heap, 0x5c);
+    setup = HeapAlloc(heap, sizeof(struct FieldSetup));
     ResetFieldSetup(setup, FIELD_MODE_HOME);
     gFieldSetup = setup;
     return setup;
@@ -1196,7 +1195,7 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     setup->mIsNetPlayed = result->mNetPlayed;
     setup->mListItemId = result->mItemId;
     for (i = 0; i < 3; i++) {
-        slot->mFlags |= FIELD_DOG_PRESENT;
+        slot->mFlags |= FIELD_DOG_SLOT_USED;
         slot->mDogIndex = i;
         slot++;
     }
@@ -1204,12 +1203,12 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result) {
     if (dog >= 0) {
         dogIndex = (s16) dog;
         slots = gFieldSetup->mDogSlots;
-        slots[dogIndex].mFlags |= FIELD_DOG_LAST_ACTIVITY;
+        slots[dogIndex].mFlags |= FIELD_DOG_SLOT_LAST_ACTIVITY;
     }
     if (!args) {
         return;
     }
-    args->mTag = 0x434e5454;
+    args->mTag = FIELD_ARGS_TAG_HOME;
     args->mEventKind = 0;
     args->mEventDogIndex = -1;
     args->mItemId = -1;
@@ -1221,7 +1220,7 @@ static inline void AddSelectedFieldDog(struct FieldSetup *setup) {
 
     dog = setup->mDogIndex;
     slot = setup->mDogSlots + dog;
-    slot->mFlags |= FIELD_DOG_PRESENT;
+    slot->mFlags |= FIELD_DOG_SLOT_USED;
     slot->mDogIndex = dog;
 }
 
@@ -1239,11 +1238,11 @@ void SetupWalkParkField(s32 dog) {
     guest = (setup->mDogIndex + 1) % 3;
     guest2 = (setup->mDogIndex + 2) % 3;
     slot = gFieldSetup->mDogSlots + guest;
-    slot->mFlags |= FIELD_DOG_PRESENT;
-    slot->mFlags |= FIELD_DOG_GUEST;
+    slot->mFlags |= FIELD_DOG_SLOT_USED;
+    slot->mFlags |= FIELD_DOG_SLOT_GUEST;
     slot = gFieldSetup->mDogSlots + guest2;
-    slot->mFlags |= FIELD_DOG_PRESENT;
-    slot->mFlags |= FIELD_DOG_GUEST;
+    slot->mFlags |= FIELD_DOG_SLOT_USED;
+    slot->mFlags |= FIELD_DOG_SLOT_GUEST;
     setup->mGuestDogIndex = guest;
 }
 
@@ -1251,7 +1250,7 @@ void InitCompeFieldArgs(struct CompeFieldArgs *args) {
     s16 i;
     struct CompeEntrant *entrant;
 
-    args->mTag = 0x434d5045;
+    args->mTag = FIELD_ARGS_TAG_COMPE;
     args->mPlace = 0;
     args->mTiedForFirst = FALSE;
     args->mDiscDogScore = 0;
@@ -1348,14 +1347,14 @@ void SetupDogSelectField(struct DogSelectArgs *args, s32 purpose) {
     setup->mFieldKind = FIELD_KIND_INTERIOR;
     slot = setup->mDogSlots;
     for (i = 0; i < 3; i++) {
-        slot->mFlags |= FIELD_DOG_PRESENT;
+        slot->mFlags |= FIELD_DOG_SLOT_USED;
         slot->mDogIndex = i;
         slot++;
     }
     if (!args) {
         return;
     }
-    args->mTag = 0x4453454c;
+    args->mTag = FIELD_ARGS_TAG_DOG_SELECT;
     args->mPurpose = purpose;
     args->mDogIndex = -1;
     args->mClass = -1;
@@ -1384,7 +1383,7 @@ void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind) {
 }
 
 struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args) {
-    args->mTag = 0x4e455457;
+    args->mTag = FIELD_ARGS_TAG_NET;
     args->mHasVoice = FALSE;
     args->mItem.mKind = -1;
     args->mItem.mItemId = -1;
@@ -1411,32 +1410,32 @@ void SetupNetConnectField(s32 dog) {
     AddSelectedFieldDog(setup);
 }
 
-void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) {
+void SetupBathField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 itemId) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, FIELD_MODE_BATH);
     setup->mFieldKind = FIELD_KIND_BATH_ROOM;
     setup->mDogIndex = dog;
-    setup->mItemId = value10;
+    setup->mItemId = itemId;
     AddSelectedFieldDog(setup);
     if (args) {
-        args->mTag = 0x42415448;
+        args->mTag = FIELD_ARGS_TAG_BATH;
         args->mRaisedStat7 = 0;
     }
 }
 
-void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 value10) {
+void SetupBrushingField(struct BathOrBrushingFieldArgs *args, s32 dog, s32 itemId) {
     struct FieldSetup *setup;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, FIELD_MODE_BRUSHING);
     setup->mFieldKind = FIELD_KIND_INTERIOR;
     setup->mDogIndex = dog;
-    setup->mItemId = value10;
+    setup->mItemId = itemId;
     AddSelectedFieldDog(setup);
     if (args) {
-        args->mTag = 0x42415448;
+        args->mTag = FIELD_ARGS_TAG_BATH;
         args->mRaisedStat7 = 0;
     }
 }
@@ -1458,17 +1457,12 @@ struct Field *gField;
 
 void SetupWalkField(s32 dog) {
     struct FieldSetup *setup;
-    s16 index;
-    struct FieldDogSlot *slot;
 
     setup = gFieldSetup;
     ResetFieldSetup(setup, FIELD_MODE_WALK);
     setup->mFieldKind = FIELD_KIND_SANPO;
     setup->mDogIndex = dog;
-    index = setup->mDogIndex;
-    slot = setup->mDogSlots + index;
-    slot->mFlags |= FIELD_DOG_PRESENT;
-    slot->mDogIndex = index;
+    AddSelectedFieldDog(setup);
 }
 
 void SetupWalkMeetField(s32 dog) {
@@ -1483,12 +1477,12 @@ void SetupWalkMeetField(s32 dog) {
     setup->mDogIndex = dog;
     index = setup->mDogIndex;
     slot = gFieldSetup->mDogSlots + index;
-    slot->mFlags |= FIELD_DOG_PRESENT;
+    slot->mFlags |= FIELD_DOG_SLOT_USED;
     slot->mDogIndex = index;
     guest = (setup->mDogIndex + 1) % 3;
     slot = gFieldSetup->mDogSlots + guest;
-    slot->mFlags |= FIELD_DOG_PRESENT;
-    slot->mFlags |= FIELD_DOG_GUEST;
+    slot->mFlags |= FIELD_DOG_SLOT_USED;
+    slot->mFlags |= FIELD_DOG_SLOT_GUEST;
     setup->mGuestDogIndex = guest;
 }
 
@@ -1504,12 +1498,12 @@ void SetupNetPlayField(s32 dog, struct NetPartnerData *received) {
     setup->mDogIndex = dog;
     index = setup->mDogIndex;
     slot = gFieldSetup->mDogSlots + index;
-    slot->mFlags |= FIELD_DOG_PRESENT;
+    slot->mFlags |= FIELD_DOG_SLOT_USED;
     slot->mDogIndex = index;
     guest = (setup->mDogIndex + 1) % 3;
     slot = gFieldSetup->mDogSlots + guest;
-    slot->mFlags |= FIELD_DOG_PRESENT;
-    slot->mFlags |= FIELD_DOG_GUEST;
+    slot->mFlags |= FIELD_DOG_SLOT_USED;
+    slot->mFlags |= FIELD_DOG_SLOT_GUEST;
     slot->mSaveData = &received->mDog;
     slot->mTrickVoices = received->mTrickVoices;
     slot->mTrickPatterns = received->mTrickPatterns;
@@ -1525,14 +1519,14 @@ void SetupKennelField(void) {
     ResetFieldSetup(setup, FIELD_MODE_KENNEL);
     setup->mFieldKind = FIELD_KIND_KENNEL_2;
     current = gFieldSetup;
-    current->mDogSlots[0].mFlags |= FIELD_DOG_PRESENT;
-    current->mDogSlots[0].mFlags |= FIELD_DOG_GUEST;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_SLOT_USED;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_SLOT_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[1].mFlags |= FIELD_DOG_PRESENT;
-    slots[1].mFlags |= FIELD_DOG_GUEST;
+    slots[1].mFlags |= FIELD_DOG_SLOT_USED;
+    slots[1].mFlags |= FIELD_DOG_SLOT_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[2].mFlags |= FIELD_DOG_PRESENT;
-    slots[2].mFlags |= FIELD_DOG_GUEST;
+    slots[2].mFlags |= FIELD_DOG_SLOT_USED;
+    slots[2].mFlags |= FIELD_DOG_SLOT_GUEST;
     setup->mGuestDogIndex = 0;
 }
 
@@ -1545,14 +1539,14 @@ void SetupKennelHomeField(void) {
     ResetFieldSetup(setup, FIELD_MODE_KENNEL_HOME);
     setup->mFieldKind = FIELD_KIND_KENNEL_2;
     current = gFieldSetup;
-    current->mDogSlots[0].mFlags |= FIELD_DOG_PRESENT;
-    current->mDogSlots[0].mFlags |= FIELD_DOG_GUEST;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_SLOT_USED;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_SLOT_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[1].mFlags |= FIELD_DOG_PRESENT;
-    slots[1].mFlags |= FIELD_DOG_GUEST;
+    slots[1].mFlags |= FIELD_DOG_SLOT_USED;
+    slots[1].mFlags |= FIELD_DOG_SLOT_GUEST;
     slots = gFieldSetup->mDogSlots;
-    slots[2].mFlags |= FIELD_DOG_PRESENT;
-    slots[2].mFlags |= FIELD_DOG_GUEST;
+    slots[2].mFlags |= FIELD_DOG_SLOT_USED;
+    slots[2].mFlags |= FIELD_DOG_SLOT_GUEST;
     setup->mGuestDogIndex = 0;
 }
 
@@ -1564,8 +1558,8 @@ void SetupDogHotelField(void) {
     ResetFieldSetup(setup, FIELD_MODE_DOG_HOTEL);
     setup->mFieldKind = FIELD_KIND_DOG_HOTEL;
     current = gFieldSetup;
-    current->mDogSlots[0].mFlags |= FIELD_DOG_PRESENT;
-    current->mDogSlots[0].mFlags |= FIELD_DOG_GUEST;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_SLOT_USED;
+    current->mDogSlots[0].mFlags |= FIELD_DOG_SLOT_GUEST;
     setup->mGuestDogIndex = 0;
 }
 
@@ -1577,7 +1571,7 @@ s32 GetLastActivityDogSlot(void) {
     slot = gFieldSetup->mDogSlots;
     found = -1;
     for (i = 0; i < 3; i++) {
-        if ((slot->mFlags & FIELD_DOG_LAST_ACTIVITY) != 0) {
+        if ((slot->mFlags & FIELD_DOG_SLOT_LAST_ACTIVITY) != 0) {
             found = i;
             break;
         }
@@ -1596,7 +1590,7 @@ s32 CountFieldDogs(void) {
 
     count = 0;
     for (i = 0; i < 3; i++) {
-        if ((gFieldSetup->mDogSlots[i].mFlags & FIELD_DOG_PRESENT) != 0) {
+        if ((gFieldSetup->mDogSlots[i].mFlags & FIELD_DOG_SLOT_USED) != 0) {
             count++;
         }
     }
@@ -1604,7 +1598,7 @@ s32 CountFieldDogs(void) {
 }
 
 void ResetFieldDogSlot(struct FieldDogSlot *slot) {
-    slot->mFlags = NULL;
+    slot->mFlags = 0;
     slot->mDogIndex = 0xffff;
     slot->mSaveData = NULL;
     slot->mTrickVoices = NULL;
@@ -1751,7 +1745,6 @@ s32 LookupFieldIndex(s32 fieldKind, s32 dogClass) {
 
 void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
     s32 fieldIndex;
-    s32 mode;
     s32 depth;
     s32 scale;
 
@@ -1759,7 +1752,7 @@ void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
     field->mModel = NULL;
     field->mUnk_04 = 8;
     field->mFieldIndex = fieldIndex;
-    field->mScale = 0x1000;
+    field->mScale = FIXED12_UNIT;
     field->mModelRes = NULL;
     field->mVrModelRes = NULL;
     field->mNsbca = NULL;
@@ -1767,8 +1760,7 @@ void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
     field->mVrNsbca = NULL;
     field->mOffsetZ = 0;
     field->mBaseRadius = GetFieldTableEntry(fieldIndex)->mRadius;
-    mode = gFieldSetup->mMode;
-    switch (mode) {
+    switch (gFieldSetup->mMode) {
         case FIELD_MODE_WALK_MEET:
             field->mBaseRadius = 0xa000;
             break;
@@ -1778,7 +1770,7 @@ void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
             }
             break;
     }
-    field->mScale = 0x1000;
+    field->mScale = FIXED12_UNIT;
     if (fieldIndex == 0x1b) {
         field->mOffsetZ = 0x5000;
     }
@@ -1790,7 +1782,7 @@ void InitField(struct Field *field, s32 fieldKind, s32 dogClass) {
 struct Field *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass) {
     struct Field *field;
 
-    field = HeapAlloc(heap, 0x2c);
+    field = HeapAlloc(heap, sizeof(struct Field));
     InitField(field, fieldKind, dogClass);
     if (gFieldSetup->mMode == FIELD_MODE_KENNEL && !HasAnyDog()) {
         StartScreenSound(SCREEN_SOUND_NO_DOG);
@@ -1855,10 +1847,12 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
 
     model = gField->mModelRes;
     if (model != NULL) {
-        modelObject = CreateModelObject(heap, 0x90, model);
+        modelObject = CreateModelObject(heap, sizeof(struct FieldModel), model);
         if (gField->mFieldIndex == FIELD_ID_ROOM9) {
-            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, MATERIAL_POLY_ID_MASK);
-            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, MATERIAL_POLY_ALPHA_MASK);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1,
+                                           MATERIAL_POLY_ID_MASK);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1,
+                                           MATERIAL_POLY_ALPHA_MASK);
         }
         InitHeapAllocator(allocator, heap, 4);
         modelObject->mRecordPending = TRUE;
@@ -1901,7 +1895,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     if (vrModel == NULL) {
         return;
     }
-    vrObject = CreateModelObject(heap, 0x88, vrModel);
+    vrObject = CreateModelObject(heap, sizeof(struct ModelObject), vrModel);
     AddChildNode(parent, &vrObject->mNode);
     SetModelPolygonId(vrObject, TakePolygonId(POLYGON_ID_RANGE_FIELD));
     if (gField->mVrNsbca == NULL) {

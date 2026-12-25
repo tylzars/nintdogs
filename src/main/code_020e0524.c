@@ -123,7 +123,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
             task->mStateFrames++;
             if (task->mStateFrames >= 0x1e) {
                 task->mState = KENNEL_INTRO_STATE_DONE;
-                task->mDone = 1;
+                task->mDone = TRUE;
                 task->mNextActivity = 0x13;
             }
             return;
@@ -135,7 +135,7 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
 struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
     struct KennelIntroTask *task;
 
-    task = HeapAlloc(heap, 0x28);
+    task = HeapAlloc(heap, sizeof(struct KennelIntroTask));
     InitFieldModeWork(task);
     task->mKind = 1;
     task->mUpdate = UpdateKennelIntroTask;
@@ -148,10 +148,10 @@ struct KennelIntroTask *CreateKennelIntroTask(NNSFndHeapHandle heap) {
     return task;
 }
 
-void InitDiscDogCompeState(struct FieldControl *field) {
-    field->mDogItemUse = 2;
-    field->mState = FIELD_STATE_DISC_DOG_COMPE;
-    field->mItemId = RefreshDiscId();
+void InitDiscDogCompeState(struct FieldControl *control) {
+    control->mDogItemUse = 2;
+    control->mState = FIELD_STATE_DISC_DOG_COMPE;
+    control->mItemId = RefreshDiscId();
     reg_GX_POWCNT &= ~0x8000;
 }
 
@@ -159,19 +159,19 @@ void RequestCurrentItemLoad(void) {
     RequestFieldItemLoad(gFieldControl);
 }
 
-void UpdateDiscDogCompeState(struct FieldControl *field) {
+void UpdateDiscDogCompeState(struct FieldControl *control) {
     s32 step;
     s32 itemIndex;
     struct ItemObject *item;
-    BOOL isCountFrame;
-    s32 count;
+    BOOL isThrown;
+    s32 throwCount;
 
-    step = field->mStep;
+    step = control->mStep;
     switch (step) {
         default:
             return;
         case FIELD_STEP_ENTER:
-            TryFinishFieldEnter(field);
+            TryFinishFieldEnter(control);
             return;
         case FIELD_STEP_MAIN:
             itemIndex = gFieldControl->mItemIndex;
@@ -179,25 +179,25 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
             if (!item) {
                 return;
             }
-            isCountFrame = item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG && item->mStatus.mState == ITEM_STATE_FREE;
-            if (isCountFrame == FALSE) {
+            isThrown = item->mStatus.mPrevUpdateState == ITEM_STATE_DRAG && item->mStatus.mState == ITEM_STATE_FREE;
+            if (isThrown == FALSE) {
                 return;
             }
-            field->mCatchKind = -2;
-            count = field->mThrowCount;
-            if (count < 0x3e8) {
-                field->mThrowCount = count + 1;
+            control->mCatchKind = -2;
+            throwCount = control->mThrowCount;
+            if (throwCount < 0x3e8) {
+                control->mThrowCount = throwCount + 1;
             }
-            field->mCatchPoints = 0;
-            field->mThrowDistance = 0;
-            field->mIsDiscThrown = TRUE;
+            control->mCatchPoints = 0;
+            control->mThrowDistance = 0;
+            control->mIsDiscThrown = TRUE;
             SetScriptLine(SCRIPT_LINE_DC_CATCH);
             return;
         case FIELD_STEP_CHANGE_STATE:
-            if (!IsFieldLeaveDone(field)) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
-            EnterNextFieldState(field);
+            EnterNextFieldState(control);
             return;
     }
 }
@@ -210,35 +210,35 @@ void AddItemById(s32 itemId, s32 count) {
     AddItem(&key, count);
 }
 
-static inline void SetItemLoadState(struct FieldControl *field, s32 loadStep, s32 createRequest) {
-    field->mItemLoadState = loadStep;
-    field->mItemCreateRequested = createRequest;
+static inline void SetItemLoadState(struct FieldControl *control, s32 loadStep, s32 createRequest) {
+    control->mItemLoadState = loadStep;
+    control->mItemCreateRequested = createRequest;
 }
 
-static inline void ResetFieldItemData(struct FieldControl *field) {
-    field->mItemId = ITEM_KIND_NONE;
+static inline void ResetFieldItemData(struct FieldControl *control) {
+    control->mItemId = ITEM_KIND_NONE;
     ReleaseItems(0);
-    SetItemLoadState(field, 0, 0);
+    SetItemLoadState(control, 0, 0);
 }
 
-s32 ResetFieldItem(struct FieldControl *field) {
-    ResetFieldItemData(field);
+s32 ResetFieldItem(struct FieldControl *control) {
+    ResetFieldItemData(control);
     return 0;
 }
 
-s32 ReturnItemServings(struct FieldControl *field) {
+s32 ReturnItemServings(struct FieldControl *control) {
     s32 itemIndex;
     s32 servings;
     struct ItemObject *item;
     s32 itemId;
     struct ItemKey key;
 
-    itemIndex = field->mItemIndex;
+    itemIndex = control->mItemIndex;
     servings = 0;
     item = GetItemOrNull_inline2(itemIndex);
     if (item) {
         servings = GetBowlServings(item) << 4 >> 0x10;
-        itemId = field->mItemId;
+        itemId = control->mItemId;
         key.mKind = 0;
         key.mItemId = itemId;
         AddItem(&key, servings);
@@ -251,7 +251,7 @@ static inline void SetFieldItemKey(struct ItemKey *key, s32 kind, s32 itemId) {
     key->mItemId = itemId;
 }
 
-void ReturnFieldItem(struct FieldControl *field) {
+void ReturnFieldItem(struct FieldControl *control) {
     s32 itemId;
     s32 category;
     s32 itemIndex;
@@ -260,30 +260,30 @@ void ReturnFieldItem(struct FieldControl *field) {
     struct ItemKey itemKey;
     struct ItemKey servingKey;
 
-    itemId = field->mItemId;
+    itemId = control->mItemId;
     if (itemId != ITEM_KIND_NONE) {
         category = GetItemCategory(itemId);
-        field->mSavedItemId = -1;
+        control->mSavedItemId = -1;
         switch (category) {
             case 2:
             case 7:
             case 0xf:
-                SetFieldItemKey(&itemKey, 0, field->mItemId);
+                SetFieldItemKey(&itemKey, 0, control->mItemId);
                 AddItem(&itemKey, 1);
                 break;
             case 0:
             case 1:
-                itemIndex = field->mItemIndex;
-                item = GetItemOrNull_inline2(itemIndex);
+                itemIndex = control->mItemIndex;
+                item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
                 if (item) {
                     servings = GetBowlServings(item) << 4 >> 0x10;
-                    SetFieldItemKey(&servingKey, 0, field->mItemId);
+                    SetFieldItemKey(&servingKey, 0, control->mItemId);
                     AddItem(&servingKey, servings);
                 }
                 break;
         }
     }
-    ResetFieldItemData(field);
+    ResetFieldItemData(control);
 }
 
 static inline void ResetFieldDogReactions(void) {
@@ -308,118 +308,86 @@ static inline void AddItemWithKey(struct ItemKey *key, s32 itemId, s32 count) {
     AddItem(key, count);
 }
 
-static inline BOOL IsOneScreenFadeItem(s32 itemId) {
-    BOOL isNon2DItem;
-    BOOL isOneScreenFade;
+static inline BOOL Is2DItem(s32 itemId) {
+    BOOL is2D;
 
-    isOneScreenFade = FALSE;
-    switch (itemId - 0x4f) {
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
-        case 0xc:
-        case 0xd:
-        case 0xe:
-        case 0xf:
-        case 0x10:
-        case 0x11:
-        case 0x12:
-        case 0x13:
-        case 0x14:
-        case 0x15:
-            isNon2DItem = FALSE;
-            break;
-        default:
-            isNon2DItem = TRUE;
-            break;
+    is2D = FALSE;
+    if (!IsNot2DItem_inline(itemId)) {
+        is2D = TRUE;
     }
-    if (!isNon2DItem) {
-        isOneScreenFade = TRUE;
-    }
-    return isOneScreenFade;
+    return is2D;
 }
 
-static inline void LeaveItemUse(struct FieldControl *field, s32 nextState, BOOL isOneScreenFade) {
-    RequestFieldState(field, nextState);
+static inline void LeaveItemUse(struct FieldControl *control, s32 nextState, BOOL is2DItem) {
+    RequestFieldState(control, nextState);
     ResetFieldDogReactions();
-    if (isOneScreenFade) {
-        StartFieldLeave(field, FIELD_LEAVE_SUB_FADE);
+    if (is2DItem) {
+        StartFieldLeave(control, FIELD_LEAVE_SUB);
         return;
     }
-    StartFieldLeave(field, FIELD_LEAVE_WIPE);
+    StartFieldLeave(control, FIELD_LEAVE_MAIN);
     HideKeepBackAndNumber();
 }
 
-void UpdateItemUseButtons(struct FieldControl *field) {
+void UpdateItemUseButtons(struct FieldControl *control) {
     s32 button;
-    BOOL homeOneScreenFade;
+    BOOL homeIs2D;
     s32 storedItemId;
     s32 storedCategory;
     s16 takeCount;
-    s16 slot;
-    void *dog;
     s32 heldCategory;
     struct ItemObject *item;
     s32 servings;
-    BOOL listOneScreenFade;
-    BOOL timeoutOneScreenFade;
+    BOOL listIs2D;
+    BOOL timeoutIs2D;
     struct ItemKey returnKey;
     struct ItemKey takeKey;
     struct ItemKey takeServingKey;
     struct ItemKey returnServingKey;
 
-    if (field->mLearnedDogIndex >= 0) {
-        RequestFieldState(field, FIELD_STATE_TRICK_LEARNED);
-        StartFieldLeave(field, FIELD_LEAVE_WIPE);
+    if (control->mLearnedDogIndex >= 0) {
+        RequestFieldState(control, FIELD_STATE_TRICK_LEARNED);
+        StartFieldLeave(control, FIELD_LEAVE_MAIN);
         HideKeepBackAndNumber();
         return;
     }
     button = gConsole->mKeepPressDone;
     switch (button) {
         case KEEP_PRESS_BACK:
-            homeOneScreenFade = IsOneScreenFadeItem(field->mItemId);
-            LeaveItemUse(field, 2, homeOneScreenFade);
+            homeIs2D = Is2DItem(control->mItemId);
+            LeaveItemUse(control, 2, homeIs2D);
             return;
         case KEEP_PRESS_FIELD_ITEM:
-            if (field->mItemButtonTimer > 0) {
+            if (control->mItemButtonTimer > 0) {
                 return;
             }
             if (button != KEEP_PRESS_FIELD_ITEM) {
                 return;
             }
-            field->mItemButtonTimer = 0x1e;
-            storedItemId = field->mSavedItemId;
+            control->mItemButtonTimer = 0x1e;
+            storedItemId = control->mSavedItemId;
             if (storedItemId == -1) {
-                heldCategory = GetItemCategory(field->mItemId);
-                field->mSavedItemId = field->mItemId;
+                heldCategory = GetItemCategory(control->mItemId);
+                control->mSavedItemId = control->mItemId;
                 switch (heldCategory) {
                     case 2:
                     case 7:
                     case 0xf:
-                        AddItemWithKey(&returnKey, field->mItemId, 1);
+                        AddItemWithKey(&returnKey, control->mItemId, 1);
                         break;
                     case 0:
                     case 1:
-                        item = GetItemOrNull_inline2(field->mItemIndex);
+                        item = GetItemOrNull_inline2(control->mItemIndex);
                         if (item) {
                             servings = GetBowlServings(item) << 4 >> 0x10;
-                            AddItemWithKey(&returnServingKey, field->mItemId, servings);
+                            AddItemWithKey(&returnServingKey, control->mItemId, servings);
                         }
-                        if (GetItemCount(ITEM_TYPE_GOODS, field->mItemId) <= 0) {
-                            field->mSavedItemId = -1;
+                        if (GetItemCount(ITEM_TYPE_GOODS, control->mItemId) <= 0) {
+                            control->mSavedItemId = -1;
                         }
                         break;
                 }
-                ResetFieldItemData(field);
+                ResetFieldItemData(control);
                 return;
             }
             storedCategory = GetItemCategory(storedItemId);
@@ -427,35 +395,30 @@ void UpdateItemUseButtons(struct FieldControl *field) {
                 case 2:
                 case 7:
                 case 0xf:
-                    AddItemWithKey(&takeKey, field->mSavedItemId, -1);
+                    AddItemWithKey(&takeKey, control->mSavedItemId, -1);
                     break;
                 case 0:
                 case 1:
-                    takeCount = -SetItemServingCount(field, field->mSavedItemId);
-                    AddItemWithKey(&takeServingKey, field->mSavedItemId, takeCount);
+                    takeCount = -SetItemServingCount(control, control->mSavedItemId);
+                    AddItemWithKey(&takeServingKey, control->mSavedItemId, takeCount);
                     break;
             }
-            field->mItemId = field->mSavedItemId;
-            field->mSavedItemId = -1;
-            RequestFieldItemLoad(field);
-            field->mTouchPosEnabled = FALSE;
-            for (slot = 0; slot < 3; slot++) {
-                dog = GetDogObject(slot);
-                if (dog != NULL) {
-                    ClearDogReaction(dog);
-                }
-            }
+            control->mItemId = control->mSavedItemId;
+            control->mSavedItemId = -1;
+            RequestFieldItemLoad(control);
+            control->mTouchPosEnabled = FALSE;
+            ResetFieldDogReactions();
             return;
         case KEEP_PRESS_ITEM:
-            listOneScreenFade = IsOneScreenFadeItem(field->mItemId);
-            LeaveItemUse(field, 5, listOneScreenFade);
+            listIs2D = Is2DItem(control->mItemId);
+            LeaveItemUse(control, 5, listIs2D);
             return;
         default:
-            if (field->mNoInputFrames < 0xe10) {
+            if (control->mNoInputFrames < 0xe10) {
                 return;
             }
-            timeoutOneScreenFade = IsOneScreenFadeItem(field->mItemId);
-            LeaveItemUse(field, 2, timeoutOneScreenFade);
+            timeoutIs2D = Is2DItem(control->mItemId);
+            LeaveItemUse(control, 2, timeoutIs2D);
             return;
     }
 }

@@ -173,6 +173,10 @@
 #define FIELD_STATE_WALK_MEET 0x2c
 #define FIELD_STATE_IDLE 45
 
+// screens that fade when the field is left (FieldControl.mLeaveScreens)
+#define FIELD_LEAVE_MAIN 1
+#define FIELD_LEAVE_SUB 2
+
 struct ShortPair {
     /* 0 */ s16 mX;
     /* 2 */ s16 mY;

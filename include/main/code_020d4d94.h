@@ -22,6 +22,7 @@ struct SleepState {
     /* 04 */ s16 mState;
     /* 06 */ s16 mLidClosedFrames;
     /* 08 */ s32 mNoInputFrames;
+    // cleared at creation, never read
     /* 0c */ s32 mUnk_0c;
     /* 10 */ struct TimeStamp mSleepStamp;
 };
@@ -53,7 +54,7 @@ void CreateSleepState(NNSFndHeapHandle heap);
 void RunScreenOffLoop(void);
 void UpdateSleep(void);
 s64 GetSleepSeconds(void);
-s32 *SetSleeping(void);
-s32 *ClearSleeping(void);
+void SetSleeping(void);
+void ClearSleeping(void);
 void SetupMessageWindowSlideIn(struct MessageWindow *window);
 void UpdateMessageWindowSlideIn(struct MessageWindow *window);

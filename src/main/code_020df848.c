@@ -13,13 +13,13 @@ u16 *GetFieldDogNameInsert(s32 tag, s32 variant) {
     return name;
 }
 
-void RequestFieldItemLoad(struct FieldControl *field) {
-    if (field->mItemId == ITEM_KIND_NONE) {
+void RequestFieldItemLoad(struct FieldControl *control) {
+    if (control->mItemId == ITEM_KIND_NONE) {
         return;
     }
-    if (field->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
-        field->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
+    if (control->mItemLoadState == FIELD_ITEM_LOAD_NONE) {
+        control->mItemLoadState = FIELD_ITEM_LOAD_PENDING;
         return;
     }
-    RequestFieldItemCreate(field);
+    RequestFieldItemCreate(control);
 }

@@ -98,11 +98,11 @@ static inline BOOL IsSaveEntryIntact(const struct BlockFooter *footer, u8 *data,
 }
 
 void InitOwnerProfileIfEmpty(void) {
-    struct OwnerProfile *profileWords;
+    struct OwnerProfile *profile;
 
-    profileWords = &gSaveData->mMainData->mOwnerID;
-    if (profileWords->mProfileId.mFirstWord == 0 && profileWords->mProfileId.mSecondWord == 0) {
-        InitOwnerProfile(profileWords);
+    profile = &gSaveData->mMainData->mOwnerID;
+    if (profile->mProfileId.mFirstWord == 0 && profile->mProfileId.mSecondWord == 0) {
+        InitOwnerProfile(profile);
     }
 }
 
@@ -112,26 +112,26 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     struct BlockFooter *footer;
     struct RegistrySaveData *registry;
     struct HotelDogData *dogEntry;
-    struct OptionSettings *ownerStatus;
+    struct OptionSettings *settings;
     s64 clockValue;
-    s16 fillIndex;
-    s32 startId;
+    s16 blockMapIndex;
+    s32 startInteriorId;
     struct StoredWalkData *walkData;
-    struct WalkNpcEntry *walkRecord;
+    struct WalkNpcEntry *npcEntry;
     struct UnlockEntry *unlock;
     s16 contestRow;
     s16 contestCol;
     struct OwnedItem *itemSlot;
     s16 slotIndex;
     s32 zero;
-    s16 itemPos;
-    s32 itemTotal;
-    s32 itemId;
-    s16 otherPos;
-    s32 otherTotal;
-    s32 otherId;
+    s16 interiorPos;
+    s32 interiorCount;
+    s32 interiorId;
+    s16 breedPos;
+    s32 breedCount;
+    s32 breedId;
     s16 unlockIndex;
-    s16 walkIndex;
+    s16 npcIndex;
     volatile u16 blockFill;
     volatile u16 dogFill;
     volatile u16 hotelFill;
@@ -145,7 +145,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     blockFill = 0;
     MIi_CpuClear16(blockFill, entry, size);
     footer = entry + size - 8;
-    footer->mFlags |= SAVE_FOOTER_FLAG_NEEDS_FOOTER;
+    footer->mFlags |= SAVE_FOOTER_FLAG_UNSTAMPED;
     switch (block->mKind) {
         case SAVE_BLOCK_DOG:
             dogEntry = entry;
@@ -155,41 +155,41 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             return;
         case SAVE_BLOCK_REGISTRY:
             registry = entry;
-            ownerStatus = &registry->mOwnerStatus;
+            settings = &registry->mOwnerStatus;
             ReadRtcDateAndTime(&date, &time);
             clockValue = GetClockOffset();
             OS_GetOwnerInfo(&ownerInfo);
-            InitStampClockOffset(ownerStatus, clockValue);
-            OS_GetMacAddress(ownerStatus->mTimeStamp.mMacAddress);
-            ownerStatus->mTimeStamp.mSecond = time.mSecond;
-            ownerStatus->mTimeStamp.mMinute = time.mMinute;
-            ownerStatus->mTimeStamp.mHour = time.mHour;
-            ownerStatus->mTimeStamp.mDay = date.mDay;
-            ownerStatus->mTimeStamp.mMonth = date.mMonth;
-            ownerStatus->mTimeStamp.mYear = date.mYear;
-            ownerStatus->mMoney = gStartMoney;
-            startId = gStartInteriorId;
-            ownerStatus->mInterior = startId;
-            ownerStatus->mSelectedDisc = -1;
-            ownerStatus->mOrderedInterior = 0xffff;
-            ownerStatus->mDogSerial = 0;
-            ownerStatus->mMicGain = 3;
-            ownerStatus->mClockDesign = 0;
-            ownerStatus->mShowClock = 1;
-            ownerStatus->mTutorialStage = 0;
-            ownerStatus->mPictoChatSearch = 0;
-            ownerStatus->mBacklightAutoOff = 0;
-            ownerStatus->pad_2b[0] = 0;
+            InitStampClockOffset(settings, clockValue);
+            OS_GetMacAddress(settings->mTimeStamp.mMacAddress);
+            settings->mTimeStamp.mSecond = time.mSecond;
+            settings->mTimeStamp.mMinute = time.mMinute;
+            settings->mTimeStamp.mHour = time.mHour;
+            settings->mTimeStamp.mDay = date.mDay;
+            settings->mTimeStamp.mMonth = date.mMonth;
+            settings->mTimeStamp.mYear = date.mYear;
+            settings->mMoney = gStartMoney;
+            startInteriorId = gStartInteriorId;
+            settings->mInterior = startInteriorId;
+            settings->mSelectedDisc = -1;
+            settings->mOrderedInterior = 0xffff;
+            settings->mDogSerial = 0;
+            settings->mMicGain = 3;
+            settings->mClockDesign = 0;
+            settings->mShowClock = 1;
+            settings->mTutorialStage = 0;
+            settings->mPictoChatSearch = 0;
+            settings->mBacklightAutoOff = 0;
+            settings->pad_2b[0] = 0;
             walkData = &registry->mWalkData;
-            for (fillIndex = 0; fillIndex < 4; fillIndex++) {
-                walkData->mBlockMapIndices[fillIndex] = -1;
+            for (blockMapIndex = 0; blockMapIndex < 4; blockMapIndex++) {
+                walkData->mBlockMapIndices[blockMapIndex] = -1;
             }
-            walkRecord = walkData->mNpcEntries;
-            for (walkIndex = 0; walkIndex < 8; walkIndex++) {
-                walkRecord->mNpcDogIndex = -1;
-                walkRecord->mUnk_02 = 0;
-                walkRecord->mUnk_04 = 0;
-                walkRecord++;
+            npcEntry = walkData->mNpcEntries;
+            for (npcIndex = 0; npcIndex < 8; npcIndex++) {
+                npcEntry->mNpcDogIndex = -1;
+                npcEntry->mUnk_02 = 0;
+                npcEntry->mUnk_04 = 0;
+                npcEntry++;
             }
             for (contestRow = 0; contestRow < 3; contestRow++) {
                 for (contestCol = 0; contestCol < 4; contestCol++) {
@@ -207,20 +207,20 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             item.mItemId = zero;
             AddItem(&item, 1);
             item.mKind = 3;
-            item.mItemId = startId;
+            item.mItemId = startInteriorId;
             AddItem(&item, 2);
-            itemTotal = gStartOwnedInteriorCount;
-            for (itemPos = 0; itemPos < itemTotal; itemPos++) {
-                itemId = gStartOwnedInteriorIds[itemPos];
+            interiorCount = gStartOwnedInteriorCount;
+            for (interiorPos = 0; interiorPos < interiorCount; interiorPos++) {
+                interiorId = gStartOwnedInteriorIds[interiorPos];
                 item.mKind = 3;
-                item.mItemId = itemId;
+                item.mItemId = interiorId;
                 AddItem(&item, 1);
             }
-            otherTotal = gStartBreedCount;
-            for (otherPos = 0; otherPos < otherTotal; otherPos++) {
-                otherId = gStartBreedIds[otherPos];
+            breedCount = gStartBreedCount;
+            for (breedPos = 0; breedPos < breedCount; breedPos++) {
+                breedId = gStartBreedIds[breedPos];
                 item.mKind = 4;
-                item.mItemId = otherId;
+                item.mItemId = breedId;
                 AddItem(&item, 1);
             }
             unlock = registry->mUnlocks;
@@ -253,10 +253,10 @@ void WriteSaveFooter(struct SaveArea *block, s32 index, BOOL isValid) {
     size = block->mEntrySize;
     entry = block->mBuffers[0] + size * index;
     footer = (struct BlockFooter *) (entry + size) - 1;
-    if ((footer->mFlags & SAVE_FOOTER_FLAG_NEEDS_FOOTER) == 0) {
+    if ((footer->mFlags & SAVE_FOOTER_FLAG_UNSTAMPED) == 0) {
         return;
     }
-    footer->mFlags &= ~SAVE_FOOTER_FLAG_NEEDS_FOOTER;
+    footer->mFlags &= ~SAVE_FOOTER_FLAG_UNSTAMPED;
     *(s32 *) entry = 0;
     if (isValid) {
         footer->mMagic = SAVE_FOOTER_MAGIC_VALID;
@@ -265,13 +265,13 @@ void WriteSaveFooter(struct SaveArea *block, s32 index, BOOL isValid) {
         footer->mMagic = SAVE_FOOTER_MAGIC_INVALID;
         footer->mChecksum = ComputeSaveChecksum(entry, size) ^ 0xffff;
     }
-    footer->mFlags |= SAVE_FOOTER_FLAG_NEEDS_WRITE;
+    footer->mFlags |= SAVE_FOOTER_FLAG_CHANGED;
 }
 
 void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, BOOL isValid) {
     struct ClockAndTouch *system;
     struct RegistrySaveData *registry;
-    struct OptionSettings *ownerStatus;
+    struct OptionSettings *settings;
     struct RTCTime *time;
     struct RTCDate *date;
     s64 clockValue;
@@ -283,17 +283,17 @@ void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, BOOL isVal
         registry = gSaveData->mMainData;
         time = &system->mTime;
         date = &system->mDate;
-        ownerStatus = &registry->mOwnerStatus;
+        settings = &registry->mOwnerStatus;
         clockValue = GetClockOffset();
         OS_GetOwnerInfo(&ownerInfo);
-        SetStampClockOffset(ownerStatus, clockValue);
-        OS_GetMacAddress(ownerStatus->mTimeStamp.mMacAddress);
-        ownerStatus->mTimeStamp.mSecond = time->mSecond;
-        ownerStatus->mTimeStamp.mMinute = time->mMinute;
-        ownerStatus->mTimeStamp.mHour = system->mTime.mHour;
-        ownerStatus->mTimeStamp.mDay = date->mDay;
-        ownerStatus->mTimeStamp.mMonth = date->mMonth;
-        ownerStatus->mTimeStamp.mYear = system->mDate.mYear;
+        SetStampClockOffset(settings, clockValue);
+        OS_GetMacAddress(settings->mTimeStamp.mMacAddress);
+        settings->mTimeStamp.mSecond = time->mSecond;
+        settings->mTimeStamp.mMinute = time->mMinute;
+        settings->mTimeStamp.mHour = system->mTime.mHour;
+        settings->mTimeStamp.mDay = date->mDay;
+        settings->mTimeStamp.mMonth = date->mMonth;
+        settings->mTimeStamp.mYear = system->mDate.mYear;
         registry->mDirtyFlags |= 1;
     }
     block = GetSaveBlock(kind, blockIndex);
@@ -381,10 +381,10 @@ s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, BOOL hasChecksum) {
         AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
         return result;
     }
-    if ((footer->mFlags & SAVE_FOOTER_FLAG_NEEDS_WRITE) == 0) {
+    if ((footer->mFlags & SAVE_FOOTER_FLAG_CHANGED) == 0) {
         return result;
     }
-    footer->mFlags &= ~SAVE_FOOTER_FLAG_NEEDS_WRITE;
+    footer->mFlags &= ~SAVE_FOOTER_FLAG_CHANGED;
     footer->mFlags = 0;
     MIi_CpuCopy16(data, mirrorData, size);
     AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
@@ -402,7 +402,7 @@ s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset) {
     info = &gSaveBlockInfos[kind];
     size = info->mSize * info->mCount;
     result = 0;
-    buffer = HeapAlloc(heap, (size << 1));
+    buffer = HeapAlloc(heap, size << 1);
     CARD_LockBackup(gSaveLockId);
     block->mKind = kind;
     block->mEntryCount = info->mCount;
@@ -484,11 +484,11 @@ s32 RepairSaveBlock(struct SaveArea *block) {
                 }
                 break;
             case 1:
-                mirrorFooter->mFlags |= SAVE_FOOTER_FLAG_NEEDS_FOOTER;
+                mirrorFooter->mFlags |= SAVE_FOOTER_FLAG_UNSTAMPED;
                 MIi_CpuCopy16(data, mirrorData, size);
                 break;
             case 2:
-                footer->mFlags |= SAVE_FOOTER_FLAG_NEEDS_FOOTER;
+                footer->mFlags |= SAVE_FOOTER_FLAG_UNSTAMPED;
                 MIi_CpuCopy16(mirrorData, data, size);
                 break;
         }

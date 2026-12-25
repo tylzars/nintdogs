@@ -74,7 +74,7 @@ extern struct FieldModeWork *gFieldModeWork;
 
 void ScoreDiscCatch(s32 catchKind);
 s32 GetFieldItemState(void);
-void RequestPlaceItemLoad(s32 number);
+void RequestPlaceItemLoad(s32 place);
 BOOL GetTouchTargetPos(struct FieldControl *control, Vec3 *out);
 void GetTouchPointFacingCamera(struct FieldControl *control, void *out, void *planePoint);
 void GetTouchPointAtHeight(struct FieldControl *control, void *out, void *planePoint);

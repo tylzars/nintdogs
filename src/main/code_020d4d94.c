@@ -40,28 +40,28 @@ struct SleepState *gSleepState;
 
 void RunGame(void) {
     void *bootOutput;
-    struct HeapCall task;
+    struct HeapCall call;
 
     InitGame();
-    InitHeapCall(&task, RunBootScreen);
-    if (RunHeapCall(&task, &bootOutput) == 1) {
-        InitHeapCall(&task, RunKennel);
-        RunHeapCall(&task, (void *) 1);
+    InitHeapCall(&call, RunBootScreen);
+    if (RunHeapCall(&call, &bootOutput) == 1) {
+        InitHeapCall(&call, RunKennel);
+        RunHeapCall(&call, (void *) 1);
     }
     while (TRUE) {
-        InitHeapCall(&task, (s32(*)()) RunGameLoop);
-        if (RunHeapCall(&task, bootOutput) != 3) {
+        InitHeapCall(&call, (s32(*)()) RunGameLoop);
+        if (RunHeapCall(&call, bootOutput) != 3) {
             continue;
         }
-        InitHeapCall(&task, NopGameLoopCall);
-        RunHeapCall(&task, NULL);
+        InitHeapCall(&call, NopGameLoopCall);
+        RunHeapCall(&call, NULL);
     }
 }
 
 void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
     struct BlockExchange *exchange;
 
-    exchange = HeapAlloc(heap, 0x14);
+    exchange = HeapAlloc(heap, sizeof(struct BlockExchange));
     exchange->mState = BLOCK_EXCHANGE_STATE_IDLE;
     exchange->mStarted = FALSE;
     exchange->mCompleted = FALSE;
@@ -75,8 +75,8 @@ void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
 
 s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
     s32 interrupts;
-    BOOL isBothReady;
-    BOOL isOneReady;
+    BOOL isTransferDone;
+    BOOL isReceiveDone;
     BOOL shouldRestart;
     s32 step;
     BOOL isReady;
@@ -84,8 +84,8 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
     BOOL isCancelled;
 
     interrupts = OS_DisableInterrupts();
-    isBothReady = IsBlockP2pTransferDone();
-    isOneReady = IsBlockP2pReceiveDone();
+    isTransferDone = IsBlockP2pTransferDone();
+    isReceiveDone = IsBlockP2pReceiveDone();
     shouldRestart = IsBlockP2pLinkError20_inline();
     OS_RestoreInterrupts(interrupts);
     step = exchange->mStep;
@@ -117,10 +117,10 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
             break;
         case BLOCK_EXCHANGE_STEP_WAIT_TRANSFER:
             if (IsWirelessListedParent()) {
-                if (isOneReady) {
+                if (isReceiveDone) {
                     exchange->mStep = BLOCK_EXCHANGE_STEP_DONE;
                 }
-            } else if (isBothReady) {
+            } else if (isTransferDone) {
                 exchange->mStep = BLOCK_EXCHANGE_STEP_DONE;
             }
             break;
@@ -172,7 +172,7 @@ void UpdateBlockExchange(void) {
             if (GetBlockP2pStatus() == BLOCK_STATUS_HW_ON) {
                 StopWirelessLink();
                 exchange->mState = BLOCK_EXCHANGE_STATE_DONE;
-            } else if (IsBlockP2pLinkError20_inline() != 0) {
+            } else if (IsBlockP2pLinkError20_inline()) {
                 StopBlockP2p();
             }
             break;
@@ -210,7 +210,7 @@ void CreateSleepState(NNSFndHeapHandle heap) {
     if (PM_GetBackLight(&backlight, NULL) == 0) {
         gBacklightAtStart = backlight;
     }
-    sleepState = HeapAlloc(heap, 0x24);
+    sleepState = HeapAlloc(heap, sizeof(struct SleepState));
     sleepState->mFlags = 0;
     sleepState->mBacklightOn = TRUE;
     sleepState->mState = SLEEP_STATE_LID_OPEN;
@@ -218,7 +218,7 @@ void CreateSleepState(NNSFndHeapHandle heap) {
     sleepState->mNoInputFrames = 0;
     sleepState->mUnk_0c = 0;
     fill = 0;
-    MIi_CpuClear16(fill, &sleepState->mSleepStamp, 0x14);
+    MIi_CpuClear16(fill, &sleepState->mSleepStamp, sizeof(sleepState->mSleepStamp));
     gSleepState = sleepState;
 }
 
@@ -246,34 +246,34 @@ static inline void EnableLcd(void) {
 void RunScreenOffLoop(void) {
     BOOL keepRunning;
     BOOL isLcdOn;
-    s16 signalTimer;
+    s16 chimeTimer;
     s32 wakeReason;
-    BOOL hasSignalled;
+    BOOL hasPlayedDogSound;
     struct BlockExchange *exchange;
 
     isLcdOn = FALSE;
-    signalTimer = 0;
+    chimeTimer = 0;
     wakeReason = 0;
-    hasSignalled = FALSE;
+    hasPlayedDogSound = FALSE;
     keepRunning = TRUE;
     DisableLcd();
     reg_GX_POWCNT &= 0xfffffdf1;
     while (keepRunning) {
         PrepareDisplayFrame();
         if ((IsPictoChatFound() || IsPictoChatTimerActive()) && GetWirelessSearch() == 1) {
-            if (signalTimer <= 0) {
+            if (chimeTimer <= 0) {
                 wakeReason = 1;
-                signalTimer = 0xe10;
+                chimeTimer = 0xe10;
             }
         } else {
             exchange = gBlockExchange;
-            if (exchange && exchange->mCompleted && !hasSignalled) {
+            if (exchange && exchange->mCompleted && !hasPlayedDogSound) {
                 wakeReason = 2;
-                hasSignalled = TRUE;
+                hasPlayedDogSound = TRUE;
             }
         }
-        if (signalTimer > 0) {
-            signalTimer--;
+        if (chimeTimer > 0) {
+            chimeTimer--;
         }
         if (!isLcdOn) {
             if (wakeReason != 0) {
@@ -295,7 +295,7 @@ void RunScreenOffLoop(void) {
                 isLcdOn = FALSE;
             }
         }
-        if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
+        if ((*HW_BUTTON_XY_BUF & 0x8000) >> 0xf == 0) {
             keepRunning = FALSE;
         }
         FinishDisplayFrame();
@@ -306,10 +306,10 @@ void RunScreenOffLoop(void) {
 }
 
 static inline s32 GetSleepDelayFrames(struct FieldSetup *setup) {
-    s32 kind;
+    s32 mode;
 
-    kind = setup != NULL ? setup->mMode : 0xfff;
-    return kind == 0 ? 0xb4 : 0x3c;
+    mode = setup != NULL ? setup->mMode : 0xfff;
+    return mode == 0 ? 0xb4 : 0x3c;
 }
 
 static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
@@ -328,12 +328,15 @@ static inline BOOL ShouldEnterSleep(struct SleepState *sleepState) {
     return TRUE;
 }
 
+// A key, the touch screen or a sound at the microphone.
+static inline BOOL HasSleepInput(void) {
+    return (u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) != 0 || (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0 ||
+           gMicRecognizer->mUnmatchedSound;
+}
+
 void UpdateSleep(void) {
     struct SleepState *sleepState;
     BOOL backlightOn;
-    struct FieldSetup *setup;
-    s32 kind;
-    s32 delayFrames;
     struct ClockAndTouch *system;
     BOOL shouldWake;
     s32 sleepWay;
@@ -343,19 +346,16 @@ void UpdateSleep(void) {
         backlightOn = sleepState->mBacklightOn;
         if (backlightOn) {
             if (backlightOn == TRUE) {
-                if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) != 0 || (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0 ||
-                    gMicRecognizer->mUnmatchedSound) {
+                if (HasSleepInput()) {
                     sleepState->mNoInputFrames = 0;
                 } else {
-                    (sleepState->mNoInputFrames)++;
+                    sleepState->mNoInputFrames++;
                 }
                 if (gSleepState->mNoInputFrames >= 0x8ca0 && PM_SetBackLight(2, 0) == 0) {
                     gSleepState->mBacklightOn = FALSE;
                 }
             }
-        } else if (((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) != 0 || (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0 ||
-                    gMicRecognizer->mUnmatchedSound) &&
-                   PM_SetBackLight(2, 1) == 0) {
+        } else if (HasSleepInput() && PM_SetBackLight(2, 1) == 0) {
             gSleepState->mBacklightOn = TRUE;
             gSleepState->mNoInputFrames = 0;
         }
@@ -364,16 +364,13 @@ void UpdateSleep(void) {
         default:
             return;
         case SLEEP_STATE_LID_OPEN:
-            if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
+            if ((*HW_BUTTON_XY_BUF & 0x8000) >> 0xf == 0) {
                 return;
             }
             gSleepState->mState = SLEEP_STATE_LID_CLOSED;
             gSleepState->mLidClosedFrames = 0;
             PlayCommonSound(COMMON_SOUND_LID_CLOSED);
-            setup = gFieldSetup;
-            kind = setup != NULL ? setup->mMode : 0xfff;
-            delayFrames = kind == 0 ? 0xb4 : 0x3c;
-            MuteSound(delayFrames);
+            MuteSound(GetSleepDelayFrames(gFieldSetup));
             system = gClockAndTouch;
             WriteTimeStamp(&gSleepState->mSleepStamp, &system->mDate, &system->mTime);
             if (gDogManager == NULL) {
@@ -384,9 +381,9 @@ void UpdateSleep(void) {
         case SLEEP_STATE_LID_CLOSED:
             shouldWake = FALSE;
             if (gSleepState->mLidClosedFrames < 0x1770) {
-                (gSleepState->mLidClosedFrames)++;
+                gSleepState->mLidClosedFrames++;
             }
-            if ((*(vu16 *) 0x27fffa8 & 0x8000) >> 0xf == 0) {
+            if ((*HW_BUTTON_XY_BUF & 0x8000) >> 0xf == 0) {
                 shouldWake = TRUE;
             } else if (ShouldEnterSleep(gSleepState)) {
                 SuspendMicInput();
@@ -426,14 +423,12 @@ s64 GetSleepSeconds(void) {
     return MeasureSecondsSinceStamp(&gSleepState->mSleepStamp, &date, &time);
 }
 
-s32 *SetSleeping(void) {
+void SetSleeping(void) {
     gIsSleeping = TRUE;
-    return &gIsSleeping;
 }
 
-s32 *ClearSleeping(void) {
+void ClearSleeping(void) {
     gIsSleeping = FALSE;
-    return &gIsSleeping;
 }
 
 static inline void SetWindowControl(vu16 *reg, s32 planes, s32 hasEffect) {
@@ -453,20 +448,20 @@ static inline void SetWindowRect(vu16 *regH, vu16 *regV, s32 left, s32 top, s32 
 
 void SetupMessageWindowSlideIn(struct MessageWindow *window) {
     if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
-        *(volatile s32 *) 0x4000000 = *(volatile s32 *) 0x4000000 | 0x800;
-        *(volatile s32 *) 0x4000000 = (*(volatile s32 *) 0x4000000 & ~0xe000) | 0x2000;
+        reg_GX_DISPCNT |= 0x800;
+        reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | 0x2000;
         SetWindowControl(&reg_G2_WININ, 0x1f, 1);
         SetWindowControl(&reg_G2_WINOUT, 0x17, 1);
         SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mScrollY << 0x10);
+        reg_G2_BG3OFS = 0x1ff0000 & (window->mScrollY << 0x10);
     }
     if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
-        *(volatile s32 *) 0x4001000 = *(volatile s32 *) 0x4001000 | 0x100;
-        *(volatile s32 *) 0x4001000 = (*(volatile s32 *) 0x4001000 & ~0xe000) | 0x2000;
+        reg_GXS_DB_DISPCNT |= 0x100;
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | 0x2000;
         SetWindowControl(&reg_G2S_DB_WININ, 0x1f, 1);
         SetWindowControl(&reg_G2S_DB_WINOUT, 0x1e, 1);
         SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mScrollY << 0x10);
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mScrollY << 0x10);
     }
     if (window->mIsMainScreen) {
         G2x_SetBlendBrightness_(&reg_G2_BLDCNT, 0x37, window->mBrightness);
@@ -478,11 +473,11 @@ void SetupMessageWindowSlideIn(struct MessageWindow *window) {
 void UpdateMessageWindowSlideIn(struct MessageWindow *window) {
     if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_MAIN) != 0) {
         SetWindowRect(&reg_G2_WIN0H, &reg_G2_WIN0V, 0, -window->mScrollY, 0xff, 0xbf);
-        *(volatile s32 *) 0x400001c = 0x1ff0000 & (window->mScrollY << 0x10);
+        reg_G2_BG3OFS = 0x1ff0000 & (window->mScrollY << 0x10);
     }
     if ((window->mScreenFlags & MESSAGE_WINDOW_SCREEN_SUB) != 0) {
         SetWindowRect(&reg_G2S_DB_WIN0H, &reg_G2S_DB_WIN0V, 0, -window->mScrollY, 0xff, 0xc0);
-        *(volatile s32 *) 0x4001010 = 0x1ff0000 & (window->mScrollY << 0x10);
+        reg_G2S_DB_BG0OFS = 0x1ff0000 & (window->mScrollY << 0x10);
     }
     if (window->mIsMainScreen) {
         G2x_ChangeBlendBrightness_(&reg_G2_BLDCNT, window->mBrightness);

@@ -130,7 +130,6 @@ void InitMessageWindow(void *heap) {
     s16 choiceIndex;
     s32 choiceColor;
     struct SizedTextCanvas *textCanvas;
-    s32 unusedValue;
     u16 *mapEntries;
     s32 column;
     s32 row;
@@ -149,13 +148,13 @@ void InitMessageWindow(void *heap) {
     char palettePath[64];
     u8 screenPath[64];
 
-    window = HeapAlloc(heap, 0xb0);
+    window = HeapAlloc(heap, sizeof(struct MessageWindow));
     LoadArchiveToHeap(heap, gMsgWinArchiveName, gMsgWinNarcPath);
     charFile = FindMessageWindowFile(charPath, "/ht_txt_system_00_01.NCGR");
     paletteFile = FindMessageWindowFile(palettePath, "/ht_txt_system_00.NCLR");
     GetUnpackedCharData(charFile, &window->mChars);
     window->mPalette = LoadNclrData(paletteFile);
-    MIi_CpuCopy16(OFFSET_PTR(void, window->mPalette->mRawData, 0x1c0), window->mColors, 0x40);
+    MIi_CpuCopy16(OFFSET_PTR(void, window->mPalette->mRawData, 0x1c0), window->mColors, sizeof(window->mColors));
     screenSlot = &window->mBaseScreenMap;
     pathBuffer = screenPath;
     for (screenIndex = 0; screenIndex < 5; screenIndex++) {
@@ -232,8 +231,8 @@ void SetMessageWindowBgs(struct DisplaySettings *display) {
 void UploadMessageWindow(void) {
     gMessageWindow->mState = MESSAGE_WINDOW_STATE_CLOSED;
     gMessageWindow->mFileIndex = 0xffff;
-    GX_LoadBGPltt(gMessageWindow->mColors, 0x1c0, 0x40);
-    GXS_LoadBGPltt(gMessageWindow->mColors, 0x1c0, 0x40);
+    GX_LoadBGPltt(gMessageWindow->mColors, 0x1c0, sizeof(gMessageWindow->mColors));
+    GXS_LoadBGPltt(gMessageWindow->mColors, 0x1c0, sizeof(gMessageWindow->mColors));
     GX_LoadBG3Char(gMessageWindow->mChars->mRawData, 0x1800, 0x800);
     GXS_LoadBG0Char(gMessageWindow->mChars->mRawData, 0x1800, 0x800);
     GX_LoadBG3Scr(gMessageWindow->mBaseScreenMap->mData, 0, 0x800);

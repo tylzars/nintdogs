@@ -42,8 +42,8 @@ void EmitCompeLogoEffects(void) {
     radiusRandom = (u16) (nextSeed & 0xfff);
     heightRandom = (u16) (seed & 0xfff);
     radius = MUL_FIXED12_ROUNDED(radiusRandom, 0x17000) + 0xc000;
-    sine = FX_SinCosTable_[(u16) (nextSeed * 0x10dcd + 1) >> 4 << 1];
-    cosine = FX_SinCosTable_[((u16) (nextSeed * 0x10dcd + 1) >> 4 << 1) + 1];
+    sine = SIN_OF_ANGLE((u16) (nextSeed * 0x10dcd + 1));
+    cosine = COS_OF_ANGLE((u16) (nextSeed * 0x10dcd + 1));
     SetVec3_inline(&pos, MUL_FIXED12_ROUNDED(radius, sine), MUL_FIXED12_ROUNDED(heightRandom, 0x10000) + 0x16000,
                    MUL_FIXED12_ROUNDED(radius, cosine));
     manager = GetCompeLogoEffectManager();
@@ -56,7 +56,6 @@ void EmitCompeLogoEffects(void) {
 void UpdateCompeLogoTask(struct CompeLogoTask *task) {
     s32 step;
     s32 frames;
-    s32 timer;
 
     step = task->mState;
     switch (step) {
@@ -77,9 +76,8 @@ void UpdateCompeLogoTask(struct CompeLogoTask *task) {
                     task->mEffectTimer = (u32) ((u16) ((u32) OS_GetTick() * 0x10dcd + 1) * 0x15) >> 0x10;
                 }
             }
-            timer = task->mEffectTimer;
-            if (timer > 0) {
-                task->mEffectTimer = timer - 1;
+            if (task->mEffectTimer > 0) {
+                task->mEffectTimer--;
             }
             if (task->mEffectTimer == 0) {
                 task->mEffectTimer = -1;
@@ -87,7 +85,7 @@ void UpdateCompeLogoTask(struct CompeLogoTask *task) {
             }
             if (task->mStateFrames > 0xc8) {
                 task->mState = 1;
-                task->mDone = 1;
+                task->mDone = TRUE;
             }
             return;
     }
@@ -96,7 +94,7 @@ void UpdateCompeLogoTask(struct CompeLogoTask *task) {
 struct CompeLogoTask *CreateCompeLogoTask(NNSFndHeapHandle heap) {
     struct CompeLogoTask *task;
 
-    task = HeapAlloc(heap, 0x20);
+    task = HeapAlloc(heap, sizeof(struct CompeLogoTask));
     InitFieldModeWork(task);
     task->mKind = 3;
     task->mUpdate = UpdateCompeLogoTask;
@@ -113,6 +111,19 @@ u16 *GetPickedDogNameInsert(s32 tag, s32 variant) {
         name = GetDogSaveData(GetDogObject(GetPickedDogIndex()))->mName;
     }
     return name;
+}
+
+static inline s32 CountDogObjects(void) {
+    s16 count;
+    s16 slot;
+
+    count = 0;
+    for (slot = 0; slot < 3; slot++) {
+        if (GetDogObject(slot) != NULL) {
+            count++;
+        }
+    }
+    return count;
 }
 
 s32 GetDogSelectRefusal(s32 dogSlot) {
@@ -213,26 +224,22 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     return refusal;
 }
 
-void UpdateDogSelectPrompt(struct FieldControl *field) {
+void UpdateDogSelectPrompt(struct FieldControl *control) {
     s32 promptStep;
     struct DogSelectRefusalMessage *message;
     s32 refusal;
-    s16 dogCount;
-    s16 slot;
     struct MessageWindow *window;
     s32 choice;
-    s16 otherCount;
-    s16 otherSlot;
 
-    promptStep = field->mRunStep;
+    promptStep = control->mRunStep;
     switch (promptStep) {
         default:
             return;
         case 0:
             if (gConsole->mKeepPressDone == KEEP_PRESS_BACK) {
-                field->mPickedDogIndex = -2;
-                field->mStep = FIELD_STEP_END_FIELD;
-                field->mStateFrames = 0;
+                control->mPickedDogIndex = -2;
+                control->mStep = FIELD_STEP_END_FIELD;
+                control->mStateFrames = 0;
                 return;
             }
             if (GetPickedDogIndex() < 0) {
@@ -241,12 +248,13 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
             refusal = GetDogSelectRefusal(GetPickedDogIndex());
             if (refusal != -1) {
                 message = &gDogSelectRefusalMessages[refusal];
-                field->mRunStep = 1;
-                OpenMessageWindow(MESSAGE_FILE_STAT, message->mMessageId, message->mVariant, GetPickedDogNameInsert, FALSE);
-            } else {
-                field->mRunStep = 2;
-                OpenMessageWindow(MESSAGE_FILE_STAT, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork), GetPickedDogNameInsert,
+                control->mRunStep = 1;
+                OpenMessageWindow(MESSAGE_FILE_STAT, message->mMessageId, message->mVariant, GetPickedDogNameInsert,
                                   FALSE);
+            } else {
+                control->mRunStep = 2;
+                OpenMessageWindow(MESSAGE_FILE_STAT, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork),
+                                  GetPickedDogNameInsert, FALSE);
             }
             SetSelectedDog(GetPickedDogIndex());
             return;
@@ -254,21 +262,15 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            dogCount = 0;
-            for (slot = 0; slot < 3; slot++) {
-                if (GetDogObject(slot) != NULL) {
-                    dogCount++;
-                }
-            }
-            if (dogCount > 1) {
+            if (CountDogObjects() > 1) {
                 ResetDogSelection();
-                field->mRunStep = 0;
+                control->mRunStep = 0;
                 ClearSelectedDog();
                 return;
             }
-            field->mPickedDogIndex = -2;
-            field->mStep = FIELD_STEP_END_FIELD;
-            field->mStateFrames = 0;
+            control->mPickedDogIndex = -2;
+            control->mStep = FIELD_STEP_END_FIELD;
+            control->mStateFrames = 0;
             return;
         case 2:
             window = gMessageWindow;
@@ -280,48 +282,42 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
-                    field->mPickedDogIndex = GetPickedDogIndex();
-                    field->mStep = FIELD_STEP_END_FIELD;
-                    field->mStateFrames = 0;
+                    control->mPickedDogIndex = GetPickedDogIndex();
+                    control->mStep = FIELD_STEP_END_FIELD;
+                    control->mStateFrames = 0;
                     return;
                 case MESSAGE_CHOICE_SECOND:
-                    otherCount = 0;
-                    for (otherSlot = 0; otherSlot < 3; otherSlot++) {
-                        if (GetDogObject(otherSlot) != NULL) {
-                            otherCount++;
-                        }
-                    }
-                    if (otherCount > 1) {
+                    if (CountDogObjects() > 1) {
                         ResetDogSelection();
-                        field->mRunStep = 0;
+                        control->mRunStep = 0;
                         ClearSelectedDog();
                         return;
                     }
-                    field->mPickedDogIndex = -2;
-                    field->mStep = FIELD_STEP_END_FIELD;
-                    field->mStateFrames = 0;
+                    control->mPickedDogIndex = -2;
+                    control->mStep = FIELD_STEP_END_FIELD;
+                    control->mStateFrames = 0;
                     return;
             }
             break;
     }
 }
 
-void UpdateDogSelectState(struct FieldControl *field) {
+void UpdateDogSelectState(struct FieldControl *control) {
     s32 step;
 
-    step = field->mStep;
+    step = control->mStep;
     switch (step) {
         case FIELD_STEP_ENTER:
-            TryFinishFieldEnter(field);
+            TryFinishFieldEnter(control);
             return;
         case FIELD_STEP_MAIN:
-            UpdateDogSelectPrompt(field);
+            UpdateDogSelectPrompt(control);
             return;
         case FIELD_STEP_CHANGE_STATE:
-            if (!IsFieldLeaveDone(field)) {
+            if (!IsFieldLeaveDone(control)) {
                 return;
             }
-            EnterNextFieldState(field);
+            EnterNextFieldState(control);
             return;
         case FIELD_STEP_END_FIELD:
         case FIELD_STEP_DOG_REACT:
@@ -437,9 +433,6 @@ void NopFieldExitTaskCallback(void) {}
 void ApplyFieldExitRequest(struct FieldModeWork *task) {
     s32 request;
     struct HomeFieldArgs *args;
-    struct HomeFieldArgs *secondArgs;
-    struct HomeFieldArgs *thirdArgs;
-    struct HomeFieldArgs *lastArgs;
 
     request = gFieldControl->mExitCode;
     switch (request) {
@@ -486,18 +479,18 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0xb;
-            secondArgs = task->mArgs;
-            if (secondArgs) {
-                secondArgs->mItemId = gFieldControl->mItemId;
+            args = task->mArgs;
+            if (args) {
+                args->mItemId = gFieldControl->mItemId;
             }
             break;
         case FIELD_EXIT_TRAINING_BOOK:
             task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x18;
-            thirdArgs = task->mArgs;
-            if (thirdArgs) {
-                thirdArgs->mItemId = gFieldControl->mItemId;
+            args = task->mArgs;
+            if (args) {
+                args->mItemId = gFieldControl->mItemId;
             }
             break;
         case FIELD_EXIT_WALK:
@@ -534,13 +527,13 @@ void ApplyFieldExitRequest(struct FieldModeWork *task) {
             task->mState = FIELD_WORK_STATE_DONE;
             task->mDone = TRUE;
             task->mNextActivity = 0x16;
-            lastArgs = task->mArgs;
-            if (!lastArgs) {
+            args = task->mArgs;
+            if (!args) {
                 return;
             }
-            lastArgs->mEventKind = gFieldControl->mTutorialEventKind;
-            lastArgs = task->mArgs;
-            lastArgs->mEventDogIndex = gFieldControl->mTutorialDogIndex;
+            args->mEventKind = gFieldControl->mTutorialEventKind;
+            args = task->mArgs;
+            args->mEventDogIndex = gFieldControl->mTutorialDogIndex;
             break;
         case FIELD_EXIT_DONE:
             task->mState = FIELD_WORK_STATE_DONE;
