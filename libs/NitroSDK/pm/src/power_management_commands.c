@@ -33,10 +33,7 @@ void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
     }
     current = *listp;
     previous = current;
-    if (current == 0) {
-        return;
-    }
-    do {
+    while (current != 0) {
         if (current == info) {
             if (current == previous) {
                 *listp = current->mNext;
@@ -47,16 +44,12 @@ void PMi_DeleteList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info) {
         }
         previous = current;
         current = current->mNext;
-    } while (current != 0);
+    }
 }
 
 // Calls PMSleepCallbackInfo.mCallback with mArg for each entry of the list.
 void PMi_ExecuteList(PMSleepCallbackInfo *list) {
-    if (list == 0) {
-        return;
-    }
-    do {
+    for (; list != 0; list = list->mNext) {
         list->mCallback(list->mArg);
-        list = list->mNext;
-    } while (list != 0);
+    }
 }

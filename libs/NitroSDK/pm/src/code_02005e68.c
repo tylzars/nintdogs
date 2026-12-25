@@ -1,3 +1,4 @@
+#include "microphone_result_store_callback.h"
 #include "code_02005e68.h"
 #include "code_02002e40.h"
 #include "code_020033f8.h"
@@ -152,12 +153,12 @@ static inline void func_02005e68_inline2(u8 a0, u8 a1, const u8 *a2) {
 }
 
 void func_02005e68(u8 a0, u8 a1, const char *a2, ...) {
-    u8 *v1;
+    va_list v1;
 
     if (data_0214cf54 == 0) {
         return;
     }
-    v1 = (u8 *) (((int) &a2 & ~3) + 4);
+    va_start(v1, a2);
     vsnprintf((char *) data_0214cf60, 0x80, a2, v1);
     func_02005e68_inline2(a0, a1, data_0214cf60);
 }

@@ -2731,7 +2731,7 @@ void func_0200baac(Vec3 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
     v19 = a6 - a3;
     v1 = MUL_FIXED12_ROUNDED(a7, a7);
     v2 = MUL_FIXED12_ROUNDED(a8, a8);
-    v3 = (s32) ((v17 * v17 + 0x800) >> 12) + (s32) ((v18 * v18 + 0x800) >> 12) + (s32) ((v19 * v19 + 0x800) >> 12);
+    v3 = MUL_FIXED12_ROUNDED(v17, v17) + MUL_FIXED12_ROUNDED(v18, v18) + MUL_FIXED12_ROUNDED(v19, v19);
     if (v3 >= 1) {
         v4 = DivideUnlessZero(0x800, v3);
         v5 = MUL_FIXED12_ROUNDED(v4, v3 + (v1 - v2));
@@ -2746,9 +2746,9 @@ void func_0200baac(Vec3 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32
             v16 = MUL_FIXED12_ROUNDED(a10, v19) - MUL_FIXED12_ROUNDED(a11, v18);
             v14 = MUL_FIXED12_ROUNDED(a11, v17) - MUL_FIXED12_ROUNDED(a9, v19);
             v15 = MUL_FIXED12_ROUNDED(a9, v18) - MUL_FIXED12_ROUNDED(a10, v17);
-            a9 = (s32) ((v18 * v15 + 0x800) >> 12) - (s32) ((v19 * v14 + 0x800) >> 12);
-            a10 = (s32) ((v19 * v16 + 0x800) >> 12) - (s32) ((v17 * v15 + 0x800) >> 12);
-            a11 = (s32) ((v17 * v14 + 0x800) >> 12) - (s32) ((v18 * v16 + 0x800) >> 12);
+            a9 = MUL_FIXED12_ROUNDED(v18, v15) - MUL_FIXED12_ROUNDED(v19, v14);
+            a10 = MUL_FIXED12_ROUNDED(v19, v16) - MUL_FIXED12_ROUNDED(v17, v15);
+            a11 = MUL_FIXED12_ROUNDED(v17, v14) - MUL_FIXED12_ROUNDED(v18, v16);
             v16 = MUL_FIXED12_ROUNDED(a9, a9) + MUL_FIXED12_ROUNDED(a10, a10) + MUL_FIXED12_ROUNDED(a11, a11);
             if (v16 != 0) {
                 v12 = FX_Sqrt(DivideUnlessZero(v12, v16));
@@ -2794,9 +2794,9 @@ s32 func_0200b890(void *a0, void *a1, void *a2) {
     v13 = MulFixedRounded_inline(v5, b0->y - v2);
     v9 = MulFixedRounded_inline(v4, v4) + MulFixedRounded_inline(v5, v5) + MulFixedRounded_inline(v6, v6);
     v15 = func_0200b634_inline2(v8, v13, v14, v9);
-    v10 = v1 + (s32) ((v4 * v15 + 0x800) >> 12) - b0->x;
+    v10 = v1 + MUL_FIXED12_ROUNDED(v4, v15) - b0->x;
     v11 = v2 + MUL_FIXED12_ROUNDED(v5, v15) - b0->y;
-    v12 = v3 + (s32) ((v6 * v15 + 0x800) >> 12) - b0->z;
+    v12 = v3 + MUL_FIXED12_ROUNDED(v6, v15) - b0->z;
     return MulFixedRounded_inline(v10, v10) + MulFixedRounded_inline(v11, v11) + MulFixedRounded_inline(v12, v12);
 }
 
@@ -3134,7 +3134,7 @@ s32 func_02009f80(Vec3 *a0, Vec3 *a1, s32 a2, Vec3 *a3, MtxFx43 *a4, s32 a5, s32
                 a3->y += v25;
                 return 1;
             }
-            if ((s32) ((v22 * v5.x + 0x800) >> 12) + (s32) ((v23 * v5.z + 0x800) >> 12) > 0 || v25 < a5 + a2 * 2) {
+            if (MUL_FIXED12_ROUNDED(v22, v5.x) + MUL_FIXED12_ROUNDED(v23, v5.z) > 0 || v25 < a5 + a2 * 2) {
                 v18 = v6.x - a1->x;
                 v19 = v6.z - a1->z;
                 v20 = v7.x - a1->x;

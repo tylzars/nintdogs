@@ -82,7 +82,7 @@ void func_02003250(struct Unk021540d0 *a0) {
     v1 = 0;
     v2 = v1;
     v3 = v1;
-    do {
+    while (v1 == 0) {
         func_02006350();
         v4 = gKeyState.mPressed;
         if ((u16) (v4 & 0xff3) != 0) {
@@ -97,7 +97,7 @@ void func_02003250(struct Unk021540d0 *a0) {
             }
         }
         OS_WaitIrq(1, 1);
-    } while (v1 == 0);
+    }
     if (func_02068d30() == 0) {
         GX_SetBankForBG(4);
     }

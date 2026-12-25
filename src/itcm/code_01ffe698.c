@@ -100,12 +100,12 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         anmObj = renderObj->mAnmJnt;
         if (anmObj != NULL && renderObj->mFuncBlendJnt(jointResult, anmObj, nodeIndex) != 0) {
             dictBytes = (u8 *) renderState->mResNodeInfo;
-            entriesOffset = ((NNSG3dResDict *) dictBytes)->mOfsEntry;
+            entriesOffset = renderState->mResNodeInfo->mOfsEntry;
             nodeBytes = dictBytes +
                         GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (dictBytes + entriesOffset), nodeIndex);
             translation = (Vec3 *) (nodeBytes + 4);
             if (nodeIndex != 0 && (data_027c0b64->mUnk_20 & 4) != 0) {
-                if ((*(u16 *) (nodeBytes) & 1) != 0) {
+                if ((((NNSG3dResNodeData *) nodeBytes)->mFlag & 1) != 0) {
                     jointResult->mFlag |= 4;
                 } else {
                     jointResult->mTrans.x = translation->x;
@@ -115,11 +115,11 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             }
         } else {
             nodeInfo = (u8 *) renderState->mResNodeInfo;
-            infoEntries = ((NNSG3dResDict *) nodeInfo)->mOfsEntry;
+            infoEntries = renderState->mResNodeInfo->mOfsEntry;
             dataOffset = GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (nodeInfo + infoEntries), nodeIndex);
             nodeData = (NNSG3dResNodeData *) (nodeInfo + dataOffset);
             cursor = (u8 *) nodeData + 4;
-            if ((*(u16 *) (nodeInfo + dataOffset) & 1) != 0) {
+            if ((nodeData->mFlag & 1) != 0) {
                 jointResult->mFlag |= 4;
             } else {
                 jointResult->mTrans.x = *(s32 *) cursor;

@@ -1277,7 +1277,7 @@ void EnterDogState599(struct DogObject *dogArg) {
     func_02025ba0(dogArg);
     mode = gFieldSetup->mUnk_00;
     if (mode == 0xc || mode == 0x8003) {
-        entryIndex = PickRandomBelow_inline((u16) gMapToolData->mUnk_20[0xb].mUnk_02);
+        entryIndex = PickRandomBelow_inline(gMapToolData->mUnk_20[0xb].mUnk_02);
         entry = func_0200c488(0xb, entryIndex);
         if (entry != NULL) {
             dogArg->mMoveTargetPos = entry->mUnk_08;

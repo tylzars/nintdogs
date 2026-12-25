@@ -15,8 +15,8 @@ s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData) {
     }
     PMi_SyncFlag = 0;
     PMi_SendPxiData(0x03006000);
-    do {
-    } while (PMi_SyncFlag == 0);
+    while (PMi_SyncFlag == 0) {
+    }
     PMi_SyncFlag = 0;
     PMi_SleepEndFlag = 0;
     PMi_SetLCDPower(0, 2, 0, 0);

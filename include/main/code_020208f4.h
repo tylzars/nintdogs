@@ -2032,7 +2032,7 @@ void UpdateItemPlayState(void);
 void LoadDogModels(struct DogObject *node);
 void AllocDogVram(void);
 void AddDogModelRes(void *heap);
-struct DogManager *CreateDogManager(s32 *heap);
+struct DogManager *CreateDogManager(struct Unk0207d42cB **heap);
 
 struct Unk02043bbcB;
 struct Unk02043bbcC;

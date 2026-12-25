@@ -1499,7 +1499,7 @@ s32 func_020036c0(void *a0, NNSG3dResFileHeader *a1, u32 a2) {
             v2 = NNS_FndResizeForMBlockExpHeap(a0, a1, a2);
             break;
         case 0x46524d48:
-            v2 = ResizeFrameHeapHeadBlock((NNSFndHeapHandle) a0, a1, a2);
+            v2 = ResizeFrameHeapHeadBlock(a0, a1, a2);
             break;
     }
     return v2;
@@ -1590,7 +1590,7 @@ s32 func_020034bc(void *a0) {
     s32 v1;
 
     v1 = NNS_FndAdjustFrmHeap(a0);
-    return NNS_FndResizeForMBlockExpHeap((NNSFndHeapHandle) NNS_FndFindContainHeap(a0), a0, v1);
+    return NNS_FndResizeForMBlockExpHeap(NNS_FndFindContainHeap(a0), a0, v1);
 }
 
 void func_020034ac(struct Unk0207d42cB **a0) {

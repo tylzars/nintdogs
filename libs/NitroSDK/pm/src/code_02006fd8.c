@@ -115,8 +115,8 @@ static inline s32 func_02007d78_inline(void) {
     u8 b0[1];
     u8 b1[3];
 
-    *(u8 *) b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
-    *(u8 *) b0 = *(u8 *) b1;
+    *b1 = ((vu8 *) &reg_G2S_DB_WININ)[0];
+    *b0 = *(u8 *) b1;
     return (u32) (*(u8 *) b0 << 0x1b) >> 0x1b;
 }
 
@@ -565,9 +565,8 @@ s32 func_0200718c(struct RTCDate *a0, struct RTCTime *a1) {
     a1->mHour = 0;
     a1->mMinute = 0;
     a1->mSecond = 0;
-    do {
-        v1 = GetDateAndTime(a0, a1);
-    } while (v1 != 0);
+    while ((v1 = GetDateAndTime(a0, a1)) != 0) {
+    }
     return v1;
 }
 
