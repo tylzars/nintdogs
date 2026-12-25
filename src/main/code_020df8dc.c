@@ -62,7 +62,7 @@ void UpdateItemUseState(struct Unk0203b934_108 *field) {
             return;
         case 1:
             isLeaving = 0;
-            if (func_020ec38c(field) != 0) {
+            if (TryStartTutorial(field) != 0) {
                 isLeaving = 1;
             } else {
                 isTimedOut = 0;
@@ -127,7 +127,7 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
     switch (itemId) {
         case 0x3c:
         case 0x3d:
-            if (func_020dcaec() != 0) {
+            if (IsAnyDogPresent() != 0) {
                 field->mUnk_7c = itemId;
                 field->mUnk_2e = 2;
                 field->mUnk_30 = 0;
@@ -141,7 +141,7 @@ void UseFieldItem(struct Unk0203b934_108 *field, s32 itemId) {
             return;
         case 0x3e:
         case 0x3f:
-            if (func_020dcaec() != 0) {
+            if (IsAnyDogPresent() != 0) {
                 field->mUnk_7c = itemId;
                 field->mUnk_2e = 2;
                 field->mUnk_30 = 0;
@@ -255,7 +255,7 @@ void ApplyItemListPick(struct Unk0203b934_108 *field) {
         default:
             return;
         case 1:
-            previousState = data_02159e90;
+            previousState = gItemListPrevState;
             switch (previousState) {
                 default:
                     return;
@@ -360,7 +360,7 @@ void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
     pick = console->mMainMenuChoice;
     switch (pick) {
         case 1:
-            if (func_020dcaec() != 0) {
+            if (IsAnyDogPresent() != 0) {
                 field->mUnk_2e = 2;
                 field->mUnk_30 = 0;
                 field->mUnk_100 = 0xa;
@@ -384,7 +384,7 @@ void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
                 OpenMessageWindow(2, 0xc81, 0, NULL, 0);
                 return;
             }
-            if (func_020dcaec() == 0) {
+            if (IsAnyDogPresent() == 0) {
                 field->mUnk_2a = 1;
                 OpenMessageWindow(0, 0x44e, 0, NULL, 0);
                 return;
@@ -395,7 +395,7 @@ void ApplyMainMenuPick(struct Unk0203b934_108 *field) {
             RequestConsoleScene(1);
             return;
         case 5:
-            if (func_020dcaec() != 0) {
+            if (IsAnyDogPresent() != 0) {
                 RequestFieldState(field, 8);
                 StartFieldLeave(field, 0);
                 return;
@@ -451,7 +451,7 @@ s32 *ClearTitlePending(void) {
 }
 
 void RequestInteriorNotice(void) {
-    data_02159e98 = 1;
+    gInteriorNoticePending = 1;
 }
 
 void GetOwnerProfileWrapper(void) {
@@ -474,7 +474,7 @@ u16 *GetSelectedDogMessageInsert(s32 tag, s32 index) {
         case 0x30005:
             wordDog = GetDogObject(GetSelectedDogIndex());
             if (wordDog != NULL) {
-                text = func_020cabcc(GetDogSex(wordDog), index);
+                text = GetDogSexWord(GetDogSex(wordDog), index);
             }
             break;
     }
@@ -497,7 +497,7 @@ u16 *GetFirstDogMessageInsert(s32 tag, s32 index) {
         case 0x30005:
             wordDog = GetDogObject(0);
             if (wordDog != NULL) {
-                text = func_020cabcc(GetDogSex(wordDog), index);
+                text = GetDogSexWord(GetDogSex(wordDog), index);
             }
             break;
     }
@@ -544,7 +544,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
         case 0x30005:
             dog = GetDogObject(GetSelectedDogIndex());
             if (dog != NULL) {
-                text = func_020cabcc(GetDogSex(dog), index);
+                text = GetDogSexWord(GetDogSex(dog), index);
             }
             break;
     }

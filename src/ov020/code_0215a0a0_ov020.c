@@ -63,7 +63,7 @@ struct OrbitCamera *CreateAccessoryViewerCamera(s32 *heap) {
     camera->mCamera.mTarget.x = 0;
     camera->mCamera.mTarget.y = 0x2000;
     camera->mCamera.mTarget.z = 0;
-    func_020ca4b0(&camera->mCamera.mNode, UpdateAccessoryViewerCamera);
+    SetNodeUpdateCallback(&camera->mCamera.mNode, UpdateAccessoryViewerCamera);
     camera->mDistance = 0x6000;
     return camera;
 }
@@ -81,8 +81,8 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     struct View3dParams params;
 
     InitG3dManager(heap);
-    emptyRes = func_020ca3a8(heap, NULL);
-    fieldRes = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    emptyRes = FindOrAddModelRes(heap, NULL);
+    fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     LoadDogKeepArchive(heap);
     gAccessoryViewer->mWaitAnm = LoadDogAnm(heap, 0);
     gAccessoryViewer->mWalkAnm = LoadDogAnm(heap, 4);
@@ -93,18 +93,18 @@ struct View3d *CreateAccessoryViewerView3d(NNSFndHeapHandle heap) {
     InitView3dParams(&params);
     params.mCameraCallback = (struct ObjectNode * (*) ()) CreateAccessoryViewerCamera;
     view3d = CreateView3d(heap, &params);
-    group = func_020ca5d4(view3d, 0);
-    func_020ca4f4(group, func_020caa6c(heap, 0x88, fieldRes));
-    dog = func_020caa6c(heap, 0x8c, emptyRes);
+    group = GetView3dNode(view3d, 0);
+    AddChildNode(group, CreateModelObject(heap, 0x88, fieldRes));
+    dog = CreateModelObject(heap, 0x8c, emptyRes);
     dog->mUnk_88 = 0;
     gAccessoryViewer->mDog = dog;
-    func_020ca4f4(group, &dog->mUnk_00.mNode);
-    func_020ca750(&dog->mUnk_00, 0x2108);
-    func_020ca9b8(&dog->mUnk_00, heap, 1);
-    func_020ca970(&dog->mUnk_00, heap, 1);
-    func_020ca7b8(&dog->mUnk_00, FindDogKeepEntry(gAccessoryViewerWinkNsbtpName));
+    AddChildNode(group, &dog->mUnk_00.mNode);
+    SetModelEmission(&dog->mUnk_00, 0x2108);
+    CreateModelNsbcaAnims(&dog->mUnk_00, heap, 1);
+    CreateModelNsbtpAnims(&dog->mUnk_00, heap, 1);
+    SetModelNsbtpAnim(&dog->mUnk_00, FindDogKeepEntry(gAccessoryViewerWinkNsbtpName));
     dog->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
-    func_020ca4b0(&dog->mUnk_00.mNode, UpdateAccessoryViewerDogAnims);
+    SetNodeUpdateCallback(&dog->mUnk_00.mNode, UpdateAccessoryViewerDogAnims);
     func_ov004_0216c840(view3d);
     return view3d;
 }
@@ -149,7 +149,7 @@ void InitAccessoryViewer(void) {
 }
 
 void UpdateAccessoryViewerWhileFading(void) {
-    func_020ca618(gAccessoryViewer->mView3d);
+    DrawView3d(gAccessoryViewer->mView3d);
 }
 
 void NopDrawAccessoryViewerWhileFading(void) {}
@@ -162,7 +162,7 @@ s32 RunAccessoryViewer(void) {
     StartFadeToClear(0x1e);
     while (isRunning != 0) {
         PrepareDisplayFrame();
-        func_020ca618(gAccessoryViewer->mView3d);
+        DrawView3d(gAccessoryViewer->mView3d);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = FALSE;
         }

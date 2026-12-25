@@ -79,7 +79,7 @@ void InitSurechigaiTest(void) {
     SetupModelResList();
     InitView3dParams(&viewParams);
     view = CreateView3d(heap, &viewParams);
-    camera = func_020ca604(view);
+    camera = GetView3dCamera(view);
     target = &camera->mTarget;
     camera->mTarget.x = 0;
     target->y = 0x400;
@@ -96,7 +96,7 @@ void InitSurechigaiTest(void) {
 }
 
 void UpdateSurechigaiTestScreen(void) {
-    func_020ca618(*gSurechigaiTestView3d);
+    DrawView3d(*gSurechigaiTestView3d);
     UpdateSurechigaiTestState();
     func_020c19ac();
 }
@@ -112,7 +112,7 @@ s32 RunSurechigaiTest(void) {
     StartFadeToClear(0x1e);
     do {
         PrepareDisplayFrame();
-        func_020ca618(*gSurechigaiTestView3d);
+        DrawView3d(*gSurechigaiTestView3d);
         UpdateSurechigaiTestState();
         func_020c19ac();
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {

@@ -134,7 +134,7 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
     s32 remaining;
 
     text = &screen->mText;
-    frames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    frames = data_02159e74->mUnk_04->mTimer + 0x3b;
     screen->mSeconds = (u16) (frames / 0x3c);
     SetNumberDisplayValue(&screen->mSecondsDigits, screen->mSeconds);
     UpdateSlide(&screen->mLeftSlide, 1);

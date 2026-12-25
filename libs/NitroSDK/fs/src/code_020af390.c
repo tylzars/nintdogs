@@ -336,43 +336,43 @@ void InitRopeItem(struct ItemObject *item, s32 *heap) {
         item->mModelObject.mScale.y = 0x1000;
         item->mModelObject.mScale.z = 0x1000;
     }
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint01Name),
         SetRopeSegment0Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint02Name),
         SetRopeSegment1Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint03Name),
         SetRopeSegment2Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint04Name),
         SetRopeSegment3Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint05Name),
         SetRopeSegment4Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint06Name),
         SetRopeSegment5Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint07Name),
         SetRopeSegment6Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint08Name),
         SetRopeSegment7Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint09Name),
         SetRopeSegment8Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gRopeJoint10Name),
         SetRopeSegment9Mtx);

@@ -40,8 +40,8 @@ s32 func_020ce66c(void) {
 
 void func_020ce668(void) {}
 
-s32 func_020ce664(s32 a0) {
-    return a0;
+s32 func_020ce664(s32 block) {
+    return block;
 }
 
 void func_020ce660(void) {}
@@ -189,7 +189,7 @@ struct Unk020ce1d4 *func_020ce1f0(void) {
     s16 v1;
     struct Unk020ce1d4 *v2;
 
-    v0 = 0;
+    v0 = NULL;
     v2 = gSaveData->mMainData->mUnk_568;
     for (v1 = 0; v1 < 0x14; v1++, v2++) {
         if (v2->mUnk_0e != 0 && v2->mUnk_0f >= 0) {
@@ -205,7 +205,7 @@ const struct Unk02131554 *func_020ce1d4(struct Unk020ce1d4 *a0) {
     const struct Unk02131554 *v2;
 
     v1 = a0->mUnk_0f;
-    v2 = 0;
+    v2 = NULL;
     if (v1 >= 0) {
         v2 = &data_02131554[v1];
     }

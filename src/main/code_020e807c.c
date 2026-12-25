@@ -256,16 +256,16 @@ void UpdateNetItemModeWork(struct NetItemModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args) {
-    struct Unk020dc008 *work;
+struct FieldModeWork *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args) {
+    struct FieldModeWork *work;
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0xd;
-    work->mUnk_10 = UpdateNetItemModeWork;
-    work->mUnk_14 = NopNetItemModeWork;
-    work->mUnk_02 = 0;
-    work->mUnk_1c = args;
+    work->mKind = 0xd;
+    work->mUpdate = UpdateNetItemModeWork;
+    work->mCallback = NopNetItemModeWork;
+    work->mTimer = 0;
+    work->mArgs = args;
     return work;
 }
 
@@ -291,14 +291,14 @@ void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateWalkMeetModeWork(NNSFndHeapHandle heap) {
-    struct Unk020dc008 *work;
+struct FieldModeWork *CreateWalkMeetModeWork(NNSFndHeapHandle heap) {
+    struct FieldModeWork *work;
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0xc;
-    work->mUnk_14 = NopWalkMeetModeWork;
-    work->mUnk_10 = UpdateWalkMeetModeWork;
+    work->mKind = 0xc;
+    work->mCallback = NopWalkMeetModeWork;
+    work->mUpdate = UpdateWalkMeetModeWork;
     return work;
 }
 
@@ -416,7 +416,7 @@ void UpdateNameEntryFieldState(struct Unk0203b934_108 *control) {
                     unusable = 0;
                     if (*text == 0) {
                         unusable = 1;
-                    } else if (func_020cab80(text) != 0) {
+                    } else if (IsOnlySpaces(text) != 0) {
                         unusable = 1;
                     }
                     if (unusable != 0) {

@@ -153,7 +153,7 @@ void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAncho
     posX.mLineAlign = alignX.mLineAlign;
     callback = insertFunc;
     found = -1;
-    if (callback == 0) {
+    if (callback == NULL) {
         insertFunc = GetScriptTagTextWrapper;
     }
     for (i = 0; i < 0x18; i++) {
@@ -236,8 +236,9 @@ void PrintTextBoxAtWithInsert(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX
     PrintObjTextBox(layer, &gTextBoxPool->mBoxes, key, alignX, alignY, spaceX, spaceY, text, color, -1, -1, insertFunc);
 }
 
-void func_020f2850(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 style,
-                   s32 alignKind) {
+// Draws only the given character of a text box
+void PrintObjTextBoxNthChar(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 spaceY, u16 *text, s32 color,
+                            s32 style, s32 alignKind) {
     struct TextAnchor alignX;
     struct TextAnchor word;
     struct TextAnchor alignY;
@@ -248,7 +249,7 @@ void func_020f2850(s32 layer, s32 key, s32 posX, s32 posY, s32 spaceX, s32 space
     alignX = word;
     ClearHalfwords(&alignY, sizeof(alignY));
     alignY.mPosition = posY;
-    PrintObjTextBox(layer, &gTextBoxPool->mBoxes, key, alignX, alignY, spaceX, spaceY, text, color, style, -1, 0);
+    PrintObjTextBox(layer, &gTextBoxPool->mBoxes, key, alignX, alignY, spaceX, spaceY, text, color, style, -1, NULL);
 }
 
 void ClearTextBoxChars(void) {
@@ -295,7 +296,7 @@ void FillObjTextBox(s32 boxIndex, s32 color) {
     nibble = color & 0xf;
     pattern = 0;
     box = &(&gTextBoxPool->mBoxes)[boxIndex];
-    if (box->mIsObj != 0 && box->mUsed != 0 && (chars = box->mChars) != 0) {
+    if (box->mIsObj != 0 && box->mUsed != 0 && (chars = box->mChars) != NULL) {
         for (i = 0; i < 8; i++) {
             pattern |= nibble << i * 4;
         }

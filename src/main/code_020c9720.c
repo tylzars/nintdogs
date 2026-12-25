@@ -180,7 +180,7 @@ struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId) {
     struct LightNode *light;
 
     light = HeapAlloc(heap, 0x30);
-    func_020ca530(&light->mNode, 2);
+    InitObjectNode(&light->mNode, 2);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
     ClearListLink(&light->mUnk_1c);
@@ -193,7 +193,7 @@ struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId) {
 }
 
 void InitLight(struct LightNode *light, s32 lightId) {
-    func_020ca530(&light->mNode, 2);
+    InitObjectNode(&light->mNode, 2);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
     ClearListLink(&light->mUnk_1c);
@@ -213,7 +213,7 @@ void *CreateGroupNode(NNSFndHeapHandle heap) {
     struct GroupNode *group;
 
     group = HeapAlloc(heap, 0x24);
-    func_020ca530(&group->mNode, 4);
+    InitObjectNode(&group->mNode, 4);
     ClearListLink(&group->mUnk_1c);
     return group;
 }
@@ -222,7 +222,7 @@ void InitGroupNode(void *node) {
     struct GroupNode *group;
 
     group = node;
-    func_020ca530(&group->mNode, 4);
+    InitObjectNode(&group->mNode, 4);
     ClearListLink(&group->mUnk_1c);
 }
 
@@ -230,7 +230,7 @@ void InitCamera(struct Camera *camera) {
     Vec3 *forward;
     Vec3 *side;
 
-    func_020ca530(&camera->mNode, 1);
+    InitObjectNode(&camera->mNode, 1);
     camera->mNode.mUpdateCallback = (void (*)()) UpdateCamera;
     camera->mNode.mDrawCallback = NULL;
     ClearListLink(&camera->mUnk_1c);
@@ -352,7 +352,7 @@ struct OrbitCamera *CreateOrbitCamera(s32 *heap) {
 
     camera = HeapAlloc(heap, 0x84);
     InitCamera(&camera->mCamera);
-    func_020ca4b0(&camera->mCamera.mNode, UpdateOrbitCamera);
+    SetNodeUpdateCallback(&camera->mCamera.mNode, UpdateOrbitCamera);
     camera->mDistance = 0x5000;
     camera->mPitch = 0x600;
     camera->mYaw = 0;

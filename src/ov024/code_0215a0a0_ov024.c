@@ -63,7 +63,7 @@ void InitScanScreen(void) {
     SetupModelResList();
     InitView3dParams(&viewParams);
     view = CreateView3d(heap, &viewParams);
-    camera = func_020ca604(view);
+    camera = GetView3dCamera(view);
     target = &camera->mTarget;
     camera->mTarget.x = 0;
     target->y = 0x400;
@@ -84,7 +84,7 @@ void UpdateScanScreen(void) {
     s16 *timer;
     s32 frames;
 
-    func_020ca618(*gScanScreenView3d);
+    DrawView3d(*gScanScreenView3d);
     pressed = gKeyState.mPressed;
     if ((u16) (pressed & 1) != 0) {
         func_020c0b00();
@@ -115,7 +115,7 @@ s32 RunScanScreen(void) {
     StartFadeToClear(0x1e);
     while (running != 0) {
         PrepareDisplayFrame();
-        func_020ca618(*gScanScreenView3d);
+        DrawView3d(*gScanScreenView3d);
         pressed = gKeyState.mPressed;
         if ((u16) (pressed & 1) != 0) {
             func_020c0b00();

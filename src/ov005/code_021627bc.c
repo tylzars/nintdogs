@@ -208,7 +208,7 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     v2 = HeapAlloc(a0, 0x90);
     gBath = v2;
     InitGroupNode(v2);
-    func_020ca4b0(&gBath->mUnk_00.mNode, UpdateBath);
+    SetNodeUpdateCallback(&gBath->mUnk_00.mNode, UpdateBath);
     gBath->mUnk_24 = -1;
     for (v4 = 0; v4 < 6; v4++) {
         gBath->mUnk_60[v4] = 0;
@@ -216,15 +216,15 @@ struct Unkov005_02165fa4 *func_ov005_02162d60(s32 *a0) {
     CreateBathEmitterData(a0);
     v7 = LoadArchiveToHeap(a0, "EBI", "/Item/bath_steam.narc");
     snprintf(b0, 0x40, "%s:bath_steam.nsbmd", "EBI");
-    gBath->mUnk_7c = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
+    gBath->mUnk_7c = FindOrAddModelRes(a0, ArchiveFileGetAddress(b0));
     snprintf(b0, 0x40, "%s:bath_steam.nsbta", "EBI");
     gBath->mUnk_80 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     ArchiveUnload(v7);
-    gBath->mUnk_84 = func_020caa6c(a0, 0x88, gBath->mUnk_7c);
-    func_020ca4f4(&gBath->mUnk_00, &gBath->mUnk_84->mNode);
+    gBath->mUnk_84 = CreateModelObject(a0, 0x88, gBath->mUnk_7c);
+    AddChildNode(&gBath->mUnk_00, &gBath->mUnk_84->mNode);
     SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x1f0000);
     SetAllMaterialPolyAttrMaskBits(gBath->mUnk_84->mModel->mUnk_04.mResMdl, 1, 0x3f000000);
-    func_020ca944(gBath->mUnk_84, a0, 1);
+    CreateModelNsbtaAnims(gBath->mUnk_84, a0, 1);
     v11 = gBath->mUnk_84->mNsbtaAnims;
     SetMatAnim(v11, gBath->mUnk_80);
     v11->mUnk_00 = 0;
@@ -238,7 +238,7 @@ void func_ov005_02162d4c(void) {
 }
 
 void func_ov005_02162d34(void *a0) {
-    func_020ca670(a0, gBath);
+    AddView3dNode(a0, gBath);
 }
 
 void func_ov005_02162a24(s32 a0, s32 a1) {

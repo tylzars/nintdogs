@@ -4,7 +4,7 @@
 #include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk020dc008;
+struct FieldModeWork;
 struct CompeLogoTask;
 struct Unk020e2924Z;
 struct DogSelectRefusalMessage;
@@ -36,12 +36,12 @@ struct DogSelectRefusalMessage {
 
 extern struct DogSelectRefusalMessage gDogSelectRefusalMessages[];
 
-void ApplyFieldExitRequest(struct Unk020dc008 *task);
+void ApplyFieldExitRequest(struct FieldModeWork *task);
 void NopFieldExitTaskCallback(void);
-struct Unk020dc008 *CreateDogSelectTask(NNSFndHeapHandle heap, void *args);
-s32 GetDogSelectMessageVariant(struct Unk020dc008 *task);
-void UpdateDogSelectTask(struct Unk020dc008 *task);
-void SetDogSelectTaskResult(struct Unk020dc008 *task);
+struct FieldModeWork *CreateDogSelectTask(NNSFndHeapHandle heap, void *args);
+s32 GetDogSelectMessageVariant(struct FieldModeWork *task);
+void UpdateDogSelectTask(struct FieldModeWork *task);
+void SetDogSelectTaskResult(struct FieldModeWork *task);
 void NopDogSelectTaskCallback(void);
 void UpdateDogSelectState(struct Unk0203b934_108 *field);
 void UpdateDogSelectPrompt(struct Unk0203b934_108 *field);

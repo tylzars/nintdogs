@@ -3,7 +3,7 @@
 #include "types.h"
 #include "code_02071e20.h"
 struct CompeFieldArgs;
-struct Unk020dc008;
+struct FieldModeWork;
 struct Unk020e3708B;
 struct Unk02144484B;
 
@@ -46,13 +46,13 @@ extern const struct Unk02144484B *gCompePrizeTables[];
 
 void PlaySoundAtTouch(void);
 void NopKennelIntroTaskCallback(void);
-struct Unk020dc008 *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
+struct FieldModeWork *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
 void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass);
 void ShuffleIndices(s16 *indices, u32 count, s32 *seed);
-void UpdateDiscDogCompeTask(struct Unk020dc008 *task);
+void UpdateDiscDogCompeTask(struct FieldModeWork *task);
 void ApplyCompeResult(void *task, struct CompeFieldArgs *compe);
 s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score);
 s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place);
 void NopDiscDogCompeTaskCallback(void);
-struct Unk020dc008 *CreateFieldExitTask(NNSFndHeapHandle heap, void *args);
-void UpdateFieldExitTask(struct Unk020dc008 *task);
+struct FieldModeWork *CreateFieldExitTask(NNSFndHeapHandle heap, void *args);
+void UpdateFieldExitTask(struct FieldModeWork *task);

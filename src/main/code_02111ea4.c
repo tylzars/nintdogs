@@ -293,7 +293,7 @@ struct LightNode *CreateTimeOfDayLight(NNSFndHeapHandle heap, s32 lightId) {
     if (light->mLightId == 0) {
         UpdateEmissionColor();
     }
-    func_020ca4b0(&light->mNode, UpdateTimeOfDayLight);
+    SetNodeUpdateCallback(&light->mNode, UpdateTimeOfDayLight);
     return light;
 }
 

@@ -43,13 +43,13 @@ void InitMBoxItem(struct ItemObject *item, NNSFndHeapHandle heap) {
         work->mHandleNsbca = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
         snprintf(path, 0x40, "%s:drum_a.nsbca", item->mArcName);
         work->mDrumNsbca = GetFileEntryByIndex(ArchiveFileGetAddress(path), 0);
-        func_020ca9b8(&item->mModelObject, heap, 3);
-        func_020ca7f0(&item->mModelObject, 1,
-                      (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
-                                                       gMBoxHandleNodeName));
-        func_020ca7f0(&item->mModelObject, 2,
-                      (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
-                                                       gMBoxDrumNodeName));
+        CreateModelNsbcaAnims(&item->mModelObject, heap, 3);
+        SetModelNodeAnim(&item->mModelObject, 1,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
+                                                          gMBoxHandleNodeName));
+        SetModelNodeAnim(&item->mModelObject, 2,
+                         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo,
+                                                          gMBoxDrumNodeName));
         SetNsbcaAnim(&item->mModelObject.mNsbcaAnims[1], work->mHandleNsbca);
         SetNsbcaAnim(&item->mModelObject.mNsbcaAnims[2], work->mDrumNsbca);
         work->mHandleAnim = GetMBoxAnimState(&item->mModelObject.mNsbcaAnims[1]);

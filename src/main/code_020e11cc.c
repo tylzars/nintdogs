@@ -48,16 +48,16 @@ const struct Unk02144484B gAgilityPrizes = {data_02144658, data_0214464c, data_0
 const struct Unk02144484B gDogShowPrizes = {data_0214461c, data_02144610, data_02144604, data_021445f8, data_021446a0};
 const struct Unk02144484B *gCompePrizeTables[3] = {&gDiscDogPrizes, &gAgilityPrizes, &gDogShowPrizes};
 
-void UpdateFieldExitTask(struct Unk020dc008 *task) {
+void UpdateFieldExitTask(struct FieldModeWork *task) {
     s32 step;
 
-    step = task->mUnk_04;
+    step = task->mState;
     switch (step) {
         default:
             return;
         case 0:
-            task->mUnk_04 = 0x200;
-            task->mUnk_06 = 0;
+            task->mState = 0x200;
+            task->mStateFrames = 0;
             return;
         case 0x200:
             ApplyFieldExitRequest(task);
@@ -65,14 +65,14 @@ void UpdateFieldExitTask(struct Unk020dc008 *task) {
     }
 }
 
-struct Unk020dc008 *CreateFieldExitTask(NNSFndHeapHandle heap, void *args) {
-    struct Unk020dc008 *task;
+struct FieldModeWork *CreateFieldExitTask(NNSFndHeapHandle heap, void *args) {
+    struct FieldModeWork *task;
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mUnk_14 = NopFieldExitTaskCallback;
-    task->mUnk_10 = UpdateFieldExitTask;
-    task->mUnk_1c = args;
+    task->mCallback = NopFieldExitTaskCallback;
+    task->mUpdate = UpdateFieldExitTask;
+    task->mArgs = args;
     return task;
 }
 
@@ -206,7 +206,7 @@ void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     SetDogSavePending(dog);
 }
 
-void UpdateDiscDogCompeTask(struct Unk020dc008 *task) {
+void UpdateDiscDogCompeTask(struct FieldModeWork *task) {
     struct Unk0203b934_108 *startField;
     struct Unk0203b934_108 *startField2;
     s32 sound;
@@ -214,31 +214,31 @@ void UpdateDiscDogCompeTask(struct Unk020dc008 *task) {
     struct Unk0203b934_108 *endField;
     struct Unk0203b934_108 *endField2;
 
-    switch (task->mUnk_04) {
+    switch (task->mState) {
         case 0:
-            task->mUnk_06++;
+            task->mStateFrames++;
             if (AreBrightnessFadesClear() != 0) {
-                task->mUnk_04 = 0x300;
-                task->mUnk_06 = 0;
+                task->mState = 0x300;
+                task->mStateFrames = 0;
             }
             return;
         case 0x300:
             if (IsDcScriptCountCue() == 0) {
                 return;
             }
-            task->mUnk_04 = 0x301;
-            task->mUnk_06 = 0;
+            task->mState = 0x301;
+            task->mStateFrames = 0;
             OpenDcCountNumber();
             StopMusic(0x78);
             MoveAreaSoundVolume(0, 0x28, 0x78);
             return;
         case 0x301:
-            task->mUnk_08--;
-            if (task->mUnk_08 > 0) {
+            task->mStartTimer--;
+            if (task->mStartTimer > 0) {
                 return;
             }
-            task->mUnk_04 = 0x302;
-            task->mUnk_06 = 0;
+            task->mState = 0x302;
+            task->mStateFrames = 0;
             startField = data_02159e94;
             startField->mUnk_20 |= 1;
             startField2 = data_02159e94;
@@ -251,18 +251,18 @@ void UpdateDiscDogCompeTask(struct Unk020dc008 *task) {
             MoveAreaSoundVolume(0, 0x3c, 0x3c);
             return;
         case 0x302:
-            task->mUnk_02--;
-            framesLeft = task->mUnk_02;
+            task->mTimer--;
+            framesLeft = task->mTimer;
             if (framesLeft > 0 && framesLeft <= 0x258) {
                 if (framesLeft % 0x3c == 0) {
                     PlayAreaSound(6);
                 }
             }
-            if (task->mUnk_02 > 0) {
+            if (task->mTimer > 0) {
                 return;
             }
-            task->mUnk_04 = 0x303;
-            task->mUnk_06 = 0;
+            task->mState = 0x303;
+            task->mStateFrames = 0;
             endField = data_02159e94;
             endField->mUnk_20 &= ~1;
             endField2 = data_02159e94;
@@ -274,24 +274,24 @@ void UpdateDiscDogCompeTask(struct Unk020dc008 *task) {
             return;
         case 0x303:
             if (data_02159e94->mUnk_5e == 0) {
-                task->mUnk_06++;
+                task->mStateFrames++;
             }
-            if (task->mUnk_06 < 0x78) {
+            if (task->mStateFrames < 0x78) {
                 return;
             }
-            RankDiscDogCompe(task->mUnk_1c, data_02159e94->mUnk_56);
-            ApplyCompeResult(task, task->mUnk_1c);
-            task->mUnk_04 = 0x304;
-            task->mUnk_06 = 0;
+            RankDiscDogCompe(task->mArgs, data_02159e94->mUnk_56);
+            ApplyCompeResult(task, task->mArgs);
+            task->mState = 0x304;
+            task->mStateFrames = 0;
             return;
         case 0x304:
-            task->mUnk_04 = 0x305;
-            task->mUnk_06 = 0;
+            task->mState = 0x305;
+            task->mStateFrames = 0;
             return;
         case 0x305:
             if (IsScriptEndCue() != 0) {
-                task->mUnk_04 = 1;
-                task->mUnk_0c = 1;
+                task->mState = 1;
+                task->mDone = 1;
             }
             return;
         default:
@@ -398,19 +398,19 @@ void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     }
 }
 
-struct Unk020dc008 *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe) {
-    struct Unk020dc008 *task;
+struct FieldModeWork *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe) {
+    struct FieldModeWork *task;
     struct CompeFieldArgs *args;
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mUnk_00 = 2;
-    task->mUnk_10 = UpdateDiscDogCompeTask;
-    task->mUnk_14 = NopDiscDogCompeTaskCallback;
-    task->mUnk_02 = 0xe10;
-    task->mUnk_08 = 0xb4;
-    task->mUnk_1c = compe;
-    args = task->mUnk_1c;
+    task->mKind = 2;
+    task->mUpdate = UpdateDiscDogCompeTask;
+    task->mCallback = NopDiscDogCompeTaskCallback;
+    task->mTimer = 0xe10;
+    task->mStartTimer = 0xb4;
+    task->mArgs = compe;
+    args = task->mArgs;
     if (args != NULL) {
         InitDiscDogEntrants(args, compeClass);
     }

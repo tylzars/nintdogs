@@ -74,7 +74,7 @@ void func_02111844(struct ItemObject *a0, s32 *a1) {
             b0.mUnk_0c = 0;
             snprintf(&b0, 0x10, v6);
             v1->mNodeIds[v2] = NNS_G3dGetResDictIdxByName(v3, &b0);
-            func_020ca7d8(&a0->mModelObject, (s16) v1->mNodeIds[v2], SwingTdogNode);
+            SetModelNodeCallback(&a0->mModelObject, (s16) v1->mNodeIds[v2], SwingTdogNode);
         }
     }
     v1->mPhysicsParams = GetItemPhysicsParams(0x21);

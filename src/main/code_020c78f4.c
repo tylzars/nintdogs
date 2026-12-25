@@ -59,7 +59,7 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
     slot = loader->mUnk_c0;
     for (i = 0; i < 6; i++) {
         if (slot->mUnk_02 == 1) {
-            file = &slot->mUnk_04[slot->mUnk_00 ^ 1]->mUnk_5000;
+            file = &slot->mUnk_04[slot->mUnk_00 ^ 1]->mFile;
             if (IsFileReadBusy(file) == 0) {
                 if (IsFileOpen(file) != 0) {
                     FS_CloseFile(file);
@@ -72,7 +72,7 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
     state = loader->mUnk_00;
     switch (state) {
         case 1:
-            func_020c7e18(loader);
+            FinishDogArcLoad(loader);
             return;
         case 2:
             if (loader->mUnk_c0[0].mUnk_02 == 2) {
@@ -81,8 +81,8 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
             return;
         case 3:
             loader->mUnk_00 = 4;
-            loader->mUnk_94 = func_020caa6c(loader->mUnk_70, loader->mUnk_80, &loader->mUnk_98);
-            func_020ca4f4(&loader->mUnk_48, loader->mUnk_94);
+            loader->mUnk_94 = CreateModelObject(loader->mUnk_70, loader->mUnk_80, &loader->mUnk_98);
+            AddChildNode(&loader->mUnk_48, loader->mUnk_94);
             loadCallback = loader->mUnk_74;
             if (loadCallback == NULL) {
                 return;
@@ -95,7 +95,7 @@ void UpdateDogLoader(struct Unk020c7c48W *loader) {
             if (releaseCallback != NULL) {
                 releaseCallback(loader, 1);
             }
-            func_020ca4b8(&loader->mUnk_48, loader->mUnk_94);
+            RemoveChildNode(&loader->mUnk_48, loader->mUnk_94);
             loader->mUnk_94 = NULL;
             loader->mUnk_88 = NULL;
             loader->mUnk_8c = NULL;
@@ -187,7 +187,7 @@ void SwapDogAnimBuffer(struct Unk020c7c48W *loader, s32 slot) {
 void ReleaseDogAnimBuffer(void *object, s32 slot) {
     struct Unk020c7c48W *loader;
     struct Unk020c7c48 *entry;
-    struct Unk02158accB *buffer;
+    struct DogAnmBuffer *buffer;
 
     loader = object;
     entry = &loader->mUnk_c0[(s16) slot];
@@ -195,9 +195,9 @@ void ReleaseDogAnimBuffer(void *object, s32 slot) {
     if (!buffer) {
         return;
     }
-    buffer->mUnk_5046--;
-    if (buffer->mUnk_5046 <= 0) {
-        buffer->mUnk_5044 = 0xffff;
+    buffer->mUseCount--;
+    if (buffer->mUseCount <= 0) {
+        buffer->mAnmId = 0xffff;
     }
 }
 

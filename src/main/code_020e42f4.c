@@ -73,14 +73,14 @@ void UpdateWalkModeWork(struct WalkModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateWalkModeWork(NNSFndHeapHandle heap) {
-    struct Unk020dc008 *work;
+struct FieldModeWork *CreateWalkModeWork(NNSFndHeapHandle heap) {
+    struct FieldModeWork *work;
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0xa;
-    work->mUnk_14 = NopWalkModeWork;
-    work->mUnk_10 = UpdateWalkModeWork;
+    work->mKind = 0xa;
+    work->mCallback = NopWalkModeWork;
+    work->mUpdate = UpdateWalkModeWork;
     return work;
 }
 
@@ -132,9 +132,9 @@ struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle hea
 
     work = HeapAlloc(heap, 0x24);
     InitFieldModeWork(work);
-    work->mUnk_00 = 9;
-    work->mUnk_14 = NopBathOrBrushingModeWork;
-    work->mUnk_10 = UpdateBathOrBrushingModeWork;
+    work->mKind = 9;
+    work->mCallback = NopBathOrBrushingModeWork;
+    work->mUpdate = UpdateBathOrBrushingModeWork;
     work->mArgs = args;
     work->mStartStat7 = -1;
     return work;
@@ -176,7 +176,7 @@ u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
             break;
         case 0x30005:
             if (dog != NULL) {
-                text = func_020cabcc(GetDogSex(dog), variant);
+                text = GetDogSexWord(GetDogSex(dog), variant);
             }
             break;
     }
@@ -399,17 +399,17 @@ void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
     }
 }
 
-struct Unk020dc008 *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args) {
-    struct Unk020dc008 *work;
+struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args) {
+    struct FieldModeWork *work;
 
     work = HeapAlloc(heap, 0x24);
     InitFieldModeWork(work);
-    work->mUnk_00 = 8;
-    work->mUnk_14 = NopNetConnectModeWork;
-    work->mUnk_10 = UpdateNetConnectModeWork;
-    work->mUnk_1c = args;
+    work->mKind = 8;
+    work->mCallback = NopNetConnectModeWork;
+    work->mUpdate = UpdateNetConnectModeWork;
+    work->mArgs = args;
     work->mUnk_20 = 0;
-    work->mUnk_04 = NET_CONNECT_WORK_SEARCH;
+    work->mState = NET_CONNECT_WORK_SEARCH;
     return work;
 }
 

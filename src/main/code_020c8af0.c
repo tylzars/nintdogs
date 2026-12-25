@@ -64,12 +64,12 @@ void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params) {
     u32 i;
 
     view = HeapAlloc(heap, 0x48);
-    func_020ca6f4(view);
-    func_020ca6c8(view, params->mCameraCallback(heap));
+    InitView3d(view);
+    AddView3dCamera(view, params->mCameraCallback(heap));
     for (i = 0; i < params->mLightCount; i++) {
-        func_020ca69c(view, params->mLightCallback(heap, i));
+        AddView3dLight(view, params->mLightCallback(heap, i));
     }
-    func_020ca670(view, CreateGroupNode(heap));
+    AddView3dNode(view, CreateGroupNode(heap));
     return view;
 }
 

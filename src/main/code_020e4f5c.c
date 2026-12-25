@@ -290,14 +290,14 @@ void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
     }
 }
 
-struct Unk020dc008 *CreateNetPlayModeWork(NNSFndHeapHandle heap) {
-    struct Unk020dc008 *work;
+struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap) {
+    struct FieldModeWork *work;
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0xb;
-    work->mUnk_14 = NopNetPlayModeWork;
-    work->mUnk_10 = UpdateNetPlayModeWork;
+    work->mKind = 0xb;
+    work->mCallback = NopNetPlayModeWork;
+    work->mUpdate = UpdateNetPlayModeWork;
     return work;
 }
 

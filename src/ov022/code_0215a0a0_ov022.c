@@ -62,7 +62,7 @@ struct OrbitCamera *func_ov022_0215a608(s32 *a0) {
     v1->mCamera.mTarget.x = 0;
     v1->mCamera.mTarget.y = 0x2000;
     v1->mCamera.mTarget.z = 0;
-    func_020ca4b0(&v1->mCamera.mNode, func_ov022_0215a670);
+    SetNodeUpdateCallback(&v1->mCamera.mNode, func_ov022_0215a670);
     v1->mDistance = 0x19000;
     return v1;
 }
@@ -124,11 +124,11 @@ struct View3d *func_ov022_0215a268(NNSFndHeapHandle a0) {
     struct View3dParams b16;
 
     InitG3dManager(a0);
-    v1 = func_020ca3a8(a0, 0);
-    v2 = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_road_a.nsbmd"));
-    v3 = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_road_vr.nsbmd"));
-    b8.mUnk_00[0] = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_block_a.nsbmd"));
-    b8.mUnk_00[1] = func_020ca3a8(a0, LoadNsbmdFile(a0, "/Field/RD_block_b.nsbmd"));
+    v1 = FindOrAddModelRes(a0, 0);
+    v2 = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_road_a.nsbmd"));
+    v3 = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_road_vr.nsbmd"));
+    b8.mUnk_00[0] = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_block_a.nsbmd"));
+    b8.mUnk_00[1] = FindOrAddModelRes(a0, LoadNsbmdFile(a0, "/Field/RD_block_b.nsbmd"));
     LoadDogKeepArchive(a0);
     data_ov022_0215a7c0->mUnk_08 = LoadDogAnm(a0, 0);
     data_ov022_0215a7c0->mUnk_0c = LoadDogAnm(a0, 4);
@@ -137,31 +137,31 @@ struct View3d *func_ov022_0215a268(NNSFndHeapHandle a0) {
     b16.mCameraCallback = (struct ObjectNode * (*) ()) func_ov022_0215a608;
     v4 = CreateView3d(a0, &b16);
     v5 = v4;
-    v6 = func_020ca5d4(v4, 0);
-    func_020ca4f4(v6, func_020caa6c(a0, 0x88, v3));
-    v7 = func_020caa6c(a0, 0x88, v2);
-    func_020ca4b0(&v7->mNode, func_ov022_0215a5dc);
-    func_020ca944(v7, a0, 1);
+    v6 = GetView3dNode(v4, 0);
+    AddChildNode(v6, CreateModelObject(a0, 0x88, v3));
+    v7 = CreateModelObject(a0, 0x88, v2);
+    SetNodeUpdateCallback(&v7->mNode, func_ov022_0215a5dc);
+    CreateModelNsbtaAnims(v7, a0, 1);
     v8 = v7->mNsbtaAnims;
     SetMatAnim(v8, LoadFirstFileEntry(a0, "/Field/RD_road_a.nsbta"));
     v8->mUnk_08 = data_ov022_0215a740;
     v8->mUnk_00 = 0;
-    func_020ca4f4(v6, &v7->mNode);
+    AddChildNode(v6, &v7->mNode);
     v9 = 0;
     do {
-        v11 = func_020caa6c(a0, 0x88, b8.mUnk_00[v9 & 1]);
+        v11 = CreateModelObject(a0, 0x88, b8.mUnk_00[v9 & 1]);
         v11->mPos.z = v9 * 0x64000;
-        func_020ca4b0(&v11->mNode, func_ov022_0215a598);
-        func_020ca4f4(v6, &v11->mNode);
+        SetNodeUpdateCallback(&v11->mNode, func_ov022_0215a598);
+        AddChildNode(v6, &v11->mNode);
         v9 = v9 + 1;
     } while (v9 < 4);
-    v12 = func_020caa6c(a0, 0x88, v1);
+    v12 = CreateModelObject(a0, 0x88, v1);
     data_ov022_0215a7c0->mUnk_04 = v12;
-    func_020ca4f4(v6, &v12->mNode);
-    func_020ca750(v12, 0x2108);
-    func_020ca9b8(v12, a0, 1);
-    func_020ca7c8(v12, data_ov022_0215a7c0->mUnk_0c);
-    func_020ca4b0(&v12->mNode, func_ov022_0215a5fc);
+    AddChildNode(v6, &v12->mNode);
+    SetModelEmission(v12, 0x2108);
+    CreateModelNsbcaAnims(v12, a0, 1);
+    SetModelNsbcaAnim(v12, data_ov022_0215a7c0->mUnk_0c);
+    SetNodeUpdateCallback(&v12->mNode, func_ov022_0215a5fc);
     return v5;
 }
 
@@ -195,7 +195,7 @@ void func_ov022_0215a180(void) {
 }
 
 void func_ov022_0215a164(void) {
-    func_020ca618(data_ov022_0215a7c0->mUnk_00);
+    DrawView3d(data_ov022_0215a7c0->mUnk_00);
 }
 
 void func_ov022_0215a158(void) {
@@ -210,7 +210,7 @@ s32 func_ov022_0215a0a0(void) {
     StartFadeToClear(0x1e);
     do {
         PrepareDisplayFrame();
-        func_020ca618(data_ov022_0215a7c0->mUnk_00);
+        DrawView3d(data_ov022_0215a7c0->mUnk_00);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             v1 = 0;
         }

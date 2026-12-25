@@ -187,10 +187,10 @@ struct DogHotelModeWork *CreateDogHotelModeWork(NNSFndHeapHandle heap) {
 
     work = HeapAlloc(heap, 0x24);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0xf;
-    work->mUnk_10 = UpdateDogHotelModeWork;
-    work->mUnk_14 = NopDogHotelModeWork;
-    work->mUnk_02 = 0;
+    work->mKind = 0xf;
+    work->mUpdate = UpdateDogHotelModeWork;
+    work->mCallback = NopDogHotelModeWork;
+    work->mTimer = 0;
     work->mBackPressed = 0;
     work->mSelectDone = 0;
     return work;
@@ -247,7 +247,7 @@ u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
         case 0x30005:
             dog = GetDogObject(data_02159e94->mUnk_112);
             if (dog != NULL) {
-                text = func_020cabcc(GetDogSex(dog), variant);
+                text = GetDogSexWord(GetDogSex(dog), variant);
             }
             break;
         case 0x3000d:
@@ -321,7 +321,7 @@ void UpdateTrickNameEntryFieldState(struct Unk0203b934_108 *control) {
             unusable = 0;
             if (*text == 0) {
                 unusable = 1;
-            } else if (func_020cab80(text) != 0) {
+            } else if (IsOnlySpaces(text) != 0) {
                 unusable = 2;
             }
             switch (unusable) {

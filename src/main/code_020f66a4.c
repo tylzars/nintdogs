@@ -310,7 +310,7 @@ void UpdateScriptMessage(struct Unk020f66a4 *player) {
         func_020ccdc8(window);
     }
     if (func_020cbf5c(window) != 0) {
-        func_020f2850(0, 4, 2, 2, 1, 3, gConsole->mMessageWindow.mUnk_5a, window->mUnk_14, window->mUnk_58, 0);
+        PrintObjTextBoxNthChar(0, 4, 2, 2, 1, 3, gConsole->mMessageWindow.mUnk_5a, window->mUnk_14, window->mUnk_58, 0);
         PlayTalkSound(player->mTalkKind);
     }
     ProcessScriptCommand(player, window);

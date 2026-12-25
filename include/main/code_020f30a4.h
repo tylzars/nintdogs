@@ -7,7 +7,7 @@
 
 struct KeepState;
 
-extern s16 data_02159ebc;
+extern s16 gWirelessCellTimer;
 
 void DrawNthTextChar(struct Font *font, struct TextCanvas *canvas, struct TextAnchor posX, struct TextAnchor posY,
                      s32 charSpacing, s32 lineSpacing, u16 *text, s32 color, s32 charNumber);
@@ -16,7 +16,7 @@ void UpdateKeep(struct KeepState *keepArg);
 void UpdateKeepCells(struct KeepState *keep);
 void UpdateKeepTouch(struct KeepState *keep);
 void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY);
-void func_020f39a4(struct KeepState *a0);
-void func_020f3abc(struct KeepState *a0);
+void UpdateKeepWirelessCell(struct KeepState *keep);
+void func_020f3abc(struct KeepState *keep);
 void HideKeepBackButton(struct KeepState *keep);
 void EnableKeepTouch(struct KeepState *keep);

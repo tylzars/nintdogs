@@ -46,230 +46,235 @@ u16 *func_020cac88(struct TagResult *a0, struct Font *a1, struct TextCanvas *a2,
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
 }
 
-u16 *func_020cac38(s32 a0) {
-    struct Unk020cb9f8 *v1;
+// Returns the breed's name from the message data
+u16 *GetBreedName(s32 breed) {
+    struct Unk020cb9f8 *messages;
 
-    v1 = data_02159e30->mUnk_04[0];
-    return (u16 *) (v1->mUnk_08 + v1->mUnk_04[func_020cba74(v1, a0 + 0x514, 0) & 0xffff]);
+    messages = data_02159e30->mUnk_04[0];
+    return (u16 *) (messages->mUnk_08 + messages->mUnk_04[func_020cba74(messages, breed + 0x514, NULL) & 0xffff]);
 }
 
-u16 *func_020cabcc(s32 a0, u32 a1) {
-    s32 v1;
-    s32 v2;
-    struct Unk020cb9f8 *v3;
+// Returns the word for a dog's sex in the given form
+u16 *GetDogSexWord(s32 sex, u32 form) {
+    s32 sexIndex;
+    s32 variant;
+    struct Unk020cb9f8 *messages;
 
-    v1 = 0;
-    v2 = 0;
-    if (a0 != 0 && a0 == 1) {
-        v1 = 1;
+    sexIndex = 0;
+    variant = NULL;
+    if (sex != 0 && sex == 1) {
+        sexIndex = 1;
     }
-    if (a1 <= 2) {
-        v2 = a1;
+    if (form <= 2) {
+        variant = form;
     }
-    v3 = data_02159e30->mUnk_04[0];
-    return (u16 *) (v3->mUnk_08 + v3->mUnk_04[func_020cba74(v3, v1 + 0x546, v2) & 0xffff]);
+    messages = data_02159e30->mUnk_04[0];
+    return (u16 *) (messages->mUnk_08 + messages->mUnk_04[func_020cba74(messages, sexIndex + 0x546, variant) & 0xffff]);
 }
 
-s32 func_020cab80(u16 *a0) {
-    s32 v2;
-    s32 v1;
+// TRUE when the text starts with a space and holds only spaces
+BOOL IsOnlySpaces(u16 *text) {
+    s32 blank;
+    s32 code;
 
-    v1 = *a0;
-    v2 = 0;
-    if (v1 == 0x20 || v1 == 0x3000) {
-        v2 = 1;
-        while (v1 != 0) {
-            if (v1 != 0x20 && v1 != 0x3000) {
-                v2 = 0;
+    code = *text;
+    blank = 0;
+    if (code == 0x20 || code == 0x3000) {
+        blank = 1;
+        while (code != 0) {
+            if (code != 0x20 && code != 0x3000) {
+                blank = 0;
                 break;
             }
-            v1 = *++a0;
+            code = *++text;
         }
     }
-    return v2;
+    return blank;
 }
 
-s32 func_020caae0(struct ModelObject *a0) {
-    func_020ca530(&a0->mNode, 5);
-    a0->mNode.mUpdateCallback = UpdateModelAnims;
-    a0->mNode.mDrawCallback = DrawModelObject;
-    a0->mModel = 0;
-    a0->mModelFlags = 0;
-    a0->mPolygonId = 0;
-    a0->mAlpha = 0x1f;
-    a0->mScale.x = 0x1000;
-    a0->mScale.y = 0x1000;
-    a0->mScale.z = 0x1000;
-    a0->mPos.x = 0;
-    a0->mPos.y = 0;
-    a0->mPos.z = 0;
-    MTX_Identity43_(&a0->mModelMtx);
-    a0->mNsbcaAnimCount = 0;
-    a0->mNsbtaAnimCount = 0;
-    a0->mNsbtpAnimCount = 0;
-    a0->mNsbmaAnimCount = 0;
-    a0->mNsbcaAnims = 0;
-    a0->mNsbtaAnims = 0;
-    a0->mNsbtpAnims = 0;
-    a0->mNsbmaAnims = 0;
-    a0->mMatId = 0;
-    a0->mShpId = 0;
+s32 InitModelObject(struct ModelObject *object) {
+    InitObjectNode(&object->mNode, 5);
+    object->mNode.mUpdateCallback = UpdateModelAnims;
+    object->mNode.mDrawCallback = DrawModelObject;
+    object->mModel = NULL;
+    object->mModelFlags = 0;
+    object->mPolygonId = 0;
+    object->mAlpha = 0x1f;
+    object->mScale.x = 0x1000;
+    object->mScale.y = 0x1000;
+    object->mScale.z = 0x1000;
+    object->mPos.x = 0;
+    object->mPos.y = 0;
+    object->mPos.z = 0;
+    MTX_Identity43_(&object->mModelMtx);
+    object->mNsbcaAnimCount = 0;
+    object->mNsbtaAnimCount = 0;
+    object->mNsbtpAnimCount = 0;
+    object->mNsbmaAnimCount = 0;
+    object->mNsbcaAnims = NULL;
+    object->mNsbtaAnims = NULL;
+    object->mNsbtpAnims = NULL;
+    object->mNsbmaAnims = NULL;
+    object->mMatId = 0;
+    object->mShpId = 0;
     return 0;
 }
 
-void *func_020caa6c(void *a0, u32 a1, void *a2) {
-    struct ModelObject *v1;
+void *CreateModelObject(void *heap, u32 size, void *modelRes) {
+    struct ModelObject *object;
 
-    v1 = HeapAlloc(a0, a1);
-    if (v1) {
-        func_020caae0(v1);
-        if (a2 == 0) {
-            v1->mModel = 0;
+    object = HeapAlloc(heap, size);
+    if (object) {
+        InitModelObject(object);
+        if (modelRes == NULL) {
+            object->mModel = NULL;
         } else {
-            v1->mModel = CreateModel(a0, a2, 0);
-            SetAllMaterialPolyAttrMaskBits(v1->mModel->mUnk_04.mResMdl, 0, 0x1f0000);
-            SetAllMaterialPolyAttrMaskBits(v1->mModel->mUnk_04.mResMdl, 0, 0x3f000000);
+            object->mModel = CreateModel(heap, modelRes, 0);
+            SetAllMaterialPolyAttrMaskBits(object->mModel->mUnk_04.mResMdl, 0, 0x1f0000);
+            SetAllMaterialPolyAttrMaskBits(object->mModel->mUnk_04.mResMdl, 0, 0x3f000000);
         }
     }
-    return v1;
+    return object;
 }
 
-void func_020caa40(struct ModelObject *a0, NNSFndHeapHandle a1) {
-    a0->mModelFlags = a0->mModelFlags | 2;
-    a0->mModel->mUnk_04.mFuncBlendJnt = BlendJointAnim;
-    InitBlendMtxs(a0->mModel, a1);
+void EnableModelJointBlend(struct ModelObject *object, NNSFndHeapHandle heap) {
+    object->mModelFlags = object->mModelFlags | 2;
+    object->mModel->mUnk_04.mFuncBlendJnt = BlendJointAnim;
+    InitBlendMtxs(object->mModel, heap);
 }
 
-static inline struct NsbcaAnim *func_020ca9b8_inline(struct ModelObject *a0) {
-    return a0->mNsbcaAnims;
+static inline struct NsbcaAnim *GetModelNsbcaAnims(struct ModelObject *object) {
+    return object->mNsbcaAnims;
 }
 
-void func_020ca9b8(struct ModelObject *a0, void *a1, s32 a2) {
-    s16 v1;
+void CreateModelNsbcaAnims(struct ModelObject *object, void *heap, s32 count) {
+    s16 i;
 
-    a0->mNsbcaAnimCount = a2;
-    a0->mNsbcaAnims = CreateNsbcaAnims(a1, a2, &a0->mModel->mUnk_04);
-    a0->mModel->mUnk_5c->mUnk_00 = a0->mNsbcaAnims;
-    for (v1 = 0; v1 < a0->mNsbcaAnimCount; v1++) {
-        func_020ca9b8_inline(a0)[v1].mNodeMask = 0;
+    object->mNsbcaAnimCount = count;
+    object->mNsbcaAnims = CreateNsbcaAnims(heap, count, &object->mModel->mUnk_04);
+    object->mModel->mUnk_5c->mUnk_00 = object->mNsbcaAnims;
+    for (i = 0; i < object->mNsbcaAnimCount; i++) {
+        GetModelNsbcaAnims(object)[i].mNodeMask = 0;
     }
-    func_020ca864(a0, 0, a0->mNsbcaAnims);
+    AssignNodeAnims(object, 0, object->mNsbcaAnims);
 }
 
-void func_020ca970(struct ModelObject *a0, NNSFndHeapHandle a1, s32 a2) {
-    a0->mNsbtpAnimCount = a2;
-    a0->mNsbtpAnims = CreateNsbtpAnims(a1, a2, &a0->mModel->mUnk_04, NNS_G3dGetTex(a0->mModel->mUnk_00->mUnk_08));
+void CreateModelNsbtpAnims(struct ModelObject *object, NNSFndHeapHandle heap, s32 count) {
+    object->mNsbtpAnimCount = count;
+    object->mNsbtpAnims =
+        CreateNsbtpAnims(heap, count, &object->mModel->mUnk_04, NNS_G3dGetTex(object->mModel->mUnk_00->mUnk_08));
 }
 
-void func_020ca944(struct ModelObject *a0, void *a1, s32 a2) {
-    a0->mNsbtaAnimCount = a2;
-    a0->mNsbtaAnims = CreateNsbtaAnims(a1, a2, &a0->mModel->mUnk_04);
+void CreateModelNsbtaAnims(struct ModelObject *object, void *heap, s32 count) {
+    object->mNsbtaAnimCount = count;
+    object->mNsbtaAnims = CreateNsbtaAnims(heap, count, &object->mModel->mUnk_04);
 }
 
-void func_020ca918(struct ModelObject *a0, void *a1, s32 a2) {
-    a0->mNsbmaAnimCount = a2;
-    a0->mNsbmaAnims = CreateNsbmaAnims(a1, a2, &a0->mModel->mUnk_04);
+void CreateModelNsbmaAnims(struct ModelObject *object, void *heap, s32 count) {
+    object->mNsbmaAnimCount = count;
+    object->mNsbmaAnims = CreateNsbmaAnims(heap, count, &object->mModel->mUnk_04);
 }
 
-void func_020ca864(struct ModelObject *a0, s32 a1, struct NsbcaAnim *a2) {
-    NNSG3dResMdl *v1;
-    struct Unk020ca148 *v7;
-    u32 v5;
-    u32 v8;
-    u8 b0[128];
+// Assigns an animation to a node and those below it; a node's own assigned one overrides it
+void AssignNodeAnims(struct ModelObject *object, s32 nodeId, struct NsbcaAnim *anim) {
+    NNSG3dResMdl *resMdl;
+    struct Unk020ca148 *nodeAnim;
+    u32 childCount;
+    u32 i;
+    u8 children[128];
 
-    v1 = a0->mModel->mUnk_04.mResMdl;
-    v5 = GetSbcChildNodeIds(b0, OFFSET_PTR(u8, v1, v1->mOfsSbc), a1);
-    v7 = &a0->mModel->mUnk_5c[(s16) a1];
-    if (v7->mUnk_00 != 0) {
-        a2 = v7->mUnk_00;
+    resMdl = object->mModel->mUnk_04.mResMdl;
+    childCount = GetSbcChildNodeIds(children, OFFSET_PTR(u8, resMdl, resMdl->mOfsSbc), nodeId);
+    nodeAnim = &object->mModel->mUnk_5c[(s16) nodeId];
+    if (nodeAnim->mUnk_00 != NULL) {
+        anim = nodeAnim->mUnk_00;
     }
-    v7->mUnk_04 = a2;
-    a2->mNodeMask |= 1 << (s16) a1;
-    for (v8 = 0; v8 < v5; v8++) {
-        func_020ca864(a0, b0[v8], a2);
+    nodeAnim->mUnk_04 = anim;
+    anim->mNodeMask |= 1 << (s16) nodeId;
+    for (i = 0; i < childCount; i++) {
+        AssignNodeAnims(object, children[i], anim);
     }
 }
 
-void func_020ca7f0(struct ModelObject *a0, s32 a1, s32 a2) {
-    s16 v1;
+void SetModelNodeAnim(struct ModelObject *object, s32 animIndex, s32 nodeId) {
+    s16 i;
 
-    a0->mModel->mUnk_5c[(s16) a2].mUnk_00 = &func_020ca9b8_inline(a0)[(s16) a1];
-    for (v1 = 0; v1 < a0->mNsbcaAnimCount; v1++) {
-        func_020ca9b8_inline(a0)[v1].mNodeMask = 0;
+    object->mModel->mUnk_5c[(s16) nodeId].mUnk_00 = &GetModelNsbcaAnims(object)[(s16) animIndex];
+    for (i = 0; i < object->mNsbcaAnimCount; i++) {
+        GetModelNsbcaAnims(object)[i].mNodeMask = 0;
     }
-    func_020ca864(a0, 0, a0->mNsbcaAnims);
+    AssignNodeAnims(object, 0, object->mNsbcaAnims);
 }
 
-void func_020ca7d8(struct ModelObject *a0, s32 a1, void (*a2)(struct NNSG3dRS *, MtxFx43 *)) {
-    a0->mModel->mUnk_5c[(s16) a1].mUnk_08 = a2;
+void SetModelNodeCallback(struct ModelObject *object, s32 nodeId, void (*callback)(struct NNSG3dRS *, MtxFx43 *)) {
+    object->mModel->mUnk_5c[(s16) nodeId].mUnk_08 = callback;
 }
 
-void func_020ca7c8(struct ModelObject *a0, void *a1) {
-    SetNsbcaAnim(a0->mNsbcaAnims, a1);
+void SetModelNsbcaAnim(struct ModelObject *object, void *resAnm) {
+    SetNsbcaAnim(object->mNsbcaAnims, resAnm);
 }
 
-void func_020ca7b8(struct ModelObject *a0, void *a1) {
-    SetMatAnim(a0->mNsbtpAnims, a1);
+void SetModelNsbtpAnim(struct ModelObject *object, void *resAnm) {
+    SetMatAnim(object->mNsbtpAnims, resAnm);
 }
 
-void func_020ca7ac(struct ModelObject *a0, s32 a1) {
-    a0->mAlpha = a1;
+void SetModelAlpha(struct ModelObject *object, s32 alpha) {
+    object->mAlpha = alpha;
 }
 
-void func_020ca7a0(struct ModelObject *a0, s32 a1) {
-    a0->mPolygonId = a1;
+void SetModelPolygonId(struct ModelObject *object, s32 polygonId) {
+    object->mPolygonId = polygonId;
 }
 
-void func_020ca78c(struct ModelObject *a0, s32 a1) {
-    NNS_G3dMdlSetMdlDiffAll(a0->mModel->mUnk_04.mResMdl, a1);
+void SetModelDiffuse(struct ModelObject *object, s32 color) {
+    NNS_G3dMdlSetMdlDiffAll(object->mModel->mUnk_04.mResMdl, color);
 }
 
-void func_020ca778(struct ModelObject *a0, s32 a1) {
-    NNS_G3dMdlSetMdlAmbAll(a0->mModel->mUnk_04.mResMdl, a1);
+void SetModelAmbient(struct ModelObject *object, s32 color) {
+    NNS_G3dMdlSetMdlAmbAll(object->mModel->mUnk_04.mResMdl, color);
 }
 
-void func_020ca764(struct ModelObject *a0, s32 a1) {
-    NNS_G3dMdlSetMdlSpecAll(a0->mModel->mUnk_04.mResMdl, a1);
+void SetModelSpecular(struct ModelObject *object, s32 color) {
+    NNS_G3dMdlSetMdlSpecAll(object->mModel->mUnk_04.mResMdl, color);
 }
 
-void func_020ca750(struct ModelObject *a0, s32 a1) {
-    NNS_G3dMdlSetMdlEmiAll(a0->mModel->mUnk_04.mResMdl, a1);
+void SetModelEmission(struct ModelObject *object, s32 color) {
+    NNS_G3dMdlSetMdlEmiAll(object->mModel->mUnk_04.mResMdl, color);
 }
 
-void func_020ca73c(struct ModelObject *a0, s32 a1) {
-    NNS_G3dMdlSetMdlLightEnableFlagAll(a0->mModel->mUnk_04.mResMdl, a1);
+void SetModelLightFlags(struct ModelObject *object, s32 lightFlags) {
+    NNS_G3dMdlSetMdlLightEnableFlagAll(object->mModel->mUnk_04.mResMdl, lightFlags);
 }
 
-void func_020ca6f4(struct View3d *a0) {
-    func_020ca530(&a0->mNode, 0);
-    a0->mUnk_1c = 0;
-    a0->mUnk_20 = 0;
-    NNS_FndInitList(&a0->mCameraList, 0x1c);
-    NNS_FndInitList(&a0->mLightList, 0x1c);
-    NNS_FndInitList(&a0->mNodeList, 0x1c);
+void InitView3d(struct View3d *view) {
+    InitObjectNode(&view->mNode, 0);
+    view->mUnk_1c = 0;
+    view->mUnk_20 = 0;
+    NNS_FndInitList(&view->mCameraList, 0x1c);
+    NNS_FndInitList(&view->mLightList, 0x1c);
+    NNS_FndInitList(&view->mNodeList, 0x1c);
 }
 
-void func_020ca6c8(void *a0, struct ObjectNode *a1) {
-    struct View3d *v1;
+void AddView3dCamera(void *viewPtr, struct ObjectNode *node) {
+    struct View3d *view;
 
-    v1 = a0;
-    func_020ca4f4(a0, a1);
-    NNS_FndAppendListObject(&v1->mCameraList, a1);
+    view = viewPtr;
+    AddChildNode(viewPtr, node);
+    NNS_FndAppendListObject(&view->mCameraList, node);
 }
 
-void func_020ca69c(void *a0, struct ObjectNode *a1) {
-    struct View3d *v1;
+void AddView3dLight(void *viewPtr, struct ObjectNode *node) {
+    struct View3d *view;
 
-    v1 = a0;
-    func_020ca4f4(a0, a1);
-    NNS_FndAppendListObject(&v1->mLightList, a1);
+    view = viewPtr;
+    AddChildNode(viewPtr, node);
+    NNS_FndAppendListObject(&view->mLightList, node);
 }
 
-void func_020ca670(void *a0, void *a1) {
-    struct View3d *v1;
+void AddView3dNode(void *viewPtr, void *node) {
+    struct View3d *view;
 
-    v1 = a0;
-    func_020ca4f4(a0, a1);
-    NNS_FndAppendListObject(&v1->mNodeList, a1);
+    view = viewPtr;
+    AddChildNode(viewPtr, node);
+    NNS_FndAppendListObject(&view->mNodeList, node);
 }

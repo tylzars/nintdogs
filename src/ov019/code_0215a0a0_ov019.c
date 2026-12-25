@@ -104,7 +104,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     if (!control) {
         return;
     }
-    camera = func_020ca604(data_02159e2c);
+    camera = GetView3dCamera(gCurrentView3d);
     fovSin = 0;
     fovCos = 0x1000;
     if (camera) {

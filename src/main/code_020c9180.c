@@ -169,7 +169,7 @@ struct G3dManager *InitG3dManager(NNSFndHeapHandle heap) {
     gSavedNodeDescFunc = data_0213cc90.mUnk_18;
     data_0213cc90.mUnk_18 = ProcessNodeDescCommand;
     NNS_G3dGeSetBuffer((s32 *) gGeBuffer);
-    gG3dManager->mModelResList = func_020ca484(heap);
+    gG3dManager->mModelResList = CreateModelResList(heap);
     gG3dManager->mPolygonIdRanges = NULL;
     NNS_GfdInitFrmTexVramManager((u16) ((u32) GetTexVramSize() >> 0x11), 1);
     GetTexVramRegions(&gG3dManager->mTexVramRanges);
@@ -227,11 +227,11 @@ s32 TakePolygonId(s32 index) {
 }
 
 void SetColAModel(void *heap, NNSG3dResFileHeader *resource) {
-    gG3dManager->mColAModel = func_020ca3a8(heap, resource);
+    gG3dManager->mColAModel = FindOrAddModelRes(heap, resource);
 }
 
 void SetColBModel(void *heap, NNSG3dResFileHeader *resource) {
-    gG3dManager->mColBModel = func_020ca3a8(heap, resource);
+    gG3dManager->mColBModel = FindOrAddModelRes(heap, resource);
 }
 
 #pragma define_section DTCM ".dtcm" abs32 RWX

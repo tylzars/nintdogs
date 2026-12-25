@@ -296,7 +296,7 @@ void InitJoyTest(void) {
     SetupModelResList();
     InitView3dParams(&viewParams);
     view = CreateView3d(heap, &viewParams);
-    camera = func_020ca604(view);
+    camera = GetView3dCamera(view);
     target = &camera->mTarget;
     camera->mTarget.x = 0;
     target->y = 0x400;
@@ -313,7 +313,7 @@ void InitJoyTest(void) {
 }
 
 void UpdateJoyTestScreen(void) {
-    func_020ca618(gJoyTestView3d->mUnk_00);
+    DrawView3d(gJoyTestView3d->mUnk_00);
     UpdateJoyTestState();
     UpdateJoyTestTransfer();
 }
@@ -328,7 +328,7 @@ s32 RunJoyTest(void) {
     StartFadeToClear(0x1e);
     while (running != 0) {
         PrepareDisplayFrame();
-        func_020ca618(gJoyTestView3d->mUnk_00);
+        DrawView3d(gJoyTestView3d->mUnk_00);
         UpdateJoyTestState();
         UpdateJoyTestTransfer();
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {

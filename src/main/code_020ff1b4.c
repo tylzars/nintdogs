@@ -245,7 +245,7 @@ void RefreshItemCounts(void) {
             break;
     }
     for (index = 0; index < 0xc8; index++) {
-        owned = func_020dcbd0(index);
+        owned = GetItemSlotWrapper(index);
         if (owned->mId != -1) {
             found = FindItemTableEntry(owned->mKind, owned->mId);
             if (found) {

@@ -7,38 +7,38 @@
 
 struct DogObject;
 struct Unk020c7c48W;
-struct Unk02158accB;
+struct DogAnmBuffer;
 struct Unk02159e0c;
 
-struct Unk02158accB {
-    /* 0000 */ s16 mUnk_00;
+struct DogAnmBuffer {
+    /* 0000 */ s16 mBufferCount;
     /* 0002 */ u8 pad_02[0x2];
-    /* 0004 */ struct Unk02158accB *mUnk_04;
+    /* 0004 */ struct DogAnmBuffer *mBuffers;
     /* 0008 */ u8 pad_08[0x4ff8];
-    /* 5000 */ FSFile mUnk_5000;
-    /* 5044 */ u16 mUnk_5044;
-    /* 5046 */ s16 mUnk_5046;
+    /* 5000 */ FSFile mFile;
+    /* 5044 */ u16 mAnmId;
+    /* 5046 */ s16 mUseCount;
 };
 
-struct Unk021304b0 {
-    /* 0 */ char *mUnk_00;
-    /* 4 */ char *mUnk_04;
+struct ItemModelName {
+    /* 0 */ char *mArcName;
+    /* 4 */ char *mModelName;
     /* 8 */ s32 mUnk_08;
 };
 
-extern char *data_0214101c;
-extern char *data_02141080[];
-extern struct Unk02158accB *data_02158acc;
-extern s32 data_02158ad0;
-extern FSFileID data_02158ad4[];
+extern char *gDogArcMountName;
+extern char *gItemArcMountNames[];
+extern struct DogAnmBuffer *gDogAnmBufferPool;
+extern s32 gDogAnmFileIdsReady;
+extern FSFileID gDogAnmFileIds[];
 
-s32 func_020c7e18(struct Unk020c7c48W *a0);
-s32 func_020c7f84(struct Unk020c7c48W *a0);
-s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2);
-s32 func_020c8000(struct Unk020c7c48W *a0);
-void func_020c8050(void *a0, struct DogObject *a1);
-struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3);
-struct Unk02158accB **func_020c81a4(void);
-void func_020c81b8(NNSFndHeapHandle a0, s32 a1);
+s32 FinishDogArcLoad(struct Unk020c7c48W *loader);
+BOOL RequestDogModelRelease(struct Unk020c7c48W *loader);
+s32 LoadDogArcAndWait(struct Unk020c7c48W *loader, s32 breed, s32 variant);
+s32 AllocDogLoaderVram(struct Unk020c7c48W *loader);
+void AddDogLoaderToView(void *loaderPtr, struct DogObject *view);
+struct Unk020c7c48W *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s32 dogIndex);
+struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void);
+void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount);
 void func_020c829c(void);
-void func_020c82a0(void);
+void InitDogAnmFileIds(void);

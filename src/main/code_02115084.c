@@ -29,7 +29,7 @@ void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2) {
 
     a0->mUnk_88 = a1;
     a0->mUnk_8c = a2;
-    func_020ca4b0(&a0->mUnk_00.mNode, func_0211576c);
+    SetNodeUpdateCallback(&a0->mUnk_00.mNode, func_0211576c);
     v1 = GetDogObject(a2);
     func_020276a4(v1, 0);
     v2 = a0->mUnk_88 - 0x23;
@@ -70,7 +70,7 @@ void func_02115b04(struct Unk021153a0 *a0) {
 
 static inline void func_0211576c_inline3(struct Unk021153a0 *a0, struct ColorBytes *a1) {
     if (a0 != 0) {
-        func_020ca750(&a0->mUnk_00, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
+        SetModelEmission(&a0->mUnk_00, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
     }
 }
 

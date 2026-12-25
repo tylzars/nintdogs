@@ -1696,7 +1696,7 @@ struct Unk0207e0d0;
 struct Unk02087f84;
 struct Unk020c7c48;
 struct Unk020c7c48W;
-struct Unk02158accB;
+struct DogAnmBuffer;
 struct ObjectNode;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
@@ -1725,7 +1725,7 @@ struct Unk02087f84 {
 struct Unk020c7c48 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ s16 mUnk_02;
-    /* 4 */ struct Unk02158accB *mUnk_04[2];
+    /* 4 */ struct DogAnmBuffer *mUnk_04[2];
 };
 
 struct Unk020c7c48W {

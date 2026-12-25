@@ -145,7 +145,7 @@ void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
     }
     RequestDogEvent(dog, 0x23);
     SetDogEventItemKind(dog, item->mStatus.mKind);
-    func_020dc1f4(item->mStatus.mKind);
+    RemoveFieldItem(item->mStatus.mKind);
     RequestItemHide(item);
 }
 

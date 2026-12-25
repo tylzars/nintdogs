@@ -936,7 +936,7 @@ struct DogManager *CreateDogManager(NNSFndHeapHandle heap) {
                     GetDogTrickPattern(gDogManager->mTrickPatterns[i].mUnk_00[trick], i, trick);
                 }
             }
-            gDogManager->mDogLoaders[i] = func_020c8068(loaderHeap, NULL, 0x9ec, i);
+            gDogManager->mDogLoaders[i] = CreateDogLoader(loaderHeap, NULL, 0x9ec, i);
             gDogManager->mDogLoaders[i]->mUnk_74 = (s32(*)()) InitOrReleaseDog;
         }
     }
@@ -960,9 +960,9 @@ void AddDogModelRes(void *heap) {
         }
     }
     manager = gDogManager;
-    manager->mUnk_7408 = func_020ca3a8(heap, manager->mUnk_7404);
+    manager->mUnk_7408 = FindOrAddModelRes(heap, manager->mUnk_7404);
     manager2 = gDogManager;
-    manager2->mUnk_741c = func_020ca3a8(heap, manager2->mUnk_7418);
+    manager2->mUnk_741c = FindOrAddModelRes(heap, manager2->mUnk_7418);
 }
 
 void AllocDogVram(void) {
@@ -972,7 +972,7 @@ void AllocDogVram(void) {
     for (i = 0; i < 3; i++) {
         loader = gDogManager->mDogLoaders[i];
         if (loader) {
-            func_020c8000(loader);
+            AllocDogLoaderVram(loader);
         }
     }
 }
@@ -987,13 +987,13 @@ void LoadDogModels(struct DogObject *node) {
     for (i = 0; i < 3; i++) {
         loader = gDogManager->mDogLoaders[i];
         if (loader) {
-            func_020c8050(loader, node);
+            AddDogLoaderToView(loader, node);
         }
     }
     for (j = 0; j < 3; j = (s16) (j + 1)) {
         saveData = gDogManager->mHasSaveData[j] != 0 ? &gDogManager->mDogSaveData[j] : NULL;
         if (saveData && (dogLoader = gDogManager->mDogLoaders[j]) != NULL) {
-            func_020c7fa4(dogLoader, saveData->mBreed, saveData->mVariant);
+            LoadDogArcAndWait(dogLoader, saveData->mBreed, saveData->mVariant);
         }
     }
 }
@@ -1520,14 +1520,14 @@ void CreateFieldControlAndWanderPoint(NNSFndHeapHandle heap, struct GroupNode *n
 
     control = CreateFieldControl(heap, 0);
     gDogFieldControl = control;
-    func_020ca4f4(node, &control->mUnk_00);
+    AddChildNode(node, &control->mUnk_00);
     mode = gFieldSetup->mUnk_00;
     if (mode != 0 && mode != 0x11 && mode != 8 && mode != 0x10) {
         return;
     }
     manager = gDogManager;
     manager->mWanderPoint = CreateWanderPoint(heap, node);
-    func_020ca4f4(node, &gDogManager->mWanderPoint->mUnk_00);
+    AddChildNode(node, &gDogManager->mWanderPoint->mUnk_00);
 }
 
 void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node) {
@@ -1536,24 +1536,24 @@ void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node) {
     s16 i;
     struct DogManager *manager;
 
-    collisionNode = func_020ca574(heap);
-    func_020ca4b0(collisionNode, UpdateDogCollisions);
-    func_020ca4f4(node, collisionNode);
+    collisionNode = CreateObjectNode(heap);
+    SetNodeUpdateCallback(collisionNode, UpdateDogCollisions);
+    AddChildNode(node, collisionNode);
     for (i = 0; i < 3; i++) {
-        shadow = func_020caa6c(heap, 0x8c, gDogManager->mUnk_7408);
+        shadow = CreateModelObject(heap, 0x8c, gDogManager->mUnk_7408);
         shadow->mUnk_00.mModelFlags |= 8;
         shadow->mUnk_00.mMatId = 0;
         shadow->mUnk_00.mShpId = 0;
-        func_020ca4b0(&shadow->mUnk_00.mNode, UpdateDogShadow);
-        func_020ca7ac(&shadow->mUnk_00, 8);
-        func_020ca7a0(&shadow->mUnk_00, TakePolygonId(0));
+        SetNodeUpdateCallback(&shadow->mUnk_00.mNode, UpdateDogShadow);
+        SetModelAlpha(&shadow->mUnk_00, 8);
+        SetModelPolygonId(&shadow->mUnk_00, TakePolygonId(0));
         shadow->mUnk_88 = i;
         gDogManager->mUnk_740c[i] = shadow;
-        func_020ca4f4(node, &gDogManager->mUnk_740c[i]->mUnk_00.mNode);
+        AddChildNode(node, &gDogManager->mUnk_740c[i]->mUnk_00.mNode);
     }
     manager = gDogManager;
     manager->mUnk_7420 = CreateDogTanObject(heap);
-    func_020ca4f4(node, &gDogManager->mUnk_7420->mUnk_00.mNode);
+    AddChildNode(node, &gDogManager->mUnk_7420->mUnk_00.mNode);
 }
 
 void WriteBackDog(s32 dogIndex) {
@@ -1613,7 +1613,7 @@ struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap) {
     MtxFx43 rotY;
     MtxFx43 rotZ;
 
-    tan = func_020caa6c(heap, 0x11c, gDogManager->mUnk_741c);
+    tan = CreateModelObject(heap, 0x11c, gDogManager->mUnk_741c);
     tanAlias = tan;
     tan->mUnk_88 = -1;
     tan->mUnk_8a = 0;
@@ -1630,13 +1630,13 @@ struct Unk0203e1d4 *CreateDogTanObject(NNSFndHeapHandle heap) {
             ConcatMtx43(&rotZ, &tan->mUnk_8c[i], &tanAlias->mUnk_8c[i]);
         }
     }
-    func_020ca78c(&tan->mUnk_00, 0x5294);
-    func_020ca778(&tan->mUnk_00, 0);
-    func_020ca764(&tan->mUnk_00, 0);
-    func_020ca750(&tan->mUnk_00, 0x4210);
-    func_020ca73c(&tan->mUnk_00, 3);
-    func_020ca9b8(&tan->mUnk_00, heap, 1);
-    func_020ca4b0(&tan->mUnk_00.mNode, UpdateDogTan);
+    SetModelDiffuse(&tan->mUnk_00, 0x5294);
+    SetModelAmbient(&tan->mUnk_00, 0);
+    SetModelSpecular(&tan->mUnk_00, 0);
+    SetModelEmission(&tan->mUnk_00, 0x4210);
+    SetModelLightFlags(&tan->mUnk_00, 3);
+    CreateModelNsbcaAnims(&tan->mUnk_00, heap, 1);
+    SetNodeUpdateCallback(&tan->mUnk_00.mNode, UpdateDogTan);
     return tan;
 }
 
@@ -2219,57 +2219,57 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
     if (isRelease == 0) {
         dog = loader->mUnk_94;
         dog->mSaveData = GetDogSaveData_inline(loader->mUnk_78);
-        func_020ca4b0(&dog->mModelObject.mNode, UpdateDog);
-        func_020ca7d8(&dog->mModelObject, 2, PoseDogLeftFrontLegBaseJoint);
-        func_020ca7d8(&dog->mModelObject, 3, PoseDogLeftFrontLegUpperJoint);
-        func_020ca7d8(&dog->mModelObject, 4, PoseDogLeftFrontLegLowerJoint);
-        func_020ca7d8(&dog->mModelObject, 5, StoreDogLeftHandPos);
-        func_020ca7d8(&dog->mModelObject, 6, PoseDogRightFrontLegBaseJoint);
-        func_020ca7d8(&dog->mModelObject, 7, PoseDogRightFrontLegUpperJoint);
-        func_020ca7d8(&dog->mModelObject, 8, PoseDogRightFrontLegLowerJoint);
-        func_020ca7d8(&dog->mModelObject, 9, StoreDogRightHandPos);
-        func_020ca7d8(&dog->mModelObject, 0xa, PoseDogChestJoint);
-        func_020ca7d8(&dog->mModelObject, 0xb, PoseDogNeckJoint);
-        func_020ca7d8(&dog->mModelObject, 0xc, PoseDogHeadJoint);
+        SetNodeUpdateCallback(&dog->mModelObject.mNode, UpdateDog);
+        SetModelNodeCallback(&dog->mModelObject, 2, PoseDogLeftFrontLegBaseJoint);
+        SetModelNodeCallback(&dog->mModelObject, 3, PoseDogLeftFrontLegUpperJoint);
+        SetModelNodeCallback(&dog->mModelObject, 4, PoseDogLeftFrontLegLowerJoint);
+        SetModelNodeCallback(&dog->mModelObject, 5, StoreDogLeftHandPos);
+        SetModelNodeCallback(&dog->mModelObject, 6, PoseDogRightFrontLegBaseJoint);
+        SetModelNodeCallback(&dog->mModelObject, 7, PoseDogRightFrontLegUpperJoint);
+        SetModelNodeCallback(&dog->mModelObject, 8, PoseDogRightFrontLegLowerJoint);
+        SetModelNodeCallback(&dog->mModelObject, 9, StoreDogRightHandPos);
+        SetModelNodeCallback(&dog->mModelObject, 0xa, PoseDogChestJoint);
+        SetModelNodeCallback(&dog->mModelObject, 0xb, PoseDogNeckJoint);
+        SetModelNodeCallback(&dog->mModelObject, 0xc, PoseDogHeadJoint);
         switch (data_0213aa1c[dog->mSaveData->mBreed].mUnk_11) {
             case 0:
-                func_020ca7d8(&dog->mModelObject, 0xd, PoseDogLeftEarJoint);
-                func_020ca7d8(&dog->mModelObject, 0xe, PoseDogLeftEarEndJoint);
-                func_020ca7d8(&dog->mModelObject, 0xf, PoseDogRightEarJoint);
-                func_020ca7d8(&dog->mModelObject, 0x10, PoseDogRightEarEndJoint);
+                SetModelNodeCallback(&dog->mModelObject, 0xd, PoseDogLeftEarJoint);
+                SetModelNodeCallback(&dog->mModelObject, 0xe, PoseDogLeftEarEndJoint);
+                SetModelNodeCallback(&dog->mModelObject, 0xf, PoseDogRightEarJoint);
+                SetModelNodeCallback(&dog->mModelObject, 0x10, PoseDogRightEarEndJoint);
                 break;
             case 1:
             case 2:
             case 3:
-                func_020ca7d8(&dog->mModelObject, 0xd, PoseDogLeftEarJoint);
-                func_020ca7d8(&dog->mModelObject, 0xf, PoseDogRightEarJoint);
+                SetModelNodeCallback(&dog->mModelObject, 0xd, PoseDogLeftEarJoint);
+                SetModelNodeCallback(&dog->mModelObject, 0xf, PoseDogRightEarJoint);
                 break;
         }
-        func_020ca7d8(&dog->mModelObject, 0x11, StoreDogMouthJointMtx);
-        func_020ca7d8(&dog->mModelObject, 0x12, PoseDogWaistJoint);
-        func_020ca7d8(&dog->mModelObject, 0x16, StoreDogLeftFootPos);
-        func_020ca7d8(&dog->mModelObject, 0x1a, StoreDogRightFootPos);
+        SetModelNodeCallback(&dog->mModelObject, 0x11, StoreDogMouthJointMtx);
+        SetModelNodeCallback(&dog->mModelObject, 0x12, PoseDogWaistJoint);
+        SetModelNodeCallback(&dog->mModelObject, 0x16, StoreDogLeftFootPos);
+        SetModelNodeCallback(&dog->mModelObject, 0x1a, StoreDogRightFootPos);
         switch (data_0213aa1c[dog->mSaveData->mBreed].mUnk_13) {
             case 0:
-                func_020ca7d8(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
+                SetModelNodeCallback(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
                 break;
             case 1:
-                func_020ca7d8(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
-                func_020ca7d8(&dog->mModelObject, 0x1c, PoseDogTail2Joint);
+                SetModelNodeCallback(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
+                SetModelNodeCallback(&dog->mModelObject, 0x1c, PoseDogTail2Joint);
                 break;
             case 2:
-                func_020ca7d8(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
-                func_020ca7d8(&dog->mModelObject, 0x1c, PoseDogTail2Joint);
-                func_020ca7d8(&dog->mModelObject, 0x1d, func_01ff8a30);
+                SetModelNodeCallback(&dog->mModelObject, 0x1b, PoseDogTail1Joint);
+                SetModelNodeCallback(&dog->mModelObject, 0x1c, PoseDogTail2Joint);
+                SetModelNodeCallback(&dog->mModelObject, 0x1d, func_01ff8a30);
                 break;
         }
         dog->mModelObject.mModelFlags |= 4;
         dog->mModelObject.mModelFlags |= 0x10;
-        func_020ca78c(&dog->mModelObject, 0x5294);
-        func_020ca778(&dog->mModelObject, 0);
-        func_020ca764(&dog->mModelObject, 0);
-        func_020ca750(&dog->mModelObject, 0x4210);
-        func_020ca73c(&dog->mModelObject, 3);
+        SetModelDiffuse(&dog->mModelObject, 0x5294);
+        SetModelAmbient(&dog->mModelObject, 0);
+        SetModelSpecular(&dog->mModelObject, 0);
+        SetModelEmission(&dog->mModelObject, 0x4210);
+        SetModelLightFlags(&dog->mModelObject, 3);
         scale = dog->mSaveData->mScale;
         dog->mModelObject.mScale.x = scale;
         dog->mModelObject.mScale.y = scale;
@@ -2783,8 +2783,8 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         dog->mStateConditionKind = dog->mConditionKind;
         dog->mLookBlend = data_0213a47c[dog->mLookMode].mUnk_00;
         dog->mTwistBlend = data_0213a47c[dog->mLookMode].mUnk_08;
-        func_020ca9b8(&dog->mModelObject, loader->mUnk_6c, 5);
-        func_020caa40(&dog->mModelObject, loader->mUnk_6c);
+        CreateModelNsbcaAnims(&dog->mModelObject, loader->mUnk_6c, 5);
+        EnableModelJointBlend(&dog->mModelObject, loader->mUnk_6c);
         dog->mAnimResources[0] = GetNextDogAnm(loader, 0);
         jointAnim = dog->mModelObject.mNsbcaAnims;
         SetNsbcaAnim(jointAnim, dog->mAnimResources[0]);
@@ -2794,13 +2794,13 @@ void InitOrReleaseDog(struct Unk020c7c48W *loader, s32 isRelease) {
         for (i = 1; i < 5; i++) {
             struct NsbcaAnim *anim = &dog->mModelObject.mNsbcaAnims[i];
 
-            func_020ca7f0(&dog->mModelObject, i, data_02139ab4[i]);
+            SetModelNodeAnim(&dog->mModelObject, i, data_02139ab4[i]);
             SetNsbcaAnim(anim, dog->mAnimResources[0]);
             anim->mUnk_14.mFrameIndex = 0;
             anim->mUnk_14.mUnk_08 = 0x1000;
             anim->mUnk_14.mUnk_00 = 0;
         }
-        func_020ca970(&dog->mModelObject, loader->mUnk_6c, 1);
+        CreateModelNsbtpAnims(&dog->mModelObject, loader->mUnk_6c, 1);
         matAnim = dog->mModelObject.mNsbtpAnims;
         SetMatAnim(matAnim, FindDogKeepEntry(data_02139ce4[0]));
         matAnim->mUnk_00 = 2;
@@ -17524,10 +17524,10 @@ void UpdateDog(void *object) {
     dog->mCollisionPos.z = (dog->mNeckPos.z + dog->mPos.z) >> 1;
     UpdateDogEmitters(object);
     prevSwayKind = (dog->mSaveData->mStats[7] >> 9) + 0xb;
-    func_020ca78c(object, (u16) (prevSwayKind | prevSwayKind << 5 | prevSwayKind << 10));
+    SetModelDiffuse(object, (u16) (prevSwayKind | prevSwayKind << 5 | prevSwayKind << 10));
     if (object) {
-        func_020ca750(object,
-                      (u16) (gEmissionColor.mUnk_00 | gEmissionColor.mUnk_01 << 5 | gEmissionColor.mUnk_02 << 10));
+        SetModelEmission(object,
+                         (u16) (gEmissionColor.mUnk_00 | gEmissionColor.mUnk_01 << 5 | gEmissionColor.mUnk_02 << 10));
     }
     ComputeViewPos(GetFieldCamera(), &dog->mPos, &dog->mSoundPos);
     {

@@ -123,7 +123,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     return;
                 case 4:
                     SetMoney(scene->mMoney - scene->mQuantity * price);
-                    data_02159e74->mUnk_04->mUnk_0a = *dogIndex;
+                    data_02159e74->mUnk_04->mChosenDogIndex = *dogIndex;
                     return;
                 case 3:
                     SetMoney(scene->mMoney - scene->mQuantity * price);

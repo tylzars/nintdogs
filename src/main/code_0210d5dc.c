@@ -196,7 +196,7 @@ void BurstBalloon(struct ItemObject *item) {
     CreateEmitterAtOrigin(work->mUnk_18, 3, PlaceBalloonBurstEmitter);
     CreateEmitterAtOrigin(work->mUnk_18, 4, PlaceBalloonBurstEmitter);
     RequestItemRemoval(item);
-    func_020dc1f4(item->mStatus.mKind);
+    RemoveFieldItem(item->mStatus.mKind);
 }
 
 // Pushes the balloon away from items it overlaps

@@ -142,7 +142,7 @@ void InitDcPointPanel(struct DcPointPanel *dcPoint) {
 
     dcPoint->mUnk_00 = 0;
     dcPoint->mDistance = GetDiscThrowDistance() >> 0xc;
-    roundedFrames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    roundedFrames = data_02159e74->mUnk_04->mTimer + 0x3b;
     dcPoint->mSeconds = roundedFrames / 0x3c;
     dcPoint->mTotalPoints = data_02159e94->mUnk_56;
     LoadDcPointDisplay(0, dcPoint);
@@ -157,7 +157,7 @@ void AdvanceDcPointPanelMain(struct DcPointPanel *dcPoint) {
     s32 roundedFrames;
 
     dcPoint->mDistance = GetDiscThrowDistance() >> 0xc;
-    roundedFrames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    roundedFrames = data_02159e74->mUnk_04->mTimer + 0x3b;
     dcPoint->mSeconds = roundedFrames / 0x3c;
     dcPoint->mTotalPoints = data_02159e94->mUnk_56;
     UpdateDcPointDisplay(dcPoint);

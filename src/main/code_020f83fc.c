@@ -423,7 +423,7 @@ s32 GetScriptLine(void) {
 }
 
 void SetScriptLineByTimeLeft(s32 a0) {
-    if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
+    if ((u16) data_02159e74->mUnk_04->mTimer != 0) {
         gConsole->mScriptData.mNextLineId = 0xa;
         return;
     }

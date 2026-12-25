@@ -79,14 +79,14 @@ void CreateBubbleItems(struct Unk02159e0c *list) {
         item->mStatus.mUnk_10 = 0;
         InitBubbleItem(item, list->mUnk_28);
         if (i == 0) {
-            func_020ca7a0(&item->mModelObject, 0xa);
+            SetModelPolygonId(&item->mModelObject, 0xa);
             item->mShadow = NULL;
             item->mStatus.mReactionOverride = 0;
         } else {
             shadow = (&list->mUnk_1a8[count] - 1)[(u32) i].mUnk_08;
             SetItemShadow(item, shadow);
             NNS_G3dMdlSetMdlAlpha(shadow->mModelObject.mModel->mUnk_04.mResMdl, 0, 8);
-            func_020ca7ac(&shadow->mModelObject, 8);
+            SetModelAlpha(&shadow->mModelObject, 8);
         }
         AddItemToManager(item);
     }
@@ -97,12 +97,12 @@ void LoadBubbleModels(struct Unk02159e0c *list) {
     s32 bubbleCount;
 
     count = GetItemObjectCount(0x45);
-    func_020c85b4(list);
-    func_020c83b8(list, 0x1d, 1, 0x218);
+    ResetModelRequests(list);
+    AddItemModelRequest(list, 0x1d, 1, 0x218);
     bubbleCount = count - 1;
-    func_020c83b8(list, 0x1e, (s16) bubbleCount, 0x218);
-    func_020c83b8(list, 0x5e, (s16) (s32) bubbleCount, 0x88);
-    func_020c83a0(list);
+    AddItemModelRequest(list, 0x1e, (s16) bubbleCount, 0x218);
+    AddItemModelRequest(list, 0x5e, (s16) (s32) bubbleCount, 0x88);
+    StartModelLoad(list);
 }
 
 void RegisterBubbleItemCallbacks(void) {

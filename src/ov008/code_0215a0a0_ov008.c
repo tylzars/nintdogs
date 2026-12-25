@@ -57,7 +57,7 @@ struct OrbitCamera *CreateWinkViewerCamera(s32 *heap) {
     camera->mCamera.mTarget.x = 0;
     camera->mCamera.mTarget.y = 0x2000;
     camera->mCamera.mTarget.z = 0;
-    func_020ca4b0(&camera->mCamera.mNode, UpdateWinkViewerCamera);
+    SetNodeUpdateCallback(&camera->mCamera.mNode, UpdateWinkViewerCamera);
     camera->mDistance = 0x6000;
     return camera;
 }
@@ -103,7 +103,7 @@ void UpdateWinkViewerModel(struct Unkov008_0215a444 *model) {
                 anm = gWinkViewer->mWalkAnm;
                 break;
         }
-        func_020ca7c8(&model->mUnk_00, anm);
+        SetModelNsbcaAnim(&model->mUnk_00, anm);
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
         model->mUnk_00.mPos.x -= 0x200;
@@ -160,8 +160,8 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
     struct View3dParams view3dParams;
 
     InitG3dManager(heap);
-    emptyRes = func_020ca3a8(heap, NULL);
-    fieldRes = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    emptyRes = FindOrAddModelRes(heap, NULL);
+    fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     LoadDogKeepArchive(heap);
     gWinkViewer->mWaitAnm = LoadDogAnm(heap, 0);
     gWinkViewer->mWalkAnm = LoadDogAnm(heap, 4);
@@ -170,18 +170,18 @@ struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap) {
     InitView3dParams(&view3dParams);
     view3dParams.mCameraCallback = (struct ObjectNode * (*) ()) CreateWinkViewerCamera;
     view = CreateView3d(heap, &view3dParams);
-    rootNode = func_020ca5d4(view, 0);
-    func_020ca4f4(rootNode, func_020caa6c(heap, 0x88, fieldRes));
-    model = func_020caa6c(heap, 0x8c, emptyRes);
+    rootNode = GetView3dNode(view, 0);
+    AddChildNode(rootNode, CreateModelObject(heap, 0x88, fieldRes));
+    model = CreateModelObject(heap, 0x8c, emptyRes);
     model->mUnk_88 = 0;
     gWinkViewer->mModel = model;
-    func_020ca4f4(rootNode, &model->mUnk_00.mNode);
-    func_020ca750(&model->mUnk_00, 0x2108);
-    func_020ca9b8(&model->mUnk_00, heap, 1);
-    func_020ca970(&model->mUnk_00, heap, 1);
-    func_020ca7b8(&model->mUnk_00, FindDogKeepEntry(gWinkNsbtpName));
+    AddChildNode(rootNode, &model->mUnk_00.mNode);
+    SetModelEmission(&model->mUnk_00, 0x2108);
+    CreateModelNsbcaAnims(&model->mUnk_00, heap, 1);
+    CreateModelNsbtpAnims(&model->mUnk_00, heap, 1);
+    SetModelNsbtpAnim(&model->mUnk_00, FindDogKeepEntry(gWinkNsbtpName));
     model->mUnk_00.mNsbtpAnims->mUnk_00 = 0;
-    func_020ca4b0(&model->mUnk_00.mNode, UpdateWinkViewerModel);
+    SetNodeUpdateCallback(&model->mUnk_00.mNode, UpdateWinkViewerModel);
     return view;
 }
 
@@ -225,7 +225,7 @@ void InitWinkViewer(void) {
 }
 
 void UpdateWinkViewerWhileFading(void) {
-    func_020ca618(gWinkViewer->mView3d);
+    DrawView3d(gWinkViewer->mView3d);
 }
 
 void NopDrawWinkViewerWhileFading(void) {}
@@ -239,7 +239,7 @@ s32 RunWinkViewer(void) {
     StartFadeToClear(0x1e);
     while (isRunning != 0) {
         PrepareDisplayFrame();
-        func_020ca618(gWinkViewer->mView3d);
+        DrawView3d(gWinkViewer->mView3d);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             isRunning = 0;
         }

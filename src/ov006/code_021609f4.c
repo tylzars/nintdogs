@@ -59,26 +59,26 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct Unko
         return;
     }
     snprintf(path, 0x40, "%s:Ag_Hurdle_b.nsbmd", gAgilityHurdleBPrefix);
-    hurdleRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
+    hurdleRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
     snprintf(path, 0x40, "%s:Ag_Bar_a.nsbmd", gAgilityHurdleBPrefix);
-    barRes = func_020ca3a8(heap, ArchiveFileGetAddress(path));
+    barRes = FindOrAddModelRes(heap, ArchiveFileGetAddress(path));
     hurdle->mAngle = placement->mUnk_04;
-    hurdle->mHurdle = func_020caa6c(heap, 0x88, hurdleRes);
-    func_020ca750(hurdle->mHurdle, 0x39ce);
-    func_020ca78c(hurdle->mHurdle, 0x7fff);
-    func_020ca73c(hurdle->mHurdle, 3);
+    hurdle->mHurdle = CreateModelObject(heap, 0x88, hurdleRes);
+    SetModelEmission(hurdle->mHurdle, 0x39ce);
+    SetModelDiffuse(hurdle->mHurdle, 0x7fff);
+    SetModelLightFlags(hurdle->mHurdle, 3);
     hurdle->mHurdle->mPos = placement->mUnk_08;
     scale = &placement->mUnk_14;
     hurdle->mHurdle->mScale = *scale;
     sinIndex = placement->mUnk_04 >> 4 << 1;
     MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
-    func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
+    AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
     for (barIndex = 0; barIndex < 2; barIndex++) {
-        hurdle->mBars[barIndex] = func_020caa6c(heap, 0x88, barRes);
-        func_020ca750(hurdle->mBars[barIndex], 0x39ce);
-        func_020ca78c(hurdle->mBars[barIndex], 0x7fff);
-        func_020ca73c(hurdle->mBars[barIndex], 3);
-        func_020ca4f4(&data_ov006_02164260->mRootNode, &hurdle->mBars[barIndex]->mNode);
+        hurdle->mBars[barIndex] = CreateModelObject(heap, 0x88, barRes);
+        SetModelEmission(hurdle->mBars[barIndex], 0x39ce);
+        SetModelDiffuse(hurdle->mBars[barIndex], 0x7fff);
+        SetModelLightFlags(hurdle->mBars[barIndex], 3);
+        AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mBars[barIndex]->mNode);
         hurdle->mBars[barIndex]->mScale = placement->mUnk_14;
         hurdle->mBars[barIndex]->mModelMtx = hurdle->mHurdle->mModelMtx;
         ResetAgilityHurdleBBar(obstacle, barIndex);

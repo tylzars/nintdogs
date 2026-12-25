@@ -4,23 +4,23 @@
 #include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk020dc008;
-struct Unk020dc008 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ void (*mUnk_10)();
-    /* 14 */ void (*mUnk_14)();
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ void *mUnk_1c;
+struct FieldModeWork;
+struct FieldModeWork {
+    /* 00 */ s16 mKind;
+    /* 02 */ s16 mTimer;
+    /* 04 */ u16 mState;
+    /* 06 */ s16 mStateFrames;
+    /* 08 */ s16 mStartTimer;
+    /* 0a */ s16 mChosenDogIndex;
+    /* 0c */ s32 mDone;
+    /* 10 */ void (*mUpdate)();
+    /* 14 */ void (*mCallback)();
+    /* 18 */ s32 mNextActivity;
+    /* 1c */ void *mArgs;
     /* 20 */ s16 mUnk_20;
 };
 
-extern struct Unk020dc008 *data_02159e8c;
+extern struct FieldModeWork *gFieldModeWork;
 
 void CreateFieldDisplay(void *heap);
 void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *args);
@@ -29,7 +29,7 @@ void RunFieldModeWorkCallback(void);
 void UpdateFieldItemLoad(struct Unk0203b934_108 *control);
 void CreateFieldItems(struct Unk0203b934_108 *control);
 void RequestFieldItemCreate(struct Unk0203b934_108 *control);
-void func_020dc1f4(s32 itemId);
+void RemoveFieldItem(s32 itemId);
 struct Unk0203b934_108 *RemoveFrontDog(struct Unk0203b934_108 *control, s32 dog);
 void AddFrontDog(struct Unk0203b934_108 *control, s32 dog);
 void GetFrontPos(struct Unk0203b934_108 *control, Vec3 *pos);
@@ -41,6 +41,6 @@ void GetTouchPointOnPlane(struct Unk0203b934_108 *control, void *out, void *plan
 void GetTouchPointAtHeight(struct Unk0203b934_108 *control, void *out, void *planePoint);
 void GetTouchPointFacingCamera(struct Unk0203b934_108 *control, void *out, void *planePoint);
 BOOL GetTouchTargetPos(struct Unk0203b934_108 *control, Vec3 *out);
-void func_020dc5cc(s32 number);
+void RequestPlaceItemLoad(s32 number);
 s32 GetFieldItemState(void);
 void ScoreDiscCatch(s32 catchKind);

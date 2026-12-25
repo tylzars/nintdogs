@@ -36,161 +36,163 @@
 #include "texture_pattern_anim_lookup.h"
 #include "code_020742bc.h"
 
-u8 data_02142c00[8] = "Unknown";
+u8 gAddedModelResDefaultName[8] = "Unknown";
 s32 data_02159e24;
-struct View3d *data_02159e2c;
+struct View3d *gCurrentView3d;
 struct G3dManager *gG3dManager;
 
-static inline s32 func_020ca618_inline(const struct View3d *a0) {
-    return a0->mUnk_1c;
+static inline s32 GetDrawCount(const struct View3d *view) {
+    return view->mUnk_1c;
 }
 
-void func_020ca618(struct View3d *a0) {
-    data_02159e2c = a0;
+// Runs the update and draw callbacks of the view's nodes and flushes the geometry commands
+void DrawView3d(struct View3d *view) {
+    gCurrentView3d = view;
     data_02159e24 = 0;
-    a0->mUnk_20 = 0;
-    RunChildNodeCallbacks(&a0->mNode);
+    view->mUnk_20 = 0;
+    RunChildNodeCallbacks(&view->mNode);
     NNS_G3dGeFlushBuffer();
     data_02159e24 = 0;
-    a0->mUnk_1c = func_020ca618_inline(a0) + 1;
-    data_02159e2c = 0;
+    view->mUnk_1c = GetDrawCount(view) + 1;
+    gCurrentView3d = NULL;
 }
 
-struct Camera *func_020ca604(void *a0) {
-    struct View3d *v1;
+struct Camera *GetView3dCamera(void *viewPtr) {
+    struct View3d *view;
 
-    v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mCameraList, 0);
+    view = viewPtr;
+    return NNS_FndGetNthListObject(&view->mCameraList, 0);
 }
 
-void *func_020ca5ec(void *a0, s32 a1) {
-    struct View3d *v1;
+void *GetView3dLight(void *viewPtr, s32 index) {
+    struct View3d *view;
 
-    v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mLightList, a1);
+    view = viewPtr;
+    return NNS_FndGetNthListObject(&view->mLightList, index);
 }
 
-void *func_020ca5d4(void *a0, s32 a1) {
-    struct View3d *v1;
+void *GetView3dNode(void *viewPtr, s32 index) {
+    struct View3d *view;
 
-    v1 = a0;
-    return NNS_FndGetNthListObject(&v1->mNodeList, a1);
+    view = viewPtr;
+    return NNS_FndGetNthListObject(&view->mNodeList, index);
 }
 
-struct ObjectNode *func_020ca574(NNSFndHeapHandle a0) {
-    struct ObjectNode *v1;
+struct ObjectNode *CreateObjectNode(NNSFndHeapHandle heap) {
+    struct ObjectNode *node;
 
-    v1 = HeapAlloc(a0, 0x1c);
-    v1->mUnk_00 = 0xff;
-    v1->mListFlags = 0;
-    v1->mUnk_02 = 0;
-    v1->mUnk_03 = 0;
-    v1->mUnk_04 = 0;
-    v1->mPrev = v1;
-    v1->mNext = v1;
-    v1->mFirstChild = 0;
-    v1->mUpdateCallback = 0;
-    v1->mDrawCallback = RunChildNodeCallbacks;
-    return v1;
+    node = HeapAlloc(heap, 0x1c);
+    node->mUnk_00 = 0xff;
+    node->mListFlags = 0;
+    node->mUnk_02 = 0;
+    node->mUnk_03 = 0;
+    node->mUnk_04 = 0;
+    node->mPrev = node;
+    node->mNext = node;
+    node->mFirstChild = NULL;
+    node->mUpdateCallback = NULL;
+    node->mDrawCallback = RunChildNodeCallbacks;
+    return node;
 }
 
-void func_020ca530(struct ObjectNode *a0, s32 a1) {
-    a0->mUnk_00 = a1;
-    a0->mListFlags = 0;
-    a0->mUnk_02 = 0;
-    a0->mUnk_03 = 0;
-    a0->mUnk_04 = 0;
-    a0->mPrev = a0;
-    a0->mNext = a0;
-    a0->mFirstChild = 0;
-    a0->mUpdateCallback = 0;
-    a0->mDrawCallback = RunChildNodeCallbacks;
+void InitObjectNode(struct ObjectNode *node, s32 kind) {
+    node->mUnk_00 = kind;
+    node->mListFlags = 0;
+    node->mUnk_02 = 0;
+    node->mUnk_03 = 0;
+    node->mUnk_04 = 0;
+    node->mPrev = node;
+    node->mNext = node;
+    node->mFirstChild = NULL;
+    node->mUpdateCallback = NULL;
+    node->mDrawCallback = RunChildNodeCallbacks;
 }
 
-void func_020ca4f4(struct GroupNode *a0, struct ObjectNode *a1) {
-    struct ObjectNode *v1;
-    struct ObjectNode *v2;
+void AddChildNode(struct GroupNode *parent, struct ObjectNode *child) {
+    struct ObjectNode *first;
+    struct ObjectNode *last;
 
-    if (!a0) {
+    if (!parent) {
         return;
     }
-    if (!a1) {
+    if (!child) {
         return;
     }
-    v1 = a0->mNode.mFirstChild;
-    if (!v1) {
-        a0->mNode.mFirstChild = a1;
-        a1->mPrev = a1;
-        a1->mNext = a1;
+    first = parent->mNode.mFirstChild;
+    if (!first) {
+        parent->mNode.mFirstChild = child;
+        child->mPrev = child;
+        child->mNext = child;
     } else {
-        v2 = v1->mPrev;
-        a1->mPrev = v2;
-        a1->mNext = v1;
-        v1->mPrev = a1;
-        v2->mNext = a1;
+        last = first->mPrev;
+        child->mPrev = last;
+        child->mNext = first;
+        first->mPrev = child;
+        last->mNext = child;
     }
 }
 
-void func_020ca4b8(struct GroupNode *a0, struct ObjectNode *a1) {
-    struct ObjectNode *v1;
+void RemoveChildNode(struct GroupNode *parent, struct ObjectNode *child) {
+    struct ObjectNode *next;
 
-    a1->mPrev->mNext = a1->mNext;
-    a1->mNext->mPrev = a1->mPrev;
-    if (a1 != a0->mNode.mFirstChild) {
+    child->mPrev->mNext = child->mNext;
+    child->mNext->mPrev = child->mPrev;
+    if (child != parent->mNode.mFirstChild) {
         return;
     }
-    v1 = a1->mNext;
-    if (v1 == a1) {
-        a0->mNode.mFirstChild = 0;
+    next = child->mNext;
+    if (next == child) {
+        parent->mNode.mFirstChild = NULL;
     } else {
-        a0->mNode.mFirstChild = v1;
+        parent->mNode.mFirstChild = next;
     }
 }
 
-struct ObjectNode *func_020ca4b0(struct ObjectNode *a0, void (*a1)()) {
-    a0->mUpdateCallback = a1;
-    return a0;
+struct ObjectNode *SetNodeUpdateCallback(struct ObjectNode *node, void (*callback)()) {
+    node->mUpdateCallback = callback;
+    return node;
 }
 
-void func_020ca4a8(struct ObjectNode *a0, void (*a1)()) {
-    a0->mDrawCallback = a1;
+void SetNodeDrawCallback(struct ObjectNode *node, void (*callback)()) {
+    node->mDrawCallback = callback;
 }
 
-NNSFndList *func_020ca484(NNSFndHeapHandle a0) {
-    NNSFndList *v1;
+NNSFndList *CreateModelResList(NNSFndHeapHandle heap) {
+    NNSFndList *list;
 
-    v1 = HeapAlloc(a0, 0xc);
-    NNS_FndInitList(v1, 0x10);
-    return v1;
+    list = HeapAlloc(heap, 0xc);
+    NNS_FndInitList(list, 0x10);
+    return list;
 }
 
-struct Unk020ca3a8 *func_020ca3a8(void *a0, NNSG3dResFileHeader *a1) {
-    struct Unk020ca3a8 *v2;
-    NNSFndList *v1;
-    struct Unk020ca3a8 *v3;
+// Returns the record of a resource file in the list, adding one when it is new
+struct Unk020ca3a8 *FindOrAddModelRes(void *heap, NNSG3dResFileHeader *resFile) {
+    struct Unk020ca3a8 *found;
+    NNSFndList *list;
+    struct Unk020ca3a8 *modelRes;
 
-    v1 = gG3dManager->mModelResList;
-    v2 = 0;
-    for (v3 = v1->mHead; v3 != 0; v3 = NNS_FndGetNextListObject(v1, v3)) {
-        if (v3->mUnk_08 == a1) {
-            v2 = v3;
+    list = gG3dManager->mModelResList;
+    found = NULL;
+    for (modelRes = list->mHead; modelRes != NULL; modelRes = NNS_FndGetNextListObject(list, modelRes)) {
+        if (modelRes->mUnk_08 == resFile) {
+            found = modelRes;
             break;
         }
     }
-    if (v2 == 0) {
-        v2 = HeapAlloc(a0, 0x18);
-        v2->mUnk_00 = data_02142c00;
-        v2->mUnk_04 = 0;
-        v2->mUnk_06 = 0;
-        v2->mUnk_08 = 0;
-        v2->mUnk_0c = 0;
-        ClearListLink(&v2->mUnk_10);
-        v2->mUnk_08 = a1;
-        v2->mUnk_0c = 0;
-        if (a1 != 0) {
-            v2->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(a1));
+    if (found == NULL) {
+        found = HeapAlloc(heap, 0x18);
+        found->mUnk_00 = gAddedModelResDefaultName;
+        found->mUnk_04 = 0;
+        found->mUnk_06 = 0;
+        found->mUnk_08 = NULL;
+        found->mUnk_0c = NULL;
+        ClearListLink(&found->mUnk_10);
+        found->mUnk_08 = resFile;
+        found->mUnk_0c = NULL;
+        if (resFile != NULL) {
+            found->mUnk_0c = GetFirstResMdl(NNS_G3dGetMdlSet(resFile));
         }
-        NNS_FndAppendListObject(v1, v2);
+        NNS_FndAppendListObject(list, found);
     }
-    return v2;
+    return found;
 }

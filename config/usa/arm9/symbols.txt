@@ -4089,24 +4089,24 @@ IsNextDogAnmLoaded kind:function(arm,size=0x1c) addr:0x020c7ae4
 StartDogArcLoad kind:function(arm,size=0xb0) addr:0x020c7b00
 UploadDogModelTex kind:function(arm,size=0x98) addr:0x020c7bb0
 UpdateDogLoader kind:function(arm,size=0x1d0) addr:0x020c7c48
-func_020c7e18 kind:function(arm,size=0x16c) addr:0x020c7e18
-func_020c7f84 kind:function(arm,size=0x20) addr:0x020c7f84
-func_020c7fa4 kind:function(arm,size=0x5c) addr:0x020c7fa4
-func_020c8000 kind:function(arm,size=0x50) addr:0x020c8000
-func_020c8050 kind:function(arm,size=0x18) addr:0x020c8050
-func_020c8068 kind:function(arm,size=0x13c) addr:0x020c8068
-func_020c81a4 kind:function(arm,size=0x14) addr:0x020c81a4
-func_020c81b8 kind:function(arm,size=0xe4) addr:0x020c81b8
+FinishDogArcLoad kind:function(arm,size=0x16c) addr:0x020c7e18
+RequestDogModelRelease kind:function(arm,size=0x20) addr:0x020c7f84
+LoadDogArcAndWait kind:function(arm,size=0x5c) addr:0x020c7fa4
+AllocDogLoaderVram kind:function(arm,size=0x50) addr:0x020c8000
+AddDogLoaderToView kind:function(arm,size=0x18) addr:0x020c8050
+CreateDogLoader kind:function(arm,size=0x13c) addr:0x020c8068
+ClearDogAnmBufferPoolPointer kind:function(arm,size=0x14) addr:0x020c81a4
+CreateDogAnmBufferPool kind:function(arm,size=0xe4) addr:0x020c81b8
 func_020c829c kind:function(arm,size=0x4) addr:0x020c829c
-func_020c82a0 kind:function(arm,size=0xb4) addr:0x020c82a0
-func_020c8354 kind:function(arm,size=0x2c) addr:0x020c8354
-func_020c8380 kind:function(arm,size=0x20) addr:0x020c8380
-func_020c83a0 kind:function(arm,size=0x18) addr:0x020c83a0
-func_020c83b8 kind:function(arm,size=0x1fc) addr:0x020c83b8
-func_020c85b4 kind:function(arm,size=0x1c) addr:0x020c85b4
-func_020c85d0 kind:function(arm,size=0x4b8) addr:0x020c85d0
-func_020c8a88 kind:function(arm,size=0x18) addr:0x020c8a88
-func_020c8aa0 kind:function(arm,size=0x50) addr:0x020c8aa0
+InitDogAnmFileIds kind:function(arm,size=0xb4) addr:0x020c82a0
+GetModelMountName kind:function(arm,size=0x2c) addr:0x020c8354
+RequestModelRelease kind:function(arm,size=0x20) addr:0x020c8380
+StartModelLoad kind:function(arm,size=0x18) addr:0x020c83a0
+AddItemModelRequest kind:function(arm,size=0x1fc) addr:0x020c83b8
+ResetModelRequests kind:function(arm,size=0x1c) addr:0x020c85b4
+UpdateModelLoader kind:function(arm,size=0x4b8) addr:0x020c85d0
+AddModelLoaderToView kind:function(arm,size=0x18) addr:0x020c8a88
+AllocModelLoaderVram kind:function(arm,size=0x50) addr:0x020c8aa0
 ReleaseModelLoader kind:function(arm,size=0x68) addr:0x020c8af0
 CreateModelLoader kind:function(arm,size=0x128) addr:0x020c8b58
 ReadModelHeapFreeSize kind:function(arm,size=0x38) addr:0x020c8c80
@@ -4154,44 +4154,44 @@ InitModelRes kind:function(arm,size=0x30) addr:0x020ca2bc
 SetupModelResList kind:function(arm,size=0x7c) addr:0x020ca2ec
 AddModelRes kind:function(arm,size=0x20) addr:0x020ca368
 RemoveModelRes kind:function(arm,size=0x20) addr:0x020ca388
-func_020ca3a8 kind:function(arm,size=0xdc) addr:0x020ca3a8
-func_020ca484 kind:function(arm,size=0x24) addr:0x020ca484
-func_020ca4a8 kind:function(arm,size=0x8) addr:0x020ca4a8
-func_020ca4b0 kind:function(arm,size=0x8) addr:0x020ca4b0
-func_020ca4b8 kind:function(arm,size=0x3c) addr:0x020ca4b8
-func_020ca4f4 kind:function(arm,size=0x3c) addr:0x020ca4f4
-func_020ca530 kind:function(arm,size=0x44) addr:0x020ca530
-func_020ca574 kind:function(arm,size=0x60) addr:0x020ca574
-func_020ca5d4 kind:function(arm,size=0x18) addr:0x020ca5d4
-func_020ca5ec kind:function(arm,size=0x18) addr:0x020ca5ec
-func_020ca604 kind:function(arm,size=0x14) addr:0x020ca604
-func_020ca618 kind:function(arm,size=0x58) addr:0x020ca618
-func_020ca670 kind:function(arm,size=0x2c) addr:0x020ca670
-func_020ca69c kind:function(arm,size=0x2c) addr:0x020ca69c
-func_020ca6c8 kind:function(arm,size=0x2c) addr:0x020ca6c8
-func_020ca6f4 kind:function(arm,size=0x48) addr:0x020ca6f4
-func_020ca73c kind:function(arm,size=0x14) addr:0x020ca73c
-func_020ca750 kind:function(arm,size=0x14) addr:0x020ca750
-func_020ca764 kind:function(arm,size=0x14) addr:0x020ca764
-func_020ca778 kind:function(arm,size=0x14) addr:0x020ca778
-func_020ca78c kind:function(arm,size=0x14) addr:0x020ca78c
-func_020ca7a0 kind:function(arm,size=0xc) addr:0x020ca7a0
-func_020ca7ac kind:function(arm,size=0xc) addr:0x020ca7ac
-func_020ca7b8 kind:function(arm,size=0x10) addr:0x020ca7b8
-func_020ca7c8 kind:function(arm,size=0x10) addr:0x020ca7c8
-func_020ca7d8 kind:function(arm,size=0x18) addr:0x020ca7d8
-func_020ca7f0 kind:function(arm,size=0x74) addr:0x020ca7f0
-func_020ca864 kind:function(arm,size=0xb4) addr:0x020ca864
-func_020ca918 kind:function(arm,size=0x2c) addr:0x020ca918
-func_020ca944 kind:function(arm,size=0x2c) addr:0x020ca944
-func_020ca970 kind:function(arm,size=0x48) addr:0x020ca970
-func_020ca9b8 kind:function(arm,size=0x88) addr:0x020ca9b8
-func_020caa40 kind:function(arm,size=0x2c) addr:0x020caa40
-func_020caa6c kind:function(arm,size=0x74) addr:0x020caa6c
-func_020caae0 kind:function(arm,size=0xa0) addr:0x020caae0
-func_020cab80 kind:function(arm,size=0x4c) addr:0x020cab80
-func_020cabcc kind:function(arm,size=0x6c) addr:0x020cabcc
-func_020cac38 kind:function(arm,size=0x50) addr:0x020cac38
+FindOrAddModelRes kind:function(arm,size=0xdc) addr:0x020ca3a8
+CreateModelResList kind:function(arm,size=0x24) addr:0x020ca484
+SetNodeDrawCallback kind:function(arm,size=0x8) addr:0x020ca4a8
+SetNodeUpdateCallback kind:function(arm,size=0x8) addr:0x020ca4b0
+RemoveChildNode kind:function(arm,size=0x3c) addr:0x020ca4b8
+AddChildNode kind:function(arm,size=0x3c) addr:0x020ca4f4
+InitObjectNode kind:function(arm,size=0x44) addr:0x020ca530
+CreateObjectNode kind:function(arm,size=0x60) addr:0x020ca574
+GetView3dNode kind:function(arm,size=0x18) addr:0x020ca5d4
+GetView3dLight kind:function(arm,size=0x18) addr:0x020ca5ec
+GetView3dCamera kind:function(arm,size=0x14) addr:0x020ca604
+DrawView3d kind:function(arm,size=0x58) addr:0x020ca618
+AddView3dNode kind:function(arm,size=0x2c) addr:0x020ca670
+AddView3dLight kind:function(arm,size=0x2c) addr:0x020ca69c
+AddView3dCamera kind:function(arm,size=0x2c) addr:0x020ca6c8
+InitView3d kind:function(arm,size=0x48) addr:0x020ca6f4
+SetModelLightFlags kind:function(arm,size=0x14) addr:0x020ca73c
+SetModelEmission kind:function(arm,size=0x14) addr:0x020ca750
+SetModelSpecular kind:function(arm,size=0x14) addr:0x020ca764
+SetModelAmbient kind:function(arm,size=0x14) addr:0x020ca778
+SetModelDiffuse kind:function(arm,size=0x14) addr:0x020ca78c
+SetModelPolygonId kind:function(arm,size=0xc) addr:0x020ca7a0
+SetModelAlpha kind:function(arm,size=0xc) addr:0x020ca7ac
+SetModelNsbtpAnim kind:function(arm,size=0x10) addr:0x020ca7b8
+SetModelNsbcaAnim kind:function(arm,size=0x10) addr:0x020ca7c8
+SetModelNodeCallback kind:function(arm,size=0x18) addr:0x020ca7d8
+SetModelNodeAnim kind:function(arm,size=0x74) addr:0x020ca7f0
+AssignNodeAnims kind:function(arm,size=0xb4) addr:0x020ca864
+CreateModelNsbmaAnims kind:function(arm,size=0x2c) addr:0x020ca918
+CreateModelNsbtaAnims kind:function(arm,size=0x2c) addr:0x020ca944
+CreateModelNsbtpAnims kind:function(arm,size=0x48) addr:0x020ca970
+CreateModelNsbcaAnims kind:function(arm,size=0x88) addr:0x020ca9b8
+EnableModelJointBlend kind:function(arm,size=0x2c) addr:0x020caa40
+CreateModelObject kind:function(arm,size=0x74) addr:0x020caa6c
+InitModelObject kind:function(arm,size=0xa0) addr:0x020caae0
+IsOnlySpaces kind:function(arm,size=0x4c) addr:0x020cab80
+GetDogSexWord kind:function(arm,size=0x6c) addr:0x020cabcc
+GetBreedName kind:function(arm,size=0x50) addr:0x020cac38
 func_020cac88 kind:function(arm,size=0x68) addr:0x020cac88
 func_020cacf0 kind:function(arm,size=0x68) addr:0x020cacf0
 func_020cad58 kind:function(arm,size=0x4ac) addr:0x020cad58
@@ -4444,7 +4444,7 @@ CreateFieldWork kind:function(arm,size=0x5b0) addr:0x020d7f64
 CompareOwnerMacCallback kind:function(arm,size=0x54) addr:0x020d8514
 NopFieldEntryCallback kind:function(arm,size=0x2c) addr:0x020d8568
 func_020d8594 kind:function(arm,size=0x28) addr:0x020d8594
-func_020d85bc kind:function(arm,size=0xb8) addr:0x020d85bc
+StartKennelFieldAnim kind:function(arm,size=0xb8) addr:0x020d85bc
 CreateFieldModels kind:function(arm,size=0x298) addr:0x020d8674
 LoadFieldModelFiles kind:function(arm,size=0x120) addr:0x020d890c
 ClearFieldPointer kind:function(arm,size=0x14) addr:0x020d8a2c
@@ -4494,7 +4494,7 @@ RunGameLoop kind:function(arm,size=0x518) addr:0x020d9d10
 RunDogShow kind:function(arm,size=0xd0) addr:0x020da228
 RunAgilityCompe kind:function(arm,size=0xd0) addr:0x020da2f8
 RunDiscDogCompe kind:function(arm,size=0xd0) addr:0x020da3c8
-func_020da498 kind:function(arm,size=0x8) addr:0x020da498
+NopGameLoopCall kind:function(arm,size=0x8) addr:0x020da498
 RunBootScreen kind:function(arm,size=0xac) addr:0x020da4a0
 TransferBootScreenVram kind:function(arm,size=0xc) addr:0x020da54c
 UpdateBootScreen kind:function(arm,size=0x6cc) addr:0x020da558
@@ -4518,7 +4518,7 @@ RunFieldModeWorkCallback kind:function(arm,size=0x38) addr:0x020dc03c
 UpdateFieldItemLoad kind:function(arm,size=0x88) addr:0x020dc074
 CreateFieldItems kind:function(arm,size=0xec) addr:0x020dc0fc
 RequestFieldItemCreate kind:function(arm,size=0xc) addr:0x020dc1e8
-func_020dc1f4 kind:function(arm,size=0x5c) addr:0x020dc1f4
+RemoveFieldItem kind:function(arm,size=0x5c) addr:0x020dc1f4
 RemoveFrontDog kind:function(arm,size=0x6c) addr:0x020dc250
 AddFrontDog kind:function(arm,size=0xbc) addr:0x020dc2bc
 GetFrontPos kind:function(arm,size=0x14) addr:0x020dc378
@@ -4530,28 +4530,28 @@ GetTouchPointOnPlane kind:function(arm,size=0x34) addr:0x020dc4bc
 GetTouchPointAtHeight kind:function(arm,size=0x4c) addr:0x020dc4f0
 GetTouchPointFacingCamera kind:function(arm,size=0x38) addr:0x020dc53c
 GetTouchTargetPos kind:function(arm,size=0x58) addr:0x020dc574
-func_020dc5cc kind:function(arm,size=0x88) addr:0x020dc5cc
+RequestPlaceItemLoad kind:function(arm,size=0x88) addr:0x020dc5cc
 GetFieldItemState kind:function(arm,size=0x34) addr:0x020dc654
 ScoreDiscCatch kind:function(arm,size=0x154) addr:0x020dc688
 ComputeDiscCatchPoints kind:function(arm,size=0x124) addr:0x020dc7dc
 GetDiscThrowDistance kind:function(arm,size=0xd0) addr:0x020dc900
 TryLeaveIdleField kind:function(arm,size=0x3c) addr:0x020dc9d0
 UpdateFieldMessageTimer kind:function(arm,size=0xe0) addr:0x020dca0c
-func_020dcaec kind:function(arm,size=0x54) addr:0x020dcaec
+IsAnyDogPresent kind:function(arm,size=0x54) addr:0x020dcaec
 OpenPendingFieldMessage kind:function(arm,size=0x90) addr:0x020dcb40
-func_020dcbd0 kind:function(arm,size=0xc) addr:0x020dcbd0
+GetItemSlotWrapper kind:function(arm,size=0xc) addr:0x020dcbd0
 ClearFieldControlPointer kind:function(arm,size=0x14) addr:0x020dcbdc
 CreateFieldControl kind:function(arm,size=0xd34) addr:0x020dcbf0
 UpdateFieldControl kind:function(arm,size=0xca4) addr:0x020dd924
-func_020de5c8 kind:function(arm,size=0x4c) addr:0x020de5c8
-func_020de614 kind:function(arm,size=0x14) addr:0x020de614
-func_020de628 kind:function(arm,size=0x8) addr:0x020de628
-func_020de630 kind:function(arm,size=0x104) addr:0x020de630
-func_020de734 kind:function(arm,size=0x8) addr:0x020de734
-func_020de73c kind:function(arm,size=0x118) addr:0x020de73c
-func_020de854 kind:function(arm,size=0x2ac) addr:0x020de854
-func_020deb00 kind:function(arm,size=0x3c) addr:0x020deb00
-func_020deb3c kind:function(arm,size=0x5c) addr:0x020deb3c
+CanHearInDogShowRound kind:function(arm,size=0x4c) addr:0x020de5c8
+CanHearInDiscDogRound kind:function(arm,size=0x14) addr:0x020de614
+CanAlwaysHear kind:function(arm,size=0x8) addr:0x020de628
+CanHearAndSetSampling kind:function(arm,size=0x104) addr:0x020de630
+CanNeverHear kind:function(arm,size=0x8) addr:0x020de734
+UpdateDogItemInUse kind:function(arm,size=0x118) addr:0x020de73c
+UpdateHeardInput kind:function(arm,size=0x2ac) addr:0x020de854
+GetFieldTapInput kind:function(arm,size=0x3c) addr:0x020deb00
+GetButtonInput kind:function(arm,size=0x5c) addr:0x020deb3c
 IsFieldLeaveDone kind:function(arm,size=0x6c) addr:0x020deb98
 StartFieldLeave kind:function(arm,size=0x80) addr:0x020dec04
 TryFinishFieldEnter kind:function(arm,size=0x38) addr:0x020dec84
@@ -4750,7 +4750,7 @@ UpdateTutorialKeyboardFieldState kind:function(arm,size=0x80) addr:0x020eaef0
 UpdateTutorialFieldState kind:function(arm,size=0x168) addr:0x020eaf70
 UpdateTutorialStep kind:function(arm,size=0x1114) addr:0x020eb0d8
 AddStarterItems kind:function(arm,size=0x1a0) addr:0x020ec1ec
-func_020ec38c kind:function(arm,size=0x284) addr:0x020ec38c
+TryStartTutorial kind:function(arm,size=0x284) addr:0x020ec38c
 GetFieldTagText kind:function(arm,size=0x120) addr:0x020ec610
 CreateFieldMode11Work kind:function(arm,size=0x48) addr:0x020ec730
 UpdateFieldMode11Work kind:function(arm,size=0x70) addr:0x020ec778
@@ -4888,7 +4888,7 @@ FillObjTextBox kind:function(arm,size=0xa4) addr:0x020f2664
 InitTextBoxPool kind:function(arm,size=0x6c) addr:0x020f2708
 ResetTextBoxes kind:function(arm,size=0x94) addr:0x020f2774
 ClearTextBoxChars kind:function(arm,size=0x48) addr:0x020f2808
-func_020f2850 kind:function(arm,size=0xf4) addr:0x020f2850
+PrintObjTextBoxNthChar kind:function(arm,size=0xf4) addr:0x020f2850
 PrintTextBoxAtWithInsert kind:function(arm,size=0xd4) addr:0x020f2944
 PrintObjTextBox kind:function(arm,size=0x46c) addr:0x020f2a18
 DrawTextFixedPitch kind:function(arm,size=0x220) addr:0x020f2e84
@@ -4898,7 +4898,7 @@ UpdateKeepCells kind:function(arm,size=0xe8) addr:0x020f3414
 UpdateKeep kind:function(arm,size=0x6c) addr:0x020f34fc
 UpdateKeepTouch kind:function(arm,size=0x334) addr:0x020f3568
 PressKeepBackButton kind:function(arm,size=0x108) addr:0x020f389c
-func_020f39a4 kind:function(arm,size=0x118) addr:0x020f39a4
+UpdateKeepWirelessCell kind:function(arm,size=0x118) addr:0x020f39a4
 func_020f3abc kind:function(arm,size=0x1b0) addr:0x020f3abc
 HideKeepBackButton kind:function(arm,size=0x14) addr:0x020f3c6c
 EnableKeepTouch kind:function(arm,size=0x20) addr:0x020f3c80
@@ -4907,7 +4907,7 @@ InitKeep kind:function(arm,size=0x1a0) addr:0x020f3e10
 HideKeepNumber kind:function(arm,size=0xd4) addr:0x020f3fb0
 ShowKeepNumber kind:function(arm,size=0x2c8) addr:0x020f4084
 HideKeepCells kind:function(arm,size=0x25c) addr:0x020f434c
-func_020f45a8 kind:function(arm,size=0x270) addr:0x020f45a8
+UpdateKeepItemCells kind:function(arm,size=0x270) addr:0x020f45a8
 LoadKeepItemIcon kind:function(arm,size=0xd4) addr:0x020f4818
 UpdateKeepBackButton kind:function(arm,size=0xf4) addr:0x020f48ec
 ReportKeepPress kind:function(arm,size=0x11c) addr:0x020f49e0
@@ -7565,7 +7565,7 @@ gOwnerIconCodes kind:data(any) addr:0x02140d88
 @4816 kind:data(any) addr:0x02140ff8 local
 @4834 kind:data(any) addr:0x02141000 local
 @4835 kind:data(any) addr:0x02141010 local
-data_0214101c kind:data(any) addr:0x0214101c
+gDogArcMountName kind:data(any) addr:0x0214101c
 @3990 kind:data(any) addr:0x02141020 local
 @4109 kind:data(any) addr:0x02141024 local
 @4110 kind:data(any) addr:0x02141030 local
@@ -7576,7 +7576,7 @@ data_0214101c kind:data(any) addr:0x0214101c
 @4010 kind:data(any) addr:0x02141074 local
 @4009 kind:data(any) addr:0x02141078 local
 @4008 kind:data(any) addr:0x0214107c local
-data_02141080 kind:data(any) addr:0x02141080
+gItemArcMountNames kind:data(any) addr:0x02141080
 @4245 kind:data(any) addr:0x02141090 local
 @4246 kind:data(any) addr:0x021410a4 local
 @4410 kind:data(any) addr:0x021410b4 local
@@ -8250,7 +8250,7 @@ gDefaultBlendFrameCount kind:data(any) addr:0x02142be8
 gDualScreenGap kind:data(any) addr:0x02142bec
 gDefaultModelResName kind:data(any) addr:0x02142bf0
 gEmptyModelResName kind:data(any) addr:0x02142bf8
-data_02142c00 kind:data(any) addr:0x02142c00
+gAddedModelResDefaultName kind:data(any) addr:0x02142c00
 @4133 kind:data(any) addr:0x02142c08 local
 @4042 kind:data(any) addr:0x02142c0c local
 @4008 kind:data(any) addr:0x02142c14 local
@@ -8946,7 +8946,7 @@ gInfoSceneHandlers kind:data(any) addr:0x02144c2c
 @4787 kind:data(any) addr:0x02144c88 local
 gObjShapeSizes kind:data(any) addr:0x02144ca0
 gKeepBackButtonCells kind:data(any) addr:0x02144ce0
-data_02144ce8 kind:data(any) addr:0x02144ce8
+gKeepItemCells kind:data(any) addr:0x02144ce8
 @4323 kind:data(any) addr:0x02144cf4 local
 @4325 kind:data(any) addr:0x02144d08 local
 gOpeningSceneHandlers kind:data(any) addr:0x02144d1c
@@ -10781,16 +10781,16 @@ sCallbackTable kind:bss addr:0x02158a60
 SNDi_SharedWork kind:bss addr:0x02158ac0
 gMicRecognizer kind:bss addr:0x02158ac4
 gFileManager kind:bss addr:0x02158ac8
-data_02158acc kind:bss addr:0x02158acc
-data_02158ad0 kind:bss addr:0x02158ad0
-data_02158ad4 kind:bss addr:0x02158ad4
+gDogAnmBufferPool kind:bss addr:0x02158acc
+gDogAnmFileIdsReady kind:bss addr:0x02158ad0
+gDogAnmFileIds kind:bss addr:0x02158ad4
 gModelLoader kind:bss addr:0x02159e0c
 gSystemFlags kind:bss addr:0x02159e10
 gLastProfileId kind:bss addr:0x02159e18
 gSavedNodeDescFunc kind:bss addr:0x02159e20
 data_02159e24 kind:bss addr:0x02159e24
 gG3dManager kind:bss addr:0x02159e28
-data_02159e2c kind:bss addr:0x02159e2c
+gCurrentView3d kind:bss addr:0x02159e2c
 data_02159e30 kind:bss addr:0x02159e30
 gSaveLockId kind:bss addr:0x02159e34
 gSaveData kind:bss addr:0x02159e38
@@ -10809,10 +10809,10 @@ gFieldSetup kind:bss addr:0x02159e7c
 gWalkData kind:bss addr:0x02159e80
 gBootScreen kind:bss addr:0x02159e84
 data_02159e88 kind:bss addr:0x02159e88
-data_02159e8c kind:bss addr:0x02159e8c
-data_02159e90 kind:bss addr:0x02159e90
+gFieldModeWork kind:bss addr:0x02159e8c
+gItemListPrevState kind:bss addr:0x02159e90
 data_02159e94 kind:bss addr:0x02159e94
-data_02159e98 kind:bss addr:0x02159e98
+gInteriorNoticePending kind:bss addr:0x02159e98
 gCompeLogo kind:bss addr:0x02159e9c
 gDayColors kind:bss addr:0x02159ea0
 gDayColorsHourPerFrame kind:bss addr:0x02159ea4
@@ -10821,7 +10821,7 @@ gSaveScreen kind:bss addr:0x02159eac
 gNetPartnerData kind:bss addr:0x02159eb0
 gConsole kind:bss addr:0x02159eb4
 gTextBoxPool kind:bss addr:0x02159eb8
-data_02159ebc kind:bss addr:0x02159ebc
+gWirelessCellTimer kind:bss addr:0x02159ebc
 data_02159ec0 kind:bss addr:0x02159ec0
 data_02159ed8 kind:bss addr:0x02159ed8
 gScriptTimeText kind:bss addr:0x02159ef0

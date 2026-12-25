@@ -109,7 +109,7 @@ void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     if (a0->mMotion.mVelocity.y < data_02156f7c) {
         b8 = a0->mMotion.mPos;
         b8.y = 0;
-        func_020dc1f4(a0->mStatus.mKind);
+        RemoveFieldItem(a0->mStatus.mKind);
         switch (a0->mStatus.mKind) {
             case 0x1d:
                 CreateEffectEmitter_inline(0x51, &b8);

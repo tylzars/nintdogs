@@ -2668,7 +2668,7 @@ struct Unk0200c360 *CreateWanderPoint(NNSFndHeapHandle heap) {
     s16 randomZ;
 
     point = HeapAlloc(heap, 0x38);
-    func_020ca530(&point->mUnk_00, 0xff);
+    InitObjectNode(&point->mUnk_00, 0xff);
     point->mUnk_1c = TRUE;
     seedPtr = GetDogManager();
     seed = *seedPtr * 0x10dcd + 1;
@@ -2684,7 +2684,7 @@ struct Unk0200c360 *CreateWanderPoint(NNSFndHeapHandle heap) {
     point->mUnk_2c.x = 0;
     point->mUnk_2c.y = 0;
     point->mUnk_2c.z = 0;
-    func_020ca4b0(&point->mUnk_00, AdvanceWanderPoint);
+    SetNodeUpdateCallback(&point->mUnk_00, AdvanceWanderPoint);
     return point;
 }
 

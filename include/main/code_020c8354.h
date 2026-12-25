@@ -6,11 +6,11 @@
 
 struct Unk02159e0c;
 struct DogObject;
-void func_020c8aa0(struct Unk02159e0c *a0);
-void func_020c8a88(struct Unk02159e0c *a0, struct DogObject *a1);
-void func_020c85d0(struct Unk02159e0c *a0);
-void func_020c85b4(struct Unk02159e0c *a0);
-s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3);
-void func_020c83a0(struct Unk02159e0c *a0);
-s32 func_020c8380(struct Unk02159e0c *a0);
-s32 func_020c8354(struct Unk02159e0c *a0, s32 a1);
+void AllocModelLoaderVram(struct Unk02159e0c *loader);
+void AddModelLoaderToView(struct Unk02159e0c *loader, struct DogObject *view);
+void UpdateModelLoader(struct Unk02159e0c *loader);
+void ResetModelRequests(struct Unk02159e0c *loader);
+BOOL AddItemModelRequest(struct Unk02159e0c *loader, u16 itemId, s32 objectCount, s32 objectSize);
+void StartModelLoad(struct Unk02159e0c *loader);
+BOOL RequestModelRelease(struct Unk02159e0c *loader);
+s32 GetModelMountName(struct Unk02159e0c *loader, s32 objectIndex);

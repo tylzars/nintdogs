@@ -273,36 +273,35 @@ void RunChildNodeCallbacks(struct ObjectNode *parent) {
 
 BOOL RequestDogAnim(struct Unk020c7c48W *loader, s16 layer, s32 animId) {
     struct Unk020c7c48 *slot;
-    struct Unk02158accB *buffer;
-    struct Unk02158accB *entry;
+    struct DogAnmBuffer *buffer;
+    struct DogAnmBuffer *entry;
     s16 i;
     s16 j;
 
     slot = &loader->mUnk_c0[layer];
     buffer = NULL;
-    for (i = 0; i < data_02158acc->mUnk_00; i++) {
-        entry = &data_02158acc->mUnk_04[i];
-        if (entry->mUnk_5044 == animId) {
+    for (i = 0; i < gDogAnmBufferPool->mBufferCount; i++) {
+        entry = &gDogAnmBufferPool->mBuffers[i];
+        if (entry->mAnmId == animId) {
             buffer = entry;
             break;
         }
     }
     if (buffer == NULL) {
         buffer = NULL;
-        for (j = 0; j < data_02158acc->mUnk_00; j++) {
-            entry = &data_02158acc->mUnk_04[j];
-            if (entry->mUnk_5046 <= 0) {
+        for (j = 0; j < gDogAnmBufferPool->mBufferCount; j++) {
+            entry = &gDogAnmBufferPool->mBuffers[j];
+            if (entry->mUseCount <= 0) {
                 buffer = entry;
                 break;
             }
         }
-        OpenFileFastWrapper(&buffer->mUnk_5000, data_02158ad4[animId]);
-        FS_ReadFileAsync(&buffer->mUnk_5000, buffer,
-                         buffer->mUnk_5000.mProp.w.mUnk_08 - buffer->mUnk_5000.mProp.w.mUnk_04);
-        buffer->mUnk_5044 = animId;
+        OpenFileFastWrapper(&buffer->mFile, gDogAnmFileIds[animId]);
+        FS_ReadFileAsync(&buffer->mFile, buffer, buffer->mFile.mProp.w.mUnk_08 - buffer->mFile.mProp.w.mUnk_04);
+        buffer->mAnmId = animId;
     }
     slot->mUnk_02 = 1;
     slot->mUnk_04[slot->mUnk_00 ^ 1] = buffer;
-    buffer->mUnk_5046++;
+    buffer->mUseCount++;
     return TRUE;
 }

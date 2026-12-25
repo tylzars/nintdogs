@@ -35,7 +35,7 @@
 #include "registers.h"
 
 u16 gKeepBackButtonCells[4] = {0x17, 0x18, 0xffff, 0};
-u16 data_02144ce8[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
+u16 gKeepItemCells[6] = {0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0xffff};
 
 BOOL LoadKeepItemIcon(void) {
     struct Console *console;
@@ -66,95 +66,96 @@ BOOL LoadKeepItemIcon(void) {
     return isDone;
 }
 
-void func_020f45a8(struct KeepState *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+// Shows the Keep's item cells for the item state and screen
+void UpdateKeepItemCells(struct KeepState *keep) {
+    s32 shownState;
+    s32 itemState;
+    s32 rememberedShown;
+    s32 itemShown;
+    s32 onMain;
+    s32 buttonState;
+    s32 onSub;
+    s32 subVisible;
 
-    v1 = 0;
-    if (a0->mOtherButtonsHidden != 0) {
+    shownState = 0;
+    if (keep->mOtherButtonsHidden != 0) {
         if (gConsole->mScene == 1) {
             return;
         }
-        SetCellVisible(1, 0x19, v1);
-        SetCellVisible(1, 0x1a, v1);
-        SetCellVisible(1, 0x1b, v1);
-        SetCellVisible(1, 0x1d, v1);
-        SetCellVisible(3, 0x1d, v1);
-        HideButton(&a0->mUnk_120);
-        HideButton(&a0->mUnk_e4);
+        SetCellVisible(1, 0x19, shownState);
+        SetCellVisible(1, 0x1a, shownState);
+        SetCellVisible(1, 0x1b, shownState);
+        SetCellVisible(1, 0x1d, shownState);
+        SetCellVisible(3, 0x1d, shownState);
+        HideButton(&keep->mUnk_120);
+        HideButton(&keep->mUnk_e4);
         return;
     }
-    v2 = 0;
+    itemState = 0;
     if (gItemManager != NULL) {
-        v2 = GetFieldItemState();
+        itemState = GetFieldItemState();
     }
-    switch (v2) {
+    switch (itemState) {
         case 0:
-            v1 = 0;
+            shownState = 0;
             break;
         case 1:
-            a0->mItemIconVisible = 0;
-            v1 = 1;
+            keep->mItemIconVisible = 0;
+            shownState = 1;
             break;
         case 2:
-            v1 = 2;
-            if (a0->mTouchOnMain != 0) {
-                a0->mItemIconVisible = 1;
-                if (a0->mPrevItemIconVisible == 0) {
-                    a0->mItemIconPending = 1;
+            shownState = 2;
+            if (keep->mTouchOnMain != 0) {
+                keep->mItemIconVisible = 1;
+                if (keep->mPrevItemIconVisible == 0) {
+                    keep->mItemIconPending = 1;
                 }
             } else {
-                a0->mItemIconVisible = 0;
+                keep->mItemIconVisible = 0;
             }
             break;
     }
-    if (a0->mItemIconPending != 0 && LoadKeepItemIcon() != 0) {
-        a0->mItemIconPending = 0;
+    if (keep->mItemIconPending != 0 && LoadKeepItemIcon() != 0) {
+        keep->mItemIconPending = 0;
     }
-    v3 = 0;
-    v4 = 0;
-    if (v1 != 1) {
-        if (v1 == 2) {
-            v3 = 1;
+    rememberedShown = 0;
+    itemShown = 0;
+    if (shownState != 1) {
+        if (shownState == 2) {
+            rememberedShown = 1;
         }
     } else {
-        v4 = 1;
+        itemShown = 1;
     }
-    if (a0->mTouchOnMain == 0) {
-        v4 = 0;
-        v3 = 0;
+    if (keep->mTouchOnMain == 0) {
+        itemShown = 0;
+        rememberedShown = 0;
     }
-    SetCellVisible(1, 0x19, v3);
-    SetCellVisible(1, 0x1a, v4);
-    SetCellVisible(1, 0x1b, (a0->mItemIconVisible));
-    a0->mPrevItemIconVisible = a0->mItemIconVisible;
-    v5 = a0->mTouchOnMain;
-    v6 = a0->mUnk_120.mState;
-    v7 = (v5 == 0);
-    if (v6 == 4) {
-        SetCellVisible(1, 0x1c, v5);
+    SetCellVisible(1, 0x19, rememberedShown);
+    SetCellVisible(1, 0x1a, itemShown);
+    SetCellVisible(1, 0x1b, (keep->mItemIconVisible));
+    keep->mPrevItemIconVisible = keep->mItemIconVisible;
+    onMain = keep->mTouchOnMain;
+    buttonState = keep->mUnk_120.mState;
+    onSub = (onMain == 0);
+    if (buttonState == 4) {
+        SetCellVisible(1, 0x1c, onMain);
     } else {
-        SetButtonVisible(&a0->mUnk_120, v5);
+        SetButtonVisible(&keep->mUnk_120, onMain);
     }
-    if (a0->mUnk_e4.mState == BUTTON_STATE_DISABLED) {
-        SetCellVisible(3, 0x1c, v7);
+    if (keep->mUnk_e4.mState == BUTTON_STATE_DISABLED) {
+        SetCellVisible(3, 0x1c, onSub);
     } else {
-        SetButtonVisible(&a0->mUnk_e4, v7);
+        SetButtonVisible(&keep->mUnk_e4, onSub);
     }
     if (gConsole->mScene == 3) {
         SetCellVisible(1, 0x1d, 0);
         SetCellVisible(3, 0x1d, 0);
         return;
     }
-    SetCellVisible(1, 0x1d, a0->mTouchOnMain);
-    v8 = (a0->mTouchOnMain == 0);
-    SetCellVisible(3, 0x1d, v8);
+    SetCellVisible(1, 0x1d, keep->mTouchOnMain);
+    subVisible = (keep->mTouchOnMain == 0);
+    SetCellVisible(3, 0x1d, subVisible);
 }
 
 void HideKeepCells(struct KeepState *a0) {
@@ -309,8 +310,8 @@ void SetupKeep(struct KeepState *keep) {
         gConsole->mKeep.mOtherButtonsHidden = 1;
         InitSlideByOffset(&keep->mSubBackSlide, 3, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
         InitSlideByOffset(&keep->mMainBackSlide, 1, gKeepBackButtonCells, 0x17, -0x40, 0, 0x10);
-        InitSlide(&keep->mUnk_1d8, 3, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
-        InitSlide(&keep->mUnk_1f8, 1, data_02144ce8, 0x1c, -0x61, 0x36, 0x10);
+        InitSlide(&keep->mUnk_1d8, 3, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
+        InitSlide(&keep->mUnk_1f8, 1, gKeepItemCells, 0x1c, -0x61, 0x36, 0x10);
         PlaceSlideIn(&keep->mSubBackSlide);
         PlaceSlideIn(&keep->mMainBackSlide);
         PlaceSlideIn(&keep->mUnk_1d8);

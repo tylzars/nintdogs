@@ -1502,31 +1502,31 @@ s32 func_020abcf0(s32 item, s32 number) {
 void LoadBowlModels(struct Unk02159e0c *loader) {
     s32 bowlIndex;
 
-    func_020c85b4(loader);
+    ResetModelRequests(loader);
     bowlIndex = gBowlItemKind - 0x35;
     switch (bowlIndex) {
         case 0:
-            func_020c83b8(loader, 0x2c, 1, 0x218);
-            func_020c83b8(loader, 0x2f, 1, 0x88);
+            AddItemModelRequest(loader, 0x2c, 1, 0x218);
+            AddItemModelRequest(loader, 0x2f, 1, 0x88);
             break;
         case 1:
-            func_020c83b8(loader, 0x2d, 1, 0x218);
-            func_020c83b8(loader, 0x30, 1, 0x88);
+            AddItemModelRequest(loader, 0x2d, 1, 0x218);
+            AddItemModelRequest(loader, 0x30, 1, 0x88);
             break;
         case 2:
-            func_020c83b8(loader, 0x2e, 1, 0x218);
-            func_020c83b8(loader, 0x31, 1, 0x88);
+            AddItemModelRequest(loader, 0x2e, 1, 0x218);
+            AddItemModelRequest(loader, 0x31, 1, 0x88);
             break;
         case 3:
-            func_020c83b8(loader, 0x2c, 1, 0x218);
-            func_020c83b8(loader, 0x32, 1, 0x88);
+            AddItemModelRequest(loader, 0x2c, 1, 0x218);
+            AddItemModelRequest(loader, 0x32, 1, 0x88);
             break;
         case 4:
-            func_020c83b8(loader, 0x2c, 1, 0x218);
-            func_020c83b8(loader, 0x33, 1, 0x88);
+            AddItemModelRequest(loader, 0x2c, 1, 0x218);
+            AddItemModelRequest(loader, 0x33, 1, 0x88);
             break;
     }
-    func_020c83a0(loader);
+    StartModelLoad(loader);
 }
 
 void CreateBowlItem(struct Unk02159e0c *loader) {
@@ -1641,11 +1641,11 @@ void PlaceBowlOnFloor(struct ItemObject *item) {
     bowl->mContentsModel->mScale.y = 0;
     shownModel = bowl->mContentsModel;
     if (shownModel) {
-        func_020ca750(shownModel,
-                      (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(shownModel, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) |
+                                            (gEmissionColor.mUnk_02 << 0xa)));
     }
-    func_020ca78c(bowl->mContentsModel, 0x7fff);
-    func_020ca73c(bowl->mContentsModel, 3);
+    SetModelDiffuse(bowl->mContentsModel, 0x7fff);
+    SetModelLightFlags(bowl->mContentsModel, 3);
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         dog = GetDogObject(dogIndex);
         if (dog != NULL) {
@@ -1768,8 +1768,8 @@ void UpdatePlacedBowl(struct ItemObject *item) {
     model->mScale.y = height;
     model->mModelMtx = item->mMotion.mRotation;
     if (model) {
-        func_020ca750(model,
-                      (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(
+            model, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
     }
 }
 
@@ -2058,23 +2058,23 @@ void InitStringToyItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     chain = item->mWork;
     func_020bd108(chain, heap, 4, 0xb33);
     chain->mEndsSwapped = 0;
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint01Name),
         SetStringToyEnd0JointMtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint02Name),
         SetStringToySegment0Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint03Name),
         SetStringToySegment1Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint04Name),
         SetStringToySegment2Mtx);
-    func_020ca7d8(
+    SetModelNodeCallback(
         &item->mModelObject,
         (s16) NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gStringToyJoint05Name),
         SetStringToyEnd1JointMtx);

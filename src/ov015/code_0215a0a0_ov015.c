@@ -143,8 +143,8 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     struct View3dParams params;
 
     InitG3dManager(heap);
-    fieldRes = func_020ca3a8(heap, LoadFieldModel(heap, 0));
-    emptyRes = func_020ca3a8(heap, NULL);
+    fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
+    emptyRes = FindOrAddModelRes(heap, NULL);
     gFieldViewer->mWaitAnm = LoadDogAnm(heap, 0);
     gFieldViewer->mWalkAnm = LoadDogAnm(heap, 4);
     gFieldViewer->mSitAnm = LoadDogAnm(heap, 0x7b);
@@ -154,7 +154,7 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     params.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     view3d = CreateView3d(heap, &params);
     gFieldViewerView3d = view3d;
-    camera = func_020ca604(view3d);
+    camera = GetView3dCamera(view3d);
     camera->mTarget.x = 0;
     camera->mTarget.y = -0x400;
     camera->mTarget.z = 0;
@@ -164,17 +164,17 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     forward = &camera->mForward;
     func_02006a20(forward, forward);
-    group = func_020ca5d4(gFieldViewerView3d, 0);
-    field = func_020caa6c(heap, 0x88, fieldRes);
+    group = GetView3dNode(gFieldViewerView3d, 0);
+    field = CreateModelObject(heap, 0x88, fieldRes);
     NNS_G3dRenderObjSetCallBack(&field->mModel->mUnk_04, SetFieldViewerSkyColors, NULL, 4, 2);
-    func_020ca4f4(group, &field->mNode);
-    dog = func_020caa6c(heap, 0x8c, emptyRes);
+    AddChildNode(group, &field->mNode);
+    dog = CreateModelObject(heap, 0x8c, emptyRes);
     dog->mUnk_88 = 1;
     gFieldViewer->mDog = dog;
-    func_020ca4f4(group, &dog->mUnk_00.mNode);
-    func_020ca750(&dog->mUnk_00, 0x2108);
-    func_020ca9b8(&dog->mUnk_00, heap, 1);
-    func_020ca970(&dog->mUnk_00, heap, 1);
+    AddChildNode(group, &dog->mUnk_00.mNode);
+    SetModelEmission(&dog->mUnk_00, 0x2108);
+    CreateModelNsbcaAnims(&dog->mUnk_00, heap, 1);
+    CreateModelNsbtpAnims(&dog->mUnk_00, heap, 1);
     animKind = dog->mUnk_88;
     anim = NULL;
     switch (animKind) {
@@ -190,8 +190,8 @@ void *CreateFieldViewerView3d(NNSFndHeapHandle heap) {
             anim = gFieldViewer->mWalkAnm;
             break;
     }
-    func_020ca7c8(&dog->mUnk_00, anim);
-    func_020ca4b0(&dog->mUnk_00.mNode, UpdateFieldViewerDog);
+    SetModelNsbcaAnim(&dog->mUnk_00, anim);
+    SetNodeUpdateCallback(&dog->mUnk_00.mNode, UpdateFieldViewerDog);
     return gFieldViewerView3d;
 }
 
@@ -266,11 +266,11 @@ void UpdateFieldViewer(void) {
     MtxFx43 yawMtx;
     Vec3 fromTarget;
 
-    func_020ca618(gFieldViewer->mView3d);
-    viewCamera = func_020ca604(gFieldViewerView3d);
+    DrawView3d(gFieldViewer->mView3d);
+    viewCamera = GetView3dCamera(gFieldViewerView3d);
     G3i_LookAt_(&viewCamera->mPos, &viewCamera->mUp, &viewCamera->mTarget, 1, &lookAt);
     DrawEffects(&lookAt);
-    camera = func_020ca604(gFieldViewerView3d);
+    camera = GetView3dCamera(gFieldViewerView3d);
     {
         Vec3 yAxis = {0, 0x1000, 0};
 
@@ -301,7 +301,7 @@ void UpdateFieldViewer(void) {
     VEC_CrossProduct(&camera->mForward, &camera->mSide, &camera->mUp);
     VEC_Subtract(&camera->mPos, &camera->mTarget, &fromTarget);
     AddScaledVec3(-VEC_Mag(&fromTarget), &camera->mForward, &camera->mTarget, &camera->mPos);
-    moveCamera = func_020ca604(gFieldViewerView3d);
+    moveCamera = GetView3dCamera(gFieldViewerView3d);
     lift = 0;
     if ((u16) (gKeyState.mDown & 2) != 0) {
         lift = -0x333;
@@ -311,7 +311,7 @@ void UpdateFieldViewer(void) {
     }
     moveCamera->mPos.y += lift;
     moveCamera->mTarget.y += lift;
-    moveCamera = func_020ca604(gFieldViewerView3d);
+    moveCamera = GetView3dCamera(gFieldViewerView3d);
     dolly = 0;
     if ((u16) (gKeyState.mDown & 0x200) != 0) {
         dolly = -0x333;
@@ -342,8 +342,8 @@ void UpdateFieldViewer(void) {
         }
     }
     UpdateEffects();
-    func_020ca5ec(gFieldViewerView3d, 0);
-    func_020ca5ec(gFieldViewerView3d, 1);
+    GetView3dLight(gFieldViewerView3d, 0);
+    GetView3dLight(gFieldViewerView3d, 1);
     if (gFieldViewerAxisNegY.x != 0 || gFieldViewerAxisNegY.y != 0 || gFieldViewerAxisNegY.z != 0) {
         VEC_Fx16Normalize(&gFieldViewerAxisNegY, &negYDir);
     }

@@ -138,7 +138,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     void *dog;
     struct DogSaveData *save;
     s32 refusal;
-    struct Unk020dc008 *task;
+    struct FieldModeWork *task;
     s32 purpose;
     struct DogSelectArgs *args;
     struct Unk0214d750B *walkClock;
@@ -150,10 +150,10 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     save = GetDogSaveData(dog);
     refusal = -1;
     task = data_02159e74->mUnk_04;
-    if (task->mUnk_00 != 7) {
+    if (task->mKind != 7) {
         purpose = 0;
     } else {
-        args = task->mUnk_1c;
+        args = task->mArgs;
         purpose = args->mPurpose;
     }
     switch (purpose) {
@@ -351,7 +351,7 @@ void UpdateDogSelectState(struct Unk0203b934_108 *field) {
 
 void NopDogSelectTaskCallback(void) {}
 
-void SetDogSelectTaskResult(struct Unk020dc008 *task) {
+void SetDogSelectTaskResult(struct FieldModeWork *task) {
     struct DogSelectArgs *args;
     s32 dogSlot;
     struct DogSaveData *save;
@@ -360,9 +360,9 @@ void SetDogSelectTaskResult(struct Unk020dc008 *task) {
     if (data_02159e94->mUnk_6c == -1) {
         return;
     }
-    task->mUnk_04 = 1;
-    task->mUnk_0c = 1;
-    args = task->mUnk_1c;
+    task->mState = 1;
+    task->mDone = 1;
+    args = task->mArgs;
     if (!args) {
         return;
     }
@@ -394,16 +394,16 @@ void SetDogSelectTaskResult(struct Unk020dc008 *task) {
     args->mClass = -1;
 }
 
-void UpdateDogSelectTask(struct Unk020dc008 *task) {
+void UpdateDogSelectTask(struct FieldModeWork *task) {
     s32 step;
 
-    step = task->mUnk_04;
+    step = task->mState;
     switch (step) {
         default:
             return;
         case 0:
-            task->mUnk_04 = 0x400;
-            task->mUnk_06 = 0;
+            task->mState = 0x400;
+            task->mStateFrames = 0;
             return;
         case 0x400:
             SetDogSelectTaskResult(task);
@@ -411,12 +411,12 @@ void UpdateDogSelectTask(struct Unk020dc008 *task) {
     }
 }
 
-s32 GetDogSelectMessageVariant(struct Unk020dc008 *task) {
+s32 GetDogSelectMessageVariant(struct FieldModeWork *task) {
     s32 variant;
     struct DogSelectArgs *args;
 
     variant = 0;
-    args = task->mUnk_1c;
+    args = task->mArgs;
     switch (args->mPurpose) {
         case 0:
             return variant;
@@ -439,21 +439,21 @@ s32 GetDogSelectMessageVariant(struct Unk020dc008 *task) {
     return variant;
 }
 
-struct Unk020dc008 *CreateDogSelectTask(NNSFndHeapHandle heap, void *args) {
-    struct Unk020dc008 *task;
+struct FieldModeWork *CreateDogSelectTask(NNSFndHeapHandle heap, void *args) {
+    struct FieldModeWork *task;
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mUnk_00 = 7;
-    task->mUnk_14 = NopDogSelectTaskCallback;
-    task->mUnk_10 = UpdateDogSelectTask;
-    task->mUnk_1c = args;
+    task->mKind = 7;
+    task->mCallback = NopDogSelectTaskCallback;
+    task->mUpdate = UpdateDogSelectTask;
+    task->mArgs = args;
     return task;
 }
 
 void NopFieldExitTaskCallback(void) {}
 
-void ApplyFieldExitRequest(struct Unk020dc008 *task) {
+void ApplyFieldExitRequest(struct FieldModeWork *task) {
     s32 request;
     struct HomeFieldArgs *args;
     struct HomeFieldArgs *secondArgs;
@@ -463,107 +463,107 @@ void ApplyFieldExitRequest(struct Unk020dc008 *task) {
     request = data_02159e94->mUnk_100;
     switch (request) {
         case 1:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 2;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 2;
             break;
         case 7:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 9;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 9;
             break;
         case 3:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 5;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 5;
             break;
         case 4:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 6;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 6;
             break;
         case 5:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 7;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 7;
             break;
         case 6:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 8;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 8;
             break;
         case 8:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0xa;
-            args = task->mUnk_1c;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0xa;
+            args = task->mArgs;
             if (args) {
                 args->mUnk_08 = data_02159e94->mUnk_7c;
             }
             break;
         case 9:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0xb;
-            secondArgs = task->mUnk_1c;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0xb;
+            secondArgs = task->mArgs;
             if (secondArgs) {
                 secondArgs->mUnk_08 = data_02159e94->mUnk_7c;
             }
             break;
         case 0x14:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0x18;
-            thirdArgs = task->mUnk_1c;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0x18;
+            thirdArgs = task->mArgs;
             if (thirdArgs) {
                 thirdArgs->mUnk_08 = data_02159e94->mUnk_7c;
             }
             break;
         case 0xa:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0xd;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0xd;
             break;
         case 0xc:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0xf;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0xf;
             break;
         case 0xd:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0x10;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0x10;
             break;
         case 0xe:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0x11;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0x11;
             break;
         case 0x10:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0x13;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0x13;
             break;
         case 0x11:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0x14;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0x14;
             break;
         case 0x13:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
-            task->mUnk_18 = 0x16;
-            lastArgs = task->mUnk_1c;
+            task->mState = 1;
+            task->mDone = 1;
+            task->mNextActivity = 0x16;
+            lastArgs = task->mArgs;
             if (!lastArgs) {
                 return;
             }
             lastArgs->mUnk_04 = data_02159e94->mUnk_11a;
-            lastArgs = task->mUnk_1c;
+            lastArgs = task->mArgs;
             lastArgs->mUnk_06 = data_02159e94->mUnk_11c;
             break;
         case 2:
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
+            task->mState = 1;
+            task->mDone = 1;
             break;
         default:
             break;

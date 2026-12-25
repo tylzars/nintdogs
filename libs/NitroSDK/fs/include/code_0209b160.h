@@ -4,7 +4,7 @@
 #include "main/code_020d21e4.h"
 #include "code_02088dd0.h"
 
-struct Unk020dc008;
+struct FieldModeWork;
 struct View3d;
 struct ModelObject;
 #include "graphic_resource_unpack.h"
@@ -246,7 +246,7 @@ struct PanelHandlers {
 struct Unk02159e74B {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020dc008 *mUnk_04;
+    /* 04 */ struct FieldModeWork *mUnk_04;
     /* 08 */ struct View3d *mUnk_08;
     /* 0c */ struct Unk02006cb4 *mUnk_0c;
     /* 10 */ struct Unk02006cb4 *mUnk_10;

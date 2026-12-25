@@ -363,7 +363,7 @@ u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
         case 0x30005:
             trickDog = GetDogObject(gFieldSetup->mUnk_0e);
             if (trickDog != NULL) {
-                text = func_020cabcc(GetDogSex(trickDog), variant);
+                text = GetDogSexWord(GetDogSex(trickDog), variant);
             }
             break;
     }

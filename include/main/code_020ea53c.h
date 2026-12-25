@@ -7,14 +7,14 @@ struct Unk0203b934_108;
 struct DogHotelModeWork;
 
 struct DogHotelModeWork {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ u16 mKind;
+    /* 02 */ u16 mTimer;
     /* 04 */ u16 mState;
     /* 06 */ u16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mDone;
-    /* 10 */ void (*mUnk_10)();
-    /* 14 */ void (*mUnk_14)();
+    /* 10 */ void (*mUpdate)();
+    /* 14 */ void (*mCallback)();
     /* 18 */ s32 mNextActivity;
     /* 1c */ s32 mBackPressed;
     /* 20 */ s32 mSelectDone;

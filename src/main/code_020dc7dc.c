@@ -75,7 +75,7 @@
 #include "ov006/code_021625d0.h"
 #include "sin_cos_table.h"
 
-s16 data_02159e90;
+s16 gItemListPrevState;
 
 void RequestFieldStateEx(struct Unk0203b934_108 *control, s32 state, s32 arg) {
     control->mUnk_28 = state;
@@ -84,7 +84,7 @@ void RequestFieldStateEx(struct Unk0203b934_108 *control, s32 state, s32 arg) {
     control->mUnk_30 = 0;
     switch (state) {
         case 5:
-            data_02159e90 = control->mUnk_26;
+            gItemListPrevState = control->mUnk_26;
             return;
         case 0xc:
             RequestOptionTopScene();
@@ -171,7 +171,7 @@ BOOL IsFieldLeaveDone(struct Unk0203b934_108 *control) {
     return done;
 }
 
-s32 func_020deb3c(void) {
+s32 GetButtonInput(void) {
     s32 result;
 
     result = -1;
@@ -185,7 +185,7 @@ s32 func_020deb3c(void) {
     return result;
 }
 
-s32 func_020deb00(void) {
+s32 GetFieldTapInput(void) {
     s32 result;
 
     result = -1;
@@ -198,10 +198,11 @@ s32 func_020deb00(void) {
     return result;
 }
 
-static inline s32 func_020de854_inline(struct Unk02158ac4 *a0) {
-    return a0 ? a0->mResult : -1;
+static inline s32 GetRecognizedIndex(struct Unk02158ac4 *recognizer) {
+    return recognizer ? recognizer->mResult : -1;
 }
-void func_020de854(struct Unk0203b934_108 *control) {
+// Stores what was heard or tapped this frame; in a lesson, starts it or shows why not
+void UpdateHeardInput(struct Unk0203b934_108 *control) {
     s32 keepTimer;
     struct Console *console;
     struct Unk02158ac4 *voice;
@@ -257,8 +258,8 @@ void func_020de854(struct Unk0203b934_108 *control) {
         }
     } else if (control->mUnk_4c(control) != 0) {
         voice = gMicRecognizer;
-        if (func_020de854_inline(voice) != -1) {
-            control->mUnk_34 = func_020de854_inline(voice);
+        if (GetRecognizedIndex(voice) != -1) {
+            control->mUnk_34 = GetRecognizedIndex(voice);
             dog = gMicRecognizer->mResultSlot;
             if (dog >= 0) {
                 control->mUnk_38 |= (1 << dog);
@@ -289,7 +290,7 @@ void func_020de854(struct Unk0203b934_108 *control) {
     control->mUnk_46 = 0x3c;
 }
 
-void func_020de73c(struct Unk0203b934_108 *control) {
+void UpdateDogItemInUse(struct Unk0203b934_108 *control) {
     s16 i;
     s16 j;
     void *dog;
@@ -323,11 +324,12 @@ void func_020de73c(struct Unk0203b934_108 *control) {
     control->mUnk_24 = 2;
 }
 
-s32 func_020de734(void) {
+s32 CanNeverHear(void) {
     return 0;
 }
 
-s32 func_020de630(struct Unk0203b934_108 *control) {
+// FALSE while a dog is brought away (display swap set); pauses or resumes voice sampling by item
+s32 CanHearAndSetSampling(struct Unk0203b934_108 *control) {
     s32 allowed;
     s32 itemId;
     s32 micOn;
@@ -362,22 +364,22 @@ s32 func_020de630(struct Unk0203b934_108 *control) {
     return allowed;
 }
 
-s32 func_020de628(void) {
+s32 CanAlwaysHear(void) {
     return 1;
 }
 
-s32 func_020de614(struct Unk0203b934_108 *control) {
+s32 CanHearInDiscDogRound(struct Unk0203b934_108 *control) {
     return (control->mUnk_20 & 1) != 0;
 }
 
-s32 func_020de5c8(void) {
+s32 CanHearInDogShowRound(void) {
     s32 allowed;
-    struct Unk020dc008 *work;
+    struct FieldModeWork *work;
     s32 inState;
 
     allowed = 0;
     work = data_02159e74->mUnk_04;
-    inState = work->mUnk_00 == 6 ? work->mUnk_04 == 0x803 : 0;
+    inState = work->mKind == 6 ? work->mState == 0x803 : 0;
     if (inState != 0) {
         allowed = 1;
     }
@@ -499,7 +501,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
                 control->mUnk_40 = 0;
             }
         } else {
-            func_020de854(control);
+            UpdateHeardInput(control);
         }
     }
     if (control->mUnk_130 >= 0) {
@@ -654,7 +656,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             break;
     }
     if ((control->mUnk_20 & 8) != 0) {
-        func_020de73c(control);
+        UpdateDogItemInUse(control);
     }
     if (control->mUnk_70 != 0) {
         Vec3 rightAxis;
@@ -772,8 +774,8 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     u32 dogState;
 
     control = HeapAlloc(heap, 0x144);
-    func_020ca530(&control->mUnk_00, 0xff);
-    func_020ca4b0(&control->mUnk_00, UpdateFieldControl);
+    InitObjectNode(&control->mUnk_00, 0xff);
+    SetNodeUpdateCallback(&control->mUnk_00, UpdateFieldControl);
     control->mUnk_1c = GetFieldCamera();
     control->mUnk_20 = 0;
     control->mUnk_24 = 0;
@@ -791,8 +793,8 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     control->mUnk_40 = 0;
     control->mUnk_44 = 0;
     control->mUnk_46 = 0;
-    control->mUnk_48 = func_020deb3c;
-    control->mUnk_4c = func_020de734;
+    control->mUnk_48 = GetButtonInput;
+    control->mUnk_4c = CanNeverHear;
     control->mUnk_50 = 0;
     control->mUnk_54 = 0;
     control->mUnk_56 = 0;
@@ -872,7 +874,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     control->mUnk_128.mUnk_04 = -1;
     control->mUnk_130 = -1;
     control->mUnk_134 = -1;
-    control->mUnk_138 = 0;
+    control->mUnk_138 = NULL;
     control->mUnk_13c = NULL;
     control->mUnk_140 = NULL;
     switch (gFieldSetup->mUnk_00) {
@@ -880,7 +882,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 1;
             control->mUnk_20 |= 8;
             control->mUnk_20 |= 2;
-            control->mUnk_4c = func_020de630;
+            control->mUnk_4c = CanHearAndSetSampling;
             if (gIsTitlePending != 0) {
                 control->mUnk_26 = 1;
                 RequestTitleScene();
@@ -1010,11 +1012,11 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                     }
                     break;
                 case -1:
-                    if (data_02159e98 != 0) {
+                    if (gInteriorNoticePending != 0) {
                         control->mUnk_128.mUnk_00 = 2;
                         control->mUnk_128.mUnk_02 = 0;
                         control->mUnk_128.mUnk_04 = 0xc84;
-                        data_02159e98 = 0;
+                        gInteriorNoticePending = 0;
                     }
                     break;
             }
@@ -1023,7 +1025,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 1;
             control->mUnk_20 |= 8;
             control->mUnk_20 |= 2;
-            control->mUnk_4c = func_020de630;
+            control->mUnk_4c = CanHearAndSetSampling;
             control->mUnk_26 = 2;
             control->mUnk_130 = -2;
             if (HasNetPartnerItem() == 0) {
@@ -1042,7 +1044,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 1;
             control->mUnk_20 |= 8;
             control->mUnk_20 |= 2;
-            control->mUnk_4c = func_020de630;
+            control->mUnk_4c = CanHearAndSetSampling;
             control->mUnk_134 = -2;
             control->mUnk_26 = 2;
             control->mUnk_128.mUnk_00 = 2;
@@ -1053,7 +1055,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 1;
             control->mUnk_20 |= 8;
             control->mUnk_20 |= 2;
-            control->mUnk_4c = func_020de630;
+            control->mUnk_4c = CanHearAndSetSampling;
             control->mUnk_26 = 2;
             control->mUnk_128.mUnk_00 = 2;
             control->mUnk_128.mUnk_02 = 0;
@@ -1063,7 +1065,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 1;
             control->mUnk_20 |= 8;
             control->mUnk_20 |= 2;
-            control->mUnk_4c = func_020de628;
+            control->mUnk_4c = CanAlwaysHear;
             control->mUnk_26 = 18;
             switch (gFieldSetup->mUnk_1a) {
                 case 2:
@@ -1089,7 +1091,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             }
             break;
         case 12:
-            control->mUnk_4c = func_020de628;
+            control->mUnk_4c = CanAlwaysHear;
             control->mUnk_26 = 44;
             reg_GX_POWCNT &= ~0x8000;
             break;
@@ -1105,12 +1107,12 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 0x10;
             control->mUnk_24 = 2;
             InitDiscDogCompeState(control);
-            control->mUnk_48 = func_020deb00;
-            control->mUnk_4c = func_020de614;
+            control->mUnk_48 = GetFieldTapInput;
+            control->mUnk_4c = CanHearInDiscDogRound;
             break;
         case 3:
             control->mUnk_24 = 0;
-            control->mUnk_48 = func_020deb00;
+            control->mUnk_48 = GetFieldTapInput;
             reg_GX_POWCNT &= ~0x8000;
             if (data_02159e74->mUnk_00 != 0) {
                 control->mUnk_26 = 27;
@@ -1127,8 +1129,8 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 2;
             control->mUnk_24 = 0;
             control->mUnk_26 = 30;
-            control->mUnk_48 = func_020deb00;
-            control->mUnk_4c = func_020de5c8;
+            control->mUnk_48 = GetFieldTapInput;
+            control->mUnk_4c = CanHearInDogShowRound;
             reg_GX_POWCNT &= ~0x8000;
             break;
         l1:
@@ -1193,7 +1195,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             break;
         case 9:
             control->mUnk_20 |= 8;
-            control->mUnk_4c = func_020de628;
+            control->mUnk_4c = CanAlwaysHear;
             control->mUnk_24 = 0;
             if (gWalkRun->mUnk_00 != 0) {
                 control->mUnk_26 = 40;
@@ -1227,14 +1229,14 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
     return control;
 }
 
-s32 data_02159e98;
+s32 gInteriorNoticePending;
 
 struct Unk0203b934_108 **ClearFieldControlPointer(void) {
     data_02159e94 = NULL;
     return &data_02159e94;
 }
 
-struct OwnedItem *func_020dcbd0(s32 index) {
+struct OwnedItem *GetItemSlotWrapper(s32 index) {
     return GetItemSlot(index);
 }
 
@@ -1259,7 +1261,7 @@ void OpenPendingFieldMessage(struct Unk0203b934_108 *control) {
     message->mUnk_04 = -1;
 }
 
-s32 func_020dcaec(void) {
+BOOL IsAnyDogPresent(void) {
     s32 found;
     s16 i;
     void *dog;
@@ -1362,7 +1364,7 @@ s32 ComputeDiscCatchPoints(s32 catchKind, s32 *rankOut, s32 *distanceOut) {
     distance = 0;
     v5 = field->mUnk_0c;
     if (itemIndex < 0 || gItemManager->mItemCount <= itemIndex) {
-        item = 0;
+        item = NULL;
     } else {
         item = gItemManager->mItems[itemIndex];
     }

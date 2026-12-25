@@ -85,7 +85,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     work->mSplashEmitter = NULL;
     work->mWaterAlpha = 0;
     SetAllMaterialPolyAttrMaskBits(item->mModelObject.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
-    func_020ca944(&item->mModelObject, heap, 1);
+    CreateModelNsbtaAnims(&item->mModelObject, heap, 1);
     snprintf(path, 0x40, gShowerNsbtaPath, item->mArcName);
     InitShowerNsbtaAnim(item->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(path), 0));
 }

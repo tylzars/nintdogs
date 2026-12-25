@@ -111,19 +111,19 @@ void OffsetScreenPalette(u16 *entry, s32 count, s32 palette) {
     }
 }
 
-void PlaceSlidingCells(s32 layer, struct Unk020ecc60 *table, s32 elapsed, s32 total) {
+void PlaceSlidingCells(s32 layer, struct SlidingCell *table, s32 elapsed, s32 total) {
     s32 remaining;
     s32 cellId;
-    struct Unk020ecc60 *entry;
+    struct SlidingCell *entry;
 
     entry = table;
-    cellId = entry->mUnk_04;
+    cellId = entry->mCell;
     if (cellId == 0xffff) {
         return;
     }
     remaining = total - elapsed;
     do {
-        SetCellShift(layer, cellId, entry->mUnk_08 * remaining / total, entry->mUnk_0c * remaining / total);
-        cellId = (++entry)->mUnk_04;
+        SetCellShift(layer, cellId, entry->mOffsetX * remaining / total, entry->mOffsetY * remaining / total);
+        cellId = (++entry)->mCell;
     } while (cellId != 0xffff);
 }

@@ -63,7 +63,7 @@ void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow) {
     if (!item->mShadow) {
         return;
     }
-    func_020ca7a0(&item->mShadow->mModelObject, TakePolygonId(1));
+    SetModelPolygonId(&item->mShadow->mModelObject, TakePolygonId(1));
     hiddenShadow = item->mShadow;
     hiddenShadow->mModelObject.mModelFlags |= 1;
     unlistedShadow = item->mShadow;
@@ -245,8 +245,8 @@ void UpdateItem(struct ItemObject *item) {
         func_02112bb8(&item->mStatus.mMoveLevel, &moved, 0, addBoost, 0);
     }
     if (item->mModelObject.mModel != NULL && item) {
-        func_020ca750(&item->mModelObject,
-                      (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(&item->mModelObject, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) |
+                                                     (gEmissionColor.mUnk_02 << 0xa)));
     }
     item->mPrevPos = item->mMotion.mPos;
     UpdateModelAnims(item);

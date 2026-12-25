@@ -73,13 +73,13 @@ void func_020c4abc(struct ItemObject *a0, NNSFndHeapHandle a1) {
     v1 = a0->mWork;
     v1->mUnk_00 = GetItemPhysicsParams(0x1f);
     ApplyItemPhysicsParams(0x1f, a0);
-    func_020ca9b8(&a0->mModelObject, a1, 1);
+    CreateModelNsbcaAnims(&a0->mModelObject, a1, 1);
     snprintf(b0, 0x40, "%s:Tbird.nsbca", a0->mArcName);
     v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b0), 0);
     v2 = a0->mModelObject.mNsbcaAnims;
     SetNsbcaAnim(v2, v4);
     func_020c4abc_inline((struct Unk020c93d4 *) &v2->mUnk_14.mUnk_00);
-    func_020ca970(&a0->mModelObject, a1, 1);
+    CreateModelNsbtpAnims(&a0->mModelObject, a1, 1);
     snprintf(b64, 0x40, "%s:Tbird.nsbtp", a0->mArcName);
     v4 = GetFileEntryByIndex(ArchiveFileGetAddress(b64), 0);
     v3 = a0->mModelObject.mNsbtpAnims;

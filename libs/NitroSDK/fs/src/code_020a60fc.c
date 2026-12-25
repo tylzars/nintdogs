@@ -184,7 +184,7 @@ struct ItemManager *CreateItemManager(s32 *heap) {
     gItemManager->mUnk_24 = 0;
     gItemManager->mUnk_28 = CreateModelLoader(heap);
     gItemManager->mUnk_28->mUnk_2c = ItemLoadCallback;
-    func_020c8aa0(gItemManager->mUnk_28);
+    AllocModelLoaderVram(gItemManager->mUnk_28);
     func_020066f0(8, PrintItemDebug);
     return gItemManager;
 }
@@ -197,7 +197,7 @@ struct ItemManager **ReleaseItemManager(void) {
 }
 
 void AddItemsToView3d(struct DogObject *view) {
-    func_020c8a88(gItemManager->mUnk_28, view);
+    AddModelLoaderToView(gItemManager->mUnk_28, view);
 }
 
 void AddItemToManager(struct ItemObject *item) {
@@ -263,7 +263,7 @@ void ReleaseItems(void) {
         }
     }
     RemoveDogRecentItems();
-    if (func_020c8380(gItemManager->mUnk_28) != 0) {
+    if (RequestModelRelease(gItemManager->mUnk_28) != 0) {
         gItemManager->mUnk_2c = ITEM_LOAD_UNLOADING;
     } else {
         gItemManager->mUnk_2c = ITEM_LOAD_IDLE;
@@ -336,7 +336,7 @@ BOOL IsAnyItemTouchHeld(void) {
 }
 
 void UpdateItemLoader(void) {
-    func_020c85d0(gItemManager->mUnk_28);
+    UpdateModelLoader(gItemManager->mUnk_28);
 }
 
 s32 RunItemDisplayCallbacks(void) {
@@ -445,15 +445,15 @@ BOOL StartItemLoad(s32 unused, s32 kind) {
         }
         if (hasShadow != 0) {
             loader = gItemManager->mUnk_28;
-            func_020c85b4(loader);
-            func_020c83b8(loader, modelIndex, objectCount, 0x218);
-            func_020c83b8(loader, 0x5e, objectCount, 0x88);
-            func_020c83a0(loader);
+            ResetModelRequests(loader);
+            AddItemModelRequest(loader, modelIndex, objectCount, 0x218);
+            AddItemModelRequest(loader, 0x5e, objectCount, 0x88);
+            StartModelLoad(loader);
         } else {
             plainLoader = gItemManager->mUnk_28;
-            func_020c85b4(plainLoader);
-            func_020c83b8(plainLoader, modelIndex, objectCount, 0x218);
-            func_020c83a0(plainLoader);
+            ResetModelRequests(plainLoader);
+            AddItemModelRequest(plainLoader, modelIndex, objectCount, 0x218);
+            StartModelLoad(plainLoader);
         }
     }
     gItemManager->mUnk_2c = ITEM_LOAD_LOADING;

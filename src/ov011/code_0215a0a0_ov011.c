@@ -58,19 +58,19 @@ void SetupDogViewerModel(struct Unk020c7c48W *loader, s32 isUnload) {
     model = loader->mUnk_94;
     heap = loader->mUnk_6c;
     model->mModelObject.mModelFlags |= 4;
-    func_020ca78c(&model->mModelObject, 0x5294);
-    func_020ca750(&model->mModelObject, 0x4210);
-    func_020ca9b8(&model->mModelObject, heap, 1);
-    func_020ca4b0(&model->mModelObject.mNode, UpdateDogViewerModel);
+    SetModelDiffuse(&model->mModelObject, 0x5294);
+    SetModelEmission(&model->mModelObject, 0x4210);
+    CreateModelNsbcaAnims(&model->mModelObject, heap, 1);
+    SetNodeUpdateCallback(&model->mModelObject.mNode, UpdateDogViewerModel);
     model->mTail1NodeIndex =
         NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail1NodeName);
     model->mTail2NodeIndex =
         NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail2NodeName);
     model->mTail3NodeIndex =
         NNS_G3dGetResDictIdxByName(&model->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, gTail3NodeName);
-    func_020ca7d8(&model->mModelObject, (s16) model->mTail1NodeIndex, RotateDogViewerTail1);
-    func_020ca7d8(&model->mModelObject, (s16) model->mTail2NodeIndex, RotateDogViewerTail2);
-    func_020ca7d8(&model->mModelObject, (s16) model->mTail3NodeIndex, RotateDogViewerTail3);
+    SetModelNodeCallback(&model->mModelObject, (s16) model->mTail1NodeIndex, RotateDogViewerTail1);
+    SetModelNodeCallback(&model->mModelObject, (s16) model->mTail2NodeIndex, RotateDogViewerTail2);
+    SetModelNodeCallback(&model->mModelObject, (s16) model->mTail3NodeIndex, RotateDogViewerTail3);
     model->mUnk_94 = 0;
     model->mTailEaseRate = 0x1000;
     model->mTailAngleY = 0;
@@ -83,7 +83,7 @@ struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
 
     viewer = HeapAlloc(heap, 0x908);
     viewer->mView3d = NULL;
-    viewer->mDogLoader = func_020c8068(heap, NULL, 0xa4, 0);
+    viewer->mDogLoader = CreateDogLoader(heap, NULL, 0xa4, 0);
     viewer->mDogLoader->mUnk_74 = (s32(*)()) SetupDogViewerModel;
     zero = 0;
     MIi_CpuClear16(*(u16 *) &zero, &viewer->mDog, 0x85c);
@@ -147,25 +147,25 @@ void *CreateDogViewerView3d(NNSFndHeapHandle heap) {
 
     InitG3dManager(heap);
     AddModelRes(&gDogViewer->mDogLoader->mUnk_98);
-    fieldRes = func_020ca3a8(heap, LoadFieldModel(heap, 0));
-    shadowRes = func_020ca3a8(heap, LoadDogShadowModel(heap));
-    func_020c8000(gDogViewer->mDogLoader);
+    fieldRes = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
+    shadowRes = FindOrAddModelRes(heap, LoadDogShadowModel(heap));
+    AllocDogLoaderVram(gDogViewer->mDogLoader);
     SetupModelResList();
     InitView3dParams(&params);
     params.mCameraCallback = (struct ObjectNode * (*) ()) CreateDogViewerCamera;
     params.mLightCount = 3;
     params.mLightCallback = (struct ObjectNode * (*) ()) CreateDogViewerLight;
     view3d = CreateView3d(heap, &params);
-    group = func_020ca5d4(view3d, 0);
-    func_020ca4f4(group, func_020caa6c(heap, 0x88, fieldRes));
-    shadow = func_020caa6c(heap, 0x88, shadowRes);
+    group = GetView3dNode(view3d, 0);
+    AddChildNode(group, CreateModelObject(heap, 0x88, fieldRes));
+    shadow = CreateModelObject(heap, 0x88, shadowRes);
     shadow->mScale.x = 0xaaa;
     shadow->mScale.y = 0xaaa;
     shadow->mScale.z = 0xaaa;
-    func_020ca4f4(group, &shadow->mNode);
-    func_020c8050(gDogViewer->mDogLoader, view3d);
+    AddChildNode(group, &shadow->mNode);
+    AddDogLoaderToView(gDogViewer->mDogLoader, view3d);
     viewer = gDogViewer;
-    func_020c7fa4(viewer->mDogLoader, viewer->mDog.mBreed, 0);
+    LoadDogArcAndWait(viewer->mDogLoader, viewer->mDog.mBreed, 0);
     soundViewer = gDogViewer;
     sound = &soundViewer->mSound;
     anim = soundViewer->mAnimIndex;
@@ -211,7 +211,7 @@ void InitDogViewer(void) {
     SetG3xClearColor(display, 0xfc00);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     LoadDogKeepArchive(heap);
-    func_020c81b8(heap, 1);
+    CreateDogAnmBufferPool(heap, 1);
     gDogViewer = CreateDogViewer(heap);
     InitDisplayFromSettings(display);
     gDogViewer->mView3d = CreateDogViewerView3d(heap);
@@ -255,7 +255,7 @@ void UpdateDogViewer(void) {
     prevAnim = gDogViewer->mAnimIndex;
     if (gDogViewer->mViewInputEnabled != 0 && (u16) (gKeyState.mPressed & 1) != 0) {
         if (loader->mUnk_94 != NULL) {
-            func_020c7f84(loader);
+            RequestDogModelRelease(loader);
         } else {
             breed = gDogViewer->mDog.mBreed;
             breedInfo = &data_02130384[breed];
@@ -343,14 +343,14 @@ void UpdateDogViewer(void) {
             model = gDogViewer->mDogLoader->mUnk_94;
             modelAnim = model->mModelObject.mNsbcaAnims;
             snprintf(path, 0x40, gKeepNsbcaPathFormat, animInfo->mFileName);
-            func_020ca7c8(&model->mModelObject, FindDogKeepEntry(path));
+            SetModelNsbcaAnim(&model->mModelObject, FindDogKeepEntry(path));
             SetDogViewerSoundAnim(0);
             modelAnim->mUnk_14.mUnk_00 = 0;
         }
     }
     UpdateDogLoader(loader);
     G3X_SetToonTable(gDogViewerToonTable);
-    func_020ca618(gDogViewer->mView3d);
+    DrawView3d(gDogViewer->mView3d);
     if (loader->mUnk_94 != NULL) {
         model = loader->mUnk_94;
         anims = model->mModelObject.mNsbcaAnims;
@@ -385,7 +385,7 @@ s32 RunDogViewer(void) {
     RunFramesUntilFaded(UpdateDogViewer, UploadDogViewerTex);
     ReleaseG3dManager();
     ReleaseDogKeepArchive();
-    func_020c81a4();
+    ClearDogAnmBufferPoolPointer();
     DisableAllBanksAndNullDisplaySettings();
     func_02006894();
     *(&gDogViewer) = NULL;

@@ -38,7 +38,7 @@
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 
-struct Unk020dc008 *data_02159e8c;
+struct FieldModeWork *gFieldModeWork;
 
 void ScoreDiscCatch(s32 catchKind) {
     struct Unk0203b934_108 *control;
@@ -110,7 +110,8 @@ s32 GetFieldItemState(void) {
     return state;
 }
 
-void func_020dc5cc(s32 number) {
+// Requests the item of the given competition place
+void RequestPlaceItemLoad(s32 number) {
     struct Unk0203b934_108 *control;
 
     switch (number) {
@@ -256,11 +257,12 @@ struct Unk0203b934_108 *RemoveFrontDog(struct Unk0203b934_108 *control, s32 dog)
     return control;
 }
 
-void func_020dc1f4(s32 itemId) {
-    s32 v1;
+// Clears the field item, remembering it if its category is 2, 7 or 15 and more are owned
+void RemoveFieldItem(s32 itemId) {
+    s32 category;
 
-    v1 = GetItemCategory(itemId);
-    if ((v1 == 2 || v1 == 7 || v1 == 0xf) && GetItemCount(0, itemId) > 0) {
+    category = GetItemCategory(itemId);
+    if ((category == 2 || category == 7 || category == 0xf) && GetItemCount(0, itemId) > 0) {
         data_02159e94->mUnk_7e = itemId;
     }
     data_02159e94->mUnk_7c = -1;
@@ -334,11 +336,11 @@ void UpdateFieldItemLoad(struct Unk0203b934_108 *control) {
 }
 
 void RunFieldModeWorkCallback(void) {
-    struct Unk020dc008 *work;
+    struct FieldModeWork *work;
     void (*callback)();
 
-    work = data_02159e8c;
-    callback = work->mUnk_14;
+    work = gFieldModeWork;
+    callback = work->mCallback;
     if (callback == NULL) {
         return;
     }
@@ -348,19 +350,19 @@ void RunFieldModeWorkCallback(void) {
 enum func_020dc008_inline_enum { func_020dc008_inline_enum_0, func_020dc008_inline_enum_1 };
 
 void InitFieldModeWork(void *work) {
-    struct Unk020dc008 *v2 = work;
+    struct FieldModeWork *v2 = work;
     enum func_020dc008_inline_enum v1;
-    v2->mUnk_00 = 0;
-    v2->mUnk_02 = 0;
-    v2->mUnk_04 = 0;
-    v2->mUnk_06 = 0;
-    v2->mUnk_08 = 0;
+    v2->mKind = 0;
+    v2->mTimer = 0;
+    v2->mState = 0;
+    v2->mStateFrames = 0;
+    v2->mStartTimer = 0;
     v1 = -1;
-    v2->mUnk_0a = v1;
-    v2->mUnk_0c = 0;
-    v2->mUnk_18 = 0;
-    v2->mUnk_10 = NULL;
-    v2->mUnk_14 = NULL;
+    v2->mChosenDogIndex = v1;
+    v2->mDone = 0;
+    v2->mNextActivity = NULL;
+    v2->mUpdate = NULL;
+    v2->mCallback = NULL;
 }
 
 void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *args) {
@@ -428,7 +430,7 @@ void *CreateFieldModeWork(NNSFndHeapHandle heap, s32 mode, s32 compeArgs, void *
             break;
     }
     func_020066f0(0xa, RunFieldModeWorkCallback);
-    data_02159e8c = work;
+    gFieldModeWork = work;
     return work;
 }
 

@@ -46,11 +46,11 @@ void *CreateCompeTextView3d(NNSFndHeapHandle heap) {
     struct View3dParams sceneParams;
 
     InitG3dManager(heap);
-    modelResource = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    modelResource = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     SetupModelResList();
     InitView3dParams(&sceneParams);
     view = CreateView3d(heap, &sceneParams);
-    camera = func_020ca604(view);
+    camera = GetView3dCamera(view);
     camera->mTarget.x = 0;
     camera->mTarget.y = 0x400;
     camera->mTarget.z = 0;
@@ -60,8 +60,8 @@ void *CreateCompeTextView3d(NNSFndHeapHandle heap) {
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     direction = &camera->mForward;
     func_02006a20(direction, direction);
-    node = func_020ca5d4(view, 0);
-    func_020ca4f4(node, func_020caa6c(heap, 0x88, modelResource));
+    node = GetView3dNode(view, 0);
+    AddChildNode(node, CreateModelObject(heap, 0x88, modelResource));
     return view;
 }
 
@@ -123,7 +123,7 @@ void InitCompeTextScreen(void) {
 void UpdateCompeTextScreen(void) {
     u8 drawRecord[24];
 
-    func_020ca618(gCompeTextScreen->mView3d);
+    DrawView3d(gCompeTextScreen->mView3d);
     {
         struct {
             struct TextAnchor mUnk_00;
@@ -156,7 +156,7 @@ s32 RunCompeTextScreen(void) {
     StartFadeToClear(0x1e);
     do {
         PrepareDisplayFrame();
-        func_020ca618(gCompeTextScreen->mView3d);
+        DrawView3d(gCompeTextScreen->mView3d);
         {
             struct TextAnchor specX = {0x80};
             struct TextAnchor specY = {0xa};

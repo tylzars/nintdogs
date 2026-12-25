@@ -38,185 +38,190 @@
 #include "sound_archive_open_and_lookup.h"
 #include "main/data_0212c9dc.h"
 
-char *data_0214101c = "DFC";
+char *gDogArcMountName = "DFC";
 
-s32 data_02158ad0;
-struct Unk02158accB *data_02158acc;
-FSFileID data_02158ad4[0x267];
+s32 gDogAnmFileIdsReady;
+struct DogAnmBuffer *gDogAnmBufferPool;
+FSFileID gDogAnmFileIds[0x267];
 
-void func_020c82a0(void) {
-    u16 v1;
-    const struct DogAnimData *v3;
-    FSFileID *v4;
-    char b0[132];
+// Looks up once the file ids of the animations under /Dog/Anm/Load/
+void InitDogAnmFileIds(void) {
+    u16 animId;
+    const struct DogAnimData *entry;
+    FSFileID *fileId;
+    char path[132];
 
-    if (data_02158ad0 != 0) {
+    if (gDogAnmFileIdsReady != 0) {
         return;
     }
-    for (v1 = 0; v1 < 0x267; v1++) {
-        v4 = &data_02158ad4[v1];
-        v3 = &data_0212c9dc[v1];
-        if (v3->mIsInArchive == 0) {
-            snprintf(b0, 0x80, "/Dog/Anm/Load/%s.nsbca", v3->mFileName);
-            ConvertPathToFileID(v4, b0);
+    for (animId = 0; animId < 0x267; animId++) {
+        fileId = &gDogAnmFileIds[animId];
+        entry = &data_0212c9dc[animId];
+        if (entry->mIsInArchive == 0) {
+            snprintf(path, 0x80, "/Dog/Anm/Load/%s.nsbca", entry->mFileName);
+            ConvertPathToFileID(fileId, path);
         }
     }
-    data_02158ad0 = 1;
+    gDogAnmFileIdsReady = 1;
 }
 
 void func_020c829c(void) {}
 
-void func_020c81b8(NNSFndHeapHandle a0, s32 a1) {
-    struct Unk02158accB *v1;
-    s16 v2;
-    struct Unk02158accB *v4;
-    struct Unk02158accB *v6;
+// Allocates the animation buffers the dog loaders share
+void CreateDogAnmBufferPool(NNSFndHeapHandle heap, s32 dogCount) {
+    struct DogAnmBuffer *pool;
+    s16 i;
+    struct DogAnmBuffer *buffers;
+    struct DogAnmBuffer *buffer;
 
-    v1 = HeapAlloc(a0, 8);
-    v1->mUnk_00 = (a1 << 2) + 1;
-    v1->mUnk_04 = HeapAlloc(a0, (v1->mUnk_00 * sizeof(struct Unk02158accB)));
-    for (v2 = 0; v2 < v1->mUnk_00; v2++) {
-        v4 = v1->mUnk_04;
-        v6 = &v4[v2];
+    pool = HeapAlloc(heap, 8);
+    pool->mBufferCount = (dogCount << 2) + 1;
+    pool->mBuffers = HeapAlloc(heap, (pool->mBufferCount * sizeof(struct DogAnmBuffer)));
+    for (i = 0; i < pool->mBufferCount; i++) {
+        buffers = pool->mBuffers;
+        buffer = &buffers[i];
         {
-            vu32 b0 = 0;
-            MIi_CpuClearFast(b0, v6, 0x5000);
+            vu32 fill = 0;
+            MIi_CpuClearFast(fill, buffer, 0x5000);
         }
-        InitFile(&v6->mUnk_5000);
-        v6->mUnk_5044 = 0xffff;
-        v6->mUnk_5046 = 0;
+        InitFile(&buffer->mFile);
+        buffer->mAnmId = 0xffff;
+        buffer->mUseCount = 0;
     }
-    data_02158acc = v1;
+    gDogAnmBufferPool = pool;
     func_020066f0(0xc, func_020c829c);
 }
 
-struct Unk02158accB **func_020c81a4(void) {
-    data_02158acc = 0;
-    return &data_02158acc;
+struct DogAnmBuffer **ClearDogAnmBufferPoolPointer(void) {
+    gDogAnmBufferPool = NULL;
+    return &gDogAnmBufferPool;
 }
 
-struct Unk020c7c48W *func_020c8068(void *a0, s32 *a1, s32 a2, s32 a3) {
-    struct Unk020c7c48W *v1;
-    s16 v2;
-    struct Unk02158accB *v4;
-    s32 v6;
-    void *v8;
-    struct Unk020c7c48 *v3;
+// Creates a dog loader; with modelHeap, the model object gets a heap of its own
+struct Unk020c7c48W *CreateDogLoader(void *heap, s32 *modelHeap, s32 objectSize, s32 dogIndex) {
+    struct Unk020c7c48W *loader;
+    s16 i;
+    struct DogAnmBuffer *noBuffer;
+    s32 j;
+    void *recordHeap;
+    struct Unk020c7c48 *slot;
 
-    v1 = HeapAlloc(a0, 0x108);
-    v1->mUnk_00 = 0;
-    v1->mUnk_02 = 0;
-    InitFile(&v1->mUnk_04);
-    InitGroupNode(&v1->mUnk_48);
-    v1->mUnk_6c = CreateFrmHeapFromFront(a0, 0x12800);
-    if (a1 == 0) {
-        v1->mUnk_70 = v1->mUnk_6c;
+    loader = HeapAlloc(heap, 0x108);
+    loader->mUnk_00 = 0;
+    loader->mUnk_02 = 0;
+    InitFile(&loader->mUnk_04);
+    InitGroupNode(&loader->mUnk_48);
+    loader->mUnk_6c = CreateFrmHeapFromFront(heap, 0x12800);
+    if (modelHeap == NULL) {
+        loader->mUnk_70 = loader->mUnk_6c;
     } else {
-        v1->mUnk_70 = CreateFrmHeapFromFront(a1, 0xa28);
+        loader->mUnk_70 = CreateFrmHeapFromFront(modelHeap, 0xa28);
     }
-    v1->mUnk_74 = 0;
-    v1->mUnk_78 = a3;
-    v1->mUnk_7a = 0xffff;
-    v1->mUnk_80 = a2;
-    v1->mUnk_84 = 0;
-    v1->mUnk_88 = 0;
-    v1->mUnk_8c = 0;
-    v1->mUnk_90 = 0;
-    v1->mUnk_94 = 0;
-    InitModelRes(&v1->mUnk_98);
-    v1->mUnk_b0 = 0;
-    v1->mUnk_b4 = 0;
-    v1->mUnk_b8 = 0;
-    v1->mUnk_bc = 0;
-    v3 = v1->mUnk_c0;
-    v4 = 0;
-    for (v2 = 0; v2 < 6; v2++) {
-        v3->mUnk_00 = 1;
-        v3->mUnk_02 = 0;
-        for (v6 = 0; v6 < 2; v6++) {
-            v3->mUnk_04[v6] = v4;
+    loader->mUnk_74 = NULL;
+    loader->mUnk_78 = dogIndex;
+    loader->mUnk_7a = 0xffff;
+    loader->mUnk_80 = objectSize;
+    loader->mUnk_84 = NULL;
+    loader->mUnk_88 = NULL;
+    loader->mUnk_8c = NULL;
+    loader->mUnk_90 = NULL;
+    loader->mUnk_94 = NULL;
+    InitModelRes(&loader->mUnk_98);
+    loader->mUnk_b0 = 0;
+    loader->mUnk_b4 = 0;
+    loader->mUnk_b8 = 0;
+    loader->mUnk_bc = 0;
+    slot = loader->mUnk_c0;
+    noBuffer = 0;
+    for (i = 0; i < 6; i++) {
+        slot->mUnk_00 = 1;
+        slot->mUnk_02 = 0;
+        for (j = 0; j < 2; j++) {
+            slot->mUnk_04[j] = noBuffer;
         }
-        v3++;
+        slot++;
     }
-    v8 = v1->mUnk_70;
-    if (v1->mUnk_6c != v8) {
-        NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) v8, 0x44464357);
+    recordHeap = loader->mUnk_70;
+    if (loader->mUnk_6c != recordHeap) {
+        NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) recordHeap, 0x44464357);
     }
-    NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) v1->mUnk_6c, 0x4446434d);
-    return v1;
+    NNS_FndRecordStateForFrmHeap((NNSFndHeapHandle) loader->mUnk_6c, 0x4446434d);
+    return loader;
 }
 
-void func_020c8050(void *a0, struct DogObject *a1) {
-    struct Unk020c7c48W *v1;
+void AddDogLoaderToView(void *loaderPtr, struct DogObject *view) {
+    struct Unk020c7c48W *loader;
 
-    v1 = a0;
-    func_020ca670(a1, &v1->mUnk_48);
+    loader = loaderPtr;
+    AddView3dNode(view, &loader->mUnk_48);
 }
 
-s32 func_020c8000(struct Unk020c7c48W *a0) {
-    s32 v1;
+s32 AllocDogLoaderVram(struct Unk020c7c48W *loader) {
+    s32 plttKey;
 
-    a0->mUnk_b0 = NNS_GfdDefaultFuncAllocTexVram(0x4a00, 1, 0);
-    v1 = NNS_GfdDefaultFuncAllocPlttVram(0x2c00, 0, 0);
-    a0->mUnk_b8 = v1;
-    return v1;
+    loader->mUnk_b0 = NNS_GfdDefaultFuncAllocTexVram(0x4a00, 1, 0);
+    plttKey = NNS_GfdDefaultFuncAllocPlttVram(0x2c00, 0, 0);
+    loader->mUnk_b8 = plttKey;
+    return plttKey;
 }
 
-s32 func_020c7fa4(struct Unk020c7c48W *a0, s32 a1, s32 a2) {
-    s32 v1;
+// Unless breed is 0xffff, starts the dog archive read and runs the loader until the model is up
+s32 LoadDogArcAndWait(struct Unk020c7c48W *loader, s32 breed, s32 variant) {
+    s32 started;
 
-    v1 = 0;
-    if (a1 != 0xffff) {
-        v1 = StartDogArcLoad(a0, a1, a2);
+    started = 0;
+    if (breed != 0xffff) {
+        started = StartDogArcLoad(loader, breed, variant);
         do {
-            UpdateDogLoader(a0);
+            UpdateDogLoader(loader);
             OS_WaitIrq(1, 1);
-            UploadDogModelTex(a0);
-        } while (a0->mUnk_00 != 4);
+            UploadDogModelTex(loader);
+        } while (loader->mUnk_00 != 4);
     }
-    return v1;
+    return started;
 }
 
-s32 func_020c7f84(struct Unk020c7c48W *a0) {
-    s32 v1;
+BOOL RequestDogModelRelease(struct Unk020c7c48W *loader) {
+    s32 requested;
 
-    v1 = 0;
-    if (a0->mUnk_00 == 4) {
-        v1 = 1;
-        a0->mUnk_00 = 5;
+    requested = 0;
+    if (loader->mUnk_00 == 4) {
+        requested = 1;
+        loader->mUnk_00 = 5;
     }
-    return v1;
+    return requested;
 }
 
-s32 func_020c7e18(struct Unk020c7c48W *a0) {
-    s32 v1;
-    NNSiFndArchiveHeader *v2;
-    s32 v3;
-    u8 b4[16];
-    char b20[64];
+// Once the read ends, loads the archive and takes the model, cells and palette; TRUE while busy, else the flags
+s32 FinishDogArcLoad(struct Unk020c7c48W *loader) {
+    s32 busy;
+    NNSiFndArchiveHeader *header;
+    s32 flags;
+    u8 code[16];
+    char path[64];
 
-    v1 = (a0->mUnk_04.mStat & 1) != 0;
-    if (v1 != 0) {
-        return v1;
+    busy = (loader->mUnk_04.mStat & 1) != 0;
+    if (busy != 0) {
+        return busy;
     }
-    v2 = (NNSiFndArchiveHeader *) ((u8 *) a0->mUnk_84 + 0x60);
-    FS_CloseFile(&a0->mUnk_04);
-    ArchiveLoadFromMemory(a0->mUnk_84, data_0214101c, v2);
-    BuildDogArcCode(b4, 0x10, a0->mUnk_7a, a0->mUnk_7c);
-    snprintf(b20, 0x40, "%s:%s.nsbmd", data_0214101c, b4);
-    SetModelRes(&a0->mUnk_98, ArchiveFileGetAddress(b20));
-    snprintf(b20, 0x40, "%s:%s.bncl", data_0214101c, b4);
-    a0->mUnk_88 = ArchiveFileGetAddress(b20);
-    snprintf(b20, 0x40, "%s:%s.nce.bncd", data_0214101c, b4);
-    a0->mUnk_8c = ArchiveFileGetAddress(b20);
-    snprintf(b20, 0x40, "%s:%s.NCLR", data_0214101c, b4);
-    a0->mUnk_90 = func_02006b68(ArchiveFileGetAddress(b20));
-    ArchiveUnload(a0->mUnk_84);
-    a0->mUnk_84 = 0;
-    a0->mUnk_b4 = 0;
-    a0->mUnk_bc = 0;
-    a0->mUnk_00 = 3;
-    v3 = a0->mUnk_02 | 1;
-    a0->mUnk_02 = v3;
-    return v3;
+    header = (NNSiFndArchiveHeader *) ((u8 *) loader->mUnk_84 + 0x60);
+    FS_CloseFile(&loader->mUnk_04);
+    ArchiveLoadFromMemory(loader->mUnk_84, gDogArcMountName, header);
+    BuildDogArcCode(code, 0x10, loader->mUnk_7a, loader->mUnk_7c);
+    snprintf(path, 0x40, "%s:%s.nsbmd", gDogArcMountName, code);
+    SetModelRes(&loader->mUnk_98, ArchiveFileGetAddress(path));
+    snprintf(path, 0x40, "%s:%s.bncl", gDogArcMountName, code);
+    loader->mUnk_88 = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:%s.nce.bncd", gDogArcMountName, code);
+    loader->mUnk_8c = ArchiveFileGetAddress(path);
+    snprintf(path, 0x40, "%s:%s.NCLR", gDogArcMountName, code);
+    loader->mUnk_90 = func_02006b68(ArchiveFileGetAddress(path));
+    ArchiveUnload(loader->mUnk_84);
+    loader->mUnk_84 = NULL;
+    loader->mUnk_b4 = 0;
+    loader->mUnk_bc = 0;
+    loader->mUnk_00 = 3;
+    flags = loader->mUnk_02 | 1;
+    loader->mUnk_02 = flags;
+    return flags;
 }

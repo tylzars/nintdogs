@@ -2,7 +2,7 @@
 
 #include "types.h"
 
-struct Unk020dc008;
+struct FieldModeWork;
 struct Unk0203b934_108;
 struct Unk02159ea0B;
 struct CompeFieldArgs;
@@ -30,7 +30,7 @@ extern u16 gDawnColorHigh;
 extern u16 gDawnColorMid;
 extern u16 gDawnColorLow;
 
-void UpdateAgilityCompeTask(struct Unk020dc008 *task);
+void UpdateAgilityCompeTask(struct FieldModeWork *task);
 void NopAgilityCompeTaskCallback(void);
 void UpdateDayColors(void);
 struct Unk02159ea0B **ClearDayColorsPointer(void);

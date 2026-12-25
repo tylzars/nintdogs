@@ -61,26 +61,26 @@ void func_ov004_0216c85c(NNSFndHeapHandle a0) {
 
     v1 = LoadArchiveToHeap(a0, "EBI", "/DogAcce/Lead.narc");
     snprintf(b0, 0x40, "%s:lead_a.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_10 = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
+    data_ov004_0216e3c4->mUnk_10 = FindOrAddModelRes(a0, ArchiveFileGetAddress(b0));
     snprintf(b0, 0x40, "%s:lead_b.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_14 = func_020ca3a8(a0, ArchiveFileGetAddress(b0));
+    data_ov004_0216e3c4->mUnk_14 = FindOrAddModelRes(a0, ArchiveFileGetAddress(b0));
     ArchiveUnload(v1);
     v1 = LoadArchiveToHeap(a0, "EBI", "/DogAcce/CollerA.narc");
     snprintf(b1, 0x40, "%s:coller_a.nsbmd", "EBI");
-    data_ov004_0216e3c4->mUnk_18 = func_020ca3a8(a0, ArchiveFileGetAddress(b1));
+    data_ov004_0216e3c4->mUnk_18 = FindOrAddModelRes(a0, ArchiveFileGetAddress(b1));
     ArchiveUnload(v1);
     data_ov004_0216e3c4->mUnk_00 = CreateLead(a0, data_ov004_0216e3c4->mUnk_10);
-    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_00->mUnk_00.mNode);
+    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_00->mUnk_00.mNode);
     data_ov004_0216e3c4->mUnk_04 = func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
-    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_04->mUnk_00.mNode);
+    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_04->mUnk_00.mNode);
     data_ov004_0216e3c4->mUnk_08 = CreateLead(a0, data_ov004_0216e3c4->mUnk_14);
-    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_08->mUnk_00.mNode);
+    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_08->mUnk_00.mNode);
     data_ov004_0216e3c4->mUnk_0c = func_ov004_0216c550(a0, data_ov004_0216e3c4->mUnk_18);
-    func_020ca4f4(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_0c->mUnk_00.mNode);
+    AddChildNode(&data_ov004_0216e3c4->mUnk_1c, &data_ov004_0216e3c4->mUnk_0c->mUnk_00.mNode);
 }
 
 void func_ov004_0216c840(struct DogObject *a0) {
-    func_020ca670(a0, &data_ov004_0216e3c4->mUnk_1c);
+    AddView3dNode(a0, &data_ov004_0216e3c4->mUnk_1c);
 }
 
 void func_ov004_0216c814(s32 a0) {
@@ -173,11 +173,11 @@ struct DogObject *func_ov004_0216c5a8(s32 a0) {
 struct Unkov004_0216c680 *func_ov004_0216c550(NNSFndHeapHandle a0, void *a1) {
     struct Unkov004_0216c680 *v1;
 
-    v1 = func_020caa6c(a0, 0x8c, a1);
-    func_020ca750(&v1->mUnk_00, 0x39ce);
-    func_020ca78c(&v1->mUnk_00, 0x7fff);
-    func_020ca73c(&v1->mUnk_00, 3);
-    func_020ca4b0(&v1->mUnk_00.mNode, func_ov004_0216c22c);
+    v1 = CreateModelObject(a0, 0x8c, a1);
+    SetModelEmission(&v1->mUnk_00, 0x39ce);
+    SetModelDiffuse(&v1->mUnk_00, 0x7fff);
+    SetModelLightFlags(&v1->mUnk_00, 3);
+    SetNodeUpdateCallback(&v1->mUnk_00.mNode, func_ov004_0216c22c);
     return v1;
 }
 

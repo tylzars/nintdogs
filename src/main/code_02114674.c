@@ -142,12 +142,12 @@ void func_02114d44(void) {
 }
 
 void func_02114d28(struct DogObject *a0) {
-    func_020ca670(a0, &gDogAcce->mNode);
+    AddView3dNode(a0, &gDogAcce->mNode);
 }
 
 static inline void func_0211493c_inline3(struct ItemObject *a0, struct ColorBytes *a1) {
     if (a0 != 0) {
-        func_020ca750(&a0->mModelObject, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
+        SetModelEmission(&a0->mModelObject, (u16) (a1->mUnk_00 | (a1->mUnk_01 << 5) | (a1->mUnk_02 << 10)));
     }
 }
 
@@ -198,10 +198,10 @@ void func_0211493c(void) {
                 return;
             case 1:
                 v5 = &gDogAcce->mSlots[v1];
-                v5->mModelObject = func_020caa6c(v5->mHeap, v5->mObjectSize, gDogAcce->mModels[v1].mModelRes);
+                v5->mModelObject = CreateModelObject(v5->mHeap, v5->mObjectSize, gDogAcce->mModels[v1].mModelRes);
                 func_0211493c_inline3(v5->mModelObject, &gEmissionColor);
-                func_020ca78c(v5->mModelObject, 0x7fff);
-                func_020ca73c(v5->mModelObject, 3);
+                SetModelDiffuse(v5->mModelObject, 0x7fff);
+                SetModelLightFlags(v5->mModelObject, 3);
                 v6 = v5->mModelObject;
                 v6->mModelObject.mModelFlags |= 8;
                 v6->mModelObject.mMatId = 0;
@@ -209,7 +209,7 @@ void func_0211493c(void) {
                 if (gDogAcce->mSlotCallback) {
                     gDogAcce->mSlotCallback(0, v1, gDogAcce->mRequests[v1].mKind);
                 }
-                func_020ca4f4(&gDogAcce->mNode, v5->mModelObject);
+                AddChildNode(&gDogAcce->mNode, v5->mModelObject);
                 gDogAcce->mSlotRequested[v1] = 0;
                 gDogAcce->mLoadIndex = -1;
                 return;
@@ -296,7 +296,7 @@ s32 func_02114698(s32 a0) {
         if (gDogAcce->mSlotCallback) {
             gDogAcce->mSlotCallback(1, a0, gDogAcce->mRequests[a0].mKind);
         }
-        func_020ca4b8(&gDogAcce->mNode, v1->mModelObject);
+        RemoveChildNode(&gDogAcce->mNode, v1->mModelObject);
         v1->mModelObject = 0;
         if (gDogAcce->mModels[a0].mModelRes) {
             RemoveModelRes(gDogAcce->mModels[a0].mModelRes);

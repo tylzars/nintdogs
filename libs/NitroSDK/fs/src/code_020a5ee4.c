@@ -83,7 +83,7 @@ struct FieldCamera *CreateFieldCamera(NNSFndHeapHandle heap) {
     gFieldCamera = HeapAlloc(heap, 0x340);
     CreateCameraOrbit(heap);
     InitCamera(&gFieldCamera->mCamera);
-    func_020ca4b0(&gFieldCamera->mCamera.mNode, UpdateFieldCamera);
+    SetNodeUpdateCallback(&gFieldCamera->mCamera.mNode, UpdateFieldCamera);
     camera = gFieldCamera;
     camera->mCamera.mFovSin = FX_SinCosTable_[0xe2];
     camera->mCamera.mFovCos = FX_SinCosTable_[0xe3];

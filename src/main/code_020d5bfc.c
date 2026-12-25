@@ -94,7 +94,7 @@ void UploadFieldFrame(void) {
 }
 
 s32 RunField(void *args) {
-    struct Unk020dc008 *modeWork;
+    struct FieldModeWork *modeWork;
     struct Unk02006cb4 *mainOam;
     struct Unk02006cb4 *subOam;
     void (*callback)(struct Unk0214d758 *);
@@ -104,7 +104,7 @@ s32 RunField(void *args) {
     LoadField(args);
     ResumeVoiceSampling();
     StartFadeToClear(0xf);
-    for (modeWork = data_02159e74->mUnk_04; modeWork->mUnk_0c == 0; modeWork = data_02159e74->mUnk_04) {
+    for (modeWork = data_02159e74->mUnk_04; modeWork->mDone == 0; modeWork = data_02159e74->mUnk_04) {
         PrepareDisplayFrame();
         UpdateField();
         FinishDisplayFrame();
@@ -130,7 +130,7 @@ s32 RunField(void *args) {
         UpdateConsoleAfterTransfer();
         RecordFrameTimes();
     }
-    result = modeWork->mUnk_18;
+    result = modeWork->mNextActivity;
     if (gFieldSetup->mUnk_00 == 0x8003) {
         StartFadeToFadedPositive(0x5a);
         StopBackgroundSounds(0x5a);
@@ -214,7 +214,7 @@ void ReleaseColorSelectDogs(void) {
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
         model = GetDogLoader(index);
         if (model != NULL) {
-            func_020c7f84(model);
+            RequestDogModelRelease(model);
             ClearDogPointer((s8) index);
         }
     }
@@ -363,7 +363,7 @@ void ReleaseHotelSelectDogs(void) {
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
         model = GetDogLoader(index);
         if (model) {
-            func_020c7f84(model);
+            RequestDogModelRelease(model);
             ClearDogPointer((s8) index);
         }
     }

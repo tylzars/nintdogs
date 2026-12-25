@@ -167,16 +167,16 @@ struct View3d *CreateTestRoomView3d(void *heap) {
     hoopFile = LoadNsbmdFile(heap, "/Item/Model/hoop_a.nsbmd");
     shadowFile = LoadNsbmdFile(heap, "/Shadow/Dg_shadow.nsbmd");
     InitG3dManager(heap);
-    gTestRoomModelRes = func_020ca3a8(heap, roomFile);
-    gTestRoomBallModelRes = func_020ca3a8(heap, ballFile);
-    gTestRoomCubeModelRes = func_020ca3a8(heap, cubeFile);
-    gTestRoomDominoModelRes = func_020ca3a8(heap, dominoFile);
-    gTestRoomHoopModelRes = func_020ca3a8(heap, hoopFile);
-    gTestRoomShadowModelRes = func_020ca3a8(heap, shadowFile);
+    gTestRoomModelRes = FindOrAddModelRes(heap, roomFile);
+    gTestRoomBallModelRes = FindOrAddModelRes(heap, ballFile);
+    gTestRoomCubeModelRes = FindOrAddModelRes(heap, cubeFile);
+    gTestRoomDominoModelRes = FindOrAddModelRes(heap, dominoFile);
+    gTestRoomHoopModelRes = FindOrAddModelRes(heap, hoopFile);
+    gTestRoomShadowModelRes = FindOrAddModelRes(heap, shadowFile);
     SetupModelResList();
     InitView3dParams(&viewParams);
     view = CreateView3d(heap, &viewParams);
-    camera = func_020ca604(view);
+    camera = GetView3dCamera(view);
     camera->mPos.x = 0;
     camera->mPos.y = 0x4812;
     camera->mPos.z = 0x8000;
@@ -191,26 +191,26 @@ struct View3d *CreateTestRoomView3d(void *heap) {
     itemHeap = CreateFrmHeapFromFront(heap, 0x7d000);
     gTestRoomObjects.mItemHeaps[0] = itemHeap;
     NNS_FndRecordStateForFrmHeap(itemHeap, 1);
-    rootNode = func_020ca5d4(view, 0);
+    rootNode = GetView3dNode(view, 0);
     control = CreateTestRoomControl(heap, 0);
     gTestRoomObjects.mControls[0] = control;
-    func_020ca4f4(rootNode, control);
+    AddChildNode(rootNode, control);
     for (i = 0; i < TEST_ITEM_COUNT; i++) {
         gTestRoomObjects.mItems[i] = CreateTestItem(heap, i);
-        func_020ca4f4(rootNode, &gTestRoomObjects.mItems[i]->mNode);
+        AddChildNode(rootNode, &gTestRoomObjects.mItems[i]->mNode);
         for (j = 0; j < 0xc; j++) {
             model = gTestRoomObjects.mItems[i]->mModels[j];
             if (model != NULL) {
-                func_020ca4f4(rootNode, &model->mNode);
+                AddChildNode(rootNode, &model->mNode);
             }
         }
         shadow = gTestRoomObjects.mItems[i]->mShadowModel;
         if (shadow != NULL) {
-            func_020ca4f4(rootNode, &shadow->mNode);
+            AddChildNode(rootNode, &shadow->mNode);
         }
     }
-    roomModel = func_020caa6c(heap, 0x88, gTestRoomModelRes);
-    func_020ca4f4(rootNode, &roomModel->mNode);
+    roomModel = CreateModelObject(heap, 0x88, gTestRoomModelRes);
+    AddChildNode(rootNode, &roomModel->mNode);
     scale = DivideUnlessZero(0x20000, 0x10000);
     roomModel->mScale.x = scale;
     roomModel->mScale.y = scale;
@@ -256,7 +256,7 @@ void InitTestRoom(void) {
 }
 
 void UpdateTestRoomWhileFading(void) {
-    func_020ca618(gTestRoom->mView3d);
+    DrawView3d(gTestRoom->mView3d);
 }
 
 void NopDrawTestRoomWhileFading(void) {}
@@ -270,7 +270,7 @@ void RunTestRoom(void) {
     StartFadeToClear(0x1e);
     do {
         PrepareDisplayFrame();
-        func_020ca618(gTestRoom->mView3d);
+        DrawView3d(gTestRoom->mView3d);
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
             running = FALSE;
         }
@@ -2278,15 +2278,15 @@ struct TestItem *CreateTestItem(s32 *heap, s32 index) {
         kindRes[9] = cubeRes;
         kindRes[10] = cubeRes;
         kindRes[11] = ballRes;
-        func_020ca530(&item->mNode, 0xff);
+        InitObjectNode(&item->mNode, 0xff);
         for (i = 0; i < 0xc; i++) {
             item->mModels[i] = NULL;
-            item->mModels[i] = func_020caa6c(heap, 0x88, kindRes[i]);
+            item->mModels[i] = CreateModelObject(heap, 0x88, kindRes[i]);
             model = item->mModels[i];
             if (model) {
-                func_020ca750(model, 0x5294);
-                func_020ca764(item->mModels[i], 0x7fff);
-                func_020ca73c(item->mModels[i], 3);
+                SetModelEmission(model, 0x5294);
+                SetModelSpecular(item->mModels[i], 0x7fff);
+                SetModelLightFlags(item->mModels[i], 3);
                 hiddenModel = item->mModels[i];
                 hiddenModel->mModelFlags |= 1;
                 unlistedModel = item->mModels[i];
@@ -2294,11 +2294,11 @@ struct TestItem *CreateTestItem(s32 *heap, s32 index) {
             }
         }
         item->mShadowModel = NULL;
-        item->mShadowModel = func_020caa6c(heap, 0x88, gTestRoomShadowModelRes);
+        item->mShadowModel = CreateModelObject(heap, 0x88, gTestRoomShadowModelRes);
         shadow = item->mShadowModel;
         if (shadow) {
-            func_020ca7ac(shadow, 0x14);
-            func_020ca7a0(item->mShadowModel, (index + 0x1e) & 0xff);
+            SetModelAlpha(shadow, 0x14);
+            SetModelPolygonId(item->mShadowModel, (index + 0x1e) & 0xff);
             hiddenShadow = item->mShadowModel;
             hiddenShadow->mModelFlags |= 1;
         }
@@ -2318,7 +2318,7 @@ struct TestItem *CreateTestItem(s32 *heap, s32 index) {
         item->mVelocity.y = 0;
         item->mVelocity.z = 0;
         MTX_Identity43_(&item->mModelMtx);
-        func_020ca4b0(&item->mNode, UpdateTestItem);
+        SetNodeUpdateCallback(&item->mNode, UpdateTestItem);
     }
     return item;
 }
@@ -2468,7 +2468,7 @@ struct TestRoomControl *CreateTestRoomControl(NNSFndHeapHandle heap, s16 index) 
 
     control = HeapAlloc(heap, 0xc4);
     if (control) {
-        func_020ca530(&control->mNode, 0xff);
+        InitObjectNode(&control->mNode, 0xff);
         control->mIndex = index;
         control->mUnk_1e = 0;
         control->mUnk_20 = -1;
@@ -2503,7 +2503,7 @@ struct TestRoomControl *CreateTestRoomControl(NNSFndHeapHandle heap, s16 index) 
         control->mCameraAngleX = 0;
         control->mCameraAngleY = 0;
         control->mCameraAngleZ = 0;
-        func_020ca4b0(&control->mNode, UpdateTestRoomControl);
+        SetNodeUpdateCallback(&control->mNode, UpdateTestRoomControl);
     }
     return control;
 }

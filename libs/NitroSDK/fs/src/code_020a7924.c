@@ -84,17 +84,17 @@ void InitItem(struct ItemObject *item, s32 kind) {
     item->mDisplayCallback = NULL;
     item->mPreDrawCallback = NULL;
     item->mUnk_210 = NULL;
-    func_020ca4b0(&item->mModelObject.mNode, UpdateItem);
-    func_020ca4a8(&item->mModelObject.mNode, DrawItem);
+    SetNodeUpdateCallback(&item->mModelObject.mNode, UpdateItem);
+    SetNodeDrawCallback(&item->mModelObject.mNode, DrawItem);
     if (item->mModelObject.mModel == NULL) {
         return;
     }
     if (item) {
-        func_020ca750(&item->mModelObject,
-                      (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) | (gEmissionColor.mUnk_02 << 0xa)));
+        SetModelEmission(&item->mModelObject, (u16) (gEmissionColor.mUnk_00 | (gEmissionColor.mUnk_01 << 5) |
+                                                     (gEmissionColor.mUnk_02 << 0xa)));
     }
-    func_020ca78c(&item->mModelObject, 0x7fff);
-    func_020ca73c(&item->mModelObject, 3);
+    SetModelDiffuse(&item->mModelObject, 0x7fff);
+    SetModelLightFlags(&item->mModelObject, 3);
     item->mModelObject.mScale.x = 0x1000;
     item->mModelObject.mScale.y = 0x1000;
     item->mModelObject.mScale.z = 0x1000;

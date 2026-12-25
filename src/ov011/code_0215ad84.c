@@ -51,7 +51,7 @@ struct OrbitCamera *CreateDogViewerCamera(s32 *heap) {
     camera->mCamera.mTarget.x = 0;
     camera->mCamera.mTarget.y = 0x2000;
     camera->mCamera.mTarget.z = 0;
-    func_020ca4b0(&camera->mCamera.mNode, UpdateDogViewerCamera);
+    SetNodeUpdateCallback(&camera->mCamera.mNode, UpdateDogViewerCamera);
     camera->mDistance = 0x6000;
     return camera;
 }
@@ -104,7 +104,7 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
         SetDogViewerModelSoundAnim(0);
     }
     if (IsNextDogAnmLoaded(gDogViewer->mDogLoader, 0) != 0) {
-        func_020ca7c8(&model->mModelObject, GetNextDogAnm(gDogViewer->mDogLoader, 0));
+        SetModelNsbcaAnim(&model->mModelObject, GetNextDogAnm(gDogViewer->mDogLoader, 0));
         SetDogViewerModelSoundAnim(0);
         anim->mUnk_14.mUnk_00 = 0;
         ReleaseDogAnimBuffer(gDogViewer->mDogLoader, 0);

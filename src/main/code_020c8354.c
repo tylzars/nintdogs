@@ -39,250 +39,255 @@
 #include "main/data_021304b0.h"
 #include "code_02087034.h"
 
-char *data_02141080[4] = {"IF0", "IF1", "IF2", "IF3"};
+char *gItemArcMountNames[4] = {"IF0", "IF1", "IF2", "IF3"};
 
-void func_020c8aa0(struct Unk02159e0c *a0) {
-    a0->mUnk_268 = NNS_GfdDefaultFuncAllocTexVram(0x5000, 0, 0);
-    a0->mUnk_270 = NNS_GfdDefaultFuncAllocPlttVram(0xc00, 0, 0);
+void AllocModelLoaderVram(struct Unk02159e0c *loader) {
+    loader->mUnk_268 = NNS_GfdDefaultFuncAllocTexVram(0x5000, 0, 0);
+    loader->mUnk_270 = NNS_GfdDefaultFuncAllocPlttVram(0xc00, 0, 0);
 }
 
-void func_020c8a88(struct Unk02159e0c *a0, struct DogObject *a1) {
-    func_020ca670(a1, &a0->mUnk_04);
+void AddModelLoaderToView(struct Unk02159e0c *loader, struct DogObject *view) {
+    AddView3dNode(view, &loader->mUnk_04);
 }
 
-static inline u32 func_020c85d0_inline3(u32 a0, u32 a1) {
-    return ((a1 >> 4) << 16) | ((a0 >> 3) & 0xffff);
+static inline u32 PackTexKey(u32 addr, u32 size) {
+    return ((size >> 4) << 16) | ((addr >> 3) & 0xffff);
 }
 
-static inline u32 func_020c85d0_inline4(u32 a0, u32 a1) {
-    return ((a1 >> 3) << 16) | ((a0 >> 3) & 0xffff);
+static inline u32 PackPlttKey(u32 addr, u32 size) {
+    return ((size >> 3) << 16) | ((addr >> 3) & 0xffff);
 }
 
-static inline u32 func_020c85d0_inline5(u32 a0) {
-    return (a0 & 0xffff) << 3;
+static inline u32 GetVramKeyAddr(u32 key) {
+    return (key & 0xffff) << 3;
 }
 
-void func_020c85d0(struct Unk02159e0c *a0) {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    s16 v30;
+// Runs one step of the loader: read archives, bind textures, create objects, release
+void UpdateModelLoader(struct Unk02159e0c *loader) {
+    s32 allRead;
+    s32 anyModel;
+    s16 index;
+    s16 modelIndex;
     s16 i;
-    struct Unk020c8b58 *v4;
-    struct Unk020c8b58B *v5;
-    struct Unk020c8b58C *v6;
-    struct Unk020ca3a8 *v7;
-    NNSG3dResFileHeader *v8;
-    NNSG3dResTex *v9;
-    NNSG3dResMdlSet *v10;
-    u32 v11;
-    u32 v12;
-    u32 v13;
-    u32 v14;
-    NNSiFndArchiveHeader *v15;
-    char b0[64];
+    struct Unk020c8b58 *archive;
+    struct Unk020c8b58B *modelSlot;
+    struct Unk020c8b58C *object;
+    struct Unk020ca3a8 *modelRes;
+    NNSG3dResFileHeader *resFile;
+    NNSG3dResTex *tex;
+    NNSG3dResMdlSet *mdlSet;
+    u32 texSize;
+    u32 plttSize;
+    u32 plttKey;
+    u32 texKey;
+    NNSiFndArchiveHeader *header;
+    char path[64];
 
-    v1 = 1;
-    switch (a0->mUnk_00) {
+    allRead = 1;
+    switch (loader->mUnk_00) {
         case 0:
             break;
         case 1:
-            for (v3 = 0; v3 < a0->mUnk_32; v3++) {
-                v4 = &a0->mUnk_38[v3];
-                if (IsFileOpen_inline(&v4->mUnk_00) && !IsFileBusy_inline(&v4->mUnk_00)) {
-                    v15 = (NNSiFndArchiveHeader *) ((u8 *) v4->mUnk_48 + 0x60);
-                    FS_CloseFile(&v4->mUnk_00);
-                    ArchiveLoadFromMemory(v4->mUnk_48, data_02141080[v3], v15);
+            for (index = 0; index < loader->mUnk_32; index++) {
+                archive = &loader->mUnk_38[index];
+                if (IsFileOpen_inline(&archive->mUnk_00) && !IsFileBusy_inline(&archive->mUnk_00)) {
+                    header = (NNSiFndArchiveHeader *) ((u8 *) archive->mUnk_48 + 0x60);
+                    FS_CloseFile(&archive->mUnk_00);
+                    ArchiveLoadFromMemory(archive->mUnk_48, gItemArcMountNames[index], header);
                 } else {
-                    v1 = 0;
+                    allRead = 0;
                 }
             }
-            if (v1 == 0) {
+            if (allRead == 0) {
                 return;
             }
-            v2 = 0;
-            for (v30 = 0; v30 < a0->mUnk_34; v30++) {
-                v5 = &a0->mUnk_168[v30];
-                if (v5->mUnk_04 != 0) {
-                    snprintf(b0, 0x40, "%s:%s.nsbmd", data_02141080[(u16) v5->mUnk_00], v5->mUnk_04);
-                    v5->mUnk_08 = ArchiveFileGetAddress(b0);
-                    v5->mUnk_0c = CreateModelRes(a0->mUnk_28, v5->mUnk_08);
-                    AddModelRes(v5->mUnk_0c);
-                    v2 = 1;
+            anyModel = 0;
+            for (modelIndex = 0; modelIndex < loader->mUnk_34; modelIndex++) {
+                modelSlot = &loader->mUnk_168[modelIndex];
+                if (modelSlot->mUnk_04 != NULL) {
+                    snprintf(path, 0x40, "%s:%s.nsbmd", gItemArcMountNames[(u16) modelSlot->mUnk_00],
+                             modelSlot->mUnk_04);
+                    modelSlot->mUnk_08 = ArchiveFileGetAddress(path);
+                    modelSlot->mUnk_0c = CreateModelRes(loader->mUnk_28, modelSlot->mUnk_08);
+                    AddModelRes(modelSlot->mUnk_0c);
+                    anyModel = 1;
                 } else {
-                    v5->mUnk_0c = 0;
+                    modelSlot->mUnk_0c = NULL;
                 }
             }
-            a0->mUnk_00 = 2;
-            if (v2 != 0) {
-                for (v3 = 0; v3 < a0->mUnk_34; v3++) {
-                    v7 = a0->mUnk_168[v3].mUnk_0c;
-                    if (v7 == 0) {
+            loader->mUnk_00 = 2;
+            if (anyModel != 0) {
+                for (index = 0; index < loader->mUnk_34; index++) {
+                    modelRes = loader->mUnk_168[index].mUnk_0c;
+                    if (modelRes == NULL) {
                         continue;
                     }
-                    v8 = v7->mUnk_08;
-                    v9 = NNS_G3dGetTex(v8);
-                    if (v9 != 0) {
-                        v11 = NNS_G3dTexGetRequiredSize(v9);
-                        NNS_G3dTex4x4GetRequiredSize(v9);
-                        v12 = NNS_G3dPlttGetRequiredSize(v9);
-                        v13 = func_020c85d0_inline4(a0->mUnk_274 + func_020c85d0_inline5(a0->mUnk_270), v12);
-                        v14 = func_020c85d0_inline3(a0->mUnk_26c + func_020c85d0_inline5(a0->mUnk_268), v11);
-                        NNS_G3dTexSetTexKey(v9, v14, 0);
-                        NNS_G3dPlttSetPlttKey(v9, v13);
-                        a0->mUnk_26c += v11;
-                        a0->mUnk_274 += v12;
-                        func_020074e0(v9);
-                        func_02007494(v9);
+                    resFile = modelRes->mUnk_08;
+                    tex = NNS_G3dGetTex(resFile);
+                    if (tex != NULL) {
+                        texSize = NNS_G3dTexGetRequiredSize(tex);
+                        NNS_G3dTex4x4GetRequiredSize(tex);
+                        plttSize = NNS_G3dPlttGetRequiredSize(tex);
+                        plttKey = PackPlttKey(loader->mUnk_274 + GetVramKeyAddr(loader->mUnk_270), plttSize);
+                        texKey = PackTexKey(loader->mUnk_26c + GetVramKeyAddr(loader->mUnk_268), texSize);
+                        NNS_G3dTexSetTexKey(tex, texKey, 0);
+                        NNS_G3dPlttSetPlttKey(tex, plttKey);
+                        loader->mUnk_26c += texSize;
+                        loader->mUnk_274 += plttSize;
+                        func_020074e0(tex);
+                        func_02007494(tex);
                     }
-                    v10 = NNS_G3dGetMdlSet(v8);
-                    if (v9 != 0) {
-                        NNS_G3dBindMdlSet(v10, v9);
+                    mdlSet = NNS_G3dGetMdlSet(resFile);
+                    if (tex != NULL) {
+                        NNS_G3dBindMdlSet(mdlSet, tex);
                     }
                 }
             }
-            a0->mUnk_26c = 0;
-            a0->mUnk_274 = 0;
+            loader->mUnk_26c = 0;
+            loader->mUnk_274 = 0;
             break;
         case 2:
-            a0->mUnk_00 = 3;
-            for (i = 0; i < a0->mUnk_36; i++) {
-                v6 = &a0->mUnk_1a8[i];
-                v6->mUnk_08 = func_020caa6c(a0->mUnk_28, v6->mUnk_04, a0->mUnk_168[v6->mUnk_02].mUnk_0c);
-                if (a0->mUnk_2c != 0) {
-                    a0->mUnk_2c(a0, 0, i);
+            loader->mUnk_00 = 3;
+            for (i = 0; i < loader->mUnk_36; i++) {
+                object = &loader->mUnk_1a8[i];
+                object->mUnk_08 =
+                    CreateModelObject(loader->mUnk_28, object->mUnk_04, loader->mUnk_168[object->mUnk_02].mUnk_0c);
+                if (loader->mUnk_2c != NULL) {
+                    loader->mUnk_2c(loader, 0, i);
                 }
-                func_020ca4f4(&a0->mUnk_04, &v6->mUnk_08->mModelObject.mNode);
+                AddChildNode(&loader->mUnk_04, &object->mUnk_08->mModelObject.mNode);
             }
-            if (a0->mUnk_2c != 0) {
-                a0->mUnk_2c(a0, 1, -1);
+            if (loader->mUnk_2c != NULL) {
+                loader->mUnk_2c(loader, 1, -1);
             }
             break;
         case 3:
             break;
         case 4:
-            a0->mUnk_00 = 0;
-            for (v3 = 0; v3 < a0->mUnk_36; v3++) {
-                v6 = &a0->mUnk_1a8[v3];
-                if (a0->mUnk_2c != 0) {
-                    a0->mUnk_2c(a0, 2, v3);
+            loader->mUnk_00 = 0;
+            for (index = 0; index < loader->mUnk_36; index++) {
+                object = &loader->mUnk_1a8[index];
+                if (loader->mUnk_2c != NULL) {
+                    loader->mUnk_2c(loader, 2, index);
                 }
-                func_020ca4b8(&a0->mUnk_04, &v6->mUnk_08->mModelObject.mNode);
-                v6->mUnk_08 = 0;
+                RemoveChildNode(&loader->mUnk_04, &object->mUnk_08->mModelObject.mNode);
+                object->mUnk_08 = NULL;
             }
-            a0->mUnk_36 = 0;
-            if (a0->mUnk_2c != 0) {
-                a0->mUnk_2c(a0, 3, -1);
+            loader->mUnk_36 = 0;
+            if (loader->mUnk_2c != NULL) {
+                loader->mUnk_2c(loader, 3, -1);
             }
-            for (v3 = 0; v3 < a0->mUnk_34; v3++) {
-                v5 = &a0->mUnk_168[v3];
-                if (v5->mUnk_0c != 0) {
-                    RemoveModelRes(v5->mUnk_0c);
+            for (index = 0; index < loader->mUnk_34; index++) {
+                modelSlot = &loader->mUnk_168[index];
+                if (modelSlot->mUnk_0c != NULL) {
+                    RemoveModelRes(modelSlot->mUnk_0c);
                 }
             }
-            a0->mUnk_34 = 0;
-            for (v3 = 0; v3 < a0->mUnk_32; v3++) {
-                v4 = &a0->mUnk_38[v3];
-                ArchiveUnload(v4->mUnk_48);
-                v4->mUnk_48 = 0;
+            loader->mUnk_34 = 0;
+            for (index = 0; index < loader->mUnk_32; index++) {
+                archive = &loader->mUnk_38[index];
+                ArchiveUnload(archive->mUnk_48);
+                archive->mUnk_48 = NULL;
             }
-            a0->mUnk_32 = 0;
-            NNS_FndFreeByStateToFrmHeap(a0->mUnk_28, 0x49464348);
-            NNS_FndRecordStateForFrmHeap(a0->mUnk_28, 0x49464348);
+            loader->mUnk_32 = 0;
+            NNS_FndFreeByStateToFrmHeap(loader->mUnk_28, 0x49464348);
+            NNS_FndRecordStateForFrmHeap(loader->mUnk_28, 0x49464348);
             break;
     }
 }
 
-void func_020c85b4(struct Unk02159e0c *a0) {
-    a0->mUnk_34 = 0;
-    a0->mUnk_36 = 0;
-    a0->mUnk_02 |= 2;
+// Empties the model and object lists ahead of new requests
+void ResetModelRequests(struct Unk02159e0c *loader) {
+    loader->mUnk_34 = 0;
+    loader->mUnk_36 = 0;
+    loader->mUnk_02 |= 2;
 }
 
-static inline void func_020c83b8_inline(char *a0, s32 a1, s32 a2, const char *a3) {
-    if (a1 != 0 && a2 != 0) {
-        snprintf(a0, 0x40, "/Item/%s_%s.narc", a1, a3);
+static inline void BuildItemArcPath(char *path, s32 prefix, s32 usesPrefix, const char *arcName) {
+    if (prefix != NULL && usesPrefix != 0) {
+        snprintf(path, 0x40, "/Item/%s_%s.narc", prefix, arcName);
     } else {
-        snprintf(a0, 0x40, "/Item/%s.narc", a3);
+        snprintf(path, 0x40, "/Item/%s.narc", arcName);
     }
 }
 
-s32 func_020c83b8(struct Unk02159e0c *a0, u16 a1, s32 a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s16 v3;
-    const struct Unk021304b0 *v4;
-    const char *v5;
-    s32 v6;
-    struct Unk020c8b58 *v8;
-    s32 v14;
-    u8 *v15;
-    s16 v16;
-    struct Unk020c8b58B *v17;
-    s16 v18;
-    struct Unk020c8b58C *v19;
-    char b16[68];
-    enum func_020c83b8_enum { func_020c83b8_enum_0 } v13;
+// Adds an item model and its objects; TRUE when a new archive read starts
+BOOL AddItemModelRequest(struct Unk02159e0c *loader, u16 itemId, s32 objectCount, s32 objectSize) {
+    s32 count;
+    s32 opened;
+    s16 archiveIndex;
+    const struct ItemModelName *itemModel;
+    const char *arcName;
+    s32 slot;
+    struct Unk020c8b58 *archive;
+    s32 fileSize;
+    u8 *block;
+    s16 modelIndex;
+    struct Unk020c8b58B *modelSlot;
+    s16 objectIndex;
+    struct Unk020c8b58C *object;
+    char path[68];
+    enum func_020c83b8_enum { func_020c83b8_enum_0 } noPrefix;
 
-    v1 = a1;
-    v4 = &data_021304b0[v1];
-    v1 = a0->mUnk_32;
-    v2 = 0;
-    v5 = v4->mUnk_00;
-    v6 = -1;
-    for (v3 = 0; v3 < v1; v3++) {
-        if (strcmp(a0->mUnk_38[v3].mUnk_44, v5) == 0) {
-            v6 = v3;
+    count = itemId;
+    itemModel = &data_021304b0[count];
+    count = loader->mUnk_32;
+    opened = 0;
+    arcName = itemModel->mArcName;
+    slot = -1;
+    for (archiveIndex = 0; archiveIndex < count; archiveIndex++) {
+        if (strcmp(loader->mUnk_38[archiveIndex].mUnk_44, arcName) == 0) {
+            slot = archiveIndex;
             break;
         }
     }
-    if (v6 < 0) {
-        a0->mUnk_32++;
-        v8 = &a0->mUnk_38[(s16) v1];
-        v6 = v1;
-        v8->mUnk_44 = v4->mUnk_00;
-        v13 = 0;
-        func_020c83b8_inline(b16, v13, v4->mUnk_08, v8->mUnk_44);
-        if (FS_OpenFile(&v8->mUnk_00, b16) != 0) {
-            v14 = v8->mUnk_00.mProp.w.mUnk_08 - v8->mUnk_00.mProp.w.mUnk_04;
-            v15 = HeapAllocAligned(a0->mUnk_28, ((v14 + 0xf) & ~0xf) + 0x60, 0x10);
-            FS_ReadFileAsync(&v8->mUnk_00, v15 + 0x60, v14);
-            v8->mUnk_48 = (FSArchive *) v15;
-            v2 = 1;
+    if (slot < 0) {
+        loader->mUnk_32++;
+        archive = &loader->mUnk_38[(s16) count];
+        slot = count;
+        archive->mUnk_44 = itemModel->mArcName;
+        noPrefix = 0;
+        BuildItemArcPath(path, noPrefix, itemModel->mUnk_08, archive->mUnk_44);
+        if (FS_OpenFile(&archive->mUnk_00, path) != 0) {
+            fileSize = archive->mUnk_00.mProp.w.mUnk_08 - archive->mUnk_00.mProp.w.mUnk_04;
+            block = HeapAllocAligned(loader->mUnk_28, ((fileSize + 0xf) & ~0xf) + 0x60, 0x10);
+            FS_ReadFileAsync(&archive->mUnk_00, block + 0x60, fileSize);
+            archive->mUnk_48 = (FSArchive *) block;
+            opened = 1;
         }
     }
-    v16 = a0->mUnk_34;
-    a0->mUnk_34 = v16 + 1;
-    v17 = &a0->mUnk_168[v16];
-    v17->mUnk_00 = v6;
-    v17->mUnk_04 = v4->mUnk_04;
-    for (v18 = a0->mUnk_36; v18 < a0->mUnk_36 + a2; v18++) {
-        v19 = &a0->mUnk_1a8[v18];
-        v19->mUnk_00 = a1;
-        v19->mUnk_02 = v16;
-        v19->mUnk_04 = a3;
-        v19->mUnk_08 = 0;
+    modelIndex = loader->mUnk_34;
+    loader->mUnk_34 = modelIndex + 1;
+    modelSlot = &loader->mUnk_168[modelIndex];
+    modelSlot->mUnk_00 = slot;
+    modelSlot->mUnk_04 = itemModel->mModelName;
+    for (objectIndex = loader->mUnk_36; objectIndex < loader->mUnk_36 + objectCount; objectIndex++) {
+        object = &loader->mUnk_1a8[objectIndex];
+        object->mUnk_00 = itemId;
+        object->mUnk_02 = modelIndex;
+        object->mUnk_04 = objectSize;
+        object->mUnk_08 = NULL;
     }
-    a0->mUnk_36 += a2;
-    return v2;
+    loader->mUnk_36 += objectCount;
+    return opened;
 }
 
-void func_020c83a0(struct Unk02159e0c *a0) {
-    a0->mUnk_02 &= ~2;
-    a0->mUnk_00 = 1;
+void StartModelLoad(struct Unk02159e0c *loader) {
+    loader->mUnk_02 &= ~2;
+    loader->mUnk_00 = 1;
 }
 
-s32 func_020c8380(struct Unk02159e0c *a0) {
-    s32 v1;
+BOOL RequestModelRelease(struct Unk02159e0c *loader) {
+    s32 requested;
 
-    v1 = 0;
-    if (a0->mUnk_00 == 3) {
-        v1 = 1;
-        a0->mUnk_00 = 4;
+    requested = 0;
+    if (loader->mUnk_00 == 3) {
+        requested = 1;
+        loader->mUnk_00 = 4;
     }
-    return v1;
+    return requested;
 }
 
-s32 func_020c8354(struct Unk02159e0c *a0, s32 a1) {
-    return (s32) data_02141080[a0->mUnk_168[a0->mUnk_1a8[(s16) a1].mUnk_02].mUnk_00];
+s32 GetModelMountName(struct Unk02159e0c *loader, s32 objectIndex) {
+    return (s32) gItemArcMountNames[loader->mUnk_168[loader->mUnk_1a8[(s16) objectIndex].mUnk_02].mUnk_00];
 }

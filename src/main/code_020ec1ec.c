@@ -33,6 +33,8 @@
 #include "registers.h"
 
 #pragma explicit_zero_data on
+// Frames waited for a press before the wait ends
+#define FIELD_MODE_8005_WAIT_FRAMES 0x2a30
 u16 gEmptyFieldTagText[2] = L"";
 #pragma explicit_zero_data reset
 
@@ -45,7 +47,7 @@ void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry,
     display->mFirstEntry = firstEntry;
     display->mDigitCount = digitCount;
     display->mHiddenDigitShift = hiddenDigitShift;
-    display->mUnk_20 = value;
+    display->mInitialValue = value;
     entry = glyphEntry;
     display->mHideLeadingZeros = hideLeadingZeros;
     for (i = 0; i < 0xa; i++) {
@@ -97,11 +99,11 @@ void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
     }
 }
 
-void InitSlidingCell(s32 layer, struct Unk020ecc60 *slide, s32 cell, s32 offsetX, s32 offsetY) {
-    slide->mUnk_00 = layer;
-    slide->mUnk_04 = cell;
-    slide->mUnk_08 = offsetX;
-    slide->mUnk_0c = offsetY;
+void InitSlidingCell(s32 layer, struct SlidingCell *slide, s32 cell, s32 offsetX, s32 offsetY) {
+    slide->mLayer = layer;
+    slide->mCell = cell;
+    slide->mOffsetX = offsetX;
+    slide->mOffsetY = offsetY;
 }
 
 void SetSubObjBlendLevel(s32 level) {
@@ -114,11 +116,11 @@ void SetSubBg2BlendLevel(s32 level) {
 
 void NopFieldMode8005Work(void) {}
 
-void UpdateFieldMode8005Work(struct Unk020ecb28 *work) {
+void UpdateFieldMode8005Work(struct FieldMode8005Work *work) {
     s32 state;
     s32 finished;
 
-    state = work->mUnk_04;
+    state = work->mState;
     switch (state) {
         default:
             return;
@@ -126,38 +128,38 @@ void UpdateFieldMode8005Work(struct Unk020ecb28 *work) {
             if (AreBrightnessFadesClear() == 0) {
                 return;
             }
-            work->mUnk_04 = 0x1200;
-            work->mUnk_06 = 0;
-            work->mUnk_1c = 0;
+            work->mState = 0x1200;
+            work->mStateFrames = 0;
+            work->mWaitFrames = 0;
             return;
         case 0x1200:
             finished = 0;
-            work->mUnk_1c++;
+            work->mWaitFrames++;
             if ((gTouchState.mFlags & 2) != 0) {
                 finished = 1;
             } else if ((u16) (gKeyState.mPressed & 0xc03) != 0) {
                 finished = 1;
-            } else if (work->mUnk_1c >= 0x2a30) {
+            } else if (work->mWaitFrames >= FIELD_MODE_8005_WAIT_FRAMES) {
                 finished = 1;
             }
             if (finished != 0) {
-                work->mUnk_04 = 1;
-                work->mUnk_0c = 1;
+                work->mState = 1;
+                work->mDone = 1;
             }
             return;
     }
 }
 
-struct Unk020ecb28 *CreateFieldMode8005Work(NNSFndHeapHandle heap) {
-    struct Unk020ecb28 *work;
+struct FieldMode8005Work *CreateFieldMode8005Work(NNSFndHeapHandle heap) {
+    struct FieldMode8005Work *work;
 
     work = HeapAlloc(heap, 0x20);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0x11;
-    work->mUnk_10 = UpdateFieldMode8005Work;
-    work->mUnk_14 = NopFieldMode8005Work;
-    work->mUnk_02 = 0;
-    work->mUnk_1c = 0;
+    work->mKind = 0x11;
+    work->mUpdate = UpdateFieldMode8005Work;
+    work->mCallback = NopFieldMode8005Work;
+    work->mTimer = 0;
+    work->mWaitFrames = 0;
     return work;
 }
 
@@ -302,37 +304,37 @@ void UpdateFieldState31(struct Unk0203b934_108 *field) {
 
 void NopFieldMode11Work(void) {}
 
-void UpdateFieldMode11Work(struct Unk020dc008 *work) {
+void UpdateFieldMode11Work(struct FieldModeWork *work) {
     s32 state;
 
-    state = work->mUnk_04;
+    state = work->mState;
     switch (state) {
         default:
             return;
         case 0:
             if (AreBrightnessFadesClear() != 0) {
-                work->mUnk_04 = 0x1100;
-                work->mUnk_06 = 0;
+                work->mState = 0x1100;
+                work->mStateFrames = 0;
             }
             return;
         case 0x1100:
             if (data_02159e94->mUnk_100 == 2) {
-                work->mUnk_04 = 1;
-                work->mUnk_0c = 1;
+                work->mState = 1;
+                work->mDone = 1;
             }
             return;
     }
 }
 
-struct Unk020dc008 *CreateFieldMode11Work(NNSFndHeapHandle heap) {
-    struct Unk020dc008 *work;
+struct FieldModeWork *CreateFieldMode11Work(NNSFndHeapHandle heap) {
+    struct FieldModeWork *work;
 
     work = HeapAlloc(heap, 0x1c);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0x10;
-    work->mUnk_10 = UpdateFieldMode11Work;
-    work->mUnk_14 = NopFieldMode11Work;
-    work->mUnk_02 = 0;
+    work->mKind = 0x10;
+    work->mUpdate = UpdateFieldMode11Work;
+    work->mCallback = NopFieldMode11Work;
+    work->mTimer = 0;
     return work;
 }
 
@@ -358,118 +360,119 @@ u16 *GetFieldTagText(s32 tag, s32 which) {
         case 0x30005:
             dog = GetDogObject(data_02159e94->mUnk_11c);
             if (dog != NULL) {
-                text = func_020cabcc(GetDogSex(dog), which);
+                text = GetDogSexWord(GetDogSex(dog), which);
             }
             break;
     }
     return text;
 }
 
-BOOL func_020ec38c(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    void *v3;
-    u32 v4;
-    s32 v5;
-    s32 v8;
-    s16 v9;
-    void *v10;
-    s32 v11;
-    s16 v12;
-    void *v13;
+// Picks the next tutorial step and dog by stage and dog states; TRUE when one starts
+BOOL TryStartTutorial(struct Unk0203b934_108 *control) {
+    s32 started;
+    s32 stage;
+    void *firstDog;
+    u32 dogState;
+    s32 timer;
+    s32 newDog;
+    s16 i;
+    void *dog;
+    s32 stateTwoDog;
+    s16 j;
+    void *otherDog;
 
-    v1 = 0;
-    v2 = GetTutorialStage();
+    started = 0;
+    stage = GetTutorialStage();
     if (gFieldSetup->mUnk_00 != 0) {
-        return v1;
+        return started;
     }
-    if (v2 < 1) {
-        v3 = GetDogObject(v1);
-        v4 = func_02027dcc(v3);
-        if (v4 == 0) {
-            a0->mUnk_118 = 0;
-            a0->mUnk_11a = 0;
-            a0->mUnk_11c = 0;
-            RequestFieldState(a0, 0x12);
-            StartFieldLeave(a0, v1);
-            v1 = 1;
-        } else if (v4 == 2) {
-            a0->mUnk_118 = 3;
-            a0->mUnk_11a = 2;
-            a0->mUnk_11c = 0;
-            a0->mUnk_2e = 2;
-            a0->mUnk_30 = 0;
-            a0->mUnk_100 = 0x13;
-            v1 = 1;
-        } else if (v4 >= 3 && v4 <= 4) {
-            v5 = a0->mUnk_122;
-            if (v5 > 0) {
-                a0->mUnk_122 = v5 - 1;
+    if (stage < 1) {
+        firstDog = GetDogObject(started);
+        dogState = func_02027dcc(firstDog);
+        if (dogState == 0) {
+            control->mUnk_118 = 0;
+            control->mUnk_11a = 0;
+            control->mUnk_11c = 0;
+            RequestFieldState(control, 0x12);
+            StartFieldLeave(control, started);
+            started = 1;
+        } else if (dogState == 2) {
+            control->mUnk_118 = 3;
+            control->mUnk_11a = 2;
+            control->mUnk_11c = 0;
+            control->mUnk_2e = 2;
+            control->mUnk_30 = 0;
+            control->mUnk_100 = 0x13;
+            started = 1;
+        } else if (dogState >= 3 && dogState <= 4) {
+            timer = control->mUnk_122;
+            if (timer > 0) {
+                control->mUnk_122 = timer - 1;
             }
-            if (a0->mUnk_122 <= 0) {
-                a0->mUnk_118 = 3;
-                a0->mUnk_11a = 2;
-                a0->mUnk_11c = 0;
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
-                a0->mUnk_100 = 0x13;
-                v1 = 1;
-                func_02027cbc(v3, 2);
-                ClearDogTrickSlot(v3, 0);
-                SetDogSavePending(v3);
-            } else if (v4 == 4) {
-                a0->mUnk_118 = 0x10;
-                a0->mUnk_11a = 3;
-                a0->mUnk_11c = 0;
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
-                a0->mUnk_100 = 0x13;
-                v1 = 1;
+            if (control->mUnk_122 <= 0) {
+                control->mUnk_118 = 3;
+                control->mUnk_11a = 2;
+                control->mUnk_11c = 0;
+                control->mUnk_2e = 2;
+                control->mUnk_30 = 0;
+                control->mUnk_100 = 0x13;
+                started = 1;
+                func_02027cbc(firstDog, 2);
+                ClearDogTrickSlot(firstDog, 0);
+                SetDogSavePending(firstDog);
+            } else if (dogState == 4) {
+                control->mUnk_118 = 0x10;
+                control->mUnk_11a = 3;
+                control->mUnk_11c = 0;
+                control->mUnk_2e = 2;
+                control->mUnk_30 = 0;
+                control->mUnk_100 = 0x13;
+                started = 1;
             }
         }
     } else {
-        v8 = -1;
-        for (v9 = 0; v9 < 3; v9++) {
-            v10 = GetDogObject(v9);
-            if (v10 != NULL) {
-                GetDogSaveData(v10);
-                if (func_02027dcc(v10) == 0) {
-                    v8 = v9;
+        newDog = -1;
+        for (i = 0; i < 3; i++) {
+            dog = GetDogObject(i);
+            if (dog != NULL) {
+                GetDogSaveData(dog);
+                if (func_02027dcc(dog) == 0) {
+                    newDog = i;
                     break;
                 }
             }
         }
-        if (v8 >= 0) {
-            a0->mUnk_118 = 0;
-            a0->mUnk_11a = 0;
-            a0->mUnk_11c = v8;
-            v1 = 1;
-            RequestFieldState(a0, 0x12);
-            StartFieldLeave(a0, 0);
+        if (newDog >= 0) {
+            control->mUnk_118 = 0;
+            control->mUnk_11a = 0;
+            control->mUnk_11c = newDog;
+            started = 1;
+            RequestFieldState(control, 0x12);
+            StartFieldLeave(control, 0);
         } else {
-            v11 = -1;
-            for (v12 = 0; v12 < 3; v12++) {
-                v13 = GetDogObject(v12);
-                if (v13 != NULL) {
-                    GetDogSaveData(v13);
-                    if (func_02027dcc(v13) == 2) {
-                        v11 = v12;
+            stateTwoDog = -1;
+            for (j = 0; j < 3; j++) {
+                otherDog = GetDogObject(j);
+                if (otherDog != NULL) {
+                    GetDogSaveData(otherDog);
+                    if (func_02027dcc(otherDog) == 2) {
+                        stateTwoDog = j;
                         break;
                     }
                 }
             }
-            if (v11 >= 0) {
-                a0->mUnk_118 = 3;
-                a0->mUnk_11a = 2;
-                a0->mUnk_11c = v11;
-                a0->mUnk_2e = 2;
-                a0->mUnk_30 = 0;
-                a0->mUnk_100 = 0x13;
-                v1 = 1;
+            if (stateTwoDog >= 0) {
+                control->mUnk_118 = 3;
+                control->mUnk_11a = 2;
+                control->mUnk_11c = stateTwoDog;
+                control->mUnk_2e = 2;
+                control->mUnk_30 = 0;
+                control->mUnk_100 = 0x13;
+                started = 1;
             }
         }
     }
-    return v1;
+    return started;
 }
 
 void AddStarterItems(void) {

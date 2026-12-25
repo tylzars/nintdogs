@@ -106,7 +106,7 @@ void InitShopScreen(s32 shopKind) {
     sceneParams.mLightCallback = (struct ObjectNode * (*) ()) CreateTimeOfDayLight;
     scene = CreateView3d(heap, &sceneParams);
     gShopScene = scene;
-    camera = func_020ca604(scene);
+    camera = GetView3dCamera(scene);
     target = &camera->mTarget;
     camera->mTarget.x = 0;
     target->y = 0;
@@ -192,7 +192,7 @@ s32 RunShopScreen(s32 shopKind) {
         ResetOamBuffer_inline(gShopOamBuffers->mMainOam);
         ResetOamBuffer_inline(gShopOamBuffers->mSubOam);
         UpdateConsole();
-        func_020ca618(gShopScene);
+        DrawView3d(gShopScene);
         if (gConsole->mShopParams.mExitRequested != 0) {
             running = FALSE;
         }

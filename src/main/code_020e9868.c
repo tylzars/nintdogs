@@ -85,7 +85,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             }
             trickDog = GetDogObject(dogIndex);
             if (trickDog != NULL) {
-                text = func_020cabcc(GetDogSex(trickDog), variant);
+                text = GetDogSexWord(GetDogSex(trickDog), variant);
             }
             break;
         case 0x30006:
@@ -143,7 +143,7 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
             }
             break;
         case 0x30003:
-            text = func_020cac38(data_02159e94->mUnk_13c->mUnk_02);
+            text = GetBreedName(data_02159e94->mUnk_13c->mUnk_02);
             break;
         case 0x30006:
             text =
@@ -341,7 +341,7 @@ void UpdateHomeFieldState(struct Unk0203b934_108 *control) {
             }
             handled = 0;
             if (GetTrickLessonResult() == 0) {
-                if (func_020ec38c(control) != 0) {
+                if (TryStartTutorial(control) != 0) {
                     handled = 1;
                 } else if (TryStartNewItem(control) != 0) {
                     handled = 1;

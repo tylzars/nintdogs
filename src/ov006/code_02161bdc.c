@@ -65,11 +65,11 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov00
         return;
     }
     snprintf(path, 0x40, "%s:Ag_Bar_b.nsbmd", gAgilityBarBPrefix);
-    barB->mModel = func_020caa6c(heap, 0x88, func_020ca3a8(heap, ArchiveFileGetAddress(path)));
-    func_020ca750(barB->mModel, 0x39ce);
-    func_020ca78c(barB->mModel, 0x7fff);
-    func_020ca73c(barB->mModel, 3);
-    func_020ca4f4(&data_ov006_02164260->mRootNode, &barB->mModel->mNode);
+    barB->mModel = CreateModelObject(heap, 0x88, FindOrAddModelRes(heap, ArchiveFileGetAddress(path)));
+    SetModelEmission(barB->mModel, 0x39ce);
+    SetModelDiffuse(barB->mModel, 0x7fff);
+    SetModelLightFlags(barB->mModel, 3);
+    AddChildNode(&data_ov006_02164260->mRootNode, &barB->mModel->mNode);
     barB->mModel->mPos = placement->mUnk_08;
     barB->mModel->mScale = placement->mUnk_14;
     sinIndex = placement->mUnk_04 >> 4 << 1;
@@ -101,7 +101,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct Unkov00
         jointName[3] = 0;
         snprintf(jointName, 0x10, gAgilityBarBJointNames[jointIndex]);
         gAgilityBarBJointIds[jointIndex] = NNS_G3dGetResDictIdxByName(&resMdl->mNodeInfo, jointName);
-        func_020ca7d8(barB->mModel, (s16) gAgilityBarBJointIds[jointIndex], SetAgilityBarBJointMtx);
+        SetModelNodeCallback(barB->mModel, (s16) gAgilityBarBJointIds[jointIndex], SetAgilityBarBJointMtx);
     }
     barB->mUpdateFrames = 0;
 }

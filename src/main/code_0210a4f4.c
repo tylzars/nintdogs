@@ -491,7 +491,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
                     breedDog = GetDogObject(flaggedIndex);
                     break;
             }
-            text = func_020cac38(GetDogSaveData(breedDog)->mBreed);
+            text = GetBreedName(GetDogSaveData(breedDog)->mBreed);
             break;
         case 0x3000e:
             recordIndex = gRecordIndex;

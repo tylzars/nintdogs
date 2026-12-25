@@ -181,19 +181,19 @@ void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     }
 }
 
-struct Unk020dc008 *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe) {
-    struct Unk020dc008 *task;
+struct FieldModeWork *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe) {
+    struct FieldModeWork *task;
     struct CompeFieldArgs *args;
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mUnk_00 = 5;
-    task->mUnk_10 = UpdateAgilityCompeTask;
-    task->mUnk_14 = NopAgilityCompeTaskCallback;
-    task->mUnk_02 = 0;
-    task->mUnk_08 = 0xb4;
-    task->mUnk_1c = compe;
-    args = task->mUnk_1c;
+    task->mKind = 5;
+    task->mUpdate = UpdateAgilityCompeTask;
+    task->mCallback = NopAgilityCompeTaskCallback;
+    task->mTimer = 0;
+    task->mStartTimer = 0xb4;
+    task->mArgs = compe;
+    args = task->mArgs;
     if (args != NULL) {
         InitAgilityEntrants(args, compeClass);
     }
@@ -344,7 +344,7 @@ struct Unk02159e9cB **ClearCompeLogoPointer(void) {
 
 void NopCompeEndTaskCallback(void) {}
 
-void UpdateCompeEndTask(struct Unk020dc008 *task) {
+void UpdateCompeEndTask(struct FieldModeWork *task) {
     s32 step;
     s32 place;
     struct Unk02111fc4 *holder;
@@ -352,11 +352,11 @@ void UpdateCompeEndTask(struct Unk020dc008 *task) {
     s32 sound;
     s32 soundPlace;
 
-    step = task->mUnk_04;
+    step = task->mState;
     if (step <= 0) {
         if (step == 0) {
-            task->mUnk_04 = 0x600;
-            task->mUnk_06 = 0;
+            task->mState = 0x600;
+            task->mStateFrames = 0;
         }
         return;
     }
@@ -373,21 +373,21 @@ void UpdateCompeEndTask(struct Unk020dc008 *task) {
             if (IsDcScriptResultCue() == 0) {
                 return;
             }
-            task->mUnk_04 = 0x601;
-            task->mUnk_06 = 0;
+            task->mState = 0x601;
+            task->mStateFrames = 0;
             StartFadeToFadedPositive(0x1e);
             return;
         case 0x601:
             if (AreBrightnessFadesFaded() != 0) {
-                task->mUnk_06++;
+                task->mStateFrames++;
             }
-            if (task->mUnk_06 < 0x1e) {
+            if (task->mStateFrames < 0x1e) {
                 return;
             }
-            task->mUnk_04 = 0x602;
-            task->mUnk_06 = 0;
+            task->mState = 0x602;
+            task->mStateFrames = 0;
             StartFadeToClear(0xf);
-            func_020dc5cc(data_02159e74->mUnk_34->mUnk_04);
+            RequestPlaceItemLoad(data_02159e74->mUnk_34->mUnk_04);
             place = data_02159e74->mUnk_34->mUnk_04;
             if (place >= 1 && place <= 3) {
                 Vec3 b0 = {0, 0xc000, 0};
@@ -408,21 +408,21 @@ void UpdateCompeEndTask(struct Unk020dc008 *task) {
             return;
         case 0x602:
             if (IsScriptTextDone() != 0) {
-                task->mUnk_04 = 1;
-                task->mUnk_0c = 1;
+                task->mState = 1;
+                task->mDone = 1;
             }
             return;
     }
 }
 
-struct Unk020dc008 *CreateCompeEndTask(NNSFndHeapHandle heap) {
-    struct Unk020dc008 *task;
+struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap) {
+    struct FieldModeWork *task;
 
     task = HeapAlloc(heap, 0x20);
     InitFieldModeWork(task);
-    task->mUnk_00 = 4;
-    task->mUnk_10 = UpdateCompeEndTask;
-    task->mUnk_14 = NopCompeEndTaskCallback;
+    task->mKind = 4;
+    task->mUpdate = UpdateCompeEndTask;
+    task->mCallback = NopCompeEndTaskCallback;
     return task;
 }
 

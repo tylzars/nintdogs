@@ -347,7 +347,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     s32 v15;
     s32 v16;
     s32 v17;
-    struct Unk020dc008 *v18;
+    struct FieldModeWork *v18;
     s32 v19;
     struct PanelState *v20;
     struct Unk020f8ca0 *v21;
@@ -432,7 +432,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             branch = v11 == 0 ? 0 : v11 < 0xa ? 1 : v11 < 0x46 ? 2 : 3;
             break;
         case 0x13ef:
-            v12 = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+            v12 = data_02159e74->mUnk_04->mTimer + 0x3b;
             v13 = v12 / 0x3c;
             branch = v13 == 0 ? 0 : v13 <= 0xa ? 1 : v13 <= 0x14 ? 2 : v13 <= 0x1e ? 3 : 4;
             break;
@@ -475,7 +475,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             break;
         case 0x1770:
             v18 = data_02159e74->mUnk_04;
-            v19 = v18->mUnk_00 == 6 ? v18->mUnk_20 : 0;
+            v19 = v18->mKind == 6 ? v18->mUnk_20 : 0;
             branch = (u16) v19;
             break;
         case 0x1771:

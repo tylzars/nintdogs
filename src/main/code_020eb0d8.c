@@ -215,7 +215,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             unusable = 0;
             if (*text == 0) {
                 unusable = 1;
-            } else if (func_020cab80(text) != 0) {
+            } else if (IsOnlySpaces(text) != 0) {
                 unusable = 2;
             }
             switch (unusable) {

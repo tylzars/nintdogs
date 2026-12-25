@@ -250,7 +250,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             return;
         case 6:
             if (gConsole->mKeepPressDone == 1) {
-                data_02159e74->mUnk_04->mUnk_1c = (void *) 0x1;
+                data_02159e74->mUnk_04->mArgs = (void *) 0x1;
             }
             return;
         case 0:

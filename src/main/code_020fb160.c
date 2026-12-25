@@ -99,7 +99,7 @@ void AdvanceCountNumberPanelMain(struct CountNumberPanel *countNumber) {
     s32 consoleMode;
 
     lastState = countNumber->mShownNumber;
-    roundedFrames = data_02159e74->mUnk_04->mUnk_08 + 0x3b;
+    roundedFrames = data_02159e74->mUnk_04->mStartTimer + 0x3b;
     secondsLeft = roundedFrames / 0x3c;
     switch (secondsLeft) {
         case 3:

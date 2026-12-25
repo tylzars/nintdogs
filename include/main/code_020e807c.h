@@ -7,7 +7,7 @@
 
 struct Unk0203b934_108;
 struct NetItemModeWork;
-struct Unk020dc008;
+struct FieldModeWork;
 struct WalkMeetModeWork;
 struct DisplaySettings;
 u16 *GetNetItemMessageInsert(s32 tag, s32 a1);
@@ -15,10 +15,10 @@ void UpdateNetItemAskFieldState(struct Unk0203b934_108 *control);
 void UpdateNetItemPickFieldState(struct Unk0203b934_108 *control);
 void NopNetItemModeWork(void);
 void UpdateNetItemModeWork(struct NetItemModeWork *work);
-struct Unk020dc008 *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args);
+struct FieldModeWork *CreateNetItemModeWork(NNSFndHeapHandle heap, void *args);
 void NopWalkMeetModeWork(void);
 void UpdateWalkMeetModeWork(struct WalkMeetModeWork *work);
-struct Unk020dc008 *CreateWalkMeetModeWork(NNSFndHeapHandle heap);
+struct FieldModeWork *CreateWalkMeetModeWork(NNSFndHeapHandle heap);
 void UpdateOptionTopFieldState(struct Unk0203b934_108 *control);
 void UpdateOwnerInfoFieldState(struct Unk0203b934_108 *control);
 u16 *GetEmptyMessageInsert(s32 a0, s32 a1);

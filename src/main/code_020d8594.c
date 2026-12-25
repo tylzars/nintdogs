@@ -470,14 +470,14 @@ struct BootScreen *CreateBootScreen(NNSFndHeapHandle heap, s32 *result) {
     screen->mState = 0;
     screen->mStateFrames = 0;
     screen->mDone = 0;
-    screen->mSaveBroken = 0;
+    screen->mSaveBroken = NULL;
     screen->mMainChars = NULL;
     screen->mMainPalette = NULL;
     screen->mMainScreenMap = NULL;
     screen->mSubChars = NULL;
     screen->mSubPalette = NULL;
     screen->mSubScreenMap = NULL;
-    screen->mHasDog = 0;
+    screen->mHasDog = NULL;
     screen->mSaveHeap = CreateFrmHeapFromFront(heap, 0x40000);
     zero = 0;
     MIi_CpuClear16(zero, screen->mUnk_30, 0x13c);
@@ -572,7 +572,7 @@ void UpdateBootScreen(void) {
             PlayRandomSequence();
             break;
         case 1:
-            func_020c82a0();
+            InitDogAnmFileIds();
             screen->mState = 2;
             screen->mStateFrames = 0;
             break;
@@ -771,7 +771,7 @@ BOOL RunBootScreen(s32 *result) {
     return noDogs;
 }
 
-s32 func_020da498(void) {
+s32 NopGameLoopCall(void) {
     return 0;
 }
 
@@ -1629,7 +1629,7 @@ s32 CountFieldDogs(void) {
 }
 
 void ResetFieldDogSlot(struct Unk020d9938C *slot) {
-    slot->mUnk_00 = 0;
+    slot->mUnk_00 = NULL;
     slot->mUnk_02 = 0xffff;
     slot->mUnk_04 = NULL;
     slot->mUnk_08 = NULL;
@@ -1789,7 +1789,7 @@ void InitField(struct Unk02159e78B *field, s32 fieldKind, s32 dogClass) {
     field->mUnk_1c = NULL;
     field->mUnk_20 = NULL;
     field->mUnk_24 = NULL;
-    field->mUnk_28 = 0;
+    field->mUnk_28 = NULL;
     field->mUnk_10 = 0;
     field->mUnk_14 = GetFieldTableEntry(fieldIndex)->mUnk_14;
     mode = gFieldSetup->mUnk_00;
@@ -1845,7 +1845,7 @@ void LoadFieldModelFiles(NNSFndHeapHandle heap) {
     if (modelFile != NULL) {
         SetupResAndFreeTexData(modelFile, heap);
         modelField = gField;
-        modelField->mUnk_18 = func_020ca3a8(heap, modelFile);
+        modelField->mUnk_18 = FindOrAddModelRes(heap, modelFile);
         model = gField->mUnk_18;
         model->mUnk_04 |= 2;
     } else {
@@ -1855,7 +1855,7 @@ void LoadFieldModelFiles(NNSFndHeapHandle heap) {
     if (vrModelFile != NULL) {
         SetupResAndFreeTexData(vrModelFile, heap);
         vrField = gField;
-        vrField->mUnk_1c = func_020ca3a8(heap, vrModelFile);
+        vrField->mUnk_1c = FindOrAddModelRes(heap, vrModelFile);
         vrModel = gField->mUnk_1c;
         vrModel->mUnk_04 |= 2;
     } else {
@@ -1880,7 +1880,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
 
     model = gField->mUnk_18;
     if (model != NULL) {
-        modelObject = func_020caa6c(heap, 0x90, model);
+        modelObject = CreateModelObject(heap, 0x90, model);
         if (gField->mUnk_06 == 0x1f) {
             SetAllMaterialPolyAttrMaskBits(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x3f000000);
             SetAllMaterialPolyAttrMaskBits(modelObject->mUnk_00.mModel->mUnk_04.mResMdl, 1, 0x1f0000);
@@ -1890,8 +1890,8 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
         modelObject->mUnk_8c = AllocMatRecordBuffer(allocator, modelObject->mUnk_00.mModel->mUnk_04.mResMdl);
         modelObject->mUnk_00.mModel->mUnk_04.mRecMatAnm = modelObject->mUnk_8c;
         if (gField->mUnk_20 != NULL) {
-            func_020ca9b8(&modelObject->mUnk_00, heap, 1);
-            func_020ca7c8(&modelObject->mUnk_00, gField->mUnk_20);
+            CreateModelNsbcaAnims(&modelObject->mUnk_00, heap, 1);
+            SetModelNsbcaAnim(&modelObject->mUnk_00, gField->mUnk_20);
             jointAnim = modelObject->mUnk_00.mNsbcaAnims;
             if (gField->mUnk_06 == 0x1b) {
                 jointAnim->mUnk_14.mUnk_00 = 1;
@@ -1901,7 +1901,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             }
         }
         if (gField->mUnk_24 != NULL) {
-            func_020ca918(&modelObject->mUnk_00, heap, 1);
+            CreateModelNsbmaAnims(&modelObject->mUnk_00, heap, 1);
             matAnim = modelObject->mUnk_00.mNsbmaAnims;
             SetMatAnim(matAnim, gField->mUnk_24);
             matAnim->mUnk_00 = 1;
@@ -1910,33 +1910,34 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
             }
             matAnim->mUnk_08 = 0;
         }
-        func_020ca4a8(&modelObject->mUnk_00.mNode, (void (*)()) DrawFieldModel);
+        SetNodeDrawCallback(&modelObject->mUnk_00.mNode, (void (*)()) DrawFieldModel);
         scale = gField->mUnk_08;
         modelObject->mUnk_00.mScale.x = scale;
         modelObject->mUnk_00.mScale.y = scale;
         modelObject->mUnk_00.mScale.z = scale;
         modelObject->mUnk_00.mPos.y = -gFieldModelDrop;
         modelObject->mUnk_00.mPos.z += gField->mUnk_10;
-        func_020ca4f4(parent, &modelObject->mUnk_00.mNode);
-        func_020ca7a0(&modelObject->mUnk_00, TakePolygonId(3));
+        AddChildNode(parent, &modelObject->mUnk_00.mNode);
+        SetModelPolygonId(&modelObject->mUnk_00, TakePolygonId(3));
         gField->mUnk_00 = modelObject;
     }
     vrModel = gField->mUnk_1c;
     if (vrModel == NULL) {
         return;
     }
-    vrObject = func_020caa6c(heap, 0x88, vrModel);
-    func_020ca4f4(parent, &vrObject->mNode);
-    func_020ca7a0(vrObject, TakePolygonId(3));
+    vrObject = CreateModelObject(heap, 0x88, vrModel);
+    AddChildNode(parent, &vrObject->mNode);
+    SetModelPolygonId(vrObject, TakePolygonId(3));
     if (gField->mUnk_28 == 0) {
         return;
     }
-    func_020ca9b8(vrObject, heap, 1);
-    func_020ca7c8(vrObject, gField->mUnk_28);
+    CreateModelNsbcaAnims(vrObject, heap, 1);
+    SetModelNsbcaAnim(vrObject, gField->mUnk_28);
     vrObject->mNsbcaAnims->mUnk_14.mUnk_00 = 0;
 }
 
-s32 func_020d85bc(void) {
+// Plays the kennel field model's animation with its two sounds
+s32 StartKennelFieldAnim(void) {
     struct FieldCamera *camera;
     s32 depth;
     s32 depth2;

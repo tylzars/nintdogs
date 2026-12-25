@@ -80,7 +80,7 @@ void InitLoadedItems(s16 unused) {
     for (i = 0; i < count; i++) {
         loader = gItemManager->mUnk_28;
         item = loader->mUnk_1a8[i].mUnk_08;
-        arcName = func_020c8354(loader, i);
+        arcName = GetModelMountName(loader, i);
         item->mArcName = arcName;
     }
     manager = gItemManager;

@@ -31,7 +31,11 @@
 #include "registers.h"
 #include "wide_string_functions.h"
 
-s16 data_02159ebc;
+// Frames the wireless cell keeps showing after a signal
+#define KEEP_WIRELESS_CELL_FRAMES 0x258
+// Frames of one blink cycle of the wireless cell
+#define KEEP_WIRELESS_BLINK_FRAMES 0x78
+s16 gWirelessCellTimer;
 
 void EnableKeepTouch(struct KeepState *keep) {
     if (keep->mEnabled != 0) {
@@ -47,9 +51,9 @@ void HideKeepBackButton(struct KeepState *keep) {
     }
 }
 
-static inline s32 func_020f3abc_inline(s32 a0, s32 a1) {
-    if (a0 != 0) {
-        if (a1 != 0) {
+static inline s32 func_020f3abc_inline(s32 selected, s32 managerFlag) {
+    if (selected != 0) {
+        if (managerFlag != 0) {
             return 2;
         }
         return 0;
@@ -57,57 +61,57 @@ static inline s32 func_020f3abc_inline(s32 a0, s32 a1) {
     return 0;
 }
 
-static inline s32 func_020f3abc_inline2(s32 a0) {
-    s32 v1 = 0;
+static inline BOOL func_020f3abc_inline2(s32 scene) {
+    s32 special = 0;
 
-    switch (a0) {
+    switch (scene) {
         case 0xa:
             if (data_02159e94->mUnk_7c == 0x4f) {
-                v1 = 1;
+                special = 1;
             }
             break;
     }
-    return v1;
+    return special;
 }
 
-void func_020f3abc(struct KeepState *a0) {
-    s32 v3;
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    s32 v5;
-    struct Console *v6;
-    s32 v7;
+void func_020f3abc(struct KeepState *keep) {
+    s32 onMain;
+    s32 mainState;
+    s32 subState;
+    s32 selected;
+    s32 managerFlag;
+    struct Console *console;
+    s32 scene;
 
-    v1 = 0;
-    v2 = 0;
-    v3 = a0->mTouchOnMain;
+    mainState = 0;
+    subState = 0;
+    onMain = keep->mTouchOnMain;
     if (func_020eefc0() != 0) {
-        v4 = GetSelectedDogIndex() != -1;
-        v5 = func_02044878();
-        v6 = gConsole;
-        if (v6->mMode != 4) {
-            if (v3 != 0) {
-                if (v4 != 0) {
-                    if (v5 != 0) {
-                        v1 = 2;
+        selected = GetSelectedDogIndex() != -1;
+        managerFlag = func_02044878();
+        console = gConsole;
+        if (console->mMode != 4) {
+            if (onMain != 0) {
+                if (selected != 0) {
+                    if (managerFlag != 0) {
+                        mainState = 2;
                     } else {
-                        v1 = 0;
+                        mainState = 0;
                     }
                 } else {
-                    v1 = 0;
+                    mainState = 0;
                 }
             } else {
-                v7 = v6->mScene;
-                if (v7 != 3 && func_020f3abc_inline2(v7) == 0) {
-                    v2 = 0;
+                scene = console->mScene;
+                if (scene != 3 && func_020f3abc_inline2(scene) == 0) {
+                    subState = 0;
                 } else {
-                    v2 = func_020f3abc_inline(v4, v5);
+                    subState = func_020f3abc_inline(selected, managerFlag);
                 }
             }
         }
     }
-    switch (v1) {
+    switch (mainState) {
         case 0:
             SetCellVisible(1, 0x1e, 0);
             break;
@@ -121,7 +125,7 @@ void func_020f3abc(struct KeepState *a0) {
             SetCellVisible(1, 0x1e, 1);
             break;
     }
-    switch (v2) {
+    switch (subState) {
         case 0:
             SetCellVisible(3, 0x1e, 0);
             break;
@@ -135,54 +139,55 @@ void func_020f3abc(struct KeepState *a0) {
             SetCellVisible(3, 0x1e, 1);
             break;
     }
-    a0->mUnk_5c = v1;
-    a0->mUnk_60 = v2;
+    keep->mUnk_5c = mainState;
+    keep->mUnk_60 = subState;
 }
 
-void func_020f39a4(struct KeepState *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct OptionSettings b0;
+// With wireless search on, blinks the Keep's wireless cell for a while after a signal
+void UpdateKeepWirelessCell(struct KeepState *keep) {
+    s32 subVisible;
+    s32 mainVisible;
+    s32 markTimer;
+    s32 blinkTimer;
+    struct OptionSettings status;
 
-    v1 = 0;
-    v2 = v1;
-    CopyOwnerStatus(&b0);
-    if (b0.mUnk_28 != 0) {
+    subVisible = 0;
+    mainVisible = subVisible;
+    CopyOwnerStatus(&status);
+    if (status.mUnk_28 != 0) {
         if (func_020c0e08() != 0 || func_020c186c() != 0) {
-            if (a0->mUnk_48 == 0) {
-                a0->mUnk_4c = 0x78;
+            if (keep->mUnk_48 == 0) {
+                keep->mUnk_4c = KEEP_WIRELESS_BLINK_FRAMES;
             }
-            data_02159ebc = 0x258;
+            gWirelessCellTimer = KEEP_WIRELESS_CELL_FRAMES;
             if (GetWirelessSearch() == 1) {
                 func_020f4e30();
             }
         }
-        v3 = data_02159ebc;
-        if (v3 > 0) {
-            data_02159ebc = v3 - 1;
-            a0->mUnk_48 = 1;
+        markTimer = gWirelessCellTimer;
+        if (markTimer > 0) {
+            gWirelessCellTimer = markTimer - 1;
+            keep->mUnk_48 = 1;
         } else {
-            a0->mUnk_48 = 0;
+            keep->mUnk_48 = 0;
         }
-        v1 = a0->mTouchOnMain;
-        a0->mUnk_4c = a0->mUnk_4c - 1;
-        v2 = v1 == 0 ? 1 : 0;
-        v4 = a0->mUnk_4c;
-        if (v4 < 0) {
-            if (a0->mUnk_48 != 0) {
-                a0->mUnk_4c = 0x78;
+        subVisible = keep->mTouchOnMain;
+        keep->mUnk_4c = keep->mUnk_4c - 1;
+        mainVisible = subVisible == 0 ? 1 : 0;
+        blinkTimer = keep->mUnk_4c;
+        if (blinkTimer < 0) {
+            if (keep->mUnk_48 != 0) {
+                keep->mUnk_4c = KEEP_WIRELESS_BLINK_FRAMES;
             } else {
-                a0->mUnk_4c = 0;
+                keep->mUnk_4c = 0;
             }
-            v2 = v1 = 0;
-        } else if (v4 <= 0xf) {
-            v2 = v1 = 0;
+            mainVisible = subVisible = 0;
+        } else if (blinkTimer <= 0xf) {
+            mainVisible = subVisible = 0;
         }
     }
-    SetCellVisible(3, 0x23, v1);
-    SetCellVisible(1, 0x23, v2);
+    SetCellVisible(3, 0x23, subVisible);
+    SetCellVisible(1, 0x23, mainVisible);
 }
 
 void PressKeepBackButton(s32 layout, struct KeepState *keep, s16 touchX, s16 touchY) {
@@ -337,10 +342,10 @@ void UpdateKeep(struct KeepState *keepArg) {
 }
 
 void UpdateKeepCells(struct KeepState *keep) {
-    func_020f45a8(keep);
+    UpdateKeepItemCells(keep);
     UpdateKeepBackButton(keep);
     func_020f3abc(keep);
-    func_020f39a4(keep);
+    UpdateKeepWirelessCell(keep);
     if (keep->mTouchEnabled != 0) {
         UpdateKeepTouch(keep);
     }

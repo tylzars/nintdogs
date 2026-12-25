@@ -173,13 +173,13 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
                 CloseMessageWindow();
                 return;
             }
-            data_02159e74->mUnk_04->mUnk_0a = -3;
+            data_02159e74->mUnk_04->mChosenDogIndex = -3;
             return;
         case 5:
             if (gConsole->mKeepPressDone != 1) {
                 return;
             }
-            data_02159e74->mUnk_04->mUnk_0a = -2;
+            data_02159e74->mUnk_04->mChosenDogIndex = -2;
             return;
         case 6:
             if (gMessageWindow->mIsClosed == 0) {

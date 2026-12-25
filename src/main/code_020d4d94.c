@@ -67,7 +67,7 @@ void RunGame(void) {
         if (RunHeapCall(&task, bootOutput) != 3) {
             continue;
         }
-        InitHeapCall(&task, func_020da498);
+        InitHeapCall(&task, NopGameLoopCall);
         RunHeapCall(&task, NULL);
     }
 }

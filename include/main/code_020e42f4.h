@@ -4,7 +4,7 @@
 #include "code_02071e20.h"
 
 struct Unk0203b934_108;
-struct Unk020dc008;
+struct FieldModeWork;
 struct Unk020e4538;
 struct BathOrBrushingModeWork;
 struct BathOrBrushingFieldArgs;
@@ -12,14 +12,14 @@ struct WalkModeWork;
 struct Unk020e85f4B;
 
 struct BathOrBrushingModeWork {
-    /* 00 */ u16 mUnk_00;
+    /* 00 */ u16 mKind;
     /* 02 */ u8 pad_02[0x2];
     /* 04 */ u16 mState;
     /* 06 */ u16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mDone;
-    /* 10 */ void (*mUnk_10)();
-    /* 14 */ void (*mUnk_14)();
+    /* 10 */ void (*mUpdate)();
+    /* 14 */ void (*mCallback)();
     /* 18 */ s32 mNextActivity;
     /* 1c */ struct BathOrBrushingFieldArgs *mArgs;
     /* 20 */ s32 mStartStat7;
@@ -38,7 +38,7 @@ struct WalkModeWork {
 extern u16 gEmptyNetConnectText[];
 
 void UpdateMapFieldState(struct Unk0203b934_108 *control);
-struct Unk020dc008 *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args);
+struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args);
 void UpdateNetConnectModeWork(struct Unk020e4538 *work);
 void UpdateNetConnectSearch(struct Unk020e4538 *work);
 void ApplyNetPartnerData(struct Unk020e4538 *work);
@@ -49,5 +49,5 @@ struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle hea
 void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work);
 void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work);
 void NopBathOrBrushingModeWork(void);
-struct Unk020dc008 *CreateWalkModeWork(NNSFndHeapHandle heap);
+struct FieldModeWork *CreateWalkModeWork(NNSFndHeapHandle heap);
 void UpdateWalkModeWork(struct WalkModeWork *work);

@@ -232,53 +232,53 @@ void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
 
 void NopKennelModeWork(void) {}
 
-void UpdateKennelModeWork(struct Unk020dc008 *work) {
+void UpdateKennelModeWork(struct FieldModeWork *work) {
     s32 state;
     s32 choice;
     s32 freeSlot;
     u16 slot;
 
-    state = work->mUnk_04;
+    state = work->mState;
     switch (state) {
         default:
             return;
         case 0:
             if (AreBrightnessFadesClear() != 0) {
-                work->mUnk_04 = KENNEL_WORK_PICK_DOG;
-                work->mUnk_06 = 0;
+                work->mState = KENNEL_WORK_PICK_DOG;
+                work->mStateFrames = 0;
             }
             return;
         case KENNEL_WORK_PICK_DOG:
-            if (work->mUnk_0a == -1) {
+            if (work->mChosenDogIndex == -1) {
                 return;
             }
-            work->mUnk_06 = 0;
-            choice = work->mUnk_0a;
+            work->mStateFrames = 0;
+            choice = work->mChosenDogIndex;
             if (choice == -3) {
-                work->mUnk_18 = 0x17;
+                work->mNextActivity = 0x17;
             } else if (choice >= 0) {
-                work->mUnk_18 = 9;
+                work->mNextActivity = 9;
             } else {
-                work->mUnk_18 = 1;
+                work->mNextActivity = 1;
             }
-            if (work->mUnk_0a >= 0) {
-                work->mUnk_04 = KENNEL_WORK_SAVING;
+            if (work->mChosenDogIndex >= 0) {
+                work->mState = KENNEL_WORK_SAVING;
                 OpenMessageWindow(0, 0x4b0, NULL, NULL, NULL);
                 return;
             }
-            work->mUnk_04 = 1;
-            work->mUnk_0c = 1;
+            work->mState = 1;
+            work->mDone = 1;
             return;
         case KENNEL_WORK_SAVING:
-            work->mUnk_06++;
+            work->mStateFrames++;
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            if (work->mUnk_06 < 0x3c) {
+            if (work->mStateFrames < 0x3c) {
                 return;
             }
             freeSlot = FindFreeDogSlot();
-            AddDog(data_02159e74->mUnk_24[work->mUnk_0a], freeSlot);
+            AddDog(data_02159e74->mUnk_24[work->mChosenDogIndex], freeSlot);
             WriteSaveEntryFooter(0, 0, 0);
             slot = freeSlot;
             WriteSaveEntryFooter(1, slot, 0);
@@ -286,22 +286,22 @@ void UpdateKennelModeWork(struct Unk020dc008 *work) {
             QueueSaveEntry(0, 0, 0, 1);
             QueueSaveEntry(1, slot, 0, 1);
             WaitSaveQueue();
-            work->mUnk_04 = 1;
-            work->mUnk_0c = 1;
+            work->mState = 1;
+            work->mDone = 1;
             CloseMessageWindow();
             return;
     }
 }
 
-struct Unk020dc008 *CreateKennelModeWork(NNSFndHeapHandle heap) {
-    struct Unk020dc008 *work;
+struct FieldModeWork *CreateKennelModeWork(NNSFndHeapHandle heap) {
+    struct FieldModeWork *work;
 
     work = HeapAlloc(heap, 0x1c);
     InitFieldModeWork(work);
-    work->mUnk_00 = 0xe;
-    work->mUnk_10 = UpdateKennelModeWork;
-    work->mUnk_14 = NopKennelModeWork;
-    work->mUnk_02 = 0;
+    work->mKind = 0xe;
+    work->mUpdate = UpdateKennelModeWork;
+    work->mCallback = NopKennelModeWork;
+    work->mTimer = 0;
     return work;
 }
 

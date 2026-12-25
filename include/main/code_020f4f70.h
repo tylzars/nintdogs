@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020ec1ec.h"
 
-struct Unk020ecc60;
+struct SlidingCell;
 struct Unk020f4f70;
 struct Unk020f8c2c;
 struct Unk020f66a4;
@@ -54,7 +54,7 @@ struct Unk020f4f70 {
     /* 0008 */ s32 mUnk_08;
     /* 000c */ struct Unk020f66a4 mScript;
     /* 0048 */ u8 pad_48[0xa8];
-    /* 00f0 */ struct Unk020ecc60 mUnk_f0;
+    /* 00f0 */ struct SlidingCell mUnk_f0;
     /* 0100 */ u8 pad_100[0x130];
     /* 0230 */ s32 mUnk_230;
     /* 0234 */ s32 mUnk_234;

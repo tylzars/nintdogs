@@ -217,8 +217,8 @@ void InitConsole(struct Console *console) {
     console->mNextScene = 0xffffffff;
     console->mScene = 0;
     console->mHandlers = gConsoleSceneHandlers[0];
-    console->mMainOamBuffer = 0;
-    console->mSubOamBuffer = 0;
+    console->mMainOamBuffer = NULL;
+    console->mSubOamBuffer = NULL;
     b0 = 0;
     MIi_CpuClear16(*(u16 *) &b0, &console->mSceneWork, 0x1d20);
     b2 = 0;

@@ -14,7 +14,7 @@ struct Unk02159e78B;
 extern s32 gFieldModelDrop;
 
 s32 func_020d8594(void);
-s32 func_020d85bc(void);
+s32 StartKennelFieldAnim(void);
 void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent);
 void LoadFieldModelFiles(NNSFndHeapHandle heap);
 struct Unk02159e78B **ClearFieldPointer(void);
@@ -136,7 +136,7 @@ void RunGameLoop(void);
 s32 RunDogShow(void);
 s32 RunAgilityCompe(void);
 s32 RunDiscDogCompe(void);
-s32 func_020da498(void);
+s32 NopGameLoopCall(void);
 BOOL RunBootScreen(s32 *result);
 void TransferBootScreenVram(void);
 

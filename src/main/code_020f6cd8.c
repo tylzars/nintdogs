@@ -306,16 +306,16 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mUnk_02].mNameMessageId, 0);
         case 0x30003:
             if (entry == 0) {
-                return func_020cac38(func_020f9b30(gFieldSetup->mUnk_0e));
+                return GetBreedName(func_020f9b30(gFieldSetup->mUnk_0e));
             }
             if (data_02159e74->mUnk_34->mUnk_06 != 0 && entry == 1) {
                 isAlternate = 1;
             } else {
                 isAlternate = 0;
             }
-            return func_020cac38(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
+            return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mUnk_02].mBreed);
         case 0x30005:
-            return func_020cabcc(func_020f9b58(gFieldSetup->mUnk_0e), entry);
+            return GetDogSexWord(func_020f9b58(gFieldSetup->mUnk_0e), entry);
         case 0x30008:
             return func_020f73ec(entry);
         case 0x3000d:

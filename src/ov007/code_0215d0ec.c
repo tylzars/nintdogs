@@ -116,7 +116,7 @@ void InitRelayScreen(void) {
     SetupModelResList();
     InitView3dParams(&sceneParams);
     scene = CreateView3d(heap, &sceneParams);
-    camera = func_020ca604(scene);
+    camera = GetView3dCamera(scene);
     target = &camera->mTarget;
     camera->mTarget.x = 0;
     target->y = 0x400;
@@ -159,7 +159,7 @@ void RunRelayScreen(void) {
     StartFadeToClear(0x1e);
     for (;;) {
         PrepareDisplayFrame();
-        func_020ca618(gRelayScreen->mScene);
+        DrawView3d(gRelayScreen->mScene);
         UpdateRelayScreen();
         UpdateRelayView();
         FinishDisplayFrame();

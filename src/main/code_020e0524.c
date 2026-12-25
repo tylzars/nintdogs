@@ -63,7 +63,7 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
     }
     task->mUnk_04 = 0x104;
     task->mUnk_06 = 0;
-    func_020d85bc();
+    StartKennelFieldAnim();
     StartFieldCapture();
 }
 

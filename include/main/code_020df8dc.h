@@ -7,7 +7,7 @@ struct Unk0203b934_108;
 extern s32 gIsTitlePending;
 extern u16 gEmptyMessageInsert[];
 extern u16 gEmptyDogMessageInsert[];
-extern s32 data_02159e98;
+extern s32 gInteriorNoticePending;
 
 u16 *GetFieldMessageInsert(s32 tag, s32 index);
 u16 *GetFirstDogMessageInsert(s32 tag, s32 index);

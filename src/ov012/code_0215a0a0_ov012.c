@@ -124,7 +124,7 @@ struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap) {
     SetupModelResList();
     InitView3dParams(&sceneParams);
     scene = CreateView3d(heap, &sceneParams);
-    camera = func_020ca604(scene);
+    camera = GetView3dCamera(scene);
     camera->mTarget.x = 0;
     camera->mTarget.y = 0x400;
     camera->mTarget.z = 0;
@@ -204,7 +204,7 @@ void InitConsoleTestScreen(void) {
 }
 
 static inline void UpdateConsoleTestObjects(void) {
-    func_020ca618(gConsoleTestWork->mScene);
+    DrawView3d(gConsoleTestWork->mScene);
     ResetOamBuffer_inline(gConsoleTestWork->mMainOam);
     ResetOamBuffer_inline(gConsoleTestWork->mSubOam);
     UpdateConsole();

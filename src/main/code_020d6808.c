@@ -432,7 +432,7 @@ void *CreateFieldView3d(void *heap) {
             LoadRoad(heap, ROAD_AREA_ALL);
         }
     }
-    func_020c81b8(heap, CountFieldDogs());
+    CreateDogAnmBufferPool(heap, CountFieldDogs());
     CreateDogManager(heap);
     CreateItemManager(heap);
     func_02115658(heap);
@@ -480,7 +480,7 @@ void *CreateFieldView3d(void *heap) {
     viewHeap = CreateFrmHeapFromMaxFree(heap);
     view = CreateView3d(viewHeap, &viewParams);
     if ((gFieldSetup->mUnk_00 & 0x4000) != 0) {
-        func_020ca604(view)->mDualScreen = 1;
+        GetView3dCamera(view)->mDualScreen = 1;
     }
     setup = gFieldSetup;
     setupKind = setup->mUnk_00;
@@ -554,7 +554,7 @@ void *CreateFieldView3d(void *heap) {
             SetFieldCameraMode(0);
             break;
     }
-    gDayColors->mUnk_0c = func_020ca5ec(view, 0);
+    gDayColors->mUnk_0c = GetView3dLight(view, 0);
     FrmHeapShrinkInParent(viewHeap);
     AllocDogVram();
     dogHeap = CreateFrmHeapFromMaxFree(heap);
@@ -564,7 +564,7 @@ void *CreateFieldView3d(void *heap) {
     LoadFieldModelFiles(fieldHeap);
     FrmHeapShrinkInParent(fieldHeap);
     SetupModelResList();
-    firstNode = func_020ca5d4(view, 0);
+    firstNode = GetView3dNode(view, 0);
     CreateFieldControlAndWanderPoint(heap, firstNode);
     modelHeap = CreateFrmHeapFromMaxFree(heap);
     CreateFieldModels(modelHeap, firstNode);
@@ -580,7 +580,7 @@ void *CreateFieldView3d(void *heap) {
         func_ov004_0216c840(view);
     }
     groupNode = CreateGroupNode(heap);
-    func_020ca670(view, groupNode);
+    AddView3dNode(view, groupNode);
     CreateDogShadowsAndTan(heap, groupNode);
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_0216278c(view);
@@ -620,7 +620,7 @@ void ReleaseField(void) {
     ReleaseItemManager();
     ClearFieldControlPointer();
     ReleaseDogManager();
-    func_020c81a4();
+    ClearDogAnmBufferPoolPointer();
     if (IsRoadLoaded() != 0) {
         ReleaseRoad();
     }
@@ -643,7 +643,7 @@ void ReleaseField(void) {
             WaitSaveQueue();
             break;
         case 7:
-            if (data_02159e74->mUnk_04->mUnk_18 != 0xc) {
+            if (data_02159e74->mUnk_04->mNextActivity != 0xc) {
                 WriteSaveEntryFooter(0, 0, 0);
                 StartSaveQueue();
                 QueueSaveEntry(0, 0, 0, 1);

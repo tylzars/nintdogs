@@ -93,7 +93,7 @@ s32 LoadRoad(void *heap, s32 area) {
 
     gRoad = HeapAlloc(heap, 0x258);
     gRoad->mUnk_254 = OS_GetTick();
-    vrModel = func_020ca3a8(heap, LoadNsbmdFile(heap, "/Field/RD_road_vr.nsbmd"));
+    vrModel = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_road_vr.nsbmd"));
     for (row = 2; row >= 0; row--) {
         for (model = 0; model < 8; model++) {
             wanted = 0;
@@ -116,7 +116,7 @@ s32 LoadRoad(void *heap, s32 area) {
                 } else {
                     snprintf(path, 0x40, "/Field/%s.nsbmd", gRoadModelNames[row][model]);
                 }
-                models[row][model] = func_020ca3a8(heap, LoadNsbmdFile(heap, path));
+                models[row][model] = FindOrAddModelRes(heap, LoadNsbmdFile(heap, path));
                 if (gRoadHasMaterialAnim[row][model] != 0) {
                     snprintf(path, 0x40, "/Field/%s.nsbma", gRoadModelNames[row][model]);
                     anims[row][model] = LoadFirstFileEntry(heap, path);
@@ -126,39 +126,39 @@ s32 LoadRoad(void *heap, s32 area) {
             }
         }
     }
-    roadModel = func_020ca3a8(heap, LoadNsbmdFile(heap, "/Field/RD_road_a.nsbmd"));
+    roadModel = FindOrAddModelRes(heap, LoadNsbmdFile(heap, "/Field/RD_road_a.nsbmd"));
     InitGroupNode(&gRoad->mUnk_230);
-    gRoad->mUnk_48 = func_020caa6c(heap, 0x88, roadModel);
+    gRoad->mUnk_48 = CreateModelObject(heap, 0x88, roadModel);
     gRoad->mUnk_48->mPos.y = -0x199;
-    func_020ca4f4(&gRoad->mUnk_230, &gRoad->mUnk_48->mNode);
-    func_020ca944(gRoad->mUnk_48, heap, 1);
+    AddChildNode(&gRoad->mUnk_230, &gRoad->mUnk_48->mNode);
+    CreateModelNsbtaAnims(gRoad->mUnk_48, heap, 1);
     roadAnim = gRoad->mUnk_48->mNsbtaAnims;
     SetMatAnim(roadAnim, LoadFirstFileEntry(heap, "/Field/RD_road_a.nsbta"));
     roadAnim->mUnk_08 = 0;
     roadAnim->mUnk_00 = 0;
-    gRoad->mUnk_4c = func_020caa6c(heap, 0x88, vrModel);
-    func_020ca4f4(&gRoad->mUnk_230, &gRoad->mUnk_4c->mNode);
+    gRoad->mUnk_4c = CreateModelObject(heap, 0x88, vrModel);
+    AddChildNode(&gRoad->mUnk_230, &gRoad->mUnk_4c->mNode);
     for (row = 0; row < 3; row++) {
         for (model = 0; model < 8; model++) {
             for (slotIndex = 0; slotIndex < 5; slotIndex++) {
                 if (slotIndex < gRoadCopyCounts.mSceneryCounts[row] && models[row][model] != NULL) {
-                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex] = func_020caa6c(heap, 0x88, models[row][model]);
+                    gRoad->mUnk_50[row][model].mUnk_00[slotIndex] = CreateModelObject(heap, 0x88, models[row][model]);
                     gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mPos.y = -0x199;
-                    func_020ca4f4(&gRoad->mUnk_230, &gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNode);
+                    AddChildNode(&gRoad->mUnk_230, &gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNode);
                     gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNode.mListFlags |= 1;
                     switch (row) {
                         case 0:
                         case 1:
-                            ((void (*)(struct ModelObject *, u8)) func_020ca7a0)(
+                            ((void (*)(struct ModelObject *, u8)) SetModelPolygonId)(
                                 gRoad->mUnk_50[row][model].mUnk_00[slotIndex], row + 0xf);
                             break;
                         case 2:
-                            ((void (*)(struct ModelObject *, u8)) func_020ca7a0)(
+                            ((void (*)(struct ModelObject *, u8)) SetModelPolygonId)(
                                 gRoad->mUnk_50[row][model].mUnk_00[slotIndex], row + model + 0xf);
                             break;
                     }
                     if (gRoadHasMaterialAnim[row][model] != 0) {
-                        func_020ca918(gRoad->mUnk_50[row][model].mUnk_00[slotIndex], heap, 1);
+                        CreateModelNsbmaAnims(gRoad->mUnk_50[row][model].mUnk_00[slotIndex], heap, 1);
                         materialAnim = gRoad->mUnk_50[row][model].mUnk_00[slotIndex]->mNsbmaAnims;
                         SetMatAnim(materialAnim, anims[row][model]);
                         materialAnim->mUnk_08 = 0;
@@ -355,8 +355,8 @@ void UpdateRoadScenery(void) {
                     firstObject = gRoad->mUnk_190[gRoadAreaModels[gRoad->mUnk_14].mAreaModelId].mUnk_00[i];
                     secondObject = gRoad->mUnk_190[gRoad->mUnk_12].mUnk_00[i];
                     secondObject->mNode.mListFlags &= ~1;
-                    func_020ca7ac(firstObject, (0x1f - ((s16) gRoad->mUnk_10 >> 2)) & 0xff);
-                    func_020ca7ac(secondObject, ((s16) gRoad->mUnk_10 >> 2) & 0xff);
+                    SetModelAlpha(firstObject, (0x1f - ((s16) gRoad->mUnk_10 >> 2)) & 0xff);
+                    SetModelAlpha(secondObject, ((s16) gRoad->mUnk_10 >> 2) & 0xff);
                     secondObject->mPos.x = gRoadModelSpacings[2] * (i - (count >> 1));
                     firstObject->mPos.z = -(0xf000 - offset);
                     secondObject->mPos.z = offset + 0x1000;
@@ -538,7 +538,7 @@ void UpdateRoad(void) {
 }
 
 void AddRoadDrawList(struct DogObject *view) {
-    func_020ca670(view, &gRoad->mUnk_230);
+    AddView3dNode(view, &gRoad->mUnk_230);
 }
 
 void SetupRoadArea(s32 area) {
@@ -613,7 +613,7 @@ void RequestRoadArea(s32 area) {
             firstRoad = gRoad;
             firstObject = firstRoad->mUnk_190[model].mUnk_00[copy];
             if (firstObject != NULL) {
-                func_020ca4b8(&firstRoad->mUnk_230, &firstObject->mNode);
+                RemoveChildNode(&firstRoad->mUnk_230, &firstObject->mNode);
             }
         }
     }
@@ -622,7 +622,7 @@ void RequestRoadArea(s32 area) {
             secondRoad = gRoad;
             if (model == gRoadAreaModels[secondRoad->mUnk_14].mAreaModelId &&
                 (secondObject = secondRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
-                func_020ca4f4(&secondRoad->mUnk_230, &secondObject->mNode);
+                AddChildNode(&secondRoad->mUnk_230, &secondObject->mNode);
             }
         }
     }
@@ -631,7 +631,7 @@ void RequestRoadArea(s32 area) {
             thirdRoad = gRoad;
             if (model != gRoadAreaModels[thirdRoad->mUnk_14].mAreaModelId &&
                 (thirdObject = thirdRoad->mUnk_190[model].mUnk_00[copy]) != NULL) {
-                func_020ca4f4(&thirdRoad->mUnk_230, &thirdObject->mNode);
+                AddChildNode(&thirdRoad->mUnk_230, &thirdObject->mNode);
             }
         }
     }

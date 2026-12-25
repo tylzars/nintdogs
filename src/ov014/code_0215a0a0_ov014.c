@@ -45,11 +45,11 @@ void *CreateEventMessageView3d(NNSFndHeapHandle heap) {
     struct View3dParams sceneParams;
 
     InitG3dManager(heap);
-    modelResource = func_020ca3a8(heap, LoadFieldModel(heap, 0));
+    modelResource = FindOrAddModelRes(heap, LoadFieldModel(heap, 0));
     SetupModelResList();
     InitView3dParams(&sceneParams);
     view = CreateView3d(heap, &sceneParams);
-    camera = func_020ca604(view);
+    camera = GetView3dCamera(view);
     camera->mTarget.x = 0;
     camera->mTarget.y = 0x400;
     camera->mTarget.z = 0;
@@ -59,8 +59,8 @@ void *CreateEventMessageView3d(NNSFndHeapHandle heap) {
     VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
     direction = &camera->mForward;
     func_02006a20(direction, direction);
-    node = func_020ca5d4(view, 0);
-    func_020ca4f4(node, func_020caa6c(heap, 0x88, modelResource));
+    node = GetView3dNode(view, 0);
+    AddChildNode(node, CreateModelObject(heap, 0x88, modelResource));
     return view;
 }
 
@@ -162,7 +162,7 @@ void UpdateEventMessageScreen(void) {
     if ((u16) (gKeyState.mPressed & 0x80) != 0) {
         gEventMessageScreen->mSelectedChoice--;
     }
-    func_020ca618(gEventMessageScreen->mView3d);
+    DrawView3d(gEventMessageScreen->mView3d);
     if (gTouchState.mFlags & 2) {
         func_020ccdc8(&gEventMessageScreen->mWindowState);
     }

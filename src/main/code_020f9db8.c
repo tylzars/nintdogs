@@ -74,15 +74,15 @@ u16 gScriptSlideObjectIds[6] = {3, 4, 5, 6, 0xffff};
 
 void InitScriptSlide(struct Unk020f4f70 *script) {
     u16 *nextId;
-    struct Unk020ecc60 *slide;
+    struct SlidingCell *slide;
     s32 clearCount;
     s32 count;
-    struct Unk020ecc60 *entry;
+    struct SlidingCell *entry;
     s32 objectId;
 
     entry = &script->mUnk_f0;
     for (clearCount = 0; clearCount < 0x14; clearCount++) {
-        entry->mUnk_04 = 0xffff;
+        entry->mCell = 0xffff;
         entry++;
     }
     nextId = gScriptSlideObjectIds;
@@ -109,7 +109,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
     if (script->mScript.mFinished == 0) {
         return;
     }
-    if (script->mUnk_230 == 0 && data_02159e74->mUnk_04->mUnk_02 <= 0) {
+    if (script->mUnk_230 == 0 && data_02159e74->mUnk_04->mTimer <= 0) {
         line = params->mLineId;
         if (line == 0xe) {
             return;
@@ -123,7 +123,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
     lineCase = params->mLineId - 9;
     switch (lineCase) {
         case 0:
-            if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
+            if ((u16) data_02159e74->mUnk_04->mTimer != 0) {
                 params->mLineId = 0xd;
                 return;
             }
@@ -134,7 +134,7 @@ void UpdateDcScript(struct Unk020f4f70 *script) {
             StartScriptLine(script, 0xc);
             return;
         case 4:
-            if ((u16) data_02159e74->mUnk_04->mUnk_02 != 0) {
+            if ((u16) data_02159e74->mUnk_04->mTimer != 0) {
                 return;
             }
             StartScriptLine(script, 0xe);
@@ -187,7 +187,7 @@ void UpdateDsScript(struct Unk020f4f70 *script) {
     struct Unk020f9f54 *params;
 
     params = &script->mUnk_1c48;
-    roundedFrames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
+    roundedFrames = data_02159e74->mUnk_04->mTimer + 0x3b;
     script->mSecondsRemaining = roundedFrames / 0x3c;
     if (script->mWatchTimeLimit != 0 && script->mSecondsRemaining <= 0) {
         roundKind = params->mUnk_00;

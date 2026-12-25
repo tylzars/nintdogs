@@ -63,7 +63,7 @@ s32 UpdateField(void) {
     MtxFx43 viewMatrix;
 
     UpdateDayColors();
-    data_02159e74->mUnk_04->mUnk_10(data_02159e74->mUnk_04);
+    data_02159e74->mUnk_04->mUpdate(data_02159e74->mUnk_04);
     ResetOamBuffer(data_02159e74->mUnk_0c);
     ResetOamBuffer(data_02159e74->mUnk_10);
     if (gConsole) {
@@ -84,8 +84,8 @@ s32 UpdateField(void) {
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_021627e4();
     }
-    func_020ca618(data_02159e74->mUnk_08);
-    camera = func_020ca604(data_02159e74->mUnk_08);
+    DrawView3d(data_02159e74->mUnk_08);
+    camera = GetView3dCamera(data_02159e74->mUnk_08);
     UpdateEffects();
     if ((NNS_G3dGlb.mFlag & 1) == 0) {
         reg_G3_MTX_MODE = 0;

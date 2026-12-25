@@ -202,14 +202,14 @@ static inline void AddAgilityTimeLimit(struct Unk020e3708B *entrants, s16 limit)
     }
 }
 
-void UpdateAgilityCompeTask(struct Unk020dc008 *task) {
-    switch (task->mUnk_04) {
+void UpdateAgilityCompeTask(struct FieldModeWork *task) {
+    switch (task->mState) {
         case 0: {
             struct CompeFieldArgs *compe;
 
-            task->mUnk_04 = 0x700;
-            task->mUnk_06 = 0;
-            compe = task->mUnk_1c;
+            task->mState = 0x700;
+            task->mStateFrames = 0;
+            compe = task->mArgs;
             if (compe == NULL) {
                 return;
             }
@@ -221,30 +221,30 @@ void UpdateAgilityCompeTask(struct Unk020dc008 *task) {
                 return;
             }
             if (data_02159e74->mUnk_00 != 0) {
-                task->mUnk_04 = 0x701;
+                task->mState = 0x701;
             } else {
-                task->mUnk_04 = 0x706;
+                task->mState = 0x706;
                 OpenAgPoint();
             }
-            task->mUnk_06 = 0;
+            task->mStateFrames = 0;
             break;
         case 0x701:
             if (IsAgScriptCountCue() == 0) {
                 return;
             }
-            task->mUnk_04 = 0x702;
-            task->mUnk_06 = 0;
+            task->mState = 0x702;
+            task->mStateFrames = 0;
             OpenAgiMapAndCountNumber();
             StopMusic(0x78);
             MoveAreaSoundVolume(0, 0x28, 0x78);
             break;
         case 0x702:
-            task->mUnk_08--;
-            if (task->mUnk_08 > 0) {
+            task->mStartTimer--;
+            if (task->mStartTimer > 0) {
                 return;
             }
-            task->mUnk_04 = 0x703;
-            task->mUnk_06 = 0;
+            task->mState = 0x703;
+            task->mStateFrames = 0;
             PlayAreaSound(5);
             data_02159e94->mUnk_20 |= 1;
             data_02159e94->mUnk_20 |= 2;
@@ -254,8 +254,8 @@ void UpdateAgilityCompeTask(struct Unk020dc008 *task) {
             if (data_02159e94->mUnk_6a == 0) {
                 return;
             }
-            task->mUnk_04 = 0x704;
-            task->mUnk_06 = 0;
+            task->mState = 0x704;
+            task->mStateFrames = 0;
             StopMusic(0x3c);
             data_02159e94->mUnk_20 &= ~1;
             data_02159e94->mUnk_20 &= ~2;
@@ -273,19 +273,19 @@ void UpdateAgilityCompeTask(struct Unk020dc008 *task) {
                 SetDogContestClass(save, 1, 1);
                 SetDogSavePending(dog);
             }
-            task->mUnk_04 = 1;
-            task->mUnk_0c = 1;
+            task->mState = 1;
+            task->mDone = 1;
             break;
         }
         case 0x704:
-            task->mUnk_06++;
-            if (task->mUnk_06 < 60) {
+            task->mStateFrames++;
+            if (task->mStateFrames < 60) {
                 return;
             }
-            RankAgilityCompe(task->mUnk_1c, data_02159e94->mUnk_64, data_02159e94->mUnk_68);
-            ApplyCompeResult(task, task->mUnk_1c);
-            task->mUnk_04 = 0x705;
-            task->mUnk_06 = 0;
+            RankAgilityCompe(task->mArgs, data_02159e94->mUnk_64, data_02159e94->mUnk_68);
+            ApplyCompeResult(task, task->mArgs);
+            task->mState = 0x705;
+            task->mStateFrames = 0;
             if (data_02159e94->mUnk_6a == 1) {
                 ShowAgCourseDone();
             } else {
@@ -294,8 +294,8 @@ void UpdateAgilityCompeTask(struct Unk020dc008 *task) {
             break;
         case 0x705:
             if (IsScriptEndCue() != 0) {
-                task->mUnk_04 = 1;
-                task->mUnk_0c = 1;
+                task->mState = 1;
+                task->mDone = 1;
             }
             break;
     }

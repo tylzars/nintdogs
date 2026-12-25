@@ -106,14 +106,14 @@ struct ItemView3d **ReleaseItemView3d(void) {
 }
 
 void InitItemView3dVram(void) {
-    func_020c8aa0(gItemView3d->mLoader);
+    AllocModelLoaderVram(gItemView3d->mLoader);
 }
 
 void AddItemView3dDrawList(void) {
     struct ItemView3d *itemView;
 
     itemView = gItemView3d;
-    func_020c8a88(itemView->mLoader, itemView->mView3d);
+    AddModelLoaderToView(itemView->mLoader, itemView->mView3d);
 }
 
 void UpdateItemView3d(void) {
@@ -124,13 +124,13 @@ void UpdateItemView3d(void) {
     struct ItemView3d *distanceView;
     s32 distanceValue;
 
-    func_020c85d0(gItemView3d->mLoader);
+    UpdateModelLoader(gItemView3d->mLoader);
     checkView = gItemView3d;
     if (checkView->mLoadRequested != 0) {
-        func_020c85b4(checkView->mLoader);
+        ResetModelRequests(checkView->mLoader);
         loadView = gItemView3d;
-        func_020c83b8(loadView->mLoader, loadView->mModelId, 1, 0x88);
-        func_020c83a0(gItemView3d->mLoader);
+        AddItemModelRequest(loadView->mLoader, loadView->mModelId, 1, 0x88);
+        StartModelLoad(gItemView3d->mLoader);
         sizeView = gItemView3d;
         sizeValue = sizeView->mItem->mViewModelY << 0xc;
         sizeView->mModelY = sizeValue / 10;
@@ -312,21 +312,21 @@ void SetItemView3dModel(struct ItemLoaderView *loader, s32 event, s32 slot) {
             modelMtx->mRows[2].x = axisZ.mVec.mX;
             modelMtx->mRows[2].y = axisZ.mVec.mY;
             modelMtx->mRows[2].z = axisZ.mVec.mZ;
-            camera = func_020ca604(gItemView3d->mView3d);
+            camera = GetView3dCamera(gItemView3d->mView3d);
             distance = gItemView3d->mCameraDistance;
             camera->mPos.x = 0;
             camera->mPos.y = 0;
             camera->mPos.z = distance;
             scaleView = gItemView3d;
             scaleView->mModel->mPos.y = scaleView->mModelY;
-            func_020ca750(gItemView3d->mModel, 0x39ce);
-            func_020ca78c(gItemView3d->mModel, 0x7fff);
-            func_020ca73c(gItemView3d->mModel, 3);
+            SetModelEmission(gItemView3d->mModel, 0x39ce);
+            SetModelDiffuse(gItemView3d->mModel, 0x7fff);
+            SetModelLightFlags(gItemView3d->mModel, 3);
             loadedView = gItemView3d;
             if (loadedView->mModelId == ITEM_VIEW_ITEM_NONE) {
                 loadedView->mLoading = 0;
             } else {
-                func_020c8380(loadedView->mLoader);
+                RequestModelRelease(loadedView->mLoader);
             }
         }
     }
@@ -354,7 +354,7 @@ void RequestItemView3dItem(s32 kind, s32 number) {
     if (!shown->mModel) {
         return;
     }
-    func_020c8380(shown->mLoader);
+    RequestModelRelease(shown->mLoader);
 }
 
 void ShowItemView3dModel(void) {

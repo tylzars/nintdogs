@@ -46,14 +46,14 @@ void func_ov006_021627a8(void) {
 }
 
 void func_ov006_0216278c(struct DogObject *a0) {
-    func_020ca670(a0, &data_ov006_02164260->mRootNode);
+    AddView3dNode(a0, &data_ov006_02164260->mRootNode);
 }
 
 void func_ov006_02162744(struct AgilityObstacle *a0) {
-    func_020ca530(&a0->mUnk_00, 0xff);
+    InitObjectNode(&a0->mUnk_00, 0xff);
     a0->mUpdateCallback = 0;
-    func_020ca4b0(&a0->mUnk_00, func_ov006_02162718);
-    func_020ca4f4(&data_ov006_02164260->mRootNode, &a0->mUnk_00);
+    SetNodeUpdateCallback(&a0->mUnk_00, func_ov006_02162718);
+    AddChildNode(&data_ov006_02164260->mRootNode, &a0->mUnk_00);
 }
 
 void func_ov006_02162718(struct AgilityObstacle *a0) {
@@ -81,11 +81,11 @@ void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct Unkov006_02
         return;
     }
     snprintf(b0, 0x40, "%s:Ag_Tunnnel_a.nsbmd", data_ov006_02163fd4);
-    *v1 = func_020caa6c(a1, 0x88, func_020ca3a8(a1, ArchiveFileGetAddress(b0)));
-    func_020ca750(*v1, 0x39ce);
-    func_020ca78c(*v1, 0x7fff);
-    func_020ca73c(*v1, 3);
-    func_020ca4f4(&data_ov006_02164260->mRootNode, &(*v1)->mNode);
+    *v1 = CreateModelObject(a1, 0x88, FindOrAddModelRes(a1, ArchiveFileGetAddress(b0)));
+    SetModelEmission(*v1, 0x39ce);
+    SetModelDiffuse(*v1, 0x7fff);
+    SetModelLightFlags(*v1, 3);
+    AddChildNode(&data_ov006_02164260->mRootNode, &(*v1)->mNode);
     (*v1)->mPos = a2->mUnk_08;
     (*v1)->mScale = a2->mUnk_14;
     v4 = a2->mUnk_04 >> 4 << 1;
