@@ -1,69 +1,69 @@
-func_ov004_0215a0a0 kind:function(arm,size=0x28) addr:0x0215a0a0
-func_ov004_0215a0c8 kind:function(arm,size=0x44) addr:0x0215a0c8
+GetWalkStepGain kind:function(arm,size=0x28) addr:0x0215a0a0
+HasWalkedMinSteps kind:function(arm,size=0x44) addr:0x0215a0c8
 func_ov004_0215a10c kind:function(arm,size=0x34) addr:0x0215a10c
 func_ov004_0215a140 kind:function(arm,size=0x34) addr:0x0215a140
 func_ov004_0215a174 kind:function(arm,size=0x34) addr:0x0215a174
-func_ov004_0215a1a8 kind:function(arm,size=0x28) addr:0x0215a1a8
-func_ov004_0215a1d0 kind:function(arm,size=0x78) addr:0x0215a1d0
-func_ov004_0215a248 kind:function(arm,size=0x28) addr:0x0215a248
-func_ov004_0215a270 kind:function(arm,size=0x2c) addr:0x0215a270
-func_ov004_0215a29c kind:function(arm,size=0x5c) addr:0x0215a29c
-func_ov004_0215a2f8 kind:function(arm,size=0x5c) addr:0x0215a2f8
-func_ov004_0215a354 kind:function(arm,size=0x38) addr:0x0215a354
-func_ov004_0215a38c kind:function(arm,size=0x38) addr:0x0215a38c
-func_ov004_0215a3c4 kind:function(arm,size=0x258) addr:0x0215a3c4
-func_ov004_0215a61c kind:function(arm,size=0x98) addr:0x0215a61c
-func_ov004_0215a6b4 kind:function(arm,size=0xa4) addr:0x0215a6b4
-func_ov004_0215a758 kind:function(arm,size=0x18) addr:0x0215a758
-func_ov004_0215a770 kind:function(arm,size=0x18) addr:0x0215a770
-func_ov004_0215a788 kind:function(arm,size=0x118) addr:0x0215a788
-func_ov004_0215a8a0 kind:function(arm,size=0x1c) addr:0x0215a8a0
-func_ov004_0215a8bc kind:function(arm,size=0x30) addr:0x0215a8bc
-func_ov004_0215a8ec kind:function(arm,size=0x30) addr:0x0215a8ec
-func_ov004_0215a91c kind:function(arm,size=0x20) addr:0x0215a91c
-func_ov004_0215a93c kind:function(arm,size=0xc) addr:0x0215a93c
-func_ov004_0215a948 kind:function(arm,size=0x90) addr:0x0215a948
-func_ov004_0215a9d8 kind:function(arm,size=0xcc) addr:0x0215a9d8
-func_ov004_0215aaa4 kind:function(arm,size=0x64) addr:0x0215aaa4
-func_ov004_0215ab08 kind:function(arm,size=0x24) addr:0x0215ab08
-func_ov004_0215ab2c kind:function(arm,size=0x160) addr:0x0215ab2c
-func_ov004_0215ac8c kind:function(arm,size=0xa8) addr:0x0215ac8c
-func_ov004_0215ad34 kind:function(arm,size=0x1f4) addr:0x0215ad34
-func_ov004_0215af28 kind:function(arm,size=0x318) addr:0x0215af28
-func_ov004_0215b240 kind:function(arm,size=0x20c) addr:0x0215b240
-func_ov004_0215b44c kind:function(arm,size=0x158) addr:0x0215b44c
-func_ov004_0215b5a4 kind:function(arm,size=0x3c0) addr:0x0215b5a4
-func_ov004_0215b964 kind:function(arm,size=0x130) addr:0x0215b964
-func_ov004_0215ba94 kind:function(arm,size=0x11c8) addr:0x0215ba94
-func_ov004_0215cc5c kind:function(arm,size=0x164) addr:0x0215cc5c
-func_ov004_0215cdc0 kind:function(arm,size=0x6f8) addr:0x0215cdc0
-func_ov004_0215d4b8 kind:function(arm,size=0x188) addr:0x0215d4b8
-func_ov004_0215d640 kind:function(arm,size=0x920) addr:0x0215d640
-func_ov004_0215df60 kind:function(arm,size=0x2f8) addr:0x0215df60
-func_ov004_0215e258 kind:function(arm,size=0x4f8) addr:0x0215e258
-func_ov004_0215e750 kind:function(arm,size=0x110) addr:0x0215e750
-func_ov004_0215e860 kind:function(arm,size=0x34c) addr:0x0215e860
-func_ov004_0215ebac kind:function(arm,size=0x130) addr:0x0215ebac
-func_ov004_0215ecdc kind:function(arm,size=0x130) addr:0x0215ecdc
-func_ov004_0215ee0c kind:function(arm,size=0xbe0) addr:0x0215ee0c
-func_ov004_0215f9ec kind:function(arm,size=0x130) addr:0x0215f9ec
-func_ov004_0215fb1c kind:function(arm,size=0x238) addr:0x0215fb1c
-func_ov004_0215fd54 kind:function(arm,size=0x900) addr:0x0215fd54
-func_ov004_02160654 kind:function(arm,size=0x36c) addr:0x02160654
-func_ov004_021609c0 kind:function(arm,size=0x12c) addr:0x021609c0
-func_ov004_02160aec kind:function(arm,size=0x250) addr:0x02160aec
-func_ov004_02160d3c kind:function(arm,size=0x1d8) addr:0x02160d3c
-func_ov004_02160f14 kind:function(arm,size=0x2f4) addr:0x02160f14
-func_ov004_02161208 kind:function(arm,size=0x178) addr:0x02161208
-func_ov004_02161380 kind:function(arm,size=0x230) addr:0x02161380
-func_ov004_021615b0 kind:function(arm,size=0x4dc) addr:0x021615b0
-func_ov004_02161a8c kind:function(arm,size=0xd10) addr:0x02161a8c
-func_ov004_0216279c kind:function(arm,size=0x14) addr:0x0216279c
-func_ov004_021627b0 kind:function(arm,size=0x1c) addr:0x021627b0
-func_ov004_021627cc kind:function(arm,size=0xc4) addr:0x021627cc
-func_ov004_02162890 kind:function(arm,size=0x100) addr:0x02162890
-func_ov004_02162990 kind:function(arm,size=0x100) addr:0x02162990
-func_ov004_02162a90 kind:function(arm,size=0x100) addr:0x02162a90
+SetWalkEventReady kind:function(arm,size=0x28) addr:0x0215a1a8
+SetWalkRoadItemReached kind:function(arm,size=0x78) addr:0x0215a1d0
+ClearUntouchedRoadEffects kind:function(arm,size=0x28) addr:0x0215a248
+HasUntouchedRoadEffect kind:function(arm,size=0x2c) addr:0x0215a270
+RemoveUntouchedRoadEffect kind:function(arm,size=0x5c) addr:0x0215a29c
+AddUntouchedRoadEffect kind:function(arm,size=0x5c) addr:0x0215a2f8
+ResumeWalkFromRandomStop kind:function(arm,size=0x38) addr:0x0215a354
+ResumeWalkFromOldMark kind:function(arm,size=0x38) addr:0x0215a38c
+EndWalkMarkStop kind:function(arm,size=0x258) addr:0x0215a3c4
+EndWalkNpcMeet kind:function(arm,size=0x98) addr:0x0215a61c
+LoseWalkRoadItem kind:function(arm,size=0xa4) addr:0x0215a6b4
+GetWalkFindKind kind:function(arm,size=0x18) addr:0x0215a758
+GetWalkRoadItemId kind:function(arm,size=0x18) addr:0x0215a770
+CollectWalkFind kind:function(arm,size=0x118) addr:0x0215a788
+GetWalkFoundItem kind:function(arm,size=0x1c) addr:0x0215a8a0
+RejectWalkRoute kind:function(arm,size=0x30) addr:0x0215a8bc
+ConfirmWalkRoute kind:function(arm,size=0x30) addr:0x0215a8ec
+IsWalkRouteClosed kind:function(arm,size=0x20) addr:0x0215a91c
+GetWalkMapRoadAreaWrapper kind:function(arm,size=0xc) addr:0x0215a93c
+GetWalkPairNpc kind:function(arm,size=0x90) addr:0x0215a948
+AddWalkMeetStepGain kind:function(arm,size=0xcc) addr:0x0215a9d8
+GetWalkMeetNpc kind:function(arm,size=0x64) addr:0x0215aaa4
+GetWalkReadyEvent kind:function(arm,size=0x24) addr:0x0215ab08
+ClearWalkMarkHighlights kind:function(arm,size=0x160) addr:0x0215ab2c
+SetWalkMapBgScroll kind:function(arm,size=0xa8) addr:0x0215ac8c
+DrawWalkMap kind:function(arm,size=0x1f4) addr:0x0215ad34
+DrawWalkMapLayout kind:function(arm,size=0x318) addr:0x0215af28
+DrawWalkFindSpots kind:function(arm,size=0x20c) addr:0x0215b240
+DrawWalkPairSpots kind:function(arm,size=0x158) addr:0x0215b44c
+DrawWalkRouteHead kind:function(arm,size=0x3c0) addr:0x0215b5a4
+UpdateWalkMap kind:function(arm,size=0x130) addr:0x0215b964
+UpdateWalkAlongRoute kind:function(arm,size=0x11c8) addr:0x0215ba94
+UpdateWalkStartScroll kind:function(arm,size=0x164) addr:0x0215cc5c
+UpdateWalkRouteConfirm kind:function(arm,size=0x6f8) addr:0x0215cdc0
+UpdateWalkMapPageScroll kind:function(arm,size=0x188) addr:0x0215d4b8
+UpdateWalkRouteDraw kind:function(arm,size=0x920) addr:0x0215d640
+QueueWalkRouteTiles kind:function(arm,size=0x2f8) addr:0x0215df60
+GetWalkMapRoadArea kind:function(arm,size=0x4f8) addr:0x0215e258
+HighlightWalkMarksAt kind:function(arm,size=0x110) addr:0x0215e750
+PickWalkRandomStops kind:function(arm,size=0x34c) addr:0x0215e860
+PickWalkMarkStops kind:function(arm,size=0x130) addr:0x0215ebac
+MoveWalkMapPageByKeys kind:function(arm,size=0x130) addr:0x0215ecdc
+ExtendWalkRouteTo kind:function(arm,size=0xbe0) addr:0x0215ee0c
+StepWalkRouteTo kind:function(arm,size=0x130) addr:0x0215f9ec
+RemoveWalkRouteStep kind:function(arm,size=0x238) addr:0x0215fb1c
+AddWalkRouteStep kind:function(arm,size=0x900) addr:0x0215fd54
+DrawWalkRouteTile kind:function(arm,size=0x36c) addr:0x02160654
+CanWalkRouteEnterPlace kind:function(arm,size=0x12c) addr:0x021609c0
+RewindWalkRouteStep kind:function(arm,size=0x250) addr:0x02160aec
+MoveWalkMapPageToRoute kind:function(arm,size=0x1d8) addr:0x02160d3c
+ResetWalkRoute kind:function(arm,size=0x2f4) addr:0x02160f14
+ReadWalkPairSpots kind:function(arm,size=0x178) addr:0x02161208
+InitWalkMarkLayer kind:function(arm,size=0x230) addr:0x02161380
+InitWalkSpots kind:function(arm,size=0x4dc) addr:0x021615b0
+InitWalkMap kind:function(arm,size=0xd10) addr:0x02161a8c
+ClearWalkMapPointer kind:function(arm,size=0x14) addr:0x0216279c
+IsWalkMapLoaded kind:function(arm,size=0x1c) addr:0x021627b0
+UpdateDogState1180 kind:function(arm,size=0xc4) addr:0x021627cc
+UpdateDogState1179 kind:function(arm,size=0x100) addr:0x02162890
+UpdateDogState1178 kind:function(arm,size=0x100) addr:0x02162990
+UpdateDogState1177 kind:function(arm,size=0x100) addr:0x02162a90
 UpdateDogState1176 kind:function(arm,size=0x114) addr:0x02162b90
 UpdateDogState1175 kind:function(arm,size=0x114) addr:0x02162ca4
 UpdateDogState1174 kind:function(arm,size=0x134) addr:0x02162db8
@@ -274,14 +274,14 @@ SetLeadJoint02Mtx kind:function(arm,size=0x10) addr:0x0216da60
 IsLeadHeld kind:function(arm,size=0x14) addr:0x0216da70
 SetLeadSegmentMtx kind:function(arm,size=0x28c) addr:0x0216da84
 SetLead01Mtx kind:function(arm,size=0xac) addr:0x0216dd10
-data_ov004_0216ddbc kind:data(any) addr:0x0216ddbc
-data_ov004_0216ddc4 kind:data(any) addr:0x0216ddc4
-data_ov004_0216ddcc kind:data(any) addr:0x0216ddcc
-data_ov004_0216ddd4 kind:data(any) addr:0x0216ddd4
-data_ov004_0216dddc kind:data(any) addr:0x0216dddc
-data_ov004_0216dde8 kind:data(any) addr:0x0216dde8
-data_ov004_0216ddf4 kind:data(any) addr:0x0216ddf4
-data_ov004_0216de0c kind:data(any) addr:0x0216de0c
+gWalkMarkWidths kind:data(any) addr:0x0216ddbc
+gWalkMarkTiles kind:data(any) addr:0x0216ddc4
+gWalkMapBlockOrigins kind:data(any) addr:0x0216ddcc
+gWalkAreaTileCounts kind:data(any) addr:0x0216ddd4
+gWalkRouteTileOffsets kind:data(any) addr:0x0216dddc
+gWalkTileCounts kind:data(any) addr:0x0216dde8
+gWalkMeetNpcs kind:data(any) addr:0x0216ddf4
+gWalkPairNpcs kind:data(any) addr:0x0216de0c
 gLeadJoint05Name kind:data(any) addr:0x0216de24
 gLeadJoint04Name kind:data(any) addr:0x0216de34
 gLeadJoint08Name kind:data(any) addr:0x0216de44
@@ -308,7 +308,7 @@ data_ov004_0216df30 kind:data(any) addr:0x0216df30 local
 data_ov004_0216df38 kind:data(any) addr:0x0216df38 local
 @6101 kind:data(any) addr:0x0216df40 local
 @6103 kind:data(any) addr:0x0216df48 local
-data_ov004_0216df50 kind:data(any) addr:0x0216df50
+gWalkMeetStepGains kind:data(any) addr:0x0216df50
 @7573 kind:data(any) addr:0x0216df5c local
 @7636 kind:data(any) addr:0x0216df6c local
 @7649 kind:data(any) addr:0x0216df7c local
@@ -316,13 +316,13 @@ data_ov004_0216df50 kind:data(any) addr:0x0216df50
 @7560 kind:data(any) addr:0x0216df9c local
 @7475 kind:data(any) addr:0x0216dfac local
 @7503 kind:data(any) addr:0x0216dfbc local
-data_ov004_0216dfcc kind:data(any) addr:0x0216dfcc
-data_ov004_0216dfec kind:data(any) addr:0x0216dfec
-data_ov004_0216e00c kind:data(any) addr:0x0216e00c
-data_ov004_0216e03c kind:data(any) addr:0x0216e03c
+gWalkNpcLevels kind:data(any) addr:0x0216dfcc
+gWalkOpenSidesInit kind:data(any) addr:0x0216dfec
+gWalkMarkRangesAlt kind:data(any) addr:0x0216e00c
+gWalkMarkRanges kind:data(any) addr:0x0216e03c
 @5735 kind:data(any) addr:0x0216e06c local
 @7599 kind:data(any) addr:0x0216e0ac local
-data_ov004_0216e0f0 kind:data(any) addr:0x0216e0f0
+gWalkRouteJoinTiles kind:data(any) addr:0x0216e0f0
 @6387 kind:data(any) addr:0x0216e164 local
 @12836 kind:data(any) addr:0x0216e1d8 local
 @12837 kind:data(any) addr:0x0216e1fc local
@@ -347,5 +347,5 @@ data_ov004_0216e2fc kind:data(any) addr:0x0216e2fc
 @5484 kind:data(any) addr:0x0216e39c local
 @4362 kind:data(any) addr:0x0216e3a0 local
 @4364 kind:data(any) addr:0x0216e3ac local
-data_ov004_0216e3c0 kind:bss addr:0x0216e3c0
+gWalkMap kind:bss addr:0x0216e3c0
 data_ov004_0216e3c4 kind:bss addr:0x0216e3c4

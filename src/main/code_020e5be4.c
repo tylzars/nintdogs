@@ -376,12 +376,12 @@ void UpdateWalkRouteFieldState(struct Unk0203b934_108 *control) {
             TryFinishFieldEnter(control);
             return;
         case 1:
-            if (func_ov004_0215a91c() != 0) {
+            if (IsWalkRouteClosed() != 0) {
                 RequestFieldState(control, 0x29);
                 StartFieldLeave(control, 1);
                 return;
             }
-            if (func_ov004_0215ab08() != 0) {
+            if (GetWalkReadyEvent() != 0) {
                 return;
             }
             control->mUnk_2e = 2;
@@ -447,7 +447,7 @@ BOOL TryLeaveWalkMap(struct Unk0203b934_108 *control) {
     s32 walkEvent;
     s32 leaving;
 
-    walkEvent = func_ov004_0215ab08() + 1;
+    walkEvent = GetWalkReadyEvent() + 1;
     leaving = 0;
     switch (walkEvent) {
         case 2:
@@ -513,7 +513,7 @@ void UpdateWalkMapFieldState(struct Unk0203b934_108 *control) {
                 default:
                     return;
                 case 0:
-                    roadItemId = func_ov004_0215a770();
+                    roadItemId = GetWalkRoadItemId();
                     if (roadItemId == -1) {
                         return;
                     }

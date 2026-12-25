@@ -5,16 +5,16 @@
 #include "main/code_020208f4.h"
 #include "ov003/code_0218c834.h"
 
-void func_ov003_0218c7d0(struct DogObject *a0) {
-    if (func_020325f8(a0) != 0) {
-        func_02039128(a0);
+void UpdateDogState1084(struct DogObject *dog) {
+    if (func_020325f8(dog) != 0) {
+        func_02039128(dog);
     }
-    func_02037130(a0, 0x300);
-    if (a0->mMoveState != 0) {
+    func_02037130(dog, 0x300);
+    if (dog->mMoveState != 0) {
         return;
     }
-    if (a0->mTurnKind != 0) {
+    if (dog->mTurnKind != 0) {
         return;
     }
-    func_ov003_0219687c(a0, func_020350fc(a0));
+    func_ov003_0219687c(dog, func_020350fc(dog));
 }

@@ -108,13 +108,13 @@ void UpdateDogState1162(struct DogObject *dog) {
         pendingAction = dog->mUnk_b7B;
         switch (pendingAction) {
             case 1:
-                func_ov004_0215a38c();
+                ResumeWalkFromOldMark();
                 break;
             case 2:
-                func_ov004_0215a3c4(1);
+                EndWalkMarkStop(1);
                 break;
             case 3:
-                func_ov004_0215a354();
+                ResumeWalkFromRandomStop();
                 break;
         }
         dog->mUnk_b7 = 0;
@@ -298,13 +298,13 @@ void UpdateDogState1164(struct DogObject *dog) {
                 pendingAction = dog->mUnk_b7B;
                 switch (pendingAction) {
                     case 1:
-                        func_ov004_0215a38c();
+                        ResumeWalkFromOldMark();
                         break;
                     case 2:
-                        func_ov004_0215a3c4(1);
+                        EndWalkMarkStop(1);
                         break;
                     case 3:
-                        func_ov004_0215a354();
+                        ResumeWalkFromRandomStop();
                         break;
                 }
                 dog->mUnk_b7 = 0;

@@ -295,7 +295,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             OpenMessageWindow(2, 0xc20, NULL, GetTrickMessageInsert, NULL);
             break;
         case 0x28:
-            func_ov004_0215a8bc();
+            RejectWalkRoute();
             reg_GX_POWCNT |= 0x8000;
             OpenMessageWindow(7, 0x1f41, NULL, NULL, 1);
             func_ov004_0215a10c();
@@ -309,7 +309,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             func_ov004_0216c680();
             break;
         case 0x2a:
-            func_ov004_0215a8ec();
+            ConfirmWalkRoute();
             break;
         case 0x2b:
             v10 = GetTrainerPoints();
@@ -320,9 +320,9 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             } else if (v10 <= 0x1f3) {
                 OpenMessageWindow(7, 0x1f60, NULL, GetWalkReturnMessageInsert, NULL);
             } else {
-                v11 = func_ov004_0215a0c8();
+                v11 = HasWalkedMinSteps();
                 if (v11 != 0) {
-                    v12 = func_ov004_0215a0a0();
+                    v12 = GetWalkStepGain();
                     if (v12 >= 6) {
                         OpenMessageWindow(7, 0x1f57, NULL, GetWalkReturnMessageInsert, NULL);
                     } else if (v12 >= 5) {

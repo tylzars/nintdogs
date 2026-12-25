@@ -96,11 +96,11 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
             mode = gFieldSetup->mUnk_00;
             switch (mode) {
                 case 9:
-                    walkFind = func_ov004_0215a8a0();
+                    walkFind = GetWalkFoundItem();
                     findItemId = walkFind->mId;
                     control->mUnk_104.mUnk_00 = walkFind->mKind;
                     control->mUnk_104.mUnk_02 = findItemId;
-                    func_ov004_0215a788();
+                    CollectWalkFind();
                     break;
                 case 0xb:
                     partner = gNetPartnerData;
@@ -479,7 +479,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                         }
                     }
                     func_020f9800();
-                    func_ov004_0215a9d8(control->mUnk_10a);
+                    AddWalkMeetStepGain(control->mUnk_10a);
                     meetResult = control->mUnk_10a;
                     switch (meetResult) {
                         default:

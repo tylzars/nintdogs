@@ -237,8 +237,8 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
     gRecordClass = -1;
     gRecordCount = -1;
     message = &draft;
-    if (func_ov004_0215a270() != 0) {
-        func_ov004_0215a248();
+    if (HasUntouchedRoadEffect() != 0) {
+        ClearUntouchedRoadEffects();
     } else if ((gNpcMessageDoneFlags & 1) == 0 && func_02027f68(dog, 3) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 1;
         gNpcMessageDoneFlags |= 1;

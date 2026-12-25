@@ -57,7 +57,7 @@ void func_020c26bc(struct ItemObject *a0) {
                 func_0208deb4(0, 0x96);
             } else if (a0->mMotion.mPos.x < -GetRoadEdgeX()) {
                 ResetFieldItem(data_02159e94);
-                func_ov004_0215a6b4();
+                LoseWalkRoadItem();
             }
             break;
         case 2:

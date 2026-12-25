@@ -41,7 +41,7 @@ void UpdateWalkItemState(struct ItemObject *item) {
                 return;
             }
             ResetFieldItem(data_02159e94);
-            func_ov004_0215a6b4();
+            LoseWalkRoadItem();
             return;
         case 2:
             return;
@@ -56,7 +56,7 @@ void MarkWalkItemReached(struct ItemObject *item) {
         return;
     }
     *isReached = TRUE;
-    func_ov004_0215a1d0();
+    SetWalkRoadItemReached();
 }
 
 void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene) {

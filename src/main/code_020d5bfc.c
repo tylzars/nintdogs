@@ -81,7 +81,7 @@ void UploadFieldFrame(void) {
         callback(&data_0214d758);
     }
     if (IsTakeWalkActive() != 0) {
-        func_ov004_0215ac8c();
+        SetWalkMapBgScroll();
     }
     func_020a63dc();
     func_02115548();
@@ -118,7 +118,7 @@ s32 RunField(void *args) {
             callback(&data_0214d758);
         }
         if (IsTakeWalkActive() != 0) {
-            func_ov004_0215ac8c();
+            SetWalkMapBgScroll();
         }
         func_020a63dc();
         func_02115548();

@@ -503,7 +503,7 @@ void UpdateRoadEffect(void) {
                 SPLManager_DeleteEmitter(particles, oldFollow);
                 gRoad->mUnk_3c = NULL;
             }
-            func_ov004_0215a29c();
+            RemoveUntouchedRoadEffect();
             func_0208f350(4);
             gRoad->mUnk_42 = 1;
         }
@@ -732,5 +732,5 @@ void CreateRoadEffect(Vec3 *position, s32 angle) {
         gRoad->mUnk_42 = 0;
     }
     gRoad->mUnk_44 = 0x1e;
-    func_ov004_0215a2f8();
+    AddUntouchedRoadEffect();
 }

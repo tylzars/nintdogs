@@ -6,9 +6,9 @@
 
 struct DogObject;
 
-void func_ov004_0216279c(void);
-s32 func_ov004_021627b0(void);
-void func_ov004_021627cc(struct DogObject *a0);
-void func_ov004_02162890(struct DogObject *a0);
-void func_ov004_02162990(struct DogObject *a0);
-void func_ov004_02162a90(struct DogObject *a0);
+void ClearWalkMapPointer(void);
+BOOL IsWalkMapLoaded(void);
+void UpdateDogState1180(struct DogObject *dog);
+void UpdateDogState1179(struct DogObject *dog);
+void UpdateDogState1178(struct DogObject *dog);
+void UpdateDogState1177(struct DogObject *dog);

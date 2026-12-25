@@ -2463,7 +2463,7 @@ void func_ov004_02164ab0(struct DogObject *a0) {
             func_0203e5e8(a0, 0x47b);
             return;
         case 0x54:
-            func_ov004_0215a1a8();
+            SetWalkEventReady();
             func_02029248(a0);
             a0->mCollisionMask &= ~0x10;
             return;
@@ -2503,13 +2503,13 @@ void func_ov004_02164850(struct DogObject *a0, s32 a1) {
         v9 = (s8) a0->mUnk_b7;
         switch (v9) {
             case 1:
-                func_ov004_0215a38c();
+                ResumeWalkFromOldMark();
                 break;
             case 2:
-                func_ov004_0215a3c4(1);
+                EndWalkMarkStop(1);
                 break;
             case 3:
-                func_ov004_0215a354();
+                ResumeWalkFromRandomStop();
                 break;
         }
         a0->mUnk_b7 = 0;

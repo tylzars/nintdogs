@@ -68,7 +68,7 @@ BOOL IsTakeWalkActive(void) {
     if (gLoadedOverlayIndex != 0x16) {
         return FALSE;
     }
-    return func_ov004_021627b0();
+    return IsWalkMapLoaded();
 }
 
 BOOL IsRoadLoaded(void) {

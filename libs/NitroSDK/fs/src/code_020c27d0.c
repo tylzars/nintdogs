@@ -315,7 +315,7 @@ void func_020c2890(struct ItemObject *a0) {
     a0->mShadow->mModelObject.mModelFlags |= 1;
     switch (gFieldSetup->mUnk_00) {
         case 9:
-            if (func_ov004_0215a758() != 0) {
+            if (GetWalkFindKind() != 0) {
                 func_020afbc4(a0);
                 return;
             }
@@ -372,7 +372,7 @@ void func_020c27d0(struct ItemObject *a0) {
             func_020a7470(a0);
             a0->mShadow->mModelObject.mModelFlags &= ~1;
             func_020a8df4(a0);
-            if (gFieldSetup->mUnk_00 == 9 && func_ov004_0215a758() != 0) {
+            if (gFieldSetup->mUnk_00 == 9 && GetWalkFindKind() != 0) {
                 return;
             }
             a0->mHoldEaseTimer = 0;

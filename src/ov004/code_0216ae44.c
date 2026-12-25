@@ -186,13 +186,13 @@ void func_ov004_0216ae44(struct DogObject *a0, s32 a1) {
     v1 = a0->mUnk_b7B;
     switch (v1) {
         case 1:
-            func_ov004_0215a38c();
+            ResumeWalkFromOldMark();
             break;
         case 2:
-            func_ov004_0215a3c4(a1);
+            EndWalkMarkStop(a1);
             break;
         case 3:
-            func_ov004_0215a354();
+            ResumeWalkFromRandomStop();
             break;
     }
     a0->mUnk_b7B = 0;

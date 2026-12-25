@@ -630,7 +630,7 @@ void ReleaseField(void) {
     }
     ClearFieldPointer();
     if (IsTakeWalkActive() != 0) {
-        func_ov004_0216279c();
+        ClearWalkMapPointer();
     }
     if (gConsole) {
         ReleaseConsole();
@@ -945,9 +945,9 @@ s32 LoadField(void *args) {
     data_02159e74->mUnk_08 = CreateFieldView3d(heap);
     viewKind = gFieldSetup->mUnk_00;
     if (viewKind == 9 || viewKind == 0xc) {
-        func_ov004_02161a8c(heap);
+        InitWalkMap(heap);
         if (gWalkRun->mUnk_04 != 0) {
-            func_ov004_0215a61c();
+            EndWalkNpcMeet();
         }
         if (gWalkRun->mUnk_00 == 0 && gFieldSetup->mUnk_00 != 0xc) {
             func_ov004_0215a174();

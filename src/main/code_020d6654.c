@@ -71,8 +71,8 @@ s32 UpdateField(void) {
     }
     UpdateCompeLogo();
     if (IsTakeWalkActive() != 0) {
-        func_ov004_0215b964();
-        func_ov004_0215ad34();
+        UpdateWalkMap();
+        DrawWalkMap();
     }
     isRoadLoaded = IsRoadLoaded();
     if (isRoadLoaded != 0) {

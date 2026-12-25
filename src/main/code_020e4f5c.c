@@ -474,7 +474,7 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             work->mDone = 1;
             work->mNextActivity = 0xe;
             for (index = 0; index < 2; index++) {
-                func_ov004_0215a948(index, &record, &value);
+                GetWalkPairNpc(index, &record, &value);
                 SetWalkNpcRecord_inline(index, record, value);
             }
             SetWalkRoadId(-1);
@@ -493,8 +493,8 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 0x15;
-            func_ov004_0215aaa4(records, &recordValue);
-            SetWalkRoadId(func_ov004_0215a93c());
+            GetWalkMeetNpc(records, &recordValue);
+            SetWalkRoadId(GetWalkMapRoadAreaWrapper());
             meetValue = recordValue;
             gWalkData->mNpcRecordIndices[0] = records[0];
             gWalkData->mUnk_08[0] = meetValue;

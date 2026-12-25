@@ -10,71 +10,71 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "code_020142a4.h"
 
-static inline void func_ov004_02162890_inline(struct DogObject *a0) {
-    Vec3 b0;
+static inline void UpdateDogState1179_inline(struct DogObject *dog) {
+    Vec3 offset;
 
-    a0->mEventValue = 0;
-    a0->mPos.x = a0->mPos.x - a0->mEventValue;
-    a0->mAimPoints[0].x = a0->mAimPoints[0].x - a0->mEventValue;
-    a0->mAimPoints[1].x = a0->mAimPoints[1].x - a0->mEventValue;
-    a0->mUnk_488 = a0->mUnk_488 + 1;
+    dog->mEventValue = 0;
+    dog->mPos.x = dog->mPos.x - dog->mEventValue;
+    dog->mAimPoints[0].x = dog->mAimPoints[0].x - dog->mEventValue;
+    dog->mAimPoints[1].x = dog->mAimPoints[1].x - dog->mEventValue;
+    dog->mUnk_488 = dog->mUnk_488 + 1;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mEventValue);
+        SetRoadScrollSpeed(dog->mEventValue);
     }
-    b0 = a0->mEventVector;
-    func_02039128(a0);
-    VEC_Add(&a0->mPos, &b0, &a0->mFaceTargetPos);
-    func_02037130(a0, 0x300);
+    offset = dog->mEventVector;
+    func_02039128(dog);
+    VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
+    func_02037130(dog, 0x300);
     if (PickRandomBelow_inline(0x1e) != 0) {
         return;
     }
-    func_0203e5e8(a0, 0x49c);
+    func_0203e5e8(dog, 0x49c);
 }
 
-void func_ov004_02162a90(struct DogObject *a0) {
-    func_ov004_02162890_inline(a0);
+void UpdateDogState1177(struct DogObject *dog) {
+    UpdateDogState1179_inline(dog);
 }
 
-void func_ov004_02162990(struct DogObject *a0) {
-    func_ov004_02162890_inline(a0);
+void UpdateDogState1178(struct DogObject *dog) {
+    UpdateDogState1179_inline(dog);
 }
 
-void func_ov004_02162890(struct DogObject *a0) {
-    func_ov004_02162890_inline(a0);
+void UpdateDogState1179(struct DogObject *dog) {
+    UpdateDogState1179_inline(dog);
 }
 
-void func_ov004_021627cc(struct DogObject *a0) {
-    Vec3 b0;
+void UpdateDogState1180(struct DogObject *dog) {
+    Vec3 offset;
 
-    a0->mEventValue = 0;
-    a0->mPos.x -= a0->mEventValue;
-    a0->mAimPoints[0].x -= a0->mEventValue;
-    a0->mAimPoints[1].x -= a0->mEventValue;
-    a0->mUnk_488++;
+    dog->mEventValue = 0;
+    dog->mPos.x -= dog->mEventValue;
+    dog->mAimPoints[0].x -= dog->mEventValue;
+    dog->mAimPoints[1].x -= dog->mEventValue;
+    dog->mUnk_488++;
     if (IsRoadLoaded() != 0) {
-        SetRoadScrollSpeed(a0->mEventValue);
+        SetRoadScrollSpeed(dog->mEventValue);
     }
-    b0 = a0->mEventVector;
-    func_02039128(a0);
-    VEC_Add(&a0->mPos, &b0, &a0->mFaceTargetPos);
-    func_02037130(a0, 0x300);
-    if (func_0203535c(a0) == 0) {
+    offset = dog->mEventVector;
+    func_02039128(dog);
+    VEC_Add(&dog->mPos, &offset, &dog->mFaceTargetPos);
+    func_02037130(dog, 0x300);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202fa18(a0);
+    func_0202fa18(dog);
 }
 
-s32 func_ov004_021627b0(void) {
-    s32 v1;
+BOOL IsWalkMapLoaded(void) {
+    s32 loaded;
 
-    if (data_ov004_0216e3c0) {
-        v1 = 1;
+    if (gWalkMap) {
+        loaded = TRUE;
     } else {
-        v1 = 0;
+        loaded = FALSE;
     }
-    return v1;
+    return loaded;
 }
 
-void func_ov004_0216279c(void) {
-    data_ov004_0216e3c0 = 0;
+void ClearWalkMapPointer(void) {
+    gWalkMap = NULL;
 }
