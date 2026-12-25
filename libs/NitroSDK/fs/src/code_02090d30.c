@@ -48,7 +48,7 @@ s32 GetMusicBoxFileSize(s32 boxNo) {
     return FS_OpenFile(&file, path) != 0 ? file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04 : 0;
 }
 
-s32 DoesDogTrickPatternMatch(s32 dog, s32 trick) {
+BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick) {
     s32 difference;
     struct Unk0204474c *lastTune;
     s32 heard;
@@ -113,7 +113,7 @@ void RequestDogNoteEvent(struct DogObject *dog, s32 note) {
     SetDogEventValue(dog, pitch);
 }
 
-s32 StartDogTrickPattern(void *dog, s32 trick) {
+BOOL StartDogTrickPattern(void *dog, s32 trick) {
     struct DogSoundEmitter *emitter;
 
     emitter = GetDogSoundEmitter(dog);
@@ -124,7 +124,7 @@ s32 StartDogTrickPattern(void *dog, s32 trick) {
     return TRUE;
 }
 
-s32 StartDogTrickPatternPart(void *dog, s32 trick, s32 progress) {
+BOOL StartDogTrickPatternPart(void *dog, s32 trick, s32 progress) {
     struct DogSoundEmitter *emitter;
 
     emitter = GetDogSoundEmitter(dog);
@@ -396,7 +396,7 @@ struct Unk0204474c *GetLastTune(void) {
     return gTuneRecorder.mLastNotes;
 }
 
-s32 IsUnrecognizedTunePlayed(struct DogObject *dog) {
+BOOL IsUnrecognizedTunePlayed(struct DogObject *dog) {
     struct TuneRecorder *recorder;
 
     recorder = &gTuneRecorder;

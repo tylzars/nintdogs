@@ -435,7 +435,7 @@ void StopCommonSound(s32 index, s32 frames) {
     func_02070f18(SEQ_ARC_COMMON, index, frames);
 }
 
-s32 PlayScreenOffChime(void) {
+BOOL PlayScreenOffChime(void) {
     s32 isPlaying;
 
     if (gCommonSoundHandle) {
@@ -451,14 +451,14 @@ s32 PlayScreenOffChime(void) {
     return FALSE;
 }
 
-s32 IsScreenOffChimePlaying(void) {
+BOOL IsScreenOffChimePlaying(void) {
     if (gCommonSoundHandle && func_02070c3c(&gCommonSoundHandle) == 0x7b) {
         return TRUE;
     }
     return FALSE;
 }
 
-s32 IsKeepButtonSoundPlaying(void) {
+BOOL IsKeepButtonSoundPlaying(void) {
     s32 index;
 
     index = func_02070c3c(&gCommonSoundHandle);
@@ -468,7 +468,7 @@ s32 IsKeepButtonSoundPlaying(void) {
     return FALSE;
 }
 
-s32 PlayTalkSoundByIndex(s32 index) {
+BOOL PlayTalkSoundByIndex(s32 index) {
     s32 scaled;
 
     if (gTalkSoundHandle[0]) {
@@ -510,7 +510,7 @@ static inline s32 AllocPoolPlayer_inline2(struct SoundPool *pool) {
     return -1;
 }
 
-s32 PlaySoundAt(s32 seqArcNo, s32 index, void *pos) {
+s32 PlaySoundAt(s32 seqArcNo, s32 index, Vec3 *pos) {
     struct SoundPool *pool;
     s32 slot;
 
@@ -662,7 +662,7 @@ s32 PlayLevelSound(s32 seqArcNo, s32 index, s32 level) {
     return slot;
 }
 
-s32 PlaySoundByValueAt(s32 seqArcNo, s32 index, s32 value, void *pos) {
+s32 PlaySoundByValueAt(s32 seqArcNo, s32 index, s32 value, Vec3 *pos) {
     struct SoundPool *pool;
     s32 slot;
 
@@ -945,7 +945,7 @@ void ResetDragSound(void) {
     gSoundPool.mDragIdleFrames = 0;
 }
 
-s32 PlayDragSound(s32 length, s32 touchX) {
+BOOL PlayDragSound(s32 length, s32 touchX) {
     struct SoundPool *pool;
     NNSSndSeqPlayer **handle;
 

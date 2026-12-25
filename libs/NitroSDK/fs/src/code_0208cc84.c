@@ -619,7 +619,7 @@ static inline s32 StopMusic_inline(s32 frames) {
     return 0;
 }
 
-s32 PlayMusic(s32 seqNo) {
+BOOL PlayMusic(s32 seqNo) {
     switch (seqNo) {
         case 0x2d:
             StopAreaSound(7, 0);
@@ -634,7 +634,7 @@ s32 PlayMusic(s32 seqNo) {
     return PlayMusicEx(seqNo, 0x7f, 0);
 }
 
-s32 PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
+BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
     struct Unk02154350 *music;
     struct Unk02154330 *mode;
 
@@ -698,7 +698,7 @@ s32 PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
     return TRUE;
 }
 
-s32 PlayAreaMusic(void) {
+BOOL PlayAreaMusic(void) {
     s32 seqNo;
 
     seqNo = data_02129424[gSoundWork.mAreaId].mUnk_03;
@@ -711,28 +711,28 @@ s32 PlayAreaMusic(void) {
     return TRUE;
 }
 
-s32 StopMusic(s32 frames) {
+BOOL StopMusic(s32 frames) {
     return StopMusic_inline(frames);
 }
 
-s32 MoveMusicVolume(s32 volume) {
+BOOL MoveMusicVolume(s32 volume) {
     return MoveMusicVolume_inline(volume, 0x1e);
 }
 
-s32 MoveMusicVolumeEx(s32 volume, s32 frames) {
+BOOL MoveMusicVolumeEx(s32 volume, s32 frames) {
     return MoveMusicVolume_inline(volume, frames);
 }
 
-s32 MoveMusicPercent(s32 percent) {
+BOOL MoveMusicPercent(s32 percent) {
     return MoveMusicPercent_inline2(percent, 0x1e);
 }
 
-s32 MoveMusicPercentEx(s32 percent, s32 frames) {
+BOOL MoveMusicPercentEx(s32 percent, s32 frames) {
     return MoveMusicPercent_inline2(percent, frames);
 }
 
 // changes the tracks and tempo of the music, or swaps it, for a mode
-s32 SetMusicMode(s16 mode) {
+BOOL SetMusicMode(s16 mode) {
     struct Unk02154330 *state;
     struct Unk02154350 *music;
     s32 isTrack3On;
@@ -933,7 +933,7 @@ void UpdateMusic(void) {
     UpdateRecordSound();
 }
 
-s32 PlayJingleAndLowerMusic(s32 seqNo, s32 volume) {
+BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume) {
     struct Unk02154350 *music;
     struct Unk0215433c *jingle;
     NNSSndHeap *subHeap;
@@ -972,7 +972,7 @@ s32 PlayJingleAndLowerMusic(s32 seqNo, s32 volume) {
     return TRUE;
 }
 
-s32 RequestItemMusic(s32 seqNo) {
+BOOL RequestItemMusic(s32 seqNo) {
     struct Unk02154350 *music;
     struct NNSSndSeqPlayer **handle;
     s16 dog;
@@ -997,7 +997,7 @@ s32 RequestItemMusic(s32 seqNo) {
     return FALSE;
 }
 
-s32 StopItemMusic(s32 frames) {
+BOOL StopItemMusic(s32 frames) {
     struct Unk02154350 *music;
 
     music = &data_02154350;
@@ -1078,11 +1078,11 @@ void SetItemMusicSpeed(s32 speed) {
     func_02070cec(handle, speed >> 3);
 }
 
-s32 MoveItemMusicVolume(s32 volume, s32 frames) {
+BOOL MoveItemMusicVolume(s32 volume, s32 frames) {
     return MoveItemMusicVolume_inline(volume, frames);
 }
 
-s32 MoveItemMusicPercent(s32 percent, s32 frames) {
+BOOL MoveItemMusicPercent(s32 percent, s32 frames) {
     return MoveItemMusicPercent_inline2(percent, frames);
 }
 

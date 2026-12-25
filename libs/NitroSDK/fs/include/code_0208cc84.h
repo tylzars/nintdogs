@@ -5,13 +5,13 @@
 s32 RestartRecordSound(void);
 void StartRecordSoundAt(s32 kind, s32 position);
 void SetItemMusicTempo(s32 tempo);
-s32 MoveItemMusicPercent(s32 percent, s32 frames);
-s32 MoveItemMusicVolume(s32 volume, s32 frames);
+BOOL MoveItemMusicPercent(s32 percent, s32 frames);
+BOOL MoveItemMusicVolume(s32 volume, s32 frames);
 void SetItemMusicSpeed(s32 speed);
 void UpdateItemMusic(Vec3 *pos);
-s32 StopItemMusic(s32 frames);
-s32 RequestItemMusic(s32 seqNo);
-s32 PlayJingleAndLowerMusic(s32 seqNo, s32 volume);
+BOOL StopItemMusic(s32 frames);
+BOOL RequestItemMusic(s32 seqNo);
+BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume);
 void UpdateMusic(void);
 
 #include "data_02129424.h"
@@ -21,15 +21,15 @@ struct Unk0215433c;
 
 void RestoreMusicForMessage(void);
 void LowerMusicForMessage(void);
-s32 SetMusicMode(s16 mode);
-s32 MoveMusicPercentEx(s32 percent, s32 frames);
-s32 MoveMusicPercent(s32 percent);
-s32 MoveMusicVolumeEx(s32 volume, s32 frames);
-s32 MoveMusicVolume(s32 volume);
-s32 StopMusic(s32 frames);
-s32 PlayAreaMusic(void);
-s32 PlayMusicEx(s32 seqNo, s32 volume, s32 frames);
-s32 PlayMusic(s32 seqNo);
+BOOL SetMusicMode(s16 mode);
+BOOL MoveMusicPercentEx(s32 percent, s32 frames);
+BOOL MoveMusicPercent(s32 percent);
+BOOL MoveMusicVolumeEx(s32 volume, s32 frames);
+BOOL MoveMusicVolume(s32 volume);
+BOOL StopMusic(s32 frames);
+BOOL PlayAreaMusic(void);
+BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames);
+BOOL PlayMusic(s32 seqNo);
 
 #include "code_02070c3c.h"
 #include "code_02088dd0.h"

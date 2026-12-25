@@ -21,8 +21,8 @@ struct Unk0204474c;
 struct TuneRecorder *InitTuneRecorder(void);
 void RequestRecordDogAction(void);
 void RequestDogNoteEvent(struct DogObject *dog, s32 note);
-s32 StartDogTrickPattern(void *dog, s32 trick);
-s32 StartDogTrickPatternPart(void *dog, s32 trick, s32 progress);
+BOOL StartDogTrickPattern(void *dog, s32 trick);
+BOOL StartDogTrickPatternPart(void *dog, s32 trick, s32 progress);
 void UpdateDogTrickPattern(struct DogSoundEmitter *emitter);
 void ClearTuneRecording(void);
 void StopTuneRecording(void);
@@ -31,7 +31,7 @@ void RecordTuneNote(s32 note, s32 dog);
 void UpdateTuneRecording(void);
 s32 MatchPlayedTune(s32 trickMask, s32 dog);
 struct Unk0204474c *GetLastTune(void);
-s32 IsUnrecognizedTunePlayed(struct DogObject *dog);
+BOOL IsUnrecognizedTunePlayed(struct DogObject *dog);
 
 #include "data_02129424.h"
 #include "data_0212941c.h"
@@ -80,5 +80,5 @@ extern char *gMusicBoxNames[];
 extern struct MusicBoxPlayer gMusicBox;
 extern struct MusicCueReaction data_021545bc;
 
-s32 DoesDogTrickPatternMatch(s32 dog, s32 trick);
+BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick);
 s32 GetMusicBoxFileSize(s32 boxNo);
