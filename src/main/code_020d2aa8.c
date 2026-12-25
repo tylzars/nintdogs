@@ -3,7 +3,7 @@
 #include "bounded_string_print.h"
 #include "archive_file_address.h"
 #include "Dog/dog_archive_streaming.h"
-#include "ov000/code_0215a0a0_ov000.h"
+#include "Shop/shop_screen.h"
 #include "ov001/code_0215a0a0_ov001.h"
 #include "ov002/code_0215a0a0_ov002.h"
 #include "ov007/code_0215d0ec.h"

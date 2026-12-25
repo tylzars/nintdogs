@@ -1,5 +1,5 @@
 #include "layout_label_position.h"
-#include "code_0209d0ac.h"
+#include "Shop/item_shop_scene.h"
 #include "Menu/console_scene_switching.h"
 #include "Graphics/cell_layout_drawing.h"
 

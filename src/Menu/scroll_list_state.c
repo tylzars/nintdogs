@@ -1,5 +1,5 @@
 #include "code_0208e824.h"
-#include "code_0209d0ac.h"
+#include "Shop/item_shop_scene.h"
 #include "Menu/scroll_list_input.h"
 #include "Menu/scroll_list_dragging.h"
 #include "Graphics/cell_state_and_picking.h"

@@ -3055,7 +3055,7 @@ src/Dog/dog_slot_lookup.c:
     .bss        start:0x021555e8 end:0x021555f0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209a5a0.c:
+src/Shop/shop_item_lists.c:
     complete
     .text       start:0x0209a5a0 end:0x0209b160
 
@@ -3067,38 +3067,38 @@ src/Hotel/kennel_top_scene.c:
     .bss        start:0x021555f0 end:0x021555f4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209b8b4.c:
+src/Shop/shop_detail_scene_phases.c:
     complete
     .text       start:0x0209b8b4 end:0x0209be34
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209be34.c:
+src/Shop/shop_detail_scene_setup.c:
     complete
     .text       start:0x0209be34 end:0x0209d0ac
     .rodata     start:0x0212bdd0 end:0x0212bf00
     .data       start:0x0213d2e0 end:0x0213db0c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209d0ac.c:
+src/Shop/item_shop_scene.c:
     complete
     .text       start:0x0209d0ac end:0x0209ea14
     .rodata     start:0x0212bf00 end:0x0212bf6c
     .data       start:0x0213db0c end:0x0213de60
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209ea14.c:
+src/Shop/dog_color_select_scene.c:
     complete
     .text       start:0x0209ea14 end:0x0209f674
     .data       start:0x0213de60 end:0x0213dfb0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209f674.c:
+src/Shop/recycle_group_scene.c:
     complete
     .text       start:0x0209f674 end:0x0209f9c0
     .data       start:0x0213dfb0 end:0x0213dfe4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_0209f9c0.c:
+src/Shop/recycle_group_scene_setup.c:
     complete
     .text       start:0x0209f9c0 end:0x0209fc40
     .data       start:0x0213dfe4 end:0x0213e0fc

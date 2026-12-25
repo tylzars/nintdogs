@@ -1,6 +1,6 @@
 #include "Hotel/kennel_top_scene.h"
 #include "code_0208e824.h"
-#include "code_0209a5a0.h"
+#include "Shop/shop_item_lists.h"
 #include "color_blend_and_background_affine.h"
 #include "main/code_020d2aa8.h"
 #include "Menu/console_frame_update.h"

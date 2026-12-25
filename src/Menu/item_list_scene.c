@@ -1,7 +1,7 @@
 #include "Menu/item_list_scene.h"
 #include "main/code_020f130c.h"
 #include "Dog/dog_slot_lookup.h"
-#include "code_0209a5a0.h"
+#include "Shop/shop_item_lists.h"
 #include "Menu/console_frame_update.h"
 #include "main/code_020f18dc.h"
 #include "Menu/kept_button_slides.h"

@@ -1,4 +1,4 @@
-#include "ov000/code_0215a0a0_ov000.h"
+#include "Shop/shop_screen.h"
 #include "code_020033f8.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"

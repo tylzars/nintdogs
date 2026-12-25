@@ -7,7 +7,7 @@
 #include "Field/field_loading.h"
 #include "main/code_020d8594.h"
 #include "Field/field_mode_work.h"
-#include "ov000/code_0215a0a0_ov000.h"
+#include "Shop/shop_screen.h"
 
 BOOL IsScriptEndCue(void) {
     BOOL cue;

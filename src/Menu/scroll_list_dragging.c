@@ -1,7 +1,7 @@
 #include "Menu/scroll_list_dragging.h"
 #include "code_0200658c.h"
 #include "layout_rect_hit_test.h"
-#include "code_0209d0ac.h"
+#include "Shop/item_shop_scene.h"
 #include "Menu/scroll_list_input.h"
 #include "Graphics/cell_layout_geometry.h"
 #include "Menu/console_scene_switching.h"

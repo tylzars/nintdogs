@@ -1,5 +1,5 @@
 #include "Menu/keep_item_display.h"
-#include "code_0209a5a0.h"
+#include "Shop/shop_item_lists.h"
 #include "Field/field_items_and_touch.h"
 #include "Menu/item_group_scene.h"
 #include "Graphics/cell_layout_geometry.h"

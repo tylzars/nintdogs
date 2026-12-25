@@ -1,4 +1,4 @@
-#include "code_0209a5a0.h"
+#include "Shop/shop_item_lists.h"
 #include "Save/owner_profile_settings.h"
 #include "Save/trick_and_item_records.h"
 #include "Item/item_table.h"
