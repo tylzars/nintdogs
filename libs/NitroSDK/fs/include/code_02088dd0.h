@@ -95,7 +95,7 @@ extern struct ItemSoundWork gItemSoundWork;
 
 void EraseVoice(void);
 void StopVoiceRecording(void);
-s32 GetActiveVoice(void);
+struct VoiceClip *GetActiveVoice(void);
 struct SoundWork *UsePartnerVoice(void);
 struct VoiceClip *GetChangedVoice(void);
 void StartVoiceRecording(s32 position);

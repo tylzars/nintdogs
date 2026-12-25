@@ -169,7 +169,7 @@ void *InitFileManager(void *heap) {
     struct Unk02140fe8 *iniText;
     char *timeText;
     u8 *end;
-    enum { K0 } iniPath;
+    const char *iniPath;
     u32 iniSize;
     FSFile timeFile;
     void *table;
@@ -190,9 +190,9 @@ void *InitFileManager(void *heap) {
     manager->mUnk_14 = NULL;
     manager->mUnk_18 = NULL;
     FS_TryLoadTable((u32) manager->mUnk_04, manager->mUnk_00);
-    iniPath = (s32) "/System/system.ini";
+    iniPath = "/System/system.ini";
     InitFile(&iniFile);
-    FS_OpenFile(&iniFile, (char *) iniPath);
+    FS_OpenFile(&iniFile, iniPath);
     iniSize = (iniFile.mProp.w.mUnk_08 - iniFile.mProp.w.mUnk_04);
     iniText = func_020038a8(heap, iniSize);
     FS_ReadFile(&iniFile, iniText, iniSize);
@@ -366,12 +366,12 @@ NNSG3dResFileHeader *LoadDogShadowModel(struct Unk0207d42cB **heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
-    enum { K0 } path;
+    const char *path;
 
-    path = (s32) "/Shadow/Dg_shadow.nsbmd";
+    path = "/Shadow/Dg_shadow.nsbmd";
     model = NULL;
     InitFile(&file.mUnk_00);
-    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
         size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
         model = func_020038a8(heap, size);
         FS_ReadFile(&file.mUnk_00, model, size);
@@ -384,12 +384,12 @@ void *LoadDogTanModel(struct Unk0207d42cB **heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
-    enum { K0 } path;
+    const char *path;
 
-    path = (s32) "/Dog/Model/Tan_model.nsbmd";
+    path = "/Dog/Model/Tan_model.nsbmd";
     model = NULL;
     InitFile(&file.mUnk_00);
-    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
         size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
         model = func_020038a8(heap, size);
         FS_ReadFile(&file.mUnk_00, model, size);
@@ -434,24 +434,23 @@ void *LoadFirstFileEntry(struct Unk0207d42cB **heap, char *path) {
 
 void LoadDogKeepArchive(void *heap) {
     NNSiFndArchiveHeader *header;
-    enum { K1 } mountName;
-    enum { K0 } path;
+    char *mountName;
+    const char *path;
     FSArchive *archive;
     s32 size;
     u8 *block;
     FSFile file;
 
-    path = (s32) "/Dog/Anm/Keep.narc";
-    mountName = (s32) "DKP";
+    path = "/Dog/Anm/Keep.narc";
+    mountName = "DKP";
     archive = 0;
     InitFile(&file);
-    if (FS_OpenFile(&file, (char *) path) != 0) {
+    if (FS_OpenFile(&file, path) != 0) {
         size = file.mProp.w.mUnk_08 - file.mProp.w.mUnk_04;
         block = func_02003850(heap, ((size + 0xf) & ~0xf) + 0x60, 0x10);
         if (block != 0) {
             header = (NNSiFndArchiveHeader *) (block + 0x60);
-            if (size == FS_ReadFile(&file, header, size) &&
-                ArchiveLoadFromMemory(block, (char *) mountName, header) != 0) {
+            if (size == FS_ReadFile(&file, header, size) && ArchiveLoadFromMemory(block, mountName, header) != 0) {
                 archive = (FSArchive *) block;
             }
         }
@@ -480,12 +479,12 @@ NNSG3dResFileHeader *LoadDebugColAModel(struct Unk0207d42cB **heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
-    enum { K0 } path;
+    const char *path;
 
-    path = (s32) "/Debug/col_a.nsbmd";
+    path = "/Debug/col_a.nsbmd";
     model = NULL;
     InitFile(&file.mUnk_00);
-    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
         size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
         model = func_020038a8(heap, size);
         FS_ReadFile(&file.mUnk_00, model, size);
@@ -498,12 +497,12 @@ NNSG3dResFileHeader *LoadDebugColBModel(struct Unk0207d42cB **heap) {
     void *model;
     u32 size;
     struct Unk020c7020Z file;
-    enum { K0 } path;
+    const char *path;
 
-    path = (s32) "/Debug/col_b.nsbmd";
+    path = "/Debug/col_b.nsbmd";
     model = NULL;
     InitFile(&file.mUnk_00);
-    if (FS_OpenFile(&file.mUnk_00, (char *) path) != 0) {
+    if (FS_OpenFile(&file.mUnk_00, path) != 0) {
         size = (file.mUnk_00.mProp.w.mUnk_08 - file.mUnk_00.mProp.w.mUnk_04);
         model = func_020038a8(heap, size);
         FS_ReadFile(&file.mUnk_00, model, size);

@@ -173,10 +173,10 @@ BOOL IsNextDogAnmLoaded(struct Unk020c7c48W *loader, s32 slot) {
     return loader->mUnk_c0[(s16) slot].mUnk_02 == 2;
 }
 
-void SwapDogAnimBuffer(void *loader, s32 slot) {
+void SwapDogAnimBuffer(struct Unk020c7c48W *loader, s32 slot) {
     struct Unk020c7c48 *entry;
 
-    entry = &((struct Unk020c7c48W *) loader)->mUnk_c0[(s16) slot];
+    entry = &loader->mUnk_c0[(s16) slot];
     if (entry->mUnk_02 == 2) {
         entry->mUnk_00 ^= 1;
         entry->mUnk_02 = 0;

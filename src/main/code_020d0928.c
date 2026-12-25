@@ -298,7 +298,7 @@ s32 QueueAllSaveData(s32 always) {
         }
     }
     hotelSoundSlot = 0;
-    do {
+    while (hotelSoundSlot < 5) {
         for (hotelSoundEntry = 0; hotelSoundEntry < 0x14; hotelSoundEntry++) {
             hotelSoundBlock = GetSaveBlock(5, hotelSoundSlot);
             if (hotelSoundBlock->mBuffers[0] != NULL && (always != 0 || hotelSoundBlock->mUnk_0c != gSaveHeap)) {
@@ -307,7 +307,7 @@ s32 QueueAllSaveData(s32 always) {
         }
         nextSlot = hotelSoundSlot + 1 << 0x10;
         hotelSoundSlot = nextSlot >> 0x10;
-    } while (hotelSoundSlot < 5);
+    }
     if (registryInvalid == 0) {
         return nextSlot;
     }

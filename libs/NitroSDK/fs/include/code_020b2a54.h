@@ -81,8 +81,8 @@ void func_020b33ac(struct Unk020b8774B *a0, s32 a1);
 void func_020b34c8(struct Unk020b8774B *a0, s32 a1);
 void func_020b35b4(struct Unk020b8774B *a0, struct ItemObject *a1);
 void func_020b3708(struct Unk020b8774B *a0, struct ItemObject *a1);
-void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3);
-void func_020b3a08(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3);
+void func_020b382c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3);
+void func_020b3a08(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3);
 void func_020b3b60(struct Unk020b8774B *a0, s32 a1, s32 a2);
 
 extern s32 data_0213ed08;
@@ -114,7 +114,7 @@ void func_020b4230(void);
 void func_020b4310(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
 void func_020b43d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3);
 void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2);
-void func_020b4754(struct Unk020b8774B *a0, struct Motion *a1);
+void func_020b4754(struct Unk020b8774B *a0, Vec3 *a1);
 void func_020b47fc(struct Unk020b8774B *a0, Vec3 *a1, struct ItemObject *a2);
 
 extern s32 data_0213ed40;

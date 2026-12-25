@@ -194,94 +194,85 @@ void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTi
     stamp->mUnk_13 = date->mYear;
 }
 
+static inline struct TrickSound *GetDogTrickVoice_inline(struct SaveArea *block, s32 trickIndex) {
+    u8 *data;
+
+    data = block->mBuffers[0];
+    return (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+}
+
 void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mVoice, dest, 0x13c);
 }
 
 void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &gSaveData->mUnk_155c[(s16) hotelSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mVoice, dest, 0x13c);
 }
 
 void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(voice, sound->mVoice, 0x13c);
     sound->mSaveFlags |= 1;
 }
 
 void SetHotelTrickVoice(struct Unk020d5e78B *voice, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &gSaveData->mUnk_155c[(s16) hotelSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(voice, sound->mVoice, 0x13c);
     sound->mSaveFlags |= 1;
 }
 
 void GetDogTrickPattern(void *dest, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mPattern, dest, 0x40);
 }
 
 void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &gSaveData->mUnk_155c[(s16) hotelSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(sound->mPattern, dest, 0x40);
 }
 
 void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &(&gSaveData->mUnk_143c[3])[(s16) dogSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(pattern, sound->mPattern, 0x40);
     sound->mSaveFlags |= 1;
 }
 
 void SetHotelTrickPattern(struct Unk020d5e78C *pattern, s32 hotelSlot, s32 trickIndex) {
     struct SaveArea *block;
-    u8 *data;
     struct TrickSound *sound;
 
     block = &gSaveData->mUnk_155c[(s16) hotelSlot];
-    data = block->mBuffers[0];
-    sound = (struct TrickSound *) (data + block->mEntrySize * (u16) trickIndex);
+    sound = GetDogTrickVoice_inline(block, trickIndex);
     MIi_CpuCopy16(pattern, sound->mPattern, 0x40);
     sound->mSaveFlags |= 1;
 }

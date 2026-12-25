@@ -36,13 +36,13 @@
 #include "texture_pattern_anim_lookup.h"
 #include "code_020742bc.h"
 
-s32 func_020cacf0(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32)) {
+u16 *func_020cacf0(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32)) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, 0);
 }
 
-s32 func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
+u16 *func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
     return func_020cad58(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
 }
 
@@ -179,7 +179,7 @@ void func_020ca864(struct ModelObject *a0, s32 a1, struct NsbcaAnim *a2) {
     u8 b0[128];
 
     v1 = a0->mModel->mUnk_04.mResMdl;
-    v5 = func_02077d30(b0, (u8 *) v1 + v1->mOfsSbc, a1);
+    v5 = func_02077d30(b0, OFFSET_PTR(u8, v1, v1->mOfsSbc), a1);
     v7 = &a0->mModel->mUnk_5c[(s16) a1];
     if (v7->mUnk_00 != 0) {
         a2 = v7->mUnk_00;

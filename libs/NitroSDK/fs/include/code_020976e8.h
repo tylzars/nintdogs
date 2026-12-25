@@ -5,6 +5,7 @@
 struct Unk02097cdcB;
 struct Unk020978b8B;
 struct WaveData;
+struct VoiceClip;
 struct Unk02097b58Z;
 
 struct Unk020978b8B {
@@ -28,5 +29,5 @@ s32 func_020978b8(s16 *a0, s8 *a1, u32 a2, struct Unk020978b8B *a3);
 void func_02097a2c(struct WaveData *a0, s32 a1, u8 a2, s32 a3, s32 a4, s32 a5);
 s32 func_02097ac0(s32 a0, s32 a1, s32 a2, const struct WaveData *a3);
 void func_02097b58(s32 a0, struct WaveData *a1, u32 a2, u32 a3, s32 a4);
-void func_02097c7c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5);
-void func_02097cac(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5);
+void func_02097c7c(void *a0, struct VoiceClip *a1, s32 a2, s32 a3, s32 a4, u8 a5);
+void func_02097cac(struct Unk02097cdcB *a0, struct VoiceClip *a1, s32 a2, s32 a3, u32 a4, u8 a5);

@@ -17,9 +17,9 @@ struct ModelObject;
 struct NsbcaAnim;
 struct Unk0207d42cB;
 struct View3d;
-s32 func_020cacf0();
-s32 func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
+u16 *func_020cacf0();
+u16 *func_020cac88(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
 u16 *func_020cac38(s32 a0);
 u16 *func_020cabcc(s32 a0, u32 a1);
 s32 func_020cab80(u16 *a0);

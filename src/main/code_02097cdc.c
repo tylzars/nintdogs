@@ -7,9 +7,9 @@
 #include "code_020c608c.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5, s32 a6) {
+void func_02097cdc(struct Unk02097cdcB *a0, struct VoiceClip *a1, s32 a2, s32 a3, u32 a4, u8 a5, s32 a6) {
     s32 v2;
-    u8 *v6;
+    struct WaveData *v6;
     u32 v13;
     long v15;
     s16 *v8;
@@ -46,14 +46,14 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
     v2 = 0;
     v6 = a0->mUnk_320;
     b184[0] = 0;
-    v7 = (s8 *) a1 + 0xc;
-    v8 = (s16 *) (v6 + 0xc);
+    v8 = (s16 *) v6->mSamples;
     a4 = a4;
     b236[0] = data_0213d1ac;
     v12 = (s8 *) v8;
     v13 = 0;
     v14 = 0;
     v15 = 0;
+    v7 = (s8 *) &a1->mDecoderState;
     MI_CpuCopy8(v7, &b164, 4);
     v7 += 4;
     while (v14 < data_0213d1ac) {
@@ -123,8 +123,8 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
         v2 = 1;
     }
     v45 = 0;
-    v48 = (s8 *) a1 + 0xc;
     v15 = 0;
+    v48 = (s8 *) &a1->mDecoderState;
     MI_CpuCopy8(v48, &b164, 4);
     v48 += 4;
     while (v45 < b184[0]) {
@@ -167,7 +167,7 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
                 }
             }
             while (v63 < a4) {
-                func_02097a2c((struct WaveData *) v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
+                func_02097a2c(v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
                 v77 = ArcGetBankInfo(a2);
                 if (v77) {
                     v78 = ArcGetFileAddress(v77->mFileId);
@@ -184,11 +184,11 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
             }
             v13 = (v13 + 1) & 0xff;
             if (a6 == 1) {
-                v6 = (u8 *) (v8 + v50);
-                v8 = (s16 *) (v6 + 0xc);
+                v6 = (struct WaveData *) (v8 + v50);
+                v8 = (s16 *) v6->mSamples;
             } else {
-                v6 = (u8 *) (v12 + v50);
-                v12 = (s8 *) (v6 + 0xc);
+                v6 = (struct WaveData *) (v12 + v50);
+                v12 = v6->mSamples;
             }
             v50 = 0;
             v15++;
@@ -214,7 +214,7 @@ void func_02097cdc(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a
                 func_020985d0(v12, 0, 0x14, 0, 0xff, 1);
             }
         }
-        func_02097a2c((struct WaveData *) v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
+        func_02097a2c(v6, a6, a5, 0x1f40, 0, b236[v15 - 1] - b184[v15 - 1]);
         v77 = ArcGetBankInfo(a2);
         if (v77) {
             v78 = ArcGetFileAddress(v77->mFileId);

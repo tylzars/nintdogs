@@ -153,7 +153,6 @@ void InitMessageWindow(void *heap) {
     void *pathBuffer;
     NNSG2dBinaryFileHeader *paletteFile;
     NNSG2dBinaryFileHeader *charFile;
-    const u8 *colorTable;
     volatile u16 textFill;
     volatile u16 choiceFill;
     volatile u16 singleFill;
@@ -191,15 +190,13 @@ void InitMessageWindow(void *heap) {
     textCanvas = func_020073e4(heap, 0x12, 0xa, 0);
     textFill = 0xffff;
     MIi_CpuClear16(textFill, textCanvas->mUnk_00.mUnk_00, textCanvas->mUnk_10);
-    colorTable = gChoiceColorIndices;
     window->mUnk_5c = textCanvas;
     for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
-        choiceColor = *colorTable;
+        choiceColor = gChoiceColorIndices[choiceIndex];
         choiceCanvas = func_020073e4(heap, 8, 2, 0);
         choiceFill = choiceColor | ((choiceColor << 0xc) | (choiceColor << 8) | (choiceColor << 4));
         MIi_CpuClear16(choiceFill, choiceCanvas->mUnk_00.mUnk_00, choiceCanvas->mUnk_10);
         (&window->mUnk_60)[choiceIndex] = choiceCanvas;
-        colorTable++;
     }
     singleCanvas = func_020073e4(heap, 0x10, 2, 0);
     singleColor = gChoiceColorIndices[0];

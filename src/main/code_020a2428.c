@@ -87,8 +87,8 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     struct DogName *hotelName;
     s32 hotelSlot;
     struct DogSaveData *hotelDog;
-    u8 homeFill[2];
-    u8 hotelFill[2];
+    volatile u16 homeFill;
+    volatile u16 hotelFill;
 
     action = &scene->mHotelAction;
     LoadConsoleArchive(0x2e);
@@ -114,14 +114,14 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
     scene->mHomeDogIndex = scene->mHotelDogIndex;
     row = 0;
     startOffset = 0x80;
-    do {
+    while (row < 5) {
         scene->mRowSlides[row].mOffsetX = startOffset;
         nextRow = row + 1;
         isEmpty = scene->mHomeDogCount <= nextRow / 2 && scene->mHotelDogCount <= row;
         scene->mRowSlides[row].mIsDone = isEmpty;
         row++;
         startOffset += 0x40;
-    } while (row < 5);
+    }
     for (row = 0; row < 8; row++) {
         scene->mHomeDogCells[row].mButtonCellId = row;
         scene->mHomeDogCells[row].mIconCellId = row + 8;
@@ -212,8 +212,8 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         if (homeDog != NULL) {
             MIi_CpuCopy16(&homeDog->mName, homeName, 0x10);
         } else {
-            *(u16 *) homeFill = 0;
-            MIi_CpuClear16(*(u16 *) homeFill, homeName, 0x10);
+            homeFill = 0;
+            MIi_CpuClear16(homeFill, homeName, 0x10);
         }
         homeName++;
     }
@@ -223,8 +223,8 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
         if (hotelDog != NULL) {
             MIi_CpuCopy16(hotelDog->mName, hotelName, 0x10);
         } else {
-            *(u16 *) hotelFill = 0;
-            MIi_CpuClear16(*(u16 *) hotelFill, hotelName, 0x10);
+            hotelFill = 0;
+            MIi_CpuClear16(hotelFill, hotelName, 0x10);
         }
         hotelName++;
     }

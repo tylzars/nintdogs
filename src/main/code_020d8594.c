@@ -1537,7 +1537,7 @@ void SetupNetPlayField(s32 dog, struct NetPartnerData *received) {
     slot = gFieldSetup->mUnk_20 + guest;
     slot->mUnk_00 |= 1;
     slot->mUnk_00 |= 2;
-    slot->mUnk_04 = received->mDog;
+    slot->mUnk_04 = &received->mDog;
     slot->mUnk_08 = received->mTrickVoices;
     slot->mUnk_0c = received->mTrickPatterns;
     setup->mUnk_1c = guest;

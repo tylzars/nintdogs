@@ -24,14 +24,14 @@ s32 func_020cbd60(void) {
 
     v1 = 0;
     v2 = 0;
-    do {
+    while (v1 < 0xe) {
         v3 = data_02159e30;
         if ((v3->mUnk_00 & (1 << v1)) == 0) {
             v3->mUnk_04[v1] = v2;
         }
         v4 = v1 + 1 << 0x10;
         v1 = v4 >> 0x10;
-    } while (v1 < 0xe);
+    }
     return v4;
 }
 

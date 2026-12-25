@@ -123,7 +123,7 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
         b0.mStrings[v5] = 0;
     }
     b0.mStrings[b0.mDepth] = a1;
-    do {
+    while (v6 != 0) {
         v11 = b0.mDepth;
         v12 = v2;
         v14 = b0.mStrings[v11];
@@ -182,7 +182,7 @@ s32 func_020cb554(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32),
                 break;
         }
         b0.mStrings[b0.mDepth] = (u16 *) (v15 + (u32) b0.mStrings[b0.mDepth]);
-    } while (v6 != 0);
+    }
     return v1;
 }
 
@@ -221,7 +221,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
     }
     b0.mStrings[b0.mDepth] = a1;
     v11 = a5 + a3;
-    do {
+    while (v7 != 0) {
         v16 = b0.mDepth;
         v17 = 2;
         v18 = b0.mStrings[v16];
@@ -291,7 +291,7 @@ u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(
         if (v17 != 0) {
             b0.mStrings[b0.mDepth] = (u16 *) (v17 + (u32) b0.mStrings[b0.mDepth]);
         }
-    } while (v7 != 0);
+    }
     if (a2) {
         if (v1 > a3) {
             v1 -= a3;
@@ -311,13 +311,11 @@ s32 func_020cb244(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32))
 
     v1 = 0;
     b8 = v1;
-    if (a1) {
-        do {
-            a1 = func_020cb2b0(a0, a1, &b8, a2, a3, 0);
-            if (v1 < b8) {
-                v1 = b8;
-            }
-        } while (a1);
+    while (a1) {
+        a1 = func_020cb2b0(a0, a1, &b8, a2, a3, 0);
+        if (v1 < b8) {
+            v1 = b8;
+        }
     }
     return v1;
 }
@@ -347,8 +345,8 @@ static inline s32 func_020cad58_inline(struct Unk020861a4Z a0, s32 a1) {
     return a1;
 }
 
-s32 func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
+u16 *func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10) {
     u16 *v1;
     s32 v2;
     s16 v3;
@@ -390,14 +388,12 @@ s32 func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk020865
     v43 = a7;
     v16 = 0;
     b3 = v16;
-    if (v43 != 0) {
-        v2 = 0;
-        do {
-            v43 = func_020cb2b0(a1, v43, &b3, a5, a9, v2);
-            if (v16 < b3) {
-                v16 = b3;
-            }
-        } while (v43 != 0);
+    v2 = 0;
+    while (v43 != 0) {
+        v43 = func_020cb2b0(a1, v43, &b3, a5, a9, v2);
+        if (v16 < b3) {
+            v16 = b3;
+        }
     }
     v2 = func_020cb554(a1, a7, a6, 0, 1);
     v32 = func_020866b4(a3, v16);
@@ -409,7 +405,7 @@ s32 func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk020865
     v32 -= func_020cad58_inline(a3, b0);
     v33 = a10 + a5;
     b4.mStrings[b4.mDepth] = a7;
-    do {
+    while (v6 != 0) {
         v36 = 2;
         v37 = 1;
         v38 = b4.mDepth;
@@ -466,6 +462,6 @@ s32 func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk020865
                 }
             }
         }
-    } while (v6 != 0);
-    return (s32) v1;
+    }
+    return v1;
 }

@@ -35,8 +35,8 @@ struct TagResult {
     /* 08 */ s32 mArgs[3];
 };
 
-s32 func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
-                  struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
+u16 *func_020cad58(struct TagResult *a0, struct Unk02085e88 *a1, struct Unk02086528 *a2, struct Unk020861a4Z a3,
+                   struct Unk020861a4Z a4, s32 a5, s32 a6, u16 *a7, s32 a8, u16 *(*a9)(s32, s32), s32 a10);
 s32 func_020cb204(u32 a0);
 s32 func_020cb244(struct Unk02085e88 *a0, u16 *a1, s32 a2, u16 *(*a3)(s32, s32));
 u16 *func_020cb2b0(struct Unk02085e88 *a0, u16 *a1, s32 *a2, s32 a3, u16 *(*a4)(s32, s32), s32 a5);

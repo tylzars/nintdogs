@@ -32,7 +32,7 @@ struct NetItemModeWork {
 };
 
 struct NetPartnerData {
-    /* 0000 */ u8 mDog[0x85c];
+    /* 0000 */ struct DogSaveData mDog;
     /* 085c */ u8 mTrickVoices[20][0x13c];
     /* 210c */ u8 mTrickPatterns[20][0x40];
     /* 260c */ struct Unk020e85f4B mItem;

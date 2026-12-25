@@ -774,7 +774,7 @@ void ResetDogManager(void) {
         gDogManager->mDogLoaders[slot] = NULL;
         gDogManager->mDogs[slot] = NULL;
         gDogManager->mUnk_740c[slot] = NULL;
-        ResetDogRecord(&gDogManager->mDogSaveData[slot].mBreed);
+        ResetDogRecord(&gDogManager->mDogSaveData[slot]);
         for (trick = 0; trick < 0x14; trick++) {
             *(u16 *) zeroData = 0;
             MIi_CpuClear16(*(u16 *) zeroData, &gDogManager->mTrickVoices[slot].mUnk_00[trick], 0x13c);

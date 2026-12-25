@@ -46,7 +46,10 @@ struct FriendProfile {
     /* 00 */ struct OwnerProfile mUnk_00;
     /* 5c */ u16 mUnk_5c;
     /* 5e */ u16 mUnk_5e;
-    /* 60 */ u8 mUnk_60[0x8];
+    union {
+        /* 60 */ u8 mUnk_60[0x8];
+        /* 60 */ struct Unk020d0668 mUnk_60D;
+    };
     /* 68 */ struct FriendDog mUnk_68[3];
 };
 

@@ -144,7 +144,7 @@ struct MessageWindow {
     /* 9a */ s16 mChoice;
     /* 9c */ s16 mUnk_9c;
     /* 9e */ u8 pad_9e[0x2];
-    /* a0 */ s32 mUnk_a0;
+    /* a0 */ u16 *mUnk_a0;
     /* a4 */ s32 mIsClosed;
     /* a8 */ s32 mUnk_a8;
     /* ac */ s32 mUnk_ac;

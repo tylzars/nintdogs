@@ -146,7 +146,7 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 ins
     gMessageWindow->mUnk_98 = zero;
     gMessageWindow->mChoice = -1;
     gMessageWindow->mUnk_9c = -1;
-    gMessageWindow->mUnk_a0 = zero;
+    gMessageWindow->mUnk_a0 = NULL;
     window = gMessageWindow;
     window->mIsClosed = 0;
     return window;
@@ -226,11 +226,9 @@ void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid) {
         validPos = 0;
         footer->mMagic = 0x444f473f;
         validCount = size - 4;
-        if (validCount != 0) {
-            do {
-                validValue = ((u8 *) buffer)[validPos++];
-                sum += validValue;
-            } while (validPos < validCount);
+        while (validPos < validCount) {
+            validValue = ((u8 *) buffer)[validPos++];
+            sum += validValue;
         }
         footer->mChecksum = sum;
         return;
@@ -238,11 +236,9 @@ void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid) {
     pos = 0;
     footer->mMagic = 0x544f5458;
     count = size - 4;
-    if (count != 0) {
-        do {
-            value = ((u8 *) buffer)[pos++];
-            sum += value;
-        } while (pos < count);
+    while (pos < count) {
+        value = ((u8 *) buffer)[pos++];
+        sum += value;
     }
     footer->mChecksum = sum ^ 0xffff;
 }
@@ -462,13 +458,7 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
     s16 nameIndex;
     s32 macLast;
     u16 hash;
-    s32 nameLength;
-    OwnerInfo *nameInfo;
-    s32 nameCount;
     s16 commentIndex;
-    s32 commentLength;
-    OwnerInfo *commentInfo;
-    s32 commentCount;
     u8 macAddress[6];
     union {
         struct Unk020d0668 mUnk_00;
@@ -500,28 +490,15 @@ void InitOwnerProfile(struct OwnerProfile *profile) {
     profile->mUnk_00B[5] = hash;
     profile->mUnk_00B[6] = macAddress[1];
     profile->mUnk_00B[7] = macAddress[0];
-    nameLength = ownerInfo.mNickNameLength;
-    if (nameLength > 0) {
-        nameInfo = &ownerInfo;
-        do {
-            if (nameIndex < 0xa) {
-                profile->mNickName[nameIndex] = nameInfo->mNickName[nameIndex];
-            }
-            nameIndex++;
-            nameCount = ownerInfo.mNickNameLength;
-        } while (nameIndex < nameCount);
+    for (nameIndex = 0; nameIndex < ownerInfo.mNickNameLength; nameIndex++) {
+        if (nameIndex < 0xa) {
+            profile->mNickName[nameIndex] = ownerInfo.mNickName[nameIndex];
+        }
     }
-    commentIndex = 0;
-    commentLength = ownerInfo.mCommentLength;
-    if (commentLength > 0) {
-        commentInfo = &ownerInfo;
-        do {
-            if (commentIndex < 0x1a) {
-                profile->mComment[commentIndex] = commentInfo->mComment[commentIndex];
-            }
-            commentIndex++;
-            commentCount = ownerInfo.mCommentLength;
-        } while (commentIndex < commentCount);
+    for (commentIndex = 0; commentIndex < ownerInfo.mCommentLength; commentIndex++) {
+        if (commentIndex < 0x1a) {
+            profile->mComment[commentIndex] = ownerInfo.mComment[commentIndex];
+        }
     }
     profile->mIconNo = 0;
     profile->mBirthMonth = ownerInfo.mBirthdayMonth;

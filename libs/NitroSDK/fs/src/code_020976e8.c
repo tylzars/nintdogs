@@ -19,11 +19,11 @@ const s16 data_0212bd1c[90] = {
     0xe4c,  0xfba,  0x114c, 0x1307, 0x14ee, 0x1706, 0x1954, 0x1bdc, 0x1ea5, 0x21b6, 0x2515, 0x28ca, 0x2cdf,
     0x315b, 0x364b, 0x3bb9, 0x41b2, 0x4844, 0x4f7e, 0x5771, 0x602f, 0x69ce, 0x7462, 0x7fff, 0};
 
-void func_02097cac(struct Unk02097cdcB *a0, s32 a1, s32 a2, s32 a3, u32 a4, u8 a5) {
+void func_02097cac(struct Unk02097cdcB *a0, struct VoiceClip *a1, s32 a2, s32 a3, u32 a4, u8 a5) {
     func_02097cdc(a0, a1, a2, a3, a4, a5, 1);
 }
 
-void func_02097c7c(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, u8 a5) {
+void func_02097c7c(void *a0, struct VoiceClip *a1, s32 a2, s32 a3, s32 a4, u8 a5) {
     func_02097cdc(a0, a1, a2, a3, a4, a5, 0);
 }
 

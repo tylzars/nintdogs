@@ -421,8 +421,8 @@ struct SoundWork *UsePartnerVoice(void) {
     return &gSoundWork;
 }
 
-s32 GetActiveVoice(void) {
-    return gSoundWork.mUsePartnerVoice != 0 ? (s32) gPartnerVoice : (s32) gVoice;
+struct VoiceClip *GetActiveVoice(void) {
+    return gSoundWork.mUsePartnerVoice != 0 ? gPartnerVoice : gVoice;
 }
 
 void StopVoiceRecording(void) {
@@ -458,7 +458,7 @@ BOOL PlayFriendInfoVoice(void) {
     if (voice->mIsRecorded == 0) {
         return FALSE;
     }
-    func_02098bac((u32) voice, 0x39, 1);
+    func_02098bac(voice, 0x39, 1);
     PlayCommonSound(0x7d);
     return TRUE;
 }
@@ -470,7 +470,7 @@ BOOL PlayMessageVoice(void) {
     if (voice->mIsRecorded == 0) {
         return FALSE;
     }
-    func_02098bac((u32) voice, 0x39, 1);
+    func_02098bac(voice, 0x39, 1);
     PlayCommonSound(0x7e);
     return TRUE;
 }

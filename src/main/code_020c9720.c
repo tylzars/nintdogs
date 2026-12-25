@@ -59,10 +59,7 @@ void SetupModelResList(void) {
 
     list = gG3dManager->mModelResList;
     modelRes = list->mHead;
-    if (!modelRes) {
-        return;
-    }
-    do {
+    while (modelRes) {
         resource = modelRes->mUnk_08;
         if (resource != NULL) {
             flags = modelRes->mUnk_04;
@@ -72,7 +69,7 @@ void SetupModelResList(void) {
             }
         }
         modelRes = NNS_FndGetNextListObject(list, modelRes);
-    } while (modelRes);
+    }
 }
 
 void InitModelRes(struct Unk020ca3a8 *modelRes) {
@@ -118,8 +115,6 @@ struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 un
     s32 nodeCount;
     struct Unk020ca148 *nodeAnims;
     s16 i;
-    struct Unk020ca148 *nodeAnim;
-    s32 zero;
 
     model = func_020038a8(heap, 0x64);
     model->mUnk_00 = modelRes;
@@ -137,17 +132,10 @@ struct Unk0210efa4B *CreateModel(s32 *heap, struct Unk020ca3a8 *modelRes, s32 un
     nodeAnims = NULL;
     if (nodeCount > 0) {
         nodeAnims = func_020038a8(heap, (nodeCount * 0xc));
-        i = 0;
-        if (nodeCount > 0) {
-            nodeAnim = nodeAnims;
-            zero = 0;
-            do {
-                nodeAnim->mUnk_00 = NULL;
-                nodeAnim->mUnk_04 = NULL;
-                i++;
-                nodeAnim->mUnk_08 = NULL;
-                nodeAnim++;
-            } while (i < nodeCount);
+        for (i = 0; i < nodeCount; i++) {
+            nodeAnims[i].mUnk_00 = NULL;
+            nodeAnims[i].mUnk_04 = NULL;
+            nodeAnims[i].mUnk_08 = NULL;
         }
     }
     model->mUnk_5c = nodeAnims;

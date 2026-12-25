@@ -357,7 +357,7 @@ void BlendTextColors(s32 frame, s32 frameCount) {
         if (frame == 0) {
             startWindow = gMessageWindow;
             window = startWindow;
-            startColor = *(u16 *) (OFFSET_PTR(u8, startWindow->mUnk_18->mRawData, 0x1c0) + colorIndex * 2 + 0x12);
+            startColor = *OFFSET_PTR(u16, OFFSET_PTR(u8, startWindow->mUnk_18->mRawData, 0x1c0) + colorIndex * 2, 0x12);
             red = startColor & 0x1f;
             green = (startColor & 0x3e0) >> 5;
             blue = (startColor & 0x7c00) >> 0xa;
@@ -372,8 +372,8 @@ void BlendTextColors(s32 frame, s32 frameCount) {
             midWindow = gMessageWindow;
             window = midWindow;
             colors = OFFSET_PTR(void, midWindow->mUnk_18->mRawData, 0x1c0);
-            endEntry = *(u16 *) (colors + 0x1e);
-            startEntry = *(u16 *) (colors + colorIndex * 2 + 0x12);
+            endEntry = *OFFSET_PTR(u16, colors, 0x1e);
+            startEntry = *OFFSET_PTR(u16, colors + colorIndex * 2, 0x12);
             startRed = (startEntry & 0x1f) << 0x10;
             startGreen = (startEntry & 0x3e0) << 0xb;
             red = frame * ((s16) (endEntry & 0x1f) - (startRed >> 0x10)) / frameCount + (startRed >> 0x10);
@@ -609,7 +609,7 @@ void UpdateMessageWindow(void) {
             volatile u16 fill;
             struct Unk020861a4Z textPosX;
             struct MessageWindow *window;
-            s32 nextText;
+            u16 *nextText;
             u8 tagResult[24];
 
             canvas = gMessageWindow->mUnk_5c;
@@ -619,7 +619,7 @@ void UpdateMessageWindow(void) {
             nextText = window->mUnk_a0;
             textPosX.mUnk_00 = gNextPagePosX;
             textPosY = GetZeroTextAnchor();
-            textPosY.mUnk_00_0 = (0x50 - func_020cb534(gFont, (u16 *) nextText, 5, window->mUnk_84)) / 2;
+            textPosY.mUnk_00_0 = (0x50 - func_020cb534(gFont, nextText, 5, window->mUnk_84)) / 2;
             window->mUnk_a0 = func_020cacf0(tagResult, gFont, window->mUnk_5c, textPosX, textPosY, 1, 5, nextText, 9,
                                             window->mUnk_84);
         }

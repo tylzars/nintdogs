@@ -14,7 +14,7 @@ void UpdateDogLoader(struct Unk020c7c48W *loader);
 NNSG3dResMdlSet *UploadDogModelTex(struct Unk020c7c48W *loader);
 BOOL StartDogArcLoad(struct Unk020c7c48W *loader, s32 breed, s32 variant);
 BOOL IsNextDogAnmLoaded(struct Unk020c7c48W *loader, s32 slot);
-void SwapDogAnimBuffer(void *loader, s32 slot);
+void SwapDogAnimBuffer(struct Unk020c7c48W *loader, s32 slot);
 void ReleaseDogAnimBuffer(void *object, s32 slot);
 void *GetNextDogAnm(void *object, s32 slot);
 u32 OpenFileFastWrapper(FSFile *file, FSFileID fileId);

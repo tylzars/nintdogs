@@ -138,24 +138,22 @@ void UpdateScrollListDrag(struct ScrollList *list) {
                     goal = list->mScrollGoal;
                 } while (goal > scroll);
             }
-            if (goal < scroll) {
-                v27 = 0;
-                do {
-                    list->mScroll--;
-                    for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
-                        RotateCellsToNextPlace(2, list->mRowCells[cellIndex], list->mSlotCount);
-                    }
-                    list->mTopSlot--;
-                    if (list->mTopSlot < 0) {
-                        list->mTopSlot = list->mSlotCount - 1;
-                    }
-                    newScroll = list->mScroll;
-                    itemIndex = newScroll - 1;
-                    if (itemIndex >= 0 && newScroll - list->mSlotCount < list->mScrollGoal) {
-                        list->mDrawRowCallback(list->mTopSlot, itemIndex);
-                    }
-                    scroll = list->mScroll;
-                } while (list->mScrollGoal < scroll);
+            v27 = 0;
+            while (list->mScrollGoal < scroll) {
+                list->mScroll--;
+                for (cellIndex = 0; cellIndex < list->mRowCellCount; cellIndex++) {
+                    RotateCellsToNextPlace(2, list->mRowCells[cellIndex], list->mSlotCount);
+                }
+                list->mTopSlot--;
+                if (list->mTopSlot < 0) {
+                    list->mTopSlot = list->mSlotCount - 1;
+                }
+                newScroll = list->mScroll;
+                itemIndex = newScroll - 1;
+                if (itemIndex >= 0 && newScroll - list->mSlotCount < list->mScrollGoal) {
+                    list->mDrawRowCallback(list->mTopSlot, itemIndex);
+                }
+                scroll = list->mScroll;
             }
             trackTop = list->mBarLayout.mKnobMinY;
             knobRange = list->mBarLayout.mKnobMaxY - trackTop;

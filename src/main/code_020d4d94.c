@@ -272,7 +272,7 @@ void RunScreenOffLoop(void) {
     keepRunning = 1;
     DisableLcd();
     reg_GX_POWCNT &= 0xfffffdf1;
-    do {
+    while (keepRunning != 0) {
         func_0200412c();
         if ((func_020c0e08() != 0 || func_020c186c() != 0) && GetWirelessSearch() == 1) {
             if (signalTimer <= 0) {
@@ -314,7 +314,7 @@ void RunScreenOffLoop(void) {
         }
         func_02003fa4();
         func_02003e4c();
-    } while (keepRunning != 0);
+    }
     reg_GX_POWCNT = (reg_GX_POWCNT & 0xfffffdf1) | 0x20e;
     EnableLcd();
 }

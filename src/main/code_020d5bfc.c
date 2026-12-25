@@ -233,7 +233,7 @@ void MoveDogToHotel(s32 dogIndex) {
     CopyDog(buffer, dogIndex);
     buffer->mUnk_00.mWornItemId = -1;
     func_020ce03c(&buffer->mUnk_00, hotelSlot);
-    ResetDogRecord(&buffer->mUnk_00.mBreed);
+    ResetDogRecord(&buffer->mUnk_00);
     SetDog(buffer, dogIndex);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
         GetDogTrickVoice(&buffer->mUnk_85c, dogIndex, trickIndex);
@@ -260,7 +260,7 @@ void MoveDogHome(s32 hotelSlot) {
     buffer = data_02159e74->mUnk_30;
     MIi_CpuCopy16(func_020ce084(hotelSlot), buffer, 0x85c);
     SetDog(buffer, dogIndex);
-    ResetDogRecord(&buffer->mUnk_00.mBreed);
+    ResetDogRecord(&buffer->mUnk_00);
     func_020ce03c(&buffer->mUnk_00, hotelSlot);
     for (trickIndex = 0; trickIndex < 0x14; trickIndex++) {
         GetHotelTrickVoice(&buffer->mUnk_85c, hotelSlot, trickIndex);

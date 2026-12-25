@@ -9,7 +9,7 @@
 #include "main/code_02097cdc.h"
 #include "sound_archive_open_and_lookup.h"
 
-void func_02098bac(u32 a0, s32 a1, s32 a2) {
+void func_02098bac(struct VoiceClip *a0, s32 a1, s32 a2) {
     NNSSndArcBankInfo *v1;
     SNDBankData *v2;
     SNDInstData *v3;
@@ -27,8 +27,8 @@ void func_02098bac(u32 a0, s32 a1, s32 a2) {
     func_020c629c(v2, a2, 0x3c, &b8);
     v3 = &b8;
     v3->mType = 4;
-    b8.mSimple.mWave.mFirst = a0;
-    b8.mSimple.mWave.mSecond = a0 >> 0x10;
+    b8.mSimple.mWave.mFirst = (u32) a0;
+    b8.mSimple.mWave.mSecond = (u32) a0 >> 0x10;
     b8.mSimple.mKeyAndEnvelope.mUnk_00 = 0x3c;
     func_020c608c(v2, a2, 0x3c, v3);
 }
@@ -54,7 +54,7 @@ static inline void func_020986c8_inline(void *a0, s32 a1, s32 a2, s32 a3) {
     func_020c608c(v2, a2, a3, &b0);
 }
 
-void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
+void func_020986c8(void *a0, struct VoiceClip *a1, s32 a2, s32 a3, u32 a4) {
     struct WaveData *v1;
     u32 v7;
     u8 v8;
@@ -83,7 +83,7 @@ void func_020986c8(void *a0, s32 a1, s32 a2, s32 a3, u32 a4) {
     v9 = 0;
     v10 = 0;
     v11 = 0;
-    v12 = (s8 *) a1 + 0xc;
+    v12 = (s8 *) &a1->mDecoderState;
     MI_CpuCopy8(v12, &b60, sizeof(b60));
     v12 += 4;
     v13 = v7 >> 3;

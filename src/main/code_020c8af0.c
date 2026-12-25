@@ -157,7 +157,7 @@ void ReadSystemIni(u8 *text) {
 
     cursor = text;
     more = TRUE;
-    do {
+    while (more != 0) {
         line[127] = 0;
         for (i = 0; i < 0x7f; i++) {
             symbol = *cursor;
@@ -185,7 +185,7 @@ void ReadSystemIni(u8 *text) {
                 ReadSystemIniLine(line);
                 break;
         }
-    } while (more != 0);
+    }
 }
 
 void ReadSystemIniWrapper(void *text) {

@@ -197,13 +197,13 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
             break;
         case 0xa:
             work->mUnk_20 = 2;
-            do {
+            while (npcIndex < 2) {
                 recordIndex = gWalkData->mNpcRecordIndices[npcIndex];
                 if (recordIndex >= 0) {
                     work->mUnk_24[npcIndex] = LoadNpcDog(heap, func_020ce154(recordIndex)->mUnk_00);
                 }
                 npcIndex++;
-            } while (npcIndex < 2);
+            }
             dogNumber = 0;
             for (walkSlot = 0; walkSlot < 3; walkSlot++) {
                 walkDogSlot = &gFieldSetup->mUnk_20[walkSlot];
@@ -219,27 +219,23 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
         case 0xd:
             work->mUnk_20 = 3;
             dogCount = work->mUnk_20;
-            if (dogCount > 0) {
-                do {
-                    work->mUnk_24[npcIndex] = func_020038a8(heap, 0x85c);
-                    dogCount = work->mUnk_20;
-                    npcIndex++;
-                } while (npcIndex < dogCount);
+            while (npcIndex < dogCount) {
+                work->mUnk_24[npcIndex] = func_020038a8(heap, 0x85c);
+                dogCount = work->mUnk_20;
+                npcIndex++;
             }
             for (dogIndex = 0; dogIndex < dogCount; dogIndex++) {
-                ResetDogRecord(&work->mUnk_24[dogIndex]->mBreed);
+                ResetDogRecord(work->mUnk_24[dogIndex]);
                 dogCount = work->mUnk_20;
             }
             dogIndex = 0;
-            if (dogCount > 0) {
-                do {
-                    copySlot = &gFieldSetup->mUnk_20[dogIndex];
-                    copyDog = work->mUnk_24[dogIndex];
-                    if ((copySlot->mUnk_00 & 1) != 0 && (copySlot->mUnk_00 & 2) != 0) {
-                        copySlot->mUnk_04 = copyDog;
-                    }
-                    dogIndex++;
-                } while (dogIndex < work->mUnk_20);
+            while (dogIndex < work->mUnk_20) {
+                copySlot = &gFieldSetup->mUnk_20[dogIndex];
+                copyDog = work->mUnk_24[dogIndex];
+                if ((copySlot->mUnk_00 & 1) != 0 && (copySlot->mUnk_00 & 2) != 0) {
+                    copySlot->mUnk_04 = copyDog;
+                }
+                dogIndex++;
             }
             break;
         case 0x12:
@@ -257,7 +253,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
         case 0xe:
             work->mUnk_20 = 1;
             work->mUnk_24[0] = func_020038a8(heap, 0x85c);
-            ResetDogRecord(&work->mUnk_24[0]->mBreed);
+            ResetDogRecord(work->mUnk_24[0]);
             for (hotelIndex = 0; hotelIndex < work->mUnk_20; hotelIndex++) {
                 hotelDogSlot = &gFieldSetup->mUnk_20[hotelIndex];
                 hotelDog = work->mUnk_24[hotelIndex];
@@ -271,7 +267,7 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     if (gFieldSetup->mUnk_00 == 0xe) {
         work->mUnk_30 = func_020038a8(heap, 0xb54);
         swapBuffer = work->mUnk_30;
-        ResetDogRecord(&swapBuffer->mUnk_00.mBreed);
+        ResetDogRecord(&swapBuffer->mUnk_00);
         voiceFill = 0;
         MIi_CpuClear16(voiceFill, &swapBuffer->mUnk_85c, 0x13c);
         patternFill = 0;

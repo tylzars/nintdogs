@@ -106,7 +106,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
     CreateWalkData(heap);
     ResetNpcMessages();
     task = taskWork;
-    do {
+    while (running != 0) {
         ResetWalkData();
         SetupWalkField(args->mDogIndex);
         func_02002fc0(task, RunField);
@@ -141,7 +141,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
                 RunOverlayEntry(0x15, (void *) 1);
                 break;
         }
-    } while (running != 0);
+    }
     ClearWalkDataPointer();
     gWalkRun = NULL;
     return returnValue;
@@ -157,7 +157,7 @@ static inline void ResetNetData_inline(struct Unk020e565c *data) {
     MIi_CpuClear16(b0, data, 0x74f8);
     data->mUnk_00 = 0;
     data->mUnk_02 = 0;
-    ResetDogRecord(&data->mUnk_04.mBreed);
+    ResetDogRecord(&data->mUnk_04);
     b2 = 0;
     MIi_CpuClear16(b2, &data->mUnk_860, 0x18b0);
     b4 = 0;
@@ -218,13 +218,13 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *i
     trick = 0;
     voice = &data->mUnk_860;
     pattern = &data->mUnk_2110;
-    do {
+    while (trick < 0x14) {
         GetDogTrickVoice(voice, dogIndex, trick);
         GetDogTrickPattern(pattern, dogIndex, trick);
         trick++;
         voice++;
         pattern++;
-    } while (trick < 0x14);
+    }
     SetNetDataItem_inline(data, item);
     CopyOwnerProfile(&data->mUnk_2614.mUnk_00);
     friendDog = data->mUnk_2614.mUnk_68;
@@ -258,14 +258,14 @@ void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data) {
 }
 
 void ResetNetPartnerData(struct NetPartnerData *partner) {
-    u8 b0[2];
-    u8 b2[6];
+    volatile u16 voiceFill;
+    volatile u16 patternFill;
 
-    ResetDogRecord((u16 *) partner->mDog);
-    *(u16 *) b0 = 0;
-    MIi_CpuClear16(*(u16 *) b0, partner->mTrickVoices, 0x18b0);
-    *(u16 *) b2 = 0;
-    MIi_CpuClear16(*(u16 *) b2, partner->mTrickPatterns, 0x500);
+    ResetDogRecord(&partner->mDog);
+    voiceFill = 0;
+    MIi_CpuClear16(voiceFill, partner->mTrickVoices, 0x18b0);
+    patternFill = 0;
+    MIi_CpuClear16(patternFill, partner->mTrickPatterns, 0x500);
 }
 
 void NopNetPlayModeWork(void) {}

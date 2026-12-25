@@ -30,7 +30,7 @@ void SetDog(void *dog, s32 dogSlot);
 struct DogSaveData *GetDog(s32 dogSlot);
 void CopyDog(void *dest, s32 dogSlot);
 s32 CountDogs(void);
-void ResetDogRecord(u16 *dog);
+void ResetDogRecord(struct DogSaveData *dog);
 BOOL IsDateTimeBefore(struct Unk020d0668 *first, struct Unk020d0668 *second);
 struct Unk020d0668 *ClearDateTime(struct Unk020d0668 *stamp);
 void ResetHotelSaveData(s32 hotelSlot);

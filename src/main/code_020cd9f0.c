@@ -183,10 +183,9 @@ void func_020cd9f0(struct FriendProfile *a0) {
                 v1 = v4;
                 break;
             }
-            if ((b4.mUnk_00 == 0 && b4.mUnk_04 == 0) ||
-                IsDateTimeBefore((struct Unk020d0668 *) v7->mUnk_60, &b4) != 0) {
+            if ((b4.mUnk_00 == 0 && b4.mUnk_04 == 0) || IsDateTimeBefore(&v7->mUnk_60D, &b4) != 0) {
                 v6 = v4;
-                b4 = *(struct Unk020d0668 *) v7->mUnk_60;
+                b4 = v7->mUnk_60D;
             }
         } else if (v2 < 0) {
             v2 = v4;

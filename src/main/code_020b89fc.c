@@ -26,8 +26,8 @@
 #include "code_020c4038.h"
 #include "code_020c4be4.h"
 
-static inline void *func_020b89fc_inline(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : (void *) gItemManager->mItems[a0];
+static inline struct ItemObject *func_020b89fc_inline(s32 a0) {
+    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
 }
 
 void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
@@ -252,7 +252,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             break;
         case 0x10:
             GetCameraOrbitViewPos(&b256);
-            func_020b4754(&b48, (struct Motion *) &b256);
+            func_020b4754(&b48, &b256);
             break;
         case 0x11:
             GetCameraOrbitViewPos(&b268);
@@ -269,7 +269,7 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             break;
         case 0x14:
             GetCameraOrbitViewPos(&b304);
-            func_020b4754(&b48, (struct Motion *) &b304);
+            func_020b4754(&b48, &b304);
             break;
         case 0x15:
             GetFieldControl(0);
@@ -293,12 +293,12 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
         case 0x19:
             GetCameraOrbitViewPos(&b328);
             v20 = func_020a5fcc()->mUnk_00.mAspect;
-            func_020b3a08(&b48, (struct Motion *) &b328, v20, func_020a5d54());
+            func_020b3a08(&b48, &b328, v20, func_020a5d54());
             break;
         case 0x1a:
             GetCameraOrbitViewPos(&b340);
             v21 = func_020a5fcc()->mUnk_00.mAspect;
-            func_020b382c(&b48, (struct Motion *) &b340, v21, func_020a5d54());
+            func_020b382c(&b48, &b340, v21, func_020a5d54());
             break;
         case 0x1b:
             v24 = func_020b89fc_inline(data_02159e94->mUnk_7a);

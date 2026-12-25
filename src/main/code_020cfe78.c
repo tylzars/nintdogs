@@ -148,12 +148,12 @@ BOOL IsDateTimeBefore(struct Unk020d0668 *first, struct Unk020d0668 *second) {
     return before;
 }
 
-void ResetDogRecord(u16 *dog) {
+void ResetDogRecord(struct DogSaveData *dog) {
     volatile u16 zero;
 
     zero = 0;
     MIi_CpuClear16(zero, dog, 0x85c);
-    *dog = 0xffff;
+    dog->mBreed = 0xffff;
 }
 
 s32 CountDogs(void) {
