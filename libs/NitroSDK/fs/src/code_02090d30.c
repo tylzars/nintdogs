@@ -189,7 +189,7 @@ static inline void func_020911e8_inline2(struct DogObject *a0, s32 a1) {
 void func_020911e8(struct DogSoundEmitter *a0) {
     u32 v2;
     struct Unk0204474c *v3;
-    struct Unk0200cf88 *v6;
+    struct DogObject *v6;
 
     if (a0->mUnk_80 == -1) {
         return;
@@ -204,8 +204,8 @@ void func_020911e8(struct DogSoundEmitter *a0) {
         if (v3[v2].mUnk_02 == -1) {
             func_020911e8_inline(a0);
         } else {
-            v6 = (struct Unk0200cf88 *) func_01ffdb08(a0->mUnk_24);
-            func_020911e8_inline2((struct DogObject *) v6, v3[a0->mUnk_88].mUnk_02);
+            v6 = func_01ffdb08(a0->mUnk_24);
+            func_020911e8_inline2(v6, v3[a0->mUnk_88].mUnk_02);
             a0->mUnk_88 = a0->mUnk_88 + 1;
             a0->mUnk_84 = 0;
         }

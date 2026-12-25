@@ -101,7 +101,7 @@ s32 func_02086b68(FSFile *v1) {
             if (func_020870e4(v1, ARCHIVE_COMMAND_LIST_DIR_ENTRY) != ARCHIVE_RESULT_SUCCESS) {
                 return ARCHIVE_RESULT_FAILED;
             }
-        } while (v5 != v3.mUnk_0c || v6 != v3.mUnk_10 || func_02086f9c((u8 *) v4, v3.mUnk_14, v6) != 0);
+        } while (v5 != v3.mUnk_0c || v6 != v3.mUnk_10 || func_02086f9c(v4, v3.mUnk_14, v6) != 0);
         if (v5 != 0) {
             v1->mArg = v3.mUnk_00;
             v4 += v6;

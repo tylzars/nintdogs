@@ -1165,12 +1165,8 @@ struct DogManager {
     /* 01a4 */ struct Unk020cf098 mDogSaveData[3];
     /* 1ab8 */ struct Unk0204386cB mUnk_1ab8[3];
     /* 64c8 */ struct Unk0204386cC mUnk_64c8[3];
-    /* 73c8 */ s32 mUnk_73c8;
-    /* 73cc */ s32 mUnk_73cc;
-    /* 73d0 */ s32 mUnk_73d0;
-    /* 73d4 */ s32 mUnk_73d4;
-    /* 73d8 */ s32 mUnk_73d8;
-    /* 73dc */ s32 mUnk_73dc;
+    /* 73c8 */ Vec3 mUnk_73c8;
+    /* 73d4 */ Vec3 mUnk_73d4;
     /* 73e0 */ struct Unk02081174 *mUnk_73e0[9];
     /* 7404 */ NNSG3dResFileHeader *mUnk_7404;
     /* 7408 */ struct Unk020ca3a8 *mUnk_7408;

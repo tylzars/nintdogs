@@ -70,7 +70,7 @@ void func_0204c448(struct DogObject *a0, s32 a1, s32 a2) {
 
     v1 = -1;
     v2 = -1;
-    v3 = (struct DogObject *) func_02036258(a0);
+    v3 = func_02036258(a0);
     if (v3) {
         func_02027658(v3, &b0);
         func_02027644(v3, &a0->mFaceTargetPos);

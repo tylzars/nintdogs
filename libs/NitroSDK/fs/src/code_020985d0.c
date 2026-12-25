@@ -170,7 +170,7 @@ static inline s32 func_020985d0_inline(s64 a0, s64 a1) {
     return (s32) ((a0 * a1 + 0x800) >> 12) >> 12;
 }
 
-void func_020985d0(s32 a0, s32 a1, s32 a2, s16 a3, s16 a4, s32 a5) {
+void func_020985d0(void *a0, s32 a1, s32 a2, s16 a3, s16 a4, s32 a5) {
     s32 v1;
     s32 v3;
     u32 v6;

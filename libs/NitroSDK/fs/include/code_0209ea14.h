@@ -47,7 +47,6 @@ void func_0209ef34(void);
 
 struct Unk0209f304T;
 struct Unk0209f304V;
-struct Unk0209f304X;
 struct Unk0209f304Z;
 struct Unk0209f75c;
 struct Unk0209f75cB;
@@ -81,11 +80,6 @@ struct Unk0209f304V {
     /* 88 */ NNSG2dBinaryFileHeader *mUnk_88;
     /* 8c */ Unk02085d14 *mUnk_8c;
     /* 90 */ NNSG2dPaletteData *mUnk_90;
-};
-
-struct Unk0209f304X {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
 };
 
 struct Unk0209f75cB {

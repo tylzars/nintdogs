@@ -96,8 +96,8 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     b60 = *a1;
     func_020b7674(&b48, &b36, &b24, &b60, &b12);
     func_020b2b3c(&b4, &b6, &b60, &b24, &b48);
-    func_02027658((struct DogObject *) func_01ffdb08(b4), &b72);
-    func_02027658((struct DogObject *) func_01ffdb08(b6), &b84);
+    func_02027658(func_01ffdb08(b4), &b72);
+    func_02027658(func_01ffdb08(b6), &b84);
     v3 = func_01ffdb08(b4);
     v4 = func_01ffdb08(b6);
     func_02027540(v3, &b144);
@@ -124,8 +124,8 @@ void func_020b70e0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     }
     v17 = FX_Div(v15, v14);
     func_020b2b3c(&b8, &b10, &b60, &b24, &b36);
-    func_020b2a54((struct DogObject *) func_01ffdb08(b8), &b180);
-    func_020b2a54((struct DogObject *) func_01ffdb08(b10), &b192);
+    func_020b2a54(func_01ffdb08(b8), &b180);
+    func_020b2a54(func_01ffdb08(b10), &b192);
     func_01ff832c(-func_020b2af4(b8), &b36, &b180, &b180);
     func_01ff832c(func_020b2af4(b10), &b36, &b192, &b192);
     VEC_Subtract(&b180, &b60, &b204);

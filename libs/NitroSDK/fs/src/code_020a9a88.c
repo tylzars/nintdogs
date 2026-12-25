@@ -31,7 +31,7 @@ void func_020aa160(struct ItemObject *a0) {
     void *v2;
     u8 b0[16];
 
-    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v1 = a0->mWork;
     v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_020a8a94(a0, b0);
     if (v1->mUnk_1c == 0) {
@@ -61,7 +61,7 @@ void func_020aa02c(struct ItemObject *a0) {
     Vec3 b12;
     Vec3 b24;
 
-    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v2 != 0) {
@@ -74,7 +74,7 @@ void func_020aa02c(struct ItemObject *a0) {
     }
     func_020aa550(a0);
     func_020aa380(a0);
-    v3 = (struct Unk020bcfb0 *) a0->mWork;
+    v3 = a0->mWork;
     v4 = func_02044980(a0->mStatus.mUnk_10);
     func_020bd064(v3, 1, &b12);
     func_020bd064(v3, 2, &b24);
@@ -97,7 +97,7 @@ s32 func_020a9f20(struct ItemObject *a0) {
     u8 b12[12];
     Vec3 b24;
 
-    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v1 = a0->mWork;
     v2 = func_02044980(a0->mStatus.mUnk_10);
     v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_020a80bc(a0, &b24, 0x8000);
@@ -125,7 +125,7 @@ void func_020a9d9c(struct ItemObject *a0) {
     u8 b0[12];
     u8 b12[16];
 
-    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v2 == 0) {
@@ -191,7 +191,7 @@ void func_020a9ae4(struct ItemObject *a0) {
             return;
         case 2:
             func_02044980(a0->mStatus.mUnk_10);
-            v2 = (struct Unk020bcfb0 *) a0->mWork;
+            v2 = a0->mWork;
             func_020a80bc(a0, b0, 0x8000);
             if (v2->mUnk_1c == 0) {
                 func_020aa73c(a0, b0, 0);
@@ -203,7 +203,7 @@ void func_020a9ae4(struct ItemObject *a0) {
                 func_020afbc4(a0);
                 return;
             }
-            v3 = (struct Unk020bcfb0 *) a0->mWork;
+            v3 = a0->mWork;
             v4 = func_02044980(a0->mStatus.mUnk_10);
             func_020bd064(v3, 1, &b12);
             func_020bd064(v3, 2, b24);

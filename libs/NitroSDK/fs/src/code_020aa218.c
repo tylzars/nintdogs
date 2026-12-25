@@ -697,7 +697,7 @@ void func_020ad578(struct ItemObject *a0) {
     s32 v3;
     s32 v4;
 
-    v1 = (struct DogObject *) func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
     v2 = a0->mWork;
     func_02027168(v1, &b36, 0xc);
     b12.x = b36.mRows[1].x;
@@ -1974,7 +1974,7 @@ void func_020aadf8(struct NNSG3dRS *a0, MtxFx43 *a1) {
     v3 = MUL_FIXED12_ROUNDED_S64(v2, 0xb33);
     v4 = VEC_Distance(&b60, &b48);
     MTX_Scale43_(b0, v3, v3, MUL_FIXED12_ROUNDED_S64(v4, v2));
-    MI_Copy48B((void *) (v1 + 0x20), a1);
+    MI_Copy48B(v1 + 0x20, a1);
     func_01ff810c(b0, a1, a1);
     v5 = b48.z;
     v6 = b48.y;
@@ -2132,7 +2132,7 @@ void func_020aa73c(struct ItemObject *a0, u8 *a1, u8 *a2) {
     Vec3 b0;
     Vec3 b12;
 
-    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v1 = a0->mWork;
     for (v2 = 0; v2 < 4; v2++) {
         func_020bcfb0(v1, v2);
     }
@@ -2150,14 +2150,14 @@ void func_020aa73c(struct ItemObject *a0, u8 *a1, u8 *a2) {
     func_020bcf5c(v1);
     func_020bccdc(v1, data_0213e9d8, data_0213e9d4);
     if (func_020bcbb4(v1, data_0213e9f8, data_0213e9f0) != 0) {
-        v3 = (struct Unk020bcfb0 *) a0->mWork;
+        v3 = a0->mWork;
         if (a0->mStatus.mState == 1) {
             func_020bd030(v3, 2, &b0);
             func_0208b948(&a0->mSound, 0, VEC_Mag(&b0));
         }
     }
     if (func_020bcaf0(v1, data_0213e9f8, func_020b1d6c(a0->mStatus.mActiveFrames, 0x1000)) != 0) {
-        v4 = (struct Unk020bcfb0 *) a0->mWork;
+        v4 = a0->mWork;
         if (a0->mStatus.mState == 1) {
             func_020bd030(v4, 2, &b12);
             func_0208b948(&a0->mSound, 1, VEC_Mag(&b12));
@@ -2180,7 +2180,7 @@ void func_020aa550(struct ItemObject *a0) {
     struct Unk020bcfb0 *v6;
     Vec3 b0;
 
-    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v1 = a0->mWork;
     func_02044980(a0->mStatus.mUnk_10);
     v3 = 0;
     for (v2 = 0; v2 < 3; v2++) {
@@ -2199,7 +2199,7 @@ void func_020aa550(struct ItemObject *a0) {
         }
     }
     if (v3) {
-        v6 = (struct Unk020bcfb0 *) a0->mWork;
+        v6 = a0->mWork;
         if (a0->mStatus.mState == 1) {
             func_020bd030(v6, 2, &b0);
             func_0208b948(&a0->mSound, 2, VEC_Mag(&b0));
@@ -2243,7 +2243,7 @@ void func_020aa380(struct ItemObject *a0) {
     MtxFx43 b84;
     u8 b132[48];
 
-    v1 = (struct Unk020bcfb0 *) a0->mWork;
+    v1 = a0->mWork;
     func_01ffdb08(a0->mStatus.mHolderIndex);
     for (v3 = 0; v3 < 3; v3++) {
         func_020bd064(v1, v3, &b0);
@@ -2276,7 +2276,7 @@ void func_020aa218(struct ItemObject *a0) {
     u8 b32[16];
 
     v1 = func_02044980(a0->mStatus.mUnk_10);
-    v2 = (struct Unk020bcfb0 *) a0->mWork;
+    v2 = a0->mWork;
     func_020a80bc(a0, &b20, 0x8000);
     func_020dc53c(v1, b8, &b20);
     if (v2->mUnk_1c == 0) {

@@ -197,14 +197,14 @@ void func_020a8128(struct ItemObject *a0, void *a1) {
     func_01ff832c(0x5000, v1, v3, a1);
 }
 
-void func_020a80bc(void *a0, void *a1, s32 a2) {
+void func_020a80bc(struct ItemObject *a0, void *a1, s32 a2) {
     Vec3 *v1;
     struct Unk0203b934_108 *v2;
     Vec3 *v3;
     Vec3 b0;
     Vec3 b12;
 
-    func_02044980(((struct ItemObject *) a0)->mStatus.mUnk_10);
+    func_02044980(a0->mStatus.mUnk_10);
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
@@ -213,13 +213,13 @@ void func_020a80bc(void *a0, void *a1, s32 a2) {
     func_01ff832c(a2, v1, v3, a1);
 }
 
-void func_020a7fdc(void *a0, MtxFx43 *a1) {
+void func_020a7fdc(struct ItemObject *a0, MtxFx43 *a1) {
     Vec3 *v1;
     Vec3 b0;
     Vec3 b12;
     Vec3 b24;
 
-    func_02044980(((struct ItemObject *) a0)->mStatus.mUnk_10);
+    func_02044980(a0->mStatus.mUnk_10);
     v1 = &b24;
     *v1 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     b24.x = -b24.x;
@@ -264,7 +264,7 @@ void func_020a7ea0(struct ItemObject *a0, s32 a1) {
     Vec3 *v7;
     s32 v8;
     s32 v9;
-    s64 *v10;
+    const s64 *v10;
     s32 v11;
     Vec3 *v12;
     const s16 *v13;
@@ -282,10 +282,10 @@ void func_020a7ea0(struct ItemObject *a0, s32 a1) {
     }
     v7 = &b0;
     *v7 = data_0213e900.mUnk_00;
-    VEC_CrossProduct(v7, (Vec3 *) (&a0->mMotion.mVelocity), &b12);
+    VEC_CrossProduct(v7, &a0->mMotion.mVelocity, &b12);
     v8 = b12.y;
     v9 = b12.x;
-    v10 = (s64 *) (&data_02124d24);
+    v10 = &data_02124d24;
     v11 = b12.z;
     if (((SQUARE_SUM2(v9, v8) + (s64) v11 * v11)) < (*v10)) {
         return;

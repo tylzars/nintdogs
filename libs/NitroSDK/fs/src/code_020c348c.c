@@ -111,7 +111,7 @@ void func_020c38e4(struct ItemObject *a0) {
             func_020b27dc(a0);
             break;
         case 3:
-            v2 = (struct Unk0210c990 *) a0->mWork;
+            v2 = a0->mWork;
             v3 = v2->mUnk_00;
             func_020b26f0(a0, v3->mUnk_30[6], v3->mUnk_30[7], v3->mUnk_30[8], v3->mUnk_30[9], v3->mUnk_30[10], 4);
             func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,

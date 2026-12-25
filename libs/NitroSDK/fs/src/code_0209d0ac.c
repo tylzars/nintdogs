@@ -712,13 +712,13 @@ void func_0209d90c(struct Unk0209dc90W *a0) {
 u16 *func_0209d824(s32 a0, s32 a1) {
     s32 v5;
     s32 v4;
-    struct Unk0209d824Z *v3;
+    struct ItemEntry *v3;
     u16 *v2;
     struct Unk0209d824 *v1;
 
     v1 = &data_02159eb4->mShopParams;
     v2 = 0;
-    v3 = (struct Unk0209d824Z *) func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
+    v3 = func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
     if (a0 != 0x30005) {
         if (a0 == 0x30006) {
             v4 = v1->mUnk_00;

@@ -160,7 +160,7 @@ s32 func_020afb54(struct ItemObject *a0, s32 a1) {
 s32 func_020afb00(struct ItemObject *a0) {
     if (func_020a742c(a0, 5, a0->mStatus.mHolderIndex, -1) != 0) {
         if (a0->mStatus.mState == 8) {
-            func_0202706c((struct DogObject *) func_01ffdb08(a0->mStatus.mHolderIndex), 0x2d);
+            func_0202706c(func_01ffdb08(a0->mStatus.mHolderIndex), 0x2d);
         }
         return 1;
     }
@@ -329,7 +329,7 @@ void func_020af390(struct ItemObject *a0, s32 *a1) {
     a0->mGripThickness = 0x19a;
     a0->mStatus.mReactionOverride = 2;
     a0->mWork = func_020038a8(a1, 0x124);
-    v1 = (Vec3 *) a0->mWork;
+    v1 = a0->mWork;
     v2 = 0;
     do {
         v1->x = 0;

@@ -11,7 +11,6 @@ struct Unk0209d0acT;
 struct Unk0209d0acU;
 struct Unk0209d0acV;
 struct Unk0209d0acW;
-struct Unk0209d824Z;
 struct Unk0209dc90W;
 struct Unk0209dc90X;
 struct Unk020fbde0;
@@ -43,11 +42,6 @@ struct Unk0209d0acW {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s8 mUnk_02;
     /* 3 */ s8 mUnk_03;
-};
-
-struct Unk0209d824Z {
-    /* 0 */ u8 pad_00[0x6];
-    /* 6 */ u16 mUnk_06;
 };
 
 void func_0209d0ac(struct Unk0209ba74 *a0, Unk02085d14 *a1, struct Unk020fbde0 *a2, struct Unk02085ce8 *a3);

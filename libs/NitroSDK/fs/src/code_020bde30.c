@@ -43,7 +43,7 @@ void func_020be518(struct Unk020bd9bc *a0) {
     u16 v1;
     u16 v2;
     u16 v3;
-    u8 b2[6];
+    u16 b2[3];
 
     if (a0->mUnk_02 != 0) {
         func_020bd9bc_inline(a0->mUnk_02, a0->mUnk_00);
@@ -61,7 +61,7 @@ void func_020be518(struct Unk020bd9bc *a0) {
         if (data_02155660->mUnk_40 == 1) {
             func_020c0834()->mBeaconPeriod = func_020bfb6c();
         }
-        func_020bfc20(func_020be4cc, (u16 *) b2);
+        func_020bfc20(func_020be4cc, b2);
         return;
     }
     if (v1 == 2) {

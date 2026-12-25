@@ -123,7 +123,7 @@ void func_020c4938(struct ItemObject *a0) {
             v8->mUnk_14.mUnk_0c = 0x1000;
             v2->mUnk_0c = 0x1000;
             v3->mUnk_04 = 0;
-            func_0208b39c((struct SoundEmitter *) &v1->mSound);
+            func_0208b39c(&v1->mSound);
             return;
         case 1:
             v4 = v1->mMotion.mRotation.mRows[0].z;

@@ -175,7 +175,7 @@ struct ItemManager *func_020a6854(s32 *a0) {
     v1 = 0;
     v2 = 0;
     do {
-        gItemManager->mItems[v1] = (struct ItemObject *) v2;
+        gItemManager->mItems[v1] = 0;
         v1++;
     } while (v1 < 7);
     gItemManager->mItemCount = v2;

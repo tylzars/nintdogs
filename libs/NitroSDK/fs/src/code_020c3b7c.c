@@ -103,7 +103,7 @@ void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
     struct Unk020c3b7c *v1;
     s32 v2;
     Vec3 b8;
-    u8 b20[16];
+    Vec3 b20;
 
     v1 = a0->mWork;
     if (a0->mMotion.mVelocity.y < data_02156f7c) {
@@ -154,10 +154,10 @@ void func_020c3b7c(struct ItemObject *a0, Vec3 *a1, struct Unk020b114cB *a2) {
                 func_020c2648_inline(0x58, &b8);
                 break;
         }
-        func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, (Vec3 *) b20);
+        func_020c9bf0(func_020a5fcc(), &a0->mMotion.mPos, &b20);
         v2 = a0->mMotion.mVelocity.y;
-        func_0208b8ac(&a0->mSound, 6, v2 > 0 ? v2 : -v2, b20);
-        func_0208b81c(&a0->mSound, (s16) v1->mUnk_08, b20);
+        func_0208b8ac(&a0->mSound, 6, v2 > 0 ? v2 : -v2, &b20);
+        func_0208b81c(&a0->mSound, (s16) v1->mUnk_08, &b20);
         func_020ceeac(v1->mUnk_04);
         func_020afc54(a0);
     } else {

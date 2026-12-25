@@ -137,12 +137,12 @@ static inline void func_020920d4_inline10(void *a0, s32 a1) {
     func_020920d4_inline8(v1, a1, v3, ((0x64 - data_02154350.mUnk_32) * 3) >> 2);
 }
 
-void func_020920d4(void *a0, s16 *a1) {
+void func_020920d4(struct NNSSndSeqPlayer **a0, s16 *a1) {
     s32 v2;
     s32 v3;
     s32 v21;
 
-    if (*(s32 *) (a0) == 0) {
+    if (*a0 == 0) {
         return;
     }
     if (func_020969e4() == -0xb) {

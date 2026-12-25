@@ -22,7 +22,7 @@
 
 void func_020bdc54(struct Unk020bfff4 *a0) {
     u8 b0[2];
-    u8 b2[2];
+    u16 b2[1];
 
     if (func_020bfff4(a0) == 0) {
         return;
@@ -37,7 +37,7 @@ void func_020bdc54(struct Unk020bfff4 *a0) {
         case 3:
             if (func_020bff2c(func_020bd9bc,
                               data_02155660->mUnk_54 == 1 ? (struct Unkov007_0215a7d8Y *) data_02155660->mUnk_58 : 0,
-                              (u16 *) b2) == 0) {
+                              b2) == 0) {
                 return;
             }
             data_02155660->mUnk_3c = func_020c081c()->mUnk_36;

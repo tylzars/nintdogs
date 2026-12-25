@@ -105,14 +105,14 @@ void func_020bf254(void) {
 }
 
 s32 func_020bf1c4(void) {
-    u8 b0[4];
+    u16 b0[2];
 
     if (data_02155660->mUnk_20 == 0) {
         data_02155660->mUnk_2c = 0;
         data_02155660->mUnk_28 = 0;
         data_02155660->mUnk_2a = 0;
         data_02155660->mUnk_50 = 0xb4;
-        if (func_020c0720(2, (u16 *) b0) == 0) {
+        if (func_020c0720(2, b0) == 0) {
             return 0;
         }
         return func_020c05a4(func_020beccc, b0);

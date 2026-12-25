@@ -148,7 +148,7 @@ struct Unk02154a30 *func_02097334(void) {
             }
             data_02154a04++;
             v4++;
-            if ((u8 *) data_02154a04 >= (u8 *) data_02154a14.mBuffer + data_02154a14.mSize) {
+            if (data_02154a04 >= data_02154a14.mBuffer + data_02154a14.mSize) {
                 data_02154a04 = data_02154a14.mBuffer;
             }
             if (((u32) data_02154a04 & 0x1f) == 0) {

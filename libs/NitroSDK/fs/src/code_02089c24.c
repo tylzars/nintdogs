@@ -85,7 +85,7 @@ s32 func_0208cab8(s32 a0, s32 a1, s32 a2) {
             MI_CpuFill8(v3, 0, 0x9c4c);
             func_02098c60((u32) v3, (s32) data_02154228, 0x5d, 0, a1);
         } else {
-            v5 = (NNSSndSeqPlayer **) &data_02154350.mUnk_08;
+            v5 = &data_02154350.mUnk_08;
             NNS_SndArcPlayerStartSeqArc(v5, 0x30, 6);
             NNS_SndPlayerMoveVolume(v5, 0x7f, 0);
             NNS_SndPlayerMoveVolume(v5, 0x5f, 0x12c);
@@ -186,7 +186,7 @@ void func_0208c6f8(void) {
                 if (data_02154300.mUnk_00 == 0x5a) {
                     func_0208e664();
                 } else {
-                    func_020920d4(v10, &v10->mUnk_12);
+                    func_020920d4(&v10->mUnk_00, &v10->mUnk_12);
                 }
             }
             if (data_02154300.mUnk_00 == 0x64) {
@@ -280,7 +280,7 @@ void func_0208c550(s32 a0) {
         return;
     }
     func_02070f88(&v1->mUnk_08, 0);
-    v2 = (NNSSndSeqPlayer **) &data_02154350.mUnk_08;
+    v2 = &data_02154350.mUnk_08;
     NNS_SndArcPlayerStartSeqArc(v2, 0x30, 6);
     NNS_SndPlayerMoveVolume(v2, 0x7f, 0);
     NNS_SndPlayerMoveVolume(v2, 0x5f, 0x12c);
@@ -496,7 +496,7 @@ s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
     s32 v5;
     s32 v7;
     void *v8;
-    struct Unk02140fe8 *v10;
+    u32 v10;
     s16 *v11;
     s32 v12;
     void *v13;
@@ -545,9 +545,9 @@ s32 func_0208bad4(struct SoundEmitter *a0, s32 a1) {
                 v3->mUnk_58 = -1;
                 InitFile(&b12);
                 if (FS_OpenFile(&b12, (char *) v30) != 0) {
-                    v10 = (struct Unk02140fe8 *) (b12.mProp.w.mUnk_08 - b12.mProp.w.mUnk_04);
-                    v11 = NNS_SndHeapAlloc(v8, (u32) v10, 0, 0, 0);
-                    func_02087e70(&b12, v11, (s32) v10);
+                    v10 = b12.mProp.w.mUnk_08 - b12.mProp.w.mUnk_04;
+                    v11 = NNS_SndHeapAlloc(v8, v10, 0, 0, 0);
+                    func_02087e70(&b12, v11, v10);
                     FS_CloseFile(&b12);
                     data_02154350.mUnk_54 = v11;
                 }
@@ -1001,7 +1001,7 @@ void func_0208ad24(struct SoundEmitter *a0, Vec3 *a1) {
                         NNS_SndPlayerWriteVariable(v10, 4, v8);
                     } else {
                         if (v8 == 0 || v8 == 3) {
-                            func_02089d38((struct SoundEmitter *) a0, a0->mSeqArcNos[0], 4);
+                            func_02089d38(a0, a0->mSeqArcNos[0], 4);
                         }
                         NNS_SndArcPlayerStartSeqArc(v10, v7, v8);
                     }

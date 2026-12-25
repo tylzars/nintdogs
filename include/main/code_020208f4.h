@@ -881,7 +881,7 @@ void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 
 void MTX_RotY43_(MtxFx43 *a0, s32 a1, s32 a2);
 
 void func_02038ce8(struct DogObject *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4);
-void func_020390b8(void *a0, s32 a1);
+void func_020390b8(struct DogObject *a0, s32 a1);
 void func_0203910c(void *a0);
 void func_02039128(struct DogObject *a0);
 s32 func_0203913c(void *a0, void *a1, s32 a2);
@@ -1853,7 +1853,7 @@ struct Unk020a72f0B {
 struct Unk020c95fcV {
     /* 00 */ s32 mUnk_00;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 06 */ s16 mUnk_06;
     /* 08 */ s32 mUnk_08;
     /* 0c */ NNSG3dRenderObj *mUnk_0c;
     /* 10 */ NNSG3dAnmObj *mUnk_10;

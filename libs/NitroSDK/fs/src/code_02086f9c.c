@@ -1,6 +1,6 @@
 #include "code_02086f9c.h"
 
-s32 func_02086f9c(u8 *a0, u8 *a1, s32 a2) {
+s32 func_02086f9c(const u8 *a0, u8 *a1, s32 a2) {
     s32 v1;
     u32 v2;
     u32 v3;

@@ -77,7 +77,7 @@ s16 data_0213de68[3] = {0, 0x58, 0xb0};
 
 void func_0209f304(struct Unk0209ef38 *a0) {
     struct Unk0209f304Z *v1;
-    struct Unk0209f304X *v2;
+    struct ItemEntry *v2;
     NNSG2dBinaryFileHeader *v3;
     s32 v10;
     void *v4;
@@ -87,7 +87,7 @@ void func_0209f304(struct Unk0209ef38 *a0) {
     s32 v14;
 
     v1 = &a0->mUnk_1cc0;
-    v2 = (struct Unk0209f304X *) func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
+    v2 = func_020ff59c(v1->mUnk_08, v1->mUnk_0a);
     func_020ff1b4(0x2a);
     v3 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bnbl");
     v4 = func_020ff0dc(0x2a, "/ht_shopDogColorSelect_00.bncl");

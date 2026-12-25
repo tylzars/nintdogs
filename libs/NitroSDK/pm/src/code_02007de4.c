@@ -2763,7 +2763,7 @@ void *func_0200c488(s32 a0, s32 a1) {
     if (a1 < 0 || a1 >= data_0214da7c->mUnk_20[a0].mUnk_02) {
         return 0;
     }
-    return (u8 *) data_0214da7c->mUnk_14 + (a1 + data_0214da7c->mUnk_20[a0].mUnk_00 << 0x10 >> 0xa);
+    return data_0214da7c->mUnk_14 + (a1 + data_0214da7c->mUnk_20[a0].mUnk_00 << 0x10 >> 0xa);
 }
 
 struct Unk0200c360 *func_0200c360(struct Unk0207d42cB **a0) {

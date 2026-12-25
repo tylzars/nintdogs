@@ -66,7 +66,7 @@ u16 *func_020a4704(s32 a0, s32 a1) {
             }
             break;
         case 0x3000d:
-            v4 = (void *) ((u8 *) func_02024104(v3, v2->mUnk_68[func_0209fe74(&v2->mUnk_00, v2->mUnk_8c)]) + 0x12);
+            v4 = func_02024104(v3, v2->mUnk_68[func_0209fe74(&v2->mUnk_00, v2->mUnk_8c)]) + 0x12;
             break;
     }
     return v4;
@@ -83,7 +83,7 @@ void func_020a4680(s32 a0, s32 a1) {
     v4 = func_01ffdb08((s16) v1->mUnk_1dd4);
     v2 = func_02024104(v4, ((struct Unk020a4704Z *) v3)->mUnk_68[a1]);
     func_020f1d00(0, a0 + 0x16);
-    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, a0 + 0x16, a0 + 1, (void *) (v2 + 0x12));
+    func_020f1ba4(0, data_02159eb4->mLayers[2].mLabelLayout, a0 + 0x16, a0 + 1, v2 + 0x12);
 }
 
 void func_020a42e4(struct Unk020a3e2c *a0) {
@@ -311,7 +311,7 @@ void func_020a3e2c(struct Unk020a3e2c *a0) {
             }
             func_020f9614(1);
             v9 = func_0209fe74(&a0->mUnk_00, a0->mUnk_8c);
-            func_020240d0((struct DogObject *) func_01ffdb08((s16) a0->mUnk_1d10[0]), a0->mUnk_68[v9]);
+            func_020240d0(func_01ffdb08((s16) a0->mUnk_1d10[0]), a0->mUnk_68[v9]);
             if (v9 < a0->mUnk_88 - 1) {
                 do {
                     v10 = v9 + 1;
@@ -483,7 +483,7 @@ void func_020a3908(struct Unk020a2428 *a0) {
     v4 = func_020a3908_inline(2);
     v1 = v4->mImages;
     v2 = v4->mCellLayout;
-    v3 = (struct Unk02085ce8 *) v4->mLabelLayout;
+    v3 = v4->mLabelLayout;
     for (i = 0; i < v0->mUnk_04; i++) {
         struct Unk020cf098 *v6;
         s32 v5;

@@ -60,16 +60,14 @@ NNSSndArc data_02154270;
 
 enum func_02089c24_inline_enum { func_02089c24_inline_enum_0, func_02089c24_inline_enum_1 };
 
-enum func_02089a4c_enum { func_02089a4c_enum_0 };
-
 static inline void func_02089a4c_inline(s32 a0) {
-    enum func_02089a4c_enum v1;
+    struct Unk02154234 *v1;
     void *v2;
 
     v2 = data_0215422c.mUnk_00;
-    v1 = (enum func_02089a4c_enum)(s32) &data_0215422c.mUnk_08;
-    ((struct Unk02154234 *) v1)->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
-    ((struct Unk02154234 *) v1)->mUnk_0a = a0;
+    v1 = &data_0215422c.mUnk_08;
+    v1->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
+    v1->mUnk_0a = a0;
 }
 
 void func_02089a4c(struct Unk0207d42cB **a0) {
@@ -119,16 +117,14 @@ void func_02089a4c(struct Unk0207d42cB **a0) {
     func_02089a4c_inline(0);
 }
 
-enum func_02089348_enum { func_02089348_enum_0 };
-
 static inline void func_02089348_inline(s32 a0) {
-    enum func_02089348_enum v1;
+    struct Unk02154234 *v1;
     void *v2;
 
     v2 = data_0215422c.mUnk_00;
-    v1 = (enum func_02089348_enum)(s32) &data_0215422c.mUnk_08;
-    ((struct Unk02154234 *) v1)->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
-    ((struct Unk02154234 *) v1)->mUnk_0a = a0;
+    v1 = &data_0215422c.mUnk_08;
+    v1->mUnk_00[a0] = NNS_SndHeapSaveState(v2);
+    v1->mUnk_0a = a0;
 }
 
 void func_02089a24(s32 a0, void *a1) {
