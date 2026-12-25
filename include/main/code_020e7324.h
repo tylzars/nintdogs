@@ -3,26 +3,32 @@
 #include "types.h"
 
 struct DogShowModeWork;
-struct Unk02159eacB;
+struct SaveScreen;
 
-struct Unk02159eacB {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+#define SAVE_SCREEN_WAIT 0
+#define SAVE_SCREEN_LOAD_ERROR 1
+#define SAVE_SCREEN_SAVING 2
+#define SAVE_SCREEN_SAVED 3
+#define SAVE_SCREEN_ASK_POWER_OFF 4
+#define SAVE_SCREEN_DONE 5
+struct SaveScreen {
+    /* 0 */ s16 mState;
+    /* 2 */ s16 mStateFrames;
+    /* 4 */ s32 mPowerOffRequested;
+    /* 8 */ s32 mDone;
     /* c */ u8 mUnk_0c;
 };
 
-extern const s16 data_021315e8[];
-extern const s16 data_021315ec[];
-extern const s16 data_021315f4[];
-extern const s16 data_021315fc[];
-extern const s16 data_02131608[];
-extern const s16 data_02131614[];
-extern struct Unk02159eacB *data_02159eac;
+extern const s16 gDogShowHoldTricksClass1[];
+extern const s16 gDogShowListTricksClass1[];
+extern const s16 gDogShowHoldTricksClass2[];
+extern const s16 gDogShowHoldTricksClass3Up[];
+extern const s16 gDogShowListTricksClass2[];
+extern const s16 gDogShowListTricksClass3Up[];
+extern struct SaveScreen *gSaveScreen;
 
-void func_020e7324(struct DogShowModeWork *a0, s32 a1);
-void func_020e74d8(struct DogShowModeWork *a0, s32 a1, s32 a2, s32 a3, s32 a4);
-void func_020e76f8(struct DogShowModeWork *a0);
-void func_020e78a4(struct DogShowModeWork *a0, s32 a1, s32 a2);
-void func_020e79d4(struct DogShowModeWork *a0, s32 a1, s32 a2);
+void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames);
+void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, s32 text);
+void StartDogShowRound(struct DogShowModeWork *work);
+void PickDogShowHoldTrick(struct DogShowModeWork *work, s32 holdRound, s32 dogClass);
+void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass);

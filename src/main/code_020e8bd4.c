@@ -59,83 +59,85 @@
 #include "ov004/code_0215a0a0_ov004.h"
 #include "main/data_02131330.h"
 
-static inline struct ItemObject *func_020e95bc_inline(s32 a0) {
-    return a0 < 0 || gItemManager->mItemCount <= a0 ? 0 : gItemManager->mItems[a0];
+#define KENNEL_WORK_PICK_DOG 0xf00
+#define KENNEL_WORK_SAVING 0xf01
+static inline struct ItemObject *GetNewItemObject_inline(s32 itemIndex) {
+    return itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
 }
 
-void func_020e95bc(struct Unk0203b934_108 *a0) {
-    struct ItemObject *v3;
-    s32 v4;
-    s32 v5;
-    struct ItemPickEntry *v6;
-    s32 v7;
-    struct Unk02159eb0B *v8;
-    struct Unk020e95bcB *v10;
-    s32 v11;
+void UpdateNewItemStep(struct Unk0203b934_108 *control) {
+    struct ItemObject *object;
+    s32 step;
+    s32 mode;
+    struct ItemPickEntry *walkFind;
+    s32 findItemId;
+    struct NetPartnerData *partner;
+    struct Unk020e95bcB *itemIds;
+    s32 itemId;
 
-    v3 = func_020e95bc_inline(a0->mUnk_7a);
-    v4 = a0->mUnk_102;
-    switch (v4) {
+    object = GetNewItemObject_inline(control->mUnk_7a);
+    step = control->mUnk_102;
+    switch (step) {
         case 0:
             if (func_020429a4() == 0) {
                 return;
             }
-            a0->mUnk_102 = 1;
+            control->mUnk_102 = 1;
             if (data_02159e7c->mUnk_00 != 0xb) {
-                OpenMessageWindow(2, 0xce5, 0, func_020ea260, 0);
+                OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, 0);
                 return;
             }
-            OpenMessageWindow(2, 0xcfa, 0, func_020ea260, 0);
+            OpenMessageWindow(2, 0xcfa, 0, GetNewItemMessageInsert, 0);
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            v5 = data_02159e7c->mUnk_00;
-            switch (v5) {
+            mode = data_02159e7c->mUnk_00;
+            switch (mode) {
                 case 9:
-                    v6 = func_ov004_0215a8a0();
-                    v7 = v6->mId;
-                    a0->mUnk_104.mUnk_00 = v6->mKind;
-                    a0->mUnk_104.mUnk_02 = v7;
+                    walkFind = func_ov004_0215a8a0();
+                    findItemId = walkFind->mId;
+                    control->mUnk_104.mUnk_00 = walkFind->mKind;
+                    control->mUnk_104.mUnk_02 = findItemId;
                     func_ov004_0215a788();
                     break;
                 case 0xb:
-                    v8 = data_02159eb0;
-                    a0->mUnk_104 = v8->mUnk_260c;
+                    partner = gNetPartnerData;
+                    control->mUnk_104 = partner->mItem;
                     break;
                 default:
-                    v10 = (struct Unk020e95bcB *) func_020c260c(v3);
-                    v11 = v10->mUnk_01;
-                    a0->mUnk_104.mUnk_00 = v10->mUnk_00;
-                    a0->mUnk_104.mUnk_02 = v11;
+                    itemIds = (struct Unk020e95bcB *) func_020c260c(object);
+                    itemId = itemIds->mUnk_01;
+                    control->mUnk_104.mUnk_00 = itemIds->mUnk_00;
+                    control->mUnk_104.mUnk_02 = itemId;
                     break;
             }
-            a0->mUnk_102 = 2;
-            OpenMessageWindow(2, 0xce7, 0, func_020ea260, 0);
-            func_020c2648(v3);
-            ResetFieldItem(a0);
+            control->mUnk_102 = 2;
+            OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, 0);
+            func_020c2648(object);
+            ResetFieldItem(control);
             func_0208d438(0x1d, 0x7f);
             return;
         case 2:
             if (gMessageWindow->mIsClosed != 0) {
-                a0->mUnk_102 = 3;
+                control->mUnk_102 = 3;
             }
             return;
         case 3:
             if (data_02159e7c->mUnk_00 != 9) {
-                RequestFieldState(a0, 2);
+                RequestFieldState(control, 2);
                 ResetHomeButtons();
             } else {
-                RequestFieldState(a0, 0x2a);
+                RequestFieldState(control, 0x2a);
             }
-            StartFieldLeave(a0, 0);
+            StartFieldLeave(control, 0);
             func_0204262c();
             if (data_02159e7c->mUnk_00 != 0xb) {
-                AddItem(&a0->mUnk_104.mUnk_00, 1);
+                AddItem(&control->mUnk_104.mUnk_00, 1);
             }
-            a0->mUnk_104.mUnk_00 = -1;
-            a0->mUnk_104.mUnk_02 = -1;
+            control->mUnk_104.mUnk_00 = -1;
+            control->mUnk_104.mUnk_02 = -1;
             if (data_02159e7c->mUnk_00 == 9) {
                 return;
             }
@@ -146,22 +148,22 @@ void func_020e95bc(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e9558(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateNewItemFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
-            func_020e95bc(a0);
+            UpdateNewItemStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -170,56 +172,56 @@ void func_020e9558(struct Unk0203b934_108 *a0) {
     }
 }
 
-u16 *func_020e9510(s32 a0, s32 a1) {
-    u16 *v1;
+u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
+    u16 *text;
 
-    v1 = 0;
-    if (a0 == 0x30000) {
-        v1 = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+    text = NULL;
+    if (tag == 0x30000) {
+        text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
     }
-    return v1;
+    return text;
 }
 
-void func_020e93dc(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateVoiceMessageFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    s32 step;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(a0) != 0) {
-                a0->mUnk_2a = 0;
+            if (TryFinishFieldEnter(control) != 0) {
+                control->mUnk_2a = 0;
             }
             return;
         case 1:
-            v2 = a0->mUnk_2a;
-            switch (v2) {
+            step = control->mUnk_2a;
+            switch (step) {
                 default:
                     return;
                 case 0:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    a0->mUnk_2a = 1;
-                    OpenMessageWindow(2, 0xcfc, 0, func_020e9510, 0);
+                    control->mUnk_2a = 1;
+                    OpenMessageWindow(2, 0xcfc, NULL, GetVoiceMessageInsert, NULL);
                     func_02088e24();
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    RequestFieldState(a0, 2);
-                    StartFieldLeave(a0, 0);
+                    RequestFieldState(control, 2);
+                    StartFieldLeave(control, 0);
                     func_02088df0();
                     return;
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            a0->mUnk_2a = 0;
-            EnterNextFieldState(a0);
+            control->mUnk_2a = 0;
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -228,220 +230,220 @@ void func_020e93dc(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e93d8(void) {}
+void NopKennelModeWork(void) {}
 
-void func_020e9204(struct Unk020e9204 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    u16 v4;
+void UpdateKennelModeWork(struct Unk020e9204 *work) {
+    s32 state;
+    s32 choice;
+    s32 freeSlot;
+    u16 slot;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    state = work->mUnk_04;
+    switch (state) {
         default:
             return;
         case 0:
             if (func_02003a00() != 0) {
-                a0->mUnk_04 = 0xf00;
-                a0->mUnk_06 = 0;
+                work->mUnk_04 = KENNEL_WORK_PICK_DOG;
+                work->mUnk_06 = 0;
             }
             return;
-        case 0xf00:
-            if (a0->mUnk_0a == -1) {
+        case KENNEL_WORK_PICK_DOG:
+            if (work->mUnk_0a == -1) {
                 return;
             }
-            a0->mUnk_06 = 0;
-            v2 = a0->mUnk_0a;
-            if (v2 == -3) {
-                a0->mUnk_18 = 0x17;
-            } else if (v2 >= 0) {
-                a0->mUnk_18 = 9;
+            work->mUnk_06 = 0;
+            choice = work->mUnk_0a;
+            if (choice == -3) {
+                work->mUnk_18 = 0x17;
+            } else if (choice >= 0) {
+                work->mUnk_18 = 9;
             } else {
-                a0->mUnk_18 = 1;
+                work->mUnk_18 = 1;
             }
-            if (a0->mUnk_0a >= 0) {
-                a0->mUnk_04 = 0xf01;
-                OpenMessageWindow(0, 0x4b0, 0, 0, 0);
+            if (work->mUnk_0a >= 0) {
+                work->mUnk_04 = KENNEL_WORK_SAVING;
+                OpenMessageWindow(0, 0x4b0, NULL, NULL, NULL);
                 return;
             }
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
+            work->mUnk_04 = 1;
+            work->mUnk_0c = 1;
             return;
-        case 0xf01:
-            a0->mUnk_06++;
+        case KENNEL_WORK_SAVING:
+            work->mUnk_06++;
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            if (a0->mUnk_06 < 0x3c) {
+            if (work->mUnk_06 < 0x3c) {
                 return;
             }
-            v3 = FindFreeDogSlot();
-            AddDog(data_02159e74->mUnk_24[a0->mUnk_0a], v3);
+            freeSlot = FindFreeDogSlot();
+            AddDog(data_02159e74->mUnk_24[work->mUnk_0a], freeSlot);
             WriteSaveEntryFooter(0, 0, 0);
-            v4 = v3;
-            WriteSaveEntryFooter(1, v4, 0);
+            slot = freeSlot;
+            WriteSaveEntryFooter(1, slot, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
-            QueueSaveEntry(1, v4, 0, 1);
+            QueueSaveEntry(1, slot, 0, 1);
             WaitSaveQueue();
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
+            work->mUnk_04 = 1;
+            work->mUnk_0c = 1;
             CloseMessageWindow();
             return;
     }
 }
 
-struct Unk020dc008 *func_020e91bc(struct Unk0207d42cB **a0) {
-    struct Unk020dc008 *v1;
+struct Unk020dc008 *CreateKennelModeWork(struct Unk0207d42cB **heap) {
+    struct Unk020dc008 *work;
 
-    v1 = func_020038a8(a0, 0x1c);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 0xe;
-    v1->mUnk_10 = func_020e9204;
-    v1->mUnk_14 = func_020e93d8;
-    v1->mUnk_02 = 0;
-    return v1;
+    work = func_020038a8(heap, 0x1c);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 0xe;
+    work->mUnk_10 = UpdateKennelModeWork;
+    work->mUnk_14 = NopKennelModeWork;
+    work->mUnk_02 = 0;
+    return work;
 }
 
-u16 *func_020e90bc(s32 a0, s32 a1) {
-    u16 *v1;
-    s32 v5;
-    s16 v3;
-    struct Unk020d9938C *v4;
-    s32 v6;
-    struct Unk020cb9f8 *v7;
-    void *v8;
+u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
+    u16 *text;
+    s32 guestSlot;
+    s16 i;
+    struct Unk020d9938C *slotAddress;
+    s32 flags;
+    struct Unk020cb9f8 *messageFile;
+    void *dog;
 
-    v1 = 0;
-    v4 = data_02159e7c->mUnk_20;
-    v5 = -1;
-    for (v3 = 0; v3 < 3; v3++) {
-        v6 = v4->mUnk_00;
-        if ((v6 & 1) != 0 && (v6 & 2) != 0) {
-            v5 = v3;
+    text = NULL;
+    slotAddress = data_02159e7c->mUnk_20;
+    guestSlot = -1;
+    for (i = 0; i < 3; i++) {
+        flags = slotAddress->mUnk_00;
+        if ((flags & 1) != 0 && (flags & 2) != 0) {
+            guestSlot = i;
             break;
         }
-        v4++;
+        slotAddress++;
     }
-    if (a0 != 0x30000) {
-        if (a0 == 0x30002) {
-            v8 = 0;
-            switch (a1) {
+    if (tag != 0x30000) {
+        if (tag == 0x30002) {
+            dog = NULL;
+            switch (variant) {
                 case 0:
-                    v8 = func_01ffdb08(data_02159e7c->mUnk_0e);
+                    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
                     break;
                 case 1:
-                    v8 = func_01ffdb08(v5);
+                    dog = func_01ffdb08(guestSlot);
                     break;
             }
-            v1 = func_0202816c(v8)->mUnk_78;
+            text = func_0202816c(dog)->mUnk_78;
         }
-    } else if (a1 == 1) {
-        v7 = data_02159e30->mUnk_38;
-        v1 = func_020cbbe8(
-            v7,
+    } else if (variant == 1) {
+        messageFile = data_02159e30->mUnk_38;
+        text = func_020cbbe8(
+            messageFile,
             ((struct NpcDogEntry *) gNpcDogs)[(s16) func_020ce154(data_02159e80->mNpcRecordIndices[0])->mUnk_00]
                 .mNameMessageId,
             1);
     }
-    return v1;
+    return text;
 }
 
-void func_020e8c40(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s16 v3;
-    struct Unk020d9938C *v2;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    struct Unk0203b934_108 *v9;
-    struct Unk0203b934_108 *v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    struct NpcMessageId b4;
+void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
+    s32 guestSlot;
+    s16 i;
+    struct Unk020d9938C *slot;
+    s32 flags;
+    s32 phase;
+    s32 step;
+    s32 relation;
+    s32 record;
+    struct Unk0203b934_108 *fieldControl;
+    struct Unk0203b934_108 *inputControl;
+    s32 finished;
+    s32 keepPress;
+    s32 firstResult;
+    s32 lateResult;
+    s32 meetResult;
+    struct NpcMessageId message;
 
-    v1 = -1;
-    v2 = data_02159e7c->mUnk_20;
-    for (v3 = 0; v3 < 3; v3++) {
-        v4 = v2->mUnk_00;
-        if ((v4 & 1) != 0 && (v4 & 2) != 0) {
-            v1 = v3;
+    guestSlot = -1;
+    slot = data_02159e7c->mUnk_20;
+    for (i = 0; i < 3; i++) {
+        flags = slot->mUnk_00;
+        if ((flags & 1) != 0 && (flags & 2) != 0) {
+            guestSlot = i;
             break;
         }
-        v2++;
+        slot++;
     }
-    v5 = a0->mUnk_2e;
-    switch (v5) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         default:
         case 2:
             return;
         case 0:
-            if (TryFinishFieldEnter(a0) == 0) {
+            if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            OpenMessageWindow(2, 0xd48, 0, func_020e90bc, 0);
+            OpenMessageWindow(2, 0xd48, 0, GetWalkMeetMessageInsert, 0);
             return;
         case 1:
-            v6 = a0->mUnk_108;
-            switch (v6) {
+            step = control->mUnk_108;
+            switch (step) {
                 case 0:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    func_01ffdb08(v1);
-                    v7 = data_02159e7c->mUnk_20[(s16) v1].mUnk_10;
-                    switch (v7) {
+                    func_01ffdb08(guestSlot);
+                    relation = data_02159e7c->mUnk_20[(s16) guestSlot].mUnk_10;
+                    switch (relation) {
                         default:
-                            if (v7 == 2) {
-                                OpenMessageWindow(2, 0xd49, 0, func_020e90bc, 0);
+                            if (relation == 2) {
+                                OpenMessageWindow(2, 0xd49, 0, GetWalkMeetMessageInsert, 0);
                             }
                             break;
                         case 1:
-                            OpenMessageWindow(2, 0xd4a, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4a, 0, GetWalkMeetMessageInsert, 0);
                             break;
                         case 0:
-                            OpenMessageWindow(2, 0xd4b, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4b, NULL, GetWalkMeetMessageInsert, NULL);
                             break;
                     }
-                    a0->mUnk_108 = 1;
-                    a0->mUnk_30 = 0;
-                    v8 = data_02159e80->mNpcRecordIndices[0];
-                    PickNpcMessage(&b4, v8, func_01ffdb08(data_02159e7c->mUnk_0e));
-                    OpenMessageWindow(7, b4.mMessageId, b4.mVariant, GetNpcMessageTagText, 0);
+                    control->mUnk_108 = 1;
+                    control->mUnk_30 = 0;
+                    record = data_02159e80->mNpcRecordIndices[0];
+                    PickNpcMessage(&message, record, func_01ffdb08(data_02159e7c->mUnk_0e));
+                    OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, 0);
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    a0->mUnk_108 = 2;
-                    a0->mUnk_30 = 0;
-                    v9 = data_02159e94;
-                    v9->mUnk_20 |= 1;
-                    v10 = data_02159e94;
-                    v10->mUnk_20 |= 2;
+                    control->mUnk_108 = 2;
+                    control->mUnk_30 = 0;
+                    fieldControl = data_02159e94;
+                    fieldControl->mUnk_20 |= 1;
+                    inputControl = data_02159e94;
+                    inputControl->mUnk_20 |= 2;
                     return;
                 case 2:
-                    a0->mUnk_108 = 3;
-                    a0->mUnk_30 = 0;
+                    control->mUnk_108 = 3;
+                    control->mUnk_30 = 0;
                     gConsole->mKeep.mBackButtonBlocked = 0;
                     func_020f9874();
                     return;
                 case 3:
-                    v11 = 0;
-                    v12 = gConsole->mKeepPressDone;
-                    if (func_0204467c() == 0 && a0->mUnk_10a == 3) {
-                        a0->mUnk_10a = func_0204464c();
-                        v13 = a0->mUnk_10a;
-                        switch (v13) {
+                    finished = 0;
+                    keepPress = gConsole->mKeepPressDone;
+                    if (func_0204467c() == 0 && control->mUnk_10a == 3) {
+                        control->mUnk_10a = func_0204464c();
+                        firstResult = control->mUnk_10a;
+                        switch (firstResult) {
                             case 1:
                                 break;
                             default:
-                                if (v13 == 2) {
+                                if (firstResult == 2) {
                                     func_0208dae8(7);
                                 }
                                 break;
@@ -450,25 +452,25 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                                 break;
                         }
                     }
-                    a0->mUnk_30++;
-                    if (a0->mUnk_30 >= 0x708) {
-                        v11 = 1;
-                    } else if (v12 == 1) {
-                        v11 = 1;
+                    control->mUnk_30++;
+                    if (control->mUnk_30 >= 0x708) {
+                        finished = 1;
+                    } else if (keepPress == 1) {
+                        finished = 1;
                     }
-                    if (v11 == 0) {
+                    if (finished == 0) {
                         return;
                     }
-                    a0->mUnk_108 = 4;
-                    a0->mUnk_30 = 0;
-                    if (a0->mUnk_10a == 3) {
-                        a0->mUnk_10a = func_0204464c();
-                        v14 = a0->mUnk_10a;
-                        switch (v14) {
+                    control->mUnk_108 = 4;
+                    control->mUnk_30 = 0;
+                    if (control->mUnk_10a == 3) {
+                        control->mUnk_10a = func_0204464c();
+                        lateResult = control->mUnk_10a;
+                        switch (lateResult) {
                             case 1:
                                 break;
                             default:
-                                if (v14 == 2) {
+                                if (lateResult == 2) {
                                     func_0208dae8(7);
                                 }
                                 break;
@@ -478,27 +480,27 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
                         }
                     }
                     func_020f9800();
-                    func_ov004_0215a9d8(a0->mUnk_10a);
-                    v15 = a0->mUnk_10a;
-                    switch (v15) {
+                    func_ov004_0215a9d8(control->mUnk_10a);
+                    meetResult = control->mUnk_10a;
+                    switch (meetResult) {
                         default:
                             return;
                         case 2:
-                            OpenMessageWindow(2, 0xd4c, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4c, 0, GetWalkMeetMessageInsert, 0);
                             return;
                         case 1:
-                            OpenMessageWindow(2, 0xd4d, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4d, NULL, GetWalkMeetMessageInsert, NULL);
                             return;
                         case 0:
-                            OpenMessageWindow(2, 0xd4e, 0, func_020e90bc, 0);
+                            OpenMessageWindow(2, 0xd4e, NULL, GetWalkMeetMessageInsert, NULL);
                             return;
                     }
                     break;
                 case 4:
                     if (gMessageWindow->mIsClosed != 0) {
-                        a0->mUnk_2e = 2;
-                        a0->mUnk_30 = 0;
-                        a0->mUnk_100 = 2;
+                        control->mUnk_2e = 2;
+                        control->mUnk_30 = 0;
+                        control->mUnk_100 = 2;
                     }
                     return;
                 default:
@@ -508,14 +510,14 @@ void func_020e8c40(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e8bfc(struct Unk020cf098 *a0, struct Unk020e85f4B *a1) {
-    struct Unk02159eb0B *v1;
+void StoreNetPartnerData(struct Unk020cf098 *dogData, struct Unk020e85f4B *item) {
+    struct NetPartnerData *partner;
 
-    MIi_CpuCopy16(a0, data_02159eb0, 0x260c);
-    v1 = data_02159eb0;
-    v1->mUnk_260c = *a1;
+    MIi_CpuCopy16(dogData, gNetPartnerData, 0x260c);
+    partner = gNetPartnerData;
+    partner->mItem = *item;
 }
 
-s32 func_020e8bd4(void) {
-    return data_02159eb0->mUnk_260c.mUnk_00 != -1;
+BOOL HasNetPartnerItem(void) {
+    return gNetPartnerData->mItem.mUnk_00 != -1;
 }

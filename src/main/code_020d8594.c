@@ -903,7 +903,7 @@ void RunGameLoop(void) {
         ResetActivityResult(&result);
         switch (request) {
             case 2:
-                func_02002fc0(&task, func_020e7b6c);
+                func_02002fc0(&task, RunSaveScreen);
                 func_02002e60(&task, NULL);
                 break;
             case 5:
@@ -929,7 +929,7 @@ void RunGameLoop(void) {
                 result.mActivity = 3;
                 result.mUnk_04 = 0;
                 if (walkSelect.mDogIndex >= 0) {
-                    func_02002fc0(&task, func_020e5984);
+                    func_02002fc0(&task, RunWalk);
                     if (func_02002e60(&task, &walkSelect) != 0) {
                         result.mDogIndex = walkSelect.mDogIndex;
                         result.mActivity = 3;
@@ -1005,7 +1005,7 @@ void RunGameLoop(void) {
                 func_02002fc0(&netTask, RunField);
                 func_02002e60(&netTask, &netSelect);
                 if (netSelect.mDogIndex >= 0) {
-                    func_02002fc0(&netTask, func_020e8aac);
+                    func_02002fc0(&netTask, RunNetPlay);
                     if (func_02002e60(&netTask, &netSelect) == 0xc) {
                         netPlayed = 1;
                     }
@@ -1041,7 +1041,7 @@ void RunGameLoop(void) {
                 s32 kennelDone;
 
                 kennelDone = 0;
-                func_02002fc0(&task, func_020eacb8);
+                func_02002fc0(&task, RunKennel);
                 if (func_02002e60(&task, NULL) != 0) {
                     kennelDone = 1;
                 }
@@ -1525,7 +1525,7 @@ void SetupWalkMeetField(s32 dog) {
     setup->mUnk_1c = guest;
 }
 
-void SetupNetPlayField(s32 dog, struct Unk02159eb0B *received) {
+void SetupNetPlayField(s32 dog, struct NetPartnerData *received) {
     struct Unk02159e7cB *setup;
     s16 index;
     struct Unk020d9938C *slot;
@@ -1543,9 +1543,9 @@ void SetupNetPlayField(s32 dog, struct Unk02159eb0B *received) {
     slot = data_02159e7c->mUnk_20 + guest;
     slot->mUnk_00 |= 1;
     slot->mUnk_00 |= 2;
-    slot->mUnk_04 = received->mUnk_00;
-    slot->mUnk_08 = received->mUnk_85c;
-    slot->mUnk_0c = received->mUnk_210c;
+    slot->mUnk_04 = received->mDog;
+    slot->mUnk_08 = received->mTrickVoices;
+    slot->mUnk_0c = received->mTrickPatterns;
     setup->mUnk_1c = guest;
 }
 

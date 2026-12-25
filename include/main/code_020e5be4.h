@@ -47,17 +47,17 @@ struct DogShowModeWork {
 };
 struct Unk020d9b88;
 
-extern u16 data_021445dc[];
+extern u16 gEmptyWalkReturnText[];
 
-void func_020e5be4(struct Unk0203b934_108 *a0);
-s32 func_020e5d08(struct Unk0203b934_108 *a0);
-void func_020e5dec(struct Unk0203b934_108 *a0);
-void func_020e5eb4(struct Unk0203b934_108 *a0);
-u16 *func_020e5f6c(s32 a0, s32 a1);
-void func_020e600c(struct Unk0203b934_108 *a0);
-void func_020e6180(struct Unk0203b934_108 *a0);
-void func_020e6320(struct Unk0203b934_108 *a0);
-void func_020e6378(struct Unk0203b934_108 *a0);
-void func_020e63d4(void);
-void *func_020e6438(void *a0, s32 a1, struct Unk020d9b88 *a2);
-void func_020e6568(struct Unk020d9b88 *a0, s32 a1);
+void UpdateWalkMapFieldState(struct Unk0203b934_108 *control);
+BOOL TryLeaveWalkMap(struct Unk0203b934_108 *control);
+void UpdateWalkRouteConfirmFieldState(struct Unk0203b934_108 *control);
+void UpdateWalkRouteFieldState(struct Unk0203b934_108 *control);
+u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant);
+void UpdateAgilityRunFieldState(struct Unk0203b934_108 *control);
+void UpdateAgilityRunCourse(struct Unk0203b934_108 *control);
+void UpdateAgilityEndFieldState(struct Unk0203b934_108 *control);
+void UpdateAgilityWaitFieldState(struct Unk0203b934_108 *control);
+void StartAgilityRun(void);
+void *CreateDogShowModeWork(void *heap, s32 dogClass, struct Unk020d9b88 *args);
+void SetDogShowEntrants(struct Unk020d9b88 *args, s32 dogClass);

@@ -378,7 +378,7 @@ void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, v
             work = CreateFieldExitTask(heap, args);
             break;
         case 0xc:
-            work = func_020e8504(heap);
+            work = CreateWalkMeetModeWork(heap);
             break;
         case 1:
             work = CreateDiscDogCompeTask(heap, compeArgs, args);
@@ -387,7 +387,7 @@ void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, v
             work = CreateAgilityCompeTask(heap, compeArgs, args);
             break;
         case 4:
-            work = func_020e6438(heap, compeArgs, args);
+            work = CreateDogShowModeWork(heap, compeArgs, args);
             break;
         case 2:
             work = CreateDogSelectTask(heap, args);
@@ -396,29 +396,29 @@ void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, v
             work = CreateCompeLogoTask(heap);
             break;
         case 6:
-            work = func_020e859c(heap, args);
+            work = CreateNetItemModeWork(heap, args);
             break;
         case 7:
-            work = func_020e44d8(heap, args);
+            work = CreateNetConnectModeWork(heap, args);
             break;
         case 0x8003:
             work = CreateCompeEndTask(heap);
             break;
         case 8:
         case 0x10:
-            work = func_020e4d5c(heap, args);
+            work = CreateBathOrBrushingModeWork(heap, args);
             break;
         case 9:
-            work = func_020e4ec8(heap);
+            work = CreateWalkModeWork(heap);
             break;
         case 0xb:
-            work = func_020e5504(heap);
+            work = CreateNetPlayModeWork(heap);
             break;
         case 0xd:
-            work = func_020e91bc(heap);
+            work = CreateKennelModeWork(heap);
             break;
         case 0xe:
-            work = func_020ead7c(heap);
+            work = CreateDogHotelModeWork(heap);
             break;
         case 0x11:
             work = func_020ec730(heap);

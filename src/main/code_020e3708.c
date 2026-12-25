@@ -248,7 +248,7 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             func_0208f350(5);
             data_02159e94->mUnk_20 |= 1;
             data_02159e94->mUnk_20 |= 2;
-            func_020e63d4();
+            StartAgilityRun();
             break;
         case 0x703:
             if (data_02159e94->mUnk_6a == 0) {

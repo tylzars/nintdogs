@@ -34,6 +34,6 @@ struct Unk02159ea8B {
 extern const ParentParameter data_0212c5c8;
 extern UserGameInfo data_02156f0c;
 extern struct Unk02140bbc data_02140bbc;
-extern struct Unk02159ea8B *data_02159ea8;
+extern struct Unk02159ea8B *gWalkRun;
 
 void func_020c1b80(void *a0, void *a1, s32 a2);

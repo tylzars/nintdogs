@@ -58,39 +58,39 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_020ff908.h"
 
-struct Unk02159eb0B *data_02159eb0;
+struct NetPartnerData *gNetPartnerData;
 
-s32 func_020e8aac(struct DogSelectArgs *a0) {
-    struct Unk02159eb0B *v1;
-    enum { func_020e8aac_enum } v3;
-    s32 v2;
-    struct Unk02002e48 b0;
-    struct NetFieldArgs b28;
+s32 RunNetPlay(struct DogSelectArgs *args) {
+    struct NetPartnerData *partner;
+    enum { func_020e8aac_enum } itemField;
+    s32 result;
+    struct Unk02002e48 task;
+    struct NetFieldArgs netArgs;
 
-    InitNetFieldArgs(&b28);
-    v1 = func_020038a8(func_02002e48(func_02002e50()), 0x2610);
-    func_020e559c(v1);
-    v3 = (s32) &v1->mUnk_260c;
-    v1->mUnk_260c.mUnk_00 = -1;
-    ((struct Unk020e85f4B *) v3)->mUnk_02 = -1;
-    data_02159eb0 = v1;
+    InitNetFieldArgs(&netArgs);
+    partner = func_020038a8(func_02002e48(func_02002e50()), 0x2610);
+    ResetNetPartnerData(partner);
+    itemField = (s32) &partner->mItem;
+    partner->mItem.mUnk_00 = -1;
+    ((struct Unk020e85f4B *) itemField)->mUnk_02 = -1;
+    gNetPartnerData = partner;
     if (HasGiftableItem() != 0) {
-        SetupNetItemField(a0->mDogIndex);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b28);
+        SetupNetItemField(args->mDogIndex);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &netArgs);
     }
     if (gSystemFlags.mUnk_02 != 0) {
-        func_02002fc0(&b0, func_020ec9bc);
-        func_02002e60(&b0, 0);
+        func_02002fc0(&task, func_020ec9bc);
+        func_02002e60(&task, NULL);
     }
-    SetupNetConnectField(a0->mDogIndex);
-    func_02002fc0(&b0, RunField);
-    v2 = func_02002e60(&b0, &b28);
-    if (v2 == 0xc) {
-        SetupNetPlayField(a0->mDogIndex, data_02159eb0);
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, &b28);
+    SetupNetConnectField(args->mDogIndex);
+    func_02002fc0(&task, RunField);
+    result = func_02002e60(&task, &netArgs);
+    if (result == 0xc) {
+        SetupNetPlayField(args->mDogIndex, gNetPartnerData);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, &netArgs);
     }
-    data_02159eb0 = 0;
-    return v2;
+    gNetPartnerData = NULL;
+    return result;
 }

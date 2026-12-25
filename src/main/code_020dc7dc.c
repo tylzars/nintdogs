@@ -520,10 +520,10 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
     }
     switch (control->mUnk_26) {
         case 1:
-            func_020e9868(control);
+            UpdateTitleFieldState(control);
             break;
         case 2:
-            func_020e9b70(control);
+            UpdateHomeFieldState(control);
             break;
         case 4:
             UpdateMainMenuState(control);
@@ -538,70 +538,70 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             func_020ec8f8(control);
             break;
         case 0xc:
-            func_020e8424(control);
+            UpdateOptionTopFieldState(control);
             break;
         case 0xd:
-            func_020e8324(control);
+            UpdateOwnerInfoFieldState(control);
             break;
         case 0xe:
-            func_020e81fc(control);
+            UpdateNameEntryFieldState(control);
             break;
         case 0xf:
-            func_020e814c(control);
+            UpdateCommentEntryFieldState(control);
             break;
         case 7:
-            func_020e42f4(control);
+            UpdateMapFieldState(control);
             break;
         case 8:
             UpdateCompeSelectState(control);
             break;
         case 9:
-            func_020e9a9c(control);
+            UpdateSaveConfirmFieldState(control);
             break;
         case 0xa:
-            func_020e99ac(control);
+            UpdateLeaveConfirmFieldState(control);
             break;
         case 0x10:
-            func_020e9558(control);
+            UpdateNewItemFieldState(control);
             break;
         case 0x11:
-            func_020e93dc(control);
+            UpdateVoiceMessageFieldState(control);
             break;
         case 0x12:
-            func_020eaf70(control);
+            UpdateTutorialFieldState(control);
             break;
         case 0x13:
-            func_020eaef0(control);
+            UpdateTutorialKeyboardFieldState(control);
             break;
         case 0x14:
-            func_020eae70(control);
+            UpdateTutorialPracticeFieldState(control);
             break;
         case 0x15:
-            func_020eaac4(control);
+            UpdateTrickLearnedFieldState(control);
             break;
         case 0x16:
-            func_020ea99c(control);
+            UpdateTrickNameEntryFieldState(control);
             break;
         case 0x17:
-            func_020ea908(control);
+            UpdateTrickNameRetryFieldState(control);
             break;
         case 0x18:
-            func_020ea630(control);
+            UpdateTrickNameConfirmFieldState(control);
             break;
         case 0x19:
-            func_020ea53c(control);
+            UpdateTrickNamedFieldState(control);
             break;
         case 0x1a:
             UpdateDiscDogCompeState(control);
             break;
         case 0x1b:
-            func_020e6378(control);
+            UpdateAgilityWaitFieldState(control);
             break;
         case 0x1c:
-            func_020e600c(control);
+            UpdateAgilityRunFieldState(control);
             break;
         case 0x1d:
-            func_020e6320(control);
+            UpdateAgilityEndFieldState(control);
             break;
         case 0x1e:
             func_020ec89c(control);
@@ -619,34 +619,34 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             UpdateScriptState(control);
             break;
         case 0x22:
-            func_020e4d04(control);
+            UpdateNetConnectFieldState(control);
             break;
         case 0x26:
-            func_020e5300(control);
+            UpdateBathFieldState(control);
             break;
         case 0x27:
-            func_020e5188(control);
+            UpdateBrushingFieldState(control);
             break;
         case 0x28:
-            func_020e5eb4(control);
+            UpdateWalkRouteFieldState(control);
             break;
         case 0x29:
-            func_020e5dec(control);
+            UpdateWalkRouteConfirmFieldState(control);
             break;
         case 0x2a:
-            func_020e5be4(control);
+            UpdateWalkMapFieldState(control);
             break;
         case 0x2b:
-            func_020e5b50(control);
+            UpdateWalkReturnFieldState(control);
             break;
         case 0x2c:
-            func_020e8c40(control);
+            UpdateWalkMeetFieldState(control);
             break;
         case 0x23:
-            func_020e88d4(control);
+            UpdateNetItemAskFieldState(control);
             break;
         case 0x24:
-            func_020e86b4(control);
+            UpdateNetItemPickFieldState(control);
             break;
         case 0:
         case 0x25:
@@ -1026,7 +1026,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_4c = func_020de630;
             control->mUnk_26 = 2;
             control->mUnk_130 = -2;
-            if (func_020e8bd4() == 0) {
+            if (HasNetPartnerItem() == 0) {
                 control->mUnk_128.mUnk_00 = 2;
                 control->mUnk_128.mUnk_02 = 0;
                 control->mUnk_128.mUnk_04 = 0xcf8;
@@ -1195,7 +1195,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
             control->mUnk_20 |= 8;
             control->mUnk_4c = func_020de628;
             control->mUnk_24 = 0;
-            if (data_02159ea8->mUnk_00 != 0) {
+            if (gWalkRun->mUnk_00 != 0) {
                 control->mUnk_26 = 40;
                 OpenMessageWindow(7, 0x1f41, NULL, NULL, 1);
             } else {

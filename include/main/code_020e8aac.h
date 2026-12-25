@@ -5,4 +5,4 @@
 #include "code_02007de4.h"
 
 struct DogSelectArgs;
-s32 func_020e8aac(struct DogSelectArgs *a0);
+s32 RunNetPlay(struct DogSelectArgs *args);

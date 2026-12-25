@@ -58,43 +58,43 @@
 #include "main/code_020ff1b4.h"
 #include "main/code_020ff908.h"
 
-void func_020e7f0c(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    struct Unk02159eacB *v3;
-    struct Unk020068b4Z b4;
+void InitSaveScreen(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    struct SaveScreen *screen;
+    struct Unk020068b4Z displayArgs;
 
-    v1 = func_02002e48(func_02002e50());
-    b4.mUnk_00 = 0xff;
-    b4.mUnk_02 = 0;
-    func_020068b4(v1, &b4);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    displayArgs.mUnk_00 = 0xff;
+    displayArgs.mUnk_02 = 0;
+    func_020068b4(heap, &displayArgs);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    LoadSceneDirArchive(v1, 0);
-    func_020cbea0(v1, 1);
-    if (func_02088fa4() != 0) {
-        LoadSaveBlock(v1, 3, 0);
+    LoadSceneDirArchive(heap, 0);
+    func_020cbea0(heap, 1);
+    if (func_02088fa4() != NULL) {
+        LoadSaveBlock(heap, 3, 0);
     }
-    v2 = func_020e807c(v1);
-    func_020075b8(v1);
-    v3 = func_020038a8(v1, 0x10);
-    v3->mUnk_00 = 0;
-    v3->mUnk_02 = 0;
-    v3->mUnk_04 = 0;
-    v3->mUnk_08 = 0;
-    v3->mUnk_0c = data_02131644[0];
-    data_02159eac = v3;
-    func_020042d8(v2);
+    display = CreateSaveScreenDisplay(heap);
+    func_020075b8(heap);
+    screen = func_020038a8(heap, 0x10);
+    screen->mState = SAVE_SCREEN_WAIT;
+    screen->mStateFrames = 0;
+    screen->mPowerOffRequested = 0;
+    screen->mDone = 0;
+    screen->mUnk_0c = data_02131644[0];
+    gSaveScreen = screen;
+    func_020042d8(display);
     UploadMessageWindow();
     if (IsSaveCardOk() != 0) {
-        OpenMessageWindow(0, 0x4b1, 0, 0, 0);
+        OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
         func_0208ff8c(0x43);
     } else {
-        data_02159eac->mUnk_00 = 1;
-        data_02159eac->mUnk_02 = 0;
-        OpenMessageWindow(1, 0x838, 0, 0, 0);
+        gSaveScreen->mState = SAVE_SCREEN_LOAD_ERROR;
+        gSaveScreen->mStateFrames = 0;
+        OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
     }
     func_020058f0();
 }

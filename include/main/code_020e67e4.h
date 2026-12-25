@@ -14,10 +14,10 @@ struct RoundInfo {
     /* 4 */ s16 mFrameCount;
 };
 
-extern const struct RoundInfo data_02131624[];
+extern const struct RoundInfo gDogShowRounds[];
 extern struct PanelState *gPanel;
 
-void func_020e67e4(struct DogShowModeWork *a0);
-void func_020e6a44(struct DogShowModeWork *a0);
-s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s16 a4);
-s32 func_020e6cb4(struct DogShowModeWork *a0);
+void UpdateDogShowModeWork(struct DogShowModeWork *work);
+void FinishDogShow(struct DogShowModeWork *work);
+s32 SetDogShowPlayerResult(struct Unk020d9b88 *args, s32 score, s32 firstJudge, s32 secondJudge, s16 thirdJudge);
+s32 ComputeDogShowScore(struct DogShowModeWork *work);

@@ -319,8 +319,8 @@ void func_020c2890(struct ItemObject *a0) {
                 func_020afbc4(a0);
                 return;
             }
-            func_020afb54(a0, data_02159ea8->mUnk_02);
-            v1 = func_01ffdb08(data_02159ea8->mUnk_02);
+            func_020afb54(a0, gWalkRun->mUnk_02);
+            v1 = func_01ffdb08(gWalkRun->mUnk_02);
             break;
         case 7:
             func_020afb54(a0, data_02159e7c->mUnk_0e);

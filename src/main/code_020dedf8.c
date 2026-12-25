@@ -123,7 +123,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     }
                     break;
                 case 0xb:
-                    OpenMessageWindow(2, 0xcf9, NULL, func_020ea260, NULL);
+                    OpenMessageWindow(2, 0xcf9, NULL, GetNewItemMessageInsert, NULL);
                     func_020b95a0(&func_020a5fcc()->mUnk_88, 2);
                     control->mUnk_7c = 0x71;
                     if (control->mUnk_7c != -1) {
@@ -135,7 +135,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     }
                     break;
                 default:
-                    OpenMessageWindow(2, 0xce4, NULL, func_020ea260, NULL);
+                    OpenMessageWindow(2, 0xce4, NULL, GetNewItemMessageInsert, NULL);
                     func_020426ec();
                     func_020b95a0(&func_020a5fcc()->mUnk_88, 2);
                     control->mUnk_7c = 0x70;
@@ -151,7 +151,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             control->mUnk_102 = 0;
             break;
         case 0x11:
-            OpenMessageWindow(2, 0xcfb, NULL, func_020e9510, NULL);
+            OpenMessageWindow(2, 0xcfb, NULL, GetVoiceMessageInsert, NULL);
             break;
         case 0x12:
             reg_GX_POWCNT |= 0x8000;
@@ -292,7 +292,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             RequestKeyboardScene(0xb, 0, NULL);
             break;
         case 0x19:
-            OpenMessageWindow(2, 0xc20, NULL, func_020eac04, NULL);
+            OpenMessageWindow(2, 0xc20, NULL, GetTrickMessageInsert, NULL);
             break;
         case 0x28:
             func_ov004_0215a8bc();
@@ -314,26 +314,26 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
         case 0x2b:
             v10 = GetTrainerPoints();
             if (v10 <= 0x77) {
-                OpenMessageWindow(7, 0x1f5e, NULL, func_020e5f6c, NULL);
+                OpenMessageWindow(7, 0x1f5e, NULL, GetWalkReturnMessageInsert, NULL);
             } else if (v10 <= 0x12b) {
-                OpenMessageWindow(7, 0x1f5f, NULL, func_020e5f6c, NULL);
+                OpenMessageWindow(7, 0x1f5f, NULL, GetWalkReturnMessageInsert, NULL);
             } else if (v10 <= 0x1f3) {
-                OpenMessageWindow(7, 0x1f60, NULL, func_020e5f6c, NULL);
+                OpenMessageWindow(7, 0x1f60, NULL, GetWalkReturnMessageInsert, NULL);
             } else {
                 v11 = func_ov004_0215a0c8();
                 if (v11 != 0) {
                     v12 = func_ov004_0215a0a0();
                     if (v12 >= 6) {
-                        OpenMessageWindow(7, 0x1f57, NULL, func_020e5f6c, NULL);
+                        OpenMessageWindow(7, 0x1f57, NULL, GetWalkReturnMessageInsert, NULL);
                     } else if (v12 >= 5) {
-                        OpenMessageWindow(7, 0x1f56, NULL, func_020e5f6c, NULL);
+                        OpenMessageWindow(7, 0x1f56, NULL, GetWalkReturnMessageInsert, NULL);
                     } else if (v12 >= 1) {
-                        OpenMessageWindow(7, 0x1f55, NULL, func_020e5f6c, NULL);
+                        OpenMessageWindow(7, 0x1f55, NULL, GetWalkReturnMessageInsert, NULL);
                     } else {
-                        OpenMessageWindow(7, 0x1f58, NULL, func_020e5f6c, NULL);
+                        OpenMessageWindow(7, 0x1f58, NULL, GetWalkReturnMessageInsert, NULL);
                     }
                 } else {
-                    OpenMessageWindow(7, 0x1f59, NULL, func_020e5f6c, NULL);
+                    OpenMessageWindow(7, 0x1f59, NULL, GetWalkReturnMessageInsert, NULL);
                 }
             }
             break;

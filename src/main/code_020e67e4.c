@@ -29,190 +29,192 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-s32 func_020e6cb4(struct DogShowModeWork *a0) {
-    s16 v1;
-    s16 v2;
-    s16 v4;
-    s16 v3;
+// Averages the three judges' totals.
+s32 ComputeDogShowScore(struct DogShowModeWork *work) {
+    s16 total;
+    s16 judge;
+    s16 round;
+    s16 judgeTotal;
 
-    v1 = 0;
-    for (v2 = 0; v2 < 3; v2++) {
-        v3 = 0;
-        for (v4 = 0; v4 < 5; v4++) {
-            v3 += a0->mJudges[v2].mRoundPoints[v4];
+    total = 0;
+    for (judge = 0; judge < 3; judge++) {
+        judgeTotal = 0;
+        for (round = 0; round < 5; round++) {
+            judgeTotal += work->mJudges[judge].mRoundPoints[round];
         }
-        v3 += a0->mJudgePenalties[v2];
-        if (v3 < 0) {
-            v3 = 0;
+        judgeTotal += work->mJudgePenalties[judge];
+        if (judgeTotal < 0) {
+            judgeTotal = 0;
         }
-        v1 += v3;
+        total += judgeTotal;
     }
-    return (s16) (v1 / 3);
+    return (s16) (total / 3);
 }
 
-s32 func_020e6be8(struct Unk020d9b88 *a0, s32 a1, s32 a2, s32 a3, s16 a4) {
-    s16 v4;
-    struct Unk020e3708B *v1;
-    s16 v2;
-    s32 v3;
-    s32 v5;
+// Places the player among the entrants and returns the place.
+s32 SetDogShowPlayerResult(struct Unk020d9b88 *args, s32 score, s32 firstJudge, s32 secondJudge, s16 thirdJudge) {
+    s16 i;
+    struct Unk020e3708B *entrant;
+    s16 place;
+    s32 tied;
+    s32 entrantScore;
 
-    v1 = a0->mUnk_18;
-    v1 += 3;
-    v2 = 1;
-    v3 = 0;
-    for (v4 = 3; v4 >= 1; v4--) {
-        v5 = v1->mUnk_04;
-        if (a1 < v5) {
-            v2 = v1->mUnk_00 + 1;
+    entrant = args->mUnk_18;
+    entrant += 3;
+    place = 1;
+    tied = 0;
+    for (i = 3; i >= 1; i--) {
+        entrantScore = entrant->mUnk_04;
+        if (score < entrantScore) {
+            place = entrant->mUnk_00 + 1;
             break;
         }
-        if (a1 == v5) {
-            v2 = v1->mUnk_00;
-            v3 = 1;
+        if (score == entrantScore) {
+            place = entrant->mUnk_00;
+            tied = 1;
             break;
         }
-        v1--;
+        entrant--;
     }
-    a0->mUnk_04 = v2;
-    a0->mUnk_06 = 0;
-    a0->mUnk_10 = a1;
-    a0->mUnk_12 = a2;
-    a0->mUnk_14 = a3;
-    a0->mUnk_16 = a4;
-    if (v2 <= 1) {
-        SetCompeFirstEntrant(a0, v2, a1, 0, v3);
-    } else if (v2 < 4) {
-        SetCompeEntrant(a0, v2, a1, 0);
+    args->mUnk_04 = place;
+    args->mUnk_06 = 0;
+    args->mUnk_10 = score;
+    args->mUnk_12 = firstJudge;
+    args->mUnk_14 = secondJudge;
+    args->mUnk_16 = thirdJudge;
+    if (place <= 1) {
+        SetCompeFirstEntrant(args, place, score, 0, tied);
+    } else if (place < 4) {
+        SetCompeEntrant(args, place, score, 0);
     }
-    return v2;
+    return place;
 }
 
-void func_020e6a44(struct DogShowModeWork *a0) {
-    s16 v2;
-    s32 v1;
-    s32 v3;
-    s16 v4;
-    s16 v5;
-    s32 v6;
-    s16 v12;
-    s16 v16;
-    s16 v18;
+void FinishDogShow(struct DogShowModeWork *work) {
+    s16 judge;
+    s32 penalty;
+    s32 divisor;
+    s16 deduction;
+    s16 round;
+    s32 nextJudge;
+    s16 firstTotal;
+    s16 secondTotal;
+    s16 thirdTotal;
 
-    v1 = (0x2710 - func_02027f68(func_01ffdb08(data_02159e7c->mUnk_0e), 7)) * 0xa;
-    v2 = 0;
+    penalty = (0x2710 - func_02027f68(func_01ffdb08(data_02159e7c->mUnk_0e), 7)) * 0xa;
+    judge = 0;
     do {
-        v3 = 0x1f4;
-        if (v2 >= 2) {
-            v3 = 0xfa;
+        divisor = 0x1f4;
+        if (judge >= 2) {
+            divisor = 0xfa;
         }
-        v4 = v1 / v3;
-        v6 = v2 + 1;
-        if (v4 < 0) {
-            v4 = 0;
+        deduction = penalty / divisor;
+        nextJudge = judge + 1;
+        if (deduction < 0) {
+            deduction = 0;
         }
-        a0->mJudgePenalties[v2] = -v4;
-        v2 = v6;
-    } while (v2 < 3);
-    v12 = 0;
-    for (v5 = 0; v5 < 5; v5++) {
-        v12 += a0->mJudges[0].mRoundPoints[v5];
+        work->mJudgePenalties[judge] = -deduction;
+        judge = nextJudge;
+    } while (judge < 3);
+    firstTotal = 0;
+    for (round = 0; round < 5; round++) {
+        firstTotal += work->mJudges[0].mRoundPoints[round];
     }
-    v12 += a0->mJudgePenalties[0];
-    if (v12 < 0) {
-        v12 = 0;
+    firstTotal += work->mJudgePenalties[0];
+    if (firstTotal < 0) {
+        firstTotal = 0;
     }
-    v16 = 0;
-    for (v5 = 0; v5 < 5; v5++) {
-        v16 += a0->mJudges[1].mRoundPoints[v5];
+    secondTotal = 0;
+    for (round = 0; round < 5; round++) {
+        secondTotal += work->mJudges[1].mRoundPoints[round];
     }
-    v16 += a0->mJudgePenalties[1];
-    if (v16 < 0) {
-        v16 = 0;
+    secondTotal += work->mJudgePenalties[1];
+    if (secondTotal < 0) {
+        secondTotal = 0;
     }
-    v18 = 0;
-    for (v5 = 0; v5 < 5; v5++) {
-        v18 += a0->mJudges[2].mRoundPoints[v5];
+    thirdTotal = 0;
+    for (round = 0; round < 5; round++) {
+        thirdTotal += work->mJudges[2].mRoundPoints[round];
     }
-    v18 += a0->mJudgePenalties[2];
-    if (v18 < 0) {
-        v18 = 0;
+    thirdTotal += work->mJudgePenalties[2];
+    if (thirdTotal < 0) {
+        thirdTotal = 0;
     }
-    func_020e6be8(a0->mRanking, func_020e6cb4(a0), v12, v16, v18);
-    ApplyCompeResult(a0, a0->mRanking);
-    a0->mState = 0x807;
-    a0->mStateFrames = 0;
+    SetDogShowPlayerResult(work->mRanking, ComputeDogShowScore(work), firstTotal, secondTotal, thirdTotal);
+    ApplyCompeResult(work, work->mRanking);
+    work->mState = 0x807;
+    work->mStateFrames = 0;
 }
 
-void func_020e67e4(struct DogShowModeWork *a0) {
-    struct Unk0203b934_108 *v3;
-    void *v4;
+void UpdateDogShowModeWork(struct DogShowModeWork *work) {
+    struct Unk0203b934_108 *control;
+    void *dog;
 
-    switch (a0->mState) {
+    switch (work->mState) {
         case 0:
             if (func_02003a00() != 0) {
-                a0->mState = 0x800;
-                a0->mStateFrames = 0;
+                work->mState = 0x800;
+                work->mStateFrames = 0;
             }
             return;
         case 0x800:
             if (IsDsScriptCountCue() == 0) {
                 return;
             }
-            a0->mState = 0x801;
-            a0->mStateFrames = 0;
+            work->mState = 0x801;
+            work->mStateFrames = 0;
             OpenDsCountNumber();
             func_0208df98(0x78);
             func_0208f1fc(0, 0x3c, 0x78);
             return;
         case 0x801:
-            a0->mStartTimer--;
-            if (a0->mStartTimer <= 0) {
-                a0->mState = 0x802;
-                a0->mStateFrames = 0;
+            work->mStartTimer--;
+            if (work->mStartTimer <= 0) {
+                work->mState = 0x802;
+                work->mStateFrames = 0;
             }
             return;
         case 0x802:
             if (gPanel->mPanelId != 9) {
                 return;
             }
-            a0->mState = 0x803;
-            a0->mStateFrames = 0;
-            v3 = data_02159e94;
-            v3->mUnk_20 |= 2;
+            work->mState = 0x803;
+            work->mStateFrames = 0;
+            control = data_02159e94;
+            control->mUnk_20 |= 2;
             func_020a5c0c(data_02159e7c->mUnk_0e);
-            func_020e76f8(a0);
+            StartDogShowRound(work);
             return;
         case 0x803:
-            func_020e6d60(a0);
+            UpdateDogShowRound(work);
             return;
         case 0x804:
-            a0->mStateFrames++;
-            if (a0->mStateFrames < 0x78) {
+            work->mStateFrames++;
+            if (work->mStateFrames < 0x78) {
                 return;
             }
-            v4 = func_01ffdb08(data_02159e7c->mUnk_0e);
-            a0->mState = 0x805;
-            a0->mStateFrames = 0;
+            dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+            work->mState = 0x805;
+            work->mStateFrames = 0;
             ShowDsRoundEnd();
-            func_02029008(v4, 0x4c, 1);
+            func_02029008(dog, 0x4c, 1);
             return;
         case 0x805:
-            a0->mStateFrames++;
-            if (a0->mStateFrames < 0xb4) {
+            work->mStateFrames++;
+            if (work->mStateFrames < 0xb4) {
                 return;
             }
-            a0->mState = 0x803;
-            a0->mStateFrames = 0;
-            func_020e76f8(a0);
+            work->mState = 0x803;
+            work->mStateFrames = 0;
+            StartDogShowRound(work);
             return;
         case 0x806:
-            func_020e6a44(a0);
+            FinishDogShow(work);
             return;
         case 0x807:
             if (IsScriptEndCue() != 0) {
-                a0->mState = 1;
-                a0->mDone = 1;
+                work->mState = 1;
+                work->mDone = 1;
             }
             return;
         default:

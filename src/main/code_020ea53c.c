@@ -38,33 +38,34 @@
 #include "main/code_020fc67c.h"
 
 #pragma explicit_zero_data on
-u16 data_021445f0[2] = {0, 0};
+u16 gEmptyTrickText[2] = {0, 0};
 #pragma explicit_zero_data off
 
-void func_020eaf70(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
+#define DOG_HOTEL_WORK_RUNNING 0x1000
+void UpdateTutorialFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    s32 stepIndex;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(a0) == 0) {
+            if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            OpenPendingFieldMessage(a0);
-            v2 = a0->mUnk_118 - 0x13;
-            switch (v2) {
+            OpenPendingFieldMessage(control);
+            stepIndex = control->mUnk_118 - 0x13;
+            switch (stepIndex) {
                 case 0:
-                    OpenMessageWindow(2, 0xc4f, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc4f, NULL, func_020ec610, NULL);
                     return;
                 case 6:
-                    OpenMessageWindow(2, 0xc55, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc55, NULL, func_020ec610, NULL);
                     return;
                 case 8:
-                    OpenMessageWindow(2, 0xc56, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc56, NULL, func_020ec610, NULL);
                     return;
                 case 9:
-                    OpenMessageWindow(2, 0xc59, 0, func_020ec610, 0);
+                    OpenMessageWindow(2, 0xc59, NULL, func_020ec610, NULL);
                     return;
                 case 1:
                 case 2:
@@ -77,13 +78,13 @@ void func_020eaf70(struct Unk0203b934_108 *a0) {
             }
             break;
         case 1:
-            func_020eb0d8(a0);
+            UpdateTutorialStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -92,25 +93,25 @@ void func_020eaf70(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020eaef0(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateTutorialKeyboardFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
             if (gConsole->mScene != 0x26) {
                 return;
             }
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
-            func_020eb0d8(a0);
+            UpdateTutorialStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -119,25 +120,25 @@ void func_020eaef0(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020eae70(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateTutorialPracticeFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
-            func_020eb0d8(a0);
+            UpdateTutorialStep(control);
             return;
         case 4:
             if (gMessageWindow->mState != 0) {
                 return;
             }
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -146,154 +147,154 @@ void func_020eae70(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020eae58(s32 a0) {
-    data_02159e94->mUnk_124 = a0;
+void SetTutorialDogAction(s32 action) {
+    data_02159e94->mUnk_124 = action;
 }
 
-void func_020eae54(void) {}
+void NopDogHotelModeWork(void) {}
 
-void func_020eadcc(struct Unk020eadcc *a0) {
-    s32 v1;
+void UpdateDogHotelModeWork(struct DogHotelModeWork *work) {
+    s32 state;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    state = work->mState;
+    switch (state) {
         default:
             return;
         case 0:
             if (func_02003a00() != 0) {
-                a0->mUnk_04 = 0x1000;
-                a0->mUnk_06 = 0;
+                work->mState = DOG_HOTEL_WORK_RUNNING;
+                work->mStateFrames = 0;
             }
             return;
-        case 0x1000:
-            if (a0->mUnk_1c != 0) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
-                a0->mUnk_18 = 1;
+        case DOG_HOTEL_WORK_RUNNING:
+            if (work->mBackPressed != 0) {
+                work->mState = 1;
+                work->mDone = 1;
+                work->mNextActivity = 1;
                 return;
             }
-            if (a0->mUnk_20 != 0) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
-                a0->mUnk_18 = 9;
+            if (work->mSelectDone != 0) {
+                work->mState = 1;
+                work->mDone = 1;
+                work->mNextActivity = 9;
             }
             return;
     }
 }
 
-struct Unk020eadcc *func_020ead7c(struct Unk0207d42cB **a0) {
-    struct Unk020eadcc *v1;
+struct DogHotelModeWork *CreateDogHotelModeWork(struct Unk0207d42cB **heap) {
+    struct DogHotelModeWork *work;
 
-    v1 = func_020038a8(a0, 0x24);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 0xf;
-    v1->mUnk_10 = func_020eadcc;
-    v1->mUnk_14 = func_020eae54;
-    v1->mUnk_02 = 0;
-    v1->mUnk_1c = 0;
-    v1->mUnk_20 = 0;
-    return v1;
+    work = func_020038a8(heap, 0x24);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 0xf;
+    work->mUnk_10 = UpdateDogHotelModeWork;
+    work->mUnk_14 = NopDogHotelModeWork;
+    work->mUnk_02 = 0;
+    work->mBackPressed = 0;
+    work->mSelectDone = 0;
+    return work;
 }
 
-s32 func_020eacb8(s32 a0) {
-    s32 v1;
-    s32 v2;
-    struct Unk0207d42cB **v3;
-    s32 v4;
-    struct Unk02002e48 b0;
+s32 RunKennel(s32 withIntro) {
+    s32 result;
+    s32 running;
+    struct Unk0207d42cB **heap;
+    s32 exitCode;
+    struct Unk02002e48 task;
 
-    v1 = 0;
-    v2 = 1;
-    v3 = func_02002e48(func_02002e50());
-    if (a0 != 0) {
-        CreateFieldSetup(v3);
+    result = 0;
+    running = 1;
+    heap = func_02002e48(func_02002e50());
+    if (withIntro != 0) {
+        CreateFieldSetup(heap);
     }
-    if (a0 != 0) {
+    if (withIntro != 0) {
         SetupKennelIntroField();
-        func_02002fc0(&b0, RunField);
-        func_02002e60(&b0, 0);
+        func_02002fc0(&task, RunField);
+        func_02002e60(&task, NULL);
     }
     do {
         SetupKennelField();
-        func_02002fc0(&b0, RunField);
-        v4 = func_02002e60(&b0, 0);
-        if (v4 == 0x17) {
+        func_02002fc0(&task, RunField);
+        exitCode = func_02002e60(&task, NULL);
+        if (exitCode == 0x17) {
             SetupKennelHomeField();
-            func_02002fc0(&b0, RunField);
-            func_02002e60(&b0, 0);
+            func_02002fc0(&task, RunField);
+            func_02002e60(&task, NULL);
         } else {
-            v2 = 0;
-            if (v4 != 1) {
-                v1 = 1;
+            running = 0;
+            if (exitCode != 1) {
+                result = 1;
             }
         }
-    } while (v2 != 0);
-    if (a0 != 0) {
+    } while (running != 0);
+    if (withIntro != 0) {
         ClearFieldSetupPointer();
     }
-    return v1;
+    return result;
 }
 
-u16 *func_020eac04(s32 a0, s32 a1) {
-    u16 *v1;
-    struct DogObject *v2;
+u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
+    u16 *text;
+    struct DogObject *dog;
 
-    v1 = data_021445f0;
-    switch (a0) {
+    text = gEmptyTrickText;
+    switch (tag) {
         case 0x30002:
-            v1 = func_0202816c(func_01ffdb08(data_02159e94->mUnk_112))->mUnk_78;
+            text = func_0202816c(func_01ffdb08(data_02159e94->mUnk_112))->mUnk_78;
             break;
         case 0x30005:
-            v2 = func_01ffdb08(data_02159e94->mUnk_112);
-            if (v2 != 0) {
-                v1 = func_020cabcc(func_020280f0(v2), a1);
+            dog = func_01ffdb08(data_02159e94->mUnk_112);
+            if (dog != NULL) {
+                text = func_020cabcc(func_020280f0(dog), variant);
             }
             break;
         case 0x3000d:
-            v1 = GetKeyboardText();
+            text = GetKeyboardText();
             break;
     }
-    return v1;
+    return text;
 }
 
-s16 *func_020eabdc(s32 a0, s32 a1) {
-    struct Unk0203b934_108 *v1;
-    s16 *v2;
+s16 *SetLearnedTrick(s32 dogIndex, s32 trickIndex) {
+    struct Unk0203b934_108 *control;
+    s16 *learned;
 
-    v1 = data_02159e94;
-    v2 = &v1->mUnk_10e;
-    v1->mUnk_10e = a0;
-    v2[1] = a1;
-    return v2;
+    control = data_02159e94;
+    learned = &control->mUnk_10e;
+    control->mUnk_10e = dogIndex;
+    learned[1] = trickIndex;
+    return learned;
 }
 
-void func_020eaac4(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateTrickLearnedFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(a0) == 0) {
+            if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
             if (data_02159e7c->mUnk_00 == 0x11) {
-                OpenMessageWindow(2, 0xc53, 0, func_020eac04, 0);
+                OpenMessageWindow(2, 0xc53, NULL, GetTrickMessageInsert, NULL);
                 return;
             }
-            OpenMessageWindow(2, 0xc1d, 0, func_020eac04, 0);
+            OpenMessageWindow(2, 0xc1d, NULL, GetTrickMessageInsert, NULL);
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            RequestFieldState(a0, 0x16);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(control, 0x16);
+            StartFieldLeave(control, 0);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -302,47 +303,47 @@ void func_020eaac4(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020ea99c(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    u16 *v2;
-    s32 v3;
+void UpdateTrickNameEntryFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    u16 *text;
+    s32 unusable;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
             if (GetKeyboardResult() != KEYBOARD_RESULT_CONFIRMED) {
                 return;
             }
-            v2 = GetKeyboardText();
-            v3 = 0;
-            if (*v2 == 0) {
-                v3 = 1;
-            } else if (func_020cab80(v2) != 0) {
-                v3 = 2;
+            text = GetKeyboardText();
+            unusable = 0;
+            if (*text == 0) {
+                unusable = 1;
+            } else if (func_020cab80(text) != 0) {
+                unusable = 2;
             }
-            switch (v3) {
+            switch (unusable) {
                 case 1:
                 case 2:
                     break;
                 default:
                     return;
                 case 0:
-                    RequestFieldState(a0, 0x18);
-                    StartFieldLeave(a0, 0);
+                    RequestFieldState(control, 0x18);
+                    StartFieldLeave(control, 0);
                     return;
             }
-            RequestFieldState(a0, 0x17);
-            StartFieldLeave(a0, 0);
-            OpenMessageWindow(2, 0xc1e, 0, 0, 0);
+            RequestFieldState(control, 0x17);
+            StartFieldLeave(control, 0);
+            OpenMessageWindow(2, 0xc1e, NULL, NULL, NULL);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -351,27 +352,27 @@ void func_020ea99c(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020ea908(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateTrickNameRetryFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            RequestFieldState(a0, 0x16);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(control, 0x16);
+            StartFieldLeave(control, 0);
             ResetKeyboardInput();
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -380,50 +381,50 @@ void func_020ea908(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020ea6dc(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    struct MessageWindow *v2;
-    s32 v3;
-    void *v4;
-    struct Unk020cf098 *v5;
-    struct Unk020208f4K *v6;
-    struct Unk0214d750B *v7;
-    s32 v8;
-    u16 v9;
-    u16 v10;
+void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
+    s32 step;
+    struct MessageWindow *window;
+    s32 choice;
+    void *dog;
+    struct Unk020cf098 *dogData;
+    struct Unk020208f4K *trick;
+    struct Unk0214d750B *saveData;
+    s32 dogIndex;
+    u16 slot;
+    u16 i;
 
-    v1 = a0->mUnk_2a;
-    switch (v1) {
+    step = control->mUnk_2a;
+    switch (step) {
         default:
             return;
         case 0:
-            v2 = gMessageWindow;
-            if (v2->mIsClosed == 0) {
+            window = gMessageWindow;
+            if (window->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mChoice;
-            switch (v3) {
+            choice = window->mChoice;
+            switch (choice) {
                 default:
                     return;
                 case 0:
                     if (data_02159e7c->mUnk_00 != 0x11) {
-                        a0->mUnk_2a = 1;
-                        OpenMessageWindow(0, 0x4b0, 0, func_020eac04, 0);
+                        control->mUnk_2a = 1;
+                        OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, 0);
                     } else {
-                        RequestFieldState(a0, 0x19);
-                        StartFieldLeave(a0, 0);
+                        RequestFieldState(control, 0x19);
+                        StartFieldLeave(control, 0);
                     }
-                    v4 = func_01ffdb08(a0->mUnk_112);
-                    v5 = func_0202816c(v4);
-                    v6 = &v5->mUnk_90[*&a0->mUnk_114];
-                    SetTrickName(v6, GetKeyboardText());
-                    v7 = data_0214d750;
-                    AddTrickLesson(v5, &v7->mUnk_1c, &v7->mUnk_2c);
-                    func_02028174(v4);
+                    dog = func_01ffdb08(control->mUnk_112);
+                    dogData = func_0202816c(dog);
+                    trick = &dogData->mUnk_90[*&control->mUnk_114];
+                    SetTrickName(trick, GetKeyboardText());
+                    saveData = data_0214d750;
+                    AddTrickLesson(dogData, &saveData->mUnk_1c, &saveData->mUnk_2c);
+                    func_02028174(dog);
                     return;
                 case 1:
-                    RequestFieldState(a0, 0x16);
-                    StartFieldLeave(a0, 0);
+                    RequestFieldState(control, 0x16);
+                    StartFieldLeave(control, 0);
                     ResetKeyboardInput();
                     return;
             }
@@ -432,45 +433,45 @@ void func_020ea6dc(struct Unk0203b934_108 *a0) {
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            v8 = a0->mUnk_112;
-            func_02041e98((s8) v8);
-            WriteDogSaveFooters(v8);
+            dogIndex = control->mUnk_112;
+            func_02041e98((s8) dogIndex);
+            WriteDogSaveFooters(dogIndex);
             WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
             QueueSaveEntry(0, 0, 0, 1);
-            v9 = v8;
-            QueueSaveEntry(1, v9, 0, 1);
-            for (v10 = 0; v10 < 0x14; v10++) {
-                QueueSaveEntry(2, v9, v10, 1);
+            slot = dogIndex;
+            QueueSaveEntry(1, slot, 0, 1);
+            for (i = 0; i < 0x14; i++) {
+                QueueSaveEntry(2, slot, i, 1);
             }
             WaitSaveQueue();
             CloseMessageWindow();
-            RequestFieldState(a0, 0x19);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(control, 0x19);
+            StartFieldLeave(control, 0);
             return;
     }
 }
 
-void func_020ea630(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateTrickNameConfirmFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(a0) == 0) {
+            if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            a0->mUnk_2a = 0;
-            OpenMessageWindow(2, 0xc1f, 0, func_020eac04, 0);
+            control->mUnk_2a = 0;
+            OpenMessageWindow(2, 0xc1f, NULL, GetTrickMessageInsert, NULL);
             return;
         case 1:
-            func_020ea6dc(a0);
+            UpdateTrickNameConfirmStep(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -479,39 +480,39 @@ void func_020ea630(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020ea53c(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    void *v2;
+void UpdateTrickNamedFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    void *dog;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
             if (data_02159e7c->mUnk_00 != 0x11) {
-                RequestFieldState(a0, 2);
-                StartFieldLeave(a0, 0);
+                RequestFieldState(control, 2);
+                StartFieldLeave(control, 0);
             } else {
-                RequestFieldState(a0, 0x12);
-                StartFieldLeave(a0, 2);
+                RequestFieldState(control, 0x12);
+                StartFieldLeave(control, 2);
                 func_02021fb4();
             }
-            v2 = func_01ffdb08(a0->mUnk_112);
-            if (v2 != 0) {
-                func_0202911c(v2, 0x58, 1);
+            dog = func_01ffdb08(control->mUnk_112);
+            if (dog != NULL) {
+                func_0202911c(dog, 0x58, 1);
             }
-            a0->mUnk_112 = -1;
-            a0->mUnk_114 = -1;
+            control->mUnk_112 = -1;
+            control->mUnk_114 = -1;
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:

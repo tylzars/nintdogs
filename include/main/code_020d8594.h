@@ -7,7 +7,7 @@ struct Unk020d8674;
 struct GroupNode;
 struct Unk0207d42cB;
 struct Unk020d9938C;
-struct Unk02159eb0B;
+struct NetPartnerData;
 struct Unk02159e78B;
 
 extern s32 gFieldModelDrop;
@@ -31,7 +31,7 @@ s32 GetLastActivityDogSlot(void);
 void SetupDogHotelField(void);
 void SetupKennelHomeField(void);
 void SetupKennelField(void);
-void SetupNetPlayField(s32 dog, struct Unk02159eb0B *received);
+void SetupNetPlayField(s32 dog, struct NetPartnerData *received);
 void SetupWalkMeetField(s32 dog);
 void SetupWalkField(s32 dog);
 

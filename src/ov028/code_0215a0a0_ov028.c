@@ -276,7 +276,7 @@ void InitJoyTest(void) {
     recvData = func_020038a8(heap, JOY_TEST_DATA_SIZE);
     gJoyTestRecvData = recvData;
     InitJoyTestTransfer(heap, recvData, JOY_TEST_DATA_SIZE);
-    func_020e5830(*(&gJoyTestSendData), 0);
+    BuildJoyTestNetData(*(&gJoyTestSendData), 0);
     func_02005e08(&displayParams);
     displayParams.mUnk_02 = 1;
     displayParams.mUnk_06 = 1;

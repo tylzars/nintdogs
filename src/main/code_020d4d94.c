@@ -59,7 +59,7 @@ void RunGame(void) {
     InitGame();
     func_02002fc0(&task, RunBootScreen);
     if (func_02002e60(&task, &bootOutput) == 1) {
-        func_02002fc0(&task, func_020eacb8);
+        func_02002fc0(&task, RunKennel);
         func_02002e60(&task, (void *) 1);
     }
     while (TRUE) {

@@ -29,212 +29,215 @@
 #include "code_02099660.h"
 #include "code_02099c68.h"
 
-void func_020e70f8(struct DogShowModeWork *a0, s32 a1) {
-    s16 v4;
-    s16 v12;
-    s32 v11;
-    s16 v10;
-    s16 v9;
-    s16 v8;
-    s16 *v7;
-    s32 v5;
-    s16 v3;
-    struct DsJudge *v2;
-    s32 v1;
+void ScoreDogShowHoldRound(struct DogShowModeWork *work, s32 frames) {
+    s16 judge;
+    s16 thirdHoldLeft;
+    s32 thirdMissCount;
+    s16 secondHoldLeft;
+    s16 overtime;
+    s16 holdLeft;
+    s16 *points;
+    s32 zero;
+    s16 allowance;
+    struct DsJudge *judgePoints;
+    s32 scaledFrames;
 
-    v1 = a1 << 2;
-    v2 = a0->mJudges;
-    v3 = v1 / 5;
-    v5 = 0;
-    for (v4 = 0; v4 < 3; v4++) {
-        v7 = &v2->mRoundPoints[a0->mRoundIndex];
-        switch (v4) {
+    scaledFrames = frames << 2;
+    judgePoints = work->mJudges;
+    allowance = scaledFrames / 5;
+    zero = 0;
+    for (judge = 0; judge < 3; judge++) {
+        points = &judgePoints->mRoundPoints[work->mRoundIndex];
+        switch (judge) {
             case 0:
-                *v7 -= a0->mMissCount * 0xa;
-                if (a0->mMatchCount == 0) {
-                    *v7 -= 0xc8;
+                *points -= work->mMissCount * 0xa;
+                if (work->mMatchCount == 0) {
+                    *points -= 0xc8;
                 } else {
-                    v8 = a0->mHoldFrameCount - a0->mHoldFrames;
-                    if (v8 < 0) {
-                        v8 = 0;
+                    holdLeft = work->mHoldFrameCount - work->mHoldFrames;
+                    if (holdLeft < 0) {
+                        holdLeft = 0;
                     }
-                    *v7 -= v8 / 0x3c * 0x14;
+                    *points -= holdLeft / 0x3c * 0x14;
                 }
                 break;
             case 1:
-                v9 = a1 - a0->mTimer - v3;
-                if (v9 < 0) {
-                    v9 = 0;
+                overtime = frames - work->mTimer - allowance;
+                if (overtime < 0) {
+                    overtime = 0;
                 }
-                *v7 -= v9 / 0x3c * 0xa;
-                if (a0->mMatchCount == 0) {
-                    *v7 -= 0xc8;
+                *points -= overtime / 0x3c * 0xa;
+                if (work->mMatchCount == 0) {
+                    *points -= 0xc8;
                 } else {
-                    v10 = a0->mHoldFrameCount - a0->mHoldFrames;
-                    if (v10 < 0) {
-                        v10 = 0;
+                    secondHoldLeft = work->mHoldFrameCount - work->mHoldFrames;
+                    if (secondHoldLeft < 0) {
+                        secondHoldLeft = 0;
                     }
-                    *v7 -= v10 / 0x3c * 0x14;
+                    *points -= secondHoldLeft / 0x3c * 0x14;
                 }
                 break;
             case 2:
-                v11 = a0->mMissCount;
-                *v7 -= v11 / 2 * 0xa;
-                if (a0->mMatchCount == 0) {
-                    *v7 -= 0xc8;
+                thirdMissCount = work->mMissCount;
+                *points -= thirdMissCount / 2 * 0xa;
+                if (work->mMatchCount == 0) {
+                    *points -= 0xc8;
                 } else {
-                    v12 = a0->mHoldFrameCount - a0->mHoldFrames;
-                    if (v12 < 0) {
-                        v12 = 0;
+                    thirdHoldLeft = work->mHoldFrameCount - work->mHoldFrames;
+                    if (thirdHoldLeft < 0) {
+                        thirdHoldLeft = 0;
                     }
-                    *v7 -= v12 / 0x78 * 0x14;
+                    *points -= thirdHoldLeft / 0x78 * 0x14;
                 }
                 break;
         }
-        v2++;
-        if (*v7 < 0) {
-            *v7 = 0;
+        judgePoints++;
+        if (*points < 0) {
+            *points = 0;
         }
     }
 }
 
-void func_020e6fb0(struct DogShowModeWork *a0) {
-    s16 v2;
-    s16 v3;
-    struct DsFreeTrick *v5;
-    s16 v7;
-    s16 v1;
-    s16 *v4;
-    struct DsJudge *v6;
+// Takes points for what the free round's tricks fall short of the target.
+void ScoreDogShowFreeRound(struct DogShowModeWork *work) {
+    s16 i;
+    s16 missing;
+    struct DsFreeTrick *find;
+    s16 judge;
+    s16 total;
+    s16 *points;
+    struct DsJudge *judgePoints;
 
-    v1 = 0;
-    v5 = a0->mFreeTricks;
-    for (v2 = 0; v2 < 3; v2++) {
-        if (v5->mUnk_00 != 0) {
-            v1 += v5->mValue;
+    total = 0;
+    find = work->mFreeTricks;
+    for (i = 0; i < 3; i++) {
+        if (find->mUnk_00 != 0) {
+            total += find->mValue;
         }
-        v5++;
+        find++;
     }
-    v6 = a0->mJudges;
-    for (v7 = 0; v7 < 3; v7++) {
-        v4 = &v6->mRoundPoints[a0->mRoundIndex];
-        switch (v7) {
+    judgePoints = work->mJudges;
+    for (judge = 0; judge < 3; judge++) {
+        points = &judgePoints->mRoundPoints[work->mRoundIndex];
+        switch (judge) {
             case 0:
             case 1:
-                if (v1 > 0) {
-                    v3 = a0->mValueLimit - v1;
-                    if (v3 < 0) {
-                        v3 = 0;
+                if (total > 0) {
+                    missing = work->mValueLimit - total;
+                    if (missing < 0) {
+                        missing = 0;
                     }
-                    *v4 -= v3 * 0x14;
+                    *points -= missing * 0x14;
                 } else {
-                    *v4 -= 0xc8;
+                    *points -= 0xc8;
                 }
                 break;
             case 2:
-                if (v1 > 0) {
-                    v3 = a0->mValueLimit * 0x78 / 100 - v1;
-                    if (v3 < 0) {
-                        v3 = 0;
+                if (total > 0) {
+                    missing = work->mValueLimit * 0x78 / 100 - total;
+                    if (missing < 0) {
+                        missing = 0;
                     }
-                    *v4 -= v3 * 0x14;
+                    *points -= missing * 0x14;
                 } else {
-                    *v4 -= 0xc8;
+                    *points -= 0xc8;
                 }
                 break;
         }
-        if (*v4 < 0) {
-            *v4 = 0;
+        if (*points < 0) {
+            *points = 0;
         }
-        v6++;
+        judgePoints++;
     }
 }
 
-void func_020e6d60(struct DogShowModeWork *a0) {
-    const struct RoundInfo *v1;
-    void *v2;
-    s32 v3;
-    s32 v4;
-    struct Unk02023674B *v5;
-    s32 v6;
-    struct Unk02023674B *v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
+// Watches the dog's tricks and scores the round when its time or goal is reached.
+void UpdateDogShowRound(struct DogShowModeWork *work) {
+    const struct RoundInfo *round;
+    void *dog;
+    s32 action;
+    s32 sub;
+    struct Unk02023674B *trick;
+    s32 textVariant;
+    struct Unk02023674B *lastTrick;
+    s32 roundType;
+    s32 goalRoundType;
+    s32 finished;
+    s32 endRoundType;
 
-    v1 = &data_02131624[a0->mRoundIndex];
-    v2 = func_01ffdb08(data_02159e7c->mUnk_0e);
-    v3 = func_02022d68(v2);
-    v4 = func_02022d18(v2);
-    v5 = func_0203b8e8(v3, v4);
-    if ((v3 != a0->mUnk_24 || v4 != a0->mUnk_26) && (u32) func_02027478(v2) > 1) {
-        a0->mHoldFrames = 0;
-        if (v3 != 0) {
-            v6 = func_02022cc8(v2);
-            func_020e74d8(a0, v1->mKind, v3, v4, (s16) v6 * 0x3c + (u32) func_0202816c(v2)->mUnk_90 + 0x12);
+    round = &gDogShowRounds[work->mRoundIndex];
+    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    action = func_02022d68(dog);
+    sub = func_02022d18(dog);
+    trick = func_0203b8e8(action, sub);
+    if ((action != work->mUnk_24 || sub != work->mUnk_26) && (u32) func_02027478(dog) > 1) {
+        work->mHoldFrames = 0;
+        if (action != 0) {
+            textVariant = func_02022cc8(dog);
+            AddDogShowTrick(work, round->mKind, action, sub,
+                            (s16) textVariant * 0x3c + (u32) func_0202816c(dog)->mUnk_90 + 0x12);
         } else {
-            v7 = func_0203b8e8(a0->mUnk_24, a0->mUnk_26 & 0xff);
-            v8 = v1->mKind;
-            switch (v8) {
+            lastTrick = func_0203b8e8(work->mUnk_24, work->mUnk_26 & 0xff);
+            roundType = round->mKind;
+            switch (roundType) {
                 case 0:
                     ClearDsRequests();
                     break;
                 case 1:
-                    if (v7->mUnk_00 == a0->mHoldTrick) {
+                    if (lastTrick->mUnk_00 == work->mHoldTrick) {
                         func_0210867c();
                     }
                     break;
             }
         }
-        a0->mUnk_24 = v3;
-        a0->mUnk_26 = v4;
-    } else if (v5->mUnk_00 != a0->mHoldTrick) {
-        a0->mHoldFrames = 0;
+        work->mUnk_24 = action;
+        work->mUnk_26 = sub;
+    } else if (trick->mUnk_00 != work->mHoldTrick) {
+        work->mHoldFrames = 0;
     } else {
-        a0->mHoldFrames = func_02027478(v2);
+        work->mHoldFrames = func_02027478(dog);
     }
-    v9 = v1->mKind;
-    v10 = 0;
-    switch (v9) {
+    goalRoundType = round->mKind;
+    finished = 0;
+    switch (goalRoundType) {
         case 0:
-            if (a0->mMatchCount >= a0->mListCount) {
-                v10 = 1;
+            if (work->mMatchCount >= work->mListCount) {
+                finished = 1;
             }
             break;
         case 1:
-            if (a0->mHoldFrames >= a0->mHoldFrameCount) {
-                v10 = 1;
+            if (work->mHoldFrames >= work->mHoldFrameCount) {
+                finished = 1;
             }
             break;
         case 2:
             break;
     }
-    a0->mTimer--;
-    if (a0->mTimer > 0 && v10 == 0) {
+    work->mTimer--;
+    if (work->mTimer > 0 && finished == 0) {
         return;
     }
-    if (v10 != 0) {
+    if (finished != 0) {
         RequestDsRoundDone();
     }
-    v11 = v1->mKind;
-    switch (v11) {
+    endRoundType = round->mKind;
+    switch (endRoundType) {
         case 0:
-            func_020e7324(a0, v1->mFrameCount);
+            ScoreDogShowListRound(work, round->mFrameCount);
             break;
         case 1:
-            func_020e70f8(a0, v1->mFrameCount);
+            ScoreDogShowHoldRound(work, round->mFrameCount);
             break;
         case 2:
-            func_020e6fb0(a0);
+            ScoreDogShowFreeRound(work);
             break;
     }
-    a0->mRoundIndex++;
-    if (a0->mRoundIndex >= 5) {
-        a0->mState = 0x806;
-        a0->mStateFrames = 0;
+    work->mRoundIndex++;
+    if (work->mRoundIndex >= 5) {
+        work->mState = 0x806;
+        work->mStateFrames = 0;
     } else {
-        a0->mState = 0x804;
-        a0->mStateFrames = 0;
+        work->mState = 0x804;
+        work->mStateFrames = 0;
     }
 }

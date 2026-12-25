@@ -8,43 +8,43 @@ struct Unk0200562c;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
 struct Unk020dc008;
-struct Unk020e8544;
-struct Unk020e85f4;
+struct WalkMeetModeWork;
+struct NetItemModeWork;
 struct Unk020e85f4C;
-struct Unk02159eb0B;
+struct NetPartnerData;
 
-struct Unk020e8544 {
+struct WalkMeetModeWork {
     /* 0 */ u8 pad_00[0x4];
-    /* 4 */ u16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
+    /* 4 */ u16 mState;
+    /* 6 */ u16 mStateFrames;
     /* 8 */ u8 pad_08[0x4];
-    /* c */ s32 mUnk_0c;
+    /* c */ s32 mDone;
 };
 
-struct Unk020e85f4 {
+struct NetItemModeWork {
     /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 04 */ u16 mState;
+    /* 06 */ u16 mStateFrames;
     /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
+    /* 0c */ s32 mDone;
     /* 10 */ u8 pad_10[0xc];
-    /* 1c */ struct Unk020e85f4C *mUnk_1c;
+    /* 1c */ struct Unk020e85f4C *mArgs;
 };
 
 struct Unk020e85f4C {
     /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk020e85f4B mUnk_08;
+    /* 8 */ struct Unk020e85f4B mItem;
 };
 
-struct Unk02159eb0B {
-    /* 0000 */ u8 mUnk_00[0x85c];
-    /* 085c */ u8 mUnk_85c[20][0x13c];
-    /* 210c */ u8 mUnk_210c[20][0x40];
-    /* 260c */ struct Unk020e85f4B mUnk_260c;
+struct NetPartnerData {
+    /* 0000 */ u8 mDog[0x85c];
+    /* 085c */ u8 mTrickVoices[20][0x13c];
+    /* 210c */ u8 mTrickPatterns[20][0x40];
+    /* 260c */ struct Unk020e85f4B mItem;
 };
 
 extern const u8 data_02131644[8];
-extern u16 data_021445e0[];
-extern struct Unk02159eb0B *data_02159eb0;
+extern u16 gEmptyInsertText[];
+extern struct NetPartnerData *gNetPartnerData;
 
-void func_020e7f0c(void);
+void InitSaveScreen(void);

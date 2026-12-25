@@ -170,8 +170,8 @@ struct Unk02159e74B *CreateFieldWork(void *heap, void *args) {
     } else {
         work->mUnk_18 = func_020038a8(heap, 0x74f8);
         work->mUnk_1c = func_020038a8(heap, 0x74f8);
-        func_020e565c(work->mUnk_18, data_02159e7c->mUnk_0e, args + 8);
-        func_020e58c4(work->mUnk_1c);
+        BuildNetData(work->mUnk_18, data_02159e7c->mUnk_0e, args + 8);
+        ResetNetData(work->mUnk_1c);
     }
     work->mUnk_20 = 0;
     for (index = 0; index < 3; index++) {
@@ -445,9 +445,9 @@ void *CreateFieldView3d(void *heap) {
         case 9:
             func_ov004_0216ca44(heap);
             func_ov004_0216c85c(heap);
-            func_ov004_0216c814(data_02159ea8->mUnk_02);
+            func_ov004_0216c814(gWalkRun->mUnk_02);
             func_ov004_0216c7e8(-1);
-            if (data_02159ea8->mUnk_00 != 0) {
+            if (gWalkRun->mUnk_00 != 0) {
                 func_ov004_0216c78c();
             } else {
                 func_ov004_0216c680();
@@ -456,7 +456,7 @@ void *CreateFieldView3d(void *heap) {
         case 0xc:
             func_ov004_0216ca44(heap);
             func_ov004_0216c85c(heap);
-            func_ov004_0216c814(data_02159ea8->mUnk_02);
+            func_ov004_0216c814(gWalkRun->mUnk_02);
             dogSlot = data_02159e7c->mUnk_20;
             for (slotIndex = 0; slotIndex < 3; slotIndex++) {
                 slotFlags = dogSlot->mUnk_00;
@@ -946,10 +946,10 @@ s32 LoadField(void *args) {
     viewKind = data_02159e7c->mUnk_00;
     if (viewKind == 9 || viewKind == 0xc) {
         func_ov004_02161a8c(heap);
-        if (data_02159ea8->mUnk_04 != 0) {
+        if (gWalkRun->mUnk_04 != 0) {
             func_ov004_0215a61c();
         }
-        if (data_02159ea8->mUnk_00 == 0 && data_02159e7c->mUnk_00 != 0xc) {
+        if (gWalkRun->mUnk_00 == 0 && data_02159e7c->mUnk_00 != 0xc) {
             func_ov004_0215a174();
         }
     }

@@ -51,29 +51,30 @@
 #include "ov005/code_021627bc.h"
 #include "ov005/code_02164b18.h"
 
-struct Unk02159ea8B *data_02159ea8;
+struct Unk02159ea8B *gWalkRun;
 
-void func_020e5b50(struct Unk0203b934_108 *a0) {
-    s32 v1;
+#define NET_PLAY_WORK_RUNNING 0xe00
+void UpdateWalkReturnFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            a0->mUnk_2e = 2;
-            a0->mUnk_30 = 0;
-            a0->mUnk_100 = 2;
+            control->mUnk_2e = 2;
+            control->mUnk_30 = 0;
+            control->mUnk_100 = 2;
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -82,419 +83,421 @@ void func_020e5b50(struct Unk0203b934_108 *a0) {
     }
 }
 
-s32 func_020e5984(struct DogSelectArgs *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    void *v4;
-    struct Unk02159ea8B *v5;
-    void *v6;
-    u32 v8;
-    u8 b4[32];
+// Runs one walk: field after field until the walk ends.
+s32 RunWalk(struct DogSelectArgs *args) {
+    s32 dogIndex;
+    s32 returnValue;
+    s32 running;
+    void *heap;
+    struct Unk02159ea8B *walkRun;
+    void *task;
+    u32 exitCode;
+    u8 taskWork[32];
 
-    v1 = a0->mDogIndex;
-    v2 = 0;
-    v3 = 1;
-    v4 = func_02002e48(func_02002e50());
-    v5 = func_020038a8(v4, 0x2324);
-    v5->mUnk_00 = v3;
-    v5->mUnk_02 = v1;
-    v5->mUnk_04 = 0;
-    data_02159ea8 = v5;
-    CreateWalkData(v4);
+    dogIndex = args->mDogIndex;
+    returnValue = 0;
+    running = 1;
+    heap = func_02002e48(func_02002e50());
+    walkRun = func_020038a8(heap, 0x2324);
+    walkRun->mUnk_00 = running;
+    walkRun->mUnk_02 = dogIndex;
+    walkRun->mUnk_04 = 0;
+    gWalkRun = walkRun;
+    CreateWalkData(heap);
     ResetNpcMessages();
-    v6 = b4;
+    task = taskWork;
     do {
         ResetWalkData();
-        SetupWalkField(a0->mDogIndex);
-        func_02002fc0(v6, RunField);
-        v8 = func_02002e60(v6, 0);
-        data_02159ea8->mUnk_00 = 0;
-        data_02159ea8->mUnk_04 = 0;
-        switch (v8) {
+        SetupWalkField(args->mDogIndex);
+        func_02002fc0(task, RunField);
+        exitCode = func_02002e60(task, NULL);
+        gWalkRun->mUnk_00 = 0;
+        gWalkRun->mUnk_04 = 0;
+        switch (exitCode) {
             case 1:
-                v3 = 0;
+                running = 0;
                 break;
             case 9:
-                v3 = 0;
-                v2 = 1;
+                running = 0;
+                returnValue = 1;
                 break;
             case 6:
-                SetupWalkAgilityField(0, a0->mDogIndex, a0->mClass);
-                func_02002fc0(v6, RunField);
-                func_02002e60(v6, 0);
+                SetupWalkAgilityField(NULL, args->mDogIndex, args->mClass);
+                func_02002fc0(task, RunField);
+                func_02002e60(task, NULL);
                 break;
             case 0xe:
-                SetupWalkParkField(a0->mDogIndex);
-                func_02002fc0(v6, RunField);
-                func_02002e60(v6, 0);
+                SetupWalkParkField(args->mDogIndex);
+                func_02002fc0(task, RunField);
+                func_02002e60(task, NULL);
                 break;
             case 0x15:
-                SetupWalkMeetField(a0->mDogIndex);
-                func_02002fc0(v6, RunField);
-                func_02002e60(v6, 0);
-                data_02159ea8->mUnk_04 = (s16) ((void *) 1);
+                SetupWalkMeetField(args->mDogIndex);
+                func_02002fc0(task, RunField);
+                func_02002e60(task, NULL);
+                gWalkRun->mUnk_04 = (s16) ((void *) 1);
                 break;
             case 0x12:
                 RunOverlayEntry(0x15, (void *) 1);
                 break;
         }
-    } while (v3 != 0);
+    } while (running != 0);
     ClearWalkDataPointer();
-    data_02159ea8 = 0;
-    return v2;
+    gWalkRun = NULL;
+    return returnValue;
 }
 
-static inline void func_020e58c4_inline(struct Unk020e565c *a0) {
+static inline void ResetNetData_inline(struct Unk020e565c *data) {
     volatile u16 b0;
     volatile u16 b2;
     volatile u16 b4;
     volatile u16 b6;
 
     b0 = 0;
-    MIi_CpuClear16(b0, a0, 0x74f8);
-    a0->mUnk_00 = 0;
-    a0->mUnk_02 = 0;
-    ResetDogRecord(&a0->mUnk_04.mUnk_00);
+    MIi_CpuClear16(b0, data, 0x74f8);
+    data->mUnk_00 = 0;
+    data->mUnk_02 = 0;
+    ResetDogRecord(&data->mUnk_04.mUnk_00);
     b2 = 0;
-    MIi_CpuClear16(b2, &a0->mUnk_860, 0x18b0);
+    MIi_CpuClear16(b2, &data->mUnk_860, 0x18b0);
     b4 = 0;
-    MIi_CpuClear16(b4, &a0->mUnk_2110, 0x500);
-    a0->mUnk_2610.mUnk_00 = -1;
-    a0->mUnk_2610.mUnk_02 = -1;
+    MIi_CpuClear16(b4, &data->mUnk_2110, 0x500);
+    data->mUnk_2610.mUnk_00 = -1;
+    data->mUnk_2610.mUnk_02 = -1;
     b6 = 0;
-    MIi_CpuClear16(b6, &a0->mUnk_2614, 0xa4);
-    a0->mUnk_74f0 = -1;
+    MIi_CpuClear16(b6, &data->mUnk_2614, 0xa4);
+    data->mUnk_74f0 = -1;
 }
 
-void func_020e58c4(struct Unk020e565c *a0) {
-    func_020e58c4_inline(a0);
+void ResetNetData(struct Unk020e565c *data) {
+    ResetNetData_inline(data);
 }
 
-void func_020e5830(struct Unk020e565c *a0, s32 a1) {
-    struct Unk020cf098 *v1;
-    struct Unk020e85f4B b0;
-    s32 *v2;
-    s32 *v3;
+void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
+    struct Unk020cf098 *dogData;
+    struct Unk020e85f4B item;
+    s32 *dogTestWords;
+    s32 *profileTestWords;
 
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x5a;
-    func_020e565c(a0, a1, &b0);
-    v1 = &a0->mUnk_04;
-    v2 = &v1->mUnk_640.mUnk_00;
-    v2[0] = 0xbeef;
-    v2[1] = 0xbeef;
-    v1->mUnk_64c = 0x13a;
-    if (v1->mUnk_64c > 0xea5f) {
-        v1->mUnk_64c = 0xea5f;
+    item.mUnk_00 = 0;
+    item.mUnk_02 = 0x5a;
+    BuildNetData(data, dogIndex, &item);
+    dogData = &data->mUnk_04;
+    dogTestWords = &dogData->mUnk_640.mUnk_00;
+    dogTestWords[0] = 0xbeef;
+    dogTestWords[1] = 0xbeef;
+    dogData->mUnk_64c = 0x13a;
+    if (dogData->mUnk_64c > 0xea5f) {
+        dogData->mUnk_64c = 0xea5f;
     }
-    v3 = &a0->mUnk_2614.mUnk_00.mUnk_00.mUnk_00;
-    v3[0] = 0xbeef;
-    v3[1] = 0xbeef;
-    a0->mUnk_74f0 = 2;
+    profileTestWords = &data->mUnk_2614.mUnk_00.mUnk_00.mUnk_00;
+    profileTestWords[0] = 0xbeef;
+    profileTestWords[1] = 0xbeef;
+    data->mUnk_74f0 = 2;
 }
 
-static inline void func_020e565c_inline(struct Unk020e565c *a0, struct Unk020e85f4B *a1) {
-    if (a1) {
-        a0->mUnk_2610 = *a1;
+static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct Unk020e85f4B *item) {
+    if (item) {
+        data->mUnk_2610 = *item;
         return;
     }
-    a0->mUnk_2610.mUnk_00 = -1;
-    a0->mUnk_2610.mUnk_02 = -1;
+    data->mUnk_2610.mUnk_00 = -1;
+    data->mUnk_2610.mUnk_02 = -1;
 }
 
-void func_020e565c(struct Unk020e565c *a0, s32 a1, struct Unk020e85f4B *a2) {
-    s16 v1;
-    struct Unk020e565cC *v2;
-    struct Unk020e565cD *v3;
-    s16 v5;
-    struct FriendDog *v6;
+// Fills the block sent to the partner: dog, tricks, item, profile, friend dogs, voice and MAC address.
+void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct Unk020e85f4B *item) {
+    s16 trick;
+    struct Unk020e565cC *voice;
+    struct Unk020e565cD *pattern;
+    s16 friendIndex;
+    struct FriendDog *friendDog;
 
-    func_020e58c4_inline(a0);
-    CopyDog(&a0->mUnk_04, a1);
-    v1 = 0;
-    v2 = &a0->mUnk_860;
-    v3 = &a0->mUnk_2110;
+    ResetNetData_inline(data);
+    CopyDog(&data->mUnk_04, dogIndex);
+    trick = 0;
+    voice = &data->mUnk_860;
+    pattern = &data->mUnk_2110;
     do {
-        GetDogTrickVoice(v2, a1, v1);
-        GetDogTrickPattern(v3, a1, v1);
-        v1++;
-        v2++;
-        v3++;
-    } while (v1 < 0x14);
-    func_020e565c_inline(a0, a2);
-    CopyOwnerProfile(&a0->mUnk_2614.mUnk_00);
-    v6 = a0->mUnk_2614.mUnk_68;
-    for (v5 = 0; v5 < 3; v5++) {
-        func_020cdee8(v6, GetDog(v5));
-        v6++;
+        GetDogTrickVoice(voice, dogIndex, trick);
+        GetDogTrickPattern(pattern, dogIndex, trick);
+        trick++;
+        voice++;
+        pattern++;
+    } while (trick < 0x14);
+    SetNetDataItem_inline(data, item);
+    CopyOwnerProfile(&data->mUnk_2614.mUnk_00);
+    friendDog = data->mUnk_2614.mUnk_68;
+    for (friendIndex = 0; friendIndex < 3; friendIndex++) {
+        func_020cdee8(friendDog, GetDog(friendIndex));
+        friendDog++;
     }
-    MIi_CpuCopy16(data_02154228, &a0->mUnk_26b8, 0x4e38);
-    a0->mUnk_74f0 = 2;
-    OS_GetMacAddress(a0->mUnk_74f2);
+    MIi_CpuCopy16(data_02154228, &data->mUnk_26b8, 0x4e38);
+    data->mUnk_74f0 = 2;
+    OS_GetMacAddress(data->mUnk_74f2);
 }
 
-struct Unk020cf098 *func_020e5654(struct Unk020e565c *a0) {
-    return &a0->mUnk_04;
+struct Unk020cf098 *GetNetDataDog(struct Unk020e565c *data) {
+    return &data->mUnk_04;
 }
 
-struct Unk020e85f4B *func_020e5644(struct Unk020e565c *a0) {
-    return &a0->mUnk_2610;
+struct Unk020e85f4B *GetNetDataItem(struct Unk020e565c *data) {
+    return &data->mUnk_2610;
 }
 
-struct FriendProfile *func_020e5634(struct Unk020e565c *a0) {
-    return &a0->mUnk_2614;
+struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data) {
+    return &data->mUnk_2614;
 }
 
-u8 *func_020e5624(struct Unk020e565c *a0) {
-    return a0->mUnk_74f2;
+u8 *GetNetDataMacAddress(struct Unk020e565c *data) {
+    return data->mUnk_74f2;
 }
 
-void func_020e55fc(struct Unk02154228 *a0, struct Unk020e565c *a1) {
-    MIi_CpuCopy16(&a1->mUnk_26b8, a0, 0x4e38);
+void CopyNetDataVoice(struct Unk02154228 *voice, struct Unk020e565c *data) {
+    MIi_CpuCopy16(&data->mUnk_26b8, voice, 0x4e38);
 }
 
-void func_020e559c(struct Unk02159eb0B *a0) {
+void ResetNetPartnerData(struct NetPartnerData *partner) {
     u8 b0[2];
     u8 b2[6];
 
-    ResetDogRecord((u16 *) a0->mUnk_00);
+    ResetDogRecord((u16 *) partner->mDog);
     *(u16 *) b0 = 0;
-    MIi_CpuClear16(*(u16 *) b0, a0->mUnk_85c, 0x18b0);
+    MIi_CpuClear16(*(u16 *) b0, partner->mTrickVoices, 0x18b0);
     *(u16 *) b2 = 0;
-    MIi_CpuClear16(*(u16 *) b2, a0->mUnk_210c, 0x500);
+    MIi_CpuClear16(*(u16 *) b2, partner->mTrickPatterns, 0x500);
 }
 
-void func_020e5598(void) {}
+void NopNetPlayModeWork(void) {}
 
-void func_020e5544(struct Unk020e5544 *a0) {
-    s32 v1;
+void UpdateNetPlayModeWork(struct NetPlayModeWork *work) {
+    s32 state;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    state = work->mState;
+    switch (state) {
         default:
             return;
         case 0:
-            a0->mUnk_04 = 0xe00;
-            a0->mUnk_06 = 0;
+            work->mState = NET_PLAY_WORK_RUNNING;
+            work->mStateFrames = 0;
             return;
-        case 0xe00:
+        case NET_PLAY_WORK_RUNNING:
             if (data_02159e94->mUnk_100 == 2) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
+                work->mState = 1;
+                work->mDone = 1;
             }
             return;
     }
 }
 
-struct Unk020dc008 *func_020e5504(struct Unk0207d42cB **a0) {
-    struct Unk020dc008 *v1;
+struct Unk020dc008 *CreateNetPlayModeWork(struct Unk0207d42cB **heap) {
+    struct Unk020dc008 *work;
 
-    v1 = func_020038a8(a0, 0x20);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 0xb;
-    v1->mUnk_14 = func_020e5598;
-    v1->mUnk_10 = func_020e5544;
-    return v1;
+    work = func_020038a8(heap, 0x20);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 0xb;
+    work->mUnk_14 = NopNetPlayModeWork;
+    work->mUnk_10 = UpdateNetPlayModeWork;
+    return work;
 }
 
-u16 *func_020e54bc(s32 a0, s32 a1) {
-    u16 *v1;
+u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1) {
+    u16 *text;
 
-    v1 = 0;
-    if (a0 == 0x30002) {
-        v1 = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
+    text = NULL;
+    if (tag == 0x30002) {
+        text = func_0202816c(func_01ffdb08(data_02159e7c->mUnk_0e))->mUnk_78;
     }
-    return v1;
+    return text;
 }
 
-void func_020e5300(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    struct Unk0203b934_108 *v5;
+void UpdateBathFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    s32 step;
+    s32 modeChoice;
+    s32 itemId;
+    struct Unk0203b934_108 *fieldControl;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         default:
         case 2:
             return;
         case 0:
-            if (TryFinishFieldEnter(a0) != 0) {
-                a0->mUnk_2a = 0;
+            if (TryFinishFieldEnter(control) != 0) {
+                control->mUnk_2a = 0;
             }
             return;
         case 1:
-            v2 = a0->mUnk_2a;
-            switch (v2) {
+            step = control->mUnk_2a;
+            switch (step) {
                 default:
                     return;
                 case 0:
                     if (gConsole->mKeepPressDone == 1) {
-                        a0->mUnk_2e = 2;
-                        a0->mUnk_30 = 0;
-                        a0->mUnk_100 = 7;
+                        control->mUnk_2e = 2;
+                        control->mUnk_30 = 0;
+                        control->mUnk_100 = 7;
                         return;
                     }
                     if (func_ov005_0216294c() != 0) {
-                        a0->mUnk_2a = 1;
-                        a0->mUnk_30 = 0;
-                        OpenMessageWindow(2, 0xdba, 0, func_020e54bc, 1);
-                        v5 = data_02159e94;
-                        v5->mUnk_20 &= ~1;
+                        control->mUnk_2a = 1;
+                        control->mUnk_30 = 0;
+                        OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
+                        fieldControl = data_02159e94;
+                        fieldControl->mUnk_20 &= ~1;
                         return;
                     }
-                    v3 = GetShowerModeChoice();
-                    v4 = -1;
-                    if (v3 != 1) {
-                        if (v3 == 2) {
-                            v4 = 0x6e;
+                    modeChoice = GetShowerModeChoice();
+                    itemId = -1;
+                    if (modeChoice != 1) {
+                        if (modeChoice == 2) {
+                            itemId = 0x6e;
                         }
                     } else {
-                        v4 = 0x6f;
+                        itemId = 0x6f;
                     }
-                    if (v4 == -1) {
+                    if (itemId == -1) {
                         return;
                     }
-                    if (a0->mUnk_7c == v4) {
+                    if (control->mUnk_7c == itemId) {
                         return;
                     }
-                    ResetFieldItem(a0);
-                    a0->mUnk_7c = v4;
-                    RequestFieldItemLoad(a0);
+                    ResetFieldItem(control);
+                    control->mUnk_7c = itemId;
+                    RequestFieldItemLoad(control);
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
-                    a0->mUnk_100 = 7;
+                    control->mUnk_2e = 2;
+                    control->mUnk_30 = 0;
+                    control->mUnk_100 = 7;
                     return;
             }
             break;
     }
 }
 
-void func_020e5188(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    struct ItemManager *v3;
-    struct ItemObject *v4;
-    struct Unk0203b934_108 *v5;
+void UpdateBrushingFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    s32 step;
+    struct ItemManager *itemManager;
+    struct ItemObject *brush;
+    struct Unk0203b934_108 *fieldControl;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         default:
         case 2:
             return;
         case 0:
-            if (TryFinishFieldEnter(a0) != 0) {
-                a0->mUnk_2a = 0;
+            if (TryFinishFieldEnter(control) != 0) {
+                control->mUnk_2a = 0;
             }
             return;
         case 1:
-            v2 = a0->mUnk_2a;
-            switch (v2) {
+            step = control->mUnk_2a;
+            switch (step) {
                 default:
                     return;
                 case 0:
-                    v3 = gItemManager;
-                    v4 = v3->mItemCount <= 0 ? 0 : v3->mItems[0];
+                    itemManager = gItemManager;
+                    brush = itemManager->mItemCount <= 0 ? NULL : itemManager->mItems[0];
                     if (gConsole->mKeepPressDone == 1) {
-                        a0->mUnk_2e = 2;
-                        a0->mUnk_30 = 0;
-                        a0->mUnk_100 = 7;
+                        control->mUnk_2e = 2;
+                        control->mUnk_30 = 0;
+                        control->mUnk_100 = 7;
                         return;
                     }
-                    if (func_ov005_021652cc(v4) == 0) {
+                    if (func_ov005_021652cc(brush) == 0) {
                         return;
                     }
-                    a0->mUnk_2a = 1;
-                    a0->mUnk_30 = 0;
-                    OpenMessageWindow(2, 0xdba, 0, func_020e54bc, 1);
-                    v5 = data_02159e94;
-                    v5->mUnk_20 &= ~1;
+                    control->mUnk_2a = 1;
+                    control->mUnk_30 = 0;
+                    OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, 1);
+                    fieldControl = data_02159e94;
+                    fieldControl->mUnk_20 &= ~1;
                     return;
                 case 1:
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
-                    a0->mUnk_100 = 7;
+                    control->mUnk_2e = 2;
+                    control->mUnk_30 = 0;
+                    control->mUnk_100 = 7;
                     return;
             }
             break;
     }
 }
 
-void func_020e5184(void) {}
+void NopWalkModeWork(void) {}
 
-static inline void func_020e4f5c_inline(s16 a0, s16 a1, s32 a2) {
-    data_02159e80->mNpcRecordIndices[a0] = a1;
-    data_02159e80->mUnk_08[a0] = a2;
+static inline void SetWalkNpcRecord_inline(s16 slot, s16 record, s32 value) {
+    data_02159e80->mNpcRecordIndices[slot] = record;
+    data_02159e80->mUnk_08[slot] = value;
 }
 
-static inline void func_020e4f5c_inline2(struct Unk020cd6bc *a0) {
-    func_020cd624(a0, &data_0214d750->mUnk_1c, &data_0214d750->mUnk_2c);
+static inline void WriteDogWalkTime_inline(struct Unk020cd6bc *stamp) {
+    func_020cd624(stamp, &data_0214d750->mUnk_1c, &data_0214d750->mUnk_2c);
 }
 
-void func_020e4f5c(struct Unk020e4f08 *a0) {
-    s32 v1;
-    s32 v2;
-    void *v3;
-    s16 v5;
-    s8 b0;
-    u8 b1[3];
-    s32 b4;
-    s32 b8;
+void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
+    s32 exitCode;
+    s32 meetValue;
+    void *dog;
+    s16 index;
+    s8 record;
+    u8 records[3];
+    s32 value;
+    s32 recordValue;
 
-    v1 = data_02159e94->mUnk_100;
-    switch (v1) {
+    exitCode = data_02159e94->mUnk_100;
+    switch (exitCode) {
         case 7:
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 1;
+            work->mState = 1;
+            work->mDone = 1;
+            work->mNextActivity = 1;
             return;
         case 2:
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 9;
-            v3 = func_01ffdb08(data_02159e7c->mUnk_0e);
-            func_020e4f5c_inline2(&func_0202816c(v3)->mUnk_834);
-            func_02028174(v3);
+            work->mState = 1;
+            work->mDone = 1;
+            work->mNextActivity = 9;
+            dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+            WriteDogWalkTime_inline(&func_0202816c(dog)->mUnk_834);
+            func_02028174(dog);
             return;
         case 0xb:
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0xe;
-            for (v5 = 0; v5 < 2; v5++) {
-                func_ov004_0215a948(v5, &b0, &b4);
-                func_020e4f5c_inline(v5, b0, b4);
+            work->mState = 1;
+            work->mDone = 1;
+            work->mNextActivity = 0xe;
+            for (index = 0; index < 2; index++) {
+                func_ov004_0215a948(index, &record, &value);
+                SetWalkNpcRecord_inline(index, record, value);
             }
             SetWalkRoadId(-1);
             return;
         case 4:
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 6;
+            work->mState = 1;
+            work->mDone = 1;
+            work->mNextActivity = 6;
             return;
         case 0xf:
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x12;
+            work->mState = 1;
+            work->mDone = 1;
+            work->mNextActivity = 0x12;
             return;
         case 0x12:
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
-            a0->mUnk_18 = 0x15;
-            func_ov004_0215aaa4(b1, &b8);
+            work->mState = 1;
+            work->mDone = 1;
+            work->mNextActivity = 0x15;
+            func_ov004_0215aaa4(records, &recordValue);
             SetWalkRoadId(func_ov004_0215a93c());
-            v2 = b8;
-            data_02159e80->mNpcRecordIndices[0] = b1[0];
-            data_02159e80->mUnk_08[0] = v2;
+            meetValue = recordValue;
+            data_02159e80->mNpcRecordIndices[0] = records[0];
+            data_02159e80->mUnk_08[0] = meetValue;
             data_02159e80->mNpcRecordIndices[1] = -1;
             data_02159e80->mUnk_0c = 1;
             return;

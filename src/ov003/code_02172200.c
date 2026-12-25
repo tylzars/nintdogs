@@ -111,7 +111,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
     }
     if (v1 != 0) {
         if (v2 == 0 && func_0202df7c(a0) != 0) {
-            func_020eae58(1);
+            SetTutorialDogAction(1);
         }
     }
     return v1;
@@ -139,7 +139,7 @@ s32 func_ov003_021728e4(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s16 a4, s1
         }
     }
     if (v2 != 0 && func_0202df7c(a0) != 0) {
-        func_020eae58(2);
+        SetTutorialDogAction(2);
     }
     return v2;
 }

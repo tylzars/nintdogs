@@ -44,106 +44,113 @@
 #include "main/code_020d6808.h"
 
 #pragma explicit_zero_data on
-u16 data_021445d8[2] = L"";
+u16 gEmptyNetConnectText[2] = L"";
 #pragma explicit_zero_data reset
 
-void func_020e4f08(struct Unk020e4f08 *a0) {
-    s32 v1;
+#define NET_CONNECT_WORK_SEARCH 0x900
+#define NET_CONNECT_WORK_RECEIVED 0x901
+#define NET_CONNECT_WORK_GO_HOME 0x902
+#define NET_CONNECT_WORK_SAVING 0x903
+#define NET_CONNECT_WORK_FINISH 0x904
+#define BATH_OR_BRUSHING_WORK_RUNNING 0xb00
+#define WALK_WORK_RUNNING 0xc00
+void UpdateWalkModeWork(struct WalkModeWork *work) {
+    s32 state;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    state = work->mState;
+    switch (state) {
         default:
             return;
         case 0:
-            a0->mUnk_04 = 0xc00;
-            a0->mUnk_06 = 0;
+            work->mState = WALK_WORK_RUNNING;
+            work->mStateFrames = 0;
             return;
-        case 0xc00:
-            func_020e4f5c(a0);
+        case WALK_WORK_RUNNING:
+            UpdateWalkModeWorkRunning(work);
             return;
     }
 }
 
-struct Unk020dc008 *func_020e4ec8(struct Unk0207d42cB **a0) {
-    struct Unk020dc008 *v1;
+struct Unk020dc008 *CreateWalkModeWork(struct Unk0207d42cB **heap) {
+    struct Unk020dc008 *work;
 
-    v1 = func_020038a8(a0, 0x20);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 0xa;
-    v1->mUnk_14 = func_020e5184;
-    v1->mUnk_10 = func_020e4f08;
-    return v1;
+    work = func_020038a8(heap, 0x20);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 0xa;
+    work->mUnk_14 = NopWalkModeWork;
+    work->mUnk_10 = UpdateWalkModeWork;
+    return work;
 }
 
-void func_020e4ec4(void) {}
+void NopBathOrBrushingModeWork(void) {}
 
-void func_020e4e08(struct Unk020e4db4 *a0) {
-    struct DogObject *v1;
-    s32 v2;
+void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
+    struct DogObject *dog;
+    s32 stat7;
 
-    if (a0->mUnk_20 < 0) {
-        a0->mUnk_20 = func_02027f68(func_01ffdb08(data_02159e7c->mUnk_0e), 7);
+    if (work->mStartStat7 < 0) {
+        work->mStartStat7 = func_02027f68(func_01ffdb08(data_02159e7c->mUnk_0e), 7);
     }
     if (data_02159e94->mUnk_100 != 7) {
         return;
     }
-    v1 = func_01ffdb08(data_02159e7c->mUnk_0e);
-    if (a0->mUnk_1c) {
-        v2 = func_02027f68(v1, 7);
-        if ((s16) (v2 - a0->mUnk_20) > 0) {
-            a0->mUnk_1c->mUnk_04 = v2;
+    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    if (work->mArgs) {
+        stat7 = func_02027f68(dog, 7);
+        if ((s16) (stat7 - work->mStartStat7) > 0) {
+            work->mArgs->mRaisedStat7 = stat7;
         } else {
-            a0->mUnk_1c->mUnk_04 = 0;
+            work->mArgs->mRaisedStat7 = 0;
         }
     }
-    a0->mUnk_04 = 1;
-    a0->mUnk_0c = 1;
-    a0->mUnk_18 = 9;
+    work->mState = 1;
+    work->mDone = 1;
+    work->mNextActivity = 9;
 }
 
-void func_020e4db4(struct Unk020e4db4 *a0) {
-    s32 v1;
+void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work) {
+    s32 state;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    state = work->mState;
+    switch (state) {
         default:
             return;
         case 0:
-            a0->mUnk_04 = 0xb00;
-            a0->mUnk_06 = 0;
+            work->mState = BATH_OR_BRUSHING_WORK_RUNNING;
+            work->mStateFrames = 0;
             return;
-        case 0xb00:
-            func_020e4e08(a0);
+        case BATH_OR_BRUSHING_WORK_RUNNING:
+            UpdateBathOrBrushingWorkRunning(work);
             return;
     }
 }
 
-struct Unk020e4db4 *func_020e4d5c(struct Unk0207d42cB **a0, void *a1) {
-    struct Unk020e4db4 *v1;
+struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(struct Unk0207d42cB **heap, void *args) {
+    struct BathOrBrushingModeWork *work;
 
-    v1 = func_020038a8(a0, 0x24);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 9;
-    v1->mUnk_14 = func_020e4ec4;
-    v1->mUnk_10 = func_020e4db4;
-    v1->mUnk_1c = a1;
-    v1->mUnk_20 = -1;
-    return v1;
+    work = func_020038a8(heap, 0x24);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 9;
+    work->mUnk_14 = NopBathOrBrushingModeWork;
+    work->mUnk_10 = UpdateBathOrBrushingModeWork;
+    work->mArgs = args;
+    work->mStartStat7 = -1;
+    return work;
 }
 
-void func_020e4d04(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateNetConnectFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 1:
         case 2:
@@ -153,159 +160,161 @@ void func_020e4d04(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e4d00(void) {}
+void NopNetConnectModeWork(void) {}
 
-u16 *func_020e4c84(s32 a0, s32 a1) {
-    u16 *v1;
-    void *v2;
+u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
+    u16 *text;
+    void *dog;
 
-    v1 = data_021445d8;
-    v2 = func_01ffdb08(data_02159e7c->mUnk_0e);
-    switch (a0) {
+    text = gEmptyNetConnectText;
+    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    switch (tag) {
         case 0x30002:
-            v1 = func_0202816c(v2)->mUnk_78;
+            text = func_0202816c(dog)->mUnk_78;
             break;
         case 0x30005:
-            if (v2 != 0) {
-                v1 = func_020cabcc(func_020280f0(v2), a1);
+            if (dog != NULL) {
+                text = func_020cabcc(func_020280f0(dog), variant);
             }
             break;
     }
-    return v1;
+    return text;
 }
 
-void func_020e4a84(struct Unk020e4538 *a0) {
-    struct Unk020e477c *v7;
-    u8 *v9;
-    s32 v11;
-    struct Unk020c8d14 *v8;
-    struct Unk02154228 *v6;
-    s32 v4;
-    struct Unk020cf098 *v1;
-    struct Unk020e565c *v5;
-    struct Unk020e85f4B *v2;
-    u16 v10;
-    void *v3;
+// Learns a trick from the partner's dog and takes in the item, friend record and voice.
+void ApplyNetPartnerData(struct Unk020e4538 *work) {
+    struct Unk020e477c *args;
+    u8 *address;
+    s32 senderKind;
+    struct Unk020c8d14 *profile;
+    struct Unk02154228 *voice;
+    s32 trickIndex;
+    struct Unk020cf098 *dogData;
+    struct Unk020e565c *data;
+    struct Unk020e85f4B *item;
+    u16 dogKind;
+    void *dog;
 
-    v1 = func_020e5654(data_02159e74->mUnk_1c);
-    v2 = func_020e5644(data_02159e74->mUnk_1c);
-    v3 = func_01ffdb08(data_02159e7c->mUnk_0e);
-    v4 = LearnTrickFromDog(func_0202816c(v3), v1);
-    if (v4 >= 0) {
-        func_02028174(v3);
+    dogData = GetNetDataDog(data_02159e74->mUnk_1c);
+    item = GetNetDataItem(data_02159e74->mUnk_1c);
+    dog = func_01ffdb08(data_02159e7c->mUnk_0e);
+    trickIndex = LearnTrickFromDog(func_0202816c(dog), dogData);
+    if (trickIndex >= 0) {
+        func_02028174(dog);
     }
-    KeepOnlyTrick(v1, v4);
-    func_020e8bfc(v1, v2);
-    if (v2->mUnk_00 != -1) {
-        AddItem(v2, 1);
+    KeepOnlyTrick(dogData, trickIndex);
+    StoreNetPartnerData(dogData, item);
+    if (item->mUnk_00 != -1) {
+        AddItem(item, 1);
     }
-    func_020cd9f0(func_020e5634(data_02159e74->mUnk_1c));
-    v5 = data_02159e74->mUnk_1c;
-    if (v5->mUnk_26b8.mUnk_4e30 != 0) {
-        v6 = data_02154224;
-        SetLastProfileId(&func_020e5634(v5)->mUnk_00.mUnk_00);
-        func_020e55fc(v6, v5);
+    func_020cd9f0(GetNetDataOwnerProfile(data_02159e74->mUnk_1c));
+    data = data_02159e74->mUnk_1c;
+    if (data->mUnk_26b8.mUnk_4e30 != 0) {
+        voice = data_02154224;
+        SetLastProfileId(&GetNetDataOwnerProfile(data)->mUnk_00.mUnk_00);
+        CopyNetDataVoice(voice, data);
         func_02088f90();
     }
-    v7 = a0->mUnk_1c;
-    if (v7) {
-        v7->mUnk_04 = v5->mUnk_26b8.mUnk_4e30;
+    args = work->mUnk_1c;
+    if (args) {
+        args->mUnk_04 = data->mUnk_26b8.mUnk_4e30;
     }
-    v8 = &func_020e5634(data_02159e74->mUnk_1c)->mUnk_00.mUnk_00;
-    v9 = func_020e5624(data_02159e74->mUnk_1c);
-    if (func_020ce510(v8, v9) != 0) {
-        v10 = func_020e5654(data_02159e74->mUnk_1c)->mUnk_00;
-        v11 = data_02159e74->mUnk_1c->mUnk_74f0;
-        if (GetItemCount(4, (s16) v10) <= 0) {
-            func_020ce3dc(v8, v9, v10, 1);
-        } else if (v11 != 2 && v10 != 0x12) {
-            func_020ce250(v8, v9, v11, 1);
+    profile = &GetNetDataOwnerProfile(data_02159e74->mUnk_1c)->mUnk_00.mUnk_00;
+    address = GetNetDataMacAddress(data_02159e74->mUnk_1c);
+    if (func_020ce510(profile, address) != 0) {
+        dogKind = GetNetDataDog(data_02159e74->mUnk_1c)->mUnk_00;
+        senderKind = data_02159e74->mUnk_1c->mUnk_74f0;
+        if (GetItemCount(4, (s16) dogKind) <= 0) {
+            func_020ce3dc(profile, address, dogKind, 1);
+        } else if (senderKind != 2 && dogKind != 0x12) {
+            func_020ce250(profile, address, senderKind, 1);
         }
     }
-    a0->mUnk_04 = 0x901;
-    a0->mUnk_06 = 0;
-    OpenMessageWindow(9, 0x27dc, 0, func_020e4c84, 0);
+    work->mUnk_04 = NET_CONNECT_WORK_RECEIVED;
+    work->mUnk_06 = 0;
+    OpenMessageWindow(9, 0x27dc, NULL, GetNetConnectMessageInsert, NULL);
 }
 
-void func_020e477c(struct Unk020e4538 *a0) {
-    s32 v1;
-    struct MessageWindow *v2;
-    s32 v3;
-    struct Unk020e477c *v4;
-    s16 *v5;
-    struct BlockExchange *v6;
-    struct MessageWindow *v7;
+// Asks to search, exchanges the data blocks with the partner and waits for the result.
+void UpdateNetConnectSearch(struct Unk020e4538 *work) {
+    s32 step;
+    struct MessageWindow *window;
+    s32 choice;
+    struct Unk020e477c *args;
+    s16 *itemIds;
+    struct BlockExchange *exchange;
+    struct MessageWindow *messageWindow;
 
-    v1 = a0->mUnk_20;
-    switch (v1) {
+    step = work->mUnk_20;
+    switch (step) {
         case 0:
-            a0->mUnk_06++;
+            work->mUnk_06++;
             if (func_020c1964() == 0) {
                 return;
             }
-            if (a0->mUnk_06 < 0x14) {
+            if (work->mUnk_06 < 0x14) {
                 return;
             }
-            a0->mUnk_06 = 0;
-            a0->mUnk_20 = 1;
-            OpenMessageWindow(9, 0x27d8, 0, func_020e4c84, 0);
+            work->mUnk_06 = 0;
+            work->mUnk_20 = 1;
+            OpenMessageWindow(9, 0x27d8, NULL, GetNetConnectMessageInsert, NULL);
             return;
         case 1:
-            v2 = gMessageWindow;
-            if (v2->mIsClosed == 0) {
+            window = gMessageWindow;
+            if (window->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mChoice;
-            switch (v3) {
+            choice = window->mChoice;
+            switch (choice) {
                 default:
                     return;
                 case 0:
-                    a0->mUnk_20 = 4;
-                    OpenMessageWindow(9, 0x27da, 0, func_020e4c84, 0);
+                    work->mUnk_20 = 4;
+                    OpenMessageWindow(9, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
                     StartBlockExchange(data_02159e74->mUnk_18, 0x74f8);
                     func_0208dae8(1);
                     return;
                 case 1:
-                    a0->mUnk_20 = 2;
-                    OpenMessageWindow(9, 0x27d9, 0, func_020e4c84, 0);
+                    work->mUnk_20 = 2;
+                    OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                     return;
             }
             break;
         case 2:
             if (func_020bf6c4() != 0) {
-                a0->mUnk_20 = 3;
+                work->mUnk_20 = 3;
             }
             return;
         case 3:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x904;
-            a0->mUnk_06 = 0;
-            a0->mUnk_18 = 9;
-            v4 = a0->mUnk_1c;
-            v5 = &v4->mUnk_08;
-            if (v4->mUnk_08 == -1) {
+            work->mUnk_04 = NET_CONNECT_WORK_FINISH;
+            work->mUnk_06 = 0;
+            work->mUnk_18 = 9;
+            args = work->mUnk_1c;
+            itemIds = &args->mUnk_08;
+            if (args->mUnk_08 == -1) {
                 return;
             }
-            AddItem(v5, 1);
+            AddItem(itemIds, 1);
             return;
         case 4:
-            v6 = gBlockExchange;
-            if (v6->mCompleted != 0) {
-                a0->mUnk_20 = 5;
+            exchange = gBlockExchange;
+            if (exchange->mCompleted != 0) {
+                work->mUnk_20 = 5;
                 return;
             }
-            if (v6->mState == BLOCK_EXCHANGE_STATE_CANCELED) {
-                a0->mUnk_20 = 2;
-                OpenMessageWindow(9, 0x27d9, 0, func_020e4c84, 0);
+            if (exchange->mState == BLOCK_EXCHANGE_STATE_CANCELED) {
+                work->mUnk_20 = 2;
+                OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                 return;
             }
-            v7 = gMessageWindow;
-            if (v7->mIsClosed == 0) {
+            messageWindow = gMessageWindow;
+            if (messageWindow->mIsClosed == 0) {
                 return;
             }
-            if (v7->mChoice < 0) {
+            if (messageWindow->mChoice < 0) {
                 return;
             }
             RequestBlockExchangeCancel();
@@ -315,46 +324,46 @@ void func_020e477c(struct Unk020e4538 *a0) {
                 return;
             }
             if (data_02159e74->mUnk_1c->mUnk_74f0 != 0x7d0) {
-                func_020e4a84(a0);
+                ApplyNetPartnerData(work);
                 return;
             }
-            a0->mUnk_04 = 0x902;
-            a0->mUnk_06 = 0;
-            OpenMessageWindow(9, 0x27d9, 0, func_020e4c84, 0);
+            work->mUnk_04 = NET_CONNECT_WORK_GO_HOME;
+            work->mUnk_06 = 0;
+            OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
             return;
         default:
             return;
     }
 }
 
-void func_020e4538(struct Unk020e4538 *a0) {
-    s32 v1;
+void UpdateNetConnectModeWork(struct Unk020e4538 *work) {
+    s32 state;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    state = work->mUnk_04;
+    switch (state) {
         case 0:
-            a0->mUnk_04 = 0x900;
-            a0->mUnk_06 = 0;
+            work->mUnk_04 = NET_CONNECT_WORK_SEARCH;
+            work->mUnk_06 = 0;
             return;
-        case 0x900:
-            func_020e477c(a0);
+        case NET_CONNECT_WORK_SEARCH:
+            UpdateNetConnectSearch(work);
             return;
-        case 0x901:
+        case NET_CONNECT_WORK_RECEIVED:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x903;
-            OpenMessageWindow(0, 0x4b0, 0, func_020e4c84, 0);
+            work->mUnk_04 = NET_CONNECT_WORK_SAVING;
+            OpenMessageWindow(0, 0x4b0, NULL, GetNetConnectMessageInsert, NULL);
             return;
-        case 0x902:
+        case NET_CONNECT_WORK_GO_HOME:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x904;
-            a0->mUnk_06 = 0;
-            a0->mUnk_18 = 9;
+            work->mUnk_04 = NET_CONNECT_WORK_FINISH;
+            work->mUnk_06 = 0;
+            work->mUnk_18 = 9;
             return;
-        case 0x903:
+        case NET_CONNECT_WORK_SAVING:
             if (gMessageWindow->mState != 2) {
                 return;
             }
@@ -366,18 +375,18 @@ void func_020e4538(struct Unk020e4538 *a0) {
             QueueSaveEntry(1, (u16) data_02159e7c->mUnk_0e, 0, 1);
             QueueSaveEntry(6, 0, 0, 1);
             WaitSaveQueue();
-            a0->mUnk_04 = 0x904;
-            a0->mUnk_06 = 0;
-            a0->mUnk_18 = 0xc;
+            work->mUnk_04 = NET_CONNECT_WORK_FINISH;
+            work->mUnk_06 = 0;
+            work->mUnk_18 = 0xc;
             CloseMessageWindow();
             return;
-        case 0x904:
-            a0->mUnk_06++;
-            if (IsMultiBootParentInactive() == 0 && a0->mUnk_06 < 0xb4) {
+        case NET_CONNECT_WORK_FINISH:
+            work->mUnk_06++;
+            if (IsMultiBootParentInactive() == 0 && work->mUnk_06 < 0xb4) {
                 return;
             }
-            a0->mUnk_04 = 1;
-            a0->mUnk_0c = 1;
+            work->mUnk_04 = 1;
+            work->mUnk_0c = 1;
             if (gSystemFlags.mUnk_02 == 0) {
                 return;
             }
@@ -388,73 +397,73 @@ void func_020e4538(struct Unk020e4538 *a0) {
     }
 }
 
-struct Unk020dc008 *func_020e44d8(struct Unk0207d42cB **a0, void *a1) {
-    struct Unk020dc008 *v1;
+struct Unk020dc008 *CreateNetConnectModeWork(struct Unk0207d42cB **heap, void *args) {
+    struct Unk020dc008 *work;
 
-    v1 = func_020038a8(a0, 0x24);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 8;
-    v1->mUnk_14 = func_020e4d00;
-    v1->mUnk_10 = func_020e4538;
-    v1->mUnk_1c = a1;
-    v1->mUnk_20 = 0;
-    v1->mUnk_04 = 0x900;
-    return v1;
+    work = func_020038a8(heap, 0x24);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 8;
+    work->mUnk_14 = NopNetConnectModeWork;
+    work->mUnk_10 = UpdateNetConnectModeWork;
+    work->mUnk_1c = args;
+    work->mUnk_20 = 0;
+    work->mUnk_04 = NET_CONNECT_WORK_SEARCH;
+    return work;
 }
 
-void func_020e42f4(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    struct Console *v2;
-    s32 v3;
+void UpdateMapFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    struct Console *console;
+    s32 choice;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
-            if (TryLeaveIdleField(a0) != 0) {
+            if (TryLeaveIdleField(control) != 0) {
                 return;
             }
-            if (a0->mUnk_2a == 1) {
+            if (control->mUnk_2a == 1) {
                 if (gMessageWindow->mIsClosed == 0) {
                     return;
                 }
-                a0->mUnk_2a = 0;
+                control->mUnk_2a = 0;
                 ResetMapSelection();
                 return;
             }
-            if (a0->mUnk_100 != 0) {
+            if (control->mUnk_100 != 0) {
                 return;
             }
-            v2 = gConsole;
-            if (v2->mKeepPressDone == 1) {
-                RequestFieldState(a0, 4);
-                StartFieldLeave(a0, 0);
+            console = gConsole;
+            if (console->mKeepPressDone == 1) {
+                RequestFieldState(control, 4);
+                StartFieldLeave(control, 0);
                 func_020f9a28();
                 return;
             }
-            v3 = v2->mMapChoice;
-            switch (v3) {
+            choice = console->mMapChoice;
+            switch (choice) {
                 case 1:
                     if (IsInteriorOrderPending() == 0) {
-                        a0->mUnk_100 = 0xc;
+                        control->mUnk_100 = 0xc;
                         return;
                     }
-                    OpenMessageWindow(2, 0xc83, 0, 0, 0);
-                    a0->mUnk_2a = 1;
+                    OpenMessageWindow(2, 0xc83, NULL, NULL, NULL);
+                    control->mUnk_2a = 1;
                     return;
                 case 2:
-                    a0->mUnk_100 = 0xd;
+                    control->mUnk_100 = 0xd;
                     return;
                 case 3:
-                    a0->mUnk_100 = 0xe;
+                    control->mUnk_100 = 0xe;
                     return;
                 case 5:
-                    a0->mUnk_100 = 0x10;
+                    control->mUnk_100 = 0x10;
                     return;
                 case 4:
-                    a0->mUnk_100 = 0x11;
+                    control->mUnk_100 = 0x11;
                     return;
                 case 0:
                 default:
@@ -462,10 +471,10 @@ void func_020e42f4(struct Unk0203b934_108 *a0) {
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:

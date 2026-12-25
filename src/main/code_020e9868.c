@@ -47,246 +47,248 @@
 #include "main/data_02130fb0.h"
 
 #pragma explicit_zero_data on
-u16 data_021445e8[2] = L"";
-u16 data_021445e4[2] = L"";
-u16 data_021445ec[2] = L"";
+u16 gEmptyNewItemText[2] = L"";
+u16 gEmptyUnlockText[2] = L"";
+u16 gEmptyItemKindText[2] = L"";
 #pragma explicit_zero_data reset
 
-u16 *func_020ea260(s32 a0, s32 a1) {
-    s32 v1;
-    u16 *v2;
-    void *v3;
-    struct DogObject *v4;
-    s32 v6;
-    struct Unk020e85f4B *v5;
+u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
+    s32 dogIndex;
+    u16 *text;
+    void *dog;
+    struct DogObject *trickDog;
+    s32 kind;
+    struct Unk020e85f4B *item;
 
-    v1 = 0;
-    v2 = data_021445e8;
-    switch ((u32) a0) {
+    dogIndex = 0;
+    text = gEmptyNewItemText;
+    switch ((u32) tag) {
         case 0x30000:
-            v2 = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
+            text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(data_02159e7c->mUnk_1c)))->mUnk_00.mNickName;
             break;
         case 0x30002:
-            if (a1 == 0) {
-                v1 = func_02042a2c();
-            } else if (a1 == 1) {
-                v1 = data_02159e7c->mUnk_1c;
+            if (variant == 0) {
+                dogIndex = func_02042a2c();
+            } else if (variant == 1) {
+                dogIndex = data_02159e7c->mUnk_1c;
             }
-            v3 = func_01ffdb08(v1);
-            if (v3 != 0) {
-                v2 = func_0202816c(v3)->mUnk_78;
+            dog = func_01ffdb08(dogIndex);
+            if (dog != NULL) {
+                text = func_0202816c(dog)->mUnk_78;
             }
             break;
         case 0x30005:
-            if (a1 == 0) {
-                v1 = func_02042a2c();
-            } else if (a1 == 1) {
-                v1 = data_02159e7c->mUnk_1c;
+            if (variant == 0) {
+                dogIndex = func_02042a2c();
+            } else if (variant == 1) {
+                dogIndex = data_02159e7c->mUnk_1c;
             }
-            v4 = func_01ffdb08(v1);
-            if (v4 != 0) {
-                v2 = func_020cabcc(func_020280f0(v4), a1);
+            trickDog = func_01ffdb08(dogIndex);
+            if (trickDog != NULL) {
+                text = func_020cabcc(func_020280f0(trickDog), variant);
             }
             break;
         case 0x30006:
-            v5 = &data_02159e94->mUnk_104;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10, FindItem(v5->mUnk_00, v5->mUnk_02)->mMessageId, 0);
+            item = &data_02159e94->mUnk_104;
+            text = func_020cbbe8(data_02159e30->mUnk_10, FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, NULL);
             break;
         case 0x30014:
-            v5 = &data_02159e94->mUnk_104;
-            v2 = func_020cbbe8(data_02159e30->mUnk_10, FindItem(v5->mUnk_00, v5->mUnk_02)->mMessageId, 1);
+            item = &data_02159e94->mUnk_104;
+            text = func_020cbbe8(data_02159e30->mUnk_10, FindItem(item->mUnk_00, item->mUnk_02)->mMessageId, 1);
             break;
         case 0x30015:
-            v5 = &data_02159e94->mUnk_104;
-            v6 = FindItem(v5->mUnk_00, v5->mUnk_02)->mCategory;
-            switch (v6) {
+            item = &data_02159e94->mUnk_104;
+            kind = FindItem(item->mUnk_00, item->mUnk_02)->mCategory;
+            switch (kind) {
                 case 0:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 1);
+                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 1);
                     break;
                 case 1:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 3);
+                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 3);
                     break;
                 case 2:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 4);
+                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 4);
                     break;
                 case 3:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 0);
+                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 0);
                     break;
                 case 4:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 2);
+                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 2);
                     break;
                 case 5:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 5);
+                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 5);
                     break;
                 case 6:
-                    v2 = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 6);
+                    text = func_020cbbe8(data_02159e30->mUnk_10, 0xfa0, 6);
                     break;
                 default:
-                    v2 = data_021445ec;
+                    text = gEmptyItemKindText;
                     break;
             }
             break;
     }
-    return v2;
+    return text;
 }
 
-u16 *func_020ea1a0(s32 a0, s32 a1) {
-    u16 *v1;
-    struct FriendProfile *v2;
+u16 *GetUnlockMessageInsert(s32 tag, s32 a1) {
+    u16 *text;
+    struct FriendProfile *sender;
 
-    v1 = data_021445e4;
-    switch (a0) {
+    text = gEmptyUnlockText;
+    switch (tag) {
         case 0x30000:
-            v2 = FindFriendByUnlock(data_02159e94->mUnk_140);
-            if (v2) {
-                v1 = v2->mUnk_00.mNickName;
+            sender = FindFriendByUnlock(data_02159e94->mUnk_140);
+            if (sender) {
+                text = sender->mUnk_00.mNickName;
             }
             break;
         case 0x30003:
-            v1 = func_020cac38(data_02159e94->mUnk_13c->mUnk_02);
+            text = func_020cac38(data_02159e94->mUnk_13c->mUnk_02);
             break;
         case 0x30006:
-            v1 = func_020cbbe8(data_02159e30->mUnk_04[0], data_02130fb0[data_02159e94->mUnk_13c->mUnk_02].mUnk_00, 0);
+            text =
+                func_020cbbe8(data_02159e30->mUnk_04[0], data_02130fb0[data_02159e94->mUnk_13c->mUnk_02].mUnk_00, NULL);
             break;
     }
-    return v1;
+    return text;
 }
 
-s32 func_020ea058(void *a0) {
-    s32 v1;
-    s32 v2;
-    void *v3;
-    s32 v4;
+BOOL TryStartNewItem(void *control) {
+    s32 started;
+    s32 triggered;
+    void *dog;
+    s32 stat3;
 
-    v1 = 0;
+    started = 0;
     if (data_02159e7c->mUnk_00 == 0) {
-        v2 = 0;
+        triggered = 0;
         if ((data_02159e94->mUnk_82.mFlags & 1) != 0) {
-            v2 = 1;
+            triggered = 1;
         } else if ((u16) (gKeyState.mDown & 0xcf3) != 0) {
-            v2 = 1;
+            triggered = 1;
         }
     } else {
-        v2 = 1;
+        triggered = 1;
     }
-    if (func_020429fc() != 0 && v2 != 0) {
-        v3 = func_01ffdb08(func_02042a2c());
-        v4 = func_02027f68(v3, 3);
+    if (func_020429fc() != 0 && triggered != 0) {
+        dog = func_01ffdb08(func_02042a2c());
+        stat3 = func_02027f68(dog, 3);
         if (data_02159e7c->mUnk_00 == 0) {
             func_0208e824(0x3d);
         }
-        if (v4 >= 0x2710 && data_02159e7c->mUnk_00 == 0) {
-            SetDogItem(func_0202816c(v3), -1);
-            func_02028174(v3);
+        if (stat3 >= 0x2710 && data_02159e7c->mUnk_00 == 0) {
+            SetDogItem(func_0202816c(dog), -1);
+            func_02028174(dog);
             func_020426ec();
         } else {
-            v1 = 1;
-            RequestFieldState(a0, 0x10);
-            StartFieldLeave(a0, 0);
+            started = 1;
+            RequestFieldState(control, 0x10);
+            StartFieldLeave(control, 0);
             if (data_02159e7c->mUnk_00 != 9) {
-                ReturnFieldItem(a0);
+                ReturnFieldItem(control);
             }
         }
     }
-    return v1;
+    return started;
 }
 
-s32 func_020e9f10(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    struct Unk020ce1d4 *v2;
-    const struct Unk02131554 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
+BOOL TryShowNewUnlock(struct Unk0203b934_108 *control) {
+    s32 found;
+    struct Unk020ce1d4 *unlock;
+    const struct Unk02131554 *unlockItem;
+    s32 kind;
+    s32 itemKind;
+    s32 otherItemKind;
 
-    v1 = 0;
+    found = 0;
     if (data_02159e7c->mUnk_00 == 0) {
-        v2 = func_020ce1f0();
-        if (v2 != 0) {
-            v3 = func_020ce1d4(v2);
-            a0->mUnk_13c = (struct Unk020ea1a0 *) v3;
-            a0->mUnk_140 = v2;
-            v4 = v2->mUnk_0e;
-            switch (v4) {
+        unlock = func_020ce1f0();
+        if (unlock != NULL) {
+            unlockItem = func_020ce1d4(unlock);
+            control->mUnk_13c = (struct Unk020ea1a0 *) unlockItem;
+            control->mUnk_140 = unlock;
+            kind = unlock->mUnk_0e;
+            switch (kind) {
                 case 1:
-                    if (FindFriendByUnlock(data_02159e94->mUnk_140) != 0) {
-                        v5 = v3->mUnk_00;
-                        switch (v5) {
+                    if (FindFriendByUnlock(data_02159e94->mUnk_140) != NULL) {
+                        itemKind = unlockItem->mUnk_00;
+                        switch (itemKind) {
                             case 3:
-                                OpenMessageWindow(2, 0xd23, 0, func_020ea1a0, 0);
+                                OpenMessageWindow(2, 0xd23, 0, GetUnlockMessageInsert, 0);
                                 break;
                             case 4:
-                                OpenMessageWindow(2, 0xd22, 0, func_020ea1a0, 0);
+                                OpenMessageWindow(2, 0xd22, 0, GetUnlockMessageInsert, 0);
                                 break;
                         }
                     }
                     break;
                 case 2:
-                    v6 = v3->mUnk_00;
-                    switch (v6) {
+                    otherItemKind = unlockItem->mUnk_00;
+                    switch (otherItemKind) {
                         case 3:
-                            OpenMessageWindow(2, 0xd2b, 0, func_020ea1a0, 0);
+                            OpenMessageWindow(2, 0xd2b, 0, GetUnlockMessageInsert, 0);
                             break;
                         case 4:
-                            OpenMessageWindow(2, 0xd2a, 0, func_020ea1a0, 0);
+                            OpenMessageWindow(2, 0xd2a, 0, GetUnlockMessageInsert, 0);
                             break;
                     }
                     break;
             }
-            v2->mUnk_0f = -1;
-            v1 = 1;
+            unlock->mUnk_0f = -1;
+            found = 1;
         }
     }
-    return v1;
+    return found;
 }
 
-void func_020e9d88(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
+// Picks the next state from a learned trick, a dog, a Keep button or the home result.
+void RequestHomeNextState(struct Unk0203b934_108 *control) {
+    s32 keepPress;
+    s32 homeResult;
 
-    if (a0->mUnk_10e >= 0) {
-        RequestFieldState(a0, 0x15);
-        StartFieldLeave(a0, 2);
+    if (control->mUnk_10e >= 0) {
+        RequestFieldState(control, 0x15);
+        StartFieldLeave(control, 2);
         func_020f9a28();
         return;
     }
     if (func_020b2a08() != 0) {
-        a0->mUnk_2e = 3;
-        a0->mUnk_30 = 0;
+        control->mUnk_2e = 3;
+        control->mUnk_30 = 0;
         return;
     }
-    v1 = gConsole->mKeepPressDone;
-    if (v1 == 1) {
-        RequestFieldState(a0, 0xa);
-        StartFieldLeave(a0, 0);
+    keepPress = gConsole->mKeepPressDone;
+    if (keepPress == 1) {
+        RequestFieldState(control, 0xa);
+        StartFieldLeave(control, 0);
         return;
     }
-    if (v1 == 4) {
-        RequestFieldState(a0, 5);
-        StartFieldLeave(a0, 0);
+    if (keepPress == 4) {
+        RequestFieldState(control, 5);
+        StartFieldLeave(control, 0);
         return;
     }
-    v2 = GetHomeResult();
-    switch (v2) {
+    homeResult = GetHomeResult();
+    switch (homeResult) {
         case 2:
-            RequestFieldState(a0, 4);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(control, 4);
+            StartFieldLeave(control, 0);
             return;
         case 3:
-            RequestFieldState(a0, 9);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(control, 9);
+            StartFieldLeave(control, 0);
             return;
         case 4:
-            RequestFieldDogInfo(a0, 0);
-            StartFieldLeave(a0, 0);
+            RequestFieldDogInfo(control, 0);
+            StartFieldLeave(control, 0);
             return;
         case 5:
-            RequestFieldDogInfo(a0, 1);
-            StartFieldLeave(a0, 0);
+            RequestFieldDogInfo(control, 1);
+            StartFieldLeave(control, 0);
             return;
         case 6:
-            RequestFieldDogInfo(a0, 2);
-            StartFieldLeave(a0, 0);
+            RequestFieldDogInfo(control, 2);
+            StartFieldLeave(control, 0);
             return;
         case 0:
         case 1:
@@ -295,88 +297,88 @@ void func_020e9d88(struct Unk0203b934_108 *a0) {
     }
 }
 
-static inline s32 func_020e9b70_inline(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
+static inline BOOL UpdateHomeFieldState_inline(struct Unk0203b934_108 *control) {
+    s32 request;
+    s32 handled;
 
-    v1 = a0->mUnk_138;
-    v2 = 0;
-    switch (v1) {
+    request = control->mUnk_138;
+    handled = 0;
+    switch (request) {
         case 1:
-            RequestFieldState(a0, 0x11);
-            StartFieldLeave(a0, 0);
-            v2 = 1;
+            RequestFieldState(control, 0x11);
+            StartFieldLeave(control, 0);
+            handled = 1;
             break;
         case 2:
-            RequestFieldState(a0, 0xa);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(control, 0xa);
+            StartFieldLeave(control, 0);
             func_0202911c(func_01ffdb08(data_02159e7c->mUnk_1c), 0x59, 1);
-            v2 = 1;
+            handled = 1;
             break;
     }
-    if (v2 != 0) {
-        a0->mUnk_138 = 0;
+    if (handled != 0) {
+        control->mUnk_138 = 0;
     }
-    return v2;
+    return handled;
 }
 
-void func_020e9b70(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateHomeFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    s32 handled;
+    s32 requested;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            if (TryFinishFieldEnter(a0) == 0) {
+            if (TryFinishFieldEnter(control) == 0) {
                 return;
             }
-            OpenPendingFieldMessage(a0);
+            OpenPendingFieldMessage(control);
             return;
         case 1:
             if (gMessageWindow->mState != 0) {
                 return;
             }
-            v2 = 0;
+            handled = 0;
             if (func_02024130() == 0) {
-                if (func_020ec38c(a0) != 0) {
-                    v2 = 1;
-                } else if (func_020ea058(a0) != 0) {
-                    v2 = 1;
+                if (func_020ec38c(control) != 0) {
+                    handled = 1;
+                } else if (TryStartNewItem(control) != 0) {
+                    handled = 1;
                 } else {
-                    v3 = func_020e9b70_inline(a0);
-                    if (v3 != 0) {
-                        v2 = 1;
-                    } else if (func_020e9f10(a0) != 0) {
-                        v2 = 1;
+                    requested = UpdateHomeFieldState_inline(control);
+                    if (requested != 0) {
+                        handled = 1;
+                    } else if (TryShowNewUnlock(control) != 0) {
+                        handled = 1;
                     }
                 }
             }
-            if (v2 != 0) {
+            if (handled != 0) {
                 return;
             }
-            if (a0->mUnk_130 == -2) {
-                a0->mUnk_130 = 0x8ca0;
+            if (control->mUnk_130 == -2) {
+                control->mUnk_130 = 0x8ca0;
             }
-            if (a0->mUnk_134 == -2) {
-                a0->mUnk_134 = 0x8ca0;
+            if (control->mUnk_134 == -2) {
+                control->mUnk_134 = 0x8ca0;
             }
-            UpdateFieldMessageTimer(a0);
-            func_020e9d88(a0);
+            UpdateFieldMessageTimer(control);
+            RequestHomeNextState(control);
             return;
         case 3:
-            a0->mUnk_30++;
-            if (a0->mUnk_30 < 0x3c) {
+            control->mUnk_30++;
+            if (control->mUnk_30 < 0x3c) {
                 return;
             }
-            RequestFieldState(a0, 6);
-            StartFieldLeave(a0, 1);
+            RequestFieldState(control, 6);
+            StartFieldLeave(control, 1);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         default:
@@ -384,42 +386,42 @@ void func_020e9b70(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e9a9c(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    struct MessageWindow *v2;
-    s32 v3;
+void UpdateSaveConfirmFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    struct MessageWindow *window;
+    s32 choice;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
-            v2 = gMessageWindow;
-            if (v2->mIsClosed == 0) {
+            window = gMessageWindow;
+            if (window->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mChoice;
-            switch (v3) {
+            choice = window->mChoice;
+            switch (choice) {
                 default:
                     return;
                 case 0:
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
-                    a0->mUnk_100 = 1;
+                    control->mUnk_2e = 2;
+                    control->mUnk_30 = 0;
+                    control->mUnk_100 = 1;
                     return;
                 case 1:
-                    RequestFieldState(a0, 2);
-                    StartFieldLeave(a0, 0);
+                    RequestFieldState(control, 2);
+                    StartFieldLeave(control, 0);
                     ResetHomeButtons();
                     return;
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -428,44 +430,44 @@ void func_020e9a9c(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e99ac(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    struct MessageWindow *v2;
-    s32 v3;
-    s32 v4;
+void UpdateLeaveConfirmFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    struct MessageWindow *window;
+    s32 promptKind;
+    s32 answer;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(control);
             return;
         case 1:
-            v2 = gMessageWindow;
-            if (v2->mIsClosed == 0) {
+            window = gMessageWindow;
+            if (window->mIsClosed == 0) {
                 return;
             }
-            v3 = v2->mUnk_94;
-            v4 = v3 == 3 || v3 == 4 ? v2->mChoice : 0;
-            switch (v4) {
+            promptKind = window->mUnk_94;
+            answer = promptKind == 3 || promptKind == 4 ? window->mChoice : 0;
+            switch (answer) {
                 default:
                     return;
                 case 0:
-                    a0->mUnk_2e = 2;
-                    a0->mUnk_30 = 0;
-                    a0->mUnk_100 = 2;
+                    control->mUnk_2e = 2;
+                    control->mUnk_30 = 0;
+                    control->mUnk_100 = 2;
                     return;
                 case 1:
-                    RequestFieldState(a0, a0->mUnk_80);
-                    StartFieldLeave(a0, 0);
+                    RequestFieldState(control, control->mUnk_80);
+                    StartFieldLeave(control, 0);
                     ConsoleResetKeepButtons();
                     return;
             }
             break;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
         case 2:
         case 3:
@@ -474,62 +476,62 @@ void func_020e99ac(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020e9868(struct Unk0203b934_108 *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    struct Console *v6;
+void UpdateTitleFieldState(struct Unk0203b934_108 *control) {
+    s32 phase;
+    s32 skip;
+    s32 frames;
+    s32 elapsed;
+    s32 ready;
+    struct Console *console;
 
-    v1 = a0->mUnk_2e;
-    v2 = 0;
-    switch (v1) {
+    phase = control->mUnk_2e;
+    skip = 0;
+    switch (phase) {
         default:
             return;
         case 0:
-            TryFinishFieldEnter(a0);
-            a0->mUnk_30 = 0;
+            TryFinishFieldEnter(control);
+            control->mUnk_30 = 0;
             return;
         case 1:
-            v3 = a0->mUnk_30;
-            if (v3 < 0xbb8) {
-                a0->mUnk_30 = v3 + 1;
+            frames = control->mUnk_30;
+            if (frames < 0xbb8) {
+                control->mUnk_30 = frames + 1;
             }
-            v4 = a0->mUnk_30;
-            if (v4 >= 0x78) {
+            elapsed = control->mUnk_30;
+            if (elapsed >= 0x78) {
                 if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
-                    v2 = 1;
+                    skip = 1;
                 } else if ((u16) (gKeyState.mPressed & 0xc0b) != 0) {
-                    v2 = 1;
+                    skip = 1;
                 }
             }
-            if (v4 >= 0xbb8) {
-                v2 = 1;
+            if (elapsed >= 0xbb8) {
+                skip = 1;
             }
-            if (v2 == 0) {
+            if (skip == 0) {
                 return;
             }
-            RequestFieldState(a0, 2);
-            StartFieldLeave(a0, 0);
-            a0->mUnk_30 = 0;
+            RequestFieldState(control, 2);
+            StartFieldLeave(control, 0);
+            control->mUnk_30 = 0;
             func_0208df98(0x78);
             func_0208ff8c(0x40);
             RequestHomeScene();
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(control) == 0) {
                 return;
             }
-            v5 = 0;
-            v6 = gConsole;
-            if (v6->mScene == 3) {
-                v5 = GetHomeSceneWork(v6)->mScrollResetPending;
+            ready = 0;
+            console = gConsole;
+            if (console->mScene == 3) {
+                ready = GetHomeSceneWork(console)->mScrollResetPending;
             }
-            if (v5 == 0) {
+            if (ready == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(control);
             return;
     }
 }

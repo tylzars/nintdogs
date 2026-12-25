@@ -42,9 +42,9 @@ static inline void func_ov003_0216f7f8_inline(struct DogObject *a0, s32 a1) {
         return;
     }
     if (func_0202df7c(a0) != 0) {
-        func_020eae58(3);
+        SetTutorialDogAction(3);
     }
-    func_020eabdc(a0->mDogIndex, a0->mUnk_f6);
+    SetLearnedTrick(a0->mDogIndex, a0->mUnk_f6);
     func_02028fd4(a0, 0x57, 1);
     func_0203e5e8(a0, a1);
 }

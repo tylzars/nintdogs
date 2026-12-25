@@ -40,144 +40,144 @@
 #include "code_02080b4c.h"
 #include "vram_transfer_queue.h"
 
-struct Unk02159eacB *data_02159eac;
+struct SaveScreen *gSaveScreen;
 
-void func_020e7d7c(void) {
-    struct Unk02159eacB *v1;
-    s32 v2;
-    struct Unk02154228 *v3;
-    struct MessageWindow *v4;
-    s32 v5;
+void UpdateSaveScreen(void) {
+    struct SaveScreen *screen;
+    s32 state;
+    struct Unk02154228 *voice;
+    struct MessageWindow *window;
+    s32 choice;
 
-    v1 = data_02159eac;
-    v2 = v1->mUnk_00;
-    switch (v2) {
-        case 0:
-            v3 = func_02088fa4();
+    screen = gSaveScreen;
+    state = screen->mState;
+    switch (state) {
+        case SAVE_SCREEN_WAIT:
+            voice = func_02088fa4();
             if (func_02003a00() == 0) {
                 return;
             }
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            v1->mUnk_00 = 2;
-            v1->mUnk_02 = 0;
-            if (v3 != 0) {
-                func_020ce0a8(v3);
+            screen->mState = SAVE_SCREEN_SAVING;
+            screen->mStateFrames = 0;
+            if (voice != NULL) {
+                func_020ce0a8(voice);
             }
             WriteAllSaveFooters(FALSE);
             QueueAllSaveData(1);
             return;
-        case 2:
-            v1->mUnk_02++;
-            if (AdvanceSaveQueue() != 0) {
-                v1->mUnk_00 = 3;
-                v1->mUnk_02 = 0;
+        case SAVE_SCREEN_SAVING:
+            screen->mStateFrames++;
+            if (AdvanceSaveQueue() != NULL) {
+                screen->mState = SAVE_SCREEN_SAVED;
+                screen->mStateFrames = 0;
             }
             return;
-        case 3:
-            v1->mUnk_02++;
-            v1->mUnk_00 = 4;
-            v1->mUnk_02 = 0;
-            OpenMessageWindow(0, 0x4c5, 0, 0, 0);
+        case SAVE_SCREEN_SAVED:
+            screen->mStateFrames++;
+            screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
+            screen->mStateFrames = 0;
+            OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
             func_0208ff28(0x43, 0x1e);
             return;
-        case 4:
-            v4 = gMessageWindow;
-            if (v4->mIsClosed == 0) {
+        case SAVE_SCREEN_ASK_POWER_OFF:
+            window = gMessageWindow;
+            if (window->mIsClosed == 0) {
                 return;
             }
-            v5 = v4->mChoice;
-            if (v5 != 0) {
-                if (v5 == 1) {
-                    v1->mUnk_04 = 0;
+            choice = window->mChoice;
+            if (choice != 0) {
+                if (choice == 1) {
+                    screen->mPowerOffRequested = 0;
                 }
             } else {
-                v1->mUnk_04 = 1;
+                screen->mPowerOffRequested = 1;
             }
-            v1->mUnk_00 = 5;
-            v1->mUnk_02 = 0;
-            v1->mUnk_08 = 1;
+            screen->mState = SAVE_SCREEN_DONE;
+            screen->mStateFrames = 0;
+            screen->mDone = 1;
             return;
-        case 1:
+        case SAVE_SCREEN_LOAD_ERROR:
         default:
             return;
     }
 }
 
-void func_020e7d70(void) {
+void UploadSaveScreen(void) {
     NNS_GfdDoVramTransfer();
 }
 
-s32 func_020e7b6c(void) {
-    struct Unk02159eacB *v3;
-    s32 v4;
-    struct Unk02154228 *v5;
-    struct MessageWindow *v6;
-    s32 v7;
-    struct Unk02159eacB *v8;
+s32 RunSaveScreen(void) {
+    struct SaveScreen *screen;
+    s32 state;
+    struct Unk02154228 *voice;
+    struct MessageWindow *window;
+    s32 choice;
+    struct SaveScreen *endScreen;
 
-    func_020e7f0c();
+    InitSaveScreen();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        v3 = data_02159eac;
-        v4 = v3->mUnk_00;
-        switch (v4) {
-            case 0:
-                v5 = func_02088fa4();
+        screen = gSaveScreen;
+        state = screen->mState;
+        switch (state) {
+            case SAVE_SCREEN_WAIT:
+                voice = func_02088fa4();
                 if (func_02003a00() != 0 && gMessageWindow->mState == 2) {
-                    v3->mUnk_00 = 2;
-                    v3->mUnk_02 = 0;
-                    if (v5 != 0) {
-                        func_020ce0a8(v5);
+                    screen->mState = SAVE_SCREEN_SAVING;
+                    screen->mStateFrames = 0;
+                    if (voice != NULL) {
+                        func_020ce0a8(voice);
                     }
                     WriteAllSaveFooters(FALSE);
                     QueueAllSaveData(1);
                 }
                 break;
-            case 2:
-                v3->mUnk_02++;
-                if (AdvanceSaveQueue() != 0) {
-                    v3->mUnk_00 = 3;
-                    v3->mUnk_02 = 0;
+            case SAVE_SCREEN_SAVING:
+                screen->mStateFrames++;
+                if (AdvanceSaveQueue() != NULL) {
+                    screen->mState = SAVE_SCREEN_SAVED;
+                    screen->mStateFrames = 0;
                 }
                 break;
-            case 3:
-                v3->mUnk_02++;
-                v3->mUnk_00 = 4;
-                v3->mUnk_02 = 0;
-                OpenMessageWindow(0, 0x4c5, 0, 0, 0);
+            case SAVE_SCREEN_SAVED:
+                screen->mStateFrames++;
+                screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
+                screen->mStateFrames = 0;
+                OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
                 func_0208ff28(0x43, 0x1e);
                 break;
-            case 4:
-                v6 = gMessageWindow;
-                if (v6->mIsClosed != 0) {
-                    v7 = v6->mChoice;
-                    if (v7 != 0) {
-                        if (v7 == 1) {
-                            v3->mUnk_04 = 0;
+            case SAVE_SCREEN_ASK_POWER_OFF:
+                window = gMessageWindow;
+                if (window->mIsClosed != 0) {
+                    choice = window->mChoice;
+                    if (choice != 0) {
+                        if (choice == 1) {
+                            screen->mPowerOffRequested = 0;
                         }
                     } else {
-                        v3->mUnk_04 = 1;
+                        screen->mPowerOffRequested = 1;
                     }
-                    v3->mUnk_00 = 5;
-                    v3->mUnk_02 = 0;
-                    v3->mUnk_08 = 1;
+                    screen->mState = SAVE_SCREEN_DONE;
+                    screen->mStateFrames = 0;
+                    screen->mDone = 1;
                 }
                 break;
         }
         func_02003fa4();
         NNS_GfdDoVramTransfer();
         func_02003eec();
-        v8 = data_02159eac;
-    } while (v8->mUnk_08 == 0);
-    if (v8->mUnk_04 != 0) {
+        endScreen = gSaveScreen;
+    } while (endScreen->mDone == 0);
+    if (endScreen->mPowerOffRequested != 0) {
         func_02003cf0(0x3c);
     } else {
         func_02003c90(0x3c);
     }
-    func_02003aa0(func_020e7d7c, func_020e7d70);
+    func_02003aa0(UpdateSaveScreen, UploadSaveScreen);
     ResetTempSaveBlocksWrapper();
     ResetMessageWindow();
     ReleaseSceneDirArchive();
@@ -185,9 +185,9 @@ s32 func_020e7b6c(void) {
     func_020075a4();
     func_02004270();
     func_02006894();
-    if (data_02159eac->mUnk_04 != 0) {
+    if (gSaveScreen->mPowerOffRequested != 0) {
         PM_ForceToPowerOff();
     }
-    data_02159eac = 0;
+    gSaveScreen = NULL;
     return 0;
 }
