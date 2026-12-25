@@ -14,9 +14,9 @@ typedef struct WMStatus {
     /* 0c */ u32 mMpFlag;
     /* 10 */ u8 mUnk_10[0x2c];
     /* 3c */ u16 mUnk_3c;
-    /* 3e */ u16 mMpRecvBufSize;
+    /* 3e */ u16 mUnk_3e;
     /* 40 */ u8 mUnk_40[6];
-    /* 46 */ u16 mUnk_46;
+    /* 46 */ u16 mMpRecvBufSize;
     /* 48 */ u8 mMpRecvBuf[8];
     /* 50 */ void *mMpSendBuf;
     /* 54 */ u8 mUnk_54[0x1e];

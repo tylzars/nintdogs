@@ -12,22 +12,22 @@ u32 OS_RestoreInterrupts(u32 a);
 u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
     switch (mode) {
         case 0:
-            offset += file->mProp.p.mUnk_04;
+            offset += file->mProp.p.mStartPos;
             break;
         case 1:
             offset += file->mPosition;
             break;
         case 2:
-            offset += file->mProp.p.mUnk_08;
+            offset += file->mProp.p.mEndPos;
             break;
         default:
             return 0;
     }
-    if (offset < file->mProp.p.mUnk_04) {
-        offset = file->mProp.p.mUnk_04;
+    if (offset < file->mProp.p.mStartPos) {
+        offset = file->mProp.p.mStartPos;
     }
-    if (offset > file->mProp.p.mUnk_08) {
-        offset = file->mProp.p.mUnk_08;
+    if (offset > file->mProp.p.mEndPos) {
+        offset = file->mProp.p.mEndPos;
     }
     file->mPosition = offset;
     return 1;

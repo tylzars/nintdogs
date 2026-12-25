@@ -21,7 +21,7 @@ struct Unk020e565c {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
     /* 0004 */ struct DogSaveData mDog;
-    /* 0860 */ struct TrickVoice mTrickVoices;
+    /* 0860 */ struct VoicePattern mTrickVoices;
     /* 099c */ u8 pad_99c[0x1774];
     /* 2110 */ struct TrickPattern mTrickPatterns;
     /* 2150 */ u8 pad_2150[0x4c0];

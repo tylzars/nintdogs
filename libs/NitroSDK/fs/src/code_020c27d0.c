@@ -18,6 +18,7 @@
 #include "sin_cos_table.h"
 #include "main/code_02118a30.h"
 #include "code_020748c0.h"
+#include "main/code_0211194c.h"
 
 s32 gDogShowSweepRadius = 0x96000;
 s32 gDogShowSweepAngleMin = 0x14000;
@@ -263,7 +264,7 @@ BOOL IsDogFacingLeft(struct DogObject *dog) {
 }
 
 void InitItemBoxItem(struct ItemObject *item, s32 *heap, s32 kind) {
-    struct Unk020ad6fcB *work;
+    struct ItemPhysicsWork *work;
 
     InitItem(item, (s16) kind);
     item->mEnterStateCallback = EnterItemBoxState;
@@ -272,7 +273,7 @@ void InitItemBoxItem(struct ItemObject *item, s32 *heap, s32 kind) {
     item->mWork = HeapAlloc(heap, 4);
     if (item->mWork) {
         work = item->mWork;
-        work->mUnk_00 = NULL;
+        work->mPhysicsParams = NULL;
     }
     item->mModelObject.mScale.x = 0x800;
     item->mModelObject.mScale.y = 0x800;

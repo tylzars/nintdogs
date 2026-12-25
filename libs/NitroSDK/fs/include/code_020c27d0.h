@@ -35,16 +35,6 @@ struct DogShowCamera {
     /* 44 */ s32 mViewChoice;
 };
 
-struct Unk020ad6fcB {
-    /* 00 */ struct ItemPhysicsParams *mUnk_00;
-    /* 04 */ s32 mUnk_04[1];
-    /* 08 */ s32 pad_08[2];
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u8 pad_12[0x2];
-    /* 14 */ struct DiscShape *mUnk_14;
-    /* 18 */ s32 mUnk_18;
-};
-
 extern s32 gDogShowTheaterPullAngleMax;
 extern s32 gDogShowTheaterPullAngleMin;
 extern s32 gDogShowTheaterPullMaxRadius;

@@ -5,9 +5,9 @@
 
 struct DogMoveBuffer {
     /* 000 */ struct DogSaveData mDog;
-    /* 85c */ struct TrickVoice mVoice;
+    /* 85c */ struct VoicePattern mVoice;
     /* 998 */ struct TrickPattern mPattern;
-    /* 9d8 */ struct TrickVoice mSwapVoice;
+    /* 9d8 */ struct VoicePattern mSwapVoice;
     /* b14 */ struct TrickPattern mSwapPattern;
 };
 

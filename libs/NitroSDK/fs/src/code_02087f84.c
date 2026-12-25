@@ -82,8 +82,8 @@ u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
 s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync) {
     s32 requestedLen = len;
     s32 startPos = file->mPosition;
-    s32 endPos = file->mProp.p.mUnk_08;
-    file->mArg.p.mUnk_00 = dst;
+    s32 endPos = file->mProp.p.mEndPos;
+    file->mArg.p.mBuffer = dst;
     if (len > endPos - startPos) {
         len = endPos - startPos;
     }

@@ -101,8 +101,8 @@ void EnterTdogState(struct ItemObject *object) {
 }
 
 void BounceTdogOffDog(struct ItemObject *item, Vec3 *push) {
-    struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
+    struct TdogWork *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mPhysicsParams->mMotionParams[3]);
 }
 
 void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {

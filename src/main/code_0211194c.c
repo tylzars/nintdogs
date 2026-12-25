@@ -96,8 +96,8 @@ void EnterTreatState(struct ItemObject *item) {
 }
 
 void BounceTreatOffDog(struct ItemObject *item, Vec3 *pushVec) {
-    struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, pushVec, v1->mUnk_00->mMotionParams[3]);
+    struct ItemPhysicsWork *v1 = item->mWork;
+    BounceItemOffDog(item, pushVec, v1->mPhysicsParams->mMotionParams[3]);
 }
 
 void BounceTreatOnFloor(struct ItemObject *item, Vec3 *pushVec, struct RestRotation *rotation) {

@@ -536,8 +536,8 @@ void EnterPhysicsItemState(struct ItemObject *object) {
 }
 
 void BouncePhysicsItemOffDog(struct ItemObject *item, Vec3 *push) {
-    struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
+    struct ItemPhysicsWork *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mPhysicsParams->mMotionParams[3]);
 }
 
 void BouncePhysicsItemOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {
@@ -1037,8 +1037,8 @@ void EnterDollState(struct ItemObject *object) {
 }
 
 void BounceDollOffDog(struct ItemObject *item, Vec3 *push) {
-    struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
+    struct DollWork *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mPhysicsParams->mMotionParams[3]);
 }
 
 void BounceDollOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {

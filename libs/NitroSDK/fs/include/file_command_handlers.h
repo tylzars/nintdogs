@@ -45,9 +45,9 @@ typedef union FileCommandData {
         /* 0a */ u16 mDirId;
     } b;
     struct {
-        /* 00 */ void *mUnk_00;
-        /* 04 */ s32 mUnk_04;
-        /* 08 */ s32 mUnk_08;
+        /* 00 */ void *mBuffer;
+        /* 04 */ s32 mStartPos;
+        /* 08 */ s32 mEndPos;
     } p;
 } FileCommandData;
 

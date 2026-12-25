@@ -139,8 +139,8 @@ void EnterToyBirdState(struct ItemObject *ptr) {
 }
 
 void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push) {
-    struct Unk0210d688 *v1 = item->mWork;
-    BounceItemOffDog(item, push, v1->mUnk_00->mMotionParams[3]);
+    struct ToyBirdWork *v1 = item->mWork;
+    BounceItemOffDog(item, push, v1->mPhysicsParams->mMotionParams[3]);
 }
 
 void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotation *rotation) {

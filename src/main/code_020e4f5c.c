@@ -174,7 +174,7 @@ static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct ItemKe
 // Fills the block sent to the partner: dog, tricks, item, profile, friend dogs, voice and MAC address.
 void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item) {
     s16 trick;
-    struct TrickVoice *voice;
+    struct VoicePattern *voice;
     struct TrickPattern *pattern;
     s16 friendIndex;
     struct FriendDog *friendDog;

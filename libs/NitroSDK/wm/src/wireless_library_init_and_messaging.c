@@ -244,7 +244,7 @@ void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
         } else if (message->mCommand == 0x82) {
             if (wm9buf->mPortCallbacks[message->mPort] != 0) {
                 message->mArg = wm9buf->mPortCallbackArgs[message->mPort];
-                DC_InvalidateRange(message->mRecvBuf, wm9buf->mStatusArea->mUnk_46);
+                DC_InvalidateRange(message->mRecvBuf, wm9buf->mStatusArea->mMpRecvBufSize);
                 wm9buf->mPortCallbacks[message->mPort](message);
             }
         } else if (message->mCommand == 0x81) {
@@ -257,7 +257,7 @@ void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error) {
         if (message->mCommand == 0xe) {
             if ((u16) (message->mState + 0xfff5) <= 1) {
                 if (message->mResultCode == 0) {
-                    DC_InvalidateRange(message->mRecvBuf, wm9buf->mStatusArea->mUnk_46);
+                    DC_InvalidateRange(message->mRecvBuf, wm9buf->mStatusArea->mMpRecvBufSize);
                 }
             }
         }

@@ -8,7 +8,7 @@ s32 ReadAtFilePosition(FSFile *file) {
     position = file->mPosition;
     len = file->mArg.w.mUnk_08;
     arc = file->mArc;
-    dst = file->mArg.p.mUnk_00;
+    dst = file->mArg.p.mBuffer;
     file->mPosition = position + len;
     return arc->mRead(arc, dst, position, len);
 }
@@ -21,7 +21,7 @@ s32 WriteAtFilePosition(FSFile *file) {
     position = file->mPosition;
     len = file->mArg.w.mUnk_08;
     arc = file->mArc;
-    src = file->mArg.p.mUnk_00;
+    src = file->mArg.p.mBuffer;
     file->mPosition = position + len;
     return arc->mWrite(arc, src, position, len);
 }

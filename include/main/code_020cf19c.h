@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02093754.h"
 
 struct DogSaveData;
 struct RTCDate;
@@ -25,10 +26,6 @@ struct OwnedItem {
     /* 3 */ s8 mCount;
 };
 
-struct TrickVoice {
-    /* 0 */ u8 pad_00[0x13c];
-};
-
 struct TrickPattern {
     /* 0 */ u8 pad_00[0x40];
 };
@@ -43,7 +40,7 @@ void AddContestEntry(struct DogSaveData *dog, struct RTCDate *date, struct RTCTi
 void GetDogTrickVoice(void *dest, s32 dogSlot, s32 trickIndex);
 void GetHotelTrickVoice(void *dest, s32 hotelSlot, s32 trickIndex);
 void SetDogTrickVoice(void *voice, s32 dogSlot, s32 trickIndex);
-void SetHotelTrickVoice(struct TrickVoice *voice, s32 hotelSlot, s32 trickIndex);
+void SetHotelTrickVoice(struct VoicePattern *voice, s32 hotelSlot, s32 trickIndex);
 void GetDogTrickPattern(void *dest, s32 dogSlot, s32 trickIndex);
 void GetHotelTrickPattern(void *dest, s32 hotelSlot, s32 trickIndex);
 void SetDogTrickPattern(void *pattern, s32 dogSlot, s32 trickIndex);

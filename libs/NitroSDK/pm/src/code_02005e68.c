@@ -31,13 +31,13 @@ void LoadDebugFont(void *heap, char *charPath, char *palettePath) {
     }
     InitFile(&file);
     FS_OpenFile(&file, charPath);
-    charSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+    charSize = file.mProp.p.mEndPos - file.mProp.p.mStartPos;
     charFile = HeapAlloc(heap, charSize);
     FS_ReadFile(&file, charFile, charSize);
     FS_CloseFile(&file);
     gDebugFontChars = LoadNcgrData(charFile);
     FS_OpenFile(&file, palettePath);
-    paletteSize = file.mProp.p.mUnk_08 - file.mProp.p.mUnk_04;
+    paletteSize = file.mProp.p.mEndPos - file.mProp.p.mStartPos;
     paletteFile = HeapAlloc(heap, paletteSize);
     FS_ReadFile(&file, paletteFile, paletteSize);
     FS_CloseFile(&file);
