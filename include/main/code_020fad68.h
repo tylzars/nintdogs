@@ -1,7 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_0209b160.h"
 
 extern struct PanelHandlers gEmptyPanelHandlers;
 

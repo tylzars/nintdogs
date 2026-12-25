@@ -1,10 +1,17 @@
 #pragma once
 
-#include "types.h"
-#include "data_02129424.h"
-#include "data_0212941c.h"
+#include "code_02090d30.h"
 
 struct DogObject;
+
+extern const u8 gVariantAmbientSeqArcNos[];
+extern const struct TimeOfDaySeqNos gVariantAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gWinterAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gSummerAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gSpringAmbientSeqNos[];
+extern const struct TimeOfDaySeqNos gAutumnAmbientSeqNos[];
+extern struct MusicCueReaction gMusicCueReaction;
+
 void UpdateMusicCueReaction(void);
 void RequestDogSoundReaction(struct DogObject *dog);
 void RaiseAllDogsStat(s32 statIndex);

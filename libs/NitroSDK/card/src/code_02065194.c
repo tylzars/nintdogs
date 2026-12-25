@@ -1,6 +1,6 @@
 #include "code_02065194.h"
 #include "code_0207f3ec.h"
-#include "thread_creation_and_scheduling.h"
+#include "code_020652a4.h"
 
 void CARD_Enable(s32 enable) {
     gCardEnabled = enable;

@@ -1,22 +1,17 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "model_set_and_texture_getters.h"
-#include "main/code_020d2d84.h"
-#include "code_020703a4.h"
 #include "matrix_4x3_basic_2.h"
-
-struct NNSG3dRS;
+#include "code_02085e88.h"
 
 struct TagResult;
-struct Font;
 struct TextCanvas;
-struct TextAnchor;
-struct ObjectNode;
 struct ModelObject;
 struct NsbcaAnim;
+struct NNSG3dRS;
 struct View3d;
+struct ObjectNode;
+
 u16 *DrawTaggedTextProportional();
 u16 *DrawTaggedTextWrapper(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,
                            struct TextAnchor alignX, struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing,

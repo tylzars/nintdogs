@@ -1,12 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "code_02006fd8.h"
 
 struct MessageWindow;
-struct SleepState;
-struct BlockExchange;
 
 // values of the sleep state
 #define SLEEP_STATE_LID_OPEN 0
@@ -19,6 +15,7 @@ struct BlockExchange;
 #define BLOCK_EXCHANGE_STATE_TRANSFERRED 2
 #define BLOCK_EXCHANGE_STATE_DONE 3
 #define BLOCK_EXCHANGE_STATE_CANCELED 4
+
 struct SleepState {
     /* 00 */ u16 mFlags;
     /* 02 */ s16 mBacklightOn;
@@ -44,19 +41,19 @@ extern s32 gBacklightAtStart;
 extern struct SleepState *gSleepState;
 extern struct BlockExchange *gBlockExchange;
 
-void UpdateMessageWindowSlideIn(struct MessageWindow *window);
-void SetupMessageWindowSlideIn(struct MessageWindow *window);
-s32 *ClearSleeping(void);
-s32 *SetSleeping(void);
-s64 GetSleepSeconds(void);
-void UpdateSleep(void);
-void RunScreenOffLoop(void);
-void CreateSleepState(NNSFndHeapHandle heap);
-void NopFieldCallback(void);
-void StartBlockExchange(void *data, s32 size);
-void ReleaseBlockExchange(void);
-void UpdateBlockExchange(void);
-void RequestBlockExchangeCancel(void);
-s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange);
-void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size);
 void RunGame(void);
+void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size);
+s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange);
+void RequestBlockExchangeCancel(void);
+void UpdateBlockExchange(void);
+void ReleaseBlockExchange(void);
+void StartBlockExchange(void *data, s32 size);
+void NopFieldCallback(void);
+void CreateSleepState(NNSFndHeapHandle heap);
+void RunScreenOffLoop(void);
+void UpdateSleep(void);
+s64 GetSleepSeconds(void);
+s32 *SetSleeping(void);
+s32 *ClearSleeping(void);
+void SetupMessageWindowSlideIn(struct MessageWindow *window);
+void UpdateMessageWindowSlideIn(struct MessageWindow *window);

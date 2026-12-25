@@ -1,7 +1,11 @@
 #include "sound_archive_data_loading.h"
-#include "code_02070f98.h"
-#include "code_02071e20.h"
 #include "code_02071e10.h"
+#include "code_02065194.h"
+#include "code_020652a4.h"
+#include "code_02065508.h"
+#include "sound_command_requests.h"
+#include "wireless_library_init_and_messaging.h"
+#include "sound_heap_allocation_and_levels.h"
 
 SNDWaveArc sWaveArcHeader;
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);

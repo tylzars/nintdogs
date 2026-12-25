@@ -1,6 +1,6 @@
 #include "code_0206a78c.h"
 #include "registers.h"
-#include "types.h"
+#include "geometry_engine_reset_and_state.h"
 
 s32 G3X_GetMtxStackLevelPV(s32 *level);
 s32 G3X_GetMtxStackLevelPJ(s32 *level);

@@ -2,12 +2,6 @@
 
 #include "types.h"
 
-s32 WMi_CheckStateEx(s32 paramNum, ...);
-s32 WMi_CheckIdle(void);
-s32 WMi_CheckInitialized(void);
-
-#include "fifo_callback_and_command_translation.h"
-
 typedef void *OSMessage;
 
 typedef struct OSMessageQueue {
@@ -211,10 +205,6 @@ typedef struct WirelessRequestBlock {
     /* 04 */ u32 mParams[0x3f];
 } WirelessRequestBlock;
 
-s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
-void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
-s32 WM_Finish(void);
-
 typedef struct WMPortRecvCallback {
     /* 00 */ u16 mCommand;
     /* 02 */ u16 mResultCode;
@@ -231,15 +221,6 @@ typedef struct WMPortRecvCallback {
     /* 22 */ u8 mUnk_22[2];
     /* 24 */ u8 mSsid[0x18];
 } WMPortRecvCallback;
-void WmClearFifoRecvFlag(void);
-void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error);
-extern u16 wmInitialized;
-
-extern WMArm9Buf *wm9buf;
-
-WMArm9Buf *WMi_GetSystemWork(void);
-
-struct WirelessSystemBuffer;
 
 struct WirelessSystemBuffer {
     /* 000 */ WMArm9Buf mArm9Buf;
@@ -247,11 +228,23 @@ struct WirelessSystemBuffer {
     /* a00 */ u8 mWM7Area[1];
 };
 
-void DC_InvalidateRange(void *a0, u32 a1);
-void DC_StoreRange(const void *a0, u32 a1);
+extern u16 wmInitialized;
+
+extern WMArm9Buf *wm9buf;
 extern OSMessage gWirelessRequestSlots[];
 extern WirelessRequestBlock gWirelessRequestBuffers[10];
 extern OSMessageQueue gWirelessRequestQueue;
 
-s32 WmInitCore(struct WirelessSystemBuffer *wmSysBuf, u32 dmaNo, s32 bufSize);
 s32 WM_Init(void *wmSysBuf, u16 dmaNo);
+s32 WmInitCore(struct WirelessSystemBuffer *wmSysBuf, u32 dmaNo, s32 bufSize);
+s32 WM_Finish(void);
+void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
+s32 SendWirelessCommand(u32 id, u16 paramNum, ...);
+WMArm9Buf *WMi_GetSystemWork(void);
+s32 WMi_CheckInitialized(void);
+s32 WMi_CheckIdle(void);
+s32 WMi_CheckStateEx(s32 paramNum, ...);
+void ReceiveWirelessFifo(u32 tag, WirelessMessage *message, s32 error);
+void WmClearFifoRecvFlag(void);
+void DC_InvalidateRange(void *a0, u32 a1);
+void DC_StoreRange(const void *a0, u32 a1);

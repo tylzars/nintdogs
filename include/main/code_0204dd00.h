@@ -7,4 +7,5 @@ struct DogObject;
 #define DOG_OTE_WALK 0
 #define DOG_OTE_BESIDE 1
 #define DOG_OTE_STAY 2
+
 void UpdateDogSmellAtDog(struct DogObject *dog, void *other, s32 usesSecondPoint, s32 moveKind, s32 picksSmellBySide);

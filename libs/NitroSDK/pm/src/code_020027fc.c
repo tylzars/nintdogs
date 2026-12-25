@@ -1,4 +1,6 @@
 #include "code_020027fc.h"
+#include "code_02002a28.h"
+#include "power_request_lock_and_callback.h"
 
 u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
 void PMi_WaitBusy(void);

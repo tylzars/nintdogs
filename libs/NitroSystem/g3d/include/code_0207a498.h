@@ -1,7 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "render_object_resources_2.h"
 #include "model_draw_state.h"
 
 typedef struct NNSG3dResTexSRTAnm {
@@ -17,5 +15,5 @@ typedef struct FxPairS16 {
     /* 02 */ s16 mSecond;
 } FxPairS16;
 
-u32 GetTexSRTAnmSinCosVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, u32 data, u32 frame);
 s32 GetTexSRTAnmVectorVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, s32 data, u32 frame);
+u32 GetTexSRTAnmSinCosVal_(const NNSG3dResTexSRTAnm *pTexAnm, u32 info, u32 data, u32 frame);

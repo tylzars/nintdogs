@@ -1,5 +1,6 @@
 #include "code_020641dc.h"
 #include "console_type_detection.h"
+#include "code_02080df4.h"
 
 void OS_GetMacAddress(void *macAddress);
 

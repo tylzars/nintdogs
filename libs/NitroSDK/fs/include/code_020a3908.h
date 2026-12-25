@@ -1,11 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "code_0209d0ac.h"
-#include "main/code_020a2428.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
+
+struct HotelSelectScene;
 
 #define TRICK_LIST_STATE_MAIN 0
 #define TRICK_LIST_STATE_FLASH 1
@@ -14,9 +11,6 @@
 #define TRICK_LIST_STATE_CONFIRM 4
 #define TRICK_LIST_STATE_FORGET 5
 #define TRICK_LIST_STATE_VIEW_ONLY 6
-struct HotelSelectScene;
-struct DogName;
-struct TrickListScene;
 
 struct TrickListScene {
     /* 0000 */ struct ScrollList mScrollList;
@@ -28,29 +22,6 @@ struct TrickListScene {
     /* 0098 */ u8 pad_0098[0x1c78];
     /* 1d10 */ s32 mParams[2];
 };
-
-extern struct SceneHandlers gTrickListSceneHandlers;
-
-void SetupHotelSelectDogs(struct HotelSelectScene *scene);
-BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect);
-BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect);
-u16 *GetHotelSwapTagText(s32 tag, s32 occurrence);
-u16 *GetHotelSelectTagText(s32 tag, s32 a1);
-void UpdateTrickListSceneLeave(void);
-void SetupTrickListSceneLeave(void);
-void UpdateTrickListSceneEnter(void);
-void SetupTrickListSceneEnter(void);
-void NopTrickListSceneAfterTransfer(void);
-void TrickListSceneBeforeTransfer(struct TrickListScene *scene);
-void UpdateTrickListSceneMain(struct TrickListScene *scene);
-void SetupTrickListSceneMain(struct TrickListScene *scene);
-void NopUpdateTrickListScene(void);
-
-struct LabelLayout;
-struct FriendListScene;
-struct TrickListConsoleView;
-struct TrickListSceneView;
-struct SceneHandlers;
 
 struct TrickListSceneView {
     /* 00 */ struct ScrollList mScrollList;
@@ -65,8 +36,24 @@ struct TrickListConsoleView {
     /* 1dd4 */ s32 mDogIndex;
 };
 
+extern struct SceneHandlers gTrickListSceneHandlers;
+
 extern u16 gTrickListRowCellIds[];
 
-void InitTrickListScene(struct TrickListScene *scene);
-void PrintTrickListRow(s32 row, s32 entry);
 u16 *GetTrickListTagText(s32 tag, s32 a1);
+void PrintTrickListRow(s32 row, s32 entry);
+void InitTrickListScene(struct TrickListScene *scene);
+void NopUpdateTrickListScene(void);
+void SetupTrickListSceneMain(struct TrickListScene *scene);
+void UpdateTrickListSceneMain(struct TrickListScene *scene);
+void TrickListSceneBeforeTransfer(struct TrickListScene *scene);
+void NopTrickListSceneAfterTransfer(void);
+void SetupTrickListSceneEnter(void);
+void UpdateTrickListSceneEnter(void);
+void SetupTrickListSceneLeave(void);
+void UpdateTrickListSceneLeave(void);
+u16 *GetHotelSelectTagText(s32 tag, s32 a1);
+u16 *GetHotelSwapTagText(s32 tag, s32 occurrence);
+BOOL TryPickHomeDog(struct HotelSelectScene *scene, s32 rect);
+BOOL TryPickHotelDog(struct HotelSelectScene *scene, s32 rect);
+void SetupHotelSelectDogs(struct HotelSelectScene *scene);

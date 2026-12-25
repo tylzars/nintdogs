@@ -2,12 +2,7 @@
 
 #include "types.h"
 
-struct ParticleEmitter;
 struct MessageFile;
-struct ScriptWindow;
-struct NodePicks;
-struct FlowNode;
-struct MessageFiles;
 
 struct FlowNode {
     /* 0 */ u8 mKind;
@@ -25,14 +20,11 @@ struct MessageFileHeader {
     /* 0c */ u32 mSectionCount;
 };
 
-extern const s16 gCharFrameCounts[];
-extern char *gMessageFileNames[];
-
-s32 FindFlowNodeIndex(struct MessageFile *file, s32 groupId, s32 labelId);
-s32 FindMessageIndex(struct MessageFile *file, s32 messageId, s32 variant);
-void CopyMessageText(struct MessageFile *file, s32 messageId, s32 variant, void *buffer, s32 size);
-void CopyMessageTextEx(struct MessageFile *file, s32 messageId, s32 variant, void *buffer, u32 size, s32 maxChars);
-u16 *GetMessageTextById(struct MessageFile *file, s32 messageId, s32 variant);
-u16 *GetMessageText(struct MessageFile *file, s32 index);
-void LocateMessageSections(void *outFile, void *fileData);
 s32 ClearMessageFiles(void);
+void LocateMessageSections(void *outFile, void *fileData);
+u16 *GetMessageText(struct MessageFile *file, s32 index);
+u16 *GetMessageTextById(struct MessageFile *file, s32 messageId, s32 variant);
+void CopyMessageTextEx(struct MessageFile *file, s32 messageId, s32 variant, void *buffer, u32 size, s32 maxChars);
+void CopyMessageText(struct MessageFile *file, s32 messageId, s32 variant, void *buffer, s32 size);
+s32 FindMessageIndex(struct MessageFile *file, s32 messageId, s32 variant);
+s32 FindFlowNodeIndex(struct MessageFile *file, s32 groupId, s32 labelId);

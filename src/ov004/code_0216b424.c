@@ -1,10 +1,7 @@
 #include "ov004/code_0216b424.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_021643d4.h"
-#include "code_020142a4.h"
 
 void EnterDogState1157(struct DogObject *dog) {
 

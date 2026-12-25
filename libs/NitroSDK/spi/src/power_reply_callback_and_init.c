@@ -1,12 +1,8 @@
 #include "power_reply_callback_and_init.h"
-#include "code_0200296c.h"
-#include "code_02002a28.h"
+#include "power_request_lock_and_callback.h"
+#include "code_02002cb8.h"
 
 void PMi_CallCallbackAndUnlock(u32 result);
-extern volatile s32 PMi_SleepEndFlag;
-extern PMData16 PMi_RegisterBuffer[4];
-extern volatile s32 PMi_SyncFlag;
-extern PMiWork PMi_Work;
 
 // Receive handler of the tag-8 channel. An error finishes the command with 2. Replies 0x70-0x73 store their byte
 // through PMData16.mBuffer (result 0); 0x60 sets PMi_SyncFlag; 0x62 sets PMi_SleepEndFlag; 0x67

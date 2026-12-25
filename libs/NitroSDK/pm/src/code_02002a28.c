@@ -1,13 +1,11 @@
-#include "code_02002a28.h"
-#include "code_0200296c.h"
+#include "code_0200231c.h"
+#include "code_02002694.h"
+#include "power_request_lock_and_callback.h"
+#include "code_02002cb8.h"
 
 BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
-extern volatile s32 PMi_SleepEndFlag;
-extern volatile s32 PMi_SyncFlag;
 void PMi_SendPxiData(u32 data);
 BOOL PMi_Lock(void);
-extern PMiWork PMi_Work;
-extern PMData16 PMi_RegisterBuffer[4];
 
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData) {
     if (PMi_Lock() == 0) {

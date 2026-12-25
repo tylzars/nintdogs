@@ -1,8 +1,6 @@
 #include "code_02075030.h"
 #include "code_02079c6c.h"
-#include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
-#include "code_02073dc4.h"
 
 void getMdlScale_(NNSG3dJntAnmResult *out) {
     u32 flags;

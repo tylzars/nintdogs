@@ -1,13 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 
 struct FieldControl;
 struct FieldModeWork;
-struct FieldMode8005Work;
-struct SlidingCell;
-struct NumberDisplay;
 
 struct FieldMode8005Work {
     /* 00 */ u16 mKind;
@@ -43,23 +39,23 @@ struct NumberDisplay {
 
 extern u16 gEmptyFieldTagText[];
 
-void AddStarterItems(void);
-BOOL TryStartTutorial(struct FieldControl *control);
-u16 *GetFieldTagText(s32 tag, s32 which);
-struct FieldModeWork *CreateFieldMode11Work(NNSFndHeapHandle heap);
-void UpdateFieldMode11Work(struct FieldModeWork *work);
-void NopFieldMode11Work(void);
-void UpdateFieldState31(struct FieldControl *field);
-void UpdateFieldState32(struct FieldControl *field);
-void UpdateFieldState30(struct FieldControl *field);
-void UpdateDogInfoFieldState(struct FieldControl *field);
-s32 RunScanStopScreen(void);
-struct FieldMode8005Work *CreateFieldMode8005Work(NNSFndHeapHandle heap);
-void UpdateFieldMode8005Work(struct FieldMode8005Work *work);
-void NopFieldMode8005Work(void);
-void SetSubBg2BlendLevel(s32 level);
-void SetSubObjBlendLevel(s32 level);
-void InitSlidingCell(s32 layer, struct SlidingCell *slide, s32 cell, s32 offsetX, s32 offsetY);
-void SetNumberDisplayValue(struct NumberDisplay *display, u32 value);
 void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry, u16 firstEntry, u16 digitCount,
                        s32 value, s32 hideLeadingZeros, u16 hiddenDigitShift);
+void SetNumberDisplayValue(struct NumberDisplay *display, u32 value);
+void InitSlidingCell(s32 layer, struct SlidingCell *slide, s32 cell, s32 offsetX, s32 offsetY);
+void SetSubObjBlendLevel(s32 level);
+void SetSubBg2BlendLevel(s32 level);
+void NopFieldMode8005Work(void);
+void UpdateFieldMode8005Work(struct FieldMode8005Work *work);
+struct FieldMode8005Work *CreateFieldMode8005Work(NNSFndHeapHandle heap);
+s32 RunScanStopScreen(void);
+void UpdateDogInfoFieldState(struct FieldControl *field);
+void UpdateFieldState30(struct FieldControl *field);
+void UpdateFieldState32(struct FieldControl *field);
+void UpdateFieldState31(struct FieldControl *field);
+void NopFieldMode11Work(void);
+void UpdateFieldMode11Work(struct FieldModeWork *work);
+struct FieldModeWork *CreateFieldMode11Work(NNSFndHeapHandle heap);
+u16 *GetFieldTagText(s32 tag, s32 which);
+BOOL TryStartTutorial(struct FieldControl *control);
+void AddStarterItems(void);

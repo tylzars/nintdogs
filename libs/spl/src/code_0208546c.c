@@ -1,5 +1,4 @@
 #include "code_0208546c.h"
-#include "main/code_02081e6c.h"
 
 void SPLAnim_Color(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     ParticleColorAnim *v1;

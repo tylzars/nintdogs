@@ -1,16 +1,9 @@
-#include "main/code_020f4f70.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020ec1ec.h"
 #include "main/code_020f66a4.h"
 #include "main/code_020f7694.h"
 #include "main/code_020f8f04.h"
-#include "main/code_020f9bd4.h"
 #include "main/code_020f9db8.h"
 #include "main/code_02102570.h"
+#include "main/code_020d8594.h"
 
 static inline void StartScriptLineMessage(struct ScriptScene *scene, s32 fileIndex, s32 messageId, s32 variantIndex) {
     struct FieldSetup *record;

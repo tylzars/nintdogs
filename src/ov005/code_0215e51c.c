@@ -1,11 +1,5 @@
 #include "ov005/code_0215e51c.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
-#include "code_020681f8.h"
 #include "ov005/code_02164b18.h"
-#include "code_02074848.h"
 
 static inline s32 IsNearHeldStateLine(struct DogObject *dog, Vec3 *point, Vec3 *lineStart, Vec3 *lineEnd, s32 factor) {
     s32 sizeA;

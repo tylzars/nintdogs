@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "data_02129424.h"
 
 extern const u8 gPianoGroupNos[];

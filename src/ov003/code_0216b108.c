@@ -1,10 +1,6 @@
 #include "ov003/code_0216b108.h"
-#include "ov003/code_0216bcb0.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
-#include "code_02074848.h"
 
 void EnterDogState549(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;

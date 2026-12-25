@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 // Three halfword components.
 typedef struct Vec3s16 {

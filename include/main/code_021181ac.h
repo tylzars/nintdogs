@@ -1,10 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "matrix_4x3_basic_2.h"
 #include "code_020742bc.h"
 
-struct ItemPhysicsParams;
 struct DollWork {
     /* 000 */ struct ItemPhysicsParams *mPhysicsParams;
     /* 004 */ s32 mNodeIds[6];

@@ -1,19 +1,15 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 
-struct DogSaveData;
-struct DogSelectArgs;
 struct FieldControl;
-struct FriendProfile;
-struct FieldModeWork;
-struct WalkModeWork;
-struct ItemKey;
-struct NetPartnerData;
-struct NetPlayModeWork;
+struct DogSelectArgs;
 struct Unk020e565c;
+struct ItemKey;
 struct VoiceClip;
+struct NetPartnerData;
+struct WalkModeWork;
+
 struct NetPlayModeWork {
     /* 0 */ u8 pad_00[0x4];
     /* 4 */ u16 mState;
@@ -22,22 +18,24 @@ struct NetPlayModeWork {
     /* c */ s32 mDone;
 };
 
-void UpdateWalkModeWorkRunning(struct WalkModeWork *work);
-void NopWalkModeWork(void);
-void UpdateBrushingFieldState(struct FieldControl *control);
-void UpdateBathFieldState(struct FieldControl *control);
-u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1);
-struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap);
-void UpdateNetPlayModeWork(struct NetPlayModeWork *work);
-void NopNetPlayModeWork(void);
-void ResetNetPartnerData(struct NetPartnerData *partner);
-void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data);
-u8 *GetNetDataMacAddress(struct Unk020e565c *data);
-struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data);
-struct ItemKey *GetNetDataItem(struct Unk020e565c *data);
-struct DogSaveData *GetNetDataDog(struct Unk020e565c *data);
-void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item);
-void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex);
-void ResetNetData(struct Unk020e565c *data);
-s32 RunWalk(struct DogSelectArgs *args);
+extern struct WalkRun *gWalkRun;
+
 void UpdateWalkReturnFieldState(struct FieldControl *control);
+s32 RunWalk(struct DogSelectArgs *args);
+void ResetNetData(struct Unk020e565c *data);
+void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex);
+void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item);
+struct DogSaveData *GetNetDataDog(struct Unk020e565c *data);
+struct ItemKey *GetNetDataItem(struct Unk020e565c *data);
+struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data);
+u8 *GetNetDataMacAddress(struct Unk020e565c *data);
+void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data);
+void ResetNetPartnerData(struct NetPartnerData *partner);
+void NopNetPlayModeWork(void);
+void UpdateNetPlayModeWork(struct NetPlayModeWork *work);
+struct FieldModeWork *CreateNetPlayModeWork(NNSFndHeapHandle heap);
+u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1);
+void UpdateBathFieldState(struct FieldControl *control);
+void UpdateBrushingFieldState(struct FieldControl *control);
+void NopWalkModeWork(void);
+void UpdateWalkModeWorkRunning(struct WalkModeWork *work);

@@ -1,11 +1,10 @@
 #include "ov003/code_0218a244.h"
-#include "code_02006fd8.h"
 #include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 #include "code_020a54c0.h"
 #include "registers.h"
+#include "main/code_020dc7dc.h"
 
 BOOL SetDogStateByTouchSide(struct DogObject *dog) {
     s32 conditionKind;

@@ -1,5 +1,6 @@
 #include "code_0207de1c.h"
 #include "absolute_value_of_integer.h"
+#include "frame_heap_create_allocate_and_free.h"
 
 // Returns the size of the largest block that can be allocated with the given alignment (its sign is ignored).
 u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, int alignment) {

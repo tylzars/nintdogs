@@ -1,8 +1,11 @@
-#include "code_02000b48.h"
 #include "code_02000ee8.h"
 #include "console_type_detection.h"
-#include "lock_word_and_bus_ownership.h"
 #include "registers.h"
+#include "main/code_020d0928.h"
+#include "code_02065194.h"
+#include "code_0207f0e4.h"
+#include "code_02080ca4.h"
+#include "arm_fifo_messaging.h"
 
 void OS_Terminate(void);
 s32 OS_GetLockID(void);

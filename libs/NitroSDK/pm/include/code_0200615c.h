@@ -1,41 +1,12 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
-
-struct NNSFndLink;
-struct TouchState;
-struct KeyState;
-#define KEY_STREAM_SEEK_START 0
-#define KEY_STREAM_SEEK_CURRENT 1
-#define KEY_STREAM_SEEK_HIGHEST_WRITTEN 2
-void ClearListLink(struct NNSFndLink *link);
-void UpdateKeyState(s32 keys, struct KeyState *keyState);
-void ResetKeyState(void);
-void ReadKeysIntoKeyState(void);
-void SetKeyRepeat(s32 mask, s32 delay, s32 interval);
-void SeekKeyStream(s32 count, s32 origin);
-void WriteKeyBitsToStream(s32 keys);
-s32 ReadKeyBitsFromStream(void);
-
 #include "code_02002e40.h"
-#include "code_020861e0.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "screen_data_unpack.h"
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
 
-struct DebugMonitorParams;
-struct OamEntry;
-struct OamBuffer;
-struct SizedTextCanvas;
-struct TaggedPart;
-struct NNSG2dCharacterData;
-struct DebugMonitor;
-struct HeapGroupTag;
-struct Unk0214d670;
-struct ClockAndTouch;
+#define KEY_STREAM_SEEK_START 0
+#define KEY_STREAM_SEEK_CURRENT 1
+#define KEY_STREAM_SEEK_HIGHEST_WRITTEN 2
 
 struct DebugMonitorParams {
     /* 0 */ u16 mGroupId;
@@ -98,11 +69,14 @@ struct ClockAndTouch {
     /* 3c */ TPData mTouch;
 };
 
-extern void (*const gLoadBgCharFunctions[])(void *, s32, u32);
-extern u8 gDefaultHeapTagName[];
-extern u8 gNoneTagName[];
-extern NNSFndHeapHandle gTaggedHeap;
-extern struct HeapGroupTag gHeapGroupTags[];
-extern struct Unk0214d670 gNoneTagTable[];
-extern struct ClockAndTouch *gClockAndTouch;
-void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
+extern struct KeyState gKeyState;
+extern struct KeyStream gKeyStream;
+
+void ClearListLink(struct NNSFndLink *link);
+void UpdateKeyState(s32 keys, struct KeyState *keyState);
+void ResetKeyState(void);
+void ReadKeysIntoKeyState(void);
+void SetKeyRepeat(s32 mask, s32 delay, s32 interval);
+void SeekKeyStream(s32 count, s32 origin);
+void WriteKeyBitsToStream(s32 keys);
+s32 ReadKeyBitsFromStream(void);

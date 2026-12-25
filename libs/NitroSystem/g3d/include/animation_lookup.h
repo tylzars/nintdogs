@@ -6,5 +6,5 @@
 // through the tree.
 #define NAME_TABLE_SCAN_BELOW_COUNT 0x10
 
-int NNS_G3dGetResDictIdxByName(const void *dict, const void *name);
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
+int NNS_G3dGetResDictIdxByName(const void *dict, const void *name);

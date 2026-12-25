@@ -1,6 +1,6 @@
 #include "code_0207e0d0.h"
 #include "code_02087f84.h"
-#include "sound_archive_open_and_lookup.h"
+#include "code_0207e154.h"
 
 void *ArchiveFileGetAddress(char *path) {
     void *v1;

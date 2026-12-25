@@ -1,9 +1,16 @@
 #pragma once
 
-#include "types.h"
 #include "wireless_library_init_and_messaging.h"
-#include "code_0206dc00.h"
-#include "code_0206f6c4.h"
+
+extern u16 gPictoChatFoundTimer;
+extern u16 gPictoChatScanChannel;
+extern s16 gPictoChatScanTimer;
+extern s32 gPictoChatScanState;
+extern s32 gPictoChatDeinitPending;
+extern s32 gPictoChatScanEndPending;
+extern s32 gPictoChatWirelessState;
+extern s32 gPictoChatScanEnabled;
+
 s32 PrintBlockP2pStatus(u8 line);
 void InitPictoChatScan(void);
 BOOL IsPictoChatFound(void);

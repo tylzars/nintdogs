@@ -1,15 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 
 struct FieldControl;
-struct FieldModeWork;
 struct NetConnectModeWork;
-struct BathOrBrushingModeWork;
-struct BathOrBrushingFieldArgs;
-struct WalkModeWork;
-struct ItemKey;
 
 struct BathOrBrushingModeWork {
     /* 00 */ u16 mKind;
@@ -37,17 +31,17 @@ struct WalkModeWork {
 
 extern u16 gEmptyNetConnectText[];
 
-void UpdateMapFieldState(struct FieldControl *control);
-struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args);
-void UpdateNetConnectModeWork(struct NetConnectModeWork *work);
-void UpdateNetConnectSearch(struct NetConnectModeWork *work);
-void ApplyNetPartnerData(struct NetConnectModeWork *work);
-u16 *GetNetConnectMessageInsert(s32 tag, s32 variant);
-void NopNetConnectModeWork(void);
-void UpdateNetConnectFieldState(struct FieldControl *control);
-struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args);
-void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work);
-void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work);
-void NopBathOrBrushingModeWork(void);
-struct FieldModeWork *CreateWalkModeWork(NNSFndHeapHandle heap);
 void UpdateWalkModeWork(struct WalkModeWork *work);
+struct FieldModeWork *CreateWalkModeWork(NNSFndHeapHandle heap);
+void NopBathOrBrushingModeWork(void);
+void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work);
+void UpdateBathOrBrushingModeWork(struct BathOrBrushingModeWork *work);
+struct BathOrBrushingModeWork *CreateBathOrBrushingModeWork(NNSFndHeapHandle heap, void *args);
+void UpdateNetConnectFieldState(struct FieldControl *control);
+void NopNetConnectModeWork(void);
+u16 *GetNetConnectMessageInsert(s32 tag, s32 variant);
+void ApplyNetPartnerData(struct NetConnectModeWork *work);
+void UpdateNetConnectSearch(struct NetConnectModeWork *work);
+void UpdateNetConnectModeWork(struct NetConnectModeWork *work);
+struct FieldModeWork *CreateNetConnectModeWork(NNSFndHeapHandle heap, void *args);
+void UpdateMapFieldState(struct FieldControl *control);

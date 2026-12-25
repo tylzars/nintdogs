@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 #define STACK_CHECK_BOTTOM 0xfddb597d
 #define STACK_CHECK_TOP 0x7bf9dd5b
@@ -14,7 +14,7 @@ typedef struct OSLockWord {
     /* 06 */ u16 mExtension;
 } OSLockWord;
 
-void OSi_WaitByLoop(void);
-u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
-void OSi_FreeCardBus(void);
 void OSi_AllocateCardBus(void);
+void OSi_FreeCardBus(void);
+u16 OS_ReadOwnerOfLockWord(OSLockWord *lockp);
+void OSi_WaitByLoop(void);

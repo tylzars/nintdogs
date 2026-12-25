@@ -2,13 +2,9 @@
 
 #include "types.h"
 
-struct DogObject;
-struct DogAccessory;
-struct BreedVec;
-struct DogScaleTable;
-struct WornAccessory;
 struct ItemObject;
-struct WornAccessorySet;
+struct WornAccessory;
+struct DogObject;
 
 struct BreedVec {
     /* 0 */ s16 mX;
@@ -32,20 +28,20 @@ struct DogScaleTable {
 
 extern struct WornAccessorySet *gWornAccessories;
 
-void GetDogCollarPos(Vec3 *outPos, void *dog, s32 row);
-s32 GetDogCollarId(struct DogObject *dog);
-void HideWornAccessories(s32 dogIndex);
-void ShowWornAccessories(s32 dogIndex);
-BOOL UnloadWornAccessory(s32 dogIndex);
-BOOL RequestWornAccessory(s32 dogIndex, s32 row);
-void UploadDogAcceTexturesWrapper(void);
-void UpdateWornAccessories(void);
-void AddDogAcceDrawListWrapper(struct DogObject *view);
-struct WornAccessorySet **ReleaseWornAccessories(void);
-struct WornAccessorySet *InitWornAccessories(s32 *heap);
-struct WornAccessorySet *GetWornAccessories(void);
-void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row);
-void PlaceWornAccessory(struct WornAccessory *object);
-void ClearWornAccessoryDogFlag(struct WornAccessory *accessory);
-void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex);
 void UpdateRecordItemSound(struct ItemObject *item);
+void SetupWornAccessory(struct WornAccessory *accessory, s32 row, s32 dogIndex);
+void ClearWornAccessoryDogFlag(struct WornAccessory *accessory);
+void PlaceWornAccessory(struct WornAccessory *object);
+void UpdateWornAccessorySlot(s32 event, s32 slot, s32 row);
+struct WornAccessorySet *GetWornAccessories(void);
+struct WornAccessorySet *InitWornAccessories(s32 *heap);
+struct WornAccessorySet **ReleaseWornAccessories(void);
+void AddDogAcceDrawListWrapper(struct DogObject *view);
+void UpdateWornAccessories(void);
+void UploadDogAcceTexturesWrapper(void);
+BOOL RequestWornAccessory(s32 dogIndex, s32 row);
+BOOL UnloadWornAccessory(s32 dogIndex);
+void ShowWornAccessories(s32 dogIndex);
+void HideWornAccessories(s32 dogIndex);
+s32 GetDogCollarId(struct DogObject *dog);
+void GetDogCollarPos(Vec3 *outPos, void *dog, s32 row);

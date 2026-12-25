@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_02002754.h"
 
 // One per register number 0 to 3: where a register read puts the reply byte.
@@ -12,6 +11,6 @@ typedef struct PMData16 {
     /* 04 */ u16 *mBuffer;
 } PMData16;
 
-u32 PMi_ReadRegisterAsync(u32 registerAddr, u16 *buffer, PMCallback callback, void *arg);
-u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
 s32 PMi_SendSleepStart(u32 trigger, u16 keyIntrData);
+u32 PM_SendUtilityCommandAsync(u32 number, PMCallback callback, void *arg);
+u32 PMi_ReadRegisterAsync(u32 registerAddr, u16 *buffer, PMCallback callback, void *arg);

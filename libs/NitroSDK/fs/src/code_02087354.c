@@ -1,7 +1,5 @@
 #include "code_02087354.h"
 #include "code_02065194.h"
-#include "sound_archive_open_and_lookup.h"
-#include "code_0207353c.h"
 #include "code_0207f3ec.h"
 #include "code_02087670.h"
 

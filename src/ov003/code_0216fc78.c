@@ -1,12 +1,5 @@
 #include "ov003/code_0216fc78.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
-#include "code_020a54c0.h"
 #include "code_020a5ee4.h"
-#include "ov003/code_0216e3b0.h"
-#include "ov003/code_0216e7fc.h"
 #include "ov003/code_02172200.h"
 
 static inline void RequestDogTrickAction_inline(struct DogObject *dog) {

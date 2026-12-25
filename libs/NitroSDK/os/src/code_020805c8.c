@@ -1,9 +1,7 @@
-#include "code_0207f3ec.h"
 #include "code_020802f8.h"
 #include "code_020805c8.h"
-#include "types.h"
-#include "console_type_detection.h"
 #include "data_021540bc.h"
+#include "memory_arena_bounds_and_init.h"
 
 void OS_SetArenaLo(OSArenaId id, void *newLo);
 void *GetInitArenaLo(u32 arenaId);

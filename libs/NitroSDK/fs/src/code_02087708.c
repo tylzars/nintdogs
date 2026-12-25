@@ -1,12 +1,14 @@
 #include "code_02087708.h"
 #include "code_02087cd8.h"
+#include "code_02065194.h"
+#include "code_02065508.h"
+#include "code_020867a8.h"
+#include "code_02087670.h"
 
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
-extern FSArchive *arc_list;
-extern FileCommandData gCurrentDirectory;
 
 void InitArchive(FSArchive *arc) {
     MI_CpuFill8(arc, 0, 0x50);

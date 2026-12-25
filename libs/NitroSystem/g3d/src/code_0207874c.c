@@ -1,5 +1,4 @@
 #include "code_0207874c.h"
-#include "code_02079730.h"
 
 const struct RotPivotRow gRotPivotIndices[9] = {{4, {5, 7, 8}}, {3, {5, 6, 8}}, {3, {4, 6, 7}},
                                                 {1, {2, 7, 8}}, {0, {2, 6, 8}}, {0, {1, 6, 7}},

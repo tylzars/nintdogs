@@ -1,10 +1,6 @@
 #include "code_0204d5d4.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_02045414.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020142a4.h"
 
 void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
     s32 step;

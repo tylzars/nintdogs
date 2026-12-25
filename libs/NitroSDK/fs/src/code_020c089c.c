@@ -1,16 +1,8 @@
 #include "code_020c089c.h"
 #include "file_archive_access.h"
-#include "wireless_library_init_and_messaging.h"
-#include "code_020649cc.h"
-#include "code_02065194.h"
-#include "code_0206b374.h"
-#include "code_0206f6c4.h"
 #include "code_020bd3bc.h"
-#include "code_020bde30.h"
-#include "code_020be950.h"
 #include "code_020c0ec0.h"
 #include "hash_digest_and_scan_match.h"
-#include "wireless_link_level_and_channels.h"
 
 #define PICTOCHAT_SCAN_OFF 0
 #define PICTOCHAT_SCAN_WAIT 1

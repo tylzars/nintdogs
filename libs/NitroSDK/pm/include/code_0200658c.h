@@ -1,22 +1,18 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "cell_data_unpack.h"
-#include "screen_data_unpack.h"
 #include "graphic_resource_unpack.h"
-#include "touch_panel_calibration_and_sampling.h"
-#include "real_time_clock_requests.h"
+#include "code_0200615c.h"
 
-struct OamBuffer;
-struct OamEntry;
-struct NNSG2dCharacterData;
-struct DebugMonitor;
-struct DebugMonitorParams;
-struct TouchState;
+extern struct EaseFunctions gEaseFunctions;
+extern struct TouchState gTouchState;
+extern struct DebugMonitor *gDebugMonitor;
+extern u8 gDefaultHeapTagName[];
+extern u8 gNoneTagName[];
+extern NNSFndHeapHandle gTaggedHeap;
+extern struct HeapGroupTag gHeapGroupTags[];
+extern struct Unk0214d670 gNoneTagTable[];
+
 s32 EaseLinear(s32 progress);
 s32 EaseSineOut(s32 progress);
 s32 EaseSineIn(s32 progress);

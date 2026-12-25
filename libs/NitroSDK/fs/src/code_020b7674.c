@@ -1,20 +1,12 @@
 #include "code_020b7674.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
-#include "code_020a54c0.h"
-#include "code_020a5ee4.h"
-#include "code_020a7924.h"
-#include "code_020a7af4.h"
-#include "code_020b2a54.h"
 #include "code_020b81d8.h"
 #include "fixed_arctangent.h"
-#include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
+#include "code_020b970c.h"
 
 void InterpolateHermiteVec3(Vec3 *point0, Vec3 *point1, Vec3 *point2, Vec3 *point3, s32 time0, s32 time1, s32 time2,
                             s32 time3, s32 time, Vec3 *result) {

@@ -1,8 +1,5 @@
 #include "code_020541ac.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_020142a4.h"
 
 BOOL PickDogState632To633At250(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;

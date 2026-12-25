@@ -1,7 +1,5 @@
 #include "code_0207ff8c.h"
-#include "code_0205e39c.h"
 #include "code_02065194.h"
-#include "thread_creation_and_scheduling.h"
 #include "code_0207f3ec.h"
 
 s32 OS_TryLockMutex(OSMutex *mutex) {

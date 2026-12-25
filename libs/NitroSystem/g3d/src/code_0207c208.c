@@ -1,5 +1,6 @@
 #include "code_0207c208.h"
 #include "fixed_divide_and_square_root.h"
+#include "frame_texture_vram_alloc.h"
 
 s32 (*NNS_GfdDefaultFuncAllocPlttVram)() = AllocPlttVram_;
 

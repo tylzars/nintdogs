@@ -1,16 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
-
-struct NetFieldArgs;
-struct DisplaySettings;
-struct FieldControl;
-struct FieldModeWork;
-struct WalkMeetModeWork;
-struct NetItemModeWork;
-struct NetPartnerData;
 
 struct WalkMeetModeWork {
     /* 0 */ u8 pad_00[0x4];
@@ -38,7 +28,5 @@ struct NetPartnerData {
 };
 
 extern const u8 data_02131644[8];
-extern u16 gEmptyInsertText[];
-extern struct NetPartnerData *gNetPartnerData;
 
 void InitSaveScreen(void);

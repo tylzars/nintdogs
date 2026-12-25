@@ -1,14 +1,10 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 #include "fixed_vector_math_4.h"
 #include "code_020742bc.h"
-#include "matrix_4x3_basic_2.h"
 
-struct ModelObject;
-struct FieldViewer;
-struct SkyColor;
+struct ViewerDog;
 
 struct FieldViewer {
     /* 00 */ void *mView3d;
@@ -37,11 +33,11 @@ extern struct SkyColor gSkyDiffuseColor;
 extern struct SkyColor gSkySpecularColor;
 extern struct SkyColor gSkyEmissionColor;
 
-s32 RunFieldViewer(void);
-void NopDrawFieldViewerWhileFading(void);
-void UpdateFieldViewer(void);
-void InitFieldViewer(void);
-void *CreateFieldViewerView3d(NNSFndHeapHandle heap);
-void UpdateFieldViewerDog(struct ViewerDog *dog);
-void NopFieldViewerCallback3(void);
 void SetFieldViewerSkyColors(NNSG3dRS *renderState);
+void NopFieldViewerCallback3(void);
+void UpdateFieldViewerDog(struct ViewerDog *dog);
+void *CreateFieldViewerView3d(NNSFndHeapHandle heap);
+void InitFieldViewer(void);
+void UpdateFieldViewer(void);
+void NopDrawFieldViewerWhileFading(void);
+s32 RunFieldViewer(void);

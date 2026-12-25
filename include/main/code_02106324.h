@@ -1,27 +1,6 @@
 #pragma once
 
-#include "types.h"
-
-extern u16 gThirdNoDogCells[2];
-extern u16 gSecondNoDogCells[2];
-extern u16 gFirstNoDogCells[2];
-extern u16 gThirdDogCells[6];
-extern u16 *gDogCellLists[3];
-extern u16 *gNoDogCellLists[3];
-extern u16 gFirstDogCells[6];
-extern u16 gSecondDogCells[6];
-
-void UpdateSelectedDogMarks(s32 firstCell);
-struct HomeScene;
-void ShowHomeDogCells(struct HomeScene *home);
-
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct HomeStatus;
-struct TouchButton;
-struct SceneHandlers;
 
 struct HomeStatus {
     /* 0 */ s16 mUnlockLevel;
@@ -53,6 +32,15 @@ struct HomeScene {
     /* 1cb8 */ struct HomeStatus mStatus;
 };
 
+extern u16 gThirdNoDogCells[2];
+extern u16 gSecondNoDogCells[2];
+extern u16 gFirstNoDogCells[2];
+extern u16 gThirdDogCells[6];
+extern u16 *gDogCellLists[3];
+extern u16 *gNoDogCellLists[3];
+extern u16 gFirstDogCells[6];
+extern u16 gSecondDogCells[6];
+
 extern u16 data_02146e58[];
 extern u16 gHomeMenuButtonCells[];
 extern u16 gHomeSaveButtonCells[];
@@ -62,3 +50,5 @@ extern u16 gFirstDogSlideCells[];
 extern struct SceneHandlers gHomeSceneHandlers;
 
 void InitHomeScene(struct HomeScene *homeScene);
+void ShowHomeDogCells(struct HomeScene *home);
+void UpdateSelectedDogMarks(s32 firstCell);

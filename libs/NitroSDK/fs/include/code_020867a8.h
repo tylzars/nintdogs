@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "sound_archive_open_and_lookup.h"
 
 struct FSDirEntry {
@@ -12,6 +11,6 @@ struct FSDirEntry {
 
 extern u8 gArchivePathDelimiter[];
 
-s32 BuildFullPath(FSFile *file);
-s32 FindEntryByPath(FSFile *a0);
 s32 ReadNextDirectoryItem(FSFile *file);
+s32 FindEntryByPath(FSFile *file);
+s32 BuildFullPath(FSFile *file);

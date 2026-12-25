@@ -1,10 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02120a10.h"
 
-struct DogReportScene;
-struct SceneHandlers;
+struct OptionBirthScene;
 
 struct DogReportScene {
     /* 0000 */ s32 mState;
@@ -21,13 +19,7 @@ extern const u8 gOptionBirthLabelIds[];
 extern const u8 gOptionBirthBoxIds[];
 extern const u8 gOptionBirthArrowCellIds[][2][2];
 extern const u8 gOptionBirthSlideCellIds[];
-extern const u8 gDogReportEntryBoxIds[];
-extern const u8 gDogReportEntryLabelIds[];
-extern const u8 gDogReportCountLabelIds[];
-extern const u8 gDogReportCountBoxIds[];
-extern const u8 gDogReportCountCellIds[][2];
-extern const u8 gDogReportRankCellIds[][3];
 
-void InitOptionBirthScene(struct OptionBirthScene *sceneArg);
-void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day);
 void DrawOptionBirthScene(struct OptionBirthScene *scene);
+void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day);
+void InitOptionBirthScene(struct OptionBirthScene *sceneArg);

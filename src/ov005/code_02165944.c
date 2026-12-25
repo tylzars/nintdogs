@@ -1,13 +1,6 @@
 #include "ov005/code_02165944.h"
 #include "code_020852e0.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
-#include "code_02080f80.h"
 #include "code_02081aec.h"
-#include "code_020aa218.h"
-#include "fixed_vector_math_4.h"
-#include "itcm/code_01ffab98.h"
 #include "ov005/code_0215eb94.h"
 #include "ov005/code_02164b18.h"
 

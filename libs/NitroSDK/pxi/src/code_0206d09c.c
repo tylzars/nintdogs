@@ -1,9 +1,8 @@
 #include "code_0206d09c.h"
 #include "registers.h"
-#include "types.h"
 #include "arm_fifo_messaging.h"
-#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
+#include "code_02065194.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

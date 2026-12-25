@@ -1,8 +1,4 @@
 #include "ov003/code_02169cd8.h"
-#include "ov003/code_0216979c.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 
 void EnterDogState259(struct DogObject *dog) {

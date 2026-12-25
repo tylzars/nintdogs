@@ -1,17 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_020ec1ec.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct NumberDisplay;
-struct SelectedDogFlags;
-struct HomeClockScene;
-struct TouchButton;
-struct CellSlide;
-struct SceneHandlers;
+#include "main/code_02107b64.h"
 
 struct SelectedDogFlags {
     /* 0 */ s32 mIsSelected[1];
@@ -41,9 +31,8 @@ extern u16 *gClockNoDogCellLists[];
 extern u16 gClockDigitalCells[];
 extern struct SceneHandlers gHomeClockSceneHandlers;
 
-void UpdateHomeClockScene(struct HomeClockScene *clock);
 void InitHomeClockScene(struct HomeClockScene *clockScene);
-void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y);
+void UpdateHomeClockScene(struct HomeClockScene *clock);
 
 static inline void AdvanceSlideAtFrame(struct CellSlide *slide, s32 frame) {
     s32 frameCount;

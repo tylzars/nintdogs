@@ -1,5 +1,4 @@
 #include "code_02078674.h"
-#include "linked_list_add_remove_and_walk.h"
 
 NNSG3dResTexPatAnmFV *NNSi_G3dGetTexPatAnmFV(const NNSG3dResTexPatAnm *pPatAnm, u32 idx, u32 frame) {
     NNSG3dResDictTexPatAnmData *patData;

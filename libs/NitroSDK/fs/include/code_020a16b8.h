@@ -1,15 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct DogHotelTopScene;
-struct DogHotelMenu;
-struct HotelCountText;
-struct HotelSelectScene;
-struct SceneHandlers;
 
 struct DogHotelMenu {
     /* 0 */ s32 mChoice;
@@ -38,11 +29,11 @@ struct HotelCountText {
 
 extern struct SceneHandlers gDogHotelTopSceneHandlers;
 
-void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene);
-void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene);
-void NopDogHotelTopSceneAfterTransfer(void);
-void DogHotelTopSceneBeforeTransfer(struct DogHotelTopScene *scene);
-void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene);
-void SetupDogHotelTopSceneMain(struct DogHotelTopScene *scene);
-void NopUpdateDogHotelTopScene(void);
 void InitDogHotelTopScene(void);
+void NopUpdateDogHotelTopScene(void);
+void SetupDogHotelTopSceneMain(struct DogHotelTopScene *scene);
+void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene);
+void DogHotelTopSceneBeforeTransfer(struct DogHotelTopScene *scene);
+void NopDogHotelTopSceneAfterTransfer(void);
+void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene);
+void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene);

@@ -1,19 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020d21e4.h"
 #include "code_0209d0ac.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "main/code_020c665c.h"
-#include "main/code_020c6858.h"
-#include "main/code_020d21e4.h"
-
-struct OptionBirthScene;
-struct OwnerIconScene;
-struct MarkerOffset;
-struct SceneHandlers;
 
 struct MarkerOffset {
     /* 0 */ s16 mX;
@@ -44,8 +32,8 @@ extern const u8 gOwnerIconSlotCellIds[];
 extern const u8 gOwnerIconRectIds[];
 extern const u8 gOwnerIconSlideCellIds[];
 
-void OwnerIconSceneBeforeTransfer(struct OwnerIconScene *scene);
-void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene);
-void NopSetupOwnerIconSceneMain(void);
-void NopUpdateOwnerIconScene(void);
 void InitOwnerIconScene(struct OwnerIconScene *scene);
+void NopUpdateOwnerIconScene(void);
+void NopSetupOwnerIconSceneMain(void);
+void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene);
+void OwnerIconSceneBeforeTransfer(struct OwnerIconScene *scene);

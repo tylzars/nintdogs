@@ -1,4 +1,5 @@
 #include "code_020645f0.h"
+#include "code_02065194.h"
 
 WMArm9Buf *WMi_GetSystemWork(void);
 u32 OS_RestoreInterrupts(u32 a);

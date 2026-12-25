@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-struct LiveTestScene;
-struct SceneHandlers;
-
 struct LiveTestScene {
     /* 0000 */ s32 mStateFrames;
     /* 0004 */ u8 pad_04[0x4];

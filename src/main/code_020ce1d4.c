@@ -1,21 +1,9 @@
 #include "main/code_020ce1d4.h"
-#include "main/code_020cd9f0.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "code_0206cbc4.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
-#include "main/code_020c8af0.h"
-#include "main/code_020c9180.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020cfe78.h"
 #include "main/data_021314d4.h"
+#include "main/code_020d0928.h"
 
 s32 GetHomeUnlockLevel(void) {
     return gSaveData->mMainData->mOwnerStatus.mHomeUnlockLevel;

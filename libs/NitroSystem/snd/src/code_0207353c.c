@@ -1,19 +1,11 @@
 #include "code_0207353c.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "code_02065194.h"
-#include "code_020703a4.h"
-#include "code_02071050.h"
-#include "code_02071e10.h"
-#include "code_02073090.h"
 #include "code_02087f84.h"
 #include "file_open_read_and_seek.h"
 #include "linked_list_add_remove_and_walk.h"
 #include "reentrant_thread_mutex.h"
-#include "sound_archive_open_and_lookup.h"
 #include "sound_archive_stream_player.h"
-#include "thread_creation_and_scheduling.h"
+#include "code_02071070.h"
 
 NNSFndList sStrmCommandList;
 OSMutex sStrmMutex;

@@ -1,10 +1,7 @@
 #pragma once
 
-#include "types.h"
-
 #include "code_02002e40.h"
 
-#include "main/code_020ec1ec.h"
 // Steps of a panel from taking it to closing it
 #define PANEL_STATE_CLOSED 0
 #define PANEL_STATE_SETUP_OPEN 1
@@ -19,14 +16,6 @@
 #define COUNT_NUMBER_ONE 3
 #define COUNT_NUMBER_ZERO 4
 #define COUNT_NUMBER_END 5
-
-struct NumberDisplay;
-struct PanelHandlers;
-struct CountNumberPanel;
-struct CountTxtPanel;
-struct DcPointPanel;
-struct PointNotice;
-struct PanelState;
 
 struct CountNumberPanel {
     /* 0 */ s32 mShownNumber;
@@ -52,8 +41,9 @@ struct DcPointPanel {
 };
 
 extern struct PanelHandlers *gPanels[];
+extern struct PanelState *gPanel;
 
-void UpdatePanel(void);
-void ClosePanel(void);
-void RequestPanel(s32 panelId);
 void InitPanel(struct PanelState *panel);
+void RequestPanel(s32 panelId);
+void ClosePanel(void);
+void UpdatePanel(void);

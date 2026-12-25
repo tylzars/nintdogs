@@ -1,15 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "main/code_020cd01c.h"
-
-struct ArrowCellIds;
-struct ArrowRectIds;
-struct ChoiceCellIds;
-struct OptionSystemScene;
 
 struct ArrowCellIds {
     /* 0 */ u8 mCellIds[2];
@@ -23,18 +14,6 @@ struct ArrowRectIds {
 struct ChoiceCellIds {
     /* 0 */ s8 mCellIds[3];
 };
-
-extern const u8 gOptionExitCells[];
-extern const u8 gOptionChoiceCounts[];
-extern const u8 gOptionSystemExitSlideCellIds[];
-extern const struct ArrowRectIds gOptionArrowRectIds[];
-extern const struct ArrowCellIds gOptionArrowCells[];
-extern const struct ChoiceCellIds gOptionChoiceCells[];
-extern const u8 gOptionSystemRowCellIds[];
-
-void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene);
-
-struct SceneHandlers;
 
 struct OptionSystemScene {
     /* 0000 */ s32 mState;
@@ -59,10 +38,19 @@ struct OptionSystemScene {
     /* 1c94 */ s32 mSavedChoice;
 };
 
+extern const u8 gOptionExitCells[];
+extern const u8 gOptionChoiceCounts[];
+extern const u8 gOptionSystemExitSlideCellIds[];
+extern const struct ArrowRectIds gOptionArrowRectIds[];
+extern const struct ArrowCellIds gOptionArrowCells[];
+extern const struct ChoiceCellIds gOptionChoiceCells[];
+extern const u8 gOptionSystemRowCellIds[];
+
 extern const u8 gOptionSystemBoxIds[];
 extern const u8 gOptionSystemLabelIds[];
 extern struct SceneHandlers gOptionSystemSceneHandlers;
 
-void NopSetupOptionSystemSceneMain(void);
-void NopUpdateOptionSystemScene(void);
 void InitOptionSystemScene(struct OptionSystemScene *scene);
+void NopUpdateOptionSystemScene(void);
+void NopSetupOptionSystemSceneMain(void);
+void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene);

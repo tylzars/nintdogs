@@ -2,12 +2,9 @@
 #include "code_020652a4.h"
 #include "code_02065508.h"
 #include "code_02067c84.h"
-#include "code_0207292c.h"
 #include "code_02088dd0.h"
-#include "code_020976e8.h"
 #include "code_020c608c.h"
-#include "main/code_02097cdc.h"
-#include "sound_archive_open_and_lookup.h"
+#include "code_02098c60.h"
 
 void SetVoiceInstrument(struct VoiceClip *voice, s32 bankId, s32 instrument) {
     NNSSndArcBankInfo *info;

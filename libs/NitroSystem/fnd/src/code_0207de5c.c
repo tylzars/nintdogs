@@ -1,4 +1,5 @@
 #include "code_0207de5c.h"
+#include "code_0207def0.h"
 
 void *AllocFromHead_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);
 void *AllocFromTail_(NNSiFndFrmHeapHead *frmHeap, u32 size, int alignment);

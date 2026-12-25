@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 
 // tiles of the grid on the screen map; the number tiles count up from the zero tile
@@ -9,7 +8,6 @@
 #define GRID_TILE_FILLED 2
 #define GRID_TILE_NUMBER 8
 #define GRID_SIZE_MAX 0x10
-struct GridEditor;
 
 struct GridEditor {
     /* 000 */ NNSFndHeapHandle mHeap;
@@ -26,10 +24,10 @@ extern const u16 gGridEditorPalette[];
 extern const u8 gGridEditorChars[];
 extern struct GridEditor *gGridEditor;
 
-void RefreshGridRunCounts(void);
-void ClearGridCells(void);
-void InitGridEditorMap(void);
-s32 RunGridEditor(void);
-void UploadGridEditorMap(void);
-void UpdateGridEditor(void);
 void InitGridEditor(void);
+void UpdateGridEditor(void);
+void UploadGridEditorMap(void);
+s32 RunGridEditor(void);
+void InitGridEditorMap(void);
+void ClearGridCells(void);
+void RefreshGridRunCounts(void);

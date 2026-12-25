@@ -1,6 +1,7 @@
-#include "code_0200296c.h"
+#include "code_02002694.h"
+#include "power_request_lock_and_callback.h"
+#include "code_02002cb8.h"
 
-extern PMiWork PMi_Work;
 void PMi_SendPxiData(u32 data);
 BOOL PMi_Lock(void);
 

@@ -3,6 +3,7 @@
 #include "types.h"
 
 #define GX_DISPCNT_KEEP_MASK 0xfff0fff0
+
 typedef struct VramBankMasks {
     /* 00 */ u16 mLcdc;
     /* 02 */ u16 mBg;
@@ -20,17 +21,17 @@ typedef struct VramBankMasks {
 } VramBankMasks;
 
 extern VramBankMasks gVramBankMasks;
-
-void GXx_SetMasterBrightness_(vu16 *reg, s32 brightness);
-void GXS_SetGraphicsMode(u32 bgMode);
-void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As);
-void GX_DispOn(void);
-void GX_DispOff(void);
-u32 GX_VBlankIntr(BOOL enable);
-u32 GX_HBlankIntr(s32 enable);
-void GX_Init(void);
-void GX_InitGXState(void);
 extern u16 gDispOn;
 extern u32 GXi_DmaId;
 extern u16 gSavedDispMode;
 extern u16 gVramLockId;
+
+void GX_InitGXState(void);
+void GX_Init(void);
+u32 GX_HBlankIntr(s32 enable);
+u32 GX_VBlankIntr(BOOL enable);
+void GX_DispOff(void);
+void GX_DispOn(void);
+void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As);
+void GXS_SetGraphicsMode(u32 bgMode);
+void GXx_SetMasterBrightness_(vu16 *reg, s32 brightness);

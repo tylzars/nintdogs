@@ -1,8 +1,6 @@
 #include "code_020726e0.h"
-#include "code_020723ec.h"
 #include "code_020c6494.h"
 #include "sound_archive_data_loading.h"
-#include "sound_archive_open_and_lookup.h"
 #include "sound_command_requests.h"
 
 void func_0207271c(void *a0, u32 a1, NNSSndArc *a2, s32 a3) {

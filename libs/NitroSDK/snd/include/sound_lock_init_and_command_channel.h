@@ -1,6 +1,7 @@
 #pragma once
 
-#include "code_020701bc.h"
-#include "code_020702d4.h"
+#include "thread_creation_and_scheduling.h"
+
+extern OSMutex sSndMutex;
 
 void SND_Init(void);

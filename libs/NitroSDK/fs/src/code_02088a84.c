@@ -1,17 +1,21 @@
 #include "code_02088a84.h"
+#include "code_020652a4.h"
+#include "code_02065508.h"
+#include "code_02065fb0.h"
+#include "code_02087e70.h"
+#include "code_02087f84.h"
+#include "rom_archive_init_and_callbacks.h"
+#include "wireless_library_init_and_messaging.h"
 
 void DC_InvalidateRange(void *startAddr, u32 nBytes);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 void IC_InvalidateRange(void *startAddr, u32 nBytes);
-extern FSArchive fsi_arc_rom;
 BOOL FS_CloseFile(FSFile *file);
 void InitFile(FSFile *file);
 u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
 s32 FS_ReadFile(FSFile *a0, void *a1, s32 a2);
 u32 OpenFileFast(FSFile *file, FSFileID fileId);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
-extern OverlayTableImage fsi_ovt7;
-extern OverlayTableImage fsi_ovt9;
 
 s32 FSi_GetOverlayBinarySize(FSOverlayInfo *info) {
     if (info->mCompressedSizeAndFlags.bytes[3] & 1) {

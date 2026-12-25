@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_0209d0ac.h"
 
 #define HOTEL_ACTION_SWAP 0
@@ -24,9 +23,6 @@
 #define HOTEL_SELECT_STATE_SHOW_DOG 0xb
 #define HOTEL_SELECT_STATE_HIDE_DOG_WAIT 0xc
 #define HOTEL_SELECT_STATE_HIDE_DOG 0xd
-struct HotelSelectScene;
-struct DogName;
-struct SaveArea;
 
 struct HotelRowSlide {
     /* 0 */ s32 mOffsetX;
@@ -78,13 +74,9 @@ struct SaveArea {
     /* 10 */ void *mBuffers[2];
 };
 
-void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell);
-
-void SetupHotelSelectSceneMain(struct HotelSelectScene *scene);
-void NopUpdateHotelSelectScene(void);
-
-struct SceneHandlers;
-
 extern struct SceneHandlers gHotelSelectSceneHandlers;
 
 void InitHotelSelectScene(struct HotelSelectScene *scene);
+void NopUpdateHotelSelectScene(void);
+void SetupHotelSelectSceneMain(struct HotelSelectScene *scene);
+void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell);

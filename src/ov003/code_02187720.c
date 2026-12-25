@@ -1,20 +1,16 @@
 #include "ov003/code_02187720.h"
 #include "ov003/code_02187360.h"
-#include "code_02006fd8.h"
 #include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
 #include "code_020681f8.h"
-#include "code_02088dd0.h"
 #include "code_02089c24.h"
 #include "itcm/code_01ff8058.h"
 #include "main/code_020dbb00.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_02188bb0.h"
-#include "ov003/code_02189794.h"
 #include "registers.h"
-#include "code_02074848.h"
 #include "code_020a54c0.h"
+#include "main/code_020dc7dc.h"
+#include "code_020748c0.h"
 
 void UpdateDogState265(struct DogObject *dog) {
     UpdateDogState563(dog);

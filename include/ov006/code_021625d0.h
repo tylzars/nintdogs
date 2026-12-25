@@ -1,11 +1,14 @@
 #pragma once
 
 #include "types.h"
-#include "matrix_4x3_basic_2.h"
 
 struct DogObject;
 struct AgilityObstacle;
 struct MapToolEntry;
+
+extern struct AgilityObjects *gAgilityObjects;
+extern char *data_ov006_02163fd4;
+
 void NopUpdateAgilityObjects(void);
 void func_ov006_021627a8(void);
 void func_ov006_0216278c(struct DogObject *a0);

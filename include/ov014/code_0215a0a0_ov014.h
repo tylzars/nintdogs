@@ -1,14 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "code_0209be34.h"
 #include "code_02002e40.h"
-
-struct SizedTextCanvas;
-struct CameraPathData;
-struct Font;
-struct EventMessageScreen;
 
 struct EventMessageScreen {
     /* 000 */ s16 mSelectedChoice;
@@ -24,9 +17,9 @@ struct EventMessageScreen {
 extern u16 gEventMessagePalette[];
 extern struct EventMessageScreen *gEventMessageScreen;
 
-s32 RunEventMessageScreen(void);
-void UploadEventMessageText(void);
-void UpdateEventMessageScreen(void);
-void InitEventMessageScreen(void);
-void *CreateEventMessageView3d(NNSFndHeapHandle heap);
 void NopEventMessageCallback(void);
+void *CreateEventMessageView3d(NNSFndHeapHandle heap);
+void InitEventMessageScreen(void);
+void UpdateEventMessageScreen(void);
+void UploadEventMessageText(void);
+s32 RunEventMessageScreen(void);

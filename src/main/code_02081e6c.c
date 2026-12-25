@@ -1,18 +1,13 @@
 #include "main/code_02081e6c.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_02080f80.h"
 #include "code_02083d2c.h"
 #include "code_02084ea0.h"
-#include "code_020852e0.h"
 #include "code_0208532c.h"
 #include "code_0208546c.h"
 #include "code_02085618.h"
 #include "code_02085a98.h"
 #include "code_02084164.h"
+#include "code_020827fc.h"
 
 void UpdateParticleEmitter(struct SPLManager *mgr, struct ParticleEmitter *emtr, s32 unused) {
     ParticleInstance *next;

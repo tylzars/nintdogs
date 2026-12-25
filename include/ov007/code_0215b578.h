@@ -1,15 +1,10 @@
 #pragma once
 
-#include "types.h"
 #include "code_020649cc.h"
-#include "wireless_library_init_and_messaging.h"
 #include "code_0206dc00.h"
-#include "code_0206f6c4.h"
 
 struct WirelessLinkEvent;
-struct RelayBlockInfo;
-struct P2pParentPattern;
-struct P2pWork;
+
 #define BT_STATE_READY 0
 #define BT_STATE_ERROR 2
 #define RELAY_P2P_STATUS_HW_OFF 0
@@ -19,7 +14,6 @@ struct P2pWork;
 #define RELAY_P2P_STATUS_BUSY_BT 4
 #define RELAY_P2P_STATUS_ERROR 5
 #define RELAY_GGID 0x400058
-struct RelayP2pWork;
 
 struct RelayBlockInfo {
     /* 0 */ s32 mBlockId;
@@ -59,46 +53,45 @@ extern char *gRelayP2pStatusNames[6];
 extern struct RelayP2pWork *gRelayP2pWork;
 extern UserGameInfo gRelayUserGameInfo;
 
-void ReceiveP2pPowerOnReply(WirelessMessage *reply);
-void ReceiveP2pEndReply(WirelessMessage *reply);
-void ReceiveP2pShutdownPowerOnReply(WirelessMessage *reply);
-void ReceiveP2pEnableReply(WirelessMessage *reply);
-void SetP2pGameFoundCallback(s32 (*callback)());
-void SetP2pParentFilterCallback(s32 (*callback)());
-void SetP2pEventCallback(s32 (*callback)());
-void SetP2pReceiveCallback(s32 (*callback)());
-void SendP2pChildData(void *data, u16 size);
-void SendP2pParentData(void *data, u16 size);
-s32 GetP2pErrorCode(void);
-BOOL HasP2pError(void);
-BOOL IsP2pConnected(void);
-s32 GetP2pAid(void);
-s32 GetP2pState(void);
-void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2);
-BOOL StartP2pAsChild(void);
-BOOL StopP2pHardware(void);
-BOOL StartP2pHardware(void);
-void UpdateP2p(void);
-void InitP2p(s32 *heap, ParentParameter *parentParam);
-s32 PrintRelayP2pStatus(u8 line);
-
 extern u8 gRelayBlockUserId[32];
 extern s64 gRelayBlockRequestTick;
 extern s32 gRelayAidReceiving[];
 
-u8 PrintRelayChildData(u8 line);
-u8 PrintRelayParentData(u8 line);
-void ReceiveRelayBlockMessage(WBTCommand *message);
-void StartRelayPictTimer(void);
-BOOL ShouldAcceptRelayParent(void);
-void ReceiveRelayEvent(struct WirelessLinkEvent *event);
-void ReceiveRelayData(s32 aid, u8 *data, s32 size);
-BOOL IsRelayTransferDone(void);
-BOOL StartRelayBlockTransfer(void);
-BOOL IsRelayP2pChild(void);
-BOOL IsRelayPictActive(void);
-s32 GetRelayP2pStatus(void);
-BOOL IsRelayP2pHardwareOff(void);
-BOOL IsRelayP2pHardwareOn(void);
-void UpdateRelayP2p(void);
 void StopRelayP2p(void);
+void UpdateRelayP2p(void);
+BOOL IsRelayP2pHardwareOn(void);
+BOOL IsRelayP2pHardwareOff(void);
+s32 GetRelayP2pStatus(void);
+BOOL IsRelayPictActive(void);
+BOOL IsRelayP2pChild(void);
+BOOL StartRelayBlockTransfer(void);
+BOOL IsRelayTransferDone(void);
+void ReceiveRelayData(s32 aid, u8 *data, s32 size);
+void ReceiveRelayEvent(struct WirelessLinkEvent *event);
+BOOL ShouldAcceptRelayParent(void);
+void StartRelayPictTimer(void);
+void ReceiveRelayBlockMessage(WBTCommand *message);
+u8 PrintRelayParentData(u8 line);
+u8 PrintRelayChildData(u8 line);
+s32 PrintRelayP2pStatus(u8 line);
+void InitP2p(s32 *heap, ParentParameter *parentParam);
+void UpdateP2p(void);
+BOOL StartP2pHardware(void);
+BOOL StopP2pHardware(void);
+BOOL StartP2pAsChild(void);
+void DisconnectP2p(struct RelayP2pWork *a0, struct RelayP2pWork *a1, s32 a2);
+s32 GetP2pState(void);
+s32 GetP2pAid(void);
+BOOL IsP2pConnected(void);
+BOOL HasP2pError(void);
+s32 GetP2pErrorCode(void);
+void SendP2pParentData(void *data, u16 size);
+void SendP2pChildData(void *data, u16 size);
+void SetP2pReceiveCallback(s32 (*callback)());
+void SetP2pEventCallback(s32 (*callback)());
+void SetP2pParentFilterCallback(s32 (*callback)());
+void SetP2pGameFoundCallback(s32 (*callback)());
+void ReceiveP2pEnableReply(WirelessMessage *reply);
+void ReceiveP2pShutdownPowerOnReply(WirelessMessage *reply);
+void ReceiveP2pEndReply(WirelessMessage *reply);
+void ReceiveP2pPowerOnReply(WirelessMessage *reply);

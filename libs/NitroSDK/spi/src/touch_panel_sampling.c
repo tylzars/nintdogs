@@ -1,9 +1,10 @@
 #include "touch_panel_sampling.h"
 #include "arm_fifo_messaging.h"
+#include "code_02065194.h"
+#include "touch_panel_init_and_replies.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern TouchPanelState gTouchPanelState;
 
 // Sends the command word for one sample.
 void TP_RequestSamplingAsync(void) {

@@ -3,7 +3,7 @@
 #include "fifo_callback_and_command_translation.h"
 #include "microphone_start_stop_and_sleep_callbacks.h"
 #include "console_type_detection.h"
-#include "microphone_result_store_callback.h"
+#include "code_0206d090.h"
 
 void PXI_Init(void);
 extern u16 micInitialized;

@@ -1,21 +1,18 @@
 #include "code_0200245c.h"
 #include "code_02000b48.h"
-#include "code_020021f8.h"
 #include "code_0200231c.h"
 #include "code_02002694.h"
-#include "code_02002754.h"
 #include "code_020027c0.h"
 #include "code_020027fc.h"
-#include "code_02002a28.h"
 #include "code_02065194.h"
 #include "code_02066388.h"
 #include "code_02068744.h"
 #include "code_0207ed20.h"
 #include "code_0207f39c.h"
 #include "console_type_detection.h"
-#include "interrupt_callbacks_and_enable_mask.h"
 #include "power_management_commands.h"
 #include "registers.h"
+#include "code_02002cb8.h"
 
 static inline u32 ReadVblankCount(void) {
     return SYSTEM_WORK_PTR->mVblankCount;

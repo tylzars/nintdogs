@@ -1,17 +1,9 @@
 #pragma once
 
-#include "types.h"
+#include "code_02085d14.h"
 
 struct CellLayout;
 struct ShopDetailScene;
-struct BgFileNames;
-struct ShopDetailFileNames;
-struct ShopDogMessageIds;
-struct MessageFile;
-struct FlowLabelSection;
-struct FlowLabel;
-struct MessageIdSection;
-struct MessageFiles;
 
 struct BgFileNames {
     /* 0 */ char *mNclrName;
@@ -33,9 +25,6 @@ struct ShopDetailFileNames {
 struct ShopDogMessageIds {
     /* 00 */ u16 mMessageIds[5][2];
 };
-
-struct FlowNode;
-struct SceneHandlers;
 
 struct MessageFile {
     /* 00 */ u8 *mInfSection;
@@ -74,6 +63,19 @@ struct MessageFiles {
     /* 04 */ struct MessageFile *mMessages[14];
 };
 
+struct QuantityText {
+    /* 0 */ u16 mTimesSign;
+    /* 2 */ u16 mTens;
+    /* 4 */ u16 mOnes;
+    /* 6 */ u16 mEnd;
+};
+
+struct ShopTextBoxEntry {
+    /* 0 */ u16 mCell;
+    /* 2 */ u16 mLabel;
+    /* 4 */ s32 mBoxIndex;
+};
+
 extern const struct BgFileNames gShopUpBokasiBg00Names;
 extern const struct BgFileNames gShopUpBokasiBg02Names;
 extern const struct BgFileNames gShopUpBokasiBg05Names;
@@ -87,33 +89,11 @@ extern const struct BgFileNames gReformUpBg06Names;
 extern const struct BgFileNames gReformUpBg07Names;
 extern const struct BgFileNames gReformUpBg08Names;
 extern const struct ShopDetailFileNames gShopDetailFileNames[];
-extern struct MessageFiles *gMessageFiles;
 extern struct SceneHandlers gShopDetailSceneHandlers;
 
-void SetupShopDetailSceneMain(struct ShopDetailScene *scene);
-void NopUpdateShopDetailScene(void);
-void InitShopDetailScene(struct ShopDetailScene *scene);
-
-struct QuantityText;
-
-struct QuantityText {
-    /* 0 */ u16 mTimesSign;
-    /* 2 */ u16 mTens;
-    /* 4 */ u16 mOnes;
-    /* 6 */ u16 mEnd;
-};
-
-void UpdateShopDetailQuantity(struct ShopDetailScene *scene);
-
-#include "code_02085d14.h"
-
-struct ShopTextBoxEntry;
-
-struct ShopTextBoxEntry {
-    /* 0 */ u16 mCell;
-    /* 2 */ u16 mLabel;
-    /* 4 */ s32 mBoxIndex;
-};
-
-void UpdateShopDetailButtons(struct ShopDetailScene *scene);
 void InitShopDetailSingle(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout);
+void UpdateShopDetailButtons(struct ShopDetailScene *scene);
+void UpdateShopDetailQuantity(struct ShopDetailScene *scene);
+void InitShopDetailScene(struct ShopDetailScene *scene);
+void NopUpdateShopDetailScene(void);
+void SetupShopDetailSceneMain(struct ShopDetailScene *scene);

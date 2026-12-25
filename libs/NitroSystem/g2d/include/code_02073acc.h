@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "cell_data_unpack.h"
-#include "code_0200615c.h"
+
+struct OamEntry;
 
 extern const u16 gObjShapeHeight[][4];
 extern const u16 gObjShapeWidth[][4];

@@ -1,6 +1,11 @@
-#include "code_02071e20.h"
-#include "code_02070f98.h"
 #include "code_02087f84.h"
+#include "code_02087cd8.h"
+#include "code_02087e70.h"
+#include "code_020c531c.h"
+#include "code_0207de5c.h"
+#include "linked_list_add_remove_and_walk.h"
+#include "code_02072190.h"
+#include "sound_heap_allocation_and_levels.h"
 
 void NNS_FndInitList(NNSFndList *list, u16 offset);
 void func_02072190(NNSFndList *a0);
@@ -9,7 +14,6 @@ void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
 s32 SND_GetCurrentCommandTag(void);
 BOOL SND_FlushCommand(u32 flags);
 void SND_WaitForCommandProc(u32 tag);
-extern NNSSndArc *sCurrent;
 void InitFile(FSFile *file);
 u32 OpenFileFast(FSFile *file, FSFileID fileId);
 void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);

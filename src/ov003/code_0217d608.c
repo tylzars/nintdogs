@@ -1,13 +1,10 @@
 #include "ov003/code_0217d608.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
 #include "ov003/code_0218c400.h"
-#include "ov003/code_0218c7d0.h"
 #include "registers.h"
-#include "code_02074848.h"
-#include "code_020142a4.h"
+#include "main/code_020dc7dc.h"
+#include "code_020748c0.h"
 
 // Runs one frame of a pose state and says whether it changed the state.
 BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {

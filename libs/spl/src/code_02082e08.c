@@ -1,17 +1,13 @@
 #include "code_02082e08.h"
 #include "background_pointer_getters.h"
-#include "code_0200615c.h"
 #include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_02067028.h"
 #include "code_02067ef8.h"
 #include "code_020676f4.h"
 #include "code_0206810c.h"
-#include "code_02081aec.h"
-#include "code_02083c80.h"
 #include "code_02083d2c.h"
-#include "vector_by_matrix_multiply.h"
 #include "sin_cos_table.h"
+#include "registers.h"
 
 static inline void ComputeBillboardScaleAndPos(struct SPLManager *mgr, ParticleInstance *ptcl, s32 *scaleX, s32 *scaleY,
                                                s32 baseScale, Vec3 *pos) {

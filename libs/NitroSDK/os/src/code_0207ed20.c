@@ -1,8 +1,6 @@
 #include "code_0207ed20.h"
 #include "registers.h"
 
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
-
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg) {
     u32 savedMask;
     u32 irqNo;

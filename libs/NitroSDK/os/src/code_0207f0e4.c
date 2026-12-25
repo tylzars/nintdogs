@@ -3,7 +3,6 @@
 #include "code_0207f0b4.h"
 #include "code_0207f124.h"
 #include "code_0207f1b4.h"
-#include "lock_word_and_bus_ownership.h"
 
 void OS_UnlockCartridge(s32 lockID) {
     ((s32(*)(s32, OSLockWord *, void (*)(void), BOOL)) OSi_DoUnlockByWord)(lockID, &SYSTEM_WORK_PTR->mLockCartridge,

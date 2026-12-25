@@ -1,4 +1,5 @@
 #include "code_02066724.h"
+#include "code_0206670c.h"
 
 void ComputeMtx22Product(const struct MtxFx22 *lhs, const struct MtxFx22 *rhs, struct MtxFx22 *product) {
     struct MtxFx22 tmp;

@@ -1,7 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "code_020703a4.h"
 #include "code_02070f98.h"
 #include "code_02071e20.h"
 
@@ -15,5 +13,5 @@ typedef struct NNSSndHeapBlock {
     /* 18 */ u8 mPadding[8];
 } NNSSndHeapBlock;
 
-s32 NNS_SndHeapSaveState(NNSSndHeap *heap);
 void *NNS_SndHeapAlloc(NNSSndHeap *heap, u32 size, NNSSndHeapDisposeCallback callback, void *data1, u32 data2);
+s32 NNS_SndHeapSaveState(NNSSndHeap *heap);

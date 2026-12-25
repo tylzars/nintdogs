@@ -1,6 +1,5 @@
 #include "sound_command_requests.h"
-#include "code_020701bc.h"
-#include "code_020702d4.h"
+#include "code_020c531c.h"
 
 void SND_PushCommand(SNDCommand *command);
 SNDCommand *SND_AllocCommand(u32 a0);

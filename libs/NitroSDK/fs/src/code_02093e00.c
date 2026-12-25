@@ -1,16 +1,10 @@
-#include "code_02093e00.h"
 #include "code_02094890.h"
-#include "code_02097004.h"
-#include "code_020972d4.h"
-#include "code_02094d9c.h"
 #include "code_02067c84.h"
 #include "code_02093754.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_02080ca4.h"
 #include "fixed_divide_and_square_root.h"
 #include "sin_cos_table.h"
+#include "code_02002e40.h"
 
 s32 BuildVoiceInput(struct VoiceEntry *input, s16 *samples, s32 *sampleCount, s32 gate, s16 peak) {
     s32 result;

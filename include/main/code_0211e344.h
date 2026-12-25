@@ -1,19 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020d21e4.h"
 #include "code_0209d0ac.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "main/code_020c665c.h"
-#include "main/code_020c6858.h"
-#include "main/code_020ec1ec.h"
-
-struct OwnerInfoRequest;
-struct OwnerInfoScene;
-struct OwnerInfoCellOffset;
-struct ButtonCellIds;
 
 struct OwnerInfoRequest {
     /* 0 */ s32 mSavedChoice;
@@ -58,16 +46,9 @@ struct ButtonCellIds {
     /* 0 */ u8 mCellIds[6];
 };
 
-extern const struct ButtonCellIds gOwnerInfoButtonCells[];
-
-void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene);
-
-void NopSetupOwnerInfoSceneMain(void);
-void NopUpdateOwnerInfoScene(void);
-
-struct SceneHandlers;
-
-extern const u8 gOwnerInfoDogCellIds[];
 extern struct SceneHandlers gOwnerInfoSceneHandlers;
 
 void InitOwnerInfoScene(struct OwnerInfoScene *scene);
+void NopUpdateOwnerInfoScene(void);
+void NopSetupOwnerInfoSceneMain(void);
+void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene);

@@ -1,4 +1,5 @@
 #include "code_0205ede4.h"
+#include "code_0205eb60.h"
 
 void *memcpy(void *dst, const void *src, u32 count);
 

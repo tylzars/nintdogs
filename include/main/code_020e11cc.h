@@ -1,11 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-struct CompeFieldArgs;
+
 struct FieldModeWork;
-struct CompeEntrant;
-struct CompePrizeTable;
 
 struct CompeEntrant {
     /* 0 */ s16 mPlace;
@@ -44,15 +41,15 @@ extern const struct CompePrizeTable gDiscDogPrizes;
 extern const struct CompePrizeTable gDogShowPrizes;
 extern const struct CompePrizeTable *gCompePrizeTables[];
 
-void PlaySoundAtTouch(void);
-void NopKennelIntroTaskCallback(void);
-struct FieldModeWork *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
-void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass);
-void ShuffleIndices(s16 *indices, u32 count, s32 *seed);
-void UpdateDiscDogCompeTask(struct FieldModeWork *task);
-void ApplyCompeResult(void *task, struct CompeFieldArgs *compe);
-s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score);
-s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place);
-void NopDiscDogCompeTaskCallback(void);
-struct FieldModeWork *CreateFieldExitTask(NNSFndHeapHandle heap, void *args);
 void UpdateFieldExitTask(struct FieldModeWork *task);
+struct FieldModeWork *CreateFieldExitTask(NNSFndHeapHandle heap, void *args);
+void NopDiscDogCompeTaskCallback(void);
+s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place);
+s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score);
+void ApplyCompeResult(void *task, struct CompeFieldArgs *compe);
+void UpdateDiscDogCompeTask(struct FieldModeWork *task);
+void ShuffleIndices(s16 *indices, u32 count, s32 *seed);
+void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass);
+struct FieldModeWork *CreateDiscDogCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
+void NopKennelIntroTaskCallback(void);
+void PlaySoundAtTouch(void);

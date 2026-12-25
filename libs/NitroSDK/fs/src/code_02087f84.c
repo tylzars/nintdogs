@@ -1,10 +1,14 @@
 #include "code_02087f84.h"
 #include "code_02087cd8.h"
+#include "code_020867a8.h"
+#include "code_02087670.h"
+#include "code_020877f0.h"
+#include "code_02087edc.h"
+#include "rom_archive_init_and_callbacks.h"
 
 extern u32 is_init;
 void FSi_InitRom(u32 dmaNo);
 u32 SendArchiveCommand(FSFile *a0, u32 a1);
-extern FileCommandData gCurrentDirectory;
 BOOL FS_WaitAsync(FSFile *a0);
 
 u32 is_init;

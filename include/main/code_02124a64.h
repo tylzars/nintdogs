@@ -1,9 +1,11 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 
 struct ItemObject;
+
+extern const s32 gWalkItemRadii[3];
+
 void InitWalkItem72(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitWalkItem73(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitWalkItem74(struct ItemObject *item, NNSFndHeapHandle heap);

@@ -1,5 +1,6 @@
 #include "code_0206a91c.h"
 #include "registers.h"
+#include "code_0206a78c.h"
 
 void G3X_ResetMtxStack(void);
 

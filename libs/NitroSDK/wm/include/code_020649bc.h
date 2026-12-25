@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "code_020649cc.h"
+#include "wireless_library_init_and_messaging.h"
 
 s32 WM_StartParent(WirelessMessageCallback callback);

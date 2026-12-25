@@ -1,13 +1,16 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_02120a10.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 
 struct DogReportScene;
+
 extern struct SceneHandlers gDogReportSceneHandlers;
+extern const u8 gDogReportEntryBoxIds[];
+extern const u8 gDogReportEntryLabelIds[];
+extern const u8 gDogReportCountLabelIds[];
+extern const u8 gDogReportCountBoxIds[];
+extern const u8 gDogReportCountCellIds[][2];
+extern const u8 gDogReportRankCellIds[][3];
 
 void InitDogReportScene(struct DogReportScene *scene);
 void NopUpdateDogReportScene(void);

@@ -1,9 +1,9 @@
 #include "code_0206f6c4.h"
 #include "code_02065194.h"
-#include "code_0206dc00.h"
 #include "code_0206f4a8.h"
 #include "code_0206fff8.h"
 #include "code_02070054.h"
+#include "code_0206fc80.h"
 
 s32 gLastReplyIndex = 1;
 

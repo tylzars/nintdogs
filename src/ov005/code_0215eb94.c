@@ -1,14 +1,5 @@
 #include "ov005/code_0215eb94.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
-#include "code_020681f8.h"
 #include "ov005/code_02164b18.h"
-#include "main/data_0213aa1c.h"
-#include "code_02074848.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
 
 BOOL IsHeldItemRubbingDog(struct DogObject *dog) {
     s32 state;

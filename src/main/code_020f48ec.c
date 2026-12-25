@@ -1,18 +1,10 @@
 #include "main/code_020f48ec.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_020142a4.h"
-#include "code_02070c3c.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "main/code_020f30a4.h"
 #include "main/code_02102570.h"
-#include "main/code_0210759c.h"
 #include "main/code_02107b64.h"
+#include "main/code_020ed274.h"
 
 void PlayCommonSoundWrapper(s32 index) {
     PlayCommonSound(index);

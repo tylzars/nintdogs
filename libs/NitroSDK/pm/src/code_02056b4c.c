@@ -1,9 +1,6 @@
 #include "code_02056b4c.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "main/code_02057d5c.h"
-#include "code_020142a4.h"
 
 static inline BOOL PickCondition0State632(struct DogObject *dog) {
     struct DogObject *target;

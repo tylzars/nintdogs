@@ -1,48 +1,20 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "fixed_vector_math_4.h"
 #include "code_02093754.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_020742bc.h"
 #include "model_set_and_texture_getters.h"
-#include "screen_data_unpack.h"
 #include "touch_panel_calibration_and_sampling.h"
 #include "real_time_clock_requests.h"
-
-extern const s16 gDogEffectFrames7[8];
-extern const s16 gDogEffectFrames11[12];
-
-struct NsbcaAnim;
-struct SizedTextCanvas;
-struct RTCDate;
-struct RTCTime;
-struct ClockAndTouch;
-void GetTouchData(TPData *samples, s32 count);
-s32 UploadTextCanvas(struct SizedTextCanvas *canvas, s32 tileX, s32 tileY);
-BOOL IsRtcDateValid(struct RTCDate *date);
-BOOL IsRtcTimeValid(struct RTCTime *time);
-void StoreRtcReading(RTCResult result, void *arg);
-s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time);
-struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap);
-s32 UpdateClockAndTouch(void);
-
-#include "render_object_resources_2.h"
 #include "matrix_4x3_basic_2.h"
 #include "code_0207cf7c.h"
 
-struct DogLayer0Anim;
-struct ParticleEmitter;
-struct DogObject;
-struct Unk02027b28B;
-struct DogSaveData;
-struct Motion;
-struct NNSSndSeqPlayer;
-struct DogSoundEmitter;
-struct CircleWipeState;
+struct SizedTextCanvas;
+
+#define DOG_CAMERA_MODE3_HOLD 0
+#define DOG_CAMERA_MODE3_ITEM 1
+#define DOG_CAMERA_MODE3_DOGS 2
 
 struct ActionTrickTable {
     /* 000 */ struct ActionTrick *mTrickVariants[79];
@@ -67,96 +39,6 @@ struct DogLayer0Anim {
     /* 6 */ s8 mTurnAnimPair;
     /* 7 */ s8 mSubPose;
 };
-
-extern void (*gDogEmitter51Callbacks[])(struct ParticleEmitter *);
-extern void (*gEmitter109Point2Callbacks[])(struct ParticleEmitter *);
-extern void (*gEmitter109Point1Callbacks[])(struct ParticleEmitter *);
-extern void (*gEmitter109Point0Callbacks[])(struct ParticleEmitter *);
-extern void (*gEmitter108Point2Callbacks[])(struct ParticleEmitter *);
-extern void (*gEmitter108Point1Callbacks[])(struct ParticleEmitter *);
-extern void (*gEmitter108Point0Callbacks[])(struct ParticleEmitter *);
-extern struct ActionTrick gTrick58Variants[2];
-extern struct ActionTrick gTrick62Variants[2];
-extern struct ActionTrick gTrick30Variants[2];
-extern struct ActionTrick gTrick34Variants[2];
-extern struct ActionTrick gTrick39Variants[2];
-extern struct ActionTrick gTrick19Variants[2];
-extern struct ActionTrick gTrick21Variants[2];
-extern struct ActionTrick gTrick55Variants[2];
-extern struct ActionTrick gTrick56Variants[2];
-extern struct ActionTrick gTrick57Variants[2];
-extern struct ActionTrick gTrick59Variants[2];
-extern struct ActionTrick gTrick60Variants[2];
-extern struct ActionTrick gTrick27Variants[2];
-extern struct ActionTrick gTrick22Variants[2];
-extern struct ActionTrick gTrick64Variants[2];
-extern struct ActionTrick gTrick20Variants[2];
-extern struct ActionTrick gTrick53Variants[2];
-extern struct ActionTrick gTrick28Variants[2];
-extern struct ActionTrick gNoTrickVariants[2];
-extern struct ActionTrick gTrick41Variants[2];
-extern struct ActionTrick gTrick69Variants[2];
-extern struct ActionTrick gTrick70Variants[2];
-extern struct ActionTrick gTrick75Variants[2];
-extern struct ActionTrick gTrick76Variants[2];
-extern struct ActionTrick gTrick68Variants[2];
-extern struct ActionTrick gTrick54Variants[2];
-extern struct ActionTrick gTrick40Variants[2];
-extern struct ActionTrick gTrick61Variants[2];
-extern struct ActionTrick gTrick26Variants[2];
-extern struct ActionTrick gTrick67Variants[2];
-extern struct ActionTrick gTrick73Variants[2];
-extern struct ActionTrick gTrick65Variants[2];
-extern struct ActionTrick gTrick50Variants[3];
-extern struct ActionTrick gTrick51Variants[3];
-extern struct ActionTrick gTrick74Variants[3];
-extern struct ActionTrick gTrick52Variants[3];
-extern struct ActionTrick gTrick24Variants[3];
-extern struct ActionTrick gTrick25Variants[3];
-extern struct ActionTrick gTrick6Variants[3];
-extern struct ActionTrick gTrick29Variants[3];
-extern struct ActionTrick gTrick31Variants[3];
-extern struct ActionTrick gTrick32Variants[3];
-extern struct ActionTrick gTrick33Variants[3];
-extern struct ActionTrick gTrick14Variants[3];
-extern struct ActionTrick gTrick36Variants[3];
-extern struct ActionTrick gTrick37Variants[3];
-extern struct ActionTrick gTrick38Variants[3];
-extern struct ActionTrick gTrick47Variants[3];
-extern struct ActionTrick gTrick3Variants[3];
-extern struct ActionTrick gTrick43Variants[3];
-extern struct ActionTrick gTrick8Variants[3];
-extern struct ActionTrick gTrick44Variants[3];
-extern struct ActionTrick gTrick45Variants[3];
-extern struct ActionTrick gTrick63Variants[3];
-extern struct ActionTrick gTrick9Variants[3];
-extern struct ActionTrick gTrick46Variants[3];
-extern struct ActionTrick gTrick23Variants[3];
-extern struct ActionTrick gTrick13Variants[3];
-extern struct ActionTrick gTrick42Variants[3];
-extern struct ActionTrick gTrick4Variants[3];
-extern struct ActionTrick gTrick49Variants[3];
-extern struct ActionTrick gTrick18Variants[3];
-extern struct ActionTrick gTrick17Variants[3];
-extern struct ActionTrick gTrick5Variants[3];
-extern struct ActionTrick gTrick7Variants[3];
-extern struct ActionTrick gTrick66Variants[4];
-extern struct ActionTrick gTrick1Variants[4];
-extern struct ActionTrick gTrick71Variants[4];
-extern struct ActionTrick gTrick72Variants[4];
-extern struct ActionTrick gTrick77Variants[4];
-extern struct ActionTrick gTrick15Variants[4];
-extern struct ActionTrick gTrick16Variants[4];
-extern struct ActionTrick gTuneTrickVariants[4];
-extern struct ActionTrick gTrick78Variants[5];
-extern struct ActionTrick gTrick10Variants[5];
-extern struct ActionTrick gTrick12Variants[5];
-extern struct ActionTrick gTrick48Variants[5];
-extern struct ActionTrick gTrick11Variants[7];
-extern struct ActionTrick gTrick35Variants[9];
-extern struct ActionTrick gTrick2Variants[10];
-extern struct ActionTrickTable gDogTrickVariantTables;
-extern struct DogLayer0Anim gDogMainAnims[612];
 
 struct Motion {
     /* 00 */ Vec3 mVelocity;
@@ -191,50 +73,6 @@ struct DogSoundEmitter {
     /* 8a */ u16 mPatternLimit;
 };
 
-extern NNSGfdVramTransferTask *gVramTransferQueue;
-
-struct SizedTextCanvas *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode);
-BOOL QueueResPlttTransfer(NNSG3dResTex *tex);
-BOOL QueueResTexTransfer(NNSG3dResTex *tex);
-NNSGfdVramTransferTask **ClearVramTransferQueuePointer(void);
-NNSGfdVramTransferTask **CreateVramTransferQueue(NNSFndHeapHandle heap);
-void StartShrinkingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
-void StartGrowingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
-void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
-void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
-void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe);
-void UpdateGrowingCircleWipe(struct CircleWipeState *wipe);
-void InitSubCircleWipe(void);
-void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows);
-void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line);
-void SetShrinkingWipeBrightness(struct CircleWipeState *wipe);
-void SetGrowingWipeBrightness(struct CircleWipeState *wipe);
-
-extern void (*gDogFloorEmitterCallbacks[])(struct ParticleEmitter *);
-
-extern Vec3 gEmitterRightOffset;
-extern Vec3 gEmitterLeftOffset;
-extern Vec3 gEmitterAboveOffset;
-extern void (*gLeftOfDogEmitterCallbacks[])(struct ParticleEmitter *);
-extern void (*gAboveDogEmitterCallbacks[])(struct ParticleEmitter *);
-
-extern void (*gDogEmitter16Callbacks[])(struct ParticleEmitter *);
-extern void (*gRightOfDogEmitterCallbacks[])(struct ParticleEmitter *);
-extern void (*gEmitter50Point1Callbacks[])(struct ParticleEmitter *);
-
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_0200658c.h"
-
-struct CameraView;
-struct UnlockEntry;
-struct PendingMessage;
-struct Unk020a72f0B;
-struct Unk020e85f4B;
-struct ItemKey;
-
 struct Unk020e85f4B {
     /* 0 */ s16 mUnk_00;
     /* 2 */ s16 mUnk_02;
@@ -250,8 +88,6 @@ struct PendingMessage {
     /* 2 */ s16 mIsMainScreen;
     /* 4 */ s32 mMessageId;
 };
-
-struct FieldCamera;
 
 struct ObjectNode {
     /* 00 */ u8 mNodeKind;
@@ -390,24 +226,6 @@ struct Unk020ea1a0 {
     /* 2 */ u16 mUnk_02;
 };
 
-extern struct FieldControl *gFieldControl;
-
-struct Unk0200ccc4Z;
-struct MapToolPoint;
-struct MapToolPath;
-struct DogCamera;
-struct DogCameraIdle;
-struct DogCameraMode3State;
-struct ModelObject;
-struct MatAnim;
-struct ModelRes;
-struct Unk020ca970;
-struct FieldModel;
-struct DollNodeLengths;
-struct ItemPhysicsParams;
-struct Field;
-struct AnimFrameState;
-
 struct MapToolPoint {
     /* 00 */ Vec3 mPos;
     /* 0c */ s32 pad_0c[6];
@@ -428,9 +246,6 @@ struct CameraView {
     /* 24 */ s32 mFov;
 };
 
-#define DOG_CAMERA_MODE3_HOLD 0
-#define DOG_CAMERA_MODE3_ITEM 1
-#define DOG_CAMERA_MODE3_DOGS 2
 struct DogCameraMode3State {
     /* 0 */ s16 mNextState;
     /* 2 */ s16 mState;
@@ -506,11 +321,6 @@ struct ModelRes {
     /* 10 */ NNSFndLink mLink;
 };
 
-struct Unk020ca970 {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ NNSG3dResFileHeader *mUnk_08;
-};
-
 struct FieldModel {
     /* 00 */ struct ModelObject mModelObject;
     /* 88 */ s32 mRecordPending;
@@ -549,30 +359,6 @@ struct Field {
     /* 24 */ void *mNsbma;
     /* 28 */ void *mVrNsbca;
 };
-
-extern struct Field *gField;
-
-#include "code_020742bc.h"
-#include "model_set_and_texture_getters.h"
-
-struct WanderPoint;
-struct MapToolGroup;
-struct ItemStatus;
-struct DogTrickVoices;
-struct DogTrickPatterns;
-struct Unk02074364B;
-struct SoundEmitter;
-struct Unk020ca530;
-struct FieldDogSlot;
-struct Model;
-struct ItemObject;
-struct MapToolData;
-struct DogManager;
-struct FieldSetup;
-struct DogCounters;
-struct DogTan;
-struct DogShadow;
-struct DogLoader;
 
 struct WanderPoint {
     /* 00 */ struct ObjectNode mNode;
@@ -860,11 +646,6 @@ struct DogTrickPatterns {
     /* 0 */ u8 mPatterns[20][0x40];
 };
 
-struct Unk02074364B {
-    /* 00 */ u8 pad_00[0x10];
-    /* 10 */ struct Unk02074364B *mUnk_10;
-};
-
 struct SoundEmitter {
     /* 00 */ s32 mPlayerCount;
     /* 04 */ u16 mLoopFlags;
@@ -898,29 +679,6 @@ struct MatAnim {
     /* 14 */ NNSG3dRenderObj *mRenderObj;
     /* 18 */ NNSG3dAnmObj *mAnmObj;
     /* 1c */ NNSG3dResTex *mTexture;
-};
-
-struct Unk020ca530 {
-    /* 00 */ struct ObjectNode mUnk_00;
-    /* 1c */ u16 mUnk_1c;
-    /* 1e */ u16 mUnk_1e;
-    /* 20 */ u16 mUnk_20;
-    /* 22 */ u16 mUnk_22;
-    /* 24 */ u16 mUnk_24;
-    /* 26 */ u16 mUnk_26;
-    /* 28 */ u16 mUnk_28;
-    /* 2a */ s16 mUnk_2a;
-    /* 2c */ s16 mUnk_2c;
-    /* 2e */ u8 pad_2e[0x2];
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ s32 mUnk_38;
-    /* 3c */ s32 mUnk_3c;
-    /* 40 */ s32 mUnk_40;
-    /* 44 */ s32 mUnk_44;
-    /* 48 */ u8 mUnk_48[0x30];
-    /* 78 */ struct ItemObject *mUnk_78[12];
-    /* a8 */ struct ItemObject *mUnk_a8;
 };
 
 struct FieldDogSlot {
@@ -1208,16 +966,6 @@ struct FieldSetup {
     /* 20 */ struct FieldDogSlot mDogSlots[3];
 };
 
-extern struct FieldSetup *gFieldSetup;
-struct ParticleList;
-struct EffectSystem;
-struct ParticleFileHeader;
-struct Unk021444acB;
-struct SPLManager;
-struct ParticleInstance;
-struct ParticleResource;
-struct ParticleTexture;
-
 struct ParticleList {
     /* 0 */ void *mFront;
     /* 4 */ s32 mCount;
@@ -1294,8 +1042,39 @@ struct SPLManager {
     /* 38 */ MtxFx43 *mRenderStateViewMatrix;
 };
 
-extern void (*gEmitter50Point0Callbacks[])(struct ParticleEmitter *);
-extern struct EffectSystem *gEffects;
+extern const s16 gDogEffectFrames7[8];
+extern const s16 gDogEffectFrames11[12];
+
+extern NNSGfdVramTransferTask *gVramTransferQueue;
+extern const s64 gMinNormalizeLengthSquared;
+extern struct CircleWipeState gSubCircleWipe;
+extern void (*const gLoadBgCharFunctions[])(void *, s32, u32);
+extern struct ClockAndTouch *gClockAndTouch;
+
+void SetGrowingWipeBrightness(struct CircleWipeState *wipe);
+void SetShrinkingWipeBrightness(struct CircleWipeState *wipe);
+void SetCircleWipeWindowLine(struct CircleWipeState *wipe, s32 line);
+void InitCircleWipe(struct CircleWipeState *wipe, s32 useWindows);
+void InitSubCircleWipe(void);
+void UpdateGrowingCircleWipe(struct CircleWipeState *wipe);
+void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe);
+void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
+void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 centerY, s32 frameCount);
+void StartGrowingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
+void StartShrinkingSubCircleWipe(s32 frameCount, s32 centerX, s32 centerY);
+NNSGfdVramTransferTask **CreateVramTransferQueue(NNSFndHeapHandle heap);
+NNSGfdVramTransferTask **ClearVramTransferQueuePointer(void);
+BOOL QueueResTexTransfer(NNSG3dResTex *tex);
+BOOL QueueResPlttTransfer(NNSG3dResTex *tex);
+struct SizedTextCanvas *CreateTextCanvas(NNSFndHeapHandle heap, s32 widthTiles, s32 heightTiles, s32 colorMode);
+s32 UploadTextCanvas(struct SizedTextCanvas *canvas, s32 tileX, s32 tileY);
+BOOL IsRtcDateValid(struct RTCDate *date);
+BOOL IsRtcTimeValid(struct RTCTime *time);
+void StoreRtcReading(RTCResult result, void *arg);
+s32 ReadRtcDateAndTime(struct RTCDate *date, struct RTCTime *time);
+struct ClockAndTouch *InitClockAndTouch(NNSFndHeapHandle heap);
+s32 UpdateClockAndTouch(void);
+void GetTouchData(TPData *samples, s32 count);
 
 static inline s32 IsDogChasingTarget_inline(struct DogObject *dog, s32 state, s32 targetId) {
     if (state >= 0x26c && state <= 0x26f && dog->mTargetId == targetId) {

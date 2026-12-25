@@ -1,12 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02085d14.h"
-#include "code_0209d0ac.h"
-#include "screen_data_unpack.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
+
+struct AccessoryListScene;
+
 // AccessoryListScene.mState
 #define ACCESSORY_STATE_INPUT 0
 #define ACCESSORY_STATE_PRESSED 1
@@ -19,7 +16,12 @@
 #define ACCESSORY_STATE_CHANGED 8
 #define ACCESSORY_STATE_CHANGED_END 9
 
-struct AccessoryListScene;
+extern const u16 gWornMarkCells[];
+extern const u16 gWearButtonCells[];
+extern const u16 gDogIconCells[];
+
+extern struct SceneHandlers gAccessoryListSceneHandlers;
+
 void InitAccessoryListScene(struct AccessoryListScene *list);
 void NopUpdateAccessoryListScene(void);
 void SetupAccessoryListSceneMain(struct AccessoryListScene *list);

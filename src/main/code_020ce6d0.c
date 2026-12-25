@@ -1,21 +1,12 @@
 #include "main/code_020ce6d0.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "code_0206cbc4.h"
 #include "code_02080d64.h"
 #include "code_02080df4.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
 #include "main/code_020cd01c.h"
-#include "main/code_020cd9f0.h"
-#include "main/code_020ce1d4.h"
 #include "main/code_020cf19c.h"
-#include "main/code_020c8af0.h"
-#include "main/code_020c9180.h"
 #include "reset_interrupts_halt_5.h"
 #include "main/data_021314d4.h"
+#include "main/code_020d0928.h"
 
 #define TRAINER_POINTS_MAX 0x1869f
 #define INTERIOR_ORDER_SECONDS 0x15180

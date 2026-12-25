@@ -1,9 +1,6 @@
 #include "ov006/code_0215a0a0_ov006.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "ov006/code_0215c4a4.h"
-#include "code_020142a4.h"
 
 void UpdateDogState1263(struct DogObject *dog) {
     func_ov006_0215dc14(dog, 3, 0x4ee, 1, 0, 1);

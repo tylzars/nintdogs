@@ -1,11 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020c9720.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "code_020b970c.h"
-#include "code_020ba0b0.h"
+
 // values of FieldCamera mControl and mNextControl
 #define FIELD_CAMERA_CONTROL_DOG 1
 #define FIELD_CAMERA_CONTROL_TITLE 4
@@ -14,20 +11,6 @@
 #define FIELD_CAMERA_CONTROL_AGILITY 7
 #define FIELD_CAMERA_CONTROL_DOG_SHOW 8
 #define FIELD_CAMERA_CONTROL_WALK 9
-
-struct Motion;
-struct CameraView;
-struct ItemCamera;
-struct CameraOrbitAngles;
-struct TitleCamera;
-struct DogCamera;
-struct WalkCamera;
-struct CameraPath;
-struct CameraPathData;
-struct CameraPathKey;
-struct AgilityCamera;
-struct DogShowCamera;
-struct FieldCamera;
 
 struct CameraPath {
     /* 00 */ struct CameraPathData *mData;
@@ -110,30 +93,29 @@ struct FieldCamera {
     /* 318 */ u8 mBathBrushCamera[0x4];
 };
 
-extern u16 gFieldCameraDebugSlot;
 extern struct FieldCamera *gFieldCamera;
 
-void PrintFieldCameraDebug(void);
-void UpdateFieldCamera(struct FieldCamera *camera);
-void SetWalkCameraDogSizedView(void);
-void HoldWalkCamera(void);
-void SetWalkCameraDogView(void);
-void SetDogShowCameraState(s32 choice);
-void HideAgilityCameraCloseView(void);
-void ShowAgilityCameraCloseView(s32 unused);
-void SetAgilityCameraFollowView(void);
-void SetAgilityCameraMarkerView(void);
-void SetDogCameraViewChoice(s32 choice);
-BOOL IsTitleCameraPathDone(void);
-void SkipTitleCameraPath(void);
-void StartTitleCameraSecondPath(void);
-void RequestCameraView(s32 view, s32 dogIndex);
-void ClearSelectedDog(void);
-void SetSelectedDog(s32 dogIndex);
-void GetFieldCameraPos(Vec3 *pos);
-BOOL IsFieldDogCameraInState18(void);
-BOOL IsDogCameraLow(void);
-s32 GetSelectedDogIndex(void);
-s32 GetFieldCameraMode(void);
-void SetFieldCameraMode(s32 mode);
 void ClearFieldCameraPointers(void);
+void SetFieldCameraMode(s32 mode);
+s32 GetFieldCameraMode(void);
+s32 GetSelectedDogIndex(void);
+BOOL IsDogCameraLow(void);
+BOOL IsFieldDogCameraInState18(void);
+void GetFieldCameraPos(Vec3 *pos);
+void SetSelectedDog(s32 dogIndex);
+void ClearSelectedDog(void);
+void RequestCameraView(s32 view, s32 dogIndex);
+void StartTitleCameraSecondPath(void);
+void SkipTitleCameraPath(void);
+BOOL IsTitleCameraPathDone(void);
+void SetDogCameraViewChoice(s32 choice);
+void SetAgilityCameraMarkerView(void);
+void SetAgilityCameraFollowView(void);
+void ShowAgilityCameraCloseView(s32 unused);
+void HideAgilityCameraCloseView(void);
+void SetDogShowCameraState(s32 choice);
+void SetWalkCameraDogView(void);
+void HoldWalkCamera(void);
+void SetWalkCameraDogSizedView(void);
+void UpdateFieldCamera(struct FieldCamera *camera);
+void PrintFieldCameraDebug(void);

@@ -1,11 +1,8 @@
 #include "main/code_02097cdc.h"
 #include "code_020652a4.h"
-#include "code_0207292c.h"
-#include "code_02088dd0.h"
-#include "code_020976e8.h"
 #include "code_020985d0.h"
 #include "code_020c608c.h"
-#include "sound_archive_open_and_lookup.h"
+#include "code_02098c60.h"
 
 // Cuts the recording at its loud stretches and hands the pieces out to the keys of an instrument.
 void SplitVoiceIntoKeys(struct VoiceSplitBuffer *work, struct VoiceClip *voice, s32 bankId, s32 instrument,

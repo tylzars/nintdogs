@@ -1,27 +1,19 @@
 #include "ov002/code_0215a0a0_ov002.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "code_0206cbc4.h"
 #include "code_0207e0d0.h"
 #include "code_0207e124.h"
 #include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
 #include "main/code_020d6808.h"
-#include "screen_data_unpack.h"
-#include "sound_archive_open_and_lookup.h"
 #include "vram_transfer_queue.h"
+#include "registers.h"
 #define WARNING_STATE_FADE_IN 0
 #define WARNING_STATE_WARNING 1
 #define WARNING_STATE_SWITCH 2
 #define WARNING_STATE_RATING 3
 #define WARNING_STATE_EXIT 4
-#include "registers.h"
 
 struct WarningScreen *gWarningScreen;
 

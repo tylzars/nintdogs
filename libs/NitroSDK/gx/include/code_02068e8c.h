@@ -1,5 +1,5 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 u32 disableBankForX_(u16 *group);

@@ -1,8 +1,8 @@
 #include "code_0200196c.h"
 #include "console_type_detection.h"
-#include "touch_panel_calibration_and_sampling.h"
+#include "code_02080ca4.h"
+#include "touch_panel_init_and_replies.h"
 
-extern TouchPanelState gTouchPanelState;
 void OS_Terminate(void);
 
 void TPi_TpCallback(u32 tag, u32 data, BOOL err) {

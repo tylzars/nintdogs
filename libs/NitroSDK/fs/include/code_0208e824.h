@@ -1,16 +1,27 @@
 #pragma once
 
 #include "types.h"
-#include "code_02070c3c.h"
-#include "data_02129424.h"
-#include "data_0212941c.h"
-#include "code_02088dd0.h"
-#include "code_02089c24.h"
+
+struct NNSSndSeqPlayer;
 
 // number of pooled sound players
 #define SOUND_PLAYER_COUNT 4
 // sequence archive of the common sounds
 #define SEQ_ARC_COMMON 0x13
+
+extern u16 gSoundTrackMask;
+extern s32 gAmbientFadeFrames;
+extern struct AmbientSound gAmbientSound;
+extern struct SoundPool gSoundPool;
+
+extern u16 gTalkVolumePercent;
+
+extern struct NNSSndSeqPlayer *gCommonSoundHandle;
+extern struct NNSSndSeqPlayer *gTalkSoundHandle[];
+
+s32 InitSoundPlayers(void);
+s32 UpdateSounds(void);
+void PlayRandomSequence(void);
 s32 PlaySound(s32 seqArcNo, s32 index);
 s32 PlayRampedSound(s32 seqArcNo, s32 index, s32 volume, s32 frames);
 s32 PlayLoopSound(s32 seqArcNo, s32 index, s32 volume, s32 frames);
@@ -54,19 +65,3 @@ void MoveAmbientVolume(s32 volume, s32 frames);
 void StopAmbient(s32 frames);
 void UpdateAmbient(void);
 s32 PlayAmbientEffect(s32 index);
-
-#include "main/code_020208f4.h"
-
-struct DogObject;
-struct TuneNote;
-struct DogSoundEmitter;
-struct TuneRecorder;
-
-extern s16 gNotePitchStep;
-extern s16 gCenterNote;
-extern struct TuneNote *gDogTrickPattern;
-extern struct TuneRecorder gTuneRecorder;
-
-void PlayRandomSequence(void);
-s32 UpdateSounds(void);
-s32 InitSoundPlayers(void);

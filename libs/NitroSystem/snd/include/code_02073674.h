@@ -1,9 +1,6 @@
 #pragma once
 
-#include "finished_command_and_player_status.h"
-
-#include "types.h"
-#include "code_0207353c.h"
+#include "code_02073090.h"
 
 extern NNSSndStrmPlayer sStrmPlayer[];
 

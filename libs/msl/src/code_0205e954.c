@@ -3,7 +3,6 @@
 #include "code_0205eb38.h"
 #include "code_02061db0.h"
 #include "print_memory_multibyte_write.h"
-#include "stream_write_and_wide_string_conversion.h"
 
 s32 wcstombs(char *dest, u16 *source, u32 limit) {
     u32 v1;

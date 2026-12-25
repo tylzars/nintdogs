@@ -1,7 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_020cd9f0.h"
+#include "code_02006fd8.h"
 
 extern const s16 gStartBreedCount;
 extern const u16 gSenderKind0UnlockItemId;

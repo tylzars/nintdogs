@@ -1,9 +1,9 @@
 #include "code_0200231c.h"
 #include "console_type_detection.h"
-#include "code_02002754.h"
 #include "code_020027fc.h"
+#include "registers.h"
+#include "code_02002cb8.h"
 
-extern u32 PMi_LCDCount;
 u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg);
 u32 PMi_SetLED(u32 status);
 

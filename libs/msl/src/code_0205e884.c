@@ -1,4 +1,5 @@
 #include "code_0205e884.h"
+#include "code_0205e954.h"
 
 void ConvertNewlinesNop(u8 *a0, u32 *a1);
 

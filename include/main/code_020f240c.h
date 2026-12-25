@@ -1,16 +1,9 @@
 #pragma once
 
-#include "types.h"
-#include "code_02085e88.h"
 #include "code_02085d14.h"
 
 struct CellLayout;
 struct TextBox;
-struct LayoutEntrySize;
-struct ObjShapeSize;
-struct TextBoxPool;
-struct Font;
-struct TextCanvas;
 
 struct LayoutEntrySize {
     /* 0 */ u8 mWidth;

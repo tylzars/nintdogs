@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 #define THREAD_STATE_PARKED 0
 #define THREAD_STATE_RUNNABLE 1
@@ -17,7 +17,7 @@ typedef struct TickReading {
     /* 04 */ u64 mOverflowCount;
 } TickReading;
 
-void OSi_SetTimerReserved(u32 timerNum);
-u64 OS_GetTick(void);
-void OSi_CountUpTick(void);
 void OS_InitTick(void);
+void OSi_CountUpTick(void);
+u64 OS_GetTick(void);
+void OSi_SetTimerReserved(u32 timerNum);

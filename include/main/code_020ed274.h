@@ -1,12 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
-#include "screen_data_unpack.h"
 
-struct Console;
 struct OamBuffer;
+
+extern struct Console *gConsole;
+
 s32 UpdateConsoleAfterTransfer(void);
 struct Console **ReleaseConsole(void);
 void UpdateConsoleDateTime(void);

@@ -1,10 +1,10 @@
 #pragma once
 
-#include "types.h"
 #include "code_020703a4.h"
 
 #define SOUND_CAPTURE_CHANNEL_BITS 0xa
 #define SOUND_CAPTURE_UNIT_BITS 0x3
+
 typedef void (*NNSSndCaptureCallback)(void *bufferL, void *bufferR, u32 len, u32 format, void *arg);
 
 typedef struct CaptureParam {
@@ -26,5 +26,5 @@ typedef struct CaptureParam {
     /* 48 */ u32 mFadeOutFlag;
     /* 4c */ s32 mVolume;
 } CaptureParam;
+
 void InitCaptureState(void);
-extern s32 sIsThreadCreated;

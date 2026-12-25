@@ -1,21 +1,4 @@
 #include "main/data_02132260.h"
-#include "main/code_02115084.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
-#include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffab98.h"
-#include "code_02088dd0.h"
-#include "code_02089c24.h"
-#include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
-#include "main/code_021143e8.h"
-#include "main/code_02114674.h"
-#include "code_020a6d78.h"
-#include "code_020a6ff8.h"
 
 const struct DogAccessory gDogAccessories[64] = {
     {0,

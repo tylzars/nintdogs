@@ -1,15 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020a2428.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
 #include "code_02088dd0.h"
-#include "main/code_020a2428.h"
 #include "main/code_020d21e4.h"
 #include "main/code_020cd9f0.h"
 #include "main/code_020dc7dc.h"
@@ -21,17 +13,6 @@
 #define CLOCK_BASE_YEAR 0x7d0
 // Breed of a dog slot that holds no dog.
 #define EMPTY_DOG_BREED 0xffff
-struct TimeStamp;
-struct RTCTime;
-struct ContestRecord;
-struct FriendSaveData;
-struct VoiceSaveData;
-struct RegistrySaveData;
-struct UnlockEntry;
-struct OptionSettings;
-struct FriendProfile;
-struct DogSaveData;
-struct SaveData;
 
 struct ContestRecord {
     /* 00 */ u16 mDogBreed;
@@ -127,16 +108,13 @@ struct SaveData {
 };
 
 extern const s32 gDaysInMonth[];
-extern struct SaveData *gSaveData;
-extern struct RTCTime gBootTime;
-extern struct RTCDate gBootDate;
 
-s64 MeasureSecondsSinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time);
-s32 ComputeDaysBetween(struct RTCDate *fromDate, struct RTCDate *toDate);
-void WriteTimeStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time);
-s32 IsTimeStampValid(struct TimeStamp *stamp);
-void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass, s32 place, s16 score, s16 time);
-s32 IsBetterContestResult(struct ContestRecord *record, s32 contest, s32 place, s32 score, s16 time);
-struct ContestRecord *GetContestRecord(s32 contest, s32 contestClass);
-void ClearFriendRecord(s32 index);
 struct FriendProfile *GetFriendRecord(s32 index);
+void ClearFriendRecord(s32 index);
+struct ContestRecord *GetContestRecord(s32 contest, s32 contestClass);
+s32 IsBetterContestResult(struct ContestRecord *record, s32 contest, s32 place, s32 score, s16 time);
+void SetBestContestRecord(struct DogSaveData *dog, s32 contest, s32 contestClass, s32 place, s16 score, s16 time);
+s32 IsTimeStampValid(struct TimeStamp *stamp);
+void WriteTimeStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time);
+s32 ComputeDaysBetween(struct RTCDate *fromDate, struct RTCDate *toDate);
+s64 MeasureSecondsSinceStamp(struct TimeStamp *stamp, struct RTCDate *date, struct RTCTime *time);

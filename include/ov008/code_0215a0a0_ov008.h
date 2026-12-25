@@ -1,12 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 
-struct View3d;
-struct ModelObject;
+struct OrbitCamera;
 struct ViewerDog;
-struct WinkViewer;
 
 struct WinkViewer {
     /* 00 */ struct View3d *mView3d;
@@ -19,12 +16,12 @@ struct WinkViewer {
 extern char gWinkNsbtpName[];
 extern struct WinkViewer *gWinkViewer;
 
-s32 RunWinkViewer(void);
-void NopDrawWinkViewerWhileFading(void);
-void UpdateWinkViewerWhileFading(void);
-void InitWinkViewer(void);
-struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap);
-void UpdateWinkViewerModel(struct ViewerDog *model);
-struct OrbitCamera *CreateWinkViewerCamera(s32 *heap);
-void UpdateWinkViewerCamera(struct OrbitCamera *camera);
 void NopWinkViewerCallback(void);
+void UpdateWinkViewerCamera(struct OrbitCamera *camera);
+struct OrbitCamera *CreateWinkViewerCamera(s32 *heap);
+void UpdateWinkViewerModel(struct ViewerDog *model);
+struct View3d *CreateWinkViewerView3d(NNSFndHeapHandle heap);
+void InitWinkViewer(void);
+void UpdateWinkViewerWhileFading(void);
+void NopDrawWinkViewerWhileFading(void);
+s32 RunWinkViewer(void);

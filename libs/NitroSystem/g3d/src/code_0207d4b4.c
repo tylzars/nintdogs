@@ -1,4 +1,5 @@
 #include "code_0207d4b4.h"
+#include "heap_expanded_allocator.h"
 
 u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap) {
     NNSiFndExpHeapMBlockHead *block;

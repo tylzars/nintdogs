@@ -1,14 +1,9 @@
 #include "ov004/code_0216ae44.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "code_0208cc84.h"
 #include "main/code_021247cc.h"
-#include "main/code_02124a64.h"
 #include "ov004/code_0215a0a0_ov004.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
+#include "main/code_020dc7dc.h"
 
 void EnterDogState1216(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x150;

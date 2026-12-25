@@ -1,7 +1,6 @@
 #include "registers.h"
 #include "code_02068744.h"
 #include "code_02068d10.h"
-#include "code_02068b0c.h"
 #include "code_02068e8c.h"
 
 s32 GX_DisableBankForBG(void) {

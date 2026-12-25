@@ -1,16 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "code_02006fd8.h"
 
-struct MessageWindow;
 struct SaveArea;
-struct OwnerProfile;
-struct DogSaveData;
-struct SaveEntry;
-struct OverlayEntry;
-struct Font;
 
 struct OwnerProfile {
     union {
@@ -73,20 +65,20 @@ extern char *gFontStems[2];
 extern struct Font *gFont;
 extern s32 gIsSleeping;
 
-void InitOwnerProfile(struct OwnerProfile *profile);
-void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed);
-s32 UpdateSaveQueue(s32 noWait);
-void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(void *), void *callbackArg);
-struct SaveArea *GetSaveBlock(s32 kind, s32 index);
-void *GetSaveMirrorData(struct SaveArea *block, s32 index);
-void *GetSaveEntryData(struct SaveArea *block, s32 index);
-void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid);
-void ReleaseOverlayEntry(void);
-void LoadOverlayEntry(s32 entryIndex);
-s32 RunOverlayEntry(s32 entryIndex, void *argument);
-void LoadFont(NNSFndHeapHandle heap);
-void ResetMessageWindow(void);
-void CloseMessageWindow(void);
+void RunMessageWindowDisplayCallback(void);
 struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 insertArg,
                                         u16 *(*insertCallback)(s32, s32), s32 isMainScreen);
-void RunMessageWindowDisplayCallback(void);
+void CloseMessageWindow(void);
+void ResetMessageWindow(void);
+void LoadFont(NNSFndHeapHandle heap);
+s32 RunOverlayEntry(s32 entryIndex, void *argument);
+void LoadOverlayEntry(s32 entryIndex);
+void ReleaseOverlayEntry(void);
+void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid);
+void *GetSaveEntryData(struct SaveArea *block, s32 index);
+void *GetSaveMirrorData(struct SaveArea *block, s32 index);
+struct SaveArea *GetSaveBlock(s32 kind, s32 index);
+void WriteSaveDataAsync(s32 cardOffset, void *data, s32 size, void (*callback)(void *), void *callbackArg);
+s32 UpdateSaveQueue(s32 noWait);
+void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed);
+void InitOwnerProfile(struct OwnerProfile *profile);

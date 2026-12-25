@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-struct DisplaySettings;
-struct ScreenSwap;
-
 struct ScreenSwap {
     /* 00 */ struct DisplaySettings *mDisplaySettings;
     /* 04 */ u16 mFlags;
@@ -26,6 +23,5 @@ extern u8 gFontTagName[];
 extern u8 gMsgwinTagName[];
 extern char gDbgfontNcgrPath[];
 extern char gDbgfontNclrPath[];
-extern struct ScreenSwap *gScreenSwap;
 
 void InitGame(void);

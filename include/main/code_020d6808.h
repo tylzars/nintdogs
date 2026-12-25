@@ -1,19 +1,9 @@
 #pragma once
 
-#include "code_020742bc.h"
-#include "types.h"
-#include "code_02071e20.h"
 #include "main/code_020d21e4.h"
 #include "code_02088dd0.h"
-#include "cell_data_unpack.h"
-#include "code_02085d14.h"
-#include "graphic_resource_unpack.h"
-#include "main/code_020c9720.h"
-
-struct MatAnim;
-struct ModelRes;
-struct Model;
-struct Bath;
+#include "code_0206b374.h"
+#include "code_0209b160.h"
 
 struct Bath {
     /* 00 */ struct GroupNode mRootNode;
@@ -34,28 +24,6 @@ struct Bath {
     /* 88 */ s32 mIsComplete;
     /* 8c */ s16 mCompleteTimer;
 };
-
-extern char *gFieldTagNames[];
-
-s32 LoadField(void *args);
-
-#include "main/code_020208f4.h"
-#include "code_0206b374.h"
-
-struct CellLayout;
-struct ParticleEmitter;
-struct Unk020d467c;
-struct RoadModelCopies;
-struct NNSG2dCharacterData;
-struct CompeLogo;
-struct DayColors;
-struct Road;
-struct ItemObject;
-struct CollarObject;
-struct LeadObject;
-struct Leads;
-struct ScreenMapData;
-struct AgiMap;
 
 struct RoadModelCopies {
     /* 0 */ struct ModelObject *mObjects[5];
@@ -159,27 +127,12 @@ struct AgiMap {
     /* 184 */ s32 mVisible;
 };
 
-void ReleaseField(void);
-
-struct WalkData;
-
 struct WalkData {
     /* 0 */ s32 mRoadId;
     /* 4 */ s16 mNpcRecordIndices[2];
     /* 8 */ s32 mNpcLevels[1];
     /* c */ s32 mSecondNpcLevel;
 };
-
-extern struct WalkData *gWalkData;
-extern struct DayColors *gDayColors;
-
-void *CreateFieldView3d(void *heap);
-
-#include "main/code_020cd9f0.h"
-#include "main/code_020ce1d4.h"
-#include "code_0209b160.h"
-struct Unk020e565c;
-struct FieldWork;
 
 struct Unk020e565c {
     /* 0000 */ u16 mUnk_00;
@@ -196,11 +149,16 @@ struct Unk020e565c {
     /* 74f2 */ u8 mMacAddress[0x6];
 };
 
+extern char *gFieldTagNames[];
+
 extern s16 gForcedAgLevel;
 extern s16 gForcedColNumber;
 
-void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level);
-void *GetAgLevelName(s32 level);
-struct FieldWork *CreateFieldWork(void *heap, void *args);
-void CompareOwnerMacCallback(void);
 void NopFieldEntryCallback(void);
+void CompareOwnerMacCallback(void);
+struct FieldWork *CreateFieldWork(void *heap, void *args);
+void *GetAgLevelName(s32 level);
+void LoadFieldColFile(NNSFndHeapHandle heap, s32 mapIndex, s32 level);
+void *CreateFieldView3d(void *heap);
+void ReleaseField(void);
+s32 LoadField(void *args);

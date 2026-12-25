@@ -1,13 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-
-struct View3d;
-struct DisplaySettings;
-struct OamBuffer;
-struct Console;
-struct ConsoleTestWork;
 
 struct ConsoleTestWork {
     /* 00 */ struct View3d *mScene;
@@ -24,11 +17,11 @@ struct ConsoleTestWork {
 extern u16 gConsoleTestText[16];
 extern struct ConsoleTestWork *gConsoleTestWork;
 
-s32 RunConsoleTestScreen(void);
-void DrawConsoleTestWhileFading(void);
-void UpdateConsoleTestWhileFading(void);
-void InitConsoleTestScreen(void);
-struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap);
-void InitConsoleTestWork(void *heap, s32 archiveKind);
-struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap);
 void NopConsoleTestCallback3(void);
+struct DisplaySettings *CreateConsoleTestDisplay(NNSFndHeapHandle heap);
+void InitConsoleTestWork(void *heap, s32 archiveKind);
+struct View3d *CreateConsoleTestScene(NNSFndHeapHandle heap);
+void InitConsoleTestScreen(void);
+void UpdateConsoleTestWhileFading(void);
+void DrawConsoleTestWhileFading(void);
+s32 RunConsoleTestScreen(void);

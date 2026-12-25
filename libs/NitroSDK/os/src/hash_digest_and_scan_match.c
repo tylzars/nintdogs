@@ -1,5 +1,6 @@
 #include "hash_digest_and_scan_match.h"
 #include "code_020bd3bc.h"
+#include "code_020652a4.h"
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);

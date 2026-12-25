@@ -1,16 +1,6 @@
 #pragma once
 
-#include "types.h"
-
-struct HomeScene;
 #include "main/code_020ec1ec.h"
-#include "code_0209b160.h"
-
-struct NumberDisplay;
-struct AnalogClockPanel;
-struct ShowerModePanel;
-struct SceneHandlers;
-struct PanelHandlers;
 
 struct AnalogClockPanel {
     /* 00 */ s32 mUnk_00;
@@ -35,20 +25,20 @@ extern struct PanelHandlers gAnalogClockPanelHandlers;
 extern u16 gAnalogClockFaceCells[];
 extern u16 gAnalogClockDateCells[];
 
-void AdvanceAnalogClockPanelClose(void);
-void NopSetupAnalogClockPanelClose(void);
-void AdvanceAnalogClockPanelOpen(void);
-void SetupAnalogClockPanelOpen(void);
-void AdvanceAnalogClockPanelMain(void);
-void NopSetupAnalogClockPanelMain(void);
-void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel);
-void InitAnalogClockPanel(struct AnalogClockPanel *panel);
-s32 GetShowerModeButton(void);
-void AdvanceShowerModePanelClose(void);
-void NopSetupShowerModePanelClose(void);
-void AdvanceShowerModePanelOpen(void);
-void NopSetupShowerModePanelOpen(void);
-void AdvanceShowerModePanelMain(struct ShowerModePanel *panel);
-void NopSetupShowerModePanelMain(void);
-void AdvanceShowerModePanel(struct ShowerModePanel *panel);
 void InitShowerModePanel(struct ShowerModePanel *panel);
+void AdvanceShowerModePanel(struct ShowerModePanel *panel);
+void NopSetupShowerModePanelMain(void);
+void AdvanceShowerModePanelMain(struct ShowerModePanel *panel);
+void NopSetupShowerModePanelOpen(void);
+void AdvanceShowerModePanelOpen(void);
+void NopSetupShowerModePanelClose(void);
+void AdvanceShowerModePanelClose(void);
+s32 GetShowerModeButton(void);
+void InitAnalogClockPanel(struct AnalogClockPanel *panel);
+void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel);
+void NopSetupAnalogClockPanelMain(void);
+void AdvanceAnalogClockPanelMain(void);
+void SetupAnalogClockPanelOpen(void);
+void AdvanceAnalogClockPanelOpen(void);
+void NopSetupAnalogClockPanelClose(void);
+void AdvanceAnalogClockPanelClose(void);

@@ -1,8 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "matrix_4x3_basic_2.h"
 
-struct AgiMap;
+extern struct AgiMap *gAgiMap;
+
 s32 GetAgiMapNumberCell(s32 number);
 struct AgiMap *SetAgiMapVisible(s32 isVisible);

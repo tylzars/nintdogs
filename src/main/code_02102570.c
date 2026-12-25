@@ -1,13 +1,9 @@
 #include "main/code_02102570.h"
-#include "code_020142a4.h"
 #include "code_02085c58.h"
-#include "code_02085d14.h"
-#include "code_02085e80.h"
 #include "code_0209d0ac.h"
 #include "main/code_020fbab8.h"
-#include "main/code_020fc540.h"
-#include "main/code_020fc3f4.h"
 #include "main/code_020fbc5c.h"
+#include "main/code_020ed274.h"
 
 struct CellState *SetCellOffset(s32 layer, s32 cell, s16 x, s32 y) {
     struct CellState *state;

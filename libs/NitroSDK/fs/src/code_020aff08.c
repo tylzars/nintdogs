@@ -1,12 +1,6 @@
 #include "code_020aff08.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_020aa218.h"
-#include "code_020af390.h"
-#include "code_020b182c.h"
 #include "code_020b1bec.h"
-#include "itcm/code_01ffab98.h"
 #include "main/code_020b0180.h"
 
 s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *faceWeights, s32 wallRadius,

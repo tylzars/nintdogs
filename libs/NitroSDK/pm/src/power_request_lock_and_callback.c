@@ -1,10 +1,9 @@
 #include "power_request_lock_and_callback.h"
-#include "code_02002754.h"
-#include "code_0200296c.h"
+#include "code_02065194.h"
+#include "code_02002cb8.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern PMiWork PMi_Work;
 
 BOOL PMi_Lock(void) {
     u32 enabled = OS_DisableInterrupts();

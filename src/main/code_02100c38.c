@@ -1,22 +1,10 @@
 #include "main/code_02100c38.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_020142a4.h"
-#include "code_02099660.h"
 #include "code_02099c68.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
-#include "code_0209d0ac.h"
 #include "main/code_020ff1b4.h"
-#include "main/code_020ff908.h"
 #include "main/code_02100dd8.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
-#include "main/code_02103658.h"
+#include "main/code_020ed274.h"
 
 // Fills one row of the accessory list
 void SetupAccessoryRow(s32 row, s32 itemIndex) {

@@ -1,16 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02002e40.h"
-#include "main/code_020cd9f0.h"
-
-struct CellState;
-struct WalkNpcLevels;
-struct WalkMeetStepGains;
-struct DogMapMark;
-struct ItemPickEntry;
-struct WalkMeetNpcs;
-struct WalkMap;
 
 struct WalkNpcLevels {
     /* 0 */ s32 mLevels[8];
@@ -31,81 +21,13 @@ struct WalkMeetNpcs {
     /* 0 */ s8 mNpcs[4];
 };
 
-extern const s8 gWalkMarkTiles[];
-extern const struct WalkMeetNpcs gWalkMeetNpcs[];
-extern const s8 gWalkPairNpcs[][2][2];
-extern struct WalkMeetStepGains gWalkMeetStepGains;
-extern struct WalkNpcLevels gWalkNpcLevels;
-extern struct WalkMap *gWalkMap;
-
-s32 GetWalkStepGain(void);
-BOOL HasWalkedMinSteps(void);
-void SetWalkDogAction80(void);
-void SetWalkDogAction82(void);
-void SetWalkDogAction81(void);
-void SetWalkEventReady(void);
-void SetWalkRoadItemReached(void);
-void ClearUntouchedRoadEffects(void);
-BOOL HasUntouchedRoadEffect(void);
-void RemoveUntouchedRoadEffect(void);
-void AddUntouchedRoadEffect(void);
-void ResumeWalkFromRandomStop(void);
-void ResumeWalkFromOldMark(void);
-void EndWalkMarkStop(s32 leaveMark);
-void EndWalkNpcMeet(void);
-void LoseWalkRoadItem(void);
-s32 GetWalkFindKind(void);
-s32 GetWalkRoadItemId(void);
-void CollectWalkFind(void);
-struct ItemPickEntry *GetWalkFoundItem(void);
-void RejectWalkRoute(void);
-void ConfirmWalkRoute(void);
-BOOL IsWalkRouteClosed(void);
-s32 GetWalkMapRoadAreaWrapper(void);
-void GetWalkPairNpc(s32 slot, s8 *npc, s32 *level);
-void AddWalkMeetStepGain(s32 result);
-s32 GetWalkMeetNpc(u8 *npc, s32 *level);
-s32 GetWalkReadyEvent(void);
-void ClearWalkMarkHighlights(void);
-s32 SetWalkMapBgScroll(void);
-
-struct TrainingBook;
-struct WalkCellState;
-
 struct WalkCellState {
     /* 0 */ struct CellState mCell;
 };
 
-void DrawWalkMap(void);
-void DrawWalkMapLayout(void);
-void DrawWalkFindSpots(void);
-void DrawWalkPairSpots(void);
-void DrawWalkRouteHead(void);
-
-void UpdateWalkMap(void);
-
-void UpdateWalkAlongRoute(void);
-
-void UpdateWalkStartScroll(void);
-
-struct WalkMarkRanges;
-
 struct WalkMarkRanges {
     /* 0 */ s32 mRanges[6][2];
 };
-
-extern struct WalkMarkRanges gWalkMarkRangesAlt;
-extern struct WalkMarkRanges gWalkMarkRanges;
-
-void UpdateWalkRouteConfirm(void);
-
-void UpdateWalkMapPageScroll(void);
-
-void UpdateWalkRouteDraw(void);
-
-struct WalkRoute;
-struct WalkOpenSidesData;
-struct WalkOpenSides;
 
 struct WalkOpenSides {
     /* 00 */ s32 mUp;
@@ -122,51 +44,14 @@ struct WalkOpenSidesData {
     /* 0 */ struct WalkOpenSides mSides;
 };
 
-extern const u8 gWalkAreaTileCounts[8];
-extern struct WalkOpenSidesData gWalkOpenSidesInit;
-
-void QueueWalkRouteTiles(void);
-s32 GetWalkMapRoadArea(void);
-
-extern const u8 gWalkMarkWidths[];
-
-s32 HighlightWalkMarksAt(s32 x, s32 y);
-void PickWalkRandomStops(void);
-void PickWalkMarkStops(void);
-BOOL MoveWalkMapPageByKeys(void);
-
-void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY);
-
-struct WalkTileOffset;
-
 struct WalkTileOffset {
     /* 0 */ s8 mX;
     /* 1 */ s8 mY;
 };
 
-extern const struct WalkTileOffset gWalkRouteTileOffsets[];
-
-void StepWalkRouteTo(u8 x, u8 y);
-void RemoveWalkRouteStep(void);
-
-void AddWalkRouteStep(u32 x, u32 y);
-
-struct WalkRouteTileTable;
-
 struct WalkRouteTileTable {
     /* 0 */ u8 mTiles[4][29];
 };
-
-extern struct WalkRouteTileTable gWalkRouteJoinTiles;
-
-BOOL DrawWalkRouteTile(s32 x, s32 y, s32 routeTile);
-BOOL CanWalkRouteEnterPlace(u8 x, u8 y);
-void RewindWalkRouteStep(void);
-BOOL MoveWalkMapPageToRoute(s32 apply);
-void ResetWalkRoute(void);
-
-struct WalkTileCounts;
-struct WalkMapBlockOrigin;
 
 struct WalkTileCounts {
     /* 0 */ u8 mCounts[8];
@@ -179,17 +64,89 @@ struct WalkMapBlockOrigin {
     /* 1 */ u8 mY;
 };
 
-extern const struct WalkMapBlockOrigin gWalkMapBlockOrigins[];
-extern const struct WalkTileCounts gWalkTileCounts;
-
-void ReadWalkPairSpots(void);
-void InitWalkMarkLayer(void);
-void InitWalkSpots(void);
-
-struct WalkBlockNames;
-
 struct WalkBlockNames {
     /* 0 */ char *mNames[4][4];
 };
 
+extern const s8 gWalkMarkTiles[];
+extern const struct WalkMeetNpcs gWalkMeetNpcs[];
+extern const s8 gWalkPairNpcs[][2][2];
+extern struct WalkMeetStepGains gWalkMeetStepGains;
+extern struct WalkNpcLevels gWalkNpcLevels;
+extern struct WalkMap *gWalkMap;
+
+extern struct WalkMarkRanges gWalkMarkRangesAlt;
+extern struct WalkMarkRanges gWalkMarkRanges;
+
+extern const u8 gWalkAreaTileCounts[8];
+extern struct WalkOpenSidesData gWalkOpenSidesInit;
+
+extern const u8 gWalkMarkWidths[];
+
+extern const struct WalkTileOffset gWalkRouteTileOffsets[];
+
+extern struct WalkRouteTileTable gWalkRouteJoinTiles;
+
+extern const struct WalkMapBlockOrigin gWalkMapBlockOrigins[];
+extern const struct WalkTileCounts gWalkTileCounts;
+
 void InitWalkMap(void *heap);
+void InitWalkSpots(void);
+void InitWalkMarkLayer(void);
+void ReadWalkPairSpots(void);
+void ResetWalkRoute(void);
+BOOL MoveWalkMapPageToRoute(s32 apply);
+void RewindWalkRouteStep(void);
+BOOL CanWalkRouteEnterPlace(u8 x, u8 y);
+BOOL DrawWalkRouteTile(s32 x, s32 y, s32 routeTile);
+void AddWalkRouteStep(u32 x, u32 y);
+void RemoveWalkRouteStep(void);
+void StepWalkRouteTo(u8 x, u8 y);
+void ExtendWalkRouteTo(u8 *x, u8 *y, u8 goalX, u8 goalY);
+BOOL MoveWalkMapPageByKeys(void);
+void PickWalkMarkStops(void);
+void PickWalkRandomStops(void);
+s32 HighlightWalkMarksAt(s32 x, s32 y);
+s32 GetWalkMapRoadArea(void);
+void QueueWalkRouteTiles(void);
+void UpdateWalkRouteDraw(void);
+void UpdateWalkMapPageScroll(void);
+void UpdateWalkRouteConfirm(void);
+void UpdateWalkStartScroll(void);
+void UpdateWalkAlongRoute(void);
+void UpdateWalkMap(void);
+void DrawWalkRouteHead(void);
+void DrawWalkPairSpots(void);
+void DrawWalkFindSpots(void);
+void DrawWalkMapLayout(void);
+void DrawWalkMap(void);
+s32 SetWalkMapBgScroll(void);
+void ClearWalkMarkHighlights(void);
+s32 GetWalkReadyEvent(void);
+s32 GetWalkMeetNpc(u8 *npc, s32 *level);
+void AddWalkMeetStepGain(s32 result);
+void GetWalkPairNpc(s32 slot, s8 *npc, s32 *level);
+s32 GetWalkMapRoadAreaWrapper(void);
+BOOL IsWalkRouteClosed(void);
+void ConfirmWalkRoute(void);
+void RejectWalkRoute(void);
+struct ItemPickEntry *GetWalkFoundItem(void);
+void CollectWalkFind(void);
+s32 GetWalkRoadItemId(void);
+s32 GetWalkFindKind(void);
+void LoseWalkRoadItem(void);
+void EndWalkNpcMeet(void);
+void EndWalkMarkStop(s32 leaveMark);
+void ResumeWalkFromOldMark(void);
+void ResumeWalkFromRandomStop(void);
+void AddUntouchedRoadEffect(void);
+void RemoveUntouchedRoadEffect(void);
+BOOL HasUntouchedRoadEffect(void);
+void ClearUntouchedRoadEffects(void);
+void SetWalkRoadItemReached(void);
+void SetWalkEventReady(void);
+void SetWalkDogAction81(void);
+void SetWalkDogAction82(void);
+void SetWalkDogAction80(void);
+BOOL HasWalkedMinSteps(void);
+s32 GetWalkStepGain(void);

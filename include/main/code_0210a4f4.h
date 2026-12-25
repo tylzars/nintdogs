@@ -1,24 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020e8bd4.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "main/code_020ec1ec.h"
-#include "main/code_020e8bd4.h"
-
-u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex);
 
 struct DogObject;
-struct NpcMessage;
-struct RecordPick;
-struct NpcMessageId;
-struct MessageTestScene;
-struct CountText;
-struct Quaternion;
-struct SceneHandlers;
-struct PanelHandlers;
 
 struct NpcMessage {
     /* 0 */ struct NpcMessageId mMessageId;
@@ -55,23 +39,26 @@ extern struct SceneHandlers gMessageTestSceneDesc;
 extern s32 gRecordClass;
 extern s32 gNpcMessageRandom;
 extern s32 gNpcMessageDoneFlags;
-extern struct PanelHandlers gCountTextFuncs;
+extern s32 gRecordCount;
+extern s32 gRecordIndex;
+extern u16 gRecordCountText[];
 
-u16 *GetRecordClassText(void);
-void PickNpcMessageRecord(struct NpcMessage *message);
-void SetNpcMessageStat7Variant(struct NpcMessage *message);
-void SetNpcMessageTrainerVariant(struct NpcMessage *message);
-void SetNpcMessagePointsVariant(struct NpcMessage *message);
-void SetNpcMessageKindVariant(struct NpcMessage *message);
-void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObject *dog);
-s32 ResetNpcMessages(void);
-void UpdateMessageTestFadeOut(struct MessageTestScene *fadeFrames);
-void SetupMessageTestFadeOut(struct MessageTestScene *fadeFrames);
-void UpdateMessageTestFadeIn(struct MessageTestScene *fadeFrames);
-void NopMessageTestSetupFadeIn(void);
-void NopMessageTestSlot20(void);
-void NopMessageTestDraw(void);
-void UpdateMessageTestMain(struct MessageTestScene *scene);
-void NopMessageTestSetupMain(void);
-void NopMessageTestUpdate(void);
 void InitMessageTestScene(struct MessageTestScene *a0);
+void NopMessageTestUpdate(void);
+void NopMessageTestSetupMain(void);
+void UpdateMessageTestMain(struct MessageTestScene *scene);
+void NopMessageTestDraw(void);
+void NopMessageTestSlot20(void);
+void NopMessageTestSetupFadeIn(void);
+void UpdateMessageTestFadeIn(struct MessageTestScene *fadeFrames);
+void SetupMessageTestFadeOut(struct MessageTestScene *fadeFrames);
+void UpdateMessageTestFadeOut(struct MessageTestScene *fadeFrames);
+s32 ResetNpcMessages(void);
+void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObject *dog);
+void SetNpcMessageKindVariant(struct NpcMessage *message);
+void SetNpcMessagePointsVariant(struct NpcMessage *message);
+void SetNpcMessageTrainerVariant(struct NpcMessage *message);
+void SetNpcMessageStat7Variant(struct NpcMessage *message);
+void PickNpcMessageRecord(struct NpcMessage *message);
+u16 *GetRecordClassText(void);
+u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex);

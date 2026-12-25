@@ -1,6 +1,9 @@
 #include "dma_copy_fill_wait_6.h"
 #include "code_0207ed20.h"
 #include "dma_and_halfword_copy_and_fill.h"
+#include "registers.h"
+#include "code_02065194.h"
+#include "card_block_read_and_reset_boot.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

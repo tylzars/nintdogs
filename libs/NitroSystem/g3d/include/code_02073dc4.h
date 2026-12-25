@@ -1,10 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "code_020742bc.h"
 #include "model_set_and_texture_getters.h"
-
-// Whole number to fixed-point and back (12 fraction bits).
 
 // Entry idx of a dictionary whose entries are all of type T, and the 16-byte name of entry idx.
 #define DICT_ENTRY(T, entries, idx) ((T *) ((entries)->mData + (entries)->mSizeUnit * (idx)))
@@ -53,11 +50,11 @@ typedef struct NNSG3dResDictPlttData {
     /* 02 */ u16 mFlag;
 } NNSG3dResDictPlttData;
 
-u32 NNS_G3dBindMdlSet(NNSG3dResMdlSet *a0, NNSG3dResTex *a1);
-u32 NNS_G3dBindMdlPltt(NNSG3dResMdl *a0, NNSG3dResTex *a1);
-void bindMdlPltt_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, NNSG3dResTex *a2,
-                           NNSG3dResDictPlttData *a3);
-int NNS_G3dBindMdlTex(NNSG3dResMdl *a0, NNSG3dResTex *a1);
+void NNS_G3dPlttLoad(NNSG3dResTex *a0, BOOL a1);
 void bindMdlTex_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, NNSG3dResTex *a2,
                           NNSG3dResDictTexData *a3);
-void NNS_G3dPlttLoad(NNSG3dResTex *a0, BOOL a1);
+int NNS_G3dBindMdlTex(NNSG3dResMdl *a0, NNSG3dResTex *a1);
+void bindMdlPltt_Internal_(NNSG3dResMat *a0, NNSG3dResDictTexToMatIdxData *a1, NNSG3dResTex *a2,
+                           NNSG3dResDictPlttData *a3);
+u32 NNS_G3dBindMdlPltt(NNSG3dResMdl *a0, NNSG3dResTex *a1);
+u32 NNS_G3dBindMdlSet(NNSG3dResMdlSet *a0, NNSG3dResTex *a1);

@@ -1,7 +1,6 @@
 #include "registers.h"
 #include "code_02068f70.h"
 #include "code_02068744.h"
-#include "code_02068d10.h"
 #include "code_0206906c.h"
 
 u32 GX_ResetBankForBGExtPltt(void) {

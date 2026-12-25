@@ -1,14 +1,10 @@
 #include "code_0207cc68.h"
 #include "code_0206ae88.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_020652a4.h"
 #include "code_0206b374.h"
 #include "code_0206b7ec.h"
 #include "code_0206b9f4.h"
 #include "code_0206bd0c.h"
-#include "code_0207cf7c.h"
 
 void (*const gTransferFunctions[36])() = {
     DoTransfer3dTex,

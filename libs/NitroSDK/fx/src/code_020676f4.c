@@ -1,5 +1,4 @@
 #include "code_020676f4.h"
-#include "main/code_020208f4.h"
 
 void ApplyTransToMtx43(MtxFx43 *src, MtxFx43 *dst, s32 x, s32 y, s32 z) {
     s32 m10;

@@ -1,14 +1,9 @@
 #include "ov003/code_02185a20.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
-#include "main/code_020dbb00.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_021805a8.h"
 #include "ov003/code_02187360.h"
-#include "ov003/code_02187720.h"
 #include "ov003/code_02189794.h"
+#include "main/code_020dc7dc.h"
 
 static inline void UpdateDogState361To364_inline(struct DogObject *dog, s32 pose, s32 nextState) {
     BOOL isPicked;

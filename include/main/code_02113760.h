@@ -1,21 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02085d14.h"
 #include "code_020aa218.h"
-#include "screen_data_unpack.h"
-
-struct NNSG2dCharacterData;
-struct CellLayout;
-struct ItemObject;
-struct CellState;
-struct PianoWork;
-struct PianoScreenData;
-struct ItemHeldParams;
-struct BallHeldParams;
 
 struct PianoWork {
     /* 000 */ s32 mInstrument;
@@ -48,12 +33,10 @@ struct BallHeldParams {
     /* 0 */ struct ItemHeldParams mParams;
 };
 
-extern struct BallHeldParams gBallHeldParams;
-
-void UpdatePianoDisplay(struct ItemObject *item);
-void DrawPiano(struct ItemObject *item);
-void UpdatePianoState(struct ItemObject *item);
-void UpdatePianoControls(struct ItemObject *item);
-void EnterPianoState(struct ItemObject *item);
-void NopRemovePianoItem(struct ItemObject *item);
 void InitPianoItem(struct ItemObject *item, s32 *heap);
+void NopRemovePianoItem(struct ItemObject *item);
+void EnterPianoState(struct ItemObject *item);
+void UpdatePianoControls(struct ItemObject *item);
+void UpdatePianoState(struct ItemObject *item);
+void DrawPiano(struct ItemObject *item);
+void UpdatePianoDisplay(struct ItemObject *item);

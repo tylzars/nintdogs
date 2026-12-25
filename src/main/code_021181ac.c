@@ -2,9 +2,9 @@
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_02067ef8.h"
-#include "code_020aa218.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020742bc.h"
+#include "itcm/code_01ffe698.h"
+#include "code_02006fd8.h"
 
 const s32 gDollNodeSwings[6] = {0, 1, 1, 1, 1, 1};
 

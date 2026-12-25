@@ -2,9 +2,7 @@
 
 #include "types.h"
 
-struct RectTable;
 struct KeyboardScene;
-struct KeyCharPair;
 
 struct KeyCharPair {
     /* 0 */ u16 *mFirstChar;
@@ -20,10 +18,10 @@ extern struct KeyboardScene *gKeyPairKeyboard;
 extern struct KeyCharPair *gKeyPairCursor;
 extern s32 gKeyPairTextIndex;
 
-void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);
-void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *pairs);
-void AddKeyboardChar(struct KeyboardScene *keyboard);
-void SetKeyboardKeyPalette(struct KeyboardScene *keyboard, s32 key, s32 palette);
-void PrintKeyboardText(struct KeyboardScene *keyboard);
-void SetupKeyboardSceneMain(struct KeyboardScene *result);
 void UpdateKeyboardScene(struct KeyboardScene *keyboard);
+void SetupKeyboardSceneMain(struct KeyboardScene *result);
+void PrintKeyboardText(struct KeyboardScene *keyboard);
+void SetKeyboardKeyPalette(struct KeyboardScene *keyboard, s32 key, s32 palette);
+void AddKeyboardChar(struct KeyboardScene *keyboard);
+void RemapKeyboardLastChar(struct KeyboardScene *keyboard, struct KeyCharPair *pairs);
+void PressJpKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);

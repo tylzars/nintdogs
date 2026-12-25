@@ -1,27 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 
-struct ItemObject;
 struct CameraView;
+struct ItemObject;
 struct DogObject;
-void ComputeFixedEyeDogView(struct CameraView *view, s32 dogIndex);
-void ComputeCircleAcrossView(struct CameraView *view, u16 yaw);
-void ComputeFieldCircleView(struct CameraView *view, u16 yaw);
-void ComputeOrbitView(struct CameraView *view, s32 radius, u16 yaw, s32 eyeHeight);
-s32 ComputeDogCenter(Vec3 *center);
-void FindOutermostDogs(s16 *leftSlot, s16 *rightSlot, Vec3 *eye, Vec3 *forward, Vec3 *side);
-s32 GetDogViewMargin(s32 dogIndex);
-void GetDogCameraTarget(struct DogObject *dog, Vec3 *target);
-
-#include "code_020a54c0.h"
-#include "code_020a5ee4.h"
-
-struct Motion;
-struct ItemCamera;
-struct DogCamera;
 
 extern s32 gFixedViewEyeX;
 extern s32 gFrontViewTargetHeightScale;
@@ -68,17 +51,6 @@ extern s32 gFixedViewEyeY;
 extern s32 gFixedViewTargetZ;
 extern s32 gWalkViewEyeX;
 
-void ComputeDogFrontView(struct CameraView *view, s32 dogIndex);
-void ComputeFixedView(struct CameraView *view);
-void ComputeWalkDogView(struct CameraView *view, s32 dogIndex);
-void ComputeAgilityCloseView(struct CameraView *view, s32 dogIndex);
-void ComputeAgilityFollowView(struct CameraView *view, s32 dogIndex);
-void ComputeItemFollowView(struct CameraView *view, struct ItemObject *item);
-void ComputeItemHeadingView(struct CameraView *view, struct ItemObject *item);
-void ComputeDogSizedNearView(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex);
-void ComputeDogSizedView2(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex);
-void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach);
-
 extern s32 gRandomDogViewFov;
 extern s32 gRandomDogViewRadiusScale;
 extern s32 gDogView19FovScale;
@@ -93,23 +65,10 @@ extern s32 gOneDogViewHeightBase;
 extern s32 gAllDogsSizedViewMaxFov;
 extern s32 gAllDogsSizedViewMinFov;
 extern s32 gFieldViewFov;
-extern s32 gCameraGroundTargetDistance;
 extern u16 gRandomItemViewYaw;
 extern u16 gRandomDogViewYaw;
 extern s32 gRandomItemViewHeight;
 extern s32 gRandomDogViewHeight;
-
-void ComputeRandomItemView(void *view, s32 dogIndex, struct ItemObject *item, s32 aspect);
-void RandomizeItemView(void);
-void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB,
-                          struct CameraView *eyeView, s32 aspect, s32 minFov, s32 maxFov);
-void ComputeRandomDogView(struct CameraView *view, s32 dogIndex);
-void RandomizeDogView(void);
-void ComputeDogView19(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogSizedView(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex);
-void ComputeAllDogsSizedView(struct CameraView *view, Vec3 *orbit, s32 aspect);
-void ComputeFieldView(struct CameraView *view, Vec3 *orbit);
-void ComputeItemView(struct CameraView *view, Vec3 *eyePos, struct ItemObject *item);
 
 extern s32 gDogShowView1FovScaleKind1;
 extern s32 gDogShowView1TargetHeightScaleKind1;
@@ -144,13 +103,6 @@ extern s32 gDogShowView0EyeHeightKind0;
 extern s32 gDogView15FovScale;
 extern s32 gDogView15TargetHeightScale;
 extern s32 gDogView15EyeHeight;
-
-void ComputeDogShowView1(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogShowView4(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogShowView3(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogShowView2(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogShowView0(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogView15(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
 
 extern s32 gDogView12FovScaleKind0;
 extern s32 gDogView12EyeHeightKind1;
@@ -188,10 +140,54 @@ extern s32 gDogView9EyeHeightKind1;
 extern s32 gDogView9FovScaleKind0;
 extern s32 gDogView9TargetHeightScaleKind0;
 extern s32 gDogView9EyeHeightKind0;
+extern s32 gDogTargetHeightScale;
+extern s32 gDogTargetFrontScale;
+extern s32 gOrbitViewFov;
+extern s32 gCircleViewFov;
+extern s32 gFixedEyeViewFrontScale;
+extern s32 gFixedEyeViewTargetHeightScale;
+extern s32 gFixedEyeViewFovScale;
+extern s32 gFixedEyeViewEyeZ;
+extern s32 gFixedEyeViewEyeY;
 
-void ComputeDogView14(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogView13(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogView12(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogView11(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
-void ComputeDogView10(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
 void ComputeDogView9(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogView10(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogView11(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogView12(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogView13(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogView14(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogView15(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogShowView0(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogShowView2(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogShowView3(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogShowView4(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeDogShowView1(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void ComputeItemView(struct CameraView *view, Vec3 *eyePos, struct ItemObject *item);
+void ComputeFieldView(struct CameraView *view, Vec3 *orbit);
+void ComputeAllDogsSizedView(struct CameraView *view, Vec3 *orbit, s32 aspect);
+void ComputeDogSizedView(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex);
+void ComputeDogView19(struct CameraView *view, Vec3 *eyePos, s32 dogIndex);
+void RandomizeDogView(void);
+void ComputeRandomDogView(struct CameraView *view, s32 dogIndex);
+void ComputeTwoSphereView(struct CameraView *view, void *pointA, s32 radiusA, void *pointB, s32 radiusB,
+                          struct CameraView *eyeView, s32 aspect, s32 minFov, s32 maxFov);
+void RandomizeItemView(void);
+void ComputeRandomItemView(void *view, s32 dogIndex, struct ItemObject *item, s32 aspect);
+void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach);
+void ComputeDogSizedView2(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex);
+void ComputeDogSizedNearView(struct CameraView *view, Vec3 *orbit, s32 aspect, s32 dogIndex);
+void ComputeItemHeadingView(struct CameraView *view, struct ItemObject *item);
+void ComputeItemFollowView(struct CameraView *view, struct ItemObject *item);
+void ComputeAgilityFollowView(struct CameraView *view, s32 dogIndex);
+void ComputeAgilityCloseView(struct CameraView *view, s32 dogIndex);
+void ComputeWalkDogView(struct CameraView *view, s32 dogIndex);
+void ComputeFixedView(struct CameraView *view);
+void ComputeDogFrontView(struct CameraView *view, s32 dogIndex);
+void ComputeFixedEyeDogView(struct CameraView *view, s32 dogIndex);
+void ComputeCircleAcrossView(struct CameraView *view, u16 yaw);
+void ComputeFieldCircleView(struct CameraView *view, u16 yaw);
+void ComputeOrbitView(struct CameraView *view, s32 radius, u16 yaw, s32 eyeHeight);
+s32 ComputeDogCenter(Vec3 *center);
+void FindOutermostDogs(s16 *leftSlot, s16 *rightSlot, Vec3 *eye, Vec3 *forward, Vec3 *side);
+s32 GetDogViewMargin(s32 dogIndex);
+void GetDogCameraTarget(struct DogObject *dog, Vec3 *target);

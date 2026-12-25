@@ -1,4 +1,5 @@
 #include "fixed_vector_operations.h"
+#include "registers.h"
 
 // Distance between two points, from the square root coprocessor.
 s32 VEC_Distance(const Vec3 *firstVec, const Vec3 *secondVec) {

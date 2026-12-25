@@ -1,9 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02093754.h"
-
-struct SlotGraphView;
 
 struct SlotGraphView {
     /* 0000 */ s32 mUnk_00[1];
@@ -35,5 +32,5 @@ struct SlotGraphView {
 
 extern struct SlotGraphView *gSlotGraphView;
 
-s32 RunSlotGraphScreen(void);
 void UploadSlotGraph(void);
+s32 RunSlotGraphScreen(void);

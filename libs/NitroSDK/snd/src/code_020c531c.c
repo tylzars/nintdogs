@@ -1,14 +1,11 @@
 #include "code_020c531c.h"
-#include "code_020c5b88.h"
-#include "code_020701bc.h"
-#include "code_020702d4.h"
 #include "code_0207fd10.h"
-#include "sound_lock_init_and_command_channel.h"
 #include "code_02065194.h"
 #include "arm_fifo_messaging.h"
 #include "code_02066388.h"
 #include "fifo_callback_and_command_translation.h"
-#include "thread_creation_and_scheduling.h"
+#include "code_020652a4.h"
+#include "code_020c5ce8.h"
 
 SNDCommand *sReserveListEnd;
 u32 sCurrentTag;
@@ -25,7 +22,6 @@ SNDCommand *SND_AllocCommand(u32 flags);
 extern SNDSharedWork sSharedWork;
 SNDCommand sCommandArray[256];
 void InitPXI(void);
-extern SNDSharedWork *SNDi_SharedWork;
 
 SNDSharedWork sSharedWork;
 

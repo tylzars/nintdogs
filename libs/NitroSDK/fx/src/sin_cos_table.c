@@ -1,5 +1,4 @@
 #include "sin_cos_table.h"
-#include "types.h"
 
 const s16 FX_SinCosTable_[8192] = {
     0,     4096,  6,     4096,  13,    4096,  19,    4096,  25,    4096,  31,    4096,  38,    4096,  44,    4096,

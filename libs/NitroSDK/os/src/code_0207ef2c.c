@@ -1,7 +1,6 @@
 #include "code_0207ef2c.h"
-
-extern u32 OSi_IrqThreadQueue;
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
+#include "code_0207eea0.h"
+#include "linked_list_add_remove_and_walk.h"
 
 void ClearThreadWakeBits(void) {
     *OFFSET_PTR(u16, &OSi_IrqThreadQueue, 0) = 0;

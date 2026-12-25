@@ -1,10 +1,14 @@
 #include "code_02087cd8.h"
 #include "touch_panel_calibration_and_sampling.h"
+#include "code_02065194.h"
+#include "code_020652a4.h"
+#include "code_020867a8.h"
+#include "code_02087670.h"
+#include "code_020879f4.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
-extern FSArchive *arc_list;
 
 u32 SeekFile(FSFile *file, s32 offset, s32 mode) {
     switch (mode) {

@@ -1,14 +1,13 @@
 #pragma once
 
-#include "types.h"
 #include "code_02085e88.h"
-#include "code_02085d14.h"
 
-struct Font;
 struct TextCanvas;
-struct TextAnchor;
 struct TextBox;
 struct TextBoxPool;
+
+extern struct TextBoxPool *gTextBoxPool;
+
 void DrawTextFixedPitch(struct Font *font, struct TextCanvas *canvas, struct TextAnchor alignX,
                         struct TextAnchor alignY, s32 spaceX, s32 spaceY, u16 *text, s32 color, s32 charWidth);
 void PrintObjTextBox(s32 layer, struct TextBox *boxes, s32 key, struct TextAnchor alignX, struct TextAnchor alignY,

@@ -1,4 +1,5 @@
-#include "code_020c4f44.h"
+#include "code_020c5b88.h"
+#include "sound_command_requests.h"
 
 u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
 void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg);

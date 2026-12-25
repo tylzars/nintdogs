@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 // The saved coprocessor state: divider operands and mode, square root operand and mode.
 typedef struct CPContext {
@@ -11,5 +11,5 @@ typedef struct CPContext {
     /* 1a */ u16 mSqrtMode;
 } CPContext;
 
-void CPi_RestoreContext(const CPContext *context);
 void CP_SaveContext(CPContext *context);
+void CPi_RestoreContext(const CPContext *context);

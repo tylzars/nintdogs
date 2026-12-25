@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020208f4.h"
 
 extern u8 gDogReactionWeights[];

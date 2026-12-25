@@ -1,4 +1,5 @@
 #include "code_020875f8.h"
+#include "code_02087cd8.h"
 
 s32 ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 s32 WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);

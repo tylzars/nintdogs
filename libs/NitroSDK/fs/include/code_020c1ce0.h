@@ -1,12 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_020bd3bc.h"
 
 struct DogCamera;
 struct FieldCamera;
 struct WalkCamera;
-void PrintBlockP2pDebug(void);
+
 void SetupAllDogsCamera(void *camera);
 struct DogCamera *NopUpdateAllDogsCamera(struct DogCamera *camera);
 void SetupHotelCamera(void *camera);
@@ -22,3 +21,4 @@ void PrintBathBrushCameraDebug(void *camera, s32 line);
 void InitWalkCamera();
 void UpdateWalkCamera(struct WalkCamera *camera, struct FieldCamera *fieldCamera);
 void PrintWalkCameraDebug(void *camera, s32 line);
+void PrintBlockP2pDebug(void);

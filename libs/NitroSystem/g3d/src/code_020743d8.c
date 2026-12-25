@@ -1,6 +1,7 @@
 #include "code_020743d8.h"
 #include "code_020744ec.h"
 #include "model_draw_state.h"
+#include "code_02074474.h"
 
 void updateHintVec_(u32 *a0, const NNSG3dAnmObj *a1);
 

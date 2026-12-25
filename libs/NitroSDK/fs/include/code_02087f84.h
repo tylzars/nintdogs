@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "sound_archive_open_and_lookup.h"
 
 #define FS_NAME_MAX 0x7f
@@ -67,12 +66,12 @@ typedef enum ArchiveCommand {
     ARCHIVE_COMMAND_INDEX_UNSET = 14
 } ArchiveCommand;
 
-BOOL FS_CloseFile(FSFile *file);
-BOOL FS_OpenFile(FSFile *file, const char *path);
-u32 OpenFileFast(FSFile *file, FSFileID fileId);
-u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
-u32 ConvertPathToFileID(FSFileID *fileId, const char *path);
-s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync);
-u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir);
-void InitFile(FSFile *file);
 void FS_Init(u32 dmaNo);
+void InitFile(FSFile *file);
+u32 FindPath(FSFile *file, const u8 *path, void *result, void *dir);
+s32 ReadFileCore(FSFile *file, void *dst, s32 len, u32 isAsync);
+u32 ConvertPathToFileID(FSFileID *fileId, const char *path);
+u32 OpenFileDirect(FSFile *file, FSArchive *arc, u32 start, u32 end, u32 fileId);
+u32 OpenFileFast(FSFile *file, FSFileID fileId);
+BOOL FS_OpenFile(FSFile *file, const char *path);
+BOOL FS_CloseFile(FSFile *file);

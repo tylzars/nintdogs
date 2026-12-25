@@ -1,9 +1,11 @@
 #pragma once
 
-#include "types.h"
 #include "matrix_4x3_basic_2.h"
 
 struct CountText;
+
+extern struct PanelHandlers gCountTextFuncs;
+
 void BlendMtxRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 ratio);
 void InitCountText(struct CountText *text);
 void NopCountTextAdvance(void);

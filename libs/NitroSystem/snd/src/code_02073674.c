@@ -1,11 +1,9 @@
 #include "code_02073674.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020703a4.h"
-#include "code_02071050.h"
 #include "code_0207353c.h"
 #include "code_020737fc.h"
 #include "sound_fader.h"
+#include "finished_command_and_player_status.h"
+#include "code_02071070.h"
 
 NNSSndStrmPlayer sStrmPlayer[4];
 

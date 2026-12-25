@@ -1,7 +1,6 @@
 #include "code_02080b4c.h"
 #include "tick_counter_and_alarm_init.h"
-#include "code_02080ba4.h"
-#include "code_0207ec80.h"
+#include "code_0207ed20.h"
 
 u16 OSi_UseAlarm;
 u32 OSi_AlarmQueue[2];

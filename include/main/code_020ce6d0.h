@@ -2,46 +2,46 @@
 
 #include "types.h"
 
-struct OptionSettings;
 struct OwnerProfile;
-struct UnlockEntry;
-struct FriendProfile;
 struct DogSaveData;
+struct UnlockEntry;
+struct OptionSettings;
 
 #define MONEY_MAX 0x5f5e0ff
+
 extern const s32 gTrainerRankMaxPoints[];
 
-void RaiseTutorialStage(s32 stage);
-s32 GetTutorialStage(void);
-struct OwnerProfile *GetOwnerProfile(void);
-void SetOwnerComment(u16 *comment);
-u16 *GetOwnerComment(void);
-void SetOwnerName(u16 *name);
-void *GetOwnerName(void);
-s32 GetTrainerRank(s32 points);
-s32 GetTrainerPoints(void);
-void AddTrainerPoints(s32 amount);
-BOOL IsBacklightAutoOffEnabled(void);
-BOOL IsClockShown(void);
-void SetClockDesign(s32 design);
-s32 RefreshClockDesign(void);
-s32 GetMicGain(void);
-void DisableWirelessSearch(void);
-s32 GetWirelessSearch(void);
-void SetDiscId(s32 discId);
-s32 NopSaveData();
-s32 ReturnFalseSaveData(void);
-s32 GetInteriorId(void);
-BOOL IsInteriorOrderPending(void);
-BOOL TryFinishInteriorOrder(void);
-void OrderInterior(u16 interiorId);
-void AddMoney(s32 amount);
-void SetMoney(s32 money);
-s32 GetMoney(void);
-BOOL IsMoneyBelowStart(void);
-void SetOwnerStatus(struct OptionSettings *status);
-void CopyOwnerStatus(struct OptionSettings *dest);
-struct FriendProfile *FindFriendByUnlock(struct UnlockEntry *unlock);
-struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog);
-void SetOwnerProfile(struct OwnerProfile *profile);
 void CopyOwnerProfile(struct OwnerProfile *dest);
+void SetOwnerProfile(struct OwnerProfile *profile);
+struct FriendProfile *FindFriendByDogOwner(struct DogSaveData *dog);
+struct FriendProfile *FindFriendByUnlock(struct UnlockEntry *unlock);
+void CopyOwnerStatus(struct OptionSettings *dest);
+void SetOwnerStatus(struct OptionSettings *status);
+BOOL IsMoneyBelowStart(void);
+s32 GetMoney(void);
+void SetMoney(s32 money);
+void AddMoney(s32 amount);
+void OrderInterior(u16 interiorId);
+BOOL TryFinishInteriorOrder(void);
+BOOL IsInteriorOrderPending(void);
+s32 GetInteriorId(void);
+s32 ReturnFalseSaveData(void);
+s32 NopSaveData();
+void SetDiscId(s32 discId);
+s32 GetWirelessSearch(void);
+void DisableWirelessSearch(void);
+s32 GetMicGain(void);
+s32 RefreshClockDesign(void);
+void SetClockDesign(s32 design);
+BOOL IsClockShown(void);
+BOOL IsBacklightAutoOffEnabled(void);
+void AddTrainerPoints(s32 amount);
+s32 GetTrainerPoints(void);
+s32 GetTrainerRank(s32 points);
+void *GetOwnerName(void);
+void SetOwnerName(u16 *name);
+u16 *GetOwnerComment(void);
+void SetOwnerComment(u16 *comment);
+struct OwnerProfile *GetOwnerProfile(void);
+s32 GetTutorialStage(void);
+void RaiseTutorialStage(s32 stage);

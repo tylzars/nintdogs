@@ -1,4 +1,5 @@
 #include "code_020c5b88.h"
+#include "code_020652a4.h"
 
 AlarmCallbackInfo sCallbackTable[8];
 

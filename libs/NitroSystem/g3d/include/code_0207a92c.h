@@ -1,8 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_020742bc.h"
-#include "code_0207a0dc.h"
+#include "model_draw_state.h"
 
 typedef struct NNSG3dResVisAnm {
     /* 00 */ NNSG3dResAnmHeader mAnmHeader;

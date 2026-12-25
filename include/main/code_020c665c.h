@@ -1,26 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
-#include "model_set_and_texture_getters.h"
-#include "sound_archive_open_and_lookup.h"
-
-struct DogSaveData;
-struct KennelDogEntry;
-struct NpcDogEntry;
-struct PaddedFile;
-struct DogIconImages;
-struct DogBreedInfo;
-struct FileManager;
-struct NNSG2dCharacterData;
-struct MicRecognizer;
-struct MicBlowResult;
 
 struct KennelDogEntry {
     /* 0 */ s32 pad_00[1];
@@ -59,13 +39,12 @@ struct MicRecognizer {
     /* 10 */ s32 mUnmatchedSound;
 };
 
-extern char *gOwnerIconCodes[];
 extern struct MicRecognizer *gMicRecognizer;
 
-void UpdateKeysAndTouch(void);
-void StopMicListening(void);
-void StartMicListening(void);
-void StopMicRecording(s32 entryIndex);
-void StartMicRecording(void);
-void UpdateMicRecognizer(void);
 struct MicRecognizer *InitMicRecognizer(NNSFndHeapHandle heap);
+void UpdateMicRecognizer(void);
+void StartMicRecording(void);
+void StopMicRecording(s32 entryIndex);
+void StartMicListening(void);
+void StopMicListening(void);
+void UpdateKeysAndTouch(void);

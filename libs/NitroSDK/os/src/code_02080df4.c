@@ -1,6 +1,6 @@
 #include "code_02080df4.h"
-#include "types.h"
 #include "console_type_detection.h"
+#include "code_020652a4.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 

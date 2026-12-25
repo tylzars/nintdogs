@@ -1,26 +1,18 @@
 #pragma once
 
-#include "types.h"
 #include "graphic_resource_unpack.h"
-#include "code_02085d14.h"
 #include "code_02002e40.h"
 
-struct LabelLayout;
 struct ShopDetailScene;
-struct ShopScene;
 struct CellLayout;
+struct LabelLayout;
 
-void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout,
-                            struct LabelLayout *labelLayout);
-void OpenShopLimitMessage(struct ShopDetailScene *scene);
-BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene);
-u16 *GetShopMessageInsert(s32 insertCode, s32 variant);
-void UpdateShopSceneLeave(struct ShopScene *scene);
-void SetupShopSceneLeave(struct ShopScene *scene);
-void UpdateShopSceneEnter(void);
-void SetupShopSceneEnter(struct ShopScene *scene);
-void NopShopSceneAfterTransfer(void);
-void ShopSceneBeforeTransfer(struct ShopScene *scene);
+// what the list does this frame
+#define SCROLL_LIST_STATE_INPUT 0
+#define SCROLL_LIST_STATE_STEP 1
+#define SCROLL_LIST_STATE_DRAG 2
+#define SCROLL_LIST_STATE_SETTLE 3
+#define SCROLL_LIST_STATE_FIXED 4
 
 struct ScrollBarLayout {
     /* 0 */ s32 mFirstCell;
@@ -28,12 +20,6 @@ struct ScrollBarLayout {
     /* 8 */ s32 mKnobMinY;
     /* c */ s32 mKnobMaxY;
 };
-// what the list does this frame
-#define SCROLL_LIST_STATE_INPUT 0
-#define SCROLL_LIST_STATE_STEP 1
-#define SCROLL_LIST_STATE_DRAG 2
-#define SCROLL_LIST_STATE_SETTLE 3
-#define SCROLL_LIST_STATE_FIXED 4
 
 struct ScrollList {
     /* 00 */ void (*mDrawRowCallback)(s32, s32);
@@ -79,19 +65,6 @@ struct ShopScene {
     /* 1cea */ u16 mDogMessageVariants[3];
 };
 
-void UpdateShopSceneMain(struct ShopScene *scene);
-void SetupShopSceneMain(struct ShopScene *scene);
-void NopUpdateShopScene(void);
-
-#include "screen_data_unpack.h"
-#include "main/code_020dc7dc.h"
-#include "code_0209be34.h"
-
-struct ObjRecord;
-struct DogIconImages;
-struct NNSG2dCharacterData;
-struct SceneHandlers;
-
 struct ShopListFileNames {
     /* 0 */ char *mObjNclrName;
     /* 4 */ char *mBgNclrName;
@@ -124,6 +97,20 @@ extern struct ScrollBarLayout gShopScrollBarLayout;
 extern struct SceneHandlers gShopSceneHandlers;
 
 void InitShopScene(struct ShopScene *scene);
+void NopUpdateShopScene(void);
+void SetupShopSceneMain(struct ShopScene *scene);
+void UpdateShopSceneMain(struct ShopScene *scene);
+void ShopSceneBeforeTransfer(struct ShopScene *scene);
+void NopShopSceneAfterTransfer(void);
+void SetupShopSceneEnter(struct ShopScene *scene);
+void UpdateShopSceneEnter(void);
+void SetupShopSceneLeave(struct ShopScene *scene);
+void UpdateShopSceneLeave(struct ShopScene *scene);
+u16 *GetShopMessageInsert(s32 insertCode, s32 variant);
+BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene);
+void OpenShopLimitMessage(struct ShopDetailScene *scene);
+void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout,
+                            struct LabelLayout *labelLayout);
 
 static inline s32 ComputeCellPaletteAttr(s32 palette, struct ObjRecord *record) {
     return (record->mAttr2 & ~0xf000) | palette;

@@ -1,6 +1,5 @@
 #include "code_0207f9bc.h"
-
-extern ThreadSystem gThreadSystem;
+#include "code_0207f3ec.h"
 
 s32 FindFreeThreadId(void) {
     s32 i;

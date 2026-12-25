@@ -1,4 +1,6 @@
 #include "code_02002694.h"
+#include "code_020029ec.h"
+#include "arm_fifo_messaging.h"
 
 u32 PMi_ReadRegister(u16 a0, u16 *a1);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);

@@ -1,10 +1,10 @@
 #include "code_0207f2ac.h"
 #include "registers.h"
-#include "types.h"
-#include "lock_word_and_bus_ownership.h"
 #include "real_time_clock_requests.h"
 #include "code_0207f1a4.h"
 #include "code_0207f244.h"
+#include "console_type_detection.h"
+#include "code_02002e40.h"
 
 void OSi_WaitByLoop(void);
 extern s32 gLockInitialized;

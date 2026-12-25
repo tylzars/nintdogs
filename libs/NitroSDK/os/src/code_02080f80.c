@@ -1,12 +1,5 @@
 #include "code_02080f80.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020852e0.h"
 #include "code_020827fc.h"
-#include "main/code_020208f4.h"
 #include "code_0205eb60.h"
 #include "code_020652a4.h"
 #include "code_02065508.h"
@@ -17,7 +10,6 @@
 #include "code_02085a64.h"
 #include "code_02085a98.h"
 #include "main/code_02081e6c.h"
-#include "registers.h"
 
 const u8 gScanDataSignature[4] = {0xf, 0, 0, 0};
 

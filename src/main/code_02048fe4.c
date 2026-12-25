@@ -1,11 +1,8 @@
 #include "main/code_02048fe4.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_02050aa4.h"
 #include "code_02050fb8.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020142a4.h"
 
 static inline BOOL IsBesideState661To665_inline(s16 state) {
     if (state >= 0x295 && state <= 0x299) {

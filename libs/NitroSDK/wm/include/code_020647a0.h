@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "wireless_library_init_and_messaging.h"
 
 typedef enum WirelessRequest {
@@ -79,6 +78,6 @@ typedef struct WirelessScanRequest {
     /* 0a */ u8 mBssid[6];
 } WirelessScanRequest;
 
-s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32 powerSave, u16 authMode);
-s32 WM_EndScan(WirelessMessageCallback callback);
 s32 StartScan(WirelessMessageCallback callback, void *param);
+s32 WM_EndScan(WirelessMessageCallback callback);
+s32 StartConnectEx(WirelessMessageCallback callback, void *info, void *ssid, s32 powerSave, u16 authMode);

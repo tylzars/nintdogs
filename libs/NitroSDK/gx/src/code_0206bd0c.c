@@ -1,12 +1,11 @@
 #include "code_0206bd0c.h"
 #include "code_0206c768.h"
 #include "code_02068f70.h"
-#include "types.h"
 #include "code_0206906c.h"
-#include "code_0206ae88.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "code_0206b374.h"
 #include "registers.h"
+#include "code_02068744.h"
 
 u32 sTexPltt;
 u32 gTexturePaletteLoadBankMask;
@@ -33,8 +32,6 @@ void GX_BeginLoadTex(void) {
     sTex = gTextureBlockTable[r].mSecondBase << 12;
     sTexLCDCBlk2 = gTextureBlockTable[r].mFirstSize << 12;
 }
-
-extern u32 GXi_DmaId;
 
 void GX_LoadTex(const void *src, u32 offset, u32 size) {
     u32 firstSize;
@@ -119,8 +116,6 @@ void GX_EndLoadTexPltt(void) {
     gTexturePaletteLoadBankMask = 0;
     sTexPltt = 0;
 }
-
-extern u32 GXi_DmaId;
 
 void GX_BeginLoadClearImage(void) {
     u32 mask = GX_ResetBankForClearImage();

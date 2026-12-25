@@ -1,14 +1,8 @@
-#include "ov003/code_02182a64.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "code_020a54c0.h"
-#include "code_020a5ee4.h"
 #include "ov003/code_0217fa7c.h"
 #include "ov003/code_021836e4.h"
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218c400.h"
-#include "ov003/code_0218c7d0.h"
 #include "ov003/code_0218c834.h"
 
 static inline void UpdateDogState469Common_inline(struct DogObject *dog, s32 frame) {

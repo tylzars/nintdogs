@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020fcfac.h"
 
 extern u16 gUsShiftKeyChars[];

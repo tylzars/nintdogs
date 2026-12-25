@@ -1,22 +1,14 @@
 #pragma once
 
-#include "types.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "screen_data_unpack.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
+#include "code_02071e20.h"
+
+struct KeyboardScene;
+
 // ItemGroupScene.mState
 #define ITEM_GROUP_STATE_INPUT 0
 #define ITEM_GROUP_STATE_PICKED 1
 #define ITEM_GROUP_STATE_BACK 2
 #define ITEM_GROUP_STATE_DONE -1
-
-struct RectTable;
-struct KeyboardScene;
-struct ItemGroupScene;
-struct Console;
-struct SceneHandlers;
 
 struct ItemGroupScene {
     /* 0000 */ s32 mWaitFrames;
@@ -29,22 +21,21 @@ struct ItemGroupScene {
 };
 
 extern struct SceneHandlers gItemGroupSceneHandlers;
-extern struct Console *gConsoleArchives;
 
-void PrintKeyboardKeys(struct KeyboardScene *keyboard);
-void SetKeyboardStartLayout(s32 layout);
-void SetKeyboardSizeKind(s32 sizeKind);
-s32 GetKeyboardResult(void);
-void ResetKeyboardInput(void);
-void UpdateItemGroupSceneLeave(void);
-void SetupItemGroupSceneLeave(struct ItemGroupScene *frames);
-void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames);
-void SetupItemGroupSceneEnter(struct ItemGroupScene *work);
-void NopItemGroupSceneAfterTransfer(void);
-void NopItemGroupSceneBeforeTransfer(void);
-void UpdateItemGroupSceneMain(struct ItemGroupScene *work);
-void SetupItemGroupSceneMain(struct ItemGroupScene *work);
-void NopUpdateItemGroupScene(void);
-void InitItemGroupScene(struct ItemGroupScene *param);
-NNSFndHeapHandle GetConsoleArchiveHeap(void);
 s32 IsConsoleHeapRecorded(void);
+NNSFndHeapHandle GetConsoleArchiveHeap(void);
+void InitItemGroupScene(struct ItemGroupScene *param);
+void NopUpdateItemGroupScene(void);
+void SetupItemGroupSceneMain(struct ItemGroupScene *work);
+void UpdateItemGroupSceneMain(struct ItemGroupScene *work);
+void NopItemGroupSceneBeforeTransfer(void);
+void NopItemGroupSceneAfterTransfer(void);
+void SetupItemGroupSceneEnter(struct ItemGroupScene *work);
+void UpdateItemGroupSceneEnter(struct ItemGroupScene *frames);
+void SetupItemGroupSceneLeave(struct ItemGroupScene *frames);
+void UpdateItemGroupSceneLeave(void);
+void ResetKeyboardInput(void);
+s32 GetKeyboardResult(void);
+void SetKeyboardSizeKind(s32 sizeKind);
+void SetKeyboardStartLayout(s32 layout);
+void PrintKeyboardKeys(struct KeyboardScene *keyboard);

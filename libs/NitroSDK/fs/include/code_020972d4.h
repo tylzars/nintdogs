@@ -1,13 +1,24 @@
 #pragma once
 
-#include "types.h"
-#include "code_02093e00.h"
-#include "code_0207d4dc.h"
 #include "code_02001fb8.h"
 
-struct MicSampleBlock;
-struct MicSampleBlock *GetMicSamples(void);
-BOOL IsMicSampling(void);
+extern u8 gMicBlockClearPending;
+extern s32 gMicAmpGain;
+extern u8 gMicMuteTimer;
+extern s16 *gMicReadPos;
+extern s32 gMicSkipTimer;
+extern BOOL gMicInitialized;
+extern BOOL gMicSampling;
+extern MICAutoParam gMicAutoParam;
+extern struct MicSampleBlock gMicSampleBlock;
+
+MICAutoParam *InitMicSampling(s16 *buffer, s32 size);
 s32 SetMicSampleRate(u32 samplesPerSecond);
+void StartMicSampling(void);
+void StopMicSampling(void);
 void SuspendMicInput(void);
 void ResumeMicInput(void);
+struct MicSampleBlock *ReadMicSamples(void);
+struct MicSampleBlock *GetMicSamples(void);
+void SetMicAmpGain(s32 gain);
+BOOL IsMicSampling(void);

@@ -1,16 +1,13 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
-#include "model_set_and_texture_getters.h"
-#include "render_object_resources_2.h"
-#include "code_020703a4.h"
-#include "code_020742bc.h"
+#include "main/code_020c8af0.h"
 
 struct NsbcaAnim;
-struct MatAnim;
-struct G3dManager;
-struct SbcFuncTable;
+
+extern void (*gSavedNodeDescFunc)(struct NNSG3dRS *, u32);
+
+extern struct GeBuffer gGeBuffer[];
+
 void SetNsbcaAnim(struct NsbcaAnim *anim, void *resource);
 struct MatAnim *CreateMatAnims(NNSFndHeapHandle heap, s32 kind, s32 count, NNSG3dRenderObj *renderObj,
                                NNSG3dResTex *tex);

@@ -1,8 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "lock_word_and_bus_ownership.h"
-#include "thread_creation_and_scheduling.h"
 
 #define BOOT_TYPE_MULTIBOOT 2
 #define SYSTEM_BUTTON_XY_CLOSED 0x8000
@@ -16,6 +14,10 @@
 #define HW_CHECK_DEBUGGER_BUF1 ((u16 *) 0x027ff814)
 
 #define HW_CHECK_DEBUGGER_BUF2 ((u16 *) 0x027ffc14)
+
+#define HW_MAIN_MEM_SYSTEM 0x027ffc00
+
+#define SYSTEM_WORK_PTR ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
 
 typedef struct CARDRomRegion {
     /* 00 */ u32 mOffset;
@@ -241,10 +243,6 @@ typedef struct OSSystemWork {
     /* 3fc */ u8 mUnk_3fc[4];
 } OSSystemWork;
 
-#define HW_MAIN_MEM_SYSTEM 0x027ffc00
-
-#define SYSTEM_WORK_PTR ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
-
-u32 OSi_IsRunOnDebugger(void);
-u32 OSi_GetDeviceType(void);
 u32 OS_GetConsoleType(void);
+u32 OSi_GetDeviceType(void);
+u32 OSi_IsRunOnDebugger(void);

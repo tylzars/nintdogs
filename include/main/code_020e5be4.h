@@ -2,6 +2,7 @@
 
 #include "types.h"
 
+struct CompeFieldArgs;
 struct FieldControl;
 
 struct DsTrickList {
@@ -45,19 +46,18 @@ struct DogShowModeWork {
     /* 60 */ s16 mJudgePenalties[3];
     /* 66 */ struct DsFreeTrick mFreeTricks[3];
 };
-struct CompeFieldArgs;
 
 extern u16 gEmptyWalkReturnText[];
 
-void UpdateWalkMapFieldState(struct FieldControl *control);
-BOOL TryLeaveWalkMap(struct FieldControl *control);
-void UpdateWalkRouteConfirmFieldState(struct FieldControl *control);
-void UpdateWalkRouteFieldState(struct FieldControl *control);
-u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant);
-void UpdateAgilityRunFieldState(struct FieldControl *control);
-void UpdateAgilityRunCourse(struct FieldControl *control);
-void UpdateAgilityEndFieldState(struct FieldControl *control);
-void UpdateAgilityWaitFieldState(struct FieldControl *control);
-void StartAgilityRun(void);
-void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *args);
 void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass);
+void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *args);
+void StartAgilityRun(void);
+void UpdateAgilityWaitFieldState(struct FieldControl *control);
+void UpdateAgilityEndFieldState(struct FieldControl *control);
+void UpdateAgilityRunCourse(struct FieldControl *control);
+void UpdateAgilityRunFieldState(struct FieldControl *control);
+u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant);
+void UpdateWalkRouteFieldState(struct FieldControl *control);
+void UpdateWalkRouteConfirmFieldState(struct FieldControl *control);
+BOOL TryLeaveWalkMap(struct FieldControl *control);
+void UpdateWalkMapFieldState(struct FieldControl *control);

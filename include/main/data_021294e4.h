@@ -1,9 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "code_02088dd0.h"
-#include "code_02089c24.h"
-
 extern const struct AnimSoundTrack gRefuseUBSoundTrack1;
 extern const struct AnimSoundTrack gAUEndSoundTrack1;
 extern const struct AnimSoundTrack gPoohREdBSoundTrack0;

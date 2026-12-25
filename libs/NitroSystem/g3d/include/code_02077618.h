@@ -1,7 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_02073dc4.h"
+#include "code_020742bc.h"
 
 // NNSG3dMatAnmResult.mFlag bits.
 #define MAT_RESULT_TEX_UNIT_SCALE 0x1
@@ -11,10 +10,6 @@
 #define MAT_RESULT_TEX_NO_TRANSLATION 0x4
 
 #define MAT_RESULT_TEX_MATRIX_SET 0x8
-
-typedef struct NNSG3dResShp {
-    /* 00 */ NNSG3dResDict mDict;
-} NNSG3dResShp;
 
 #define MATERIAL_HAS_TEX_MATRIX 0x1
 
@@ -29,6 +24,10 @@ typedef struct NNSG3dResShp {
 // Polygon attribute fields of NNSG3dResMatData.mPolyAttr, fields of the texture image word (mTexImageParam,
 // mPrmTexImage), of mExtraParam and of the VRAM keys (mVramKey).
 #define MATERIAL_POLY_ALPHA_MASK 0x1f0000
+
+typedef struct NNSG3dResShp {
+    /* 00 */ NNSG3dResDict mDict;
+} NNSG3dResShp;
 
 typedef struct NNSG3dResShpData {
     /* 00 */ u16 mItemTag;

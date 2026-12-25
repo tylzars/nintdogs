@@ -1,10 +1,6 @@
-#include "code_020bf57c.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
 #include "code_020bd3bc.h"
 #include "file_archive_access.h"
-#include "code_020c089c.h"
 
 struct WirelessLinkWork *gWirelessLink;
 

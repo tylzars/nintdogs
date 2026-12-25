@@ -1,7 +1,6 @@
 #include "code_02080534.h"
 #include "code_020652a4.h"
 #include "code_020802f8.h"
-#include "console_type_detection.h"
 #include "memory_arena_bounds_and_init.h"
 
 s32 OS_InitArenaEx(void) {

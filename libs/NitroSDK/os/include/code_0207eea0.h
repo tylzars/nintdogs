@@ -1,9 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "code_0207ec80.h"
-#include "code_0207ef2c.h"
 
-extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
+extern OSThreadQueue OSi_IrqThreadQueue;
+extern void (*OS_IRQTable[22])(void);
 
 void (*OS_GetIrqFunction(u32 intrBit))(u32);

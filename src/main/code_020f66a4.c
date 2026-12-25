@@ -1,48 +1,27 @@
 #include "main/code_020f66a4.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_020142a4.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
 #include "code_020a54c0.h"
-#include "code_020a5ee4.h"
-#include "main/code_020cba04.h"
-#include "main/code_020cbf5c.h"
-#include "main/code_020cbdac.h"
 #include "main/code_020cc580.h"
-#include "main/code_020cce14.h"
-#include "main/code_020ece5c.h"
 #include "main/code_020ed274.h"
-#include "main/code_020ed1e8.h"
-#include "main/code_020ed0ac.h"
 #include "main/code_020ed8a0.h"
-#include "main/code_020f240c.h"
 #include "main/code_020f2664.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020f4f70.h"
 #include "main/code_020f6cd8.h"
 #include "main/code_020f7694.h"
 #include "main/code_020f8f04.h"
 #include "main/code_020f9bd4.h"
 #include "main/code_020f9db8.h"
-#include "main/code_020fe530.h"
 #include "main/code_020ff0dc.h"
 #include "main/code_02102570.h"
 #include "main/code_02103240.h"
-#include "main/code_02103658.h"
 // Motion states of the opening scene's moving cell
 #define OPENING_STATE_WAIT 0
 // Speed shrinks toward 0
 #define OPENING_STATE_EASE_OUT 1
 // Speed grows until the offset is above 0
 #define OPENING_STATE_EASE_IN 2
-#include "screen_data_unpack.h"
 
 struct SceneHandlers gOpeningSceneHandlers = {0,
                                               'ing@',

@@ -6,6 +6,6 @@
 #define G3_CMD_LOAD_MTX43 0x17
 #define G3_CMD_MULT_MTX33 0x1a
 
-void G3_MultMtx33(const void *mtx);
-void G3_MultMtx43(const void *mtx);
 void G3_LoadMtx43(const void *mtx);
+void G3_MultMtx43(const void *mtx);
+void G3_MultMtx33(const void *mtx);

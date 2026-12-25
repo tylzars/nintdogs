@@ -1,4 +1,3 @@
-#include "keyed_message_digest.h"
 #include "code_0207e670.h"
 
 // HMAC-SHA-1 of bin with key, written to digest; a key longer than 64 bytes is hashed down first. Does nothing if

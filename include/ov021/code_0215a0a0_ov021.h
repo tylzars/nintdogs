@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "graphic_resource_unpack.h"
 #include "cell_data_unpack.h"
 
@@ -8,10 +7,6 @@
 #define OBJ_TEST_LEAD_LAST 1
 #define OBJ_TEST_LEAD_AVERAGE 2
 #define OBJ_TEST_HISTORY_COUNT 5
-struct OamBuffer;
-struct NNSG2dCharacterData;
-struct ObjTest;
-struct ObjTestPoint;
 
 struct ObjTestPoint {
     /* 0 */ s32 mX;
@@ -34,11 +29,11 @@ extern char gClockNcgrName[];
 extern char gClockNclrName[];
 extern struct ObjTest *gObjTest;
 
-s32 RunObjTest(void);
-void UploadObjTestOam(void);
-void UpdateObjTest(void);
+void NopObjTestCallback(void);
+struct ObjTest *CreateObjTest(void *heap);
+void InitObjTest(void);
 void ComputeAverageMotion(struct ObjTestPoint *average, struct ObjTestPoint *newest, struct ObjTestPoint *history,
                           s32 count);
-void InitObjTest(void);
-struct ObjTest *CreateObjTest(void *heap);
-void NopObjTestCallback(void);
+void UpdateObjTest(void);
+void UploadObjTestOam(void);
+s32 RunObjTest(void);

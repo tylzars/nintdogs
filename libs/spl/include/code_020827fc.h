@@ -9,10 +9,7 @@
 
 // ParticleTextureParam.mFormat values the code tells apart: the four-color palette format loads its palette at half the
 // address step, and the block-compressed format is allocated in the special texture memory.
-enum {
-    PARTICLE_TEXTURE_FORMAT_FOUR_COLOR = 2,
-    PARTICLE_TEXTURE_FORMAT_COMPRESSED = 5
-};
+enum { PARTICLE_TEXTURE_FORMAT_FOUR_COLOR = 2, PARTICLE_TEXTURE_FORMAT_COMPRESSED = 5 };
 
 // The image parameter word of a particle texture: format, size, wrap, transparency and shared texture index.
 typedef struct ParticleTextureParam {
@@ -51,11 +48,11 @@ typedef struct ParticleTexture {
 
 typedef enum { TEX_IMAGE_PARAM_FIELD_0 } TexImageParamField;
 
+void SPLUtil_SetTexture(ParticleTexture *tex);
+
 static inline void SetTexImageParam(u32 addr, TexImageParamField format, TexImageParamField sizeS,
                                     TexImageParamField sizeT, TexImageParamField wrapS, TexImageParamField wrapT,
                                     TexImageParamField color0Transparent) {
     reg_G3_TEXIMAGE_PARAM = (addr >> 3) | (format << 26) | 0x40000000 | (sizeS << 20) | (sizeT << 23) | (wrapS << 16) |
                             (wrapT << 18) | (color0Transparent << 29);
 }
-
-void SPLUtil_SetTexture(ParticleTexture *tex);

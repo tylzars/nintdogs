@@ -1,4 +1,5 @@
 #include "code_02087000.h"
+#include "code_02087034.h"
 
 s32 TranslateCommand(FSFile *a0, u32 a1);
 

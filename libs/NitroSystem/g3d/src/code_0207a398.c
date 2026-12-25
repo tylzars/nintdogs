@@ -1,7 +1,7 @@
 #include "code_0207a398.h"
-#include "linked_list_add_remove_and_walk.h"
 #include "code_02077618.h"
 #include "texture_pattern_anim_lookup.h"
+#include "code_02073dc4.h"
 
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u16 idx, u32 frame, NNSG3dMatAnmResult *pResult) {
     const NNSG3dResDictEntryHeader *dictEntries;

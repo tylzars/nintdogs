@@ -1,4 +1,7 @@
 #include "code_0206cfe0.h"
+#include "registers.h"
+#include "dma_and_halfword_copy_and_fill.h"
+#include "code_01ffdbd0.h"
 
 void MI_SetWramBank(u32 bank);
 void MI_StopDma(u32 dmaNo);
@@ -22,5 +25,5 @@ void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     channel = &reg_MI_DMA0SAD + (dmaNo * 3 + 2);
     while (*channel & 0x80000000) {
     }
-    StartDmaTransfer(dmaNo, src, (u32)dest, 0xaf000001);
+    StartDmaTransfer(dmaNo, src, (u32) dest, 0xaf000001);
 }

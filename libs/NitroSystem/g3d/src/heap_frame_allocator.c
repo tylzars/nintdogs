@@ -1,4 +1,5 @@
 #include "heap_frame_allocator.h"
+#include "frame_heap_create_allocate_and_free.h"
 
 // Cuts the end of the heap back to the allocated front and returns the new size of the heap; returns 0 when memory is
 // allocated from the back.

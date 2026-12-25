@@ -1,7 +1,8 @@
 #include "tick_counter_and_alarm_init.h"
-#include "code_02080ba4.h"
-#include "code_02080b4c.h"
-#include "code_0207ec80.h"
+#include "registers.h"
+#include "code_02065194.h"
+#include "code_0207ed20.h"
+#include "code_0207ef2c.h"
 
 u16 OSi_TimerReserved;
 u16 OSi_UseTick;
@@ -24,7 +25,7 @@ void OS_InitTick(void) {
     reg_OS_TM0CNT_H = 0;
     reg_OS_TM0CNT_L = 0;
     reg_OS_TM0CNT_H = 0xc1;
-    OS_SetIrqFunction(8, (void (*)(u32))OSi_CountUpTick);
+    OS_SetIrqFunction(8, (void (*)(u32)) OSi_CountUpTick);
     OS_EnableIrqMask(8);
     OSi_NeedResetTimer = 0;
 }

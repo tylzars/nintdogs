@@ -1,16 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_020742bc.h"
 #include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
 
-struct Motion;
-struct NNSG2dCharacterData;
-struct NinlogoAnmView;
-struct NinlogoCamera;
-struct NinlogoWork;
 struct NinlogoCamera {
     /* 00 */ s32 mFovSin;
     /* 04 */ s32 mFovCos;
@@ -48,14 +40,14 @@ struct NinlogoAnmView {
 
 extern struct NinlogoWork *gNinlogoWork;
 
-s32 RunNinlogoScreen(void);
-void NopDrawNinlogoWhileFading(void);
-void UpdateNinlogoScreen(void);
-void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera);
-s32 InitNinlogoScreen(void);
-void WalkModelSbcTree(NNSG3dResMdl *model, s32 node, s32 depth);
-void *GetModelSbc(NNSG3dResMdl *model);
-struct NinlogoWork *CreateNinlogoWork(s32 *heap);
-void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera);
-void NopNinlogoCallback3(void);
 void NopNinlogoCallback4(void);
+void NopNinlogoCallback3(void);
+void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera);
+struct NinlogoWork *CreateNinlogoWork(s32 *heap);
+void *GetModelSbc(NNSG3dResMdl *model);
+void WalkModelSbcTree(NNSG3dResMdl *model, s32 node, s32 depth);
+s32 InitNinlogoScreen(void);
+void UpdateNinlogoCameraKeys(struct NinlogoCamera *camera);
+void UpdateNinlogoScreen(void);
+void NopDrawNinlogoWhileFading(void);
+s32 RunNinlogoScreen(void);

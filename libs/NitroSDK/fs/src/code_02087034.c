@@ -2,14 +2,12 @@
 #include "code_02065194.h"
 #include "code_0207f3ec.h"
 #include "code_02088380.h"
-#include "sound_archive_open_and_lookup.h"
 #include "code_020886b0.h"
 #include "code_02087f84.h"
 #include "code_020861e0.h"
 #include "code_020867a8.h"
 #include "code_02086e94.h"
 #include "code_02086f2c.h"
-#include "file_command_handlers.h"
 
 s32 (*const gFileCommandHandlers[9])(FSFile *file) = {ReadAtFilePosition,    WriteAtFilePosition,   SetFileDirectory,
                                                       ReadNextDirectoryItem, FindEntryByPath,       BuildFullPath,

@@ -1,22 +1,13 @@
 #include "main/code_02121b98.h"
 #include "main/code_02121e38.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_020142a4.h"
-#include "code_0208cc84.h"
 #include "code_0208e824.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
-#include "main/code_020f8248.h"
 #include "main/code_020f83fc.h"
 #include "main/code_020f8f04.h"
 #include "main/code_02102570.h"
-#include "main/code_0210759c.h"
 #include "main/code_02107b64.h"
+#include "main/code_020ed274.h"
 
 void NopUpdateDogInfoScene(void) {}
 

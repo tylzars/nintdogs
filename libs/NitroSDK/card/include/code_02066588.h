@@ -15,7 +15,10 @@
 #define CARD_IRQ_MASK 0x80000
 #define CARD_OWNER_NONE (-3)
 
-typedef u32 (*CARDPulledOutCallback)(void);
+typedef BOOL (*CARDPulledOutCallback)(void);
 
-void CARDi_PulledOutCallback(u32 tag, u32 data);
+extern CARDPulledOutCallback gRemovalCallback;
+extern u32 gRemovalSeen;
+
 void CARD_InitPulledOutCallback(void);
+void CARDi_PulledOutCallback(u32 tag, u32 data);

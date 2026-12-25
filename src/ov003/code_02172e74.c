@@ -1,10 +1,6 @@
 #include "ov003/code_02172e74.h"
-#include "ov003/code_02172ffc.h"
-#include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "ov003/code_021734f8.h"
-#include "code_020142a4.h"
 
 void UpdateDogState15(struct DogObject *dog) {
     s32 lookMode;

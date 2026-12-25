@@ -7,7 +7,9 @@
 #include "code_0207f9bc.h"
 #include "code_02080ca4.h"
 #include "reentrant_thread_mutex.h"
-#include "thread_creation_and_scheduling.h"
+#include "code_0207eea0.h"
+#include "code_02002e40.h"
+#include "linked_list_add_remove_and_walk.h"
 
 OSThread OSi_LauncherThread;
 SwitchThreadCallback OSi_SystemCallbackInSwitchThread;

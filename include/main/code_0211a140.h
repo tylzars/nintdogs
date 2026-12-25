@@ -1,27 +1,8 @@
 #pragma once
 
 #include "types.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
-#include "code_020c1b80.h"
-#include "code_020c2124.h"
-#include "code_020c1ce0.h"
-#include "code_020c4038.h"
-#include "code_020c4be4.h"
 
 struct ItemObject;
-struct ItemViewAxisZ;
-struct ItemViewAxisY;
-struct ItemViewAxisX;
-struct OptionTopScene;
-struct ItemTierWeights;
-struct ItemPickTotals;
-struct ItemPickEntry;
-struct ItemPhysicsParams;
-struct ItemViewAxisXValues;
-struct ItemViewAxisYValues;
-struct ItemViewAxisZValues;
-struct ItemView3d;
 
 struct ItemViewAxisZValues {
     /* 0 */ s32 mX;
@@ -69,8 +50,7 @@ struct ItemPickCount {
 };
 
 extern const struct ItemTierWeights gPickItemTierWeights[];
-extern struct ItemView3d *gItemView3d;
 
-void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item);
-struct ItemPhysicsParams *GetItemPhysicsParams(s32 tableIndex);
 const struct ItemPickEntry *PickRandomItem(s32 statValue, s32 useFirstColumns, s32 source);
+struct ItemPhysicsParams *GetItemPhysicsParams(s32 tableIndex);
+void ApplyItemPhysicsParams(s32 tableIndex, struct ItemObject *item);

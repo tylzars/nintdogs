@@ -1,13 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
 
-struct OptionSettings;
 struct ProfileId;
 struct UnlockEntry;
-struct ItemKey;
+
 s32 GetHomeUnlockLevel(void);
 void RaiseHomeUnlockLevel(s32 level);
 s32 GetRelayCount(void);

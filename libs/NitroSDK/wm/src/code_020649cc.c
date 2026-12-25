@@ -1,5 +1,6 @@
 #include "code_020649cc.h"
 #include "code_020647a0.h"
+#include "wireless_state_connection_and_data_requests.h"
 
 void WMi_SetCallbackTable(u32 id, WirelessMessageCallback callback);
 s32 SendWirelessCommand(u32 id, u16 paramNum, ...);

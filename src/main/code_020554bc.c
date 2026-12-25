@@ -1,11 +1,8 @@
 #include "main/code_020554bc.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_02056110.h"
 #include "code_02056404.h"
 #include "code_02056b4c.h"
-#include "code_020142a4.h"
 
 static inline BOOL IsPairState661To665(s32 state) {
     if (state >= 0x295 && state <= 0x299) {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 #define ROM_READ_PAGE_SIZE 0x200
 
@@ -11,5 +11,7 @@ typedef struct RomStat {
     /* 0c */ u8 mUnk_0c[0x14];
     /* 20 */ u32 mCacheBuf[0x80];
 } RomStat;
+
+extern s32 gRomBaseOffset;
 
 void SetCardDma(void);

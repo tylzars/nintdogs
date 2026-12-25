@@ -1,14 +1,9 @@
 #include "main/code_020b0180.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02066d64.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
 #include "code_0206810c.h"
 #include "code_020681f8.h"
 #include "code_020a7924.h"
-#include "code_020a7af4.h"
 #include "itcm/code_01ff8058.h"
 
 Vec3 gFloorDownVector = {0, -4096, 0};

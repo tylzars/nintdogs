@@ -1,10 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "main/code_020c9720.h"
+
+struct MapToolEntry;
 
 // field row kinds of the agility obstacles
 #define AGILITY_KIND_HURDLE_A 1
@@ -18,10 +16,6 @@
 #define AGILITY_RESULT_BAR_B_PASSED 7
 #define AGILITY_RESULT_BAR_B_FAILED 8
 #define AGILITY_RESULT_WRONG_ORDER 9
-struct ParticleEmitter;
-struct ModelObject;
-struct AgilityHurdleA;
-struct AgilityObstacle;
 
 struct AgilityHurdleA {
     /* 00 */ s32 mFalling;
@@ -50,27 +44,6 @@ struct AgilityObjects {
     /* 2c */ struct AgilityObstacle *mObstacles[5][15];
 };
 
-extern char *gAgilityHurdleAPrefix;
-extern struct AgilityObjects *gAgilityObjects;
-
-void PlaceAgilityTouchEmitter(struct ParticleEmitter *emitter);
-s32 GetAgilityTimeLimit(void);
-void GetAgilityTouchPos(Vec3 *outPos);
-s32 GetAgilityStartedKind(void);
-s32 GetAgilityStartedOrder(void);
-s32 GetAgilityObstacleCount(void);
-s32 GetAgilityObstacleResult(void);
-s32 GetAgilityObstacleRadius(s32 kind, s32 isWide);
-s32 IsAgilityHurdleAKnockedDown(s32 index);
-void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle);
-void CollideAgilityHurdleA(struct AgilityObstacle *obstacle);
-void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);
-
-#include "matrix_4x3_basic_2.h"
-
-struct AgilityHurdleB;
-struct AgilitySeesaw;
-
 struct AgilityHurdleB {
     /* 00 */ u16 mAngle;
     /* 02 */ u8 pad_02[0x2];
@@ -98,23 +71,10 @@ struct AgilitySeesaw {
     /* 5c */ struct ModelObject *mBoard;
 };
 
-extern char *gAgilityHurdleBPrefix;
-
-struct DogVelocityVec;
-
 struct DogVelocityVec {
     /* 0 */ Vec3 mVelocity;
     /* c */ s32 pad_0c[1];
 };
-
-extern char *gAgilitySeesawPrefix;
-extern s32 gAgilityBarBJointIds[];
-extern MtxFx43 gAgilityBarBMtxs[8];
-
-struct DogObject;
-struct AgilityBarB;
-struct AgilityObstacleKinds;
-struct AgiMap;
 
 struct AgilityBarB {
     /* 00 */ s32 mUpdateFrames;
@@ -128,8 +88,17 @@ struct AgilityObstacleKinds {
     /* 0 */ s32 mKinds[5];
 };
 
-extern char *gAgilityBarBPrefix;
-extern char *gAgilityBarBJointNames[];
-extern char *data_ov006_02163fd4;
-extern char *gAgilityArchiveName;
-extern struct AgiMap *gAgiMap;
+extern char *gAgilityHurdleAPrefix;
+
+void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);
+void CollideAgilityHurdleA(struct AgilityObstacle *obstacle);
+void UpdateAgilityHurdleA(struct AgilityObstacle *obstacle);
+s32 IsAgilityHurdleAKnockedDown(s32 index);
+s32 GetAgilityObstacleRadius(s32 kind, s32 isWide);
+s32 GetAgilityObstacleResult(void);
+s32 GetAgilityObstacleCount(void);
+s32 GetAgilityStartedOrder(void);
+s32 GetAgilityStartedKind(void);
+void GetAgilityTouchPos(Vec3 *outPos);
+s32 GetAgilityTimeLimit(void);
+void PlaceAgilityTouchEmitter(struct ParticleEmitter *emitter);

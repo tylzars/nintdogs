@@ -2,6 +2,9 @@
 #include "code_0207ed20.h"
 #include "code_0207ef2c.h"
 #include "console_type_detection.h"
+#include "registers.h"
+#include "code_02065194.h"
+#include "code_0206d09c.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 extern u16 FifoCtrlInit;
@@ -29,7 +32,7 @@ void PXI_InitFifo(void) {
         }
         reg_PXI_SUBP_FIFO_CNT = 0xc408;
         OS_ResetRequestIrqMask(0x40000);
-        OS_SetIrqFunction(0x40000, (void (*)(u32))PXIi_HandlerRecvFifoNotEmpty);
+        OS_SetIrqFunction(0x40000, (void (*)(u32)) PXIi_HandlerRecvFifoNotEmpty);
         OS_EnableIrqMask(0x40000);
         j = 0;
         for (;;) {

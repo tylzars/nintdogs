@@ -1,17 +1,10 @@
 #include "ov003/code_0216bda8.h"
-#include "ov003/code_02162568.h"
-#include "code_02006fd8.h"
 #include "code_02007de4.h"
-#include "code_0200615c.h"
-#include "code_0200658c.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
-#include "code_02074848.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
 #include "sin_cos_table.h"
-#include "code_020b2a54.h"
+#include "main/code_020dc7dc.h"
+#include "code_020748c0.h"
 
 void EnterDogState1054(struct DogObject *dog) {
     struct ItemObject *item;

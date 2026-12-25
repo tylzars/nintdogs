@@ -1,30 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct MenuScene;
-extern struct SceneHandlers gMainMenuSceneHandlers;
-
-void UpdateMainMenuScene(struct MenuScene *scene);
-void NopSetupMainMenuSceneMain(void);
-void UpdateMainMenuSceneMain(struct MenuScene *scene);
-void NopMainMenuSceneBeforeTransfer(void);
-void NopMainMenuSceneAfterTransfer(void);
-void SetupMainMenuSceneEnter(struct MenuScene *scene);
-void UpdateMainMenuSceneEnter(struct MenuScene *scene);
-void SetupMainMenuSceneLeave(struct MenuScene *scene);
-void UpdateMainMenuSceneLeave(struct MenuScene *scene);
-void UpdateMapSceneButtons(struct MenuScene *scene);
-
 #include "code_0209d0ac.h"
-
-struct ItemListScene;
-struct TouchButton;
-struct CellSlide;
-struct SceneHandlers;
 
 struct MenuScene {
     /* 000 */ s32 mStateFrames;
@@ -43,15 +19,6 @@ struct MenuScene {
     /* 1d8 */ u8 pad_1d8[0x1a44];
     /* 1c1c */ s32 mChoice;
 };
-
-extern u16 gMainMenuButtonCells1[];
-extern u16 gMainMenuButtonCells0[];
-extern u16 gMainMenuButtonCells4[];
-extern u16 gMainMenuButtonCells2[];
-extern u16 gMainMenuButtonCells3[];
-
-void PressMainMenuButtons(struct MenuScene *scene);
-void InitMainMenuScene(struct MenuScene *scene);
 
 struct ItemScrollTable {
     /* 0 */ s32 mUnk_00;
@@ -86,12 +53,6 @@ struct ItemListScene {
     /* 1c6c */ struct ItemScrollTable mSavedScroll;
 };
 
-struct LabelLayout;
-struct ItemScrollTable;
-struct ItemListSceneRequest;
-struct ItemCountText;
-struct TextBoxPool;
-
 struct ItemCountText {
     /* 0 */ u16 mTimesSign;
     /* 2 */ u16 mTensDigit;
@@ -100,4 +61,23 @@ struct ItemCountText {
     /* 8 */ s32 pad_08[1];
 };
 
-extern struct TextBoxPool *gTextBoxPool;
+extern struct SceneHandlers gMainMenuSceneHandlers;
+
+extern u16 gMainMenuButtonCells1[];
+extern u16 gMainMenuButtonCells0[];
+extern u16 gMainMenuButtonCells4[];
+extern u16 gMainMenuButtonCells2[];
+extern u16 gMainMenuButtonCells3[];
+
+void InitMainMenuScene(struct MenuScene *scene);
+void PressMainMenuButtons(struct MenuScene *scene);
+void UpdateMainMenuScene(struct MenuScene *scene);
+void NopSetupMainMenuSceneMain(void);
+void UpdateMainMenuSceneMain(struct MenuScene *scene);
+void NopMainMenuSceneBeforeTransfer(void);
+void NopMainMenuSceneAfterTransfer(void);
+void SetupMainMenuSceneEnter(struct MenuScene *scene);
+void UpdateMainMenuSceneEnter(struct MenuScene *scene);
+void SetupMainMenuSceneLeave(struct MenuScene *scene);
+void UpdateMainMenuSceneLeave(struct MenuScene *scene);
+void UpdateMapSceneButtons(struct MenuScene *scene);

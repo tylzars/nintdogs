@@ -1,14 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "code_020a54c0.h"
-#include "code_020a5ee4.h"
-#include "code_020142a4.h"
 
-struct FieldCamera;
-struct EaseFunctions;
 struct DogCamera;
-struct CameraView;
+struct FieldCamera;
+
 struct EaseFunctions {
     /* 0 */ s32 (*mLinear)(s32);
     /* 4 */ s32 (*mSineIn)(s32);
@@ -20,7 +16,5 @@ struct EaseFunctions {
     /* 1c */ s32 (*mSineInOutByCos)(s32);
     /* 20 */ s32 (*mCubeOutIn)(s32);
 };
-
-extern struct EaseFunctions gEaseFunctions;
 
 void UpdateDogCamera(struct DogCamera *camera, struct FieldCamera *fieldCamera);

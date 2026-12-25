@@ -1,12 +1,9 @@
 #include "ov003/code_0218ac1c.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "code_020a54c0.h"
-#include "code_020a5ee4.h"
 #include "ov003/code_0218b5b8.h"
 #include "registers.h"
+#include "main/code_020dc7dc.h"
 
 BOOL SetDogStateByLookHeight(struct DogObject *dog) {
     s32 baseY;

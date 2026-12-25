@@ -1,6 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "code_020649cc.h"
+
+extern struct WirelessLinkWork *gWirelessLink;
 
 void InitWirelessLink(s32 *heap, const ParentParameter *parentParam);

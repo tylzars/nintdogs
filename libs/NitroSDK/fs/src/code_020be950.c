@@ -1,15 +1,7 @@
 #include "code_020be950.h"
-#include "wireless_library_init_and_messaging.h"
 #include "code_020645f0.h"
-#include "code_020649cc.h"
-#include "code_0206b374.h"
-#include "code_020bd3bc.h"
 #include "code_020bde30_inline.h"
-#include "file_archive_access.h"
-#include "code_020c089c.h"
 #include "tick_counter_and_alarm_init.h"
-#include "code_02080ba4.h"
-#include "code_02080b4c.h"
 
 const struct WirelessTurnPattern gWirelessTurnPatterns[4] = {
     {{0, 1, 1, 1}}, {{1, 0, 1, 1}}, {{1, 1, 0, 1}}, {{1, 1, 1, 0}}};

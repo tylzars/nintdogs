@@ -1,8 +1,4 @@
 #include "code_020b6a24.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_02067ef8.h"
@@ -10,12 +6,9 @@
 #include "code_020681f8.h"
 #include "code_02068654.h"
 #include "code_020a7924.h"
-#include "code_020a7af4.h"
-#include "code_020b23f4.h"
 #include "code_020b2a54.h"
 #include "code_020b7674.h"
 #include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffab98.h"
 
 s32 gCameraGroundTargetDistance = 0x19000;
 

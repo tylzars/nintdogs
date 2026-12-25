@@ -1,18 +1,13 @@
 #include "ov001/code_0215a99c.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_020142a4.h"
 #include "code_02085d7c.h"
 #include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "main/code_020ed8a0.h"
 #include "main/code_020f8f04.h"
-#include "ov001/code_0215a0a0_ov001.h"
 #include "ov001/code_0215ae1c.h"
+#include "main/code_020ed274.h"
 
 void UpdateTrainingState(void) {
     s32 value;

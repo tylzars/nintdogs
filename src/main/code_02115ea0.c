@@ -1,19 +1,7 @@
 #include "main/code_02115ea0.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
-#include "code_02070c3c.h"
 #include "code_02085d7c.h"
-#include "code_02088dd0.h"
 #include "code_02089c24.h"
 #include "code_0209b160.h"
-#include "code_0209b8b4.h"
 #include "code_020a54c0.h"
 #include "fixed_arctangent.h"
 #include "main/code_020d21e4.h"
@@ -22,6 +10,8 @@
 #include "main/code_02116be0.h"
 #include "main/data_021317a8.h"
 #include "sin_cos_table.h"
+#include "main/code_020d44f4.h"
+#include "main/code_020dc7dc.h"
 
 static inline s32 IsRecordMessageReady(void) {
     return gMessageWindow->mState != 0 && gMessageWindow->mIsMainScreen != 0;

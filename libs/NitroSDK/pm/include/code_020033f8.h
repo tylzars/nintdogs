@@ -1,16 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
-#include "code_0207d6f4.h"
-#include "thread_creation_and_scheduling.h"
-#include "frame_heap_create_allocate_and_free.h"
-#include "code_020703a4.h"
-#include "code_02085d14.h"
-#include "screen_data_unpack.h"
-#include "sound_archive_open_and_lookup.h"
-#include "code_02002e40.h"
 
 struct DisplaySettingsDesc;
 struct BrightnessFade;
@@ -18,17 +9,19 @@ struct DisplayBgRecords;
 struct DisplaySettings;
 struct Bg23Cnt;
 struct HeapGroupSize;
+
 #define FRAME_CALLBACK_PREPARE 0
 #define FRAME_CALLBACK_FINISH 1
 #define FRAME_CALLBACK_AFTER_WAIT 2
 #define FRAME_CALLBACK_FRAME_END 3
-void InitBrightnessFades(void);
-NNSFndHeapHandle CreateExpHeapOverBlock(void *start, u32 size);
-void *HeapAlloc(void *heap, u32 size);
-void HeapDestroy(void *heap);
-NNSFndHeapHandle CreateExpHeapFromMaxFree(void *parent);
-void VBlankIrqHandler(void);
-void HBlankIrqHandler(void);
+
+extern struct FrameCallbacks gFrameCallbacks;
+extern NNSFndHeapHandle gFieldHeapCopy;
+extern struct DisplaySettings *gDisplaySettings;
+extern struct BrightnessFade gSubBrightnessFade;
+extern struct BrightnessFade gMainBrightnessFade;
+
+void NopFrameCallback(void);
 void InitDisplaySettingsDesc(struct DisplaySettingsDesc *desc);
 void SetMainLineBrightness(struct BrightnessFade *fade, s32 line);
 void SetSubLineBrightness(struct BrightnessFade *fade, s32 line);
@@ -37,6 +30,7 @@ void UpdateBrightnessFade(struct BrightnessFade *fade);
 void UpdateBrightnessWipe(struct BrightnessFade *fade);
 void StartBrightnessWipeToClear(struct BrightnessFade *fade);
 void StartBrightnessWipeToFaded(struct BrightnessFade *fade);
+void InitBrightnessFades(void);
 s32 WaitIrqAndTurnOnDisplays(void);
 void InitDisplayBgRecords(struct DisplayBgRecords *records, s32 bgMode);
 void InitDisplaySettings(struct DisplaySettings *settings, struct DisplaySettingsDesc *desc);
@@ -87,16 +81,19 @@ BOOL IsMainBrightnessFadeClear(void);
 BOOL IsSubBrightnessFadeClear(void);
 void SetFrameCallback(s32 phase, void (*callback)());
 void AddBlockSizeIfInGroup(NNSFndList *block, s32 heap, struct HeapGroupSize *groupSize);
+NNSFndHeapHandle CreateExpHeapOverBlock(void *start, u32 size);
 void InitHeapAllocator(void *allocator, void *heap, s32 alignment);
+void *HeapAlloc(void *heap, u32 size);
 void *HeapAllocAligned(void *heap, s32 size, s32 alignment);
 s32 GetHeapFreeSize(void *heap);
 s32 GetHeapGroupSize(NNSFndHeapHandle heap, s32 groupId);
+void HeapDestroy(void *heap);
 s32 HeapResizeBlock(void *heap, NNSG3dResFileHeader *block, u32 newSize);
+NNSFndHeapHandle CreateExpHeapFromMaxFree(void *parent);
 NNSFndHeapHandle CreateFrmHeapFromMaxFree(void *parent);
 void *CreateFrmHeapFromFront(void *parent, s32 size);
 s32 FrmHeapShrinkInParent(void *heap);
 void SetFieldHeapCopy(NNSFndHeapHandle a0);
 void ClearFieldHeapCopyPointer(void);
-
-extern struct FrameCallbacks gFrameCallbacks;
-void NopFrameCallback(void);
+void VBlankIrqHandler(void);
+void HBlankIrqHandler(void);

@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-s32 GetMPReceiveBufferSize(void);
 s32 GetMPSendBufferSize(void);
+s32 GetMPReceiveBufferSize(void);

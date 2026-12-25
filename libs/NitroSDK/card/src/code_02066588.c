@@ -1,5 +1,8 @@
 #include "code_02066588.h"
 #include "fifo_callback_and_command_translation.h"
+#include "card_removal_handling.h"
+#include "code_0206d090.h"
+#include "code_02080ca4.h"
 
 CARDPulledOutCallback gRemovalCallback;
 void PXI_Init(void);

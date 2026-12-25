@@ -1,5 +1,6 @@
 #include "cartridge_init_and_removal_handling.h"
-#include "code_02000b48.h"
+#include "code_02000ee8.h"
+#include "code_02080ca4.h"
 
 void OS_Terminate(void);
 

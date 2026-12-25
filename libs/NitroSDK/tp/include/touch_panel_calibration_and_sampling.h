@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 #define TP_PXI_TAG 6
 #define TP_SHARED ((vu16 *) 0x027fffaa)
@@ -80,9 +80,9 @@ typedef struct TPCalibrateParam {
     /* 06 */ s16 mYDotSize;
 } TPCalibrateParam;
 
-u32 TP_CheckError(u32 commandFlgs);
-void TP_WaitBusy(u32 commandFlgs);
-void TP_GetCalibratedPoint(TPData *disp, const TPData *raw);
+void SendTouchCommand3(u32 a, u32 data);
 u32 TP_CalcCalibrateParam(TPCalibrateParam *calibrate, u16 rawX1, u16 rawY1, u16 dx1, u16 dy1, u16 rawX2, u16 rawY2,
                           u16 dx2, u16 dy2);
-void SendTouchCommand3(u32 a, u32 data);
+void TP_GetCalibratedPoint(TPData *disp, const TPData *raw);
+void TP_WaitBusy(u32 commandFlgs);
+u32 TP_CheckError(u32 commandFlgs);

@@ -1,7 +1,6 @@
 #include "code_02085b94.h"
 #include "code_02067ef8.h"
-
-extern u32 gSplRandomState;
+#include "code_02083d2c.h"
 
 void SPLRandom_VecFx32(Vec3 *vec) {
     vec->x = (s32) (gSplRandomState = gSplRandomState * 0x5eedf715 + 0x1b0cb173) >> 8;

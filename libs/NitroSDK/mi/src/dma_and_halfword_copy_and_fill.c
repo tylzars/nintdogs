@@ -1,4 +1,9 @@
 #include "dma_and_halfword_copy_and_fill.h"
+#include "registers.h"
+#include "code_02065194.h"
+#include "code_0207ed20.h"
+#include "code_02080ca4.h"
+#include "code_01ffdbd0.h"
 
 void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(u32), u32 arg);
 void StartDmaTransfer(u32 channelIndex, const void *source, u32 destination, u32 control);

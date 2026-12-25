@@ -1,7 +1,9 @@
 #include "code_0207a6a0.h"
 #include "code_020786f4.h"
 #include "code_02078674.h"
-#include "linked_list_add_remove_and_walk.h"
+#include "code_02067c84.h"
+#include "animation_lookup.h"
+#include "code_02073dc4.h"
 
 void *NNS_G3dGetResDataByName(const void *dict, const u32 *name);
 s32 FX_Div(s32 a0, s32 a1);

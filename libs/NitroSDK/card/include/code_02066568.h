@@ -1,9 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02066588.h"
 
-extern s32 (*gRemovalCallback)();
-extern s32 gRemovalSeen;
-
+void CARD_SetPulledOutCallback(CARDPulledOutCallback callback);
 s32 CARD_IsPulledOut(void);
-void CARD_SetPulledOutCallback(s32 (*callback)());

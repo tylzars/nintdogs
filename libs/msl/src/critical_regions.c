@@ -1,5 +1,4 @@
 #include "critical_regions.h"
-#include "thread_creation_and_scheduling.h"
 
 s32 gLockHoldCounts[9];
 

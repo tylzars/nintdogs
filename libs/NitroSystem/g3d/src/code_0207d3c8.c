@@ -1,8 +1,7 @@
 #include "code_0207d3c8.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_0207d42c.h"
+#include "heap_expanded_allocator.h"
 
 void NNS_FndVisitAllocatedForExpHeap(struct NNSiFndHeapHead *heap, s32 (*a1)(), struct HeapGroupSize *a2) {
     NNSiFndExpHeapMBlockHead *v1;

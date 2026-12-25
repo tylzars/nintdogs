@@ -1,14 +1,11 @@
 #pragma once
 
 #include "types.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "matrix_4x3_basic_2.h"
 
-struct ModelLoader;
 struct ItemObject;
 struct DogObject;
-void InitShadowedItems(struct ModelLoader *loader, void (*init)());
+struct ModelLoader;
+
 void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow);
 void UpdateItem(struct ItemObject *item);
 void DrawItem(struct ItemObject *item);
@@ -24,3 +21,4 @@ s32 GetPassedItemScaleMask(void *dog, struct ItemObject *item);
 BOOL IsItemReleasedAtOnce(s32 kind);
 s32 CallItemDebugCallback(struct ItemObject *item, s32 row);
 void SetItemLoadCallbacks(void (*queueModels)(struct ModelLoader *), void (*initItems)());
+void InitShadowedItems(struct ModelLoader *loader, void (*init)());

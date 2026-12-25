@@ -1,5 +1,8 @@
 #include "code_0206546c.h"
-#include "code_020653c8.h"
+#include "code_02065194.h"
+#include "code_020652a4.h"
+#include "code_0207f3ec.h"
+#include "code_02080ca4.h"
 
 u32 OS_RestoreInterrupts(u32 a);
 void OS_Terminate(void);

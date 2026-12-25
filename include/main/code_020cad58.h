@@ -1,19 +1,14 @@
 #pragma once
 
-#include "types.h"
 #include "code_02085e88.h"
-#include "main/code_020d2d84.h"
 
-struct TextCanvas;
-struct TextStack;
-struct MessageTag;
-struct TagResult;
 struct MessageFile;
-struct FlowNode;
+struct TextCanvas;
 
 // starts a tag inside a message
 #define MESSAGE_CHAR_TAG 0x1a
 #define MESSAGE_CHAR_NEWLINE 0xa
+
 struct TextStack {
     /* 0 */ u16 mDepth;
     /* 2 */ u8 pad_02[0x2];
@@ -38,17 +33,17 @@ struct TagResult {
     /* 08 */ s32 mArgs[3];
 };
 
+struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index);
+u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, s32 *capitalize,
+                       u16 *(*getTagText)(s32, s32));
+s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32),
+                          s32 skipBlankLines);
+s32 GetTaggedTextHeight(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32));
+s32 GetTextHeight(struct Font *font, u16 *text, s32 lineSpacing);
+u16 *FindNextLineAndWidth(struct Font *font, u16 *text, s32 *outWidth, s32 charSpacing, u16 *(*getTagText)(s32, s32),
+                          s32 fixedWidth);
+s32 GetTaggedTextWidth(struct Font *font, u16 *text, s32 charSpacing, u16 *(*getTagText)(s32, s32));
+s32 GetUpperCaseChar(u32 code);
 u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanvas *canvas, struct TextAnchor alignX,
                     struct TextAnchor alignY, s32 charSpacing, s32 lineSpacing, u16 *text, s32 baseColor,
                     u16 *(*getTagText)(s32, s32), s32 fixedWidth);
-s32 GetUpperCaseChar(u32 code);
-s32 GetTaggedTextWidth(struct Font *font, u16 *text, s32 charSpacing, u16 *(*getTagText)(s32, s32));
-u16 *FindNextLineAndWidth(struct Font *font, u16 *text, s32 *outWidth, s32 charSpacing, u16 *(*getTagText)(s32, s32),
-                          s32 fixedWidth);
-s32 GetTextHeight(struct Font *font, u16 *text, s32 lineSpacing);
-s32 GetTaggedTextHeight(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32));
-s32 GetTaggedTextHeightEx(struct Font *font, u16 *text, s32 lineSpacing, u16 *(*getTagText)(s32, s32),
-                          s32 skipBlankLines);
-u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 baseColor, s32 *color, s32 *capitalize,
-                       u16 *(*getTagText)(s32, s32));
-struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index);

@@ -1,17 +1,9 @@
 #include "code_020927e0.h"
 #include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_02070798.h"
 #include "code_02070c3c.h"
-#include "code_02088dd0.h"
-#include "code_02090d30.h"
 #include "code_02091bb8.h"
-#include "code_020916f4.h"
-#include "itcm/code_01ffab98.h"
-#include "code_02089c24.h"
+#include "code_0208cc84.h"
 
 void SetAllDogsRandomCueAction(void) {
     s32 variant;

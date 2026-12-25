@@ -1,5 +1,5 @@
 #include "code_020c51d4.h"
-#include "types.h"
+#include "sound_command_requests.h"
 
 void SNDi_SetPlayerParam(int playerNo, u32 offset, u32 data, int size);
 

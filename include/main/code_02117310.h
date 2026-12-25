@@ -1,16 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "code_02085e80.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 
-struct SoundEmitter;
 struct ItemObject;
-struct MBoxWork;
-struct AnimFrameState;
-struct RecordArmTip;
 
 struct MBoxWork {
     /* 00 */ s32 mHandleAngle;

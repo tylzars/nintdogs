@@ -1,7 +1,6 @@
 #pragma once
 
-#include "registers.h"
-#include "console_type_detection.h"
+#include "types.h"
 
 #define CLOCK_YEAR_COUNT 100
 #define CLOCK_MONTH_MAX 12
@@ -15,6 +14,11 @@
 #define RAW_ALARM ((RTCRawAlarm *) 0x027ffdec)
 
 #define SYSTEM_WORK ((OSSystemWork *) HW_MAIN_MEM_SYSTEM)
+
+// mIntrMode values this code uses: no alarm 1 interrupt, alarm 1 interrupt.
+#define CLOCK_ALARM_INTR_MODE_NONE 0
+
+#define CLOCK_ALARM_INTR_MODE_ALARM1 4
 
 typedef enum RTCWeek {
     RTC_WEEK_SUNDAY = 0,
@@ -98,11 +102,6 @@ typedef struct RTCAlarmParam {
     /* 0c */ u32 mEnable;
 } RTCAlarmParam;
 
-// mIntrMode values this code uses: no alarm 1 interrupt, alarm 1 interrupt.
-#define CLOCK_ALARM_INTR_MODE_NONE 0
-
-#define CLOCK_ALARM_INTR_MODE_ALARM1 4
-
 // The real time clock request being handled: mLock, mCallback with mCallbackArg, the mBuffer result words, mSequence,
 // mIndex, mInterrupt and mCommonResult.
 typedef struct RTCWork {
@@ -123,7 +122,7 @@ typedef struct RTCWork {
     /* 20 */ RTCResult mCommonResult;
 } RTCWork;
 
-void RtcGetResultCallback(RTCResult result, void *arg);
-u32 RtcBCD2HEX(u32 bcd);
-void RtcCommonCallback(u32 tag, u32 data, BOOL err);
 s32 GetDateAndTime(void *date, void *time);
+void RtcCommonCallback(u32 tag, u32 data, BOOL err);
+u32 RtcBCD2HEX(u32 bcd);
+void RtcGetResultCallback(RTCResult result, void *arg);

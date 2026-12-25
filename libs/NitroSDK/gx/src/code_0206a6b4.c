@@ -1,4 +1,6 @@
 #include "code_0206a6b4.h"
+#include "registers.h"
+#include "code_0206cbc4.h"
 
 void MIi_CpuCopy16(const void *srcp, void *destp, s32 size);
 

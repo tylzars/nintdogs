@@ -34,8 +34,8 @@ typedef struct NceData {
     /* 18 */ u32 mUnk_18_3 : 29;
 } NceData;
 
-void *GetLayoutEntry(NceData *a, s32 b);
-u32 GetLayoutObjDataSize(NceData *a);
-void *GetLayoutObjData(NceData *a);
-void *GetLayoutEntryFirstRecord(NceData *a, s32 b);
 u16 GetLayoutEntryRecordCount(NceData *a, s32 b);
+void *GetLayoutEntryFirstRecord(NceData *a, s32 b);
+void *GetLayoutObjData(NceData *a);
+u32 GetLayoutObjDataSize(NceData *a);
+void *GetLayoutEntry(NceData *a, s32 b);

@@ -1,10 +1,10 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020ec1ec.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
+
+struct CellSlide;
+struct TouchButton;
+
 #define BUTTON_STATE_IDLE 0
 #define BUTTON_STATE_PRESSED 1
 #define BUTTON_STATE_RELEASED 2
@@ -17,10 +17,9 @@
 #define SLIDE_STATE_IN 3
 #define SLIDE_STATE_LEAVING 4
 
-struct CellSlide;
-struct TouchButton;
 void PlaceSlideOut(struct CellSlide *slide);
 void PlaceSlideIn(struct CellSlide *slide);
+void AdvanceSlide(struct CellSlide *slide, s32 x, s32 y);
 void UpdateSlide(struct CellSlide *slide, s32 eased);
 void InitButton(struct TouchButton *button, s32 layer, s32 cell, s32 changesPalette, u16 palette, u16 pressedPalette,
                 s32 moves, s16 moveX, s16 moveY, s16 pressFrames, s16 releaseFrames);

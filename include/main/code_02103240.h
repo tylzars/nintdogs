@@ -1,22 +1,16 @@
 #pragma once
 
-#include "types.h"
-#include "code_0209d0ac.h"
 #include "code_02085d14.h"
 #include "screen_data_unpack.h"
 
-struct LabelLayout;
-struct CellLayout;
-struct CellLayer;
-
-void SetCellImage(s32 layer, s32 cell, s32 image);
-s32 GetCellImage(s32 layer, s32 cell);
-struct LabelLayout *GetLayerLabelLayout(s32 layer);
-NceData *GetLayerNceData(s32 layer);
-struct CellLayout *GetLayerCellLayout(s32 layer);
-BOOL SetLayerPalette(s32 layer, NNSG2dBinaryFileHeader *paletteFile);
-void SetLayerNceData(s32 layer, void *nceData);
-void SetLayerLabelLayout(s32 layer, void *labelLayout);
-void SetLayerRects(s32 layer, void *rects);
-void SetLayerCellLayout(s32 layer, void *cellLayout);
 void ClearLayer(s32 layer);
+void SetLayerCellLayout(s32 layer, void *cellLayout);
+void SetLayerRects(s32 layer, void *rects);
+void SetLayerLabelLayout(s32 layer, void *labelLayout);
+void SetLayerNceData(s32 layer, void *nceData);
+BOOL SetLayerPalette(s32 layer, NNSG2dBinaryFileHeader *paletteFile);
+struct CellLayout *GetLayerCellLayout(s32 layer);
+NceData *GetLayerNceData(s32 layer);
+struct LabelLayout *GetLayerLabelLayout(s32 layer);
+s32 GetCellImage(s32 layer, s32 cell);
+void SetCellImage(s32 layer, s32 cell, s32 image);

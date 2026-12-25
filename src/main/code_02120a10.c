@@ -1,21 +1,12 @@
 #include "main/code_02120a10.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_020142a4.h"
-#include "code_0208cc84.h"
 #include "code_0208e824.h"
 #include "main/code_020ee564.h"
-#include "main/code_020eeffc.h"
 #include "main/code_02102570.h"
-#include "main/code_0210759c.h"
 #include "main/code_02107b64.h"
 #include "main/code_0212101c.h"
-#include "main/code_02121b24.h"
-#include "main/code_02121608.h"
+#include "main/code_020ed274.h"
 
 static inline s32 IsOptionBirthArrowHeld(struct OptionBirthScene *scene, s32 rectId) {
     switch (rectId) {

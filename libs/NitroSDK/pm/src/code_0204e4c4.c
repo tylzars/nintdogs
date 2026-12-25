@@ -1,8 +1,5 @@
 #include "code_0204e4c4.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_020142a4.h"
 
 BOOL StartRandomDogChase(struct DogObject *dog) {
     s32 level;

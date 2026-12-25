@@ -1,15 +1,10 @@
 #pragma once
 
-#include "types.h"
-#include "code_020703a4.h"
 #include "main/code_020208f4.h"
 #include "code_020976e8.h"
-
-struct VoiceCodecState;
-struct ModelRes;
-struct VoiceClip;
-struct NNSSndSeqPlayer;
-struct SoundWork;
+#include "code_02070c3c.h"
+#include "code_0208cc84.h"
+#include "code_02070430.h"
 
 struct VoiceClip {
     /* 0000 */ s32 pad_00[3];
@@ -46,25 +41,6 @@ struct SoundWork {
     /* 40 */ s32 mIsOnWalk;
 };
 
-extern struct VoiceClip *gPartnerVoice;
-extern struct VoiceClip *gVoice;
-extern struct SoundWork gSoundWork;
-
-BOOL TryLockChime(void);
-void StopPartnerVoice(void);
-BOOL PlayMessageVoice(void);
-BOOL PlayFriendInfoVoice(void);
-s32 IsVoiceRecorded(void);
-
-#include "code_02070c3c.h"
-#include "data_02129424.h"
-#include "data_0212941c.h"
-
-struct WaveData;
-struct ItemSoundWork;
-struct JingleWork;
-struct MusicWork;
-
 struct WaveData {
     /* 0 */ u8 mFormat;
     /* 1 */ u8 mIsLoop;
@@ -90,35 +66,6 @@ struct ItemSoundWork {
     /* 2c */ u32 mHeldFrames;
 };
 
-extern struct WaveData *gVoiceWave;
-extern struct ItemSoundWork gItemSoundWork;
-
-void EraseVoice(void);
-void StopVoiceRecording(void);
-struct VoiceClip *GetActiveVoice(void);
-struct SoundWork *UsePartnerVoice(void);
-struct VoiceClip *GetChangedVoice(void);
-void StartVoiceRecording(s32 position);
-BOOL IsScreenOffSoundPlaying(void);
-s32 PlayScreenOffDogSound(void);
-void UnmuteSound(void);
-void MuteSound(s32 fadeFrames);
-void StopBackgroundSounds(s32 fadeFrames);
-s32 NopSound(void);
-void ResetSoundSubHeap(void);
-BOOL RestoreSoundHeapLevel(s32 level);
-s32 SaveSoundHeapLevel(s32 level);
-void UpdateSound(void);
-void StartScreenSound(s32 kind);
-void LoadAreaSound(s32 areaId);
-void LoadSoundGroup(s32 groupNo, void *heap);
-
-#include "code_02071e20.h"
-
-struct DogSoundEmitter;
-struct SoundEmitter;
-struct TuneRecorder;
-
 struct TuneRecorder {
     /* 00 */ s16 mDogIndex;
     /* 02 */ s16 mPrevDogIndex;
@@ -132,18 +79,6 @@ struct TuneRecorder {
     /* 94 */ s32 mIsTunePending;
     /* 98 */ s32 mIsUnrecognizedTune;
 };
-
-extern const s16 gDogAnimVolumes[];
-extern u16 gDogTrackMask;
-extern NNSSndArc gSoundArc;
-
-void InitSound(NNSFndHeapHandle parentHeap);
-
-struct DogSaveData;
-struct AnimSoundTrack;
-struct AnimSoundEvent;
-struct DogVoiceRow;
-struct DogAnimData;
 
 struct AnimSoundEvent {
     /* 0 */ s32 mSoundIndex;
@@ -169,18 +104,6 @@ struct DogAnimData {
     /* c */ const struct AnimSoundTrack *mSoundTracks[3];
 };
 
-extern const u8 gDogSoundSets[];
-extern const struct DogVoiceRow gDogBreedVoices[];
-
-#include "data_02129424.h"
-#include "data_0212941c.h"
-#include "code_02070c3c.h"
-
-extern u16 gItemTrackMask;
-
-struct ItemSoundKind;
-struct SoundScale;
-
 struct SoundScale {
     /* 0 */ s8 mVolumeShift;
     /* 1 */ s8 mPitchShift;
@@ -197,9 +120,6 @@ struct ItemSoundKind {
     /* 8 */ struct SoundScale mScales[];
 };
 
-struct MusicBoxData;
-struct MusicBoxNote;
-
 struct MusicBoxNote {
     /* 0 */ u16 mDuration;
     /* 2 */ s16 mKey;
@@ -212,13 +132,36 @@ struct MusicBoxData {
     /* 4 */ struct MusicBoxNote mNotes[1];
 };
 
-extern const s32 gKeepSoundAreaMask;
-extern u8 gPitchCentPath[];
+extern struct VoiceClip *gPartnerVoice;
+extern struct VoiceClip *gVoice;
+extern struct SoundWork gSoundWork;
+extern NNSSndArc gSoundArc;
 
-extern struct JingleWork gJingle;
-extern struct MusicWork gMusic;
-
-#include "code_02070ddc.h"
+void InitSound(NNSFndHeapHandle parentHeap);
+void LoadSoundGroup(s32 groupNo, void *heap);
+void LoadAreaSound(s32 areaId);
+void StartScreenSound(s32 kind);
+void UpdateSound(void);
+s32 SaveSoundHeapLevel(s32 level);
+BOOL RestoreSoundHeapLevel(s32 level);
+void ResetSoundSubHeap(void);
+s32 NopSound(void);
+void StopBackgroundSounds(s32 fadeFrames);
+void MuteSound(s32 fadeFrames);
+void UnmuteSound(void);
+s32 PlayScreenOffDogSound(void);
+BOOL IsScreenOffSoundPlaying(void);
+void StartVoiceRecording(s32 position);
+struct VoiceClip *GetChangedVoice(void);
+struct SoundWork *UsePartnerVoice(void);
+struct VoiceClip *GetActiveVoice(void);
+void StopVoiceRecording(void);
+void EraseVoice(void);
+s32 IsVoiceRecorded(void);
+BOOL PlayFriendInfoVoice(void);
+BOOL PlayMessageVoice(void);
+void StopPartnerVoice(void);
+BOOL TryLockChime(void);
 
 static inline void SetTrackVolume_inline(struct NNSSndSeqPlayer **handle, u32 tracks, s32 volume) {
     struct MusicWork *sound;

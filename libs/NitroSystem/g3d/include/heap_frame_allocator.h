@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "frame_heap_create_allocate_and_free.h"
+#include "code_02071e20.h"
 
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap);

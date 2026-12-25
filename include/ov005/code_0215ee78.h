@@ -2,9 +2,6 @@
 
 #include "types.h"
 
-struct ParticleEmitter;
-struct BathEmitters;
-
 struct BathEmitters {
     /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_02002754.h"
 
 // Values of the sw argument of the power and backlight commands.
@@ -22,6 +21,6 @@ enum {
     LED_COMMAND_FOR_SECOND_STATUS,
 };
 
-u32 PM_SetBackLightAsync(u32 target, u32 sw, PMCallback callback, void *arg);
-u32 PMi_SetLED(u32 status);
 u32 PMi_SetLEDAsync(u32 status, PMCallback callback, void *arg);
+u32 PMi_SetLED(u32 status);
+u32 PM_SetBackLightAsync(u32 target, u32 sw, PMCallback callback, void *arg);

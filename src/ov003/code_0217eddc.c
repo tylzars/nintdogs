@@ -1,13 +1,7 @@
 #include "ov003/code_0217eddc.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "ov003/code_02189794.h"
-#include "main/code_020dbb00.h"
-#include "code_020142a4.h"
 #include "ov003/code_02181254.h"
 #include "ov003/code_02181da0.h"
-#include "ov003/code_0218227c.h"
 
 void UpdateDogState569(struct DogObject *dog) {
     UpdateDogUntilAnimEnd569(dog, 0xec);

@@ -1,4 +1,5 @@
 #include "coprocessor_context_save_and_restore.h"
+#include "registers.h"
 
 // Reads the divider and square root registers into the context.
 void CP_SaveContext(CPContext *context) {

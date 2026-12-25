@@ -1,14 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020ec1ec.h"
-
-struct SlidingCell;
-struct ScriptScene;
-struct DsTrickResultRequest;
-struct ScriptMessage;
-struct ScriptData;
-struct DsRoundDoneRequest;
 
 struct ScriptMessage {
     /* 00 */ s32 mEnabled;

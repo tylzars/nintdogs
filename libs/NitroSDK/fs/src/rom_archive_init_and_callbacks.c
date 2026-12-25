@@ -1,6 +1,16 @@
 #include "rom_archive_init_and_callbacks.h"
 #include "code_02087354.h"
 #include "code_02087708.h"
+#include "main/code_020d0928.h"
+#include "code_02065194.h"
+#include "code_02065508.h"
+#include "archive_register_load_and_command_queue.h"
+#include "code_02087404.h"
+#include "code_020875f8.h"
+#include "code_02088610.h"
+#include "code_02088618.h"
+#include "code_020886a8.h"
+#include "code_020886b0.h"
 
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 FSArchive fsi_arc_rom;

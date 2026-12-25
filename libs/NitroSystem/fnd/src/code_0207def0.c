@@ -1,4 +1,6 @@
 #include "code_0207def0.h"
+#include "code_02002e40.h"
+#include "common_heap_header_and_child_lists.h"
 
 void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart, void *heapEnd, u16 optFlag);
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);

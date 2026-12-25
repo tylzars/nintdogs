@@ -1,4 +1,5 @@
 #include "code_02067ef8.h"
+#include "registers.h"
 
 // Length of a vector, from the square root coprocessor.
 s32 VEC_Mag(const Vec3 *vec) {

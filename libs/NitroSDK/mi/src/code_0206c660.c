@@ -1,4 +1,7 @@
 #include "code_0206c660.h"
+#include "registers.h"
+#include "dma_and_halfword_copy_and_fill.h"
+#include "code_01ffdbd0.h"
 
 void StartDmaTransferAndChannel0Dummy(u32 channelIndex, u32 source, u32 destination, u32 control);
 void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir);

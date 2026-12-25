@@ -1,4 +1,5 @@
 #include "code_0208532c.h"
+#include "code_02083d2c.h"
 
 void SPLAnim_Alpha(ParticleInstance *ptcl, ParticleResource *res, s32 lifeRate) {
     ParticleAlphaAnim *v4;

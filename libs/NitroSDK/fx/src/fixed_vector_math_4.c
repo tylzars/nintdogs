@@ -1,4 +1,5 @@
 #include "fixed_vector_math_4.h"
+#include "registers.h"
 
 // Scales a halfword vector to length 1.0 using the divider and square root coprocessors.
 void VEC_Fx16Normalize(const Vec3s16 *src, Vec3s16 *dst) {

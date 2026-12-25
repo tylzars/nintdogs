@@ -1,17 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "code_020a6d78.h"
-#include "code_020a6ff8.h"
 
-struct EffectSystem;
 struct ItemObject;
-struct LightNode;
-struct LightVectorSet;
-struct LightVector;
-struct FileManager;
-struct SPLManager;
 
 struct LightVector {
     /* 0 */ s16 mX;
@@ -22,15 +13,5 @@ struct LightVector {
 struct LightVectorSet {
     /* 0 */ struct LightVector mVectors[3];
 };
-
-extern const struct ColorBytes gEmissionColors[];
-extern const struct LightVectorSet gLightVectorSets[];
-extern const struct ColorBytes gTimeOfDayLightColors[][4][3];
-extern char *gEffectFileNames[];
-extern s8 gPrevTimeOfDay;
-extern u8 gLightingMode;
-extern s8 gTimeOfDay;
-extern u32 gClockMinute;
-extern s32 gClockHour;
 
 void InitBiscuitItem(struct ItemObject *item, NNSFndHeapHandle heap);

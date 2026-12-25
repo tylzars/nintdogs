@@ -1,6 +1,6 @@
 #include "code_02087670.h"
 #include "code_02065194.h"
-#include "sound_archive_open_and_lookup.h"
+#include "code_020867a8.h"
 
 FSArchive *arc_list;
 FileCommandData gCurrentDirectory;

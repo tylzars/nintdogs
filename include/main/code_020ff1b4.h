@@ -1,19 +1,15 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
-#include "graphic_resource_unpack.h"
-#include "code_02085d14.h"
 #include "code_0209d0ac.h"
-#include "screen_data_unpack.h"
 
-struct ArchiveName;
-struct ImageObj;
-struct ObjRecord;
-struct LayoutCell;
-struct AccessoryListScene;
-struct NNSG2dCharacterData;
-struct Console;
+// Item categories, in the order of the icon_item archives
+#define ITEM_CATEGORY_TOY 0
+#define ITEM_CATEGORY_CARE 1
+#define ITEM_CATEGORY_MUSIC 2
+#define ITEM_CATEGORY_SPORTS 3
+#define ITEM_CATEGORY_ACCESSORY 4
+#define ITEM_CATEGORY_CLOCK 5
+#define ITEM_CATEGORY_DUST 6
 
 struct ImageObj {
     /* 0 */ u8 pad_00[0xa];
@@ -24,40 +20,6 @@ struct ArchiveName {
     /* 0 */ s32 mId;
     /* 4 */ char *mName;
 };
-
-extern char *gConsoleMountNames[];
-extern struct LayoutCell *gLastLayoutCell;
-
-void *LoadConsoleArchive(s32 archiveId);
-void Build2DArchivePath(char *path, s32 size, char *name);
-void ReleaseConsoleArchives(void);
-s32 RecordConsoleHeapState(void);
-void InitConsoleArchives(struct Console *archives, NNSFndHeapHandle heap);
-s32 CopyOwnedItems(s32 category, void *output, u16 capacity);
-void RefreshItemCounts(void);
-struct ItemEntry *FindItem(s32 kind, s32 itemId);
-struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NNSG2dBinaryFileHeader *layout,
-                                       NceData *nceData, NNSG2dPaletteData *palette, u16 sourceIndex, s32 paletteIndex);
-struct ObjRecord *LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette);
-struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette, s32 sourceCell,
-                                  s32 paletteIndex);
-char *GetItemStem(s32 kind, s32 itemId);
-s32 GetItemIconArchiveId(s32 category);
-
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-// Item categories, in the order of the icon_item archives
-#define ITEM_CATEGORY_TOY 0
-#define ITEM_CATEGORY_CARE 1
-#define ITEM_CATEGORY_MUSIC 2
-#define ITEM_CATEGORY_SPORTS 3
-#define ITEM_CATEGORY_ACCESSORY 4
-#define ITEM_CATEGORY_CLOCK 5
-#define ITEM_CATEGORY_DUST 6
-
-struct ListScroll;
-struct ItemEntry;
 
 struct ListScroll {
     /* 0 */ u8 pad_00[0xc];
@@ -89,15 +51,6 @@ struct AccessoryListScene {
     /* 1c80 */ s16 mFocusItemId;
 };
 
-extern const u16 gWornMarkCells[];
-extern const u16 gWearButtonCells[];
-extern const u16 gDogIconCells[];
-
-struct DogIconCellList;
-struct DogColumnCells;
-struct ListRowCells;
-struct SceneHandlers;
-
 struct DogIconCellList {
     /* 0 */ u16 mCells[3];
 };
@@ -110,4 +63,21 @@ struct ListRowCells {
     /* 00 */ u16 mCells[13];
 };
 
-extern struct SceneHandlers gAccessoryListSceneHandlers;
+extern struct LayoutCell *gLastLayoutCell;
+extern struct Console *gConsoleArchives;
+
+s32 GetItemIconArchiveId(s32 category);
+char *GetItemStem(s32 kind, s32 itemId);
+struct ObjRecord *LoadCellImageEx(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette, s32 sourceCell,
+                                  s32 paletteIndex);
+struct ObjRecord *LoadCellImage(s32 archiveId, s32 screen, s32 cell, char *stem, s32 cellPalette);
+struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NNSG2dBinaryFileHeader *layout,
+                                       NceData *nceData, NNSG2dPaletteData *palette, u16 sourceIndex, s32 paletteIndex);
+struct ItemEntry *FindItem(s32 kind, s32 itemId);
+void RefreshItemCounts(void);
+s32 CopyOwnedItems(s32 category, void *output, u16 capacity);
+void InitConsoleArchives(struct Console *archives, NNSFndHeapHandle heap);
+s32 RecordConsoleHeapState(void);
+void ReleaseConsoleArchives(void);
+void Build2DArchivePath(char *path, s32 size, char *name);
+void *LoadConsoleArchive(s32 archiveId);

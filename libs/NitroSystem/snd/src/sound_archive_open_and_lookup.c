@@ -1,4 +1,5 @@
-#include "sound_archive_open_and_lookup.h"
+#include "code_02087cd8.h"
+#include "code_02087e70.h"
 
 NNSSndArc *sCurrent;
 u32 SeekFile(FSFile *file, s32 offset, s32 mode);

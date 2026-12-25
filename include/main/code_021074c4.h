@@ -1,8 +1,7 @@
 #pragma once
 
-#include "types.h"
-
 struct HomeClockScene;
+
 void SetupHomeClockSceneMain(struct HomeClockScene *frames);
 void NopUpdateHomeClockSceneMain(void);
 void NopHomeClockSceneBeforeTransfer(void);

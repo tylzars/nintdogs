@@ -19,11 +19,10 @@ typedef struct ExceptionContext {
 } ExceptionContext;
 
 extern ExceptionContext OSi_ExContext;
-
-s32 OSi_ExceptionHandler(void);
 extern void *OSi_UserExceptionHandlerArg;
 extern void (*OSi_UserExceptionHandler)();
 extern s32 OSi_DebuggerHandler;
 
-void SetUserExceptionHandler(void (*handler)(), void *arg);
 void InitException(void);
+void SetUserExceptionHandler(void (*handler)(), void *arg);
+s32 OSi_ExceptionHandler(void);

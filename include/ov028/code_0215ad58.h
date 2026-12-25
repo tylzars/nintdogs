@@ -1,51 +1,47 @@
 #pragma once
 
-#include "types.h"
-#include "code_020649cc.h"
-#include "wireless_library_init_and_messaging.h"
 #include "file_archive_access.h"
 #include "ov028/code_0215a0a0_ov028.h"
+#include "ov028/code_0215b9a4.h"
+
+struct Unk020e565c;
 
 // states of the wireless connection, also used for the state to reach
 #define JOY_TEST_WIRELESS_STOPPED 0
 #define JOY_TEST_WIRELESS_IDLE 1
 #define JOY_TEST_WIRELESS_PARENT 2
 #define JOY_TEST_WIRELESS_BUSY 3
-struct Unk020e565c;
-struct JoyTestTransfer;
-struct JoyTestWireless;
 
 extern const ParentParameter gJoyTestParentParam;
 extern UserGameInfo gJoyTestGameInfo;
-extern struct JoyTestWireless *gJoyTestWireless;
 
-void UpdateJoyTestTransfer(void);
-void ResetJoyTestTransfer(void);
-BOOL StartJoyTestTransfer(void);
-void SetJoyTestSendData(struct Unk020e565c *data, s32 size);
-void *ReleaseJoyTestTransfer(void);
-void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize);
-void NopJoyTestTransferCallback(void);
-void ReceiveJoyTestPortData(WirelessMessage *event);
-void ReceiveJoyTestSendReply(s32 reply);
-void ReceiveJoyTestStartMpReply(WirelessMessage *reply);
-void ReceiveJoyTestParentReply(WirelessMessage *reply);
-void ReceiveJoyTestParamReply(WirelessMessage *reply);
-void ReceiveJoyTestMeasureReply(WirelessMessage *reply);
-void ReceiveJoyTestResetReply(WirelessMessage *reply);
-void NopJoyTestIndCallback(void);
-void ReceiveJoyTestEndReply(WirelessMessage *reply);
-void ReceiveJoyTestInitializeReply(WirelessMessage *reply);
-void SetJoyTestEventCallback(void (*callback)());
-void *SetJoyTestReceiveCallback(void (*callback)());
-void SendJoyTestData(void *data, u16 size);
-s32 GetJoyTestErrorCode(void);
-BOOL HasJoyTestError(void);
-BOOL IsJoyTestChildConnected(void);
-s32 GetJoyTestAid(void);
-s32 GetJoyTestWirelessState(void);
-void ResetJoyTestWireless(void);
 BOOL TryStartJoyTestParent(void);
+void ResetJoyTestWireless(void);
+s32 GetJoyTestWirelessState(void);
+s32 GetJoyTestAid(void);
+BOOL IsJoyTestChildConnected(void);
+BOOL HasJoyTestError(void);
+s32 GetJoyTestErrorCode(void);
+void SendJoyTestData(void *data, u16 size);
+void *SetJoyTestReceiveCallback(void (*callback)());
+void SetJoyTestEventCallback(void (*callback)());
+void ReceiveJoyTestInitializeReply(WirelessMessage *reply);
+void ReceiveJoyTestEndReply(WirelessMessage *reply);
+void NopJoyTestIndCallback(void);
+void ReceiveJoyTestResetReply(WirelessMessage *reply);
+void ReceiveJoyTestMeasureReply(WirelessMessage *reply);
+void ReceiveJoyTestParamReply(WirelessMessage *reply);
+void ReceiveJoyTestParentReply(WirelessMessage *reply);
+void ReceiveJoyTestStartMpReply(WirelessMessage *reply);
+void ReceiveJoyTestSendReply(s32 reply);
+void ReceiveJoyTestPortData(WirelessMessage *event);
+void NopJoyTestTransferCallback(void);
+void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize);
+void *ReleaseJoyTestTransfer(void);
+void SetJoyTestSendData(struct Unk020e565c *data, s32 size);
+BOOL StartJoyTestTransfer(void);
+void ResetJoyTestTransfer(void);
+void UpdateJoyTestTransfer(void);
 
 static inline void SetJoyTestError(u16 error, u16 api) {
     if (gJoyTestWireless->mHasError == TRUE) {

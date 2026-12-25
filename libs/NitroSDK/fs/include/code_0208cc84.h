@@ -2,44 +2,6 @@
 
 #include "types.h"
 
-s32 RestartRecordSound(void);
-void StartRecordSoundAt(s32 kind, s32 position);
-void SetItemMusicTempo(s32 tempo);
-BOOL MoveItemMusicPercent(s32 percent, s32 frames);
-BOOL MoveItemMusicVolume(s32 volume, s32 frames);
-void SetItemMusicSpeed(s32 speed);
-void UpdateItemMusic(Vec3 *pos);
-BOOL StopItemMusic(s32 frames);
-BOOL RequestItemMusic(s32 seqNo);
-BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume);
-void UpdateMusic(void);
-
-#include "data_02129424.h"
-#include "data_0212941c.h"
-
-struct JingleWork;
-
-void RestoreMusicForMessage(void);
-void LowerMusicForMessage(void);
-BOOL SetMusicMode(s16 mode);
-BOOL MoveMusicPercentEx(s32 percent, s32 frames);
-BOOL MoveMusicPercent(s32 percent);
-BOOL MoveMusicVolumeEx(s32 volume, s32 frames);
-BOOL MoveMusicVolume(s32 volume);
-BOOL StopMusic(s32 frames);
-BOOL PlayAreaMusic(void);
-BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames);
-BOOL PlayMusic(s32 seqNo);
-
-#include "code_02070c3c.h"
-#include "code_02088dd0.h"
-#include "code_02089c24.h"
-
-struct NNSSndSeqPlayer;
-struct MusicWork;
-struct AmbientSound;
-struct SoundPool;
-
 struct AmbientSound {
     /* 00 */ u16 mTimeOfDay;
     /* 02 */ s16 mEffectIndex;
@@ -72,23 +34,6 @@ struct SoundPool {
 };
 
 extern const s16 gJingleSeqNos[];
-extern u16 gSoundTrackMask;
-extern s32 gAmbientFadeFrames;
-extern struct AmbientSound gAmbientSound;
-extern struct SoundPool gSoundPool;
-
-void InitMusic(void);
-void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames);
-void UpdateMusicDogNotes(void);
-void PlayJingleByIndex(s32 index);
-void PlayJingle(s32 seqNo);
-
-struct Unk020e2924Z;
-
-extern u16 gTalkVolumePercent;
-
-extern struct NNSSndSeqPlayer *gCommonSoundHandle;
-extern struct NNSSndSeqPlayer *gTalkSoundHandle[];
 
 extern const struct ItemSoundKind gRecordAction85SoundKind;
 extern const struct ItemSoundKind gRecordPersonality81SoundKind;
@@ -162,3 +107,34 @@ extern const struct ItemSoundKind gBalloonSoundKind;
 extern const struct ItemSoundKind gCarASoundKind;
 extern const struct ItemSoundKind gCarBSoundKind;
 extern const struct ItemSoundKind gCarCSoundKind;
+extern struct MusicModeState gMusicMode;
+extern struct JingleWork gJingle;
+extern struct MusicWork gMusic;
+
+void PlayJingle(s32 seqNo);
+void PlayJingleByIndex(s32 index);
+void UpdateMusicDogNotes(void);
+void MoveMusicTrackVolume(void *handle, s32 trackMask, s32 volume, s32 frames);
+void InitMusic(void);
+BOOL PlayMusic(s32 seqNo);
+BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames);
+BOOL PlayAreaMusic(void);
+BOOL StopMusic(s32 frames);
+BOOL MoveMusicVolume(s32 volume);
+BOOL MoveMusicVolumeEx(s32 volume, s32 frames);
+BOOL MoveMusicPercent(s32 percent);
+BOOL MoveMusicPercentEx(s32 percent, s32 frames);
+BOOL SetMusicMode(s16 mode);
+void LowerMusicForMessage(void);
+void RestoreMusicForMessage(void);
+void UpdateMusic(void);
+BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume);
+BOOL RequestItemMusic(s32 seqNo);
+BOOL StopItemMusic(s32 frames);
+void UpdateItemMusic(Vec3 *pos);
+void SetItemMusicSpeed(s32 speed);
+BOOL MoveItemMusicVolume(s32 volume, s32 frames);
+BOOL MoveItemMusicPercent(s32 percent, s32 frames);
+void SetItemMusicTempo(s32 tempo);
+void StartRecordSoundAt(s32 kind, s32 position);
+s32 RestartRecordSound(void);

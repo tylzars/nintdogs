@@ -1,8 +1,12 @@
-#include "code_020723ec.h"
-#include "code_02070f98.h"
-#include "code_02071e20.h"
 #include "code_02072340.h"
-#include "sound_archive_open_and_lookup.h"
+#include "code_020c5e0c.h"
+#include "code_020c6494.h"
+#include "sound_command_requests.h"
+#include "wireless_library_init_and_messaging.h"
+#include "code_0207dee4.h"
+#include "code_0207def0.h"
+#include "sound_archive_data_loading.h"
+#include "sound_heap_allocation_and_levels.h"
 
 void DisposeCallback(void *mem, NNSSndArc *arc, u32 fileId);
 void SND_DestroyWaveArc(SNDWaveArc *waveArc);

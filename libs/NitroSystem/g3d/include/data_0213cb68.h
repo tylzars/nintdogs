@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_020742bc.h"
 
 extern void (*NNS_G3dSendJointSRT_FuncArray[3])(NNSG3dJntAnmResult *);

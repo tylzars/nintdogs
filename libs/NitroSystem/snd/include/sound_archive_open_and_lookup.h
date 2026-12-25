@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+// Pointer to the T that starts offset bytes after base.
+#define PTR_AT(T, base, offset) ((T *) ((offset) + (u8 *) (base)))
+
 typedef struct FSFile FSFile;
 
 typedef struct FSArchive FSArchive;
@@ -15,8 +18,6 @@ typedef FSResult (*FS_ARCHIVE_READ_FUNC)(FSArchive *archive, void *dst, u32 src,
 typedef FSResult (*FS_ARCHIVE_WRITE_FUNC)(FSArchive *archive, const void *src, u32 dst, u32 len);
 
 typedef FSResult (*FS_ARCHIVE_PROC_FUNC)(FSFile *file, FSCommandType command);
-
-struct FSDirEntry;
 
 typedef struct FSFileID {
     /* 00 */ FSArchive *mArc;
@@ -110,9 +111,6 @@ struct FSArchive {
     /* 48 */ FS_ARCHIVE_PROC_FUNC mProc;
     /* 4c */ u32 mProcFlag;
 };
-
-// Pointer to the T that starts offset bytes after base.
-#define PTR_AT(T, base, offset) ((T *) ((offset) + (u8 *) (base)))
 
 // Playback settings of a sequence: bank, volume, priorities and player number.
 typedef struct NNSSndSeqParam {
@@ -227,16 +225,18 @@ typedef struct ArcOffsetTable {
     /* 04 */ u32 mOffset[1];
 } ArcOffsetTable;
 
-void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-void ArcSetFileAddress(u32 fileId, void *address);
-void *ArcGetFileAddress(u32 fileId);
-s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
-u32 ArcGetFileSize(u32 fileId);
-NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo);
-NNSSndArcPlayerInfo *ArcGetPlayerInfo(s32 playerNo);
-NNSSndArcWaveArcInfo *ArcGetWaveArcInfo(s32 waveArcNo);
-NNSSndArcBankInfo *ArcGetBankInfo(s32 bankNo);
-NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo);
+extern NNSSndArc *sCurrent;
+
 NNSSndArcSeqInfo *ArcGetSeqInfo(s32 seqNo);
+NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo);
+NNSSndArcBankInfo *ArcGetBankInfo(s32 bankNo);
+NNSSndArcWaveArcInfo *ArcGetWaveArcInfo(s32 waveArcNo);
+NNSSndArcPlayerInfo *ArcGetPlayerInfo(s32 playerNo);
+NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo);
+u32 ArcGetFileSize(u32 fileId);
+s32 ArcReadFile(u32 fileId, void *buffer, u32 size, u32 offset);
+void *ArcGetFileAddress(u32 fileId);
+void ArcSetFileAddress(u32 fileId, void *address);
+void InfoDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+void FatDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+void SymbolDisposeCallback(void *mem, u32 size, void *data1, u32 data2);

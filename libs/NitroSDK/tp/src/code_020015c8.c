@@ -1,5 +1,5 @@
 #include "code_020015c8.h"
-#include "touch_panel_calibration_and_sampling.h"
+#include "touch_panel_init_and_replies.h"
 
 s32 TP_GetCalibratedResult(TPData *result) {
     if ((gTouchPanelState.mErrorFlags & 1) != 0) {

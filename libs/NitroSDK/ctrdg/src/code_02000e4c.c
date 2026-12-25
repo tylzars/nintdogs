@@ -1,6 +1,6 @@
 #include "code_02000e4c.h"
-#include "code_02000b48.h"
 #include "code_02080ca4.h"
+#include "code_02000ee8.h"
 
 void CTRDGi_PulledOutCallback(s32 tag, s32 data) {
     s32 v1;

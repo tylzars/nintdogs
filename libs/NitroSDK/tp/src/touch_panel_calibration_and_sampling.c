@@ -1,9 +1,11 @@
-#include "touch_panel_calibration_and_sampling.h"
+#include "registers.h"
+#include "code_02065194.h"
+#include "arm_fifo_messaging.h"
+#include "touch_panel_init_and_replies.h"
 
 u32 OS_DisableInterrupts(void);
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 u32 OS_RestoreInterrupts(u32 a);
-extern TouchPanelState gTouchPanelState;
 
 void SendTouchCommand3(u32 a, u32 data) {
     u32 enabled;

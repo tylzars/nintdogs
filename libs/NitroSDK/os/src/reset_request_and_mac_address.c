@@ -1,5 +1,8 @@
 #include "reset_request_and_mac_address.h"
 #include "fifo_callback_and_command_translation.h"
+#include "code_0206d090.h"
+#include "code_02080ca4.h"
+#include "arm_fifo_messaging.h"
 
 extern u16 OSi_IsInitReset;
 void PXI_Init(void);

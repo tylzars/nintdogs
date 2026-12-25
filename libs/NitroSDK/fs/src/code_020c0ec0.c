@@ -1,5 +1,4 @@
 #include "code_020c0ec0.h"
-#include "code_0206dc00.h"
 #include "code_0206f5a4.h"
 #include "code_0206f5f4.h"
 #include "code_0206f68c.h"
@@ -11,12 +10,8 @@
 #include "code_0206fff8.h"
 #include "code_02080f80.h"
 #include "code_020bd3bc.h"
-#include "code_020be950.h"
 #include "file_archive_access.h"
-#include "code_020c089c.h"
 #include "tick_counter_and_alarm_init.h"
-#include "code_02080ba4.h"
-#include "code_02080b4c.h"
 
 #define BLOCK_BT_READY 0
 #define BLOCK_BT_ERROR 2

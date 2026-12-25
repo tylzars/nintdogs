@@ -1,10 +1,8 @@
 #include "code_02074a80.h"
-#include "types.h"
-#include "matrix_4x3_basic_2.h"
-#include "matrix_concat_and_fixed_division.h"
-#include "vector_by_matrix_multiply.h"
-#include "code_02074848.h"
 #include "model_material_set.h"
+#include "main/code_020208f4.h"
+#include "code_02066d64.h"
+#include "code_020748c0.h"
 
 void MTX_Identity43_(MtxFx43 *dst);
 void MTX_Identity44_(MtxFx44 *dst);

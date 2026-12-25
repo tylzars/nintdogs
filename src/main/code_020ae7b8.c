@@ -1,23 +1,8 @@
 #include "main/code_020ae7b8.h"
-#include "code_020af22c.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
 #include "code_02067ef8.h"
-#include "code_020681f8.h"
-#include "code_020a6d78.h"
-#include "code_020a6ff8.h"
-#include "code_020a7924.h"
-#include "code_020a7af4.h"
 #include "code_020aa218.h"
-#include "code_020b182c.h"
 #include "code_020b1bec.h"
-#include "itcm/code_01ff8058.h"
-#include "itcm/code_01ffab98.h"
-#include "code_02074848.h"
 #include "code_02067c84.h"
-#include "fixed_divide_and_square_root.h"
 
 s32 gRopeMinSpeed = 0x19a;
 s32 gRopeSweepHeight = 0x19a;

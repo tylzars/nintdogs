@@ -1,4 +1,6 @@
 #include "lock_word_and_bus_ownership.h"
+#include "registers.h"
+#include "code_02066388.h"
 
 void OS_SpinWait(u32 a);
 

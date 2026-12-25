@@ -1,5 +1,6 @@
 #include "background_pointer_getters.h"
 #include "registers.h"
+#include "code_020676f4.h"
 
 void GX_SendFifo48B(const void *pSrc, void *pDest);
 void MI_Copy36B(const void *pSrc, void *pDest);

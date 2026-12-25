@@ -1,8 +1,6 @@
 #include "microphone_start_stop_and_sleep_callbacks.h"
 #include "console_type_detection.h"
-#include "microphone_result_store_callback.h"
-
-extern MICWork micWork;
+#include "code_0200216c.h"
 
 void MicCommonCallback(u32 tag, u32 data, u32 err) {
     u32 e;

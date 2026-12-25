@@ -1,21 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_0200615c.h"
-#include "code_02085d14.h"
 #include "code_02085e80.h"
 
-struct OamBuffer;
 struct DcPointPanel;
-struct CellState;
-struct DcEndPanel;
-struct LayoutCell;
-struct CellLayout;
-struct Clock3d;
-struct KeyboardScene;
-struct ClockStyle;
-struct TrainingBook;
-struct PanelHandlers;
 
 struct LayoutCell {
     /* 0 */ LayoutAxis mX;
@@ -34,8 +21,5 @@ struct ClockStyle {
     /* 4 */ s16 mNumber;
     /* 6 */ u8 pad_06[0x2];
 };
-
-extern struct ClockStyle gClockStyles[];
-extern u16 gKeyboardText[];
 
 void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint);

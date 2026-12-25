@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_020703a4.h"
 #include "sound_archive_open_and_lookup.h"
 
@@ -30,9 +29,9 @@ typedef struct NNSSndHeapSection {
     /* 0c */ NNSFndLink mLink;
 } NNSSndHeapSection;
 
-NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);
-BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag);
-void ArcInit(NNSSndArc *arc, const char *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag);
-void EraseSync(void);
-BOOL NewSection(NNSSndHeap *heap);
 BOOL InitHeap(NNSSndHeap *heap, void *handle);
+BOOL NewSection(NNSSndHeap *heap);
+void EraseSync(void);
+void ArcInit(NNSSndArc *arc, const char *filePath, NNSSndHeap *heap, BOOL symbolLoadFlag);
+BOOL ArcSetup(NNSSndArc *arc, NNSSndHeap *heap, BOOL symbolLoadFlag);
+NNSSndArc *NNS_SndArcSetCurrent(NNSSndArc *arc);

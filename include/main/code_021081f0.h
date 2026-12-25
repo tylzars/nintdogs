@@ -1,19 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "main/code_020ec1ec.h"
-
-struct NumberDisplay;
-struct CellSlide;
-struct DsPointText;
-struct DsPointScreen;
-struct DsJudgeScreen;
-struct Unk020f8ca0;
-struct AgCountScreen;
-struct PanelHandlers;
 
 struct DsPointScreen {
     /* 000 */ s32 mUnk_00;
@@ -49,15 +36,8 @@ struct AgCountScreen {
     /* 4 */ s32 mStateFrames;
 };
 
-extern u16 gDsPointTopSlideCells[];
-extern u16 gDsPointLeftSlideCells[];
-extern u16 gDsJudgeThirdSlideCells[];
-extern u16 gDsJudgeFirstSlideCells[];
-extern u16 gDsJudgeSecondSlideCells[];
-extern u16 gDsJudgeScoreSlideCells[];
-
-void StartSlideOut(struct CellSlide *slide);
-void StartSlideIn(struct CellSlide *slide);
+void InitSlide(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 startX, s16 startY, u16 frameCount);
 void InitSlideByOffset(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 offsetX, s16 offsetY,
                        u16 frameCount);
-void InitSlide(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 startX, s16 startY, u16 frameCount);
+void StartSlideIn(struct CellSlide *slide);
+void StartSlideOut(struct CellSlide *slide);

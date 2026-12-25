@@ -1,23 +1,12 @@
 #include "ov024/code_0215a0a0_ov024.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "code_020681f8.h"
-#include "code_02075030.h"
-#include "code_02088dd0.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
 #include "file_archive_access.h"
 #include "code_020c089c.h"
-#include "main/code_020c8af0.h"
 #include "main/code_020c9180.h"
 #include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
-#include "main/code_020ca670.h"
 
 s16 gScanFoundTimer;
 void **gScanScreenView3d;

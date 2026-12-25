@@ -1,6 +1,4 @@
 #include "code_0204f784.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 
 BOOL StartDogPairReplyState(struct DogObject *dog) {

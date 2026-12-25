@@ -1,4 +1,6 @@
 #include "code_020879f4.h"
+#include "code_02087034.h"
+#include "code_02087a3c.h"
 
 s32 TranslateCommand(FSFile *a0, u32 a1);
 FSFile *NextCommand(FSArchive *a0);

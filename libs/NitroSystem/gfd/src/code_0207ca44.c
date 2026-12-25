@@ -1,8 +1,7 @@
 #include "code_0207ca44.h"
-#include "code_02077aa8.h"
 #include "code_0207c8fc.h"
 #include "frame_palette_vram_alloc.h"
-#include "texture_vram_key_and_range_save.h"
+#include "code_0207c208.h"
 
 void NNS_GfdInitFrmPlttVramManager(s32 szByte, s32 useAsDefault) {
     s_managerState_.mSzTotal = szByte;

@@ -1,10 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_0209d0ac.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 
 #define FRIEND_LIST_STATE_ENTER 0
 #define FRIEND_LIST_STATE_ROWS_IN 1
@@ -14,19 +10,6 @@
 #define FRIEND_LIST_STATE_BACK 5
 #define FRIEND_LIST_STATE_ROWS_OUT 6
 #define FRIEND_LIST_STATE_LEAVE 7
-struct FriendListScene;
-extern struct SceneHandlers gFriendListSceneHandlers;
-
-void FriendListSceneBeforeTransfer(struct FriendListScene *scene);
-void NopFriendListSceneAfterTransfer(void);
-void NopSetupFriendListSceneEnter(void);
-void UpdateFriendListSceneEnter(void);
-void NopSetupFriendListSceneLeave(void);
-void UpdateFriendListSceneLeave(void);
-
-void UpdateFriendListSceneMain(struct FriendListScene *scene);
-
-struct SceneHandlers;
 
 struct FriendListScene {
     /* 0000 */ struct ScrollList mScrollList;
@@ -42,8 +25,17 @@ struct FriendListScene {
     /* 1d18 */ s32 mSavedScroll;
 };
 
+extern struct SceneHandlers gFriendListSceneHandlers;
+
 extern u16 gFriendListRowCellIds[];
 
-void SetupFriendListSceneMain(struct FriendListScene *scene);
-void NopUpdateFriendListScene(void);
 void InitFriendListScene(struct FriendListScene *scene);
+void NopUpdateFriendListScene(void);
+void SetupFriendListSceneMain(struct FriendListScene *scene);
+void UpdateFriendListSceneMain(struct FriendListScene *scene);
+void FriendListSceneBeforeTransfer(struct FriendListScene *scene);
+void NopFriendListSceneAfterTransfer(void);
+void NopSetupFriendListSceneEnter(void);
+void UpdateFriendListSceneEnter(void);
+void NopSetupFriendListSceneLeave(void);
+void UpdateFriendListSceneLeave(void);

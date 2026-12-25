@@ -1,19 +1,13 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
-#include "code_020c1b80.h"
-#include "code_020c2124.h"
-#include "code_020c1ce0.h"
-#include "code_020c4038.h"
-#include "code_020c4be4.h"
 
-struct View3d;
 struct OptionTopScene;
-struct ItemView3d;
+struct View3d;
 struct ModelLoader;
+
+extern struct ItemView3d *gItemView3d;
+
 void SetupOptionTopSceneEnter(void);
 void UpdateOptionTopSceneEnter(void);
 void NopSetupOptionTopSceneLeave(void);

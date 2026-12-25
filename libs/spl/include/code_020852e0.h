@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "fixed_vector_math_4.h"
 
 // A particle, linked through mNext and mPrev, with its offset, velocity, angle, life and age.

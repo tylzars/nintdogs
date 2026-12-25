@@ -1,23 +1,5 @@
 #include "data_0213cf48.h"
 #include "code_02088dd0.h"
-#include "code_02089c24.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_02070bb4.h"
-#include "code_02070c3c.h"
-#include "code_02070cec.h"
-#include "code_02070e7c.h"
-#include "code_02070efc.h"
-#include "code_02073090.h"
-#include "code_0208cc84.h"
-#include "code_0208e824.h"
-#include "code_02090d30.h"
-#include "code_02091bb8.h"
-#include "code_020916f4.h"
-#include "code_02098c60.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
-#include "data_0212941c.h"
 
 const struct ItemSoundKind *gItemSoundKinds[137] = {&gBallASoundKind,
                                                     &gBallCSoundKind,

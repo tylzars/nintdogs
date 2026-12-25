@@ -1,7 +1,5 @@
 #include "code_02080ba4.h"
-#include "tick_counter_and_alarm_init.h"
-#include "code_02080b4c.h"
-#include "code_0207ec80.h"
+#include "code_0207ed20.h"
 
 u16 OSi_UseVAlarm;
 u32 OSi_VFrameCount;

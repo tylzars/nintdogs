@@ -1,18 +1,9 @@
 #pragma once
 
-#include "code_02085e80.h"
-#include "code_02085d14.h"
 #include "graphic_resource_unpack.h"
-#include "types.h"
-#include "graphic_resource_unpack.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02088dd0.h"
-#include "code_02089c24.h"
-#include "main/code_02117310.h"
+
+struct ItemObject;
 
 #define RECORD_STATE_IDLE 0
 #define RECORD_STATE_DRAG_ARM 1
@@ -21,13 +12,6 @@
 #define RECORD_STATE_CONFIRM_ERASE 4
 #define RECORD_ARM_ANGLE_PLAY_START 0xeef
 #define RECORD_ARM_ANGLE_MAX 0x20b6
-struct CellLayout;
-struct RectTable;
-struct CellState;
-struct ItemObject;
-struct ScreenMapData;
-struct RecordPivots;
-struct RecordBgOffsets;
 
 struct RecordPlayer {
     /* 000 */ s16 mState;
@@ -102,6 +86,6 @@ struct RecordBgOffsets {
 
 extern const struct RecordBgOffsets gRecordBgOffsets;
 
-void UpdateRecordDisplay(struct ItemObject *item);
-void DrawRecordPlayer(struct ItemObject *item);
 void UpdateRecordState(struct ItemObject *item);
+void DrawRecordPlayer(struct ItemObject *item);
+void UpdateRecordDisplay(struct ItemObject *item);

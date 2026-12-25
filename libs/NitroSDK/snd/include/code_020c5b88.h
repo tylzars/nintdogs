@@ -1,8 +1,5 @@
 #pragma once
 
-void SNDi_CallAlarmHandler(int alarmNo);
-
-#include "types.h"
 #include "code_020c4f44.h"
 
 typedef struct SoundSharedPlayer {
@@ -28,7 +25,8 @@ typedef struct AlarmCallbackInfo {
     /* 08 */ u8 mId;
 } AlarmCallbackInfo;
 
-u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
-u32 SNDi_IncAlarmId(u32 alarmNo);
-void SND_AlarmInit(void);
 void SNDi_InitSharedWork(SNDSharedWork *work);
+void SND_AlarmInit(void);
+u32 SNDi_IncAlarmId(u32 alarmNo);
+u8 SNDi_SetAlarmHandler(int alarmNo, SNDAlarmHandler handler, void *arg);
+void SNDi_CallAlarmHandler(int alarmNo);

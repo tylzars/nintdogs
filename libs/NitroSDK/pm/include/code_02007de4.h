@@ -1,22 +1,109 @@
 #pragma once
 
-#include "types.h"
-#include "render_object_resources_2.h"
-#include "matrix_4x3_basic_2.h"
-#include "code_0207cf7c.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_0200615c.h"
 #include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_020742bc.h"
-#include "model_set_and_texture_getters.h"
 
-struct DogObject;
-struct WanderPoint;
-struct Motion;
-struct ParticleEmitter;
+extern void (*gRightOfDogEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gLeftOfDogEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gAboveDogEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gDogEmitter16Callbacks[])(struct ParticleEmitter *);
+extern void (*gDogEmitter15Callbacks[])(struct ParticleEmitter *);
+extern void (*gDogFloorEmitterCallbacks[])(struct ParticleEmitter *);
+extern void (*gDogEmitter51Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter109Point2Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter109Point1Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter109Point0Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter108Point2Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter108Point1Callbacks[])(struct ParticleEmitter *);
+extern void (*gEmitter108Point0Callbacks[])(struct ParticleEmitter *);
+extern struct ActionTrick gTrick58Variants[2];
+extern struct ActionTrick gTrick62Variants[2];
+extern struct ActionTrick gTrick30Variants[2];
+extern struct ActionTrick gTrick34Variants[2];
+extern struct ActionTrick gTrick39Variants[2];
+extern struct ActionTrick gTrick19Variants[2];
+extern struct ActionTrick gTrick21Variants[2];
+extern struct ActionTrick gTrick55Variants[2];
+extern struct ActionTrick gTrick56Variants[2];
+extern struct ActionTrick gTrick57Variants[2];
+extern struct ActionTrick gTrick59Variants[2];
+extern struct ActionTrick gTrick60Variants[2];
+extern struct ActionTrick gTrick27Variants[2];
+extern struct ActionTrick gTrick22Variants[2];
+extern struct ActionTrick gTrick64Variants[2];
+extern struct ActionTrick gTrick20Variants[2];
+extern struct ActionTrick gTrick53Variants[2];
+extern struct ActionTrick gTrick28Variants[2];
+extern struct ActionTrick gNoTrickVariants[2];
+extern struct ActionTrick gTrick41Variants[2];
+extern struct ActionTrick gTrick69Variants[2];
+extern struct ActionTrick gTrick70Variants[2];
+extern struct ActionTrick gTrick75Variants[2];
+extern struct ActionTrick gTrick76Variants[2];
+extern struct ActionTrick gTrick68Variants[2];
+extern struct ActionTrick gTrick54Variants[2];
+extern struct ActionTrick gTrick40Variants[2];
+extern struct ActionTrick gTrick61Variants[2];
+extern struct ActionTrick gTrick26Variants[2];
+extern struct ActionTrick gTrick67Variants[2];
+extern struct ActionTrick gTrick73Variants[2];
+extern struct ActionTrick gTrick65Variants[2];
+extern struct ActionTrick gTrick50Variants[3];
+extern struct ActionTrick gTrick51Variants[3];
+extern struct ActionTrick gTrick74Variants[3];
+extern struct ActionTrick gTrick52Variants[3];
+extern struct ActionTrick gTrick24Variants[3];
+extern struct ActionTrick gTrick25Variants[3];
+extern struct ActionTrick gTrick6Variants[3];
+extern struct ActionTrick gTrick29Variants[3];
+extern struct ActionTrick gTrick31Variants[3];
+extern struct ActionTrick gTrick32Variants[3];
+extern struct ActionTrick gTrick33Variants[3];
+extern struct ActionTrick gTrick14Variants[3];
+extern struct ActionTrick gTrick36Variants[3];
+extern struct ActionTrick gTrick37Variants[3];
+extern struct ActionTrick gTrick38Variants[3];
+extern struct ActionTrick gTrick47Variants[3];
+extern struct ActionTrick gTrick3Variants[3];
+extern struct ActionTrick gTrick43Variants[3];
+extern struct ActionTrick gTrick8Variants[3];
+extern struct ActionTrick gTrick44Variants[3];
+extern struct ActionTrick gTrick45Variants[3];
+extern struct ActionTrick gTrick63Variants[3];
+extern struct ActionTrick gTrick9Variants[3];
+extern struct ActionTrick gTrick46Variants[3];
+extern struct ActionTrick gTrick23Variants[3];
+extern struct ActionTrick gTrick13Variants[3];
+extern struct ActionTrick gTrick42Variants[3];
+extern struct ActionTrick gTrick4Variants[3];
+extern struct ActionTrick gTrick49Variants[3];
+extern struct ActionTrick gTrick18Variants[3];
+extern struct ActionTrick gTrick17Variants[3];
+extern struct ActionTrick gTrick5Variants[3];
+extern struct ActionTrick gTrick7Variants[3];
+extern struct ActionTrick gTrick66Variants[4];
+extern struct ActionTrick gTrick1Variants[4];
+extern struct ActionTrick gTrick71Variants[4];
+extern struct ActionTrick gTrick72Variants[4];
+extern struct ActionTrick gTrick77Variants[4];
+extern struct ActionTrick gTrick15Variants[4];
+extern struct ActionTrick gTrick16Variants[4];
+extern struct ActionTrick gTuneTrickVariants[4];
+extern struct ActionTrick gTrick78Variants[5];
+extern struct ActionTrick gTrick10Variants[5];
+extern struct ActionTrick gTrick12Variants[5];
+extern struct ActionTrick gTrick48Variants[5];
+extern struct ActionTrick gTrick11Variants[7];
+extern struct ActionTrick gTrick35Variants[9];
+extern struct ActionTrick gTrick2Variants[10];
+extern struct ActionTrickTable gDogTrickVariantTables;
+
+extern Vec3 gEmitterRightOffset;
+extern Vec3 gEmitterLeftOffset;
+extern Vec3 gEmitterAboveOffset;
+extern void (*gEmitter50Point1Callbacks[])(struct ParticleEmitter *);
+
+extern void (*gEmitter50Point0Callbacks[])(struct ParticleEmitter *);
+
 void SetRandomDogSubAnimOrAngle(struct DogObject *dog, BOOL isRandom);
 void UpdateDogAnimParticle(struct DogObject *dog, BOOL isLeaving);
 void UpdateDogState94(struct DogObject *dog);
@@ -201,9 +288,9 @@ void SetupDog2Emitter109Point1(struct ParticleEmitter *emitter);
 void SetupDog0Emitter109Point2(struct ParticleEmitter *emitter);
 void SetupDog1Emitter109Point2(struct ParticleEmitter *emitter);
 void SetupDog2Emitter109Point2(struct ParticleEmitter *emitter);
+void SetupDog0FloorEmitter(struct ParticleEmitter *emitter);
 void SetupDog1FloorEmitter(struct ParticleEmitter *emitter);
 void SetupDog2FloorEmitter(struct ParticleEmitter *emitter);
 void SetupDog0Emitter51(struct ParticleEmitter *emitter);
 void SetupDog1Emitter51(struct ParticleEmitter *emitter);
 void SetupDog2Emitter51(struct ParticleEmitter *emitter);
-void SetupDog0FloorEmitter(struct ParticleEmitter *emitter);

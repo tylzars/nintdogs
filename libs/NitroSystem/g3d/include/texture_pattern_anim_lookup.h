@@ -1,8 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "render_object_resources_2.h"
 #include "model_draw_state.h"
+#include "linked_list_add_remove_and_walk.h"
+#include "model_set_and_texture_getters.h"
 
 typedef struct NNSG3dResDictEntryHeader {
     /* 00 */ u16 mSizeUnit;
@@ -31,9 +31,6 @@ typedef struct NNSG3dResTexPatAnm {
 } NNSG3dResTexPatAnm;
 
 NNSG3dResDictTexPatAnmData *NNSi_G3dGetTexPatAnmDataByIdx(const NNSG3dResTexPatAnm *pPatAnm, u32 idx);
-
-#include "linked_list_add_remove_and_walk.h"
-#include "model_set_and_texture_getters.h"
 
 static inline void *GetFirstResMdl(NNSG3dResMdlSet *modelSet) {
     NNSG3dResDictEntryHeader *entry;

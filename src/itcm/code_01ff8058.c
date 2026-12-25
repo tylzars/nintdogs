@@ -1,17 +1,11 @@
 #include "itcm/code_01ff8058.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_02067c84.h"
 #include "code_0206810c.h"
 #include "code_020a7924.h"
-#include "code_020a7af4.h"
-#include "code_020aa218.h"
 #include "fixed_arctangent.h"
-#include "itcm/code_01ff8aa0.h"
 #include "sin_cos_table.h"
+#include "itcm/code_01ffe698.h"
 
 void PoseDogTail3Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
     struct DogObject *dog;

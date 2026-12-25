@@ -1,13 +1,10 @@
 #include "ov005/code_0215bc8c.h"
-#include "code_02006fd8.h"
 #include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "main/code_020dbb00.h"
-#include "ov005/code_0215b870_ov005.h"
 #include "ov005/code_02164100.h"
-#include "ov005/code_02164b18.h"
-#include "code_02074848.h"
+#include "main/code_020dc7dc.h"
+#include "code_020748c0.h"
 
 static inline s32 IsTouchPointItemCategory10(s32 itemIndex) {
     struct ItemObject *item = GetItemOrNull_inline2(itemIndex);

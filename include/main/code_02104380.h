@@ -1,11 +1,14 @@
 #pragma once
 
 #include "types.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 
 struct CompeSelectScene;
+
+extern u16 gCompeSelectButton2Cells[];
+extern u16 gCompeSelectButton1Cells[];
+extern u16 gCompeSelectButton0Cells[];
+extern struct SceneHandlers gCompeSelectSceneHandlers;
+
 void InitCompeSelectScene(struct CompeSelectScene *scene);
 void UpdateCompeSelectScene(struct CompeSelectScene *scene);
 void SetupCompeSelectSceneMain(void);

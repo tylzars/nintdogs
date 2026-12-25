@@ -1,5 +1,5 @@
 #include "code_02074888.h"
-#include "code_02074848.h"
+#include "code_020748c0.h"
 
 // Sets the direction of a light.
 void NNS_G3dGlbLightVector(u32 lightId, s32 vectorX, s32 vectorY, s32 vectorZ) {

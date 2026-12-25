@@ -76,13 +76,3 @@ struct NNSSndPlayerHeap {
     /* 10 */ u32 mPlayerNo;
     /* 14 */ u8 mHeapStorage[1];
 };
-
-void NNS_SndUnlockChannel(u32 channels);
-BOOL NNS_SndLockChannel(u32 channels);
-void SetPlayerPriority(NNSSndSeqPlayer *seq, int priority);
-void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
-void ShutdownPlayer(NNSSndSeqPlayer *seq);
-NNSSndSeqPlayer *AllocSeqPlayer(int priority);
-void ForceStopSeq(NNSSndSeqPlayer *seq);
-void InsertPrioList(NNSSndSeqPlayer *seq);
-void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);

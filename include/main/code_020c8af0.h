@@ -1,25 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "code_02006fd8.h"
-#include "model_set_and_texture_getters.h"
-#include "render_object_resources_2.h"
-#include "code_020703a4.h"
 
-struct ProfileId;
-struct View3dParams;
-struct ObjectNode;
-struct PolygonIdRangeTable;
-struct PolygonIdRange;
-struct MatAnim;
-struct NsbcaAnim;
-struct ModelRes;
-struct View3d;
-struct SbcFuncTable;
 struct ModelLoader;
-struct SystemFlags;
-struct G3dManager;
 
 struct View3dParams {
     /* 0 */ u16 mLightCount;
@@ -65,27 +48,24 @@ struct G3dManager {
     /* 40 */ struct ModelRes *mColBModel;
 };
 
-extern struct ModelLoader *gModelLoader;
-extern struct SystemFlags gSystemFlags;
-extern struct ProfileId gLastProfileId;
-extern void (*gSavedNodeDescFunc)(struct NNSG3dRS *, u32);
-extern struct G3dManager *gG3dManager;
 struct GeBuffer {
     /* 000 */ u32 mCount;
     /* 004 */ u32 mData[0xc0];
 };
 
-extern struct GeBuffer gGeBuffer[];
+extern struct ModelLoader *gModelLoader;
+extern struct SystemFlags gSystemFlags;
+extern struct ProfileId gLastProfileId;
 
-void ReleaseModelLoader(struct ModelLoader *loader);
-struct ModelLoader *CreateModelLoader(void *heap);
-void ReadModelHeapFreeSize(void);
-BOOL IsLastProfileId(struct ProfileId *profileId);
-void SetLastProfileId(struct ProfileId *profileId);
-BOOL IsMacAddressSet(void);
-void ReadSystemIniWrapper(void *text);
-void ReadSystemIni(u8 *text);
-void ReadSystemIniLine(u8 *line);
-void InitSystemGlobals(void);
-void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params);
 void InitView3dParams(struct View3dParams *params);
+void *CreateView3d(NNSFndHeapHandle heap, struct View3dParams *params);
+void InitSystemGlobals(void);
+void ReadSystemIniLine(u8 *line);
+void ReadSystemIni(u8 *text);
+void ReadSystemIniWrapper(void *text);
+BOOL IsMacAddressSet(void);
+void SetLastProfileId(struct ProfileId *profileId);
+BOOL IsLastProfileId(struct ProfileId *profileId);
+void ReadModelHeapFreeSize(void);
+struct ModelLoader *CreateModelLoader(void *heap);
+void ReleaseModelLoader(struct ModelLoader *loader);

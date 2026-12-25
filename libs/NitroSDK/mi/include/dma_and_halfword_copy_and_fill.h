@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 #define MI_DMA_BASE 0x4000000
 #define MI_DMA_CNT(n) (*(vu32 *) (MI_DMA_BASE + ((n) * 3 + 2) * 4 + 0xb0))
@@ -18,9 +18,9 @@
 
 #define reg_GX_VRAMCNT_WRAM (*(vu8 *) 0x04000247)
 
-void MI_SetWramBank(u32 bank);
-void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir);
-void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType);
-void MI_StopDma(u32 dmaNo);
-void MI_WaitDma(u32 dmaNo);
 void MI_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(u32), u32 arg);
+void MI_WaitDma(u32 dmaNo);
+void MI_StopDma(u32 dmaNo);
+void MIi_CheckAnotherAutoDMA(u32 dmaNo, u32 dmaType);
+void MIi_CheckDma0SourceAddress(u32 dmaNo, const void *src, u32 size, u32 dir);
+void MI_SetWramBank(u32 bank);

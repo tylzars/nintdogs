@@ -1,8 +1,6 @@
 #pragma once
 
-#include "registers.h"
 #include "code_020701bc.h"
-#include "code_020702d4.h"
 
 #define PM_PXI_TAG 8
 #define PM_SHARED_FRAME_COUNT ((vu32 *) 0x027ffc3c)
@@ -13,7 +11,7 @@
 #define PM_IRQ_BIT20 0x100000
 #define PM_RETRY_WAIT 0xa3a47
 
-void PMi_PrependList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info);
-BOOL PM_GetLCDPower(void);
-BOOL PM_SetLCDPower(u32 sw);
 BOOL PMi_SetLCDPower(u32 sw, u32 led, u32 skip, u32 isSync);
+BOOL PM_SetLCDPower(u32 sw);
+BOOL PM_GetLCDPower(void);
+void PMi_PrependList(PMSleepCallbackInfo **listp, PMSleepCallbackInfo *info);

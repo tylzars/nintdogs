@@ -1,6 +1,7 @@
 #include "render_object_resources.h"
 #include "code_0206bd0c.h"
 #include "linked_list_add_remove_and_walk.h"
+#include "code_02073dc4.h"
 
 void NNS_G3dTexLoad(NNSG3dResTex *pTex, BOOL execBeginEnd) {
     u32 texSize;

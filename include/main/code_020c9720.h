@@ -1,25 +1,8 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
-#include "model_set_and_texture_getters.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_0200615c.h"
 #include "code_02006fd8.h"
-#include "code_0200658c.h"
 
 struct FieldCamera;
-struct ModelRes;
-struct AnimFrameState;
-struct NsbcaAnim;
-struct OrbitCamera;
-struct Camera;
-struct LightNode;
-struct GroupNode;
-struct ItemObject;
-struct Model;
 
 struct Camera {
     /* 00 */ struct ObjectNode mNode;
@@ -69,25 +52,25 @@ extern s32 gDualScreenGap;
 extern u8 gDefaultModelResName[];
 extern u8 gEmptyModelResName[];
 
-struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);
-void AdvanceAnimFrame(struct AnimFrameState *anim);
-struct OrbitCamera *CreateOrbitCamera(s32 *heap);
-void UpdateOrbitCamera(struct OrbitCamera *camera);
-void ComputeViewPos(struct FieldCamera *camera, void *point, Vec3 *viewPos);
-void UpdateCamera(void *node);
-struct Camera *CreateCamera(NNSFndHeapHandle heap);
-void InitCamera(struct Camera *camera);
-void InitGroupNode(void *node);
-void *CreateGroupNode(NNSFndHeapHandle heap);
-void UpdateLight(struct LightNode *light);
-void InitLight(struct LightNode *light, s32 lightId);
-struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId);
-void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap);
-void InitBlendMtxs(struct Model *model, NNSFndHeapHandle heap);
-struct Model *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused);
-void SetModelRes(struct ModelRes *modelRes, NNSG3dResFileHeader *resource);
-struct ModelRes *CreateModelRes(void *heap, NNSG3dResFileHeader *resource);
-void InitModelRes(struct ModelRes *modelRes);
-void SetupModelResList(void);
-void AddModelRes(void *modelRes);
 void RemoveModelRes(void *modelRes);
+void AddModelRes(void *modelRes);
+void SetupModelResList(void);
+void InitModelRes(struct ModelRes *modelRes);
+struct ModelRes *CreateModelRes(void *heap, NNSG3dResFileHeader *resource);
+void SetModelRes(struct ModelRes *modelRes, NNSG3dResFileHeader *resource);
+struct Model *CreateModel(s32 *heap, struct ModelRes *modelRes, s32 unused);
+void InitBlendMtxs(struct Model *model, NNSFndHeapHandle heap);
+void SetupResAndFreeTexData(NNSG3dResFileHeader *resource, void *heap);
+struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId);
+void InitLight(struct LightNode *light, s32 lightId);
+void UpdateLight(struct LightNode *light);
+void *CreateGroupNode(NNSFndHeapHandle heap);
+void InitGroupNode(void *node);
+void InitCamera(struct Camera *camera);
+struct Camera *CreateCamera(NNSFndHeapHandle heap);
+void UpdateCamera(void *node);
+void ComputeViewPos(struct FieldCamera *camera, void *point, Vec3 *viewPos);
+void UpdateOrbitCamera(struct OrbitCamera *camera);
+struct OrbitCamera *CreateOrbitCamera(s32 *heap);
+void AdvanceAnimFrame(struct AnimFrameState *anim);
+struct NsbcaAnim *CreateNsbcaAnims(NNSFndHeapHandle heap, s32 count, NNSG3dRenderObj *renderObj);

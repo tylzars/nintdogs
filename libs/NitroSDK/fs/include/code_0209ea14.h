@@ -1,46 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "graphic_resource_unpack.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct DogColorSelectScene;
-struct Unk020fd6e4;
-struct Unk020fd6e4B;
-struct Unk020fdfd4;
-struct ObjRecord;
-
-struct Unk020fd6e4B {
-    /* 0 */ u16 mUnk_00[32];
-};
-
-struct Unk020fd6e4 {
-    /* 0 */ struct Unk020fd6e4B mUnk_00[1];
-};
-
-struct Unk020fdfd4 {
-    /* 0 */ u8 pad_00[0x1];
-};
-
-extern struct SceneHandlers gDogColorSelectSceneHandlers;
-
-void DrawShopRow(s32 slot, s32 itemIndex);
-void UpdateDogColorSelectSceneLeave(void);
-void SetupDogColorSelectSceneLeave(void);
-void UpdateDogColorSelectSceneEnter(void);
-void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene);
-void NopDogColorSelectSceneAfterTransfer(void);
-void NopDogColorSelectSceneBeforeTransfer(void);
-
-#include "code_02085d14.h"
-#include "screen_data_unpack.h"
-
-struct CellTriple;
-struct RecycleGroupScene;
-struct NNSG2dCharacterData;
-struct SceneHandlers;
 
 struct DogColorSelectScene {
     /* 0000 */ s32 mStateFrames;
@@ -71,9 +31,18 @@ struct RecycleGroupScene {
     /* 1cdc */ s32 mGreetingShown;
 };
 
+extern struct SceneHandlers gDogColorSelectSceneHandlers;
+
 extern s16 gDogColorSelectPressCellX[];
 
-void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene);
-void SetupDogColorSelectSceneMain(struct DogColorSelectScene *scene);
-void NopUpdateDogColorSelectScene(void);
 void InitDogColorSelectScene(struct DogColorSelectScene *scene);
+void NopUpdateDogColorSelectScene(void);
+void SetupDogColorSelectSceneMain(struct DogColorSelectScene *scene);
+void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene);
+void NopDogColorSelectSceneBeforeTransfer(void);
+void NopDogColorSelectSceneAfterTransfer(void);
+void SetupDogColorSelectSceneEnter(struct DogColorSelectScene *scene);
+void UpdateDogColorSelectSceneEnter(void);
+void SetupDogColorSelectSceneLeave(void);
+void UpdateDogColorSelectSceneLeave(void);
+void DrawShopRow(s32 slot, s32 itemIndex);

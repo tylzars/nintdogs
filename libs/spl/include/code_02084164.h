@@ -1,8 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "code_02080f80.h"
-
 struct ParticleEmitter;
 struct ParticleList;
 

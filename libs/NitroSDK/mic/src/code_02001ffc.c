@@ -1,8 +1,9 @@
 #include "code_02001ffc.h"
 #include "touch_panel_calibration_and_sampling.h"
-#include "microphone_result_store_callback.h"
+#include "code_02065194.h"
+#include "code_0200216c.h"
+#include "microphone_sampling_2.h"
 
-extern MICWork micWork;
 BOOL MicStartAutoSampling(void *buf, u32 size, u32 span, u8 flags);
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);

@@ -1,6 +1,5 @@
 #include "code_0206e994.h"
 #include "code_020652a4.h"
-#include "code_0206dc00.h"
 
 void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryIndex, u16 result) {
     BlockTransferEntry *v1;

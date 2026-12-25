@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
-void CARDi_SendtoPxi(u32 data, u32 wait);
 void CARD_TerminateForPulledOut(void);
+void CARDi_SendtoPxi(u32 data, u32 wait);

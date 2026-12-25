@@ -1,10 +1,6 @@
 #include "code_020856a8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_02080f80.h"
 #include "code_02083d2c.h"
-#include "vector_by_matrix_multiply.h"
 #include "sin_cos_table.h"
 
 void SPLBehavior_ApplyRandom(struct ParticleBehaviorRandom *a0, ParticleInstance *a1, Vec3 *a2) {

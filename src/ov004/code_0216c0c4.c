@@ -1,17 +1,8 @@
 #include "ov004/code_0216c0c4.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
-#include "itcm/code_01ffab98.h"
-#include "main/code_020c9720.h"
 #include "main/code_020ca3a8.h"
 #include "main/code_020ca670.h"
 #include "main/code_020d6808.h"
-#include "main/code_02115084.h"
-#include "main/code_020c6858.h"
 #include "main/code_020c78f4.h"
 #include "code_0205ece8.h"
 #include "code_0207e0d0.h"
@@ -20,7 +11,6 @@
 #include "ov004/code_0216d62c.h"
 #include "ov004/code_0216d79c.h"
 #include "main/data_02132260.h"
-#include "code_020142a4.h"
 
 struct Leads *gLeads;
 

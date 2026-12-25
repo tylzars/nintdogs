@@ -1,4 +1,5 @@
 #include "code_0200273c.h"
+#include "code_02002930.h"
 
 u32 PMi_WriteRegister(u16 a0, u16 a1);
 

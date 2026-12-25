@@ -1,15 +1,15 @@
 #pragma once
 
-#include "types.h"
 #include "code_02085d14.h"
 #include "code_02085e80.h"
-#include "code_0209b160.h"
-#define CLOCK_HAND_NONE 0xffff
 
 struct OamBuffer;
 struct CellLayout;
 struct CellState;
 struct DcEndPanel;
+
+#define CLOCK_HAND_NONE 0xffff
+
 extern struct PanelHandlers gDcEndPanelHandlers;
 
 void DrawClockHands(s32 screen, s32 hourCell, s32 minuteCell, s32 secondCell);

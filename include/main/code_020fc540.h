@@ -1,10 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02085d14.h"
-#include "code_02085e80.h"
 
 struct KeyboardScene;
+
 u16 *GetKeyboardText(void);
 void KeyboardSceneBeforeTransfer(struct KeyboardScene *keyboard);
 void NopKeyboardSceneAfterTransfer(void);

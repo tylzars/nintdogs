@@ -1,13 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct OptionTopScene;
-struct CellOffset;
-struct SceneHandlers;
 
 struct CellOffset {
     /* 0 */ s32 mX;
@@ -30,12 +23,12 @@ struct OptionTopScene {
 
 extern struct SceneHandlers gOptionTopSceneHandlers;
 
-void NopOptionTopSceneAfterTransfer(void);
-void OptionTopSceneBeforeTransfer(void);
-void UpdateOptionTopSceneMain(struct OptionTopScene *scene);
-void NopSetupOptionTopSceneMain(void);
-void NopUpdateOptionTopScene(void);
-void InitOptionTopScene(struct OptionTopScene *scene);
-
 extern const u16 gOptionTopButtonCellIds[];
 extern const s32 gOptionTopButtonSpeeds[];
+
+void InitOptionTopScene(struct OptionTopScene *scene);
+void NopUpdateOptionTopScene(void);
+void NopSetupOptionTopSceneMain(void);
+void UpdateOptionTopSceneMain(struct OptionTopScene *scene);
+void OptionTopSceneBeforeTransfer(void);
+void NopOptionTopSceneAfterTransfer(void);

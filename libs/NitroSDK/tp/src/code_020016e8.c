@@ -1,6 +1,8 @@
 #include "code_020016e8.h"
+#include "registers.h"
+#include "code_02065194.h"
+#include "touch_panel_init_and_replies.h"
 
-extern TouchPanelState gTouchPanelState;
 u32 OS_RestoreInterrupts(u32 a);
 u32 OS_DisableInterrupts(void);
 

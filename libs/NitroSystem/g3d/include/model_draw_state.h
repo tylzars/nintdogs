@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "code_020742bc.h"
 
 // Header of an animation resource.

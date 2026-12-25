@@ -1,17 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 
-struct View3d;
-struct ItemObject;
-
-struct DisplaySettings;
-struct ModelObject;
 struct OrbitCamera;
-struct ModelRes;
-struct RoadViewerBlockRes;
-struct RoadViewer;
+struct ModelObject;
 
 struct RoadViewerBlockRes {
     /* 0 */ struct ModelRes *mModelRes[2];
@@ -28,15 +20,15 @@ extern s32 gRoadViewerTexAnimPerFrame;
 extern s32 gRoadViewerBlockZPerFrame;
 extern struct RoadViewer *gRoadViewer;
 
-s32 RunRoadViewer(void);
-void UploadRoadViewer(void);
-void UpdateRoadViewerWhileFading(void);
-void InitRoadViewer(void);
-struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap);
-struct DisplaySettings *CreateRoadViewerDisplay(NNSFndHeapHandle heap);
-void UpdateRoadViewerBlock(struct ModelObject *block);
-void UpdateRoadViewerRoad(struct ModelObject *road);
-void UpdateRoadViewerDog(void *dog);
-struct OrbitCamera *CreateRoadViewerCamera(s32 *heap);
-void UpdateRoadViewerCamera(struct OrbitCamera *camera);
 void NopRoadViewerCallback3(void);
+void UpdateRoadViewerCamera(struct OrbitCamera *camera);
+struct OrbitCamera *CreateRoadViewerCamera(s32 *heap);
+void UpdateRoadViewerDog(void *dog);
+void UpdateRoadViewerRoad(struct ModelObject *road);
+void UpdateRoadViewerBlock(struct ModelObject *block);
+struct DisplaySettings *CreateRoadViewerDisplay(NNSFndHeapHandle heap);
+struct View3d *CreateRoadViewerView3d(NNSFndHeapHandle heap);
+void InitRoadViewer(void);
+void UpdateRoadViewerWhileFading(void);
+void UploadRoadViewer(void);
+s32 RunRoadViewer(void);

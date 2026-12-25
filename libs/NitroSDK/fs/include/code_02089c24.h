@@ -1,14 +1,36 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
-#include "data_02129424.h"
-#include "data_0212941c.h"
-#include "code_02070c3c.h"
+#include "code_02088dd0.h"
 
-struct SoundEmitter;
-struct DogSoundEmitter;
-struct DogSaveData;
+extern struct WaveData *gVoiceWave;
+extern struct ItemSoundWork gItemSoundWork;
+
+extern const s16 gDogAnimVolumes[];
+extern u16 gDogTrackMask;
+
+extern const u8 gDogSoundSets[];
+extern const struct DogVoiceRow gDogBreedVoices[];
+
+extern u16 gItemTrackMask;
+
+extern const s32 gKeepSoundAreaMask;
+extern u8 gPitchCentPath[];
+
+s32 StartRecordSound(s32 kind, s32 position, s32 volume);
+void StartVoiceRecordSound(s32 position);
+void StopRecordSoundNow(void);
+s32 StopRecordSound(s32 fadeFrames);
+void UpdateRecordSound(void);
+void SetRecordModulation(s32 penDelta);
+s32 GetRecordLength(s32 kind);
+void PauseRecordSound(s32 pause);
+void PlayRecordEndNoise(void);
+void PlayRecordScratchSound(s32 delta, s32 isOnRecord);
+void SetMusicTrackMix(s32 statValue);
+s32 ComputeSoundVolume(s32 kind, s32 soundIndex, s32 value);
+s32 ComputeSoundPitch(s32 kind, s32 soundIndex, s32 value);
+void UpdateHeldSound(struct SoundEmitter *emitter);
+struct ItemSoundWork *InitItemSound(void);
 BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind);
 s32 PlayItemSound(struct SoundEmitter *emitter, s32 soundIndex);
 s32 PlayItemSoundValue(struct SoundEmitter *emitter, s32 soundIndex, s32 value);
@@ -40,22 +62,3 @@ s32 StopItemSound(struct SoundEmitter *emitter, s32 seqArcNo, s32 index);
 void ReleaseEmitterPlayers(struct DogSoundEmitter *emitter);
 s32 ComputeSoundDistance(Vec3 *pos);
 s32 ComputeSoundPan(Vec3 *pos);
-
-struct NNSSndSeqPlayer;
-struct ItemSoundWork;
-
-struct ItemSoundWork *InitItemSound(void);
-void UpdateHeldSound(struct SoundEmitter *emitter);
-s32 ComputeSoundPitch(s32 kind, s32 soundIndex, s32 value);
-s32 ComputeSoundVolume(s32 kind, s32 soundIndex, s32 value);
-void SetMusicTrackMix(s32 statValue);
-void PlayRecordScratchSound(s32 delta, s32 isOnRecord);
-void PlayRecordEndNoise(void);
-void PauseRecordSound(s32 pause);
-s32 GetRecordLength(s32 kind);
-void SetRecordModulation(s32 penDelta);
-void UpdateRecordSound(void);
-s32 StopRecordSound(s32 fadeFrames);
-void StopRecordSoundNow(void);
-void StartVoiceRecordSound(s32 position);
-s32 StartRecordSound(s32 kind, s32 position, s32 volume);

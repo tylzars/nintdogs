@@ -1,12 +1,9 @@
 #include "code_0205e39c.h"
-#include "code_0205e340.h"
 #include "code_0205e954.h"
-#include "code_02061db0.h"
 #include "code_020637b4.h"
 #include "code_020638d0.h"
 #include "code_0207ff8c.h"
 #include "reentrant_thread_mutex.h"
-#include "thread_creation_and_scheduling.h"
 #include "code_0207f3ec.h"
 #include "critical_regions.h"
 

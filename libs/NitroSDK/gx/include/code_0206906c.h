@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 enum {
     VRAM_BANK_NONE = 0,
@@ -30,34 +30,34 @@ enum {
     VRAM_BANK_BIT_I = 0x100
 };
 
-u32 resetBankForX_(u16 *group);
-void GX_SetBankForSubOBJExtPltt(u32 subObjExtPltt);
-void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt);
-void GX_SetBankForSubOBJ(s32 subObj);
-void GX_SetBankForSubBG(s32 subBg);
-void GX_SetBankForLCDC(u32 lcdc);
-void GX_SetBankForARM7(s32 arm7);
-void GX_SetBankForClearImage(u32 clrImg);
-void GX_SetBankForTexPltt(s32 texPltt);
-void GX_SetBankForTex(s32 tex);
-void GX_SetBankForOBJExtPltt(s32 objExtPltt);
-void GX_SetBankForBGExtPltt(s32 bgExtPltt);
-void GX_SetBankForOBJ(s32 obj);
-void GX_SetBankForBG(s32 bg);
-void GX_VRAMCNT_SetLCDC_(u32 lcdc);
-void *G2S_GetBG3CharPtr(void);
-void *G2_GetBG3CharPtr(void);
-void *G2S_GetBG2CharPtr(void);
-void *G2_GetBG2CharPtr(void);
-void *G2S_GetBG1CharPtr(void);
-void *G2_GetBG1CharPtr(void);
-void *G2S_GetBG0CharPtr(void);
-void *G2_GetBG0CharPtr(void);
-void *G2S_GetBG3ScrPtr(void);
-void *G2_GetBG3ScrPtr(void);
-void *G2S_GetBG2ScrPtr(void);
-void *G2_GetBG2ScrPtr(void);
-void *G2S_GetBG1ScrPtr(void);
-void *G2_GetBG1ScrPtr(void);
-void *G2S_GetBG0ScrPtr(void);
 void *G2_GetBG0ScrPtr(void);
+void *G2S_GetBG0ScrPtr(void);
+void *G2_GetBG1ScrPtr(void);
+void *G2S_GetBG1ScrPtr(void);
+void *G2_GetBG2ScrPtr(void);
+void *G2S_GetBG2ScrPtr(void);
+void *G2_GetBG3ScrPtr(void);
+void *G2S_GetBG3ScrPtr(void);
+void *G2_GetBG0CharPtr(void);
+void *G2S_GetBG0CharPtr(void);
+void *G2_GetBG1CharPtr(void);
+void *G2S_GetBG1CharPtr(void);
+void *G2_GetBG2CharPtr(void);
+void *G2S_GetBG2CharPtr(void);
+void *G2_GetBG3CharPtr(void);
+void *G2S_GetBG3CharPtr(void);
+void GX_VRAMCNT_SetLCDC_(u32 lcdc);
+void GX_SetBankForBG(s32 bg);
+void GX_SetBankForOBJ(s32 obj);
+void GX_SetBankForBGExtPltt(s32 bgExtPltt);
+void GX_SetBankForOBJExtPltt(s32 objExtPltt);
+void GX_SetBankForTex(s32 tex);
+void GX_SetBankForTexPltt(s32 texPltt);
+void GX_SetBankForClearImage(u32 clrImg);
+void GX_SetBankForARM7(s32 arm7);
+void GX_SetBankForLCDC(u32 lcdc);
+void GX_SetBankForSubBG(s32 subBg);
+void GX_SetBankForSubOBJ(s32 subObj);
+void GX_SetBankForSubBGExtPltt(s32 subBgExtPltt);
+void GX_SetBankForSubOBJExtPltt(u32 subObjExtPltt);
+u32 resetBankForX_(u16 *group);

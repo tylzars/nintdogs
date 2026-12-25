@@ -1,11 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "code_020bd3bc.h"
 
 struct ItemObject;
-struct ItemPickEntry;
 struct DogCamera;
+
+extern struct DiscCameraTimers gDiscCameraTimers;
+
 void UpdateItemBoxState(struct ItemObject *item);
 void EmitItemBoxOpenEffects(struct ItemObject *item);
 const struct ItemPickEntry *GetItemBoxContents(struct ItemObject *item);

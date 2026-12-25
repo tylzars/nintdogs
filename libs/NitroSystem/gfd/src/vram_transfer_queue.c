@@ -1,4 +1,8 @@
 #include "vram_transfer_queue.h"
+#include "code_0207cbe8.h"
+#include "code_0207cc08.h"
+#include "code_0207cc4c.h"
+#include "code_0207cc68.h"
 
 s32 IsVramTransferTaskQueueEmpty_(NNSGfdVramTransferTaskQueue *queue);
 u16 GetNextIndex_(NNSGfdVramTransferTaskQueue *queue, u32 index);

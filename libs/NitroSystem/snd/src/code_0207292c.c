@@ -1,13 +1,7 @@
 #include "code_0207292c.h"
-#include "main/code_020208f4.h"
-#include "code_020703a4.h"
-#include "code_02070f98.h"
 #include "code_02071e10.h"
 #include "code_020726e0.h"
-#include "code_02072b1c.h"
 #include "sound_archive_data_loading.h"
-#include "sound_archive_open_and_lookup.h"
-#include "code_020723ec.h"
 
 NNSSndSeqData *func_02072aa0(u32 a0, NNSSndHeap *a1, BOOL a2) {
     NNSSndSeqData *v1;

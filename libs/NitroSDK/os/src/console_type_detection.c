@@ -1,5 +1,8 @@
 #include "console_type_detection.h"
 #include "code_0207f0e4.h"
+#include "main/code_020d0928.h"
+#include "code_02065194.h"
+#include "code_0207fd10.h"
 
 extern u32 OSi_ConsoleTypeCache;
 u32 OS_IsRunOnEmulator(void);

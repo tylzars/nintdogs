@@ -1,4 +1,4 @@
-#include "code_02074848.h"
+#include "code_020748c0.h"
 
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb) {
     NNS_G3dGlb.mLightColor[lightId] = rgb | (lightId << 30);

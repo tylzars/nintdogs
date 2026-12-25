@@ -4,6 +4,7 @@
 
 struct ScrollList;
 struct ScrollBarLayout;
+
 void UpdateScrollListSettle(struct ScrollList *list);
 void InitScrollList(struct ScrollList *list, void (*drawRow)(s32, s32), struct ScrollBarLayout *barLayout,
                     u16 *rowCells, s32 rowCellCount, s32 slotCount, s32 rowHeight, s32 itemCount, s32 scroll);

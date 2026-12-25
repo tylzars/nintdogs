@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "touch_panel_calibration_and_sampling.h"
 
 #define TOUCH_VALIDITY_INVALID 3

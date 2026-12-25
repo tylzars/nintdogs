@@ -1,6 +1,7 @@
 #include "code_020c5e0c.h"
 #include "code_020c52a8.h"
 #include "sound_archive_open_and_lookup.h"
+#include "wireless_library_init_and_messaging.h"
 
 void DC_StoreRange(const void *startAddr, u32 nBytes);
 

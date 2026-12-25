@@ -1,26 +1,7 @@
 #pragma once
 
-#include "types.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020a54c0.h"
-#include "code_020a5ee4.h"
-#include "code_020a6d78.h"
-#include "code_020a6ff8.h"
-
-struct Motion;
-struct SoundEmitter;
-struct ItemObject;
-struct Unk020ad6fcB;
-struct CameraView;
-struct DogCamera;
-struct PotWork;
-struct MatAnim;
-struct UpAxis;
-struct NsbcaAnim;
-struct DiscShape;
-struct ItemPhysicsParams;
-struct CameraOrbit;
+#include "code_0200658c.h"
 
 struct Unk020ad6fcB {
     /* 00 */ struct ItemPhysicsParams *mUnk_00;
@@ -58,16 +39,8 @@ struct CameraOrbit {
     /* c */ struct CameraView mView;
 };
 
-extern const s64 gMinNormalizeLengthSquared;
-extern s32 gCameraOrbitMinHeight;
-extern s32 gCameraOrbitMaxHeight;
-extern s32 gCameraOrbitBaseRadius;
-extern s32 gCameraOrbitDefaultHeight;
-extern struct UpAxis gUpAxis;
-extern struct CameraOrbit *gCameraOrbit;
-
-void InitItem(struct ItemObject *item, s32 kind);
 void NopItem();
+void InitItem(struct ItemObject *item, s32 kind);
 
 static inline s32 NormalizeVecUnlessTiny_inline(Vec3 *vec) {
     if (LENGTH_SQUARED(*vec) < gMinNormalizeLengthSquared) {

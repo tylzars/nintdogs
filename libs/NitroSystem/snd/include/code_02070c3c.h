@@ -2,10 +2,6 @@
 
 #include "types.h"
 
-struct NNSSndSeqPlayer;
-struct JingleWork;
-struct MusicWork;
-
 struct JingleWork {
     /* 00 */ struct NNSSndSeqPlayer *mJingleHandle;
     /* 04 */ s32 mMusicDivisor;
@@ -58,7 +54,3 @@ struct MusicWork {
     /* 108 */ s32 mIsLoweredForVoice;
     /* 10c */ s32 mIsLoweredForMessage;
 };
-
-s32 GetSndSeqArcIndex(struct NNSSndSeqPlayer **handle);
-s32 GetSndSeqArcNo(struct NNSSndSeqPlayer **handle);
-s32 GetSndSeqNo(struct NNSSndSeqPlayer **handle);

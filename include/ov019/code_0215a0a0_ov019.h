@@ -1,19 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "matrix_4x3_basic_2.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
-#include "code_020748c0.h"
-
-struct ItemObject;
-struct RopeWork;
-struct ModelObject;
-struct StickWork;
-struct TestRoomControl;
-struct TestItem;
-struct DominoWork;
 
 struct TestRoomControl {
     /* 00 */ struct ObjectNode mNode;

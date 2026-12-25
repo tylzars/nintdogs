@@ -1,11 +1,17 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "ov007/code_0215a0a0_ov007.h"
 
-struct DisplaySettings;
-struct OamBuffer;
+extern char gRelayDebugTitle[];
+extern char gUtadaNetName[];
+extern s16 gRelayExchangeCount;
+extern s16 gRelayState;
+extern s32 gRelayExchangeStep;
+extern s32 gRelayDebugVisible;
+extern struct RelayRecord *gRelayRecvRecord;
+extern struct RelayScreen *gRelayScreen;
+extern struct RelayRecord *gRelayRecord;
+
 struct DisplaySettings *CreateRelayDisplay(NNSFndHeapHandle heap);
 void InitRelayScreen(void);
 void RunRelayScreen(void);

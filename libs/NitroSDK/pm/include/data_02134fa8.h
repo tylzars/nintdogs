@@ -1,9 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_020208f4.h"
-
-struct DogObject;
 
 extern u8 gTrickLearnCounts[][5];
 extern struct TopStatRange gDogTopDriftStatRanges[];

@@ -1,4 +1,5 @@
 #include "code_0207f254.h"
+#include "code_0207f124.h"
 
 void OSi_WaitByLoop(void);
 s32 OSi_DoTryLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), BOOL disableFiq);

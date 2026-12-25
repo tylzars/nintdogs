@@ -1,6 +1,9 @@
 #include "reentrant_thread_mutex.h"
+#include "code_02065194.h"
+#include "code_0207f3ec.h"
+#include "code_0207fd18.h"
+#include "code_0207ff8c.h"
 
-extern ThreadSystem gThreadSystem;
 u32 OS_RestoreInterrupts(u32 a);
 void SleepThread(u16 *queue);
 u32 OS_DisableInterrupts(void);

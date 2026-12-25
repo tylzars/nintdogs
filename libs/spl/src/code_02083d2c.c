@@ -1,14 +1,8 @@
 #include "code_02083d2c.h"
 #include "code_020852e0.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "code_02067c84.h"
-#include "code_02080f80.h"
 #include "code_02085a98.h"
-#include "main/code_02081e6c.h"
 
 u32 gSplRandomState;
 

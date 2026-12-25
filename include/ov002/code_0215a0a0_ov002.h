@@ -2,10 +2,6 @@
 
 #include "types.h"
 
-struct WarningScreen;
-struct WarningPalette;
-struct WarningImage;
-
 struct WarningImage {
     /* 0 */ void *mPalette;
     /* 4 */ void *mChars;
@@ -29,9 +25,9 @@ struct WarningPalette {
 
 extern struct WarningScreen *gWarningScreen;
 
-s32 RunWarningScreen(void);
-BOOL UpdateWarningScreen(void);
-s32 UpdateWarningPulse(void);
-void InitWarningScreen(void);
-void InitWarningDisplay(void);
 s32 LoadWarningImages(void *heap);
+void InitWarningDisplay(void);
+void InitWarningScreen(void);
+s32 UpdateWarningPulse(void);
+BOOL UpdateWarningScreen(void);
+s32 RunWarningScreen(void);

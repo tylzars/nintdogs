@@ -1,16 +1,10 @@
 #include "main/code_02102e30.h"
 #include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_020142a4.h"
 #include "code_0206670c.h"
 #include "code_02066724.h"
-#include "code_02085d14.h"
 #include "code_0209d0ac.h"
 #include "main/code_020fbab8.h"
-#include "main/code_020fc540.h"
-#include "main/code_020fc3f4.h"
-#include "main/code_020fbc5c.h"
 #include "sin_cos_table.h"
 
 void SetCellTransform(s32 layer, s32 cell, s32 x, s32 y, s32 scaleX, s32 scaleY, u16 angle, s32 affineIndex,

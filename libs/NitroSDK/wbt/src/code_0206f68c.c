@@ -1,4 +1,5 @@
 #include "code_0206f68c.h"
+#include "code_0206f6c4.h"
 
 s32 BuildParentPacketUnchecked(u8 *a, s32 b);
 

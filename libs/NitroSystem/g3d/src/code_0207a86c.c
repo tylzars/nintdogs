@@ -1,9 +1,8 @@
 #include "code_0207a86c.h"
-#include "code_0207a6a0.h"
 #include "animation_lookup.h"
 #include "code_0206cbc4.h"
-#include "linked_list_add_remove_and_walk.h"
 #include "code_020745a8.h"
+#include "code_02073dc4.h"
 
 void NNSi_G3dAnmObjInitNsBtp(NNSG3dAnmObj *pAnmObj, NNSG3dResTexPatAnm *pResAnm, const NNSG3dResMdl *pResMdl) {
     u32 v0;

@@ -1,5 +1,8 @@
-#include "card_rom_read_and_dma.h"
-#include "code_020653c8.h"
+#include "registers.h"
+#include "code_020652a4.h"
+#include "code_02065508.h"
+#include "code_020661d0.h"
+#include "code_0206cfe0.h"
 
 s32 gRomBaseOffset;
 RomStat gCardRomStat __attribute__((aligned(32)));

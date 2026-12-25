@@ -18,6 +18,6 @@ typedef struct SNDCommand {
     /* 08 */ u32 mArg[4];
 } SNDCommand;
 
-void BeginSleep(void *arg);
-void NNS_SndMain(void);
 void NNS_SndInit(void);
+void NNS_SndMain(void);
+void BeginSleep(void *arg);

@@ -7,7 +7,6 @@
 #include "code_02087cd8.h"
 #include "code_02087f84.h"
 #include "code_02088380.h"
-#include "sound_archive_open_and_lookup.h"
 #include "code_02087670.h"
 
 static inline s32 HasFileStat_inline(FSFile *file, u32 mask) {

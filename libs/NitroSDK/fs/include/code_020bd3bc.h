@@ -1,8 +1,10 @@
 #pragma once
 
-#include "types.h"
-#include "wireless_library_init_and_messaging.h"
-#include "code_020649cc.h"
+#include "code_020bf57c.h"
+
+struct AgilityCamera;
+struct CameraView;
+
 #define WIRELESS_LINK_CHILD 3
 #define WIRELESS_LINK_PARENT 2
 #define WIRELESS_LINK_READY 1
@@ -25,13 +27,6 @@
 #define AGILITY_CAMERA_ORBIT 0
 #define AGILITY_CAMERA_FIXED 1
 #define AGILITY_CAMERA_FOLLOW 2
-
-struct Motion;
-struct CameraView;
-struct AgilityCamera;
-struct WirelessLinkWork;
-struct WirelessScanResult;
-struct WirelessSsid;
 
 // Measure channel results use mStateCode for the channel and mAid for its load.
 struct WirelessSsid {
@@ -91,7 +86,18 @@ struct WirelessScanResult {
     /* 50 */ u8 mGameInfo[0x70];
 };
 
-extern struct WirelessLinkWork *gWirelessLink;
+void ReceiveWirelessEndScanReply(WirelessMessage *result);
+void ReceiveWirelessConnectEvent(WirelessMessage *result);
+void ReceiveWirelessMpReply(WirelessMessage *result);
+void ReceiveWirelessSendReply(s32 record);
+void ReceiveWirelessPortEvent(WirelessMessage *event);
+u8 PrintWirelessLinkStatus(u8 line);
+void SetAgilityCameraState(struct AgilityCamera *camera, s32 state);
+void GetAgilityCameraPos(struct AgilityCamera *camera, Vec3 *out);
+void StartAgilityDogView();
+void StopAgilityDogView(struct AgilityCamera *camera);
+void InitAgilityCamera();
+void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *out);
 
 static inline void SetWirelessError_inline(u16 error, u16 api) {
     if (gWirelessLink->mHasError == TRUE) {
@@ -107,16 +113,3 @@ static inline void RequestWirelessReset_inline(void) {
         gWirelessLink->mResetRequested = 1;
     }
 }
-
-void ComputeAgilityFixedView(struct AgilityCamera *camera, struct CameraView *out);
-void InitAgilityCamera();
-void StopAgilityDogView(struct AgilityCamera *camera);
-void StartAgilityDogView();
-void GetAgilityCameraPos(struct AgilityCamera *camera, Vec3 *out);
-void SetAgilityCameraState(struct AgilityCamera *camera, s32 state);
-u8 PrintWirelessLinkStatus(u8 line);
-void ReceiveWirelessPortEvent(WirelessMessage *event);
-void ReceiveWirelessSendReply(s32 record);
-void ReceiveWirelessMpReply(WirelessMessage *result);
-void ReceiveWirelessConnectEvent(WirelessMessage *result);
-void ReceiveWirelessEndScanReply(WirelessMessage *result);

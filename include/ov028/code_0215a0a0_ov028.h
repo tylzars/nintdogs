@@ -1,8 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_020649cc.h"
 #include "code_0206dc00.h"
+
+struct WirelessLinkEvent;
 
 // states of the test screen
 #define JOY_TEST_STATE_OFF 0
@@ -27,18 +28,10 @@
 #define JOY_TEST_DATA_SIZE 0x74f8
 // request state after a follow-up request was refused; 1 (TRUE) means a request is out
 #define JOY_TEST_REQUEST_REFUSED 2
-struct View3d;
-struct Unk020e565c;
-struct WirelessLinkEvent;
-struct JoyTestBlockInfo;
-struct JoyTestWork;
 
 struct JoyTestWork {
     /* 0 */ struct View3d *mView3d;
 };
-struct JoyTestTransfer;
-struct JoyTestTransferPointer;
-struct JoyTestWireless;
 
 struct JoyTestBlockInfo {
     /* 0 */ s32 mBlockId;
@@ -96,21 +89,21 @@ extern struct Unk020e565c *gJoyTestSendData;
 extern struct JoyTestTransferPointer gJoyTestTransfer;
 extern s64 gJoyTestDataRequestTick;
 
-void UpdateJoyTestState(void);
-void UpdateJoyTestExchange(void);
-void SetJoyTestState(s32 state);
-s32 RunJoyTest(void);
-void NopJoyTestUpload(void);
-void UpdateJoyTestScreen(void);
-void InitJoyTest(void);
-void NopJoyTest(s32 a0);
-void ReceiveJoyTestBlockReply(WBTCommand *message);
-void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event);
-void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size);
-BOOL IsJoyTestExchangeDone(void);
-BOOL IsJoyTestBlockSent(void);
-BOOL TryRequestJoyTestBlock(void);
-BOOL IsJoyTestParentRunning(void);
-s32 GetJoyTestStatus(void);
-BOOL IsJoyTestWirelessStopped(void);
 BOOL IsJoyTestWirelessStarted(void);
+BOOL IsJoyTestWirelessStopped(void);
+s32 GetJoyTestStatus(void);
+BOOL IsJoyTestParentRunning(void);
+BOOL TryRequestJoyTestBlock(void);
+BOOL IsJoyTestBlockSent(void);
+BOOL IsJoyTestExchangeDone(void);
+void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size);
+void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event);
+void ReceiveJoyTestBlockReply(WBTCommand *message);
+void NopJoyTest(s32 a0);
+void InitJoyTest(void);
+void UpdateJoyTestScreen(void);
+void NopJoyTestUpload(void);
+s32 RunJoyTest(void);
+void SetJoyTestState(s32 state);
+void UpdateJoyTestExchange(void);
+void UpdateJoyTestState(void);

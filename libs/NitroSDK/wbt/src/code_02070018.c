@@ -1,4 +1,5 @@
 #include "code_02070018.h"
+#include "code_02070054.h"
 
 WBTBlockInfoList *GetBlockListHead(void);
 

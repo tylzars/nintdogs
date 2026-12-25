@@ -1,10 +1,9 @@
 #include "code_0207a2dc.h"
-#include "code_0207a0dc.h"
 #include "animation_lookup.h"
 #include "texture_pattern_anim_lookup.h"
 #include "code_0206cbc4.h"
-#include "linked_list_add_remove_and_walk.h"
 #include "code_020745a8.h"
+#include "code_02073dc4.h"
 
 void NNSi_G3dAnmObjInitNsBta(NNSG3dAnmObj *pAnmObj, NNSG3dResTexSRTAnm *pResAnm, const NNSG3dResMdl *pResMdl) {
     u32 v0;

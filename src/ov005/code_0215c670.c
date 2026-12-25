@@ -1,14 +1,7 @@
 #include "ov005/code_0215c670.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
 #include "code_02067c84.h"
-#include "code_020681f8.h"
-#include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_02164b18.h"
-#include "code_02074848.h"
 #include "code_020a54c0.h"
 
 static inline s32 IsState1128BrushItem_inline(struct ItemObject *item) {

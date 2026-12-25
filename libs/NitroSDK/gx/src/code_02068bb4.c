@@ -1,5 +1,4 @@
 #include "code_02068bb4.h"
-#include "code_02068b0c.h"
 #include "vram_bank_display_setup_3.h"
 #include "code_02068744.h"
 

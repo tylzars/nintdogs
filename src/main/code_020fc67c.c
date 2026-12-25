@@ -1,21 +1,10 @@
 #include "main/code_020fc67c.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
 #include "code_0200658c.h"
-#include "code_020142a4.h"
-#include "code_0209ea14.h"
 #include "main/code_020f48ec.h"
-#include "main/code_020fbab8.h"
-#include "main/code_020fc540.h"
-#include "main/code_020fc3f4.h"
-#include "main/code_020fbc5c.h"
-#include "main/code_020fcfac.h"
 #include "main/code_020fda08.h"
 #include "main/code_02102570.h"
 #include "main/data_02146408.h"
+#include "main/code_020ed274.h"
 
 void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY) {
     s32 key;

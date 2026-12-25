@@ -1,4 +1,6 @@
-#include "overlay_load_start_and_unload.h"
+#include "code_020887bc.h"
+#include "code_020888e0.h"
+#include "code_02088a84.h"
 
 void FS_StartOverlay(FSOverlayInfo *info);
 u32 LoadOverlayImage(FSOverlayInfo *info);

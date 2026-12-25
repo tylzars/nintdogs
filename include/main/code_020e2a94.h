@@ -1,17 +1,12 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "screen_data_unpack.h"
+#include "cell_data_unpack.h"
+#include "graphic_resource_unpack.h"
 
-struct FieldControl;
-struct FieldModeWork;
 struct CompeFieldArgs;
-struct Unk021444acB;
-struct CompeLogo;
-struct NNSG2dCharacterData;
+struct FieldModeWork;
+struct FieldControl;
 
 struct CompeLogo {
     /* 00 */ s16 mStarted;
@@ -34,15 +29,15 @@ struct CompeLogo {
 
 extern struct CompeLogo *gCompeLogo;
 
-void UpdateScriptState(struct FieldControl *field);
-struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap);
-void UpdateCompeEndTask(struct FieldModeWork *task);
-void NopCompeEndTaskCallback(void);
-struct CompeLogo **ClearCompeLogoPointer(void);
-void StartCompeLogo(void);
-void UpdateCompeLogo(void);
-void UploadCompeLogo(void);
-struct CompeLogo *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass);
-struct FieldModeWork *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
-void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass);
 s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival);
+void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass);
+struct FieldModeWork *CreateAgilityCompeTask(NNSFndHeapHandle heap, s32 compeClass, struct CompeFieldArgs *compe);
+struct CompeLogo *CreateCompeLogo(void *heap, s32 compeKind, s32 compeClass);
+void UploadCompeLogo(void);
+void UpdateCompeLogo(void);
+void StartCompeLogo(void);
+struct CompeLogo **ClearCompeLogoPointer(void);
+void NopCompeEndTaskCallback(void);
+void UpdateCompeEndTask(struct FieldModeWork *task);
+struct FieldModeWork *CreateCompeEndTask(NNSFndHeapHandle heap);
+void UpdateScriptState(struct FieldControl *field);

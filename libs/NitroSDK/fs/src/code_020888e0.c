@@ -1,5 +1,9 @@
-#include "code_020888e0.h"
 #include "console_type_detection.h"
+#include "code_020652a4.h"
+#include "code_02065508.h"
+#include "code_02088a84.h"
+#include "overlay_rom_loader.h"
+#include "code_02080ca4.h"
 
 void DC_FlushRange(const void *a0, u32 a1);
 extern OverlayDigest SDK_OVERLAY_DIGEST_END;

@@ -1,6 +1,12 @@
-#include "code_020701bc.h"
 #include "code_020702d4.h"
 #include "code_02071254.h"
+#include "code_020021f8.h"
+#include "code_020c4fd4.h"
+#include "code_020c531c.h"
+#include "sound_lock_init_and_command_channel.h"
+#include "code_020701a0.h"
+#include "code_02070430.h"
+#include "code_02073674.h"
 
 s8 sCurDriverInfo;
 u32 sNnsSndInitialized;

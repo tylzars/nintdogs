@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "vector_by_matrix_multiply.h"
 #include "render_object_resources_2.h"
 
@@ -57,6 +56,9 @@
 #define POLYATTR_FOG_BIT 0x8000
 #define TEX4X4_PALETTE_FOUR_COLOR 0x8000
 #define TEXTURE_PALETTE_FEW_COLORS 0x8000
+
+// Entries of the callback vectors of NNSG3dRS (one per SBC command number).
+#define RENDER_COMMAND_VECTOR_LENGTH 0x20
 
 typedef struct NNSG3dAnmObj NNSG3dAnmObj;
 
@@ -183,9 +185,6 @@ typedef struct NNSG3dRenderObj {
     /* 4c */ u32 mHintVisAnmExist[2];
 } NNSG3dRenderObj;
 
-// Entries of the callback vectors of NNSG3dRS (one per SBC command number).
-#define RENDER_COMMAND_VECTOR_LENGTH 0x20
-
 typedef struct NNSG3dResMat {
     /* 00 */ u16 mOfsDictTexToMatList;
     /* 02 */ u16 mOfsDictPlttToMatList;
@@ -221,8 +220,8 @@ struct NNSG3dRS {
     /* 184 */ NNSG3dVisAnmResult mTmpVisAnmResult;
 };
 
-void NNS_G3dTexSetTexKey(NNSG3dResTex *pTex, NNSG3dTexKey texKey, NNSG3dTexKey tex4x4Key);
-u32 NNS_G3dTex4x4GetRequiredSize(const NNSG3dResTex *pTex);
-u32 NNS_G3dTexGetRequiredSize(const NNSG3dResTex *pTex);
 void NNS_G3dRenderObjSetCallBack(NNSG3dRenderObj *pRenderObj, NNSG3dSbcCallBackFunc func, u8 *unused, u8 cmd,
                                  u32 timing);
+u32 NNS_G3dTexGetRequiredSize(const NNSG3dResTex *pTex);
+u32 NNS_G3dTex4x4GetRequiredSize(const NNSG3dResTex *pTex);
+void NNS_G3dTexSetTexKey(NNSG3dResTex *pTex, NNSG3dTexKey texKey, NNSG3dTexKey tex4x4Key);

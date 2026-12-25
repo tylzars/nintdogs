@@ -4,6 +4,7 @@
 #include "code_0207c040.h"
 #include "code_0207c080.h"
 #include "code_0207c208.h"
+#include "code_0207aa7c.h"
 
 void (*gTexMatrixFillTableAfterReset[8])() = {
     FillTexMtxAfterResetScaleRotateTranslate,

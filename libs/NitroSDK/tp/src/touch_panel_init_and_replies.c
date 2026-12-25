@@ -1,8 +1,8 @@
 #include "touch_panel_init_and_replies.h"
-#include "types.h"
-#include "touch_panel_calibration_and_sampling.h"
-#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
+#include "code_0206d090.h"
+#include "arm_fifo_messaging.h"
+#include "code_0200196c.h"
 
 void TPi_TpCallback(u32 tag, u32 data, BOOL err);
 void PXI_Init(void);

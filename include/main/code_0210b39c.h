@@ -1,16 +1,11 @@
 #pragma once
 
-#include "types.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 
-struct AnimFrameState;
-struct Motion;
 struct ItemObject;
+struct RestRotation;
 struct Quaternion;
-struct WindGainTable;
-struct WindUpToyWork;
+
 struct WindGainTable {
     /* 0 */ s32 mGains[11];
 };
@@ -37,29 +32,25 @@ struct WindUpToyWork {
     /* ac */ void *mNejiAnimRes;
 };
 
-void BlendQuaternions(struct Quaternion *start, struct Quaternion *end, struct Quaternion *dest, s32 ratio);
-void QuaternionToMtx(struct Quaternion *quat, MtxFx43 *mtx);
-void MtxToQuaternion(struct Quaternion *quat, MtxFx33 *mtx);
-BOOL IsAltWalkMarkRangeUsed(void);
-void UpdateWindUpToyState(struct ItemObject *item);
-void CollideWindUpToy(struct ItemObject *item);
-void UpdateFreeWindUpToy(struct ItemObject *item);
-
-struct RestRotation;
-struct Unk0210c360;
-
 extern const u8 gWindUpToyNejiName[];
 
-void UpdateDraggedWindUpToy(struct ItemObject *item);
-void TurnWindUpToyByTouch(struct ItemObject *item);
-void CatchWindUpToyOnDogTouch(struct ItemObject *item, s32 dogIndex);
-void BounceWindUpToyOffWall(struct ItemObject *item, Vec3 *push);
-void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
-void BounceWindUpToyOffDog(struct ItemObject *item, Vec3 *push);
-void EnterWindUpToyState(struct ItemObject *object);
-void StartWindUpToyFree(struct ItemObject *item);
-void StartWindUpToyDrag(struct ItemObject *item);
-void RemoveWindUpToy(struct ItemObject *item);
-void InitWindUpToyItem(struct ItemObject *item, s32 *heap);
-void UpdateBalloonMoveLevel(struct ItemObject *item);
 void UpdateBalloonState(struct ItemObject *item);
+void UpdateBalloonMoveLevel(struct ItemObject *item);
+void InitWindUpToyItem(struct ItemObject *item, s32 *heap);
+void RemoveWindUpToy(struct ItemObject *item);
+void StartWindUpToyDrag(struct ItemObject *item);
+void StartWindUpToyFree(struct ItemObject *item);
+void EnterWindUpToyState(struct ItemObject *object);
+void BounceWindUpToyOffDog(struct ItemObject *item, Vec3 *push);
+void BounceWindUpToyOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
+void BounceWindUpToyOffWall(struct ItemObject *item, Vec3 *push);
+void CatchWindUpToyOnDogTouch(struct ItemObject *item, s32 dogIndex);
+void TurnWindUpToyByTouch(struct ItemObject *item);
+void UpdateDraggedWindUpToy(struct ItemObject *item);
+void UpdateFreeWindUpToy(struct ItemObject *item);
+void CollideWindUpToy(struct ItemObject *item);
+void UpdateWindUpToyState(struct ItemObject *item);
+BOOL IsAltWalkMarkRangeUsed(void);
+void MtxToQuaternion(struct Quaternion *quat, MtxFx33 *mtx);
+void QuaternionToMtx(struct Quaternion *quat, MtxFx43 *mtx);
+void BlendQuaternions(struct Quaternion *start, struct Quaternion *end, struct Quaternion *dest, s32 ratio);

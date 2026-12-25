@@ -1,7 +1,7 @@
 #include "code_02070054.h"
-#include "code_02070178.h"
-#include "code_0206dc00.h"
-#include "code_0206f6c4.h"
+#include "code_02065194.h"
+#include "code_0206b374.h"
+#include "code_0206fc80.h"
 
 u8 gRequestId;
 
@@ -38,7 +38,6 @@ WBTCommand *GetNextRequestAddress(void) {
 }
 
 u32 OS_DisableInterrupts(void);
-extern u32 gBlockTransferSetupFlag;
 u32 OS_RestoreInterrupts(u32 a);
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 #define CARTRIDGE_NO_ID_HALFWORD 0xffff
 #define CARTRIDGE_ID_SELECTOR_HEADER_HALFWORD 0x96
@@ -27,13 +27,11 @@ typedef union CartridgeHeaderBuffer {
     };
 } CartridgeHeaderBuffer;
 
-extern u16 CTRDGi_Work[2];
-
-void CTRDGi_SendtoPxi(u32 data);
-void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
-void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
-void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle);
-void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle);
-s32 CTRDG_IsExisting(void);
-void CTRDGi_InitCommon(void);
 void CTRDG_TerminateForPulledOut(void);
+void CTRDGi_InitCommon(void);
+s32 CTRDG_IsExisting(void);
+void CTRDGi_ChangeLatestAccessCycle(CTRDGLockByProc *savedCycle);
+void CTRDGi_RestoreAccessCycle(CTRDGLockByProc *savedCycle);
+void CTRDGi_LockByProcessor(u16 lockID, CTRDGLockByProc *info);
+void CTRDGi_UnlockByProcessor(u16 lockID, CTRDGLockByProc *info);
+void CTRDGi_SendtoPxi(u32 data);

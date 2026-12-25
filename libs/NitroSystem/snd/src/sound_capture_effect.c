@@ -1,6 +1,4 @@
-#include "sound_capture_effect.h"
-
-extern CaptureParam sCapParam;
+#include "code_02071254.h"
 
 void InitCaptureState(void) {
     sIsThreadCreated = 0;

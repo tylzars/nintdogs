@@ -1,6 +1,4 @@
 #include "ov005/code_0215ee78.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 
 void SetBathRinsedParts(s32 partMask) {
     s16 part;

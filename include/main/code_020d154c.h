@@ -3,9 +3,6 @@
 #include "types.h"
 
 struct SaveArea;
-struct BlockInfo;
-struct BlockFooter;
-struct OwnerProfile;
 
 struct BlockInfo {
     /* 0 */ const char *mName;
@@ -22,15 +19,15 @@ struct BlockFooter {
 
 extern const struct BlockInfo gSaveBlockInfos[];
 
-s32 RepairSaveBlock(struct SaveArea *block);
-s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset);
-s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, s32 hasChecksum);
-void ResetSaveEntryWithFooter(struct SaveArea *block, s32 index, s32 isValid);
-void WriteAllSaveFooters(s32 isRegistryValid);
-void WriteHotelSaveFooters(s32 dogIndex);
-void WriteDogSaveFooters(s32 dogIndex);
-void WriteSaveEntryFooter(s32 kind, s32 blockIndex, s32 entryIndex);
-void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isValid);
-void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid);
-void ResetSaveEntryData(struct SaveArea *block, s32 index);
 void InitOwnerProfileIfEmpty(void);
+void ResetSaveEntryData(struct SaveArea *block, s32 index);
+void WriteSaveFooter(struct SaveArea *block, s32 index, s32 isValid);
+void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, s32 isValid);
+void WriteSaveEntryFooter(s32 kind, s32 blockIndex, s32 entryIndex);
+void WriteDogSaveFooters(s32 dogIndex);
+void WriteHotelSaveFooters(s32 dogIndex);
+void WriteAllSaveFooters(s32 isRegistryValid);
+void ResetSaveEntryWithFooter(struct SaveArea *block, s32 index, s32 isValid);
+s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, s32 hasChecksum);
+s32 ReadSaveBlock(struct SaveArea *block, s32 *heap, s32 kind, s32 cardOffset);
+s32 RepairSaveBlock(struct SaveArea *block);

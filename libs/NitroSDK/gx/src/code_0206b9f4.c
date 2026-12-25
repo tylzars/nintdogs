@@ -1,10 +1,10 @@
 #include "code_0206b9f4.h"
-#include "code_0206ae88.h"
 #include "code_0206b374.h"
 #include "code_0206c660.h"
 #include "code_0206c768.h"
 #include "code_0206cbc4.h"
 #include "registers.h"
+#include "code_02068744.h"
 
 void GX_LoadBGPltt(const void *src, u32 offset, u32 size) {
     if (GXi_DmaId != -1 && size > 0x1c) {

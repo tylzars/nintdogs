@@ -1,7 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "render_object_resources_2.h"
 #include "model_draw_state.h"
 
 typedef struct NNSG3dResMatCAnm {

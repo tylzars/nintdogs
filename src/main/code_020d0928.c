@@ -1,18 +1,9 @@
 #include "main/code_020d0928.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
 #include "code_020033f8.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "code_02065134.h"
 #include "code_02065508.h"
-#include "main/code_020a2428.h"
 #include "main/code_020cd01c.h"
-#include "main/code_020cfe78.h"
 #include "main/code_020d154c.h"
-#include "main/code_020d21e4.h"
 
 struct RTCTime gBootTime;
 struct RTCDate gBootDate;

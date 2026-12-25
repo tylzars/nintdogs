@@ -1,20 +1,22 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
 #include "matrix_4x3_basic_2.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020a54c0.h"
-#include "code_020a5ee4.h"
-#include "code_020a6d78.h"
-#include "code_020a6ff8.h"
+
+struct ItemObject;
 
 #define CAMERA_ORBIT_MODE_INPUT 0
 #define CAMERA_ORBIT_MODE_DEFAULT_HEIGHT 1
 #define CAMERA_ORBIT_MODE_FIXED 2
 #define ITEM_HOLD_EASE_FRAMES 6
-struct ItemObject;
+
+extern s32 gCameraOrbitMinHeight;
+extern s32 gCameraOrbitMaxHeight;
+extern s32 gCameraOrbitBaseRadius;
+extern s32 gCameraOrbitDefaultHeight;
+extern struct UpAxis gUpAxis;
+extern struct CameraOrbit *gCameraOrbit;
+
 void UpdateHeldItem(struct ItemObject *item);
 void SetItemReleaseVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift);
 void SetItemBumpVelocity(struct ItemObject *item, s32 planarShift, s32 upShift, s32 lift);

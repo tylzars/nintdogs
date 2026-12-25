@@ -1,8 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_020701bc.h"
-#include "code_020702d4.h"
 
 #define STRM_STATUS_SETUP 0
 #define STRM_STATUS_INTERRUPT 1
@@ -35,11 +33,3 @@ typedef struct NNSSndStrmChannel {
     /* 00 */ void *mBuffer;
     /* 04 */ s32 mVolume;
 } NNSSndStrmChannel;
-
-void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
-void ShutdownStrm(NNSSndStrm *stream);
-void ForceStopStrm(NNSSndStrm *stream);
-void NNS_SndStrmSetVolume(NNSSndStrm *stream, s32 volume);
-void NNS_SndStrmStop(NNSSndStrm *stream);
-void NNS_SndStrmStart(NNSSndStrm *stream);
-void NNS_SndStrmFreeChannel(NNSSndStrm *stream);

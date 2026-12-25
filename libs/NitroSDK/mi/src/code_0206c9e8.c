@@ -2,9 +2,9 @@
 #include "code_01ffdbd0.h"
 #include "code_0207ed20.h"
 #include "code_0206c874.h"
+#include "dma_copy_fill_wait_5.h"
 
 void MIi_DMACallback(u32 arg);
-extern MIiGXDmaParams MIi_GXDmaParams;
 
 void MIi_FIFOCallback(u32 p) {
     u8 *b;

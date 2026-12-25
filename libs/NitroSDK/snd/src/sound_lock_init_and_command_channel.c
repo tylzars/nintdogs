@@ -1,6 +1,7 @@
 #include "sound_lock_init_and_command_channel.h"
 #include "code_020c531c.h"
-#include "thread_creation_and_scheduling.h"
+#include "reentrant_thread_mutex.h"
+#include "code_020c5b88.h"
 
 extern u32 sSndInitialized;
 void SND_CommandInit(void);

@@ -1,10 +1,8 @@
 #include "code_0207e670.h"
 #include "code_0207e524.h"
-#include "code_0207ec80.h"
-#include "keyed_message_digest.h"
-#include "code_0207ed20.h"
 #include "code_0207f3ec.h"
 #include "code_02065194.h"
+#include "code_0207eea0.h"
 
 s32 DGTi_OverlayTableMode;
 

@@ -1,4 +1,5 @@
 #include "code_020c50fc.h"
+#include "sound_command_requests.h"
 
 void SNDi_SetTrackParam(int playerNo, u32 trackBitMask, u32 offset, u32 data, int size);
 

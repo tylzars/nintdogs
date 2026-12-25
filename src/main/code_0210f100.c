@@ -1,22 +1,13 @@
 #include "main/code_0210f100.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "code_02067c84.h"
 #include "code_020681f8.h"
-#include "code_02088dd0.h"
 #include "code_02089c24.h"
-#include "code_020aa218.h"
 #include "code_020aff08.h"
-#include "code_020b182c.h"
 #include "code_020b1bec.h"
-#include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_0210e4ac.h"
 #include "main/code_0210f748.h"
 #include "main/code_0210f74c.h"
+#include "code_0200615c.h"
 
 void UpdateDrivingCar(struct ItemObject *item) {
     struct CarWork *work;

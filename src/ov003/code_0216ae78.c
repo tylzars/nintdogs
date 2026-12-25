@@ -1,8 +1,4 @@
 #include "ov003/code_0216ae78.h"
-#include "ov003/code_0216a460.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 
 static inline void EnterDogState585Common_inline(struct DogObject *dog, s32 animId) {

@@ -1,12 +1,6 @@
 #include "code_020782bc.h"
 #include "code_02073dc4.h"
-#include "code_020742bc.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_02077618.h"
-#include "linked_list_add_remove_and_walk.h"
 #include "texture_pattern_anim_lookup.h"
-#include "code_020742bc.h"
 
 void SetAllMaterialPolyAttrMaskBits(NNSG3dResMdl *mdl, s32 enable, s32 bits) {
     u32 matCount;

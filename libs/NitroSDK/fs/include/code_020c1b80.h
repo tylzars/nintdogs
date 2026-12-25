@@ -1,16 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "wireless_library_init_and_messaging.h"
 #include "code_020649cc.h"
-#include "code_020bd3bc.h"
-
-struct FieldCamera;
-struct DogCamera;
-struct WalkCamera;
-struct ItemObject;
-struct ItemPickEntry;
-struct WalkRun;
 
 struct DiscCameraTimers {
     /* 0 */ s32 mItemShotTimer;
@@ -27,7 +17,5 @@ struct ItemPickEntry {
 
 extern const ParentParameter gBlockParentParam;
 extern UserGameInfo gBlockGameInfo;
-extern struct DiscCameraTimers gDiscCameraTimers;
-extern struct WalkRun *gWalkRun;
 
 void InitBlockP2p(void *heap, void *recvData, s32 dataSize);

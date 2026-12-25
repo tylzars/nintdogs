@@ -1,6 +1,6 @@
-#include "real_time_clock_requests.h"
+#include "console_type_detection.h"
+#include "code_0206da94.h"
 
-extern RTCWork rtcWork;
 s32 GetDateAndTimeAsync(void *date, void *time, RTCCallback callback, void *callbackArg);
 void RtcWaitBusy(void);
 BOOL RTCi_WriteRawStatus2Async(void);

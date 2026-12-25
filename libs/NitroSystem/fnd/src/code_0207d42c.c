@@ -1,5 +1,6 @@
 #include "code_0207d42c.h"
 #include "absolute_value_of_integer.h"
+#include "heap_expanded_allocator.h"
 
 // Returns the size of the largest block that can be allocated with the given alignment (its sign is ignored).
 u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment) {

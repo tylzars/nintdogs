@@ -1,5 +1,6 @@
 #include "code_0207e124.h"
 #include "code_02087530.h"
+#include "code_02087670.h"
 
 void FS_ReleaseArchiveName(FSArchive *a0);
 

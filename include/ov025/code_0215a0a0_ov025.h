@@ -14,7 +14,6 @@
 #define SURECHIGAI_TEST_STEP_RECEIVE 2
 #define SURECHIGAI_TEST_STEP_DONE 3
 #define SURECHIGAI_TEST_DATA_SIZE 0x74f8
-struct View3d;
 
 extern s16 gSurechigaiTestSendCount;
 extern s16 gSurechigaiTestState;
@@ -23,10 +22,10 @@ extern s32 *gSurechigaiTestRecvData;
 extern struct View3d **gSurechigaiTestView3d;
 extern s32 *gSurechigaiTestSendData;
 
-s32 UpdateSurechigaiTestState(void);
-void UpdateSurechigaiTestExchange(void);
-void SetSurechigaiTestState(s32 state);
-s32 RunSurechigaiTest(void);
-void NopSurechigaiTestUpload(void);
-void UpdateSurechigaiTestScreen(void);
 void InitSurechigaiTest(void);
+void UpdateSurechigaiTestScreen(void);
+void NopSurechigaiTestUpload(void);
+s32 RunSurechigaiTest(void);
+void SetSurechigaiTestState(s32 state);
+void UpdateSurechigaiTestExchange(void);
+s32 UpdateSurechigaiTestState(void);

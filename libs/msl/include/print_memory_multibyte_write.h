@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "stream_write_and_wide_string_conversion.h"
 
 #define FILE_KIND_NONE 0

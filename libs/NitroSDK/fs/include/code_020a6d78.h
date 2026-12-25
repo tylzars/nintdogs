@@ -1,20 +1,6 @@
 #pragma once
 
 #include "types.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "matrix_4x3_basic_2.h"
-
-struct DogObject;
-struct ModelLoader;
-struct ItemObject;
-struct Motion;
-struct SoundEmitter;
-struct ItemPhysicsParams;
-struct BalloonWork;
-struct ItemScaleLimits;
-struct SPLManager;
-struct ColorBytes;
 
 struct BalloonWork {
     /* 00 */ s32 mKind;
@@ -38,7 +24,5 @@ struct ColorBytes {
     /* 2 */ u8 mBlue;
 };
 
-extern struct ColorBytes gEmissionColor;
-
-s32 GetItemSpawnType(s32 kind);
 void InitLoadedItems(s16 unused);
+s32 GetItemSpawnType(s32 kind);

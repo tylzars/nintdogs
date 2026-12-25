@@ -1,6 +1,6 @@
 #include "code_020c52a8.h"
 #include "reentrant_thread_mutex.h"
-#include "thread_creation_and_scheduling.h"
+#include "sound_lock_init_and_command_channel.h"
 
 void SNDi_LockMutex(void) {
     LockMutex(&sSndMutex);

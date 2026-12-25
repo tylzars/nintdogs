@@ -1,10 +1,7 @@
 #include "code_020861e0.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "code_02085e88.h"
 #include "linked_list_add_remove_and_walk.h"
+#include "sound_archive_open_and_lookup.h"
 
 s32 NopFileCommand(struct FSFile *file) {
     return 0;

@@ -1,13 +1,7 @@
-#include "code_020976e8.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_020652a4.h"
-#include "code_0207292c.h"
-#include "code_02088dd0.h"
 #include "code_020c608c.h"
 #include "main/code_02097cdc.h"
-#include "sound_archive_open_and_lookup.h"
+#include "code_02098c60.h"
 
 const s8 gVoiceStepIndexDeltas[16] = {-1, -1, -1, -1, 2, 4, 6, 8, -1, -1, -1, -1, 2, 4, 6, 8};
 const s16 gVoiceStepSizes[90] = {

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "matrix_4x3_basic_2.h"
 #include "matrix_concat_and_fixed_division.h"
 
@@ -36,7 +35,5 @@ typedef struct NNSG3dGlb {
     /* 258 */ Vec3 mCamTarget;
 } NNSG3dGlb;
 
-extern NNSG3dGlb NNS_G3dGlb;
-
-void NNS_G3dGlbPolygonAttr(u32 light, u32 polyMode, u32 cullMode, u32 polygonId, u32 alpha, u32 extra);
 void NNS_G3dGlbLightColor(u32 lightId, u32 rgb);
+void NNS_G3dGlbPolygonAttr(u32 light, u32 polyMode, u32 cullMode, u32 polygonId, u32 alpha, u32 extra);

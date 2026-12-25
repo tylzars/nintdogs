@@ -1,9 +1,10 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "code_020a6d78.h"
-#include "code_020a6ff8.h"
+#include "main/code_02111e28.h"
+#include "matrix_4x3_basic_2.h"
+
+struct LightNode;
 
 #define TIME_OF_DAY_MORNING 0
 #define TIME_OF_DAY_DAY 1
@@ -12,8 +13,19 @@
 #define LIGHTING_MODE_CLOCK 0
 #define LIGHTING_MODE_DAY_NIGHT 1
 #define LIGHTING_MODE_FIXED_DAY 2
-struct LightNode;
-struct EffectSystem;
+
+extern const struct ColorBytes gEmissionColors[];
+extern const struct LightVectorSet gLightVectorSets[];
+extern const struct ColorBytes gTimeOfDayLightColors[][4][3];
+extern char *gEffectFileNames[];
+extern s8 gPrevTimeOfDay;
+extern u8 gLightingMode;
+extern s8 gTimeOfDay;
+extern u32 gClockMinute;
+extern s32 gClockHour;
+extern struct ColorBytes gEmissionColor;
+extern struct EffectSystem *gEffects;
+
 void UpdateTimeOfDay(void);
 s32 ComputeLightColor(s32 lightSet, s32 lightIndex);
 void UpdateEmissionColor(void);

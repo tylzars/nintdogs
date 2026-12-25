@@ -1,4 +1,5 @@
 #include "geometry_engine_reset_and_state.h"
+#include "registers.h"
 
 s32 G3X_GetMtxStackLevelPV(s32 *level) {
     if (reg_G3X_GXSTAT & 0x4000) {

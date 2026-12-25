@@ -1,0 +1,50 @@
+#pragma once
+
+#include "code_020703a4.h"
+#include "code_020723ec.h"
+
+extern struct NNSSndSeqPlayer sSeqPlayer[];
+
+void NNS_SndPlayerSetPlayableSeqCount(s32 index, s32 seqCount);
+void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 channels);
+BOOL NNS_SndPlayerCreateHeap(int index, NNSSndHeap *heap, u32 size);
+void func_02070f88(struct NNSSndSeqPlayer **a0, s32 a1);
+void func_02070f18(s32 a0, s32 a1, s32 a2);
+void func_02070f08(struct NNSSndSeqPlayer **a0, s32 a1);
+void func_02070efc(struct NNSSndSeqPlayer **a0);
+void NNS_SndHandleReleaseSeq(NNSSndSeqPlayer **handle);
+NNSSndSeqPlayer *NNS_SndPlayerSetVolume(NNSSndSeqPlayer **handle, int volume);
+void NNS_SndPlayerSetInitialVolume(NNSSndSeqPlayer **handle, int volume);
+void NNS_SndPlayerMoveVolume(NNSSndSeqPlayer **handle, int target, int steps);
+void func_02070e4c(NNSSndSeqPlayer **a0, int a1);
+void func_02070e1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2);
+void NNS_SndPlayerSetTrackVolume(NNSSndSeqPlayer **handle, u32 tracks, int volume);
+void func_02070dac(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2);
+void func_02070d7c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2);
+void SetSndTrackParam1a(struct NNSSndSeqPlayer **handle, s32 trackBitMask, s32 value);
+void func_02070d1c(struct NNSSndSeqPlayer **a0, s32 a1, s32 a2);
+void func_02070cec(struct NNSSndSeqPlayer **a0, s32 a1);
+void NNS_SndPlayerSetSeqNo(NNSSndSeqPlayer **handle, int number);
+void NNS_SndPlayerSetSeqArcNo(NNSSndSeqPlayer **handle, int archive, int index);
+s32 GetSndSeqNo(struct NNSSndSeqPlayer **handle);
+s32 GetSndSeqArcNo(struct NNSSndSeqPlayer **handle);
+s32 GetSndSeqArcIndex(struct NNSSndSeqPlayer **handle);
+BOOL NNS_SndPlayerReadVariable(NNSSndSeqPlayer **handle, int variable, s16 *value);
+BOOL NNS_SndPlayerWriteVariable(NNSSndSeqPlayer **handle, int variable, s16 value);
+s32 func_02070b98(s32 a0, s32 a1);
+void NNSi_SndPlayerInit(void);
+void func_02070984(void);
+NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndSeqPlayer **handle, int index, int priority);
+void func_020708bc(NNSSndSeqPlayer *a0);
+void func_02070840(NNSSndSeqPlayer *a0, const void *a1, u32 a2, SNDBankData *a3);
+void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer *seq, int fadeSteps);
+void func_02070798(struct NNSSndSeqPlayer *a0, s32 a1);
+NNSSndHeap *NNSi_SndPlayerAllocHeap(int index, NNSSndSeqPlayer *seq);
+void func_020706f4(NNSSndSeqPlayer *a0);
+void InsertPlayerList(NNSSndPlayer *player, NNSSndSeqPlayer *seq);
+void InsertPrioList(NNSSndSeqPlayer *seq);
+void ForceStopSeq(NNSSndSeqPlayer *seq);
+NNSSndSeqPlayer *AllocSeqPlayer(int priority);
+void ShutdownPlayer(NNSSndSeqPlayer *seq);
+void PlayerHeapDisposeCallback(void *mem, u32 size, void *data1, u32 data2);
+void SetPlayerPriority(NNSSndSeqPlayer *seq, int priority);

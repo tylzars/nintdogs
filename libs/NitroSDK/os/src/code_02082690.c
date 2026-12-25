@@ -1,6 +1,6 @@
 #include "code_02082690.h"
 #include "code_020852e0.h"
-#include "code_02080f80.h"
+#include "code_02006fd8.h"
 
 void SPLUtil_SetTextureNop(void) {}
 

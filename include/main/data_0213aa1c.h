@@ -26,5 +26,3 @@ struct DogBreedParams {
     /* 5c */ s32 mChestRubRadiusSquared;
     /* 60 */ s32 mWaistRubRadiusSquared;
 };
-
-extern struct DogBreedParams gDogBreedParams[];

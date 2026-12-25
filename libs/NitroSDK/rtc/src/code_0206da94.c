@@ -1,6 +1,8 @@
 #include "code_0206da94.h"
-#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
+#include "code_02065194.h"
+#include "code_0206d090.h"
+#include "arm_fifo_messaging.h"
 
 s32 PXI_SendWordByFifo(s32 fifotag, u32 data, BOOL err);
 void RtcCommonCallback(u32 tag, u32 data, BOOL err);

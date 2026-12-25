@@ -1,4 +1,5 @@
 #include "code_0207f124.h"
+#include "code_02065194.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts_IrqAndFiq(u32 a);

@@ -7,9 +7,6 @@
 #include "code_0207ef2c.h"
 #include "dma_and_halfword_copy_and_fill.h"
 #include "registers.h"
-#include "thread_scheduler_2.h"
-
-extern MIiGXDmaParams MIi_GXDmaParams;
 
 void MI_SendGXCommandAsync(u32 dmaNo, void *src, u32 commandLength, void (*callback)(), u32 arg) {
     u32 v1;

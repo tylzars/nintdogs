@@ -1,6 +1,5 @@
 #include "code_02085d7c.h"
 #include "code_02085c58.h"
-#include "code_02085e80.h"
 
 RectTableEntry *RectTableGetEntry(RectTable *table, s32 index) {
     RectTableEntry *v1;

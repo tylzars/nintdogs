@@ -1,10 +1,7 @@
 #include "main/code_020cad58.h"
-#include "code_02085e88.h"
 #include "code_020861e0.h"
 #include "code_0209be34.h"
 #include "main/code_020cba04.h"
-#include "main/code_020cbf5c.h"
-#include "main/code_020cbdac.h"
 
 struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index) {
     return &file->mFlowNodes[index];

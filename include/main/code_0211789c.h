@@ -1,12 +1,10 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "code_02085e80.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
+#include "matrix_4x3_basic_2.h"
 
 struct ItemObject;
+
 void InitMBoxBItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitMBoxItem48(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitMBoxEItem(struct ItemObject *item, NNSFndHeapHandle heap);

@@ -1,6 +1,5 @@
 #include "code_020748c0.h"
 #include "code_02066a6c.h"
-#include "matrix_4x3_basic_2.h"
 #include "code_0207782c.h"
 
 void WriteG3dCamera(void) {

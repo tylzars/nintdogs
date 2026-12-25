@@ -1,7 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_02073dc4.h"
+#include "code_020742bc.h"
 
 typedef struct NNSG3dResDictMatCAnmData {
     /* 00 */ u32 mDiffuse;

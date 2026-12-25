@@ -1,7 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
+
+// The Exp heap head sits right after the common head.
+#define EXP_HEAP_BODY(heap) ((NNSiFndExpHeapHead *) (1 + (heap)))
 
 // The header before each block of an Exp heap, linking the blocks through mMBHeadPrev and mMBHeadNext.
 // mAttribute holds the group ID, the offset to the start of the block and the end of the heap the block was taken from.
@@ -27,8 +29,5 @@ typedef struct NNSiFndExpHeapHead {
     /* 10 */ u16 mGroupID;
     /* 12 */ u16 mFeature;
 } NNSiFndExpHeapHead;
-
-// The Exp heap head sits right after the common head.
-#define EXP_HEAP_BODY(heap) ((NNSiFndExpHeapHead *) (1 + (heap)))
 
 u16 NNS_FndSetGroupIDForExpHeap(NNSFndHeapHandle heap, u16 groupID);

@@ -1,9 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_020208f4.h"
+#include "matrix_4x3_basic_2.h"
 
-struct PointChain;
 struct ItemObject;
 
 struct PointChain {
@@ -19,16 +17,9 @@ struct PointChain {
     /* 20 */ MtxFx43 mSegmentMtx[3];
 };
 
-extern s32 gStringToyGrabRadius;
-extern s32 gStringToyDogHitSpeed;
-extern s32 gStringToyThrowForwardScale;
-extern s32 gStringToyThrowUpScale;
-extern s32 gStringToyThrowSideScale;
-extern s32 gStringToyDogRadius;
-
-void PlaceStringToyItem(struct ItemObject *item);
-void UpdateStringToyItem(struct ItemObject *item);
-void UpdateStringToyShared(struct ItemObject *item);
-s32 UpdateStringToyPulled(struct ItemObject *item);
-void UpdateStringToyDogHeld(struct ItemObject *item);
 void UpdateCaughtStringToy(struct ItemObject *item);
+void UpdateStringToyDogHeld(struct ItemObject *item);
+s32 UpdateStringToyPulled(struct ItemObject *item);
+void UpdateStringToyShared(struct ItemObject *item);
+void UpdateStringToyItem(struct ItemObject *item);
+void PlaceStringToyItem(struct ItemObject *item);

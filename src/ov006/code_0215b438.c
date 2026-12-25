@@ -1,7 +1,4 @@
 #include "ov006/code_0215b438.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
@@ -9,11 +6,9 @@
 #include "main/code_020f8f04.h"
 #include "ov006/code_0215c4a4.h"
 #include "ov006/code_02160088.h"
-#include "ov006/code_02161bdc.h"
 #include "ov006/code_021612f0.h"
-#include "ov006/code_021609f4.h"
-#include "code_020142a4.h"
 #include "sin_cos_table.h"
+#include "main/code_020dc7dc.h"
 
 static inline BOOL GetAgilitySeesawPath(struct MapToolEntry *obstacle, struct MapToolEntry **outPlacement,
                                         struct MapToolPath **outPath) {

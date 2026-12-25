@@ -1,6 +1,7 @@
-#include "matrix_4x3_basic_2.h"
 #include "fixed_divide_and_square_root.h"
 #include "code_0206810c.h"
+#include "main/code_020208f4.h"
+#include "code_02066d64.h"
 
 void MTX_ScaleApply33(const MtxFx33 *src, MtxFx33 *dst, s32 scaleX, s32 scaleY, s32 scaleZ);
 void MTX_RotAxis33(MtxFx33 *dst, const Vec3 *vec, s32 sinVal, s32 cosVal);
@@ -76,11 +77,11 @@ s32 MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
     cofactor22 = CROSS2_Q12(src->mRows[0].x, src->mRows[1].y, src->mRows[1].x, src->mRows[0].y);
     result->mRows[2].z = MUL_Q12_TRUNC(invDet, cofactor22);
     result->mRows[3].x = -(s32) DOT3_Q12(result->mRows[0].x, src->mRows[3].x, result->mRows[1].x, src->mRows[3].y,
-                                             result->mRows[2].x, src->mRows[3].z);
+                                         result->mRows[2].x, src->mRows[3].z);
     result->mRows[3].y = -(s32) DOT3_Q12(result->mRows[0].y, src->mRows[3].x, result->mRows[1].y, src->mRows[3].y,
-                                             result->mRows[2].y, src->mRows[3].z);
+                                         result->mRows[2].y, src->mRows[3].z);
     result->mRows[3].z = -(s32) DOT3_Q12(result->mRows[0].z, src->mRows[3].x, result->mRows[1].z, src->mRows[3].y,
-                                             result->mRows[2].z, src->mRows[3].z);
+                                         result->mRows[2].z, src->mRows[3].z);
     if (result == &resultBuffer) {
         MI_Copy48B(&resultBuffer, dst);
     }

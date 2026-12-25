@@ -1,7 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_02073dc4.h"
+#include "code_020742bc.h"
 
 #define TEX_PATTERN_KEEP_PALETTE 0xff
 
@@ -9,6 +8,6 @@
 
 #define TEX_SIZE_HEIGHT_MASK 0x3ff800
 
-void NNSi_G3dAnmCalcNsBtp(NNSG3dMatAnmResult *pResult, const NNSG3dAnmObj *pAnmObj, u32 dataIdx);
-void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMatAnmResult *pResult);
 void SetTexParamaters_(const NNSG3dResTex *pTex, const u32 *pTexName, NNSG3dMatAnmResult *pResult);
+void SetPlttParamaters_(const NNSG3dResTex *pTex, const u32 *pPlttName, NNSG3dMatAnmResult *pResult);
+void NNSi_G3dAnmCalcNsBtp(NNSG3dMatAnmResult *pResult, const NNSG3dAnmObj *pAnmObj, u32 dataIdx);

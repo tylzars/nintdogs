@@ -1,13 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "code_02085e88.h"
 
 struct FSFile;
 struct Font;
-struct TextCanvas;
-struct FontFileHeader;
-struct FontFileBlock;
 
 struct TextCanvas {
     /* 0 */ u8 *mCharBase;
@@ -46,13 +42,13 @@ struct FontFileBlock {
     };
 };
 
-void DrawGlyph(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 glyph, s32 color);
-s32 GetCanvasRowAddress(struct TextCanvas *canvas, s32 x, s32 y);
-void DrawChar(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 code, s32 color);
-s32 FindFontGlyphIndex(struct Font *font, u32 code);
-s32 FindGlyphInTable(u32 code, s32 low, s32 high, u16 *codes, u16 firstIndex, u16 fallback);
-void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 value08, struct Font *font);
-void InitFont(struct Font *font, struct FontFileHeader *header);
-s32 GetTextStartY();
+s32 NopFileCommand(struct FSFile *file);
 s32 GetTextStartX();
-s32 NopFileCommand(struct FSFile *a0);
+s32 GetTextStartY();
+void InitFont(struct Font *font, struct FontFileHeader *header);
+void InitTextCanvas(struct TextCanvas *canvas, u8 *charBase, s32 width, s32 height, s32 value08, struct Font *font);
+s32 FindGlyphInTable(u32 code, s32 low, s32 high, u16 *codes, u16 firstIndex, u16 fallback);
+s32 FindFontGlyphIndex(struct Font *font, u32 code);
+void DrawChar(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 code, s32 color);
+s32 GetCanvasRowAddress(struct TextCanvas *canvas, s32 x, s32 y);
+void DrawGlyph(struct Font *font, struct TextCanvas *canvas, s32 x, s32 y, u16 glyph, s32 color);

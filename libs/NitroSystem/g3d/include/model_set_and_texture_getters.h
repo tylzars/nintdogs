@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "render_object_resources_2.h"
 
 #define TEXTURE_FILE_TAG_WORD 0x30585442
@@ -19,5 +18,5 @@ typedef struct NNSG3dResMdlSet {
     /* 08 */ NNSG3dResDict mDict;
 } NNSG3dResMdlSet;
 
-NNSG3dResTex *NNS_G3dGetTex(NNSG3dResFileHeader *file);
 NNSG3dResMdlSet *NNS_G3dGetMdlSet(const NNSG3dResFileHeader *header);
+NNSG3dResTex *NNS_G3dGetTex(NNSG3dResFileHeader *file);

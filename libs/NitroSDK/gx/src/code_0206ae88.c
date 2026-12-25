@@ -4,11 +4,11 @@
 #include "dma_and_halfword_copy_and_fill.h"
 #include "code_0206b374.h"
 #include "registers.h"
+#include "code_02068744.h"
 
 extern u32 gBgExtPaletteLoadBaseOffset;
 extern u32 sBGExtPltt;
 extern u32 gBgExtPaletteLoadBase;
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 s32 gSubObjExtPaletteLoadBankMask;
 s32 gSubBgExtPaletteLoadBankMask;
@@ -106,7 +106,6 @@ void GXS_BeginLoadBGExtPltt(void) {
     gSubBgExtPaletteLoadBankMask = GX_ResetBankForSubBGExtPltt();
 }
 
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GXS_LoadBGExtPltt(const void *src, u32 offset, u32 size) {
@@ -134,7 +133,6 @@ void GXS_BeginLoadOBJExtPltt(void) {
     gSubObjExtPaletteLoadBankMask = GX_ResetBankForSubOBJExtPltt();
 }
 
-extern u32 GXi_DmaId;
 void MIi_CpuCopy32(const void *srcp, void *destp, u32 size);
 
 void GXS_LoadOBJExtPltt(const void *src, u32 offset, u32 size) {

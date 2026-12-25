@@ -3,8 +3,9 @@
 #include "types.h"
 
 struct PointChain;
-struct ItemCamera;
 struct FieldCamera;
+struct ItemCamera;
+
 void ConstrainChainFromEnd(struct PointChain *rope);
 void SolveChainConstraints(struct PointChain *rope);
 void InitItemCamera();

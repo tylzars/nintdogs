@@ -1,14 +1,10 @@
 #include "code_020652a4.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_02065194.h"
 #include "code_02065508.h"
-#include "code_020653c8.h"
 #include "code_02066588.h"
 #include "code_0207f3ec.h"
 #include "fifo_callback_and_command_translation.h"
-#include "thread_creation_and_scheduling.h"
 
 CardCommandArg gRequestBlock __attribute__((aligned(32)));
 u8 gRomHeaderCopy[352];

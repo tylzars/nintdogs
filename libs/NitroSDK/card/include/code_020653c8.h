@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "thread_creation_and_scheduling.h"
 
 #define BACKUP_DEVICE_LARGE_SECTOR_SIZE 0x10000
@@ -55,7 +54,5 @@ struct CARDiCommon {
     /* 0e0 */ u8 mBackupCachePageBuf[0x100];
     /* 1e0 */ u8 mThreadStack[0x400];
 };
-
-extern CARDiCommon gAccessState;
 
 void UnlockResource(u32 lockId, u32 target);

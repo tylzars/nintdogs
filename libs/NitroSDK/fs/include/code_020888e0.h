@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "overlay_load_start_and_unload.h"
 
 typedef struct OverlayDigest {

@@ -1,21 +1,9 @@
-#include "code_02093754.h"
 #include "code_02098c60.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
-#include "main/code_020208f4.h"
 #include "code_020652a4.h"
-#include "code_0207292c.h"
-#include "code_0207fd18.h"
 #include "code_02088dd0.h"
-#include "code_02093e00.h"
 #include "code_02094890.h"
-#include "code_02097004.h"
 #include "code_020972d4.h"
-#include "code_02094d9c.h"
-#include "code_020985d0.h"
-#include "code_020976e8.h"
 #include "code_020c608c.h"
-#include "sound_archive_open_and_lookup.h"
 
 struct VoiceCodecState gVoiceCheckpoints[VOICE_CHECKPOINT_COUNT];
 

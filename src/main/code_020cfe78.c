@@ -1,23 +1,10 @@
 #include "main/code_020cfe78.h"
 #include "main/code_020d154c.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "code_02065134.h"
 #include "code_0206cbc4.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
-#include "code_0209b160.h"
-#include "code_0209b8b4.h"
-#include "main/code_020a2428.h"
-#include "main/code_020c665c.h"
-#include "main/code_020c6858.h"
 #include "main/code_020cd01c.h"
 #include "main/code_020d0928.h"
-#include "main/code_020d21e4.h"
 #include "tick_counter_and_alarm_init.h"
-#include "code_02080ba4.h"
-#include "code_02080b4c.h"
 
 void StartSaveQueue(void) {
     struct SaveData *save;

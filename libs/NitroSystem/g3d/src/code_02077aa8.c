@@ -1,14 +1,9 @@
 #include "code_02077aa8.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
 #include "code_02073dc4.h"
 #include "code_020741cc.h"
-#include "code_020742bc.h"
 #include "code_0207782c.h"
-#include "model_set_and_texture_getters.h"
 #include "render_object_resources.h"
-#include "render_object_resources_2.h"
+#include "code_0207c208.h"
 
 const s8 gSbcCommandSizes[256] = {
     1,  1,  3,  2,  2,  2,  4,  2,  2,  0,  9,  1,  3,  3,  -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,

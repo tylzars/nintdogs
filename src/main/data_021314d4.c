@@ -1,5 +1,4 @@
 #include "main/data_021314d4.h"
-#include "main/code_020cd9f0.h"
 
 const u16 gSenderKind2UnlockItemId = 4;
 

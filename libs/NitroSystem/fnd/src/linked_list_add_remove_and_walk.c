@@ -1,6 +1,5 @@
 #include "linked_list_add_remove_and_walk.h"
 #include "code_02071e20.h"
-#include "sound_archive_open_and_lookup.h"
 
 // Empties list and sets the offset of the links in its elements.
 void NNS_FndInitList(NNSFndList *list, u16 offset) {

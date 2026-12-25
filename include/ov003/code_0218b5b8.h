@@ -4,5 +4,5 @@
 
 struct DogObject;
 
-BOOL PickDogCondition0State(struct DogObject *dog);
 BOOL PickDogRandomState(struct DogObject *dog);
+BOOL PickDogCondition0State(struct DogObject *dog);

@@ -1,18 +1,11 @@
 #pragma once
 
-#include "types.h"
-#include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
-#include "code_02074848.h"
 #include "code_020681f8.h"
+#include "main/code_020dc7dc.h"
+#include "code_020748c0.h"
 
-struct ItemObject;
-void UpdateBrushItemState(struct ItemObject *item);
-void UpdateBrushItemModel(struct ItemObject *item);
-
-struct ParticleEmitter;
-struct BrushItemWork;
 struct BrushItemWork {
     /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
@@ -25,25 +18,32 @@ struct BrushItemWork {
     /* 1a */ u8 pad_1a[0x2];
 };
 
+extern s32 gBrushScale;
+extern struct ItemObject *gBrushItem;
+extern s32 gBrushShadowScale;
+extern s32 gBrushShadowOffset;
+extern s32 gBrushPlaneOffset;
+extern s32 gBrushAMinHeight;
+extern s32 gBrushBMinHeight;
+
+void UpdateBrushEmitter111(struct ParticleEmitter *emitter);
+void UpdateBrushEmitter112(struct ParticleEmitter *emitter);
+void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind);
+void InitBrushBItem(struct ItemObject *item, s32 *heap);
+void InitBrushAItem(struct ItemObject *item, s32 *heap);
+void RemoveBrushItem(struct ItemObject *item);
+BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos);
+BOOL IsBrushedDogClean(struct ItemObject *item);
+void SetupBrushItemForDog(struct ItemObject *item);
+void EnterBrushItemState(struct ItemObject *item);
+void SetBrushItemRot(struct ItemObject *item);
+void UpdateBrushItemState3(struct ItemObject *item);
+void UpdateBrushItemState(struct ItemObject *item);
+void UpdateBrushItemModel(struct ItemObject *item);
+
 static inline struct BrushItemWork *GetBrushItemWork_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
-
-extern s32 gBrushScale;
-extern struct ItemObject *gBrushItem;
-
-void UpdateBrushItemState3(struct ItemObject *item);
-void SetBrushItemRot(struct ItemObject *item);
-void EnterBrushItemState(struct ItemObject *item);
-void SetupBrushItemForDog(struct ItemObject *item);
-BOOL IsBrushedDogClean(struct ItemObject *item);
-BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos);
-void RemoveBrushItem(struct ItemObject *item);
-void InitBrushAItem(struct ItemObject *item, s32 *heap);
-void InitBrushBItem(struct ItemObject *item, s32 *heap);
-void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind);
-void UpdateBrushEmitter112(struct ParticleEmitter *emitter);
-void UpdateBrushEmitter111(struct ParticleEmitter *emitter);
 
 static inline s32 IsState1130ItemCategory8(s32 itemIndex) {
     struct ItemObject *item;

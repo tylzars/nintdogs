@@ -1,6 +1,4 @@
 #include "code_02058408.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 
 void EnterDogState775(struct DogObject *dog) {

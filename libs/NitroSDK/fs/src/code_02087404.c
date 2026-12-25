@@ -1,4 +1,8 @@
 #include "code_02087404.h"
+#include "code_02065508.h"
+#include "code_02087cd8.h"
+#include "code_02087e70.h"
+#include "code_02087f84.h"
 
 BOOL FS_CloseFile(FSFile *file);
 void MI_CpuFill8(void *dstp, u32 data, u32 size);

@@ -1,18 +1,13 @@
 #pragma once
 
-#include "types.h"
-#include "wireless_library_init_and_messaging.h"
 #include "code_020649cc.h"
-#include "code_020bd3bc.h"
 
-struct WirelessSsid;
 // Link states, named as the debug print names them.
 #define P2P_STATE_HW_OFF 0
 #define P2P_STATE_HW_ON 1
 #define P2P_STATE_PARENT 2
 #define P2P_STATE_CHILD 3
 #define P2P_STATE_BUSY 4
-struct P2pWork;
 
 struct P2pWork {
     /* 00 */ ParentParameter *mParentParam;
@@ -50,9 +45,9 @@ extern char *gP2pStateNames[6];
 extern struct P2pWork *gP2pWork;
 extern struct WirelessSsid gP2pConnectSsid;
 
-u8 PrintP2pStatus(u8 line);
-void ReceiveP2pData(WirelessMessage *message);
-void ReceiveP2pSendReply(s32 result);
-void ReceiveP2pStartMpReply(WirelessMessage *reply);
-void ReceiveP2pConnectReply(WirelessMessage *reply);
 void ReceiveP2pEndScanReply(WirelessMessage *reply);
+void ReceiveP2pConnectReply(WirelessMessage *reply);
+void ReceiveP2pStartMpReply(WirelessMessage *reply);
+void ReceiveP2pSendReply(s32 result);
+void ReceiveP2pData(WirelessMessage *message);
+u8 PrintP2pStatus(u8 line);

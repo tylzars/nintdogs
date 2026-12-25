@@ -1,5 +1,5 @@
 #pragma once
 
-#include "registers.h"
+#include "types.h"
 
 void MIi_DMACallback(u32 arg);

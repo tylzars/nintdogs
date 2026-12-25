@@ -2,21 +2,7 @@
 
 #include "types.h"
 
-void NopMapSceneBeforeTransfer(void);
-void NopMapSceneAfterTransfer(void);
 struct MenuScene;
-void SetupMapSceneEnter(struct MenuScene *frames);
-void UpdateMapSceneEnter(struct MenuScene *frames);
-void SetupMapSceneLeave(struct MenuScene *frames);
-void UpdateMapSceneLeave(struct MenuScene *frames);
-
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct ButtonCellPair;
-struct MapLabel;
-struct SceneHandlers;
 
 struct ButtonCellPair {
     /* 0 */ u16 mFirstCellId;
@@ -39,8 +25,14 @@ extern u16 gMapAllButtonCells[];
 extern struct MapLabel gMapLabels[];
 extern struct SceneHandlers gMapSceneHandlers;
 
-void UpdateMapSceneMain(struct MenuScene *work);
-void ResetMapSceneButtons(void);
-void NopSetupMapSceneMain(void);
-void NopUpdateMapScene(void);
 void InitMapScene(struct MenuScene *work);
+void NopUpdateMapScene(void);
+void NopSetupMapSceneMain(void);
+void ResetMapSceneButtons(void);
+void UpdateMapSceneMain(struct MenuScene *work);
+void NopMapSceneBeforeTransfer(void);
+void NopMapSceneAfterTransfer(void);
+void SetupMapSceneEnter(struct MenuScene *frames);
+void UpdateMapSceneEnter(struct MenuScene *frames);
+void SetupMapSceneLeave(struct MenuScene *frames);
+void UpdateMapSceneLeave(struct MenuScene *frames);

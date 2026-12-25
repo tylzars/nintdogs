@@ -1,19 +1,19 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
-#include "matrix_4x3_basic_2.h"
-#include "main/code_020208f4.h"
 #include "code_02006fd8.h"
 
-struct View3d;
-struct NNSG3dRS;
-struct DogSoundEmitter;
-struct DogSaveData;
 struct DogLoader;
-struct LightNode;
-struct DogViewerModel;
-struct DogViewer;
+
+// Value of the sound slot that lets every slot follow the animation.
+#define DOG_VIEWER_ALL_SOUND_SLOTS 3
+#define DOG_VIEWER_SOUND_SLOT_COUNT 3
+#define DOG_VIEWER_TAIL_ROW_COUNT 3
+#define DOG_VIEWER_LAST_TAIL_ROW 2
+#define DOG_VIEWER_LAST_TAIL_JOINT 2
+#define DOG_VIEWER_LAST_BREED 0x15u
+#define DOG_VIEWER_ANIM_COUNT 0x267u
+#define DOG_VIEWER_LAST_ANIM 0x266
+
 struct DogViewerModel {
     /* 00 */ struct ModelObject mModelObject;
     /* 88 */ s32 mTail1NodeIndex;
@@ -45,29 +45,19 @@ struct DogViewer {
     /* 87c */ struct DogSoundEmitter mSound;
 };
 
-// Value of the sound slot that lets every slot follow the animation.
-#define DOG_VIEWER_ALL_SOUND_SLOTS 3
-#define DOG_VIEWER_SOUND_SLOT_COUNT 3
-#define DOG_VIEWER_TAIL_ROW_COUNT 3
-#define DOG_VIEWER_LAST_TAIL_ROW 2
-#define DOG_VIEWER_LAST_TAIL_JOINT 2
-#define DOG_VIEWER_LAST_BREED 0x15u
-#define DOG_VIEWER_ANIM_COUNT 0x267u
-#define DOG_VIEWER_LAST_ANIM 0x266
 extern const u8 gTail2NodeName[];
 extern const u8 gTail1NodeName[];
 extern const u8 gTail3NodeName[];
 extern const u16 gDogViewerToonTable[];
 extern char gKeepNsbcaPathFormat[];
-extern struct DogViewer *gDogViewer;
 
-s32 RunDogViewer(void);
-void UploadDogViewerTex(void);
-void UpdateDogViewer(void);
-void InitDogViewer(void);
-void *CreateDogViewerView3d(NNSFndHeapHandle heap);
-struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex);
-struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap);
-void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload);
-void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
 void RotateDogViewerTail2(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
+void RotateDogViewerTail3(struct NNSG3dRS *unused, MtxFx43 *jointMtx);
+void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload);
+struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap);
+struct LightNode *CreateDogViewerLight(NNSFndHeapHandle heap, s32 lightIndex);
+void *CreateDogViewerView3d(NNSFndHeapHandle heap);
+void InitDogViewer(void);
+void UpdateDogViewer(void);
+void UploadDogViewerTex(void);
+s32 RunDogViewer(void);

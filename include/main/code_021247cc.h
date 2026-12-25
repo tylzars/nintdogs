@@ -1,11 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "main/code_021232d0.h"
 
 struct ItemObject;
-struct BestRecordsSceneView;
-struct RankCellIds;
 
 struct BestRecordsSceneView {
     /* 00 */ s32 mState;
@@ -22,9 +19,10 @@ struct RankCellIds {
 };
 
 extern const struct RankCellIds gBestRecordsRankCellIds[];
-extern const s32 gWalkItemRadii[3];
+extern const s32 gBestRecordsButtonHiddenX[];
+extern const u8 gBestRecordsCellIds[];
 
-void UpdateBestRecordsCells(void *work);
-void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene);
-void MarkWalkItemReached(struct ItemObject *item);
 void UpdateWalkItemState(struct ItemObject *item);
+void MarkWalkItemReached(struct ItemObject *item);
+void UpdateBestRecordsRankCells(struct BestRecordsSceneView *scene);
+void UpdateBestRecordsCells(void *work);

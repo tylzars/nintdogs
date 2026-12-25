@@ -2,8 +2,7 @@
 #include "code_0207ed20.h"
 #include "code_0207ef2c.h"
 #include "code_0206c874.h"
-
-extern MIiGXDmaParams MIi_GXDmaParams;
+#include "registers.h"
 
 void MIi_DMACallback(u32 arg) {
     u32 b;

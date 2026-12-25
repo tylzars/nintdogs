@@ -1,21 +1,6 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct CellLayout;
-struct CellState;
-struct LabelLayout;
-struct CellLayer;
-struct Unkov001_0215bb70;
-struct TrainingBook;
-
-struct Unkov001_0215bb70 {
-    /* 0 */ u8 pad_00[0x1];
-};
 
 struct TrainingBook {
     /* 0000 */ s16 mCategory;
@@ -55,8 +40,8 @@ struct TrainingBook {
     /* c1e0 */ NNSFndHeapHandle mHeap;
 };
 
-void UpdateConsoleBeforeTransfer(void);
-void FinishConsoleSceneEnter(void);
-void UpdateConsole(void);
-void UpdateConsoleTouchEnabled(void);
 void UpdateConsoleSceneAndSubLayers(void);
+void UpdateConsoleTouchEnabled(void);
+void UpdateConsole(void);
+void FinishConsoleSceneEnter(void);
+void UpdateConsoleBeforeTransfer(void);

@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "thread_creation_and_scheduling.h"
 
 extern u32 gLockOwnerThreadIds[9];

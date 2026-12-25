@@ -1,8 +1,4 @@
 #include "main/code_0204dd00.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"

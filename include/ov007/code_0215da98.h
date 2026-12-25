@@ -1,12 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02085d14.h"
-#include "ov004/code_0215a0a0_ov004.h"
-
-struct CellLayout;
-struct RelayDigitPos;
-struct RelayView;
 
 struct RelayDigitPos {
     /* 0 */ s16 mX;
@@ -35,5 +29,5 @@ struct RelayView {
 extern void *gRelayArchiveName;
 extern struct RelayView *gRelayView;
 
-s32 UpdateRelayView(void);
 void InitRelayView(s32 *heap);
+s32 UpdateRelayView(void);

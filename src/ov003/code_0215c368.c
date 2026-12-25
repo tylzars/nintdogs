@@ -1,13 +1,6 @@
 #include "ov003/code_0215c368.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "main/code_020208f4.h"
 #include "code_02080f80.h"
 #include "code_0208cc84.h"
-#include "code_0208e824.h"
 #include "ov003/code_0215b7e4.h"
 
 static inline void EnterDogState281Common_inline(struct DogObject *dog, s32 pose) {

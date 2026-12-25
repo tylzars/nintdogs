@@ -1,5 +1,4 @@
 #include "code_0207a970.h"
-#include "code_0207a92c.h"
 #include "code_020745a8.h"
 
 void NNSi_G3dGetJointScaleBasic(NNSG3dJntAnmResult *pResult, const s32 *scale, const u8 *cmd, u32 srtflag) {

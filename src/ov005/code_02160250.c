@@ -1,11 +1,7 @@
 #include "ov005/code_02160250.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_02081aec.h"
-#include "itcm/code_01ffab98.h"
 #include "ov005/code_0215ee78.h"
-#include "ov005/code_0215f638.h"
 #include "ov005/code_02160ecc.h"
 #include "code_020852e0.h"
 

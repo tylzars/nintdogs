@@ -3,7 +3,6 @@
 #include "code_02087000.h"
 #include "code_02087034.h"
 #include "code_02087f84.h"
-#include "sound_archive_open_and_lookup.h"
 #include "code_02086f9c.h"
 
 u8 gArchivePathDelimiter[] = ":/";

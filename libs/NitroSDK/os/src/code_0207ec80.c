@@ -1,8 +1,9 @@
-#include "code_0207ec80.h"
+#include "code_0207ed20.h"
+#include "code_0207eea0.h"
+#include "linked_list_add_remove_and_walk.h"
 
 OSIrqMask OS_DisableIrqMask(OSIrqMask intr);
 OSIrqCallbackInfo OSi_IrqCallbackInfo[8];
-extern u32 OSi_IrqThreadQueue;
 extern u16 OSi_IrqCallbackInfoIndex[8];
 
 u16 OSi_IrqCallbackInfoIndex[8] = {8, 9, 0xa, 0xb, 3, 4, 5, 6};

@@ -1,19 +1,14 @@
 #pragma once
 
-#include "types.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "main/code_020dbb00.h"
 
-struct DogObject;
-
-void UpdateDogFocusTouch(struct DogObject *dog);
-void StartDogFocus(struct DogObject *dog);
-void UpdateDogFaceAndLook(struct DogObject *dog);
-void UpdateDogPoseFace(struct DogObject *dog, s32 pose);
-BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 mouthRange, u16 mouthBase);
 void UpdateDogTapCameraReset(struct DogObject *dog, BOOL skipTaps);
+BOOL UpdateDogRubFace(struct DogObject *dog, s32 pose, s32 mouthLeaveRange, s32 mouthRange, u16 mouthBase);
+void UpdateDogPoseFace(struct DogObject *dog, s32 pose);
+void UpdateDogFaceAndLook(struct DogObject *dog);
+void StartDogFocus(struct DogObject *dog);
+void UpdateDogFocusTouch(struct DogObject *dog);
 
 static inline void UpdateDogTouch569(struct DogObject *dog) {
     if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos,

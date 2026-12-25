@@ -1,15 +1,13 @@
 #pragma once
 
-#include "types.h"
 #include "code_02071e20.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 
 struct FieldControl;
 struct NetItemModeWork;
-struct FieldModeWork;
 struct WalkMeetModeWork;
-struct DisplaySettings;
+
+extern u16 gEmptyInsertText[];
+
 u16 *GetNetItemMessageInsert(s32 tag, s32 a1);
 void UpdateNetItemAskFieldState(struct FieldControl *control);
 void UpdateNetItemPickFieldState(struct FieldControl *control);

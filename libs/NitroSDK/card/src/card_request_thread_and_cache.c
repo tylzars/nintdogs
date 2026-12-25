@@ -1,5 +1,5 @@
 #include "card_request_thread_and_cache.h"
-#include "code_020653c8.h"
+#include "code_020652a4.h"
 
 void MI_CpuCopy8(const void *srcp, void *dstp, u32 c);
 

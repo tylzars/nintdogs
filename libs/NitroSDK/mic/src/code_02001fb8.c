@@ -1,9 +1,8 @@
-#include "code_02001fb8.h"
-#include "microphone_result_store_callback.h"
+#include "code_02001ffc.h"
+#include "code_0200216c.h"
 
 u32 MIC_StartAutoSamplingAsync(MICAutoParam *param, void (*callback)(u32, u32), u32 arg);
 void MicWaitBusy(void);
-extern MICWork micWork;
 
 u32 MIC_StartAutoSampling(MICAutoParam *param) {
     u32 b;

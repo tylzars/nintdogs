@@ -1,7 +1,7 @@
 #include "code_0207a0dc.h"
 #include "code_02077618.h"
-#include "code_0207a498.h"
 #include "sound_archive_open_and_lookup.h"
+#include "code_0207a398.h"
 
 void GetTexSRTAnm_(const NNSG3dResTexSRTAnm *pTexAnm, u16 idx, u32 frame, NNSG3dMatAnmResult *pResult);
 

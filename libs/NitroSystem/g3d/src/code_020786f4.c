@@ -1,6 +1,5 @@
 #include "code_020786f4.h"
 #include "sound_archive_open_and_lookup.h"
-#include "linked_list_add_remove_and_walk.h"
 
 void *GetFileEntryByIndex(NNSG3dResFileHeader *a, u32 b) {
     NNSG3dResAnmSet *p = PTR_AT(NNSG3dResAnmSet, a, *PTR_AT(s32, a, a->mHeaderSize));

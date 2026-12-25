@@ -1,7 +1,5 @@
 #pragma once
 
-#include "types.h"
-#include "code_020703a4.h"
 #include "code_02071050.h"
 #include "sound_archive_open_and_lookup.h"
 #include "code_02072b1c.h"
@@ -86,13 +84,13 @@ typedef struct NNSSndSeqArcSeqInfo {
     /* 04 */ NNSSndSeqParam mParam;
 } NNSSndSeqArcSeqInfo;
 
-BOOL StartSeqArc(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndSeqArcSeqInfo *sound,
-                 NNSSndSeqArc *seqArc, u32 seqArcNo, u32 index);
-BOOL StartSeq(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndArcSeqInfo *info, s32 seqNo);
+void FreeChannel(NNSSndStrmPlayer *player);
+void FreeCommandBuffer(LoadCommand *command);
+BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap);
+BOOL NNS_SndArcPlayerStartSeq(NNSSndSeqPlayer **handle, s32 seqNo);
+BOOL NNS_SndArcPlayerStartSeqArc(NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index);
 BOOL NNS_SndArcPlayerStartSeqArcEx(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, s32 seqArcNo,
                                    s32 index);
-BOOL NNS_SndArcPlayerStartSeqArc(NNSSndSeqPlayer **handle, u32 seqArcNo, u32 index);
-BOOL NNS_SndArcPlayerStartSeq(NNSSndSeqPlayer **handle, s32 seqNo);
-BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap);
-void FreeCommandBuffer(LoadCommand *command);
-void FreeChannel(NNSSndStrmPlayer *player);
+BOOL StartSeq(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndArcSeqInfo *info, s32 seqNo);
+BOOL StartSeqArc(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio, NNSSndSeqArcSeqInfo *sound,
+                 NNSSndSeqArc *seqArc, u32 seqArcNo, u32 index);

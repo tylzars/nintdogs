@@ -1,6 +1,10 @@
 #include "model_material_set.h"
 #include "code_0206a9a4.h"
 #include "geometry_clear_fog_and_matrix_stack.h"
+#include "itcm/code_01ffe698.h"
+#include "registers.h"
+#include "code_02074a80.h"
+#include "code_02077a28.h"
 
 void MTX_Copy44To43_(const MtxFx44 *src, MtxFx43 *dst);
 void NNS_G3dGeFlushBuffer(void);

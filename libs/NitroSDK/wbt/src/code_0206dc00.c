@@ -1,4 +1,17 @@
-#include "code_0206dc00.h"
+#include "code_020652a4.h"
+#include "code_0206b374.h"
+#include "code_0206e994.h"
+#include "code_0206ed14.h"
+#include "code_0206ee38.h"
+#include "code_0206ef44.h"
+#include "code_0206f4a8.h"
+#include "code_0206fd48.h"
+#include "code_0206fff8.h"
+#include "code_02070018.h"
+#include "code_02070054.h"
+#include "code_02070178.h"
+#include "code_020701a0.h"
+#include "multiboot_parent_state_machine.h"
 
 void SetSendChunkSize(s32 a);
 s32 StoreReceivedChunk(WBTPacketBitmap *a, s32 b, void *c);

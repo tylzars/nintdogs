@@ -1,12 +1,10 @@
 #include "code_02002cb8.h"
-#include "types.h"
 #include "console_type_detection.h"
-#include "thread_creation_and_scheduling.h"
-#include "code_0200296c.h"
-#include "code_02002a28.h"
-#include "wireless_library_init_and_messaging.h"
 #include "fifo_callback_and_command_translation.h"
-#include "code_020021f8.h"
+#include "code_0206d090.h"
+#include "reentrant_thread_mutex.h"
+#include "arm_fifo_messaging.h"
+#include "power_reply_callback_and_init.h"
 
 void PMi_CommonCallback(u32 tag, u32 data, u32 err);
 PMData16 PMi_RegisterBuffer[4];

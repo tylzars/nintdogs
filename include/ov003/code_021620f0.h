@@ -1,8 +1,7 @@
 #pragma once
 
-#include "types.h"
-
 struct DogObject;
+
 void EnterDogState941(struct DogObject *dog);
 void EnterDogState942(struct DogObject *dog);
 void EnterDogState943(struct DogObject *dog);

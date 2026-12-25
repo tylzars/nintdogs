@@ -2,11 +2,7 @@
 
 #include "types.h"
 
-struct Font;
-struct CharWidths;
-struct TextAnchor;
 struct TextCanvas;
-struct CodeRange;
 
 struct Font {
     /* 00 */ void *mGlyphData;
@@ -47,12 +43,12 @@ struct CodeRange {
     /* 2 */ u16 mLast;
 };
 
-BOOL SetFallbackChar(struct Font *font, s32 code);
-s32 GetCharLeftOffset(struct Font *font, s32 code);
-s32 ComputeTextBlockHeight(struct Font *font, u16 *str, s32 lineSpacing);
-s32 ComputeTextBlockWidth(struct Font *font, u16 *str, s32 spacing);
-u16 *ComputeTextLineWidth(struct Font *font, u16 *str, s32 *outWidth, s32 spacing);
-s32 GetCharWidth(struct Font *font, s32 code);
+s32 GetLineAlignOffset();
 void DrawAlignedText(struct Font *font, struct TextCanvas *canvas, struct TextAnchor anchorX, struct TextAnchor anchorY,
                      s32 charSpacing, s32 lineSpacing, u16 *text, s32 color);
-s32 GetLineAlignOffset();
+s32 GetCharWidth(struct Font *font, s32 code);
+u16 *ComputeTextLineWidth(struct Font *font, u16 *str, s32 *outWidth, s32 spacing);
+s32 ComputeTextBlockWidth(struct Font *font, u16 *str, s32 spacing);
+s32 ComputeTextBlockHeight(struct Font *font, u16 *str, s32 lineSpacing);
+s32 GetCharLeftOffset(struct Font *font, s32 code);
+BOOL SetFallbackChar(struct Font *font, s32 code);

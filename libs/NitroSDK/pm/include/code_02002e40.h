@@ -1,17 +1,13 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "code_020861e0.h"
 #include "main/code_020f4f70.h"
-#include "graphic_resource_unpack.h"
-#include "code_0207d6f4.h"
 #include "thread_creation_and_scheduling.h"
+#include "code_02085d14.h"
+#include "screen_data_unpack.h"
+#include "main/code_020cbf5c.h"
 
-struct HeapCall;
-struct StartupMemory;
 struct ExceptionContext;
-struct KeyState;
 
 struct HeapCall {
     /* 00 */ s32 mName;
@@ -53,31 +49,6 @@ struct KeyState {
     /* 24 */ s32 mReplaying;
 };
 
-s32 DC_StoreAll(void);
-extern u8 gArm9TextStart[];
-extern const u16 gExceptionScreenKeys[];
-extern struct HeapCall *gCurrentHeapCall;
-extern struct StartupMemory gStartupMemory;
-extern struct KeyState gKeyState;
-
-void *GetArena4Heap(struct HeapCall *call);
-void *GetHeap(struct HeapCall *call);
-struct HeapCall *GetCurrentHeapCall(void);
-s32 RunHeapCall(void *callPtr, void *argument);
-void SetHeapCallFunc(struct HeapCall *call, s32 (*func)());
-void InitOverlayHeapCall(struct HeapCall *call, s32 (*func)(), s32 overlayId);
-void InitHeapCall(struct HeapCall *call, s32 (*func)());
-NNSFndHeapHandle GetArena4RootHeap(void);
-NNSFndHeapHandle GetArenaHeap(void);
-void RunRootHeapCall(void (*func)());
-void InitStartup(void);
-void GetArenaLoHiNop(void);
-void RunExceptionScreen(struct ExceptionContext *context);
-void InitStartupLibraries(void);
-
-struct Bg23Cnt;
-struct Bg23CntFields;
-
 struct Bg23CntFields {
     /* 0 */ u16 mBgCntLow2;
     /* 2 */ u16 mBgCntMosaic;
@@ -91,59 +62,6 @@ struct Bg23Cnt {
     /* 0 */ s32 mMode;
     /* 4 */ struct Bg23CntFields mFields;
 };
-
-s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
-
-#include "frame_heap_create_allocate_and_free.h"
-#include "code_020703a4.h"
-#include "code_02085d14.h"
-#include "screen_data_unpack.h"
-#include "sound_archive_open_and_lookup.h"
-
-struct RectTable;
-struct MessageFile;
-struct CellLayout;
-struct FlowNode;
-struct HeapGroupSize;
-struct FrameCallbacks;
-struct Bg01Cnt;
-struct BrightnessFade;
-struct OamEntry;
-struct OamBuffer;
-struct HeapAllocator;
-struct LabelLayout;
-struct ShopParams;
-struct ScriptWindow;
-struct BgImage;
-struct DateHour;
-struct DateTime;
-struct TextBox;
-struct BgTextBoxData;
-struct ObjTextBoxData;
-struct ObjRecordArray;
-struct KeepState;
-struct Unk020f8ca0;
-struct DsPointText;
-struct DcEndPanel;
-struct CellState;
-struct Clock3d;
-struct Unk020fd6e4;
-struct Unk020fdfd4;
-struct ArchiveSlot;
-struct ItemEntry;
-struct CircleWipe;
-struct ClockState;
-struct TouchButton;
-struct CellSlide;
-struct FileManager;
-struct PanelHandlers;
-struct Unk02073888B;
-struct SceneHandlers;
-struct NNSG2dCharacterData;
-struct CircleWipeState;
-struct TextBoxPool;
-struct PanelState;
-struct Console;
 
 struct HeapGroupSize {
     /* 0 */ u16 mGroupId;
@@ -168,10 +86,6 @@ struct Bg01Cnt {
     /* a */ u16 mBgCntVal2;
     /* c */ u16 mBgCntVal13;
 };
-
-struct G3xParams;
-
-struct DisplaySettingsDesc;
 
 struct DisplaySettingsDesc {
     /* 00 */ u16 mWaitIrqCount;
@@ -764,25 +678,12 @@ struct Console {
     /* 11168 */ u16 *mDsTrickText;
 };
 
-s32 _ll_udiv();
-extern NNSFndHeapHandle gFieldHeapCopy;
-extern struct DisplaySettings *gDisplaySettings;
-extern struct BrightnessFade gSubBrightnessFade;
-extern struct BrightnessFade gMainBrightnessFade;
-extern struct CircleWipeState gSubCircleWipe;
-
 struct G3xParams {
     /* 0 */ u16 mClearColor;
     /* 2 */ u8 mSortMode;
     /* 3 */ u8 mBufferMode;
     /* 4 */ u8 pad_04[0x4];
 };
-
-struct Unk0200658cZ;
-struct KeyStream;
-struct DebugMonitorGroup;
-struct TouchState;
-struct DebugMonitor;
 
 struct TouchState {
     /* 0 */ u8 mX;
@@ -853,17 +754,28 @@ struct DebugMonitor {
     /* 38 */ s32 mUnk_38;
 };
 
-extern BOOL gDebugTextEnabled;
-extern u8 gDebugTextBuffer[];
-extern u16 gDebugTextScreen[];
-extern NNSG2dPaletteData *gDebugFontPalette;
-extern struct NNSG2dCharacterData *gDebugFontChars;
-extern struct KeyStream gKeyStream;
-extern struct TouchState gTouchState;
-extern struct DebugMonitor *gDebugMonitor;
+extern u8 gArm9TextStart[];
+extern const u16 gExceptionScreenKeys[];
+extern struct HeapCall *gCurrentHeapCall;
+extern struct StartupMemory gStartupMemory;
 
-#include "main/code_020cba04.h"
-
+void RunExceptionScreen(struct ExceptionContext *context);
+void InitStartupLibraries(void);
+void GetArenaLoHiNop(void);
+void InitStartup(void);
+void RunRootHeapCall(void (*func)());
+NNSFndHeapHandle GetArenaHeap(void);
+NNSFndHeapHandle GetArena4RootHeap(void);
+void InitHeapCall(struct HeapCall *call, s32 (*func)());
+void InitOverlayHeapCall(struct HeapCall *call, s32 (*func)(), s32 overlayId);
+void SetHeapCallFunc(struct HeapCall *call, s32 (*func)());
+s32 RunHeapCall(void *callPtr, void *argument);
+struct HeapCall *GetCurrentHeapCall(void);
+void *GetHeap(struct HeapCall *call);
+void *GetArena4Heap(struct HeapCall *call);
+s32 DC_StoreAll(void);
+s32 MIi_CpuClearFast(s32 a0, void *a1, s32 a2);
+s32 _ll_udiv();
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 static inline void ResetOamBuffer_inline(struct OamBuffer *buffer) {
@@ -892,16 +804,4 @@ static inline void ResetScriptWindowText_inline(struct ScriptWindow *window) {
     for (j = 0; j < 2; j++) {
         window->mTexts[j] = 0;
     }
-}
-
-static inline struct ScriptScene *GetScriptSceneWork(struct Console *console) {
-    return (struct ScriptScene *) console->mSceneWork;
-}
-
-static inline struct HotelSelectScene *GetHotelSelectSceneWork(struct Console *console) {
-    return (struct HotelSelectScene *) console->mSceneWork;
-}
-
-static inline struct HomeScene *GetHomeSceneWork(struct Console *console) {
-    return (struct HomeScene *) console->mSceneWork;
 }

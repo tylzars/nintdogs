@@ -1,15 +1,8 @@
-#include "code_02079730.h"
 #include "animation_object_calc.h"
 #include "texture_pattern_anim_lookup.h"
-#include "linked_list_add_remove_and_walk.h"
-#include "code_0207a498.h"
-#include "code_020742bc.h"
 #include "code_02075030.h"
 #include "code_0207874c.h"
-#include "code_020788ec.h"
 #include "code_02079c6c.h"
-#include "code_02073dc4.h"
-#include "vector_by_matrix_multiply.h"
 
 void getMdlRot_(NNSG3dJntAnmResult *out) {
     NNSG3dRS *v0;

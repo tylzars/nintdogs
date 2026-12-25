@@ -1,6 +1,8 @@
 #include "code_020802f8.h"
 #include "console_type_detection.h"
 #include "code_0207ed20.h"
+#include "code_0207eea0.h"
+#include "linked_list_add_remove_and_walk.h"
 
 s32 OSi_MainExArenaEnabled;
 

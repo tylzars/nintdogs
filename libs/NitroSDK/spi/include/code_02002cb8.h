@@ -1,8 +1,20 @@
 #pragma once
 
+#include "code_0200296c.h"
+#include "code_02002a28.h"
+#include "code_020701bc.h"
+
 #define MICROPHONE_BUFFER_ALIGNMENT_MASK 0x1f
 #define MICROPHONE_MIN_SAMPLING_RATE 0x400
 #define POWER_SWITCH_OFF 0
 #define POWER_SWITCH_ON 1
+
+extern PMSleepCallbackInfo *PMi_PreSleepCallbackList;
+extern PMSleepCallbackInfo *PMi_PostSleepCallbackList;
+extern u32 PMi_LCDCount;
+extern PMiWork PMi_Work;
+extern volatile s32 PMi_SleepEndFlag;
+extern volatile s32 PMi_SyncFlag;
+extern PMData16 PMi_RegisterBuffer[4];
 
 void InitPower(void);

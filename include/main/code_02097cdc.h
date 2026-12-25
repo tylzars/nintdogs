@@ -1,11 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02088dd0.h"
-
-struct VoiceSplitBuffer;
-
-struct VoiceClip;
 
 struct VoiceSplitBuffer {
     /* 000 */ s32 mBlockPeaks[0xc8];

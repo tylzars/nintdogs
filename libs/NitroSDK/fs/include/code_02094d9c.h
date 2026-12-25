@@ -1,14 +1,63 @@
 #pragma once
 
-#include "types.h"
-#include "code_02093e00.h"
-#include "code_0207d4dc.h"
-#include "code_02001fb8.h"
+#include "code_02094890.h"
 
-struct MicBlowResult;
 struct MicRecognizer;
-struct VoiceResult;
 struct VoicePattern;
+
+extern s32 gLowSumNumerators[];
+extern u32 gLowSumDenominators[];
+extern u32 gBin1Divisors[];
+extern u32 gBin2Divisors[];
+extern s16 gRecordPeak;
+extern s16 *gRecordPos;
+extern s32 gStrictDetectTimer;
+extern s16 *gVoiceEndPos;
+extern s32 gVoiceSampling;
+extern s32 gUseMaxMicGain;
+extern s32 gRecordedSampleCount;
+extern s16 *gRecordSamples;
+extern struct VoiceDictionary *gVoiceDictionaries[];
+extern struct VoiceDictionary *gVoiceDictionaryRefs[];
+extern struct VoiceBandStats gVoiceBandStats;
+
+extern s32 gVoiceResultMask;
+extern s32 gActiveVoiceMask;
+extern s32 gVoiceEntryMasks[];
+extern struct VoiceResult gReadyVoiceResults[];
+
+extern s32 gVoiceSkipTimer;
+extern s16 *gLateSoundPos;
+extern s32 data_02154620;
+extern u32 gCaptureNoiseLevel;
+extern u32 gVoiceNoiseLevel;
+extern s32 gVoiceSoundLevel;
+extern s32 gQuietChunkCount;
+extern s32 gQuietLevelSum;
+extern s16 gCapturePeakFloor;
+extern s16 gCapturePeak;
+extern struct VoiceResult gVoiceResults[];
+
+extern s32 gVoiceStatus;
+extern s8 gCaptureChunkCount;
+extern u8 gVoiceState;
+extern s8 gShortSoundTimer;
+extern s16 data_02154600;
+extern struct WaveData *gRecordWave;
+extern struct NNSSndSeqPlayer *gPlaybackHandle;
+extern s32 gPendingVoiceMask;
+extern u32 gNoiseChunkCount;
+
+extern u32 gLessonVoiceMask;
+extern s16 gCaptureStartPeak;
+extern s32 data_02154628;
+extern s16 *gMicBuffer;
+extern s32 data_02154630;
+extern s32 gResumeSampling;
+extern s32 gVoicePaused;
+
+extern s32 gShortBitReversal[32];
+
 s32 IsLoudSoundSustained(struct MicBlowResult *sound);
 s32 IsShortLoudSoundEnded(struct MicBlowResult *sound);
 void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused);

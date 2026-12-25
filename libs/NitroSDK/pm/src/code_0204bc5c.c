@@ -1,16 +1,9 @@
 #include "code_0204bc5c.h"
-#include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_0204c904.h"
 #include "code_02053508.h"
 #include "code_020681f8.h"
-#include "itcm/code_01ffab98.h"
 #include "main/code_0204dd00.h"
-#include "code_020142a4.h"
 
 void UpdateDogState620(struct DogObject *dog) {
     UpdateDogChase(dog, 0);

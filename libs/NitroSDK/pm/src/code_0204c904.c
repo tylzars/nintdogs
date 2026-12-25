@@ -1,11 +1,7 @@
 #include "code_0204c904.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "code_0204e4c4.h"
 #include "code_02056404.h"
-#include "itcm/code_01ffab98.h"
 #include "main/code_020554bc.h"
 
 void SetDogRandomGesture(struct DogObject *dog) {

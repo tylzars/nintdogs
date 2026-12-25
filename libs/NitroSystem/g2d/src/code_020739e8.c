@@ -1,6 +1,4 @@
 #include "code_020739e8.h"
-#include "graphic_resource_unpack.h"
-#include "screen_data_unpack.h"
 
 BOOL GetUnpackedPaletteData(NNSG2dBinaryFileHeader *file, NNSG2dPaletteData **data) {
     NNSG2dBinaryBlockHeader *block;

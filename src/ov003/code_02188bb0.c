@@ -1,20 +1,12 @@
 #include "ov003/code_02188bb0.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_020142a4.h"
-#include "main/code_020208f4.h"
 #include "itcm/code_01ff8058.h"
-#include "main/code_020dbb00.h"
 #include "ov003/code_02189794.h"
 #include "ov003/code_0218a244.h"
 #include "ov003/code_0218c400.h"
-#include "ov003/code_0218c7d0.h"
 #include "registers.h"
-#include "main/data_0213aa1c.h"
-#include "code_02074848.h"
-#include "code_02099660.h"
-#include "code_02099c68.h"
 #include "code_020a54c0.h"
+#include "main/code_020dc7dc.h"
+#include "code_020748c0.h"
 
 struct DogUntouchedPoseFrameCounts gDogUntouchedPoseFrameCounts = {{0x12c, 0xf0, 0x1e0, 0x168, 0x1a4}};
 struct DogTouchedPoseFrameCounts gDogTouchedPoseFrameCounts = {{0x1518, 0x1518, 0x1c20, 0x1770, 0x19c8}};

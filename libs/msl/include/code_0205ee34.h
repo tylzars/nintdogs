@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+struct DecimalDigits;
+
 typedef struct FmtSpec {
     /* 00 */ u8 mJustify;
     /* 01 */ u8 mSign;
@@ -13,16 +15,9 @@ typedef struct FmtSpec {
     /* 0c */ s32 mPrec;
 } FmtSpec;
 
-s32 FormatWithPutFunc(void *(*putFunc)(void *, const char *, u32), void *putArg, const char *format, u8 *argList);
-
-#include "code_020622f4.h"
-
-void FormatRoundDigitChars(struct DecimalDigits *record, s32 keepCount);
-
-#include "code_02061db0.h"
-
 extern const u16 gCharClassFlags[];
 
-char *FormatDouble(double value, char *end, FmtSpec spec);
-
 char *FormatDoubleHex(double value, char *end, FmtSpec spec);
+void FormatRoundDigitChars(struct DecimalDigits *record, s32 keepCount);
+char *FormatDouble(double value, char *end, FmtSpec spec);
+s32 FormatWithPutFunc(void *(*putFunc)(void *, const char *, u32), void *putArg, const char *format, u8 *argList);

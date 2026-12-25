@@ -1,5 +1,8 @@
-#include "code_02072b1c.h"
-#include "sound_archive_open_and_lookup.h"
+#include "code_020c6494.h"
+#include "wireless_library_init_and_messaging.h"
+#include "code_0207292c.h"
+#include "sound_archive_data_loading.h"
+#include "sound_heap_allocation_and_levels.h"
 
 NNSSndArcGroupInfo *ArcGetGroupInfo(s32 groupNo);
 void *ArcGetFileAddress(u32 fileId);

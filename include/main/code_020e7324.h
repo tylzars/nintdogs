@@ -1,9 +1,8 @@
 #pragma once
 
-#include "types.h"
+#include "main/code_020e67e4.h"
 
 struct DogShowModeWork;
-struct SaveScreen;
 
 #define SAVE_SCREEN_WAIT 0
 #define SAVE_SCREEN_LOAD_ERROR 1
@@ -11,6 +10,7 @@ struct SaveScreen;
 #define SAVE_SCREEN_SAVED 3
 #define SAVE_SCREEN_ASK_POWER_OFF 4
 #define SAVE_SCREEN_DONE 5
+
 struct SaveScreen {
     /* 0 */ s16 mState;
     /* 2 */ s16 mStateFrames;
@@ -25,10 +25,10 @@ extern const s16 gDogShowHoldTricksClass2[];
 extern const s16 gDogShowHoldTricksClass3Up[];
 extern const s16 gDogShowListTricksClass2[];
 extern const s16 gDogShowListTricksClass3Up[];
-extern struct SaveScreen *gSaveScreen;
+extern const struct RoundInfo gDogShowRounds[];
 
-void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames);
-void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, u16 *text);
-void StartDogShowRound(struct DogShowModeWork *work);
-void PickDogShowHoldTrick(struct DogShowModeWork *work, s32 holdRound, s32 dogClass);
 void PickDogShowTrickList(struct DogShowModeWork *work, s32 count, s32 dogClass);
+void PickDogShowHoldTrick(struct DogShowModeWork *work, s32 holdRound, s32 dogClass);
+void StartDogShowRound(struct DogShowModeWork *work);
+void AddDogShowTrick(struct DogShowModeWork *work, s32 roundType, s32 action, s32 sub, u16 *text);
+void ScoreDogShowListRound(struct DogShowModeWork *work, s32 frames);

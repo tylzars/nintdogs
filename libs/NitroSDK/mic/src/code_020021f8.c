@@ -1,8 +1,7 @@
 #include "code_020021f8.h"
 #include "code_0200231c.h"
-#include "code_020701bc.h"
-#include "code_020702d4.h"
 #include "power_management_commands.h"
+#include "code_02002cb8.h"
 
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info) {
     PMi_PrependList(&PMi_PreSleepCallbackList, info);

@@ -13,10 +13,11 @@
 #define FORMAT_WIDE_SPEC_INVALID 0xffff
 #define FORMAT_WIDE_FLOAT_DEFAULT_PRECISION 6
 #define FORMAT_WIDE_POINTER_DIGITS 8
-typedef u8 *va_list;
 #define va_start(ap, parm) ((ap) = (va_list) (((unsigned) &(parm) & ~3) + 4))
 #define va_arg(ap, type) (*(type *) (((ap) += sizeof(type)) - sizeof(type)))
 #define offsetof(type, member) ((size_t) & ((type *) 0)->member)
+
+typedef u8 *va_list;
 
 typedef struct MICWork {
     /* 00 */ vu32 mLock;

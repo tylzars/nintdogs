@@ -1,6 +1,8 @@
 #include "code_0207d4dc.h"
-#include "code_0207dbdc.h"
 #include "common_heap_header_and_child_lists.h"
+#include "code_02002e40.h"
+#include "code_0207d42c.h"
+#include "code_0207d6f4.h"
 
 void *AllocFromHead(NNSiFndHeapHead *heap, u32 size, int alignment);
 void *AllocFromTail(NNSiFndHeapHead *heap, u32 size, int alignment);

@@ -1,20 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "code_02071e20.h"
 #include "main/code_020c9720.h"
-#include "main/code_020208f4.h"
 #include "code_0207353c.h"
-#include "model_set_and_texture_getters.h"
-#include "frame_heap_create_allocate_and_free.h"
-
-struct DogObject;
-struct DogAcceArcFile;
-struct ItemObject;
-struct DogAcceSlot;
-struct DogAcceRequest;
-struct DogAcceModel;
-struct DogAcceManager;
 
 struct DogAcceSlot {
     /* 0 */ s32 mObjectSize;
@@ -53,15 +40,7 @@ struct DogAcceManager {
     /* 1b4 */ s32 mIsVramAllocated;
 };
 
-extern const u32 gDogAcceHeapTags[];
-extern const s32 gBreedDogAcceVariants[];
-extern char *gDogAcceArcNames[];
-extern u8 gDogAcceNkbsdPathFormat[];
-extern u8 gDogAcceNsbmdPathFormat[];
-extern u8 gDogAcceNarcPathFormat[];
-extern struct DogAcceManager *gDogAcce;
-
-void EnterBallState(struct ItemObject *itemArg);
-void RemoveBallItem(struct ItemObject *item);
-void InitBallDItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void InitBallDItem(struct ItemObject *item, NNSFndHeapHandle heap);
+void RemoveBallItem(struct ItemObject *item);
+void EnterBallState(struct ItemObject *itemArg);

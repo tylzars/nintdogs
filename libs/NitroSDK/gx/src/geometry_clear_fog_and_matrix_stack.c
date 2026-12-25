@@ -1,4 +1,6 @@
 #include "geometry_clear_fog_and_matrix_stack.h"
+#include "registers.h"
+#include "code_020676f4.h"
 
 void MI_Copy64B(const void *pSrc, void *pDest);
 void MI_Copy36B(const void *pSrc, void *pDest);

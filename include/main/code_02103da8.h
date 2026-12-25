@@ -1,15 +1,6 @@
 #pragma once
 
-#include "types.h"
 #include "code_02002e40.h"
-#include "code_02005e68.h"
-#include "code_020033f8.h"
-
-struct CellLayer;
-struct WallpaperScene;
-struct CompeSelectScene;
-struct CellSlide;
-struct SceneHandlers;
 
 struct WallpaperScene {
     /* 0 */ s32 mUnk_00;
@@ -31,24 +22,20 @@ struct CompeSelectScene {
 };
 
 extern struct SceneHandlers gWallpaperSceneHandlers;
-extern u16 gCompeSelectButton2Cells[];
-extern u16 gCompeSelectButton1Cells[];
-extern u16 gCompeSelectButton0Cells[];
-extern struct SceneHandlers gCompeSelectSceneHandlers;
 
-void SetupSubBg12Chars16Kb(struct BgImage *image);
-void QueueSubBg2Transfer(struct BgImage *image);
-void InitSubScreenBg2And3();
-void InitSubScreenBg2();
-void QueueSubObjTransfer(struct CellLayer *layer);
-void QueueSubKeepObjTransfer(struct CellLayer *layer);
-void UpdateWallpaperSceneLeave(struct WallpaperScene *scene);
-void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames);
-void UpdateWallpaperSceneEnter(void);
-void SetupWallpaperSceneEnter(void);
-void NopWallpaperSceneAfterTransfer(void);
-void NopWallpaperSceneBeforeTransfer(void);
-void NopUpdateWallpaperSceneMain(void);
-void NopSetupWallpaperSceneMain(void);
-void NopUpdateWallpaperScene(void);
 void InitWallpaperScene(struct WallpaperScene *stateFrames);
+void NopUpdateWallpaperScene(void);
+void NopSetupWallpaperSceneMain(void);
+void NopUpdateWallpaperSceneMain(void);
+void NopWallpaperSceneBeforeTransfer(void);
+void NopWallpaperSceneAfterTransfer(void);
+void SetupWallpaperSceneEnter(void);
+void UpdateWallpaperSceneEnter(void);
+void SetupWallpaperSceneLeave(struct WallpaperScene *stateFrames);
+void UpdateWallpaperSceneLeave(struct WallpaperScene *scene);
+void QueueSubKeepObjTransfer(struct CellLayer *layer);
+void QueueSubObjTransfer(struct CellLayer *layer);
+void InitSubScreenBg2();
+void InitSubScreenBg2And3();
+void QueueSubBg2Transfer(struct BgImage *image);
+void SetupSubBg12Chars16Kb(struct BgImage *image);

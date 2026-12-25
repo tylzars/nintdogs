@@ -1,5 +1,4 @@
 #include "frame_palette_vram_alloc.h"
-#include "texture_vram_key_and_range_save.h"
 
 NNSGfdFrmPlttVramManager s_managerState_;
 

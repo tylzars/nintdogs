@@ -1,5 +1,7 @@
 #include "arm_fifo_messaging.h"
 #include "console_type_detection.h"
+#include "registers.h"
+#include "code_02065194.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

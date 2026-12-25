@@ -1,15 +1,11 @@
 #pragma once
 
-#include "types.h"
-#include "code_0209ea14.h"
+#include "code_02002e40.h"
+
 // KeyboardScene.mResult
 #define KEYBOARD_RESULT_ACTIVE 1
 #define KEYBOARD_RESULT_CANCELLED 2
 #define KEYBOARD_RESULT_CONFIRMED 3
-
-struct KeyFlash;
-struct KeyboardScene;
-struct KeyboardSettings;
 
 struct KeyFlash {
     /* 0 */ s16 mKeyIndex;
@@ -53,9 +49,9 @@ struct KeyboardScene {
     /* 1c5c */ struct KeyboardSettings mSettings;
 };
 
-void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 unused2);
-void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);
 void PressEuroOrMarkKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);
+void PressUsKeyboardKey(struct KeyboardScene *keyboard, s32 touchX, s32 touchY);
+void UpdateKeyboardSceneMain(struct KeyboardScene *keyboard, s32 unused1, s32 unused2);
 
 static inline void StartKeyboardKeyFlash(struct KeyboardScene *keyboard) {
     s32 key;

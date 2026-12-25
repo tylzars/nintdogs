@@ -1,11 +1,12 @@
 #pragma once
 
 #include "types.h"
-#include "model_set_and_texture_getters.h"
-#include "sound_archive_open_and_lookup.h"
 
 struct ModelLoader;
 struct DogObject;
+
+extern char *gItemArcMountNames[];
+
 void AllocModelLoaderVram(struct ModelLoader *loader);
 void AddModelLoaderToView(struct ModelLoader *loader, struct DogObject *view);
 void UpdateModelLoader(struct ModelLoader *loader);

@@ -1,38 +1,14 @@
 #include "code_02094d9c.h"
-#include "code_02094890.h"
-#include "code_02097004.h"
 #include "code_020972d4.h"
-#include "code_02001ef4.h"
-#include "code_02001f04.h"
-#include "code_02001fb8.h"
-#include "code_0200216c.h"
-#include "code_0200273c.h"
-#include "code_02002754.h"
-#include "code_02002cb8.h"
-#include "wireless_library_init_and_messaging.h"
 #include "code_0206cbc4.h"
-#include "code_02093e00.h"
-#include "code_020976e8.h"
 #include "code_02088dd0.h"
-#include "code_02070efc.h"
 #include "code_0207d4dc.h"
 #include "code_02099660.h"
-#include "code_02099c68.h"
-#include "code_020703a4.h"
-#include "code_02098c60.h"
-#include "code_02070e7c.h"
 #include "code_02073090.h"
-#include "code_0200615c.h"
-#include "code_02006fd8.h"
-#include "code_0200658c.h"
 #include "fixed_divide_and_square_root.h"
-#include "main/code_020208f4.h"
-#include "code_020652a4.h"
-#include "code_0209295c.h"
-#include "code_02093754.h"
-#include "code_0207d6f4.h"
 #include "sin_cos_table.h"
 #include "code_0208e824.h"
+#include "main/code_020c665c.h"
 
 #pragma define_section DTCM ".dtcm" abs32 RWX
 #pragma section DTCM begin
@@ -860,8 +836,6 @@ u32 gBin1Divisors[2] = {3, 2};
 u32 gBin2Divisors[2] = {6, 5};
 
 s16 gCapturePeakFloor;
-extern struct VoiceEntry *gVoiceInput;
-extern NNSFndHeapHandle gVoiceHeap;
 s16 *gRecordSamples;
 s32 gVoicePaused;
 s32 gRecordedSampleCount;

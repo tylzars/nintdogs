@@ -1,6 +1,4 @@
-#include "texture_vram_key_and_range_save.h"
-
-extern NNSGfdFrmPlttVramManager s_managerState_;
+#include "frame_palette_vram_alloc.h"
 
 void NNS_GfdGetFrmPlttVramState(u32 *a) {
     a[0] = s_managerState_.mLoAddr;

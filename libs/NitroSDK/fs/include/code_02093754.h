@@ -1,9 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "code_0209295c.h"
 
-struct VoicePattern;
+struct VoiceEntry;
 
 struct VoicePattern {
     /* 00 */ u16 mSampleCount;
@@ -13,7 +12,7 @@ struct VoicePattern {
     /* c4 */ struct VoiceBandFrame mBandLevels[30];
 };
 
-void ComputeVoiceBandLevelsWrapper();
-s32 CompareVoiceEnvelopes(struct VoicePattern *input, struct VoicePattern *entry, s32 *bestShift);
-s32 ScoreVoiceEnvelope(struct VoiceEntry *input, struct VoiceEntry *entry);
 BOOL ComputeVoiceEnvelope(struct VoicePattern *pattern, s16 *samples, s32 sampleCount);
+s32 ScoreVoiceEnvelope(struct VoiceEntry *input, struct VoiceEntry *entry);
+s32 CompareVoiceEnvelopes(struct VoicePattern *input, struct VoicePattern *entry, s32 *bestShift);
+void ComputeVoiceBandLevelsWrapper();

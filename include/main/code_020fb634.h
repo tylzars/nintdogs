@@ -1,10 +1,7 @@
 #pragma once
 
-#include "types.h"
-#include "main/code_020ec1ec.h"
-#include "code_0209b160.h"
-
 struct DcPointPanel;
+
 extern struct PanelHandlers gDcPointPanelHandlers;
 
 void UpdateDcPointDisplay(struct DcPointPanel *dcPoint);

@@ -1,13 +1,8 @@
 #pragma once
 
-#include "types.h"
 #include "code_020aa218.h"
 
-struct ItemObject;
 struct RestRotation;
-struct TdogNodeName;
-struct ItemHeldParams;
-struct TdogHeldParams;
 
 struct TdogNodeName {
     /* 00 */ s32 mFirstWord;
@@ -31,16 +26,16 @@ extern u8 gTdogNeckNodeName[];
 extern u8 gTdogRootNodeName[];
 extern u8 *gTdogNodeNames[];
 
-void UpdateTdogState(struct ItemObject *item);
-void CollideTdog(struct ItemObject *item);
-void UpdateFreeTdog(struct ItemObject *item);
-void UpdateDraggedTdog(struct ItemObject *item);
-void HoldTdogBeforeCamera(struct ItemObject *item);
-void TurnTdogAxes(struct ItemObject *item);
-void CatchTdogOnDogTouch(struct ItemObject *item, s32 dogIndex);
-void BounceTdogOffWall(struct ItemObject *item, Vec3 *push);
-void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
-void BounceTdogOffDog(struct ItemObject *item, Vec3 *push);
-void EnterTdogState(struct ItemObject *object);
-void RemoveTdog(struct ItemObject *item);
 void InitTdogItem(struct ItemObject *item, s32 *heap);
+void RemoveTdog(struct ItemObject *item);
+void EnterTdogState(struct ItemObject *object);
+void BounceTdogOffDog(struct ItemObject *item, Vec3 *push);
+void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation);
+void BounceTdogOffWall(struct ItemObject *item, Vec3 *push);
+void CatchTdogOnDogTouch(struct ItemObject *item, s32 dogIndex);
+void TurnTdogAxes(struct ItemObject *item);
+void HoldTdogBeforeCamera(struct ItemObject *item);
+void UpdateDraggedTdog(struct ItemObject *item);
+void UpdateFreeTdog(struct ItemObject *item);
+void CollideTdog(struct ItemObject *item);
+void UpdateTdogState(struct ItemObject *item);

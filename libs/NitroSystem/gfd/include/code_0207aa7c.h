@@ -2,7 +2,6 @@
 
 #include "code_020742bc.h"
 #include "matrix_concat_and_fixed_division.h"
-#include "types.h"
 
 struct TexMtxCommand {
     /* 00 */ u32 mCommand;
@@ -13,5 +12,5 @@ struct TexMtxCommand {
 
 extern void (*calcTexMtx_[])();
 
-void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult);
 void texmtxCalc_flagTRS_(MtxFx44 *matrix);
+void NNSi_G3dSendTexSRTMaya(NNSG3dMatAnmResult *matAnmResult);

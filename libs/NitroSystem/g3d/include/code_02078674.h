@@ -1,6 +1,5 @@
 #pragma once
 
-#include "types.h"
 #include "texture_pattern_anim_lookup.h"
 
 typedef struct NNSG3dResTexPatAnmFV {

@@ -1,16 +1,9 @@
 #pragma once
 
-#include "types.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
 
-struct FieldCamera;
-struct CameraView;
-struct CameraOrbitAngles;
-struct CameraPathKey;
-struct WalkCamera;
 struct CameraPath;
-struct CameraEditOrbit;
+struct FieldCamera;
 
 struct CameraOrbitAngles {
     /* 0 */ u16 mPitch;
@@ -37,9 +30,9 @@ extern s32 gCameraEditPlaying;
 extern struct CameraPath *gCameraEditPath;
 extern struct CameraEditOrbit gCameraEditOrbit;
 
-void InitDogCamera();
-void PrintCameraEditorDebug(u8 *unused, s32 line);
-void UpdateCameraEditor(u8 *unused, struct FieldCamera *fieldCamera);
-void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCamera);
-void UpdateCameraEditOrbit(struct CameraPath *path, struct FieldCamera *fieldCamera);
 void InitCameraEditor();
+void UpdateCameraEditOrbit(struct CameraPath *path, struct FieldCamera *fieldCamera);
+void UpdateCameraPathEditor(struct CameraPath *path, struct FieldCamera *fieldCamera);
+void UpdateCameraEditor(u8 *unused, struct FieldCamera *fieldCamera);
+void PrintCameraEditorDebug(u8 *unused, s32 line);
+void InitDogCamera();

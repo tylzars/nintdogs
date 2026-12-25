@@ -1,4 +1,9 @@
 #include "code_0206c768.h"
+#include "registers.h"
+#include "code_02065194.h"
+#include "dma_and_halfword_copy_and_fill.h"
+#include "code_01ffdbd0.h"
+#include "dma_transfer_start_and_card_reboot.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

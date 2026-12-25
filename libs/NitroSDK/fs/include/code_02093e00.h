@@ -2,11 +2,7 @@
 
 #include "types.h"
 
-struct VoicePattern;
-struct VoiceSampleInfo;
-struct VoiceSpectrum;
 struct VoiceDictionary;
-struct VoiceEntry;
 
 struct VoiceSampleInfo {
     /* 0 */ s32 mSampleCount;
@@ -43,13 +39,13 @@ extern s32 gBitReversal[];
 extern s32 gFftImag[];
 extern s32 gFftReal[];
 
-s32 NormalizeVoiceSamples(s16 *samples, u32 sampleCount, s32 gate, s32 knownPeak);
-void FindVoiceSpan(s16 *samples, s32 sampleCount, s32 *start, s32 *length);
-s32 TrimVoiceSamples(s16 *samples, s32 *sampleCount, s32 gate, s32 peak);
-void ClearVoiceEntry(struct VoiceEntry *entry);
+s32 BuildVoiceInput(struct VoiceEntry *input, s16 *samples, s32 *sampleCount, s32 gate, s16 peak);
+s32 StoreVoiceEntry();
+BOOL EraseVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex);
+void BuildBitReversal(s32 *table, s32 size);
 void ComputeVoiceSpectrum(s16 *samples);
 void InitBitReversal(void);
-void BuildBitReversal(s32 *table, s32 size);
-BOOL EraseVoiceEntry(struct VoiceDictionary **dictionary, u32 entryIndex);
-s32 StoreVoiceEntry();
-s32 BuildVoiceInput(struct VoiceEntry *input, s16 *samples, s32 *sampleCount, s32 gate, s16 peak);
+void ClearVoiceEntry(struct VoiceEntry *entry);
+s32 TrimVoiceSamples(s16 *samples, s32 *sampleCount, s32 gate, s32 peak);
+void FindVoiceSpan(s16 *samples, s32 sampleCount, s32 *start, s32 *length);
+s32 NormalizeVoiceSamples(s16 *samples, u32 sampleCount, s32 gate, s32 knownPeak);

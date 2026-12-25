@@ -1,13 +1,10 @@
 #include "code_02045414.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_02045fb4.h"
 #include "code_0204d5d4.h"
 #include "code_020681f8.h"
 #include "main/code_0204e900.h"
 #include "main/code_0204f168.h"
-#include "code_020142a4.h"
 
 void UpdateDogState750(struct DogObject *dog) {
     UpdateDogState750And751(dog, 0);

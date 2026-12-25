@@ -13,5 +13,7 @@ typedef struct MIiGXDmaParams {
     /* 1c */ void (*mFifoFunc)(u32 a);
 } MIiGXDmaParams;
 
-void MIi_DMAFastCallback(u32 arg);
+extern MIiGXDmaParams MIi_GXDmaParams;
+
 void MI_SendGXCommandAsyncFast(u32 dmaNo, void *src, u32 commandLength, void (*callback)(u32), u32 arg);
+void MIi_DMAFastCallback(u32 arg);

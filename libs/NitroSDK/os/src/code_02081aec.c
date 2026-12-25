@@ -1,10 +1,6 @@
 #include "code_02081aec.h"
 #include "code_02006fd8.h"
-#include "code_02007de4.h"
-#include "code_02067028.h"
 #include "code_02067ef8.h"
-#include "code_02077aa8.h"
-#include "code_02080f80.h"
 #include "code_02082690.h"
 #include "code_020827fc.h"
 #include "code_020828e8.h"
@@ -12,8 +8,7 @@
 #include "code_02083954.h"
 #include "fixed_vector_operations.h"
 #include "code_02084164.h"
-#include "code_020852e0.h"
-#include "code_020827fc.h"
+#include "code_0207c208.h"
 
 void SPLManager_DrawParticles(struct SPLManager *mgr) {
     struct ParticleEmitter *v1;

@@ -2,7 +2,6 @@
 #include "console_type_detection.h"
 #include "code_0207f1a4.h"
 #include "code_0207f244.h"
-#include "lock_word_and_bus_ownership.h"
 
 void OS_LockCard(u16 lockID) {
     OS_LockByWord(lockID, &SYSTEM_WORK_PTR->mLockCard, OSi_AllocateCardBus);

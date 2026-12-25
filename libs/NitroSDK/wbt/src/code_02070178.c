@@ -1,5 +1,5 @@
 #include "code_02070178.h"
-#include "types.h"
+#include "code_02070054.h"
 
 void AdvanceRequestId(void) {
     gRequestId++;

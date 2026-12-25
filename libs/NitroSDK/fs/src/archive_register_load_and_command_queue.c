@@ -1,4 +1,6 @@
 #include "archive_register_load_and_command_queue.h"
+#include "code_02065194.h"
+#include "code_02087a3c.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);

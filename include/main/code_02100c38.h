@@ -2,8 +2,6 @@
 
 #include "types.h"
 
-struct AccessoryRowCells;
-
 struct AccessoryRowCells {
     /* 00 */ u16 mIconCell;
     /* 02 */ u16 mUnk_02;

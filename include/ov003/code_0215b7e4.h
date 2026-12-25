@@ -1,27 +1,21 @@
 #pragma once
 
-#include "types.h"
-#include "code_02006fd8.h"
 #include "code_02007de4.h"
-
-struct DogObject;
-struct DogEmitterPos;
+#include "main/code_020208f4.h"
+#include "code_0208e824.h"
 
 struct DogEmitterPos {
     /* 0 */ Vec3 mPos;
     /* c */ s32 pad_0c[1];
 };
 
-void EnterDogState300(struct DogObject *dog);
-void EnterDogState299(struct DogObject *dog);
-void EnterDogState298(struct DogObject *dog);
-void EnterDogState297(struct DogObject *dog);
-void EnterDogState296(struct DogObject *dog);
-void EnterDogState295(struct DogObject *dog);
 void EnterDogState294(struct DogObject *dog);
-
-#include "main/code_020208f4.h"
-#include "code_0208e824.h"
+void EnterDogState295(struct DogObject *dog);
+void EnterDogState296(struct DogObject *dog);
+void EnterDogState297(struct DogObject *dog);
+void EnterDogState298(struct DogObject *dog);
+void EnterDogState299(struct DogObject *dog);
+void EnterDogState300(struct DogObject *dog);
 
 static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     s32 scale;

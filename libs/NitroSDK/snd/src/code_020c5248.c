@@ -1,5 +1,5 @@
 #include "code_020c5248.h"
-#include "types.h"
+#include "sound_command_requests.h"
 
 void PushCommand_impl(u32 id, u32 firstArg, u32 secondArg, u32 thirdArg, u32 fourthArg);
 

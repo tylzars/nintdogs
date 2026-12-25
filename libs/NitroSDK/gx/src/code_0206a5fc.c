@@ -2,8 +2,9 @@
 #include "code_0206c768.h"
 #include "dma_copy_fill_wait_6.h"
 #include "registers.h"
+#include "code_02068744.h"
+#include "code_02002e40.h"
 
-extern u32 GXi_DmaId;
 void MIi_CpuClear32(u32 a0, void *a1, u32 a2);
 
 // Zeroes the edge color table (16 bytes at 0x4000330) and the fog table (96 bytes at 0x4000360), by DMA when

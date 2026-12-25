@@ -1,9 +1,9 @@
 #pragma once
 
 #include "types.h"
-#include "main/code_020208f4.h"
-#include "code_02088dd0.h"
-#include "code_02089c24.h"
+
+struct DogObject;
+struct DogSoundEmitter;
 
 // range a dog's note is clamped to
 #define DOG_NOTE_MIN 0x3d
@@ -14,33 +14,6 @@
 #define TUNE_MATCH_NONE -3
 #define TUNE_MATCH_INVALID -1
 #define TUNE_MATCH_UNKNOWN -2
-struct TuneRecorder;
-struct DogObject;
-struct DogSoundEmitter;
-struct TuneNote;
-struct TuneRecorder *InitTuneRecorder(void);
-void RequestRecordDogAction(void);
-void RequestDogNoteEvent(struct DogObject *dog, s32 note);
-BOOL StartDogTrickPattern(void *dog, s32 trick);
-BOOL StartDogTrickPatternPart(void *dog, s32 trick, s32 progress);
-void UpdateDogTrickPattern(struct DogSoundEmitter *emitter);
-void ClearTuneRecording(void);
-void StopTuneRecording(void);
-void DiscardTune(s16 unused);
-void RecordTuneNote(s32 note, s32 dog);
-void UpdateTuneRecording(void);
-s32 MatchPlayedTune(s32 trickMask, s32 dog);
-struct TuneNote *GetLastTune(void);
-BOOL IsUnrecognizedTunePlayed(struct DogObject *dog);
-
-#include "data_02129424.h"
-#include "data_0212941c.h"
-
-struct NNSSndSeqPlayer;
-struct MusicBoxData;
-struct MusicCueReaction;
-struct TimeOfDaySeqNos;
-struct MusicBoxPlayer;
 
 struct MusicCueReaction {
     /* 00 */ s32 mPrevRecency;
@@ -70,15 +43,25 @@ struct MusicBoxPlayer {
     /* 40 */ BOOL mIsPanFalling;
 };
 
-extern const u8 gVariantAmbientSeqArcNos[];
-extern const struct TimeOfDaySeqNos gVariantAmbientSeqNos[];
-extern const struct TimeOfDaySeqNos gWinterAmbientSeqNos[];
-extern const struct TimeOfDaySeqNos gSummerAmbientSeqNos[];
-extern const struct TimeOfDaySeqNos gSpringAmbientSeqNos[];
-extern const struct TimeOfDaySeqNos gAutumnAmbientSeqNos[];
 extern char *gMusicBoxNames[];
-extern struct MusicBoxPlayer gMusicBox;
-extern struct MusicCueReaction gMusicCueReaction;
+extern s16 gNotePitchStep;
+extern s16 gCenterNote;
+extern struct TuneNote *gDogTrickPattern;
+extern struct TuneRecorder gTuneRecorder;
 
-BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick);
 s32 GetMusicBoxFileSize(s32 boxNo);
+BOOL DoesDogTrickPatternMatch(s32 dog, s32 trick);
+struct TuneRecorder *InitTuneRecorder(void);
+void RequestRecordDogAction(void);
+void RequestDogNoteEvent(struct DogObject *dog, s32 note);
+BOOL StartDogTrickPattern(void *dog, s32 trick);
+BOOL StartDogTrickPatternPart(void *dog, s32 trick, s32 progress);
+void UpdateDogTrickPattern(struct DogSoundEmitter *emitter);
+void ClearTuneRecording(void);
+void StopTuneRecording(void);
+void DiscardTune(s16 unused);
+void RecordTuneNote(s32 note, s32 dog);
+void UpdateTuneRecording(void);
+s32 MatchPlayedTune(s32 trickMask, s32 dog);
+struct TuneNote *GetLastTune(void);
+BOOL IsUnrecognizedTunePlayed(struct DogObject *dog);
