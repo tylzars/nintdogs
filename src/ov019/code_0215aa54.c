@@ -33,76 +33,81 @@ struct TestRoomObjects *GetTestRoomObjects(void) {
     return &gTestRoomObjects;
 }
 
-void (*gStickEnterFuncs[6])() = {NopEnterStickState0, NopEnterStickState1, NopEnterStickState2,
-                                 NopEnterStickState3, NopEnterStickState4, NopEnterStickState5};
-void (*gRopeLinkUpdateFuncs[6])() = {NopUpdateRopeLinkState0, NopUpdateRopeLinkState1, NopUpdateRopeLinkState2,
-                                     NopUpdateRopeLinkState3, NopUpdateRopeLinkState4, NopUpdateRopeLinkState5};
-void (*gRopeLinkEnterFuncs[6])() = {NopEnterRopeLinkState0, NopEnterRopeLinkState1, NopEnterRopeLinkState2,
-                                    NopEnterRopeLinkState3, NopEnterRopeLinkState4, NopEnterRopeLinkState5};
-void (*gHoopEnterFuncs[6])() = {NopEnterHoopState0, NopEnterHoopState1, NopEnterHoopState2,
-                                NopEnterHoopState3, NopEnterHoopState4, NopEnterHoopState5};
-void (*gStickUpdateFuncs[6])() = {NopUpdateStickState0, NopUpdateStickState1, UpdateStickState2,
-                                  UpdateStickState3,    NopUpdateStickState4, NopUpdateStickState5};
-void (*gRimMarkerUpdateFuncs[6])() = {NopUpdateRimMarkerState0, NopUpdateRimMarkerState1, NopUpdateRimMarkerState2,
-                                      NopUpdateRimMarkerState3, NopUpdateRimMarkerState4, NopUpdateRimMarkerState5};
-void (*gHoopUpdateFuncs[6])() = {NopUpdateHoopState0, NopUpdateHoopState1, NopUpdateHoopState2,
-                                 NopUpdateHoopState3, NopUpdateHoopState4, NopUpdateHoopState5};
-void (*gHoopBoardUpdateFuncs[6])() = {NopUpdateHoopBoardState0, NopUpdateHoopBoardState1, NopUpdateHoopBoardState2,
-                                      NopUpdateHoopBoardState3, NopUpdateHoopBoardState4, NopUpdateHoopBoardState5};
-void (*gRimMarkerEnterFuncs[6])() = {NopEnterRimMarkerState0, NopEnterRimMarkerState1, NopEnterRimMarkerState2,
-                                     NopEnterRimMarkerState3, NopEnterRimMarkerState4, NopEnterRimMarkerState5};
-void (*gHoopBoardEnterFuncs[6])() = {NopEnterHoopBoardState0, NopEnterHoopBoardState1, NopEnterHoopBoardState2,
-                                     NopEnterHoopBoardState3, NopEnterHoopBoardState4, NopEnterHoopBoardState5};
-void (*gNoItemUpdateFuncs[6])() = {NopUpdateNoItemState0, NopUpdateNoItemState1, NopUpdateNoItemState2,
-                                   NopUpdateNoItemState3, NopUpdateNoItemState4, NopUpdateNoItemState5};
-void (*gRopeUpdateFuncs[6])() = {NopUpdateRopeState0, NopUpdateRopeState1, NopUpdateRopeState2,
-                                 UpdateRopeState3,    NopUpdateRopeState4, NopUpdateRopeState5};
-void (*gRopeEnterFuncs[6])() = {NopEnterRopeState0, NopEnterRopeState1, NopEnterRopeState2,
-                                NopEnterRopeState3, NopEnterRopeState4, NopEnterRopeState5};
-void (*gNoItemEnterFuncs[6])() = {NopEnterNoItemState0, NopEnterNoItemState1, NopEnterNoItemState2,
-                                  NopEnterNoItemState3, NopEnterNoItemState4, NopEnterNoItemState5};
-void (*gAssemblyBarEnterFuncs[7])() = {NopEnterAssemblyBarState0, NopEnterAssemblyBarState1, NopEnterAssemblyBarState2,
-                                       NopEnterAssemblyBarState3, NopEnterAssemblyBarState4, NopEnterAssemblyBarState5,
-                                       NopEnterAssemblyBarState6};
+void (*gStickEnterFuncs[6])() = {NopEnterStickHidden, NopEnterStickFree,    NopEnterStickAwaitTouch,
+                                 NopEnterStickDrag,   NopEnterStickUnused4, NopEnterStickUnused5};
+void (*gRopeLinkUpdateFuncs[6])() = {NopUpdateRopeLinkHidden, NopUpdateRopeLinkFree,    NopUpdateRopeLinkAwaitTouch,
+                                     NopUpdateRopeLinkDrag,   NopUpdateRopeLinkUnused4, NopUpdateRopeLinkUnused5};
+void (*gRopeLinkEnterFuncs[6])() = {NopEnterRopeLinkHidden, NopEnterRopeLinkFree,    NopEnterRopeLinkAwaitTouch,
+                                    NopEnterRopeLinkDrag,   NopEnterRopeLinkUnused4, NopEnterRopeLinkUnused5};
+void (*gHoopEnterFuncs[6])() = {NopEnterHoopHidden, NopEnterHoopFree,    NopEnterHoopAwaitTouch,
+                                NopEnterHoopDrag,   NopEnterHoopUnused4, NopEnterHoopUnused5};
+void (*gStickUpdateFuncs[6])() = {NopUpdateStickHidden, NopUpdateStickFree,    UpdateStickAwaitTouch,
+                                  UpdateStickDrag,      NopUpdateStickUnused4, NopUpdateStickUnused5};
+void (*gRimMarkerUpdateFuncs[6])() = {NopUpdateRimMarkerHidden, NopUpdateRimMarkerFree,    NopUpdateRimMarkerAwaitTouch,
+                                      NopUpdateRimMarkerDrag,   NopUpdateRimMarkerUnused4, NopUpdateRimMarkerUnused5};
+void (*gHoopUpdateFuncs[6])() = {NopUpdateHoopHidden, NopUpdateHoopFree,    NopUpdateHoopAwaitTouch,
+                                 NopUpdateHoopDrag,   NopUpdateHoopUnused4, NopUpdateHoopUnused5};
+void (*gHoopBoardUpdateFuncs[6])() = {NopUpdateHoopBoardHidden, NopUpdateHoopBoardFree,    NopUpdateHoopBoardAwaitTouch,
+                                      NopUpdateHoopBoardDrag,   NopUpdateHoopBoardUnused4, NopUpdateHoopBoardUnused5};
+void (*gRimMarkerEnterFuncs[6])() = {NopEnterRimMarkerHidden, NopEnterRimMarkerFree,    NopEnterRimMarkerAwaitTouch,
+                                     NopEnterRimMarkerDrag,   NopEnterRimMarkerUnused4, NopEnterRimMarkerUnused5};
+void (*gHoopBoardEnterFuncs[6])() = {NopEnterHoopBoardHidden, NopEnterHoopBoardFree,    NopEnterHoopBoardAwaitTouch,
+                                     NopEnterHoopBoardDrag,   NopEnterHoopBoardUnused4, NopEnterHoopBoardUnused5};
+void (*gNoItemUpdateFuncs[6])() = {NopUpdateNoItemHidden, NopUpdateNoItemFree,    NopUpdateNoItemAwaitTouch,
+                                   NopUpdateNoItemDrag,   NopUpdateNoItemUnused4, NopUpdateNoItemUnused5};
+void (*gRopeUpdateFuncs[6])() = {NopUpdateRopeHidden, NopUpdateRopeFree,    NopUpdateRopeAwaitTouch,
+                                 UpdateRopeDrag,      NopUpdateRopeUnused4, NopUpdateRopeUnused5};
+void (*gRopeEnterFuncs[6])() = {NopEnterRopeHidden, NopEnterRopeFree,    NopEnterRopeAwaitTouch,
+                                NopEnterRopeDrag,   NopEnterRopeUnused4, NopEnterRopeUnused5};
+void (*gNoItemEnterFuncs[6])() = {NopEnterNoItemHidden, NopEnterNoItemFree,    NopEnterNoItemAwaitTouch,
+                                  NopEnterNoItemDrag,   NopEnterNoItemUnused4, NopEnterNoItemUnused5};
+void (*gAssemblyBarEnterFuncs[7])() = {
+    NopEnterAssemblyBarHidden,  NopEnterAssemblyBarFree,    NopEnterAssemblyBarAwaitTouch, NopEnterAssemblyBarDrag,
+    NopEnterAssemblyBarUnused4, NopEnterAssemblyBarUnused5, NopEnterAssemblyBarUnused6};
 void (*gAssemblyBaseEnterFuncs[7])() = {
-    NopEnterAssemblyBaseState0, NopEnterAssemblyBaseState1, NopEnterAssemblyBaseState2, NopEnterAssemblyBaseState3,
-    NopEnterAssemblyBaseState4, NopEnterAssemblyBaseState5, NopEnterAssemblyBaseState6};
-void (*gAssemblyBaseUpdateFuncs[7])() = {
-    NopUpdateAssemblyBaseState0, NopUpdateAssemblyBaseState1, NopUpdateAssemblyBaseState2, NopUpdateAssemblyBaseState3,
-    NopUpdateAssemblyBaseState4, NopUpdateAssemblyBaseState5, NopUpdateAssemblyBaseState6};
+    NopEnterAssemblyBaseHidden,  NopEnterAssemblyBaseFree,    NopEnterAssemblyBaseAwaitTouch, NopEnterAssemblyBaseDrag,
+    NopEnterAssemblyBaseUnused4, NopEnterAssemblyBaseUnused5, NopEnterAssemblyBaseUnused6};
+void (*gAssemblyBaseUpdateFuncs[7])() = {NopUpdateAssemblyBaseHidden,     NopUpdateAssemblyBaseFree,
+                                         NopUpdateAssemblyBaseAwaitTouch, NopUpdateAssemblyBaseDrag,
+                                         NopUpdateAssemblyBaseUnused4,    NopUpdateAssemblyBaseUnused5,
+                                         NopUpdateAssemblyBaseUnused6};
 void (*gAssemblyBarUpdateFuncs[7])() = {
-    NopUpdateAssemblyBarState0, UpdateAssemblyBarState1,    NopUpdateAssemblyBarState2, NopUpdateAssemblyBarState3,
-    NopUpdateAssemblyBarState4, NopUpdateAssemblyBarState5, NopUpdateAssemblyBarState6};
+    NopUpdateAssemblyBarHidden,  UpdateAssemblyBarFree,       NopUpdateAssemblyBarAwaitTouch, NopUpdateAssemblyBarDrag,
+    NopUpdateAssemblyBarUnused4, NopUpdateAssemblyBarUnused5, NopUpdateAssemblyBarUnused6};
 void (*gAssemblyCubeEnterFuncs[7])() = {
-    NopEnterAssemblyCubeState0, NopEnterAssemblyCubeState1, NopEnterAssemblyCubeState2, NopEnterAssemblyCubeState3,
-    NopEnterAssemblyCubeState4, NopEnterAssemblyCubeState5, NopEnterAssemblyCubeState6};
-void (*gAssemblyCubeUpdateFuncs[7])() = {
-    NopUpdateAssemblyCubeState0, UpdateAssemblyCubeState1,    NopUpdateAssemblyCubeState2, NopUpdateAssemblyCubeState3,
-    NopUpdateAssemblyCubeState4, NopUpdateAssemblyCubeState5, NopUpdateAssemblyCubeState6};
+    NopEnterAssemblyCubeHidden,  NopEnterAssemblyCubeFree,    NopEnterAssemblyCubeAwaitTouch, NopEnterAssemblyCubeDrag,
+    NopEnterAssemblyCubeUnused4, NopEnterAssemblyCubeUnused5, NopEnterAssemblyCubeUnused6};
+void (*gAssemblyCubeUpdateFuncs[7])() = {NopUpdateAssemblyCubeHidden,     UpdateAssemblyCubeFree,
+                                         NopUpdateAssemblyCubeAwaitTouch, NopUpdateAssemblyCubeDrag,
+                                         NopUpdateAssemblyCubeUnused4,    NopUpdateAssemblyCubeUnused5,
+                                         NopUpdateAssemblyCubeUnused6};
 void (*gAssemblyBallEnterFuncs[7])() = {
-    NopEnterAssemblyBallState0, NopEnterAssemblyBallState1, NopEnterAssemblyBallState2, NopEnterAssemblyBallState3,
-    NopEnterAssemblyBallState4, NopEnterAssemblyBallState5, NopEnterAssemblyBallState6};
-void (*gAssemblyPlateEnterFuncs[7])() = {
-    NopEnterAssemblyPlateState0, NopEnterAssemblyPlateState1, NopEnterAssemblyPlateState2, NopEnterAssemblyPlateState3,
-    NopEnterAssemblyPlateState4, NopEnterAssemblyPlateState5, NopEnterAssemblyPlateState6};
-void (*gAssemblyBallUpdateFuncs[7])() = {
-    NopUpdateAssemblyBallState0, UpdateAssemblyBallState1,    NopUpdateAssemblyBallState2, NopUpdateAssemblyBallState3,
-    NopUpdateAssemblyBallState4, NopUpdateAssemblyBallState5, NopUpdateAssemblyBallState6};
-void (*gAssemblyPlateUpdateFuncs[7])() = {NopUpdateAssemblyPlateState0, UpdateAssemblyPlateState1,
-                                          NopUpdateAssemblyPlateState2, NopUpdateAssemblyPlateState3,
-                                          NopUpdateAssemblyPlateState4, NopUpdateAssemblyPlateState5,
-                                          NopUpdateAssemblyPlateState6};
-void (*gHoopBallEnterFuncs[8])() = {EnterHoopBallState0, EnterHoopBallState1, EnterHoopBallState2, EnterHoopBallState3,
-                                    EnterHoopBallState4, EnterHoopBallState5, EnterHoopBallState6, EnterHoopBallState7};
-void (*gHoopBallUpdateFuncs[8])() = {NopUpdateHoopBallState0, NopUpdateHoopBallState1, UpdateHoopBallState2,
-                                     UpdateHoopBallState3,    NopUpdateHoopBallState4, NopUpdateHoopBallState5,
-                                     UpdateHoopBallState6,    NopUpdateHoopBallState7};
-void (*gDominoEnterFuncs[8])() = {EnterDominoState0, NopEnterDominoState1, NopEnterDominoState2,
-                                  EnterDominoState3, NopEnterDominoState4, NopEnterDominoState5,
-                                  EnterDominoState6, NopEnterDominoState7};
-void (*gDominoUpdateFuncs[8])() = {NopUpdateDominoState0, UpdateDominoState1,    NopUpdateDominoState2,
-                                   UpdateDominoState3,    NopUpdateDominoState4, NopUpdateDominoState5,
-                                   UpdateDominoState6,    NopUpdateDominoState7};
+    NopEnterAssemblyBallHidden,  NopEnterAssemblyBallFree,    NopEnterAssemblyBallAwaitTouch, NopEnterAssemblyBallDrag,
+    NopEnterAssemblyBallUnused4, NopEnterAssemblyBallUnused5, NopEnterAssemblyBallUnused6};
+void (*gAssemblyPlateEnterFuncs[7])() = {NopEnterAssemblyPlateHidden,     NopEnterAssemblyPlateFree,
+                                         NopEnterAssemblyPlateAwaitTouch, NopEnterAssemblyPlateDrag,
+                                         NopEnterAssemblyPlateUnused4,    NopEnterAssemblyPlateUnused5,
+                                         NopEnterAssemblyPlateUnused6};
+void (*gAssemblyBallUpdateFuncs[7])() = {NopUpdateAssemblyBallHidden,     UpdateAssemblyBallFree,
+                                         NopUpdateAssemblyBallAwaitTouch, NopUpdateAssemblyBallDrag,
+                                         NopUpdateAssemblyBallUnused4,    NopUpdateAssemblyBallUnused5,
+                                         NopUpdateAssemblyBallUnused6};
+void (*gAssemblyPlateUpdateFuncs[7])() = {NopUpdateAssemblyPlateHidden,     UpdateAssemblyPlateFree,
+                                          NopUpdateAssemblyPlateAwaitTouch, NopUpdateAssemblyPlateDrag,
+                                          NopUpdateAssemblyPlateUnused4,    NopUpdateAssemblyPlateUnused5,
+                                          NopUpdateAssemblyPlateUnused6};
+void (*gHoopBallEnterFuncs[8])() = {EnterHoopBallHidden,  EnterHoopBallFree,   EnterHoopBallAwaitTouch,
+                                    EnterHoopBallDrag,    EnterHoopBallStill4, EnterHoopBallStill5,
+                                    EnterHoopBallDribble, EnterHoopBallSettled};
+void (*gHoopBallUpdateFuncs[8])() = {NopUpdateHoopBallHidden, NopUpdateHoopBallFree,    UpdateHoopBallAwaitTouch,
+                                     UpdateHoopBallDrag,      NopUpdateHoopBallUnused4, NopUpdateHoopBallUnused5,
+                                     UpdateHoopBallDribble,   NopUpdateHoopBallSettled};
+void (*gDominoEnterFuncs[8])() = {EnterDominoHidden, NopEnterDominoFree,    NopEnterDominoAwaitTouch,
+                                  EnterDominoDrag,   NopEnterDominoUnused4, NopEnterDominoUnused5,
+                                  EnterDominoFall,   NopEnterDominoSettled};
+void (*gDominoUpdateFuncs[8])() = {NopUpdateDominoHidden, UpdateDominoFree,       NopUpdateDominoAwaitTouch,
+                                   UpdateDominoDrag,      NopUpdateDominoUnused4, NopUpdateDominoUnused5,
+                                   UpdateDominoFall,      NopUpdateDominoSettled};
 void (*gTestItemSetupFuncs[14])() = {SetupNoItem,      SetupHoopBall,     SetupHoopBoard,    SetupHoop,
                                      SetupRimMarker,   SetupRope,         SetupRopeLink,     SetupDomino,
                                      SetupStick,       SetupAssemblyBase, SetupAssemblyCube, SetupAssemblyPlate,
@@ -272,33 +277,33 @@ void RunTestRoom(void) {
 
 void SetupNoItem(void) {}
 
-void NopEnterNoItemState0(void) {}
+void NopEnterNoItemHidden(void) {}
 
-void NopEnterNoItemState1(void) {}
+void NopEnterNoItemFree(void) {}
 
-void NopEnterNoItemState2(void) {}
+void NopEnterNoItemAwaitTouch(void) {}
 
-void NopEnterNoItemState3(void) {}
+void NopEnterNoItemDrag(void) {}
 
-void NopEnterNoItemState4(void) {}
+void NopEnterNoItemUnused4(void) {}
 
-void NopEnterNoItemState5(void) {}
+void NopEnterNoItemUnused5(void) {}
 
 void EnterNoItemState(struct TestItem *item) {
     gNoItemEnterFuncs[item->mState](item);
 }
 
-void NopUpdateNoItemState0(void) {}
+void NopUpdateNoItemHidden(void) {}
 
-void NopUpdateNoItemState1(void) {}
+void NopUpdateNoItemFree(void) {}
 
-void NopUpdateNoItemState2(void) {}
+void NopUpdateNoItemAwaitTouch(void) {}
 
-void NopUpdateNoItemState3(void) {}
+void NopUpdateNoItemDrag(void) {}
 
-void NopUpdateNoItemState4(void) {}
+void NopUpdateNoItemUnused4(void) {}
 
-void NopUpdateNoItemState5(void) {}
+void NopUpdateNoItemUnused5(void) {}
 
 void UpdateNoItem(struct TestItem *item) {
     gNoItemUpdateFuncs[item->mState](item);
@@ -364,7 +369,7 @@ void SetupHoopBall(struct TestItem *item, s32 *heap) {
     }
 }
 
-void EnterHoopBallState0(struct TestItem *item) {
+void EnterHoopBallHidden(struct TestItem *item) {
     struct ModelObject *model;
 
     model = GetTestItemModel(item);
@@ -376,12 +381,12 @@ void EnterHoopBallState0(struct TestItem *item) {
     item->mWorkVecs->y = 0;
 }
 
-void EnterHoopBallState1(struct TestItem *item) {
+void EnterHoopBallFree(struct TestItem *item) {
     item->mWorkVecs->x = 1;
     item->mWorkVecs->y = 1;
 }
 
-void EnterHoopBallState2(struct TestItem *item) {
+void EnterHoopBallAwaitTouch(struct TestItem *item) {
     struct ModelObject *model;
     struct ModelObject *shownModel;
 
@@ -401,7 +406,7 @@ void EnterHoopBallState2(struct TestItem *item) {
     item->mWorkVecs->y = 0;
 }
 
-void EnterHoopBallState3(struct TestItem *item) {
+void EnterHoopBallDrag(struct TestItem *item) {
     struct ModelObject *model;
 
     model = GetTestItemModel(item);
@@ -413,23 +418,23 @@ void EnterHoopBallState3(struct TestItem *item) {
     item->mWorkVecs->y = 0;
 }
 
-void EnterHoopBallState4(struct TestItem *item) {
+void EnterHoopBallStill4(struct TestItem *item) {
     item->mWorkVecs->x = 0;
     item->mWorkVecs->y = 0;
 }
 
-void EnterHoopBallState5(struct TestItem *item) {
+void EnterHoopBallStill5(struct TestItem *item) {
     item->mWorkVecs->x = 0;
     item->mWorkVecs->y = 0;
 }
 
-void EnterHoopBallState6(struct TestItem *item) {
+void EnterHoopBallDribble(struct TestItem *item) {
     item->mWorkVecs->x = 1;
     item->mWorkVecs->y = 1;
     item->mWorkVecs->z = 0;
 }
 
-void EnterHoopBallState7(struct TestItem *item) {
+void EnterHoopBallSettled(struct TestItem *item) {
     item->mWorkVecs->x = 1;
     item->mWorkVecs->y = 1;
 }
@@ -438,11 +443,11 @@ void EnterHoopBallState(struct TestItem *item) {
     gHoopBallEnterFuncs[item->mState](item);
 }
 
-void NopUpdateHoopBallState0(void) {}
+void NopUpdateHoopBallHidden(void) {}
 
-void NopUpdateHoopBallState1(void) {}
+void NopUpdateHoopBallFree(void) {}
 
-void UpdateHoopBallState2(struct TestItem *item) {
+void UpdateHoopBallAwaitTouch(struct TestItem *item) {
     struct TestRoomControl *control;
     Vec3 cameraForward;
     Vec3 cameraPos;
@@ -459,7 +464,7 @@ void UpdateHoopBallState2(struct TestItem *item) {
     }
 }
 
-void UpdateHoopBallState3(struct TestItem *item) {
+void UpdateHoopBallDrag(struct TestItem *item) {
     s32 speedY;
     s32 dragY;
     Vec3 *awayPtr;
@@ -523,11 +528,11 @@ void UpdateHoopBallState3(struct TestItem *item) {
     }
 }
 
-void NopUpdateHoopBallState4(void) {}
+void NopUpdateHoopBallUnused4(void) {}
 
-void NopUpdateHoopBallState5(void) {}
+void NopUpdateHoopBallUnused5(void) {}
 
-void UpdateHoopBallState6(struct TestItem *item) {
+void UpdateHoopBallDribble(struct TestItem *item) {
     struct TestRoomControl *control;
     Vec3 *toTouchPtr;
     s32 deltaX;
@@ -556,7 +561,7 @@ void UpdateHoopBallState6(struct TestItem *item) {
     }
 }
 
-void NopUpdateHoopBallState7(void) {}
+void NopUpdateHoopBallSettled(void) {}
 
 // ball physics: gravity, spin, the hoop rim points, the floor and the walls
 void UpdateHoopBall(struct TestItem *item) {
@@ -720,33 +725,33 @@ void SetupHoopBoard(struct TestItem *item) {
     item->mModelMtx.mRows[2].z = 0;
 }
 
-void NopEnterHoopBoardState0(void) {}
+void NopEnterHoopBoardHidden(void) {}
 
-void NopEnterHoopBoardState1(void) {}
+void NopEnterHoopBoardFree(void) {}
 
-void NopEnterHoopBoardState2(void) {}
+void NopEnterHoopBoardAwaitTouch(void) {}
 
-void NopEnterHoopBoardState3(void) {}
+void NopEnterHoopBoardDrag(void) {}
 
-void NopEnterHoopBoardState4(void) {}
+void NopEnterHoopBoardUnused4(void) {}
 
-void NopEnterHoopBoardState5(void) {}
+void NopEnterHoopBoardUnused5(void) {}
 
 void EnterHoopBoardState(struct TestItem *item) {
     gHoopBoardEnterFuncs[item->mState](item);
 }
 
-void NopUpdateHoopBoardState0(void) {}
+void NopUpdateHoopBoardHidden(void) {}
 
-void NopUpdateHoopBoardState1(void) {}
+void NopUpdateHoopBoardFree(void) {}
 
-void NopUpdateHoopBoardState2(void) {}
+void NopUpdateHoopBoardAwaitTouch(void) {}
 
-void NopUpdateHoopBoardState3(void) {}
+void NopUpdateHoopBoardDrag(void) {}
 
-void NopUpdateHoopBoardState4(void) {}
+void NopUpdateHoopBoardUnused4(void) {}
 
-void NopUpdateHoopBoardState5(void) {}
+void NopUpdateHoopBoardUnused5(void) {}
 
 void UpdateHoopBoard(struct TestItem *item) {
     gHoopBoardUpdateFuncs[item->mState](item);
@@ -781,33 +786,33 @@ void SetupHoop(struct TestItem *item) {
     item->mModelMtx.mRows[2].z = -0x1000;
 }
 
-void NopEnterHoopState0(void) {}
+void NopEnterHoopHidden(void) {}
 
-void NopEnterHoopState1(void) {}
+void NopEnterHoopFree(void) {}
 
-void NopEnterHoopState2(void) {}
+void NopEnterHoopAwaitTouch(void) {}
 
-void NopEnterHoopState3(void) {}
+void NopEnterHoopDrag(void) {}
 
-void NopEnterHoopState4(void) {}
+void NopEnterHoopUnused4(void) {}
 
-void NopEnterHoopState5(void) {}
+void NopEnterHoopUnused5(void) {}
 
 void EnterHoopState(struct TestItem *item) {
     gHoopEnterFuncs[item->mState](item);
 }
 
-void NopUpdateHoopState0(void) {}
+void NopUpdateHoopHidden(void) {}
 
-void NopUpdateHoopState1(void) {}
+void NopUpdateHoopFree(void) {}
 
-void NopUpdateHoopState2(void) {}
+void NopUpdateHoopAwaitTouch(void) {}
 
-void NopUpdateHoopState3(void) {}
+void NopUpdateHoopDrag(void) {}
 
-void NopUpdateHoopState4(void) {}
+void NopUpdateHoopUnused4(void) {}
 
-void NopUpdateHoopState5(void) {}
+void NopUpdateHoopUnused5(void) {}
 
 void UpdateHoop(struct TestItem *item) {
     gHoopUpdateFuncs[item->mState](item);
@@ -835,33 +840,33 @@ void SetupRimMarker(struct TestItem *item) {
     MTX_Identity43_(&item->mModelMtx);
 }
 
-void NopEnterRimMarkerState0(void) {}
+void NopEnterRimMarkerHidden(void) {}
 
-void NopEnterRimMarkerState1(void) {}
+void NopEnterRimMarkerFree(void) {}
 
-void NopEnterRimMarkerState2(void) {}
+void NopEnterRimMarkerAwaitTouch(void) {}
 
-void NopEnterRimMarkerState3(void) {}
+void NopEnterRimMarkerDrag(void) {}
 
-void NopEnterRimMarkerState4(void) {}
+void NopEnterRimMarkerUnused4(void) {}
 
-void NopEnterRimMarkerState5(void) {}
+void NopEnterRimMarkerUnused5(void) {}
 
 void EnterRimMarkerState(struct TestItem *item) {
     gRimMarkerEnterFuncs[item->mState](item);
 }
 
-void NopUpdateRimMarkerState0(void) {}
+void NopUpdateRimMarkerHidden(void) {}
 
-void NopUpdateRimMarkerState1(void) {}
+void NopUpdateRimMarkerFree(void) {}
 
-void NopUpdateRimMarkerState2(void) {}
+void NopUpdateRimMarkerAwaitTouch(void) {}
 
-void NopUpdateRimMarkerState3(void) {}
+void NopUpdateRimMarkerDrag(void) {}
 
-void NopUpdateRimMarkerState4(void) {}
+void NopUpdateRimMarkerUnused4(void) {}
 
-void NopUpdateRimMarkerState5(void) {}
+void NopUpdateRimMarkerUnused5(void) {}
 
 void UpdateRimMarker(struct TestItem *item) {
     gRimMarkerUpdateFuncs[item->mState](item);
@@ -918,27 +923,27 @@ void SetupRope(struct TestItem *item, s32 *heap) {
     }
 }
 
-void NopEnterRopeState0(void) {}
+void NopEnterRopeHidden(void) {}
 
-void NopEnterRopeState1(void) {}
+void NopEnterRopeFree(void) {}
 
-void NopEnterRopeState2(void) {}
+void NopEnterRopeAwaitTouch(void) {}
 
-void NopEnterRopeState3(void) {}
+void NopEnterRopeDrag(void) {}
 
-void NopEnterRopeState4(void) {}
+void NopEnterRopeUnused4(void) {}
 
-void NopEnterRopeState5(void) {}
+void NopEnterRopeUnused5(void) {}
 
 void EnterRopeState(struct TestItem *item) {
     gRopeEnterFuncs[item->mState](item);
 }
 
-void NopUpdateRopeState0(void) {}
+void NopUpdateRopeHidden(void) {}
 
-void NopUpdateRopeState1(void) {}
+void NopUpdateRopeFree(void) {}
 
-void NopUpdateRopeState2(void) {}
+void NopUpdateRopeAwaitTouch(void) {}
 
 static inline struct TestItem *GetRopeLinkItem_inline(s16 index) {
     if (index < 0 || index >= TEST_ITEM_COUNT) {
@@ -964,7 +969,7 @@ static inline struct RopeWork *GetRopeWork_inline(struct TestItem *item) {
 }
 
 // moves the rope points, shortens overlong segments from both ends and places the link items
-void UpdateRopeState3(struct TestItem *item) {
+void UpdateRopeDrag(struct TestItem *item) {
     s16 firstFree;
     s16 i;
     s16 j;
@@ -1091,9 +1096,9 @@ void UpdateRopeState3(struct TestItem *item) {
     }
 }
 
-void NopUpdateRopeState4(void) {}
+void NopUpdateRopeUnused4(void) {}
 
-void NopUpdateRopeState5(void) {}
+void NopUpdateRopeUnused5(void) {}
 
 void UpdateRope(struct TestItem *item) {
     gRopeUpdateFuncs[item->mState](item);
@@ -1117,33 +1122,33 @@ void SetupRopeLink(struct TestItem *item) {
     shownModel->mNode.mListFlags &= ~1;
 }
 
-void NopEnterRopeLinkState0(void) {}
+void NopEnterRopeLinkHidden(void) {}
 
-void NopEnterRopeLinkState1(void) {}
+void NopEnterRopeLinkFree(void) {}
 
-void NopEnterRopeLinkState2(void) {}
+void NopEnterRopeLinkAwaitTouch(void) {}
 
-void NopEnterRopeLinkState3(void) {}
+void NopEnterRopeLinkDrag(void) {}
 
-void NopEnterRopeLinkState4(void) {}
+void NopEnterRopeLinkUnused4(void) {}
 
-void NopEnterRopeLinkState5(void) {}
+void NopEnterRopeLinkUnused5(void) {}
 
 void EnterRopeLinkState(struct TestItem *item) {
     gRopeLinkEnterFuncs[item->mState](item);
 }
 
-void NopUpdateRopeLinkState0(void) {}
+void NopUpdateRopeLinkHidden(void) {}
 
-void NopUpdateRopeLinkState1(void) {}
+void NopUpdateRopeLinkFree(void) {}
 
-void NopUpdateRopeLinkState2(void) {}
+void NopUpdateRopeLinkAwaitTouch(void) {}
 
-void NopUpdateRopeLinkState3(void) {}
+void NopUpdateRopeLinkDrag(void) {}
 
-void NopUpdateRopeLinkState4(void) {}
+void NopUpdateRopeLinkUnused4(void) {}
 
-void NopUpdateRopeLinkState5(void) {}
+void NopUpdateRopeLinkUnused5(void) {}
 
 void UpdateRopeLink(struct TestItem *item) {
     gRopeLinkUpdateFuncs[item->mState](item);
@@ -1174,7 +1179,7 @@ void SetupDomino(struct TestItem *item, s32 *heap) {
     model->mScale.z = 0x80;
 }
 
-void EnterDominoState0(struct TestItem *item) {
+void EnterDominoHidden(struct TestItem *item) {
     struct ModelObject *model;
 
     model = GetTestItemModel(item);
@@ -1185,9 +1190,9 @@ void EnterDominoState0(struct TestItem *item) {
     model->mNode.mListFlags |= 1;
 }
 
-void NopEnterDominoState1(void) {}
+void NopEnterDominoFree(void) {}
 
-void NopEnterDominoState2(void) {}
+void NopEnterDominoAwaitTouch(void) {}
 
 static inline s32 GetDominoState_inline(struct TestItem *item) {
     return item != NULL ? item->mState : -1;
@@ -1220,7 +1225,7 @@ static inline void AddNearbyDomino_inline(s32 index, void *work) {
     }
 }
 
-void EnterDominoState3(struct TestItem *item) {
+void EnterDominoDrag(struct TestItem *item) {
     struct TestRoomControl *control;
     struct ModelObject *model;
     s16 i;
@@ -1254,24 +1259,24 @@ void EnterDominoState3(struct TestItem *item) {
     }
 }
 
-void NopEnterDominoState4(void) {}
+void NopEnterDominoUnused4(void) {}
 
-void NopEnterDominoState5(void) {}
+void NopEnterDominoUnused5(void) {}
 
-void EnterDominoState6(struct TestItem *item) {
+void EnterDominoFall(struct TestItem *item) {
     item->mDominoWork->mHasHit = FALSE;
     item->mDominoWork->mFallAngle = 0;
 }
 
-void NopEnterDominoState7(void) {}
+void NopEnterDominoSettled(void) {}
 
 void EnterDominoState(struct TestItem *item) {
     gDominoEnterFuncs[item->mState](item);
 }
 
-void NopUpdateDominoState0(void) {}
+void NopUpdateDominoHidden(void) {}
 
-void UpdateDominoState1(struct TestItem *item) {
+void UpdateDominoFree(struct TestItem *item) {
     struct TestRoomControl *control;
     s32 frontZ;
     s32 frontY;
@@ -1304,9 +1309,9 @@ void UpdateDominoState1(struct TestItem *item) {
     item->mState = 6;
 }
 
-void NopUpdateDominoState2(void) {}
+void NopUpdateDominoAwaitTouch(void) {}
 
-void UpdateDominoState3(struct TestItem *item) {
+void UpdateDominoDrag(struct TestItem *item) {
     struct TestRoomControl *control;
     s32 deltaZ;
     struct DominoWork *topWork;
@@ -1383,9 +1388,9 @@ void UpdateDominoState3(struct TestItem *item) {
     item->mState = 1;
 }
 
-void NopUpdateDominoState4(void) {}
+void NopUpdateDominoUnused4(void) {}
 
-void NopUpdateDominoState5(void) {}
+void NopUpdateDominoUnused5(void) {}
 
 static inline void RemoveNearbyDomino_inline(s32 index, struct DominoWork *work) {
     s16 i;
@@ -1411,7 +1416,7 @@ static inline void RemoveFromNearbyList_inline(void *work, s32 index) {
 }
 
 // turns the domino as it falls and knocks over the near ones it reaches
-void UpdateDominoState6(struct TestItem *item) {
+void UpdateDominoFall(struct TestItem *item) {
     struct TestItem *other;
     s16 i;
     s32 value;
@@ -1510,7 +1515,7 @@ void UpdateDominoState6(struct TestItem *item) {
     }
 }
 
-void NopUpdateDominoState7(void) {}
+void NopUpdateDominoSettled(void) {}
 
 void UpdateDomino(struct TestItem *item) {
     gDominoUpdateFuncs[item->mState](item);
@@ -1543,27 +1548,27 @@ void SetupStick(struct TestItem *item, NNSFndHeapHandle heap) {
     MTX_Identity43_(&item->mModelMtx);
 }
 
-void NopEnterStickState0(void) {}
+void NopEnterStickHidden(void) {}
 
-void NopEnterStickState1(void) {}
+void NopEnterStickFree(void) {}
 
-void NopEnterStickState2(void) {}
+void NopEnterStickAwaitTouch(void) {}
 
-void NopEnterStickState3(void) {}
+void NopEnterStickDrag(void) {}
 
-void NopEnterStickState4(void) {}
+void NopEnterStickUnused4(void) {}
 
-void NopEnterStickState5(void) {}
+void NopEnterStickUnused5(void) {}
 
 void EnterStickState(struct TestItem *item) {
     gStickEnterFuncs[item->mState](item);
 }
 
-void NopUpdateStickState0(void) {}
+void NopUpdateStickHidden(void) {}
 
-void NopUpdateStickState1(void) {}
+void NopUpdateStickFree(void) {}
 
-void UpdateStickState2(struct TestItem *item) {
+void UpdateStickAwaitTouch(struct TestItem *item) {
     struct TestRoomControl *control;
     Vec3 cameraForward;
     Vec3 cameraPos;
@@ -1632,7 +1637,7 @@ void BlendRotationMtx(MtxFx43 *first, MtxFx43 *second, MtxFx43 *out, s32 weight)
     out->mRows[2].z = zAxis.z;
 }
 
-void UpdateStickState3(struct TestItem *item) {
+void UpdateStickDrag(struct TestItem *item) {
     struct TestRoomControl *control;
     s32 sideZ;
     s32 sideY;
@@ -1702,9 +1707,9 @@ void UpdateStickState3(struct TestItem *item) {
     item->mPos = item->mStickWork->mTouchPoint;
 }
 
-void NopUpdateStickState4(void) {}
+void NopUpdateStickUnused4(void) {}
 
-void NopUpdateStickState5(void) {}
+void NopUpdateStickUnused5(void) {}
 
 void UpdateStick(struct TestItem *item) {
     gStickUpdateFuncs[item->mState](item);
@@ -1802,37 +1807,37 @@ void SetupAssemblyBase(struct TestItem *item, NNSFndHeapHandle heap) {
     ball->mState = 1;
 }
 
-void NopEnterAssemblyBaseState0(void) {}
+void NopEnterAssemblyBaseHidden(void) {}
 
-void NopEnterAssemblyBaseState1(void) {}
+void NopEnterAssemblyBaseFree(void) {}
 
-void NopEnterAssemblyBaseState2(void) {}
+void NopEnterAssemblyBaseAwaitTouch(void) {}
 
-void NopEnterAssemblyBaseState3(void) {}
+void NopEnterAssemblyBaseDrag(void) {}
 
-void NopEnterAssemblyBaseState4(void) {}
+void NopEnterAssemblyBaseUnused4(void) {}
 
-void NopEnterAssemblyBaseState5(void) {}
+void NopEnterAssemblyBaseUnused5(void) {}
 
-void NopEnterAssemblyBaseState6(void) {}
+void NopEnterAssemblyBaseUnused6(void) {}
 
 void EnterAssemblyBaseState(struct TestItem *item) {
     gAssemblyBaseEnterFuncs[item->mState](item);
 }
 
-void NopUpdateAssemblyBaseState0(void) {}
+void NopUpdateAssemblyBaseHidden(void) {}
 
-void NopUpdateAssemblyBaseState1(void) {}
+void NopUpdateAssemblyBaseFree(void) {}
 
-void NopUpdateAssemblyBaseState2(void) {}
+void NopUpdateAssemblyBaseAwaitTouch(void) {}
 
-void NopUpdateAssemblyBaseState3(void) {}
+void NopUpdateAssemblyBaseDrag(void) {}
 
-void NopUpdateAssemblyBaseState4(void) {}
+void NopUpdateAssemblyBaseUnused4(void) {}
 
-void NopUpdateAssemblyBaseState5(void) {}
+void NopUpdateAssemblyBaseUnused5(void) {}
 
-void NopUpdateAssemblyBaseState6(void) {}
+void NopUpdateAssemblyBaseUnused6(void) {}
 
 void UpdateAssemblyBase(struct TestItem *item) {
     gAssemblyBaseUpdateFuncs[item->mState](item);
@@ -1892,39 +1897,39 @@ void SetupAssemblyCube(struct TestItem *item) {
     PlaceAssemblyCube(item);
 }
 
-void NopEnterAssemblyCubeState0(void) {}
+void NopEnterAssemblyCubeHidden(void) {}
 
-void NopEnterAssemblyCubeState1(void) {}
+void NopEnterAssemblyCubeFree(void) {}
 
-void NopEnterAssemblyCubeState2(void) {}
+void NopEnterAssemblyCubeAwaitTouch(void) {}
 
-void NopEnterAssemblyCubeState3(void) {}
+void NopEnterAssemblyCubeDrag(void) {}
 
-void NopEnterAssemblyCubeState4(void) {}
+void NopEnterAssemblyCubeUnused4(void) {}
 
-void NopEnterAssemblyCubeState5(void) {}
+void NopEnterAssemblyCubeUnused5(void) {}
 
-void NopEnterAssemblyCubeState6(void) {}
+void NopEnterAssemblyCubeUnused6(void) {}
 
 void EnterAssemblyCubeState(struct TestItem *item) {
     gAssemblyCubeEnterFuncs[item->mState](item);
 }
 
-void NopUpdateAssemblyCubeState0(void) {}
+void NopUpdateAssemblyCubeHidden(void) {}
 
-void UpdateAssemblyCubeState1(struct TestItem *item) {
+void UpdateAssemblyCubeFree(struct TestItem *item) {
     PlaceAssemblyCube(item);
 }
 
-void NopUpdateAssemblyCubeState2(void) {}
+void NopUpdateAssemblyCubeAwaitTouch(void) {}
 
-void NopUpdateAssemblyCubeState3(void) {}
+void NopUpdateAssemblyCubeDrag(void) {}
 
-void NopUpdateAssemblyCubeState4(void) {}
+void NopUpdateAssemblyCubeUnused4(void) {}
 
-void NopUpdateAssemblyCubeState5(void) {}
+void NopUpdateAssemblyCubeUnused5(void) {}
 
-void NopUpdateAssemblyCubeState6(void) {}
+void NopUpdateAssemblyCubeUnused6(void) {}
 
 void UpdateAssemblyCube(struct TestItem *item) {
     gAssemblyCubeUpdateFuncs[item->mState](item);
@@ -1984,39 +1989,39 @@ void SetupAssemblyPlate(struct TestItem *item) {
     PlaceAssemblyPlate(item);
 }
 
-void NopEnterAssemblyPlateState0(void) {}
+void NopEnterAssemblyPlateHidden(void) {}
 
-void NopEnterAssemblyPlateState1(void) {}
+void NopEnterAssemblyPlateFree(void) {}
 
-void NopEnterAssemblyPlateState2(void) {}
+void NopEnterAssemblyPlateAwaitTouch(void) {}
 
-void NopEnterAssemblyPlateState3(void) {}
+void NopEnterAssemblyPlateDrag(void) {}
 
-void NopEnterAssemblyPlateState4(void) {}
+void NopEnterAssemblyPlateUnused4(void) {}
 
-void NopEnterAssemblyPlateState5(void) {}
+void NopEnterAssemblyPlateUnused5(void) {}
 
-void NopEnterAssemblyPlateState6(void) {}
+void NopEnterAssemblyPlateUnused6(void) {}
 
 void EnterAssemblyPlateState(struct TestItem *item) {
     gAssemblyPlateEnterFuncs[item->mState](item);
 }
 
-void NopUpdateAssemblyPlateState0(void) {}
+void NopUpdateAssemblyPlateHidden(void) {}
 
-void UpdateAssemblyPlateState1(struct TestItem *item) {
+void UpdateAssemblyPlateFree(struct TestItem *item) {
     PlaceAssemblyPlate(item);
 }
 
-void NopUpdateAssemblyPlateState2(void) {}
+void NopUpdateAssemblyPlateAwaitTouch(void) {}
 
-void NopUpdateAssemblyPlateState3(void) {}
+void NopUpdateAssemblyPlateDrag(void) {}
 
-void NopUpdateAssemblyPlateState4(void) {}
+void NopUpdateAssemblyPlateUnused4(void) {}
 
-void NopUpdateAssemblyPlateState5(void) {}
+void NopUpdateAssemblyPlateUnused5(void) {}
 
-void NopUpdateAssemblyPlateState6(void) {}
+void NopUpdateAssemblyPlateUnused6(void) {}
 
 void UpdateAssemblyPlate(struct TestItem *item) {
     gAssemblyPlateUpdateFuncs[item->mState](item);
@@ -2088,39 +2093,39 @@ void SetupAssemblyBar(struct TestItem *item) {
     PlaceAssemblyBar(item);
 }
 
-void NopEnterAssemblyBarState0(void) {}
+void NopEnterAssemblyBarHidden(void) {}
 
-void NopEnterAssemblyBarState1(void) {}
+void NopEnterAssemblyBarFree(void) {}
 
-void NopEnterAssemblyBarState2(void) {}
+void NopEnterAssemblyBarAwaitTouch(void) {}
 
-void NopEnterAssemblyBarState3(void) {}
+void NopEnterAssemblyBarDrag(void) {}
 
-void NopEnterAssemblyBarState4(void) {}
+void NopEnterAssemblyBarUnused4(void) {}
 
-void NopEnterAssemblyBarState5(void) {}
+void NopEnterAssemblyBarUnused5(void) {}
 
-void NopEnterAssemblyBarState6(void) {}
+void NopEnterAssemblyBarUnused6(void) {}
 
 void EnterAssemblyBarState(struct TestItem *item) {
     gAssemblyBarEnterFuncs[item->mState](item);
 }
 
-void NopUpdateAssemblyBarState0(void) {}
+void NopUpdateAssemblyBarHidden(void) {}
 
-void UpdateAssemblyBarState1(struct TestItem *item) {
+void UpdateAssemblyBarFree(struct TestItem *item) {
     PlaceAssemblyBar(item);
 }
 
-void NopUpdateAssemblyBarState2(void) {}
+void NopUpdateAssemblyBarAwaitTouch(void) {}
 
-void NopUpdateAssemblyBarState3(void) {}
+void NopUpdateAssemblyBarDrag(void) {}
 
-void NopUpdateAssemblyBarState4(void) {}
+void NopUpdateAssemblyBarUnused4(void) {}
 
-void NopUpdateAssemblyBarState5(void) {}
+void NopUpdateAssemblyBarUnused5(void) {}
 
-void NopUpdateAssemblyBarState6(void) {}
+void NopUpdateAssemblyBarUnused6(void) {}
 
 void UpdateAssemblyBar(struct TestItem *item) {
     gAssemblyBarUpdateFuncs[item->mState](item);
@@ -2181,39 +2186,39 @@ void SetupAssemblyBall(struct TestItem *item) {
     PlaceAssemblyBall(item);
 }
 
-void NopEnterAssemblyBallState0(void) {}
+void NopEnterAssemblyBallHidden(void) {}
 
-void NopEnterAssemblyBallState1(void) {}
+void NopEnterAssemblyBallFree(void) {}
 
-void NopEnterAssemblyBallState2(void) {}
+void NopEnterAssemblyBallAwaitTouch(void) {}
 
-void NopEnterAssemblyBallState3(void) {}
+void NopEnterAssemblyBallDrag(void) {}
 
-void NopEnterAssemblyBallState4(void) {}
+void NopEnterAssemblyBallUnused4(void) {}
 
-void NopEnterAssemblyBallState5(void) {}
+void NopEnterAssemblyBallUnused5(void) {}
 
-void NopEnterAssemblyBallState6(void) {}
+void NopEnterAssemblyBallUnused6(void) {}
 
 void EnterAssemblyBallState(struct TestItem *item) {
     gAssemblyBallEnterFuncs[item->mState](item);
 }
 
-void NopUpdateAssemblyBallState0(void) {}
+void NopUpdateAssemblyBallHidden(void) {}
 
-void UpdateAssemblyBallState1(struct TestItem *item) {
+void UpdateAssemblyBallFree(struct TestItem *item) {
     PlaceAssemblyBall(item);
 }
 
-void NopUpdateAssemblyBallState2(void) {}
+void NopUpdateAssemblyBallAwaitTouch(void) {}
 
-void NopUpdateAssemblyBallState3(void) {}
+void NopUpdateAssemblyBallDrag(void) {}
 
-void NopUpdateAssemblyBallState4(void) {}
+void NopUpdateAssemblyBallUnused4(void) {}
 
-void NopUpdateAssemblyBallState5(void) {}
+void NopUpdateAssemblyBallUnused5(void) {}
 
-void NopUpdateAssemblyBallState6(void) {}
+void NopUpdateAssemblyBallUnused6(void) {}
 
 void UpdateAssemblyBall(struct TestItem *item) {
     gAssemblyBallUpdateFuncs[item->mState](item);

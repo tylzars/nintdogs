@@ -1,7 +1,7 @@
 #include "main/code_020517c0.h"
 #include "main/code_020208f4.h"
 
-static inline BOOL StartState655PairState(struct DogObject *dog, struct DogObject *otherDog, s32 state, s32 eventKind) {
+static inline BOOL StartDogPairState(struct DogObject *dog, struct DogObject *otherDog, s32 state, s32 eventKind) {
     if ((GetDogPairActionMask() & 0x80) == 0) {
         return PickDogConditionState(dog);
     }
@@ -15,7 +15,7 @@ static inline BOOL StartState655PairState(struct DogObject *dog, struct DogObjec
     return TRUE;
 }
 
-static inline BOOL RequestState655PartnerEvent(struct DogObject *dog, struct DogObject *otherDog, s32 eventKind) {
+static inline BOOL RequestPartnerDogEvent(struct DogObject *dog, struct DogObject *otherDog, s32 eventKind) {
     SetDogTarget(otherDog, (s16) (s32) dog->mDogIndex);
     RequestDogEvent(otherDog, eventKind);
     return TRUE;
@@ -39,7 +39,7 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
                     FinishDogTarget(dog);
                     return PickDogConditionState(dog);
                 case -1:
-                    return RequestState655PartnerEvent(dog, otherDog, 0x11);
+                    return RequestPartnerDogEvent(dog, otherDog, 0x11);
             }
             break;
         case 0x293:
@@ -61,18 +61,18 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
                         case 1:
                             return TryStartDogStepCallOrHop(dog);
                         case 2:
-                            return StartState655PairState(dog, otherDog, 0x26e, 0x17);
+                            return StartDogPairState(dog, otherDog, 0x26e, 0x17);
                     }
                     break;
                 case -1:
                 case 0:
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
-                            return RequestState655PartnerEvent(dog, otherDog, 0xf);
+                            return RequestPartnerDogEvent(dog, otherDog, 0xf);
                         case 1:
-                            return RequestState655PartnerEvent(dog, otherDog, 0x11);
+                            return RequestPartnerDogEvent(dog, otherDog, 0x11);
                         case 2:
-                            return StartState655PairState(dog, otherDog, 0x272, 0x15);
+                            return StartDogPairState(dog, otherDog, 0x272, 0x15);
                     }
             }
             break;
@@ -86,10 +86,10 @@ BOOL PickDogFacingHopNextFromValue3(struct DogObject *dog, struct DogObject *oth
                         case 0:
                             return TryStartDogStepCallOrHop(dog);
                         case 1:
-                            return RequestState655PartnerEvent(dog, otherDog, 0x11);
+                            return RequestPartnerDogEvent(dog, otherDog, 0x11);
                     }
                 case -1:
-                    return RequestState655PartnerEvent(dog, otherDog, 0x11);
+                    return RequestPartnerDogEvent(dog, otherDog, 0x11);
             }
             break;
     }

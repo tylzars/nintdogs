@@ -108,7 +108,7 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
     }
 }
 
-static inline BOOL IsItemState3To1_inline(const struct ItemObject *item) {
+static inline BOOL IsItemJustLetGo_inline(const struct ItemObject *item) {
     if (item->mStatus.mPrevUpdateState == 3 && item->mStatus.mState == 1) {
         return TRUE;
     }
@@ -147,7 +147,7 @@ void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, 
         RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (IsItemState3To1_inline(item) || IsOtherItemViewChange_inline(item)) {
+    if (IsItemJustLetGo_inline(item) || IsOtherItemViewChange_inline(item)) {
         RequestDogCameraState(camera, 0x15, -1, blend);
         gItemStateCameraHoldTimer = (s16) holdFrames;
         return;
@@ -196,7 +196,7 @@ void UpdateItemCategory6Camera(struct DogCamera *camera, s32 holdFrames, s32 ble
         RequestDogCameraState(camera, 0x12, item->mStatus.mHolderIndex, CAMERA_BLEND_DEFAULT);
         return;
     }
-    if (IsItemState3To1_inline(item) || IsOtherItemViewChange_inline(item)) {
+    if (IsItemJustLetGo_inline(item) || IsOtherItemViewChange_inline(item)) {
         RequestDogCameraState(camera, 0x15, -1, blend);
         gItemCategory6CameraHold[0] = (s16) holdFrames;
         return;

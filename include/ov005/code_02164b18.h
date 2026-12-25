@@ -40,7 +40,7 @@ BOOL IsBrushedDogClean(struct ItemObject *item);
 void SetupBrushItemForDog(struct ItemObject *item);
 void EnterBrushItemState(struct ItemObject *item);
 void SetBrushItemRot(struct ItemObject *item);
-void UpdateBrushItemState3(struct ItemObject *item);
+void UpdateBrushItemDrag(struct ItemObject *item);
 void UpdateBrushItemState(struct ItemObject *item);
 void UpdateBrushItemModel(struct ItemObject *item);
 
@@ -48,7 +48,7 @@ static inline struct BrushItemWork *GetGroomItemWork_inline(struct ItemObject *i
     return item->mWork;
 }
 
-static inline BOOL IsState1130ItemCategory8(s32 itemIndex) {
+static inline BOOL IsBrushItemAtIndex(s32 itemIndex) {
     struct ItemObject *item;
 
     item = GetItemOrNull_inline2(itemIndex);
@@ -77,7 +77,7 @@ static inline BOOL GetHeldStateItemLine(Vec3 *itemPos, Vec3 *linePoint) {
 
     touchInput = gFieldControl;
     itemIndex = touchInput->mItemIndex;
-    if (IsState1130ItemCategory8(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
+    if (IsBrushItemAtIndex(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
         item = GetItemOrNull_inline2(itemIndex);
         if (item != NULL && GetBrushTipPos(item, itemPos)) {
             cameraFront.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;

@@ -32,10 +32,10 @@ void UpdateShowerItemState(struct ItemObject *item) {
         default:
             return;
         case 2:
-            UpdateShowerItemState2(item);
+            UpdateShowerItemAwaitTouch(item);
             return;
         case 3:
-            UpdateShowerItemState3(item);
+            UpdateShowerItemDrag(item);
             return;
     }
 }
@@ -84,7 +84,7 @@ static inline struct SpongeWork *GetSpongeWork_inline(struct ItemObject *item) {
     return item->mWork;
 }
 
-void EnterSpongeItemState2(struct ItemObject *item) {
+void EnterSpongeItemAwaitTouch(struct ItemObject *item) {
     struct SpongeWork *work;
     void *dog;
     struct SPLManager *splManager;
@@ -132,12 +132,12 @@ void EnterSpongeItemState(struct ItemObject *item) {
             item->mStatus.mMoveLevel = 0;
             return;
         case 2:
-            EnterSpongeItemState2(item);
+            EnterSpongeItemAwaitTouch(item);
             return;
     }
 }
 
-void UpdateSpongeItemState2(struct ItemObject *item) {
+void UpdateSpongeItemAwaitTouch(struct ItemObject *item) {
     struct SpongeWork *work;
     void *dog;
     s32 distance;
@@ -171,7 +171,7 @@ void UpdateSpongeItemState2(struct ItemObject *item) {
     }
 }
 
-void UpdateSpongeItemState3(struct ItemObject *item) {
+void UpdateSpongeItemDrag(struct ItemObject *item) {
     struct SpongeWork *work;
     void *dog;
     s32 scale;
@@ -271,10 +271,10 @@ void UpdateSpongeItemState(struct ItemObject *item) {
         default:
             return;
         case 2:
-            UpdateSpongeItemState2(item);
+            UpdateSpongeItemAwaitTouch(item);
             return;
         case 3:
-            UpdateSpongeItemState3(item);
+            UpdateSpongeItemDrag(item);
             return;
     }
 }

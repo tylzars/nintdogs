@@ -2,4 +2,4 @@
 
 struct ItemObject;
 
-void UpdateBubbleState1(struct ItemObject *item);
+void UpdateBubbleFree(struct ItemObject *item);

@@ -292,7 +292,7 @@ void BlowBubble(struct ItemObject *item) {
     PlayItemSound(&item->mSound, 6);
 }
 
-void UpdateBubbleState2(struct ItemObject *item) {
+void UpdateBubbleAwaitTouch(struct ItemObject *item) {
     void *camera;
     struct BubbleWork *work;
 
@@ -329,7 +329,7 @@ static inline u16 NextBubbleRandom(void) {
     return seed & 0xfff;
 }
 
-void UpdateBubbleState3(struct ItemObject *item) {
+void UpdateBubbleDrag(struct ItemObject *item) {
     struct FieldControl *camera;
     struct BubbleWork *work;
     Vec3 *wandPos;

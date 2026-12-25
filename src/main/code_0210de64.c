@@ -86,7 +86,7 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
 }
 
 // Lets the bubble drift until it hits something or its time runs out.
-void UpdateBubbleState1(struct ItemObject *item) {
+void UpdateBubbleFree(struct ItemObject *item) {
     struct BubbleWork *bubble;
     struct ParticleEmitter *emitter;
     s32 speed;

@@ -218,7 +218,7 @@ void UpdateDogInfoFieldState(struct FieldControl *field) {
     }
 }
 
-void UpdateFieldState30(struct FieldControl *field) {
+void UpdateDogShowFieldState(struct FieldControl *field) {
     s32 phase;
 
     phase = field->mStep;
@@ -238,7 +238,7 @@ void UpdateFieldState30(struct FieldControl *field) {
     }
 }
 
-void UpdateFieldState32(struct FieldControl *field) {
+void UpdateNoMainFieldState32(struct FieldControl *field) {
     s32 phase;
 
     phase = field->mStep;
@@ -260,7 +260,7 @@ void UpdateFieldState32(struct FieldControl *field) {
     }
 }
 
-void UpdateFieldState31(struct FieldControl *field) {
+void UpdateNoMainFieldState31(struct FieldControl *field) {
     s32 phase;
 
     phase = field->mStep;

@@ -17,7 +17,7 @@ extern s32 gCameraPullBackTimer;
 
 void GetDogCameraOrbitPos(struct DogCamera *camera, Vec3 *pos);
 BOOL IsDogCameraEyeLow(struct DogCamera *camera);
-BOOL IsDogCameraInState18(struct DogCamera *camera);
+BOOL IsDogCameraDogSized(struct DogCamera *camera);
 void SetDogCameraSelectedDog(struct DogCamera *camera, s32 dogIndex);
 void ClearDogCameraSelectedDog(struct DogCamera *camera);
 void RequestDogCameraState(struct DogCamera *camera, s32 state, s32 dogIndex, s32 blend);

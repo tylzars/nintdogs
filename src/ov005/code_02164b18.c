@@ -327,7 +327,7 @@ void SetBrushItemRot(struct ItemObject *item) {
     }
 }
 
-void UpdateBrushItemState3(struct ItemObject *item) {
+void UpdateBrushItemDrag(struct ItemObject *item) {
     struct BrushItemWork *work;
     void *dog;
     void *sizedDog;
@@ -428,7 +428,7 @@ void UpdateBrushItemState(struct ItemObject *item) {
             SetBrushItemRot(item);
             return;
         case 3:
-            UpdateBrushItemState3(item);
+            UpdateBrushItemDrag(item);
             return;
     }
 }

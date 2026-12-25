@@ -46,7 +46,7 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
                 case 0:
                     return TryStartDogPairCircle_inline(dog);
                 case 1:
-                    return TryStartDogState717Or718_inline(dog);
+                    return TryStartDogStepPlay_inline(dog);
                 case 2:
                     return TryStartDogPairActionState_inline(dog, otherDog, 0x100, 0x26f, 0x18);
                 default:
@@ -60,7 +60,7 @@ BOOL PickDogCondition2PairState(struct DogObject *dog, struct DogObject *otherDo
                 case 0:
                     return TryStartDogPairCircle_inline(dog);
                 case 1:
-                    return TryStartDogState717Or718_inline(dog);
+                    return TryStartDogStepPlay_inline(dog);
                 case 2:
                     return TryStartDogPairActionState_inline(dog, otherDog, 0x100, 0x26f, 0x18);
                 default:

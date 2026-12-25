@@ -16,7 +16,7 @@ static inline BOOL IsTouchPointItemCategory10(s32 itemIndex) {
     return FALSE;
 }
 
-static inline BOOL IsTouchPointItemCategory9State3(s32 itemIndex) {
+static inline BOOL IsSpongeInUseAtIndex(s32 itemIndex) {
     struct ItemObject *item = GetItemOrNull_inline2(itemIndex);
 
     if (item != NULL && item->mStatus.mCategory == 9 && item->mStatus.mState == 3) {
@@ -147,7 +147,7 @@ BOOL SetDogStateByTouchPoint(struct DogObject *dog, BOOL testNearPoints) {
             sizeSquared = MUL_FIXED12_ROUNDED(sizeB, sizeA);
             if (IsTouchHeldNear(gDogFieldControl, &dog->mHeadTopPos, MUL_FIXED12_ROUNDED(sizeSquared, 0x1004))) {
                 dog->mStep = 0;
-                if (IsTouchPointItemCategory9State3(gFieldControl->mItemIndex)) {
+                if (IsSpongeInUseAtIndex(gFieldControl->mItemIndex)) {
                     SetDogState(dog, 0x447);
                 } else {
                     SetDogState(dog, 0x441);

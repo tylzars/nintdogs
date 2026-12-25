@@ -3310,7 +3310,7 @@ void UpdateDogBringItemAwaitTouch(struct DogObject *dog) {
         CancelFocusDogReservation(dog->mDogIndex);
         return;
     }
-    if (IsFieldDogCameraInState18()) {
+    if (IsFieldDogCameraDogSized()) {
         return;
     }
     ClearDogAction(dog);
@@ -3438,7 +3438,7 @@ void UpdateDogHoldItemState(struct DogObject *dog, BOOL hops) {
     if (TryEndDogItemHold(dog)) {
         return;
     }
-    if (!IsFieldDogCameraInState18()) {
+    if (!IsFieldDogCameraDogSized()) {
         ClearDogAction(dog);
         RemoveDogFromFrontRow(dog);
         PickDogConditionState(dog);
@@ -3591,7 +3591,7 @@ void UpdateDogTugItemState(struct DogObject *dog, BOOL randomSubAnim, BOOL jumps
     if (TryEndDogItemHold(dog)) {
         return;
     }
-    if (!IsFieldDogCameraInState18()) {
+    if (!IsFieldDogCameraDogSized()) {
         ClearDogAction(dog);
         RemoveDogFromFrontRow(dog);
         PickDogConditionState(dog);

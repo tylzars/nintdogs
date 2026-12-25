@@ -16,7 +16,7 @@ static inline BOOL TryStartDogPairState_inline(struct DogObject *dog, struct Dog
     return TRUE;
 }
 
-static inline BOOL SetDogState770_inline(struct DogObject *dog, struct DogObject *other) {
+static inline BOOL SetDogWalkAwayFromDogState_inline(struct DogObject *dog, struct DogObject *other) {
     FinishDogTarget(dog);
     if (!other) {
         return FALSE;
@@ -41,7 +41,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
                         case 0:
                             return TryStartDogPairCircle_inline(dog);
                         case 1:
-                            return TryStartDogState717Or718_inline(dog);
+                            return TryStartDogStepPlay_inline(dog);
                         case 2:
                             return TryStartDogPairState_inline(dog, other, 0x26f, 0x18);
                     }
@@ -52,7 +52,7 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
                         case 0:
                             return TryStartDogPairCircle_inline(dog);
                         case 1:
-                            return TryStartDogState717Or718_inline(dog);
+                            return TryStartDogStepPlay_inline(dog);
                         case 2:
                             return TryStartDogPairState_inline(dog, other, 0x26f, 0x18);
                     }
@@ -60,20 +60,20 @@ BOOL TryStartDogPairPlayAt100(struct DogObject *dog, struct DogObject *other) {
             }
             break;
         case 0x2ff:
-            return SetDogState770_inline(dog, other);
+            return SetDogWalkAwayFromDogState_inline(dog, other);
         case 0x300:
             reaction2 = PickDogPairReaction(dog, other);
             switch (reaction2) {
                 case 1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:
-                            return TryStartDogState717Or718_inline(dog);
+                            return TryStartDogStepPlay_inline(dog);
                         case 1:
                             return TryStartDogPairState_inline(dog, other, 0x26f, 0x18);
                     }
                     break;
                 case 0:
-                    return SetDogState770_inline(dog, other);
+                    return SetDogWalkAwayFromDogState_inline(dog, other);
                 case -1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:

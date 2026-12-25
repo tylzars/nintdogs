@@ -1356,7 +1356,7 @@ static inline s32 IsDogChasing_inline(struct DogObject *dog, s32 targetIndex) {
     return 0;
 }
 
-static inline s32 TryStartDogState717Or718_inline(struct DogObject *dog) {
+static inline s32 TryStartDogStepPlay_inline(struct DogObject *dog) {
     struct DogObject *other;
 
     other = GetDogTargetDog(dog);

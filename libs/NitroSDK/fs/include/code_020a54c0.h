@@ -43,7 +43,7 @@ void SetFieldCameraMode(s32 mode);
 s32 GetFieldCameraMode(void);
 s32 GetSelectedDogIndex(void);
 BOOL IsDogCameraLow(void);
-BOOL IsFieldDogCameraInState18(void);
+BOOL IsFieldDogCameraDogSized(void);
 void GetFieldCameraPos(Vec3 *pos);
 void SetSelectedDog(s32 dogIndex);
 void ClearSelectedDog(void);

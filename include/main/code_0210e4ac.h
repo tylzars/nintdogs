@@ -37,5 +37,5 @@ void PlaceBubbleBurstEmitter(struct ParticleEmitter *emitter);
 void PlaceBubbleRecycleEmitter(struct ParticleEmitter *emitter);
 void BurstBubble(struct ItemObject *item);
 void BlowBubble(struct ItemObject *item);
-void UpdateBubbleState2(struct ItemObject *item);
-void UpdateBubbleState3(struct ItemObject *item);
+void UpdateBubbleAwaitTouch(struct ItemObject *item);
+void UpdateBubbleDrag(struct ItemObject *item);

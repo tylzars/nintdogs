@@ -3835,13 +3835,13 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             if (gDogManager->mItemPlayState == 2) {
                 BOOL isItemHeld = FALSE;
                 BOOL isOwnItem = FALSE;
-                BOOL isItemState3 = FALSE;
+                BOOL isItemDragged = FALSE;
                 BOOL hasHeardBit = FALSE;
                 struct ItemObject *item = GetItemOrNullShort_inline(control->mItemIndex);
 
                 if (item != NULL) {
                     if (item->mStatus.mState == 3) {
-                        isItemState3 = TRUE;
+                        isItemDragged = TRUE;
                     }
                     if (IsItemHeld(item)) {
                         isItemHeld = TRUE;
@@ -3865,7 +3865,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                 } else if (isItemHeld) {
                     dog->mPromptKind = 2;
                     RequestDelayedVoiceAction(dog, 0, 0, PickVoiceDelay(dog));
-                } else if (isItemState3 || IsDogShowingCondition5(dog) || IsDogShowingCondition4(dog)) {
+                } else if (isItemDragged || IsDogShowingCondition5(dog) || IsDogShowingCondition4(dog)) {
                     dog->mPromptKind = 2;
                     if (IsBusyForAction2(dog)) {
                         return;

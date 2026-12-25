@@ -29,5 +29,5 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap);
 void RemoveShowerItem(struct ItemObject *item);
 BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd);
 void EnterShowerItemState(struct ItemObject *item);
-void UpdateShowerItemState2(struct ItemObject *item);
-void UpdateShowerItemState3(struct ItemObject *item);
+void UpdateShowerItemAwaitTouch(struct ItemObject *item);
+void UpdateShowerItemDrag(struct ItemObject *item);

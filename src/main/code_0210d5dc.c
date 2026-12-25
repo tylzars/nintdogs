@@ -25,13 +25,13 @@ void UpdateBubbleState(struct ItemObject *item) {
     state = item->mStatus.mState;
     switch (state) {
         case 2:
-            UpdateBubbleState2(item);
+            UpdateBubbleAwaitTouch(item);
             return;
         case 3:
-            UpdateBubbleState3(item);
+            UpdateBubbleDrag(item);
             return;
         case 1:
-            UpdateBubbleState1(item);
+            UpdateBubbleFree(item);
             return;
         case 0:
         default:

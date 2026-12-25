@@ -22,7 +22,7 @@ BOOL IsDogCameraEyeLow(struct DogCamera *camera) {
     return FALSE;
 }
 
-BOOL IsDogCameraInState18(struct DogCamera *camera) {
+BOOL IsDogCameraDogSized(struct DogCamera *camera) {
     return camera->mState == 0x12;
 }
 

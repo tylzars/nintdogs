@@ -93,8 +93,8 @@ BOOL IsDogCameraLow(void) {
     return IsDogCameraEyeLow(&gFieldCamera->mDogCamera);
 }
 
-BOOL IsFieldDogCameraInState18(void) {
-    return IsDogCameraInState18(&gFieldCamera->mDogCamera);
+BOOL IsFieldDogCameraDogSized(void) {
+    return IsDogCameraDogSized(&gFieldCamera->mDogCamera);
 }
 
 void GetFieldCameraPos(Vec3 *pos) {

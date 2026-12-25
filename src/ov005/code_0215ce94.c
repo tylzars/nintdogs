@@ -273,7 +273,7 @@ void UpdateDogBrushAimLeftPaw(struct DogObject *dog) {
     } else {
         touchInput = gFieldControl;
         itemIndex = touchInput->mItemIndex;
-        if (IsState1130ItemCategory8(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
+        if (IsBrushItemAtIndex(itemIndex) && (touchInput->mTouch.mFlags & 1) != 0) {
             item = GetItemOrNull_inline2(itemIndex);
             if (item != NULL && GetBrushTipPos(item, &itemPos)) {
                 GetDogJointWorldMtx(dog, &jointMtxA, 2);

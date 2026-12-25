@@ -572,13 +572,13 @@ void UpdateFieldControl(struct FieldControl *control) {
             UpdateAgilityEndFieldState(control);
             break;
         case 0x1e:
-            UpdateFieldState30(control);
+            UpdateDogShowFieldState(control);
             break;
         case 0x1f:
-            UpdateFieldState31(control);
+            UpdateNoMainFieldState31(control);
             break;
         case 0x20:
-            UpdateFieldState32(control);
+            UpdateNoMainFieldState32(control);
             break;
         case 0x21:
             UpdateDogSelectState(control);

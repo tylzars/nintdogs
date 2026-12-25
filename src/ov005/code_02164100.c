@@ -149,7 +149,7 @@ void EnterShowerItemState(struct ItemObject *item) {
     }
 }
 
-void UpdateShowerItemState2(struct ItemObject *item) {
+void UpdateShowerItemAwaitTouch(struct ItemObject *item) {
     struct ShowerWork *work;
     void *dog;
     s32 distance;
@@ -186,7 +186,7 @@ static inline struct ShowerWork *GetShowerWork(struct ItemObject *item) {
 }
 
 // The pen moves and tilts the shower; touched parts are rinsed.
-void UpdateShowerItemState3(struct ItemObject *item) {
+void UpdateShowerItemDrag(struct ItemObject *item) {
     struct ShowerWork *work;
     void *dog;
     s32 penX;
