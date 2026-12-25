@@ -8,7 +8,7 @@ struct BgImage {
     /* 00 */ BOOL mTransferPending;
     /* 04 */ s32 mCharSize;
     /* 08 */ void *mChars;
-    /* 0c */ struct Unk02073888B *mPalette;
+    /* 0c */ void *mPalette;
     /* 10 */ u16 *mScreenMaps[4];
     /* 20 */ s32 mBgCntLow2;
 };

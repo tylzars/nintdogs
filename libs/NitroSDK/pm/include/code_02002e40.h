@@ -33,11 +33,6 @@ struct Unk0200658cZ {
     /* 06 */ u16 mUnk_06;
 };
 
-struct Unk02073888B {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ void *mUnk_04;
-};
-
 struct ScriptData {
     /* 00 */ s32 mRoundKind;
     /* 04 */ s32 mLastRoundKind;

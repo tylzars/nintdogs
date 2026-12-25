@@ -112,7 +112,7 @@ void SPLBehavior_ApplyCollisionPlane(struct ParticleBehaviorCollisionPlane *a0, 
     }
 }
 
-void SPLBehavior_ApplyConvergence(struct Unk020856a8 *a0, ParticleInstance *a1) {
+void SPLBehavior_ApplyConvergence(struct ParticleBehaviorPoint *a0, ParticleInstance *a1) {
     s32 v1;
     s32 v2;
     s32 v3;
@@ -124,15 +124,15 @@ void SPLBehavior_ApplyConvergence(struct Unk020856a8 *a0, ParticleInstance *a1) 
     s32 v9;
 
     v1 = a1->mOffset.x;
-    v2 = a0->mUnk_0c;
-    v3 = a0->mUnk_00 - v1;
+    v2 = a0->mFactor;
+    v3 = a0->mPointX - v1;
     a1->mOffset.x = v1 + MUL_FIXED12_ROUNDED(v2, v3);
     v4 = a1->mOffset.y;
-    v5 = a0->mUnk_0c;
-    v6 = a0->mUnk_04 - v4;
+    v5 = a0->mFactor;
+    v6 = a0->mPointY - v4;
     a1->mOffset.y = v4 + MUL_FIXED12_ROUNDED(v5, v6);
     v7 = a1->mOffset.z;
-    v8 = a0->mUnk_0c;
-    v9 = a0->mUnk_08 - v7;
+    v8 = a0->mFactor;
+    v9 = a0->mPointZ - v7;
     a1->mOffset.z = v7 + MUL_FIXED12_ROUNDED(v8, v9);
 }

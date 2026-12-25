@@ -7,7 +7,7 @@ struct NNSG2dCharacterData {
     /* 02 */ u16 mW;
     /* 04 */ void *mPixelFmt;
     /* 08 */ u32 mMappingType;
-    /* 0c */ struct Unk02073888B *mCharacterFmt;
+    /* 0c */ u32 mCharacterFmt;
     /* 10 */ s32 mSzByte;
     /* 14 */ void *mRawData;
 };
