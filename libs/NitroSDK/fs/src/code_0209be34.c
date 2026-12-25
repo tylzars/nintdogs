@@ -506,8 +506,8 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(value, fileNames->mBgNclrName, fileNames->mBgNcgrName, "", fileNames->mBgNscrName);
-    gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 1;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     shopKind = params->mShopKind;
     switch (shopKind) {
         case 0:

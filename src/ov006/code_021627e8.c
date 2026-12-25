@@ -39,7 +39,7 @@ s32 CreateAgilityObjects(s32 *heap) {
                     InitAgilityHurdleB(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
                     break;
                 case 2:
-                    func_ov006_021625d0(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
+                    InitAgilityTunnel(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
                     break;
                 case 3:
                     InitAgilitySeesaw(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i), i);

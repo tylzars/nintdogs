@@ -17,7 +17,7 @@ void InitMusicBox(void) {
     box->mBoxNo = 0;
     box->mIsLoaded = FALSE;
     box->mIsTurned = FALSE;
-    func_02070efc(&gMusicBox.mHandle);
+    NNS_SndHandleInit(&gMusicBox.mHandle);
     box->mData = NULL;
     box->mPan = 0;
     box->mIsPanFalling = FALSE;
@@ -112,7 +112,7 @@ void TurnMusicBox(s32 turn) {
                 *panFalling = 0;
             }
         }
-        func_02070d7c(handle, 0xffff, *pan);
+        NNS_SndPlayerSetTrackPan(handle, 0xffff, *pan);
     } else if (turn < 0) {
         while (*progress <= 0) {
             if (*noteIndex > 0) {
@@ -147,7 +147,7 @@ void TurnMusicBox(s32 turn) {
                 *panFalling = 0;
             }
         }
-        func_02070d7c(handle, 0xffff, *pan);
+        NNS_SndPlayerSetTrackPan(handle, 0xffff, *pan);
     }
 }
 
@@ -162,7 +162,7 @@ void UpdateMusicBox(void) {
     if (!box->mIsTurned) {
         handle = &box->mHandle;
         if (box->mBoxNo == 3 && *handle != NULL) {
-            func_02070f88(handle, 0xa);
+            NNS_SndPlayerStopSeq(handle, 0xa);
             NNS_SndHandleReleaseSeq(handle);
         }
     }

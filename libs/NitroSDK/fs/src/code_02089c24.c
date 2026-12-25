@@ -96,10 +96,10 @@ BOOL StopRecordSound(s32 fadeFrames) {
         work->mSilentFrames = 0;
         work->mIsEndNoiseOn = FALSE;
         if (*noiseHandle != NULL) {
-            func_02070f88(noiseHandle, fadeFrames);
+            NNS_SndPlayerStopSeq(noiseHandle, fadeFrames);
         }
         if (work->mMusicHandle != NULL) {
-            func_02070f88(&work->mMusicHandle, fadeFrames);
+            NNS_SndPlayerStopSeq(&work->mMusicHandle, fadeFrames);
             return TRUE;
         }
     }
@@ -132,10 +132,10 @@ void UpdateRecordSound(void) {
                 beatVar = -1;
                 speed = work->mSpeedOffset + 0x100;
                 pitchTable = gMusic.mPitchCentTable;
-                func_02070cec(&work->mMusicHandle, speed);
-                func_02070dac(&work->mMusicHandle, 0xffff, pitchTable[work->mSpeedOffset + 0x64]);
+                NNS_SndPlayerSetTempoRatio(&work->mMusicHandle, speed);
+                NNS_SndPlayerSetTrackPitch(&work->mMusicHandle, 0xffff, pitchTable[work->mSpeedOffset + 0x64]);
                 if (!work->mIsScratching) {
-                    func_02070dac(noiseHandle, 0xffff, work->mSpeedOffset << 1);
+                    NNS_SndPlayerSetTrackPitch(noiseHandle, 0xffff, work->mSpeedOffset << 1);
                 }
                 NNS_SndPlayerReadVariable(&work->mMusicHandle, 3, &beatVar);
                 beat = beatVar;
@@ -161,18 +161,18 @@ void UpdateRecordSound(void) {
                 UpdateVoiceRecording();
             }
         } else if (work->mSilentFrames == 0 && work->mIsRecordPlaying) {
-            func_02070f88(noiseHandle, 0x3c);
+            NNS_SndPlayerStopSeq(noiseHandle, 0x3c);
             work->mRecordPlayPos = -1;
             work->mIsScratching = FALSE;
         }
     }
     if (work->mIsEndNoiseOn) {
         if (!work->mIsEndNoiseRequested) {
-            func_02070f88(noiseHandle, 0);
+            NNS_SndPlayerStopSeq(noiseHandle, 0);
             work->mIsEndNoiseOn = FALSE;
         }
         if (*noiseHandle != NULL) {
-            func_02070dac(noiseHandle, 0xffff, work->mSpeedOffset << 1);
+            NNS_SndPlayerSetTrackPitch(noiseHandle, 0xffff, work->mSpeedOffset << 1);
         }
         work->mIsEndNoiseRequested = FALSE;
     } else if (work->mMusicHandle == NULL && work->mIsRecordPlaying &&
@@ -184,7 +184,7 @@ void UpdateRecordSound(void) {
         return;
     }
     if (*noiseHandle == NULL || !work->mIsScratchRequested) {
-        func_02070f88(noiseHandle, 0);
+        NNS_SndPlayerStopSeq(noiseHandle, 0);
         work->mIsScratching = FALSE;
     }
     work->mIsScratchRequested = FALSE;
@@ -212,7 +212,7 @@ void SetRecordModulation(s32 penDelta) {
     if (depth > 0xff) {
         depth = 0xff;
     }
-    func_02070d1c(&work->mMusicHandle, 0xffff, speed);
+    NNS_SndPlayerSetTrackModSpeed(&work->mMusicHandle, 0xffff, speed);
     SetSndTrackParam1a(&work->mMusicHandle, 0xffff, depth);
 }
 
@@ -239,16 +239,16 @@ void PauseRecordSound(s32 pause) {
                 StopRecordSound(0);
             }
         } else {
-            func_02070f08(&work->mMusicHandle, pause);
+            NNS_SndPlayerPause(&work->mMusicHandle, pause);
         }
     } else if (pause == 0 && gItemSoundWork.mRecordKind == 0x64) {
         StartRecordSoundAt(0x64, work->mPausedSeqPos);
     }
     if (pause != 0) {
-        func_02070f88(&work->mRecordNoiseHandle, 0);
+        NNS_SndPlayerStopSeq(&work->mRecordNoiseHandle, 0);
         return;
     }
-    func_02070f88(&work->mRecordNoiseHandle, 0);
+    NNS_SndPlayerStopSeq(&work->mRecordNoiseHandle, 0);
     noiseHandle = &gMusic.mRecordNoiseHandle;
     NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 6);
     NNS_SndPlayerMoveVolume(noiseHandle, 0x7f, 0);
@@ -288,7 +288,7 @@ void PlayRecordScratchSound(s32 delta, BOOL isOnRecord) {
     noiseHandle = &gMusic.mRecordNoiseHandle;
     if (isOnRecord) {
         if (work->mMusicHandle != NULL) {
-            func_02070f88(&work->mMusicHandle, 0);
+            NNS_SndPlayerStopSeq(&work->mMusicHandle, 0);
         }
         if (!work->mIsScratching) {
             NNS_SndArcPlayerStartSeqArc(noiseHandle, 0x30, 8);
@@ -318,7 +318,7 @@ void PlayRecordScratchSound(s32 delta, BOOL isOnRecord) {
         if (speed > maxSpeed) {
             speed = maxSpeed;
         }
-        func_02070dac(noiseHandle, 0xffff, speed >> pitchShift);
+        NNS_SndPlayerSetTrackPitch(noiseHandle, 0xffff, speed >> pitchShift);
         volume = baseVolume + (speed >> volumeShift);
         if (volume > 0x7f) {
             volume = 0x7f;
@@ -438,8 +438,8 @@ void UpdateHeldSound(struct SoundEmitter *emitter) {
 }
 
 struct ItemSoundWork *InitItemSound(void) {
-    func_02070efc(&gItemSoundWork.mPosPlayer);
-    func_02070efc(&gItemSoundWork.mVariablePosPlayer);
+    NNS_SndHandleInit(&gItemSoundWork.mPosPlayer);
+    NNS_SndHandleInit(&gItemSoundWork.mVariablePosPlayer);
     gItemSoundWork.mRecordKind = -1;
     gItemSoundWork.mPianoInstrument = 0;
     gItemSoundWork.mSetupKind = -1;
@@ -519,9 +519,9 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                     FS_CloseFile(&pitchFile);
                     gMusic.mPitchCentTable = pitchTable;
                 }
-                func_0207306c(soundKind->mGroupNo, heap);
+                NNS_SndArcLoadGroup(soundKind->mGroupNo, heap);
                 if (recordSeqNo != 0xff) {
-                    func_02073034(soundKind->mSeqNo, heap);
+                    NNS_SndArcLoadSeq(soundKind->mSeqNo, heap);
                     recordCase = recordSeqNo - 0x3a;
                     switch (recordCase) {
                         case 5:
@@ -563,10 +563,10 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                     }
                     if (soundKind->mGroupNo != 0xff) {
                         if (kind == 0x49 && !IsVoiceRecorded() && !gSoundWork.mUsePartnerVoice) {
-                            func_0207306c(0x60, subHeap);
+                            NNS_SndArcLoadGroup(0x60, subHeap);
                             isWithoutVoice = TRUE;
                         } else {
-                            func_0207306c(soundKind->mGroupNo, subHeap);
+                            NNS_SndArcLoadGroup(soundKind->mGroupNo, subHeap);
                         }
                     }
                     if (kind == 0x4d) {
@@ -613,7 +613,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
                             case 0x20:
                             case 0x21:
                             case 0x7e:
-                                func_02073034(seqNo, subHeap);
+                                NNS_SndArcLoadSeq(seqNo, subHeap);
                                 PlayJingle(0x7f);
                                 break;
                             default:
@@ -634,7 +634,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
         if (emitter->mPlayerCount > 0) {
             handle = emitter->mPlayers;
             do {
-                func_02070efc(handle);
+                NNS_SndHandleInit(handle);
                 emitter->mSoundIndices[slot] = 0;
                 emitter->mSeqArcNos[slot] = soundKind->mSeqArcNo;
                 slot++;
@@ -649,7 +649,7 @@ BOOL SetupItemSound(struct SoundEmitter *emitter, s32 kind) {
         offset = kind - 0x3e;
         itemWork->mSetupKind = kind;
         if (offset <= 1) {
-            gJingle.mUnk_10 = TRUE;
+            gJingle.mCanPlayFieldEnterJingle = TRUE;
         }
         return TRUE;
     }
@@ -943,7 +943,7 @@ void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos) {
             slotBit = 1 << i;
             if (emitter->mLoopFlags != 0 && (emitter->mLoopFlags & slotBit) != 0 &&
                 (emitter->mRefreshFlags & slotBit) == 0) {
-                func_02070f88(handle, 0);
+                NNS_SndPlayerStopSeq(handle, 0);
                 emitter->mLoopFlags &= ~slotBit;
                 emitter->mRequestValueFlags &= ~slotBit;
                 if (emitter->mKind >= 0x40 && emitter->mKind <= 0x42) {
@@ -1023,14 +1023,14 @@ void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos) {
                     }
                 } else {
                     volume = 0;
-                    func_02070f88(handle, volume);
+                    NNS_SndPlayerStopSeq(handle, volume);
                     if (emitter->mLoopFlags & slotBit) {
                         emitter->mLoopFlags ^= slotBit;
                     }
                 }
                 NNS_SndPlayerSetVolume(handle, volume);
                 if (pos != NULL) {
-                    func_02070d7c(handle, gItemTrackMask, ComputeSoundPan(pos));
+                    NNS_SndPlayerSetTrackPan(handle, gItemTrackMask, ComputeSoundPan(pos));
                 }
                 if (emitter->mRequestValueFlags & slotBit) {
                     s32 pitch;
@@ -1041,7 +1041,7 @@ void UpdateItemSound(struct SoundEmitter *emitter, Vec3 *pos) {
                     } else {
                         pitch = emitter->mPitches[i];
                     }
-                    func_02070dac(handle, gItemTrackMask, pitch);
+                    NNS_SndPlayerSetTrackPitch(handle, gItemTrackMask, pitch);
                 }
             }
             if ((emitter->mReservedFlags & slotBit) && *handle == NULL) {
@@ -1080,7 +1080,7 @@ void ReleaseItemSound(struct SoundEmitter *emitter) {
         handle = &emitter->mPlayers[i];
         slotBit = 1 << i;
         if (handle != NULL) {
-            func_02070f88(handle, 0);
+            NNS_SndPlayerStopSeq(handle, 0);
             emitter->mRefreshFlags &= ~slotBit;
             emitter->mLoopFlags &= ~slotBit;
             emitter->mRequestValueFlags &= ~slotBit;
@@ -1121,7 +1121,7 @@ void SetPianoInstrument(s32 instrument) {
     groupNo = gPianoGroupNos[set];
     gItemSoundWork.mPianoInstrument = set;
     ResetSoundSubHeap();
-    func_0207306c(groupNo, subHeap);
+    NNS_SndArcLoadGroup(groupNo, subHeap);
     if (groupNo == 0x65) {
         voiceBuffer = NNS_SndHeapAlloc(gSoundWork.mSubHeap, 0x13950, NULL, NULL, 0);
         SplitVoiceIntoKeys16Bit(voiceBuffer, GetActiveVoice(), 0x4e, 0, 0xd, TRUE);
@@ -1260,13 +1260,13 @@ void InitDogSound(void *emitterData, s32 dogIndex, struct DogSaveData *saveData)
         emitter->mPitches[i] = 0;
         emitter->mRequestValues[i] = 0;
     }
-    func_0207306c(soundSet[0], gSoundWork.mHeap);
+    NNS_SndArcLoadGroup(soundSet[0], gSoundWork.mHeap);
     SaveSoundHeapLevel(2);
-    func_02070b98(dogIndex, saveData->mDriftStats[10]);
-    func_02070b98(dogIndex + 4, 0x1000 - saveData->mScale << 0xb >> 0x10);
+    NNS_SndPlayerWriteGlobalVariable(dogIndex, saveData->mDriftStats[10]);
+    NNS_SndPlayerWriteGlobalVariable(dogIndex + 4, 0x1000 - saveData->mScale << 0xb >> 0x10);
     emitter->mPlayerCount = 3;
     for (i = 0; i < emitter->mPlayerCount; i++) {
-        func_02070efc(&emitter->mPlayers[i]);
+        NNS_SndHandleInit(&emitter->mPlayers[i]);
         emitter->mSoundIndices[i] = 0;
         emitter->mSeqArcNos[i] = soundSet[1];
     }
@@ -1292,7 +1292,7 @@ s32 PlayDogSound(struct DogSoundEmitter *emitter, s32 soundIndex) {
         for (i = 0; i < emitter->mPlayerCount; i++) {
             if (emitter->mPlayers[i] != NULL && soundIndex == emitter->mSoundIndices[i]) {
                 slot = i;
-                func_02070f88(&emitter->mPlayers[i], 0);
+                NNS_SndPlayerStopSeq(&emitter->mPlayers[i], 0);
                 break;
             }
         }
@@ -1440,12 +1440,12 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
         soundIndex = emitter->mSoundIndices[i];
         slotBit = 1 << i;
         if (state == -0xb) {
-            func_02070f88(handle, 0xa);
+            NNS_SndPlayerStopSeq(handle, 0xa);
             emitter->mLoopFlags &= ~slotBit;
             emitter->mRequestValueFlags &= ~slotBit;
         } else {
             if (emitter->mLoopFlags != 0 && (emitter->mLoopFlags & slotBit) && !(emitter->mRefreshFlags & slotBit)) {
-                func_02070f88(handle, 0);
+                NNS_SndPlayerStopSeq(handle, 0);
                 emitter->mLoopFlags &= ~slotBit;
                 emitter->mRequestValueFlags &= ~slotBit;
             }
@@ -1461,7 +1461,7 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
                     } else {
                         NNS_SndArcPlayerStartSeqArcEx(handle, dogIndex, -1, -1, emitter->mSeqArcNos[i], soundIndex);
                         if (emitter->mPitches[i] != 0) {
-                            func_02070dac(handle, gDogTrackMask, emitter->mPitches[i]);
+                            NNS_SndPlayerSetTrackPitch(handle, gDogTrackMask, emitter->mPitches[i]);
                         }
                     }
                     NNS_SndPlayerWriteVariable(handle, 8, dogIndex);
@@ -1491,7 +1491,7 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
                     volume = volume * (s32) (farDistance - distance) / (farDistance - nearDistance);
                 } else {
                     volume = 0;
-                    func_02070f88(handle, volume);
+                    NNS_SndPlayerStopSeq(handle, volume);
                     if (emitter->mLoopFlags & slotBit) {
                         emitter->mLoopFlags ^= slotBit;
                     }
@@ -1518,10 +1518,10 @@ void UpdateDogSound(struct DogSoundEmitter *emitter, Vec3 *pos) {
                 }
             }
             if (soundIndex >= 0x29 && soundIndex <= 0x2e && volume < 0x1e) {
-                func_02070f88(handle, 0);
+                NNS_SndPlayerStopSeq(handle, 0);
             } else {
                 NNS_SndPlayerSetVolume(handle, volume);
-                func_02070d7c(handle, gDogTrackMask, ComputeSoundPan(pos));
+                NNS_SndPlayerSetTrackPan(handle, gDogTrackMask, ComputeSoundPan(pos));
             }
         }
         if ((emitter->mBusyFlags & slotBit) && *handle == NULL) {
@@ -1564,7 +1564,7 @@ s32 AllocEmitterPlayer(void *emitterData) {
 }
 
 s32 StopItemSound(struct SoundEmitter *emitter, s32 seqArcNo, s32 index) {
-    func_02070f18(seqArcNo, index, 0);
+    StopSeqPlayersBySeqNoAndArc(seqArcNo, index, 0);
     return -1;
 }
 
@@ -1574,7 +1574,7 @@ void ReleaseEmitterPlayers(struct DogSoundEmitter *emitter) {
     for (i = 0; i < emitter->mPlayerCount; i++) {
         handle = &emitter->mPlayers[i];
         if (*handle != NULL) {
-            func_02070f88(handle, 0);
+            NNS_SndPlayerStopSeq(handle, 0);
         }
     }
     emitter->mPlayerCount = 0;

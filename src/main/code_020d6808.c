@@ -410,7 +410,7 @@ void *CreateFieldView3d(void *heap) {
     }
     if (gFieldSetup->mMode == 3) {
         gFieldWork->mAgilityObjects = CreateAgilityObjects(heap);
-        func_ov006_0216341c(heap);
+        InitAgiMap(heap);
     }
     SetLightingMode(GetFieldTableEntry(gField->mFieldIndex)->mLightingMode);
     InitView3dParams(&viewParams);
@@ -523,7 +523,7 @@ void *CreateFieldView3d(void *heap) {
     AddView3dNode(view, groupNode);
     CreateDogShadowsAndTan(heap, groupNode);
     if (gFieldWork->mAgilityObjects != 0) {
-        func_ov006_0216278c(view);
+        AddAgilityObjectsToView(view);
     }
     hasBathOverlay = *(&gLoadedOverlayIndex) == 0x17 ? GetBath() != NULL : FALSE;
     if (hasBathOverlay) {
@@ -545,8 +545,8 @@ void ReleaseField(void) {
     ResetMessageWindow();
     ClearFieldCameraPointers();
     if (gFieldWork->mAgilityObjects != 0) {
-        func_ov006_02163408();
-        func_ov006_021627a8();
+        ClearAgiMapPointer();
+        ReleaseAgilityObjects();
     }
     hasBathOverlay = gLoadedOverlayIndex == 0x17 ? GetBath() != NULL : FALSE;
     if (hasBathOverlay) {
@@ -874,7 +874,7 @@ s32 LoadField(void *args) {
     ApplyFieldDisplay();
     UploadCompeLogo();
     if ((gScreenSwap->mFlags & 1) != 0) {
-        gMessageWindow->mUnk_a8 = FALSE;
+        gMessageWindow->mIsUploaded = FALSE;
     } else {
         UploadMessageWindow();
     }

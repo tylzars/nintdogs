@@ -304,7 +304,7 @@ void UpdateDogShowScript(struct ScriptScene *script) {
         case 0x10:
             waitFrames = script->mHoldFrames;
             script->mHoldFrames = waitFrames + 1;
-            if (waitFrames >= (u32) (gPanel->mDogShowPointText.mUnk_18 * 0x3c)) {
+            if (waitFrames >= (u32) (gPanel->mDogShowPointText.mHoldSeconds * 0x3c)) {
                 return;
             }
             if (waitFrames < 0x136) {
@@ -500,8 +500,8 @@ void InitScriptScene(struct ScriptScene *state) {
         reloadBg = TRUE;
     }
     if (reloadBg) {
-        gConsole->mTextBoxPool.mUnk_7350 = 1;
-        gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+        gConsole->mTextBoxPool.mSubBgSetupKind = 1;
+        gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
         LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     }
     objectShown = state->mTalkKind;

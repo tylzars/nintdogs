@@ -931,7 +931,7 @@ void RequestDogEvent(struct DogObject *dog, s32 event);
 BOOL IsDogInPatternTrickState(struct DogObject *dog);
 BOOL DoesDogTargetOrHoldItem(struct DogObject *dog);
 BOOL IsDogStayFrontAction(struct DogObject *dog);
-s32 func_02026fc8(void);
+s32 ReturnFalseDogItemUse(void);
 void ClearDogReaction(struct DogObject *dog);
 s32 GetDogTouchedSpot(void *object);
 BOOL ShouldDogStopAttending(struct DogObject *dog);

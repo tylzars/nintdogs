@@ -12,12 +12,12 @@
 #define DOG_CAMERA_MODE3_DOGS 2
 
 struct Unk020ea1a0 {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
+    /* 0 */ s16 mKind;
+    /* 2 */ u16 mItemId;
 };
 
 struct CircleWipeState {
-    /* 000 */ u16 mUnk_00;
+    /* 000 */ u16 mStarted;
     /* 002 */ u16 mUnk_02;
     /* 004 */ u16 mState;
     /* 006 */ s16 mWipeFrames;

@@ -194,8 +194,8 @@ void NopMapSceneAfterTransfer(void) {}
 
 void SetupMapSceneEnter(struct MenuScene *frames) {
     frames->mStateFrames = 0;
-    gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 3;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x2b, "/ht_map_bg_00.NCLR", "/ht_map_bg_00.NCGR", "", "/ht_map_bg_00.NSCR");
     PlayMapEnterSound();
     StartSubFadeToClear(0x10);

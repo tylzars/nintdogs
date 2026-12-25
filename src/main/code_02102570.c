@@ -50,7 +50,7 @@ s32 GetCellPalette(s32 layer, s32 cell) {
     return (u32) (attr->mAttr2 << 0x10) >> 0x1c;
 }
 
-void func_02102c34(s32 layer, s32 cell, s32 bits) {
+void SetCellBlend(s32 layer, s32 cell, s32 bits) {
     s32 image;
     s32 recordCount;
     struct ObjRecord *attr;

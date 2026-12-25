@@ -44,9 +44,9 @@ struct JoyTestTransferPointer {
 extern u8 gJoyTestBlockDataName[];
 extern s16 gJoyTestState;
 extern s32 gJoyTestStep;
-extern struct Unk020e565c *gJoyTestRecvData;
+extern struct NetData *gJoyTestRecvData;
 extern struct JoyTestWork *gJoyTestView3d;
-extern struct Unk020e565c *gJoyTestSendData;
+extern struct NetData *gJoyTestSendData;
 extern struct JoyTestTransferPointer gJoyTestTransfer;
 extern s64 gJoyTestDataRequestTick;
 

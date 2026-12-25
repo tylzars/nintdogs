@@ -69,7 +69,7 @@ void InitAgPoint(struct AgPointScreen *screen) {
     screen->mNextBg = 0;
     screen->mBgTimer = 0;
     screen->mBgShowTimer = 0;
-    screen->mUnk_184 = FALSE;
+    screen->mMainStarted = FALSE;
     if (gConsole->mMode == 8) {
         SetLayerRects(0, NULL);
         SetLayerCellLayout(0, NULL);
@@ -138,7 +138,7 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
 
 void SetupAgPointMain(struct AgPointScreen *screen) {
     screen->mStateFrames = 0;
-    screen->mUnk_184 = TRUE;
+    screen->mMainStarted = TRUE;
 }
 
 void AdvanceAgPointMain(struct AgPointScreen *screen) {

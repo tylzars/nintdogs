@@ -12,7 +12,7 @@ struct CarWork {
     /* 04 */ s32 mSpinTimer;
     /* 08 */ s32 mSpeed;
     /* 0c */ s32 mSpeedLimit;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mReverseSpeedLimit;
     /* 14 */ s32 mAccel;
     /* 18 */ s32 mReverseAccel;
     /* 1c */ s32 mTurnBoost;

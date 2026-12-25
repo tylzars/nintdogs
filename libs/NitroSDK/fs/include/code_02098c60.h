@@ -13,7 +13,7 @@ extern struct VoiceClip *gVoiceDecodeSource;
 extern s32 gVoiceDecodeOffset;
 extern BOOL gVoiceCheckpointsBuilt;
 extern BOOL gVoiceDecodedForRecord;
-extern s32 data_02154e40;
+extern s32 gHasRecordedVoiceClip;
 extern BOOL gVoiceRecordStopping;
 extern BOOL gVoiceRecording;
 extern u32 gVoiceRecordPos;

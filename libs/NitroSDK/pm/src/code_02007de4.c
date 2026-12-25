@@ -2181,7 +2181,7 @@ void UpdateDogState1144(struct DogObject *dog) {
     entry = GetMapToolEntry(0xd, isPathDone);
     if (entry != NULL) {
         mapData = gMapToolData;
-        path = &mapData->mPaths[(s16) entry->mUnk_20];
+        path = &mapData->mPaths[(s16) entry->mParam];
         if (path != NULL && (point = &mapData->mPathPoints[(s16) (path->mFirstPointIndex + dog->mStep)]) != NULL) {
             easeRate = dog->mStateValue + 0x20;
             dog->mStateValue = easeRate;
@@ -2253,7 +2253,7 @@ void UpdateDogState1145(struct DogObject *dog) {
     entry = GetMapToolEntry(0xc, isPathDone);
     if (entry != NULL) {
         mapData = gMapToolData;
-        path = &mapData->mPaths[(s16) entry->mUnk_20];
+        path = &mapData->mPaths[(s16) entry->mParam];
         if (path != NULL && (point = &mapData->mPathPoints[(s16) (path->mFirstPointIndex + dog->mStep)]) != NULL) {
             easeRate = dog->mStateValue + 0x20;
             dog->mStateValue = easeRate;

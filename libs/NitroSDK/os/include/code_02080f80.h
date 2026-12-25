@@ -8,7 +8,7 @@ struct GgidRecord {
     /* 0 */ s32 mGgid;
     /* 4 */ u8 mUnk_04;
     /* 5 */ u8 pad_05[0x7];
-    /* c */ u8 mUnk_0c[0xc];
+    /* c */ u8 mData[0xc];
 };
 
 struct ParticleFileHeader {
@@ -56,13 +56,13 @@ struct ParticleEmitter {
     /* 74 */ s32 mUnk_74;
 };
 
-struct Unk021444acB {
+struct ParticleAllocAndEmitters {
     /* 0 */ void *(*mAlloc)(u32);
     /* 4 */ struct ParticleList mActiveEmitters;
 };
 
 struct SPLManager {
-    /* 00 */ struct Unk021444acB mAllocAndEmitters;
+    /* 00 */ struct ParticleAllocAndEmitters mAllocAndEmitters;
     /* 0c */ struct ParticleList mFreeEmitters;
     /* 14 */ struct ParticleList mFreeParticles;
     /* 1c */ struct ParticleResource *mResources;

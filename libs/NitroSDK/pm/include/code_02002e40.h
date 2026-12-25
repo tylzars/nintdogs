@@ -27,10 +27,10 @@ struct StartupMemory {
 };
 
 struct Unk0200658cZ {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
+    /* 00 */ u16 mX;
+    /* 02 */ u16 mY;
+    /* 04 */ u16 mTouch;
+    /* 06 */ u16 mValidity;
 };
 
 struct ScriptData {

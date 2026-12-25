@@ -16,68 +16,68 @@
 #include "main/code_020dc7dc.h"
 #include "main/code_020ee564.h"
 
-const s8 data_ov006_02163d84[5][8][2][2] = {{{{0, -10}, {0, 10}},
-                                             {{0, -10}, {0, 10}},
-                                             {{-8, 0}, {8, 0}},
-                                             {{0, 10}, {0, -10}},
-                                             {{0, 10}, {0, -10}},
-                                             {{0, 10}, {0, -10}},
-                                             {{8, 0}, {-8, 0}},
-                                             {{0, -10}, {0, 10}}},
-                                            {{{-3, -13}, {3, 13}},
-                                             {{-3, -13}, {3, 13}},
-                                             {{-8, -4}, {8, 4}},
-                                             {{-3, 13}, {3, -13}},
-                                             {{-3, 13}, {3, -13}},
-                                             {{3, 13}, {-3, -13}},
-                                             {{8, 4}, {-8, -4}},
-                                             {{3, -13}, {-3, 13}}},
-                                            {{{4, -6}, {32, 22}},
-                                             {{4, -5}, {28, -5}},
-                                             {{-5, -8}, {24, -32}},
-                                             {{-7, -4}, {-7, -28}},
-                                             {{-4, 6}, {-32, -22}},
-                                             {{-4, 5}, {-28, -5}},
-                                             {{5, 8}, {-24, 32}},
-                                             {{7, 4}, {7, 28}}},
-                                            {{{-4, -14}, {4, 14}},
-                                             {{-4, -14}, {4, 14}},
-                                             {{-12, -7}, {12, -7}},
-                                             {{-4, 14}, {4, -14}},
-                                             {{-4, 14}, {4, -14}},
-                                             {{4, 14}, {-4, -14}},
-                                             {{12, -7}, {-12, -7}},
-                                             {{4, -14}, {-4, 14}}},
-                                            {{{-5, -20}, {5, 20}},
-                                             {{-5, -20}, {5, 20}},
-                                             {{-5, -20}, {5, 20}},
-                                             {{-5, 20}, {5, -20}},
-                                             {{-5, 20}, {5, -20}},
-                                             {{5, 20}, {-5, -20}},
-                                             {{-5, 20}, {5, -20}},
-                                             {{5, -20}, {-5, 20}}}};
-const u8 data_ov006_02163d5c[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
-                                      {9, 9, 8, 7, 7, 9, 8, 7},
-                                      {0xf, 0x10, 0x11, 0x12, 0x13, 0xc, 0xd, 0xe},
-                                      {6, 6, 5, 4, 4, 6, 5, 4},
-                                      {0xa, 0xa, 0xa, 0xb, 0xb, 0xa, 0xb, 0xb}};
-void *data_ov006_02164024 = "NAM";
+const s8 gAgiMapNumberOffsets[5][8][2][2] = {{{{0, -10}, {0, 10}},
+                                              {{0, -10}, {0, 10}},
+                                              {{-8, 0}, {8, 0}},
+                                              {{0, 10}, {0, -10}},
+                                              {{0, 10}, {0, -10}},
+                                              {{0, 10}, {0, -10}},
+                                              {{8, 0}, {-8, 0}},
+                                              {{0, -10}, {0, 10}}},
+                                             {{{-3, -13}, {3, 13}},
+                                              {{-3, -13}, {3, 13}},
+                                              {{-8, -4}, {8, 4}},
+                                              {{-3, 13}, {3, -13}},
+                                              {{-3, 13}, {3, -13}},
+                                              {{3, 13}, {-3, -13}},
+                                              {{8, 4}, {-8, -4}},
+                                              {{3, -13}, {-3, 13}}},
+                                             {{{4, -6}, {32, 22}},
+                                              {{4, -5}, {28, -5}},
+                                              {{-5, -8}, {24, -32}},
+                                              {{-7, -4}, {-7, -28}},
+                                              {{-4, 6}, {-32, -22}},
+                                              {{-4, 5}, {-28, -5}},
+                                              {{5, 8}, {-24, 32}},
+                                              {{7, 4}, {7, 28}}},
+                                             {{{-4, -14}, {4, 14}},
+                                              {{-4, -14}, {4, 14}},
+                                              {{-12, -7}, {12, -7}},
+                                              {{-4, 14}, {4, -14}},
+                                              {{-4, 14}, {4, -14}},
+                                              {{4, 14}, {-4, -14}},
+                                              {{12, -7}, {-12, -7}},
+                                              {{4, -14}, {-4, 14}}},
+                                             {{{-5, -20}, {5, 20}},
+                                              {{-5, -20}, {5, 20}},
+                                              {{-5, -20}, {5, 20}},
+                                              {{-5, 20}, {5, -20}},
+                                              {{-5, 20}, {5, -20}},
+                                              {{5, 20}, {-5, -20}},
+                                              {{-5, 20}, {5, -20}},
+                                              {{5, -20}, {-5, 20}}}};
+const u8 gAgiMapObstacleCells[5][8] = {{0, 1, 2, 3, 0, 1, 2, 3},
+                                       {9, 9, 8, 7, 7, 9, 8, 7},
+                                       {0xf, 0x10, 0x11, 0x12, 0x13, 0xc, 0xd, 0xe},
+                                       {6, 6, 5, 4, 4, 6, 5, 4},
+                                       {0xa, 0xa, 0xa, 0xb, 0xb, 0xa, 0xb, 0xb}};
+void *gAgiMapPrefix = "NAM";
 
-void func_ov006_021637fc(struct DogObject *dog) {
+void EnterDogState1255(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_021637c8(struct DogObject *dog) {
+void EnterDogState1256(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_0216377c(struct DogObject *dog) {
+void EnterDogState1257(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mSwingKind = 6;
     SetDogWalkMotion(dog);
@@ -86,21 +86,21 @@ void func_ov006_0216377c(struct DogObject *dog) {
     dog->mStep = 1;
 }
 
-void func_ov006_02163748(struct DogObject *dog) {
+void EnterDogState1258(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_02163714(struct DogObject *dog) {
+void EnterDogState1259(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mIsDecayForced = TRUE;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_021636b8(struct DogObject *dog) {
+void EnterDogState1260(struct DogObject *dog) {
     u8 *mask;
 
     dog->mNextAnimIds[0] = 0x11;
@@ -113,7 +113,7 @@ void func_ov006_021636b8(struct DogObject *dog) {
     *mask = dog->mCollisionMask & ~1;
 }
 
-void func_ov006_02163678(struct DogObject *dog) {
+void EnterDogState1261(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     dog->mIsDecayForced = TRUE;
@@ -121,7 +121,7 @@ void func_ov006_02163678(struct DogObject *dog) {
     SetDogCollision66Priority1(dog);
 }
 
-void func_ov006_02163634(struct DogObject *dog) {
+void EnterDogState1262(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mLookMode = 5;
     SetDogWalkMotion(dog);
@@ -130,14 +130,14 @@ void func_ov006_02163634(struct DogObject *dog) {
     dog->mStateValue4 = -1;
 }
 
-void func_ov006_02163600(struct DogObject *dog) {
+void EnterDogState1263(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mWinkKind = 2;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority1(dog);
 }
 
-void func_ov006_0216341c(s32 *heap) {
+void InitAgiMap(s32 *heap) {
     FSArchive *archive;
     struct AgiMap *objPaletteWork;
     struct AgiMap *charWork;
@@ -146,18 +146,18 @@ void func_ov006_0216341c(s32 *heap) {
     char path[64];
 
     gAgiMap = HeapAlloc(heap, 0x188);
-    archive = LoadArchiveToHeap(heap, data_ov006_02164024, "/AgilityObj/map.narc");
-    snprintf(path, 0x40, "%s:ag_map.bncl", data_ov006_02164024);
+    archive = LoadArchiveToHeap(heap, gAgiMapPrefix, "/AgilityObj/map.narc");
+    snprintf(path, 0x40, "%s:ag_map.bncl", gAgiMapPrefix);
     gAgiMap->mCellLayout = ArchiveFileGetAddress(path);
-    snprintf(path, 0x40, "%s:ag_map_obj.nce.bncd", data_ov006_02164024);
+    snprintf(path, 0x40, "%s:ag_map_obj.nce.bncd", gAgiMapPrefix);
     gAgiMap->mObjCellData = ArchiveFileGetAddress(path);
-    snprintf(path, 0x40, "%s:ag_map_obj.NCLR", data_ov006_02164024);
+    snprintf(path, 0x40, "%s:ag_map_obj.NCLR", gAgiMapPrefix);
     gAgiMap->mObjPaletteFile = ArchiveFileGetAddress(path);
-    snprintf(path, 0x40, "%s:ag_map_bg.NCGR", data_ov006_02164024);
+    snprintf(path, 0x40, "%s:ag_map_bg.NCGR", gAgiMapPrefix);
     gAgiMap->mBgCharsFile = ArchiveFileGetAddress(path);
-    snprintf(path, 0x40, "%s:ag_map_bg.NCLR", data_ov006_02164024);
+    snprintf(path, 0x40, "%s:ag_map_bg.NCLR", gAgiMapPrefix);
     gAgiMap->mBgPaletteFile = ArchiveFileGetAddress(path);
-    snprintf(path, 0x40, "%s:ag_map_bg.NSCR", data_ov006_02164024);
+    snprintf(path, 0x40, "%s:ag_map_bg.NSCR", gAgiMapPrefix);
     gAgiMap->mBgScreenMapFile = ArchiveFileGetAddress(path);
     ArchiveUnload(archive);
     objPaletteWork = gAgiMap;
@@ -173,16 +173,16 @@ void func_ov006_0216341c(s32 *heap) {
     gAgiMap->mVisible = FALSE;
 }
 
-struct AgiMap **func_ov006_02163408(void) {
+struct AgiMap **ClearAgiMapPointer(void) {
     gAgiMap = NULL;
     return &gAgiMap;
 }
 
-static inline s32 func_ov006_02163050_inline(const struct FieldControl *control) {
+static inline s32 GetAgiMapNextOrder(const struct FieldControl *control) {
     return control->mNextObstacleOrder;
 }
 
-void func_ov006_02163050(void) {
+void DrawAgiMap(void) {
     struct AgiMap *map;
     s32 blinkMark;
     s32 blinkSide;
@@ -216,7 +216,7 @@ void func_ov006_02163050(void) {
             for (side = 0; side < 2; side++) {
                 control = gFieldControl;
                 if (control->mCourseResult != 1) {
-                    if (gAgiMap->mMarkOrders[index][side] == func_ov006_02163050_inline(control)) {
+                    if (gAgiMap->mMarkOrders[index][side] == GetAgiMapNextOrder(control)) {
                         blinkMark = index;
                         blinkSide = side;
                         noneNext = FALSE;
@@ -258,11 +258,11 @@ void func_ov006_02163050(void) {
                     }
                     numberMap = gAgiMap;
                     cell.mOffsetX = numberMap->mMarkPos[mark][0] +
-                                   data_ov006_02163d84[numberMap->mMarkKinds[mark]][numberMap->mMarkDirections[mark]]
-                                                      [numberMap->mNumberSides[mark][markSide]][0];
+                                    gAgiMapNumberOffsets[numberMap->mMarkKinds[mark]][numberMap->mMarkDirections[mark]]
+                                                        [numberMap->mNumberSides[mark][markSide]][0];
                     cell.mOffsetY = numberMap->mMarkPos[mark][1] +
-                                   data_ov006_02163d84[numberMap->mMarkKinds[mark]][numberMap->mMarkDirections[mark]]
-                                                      [numberMap->mNumberSides[mark][markSide]][1];
+                                    gAgiMapNumberOffsets[numberMap->mMarkKinds[mark]][numberMap->mMarkDirections[mark]]
+                                                        [numberMap->mNumberSides[mark][markSide]][1];
                     cell.mShiftX = 0;
                     cell.mShiftY = 0;
                     cell.mPriority = 1;
@@ -286,11 +286,12 @@ void func_ov006_02163050(void) {
         cell.mShiftX = 0;
         cell.mShiftY = 0;
         cell.mPriority = 1;
-        DrawLayoutCell(iconMap->mObjCellData, iconMap->mCellLayout, gConsole->mSubOamBuffer, &cell, 0, iconMap->mIconCells[icon]);
+        DrawLayoutCell(iconMap->mObjCellData, iconMap->mCellLayout, gConsole->mSubOamBuffer, &cell, 0,
+                       iconMap->mIconCells[icon]);
     }
 }
 
-void func_ov006_02162ef8(void) {
+void QueueAgiMapGraphics(void) {
     s32 size;
     struct ScreenMapData *screen;
     struct NNSG2dCharacterData *chars;
@@ -315,7 +316,7 @@ void func_ov006_02162ef8(void) {
     reg_G2S_DB_BG1OFS = 0;
 }
 
-void func_ov006_02162b8c(void) {
+void SetupAgiMapMarks(void) {
     s32 slot;
     s32 count;
     s32 obstacleIndex;
@@ -345,7 +346,7 @@ void func_ov006_02162b8c(void) {
             if (side == 1) {
                 orderSlot = 1;
             }
-            order = (&obstacle->mUnk_20)[orderSlot];
+            order = (&obstacle->mParam)[orderSlot];
             if (order >= 0) {
                 kind = obstacle->mKind;
                 kindEntry = GetMapToolEntry(kind, (s16) obstacle->mKindIndex);
@@ -357,7 +358,7 @@ void func_ov006_02162b8c(void) {
                 } else {
                     gAgiMap->mNumberSides[gAgiMap->mMarkCount][side] = obstacle->mIsSecondReversed;
                 }
-                if (kind == 3 && kindEntry->mUnk_24 == 1) {
+                if (kind == 3 && kindEntry->mSecondParam == 1) {
                     gAgiMap->mNumberSides[gAgiMap->mMarkCount][side] =
                         1 - gAgiMap->mNumberSides[gAgiMap->mMarkCount][side];
                 }
@@ -382,7 +383,7 @@ void func_ov006_02162b8c(void) {
                 }
                 gAgiMap->mMarkDirections[gAgiMap->mMarkCount] = (u32) (kindEntry->mRotY + 0xfa5 << 0x10) >> 0x1d;
                 gAgiMap->mIconCells[gAgiMap->mMarkCount] =
-                    data_ov006_02163d5c[markKind][gAgiMap->mMarkDirections[gAgiMap->mMarkCount]];
+                    gAgiMapObstacleCells[markKind][gAgiMap->mMarkDirections[gAgiMap->mMarkCount]];
                 gAgiMap->mMarkKinds[gAgiMap->mMarkCount] = markKind;
                 isAdded = TRUE;
             }

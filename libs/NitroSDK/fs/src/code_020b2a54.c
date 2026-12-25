@@ -775,7 +775,7 @@ void ComputeMapToolView(struct CameraView *view, s32 entryIndex, s32 reach) {
     view->mUp.x = matrix.mRows[1].x;
     view->mUp.y = upY;
     view->mUp.z = upZ;
-    angleFx = TO_FIXED12(entry->mUnk_28);
+    angleFx = TO_FIXED12(entry->mThirdParam);
     view->mFov = angleFx / 2;
 }
 

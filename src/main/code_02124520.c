@@ -63,8 +63,8 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, gBestRecordsNameCellIds[i], 0);
         FindOrCreateObjTextBox(0, nceData, cellLayout, gBestRecordsScoreCellIds[i], 0);
     }
-    gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 4;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x17, "/fs_bestRecords_bg.NCLR", "/fs_bestRecords_bg.NCGR", "/fs_bestRecords_bg.NSCR",
                      "/fs_option_bg.NSCR");
     scene->mTargetY = TO_FIXED12(GetCellLayoutY(2, 0x1b));
@@ -73,7 +73,7 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
         scene->mButtonYPerFrame[i] = (scene->mButtonY[i] - scene->mTargetY) / 20;
     }
     for (i = 0; i < 0x14; i++) {
-        func_02102c34(2, gBestRecordsCellIds[i], 1);
+        SetCellBlend(2, gBestRecordsCellIds[i], 1);
     }
     UpdateBestRecordsCells(scene);
     PlaceKeepBackSlideOut();

@@ -8,7 +8,7 @@
 NNSFndList sStrmCommandList;
 OSMutex sStrmMutex;
 
-void func_020735dc(NNSSndStrmPlayer *player) {
+void ForceStopStream(NNSSndStrmPlayer *player) {
     LockMutex(&sStrmMutex);
     if (player->mPlayFlag != 0) {
         NNS_SndStrmStop(&player->mStream);
@@ -16,11 +16,11 @@ void func_020735dc(NNSSndStrmPlayer *player) {
     if (player->mActiveFlag != 0) {
         CancelFile(&player->mFile);
     }
-    func_0207353c(player);
+    ReleaseStreamPlayer(player);
     UnlockMutex(&sStrmMutex);
 }
 
-void func_0207353c(NNSSndStrmPlayer *player) {
+void ReleaseStreamPlayer(NNSSndStrmPlayer *player) {
     s32 enabled;
     LoadCommand *command;
     LoadCommand *next;

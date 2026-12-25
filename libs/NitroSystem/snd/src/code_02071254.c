@@ -17,7 +17,7 @@ OSMessageQueue sMesgQ;
 CaptureParam sCapParam;
 struct EffectInfo sEffectInfoBuffer[8];
 
-void func_020718b8(void) {
+void NNSi_SndCaptureMain(void) {
     CaptureParam *capture;
     NNSSndFader *fader;
     s32 volume;
@@ -32,7 +32,7 @@ void func_020718b8(void) {
     fader = &capture->mFader;
     NNSi_SndFaderUpdate(fader);
     if (capture->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(fader) != 0) {
-        func_02071464();
+        NNSi_SndCaptureStop();
         return;
     }
     volume = NNSi_SndFaderGet(fader) >> 8;
@@ -45,8 +45,9 @@ void func_020718b8(void) {
 
 enum CaptureWaveFormat { CAPTURE_WAVE_FORMAT_PCM8, CAPTURE_WAVE_FORMAT_PCM16 };
 
-s32 func_02071560(s32 type, void *left, void *right, u32 length, s32 format, u32 input, u32 output, u32 loop, s32 rate, u32 volume, s32 panLeft, s32 panRight,
-                  u32 parts, NNSSndCaptureCallback callback, void *callbackArg) {
+s32 NNSi_SndCaptureStart(s32 type, void *left, void *right, u32 length, s32 format, u32 input, u32 output, u32 loop,
+                         s32 rate, u32 volume, s32 panLeft, s32 panRight, u32 parts, NNSSndCaptureCallback callback,
+                         void *callbackArg) {
     s32 playChannels;
     u32 alarmPeriod;
     s32 waveFormat;
@@ -109,7 +110,7 @@ s32 func_02071560(s32 type, void *left, void *right, u32 length, s32 format, u32
     SND_SetupChannelPcm(3, waveFormat, right, loop ? 1 : 2, 0, length >> 2, volume, 0, timerPeriod, panRight);
     SND_SetupCapture(1, captureFormat, right, length >> 2, loop, input, output);
     if (alarm >= 0) {
-        SND_SetupAlarm(alarm, alarmPeriod + alarmDelay, alarmPeriod, func_02071254, capture);
+        SND_SetupAlarm(alarm, alarmPeriod + alarmDelay, alarmPeriod, AlarmCallback, capture);
     }
     if (type == 1) {
         SND_SetOutputSelector(3, 3, 1, 1);
@@ -136,7 +137,7 @@ s32 func_02071560(s32 type, void *left, void *right, u32 length, s32 format, u32
     return 1;
 }
 
-void func_02071464(void) {
+void NNSi_SndCaptureStop(void) {
     CaptureParam *capture;
     s32 hasAlarm;
     u32 tag;
@@ -169,7 +170,7 @@ void func_02071464(void) {
     capture->mActiveFlag = 0;
 }
 
-void func_02071404(void) {
+void NNSi_SndCaptureBeginSleep(void) {
     CaptureParam *capture;
     u32 tag;
 
@@ -177,13 +178,14 @@ void func_02071404(void) {
     if (capture->mActiveFlag == 0) {
         return;
     }
-    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
+    SND_StopTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0,
+                  0);
     tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(tag);
 }
 
-void func_02071364(void) {
+void NNSi_SndCaptureEndSleep(void) {
     CaptureParam *capture;
 
     capture = &sCapParam;
@@ -201,10 +203,11 @@ void func_02071364(void) {
     }
     DC_FlushRange(capture->mBufferL, capture->mBufLen);
     DC_FlushRange(capture->mBufferR, capture->mBufLen);
-    SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0, 0);
+    SND_StartTimer(capture->mPlayChBitMask, capture->mCapBitMask, capture->mAlarmNo >= 0 ? 1 << capture->mAlarmNo : 0,
+                   0);
 }
 
-void func_02071254(void *arg) {
+void AlarmCallback(void *arg) {
     CaptureParam *capture = arg;
     s32 chunkSize;
     s32 offset;

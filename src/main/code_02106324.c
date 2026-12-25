@@ -80,11 +80,11 @@ void InitHomeScene(struct HomeScene *homeScene) {
     SetLayerLabelLayout(2, labels);
     system = gConsole;
     if (system->mPrevScene == 0x22) {
-        system->mTextBoxPool.mUnk_7350 = 5;
-        gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+        system->mTextBoxPool.mSubBgSetupKind = 5;
+        gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     } else {
-        system->mTextBoxPool.mUnk_7350 = 1;
-        gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+        system->mTextBoxPool.mSubBgSetupKind = 1;
+        gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     }
     LoadConsoleSubBg(0x1b, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     SetLayerCellPriorities(2, 2);
@@ -150,7 +150,8 @@ void InitHomeScene(struct HomeScene *homeScene) {
             if (buttonDogData->mName[0] != 0) {
                 if (IsOwnDog(buttonDogData)) {
                     isButtonShown = TRUE;
-                } else if (buttonDogData->mOwnerID.mFirstWord != 0xffff || buttonDogData->mOwnerID.mSecondWord != 0xffff) {
+                } else if (buttonDogData->mOwnerID.mFirstWord != 0xffff ||
+                           buttonDogData->mOwnerID.mSecondWord != 0xffff) {
                     isButtonShown = TRUE;
                 }
             }

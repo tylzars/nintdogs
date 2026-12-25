@@ -54,7 +54,7 @@ s32 WBT_CallPacketRecvHook(BlockTransfer *transfer, s32 entryIndex, u8 *cursor, 
     u8 i;
 
     s = &transfer->mEntries[entryIndex];
-    q = &transfer->mEntries[entryIndex].mReceive.mUnk_00;
+    q = &transfer->mEntries[entryIndex].mReceive.mPacketBitmap;
     s->mState = 1;
     n = 0;
     p = 1;
@@ -393,7 +393,7 @@ s32 WBTi_CheckRequest(BlockTransfer *transfer, u8 *buffer, s32 bufferSize) {
 
         case 6:
             for (i = r; i < 16; i++) {
-                q = &transfer->mEntries[i].mReceive.mUnk_00;
+                q = &transfer->mEntries[i].mReceive.mPacketBitmap;
                 if (transfer->mCurrentRequest.mTargetBmp & (u16) (1 << i)) {
                     t = WBTi_FindBitmapIndex(q);
                     d = transfer->mCurrentRequest.mTargetBmp;
@@ -433,7 +433,7 @@ s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 unused) {
     s32 r;
     s32 i;
     u32 t;
-    Unk0206dc00 *p;
+    BlockReceiveBitmap *p;
     s32 *q;
 
     r = 0;
@@ -459,8 +459,8 @@ s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 unused) {
             transfer->mCurrentRequest.mMyCmdCounter = t;
             for (i = 0, p = &transfer->mEntries[0].mReceive; i < 16; i++, p = &transfer->mEntries[i].mReceive) {
                 if ((transfer->mCurrentRequest.mTargetBmp >> i & 1) != 0) {
-                    WBTi_InitBitmap(&p->mUnk_00, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
-                                    p->mUnk_1c, transfer->mCurrentRequest.mData.mGet.mRecvBuf[i]);
+                    WBTi_InitBitmap(&p->mPacketBitmap, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
+                                    p->mBitmapWords, transfer->mCurrentRequest.mData.mGet.mRecvBuf[i]);
                 }
             }
             if (*q == 4) {
@@ -478,7 +478,7 @@ s32 WBTi_SwitchNextCommand(BlockTransfer *transfer, void *buffer, s32 unused) {
             transfer->mCurrentRequest.mMyCmdCounter = t;
             for (i = 0, p = &transfer->mEntries[0].mReceive; i < 16; i++, p = &transfer->mEntries[i].mReceive) {
                 if ((transfer->mCurrentRequest.mTargetBmp >> i & 1) != 0) {
-                    WBTi_InitBitmap(&p->mUnk_00, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
+                    WBTi_InitBitmap(&p->mPacketBitmap, transfer->mCurrentRequest.mData.mPrepareSendData.mBlockSeqNo,
                                     transfer->mCurrentRequest.mData.mGet.mPacketBitmap[i],
                                     transfer->mCurrentRequest.mData.mGet.mRecvBuf[i]);
                 }

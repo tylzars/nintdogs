@@ -14,7 +14,7 @@ struct ObjTestPoint {
 };
 
 struct ObjTest {
-    /* 00 */ BOOL mUnk_00;
+    /* 00 */ BOOL mSelectFlag;
     /* 04 */ s32 mLeadMode;
     /* 08 */ struct OamBuffer *mOam;
     /* 0c */ NNSG2dCellDataBank *mCellBank;

@@ -4,13 +4,13 @@
 
 struct DogShowPointText {
     /* 00 */ BOOL mUnk_00;
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u16 mUnk_14;
+    /* 04 */ s32 mTrick;
+    /* 08 */ s32 mFirstListTrick;
+    /* 0c */ s32 mSecondListTrick;
+    /* 10 */ s32 mThirdListTrick;
+    /* 14 */ u16 mTrickCount;
     /* 16 */ u8 pad_16[0x2];
-    /* 18 */ s32 mUnk_18;
+    /* 18 */ s32 mHoldSeconds;
     /* 1c */ u16 *mText;
     /* 20 */ BOOL mTextRequested;
 };
@@ -31,11 +31,11 @@ struct CellSlide {
     /* 1e */ u16 mDelayTimer;
 };
 
-struct Unk020f8ca0 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
-    /* c */ s32 mUnk_0c;
+struct DsJudgeScores {
+    /* 0 */ s32 mFirstJudgeScore;
+    /* 4 */ s32 mSecondJudgeScore;
+    /* 8 */ s32 mThirdJudgeScore;
+    /* c */ s32 mAverageScore;
 };
 
 void InitSlide(struct CellSlide *slide, s32 layer, u16 *cells, s32 anchor, s16 startX, s16 startY, u16 frameCount);

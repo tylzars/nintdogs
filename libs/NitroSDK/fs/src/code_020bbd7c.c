@@ -53,7 +53,7 @@ void PrintOpeningCameraDebug(struct CameraPath *path, s32 line) {
 void SetupDogCameraMode3(struct DogCamera *camera) {
     struct DogCameraMode3State *modeState;
 
-    modeState = &camera->mUnk_60B;
+    modeState = &camera->mMode3;
     GetFieldControl(0);
     RequestDogCameraCut(camera);
     modeState->mNextState = DOG_CAMERA_MODE3_DOGS;
@@ -65,7 +65,7 @@ void UpdateDogCameraMode3(struct DogCamera *camera) {
     struct DogCameraMode3State *modeState;
     s32 state;
 
-    modeState = &camera->mUnk_60B;
+    modeState = &camera->mMode3;
     GetFieldControl(0);
     SetCameraOrbitMode(CAMERA_ORBIT_MODE_DEFAULT_HEIGHT);
     if (IsAnyItemAwaitOrDrag()) {

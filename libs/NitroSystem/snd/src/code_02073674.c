@@ -6,7 +6,7 @@
 
 NNSSndStrmPlayer sStrmPlayer[4];
 
-void func_02073674(void) {
+void NNSi_SndArcStrmMain(void) {
     s32 playerIndex;
     s32 initDecibel;
     NNSSndStrmPlayer *player;
@@ -16,7 +16,7 @@ void func_02073674(void) {
     for (playerIndex = 0; playerIndex < 4; playerIndex++) {
         if (player->mActiveFlag != 0) {
             if (player->mFinishCounter == 0) {
-                func_020735dc(player);
+                ForceStopStream(player);
             } else {
                 if (player->mStartFlag != 0 && player->mPrepareFlag != 0) {
                     NNS_SndStrmStart(&player->mStream);
@@ -33,7 +33,7 @@ void func_02073674(void) {
                         player->mVolume = volume;
                     }
                     if (player->mFadeOutFlag != 0 && NNSi_SndFaderIsFinished(&player->mFader)) {
-                        func_020735dc(player);
+                        ForceStopStream(player);
                     }
                 }
             }

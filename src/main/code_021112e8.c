@@ -108,7 +108,7 @@ void BounceTdogOffDog(struct ItemObject *item, Vec3 *push) {
 void BounceTdogOnFloor(struct ItemObject *item, Vec3 *push, struct RestRotation *restRotation) {
     struct ItemPhysicsParams *params;
 
-    params = GetItemPhysicsWork_inline(item)->mUnk_00;
+    params = GetItemPhysicsWork_inline(item)->mPhysicsParams;
     BounceAndSettleItem(item, push, restRotation, params->mMotionParams[1], params->mMotionParams[4], 0);
 }
 

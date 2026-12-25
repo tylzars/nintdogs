@@ -7,7 +7,7 @@
 #include "sound_heap_allocation_and_levels.h"
 
 void NNS_FndInitList(NNSFndList *list, u16 offset);
-void func_02072190(NNSFndList *list);
+void InitHeapSection(NNSFndList *list);
 void NNS_FndAppendListObject(NNSFndList *list, void *object);
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment);
 s32 SND_GetCurrentCommandTag(void);
@@ -35,7 +35,7 @@ BOOL NewSection(NNSSndHeap *heap) {
     if (newSection == 0) {
         return FALSE;
     }
-    func_02072190(&newSection->mBlockList);
+    InitHeapSection(&newSection->mBlockList);
     NNS_FndAppendListObject(&heap->mSectionList, newSection);
     return TRUE;
 }

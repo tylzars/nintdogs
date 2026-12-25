@@ -26,7 +26,7 @@ struct VoiceDictionary *gVoiceDictionaries[3];
 static inline void UpdateRestartListening_inline(void) {
     gRecordPos = gRecordSamples;
     gVoiceState = VOICE_STATE_LISTENING;
-    data_02154600 = 0;
+    gCaptureStartPeakBase = 0;
     gNoiseChunkCount = 0;
 }
 
@@ -44,7 +44,7 @@ void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused) {
     InitVoiceMatcher(buffer, size);
     gRecordWave = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0xbb8c, 4);
     gRecordSamples = (s16 *) &gRecordWave->mSamples;
-    func_02070efc(&gPlaybackHandle);
+    NNS_SndHandleInit(&gPlaybackHandle);
     for (i = 0; i < 3; i++) {
         ClearVoiceDictionaryPointer(&gVoiceDictionaries[i]);
         CreateVoiceDictionary(&gVoiceDictionaries[i], 0x14);
@@ -55,7 +55,7 @@ void InitVoiceRecognizer(struct MicRecognizer *buffer, s32 size, s32 unused) {
     i = 0;
     gRecordPos = gRecordSamples;
     gVoiceState = i;
-    data_02154630 = 1;
+    gIsVoiceRecognizerReady = 1;
     for (; i < 3; i++) {
         ResetVoiceResult(&gVoiceResults[i]);
         ResetVoiceResult(&gReadyVoiceResults[i]);
@@ -101,7 +101,7 @@ void StartVoiceListening(void) {
     gRecordPos = gRecordSamples;
     gVoiceSampling = TRUE;
     gVoiceState = VOICE_STATE_LISTENING;
-    data_02154600 = 0;
+    gCaptureStartPeakBase = 0;
     StartMicSampling();
     gNoiseChunkCount = 0;
     gResumeSampling = TRUE;
@@ -145,14 +145,14 @@ void StartVoiceLessonListening(s32 dogIndex) {
     gVoiceState = VOICE_STATE_LESSON_LISTENING;
     if (!wasSampling) {
         StartMicSampling();
-        data_02154600 = 0xbb8;
-    } else if (data_02154600 < 0xbb8) {
-        data_02154600 = 0xbb8;
+        gCaptureStartPeakBase = 0xbb8;
+    } else if (gCaptureStartPeakBase < 0xbb8) {
+        gCaptureStartPeakBase = 0xbb8;
     }
-    count = data_02154600;
+    count = gCaptureStartPeakBase;
     gCaptureStartPeak = count / 2 * 3;
     gCaptureChunkCount = 0;
-    data_02154600 = 0;
+    gCaptureStartPeakBase = 0;
     gVoiceStatus = -1;
     gLessonVoiceMask = 1 << dogIndex;
 }
@@ -206,7 +206,7 @@ s32 GetVoiceLessonStatus(void) {
 void RestartVoiceListening(void) {
     gRecordPos = gRecordSamples;
     gVoiceState = VOICE_STATE_LISTENING;
-    data_02154600 = 0;
+    gCaptureStartPeakBase = 0;
     gNoiseChunkCount = 0;
 }
 
@@ -256,7 +256,7 @@ BOOL SubmitCapturedVoice(void) {
         } else if (hasEntries == TRUE) {
             gPendingVoiceMask = gActiveVoiceMask;
             RequestRecognize(gActiveVoiceMask, 0x20000000);
-            data_02154620 = TRUE;
+            gIsRecognizeJustRequested = TRUE;
         }
     } else {
         lessonDog = gLessonVoiceMask >> 1;
@@ -282,7 +282,7 @@ BOOL SubmitCapturedVoice(void) {
         }
         gPendingVoiceMask = gLessonVoiceMask;
         RequestRecognize(gLessonVoiceMask, 0x10000000);
-        data_02154620 = TRUE;
+        gIsRecognizeJustRequested = TRUE;
     }
     if (!IsRecognizeThreadRunning()) {
         UpdateRestartListening_inline();
@@ -312,9 +312,9 @@ s16 *gRecordPos;
 s32 gVoiceSkipTimer;
 BOOL gResumeSampling;
 s32 data_02154628;
-BOOL data_02154620;
+BOOL gIsRecognizeJustRequested;
 s16 gRecordPeak;
-s16 data_02154600;
+s16 gCaptureStartPeakBase;
 s16 gCaptureStartPeak;
 s16 gCapturePeak;
 s8 gCaptureChunkCount;
@@ -326,7 +326,7 @@ s32 gStrictDetectTimer;
 s32 gVoiceSoundLevel;
 s32 gQuietChunkCount;
 u32 gNoiseChunkCount;
-s32 data_02154630;
+s32 gIsVoiceRecognizerReady;
 BOOL gUseMaxMicGain;
 
 static inline void CancelVoiceLesson_inline(void) {
@@ -386,7 +386,7 @@ void UpdateVoiceRecognizer(void) {
 
     if (gPendingVoiceMask != 0) {
         reply = PollRecognizeDone();
-        data_02154620 = FALSE;
+        gIsRecognizeJustRequested = FALSE;
         switch (reply) {
             case 0x20000000:
                 bestScore = 0;
@@ -564,7 +564,7 @@ void UpdateVoiceRecognizer(void) {
                             } else {
                                 gVoiceState = VOICE_STATE_LISTENING;
                             }
-                            data_02154600 = 0;
+                            gCaptureStartPeakBase = 0;
                             gNoiseChunkCount = 0;
                         }
                     }

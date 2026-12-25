@@ -82,8 +82,8 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSo
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, paletteData);
     keyboard->mAreLabelsPending = TRUE;
-    gConsole->mTextBoxPool.mUnk_7350 = 2;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 2;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     SetCellPalette(2, 0, 0);
     SetCellPalette(2, 1, 0);
     SetCellPalette(2, 2, 0);

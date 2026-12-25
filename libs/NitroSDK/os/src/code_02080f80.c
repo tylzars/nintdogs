@@ -126,8 +126,8 @@ void SPLManager_LoadResources(struct SPLManager *mgr, void *data) {
         } else {
             resource->mChildAnim = NULL;
         }
-        resource->mBehaviorCount =
-            flags.mHasGravity + flags.mHasRandom + flags.mHasMagnet + flags.mHasSpin + flags.mHasCollisionPlane + flags.mHasConvergence;
+        resource->mBehaviorCount = flags.mHasGravity + flags.mHasRandom + flags.mHasMagnet + flags.mHasSpin +
+                                   flags.mHasCollisionPlane + flags.mHasConvergence;
         if (resource->mBehaviorCount != 0) {
             resource->mBehaviors = mgr->mAllocAndEmitters.mAlloc(resource->mBehaviorCount << 3);
             behaviorEntry = resource->mBehaviors;
@@ -241,7 +241,8 @@ s32 SPLManager_UploadPalettesEx(struct SPLManager *mgr, s32 (*vramAlloc)()) {
             if (paletteSize != 0) {
                 isFourColor = textureHeader->mImageParam.mFormat == 2;
                 vramAddr = vramAlloc(paletteSize, isFourColor);
-                GX_LoadTexPltt((u8 *) texture->mHeader + textureHeader->mPaletteOffset, vramAddr, textureHeader->mPaletteSize);
+                GX_LoadTexPltt((u8 *) texture->mHeader + textureHeader->mPaletteOffset, vramAddr,
+                               textureHeader->mPaletteSize);
             }
             texture->mPaletteVramAddr = vramAddr;
             index++;
@@ -282,7 +283,8 @@ void SPLManager_Update(struct SPLManager *mgr) {
         if (emitter->mPaused == 0) {
             UpdateParticleEmitter(mgr, emitter, flags);
         }
-        if (((header->mFlags.mEndAfterEmit && (emitFrameCount = header->mEmitFrameCount) != 0 && emitter->mStarted != 0 && emitter->mAge > emitFrameCount) ||
+        if (((header->mFlags.mEndAfterEmit && (emitFrameCount = header->mEmitFrameCount) != 0 &&
+              emitter->mStarted != 0 && emitter->mAge > emitFrameCount) ||
              emitter->mEnding != 0) &&
             emitter->mParticles.mCount == 0 && emitter->mChildParticles.mCount == 0) {
             SPLList_PushFront(&mgr->mFreeEmitters, SPLList_Erase(&mgr->mAllocAndEmitters.mActiveEmitters, emitter));
@@ -418,7 +420,7 @@ s32 FindScanGgid(s32 ggid, u8 *scanData, void *outRecord, s32 recordByte, void *
     MI_CpuFill8(&record, 0, 0x18);
     record.mGgid = ggid;
     record.mUnk_04 = recordByte;
-    MI_CpuCopy8(recordData, record.mUnk_0c, 0xc);
+    MI_CpuCopy8(recordData, record.mData, 0xc);
     MI_CpuCopy8(&record, outRecord, 0x18);
     if ((ggid & 0xff000000) == 0) {
         for (i = 0; i < 0x21; i++) {

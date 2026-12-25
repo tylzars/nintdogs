@@ -9,8 +9,8 @@ struct HeliWork {
     /* 4 */ s32 mLiftLevel;
     /* 8 */ s32 mRotorPerFrame;
     /* c */ u16 mRotorAngle;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ s32 mUnk_14;
+    /* 10 */ s32 mPrANodeIndex;
+    /* 14 */ s32 mPrBNodeIndex;
 };
 
 extern const u8 gHeliPrANodeName[];

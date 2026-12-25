@@ -59,8 +59,8 @@ void InitDogHotelTopScene(void) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x2d, "/ht_dogHotelTop_bg_00.NCLR", "/ht_dogHotelTop_bg_00.NCGR", "",
                      "/ht_dogHotelTop_bg_00.NSCR");
-    gConsole->mTextBoxPool.mUnk_7350 = 5;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 5;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     LoadConsoleArchive(0x36);
     LoadConsoleMainBg(0x36, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
                       "/ht_shopUp_bg_04.NSCR");
@@ -84,7 +84,7 @@ void InitDogHotelTopScene(void) {
     ClearTextBoxByKey(0, 9);
     PrintTextBox(0, labelLayout, 9, 1, &countText);
     for (cellIndex = 0; cellIndex < 4; cellIndex++) {
-        func_02102c34(2, (u16) cellIndex, 1);
+        SetCellBlend(2, (u16) cellIndex, 1);
     }
     SetCellVisible(2, 0, FALSE);
     SetCellVisible(2, 1, FALSE);
@@ -297,8 +297,8 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
-            func_02102c34(2, 2, 0);
-            func_02102c34(2, 1, 1);
+            SetCellBlend(2, 2, 0);
+            SetCellBlend(2, 1, 1);
             SetCellVisible(2, 1, TRUE);
             scene->mFadeFrames = 0;
             scene->mState = 1;
@@ -308,9 +308,9 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
-            func_02102c34(2, 1, 0);
-            func_02102c34(2, 0, 1);
-            func_02102c34(2, 3, 1);
+            SetCellBlend(2, 1, 0);
+            SetCellBlend(2, 0, 1);
+            SetCellBlend(2, 3, 1);
             SetCellVisible(2, 0, TRUE);
             SetCellVisible(2, 3, TRUE);
             scene->mFadeFrames = 0;
@@ -319,8 +319,8 @@ void UpdateDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
         case 2:
             scene->mFadeFrames++;
             if (scene->mFadeFrames > 0x10) {
-                func_02102c34(2, 0, 0);
-                func_02102c34(2, 3, 0);
+                SetCellBlend(2, 0, 0);
+                SetCellBlend(2, 3, 0);
                 SetCellOffset(2, 3, 0, 0);
                 scene->mFadeFrames = 0;
                 scene->mState = 3;

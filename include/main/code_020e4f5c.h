@@ -17,7 +17,7 @@ struct NetPlayModeWork {
     /* c */ s32 mDone;
 };
 
-struct Unk020e565c {
+struct NetData {
     /* 0000 */ u16 mUnk_00;
     /* 0002 */ u16 mUnk_02;
     /* 0004 */ struct DogSaveData mDog;
@@ -87,21 +87,21 @@ struct WalkRun {
     /* 0002 */ s16 mDogIndex;
     /* 0004 */ s16 mIsMeetDone;
     /* 0006 */ u8 pad_06[0x2];
-    /* 0008 */ struct WalkRoute mUnk_08;
+    /* 0008 */ struct WalkRoute mRoute;
 };
 
 extern struct WalkRun *gWalkRun;
 
 void UpdateWalkReturnFieldState(struct FieldControl *control);
 s32 RunWalk(struct DogSelectArgs *args);
-void ResetNetData(struct Unk020e565c *data);
-void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex);
-void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item);
-struct DogSaveData *GetNetDataDog(struct Unk020e565c *data);
-struct ItemKey *GetNetDataItem(struct Unk020e565c *data);
-struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data);
-u8 *GetNetDataMacAddress(struct Unk020e565c *data);
-void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data);
+void ResetNetData(struct NetData *data);
+void BuildJoyTestNetData(struct NetData *data, s32 dogIndex);
+void BuildNetData(struct NetData *data, s32 dogIndex, struct ItemKey *item);
+struct DogSaveData *GetNetDataDog(struct NetData *data);
+struct ItemKey *GetNetDataItem(struct NetData *data);
+struct FriendProfile *GetNetDataOwnerProfile(struct NetData *data);
+u8 *GetNetDataMacAddress(struct NetData *data);
+void CopyNetDataVoice(struct VoiceClip *voice, struct NetData *data);
 void ResetNetPartnerData(struct NetPartnerData *partner);
 void NopNetPlayModeWork(void);
 void UpdateNetPlayModeWork(struct NetPlayModeWork *work);

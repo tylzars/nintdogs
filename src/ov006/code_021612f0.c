@@ -40,7 +40,7 @@ void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct MapTo
     Vec3 axisY;
     Vec3 axisZ;
 
-    func_ov006_02162744(obstacle);
+    InitAgilityObstacle(obstacle);
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilitySeesawWrapper;
     obstacle->mUnk_1c = 3;
     obstacle->mPlacement = placement;

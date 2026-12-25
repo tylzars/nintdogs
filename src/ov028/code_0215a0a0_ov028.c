@@ -18,9 +18,9 @@
 
 u8 gJoyTestBlockDataName[32] = "JoyTestBlockData";
 s16 gJoyTestState;
-struct Unk020e565c *gJoyTestSendData;
+struct NetData *gJoyTestSendData;
 struct JoyTestTransferPointer gJoyTestTransfer;
-struct Unk020e565c *gJoyTestRecvData;
+struct NetData *gJoyTestRecvData;
 struct JoyTestWork *gJoyTestView3d;
 s32 gJoyTestStep;
 s64 gJoyTestDataRequestTick;

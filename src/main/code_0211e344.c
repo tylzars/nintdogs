@@ -156,8 +156,8 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     for (cellIndex = 0; cellIndex < 0x43; cellIndex++) {
         SetCellVisible(2, (u16) cellIndex, FALSE);
     }
-    gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 4;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x13, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
                      "/fs_option_bg.NSCR");
     if (gConsole->mPrevScene != 0xf) {

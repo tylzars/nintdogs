@@ -359,10 +359,10 @@ void PlayJingle(s32 seqNo) {
     }
     level = work->mSeqHeapLevel;
     if (level != -1) {
-        func_020721a0(heap, level);
+        NNS_SndHeapLoadState(heap, level);
     }
     work->mSeqHeapLevel = NNS_SndHeapSaveState(heap);
-    func_02073034(seqNo, heap);
+    NNS_SndArcLoadSeq(seqNo, heap);
     NNS_SndArcPlayerStartSeq(&jingle->mJingleHandle, seqNo);
     jingle->mIsRestorePending = TRUE;
 }
@@ -383,10 +383,10 @@ void PlayJingleByIndex(s32 index) {
     }
     level = work->mSeqHeapLevel;
     if (level != -1) {
-        func_020721a0(heap, level);
+        NNS_SndHeapLoadState(heap, level);
     }
     work->mSeqHeapLevel = NNS_SndHeapSaveState(heap);
-    func_02073034(seqNo, heap);
+    NNS_SndArcLoadSeq(seqNo, heap);
     NNS_SndArcPlayerStartSeq(&jingle->mJingleHandle, seqNo);
     jingle->mIsRestorePending = TRUE;
 }
@@ -464,10 +464,10 @@ void InitMusic(void) {
     music = &gMusic;
     mode = &gMusicMode;
     jingle = &gJingle;
-    func_02070efc(&music->mMusicHandle);
-    func_02070efc(&gMusic.mItemMusicHandle);
-    func_02070efc(&gMusic.mRecordNoiseHandle);
-    func_02070efc(&jingle->mJingleHandle);
+    NNS_SndHandleInit(&music->mMusicHandle);
+    NNS_SndHandleInit(&gMusic.mItemMusicHandle);
+    NNS_SndHandleInit(&gMusic.mRecordNoiseHandle);
+    NNS_SndHandleInit(&jingle->mJingleHandle);
     music->mMusicVolume = 0x7f;
     music->mFadeFrameCount = 0;
     music->mIsFading = FALSE;
@@ -511,7 +511,7 @@ void InitMusic(void) {
     jingle->mMusicDivisor = 4;
     jingle->mRestoreFrameCount = 0x3c;
     jingle->mIsRestorePending = FALSE;
-    jingle->mUnk_10 = FALSE;
+    jingle->mCanPlayFieldEnterJingle = FALSE;
 }
 
 struct MusicModeState gMusicMode;
@@ -586,7 +586,7 @@ static inline BOOL StopMusic_inline(s32 frames) {
     handle = music->mMusicHandle;
     gMusicMode.mMode = -1;
     if (handle != NULL && !stoppedRecord) {
-        func_02070f88(&music->mMusicHandle, frames);
+        NNS_SndPlayerStopSeq(&music->mMusicHandle, frames);
         music->mIsTrackMixOn = FALSE;
         return TRUE;
     }
@@ -620,18 +620,18 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
     if (music->mMusicHandle != NULL) {
         if (seqNo == GetSndSeqNo(&music->mMusicHandle)) {
             if (seqNo == 0x36) {
-                func_02070f88(&music->mMusicHandle, 0);
+                NNS_SndPlayerStopSeq(&music->mMusicHandle, 0);
             } else if (seqNo == 0x29) {
-                func_02070f88(&music->mMusicHandle, 0);
+                NNS_SndPlayerStopSeq(&music->mMusicHandle, 0);
             } else {
                 return FALSE;
             }
         } else {
-            func_02070f88(&music->mMusicHandle, 0);
+            NNS_SndPlayerStopSeq(&music->mMusicHandle, 0);
         }
     }
     RestoreSoundHeapLevel(2);
-    func_02073034(seqNo, gSoundWork.mHeap);
+    NNS_SndArcLoadSeq(seqNo, gSoundWork.mHeap);
     SaveSoundHeapLevel(3);
     music->mMusicVolume = volume;
     NNS_SndArcPlayerStartSeq(&music->mMusicHandle, seqNo);
@@ -656,7 +656,7 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
     if (seqNo == 0x1b) {
         SetTrackVolume_inline(&music->mMusicHandle, 8, 0);
         SetTrackVolume_inline(&music->mMusicHandle, 0x20, 0);
-        func_02070e1c(&music->mMusicHandle, 0x10, 1);
+        NNS_SndPlayerSetTrackMuteEx(&music->mMusicHandle, 0x10, 1);
         mode->mIsTrack3On = FALSE;
         mode->mIsTrack5On = FALSE;
         mode->mMode = 0;
@@ -668,7 +668,7 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
             music->mUnk_104 = 0;
         }
     }
-    gJingle.mUnk_10 = TRUE;
+    gJingle.mCanPlayFieldEnterJingle = TRUE;
     return TRUE;
 }
 
@@ -677,7 +677,7 @@ BOOL PlayAreaMusic(void) {
 
     seqNo = gAreaSounds[gSoundWork.mAreaId].mMusicSeqNo;
     RestoreSoundHeapLevel(2);
-    func_02073034(seqNo, gSoundWork.mHeap);
+    NNS_SndArcLoadSeq(seqNo, gSoundWork.mHeap);
     SaveSoundHeapLevel(3);
     gMusic.mMusicVolume = 0x5a;
     NNS_SndArcPlayerStartSeq(&gMusic.mMusicHandle, seqNo);
@@ -725,12 +725,12 @@ BOOL SetMusicMode(s16 mode) {
                 if (isTrack3On || state->mIsTrack5On) {
                     if (isTrack3On) {
                         MoveMusicTrackVolume(music, 8, 0, 0x3c);
-                        func_02070cec(&music->mMusicHandle, 0x100);
+                        NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0x100);
                         state->mIsTrack3On = FALSE;
                     }
                     if (state->mIsTrack5On) {
                         MoveMusicTrackVolume(music, 0x20, 0, 0x3c);
-                        func_02070cec(&music->mMusicHandle, 0x100);
+                        NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0x100);
                         SetSndTrackParam1a(&music->mMusicHandle, 0x7ca2, 0);
                         state->mIsTrack5On = FALSE;
                     }
@@ -742,13 +742,13 @@ BOOL SetMusicMode(s16 mode) {
             case 4:
                 state->mMode = mode;
                 MoveMusicTrackVolume(music, 8, 0x7f, 0x3c);
-                func_02070cec(&music->mMusicHandle, 0xf0);
+                NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0xf0);
                 state->mIsTrack3On = TRUE;
                 return TRUE;
             case 5:
                 state->mMode = mode;
                 MoveMusicTrackVolume(music, 0x20, 0x7f, 0x3c);
-                func_02070cec(&music->mMusicHandle, 0xe6);
+                NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0xe6);
                 SetSndTrackParam1a(&music->mMusicHandle, 0x7ca2, 0x46);
                 state->mIsTrack5On = TRUE;
                 return TRUE;
@@ -917,23 +917,23 @@ BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume) {
     jingle = &gJingle;
     switch (seqNo) {
         case 0x1f:
-            if (!jingle->mUnk_10) {
+            if (!jingle->mCanPlayFieldEnterJingle) {
                 return FALSE;
             }
-            func_02070f18(SEQ_ARC_COMMON, 0x40, 0);
-            jingle->mUnk_10 = FALSE;
+            StopSeqPlayersBySeqNoAndArc(SEQ_ARC_COMMON, 0x40, 0);
+            jingle->mCanPlayFieldEnterJingle = FALSE;
         case 0x1d:
         case 0x1e:
             subHeap = gSoundWork.mSubHeap;
             if (gSoundWork.mAreaId != 0x18) {
                 ResetSoundSubHeap();
             }
-            func_02073034(seqNo, subHeap);
+            NNS_SndArcLoadSeq(seqNo, subHeap);
             break;
         default:
             heap = gSoundWork.mHeap;
             RestoreSoundHeapLevel(3);
-            func_02073034(seqNo, heap);
+            NNS_SndArcLoadSeq(seqNo, heap);
             SaveSoundHeapLevel(4);
             break;
     }
@@ -957,7 +957,7 @@ BOOL RequestItemMusic(s32 seqNo) {
         if (seqNo == GetSndSeqNo(handle)) {
             return FALSE;
         }
-        func_02070f88(handle, 0);
+        NNS_SndPlayerStopSeq(handle, 0);
     } else if (!music->mIsItemMusicOn) {
         for (dog = 0; dog < 3; dog++) {
             (&music->mLastSeqVariables)[dog] = -1;
@@ -976,7 +976,7 @@ BOOL StopItemMusic(s32 frames) {
 
     music = &gMusic;
     if (music->mIsItemMusicOn) {
-        func_02070f88(&music->mItemMusicHandle, frames);
+        NNS_SndPlayerStopSeq(&music->mItemMusicHandle, frames);
         music->mIsItemMusicOn = FALSE;
         MoveMusicPercent_inline2(0x64, 0x3c);
         return TRUE;
@@ -1023,7 +1023,7 @@ void UpdateItemMusic(Vec3 *pos) {
         if (pos == NULL) {
             return;
         }
-        func_02070d7c(handle, 0xffff, ComputeSoundPan(pos));
+        NNS_SndPlayerSetTrackPan(handle, 0xffff, ComputeSoundPan(pos));
         return;
     }
     music->mIsItemMusicOn = FALSE;
@@ -1045,11 +1045,11 @@ void SetItemMusicSpeed(s32 speed) {
         return;
     }
     if (speed < 0x50) {
-        func_02070f88(handle, 0x1e);
+        NNS_SndPlayerStopSeq(handle, 0x1e);
         music->mIsItemMusicOn = FALSE;
         return;
     }
-    func_02070cec(handle, speed >> 3);
+    NNS_SndPlayerSetTempoRatio(handle, speed >> 3);
 }
 
 BOOL MoveItemMusicVolume(s32 volume, s32 frames) {
@@ -1061,7 +1061,7 @@ BOOL MoveItemMusicPercent(s32 percent, s32 frames) {
 }
 
 void SetItemMusicTempo(s32 tempo) {
-    func_02070cec(&gMusic.mItemMusicHandle, tempo);
+    NNS_SndPlayerSetTempoRatio(&gMusic.mItemMusicHandle, tempo);
 }
 
 static inline BOOL DoesRecordMatchDog_inline(s32 recordNo, s32 dogValue) {
@@ -1137,7 +1137,7 @@ void StartRecordSoundAt(s32 kind, s32 position) {
             }
         }
     }
-    func_02070f88(&music->mRecordNoiseHandle, 0);
+    NNS_SndPlayerStopSeq(&music->mRecordNoiseHandle, 0);
     StartRecordSound(kind, position, 0x7f);
 }
 

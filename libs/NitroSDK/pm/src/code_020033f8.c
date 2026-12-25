@@ -93,7 +93,7 @@ void SetSubLineBrightness(struct BrightnessFade *fade, s32 line) {
 struct BrightnessFade *InitBrightnessFade(struct BrightnessFade *fade, s32 screen) {
     s32 line;
 
-    fade->mUnk_00 = FALSE;
+    fade->mIsWipe = FALSE;
     fade->mUnk_02 = 0;
     fade->mState = 0;
     fade->mPositive = TRUE;
@@ -262,7 +262,7 @@ void UpdateBrightnessWipe(struct BrightnessFade *fade) {
 void StartBrightnessWipeToClear(struct BrightnessFade *fade) {
     s32 line;
 
-    fade->mUnk_00 = TRUE;
+    fade->mIsWipe = TRUE;
     fade->mState = BRIGHTNESS_FADE_TO_CLEAR;
     fade->mFadeFrames = 0;
     fade->mFadeFrameCount = 0;
@@ -281,7 +281,7 @@ void StartBrightnessWipeToClear(struct BrightnessFade *fade) {
 void StartBrightnessWipeToFaded(struct BrightnessFade *fade) {
     s32 line;
 
-    fade->mUnk_00 = TRUE;
+    fade->mIsWipe = TRUE;
     fade->mState = BRIGHTNESS_FADE_TO_FADED;
     fade->mPositive = TRUE;
     fade->mFadeFrames = 0;
@@ -1189,13 +1189,13 @@ s32 RecordFrameTimesNoCallback(void) {
 }
 
 s32 StartFadeToClear(s16 frameCount) {
-    gMainBrightnessFade.mUnk_00 = FALSE;
+    gMainBrightnessFade.mIsWipe = FALSE;
     gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
     gMainBrightnessFade.mFadeFrames = 0;
     gMainBrightnessFade.mFadeFrameCount = frameCount;
     gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
     gMainBrightnessFade.mWipeDelayTimer = 0;
-    gSubBrightnessFade.mUnk_00 = FALSE;
+    gSubBrightnessFade.mIsWipe = FALSE;
     gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
     gSubBrightnessFade.mFadeFrames = 0;
     gSubBrightnessFade.mFadeFrameCount = frameCount;
@@ -1205,7 +1205,7 @@ s32 StartFadeToClear(s16 frameCount) {
 }
 
 s32 StartMainFadeToClear(s16 frameCount) {
-    gMainBrightnessFade.mUnk_00 = FALSE;
+    gMainBrightnessFade.mIsWipe = FALSE;
     gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
     gMainBrightnessFade.mFadeFrames = 0;
     gMainBrightnessFade.mFadeFrameCount = frameCount;
@@ -1215,7 +1215,7 @@ s32 StartMainFadeToClear(s16 frameCount) {
 }
 
 s32 StartSubFadeToClear(s16 frameCount) {
-    gSubBrightnessFade.mUnk_00 = FALSE;
+    gSubBrightnessFade.mIsWipe = FALSE;
     gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_CLEAR;
     gSubBrightnessFade.mFadeFrames = 0;
     gSubBrightnessFade.mFadeFrameCount = frameCount;
@@ -1230,13 +1230,13 @@ void StartWipeToClear(void) {
 }
 
 void StartFadeToFadedNegative(s16 frameCount) {
-    gMainBrightnessFade.mUnk_00 = FALSE;
+    gMainBrightnessFade.mIsWipe = FALSE;
     gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
     gMainBrightnessFade.mPositive = FALSE;
     gMainBrightnessFade.mFadeFrames = 0;
     gMainBrightnessFade.mFadeFrameCount = frameCount;
     gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gSubBrightnessFade.mUnk_00 = FALSE;
+    gSubBrightnessFade.mIsWipe = FALSE;
     gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
     gSubBrightnessFade.mPositive = FALSE;
     gSubBrightnessFade.mFadeFrames = 0;
@@ -1245,13 +1245,13 @@ void StartFadeToFadedNegative(s16 frameCount) {
 }
 
 void StartFadeToFadedPositive(s16 frameCount) {
-    gMainBrightnessFade.mUnk_00 = FALSE;
+    gMainBrightnessFade.mIsWipe = FALSE;
     gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
     gMainBrightnessFade.mPositive = TRUE;
     gMainBrightnessFade.mFadeFrames = 0;
     gMainBrightnessFade.mFadeFrameCount = frameCount;
     gMainBrightnessFade.mUpdateCallback = UpdateBrightnessFade;
-    gSubBrightnessFade.mUnk_00 = FALSE;
+    gSubBrightnessFade.mIsWipe = FALSE;
     gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
     gSubBrightnessFade.mPositive = TRUE;
     gSubBrightnessFade.mFadeFrames = 0;
@@ -1260,7 +1260,7 @@ void StartFadeToFadedPositive(s16 frameCount) {
 }
 
 void StartMainFadeToFadedPositive(s16 frameCount) {
-    gMainBrightnessFade.mUnk_00 = FALSE;
+    gMainBrightnessFade.mIsWipe = FALSE;
     gMainBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
     gMainBrightnessFade.mPositive = TRUE;
     gMainBrightnessFade.mFadeFrames = 0;
@@ -1269,7 +1269,7 @@ void StartMainFadeToFadedPositive(s16 frameCount) {
 }
 
 void StartSubFadeToFadedPositive(s16 frameCount) {
-    gSubBrightnessFade.mUnk_00 = FALSE;
+    gSubBrightnessFade.mIsWipe = FALSE;
     gSubBrightnessFade.mState = BRIGHTNESS_FADE_TO_FADED;
     gSubBrightnessFade.mPositive = TRUE;
     gSubBrightnessFade.mFadeFrames = 0;

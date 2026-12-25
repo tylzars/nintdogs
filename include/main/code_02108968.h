@@ -15,7 +15,7 @@ struct DogShowJudgeScreen {
     /* 0e8 */ struct CellSlide mThirdJudgeSlide;
     /* 108 */ struct CellSlide mScoreSlide;
     /* 128 */ u8 pad_128[0x4c];
-    /* 174 */ struct Unk020f8ca0 mScores;
+    /* 174 */ struct DsJudgeScores mScores;
 };
 
 extern struct PanelHandlers gDogShowJudgeHandlers;

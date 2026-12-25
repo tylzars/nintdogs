@@ -117,11 +117,11 @@ u16 *GetUnlockMessageInsert(s32 tag, s32 variant) {
             }
             break;
         case 0x30003:
-            text = GetBreedName(gFieldControl->mUnlockItem->mUnk_02);
+            text = GetBreedName(gFieldControl->mUnlockItem->mItemId);
             break;
         case 0x30006:
             text = GetMessageTextById(gMessageFiles->mMessages[0],
-                                      gFieldTable[gFieldControl->mUnlockItem->mUnk_02].mNameMessageId, NULL);
+                                      gFieldTable[gFieldControl->mUnlockItem->mItemId].mNameMessageId, NULL);
             break;
     }
     return text;

@@ -19,8 +19,8 @@ struct FieldWork {
     /* 0c */ struct OamBuffer *mMainOam;
     /* 10 */ struct OamBuffer *mSubOam;
     /* 14 */ s32 mAgilityObjects;
-    /* 18 */ struct Unk020e565c *mSendNetData;
-    /* 1c */ struct Unk020e565c *mReceivedNetData;
+    /* 18 */ struct NetData *mSendNetData;
+    /* 1c */ struct NetData *mReceivedNetData;
     /* 20 */ s16 mDogCount;
     /* 22 */ u8 pad_22[0x2];
     /* 24 */ struct DogSaveData *mDogs[3];

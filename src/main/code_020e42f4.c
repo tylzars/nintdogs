@@ -165,7 +165,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     struct VoiceClip *voice;
     s32 trickIndex;
     struct DogSaveData *dogData;
-    struct Unk020e565c *data;
+    struct NetData *data;
     struct ItemKey *item;
     u16 dogKind;
     void *dog;

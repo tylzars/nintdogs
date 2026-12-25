@@ -4,4 +4,4 @@
 
 extern NNSSndStrmPlayer sStrmPlayer[];
 
-void func_02073674(void);
+void NNSi_SndArcStrmMain(void);

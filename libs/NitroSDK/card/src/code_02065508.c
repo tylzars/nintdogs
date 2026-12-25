@@ -119,8 +119,8 @@ void ReadBackupTask(CARDiCommon *common) {
             len = 0x100;
         }
         DC_InvalidateRange(buf, 0x100);
-        common->mCmd->mUnk_0c = (u8 *) volCommon->mSrc;
-        common->mCmd->mUnk_10 = buf;
+        common->mCmd->mSrc = (u8 *) volCommon->mSrc;
+        common->mCmd->mDst = buf;
         common->mCmd->mLength = len;
         if (CARDi_Request(common, 6, 1) == 0) {
             break;
@@ -148,8 +148,8 @@ void WriteBackupTask(CARDiCommon *common) {
         MI_CpuCopy8((u8 *) volCommon->mSrc, buf, len);
         DC_FlushRange(buf, len);
         DC_WaitWriteBufferEmpty();
-        common->mCmd->mUnk_0c = buf;
-        common->mCmd->mUnk_10 = volCommon->mDst;
+        common->mCmd->mSrc = buf;
+        common->mCmd->mDst = volCommon->mDst;
         common->mCmd->mLength = len;
         if (CARDi_Request(common, 7, 0xa) == 0 || CARDi_Request(common, 9, 1) == 0) {
             break;
@@ -225,8 +225,8 @@ s32 CARD_IdentifyBackup(s32 type) {
     common->mCallbackArg = NULL;
     gAccessState.mCurTh = gThreadSystem.mCurrent;
     CARDi_Request(common, 2, 1);
-    common->mCmd->mUnk_0c = NULL;
-    common->mCmd->mUnk_10 = common->mBackupCachePageBuf;
+    common->mCmd->mSrc = NULL;
+    common->mCmd->mDst = common->mBackupCachePageBuf;
     common->mCmd->mLength = 1;
     CARDi_Request(common, 6, 1);
     FinishCardTask(common);

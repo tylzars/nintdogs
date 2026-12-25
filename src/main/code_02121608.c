@@ -153,8 +153,8 @@ void InitDogReportScene(struct DogReportScene *scene) {
         nextRow = row + 1;
         row = nextRow;
     } while (nextRow < 3);
-    gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 3;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x41, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
 }
 

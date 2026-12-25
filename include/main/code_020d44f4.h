@@ -46,7 +46,7 @@ struct MessageWindow {
     /* 9e */ u8 pad_9e[0x2];
     /* a0 */ u16 *mNextPageText;
     /* a4 */ BOOL mIsClosed;
-    /* a8 */ BOOL mUnk_a8;
+    /* a8 */ BOOL mIsUploaded;
     /* ac */ BOOL mIsDismissed;
 };
 

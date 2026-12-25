@@ -24,7 +24,7 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     struct AgilityHurdleB *hurdle;
     char path[68];
 
-    func_ov006_02162744(obstacle);
+    InitAgilityObstacle(obstacle);
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityHurdleB;
     obstacle->mUnk_1c = 1;
     obstacle->mPlacement = placement;

@@ -367,8 +367,8 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
             home->mScrollY = shiftY / 0x19;
             home->mStateFrames++;
         } else {
-            gConsole->mTextBoxPool.mUnk_7350 = 1;
-            gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+            gConsole->mTextBoxPool.mSubBgSetupKind = 1;
+            gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
             SetConsolePlanesVisible(2, 8, FALSE);
             home->mScrolling = FALSE;
             home->mScrollResetPending = TRUE;

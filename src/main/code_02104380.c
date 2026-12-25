@@ -47,8 +47,8 @@ void InitCompeSelectScene(struct CompeSelectScene *scene) {
     SetLayerCellLayout(2, cellLayout);
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, paletteFile);
-    gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 3;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x2c, "/ht_map_bg_01.NCLR", "/ht_map_bg_01.NCGR", "", "/ht_map_bg_01.NSCR");
     scene->mStateFrames = 0;
     scene->mUnk_1cac = -1;

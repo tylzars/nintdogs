@@ -830,8 +830,8 @@ void ResetDogManager(void) {
     entryCount = gMapToolData->mEntryGroups[9].mCount;
     for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
         entry = GetMapToolEntry(9, entryIndex);
-        if (entry != NULL && entry->mUnk_28 != 0) {
-            gDogManager->mObstacleCount = entry->mUnk_20 + 1;
+        if (entry != NULL && entry->mThirdParam != 0) {
+            gDogManager->mObstacleCount = entry->mParam + 1;
         }
     }
 }
@@ -1403,7 +1403,7 @@ void UpdateDogManager(void) {
         }
     }
     if (gFieldSetup->mMode == 3) {
-        func_ov006_0215f7d8();
+        UpdateAgilityTouch();
     }
     if (gFieldSetup->mMode == 0xc && IsFirstLeadHeld()) {
         dog = GetVoiceDog_inline(gDogManager->mOwnDogIndex);
@@ -2564,9 +2564,9 @@ void InitOrReleaseDog(struct DogLoader *loader, s32 isRelease) {
                                 found = TRUE;
                             }
                             if ((oldestTime.mLowWord == 0 && oldestTime.mHighWord == 0) ||
-                                IsDateTimeBefore(&entry->mUnk_10B, &oldestTime)) {
+                                IsDateTimeBefore(&entry->mStampValue, &oldestTime)) {
                                 oldestIndex = record;
-                                oldestTime = entry->mUnk_10B;
+                                oldestTime = entry->mStampValue;
                             }
                         }
                     }
@@ -12996,7 +12996,7 @@ BOOL IsDogStayFrontAction(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 func_02026fc8(void) {
+s32 ReturnFalseDogItemUse(void) {
     return 0;
 }
 
@@ -13952,7 +13952,7 @@ void UpdateDogCollisions(void) {
         if (dog->mCollisionMask & 2) {
             for (k = 0; k < gMapToolData->mEntryGroups[6].mCount; k++) {
                 collider = GetMapToolEntry(6, k);
-                if (collider && collider->mUnk_20 == 1) {
+                if (collider && collider->mParam == 1) {
                     if (ClampIntoTurnedBox(&dog->mPos, &dog->mPrevPos, dog->mCollisionRadius, &dog->mPushOffset,
                                            &collider->mPos, collider->mRotY, collider->mScale.y, collider->mScale.x,
                                            collider->mScale.z)) {
@@ -13969,7 +13969,7 @@ void UpdateDogCollisions(void) {
             prevCenter.y += dog->mCollisionRadius;
             for (k = 0; k < gMapToolData->mEntryGroups[6].mCount; k++) {
                 collider = GetMapToolEntry(6, k);
-                if (collider && collider->mUnk_20 == 0) {
+                if (collider && collider->mParam == 0) {
                     if (CollideWithTurnedBox(&center, &prevCenter, dog->mCollisionRadius, &dog->mPushOffset,
                                              &collider->mPos, collider->mRotY, collider->mScale.y, collider->mScale.x,
                                              collider->mScale.z)) {
@@ -14024,7 +14024,7 @@ void UpdateDogCollisions(void) {
                 if (!seesaw) {
                     continue;
                 }
-                seesawMtx = GetAgilitySeesawMtx((s16) seesaw->mUnk_20);
+                seesawMtx = GetAgilitySeesawMtx((s16) seesaw->mParam);
                 switch (CollideWithOrientedBox(&seesawTestCenter, &prevSeesawTestCenter, dog->mCollisionRadius,
                                                &dog->mPushOffset, seesawMtx, seesaw->mScale.y, seesaw->mScale.x,
                                                seesaw->mScale.z, dog->mState == 0x4ec ? 1 : 0)) {
@@ -14033,7 +14033,7 @@ void UpdateDogCollisions(void) {
                         dog->mCollisionFlags |= 0x40000000;
                         dog->mCollisionFlags |= 0x10000000;
                         dog->mOrientMode = 3;
-                        dog->mEventValue = (s16) seesaw->mUnk_20;
+                        dog->mEventValue = (s16) seesaw->mParam;
                         SetVec3_inline(&dog->mOrientTarget, seesawMtx->mRows[1].x, seesawMtx->mRows[1].y,
                                        seesawMtx->mRows[1].z);
                         break;

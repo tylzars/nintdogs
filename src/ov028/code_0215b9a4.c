@@ -61,7 +61,7 @@ void ReleaseJoyTestWireless(void) {
     if (gJoyTestWireless->mHasError) {
         gJoyTestWireless->mHasError = FALSE;
         gJoyTestWireless->mErrorCode = 0;
-        gJoyTestWireless->mUnk_26 = 0;
+        gJoyTestWireless->mErrorApi = 0;
     }
     switch (gJoyTestWireless->mState) {
         case JOY_TEST_WIRELESS_STOPPED:
@@ -103,7 +103,7 @@ BOOL StartJoyTestWireless(void) {
     wireless->mTargetState = JOY_TEST_WIRELESS_IDLE;
     gJoyTestWireless->mHasError = FALSE;
     gJoyTestWireless->mErrorCode = 0;
-    gJoyTestWireless->mUnk_26 = 0;
+    gJoyTestWireless->mErrorApi = 0;
     return InitWirelessAndPowerOn(ReceiveJoyTestInitializeReply, 2, status);
 }
 

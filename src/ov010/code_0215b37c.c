@@ -51,8 +51,8 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
     }
     view->mMicRunning = FALSE;
     view->mMicMode = 0;
-    view->mUnk_00[0] = -1;
-    view->mUnk_04 = -1;
+    view->mPenX[0] = -1;
+    view->mPenY = -1;
     view->mPenSize = 0;
     view->mColor = 2;
     view->mPenExtraWidth = 1;

@@ -18,7 +18,7 @@ static inline BOOL GetAgilityBarBPath(struct MapToolEntry *obstacle, struct MapT
         placement = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = &gMapToolData->mPaths[(s16) placement->mUnk_20];
+            *outPath = &gMapToolData->mPaths[(s16) placement->mParam];
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -205,7 +205,7 @@ void UpdateDogState1262(struct DogObject *dog) {
     }
     ClearDogAction(dog);
     if (isDone || isOutside) {
-        switch (func_ov006_0215e870(dog, obstacle, TRUE, TRUE)) {
+        switch (FinishAgilityDogObstacle(dog, obstacle, TRUE, TRUE)) {
             case 0:
                 break;
             case 1:
@@ -237,7 +237,7 @@ void UpdateDogState1262(struct DogObject *dog) {
                 SetAgPointBg(1);
                 break;
         }
-        func_ov006_0215e870(dog, obstacle, FALSE, FALSE);
-        func_ov006_0215f3e4(dog);
+        FinishAgilityDogObstacle(dog, obstacle, FALSE, FALSE);
+        SetAgilityDogDoneOrRunState(dog);
     }
 }

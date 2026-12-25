@@ -205,8 +205,8 @@ void InitShopScene(struct ShopScene *scene) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(archive, fileNames->mBgNclrName, fileNames->mBgNcgrName, "/ht_shopMask_bg_00.NSCR",
                      "/ht_shopScroll_bg_00.NSCR");
-    gConsole->mTextBoxPool.mUnk_7350 = 6;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 6;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     bgKind = params->mShopKind;
     if (bgKind <= 3) {
         switch (bgKind) {

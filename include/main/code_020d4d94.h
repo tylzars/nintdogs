@@ -28,7 +28,7 @@ struct SleepState {
 
 struct BlockExchange {
     /* 00 */ s16 mState;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mStarted;
     /* 04 */ s16 mCompleted;
     /* 06 */ s16 mStep;
     /* 08 */ s16 mCancelRequested;

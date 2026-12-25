@@ -52,7 +52,7 @@ struct PanelState {
     /* 05c */ u8 pad_5c[0xf8];
     /* 154 */ struct PointNotice mDcPointNotice;
     /* 160 */ struct DogShowPointText mDogShowPointText;
-    /* 184 */ struct Unk020f8ca0 mDogShowJudgeScores;
+    /* 184 */ struct DsJudgeScores mDogShowJudgeScores;
     /* 194 */ u8 pad_194[0x4];
     /* 198 */ BOOL mOpenDone;
     /* 19c */ BOOL mCloseDone;

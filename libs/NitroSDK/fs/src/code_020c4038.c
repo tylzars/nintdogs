@@ -146,7 +146,7 @@ void BounceToyBirdOffDog(struct ItemObject *item, Vec3 *push) {
 void BounceToyBirdOnFloor(struct ItemObject *item, Vec3 *normal, struct RestRotation *rotation) {
     struct ItemPhysicsParams *physics;
 
-    physics = GetItemPhysicsWork_inline(item)->mUnk_00;
+    physics = GetItemPhysicsWork_inline(item)->mPhysicsParams;
     BounceAndSettleItem(item, normal, rotation, physics->mMotionParams[1], physics->mMotionParams[4], 0);
 }
 
@@ -326,7 +326,7 @@ void InitPotAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRemoveCallback = NopRemovePotItem;
     item->mWork = HeapAlloc(heap, 0xc);
     work = item->mWork;
-    work->mUnk_00 = GetItemPhysicsParams(0x1b);
+    work->mPhysicsParams = GetItemPhysicsParams(0x1b);
     ApplyItemPhysicsParams(0x1b, item);
 }
 
@@ -339,7 +339,7 @@ void InitPotBItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRemoveCallback = NopRemovePotItem;
     item->mWork = HeapAlloc(heap, 0xc);
     work = item->mWork;
-    work->mUnk_00 = GetItemPhysicsParams(0x1c);
+    work->mPhysicsParams = GetItemPhysicsParams(0x1c);
     ApplyItemPhysicsParams(0x1c, item);
 }
 
@@ -352,7 +352,7 @@ void InitPotCItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRemoveCallback = NopRemovePotItem;
     item->mWork = HeapAlloc(heap, 0xc);
     work = item->mWork;
-    work->mUnk_00 = GetItemPhysicsParams(0x1d);
+    work->mPhysicsParams = GetItemPhysicsParams(0x1d);
     ApplyItemPhysicsParams(0x1d, item);
 }
 
@@ -365,7 +365,7 @@ void InitPotDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     item->mRemoveCallback = NopRemovePotItem;
     item->mWork = HeapAlloc(heap, 0xc);
     work = item->mWork;
-    work->mUnk_00 = GetItemPhysicsParams(0x1e);
+    work->mPhysicsParams = GetItemPhysicsParams(0x1e);
     ApplyItemPhysicsParams(0x1e, item);
 }
 

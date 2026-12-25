@@ -4,7 +4,7 @@
 #include "ov028/code_0215b9a4.h"
 #include "code_0206dc00.h"
 
-struct Unk020e565c;
+struct NetData;
 
 // states of the wireless connection, also used for the state to reach
 #define JOY_TEST_WIRELESS_STOPPED 0
@@ -24,7 +24,7 @@ struct JoyTestTransfer {
     /* 108 */ BOOL mSendDone;
     /* 10c */ BOOL mRecvDone;
     /* 110 */ s32 mRecvSize;
-    /* 114 */ struct Unk020e565c *mSendData;
+    /* 114 */ struct NetData *mSendData;
     /* 118 */ s32 mSendSize;
     /* 11c */ void *mRecvData;
 };
@@ -55,7 +55,7 @@ void ReceiveJoyTestPortData(WirelessMessage *event);
 void NopJoyTestTransferCallback(void);
 void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize);
 void *ReleaseJoyTestTransfer(void);
-void SetJoyTestSendData(struct Unk020e565c *data, s32 size);
+void SetJoyTestSendData(struct NetData *data, s32 size);
 BOOL StartJoyTestTransfer(void);
 void ResetJoyTestTransfer(void);
 void UpdateJoyTestTransfer(void);
@@ -66,7 +66,7 @@ static inline void SetJoyTestError(u16 error, u16 api) {
     }
     gJoyTestWireless->mHasError = TRUE;
     gJoyTestWireless->mErrorCode = error;
-    gJoyTestWireless->mUnk_26 = api;
+    gJoyTestWireless->mErrorApi = api;
 }
 
 static inline void SetJoyTestResetPending(void) {

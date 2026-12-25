@@ -90,8 +90,8 @@ void InitTrickListScene(struct TrickListScene *scene) {
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x42, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
                      "/fs_trickList_scroll_bg.NSCR");
-    gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 4;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     SetLayerCellPriorities(1, 1);
     SetLayerCellPriorities(0, 1);
     SetLayerCellPriorities(3, 1);

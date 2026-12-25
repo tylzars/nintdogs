@@ -29,7 +29,7 @@ struct JingleWork {
     /* 04 */ s32 mMusicDivisor;
     /* 08 */ s32 mRestoreFrameCount;
     /* 0c */ BOOL mIsRestorePending;
-    /* 10 */ BOOL mUnk_10;
+    /* 10 */ BOOL mCanPlayFieldEnterJingle;
 };
 
 struct MusicWork {

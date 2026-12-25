@@ -115,6 +115,6 @@ NNSSndHeap *NNS_SndHeapCreate(void *startAddress, u32 size) {
 }
 
 void NNS_SndHeapDestroy(NNSSndHeap *heap) {
-    func_02072340(heap);
+    NNS_SndHeapClear(heap);
     NNS_FndDestroyFrmHeap(heap->mHandle);
 }

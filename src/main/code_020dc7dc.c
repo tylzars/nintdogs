@@ -57,7 +57,7 @@ void RequestFieldStateEx(struct FieldControl *control, s32 state, s32 arg) {
             RequestDogInfoScene(arg);
             return;
         case 0x15:
-            control->mUnk_112B = control->mUnk_10eB;
+            control->mNamedIndices = control->mLearnedIndices;
             ReturnFieldItem(control);
             return;
         case 0:
@@ -264,7 +264,7 @@ void UpdateDogItemInUse(struct FieldControl *control) {
 
     control->mDogItemUse = 0;
     for (i = 0; i < 3; i++) {
-        if (GetDogObject(i) != NULL && func_02026fc8() != 0) {
+        if (GetDogObject(i) != NULL && ReturnFalseDogItemUse() != 0) {
             control->mDogItemUse = 1;
             return;
         }
@@ -362,19 +362,19 @@ static inline void GetCameraAxes(Vec3 *right, Vec3 *upward, Vec3 *back) {
     back->z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
 }
 
-static inline void SetTouchCenterOffset(struct Unk020e85f4B *offset, u32 touchX, u32 touchY) {
+static inline void SetTouchCenterOffset(struct ShortPair *offset, u32 touchX, u32 touchY) {
     s16 pixelX;
     s16 pixelY;
 
     pixelX = touchX;
     pixelY = touchY;
-    offset->mUnk_00 = pixelX - 0x7f;
-    offset->mUnk_02 = 0x5f - pixelY;
+    offset->mX = pixelX - 0x7f;
+    offset->mY = 0x5f - pixelY;
 }
 
 void UpdateFieldControl(struct FieldControl *control) {
     struct FieldCamera *camera;
-    struct Unk020e85f4B *touchOffset;
+    struct ShortPair *touchOffset;
     struct MicBlowResult *micInput;
     BOOL replayed;
     s32 pixelScale;
@@ -389,9 +389,9 @@ void UpdateFieldControl(struct FieldControl *control) {
     } else {
         ResetTouchState(&control->mTouch);
     }
-    control->mUnk_b4 &= ~2;
+    control->mTouchFlags &= ~2;
     if (control->mUnk_b6 != -1) {
-        control->mUnk_b4 &= ~1;
+        control->mTouchFlags &= ~1;
     }
     control->mUnk_b6 = -1;
     if ((gFieldControl->mTouch.mFlags & 2) != 0) {
@@ -400,7 +400,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         control->mTouchHistory[2] = *touchOffset;
         control->mTouchMoveX = 0;
         control->mTouchMoveY = 0;
-        control->mUnk_b4 |= 1;
+        control->mTouchFlags |= 1;
         control->mTouchTimer = 0x78;
         control->mNoInputFrames = 0;
         control->mNoKeyTouchFrames = 0;
@@ -412,9 +412,9 @@ void UpdateFieldControl(struct FieldControl *control) {
         control->mNoInputFrames = 0;
         control->mNoKeyTouchFrames = 0;
         control->mTouchMoveX =
-            MUL_FIXED12_ROUNDED_S64(control->mTouchHistory[0].mUnk_00 - control->mTouchHistory[2].mUnk_00, 0xb36);
+            MUL_FIXED12_ROUNDED_S64(control->mTouchHistory[0].mX - control->mTouchHistory[2].mX, 0xb36);
         control->mTouchMoveY =
-            MUL_FIXED12_ROUNDED_S64(control->mTouchHistory[0].mUnk_02 - control->mTouchHistory[2].mUnk_02, 0xb36);
+            MUL_FIXED12_ROUNDED_S64(control->mTouchHistory[0].mY - control->mTouchHistory[2].mY, 0xb36);
     } else {
         if (control->mTouchTimer != 0) {
             control->mTouchTimer--;
@@ -648,8 +648,8 @@ void UpdateFieldControl(struct FieldControl *control) {
         AddScaledVec3(-0x6018, &backAxis, &control->mCamera->mCamera.mPos, &control->mTouchPos);
         rightEdge = control->mTouchPos;
         leftEdge = rightEdge;
-        AddScaledVec3(pixelScale * touchOffset->mUnk_00, &rightAxis, &control->mTouchPos, &control->mTouchPos);
-        AddScaledVec3(pixelScale * touchOffset->mUnk_02, &upAxis, &control->mTouchPos, &control->mTouchPos);
+        AddScaledVec3(pixelScale * touchOffset->mX, &rightAxis, &control->mTouchPos, &control->mTouchPos);
+        AddScaledVec3(pixelScale * touchOffset->mY, &upAxis, &control->mTouchPos, &control->mTouchPos);
         GetFieldCameraPos(&viewDir);
         if (control->mLastFrontOrder != -1) {
             u16 yaw;
@@ -783,13 +783,13 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mSavedItemId = -1;
     control->mPrevState = 0;
     ResetTouchState(&control->mTouch);
-    control->mUnk_b4 = 0;
+    control->mTouchFlags = 0;
     control->mUnk_b6 = -1;
     control->mTouchTimer = 0;
     control->mNoInputFrames = 0;
     for (i = 0; i < 3; i++) {
-        control->mTouchHistory[i].mUnk_00 = 0;
-        control->mTouchHistory[i].mUnk_02 = 0;
+        control->mTouchHistory[i].mX = 0;
+        control->mTouchHistory[i].mY = 0;
     }
     control->mTouchMoveX = 0;
     control->mTouchMoveY = 0;

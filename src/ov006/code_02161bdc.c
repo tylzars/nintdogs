@@ -30,7 +30,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapTool
     char path[64];
     u32 jointName[4];
 
-    func_ov006_02162744(obstacle);
+    InitAgilityObstacle(obstacle);
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityBarB;
     obstacle->mUnk_1c = 4;
     obstacle->mPlacement = placement;

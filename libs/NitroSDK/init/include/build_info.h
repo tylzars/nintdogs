@@ -10,8 +10,8 @@ typedef struct {
     /* 10 */ void *mBssEnd;
     /* 14 */ void *mCompressedEnd;
     /* 18 */ u32 mVersion;
-    /* 1c */ u32 mUnk_1c;
-    /* 20 */ u32 mUnk_20;
+    /* 1c */ u32 mMagic;
+    /* 20 */ u32 mMagicSwapped;
 } BuildInfoBlock;
 
 extern BuildInfoBlock BuildInfo;

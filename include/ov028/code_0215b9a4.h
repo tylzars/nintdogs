@@ -13,7 +13,7 @@ struct JoyTestWireless {
     /* 1c */ s32 mState;
     /* 20 */ s32 mTargetState;
     /* 24 */ u16 mErrorCode;
-    /* 26 */ u16 mUnk_26;
+    /* 26 */ u16 mErrorApi;
     /* 28 */ BOOL mHasError;
     /* 2c */ s16 mResetPending;
     /* 2e */ u8 pad_2e[0x2];

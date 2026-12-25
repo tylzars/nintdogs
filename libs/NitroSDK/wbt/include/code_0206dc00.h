@@ -12,10 +12,10 @@ typedef struct WBTPacketBitmap {
     /* 18 */ u8 *mBuffer;
 } WBTPacketBitmap;
 
-typedef struct Unk0206dc00 {
-    /* 00 */ WBTPacketBitmap mUnk_00;
-    /* 1c */ u32 mUnk_1c[10];
-} Unk0206dc00;
+typedef struct BlockReceiveBitmap {
+    /* 00 */ WBTPacketBitmap mPacketBitmap;
+    /* 1c */ u32 mBitmapWords[10];
+} BlockReceiveBitmap;
 
 typedef struct BlockTransferEntry {
     /* 00 */ u8 mState;
@@ -33,7 +33,7 @@ typedef struct BlockTransferEntry {
     /* 14 */ u32 mChunkIndex;
     /* 18 */ u8 mUnk_18[8];
     /* 20 */ void *mPayload;
-    /* 24 */ Unk0206dc00 mReceive;
+    /* 24 */ BlockReceiveBitmap mReceive;
 } BlockTransferEntry;
 
 typedef struct WBTCommand {
@@ -45,8 +45,8 @@ typedef struct WBTCommand {
     /* 0d */ u8 mPeerCmdCounter;
     /* 0e */ u16 mResult;
     /* 10 */ union {
-        void (*mUnk_cb)(struct WBTCommand *a);
-        u32 mUnk_w;
+        void (*mHandler)(struct WBTCommand *a);
+        u32 mHandlerAddress;
     } mCallback;
     /* 14 */ union {
         struct {

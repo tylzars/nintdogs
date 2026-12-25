@@ -49,7 +49,7 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     NNS_SndArcPlayerSetup(work->mHeap);
     gVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, NULL, NULL, 0);
     gPartnerVoice = NNS_SndHeapAlloc(heapBuffer, 0x4e38, NULL, NULL, 0);
-    func_02072340(work->mSubHeap);
+    NNS_SndHeapClear(work->mSubHeap);
     ArcInit(&gSoundArc, "/Audio/sound_data.sdat", work->mSubHeap, FALSE);
     NNS_SndArcPlayerSetup(work->mSubHeap);
     work->mBaseHeapLevel = NNS_SndHeapSaveState(work->mSubHeap);
@@ -60,7 +60,7 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     work->mAreaId = 0;
     work->mAnimTrackIndex = 0;
     work->mIsMuted = FALSE;
-    func_02070efc(&work->mScreenOffPlayer);
+    NNS_SndHandleInit(&work->mScreenOffPlayer);
     work->mScreenOffDogIndex = 0;
     work->mIsVoiceRecorded = FALSE;
     work->mIsRecordingVoice = FALSE;
@@ -76,7 +76,7 @@ void InitSound(NNSFndHeapHandle parentHeap) {
     InitTuneRecorder();
     InitMusicBox();
     ResetMusicCueReaction();
-    func_0207306c(0x1b, work->mHeap);
+    NNS_SndArcLoadGroup(0x1b, work->mHeap);
     SoundSaveHeapLevel_inline(0);
 }
 
@@ -84,7 +84,7 @@ void LoadSoundGroup(s32 groupNo, void *heap) {
     if (groupNo == 0xff) {
         return;
     }
-    func_0207306c(groupNo, heap);
+    NNS_SndArcLoadGroup(groupNo, heap);
 }
 
 // Loads the sound groups of an area; a few areas also start music here
@@ -100,8 +100,8 @@ void LoadAreaSound(s32 areaId) {
     subHeap = gSoundWork.mSubHeap;
     StopSoundReverb(0);
     gSoundWork.mAreaId = areaId;
-    func_02070b98(7, (s16) areaId);
-    func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+    NNS_SndPlayerWriteGlobalVariable(7, (s16) areaId);
+    NNS_SndHeapLoadState(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
     gSoundWork.mSeqHeapLevel = -1;
     SetTalkVolumePercent(0x64);
     gItemSoundWork.mRecordKind = -1;
@@ -111,25 +111,25 @@ void LoadAreaSound(s32 areaId) {
     RestoreSoundHeapLevel(0);
     if ((u32) areaId <= 0x16 && (areaBit & 0x7fff00) != 0) {
         if (groupNo != 0xff) {
-            func_0207306c(groupNo, subHeap);
+            NNS_SndArcLoadGroup(groupNo, subHeap);
         }
         if ((areaBit & 0x1f00) != 0 || (areaBit & 0x7c0000) != 0) {
-            func_0207306c(0x37, heap);
+            NNS_SndArcLoadGroup(0x37, heap);
         } else if ((areaBit & 0x3e000) != 0) {
             if (gSoundWork.mIsOnWalk) {
                 PlayMusicEx(0x26, 0x7f, 0);
-                func_0207306c(0x3d, heap);
+                NNS_SndArcLoadGroup(0x3d, heap);
             } else {
-                func_0207306c(0x37, heap);
+                NNS_SndArcLoadGroup(0x37, heap);
             }
         }
     } else {
         if (areaId == 0x18) {
-            func_0207306c(0x4a, subHeap);
+            NNS_SndArcLoadGroup(0x4a, subHeap);
             ResetDragSound();
         }
         if (groupNo != 0xff) {
-            func_0207306c(groupNo, heap);
+            NNS_SndArcLoadGroup(groupNo, heap);
         }
     }
     if (areaId == 0x1c) {
@@ -191,22 +191,22 @@ void StartScreenSound(s32 kind) {
             PlayMusicEx(0x7d, 0x7f, 0);
             return;
         case 1:
-            func_0207306c(0x50, gSoundWork.mHeap);
-            func_02070b98(9, -1);
-            gJingle.mUnk_10 = TRUE;
+            NNS_SndArcLoadGroup(0x50, gSoundWork.mHeap);
+            NNS_SndPlayerWriteGlobalVariable(9, -1);
+            gJingle.mCanPlayFieldEnterJingle = TRUE;
             return;
         case 2:
-            func_0207306c(0x51, gSoundWork.mHeap);
-            func_02070b98(9, -1);
-            gJingle.mUnk_10 = TRUE;
+            NNS_SndArcLoadGroup(0x51, gSoundWork.mHeap);
+            NNS_SndPlayerWriteGlobalVariable(9, -1);
+            gJingle.mCanPlayFieldEnterJingle = TRUE;
             return;
         case 3:
             hour = gClockAndTouch->mTime.mHour;
-            func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+            NNS_SndHeapLoadState(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
             gSoundWork.mSeqHeapLevel = -1;
             SetTalkVolumePercent(0x64);
             RestoreSoundHeapLevel(0);
-            func_0207306c(0x4f, gSoundWork.mHeap);
+            NNS_SndArcLoadGroup(0x4f, gSoundWork.mHeap);
             SoundSaveHeapLevel_inline(1);
             PlayMusicEx(0x17, 0x7f, 0x12c);
             if (hour >= 7 && hour <= 0x13) {
@@ -216,11 +216,11 @@ void StartScreenSound(s32 kind) {
             PlayRampedSound(0x44, 1, 0x7f, 0x3c);
             return;
         case 4:
-            func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+            NNS_SndHeapLoadState(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
             gSoundWork.mSeqHeapLevel = -1;
             SetTalkVolumePercent(0x64);
             RestoreSoundHeapLevel(0);
-            func_0207306c(0x52, gSoundWork.mHeap);
+            NNS_SndArcLoadGroup(0x52, gSoundWork.mHeap);
             SoundSaveHeapLevel_inline(1);
             PlaySound(0x47, 0);
             PlayMusicEx(0x27, 0x7f, 0);
@@ -263,7 +263,7 @@ BOOL RestoreSoundHeapLevel(s32 level) {
     levels = gSoundWork.mHeapLevels.mStateLevels;
     for (; level >= 0; level--) {
         if (levels[level] != -1) {
-            func_020721a0(work->mHeap, levels[level]);
+            NNS_SndHeapLoadState(work->mHeap, levels[level]);
             for (i = 0; i < level; i++) {
                 if (levels[i] > levels[level]) {
                     levels[i] = -1;
@@ -281,7 +281,7 @@ BOOL RestoreSoundHeapLevel(s32 level) {
 }
 
 void ResetSoundSubHeap(void) {
-    func_020721a0(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
+    NNS_SndHeapLoadState(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
     gSoundWork.mSeqHeapLevel = -1;
 }
 
@@ -429,8 +429,8 @@ BOOL PlayMessageVoice(void) {
 }
 
 void StopPartnerVoice(void) {
-    func_02070f18(SEQ_ARC_COMMON, 0x7d, 0x3c);
-    func_02070f18(SEQ_ARC_COMMON, 0x7e, 0x3c);
+    StopSeqPlayersBySeqNoAndArc(SEQ_ARC_COMMON, 0x7d, 0x3c);
+    StopSeqPlayersBySeqNoAndArc(SEQ_ARC_COMMON, 0x7e, 0x3c);
 }
 
 // Returns FALSE for 3600 frames after it last returned TRUE

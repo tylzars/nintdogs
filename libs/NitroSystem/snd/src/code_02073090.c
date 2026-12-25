@@ -17,9 +17,9 @@ void *ArcGetFileAddress(u32 fileId);
 NNSSndSeqArcSeqInfo *NNSi_SndSeqArcGetSeqInfo(NNSSndSeqArc *archive, s32 entry);
 NNSSndArcSeqArcInfo *ArcGetSeqArcInfo(s32 seqArcNo);
 void NNS_SndPlayerSetSeqNo(NNSSndSeqPlayer **handle, int number);
-void func_02070e4c(NNSSndSeqPlayer **handle, int priority);
-void func_02070840(NNSSndSeqPlayer *seq, const void *base, u32 offset, SNDBankData *bank);
-void func_020708bc(NNSSndSeqPlayer *seq);
+void NNS_SndPlayerSetChannelPriority(NNSSndSeqPlayer **handle, int priority);
+void NNSi_SndPlayerStartSeq(NNSSndSeqPlayer *seq, const void *base, u32 offset, SNDBankData *bank);
+void NNSi_SndPlayerFreeSeqPlayer(NNSSndSeqPlayer *seq);
 NNSSndArcLoadResult NNSi_SndArcLoadSeq(s32 seqNo, u32 loadFlag, NNSSndHeap *heap, BOOL bSetAddr, NNSSndSeqData **pData);
 void NNS_SndPlayerSetInitialVolume(NNSSndSeqPlayer **handle, int volume);
 NNSSndSeqPlayer *NNSi_SndPlayerAllocSeqPlayer(NNSSndSeqPlayer **handle, int index, int priority);
@@ -54,7 +54,7 @@ BOOL NNS_SndArcPlayerSetup(NNSSndHeap *heap) {
     NNSSndArcPlayerInfo *playerEntry;
     s32 seqIndex;
 
-    func_02071e10();
+    NNS_SndArcGetCurrent();
     for (playerIndex = 0; playerIndex < 32; playerIndex++) {
         playerEntry = ArcGetPlayerInfo(playerIndex);
         if (playerEntry == 0) {
@@ -148,16 +148,16 @@ BOOL StartSeq(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerPrio
     }
     heap = NNSi_SndPlayerAllocHeap(playerNo, seqPlayer);
     if (NNSi_SndArcLoadBank(bankNo, 6, heap, 0, &bank) != 0) {
-        func_020708bc(seqPlayer);
+        NNSi_SndPlayerFreeSeqPlayer(seqPlayer);
         return FALSE;
     }
     if (NNSi_SndArcLoadSeq(seqNo, 1, heap, 0, &seq) != 0) {
-        func_020708bc(seqPlayer);
+        NNSi_SndPlayerFreeSeqPlayer(seqPlayer);
         return FALSE;
     }
-    func_02070840(seqPlayer, OFFSET_PTR(u8, seq, seq->mBaseOffset), 0, bank);
+    NNSi_SndPlayerStartSeq(seqPlayer, OFFSET_PTR(u8, seq, seq->mBaseOffset), 0, bank);
     NNS_SndPlayerSetInitialVolume(handle, info->mParam.mVolume);
-    func_02070e4c(handle, info->mParam.mChannelPrio);
+    NNS_SndPlayerSetChannelPriority(handle, info->mParam.mChannelPrio);
     NNS_SndPlayerSetSeqNo(handle, seqNo);
     return TRUE;
 }
@@ -174,12 +174,12 @@ BOOL StartSeqArc(NNSSndSeqPlayer **handle, s32 playerNo, s32 bankNo, s32 playerP
     }
     heap = NNSi_SndPlayerAllocHeap(playerNo, seqPlayer);
     if (NNSi_SndArcLoadBank(bankNo, 6, heap, 0, &bank) != 0) {
-        func_020708bc(seqPlayer);
+        NNSi_SndPlayerFreeSeqPlayer(seqPlayer);
         return FALSE;
     }
-    func_02070840(seqPlayer, OFFSET_PTR(u8, seqArc, seqArc->mBaseOffset), sound->mOffset, bank);
+    NNSi_SndPlayerStartSeq(seqPlayer, OFFSET_PTR(u8, seqArc, seqArc->mBaseOffset), sound->mOffset, bank);
     NNS_SndPlayerSetInitialVolume(handle, sound->mParam.mVolume);
-    func_02070e4c(handle, sound->mParam.mChannelPrio);
+    NNS_SndPlayerSetChannelPriority(handle, sound->mParam.mChannelPrio);
     NNS_SndPlayerSetSeqArcNo(handle, seqArcNo, index);
     return TRUE;
 }

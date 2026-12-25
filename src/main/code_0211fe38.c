@@ -76,8 +76,8 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
         PrintTextBox(0, labelLayout, gOwnerIconBoxIds[index], gOwnerIconLabelIds[index],
                      GetMessageTextById(gMessageFiles->mMessages[11], 0xc9, index));
     }
-    gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 4;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x14, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR", "/fs_ownerIcon_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (index = 0; index < 8; index++) {

@@ -56,8 +56,8 @@ BOOL StartBlockP2p(void) {
     }
     gBlockP2p->mSendDone = FALSE;
     gBlockP2p->mReceiveDone = FALSE;
-    gBlockP2p->mUnk_124 = 0;
-    gBlockP2p->mUnk_128 = 0;
+    gBlockP2p->mReceivedUserByte = 0;
+    gBlockP2p->mSentUserByte = 0;
     SetWirelessEventCallback(ReceiveBlockP2pEvent);
     SetWirelessReceiveCallback(ReceiveBlockP2pData);
     SetWirelessScanCallback(StartPictoChatTimer);
@@ -76,8 +76,8 @@ void StopBlockP2p(void) {
     }
     gBlockP2p->mSendDone = FALSE;
     gBlockP2p->mReceiveDone = FALSE;
-    gBlockP2p->mUnk_124 = 0;
-    gBlockP2p->mUnk_128 = 0;
+    gBlockP2p->mReceivedUserByte = 0;
+    gBlockP2p->mSentUserByte = 0;
     DisconnectWirelessLink();
 }
 
@@ -290,10 +290,10 @@ void ReceiveBlockP2pMessage(WBTCommand *message) {
         case BLOCK_EVENT_USER_BYTE:
             switch (message->mData.mUserData.mData[0]) {
                 case 1:
-                    gBlockP2p->mUnk_124 = 1;
+                    gBlockP2p->mReceivedUserByte = 1;
                     break;
                 case 2:
-                    gBlockP2p->mUnk_124 = 2;
+                    gBlockP2p->mReceivedUserByte = 2;
                     break;
             }
             return;
@@ -350,12 +350,12 @@ void ReceiveBlockP2pMessage(WBTCommand *message) {
             gBlockP2p->mReceiveDone = TRUE;
             return;
         case BLOCK_EVENT_BYTE_SENT:
-            switch (gBlockP2p->mUnk_100) {
+            switch (gBlockP2p->mOutgoingUserByte) {
                 case 1:
-                    gBlockP2p->mUnk_128 = 1;
+                    gBlockP2p->mSentUserByte = 1;
                     break;
                 case 2:
-                    gBlockP2p->mUnk_128 = 2;
+                    gBlockP2p->mSentUserByte = 2;
                     break;
             }
             return;

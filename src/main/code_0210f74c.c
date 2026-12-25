@@ -100,7 +100,7 @@ void InitCarItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
             work->mTurnRate = 0xd0;
             break;
     }
-    work->mUnk_10 = work->mSpeedLimit;
+    work->mReverseSpeedLimit = work->mSpeedLimit;
     work->mReverseAccel = work->mAccel;
 }
 

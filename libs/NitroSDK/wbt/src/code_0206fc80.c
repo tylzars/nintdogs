@@ -25,8 +25,8 @@ s32 CancelRequestForAids(u16 targetBitmap) {
                     r = 1;
                     c->mCurrentRequest.mEvent = 16;
                     c->mCurrentRequest.mPeerBmp = m;
-                    if (c->mCurrentRequest.mCallback.mUnk_cb != 0) {
-                        c->mCurrentRequest.mCallback.mUnk_cb(&c->mCurrentRequest);
+                    if (c->mCurrentRequest.mCallback.mHandler != 0) {
+                        c->mCurrentRequest.mCallback.mHandler(&c->mCurrentRequest);
                     }
                 }
             }

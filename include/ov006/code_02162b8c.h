@@ -32,21 +32,21 @@ struct AgiMap {
     /* 184 */ BOOL mVisible;
 };
 
-extern const u8 data_ov006_02163d5c[][8];
-extern const s8 data_ov006_02163d84[][8][2][2];
-extern void *data_ov006_02164024;
+extern const u8 gAgiMapObstacleCells[][8];
+extern const s8 gAgiMapNumberOffsets[][8][2][2];
+extern void *gAgiMapPrefix;
 
-void func_ov006_021637fc(struct DogObject *dog);
-void func_ov006_021637c8(struct DogObject *dog);
-void func_ov006_0216377c(struct DogObject *dog);
-void func_ov006_02163748(struct DogObject *dog);
-void func_ov006_02163714(struct DogObject *dog);
-void func_ov006_021636b8(struct DogObject *dog);
-void func_ov006_02163678(struct DogObject *dog);
-void func_ov006_02163634(struct DogObject *dog);
-void func_ov006_02163600(struct DogObject *dog);
-void func_ov006_0216341c(s32 *heap);
-struct AgiMap **func_ov006_02163408(void);
-void func_ov006_02163050(void);
-void func_ov006_02162ef8(void);
-void func_ov006_02162b8c(void);
+void EnterDogState1255(struct DogObject *dog);
+void EnterDogState1256(struct DogObject *dog);
+void EnterDogState1257(struct DogObject *dog);
+void EnterDogState1258(struct DogObject *dog);
+void EnterDogState1259(struct DogObject *dog);
+void EnterDogState1260(struct DogObject *dog);
+void EnterDogState1261(struct DogObject *dog);
+void EnterDogState1262(struct DogObject *dog);
+void EnterDogState1263(struct DogObject *dog);
+void InitAgiMap(s32 *heap);
+struct AgiMap **ClearAgiMapPointer(void);
+void DrawAgiMap(void);
+void QueueAgiMapGraphics(void);
+void SetupAgiMapMarks(void);

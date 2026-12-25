@@ -56,7 +56,7 @@ void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
 
     exchange = HeapAlloc(heap, 0x14);
     exchange->mState = BLOCK_EXCHANGE_STATE_IDLE;
-    exchange->mUnk_02 = FALSE;
+    exchange->mStarted = FALSE;
     exchange->mCompleted = FALSE;
     exchange->mStep = 0;
     exchange->mCancelRequested = FALSE;
@@ -190,7 +190,7 @@ void StartBlockExchange(void *data, s32 size) {
     gBlockExchange->mStep = 1;
     gBlockExchange->mData = data;
     gBlockExchange->mSize = size;
-    gBlockExchange->mUnk_02 = TRUE;
+    gBlockExchange->mStarted = TRUE;
 }
 
 void NopFieldCallback(void) {}

@@ -228,8 +228,8 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
             }
         }
     }
-    gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 3;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x40, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
     if (GetDogSex(dog) == 0) {
         SetCellVisible(2, 2, FALSE);

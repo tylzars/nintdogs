@@ -28,7 +28,7 @@ struct BlockP2pWork {
     /* 040 */ void *mDataBuffers[16];
     /* 080 */ WBTBlockInfoList *mNodeBuffers[16];
     /* 0c0 */ void *mPacketBitmaps[16];
-    /* 100 */ u8 mUnk_100;
+    /* 100 */ u8 mOutgoingUserByte;
     /* 101 */ u8 pad_101[0x9];
     /* 10a */ u16 mTargetMask;
     /* 10c */ BOOL mSendDone;
@@ -37,8 +37,8 @@ struct BlockP2pWork {
     /* 118 */ s32 *mSendData;
     /* 11c */ s32 mSendSize;
     /* 120 */ void *mRecvData;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
+    /* 124 */ s32 mReceivedUserByte;
+    /* 128 */ s32 mSentUserByte;
     /* 12c */ s16 mPictoChatTimer;
     /* 12e */ s16 mBlockCount;
     /* 130 */ s16 mBlockIndex;

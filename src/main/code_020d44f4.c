@@ -214,7 +214,7 @@ void InitMessageWindow(void *heap) {
     window->mForcedChoice = -1;
     window->mNextPageText = NULL;
     window->mIsClosed = FALSE;
-    window->mUnk_a8 = FALSE;
+    window->mIsUploaded = FALSE;
     window->mIsDismissed = FALSE;
     gMessageWindow = window;
 }
@@ -240,5 +240,5 @@ void UploadMessageWindow(void) {
     GXS_LoadBG0Scr(gMessageWindow->mBaseScreenMap->mData, 0, 0x800);
     reg_GX_DISPCNT &= ~0x800;
     reg_GXS_DB_DISPCNT &= ~0x100;
-    gMessageWindow->mUnk_a8 = TRUE;
+    gMessageWindow->mIsUploaded = TRUE;
 }

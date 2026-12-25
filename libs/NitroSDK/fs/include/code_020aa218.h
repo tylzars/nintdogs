@@ -17,7 +17,7 @@ struct DiscWork {
     /* 08 */ s16 mFlightMode;
     /* 0a */ u8 pad_0a[0x2];
     /* 0c */ s32 mGravity;
-    /* 10 */ s32 mUnk_10;
+    /* 10 */ s32 mThrowClass;
     /* 14 */ struct DiscShape *mShape;
 };
 

@@ -21,7 +21,7 @@ void InitDogShowJudge(struct DogShowJudgeScreen *screen) {
     void *objBank;
     NNSG2dBinaryFileHeader *layout;
     NNSG2dBinaryFileHeader *rects;
-    struct Unk020f8ca0 *values;
+    struct DsJudgeScores *values;
 
     screen->mStateFrames = 0;
     screen->mUnk_00 = 0;
@@ -34,10 +34,10 @@ void InitDogShowJudge(struct DogShowJudgeScreen *screen) {
     SetLayerCellLayout(0, layout);
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
-    InitNumberDisplay(&screen->mFirstJudgeDigits, 0, 0x15, 4, 3, screen->mScores.mUnk_00, FALSE, 0);
-    InitNumberDisplay(&screen->mSecondJudgeDigits, 0, 0x15, 8, 3, values->mUnk_04, FALSE, 0);
-    InitNumberDisplay(&screen->mThirdJudgeDigits, 0, 0x15, 0xc, 3, values->mUnk_08, FALSE, 0);
-    InitNumberDisplay(&screen->mScoreDigits, 0, 0x1f, 0x10, 4, values->mUnk_0c, FALSE, 0);
+    InitNumberDisplay(&screen->mFirstJudgeDigits, 0, 0x15, 4, 3, screen->mScores.mFirstJudgeScore, FALSE, 0);
+    InitNumberDisplay(&screen->mSecondJudgeDigits, 0, 0x15, 8, 3, values->mSecondJudgeScore, FALSE, 0);
+    InitNumberDisplay(&screen->mThirdJudgeDigits, 0, 0x15, 0xc, 3, values->mThirdJudgeScore, FALSE, 0);
+    InitNumberDisplay(&screen->mScoreDigits, 0, 0x1f, 0x10, 4, values->mAverageScore, FALSE, 0);
     InitSlideByOffset(&screen->mFirstJudgeSlide, 0, gDogShowJudgeFirstSlideCells, 0, 0, -0x40, 8);
     InitSlideByOffset(&screen->mSecondJudgeSlide, 0, gDogShowJudgeSecondSlideCells, 1, 0, -0x40, 8);
     InitSlideByOffset(&screen->mThirdJudgeSlide, 0, gDogShowJudgeThirdSlideCells, 2, 0, -0x40, 8);
@@ -70,7 +70,7 @@ void SetupDogShowJudgeOpen(struct DogShowJudgeScreen *screen) {
 
 void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 a1) {
     s32 row;
-    struct Unk020f8ca0 *values;
+    struct DsJudgeScores *values;
     u32 fourthValue;
 
     values = &screen->mScores;
@@ -92,7 +92,7 @@ void AdvanceDogShowJudgeOpen(struct DogShowJudgeScreen *screen, s32 a1) {
     }
     if (screen->mStateFrames == 0x8c) {
         StartSlideIn(&screen->mScoreSlide);
-        fourthValue = values->mUnk_0c;
+        fourthValue = values->mAverageScore;
         PlayDogShowJudgeScoreSound(fourthValue / 0x64);
     }
     screen->mStateFrames++;

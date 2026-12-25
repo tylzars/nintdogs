@@ -32,7 +32,8 @@ void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryInde
                 callbackRecord->mData.mUserData.mSize = 0;
             } else {
                 callbackRecord->mData.mUserData.mSize = byteCount;
-                MI_CpuCopy8(entry->mPayload, callbackRecord->mData.mUserData.mData, callbackRecord->mData.mUserData.mSize);
+                MI_CpuCopy8(entry->mPayload, callbackRecord->mData.mUserData.mData,
+                            callbackRecord->mData.mUserData.mSize);
             }
             break;
         case 12:
@@ -40,7 +41,7 @@ void WBTi_NotifySystemCallback(BlockTransfer *transfer, s32 event, s32 entryInde
             break;
     }
     callbackRecord->mEvent = event;
-    callback = callbackRecord->mCallback.mUnk_cb;
+    callback = callbackRecord->mCallback.mHandler;
     if (callback == 0) {
         return;
     }
@@ -85,7 +86,7 @@ void WBTi_NotifyCompletionCallback(BlockTransfer *transfer, s32 event, s32 entry
                 break;
         }
         transfer->mCurrentRequest.mEvent = event;
-        callback = transfer->mCurrentRequest.mCallback.mUnk_cb;
+        callback = transfer->mCurrentRequest.mCallback.mHandler;
         if (callback != 0) {
             callback(&transfer->mCurrentRequest);
         }

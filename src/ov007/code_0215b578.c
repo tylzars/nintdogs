@@ -40,9 +40,9 @@ void StopRelayP2p(void) {
     gRelayP2pWork->mSendDone = FALSE;
     gRelayP2pWork->mRecvDone = FALSE;
     relay = gRelayP2pWork;
-    relay->mUnk_124 = 0;
+    relay->mRecvUserByte = 0;
     relayAgain = gRelayP2pWork;
-    relayAgain->mUnk_128 = 0;
+    relayAgain->mSentUserByte = 0;
     DisconnectP2p(relayAgain, relay, 0);
 }
 
@@ -283,10 +283,10 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
             userData = message->mData.mUserData.mData[0];
             switch (userData) {
                 case 1:
-                    gRelayP2pWork->mUnk_124 = 1;
+                    gRelayP2pWork->mRecvUserByte = 1;
                     break;
                 case 2:
-                    gRelayP2pWork->mUnk_124 = 2;
+                    gRelayP2pWork->mRecvUserByte = 2;
                     break;
             }
             return;
@@ -329,13 +329,13 @@ void ReceiveRelayBlockMessage(WBTCommand *message) {
             return;
         case 0xb:
             doneRelay = gRelayP2pWork;
-            userValue = doneRelay->mUnk_100;
+            userValue = doneRelay->mOutgoingUserByte;
             switch (userValue) {
                 case 1:
-                    doneRelay->mUnk_128 = 1;
+                    doneRelay->mSentUserByte = 1;
                     break;
                 case 2:
-                    doneRelay->mUnk_128 = 2;
+                    doneRelay->mSentUserByte = 2;
                     break;
             }
             return;

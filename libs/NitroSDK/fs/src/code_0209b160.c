@@ -49,10 +49,10 @@ void InitKennelTopScene(void) {
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, palette);
     LoadConsoleSubBg(0x29, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
-    gConsole->mTextBoxPool.mUnk_7350 = 5;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
-    func_02102c34(2, 0, 1);
-    func_02102c34(2, 2, 1);
+    gConsole->mTextBoxPool.mSubBgSetupKind = 5;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
+    SetCellBlend(2, 0, 1);
+    SetCellBlend(2, 2, 1);
     SetCellVisible(2, 0, FALSE);
     SetCellVisible(2, 2, FALSE);
     SetCellVisible(2, 1, FALSE);
@@ -214,8 +214,8 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
 
     if (scene->mShowsIntro) {
         scene->mState = 6;
-        func_02102c34(2, 0, 0);
-        func_02102c34(2, 2, 0);
+        SetCellBlend(2, 0, 0);
+        SetCellBlend(2, 2, 0);
         SetCellVisible(2, 0, TRUE);
         SetCellVisible(2, 2, TRUE);
         FinishConsoleSceneEnter();
@@ -235,8 +235,8 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
-            func_02102c34(2, 2, 0);
-            func_02102c34(2, 0, 1);
+            SetCellBlend(2, 2, 0);
+            SetCellBlend(2, 0, 1);
             SetCellVisible(2, 0, TRUE);
             scene->mFadeFrames = 0;
             scene->mState = 1;
@@ -246,7 +246,7 @@ void UpdateKennelTopSceneEnter(struct KennelTopScene *scene) {
             if (scene->mFadeFrames <= 0x10) {
                 return;
             }
-            func_02102c34(2, 0, 0);
+            SetCellBlend(2, 0, 0);
             scene->mFadeFrames = 0;
             scene->mState = 2;
             FinishConsoleSceneEnter();

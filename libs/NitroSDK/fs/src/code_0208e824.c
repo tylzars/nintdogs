@@ -24,14 +24,14 @@ s32 InitSoundPlayers(void) {
 
     pool = &gSoundPool;
     ambient = &gAmbientSound;
-    func_02070efc(&gCommonSoundHandle);
-    func_02070efc(gTalkSoundHandle);
+    NNS_SndHandleInit(&gCommonSoundHandle);
+    NNS_SndHandleInit(gTalkSoundHandle);
     gTalkVolumePercent = 0x64;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
         pool->mSeqArcNos[slot] = 0;
         pool->mSoundIndices[slot] = 0;
         pool->mVolumes[slot] = 0x7f;
-        func_02070efc(&pool->mPlayers[slot]);
+        NNS_SndHandleInit(&pool->mPlayers[slot]);
     }
     pool->mUsedFlags = 0;
     pool->mRampFlags = 0;
@@ -39,8 +39,8 @@ s32 InitSoundPlayers(void) {
     pool->mRefreshFlags = 0;
     pool->mDragIdleFrames = 0;
     pool->mIsDragPlaying = FALSE;
-    func_02070efc(&pool->mDragPlayer);
-    func_02070efc(&ambient->mHandle);
+    NNS_SndHandleInit(&pool->mDragPlayer);
+    NNS_SndHandleInit(&ambient->mHandle);
     ambient->mTimeOfDay = 1;
     ambient->mStatus = -1;
     ambient->mVariant = 0;
@@ -50,7 +50,7 @@ s32 InitSoundPlayers(void) {
     ambient->mIsCueWatched = FALSE;
     ambient->mCueHandle = NULL;
     for (slot = 0; slot < 2; slot++) {
-        func_02070efc(&ambient->mEffectHandles[slot]);
+        NNS_SndHandleInit(&ambient->mEffectHandles[slot]);
     }
     ambient->mEffectIndex = -1;
     return -1;
@@ -68,7 +68,7 @@ s32 UpdateSounds(void) {
         slotBit = 1 << slot;
         if (pool->mLoopFlags != 0 && (pool->mLoopFlags & slotBit) != 0) {
             if ((pool->mRefreshFlags & slotBit) == 0) {
-                func_02070f88(&pool->mPlayers[slot], 0);
+                NNS_SndPlayerStopSeq(&pool->mPlayers[slot], 0);
                 pool->mUsedFlags &= ~slotBit;
                 pool->mLoopFlags &= ~slotBit;
             }
@@ -95,7 +95,7 @@ s32 UpdateSounds(void) {
     if (pool->mDragIdleFrames <= 0xf) {
         return pool->mDragIdleFrames;
     }
-    func_02070f18(0x43, 0, 0);
+    StopSeqPlayersBySeqNoAndArc(0x43, 0, 0);
     pool->mIsDragPlaying = FALSE;
     pool->mDragIdleFrames = 0;
     return 0;
@@ -118,7 +118,7 @@ void PlayRandomSequence(void) {
     clock = gClockAndTouch;
     time = &clock->mTime;
     RestoreSoundHeapLevel(0);
-    func_0207306c(0x1c, heap);
+    NNS_SndArcLoadGroup(0x1c, heap);
     random = time->mSecond + (clock->mTime.mHour + time->mMinute);
     NNS_SndArcPlayerStartSeqArc(&gCommonSoundHandle, 0x12, 0);
     NNS_SndPlayerWriteVariable(&gCommonSoundHandle, 0, NextRandom_inline(&random, 6));
@@ -258,7 +258,7 @@ s32 PlaySoundIfNotPlaying(s32 seqArcNo, s32 index) {
 }
 
 void StopSound(s32 seqArcNo, s32 index, s32 frames) {
-    func_02070f18(seqArcNo, index, frames);
+    StopSeqPlayersBySeqNoAndArc(seqArcNo, index, frames);
 }
 
 s32 StopRampedSound(s32 frames) {
@@ -271,7 +271,7 @@ s32 StopRampedSound(s32 frames) {
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
         slotBit = 1 << slot;
         if (pool->mPlayers[slot] != NULL && (pool->mRampFlags & slotBit) != 0) {
-            func_02070f88(&pool->mPlayers[slot], frames);
+            NNS_SndPlayerStopSeq(&pool->mPlayers[slot], frames);
             keepMask = ~slotBit;
             pool->mRampFlags &= keepMask;
             pool->mUsedFlags &= keepMask;
@@ -350,7 +350,7 @@ s32 PlayCommonSound(s32 index) {
             break;
         case 0x29:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0xc) {
-                func_02070f88(&gCommonSoundHandle, 0);
+                NNS_SndPlayerStopSeq(&gCommonSoundHandle, 0);
             }
             break;
         case 0xc:
@@ -365,15 +365,15 @@ s32 PlayCommonSound(s32 index) {
                 return -1;
             }
             if (gSoundWork.mIsOnWalk) {
-                func_02070f18(0x38, 0xd, 0);
-                func_02070f18(0x43, 5, 0);
+                StopSeqPlayersBySeqNoAndArc(0x38, 0xd, 0);
+                StopSeqPlayersBySeqNoAndArc(0x43, 5, 0);
             }
-            func_02070f18(0x29, 4, 0);
-            func_02070f18(0x2c, 6, 0);
+            StopSeqPlayersBySeqNoAndArc(0x29, 4, 0);
+            StopSeqPlayersBySeqNoAndArc(0x2c, 6, 0);
             break;
         case 0x41:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 4) {
-                func_02070f88(&gCommonSoundHandle, 0);
+                NNS_SndPlayerStopSeq(&gCommonSoundHandle, 0);
             }
             break;
         case 0x43:
@@ -389,7 +389,7 @@ s32 PlayCommonSound(s32 index) {
             break;
         case 0xa:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 6) {
-                func_02070f88(&gCommonSoundHandle, 0);
+                NNS_SndPlayerStopSeq(&gCommonSoundHandle, 0);
             }
             break;
     }
@@ -407,7 +407,7 @@ void StopCommonSound(s32 index, s32 frames) {
         MoveMusicPercentEx(0x64, 0x3c);
         gMusic.mUnmutePercent = 0x64;
     }
-    func_02070f18(SEQ_ARC_COMMON, index, frames);
+    StopSeqPlayersBySeqNoAndArc(SEQ_ARC_COMMON, index, frames);
 }
 
 BOOL PlayScreenOffChime(void) {
@@ -518,13 +518,13 @@ s32 StartSoundAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, Vec3 
         } else if ((u32) distance < farDistance) {
             volume = (farDistance - distance) * 127 / (farDistance - nearDistance);
         } else {
-            func_02070f88(handle, 0);
+            NNS_SndPlayerStopSeq(handle, 0);
             return -1;
         }
         if (seqArcNo != 50) {
             NNS_SndPlayerSetVolume(handle, volume);
         }
-        func_02070d7c(handle, gSoundTrackMask, ComputeSoundPan(pos));
+        NNS_SndPlayerSetTrackPan(handle, gSoundTrackMask, ComputeSoundPan(pos));
     }
     return 1;
 }
@@ -686,12 +686,12 @@ s32 StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index
                 farOrVolume =
                     (farOrVolume - distance) * ComputeSoundVolume(kind, index, value) / (farOrVolume - nearDistance);
             } else {
-                func_02070f88(handle, 0);
+                NNS_SndPlayerStopSeq(handle, 0);
                 return 0;
             }
-            func_02070dac(handle, gSoundTrackMask, ComputeSoundPitch(kind, index, value));
+            NNS_SndPlayerSetTrackPitch(handle, gSoundTrackMask, ComputeSoundPitch(kind, index, value));
             NNS_SndPlayerSetVolume(handle, farOrVolume);
-            func_02070d7c(handle, gSoundTrackMask, ComputeSoundPan(pos));
+            NNS_SndPlayerSetTrackPan(handle, gSoundTrackMask, ComputeSoundPan(pos));
         }
     }
     return 1;
@@ -722,14 +722,14 @@ s32 PlayLoopSoundAt(s32 seqArcNo, s32 index, Vec3 *pos) {
             } else if (distance < farDistance) {
                 volume = (s32) ((farDistance - distance) * 127) / (farDistance - nearDistance);
             } else {
-                func_02070f88(handle, 0);
+                NNS_SndPlayerStopSeq(handle, 0);
                 slotBit = 1 << slot;
                 pool->mUsedFlags &= ~slotBit;
                 pool->mLoopFlags &= ~slotBit;
                 return -1;
             }
             NNS_SndPlayerSetVolume(handle, volume);
-            func_02070d7c(handle, gSoundTrackMask, ComputeSoundPan(pos));
+            NNS_SndPlayerSetTrackPan(handle, gSoundTrackMask, ComputeSoundPan(pos));
         }
     }
     return slot;
@@ -742,7 +742,7 @@ static inline void StopAreaSound_inline(s32 index) {
     if (seqArcNo == 0xff) {
         return;
     }
-    func_02070f18(seqArcNo, index, 10);
+    StopSeqPlayersBySeqNoAndArc(seqArcNo, index, 10);
 }
 
 static inline BOOL IsAreaSound6Playing_inline(s32 seqArcNo) {
@@ -838,7 +838,7 @@ void StopAreaSound(s32 index, s32 frames) {
     if (seqArcNo == 0xff) {
         return;
     }
-    func_02070f18(seqArcNo, index, frames);
+    StopSeqPlayersBySeqNoAndArc(seqArcNo, index, frames);
 }
 
 s32 MoveAreaSoundVolume(s32 index, s32 volume, s32 frames) {
@@ -932,7 +932,7 @@ BOOL PlayDragSound(s32 length, s32 touchX) {
         pool->mIsDragPlaying = TRUE;
     }
     if (*handle != NULL && pool->mIsDragPlaying) {
-        func_02070d7c(handle, gSoundTrackMask, (touchX >> 1) - 0x40);
+        NNS_SndPlayerSetTrackPan(handle, gSoundTrackMask, (touchX >> 1) - 0x40);
         NNS_SndPlayerWriteVariable(handle, 0xe, (s16) length);
         return TRUE;
     }
@@ -984,7 +984,7 @@ void PlayAmbient(s32 timeOfDay, s32 variant) {
         seqNo = GetAmbientSeqNo(timeOfDay);
         handle = &ambient->mHandle;
         if (ambient->mHandle != NULL && seqNo != GetSndSeqNo(handle)) {
-            func_02070f88(handle, gAmbientFadeFrames);
+            NNS_SndPlayerStopSeq(handle, gAmbientFadeFrames);
             NNS_SndArcPlayerStartSeq(handle, seqNo);
         } else if (*handle == NULL && seqNo != 0xff) {
             NNS_SndArcPlayerStartSeq(handle, seqNo);
@@ -1019,12 +1019,12 @@ void StopAmbient(s32 frames) {
     handle = &gAmbientSound.mHandle;
     ambient = &gAmbientSound;
     if (*handle != NULL) {
-        func_02070f88(handle, frames);
+        NNS_SndPlayerStopSeq(handle, frames);
     }
     effect = ambient->mEffectHandles;
     for (slot = 0; slot < 2; slot++) {
         if (ambient->mEffectHandles[slot] != NULL) {
-            func_02070f88(effect, frames);
+            NNS_SndPlayerStopSeq(effect, frames);
         }
         effect++;
     }
@@ -1174,7 +1174,7 @@ s32 PlayAmbientEffect(s32 index) {
                         NNS_SndPlayerSetVolume(handle, volume);
                         break;
                 }
-                func_02070d7c(handle, 0xffff, (s16) (NextRandom_inline2(&random, 0x3c) - 0x1e));
+                NNS_SndPlayerSetTrackPan(handle, 0xffff, (s16) (NextRandom_inline2(&random, 0x3c) - 0x1e));
             }
             return slot;
         }

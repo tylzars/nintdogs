@@ -73,7 +73,7 @@ struct HeapGroupTag {
     /* 6 */ u16 mUnk_06;
 };
 
-struct Unk0214d670 {
+struct NoneTagEntry {
     /* 00 */ void *mName;
     /* 04 */ s32 mUnk_04;
     /* 08 */ s32 mUnk_08;
@@ -93,7 +93,7 @@ extern u8 gDefaultHeapTagName[];
 extern u8 gNoneTagName[];
 extern NNSFndHeapHandle gTaggedHeap;
 extern struct HeapGroupTag gHeapGroupTags[];
-extern struct Unk0214d670 gNoneTagTable[];
+extern struct NoneTagEntry gNoneTagTable[];
 
 s32 EaseLinear(s32 progress);
 s32 EaseSineOut(s32 progress);

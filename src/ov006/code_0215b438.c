@@ -17,7 +17,7 @@ static inline BOOL GetAgilitySeesawPath(struct MapToolEntry *obstacle, struct Ma
         placement = GetMapToolEntry(obstacle->mKind, (s16) obstacle->mKindIndex);
         *outPlacement = placement;
         if (placement != NULL) {
-            *outPath = &gMapToolData->mPaths[(s16) placement->mUnk_20];
+            *outPath = &gMapToolData->mPaths[(s16) placement->mParam];
             if (*outPath != NULL) {
                 return TRUE;
             }
@@ -80,7 +80,7 @@ void UpdateDogState1260(struct DogObject *dog) {
         for (i = 0; i < gMapToolData->mEntryGroups[8].mCount; i++) {
             seesawRow = GetMapToolEntry(8, i);
             if (seesawRow != NULL) {
-                rowIndex = seesawRow->mUnk_20;
+                rowIndex = seesawRow->mParam;
                 if (obstacle->mKindIndex == rowIndex) {
                     boardMtx = GetAgilitySeesawMtx((s16) rowIndex);
                     if ((gFieldControl->mTouch.mFlags & 1) != 0) {
@@ -403,7 +403,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     if (dog->mStep <= 1) {
         return;
     }
-    judgement = func_ov006_0215e870(dog, obstacle, TRUE, TRUE);
+    judgement = FinishAgilityDogObstacle(dog, obstacle, TRUE, TRUE);
     switch (judgement) {
         case 0:
         case 3:
@@ -435,9 +435,9 @@ void UpdateDogState1260(struct DogObject *dog) {
             SetAgPointBg(1);
             break;
     }
-    func_ov006_0215e870(dog, obstacle, FALSE, FALSE);
+    FinishAgilityDogObstacle(dog, obstacle, FALSE, FALSE);
     dogFlags = &dog->mCollisionMask;
     *dogFlags = dog->mCollisionMask | 1;
     *dogFlags = dog->mCollisionMask & ~8;
-    func_ov006_0215f3e4(dog);
+    SetAgilityDogDoneOrRunState(dog);
 }

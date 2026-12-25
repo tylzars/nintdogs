@@ -24,7 +24,7 @@ void ResetJoyTestWireless(void) {
     if (gJoyTestWireless->mHasError) {
         gJoyTestWireless->mHasError = FALSE;
         gJoyTestWireless->mErrorCode = 0;
-        gJoyTestWireless->mUnk_26 = 0;
+        gJoyTestWireless->mErrorApi = 0;
     }
     switch (gJoyTestWireless->mState) {
         case JOY_TEST_WIRELESS_STOPPED:
@@ -366,7 +366,7 @@ void *ReleaseJoyTestTransfer(void) {
     return &gJoyTestTransfer;
 }
 
-void SetJoyTestSendData(struct Unk020e565c *data, s32 size) {
+void SetJoyTestSendData(struct NetData *data, s32 size) {
     gJoyTestTransfer.mTransfer->mSendData = data;
     gJoyTestTransfer.mTransfer->mSendSize = size;
 }

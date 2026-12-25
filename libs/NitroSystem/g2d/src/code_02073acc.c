@@ -14,8 +14,8 @@ static inline void CopyCellOamAttrs(const NNSG2dCellDataWithBR *cell, u16 index,
     const NNSG2dCellOAMAttrData *attr;
 
     attr = &cell->mPOamAttrArray[index];
-    oam->mUnk_00 = attr->mAttr0;
-    oam->mUnk_02 = attr->mAttr1;
+    oam->mAttr0 = attr->mAttr0;
+    oam->mAttr1 = attr->mAttr1;
     oam->mCharAttr = attr->mAttr2;
 }
 

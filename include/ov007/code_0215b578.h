@@ -32,7 +32,7 @@ struct RelayP2pWork {
     /* 040 */ u8 *mRecvBuffers[16];
     /* 080 */ struct RelayBlockInfo *mBlockInfos[16];
     /* 0c0 */ void *mRecvBitmaps[16];
-    /* 100 */ u8 mUnk_100;
+    /* 100 */ u8 mOutgoingUserByte;
     /* 101 */ u8 pad_101[0x9];
     /* 10a */ u16 mTargetBitmap;
     /* 10c */ BOOL mSendDone;
@@ -41,8 +41,8 @@ struct RelayP2pWork {
     /* 118 */ void *mSendData;
     /* 11c */ s32 mSendDataSize;
     /* 120 */ void *mRecvData;
-    /* 124 */ s32 mUnk_124;
-    /* 128 */ s32 mUnk_128;
+    /* 124 */ s32 mRecvUserByte;
+    /* 128 */ s32 mSentUserByte;
     /* 12c */ s16 mPictTimer;
     /* 12e */ u8 mSkipBssid[6];
 };

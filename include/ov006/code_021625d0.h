@@ -15,11 +15,11 @@ struct AgilityObstacle {
 };
 
 extern struct AgilityObjects *gAgilityObjects;
-extern char *data_ov006_02163fd4;
+extern char *gAgilityTunnelPrefix;
 
 void NopUpdateAgilityObjects(void);
-void func_ov006_021627a8(void);
-void func_ov006_0216278c(struct DogObject *view);
-void func_ov006_02162744(struct AgilityObstacle *obstacle);
-void func_ov006_02162718(struct AgilityObstacle *obstacle);
-void func_ov006_021625d0(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);
+void ReleaseAgilityObjects(void);
+void AddAgilityObjectsToView(struct DogObject *view);
+void InitAgilityObstacle(struct AgilityObstacle *obstacle);
+void UpdateAgilityObstacle(struct AgilityObstacle *obstacle);
+void InitAgilityTunnel(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement);

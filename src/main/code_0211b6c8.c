@@ -78,8 +78,8 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
         PrintTextBox(0, labelLayout, gOptionSystemBoxIds[loopIndex], gOptionSystemLabelIds[loopIndex],
                      GetMessageTextById(gMessageFiles->mMessages[11], 0xc9, loopIndex));
     }
-    gConsole->mTextBoxPool.mUnk_7350 = 4;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 4;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x12, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
                      "/fs_option_bg.NSCR");
     for (index = 0; index < 0x12; index++) {

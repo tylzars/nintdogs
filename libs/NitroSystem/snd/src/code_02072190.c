@@ -3,13 +3,13 @@
 #include "frame_heap_create_allocate_and_free.h"
 #include "sound_heap_allocation_and_levels.h"
 
-void func_020721a0(void *heapHandle, s32 level) {
+void NNS_SndHeapLoadState(void *heapHandle, s32 level) {
     NNSSndHeap *heap = heapHandle;
     NNSSndHeapSection *heapSection;
     NNSSndHeapBlock *block = 0;
 
     if (level == 0) {
-        func_02072340(heap);
+        NNS_SndHeapClear(heap);
         return;
     }
     while (level < heap->mSectionList.mCount) {
@@ -27,6 +27,6 @@ void func_020721a0(void *heapHandle, s32 level) {
     NewSection(heap);
 }
 
-void func_02072190(NNSFndList *list) {
+void InitHeapSection(NNSFndList *list) {
     NNS_FndInitList(list, 0);
 }

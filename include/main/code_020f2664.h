@@ -53,11 +53,11 @@ struct TextBoxPool {
     /* 0004 */ struct TextBox mBoxes;
     /* 01bc */ u8 pad_1bc[0x278c];
     /* 2948 */ u8 mCharBuffer[0x4a00];
-    /* 7348 */ u8 *mUnk_7348;
+    /* 7348 */ u8 *mNextChars;
     /* 734c */ u8 pad_734c[0x4];
-    /* 7350 */ s32 mUnk_7350;
-    /* 7354 */ BOOL mUnk_7354;
-    /* 7358 */ struct CircleWipe mUnk_7358;
+    /* 7350 */ s32 mSubBgSetupKind;
+    /* 7354 */ BOOL mWipeOnLeave;
+    /* 7358 */ struct CircleWipe mCircleWipe;
 };
 
 extern struct TextBoxPool *gTextBoxPool;

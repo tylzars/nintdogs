@@ -30,8 +30,8 @@ void InitLiveTestScene(struct LiveTestScene *liveTest) {
     nceData = GetLayerNceData(2);
     FindOrCreateObjTextBox(0, nceData, GetLayerCellLayout(2), 4, 0);
     ClearScriptText();
-    gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 1;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     LoadConsoleSubBg(9, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     ShowScriptTalkKindCell(1);
     SetConsoleMessageFile(2, 2, 5);

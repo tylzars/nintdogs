@@ -66,7 +66,7 @@ void InitAgiMapScene(s32 *frames) {
 }
 
 void UpdateAgiMapScene(void) {
-    func_ov006_02163050();
+    DrawAgiMap();
 }
 
 void NopSetupAgiMapSceneMain(void) {}
@@ -74,7 +74,7 @@ void NopSetupAgiMapSceneMain(void) {}
 void NopUpdateAgiMapSceneMain(void) {}
 
 void AgiMapSceneBeforeTransfer(void) {
-    func_ov006_02162ef8();
+    QueueAgiMapGraphics();
 }
 
 void NopAgiMapSceneAfterTransfer(void) {}

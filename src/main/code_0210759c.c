@@ -72,8 +72,8 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     SetLayerNceData(2, objBank);
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labels);
-    gConsole->mTextBoxPool.mUnk_7350 = 1;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 1;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     LoadConsoleSubBg(0x1c, "/fs_home_bg.NCLR", "/fs_home_bg.NCGR", "", "/fs_home_bg.NSCR");
     SetLayerCellPriorities(2, 2);
     clockScene->mStateFrames = 0;

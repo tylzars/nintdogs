@@ -304,7 +304,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     struct FieldModeWork *modeWork;
     s32 modeValue;
     struct PanelState *panel;
-    struct Unk020f8ca0 *scores;
+    struct DsJudgeScores *scores;
     u32 firstScore;
     u32 secondScore;
     u32 thirdScore;
@@ -438,9 +438,9 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
         case 0x1772:
             panel = gPanel;
             scores = &panel->mDogShowJudgeScores;
-            firstScore = panel->mDogShowJudgeScores.mUnk_00;
-            secondScore = scores->mUnk_04;
-            thirdScore = scores->mUnk_08;
+            firstScore = panel->mDogShowJudgeScores.mFirstJudgeScore;
+            secondScore = scores->mSecondJudgeScore;
+            thirdScore = scores->mThirdJudgeScore;
             branch = (firstScore > secondScore && firstScore > thirdScore) ? 0 : secondScore > thirdScore ? 1 : 2;
             break;
     }

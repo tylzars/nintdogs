@@ -534,11 +534,11 @@ void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
     windows = gPanel;
     windows->mDogShowPointText.mUnk_00 = TRUE;
     roundParams = &windows->mDogShowPointText;
-    roundParams->mUnk_04 = tricks->mTricks[0];
-    roundParams->mUnk_08 = tricks->mTricks[0];
-    roundParams->mUnk_0c = tricks->mTricks[1];
-    roundParams->mUnk_10 = tricks->mTricks[2];
-    roundParams->mUnk_14 = count;
+    roundParams->mTrick = tricks->mTricks[0];
+    roundParams->mFirstListTrick = tricks->mTricks[0];
+    roundParams->mSecondListTrick = tricks->mTricks[1];
+    roundParams->mThirdListTrick = tricks->mTricks[2];
+    roundParams->mTrickCount = count;
     if (count == 2) {
         roundParams->mText = GetConsoleMessage(0, 0, 0x1af4, 0);
     } else {

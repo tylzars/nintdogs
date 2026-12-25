@@ -56,7 +56,7 @@ struct AgiMap *SetAgiMapVisible(s32 isVisible) {
     if (!map->mVisible) {
         if (isVisible) {
             map->mGraphicsEnabled = TRUE;
-            func_ov006_02162b8c();
+            SetupAgiMapMarks();
         }
     } else if (!isVisible) {
         map->mGraphicsEnabled = FALSE;

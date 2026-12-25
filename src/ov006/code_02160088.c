@@ -45,7 +45,7 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     s32 sinIndex;
     char path[64];
 
-    func_ov006_02162744(obstacle);
+    InitAgilityObstacle(obstacle);
     obstacle->mUpdateCallback = (s32(*)()) UpdateAgilityHurdleA;
     obstacle->mUnk_1c = 0;
     obstacle->mPlacement = placement;
@@ -283,11 +283,11 @@ s32 GetAgilityTimeLimit(void) {
         dogClass = GetDogSizeClass(dog);
         switch (dogClass) {
             case 0:
-                return (s16) limits->mUnk_20;
+                return (s16) limits->mParam;
             case 1:
-                return (s16) limits->mUnk_24;
+                return (s16) limits->mSecondParam;
             case 2:
-                return (s16) limits->mUnk_28;
+                return (s16) limits->mThirdParam;
         }
     }
     return 0;

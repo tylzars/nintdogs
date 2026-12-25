@@ -65,7 +65,7 @@ struct DogReactionRecord {
     /* 0e */ u16 mReactionLevel;
     union {
         /* 10 */ u8 mTimeStamp[8];
-        /* 10 */ struct DateTimeStamp mUnk_10B;
+        /* 10 */ struct DateTimeStamp mStampValue;
     };
 };
 

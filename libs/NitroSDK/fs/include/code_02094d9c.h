@@ -39,7 +39,7 @@ extern struct VoiceResult gReadyVoiceResults[];
 
 extern s32 gVoiceSkipTimer;
 extern s16 *gLateSoundPos;
-extern BOOL data_02154620;
+extern BOOL gIsRecognizeJustRequested;
 extern u32 gCaptureNoiseLevel;
 extern u32 gVoiceNoiseLevel;
 extern s32 gVoiceSoundLevel;
@@ -53,7 +53,7 @@ extern s32 gVoiceStatus;
 extern s8 gCaptureChunkCount;
 extern u8 gVoiceState;
 extern s8 gShortSoundTimer;
-extern s16 data_02154600;
+extern s16 gCaptureStartPeakBase;
 extern struct WaveData *gRecordWave;
 extern struct NNSSndSeqPlayer *gPlaybackHandle;
 extern s32 gPendingVoiceMask;
@@ -63,7 +63,7 @@ extern u32 gLessonVoiceMask;
 extern s16 gCaptureStartPeak;
 extern s32 data_02154628;
 extern s16 *gMicBuffer;
-extern s32 data_02154630;
+extern s32 gIsVoiceRecognizerReady;
 extern BOOL gResumeSampling;
 extern BOOL gVoicePaused;
 

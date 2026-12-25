@@ -66,8 +66,8 @@ BOOL StartRelayP2p(void) {
     }
     gRelayP2pWork->mSendDone = FALSE;
     gRelayP2pWork->mRecvDone = FALSE;
-    gRelayP2pWork->mUnk_124 = 0;
-    gRelayP2pWork->mUnk_128 = 0;
+    gRelayP2pWork->mRecvUserByte = 0;
+    gRelayP2pWork->mSentUserByte = 0;
     SetP2pEventCallback((s32(*)()) ReceiveRelayEvent);
     SetP2pReceiveCallback((s32(*)()) ReceiveRelayData);
     SetP2pParentFilterCallback(ShouldAcceptRelayParent);

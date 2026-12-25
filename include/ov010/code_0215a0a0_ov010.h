@@ -3,8 +3,8 @@
 #include "code_02093754.h"
 
 struct SlotGraphView {
-    /* 0000 */ s32 mUnk_00[1];
-    /* 0004 */ s32 mUnk_04;
+    /* 0000 */ s32 mPenX[1];
+    /* 0004 */ s32 mPenY;
     /* 0008 */ s32 mPenSize;
     /* 000c */ s32 mPenExtraWidth;
     /* 0010 */ s32 mPenExtraHeight;

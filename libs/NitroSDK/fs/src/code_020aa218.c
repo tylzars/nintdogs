@@ -398,43 +398,43 @@ void ClassifyDiscThrow(struct ItemObject *item, struct Motion *motion, Vec3 *upA
     }
     switch (throwCode) {
         case 0:
-            disc->mUnk_10 = 0;
+            disc->mThrowClass = 0;
             return;
         case 1:
-            disc->mUnk_10 = 3;
+            disc->mThrowClass = 3;
             return;
         case 2:
-            disc->mUnk_10 = 5;
+            disc->mThrowClass = 5;
             return;
         case 3:
-            disc->mUnk_10 = 6;
+            disc->mThrowClass = 6;
             return;
         case 4:
-            disc->mUnk_10 = 5;
+            disc->mThrowClass = 5;
             return;
         case 5:
-            disc->mUnk_10 = 7;
+            disc->mThrowClass = 7;
             return;
         case 6:
-            disc->mUnk_10 = 4;
+            disc->mThrowClass = 4;
             return;
         case 7:
-            disc->mUnk_10 = 2;
+            disc->mThrowClass = 2;
             return;
         case 8:
-            disc->mUnk_10 = 8;
+            disc->mThrowClass = 8;
             return;
         case 9:
-            disc->mUnk_10 = 9;
+            disc->mThrowClass = 9;
             return;
         case 0xa:
-            disc->mUnk_10 = 2;
+            disc->mThrowClass = 2;
             return;
         case 0xb:
-            disc->mUnk_10 = 1;
+            disc->mThrowClass = 1;
             return;
         case 0xc:
-            disc->mUnk_10 = 2;
+            disc->mThrowClass = 2;
             return;
     }
 }

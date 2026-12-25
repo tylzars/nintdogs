@@ -18,13 +18,13 @@ void InitCaptureState(void);
 void SND_Init(void);
 void PM_AppendPostSleepCallback(PMSleepCallbackInfo *info);
 void NNSi_SndPlayerInit(void);
-void func_020701b0(void);
+void EndSleep(void);
 void PM_PrependPreSleepCallback(PMSleepCallbackInfo *info);
 const SNDCommand *SND_RecvCommandReply(u32 flags);
-void func_02070984(void);
+void NNSi_SndPlayerMain(void);
 BOOL SND_FlushCommand(u32 flags);
-void func_02073674(void);
-void func_02071404(void);
+void NNSi_SndArcStrmMain(void);
+void NNSi_SndCaptureBeginSleep(void);
 s32 SND_GetCurrentCommandTag(void);
 void SND_StopTimer(u32 chBitMask, u32 capBitMask, u32 alarmBitMask, u32 flags);
 void SND_WaitForCommandProc(u32 tag);
@@ -38,7 +38,7 @@ void NNS_SndInit(void) {
     SND_Init();
     sPreSleepCallback.mCallback = BeginSleep;
     sPreSleepCallback.mArg = 0;
-    sPostSleepCallback.mCallback = (PMSleepCallback) func_020701b0;
+    sPostSleepCallback.mCallback = (PMSleepCallback) EndSleep;
     sPostSleepCallback.mArg = 0;
     PM_PrependPreSleepCallback(&sPreSleepCallback);
     PM_AppendPostSleepCallback(&sPostSleepCallback);
@@ -53,9 +53,9 @@ void NNS_SndInit(void) {
 void NNS_SndMain(void) {
     while (SND_RecvCommandReply(0) != 0) {
     }
-    func_02070984();
-    func_020718b8();
-    func_02073674();
+    NNSi_SndPlayerMain();
+    NNSi_SndCaptureMain();
+    NNSi_SndArcStrmMain();
     SND_FlushCommand(0);
 }
 
@@ -63,7 +63,7 @@ void NNS_SndMain(void) {
 void BeginSleep(void *arg) {
     u32 tag;
 
-    func_02071404();
+    NNSi_SndCaptureBeginSleep();
     SND_StopTimer(0, 0, 0, 0);
     tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);

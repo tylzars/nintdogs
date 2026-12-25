@@ -37,8 +37,8 @@ void NopWallpaperSceneBeforeTransfer(void) {}
 void NopWallpaperSceneAfterTransfer(void) {}
 
 void SetupWallpaperSceneEnter(void) {
-    gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 3;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0x10, "/wallpaper.NCLR", "/wallpaper.NCGR", "", "/wallpaper.NSCR");
 }
 

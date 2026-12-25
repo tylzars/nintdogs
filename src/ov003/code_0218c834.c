@@ -4523,7 +4523,7 @@ void UpdateDogLeadQueueState(struct DogObject *dog) {
     entry = GetMapToolEntry(0xe, 0);
     if (entry != NULL) {
         mapData = gMapToolData;
-        path = mapData->mPaths + (s16) entry->mUnk_20;
+        path = mapData->mPaths + (s16) entry->mParam;
         if (path != NULL && (point = mapData->mPathPoints + (s16) (path->mFirstPointIndex + dog->mStep)) != NULL) {
             dog->mMoveTargetPos = point->mPos;
             SetDogFaceTargetAhead(dog);

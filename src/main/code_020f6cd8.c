@@ -150,17 +150,17 @@ u16 *GetDogShowRoundTrickText(s32 entry) {
     switch (roundKind) {
         case 1:
             if (entry == 0) {
-                return GetTrickNameText((&roundParams->mUnk_04)[GetDogShowListIndex()]);
+                return GetTrickNameText((&roundParams->mTrick)[GetDogShowListIndex()]);
             }
             if (entry == 0xa) {
                 return GetDogShowTrickText();
             }
-            return GetTrickNameText((&gPanel->mDogShowPointText.mUnk_04)[entry]);
+            return GetTrickNameText((&gPanel->mDogShowPointText.mTrick)[entry]);
         case 2:
             if (entry == 0xa) {
                 return GetDogShowTrickText();
             }
-            return GetTrickNameText(roundParams->mUnk_04);
+            return GetTrickNameText(roundParams->mTrick);
         case 3:
             return GetDogShowTrickText();
         case 4:
@@ -342,7 +342,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                           gScriptPrizeText);
             return gScriptPrizeText;
         case 0x30011:
-            FormatDecimal(gPanel->mDogShowPointText.mUnk_18, gScriptNumberText);
+            FormatDecimal(gPanel->mDogShowPointText.mHoldSeconds, gScriptNumberText);
             return gScriptNumberText;
         case 0x3000b:
             FormatDecimal(GetScriptSceneWork(gConsole)->mThrowCount, gScriptNumberText);

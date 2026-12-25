@@ -92,7 +92,7 @@ void InitWalkMap(void *heap) {
     reg_GXS_DB_DISPCNT |= 0x1e00;
     reg_G2S_DB_BLDCNT = 0;
     gWalkMap->mRandomSeed = OS_GetTick();
-    gWalkMap->mRoute = &gWalkRun->mUnk_08;
+    gWalkMap->mRoute = &gWalkRun->mRoute;
     {
         struct WalkBlockNames blockNames = {
             {{gBlockMapUL01Name, gBlockMapUL02Name, gBlockMapUL03Name, gBlockMapUL04Name},

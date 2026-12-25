@@ -113,7 +113,7 @@ s32 RunWalk(struct DogSelectArgs *args) {
     return returnValue;
 }
 
-static inline void ResetNetData_inline(struct Unk020e565c *data) {
+static inline void ResetNetData_inline(struct NetData *data) {
     volatile u16 dataFill;
     volatile u16 voiceFill;
     volatile u16 patternFill;
@@ -135,11 +135,11 @@ static inline void ResetNetData_inline(struct Unk020e565c *data) {
     data->mSenderKind = -1;
 }
 
-void ResetNetData(struct Unk020e565c *data) {
+void ResetNetData(struct NetData *data) {
     ResetNetData_inline(data);
 }
 
-void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
+void BuildJoyTestNetData(struct NetData *data, s32 dogIndex) {
     struct DogSaveData *dogData;
     struct ItemKey item;
     s32 *dogTestWords;
@@ -162,7 +162,7 @@ void BuildJoyTestNetData(struct Unk020e565c *data, s32 dogIndex) {
     data->mSenderKind = 2;
 }
 
-static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct ItemKey *item) {
+static inline void SetNetDataItem_inline(struct NetData *data, struct ItemKey *item) {
     if (item) {
         data->mItem = *item;
         return;
@@ -172,7 +172,7 @@ static inline void SetNetDataItem_inline(struct Unk020e565c *data, struct ItemKe
 }
 
 // Fills the block sent to the partner: dog, tricks, item, profile, friend dogs, voice and MAC address.
-void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item) {
+void BuildNetData(struct NetData *data, s32 dogIndex, struct ItemKey *item) {
     s16 trick;
     struct VoicePattern *voice;
     struct TrickPattern *pattern;
@@ -203,23 +203,23 @@ void BuildNetData(struct Unk020e565c *data, s32 dogIndex, struct ItemKey *item) 
     OS_GetMacAddress(data->mMacAddress);
 }
 
-struct DogSaveData *GetNetDataDog(struct Unk020e565c *data) {
+struct DogSaveData *GetNetDataDog(struct NetData *data) {
     return &data->mDog;
 }
 
-struct ItemKey *GetNetDataItem(struct Unk020e565c *data) {
+struct ItemKey *GetNetDataItem(struct NetData *data) {
     return &data->mItem;
 }
 
-struct FriendProfile *GetNetDataOwnerProfile(struct Unk020e565c *data) {
+struct FriendProfile *GetNetDataOwnerProfile(struct NetData *data) {
     return &data->mOwnerProfile;
 }
 
-u8 *GetNetDataMacAddress(struct Unk020e565c *data) {
+u8 *GetNetDataMacAddress(struct NetData *data) {
     return data->mMacAddress;
 }
 
-void CopyNetDataVoice(struct VoiceClip *voice, struct Unk020e565c *data) {
+void CopyNetDataVoice(struct VoiceClip *voice, struct NetData *data) {
     MIi_CpuCopy16(&data->mVoice, voice, 0x4e38);
 }
 

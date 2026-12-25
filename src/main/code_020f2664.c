@@ -255,7 +255,7 @@ void ResetTextBoxes(void) {
         box++;
     }
     pool = gTextBoxPool;
-    pool->mUnk_7348 = pool->mCharBuffer;
+    pool->mNextChars = pool->mCharBuffer;
 }
 
 void InitTextBoxPool(struct TextBoxPool *pool) {

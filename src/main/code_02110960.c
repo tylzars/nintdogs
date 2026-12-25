@@ -33,12 +33,12 @@ void InitHeliItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 kind) {
     if (kind == 0x44) {
         item->mStatus.mReactionOverride = 0;
     }
-    work->mUnk_10 =
+    work->mPrANodeIndex =
         NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gHeliPrANodeName);
-    work->mUnk_14 =
+    work->mPrBNodeIndex =
         NNS_G3dGetResDictIdxByName(&item->mModelObject.mModel->mRenderObj.mResMdl->mNodeInfo, gHeliPrBNodeName);
-    SetModelNodeCallback(&item->mModelObject, (s16) work->mUnk_10, RotateHeliPrA);
-    SetModelNodeCallback(&item->mModelObject, (s16) work->mUnk_14, RotateHeliPrB);
+    SetModelNodeCallback(&item->mModelObject, (s16) work->mPrANodeIndex, RotateHeliPrA);
+    SetModelNodeCallback(&item->mModelObject, (s16) work->mPrBNodeIndex, RotateHeliPrB);
     item->mRadius = 0x14d2;
     item->mHalfExtents.x = 0x668;
     item->mHalfExtents.y = 0xe6a;

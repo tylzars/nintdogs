@@ -39,7 +39,7 @@ void InitSaveScreen(void) {
     screen->mStateFrames = 0;
     screen->mPowerOffRequested = FALSE;
     screen->mDone = FALSE;
-    screen->mUnk_0c = data_02131644[0];
+    screen->mUnk_0c = gFeelMieText[0];
     gSaveScreen = screen;
     InitDisplayFromSettings(display);
     UploadMessageWindow();
@@ -54,4 +54,4 @@ void InitSaveScreen(void) {
     WaitIrqAndTurnOnDisplays();
 }
 
-const u8 data_02131644[8] = "FEEL MIE";
+const u8 gFeelMieText[8] = "FEEL MIE";

@@ -4,9 +4,9 @@
 #include "main/data_021314d4.h"
 #include "code_0200658c.h"
 
-struct Unk020e85f4B {
-    /* 0 */ s16 mUnk_00;
-    /* 2 */ s16 mUnk_02;
+struct ShortPair {
+    /* 0 */ s16 mX;
+    /* 2 */ s16 mY;
 };
 
 struct PendingMessage {
@@ -65,14 +65,14 @@ struct FieldControl {
             /* 086 */ s16 mTouchOffsetX;
             /* 088 */ s16 mTouchOffsetY;
         };
-        /* 086 */ struct Unk020e85f4B mTouchHistory[3];
+        /* 086 */ struct ShortPair mTouchHistory[3];
     };
     /* 092 */ u8 pad_92[0x2];
     /* 094 */ s32 mTouchMoveX;
     /* 098 */ s32 mTouchMoveY;
     /* 09c */ Vec3 mTouchPos;
     /* 0a8 */ Vec3 mPrevTouchPos;
-    /* 0b4 */ u16 mUnk_b4;
+    /* 0b4 */ u16 mTouchFlags;
     /* 0b6 */ s16 mUnk_b6;
     /* 0b8 */ u16 mTouchTimer;
     /* 0ba */ u8 pad_ba[0x2];
@@ -95,14 +95,14 @@ struct FieldControl {
             /* 10e */ s16 mLearnedDogIndex;
             /* 110 */ s16 mLearnedTrickIndex;
         };
-        /* 10e */ struct Unk020e85f4B mUnk_10eB;
+        /* 10e */ struct ShortPair mLearnedIndices;
     };
     union {
         struct {
             /* 112 */ s16 mNamedDogIndex;
             /* 114 */ s16 mNamedTrickIndex;
         };
-        /* 112 */ struct Unk020e85f4B mUnk_112B;
+        /* 112 */ struct ShortPair mNamedIndices;
     };
     /* 116 */ s16 mLessonResult;
     /* 118 */ s16 mTutorialStep;

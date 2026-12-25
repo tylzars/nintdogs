@@ -37,9 +37,9 @@ void UpdatePotFlight(struct ItemObject *item) {
 
     work = item->mWork;
     pos = &item->mMotion.mPos;
-    item->mMotion.mVelocity.y += work->mUnk_00->mMotionParams[0];
+    item->mMotion.mVelocity.y += work->mPhysicsParams->mMotionParams[0];
     VEC_Add(pos, &item->mMotion.mVelocity, pos);
-    RollItem(item, work->mUnk_00->mFaceThrowRollParams[11]);
+    RollItem(item, work->mPhysicsParams->mFaceThrowRollParams[11]);
     rowXz = item->mMotion.mRotation.mRows[0].z;
     rowXy = item->mMotion.mRotation.mRows[0].y;
     axisX.x = item->mMotion.mRotation.mRows[0].x;
@@ -88,7 +88,7 @@ void UpdatePotState(struct ItemObject *item) {
             break;
         case 3:
             work = item->mWork;
-            physics = work->mUnk_00;
+            physics = work->mPhysicsParams;
             DragOrThrowItem(item, physics->mFaceThrowRollParams[6], physics->mFaceThrowRollParams[7],
                             physics->mFaceThrowRollParams[8], physics->mFaceThrowRollParams[9],
                             physics->mFaceThrowRollParams[10], 4);

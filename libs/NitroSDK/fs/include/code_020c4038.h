@@ -10,7 +10,7 @@ struct ToyBirdWork {
 };
 
 struct PotWork {
-    /* 00 */ struct ItemPhysicsParams *mUnk_00;
+    /* 00 */ struct ItemPhysicsParams *mPhysicsParams;
     /* 04 */ s32 mMoney;
     /* 08 */ s32 mPrizeTier;
 };

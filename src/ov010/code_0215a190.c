@@ -193,8 +193,8 @@ void UpdateSlotGraphScreen(void) {
     for (i = 0; i < 20; i++) {
         gSlotGraphView->mSliceCounts[i] = GetEnvelopeSliceCount();
     }
-    gSlotGraphView->mUnk_00[0] = 0;
-    gSlotGraphView->mUnk_04 = 0x5f;
+    gSlotGraphView->mPenX[0] = 0;
+    gSlotGraphView->mPenY = 0x5f;
     gSlotGraphView->mColor = 3;
     for (i = 0; i < 256; i++) {
         DrawSlotGraphPen(i, 0x5f, 0, FALSE, FALSE);

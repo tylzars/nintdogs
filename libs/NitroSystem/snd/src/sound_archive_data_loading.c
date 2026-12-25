@@ -38,8 +38,8 @@ SNDWaveArc *LoadWaveArcTable(u32 fileId, NNSSndHeap *heap, BOOL bSetAddr) {
         if (heap == 0) {
             return 0;
         }
-        tableArc =
-            NNS_SndHeapAlloc(heap, len + 0x20, WaveArcTableDisposeCallback, bSetAddr ? func_02071e10() : 0, fileId);
+        tableArc = NNS_SndHeapAlloc(heap, len + 0x20, WaveArcTableDisposeCallback,
+                                    bSetAddr ? NNS_SndArcGetCurrent() : 0, fileId);
         if (tableArc == 0) {
             return 0;
         }

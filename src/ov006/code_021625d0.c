@@ -10,28 +10,28 @@
 #include "sin_cos_table.h"
 
 struct AgilityObjects *gAgilityObjects = NULL;
-char *data_ov006_02163fd4 = "NAG";
+char *gAgilityTunnelPrefix = "NAG";
 
 void NopUpdateAgilityObjects(void) {}
 
-void func_ov006_021627a8(void) {
+void ReleaseAgilityObjects(void) {
     ArchiveUnload(gAgilityObjects->mArchive);
     gAgilityObjects->mArchive = NULL;
     gAgilityObjects = NULL;
 }
 
-void func_ov006_0216278c(struct DogObject *view) {
+void AddAgilityObjectsToView(struct DogObject *view) {
     AddView3dNode(view, &gAgilityObjects->mRootNode);
 }
 
-void func_ov006_02162744(struct AgilityObstacle *obstacle) {
+void InitAgilityObstacle(struct AgilityObstacle *obstacle) {
     InitObjectNode(&obstacle->mNode, 0xff);
     obstacle->mUpdateCallback = NULL;
-    SetNodeUpdateCallback(&obstacle->mNode, func_ov006_02162718);
+    SetNodeUpdateCallback(&obstacle->mNode, UpdateAgilityObstacle);
     AddChildNode(&gAgilityObjects->mRootNode, &obstacle->mNode);
 }
 
-void func_ov006_02162718(struct AgilityObstacle *obstacle) {
+void UpdateAgilityObstacle(struct AgilityObstacle *obstacle) {
     s32 (*update)();
 
     update = obstacle->mUpdateCallback;
@@ -41,12 +41,12 @@ void func_ov006_02162718(struct AgilityObstacle *obstacle) {
     update(obstacle);
 }
 
-void func_ov006_021625d0(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement) {
+void InitAgilityTunnel(struct AgilityObstacle *obstacle, s32 *heap, struct MapToolEntry *placement) {
     struct ModelObject **modelPtr;
     s32 sinIndex;
     char path[64];
 
-    func_ov006_02162744(obstacle);
+    InitAgilityObstacle(obstacle);
     obstacle->mUpdateCallback = (s32(*)()) NopUpdateAgilityTunnel;
     obstacle->mUnk_1c = 0;
     obstacle->mPlacement = placement;
@@ -55,7 +55,7 @@ void func_ov006_021625d0(struct AgilityObstacle *obstacle, s32 *heap, struct Map
     if (modelPtr == NULL) {
         return;
     }
-    snprintf(path, 0x40, "%s:Ag_Tunnnel_a.nsbmd", data_ov006_02163fd4);
+    snprintf(path, 0x40, "%s:Ag_Tunnnel_a.nsbmd", gAgilityTunnelPrefix);
     *modelPtr = CreateModelObject(heap, 0x88, FindOrAddModelRes(heap, ArchiveFileGetAddress(path)));
     SetModelEmission(*modelPtr, 0x39ce);
     SetModelDiffuse(*modelPtr, 0x7fff);

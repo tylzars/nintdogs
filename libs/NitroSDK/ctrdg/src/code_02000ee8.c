@@ -59,7 +59,8 @@ void CTRDGi_InitModuleInfo(void) {
     x = (reg_MI_EXMEMCNT & 0x8000) >> 15;
     CTRDGi_ChangeLatestAccessCycle(&savedAccessCycle);
     reg_MI_EXMEMCNT &= ~0x8000;
-    MI_DmaCopy16(1, ((CartridgeHeaderBuffer *) HW_CTRDG_ROM)->mUnk_80, (u8 *) (&gCartridgeHeaderCopy) + 0x80, 0x40);
+    MI_DmaCopy16(1, ((CartridgeHeaderBuffer *) HW_CTRDG_ROM)->mCartridgeBytes, (u8 *) (&gCartridgeHeaderCopy) + 0x80,
+                 0x40);
     reg_MI_EXMEMCNT = reg_MI_EXMEMCNT & ~0x8000 | x << 15;
     CTRDGi_RestoreAccessCycle(&savedAccessCycle);
     CTRDGi_UnlockByProcessor(CTRDGi_Work[1], &procLock);

@@ -187,7 +187,7 @@ void ClearCircleWipe(struct CircleWipe *wipe) {
 void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y) {
     struct CircleWipe *wipe;
 
-    wipe = &gConsole->mTextBoxPool.mUnk_7358;
+    wipe = &gConsole->mTextBoxPool.mCircleWipe;
     wipe->mRequest = CIRCLE_WIPE_GROW;
     wipe->mFrameCount = frameCount;
     wipe->mCenterX = x;
@@ -198,7 +198,7 @@ void RequestCircleGrowWipe(s32 frameCount, s32 x, s32 y) {
 void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
     struct CircleWipe *wipe;
 
-    wipe = &gConsole->mTextBoxPool.mUnk_7358;
+    wipe = &gConsole->mTextBoxPool.mCircleWipe;
     wipe->mRequest = CIRCLE_WIPE_SHRINK;
     wipe->mFrameCount = frameCount;
     wipe->mCenterX = x;
@@ -207,14 +207,14 @@ void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
 }
 
 BOOL IsCircleWipeDone(void) {
-    if (gConsole->mTextBoxPool.mUnk_7358.mRequest == 0 && gSubCircleWipe.mState == 2) {
+    if (gConsole->mTextBoxPool.mCircleWipe.mRequest == 0 && gSubCircleWipe.mState == 2) {
         return TRUE;
     }
     return FALSE;
 }
 
 void RequestCircleWipeEnd(void) {
-    gConsole->mTextBoxPool.mUnk_7358.mRequest = CIRCLE_WIPE_END;
+    gConsole->mTextBoxPool.mCircleWipe.mRequest = CIRCLE_WIPE_END;
 }
 
 void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
@@ -364,8 +364,8 @@ void InitDogSelectScene(struct DogSelectScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(2, nceData);
     SetLayerPalette(2, paletteFile);
-    gConsole->mTextBoxPool.mUnk_7350 = 3;
-    gConsole->mTextBoxPool.mUnk_7354 = FALSE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 3;
+    gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     LoadConsoleSubBg(0xf, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
     for (i = 0, button = scene->mDogButtons; i < 3; i++, button++) {
         InitButton(button, 2, (u16) i, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
@@ -567,7 +567,7 @@ void UpdateDogSelectSceneLeave(struct DogSelectScene *stateFrames) {
 void ComputeAccessoryRowCells(struct AccessoryRowCells *cells, s32 row) {
 
     cells->mIconCell = row + 7;
-    cells->mUnk_02 = row;
+    cells->mRow = row;
     cells->mNameCell = row + 0x13;
     cells->mUnk_06 = row + 0xc;
     cells->mWearButtonCells[0] = row + 0x23;

@@ -31,8 +31,8 @@ void StartDogShowHoldRound(s32 trick, s32 seconds) {
     }
     PlayDogShowRoundMusic();
     roundParams = &gPanel->mDogShowPointText;
-    roundParams->mUnk_04 = trick;
-    roundParams->mUnk_18 = seconds;
+    roundParams->mTrick = trick;
+    roundParams->mHoldSeconds = seconds;
     roundParams->mText = GetConsoleMessage(0, 0, 0x1af6, 0);
     roundParams->mTextRequested = TRUE;
 }
@@ -92,7 +92,7 @@ static inline s16 GetJudgeAverage(struct CompeFieldArgs *result) {
 }
 
 void OpenDogShowJudge(void) {
-    struct Unk020f8ca0 *scores;
+    struct DsJudgeScores *scores;
     struct PanelState *windows;
     s32 overall;
     u32 thirdScore;
@@ -109,11 +109,11 @@ void OpenDogShowJudge(void) {
         return;
     }
     windows = gPanel;
-    windows->mDogShowJudgeScores.mUnk_00 = firstScore / 0xa;
+    windows->mDogShowJudgeScores.mFirstJudgeScore = firstScore / 0xa;
     scores = &windows->mDogShowJudgeScores;
-    scores->mUnk_04 = secondScore / 0xa;
-    scores->mUnk_08 = thirdScore / 0xa;
-    scores->mUnk_0c = overall;
+    scores->mSecondJudgeScore = secondScore / 0xa;
+    scores->mThirdJudgeScore = thirdScore / 0xa;
+    scores->mAverageScore = overall;
     RequestPanel(0xa);
 }
 

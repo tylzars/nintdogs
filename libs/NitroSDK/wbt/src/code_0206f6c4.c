@@ -131,11 +131,11 @@ static inline void ResetBlockTransferState(void (*callback)()) {
     transfer->mCurrentRequest.mCommand = i;
     transfer->mCurrentRequest.mTargetBmp = i;
     transfer->mCurrentRequest.mPeerBmp = i;
-    transfer->mCurrentRequest.mCallback.mUnk_w = i;
+    transfer->mCurrentRequest.mCallback.mHandlerAddress = i;
     transfer->mCallbackRecord.mCommand = i;
     transfer->mCallbackRecord.mTargetBmp = i;
     transfer->mCallbackRecord.mPeerBmp = i;
-    transfer->mCallbackRecord.mCallback.mUnk_cb = callback;
+    transfer->mCallbackRecord.mCallback.mHandler = callback;
     zero = 0;
     do {
         transfer->mEntries[i].mLastCallbackId = zero;

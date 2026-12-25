@@ -75,8 +75,8 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     SetLayerPalette(2, paletteData);
     LoadConsoleSubBg(0xe, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
                      "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
-    gConsole->mTextBoxPool.mUnk_7350 = 7;
-    gConsole->mTextBoxPool.mUnk_7354 = TRUE;
+    gConsole->mTextBoxPool.mSubBgSetupKind = 7;
+    gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     list->mDetailX = 0;
     list->mIsDetailBgPending = FALSE;
     SetConsoleMessageFile(2, 0, 3);

@@ -33,7 +33,7 @@ struct DogSelectScene {
 
 struct AccessoryRowCells {
     /* 00 */ u16 mIconCell;
-    /* 02 */ u16 mUnk_02;
+    /* 02 */ u16 mRow;
     /* 04 */ u16 mNameCell;
     /* 06 */ u16 mUnk_06;
     /* 08 */ u16 mWearButtonCells[3];

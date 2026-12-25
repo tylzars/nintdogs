@@ -32,7 +32,7 @@ struct EaseFunctions gEaseFunctions = {EaseLinear, EaseSineIn,    EaseSineOut,  
 u8 gDefaultHeapTagName[] = "UNKNOWN ";
 struct HeapGroupTag gHeapGroupTags[HEAP_GROUP_TAG_COUNT];
 NNSFndHeapHandle gTaggedHeap;
-struct Unk0214d670 gNoneTagTable[7];
+struct NoneTagEntry gNoneTagTable[7];
 
 struct TouchState gTouchState;
 
@@ -432,27 +432,27 @@ void UpdateTouchState(void) {
     struct Unk0200658cZ sample;
 
     GetTouchData((TPData *) (&sample), 1);
-    if (sample.mUnk_04 == 0) {
+    if (sample.mTouch == 0) {
         struct TouchState prevState = gTouchState;
 
-        gTouchState.mX = sample.mUnk_00;
-        gTouchState.mY = sample.mUnk_02;
+        gTouchState.mX = sample.mX;
+        gTouchState.mY = sample.mY;
         gTouchState.mFlags = 0;
         if ((prevState.mFlags & 1) != 0) {
             gTouchState.mFlags |= 4;
         }
         return;
     }
-    if (sample.mUnk_06 != 0) {
+    if (sample.mValidity != 0) {
         return;
     }
     {
         struct TouchState prevState = gTouchState;
 
-        gTouchState.mX = sample.mUnk_00;
-        gTouchState.mY = sample.mUnk_02;
+        gTouchState.mX = sample.mX;
+        gTouchState.mY = sample.mY;
         gTouchState.mFlags = 0x8000;
-        if (sample.mUnk_04 == 1) {
+        if (sample.mTouch == 1) {
             gTouchState.mFlags |= 1;
         }
         if ((prevState.mFlags & 1) == 0) {

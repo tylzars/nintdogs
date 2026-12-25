@@ -12,7 +12,7 @@ u32 gVoiceGroupSize = 1;
 NNSFndHeapHandle gVoiceHeap;
 
 struct VoiceEntry *gVoiceInput;
-s32 data_021545dc;
+s32 gIsVoiceMatcherReady;
 
 static inline void ResetVoiceResult_inline(struct VoiceResult *result) {
     s32 index;
@@ -34,7 +34,7 @@ void InitVoiceMatcher(void *buffer, u32 size) {
     gVoiceInput = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0x18, 4);
     ClearVoiceEntry(gVoiceInput);
     gVoiceInput->mPattern = NNS_FndAllocFromExpHeapEx(gVoiceHeap, 0x13c, 4);
-    data_021545dc = 1;
+    gIsVoiceMatcherReady = 1;
     InitBitReversal();
 }
 

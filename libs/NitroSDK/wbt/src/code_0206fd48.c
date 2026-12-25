@@ -64,7 +64,7 @@ s32 TryRequestBlockCount(s32 targetBitmap, u32 messageHandler) {
 
     request.mTargetBmp = targetBitmap;
     request.mCommand = 2;
-    request.mCallback.mUnk_w = messageHandler;
+    request.mCallback.mHandlerAddress = messageHandler;
     return TrySetNextRequest(&request);
 }
 
@@ -74,7 +74,7 @@ s32 TryRequestBlockNode(s32 targetBitmap, s32 blockId, void *bufferTable, u32 me
     request.mData.mGet.mBlockId = blockId;
     request.mTargetBmp = targetBitmap;
     request.mCommand = 6;
-    request.mCallback.mUnk_w = messageHandler;
+    request.mCallback.mHandlerAddress = messageHandler;
     request.mData.mGet.mRecvDataSize = 40;
     MIi_CpuCopy32(bufferTable, request.mData.mGet.mRecvBuf, 64);
     return TrySetNextRequest(&request);
@@ -87,7 +87,7 @@ s32 TryRequestBlockData(s32 targetBitmap, s32 blockId, void *bufferTable, s32 bl
     request.mData.mGet.mBlockId = blockId;
     request.mTargetBmp = targetBitmap;
     request.mCommand = 4;
-    request.mCallback.mUnk_w = messageHandler;
+    request.mCallback.mHandlerAddress = messageHandler;
     request.mData.mGet.mRecvDataSize = blockSize;
     MIi_CpuCopy32(bufferTable, request.mData.mGet.mRecvBuf, 64);
     MIi_CpuCopy32(bitmapTable, request.mData.mGet.mPacketBitmap, 64);

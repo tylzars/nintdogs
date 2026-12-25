@@ -15,8 +15,8 @@ s32 StartSoundReverb(void *buffer, u32 bufSize, s32 format, s32 sampleRate, s32 
         MIi_CpuClear32(zero, buffer, bufSize);
     }
     DC_FlushRange(buffer, bufSize);
-    return func_02071560(0, buffer, buffer + (bufSize >> 1), bufSize >> 1, format, 0, 0, 1, sampleRate, volume, 0, 0x7f,
-                         0, NULL, NULL);
+    return NNSi_SndCaptureStart(0, buffer, buffer + (bufSize >> 1), bufSize >> 1, format, 0, 0, 1, sampleRate, volume,
+                                0, 0x7f, 0, NULL, NULL);
 }
 
 void StopSoundReverb(s32 fadeFrames) {
@@ -32,7 +32,7 @@ void StopSoundReverb(s32 fadeFrames) {
         return;
     }
     if (fadeFrames == 0) {
-        func_02071464();
+        NNSi_SndCaptureStop();
         return;
     }
     NNSi_SndFaderSet(&cap->mFader, 0, fadeFrames);

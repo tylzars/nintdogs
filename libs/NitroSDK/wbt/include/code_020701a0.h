@@ -2,5 +2,5 @@
 
 #include "types.h"
 
-void func_020701b0(void);
+void EndSleep(void);
 u32 GetRequestId(void);

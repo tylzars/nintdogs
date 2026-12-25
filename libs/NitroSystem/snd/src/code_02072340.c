@@ -2,7 +2,7 @@
 #include "code_0207de5c.h"
 #include "sound_heap_allocation_and_levels.h"
 
-void func_02072340(NNSSndHeap *heap) {
+void NNS_SndHeapClear(NNSSndHeap *heap) {
     NNSSndHeapSection *heapSection;
     NNSSndHeapBlock *block;
 

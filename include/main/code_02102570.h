@@ -16,7 +16,7 @@ struct CellState *SetCellOffset(s32 layer, s32 cell, s16 x, s32 y);
 void SetLayerCellPriority(s32 layer, s32 cell, s32 value);
 struct ObjRecord *SetCellPalette(s32 layer, s32 cell, s32 palette);
 s32 GetCellPalette(s32 layer, s32 cell);
-void func_02102c34(s32 layer, s32 cell, s32 bits);
+void SetCellBlend(s32 layer, s32 cell, s32 bits);
 void SetCellVisible(s32 layer, s32 cell, BOOL visible);
 s32 SetCellListVisible(s32 layer, u16 *cells, BOOL visible);
 void SetCellListPalette(s32 layer, u16 *cells, s32 palette);

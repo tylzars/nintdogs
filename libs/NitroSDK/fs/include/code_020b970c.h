@@ -43,7 +43,7 @@ struct DogCamera {
     /* 54 */ Vec3 mEaseStartTarget;
     union {
         /* 60 */ struct DogCameraIdle mIdle;
-        /* 60 */ struct DogCameraMode3State mUnk_60B;
+        /* 60 */ struct DogCameraMode3State mMode3;
     };
     /* 6c */ BOOL mIsHeld;
     /* 70 */ BOOL mFieldViewPending;

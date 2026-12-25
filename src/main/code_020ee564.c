@@ -154,8 +154,8 @@ void InitConsole(struct Console *console) {
     console->mTransferMask = -1;
     console->mTransferAddPending = 0;
     console->mTransferAddMask = -1;
-    console->mTextBoxPool.mUnk_7350 = 0;
-    console->mTextBoxPool.mUnk_7354 = FALSE;
+    console->mTextBoxPool.mSubBgSetupKind = 0;
+    console->mTextBoxPool.mWipeOnLeave = FALSE;
     console->mFadeLevel = 0;
     console->mFadePerFrame = 2;
     console->mTouchBlocked = FALSE;
@@ -163,7 +163,7 @@ void InitConsole(struct Console *console) {
     gConsole->mObjCharOffsets[3] = 0x1e400;
     gConsole->mObjCharOffsets[0] = 0;
     gConsole->mObjCharOffsets[2] = 0;
-    ClearCircleWipe(&console->mTextBoxPool.mUnk_7358);
+    ClearCircleWipe(&console->mTextBoxPool.mCircleWipe);
     console->mClockLoaded = FALSE;
     state = gConsole;
     dateTime = &state->mClock;
@@ -308,8 +308,8 @@ void UpdateConsoleSceneChange(void) {
     gConsole->mSetupLeavePending = TRUE;
     gConsole->mLeaveDone = FALSE;
     current = gConsole;
-    if (current->mTextBoxPool.mUnk_7354) {
-        current->mTextBoxPool.mUnk_7358.mRequest = CIRCLE_WIPE_CAPTURE;
+    if (current->mTextBoxPool.mWipeOnLeave) {
+        current->mTextBoxPool.mCircleWipe.mRequest = CIRCLE_WIPE_CAPTURE;
     }
 }
 

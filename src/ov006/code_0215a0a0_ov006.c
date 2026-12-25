@@ -4,7 +4,7 @@
 #include "ov006/code_0215c4a4.h"
 
 void UpdateDogState1263(struct DogObject *dog) {
-    func_ov006_0215dc14(dog, 3, 0x4ee, 1, FALSE, TRUE);
+    UpdateAgilityDogAtStart(dog, 3, 0x4ee, 1, FALSE, TRUE);
 }
 
 void UpdateAgilityDogWander(struct DogObject *dog) {
@@ -21,7 +21,7 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
     }
     gDogManager->mTouchPos = dog->mPos;
     if (dog->mAction == 9) {
-        func_ov006_0215f3e4(dog);
+        SetAgilityDogDoneOrRunState(dog);
         ClearDogAction(dog);
         return;
     }
@@ -62,7 +62,7 @@ void UpdateAgilityDogWander(struct DogObject *dog) {
                     return;
             }
         }
-        func_ov006_0215f3e4(dog);
+        SetAgilityDogDoneOrRunState(dog);
     }
 }
 
@@ -86,7 +86,7 @@ void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWan
     UpdateDogTarget(dog, FALSE);
     gDogManager->mTouchPos = dog->mPos;
     if (dog->mAction == 9) {
-        func_ov006_0215f3e4(dog);
+        SetAgilityDogDoneOrRunState(dog);
         ClearDogAction(dog);
         return;
     }
@@ -130,7 +130,7 @@ void UpdateAgilityDogWait(struct DogObject *dog, BOOL mayChangeWait, BOOL mayWan
                     return;
             }
         }
-        func_ov006_0215f3e4(dog);
+        SetAgilityDogDoneOrRunState(dog);
     }
 }
 
