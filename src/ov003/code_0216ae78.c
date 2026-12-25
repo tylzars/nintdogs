@@ -5,57 +5,57 @@
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"
 
-static inline void func_ov003_0216b0d4_inline(struct DogObject *a0, s32 a1) {
-    a0->mNextAnimIds[0] = a1;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    RequestDogPoseCamera(a0, 0);
+static inline void EnterDogState585Common_inline(struct DogObject *dog, s32 animId) {
+    dog->mNextAnimIds[0] = animId;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    RequestDogPoseCamera(dog, 0);
 }
 
-void func_ov003_0216b0d4(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x214);
+void EnterDogState585(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x214);
 }
 
-void func_ov003_0216b09c(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x215);
+void EnterDogState586(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x215);
 }
 
-void func_ov003_0216b064(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x216);
+void EnterDogState587(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x216);
 }
 
-void func_ov003_0216b030(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x218);
+void EnterDogState588(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x218);
 }
 
-void func_ov003_0216aff8(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x21a);
+void EnterDogState589(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x21a);
 }
 
-void func_ov003_0216afc0(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x22a);
+void EnterDogState590(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x22a);
 }
 
-void func_ov003_0216af8c(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x23c);
+void EnterDogState591(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x23c);
 }
 
-void func_ov003_0216af54(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x23d);
+void EnterDogState592(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x23d);
 }
 
-void func_ov003_0216af1c(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x25e);
+void EnterDogState593(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x25e);
 }
 
-void func_ov003_0216aee4(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x25f);
+void EnterDogState594(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x25f);
 }
 
-void func_ov003_0216aeb0(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x260);
+void EnterDogState595(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x260);
 }
 
-void func_ov003_0216ae78(struct DogObject *a0) {
-    func_ov003_0216b0d4_inline(a0, 0x261);
+void EnterDogState596(struct DogObject *dog) {
+    EnterDogState585Common_inline(dog, 0x261);
 }

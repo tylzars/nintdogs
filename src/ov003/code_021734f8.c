@@ -2183,7 +2183,7 @@ void func_ov003_0217758c(struct DogObject *a0) {
         }
     }
     if (v1 != 0 && v4 == 0) {
-        func_ov003_0216bfc4(a0);
+        SetDogRandomNearTargets(a0);
     }
     v13 = 0;
     if (a0->mStateFrames > 0x3c && v1 != 0) {
@@ -2322,7 +2322,7 @@ void func_ov003_02176e10(struct DogObject *a0, s32 a1) {
                     SetDogNextAnim(a0, 0, 0x182);
                     func_02025e44(a0);
                     if (a1 != 0) {
-                        func_ov003_0216bda8(a0);
+                        SetDogRandomNearFaceTarget(a0);
                     } else {
                         SetDogRandomFarFaceTarget(a0);
                     }

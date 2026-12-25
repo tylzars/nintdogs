@@ -16,7 +16,7 @@ void EnterDogState902(struct DogObject *dog) {
     func_02026b9c(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_ov003_0216bfc4(dog);
+    SetDogRandomNearTargets(dog);
 }
 
 void EnterDogState903(struct DogObject *dog) {
@@ -28,7 +28,7 @@ void EnterDogState903(struct DogObject *dog) {
     func_02026468(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_ov003_0216bfc4(dog);
+    SetDogRandomNearTargets(dog);
 }
 
 void EnterDogState904(struct DogObject *dog) {
@@ -38,7 +38,7 @@ void EnterDogState904(struct DogObject *dog) {
     func_02026484(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_ov003_0216bfc4(dog);
+    SetDogRandomNearTargets(dog);
 }
 
 void EnterDogState905(struct DogObject *dog) {
@@ -48,7 +48,7 @@ void EnterDogState905(struct DogObject *dog) {
     SetDogRunAMotion(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_ov003_0216bea0(dog);
+    SetDogRandomFarTargets(dog);
 }
 
 void EnterDogState906(struct DogObject *dog) {
@@ -59,7 +59,7 @@ void EnterDogState906(struct DogObject *dog) {
     func_02026484(dog);
     func_02025538(dog);
     AddDogToFrontRow(dog);
-    func_ov003_0216bfc4(dog);
+    SetDogRandomNearTargets(dog);
 }
 
 void EnterDogState907(struct DogObject *dog) {
