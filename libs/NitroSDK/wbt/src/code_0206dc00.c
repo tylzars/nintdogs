@@ -41,7 +41,7 @@ s32 WBT_CallPacketRecvHook(Unk0206dc00F *transfer, s32 entryIndex, u8 *cursor, s
     u8 i;
 
     s = &transfer->mUnk_1d4[entryIndex];
-    q = &transfer->mUnk_1d4[entryIndex].mUnk_24;
+    q = &transfer->mUnk_1d4[entryIndex].mUnk_24.mUnk_00;
     s->mUnk_00 = 1;
     n = 0;
     p = 1;
@@ -50,163 +50,163 @@ s32 WBT_CallPacketRecvHook(Unk0206dc00F *transfer, s32 entryIndex, u8 *cursor, s
     }
     while (n < packetSize) {
         switch (p) {
-        case 1:
-            MI_CpuCopy8(cursor, &s->mUnk_01, 1);
-            cursor += 1;
-            n += 1;
-            p = 2;
-            break;
-        case 2:
-            MI_CpuCopy8(cursor, &s->mUnk_08, 2);
-            cursor += 2;
-            n += 2;
-            w = s->mUnk_08;
-            if (WBT_GetOwnAid() == -1) {
-                t = 0;
-            } else if (w & (1 << WBT_GetOwnAid())) {
-                t = 1;
-            } else {
-                t = 0;
-            }
-            if (t == 0) {
-                return n;
-            }
-            p = 3;
-            break;
-        case 3:
-            MI_CpuCopy8(cursor, &s->mUnk_02, 1);
-            cursor += 1;
-            n += 1;
-            i = s->mUnk_01;
-            switch (i) {
             case 1:
-                return n;
+                MI_CpuCopy8(cursor, &s->mUnk_01, 1);
+                cursor += 1;
+                n += 1;
+                p = 2;
+                break;
             case 2:
-                p = 5;
+                MI_CpuCopy8(cursor, &s->mUnk_08, 2);
+                cursor += 2;
+                n += 2;
+                w = s->mUnk_08;
+                if (WBT_GetOwnAid() == -1) {
+                    t = 0;
+                } else if (w & (1 << WBT_GetOwnAid())) {
+                    t = 1;
+                } else {
+                    t = 0;
+                }
+                if (t == 0) {
+                    return n;
+                }
+                p = 3;
                 break;
             case 3:
-                p = 4;
-                break;
-            case 11:
-                if (transfer->mUnk_00.mUnk_00 == 10) {
-                    WBTi_NotifyCompletionCallback(transfer, i, entryIndex);
+                MI_CpuCopy8(cursor, &s->mUnk_02, 1);
+                cursor += 1;
+                n += 1;
+                i = s->mUnk_01;
+                switch (i) {
+                    case 1:
+                        return n;
+                    case 2:
+                        p = 5;
+                        break;
+                    case 3:
+                        p = 4;
+                        break;
+                    case 11:
+                        if (transfer->mUnk_00.mUnk_00 == 10) {
+                            WBTi_NotifyCompletionCallback(transfer, i, entryIndex);
+                        }
+                        return n;
+                    case 10:
+                        p = 10;
+                        break;
+                    default:
+                        p = 7;
+                        break;
                 }
-                return n;
+                break;
             case 10:
-                p = 10;
+                MI_CpuCopy8(cursor, &s->mUnk_0d, 1);
+                cursor += 1;
+                n += 1;
+                p = 9;
                 break;
-            default:
-                p = 7;
-                break;
-            }
-            break;
-        case 10:
-            MI_CpuCopy8(cursor, &s->mUnk_0d, 1);
-            cursor += 1;
-            n += 1;
-            p = 9;
-            break;
-        case 9:
-            s->mUnk_20 = cursor;
-            WBTi_NotifySystemCallback(transfer, s->mUnk_01, entryIndex, 0);
-            s->mUnk_00 = 2;
-            return n + 9;
-        case 4:
-            MI_CpuCopy8(cursor, &s->mUnk_0a, 2);
-            cursor += 2;
-            n += 2;
-            if (s->mUnk_01 == 3) {
-                p = 5;
-            }
-            break;
-        case 5:
-            MI_CpuCopy8(cursor, &s->mUnk_06, 2);
-            MI_CpuCopy8(cursor + 2, &s->mUnk_04, 2);
-            if (WBT_GetOwnAid() != 0) {
-                SetSendChunkSize(s->mUnk_04);
-                SetReceiveChunkSize(s->mUnk_06);
-            }
-            i = s->mUnk_01;
-            switch (i) {
-            case 2:
-                WBTi_NotifySystemCallback(transfer, i, entryIndex, 0);
-                s->mUnk_00 = 2;
-                return n + 4;
-            case 3:
-                if (transfer->mUnk_00.mUnk_00 == 2) {
-                    WBTi_NotifyCompletionCallback(transfer, i, entryIndex);
-                }
-                return n + 4;
-            default:
-                WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
-                return n + 4;
-            }
-        case 7:
-            MI_CpuCopy8(cursor, &s->mUnk_10, 4);
-            cursor += 4;
-            n += 4;
-            i = s->mUnk_01;
-            switch (i) {
-            case 8:
-                WBTi_NotifySystemCallback(transfer, i, entryIndex, 0);
-                s->mUnk_00 = 2;
-                return n;
             case 9:
-                if (transfer->mUnk_00.mUnk_00 == 4) {
-                    if (transfer->mUnk_00.mUnk_14.a.mUnk_14 == s->mUnk_10) {
-                        WBTi_NotifyCompletionCallback(transfer, 5, entryIndex);
-                    }
-                } else if (transfer->mUnk_00.mUnk_00 == 6) {
-                    if (transfer->mUnk_00.mUnk_14.a.mUnk_14 == s->mUnk_10) {
-                        WBTi_NotifyCompletionCallback(transfer, 7, entryIndex);
-                    }
-                }
-                return n;
-            case 4:
-            case 5:
-            case 6:
-            case 7:
-                p = 8;
-                break;
-            default:
-                WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
-                break;
-            }
-            break;
-        case 8:
-            MI_CpuCopy8(cursor, &s->mUnk_14, 4);
-            cursor += 4;
-            n += 4;
-            switch (s->mUnk_01) {
-            case 4:
-            case 6:
-                s->mUnk_00 = 2;
-                return n;
-            case 5:
-            case 7:
                 s->mUnk_20 = cursor;
-                if (transfer->mUnk_00.mUnk_00 == 4 || transfer->mUnk_00.mUnk_00 == 6) {
-                    if (s->mUnk_10 == transfer->mUnk_00.mUnk_14.a.mUnk_14) {
-                        if (transfer->mUnk_00.mUnk_08 & (u16) (1 << entryIndex)) {
-                            if (IsChunkReceived(q, s->mUnk_14) == 0) {
-                                if (StoreReceivedChunk(q, s->mUnk_14, s->mUnk_20) == 1) {
-                                    MarkChunkReceived(q, s->mUnk_14);
-                                } else {
-                                    WBTi_NotifySystemCallback(transfer, 15, entryIndex, 6);
+                WBTi_NotifySystemCallback(transfer, s->mUnk_01, entryIndex, 0);
+                s->mUnk_00 = 2;
+                return n + 9;
+            case 4:
+                MI_CpuCopy8(cursor, &s->mUnk_0a, 2);
+                cursor += 2;
+                n += 2;
+                if (s->mUnk_01 == 3) {
+                    p = 5;
+                }
+                break;
+            case 5:
+                MI_CpuCopy8(cursor, &s->mUnk_06, 2);
+                MI_CpuCopy8(cursor + 2, &s->mUnk_04, 2);
+                if (WBT_GetOwnAid() != 0) {
+                    SetSendChunkSize(s->mUnk_04);
+                    SetReceiveChunkSize(s->mUnk_06);
+                }
+                i = s->mUnk_01;
+                switch (i) {
+                    case 2:
+                        WBTi_NotifySystemCallback(transfer, i, entryIndex, 0);
+                        s->mUnk_00 = 2;
+                        return n + 4;
+                    case 3:
+                        if (transfer->mUnk_00.mUnk_00 == 2) {
+                            WBTi_NotifyCompletionCallback(transfer, i, entryIndex);
+                        }
+                        return n + 4;
+                    default:
+                        WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
+                        return n + 4;
+                }
+            case 7:
+                MI_CpuCopy8(cursor, &s->mUnk_10, 4);
+                cursor += 4;
+                n += 4;
+                i = s->mUnk_01;
+                switch (i) {
+                    case 8:
+                        WBTi_NotifySystemCallback(transfer, i, entryIndex, 0);
+                        s->mUnk_00 = 2;
+                        return n;
+                    case 9:
+                        if (transfer->mUnk_00.mUnk_00 == 4) {
+                            if (transfer->mUnk_00.mUnk_14.a.mUnk_14 == s->mUnk_10) {
+                                WBTi_NotifyCompletionCallback(transfer, 5, entryIndex);
+                            }
+                        } else if (transfer->mUnk_00.mUnk_00 == 6) {
+                            if (transfer->mUnk_00.mUnk_14.a.mUnk_14 == s->mUnk_10) {
+                                WBTi_NotifyCompletionCallback(transfer, 7, entryIndex);
+                            }
+                        }
+                        return n;
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                        p = 8;
+                        break;
+                    default:
+                        WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
+                        break;
+                }
+                break;
+            case 8:
+                MI_CpuCopy8(cursor, &s->mUnk_14, 4);
+                cursor += 4;
+                n += 4;
+                switch (s->mUnk_01) {
+                    case 4:
+                    case 6:
+                        s->mUnk_00 = 2;
+                        return n;
+                    case 5:
+                    case 7:
+                        s->mUnk_20 = cursor;
+                        if (transfer->mUnk_00.mUnk_00 == 4 || transfer->mUnk_00.mUnk_00 == 6) {
+                            if (s->mUnk_10 == transfer->mUnk_00.mUnk_14.a.mUnk_14) {
+                                if (transfer->mUnk_00.mUnk_08 & (u16) (1 << entryIndex)) {
+                                    if (IsChunkReceived(q, s->mUnk_14) == 0) {
+                                        if (StoreReceivedChunk(q, s->mUnk_14, s->mUnk_20) == 1) {
+                                            MarkChunkReceived(q, s->mUnk_14);
+                                        } else {
+                                            WBTi_NotifySystemCallback(transfer, 15, entryIndex, 6);
+                                        }
+                                    }
                                 }
                             }
                         }
-                    }
+                        return n;
+                    default:
+                        WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
+                        break;
                 }
-                return n;
-            default:
-                WBTi_NotifySystemCallback(transfer, 15, entryIndex, 3);
                 break;
-            }
-            break;
-        default:
-            WBTi_NotifySystemCallback(transfer, 15, entryIndex, 4);
-            break;
+            default:
+                WBTi_NotifySystemCallback(transfer, 15, entryIndex, 4);
+                break;
         }
     }
     WBTi_NotifySystemCallback(transfer, 15, entryIndex, 5);
@@ -244,8 +244,8 @@ s32 ReplyToNoMissingChunk(Unk0206dc00F *a, s32 b, u8 *c, s32 d) {
     r = 0;
     if (s->mUnk_00 == 2) {
         if (s->mUnk_01 == 8) {
-        r = WriteNoMissingChunkReplyPacket(c, m, s->mUnk_02, s->mUnk_10);
-        s->mUnk_00 = 1;
+            r = WriteNoMissingChunkReplyPacket(c, m, s->mUnk_02, s->mUnk_10);
+            s->mUnk_00 = 1;
         }
     }
     return r;
@@ -261,8 +261,8 @@ s32 ReplyToBytesPacket(Unk0206dc00F *a, s32 b, u8 *c, s32 d) {
     r = 0;
     if (s->mUnk_00 == 2) {
         if (s->mUnk_01 == 10) {
-        r = WriteBytesReplyPacket(c, m, s->mUnk_02);
-        s->mUnk_00 = 1;
+            r = WriteBytesReplyPacket(c, m, s->mUnk_02);
+            s->mUnk_00 = 1;
         }
     }
     return r;
@@ -302,7 +302,7 @@ s32 ReplyToBlockDataRequest(Unk0206dc00F *a, s32 b, u8 *c, s32 d) {
                         WBTi_NotifySystemCallback(a, 13, b, 0);
                         if (e->mUnk_14.a.mUnk_1c != 0) {
                             r = WriteBlockDataPacket(c, m, s->mUnk_02, e->mUnk_14.a.mUnk_14, e->mUnk_14.a.mUnk_18,
-                                             e->mUnk_14.a.mUnk_1c, e->mUnk_14.a.mUnk_20);
+                                                     e->mUnk_14.a.mUnk_1c, e->mUnk_14.a.mUnk_20);
                         }
                     }
                 }
@@ -377,7 +377,7 @@ s32 WBTi_CheckRequest(Unk0206dc00F *transfer, u8 *buffer, s32 bufferSize) {
 
         case 6:
             for (i = r; i < 16; i++) {
-                q = &transfer->mUnk_1d4[i].mUnk_24;
+                q = &transfer->mUnk_1d4[i].mUnk_24.mUnk_00;
                 if (transfer->mUnk_00.mUnk_08 & (u16) (1 << i)) {
                     t = WBTi_FindBitmapIndex(q);
                     d = transfer->mUnk_00.mUnk_08;
@@ -410,7 +410,7 @@ s32 WBTi_CheckRequest(Unk0206dc00F *transfer, u8 *buffer, s32 bufferSize) {
     return r;
 }
 
-s32 WBTi_SwitchNextCommand(Unk0206dc00B *transfer, void *buffer, s32 unused) {
+s32 WBTi_SwitchNextCommand(Unk0206dc00F *transfer, void *buffer, s32 unused) {
     s32 r;
     s32 i;
     u32 t;
@@ -418,8 +418,8 @@ s32 WBTi_SwitchNextCommand(Unk0206dc00B *transfer, void *buffer, s32 unused) {
     s32 *q;
 
     r = 0;
-    q = &transfer->mUnk_9c;
-    if (transfer->mUnk_00 != 0) {
+    q = &transfer->mUnk_9c.mUnk_00;
+    if (transfer->mUnk_00.mUnk_00 != 0) {
         return r;
     }
     if (*q == 0) {
@@ -428,49 +428,53 @@ s32 WBTi_SwitchNextCommand(Unk0206dc00B *transfer, void *buffer, s32 unused) {
     AdvanceRequestId();
     t = GetRequestId();
     switch (*q) {
-    case 2:
-        MIi_CpuCopy32(q, transfer, 0x9c);
-        transfer->mUnk_0c = t;
-        r = WBT_GetOwnPacketLength();
-        r = WriteBlockCountRequestPacket(buffer, transfer->mUnk_08, transfer->mUnk_0c, r, WBT_GetPeerPacketLength());
-        break;
-    case 6:
-        MIi_CpuCopy32(q, transfer, 0x9c);
-        transfer->mUnk_0c = t;
-        p = transfer->mUnk_1f8;
-        for (i = 0; i < 16; i++, p++) {
-            if ((transfer->mUnk_08 >> i & 1) != 0) {
-                WBTi_InitBitmap(&p->mUnk_00, transfer->mUnk_18, p->mUnk_1c, transfer->mUnk_1c[i]);
+        case 2:
+            MIi_CpuCopy32(q, transfer, 0x9c);
+            transfer->mUnk_00.mUnk_0c = t;
+            r = WBT_GetOwnPacketLength();
+            r = WriteBlockCountRequestPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c, r,
+                                             WBT_GetPeerPacketLength());
+            break;
+        case 6:
+            MIi_CpuCopy32(q, transfer, 0x9c);
+            transfer->mUnk_00.mUnk_0c = t;
+            for (i = 0, p = &transfer->mUnk_1d4[0].mUnk_24; i < 16; i++, p = &transfer->mUnk_1d4[i].mUnk_24) {
+                if ((transfer->mUnk_00.mUnk_08 >> i & 1) != 0) {
+                    WBTi_InitBitmap(&p->mUnk_00, transfer->mUnk_00.mUnk_14.a.mUnk_18, p->mUnk_1c,
+                                    transfer->mUnk_00.mUnk_14.d.mUnk_1c[i]);
+                }
             }
-        }
-        if (*q == 4) {
-            r = WriteBlockDataRequestPacket(buffer, transfer->mUnk_08, transfer->mUnk_0c, transfer->mUnk_14, 0);
-        } else {
-            r = WriteBlockNodeRequestPacket(buffer, transfer->mUnk_08, transfer->mUnk_0c, transfer->mUnk_14, 0);
-        }
-        break;
-    case 4:
-        MIi_CpuCopy32(q, transfer, 0x9c);
-        transfer->mUnk_0c = t;
-        p = transfer->mUnk_1f8;
-        for (i = 0; i < 16; i++, p++) {
-            if ((transfer->mUnk_08 >> i & 1) != 0) {
-                WBTi_InitBitmap(&p->mUnk_00, transfer->mUnk_18, transfer->mUnk_5c[i],
-                                transfer->mUnk_1c[i]);
+            if (*q == 4) {
+                r = WriteBlockDataRequestPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c,
+                                                transfer->mUnk_00.mUnk_14.a.mUnk_14, 0);
+            } else {
+                r = WriteBlockNodeRequestPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c,
+                                                transfer->mUnk_00.mUnk_14.a.mUnk_14, 0);
             }
-        }
-        if (*q == 4) {
-            r = WriteBlockDataRequestPacket(buffer, transfer->mUnk_08, transfer->mUnk_0c, transfer->mUnk_14, 0);
-        } else {
-            r = WriteBlockNodeRequestPacket(buffer, transfer->mUnk_08, transfer->mUnk_0c, transfer->mUnk_14, 0);
-        }
-        break;
-    case 10:
-        MIi_CpuCopy32(q, transfer, 0x9c);
-        transfer->mUnk_0c = t;
-        r = WriteBytesPacket(buffer, transfer->mUnk_08, transfer->mUnk_0c, &transfer->mUnk_14,
-                             transfer->mUnk_1c_b.mUnk_1d);
-        break;
+            break;
+        case 4:
+            MIi_CpuCopy32(q, transfer, 0x9c);
+            transfer->mUnk_00.mUnk_0c = t;
+            for (i = 0, p = &transfer->mUnk_1d4[0].mUnk_24; i < 16; i++, p = &transfer->mUnk_1d4[i].mUnk_24) {
+                if ((transfer->mUnk_00.mUnk_08 >> i & 1) != 0) {
+                    WBTi_InitBitmap(&p->mUnk_00, transfer->mUnk_00.mUnk_14.a.mUnk_18,
+                                    transfer->mUnk_00.mUnk_14.d.mUnk_5c[i], transfer->mUnk_00.mUnk_14.d.mUnk_1c[i]);
+                }
+            }
+            if (*q == 4) {
+                r = WriteBlockDataRequestPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c,
+                                                transfer->mUnk_00.mUnk_14.a.mUnk_14, 0);
+            } else {
+                r = WriteBlockNodeRequestPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c,
+                                                transfer->mUnk_00.mUnk_14.a.mUnk_14, 0);
+            }
+            break;
+        case 10:
+            MIi_CpuCopy32(q, transfer, 0x9c);
+            transfer->mUnk_00.mUnk_0c = t;
+            r = WriteBytesPacket(buffer, transfer->mUnk_00.mUnk_08, transfer->mUnk_00.mUnk_0c,
+                                 transfer->mUnk_00.mUnk_14.c.mUnk_14, transfer->mUnk_00.mUnk_14.c.mUnk_1d);
+            break;
     }
     *q = 0;
     return r;

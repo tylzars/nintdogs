@@ -7,7 +7,6 @@
 #include "main/code_020ec1ec.h"
 
 struct NumberDisplay;
-struct Unk020ff1b4Y;
 struct CellSlide;
 struct DsPointText;
 struct DsPointScreen;

@@ -26,7 +26,7 @@ void FillTexMtxAfterResetIdentity(MtxFx44 *a0) {
 }
 
 void NNSi_G3dSendTexSRTXsi(NNSG3dMatAnmResult *a0) {
-    struct Unk0207be8cY b0;
+    struct Unk0207aa7cY b0;
 
     if (a0->mFlag & 8) {
         b0.mUnk_00 = 0x101610;

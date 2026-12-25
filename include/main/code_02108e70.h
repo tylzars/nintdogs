@@ -8,7 +8,6 @@
 #include "code_0209b160.h"
 
 struct NumberDisplay;
-struct Unk020ff1b4Y;
 struct CellSlide;
 struct AgPointScreen;
 struct ScriptNextScreen;

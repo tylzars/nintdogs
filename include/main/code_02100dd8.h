@@ -54,7 +54,6 @@ void UpdateDogSelectScene(struct DogSelectScene *scene);
 #include "main/code_02108470.h"
 
 struct Console;
-struct Unk020ff1b4Y;
 struct CellState;
 struct CircleWipe;
 struct SceneHandlers;

@@ -6,7 +6,7 @@ typedef struct NNSiFndArchiveHeader {
     /* 00 */ u32 mSignature;
     /* 04 */ u16 mByteOrder;
     /* 06 */ u16 mVersion;
-    /* 08 */ u8 mFileSize[4];
+    /* 08 */ u32 mFileSize;
     /* 0c */ u16 mHeaderSize;
     /* 0e */ u16 mDataBlocks;
 } NNSiFndArchiveHeader;

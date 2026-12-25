@@ -282,7 +282,7 @@ void StartRelayPictTimer(void) {
     gRelayP2pWork->mPictTimer = 0x3c;
 }
 
-void ReceiveRelayBlockMessage(struct Unkov007_0215c54c *message) {
+void ReceiveRelayBlockMessage(Unk0206dc00E *message) {
     s32 aid;
     s32 event;
     s32 userData;
@@ -296,7 +296,7 @@ void ReceiveRelayBlockMessage(struct Unkov007_0215c54c *message) {
     event = message->mUnk_04;
     switch (event) {
         case 0xa:
-            userData = message->mUnk_14b;
+            userData = message->mUnk_14.c.mUnk_14[0];
             switch (userData) {
                 case 1:
                     gRelayP2pWork->mUnk_124 = 1;
@@ -307,7 +307,7 @@ void ReceiveRelayBlockMessage(struct Unkov007_0215c54c *message) {
             }
             return;
         case 8:
-            if (message->mUnk_14 < 0x3e8) {
+            if (message->mUnk_14.a.mUnk_14 < 0x3e8) {
                 return;
             }
             gRelayP2pWork->mBtState = BT_STATE_READY;

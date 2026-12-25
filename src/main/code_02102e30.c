@@ -65,7 +65,7 @@ s32 GetCellLayoutY(s32 layer, s32 cell) {
 
 s32 GetCellWidth(s32 layer, s32 cell) {
     struct CellLayer *record;
-    struct ImageSize *size;
+    struct LayoutImageSize *size;
 
     record = &gConsole->mLayers[layer];
     size = GetLayoutEntry(record->mImages, record->mCellLayout->mCells[cell].mImage);
@@ -74,7 +74,7 @@ s32 GetCellWidth(s32 layer, s32 cell) {
 
 s32 GetCellHeight(s32 layer, s32 cell) {
     struct CellLayer *record;
-    struct ImageSize *size;
+    struct LayoutImageSize *size;
 
     record = &gConsole->mLayers[layer];
     size = GetLayoutEntry(record->mImages, record->mCellLayout->mCells[cell].mImage);

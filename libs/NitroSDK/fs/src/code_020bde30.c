@@ -49,7 +49,7 @@ void ReceiveWirelessMeasureReply(WirelessMessage *result) {
         SetWirelessError_inline(result->mResultCode, result->mCommand);
         return;
     }
-    load = result->mUnk_0a;
+    load = result->mBusyRatio;
     channel = result->mReplyState;
     if (gWirelessLink->mBestChannelLoad > load) {
         gWirelessLink->mBestChannelLoad = load;

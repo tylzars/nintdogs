@@ -10,6 +10,7 @@
 #include "code_020142a4.h"
 #include "main/code_020208f4.h"
 #include "code_02085d14.h"
+#include "code_0207e154.h"
 #include "code_02099660.h"
 #include "code_02099c68.h"
 #include "code_0209be34.h"
@@ -159,7 +160,7 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     s32 image;
     u8 *objData;
     struct ObjRecord *record;
-    struct ImageObjRange *imageRange;
+    struct LayoutImageSize *imageRange;
     struct LayoutCell *destination;
 
     screenWork = &gConsole->mLayers[screen];
@@ -183,11 +184,11 @@ struct ObjRecord *QueueCellImageUpload(s32 screen, s32 cell, s32 cellPalette, NN
     freeSlot->mPalette = palette->mRawData + (paletteIndex << 5);
     gLastLayoutCell = source;
     imageRange = GetLayoutEntry(nceData, source->mImage);
-    objCount = imageRange->mUnk_00[2];
+    objCount = imageRange->mUnk_04;
     objs = (struct ImageObj *) ((u8 *) nceData + nceData->mUnk_0c);
     unitCount = 0;
     for (index = 0; index < objCount; index++) {
-        unitCount += objs[imageRange->mUnk_00[1] + index].mUnitCount;
+        unitCount += objs[imageRange->mUnk_02 + index].mUnitCount;
     }
     freeSlot->mCharSize = unitCount << 7;
     freeSlot->mPaletteIndex = cellPalette;
@@ -369,7 +370,7 @@ void *LoadConsoleArchive(s32 archiveId) {
         if (!mountName) {
             slot->mMountName = gConsoleMountNames[slotIndex];
             archive = LoadArchiveToHeap(gConsoleArchives->mHeap, slot->mMountName, path);
-            slot->mUnk_04 = ((struct Unk020ff1b4Y *) archive)->mUnk_50->mUnk_08;
+            slot->mUnk_04 = ((struct Unk0207e154Z *) archive)->mUnk_50->mFileSize;
             slot->mId = archiveId;
             slot->mArchive = archive;
             return archive;

@@ -44,7 +44,11 @@ struct Unk020068b4Z {
 
 struct OamEntry {
     union {
-        /* 0 */ s32 mUnk_00B;
+        /* 0 */ u32 mUnk_00B;
+        struct {
+            /* 0 */ u16 mUnk_00;
+            /* 2 */ u16 mUnk_02;
+        };
         struct {
             /* 0 */ u32 mY : 8;
             /* 1 */ u32 mUnk_01 : 8;

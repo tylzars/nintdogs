@@ -12,8 +12,6 @@
 #include "code_02073090.h"
 
 struct Unk02087e90;
-struct Unk02087f84;
-
 struct Unk02087e90 {
     /* 00 */ FSFile mUnk_00;
     /* 44 */ u8 *mUnk_44;

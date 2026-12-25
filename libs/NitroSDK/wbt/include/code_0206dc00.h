@@ -14,31 +14,8 @@ typedef struct Unk0206dc00C {
 
 typedef struct Unk0206dc00 {
     /* 00 */ Unk0206dc00C mUnk_00;
-    /* 1c */ u32 mUnk_1c[19];
+    /* 1c */ u32 mUnk_1c[10];
 } Unk0206dc00;
-
-typedef struct Unk0206dc00B {
-    /* 00 */ s32 mUnk_00;
-    /* 04 */ u8 mUnk_04[4];
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u8 mUnk_0a[2];
-    /* 0c */ u8 mUnk_0c;
-    /* 0d */ u8 mUnk_0d[7];
-    /* 14 */ u32 mUnk_14;
-    /* 18 */ u32 mUnk_18;
-    /* 1c */ union {
-        u8 *mUnk_1c[16];
-        struct {
-            /* 1c */ u8 mUnk_1c_0;
-            /* 1d */ u8 mUnk_1d;
-            /* 1e */ u8 mUnk_1e[0x3e];
-        } mUnk_1c_b;
-    };
-    /* 5c */ void *mUnk_5c[16];
-    /* 9c */ s32 mUnk_9c;
-    /* a0 */ u8 mUnk_a0[0x158];
-    /* 1f8 */ Unk0206dc00 mUnk_1f8[16];
-} Unk0206dc00B;
 
 typedef struct Unk0206dc00D {
     /* 00 */ u8 mUnk_00;
@@ -56,8 +33,7 @@ typedef struct Unk0206dc00D {
     /* 14 */ u32 mUnk_14;
     /* 18 */ u8 mUnk_18[8];
     /* 20 */ void *mUnk_20;
-    /* 24 */ Unk0206dc00C mUnk_24;
-    /* 40 */ u8 mUnk_40[40];
+    /* 24 */ Unk0206dc00 mUnk_24;
 } Unk0206dc00D;
 
 typedef struct Unk0206dc00E {
@@ -91,8 +67,8 @@ typedef struct Unk0206dc00E {
         struct {
             u32 mUnk_14;
             u32 mUnk_18;
-            u8 mUnk_1c[64];
-            u8 mUnk_5c[64];
+            u8 *mUnk_1c[16];
+            void *mUnk_5c[16];
         } d;
     } mUnk_14;
 } Unk0206dc00E;
@@ -114,7 +90,7 @@ typedef struct WBTBlockInfoList {
     /* 32 */ u16 mUnk_32;
 } WBTBlockInfoList;
 
-s32 WBTi_SwitchNextCommand(Unk0206dc00B *transfer, void *buffer, s32 unused);
+s32 WBTi_SwitchNextCommand(Unk0206dc00F *transfer, void *buffer, s32 unused);
 s32 WBTi_CheckRequest(Unk0206dc00F *transfer, u8 *buffer, s32 bufferSize);
 s32 ReplyToBlockNodeRequestAlways(Unk0206dc00F *a, s32 b, u8 *c, s32 d);
 s32 ReplyToBlockNodeRequest(Unk0206dc00F *a, s32 b, u8 *c, s32 d);

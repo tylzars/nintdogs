@@ -89,7 +89,7 @@ void ReceiveP2pMeasureReply(WirelessMessage *reply) {
         SetP2pError(error, errorApi);
         return;
     }
-    busyRatio = reply->mUnk_0a;
+    busyRatio = reply->mBusyRatio;
     work = gP2pWork;
     channel = reply->mReplyState;
     if (work->mMinBusyRatio > busyRatio) {

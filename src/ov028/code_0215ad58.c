@@ -172,7 +172,7 @@ void ReceiveJoyTestMeasureReply(WirelessMessage *reply) {
         SetJoyTestError(reply->mResultCode, reply->mCommand);
         return;
     }
-    ratio = reply->mUnk_0a;
+    ratio = reply->mBusyRatio;
     channel = reply->mReplyState;
     if (gJoyTestWireless->mBestBusyRatio > ratio) {
         gJoyTestWireless->mBestBusyRatio = ratio;

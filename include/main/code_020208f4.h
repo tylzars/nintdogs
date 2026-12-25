@@ -1691,36 +1691,12 @@ s32 GetDogStat5HighLimit(struct DogObject *dog);
 #include "code_020584d0.h"
 #include "code_02058408.h"
 
-struct Unk02072054;
-struct Unk0207e0d0;
-struct Unk02087f84;
 struct Unk020c7c48;
 struct Unk020c7c48W;
 struct DogAnmBuffer;
 struct ObjectNode;
 struct Unk02140fe8;
 struct Unk0214cf5cB;
-
-struct Unk02072054 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-};
-
-struct Unk02087f84 {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ struct Unk0207e0d0 *mUnk_08;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 mUnk_10;
-    /* 14 */ u8 pad_14[0xc];
-    /* 20 */ s32 mUnk_20;
-    /* 24 */ s32 mUnk_24;
-    /* 28 */ s32 mUnk_28;
-    /* 2c */ s32 mUnk_2c;
-    /* 30 */ s32 mUnk_30;
-    /* 34 */ s32 mUnk_34;
-    /* 38 */ u8 pad_38[0xc];
-    /* 44 */ struct Unk02072054 mUnk_44;
-};
 
 struct Unk020c7c48 {
     /* 0 */ u16 mUnk_00;

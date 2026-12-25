@@ -53,8 +53,6 @@ extern u16 gMainMenuButtonCells3[];
 void PressMainMenuButtons(struct MenuScene *scene);
 void InitMainMenuScene(struct MenuScene *scene);
 
-struct Unk020ff1b4Y;
-
 struct ItemScrollTable {
     /* 0 */ s32 mUnk_00;
     /* 4 */ u16 mScrollByKind[2];

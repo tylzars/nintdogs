@@ -6,19 +6,11 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
-struct LayoutImageSize;
 struct SoundEmitter;
 struct ItemObject;
 struct MBoxWork;
 struct AnimFrameState;
 struct RecordArmTip;
-
-struct LayoutImageSize {
-    /* 0 */ u8 mWidth;
-    /* 1 */ u8 mHeight;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
 
 struct MBoxWork {
     /* 00 */ s32 mHandleAngle;

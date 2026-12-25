@@ -59,9 +59,7 @@ void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, u32 option);
 #include "code_02073dc4.h"
 
 struct Unk0213cc90 {
-    /* 00 */ void (*mUnk_00[6])(NNSG3dRS *, u32);
-    /* 18 */ void (*mUnk_18)(NNSG3dRS *, u32);
-    /* 1c */ void (*mUnk_1c[25])(NNSG3dRS *, u32);
+    /* 00 */ void (*mUnk_00[32])(NNSG3dRS *, u32);
 };
 
 extern const u32 data_02129104[];

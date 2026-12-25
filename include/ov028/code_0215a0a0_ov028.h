@@ -30,7 +30,6 @@
 struct View3d;
 struct Unk020e565c;
 struct WirelessLinkEvent;
-struct Unkov007_0215c54c;
 struct JoyTestBlockInfo;
 struct Unkov028_0215bfac;
 
@@ -105,7 +104,7 @@ void NopJoyTestUpload(void);
 void UpdateJoyTestScreen(void);
 void InitJoyTest(void);
 void NopJoyTest(s32 a0);
-void ReceiveJoyTestBlockReply(struct Unkov007_0215c54c *message);
+void ReceiveJoyTestBlockReply(Unk0206dc00E *message);
 void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event);
 void ReceiveJoyTestPacket(s32 aid, u8 *data, s32 size);
 BOOL IsJoyTestExchangeDone(void);

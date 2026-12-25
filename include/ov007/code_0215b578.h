@@ -82,27 +82,13 @@ void UpdateP2p(void);
 void InitP2p(s32 *heap, ParentParameter *parentParam);
 s32 PrintRelayP2pStatus(u8 line);
 
-struct Unkov007_0215c54c;
-
-struct Unkov007_0215c54c {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
-    /* 0c */ u8 pad_0c[0x8];
-    union {
-        /* 14 */ u32 mUnk_14;
-        /* 14 */ u8 mUnk_14b;
-    };
-};
-
 extern u8 gRelayBlockUserId[32];
 extern s64 gRelayBlockRequestTick;
 extern s32 gRelayAidReceiving[];
 
 u8 PrintRelayChildData(u8 line);
 u8 PrintRelayParentData(u8 line);
-void ReceiveRelayBlockMessage(struct Unkov007_0215c54c *message);
+void ReceiveRelayBlockMessage(Unk0206dc00E *message);
 void StartRelayPictTimer(void);
 BOOL ShouldAcceptRelayParent(void);
 void ReceiveRelayEvent(struct WirelessLinkEvent *event);

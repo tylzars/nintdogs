@@ -1202,6 +1202,7 @@ struct Unk02159e7cB {
 extern struct Unk02159e7cB *gFieldSetup;
 struct ParticleList;
 struct Unk02111fc4;
+struct ParticleFileHeader;
 struct Unk021444acB;
 struct Unk0215a070;
 struct ParticleInstance;
@@ -1259,9 +1260,9 @@ struct Unk021444acB {
 
 struct Unk02111fc4 {
     /* 00 */ struct Unk0215a070 *mUnk_00;
-    /* 04 */ struct Unk02081174 *mUnk_04;
+    /* 04 */ void *mUnk_04;
     /* 08 */ NNSFndHeapHandle mUnk_08;
-    /* 0c */ struct Unk02081174 *mUnk_0c;
+    /* 0c */ struct ParticleFileHeader *mUnk_0c;
 };
 
 struct Unk0215a070 {

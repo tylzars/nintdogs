@@ -58,9 +58,7 @@ struct Unk0213cc90 data_0213cc90 = {
         NNSi_G3dFuncSbc_MTX,
         NNSi_G3dFuncSbc_MAT,
         NNSi_G3dFuncSbc_SHP,
-    },
-    NNSi_G3dFuncSbc_NODEDESC,
-    {
+        NNSi_G3dFuncSbc_NODEDESC,
         NNSi_G3dFuncSbc_BB,
         NNSi_G3dFuncSbc_BBY,
         NNSi_G3dFuncSbc_NODEMIX,

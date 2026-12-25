@@ -9,7 +9,6 @@ struct Unk02085ce8;
 struct ShopDetailScene;
 struct ShopScene;
 struct CellLayout;
-struct Unk020ff1b4Y;
 
 void InitShopDetailQuantity(struct ShopDetailScene *scene, Unk02085d14 *nceData, struct CellLayout *cellLayout,
                             struct Unk02085ce8 *labelLayout);

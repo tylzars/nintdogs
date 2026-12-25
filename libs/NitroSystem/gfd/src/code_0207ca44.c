@@ -5,7 +5,7 @@
 #include "texture_vram_key_and_range_save.h"
 
 void NNS_GfdInitFrmPlttVramManager(s32 szByte, s32 useAsDefault) {
-    s_managerState_.mUnk_08 = szByte;
+    s_managerState_.mSzTotal = szByte;
     NNS_GfdResetFrmPlttVramState();
     if (useAsDefault == 0) {
         return;

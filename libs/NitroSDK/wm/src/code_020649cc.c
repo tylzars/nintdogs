@@ -46,9 +46,9 @@ s32 StartMPEx(WirelessMessageCallback callback, void *recvBuffer, s32 recvSize, 
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(&work->mStatusArea->mUnk_184w, 2);
+    DC_InvalidateRange(&work->mStatusArea->mOwnMemberIndex, 2);
     DC_InvalidateRange(&work->mStatusArea->mUnk_c2, 2);
-    if (work->mStatusArea->mUnk_184w != 0) {
+    if (work->mStatusArea->mOwnMemberIndex != 0) {
         if (work->mStatusArea->mUnk_c2 != 1) {
             return 3;
         }
@@ -95,11 +95,11 @@ s32 SetMPDataToPortEx(WirelessMessageCallback callback, void *b, void *data, u16
     }
     DC_InvalidateRange(&status->mMpSendSize, 2);
     v6 = status->mMpSendSize;
-    DC_InvalidateRange(&status->mUnk_184w, 2);
-    v7 = status->mUnk_184w == 0;
+    DC_InvalidateRange(&status->mOwnMemberIndex, 2);
+    v7 = status->mOwnMemberIndex == 0;
     if (v7 == 1) {
-        DC_InvalidateRange(&status->mUnk_17e, 2);
-        v5 = status->mUnk_17e;
+        DC_InvalidateRange(&status->mConnectedChildren, 2);
+        v5 = status->mConnectedChildren;
         DC_InvalidateRange(&status->mMpReadyBitmap, 2);
     }
     if (data == 0) {

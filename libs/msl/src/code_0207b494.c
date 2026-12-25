@@ -2,6 +2,7 @@
 #include "code_02075030.h"
 #include "code_0206b374.h"
 #include "code_0207782c.h"
+#include "code_0207aa7c.h"
 #include "code_0207b9c4.h"
 #include "code_0207bbac.h"
 #include "code_0207bbf4.h"
@@ -29,7 +30,7 @@ void FillTexMtxNoResetIdentity(MtxFx44 *a0) {
 }
 
 void NNSi_G3dSendTexSRT3dsMax(NNSG3dMatAnmResult *a0) {
-    struct Unk0207b804Y b0;
+    struct Unk0207aa7cY b0;
 
     if (a0->mFlag & 8) {
         b0.mUnk_00 = 0x101610;
@@ -71,7 +72,7 @@ void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *a0) {
     s32 v6;
     s32 v7;
     s32 v8;
-    struct Unk0207b6ccY b0;
+    Vec3 b0;
 
     v1 = 0;
     v2 = a0->mFlag & 0x18;
@@ -84,13 +85,13 @@ void NNSi_G3dSendJointSRTSi3d(NNSG3dJntAnmResult *a0) {
         } else {
             v3 = a0->mTrans.x;
             v4 = a0->mScaleEx0.x;
-            b0.mUnk_00 = (s32) ((s64) v3 * v4 >> 12);
+            b0.x = (s32) ((s64) v3 * v4 >> 12);
             v5 = a0->mTrans.y;
             v6 = a0->mScaleEx0.y;
-            b0.mUnk_04 = (s32) ((s64) v5 * v6 >> 12);
+            b0.y = (s32) ((s64) v5 * v6 >> 12);
             v7 = a0->mTrans.z;
             v8 = a0->mScaleEx0.z;
-            b0.mUnk_08 = (s32) ((s64) v7 * v8 >> 12);
+            b0.z = (s32) ((s64) v7 * v8 >> 12);
             NNS_G3dGeBufferOP_N(0x1c, &b0, 3);
         }
     }

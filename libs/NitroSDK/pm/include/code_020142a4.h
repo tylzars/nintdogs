@@ -174,9 +174,7 @@ struct Unk02085ce8B;
 struct Console;
 struct Unk020cb9f8;
 struct SceneHandlers;
-struct Unk020ff1b4Y;
 struct IconSlot;
-struct Unk020ff1b4Z;
 struct CellLayer;
 struct Unk0210309cY;
 struct Unk0210309cZ;
@@ -201,16 +199,6 @@ struct Unk02085ce8 {
     /* 0 */ u8 pad_00[0x6];
     /* 6 */ u16 mUnk_06;
     /* 8 */ struct Unk02085ce8B mUnk_08;
-};
-
-struct Unk020ff1b4Y {
-    /* 00 */ s32 pad_00[20];
-    /* 50 */ struct Unk020ff1b4Z *mUnk_50;
-};
-
-struct Unk020ff1b4Z {
-    /* 0 */ s32 pad_00[2];
-    /* 8 */ s32 mUnk_08;
 };
 
 struct Unk0210309cZ {

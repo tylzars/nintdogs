@@ -15,11 +15,12 @@
         }                                                                                                              \
     } while (0)
 
-typedef struct Unk02085d14Entry {
-    /* 0 */ u16 mUnk_00;
+struct LayoutImageSize {
+    /* 0 */ u8 mWidth;
+    /* 1 */ u8 mHeight;
     /* 2 */ u16 mUnk_02;
     /* 4 */ u16 mUnk_04;
-} Unk02085d14Entry;
+};
 
 typedef struct Unk02085d14 {
     /* 00 */ u8 mUnk_00[4];

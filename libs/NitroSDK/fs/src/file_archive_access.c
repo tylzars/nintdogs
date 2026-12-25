@@ -493,7 +493,7 @@ BOOL FinishWirelessConnect(WirelessMessage *result) {
             gWirelessBusy = 0;
             gWirelessState = WIRELESS_STATE_CHILD;
         } else if (stateCode == WIRELESS_EVENT_CONNECTED) {
-            gWirelessAid = result->mUnk_0a;
+            gWirelessAid = result->mOwnAid;
         }
         return TRUE;
     }

@@ -192,8 +192,8 @@ struct Unk02006cb4 *CreateOamBuffer(NNSFndHeapHandle heap, s32 maxEntries) {
 
 void AddOamBufferEntry(struct Unk02006cb4 *buffer, struct OamEntry *source) {
     u32 used;
-    struct Unk02073accY *entries;
-    struct Unk02073accY *entry;
+    struct OamEntry *entries;
+    struct OamEntry *entry;
 
     used = buffer->mUnk_02;
     if (used >= buffer->mUnk_00) {
@@ -202,7 +202,7 @@ void AddOamBufferEntry(struct Unk02006cb4 *buffer, struct OamEntry *source) {
     entries = buffer->mUnk_04;
     entry = &entries[used];
     entry->mUnk_00B = source->mUnk_00B;
-    entry->mUnk_04 = source->mCharAttr;
+    entry->mCharAttr = source->mCharAttr;
     buffer->mUnk_02++;
 }
 

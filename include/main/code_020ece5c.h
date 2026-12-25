@@ -9,7 +9,6 @@ struct Unk02006cb4;
 struct Unk02073888B;
 struct Unk020cb9f8;
 struct SlidingCell;
-struct Unk020ff1b4Y;
 struct Console;
 struct SceneHandlers;
 

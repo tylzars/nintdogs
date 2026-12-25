@@ -15,7 +15,6 @@
 struct RectTable;
 struct KeyboardScene;
 struct ItemGroupScene;
-struct Unk020ff1b4Y;
 struct Console;
 struct SceneHandlers;
 

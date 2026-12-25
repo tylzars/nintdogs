@@ -3,7 +3,6 @@
 #include "types.h"
 #include "keyed_message_digest.h"
 
-struct Unk0207e670W;
 struct Unk0207e670X;
 
 struct Unk0207e670X {
@@ -11,10 +10,6 @@ struct Unk0207e670X {
     /* 4 */ s32 mUnk_04;
     /* 8 */ s32 mUnk_08;
     /* c */ s32 mUnk_0c;
-};
-
-struct Unk0207e670W {
-    /* 0 */ struct Unk0207e670X mUnk_00;
 };
 
 extern s32 data_02153e00;

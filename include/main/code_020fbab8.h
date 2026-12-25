@@ -12,10 +12,8 @@ struct Unk020fbca0;
 struct Unk020fbcb0;
 struct LayoutCell;
 struct CellLayout;
-struct ImageSize;
 struct Clock3d;
 struct KeyboardScene;
-struct Unk020ff1b4Y;
 struct ClockStyle;
 struct Unkov001_0215c540;
 struct PanelHandlers;
@@ -35,11 +33,6 @@ struct CellLayout {
     /* 0 */ u8 pad_00[0x6];
     /* 6 */ u16 mCount;
     /* 8 */ struct LayoutCell mCells[1];
-};
-
-struct ImageSize {
-    /* 0 */ u8 mWidth;
-    /* 1 */ u8 mHeight;
 };
 
 struct ClockStyle {

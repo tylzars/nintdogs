@@ -11,7 +11,7 @@
 
 NNSSndSeqData *func_02072aa0(u32 a0, NNSSndHeap *a1, BOOL a2) {
     NNSSndSeqData *v1;
-    struct Unk0215087c *v2;
+    NNSSndArc *v2;
 
     v1 = ArcGetFileAddress(a0);
     if (!v1) {
@@ -26,7 +26,7 @@ NNSSndSeqData *func_02072aa0(u32 a0, NNSSndHeap *a1, BOOL a2) {
 
 NNSSndSeqArc *func_02072a24(u32 a0, NNSSndHeap *a1, BOOL a2) {
     NNSSndSeqArc *v1;
-    struct Unk0215087c *v2;
+    NNSSndArc *v2;
 
     v1 = ArcGetFileAddress(a0);
     if (!v1) {
@@ -41,7 +41,7 @@ NNSSndSeqArc *func_02072a24(u32 a0, NNSSndHeap *a1, BOOL a2) {
 
 SNDBankData *func_020729a8(u32 a0, NNSSndHeap *a1, BOOL a2) {
     SNDBankData *v1;
-    struct Unk0215087c *v2;
+    NNSSndArc *v2;
 
     v1 = ArcGetFileAddress(a0);
     if (!v1) {
@@ -56,7 +56,7 @@ SNDBankData *func_020729a8(u32 a0, NNSSndHeap *a1, BOOL a2) {
 
 SNDWaveArc *func_0207292c(u32 a0, NNSSndHeap *a1, BOOL a2) {
     SNDWaveArc *v1;
-    struct Unk0215087c *v2;
+    NNSSndArc *v2;
 
     v1 = ArcGetFileAddress(a0);
     if (!v1) {

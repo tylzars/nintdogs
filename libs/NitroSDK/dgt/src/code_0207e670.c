@@ -147,7 +147,7 @@ void HashMessageBlock(DGTHash2Context *a0) {
     s32 v33;
     s32 v34;
     s32 v35;
-    struct Unk0207e670W b8 = {{0x5a827999, 0x6ed9eba1, -1894007588, -899497514}};
+    struct Unk0207e670X b8 = {0x5a827999, 0x6ed9eba1, -1894007588, -899497514};
     s32 b24[81];
 
     v2 = (s32 *) a0->mMessageBlock;
@@ -175,14 +175,14 @@ void HashMessageBlock(DGTHash2Context *a0) {
     for (v18 = 0; v18 < 0x14; v18++) {
         v20 = b24[v18];
         v21 = v20 + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v14 & v15) | (~v14 & v16))));
-        v35 = b8.mUnk_00.mUnk_00 + v21;
+        v35 = b8.mUnk_00 + v21;
         v17 = v16;
         v16 = v15;
         v15 = (v14 << 0x1e) | (v14 >> 2);
         v14 = v13;
         v13 = v35;
     }
-    v22 = b8.mUnk_00.mUnk_04;
+    v22 = b8.mUnk_04;
     for (v23 = 0x14; v23 < 0x28; v23++) {
         v25 = b24[v23] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));
         v35 = v22 + v25;
@@ -192,7 +192,7 @@ void HashMessageBlock(DGTHash2Context *a0) {
         v14 = v13;
         v13 = v35;
     }
-    v26 = b8.mUnk_00.mUnk_08;
+    v26 = b8.mUnk_08;
     for (v27 = 0x28; v27 < 0x3c; v27++) {
         v29 = b24[v27] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + ((v15 & v16) | (v14 & (v15 | v16)))));
         v35 = v26 + v29;
@@ -202,7 +202,7 @@ void HashMessageBlock(DGTHash2Context *a0) {
         v14 = v13;
         v13 = v35;
     }
-    v30 = b8.mUnk_00.mUnk_0c;
+    v30 = b8.mUnk_0c;
     for (v31 = 0x3c; v31 < 0x50; v31++) {
         v33 = b24[v31] + (v17 + (((v13 << 5) | (v13 >> 0x1b)) + (v16 ^ (v14 ^ v15))));
         v34 = v30 + v33;

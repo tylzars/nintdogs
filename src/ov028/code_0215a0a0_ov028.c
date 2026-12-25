@@ -180,7 +180,7 @@ void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event) {
     }
 }
 
-void ReceiveJoyTestBlockReply(struct Unkov007_0215c54c *message) {
+void ReceiveJoyTestBlockReply(Unk0206dc00E *message) {
     s32 aid;
     s32 command;
     struct JoyTestTransfer *transfer;
@@ -191,7 +191,7 @@ void ReceiveJoyTestBlockReply(struct Unkov007_0215c54c *message) {
     command = message->mUnk_04;
     switch (command) {
         case 8:
-            if (message->mUnk_14 < 0x3e8) {
+            if (message->mUnk_14.a.mUnk_14 < 0x3e8) {
                 return;
             }
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;

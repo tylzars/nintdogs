@@ -108,7 +108,7 @@ struct HeapGroupSize;
 struct FrameCallbacks;
 struct Bg01Cnt;
 struct BrightnessFade;
-struct Unk02073accY;
+struct OamEntry;
 struct Unk02006cb4;
 struct Unk0207e314;
 struct Unk02085ce8;
@@ -129,7 +129,6 @@ struct CellState;
 struct Clock3d;
 struct Unk020fd6e4;
 struct Unk020fdfd4;
-struct Unk020ff1b4Y;
 struct ArchiveSlot;
 struct ItemEntry;
 struct CircleWipe;
@@ -241,7 +240,7 @@ struct BrightnessFade {
 struct Unk02006cb4 {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
-    /* 4 */ struct Unk02073accY *mUnk_04;
+    /* 4 */ struct OamEntry *mUnk_04;
 };
 
 struct Unk0207e314 {

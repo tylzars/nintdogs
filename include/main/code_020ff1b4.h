@@ -8,9 +8,7 @@
 #include "screen_data_unpack.h"
 
 struct ArchiveName;
-struct Unk020ff1b4Y;
 struct ImageObj;
-struct ImageObjRange;
 struct ObjRecord;
 struct LayoutCell;
 struct AccessoryListScene;
@@ -20,10 +18,6 @@ struct Console;
 struct ImageObj {
     /* 0 */ u8 pad_00[0xa];
     /* a */ u16 mUnitCount;
-};
-
-struct ImageObjRange {
-    /* 0 */ u16 mUnk_00[3];
 };
 
 struct ArchiveName {

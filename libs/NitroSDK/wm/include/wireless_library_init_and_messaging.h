@@ -54,16 +54,10 @@ typedef struct WMStatus {
     /* f6 */ u8 mUnk_f6[0x4];
     /* fa */ u8 mUnk_fa[0x84];
     // Bit n is set while child n is connected.
-    union {
-        /* 17e */ u16 mUnk_17e;
-        /* 17e */ u16 mConnectedChildren;
-    };
+    /* 17e */ u16 mConnectedChildren;
     /* 180 */ u8 mUnk_180[4];
     // This station's number: 0 for the parent.
-    union {
-        /* 184 */ u16 mUnk_184w;
-        /* 184 */ u16 mOwnMemberIndex;
-    };
+    /* 184 */ u16 mOwnMemberIndex;
     /* 186 */ u8 mUnk_186[0x4];
     /* 18a */ u8 mUnk_18a[0x4];
     /* 18e */ u16 mMpSendSize;
@@ -174,7 +168,6 @@ struct WirelessMessage {
                 u16 mBusyRatio;
                 u16 mOwnAid;
                 u16 mAidBitmap;
-                u16 mUnk_0a;
             };
             u16 mUnk_0c;
         };

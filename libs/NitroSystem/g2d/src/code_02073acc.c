@@ -10,16 +10,16 @@ static inline s16 SignExtendCellByte(s16 value) {
     return value;
 }
 
-static inline void CopyCellOamAttrs(const NNSG2dCellDataWithBR *cell, u16 index, struct Unk02073accY *oam) {
+static inline void CopyCellOamAttrs(const NNSG2dCellDataWithBR *cell, u16 index, struct OamEntry *oam) {
     const NNSG2dCellOAMAttrData *attr;
 
     attr = &cell->mPOamAttrArray[index];
     oam->mUnk_00 = attr->mAttr0;
     oam->mUnk_02 = attr->mAttr1;
-    oam->mUnk_04 = attr->mAttr2;
+    oam->mCharAttr = attr->mAttr2;
 }
 
-static inline void GetCellOamPosFx32(const struct Unk02073accY *oam, s32 *pos) {
+static inline void GetCellOamPosFx32(const struct OamEntry *oam, s32 *pos) {
     pos[0] = SignExtendCellByte((s16) ((oam->mUnk_00B & 0x1ff0000) >> 0x10)) << 0xc;
     pos[1] = SignExtendCellByte((s16) (oam->mUnk_00B & 0xff)) << 0xc;
 }
@@ -40,7 +40,7 @@ static inline void MulMtx22(const s32 *pSrc, const s32 *mtx, s32 *pDst) {
     }
 }
 
-static inline void SetCellOamAffine(struct Unk02073accY *oam, u32 effect, s32 affineIndex) {
+static inline void SetCellOamAffine(struct OamEntry *oam, u32 effect, s32 affineIndex) {
     switch (effect) {
         default:
             oam->mUnk_00B = (oam->mUnk_00B & 0xc1fffcff) | effect;
@@ -52,15 +52,15 @@ static inline void SetCellOamAffine(struct Unk02073accY *oam, u32 effect, s32 af
     }
 }
 
-static inline void SetCellOamPos(struct Unk02073accY *oam, s32 x, s32 y) {
+static inline void SetCellOamPos(struct OamEntry *oam, s32 x, s32 y) {
     oam->mUnk_00B = (oam->mUnk_00B & 0xfe00ff00) | (y & 0xff) | ((x & 0x1ff) << 0x10);
 }
 
-s32 NNS_G2dMakeCellToOams(struct Unk02073accY *pDstOams, u32 numDstOam, NNSG2dCellDataWithBR *pCell, s32 *pMtxSR,
+s32 NNS_G2dMakeCellToOams(struct OamEntry *pDstOams, u32 numDstOam, NNSG2dCellDataWithBR *pCell, s32 *pMtxSR,
                           s32 *pBaseTrans, u16 affineIndex, s32 bDoubleAffine) {
     u32 v1;
     u16 v2;
-    struct Unk02073accY *v3;
+    struct OamEntry *v3;
     u32 v4;
     s32 v5;
     s32 v6;
