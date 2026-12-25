@@ -400,17 +400,17 @@ void UpdateBootScreenPrompt(struct BootScreen *screen) {
     switch (choice) {
         default:
             return;
-        case 0:
+        case MESSAGE_CHOICE_FIRST:
             if (!IsMacAddressSet()) {
                 screen->mState = BOOT_SCREEN_STATE_NO_MAC_NOTICE;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(1, 0x837, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, 0x837, NULL, NULL, NULL);
                 return;
             }
             screen->mState = BOOT_SCREEN_STATE_SEARCH_START;
             screen->mStateFrames = 0;
             return;
-        case 1:
+        case MESSAGE_CHOICE_SECOND:
             screen->mState = BOOT_SCREEN_STATE_FINISH;
             screen->mStateFrames = 0;
             DisableWirelessSearch();
@@ -494,7 +494,7 @@ void InitBootScreen(s32 *result) {
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     LoadSceneDirArchive(heap, SCENE_ARCHIVE_NINVIEW);
-    LoadMessageFile(heap, 1);
+    LoadMessageFile(heap, MESSAGE_FILE_ETC);
     display = CreateBootScreenDisplay(heap);
     CreateVramTransferQueue(heap);
     gBootScreen = CreateBootScreen(heap, result);
@@ -526,7 +526,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
     if (IsSaveCardOk()) {
         screen->mState = BOOT_SCREEN_STATE_ERASE_REGISTRY;
         screen->mStateFrames = 0;
-        OpenMessageWindow(1, 0x835, 1, NULL, NULL);
+        OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, 1, NULL, NULL);
         PlayCommonSound(COMMON_SOUND_SAVING);
         InvalidateSaveEntry(0, 0, 0);
         StartSaveQueue();
@@ -534,7 +534,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
     } else {
         screen->mState = BOOT_SCREEN_STATE_CARD_ERROR;
         screen->mStateFrames = 0;
-        OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
+        OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, NULL, NULL, NULL);
     }
 }
 
@@ -560,7 +560,7 @@ void UpdateBootScreen(void) {
             if ((u16) (gKeyState.mDown & KEY_MASK_SAVE_RESET) == KEY_MASK_SAVE_RESET) {
                 screen->mState = BOOT_SCREEN_STATE_ERASE_ASK;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(1, 0x834, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, 0x834, NULL, NULL, NULL);
             } else if (screen->mStateFrames >= 10) {
                 screen->mState = BOOT_SCREEN_STATE_REPAIR;
                 screen->mStateFrames = 0;
@@ -573,12 +573,12 @@ void UpdateBootScreen(void) {
                 return;
             }
             switch (gMessageWindow->mChoice) {
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     screen->mState = BOOT_SCREEN_STATE_ERASE_CONFIRM;
                     screen->mStateFrames = 0;
-                    OpenMessageWindow(1, 0x835, NULL, NULL, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, NULL, NULL, NULL);
                     break;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     screen->mState = BOOT_SCREEN_STATE_REPAIR;
                     screen->mStateFrames = 0;
                     break;
@@ -589,10 +589,10 @@ void UpdateBootScreen(void) {
                 return;
             }
             switch (gMessageWindow->mChoice) {
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     StartSaveDataReset(screen);
                     break;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     screen->mState = BOOT_SCREEN_STATE_REPAIR;
                     screen->mStateFrames = 0;
                     break;
@@ -645,11 +645,11 @@ void UpdateBootScreen(void) {
                 }
                 screen->mState = BOOT_SCREEN_STATE_BROKEN_NOTICE;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(0, 0x4ba, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_STAT, 0x4ba, NULL, NULL, NULL);
             } else {
                 screen->mState = BOOT_SCREEN_STATE_CARD_ERROR;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, NULL, NULL, NULL);
             }
             break;
         }
@@ -660,7 +660,7 @@ void UpdateBootScreen(void) {
             }
             screen->mState = BOOT_SCREEN_STATE_BROKEN_RECOVER;
             screen->mStateFrames = 0;
-            OpenMessageWindow(0, 0x4bb, NULL, NULL, NULL);
+            OpenMessageWindow(MESSAGE_FILE_STAT, 0x4bb, NULL, NULL, NULL);
             break;
         case BOOT_SCREEN_STATE_BROKEN_RECOVER:
             if (!gMessageWindow->mIsClosed) {
@@ -672,7 +672,7 @@ void UpdateBootScreen(void) {
                 screen->mState = BOOT_SCREEN_STATE_SAVE_ALL;
                 screen->mStateFrames = 0;
                 WriteAllSaveFooters(TRUE);
-                OpenMessageWindow(1, 0x835, 1, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_ETC, 0x835, 1, NULL, NULL);
                 PlayCommonSound(COMMON_SOUND_SAVING);
                 QueueAllSaveData(1);
             }
@@ -688,7 +688,7 @@ void UpdateBootScreen(void) {
             }
             screen->mState = BOOT_SCREEN_STATE_SEARCH_PROMPT;
             screen->mStateFrames = 0;
-            OpenMessageWindow(1, 0x836, NULL, NULL, NULL);
+            OpenMessageWindow(MESSAGE_FILE_ETC, 0x836, NULL, NULL, NULL);
             break;
         case BOOT_SCREEN_STATE_SEARCH_PROMPT:
             UpdateBootScreenPrompt(screen);

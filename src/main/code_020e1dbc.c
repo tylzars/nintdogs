@@ -242,11 +242,12 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
             if (refusal != -1) {
                 message = &gDogSelectRefusalMessages[refusal];
                 field->mRunStep = 1;
-                OpenMessageWindow(0, message->mMessageId, message->mVariant, GetPickedDogNameInsert, FALSE);
+                OpenMessageWindow(MESSAGE_FILE_STAT, message->mMessageId, message->mVariant, GetPickedDogNameInsert,
+                                  FALSE);
             } else {
                 field->mRunStep = 2;
-                OpenMessageWindow(0, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork), GetPickedDogNameInsert,
-                                  FALSE);
+                OpenMessageWindow(MESSAGE_FILE_STAT, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork),
+                                  GetPickedDogNameInsert, FALSE);
             }
             SetSelectedDog(GetPickedDogIndex());
             return;
@@ -279,12 +280,12 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     field->mPickedDogIndex = GetPickedDogIndex();
                     field->mStep = FIELD_STEP_END_FIELD;
                     field->mStateFrames = 0;
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     otherCount = 0;
                     for (otherSlot = 0; otherSlot < 3; otherSlot++) {
                         if (GetDogObject(otherSlot) != NULL) {

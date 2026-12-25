@@ -164,7 +164,7 @@ void InitHotelSelectScene(struct HotelSelectScene *scene) {
             scene->mPickSource = PICK_SOURCE_BOTH;
             break;
     }
-    SetConsoleMessageFile(2, 1, 8);
+    SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
     ResetTextBoxes();
     firstHeading = GetMessageTextById(gMessageFiles->mMessages[8], 0x251d, 1);
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x18, 0);
@@ -273,7 +273,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
         case HOTEL_SELECT_STATE_MAIN:
             isMessageBusy = TRUE;
             messageState = gMessageWindow->mState;
-            if (messageState != 1 && messageState != 8) {
+            if (messageState != MESSAGE_WINDOW_STATE_SLIDE_IN && messageState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
                 isMessageBusy = FALSE;
             }
             if (isMessageBusy) {
@@ -282,7 +282,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             }
             SetKeepTouchEnabled(TRUE);
             if (gMessageWindow->mIsClosed) {
-                OpenMessageWindow(8, scene->mMessageId, NULL, NULL, TRUE);
+                OpenMessageWindow(MESSAGE_FILE_SHOP, scene->mMessageId, NULL, NULL, TRUE);
                 return;
             }
             console = gConsole;
@@ -394,10 +394,10 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                         messageId = 0x2523;
                         scene->mState = HOTEL_SELECT_STATE_REFUSED;
                     }
-                    OpenMessageWindow(8, messageId, NULL, GetHotelSelectTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, messageId, NULL, GetHotelSelectTagText, NULL);
                     return;
                 case PICK_SOURCE_HOTEL:
-                    OpenMessageWindow(8, 0x2531, NULL, GetHotelSelectTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2531, NULL, GetHotelSelectTagText, NULL);
                     StartMainFadeToFadedPositive(0xa);
                     scene->mState = HOTEL_SELECT_STATE_SHOW_DOG;
                     return;
@@ -414,7 +414,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                         messageId = 0x2545;
                         StartMainFadeToFadedPositive(0xa);
                     }
-                    OpenMessageWindow(8, messageId, NULL, GetHotelSelectTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, messageId, NULL, GetHotelSelectTagText, NULL);
                     return;
             }
             break;
@@ -423,33 +423,33 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             switch (answer) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     scene->mStateFrames = 0;
                     yesAction = *action;
                     switch (yesAction) {
                         case HOTEL_ACTION_SWAP:
                             if (scene->mPickSource == PICK_SOURCE_HOME) {
                                 StartMainFadeToFadedPositive(0xa);
-                                scene->mMessageId = 0x2530;
+                                scene->mMessageId = MESSAGE_ID_HOTEL_PICK_UP;
                                 scene->mPickSource = PICK_SOURCE_HOTEL;
                                 scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
                                 scene->mShowHotelPending = TRUE;
                                 return;
                             }
-                            OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_STAT, 0x4b1, NULL, NULL, NULL);
                             scene->mState = HOTEL_SELECT_STATE_RUN_ACTION;
                             return;
                         case HOTEL_ACTION_ERASE:
-                            OpenMessageWindow(8, 0x2546, NULL, GetHotelSelectTagText, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2546, NULL, GetHotelSelectTagText, NULL);
                             scene->mState = HOTEL_SELECT_STATE_CONFIRM_ERASE;
                             return;
                         default:
-                            OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_STAT, 0x4b1, NULL, NULL, NULL);
                             scene->mState = HOTEL_SELECT_STATE_RUN_ACTION;
                             return;
                     }
                     break;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     scene->mStateFrames = 0;
                     noSource = scene->mPickSource;
                     switch (noSource) {
@@ -476,11 +476,11 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             switch (eraseAnswer) {
                 default:
                     return;
-                case 0:
-                    OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
+                case MESSAGE_CHOICE_FIRST:
+                    OpenMessageWindow(MESSAGE_FILE_STAT, 0x4b1, NULL, NULL, NULL);
                     scene->mState = HOTEL_SELECT_STATE_RUN_ACTION;
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     scene->mHotelDogIndex = HOTEL_SELECT_NO_DOG;
                     scene->mHomeDogIndex = scene->mHotelDogIndex;
                     scene->mState = HOTEL_SELECT_STATE_HIDE_DOG;
@@ -519,7 +519,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             SetupHotelSelectDogs(scene);
             return;
         case HOTEL_SELECT_STATE_SAVE_WAIT:
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             if (AdvanceSaveQueue() == NULL) {
@@ -546,7 +546,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     tagFunc = GetHotelSwapTagText;
                     break;
             }
-            OpenMessageWindow(8, doneMessageId, NULL, tagFunc, NULL);
+            OpenMessageWindow(MESSAGE_FILE_SHOP, doneMessageId, NULL, tagFunc, NULL);
             StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             return;
         case HOTEL_SELECT_STATE_DONE_MESSAGE:

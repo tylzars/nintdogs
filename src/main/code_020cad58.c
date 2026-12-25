@@ -337,9 +337,9 @@ s32 GetUpperCaseChar(u32 code) {
 }
 
 static inline s32 GetAlignOffset(struct TextAnchor align, s32 size) {
-    if (align.mLineAlign == 1) {
+    if (align.mLineAlign == TEXT_LINE_ALIGN_CENTER) {
         size = (size + 1) / 2;
-    } else if (align.mLineAlign != 2) {
+    } else if (align.mLineAlign != TEXT_LINE_ALIGN_END) {
         size = 0;
     }
     return size;

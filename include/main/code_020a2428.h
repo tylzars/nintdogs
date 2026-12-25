@@ -26,6 +26,10 @@
 
 #define HOTEL_SELECT_NO_DOG (-1)
 
+#define MESSAGE_ID_HOTEL_SWAP_OR_BOARD 0x2526
+#define MESSAGE_ID_HOTEL_PICK_UP 0x2530
+#define MESSAGE_ID_HOTEL_ERASE 0x2544
+
 struct HotelRowSlide {
     /* 0 */ s32 mOffsetX;
     /* 4 */ BOOL mIsDone;

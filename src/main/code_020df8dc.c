@@ -109,7 +109,7 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_NO_DOG, 0, NULL, FALSE);
             return;
         case ITEM_KIND_NONE:
             return;
@@ -123,7 +123,7 @@ void UseFieldItem(struct FieldControl *field, s32 itemId) {
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_NO_DOG, 0, NULL, FALSE);
             return;
         case ITEM_KIND_VIDEO_1:
         case ITEM_KIND_VIDEO_2:
@@ -342,7 +342,7 @@ void ApplyMainMenuPick(struct FieldControl *field) {
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_NO_DOG, 0, NULL, FALSE);
             return;
         case MAIN_MENU_CHOICE_OPTION:
             RequestFieldState(field, FIELD_STATE_OPTION_TOP);
@@ -355,12 +355,12 @@ void ApplyMainMenuPick(struct FieldControl *field) {
         case MAIN_MENU_CHOICE_NET_PLAY:
             if (!IsMacAddressSet()) {
                 field->mRunStep = 1;
-                OpenMessageWindow(2, 0xc81, 0, NULL, FALSE);
+                OpenMessageWindow(MESSAGE_FILE_MAIN, MESSAGE_ID_WIRELESS_UNAVAILABLE, 0, NULL, FALSE);
                 return;
             }
             if (!IsAnyDogPresent()) {
                 field->mRunStep = 1;
-                OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
+                OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_NO_DOG, 0, NULL, FALSE);
                 return;
             }
             field->mStep = FIELD_STEP_END_FIELD;
@@ -375,7 +375,7 @@ void ApplyMainMenuPick(struct FieldControl *field) {
                 return;
             }
             field->mRunStep = 1;
-            OpenMessageWindow(0, 0x44e, 0, NULL, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_NO_DOG, 0, NULL, FALSE);
             break;
     }
 }

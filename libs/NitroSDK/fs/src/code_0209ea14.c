@@ -72,7 +72,7 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
                      "/ht_shopDogColorSelect_bg_00.NCGR", "", "/ht_shopDogColorSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    SetConsoleMessageFile(2, 1, 8);
+    SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
     {
         struct CellTriple textCells = {{0, 1, 2}};
 

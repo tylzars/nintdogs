@@ -74,7 +74,7 @@ void InitMapScene(struct MenuScene *work) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, cells);
     SetLayerPalette(2, palette);
-    SetConsoleMessageFile(2, 0, 0);
+    SetConsoleMessageFile(2, 0, MESSAGE_FILE_STAT);
     ResetTextBoxes();
     label = gMapLabels;
     unused1 = 0;

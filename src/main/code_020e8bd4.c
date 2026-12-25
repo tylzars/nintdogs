@@ -49,10 +49,10 @@ void UpdateNewItemStep(struct FieldControl *control) {
             }
             control->mNewItemStep = 1;
             if (gFieldSetup->mMode != FIELD_MODE_NET_PLAY) {
-                OpenMessageWindow(2, 0xce5, 0, GetNewItemMessageInsert, FALSE);
+                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xce5, 0, GetNewItemMessageInsert, FALSE);
                 return;
             }
-            OpenMessageWindow(2, 0xcfa, 0, GetNewItemMessageInsert, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xcfa, 0, GetNewItemMessageInsert, FALSE);
             return;
         case 1:
             if (!gMessageWindow->mIsClosed) {
@@ -79,7 +79,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
                     break;
             }
             control->mNewItemStep = 2;
-            OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xce7, 0, GetNewItemMessageInsert, FALSE);
             EmitItemBoxOpenEffects(object);
             ResetFieldItem(control);
             PlayJingleAndLowerMusic(MUSIC_SEQ_NEW_ITEM_JINGLE, 0x7f);
@@ -168,7 +168,7 @@ void UpdateVoiceMessageFieldState(struct FieldControl *control) {
                         return;
                     }
                     control->mRunStep = 1;
-                    OpenMessageWindow(2, 0xcfc, NULL, GetVoiceMessageInsert, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xcfc, NULL, GetVoiceMessageInsert, NULL);
                     PlayMessageVoice();
                     return;
                 case 1:
@@ -228,7 +228,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
             }
             if (work->mChosenDogIndex >= 0) {
                 work->mState = KENNEL_WORK_SAVING;
-                OpenMessageWindow(0, 0x4b0, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_SAVING, NULL, NULL, NULL);
                 return;
             }
             work->mState = FIELD_WORK_STATE_DONE;
@@ -236,7 +236,7 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
             return;
         case KENNEL_WORK_SAVING:
             work->mStateFrames++;
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             if (work->mStateFrames < 0x3c) {
@@ -351,7 +351,7 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
-            OpenMessageWindow(2, 0xd48, 0, GetWalkMeetMessageInsert, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd48, 0, GetWalkMeetMessageInsert, FALSE);
             return;
         case FIELD_STEP_MAIN:
             step = control->mWalkMeetStep;
@@ -365,21 +365,22 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                     switch (relation) {
                         default:
                             if (relation == 2) {
-                                OpenMessageWindow(2, 0xd49, 0, GetWalkMeetMessageInsert, FALSE);
+                                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd49, 0, GetWalkMeetMessageInsert, FALSE);
                             }
                             break;
                         case 1:
-                            OpenMessageWindow(2, 0xd4a, 0, GetWalkMeetMessageInsert, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd4a, 0, GetWalkMeetMessageInsert, FALSE);
                             break;
                         case 0:
-                            OpenMessageWindow(2, 0xd4b, NULL, GetWalkMeetMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd4b, NULL, GetWalkMeetMessageInsert, NULL);
                             break;
                     }
                     control->mWalkMeetStep = WALK_MEET_STEP_TALK;
                     control->mStateFrames = 0;
                     record = gWalkData->mNpcRecordIndices[0];
                     PickNpcMessage(&message, record, GetDogObject(gFieldSetup->mDogIndex));
-                    OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, FALSE);
+                    OpenMessageWindow(MESSAGE_FILE_WALKING, message.mMessageId, message.mVariant, GetNpcMessageTagText,
+                                      FALSE);
                     return;
                 case WALK_MEET_STEP_TALK:
                     if (!gMessageWindow->mIsClosed) {
@@ -451,13 +452,13 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                         default:
                             return;
                         case 2:
-                            OpenMessageWindow(2, 0xd4c, 0, GetWalkMeetMessageInsert, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd4c, 0, GetWalkMeetMessageInsert, FALSE);
                             return;
                         case 1:
-                            OpenMessageWindow(2, 0xd4d, NULL, GetWalkMeetMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd4d, NULL, GetWalkMeetMessageInsert, NULL);
                             return;
                         case 0:
-                            OpenMessageWindow(2, 0xd4e, NULL, GetWalkMeetMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd4e, NULL, GetWalkMeetMessageInsert, NULL);
                             return;
                     }
                     break;

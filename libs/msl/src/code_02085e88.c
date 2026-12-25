@@ -5,10 +5,10 @@ s32 GetLineAlignOffset(struct TextAnchor anchor, s32 width) {
     s32 align;
 
     align = anchor.mLineAlign;
-    if (align == 1) {
+    if (align == TEXT_LINE_ALIGN_CENTER) {
         return (width + 1) / 2;
     }
-    if (align != 2) {
+    if (align != TEXT_LINE_ALIGN_END) {
         width = 0;
     }
     return width;

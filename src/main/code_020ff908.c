@@ -83,7 +83,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     list->mDetailX = 0;
     list->mIsDetailBgPending = FALSE;
-    SetConsoleMessageFile(2, 0, 3);
+    SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     ResetTextBoxes();
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x18, 0);
     ClearTextBoxByKey(0, 0x18);
@@ -379,7 +379,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             if (changed) {
                 list->mState = ACCESSORY_STATE_CHANGED;
-                OpenMessageWindow(0, 0x4b0, 0, NULL, FALSE);
+                OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_SAVING, 0, NULL, FALSE);
                 return;
             }
             RequestItemGroupScene();
@@ -418,7 +418,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             list->mState = ACCESSORY_STATE_INPUT;
             return;
         case ACCESSORY_STATE_CHANGED:
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             WriteSaveEntryFooter(0, 0, 0);

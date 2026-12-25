@@ -51,8 +51,8 @@ void InitScriptWindowState(struct ScriptWindow *window) {
     struct NodePicks *entry;
     u32 depth;
 
-    window->mState = 0;
-    window->mCommand = 0;
+    window->mState = SCRIPT_WINDOW_STATE_IDLE;
+    window->mCommand = SCRIPT_WINDOW_EVENT_NONE;
     window->mCharFrameCount = 5;
     window->mCharFrames = window->mCharFrameCount;
     window->mFlags = 0;

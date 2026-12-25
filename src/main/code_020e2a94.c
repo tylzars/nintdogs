@@ -436,7 +436,7 @@ void UpdateScriptState(struct FieldControl *field) {
                     CloseScriptScene();
                     MoveMusicVolume(0x4c);
                     return;
-                case 2:
+                case SCRIPT_LINE_SCENE_ONLY:
                     return;
                 case 3:
                     break;

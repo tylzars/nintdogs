@@ -191,7 +191,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
             if (UpdateButton(&scene->mButton) != NULL) {
                 CopyOwnerProfile(&storedProfile);
                 if (storedProfile.mIconNo >= 9 && scene->mProfile.mIconNo < 9) {
-                    OpenMessageWindow(0xb, 0x2f79, NULL, NULL, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_OPTION, 0x2f79, NULL, NULL, NULL);
                     scene->mNextState = OWNER_ICON_STATE_ASK;
                 } else {
                     StartSubFadeToFadedPositive(0x14);
@@ -203,7 +203,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
         case 3:
             message = gMessageWindow;
             if (message->mIsClosed) {
-                if (message->mChoice == 1) {
+                if (message->mChoice == MESSAGE_CHOICE_SECOND) {
                     CopyOwnerProfile(&reloadedProfile);
                     scene->mProfile.mIconNo = reloadedProfile.mIconNo;
                 }

@@ -19,7 +19,7 @@ void StartDogShowHoldRound(s32 trick, s32 seconds) {
     if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
         RequestPanel(PANEL_ID_DS_POINT);
     }
-    gConsole->mScriptData.mState = 0xe;
+    gConsole->mScriptData.mState = DS_SCRIPT_STATE_HOLD_START;
     RequestPanel(PANEL_ID_DS_POINT);
     manager = gConsole;
     if (manager->mScene == SCENE_SCRIPT) {
@@ -47,7 +47,7 @@ void StartDogShowFreeRound(void) {
     if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
         RequestPanel(PANEL_ID_DS_POINT);
     }
-    gConsole->mScriptData.mState = 0x13;
+    gConsole->mScriptData.mState = DS_SCRIPT_STATE_FREE_START;
     RequestPanel(PANEL_ID_DS_POINT);
     manager = gConsole;
     if (manager->mScene == SCENE_SCRIPT) {
@@ -153,7 +153,7 @@ void RequestDogShowRoundDone(void) {
 }
 
 void ShowDogShowMiss(u16 *text) {
-    gConsole->mScriptData.mState = 2;
+    gConsole->mScriptData.mState = DS_SCRIPT_STATE_MISS;
     if (gConsole->mScene == SCENE_SCRIPT) {
         gPanel->mDogShowNextBg = 1;
     }
@@ -182,10 +182,10 @@ void ShowDogShowRoundEnd(void) {
         default:
             return;
         case 2:
-            gConsole->mScriptData.mState = 0x12;
+            gConsole->mScriptData.mState = DS_SCRIPT_STATE_HOLD_END;
             return;
         case 1:
-            gConsole->mScriptData.mState = 0xd;
+            gConsole->mScriptData.mState = DS_SCRIPT_STATE_LIST_END;
             return;
     }
 }
@@ -375,7 +375,7 @@ s32 GetScriptLine(void) {
     s32 line;
     struct Console *manager;
 
-    line = 0;
+    line = SCRIPT_LINE_NONE;
     manager = gConsole;
     if (manager->mScene == SCENE_SCRIPT) {
         line = manager->mScriptData.mLineId;
@@ -385,10 +385,10 @@ s32 GetScriptLine(void) {
 
 void SetScriptLineByTimeLeft(s32 fieldMode) {
     if ((u16) gFieldWork->mModeWork->mTimer != 0) {
-        gConsole->mScriptData.mNextLineId = 0xa;
+        gConsole->mScriptData.mNextLineId = SCRIPT_LINE_DC_TIME_LEFT;
         return;
     }
-    gConsole->mScriptData.mNextLineId = 0xc;
+    gConsole->mScriptData.mNextLineId = SCRIPT_LINE_DC_TIME_UP;
 }
 
 void ConsoleRequestHomeClockScene(void) {

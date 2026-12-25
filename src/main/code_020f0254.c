@@ -99,7 +99,7 @@ void InitItemListScene(struct ItemListScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, cells);
     SetLayerPalette(2, palette);
-    SetConsoleMessageFile(2, 0, 3);
+    SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_LIST, "/item_list_bg.NCLR", "/item_list_bg.NCGR", "/item_list_mask_bg.NSCR",
                      "/item_list_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 7;
@@ -185,7 +185,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
         case ITEM_LIST_STATE_INPUT:
             busy = TRUE;
             boxState = gMessageWindow->mState;
-            if (boxState != 1 && boxState != 8) {
+            if (boxState != MESSAGE_WINDOW_STATE_SLIDE_IN && boxState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
                 busy = FALSE;
             }
             if (busy) {

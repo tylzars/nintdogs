@@ -3,6 +3,7 @@
 #include "main/code_02100dd8.h"
 #include "main/code_020a2428.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020dc7dc.h"
 
 void NopHotelSelectSceneBeforeTransfer(void) {}
 
@@ -15,17 +16,17 @@ void SetupHotelSelectSceneEnter(struct HotelSelectScene *scene) {
     choice = scene->mHotelAction;
     switch (choice) {
         case HOTEL_ACTION_SWAP:
-            scene->mMessageId = 0x2526;
+            scene->mMessageId = MESSAGE_ID_HOTEL_SWAP_OR_BOARD;
             break;
         case HOTEL_ACTION_BOARD:
-            scene->mMessageId = 0x2526;
+            scene->mMessageId = MESSAGE_ID_HOTEL_SWAP_OR_BOARD;
             break;
         case HOTEL_ACTION_PICK_UP:
-            scene->mMessageId = 0x2530;
+            scene->mMessageId = MESSAGE_ID_HOTEL_PICK_UP;
             break;
         case HOTEL_ACTION_ERASE:
-            scene->mMessageId = 0x2544;
+            scene->mMessageId = MESSAGE_ID_HOTEL_ERASE;
             break;
     }
-    OpenMessageWindow(8, scene->mMessageId, 0, NULL, TRUE);
+    OpenMessageWindow(MESSAGE_FILE_SHOP, scene->mMessageId, 0, NULL, TRUE);
 }

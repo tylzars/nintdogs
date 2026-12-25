@@ -161,5 +161,5 @@ void InitRecordItem(struct ItemObject *item, NNSFndHeapHandle heap, s32 discKind
     if (item->mStatus.mKind != ITEM_KIND_RECORD_WHITE) {
         return;
     }
-    OpenMessageWindow(2, 0xdac, 1, NULL, TRUE);
+    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xdac, 1, NULL, TRUE);
 }

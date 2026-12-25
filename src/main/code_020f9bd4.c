@@ -23,17 +23,17 @@ void ProcessDogShowTrickResult(void) {
         default:
             return;
         case 0:
-            SetScriptLine(0x1b);
-            gConsole->mScriptData.mState = 0xa;
+            SetScriptLine(SCRIPT_LINE_DS_LIST_TRICK_OK);
+            gConsole->mScriptData.mState = DS_SCRIPT_STATE_LIST_TRICK_OK;
             return;
         case 1:
-            SetScriptLine(0x1f);
-            gConsole->mScriptData.mState = 0xf;
+            SetScriptLine(SCRIPT_LINE_DS_HOLD_BEGIN);
+            gConsole->mScriptData.mState = DS_SCRIPT_STATE_HOLD_TRICK_OK;
             PlayDogShowHoldStartSound();
             return;
         case 2:
-            SetScriptLine(0x25);
-            gConsole->mScriptData.mState = 0x14;
+            SetScriptLine(SCRIPT_LINE_DS_FREE_TRICK);
+            gConsole->mScriptData.mState = DS_SCRIPT_STATE_FREE_TRICK;
             if ((u32) GetDogShowTrickValue() < 4) {
                 SetDogShowPointBg(2);
                 return;

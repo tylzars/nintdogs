@@ -50,7 +50,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
         case 0:
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
-            if (windowState != 1 && windowState != 8) {
+            if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
                 isSliding = FALSE;
             }
             if (isSliding) {

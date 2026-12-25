@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define TEXT_LINE_ALIGN_START 0
+#define TEXT_LINE_ALIGN_CENTER 1
+#define TEXT_LINE_ALIGN_END 2
+
 struct TextCanvas;
 
 struct Font {

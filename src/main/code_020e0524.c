@@ -191,7 +191,7 @@ void UpdateDiscDogCompeState(struct FieldControl *field) {
             field->mCatchPoints = 0;
             field->mThrowDistance = 0;
             field->mIsDiscThrown = TRUE;
-            SetScriptLine(8);
+            SetScriptLine(SCRIPT_LINE_DC_CATCH);
             return;
         case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(field)) {

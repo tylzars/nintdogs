@@ -29,7 +29,7 @@ void InitSaveScreen(void) {
     SetDebugMonitorCallback(1, MeasureHeapUsage);
     SetDebugMonitorCallback(2, MeasureVramUsage);
     LoadSceneDirArchive(heap, SCENE_ARCHIVE_NINVIEW);
-    LoadMessageFile(heap, 1);
+    LoadMessageFile(heap, MESSAGE_FILE_ETC);
     if (GetChangedVoice() != NULL) {
         LoadSaveBlock(heap, 3, 0);
     }
@@ -45,12 +45,12 @@ void InitSaveScreen(void) {
     InitDisplayFromSettings(display);
     UploadMessageWindow();
     if (IsSaveCardOk()) {
-        OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
+        OpenMessageWindow(MESSAGE_FILE_STAT, 0x4b1, NULL, NULL, NULL);
         PlayCommonSound(COMMON_SOUND_SAVING);
     } else {
         gSaveScreen->mState = SAVE_SCREEN_LOAD_ERROR;
         gSaveScreen->mStateFrames = 0;
-        OpenMessageWindow(1, 0x838, NULL, NULL, NULL);
+        OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, NULL, NULL, NULL);
     }
     WaitIrqAndTurnOnDisplays();
 }

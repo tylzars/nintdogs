@@ -86,7 +86,7 @@ void PrintTrainingPageText(void) {
     label = GetLayoutLabel(gTrainingBook->mLabelLayout, 3);
     CopyTrainingLabelPos(&labelX, &labelY, label);
     labelY.mBlockAlign = 0;
-    labelY.mLineAlign = 0;
+    labelY.mLineAlign = TEXT_LINE_ALIGN_START;
     text = GetMessageTextById(gMessageFiles->mMessages[10],
                               gTrainingBook->mCategory * 100 + 0x2af8 + gTrainingBook->mPage * 5, 1);
     CenterTrainingLabel(&labelY, GetTextHeight(gFont, text, label->mLineSpacing));

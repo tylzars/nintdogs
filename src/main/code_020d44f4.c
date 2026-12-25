@@ -192,7 +192,7 @@ void InitMessageWindow(void *heap) {
     singleFill = singleColor | ((singleColor << 0xc) | (singleColor << 8) | (singleColor << 4));
     MIi_CpuClear16(singleFill, singleCanvas->mCanvas.mCharBase, singleCanvas->mCharSize);
     window->mSingleChoiceCanvas = singleCanvas;
-    window->mState = 0;
+    window->mState = MESSAGE_WINDOW_STATE_CLOSED;
     window->mStateFrames = 0;
     window->mAnimFrames = 0;
     window->mAnimFrameIndex = 0;
@@ -207,10 +207,10 @@ void InitMessageWindow(void *heap) {
     window->mDisplayCallback = NULL;
     window->mBrightness = 0;
     window->mScrollY = 0;
-    window->mPromptKind = -1;
-    window->mBlendColorIndex = -1;
+    window->mPromptKind = MESSAGE_WINDOW_PROMPT_NONE;
+    window->mBlendColorIndex = MESSAGE_HIGHLIGHT_NONE;
     window->mEndWaitTimer = 0;
-    window->mChoice = -1;
+    window->mChoice = MESSAGE_CHOICE_NONE;
     window->mForcedChoice = -1;
     window->mNextPageText = NULL;
     window->mIsClosed = FALSE;
@@ -230,7 +230,7 @@ void SetMessageWindowBgs(struct DisplaySettings *display) {
 }
 
 void UploadMessageWindow(void) {
-    gMessageWindow->mState = 0;
+    gMessageWindow->mState = MESSAGE_WINDOW_STATE_CLOSED;
     gMessageWindow->mFileIndex = 0xffff;
     GX_LoadBGPltt(gMessageWindow->mColors, 0x1c0, 0x40);
     GXS_LoadBGPltt(gMessageWindow->mColors, 0x1c0, 0x40);

@@ -112,9 +112,9 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 var
     struct MessageWindow *window;
     enum EndWaitTimer zero;
 
-    if (gMessageWindow->mState == 2) {
-        if (gMessageWindow->mState == 2) {
-            gMessageWindow->mState = 3;
+    if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
+        if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
+            gMessageWindow->mState = MESSAGE_WINDOW_STATE_DISMISS;
             gMessageWindow->mStateFrames = 0;
         }
     }
@@ -125,10 +125,10 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 var
     gMessageWindow->mMessageVariant = variant;
     gMessageWindow->mInsertCallback = insertCallback;
     gMessageWindow->mMessages = NULL;
-    gMessageWindow->mPromptKind = -1;
-    gMessageWindow->mBlendColorIndex = -1;
+    gMessageWindow->mPromptKind = MESSAGE_WINDOW_PROMPT_NONE;
+    gMessageWindow->mBlendColorIndex = MESSAGE_HIGHLIGHT_NONE;
     gMessageWindow->mEndWaitTimer = zero;
-    gMessageWindow->mChoice = -1;
+    gMessageWindow->mChoice = MESSAGE_CHOICE_NONE;
     gMessageWindow->mForcedChoice = -1;
     gMessageWindow->mNextPageText = NULL;
     window = gMessageWindow;
@@ -137,14 +137,14 @@ struct MessageWindow *OpenMessageWindow(s32 fileIndex, s32 messageIndex, s32 var
 }
 
 void CloseMessageWindow(void) {
-    if (gMessageWindow->mState == 2) {
-        gMessageWindow->mState = 3;
+    if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
+        gMessageWindow->mState = MESSAGE_WINDOW_STATE_DISMISS;
         gMessageWindow->mStateFrames = 0;
     }
 }
 
 void ResetMessageWindow(void) {
-    gMessageWindow->mState = 0;
+    gMessageWindow->mState = MESSAGE_WINDOW_STATE_CLOSED;
     gMessageWindow->mFileIndex = 0xffff;
 }
 

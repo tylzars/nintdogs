@@ -38,11 +38,11 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     LoadConsoleArchive(CONSOLE_ARCHIVE_SHOP_MAINBG_RECYCLE);
     LoadConsoleMainBg(CONSOLE_ARCHIVE_SHOP_MAINBG_RECYCLE, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR",
                       "/ht_shopUp_bg_02.NSCR", "/ht_shopUp_bg_02.NSCR");
-    SetConsoleMessageFile(2, 0, 3);
+    SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     ResetTextBoxes();
     for (group = 0; group < 7; group++) {
         cell = group;
-        text = CopyConsoleMessage(2, 0, 0xfa0, group);
+        text = CopyConsoleMessage(2, 0, MESSAGE_ID_ITEM_CATEGORIES, group);
         FindOrCreateObjTextBox(0, nceData, cellLayout, cell, 0);
         ClearTextBoxByKey(0, cell);
         PrintTextBox(0, labelLayout, cell, cell, text);
@@ -54,7 +54,7 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     ShowMoneyCounter();
     SetKeepTouchEnabled(FALSE);
     if (*greetingShown == 0) {
-        OpenMessageWindow(8, 0x2457, 0, NULL, TRUE);
+        OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2457, 0, NULL, TRUE);
         *greetingShown = TRUE;
     }
     gConsole->mLayers[0].mBgImage.mBgCntLow2 = 3;

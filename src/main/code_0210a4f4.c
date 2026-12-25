@@ -121,7 +121,7 @@ void UpdateMessageTestMain(struct MessageTestScene *scene) {
     if ((u16) (gKeyState.mPressed & KEY_A) == 0) {
         return;
     }
-    OpenMessageWindow(7, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, FALSE);
+    OpenMessageWindow(MESSAGE_FILE_WALKING, scene->mMessageId, scene->mVariant, GetTextInsertPlaceholder, FALSE);
 }
 
 void NopMessageTestDraw(void) {}

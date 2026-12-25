@@ -152,23 +152,23 @@ void UpdateEventMessageScreen(void) {
         TryHurryScriptWindow(&gEventMessageScreen->mWindowState);
     }
     value = UpdateScriptWindow(&gEventMessageScreen->mWindowState);
-    if (gEventMessageScreen->mWindowState.mState == 3) {
+    if (gEventMessageScreen->mWindowState.mState == SCRIPT_WINDOW_STATE_WAIT_NEXT) {
         if (gTouchState.mFlags & TOUCH_STATE_DOWN) {
             gEventMessageScreen->mWindowState.mAdvanceRequested = TRUE;
         }
-    } else if (gEventMessageScreen->mWindowState.mState == 4) {
-    } else if (gEventMessageScreen->mWindowState.mState == 5) {
+    } else if (gEventMessageScreen->mWindowState.mState == SCRIPT_WINDOW_STATE_PAUSE) {
+    } else if (gEventMessageScreen->mWindowState.mState == SCRIPT_WINDOW_STATE_WAIT_CHOICE) {
         if ((u16) (gKeyState.mDown & KEY_A) != 0) {
             gEventMessageScreen->mWindowState.mChoice = gEventMessageScreen->mSelectedChoice;
         }
-    } else if (gEventMessageScreen->mWindowState.mState == 2) {
+    } else if (gEventMessageScreen->mWindowState.mState == SCRIPT_WINDOW_STATE_ENDED) {
         if ((u16) (gKeyState.mDown & KEY_A) != 0) {
             ResetScriptWindow(&gEventMessageScreen->mWindowState);
         }
     } else {
         switch (gEventMessageScreen->mWindowState.mCommand) {
-            case 2:
-            case 3:
+            case SCRIPT_WINDOW_EVENT_TEXT_CLEARED:
+            case SCRIPT_WINDOW_EVENT_NEW_MESSAGE:
                 textChars = gEventMessageScreen->mTextChars;
                 ClearEventMessageChars(textChars->mCanvas.mCharBase, textChars->mCharSize);
                 break;
@@ -177,14 +177,14 @@ void UpdateEventMessageScreen(void) {
     if (value != 0) {
         specX = MakeZeroTextSpec();
         specY = MakeZeroTextSpec();
-        if (gEventMessageScreen->mWindowState.mFlags & 1) {
+        if (gEventMessageScreen->mWindowState.mFlags & SCRIPT_WINDOW_FLAG_INDENT_TEXT) {
             specX.mPosition = 0x40;
             specX.mBlockAlign = 0;
         }
         DrawAlignedText(gFont, &gEventMessageScreen->mTextChars->mCanvas, specX, *(struct TextAnchor *) &specY, 1, 1,
                         gEventMessageScreen->mWindowState.mChars, gEventMessageScreen->mWindowState.mTextColor);
     }
-    if (gEventMessageScreen->mWindowState.mCommand == 5) {
+    if (gEventMessageScreen->mWindowState.mCommand == SCRIPT_WINDOW_EVENT_CHOICE) {
         choiceSpecX = MakeZeroTextSpec();
         choiceSpecY = MakeZeroTextSpec();
         for (line = 0; line < 3; line++) {

@@ -79,46 +79,46 @@ void UpdateDcScript(struct ScriptScene *script) {
     }
     if (!script->mTimeUpBlocked && gFieldWork->mModeWork->mTimer <= 0) {
         line = params->mLineId;
-        if (line == 0xe) {
+        if (line == SCRIPT_LINE_DC_END) {
             return;
         }
-        if (line == 0xf) {
+        if (line == SCRIPT_LINE_COMPE_END) {
             return;
         }
-        StartScriptLine(script, 0xe);
+        StartScriptLine(script, SCRIPT_LINE_DC_END);
         return;
     }
     lineCase = params->mLineId - 9;
     switch (lineCase) {
         case 0:
             if ((u16) gFieldWork->mModeWork->mTimer != 0) {
-                params->mLineId = 0xd;
+                params->mLineId = SCRIPT_LINE_DC_WAIT_TIME_UP;
                 return;
             }
             if (script->mTimeUpLineStarted) {
                 return;
             }
             script->mTimeUpLineStarted = TRUE;
-            StartScriptLine(script, 0xc);
+            StartScriptLine(script, SCRIPT_LINE_DC_TIME_UP);
             return;
         case 4:
             if ((u16) gFieldWork->mModeWork->mTimer != 0) {
                 return;
             }
-            StartScriptLine(script, 0xe);
+            StartScriptLine(script, SCRIPT_LINE_DC_END);
             return;
         case 3:
-            StartScriptLine(script, 0xe);
+            StartScriptLine(script, SCRIPT_LINE_DC_END);
             return;
         case 1:
-            StartScriptLine(script, 0xb);
+            StartScriptLine(script, SCRIPT_LINE_DC_TIME_LEFT_NEXT);
             return;
         case 2:
-            params->mLineId = 0;
+            params->mLineId = SCRIPT_LINE_NONE;
             script->mTimeUpBlocked = FALSE;
             return;
         default:
-            params->mLineId = 0;
+            params->mLineId = SCRIPT_LINE_NONE;
             return;
         case 5:
             return;
@@ -160,10 +160,10 @@ void UpdateDogShowScript(struct ScriptScene *script) {
     if (script->mWatchTimeLimit && script->mSecondsRemaining <= 0) {
         roundKind = params->mRoundKind;
         if (roundKind == 3) {
-            params->mState = 0x17;
+            params->mState = DS_SCRIPT_STATE_FREE_TIME_UP;
             script->mWatchTimeLimit = FALSE;
         } else if ((u32) (roundKind - 1) <= 1) {
-            params->mState = 5;
+            params->mState = DS_SCRIPT_STATE_TIME_UP;
             RequestPanel(PANEL_ID_TIME_UP);
             PlayTimeUpSound();
             script->mWatchTimeLimit = FALSE;
@@ -181,128 +181,128 @@ void UpdateDogShowScript(struct ScriptScene *script) {
     }
     step = params->mState;
     switch (step) {
-        case 1:
+        case DS_SCRIPT_STATE_IDLE:
             idleFrames = script->mWaitFrames;
             script->mWaitFrames = idleFrames + 1;
             if (idleFrames < 0x12c) {
                 return;
             }
             if (idleFrames < 0x258) {
-                StartScriptLine(script, 0x15);
+                StartScriptLine(script, SCRIPT_LINE_DS_IDLE_FIRST);
                 return;
             }
             if (idleFrames < 0x384) {
-                StartScriptLine(script, 0x16);
+                StartScriptLine(script, SCRIPT_LINE_DS_IDLE_SECOND);
                 return;
             }
             if (idleFrames < 0x4b0) {
-                StartScriptLine(script, 0x17);
+                StartScriptLine(script, SCRIPT_LINE_DS_IDLE_THIRD);
                 return;
             }
             if (idleFrames < 0x5dc) {
-                StartScriptLine(script, 0x18);
+                StartScriptLine(script, SCRIPT_LINE_DS_IDLE_FOURTH);
                 return;
             }
             if (idleFrames >= 0x708) {
                 return;
             }
-            StartScriptLine(script, 0x19);
+            StartScriptLine(script, SCRIPT_LINE_DS_IDLE_FIFTH);
             return;
-        case 2:
-            StartScriptLine(script, 0);
-            params->mState = 3;
+        case DS_SCRIPT_STATE_MISS:
+            StartScriptLine(script, SCRIPT_LINE_NONE);
+            params->mState = DS_SCRIPT_STATE_MISS_LINE;
             return;
-        case 3:
-            StartScriptLine(script, 0x1a);
-            params->mState = 4;
+        case DS_SCRIPT_STATE_MISS_LINE:
+            StartScriptLine(script, SCRIPT_LINE_DS_MISS);
+            params->mState = DS_SCRIPT_STATE_MISS_WAIT;
             return;
-        case 4:
+        case DS_SCRIPT_STATE_MISS_WAIT:
             if (!script->mScript.mFinished) {
                 return;
             }
-            script->mScriptData.mState = 1;
+            script->mScriptData.mState = DS_SCRIPT_STATE_IDLE;
             script->mWaitFrames = 0;
             return;
-        case 5:
-            StartScriptLine(script, 0x1e);
-            params->mState = 7;
+        case DS_SCRIPT_STATE_TIME_UP:
+            StartScriptLine(script, SCRIPT_LINE_DS_TIME_UP);
+            params->mState = DS_SCRIPT_STATE_ROUND_OVER;
             return;
         case 6:
             endRoundKind = params->mRoundKind;
             if (endRoundKind == 4) {
-                params->mState = 7;
+                params->mState = DS_SCRIPT_STATE_ROUND_OVER;
                 return;
             }
             if (endRoundKind == 1) {
-                StartScriptLine(script, 0x1c);
+                StartScriptLine(script, SCRIPT_LINE_DS_LIST_END);
             } else if (endRoundKind == 2) {
-                StartScriptLine(script, 0x24);
+                StartScriptLine(script, SCRIPT_LINE_DS_HOLD_END);
             }
-            params->mState = 7;
+            params->mState = DS_SCRIPT_STATE_ROUND_OVER;
             script->mUnk_24c = 0;
             return;
-        case 7:
+        case DS_SCRIPT_STATE_ROUND_OVER:
             params->mRoundKind = 4;
             return;
-        case 8:
-            StartScriptLine(script, 0x14);
+        case DS_SCRIPT_STATE_LIST_START:
+            StartScriptLine(script, SCRIPT_LINE_DS_ROUND_START);
             script->mWatchTimeLimit = TRUE;
-            params->mState = 9;
+            params->mState = DS_SCRIPT_STATE_LIST_START_WAIT;
             return;
-        case 9:
+        case DS_SCRIPT_STATE_LIST_START_WAIT:
             if (!script->mScript.mFinished) {
                 return;
             }
-            script->mScriptData.mState = 1;
+            script->mScriptData.mState = DS_SCRIPT_STATE_IDLE;
             script->mWaitFrames = 0;
             return;
-        case 0xa:
-            StartScriptLine(script, 0x1b);
-            params->mState = 0xb;
+        case DS_SCRIPT_STATE_LIST_TRICK_OK:
+            StartScriptLine(script, SCRIPT_LINE_DS_LIST_TRICK_OK);
+            params->mState = DS_SCRIPT_STATE_LIST_TRICK_WAIT;
             if (script->mListNumber < script->mListCount) {
                 SetDogShowPointBg(2);
             }
             script->mListNumber++;
             return;
-        case 0xb:
+        case DS_SCRIPT_STATE_LIST_TRICK_WAIT:
             if (!script->mScript.mFinished) {
                 return;
             }
             if (script->mListNumber <= script->mListCount) {
-                params->mState = 0xc;
+                params->mState = DS_SCRIPT_STATE_LIST_NEXT_TRICK;
                 return;
             }
-            script->mScriptData.mState = 1;
+            script->mScriptData.mState = DS_SCRIPT_STATE_IDLE;
             script->mWaitFrames = 0;
             return;
-        case 0xc:
+        case DS_SCRIPT_STATE_LIST_NEXT_TRICK:
             if (script->mSecondsRemaining >= 4) {
-                StartScriptLine(script, 0x1d);
+                StartScriptLine(script, SCRIPT_LINE_DS_NEXT_TRICK);
             }
-            script->mScriptData.mState = 1;
+            script->mScriptData.mState = DS_SCRIPT_STATE_IDLE;
             script->mWaitFrames = 0;
             return;
-        case 0xd:
+        case DS_SCRIPT_STATE_LIST_END:
             if (!script->mScript.mFinished) {
                 return;
             }
-            StartScriptLine(script, 0x1c);
-            params->mState = 7;
+            StartScriptLine(script, SCRIPT_LINE_DS_LIST_END);
+            params->mState = DS_SCRIPT_STATE_ROUND_OVER;
             return;
-        case 0xe:
-            StartScriptLine(script, 0x14);
+        case DS_SCRIPT_STATE_HOLD_START:
+            StartScriptLine(script, SCRIPT_LINE_DS_ROUND_START);
             script->mWatchTimeLimit = TRUE;
             if (script->mScript.mFinished) {
-                script->mScriptData.mState = 1;
+                script->mScriptData.mState = DS_SCRIPT_STATE_IDLE;
                 script->mWaitFrames = 0;
             }
             return;
-        case 0xf:
-            StartScriptLine(script, 0x1f);
+        case DS_SCRIPT_STATE_HOLD_TRICK_OK:
+            StartScriptLine(script, SCRIPT_LINE_DS_HOLD_BEGIN);
             script->mHoldFrames = 0;
-            params->mState = 0x10;
+            params->mState = DS_SCRIPT_STATE_HOLDING;
             return;
-        case 0x10:
+        case DS_SCRIPT_STATE_HOLDING:
             waitFrames = script->mHoldFrames;
             script->mHoldFrames = waitFrames + 1;
             if (waitFrames >= (u32) (gPanel->mDogShowPointText.mHoldSeconds * 0x3c)) {
@@ -312,73 +312,73 @@ void UpdateDogShowScript(struct ScriptScene *script) {
                 return;
             }
             if (waitFrames < 0x262) {
-                StartScriptLine(script, 0x20);
+                StartScriptLine(script, SCRIPT_LINE_DS_HOLDING_FIRST);
                 return;
             }
             if (waitFrames < 0x38e) {
-                StartScriptLine(script, 0x21);
+                StartScriptLine(script, SCRIPT_LINE_DS_HOLDING_SECOND);
                 return;
             }
             if (waitFrames >= 0x4ba) {
                 return;
             }
-            StartScriptLine(script, 0x22);
+            StartScriptLine(script, SCRIPT_LINE_DS_HOLDING_THIRD);
             return;
-        case 0x11:
-            StartScriptLine(script, 0x23);
+        case DS_SCRIPT_STATE_HOLD_STOPPED:
+            StartScriptLine(script, SCRIPT_LINE_DS_HOLD_DONE);
             return;
-        case 0x12:
-            StartScriptLine(script, 0x24);
-            params->mState = 7;
+        case DS_SCRIPT_STATE_HOLD_END:
+            StartScriptLine(script, SCRIPT_LINE_DS_HOLD_END);
+            params->mState = DS_SCRIPT_STATE_ROUND_OVER;
             return;
-        case 0x13:
+        case DS_SCRIPT_STATE_FREE_START:
             script->mWatchTimeLimit = TRUE;
-            StartScriptLine(script, 0x14);
+            StartScriptLine(script, SCRIPT_LINE_DS_ROUND_START);
             if (!script->mScript.mFinished) {
                 return;
             }
-            script->mScriptData.mState = 1;
+            script->mScriptData.mState = DS_SCRIPT_STATE_IDLE;
             script->mWaitFrames = 0;
             return;
-        case 0x14:
-            StartScriptLine(script, 0x25);
-            params->mState = 0x15;
+        case DS_SCRIPT_STATE_FREE_TRICK:
+            StartScriptLine(script, SCRIPT_LINE_DS_FREE_TRICK);
+            params->mState = DS_SCRIPT_STATE_FREE_TRICK_WAIT;
             return;
-        case 0x15:
+        case DS_SCRIPT_STATE_FREE_TRICK_WAIT:
             if (!script->mScript.mFinished) {
                 return;
             }
             if (script->mSecondsRemaining >= 4) {
-                StartScriptLine(script, 0x1d);
+                StartScriptLine(script, SCRIPT_LINE_DS_NEXT_TRICK);
             }
-            params->mState = 0x16;
+            params->mState = DS_SCRIPT_STATE_FREE_WAIT;
             return;
-        case 0x17:
+        case DS_SCRIPT_STATE_FREE_TIME_UP:
             script->mWatchTimeLimit = FALSE;
-            StartScriptLine(script, 0x26);
+            StartScriptLine(script, SCRIPT_LINE_DS_FREE_TIME_UP);
             RequestPanel(PANEL_ID_TIME_UP);
             PlayDogShowFreeTimeUpMusic();
-            params->mState = 0x18;
+            params->mState = DS_SCRIPT_STATE_FREE_TIME_UP_WAIT;
             return;
-        case 0x18:
+        case DS_SCRIPT_STATE_FREE_TIME_UP_WAIT:
             if (!script->mScript.mFinished) {
                 return;
             }
-            params->mState = 0x19;
+            params->mState = DS_SCRIPT_STATE_FREE_JUDGE_WAIT;
             script->mJudgeTimer = 0x5a;
             PlayDogShowFreeRoundEndMusic();
             ClosePanel();
             return;
-        case 0x19:
+        case DS_SCRIPT_STATE_FREE_JUDGE_WAIT:
             endTimer = script->mJudgeTimer;
             if (endTimer > 0) {
                 script->mJudgeTimer = endTimer - 1;
                 return;
             }
-            params->mState = 0x1a;
+            params->mState = DS_SCRIPT_STATE_FREE_JUDGE;
             OpenDogShowJudge();
             return;
-        case 0x1a:
+        case DS_SCRIPT_STATE_FREE_JUDGE:
             windows = gPanel;
             if (windows->mPanelId != PANEL_ID_DS_JUDGE) {
                 return;
@@ -386,10 +386,10 @@ void UpdateDogShowScript(struct ScriptScene *script) {
             if (windows->mState != 3) {
                 return;
             }
-            StartScriptLine(script, 0x27);
+            StartScriptLine(script, SCRIPT_LINE_DS_FREE_JUDGE);
             return;
         case 0:
-        case 0x16:
+        case DS_SCRIPT_STATE_FREE_WAIT:
         default:
             return;
     }
@@ -522,31 +522,31 @@ void InitScriptScene(struct ScriptScene *state) {
     switch (line) {
         case 4:
         case 5:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
-        case 0xc:
-        case 0xe:
-        case 0xf:
-            SetConsoleMessageFile(2, 2, 4);
+        case SCRIPT_LINE_DC_START:
+        case SCRIPT_LINE_DC_CATCH:
+        case SCRIPT_LINE_DC_POINTS:
+        case SCRIPT_LINE_DC_TIME_LEFT:
+        case SCRIPT_LINE_DC_TIME_LEFT_NEXT:
+        case SCRIPT_LINE_DC_TIME_UP:
+        case SCRIPT_LINE_DC_END:
+        case SCRIPT_LINE_COMPE_END:
+            SetConsoleMessageFile(2, 2, MESSAGE_FILE_EVENT);
             break;
-        case 0x10:
-        case 0x11:
-        case 0x12:
-            SetConsoleMessageFile(2, 2, 6);
+        case SCRIPT_LINE_AG_START:
+        case SCRIPT_LINE_AG_TIME_OUT:
+        case SCRIPT_LINE_AG_COURSE_DONE:
+            SetConsoleMessageFile(2, 2, MESSAGE_FILE_AGILITY);
             break;
-        case 0x13:
-            SetConsoleMessageFile(2, 2, 5);
+        case SCRIPT_LINE_DS_START:
+            SetConsoleMessageFile(2, 2, MESSAGE_FILE_DOGSHOW);
             break;
-        case 0x14:
+        case SCRIPT_LINE_DS_ROUND_START:
             OpenDogShowPoint();
             break;
     }
     InitScriptMessage(&state->mScript);
     StartScriptLine(state, params->mNextLineId);
-    params->mNextLineId = 0;
+    params->mNextLineId = SCRIPT_LINE_NONE;
     SetKeepBackButtonVisible(FALSE);
 }
 
@@ -570,9 +570,9 @@ void UpdateScriptSceneMain(struct ScriptScene *script) {
 
     params = &script->mScriptData;
     line = params->mNextLineId;
-    if (line != 0) {
+    if (line != SCRIPT_LINE_NONE) {
         StartScriptLine(script, line);
-        params->mNextLineId = 0;
+        params->mNextLineId = SCRIPT_LINE_NONE;
     }
     UpdateScriptMessage(&script->mScript);
     mode = gConsole->mMode;

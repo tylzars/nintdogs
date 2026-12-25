@@ -14,6 +14,21 @@
 #include "main/code_020d6808.h"
 #include "main/code_020dbb00.h"
 
+#define SCRIPT_BRANCH_BREED 4
+#define SCRIPT_BRANCH_COMPE_CLASS 5
+#define SCRIPT_BRANCH_IS_AGILITY 6
+#define SCRIPT_BRANCH_WIN_STREAK 7
+#define SCRIPT_BRANCH_DOG_POINTS 0x7d0
+#define SCRIPT_BRANCH_ROPE_HEIGHT 0x13ed
+#define SCRIPT_BRANCH_DC_CATCH_KIND 0x13ee
+#define SCRIPT_BRANCH_TIME_LEFT 0x13ef
+#define SCRIPT_BRANCH_DC_COUNT_OPEN 0x13f0
+#define SCRIPT_BRANCH_DC_CATCH_POINTS 0x13f1
+#define SCRIPT_BRANCH_PLACE 0x13f2
+#define SCRIPT_BRANCH_THROW_DISTANCE 0x13f4
+#define SCRIPT_BRANCH_DS_TRICK_VALUE 0x1771
+#define SCRIPT_BRANCH_BEST_JUDGE 0x1772
+
 struct SceneHandlers gLiveTestSceneHandlers = {0,
                                                'Test',
                                                'Live',
@@ -311,10 +326,10 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
 
     branch = 0xffff;
     switch (branchId) {
-        case 4:
+        case SCRIPT_BRANCH_BREED:
             branch = GetScriptBreedBranch();
             break;
-        case 0x13f2:
+        case SCRIPT_BRANCH_PLACE:
             branch = (u16) (gFieldWork->mCompeArgs->mPlace - 1);
             break;
         case 0x13f3:
@@ -324,7 +339,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
                 branch = 1;
             }
             break;
-        case 7:
+        case SCRIPT_BRANCH_WIN_STREAK:
             saveData = GetDogSaveData(GetDogObject(gFieldSetup->mDogIndex));
             record = NULL;
             compeKind = gFieldSetup->mCompeKind;
@@ -347,24 +362,24 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
                 branch = 1;
             }
             break;
-        case 0x7d0:
+        case SCRIPT_BRANCH_DOG_POINTS:
             dog = GetDogObject(gFieldSetup->mDogIndex);
             if (dog != NULL) {
                 dogPoints = GetDogPoints(dog);
                 branch = dogPoints <= 0x3c ? 2 : dogPoints <= 0x78;
             }
             break;
-        case 0x13f0:
+        case SCRIPT_BRANCH_DC_COUNT_OPEN:
             if (IsDcCountTxtOpen()) {
                 branch = 0;
             } else {
                 branch = 1;
             }
             break;
-        case 0x13ed:
+        case SCRIPT_BRANCH_ROPE_HEIGHT:
             branch = (u16) GetRopeItemPoint1Height(GetItemOrNull_inline(gFieldControl->mItemIndex));
             break;
-        case 0x13ee:
+        case SCRIPT_BRANCH_DC_CATCH_KIND:
             catchCase = gFieldControl->mCatchKind + 1;
             switch (catchCase) {
                 case 3:
@@ -381,16 +396,16 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
                     break;
             }
             break;
-        case 0x13f4:
+        case SCRIPT_BRANCH_THROW_DISTANCE:
             distance = FROM_FIXED12(GetDiscThrowDistance());
             branch = distance == 0 ? 0 : distance < 0xa ? 1 : distance < 0x46 ? 2 : 3;
             break;
-        case 0x13ef:
+        case SCRIPT_BRANCH_TIME_LEFT:
             roundedFrames = gFieldWork->mModeWork->mTimer + 0x3b;
             seconds = roundedFrames / 0x3c;
             branch = seconds == 0 ? 0 : seconds <= 0xa ? 1 : seconds <= 0x14 ? 2 : seconds <= 0x1e ? 3 : 4;
             break;
-        case 0x13f1:
+        case SCRIPT_BRANCH_DC_CATCH_POINTS:
             control = gFieldControl;
             catchPoints = control->mCatchPoints;
             if (catchPoints == 0) {
@@ -400,7 +415,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
                 branch = catchPoints <= 6 ? 2 : 3;
             }
             break;
-        case 5:
+        case SCRIPT_BRANCH_COMPE_CLASS:
             compeClass = gFieldWork->mCompeClass;
             switch (compeClass) {
                 case 1:
@@ -420,7 +435,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
                     break;
             }
             break;
-        case 6:
+        case SCRIPT_BRANCH_IS_AGILITY:
             if (gFieldSetup->mCompeKind == COMPE_KIND_AGILITY) {
                 branch = 0;
             } else {
@@ -432,10 +447,10 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             modeValue = modeWork->mKind == FIELD_WORK_KIND_DOG_SHOW ? modeWork->mUnk_20 : 0;
             branch = (u16) modeValue;
             break;
-        case 0x1771:
+        case SCRIPT_BRANCH_DS_TRICK_VALUE:
             branch = GetDogShowTrickValue();
             break;
-        case 0x1772:
+        case SCRIPT_BRANCH_BEST_JUDGE:
             panel = gPanel;
             scores = &panel->mDogShowJudgeScores;
             firstScore = panel->mDogShowJudgeScores.mFirstJudgeScore;

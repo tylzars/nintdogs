@@ -54,38 +54,38 @@ void EnterNextFieldState(struct FieldControl *control) {
             break;
         case FIELD_STATE_SAVE_CONFIRM:
             reg_GX_POWCNT |= 0x8000;
-            OpenMessageWindow(0, 0x4c4, NULL, NULL, NULL);
+            OpenMessageWindow(MESSAGE_FILE_STAT, 0x4c4, NULL, NULL, NULL);
             break;
         case FIELD_STATE_LEAVE_CONFIRM:
             messageFieldMode = gFieldSetup->mMode;
             switch (messageFieldMode) {
                 case FIELD_MODE_WALK_PARK:
                     if (control->mLeaveTimer != FIELD_TIMER_EXPIRED) {
-                        OpenMessageWindow(2, 0xd50, NULL, NULL, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd50, NULL, NULL, NULL);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd50, 1, GetFieldDogNameInsert, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xd50, 1, GetFieldDogNameInsert, TRUE);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd50, 1, GetFieldDogNameInsert, TRUE);
                     }
                     break;
                 case FIELD_MODE_AGILITY:
                     if (control->mLeaveTimer != FIELD_TIMER_EXPIRED) {
-                        OpenMessageWindow(6, 0x1edd, NULL, NULL, TRUE);
+                        OpenMessageWindow(MESSAGE_FILE_AGILITY, 0x1edd, NULL, NULL, TRUE);
                     } else if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                        OpenMessageWindow(6, 0x1ede, NULL, GetFieldDogNameInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_AGILITY, 0x1ede, NULL, GetFieldDogNameInsert, NULL);
                     } else {
-                        OpenMessageWindow(6, 0x1ede, 0, GetFieldDogNameInsert, TRUE);
+                        OpenMessageWindow(MESSAGE_FILE_AGILITY, 0x1ede, 0, GetFieldDogNameInsert, TRUE);
                     }
                     break;
                 case FIELD_MODE_NET_PLAY:
                     if (control->mGuestStayTimer != FIELD_TIMER_EXPIRED) {
-                        OpenMessageWindow(2, 0xd16, NULL, NULL, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd16, NULL, NULL, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xd17, NULL, GetFieldMessageInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd17, NULL, GetFieldMessageInsert, NULL);
                     }
                     break;
                 case FIELD_MODE_KENNEL_HOME:
-                    OpenMessageWindow(2, 0xc8b, NULL, NULL, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc8b, NULL, NULL, NULL);
                     break;
             }
             break;
@@ -105,7 +105,7 @@ void EnterNextFieldState(struct FieldControl *control) {
                     }
                     break;
                 case FIELD_MODE_NET_PLAY:
-                    OpenMessageWindow(2, 0xcf9, NULL, GetNewItemMessageInsert, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xcf9, NULL, GetNewItemMessageInsert, NULL);
                     RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_ITEM_HOLDER);
                     control->mItemId = ITEM_KIND_ITEM_BOX_B;
                     if (control->mItemId != ITEM_KIND_NONE) {
@@ -117,7 +117,7 @@ void EnterNextFieldState(struct FieldControl *control) {
                     }
                     break;
                 default:
-                    OpenMessageWindow(2, 0xce4, NULL, GetNewItemMessageInsert, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xce4, NULL, GetNewItemMessageInsert, NULL);
                     EndBroughtItemWait();
                     RequestDogCameraMode(&GetFieldCamera()->mDogCamera, DOG_CAMERA_MODE_ITEM_HOLDER);
                     control->mItemId = ITEM_KIND_ITEM_BOX_A;
@@ -133,7 +133,7 @@ void EnterNextFieldState(struct FieldControl *control) {
             control->mNewItemStep = 0;
             break;
         case FIELD_STATE_VOICE_MESSAGE:
-            OpenMessageWindow(2, 0xcfb, NULL, GetVoiceMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xcfb, NULL, GetVoiceMessageInsert, NULL);
             break;
         case FIELD_STATE_TUTORIAL:
             reg_GX_POWCNT |= 0x8000;
@@ -141,13 +141,13 @@ void EnterNextFieldState(struct FieldControl *control) {
             switch (tutorialStep) {
                 case TUTORIAL_STEP_HOME_START:
                     if (GetTutorialStage() >= 1) {
-                        OpenMessageWindow(2, 0xc26, 1, GetFieldTagText, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc26, 1, GetFieldTagText, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xc26, NULL, GetFieldTagText, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc26, NULL, GetFieldTagText, NULL);
                     }
                     break;
                 case TUTORIAL_STEP_PRACTICE_TIMEOUT:
-                    OpenMessageWindow(2, 0xc54, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc54, NULL, GetFieldTagText, NULL);
                     break;
                 case TUTORIAL_STEP_TRICK_LEARNED:
                     RequestWallpaperScene();
@@ -168,13 +168,13 @@ void EnterNextFieldState(struct FieldControl *control) {
             tutorialMessageStep = control->mTutorialStep;
             switch (tutorialMessageStep) {
                 case TUTORIAL_STEP_WAIT_LESSON_TRICK:
-                    OpenMessageWindow(2, 0xc4e, 1, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc4e, 1, GetFieldTagText, NULL);
                     break;
                 case TUTORIAL_STEP_PRACTICE:
-                    OpenMessageWindow(2, 0xc52, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc52, NULL, GetFieldTagText, NULL);
                     break;
                 case TUTORIAL_STEP_VOICE_PRACTICE:
-                    OpenMessageWindow(2, 0xc58, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc58, NULL, GetFieldTagText, NULL);
                     break;
             }
             break;
@@ -250,7 +250,7 @@ void EnterNextFieldState(struct FieldControl *control) {
             break;
         case FIELD_STATE_SCRIPT:
             reg_GX_POWCNT |= 0x8000;
-            RequestScriptScene(2);
+            RequestScriptScene(SCRIPT_LINE_SCENE_ONLY);
             break;
         case FIELD_STATE_DOG_INFO:
             reg_GX_POWCNT |= 0x8000;
@@ -275,19 +275,19 @@ void EnterNextFieldState(struct FieldControl *control) {
             RequestKeyboardScene(0xb, 0, NULL);
             break;
         case FIELD_STATE_TRICK_NAMED:
-            OpenMessageWindow(2, 0xc20, NULL, GetTrickMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc20, NULL, GetTrickMessageInsert, NULL);
             break;
         case FIELD_STATE_WALK_ROUTE:
             RejectWalkRoute();
             reg_GX_POWCNT |= 0x8000;
-            OpenMessageWindow(7, 0x1f41, NULL, NULL, TRUE);
+            OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f41, NULL, NULL, TRUE);
             SetWalkDogAction80();
             HideLeadsAndCollars();
             break;
         case FIELD_STATE_WALK_ROUTE_CONFIRM:
             reg_GX_POWCNT &= ~0x8000;
             ResetMessageWindow();
-            OpenMessageWindow(7, 0x1f42, NULL, NULL, TRUE);
+            OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f42, NULL, NULL, TRUE);
             SetWalkDogAction81();
             ResetAndShowLeads();
             break;
@@ -297,26 +297,26 @@ void EnterNextFieldState(struct FieldControl *control) {
         case FIELD_STATE_WALK_RETURN:
             trainerPoints = GetTrainerPoints();
             if (trainerPoints <= 0x77) {
-                OpenMessageWindow(7, 0x1f5e, NULL, GetWalkReturnMessageInsert, NULL);
+                OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f5e, NULL, GetWalkReturnMessageInsert, NULL);
             } else if (trainerPoints <= 0x12b) {
-                OpenMessageWindow(7, 0x1f5f, NULL, GetWalkReturnMessageInsert, NULL);
+                OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f5f, NULL, GetWalkReturnMessageInsert, NULL);
             } else if (trainerPoints <= 0x1f3) {
-                OpenMessageWindow(7, 0x1f60, NULL, GetWalkReturnMessageInsert, NULL);
+                OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f60, NULL, GetWalkReturnMessageInsert, NULL);
             } else {
                 walkedMinSteps = HasWalkedMinSteps();
                 if (walkedMinSteps) {
                     stepGain = GetWalkStepGain();
                     if (stepGain >= 6) {
-                        OpenMessageWindow(7, 0x1f57, NULL, GetWalkReturnMessageInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f57, NULL, GetWalkReturnMessageInsert, NULL);
                     } else if (stepGain >= 5) {
-                        OpenMessageWindow(7, 0x1f56, NULL, GetWalkReturnMessageInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f56, NULL, GetWalkReturnMessageInsert, NULL);
                     } else if (stepGain >= 1) {
-                        OpenMessageWindow(7, 0x1f55, NULL, GetWalkReturnMessageInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f55, NULL, GetWalkReturnMessageInsert, NULL);
                     } else {
-                        OpenMessageWindow(7, 0x1f58, NULL, GetWalkReturnMessageInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f58, NULL, GetWalkReturnMessageInsert, NULL);
                     }
                 } else {
-                    OpenMessageWindow(7, 0x1f59, NULL, GetWalkReturnMessageInsert, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f59, NULL, GetWalkReturnMessageInsert, NULL);
                 }
             }
             break;

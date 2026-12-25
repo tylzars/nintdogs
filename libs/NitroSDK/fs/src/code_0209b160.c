@@ -90,7 +90,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
         case KENNEL_TOP_STATE_INPUT:
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
-            if (windowState != 1 && windowState != 8) {
+            if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
                 isSliding = FALSE;
             }
             if (isSliding) {
@@ -166,7 +166,7 @@ void UpdateKennelTopSceneMain(struct KennelTopScene *scene) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            OpenMessageWindow(8, 0x238c, 1, NULL, TRUE);
+            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x238c, 1, NULL, TRUE);
             scene->mState = KENNEL_TOP_STATE_INPUT;
             return;
         case KENNEL_TOP_STATE_FADE_CELL_2:
@@ -201,12 +201,12 @@ void SetupKennelTopSceneEnter(struct KennelTopScene *scene) {
     }
     if (*greetingShown == 0) {
         if (!HasAnyDog() && !gKennelIntroShown) {
-            OpenMessageWindow(8, 0x235a, 0, NULL, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x235a, 0, NULL, FALSE);
             gConsole->mFadeLevel = 0x10;
             gKennelIntroShown = TRUE;
             scene->mShowsIntro = TRUE;
         } else {
-            OpenMessageWindow(8, 0x238c, 0, NULL, TRUE);
+            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x238c, 0, NULL, TRUE);
         }
         *greetingShown = TRUE;
     }

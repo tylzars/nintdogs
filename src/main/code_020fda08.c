@@ -270,7 +270,7 @@ void InitKeyboardScene(struct KeyboardScene *keyboard) {
     gKeyboardText[0] = 0;
     LoadConsoleArchive(CONSOLE_ARCHIVE_KEYBOARD);
     HideKeepBackAndNumber();
-    SetConsoleMessageFile(2, 0, 0);
+    SetConsoleMessageFile(2, 0, MESSAGE_FILE_STAT);
     InitKeyboardText(keyboard);
     SetupKeyboardLayout(keyboard, gConsole->mKeyboardSettings.mLayout, FALSE);
     source = settings->mInitialText;

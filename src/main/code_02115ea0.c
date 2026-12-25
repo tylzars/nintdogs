@@ -17,7 +17,7 @@
 #include "code_020a7924.h"
 
 static inline BOOL IsRecordMessageReady(void) {
-    return gMessageWindow->mState != 0 && gMessageWindow->mIsMainScreen != FALSE;
+    return gMessageWindow->mState != MESSAGE_WINDOW_STATE_CLOSED && gMessageWindow->mIsMainScreen != FALSE;
 }
 
 static inline void SetRecordArmFromSound(struct ItemObject *item) {
@@ -119,7 +119,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
         }
     }
     if (item->mStatus.mKind == ITEM_KIND_RECORD_WHITE) {
-        if (gMessageWindow->mState == 2 && IsRecordMessageReady()) {
+        if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT && IsRecordMessageReady()) {
             SetKeepTouchEnabled(TRUE);
         } else {
             SetKeepTouchEnabled(FALSE);
@@ -240,7 +240,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             }
             button = RectTableFindContaining(player->mButtonRects, gFieldControl->mTouchOffsetX + 0x80,
                                              0x60 - gFieldControl->mTouchOffsetY);
-            if (gMessageWindow->mState != 2 || !IsRecordMessageReady()) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT || !IsRecordMessageReady()) {
                 button = -1;
             }
             if (player->mArmAngle >= RECORD_ARM_ANGLE_PLAY_START && player->mArmAngle <= RECORD_ARM_ANGLE_MAX) {
@@ -261,7 +261,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             if (button != 2) {
                 return;
             }
-            OpenMessageWindow(2, 0xdac, 0, NULL, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xdac, 0, NULL, FALSE);
             player->mState = RECORD_STATE_CONFIRM_ERASE;
             player->mCells[8].mVisible = TRUE;
             player->mCells[9].mVisible = TRUE;
@@ -390,7 +390,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            if (gMessageWindow->mChoice == 0) {
+            if (gMessageWindow->mChoice == MESSAGE_CHOICE_FIRST) {
                 EraseVoice();
             }
             player->mCells[10].mVisible = TRUE;
@@ -403,7 +403,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
             }
             player->mPrevState = player->mState;
             player->mState = RECORD_STATE_IDLE;
-            OpenMessageWindow(2, 0xdac, 1, NULL, TRUE);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xdac, 1, NULL, TRUE);
             break;
     }
 }

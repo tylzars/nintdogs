@@ -77,7 +77,7 @@ void ScoreDiscCatch(s32 catchKind) {
             PlayAreaLevelSound(AREA_LEVEL_SOUND_DISC_CATCH_GRADE_1, gainedPoints);
             break;
     }
-    SetScriptLine(9);
+    SetScriptLine(SCRIPT_LINE_DC_POINTS);
 }
 
 s32 GetFieldItemState(void) {

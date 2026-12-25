@@ -134,7 +134,7 @@ void InitConsoleTestScreen(void) {
     display = CreateConsoleTestDisplay(heap);
     InitConsoleTestWork(heap, 2);
     if (gConsoleTestWork->mKind == 0) {
-        LoadMessageFile(heap, 7);
+        LoadMessageFile(heap, MESSAGE_FILE_WALKING);
     }
     InitDisplayFromSettings(display);
     gConsoleTestWork->mScene = CreateConsoleTestScene(heap);

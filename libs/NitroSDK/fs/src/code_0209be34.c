@@ -98,7 +98,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
                 break;
         }
         PlayCommonSound(COMMON_SOUND_SHOP_CONFIRM);
-        OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, FALSE);
+        OpenMessageWindow(MESSAGE_FILE_SHOP, messageId, messageArg, GetShopMessageInsert, FALSE);
         return;
     }
     if (rect != scene->mCancelRect) {
@@ -572,9 +572,9 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
     if (params->mShopKind != SHOP_KIND_KENNEL) {
-        SetConsoleMessageFile(2, 0, 3);
+        SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     }
-    SetConsoleMessageFile(2, 1, 8);
+    SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
     scene->mMoney = GetMoney();
     ResetTextBoxes();
     if (*singleItem == 0) {

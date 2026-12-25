@@ -78,7 +78,7 @@ void InitDogShowPoint(struct DogShowPointScreen *screen) {
     SetLayerLabelLayout(0, labels);
     SetLayerNceData(CELL_LAYER_MAIN, objBank);
     SetLayerPalette(0, palette);
-    SetConsoleMessageFile(0, 0, 5);
+    SetConsoleMessageFile(0, 0, MESSAGE_FILE_DOGSHOW);
     InitNumberDisplay(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, FALSE, 0xc);
     screen->mTextBox = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mObjCharOffsets[0]);
     FillObjTextBox(screen->mTextBox, 0);
@@ -90,7 +90,7 @@ void InitDogShowPoint(struct DogShowPointScreen *screen) {
 
 // Ends the hold round once the dog stops doing the named trick.
 void FinishDogShowHoldRound(void) {
-    gConsole->mScriptData.mState = 0x11;
+    gConsole->mScriptData.mState = DS_SCRIPT_STATE_HOLD_STOPPED;
     SetDogShowPointBg(1);
 }
 

@@ -176,8 +176,8 @@ void InitTrainingScreen(s32 category) {
     SetDebugMonitorCallback(3, NopTrainingCallback3);
     InitDisplayFromSettings(CreateTrainingDisplay(heap));
     reg_GX_POWCNT |= 0x8000;
-    LoadMessageFile(heap, 0xa);
-    LoadMessageFile(heap, 0);
+    LoadMessageFile(heap, MESSAGE_FILE_VIDEO);
+    LoadMessageFile(heap, MESSAGE_FILE_STAT);
     CreateConsole(CONSOLE_MODE_TRAINING, heap);
     mainOam = CreateOamBuffer(heap, 0x80);
     subOam = CreateOamBuffer(heap, 0x80);

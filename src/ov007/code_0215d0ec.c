@@ -304,7 +304,7 @@ void UpdateRelayFinish(void) {
             NopRelayReceivedRecord(gRelayRecvRecord);
         }
         NopUpdateRelayFinish();
-        OpenMessageWindow(0, 0x4b1, 0, NULL, FALSE);
+        OpenMessageWindow(MESSAGE_FILE_STAT, 0x4b1, 0, NULL, FALSE);
         WriteSaveEntryFooter(0, 0, 0);
         StartSaveQueue();
         QueueSaveEntry(0, 0, 0, TRUE);

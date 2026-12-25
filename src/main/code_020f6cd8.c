@@ -13,6 +13,21 @@
 #include "main/code_020d6808.h"
 #include "main/code_020ee564.h"
 
+#define SCRIPT_TAG_OWNER_NAME 0x30000
+#define SCRIPT_TAG_DOG_NAME 0x30002
+#define SCRIPT_TAG_BREED_NAME 0x30003
+#define SCRIPT_TAG_SEX_WORD 0x30005
+#define SCRIPT_TAG_COMPE_SCORE 0x30008
+#define SCRIPT_TAG_POINTS 0x30009
+#define SCRIPT_TAG_CATCH_COUNT 0x3000b
+#define SCRIPT_TAG_DS_TRICK 0x3000d
+#define SCRIPT_TAG_COMPE_NAME 0x3000e
+#define SCRIPT_TAG_COMPE_CLASS 0x3000f
+#define SCRIPT_TAG_COMPE_TIME 0x30010
+#define SCRIPT_TAG_HOLD_SECONDS 0x30011
+#define SCRIPT_TAG_PRIZE_MONEY 0x30012
+#define SCRIPT_TAG_WIN_STREAK 0x30013
+
 #define DOG_SHOW_TRICK_SIT 1
 #define DOG_SHOW_TRICK_OTE 2
 #define DOG_SHOW_TRICK_DOWN 4
@@ -260,7 +275,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
 
     text = L"[\x30ab\x30cd\x3061\x3083\x3093]";
     switch (tag) {
-        case 0x30000:
+        case SCRIPT_TAG_OWNER_NAME:
             if (entry == 0) {
                 return GetOwnerName();
             }
@@ -273,7 +288,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 gMessageFiles->mMessages[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mNameMessageId,
                 1);
-        case 0x30002:
+        case SCRIPT_TAG_DOG_NAME:
             if (entry == 0) {
                 return GetDogName(gFieldSetup->mDogIndex);
             }
@@ -286,7 +301,7 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 gMessageFiles->mMessages[13],
                 ((struct NpcDogEntry *) gNpcDogs)[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mNameMessageId,
                 NULL);
-        case 0x30003:
+        case SCRIPT_TAG_BREED_NAME:
             if (entry == 0) {
                 return GetBreedName(GetDogBreedBySlot(gFieldSetup->mDogIndex));
             }
@@ -296,13 +311,13 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 isAlternate = FALSE;
             }
             return GetBreedName(gNpcDogs[FindCompeEntrant(entry, isAlternate)->mNpcDogIndex].mBreed);
-        case 0x30005:
+        case SCRIPT_TAG_SEX_WORD:
             return GetDogSexWord(GetDogSexBySlot(gFieldSetup->mDogIndex), entry);
-        case 0x30008:
+        case SCRIPT_TAG_COMPE_SCORE:
             return GetCompeScoreText(entry);
-        case 0x3000d:
+        case SCRIPT_TAG_DS_TRICK:
             return GetDogShowRoundTrickText(entry);
-        case 0x3000e:
+        case SCRIPT_TAG_COMPE_NAME:
             value = gFieldSetup->mCompeKind;
             messageId = 0;
             switch (value) {
@@ -319,9 +334,9 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                     break;
             }
             return GetMessageTextById(gMessageFiles->mMessages[0], messageId, NULL);
-        case 0x3000f:
+        case SCRIPT_TAG_COMPE_CLASS:
             return GetCompeClassText(entry);
-        case 0x30010:
+        case SCRIPT_TAG_COMPE_TIME:
             if (entry == 0) {
                 record = gFieldWork->mCompeArgs;
                 if (record) {
@@ -340,23 +355,23 @@ void *GetScriptTagText(s32 tag, s32 entry) {
                 FormatDecimalWithPoint(FindCompeEntrant(entry, isAlternate)->mTime * 0x64 / 0x3c, gScriptTimeText, 2);
             }
             return gScriptTimeText;
-        case 0x30012:
+        case SCRIPT_TAG_PRIZE_MONEY:
             if (entry == 0) {
                 entry = gFieldWork->mCompeArgs->mPlace;
             }
             FormatDecimal(LookupCompePrizeMoney(gFieldSetup->mCompeKind, gFieldWork->mCompeClass, entry) / 100,
                           gScriptPrizeText);
             return gScriptPrizeText;
-        case 0x30011:
+        case SCRIPT_TAG_HOLD_SECONDS:
             FormatDecimal(gPanel->mDogShowPointText.mHoldSeconds, gScriptNumberText);
             return gScriptNumberText;
-        case 0x3000b:
+        case SCRIPT_TAG_CATCH_COUNT:
             FormatDecimal(GetScriptSceneWork(gConsole)->mThrowCount, gScriptNumberText);
             return gScriptNumberText;
-        case 0x30009:
+        case SCRIPT_TAG_POINTS:
             FormatDecimal(GetScriptSceneWork(gConsole)->mDcPoints, gScriptNumberText);
             return gScriptNumberText;
-        case 0x30013:
+        case SCRIPT_TAG_WIN_STREAK:
             return GetCompeWinStreakText(entry);
     }
     return text;

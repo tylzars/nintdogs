@@ -35,7 +35,7 @@ void InitLiveTestScene(struct LiveTestScene *liveTest) {
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     LoadConsoleSubBg(CONSOLE_ARCHIVE_SCRIPT, "/script.NCLR", "/bg_script.NCGR", "", "/bg_script.NSCR");
     ShowScriptTalkKindCell(1);
-    SetConsoleMessageFile(2, 2, 5);
+    SetConsoleMessageFile(2, 2, MESSAGE_FILE_DOGSHOW);
     liveTest->mStateFrames = 0;
     liveTest->mMessageId = 0x1f4;
     liveTest->mVariantIndex = 0;

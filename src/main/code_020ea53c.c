@@ -33,16 +33,16 @@ void UpdateTutorialFieldState(struct FieldControl *control) {
             stepIndex = control->mTutorialStep - 0x13;
             switch (stepIndex) {
                 case 0:
-                    OpenMessageWindow(2, 0xc4f, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc4f, NULL, GetFieldTagText, NULL);
                     return;
                 case 6:
-                    OpenMessageWindow(2, 0xc55, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc55, NULL, GetFieldTagText, NULL);
                     return;
                 case 8:
-                    OpenMessageWindow(2, 0xc56, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc56, NULL, GetFieldTagText, NULL);
                     return;
                 case 9:
-                    OpenMessageWindow(2, 0xc59, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc59, NULL, GetFieldTagText, NULL);
                     return;
                 case 1:
                 case 2:
@@ -109,7 +109,7 @@ void UpdateTutorialPracticeFieldState(struct FieldControl *control) {
             UpdateTutorialStep(control);
             return;
         case FIELD_STEP_CHANGE_STATE:
-            if (gMessageWindow->mState != 0) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_CLOSED) {
                 return;
             }
             if (!IsFieldLeaveDone(control)) {
@@ -255,10 +255,10 @@ void UpdateTrickLearnedFieldState(struct FieldControl *control) {
                 return;
             }
             if (gFieldSetup->mMode == FIELD_MODE_EVENT_DOG) {
-                OpenMessageWindow(2, 0xc53, NULL, GetTrickMessageInsert, NULL);
+                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc53, NULL, GetTrickMessageInsert, NULL);
                 return;
             }
-            OpenMessageWindow(2, 0xc1d, NULL, GetTrickMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1d, NULL, GetTrickMessageInsert, NULL);
             return;
         case FIELD_STEP_MAIN:
             if (!gMessageWindow->mIsClosed) {
@@ -314,7 +314,7 @@ void UpdateTrickNameEntryFieldState(struct FieldControl *control) {
             }
             RequestFieldState(control, FIELD_STATE_TRICK_NAME_RETRY);
             StartFieldLeave(control, FIELD_LEAVE_NONE);
-            OpenMessageWindow(2, 0xc1e, NULL, NULL, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1e, NULL, NULL, NULL);
             return;
         case FIELD_STEP_CHANGE_STATE:
             if (!IsFieldLeaveDone(control)) {
@@ -383,10 +383,10 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     if (gFieldSetup->mMode != FIELD_MODE_EVENT_DOG) {
                         control->mRunStep = 1;
-                        OpenMessageWindow(0, 0x4b0, 0, GetTrickMessageInsert, FALSE);
+                        OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_SAVING, 0, GetTrickMessageInsert, FALSE);
                     } else {
                         RequestFieldState(control, FIELD_STATE_TRICK_NAMED);
                         StartFieldLeave(control, FIELD_LEAVE_NONE);
@@ -399,7 +399,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
                     AddTrickLesson(dogData, &saveData->mDate, &saveData->mTime);
                     SetDogSavePending(dog);
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     RequestFieldState(control, FIELD_STATE_TRICK_NAME_ENTRY);
                     StartFieldLeave(control, FIELD_LEAVE_NONE);
                     ResetKeyboardInput();
@@ -407,7 +407,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
             }
             break;
         case 1:
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             dogIndex = control->mNamedDogIndex;
@@ -439,7 +439,7 @@ void UpdateTrickNameConfirmFieldState(struct FieldControl *control) {
                 return;
             }
             control->mRunStep = 0;
-            OpenMessageWindow(2, 0xc1f, NULL, GetTrickMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1f, NULL, GetTrickMessageInsert, NULL);
             return;
         case FIELD_STEP_MAIN:
             UpdateTrickNameConfirmStep(control);

@@ -22,12 +22,12 @@ void KeyboardSceneBeforeTransfer(struct KeyboardScene *keyboard) {
         return;
     }
     keyboard->mAreLabelsPending = FALSE;
-    confirmText = CopyConsoleMessage(2, 0, 0xc9, 0);
+    confirmText = CopyConsoleMessage(2, 0, MESSAGE_ID_CONFIRM_CANCEL, 0);
     FillObjTextBox(keyboard->mConfirmTextBox, 0);
     if (confirmText) {
         PrintTextBox(0, GetLayerLabelLayout(2), keyboard->mConfirmCell, 0, confirmText);
     }
-    cancelText = CopyConsoleMessage(2, 0, 0xc9, 1);
+    cancelText = CopyConsoleMessage(2, 0, MESSAGE_ID_CONFIRM_CANCEL, 1);
     FillObjTextBox(keyboard->mCancelTextBox, 0);
     if (cancelText) {
         PrintTextBox(0, GetLayerLabelLayout(2), keyboard->mCancelCell, 1, cancelText);

@@ -58,7 +58,7 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
             if (!TryFinishFieldEnter(control)) {
                 return;
             }
-            OpenMessageWindow(9, 0x2711, NULL, GetNetItemMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_NET, 0x2711, NULL, GetNetItemMessageInsert, NULL);
             return;
         case FIELD_STEP_MAIN:
             window = gMessageWindow;
@@ -69,12 +69,12 @@ void UpdateNetItemAskFieldState(struct FieldControl *control) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     RequestFieldState(control, FIELD_STATE_NET_ITEM_PICK);
                     StartFieldLeave(control, FIELD_LEAVE_SUB_FADE);
-                    OpenMessageWindow(9, 0x2712, NULL, NULL, TRUE);
+                    OpenMessageWindow(MESSAGE_FILE_NET, 0x2712, NULL, NULL, TRUE);
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     control->mStep = FIELD_STEP_END_FIELD;
                     control->mStateFrames = 0;
                     control->mExitCode = FIELD_EXIT_DONE;
@@ -129,7 +129,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                             CloseMessageWindow();
                             return;
                         case CONSOLE_ACTION_PICK_ITEM:
-                            OpenMessageWindow(9, 0x2713, NULL, GetNetItemMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_NET, 0x2713, NULL, GetNetItemMessageInsert, NULL);
                             control->mRunStep = 1;
                             return;
                     }
@@ -143,7 +143,7 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                     switch (choice) {
                         default:
                             return;
-                        case 0:
+                        case MESSAGE_CHOICE_FIRST:
                             item = &gFieldControl->mNewItem;
                             item->mKind = gConsole->mItemKind;
                             item->mItemId = gConsole->mItemId;
@@ -151,8 +151,8 @@ void UpdateNetItemPickFieldState(struct FieldControl *control) {
                             control->mStateFrames = 0;
                             control->mExitCode = FIELD_EXIT_DONE;
                             return;
-                        case 1:
-                            OpenMessageWindow(9, 0x2712, NULL, NULL, TRUE);
+                        case MESSAGE_CHOICE_SECOND:
+                            OpenMessageWindow(MESSAGE_FILE_NET, 0x2712, NULL, NULL, TRUE);
                             control->mRunStep = 0;
                             gConsole->mActionRequested = CONSOLE_ACTION_NONE;
                             ResetItemListSelection();
@@ -379,7 +379,7 @@ void UpdateNameEntryFieldState(struct FieldControl *control) {
                         unusable = TRUE;
                     }
                     if (unusable) {
-                        OpenMessageWindow(2, 0xc3a, NULL, GetEmptyMessageInsert, NULL);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc3a, NULL, GetEmptyMessageInsert, NULL);
                         ResetKeyboardInput();
                     } else {
                         SetOwnerName(GetKeyboardText());

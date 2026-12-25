@@ -89,17 +89,17 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     } else {
         window->mScreenFlags = window->mScreenFlags | MESSAGE_WINDOW_SCREEN_SUB;
     }
-    window->mBlendColorIndex = -1;
+    window->mBlendColorIndex = MESSAGE_HIGHLIGHT_NONE;
     tagKind = tagResult.mKind;
     switch (tagKind) {
         case 0:
-            window->mPromptKind = 0;
+            window->mPromptKind = MESSAGE_WINDOW_PROMPT_TIMED;
             window->mEndWaitTimer = tagResult.mEndWaitFrameCount;
             waitScreen = gMessageWindow->mBaseScreenMap;
             QueuePromptRows(window->mIsMainScreen, waitScreen, 0x480);
             break;
         case 3:
-            window->mPromptKind = 5;
+            window->mPromptKind = MESSAGE_WINDOW_PROMPT_TIMED_ANIMATED;
             window->mEndWaitTimer = tagResult.mEndWaitFrameCount;
             window->mAnimFrames = 0;
             window->mAnimFrameIndex = 0;
@@ -123,7 +123,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             }
             window->mEndWaitTimer = 0;
             if (!isButtonOnOtherScreen) {
-                window->mPromptKind = 1;
+                window->mPromptKind = MESSAGE_WINDOW_PROMPT_BUTTON;
                 buttonChars = gMessageWindow->mChars;
                 if (window->mIsMainScreen) {
                     NNS_GfdRegisterNewVramTransferTask(7, 0x1800, buttonChars->mRawData, 0x800);
@@ -141,7 +141,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             } else {
                 window->mScreenFlags = window->mScreenFlags | MESSAGE_WINDOW_SCREEN_MAIN;
                 window->mScreenFlags = window->mScreenFlags | MESSAGE_WINDOW_SCREEN_SUB;
-                window->mPromptKind = 2;
+                window->mPromptKind = MESSAGE_WINDOW_PROMPT_BUTTON_OTHER_SCREEN;
                 NNS_GfdRegisterNewVramTransferTask(7, 0x1800, gMessageWindow->mChars->mRawData, 0x800);
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0x1800, gMessageWindow->mChars->mRawData, 0x800);
                 promptBaseScreen = gMessageWindow->mBaseScreenMap;
@@ -174,7 +174,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                     struct TextAnchor singlePosX;
                     struct TextAnchor singlePosY;
 
-                    window->mPromptKind = 4;
+                    window->mPromptKind = MESSAGE_WINDOW_PROMPT_ONE_CHOICE;
                     singleCanvas = window->mSingleChoiceCanvas;
                     singleText = GetMessageText(window->mMessages, tagResult.mArgs[0]);
                     singlePosX.mValue = gSingleChoicePosX;
@@ -198,7 +198,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                     break;
                 }
                 case 2:
-                    window->mPromptKind = 3;
+                    window->mPromptKind = MESSAGE_WINDOW_PROMPT_TWO_CHOICES;
                     for (choiceIndex = 0; choiceIndex < 2; choiceIndex++) {
                         struct TextAnchor choicePosX;
                         struct TextAnchor choicePosY;
@@ -431,21 +431,21 @@ void UpdateMessageWindow(void) {
     isDismissed = FALSE;
     gMessageWindow->mIsDismissed = isDismissed;
     switch (gMessageWindow->mState) {
-        case 0:
+        case MESSAGE_WINDOW_STATE_CLOSED:
             if (!PrintMessageWindow(gMessageWindow)) {
                 return;
             }
-            gMessageWindow->mState = 1;
+            gMessageWindow->mState = MESSAGE_WINDOW_STATE_SLIDE_IN;
             gMessageWindow->mStateFrames = 0;
             gMessageWindow->mDisplayCallback = SetupMessageWindowSlideIn;
             gMessageWindow->mBrightness = 0;
             gMessageWindow->mScrollY = -0xc0;
             LowerMusicForMessage();
             break;
-        case 1:
+        case MESSAGE_WINDOW_STATE_SLIDE_IN:
             gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
             if (gMessageWindow->mStateFrames >= 0xf) {
-                gMessageWindow->mState = 2;
+                gMessageWindow->mState = MESSAGE_WINDOW_STATE_WAIT;
                 gMessageWindow->mStateFrames = 0;
                 gMessageWindow->mDisplayCallback = FinishMessageWindowSlideIn;
                 gMessageWindow->mBrightness = -8;
@@ -457,9 +457,9 @@ void UpdateMessageWindow(void) {
             ease = gEaseFunctions.mSineInOut(FX_Div(TO_FIXED12(gMessageWindow->mStateFrames), 0xf000));
             gMessageWindow->mScrollY = FROM_FIXED12(MUL_FIXED12_ROUNDED(ease, 0xc0000)) - 0xc0;
             break;
-        case 2:
+        case MESSAGE_WINDOW_STATE_WAIT:
             switch (gMessageWindow->mPromptKind) {
-                case 0:
+                case MESSAGE_WINDOW_PROMPT_TIMED:
                     if (gMessageWindow->mEndWaitTimer > 0) {
                         gMessageWindow->mEndWaitTimer = gMessageWindow->mEndWaitTimer - 1;
                         if (gMessageWindow->mEndWaitTimer <= 0) {
@@ -467,7 +467,7 @@ void UpdateMessageWindow(void) {
                         }
                     }
                     break;
-                case 5:
+                case MESSAGE_WINDOW_PROMPT_TIMED_ANIMATED:
                     gMessageWindow->mAnimFrames = gMessageWindow->mAnimFrames + 1;
                     if (gMessageWindow->mAnimFrames >= 9) {
                         gMessageWindow->mAnimFrames = 0;
@@ -482,7 +482,7 @@ void UpdateMessageWindow(void) {
                         }
                     }
                     break;
-                case 1:
+                case MESSAGE_WINDOW_PROMPT_BUTTON:
                     if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                         x = gTouchState.mX;
                         y = gTouchState.mY;
@@ -495,7 +495,7 @@ void UpdateMessageWindow(void) {
                         PlayCommonSound(COMMON_SOUND_MESSAGE_ADVANCE);
                     }
                     break;
-                case 2:
+                case MESSAGE_WINDOW_PROMPT_BUTTON_OTHER_SCREEN:
                     if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {
                         x = gTouchState.mX;
                         y = gTouchState.mY;
@@ -509,7 +509,7 @@ void UpdateMessageWindow(void) {
                         PlayCommonSound(COMMON_SOUND_MESSAGE_ADVANCE);
                     }
                     break;
-                case 3:
+                case MESSAGE_WINDOW_PROMPT_TWO_CHOICES:
                     if (gMessageWindow->mForcedChoice >= 0) {
                         gMessageWindow->mChoice = gMessageWindow->mForcedChoice;
                         gMessageWindow->mForcedChoice = -1;
@@ -518,16 +518,16 @@ void UpdateMessageWindow(void) {
                     }
                     if (gMessageWindow->mChoice >= 0) {
                         isDismissed = TRUE;
-                        if (gMessageWindow->mChoice != 0) {
-                            gMessageWindow->mBlendColorIndex = 0;
+                        if (gMessageWindow->mChoice != MESSAGE_CHOICE_FIRST) {
+                            gMessageWindow->mBlendColorIndex = MESSAGE_HIGHLIGHT_SECOND;
                             PlayCommonSound(COMMON_SOUND_CANCEL);
                         } else {
-                            gMessageWindow->mBlendColorIndex = 1;
+                            gMessageWindow->mBlendColorIndex = MESSAGE_HIGHLIGHT_FIRST;
                             PlayCommonSound(COMMON_SOUND_CONFIRM);
                         }
                     }
                     break;
-                case 4:
+                case MESSAGE_WINDOW_PROMPT_ONE_CHOICE:
                     if (gMessageWindow->mForcedChoice < 0) {
                         gMessageWindow->mChoice = GetTouchedSingleChoice();
                     } else {
@@ -536,7 +536,7 @@ void UpdateMessageWindow(void) {
                     }
                     if (gMessageWindow->mChoice >= 0) {
                         isDismissed = TRUE;
-                        gMessageWindow->mBlendColorIndex = 1;
+                        gMessageWindow->mBlendColorIndex = MESSAGE_HIGHLIGHT_FIRST;
                         PlayCommonSound(COMMON_SOUND_MESSAGE_SINGLE_CHOICE);
                     }
                     break;
@@ -544,13 +544,13 @@ void UpdateMessageWindow(void) {
             if (!isDismissed) {
                 return;
             }
-            if (gMessageWindow->mState == 2) {
-                gMessageWindow->mState = 3;
+            if (gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
+                gMessageWindow->mState = MESSAGE_WINDOW_STATE_DISMISS;
                 gMessageWindow->mStateFrames = 0;
             }
             gMessageWindow->mIsDismissed = TRUE;
             break;
-        case 3:
+        case MESSAGE_WINDOW_STATE_DISMISS:
             gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
             if (gMessageWindow->mBlendColorIndex >= 0) {
                 BlendChoiceColor(gMessageWindow->mBlendColorIndex, gMessageWindow->mStateFrames, 0xa);
@@ -558,18 +558,18 @@ void UpdateMessageWindow(void) {
             if (gMessageWindow->mStateFrames < 0xa) {
                 return;
             }
-            gMessageWindow->mState = 4;
+            gMessageWindow->mState = MESSAGE_WINDOW_STATE_DISMISS_END;
             gMessageWindow->mStateFrames = 0;
             switch (gMessageWindow->mPromptKind) {
-                case 1:
+                case MESSAGE_WINDOW_PROMPT_BUTTON:
                     QueuePromptRows(gMessageWindow->mIsMainScreen, gMessageWindow->mButtonScreenMap, 0x480);
                     break;
-                case 2:
+                case MESSAGE_WINDOW_PROMPT_BUTTON_OTHER_SCREEN:
                     QueueOtherButtonRows(gMessageWindow->mIsMainScreen, gMessageWindow->mButtonScreenMap, 0x480);
                     break;
             }
             break;
-        case 4:
+        case MESSAGE_WINDOW_STATE_DISMISS_END:
             gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
             if (gMessageWindow->mBlendColorIndex >= 0) {
                 s16 fadeFrame = 0xa - gMessageWindow->mStateFrames;
@@ -579,25 +579,25 @@ void UpdateMessageWindow(void) {
                 return;
             }
             if (gMessageWindow->mNextPageText == NULL) {
-                gMessageWindow->mState = 8;
+                gMessageWindow->mState = MESSAGE_WINDOW_STATE_SLIDE_OUT;
                 gMessageWindow->mStateFrames = 0;
                 gMessageWindow->mDisplayCallback = SetupMessageWindowSlideOut;
                 RestoreMusicForMessage();
                 return;
             }
-            gMessageWindow->mState = 5;
+            gMessageWindow->mState = MESSAGE_WINDOW_STATE_TEXT_FADE_OUT;
             gMessageWindow->mStateFrames = 0;
             break;
-        case 5:
+        case MESSAGE_WINDOW_STATE_TEXT_FADE_OUT:
             gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
             BlendTextColors(gMessageWindow->mStateFrames, 0x14);
             if (gMessageWindow->mStateFrames < 0x14) {
                 return;
             }
-            gMessageWindow->mState = 6;
+            gMessageWindow->mState = MESSAGE_WINDOW_STATE_NEXT_PAGE;
             gMessageWindow->mStateFrames = 0;
             break;
-        case 6: {
+        case MESSAGE_WINDOW_STATE_NEXT_PAGE: {
             struct TextAnchor textPosY;
             volatile u16 fill;
             struct TextAnchor textPosX;
@@ -622,10 +622,10 @@ void UpdateMessageWindow(void) {
             } else {
                 NNS_GfdRegisterNewVramTransferTask(0x14, 0, canvas->mCanvas.mCharBase, canvas->mCharSize);
             }
-            gMessageWindow->mState = 7;
+            gMessageWindow->mState = MESSAGE_WINDOW_STATE_TEXT_FADE_IN;
             gMessageWindow->mStateFrames = 0;
             break;
-        case 7:
+        case MESSAGE_WINDOW_STATE_TEXT_FADE_IN:
             gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
             {
                 s16 revealFrame = 0x14 - gMessageWindow->mStateFrames;
@@ -634,7 +634,7 @@ void UpdateMessageWindow(void) {
             if (gMessageWindow->mStateFrames < 0x14) {
                 return;
             }
-            gMessageWindow->mState = 2;
+            gMessageWindow->mState = MESSAGE_WINDOW_STATE_WAIT;
             gMessageWindow->mStateFrames = 0;
             MIi_CpuCopy16(OFFSET_PTR(void, gMessageWindow->mPalette->mRawData, 0x1c0), gMessageWindow->mColors, 0x40);
             colors = gMessageWindow->mColors;
@@ -644,10 +644,10 @@ void UpdateMessageWindow(void) {
                 NNS_GfdRegisterNewVramTransferTask(0x1f, 0x1c0, colors, 0x40);
             }
             break;
-        case 8:
+        case MESSAGE_WINDOW_STATE_SLIDE_OUT:
             gMessageWindow->mStateFrames = gMessageWindow->mStateFrames + 1;
             if (gMessageWindow->mStateFrames >= 0xf) {
-                gMessageWindow->mState = 0;
+                gMessageWindow->mState = MESSAGE_WINDOW_STATE_CLOSED;
                 gMessageWindow->mStateFrames = 0;
                 gMessageWindow->mDisplayCallback = FinishMessageWindowSlideOut;
                 gMessageWindow->mBrightness = 0;

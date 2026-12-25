@@ -43,7 +43,7 @@ void UpdateCompeSelectState(struct FieldControl *field) {
                         field->mExitCode = FIELD_EXIT_DISC_DOG;
                     } else {
                         field->mRunStep = 1;
-                        OpenMessageWindow(0, 0x452, 0, NULL, FALSE);
+                        OpenMessageWindow(MESSAGE_FILE_STAT, 0x452, 0, NULL, FALSE);
                     }
                     break;
                 case COMPE_CHOICE_DOG_SHOW:

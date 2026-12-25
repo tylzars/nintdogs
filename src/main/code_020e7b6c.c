@@ -32,7 +32,7 @@ void UpdateSaveScreen(void) {
             if (!AreBrightnessFadesClear()) {
                 return;
             }
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             screen->mState = SAVE_SCREEN_SAVING;
@@ -54,7 +54,7 @@ void UpdateSaveScreen(void) {
             screen->mStateFrames++;
             screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
             screen->mStateFrames = 0;
-            OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
+            OpenMessageWindow(MESSAGE_FILE_STAT, 0x4c5, NULL, NULL, NULL);
             StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             return;
         case SAVE_SCREEN_ASK_POWER_OFF:
@@ -63,8 +63,8 @@ void UpdateSaveScreen(void) {
                 return;
             }
             choice = window->mChoice;
-            if (choice != 0) {
-                if (choice == 1) {
+            if (choice != MESSAGE_CHOICE_FIRST) {
+                if (choice == MESSAGE_CHOICE_SECOND) {
                     screen->mPowerOffRequested = FALSE;
                 }
             } else {
@@ -101,7 +101,7 @@ s32 RunSaveScreen(void) {
         switch (state) {
             case SAVE_SCREEN_WAIT:
                 voice = GetChangedVoice();
-                if (AreBrightnessFadesClear() && gMessageWindow->mState == 2) {
+                if (AreBrightnessFadesClear() && gMessageWindow->mState == MESSAGE_WINDOW_STATE_WAIT) {
                     screen->mState = SAVE_SCREEN_SAVING;
                     screen->mStateFrames = 0;
                     if (voice != NULL) {
@@ -122,15 +122,15 @@ s32 RunSaveScreen(void) {
                 screen->mStateFrames++;
                 screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
                 screen->mStateFrames = 0;
-                OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_STAT, 0x4c5, NULL, NULL, NULL);
                 StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
                 break;
             case SAVE_SCREEN_ASK_POWER_OFF:
                 window = gMessageWindow;
                 if (window->mIsClosed) {
                     choice = window->mChoice;
-                    if (choice != 0) {
-                        if (choice == 1) {
+                    if (choice != MESSAGE_CHOICE_FIRST) {
+                        if (choice == MESSAGE_CHOICE_SECOND) {
                             screen->mPowerOffRequested = FALSE;
                         }
                     } else {

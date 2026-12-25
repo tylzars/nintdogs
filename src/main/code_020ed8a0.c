@@ -188,7 +188,7 @@ void UpdateConsoleTouchEnabled(void) {
     if (mainOnTop) {
         covered = FALSE;
         box = gMessageWindow;
-        if (box->mState != 0 && !box->mIsMainScreen) {
+        if (box->mState != MESSAGE_WINDOW_STATE_CLOSED && !box->mIsMainScreen) {
             covered = TRUE;
         }
         if (covered) {
@@ -197,7 +197,7 @@ void UpdateConsoleTouchEnabled(void) {
     } else {
         coveredSub = FALSE;
         boxSub = gMessageWindow;
-        if (boxSub->mState != 0 && boxSub->mIsMainScreen) {
+        if (boxSub->mState != MESSAGE_WINDOW_STATE_CLOSED && boxSub->mIsMainScreen) {
             coveredSub = TRUE;
         }
         if (coveredSub) {

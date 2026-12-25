@@ -69,13 +69,13 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
     for (groupIndex = 0; groupIndex < 7; groupIndex++) {
         SetCellVisible(CELL_LAYER_SUB, (u16) (groupIndex + 0xe), FALSE);
     }
-    SetConsoleMessageFile(2, 0, 3);
+    SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     ResetTextBoxes();
     zero2 = 0;
     for (labelNumber = 0; labelNumber < 7; labelNumber++) {
         cell = labelNumber;
         textBox = FindOrCreateObjTextBox(0, charData, cellLayout, cell, 0);
-        text = CopyConsoleMessage(2, 0, 0xfa0, labelNumber);
+        text = CopyConsoleMessage(2, 0, MESSAGE_ID_ITEM_CATEGORIES, labelNumber);
         FillObjTextBox(textBox, 0);
         SetObjTextBoxPalette(0, textBox, 0xe);
         if (text != NULL) {

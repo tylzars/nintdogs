@@ -270,14 +270,14 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
             break;
         case FRIEND_INFO_STATE_PRESS:
             if (UpdateButton(&scene->mButton) != NULL) {
-                OpenMessageWindow(0xb, 0x2fa9, NULL, NULL, NULL);
+                OpenMessageWindow(MESSAGE_FILE_OPTION, 0x2fa9, NULL, NULL, NULL);
                 scene->mNextState = FRIEND_INFO_STATE_CONFIRM_ERASE;
             }
             break;
         case FRIEND_INFO_STATE_CONFIRM_ERASE:
             window = gMessageWindow;
             if (window->mIsClosed) {
-                if (window->mChoice != 0) {
+                if (window->mChoice != MESSAGE_CHOICE_FIRST) {
                     scene->mNextState = FRIEND_INFO_STATE_MAIN;
                     scene->mBackPressed = FALSE;
                 } else {

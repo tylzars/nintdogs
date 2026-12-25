@@ -76,25 +76,25 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             kind = FindItem(item->mKind, item->mItemId)->mCategory;
             switch (kind) {
                 case ITEM_CATEGORY_TOY:
-                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 1);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 1);
                     break;
                 case ITEM_CATEGORY_CARE:
-                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 3);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 3);
                     break;
                 case ITEM_CATEGORY_MUSIC:
-                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 4);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 4);
                     break;
                 case ITEM_CATEGORY_SPORTS:
-                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 0);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 0);
                     break;
                 case ITEM_CATEGORY_ACCESSORY:
-                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 2);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 2);
                     break;
                 case ITEM_CATEGORY_CLOCK:
-                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 5);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 5);
                     break;
                 case ITEM_CATEGORY_DUST:
-                    text = GetMessageTextById(gMessageFiles->mMessages[3], 0xfa0, 6);
+                    text = GetMessageTextById(gMessageFiles->mMessages[3], MESSAGE_ID_ITEM_CATEGORIES, 6);
                     break;
                 default:
                     text = gEmptyItemKindText;
@@ -189,10 +189,10 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
                         itemKind = unlockItem->mKind;
                         switch (itemKind) {
                             case 3:
-                                OpenMessageWindow(2, 0xd23, 0, GetUnlockMessageInsert, FALSE);
+                                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd23, 0, GetUnlockMessageInsert, FALSE);
                                 break;
                             case 4:
-                                OpenMessageWindow(2, 0xd22, 0, GetUnlockMessageInsert, FALSE);
+                                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd22, 0, GetUnlockMessageInsert, FALSE);
                                 break;
                         }
                     }
@@ -201,10 +201,10 @@ BOOL TryShowNewUnlock(struct FieldControl *control) {
                     otherItemKind = unlockItem->mKind;
                     switch (otherItemKind) {
                         case 3:
-                            OpenMessageWindow(2, 0xd2b, 0, GetUnlockMessageInsert, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd2b, 0, GetUnlockMessageInsert, FALSE);
                             break;
                         case 4:
-                            OpenMessageWindow(2, 0xd2a, 0, GetUnlockMessageInsert, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xd2a, 0, GetUnlockMessageInsert, FALSE);
                             break;
                     }
                     break;
@@ -311,7 +311,7 @@ void UpdateHomeFieldState(struct FieldControl *control) {
             OpenPendingFieldMessage(control);
             return;
         case FIELD_STEP_MAIN:
-            if (gMessageWindow->mState != 0) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_CLOSED) {
                 return;
             }
             handled = FALSE;
@@ -380,12 +380,12 @@ void UpdateSaveConfirmFieldState(struct FieldControl *control) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     control->mStep = FIELD_STEP_END_FIELD;
                     control->mStateFrames = 0;
                     control->mExitCode = FIELD_EXIT_SAVE;
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     RequestFieldState(control, FIELD_STATE_HOME);
                     StartFieldLeave(control, FIELD_LEAVE_NONE);
                     ResetHomeButtons();
@@ -422,7 +422,9 @@ void UpdateLeaveConfirmFieldState(struct FieldControl *control) {
                 return;
             }
             promptKind = window->mPromptKind;
-            answer = promptKind == 3 || promptKind == 4 ? window->mChoice : 0;
+            answer = promptKind == MESSAGE_WINDOW_PROMPT_TWO_CHOICES || promptKind == MESSAGE_WINDOW_PROMPT_ONE_CHOICE
+                         ? window->mChoice
+                         : 0;
             switch (answer) {
                 default:
                     return;

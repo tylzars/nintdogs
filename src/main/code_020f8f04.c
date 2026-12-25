@@ -463,7 +463,7 @@ void ShowAgTimeOut(void) {
         return;
     }
     RequestConsoleScene(SCENE_SCRIPT);
-    gConsole->mScriptData.mNextLineId = 0x11;
+    gConsole->mScriptData.mNextLineId = SCRIPT_LINE_AG_TIME_OUT;
     RequestPanel(PANEL_ID_TIME_UP);
 }
 
@@ -472,7 +472,7 @@ void ShowAgCourseDone(void) {
         return;
     }
     RequestConsoleScene(SCENE_SCRIPT);
-    gConsole->mScriptData.mNextLineId = 0x12;
+    gConsole->mScriptData.mNextLineId = SCRIPT_LINE_AG_COURSE_DONE;
     RequestPanel(PANEL_ID_COURSE_DONE);
 }
 
@@ -518,7 +518,7 @@ void StartDogShowListRound(struct DogShowTrickList *tricks, s32 count) {
     if (gConsole->mMode == CONSOLE_MODE_DOG_SHOW && gPanel->mPanelId != PANEL_ID_DS_POINT) {
         RequestPanel(PANEL_ID_DS_POINT);
     }
-    gConsole->mScriptData.mState = 8;
+    gConsole->mScriptData.mState = DS_SCRIPT_STATE_LIST_START;
     SetDogShowListCount(count);
     RequestPanel(PANEL_ID_DS_POINT);
     manager = gConsole;

@@ -436,20 +436,20 @@ void DrawNthTextChar(struct Font *font, struct TextCanvas *canvas, struct TextAn
     drawY = GetTextStartY(posY, height);
     align = posX.mLineAlign;
     switch (align) {
-        case 1:
+        case TEXT_LINE_ALIGN_CENTER:
             drawX += (width + 1) / 2;
             break;
-        case 2:
+        case TEXT_LINE_ALIGN_END:
             drawX += width;
             break;
     }
     lineX = drawX;
     ComputeTextLineWidth(font, text, &lineWidth, charSpacing);
     switch (align) {
-        case 1:
+        case TEXT_LINE_ALIGN_CENTER:
             drawX -= (lineWidth + 1) / 2;
             break;
-        case 2:
+        case TEXT_LINE_ALIGN_END:
             drawX -= lineWidth;
             break;
     }
@@ -459,10 +459,10 @@ void DrawNthTextChar(struct Font *font, struct TextCanvas *canvas, struct TextAn
             drawX = lineX;
             ComputeTextLineWidth(font, text + 1, &lineWidth, charSpacing);
             switch (align) {
-                case 1:
+                case TEXT_LINE_ALIGN_CENTER:
                     drawX = lineX - (lineWidth + 1) / 2;
                     break;
-                case 2:
+                case TEXT_LINE_ALIGN_END:
                     drawX = lineX - lineWidth;
                     break;
             }

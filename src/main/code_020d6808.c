@@ -690,28 +690,28 @@ s32 LoadField(void *args) {
             break;
         case FIELD_MODE_DISC_DOG_COMPE:
         case FIELD_MODE_COMPE_END:
-            LoadMessageFile(heap, 4);
-            LoadMessageFile(heap, 0xd);
+            LoadMessageFile(heap, MESSAGE_FILE_EVENT);
+            LoadMessageFile(heap, MESSAGE_FILE_NPCDOG);
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_COMPE);
             break;
         case FIELD_MODE_AGILITY:
-            LoadMessageFile(heap, 6);
-            LoadMessageFile(heap, 0xd);
+            LoadMessageFile(heap, MESSAGE_FILE_AGILITY);
+            LoadMessageFile(heap, MESSAGE_FILE_NPCDOG);
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_AGILITY);
             break;
         case FIELD_MODE_DOG_SHOW:
-            LoadMessageFile(heap, 5);
-            LoadMessageFile(heap, 0xa);
-            LoadMessageFile(heap, 0xd);
+            LoadMessageFile(heap, MESSAGE_FILE_DOGSHOW);
+            LoadMessageFile(heap, MESSAGE_FILE_VIDEO);
+            LoadMessageFile(heap, MESSAGE_FILE_NPCDOG);
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_DOGSHOW);
             break;
         case FIELD_MODE_NET_ITEM:
-            LoadMessageFile(heap, 9);
-            LoadMessageFile(heap, 3);
+            LoadMessageFile(heap, MESSAGE_FILE_NET);
+            LoadMessageFile(heap, MESSAGE_FILE_ITEM);
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             break;
         case FIELD_MODE_NET_CONNECT:
-            LoadMessageFile(heap, 9);
+            LoadMessageFile(heap, MESSAGE_FILE_NET);
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
             break;
         case FIELD_MODE_DOG_SELECT:
@@ -719,21 +719,21 @@ s32 LoadField(void *args) {
             break;
         case FIELD_MODE_WALK:
         case FIELD_MODE_WALK_MEET:
-            LoadMessageFile(heap, 2);
-            LoadMessageFile(heap, 7);
-            LoadMessageFile(heap, 3);
-            LoadMessageFile(heap, 0xd);
+            LoadMessageFile(heap, MESSAGE_FILE_MAIN);
+            LoadMessageFile(heap, MESSAGE_FILE_WALKING);
+            LoadMessageFile(heap, MESSAGE_FILE_ITEM);
+            LoadMessageFile(heap, MESSAGE_FILE_NPCDOG);
             break;
         case FIELD_MODE_KENNEL:
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
-            LoadMessageFile(heap, 2);
-            LoadMessageFile(heap, 8);
+            LoadMessageFile(heap, MESSAGE_FILE_MAIN);
+            LoadMessageFile(heap, MESSAGE_FILE_SHOP);
             break;
         case FIELD_MODE_DOG_HOTEL:
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
-            LoadMessageFile(heap, 2);
-            LoadMessageFile(heap, 8);
-            LoadMessageFile(heap, 1);
+            LoadMessageFile(heap, MESSAGE_FILE_MAIN);
+            LoadMessageFile(heap, MESSAGE_FILE_SHOP);
+            LoadMessageFile(heap, MESSAGE_FILE_ETC);
             for (recordIndex = 0; recordIndex < 5; recordIndex++) {
                 LoadSaveBlock(heap, 4, recordIndex);
                 LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_SOUND_COL, recordIndex);
@@ -743,18 +743,18 @@ s32 LoadField(void *args) {
         case FIELD_MODE_KENNEL_HOME:
         case 0x8005:
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
-            LoadMessageFile(heap, 2);
-            LoadMessageFile(heap, 3);
-            LoadMessageFile(heap, 0xb);
-            LoadMessageFile(heap, 0xd);
-            LoadMessageFile(heap, 8);
+            LoadMessageFile(heap, MESSAGE_FILE_MAIN);
+            LoadMessageFile(heap, MESSAGE_FILE_ITEM);
+            LoadMessageFile(heap, MESSAGE_FILE_OPTION);
+            LoadMessageFile(heap, MESSAGE_FILE_NPCDOG);
+            LoadMessageFile(heap, MESSAGE_FILE_SHOP);
             break;
         default:
             LoadSceneDirArchive(heap, SCENE_ARCHIVE_CONTACT);
-            LoadMessageFile(heap, 2);
-            LoadMessageFile(heap, 3);
-            LoadMessageFile(heap, 0xb);
-            LoadMessageFile(heap, 8);
+            LoadMessageFile(heap, MESSAGE_FILE_MAIN);
+            LoadMessageFile(heap, MESSAGE_FILE_ITEM);
+            LoadMessageFile(heap, MESSAGE_FILE_OPTION);
+            LoadMessageFile(heap, MESSAGE_FILE_SHOP);
             break;
     }
     CreateFieldDisplay(heap);
@@ -774,7 +774,7 @@ s32 LoadField(void *args) {
             break;
         case FIELD_MODE_DISC_DOG_COMPE:
             CreateConsole(CONSOLE_MODE_DISC_DOG_OR_COMPE_END, heap);
-            RequestScriptScene(7);
+            RequestScriptScene(SCRIPT_LINE_DC_START);
             break;
         case FIELD_MODE_AGILITY:
             if (gFieldWork->mCompeClass == CONTEST_CLASS_NONE) {
@@ -783,20 +783,20 @@ s32 LoadField(void *args) {
                 RequestAgiMapScene();
             } else {
                 CreateConsole(CONSOLE_MODE_AGILITY, heap);
-                RequestScriptScene(0x10);
+                RequestScriptScene(SCRIPT_LINE_AG_START);
                 gConsole->mKeep.mBackButtonBlocked = TRUE;
             }
             break;
         case FIELD_MODE_DOG_SHOW:
             CreateConsole(CONSOLE_MODE_DOG_SHOW, heap);
-            RequestScriptScene(0x13);
+            RequestScriptScene(SCRIPT_LINE_DS_START);
             break;
         case FIELD_MODE_COMPE_LOGO:
             CreateCompeLogo(heap, sceneSetup->mCompeKind, gFieldWork->mCompeClass);
             break;
         case FIELD_MODE_COMPE_END:
             CreateConsole(CONSOLE_MODE_DISC_DOG_OR_COMPE_END, heap);
-            RequestScriptScene(0xf);
+            RequestScriptScene(SCRIPT_LINE_COMPE_END);
             break;
         case FIELD_MODE_DOG_SELECT:
             CreateConsole(CONSOLE_MODE_DEFAULT, heap);

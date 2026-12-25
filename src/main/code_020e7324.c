@@ -6,6 +6,7 @@
 #include "main/code_020f8f04.h"
 #include "tick_counter_and_alarm_init.h"
 #include "main/code_020d6808.h"
+#include "code_02002e40.h"
 
 const struct RoundInfo gDogShowRounds[5] = {
     {0, 2, 1200}, {1, 2, 1800}, {0, 2, 1200}, {1, 2, 1800}, {2, 2, 1200},
@@ -198,7 +199,7 @@ void StartDogShowRound(struct DogShowModeWork *work) {
             StartDogShowFreeRound();
             break;
     }
-    SetScriptLine(0x14);
+    SetScriptLine(SCRIPT_LINE_DS_ROUND_START);
 }
 
 // Records a trick the dog did, by round type.

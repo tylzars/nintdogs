@@ -207,7 +207,7 @@ void ApplyNetPartnerData(struct NetConnectModeWork *work) {
     }
     work->mState = NET_CONNECT_WORK_RECEIVED;
     work->mStateFrames = 0;
-    OpenMessageWindow(9, 0x27dc, NULL, GetNetConnectMessageInsert, NULL);
+    OpenMessageWindow(MESSAGE_FILE_NET, 0x27dc, NULL, GetNetConnectMessageInsert, NULL);
 }
 
 // Asks to search, exchanges the data blocks with the partner and waits for the result.
@@ -232,7 +232,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             }
             work->mStateFrames = 0;
             work->mStep = 1;
-            OpenMessageWindow(9, 0x27d8, NULL, GetNetConnectMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_NET, 0x27d8, NULL, GetNetConnectMessageInsert, NULL);
             return;
         case 1:
             window = gMessageWindow;
@@ -243,15 +243,15 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     work->mStep = 4;
-                    OpenMessageWindow(9, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_NET, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
                     StartBlockExchange(gFieldWork->mSendNetData, 0x74f8);
                     SetMusicMode(MUSIC_MODE_WALK);
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     work->mStep = 2;
-                    OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_NET, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                     return;
             }
             break;
@@ -282,7 +282,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             }
             if (exchange->mState == BLOCK_EXCHANGE_STATE_CANCELED) {
                 work->mStep = 2;
-                OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
+                OpenMessageWindow(MESSAGE_FILE_NET, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                 return;
             }
             messageWindow = gMessageWindow;
@@ -304,7 +304,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             }
             work->mState = NET_CONNECT_WORK_GO_HOME;
             work->mStateFrames = 0;
-            OpenMessageWindow(9, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_NET, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
             return;
         default:
             return;
@@ -328,7 +328,7 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
                 return;
             }
             work->mState = NET_CONNECT_WORK_SAVING;
-            OpenMessageWindow(0, 0x4b0, NULL, GetNetConnectMessageInsert, NULL);
+            OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_SAVING, NULL, GetNetConnectMessageInsert, NULL);
             return;
         case NET_CONNECT_WORK_GO_HOME:
             if (!gMessageWindow->mIsClosed) {
@@ -339,7 +339,7 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
             work->mNextActivity = 9;
             return;
         case NET_CONNECT_WORK_SAVING:
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             WriteSaveEntryFooter(0, 0, 0);
@@ -425,7 +425,7 @@ void UpdateMapFieldState(struct FieldControl *control) {
                         control->mExitCode = FIELD_EXIT_REFORM_SHOP;
                         return;
                     }
-                    OpenMessageWindow(2, 0xc83, NULL, NULL, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc83, NULL, NULL, NULL);
                     control->mRunStep = 1;
                     return;
                 case MAP_CHOICE_SHOP:

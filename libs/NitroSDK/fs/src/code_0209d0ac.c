@@ -248,9 +248,9 @@ void InitShopScene(struct ShopScene *scene) {
         LoadConsoleMainBg(bgArchive, bgNames->mNclrName, bgNames->mNcgrName, screenName, screenName);
     }
     if (params->mShopKind != SHOP_KIND_KENNEL) {
-        SetConsoleMessageFile(2, 0, 3);
+        SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     }
-    SetConsoleMessageFile(2, 1, 8);
+    SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
     ResetTextBoxes();
     for (row = 0; row < 0xa; row++) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0xa, 0);
@@ -276,7 +276,7 @@ void InitShopScene(struct ShopScene *scene) {
     greetingKind = params->mShopKind;
     if (greetingKind == SHOP_KIND_DISCOUNT) {
         if (!params->mGreetingShown) {
-            OpenMessageWindow(8, 0x2581, 0, NULL, FALSE);
+            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2581, 0, NULL, FALSE);
             params->mGreetingShown = TRUE;
         }
     } else {
@@ -297,7 +297,7 @@ void InitShopScene(struct ShopScene *scene) {
                 break;
         }
         if (!params->mGreetingShown && messageId != 0) {
-            OpenMessageWindow(8, messageId, messageArg, NULL, TRUE);
+            OpenMessageWindow(MESSAGE_FILE_SHOP, messageId, messageArg, NULL, TRUE);
             params->mGreetingShown = TRUE;
         }
     }
@@ -384,7 +384,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
-            OpenMessageWindow(8, 0x2580, 0, NULL, TRUE);
+            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2580, 0, NULL, TRUE);
             scene->mState = SHOP_STATE_WAIT_WINDOW;
             return;
         case SHOP_STATE_INPUT:
@@ -398,7 +398,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
                     scene->mState = SHOP_STATE_BACK;
                     return;
                 }
-                OpenMessageWindow(8, 0x2582, 0, NULL, FALSE);
+                OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2582, 0, NULL, FALSE);
                 scene->mState = SHOP_STATE_ASK_LEAVE;
                 return;
             }
@@ -511,7 +511,7 @@ void UpdateShopSceneMain(struct ShopScene *scene) {
         case SHOP_STATE_WAIT_WINDOW:
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
-            if (windowState != 1 && windowState != 8) {
+            if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
                 isSliding = FALSE;
             }
             if (isSliding) {
@@ -571,7 +571,7 @@ void UpdateShopSceneEnter(void) {
             }
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
-            if (windowState != 1 && windowState != 8) {
+            if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
                 isSliding = FALSE;
             }
             if (isSliding) {
@@ -697,30 +697,30 @@ BOOL CanShopTradeOrRefuse(struct ShopDetailScene *scene) {
                 if (scene->mQuantity * price + scene->mMoney <= MONEY_MAX) {
                     canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2455, 1, NULL, FALSE);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2455, 1, NULL, FALSE);
                 }
                 break;
             case SHOP_KIND_KENNEL:
                 if (CountDogs() >= 3) {
-                    OpenMessageWindow(8, 0x2390, 0, NULL, FALSE);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2390, 0, NULL, FALSE);
                 } else if (scene->mMoney - price >= 0) {
                     canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2329, 0, NULL, FALSE);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2329, 0, NULL, FALSE);
                 }
                 break;
             case SHOP_KIND_REFORM:
                 if (scene->mMoney - scene->mQuantity * price >= 0) {
                     canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2329, 0, NULL, FALSE);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2329, 0, NULL, FALSE);
                 }
                 break;
             default:
                 if (scene->mMoney - scene->mQuantity * price >= 0) {
                     canTrade = TRUE;
                 } else {
-                    OpenMessageWindow(8, 0x2329, 0, NULL, FALSE);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2329, 0, NULL, FALSE);
                 }
                 break;
         }
@@ -755,7 +755,7 @@ void OpenShopLimitMessage(struct ShopDetailScene *scene) {
     if (messageId == 0) {
         return;
     }
-    OpenMessageWindow(8, messageId, messageArg, NULL, FALSE);
+    OpenMessageWindow(MESSAGE_FILE_SHOP, messageId, messageArg, NULL, FALSE);
 }
 
 void InitShopDetailQuantity(struct ShopDetailScene *scene, NceData *nceData, struct CellLayout *cellLayout,

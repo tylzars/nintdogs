@@ -396,11 +396,11 @@ void UpdateWalkRouteConfirmFieldState(struct FieldControl *control) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     RequestFieldState(control, FIELD_STATE_WALK_MAP);
                     StartFieldLeave(control, FIELD_LEAVE_NONE);
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     RequestFieldState(control, FIELD_STATE_WALK_ROUTE);
                     StartFieldLeave(control, FIELD_LEAVE_WIPE);
                     return;

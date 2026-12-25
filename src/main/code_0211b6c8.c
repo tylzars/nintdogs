@@ -295,10 +295,10 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         scene->mSavedSettings.mPictoChatSearch == 0 &&
                         (u32) ((s8) (scene->mSettings.mPictoChatSearch - 1) & 0xff) <= 1) {
                         if (IsMacAddressSet() && IsPictoChatScanStopped()) {
-                            OpenMessageWindow(0xb, 0x30a2, NULL, NULL, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_OPTION, 0x30a2, NULL, NULL, NULL);
                             scene->mNextState = OPTION_SYSTEM_STATE_SEARCH_ASK;
                         } else {
-                            OpenMessageWindow(2, 0xc81, NULL, NULL, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, MESSAGE_ID_WIRELESS_UNAVAILABLE, NULL, NULL, NULL);
                             scene->mNextState = OPTION_SYSTEM_STATE_NO_MAC_NOTICE;
                         }
                     } else {
@@ -319,7 +319,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
             break;
         case OPTION_SYSTEM_STATE_SEARCH_ASK:
             if (gMessageWindow->mIsClosed) {
-                if (gMessageWindow->mChoice != 0) {
+                if (gMessageWindow->mChoice != MESSAGE_CHOICE_FIRST) {
                     scene->mSettings.mPictoChatSearch = 0;
                 } else {
                     StartPictoChatScan();

@@ -309,7 +309,7 @@ void UpdateBathFieldState(struct FieldControl *control) {
                     if (IsBathCompleteTimerDone()) {
                         control->mRunStep = 1;
                         control->mStateFrames = 0;
-                        OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
+                        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
                         fieldControl = gFieldControl;
                         fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
                         return;
@@ -382,7 +382,7 @@ void UpdateBrushingFieldState(struct FieldControl *control) {
                     }
                     control->mRunStep = 1;
                     control->mStateFrames = 0;
-                    OpenMessageWindow(2, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xdba, 0, GetBathOrBrushingMessageInsert, TRUE);
                     fieldControl = gFieldControl;
                     fieldControl->mFlags &= ~FIELD_FLAG_TOUCH;
                     return;

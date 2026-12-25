@@ -73,7 +73,7 @@ void InitDogHotelTopScene(void) {
     LoadConsoleArchive(CONSOLE_ARCHIVE_HOTEL_MAINBG);
     LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR",
                       "/ht_shopUp_bg_04.NSCR", "/ht_shopUp_bg_04.NSCR");
-    SetConsoleMessageFile(2, 1, 8);
+    SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
     ResetTextBoxes();
     text = GetMessageTextById(gMessageFiles->mMessages[8], 0x251d, 0);
     FindOrCreateObjTextBox(0, nceData, cellLayout, 8, 0);
@@ -133,7 +133,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
         case DOG_HOTEL_TOP_STATE_INPUT:
             isSliding = TRUE;
             windowState = gMessageWindow->mState;
-            if (windowState != 1 && windowState != 8) {
+            if (windowState != MESSAGE_WINDOW_STATE_SLIDE_IN && windowState != MESSAGE_WINDOW_STATE_SLIDE_OUT) {
                 isSliding = FALSE;
             }
             if (isSliding) {
@@ -157,7 +157,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 0:
                         if (CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2520, 0, NULL, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2520, 0, NULL, FALSE);
                         }
                         SetCellVisible(CELL_LAYER_SUB, 4, TRUE);
                         *choice = HOTEL_ACTION_SWAP;
@@ -165,10 +165,10 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 1:
                         if (CountDogs() <= 1) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x251e, 0, NULL, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x251e, 0, NULL, FALSE);
                         } else if (CountHotelDogs() >= 5) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x251f, 0, NULL, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x251f, 0, NULL, FALSE);
                         }
                         SetCellVisible(CELL_LAYER_SUB, 5, TRUE);
                         *choice = HOTEL_ACTION_BOARD;
@@ -176,10 +176,10 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 2:
                         if (CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2520, 0, NULL, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2520, 0, NULL, FALSE);
                         } else if (CountDogs() >= 3) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2521, 0, NULL, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2521, 0, NULL, FALSE);
                         }
                         SetCellVisible(CELL_LAYER_SUB, 6, TRUE);
                         *choice = HOTEL_ACTION_PICK_UP;
@@ -187,7 +187,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
                     case 3:
                         if (CountDogs() <= 1 && CountHotelDogs() == 0) {
                             scene->mIsRefused = TRUE;
-                            OpenMessageWindow(8, 0x2522, 0, NULL, FALSE);
+                            OpenMessageWindow(MESSAGE_FILE_SHOP, 0x2522, 0, NULL, FALSE);
                         }
                         SetCellVisible(CELL_LAYER_SUB, 7, TRUE);
                         *choice = HOTEL_ACTION_ERASE;
@@ -272,14 +272,14 @@ void SetupDogHotelTopSceneEnter(struct DogHotelTopScene *scene) {
         RequestCircleShrinkWipe(0x14, scene->mTouchX, scene->mTouchY);
     }
     if (!IsSaveCardOk()) {
-        OpenMessageWindow(1, 0x838, 0, NULL, FALSE);
+        OpenMessageWindow(MESSAGE_FILE_ETC, MESSAGE_ID_SAVE_CARD_ERROR, 0, NULL, FALSE);
         gConsole->mFadeLevel = 0x10;
         return;
     }
     if (menu->mGreetingShown) {
         return;
     }
-    OpenMessageWindow(8, 0x251c, 0, NULL, TRUE);
+    OpenMessageWindow(MESSAGE_FILE_SHOP, 0x251c, 0, NULL, TRUE);
     menu->mGreetingShown = TRUE;
 }
 

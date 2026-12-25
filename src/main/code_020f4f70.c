@@ -41,7 +41,7 @@ void StartScriptLine(struct ScriptScene *scene, s32 lineId) {
     }
     line->mLineId = lineId;
     switch (lineId) {
-        case 0xf:
+        case SCRIPT_LINE_COMPE_END:
             StartScriptLineMessage(scene, 2, 2, 1);
             return;
         case 4:
@@ -50,109 +50,109 @@ void StartScriptLine(struct ScriptScene *scene, s32 lineId) {
         case 5:
             StartScriptLineMessage(scene, 1, 0x3f4, 1);
             return;
-        case 7:
+        case SCRIPT_LINE_DC_START:
             StartScriptLineMessage(scene, 2, 1, 1);
             return;
-        case 8:
+        case SCRIPT_LINE_DC_CATCH:
             StartScriptLineMessage(scene, 2, 0x13ee, 1);
             scene->mTimeUpBlocked = TRUE;
             scene->mThrowCount++;
             return;
-        case 9:
+        case SCRIPT_LINE_DC_POINTS:
             StartScriptLineMessage(scene, 2, 0x13ef, 1);
             return;
-        case 0xa:
+        case SCRIPT_LINE_DC_TIME_LEFT:
             StartScriptLineMessage(scene, 2, 0x13f1, 1);
             return;
-        case 0xb:
+        case SCRIPT_LINE_DC_TIME_LEFT_NEXT:
             StartScriptLineMessage(scene, 2, 0x13f2, 1);
             return;
-        case 0xc:
+        case SCRIPT_LINE_DC_TIME_UP:
             StartScriptLineMessage(scene, 2, 0x13f3, 1);
             return;
-        case 0xe:
+        case SCRIPT_LINE_DC_END:
             StartScriptLineMessage(scene, 2, 0x13f5, 1);
             return;
-        case 0x10:
+        case SCRIPT_LINE_AG_START:
             StartScriptLineMessage(scene, 2, 1, 1);
             return;
-        case 0x11:
+        case SCRIPT_LINE_AG_TIME_OUT:
             StartScriptLineMessage(scene, 2, 0x1b6c, 1);
             return;
-        case 0x12:
+        case SCRIPT_LINE_AG_COURSE_DONE:
             StartScriptLineMessage(scene, 2, 0x1b62, 1);
             return;
-        case 0x13:
+        case SCRIPT_LINE_DS_START:
             StartScriptLineMessage(scene, 2, 1, 1);
             return;
-        case 0x14:
+        case SCRIPT_LINE_DS_ROUND_START:
             StartScriptLineMessage(scene, 2, 0x1770, 1);
             return;
-        case 0x1a:
+        case SCRIPT_LINE_DS_MISS:
             StartScriptLineMessage(scene, 2, 0x1772, 1);
             return;
-        case 0x15:
+        case SCRIPT_LINE_DS_IDLE_FIRST:
             StartScriptLineMessage(scene, 2, 0x1771, 1);
             return;
-        case 0x16:
+        case SCRIPT_LINE_DS_IDLE_SECOND:
             StartScriptLineMessage(scene, 2, 0x1771, 2);
             return;
-        case 0x17:
+        case SCRIPT_LINE_DS_IDLE_THIRD:
             StartScriptLineMessage(scene, 2, 0x1771, 3);
             return;
-        case 0x18:
+        case SCRIPT_LINE_DS_IDLE_FOURTH:
             StartScriptLineMessage(scene, 2, 0x1771, 4);
             return;
-        case 0x19:
+        case SCRIPT_LINE_DS_IDLE_FIFTH:
             StartScriptLineMessage(scene, 2, 0x1771, 5);
             return;
-        case 0x1d:
+        case SCRIPT_LINE_DS_NEXT_TRICK:
             StartScriptLineMessage(scene, 2, 0x1773, 1);
             return;
-        case 0x1b:
+        case SCRIPT_LINE_DS_LIST_TRICK_OK:
             StartScriptLineMessage(scene, 2, 0x1784, 1);
             return;
-        case 0x1c:
+        case SCRIPT_LINE_DS_LIST_END:
             StartScriptLineMessage(scene, 2, 0x1785, 1);
             return;
-        case 0x1e:
+        case SCRIPT_LINE_DS_TIME_UP:
             StartScriptLineMessage(scene, 2, 0x1774, 1);
             return;
-        case 0x1f:
+        case SCRIPT_LINE_DS_HOLD_BEGIN:
             StartScriptLineMessage(scene, 2, 0x177a, 1);
             return;
-        case 0x20:
+        case SCRIPT_LINE_DS_HOLDING_FIRST:
             StartScriptLineMessage(scene, 2, 0x177b, 1);
             return;
-        case 0x21:
+        case SCRIPT_LINE_DS_HOLDING_SECOND:
             StartScriptLineMessage(scene, 2, 0x177b, 2);
             return;
-        case 0x22:
+        case SCRIPT_LINE_DS_HOLDING_THIRD:
             StartScriptLineMessage(scene, 2, 0x177b, 3);
             return;
-        case 0x23:
+        case SCRIPT_LINE_DS_HOLD_DONE:
             StartScriptLineMessage(scene, 2, 0x177c, 1);
             return;
-        case 0x24:
+        case SCRIPT_LINE_DS_HOLD_END:
             StartScriptLineMessage(scene, 2, 0x177d, 1);
             return;
-        case 0x25:
+        case SCRIPT_LINE_DS_FREE_TRICK:
             StartScriptLineMessage(scene, 2, 0x178e, 1);
             return;
-        case 0x26:
+        case SCRIPT_LINE_DS_FREE_TIME_UP:
             StartScriptLineMessage(scene, 2, 0x178f, 1);
             return;
-        case 0x27:
+        case SCRIPT_LINE_DS_FREE_JUDGE:
             StartScriptLineMessage(scene, 2, 0x1798, 1);
             return;
-        case 0:
+        case SCRIPT_LINE_NONE:
         case 1:
-        case 2:
+        case SCRIPT_LINE_SCENE_ONLY:
         case 3:
         case 6:
-        case 0xd:
+        case SCRIPT_LINE_DC_WAIT_TIME_UP:
         default:
-            line->mLineId = 0;
+            line->mLineId = SCRIPT_LINE_NONE;
             return;
     }
 }

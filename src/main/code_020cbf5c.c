@@ -117,7 +117,7 @@ void ProcessScriptWindowBranch(struct ScriptWindow *window) {
         window->mNode = GetFlowNode(file, nextNode);
         ResetScriptWindowText_inline(window);
     } else {
-        window->mState = 2;
+        window->mState = SCRIPT_WINDOW_STATE_ENDED;
     }
 }
 
@@ -150,7 +150,7 @@ void ProcessScriptWindowEvent(struct ScriptWindow *window) {
         window->mNode = GetFlowNode(file, nextNode);
         ResetScriptWindowText_inline(window);
     } else {
-        window->mState = 2;
+        window->mState = SCRIPT_WINDOW_STATE_ENDED;
     }
 }
 
@@ -170,7 +170,7 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
     }
     state = window->mState;
     switch (state) {
-        case 1:
+        case SCRIPT_WINDOW_STATE_RUN:
             typed = FALSE;
             nodeKind = window->mNode->mKind;
             switch (nodeKind) {
@@ -185,12 +185,12 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
                     break;
             }
             break;
-        case 3:
+        case SCRIPT_WINDOW_STATE_WAIT_NEXT:
             if (window->mAdvanceRequested) {
-                window->mState = 1;
-                window->mFlags &= ~1;
-                window->mFlags &= ~2;
-                window->mCommand = 2;
+                window->mState = SCRIPT_WINDOW_STATE_RUN;
+                window->mFlags &= ~SCRIPT_WINDOW_FLAG_INDENT_TEXT;
+                window->mFlags &= ~SCRIPT_WINDOW_FLAG_HURRIED;
+                window->mCommand = SCRIPT_WINDOW_EVENT_TEXT_CLEARED;
                 for (i = 0; i < window->mCharCount; i++) {
                     window->mChars[i] = 0;
                 }
@@ -198,33 +198,33 @@ s32 UpdateScriptWindow(struct ScriptWindow *window) {
                 window->mCharFrameCount = gCharFrameCounts[5];
             }
             break;
-        case 4:
+        case SCRIPT_WINDOW_STATE_PAUSE:
             window->mWaitTimer--;
             if (window->mWaitTimer <= 0) {
-                window->mState = 1;
+                window->mState = SCRIPT_WINDOW_STATE_RUN;
             }
             break;
-        case 5:
+        case SCRIPT_WINDOW_STATE_WAIT_CHOICE:
             if (window->mChoice >= 0) {
-                window->mState = 1;
+                window->mState = SCRIPT_WINDOW_STATE_RUN;
             }
             break;
-        case 6:
+        case SCRIPT_WINDOW_STATE_END_DELAY:
             window->mWaitTimer--;
             if (window->mWaitTimer <= 0) {
-                window->mState = 1;
+                window->mState = SCRIPT_WINDOW_STATE_RUN;
                 window->mPageWaitEnabled = FALSE;
             }
             break;
-        case 7:
+        case SCRIPT_WINDOW_STATE_CLEAR_DELAY:
             window->mWaitTimer--;
             if (window->mWaitTimer <= 0) {
-                window->mState = 1;
+                window->mState = SCRIPT_WINDOW_STATE_RUN;
                 window->mFlags = 0;
                 window->mPageWaitEnabled = TRUE;
                 window->mPageWaitFrameCount = 0x1e;
                 window->mCharFrameCount = gCharFrameCounts[5];
-                window->mCommand = 2;
+                window->mCommand = SCRIPT_WINDOW_EVENT_TEXT_CLEARED;
                 for (clearIndex = 0; clearIndex < window->mCharCount; clearIndex++) {
                     window->mChars[clearIndex] = 0;
                 }

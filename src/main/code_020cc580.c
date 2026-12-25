@@ -10,7 +10,7 @@ BOOL TryHurryScriptWindow(struct ScriptWindow *window) {
         hurried = TRUE;
         window->mCharFrameCount = gCharFrameCounts[10];
         window->mHurryTimer = 0x1e;
-        window->mFlags |= 2;
+        window->mFlags |= SCRIPT_WINDOW_FLAG_HURRIED;
     }
     return hurried;
 }
@@ -19,7 +19,7 @@ void StartScriptWindow(struct ScriptWindow *window, struct MessageFile *file, s3
     s32 node;
 
     node = FindFlowNodeIndex(file, groupId, labelId);
-    window->mState = 1;
+    window->mState = SCRIPT_WINDOW_STATE_RUN;
     window->mMessages = file;
     window->mStartNodeIndex = node;
     window->mNode = GetFlowNode(file, node);
@@ -27,7 +27,7 @@ void StartScriptWindow(struct ScriptWindow *window, struct MessageFile *file, s3
 }
 
 void ResetScriptWindow(struct ScriptWindow *window) {
-    window->mState = 1;
+    window->mState = SCRIPT_WINDOW_STATE_RUN;
     window->mNode = GetFlowNode(window->mMessages, window->mStartNodeIndex);
     ResetScriptWindowText_inline(window);
 }
@@ -59,30 +59,30 @@ void ProcessScriptWindowTag(struct ScriptWindow *window) {
 
     switch (code) {
         case 0:
-            window->mState = 3;
+            window->mState = SCRIPT_WINDOW_STATE_WAIT_NEXT;
             window->mCommand = advance;
             window->mPageWaitEnabled = FALSE;
             break;
         case 1:
             if (window->mPageWaitEnabled != TRUE) {
-                window->mCommand = 2;
+                window->mCommand = SCRIPT_WINDOW_EVENT_TEXT_CLEARED;
                 for (i = 0; i < window->mCharCount; i++) {
                     window->mChars[i] = 0;
                 }
                 window->mCharCount = 0;
             } else {
-                window->mState = 7;
+                window->mState = SCRIPT_WINDOW_STATE_CLEAR_DELAY;
                 window->mWaitTimer = window->mPageWaitFrameCount;
             }
             break;
         case 2:
-            if ((window->mFlags & 2) == 0) {
-                window->mState = 4;
+            if ((window->mFlags & SCRIPT_WINDOW_FLAG_HURRIED) == 0) {
+                window->mState = SCRIPT_WINDOW_STATE_PAUSE;
                 window->mWaitTimer = firstWord;
             }
             break;
         case 8:
-            window->mState = 4;
+            window->mState = SCRIPT_WINDOW_STATE_PAUSE;
             window->mWaitTimer = firstWord;
             break;
         case 3:
@@ -110,35 +110,35 @@ void ProcessScriptWindowTag(struct ScriptWindow *window) {
             window->mCapitalizeNext = advance;
             break;
         case 0x60000:
-            window->mCommand = 9;
+            window->mCommand = SCRIPT_WINDOW_EVENT_TALK_VOLUME;
             window->mVolumePercent = firstWord;
             break;
         case 0x10000:
-            window->mCommand = 4;
+            window->mCommand = SCRIPT_WINDOW_EVENT_TALK_KIND;
             window->mTalkTag = advance;
             break;
         case 0x10001:
-            window->mCommand = 4;
+            window->mCommand = SCRIPT_WINDOW_EVENT_TALK_KIND;
             window->mTalkTag = 2;
             break;
         case 0x10002:
-            window->mCommand = 4;
+            window->mCommand = SCRIPT_WINDOW_EVENT_TALK_KIND;
             window->mTalkTag = 3;
             break;
         case 0x10003:
-            window->mCommand = 4;
+            window->mCommand = SCRIPT_WINDOW_EVENT_TALK_KIND;
             window->mTalkTag = 4;
             break;
         case 0x40000:
-            window->mFlags |= 1;
+            window->mFlags |= SCRIPT_WINDOW_FLAG_INDENT_TEXT;
             break;
         case 0x60001:
-            window->mCommand = 10;
+            window->mCommand = SCRIPT_WINDOW_EVENT_MUSIC_VOLUME;
             window->mVolumePercent = firstWord;
             break;
         case 0x70000:
-            window->mState = 5;
-            window->mCommand = 5;
+            window->mState = SCRIPT_WINDOW_STATE_WAIT_CHOICE;
+            window->mCommand = SCRIPT_WINDOW_EVENT_CHOICE;
             window->mChoiceCount = 2;
             window->mChoice = -1;
             window->mChoiceValues[0] = firstArg;
@@ -146,8 +146,8 @@ void ProcessScriptWindowTag(struct ScriptWindow *window) {
             window->mChoiceValues[2] = -1;
             break;
         case 0x70001:
-            window->mState = 5;
-            window->mCommand = 5;
+            window->mState = SCRIPT_WINDOW_STATE_WAIT_CHOICE;
+            window->mCommand = SCRIPT_WINDOW_EVENT_CHOICE;
             window->mChoice = -1;
             window->mChoiceCount = 3;
             window->mChoiceValues[0] = firstArg;
@@ -155,8 +155,8 @@ void ProcessScriptWindowTag(struct ScriptWindow *window) {
             window->mChoiceValues[2] = thirdArg;
             break;
         case 0x70002:
-            window->mState = 5;
-            window->mCommand = 5;
+            window->mState = SCRIPT_WINDOW_STATE_WAIT_CHOICE;
+            window->mCommand = SCRIPT_WINDOW_EVENT_CHOICE;
             window->mChoiceCount = advance;
             window->mChoice = -1;
             window->mChoiceValues[0] = firstArg;
@@ -218,7 +218,7 @@ BOOL UpdateScriptWindowText(struct ScriptWindow *window) {
     typed = FALSE;
     node = window->mNode;
     if (!window->mTexts[window->mTextDepth]) {
-        window->mCommand = 3;
+        window->mCommand = SCRIPT_WINDOW_EVENT_NEW_MESSAGE;
         window->mTexts[window->mTextDepth] = GetMessageText(window->mMessages, node->mMessageIndex);
         return typed;
     } else {
@@ -250,10 +250,10 @@ BOOL UpdateScriptWindowText(struct ScriptWindow *window) {
                                 window->mNode = GetFlowNode(window->mMessages, nextNode);
                                 ResetScriptWindowText_inline(window);
                             } else {
-                                window->mState = 2;
+                                window->mState = SCRIPT_WINDOW_STATE_ENDED;
                             }
                         } else {
-                            window->mState = 6;
+                            window->mState = SCRIPT_WINDOW_STATE_END_DELAY;
                             window->mWaitTimer = window->mPageWaitFrameCount;
                         }
                     } else {

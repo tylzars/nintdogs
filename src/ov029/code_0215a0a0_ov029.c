@@ -49,9 +49,9 @@ struct DisplaySettings *CreateCompeKind5Display(NNSFndHeapHandle heap) {
 void CreateCompeKind5Screen(void *heap, s32 archiveIndex) {
     struct CompeKind5Screen *screen;
 
-    LoadMessageFile(heap, 4);
-    LoadMessageFile(heap, 5);
-    LoadMessageFile(heap, 6);
+    LoadMessageFile(heap, MESSAGE_FILE_EVENT);
+    LoadMessageFile(heap, MESSAGE_FILE_DOGSHOW);
+    LoadMessageFile(heap, MESSAGE_FILE_AGILITY);
     LoadSceneDirArchive(heap, archiveIndex);
     screen = HeapAlloc(heap, 0x20);
     screen->mUnk_00 = 0;

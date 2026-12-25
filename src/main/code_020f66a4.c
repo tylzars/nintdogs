@@ -207,11 +207,11 @@ void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *win
 
     command = window->mCommand;
     switch (command) {
-        case 2:
-        case 3:
+        case SCRIPT_WINDOW_EVENT_TEXT_CLEARED:
+        case SCRIPT_WINDOW_EVENT_NEW_MESSAGE:
             ClearScriptText();
             break;
-        case 4:
+        case SCRIPT_WINDOW_EVENT_TALK_KIND:
             argument = window->mTalkTag;
             switch (argument) {
                 case 1:
@@ -235,23 +235,23 @@ void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *win
         case 8:
             player->mResultCue = TRUE;
             break;
-        case 9:
+        case SCRIPT_WINDOW_EVENT_TALK_VOLUME:
             SetTalkVolumePercent(window->mVolumePercent);
             break;
-        case 0xa:
+        case SCRIPT_WINDOW_EVENT_MUSIC_VOLUME:
             MoveMusicPercent(window->mVolumePercent);
             break;
         case 0xb:
             player->mEndCue = TRUE;
             break;
-        case 1:
+        case SCRIPT_WINDOW_EVENT_WAIT_NEXT:
             OpenScriptNext();
             break;
         case SCRIPT_WINDOW_EVENT_CAMERA_CHOICE:
             ApplyScriptCameraChoice(window);
             break;
     }
-    if (window->mState != 3) {
+    if (window->mState != SCRIPT_WINDOW_STATE_WAIT_NEXT) {
         return;
     }
     if (!IsScriptNextPressed()) {
@@ -276,11 +276,11 @@ void UpdateScriptMessage(struct ScriptMessage *player) {
         return;
     }
     windowState = window->mState;
-    isWaitingNext = windowState == 3 ? TRUE : FALSE;
+    isWaitingNext = windowState == SCRIPT_WINDOW_STATE_WAIT_NEXT ? TRUE : FALSE;
     touchBits = gTouchState.mFlags;
     windowFlags = window->mFlags;
     isTouched = (touchBits & TOUCH_STATE_PRESSED) != 0;
-    if ((windowFlags & 2) == 0 && isTouched && !isWaitingNext) {
+    if ((windowFlags & SCRIPT_WINDOW_FLAG_HURRIED) == 0 && isTouched && !isWaitingNext) {
         TryHurryScriptWindow(window);
     }
     if (UpdateScriptWindow(window) != 0) {
@@ -289,7 +289,7 @@ void UpdateScriptMessage(struct ScriptMessage *player) {
         PlayTalkSound(player->mTalkKind);
     }
     ProcessScriptCommand(player, window);
-    if (window->mState == 2) {
+    if (window->mState == SCRIPT_WINDOW_STATE_ENDED) {
         player->mFinished = TRUE;
         player->mUnk_34 = 0;
         player->mEnabled = FALSE;

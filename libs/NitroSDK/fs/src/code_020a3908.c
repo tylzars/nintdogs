@@ -100,7 +100,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     SetLayerCellPriorities(3, 1);
     SetLayerCellPriorities(2, 3);
     SetLayerCellPriority(2, 0x15, 1);
-    SetConsoleMessageFile(2, 0, 2);
+    SetConsoleMessageFile(2, 0, MESSAGE_FILE_MAIN);
     ResetTextBoxes();
     FindOrCreateObjTextBox(0, nceData, cellLayout, 0x15, 0);
     ClearTextBoxByKey(0, 0x15);
@@ -144,7 +144,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
         messageArg = NULL;
         scene->mState = messageArg;
     }
-    OpenMessageWindow(2, 0xf6f, messageArg, GetTrickListTagText, TRUE);
+    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf6f, messageArg, GetTrickListTagText, TRUE);
     SetKeepTouchEnabled(FALSE);
 }
 
@@ -185,7 +185,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
         case TRICK_LIST_STATE_MAIN:
             UpdateScrollList(&scene->mScrollList);
             if (gMessageWindow->mIsClosed) {
-                OpenMessageWindow(2, 0xf6f, NULL, GetTrickListTagText, TRUE);
+                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf6f, NULL, GetTrickListTagText, TRUE);
             }
             if (gConsole->mKeepPress == KEEP_PRESS_BACK) {
                 scene->mState = TRICK_LIST_STATE_BACK;
@@ -243,7 +243,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             if (scene->mStateFrames <= 0xa) {
                 return;
             }
-            OpenMessageWindow(2, 0xf70, NULL, GetTrickListTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf70, NULL, GetTrickListTagText, NULL);
             scene->mStateFrames = 0;
             scene->mState = TRICK_LIST_STATE_CONFIRM;
             return;
@@ -258,11 +258,11 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             switch (answer) {
                 default:
                     return;
-                case 0:
-                    OpenMessageWindow(2, 0xf71, NULL, GetTrickListTagText, NULL);
+                case MESSAGE_CHOICE_FIRST:
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xf71, NULL, GetTrickListTagText, NULL);
                     scene->mState = TRICK_LIST_STATE_FORGET;
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     SetKeepTouchEnabled(TRUE);
                     scene->mState = TRICK_LIST_STATE_MAIN;
                     return;

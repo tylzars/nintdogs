@@ -122,7 +122,7 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     confirmKind = params->mShopKind;
                     messageArg = 0;
                     if (confirmKind == SHOP_KIND_KENNEL) {
@@ -133,10 +133,10 @@ void UpdateShopDetailSceneMain(struct ShopDetailScene *scene) {
                     } else if (confirmKind == SHOP_KIND_REFORM) {
                         messageId = 0x24b9;
                     }
-                    OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, FALSE);
+                    OpenMessageWindow(MESSAGE_FILE_SHOP, messageId, messageArg, GetShopMessageInsert, FALSE);
                     scene->mState = SHOP_DETAIL_STATE_TRADE;
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     pressedCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
                     SetCellVisible(CELL_LAYER_SUB, pressedCell, FALSE);
                     scene->mState = SHOP_DETAIL_STATE_INPUT;

@@ -219,16 +219,16 @@ void UpdateHeardInput(struct FieldControl *control) {
                 switch (refusal) {
                     case TRICK_REFUSAL_LESSONS:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            OpenMessageWindow(2, 0xc1c, NULL, GetSelectedDogMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, NULL, GetSelectedDogMessageInsert, NULL);
                         } else {
-                            OpenMessageWindow(2, 0xc1c, 0, GetSelectedDogMessageInsert, TRUE);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 0, GetSelectedDogMessageInsert, TRUE);
                         }
                         break;
                     case TRICK_REFUSAL_LIST_FULL:
                         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-                            OpenMessageWindow(2, 0xc1c, 1, GetSelectedDogMessageInsert, NULL);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 1, GetSelectedDogMessageInsert, NULL);
                         } else {
-                            OpenMessageWindow(2, 0xc1c, 1, GetSelectedDogMessageInsert, TRUE);
+                            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc1c, 1, GetSelectedDogMessageInsert, TRUE);
                         }
                         break;
                 }
@@ -949,7 +949,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             switch (gFieldSetup->mLastActivity) {
                 case LAST_ACTIVITY_WALK:
                     if (GetLastActivityDogSlot() >= 0) {
-                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                         control->mPendingMessage.mIsMainScreen = FALSE;
                         control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_WALK;
                     }
@@ -958,7 +958,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 case LAST_ACTIVITY_AGILITY:
                 case LAST_ACTIVITY_DOG_SHOW:
                     if (GetLastActivityDogSlot() >= 0) {
-                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                         control->mPendingMessage.mIsMainScreen = FALSE;
                         control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_COMPE;
                     }
@@ -967,19 +967,19 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 case LAST_ACTIVITY_BRUSHING:
                     if (GetLastActivityDogSlot() >= 0) {
                         if (gFieldSetup->mStat7 >= 0x2329) {
-                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                             control->mPendingMessage.mIsMainScreen = FALSE;
                             control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_TOP;
                         } else if (gFieldSetup->mStat7 >= 0x1771) {
-                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                             control->mPendingMessage.mIsMainScreen = FALSE;
                             control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_HIGH;
                         } else if (gFieldSetup->mStat7 >= 0xbb9) {
-                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                             control->mPendingMessage.mIsMainScreen = FALSE;
                             control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_MIDDLE;
                         } else if (gFieldSetup->mStat7 >= 1) {
-                            control->mPendingMessage.mFileIndex = 2;
+                            control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                             control->mPendingMessage.mIsMainScreen = FALSE;
                             control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_GROOMING_LOW;
                         }
@@ -987,14 +987,14 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                     break;
                 case LAST_ACTIVITY_NET_PLAY:
                     if (GetLastActivityDogSlot() >= 0 && gFieldSetup->mIsNetPlayed == TRUE) {
-                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                         control->mPendingMessage.mIsMainScreen = FALSE;
                         control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AFTER_NET_PLAY;
                     }
                     break;
                 case LAST_ACTIVITY_NONE:
                     if (gInteriorNoticePending) {
-                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                         control->mPendingMessage.mIsMainScreen = FALSE;
                         control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_INTERIOR_NOTICE;
                         gInteriorNoticePending = FALSE;
@@ -1010,7 +1010,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mState = FIELD_STATE_HOME;
             control->mGuestStayTimer = FIELD_TIMER_ARMED;
             if (!HasNetPartnerItem()) {
-                control->mPendingMessage.mFileIndex = 2;
+                control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                 control->mPendingMessage.mIsMainScreen = FALSE;
                 control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_NO_PARTNER_ITEM;
             } else {
@@ -1028,7 +1028,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mCanHearCallback = CanHearAndSetSampling;
             control->mLeaveTimer = FIELD_TIMER_ARMED;
             control->mState = FIELD_STATE_HOME;
-            control->mPendingMessage.mFileIndex = 2;
+            control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
             control->mPendingMessage.mIsMainScreen = FALSE;
             control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_WALK_PARK;
             break;
@@ -1038,7 +1038,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mFlags |= FIELD_FLAG_HEARING;
             control->mCanHearCallback = CanHearAndSetSampling;
             control->mState = FIELD_STATE_HOME;
-            control->mPendingMessage.mFileIndex = 2;
+            control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
             control->mPendingMessage.mIsMainScreen = FALSE;
             control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_KENNEL_HOME;
             break;
@@ -1053,11 +1053,11 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                     control->mTutorialStep = TUTORIAL_STEP_NAMING_START;
                     control->mTutorialDogIndex = gFieldSetup->mDogIndex;
                     if (GetDog(control->mTutorialDogIndex)->mName[0] != 0) {
-                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                         control->mPendingMessage.mIsMainScreen = FALSE;
                         control->mPendingMessage.mMessageId = 0xc45;
                     } else {
-                        control->mPendingMessage.mFileIndex = 2;
+                        control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                         control->mPendingMessage.mIsMainScreen = FALSE;
                         control->mPendingMessage.mMessageId = 0xc30;
                     }
@@ -1065,7 +1065,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 case TUTORIAL_EVENT_TRICK_LESSON:
                     control->mTutorialStep = TUTORIAL_STEP_TRICK_LESSON_START;
                     control->mTutorialDogIndex = gFieldSetup->mDogIndex;
-                    control->mPendingMessage.mFileIndex = 2;
+                    control->mPendingMessage.mFileIndex = MESSAGE_FILE_MAIN;
                     control->mPendingMessage.mIsMainScreen = FALSE;
                     control->mPendingMessage.mMessageId = 0xc4e;
                     break;
@@ -1101,7 +1101,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
                 control->mState = FIELD_STATE_AGILITY_RUN;
                 control->mLeaveTimer = FIELD_TIMER_ARMED;
                 SetAgiMapVisible(1);
-                control->mPendingMessage.mFileIndex = 6;
+                control->mPendingMessage.mFileIndex = MESSAGE_FILE_AGILITY;
                 control->mPendingMessage.mIsMainScreen = TRUE;
                 control->mPendingMessage.mMessageId = FIELD_MESSAGE_ID_AGILITY_MAP;
             }
@@ -1180,7 +1180,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
             control->mDogItemUse = 0;
             if (gWalkRun->mIsFirstPass) {
                 control->mState = FIELD_STATE_WALK_ROUTE;
-                OpenMessageWindow(7, 0x1f41, NULL, NULL, TRUE);
+                OpenMessageWindow(MESSAGE_FILE_WALKING, 0x1f41, NULL, NULL, TRUE);
             } else {
                 control->mState = FIELD_STATE_WALK_MAP;
                 reg_GX_POWCNT &= ~0x8000;
@@ -1265,7 +1265,7 @@ void UpdateFieldMessageTimer(struct FieldControl *control) {
     if (timer < 0) {
         return;
     }
-    if (gMessageWindow->mState != 0) {
+    if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_CLOSED) {
         return;
     }
     if (timer > 0) {
@@ -1275,9 +1275,9 @@ void UpdateFieldMessageTimer(struct FieldControl *control) {
         return;
     }
     if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-        OpenMessageWindow(2, 0xc44, NULL, GetFirstDogMessageInsert, NULL);
+        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc44, NULL, GetFirstDogMessageInsert, NULL);
     } else {
-        OpenMessageWindow(2, 0xc44, 0, GetFirstDogMessageInsert, TRUE);
+        OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc44, 0, GetFirstDogMessageInsert, TRUE);
     }
     control->mMessageTimer = 0x708;
 }

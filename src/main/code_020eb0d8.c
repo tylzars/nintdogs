@@ -78,7 +78,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             control->mTutorialStep = TUTORIAL_STEP_HOME_END;
             control->mStateFrames = 0;
-            OpenMessageWindow(2, 0xc27, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc27, NULL, GetFieldTagText, NULL);
             SetKeepBlink(KEEP_BLINK_NONE);
             return;
         case TUTORIAL_STEP_HOME_END:
@@ -97,7 +97,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             control->mTutorialStep = 4;
-            OpenMessageWindow(2, 0xc31, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc31, NULL, GetFieldTagText, NULL);
             return;
         case 4:
             PlaySoundIfNotPlaying(0x45, 0);
@@ -105,7 +105,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             control->mTutorialStep = TUTORIAL_STEP_NAMING_START_LESSON;
-            OpenMessageWindow(2, 0xc32, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc32, NULL, GetFieldTagText, NULL);
             return;
         case TUTORIAL_STEP_NAMING_START_LESSON:
             if (gMessageWindow->mIsDismissed) {
@@ -115,7 +115,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             control->mTutorialStep = TUTORIAL_STEP_NAMING_WAIT_LESSON;
-            OpenMessageWindow(2, 0xc33, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc33, NULL, GetFieldTagText, NULL);
             control->mNextHeardIndex = FIELD_HEARD_TRICK_LESSON;
             control->mNextHeardReaction = 0;
             control->mNextHeardDogMask = 0;
@@ -132,7 +132,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             return;
         case TUTORIAL_STEP_NAMING_CLOSE_LESSON_MESSAGE:
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             control->mTutorialStep = TUTORIAL_STEP_NAMING_JUDGE_LESSON;
@@ -152,22 +152,22 @@ void UpdateTutorialStep(struct FieldControl *control) {
             switch (outcome) {
                 case 2:
                     control->mTutorialStep = TUTORIAL_STEP_NAMING_START_LESSON;
-                    OpenMessageWindow(2, 0xc35, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc35, NULL, GetFieldTagText, NULL);
                     SetDogAction(dog, DOG_ACTION_TUTORIAL_ROAM, 1);
                     return;
                 case 4:
                     control->mTutorialStep = TUTORIAL_STEP_NAMING_START_LESSON;
-                    OpenMessageWindow(2, 0xc37, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc37, NULL, GetFieldTagText, NULL);
                     SetDogAction(dog, DOG_ACTION_TUTORIAL_ROAM, 1);
                     return;
                 case 3:
                     control->mTutorialStep = 9;
-                    OpenMessageWindow(2, 0xc34, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc34, NULL, GetFieldTagText, NULL);
                     SetDogAction(dog, DOG_ACTION_TUTORIAL_ROAM, 1);
                     return;
                 case 5:
                     control->mTutorialStep = TUTORIAL_STEP_ASK_NAME;
-                    OpenMessageWindow(2, 0xc38, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc38, NULL, GetFieldTagText, NULL);
                     return;
                 case 0:
                 case 1:
@@ -180,7 +180,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
                 return;
             }
             control->mTutorialStep = TUTORIAL_STEP_NAMING_START_LESSON;
-            OpenMessageWindow(2, 0xc36, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc36, NULL, GetFieldTagText, NULL);
             return;
         case TUTORIAL_STEP_ASK_NAME:
             if (!gMessageWindow->mIsClosed) {
@@ -210,11 +210,11 @@ void UpdateTutorialStep(struct FieldControl *control) {
                     return;
                 case 0:
                     control->mTutorialStep = TUTORIAL_STEP_CONFIRM_NAME;
-                    OpenMessageWindow(2, 0xc39, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc39, NULL, GetFieldTagText, NULL);
                     return;
             }
             control->mTutorialStep = TUTORIAL_STEP_NAME_REJECTED;
-            OpenMessageWindow(2, 0xc3a, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc3a, NULL, GetFieldTagText, NULL);
             return;
         case TUTORIAL_STEP_NAME_REJECTED:
             if (!gMessageWindow->mIsClosed) {
@@ -232,11 +232,11 @@ void UpdateTutorialStep(struct FieldControl *control) {
             switch (choice) {
                 default:
                     return;
-                case 0:
+                case MESSAGE_CHOICE_FIRST:
                     namedDog = GetDogObject(control->mTutorialDogIndex);
                     dogData = GetDogSaveData(namedDog);
                     control->mTutorialStep = TUTORIAL_STEP_SAVE_NAME;
-                    OpenMessageWindow(0, 0x4b0, NULL, GetFieldTagText, NULL);
+                    OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_SAVING, NULL, GetFieldTagText, NULL);
                     SetDogName(dogData, GetKeyboardText());
                     if (GetTutorialStage() == 1) {
                         SetDogSettleProgress(namedDog, DOG_SETTLE_STAGE_SETTLED);
@@ -245,14 +245,14 @@ void UpdateTutorialStep(struct FieldControl *control) {
                     }
                     SetDogSavePending(namedDog);
                     return;
-                case 1:
+                case MESSAGE_CHOICE_SECOND:
                     control->mTutorialStep = TUTORIAL_STEP_WAIT_NAME;
                     ResetKeyboardInput();
                     return;
             }
             break;
         case TUTORIAL_STEP_SAVE_NAME:
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             savedIndex = control->mTutorialDogIndex;
@@ -270,10 +270,10 @@ void UpdateTutorialStep(struct FieldControl *control) {
             CloseMessageWindow();
             control->mTutorialStep = TUTORIAL_STEP_NAMING_END;
             if (GetTutorialStage() == 1) {
-                OpenMessageWindow(2, 0xc3b, 1, GetFieldTagText, NULL);
+                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc3b, 1, GetFieldTagText, NULL);
                 return;
             }
-            OpenMessageWindow(2, 0xc3b, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc3b, NULL, GetFieldTagText, NULL);
             return;
         case TUTORIAL_STEP_NAMING_END:
             if (!gMessageWindow->mIsClosed) {
@@ -301,7 +301,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             control->mStateFrames = 0;
             SetKeepBlink(KEEP_BLINK_MAIN);
             SetKeepTouchEnabled(FALSE);
-            OpenMessageWindow(2, 0xc4e, 2, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc4e, 2, GetFieldTagText, NULL);
             return;
         case TUTORIAL_STEP_BUTTON_HINT:
             waitFrames = control->mStateFrames;
@@ -328,7 +328,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             control->mTutorialStep = 0x14;
             control->mStateFrames = 0;
-            OpenMessageWindow(2, 0xc50, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc50, NULL, GetFieldTagText, NULL);
             return;
         case 0x14:
             PlaySoundIfNotPlaying(0x46, 0);
@@ -337,7 +337,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             control->mTutorialStep = 0x15;
             control->mStateFrames = 0;
-            OpenMessageWindow(2, 0xc51, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc51, NULL, GetFieldTagText, NULL);
             return;
         case 0x15:
             if (!gMessageWindow->mIsClosed) {
@@ -375,7 +375,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             signalDog = GetDogObject(gFieldControl->mTutorialDogIndex);
             control->mTutorialStep = TUTORIAL_STEP_PRACTICE_PAUSED;
             control->mStateFrames = 0;
-            OpenMessageWindow(2, 0xc52, 1, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc52, 1, GetFieldTagText, NULL);
             SetDogAction(signalDog, DOG_ACTION_TUTORIAL_WAIT, 1);
             control->mTutorialDogAction = 0;
             return;
@@ -384,7 +384,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             if (IsDogTrickTeachable()) {
                 control->mTutorialStep = TUTORIAL_STEP_PRACTICE;
                 control->mStateFrames = 0;
-                OpenMessageWindow(2, 0xc52, NULL, GetFieldTagText, NULL);
+                OpenMessageWindow(MESSAGE_FILE_MAIN, 0xc52, NULL, GetFieldTagText, NULL);
                 return;
             }
             if (control->mStateFrames < 0x2a30) {
@@ -463,10 +463,10 @@ void UpdateTutorialStep(struct FieldControl *control) {
             }
             control->mTutorialStep = TUTORIAL_STEP_SAVE_LESSON;
             control->mStateFrames = 0;
-            OpenMessageWindow(0, 0x4b0, NULL, GetFieldTagText, NULL);
+            OpenMessageWindow(MESSAGE_FILE_STAT, MESSAGE_ID_SAVING, NULL, GetFieldTagText, NULL);
             return;
         case TUTORIAL_STEP_SAVE_LESSON:
-            if (gMessageWindow->mState != 2) {
+            if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
             trainedDog = GetDogObject(control->mTutorialDogIndex);
