@@ -2,6 +2,11 @@
 
 #include "code_02085e88.h"
 
+#define TAG_RESULT_KIND_NONE 0
+#define TAG_RESULT_KIND_PAGE 1
+#define TAG_RESULT_KIND_CHOICE 2
+#define TAG_RESULT_KIND_WAIT_ANIM 3
+
 struct MessageFile;
 struct TextCanvas;
 

@@ -17,6 +17,8 @@
 // Speed grows until the offset is above 0
 #define OPENING_STATE_EASE_IN 2
 
+#define TALK_KIND_NONE 0
+
 struct SceneHandlers gOpeningSceneHandlers = {0,
                                               'ing@',
                                               'Open',
@@ -132,7 +134,7 @@ struct ScriptMessage *ResetScriptMessage(struct ScriptMessage *player) {
     player->mCountCue = FALSE;
     player->mResultCue = FALSE;
     player->mEndCue = FALSE;
-    player->mTalkKind = 0;
+    player->mTalkKind = TALK_KIND_NONE;
     player->mMessageFileIndex = 0;
     player->mUnk_24 = 0;
     player->mUnk_34 = 0;
@@ -224,7 +226,7 @@ void ProcessScriptCommand(struct ScriptMessage *player, struct ScriptWindow *win
                     player->mTalkKind = 1;
                     break;
                 default:
-                    player->mTalkKind = 0;
+                    player->mTalkKind = TALK_KIND_NONE;
                     break;
             }
             ShowScriptTalkKindCell(player->mTalkKind);

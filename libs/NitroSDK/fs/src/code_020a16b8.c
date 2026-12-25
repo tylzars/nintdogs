@@ -71,8 +71,8 @@ void InitDogHotelTopScene(void) {
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     LoadConsoleArchive(CONSOLE_ARCHIVE_HOTEL_MAINBG);
-    LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR",
-                      "/ht_shopUp_bg_04.NSCR", "/ht_shopUp_bg_04.NSCR");
+    LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
+                      "/ht_shopUp_bg_04.NSCR");
     SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
     ResetTextBoxes();
     text = GetMessageTextById(gMessageFiles->mMessages[8], 0x251d, 0);
@@ -251,8 +251,7 @@ void DogHotelTopSceneBeforeTransfer(struct DogHotelTopScene *scene) {
         return;
     }
     state = scene->mState;
-    if (state != DOG_HOTEL_TOP_STATE_FADE_CELL_2 && state != DOG_HOTEL_TOP_STATE_FADE_CELL_1 &&
-        state != DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3) {
+    if (state != DOG_HOTEL_TOP_STATE_FADE_CELL_2 && state != DOG_HOTEL_TOP_STATE_FADE_CELL_1 && state != DOG_HOTEL_TOP_STATE_FADE_CELLS_0_3) {
         return;
     }
     level = scene->mFadeFrames;

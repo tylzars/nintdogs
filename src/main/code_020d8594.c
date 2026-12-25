@@ -261,7 +261,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
     if (LoadFriendBlock() == 1) {
         intact = FALSE;
     }
-    if (LoadSaveBlock(screen->mSaveHeap, 3, 0) == 1) {
+    if (LoadSaveBlock(screen->mSaveHeap, SAVE_BLOCK_VOICE, 0) == 1) {
         intact = FALSE;
     }
     for (i = 0; i < 3; i++) {
@@ -318,7 +318,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
     }
     unusedZero = 0;
     for (hotelIndex = 0; hotelIndex < 5; hotelIndex++) {
-        if (LoadSaveBlock(screen->mSaveHeap, 4, (u16) hotelIndex) == 1) {
+        if (LoadSaveBlock(screen->mSaveHeap, SAVE_BLOCK_HOTEL_DOG, (u16) hotelIndex) == 1) {
             intact = FALSE;
         }
         hotelDog = GetHotelDog(hotelIndex);
@@ -327,8 +327,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
                 ownedDog = GetDog(ownedIndex);
                 if (hotelDog->mOwnerID.mFirstWord == ownedDog->mOwnerID.mFirstWord &&
                     hotelDog->mOwnerID.mSecondWord == ownedDog->mOwnerID.mSecondWord) {
-                    if (hotelDog->mDogSerial == ownedDog->mOwnerTag.mSerial &&
-                        hotelDog->mSerialRandom == ownedDog->mOwnerTag.mRandomTag) {
+                    if (hotelDog->mDogSerial == ownedDog->mOwnerTag.mSerial && hotelDog->mSerialRandom == ownedDog->mOwnerTag.mRandomTag) {
                         ResetHotelDog(hotelIndex);
                         intact = FALSE;
                     }
@@ -430,9 +429,9 @@ struct DisplaySettings *CreateBootScreenDisplay(NNSFndHeapHandle heap) {
     params.mBg0As = 0;
     params.mSubBgMode = 0;
     EnableMessageWindowPlanes(&params);
-    params.mBankForBG = 3;
-    params.mBankForSubBG = 4;
-    params.mBankForOBJ = 0x40;
+    params.mBankForBG = VRAM_BANK_A | VRAM_BANK_B;
+    params.mBankForSubBG = VRAM_BANK_C;
+    params.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &params);
     SetBg2RecordParams(&display->mMainBgRecords, 3, 0, 0, 0, 6, 1);
     SetBg2RecordParams(&display->mSubBgRecords, 3, 0, 0, 0, 6, 1);
@@ -530,7 +529,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
         PlayCommonSound(COMMON_SOUND_SAVING);
         InvalidateSaveEntry(0, 0, 0);
         StartSaveQueue();
-        QueueSaveEntry(0, 0, 0, 1);
+        QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
     } else {
         screen->mState = BOOT_SCREEN_STATE_CARD_ERROR;
         screen->mStateFrames = 0;
@@ -619,9 +618,9 @@ void UpdateBootScreen(void) {
             } else {
                 screen->mState = BOOT_SCREEN_STATE_SAVE_REGISTRY;
                 screen->mStateFrames = 0;
-                ResetSaveEntry(0, 0, 0);
+                ResetSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0);
                 StartSaveQueue();
-                QueueSaveEntry(0, 0, 0, 1);
+                QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
             }
             break;
         case BOOT_SCREEN_STATE_SAVE_REGISTRY:
@@ -1858,8 +1857,8 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     if (model != NULL) {
         modelObject = CreateModelObject(heap, 0x90, model);
         if (gField->mFieldIndex == FIELD_ID_ROOM9) {
-            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x3f000000);
-            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, 0x1f0000);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, MATERIAL_POLY_ID_MASK);
+            SetAllMaterialPolyAttrMaskBits(modelObject->mModelObject.mModel->mRenderObj.mResMdl, 1, MATERIAL_POLY_ALPHA_MASK);
         }
         InitHeapAllocator(allocator, heap, 4);
         modelObject->mRecordPending = TRUE;
@@ -1895,7 +1894,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
         modelObject->mModelObject.mPos.y = -gFieldModelDrop;
         modelObject->mModelObject.mPos.z += gField->mOffsetZ;
         AddChildNode(parent, &modelObject->mModelObject.mNode);
-        SetModelPolygonId(&modelObject->mModelObject, TakePolygonId(3));
+        SetModelPolygonId(&modelObject->mModelObject, TakePolygonId(POLYGON_ID_RANGE_FIELD));
         gField->mModel = modelObject;
     }
     vrModel = gField->mVrModelRes;
@@ -1904,7 +1903,7 @@ void CreateFieldModels(NNSFndHeapHandle heap, struct GroupNode *parent) {
     }
     vrObject = CreateModelObject(heap, 0x88, vrModel);
     AddChildNode(parent, &vrObject->mNode);
-    SetModelPolygonId(vrObject, TakePolygonId(3));
+    SetModelPolygonId(vrObject, TakePolygonId(POLYGON_ID_RANGE_FIELD));
     if (gField->mVrNsbca == NULL) {
         return;
     }

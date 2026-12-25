@@ -5,6 +5,8 @@
 #include "code_02087f84.h"
 #include "code_02094d9c.h"
 
+#define TUNE_NOTE_GAP_NONE 0xffff
+
 s16 gNotePitchStep = 0x1e;
 char *gMusicBoxNames[5] = {"musicbox_dog", "musicbox_mario", "musicbox_puppy", "musicbox_grain_rec", "musicbox_dummy"};
 s16 gCenterNote = 0x42;
@@ -166,7 +168,7 @@ void UpdateDogTrickPattern(struct DogSoundEmitter *emitter) {
     }
     index = emitter->mPatternIndex;
     pattern = gDogTrickPattern;
-    if (index >= emitter->mPatternLimit || pattern[index].mGapFrameCount == 0xffff) {
+    if (index >= emitter->mPatternLimit || pattern[index].mGapFrameCount == TUNE_NOTE_GAP_NONE) {
         StopDogTrickPattern_inline(emitter);
         return;
     }
@@ -195,7 +197,7 @@ void ClearTuneRecording(void) {
     recorder->mNoteCount = 0;
     recorder->mShortGapCount = 0;
     for (slot = 0; slot < TUNE_NOTE_COUNT; slot++) {
-        notes[slot].mGapFrameCount = 0xffff;
+        notes[slot].mGapFrameCount = TUNE_NOTE_GAP_NONE;
         notes[slot].mNote = -1;
     }
     recorder->mIsRecording = FALSE;

@@ -76,9 +76,8 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, paletteData);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories_bg.NCLR",
-                     "/item_list_accessories_bg.NCGR", "/item_list_accessories_mask_bg.NSCR",
-                     "/item_list_accessories_scroll_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_LIST_ACCESSORIES, "/item_list_accessories_bg.NCLR", "/item_list_accessories_bg.NCGR",
+                     "/item_list_accessories_mask_bg.NSCR", "/item_list_accessories_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 7;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     list->mDetailX = 0;
@@ -421,15 +420,15 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
-            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
                 WriteBackDog((s8) dogIndex);
-                WriteSaveEntryFooter(1, (u16) (s16) dogIndex, 0);
+                WriteSaveEntryFooter(SAVE_BLOCK_DOG, (u16) (s16) dogIndex, 0);
             }
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
             for (dogIndex2 = 0; dogIndex2 < 3; dogIndex2++) {
-                QueueSaveEntry(1, (u16) (s16) dogIndex2, 0, 1);
+                QueueSaveEntry(SAVE_BLOCK_DOG, (u16) (s16) dogIndex2, 0, 1);
             }
             WaitSaveQueue();
             list->mState = ACCESSORY_STATE_CHANGED_END;

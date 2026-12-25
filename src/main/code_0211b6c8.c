@@ -85,8 +85,8 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_OPTION_SYSTEM, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR",
-                     "/fs_optionSystem_bg.NSCR", "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OPTION_SYSTEM, "/fs_optionSystem_bg.NCLR", "/fs_optionSystem_bg.NCGR", "/fs_optionSystem_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     for (index = 0; index < 0x12; index++) {
         SetCellShift(2, gOptionSystemRowCellIds[index], scene->mRowSlideX << 4 >> 0x10, scene->mRowSlideY << 4 >> 0x10);
     }
@@ -252,8 +252,8 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                         }
                         break;
                 }
-                InitButton(&scene->mButton, CELL_LAYER_SUB, gOptionArrowCells[row].mCellIds[stepOrCell + 1 >> 1], TRUE,
-                           1, 2, FALSE, 0, 0, 0xa, 0);
+                InitButton(&scene->mButton, CELL_LAYER_SUB, gOptionArrowCells[row].mCellIds[stepOrCell + 1 >> 1], TRUE, 1, 2, FALSE,
+                           0, 0, 0xa, 0);
                 PressButton(&scene->mButton, touchX, touchY);
                 scene->mChangedRow = row;
                 scene->mChangedChoice = choice;
@@ -280,8 +280,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     PlayCommonSound(exitIndex);
                 }
                 if (exitIndex != -1) {
-                    InitButton(&scene->mButton, CELL_LAYER_SUB, gOptionExitCells[exitIndex], TRUE, 4, 5, FALSE, 0, 0,
-                               0xa, 0xa);
+                    InitButton(&scene->mButton, CELL_LAYER_SUB, gOptionExitCells[exitIndex], TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
                     PressButton(&scene->mButton, touchX, touchY);
                     scene->mExitButtonIndex = exitIndex;
                     scene->mNextState = OPTION_SYSTEM_STATE_BUTTON_PRESS;
@@ -291,8 +290,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
         case OPTION_SYSTEM_STATE_BUTTON_PRESS:
             if (scene->mExitButtonIndex != OPTION_SYSTEM_EXIT_NONE) {
                 if (UpdateButton(&scene->mButton) != NULL) {
-                    if (scene->mExitButtonIndex == OPTION_SYSTEM_EXIT_SAVE &&
-                        scene->mSavedSettings.mPictoChatSearch == 0 &&
+                    if (scene->mExitButtonIndex == OPTION_SYSTEM_EXIT_SAVE && scene->mSavedSettings.mPictoChatSearch == 0 &&
                         (u32) ((s8) (scene->mSettings.mPictoChatSearch - 1) & 0xff) <= 1) {
                         if (IsMacAddressSet() && IsPictoChatScanStopped()) {
                             OpenMessageWindow(MESSAGE_FILE_OPTION, 0x30a2, NULL, NULL, NULL);
@@ -302,10 +300,8 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                             scene->mNextState = OPTION_SYSTEM_STATE_NO_MAC_NOTICE;
                         }
                     } else {
-                        if ((scene->mExitButtonIndex == OPTION_SYSTEM_EXIT_SAVE &&
-                             scene->mSettings.mPictoChatSearch == 0) ||
-                            (scene->mExitButtonIndex == OPTION_SYSTEM_EXIT_DISCARD &&
-                             scene->mSavedSettings.mPictoChatSearch == 0)) {
+                        if ((scene->mExitButtonIndex == OPTION_SYSTEM_EXIT_SAVE && scene->mSettings.mPictoChatSearch == 0) ||
+                            (scene->mExitButtonIndex == OPTION_SYSTEM_EXIT_DISCARD && scene->mSavedSettings.mPictoChatSearch == 0)) {
                             StopPictoChatScan();
                             gSystemFlags.mPictoChatScanOn = FALSE;
                         }

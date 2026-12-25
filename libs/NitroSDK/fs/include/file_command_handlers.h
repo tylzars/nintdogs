@@ -2,6 +2,8 @@
 
 #include "types.h"
 
+#define ARCHIVE_FLAG_TABLES_IN_MEMORY 4
+
 typedef struct FSArchive FSArchive;
 
 typedef struct SyncReadParam {

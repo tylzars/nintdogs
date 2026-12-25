@@ -190,10 +190,10 @@ void InitDogViewer(void) {
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;
-    displayParams.mBankForTex = 7;
-    displayParams.mBankForTexPltt = 0x30;
-    displayParams.mBankForBG = 8;
-    displayParams.mBankForOBJ = 0x40;
+    displayParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C;
+    displayParams.mBankForTexPltt = VRAM_BANK_E | VRAM_BANK_F;
+    displayParams.mBankForBG = VRAM_BANK_D;
+    displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetG3xClearColor(display, 0xfc00);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);

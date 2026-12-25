@@ -212,8 +212,8 @@ struct Bath *InitBath(s32 *heap) {
     ArchiveUnload(archive);
     gBath->mSteamModel = CreateModelObject(heap, 0x88, gBath->mSteamModelRes);
     AddChildNode(&gBath->mRootNode, &gBath->mSteamModel->mNode);
-    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, 0x1f0000);
-    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, 0x3f000000);
+    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, MATERIAL_POLY_ALPHA_MASK);
+    SetAllMaterialPolyAttrMaskBits(gBath->mSteamModel->mModel->mRenderObj.mResMdl, TRUE, MATERIAL_POLY_ID_MASK);
     CreateModelNsbtaAnims(gBath->mSteamModel, heap, 1);
     texAnim = gBath->mSteamModel->mNsbtaAnims;
     SetMatAnim(texAnim, gBath->mSteamNsbta);

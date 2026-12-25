@@ -167,8 +167,7 @@ void SetupMainMenuSceneEnter(struct MenuScene *scene) {
     scene->mStateFrames = 0;
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_MAIN_MENU, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "",
-                     "/fs_mainMenu_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_MAIN_MENU, "/fs_mainMenu_bg.NCLR", "/fs_mainMenu_bg.NCGR", "", "/fs_mainMenu_bg.NSCR");
     if (gConsole->mPrevScene == SCENE_HOME) {
         StartSlideIn(&scene->mButtonSlide0);
         StartSlideIn(&scene->mButtonSlide1);

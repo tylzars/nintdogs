@@ -1,5 +1,6 @@
 #include "code_02087670.h"
 #include "code_02065194.h"
+#include "code_02087f84.h"
 
 FSArchive *arc_list;
 FileCommandData gCurrentDirectory;
@@ -25,7 +26,7 @@ void FS_ReleaseArchiveName(FSArchive *arc) {
     arc->mName = 0;
     arc->mPrev = NULL;
     arc->mNext = arc->mPrev;
-    arc->mFlag &= ~1;
+    arc->mFlag &= ~FS_ARCHIVE_REGISTERED;
     if (gCurrentDirectory.h.mArc == arc) {
         gCurrentDirectory.h.mPos = 0;
         firstArc = arc_list;

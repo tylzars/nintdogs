@@ -130,7 +130,7 @@ void EnterNextFieldState(struct FieldControl *control) {
                     }
                     break;
             }
-            control->mNewItemStep = 0;
+            control->mNewItemStep = NEW_ITEM_STEP_WAIT_DOG;
             break;
         case FIELD_STATE_VOICE_MESSAGE:
             OpenMessageWindow(MESSAGE_FILE_MAIN, 0xcfb, NULL, GetVoiceMessageInsert, NULL);
@@ -195,8 +195,7 @@ void EnterNextFieldState(struct FieldControl *control) {
             reg_GX_POWCNT |= 0x8000;
             RequestItemGroupScene();
             listFieldMode = gFieldSetup->mMode;
-            if (listFieldMode == FIELD_MODE_WALK_PARK || listFieldMode == FIELD_MODE_NET_PLAY ||
-                listFieldMode == FIELD_MODE_KENNEL_HOME) {
+            if (listFieldMode == FIELD_MODE_WALK_PARK || listFieldMode == FIELD_MODE_NET_PLAY || listFieldMode == FIELD_MODE_KENNEL_HOME) {
                 SetItemListMode(2);
             } else {
                 SetItemListMode(0);

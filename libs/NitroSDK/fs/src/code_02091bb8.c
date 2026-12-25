@@ -63,13 +63,13 @@ void UpdateMusicCueReaction(void) {
     s32 cueIndex;
 
     reaction = &gMusicCueReaction;
-    if (reaction->mRecency != 0) {
+    if (reaction->mRecency != CUE_RECENCY_LONG_AGO) {
         level = &reaction->mRecency;
         reaction->mFramesSinceCue++;
         prevLevel = reaction->mPrevRecency;
         frames = &reaction->mFramesSinceCue;
         switch (prevLevel) {
-            case 0:
+            case CUE_RECENCY_LONG_AGO:
                 shortFrames = *frames;
                 if (shortFrames > 0x1518 && *level != 0) {
                     *level = 0;
@@ -77,7 +77,7 @@ void UpdateMusicCueReaction(void) {
                     *level = 1;
                 }
                 break;
-            case 1:
+            case CUE_RECENCY_A_WHILE_AGO:
                 middleFrames = *frames;
                 if (middleFrames > 0x1518 && *level != 0) {
                     *level = 0;
@@ -85,7 +85,7 @@ void UpdateMusicCueReaction(void) {
                     *level = 1;
                 }
                 break;
-            case 2:
+            case CUE_RECENCY_JUST_HEARD:
                 longFrames = *frames;
                 if (longFrames > 0x1518 && *level != 0) {
                     *level = 0;

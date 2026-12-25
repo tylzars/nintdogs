@@ -201,7 +201,7 @@ void ReceiveRelayEvent(struct WirelessLinkEvent *event) {
 
     state = GetP2pState();
     switch (event->mApiId) {
-        case 8:
+        case WIRELESS_API_START_PARENT:
             if (state != P2P_STATE_PARENT) {
                 return;
             }
@@ -222,7 +222,7 @@ void ReceiveRelayEvent(struct WirelessLinkEvent *event) {
             }
             SendRelayParentData();
             return;
-        case 12:
+        case WIRELESS_API_START_CONNECT:
             WBT_InitChild(ReceiveRelayBlockMessage);
             gRelayP2pWork->mTargetBitmap = 1;
             gRelayP2pWork->mSendDone = FALSE;
@@ -237,17 +237,17 @@ void ReceiveRelayEvent(struct WirelessLinkEvent *event) {
                               0);
             WBT_SetOwnAid(GetP2pAid());
             return;
-        case 1:
+        case WIRELESS_API_RESET:
             CancelRequestForAids(0xffff);
             WBT_End();
             gRelayP2pWork->mBtState = BT_STATE_READY;
-        case 14:
+        case WIRELESS_API_START_MP:
             if (event->mMpState != 0xa) {
                 return;
             }
             SendRelayData(state);
             return;
-        case 15:
+        case WIRELESS_API_SET_MP_DATA:
             SendRelayData(state);
             return;
     }
@@ -780,7 +780,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
                 if (work->mHasError != TRUE) {
                     work->mHasError = TRUE;
                     gP2pWork->mErrorCode = errorCode;
-                    gP2pWork->mErrorApi = 0x80;
+                    gP2pWork->mErrorApi = WIRELESS_API_INDICATION;
                 }
                 indDone = FALSE;
             } else {
@@ -793,13 +793,13 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
             gP2pWork->mMinBusyRatio = 0x65;
             measureResult = MeasureNextP2pChannel(1);
             if (measureResult == 0x16) {
-                SetP2pError(measureResult, 0x1e);
+                SetP2pError(measureResult, WIRELESS_API_MEASURE_CHANNEL);
                 return;
             }
             if (measureResult == 2) {
                 return;
             }
-            SetP2pError(measureResult, 0x1e);
+            SetP2pError(measureResult, WIRELESS_API_MEASURE_CHANNEL);
             return;
         case P2P_STATE_CHILD:
             childInd = SetIndCallback((WirelessMessageCallback) NopP2pIndication);
@@ -809,7 +809,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
                 if (childWork->mHasError != TRUE) {
                     childWork->mHasError = TRUE;
                     gP2pWork->mErrorCode = childError;
-                    gP2pWork->mErrorApi = 0x80;
+                    gP2pWork->mErrorApi = WIRELESS_API_INDICATION;
                 }
                 childDone = FALSE;
             } else {
@@ -827,7 +827,7 @@ void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
             if (StartWirelessScan(ReceiveP2pScanReply, &result)) {
                 return;
             }
-            SetP2pError(result, 0xa);
+            SetP2pError(result, WIRELESS_API_START_SCAN);
             return;
     }
 }

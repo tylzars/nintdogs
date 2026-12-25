@@ -181,8 +181,7 @@ void UpdateDogBathTouch(struct DogObject *dog, Vec3 *point, s32 radiusScale) {
         SetDogState(dog, DOG_STATE_BATH_WAIT_E);
         return;
     }
-    if (((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 || awayFrames > 1) &&
-        SetDogStateByTouchPoint(dog, TRUE)) {
+    if (((gFieldControl->mTouch.mFlags & TOUCH_STATE_PRESSED) != 0 || awayFrames > 1) && SetDogStateByTouchPoint(dog, TRUE)) {
         return;
     }
     itemIndex = gFieldControl->mItemIndex;

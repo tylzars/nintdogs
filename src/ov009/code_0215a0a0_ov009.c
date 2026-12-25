@@ -180,10 +180,10 @@ s32 InitNinlogoScreen(void) {
     params.mDispMode = 1;
     params.mBg0As = 1;
     params.mMainBgMode = 0;
-    params.mBankForBG = 8;
-    params.mBankForTex = 7;
-    params.mBankForTexPltt = 0x10;
-    params.mBankForOBJ = 0x40;
+    params.mBankForBG = VRAM_BANK_D;
+    params.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C;
+    params.mBankForTexPltt = VRAM_BANK_E;
+    params.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &params);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     SetBg2RecordParams(&display->mMainBgRecords, 1, 0, 0, 0, 5, 1);

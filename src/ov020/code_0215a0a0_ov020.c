@@ -115,10 +115,10 @@ void InitAccessoryViewer(void) {
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;
-    displayParams.mBankForBG = 0x20;
-    displayParams.mBankForTex = 0xf;
-    displayParams.mBankForTexPltt = 0x10;
-    displayParams.mBankForOBJ = 0x40;
+    displayParams.mBankForBG = VRAM_BANK_F;
+    displayParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
+    displayParams.mBankForTexPltt = VRAM_BANK_E;
+    displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     viewer = HeapAlloc(heap, 0x14);

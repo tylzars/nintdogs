@@ -3,6 +3,11 @@
 #include "code_02071e20.h"
 #include "main/code_020d154c.h"
 
+#define SAVE_WRITE_STATE_START 0
+#define SAVE_WRITE_STATE_DATA 1
+#define SAVE_WRITE_STATE_MIRROR 2
+#define SAVE_WRITE_STATE_DONE 3
+
 struct SaveEntry {
     /* 00 */ s32 mOffset;
     /* 04 */ void *mData;

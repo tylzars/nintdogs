@@ -242,12 +242,11 @@ void UpdateDogSelectPrompt(struct FieldControl *field) {
             if (refusal != -1) {
                 message = &gDogSelectRefusalMessages[refusal];
                 field->mRunStep = 1;
-                OpenMessageWindow(MESSAGE_FILE_STAT, message->mMessageId, message->mVariant, GetPickedDogNameInsert,
-                                  FALSE);
+                OpenMessageWindow(MESSAGE_FILE_STAT, message->mMessageId, message->mVariant, GetPickedDogNameInsert, FALSE);
             } else {
                 field->mRunStep = 2;
-                OpenMessageWindow(MESSAGE_FILE_STAT, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork),
-                                  GetPickedDogNameInsert, FALSE);
+                OpenMessageWindow(MESSAGE_FILE_STAT, 0x44d, GetDogSelectMessageVariant(gFieldWork->mModeWork), GetPickedDogNameInsert,
+                                  FALSE);
             }
             SetSelectedDog(GetPickedDogIndex());
             return;

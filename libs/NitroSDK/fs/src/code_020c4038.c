@@ -188,8 +188,8 @@ void UpdateDraggedToyBird(struct ItemObject *item) {
                    item->mMotion.mRotation.mRows[2].z);
     OffsetToyBirdPos_inline(offsetY, &axisY, &item->mMotion.mPos);
     OffsetToyBirdPos_inline(gToyBirdOffsetZ, &axisZ, &item->mMotion.mPos);
-    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 && !gItemManager->mFreeItemsRequested &&
-        item->mNextState == ITEM_STATE_DRAG && IsMicWaveRecording()) {
+    if ((gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0 && !gItemManager->mFreeItemsRequested && item->mNextState == ITEM_STATE_DRAG &&
+        IsMicWaveRecording()) {
         return;
     }
     if (work->mRecordingPlayed) {

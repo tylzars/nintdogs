@@ -35,12 +35,12 @@ struct DisplaySettings *CreateShopDisplay(NNSFndHeapHandle heap) {
     params.mMainBgMode = 0;
     params.mBg0As = 1;
     EnableMessageWindowPlanes(&params);
-    params.mBankForTex = 3;
-    params.mBankForTexPltt = 0x10;
-    params.mBankForBG = 4;
-    params.mBankForOBJ = 0x60;
-    params.mBankForSubBG = 0x180;
-    params.mBankForSubOBJ = 8;
+    params.mBankForTex = VRAM_BANK_A | VRAM_BANK_B;
+    params.mBankForTexPltt = VRAM_BANK_E;
+    params.mBankForBG = VRAM_BANK_C;
+    params.mBankForOBJ = VRAM_BANK_F | VRAM_BANK_G;
+    params.mBankForSubBG = VRAM_BANK_H | VRAM_BANK_I;
+    params.mBankForSubOBJ = VRAM_BANK_D;
     display = CreateDisplaySettings(heap, &params);
     SetG3xSwapBits(display, 1, 1);
     SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 5, 1, 0);

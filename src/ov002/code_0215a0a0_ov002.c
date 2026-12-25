@@ -89,12 +89,12 @@ void InitWarningScreen(void) {
     params.mMainBgMode = 0;
     params.mBg0As = 0;
     params.mSubBgMode = 0;
-    params.mBankForBG = 1;
+    params.mBankForBG = VRAM_BANK_A;
     params.mMainDisplayMask = DISPLAY_LAYER_BG2;
     params.mSubDisplayMask = DISPLAY_LAYER_BG2;
-    params.mBankForOBJ = 2;
-    params.mBankForSubBG = 4;
-    params.mBankForSubOBJ = 8;
+    params.mBankForOBJ = VRAM_BANK_B;
+    params.mBankForSubBG = VRAM_BANK_C;
+    params.mBankForSubOBJ = VRAM_BANK_D;
     display = CreateDisplaySettings(heap, &params);
     CreateVramTransferQueue(heap);
     SetBg2RecordParams(&display->mMainBgRecords, 2, 0, 0, 0, 0, 1);

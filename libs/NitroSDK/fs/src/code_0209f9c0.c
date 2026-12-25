@@ -31,13 +31,12 @@ void InitRecycleGroupScene(struct RecycleGroupScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_SHOP_GROUP, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "",
-                     "/recycle_group.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_SHOP_GROUP, "/recycle_group_bg.NCLR", "/recycle_group_bg.NCGR", "", "/recycle_group.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     LoadConsoleArchive(CONSOLE_ARCHIVE_SHOP_MAINBG_RECYCLE);
-    LoadConsoleMainBg(CONSOLE_ARCHIVE_SHOP_MAINBG_RECYCLE, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR",
-                      "/ht_shopUp_bg_02.NSCR", "/ht_shopUp_bg_02.NSCR");
+    LoadConsoleMainBg(CONSOLE_ARCHIVE_SHOP_MAINBG_RECYCLE, "/ht_shopUp_bg_02.NCLR", "/ht_shopUp_bg_02.NCGR", "/ht_shopUp_bg_02.NSCR",
+                      "/ht_shopUp_bg_02.NSCR");
     SetConsoleMessageFile(2, 0, MESSAGE_FILE_ITEM);
     ResetTextBoxes();
     for (group = 0; group < 7; group++) {

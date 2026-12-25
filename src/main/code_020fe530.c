@@ -64,8 +64,7 @@ void InitItemGroupScene(struct ItemGroupScene *param) {
     SetLayerPalette(2, nceData);
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "",
-                     "/item_group_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_ITEM_GROUP, "/item_group_bg.NCLR", "/item_group_bg.NCGR", "", "/item_group_bg.NSCR");
     for (groupIndex = 0; groupIndex < 7; groupIndex++) {
         SetCellVisible(CELL_LAYER_SUB, (u16) (groupIndex + 0xe), FALSE);
     }

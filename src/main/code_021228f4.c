@@ -129,8 +129,8 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_INFO, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR",
-                     "/fs_friendInfo_bg.NSCR", "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_INFO, "/fs_friendInfo_bg.NCLR", "/fs_friendInfo_bg.NCGR", "/fs_friendInfo_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     work = self;
     work->mState = FRIEND_INFO_STATE_BG_IN;
     work->mNextState = work->mState;

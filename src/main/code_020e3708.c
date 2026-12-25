@@ -15,6 +15,12 @@
 #include "ov006/code_02160088.h"
 #include "main/code_020dbb00.h"
 
+#define DAY_PERIOD_DAWN 0
+#define DAY_PERIOD_DAY 1
+#define DAY_PERIOD_DUSK 2
+#define DAY_PERIOD_NIGHT 3
+#define DAY_PERIOD_NONE 0xffff
+
 s32 gDayColorsHourPerFrame;
 
 u16 gDayColorHigh = 0x1f;
@@ -43,47 +49,47 @@ void AdvanceDayColors(struct DayColors *colors, s32 clockHourAddr, BOOL isInit) 
         colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
         colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
         colors->mBlend = 0;
-        colors->mTimeOfDay = 3;
+        colors->mTimeOfDay = DAY_PERIOD_NIGHT;
     } else if (hour < 0x5800) {
         colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
         colors->mToColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
         colors->mBlend = FX_Div(hour - 0x5000, 0x800);
-        colors->mTimeOfDay = 0;
+        colors->mTimeOfDay = DAY_PERIOD_DAWN;
     } else if (hour < 0x6800) {
         colors->mFromColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
         colors->mToColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
         colors->mBlend = 0;
-        colors->mTimeOfDay = 0;
+        colors->mTimeOfDay = DAY_PERIOD_DAWN;
     } else if (hour < 0x7000) {
         colors->mFromColor = gDawnColorLow | (gDawnColorMid << 5) | (gDawnColorHigh << 10);
         colors->mToColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
         colors->mBlend = FX_Div(hour - 0x6800, 0x800);
-        colors->mTimeOfDay = 0;
+        colors->mTimeOfDay = DAY_PERIOD_DAWN;
     } else if (hour < 0x11000) {
         colors->mFromColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
         colors->mToColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
         colors->mBlend = 0;
-        colors->mTimeOfDay = 1;
+        colors->mTimeOfDay = DAY_PERIOD_DAY;
     } else if (hour < 0x11800) {
         colors->mFromColor = gDayColorLow | (gDayColorMid << 5) | (gDayColorHigh << 10);
         colors->mToColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
         colors->mBlend = FX_Div(hour - 0x11000, 0x800);
-        colors->mTimeOfDay = 1;
+        colors->mTimeOfDay = DAY_PERIOD_DAY;
     } else if (hour < 0x12800) {
         colors->mFromColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
         colors->mToColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
         colors->mBlend = 0;
-        colors->mTimeOfDay = 2;
+        colors->mTimeOfDay = DAY_PERIOD_DUSK;
     } else if (hour < 0x13000) {
         colors->mFromColor = gDuskColorLow | (gDuskColorMid << 5) | (gDuskColorHigh << 10);
         colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
         colors->mBlend = FX_Div(hour - 0x12800, 0x800);
-        colors->mTimeOfDay = 2;
+        colors->mTimeOfDay = DAY_PERIOD_DUSK;
     } else {
         colors->mFromColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
         colors->mToColor = gNightColorLow | (gNightColorMid << 5) | (gNightColorHigh << 10);
         colors->mBlend = 0;
-        colors->mTimeOfDay = 3;
+        colors->mTimeOfDay = DAY_PERIOD_NIGHT;
     }
 }
 
@@ -93,7 +99,7 @@ void CreateDayColors(void *heap) {
     colors = HeapAlloc(heap, 0x14);
     *(&gDayColors) = colors;
     colors->mHour = 0xc000;
-    gDayColors->mTimeOfDay = 0xffff;
+    gDayColors->mTimeOfDay = DAY_PERIOD_NONE;
     gDayColors->mFromColor = 0;
     gDayColors->mToColor = 0;
     gDayColors->mBlend = 0;

@@ -96,12 +96,10 @@ s32 GetDogBodyPointKind(struct DogObject *dog, struct DogObject *otherDog) {
     if ((u16) (s16) (state - 0x2bd) <= 1) {
         return 1;
     }
-    if (state == DOG_STATE_BESIDE_REPLY_AL_DOWN || state == DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_A ||
-        state == DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_A) {
+    if (state == DOG_STATE_BESIDE_REPLY_AL_DOWN || state == DOG_STATE_BESIDE_REPLY_AL_LIE_LEFT_A || state == DOG_STATE_BESIDE_REPLY_AL_LIE_RIGHT_A) {
         return 1;
     }
-    if (state == DOG_STATE_BESIDE_REPLY_TROT_THEN_ROAM || state == DOG_STATE_BESIDE_REPLY_AL_SIT_END ||
-        state == DOG_STATE_BESIDE_REPLY_AL_DOWN_END) {
+    if (state == DOG_STATE_BESIDE_REPLY_TROT_THEN_ROAM || state == DOG_STATE_BESIDE_REPLY_AL_SIT_END || state == DOG_STATE_BESIDE_REPLY_AL_DOWN_END) {
         isInRange = FALSE;
     } else if (state >= DOG_STATE_BESIDE_REPLY_WAIT_C && state <= DOG_STATE_BESIDE_REPLY_AL_SWITCH_RIGHT_D) {
         isInRange = TRUE;

@@ -92,13 +92,13 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     window->mBlendColorIndex = MESSAGE_HIGHLIGHT_NONE;
     tagKind = tagResult.mKind;
     switch (tagKind) {
-        case 0:
+        case TAG_RESULT_KIND_NONE:
             window->mPromptKind = MESSAGE_WINDOW_PROMPT_TIMED;
             window->mEndWaitTimer = tagResult.mEndWaitFrameCount;
             waitScreen = gMessageWindow->mBaseScreenMap;
             QueuePromptRows(window->mIsMainScreen, waitScreen, 0x480);
             break;
-        case 3:
+        case TAG_RESULT_KIND_WAIT_ANIM:
             window->mPromptKind = MESSAGE_WINDOW_PROMPT_TIMED_ANIMATED;
             window->mEndWaitTimer = tagResult.mEndWaitFrameCount;
             window->mAnimFrames = 0;
@@ -112,7 +112,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
             animScreen = gMessageWindow->mAnimScreenMap;
             QueuePromptRows(window->mIsMainScreen, animScreen, 0);
             break;
-        case 1:
+        case TAG_RESULT_KIND_PAGE:
             isButtonOnOtherScreen = FALSE;
             if (window->mIsMainScreen) {
                 if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
@@ -154,7 +154,7 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
                 }
             }
             break;
-        case 2:
+        case TAG_RESULT_KIND_CHOICE:
             window->mEndWaitTimer = 0;
             choiceChars = gMessageWindow->mChars;
             if (window->mIsMainScreen) {

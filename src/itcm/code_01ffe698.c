@@ -10,6 +10,10 @@
 #include "code_020a6ff8.h"
 #include "code_0207a9f8.h"
 
+#define NODE_COMMAND_STORE_MTX 0x20
+#define NODE_COMMAND_RESTORE_MTX 0x40
+#define NODE_COMMAND_STORE_RESTORE_MTX 0x60
+
 const u8 gPivotElementIndices[9][4] = {{4, 5, 7, 8}, {3, 5, 6, 8}, {3, 4, 6, 7}, {1, 2, 7, 8}, {0, 2, 6, 8},
                                        {0, 1, 6, 7}, {1, 2, 4, 5}, {0, 2, 3, 5}, {0, 1, 3, 4}};
 
@@ -59,12 +63,12 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
     flags = renderState->mFlag;
     length = 4;
     if ((flags & 0x400) != 0) {
-        if (option == 0x40 || option == 0x60) {
+        if (option == NODE_COMMAND_RESTORE_MTX || option == NODE_COMMAND_STORE_RESTORE_MTX) {
             length++;
         }
-        if (option == 0x20 || option == 0x60) {
+        if (option == NODE_COMMAND_STORE_MTX || option == NODE_COMMAND_STORE_RESTORE_MTX) {
             length++;
-            if ((flags & 0x100) == 0) {
+            if ((flags & RENDER_STATE_NO_GE_COMMANDS) == 0) {
                 skipArg = renderState->mC[4];
                 NNS_G3dGeBufferOP_N(0x14, &skipArg, 1);
             }
@@ -72,14 +76,14 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         renderState->mC += length;
         return;
     }
-    if (option == 0x40 || option == 0x60) {
+    if (option == NODE_COMMAND_RESTORE_MTX || option == NODE_COMMAND_STORE_RESTORE_MTX) {
         length++;
-        if (option == 0x40) {
+        if (option == NODE_COMMAND_RESTORE_MTX) {
             preArg = renderState->mC[4];
         } else {
             preArg = renderState->mC[5];
         }
-        if ((renderState->mFlag & 0x100) == 0) {
+        if ((renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS) == 0) {
             NNS_G3dGeBufferOP_N(0x14, &preArg, 1);
         }
     }
@@ -89,7 +93,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
     recorded = renderState->mRenderObj->mRecJntAnm;
     if (recorded != NULL) {
         jointResult = &recorded[nodeIndex];
-        cached = (renderState->mFlag & 0x80) == 0;
+        cached = (renderState->mFlag & RENDER_STATE_RECORD) == 0;
     } else {
         cached = FALSE;
     }
@@ -104,7 +108,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
                         GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (dictBytes + entriesOffset), nodeIndex);
             translation = (Vec3 *) (nodeBytes + 4);
             if (nodeIndex != 0 && (gCurrentModelObject->mModelFlags & MODEL_FLAG_NODE_DATA_TRANS) != 0) {
-                if ((((NNSG3dResNodeData *) nodeBytes)->mFlag & 1) != 0) {
+                if ((((NNSG3dResNodeData *) nodeBytes)->mFlag & NODE_DATA_MOVE_OMITTED) != 0) {
                     jointResult->mFlag |= JOINT_RESULT_NO_MOVE;
                 } else {
                     jointResult->mTrans.x = translation->x;
@@ -118,7 +122,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
             dataOffset = GetDictEntryValue_inline((NNSG3dResDictEntryHeader *) (nodeInfo + infoEntries), nodeIndex);
             nodeData = (NNSG3dResNodeData *) (nodeInfo + dataOffset);
             cursor = nodeData->mTransRotData;
-            if ((nodeData->mFlag & 1) != 0) {
+            if ((nodeData->mFlag & NODE_DATA_MOVE_OMITTED) != 0) {
                 jointResult->mFlag |= JOINT_RESULT_NO_MOVE;
             } else {
                 jointResult->mTrans.x = *(s32 *) cursor;
@@ -136,15 +140,15 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
                 second = cursor[1];
                 MI_Zero36B(jointResult->mRot.mElements);
                 cursor += 2;
-                pivotValue = (nodeData->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
+                pivotValue = (nodeData->mFlag & NODE_DATA_ROT_FIXED_NEGATIVE) != 0 ? -0x1000 : 0x1000;
                 jointResult->mRot.mElements[pivot] = pivotValue;
                 jointResult->mRot.mElements[gPivotElementIndices[pivot][0]] = first;
                 jointResult->mRot.mElements[gPivotElementIndices[pivot][1]] = second;
-                if ((nodeData->mFlag & 0x200) != 0) {
+                if ((nodeData->mFlag & NODE_DATA_ROT_FLIP_SECOND) != 0) {
                     second = -second;
                 }
                 jointResult->mRot.mElements[gPivotElementIndices[pivot][2]] = second;
-                if ((nodeData->mFlag & 0x400) != 0) {
+                if ((nodeData->mFlag & NODE_DATA_ROT_FLIP_FIRST) != 0) {
                     first = -first;
                 }
                 jointResult->mRot.mElements[gPivotElementIndices[pivot][3]] = first;
@@ -165,7 +169,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         }
     }
     renderState->mJntAnmResult = jointResult;
-    if ((renderState->mFlag & 0x100) == 0) {
+    if ((renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS) == 0) {
         renderState->mFuncJntMtx(renderState->mJntAnmResult);
     }
     renderState->mJntAnmResult = NULL;
@@ -181,9 +185,9 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         joint->mNodeCallback(renderState, clipMtx);
         MIi_CpuSend32(gJointMtxPacket, &reg_G3X_GXFIFO, sizeof(gJointMtxPacket[0]));
     }
-    if (option == 0x20 || option == 0x60) {
+    if (option == NODE_COMMAND_STORE_MTX || option == NODE_COMMAND_STORE_RESTORE_MTX) {
         length++;
-        if ((renderState->mFlag & 0x100) == 0) {
+        if ((renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS) == 0) {
             postArg = renderState->mC[4];
             NNS_G3dGeBufferOP_N(0x13, &postArg, 1);
         }

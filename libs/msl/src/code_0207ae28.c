@@ -168,13 +168,11 @@ void texmtxCalc_flag_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     translateScaleS = matAnmResult->mScaleST[0];
     origWidth = matAnmResult->mOrigWidth;
     transS = matAnmResult->mTransST[0];
-    matrix->mRows[3].x = (origWidth * (translateScaleS - (scaleSSin + scaleSCos)) << 3) -
-                         origWidth * (s32) ((s64) translateScaleS * transS >> 8);
+    matrix->mRows[3].x = (origWidth * (translateScaleS - (scaleSSin + scaleSCos)) << 3) - origWidth * (s32) ((s64) translateScaleS * transS >> 8);
     translateScaleT = matAnmResult->mScaleST[1];
     origHeight = matAnmResult->mOrigHeight;
     transT = matAnmResult->mTransST[1];
-    matrix->mRows[3].y = origHeight * (s32) ((s64) translateScaleT * transT >> 8) +
-                         (origHeight * (scaleTSin - scaleTCos - translateScaleT + 0x2000) << 3);
+    matrix->mRows[3].y = origHeight * (s32) ((s64) translateScaleT * transT >> 8) + (origHeight * (scaleTSin - scaleTCos - translateScaleT + 0x2000) << 3);
     matrix->mRows[1].x = scaleSSin * FX_GetDivResult() >> 0xc;
 }
 
@@ -216,7 +214,6 @@ void texmtxCalc_flagR_(MtxFx44 *matrix, NNSG3dMatAnmResult *matAnmResult) {
     scaleT = matAnmResult->mScaleST[1];
     transT = matAnmResult->mTransST[1];
     origHeight = matAnmResult->mOrigHeight;
-    matrix->mRows[3].y =
-        origHeight * (s32) ((s64) scaleT * transT >> 8) + (origHeight * (-scaleT - scaleT + 0x2000) << 3);
+    matrix->mRows[3].y = origHeight * (s32) ((s64) scaleT * transT >> 8) + (origHeight * (-scaleT - scaleT + 0x2000) << 3);
     matrix->mRows[1].x = 0;
 }

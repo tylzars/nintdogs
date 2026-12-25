@@ -460,9 +460,9 @@ struct DisplaySettings *CreateSaveScreenDisplay(NNSFndHeapHandle heap) {
     displayArgs.mBg0As = 0;
     displayArgs.mSubBgMode = 0;
     EnableMessageWindowPlanes(&displayArgs);
-    displayArgs.mBankForBG = 3;
-    displayArgs.mBankForSubBG = 4;
-    displayArgs.mBankForOBJ = 0x40;
+    displayArgs.mBankForBG = VRAM_BANK_A | VRAM_BANK_B;
+    displayArgs.mBankForSubBG = VRAM_BANK_C;
+    displayArgs.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayArgs);
     SetBg2RecordParams(&display->mMainBgRecords, 3, 0, 0, 0, 6, 1);
     SetBg2RecordParams(&display->mSubBgRecords, 3, 0, 0, 0, 6, 1);

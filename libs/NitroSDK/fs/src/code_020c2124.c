@@ -121,8 +121,7 @@ void UpdateDiscCompeCamera(struct DogCamera *camera) {
     if (item == NULL) {
         return;
     }
-    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG ||
-        item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
+    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG || item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         gDiscCameraTimers.mItemShotTimer = DISC_CAMERA_TIMER_UNSET;
         return;

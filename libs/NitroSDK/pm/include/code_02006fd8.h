@@ -743,6 +743,10 @@
 #define DOG_EAR_ANIM_EARS_D 0x12
 #define DOG_EAR_ANIM_EARS_D_COPY 0x13
 
+#define CIRCLE_WIPE_STATE_IDLE 0
+#define CIRCLE_WIPE_STATE_RUNNING 1
+#define CIRCLE_WIPE_STATE_DONE 2
+
 struct Unk020ea1a0 {
     /* 0 */ s16 mKind;
     /* 2 */ u16 mItemId;

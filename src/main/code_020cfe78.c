@@ -5,6 +5,8 @@
 #include "main/code_020d21e4.h"
 #include "tick_counter_and_alarm_init.h"
 
+#define WIN_STREAK_MAX 0x63
+
 void StartSaveQueue(void) {
     struct SaveData *save;
 
@@ -12,7 +14,7 @@ void StartSaveQueue(void) {
     save = gSaveData;
     save->mQueueIndex = 0;
     save->mQueueCount = 0;
-    save->mQueueState = 0;
+    save->mQueueState = SAVE_WRITE_STATE_START;
     CARD_LockBackup(gSaveLockId);
 }
 
@@ -59,18 +61,18 @@ void ResetAllSaveData(void) {
     u16 soundDog;
 
     InvalidateSaveEntry(0, 0, 0);
-    ResetSaveEntry(6, 0, 0);
+    ResetSaveEntry(SAVE_BLOCK_FRIEND, 0, 0);
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        ResetSaveEntry(1, dogSlot, 0);
+        ResetSaveEntry(SAVE_BLOCK_DOG, dogSlot, 0);
     }
     for (soundDog = 0; soundDog < 3; soundDog++) {
         for (trick = 0; trick < 0x14; trick++) {
             ResetSaveEntry(SAVE_BLOCK_SOUND_COL, soundDog, trick);
         }
     }
-    ResetSaveEntry(3, 0, 0);
+    ResetSaveEntry(SAVE_BLOCK_VOICE, 0, 0);
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
-        ResetSaveEntry(4, hotelSlot, 0);
+        ResetSaveEntry(SAVE_BLOCK_HOTEL_DOG, hotelSlot, 0);
     }
     for (hotelDog = 0; hotelDog < 5; hotelDog++) {
         for (hotelTrick = 0; hotelTrick < 0x14; hotelTrick++) {
@@ -84,7 +86,7 @@ void ResetDogSaveData(s32 dogSlot) {
     u16 i;
 
     slot = dogSlot;
-    ResetSaveEntry(1, slot, 0);
+    ResetSaveEntry(SAVE_BLOCK_DOG, slot, 0);
     for (i = 0; i < 0x14; i++) {
         ResetSaveEntry(SAVE_BLOCK_SOUND_COL, slot, i);
     }
@@ -95,7 +97,7 @@ void ResetHotelSaveData(s32 hotelSlot) {
     u16 i;
 
     slot = hotelSlot;
-    ResetSaveEntry(4, slot, 0);
+    ResetSaveEntry(SAVE_BLOCK_HOTEL_DOG, slot, 0);
     for (i = 0; i < 0x14; i++) {
         ResetSaveEntry(SAVE_BLOCK_HOTEL_SOUND_COL, slot, i);
     }
@@ -386,8 +388,8 @@ BOOL RecordDogContestResult(struct DogSaveData *dog, s32 contest, s32 level, s32
     if (level == 5) {
         if (place == 1) {
             record->mWinStreak++;
-            if (record->mWinStreak >= 0x63) {
-                record->mWinStreak = 0x63;
+            if (record->mWinStreak >= WIN_STREAK_MAX) {
+                record->mWinStreak = WIN_STREAK_MAX;
             }
         } else {
             record->mWinStreak = 0;

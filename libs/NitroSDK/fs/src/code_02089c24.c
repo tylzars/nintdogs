@@ -722,7 +722,7 @@ s32 PlayItemSoundVariableAt(struct SoundEmitter *emitter, s16 variable, Vec3 *po
     if (GetVoiceStatus() != -0xb) {
         handle = &gItemSoundWork.mVariablePosPlayer;
         result = gSoundWork.mAreaId == FIELD_ID_ROOM9 ? StartSoundAt(handle, emitter->mSeqArcNos[0], 9, pos)
-                                                      : StartSoundAt(handle, emitter->mSeqArcNos[0], 8, pos);
+                                            : StartSoundAt(handle, emitter->mSeqArcNos[0], 8, pos);
         NNS_SndPlayerWriteVariable(handle, 0, variable);
     }
     return result;

@@ -2,6 +2,10 @@
 
 #include "code_02093754.h"
 
+#define SLOT_GRAPH_MIC_IDLE 0
+#define SLOT_GRAPH_MIC_RECORD 1
+#define SLOT_GRAPH_MIC_LISTEN 2
+
 struct SlotGraphView {
     /* 0000 */ s32 mPenX[1];
     /* 0004 */ s32 mPenY;

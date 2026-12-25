@@ -3,7 +3,12 @@
 #include "code_02071e20.h"
 #include "model_set_and_texture_getters.h"
 
+#define NODE_KIND_VIEW 0
 #define NODE_KIND_CAMERA 1
+#define NODE_KIND_LIGHT 2
+#define NODE_KIND_GROUP 4
+#define NODE_KIND_MODEL 5
+#define NODE_KIND_OTHER 0xff
 
 struct View3d;
 struct GroupNode;

@@ -31,7 +31,7 @@ void InitSaveScreen(void) {
     LoadSceneDirArchive(heap, SCENE_ARCHIVE_NINVIEW);
     LoadMessageFile(heap, MESSAGE_FILE_ETC);
     if (GetChangedVoice() != NULL) {
-        LoadSaveBlock(heap, 3, 0);
+        LoadSaveBlock(heap, SAVE_BLOCK_VOICE, 0);
     }
     display = CreateSaveScreenDisplay(heap);
     CreateVramTransferQueue(heap);

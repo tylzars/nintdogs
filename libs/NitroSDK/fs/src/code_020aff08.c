@@ -25,8 +25,7 @@ s32 CollideItem(struct ItemObject *item, s32 radius, void *halfExtents, void *fa
     FillVec3_inline(&dogPush, 0);
     pushPtr = &dogPush;
     state = item->mStatus.mState;
-    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB &&
-        state != ITEM_STATE_PEN_GRAB) {
+    if (state != ITEM_STATE_HIDDEN && state != ITEM_STATE_AWAIT_TOUCH && state != ITEM_STATE_DRAG_GRAB && state != ITEM_STATE_PEN_GRAB) {
         for (i = 0; i < 3; i++) {
             dog = GetDogObject(i);
             holderIndex = item->mStatus.mHolderIndex;

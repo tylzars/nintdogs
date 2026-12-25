@@ -208,7 +208,7 @@ void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid) {
     footer = (struct BlockFooter *) ((u8 *) buffer + size - 8);
     if (isValid != 0) {
         validPos = 0;
-        footer->mMagic = 0x444f473f;
+        footer->mMagic = SAVE_FOOTER_MAGIC_VALID;
         validCount = size - 4;
         while (validPos < validCount) {
             validValue = ((u8 *) buffer)[validPos++];
@@ -218,7 +218,7 @@ void WriteSaveBufferFooter(s32 *buffer, s32 size, s32 isValid) {
         return;
     }
     pos = 0;
-    footer->mMagic = 0x544f5458;
+    footer->mMagic = SAVE_FOOTER_MAGIC_INVALID;
     count = size - 4;
     while (pos < count) {
         value = ((u8 *) buffer)[pos++];
@@ -240,22 +240,22 @@ struct SaveArea *GetSaveBlock(s32 kind, s32 index) {
 
     block = NULL;
     switch (kind) {
-        case 1:
+        case SAVE_BLOCK_DOG:
             block = &gSaveData->mDogAndSoundColBlocks[index];
             break;
         case SAVE_BLOCK_SOUND_COL:
             block = &(&gSaveData->mDogAndSoundColBlocks[3])[index];
             break;
-        case 0:
+        case SAVE_BLOCK_REGISTRY:
             block = &gSaveData->mRegistryBlock;
             break;
-        case 6:
+        case SAVE_BLOCK_FRIEND:
             block = &gSaveData->mFriendBlock;
             break;
-        case 3:
+        case SAVE_BLOCK_VOICE:
             block = &gSaveData->mVoiceBlock;
             break;
-        case 4:
+        case SAVE_BLOCK_HOTEL_DOG:
             block = &gSaveData->mHotelDogBlocks[index];
             break;
         case SAVE_BLOCK_HOTEL_SOUND_COL:
@@ -298,16 +298,16 @@ s32 UpdateSaveQueue(BOOL noWait) {
     if (saveData->mQueueCount > 0) {
         writeState = saveData->mQueueState;
         switch (writeState) {
-            case 0:
+            case SAVE_WRITE_STATE_START:
                 entry = &saveData->mQueue[saveData->mQueueIndex];
-                saveData->mQueueState = 1;
+                saveData->mQueueState = SAVE_WRITE_STATE_DATA;
                 if (entry->mHasChecksum) {
-                    block = GetSaveBlock(0, 0);
+                    block = GetSaveBlock(SAVE_BLOCK_REGISTRY, 0);
                     WriteSaveBufferFooter(GetSaveEntryData(block, 0), block->mEntrySize, TRUE);
                 }
                 WriteSaveDataAsync(entry->mOffset, entry->mData, entry->mSize, NULL, NULL);
                 break;
-            case 1:
+            case SAVE_WRITE_STATE_DATA:
                 isWritten = noWait ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
                 if (isWritten && CARD_GetResultCode() != 0) {
                     isWritten = FALSE;
@@ -318,12 +318,12 @@ s32 UpdateSaveQueue(BOOL noWait) {
                     indexData = gSaveData;
                     nextIndex = indexData->mQueueIndex;
                     if (nextIndex >= indexData->mQueueCount) {
-                        indexData->mQueueState = 2;
+                        indexData->mQueueState = SAVE_WRITE_STATE_MIRROR;
                         gSaveData->mQueueIndex = 0;
                         restartData = gSaveData;
                         firstEntry = &restartData->mQueue[restartData->mQueueIndex];
                         if (firstEntry->mHasChecksum) {
-                            firstBlock = GetSaveBlock(0, 0);
+                            firstBlock = GetSaveBlock(SAVE_BLOCK_REGISTRY, 0);
                             WriteSaveBufferFooter(GetSaveMirrorData(firstBlock, 0), firstBlock->mEntrySize, TRUE);
                         }
                         WriteSaveDataAsync(firstEntry->mOffset + 0x20000, firstEntry->mMirrorData, firstEntry->mSize,
@@ -331,14 +331,14 @@ s32 UpdateSaveQueue(BOOL noWait) {
                     } else {
                         nextEntry = &indexData->mQueue[(s16) nextIndex];
                         if (nextEntry->mHasChecksum) {
-                            nextBlock = GetSaveBlock(0, 0);
+                            nextBlock = GetSaveBlock(SAVE_BLOCK_REGISTRY, 0);
                             WriteSaveBufferFooter(GetSaveEntryData(nextBlock, 0), nextBlock->mEntrySize, TRUE);
                         }
                         WriteSaveDataAsync(nextEntry->mOffset, nextEntry->mData, nextEntry->mSize, NULL, NULL);
                     }
                 }
                 break;
-            case 2:
+            case SAVE_WRITE_STATE_MIRROR:
                 isMirrorWritten = noWait ? CARD_TryWaitBackupAsync() : CARD_WaitBackupAsync();
                 if (isMirrorWritten && CARD_GetResultCode() != 0) {
                     isMirrorWritten = FALSE;
@@ -349,11 +349,11 @@ s32 UpdateSaveQueue(BOOL noWait) {
                     mirrorIndexData = gSaveData;
                     mirrorIndex = mirrorIndexData->mQueueIndex;
                     if (mirrorIndex >= mirrorIndexData->mQueueCount) {
-                        mirrorIndexData->mQueueState = 3;
+                        mirrorIndexData->mQueueState = SAVE_WRITE_STATE_DONE;
                     } else {
                         mirrorEntry = &mirrorIndexData->mQueue[(s16) mirrorIndex];
                         if (mirrorEntry->mHasChecksum) {
-                            mirrorBlock = GetSaveBlock(0, 0);
+                            mirrorBlock = GetSaveBlock(SAVE_BLOCK_REGISTRY, 0);
                             WriteSaveBufferFooter(GetSaveMirrorData(mirrorBlock, 0), mirrorBlock->mEntrySize, TRUE);
                         }
                         WriteSaveDataAsync(mirrorEntry->mOffset + 0x20000, mirrorEntry->mMirrorData, mirrorEntry->mSize,
@@ -361,11 +361,11 @@ s32 UpdateSaveQueue(BOOL noWait) {
                     }
                 }
                 break;
-            case 3:
+            case SAVE_WRITE_STATE_DONE:
                 break;
         }
     }
-    if (gSaveData->mQueueState == 3) {
+    if (gSaveData->mQueueState == SAVE_WRITE_STATE_DONE) {
         CARD_UnlockBackup(gSaveLockId);
         gSaveData->mQueueBusy = FALSE;
     }

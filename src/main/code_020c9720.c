@@ -157,7 +157,7 @@ struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId) {
     struct LightNode *light;
 
     light = HeapAlloc(heap, 0x30);
-    InitObjectNode(&light->mNode, 2);
+    InitObjectNode(&light->mNode, NODE_KIND_LIGHT);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
     ClearListLink(&light->mLink);
@@ -170,7 +170,7 @@ struct LightNode *CreateLight(NNSFndHeapHandle heap, s32 lightId) {
 }
 
 void InitLight(struct LightNode *light, s32 lightId) {
-    InitObjectNode(&light->mNode, 2);
+    InitObjectNode(&light->mNode, NODE_KIND_LIGHT);
     light->mNode.mUpdateCallback = (void (*)()) UpdateLight;
     light->mNode.mDrawCallback = NULL;
     ClearListLink(&light->mLink);
@@ -190,7 +190,7 @@ void *CreateGroupNode(NNSFndHeapHandle heap) {
     struct GroupNode *group;
 
     group = HeapAlloc(heap, 0x24);
-    InitObjectNode(&group->mNode, 4);
+    InitObjectNode(&group->mNode, NODE_KIND_GROUP);
     ClearListLink(&group->mLink);
     return group;
 }
@@ -199,7 +199,7 @@ void InitGroupNode(void *node) {
     struct GroupNode *group;
 
     group = node;
-    InitObjectNode(&group->mNode, 4);
+    InitObjectNode(&group->mNode, NODE_KIND_GROUP);
     ClearListLink(&group->mLink);
 }
 

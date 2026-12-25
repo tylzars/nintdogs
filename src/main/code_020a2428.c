@@ -215,7 +215,7 @@ void SetupHotelSelectSceneMain(struct HotelSelectScene *scene) {
 static inline void WriteHotelDogRecords(u16 dogIndex) {
     u16 i;
 
-    QueueSaveEntry(4, dogIndex, 0, 1);
+    QueueSaveEntry(SAVE_BLOCK_HOTEL_DOG, dogIndex, 0, 1);
     for (i = 0; i < 0x14; i++) {
         QueueSaveEntry(SAVE_BLOCK_HOTEL_SOUND_COL, dogIndex, i, 1);
     }
@@ -224,7 +224,7 @@ static inline void WriteHotelDogRecords(u16 dogIndex) {
 static inline void WriteHomeDogRecords(u16 dogIndex) {
     u16 i;
 
-    QueueSaveEntry(1, dogIndex, 0, 1);
+    QueueSaveEntry(SAVE_BLOCK_DOG, dogIndex, 0, 1);
     for (i = 0; i < 0x14; i++) {
         QueueSaveEntry(SAVE_BLOCK_SOUND_COL, dogIndex, i, 1);
     }
@@ -581,7 +581,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     }
                     break;
             }
-            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             for (slot = 0; slot < 3; slot++) {
                 WriteDogSaveFooters(slot);
             }
@@ -589,7 +589,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                 WriteHotelSaveFooters(hotelSlot);
             }
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
             writeAction = *action;
             switch (writeAction) {
                 case HOTEL_ACTION_SWAP:
@@ -618,9 +618,8 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
-            LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG_BLUR, "/ht_shopUp_bokasi_bg_04.NCLR",
-                              "/ht_shopUp_bokasi_bg_04.NCGR", "/ht_shopUp_bokasi_bg_04.NSCR",
-                              "/ht_shopUp_bokasi_bg_04.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG_BLUR, "/ht_shopUp_bokasi_bg_04.NCLR", "/ht_shopUp_bokasi_bg_04.NCGR",
+                              "/ht_shopUp_bokasi_bg_04.NSCR", "/ht_shopUp_bokasi_bg_04.NSCR");
             StartMainFadeToClear(0xa);
             showSource = scene->mPickSource;
             switch (showSource) {
@@ -653,8 +652,8 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
             if (!IsMainBrightnessFadeFaded()) {
                 return;
             }
-            LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR",
-                              "/ht_shopUp_bg_04.NSCR", "/ht_shopUp_bg_04.NSCR");
+            LoadConsoleMainBg(CONSOLE_ARCHIVE_HOTEL_MAINBG, "/ht_shopUp_bg_04.NCLR", "/ht_shopUp_bg_04.NCGR", "/ht_shopUp_bg_04.NSCR",
+                              "/ht_shopUp_bg_04.NSCR");
             StartMainFadeToClear(0xa);
             ReleaseHotelSelectDogs();
             scene->mState = HOTEL_SELECT_STATE_HIDE_DOG_WAIT;

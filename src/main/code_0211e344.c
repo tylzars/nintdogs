@@ -166,8 +166,8 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_INFO, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR",
-                     "/fs_ownerInfo_bg.NSCR", "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_INFO, "/fs_ownerInfo_bg.NCLR", "/fs_ownerInfo_bg.NCGR", "/fs_ownerInfo_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     if (gConsole->mPrevScene != SCENE_OPTION_TOP) {
         if (request->mShowInfoPage) {
             scene->mState = OWNER_INFO_STATE_SLIDE_IN;
@@ -387,8 +387,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 InitButton(&scene->mButton, CELL_LAYER_SUB, 7, FALSE, 0, 0, TRUE, 2, 2, 0xa, 0xa);
                 SetCellVisible(CELL_LAYER_SUB, 0x42, TRUE);
             } else {
-                InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4,
-                           5, FALSE, 0, 0, 0xa, 0xa);
+                InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5, FALSE, 0,
+                           0, 0xa, 0xa);
             }
             PressButton(&scene->mButton, firstTouchX, firstTouchY);
             request->mShowInfoPage = TRUE;
@@ -411,8 +411,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerEdit_bg.NSCR"),
-                                                     &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerEdit_bg.NSCR"), &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = FALSE;
@@ -510,8 +509,8 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             if (!editPicked) {
                 break;
             }
-            InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5,
-                       FALSE, 0, 0, 0xa, 0xa);
+            InitButton(&scene->mButton, CELL_LAYER_SUB, gOwnerInfoButtonCells[scene->mChoice].mCellIds[0], TRUE, 4, 5, FALSE, 0, 0,
+                       0xa, 0xa);
             PressButton(&scene->mButton, editTouchX, editTouchY);
             request->mShowInfoPage = FALSE;
             scene->mNextState = OWNER_INFO_STATE_BUTTON_PRESS;
@@ -594,8 +593,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                     struct ScreenMapData *screenData;
 
                     scene->mBlendLevel = 0;
-                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerInfo_bg.NSCR"),
-                                                     &screenData) != 0) {
+                    if (NNS_G2dGetUnpackedScreenData(FindConsoleFile(CONSOLE_ARCHIVE_OP_P_INFO, "fs_ownerInfo_bg.NSCR"), &screenData) != 0) {
                         NNS_GfdRegisterNewVramTransferTask(0x19, 0, screenData->mData, 0x800);
                     }
                     scene->mInfoBgLoaded = TRUE;

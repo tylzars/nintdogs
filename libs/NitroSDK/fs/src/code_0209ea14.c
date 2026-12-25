@@ -68,8 +68,8 @@ void InitDogColorSelectScene(struct DogColorSelectScene *scene) {
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
     SetLayerLabelLayout(2, labelLayout);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_bg_00.NCLR",
-                     "/ht_shopDogColorSelect_bg_00.NCGR", "", "/ht_shopDogColorSelect_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_CHOICE, "/ht_shopDogColorSelect_bg_00.NCLR", "/ht_shopDogColorSelect_bg_00.NCGR", "",
+                     "/ht_shopDogColorSelect_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 1;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     SetConsoleMessageFile(2, 1, MESSAGE_FILE_SHOP);
@@ -309,9 +309,8 @@ void DrawShopRow(s32 slot, s32 itemIndex) {
     }
     item = &sceneData->mItems[index];
     shopKind = params->mShopKind;
-    nameText = shopKind == SHOP_KIND_REFORM || shopKind == SHOP_KIND_KENNEL
-                   ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
-                   : CopyConsoleMessage(2, 0, item->mMessageId, 0);
+    nameText = shopKind == SHOP_KIND_REFORM || shopKind == SHOP_KIND_KENNEL ? CopyConsoleMessage(2, 1, item->mMessageId, 0)
+                                              : CopyConsoleMessage(2, 0, item->mMessageId, 0);
     ClearTextBoxByKey(0, nameCell);
     PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, nameCell, nameLabel, nameText);
     FormatDollarPrice(priceText, 0xc, GetShopPrice(item, params->mShopKind));

@@ -51,7 +51,7 @@ BOOL FindPath(FSFile *file, const u8 *path, void *result, void *dir) {
                 if (arc == NULL) {
                     return FALSE;
                 }
-                if (((arc->mFlag & 2) ? 1 : 0) == 0) {
+                if (((arc->mFlag & ARCHIVE_FLAG_LOADED) ? 1 : 0) == 0) {
                     return FALSE;
                 }
                 startDir.h.mArc = arc;

@@ -4,6 +4,14 @@
 #include "matrix_4x3_basic_2.h"
 #include "code_02085a98.h"
 
+#define EFFECT_BUBBLE_BURST 0x14
+#define EFFECT_BATH_DROP 0x34
+#define EFFECT_FOOD 0x65
+#define EFFECT_BOWL_WATER 0x66
+#define EFFECT_BOWL_FOOD_C 0x67
+#define EFFECT_BOWL_FOOD_B 0x68
+#define EFFECT_BOWL_MILK 0x69
+
 struct GgidRecord {
     /* 0 */ s32 mGgid;
     /* 4 */ u8 mUnk_04;

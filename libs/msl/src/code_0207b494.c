@@ -143,12 +143,9 @@ void NNSi_G3dGetJointScaleSi3d(NNSG3dJntAnmResult *jntAnmResult, void *scaleValu
             gScaleCache[nodeIndex].mScale.x = (s32) ((s64) scales->mScale.x * gScaleCache[parentIndex].mScale.x >> 12);
             gScaleCache[nodeIndex].mScale.y = (s32) ((s64) scales->mScale.y * gScaleCache[parentIndex].mScale.y >> 12);
             gScaleCache[nodeIndex].mScale.z = (s32) ((s64) scales->mScale.z * gScaleCache[parentIndex].mScale.z >> 12);
-            gScaleCache[nodeIndex].mInvScale.x =
-                (s32) ((s64) scales->mInvScale.x * gScaleCache[parentIndex].mInvScale.x >> 12);
-            gScaleCache[nodeIndex].mInvScale.y =
-                (s32) ((s64) scales->mInvScale.y * gScaleCache[parentIndex].mInvScale.y >> 12);
-            gScaleCache[nodeIndex].mInvScale.z =
-                (s32) ((s64) scales->mInvScale.z * gScaleCache[parentIndex].mInvScale.z >> 12);
+            gScaleCache[nodeIndex].mInvScale.x = (s32) ((s64) scales->mInvScale.x * gScaleCache[parentIndex].mInvScale.x >> 12);
+            gScaleCache[nodeIndex].mInvScale.y = (s32) ((s64) scales->mInvScale.y * gScaleCache[parentIndex].mInvScale.y >> 12);
+            gScaleCache[nodeIndex].mInvScale.z = (s32) ((s64) scales->mInvScale.z * gScaleCache[parentIndex].mInvScale.z >> 12);
             MIi_CpuCopy32(&gScaleCache[parentIndex], &jntAnmResult->mScaleEx0, sizeof(struct JntScale));
         }
     }

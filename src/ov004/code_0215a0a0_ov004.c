@@ -2245,8 +2245,7 @@ void UpdateWalkAlongRoute(void) {
                         if (gWalkMap->mRoute->mStepGain > 0xf) {
                             gWalkMap->mRoute->mStepGain = 0xf;
                         }
-                        AddDogStat(dog, DOG_STAT_STAMINA,
-                                   (s16) - (gWalkMap->mRoute->mWalkedSteps * 0x2710 / gWalkMap->mStepMax));
+                        AddDogStat(dog, DOG_STAT_STAMINA, (s16) - (gWalkMap->mRoute->mWalkedSteps * 0x2710 / gWalkMap->mStepMax));
                         SetDogStat(dog, DOG_STAT_SLEEPINESS, 0x7d0);
                         AddDogStat(dog, DOG_STAT_HUNGER, 0x64);
                         AddDogStat(dog, DOG_STAT_THIRST, 0x1f4);

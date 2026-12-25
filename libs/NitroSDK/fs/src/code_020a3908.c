@@ -91,8 +91,8 @@ void InitTrickListScene(struct TrickListScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_TRICK_LIST, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR",
-                     "/fs_trickList_mask_bg.NSCR", "/fs_trickList_scroll_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_TRICK_LIST, "/fs_trickList_bg.NCLR", "/fs_trickList_bg.NCGR", "/fs_trickList_mask_bg.NSCR",
+                     "/fs_trickList_scroll_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     SetLayerCellPriorities(1, 1);
@@ -115,8 +115,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
     scene->mTrickCount = 0;
     count = &scene->mTrickCount;
     for (trick = 0; trick < 0x14; trick++) {
-        if (GetDogTrickState(dog, (s16) trick) == 2 &&
-            GetDogTrickRecord(dog, (s16) (s32) trick)->mId != DOG_TRICK_CALL) {
+        if (GetDogTrickState(dog, (s16) trick) == 2 && GetDogTrickRecord(dog, (s16) (s32) trick)->mId != DOG_TRICK_CALL) {
             scene->mTrickIndices[scene->mTrickCount] = trick;
             (*count)++;
         }

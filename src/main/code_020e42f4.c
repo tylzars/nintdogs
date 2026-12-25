@@ -18,6 +18,13 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 
+#define NET_CONNECT_STEP_WAIT_HW_OFF 0
+#define NET_CONNECT_STEP_ASK 1
+#define NET_CONNECT_STEP_SHUT_DOWN 2
+#define NET_CONNECT_STEP_LEAVE 3
+#define NET_CONNECT_STEP_EXCHANGE 4
+#define NET_CONNECT_STEP_WAIT_DONE 5
+
 #pragma explicit_zero_data on
 u16 gEmptyNetConnectText[2] = L"";
 #pragma explicit_zero_data reset
@@ -222,7 +229,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
 
     step = work->mStep;
     switch (step) {
-        case 0:
+        case NET_CONNECT_STEP_WAIT_HW_OFF:
             work->mStateFrames++;
             if (!IsBlockP2pHardwareOff()) {
                 return;
@@ -231,10 +238,10 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
                 return;
             }
             work->mStateFrames = 0;
-            work->mStep = 1;
+            work->mStep = NET_CONNECT_STEP_ASK;
             OpenMessageWindow(MESSAGE_FILE_NET, 0x27d8, NULL, GetNetConnectMessageInsert, NULL);
             return;
-        case 1:
+        case NET_CONNECT_STEP_ASK:
             window = gMessageWindow;
             if (!window->mIsClosed) {
                 return;
@@ -244,23 +251,23 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
                 default:
                     return;
                 case MESSAGE_CHOICE_FIRST:
-                    work->mStep = 4;
+                    work->mStep = NET_CONNECT_STEP_EXCHANGE;
                     OpenMessageWindow(MESSAGE_FILE_NET, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
                     StartBlockExchange(gFieldWork->mSendNetData, 0x74f8);
                     SetMusicMode(MUSIC_MODE_WALK);
                     return;
                 case MESSAGE_CHOICE_SECOND:
-                    work->mStep = 2;
+                    work->mStep = NET_CONNECT_STEP_SHUT_DOWN;
                     OpenMessageWindow(MESSAGE_FILE_NET, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                     return;
             }
             break;
-        case 2:
+        case NET_CONNECT_STEP_SHUT_DOWN:
             if (ShutDownWireless()) {
-                work->mStep = 3;
+                work->mStep = NET_CONNECT_STEP_LEAVE;
             }
             return;
-        case 3:
+        case NET_CONNECT_STEP_LEAVE:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
@@ -274,14 +281,14 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             }
             AddItem(itemIds, 1);
             return;
-        case 4:
+        case NET_CONNECT_STEP_EXCHANGE:
             exchange = gBlockExchange;
             if (exchange->mCompleted) {
-                work->mStep = 5;
+                work->mStep = NET_CONNECT_STEP_WAIT_DONE;
                 return;
             }
             if (exchange->mState == BLOCK_EXCHANGE_STATE_CANCELED) {
-                work->mStep = 2;
+                work->mStep = NET_CONNECT_STEP_SHUT_DOWN;
                 OpenMessageWindow(MESSAGE_FILE_NET, 0x27d9, NULL, GetNetConnectMessageInsert, NULL);
                 return;
             }
@@ -294,7 +301,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
             }
             RequestBlockExchangeCancel();
             return;
-        case 5:
+        case NET_CONNECT_STEP_WAIT_DONE:
             if (gBlockExchange->mState != BLOCK_EXCHANGE_STATE_DONE) {
                 return;
             }
@@ -342,13 +349,13 @@ void UpdateNetConnectModeWork(struct NetConnectModeWork *work) {
             if (gMessageWindow->mState != MESSAGE_WINDOW_STATE_WAIT) {
                 return;
             }
-            WriteSaveEntryFooter(0, 0, 0);
-            WriteSaveEntryFooter(1, (u16) gFieldSetup->mDogIndex, 0);
-            WriteSaveEntryFooter(6, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_DOG, (u16) gFieldSetup->mDogIndex, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_FRIEND, 0, 0);
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
-            QueueSaveEntry(1, (u16) gFieldSetup->mDogIndex, 0, 1);
-            QueueSaveEntry(6, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_DOG, (u16) gFieldSetup->mDogIndex, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_FRIEND, 0, 0, 1);
             WaitSaveQueue();
             work->mState = NET_CONNECT_WORK_FINISH;
             work->mStateFrames = 0;

@@ -11,6 +11,8 @@
 #include "registers.h"
 #include "main/code_020ee564.h"
 
+#define FRIEND_LIST_NO_ROW (-1)
+
 u16 gFriendListRowCellIds[4] = {0xc, 0, 6, 0};
 
 void InitFriendListScene(struct FriendListScene *scene) {
@@ -46,8 +48,8 @@ void InitFriendListScene(struct FriendListScene *scene) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_LIST, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR",
-                     "/fs_friendList_scroll_bg.NSCR", "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_FRIEND_LIST, "/fs_friendList_bg.NCLR", "/fs_friendList_bg.NCGR", "/fs_friendList_scroll_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
     ResetTextBoxes();
@@ -119,7 +121,7 @@ void NopUpdateFriendListScene(void) {}
 void SetupFriendListSceneMain(struct FriendListScene *scene) {
     scene->mStateFrames = 0;
     scene->mBgBlendLevel = 0;
-    scene->mTouchedRow = -1;
+    scene->mTouchedRow = FRIEND_LIST_NO_ROW;
     scene->mState = FRIEND_LIST_STATE_ENTER;
 }
 
@@ -246,7 +248,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                 scene->mState = FRIEND_LIST_STATE_FLASH;
                 return;
             }
-            scene->mTouchedRow = -1;
+            scene->mTouchedRow = FRIEND_LIST_NO_ROW;
             return;
         case FRIEND_LIST_STATE_FLASH:
             scene->mStateFrames++;

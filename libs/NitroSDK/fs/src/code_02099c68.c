@@ -8,6 +8,8 @@
 #include "main/data_021479ec.h"
 #include "main/code_020fe530.h"
 
+#define MID_BAND_FRAMES_MAX 0xffff
+
 u32 gShopRandomSeed;
 
 u32 gMicMidBandFrames;
@@ -165,8 +167,8 @@ s32 GetNthOwnDogIndex(s32 rank) {
     count = 0;
     index = -1;
     do {
-        for (index++; index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) ||
-                                    GetDogAbsentBit(dog) != DOG_FLAG_NONE);
+        for (index++;
+             index < 3 && ((dog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(dog) != DOG_FLAG_NONE);
              index++) {
         }
     } while (count++ < rank);
@@ -186,8 +188,8 @@ void *GetNthOwnDog(s32 rank) {
     count = 0;
     index = -1;
     do {
-        for (index++; index < 3 && ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) ||
-                                    GetDogAbsentBit(fieldDog) != DOG_FLAG_NONE);
+        for (index++; index < 3 &&
+                      ((fieldDog = GetDogObject(index)) == NULL || IsGuestDog(index) || GetDogAbsentBit(fieldDog) != DOG_FLAG_NONE);
              index++) {
         }
     } while (count++ < rank);
@@ -242,7 +244,7 @@ BOOL DetectMicMidBandSound(void) {
     }
     total = gVoiceBandStats.mTotalSum;
     if (total > 0x12c && gVoiceBandStats.mMidSum > total * 7 / 0xa && gVoiceBandStats.mTopMax < (total << 3) / 0x64) {
-        if (gMicMidBandFrames < 0xffff) {
+        if (gMicMidBandFrames < MID_BAND_FRAMES_MAX) {
             gMicMidBandFrames++;
         }
         if (gMicMidBandFrames == 4) {

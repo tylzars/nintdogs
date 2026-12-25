@@ -21,8 +21,7 @@ void OwnerInfoSceneBeforeTransfer(struct OwnerInfoScene *scene) {
     if (state == OWNER_INFO_STATE_SLIDE_IN || state == OWNER_INFO_STATE_SLIDE_OUT) {
         alpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x12, 6, alpha, 0x10 - alpha);
-    } else if (state == OWNER_INFO_STATE_TO_EDIT_IN || state == OWNER_INFO_STATE_TO_INFO_OUT ||
-               state == OWNER_INFO_STATE_TO_EDIT_OUT || state == OWNER_INFO_STATE_TO_INFO_IN) {
+    } else if (state == OWNER_INFO_STATE_TO_EDIT_IN || state == OWNER_INFO_STATE_TO_INFO_OUT || state == OWNER_INFO_STATE_TO_EDIT_OUT || state == OWNER_INFO_STATE_TO_INFO_IN) {
         rowAlpha = FROM_FIXED12(scene->mBlendLevel);
         G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 2, 4, rowAlpha, 0x10 - rowAlpha);
     }

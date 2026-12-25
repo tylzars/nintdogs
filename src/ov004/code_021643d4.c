@@ -2267,7 +2267,7 @@ void UpdateDogWalkItemEat(struct DogObject *dog) {
                 dog->mStateValue = 0;
             }
             splManager = gEffects != NULL ? gEffects->mManager : NULL;
-            CreateEmitterAtOrigin(splManager, 0x65, gDogFloorEmitterCallbacks[dog->mDogIndex]);
+            CreateEmitterAtOrigin(splManager, EFFECT_FOOD, gDogFloorEmitterCallbacks[dog->mDogIndex]);
             PlayDogEventSound(&dog->mSound, -2, 0);
         }
     }

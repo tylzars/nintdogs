@@ -155,8 +155,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
     } while (nextRow < 3);
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "",
-                     "/fs_dogReport_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_COMPE, "/fs_dogReport_bg.NCLR", "/fs_dogReport_bg.NCGR", "", "/fs_dogReport_bg.NSCR");
 }
 
 void NopUpdateDogReportScene(void) {}

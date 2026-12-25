@@ -98,29 +98,24 @@ void SetupKeyboardLayout(struct KeyboardScene *keyboard, s32 layout, BOOL playSo
         case KEYBOARD_LAYOUT_US:
         case KEYBOARD_LAYOUT_US_SHIFT:
         case KEYBOARD_LAYOUT_US_CAPS:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
-                             "/soft_keyboard_us_base.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_us_base.NSCR");
             SetCellPalette(2, 0, 1);
             break;
         case KEYBOARD_LAYOUT_JP_3:
         case KEYBOARD_LAYOUT_JP_4:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
-                             "/soft_keyboard_jp_hiragana.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_jp_hiragana.NSCR");
             SetCellPalette(2, 1, 1);
             break;
         case KEYBOARD_LAYOUT_EURO:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
-                             "/soft_keyboard_euro.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_euro.NSCR");
             SetCellPalette(2, 2, 1);
             break;
         case KEYBOARD_LAYOUT_MARK_6:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
-                             "/soft_keyboard_mark.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
             SetCellPalette(2, 3, 1);
             break;
         case KEYBOARD_LAYOUT_MARK_7:
-            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "",
-                             "/soft_keyboard_mark.NSCR");
+            LoadConsoleSubBg(CONSOLE_ARCHIVE_KEYBOARD, "/soft_keyboard_bg.NCLR", "/soft_keyboard.NCGR", "", "/soft_keyboard_mark.NSCR");
             SetCellPalette(2, 4, 1);
             break;
     }

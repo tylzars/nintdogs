@@ -258,11 +258,11 @@ void UpdateTutorialStep(struct FieldControl *control) {
             savedIndex = control->mTutorialDogIndex;
             WriteBackDog((s8) savedIndex);
             WriteDogSaveFooters(savedIndex);
-            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
             dogSlot = (u16) gFieldControl->mTutorialDogIndex;
-            QueueSaveEntry(1, dogSlot, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_DOG, dogSlot, 0, 1);
             for (trick = 0; trick < 0x14; trick++) {
                 QueueSaveEntry(SAVE_BLOCK_SOUND_COL, dogSlot, trick, 1);
             }
@@ -477,11 +477,11 @@ void UpdateTutorialStep(struct FieldControl *control) {
             WriteBackDog((s8) gFieldControl->mTutorialDogIndex);
             AddStarterItems();
             WriteDogSaveFooters(gFieldControl->mTutorialDogIndex);
-            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
             voiceSlot = (u16) gFieldControl->mTutorialDogIndex;
-            QueueSaveEntry(1, voiceSlot, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_DOG, voiceSlot, 0, 1);
             for (voiceTrick = 0; voiceTrick < 0x14; voiceTrick++) {
                 QueueSaveEntry(SAVE_BLOCK_SOUND_COL, voiceSlot, voiceTrick, 1);
             }

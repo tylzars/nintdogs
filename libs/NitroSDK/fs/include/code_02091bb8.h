@@ -2,6 +2,10 @@
 
 #include "types.h"
 
+#define CUE_RECENCY_LONG_AGO 0
+#define CUE_RECENCY_A_WHILE_AGO 1
+#define CUE_RECENCY_JUST_HEARD 2
+
 #define DOG_SOUND_ACTION_LONG_EFFECT 0x35
 #define DOG_SOUND_ACTION_RECORD 0x4f
 

@@ -660,13 +660,13 @@ void *GetWirelessEventName(u32 code) {
 }
 
 void *GetWirelessApiName(u32 apiId) {
-    if (apiId < 0x29) {
+    if (apiId < WIRELESS_API_COUNT) {
         return gWirelessApiNames[apiId];
     }
-    if (apiId >= 0x80 && apiId < 0x84) {
+    if (apiId >= WIRELESS_API_INDICATION && apiId < WIRELESS_API_EXTRA_END) {
         return gWirelessExtraApiNames[apiId - 0x80];
     }
-    return apiId == 0xff ? gWirelessApiUndefinedPtr : "N/A";
+    return apiId == WIRELESS_API_UNKNOWN ? gWirelessApiUndefinedPtr : "N/A";
 }
 
 s32 ReadWirelessStatus(s32 unused, void *unused2, s32 unused3, s32 unused4) {
@@ -710,7 +710,7 @@ BOOL ShutDownWireless(void) {
     s32 state;
 
     state = gWirelessState;
-    if (state != 0) {
+    if (state != WIRELESS_STATE_NOT_INITIALIZE) {
         gWirelessShuttingDown = TRUE;
     }
     if (gWirelessBusy == TRUE) {

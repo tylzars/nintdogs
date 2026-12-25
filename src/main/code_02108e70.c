@@ -91,10 +91,8 @@ void InitAgPoint(struct AgPointScreen *screen) {
     InitNumberDisplay(&screen->mOpeningTimeLimitDigits, 0, 0x22, 0x14, 4, screen->mTimeLimitHundredths, FALSE, 0);
     InitSlideByOffset(&screen->mTopSlide, CELL_LAYER_MAIN, gAgPointTopSlideCells, 1, 0, -0x40, 0x10);
     InitSlideByOffset(&screen->mLeftSlide, CELL_LAYER_MAIN, gAgPointLeftSlideCells, 0, -0x100, 0, 0x10);
-    InitSlideByOffset(&screen->mOpeningTimeLimitInSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0, 0xc8,
-                      0x10);
-    InitSlideByOffset(&screen->mOpeningTimeLimitOutSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0x28,
-                      -0x6e, 0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitInSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0, 0xc8, 0x10);
+    InitSlideByOffset(&screen->mOpeningTimeLimitOutSlide, CELL_LAYER_MAIN, gAgPointOpeningTimeLimitCells, 0x11, 0x28, -0x6e, 0x10);
     PlaceSlideOut(&screen->mTopSlide);
     PlaceSlideOut(&screen->mLeftSlide);
     PlaceSlideIn(&screen->mOpeningTimeLimitOutSlide);

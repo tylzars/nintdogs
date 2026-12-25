@@ -1543,7 +1543,7 @@ void CreateDogShadowsAndTan(NNSFndHeapHandle heap, struct GroupNode *node) {
         shadow->mModelObject.mShpId = 0;
         SetNodeUpdateCallback(&shadow->mModelObject.mNode, UpdateDogShadow);
         SetModelAlpha(&shadow->mModelObject, 8);
-        SetModelPolygonId(&shadow->mModelObject, TakePolygonId(0));
+        SetModelPolygonId(&shadow->mModelObject, TakePolygonId(POLYGON_ID_RANGE_DOG_SHADOW));
         shadow->mDogIndex = i;
         gDogManager->mShadows[i] = shadow;
         AddChildNode(node, &gDogManager->mShadows[i]->mModelObject.mNode);

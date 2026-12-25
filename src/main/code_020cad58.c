@@ -23,22 +23,22 @@ u16 *ProcessMessageTag(struct TagResult *result, struct MessageTag *tag, s32 bas
     insert = NULL;
     switch (code) {
         case 0:
-            result->mKind = 1;
+            result->mKind = TAG_RESULT_KIND_PAGE;
             break;
         case 0x70000:
-            result->mKind = 2;
+            result->mKind = TAG_RESULT_KIND_CHOICE;
             result->mArgCount = 2;
             result->mArgs[0] = firstValue;
             result->mArgs[1] = secondValue;
             break;
         case 0x70002:
-            result->mKind = 2;
+            result->mKind = TAG_RESULT_KIND_CHOICE;
             result->mArgCount = 1;
             result->mArgs[0] = firstValue;
             result->mArgs[1] = -1;
             break;
         case 0x70003:
-            result->mKind = 3;
+            result->mKind = TAG_RESULT_KIND_WAIT_ANIM;
             break;
         case 4:
             result->mEndWaitFrameCount = firstArg;
@@ -379,7 +379,7 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
     for (i = 0; i < 2; i++) {
         stack.mStrings[i] = NULL;
     }
-    result->mKind = 0;
+    result->mKind = TAG_RESULT_KIND_NONE;
     result->mEndWaitFrameCount = 0;
     result->mArgCount = 0;
     result->mSoundIndex = -1;
@@ -453,7 +453,7 @@ u16 *DrawTaggedText(struct TagResult *result, struct Font *font, struct TextCanv
         }
         if (moveCursor) {
             stack.mStrings[stack.mDepth] = (u16 *) (advance + (u32) stack.mStrings[stack.mDepth]);
-            if (result->mKind == 1 && stack.mDepth == 0) {
+            if (result->mKind == TAG_RESULT_KIND_PAGE && stack.mDepth == 0) {
                 rest = stack.mStrings[stack.mDepth];
                 running = FALSE;
                 while (*rest == MESSAGE_CHAR_NEWLINE) {

@@ -2,6 +2,12 @@
 
 #include "main/code_020c9720.h"
 
+#define MODEL_LOADER_STATE_IDLE 0
+#define MODEL_LOADER_STATE_READ 1
+#define MODEL_LOADER_STATE_CREATE 2
+#define MODEL_LOADER_STATE_READY 3
+#define MODEL_LOADER_STATE_RELEASE 4
+
 #define ITEM_ID_SHADOW 0x5e
 #define ITEM_ID_NONE 0xffff
 

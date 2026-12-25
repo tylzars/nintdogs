@@ -2658,7 +2658,7 @@ struct WanderPoint *CreateWanderPoint(NNSFndHeapHandle heap) {
     s16 randomZ;
 
     point = HeapAlloc(heap, 0x38);
-    InitObjectNode(&point->mNode, 0xff);
+    InitObjectNode(&point->mNode, NODE_KIND_OTHER);
     point->mEnabled = TRUE;
     seedPtr = GetDogManager();
     seed = *seedPtr * 0x10dcd + 1;

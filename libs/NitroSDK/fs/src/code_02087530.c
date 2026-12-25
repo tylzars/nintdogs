@@ -3,9 +3,10 @@
 #include "code_02065194.h"
 #include "code_02087034.h"
 #include "code_02087354.h"
+#include "code_02087f84.h"
 
 static inline BOOL IsArchiveLoaded_inline(FSArchive *arc) {
-    return (arc->mFlag & 2) ? TRUE : FALSE;
+    return (arc->mFlag & ARCHIVE_FLAG_LOADED) ? TRUE : FALSE;
 }
 
 BOOL FS_UnloadArchive(FSArchive *arc) {
@@ -18,7 +19,7 @@ BOOL FS_UnloadArchive(FSArchive *arc) {
     if (IsArchiveLoaded_inline(arc)) {
         arc->mFlag;
         suspendedHere = SuspendArchive(arc);
-        arc->mFlag |= 0x80;
+        arc->mFlag |= ARCHIVE_FLAG_UNLOADING;
         for (file = arc->mList.mNext; file != NULL; file = nextFile) {
             nextFile = file->mLink.mNext;
             FSi_ReleaseCommand(file, 3);

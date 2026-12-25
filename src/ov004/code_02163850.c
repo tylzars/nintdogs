@@ -178,8 +178,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
     switch (step) {
         case 0:
             SetDogFaceTargetAhead(dog);
-            distanceSquared = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD |
-                                                             DOG_WALK_AVOID_DOGS_LIGHT | DOG_WALK_AVOID_POINTS);
+            distanceSquared = UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT | DOG_WALK_AVOID_POINTS);
             if (GetDogFrontDistanceSquared(dog, &dog->mLookTargetPos) < 0x3000) {
                 dog->mStep = 1;
                 dog->mStateValue = 0;
@@ -253,8 +252,7 @@ void UpdateDogWalkSmellAround(struct DogObject *dog) {
             }
             break;
         case 4:
-            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT |
-                                           DOG_WALK_AVOID_POINTS);
+            UpdateDogWalkToTarget(dog, DOG_WALK_EASE_TURN | DOG_WALK_IN_FIELD | DOG_WALK_AVOID_DOGS_LIGHT | DOG_WALK_AVOID_POINTS);
             break;
     }
     if (dog->mStateFrames == 0x96) {

@@ -142,10 +142,10 @@ struct DisplaySettings *CreateTrainingDisplay(NNSFndHeapHandle heap) {
     params.mBg0As = 0;
     params.mSubDisplayMask = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     params.mSubBgMode = 0;
-    params.mBankForBG = 3;
-    params.mBankForSubBG = 4;
-    params.mBankForSubOBJ = 8;
-    params.mBankForOBJ = 0x60;
+    params.mBankForBG = VRAM_BANK_A | VRAM_BANK_B;
+    params.mBankForSubBG = VRAM_BANK_C;
+    params.mBankForSubOBJ = VRAM_BANK_D;
+    params.mBankForOBJ = VRAM_BANK_F | VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &params);
     SetBg2RecordMode4(&display->mMainBgRecords, 2, 0, 1, 0, 4);
     SetBg3RecordMode4(&display->mMainBgRecords, 1, 0, 1, 0, 8);

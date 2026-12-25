@@ -32,13 +32,13 @@ void ReceiveP2pEndScanReply(WirelessMessage *reply) {
             gP2pWork->mMinBusyRatio = 0x65;
             result = MeasureNextP2pChannel(1);
             if (result == 0x16) {
-                SetP2pError(result, 0x1e);
+                SetP2pError(result, WIRELESS_API_MEASURE_CHANNEL);
                 return;
             }
             if (result == 2) {
                 return;
             }
-            SetP2pError(result, 0x1e);
+            SetP2pError(result, WIRELESS_API_MEASURE_CHANNEL);
             return;
         case P2P_STATE_CHILD:
             gP2pConnectSsid.mTagFirst = 3;
@@ -82,7 +82,7 @@ void ReceiveP2pConnectReply(WirelessMessage *reply) {
                                         gP2pWork->mSendBuffer, gP2pWork->mSendBufferSize, 0, &result);
                         return;
                     case 9:
-                        SetP2pError(0x14, 0xc);
+                        SetP2pError(0x14, WIRELESS_API_START_CONNECT);
                         return;
                     case 0:
                     case 1:

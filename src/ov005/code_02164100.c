@@ -65,7 +65,7 @@ void InitShowerItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     work->mDogIndex = -1;
     work->mSplashEmitter = NULL;
     work->mWaterAlpha = 0;
-    SetAllMaterialPolyAttrMaskBits(item->mModelObject.mModel->mRenderObj.mResMdl, TRUE, 0x1f0000);
+    SetAllMaterialPolyAttrMaskBits(item->mModelObject.mModel->mRenderObj.mResMdl, TRUE, MATERIAL_POLY_ALPHA_MASK);
     CreateModelNsbtaAnims(&item->mModelObject, heap, 1);
     snprintf(path, 0x40, gShowerNsbtaPath, item->mArcName);
     InitShowerNsbtaAnim(item->mModelObject.mNsbtaAnims, GetFileEntryByIndex(ArchiveFileGetAddress(path), 0));
@@ -97,8 +97,7 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     struct ShowerWork *work;
 
     work = item->mWork;
-    if (GetFieldControl(item->mStatus.mControlIndex) != NULL &&
-        (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
+    if (GetFieldControl(item->mStatus.mControlIndex) != NULL && (gFieldControl->mTouch.mFlags & TOUCH_STATE_DOWN) != 0) {
         outStart->x = work->mSprayStart.x;
         outStart->y = work->mSprayStart.y;
         outStart->z = work->mSprayStart.z;

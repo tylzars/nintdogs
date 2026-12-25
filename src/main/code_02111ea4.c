@@ -303,7 +303,7 @@ void CreateEffects(void *parentHeap) {
 
     scene = gFieldSetup->mMode;
     heap = (scene == FIELD_MODE_BATH || scene == FIELD_MODE_BRUSHING) ? CreateFrmHeapFromFront(parentHeap, 0x4b000)
-                                                                      : CreateFrmHeapFromFront(parentHeap, 0xb000);
+                                         : CreateFrmHeapFromFront(parentHeap, 0xb000);
     effects = HeapAllocAligned(heap, 0x10, 4);
     gEffects = effects;
     effects->mParentHeap = parentHeap;

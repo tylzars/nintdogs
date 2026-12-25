@@ -2,6 +2,10 @@
 
 #include "main/code_020c9720.h"
 
+#define POLYGON_ID_RANGE_DOG_SHADOW 0
+#define POLYGON_ID_RANGE_ITEM_SHADOW 1
+#define POLYGON_ID_RANGE_FIELD 3
+
 struct PolygonIdRange {
     /* 0 */ u8 mFirstId;
     /* 1 */ u8 mNextIndex;

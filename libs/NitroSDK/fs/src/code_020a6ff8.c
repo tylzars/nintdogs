@@ -20,7 +20,7 @@ void SetItemShadow(struct ItemObject *item, struct ItemObject *shadow) {
     if (item->mShadow == NULL) {
         return;
     }
-    SetModelPolygonId(&item->mShadow->mModelObject, TakePolygonId(1));
+    SetModelPolygonId(&item->mShadow->mModelObject, TakePolygonId(POLYGON_ID_RANGE_ITEM_SHADOW));
     hiddenShadow = item->mShadow;
     hiddenShadow->mModelObject.mModelFlags |= MODEL_FLAG_HIDDEN;
     unlistedShadow = item->mShadow;

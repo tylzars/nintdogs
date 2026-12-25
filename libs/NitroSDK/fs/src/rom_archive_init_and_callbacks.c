@@ -12,6 +12,9 @@
 #include "code_020886a8.h"
 #include "code_020886b0.h"
 
+#define ARCHIVE_PROC_WRITE_AND_RUN 0x602
+#define ARCHIVE_PROC_ALL (-1)
+
 FSResult FSi_RomArchiveProc(FSFile *file, FSCommandType command);
 FSArchive fsi_arc_rom;
 void SetArchiveProc(FSArchive *arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags);
@@ -55,12 +58,12 @@ void FSi_InitRom(u32 dmaNo) {
         fsi_ovt9.mSize = 0;
         fsi_ovt7.mData = -1;
         fsi_ovt7.mSize = 0;
-        SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, -1);
+        SetArchiveProc(&fsi_arc_rom, FSi_EmptyArchiveProc, ARCHIVE_PROC_ALL);
         LoadArchive(&fsi_arc_rom, NULL, 0, 0, 0, 0, ReadDummyCallback, WriteDummyCallback);
     } else {
         const CARDRomRegion *const nameTableRegion = GetNameTableRegion();
         const CARDRomRegion *const fileTableRegion = GetFileTableRegion();
-        SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, 0x602);
+        SetArchiveProc(&fsi_arc_rom, FSi_RomArchiveProc, ARCHIVE_PROC_WRITE_AND_RUN);
         if (nameTableRegion->mOffset == -1 || nameTableRegion->mOffset == 0 || fileTableRegion->mOffset == -1 || fileTableRegion->mOffset == 0) {
             return;
         }

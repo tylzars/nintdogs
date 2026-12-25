@@ -18,7 +18,7 @@ void *gSaveHeap;
 static inline void ResetSaveBlock(struct SaveArea *block) {
     s16 i;
 
-    block->mKind = 0xffff;
+    block->mKind = SAVE_BLOCK_NONE;
     block->mEntryCount = 0;
     block->mEntrySize = 0;
     block->mCardOffset = 0;
@@ -50,7 +50,7 @@ void InitSaveData(NNSFndHeapHandle heap) {
     save->mQueueBusy = FALSE;
     save->mQueueIndex = 0;
     save->mQueueCount = 0;
-    save->mQueueState = 0;
+    save->mQueueState = SAVE_WRITE_STATE_START;
     ResetSaveBlocks(save);
     gSaveData = save;
 }
@@ -91,22 +91,22 @@ s32 LoadSaveBlock(void *heap, s32 kind, s32 index) {
     cardOffset = 0;
     block = GetSaveBlock(kind, index);
     switch (kind) {
-        case 0:
+        case SAVE_BLOCK_REGISTRY:
             cardOffset = AddSaveOffset(0x13e00, 0);
             break;
-        case 1:
+        case SAVE_BLOCK_DOG:
             cardOffset = AddSaveOffset(0, index * 0x900);
             break;
         case SAVE_BLOCK_SOUND_COL:
             cardOffset = AddSaveOffset(0x1b00, index * 0x1ea0);
             break;
-        case 6:
+        case SAVE_BLOCK_FRIEND:
             cardOffset = AddSaveOffset(0x14500, 0);
             break;
-        case 3:
+        case SAVE_BLOCK_VOICE:
             cardOffset = AddSaveOffset(0x16600, 0);
             break;
-        case 4:
+        case SAVE_BLOCK_HOTEL_DOG:
             cardOffset = AddSaveOffset(0x7700, index * 0x900);
             break;
         case SAVE_BLOCK_HOTEL_SOUND_COL:
@@ -127,15 +127,15 @@ s32 LoadSaveBlock(void *heap, s32 kind, s32 index) {
 }
 
 s32 LoadRegistryBlock(void) {
-    return LoadSaveBlock(gSaveHeap, 0, 0);
+    return LoadSaveBlock(gSaveHeap, SAVE_BLOCK_REGISTRY, 0);
 }
 
 s32 LoadFriendBlock(void) {
-    return LoadSaveBlock(gSaveHeap, 6, 0);
+    return LoadSaveBlock(gSaveHeap, SAVE_BLOCK_FRIEND, 0);
 }
 
 s32 LoadDogBlock(s32 dogSlot) {
-    return LoadSaveBlock(gSaveHeap, 1, (u16) dogSlot);
+    return LoadSaveBlock(gSaveHeap, SAVE_BLOCK_DOG, (u16) dogSlot);
 }
 
 s32 LoadSoundColBlock(s32 dogSlot) {
@@ -159,17 +159,17 @@ s32 LoadAllSaveBlocks(void *heap) {
     u32 hotelSound;
     u32 next;
 
-    LoadSaveBlock(gSaveHeap, 0, 0);
-    LoadSaveBlock(gSaveHeap, 6, 0);
+    LoadSaveBlock(gSaveHeap, SAVE_BLOCK_REGISTRY, 0);
+    LoadSaveBlock(gSaveHeap, SAVE_BLOCK_FRIEND, 0);
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        LoadSaveBlock(gSaveHeap, 1, (u16) (s16) dogSlot);
+        LoadSaveBlock(gSaveHeap, SAVE_BLOCK_DOG, (u16) (s16) dogSlot);
     }
     for (soundSlot = 0; soundSlot < 3; soundSlot++) {
         LoadSaveBlock(gSaveHeap, SAVE_BLOCK_SOUND_COL, (u16) (s16) soundSlot);
     }
-    LoadSaveBlock(heap, 3, 0);
+    LoadSaveBlock(heap, SAVE_BLOCK_VOICE, 0);
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
-        LoadSaveBlock(heap, 4, hotelSlot);
+        LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_DOG, hotelSlot);
     }
     for (hotelSound = 0; hotelSound < 5; hotelSound = next >> 0x10) {
         LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_SOUND_COL, hotelSound);
@@ -182,7 +182,7 @@ static inline void ResetTempSaveBlock(struct SaveArea *block) {
     s16 i;
 
     if (block->mHeap != gSaveHeap) {
-        block->mKind = 0xffff;
+        block->mKind = SAVE_BLOCK_NONE;
         block->mEntryCount = 0;
         block->mEntrySize = 0;
         block->mCardOffset = 0;
@@ -255,14 +255,14 @@ s32 QueueAllSaveData(s32 always) {
         queued = QueueSaveEntryWrite(registry, 0, FALSE);
     }
     if (queued != 0) {
-        again = GetSaveBlock(0, 0);
+        again = GetSaveBlock(SAVE_BLOCK_REGISTRY, 0);
         footer = again->mBuffers[0] + again->mEntrySize - 8;
-        if (footer->mMagic == 0x544f5458) {
+        if (footer->mMagic == SAVE_FOOTER_MAGIC_INVALID) {
             registryInvalid = 1;
         }
     }
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        dogBlock = GetSaveBlock(1, dogSlot);
+        dogBlock = GetSaveBlock(SAVE_BLOCK_DOG, dogSlot);
         if (dogBlock->mBuffers[0] != NULL && (always != 0 || dogBlock->mHeap != gSaveHeap)) {
             QueueSaveEntryWrite(dogBlock, 0, FALSE);
         }
@@ -275,16 +275,16 @@ s32 QueueAllSaveData(s32 always) {
             }
         }
     }
-    friends = GetSaveBlock(6, 0);
+    friends = GetSaveBlock(SAVE_BLOCK_FRIEND, 0);
     if (friends->mBuffers[0] != NULL && (always != 0 || friends->mHeap != gSaveHeap)) {
         QueueSaveEntryWrite(friends, 0, FALSE);
     }
-    voice = GetSaveBlock(3, 0);
+    voice = GetSaveBlock(SAVE_BLOCK_VOICE, 0);
     if (voice->mBuffers[0] != NULL && (always != 0 || voice->mHeap != gSaveHeap)) {
         QueueSaveEntryWrite(voice, 0, FALSE);
     }
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
-        hotelBlock = GetSaveBlock(4, hotelSlot);
+        hotelBlock = GetSaveBlock(SAVE_BLOCK_HOTEL_DOG, hotelSlot);
         if (hotelBlock->mBuffers[0] != NULL && (always != 0 || hotelBlock->mHeap != gSaveHeap)) {
             QueueSaveEntryWrite(hotelBlock, 0, FALSE);
         }
@@ -303,7 +303,7 @@ s32 QueueAllSaveData(s32 always) {
     if (registryInvalid == 0) {
         return nextSlot;
     }
-    last = GetSaveBlock(0, 0);
+    last = GetSaveBlock(SAVE_BLOCK_REGISTRY, 0);
     if (last->mBuffers[0] == NULL) {
         return (s32) last;
     }

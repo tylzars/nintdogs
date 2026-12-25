@@ -160,8 +160,8 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     PrintTextBox(0, labelLayout, 0x1f, 3, GetMessageTextById(gMessageFiles->mMessages[11], 0x2f77, 0));
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_BIRTH, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR",
-                     "/fs_optionBirth_bg.NSCR", "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_BIRTH, "/fs_optionBirth_bg.NCLR", "/fs_optionBirth_bg.NCGR", "/fs_optionBirth_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     for (cellIndex = 0; cellIndex < 0x20; cellIndex++) {
         SetCellVisible(CELL_LAYER_SUB, (u16) cellIndex, FALSE);
     }

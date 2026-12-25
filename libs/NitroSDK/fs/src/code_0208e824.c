@@ -11,6 +11,10 @@
 #include "data_0213cf48.h"
 #include "tick_counter_and_alarm_init.h"
 
+#define AMBIENT_STATUS_ON 0
+#define AMBIENT_STATUS_SANPO 1
+#define AMBIENT_STATUS_STOPPED (-1)
+
 u16 gTalkVolumePercent;
 struct NNSSndSeqPlayer *gTalkSoundHandle[1];
 struct NNSSndSeqPlayer *gCommonSoundHandle;
@@ -42,7 +46,7 @@ s32 InitSoundPlayers(void) {
     NNS_SndHandleInit(&pool->mDragPlayer);
     NNS_SndHandleInit(&ambient->mHandle);
     ambient->mTimeOfDay = 1;
-    ambient->mStatus = -1;
+    ambient->mStatus = AMBIENT_STATUS_STOPPED;
     ambient->mVariant = 0;
     ambient->mIsLongEffectWatched = FALSE;
     ambient->mWatchFrames = 0;
@@ -948,13 +952,13 @@ void SetupAmbient(s32 areaId, s32 unused) {
     ambient = &gAmbientSound;
     ambient->mUsedFlags = 0;
     if (areaId == 0x18) {
-        ambient->mStatus = 1;
+        ambient->mStatus = AMBIENT_STATUS_SANPO;
         return;
     }
     if (areaId == 0xd && !gSoundWork.mIsOnWalk) {
         return;
     }
-    ambient->mStatus = 0;
+    ambient->mStatus = AMBIENT_STATUS_ON;
 }
 
 void SetAmbientTimeOfDay(s32 timeOfDay) {
@@ -980,7 +984,7 @@ void PlayAmbient(s32 timeOfDay, s32 variant) {
     status = ambient->mStatus;
     ambient->mTimeOfDay = timeOfDay;
     ambient->mVariant = variant;
-    if (status != -1) {
+    if (status != AMBIENT_STATUS_STOPPED) {
         seqNo = GetAmbientSeqNo(timeOfDay);
         handle = &ambient->mHandle;
         if (ambient->mHandle != NULL && seqNo != GetSndSeqNo(handle)) {
@@ -1028,7 +1032,7 @@ void StopAmbient(s32 frames) {
         }
         effect++;
     }
-    ambient->mStatus = -1;
+    ambient->mStatus = AMBIENT_STATUS_STOPPED;
 }
 
 // plays the effects the ambient sequence asks for and lets dogs react to them
@@ -1046,7 +1050,7 @@ void UpdateAmbient(void) {
     s16 cue;
 
     ambient = &gAmbientSound;
-    if (ambient->mStatus == -1) {
+    if (ambient->mStatus == AMBIENT_STATUS_STOPPED) {
         return;
     }
     for (slot = 0; slot < 2; slot++) {

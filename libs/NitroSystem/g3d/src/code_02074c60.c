@@ -54,10 +54,8 @@ s32 NNSi_G3dAnmBlendJnt(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 no
             anmObj->mFuncAnm(&animResult, anmObj, mapValue & 0xff);
             weight = totalWeight == 0x1000 ? anmObj->mRatio : FX_Div(anmObj->mRatio, totalWeight);
             blendScaleVec_(&result->mScale, &animResult.mScale, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE);
-            blendScaleVec_(&result->mScaleEx0, &animResult.mScaleEx0, weight,
-                           animResult.mFlag & JOINT_RESULT_NO_SCALE_EX0);
-            blendScaleVec_(&result->mScaleEx1, &animResult.mScaleEx1, weight,
-                           animResult.mFlag & JOINT_RESULT_NO_SCALE_EX1);
+            blendScaleVec_(&result->mScaleEx0, &animResult.mScaleEx0, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE_EX0);
+            blendScaleVec_(&result->mScaleEx1, &animResult.mScaleEx1, weight, animResult.mFlag & JOINT_RESULT_NO_SCALE_EX1);
             if ((animResult.mFlag & JOINT_RESULT_NO_MOVE) == 0) {
                 result->mTrans.x += (s32) ((s64) weight * animResult.mTrans.x >> 12);
                 result->mTrans.y += (s32) ((s64) weight * animResult.mTrans.y >> 12);

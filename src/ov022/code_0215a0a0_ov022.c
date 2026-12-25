@@ -89,13 +89,13 @@ struct DisplaySettings *CreateRoadViewerDisplay(NNSFndHeapHandle heap) {
     desc.mMainDisplayMask = DISPLAY_LAYER_BG0;
     EnableMessageWindowPlanes(&desc);
     desc.mMainBgMode = 0;
-    desc.mBankForBG = 0x20;
-    desc.mBankForTex = 3;
-    desc.mBankForTexPltt = 0x10;
-    desc.mBankForOBJ = 0x40;
+    desc.mBankForBG = VRAM_BANK_F;
+    desc.mBankForTex = VRAM_BANK_A | VRAM_BANK_B;
+    desc.mBankForTexPltt = VRAM_BANK_E;
+    desc.mBankForOBJ = VRAM_BANK_G;
     desc.mDispMode = 1;
     desc.mBg0As = 1;
-    desc.mBankForSubBG = 4;
+    desc.mBankForSubBG = VRAM_BANK_C;
     settings = CreateDisplaySettings(heap, &desc);
     SetBg0Record(&settings->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     SetMessageWindowBgs(settings);

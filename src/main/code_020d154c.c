@@ -12,6 +12,9 @@
 #include "reset_interrupts_halt_5.h"
 #include "main/data_021314d4.h"
 
+#define SAVE_FOOTER_FLAG_NEEDS_FOOTER 1
+#define SAVE_FOOTER_FLAG_NEEDS_WRITE 2
+
 static char gDogBlockName[] = "Dog";
 static char gVoiceBlockName[] = "Voice";
 static char gHotelDogBlockName[] = "HotelDog";
@@ -78,14 +81,14 @@ static inline BOOL IsSaveFooter(struct BlockFooter *footer) {
     BOOL isFooter;
 
     isFooter = FALSE;
-    if (footer->mMagic == 0x444f473f || footer->mMagic == 0x544f5458) {
+    if (footer->mMagic == SAVE_FOOTER_MAGIC_VALID || footer->mMagic == SAVE_FOOTER_MAGIC_INVALID) {
         isFooter = TRUE;
     }
     return isFooter;
 }
 
 static inline BOOL IsSaveEntryIntact(const struct BlockFooter *footer, u8 *data, u32 size) {
-    if (footer->mMagic == 0x544f5458) {
+    if (footer->mMagic == SAVE_FOOTER_MAGIC_INVALID) {
         return FALSE;
     }
     if (footer->mChecksum != ComputeSaveChecksum(data, size)) {
@@ -142,15 +145,15 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     blockFill = 0;
     MIi_CpuClear16(blockFill, entry, size);
     footer = entry + size - 8;
-    footer->mFlags |= 1;
+    footer->mFlags |= SAVE_FOOTER_FLAG_NEEDS_FOOTER;
     switch (block->mKind) {
-        case 1:
+        case SAVE_BLOCK_DOG:
             dogEntry = entry;
             dogFill = 0;
             MIi_CpuClear16(dogFill, &dogEntry->mDog, 0x85c);
             dogEntry->mDog.mBreed = 0xffff;
             return;
-        case 0:
+        case SAVE_BLOCK_REGISTRY:
             registry = entry;
             ownerStatus = &registry->mOwnerStatus;
             ReadRtcDateAndTime(&date, &time);
@@ -227,16 +230,16 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
                 unlock->mItemIndex = -1;
             }
             return;
-        case 4:
+        case SAVE_BLOCK_HOTEL_DOG:
             dogEntry = entry;
             hotelFill = 0;
             MIi_CpuClear16(hotelFill, &dogEntry->mDog, 0x85c);
             dogEntry->mDog.mBreed = 0xffff;
             return;
         case SAVE_BLOCK_SOUND_COL:
-        case 3:
+        case SAVE_BLOCK_VOICE:
         case SAVE_BLOCK_HOTEL_SOUND_COL:
-        case 6:
+        case SAVE_BLOCK_FRIEND:
         default:
             return;
     }
@@ -250,19 +253,19 @@ void WriteSaveFooter(struct SaveArea *block, s32 index, BOOL isValid) {
     size = block->mEntrySize;
     entry = block->mBuffers[0] + size * index;
     footer = (struct BlockFooter *) (entry + size) - 1;
-    if ((footer->mFlags & 1) == 0) {
+    if ((footer->mFlags & SAVE_FOOTER_FLAG_NEEDS_FOOTER) == 0) {
         return;
     }
-    footer->mFlags &= ~1;
+    footer->mFlags &= ~SAVE_FOOTER_FLAG_NEEDS_FOOTER;
     *(s32 *) entry = 0;
     if (isValid) {
-        footer->mMagic = 0x444f473f;
+        footer->mMagic = SAVE_FOOTER_MAGIC_VALID;
         footer->mChecksum = ComputeSaveChecksum(entry, size);
     } else {
-        footer->mMagic = 0x544f5458;
+        footer->mMagic = SAVE_FOOTER_MAGIC_INVALID;
         footer->mChecksum = ComputeSaveChecksum(entry, size) ^ 0xffff;
     }
-    footer->mFlags |= 2;
+    footer->mFlags |= SAVE_FOOTER_FLAG_NEEDS_WRITE;
 }
 
 void WriteSaveEntryFooterEx(s32 kind, s32 blockIndex, s32 entryIndex, BOOL isValid) {
@@ -309,7 +312,7 @@ void WriteDogSaveFooters(s32 dogIndex) {
     u16 entryIndex;
 
     blockIndex = dogIndex;
-    WriteSaveEntryFooter(1, blockIndex, 0);
+    WriteSaveEntryFooter(SAVE_BLOCK_DOG, blockIndex, 0);
     for (entryIndex = 0; entryIndex < 0x14; entryIndex++) {
         WriteSaveEntryFooter(SAVE_BLOCK_SOUND_COL, blockIndex, entryIndex);
     }
@@ -320,7 +323,7 @@ void WriteHotelSaveFooters(s32 dogIndex) {
     u16 entryIndex;
 
     blockIndex = dogIndex;
-    WriteSaveEntryFooter(4, blockIndex, 0);
+    WriteSaveEntryFooter(SAVE_BLOCK_HOTEL_DOG, blockIndex, 0);
     for (entryIndex = 0; entryIndex < 0x14; entryIndex++) {
         WriteSaveEntryFooter(SAVE_BLOCK_HOTEL_SOUND_COL, blockIndex, entryIndex);
     }
@@ -335,7 +338,7 @@ void WriteAllSaveFooters(BOOL isRegistryValid) {
     u16 soundDog;
 
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
-        WriteSaveEntryFooter(1, dogIndex, 0);
+        WriteSaveEntryFooter(SAVE_BLOCK_DOG, dogIndex, 0);
     }
     for (soundDog = 0; soundDog < 3; soundDog++) {
         for (soundIndex = 0; soundIndex < 0x14; soundIndex++) {
@@ -343,10 +346,10 @@ void WriteAllSaveFooters(BOOL isRegistryValid) {
         }
     }
     WriteSaveEntryFooterEx(0, 0, 0, isRegistryValid);
-    WriteSaveEntryFooter(6, 0, 0);
-    WriteSaveEntryFooter(3, 0, 0);
+    WriteSaveEntryFooter(SAVE_BLOCK_FRIEND, 0, 0);
+    WriteSaveEntryFooter(SAVE_BLOCK_VOICE, 0, 0);
     for (hotelIndex = 0; hotelIndex < 5; hotelIndex++) {
-        WriteSaveEntryFooter(4, hotelIndex, 0);
+        WriteSaveEntryFooter(SAVE_BLOCK_HOTEL_DOG, hotelIndex, 0);
     }
     for (hotelSoundDog = 0; hotelSoundDog < 5; hotelSoundDog++) {
         for (hotelSoundIndex = 0; hotelSoundIndex < 0x14; hotelSoundIndex++) {
@@ -378,10 +381,10 @@ s32 QueueSaveEntryWrite(struct SaveArea *block, s32 index, BOOL hasChecksum) {
         AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
         return result;
     }
-    if ((footer->mFlags & 2) == 0) {
+    if ((footer->mFlags & SAVE_FOOTER_FLAG_NEEDS_WRITE) == 0) {
         return result;
     }
-    footer->mFlags &= ~2;
+    footer->mFlags &= ~SAVE_FOOTER_FLAG_NEEDS_WRITE;
     footer->mFlags = 0;
     MIi_CpuCopy16(data, mirrorData, size);
     AddSaveEntry(block->mCardOffset + offset, data, mirrorData, size, hasChecksum);
@@ -449,7 +452,7 @@ s32 RepairSaveBlock(struct SaveArea *block) {
         hasNoFooter = FALSE;
         hasFooter = FALSE;
         footer = entryEnd - 1;
-        if (entryEnd[-1].mMagic == 0x444f473f || entryEnd[-1].mMagic == 0x544f5458) {
+        if (entryEnd[-1].mMagic == SAVE_FOOTER_MAGIC_VALID || entryEnd[-1].mMagic == SAVE_FOOTER_MAGIC_INVALID) {
             hasFooter = TRUE;
         }
         if (hasFooter) {
@@ -481,11 +484,11 @@ s32 RepairSaveBlock(struct SaveArea *block) {
                 }
                 break;
             case 1:
-                mirrorFooter->mFlags |= 1;
+                mirrorFooter->mFlags |= SAVE_FOOTER_FLAG_NEEDS_FOOTER;
                 MIi_CpuCopy16(data, mirrorData, size);
                 break;
             case 2:
-                footer->mFlags |= 1;
+                footer->mFlags |= SAVE_FOOTER_FLAG_NEEDS_FOOTER;
                 MIi_CpuCopy16(mirrorData, data, size);
                 break;
         }

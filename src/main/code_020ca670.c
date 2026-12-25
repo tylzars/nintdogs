@@ -76,7 +76,7 @@ BOOL IsOnlySpaces(u16 *text) {
 }
 
 s32 InitModelObject(struct ModelObject *object) {
-    InitObjectNode(&object->mNode, 5);
+    InitObjectNode(&object->mNode, NODE_KIND_MODEL);
     object->mNode.mUpdateCallback = UpdateModelAnims;
     object->mNode.mDrawCallback = DrawModelObject;
     object->mModel = NULL;
@@ -113,8 +113,8 @@ void *CreateModelObject(void *heap, u32 size, void *modelRes) {
             object->mModel = NULL;
         } else {
             object->mModel = CreateModel(heap, modelRes, 0);
-            SetAllMaterialPolyAttrMaskBits(object->mModel->mRenderObj.mResMdl, 0, 0x1f0000);
-            SetAllMaterialPolyAttrMaskBits(object->mModel->mRenderObj.mResMdl, 0, 0x3f000000);
+            SetAllMaterialPolyAttrMaskBits(object->mModel->mRenderObj.mResMdl, 0, MATERIAL_POLY_ALPHA_MASK);
+            SetAllMaterialPolyAttrMaskBits(object->mModel->mRenderObj.mResMdl, 0, MATERIAL_POLY_ID_MASK);
         }
     }
     return object;
@@ -230,7 +230,7 @@ void SetModelLightFlags(struct ModelObject *object, s32 lightFlags) {
 }
 
 void InitView3d(struct View3d *view) {
-    InitObjectNode(&view->mNode, 0);
+    InitObjectNode(&view->mNode, NODE_KIND_VIEW);
     view->mDrawCount = 0;
     view->mUnk_20 = 0;
     NNS_FndInitList(&view->mCameraList, 0x1c);

@@ -136,8 +136,7 @@ void UpdateItemStateCamera(struct DogCamera *camera, s32 holdFrames, s32 blend, 
 
     item = GetItemOrNull_inline2(gFieldControl->mItemIndex);
     upDogIndex = GetUpStateDogIndex();
-    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG ||
-        item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
+    if (item->mStatus.mState == ITEM_STATE_AWAIT_TOUCH || item->mStatus.mState == ITEM_STATE_DRAG || item->mStatus.mState == ITEM_STATE_DRAG_GRAB) {
         RequestDogCameraState(camera, DOG_CAMERA_STATE_FIELD, -1, CAMERA_BLEND_DEFAULT);
         return;
     }

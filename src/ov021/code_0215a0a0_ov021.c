@@ -58,8 +58,8 @@ void InitObjTest(void) {
     displayParams.mDispMode = 1;
     displayParams.mMainBgMode = 0;
     displayParams.mBg0As = 0;
-    displayParams.mBankForBG = 0xf;
-    displayParams.mBankForOBJ = 0x70;
+    displayParams.mBankForBG = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
+    displayParams.mBankForOBJ = VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetMainObjVRamModeChar(display, 0x200010);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);

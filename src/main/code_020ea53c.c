@@ -413,11 +413,11 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
             dogIndex = control->mNamedDogIndex;
             WriteBackDog((s8) dogIndex);
             WriteDogSaveFooters(dogIndex);
-            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
             slot = dogIndex;
-            QueueSaveEntry(1, slot, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_DOG, slot, 0, 1);
             for (i = 0; i < 0x14; i++) {
                 QueueSaveEntry(SAVE_BLOCK_SOUND_COL, slot, i, 1);
             }

@@ -433,8 +433,7 @@ void UpdateFieldControl(struct FieldControl *control) {
         if (control->mTouchTimer != 0) {
             control->mTouchTimer--;
         }
-        if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) == 0 && control->mHeardIndex < 0 &&
-            (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
+        if ((u16) (gKeyState.mDown & KEY_MASK_ACTIVITY) == 0 && control->mHeardIndex < 0 && (reg_GX_POWCNT & 0x8000) >> 0xf == 0) {
             if (control->mNoInputFrames < 0xe10) {
                 control->mNoInputFrames++;
             }
@@ -755,7 +754,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     u32 dogState;
 
     control = HeapAlloc(heap, 0x144);
-    InitObjectNode(&control->mNode, 0xff);
+    InitObjectNode(&control->mNode, NODE_KIND_OTHER);
     SetNodeUpdateCallback(&control->mNode, UpdateFieldControl);
     control->mCamera = GetFieldCamera();
     control->mFlags = 0;
@@ -826,7 +825,7 @@ struct FieldControl *CreateFieldControl(void *heap, s32 unused) {
     control->mFrontViewPos.y = 0;
     control->mFrontViewPos.z = 0;
     control->mExitCode = FIELD_EXIT_NONE;
-    control->mNewItemStep = 0;
+    control->mNewItemStep = NEW_ITEM_STEP_WAIT_DOG;
     control->mNewItem.mKind = -1;
     control->mNewItem.mItemId = -1;
     control->mWalkMeetStep = WALK_MEET_STEP_START;

@@ -76,13 +76,13 @@ static inline void ReactByCueRecency_inline(void *state, s32 level) {
     struct MusicCueReaction *reaction = state;
 
     switch (reaction->mRecency) {
-        case 0:
+        case CUE_RECENCY_LONG_AGO:
             RequestAllDogsEvent_inline(2);
             break;
-        case 1:
+        case CUE_RECENCY_A_WHILE_AGO:
             RequestAllDogsCameraEvent_inline();
             break;
-        case 2:
+        case CUE_RECENCY_JUST_HEARD:
         default:
             RequestAllDogsAction_inline(0, 0);
             break;

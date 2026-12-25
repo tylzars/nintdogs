@@ -63,7 +63,7 @@ void InitCircleWipe(struct CircleWipeState *wipe, BOOL useWindows) {
 
     wipe->mStarted = FALSE;
     wipe->mUnk_02 = 0;
-    wipe->mState = 0;
+    wipe->mState = CIRCLE_WIPE_STATE_IDLE;
     wipe->mWipeFrames = 0;
     wipe->mWipeFrameCount = 0;
     wipe->mUseWindows = useWindows;
@@ -92,10 +92,10 @@ void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
     s32 pixelRadius;
     s32 halfWidth;
 
-    if (wipe->mState == 0) {
+    if (wipe->mState == CIRCLE_WIPE_STATE_IDLE) {
         return;
     }
-    if (wipe->mState != 1) {
+    if (wipe->mState != CIRCLE_WIPE_STATE_RUNNING) {
         return;
     }
     wipe->mWipeFrames++;
@@ -125,7 +125,7 @@ void UpdateGrowingCircleWipe(struct CircleWipeState *wipe) {
             }
         }
     } else {
-        wipe->mState = 2;
+        wipe->mState = CIRCLE_WIPE_STATE_DONE;
         wipe->mHBlankCallback = NULL;
         wipe->mBeforeTransferCallback = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
@@ -141,10 +141,10 @@ void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
     s32 pixelRadius;
     s32 halfWidth;
 
-    if (wipe->mState == 0) {
+    if (wipe->mState == CIRCLE_WIPE_STATE_IDLE) {
         return;
     }
-    if (wipe->mState != 1) {
+    if (wipe->mState != CIRCLE_WIPE_STATE_RUNNING) {
         return;
     }
     wipe->mWipeFrames++;
@@ -174,7 +174,7 @@ void UpdateShrinkingCircleWipe(struct CircleWipeState *wipe) {
             }
         }
     } else {
-        wipe->mState = 2;
+        wipe->mState = CIRCLE_WIPE_STATE_DONE;
         wipe->mHBlankCallback = NULL;
         wipe->mBeforeTransferCallback = NULL;
         reg_GXS_DB_DISPCNT &= ~0xe000;
@@ -208,7 +208,7 @@ void StartGrowingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cente
     s32 index;
 
     wipe->mStarted = TRUE;
-    wipe->mState = 1;
+    wipe->mState = CIRCLE_WIPE_STATE_RUNNING;
     wipe->mWipeFrames = 0;
     wipe->mWipeFrameCount = frameCount;
     wipe->mUpdateCallback = UpdateGrowingCircleWipe;
@@ -242,7 +242,7 @@ void StartShrinkingCircleWipe(struct CircleWipeState *wipe, s32 centerX, s32 cen
     s32 index;
 
     wipe->mStarted = TRUE;
-    wipe->mState = 1;
+    wipe->mState = CIRCLE_WIPE_STATE_RUNNING;
     index = 0;
     wipe->mWipeFrames = index;
     wipe->mWipeFrameCount = frameCount;

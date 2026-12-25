@@ -210,9 +210,7 @@ struct ItemObject *FindDogHeldItem(s32 dogIndex) {
         }
         if (item != NULL) {
             state = item->mStatus.mState;
-            isSkipped = state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH
-                            ? TRUE
-                            : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
+            isSkipped = state == ITEM_STATE_HIDDEN || state == ITEM_STATE_AWAIT_TOUCH ? TRUE : item->mStatus.mKind == ITEM_KIND_FOOD_A && GetBowlServings(item) == 0;
             if (!isSkipped) {
                 if (dogIndex == item->mStatus.mHolderIndex) {
                     return item;

@@ -257,7 +257,7 @@ struct ModelLoader *CreateModelLoader(void *heap) {
     struct ModelLoader *loader;
 
     loader = HeapAlloc(heap, 0x278);
-    loader->mState = 0;
+    loader->mState = MODEL_LOADER_STATE_IDLE;
     loader->mFlags = 0;
     InitGroupNode(&loader->mNode);
     loader->mHeap = CreateFrmHeapFromFront(heap, 0xc800);

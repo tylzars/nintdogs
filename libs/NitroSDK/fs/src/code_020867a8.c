@@ -4,6 +4,7 @@
 #include "code_02087034.h"
 #include "code_02087f84.h"
 #include "code_02086f9c.h"
+#include "code_02088a84.h"
 
 u8 gArchivePathDelimiter[] = ":/";
 
@@ -187,9 +188,9 @@ BOOL BuildFullPath(FSFile *file) {
     }
     if (arg->b.mTotalLen == 0) {
         pathLength = 0;
-        if (arc->mName <= 0xff) {
+        if (arc->mName <= ARCHIVE_NAME_SINGLE_CHAR_MAX) {
             pathLength += 1;
-        } else if (arc->mName <= 0xff00) {
+        } else if (arc->mName <= ARCHIVE_NAME_DOUBLE_CHAR_MAX) {
             pathLength += 2;
         } else {
             pathLength += 3;

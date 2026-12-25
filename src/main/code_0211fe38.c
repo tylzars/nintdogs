@@ -84,15 +84,14 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 4;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_ICON, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR",
-                     "/fs_ownerIcon_bg.NSCR", "/fs_option_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_OP_P_ICON, "/fs_ownerIcon_bg.NCLR", "/fs_ownerIcon_bg.NCGR", "/fs_ownerIcon_bg.NSCR",
+                     "/fs_option_bg.NSCR");
     for (index = 0; index < 8; index++) {
         QueueCellImageUpload(2, gOwnerIconCellIds[index], index + 6, scene->mIconImages[index].mCellLayout,
                              scene->mIconImages[index].mNceData, scene->mIconImages[index].mPalette, 0, 0);
     }
     for (index = 0; index < 8; index++) {
-        scene->mMarkerOffsets[index].mX =
-            GetCellLayoutX(CELL_LAYER_SUB, gOwnerIconSlotCellIds[index]) - GetCellLayoutX(CELL_LAYER_SUB, 0x14);
+        scene->mMarkerOffsets[index].mX = GetCellLayoutX(CELL_LAYER_SUB, gOwnerIconSlotCellIds[index]) - GetCellLayoutX(CELL_LAYER_SUB, 0x14);
         scene->mMarkerOffsets[index].mY = GetCellLayoutY(2, gOwnerIconSlotCellIds[index]) - GetCellLayoutY(2, 0x14);
     }
     for (index = 0; index < 0x15; index++) {

@@ -25,7 +25,7 @@ void AddAgilityObjectsToView(struct DogObject *view) {
 }
 
 void InitAgilityObstacle(struct AgilityObstacle *obstacle) {
-    InitObjectNode(&obstacle->mNode, 0xff);
+    InitObjectNode(&obstacle->mNode, NODE_KIND_OTHER);
     obstacle->mUpdateCallback = NULL;
     SetNodeUpdateCallback(&obstacle->mNode, UpdateAgilityObstacle);
     AddChildNode(&gAgilityObjects->mRootNode, &obstacle->mNode);

@@ -2,8 +2,17 @@
 
 #include "types.h"
 
+#define SAVE_FOOTER_MAGIC_VALID 0x444f473f
+#define SAVE_FOOTER_MAGIC_INVALID 0x544f5458
+
+#define SAVE_BLOCK_REGISTRY 0
+#define SAVE_BLOCK_DOG 1
 #define SAVE_BLOCK_SOUND_COL 2
+#define SAVE_BLOCK_VOICE 3
+#define SAVE_BLOCK_HOTEL_DOG 4
 #define SAVE_BLOCK_HOTEL_SOUND_COL 5
+#define SAVE_BLOCK_FRIEND 6
+#define SAVE_BLOCK_NONE 0xffff
 
 struct BlockInfo {
     /* 0 */ const char *mName;

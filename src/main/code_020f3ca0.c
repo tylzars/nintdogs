@@ -200,8 +200,7 @@ struct CellState *ShowKeepNumber(u32 value) {
     SetCellVisible(CELL_LAYER_SUB_KEEP, 0xa, TRUE);
     digitCount = CountDigits(value, 9);
     for (digitIndex = 0; digitIndex < digitCount; digitIndex++) {
-        SetCellImage(CELL_LAYER_SUB_KEEP, digitCells[digitIndex],
-                     GetCellImage(CELL_LAYER_SUB_KEEP, sourceCells[value / divisor % 10]));
+        SetCellImage(CELL_LAYER_SUB_KEEP, digitCells[digitIndex], GetCellImage(CELL_LAYER_SUB_KEEP, sourceCells[value / divisor % 10]));
         divisor *= 0xa;
     }
     padIndex = digitCount;

@@ -32,6 +32,11 @@
 #define RELAY_STATE_EXCHANGE 3
 #define RELAY_STATE_FINISH 4
 
+#define RELAY_EXCHANGE_STEP_START 0
+#define RELAY_EXCHANGE_STEP_CONNECT 1
+#define RELAY_EXCHANGE_STEP_TRANSFER 2
+#define RELAY_EXCHANGE_STEP_DONE 3
+
 struct DisplaySettings *CreateRelayDisplay(NNSFndHeapHandle heap) {
     struct DisplaySettings *display;
     struct DisplaySettingsDesc params;
@@ -44,12 +49,12 @@ struct DisplaySettings *CreateRelayDisplay(NNSFndHeapHandle heap) {
     EnableMessageWindowPlanes(&params);
     params.mSubDisplayMask = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
     params.mSubBgMode = 0;
-    params.mBankForTex = 3;
-    params.mBankForTexPltt = 0x10;
-    params.mBankForBG = 4;
-    params.mBankForOBJ = 0x60;
-    params.mBankForSubBG = 0x180;
-    params.mBankForSubOBJ = 8;
+    params.mBankForTex = VRAM_BANK_A | VRAM_BANK_B;
+    params.mBankForTexPltt = VRAM_BANK_E;
+    params.mBankForBG = VRAM_BANK_C;
+    params.mBankForOBJ = VRAM_BANK_F | VRAM_BANK_G;
+    params.mBankForSubBG = VRAM_BANK_H | VRAM_BANK_I;
+    params.mBankForSubOBJ = VRAM_BANK_D;
     display = CreateDisplaySettings(heap, &params);
     SetG3xSwapBits(display, 1, 1);
     SetBg0Record(&display->mMainBgRecords, 2, 0, 0, 1, 0, 0, 0);
@@ -210,7 +215,7 @@ void SetRelayState(s32 state) {
         case RELAY_STATE_EXCHANGE:
             func_ov007_0215cf78(NULL);
             SetRelaySendData(gRelayRecord, 0x74f8);
-            gRelayExchangeStep = 0;
+            gRelayExchangeStep = RELAY_EXCHANGE_STEP_START;
             break;
         case RELAY_STATE_FINISH:
             StopRelayP2p();
@@ -243,12 +248,12 @@ void UpdateRelayExchange(void) {
     OS_RestoreInterrupts(interrupts);
     step = gRelayExchangeStep;
     switch (step) {
-        case 0:
+        case RELAY_EXCHANGE_STEP_START:
             if (StartRelayP2p()) {
-                gRelayExchangeStep = 1;
+                gRelayExchangeStep = RELAY_EXCHANGE_STEP_CONNECT;
             }
             break;
-        case 1:
+        case RELAY_EXCHANGE_STEP_CONNECT:
             combo = FALSE;
             if ((u16) (gKeyState.mPressed & KEY_L) != 0) {
                 keys = gKeyState.mDown;
@@ -265,25 +270,25 @@ void UpdateRelayExchange(void) {
                     SetRelayState(RELAY_STATE_RESTART);
                 }
                 if (StartRelayBlockTransfer()) {
-                    gRelayExchangeStep = 2;
+                    gRelayExchangeStep = RELAY_EXCHANGE_STEP_TRANSFER;
                 }
             }
             break;
-        case 2:
+        case RELAY_EXCHANGE_STEP_TRANSFER:
             if (done) {
-                gRelayExchangeStep = 3;
+                gRelayExchangeStep = RELAY_EXCHANGE_STEP_DONE;
             }
             break;
-        case 3:
+        case RELAY_EXCHANGE_STEP_DONE:
             SetRelayState(RELAY_STATE_FINISH);
             break;
     }
-    if (gRelayExchangeStep == 3) {
+    if (gRelayExchangeStep == RELAY_EXCHANGE_STEP_DONE) {
         return;
     }
     if (disconnected) {
         StopRelayP2p();
-        gRelayExchangeStep = 0;
+        gRelayExchangeStep = RELAY_EXCHANGE_STEP_START;
         return;
     }
     if (GetRelayP2pStatus() != RELAY_P2P_STATUS_ERROR) {
@@ -294,7 +299,7 @@ void UpdateRelayExchange(void) {
         return;
     }
     StopRelayP2p();
-    gRelayExchangeStep = 0;
+    gRelayExchangeStep = RELAY_EXCHANGE_STEP_START;
 }
 
 void UpdateRelayFinish(void) {
@@ -305,9 +310,9 @@ void UpdateRelayFinish(void) {
         }
         NopUpdateRelayFinish();
         OpenMessageWindow(MESSAGE_FILE_STAT, 0x4b1, 0, NULL, FALSE);
-        WriteSaveEntryFooter(0, 0, 0);
+        WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
         StartSaveQueue();
-        QueueSaveEntry(0, 0, 0, TRUE);
+        QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, TRUE);
         gRelayExchangeCount++;
         SetRelayState(RELAY_STATE_WAIT_OFF);
     } else if (HasRelayDisconnectError()) {

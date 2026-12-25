@@ -57,8 +57,7 @@ void InitKennelTopScene(void) {
     SetLayerLabelLayout(2, labelLayout);
     SetLayerNceData(CELL_LAYER_SUB, nceData);
     SetLayerPalette(2, palette);
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "",
-                     "/ht_kennelTop_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_KENNEL_PORTAL, "/ht_kennelTop_bg_00.NCLR", "/ht_kennelTop_bg_00.NCGR", "", "/ht_kennelTop_bg_00.NSCR");
     gConsole->mTextBoxPool.mSubBgSetupKind = 5;
     gConsole->mTextBoxPool.mWipeOnLeave = TRUE;
     SetCellBlend(2, 0, 1);

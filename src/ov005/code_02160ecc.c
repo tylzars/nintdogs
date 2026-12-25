@@ -620,7 +620,7 @@ void DropBathParticle(struct ParticleEmitter *emitter, s32 part) {
         colorWork->mEmitter52Color = colorWork->mPartColors[part];
         particleSys = gEffects;
         splMgr = particleSys != NULL ? particleSys->mManager : NULL;
-        CreateEmitterAtOrigin(splMgr, 0x34, UpdateBathEmitter52);
+        CreateEmitterAtOrigin(splMgr, EFFECT_BATH_DROP, UpdateBathEmitter52);
         count--;
         particle->mAge = particle->mLife;
         particle = prev;

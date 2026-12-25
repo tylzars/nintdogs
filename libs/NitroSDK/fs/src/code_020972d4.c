@@ -7,6 +7,8 @@
 #include "wireless_library_init_and_messaging.h"
 #include "code_0206cbc4.h"
 
+#define MUTE_TIMER_UNTIL_RESUME 0xff
+
 #pragma explicit_zero_data off
 
 s32 gMicAmpGain = 3;
@@ -73,7 +75,7 @@ void StopMicSampling(void) {
 // Discards the input until ResumeMicInput.
 void SuspendMicInput(void) {
     gMicBlockClearPending = TRUE;
-    gMicMuteTimer = 0xff;
+    gMicMuteTimer = MUTE_TIMER_UNTIL_RESUME;
 }
 
 // Lets the input through again after a short delay.
@@ -102,7 +104,7 @@ struct MicSampleBlock *ReadMicSamples(void) {
             gMicSampleBlock.mPeak = 0;
             gMicBlockClearPending = FALSE;
         }
-        if (gMicMuteTimer != 0xff) {
+        if (gMicMuteTimer != MUTE_TIMER_UNTIL_RESUME) {
             gMicMuteTimer--;
         }
     } else if (gMicInitialized && gMicSampling && gMicSkipTimer == 0) {

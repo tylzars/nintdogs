@@ -109,7 +109,7 @@ void UpdateSlotGraphScreen(void) {
             if (!gSlotGraphView->mMicRunning) {
                 StartMicRecording();
                 gSlotGraphView->mMicRunning = TRUE;
-                gSlotGraphView->mMicMode = 1;
+                gSlotGraphView->mMicMode = SLOT_GRAPH_MIC_RECORD;
             }
         } else if ((u16) (gKeyState.mReleased & 0x100) != 0) {
             if (gSlotGraphView->mMicRunning) {
@@ -119,7 +119,7 @@ void UpdateSlotGraphScreen(void) {
                 gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
                     GetEntryLowerEnvelope(gSlotGraphView->mSelectedSlot, 0);
                 gSlotGraphView->mMicRunning = FALSE;
-                gSlotGraphView->mMicMode = 0;
+                gSlotGraphView->mMicMode = SLOT_GRAPH_MIC_IDLE;
             }
         }
     } else {
@@ -127,14 +127,14 @@ void UpdateSlotGraphScreen(void) {
             if (!gSlotGraphView->mMicRunning) {
                 StartMicListening();
                 gSlotGraphView->mMicRunning = TRUE;
-                gSlotGraphView->mMicMode = 2;
+                gSlotGraphView->mMicMode = SLOT_GRAPH_MIC_LISTEN;
             } else {
                 StopMicListening();
                 gSlotGraphView->mMicRunning = FALSE;
-                gSlotGraphView->mMicMode = 0;
+                gSlotGraphView->mMicMode = SLOT_GRAPH_MIC_IDLE;
             }
         }
-        if (gSlotGraphView->mMicMode == 2) {
+        if (gSlotGraphView->mMicMode == SLOT_GRAPH_MIC_LISTEN) {
             i = gMicRecognizer != NULL ? gMicRecognizer->mLastResult : -1;
             if (i >= 0 && i < 20) {
                 gSlotGraphView->mSelectedSlot = i;

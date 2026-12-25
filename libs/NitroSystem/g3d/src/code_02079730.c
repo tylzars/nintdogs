@@ -33,15 +33,15 @@ void getMdlRot_(NNSG3dJntAnmResult *out) {
             first = rotData[0];
             second = rotData[1];
             MI_Zero36B(out->mRot.mElements);
-            pivotValue = (node->mFlag & 0x100) != 0 ? -0x1000 : 0x1000;
+            pivotValue = (node->mFlag & NODE_DATA_ROT_FIXED_NEGATIVE) != 0 ? -0x1000 : 0x1000;
             out->mRot.mElements[pivot] = pivotValue;
             out->mRot.mElements[gRotPivotIndices[pivot].mFirstElement] = first;
             out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[0]] = second;
-            if ((node->mFlag & 0x200) != 0) {
+            if ((node->mFlag & NODE_DATA_ROT_FLIP_SECOND) != 0) {
                 second = -second;
             }
             out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[1]] = second;
-            if ((node->mFlag & 0x400) != 0) {
+            if ((node->mFlag & NODE_DATA_ROT_FLIP_FIRST) != 0) {
                 first = -first;
             }
             out->mRot.mElements[gRotPivotIndices[pivot].mOtherElements[2]] = first;

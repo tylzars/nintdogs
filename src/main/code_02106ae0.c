@@ -55,8 +55,7 @@ void QueueHomeClockImages(void) {
     SetCellVisible(CELL_LAYER_SUB, 0x13, FALSE);
     QueueCellImageUpload(2, 0x10, clockPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0, 1);
     for (digit = 0; digit < 0xa; digit++) {
-        QueueCellImageUpload(2, (u16) (digit + 0x15), digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData,
-                             digit + 2, 0);
+        QueueCellImageUpload(2, (u16) (digit + 0x15), digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, digit + 2, 0);
     }
     QueueCellImageUpload(2, 0x2b, digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0xd, 0);
     QueueCellImageUpload(2, 0x26, digitPalette, clock3d->mCellLayout, clock3d->mImages, paletteData, 0xc, 0);
@@ -211,10 +210,9 @@ void InitHomeButtons(struct HomeScene *home) {
             SetCellPalette(2, (u16) (i + 3), 2);
             SetCellPalette(2, (u16) (i + 0x14), 2);
         }
-        InitButton(&home->mDogSelectButtons[i], CELL_LAYER_SUB, (u16) (i + 3), TRUE, palette, pressedPalette, FALSE, 0,
-                   0, 0xa, 0xa);
-        InitButton(&home->mDogInfoButtons[i], CELL_LAYER_SUB, (u16) (i + 0x14), TRUE, palette, pressedPalette, FALSE, 0,
-                   0, 0xa, 0xa);
+        InitButton(&home->mDogSelectButtons[i], CELL_LAYER_SUB, (u16) (i + 3), TRUE, palette, pressedPalette, FALSE, 0, 0, 0xa, 0xa);
+        InitButton(&home->mDogInfoButtons[i], CELL_LAYER_SUB, (u16) (i + 0x14), TRUE, palette, pressedPalette, FALSE, 0, 0, 0xa,
+                   0xa);
     }
 }
 

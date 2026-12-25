@@ -55,8 +55,8 @@ void RequestAllDogsTempoAction(void) {
 }
 
 void ResetMusicCueReaction(void) {
-    gMusicCueReaction.mPrevRecency = 0;
-    gMusicCueReaction.mRecency = 0;
+    gMusicCueReaction.mPrevRecency = CUE_RECENCY_LONG_AGO;
+    gMusicCueReaction.mRecency = CUE_RECENCY_LONG_AGO;
     gMusicCueReaction.mFramesSinceCue = 0xffff;
     gMusicCueReaction.mIsCuePending = FALSE;
     gMusicCueReaction.mCueDelayTimer = 0xffff;

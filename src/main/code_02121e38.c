@@ -230,8 +230,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     }
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "",
-                     "/fs_dogInfo_bg.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_INFO_TOP, "/fs_dogInfo_bg.NCLR", "/fs_dogInfo_bg.NCGR", "", "/fs_dogInfo_bg.NSCR");
     if (GetDogSex(dog) == 0) {
         SetCellVisible(CELL_LAYER_SUB, 2, FALSE);
     } else {

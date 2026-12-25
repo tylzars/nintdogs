@@ -76,7 +76,7 @@ void EnterDogEatTreat(struct DogObject *dog) {
         default:
             return;
         case 0x3a:
-            CreateDogSizedEmitter(dog, 0x6a, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
+            CreateDogSizedEmitter(dog, EFFECT_EAT_BISCUIT, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
             SetDogSavePending(dog);
             dog->mSaveData->mLastItemId = 0x3a;
             AddDogStat(dog, 5, 0xfffff448);
@@ -91,7 +91,7 @@ void EnterDogEatTreat(struct DogObject *dog) {
             AddDogCondition2Level(dog, -0x12c);
             return;
         case 0x3b:
-            CreateDogSizedEmitter(dog, 0x6b, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
+            CreateDogSizedEmitter(dog, EFFECT_EAT_JERKY, DOG_EMITTER_ANCHOR_MOUTH, NULL, TRUE);
             SetDogSavePending(dog);
             dog->mSaveData->mLastItemId = 0x3b;
             SetDogStat(dog, 5, 0);

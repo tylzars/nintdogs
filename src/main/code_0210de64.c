@@ -62,8 +62,7 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
             }
         }
     }
-    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH &&
-        item->mStatus.mState != ITEM_STATE_DRAG) {
+    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH && item->mStatus.mState != ITEM_STATE_DRAG) {
         bottom = item->mMotion.mPos.y - radius;
         if (bottom < 0) {
             BurstBubble(item);
@@ -73,8 +72,7 @@ static inline void CollideBubble_inline(struct ItemObject *item, struct BubbleWo
             item->mMotion.mPos.y = 0xef80 - radius;
         }
     }
-    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH &&
-        item->mStatus.mState != ITEM_STATE_DRAG) {
+    if (item->mStatus.mState != ITEM_STATE_HIDDEN && item->mStatus.mState != ITEM_STATE_AWAIT_TOUCH && item->mStatus.mState != ITEM_STATE_DRAG) {
         wallVec = (Vec3 *) &wallBuf.x;
         wallVec->x = 0;
         wallVec->y = 0;

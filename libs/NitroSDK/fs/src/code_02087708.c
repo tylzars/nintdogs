@@ -3,6 +3,7 @@
 #include "code_02065194.h"
 #include "code_02065508.h"
 #include "code_02087670.h"
+#include "code_02087f84.h"
 
 void MI_CpuFill8(void *dstp, u32 data, u32 size);
 u32 FSi_GetPackedName(const u8 *name, s32 nameLen);
@@ -43,7 +44,7 @@ u32 RegisterArchiveName(FSArchive *arc, const char *name, s32 nameLen) {
             arc->mPrev = tail;
         }
         arc->mName = FSi_GetPackedName((const u8 *) name, nameLen);
-        arc->mFlag |= 1;
+        arc->mFlag |= FS_ARCHIVE_REGISTERED;
         result = 1;
     }
     OS_RestoreInterrupts(enabled);

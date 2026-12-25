@@ -17,6 +17,13 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020ee564.h"
 
+#define NEXT_ACTIVITY_QUIT 1
+#define NEXT_ACTIVITY_AGILITY 6
+#define NEXT_ACTIVITY_DONE 9
+#define NEXT_ACTIVITY_WALK_PARK 0xe
+#define NEXT_ACTIVITY_DISCOUNT_SHOP 0x12
+#define NEXT_ACTIVITY_WALK_MEET 0x15
+
 struct WalkRun *gWalkRun;
 
 #define NET_PLAY_WORK_RUNNING 0xe00
@@ -425,12 +432,12 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
         case FIELD_EXIT_HOME:
             work->mState = 1;
             work->mDone = 1;
-            work->mNextActivity = 1;
+            work->mNextActivity = NEXT_ACTIVITY_QUIT;
             return;
         case FIELD_EXIT_DONE:
             work->mState = 1;
             work->mDone = 1;
-            work->mNextActivity = 9;
+            work->mNextActivity = NEXT_ACTIVITY_DONE;
             dog = GetDogObject(gFieldSetup->mDogIndex);
             WriteDogWalkTime_inline(&GetDogSaveData(dog)->mWalkStamp);
             SetDogSavePending(dog);
@@ -438,7 +445,7 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
         case FIELD_EXIT_WALK_PARK:
             work->mState = 1;
             work->mDone = 1;
-            work->mNextActivity = 0xe;
+            work->mNextActivity = NEXT_ACTIVITY_WALK_PARK;
             for (index = 0; index < 2; index++) {
                 GetWalkPairNpc(index, &record, &value);
                 SetWalkNpcRecord_inline(index, record, value);
@@ -448,17 +455,17 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
         case FIELD_EXIT_AGILITY:
             work->mState = 1;
             work->mDone = 1;
-            work->mNextActivity = 6;
+            work->mNextActivity = NEXT_ACTIVITY_AGILITY;
             return;
         case FIELD_EXIT_DISCOUNT_SHOP:
             work->mState = 1;
             work->mDone = 1;
-            work->mNextActivity = 0x12;
+            work->mNextActivity = NEXT_ACTIVITY_DISCOUNT_SHOP;
             return;
         case FIELD_EXIT_WALK_MEET:
             work->mState = 1;
             work->mDone = 1;
-            work->mNextActivity = 0x15;
+            work->mNextActivity = NEXT_ACTIVITY_WALK_MEET;
             GetWalkMeetNpc(records, &recordValue);
             SetWalkRoadId(GetWalkMapRoadAreaWrapper());
             meetValue = recordValue;

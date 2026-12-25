@@ -460,25 +460,25 @@ void CreateFieldDisplay(void *heap) {
     if ((setup->mMode & FIELD_MODE_DUAL_SCREEN) == 0) {
         EnableMessageWindowPlanes(&params);
     }
-    params.mBankForTex = 3;
-    params.mBankForTexPltt = 0x10;
+    params.mBankForTex = VRAM_BANK_A | VRAM_BANK_B;
+    params.mBankForTexPltt = VRAM_BANK_E;
     displayMode = gFieldSetup->mMode;
     if ((displayMode & FIELD_MODE_DUAL_SCREEN) == 0) {
         if (displayMode == FIELD_MODE_WALK || displayMode == FIELD_MODE_WALK_MEET) {
-            params.mBankForBG = 8;
-            params.mBankForOBJ = 0x60;
-            params.mBankForSubBG = 4;
-            params.mBankForSubOBJ = 0x100;
+            params.mBankForBG = VRAM_BANK_D;
+            params.mBankForOBJ = VRAM_BANK_F | VRAM_BANK_G;
+            params.mBankForSubBG = VRAM_BANK_C;
+            params.mBankForSubOBJ = VRAM_BANK_I;
         } else {
-            params.mBankForBG = 4;
-            params.mBankForOBJ = 0x60;
-            params.mBankForSubBG = 0x180;
-            params.mBankForSubOBJ = 8;
+            params.mBankForBG = VRAM_BANK_C;
+            params.mBankForOBJ = VRAM_BANK_F | VRAM_BANK_G;
+            params.mBankForSubBG = VRAM_BANK_H | VRAM_BANK_I;
+            params.mBankForSubOBJ = VRAM_BANK_D;
         }
     } else {
-        params.mBankForBG = 0x20;
-        params.mBankForOBJ = 0x40;
-        params.mBankForSubBG = 0x180;
+        params.mBankForBG = VRAM_BANK_F;
+        params.mBankForOBJ = VRAM_BANK_G;
+        params.mBankForSubBG = VRAM_BANK_H | VRAM_BANK_I;
         params.mBankForLCDC = 0xc;
     }
     display = CreateDisplaySettings(heap, &params);

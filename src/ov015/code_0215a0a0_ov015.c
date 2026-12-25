@@ -198,10 +198,10 @@ void InitFieldViewer(void) {
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;
-    displayParams.mBankForBG = 8;
-    displayParams.mBankForTex = 7;
-    displayParams.mBankForTexPltt = 0x10;
-    displayParams.mBankForOBJ = 0x40;
+    displayParams.mBankForBG = VRAM_BANK_D;
+    displayParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C;
+    displayParams.mBankForTexPltt = VRAM_BANK_E;
+    displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     viewer = HeapAlloc(heap, 0x14);

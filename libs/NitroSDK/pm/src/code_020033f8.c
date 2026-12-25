@@ -61,15 +61,15 @@ void InitDisplaySettingsDesc(struct DisplaySettingsDesc *desc) {
     desc->mMainBgMode = 0;
     desc->mBg0As = 0;
     desc->mSubBgMode = 0;
-    desc->mBankForBG = 0;
-    desc->mBankForOBJ = 0;
+    desc->mBankForBG = VRAM_BANK_NONE;
+    desc->mBankForOBJ = VRAM_BANK_NONE;
     desc->mBankForBGExtPltt = 0;
     desc->mBankForOBJExtPltt = 0;
-    desc->mBankForTex = 0;
-    desc->mBankForTexPltt = 0;
+    desc->mBankForTex = VRAM_BANK_NONE;
+    desc->mBankForTexPltt = VRAM_BANK_NONE;
     desc->mBankForClearImage = 0;
-    desc->mBankForSubBG = 0;
-    desc->mBankForSubOBJ = 0;
+    desc->mBankForSubBG = VRAM_BANK_NONE;
+    desc->mBankForSubOBJ = VRAM_BANK_NONE;
     desc->mBankForSubBGExtPltt = 0;
     desc->mBankForSubOBJExtPltt = 0;
     desc->mBankForARM7 = 0;
@@ -857,11 +857,11 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
     ClearBgPalettes();
     DisableDebugText();
     bankForBG = gDisplaySettings->mDesc.mBankForBG;
-    if (bankForBG != 0) {
+    if (bankForBG != VRAM_BANK_NONE) {
         GX_SetBankForBG(bankForBG);
     }
     bankForOBJ = gDisplaySettings->mDesc.mBankForOBJ;
-    if (bankForOBJ != 0) {
+    if (bankForOBJ != VRAM_BANK_NONE) {
         GX_SetBankForOBJ(bankForOBJ);
     }
     bankForBGExtPltt = gDisplaySettings->mDesc.mBankForBGExtPltt;
@@ -873,11 +873,11 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         GX_SetBankForOBJExtPltt(bankForOBJExtPltt);
     }
     bankForTex = gDisplaySettings->mDesc.mBankForTex;
-    if (bankForTex != 0) {
+    if (bankForTex != VRAM_BANK_NONE) {
         GX_SetBankForTex(bankForTex);
     }
     bankForTexPltt = gDisplaySettings->mDesc.mBankForTexPltt;
-    if (bankForTexPltt != 0) {
+    if (bankForTexPltt != VRAM_BANK_NONE) {
         GX_SetBankForTexPltt(bankForTexPltt);
     }
     bankForClearImage = gDisplaySettings->mDesc.mBankForClearImage;
@@ -885,11 +885,11 @@ s32 InitDisplayFromSettings(struct DisplaySettings *settings) {
         GX_SetBankForClearImage(bankForClearImage);
     }
     bankForSubBG = gDisplaySettings->mDesc.mBankForSubBG;
-    if (bankForSubBG != 0) {
+    if (bankForSubBG != VRAM_BANK_NONE) {
         GX_SetBankForSubBG(bankForSubBG);
     }
     bankForSubOBJ = gDisplaySettings->mDesc.mBankForSubOBJ;
-    if (bankForSubOBJ != 0) {
+    if (bankForSubOBJ != VRAM_BANK_NONE) {
         GX_SetBankForSubOBJ(bankForSubOBJ);
     }
     bankForSubBGExtPltt = gDisplaySettings->mDesc.mBankForSubBGExtPltt;

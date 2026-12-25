@@ -14,6 +14,17 @@
 #include "main/code_020ee564.h"
 #include "main/code_020dc7dc.h"
 
+#define NPC_TOPIC_TRAIT 0
+#define NPC_TOPIC_KIND 1
+#define NPC_TOPIC_POINTS 2
+#define NPC_TOPIC_TRAINER 3
+#define NPC_TOPIC_CLEANLINESS 4
+#define NPC_TOPIC_SIZE 6
+
+#define NPC_MESSAGE_DONE_HUNGRY 1
+#define NPC_MESSAGE_DONE_THIRSTY 2
+#define NPC_MESSAGE_DONE_DIRTY 4
+
 struct SceneHandlers gMessageTestSceneDesc = {0,
                                               '@@@@',
                                               'Test',
@@ -188,40 +199,40 @@ void PickNpcMessage(struct NpcMessageId *outMessage, s32 npcIndex, struct DogObj
     message = &draft;
     if (HasUntouchedRoadEffect()) {
         ClearUntouchedRoadEffects();
-    } else if ((gNpcMessageDoneFlags & 1) == 0 && GetDogStat(dog, DOG_STAT_HUNGER) == 0x2710) {
+    } else if ((gNpcMessageDoneFlags & NPC_MESSAGE_DONE_HUNGRY) == 0 && GetDogStat(dog, DOG_STAT_HUNGER) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 1;
-        gNpcMessageDoneFlags |= 1;
-    } else if ((gNpcMessageDoneFlags & 2) == 0 && GetDogStat(dog, DOG_STAT_THIRST) == 0x2710) {
+        gNpcMessageDoneFlags |= NPC_MESSAGE_DONE_HUNGRY;
+    } else if ((gNpcMessageDoneFlags & NPC_MESSAGE_DONE_THIRSTY) == 0 && GetDogStat(dog, DOG_STAT_THIRST) == 0x2710) {
         message->mMessageId.mMessageId = baseId + 2;
-        gNpcMessageDoneFlags |= 2;
-    } else if ((gNpcMessageDoneFlags & 4) == 0 && GetDogStat(dog, DOG_STAT_CLEANLINESS) == 0) {
+        gNpcMessageDoneFlags |= NPC_MESSAGE_DONE_THIRSTY;
+    } else if ((gNpcMessageDoneFlags & NPC_MESSAGE_DONE_DIRTY) == 0 && GetDogStat(dog, DOG_STAT_CLEANLINESS) == 0) {
         message->mMessageId.mMessageId = baseId + 3;
-        gNpcMessageDoneFlags |= 4;
+        gNpcMessageDoneFlags |= NPC_MESSAGE_DONE_DIRTY;
     } else {
         if (NextNpcMessageRandom(0x64) < 0x32) {
             message->mMessageId.mMessageId = baseId + 4;
             switch (npcIndex) {
-                case 0:
+                case NPC_TOPIC_TRAIT:
                     dogValue = GetDogTrait(draft.mDog, 3);
                     valueVariant = dogValue < 2 ? 0 : dogValue < 4 ? 1 : 2;
                     draft.mMessageId.mVariant = valueVariant;
                     break;
-                case 1:
+                case NPC_TOPIC_KIND:
                     SetNpcMessageKindVariant(&draft);
                     break;
-                case 2:
+                case NPC_TOPIC_POINTS:
                     SetNpcMessagePointsVariant(&draft);
                     break;
-                case 3:
+                case NPC_TOPIC_TRAINER:
                     SetNpcMessageTrainerVariant(&draft);
                     break;
-                case 4:
+                case NPC_TOPIC_CLEANLINESS:
                     SetNpcMessageStat7Variant(&draft);
                     break;
                 case 5:
                     PickNpcMessageRecord(&draft);
                     break;
-                case 6:
+                case NPC_TOPIC_SIZE:
                     dogScale = GetDogScale(draft.mDog);
                     scaleVariant = dogScale < 0xccc ? 2 : dogScale < 0x1199;
                     draft.mMessageId.mVariant = scaleVariant;

@@ -1,5 +1,6 @@
 #include "code_020875f8.h"
 #include "code_02087cd8.h"
+#include "code_02087f84.h"
 
 s32 ReadMemCallback(FSArchive *archive, void *dst, u32 pos, u32 size);
 s32 WriteMemCallback(FSArchive *archive, const void *src, u32 pos, u32 size);
@@ -19,6 +20,6 @@ BOOL LoadArchive(FSArchive *arc, u8 *base, u32 fat, u32 fatSize, u32 fnt, u32 fn
     arc->mWrite = i;
     arc->mTable = arc->mRead;
     arc->mLoadMem = 0;
-    arc->mFlag |= 2;
+    arc->mFlag |= ARCHIVE_FLAG_LOADED;
     return TRUE;
 }

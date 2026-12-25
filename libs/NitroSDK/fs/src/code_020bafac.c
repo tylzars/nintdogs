@@ -71,8 +71,7 @@ static inline s32 GetDefaultCameraState_inline(void) {
     s32 category;
 
     category = GetItemCategory(gFieldControl->mItemId);
-    return ((category == 0 || category == 1) && IsAnyItemInUse()) ? DOG_CAMERA_STATE_DOGS_AND_ITEM
-                                                                  : DOG_CAMERA_STATE_ALL_DOGS;
+    return ((category == 0 || category == 1) && IsAnyItemInUse()) ? DOG_CAMERA_STATE_DOGS_AND_ITEM : DOG_CAMERA_STATE_ALL_DOGS;
 }
 
 static inline void SetDogCameraIdle_inline(struct DogCamera *camera) {
@@ -115,8 +114,7 @@ void UpdateDogCameraActive(struct DogCamera *camera) {
                 break;
         }
     }
-    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) != 0 || gFieldControl->mHeardIndex != FIELD_HEARD_NONE ||
-        camera->mDogIndex != -1) {
+    if ((u16) (gKeyState.mPressed & KEY_MASK_ALL) != 0 || gFieldControl->mHeardIndex != FIELD_HEARD_NONE || camera->mDogIndex != -1) {
         idle->mIdleTimer = DOG_CAMERA_IDLE_FRAME_COUNT;
     }
     idle->mIdleTimer--;

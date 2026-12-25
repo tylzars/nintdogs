@@ -165,8 +165,8 @@ s32 RunScanStopScreen(void) {
     setup.mDispMode = 1;
     setup.mMainBgMode = 0;
     setup.mBg0As = 0;
-    setup.mBankForBG = 0xf;
-    setup.mBankForOBJ = 0x70;
+    setup.mBankForBG = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
+    setup.mBankForOBJ = VRAM_BANK_E | VRAM_BANK_F | VRAM_BANK_G;
     object = CreateDisplaySettings(heap, &setup);
     SetBg0Record(&object->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     InitDisplayFromSettings(object);
@@ -294,11 +294,11 @@ void UpdateFieldMode11Work(struct FieldModeWork *work) {
             return;
         case FIELD_WORK_STATE_START:
             if (AreBrightnessFadesClear()) {
-                work->mState = 0x1100;
+                work->mState = EVENT_DOG_WORK_RUNNING;
                 work->mStateFrames = 0;
             }
             return;
-        case 0x1100:
+        case EVENT_DOG_WORK_RUNNING:
             if (gFieldControl->mExitCode == FIELD_EXIT_DONE) {
                 work->mState = FIELD_WORK_STATE_DONE;
                 work->mDone = TRUE;

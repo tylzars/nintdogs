@@ -67,8 +67,7 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                         case 0:
                             return TryStartDogPairBeside_inline(dog);
                         case 1:
-                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_CHASE_RUN,
-                                                                     DOG_EVENT_FLEE);
+                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_CHASE_RUN, DOG_EVENT_FLEE);
                     }
                     break;
                 case -1:
@@ -79,8 +78,7 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                             RequestDogEvent(otherDog, 0xf);
                             return TRUE;
                         case 1:
-                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_FLEE_RUN,
-                                                                     DOG_EVENT_CHASE);
+                            return TryStartDogPairActionState_inline(dog, otherDog, 0x80, DOG_STATE_FLEE_RUN, DOG_EVENT_CHASE);
                     }
             }
             break;
@@ -88,8 +86,7 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
             reaction654 = PickDogPairReaction(dog, otherDog);
             switch (reaction654) {
                 case 1:
-                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE,
-                                                             DOG_EVENT_FLEE_OWN_GAIT);
+                    return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_CHASE_RUN_FOR_SIZE, DOG_EVENT_FLEE_OWN_GAIT);
                 case -1:
                 case 0:
                     switch (PickRandomBelow_inline(2)) {
@@ -98,8 +95,7 @@ BOOL PickDogCallDogNext(struct DogObject *dog, struct DogObject *otherDog) {
                             RequestDogEvent(otherDog, 0x11);
                             return TRUE;
                         case 1:
-                            return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_FLEE_RUN_FOR_SIZE,
-                                                                     DOG_EVENT_CHASE_OWN_GAIT);
+                            return TryStartDogPairActionState_inline(dog, otherDog, 0x100, DOG_STATE_FLEE_RUN_FOR_SIZE, DOG_EVENT_CHASE_OWN_GAIT);
                     }
             }
             break;

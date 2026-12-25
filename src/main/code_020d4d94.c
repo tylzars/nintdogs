@@ -25,6 +25,13 @@
 #include "registers.h"
 #include "main/code_020d44f4.h"
 
+#define BLOCK_EXCHANGE_STEP_NONE 0
+#define BLOCK_EXCHANGE_STEP_WAIT_HARDWARE 1
+#define BLOCK_EXCHANGE_STEP_START 2
+#define BLOCK_EXCHANGE_STEP_WAIT_LINK 3
+#define BLOCK_EXCHANGE_STEP_WAIT_TRANSFER 4
+#define BLOCK_EXCHANGE_STEP_DONE 5
+
 struct BlockExchange *gBlockExchange;
 
 s32 gBacklightAtStart = 1;
@@ -58,7 +65,7 @@ void CreateBlockExchange(NNSFndHeapHandle heap, void *receiveBuffer, s32 size) {
     exchange->mState = BLOCK_EXCHANGE_STATE_IDLE;
     exchange->mStarted = FALSE;
     exchange->mCompleted = FALSE;
-    exchange->mStep = 0;
+    exchange->mStep = BLOCK_EXCHANGE_STEP_NONE;
     exchange->mCancelRequested = FALSE;
     exchange->mData = NULL;
     exchange->mSize = 0;
@@ -83,19 +90,19 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
     OS_RestoreInterrupts(interrupts);
     step = exchange->mStep;
     switch (step) {
-        case 1:
+        case BLOCK_EXCHANGE_STEP_WAIT_HARDWARE:
             if (IsBlockP2pHardwareOn()) {
                 func_020c1b28(NULL);
                 SetBlockP2pSendData(exchange->mData, exchange->mSize);
-                exchange->mStep = 2;
+                exchange->mStep = BLOCK_EXCHANGE_STEP_START;
             }
             break;
-        case 2:
+        case BLOCK_EXCHANGE_STEP_START:
             if (StartBlockP2p()) {
-                exchange->mStep = 3;
+                exchange->mStep = BLOCK_EXCHANGE_STEP_WAIT_LINK;
             }
             break;
-        case 3:
+        case BLOCK_EXCHANGE_STEP_WAIT_LINK:
             isReady = FALSE;
             if (IsBlockP2pParent()) {
                 if (IsBlockP2pSendDone()) {
@@ -105,26 +112,26 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
                 isReady = TRUE;
             }
             if (isReady && StartBlockP2pTransfer()) {
-                exchange->mStep = 4;
+                exchange->mStep = BLOCK_EXCHANGE_STEP_WAIT_TRANSFER;
             }
             break;
-        case 4:
+        case BLOCK_EXCHANGE_STEP_WAIT_TRANSFER:
             if (IsWirelessListedParent()) {
                 if (isOneReady) {
-                    exchange->mStep = 5;
+                    exchange->mStep = BLOCK_EXCHANGE_STEP_DONE;
                 }
             } else if (isBothReady) {
-                exchange->mStep = 5;
+                exchange->mStep = BLOCK_EXCHANGE_STEP_DONE;
             }
             break;
-        case 5:
+        case BLOCK_EXCHANGE_STEP_DONE:
             exchange->mState = BLOCK_EXCHANGE_STATE_TRANSFERRED;
             exchange->mCompleted = TRUE;
             StopBlockP2p();
             break;
     }
     endStep = exchange->mStep;
-    if (endStep == 5) {
+    if (endStep == BLOCK_EXCHANGE_STEP_DONE) {
         return endStep;
     }
     isCancelled = exchange->mCancelRequested;
@@ -136,7 +143,7 @@ s32 UpdateBlockExchangeTransfer(struct BlockExchange *exchange) {
         return isCancelled;
     }
     StopBlockP2p();
-    exchange->mStep = 2;
+    exchange->mStep = BLOCK_EXCHANGE_STEP_START;
     return 2;
 }
 
@@ -144,7 +151,7 @@ void RequestBlockExchangeCancel(void) {
     struct BlockExchange *exchange;
 
     exchange = gBlockExchange;
-    if (exchange->mStep != 5) {
+    if (exchange->mStep != BLOCK_EXCHANGE_STEP_DONE) {
         exchange->mCancelRequested = TRUE;
     }
 }
@@ -187,7 +194,7 @@ void ReleaseBlockExchange(void) {
 void StartBlockExchange(void *data, s32 size) {
     StartWirelessLink();
     gBlockExchange->mState = BLOCK_EXCHANGE_STATE_TRANSFER;
-    gBlockExchange->mStep = 1;
+    gBlockExchange->mStep = BLOCK_EXCHANGE_STEP_WAIT_HARDWARE;
     gBlockExchange->mData = data;
     gBlockExchange->mSize = size;
     gBlockExchange->mStarted = TRUE;

@@ -62,9 +62,9 @@ void UpdateModelLoader(struct ModelLoader *loader) {
 
     allRead = TRUE;
     switch (loader->mState) {
-        case 0:
+        case MODEL_LOADER_STATE_IDLE:
             break;
-        case 1:
+        case MODEL_LOADER_STATE_READ:
             for (index = 0; index < loader->mArchiveCount; index++) {
                 archive = &loader->mArchives[index];
                 if (IsFileOpen(&archive->mFile) && !IsFileBusy_inline(&archive->mFile)) {
@@ -92,7 +92,7 @@ void UpdateModelLoader(struct ModelLoader *loader) {
                     modelSlot->mModelRes = NULL;
                 }
             }
-            loader->mState = 2;
+            loader->mState = MODEL_LOADER_STATE_CREATE;
             if (anyModel) {
                 for (index = 0; index < loader->mModelCount; index++) {
                     modelRes = loader->mModels[index].mModelRes;
@@ -123,8 +123,8 @@ void UpdateModelLoader(struct ModelLoader *loader) {
             loader->mTexUsedSize = 0;
             loader->mPlttUsedSize = 0;
             break;
-        case 2:
-            loader->mState = 3;
+        case MODEL_LOADER_STATE_CREATE:
+            loader->mState = MODEL_LOADER_STATE_READY;
             for (i = 0; i < loader->mObjectCount; i++) {
                 object = &loader->mObjects[i];
                 object->mObject = CreateModelObject(loader->mHeap, object->mObjectSize,
@@ -138,10 +138,10 @@ void UpdateModelLoader(struct ModelLoader *loader) {
                 loader->mModelCallback(loader, 1, -1);
             }
             break;
-        case 3:
+        case MODEL_LOADER_STATE_READY:
             break;
-        case 4:
-            loader->mState = 0;
+        case MODEL_LOADER_STATE_RELEASE:
+            loader->mState = MODEL_LOADER_STATE_IDLE;
             for (index = 0; index < loader->mObjectCount; index++) {
                 object = &loader->mObjects[index];
                 if (loader->mModelCallback != NULL) {
@@ -251,16 +251,16 @@ BOOL AddItemModelRequest(struct ModelLoader *loader, u16 itemId, s32 objectCount
 
 void StartModelLoad(struct ModelLoader *loader) {
     loader->mFlags &= ~2;
-    loader->mState = 1;
+    loader->mState = MODEL_LOADER_STATE_READ;
 }
 
 BOOL RequestModelRelease(struct ModelLoader *loader) {
     BOOL requested;
 
     requested = FALSE;
-    if (loader->mState == 3) {
+    if (loader->mState == MODEL_LOADER_STATE_READY) {
         requested = TRUE;
-        loader->mState = 4;
+        loader->mState = MODEL_LOADER_STATE_RELEASE;
     }
     return requested;
 }

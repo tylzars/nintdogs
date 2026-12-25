@@ -41,13 +41,13 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
             gP2pWork->mMinBusyRatio = 0x65;
             measureResult = MeasureNextP2pChannel(1);
             if (measureResult == 0x16) {
-                SetP2pError(measureResult, 0x1e);
+                SetP2pError(measureResult, WIRELESS_API_MEASURE_CHANNEL);
                 return;
             }
             if (measureResult == 2) {
                 return;
             }
-            SetP2pError(measureResult, 0x1e);
+            SetP2pError(measureResult, WIRELESS_API_MEASURE_CHANNEL);
             return;
         case P2P_STATE_CHILD:
             gP2pWork->mChannel = GetWirelessNextChannel(work->mChannel);
@@ -59,7 +59,7 @@ void ReceiveP2pResetReply(WirelessMessage *reply) {
             if (StartWirelessScan(ReceiveP2pScanReply, &result)) {
                 return;
             }
-            SetP2pError(result, 0xa);
+            SetP2pError(result, WIRELESS_API_START_SCAN);
             return;
     }
 }
@@ -109,7 +109,7 @@ void ReceiveP2pMeasureReply(WirelessMessage *reply) {
     }
     failWork->mHasError = TRUE;
     gP2pWork->mErrorCode = result;
-    gP2pWork->mErrorApi = 0x1e;
+    gP2pWork->mErrorApi = WIRELESS_API_MEASURE_CHANNEL;
 }
 
 void ReceiveP2pParentParamReply(WirelessMessage *reply) {
@@ -165,7 +165,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
                 }
                 gP2pWork->mHasError = TRUE;
                 gP2pWork->mErrorCode = disconnectResult;
-                gP2pWork->mErrorApi = 0xd;
+                gP2pWork->mErrorApi = WIRELESS_API_DISCONNECT;
                 return;
             }
             if (gP2pWork->mEventCallback != NULL) {
@@ -185,7 +185,7 @@ void ReceiveP2pStartParentReply(WirelessMessage *event) {
             }
             gP2pWork->mHasError = TRUE;
             gP2pWork->mErrorCode = 0x14;
-            gP2pWork->mErrorApi = 8;
+            gP2pWork->mErrorApi = WIRELESS_API_START_PARENT;
             break;
     }
 }
@@ -215,7 +215,7 @@ static inline void ScanNextP2pChannel(u16 *result) {
         scanParam->mMaxChannelTime = PickWirelessShortScanPeriod();
     }
     if (!StartWirelessScan(ReceiveP2pScanReply, result)) {
-        SetP2pError(*result, 0xa);
+        SetP2pError(*result, WIRELESS_API_START_SCAN);
     }
 }
 

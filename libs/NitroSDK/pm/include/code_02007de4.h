@@ -3,6 +3,9 @@
 #include "matrix_4x3_basic_2.h"
 #include "main/code_020ca3a8.h"
 
+#define EFFECT_EAT_BISCUIT 0x6a
+#define EFFECT_EAT_JERKY 0x6b
+
 #define DOG_EMITTER_ANCHOR_WORLD 0
 #define DOG_EMITTER_ANCHOR_MOUTH 3
 #define DOG_EMITTER_ANCHOR_CYLINDER 5

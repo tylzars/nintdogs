@@ -25,6 +25,10 @@
 #define WIRELESS_API_START_MP 14
 #define WIRELESS_API_SET_MP_DATA 15
 
+#define WIRELESS_API_COUNT 0x29
+#define WIRELESS_API_EXTRA_END 0x84
+#define WIRELESS_API_UNKNOWN 0xff
+
 struct WirelessSsid {
     /* 0 */ u8 mTagFirst;
     /* 1 */ u8 mTagSecond;

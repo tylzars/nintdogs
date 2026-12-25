@@ -237,9 +237,9 @@ void InitTestRoom(void) {
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;
-    displayParams.mBankForBG = 8;
-    displayParams.mBankForTex = 7;
-    displayParams.mBankForTexPltt = 0x10;
+    displayParams.mBankForBG = VRAM_BANK_D;
+    displayParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C;
+    displayParams.mBankForTexPltt = VRAM_BANK_E;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     work = HeapAlloc(heap, 8);
@@ -2272,7 +2272,7 @@ struct TestItem *CreateTestItem(s32 *heap, s32 index) {
         kindRes[9] = cubeRes;
         kindRes[10] = cubeRes;
         kindRes[11] = ballRes;
-        InitObjectNode(&item->mNode, 0xff);
+        InitObjectNode(&item->mNode, NODE_KIND_OTHER);
         for (i = 0; i < 0xc; i++) {
             item->mModels[i] = NULL;
             item->mModels[i] = CreateModelObject(heap, 0x88, kindRes[i]);
@@ -2462,7 +2462,7 @@ struct TestRoomControl *CreateTestRoomControl(NNSFndHeapHandle heap, s16 index) 
 
     control = HeapAlloc(heap, 0xc4);
     if (control != NULL) {
-        InitObjectNode(&control->mNode, 0xff);
+        InitObjectNode(&control->mNode, NODE_KIND_OTHER);
         control->mIndex = index;
         control->mUnk_1e = 0;
         control->mSelectedDogIndex = -1;

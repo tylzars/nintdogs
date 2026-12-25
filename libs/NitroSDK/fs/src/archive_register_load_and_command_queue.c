@@ -1,6 +1,7 @@
 #include "archive_register_load_and_command_queue.h"
 #include "code_02065194.h"
 #include "code_02087a3c.h"
+#include "code_02087f84.h"
 
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 a);
@@ -14,9 +15,9 @@ BOOL ResumeArchive(FSArchive *arc) {
 
     nextFile = NULL;
     enabled = OS_DisableInterrupts();
-    wasRunning = ((arc->mFlag & 8) ? 1 : 0) == 0;
+    wasRunning = ((arc->mFlag & FS_ARCHIVE_STOPPED) ? 1 : 0) == 0;
     if (!wasRunning) {
-        arc->mFlag &= ~8;
+        arc->mFlag &= ~FS_ARCHIVE_STOPPED;
         nextFile = NextCommand(arc);
     }
     OS_RestoreInterrupts(enabled);

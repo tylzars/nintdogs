@@ -238,7 +238,7 @@ void BurstBubble(struct ItemObject *item) {
     if (burstSystem) {
         particles = burstSystem->mManager;
     }
-    CreateEmitterAtOrigin(particles, 0x14, PlaceBubbleBurstEmitter);
+    CreateEmitterAtOrigin(particles, EFFECT_BUBBLE_BURST, PlaceBubbleBurstEmitter);
     work->mPresent = FALSE;
     ComputeViewPos(GetFieldCamera(), &item->mMotion.mPos, &viewPos);
     PlayItemSoundAt(&item->mSound, 7, &viewPos);

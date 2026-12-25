@@ -25,6 +25,10 @@
 #include "main/code_020f0254.h"
 #include "code_02085c58.h"
 
+#define CIRCLE_WIPE_KIND_NONE 0
+#define CIRCLE_WIPE_KIND_GROWING 1
+#define CIRCLE_WIPE_KIND_SHRINKING 2
+
 u16 gDogSelectDog2Cells[4] = {2, 5, 9, 0xffff};
 u16 gDogSelectDog0Cells[4] = {0, 3, 7, 0xffff};
 u16 gDogSelectDog1Cells[4] = {1, 4, 8, 0xffff};
@@ -207,7 +211,7 @@ void RequestCircleShrinkWipe(s32 frameCount, s32 x, s32 y) {
 }
 
 BOOL IsCircleWipeDone(void) {
-    if (gConsole->mTextBoxPool.mCircleWipe.mRequest == 0 && gSubCircleWipe.mState == 2) {
+    if (gConsole->mTextBoxPool.mCircleWipe.mRequest == 0 && gSubCircleWipe.mState == CIRCLE_WIPE_STATE_DONE) {
         return TRUE;
     }
     return FALSE;
@@ -239,23 +243,23 @@ void ProcessCircleWipeRequest(struct CircleWipe *wipe) {
         case CIRCLE_WIPE_GROW:
             SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
             StartGrowingSubCircleWipe(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
-            wipe->mKind = 1;
+            wipe->mKind = CIRCLE_WIPE_KIND_GROWING;
             break;
         case CIRCLE_WIPE_SHRINK:
             SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, TRUE);
             StartShrinkingSubCircleWipe(wipe->mFrameCount, wipe->mCenterX, wipe->mCenterY);
-            wipe->mKind = 2;
+            wipe->mKind = CIRCLE_WIPE_KIND_SHRINKING;
             break;
         case CIRCLE_WIPE_END:
             SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, FALSE);
             reg_GXS_DB_DISPCNT &= ~0xe000;
-            wipe->mKind = 0;
+            wipe->mKind = CIRCLE_WIPE_KIND_NONE;
             break;
         case 0:
         default:
             mode = console->mMode;
-            if (mode != CONSOLE_MODE_OPENING && (sceneId = console->mScene) != 0xa && sceneId != SCENE_HOME &&
-                sceneId != SCENE_WALK_IDLE && mode != CONSOLE_MODE_WALK_MEET && wipe->mKind == 0) {
+            if (mode != CONSOLE_MODE_OPENING && (sceneId = console->mScene) != 0xa && sceneId != SCENE_HOME && sceneId != SCENE_WALK_IDLE && mode != CONSOLE_MODE_WALK_MEET &&
+                wipe->mKind == CIRCLE_WIPE_KIND_NONE) {
                 SetConsolePlanesVisible(CONSOLE_LAYER_SUB, CONSOLE_PLANE_BG3, FALSE);
             }
             break;
@@ -366,8 +370,7 @@ void InitDogSelectScene(struct DogSelectScene *scene) {
     SetLayerPalette(2, paletteFile);
     gConsole->mTextBoxPool.mSubBgSetupKind = 3;
     gConsole->mTextBoxPool.mWipeOnLeave = FALSE;
-    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "",
-                     "/ht_dogSelect_bg_00.NSCR");
+    LoadConsoleSubBg(CONSOLE_ARCHIVE_DOG_SELECT, "/ht_dogSelect_bg_00.NCLR", "/ht_dogSelect_bg_00.NCGR", "", "/ht_dogSelect_bg_00.NSCR");
     for (i = 0, button = scene->mDogButtons; i < 3; i++, button++) {
         InitButton(button, CELL_LAYER_SUB, (u16) i, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
     }
@@ -717,8 +720,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 SetDogWornItemId(dog, item->mId);
                 PlayJingleByIndex(item->mId);
                 SetCellVisible(CELL_LAYER_SUB, (u16) (row + gWornMarkCells[list->mButtonDog]), TRUE);
-                SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[list->mButtonDog],
-                             GetCellImage(CELL_LAYER_SUB, 0x29));
+                SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[list->mButtonDog], GetCellImage(CELL_LAYER_SUB, 0x29));
                 list->mWornItemIds[dogIndex] = item->mId;
                 PrintAccessoryRow(list, &cells, item);
                 newWornCount = wornCount + 1;
@@ -726,8 +728,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 if (limit <= newWornCount) {
                     for (column = 0; column < list->mDogCount; column++) {
                         if (item->mId != list->mWornItemIds[GetNthOwnDogIndex(column)]) {
-                            SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[column],
-                                         GetCellImage(CELL_LAYER_SUB, 0x2a));
+                            SetCellImage(CELL_LAYER_SUB, row + gWearButtonCells[column], GetCellImage(CELL_LAYER_SUB, 0x2a));
                         }
                     }
                 }

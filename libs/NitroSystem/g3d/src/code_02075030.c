@@ -98,10 +98,10 @@ void G3dDrawInternal_(NNSG3dRS *renderState, NNSG3dRenderObj *renderObj) {
         renderState->mCbVecTiming[renderObj->mCbCmd] = renderObj->mCbTiming;
     }
     if ((renderObj->mFlag & 1) != 0) {
-        renderState->mFlag |= 0x80;
+        renderState->mFlag |= RENDER_STATE_RECORD;
     }
     if ((renderObj->mFlag & 2) != 0) {
-        renderState->mFlag |= 0x100;
+        renderState->mFlag |= RENDER_STATE_NO_GE_COMMANDS;
     }
     if ((renderObj->mFlag & 4) != 0) {
         renderState->mFlag |= 0x200;
@@ -196,10 +196,8 @@ void NNSi_G3dFuncSbc_NODE(NNSG3dRS *renderState, u32 option) {
         renderState->mVisAnmResult = &renderState->mTmpVisAnmResult;
         callbackTiming = renderState->mCbVecFunc[2] != 0 ? renderState->mCbVecTiming[2] : 0;
         if (RunSbcCallbackAtTiming(renderState, 2, &callbackTiming, 1) == 0) {
-            if (renderState->mRenderObj->mAnmVis == 0 ||
-                (renderState->mRenderObj->mHintVisAnmExist[nodeIndex >> 5] & (1 << (nodeIndex & 0x1f))) == 0 ||
-                renderState->mRenderObj->mFuncBlendVis(renderState->mVisAnmResult, renderState->mRenderObj->mAnmVis,
-                                                       nodeIndex) == 0) {
+            if (renderState->mRenderObj->mAnmVis == 0 || (renderState->mRenderObj->mHintVisAnmExist[nodeIndex >> 5] & (1 << (nodeIndex & 0x1f))) == 0 ||
+                renderState->mRenderObj->mFuncBlendVis(renderState->mVisAnmResult, renderState->mRenderObj->mAnmVis, nodeIndex) == 0) {
                 renderState->mVisAnmResult->mIsVisible = renderState->mC[2] & 1;
             }
         }
@@ -223,7 +221,7 @@ void NNSi_G3dFuncSbc_MTX(NNSG3dRS *renderState, u32 option) {
         callbackTiming = renderState->mCbVecFunc[3] != 0 ? renderState->mCbVecTiming[3] : 0;
         if (RunSbcCallbackAtTiming(renderState, 3, &callbackTiming, 1) == 0) {
             restoreIndex = renderState->mC[1];
-            if ((renderState->mFlag & 0x100) == 0) {
+            if ((renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS) == 0) {
                 NNS_G3dGeBufferOP_N(0x14, &restoreIndex, 1);
             }
         }
@@ -246,12 +244,12 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, cons
     renderState->mMatAnmResult = &renderState->mTmpMatAnmResult;
     callbackTiming = renderState->mCbVecFunc[4] != 0 ? renderState->mCbVecTiming[4] : 0;
     if (RunSbcCallbackAtTiming(renderState, 4, &callbackTiming, 1) == 0) {
-        if (renderState->mRenderObj->mRecMatAnm != 0 && (renderState->mFlag & 0x80) == 0) {
+        if (renderState->mRenderObj->mRecMatAnm != 0 && (renderState->mFlag & RENDER_STATE_RECORD) == 0) {
             matResult = renderState->mRenderObj->mRecMatAnm + materialIndex;
         } else if ((option == 0x20 || option == 0x40) &&
                    (renderState->mIsMatCached[materialIndex >> 5] & (1 << (materialIndex & 0x1f))) != 0) {
             matResult = renderState->mRenderObj->mRecMatAnm != 0 ? renderState->mRenderObj->mRecMatAnm + materialIndex
-                                                                 : &gMatCache[materialIndex];
+                                                          : &gMatCache[materialIndex];
         } else {
             if (renderState->mRenderObj->mRecMatAnm != 0) {
                 renderState->mIsMatCached[materialIndex >> 5] |= 1 << (materialIndex & 0x1f);
@@ -264,9 +262,8 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, cons
             }
             matResult->mFlag = 0;
             dictHeader = OFFSET_PTR(NNSG3dResDictEntryHeader, &renderState->mResMat->mDict,
-                                    renderState->mResMat->mDict.mOfsEntry);
-            if ((OFFSET_PTR(NNSG3dResMatData, renderState->mResMat, *DICT_ENTRY(u32, dictHeader, materialIndex))
-                     ->mFlag &
+                            renderState->mResMat->mDict.mOfsEntry);
+            if ((OFFSET_PTR(NNSG3dResMatData, renderState->mResMat, *DICT_ENTRY(u32, dictHeader, materialIndex))->mFlag &
                  MATERIAL_DROP_ALPHA) != 0) {
                 matResult->mFlag |= 0x20;
             }
@@ -322,7 +319,7 @@ void NNSi_G3dFuncSbc_MAT_InternalDefault(NNSG3dRS *renderState, u32 option, cons
                 matResult->mPrmPolygonAttr &= ~MATERIAL_POLY_ALPHA_MASK;
             }
             renderState->mFlag &= ~2;
-            if ((renderState->mFlag & 0x100) == 0) {
+            if ((renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS) == 0) {
                 commandWords[0] = 0x293130;
                 commandWords[1] = matResult->mPrmMatColor0;
                 commandWords[2] = matResult->mPrmMatColor1;
@@ -352,8 +349,7 @@ void NNSi_G3dFuncSbc_MAT(NNSG3dRS *renderState, u32 option) {
     stateFlags = renderState->mFlag;
     if (!(stateFlags & RENDER_STATE_SKIP_DRAW)) {
         materialIndex = renderState->mC[1];
-        if ((stateFlags & RENDER_STATE_NODE_VISIBLE) || !(stateFlags & RENDER_STATE_MATERIAL_SET) ||
-            materialIndex != renderState->mCurrentMat) {
+        if ((stateFlags & RENDER_STATE_NODE_VISIBLE) || !(stateFlags & RENDER_STATE_MATERIAL_SET) || materialIndex != renderState->mCurrentMat) {
             resMat = renderState->mResMat;
             dictHeader = OFFSET_PTR(NNSG3dResDictEntryHeader, &resMat->mDict, resMat->mDict.mOfsEntry);
             matData = OFFSET_PTR(NNSG3dResMatData, resMat, *DICT_ENTRY(u32, dictHeader, materialIndex));
@@ -398,8 +394,7 @@ void NNSi_G3dFuncSbc_SHP(NNSG3dRS *renderState, u32 option) {
     NNSG3dResShpData *shpData;
 
     stateFlags = renderState->mFlag;
-    if (!(stateFlags & RENDER_STATE_SKIP_DRAW) && (stateFlags & RENDER_STATE_NODE_VISIBLE) &&
-        !(stateFlags & RENDER_STATE_NO_ALPHA)) {
+    if (!(stateFlags & RENDER_STATE_SKIP_DRAW) && (stateFlags & RENDER_STATE_NODE_VISIBLE) && !(stateFlags & RENDER_STATE_NO_ALPHA)) {
         resShp = renderState->mResShp;
         shapeIndex = renderState->mC[1];
         dictHeader = OFFSET_PTR(NNSG3dResDictEntryHeader, &resShp->mDict, resShp->mDict.mOfsEntry);
@@ -504,8 +499,7 @@ void NNSi_G3dFuncSbc_NODEDESC(NNSG3dRS *renderState, u32 option) {
                     secondValue = transRotData[1];
                     MI_Zero36B(jntAnmResult->mRot.mElements);
                     transRotData += 2;
-                    jntAnmResult->mRot.mElements[fixedIndex] =
-                        (nodeData->mFlag & NODE_DATA_ROT_FIXED_NEGATIVE) ? -0x1000 : 0x1000;
+                    jntAnmResult->mRot.mElements[fixedIndex] = (nodeData->mFlag & NODE_DATA_ROT_FIXED_NEGATIVE) ? -0x1000 : 0x1000;
                     jntAnmResult->mRot.mElements[pivotUtil_[fixedIndex][0]] = firstValue;
                     jntAnmResult->mRot.mElements[pivotUtil_[fixedIndex][1]] = secondValue;
                     if (nodeData->mFlag & NODE_DATA_ROT_FLIP_SECOND) {
@@ -879,8 +873,7 @@ void NNSi_G3dFuncSbc_CALLDL(NNSG3dRS *renderState, u32 option) {
     RunSbcCallbackTiming1(renderState, 10, &callbackTiming, &skip);
     if (!(renderState->mFlag & RENDER_STATE_NO_GE_COMMANDS) && skip == 0) {
         commandBytes = renderState->mC;
-        NNS_G3dGeSendDL(commandBytes +
-                            (commandBytes[1] | commandBytes[2] << 8 | commandBytes[3] << 16 | commandBytes[4] << 24),
+        NNS_G3dGeSendDL(commandBytes + (commandBytes[1] | commandBytes[2] << 8 | commandBytes[3] << 16 | commandBytes[4] << 24),
                         commandBytes[5] | commandBytes[6] << 8 | commandBytes[7] << 16 | commandBytes[8] << 24);
     }
     if (callbackTiming == 3) {

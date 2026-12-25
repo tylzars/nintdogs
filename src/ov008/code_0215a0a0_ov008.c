@@ -194,10 +194,10 @@ void InitWinkViewer(void) {
     fadeParams.mDispMode = 1;
     fadeParams.mBg0As = 1;
     fadeParams.mMainBgMode = 0;
-    fadeParams.mBankForBG = 0x20;
-    fadeParams.mBankForTex = 0xf;
-    fadeParams.mBankForTexPltt = 0x10;
-    fadeParams.mBankForOBJ = 0x40;
+    fadeParams.mBankForBG = VRAM_BANK_F;
+    fadeParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C | VRAM_BANK_D;
+    fadeParams.mBankForTexPltt = VRAM_BANK_E;
+    fadeParams.mBankForOBJ = VRAM_BANK_G;
     fade = CreateDisplaySettings(heap, &fadeParams);
     SetBg0Record(&fade->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     viewer = HeapAlloc(heap, 0x14);

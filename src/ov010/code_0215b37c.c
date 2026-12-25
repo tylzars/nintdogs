@@ -51,7 +51,7 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
         }
     }
     view->mMicRunning = FALSE;
-    view->mMicMode = 0;
+    view->mMicMode = SLOT_GRAPH_MIC_IDLE;
     view->mPenX[0] = -1;
     view->mPenY = -1;
     view->mPenSize = 0;
@@ -107,14 +107,14 @@ void InitSlotGraphScreen(void) {
     params.mDispMode = 1;
     params.mBg0As = 1;
     params.mMainBgMode = 3;
-    params.mBankForBG = 3;
-    params.mBankForOBJ = 0x40;
+    params.mBankForBG = VRAM_BANK_A | VRAM_BANK_B;
+    params.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &params);
     SetG3xSwapBits(display, 0, 0);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 0, 0, 0);
     SetBg2RecordParams(&display->mMainBgRecords, 0, 0, 0, 0, 5, 1);
     for (i = 0; i < 3; i++) {
-        LoadSaveBlock(heap, 1, (u16) i);
+        LoadSaveBlock(heap, SAVE_BLOCK_DOG, (u16) i);
     }
     for (j = 0; j < 3; j++) {
         LoadSaveBlock(heap, SAVE_BLOCK_SOUND_COL, (u16) j);

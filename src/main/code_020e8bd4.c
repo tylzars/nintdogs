@@ -43,18 +43,18 @@ void UpdateNewItemStep(struct FieldControl *control) {
     object = GetNewItemObject_inline(control->mItemIndex);
     step = control->mNewItemStep;
     switch (step) {
-        case 0:
+        case NEW_ITEM_STEP_WAIT_DOG:
             if (!IsBringingDogWaiting()) {
                 return;
             }
-            control->mNewItemStep = 1;
+            control->mNewItemStep = NEW_ITEM_STEP_OPEN_BOX;
             if (gFieldSetup->mMode != FIELD_MODE_NET_PLAY) {
                 OpenMessageWindow(MESSAGE_FILE_MAIN, 0xce5, 0, GetNewItemMessageInsert, FALSE);
                 return;
             }
             OpenMessageWindow(MESSAGE_FILE_MAIN, 0xcfa, 0, GetNewItemMessageInsert, FALSE);
             return;
-        case 1:
+        case NEW_ITEM_STEP_OPEN_BOX:
             if (!gMessageWindow->mIsClosed) {
                 return;
             }
@@ -78,18 +78,18 @@ void UpdateNewItemStep(struct FieldControl *control) {
                     control->mNewItem.mItemId = itemId;
                     break;
             }
-            control->mNewItemStep = 2;
+            control->mNewItemStep = NEW_ITEM_STEP_SHOW;
             OpenMessageWindow(MESSAGE_FILE_MAIN, 0xce7, 0, GetNewItemMessageInsert, FALSE);
             EmitItemBoxOpenEffects(object);
             ResetFieldItem(control);
             PlayJingleAndLowerMusic(MUSIC_SEQ_NEW_ITEM_JINGLE, 0x7f);
             return;
-        case 2:
+        case NEW_ITEM_STEP_SHOW:
             if (gMessageWindow->mIsClosed) {
-                control->mNewItemStep = 3;
+                control->mNewItemStep = NEW_ITEM_STEP_END;
             }
             return;
-        case 3:
+        case NEW_ITEM_STEP_END:
             if (gFieldSetup->mMode != FIELD_MODE_WALK) {
                 RequestFieldState(control, FIELD_STATE_HOME);
                 ResetHomeButtons();
@@ -244,12 +244,12 @@ void UpdateKennelModeWork(struct FieldModeWork *work) {
             }
             freeSlot = FindFreeDogSlot();
             AddDog(gFieldWork->mDogs[work->mChosenDogIndex], freeSlot);
-            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             slot = freeSlot;
-            WriteSaveEntryFooter(1, slot, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_DOG, slot, 0);
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
-            QueueSaveEntry(1, slot, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_DOG, slot, 0, 1);
             WaitSaveQueue();
             work->mState = FIELD_WORK_STATE_DONE;
             work->mDone = TRUE;

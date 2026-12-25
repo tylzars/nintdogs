@@ -207,8 +207,7 @@ s32 CollectUnwornItemsHeldCount(struct ItemEntry *out, s32 outSize, s32 category
                 }
             }
         }
-        if (item->mCategory == category && (held = item->mCount) > wornCount &&
-            item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
+        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
             *dest = *item;
             dest++;
             count++;
@@ -239,8 +238,7 @@ s32 CollectUnwornItems(struct ItemEntry *out, s32 outSize, s32 category) {
                 }
             }
         }
-        if (item->mCategory == category && (held = item->mCount) > wornCount &&
-            item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
+        if (item->mCategory == category && (held = item->mCount) > wornCount && item->mShopBits != ITEM_SHOP_BIT_NO_TRADE) {
             *dest = *item;
             if (item->mCategory == ITEM_CATEGORY_ACCESSORY) {
                 dest->mCount -= wornCount;
@@ -306,8 +304,7 @@ s32 CollectOwnedItemsOfKind(struct ItemEntry *out, s32 outSize, s32 kind) {
     item = gItemTable;
     RefreshItemCounts();
     while (item->mCategory != ITEM_CATEGORY_NONE) {
-        if (item->mKind == kind && item->mCount != 0 &&
-            ((item->mShopBits & ITEM_SHOP_BIT_INTERIOR) == 0 || interiorId != item->mId)) {
+        if (item->mKind == kind && item->mCount != 0 && ((item->mShopBits & ITEM_SHOP_BIT_INTERIOR) == 0 || interiorId != item->mId)) {
             *dest = *item;
             dest++;
             count++;

@@ -152,8 +152,7 @@ struct FieldWork *CreateFieldWork(void *heap, void *args) {
             for (walkSlot = 0; walkSlot < 3; walkSlot++) {
                 walkDogSlot = &gFieldSetup->mDogSlots[walkSlot];
                 walkFlags = walkDogSlot->mFlags;
-                if ((walkFlags & FIELD_DOG_PRESENT) != 0 && (walkFlags & FIELD_DOG_GUEST) != 0 &&
-                    gWalkData->mNpcRecordIndices[dogNumber] >= 0) {
+                if ((walkFlags & FIELD_DOG_PRESENT) != 0 && (walkFlags & FIELD_DOG_GUEST) != 0 && gWalkData->mNpcRecordIndices[dogNumber] >= 0) {
                     walkDogSlot->mSaveData = work->mDogs[dogNumber];
                     recordValue = gWalkData->mNpcLevels[dogNumber];
                     walkDogSlot->mReactionLevel = recordValue;
@@ -578,16 +577,16 @@ void ReleaseField(void) {
     kind = gFieldSetup->mMode;
     switch (kind) {
         case FIELD_MODE_NET_ITEM:
-            WriteSaveEntryFooter(0, 0, 0);
+            WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
             StartSaveQueue();
-            QueueSaveEntry(0, 0, 0, 1);
+            QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
             WaitSaveQueue();
             break;
         case FIELD_MODE_NET_CONNECT:
             if (gFieldWork->mModeWork->mNextActivity != 0xc) {
-                WriteSaveEntryFooter(0, 0, 0);
+                WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
                 StartSaveQueue();
-                QueueSaveEntry(0, 0, 0, 1);
+                QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
                 WaitSaveQueue();
             }
             break;
@@ -595,11 +594,11 @@ void ReleaseField(void) {
         case FIELD_MODE_AGILITY:
         case FIELD_MODE_DOG_SHOW:
             if (gFieldWork->mCompeClass != CONTEST_CLASS_NONE) {
-                WriteSaveEntryFooter(0, 0, 0);
-                WriteSaveEntryFooter(1, (u16) gFieldSetup->mDogIndex, 0);
+                WriteSaveEntryFooter(SAVE_BLOCK_REGISTRY, 0, 0);
+                WriteSaveEntryFooter(SAVE_BLOCK_DOG, (u16) gFieldSetup->mDogIndex, 0);
                 StartSaveQueue();
-                QueueSaveEntry(1, (u16) gFieldSetup->mDogIndex, 0, 1);
-                QueueSaveEntry(0, 0, 0, 1);
+                QueueSaveEntry(SAVE_BLOCK_DOG, (u16) gFieldSetup->mDogIndex, 0, 1);
+                QueueSaveEntry(SAVE_BLOCK_REGISTRY, 0, 0, 1);
                 WaitSaveQueue();
             }
             break;
@@ -735,7 +734,7 @@ s32 LoadField(void *args) {
             LoadMessageFile(heap, MESSAGE_FILE_SHOP);
             LoadMessageFile(heap, MESSAGE_FILE_ETC);
             for (recordIndex = 0; recordIndex < 5; recordIndex++) {
-                LoadSaveBlock(heap, 4, recordIndex);
+                LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_DOG, recordIndex);
                 LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_SOUND_COL, recordIndex);
             }
             break;

@@ -13,6 +13,8 @@
 #include "registers.h"
 #include "code_02002cb8.h"
 
+#define SLEEP_TRIGGER_CARTRIDGE 0x10
+
 static inline u32 ReadVblankCount(void) {
     return SYSTEM_WORK_PTR->mVblankCount;
 }
@@ -44,9 +46,9 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyPattern) {
             trigger &= ~8;
         }
     }
-    if (trigger & 0x10) {
+    if (trigger & SLEEP_TRIGGER_CARTRIDGE) {
         if (!CTRDG_IsExisting()) {
-            trigger &= ~0x10;
+            trigger &= ~SLEEP_TRIGGER_CARTRIDGE;
         }
     }
     dispCnt = reg_GX_DISPCNT;

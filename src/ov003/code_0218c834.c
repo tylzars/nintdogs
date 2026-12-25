@@ -2645,8 +2645,8 @@ void UpdateDogEatTreat(struct DogObject *dog) {
         return;
     }
     if (stateFrames == 0x32) {
-        DeleteDogEmitterByResource(dog, 0x6a, DOG_EMITTER_ANCHOR_MOUTH);
-        DeleteDogEmitterByResource(dog, 0x6b, DOG_EMITTER_ANCHOR_MOUTH);
+        DeleteDogEmitterByResource(dog, EFFECT_EAT_BISCUIT, DOG_EMITTER_ANCHOR_MOUTH);
+        DeleteDogEmitterByResource(dog, EFFECT_EAT_JERKY, DOG_EMITTER_ANCHOR_MOUTH);
         SetDogNextAnim(dog, DOG_ANIM_SLOT_MOUTH, 0x14);
         dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
         RewardDogCommandedTrick(dog, 0);
@@ -3702,7 +3702,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altD
                 bowlKindIndex = itemKind - 0x35;
                 switch (bowlKindIndex) {
                     case 0:
-                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x65,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, EFFECT_FOOD,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, DOG_STAT_STAMINA, 0x50);
                         AddDogStat(dog, DOG_STAT_HUNGER, -0x1e);
@@ -3727,7 +3727,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altD
                         }
                         break;
                     case 1:
-                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x68,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, EFFECT_BOWL_FOOD_B,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, DOG_STAT_STAMINA, 0x5a);
                         AddDogStat(dog, DOG_STAT_HUNGER, -0x1e);
@@ -3752,7 +3752,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altD
                         }
                         break;
                     case 2:
-                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x67,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, EFFECT_BOWL_FOOD_C,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, DOG_STAT_STAMINA, 0x64);
                         AddDogStat(dog, DOG_STAT_HUNGER, -0x1e);
@@ -3775,7 +3775,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altD
                         }
                         break;
                     case 3:
-                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x66,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, EFFECT_BOWL_WATER,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, DOG_STAT_STAMINA, 0x32);
                         AddDogStat(dog, DOG_STAT_THIRST, -0x14);
@@ -3799,7 +3799,7 @@ void UpdateDogBowlState(struct DogObject *dog, const s16 *eventFrames, BOOL altD
                         }
                         break;
                     case 4:
-                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x69,
+                        CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, EFFECT_BOWL_MILK,
                                               gDogFloorEmitterCallbacks[dog->mDogIndex]);
                         AddDogStat(dog, DOG_STAT_STAMINA, 0x3c);
                         AddDogStat(dog, DOG_STAT_THIRST, -0x14);

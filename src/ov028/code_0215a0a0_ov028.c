@@ -120,7 +120,7 @@ void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event) {
 
     state = GetJoyTestWirelessState();
     switch (event->mApiId) {
-        case 8:
+        case WIRELESS_API_START_PARENT:
             if (state != JOY_TEST_WIRELESS_PARENT) {
                 return;
             }
@@ -139,14 +139,14 @@ void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event) {
             }
             SendJoyTestPacket();
             return;
-        case 0xc:
+        case WIRELESS_API_START_CONNECT:
             WBT_SetOwnAid(GetJoyTestAid());
             return;
-        case 1:
+        case WIRELESS_API_RESET:
             CancelRequestForAids(0xffff);
             WBT_End();
             gJoyTestTransfer.mTransfer->mRequestState = JOY_TEST_REQUEST_NONE;
-        case 0xe:
+        case WIRELESS_API_START_MP:
             if (event->mMpState != 0xa) {
                 return;
             }
@@ -155,7 +155,7 @@ void ReceiveJoyTestWirelessEvent(struct WirelessLinkEvent *event) {
             }
             SendJoyTestPacket();
             return;
-        case 0xf:
+        case WIRELESS_API_SET_MP_DATA:
             if (state != JOY_TEST_WIRELESS_PARENT) {
                 return;
             }
@@ -265,10 +265,10 @@ void InitJoyTest(void) {
     displayParams.mDispMode = 1;
     displayParams.mBg0As = 1;
     displayParams.mMainBgMode = 0;
-    displayParams.mBankForBG = 8;
-    displayParams.mBankForTex = 7;
-    displayParams.mBankForTexPltt = 0x10;
-    displayParams.mBankForOBJ = 0x40;
+    displayParams.mBankForBG = VRAM_BANK_D;
+    displayParams.mBankForTex = VRAM_BANK_A | VRAM_BANK_B | VRAM_BANK_C;
+    displayParams.mBankForTexPltt = VRAM_BANK_E;
+    displayParams.mBankForOBJ = VRAM_BANK_G;
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     viewSlot = HeapAlloc(heap, 4);
@@ -314,8 +314,7 @@ s32 RunJoyTest(void) {
         DrawView3d(gJoyTestView3d->mView3d);
         UpdateJoyTestState();
         UpdateJoyTestTransfer();
-        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 &&
-            (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
+        if (AreBrightnessFadesClear() && (u16) (gKeyState.mPressed & KEY_START) != 0 && (u16) (gKeyState.mDown & KEY_SELECT) != 0) {
             running = FALSE;
         }
         FinishDisplayFrame();
