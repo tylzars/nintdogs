@@ -1,4 +1,4 @@
-#include "ov009/code_0215a0a0_ov009.h"
+#include "Title/nintendo_logo_screen.h"
 #include "resource_name_lookup.h"
 #include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"

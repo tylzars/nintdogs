@@ -4512,7 +4512,7 @@ src/Script/script_next_button.c:
     .data       start:0x02147580 end:0x021475ec
 
 // provisional: file name and boundaries
-src/main/code_021099f4.c:
+src/Title/title_scene.c:
     complete
     .text       start:0x021099f4 end:0x02109f60
     .data       start:0x021475ec end:0x02147918

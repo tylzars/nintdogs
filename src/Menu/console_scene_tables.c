@@ -27,7 +27,7 @@
 #include "Menu/dog_info_setup.h"
 #include "code_020a3d38.h"
 #include "Menu/friend_list_scene.h"
-#include "main/code_021099f4.h"
+#include "Title/title_scene.h"
 #include "main/code_0210a4f4.h"
 #include "Menu/keyboard_layout_setup.h"
 #include "Contest/agility_map_scene.h"

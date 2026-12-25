@@ -1,4 +1,4 @@
-#include "ov002/code_0215a0a0_ov002.h"
+#include "Title/warning_screen.h"
 #include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"
