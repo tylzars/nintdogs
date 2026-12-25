@@ -11,11 +11,11 @@ struct DisplaySettings;
 
 struct MessageWindow {
     /* 00 */ struct NNSG2dCharacterData *mChars;
-    /* 04 */ struct Unk0209b160B *mBaseScreenMap;
-    /* 08 */ struct Unk0209b160B *mChoiceScreenMap;
-    /* 0c */ struct Unk0209b160B *mButtonScreenMap;
-    /* 10 */ struct Unk0209b160B *mPressedButtonScreenMap;
-    /* 14 */ struct Unk0209b160B *mAnimScreenMap;
+    /* 04 */ struct ScreenMapData *mBaseScreenMap;
+    /* 08 */ struct ScreenMapData *mChoiceScreenMap;
+    /* 0c */ struct ScreenMapData *mButtonScreenMap;
+    /* 10 */ struct ScreenMapData *mPressedButtonScreenMap;
+    /* 14 */ struct ScreenMapData *mAnimScreenMap;
     /* 18 */ NNSG2dPaletteData *mPalette;
     /* 1c */ u16 mColors[0x20];
     /* 5c */ struct SizedTextCanvas *mTextCanvas;

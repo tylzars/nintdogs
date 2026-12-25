@@ -2,9 +2,6 @@
 
 #include "file_command_handlers.h"
 
-// Pointer to the T that starts offset bytes after base.
-#define PTR_AT(T, base, offset) ((T *) ((offset) + (u8 *) (base)))
-
 // Playback settings of a sequence: bank, volume, priorities and player number.
 typedef struct NNSSndSeqParam {
     /* 0 */ u16 mBankNo;

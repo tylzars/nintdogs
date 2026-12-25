@@ -25,7 +25,6 @@
 #define WIRELESS_API_START_MP 14
 #define WIRELESS_API_SET_MP_DATA 15
 
-// Measure channel results use mStateCode for the channel and mAid for its load.
 struct WirelessSsid {
     /* 0 */ u8 mTagFirst;
     /* 1 */ u8 mTagSecond;

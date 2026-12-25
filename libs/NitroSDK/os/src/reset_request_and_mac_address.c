@@ -4,10 +4,8 @@
 #include "code_02080ca4.h"
 #include "arm_fifo_messaging.h"
 
-extern u16 OSi_IsInitReset;
 void PXI_Init(void);
 BOOL PXI_IsCallbackReady(s32 fifotag, s32 proc);
-extern vu16 OSi_IsResetOccurred;
 void OS_Terminate(void);
 
 vu16 OSi_IsResetOccurred;

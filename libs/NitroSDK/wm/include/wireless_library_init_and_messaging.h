@@ -133,6 +133,7 @@ typedef struct WMGameInfo {
     /* 10 */ UserGameInfo mUserGameInfo;
 } WMGameInfo;
 
+// Measure channel results use mReplyState for the channel and mBusyRatio for its load.
 struct WirelessMessage {
     // Command number; 0x80, 0x81 and 0x82 are indications and port messages. Bit 15 marks a ring message as free.
     /* 00 */ u16 mCommand;

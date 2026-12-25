@@ -19,7 +19,7 @@ void InitObjTextBox(struct TextBox *box, NceData *cells, struct CellLayout *cell
     s32 entryIndex;
     s32 objCount;
     struct ObjTextBoxData *parts;
-    struct LayoutEntrySize *size;
+    struct LayoutImageSize *size;
     s32 tiles;
     struct ObjTextBoxData *partsAlias;
     s32 firstChar;

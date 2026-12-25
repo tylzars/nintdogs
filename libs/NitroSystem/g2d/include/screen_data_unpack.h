@@ -25,11 +25,5 @@ struct ScreenMapData {
     /* c */ u16 mData[1];
 };
 
-struct Unk0209b160B {
-    /* 00 */ u8 pad_00[0x8];
-    /* 08 */ u32 mUnk_08;
-    /* 0c */ u8 mUnk_0c[1][0x180];
-};
-
 NNSG2dBinaryBlockHeader *FindPartByTag(NNSG2dBinaryFileHeader *file, u32 tag);
 u32 NNS_G2dGetUnpackedScreenData(NNSG2dBinaryFileHeader *pNscrFile, void *ppScrData);

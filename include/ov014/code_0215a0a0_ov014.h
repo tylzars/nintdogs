@@ -8,7 +8,7 @@ struct EventMessageScreen {
     /* 000 */ s16 mSelectedChoice;
     /* 002 */ u8 pad_02[0x2];
     /* 004 */ void *mView3d;
-    /* 008 */ struct CameraPathData *mMessageFile;
+    /* 008 */ void *mMessageFile;
     /* 00c */ struct MessageFile mMessages;
     /* 038 */ struct ScriptWindow mWindowState;
     /* 398 */ struct SizedTextCanvas *mTextChars;

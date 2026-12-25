@@ -55,4 +55,4 @@ u16 GetLayoutEntryRecordCount(NceData *a, s32 b);
 void *GetLayoutEntryFirstRecord(NceData *a, s32 b);
 void *GetLayoutObjData(NceData *a);
 u32 GetLayoutObjDataSize(NceData *a);
-void *GetLayoutEntry(NceData *a, s32 b);
+struct LayoutImageSize *GetLayoutEntry(NceData *a, s32 b);

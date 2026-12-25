@@ -243,6 +243,8 @@ typedef struct OSSystemWork {
     /* 3fc */ u8 mUnk_3fc[4];
 } OSSystemWork;
 
+extern u32 OSi_ConsoleTypeCache;
+
 u32 OS_GetConsoleType(void);
 u32 OSi_GetDeviceType(void);
 u32 OSi_IsRunOnDebugger(void);

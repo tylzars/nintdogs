@@ -17,6 +17,6 @@ u32 GetLayoutObjDataSize(NceData *a) {
     return a->mCharDataSize;
 }
 
-void *GetLayoutEntry(NceData *a, s32 b) {
+struct LayoutImageSize *GetLayoutEntry(NceData *a, s32 b) {
     return &OFFSET_PTR(struct LayoutImageSize, a, a->mImagesOffset)[b];
 }

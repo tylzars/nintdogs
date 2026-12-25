@@ -135,10 +135,10 @@ void InitMessageWindow(void *heap) {
     s32 column;
     s32 row;
     u16 tile;
-    struct Unk0209b160B *animScreen;
+    struct ScreenMapData *animScreen;
     u32 entryIndex;
     s16 screenIndex;
-    struct Unk0209b160B **screenSlot;
+    struct ScreenMapData **screenSlot;
     void *pathBuffer;
     NNSG2dBinaryFileHeader *paletteFile;
     NNSG2dBinaryFileHeader *charFile;
@@ -162,14 +162,14 @@ void InitMessageWindow(void *heap) {
         NNS_G2dGetUnpackedScreenData(FindMessageWindowFile(pathBuffer, gMsgWinScreenNames[screenIndex]), screenSlot);
         if (screenIndex == 4) {
             animScreen = (&window->mBaseScreenMap)[screenIndex];
-            for (entryIndex = 0; entryIndex < (animScreen->mUnk_08 >> 1); entryIndex++) {
-                ((u16 *) animScreen->mUnk_0c)[entryIndex] += 0xc0;
+            for (entryIndex = 0; entryIndex < (animScreen->mDataSize >> 1); entryIndex++) {
+                ((u16 *) animScreen->mData)[entryIndex] += 0xc0;
             }
         }
         screenSlot++;
     }
     tile = 0;
-    mapEntries = (u16 *) window->mBaseScreenMap->mUnk_0c;
+    mapEntries = window->mBaseScreenMap->mData;
     for (row = 0; row < 0xa; row++) {
         for (column = 0; column < 0x12; column++) {
             (mapEntries + ((row + 5) << 5) + column)[7] = tile | 0xe000;
@@ -236,8 +236,8 @@ void UploadMessageWindow(void) {
     GXS_LoadBGPltt(gMessageWindow->mColors, 0x1c0, 0x40);
     GX_LoadBG3Char(gMessageWindow->mChars->mRawData, 0x1800, 0x800);
     GXS_LoadBG0Char(gMessageWindow->mChars->mRawData, 0x1800, 0x800);
-    GX_LoadBG3Scr(gMessageWindow->mBaseScreenMap->mUnk_0c, 0, 0x800);
-    GXS_LoadBG0Scr(gMessageWindow->mBaseScreenMap->mUnk_0c, 0, 0x800);
+    GX_LoadBG3Scr(gMessageWindow->mBaseScreenMap->mData, 0, 0x800);
+    GXS_LoadBG0Scr(gMessageWindow->mBaseScreenMap->mData, 0, 0x800);
     reg_GX_DISPCNT &= ~0x800;
     reg_GXS_DB_DISPCNT &= ~0x100;
     gMessageWindow->mUnk_a8 = 1;

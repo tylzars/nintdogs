@@ -4,7 +4,6 @@
 #include "code_02065194.h"
 #include "code_0207fd10.h"
 
-extern u32 OSi_ConsoleTypeCache;
 u32 OS_IsRunOnEmulator(void);
 s32 OS_TryLockCartridge(u16 a0);
 s32 OS_GetLockID(void);

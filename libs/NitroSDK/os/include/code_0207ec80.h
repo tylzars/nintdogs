@@ -14,5 +14,6 @@ typedef struct OSIrqCallbackInfo {
 } OSIrqCallbackInfo;
 
 extern OSIrqCallbackInfo OSi_IrqCallbackInfo[];
+extern u16 OSi_IrqCallbackInfoIndex[8];
 
 void OSi_IrqCallback(int index);

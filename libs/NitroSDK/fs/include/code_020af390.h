@@ -10,7 +10,7 @@ struct RopeItemWork {
     /* 084 */ Vec3 mVelocities[11];
     /* 108 */ s32 mPrevSweeping;
     /* 10c */ s32 mDogPassed[3];
-    /* 118 */ s32 mDogHit[1];
+    /* 118 */ s32 mDogHit[3];
 };
 
 extern const u8 gRopeJoint08Name[];

@@ -50,6 +50,8 @@
 #define PACK_HIGH_HALFWORD_S16(value) ((u16) (s16) (value) << 16)
 #define PACK_HALFWORDS_S16(low, high) ((u16) (s16) (low) | (u16) (s16) (high) << 16)
 #define PACK_HALFWORDS(low, high) ((u16) (low) | (u16) (high) << 16)
+// Pointer to the T that starts offset bytes after base, offset added first.
+#define PTR_AT(T, base, offset) ((T *) ((offset) + (u8 *) (base)))
 #define BIT_IS_SET(v, n) (((v) & (1 << (n))) != 0)
 #define BIT_SET(v, n) ((v) |= 1 << (n))
 #define BIT_CLEAR(v, n) ((v) &= ~(1 << (n)))
