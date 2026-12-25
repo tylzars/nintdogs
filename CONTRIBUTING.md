@@ -4,9 +4,12 @@
 | Path | Contents |
 | --- | --- |
 | `config/usa/` | `dsd` configuration per module: symbols, relocations and file boundaries (`delinks.txt`) |
-| `src/main/` | Game code from the main ARM9 binary |
-| `src/itcm/`, `src/autoload_N/` | Game code and data of the blocks the start code copies into place |
-| `src/ovNNN/` | Game code from overlay `NNN` |
+| `src/Dog/` | The dogs: loading, drawing, sounds; `State/` runs each state, `Enter/` starts it, `Choice/` picks the next one |
+| `src/Item/`, `src/House/`, `src/Walk/`, `src/Contest/`, `src/Shop/`, `src/Hotel/` | Toys and tools, bath, walks, contests, shops, dog hotel and kennel |
+| `src/Trick/` | Teaching tricks and voice recognition |
+| `src/Menu/`, `src/Title/`, `src/Text/`, `src/Script/` | Screens, text boxes, event scripts |
+| `src/Field/`, `src/Camera/`, `src/DogCamera/`, `src/Graphics/`, `src/Sound/`, `src/Input/` | Rooms and places, cameras, drawing, sound, buttons and microphone |
+| `src/Save/`, `src/System/`, `src/Wireless/`, `src/Tool/` | Save data, main loop and overlays, wireless play, the developers' test screens |
 | `include/` | Shared headers (`types.h`, `registers.h`) and the game headers, mirroring `src/` |
 | `libs/<name>/` | Library code, each with `src/` and `include/` (an SDK has one folder per module) |
 | `tools/` | Build scripts and checks ([tools/README.md](tools/README.md)); `tools/project.py` has the game's settings |
