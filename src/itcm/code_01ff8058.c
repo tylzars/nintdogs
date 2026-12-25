@@ -24,7 +24,7 @@ void func_01ff8a30(struct NNSG3dRS *renderState, MtxFx43 *jointMtx) {
         z = jointMtx->mRows[3].z;
         y = jointMtx->mRows[3].y;
         x = jointMtx->mRows[3].x;
-        func_01ff9184(dog, jointMtx, 2);
+        SwingDogTailJoint(dog, jointMtx, 2);
         jointMtx->mRows[3].x = x;
         jointMtx->mRows[3].y = y;
         jointMtx->mRows[3].z = z;

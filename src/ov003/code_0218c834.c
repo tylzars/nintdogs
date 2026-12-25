@@ -2652,7 +2652,7 @@ void func_ov003_0219178c(struct DogObject *a0) {
         func_0200925c(a0, 0x6b, 3);
         func_0203e5ac(a0, 2, 0x14);
         a0->mWinkKind = 4;
-        func_020142a4(a0, 0);
+        RewardDogCommandedTrick(a0, 0);
         return;
     }
     if (v1 <= 0x5a) {

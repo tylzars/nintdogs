@@ -2225,38 +2225,38 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
         func_020ca7d8(&v5->mModelObject, 7, func_01ffad84);
         func_020ca7d8(&v5->mModelObject, 8, func_01ffabe4);
         func_020ca7d8(&v5->mModelObject, 9, func_01ffab98);
-        func_020ca7d8(&v5->mModelObject, 0xa, func_01ffa590);
-        func_020ca7d8(&v5->mModelObject, 0xb, func_01ffa10c);
-        func_020ca7d8(&v5->mModelObject, 0xc, func_01ff9b1c);
+        func_020ca7d8(&v5->mModelObject, 0xa, PoseDogChestJoint);
+        func_020ca7d8(&v5->mModelObject, 0xb, PoseDogNeckJoint);
+        func_020ca7d8(&v5->mModelObject, 0xc, PoseDogHeadJoint);
         switch (data_0213aa1c[v5->mSaveData->mBreed].mUnk_11) {
             case 0:
-                func_020ca7d8(&v5->mModelObject, 0xd, func_01ff9418);
-                func_020ca7d8(&v5->mModelObject, 0xe, func_01ff93f8);
-                func_020ca7d8(&v5->mModelObject, 0xf, func_01ff9408);
-                func_020ca7d8(&v5->mModelObject, 0x10, func_01ff93e8);
+                func_020ca7d8(&v5->mModelObject, 0xd, PoseDogLeftEarJoint);
+                func_020ca7d8(&v5->mModelObject, 0xe, PoseDogLeftEarEndJoint);
+                func_020ca7d8(&v5->mModelObject, 0xf, PoseDogRightEarJoint);
+                func_020ca7d8(&v5->mModelObject, 0x10, PoseDogRightEarEndJoint);
                 break;
             case 1:
             case 2:
             case 3:
-                func_020ca7d8(&v5->mModelObject, 0xd, func_01ff9418);
-                func_020ca7d8(&v5->mModelObject, 0xf, func_01ff9408);
+                func_020ca7d8(&v5->mModelObject, 0xd, PoseDogLeftEarJoint);
+                func_020ca7d8(&v5->mModelObject, 0xf, PoseDogRightEarJoint);
                 break;
         }
-        func_020ca7d8(&v5->mModelObject, 0x11, func_01ff93c0);
-        func_020ca7d8(&v5->mModelObject, 0x12, func_01ff92c0);
-        func_020ca7d8(&v5->mModelObject, 0x16, func_01ff929c);
-        func_020ca7d8(&v5->mModelObject, 0x1a, func_01ff9274);
+        func_020ca7d8(&v5->mModelObject, 0x11, StoreDogMouthJointMtx);
+        func_020ca7d8(&v5->mModelObject, 0x12, PoseDogWaistJoint);
+        func_020ca7d8(&v5->mModelObject, 0x16, StoreDogLeftFootPos);
+        func_020ca7d8(&v5->mModelObject, 0x1a, StoreDogRightFootPos);
         switch (data_0213aa1c[v5->mSaveData->mBreed].mUnk_13) {
             case 0:
-                func_020ca7d8(&v5->mModelObject, 0x1b, func_01ff8e40);
+                func_020ca7d8(&v5->mModelObject, 0x1b, PoseDogTail1Joint);
                 break;
             case 1:
-                func_020ca7d8(&v5->mModelObject, 0x1b, func_01ff8e40);
-                func_020ca7d8(&v5->mModelObject, 0x1c, func_01ff8aa0);
+                func_020ca7d8(&v5->mModelObject, 0x1b, PoseDogTail1Joint);
+                func_020ca7d8(&v5->mModelObject, 0x1c, PoseDogTail2Joint);
                 break;
             case 2:
-                func_020ca7d8(&v5->mModelObject, 0x1b, func_01ff8e40);
-                func_020ca7d8(&v5->mModelObject, 0x1c, func_01ff8aa0);
+                func_020ca7d8(&v5->mModelObject, 0x1b, PoseDogTail1Joint);
+                func_020ca7d8(&v5->mModelObject, 0x1c, PoseDogTail2Joint);
                 func_020ca7d8(&v5->mModelObject, 0x1d, func_01ff8a30);
                 break;
         }

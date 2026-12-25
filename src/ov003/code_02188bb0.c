@@ -253,7 +253,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
         v1 = 3;
     }
     if (v9 > 0x28) {
-        func_020142a4(a0, *(s8 *) &a5);
+        RewardDogCommandedTrick(a0, *(s8 *) &a5);
     }
     if (func_02022e04(a0, 1) != 0) {
         if (gFieldSetup->mUnk_00 != 0x11) {

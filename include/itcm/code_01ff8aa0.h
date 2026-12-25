@@ -9,24 +9,24 @@
 struct DogObject;
 struct NNSG3dRS;
 
-void func_01ff8aa0(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff8e40(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff9184(struct DogObject *a0, MtxFx43 *a1, s32 a2);
-void func_01ff9274(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff929c(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff92c0(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff93c0(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff93e8(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff93f8(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff9408(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff9418(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ff9428(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2);
+void PoseDogTail2Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogTail1Joint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void SwingDogTailJoint(struct DogObject *dog, MtxFx43 *jointMtx, s32 chainIndex);
+void StoreDogRightFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void StoreDogLeftFootPos(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogWaistJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void StoreDogMouthJointMtx(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogRightEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogLeftEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogRightEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogLeftEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
+void PoseDogEarEndJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side);
 
 #include "vector_by_matrix_multiply.h"
 
-void func_01ff9600(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2);
-void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1);
+void PoseDogEarJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx, s32 side);
+void PoseDogHeadJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 
-void func_01ffa10c(struct NNSG3dRS *a0, MtxFx43 *a1);
+void PoseDogNeckJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);
 
-void func_01ffa590(struct NNSG3dRS *a0, MtxFx43 *a1);
+void PoseDogChestJoint(struct NNSG3dRS *renderState, MtxFx43 *jointMtx);

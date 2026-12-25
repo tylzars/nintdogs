@@ -423,7 +423,7 @@ void func_ov003_0217bda0(struct DogObject *a0, s32 a1, s32 a2) {
             break;
     }
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    func_02014b14(a0, a1);
+    SetDogSubPoseTwistAngle(a0, a1);
     func_ov003_0218414c(a0);
     v6 = a0->mConditionKind;
     switch (v6) {
