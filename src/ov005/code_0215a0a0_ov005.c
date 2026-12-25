@@ -121,7 +121,7 @@ static inline s32 func_ov005_0215a408_inline3(struct ItemObject *a0) {
 static inline s32 func_ov005_0215a8f4_inline(struct DogObject *a0, s16 a1) {
     if (func_ov005_0215a408_inline2(GetItemOrNullShort_inline(a1)) ||
         func_ov005_0215a408_inline3(GetItemOrNullShort_inline(a1))) {
-        if (a0->mConditionKind == 2 && func_02027f68(a0, 5) > func_02041be4(a0)) {
+        if (a0->mConditionKind == 2 && func_02027f68(a0, 5) > GetDogStat5HighLimit(a0)) {
             func_0203e5e8(a0, 0x440);
             return 1;
         }
@@ -242,7 +242,7 @@ void func_ov005_0215a408(struct DogObject *a0, s16 a1) {
     if (a0->mConditionKind != 2) {
         return;
     }
-    if (func_02027f68(a0, 5) > func_02041be4(a0)) {
+    if (func_02027f68(a0, 5) > GetDogStat5HighLimit(a0)) {
         func_0203e5e8(a0, 0x440);
     }
 }
@@ -323,7 +323,7 @@ void func_ov005_0215a0a0(struct DogObject *a0) {
         return;
     }
     v19 = func_02027f68(a0, 5);
-    if (v19 <= func_02041be4(a0)) {
+    if (v19 <= GetDogStat5HighLimit(a0)) {
         return;
     }
     func_0203e5e8(a0, 0x440);

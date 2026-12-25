@@ -29,7 +29,7 @@ void func_020af294(struct ItemObject *a0) {
     v1 = a0->mWork;
     func_020a7470(a0);
     a0->mModelObject.mModelFlags |= 0x10;
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     func_020a80bc(a0, &b0, 0x1a000);
     b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;

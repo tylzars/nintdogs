@@ -5,7 +5,7 @@
 #include "code_020142a4.h"
 
 static inline s32 func_0204e900_inline5(struct DogObject *a0, struct DogObject *a1, s32 a2, s32 a3) {
-    if ((func_0204469c() & 0x100) == 0) {
+    if ((GetDogPairActionMask() & 0x100) == 0) {
         return func_0202fa5c(a0);
     }
     if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {

@@ -166,7 +166,7 @@ void RotateDogViewerTailJoint(struct NNSG3dRS *unused, MtxFx43 *jointMtx, s32 jo
     SetVec3_inline(&axisZ, jointMtx->mRows[2].x, jointMtx->mRows[2].y, jointMtx->mRows[2].z);
     turnY = (u16) ((struct Unk02027418 *) ptr)->mUnk_9c;
     turnZ = ((struct Unk02027418 *) ptr)->mUnk_a0 +
-            func_02044788((s16) viewer->mDogLoader->mUnk_7a, viewer->mTailAngleRow, joint);
+            GetBreedTailAngle((s16) viewer->mDogLoader->mUnk_7a, viewer->mTailAngleRow, joint);
     if (joint == 0) {
         turnY = (u32) (turnY << 0x10 >> 1) >> 0x10;
     }

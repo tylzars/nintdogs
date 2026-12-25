@@ -1189,7 +1189,7 @@ s32 func_0208e824(s32 a0) {
                         v2->mUnk_2c = v3;
                     default:
                         v5 = func_0208e824_inline2(&v4, 0x40) + 0x40;
-                        if (func_0204496c() != -1) {
+                        if (GetFocusDogIndex() != -1) {
                             v5 /= 3;
                         }
                         NNS_SndPlayerSetVolume(v3, v5);

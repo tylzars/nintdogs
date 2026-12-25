@@ -205,7 +205,7 @@ void func_ov005_0215b238(struct DogObject *a0, Vec3 *a1, s32 a2) {
         return;
     }
     v23 = func_02027f68(a0, 5);
-    if (v23 <= func_02041be4(a0)) {
+    if (v23 <= GetDogStat5HighLimit(a0)) {
         return;
     }
     func_0203e5e8(a0, 0x440);

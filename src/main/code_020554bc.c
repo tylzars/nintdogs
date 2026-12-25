@@ -143,22 +143,22 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
     if (func_020554bc_inline12(a1)) {
         return 0;
     }
-    if (func_0204469c() != -1) {
+    if (GetDogPairActionMask() != -1) {
         v18 = 0;
         for (v19 = 1; v19 < 0x8000; v19 <<= 1) {
-            if ((v19 & func_0204469c()) != 0) {
+            if ((v19 & GetDogPairActionMask()) != 0) {
                 v18++;
             }
         }
         v18 = PickRandomBelow_inline(v18);
         for (v19 = 1; v19 < 0x8000; v19 <<= 1) {
-            if ((v19 & func_0204469c()) != 0) {
+            if ((v19 & GetDogPairActionMask()) != 0) {
                 v18--;
                 if (v18 <= 0) {
                     switch (v19) {
                         case 1:
                             v25 = func_02036258(a0);
-                            if ((func_0204469c() & 1) == 0) {
+                            if ((GetDogPairActionMask() & 1) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v25) {
@@ -177,7 +177,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             break;
                         case 2:
                             v29 = func_02036258(a0);
-                            if ((func_0204469c() & 2) == 0) {
+                            if ((GetDogPairActionMask() & 2) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v29) {
@@ -187,7 +187,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             return 1;
                         case 4:
                             v30 = func_02036258(a0);
-                            if ((func_0204469c() & 4) == 0) {
+                            if ((GetDogPairActionMask() & 4) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v30) {
@@ -197,7 +197,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             return 1;
                         case 8:
                             v31 = func_02036258(a0);
-                            if ((func_0204469c() & 8) == 0) {
+                            if ((GetDogPairActionMask() & 8) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v31) {
@@ -207,7 +207,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             return 1;
                         case 0x10:
                             v32 = func_02036258(a0);
-                            if ((func_0204469c() & 0x10) == 0) {
+                            if ((GetDogPairActionMask() & 0x10) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v32) {
@@ -218,7 +218,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             return 1;
                         case 0x20:
                             v33 = func_02036258(a0);
-                            if ((func_0204469c() & 0x20) == 0) {
+                            if ((GetDogPairActionMask() & 0x20) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v33) {
@@ -237,7 +237,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             break;
                         case 0x40:
                             v37 = func_02036258(a0);
-                            if ((func_0204469c() & 0x40) == 0) {
+                            if ((GetDogPairActionMask() & 0x40) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v37) {
@@ -246,7 +246,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             func_0203e5e8(a0, 0x2fd);
                             return 1;
                         case 0x80:
-                            if ((func_0204469c() & 0x80) == 0) {
+                            if ((GetDogPairActionMask() & 0x80) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 ||
@@ -259,7 +259,7 @@ s32 func_020554bc(struct DogObject *a0, struct DogObject *a1) {
                             func_0202706c(a1, 0x17);
                             return 1;
                         case 0x100:
-                            if ((func_0204469c() & 0x100) == 0) {
+                            if ((GetDogPairActionMask() & 0x100) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 ||

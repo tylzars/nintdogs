@@ -63,7 +63,7 @@ static inline void ShowDogColorSelectDogs(void) {
     for (dogIndex = 0, firstCell = 0xc, secondCell = 0xd; dogIndex < 3; dogIndex++, firstCell += 2, secondCell += 2) {
         dog = func_01ffdb08((s16) dogIndex);
         if (dog != NULL) {
-            icon = func_020449ac(func_020276f8(dog));
+            icon = GetDogLoader(func_020276f8(dog));
             cell = cells.mUnk_00[dogIndex];
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1, 1);
             isFirstShown = func_020280f0(dog) == 0 ? 1 : 0;

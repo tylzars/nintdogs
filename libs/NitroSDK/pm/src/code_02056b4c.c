@@ -9,7 +9,7 @@ static inline s32 func_02056b4c_inline2(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 1) == 0) {
+    if ((GetDogPairActionMask() & 1) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {
@@ -31,7 +31,7 @@ static inline s32 func_02056b4c_inline4(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x40) == 0) {
+    if ((GetDogPairActionMask() & 0x40) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {
@@ -53,7 +53,7 @@ s32 func_02056b4c(struct DogObject *a0, struct DogObject *a1) {
                     return func_02056b4c_inline2(a0);
                 case 1:
                     v9 = func_02036258(a0);
-                    if ((func_0204469c() & 8) == 0) {
+                    if ((GetDogPairActionMask() & 8) == 0) {
                         return func_0202fa5c(a0);
                     }
                     if (!v9) {

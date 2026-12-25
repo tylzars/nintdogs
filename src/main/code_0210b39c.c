@@ -271,7 +271,7 @@ void func_0210c360(struct ItemObject *a0) {
     Vec3 b24;
 
     v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v2 = data_02159e94;
     if ((v2->mUnk_82.mFlags & 1) == 0) {
         return;
@@ -344,7 +344,7 @@ void func_0210c014(struct ItemObject *a0) {
     Vec3 b0;
     MtxFx43 b12;
 
-    v26 = func_02044980(a0->mStatus.mUnk_10);
+    v26 = GetFieldControl(a0->mStatus.mUnk_10);
     v1 = a0->mWork;
     v2 = 0x1000;
     if (v26 == 0) {
@@ -370,7 +370,7 @@ void func_0210c014(struct ItemObject *a0) {
         if ((v5 & 1) != 0) {
             v6 = v1->mWindAmount;
             v7 = a0->mWork;
-            func_02044980(a0->mStatus.mUnk_10);
+            GetFieldControl(a0->mStatus.mUnk_10);
             v8 = data_02159e94;
             v9 = v8->mUnk_86;
             v10 = v8->mUnk_88;
@@ -567,7 +567,7 @@ void func_0210b9e8(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 2:
-            v3 = func_02044980(a0->mStatus.mUnk_10);
+            v3 = GetFieldControl(a0->mStatus.mUnk_10);
             v2 = a0->mWork;
             func_020a8128(a0, &a0->mMotion.mPos);
             a0->mMotion.mPos.y += 0xfffffccd;
@@ -576,7 +576,7 @@ void func_0210b9e8(struct ItemObject *a0) {
             if (v3 != 0) {
                 func_020afbf4(a0);
                 v4 = a0->mWork;
-                func_02044980(a0->mStatus.mUnk_10);
+                GetFieldControl(a0->mStatus.mUnk_10);
                 v5 = data_02159e94;
                 v6 = v5->mUnk_86;
                 v7 = v5->mUnk_88;

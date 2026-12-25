@@ -60,7 +60,7 @@ void QueueHomeClockImages(void) {
         dog = func_01ffdb08((s16) slot);
         if (dog != 0) {
             cell = slot + 7;
-            image = func_020449ac(func_020276f8(dog));
+            image = GetDogLoader(func_020276f8(dog));
             QueueCellImageUpload(2, cell, GetCellPalette(2, cell), image->mUnk_88, image->mUnk_8c, image->mUnk_90, 1,
                                  1);
         }

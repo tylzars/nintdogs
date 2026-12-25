@@ -139,7 +139,7 @@ void func_02113938(struct ItemObject *a0) {
     s32 v16;
     s32 v17;
 
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v1 = a0->mWork;
     a0->mMotion.mPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     for (v2 = 0; v2 < 0x28; v2++) {

@@ -430,17 +430,17 @@ s32 func_ov004_02169ec8(struct DogObject *a0, struct DogObject *a1) {
 
     if (a1 && func_0203278c(a0, func_020276f8(a1)) != 0) {
         if (func_ov004_02169ec8_inline(a0->mState) || func_ov004_02169ec8_inline(a1->mState)) {
-            if (func_0204467c() != 0) {
+            if (IsDogMeetResultOpen() != 0) {
                 v1 = a0->mUnk_488;
                 a0->mUnk_488 = v1 - 1;
             }
             func_0203e5e8(a0, 0x4d0);
             return 1;
         }
-        if (func_0204467c() != 0) {
+        if (IsDogMeetResultOpen() != 0) {
             a0->mUnk_488++;
         }
-        if (func_020449c4(a0->mDogIndex) != 0) {
+        if (IsGuestDog(a0->mDogIndex) != 0) {
             if (a0->mUnk_488 >= 4) {
                 a0->mCollisionMask &= ~2;
                 func_02027f30(a0, 0, 0x2710);
@@ -455,8 +455,8 @@ s32 func_ov004_02169ec8(struct DogObject *a0, struct DogObject *a1) {
                 func_02027f30(a1, 5, 0x2710);
                 func_02027f30(a1, 1, 0);
                 func_02027aac(a1, a0->mDogIndex, 0);
-                func_020446b0(0x120);
-                func_0204462c(0);
+                SetDogPairActionMask(0x120);
+                SetDogMeetResultOnce(0);
                 func_0204e704(a0, a1);
                 return 1;
             }
@@ -792,7 +792,7 @@ void func_ov004_021694a0(struct DogObject *a0) {
         if ((a0->mCollisionMask & ~2) != 0) {
             return;
         }
-        if (func_020449c4(a0->mDogIndex) != 0) {
+        if (IsGuestDog(a0->mDogIndex) != 0) {
             return;
         }
         if (PickRandomBelow_inline(0xc8) != 0) {
@@ -944,7 +944,7 @@ void func_ov004_02168e64(struct DogObject *a0) {
         if ((a0->mCollisionMask & ~2) != 0) {
             return;
         }
-        if (func_020449c4(a0->mDogIndex) != 0) {
+        if (IsGuestDog(a0->mDogIndex) != 0) {
             return;
         }
         if (PickRandomBelow_inline(0xc8) != 0) {
@@ -1109,8 +1109,8 @@ void func_ov004_02168664(struct DogObject *a0) {
         func_02027f30(v2, 5, 0);
         func_02027f30(v2, 1, 0x2710);
         func_02027aac(v2, a0->mDogIndex, 0);
-        func_020446b0(0x10);
-        func_0204462c(2);
+        SetDogPairActionMask(0x10);
+        SetDogMeetResultOnce(2);
         func_02035fcc(a0, (s16) (s32) v2->mDogIndex);
         func_020511a8(a0);
         return;
@@ -2026,7 +2026,7 @@ void func_ov004_02165d10(struct DogObject *a0, s32 a1) {
         if (!func_020350fc(a0)) {
             v7 = 0;
         } else {
-            func_020427d4(a0->mDogIndex);
+            SetLoadedDogReadyIfNone(a0->mDogIndex);
             func_02028ec4(a0, 0x53, 1);
             func_0203e5e8(a0, 0x47b);
             v7 = 1;
@@ -2131,7 +2131,7 @@ void func_ov004_02165840(struct DogObject *a0) {
         if (!func_020350fc(a0)) {
             v8 = 0;
         } else {
-            func_020427d4(a0->mDogIndex);
+            SetLoadedDogReadyIfNone(a0->mDogIndex);
             func_02028ec4(a0, 0x53, 1);
             func_0203e5e8(a0, 0x47b);
             v8 = 1;
@@ -2459,7 +2459,7 @@ void func_ov004_02164ab0(struct DogObject *a0) {
         default:
             return;
         case 0x53:
-            func_020427d4(a0->mDogIndex);
+            SetLoadedDogReadyIfNone(a0->mDogIndex);
             func_0203e5e8(a0, 0x47b);
             return;
         case 0x54:

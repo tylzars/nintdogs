@@ -437,7 +437,7 @@ void *CreateFieldView3d(void *heap) {
         }
     }
     func_020c81b8(heap, CountFieldDogs());
-    func_0204386c(heap);
+    CreateDogManager(heap);
     func_020a6854(heap);
     func_02115658(heap);
     kind = gFieldSetup->mUnk_00;
@@ -560,23 +560,23 @@ void *CreateFieldView3d(void *heap) {
     }
     gDayColors->mUnk_0c = func_020ca5ec(view, 0);
     func_020034bc(viewHeap);
-    func_02043794();
+    AllocDogVram();
     dogHeap = func_02003558(heap);
-    func_020437e0(dogHeap);
+    AddDogModelRes(dogHeap);
     func_020034bc(dogHeap);
     fieldHeap = func_02003558(heap);
     LoadFieldModelFiles(fieldHeap);
     func_020034bc(fieldHeap);
     SetupModelResList();
     firstNode = func_020ca5d4(view, 0);
-    func_02042120(heap, firstNode);
+    CreateFieldControlAndWanderPoint(heap, firstNode);
     modelHeap = func_02003558(heap);
     CreateFieldModels(modelHeap, firstNode);
     func_020034bc(modelHeap);
     if (IsRoadLoaded() != 0) {
         AddRoadDrawList(view);
     }
-    func_020436d8(view);
+    LoadDogModels(view);
     func_020a67f8(view);
     func_02115624(view);
     hasWalkOverlay = *(&gLoadedOverlayIndex) == 0x16 ? func_ov004_0216cadc() != NULL : 0;
@@ -585,7 +585,7 @@ void *CreateFieldView3d(void *heap) {
     }
     groupNode = CreateGroupNode(heap);
     func_020ca670(view, groupNode);
-    func_02041ffc(heap, groupNode);
+    CreateDogShadowsAndTan(heap, groupNode);
     if (data_02159e74->mUnk_14 != 0) {
         func_ov006_0216278c(view);
     }
@@ -623,7 +623,7 @@ void ReleaseField(void) {
     func_02115630();
     func_020a6818();
     ClearFieldControlPointer();
-    func_02041de0();
+    ReleaseDogManager();
     func_020c81a4();
     if (IsRoadLoaded() != 0) {
         ReleaseRoad();

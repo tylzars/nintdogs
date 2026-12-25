@@ -8,7 +8,7 @@ s32 func_0205234c(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 8) == 0) {
+    if ((GetDogPairActionMask() & 8) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {

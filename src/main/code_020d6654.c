@@ -78,7 +78,7 @@ s32 UpdateField(void) {
     if (isRoadLoaded != 0) {
         UpdateRoad();
     }
-    func_02042324();
+    UpdateDogManager();
     func_020a644c();
     func_02115554();
     if (data_02159e74->mUnk_14 != 0) {

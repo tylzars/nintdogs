@@ -420,20 +420,20 @@ void InitRandomDog(struct DogSaveData *dog, s32 *seed, s32 breed) {
     dog->mUnk_04 = 0x100;
     dog->mPoints = 0;
     dog->mWornItemId = -1;
-    func_020444b8(&dog->mScale, &dog->mBodySize, seed, dog->mBreed);
+    PickDogScales(&dog->mScale, &dog->mBodySize, seed, dog->mBreed);
     for (statIndex = 0; statIndex < 4; statIndex++) {
-        stat = func_02044384(seed, dog->mBreed, statIndex);
+        stat = PickDogTrait(seed, dog->mBreed, statIndex);
         dog->mTraits[statIndex] = stat;
     }
     for (paramIndex = 0; paramIndex < 0x12; paramIndex++) {
-        param = func_02044340(seed, dog->mBreed, paramIndex);
+        param = GetDogStartStat(seed, dog->mBreed, paramIndex);
         dog->mStats[paramIndex] = param;
     }
-    func_02044158(seed, dog->mBreed, dog->mSex, dog->mDriftStatBases, &dog->mUnk_74);
+    PickDogDriftStatsAndBedtime(seed, dog->mBreed, dog->mSex, dog->mDriftStatBases, &dog->mUnk_74);
     for (copyIndex = 0; copyIndex < 0xa; copyIndex++) {
         dog->mDriftStats[copyIndex] = dog->mDriftStatBases[copyIndex];
     }
-    dog->mDriftStats[10] = func_020419ec(dog);
+    dog->mDriftStats[10] = GetDogTopDriftStatIndex(dog);
     dog->mUnk_66 = func_0208a7b8(dog->mBreed, 0);
     dog->mDiscDogClass = 1;
     dog->mAgilityClass = 0;

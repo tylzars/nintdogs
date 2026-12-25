@@ -204,8 +204,8 @@ void UpdateConsoleTouchEnabled(void) {
         if (sceneId == 3 || sceneId == 4 || sceneId == 0xa) {
             gate2 = func_02024130() != 0;
         }
-        mainBlocked = func_02044898() >= 0;
-        gate3 = func_02042618();
+        mainBlocked = GetTrickDogIndex() >= 0;
+        gate3 = IsBringingDogAway();
     }
     if (mainOnTop != 0) {
         covered = 0;

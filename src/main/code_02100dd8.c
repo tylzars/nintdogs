@@ -164,7 +164,7 @@ void UpdateTouchCursor(s32 visible) {
     SetCellVisible(1, 0x21, showMain);
     sourceCell = 0x22;
     if (gDogManager) {
-        dogSlot = func_02044958();
+        dogSlot = GetReservedFocusDogIndex();
         if (dogSlot < 0) {
             if (func_020a6468() != 0) {
                 sourceCell = 0x20;
@@ -563,7 +563,7 @@ void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
             dog = func_01ffdb08((s16) i);
             if (dog != NULL) {
                 cell = i + 3;
-                icon = func_020449ac(func_020276f8(dog));
+                icon = GetDogLoader(func_020276f8(dog));
                 QueueCellImageUpload(2, cell, GetCellPalette(2, cell), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 1,
                                      1);
             }

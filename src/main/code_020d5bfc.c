@@ -86,7 +86,7 @@ void UploadFieldFrame(void) {
     func_020a63dc();
     func_02115548();
     NNS_GfdDoVramTransfer();
-    func_020422d8();
+    UploadAllDogTextures();
     if ((data_02159e88->mUnk_04 & 1) != 0) {
         UpdateFieldCapture();
     }
@@ -123,7 +123,7 @@ s32 RunField(void *args) {
         func_020a63dc();
         func_02115548();
         NNS_GfdDoVramTransfer();
-        func_020422d8();
+        UploadAllDogTextures();
         if ((data_02159e88->mUnk_04 & 1) != 0) {
             UpdateFieldCapture();
         }
@@ -182,9 +182,9 @@ void CreateColorSelectDogs(s32 breed) {
     seed = OS_GetTick();
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
         dog = data_02159e74->mUnk_24[index];
-        model = func_020449ac(index);
+        model = GetDogLoader(index);
         InitRandomDog(dog, &seed, breed);
-        func_02044710(index, dog);
+        SetDogSaveData(index, dog);
         if (model) {
             StartDogArcLoad(model, dog->mBreed, dog->mVariant);
         }
@@ -198,7 +198,7 @@ BOOL IsColorSelectDogsReady(void) {
 
     isReady = TRUE;
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
-        model = func_020449ac(index);
+        model = GetDogLoader(index);
         if (model && model->mUnk_94 == NULL) {
             isReady = FALSE;
             break;
@@ -212,10 +212,10 @@ void ReleaseColorSelectDogs(void) {
     struct Unk020c7c48W *model;
 
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
-        model = func_020449ac(index);
+        model = GetDogLoader(index);
         if (model != NULL) {
             func_020c7f84(model);
-            func_02044990((s8) index);
+            ClearDogPointer((s8) index);
         }
     }
     func_02089dd0();
@@ -333,9 +333,9 @@ void LoadHomeDogIntoField(s32 dogIndex) {
     struct Unk020c7c48W *model;
 
     dog = data_02159e74->mUnk_24[0];
-    model = func_020449ac(0);
+    model = GetDogLoader(0);
     CopyDog(dog, dogIndex);
-    func_02044710(0, dog);
+    SetDogSaveData(0, dog);
     if (!model) {
         return;
     }
@@ -347,9 +347,9 @@ void LoadHotelDogIntoField(s32 hotelSlot) {
     struct Unk020c7c48W *model;
 
     dog = data_02159e74->mUnk_24[0];
-    model = func_020449ac(0);
+    model = GetDogLoader(0);
     MIi_CpuCopy16(func_020ce084(hotelSlot), dog, 0x85c);
-    func_02044710(0, dog);
+    SetDogSaveData(0, dog);
     if (!model) {
         return;
     }
@@ -361,10 +361,10 @@ void ReleaseHotelSelectDogs(void) {
     struct Unk020c7c48W *model;
 
     for (index = 0; index < data_02159e74->mUnk_20; index++) {
-        model = func_020449ac(index);
+        model = GetDogLoader(index);
         if (model) {
             func_020c7f84(model);
-            func_02044990((s8) index);
+            ClearDogPointer((s8) index);
         }
     }
     func_02089dd0();

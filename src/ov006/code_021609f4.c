@@ -97,7 +97,7 @@ void ResetAgilityHurdleBBar(struct AgilityObstacle *obstacle, s32 barIndex) {
         sideDist = -sideDist;
     }
     offsetZ = MUL_FIXED12_ROUNDED(sideDist, FX_SinCosTable_[(hurdle->mAngle >> 4 << 1) + 1]);
-    groundHeight = func_020446c4();
+    groundHeight = GetOwnDogBodySize();
     hurdle->mBarOffsets[barIndex].x = MUL_FIXED12_ROUNDED(sideDist, FX_SinCosTable_[hurdle->mAngle >> 4 << 1]);
     hurdle->mBarOffsets[barIndex].y = MUL_FIXED12_ROUNDED(groundHeight, 0x1800);
     hurdle->mBarOffsets[barIndex].z = offsetZ;

@@ -116,7 +116,7 @@ BOOL GetShowerSprayLine(struct ItemObject *item, Vec3 *outStart, Vec3 *outEnd) {
     struct ShowerWork *work;
 
     work = item->mWork;
-    if (func_02044980(item->mStatus.mUnk_10) != NULL && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
+    if (GetFieldControl(item->mStatus.mUnk_10) != NULL && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
         outStart->x = work->mSprayStart.x;
         outStart->y = work->mSprayStart.y;
         outStart->z = work->mSprayStart.z;
@@ -176,7 +176,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
     Vec3 dogPos;
 
     work = item->mWork;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     dog = func_01ffdb08(work->mDogIndex);
     func_02027658(dog, &dogPos);
     targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
@@ -235,14 +235,14 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     Vec3 splashNormal;
 
     work = item->mWork;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     dog = func_01ffdb08(work->mDogIndex);
     planeNormal.x = 0;
     planeNormal.y = 0;
     planeNormal.z = 0x1000;
     func_02027658(dog, &dogPos);
     AddScaledVec3(MulFixedRounded_inline(gShowerPlaneOffset, func_02028120(dog)), &planeNormal, &dogPos, &planePos);
-    GetTouchPointOnPlane(func_02044980(0), &item->mMotion.mPos, &planePos, &planeNormal);
+    GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
     if (item->mMotion.mPos.y <
         MulFixedRounded_inline(gShowerHitRadius, func_02028120(func_01ffdb08(GetShowerWork(item)->mDogIndex)))) {
         item->mMotion.mPos.y =

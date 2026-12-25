@@ -374,19 +374,19 @@ void InitDiscDogEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
     score = 0;
     switch (compeClass) {
         case 1:
-            score = func_02044384_inline(seed, 3) + 0xa;
+            score = PickNewDogRandom_inline(seed, 3) + 0xa;
             break;
         case 2:
-            score = func_02044384_inline(seed, 6) + 0xf;
+            score = PickNewDogRandom_inline(seed, 6) + 0xf;
             break;
         case 3:
-            score = func_02044384_inline(seed, 6) + 0x19;
+            score = PickNewDogRandom_inline(seed, 6) + 0x19;
             break;
         case 4:
-            score = func_02044384_inline(seed, 6) + 0x23;
+            score = PickNewDogRandom_inline(seed, 6) + 0x23;
             break;
         case 5:
-            score = func_02044384_inline(seed, 6) + 0x2d;
+            score = PickNewDogRandom_inline(seed, 6) + 0x2d;
             break;
     }
     entrant = compe->mUnk_18;
@@ -396,9 +396,9 @@ void InitDiscDogEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
             entrant->mUnk_04 = score;
             entrant->mUnk_02 = indices[rank];
             if (entrant->mUnk_00 == 1) {
-                drop = func_02044384_inline(seed, 2) + 2;
+                drop = PickNewDogRandom_inline(seed, 2) + 2;
             } else {
-                drop = func_02044384_inline(seed, 2) + 2;
+                drop = PickNewDogRandom_inline(seed, 2) + 2;
             }
             score -= drop;
         }

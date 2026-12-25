@@ -186,7 +186,7 @@ void func_020ae7b8(struct ItemObject *a0) {
     Vec3 b40[11];
 
     v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     for (v8 = 1; v8 < 0xa; v8++) {
         Vec3 *v9 = &v1->mUnk_84[v8];
 

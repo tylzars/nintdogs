@@ -70,7 +70,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
     Vec3 collarPos;
 
     dog = func_ov004_0216c5a8(lead->mUnk_dc);
-    touchInput = func_02044980(0);
+    touchInput = GetFieldControl(0);
     if ((lead->mUnk_00.mModelFlags & 1) != 0) {
         return;
     }

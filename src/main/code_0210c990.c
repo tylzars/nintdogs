@@ -95,7 +95,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
     s32 size;
 
     work = item->mWork;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     if ((data_02159e94->mUnk_c4 & 2) != 0) {
         if (work->mUnk_04 != 0) {
             item->mModelObject.mScale.x -= 0x29;
@@ -153,9 +153,9 @@ void UpdateBalloonInView(struct ItemObject *item) {
     Vec3 side;
     Vec3 eyeCopy;
 
-    camera = func_02044980(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mUnk_10);
     func_020a8128(item, &item->mMotion.mPos);
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
     *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
@@ -203,12 +203,12 @@ void UpdateHeldBalloon(struct ItemObject *item) {
     Vec3 side;
     Vec3 eyeCopy;
 
-    camera = func_02044980(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mUnk_10);
     if (camera == NULL) {
         return;
     }
     item->mMotion.mPos = data_02159e94->mUnk_9c;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
     *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);
@@ -243,7 +243,7 @@ void UpdateHeldBalloon(struct ItemObject *item) {
             item->mMotion.mVelocity.y = -0x802;
         }
         func_020afbc4(item);
-        func_02044838(func_0208b948(&item->mSound, 4, VEC_Mag(&item->mMotion.mVelocity)));
+        SetAllDogOnceFlags(func_0208b948(&item->mSound, 4, VEC_Mag(&item->mMotion.mVelocity)));
     } else {
         UpdateBalloonInflation(item);
     }
@@ -301,7 +301,7 @@ void UpdateBalloonFlight(struct ItemObject *item) {
     Vec3 front;
 
     work = item->mWork;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     work->mUnk_10++;
     damping = 8;
     if (IsBalloonVecOutside(&item->mMotion, 0x19a) != 0) {

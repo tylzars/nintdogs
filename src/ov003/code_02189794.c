@@ -226,7 +226,7 @@ void func_ov003_02189b1c(struct DogObject *a0) {
 void func_ov003_02189adc(struct DogObject *a0) {
     a0->mUnk_488 = 0;
     PickDogRandomState(a0);
-    func_02044928(a0->mDogIndex);
+    SetFocusDogIfNone(a0->mDogIndex);
     func_0202d804(a0, 0);
     func_02029248(a0);
     func_02023580(a0);
@@ -303,12 +303,12 @@ void func_ov003_02189794(struct DogObject *a0) {
         a0->mUnk_b9 = 0;
     }
     if (a0->mCounters.mUnk_1c > 0x14) {
-        func_020448ac(a0->mDogIndex);
+        CancelFocusDogReservation(a0->mDogIndex);
         PickDogNextState(a0);
         return;
     }
     if (func_02026de0(a0) != 0) {
-        func_020448ac(a0->mDogIndex);
+        CancelFocusDogReservation(a0->mDogIndex);
         v14 = func_020382c4(a0);
         switch (v14) {
             case 0:
@@ -335,7 +335,7 @@ void func_ov003_02189794(struct DogObject *a0) {
         return;
     }
     if (func_0202a5a8(a0) != 0) {
-        func_020448ac(a0->mDogIndex);
+        CancelFocusDogReservation(a0->mDogIndex);
         func_0203e5e8(a0, 0x35a);
         func_02033dd4(a0);
         return;

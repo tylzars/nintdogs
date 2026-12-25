@@ -74,7 +74,7 @@ void func_020bc2ec(struct Unk020b89fc *a0) {
     struct Unk020bc2ecB *v1;
 
     v1 = (struct Unk020bc2ecB *) &a0->mUnk_60;
-    func_02044980(0);
+    GetFieldControl(0);
     func_020b95c4(a0);
     v1->mUnk_00 = 2;
     v1->mUnk_02 = 2;
@@ -86,7 +86,7 @@ void func_020bc1c8(struct Unk020b89fc *a0) {
     s32 v2;
 
     v1 = (struct Unk020bc2ecB *) &a0->mUnk_60;
-    func_02044980(0);
+    GetFieldControl(0);
     func_020a7de0(1);
     if (func_020a6518() != 0) {
         v1->mUnk_00 = 1;
@@ -196,7 +196,7 @@ void func_020bbd7c(struct Unk020b89fc *a0, s32 a1, s32 a2) {
             func_020b95d0(a0, 0x1a, v5, 0);
             return;
         }
-        func_02044980(0);
+        GetFieldControl(0);
         if (v5 != -1) {
             func_020b95d0(a0, 0x19, v5, 0);
         }

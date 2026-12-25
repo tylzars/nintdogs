@@ -289,7 +289,7 @@ void BlowBubble(struct ItemObject *item) {
     struct ItemObject *bubble;
 
     work = item->mWork;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     if (work->mSpawnTimer > 0) {
         work->mSpawnTimer--;
         return;
@@ -326,7 +326,7 @@ void UpdateBubbleState2(struct ItemObject *item) {
     void *camera;
     struct BubbleWork *work;
 
-    camera = func_02044980(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mUnk_10);
     work = item->mWork;
     func_020a7fdc(item, &item->mMotion.mRotation);
     if (camera == NULL) {
@@ -368,7 +368,7 @@ void UpdateBubbleState3(struct ItemObject *item) {
     s32 speed;
     Vec3 target;
 
-    camera = func_02044980(item->mStatus.mUnk_10);
+    camera = GetFieldControl(item->mStatus.mUnk_10);
     work = item->mWork;
     if (camera == NULL) {
         return;

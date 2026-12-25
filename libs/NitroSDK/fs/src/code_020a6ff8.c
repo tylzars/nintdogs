@@ -236,7 +236,7 @@ void func_020a74b8(struct ItemObject *a0) {
     if (v24 != 0) {
         v24(a0);
     } else {
-        func_02044980(a0->mStatus.mUnk_10);
+        GetFieldControl(a0->mStatus.mUnk_10);
         VEC_Subtract(&a0->mMotion.mPos, &a0->mPrevPos, &b16);
         v25 = data_02159e94->mUnk_34 == -2;
         func_02112bb8(&a0->mStatus.mMoveLevel, &b16, 0, v25, 0);

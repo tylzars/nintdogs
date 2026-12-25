@@ -147,7 +147,7 @@ BOOL PickDogNextState(struct DogObject *dog) {
     if (mode == 1 || mode == 4) {
         return PickDogRandomState(dog);
     }
-    if (dog->mDogIndex == func_020a5d54() && dog->mDogIndex == func_0204496c()) {
+    if (dog->mDogIndex == func_020a5d54() && dog->mDogIndex == GetFocusDogIndex()) {
         func_0203e5e8(dog, 0xec);
         return TRUE;
     }

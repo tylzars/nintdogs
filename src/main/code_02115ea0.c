@@ -117,7 +117,7 @@ void UpdateRecordPlayer(struct ItemObject *item) {
     s32 centerX;
     s32 centerY;
 
-    control = func_02044980(item->mStatus.mUnk_10);
+    control = GetFieldControl(item->mStatus.mUnk_10);
     player = item->mWork;
     if (gConsole->mKeepPress == 1 || gConsole->mKeepPress == 4) {
         player->mIsButtonLocked = TRUE;

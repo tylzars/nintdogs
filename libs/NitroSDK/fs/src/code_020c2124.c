@@ -137,7 +137,7 @@ void func_020c2124(struct Unk020b89fc *a0) {
     struct ItemObject *v5;
 
     v1 = func_020b28d8();
-    func_02044980(0);
+    GetFieldControl(0);
     v5 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
     func_020a7de0(1);
     if (!v5) {

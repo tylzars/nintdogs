@@ -47,7 +47,7 @@ static inline void ResetAgilityHurdleABar(struct AgilityHurdleA *hurdle) {
     Vec3 *barOffset;
     Vec3 *barVelocity;
 
-    groundHeight = func_020446c4();
+    groundHeight = GetOwnDogBodySize();
     barHeight = ((s64) groundHeight * 0x1800 + 0x800);
     barOffset = &hurdle->mBarOffset;
     barOffset->x = 0;

@@ -59,7 +59,7 @@ s32 func_020915a8(s32 a0, s32 a1) {
 
     v7 = data_021544dc.mUnk_44;
     v1 = 0;
-    v2 = func_0204474c(a0, a1);
+    v2 = GetDogTrickPatternEntry(a0, a1);
     for (v3 = 0; v3 < 0x10; v3++) {
         v4 = v2[v3].mUnk_02;
         v5 = v7[v3].mUnk_02;
@@ -117,7 +117,7 @@ s32 func_020914bc(void *a0, s32 a1) {
     struct DogSoundEmitter *v1;
 
     v1 = func_02027530(a0);
-    data_021544d8 = func_0204474c(func_020276f8(a0), a1);
+    data_021544d8 = GetDogTrickPatternEntry(func_020276f8(a0), a1);
     v1->mUnk_80 = a1;
     v1->mUnk_84 = 0;
     v1->mUnk_8a = 0x10;
@@ -128,7 +128,7 @@ s32 func_02091344(void *a0, s32 a1, s32 a2) {
     struct DogSoundEmitter *v1;
 
     v1 = func_02027530(a0);
-    data_021544d8 = func_0204474c(func_020276f8(a0), a1);
+    data_021544d8 = GetDogTrickPatternEntry(func_020276f8(a0), a1);
     v1->mUnk_80 = a1;
     v1->mUnk_84 = 0;
     v1->mUnk_8a = 3;

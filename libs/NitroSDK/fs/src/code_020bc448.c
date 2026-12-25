@@ -100,7 +100,7 @@ void func_020bc45c(struct Unk020b3b60 *a0, struct Unk021555f4 *a1) {
     s32 v4;
     struct Unk020b8774B b8;
 
-    func_02044980(0);
+    GetFieldControl(0);
     v3 = GetItemOrNull_inline2(data_02159e94->mUnk_7a);
     v4 = a0->mUnk_28;
     switch (v4) {

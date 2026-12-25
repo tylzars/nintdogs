@@ -73,7 +73,7 @@ void UpdateHeliFlight(struct ItemObject *item) {
     Vec3 flatFront;
 
     work = item->mWork;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     lift = FX_Div(work->mLiftLevel << 0xc, 0x32000);
     SetVec3_inline(&side, item->mMotion.mRotation.mRows[0].x, item->mMotion.mRotation.mRows[0].y,
                    item->mMotion.mRotation.mRows[0].z);

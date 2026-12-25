@@ -127,7 +127,7 @@ void func_02045990(struct DogObject *a0) {
         return;
     }
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x20) == 0) {
+    if ((GetDogPairActionMask() & 0x20) == 0) {
         func_0202fa5c(a0);
         return;
     }
@@ -155,7 +155,7 @@ void func_020458ac(struct DogObject *a0) {
         return;
     }
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x20) == 0) {
+    if ((GetDogPairActionMask() & 0x20) == 0) {
         func_0202fa5c(a0);
         return;
     }

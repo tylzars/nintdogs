@@ -3323,7 +3323,7 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
         a0->mUnk_b9 = 0;
     }
     if (func_ov003_02195e78(a0) != 0) {
-        func_020448ac(a0->mDogIndex);
+        CancelFocusDogReservation(a0->mDogIndex);
         return;
     }
     if (func_020a5d1c() != 0) {
@@ -3333,12 +3333,12 @@ void func_ov003_0218f8c0(struct DogObject *a0) {
     func_02033dd4(a0);
     func_0202fa5c(a0);
     func_02035fd8(a0);
-    func_020448ac(a0->mDogIndex);
+    CancelFocusDogReservation(a0->mDogIndex);
 }
 
 void func_ov003_0218f848(struct DogObject *a0) {
     func_0202f694(a0);
-    if (func_020446fc() != 2) {
+    if (GetItemPlayState() != 2) {
         func_02029248(a0);
         func_02033dd4(a0);
         PickDogWeightedState(a0);
@@ -4494,7 +4494,7 @@ void func_ov003_0218cbd4(struct DogObject *a0) {
     if (a0->mStateValue2 > 0) {
         return;
     }
-    if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mDogIndex == func_0204496c()) {
+    if ((reg_GX_POWCNT & 0x8000) >> 0xf == 0 && a0->mDogIndex == GetFocusDogIndex()) {
         func_0203e5e8(a0, 0xef);
         return;
     }
@@ -4506,7 +4506,7 @@ void func_ov003_0218cb50(struct DogObject *a0) {
     s32 v3;
     s32 v2;
 
-    v1 = func_02042268(a0->mDogIndex);
+    v1 = AddDogToQueue(a0->mDogIndex);
     if (v1 == 0) {
         func_0203e5e8(a0, 0x43a);
         return;
@@ -4514,7 +4514,7 @@ void func_ov003_0218cb50(struct DogObject *a0) {
     v2 = v1 - 1;
     v3 = 0;
     for (; v3 < 3; v3 = (s8) (v3 + 1)) {
-        if (v2 == func_020422c0(v3)) {
+        if (v2 == GetDogQueuePos(v3)) {
             break;
         }
     }
@@ -4557,7 +4557,7 @@ void func_ov003_0218c9d4(struct DogObject *a0) {
     if (a0->mStateValue2 > 0) {
         return;
     }
-    func_020421c4(a0->mDogIndex);
+    RemoveDogFromQueue(a0->mDogIndex);
     if (func_02022e04(a0, 0x4e) != 0) {
         func_02029248(a0);
     }
@@ -4587,7 +4587,7 @@ void func_ov003_0218c834(struct DogObject *a0) {
     if (v1 && func_ov003_0218c834_inline2(v1) != 0) {
         return;
     }
-    func_020421c4(a0->mDogIndex);
+    RemoveDogFromQueue(a0->mDogIndex);
     if (func_02022e04(a0, 0x4e) != 0) {
         func_02029248(a0);
     }

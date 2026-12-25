@@ -126,7 +126,7 @@ void func_020ae5b4(struct ItemObject *a0) {
     Vec3 b24;
 
     v1 = a0->mWork;
-    v2 = func_02044980(a0->mStatus.mUnk_10);
+    v2 = GetFieldControl(a0->mStatus.mUnk_10);
     v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v2 != 0) {
         func_020a80bc(a0, &b0, 0xb000);
@@ -252,7 +252,7 @@ void func_020ae350(struct ItemObject *a0) {
     struct Unk020aef68B *v5;
     Vec3 b0;
 
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v5 = a0->mWork;
     b0 = v5->mUnk_84[5];
     v1 = b0.x;
@@ -1286,7 +1286,7 @@ s32 func_020ac014(struct ItemObject *a0) {
     s32 v6;
     s32 v7;
 
-    v1 = func_02044980(a0->mStatus.mUnk_10);
+    v1 = GetFieldControl(a0->mStatus.mUnk_10);
     v2 = a0->mWork;
     if (gItemManager->mUnk_24 != 0) {
         return func_020afbc4(a0);
@@ -1381,7 +1381,7 @@ s32 func_020ac014(struct ItemObject *a0) {
             MulFixedRounded_inline(data_0213ea74, FX_Div(func_020ac014_inline3(v18, v19), v2->mUnk_14->mUnk_08));
     }
     v2->mUnk_08 = 0;
-    func_02044838(func_0208b948(&a0->mSound, 4, VEC_Mag(&a0->mMotion.mVelocity)));
+    SetAllDogOnceFlags(func_0208b948(&a0->mSound, 4, VEC_Mag(&a0->mMotion.mVelocity)));
     return func_020afbc4(a0);
 }
 
@@ -1617,7 +1617,7 @@ void func_020ab804(struct ItemObject *a0) {
     void *v10;
     Vec3 b0;
 
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v1 = a0->mWork;
     b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     SetVec3_inline(&a0->mMotion.mPos, b0.x / 2, 0xfffffe66, b0.z / 2);
@@ -2175,7 +2175,7 @@ void func_020aa550(struct ItemObject *a0) {
     Vec3 b0;
 
     v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v3 = 0;
     for (v2 = 0; v2 < 3; v2++) {
         v4 = func_01ffdb08(v2);
@@ -2269,7 +2269,7 @@ void func_020aa218(struct ItemObject *a0) {
     Vec3 b20;
     u8 b32[16];
 
-    v1 = func_02044980(a0->mStatus.mUnk_10);
+    v1 = GetFieldControl(a0->mStatus.mUnk_10);
     v2 = a0->mWork;
     func_020a80bc(a0, &b20, 0x8000);
     GetTouchPointFacingCamera(v1, b8, &b20);
@@ -2292,5 +2292,5 @@ void func_020aa218(struct ItemObject *a0) {
         func_020bd010(v2, 1);
     }
     func_0208b948(&a0->mSound, 4, VEC_Mag((Vec3 *) b32));
-    func_02044838(func_020afbc4(a0));
+    SetAllDogOnceFlags(func_020afbc4(a0));
 }

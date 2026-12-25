@@ -189,7 +189,7 @@ void func_020a8128(struct ItemObject *a0, void *a1) {
     Vec3 b0;
     Vec3 b12;
 
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
@@ -205,7 +205,7 @@ void func_020a80bc(struct ItemObject *a0, void *a1, s32 a2) {
     Vec3 b0;
     Vec3 b12;
 
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v1 = &b0;
     v2 = data_02159e94;
     v3 = &b12;
@@ -220,7 +220,7 @@ void func_020a7fdc(struct ItemObject *a0, MtxFx43 *a1) {
     Vec3 b12;
     Vec3 b24;
 
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v1 = &b24;
     *v1 = data_02159e94->mUnk_1c->mUnk_00.mForward;
     b24.x = -b24.x;

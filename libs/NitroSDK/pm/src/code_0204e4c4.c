@@ -47,7 +47,7 @@ s32 func_0204e7d0(struct DogObject *a0) {
 }
 
 s32 func_0204e704(struct DogObject *a0, struct DogObject *a1) {
-    if ((func_0204469c() & 0x100) == 0) {
+    if ((GetDogPairActionMask() & 0x100) == 0) {
         return func_0202fa5c(a0);
     }
     if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
@@ -92,7 +92,7 @@ s32 func_0204e4c4(struct DogObject *a0, s32 a1) {
         switch (func_02027700(a0, v2)) {
             case 1:
                 v4 = func_02036258(a0);
-                if ((func_0204469c() & 0x20) == 0) {
+                if ((GetDogPairActionMask() & 0x20) == 0) {
                     return func_0202fa5c(a0);
                 }
                 if (!v4) {

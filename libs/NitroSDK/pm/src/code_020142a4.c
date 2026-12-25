@@ -4276,7 +4276,7 @@ void UpdateDogSubPoseCondition5(struct DogObject *dog, s32 subPose) {
               : func_02028714(dog, subPose, FALSE) != 0 ? TRUE
                                                         : func_0202c9f0(dog, (s16) subPose) != 0;
     if (handled != 0) {
-        if (func_02041914(dog) != 0 && (dog->mUnk_b8 = dog->mUnk_b8 + 1) >= 2) {
+        if (IsDogSleepTime(dog) != 0 && (dog->mUnk_b8 = dog->mUnk_b8 + 1) >= 2) {
             func_0202812c(dog);
             dog->mUnk_b8 = 0;
         }

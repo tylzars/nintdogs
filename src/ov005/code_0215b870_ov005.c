@@ -100,7 +100,7 @@ BOOL UpdateDogLookAndTouch(struct DogObject *dog) {
                 }
                 break;
             case 5:
-                target = func_02044824();
+                target = GetDogWanderPoint();
                 if (target != NULL) {
                     func_0200c0d8(target, &dog->mLookTargetPos);
                 }

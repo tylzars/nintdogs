@@ -107,7 +107,7 @@ void UpdateDogState523(struct DogObject *dog) {
     right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    func_020447ac(&cameraDir);
+    GetFlatViewDirection(&cameraDir);
     AddScaledVec3(-0x6000, &right, &dog->mPos, &dog->mFaceTargetPos);
     target = &dog->mFaceTargetPos;
     AddScaledVec3(0x3000, &cameraDir, target, target);
@@ -130,7 +130,7 @@ void UpdateDogState524(struct DogObject *dog) {
     right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
     right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    func_020447ac(&cameraDir);
+    GetFlatViewDirection(&cameraDir);
     AddScaledVec3(0x6000, &right, &dog->mPos, &dog->mFaceTargetPos);
     target = &dog->mFaceTargetPos;
     AddScaledVec3(0x3000, &cameraDir, target, target);

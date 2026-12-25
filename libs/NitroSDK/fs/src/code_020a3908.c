@@ -161,7 +161,7 @@ void InitTrickListScene(struct TrickListScene *scene) {
         InitScrollList(&scene->mScrollList, PrintTrickListRow, &barLayout, cellIds, 3, 6, 0x28, scene->mTrickCount,
                        params[1]);
     }
-    if (func_020449c4((s16) params[0]) != 0) {
+    if (IsGuestDog((s16) params[0]) != 0) {
         for (hiddenCell = 0; hiddenCell < 6; hiddenCell++) {
             SetCellVisible(2, (u16) (hiddenCell + 9), 0);
         }

@@ -21,7 +21,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
                             v6 = func_02036258(a0);
-                            if ((func_0204469c() & 8) == 0) {
+                            if ((GetDogPairActionMask() & 8) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v6) {
@@ -33,7 +33,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
                             return TryStartDogPairState661_inline(a0);
                         case 2:
                             v8 = func_02036258(a0);
-                            if ((func_0204469c() & 0x20) == 0) {
+                            if ((GetDogPairActionMask() & 0x20) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v8) {

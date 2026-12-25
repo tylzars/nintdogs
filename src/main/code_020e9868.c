@@ -68,7 +68,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             break;
         case 0x30002:
             if (variant == 0) {
-                dogIndex = func_02042a2c();
+                dogIndex = GetBringingDogIndex();
             } else if (variant == 1) {
                 dogIndex = gFieldSetup->mUnk_1c;
             }
@@ -79,7 +79,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             break;
         case 0x30005:
             if (variant == 0) {
-                dogIndex = func_02042a2c();
+                dogIndex = GetBringingDogIndex();
             } else if (variant == 1) {
                 dogIndex = gFieldSetup->mUnk_1c;
             }
@@ -170,8 +170,8 @@ BOOL TryStartNewItem(void *control) {
     } else {
         triggered = 1;
     }
-    if (func_020429fc() != 0 && triggered != 0) {
-        dog = func_01ffdb08(func_02042a2c());
+    if (IsBroughtItemReady() != 0 && triggered != 0) {
+        dog = func_01ffdb08(GetBringingDogIndex());
         stat3 = func_02027f68(dog, 3);
         if (gFieldSetup->mUnk_00 == 0) {
             func_0208e824(0x3d);
@@ -179,7 +179,7 @@ BOOL TryStartNewItem(void *control) {
         if (stat3 >= 0x2710 && gFieldSetup->mUnk_00 == 0) {
             SetDogItem(func_0202816c(dog), -1);
             func_02028174(dog);
-            func_020426ec();
+            EndBroughtItemWait();
         } else {
             started = 1;
             RequestFieldState(control, 0x10);

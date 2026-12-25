@@ -136,7 +136,7 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
                     break;
                 default:
                     OpenMessageWindow(2, 0xce4, NULL, GetNewItemMessageInsert, NULL);
-                    func_020426ec();
+                    EndBroughtItemWait();
                     func_020b95a0(&func_020a5fcc()->mUnk_88, 2);
                     control->mUnk_7c = 0x70;
                     if (control->mUnk_7c != -1) {

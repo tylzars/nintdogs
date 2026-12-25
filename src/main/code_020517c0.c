@@ -5,7 +5,7 @@
 #include "code_020142a4.h"
 
 static inline s32 func_020517c0_inline4(struct DogObject *a0, struct DogObject *a1, s32 a2, s32 a3) {
-    if ((func_0204469c() & 0x80) == 0) {
+    if ((GetDogPairActionMask() & 0x80) == 0) {
         return func_0202fa5c(a0);
     }
     if ((u32) ((s8) (a0->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (a1->mConditionKind - 4) & 0xff) <= 1) {
@@ -52,7 +52,7 @@ s32 func_020517c0(struct DogObject *a0, struct DogObject *a1) {
                     switch (PickRandomBelow_inline(3)) {
                         case 0:
                             v11 = func_02036258(a0);
-                            if ((func_0204469c() & 0x10) == 0) {
+                            if ((GetDogPairActionMask() & 0x10) == 0) {
                                 return func_0202fa5c(a0);
                             }
                             if (!v11) {

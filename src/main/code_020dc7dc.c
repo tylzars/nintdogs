@@ -333,7 +333,7 @@ s32 func_020de630(struct Unk0203b934_108 *control) {
     s32 micOn;
 
     allowed = 1;
-    if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1 && func_02042618() != 0) {
+    if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1 && IsBringingDogAway() != 0) {
         allowed = 0;
     }
     itemId = control->mUnk_7c;
@@ -1031,7 +1031,7 @@ struct Unk0203b934_108 *CreateFieldControl(void *heap, s32 unused) {
                 control->mUnk_128.mUnk_02 = 0;
                 control->mUnk_128.mUnk_04 = 0xcf8;
             } else {
-                func_02042834((s8) gFieldSetup->mUnk_1c);
+                SetBringingDogReadyIfNone((s8) gFieldSetup->mUnk_1c);
             }
             netFlag = data_02159e74->mUnk_38 ? data_02159e74->mUnk_38->mUnk_04 : 0;
             if (netFlag != 0) {

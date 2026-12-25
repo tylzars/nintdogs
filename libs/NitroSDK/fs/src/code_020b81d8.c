@@ -30,7 +30,7 @@ char data_0213eec4[12] = "/title1.dgc";
 char data_0213eed0[12] = "/title2.dgc";
 
 void func_020b89d8(struct Unk020b89fc *a0, s32 a1) {
-    func_02044980(0);
+    GetFieldControl(0);
     func_020a7af0((a1 + 6) & 0xff);
 }
 

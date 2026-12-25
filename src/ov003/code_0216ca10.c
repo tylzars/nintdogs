@@ -274,7 +274,7 @@ void func_ov003_0216cdb0(struct DogObject *a0) {
     func_02026b9c(a0);
     func_02025d04(a0);
     a0->mUnk_948 |= 2;
-    func_02044904(a0->mDogIndex);
+    ReserveFocusDogIfNone(a0->mDogIndex);
 }
 
 void func_ov003_0216cd7c(struct DogObject *a0) {

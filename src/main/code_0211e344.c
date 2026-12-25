@@ -161,7 +161,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
         record = func_01ffdb08((s16) dogIndex);
         if (record != NULL) {
-            icon = func_020449ac(func_020276f8(record));
+            icon = GetDogLoader(func_020276f8(record));
             cellId = gOwnerInfoDogCellIds[markIndex];
             QueueCellImageUpload(2, cellId, GetCellPalette(2, cellId), icon->mUnk_88, icon->mUnk_8c, icon->mUnk_90, 0,
                                  0);

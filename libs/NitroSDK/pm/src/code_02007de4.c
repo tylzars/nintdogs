@@ -1135,7 +1135,7 @@ void UpdateDogState598And599(void *object, BOOL setsState597) {
         return;
     }
     if (gFieldSetup->mUnk_00 == 0 && func_0202dfe4(object) == 0 && dog->mCounters.mUnk_0c == 0 &&
-        func_020428cc(dog->mDogIndex) != 0) {
+        TryStartDogBringing(dog->mDogIndex) != 0) {
         return;
     }
     if (func_0203560c(object, NULL) != 0) {
@@ -2260,7 +2260,7 @@ void func_0200d20c(struct DogObject *a0) {
     if (gFieldSetup->mUnk_00 != 0) {
         return;
     }
-    func_02042864(a0->mDogIndex);
+    StartBroughtItemTimer(a0->mDogIndex);
 }
 
 void func_0200cfc8(struct DogObject *a0) {
@@ -2325,7 +2325,7 @@ void func_0200cfc8(struct DogObject *a0) {
     for (v13 = 0; v13 < 3; v13++) {
         v14 = func_01ffdb08(v13);
         if (v14 != 0) {
-            func_02040e48(v14);
+            ResetDogBringDelay(v14);
         }
     }
     if (func_020350fc(a0) != 0) {
@@ -2335,7 +2335,7 @@ void func_0200cfc8(struct DogObject *a0) {
     v15 = &a0->mUnk_b5;
     *v15 = a0->mUnk_b5 & ~2;
     *v15 = a0->mUnk_b5 & ~4;
-    func_020426b8(a0->mDogIndex);
+    ClearBringingDog(a0->mDogIndex);
     func_020a5a1c(1, -1);
     v16 = &func_020a5fcc()->mUnk_88;
     v16->mUnk_6c = 0;
@@ -2651,13 +2651,13 @@ struct Unk0200c360 *func_0200c360(struct Unk0207d42cB **a0) {
     v1 = func_020038a8(a0, 0x38);
     func_020ca530(&v1->mUnk_00, 0xff);
     v1->mUnk_1c = 1;
-    v2 = func_02044148();
+    v2 = GetDogManager();
     v3 = *v2 * 0x10dcd + 1;
     v4 = (u16) (v3 & 0xfff);
     *v2 = v3;
     v1->mUnk_20.x = MUL_FIXED12_ROUNDED(v4, 0x14000) - 0xa000;
     v1->mUnk_20.y = 0x3000;
-    v5 = func_02044148();
+    v5 = GetDogManager();
     v6 = *v5 * 0x10dcd + 1;
     v7 = (u16) (v6 & 0xfff);
     *v5 = v6;
@@ -2670,7 +2670,7 @@ struct Unk0200c360 *func_0200c360(struct Unk0207d42cB **a0) {
 }
 
 static inline s16 func_0200c0f4_inline(void) {
-    s32 *v2 = func_02044148();
+    s32 *v2 = GetDogManager();
     s32 v3 = *v2 * 0x10dcd + 1;
 
     *v2 = v3;

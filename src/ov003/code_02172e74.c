@@ -31,7 +31,7 @@ void UpdateDogState15(struct DogObject *dog) {
                 }
                 break;
             case 5:
-                source = func_02044824();
+                source = GetDogWanderPoint();
                 if (source != NULL) {
                     func_0200c0d8(source, &dog->mLookTargetPos);
                 }

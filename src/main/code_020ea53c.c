@@ -434,7 +434,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                 return;
             }
             dogIndex = control->mUnk_112;
-            func_02041e98((s8) dogIndex);
+            WriteBackDog((s8) dogIndex);
             WriteDogSaveFooters(dogIndex);
             WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();

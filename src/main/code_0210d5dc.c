@@ -112,7 +112,7 @@ void EnterBalloonInView(struct ItemObject *item) {
     item->mModelObject.mScale.y = BALLOON_SCALE_MIN;
     item->mModelObject.mScale.z = BALLOON_SCALE_MIN;
     work->mUnk_14 = 0;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     eye = &eyeCopy;
     *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
     VEC_Subtract(&item->mMotion.mPos, eye, &toward);

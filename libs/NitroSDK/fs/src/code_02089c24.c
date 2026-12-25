@@ -1486,7 +1486,7 @@ void func_02089e28(struct DogSoundEmitter *a0, Vec3 *a1) {
         if (*v8 != 0) {
             v1 = -1;
             if (gDogManager) {
-                v1 = func_0204496c();
+                v1 = GetFocusDogIndex();
             }
             if ((1 << v10) & 0x0e460007) {
                 v11 = data_02129378[a0->mUnk_26];

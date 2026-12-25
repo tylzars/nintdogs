@@ -393,7 +393,7 @@ void UpdateSleep(void) {
             if (gDogManager == NULL) {
                 return;
             }
-            func_02043124();
+            SetupDogsForSleep();
             return;
         case SLEEP_STATE_LID_CLOSED:
             shouldWake = 0;
@@ -425,7 +425,7 @@ void UpdateSleep(void) {
             gSleepState->mLidClosedFrames = 0;
             func_0208ff8c(0x80);
             if (gDogManager != NULL) {
-                func_02042f1c();
+                SetupDogsAfterSleep();
             }
             func_020890f8();
             return;

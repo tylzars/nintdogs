@@ -121,7 +121,7 @@ s32 func_020511a8(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x10) == 0) {
+    if ((GetDogPairActionMask() & 0x10) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {

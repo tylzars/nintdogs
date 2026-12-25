@@ -122,7 +122,7 @@ void func_0210de64(struct ItemObject *a0) {
         func_020afc24(a0);
         return;
     }
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     if ((v1->mLifeTimer & 0xff) == 0) {
         v6 = func_0210de64_inline2();
         v7 = func_0210de64_inline2();

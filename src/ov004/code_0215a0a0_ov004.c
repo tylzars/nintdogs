@@ -1775,7 +1775,7 @@ void UpdateWalkRouteDraw(void) {
     changed = 0;
     button = -1;
     for (i = 0; i < 1; i++) {
-        if (func_02044980(i) != 0) {
+        if (GetFieldControl(i) != 0) {
             i = 1;
         }
     }

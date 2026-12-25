@@ -10,7 +10,7 @@ s32 func_0204ff68(struct DogObject *a0) {
     u16 v4;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x20) == 0) {
+    if ((GetDogPairActionMask() & 0x20) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {
@@ -172,7 +172,7 @@ s32 func_0204f918(struct DogObject *a0) {
             return 1;
         default:
             v4 = func_02036258(a0);
-            if ((func_0204469c() & 0x20) == 0) {
+            if ((GetDogPairActionMask() & 0x20) == 0) {
                 return func_0202fa5c(a0);
             }
             if (!v4) {
@@ -197,7 +197,7 @@ s32 func_0204f8b0(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x40) == 0) {
+    if ((GetDogPairActionMask() & 0x40) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {

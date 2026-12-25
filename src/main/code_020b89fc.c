@@ -272,13 +272,13 @@ void func_020b89fc(struct Unk020b89fc *a0, struct Unk021555f4 *a1) {
             func_020b4754(&b48, (struct Motion *) &b304);
             break;
         case 0x15:
-            func_02044980(0);
+            GetFieldControl(0);
             v15 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             func_020a7dc0(&b316);
             func_020b47fc(&b48, &b316, v15);
             break;
         case 0x16:
-            func_02044980(0);
+            GetFieldControl(0);
             v18 = func_020b89fc_inline(data_02159e94->mUnk_7a);
             v19 = func_020a5fcc()->mUnk_00.mAspect;
             func_020b3cd8(&b48, func_020a5d54(), v18, v19);

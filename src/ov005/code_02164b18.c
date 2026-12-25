@@ -379,14 +379,14 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     Vec3 dogPos;
 
     work = item->mWork;
-    func_02044980(item->mStatus.mUnk_10);
+    GetFieldControl(item->mStatus.mUnk_10);
     dog = func_01ffdb08(work->mUnk_00);
     planeNormal.z = 0x1000;
     planeNormal.x = 0;
     planeNormal.y = 0;
     func_02027658(dog, &dogPos);
     AddScaledVec3(MUL_FIXED12_ROUNDED(gBrushPlaneOffset, func_02028120(dog)), &planeNormal, &dogPos, &planePos);
-    GetTouchPointOnPlane(func_02044980(0), &item->mMotion.mPos, &planePos, &planeNormal);
+    GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
     sizedDog = func_01ffdb08(GetGroomItemWork_inline(item)->mUnk_00);
     kind = item->mStatus.mKind;
     if (kind == 0x3f) {
@@ -442,7 +442,7 @@ void UpdateBrushItemState(struct ItemObject *item) {
             return;
         case 2:
             work = item->mWork;
-            func_02044980(item->mStatus.mUnk_10);
+            GetFieldControl(item->mStatus.mUnk_10);
             dog = func_01ffdb08(work->mUnk_00);
             sizedDog = func_01ffdb08(GetGroomItemWork_inline(item)->mUnk_00);
             kind = item->mStatus.mKind;

@@ -111,7 +111,7 @@ void func_020b27dc(struct ItemObject *a0) {
     void *v2;
 
     v1 = func_020a9a80();
-    v2 = func_02044980(0);
+    v2 = GetFieldControl(0);
     func_020a80bc(a0, &a0->mMotion.mPos, v1);
     func_020a7fdc(a0, &a0->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
@@ -128,7 +128,7 @@ void func_020b27dc(struct ItemObject *a0) {
 void func_020b2748(struct ItemObject *a0, s32 a1) {
     void *v1;
 
-    v1 = func_02044980(0);
+    v1 = GetFieldControl(0);
     func_020a80bc(a0, &a0->mMotion.mPos, a1);
     func_020a7fdc(a0, &a0->mMotion.mRotation);
     if (gItemManager->mUnk_24 != 0) {
@@ -155,7 +155,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     Vec3 b8;
     Vec3 b20;
 
-    v1 = func_02044980(0);
+    v1 = GetFieldControl(0);
     func_020a80bc(a0, &b20, a7);
     GetTouchPointFacingCamera(v1, &a0->mMotion.mPos, &b20);
     func_020a7fdc(a0, &a0->mMotion.mRotation);
@@ -180,7 +180,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     if (v5 >= 0) {
         v5 = func_0208b948(&a0->mSound, a6, VEC_Mag(&a0->mMotion.mVelocity));
     }
-    func_02044838(v5);
+    SetAllDogOnceFlags(v5);
 }
 
 void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struct Unk0213eaa8B *a2) {

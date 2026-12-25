@@ -372,7 +372,7 @@ void func_0204bc5c(struct DogObject *a0) {
             func_0202fa5c(a0);
             return;
         case -1:
-            if ((func_0204469c() & 0x100) == 0) {
+            if ((GetDogPairActionMask() & 0x100) == 0) {
                 func_0202fa5c(a0);
                 return;
             }

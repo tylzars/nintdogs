@@ -73,10 +73,10 @@ extern struct Unk01ffb34cI data_02139d50[8];
 extern s16 data_02139afc[];
 extern struct Unk01ffb34cF *data_02139b68[];
 extern struct Unk01ffb34cF data_02139f84[];
-extern struct Unk01ffb34cF data_0213a07c[];
+extern struct Unk01ffb34cF gDogMouthAnims[];
 extern struct Unk01ffb34cF data_0213a7d0[];
 extern s16 data_02139aa8[];
-extern s16 data_02139a5c[];
+extern s16 gDogSoundAnimLayers[];
 
 void func_01ffb34c(void *a0);
 
@@ -963,7 +963,7 @@ void UpdateDogState1262(struct DogObject *dog);
 void UpdateDogState1263(struct DogObject *dog);
 extern s32 data_02139d70[];
 
-extern s16 data_02139a84[];
+extern s16 gDogLayerAnimSlots[];
 extern s16 data_02139c70[][2];
 extern s16 data_02139d94[][6];
 

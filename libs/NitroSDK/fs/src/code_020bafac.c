@@ -233,7 +233,7 @@ void func_020bb12c(struct Unk020b89fc *a0) {
     s32 v6;
 
     v1 = &a0->mUnk_60;
-    func_02044980(0);
+    GetFieldControl(0);
     if ((reg_GX_POWCNT & 0x8000) >> 15 == 0) {
         func_020b95a0(a0, 3);
         return;

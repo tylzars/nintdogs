@@ -272,7 +272,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             savedIndex = control->mUnk_11c;
-            func_02041e98((s8) savedIndex);
+            WriteBackDog((s8) savedIndex);
             WriteDogSaveFooters(savedIndex);
             WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();
@@ -489,7 +489,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             RaiseTutorialStage(1);
             func_02027cbc(trainedDog, 5);
             func_02028174(trainedDog);
-            func_02041e98((s8) data_02159e94->mUnk_11c);
+            WriteBackDog((s8) data_02159e94->mUnk_11c);
             AddStarterItems();
             WriteDogSaveFooters(data_02159e94->mUnk_11c);
             WriteSaveEntryFooter(0, 0, 0);

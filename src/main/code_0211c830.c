@@ -481,7 +481,7 @@ void UpdateRoadEffect(void) {
     }
     if (leftRoad->mUnk_40 == 0 && leftRoad->mUnk_42 == 0) {
         for (touchIndex = 0; touchIndex < 1; touchIndex++) {
-            touch = func_02044980(touchIndex);
+            touch = GetFieldControl(touchIndex);
             if (touch != NULL) {
                 touchIndex = 1;
             }

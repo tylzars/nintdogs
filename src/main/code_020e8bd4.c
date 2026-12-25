@@ -79,7 +79,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
     step = control->mUnk_102;
     switch (step) {
         case 0:
-            if (func_020429a4() == 0) {
+            if (IsBringingDogWaiting() == 0) {
                 return;
             }
             control->mUnk_102 = 1;
@@ -132,7 +132,7 @@ void UpdateNewItemStep(struct Unk0203b934_108 *control) {
                 RequestFieldState(control, 0x2a);
             }
             StartFieldLeave(control, 0);
-            func_0204262c();
+            FinishDogBringing();
             if (gFieldSetup->mUnk_00 != 0xb) {
                 AddItem(&control->mUnk_104.mUnk_00, 1);
             }
@@ -435,8 +435,8 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                 case 3:
                     finished = 0;
                     keepPress = gConsole->mKeepPressDone;
-                    if (func_0204467c() == 0 && control->mUnk_10a == 3) {
-                        control->mUnk_10a = func_0204464c();
+                    if (IsDogMeetResultOpen() == 0 && control->mUnk_10a == 3) {
+                        control->mUnk_10a = CloseDogMeetResult();
                         firstResult = control->mUnk_10a;
                         switch (firstResult) {
                             case 1:
@@ -463,7 +463,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     control->mUnk_108 = 4;
                     control->mUnk_30 = 0;
                     if (control->mUnk_10a == 3) {
-                        control->mUnk_10a = func_0204464c();
+                        control->mUnk_10a = CloseDogMeetResult();
                         lateResult = control->mUnk_10a;
                         switch (lateResult) {
                             case 1:

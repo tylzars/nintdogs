@@ -61,7 +61,7 @@ void func_020b2360(struct ItemObject *a0, s32 a1) {
     s32 v3;
 
     v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
-    v2 = func_02044980(0);
+    v2 = GetFieldControl(0);
     func_020a83c0(a0);
     v3 = a0->mHitRadius;
     if (IsTouchPressedNear(v2, &a0->mMotion.mPos, (v3 >> 1) + (v3 >> 3)) != 0) {
@@ -80,7 +80,7 @@ void func_020b2274(struct ItemObject *a0) {
     Vec3 b0;
 
     v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
-    func_02044980(0);
+    GetFieldControl(0);
     func_020a83c0(a0);
     v2 = data_02159e94;
     if ((v2->mUnk_82.mFlags & 1) != 0) {

@@ -62,7 +62,7 @@ void func_020aa02c(struct ItemObject *a0) {
     Vec3 b24;
 
     v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v2 != 0) {
         func_020a8ac8(a0, v2, b0);
@@ -75,7 +75,7 @@ void func_020aa02c(struct ItemObject *a0) {
     func_020aa550(a0);
     func_020aa380(a0);
     v3 = a0->mWork;
-    v4 = func_02044980(a0->mStatus.mUnk_10);
+    v4 = GetFieldControl(a0->mStatus.mUnk_10);
     func_020bd064(v3, 1, &b12);
     func_020bd064(v3, 2, &b24);
     v5 = IsTouchPressedNear(v4, &b12, 0xe66) != 0 ? 1 : IsTouchPressedNear(v4, &b24, 0xe66) != 0;
@@ -98,7 +98,7 @@ s32 func_020a9f20(struct ItemObject *a0) {
     Vec3 b24;
 
     v1 = a0->mWork;
-    v2 = func_02044980(a0->mStatus.mUnk_10);
+    v2 = GetFieldControl(a0->mStatus.mUnk_10);
     v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
     func_020a80bc(a0, &b24, 0x8000);
     GetTouchPointFacingCamera(v2, b0, &b24);
@@ -126,7 +126,7 @@ void func_020a9d9c(struct ItemObject *a0) {
     u8 b12[16];
 
     v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
+    GetFieldControl(a0->mStatus.mUnk_10);
     v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
     if (v2 == 0) {
         return;
@@ -190,7 +190,7 @@ void func_020a9ae4(struct ItemObject *a0) {
             func_020aa380(a0);
             return;
         case 2:
-            func_02044980(a0->mStatus.mUnk_10);
+            GetFieldControl(a0->mStatus.mUnk_10);
             v2 = a0->mWork;
             func_020a80bc(a0, b0, 0x8000);
             if (v2->mUnk_1c == 0) {
@@ -204,7 +204,7 @@ void func_020a9ae4(struct ItemObject *a0) {
                 return;
             }
             v3 = a0->mWork;
-            v4 = func_02044980(a0->mStatus.mUnk_10);
+            v4 = GetFieldControl(a0->mStatus.mUnk_10);
             func_020bd064(v3, 1, &b12);
             func_020bd064(v3, 2, b24);
             v5 = IsTouchPressedNear(v4, &b12, 0xe66) != 0 ? 1 : IsTouchPressedNear(v4, b24, 0xe66) != 0;
@@ -224,7 +224,7 @@ void func_020a9ae4(struct ItemObject *a0) {
             func_020aa02c(a0);
             return;
         case 6:
-            func_02044980(a0->mStatus.mUnk_10);
+            GetFieldControl(a0->mStatus.mUnk_10);
             func_01ffdb08(a0->mStatus.mHolderIndex);
             v6 = func_020a9f20(a0);
             if (v6 == 0) {
@@ -246,7 +246,7 @@ void func_020a9ae4(struct ItemObject *a0) {
             func_020a9d9c(a0);
             return;
         case 8:
-            func_02044980(a0->mStatus.mUnk_10);
+            GetFieldControl(a0->mStatus.mUnk_10);
             func_01ffdb08(a0->mStatus.mHolderIndex);
             v7 = func_020a9f20(a0);
             if (v7 == 0) {

@@ -331,8 +331,8 @@ void func_020c2890(struct ItemObject *a0) {
             v1 = func_01ffdb08(gFieldSetup->mUnk_1c);
             break;
         default:
-            func_020afb54(a0, func_02042a2c());
-            v1 = func_01ffdb08(func_02042a2c());
+            func_020afb54(a0, GetBringingDogIndex());
+            v1 = func_01ffdb08(GetBringingDogIndex());
             break;
     }
     func_02027168(v1, &b36, 0xc);

@@ -24,7 +24,7 @@ struct Motion;
 struct Unk02081174;
 struct DogManager;
 
-extern char data_02139c0c[];
+extern char gTanTasteBNsbcaName[];
 extern char data_02139bf8[];
 extern char data_02139c9c[];
 extern char data_02139c5c[];
@@ -44,7 +44,7 @@ struct Unk02139c20 {
 
 extern Vec3 data_02139ae4;
 extern Vec3 data_02139af0;
-extern struct Unk02139c20 data_02139c20;
+extern struct Unk02139c20 gDogEmitterResIds;
 
 void func_02022438(struct DogObject *a0);
 void func_02022810(Vec3 *a0);
@@ -437,7 +437,7 @@ struct Unk02139e4c {
 
 void MI_Copy48B(const void *a0, void *a1);
 void MTX_Identity43_(MtxFx43 *a0);
-extern struct Unk02139e4c data_02139e4c;
+extern struct Unk02139e4c gDogEventPriorities;
 extern u16 data_ov003_02198808[];
 
 void func_02026bfc(struct DogObject *a0);
@@ -557,7 +557,7 @@ void func_02028fd4(void *a0, s32 a1, s32 a2);
 void func_02029008(struct DogObject *a0, s32 a1, s32 a2);
 void func_0202911c(struct DogObject *a0, s32 a1, s32 a2);
 
-extern u16 data_02139c48[];
+extern u16 gDogStat5HighLimits[];
 
 void func_02029144(struct DogObject *a0);
 void func_02029190(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
@@ -813,7 +813,7 @@ struct Unkov006_0215e870 {
     /* 3c */ s32 mUnk_3c;
 };
 
-extern s16 data_02139a90[];
+extern s16 gDogRecentTargetFrameCounts[];
 
 s32 func_0203574c(struct DogObject *a0);
 void func_02035780(struct DogObject *a0);
@@ -1926,23 +1926,23 @@ s32 MTX_Scale43_(void *a0, s32 a1, s32 a2, s32 a3);
 extern s32 data_02139a48;
 extern s16 data_02139ab4[];
 extern char data_02139b08[];
-extern char data_02139b18[];
+extern char gWinkBNsbtpName[];
 extern char data_02139b28[];
-extern char data_02139b38[];
+extern char gWinkDNsbtpName[];
 extern char data_02139b48[];
-extern char data_02139b58[];
+extern char gWinkFNsbtpName[];
 extern char *data_02139ce4[];
 extern struct Unk0203ec80K data_0213a47c[25];
 
 void func_0203ec80(struct Unk020c7c48W *a0, s32 a1);
 
-void func_02040e48(struct DogObject *a0);
-void func_02040ea8(struct DogObject *a0);
-void func_0204103c(struct DogObject *a0);
-s32 func_020410e8(struct DogObject *a0);
-void func_02041288(struct DogObject *a0);
+void ResetDogBringDelay(struct DogObject *dog);
+void PlaceDogAfterSleep(struct DogObject *dog);
+void InitDogMeetStats(struct DogObject *dog);
+s32 SetDogReactionsFromSetup(struct DogObject *dog);
+void ResetDogStats(struct DogObject *dog);
 
-void func_020412ec(struct DogObject *a0, s64 a1);
+void ApplyElapsedTimeToDog(struct DogObject *a0, s64 a1);
 
 struct Unk02139a6c;
 struct Unk02139a78;
@@ -1958,12 +1958,12 @@ struct Unk02139a78 {
 extern struct Unk02139a78 data_02139a78;
 extern u16 data_02139ac0[];
 extern u16 data_02139ba8[];
-extern u16 data_02139c34[];
+extern u16 gDogStat5Limits[];
 
-s32 func_02041914(struct DogObject *a0);
-s32 func_020419ec(struct DogSaveData *a0);
-void func_02041a2c(struct DogObject *a0);
-s32 func_02041be4(struct DogObject *a0);
+BOOL IsDogSleepTime(struct DogObject *dog);
+s32 GetDogTopDriftStatIndex(struct DogSaveData *saveData);
+void RefreshDogConditionKind(struct DogObject *dog);
+s32 GetDogStat5HighLimit(struct DogObject *dog);
 
 #include "code_02085d14.h"
 #include "model_set_and_texture_getters.h"
@@ -2041,37 +2041,37 @@ struct Unk020c7c48W {
 s32 MTX_RotX43_(void *a0, s32 a1, s32 a2);
 s32 MTX_RotZ43_(void *a0, s32 a1, s32 a2);
 
-struct Unk0203e1d4 *func_02041bfc(struct Unk0207d42cB **a0);
-struct DogManager **func_02041de0(void);
-void func_02041e98(s32 a0);
-void func_02041ffc(struct Unk0207d42cB **a0, struct GroupNode *a1);
-void func_02042120(struct Unk0207d42cB **a0, struct GroupNode *a1);
-void func_020421c4(s32 a0);
-s32 func_02042268(s32 a0);
-s32 func_020422c0(s32 a0);
-void func_020422d8(void);
-void func_02042324(void);
-s32 func_02042618(void);
-void func_0204262c(void);
-void func_020426b8(s32 a0);
-void func_020426ec(void);
-void func_020427d4(s32 a0);
-void func_02042834(s32 a0);
-s32 func_02042864(s32 a0);
+struct Unk0203e1d4 *CreateDogTanObject(struct Unk0207d42cB **heap);
+struct DogManager **ReleaseDogManager(void);
+void WriteBackDog(s32 dogIndex);
+void CreateDogShadowsAndTan(struct Unk0207d42cB **heap, struct GroupNode *node);
+void CreateFieldControlAndWanderPoint(struct Unk0207d42cB **heap, struct GroupNode *node);
+void RemoveDogFromQueue(s32 dogIndex);
+s32 AddDogToQueue(s32 dogIndex);
+s32 GetDogQueuePos(s32 dogIndex);
+void UploadAllDogTextures(void);
+void UpdateDogManager(void);
+BOOL IsBringingDogAway(void);
+void FinishDogBringing(void);
+void ClearBringingDog(s32 dogIndex);
+void EndBroughtItemWait(void);
+void SetLoadedDogReadyIfNone(s32 dogIndex);
+void SetBringingDogReadyIfNone(s32 dogIndex);
+BOOL StartBroughtItemTimer(s32 dogIndex);
 
-s32 func_020428cc(s32 a0);
-s32 func_020429a4(void);
-s32 func_020429fc(void);
-s32 func_02042a2c(void);
-void func_02042a40(void);
-void func_02042f1c(void);
-void func_02043124(void);
+BOOL TryStartDogBringing(s32 dogIndex);
+BOOL IsBringingDogWaiting(void);
+BOOL IsBroughtItemReady(void);
+s32 GetBringingDogIndex(void);
+void UpdateDogFirstActionTimer(void);
+void SetupDogsAfterSleep(void);
+void SetupDogsForSleep(void);
 
-void func_02043418(void);
-void func_020436d8(struct DogObject *a0);
-void func_02043794(void);
-void func_020437e0(void *a0);
-struct DogManager *func_0204386c(s32 *a0);
+void UpdateItemPlayState(void);
+void LoadDogModels(struct DogObject *node);
+void AllocDogVram(void);
+void AddDogModelRes(void *heap);
+struct DogManager *CreateDogManager(s32 *heap);
 
 struct Unk02043bbcB;
 struct Unk02043bbcC;
@@ -2101,48 +2101,48 @@ struct Unk02043bbcC {
     /* 8 */ u16 mUnk_08[4];
 };
 
-extern s16 data_02139b88[];
+extern s16 gDogStartStats[];
 
-void func_02043bbc(void);
-void *func_02044148(void);
-void func_02044158(s32 *a0, s32 a1, s32 a2, s16 *a3, u8 *a4);
-s32 func_02044340(s32 *a0, s32 a1, s32 a2);
-s32 func_02044384(s32 *a0, s32 a1, s32 a2);
-void func_020444b8(s32 *a0, s32 *a1, s32 *a2, s32 a3);
-void func_0204462c(s32 a0);
-s32 func_0204464c(void);
-s32 func_0204467c(void);
-s32 func_0204469c(void);
-void func_020446b0(s32 a0);
-s32 func_020446c4(void);
-s32 func_020446fc(void);
-void func_02044710(s16 a0, struct DogSaveData *a1);
-struct Unk0204474c *func_0204474c(s32 a0, s32 a1);
-s32 func_02044788(s32 a0, s32 a1, s32 a2);
-void func_020447ac(void *a0);
-struct Unk0200c360 *func_02044824(void);
-void func_02044838(s32 a0);
-s32 func_02044878(void);
+void ResetDogManager(void);
+void *GetDogManager(void);
+void PickDogDriftStatsAndBedtime(s32 *seed, s32 breed, s32 randomBit, s16 *statBases, u8 *bedtime);
+s32 GetDogStartStat(s32 *seed, s32 breed, s32 stat);
+s32 PickDogTrait(s32 *seed, s32 breed, s32 trait);
+void PickDogScales(s32 *bodyScale, s32 *heightScale, s32 *seed, s32 breed);
+void SetDogMeetResultOnce(s32 result);
+s32 CloseDogMeetResult(void);
+BOOL IsDogMeetResultOpen(void);
+s32 GetDogPairActionMask(void);
+void SetDogPairActionMask(s32 mask);
+s32 GetOwnDogBodySize(void);
+s32 GetItemPlayState(void);
+void SetDogSaveData(s16 dogIndex, struct DogSaveData *saveData);
+struct Unk0204474c *GetDogTrickPatternEntry(s32 dogIndex, s32 trickIndex);
+s32 GetBreedTailAngle(s32 breed, s32 row, s32 col);
+void GetFlatViewDirection(void *out);
+struct Unk0200c360 *GetDogWanderPoint(void);
+void SetAllDogOnceFlags(s32 unused);
+BOOL func_02044878(void);
 
-s32 func_02044898(void);
-void func_020448ac(s32 a0);
-void func_020448d0(s32 a0);
-void func_02044904(s32 a0);
-void func_02044928(s32 a0);
-s32 func_02044958(void);
-s32 func_0204496c(void);
-struct Unk0203b934_108 *func_02044980();
-void func_02044990(s32 a0);
-void *func_020449ac(s32 a0);
-s32 func_020449c4(s32 a0);
-void func_020449dc(struct DogObject *a0);
-void func_02044e78(struct DogObject *a0);
-void func_02044f5c(struct DogObject *a0);
-void func_02045040(struct DogObject *a0);
-void func_020450d8(struct DogObject *a0);
-void func_020451d4(struct DogObject *a0);
-void func_0204527c(struct DogObject *a0);
-void func_02045354(struct DogObject *a0);
+s32 GetTrickDogIndex(void);
+void CancelFocusDogReservation(s32 dogIndex);
+void ReleaseFocusDog(s32 dogIndex);
+void ReserveFocusDogIfNone(s32 dogIndex);
+void SetFocusDogIfNone(s32 dogIndex);
+s32 GetReservedFocusDogIndex(void);
+s32 GetFocusDogIndex(void);
+struct Unk0203b934_108 *GetFieldControl();
+void ClearDogPointer(s32 dogIndex);
+void *GetDogLoader(s32 dogIndex);
+BOOL IsGuestDog(s32 dogIndex);
+void UpdateDogState776(struct DogObject *dog);
+void UpdateDogState775(struct DogObject *dog);
+void UpdateDogState774(struct DogObject *dog);
+void UpdateDogState773(struct DogObject *dog);
+void UpdateDogState772(struct DogObject *dog);
+void UpdateDogState771(struct DogObject *dog);
+void UpdateDogState770(struct DogObject *dog);
+void UpdateDogState769(struct DogObject *dog);
 
 static inline s32 TryEndDogPairState_inline(struct DogObject *dog, struct DogObject *otherDog) {
     if (func_02028714(dog, 0, 1) != 0) {
@@ -2203,7 +2203,7 @@ static inline s32 TryStartDogPairState661_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = func_02036258(dog);
-    if ((func_0204469c() & 0x10) == 0) {
+    if ((GetDogPairActionMask() & 0x10) == 0) {
         return func_0202fa5c(dog);
     }
     if (!target) {
@@ -2218,7 +2218,7 @@ static inline s32 TryStartDogPairState649_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = func_02036258(dog);
-    if ((func_0204469c() & 4) == 0) {
+    if ((GetDogPairActionMask() & 4) == 0) {
         return func_0202fa5c(dog);
     }
     if (!target) {
@@ -2232,7 +2232,7 @@ static inline s32 TryStartDogPairState655_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = func_02036258(dog);
-    if ((func_0204469c() & 8) == 0) {
+    if ((GetDogPairActionMask() & 8) == 0) {
         return func_0202fa5c(dog);
     }
     if (!target) {
@@ -2246,7 +2246,7 @@ static inline s32 TryStartDogPairState642_inline(struct DogObject *dog) {
     struct DogObject *target;
 
     target = func_02036258(dog);
-    if ((func_0204469c() & 2) == 0) {
+    if ((GetDogPairActionMask() & 2) == 0) {
         return func_0202fa5c(dog);
     }
     if (!target) {
@@ -2288,7 +2288,7 @@ static inline void TurnDogCameraRelative_inline(struct DogObject *dog, s32 facin
 }
 
 static inline s32 TryStartDogPairState623_inline(struct DogObject *dog, struct DogObject *otherDog) {
-    if ((func_0204469c() & 0x100) == 0) {
+    if ((GetDogPairActionMask() & 0x100) == 0) {
         return func_0202fa5c(dog);
     }
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (otherDog->mConditionKind - 4) & 0xff) <= 1) {
@@ -2302,7 +2302,7 @@ static inline s32 TryStartDogPairState623_inline(struct DogObject *dog, struct D
 }
 
 static inline s32 TryStartDogPairState627_inline(struct DogObject *dog, struct DogObject *otherDog) {
-    if ((func_0204469c() & 0x100) == 0) {
+    if ((GetDogPairActionMask() & 0x100) == 0) {
         return func_0202fa5c(dog);
     }
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (otherDog->mConditionKind - 4) & 0xff) <= 1) {
@@ -2317,7 +2317,7 @@ static inline s32 TryStartDogPairState627_inline(struct DogObject *dog, struct D
 
 static inline s32 TryStartDogPairActionState_inline(struct DogObject *dog, struct DogObject *otherDog, s32 actionBit,
                                                     s32 state, s32 event) {
-    if ((func_0204469c() & actionBit) == 0) {
+    if ((GetDogPairActionMask() & actionBit) == 0) {
         return func_0202fa5c(dog);
     }
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (otherDog->mConditionKind - 4) & 0xff) <= 1) {
@@ -2363,7 +2363,7 @@ static inline s32 func_0205146c_inline2(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x20) == 0) {
+    if ((GetDogPairActionMask() & 0x20) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {
@@ -2399,7 +2399,7 @@ static inline s32 func_0204e900_inline4(struct DogObject *a0) {
     struct DogObject *v1;
 
     v1 = func_02036258(a0);
-    if ((func_0204469c() & 0x20) == 0) {
+    if ((GetDogPairActionMask() & 0x20) == 0) {
         return func_0202fa5c(a0);
     }
     if (!v1) {
@@ -2417,10 +2417,10 @@ static inline s32 func_0204e900_inline4(struct DogObject *a0) {
     }
 }
 
-static inline u16 func_02044384_inline(s32 *a0, s32 a1) {
-    s32 v1;
+static inline u16 PickNewDogRandom_inline(s32 *seed, s32 limit) {
+    s32 next;
 
-    v1 = *a0 * 0x10dcd + 1;
-    *a0 = v1;
-    return (u32) (a1 * (u16) v1) >> 0x10;
+    next = *seed * 0x10dcd + 1;
+    *seed = next;
+    return (u32) (limit * (u16) next) >> 0x10;
 }
