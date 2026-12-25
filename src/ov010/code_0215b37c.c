@@ -11,6 +11,7 @@
 #include "main/code_020d0928.h"
 #include "ov010/code_0215a0a0_ov010.h"
 #include "registers.h"
+#include "code_0206906c.h"
 
 void NopSlotGraphCallback0(void) {}
 
@@ -116,7 +117,7 @@ void InitSlotGraphScreen(void) {
         LoadSaveBlock(heap, 1, (u16) i);
     }
     for (j = 0; j < 3; j++) {
-        LoadSaveBlock(heap, 2, (u16) j);
+        LoadSaveBlock(heap, SAVE_BLOCK_SOUND_COL, (u16) j);
     }
     gSlotGraphView = CreateSlotGraphView(heap);
     InitDisplayFromSettings(display);

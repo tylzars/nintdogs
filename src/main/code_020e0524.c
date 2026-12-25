@@ -21,7 +21,7 @@ void UpdateKennelIntroTaps(struct KennelIntroTask *task) {
 
     if ((u16) (gKeyState.mPressed & KEY_MASK_SKIP) != 0) {
         task->mTapCount = 2;
-        PlayAreaSound(1);
+        PlayAreaSound(AREA_SOUND_KENNEL_INTRO_TAP);
     }
     if (task->mTapCount < 2) {
         task->mNoTapFrames++;
@@ -73,8 +73,8 @@ void UpdateKennelIntroTask(struct KennelIntroTask *task) {
                 return;
             }
             SkipTitleCameraPath();
-            StopAreaSound(4, 0x1e);
-            PlayCommonSound(0x52);
+            StopAreaSound(AREA_SOUND_KENNEL_INTRO, 0x1e);
+            PlayCommonSound(COMMON_SOUND_KENNEL_INTRO_SKIP);
             return;
         case 0x101:
             task->mStateFrames++;

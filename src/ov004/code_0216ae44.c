@@ -55,7 +55,7 @@ void EnterDogWalkItemFung(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_FUNG_A;
     StopDogMotionQuick(dog);
     SetDogWideCollisionPriority1(dog);
-    SetMusicMode(5);
+    SetMusicMode(MUSIC_MODE_WALK_ITEM);
 }
 
 void EnterDogWalkLeaveWaitA(struct DogObject *dog) {

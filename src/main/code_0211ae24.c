@@ -75,7 +75,7 @@ void InitOptionTopScene(struct OptionTopScene *scene) {
     PlaceKeepBackSlideOut();
     StartKeepBackSlideIn();
     SetKeepTouchEnabled(FALSE);
-    PlayCommonSound(0x2b);
+    PlayCommonSound(COMMON_SOUND_OPTION_TOP_OPEN);
 }
 
 void NopUpdateOptionTopScene(void) {}
@@ -159,7 +159,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
             PressButton(button, touchX, touchY);
             scene->mState = 2;
             SetKeepTouchEnabled(FALSE);
-            PlayCommonSound(0x14);
+            PlayCommonSound(COMMON_SOUND_OPTION_TOP_BUTTON);
             break;
         case 2:
             if (UpdateButton(&scene->mButtons[scene->mChoice]) == NULL) {
@@ -182,7 +182,7 @@ void UpdateOptionTopSceneMain(struct OptionTopScene *scene) {
                 return;
             }
             *savedChoice = -1;
-            PlayCommonSound(0x2c);
+            PlayCommonSound(COMMON_SOUND_OPTION_TOP_LEAVE);
             StartSubFadeToFadedPositive(0x14);
             break;
         case 4:

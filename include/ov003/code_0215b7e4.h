@@ -35,5 +35,5 @@ static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     CreateDogSizedEmitter(dog, 0x4d, 0, &above, 1);
     CreateDogSizedEmitter(dog, 0x4e, 0, &above, 1);
     ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x45);
+    PlayCommonSound(COMMON_SOUND_DOG_SIZED_EFFECT);
 }

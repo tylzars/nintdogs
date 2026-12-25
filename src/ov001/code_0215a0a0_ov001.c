@@ -16,6 +16,8 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "code_02073acc.h"
+#include "main/code_020dc7dc.h"
+#include "code_0206906c.h"
 
 void UpdateTrainingPicture(void) {
     s32 state;
@@ -184,7 +186,7 @@ void InitTrainingScreen(s32 category) {
     SetConsoleMainOamBuffer(mainOam);
     SetConsoleSubOamBuffer(subOam);
     InitTrainingBook(heap, (s16) category);
-    StartScreenSound(4);
+    StartScreenSound(SCREEN_SOUND_TRAINING_BOOK);
     WaitIrqAndTurnOnDisplays();
 }
 

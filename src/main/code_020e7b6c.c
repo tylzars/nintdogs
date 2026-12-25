@@ -13,6 +13,7 @@
 #include "main/code_020e7f0c.h"
 #include "vram_transfer_queue.h"
 #include "main/code_020d44f4.h"
+#include "main/code_020dc7dc.h"
 
 struct SaveScreen *gSaveScreen;
 
@@ -54,7 +55,7 @@ void UpdateSaveScreen(void) {
             screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
             screen->mStateFrames = 0;
             OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
-            StopCommonSound(0x43, 0x1e);
+            StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             return;
         case SAVE_SCREEN_ASK_POWER_OFF:
             window = gMessageWindow;
@@ -122,7 +123,7 @@ s32 RunSaveScreen(void) {
                 screen->mState = SAVE_SCREEN_ASK_POWER_OFF;
                 screen->mStateFrames = 0;
                 OpenMessageWindow(0, 0x4c5, NULL, NULL, NULL);
-                StopCommonSound(0x43, 0x1e);
+                StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
                 break;
             case SAVE_SCREEN_ASK_POWER_OFF:
                 window = gMessageWindow;

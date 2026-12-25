@@ -247,7 +247,7 @@ void UpdateNetConnectSearch(struct NetConnectModeWork *work) {
                     work->mStep = 4;
                     OpenMessageWindow(9, 0x27da, NULL, GetNetConnectMessageInsert, NULL);
                     StartBlockExchange(gFieldWork->mSendNetData, 0x74f8);
-                    SetMusicMode(1);
+                    SetMusicMode(MUSIC_MODE_WALK);
                     return;
                 case 1:
                     work->mStep = 2;

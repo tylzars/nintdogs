@@ -4,6 +4,12 @@
 #include "code_0208cc84.h"
 #include "code_02070430.h"
 
+#define SCREEN_SOUND_NO_DOG 0
+#define SCREEN_SOUND_EVENT_KIND_2 1
+#define SCREEN_SOUND_EVENT_KIND_3 2
+#define SCREEN_SOUND_SHOP 3
+#define SCREEN_SOUND_TRAINING_BOOK 4
+
 struct VoiceClip {
     /* 0000 */ s32 pad_00[3];
     /* 000c */ struct VoiceCodecState mDecoderState;

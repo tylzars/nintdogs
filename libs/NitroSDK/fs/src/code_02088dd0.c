@@ -18,6 +18,7 @@
 #include "code_02065508.h"
 #include "code_02071988.h"
 #include "code_02072190.h"
+#include "main/code_020dc7dc.h"
 
 NNSSndArc gSoundArc;
 
@@ -117,7 +118,7 @@ void LoadAreaSound(s32 areaId) {
             NNS_SndArcLoadGroup(0x37, heap);
         } else if ((areaBit & 0x3e000) != 0) {
             if (gSoundWork.mIsOnWalk) {
-                PlayMusicEx(0x26, 0x7f, 0);
+                PlayMusicEx(MUSIC_SEQ_WALK_AGILITY, 0x7f, 0);
                 NNS_SndArcLoadGroup(0x3d, heap);
             } else {
                 NNS_SndArcLoadGroup(0x37, heap);
@@ -145,18 +146,18 @@ void LoadAreaSound(s32 areaId) {
     SetupAmbient(areaId, 1);
     switch (areaId) {
         case 0x1c:
-            PlayMusicEx(0x1c, 0x7f, 0);
+            PlayMusicEx(MUSIC_SEQ_BATH, 0x7f, 0);
             break;
         case 0x1e:
-            PlayMusicEx(0x17, 0x7f, 0x12c);
+            PlayMusicEx(MUSIC_SEQ_KENNEL_SHOP_HOTEL, 0x7f, 0x12c);
             PlayRampedSound(0x44, 1, 0x7f, 0x3c);
             break;
         case 0x1d:
-            PlayMusicEx(0x17, 0x7f, 0x12c);
+            PlayMusicEx(MUSIC_SEQ_KENNEL_SHOP_HOTEL, 0x7f, 0x12c);
             break;
         case 0x1b:
             PlayAreaSound(4);
-            PlayMusicEx(0x7c, 0x7f, 0);
+            PlayMusicEx(MUSIC_SEQ_KENNEL_INTRO, 0x7f, 0);
             break;
         case 0:
         case 1:
@@ -185,22 +186,22 @@ void StartScreenSound(s32 kind) {
     gItemSoundWork.mItemKind = -1;
     gMusic.mIsLoweredForMessage = FALSE;
     switch (kind) {
-        case 0:
+        case SCREEN_SOUND_NO_DOG:
             RestoreSoundHeapLevel(0);
             gSoundWork.mAreaId = 0x1d;
-            PlayMusicEx(0x7d, 0x7f, 0);
+            PlayMusicEx(MUSIC_SEQ_NO_DOG, 0x7f, 0);
             return;
-        case 1:
+        case SCREEN_SOUND_EVENT_KIND_2:
             NNS_SndArcLoadGroup(0x50, gSoundWork.mHeap);
             NNS_SndPlayerWriteGlobalVariable(9, -1);
             gJingle.mCanPlayFieldEnterJingle = TRUE;
             return;
-        case 2:
+        case SCREEN_SOUND_EVENT_KIND_3:
             NNS_SndArcLoadGroup(0x51, gSoundWork.mHeap);
             NNS_SndPlayerWriteGlobalVariable(9, -1);
             gJingle.mCanPlayFieldEnterJingle = TRUE;
             return;
-        case 3:
+        case SCREEN_SOUND_SHOP:
             hour = gClockAndTouch->mTime.mHour;
             NNS_SndHeapLoadState(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
             gSoundWork.mSeqHeapLevel = -1;
@@ -208,22 +209,22 @@ void StartScreenSound(s32 kind) {
             RestoreSoundHeapLevel(0);
             NNS_SndArcLoadGroup(0x4f, gSoundWork.mHeap);
             SoundSaveHeapLevel_inline(1);
-            PlayMusicEx(0x17, 0x7f, 0x12c);
+            PlayMusicEx(MUSIC_SEQ_KENNEL_SHOP_HOTEL, 0x7f, 0x12c);
             if (hour >= 7 && hour <= 0x13) {
                 PlayRampedSound(0x44, 0, 0x7f, 0x3c);
                 return;
             }
             PlayRampedSound(0x44, 1, 0x7f, 0x3c);
             return;
-        case 4:
+        case SCREEN_SOUND_TRAINING_BOOK:
             NNS_SndHeapLoadState(gSoundWork.mSubHeap, gSoundWork.mBaseHeapLevel);
             gSoundWork.mSeqHeapLevel = -1;
             SetTalkVolumePercent(0x64);
             RestoreSoundHeapLevel(0);
             NNS_SndArcLoadGroup(0x52, gSoundWork.mHeap);
             SoundSaveHeapLevel_inline(1);
-            PlaySound(0x47, 0);
-            PlayMusicEx(0x27, 0x7f, 0);
+            PlaySound(SOUND_ARC_TRAINING_BOOK, 0);
+            PlayMusicEx(MUSIC_SEQ_TRAINING_BOOK, 0x7f, 0);
             return;
         default:
             return;
@@ -412,7 +413,7 @@ BOOL PlayFriendInfoVoice(void) {
         return FALSE;
     }
     SetVoiceInstrument(voice, 0x39, 1);
-    PlayCommonSound(0x7d);
+    PlayCommonSound(COMMON_SOUND_FRIEND_INFO_VOICE);
     return TRUE;
 }
 
@@ -424,7 +425,7 @@ BOOL PlayMessageVoice(void) {
         return FALSE;
     }
     SetVoiceInstrument(voice, 0x39, 1);
-    PlayCommonSound(0x7e);
+    PlayCommonSound(COMMON_SOUND_MESSAGE_VOICE);
     return TRUE;
 }
 

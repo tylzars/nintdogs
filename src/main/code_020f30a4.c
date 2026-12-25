@@ -237,9 +237,9 @@ void UpdateKeepTouch(struct KeepState *keep) {
             case 1:
                 if (!keep->mOtherButtonsHidden && GetFieldItemState() != 0) {
                     if (keep->mItemIconVisible) {
-                        PlayCommonSoundWrapper(0x23);
+                        PlayCommonSoundWrapper(COMMON_SOUND_KEEP_ITEM_ICON_SHOWN);
                     } else {
-                        PlayCommonSoundWrapper(0x24);
+                        PlayCommonSoundWrapper(COMMON_SOUND_KEEP_ITEM_ICON_HIDDEN);
                     }
                     gConsole->mKeepPress = 2;
                     gConsole->mKeepPressDone = 2;
@@ -248,7 +248,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
             case 2:
                 if (keep->mMainTrickButtonVisible && IsKeepTrickButtonAllowed() &&
                     PressButton(&keep->mTrickButton, touchX, touchY)) {
-                    PlayCommonSoundWrapper(0x29);
+                    PlayCommonSoundWrapper(COMMON_SOUND_KEEP_TRICK_BUTTON);
                     gConsole->mTouchBlocked = TRUE;
                 }
                 break;
@@ -284,7 +284,7 @@ void UpdateKeepTouch(struct KeepState *keep) {
         case 2:
             if (keep->mSubTrickButtonVisible && IsKeepTrickButtonAllowed() &&
                 PressButton(&keep->mTrickButton, touchX, touchY)) {
-                PlayCommonSoundWrapper(0x29);
+                PlayCommonSoundWrapper(COMMON_SOUND_KEEP_TRICK_BUTTON);
                 gConsole->mTouchBlocked = TRUE;
             }
             break;

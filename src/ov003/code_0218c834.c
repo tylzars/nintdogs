@@ -12,6 +12,8 @@
 #include "main/code_02111ea4.h"
 #include "ov003/code_02172200.h"
 
+#define DOG_SOUND_ITEM_HOLD_LOOP 0x27
+
 u16 gDogStateTimeLimits[10] = {600, 600, 1200, 1200, 1200, 600, 600, 1200, 1200, 0};
 u16 gDogItemWaitDelayFrames[10] = {0xf0, 0x12c, 0x3c, 0xb4, 0x78, 0xf0, 0xf0, 0xb4, 0xb4, 0};
 
@@ -1851,7 +1853,7 @@ void UpdateDogTugWithPartnerThreaten(struct DogObject *dog) {
         }
     }
     SetRandomDogSubAnimOrAngle(dog, TRUE);
-    PlayDogSoundLoop(&dog->mSound, 0x27);
+    PlayDogSoundLoop(&dog->mSound, DOG_SOUND_ITEM_HOLD_LOOP);
     TryStartDogAction(dog, DOG_SUB_POSE_STAND, TRUE);
     dog->mStateCounter++;
     if (TryGiveUpDogRopeItem_inline(dog, item)) {
@@ -3435,7 +3437,7 @@ void UpdateDogHoldItemState(struct DogObject *dog, BOOL hops) {
             dog->mHeadTwistAngle = 0xfc00;
             break;
     }
-    PlayDogSoundLoop(&dog->mSound, 0x27);
+    PlayDogSoundLoop(&dog->mSound, DOG_SOUND_ITEM_HOLD_LOOP);
     (dog->mStateCounter2)--;
     if (TryEndDogItemHold(dog)) {
         return;
@@ -3588,7 +3590,7 @@ void UpdateDogTugItemState(struct DogObject *dog, BOOL randomSubAnim, BOOL jumps
         dog->mVelocity.z += (toEnd.z >> 6);
     }
     SetRandomDogSubAnimOrAngle(dog, randomSubAnim);
-    PlayDogSoundLoop(&dog->mSound, 0x27);
+    PlayDogSoundLoop(&dog->mSound, DOG_SOUND_ITEM_HOLD_LOOP);
     dog->mStateCounter2--;
     if (TryEndDogItemHold(dog)) {
         return;

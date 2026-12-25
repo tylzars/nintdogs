@@ -245,7 +245,7 @@ void UpdateAgilityRunCourse(struct FieldControl *control) {
                 control->mCourseFrames = frames + 1;
                 if (control->mCourseFrames >= 0x1770) {
                     control->mCourseResult = AGILITY_END_TIME_OUT;
-                    PlayAreaSound(7);
+                    PlayAreaSound(AREA_SOUND_TIME_UP);
                 }
             }
         }

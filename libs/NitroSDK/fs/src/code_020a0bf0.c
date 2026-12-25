@@ -201,10 +201,10 @@ void UpdateScrollListInput(struct ScrollList *list) {
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 3), FALSE);
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 4), TRUE);
             if (pressedUp) {
-                PlayCommonSound(0x27);
+                PlayCommonSound(COMMON_SOUND_LIST_ARROW);
             }
         } else if (pressedUp) {
-            PlayCommonSound(0x1f);
+            PlayCommonSound(COMMON_SOUND_LIST_ARROW_BLOCKED);
         }
     } else if ((onDown && list->mIsButtonHeld) || pressedDown) {
         list->mIsButtonHeld = TRUE;
@@ -214,10 +214,10 @@ void UpdateScrollListInput(struct ScrollList *list) {
             SetCellVisible(2, (u16) list->mBarLayout.mFirstCell, FALSE);
             SetCellVisible(2, (u16) (list->mBarLayout.mFirstCell + 1), TRUE);
             if (pressedDown) {
-                PlayCommonSound(0x27);
+                PlayCommonSound(COMMON_SOUND_LIST_ARROW);
             }
         } else if (pressedDown) {
-            PlayCommonSound(0x1f);
+            PlayCommonSound(COMMON_SOUND_LIST_ARROW_BLOCKED);
         }
     } else {
         if (firstRect + 2 == rect && (gTouchState.mFlags & TOUCH_STATE_PRESSED) != 0) {

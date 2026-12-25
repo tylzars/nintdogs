@@ -75,7 +75,7 @@ static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x46, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x47, gRightOfDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x51);
+    PlayCommonSound(COMMON_SOUND_DOG_SURROUND_EFFECT);
 }
 
 static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 pose) {
@@ -84,7 +84,7 @@ static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects ? gEffects->mManager : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x51);
+    PlayCommonSound(COMMON_SOUND_DOG_SURROUND_EFFECT);
 }
 
 static inline void CreateEffectEmitter_inline(s32 resourceId, Vec3 *pos) {

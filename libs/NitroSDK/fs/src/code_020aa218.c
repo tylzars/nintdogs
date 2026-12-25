@@ -33,6 +33,8 @@
 #define DISC_FLIGHT_BOUNCED 1
 #define DISC_FLIGHT_DROPPED 2
 
+#define DOG_SOUND_DISC_CATCH 0x21
+
 const u8 gStringToyJoint01Name[16] = "joint01";
 const u8 gStringToyJoint02Name[16] = "joint02";
 const u8 gStringToyJoint04Name[16] = "joint04";
@@ -711,7 +713,7 @@ void StartDiscCatch(struct ItemObject *item) {
     ConcatMtx43(&item->mMotion.mRotation, &twistMtx, &item->mMotion.mRotation);
     StartItemGrip(item);
     disc->mFlightMode = DISC_FLIGHT_DROPPED;
-    PlayDogSound(GetDogSoundEmitter(dog), 0x21);
+    PlayDogSound(GetDogSoundEmitter(dog), DOG_SOUND_DISC_CATCH);
     PlayItemSound(&item->mSound, 3);
 }
 

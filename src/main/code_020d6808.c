@@ -735,7 +735,7 @@ s32 LoadField(void *args) {
             LoadMessageFile(heap, 1);
             for (recordIndex = 0; recordIndex < 5; recordIndex++) {
                 LoadSaveBlock(heap, 4, recordIndex);
-                LoadSaveBlock(heap, 5, recordIndex);
+                LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_SOUND_COL, recordIndex);
             }
             break;
         case 0xa:
@@ -908,7 +908,7 @@ s32 LoadField(void *args) {
     soundKind = soundSetup->mMode;
     switch (soundKind) {
         case 0xa:
-            PlayJingleAndLowerMusic(0x1f, 0x7f);
+            PlayJingleAndLowerMusic(MUSIC_SEQ_FIELD_ENTER_JINGLE, 0x7f);
             break;
         case 0:
             activity = soundSetup->mLastActivity + 1;
@@ -920,16 +920,16 @@ s32 LoadField(void *args) {
                 case 0xd:
                     break;
                 case 0xe:
-                    PlayJingleAndLowerMusic(0x1f, 0x7f);
+                    PlayJingleAndLowerMusic(MUSIC_SEQ_FIELD_ENTER_JINGLE, 0x7f);
                     break;
                 case 8:
                     if (IsInteriorOrderPending()) {
-                        PlayJingleAndLowerMusic(0x1f, 0x7f);
+                        PlayJingleAndLowerMusic(MUSIC_SEQ_FIELD_ENTER_JINGLE, 0x7f);
                     }
                     break;
                 case 0xc:
                     if (soundSetup->mIsActivityDone) {
-                        PlayJingleAndLowerMusic(0x1f, 0x7f);
+                        PlayJingleAndLowerMusic(MUSIC_SEQ_FIELD_ENTER_JINGLE, 0x7f);
                     }
                     break;
                 case 1:
@@ -941,12 +941,12 @@ s32 LoadField(void *args) {
                 case 7:
                 default:
                     if (GetLastActivityDogSlot() >= 0) {
-                        PlayJingleAndLowerMusic(0x1f, 0x7f);
+                        PlayJingleAndLowerMusic(MUSIC_SEQ_FIELD_ENTER_JINGLE, 0x7f);
                     }
                     break;
             }
             if (IsTitlePending()) {
-                PlayMusicEx(0, 0x46, 0);
+                PlayMusicEx(MUSIC_SEQ_TITLE, 0x46, 0);
             }
             break;
         case 0xc:
@@ -954,24 +954,24 @@ s32 LoadField(void *args) {
             switch (slotValue) {
                 default:
                     if (slotValue == 2) {
-                        PlayMusicEx(0x23, 0x7f, 0);
+                        PlayMusicEx(MUSIC_SEQ_WALK_MEET_LEVEL_2, 0x7f, 0);
                     }
                     break;
                 case 1:
-                    PlayMusicEx(0x24, 0x7f, 0);
+                    PlayMusicEx(MUSIC_SEQ_WALK_MEET_LEVEL_1, 0x7f, 0);
                     break;
                 case 0:
-                    PlayMusicEx(0x22, 0x7f, 0);
+                    PlayMusicEx(MUSIC_SEQ_WALK_MEET_LEVEL_0, 0x7f, 0);
                     break;
             }
             break;
         case 7:
-            PlayMusicEx(0x1b, 0x7f, 0);
+            PlayMusicEx(MUSIC_SEQ_WALK, 0x7f, 0);
             break;
         case 1:
         case 3:
         case 4:
-            PlayMusicEx(5, 0x64, 0);
+            PlayMusicEx(MUSIC_SEQ_COMPE, 0x64, 0);
             PlayAreaRampedSound(0, 0x64, 0x3c);
             break;
         case 0xc002:
@@ -979,17 +979,17 @@ s32 LoadField(void *args) {
             PlayAreaRampedSound(0, 0x6e, 0x3c);
             break;
         case 0x8003:
-            PlayMusicEx(5, 0x7f, 0);
+            PlayMusicEx(MUSIC_SEQ_COMPE, 0x7f, 0);
             PlayAreaRampedSound(0, 0x50, 0x3c);
             break;
         case 0x11:
             eventKind = soundSetup->mEventKind;
             switch (eventKind) {
                 case 2:
-                    StartScreenSound(1);
+                    StartScreenSound(SCREEN_SOUND_EVENT_KIND_2);
                     break;
                 case 3:
-                    StartScreenSound(2);
+                    StartScreenSound(SCREEN_SOUND_EVENT_KIND_3);
                     break;
             }
             break;

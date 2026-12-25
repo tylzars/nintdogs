@@ -228,7 +228,7 @@ void UpdateFriendInfoSceneMain(struct FriendInfoScene *scene) {
                     PressButton(&scene->mButton, touchX, touchY);
                     scene->mNextState = FRIEND_INFO_STATE_PRESS;
                     SetKeepTouchEnabled(FALSE);
-                    PlayCommonSound(0x2a);
+                    PlayCommonSound(COMMON_SOUND_INFO_BUTTON);
                 }
             }
             break;

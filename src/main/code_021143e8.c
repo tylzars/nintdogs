@@ -5,6 +5,7 @@
 #include "code_020a7924.h"
 #include "main/code_020a8df4.h"
 #include "main/code_02114048.h"
+#include "main/data_021314d4.h"
 
 void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
     InitItem(item, 0);
@@ -24,7 +25,7 @@ void InitBallAItem(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitBallDItem(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 2);
+    InitItem(item, ITEM_KIND_SOUND_BALL);
     item->mEnterStateCallback = EnterBallState;
     item->mUpdateStateCallback = UpdateBallState;
     item->mRemoveCallback = RemoveBallItem;

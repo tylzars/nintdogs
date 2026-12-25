@@ -264,7 +264,7 @@ void BlowBubble(struct ItemObject *item) {
         work->mSpawnTimer--;
         return;
     }
-    if (!(gFieldControl->mMicFlags & 2)) {
+    if (!(gFieldControl->mMicFlags & FIELD_MIC_LONG_SOUND)) {
         return;
     }
     count = GetItemObjectCount(0x45);

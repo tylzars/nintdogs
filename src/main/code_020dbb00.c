@@ -66,15 +66,15 @@ void ScoreDiscCatch(s32 catchKind) {
         case 0:
         case 1:
             ShowDcPoints(3, gainedPoints);
-            PlayAreaLevelSound(8, rank);
+            PlayAreaLevelSound(AREA_LEVEL_SOUND_DISC_CATCH_GRADE_3, rank);
             break;
         case 2:
             ShowDcPoints(2, gainedPoints);
-            PlayAreaLevelSound(9, gainedPoints);
+            PlayAreaLevelSound(AREA_LEVEL_SOUND_DISC_CATCH_GRADE_2, gainedPoints);
             break;
         case 3:
             ShowDcPoints(1, gainedPoints);
-            PlayAreaLevelSound(0xa, gainedPoints);
+            PlayAreaLevelSound(AREA_LEVEL_SOUND_DISC_CATCH_GRADE_1, gainedPoints);
             break;
     }
     SetScriptLine(9);

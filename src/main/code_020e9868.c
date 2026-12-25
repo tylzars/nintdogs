@@ -491,7 +491,7 @@ void UpdateTitleFieldState(struct FieldControl *control) {
             StartFieldLeave(control, 0);
             control->mStateFrames = 0;
             StopMusic(0x78);
-            PlayCommonSound(0x40);
+            PlayCommonSound(COMMON_SOUND_HOME_ENTER);
             RequestHomeScene();
             return;
         case 4:

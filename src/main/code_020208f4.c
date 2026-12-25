@@ -3768,7 +3768,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             RequestDogTrick(dog, heard, 0);
             break;
         case 3:
-            if (heard != -2 && heard != -5) {
+            if (heard != -2 && heard != FIELD_HEARD_SOUND) {
                 return;
             }
             if (IsVoiceIgnoredState(dog)) {
@@ -3781,7 +3781,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
             struct ItemObject *controlItem;
             BOOL isHolder;
 
-            if (heard != -2 && heard != -5 && !IsVoiceTrick1Slot(dog, heard)) {
+            if (heard != -2 && heard != FIELD_HEARD_SOUND && !IsVoiceTrick1Slot(dog, heard)) {
                 return;
             }
             isHolder = FALSE;
@@ -3866,7 +3866,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                 if (IsVoiceTrick1Slot(dog, heard) && isHeardByDog) {
                     hasHeardBit = TRUE;
                 }
-                if (heard != -2 && heard != -5 && !hasHeardBit) {
+                if (heard != -2 && heard != FIELD_HEARD_SOUND && !hasHeardBit) {
                     return;
                 }
                 if (isOwnItem) {
@@ -3887,7 +3887,7 @@ void UpdateDogVoiceReaction(struct DogObject *dog) {
                 } else {
                     ClearRecentTargets(dog);
                 }
-            } else if (heard == -2 || heard == -5) {
+            } else if (heard == -2 || heard == FIELD_HEARD_SOUND) {
                 if (dog->mDogIndex != gDogManager->mFocusDogIndex && (dog->mAction == 0x6f || dog->mAction <= 0)) {
                     if (heardFlag > 0) {
                         dog->mPromptKind = 2;
@@ -11092,9 +11092,9 @@ void ProcessDogEvent6(struct DogObject *dog) {
         SetRoadScrollSpeed(0);
     }
     switch (gMusicMode.mMode) {
-        case 3:
-        case 4:
-            SetMusicMode(1);
+        case MUSIC_MODE_WALK_RANDOM_STOP:
+        case MUSIC_MODE_WALK_MARK_STOP:
+            SetMusicMode(MUSIC_MODE_WALK);
             break;
     }
     if (IsTakeWalkActive() && gFieldSetup->mMode == 9) {
@@ -15056,7 +15056,7 @@ void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, BOOL with
                                   gEmitter109Point2Callbacks[dog->mDogIndex]);
             break;
     }
-    PlayCommonSound(0x42);
+    PlayCommonSound(COMMON_SOUND_DOG_PET_EFFECT);
     if (!withEmitters) {
         return;
     }

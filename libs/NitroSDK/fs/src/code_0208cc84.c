@@ -507,7 +507,7 @@ void InitMusic(void) {
     music->mUnk_104 = 0;
     mode->mIsTrack3On = FALSE;
     mode->mIsTrack5On = FALSE;
-    mode->mMode = -1;
+    mode->mMode = MUSIC_MODE_NONE;
     jingle->mMusicDivisor = 4;
     jingle->mRestoreFrameCount = 0x3c;
     jingle->mIsRestorePending = FALSE;
@@ -584,7 +584,7 @@ static inline BOOL StopMusic_inline(s32 frames) {
     music = &gMusic;
     stoppedRecord = StopRecordSound(frames);
     handle = music->mMusicHandle;
-    gMusicMode.mMode = -1;
+    gMusicMode.mMode = MUSIC_MODE_NONE;
     if (handle != NULL && !stoppedRecord) {
         NNS_SndPlayerStopSeq(&music->mMusicHandle, frames);
         music->mIsTrackMixOn = FALSE;
@@ -595,14 +595,14 @@ static inline BOOL StopMusic_inline(s32 frames) {
 
 BOOL PlayMusic(s32 seqNo) {
     switch (seqNo) {
-        case 0x2d:
-            StopAreaSound(7, 0);
+        case MUSIC_SEQ_DS_FREE_TIME_UP:
+            StopAreaSound(AREA_SOUND_TIME_UP, 0);
             StopAreaSound(6, 0);
-            PlayAreaSound(0xd);
+            PlayAreaSound(AREA_SOUND_DS_FREE_TIME_UP_MUSIC);
             MoveAreaSoundVolume(0, 0x6e, 0x78);
             break;
-        case 0x36:
-            PlayAreaSound(0xb);
+        case MUSIC_SEQ_DS_POINT_FREE_BG3:
+            PlayAreaSound(AREA_SOUND_DS_POINT_FREE_BG3_MUSIC);
             break;
     }
     return PlayMusicEx(seqNo, 0x7f, 0);
@@ -614,14 +614,14 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
 
     music = &gMusic;
     mode = &gMusicMode;
-    if (seqNo == 5 && gSoundWork.mIsOnWalk) {
+    if (seqNo == MUSIC_SEQ_COMPE && gSoundWork.mIsOnWalk) {
         return FALSE;
     }
     if (music->mMusicHandle != NULL) {
         if (seqNo == GetSndSeqNo(&music->mMusicHandle)) {
-            if (seqNo == 0x36) {
+            if (seqNo == MUSIC_SEQ_DS_POINT_FREE_BG3) {
                 NNS_SndPlayerStopSeq(&music->mMusicHandle, 0);
-            } else if (seqNo == 0x29) {
+            } else if (seqNo == MUSIC_SEQ_DS_POINT_SOUND_BG2) {
                 NNS_SndPlayerStopSeq(&music->mMusicHandle, 0);
             } else {
                 return FALSE;
@@ -652,18 +652,18 @@ BOOL PlayMusicEx(s32 seqNo, s32 volume, s32 frames) {
             gMusic.mUnmutePercent = 0x64;
         }
     }
-    SetTrackVolume_inline(&music->mMusicHandle, 0xffff, 0x7f);
-    if (seqNo == 0x1b) {
-        SetTrackVolume_inline(&music->mMusicHandle, 8, 0);
-        SetTrackVolume_inline(&music->mMusicHandle, 0x20, 0);
+    SetTrackVolume_inline(&music->mMusicHandle, MUSIC_TRACK_ALL, 0x7f);
+    if (seqNo == MUSIC_SEQ_WALK) {
+        SetTrackVolume_inline(&music->mMusicHandle, MUSIC_TRACK_WALK_STOP, 0);
+        SetTrackVolume_inline(&music->mMusicHandle, MUSIC_TRACK_WALK_ITEM, 0);
         NNS_SndPlayerSetTrackMuteEx(&music->mMusicHandle, 0x10, 1);
         mode->mIsTrack3On = FALSE;
         mode->mIsTrack5On = FALSE;
-        mode->mMode = 0;
+        mode->mMode = MUSIC_MODE_WALK_UNSET;
     } else {
-        mode->mMode = -1;
-        if (seqNo == 0x1c) {
-            SetTrackVolume_inline(&music->mMusicHandle, 0x400, 0);
+        mode->mMode = MUSIC_MODE_NONE;
+        if (seqNo == MUSIC_SEQ_BATH) {
+            SetTrackVolume_inline(&music->mMusicHandle, MUSIC_TRACK_BATH, 0);
             music->mIsTrackMixOn = TRUE;
             music->mUnk_104 = 0;
         }
@@ -718,18 +718,18 @@ BOOL SetMusicMode(s16 mode) {
     }
     if (music->mMusicHandle != NULL) {
         switch (mode) {
-            case 1:
+            case MUSIC_MODE_WALK:
                 gMusicMode.mMode = mode;
                 gSoundWork.mIsOnWalk = TRUE;
                 isTrack3On = state->mIsTrack3On;
                 if (isTrack3On || state->mIsTrack5On) {
                     if (isTrack3On) {
-                        MoveMusicTrackVolume(music, 8, 0, 0x3c);
+                        MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_STOP, 0, 0x3c);
                         NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0x100);
                         state->mIsTrack3On = FALSE;
                     }
                     if (state->mIsTrack5On) {
-                        MoveMusicTrackVolume(music, 0x20, 0, 0x3c);
+                        MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_ITEM, 0, 0x3c);
                         NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0x100);
                         SetSndTrackParam1a(&music->mMusicHandle, 0x7ca2, 0);
                         state->mIsTrack5On = FALSE;
@@ -738,33 +738,33 @@ BOOL SetMusicMode(s16 mode) {
                     NNS_SndPlayerWriteVariable(&music->mMusicHandle, 0xc, mode);
                 }
                 return TRUE;
-            case 3:
-            case 4:
+            case MUSIC_MODE_WALK_RANDOM_STOP:
+            case MUSIC_MODE_WALK_MARK_STOP:
                 state->mMode = mode;
-                MoveMusicTrackVolume(music, 8, 0x7f, 0x3c);
+                MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_STOP, 0x7f, 0x3c);
                 NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0xf0);
                 state->mIsTrack3On = TRUE;
                 return TRUE;
-            case 5:
+            case MUSIC_MODE_WALK_ITEM:
                 state->mMode = mode;
-                MoveMusicTrackVolume(music, 0x20, 0x7f, 0x3c);
+                MoveMusicTrackVolume(music, MUSIC_TRACK_WALK_ITEM, 0x7f, 0x3c);
                 NNS_SndPlayerSetTempoRatio(&music->mMusicHandle, 0xe6);
                 SetSndTrackParam1a(&music->mMusicHandle, 0x7ca2, 0x46);
                 state->mIsTrack5On = TRUE;
                 return TRUE;
-            case 2:
-                state->mMode = 1;
+            case MUSIC_MODE_WALK_START:
+                state->mMode = MUSIC_MODE_WALK;
                 NNS_SndPlayerWriteVariable(&music->mMusicHandle, 0xc, 2);
                 return TRUE;
-            case 7:
+            case MUSIC_MODE_MEET_RESULT_2:
                 StopMusic_inline(0);
-                PlayMusicEx(0x33, 0x7f, 0);
+                PlayMusicEx(MUSIC_SEQ_MEET_RESULT_2, 0x7f, 0);
                 return TRUE;
-            case 8:
+            case MUSIC_MODE_MEET_RESULT_0:
                 StopMusic_inline(0);
-                PlayMusicEx(0x35, 0x7f, 0);
+                PlayMusicEx(MUSIC_SEQ_MEET_RESULT_0, 0x7f, 0);
                 return TRUE;
-            case 0:
+            case MUSIC_MODE_WALK_UNSET:
             case 6:
             default:
                 break;
@@ -780,7 +780,7 @@ void LowerMusicForMessage(void) {
     music = &gMusic;
     areaId = gSoundWork.mAreaId;
     if (!gSoundWork.mIsMuted) {
-        PlayCommonSound(7);
+        PlayCommonSound(COMMON_SOUND_MESSAGE_OPEN);
     }
     if (gSoundWork.mScreenSoundKind == 3) {
         return;
@@ -810,7 +810,7 @@ void RestoreMusicForMessage(void) {
     music = &gMusic;
     areaId = gSoundWork.mAreaId;
     if (!gSoundWork.mIsMuted) {
-        PlayCommonSound(8);
+        PlayCommonSound(COMMON_SOUND_MESSAGE_CLOSE);
     }
     if (gSoundWork.mScreenSoundKind == 3) {
         return;
@@ -916,14 +916,14 @@ BOOL PlayJingleAndLowerMusic(s32 seqNo, s32 volume) {
     music = &gMusic;
     jingle = &gJingle;
     switch (seqNo) {
-        case 0x1f:
+        case MUSIC_SEQ_FIELD_ENTER_JINGLE:
             if (!jingle->mCanPlayFieldEnterJingle) {
                 return FALSE;
             }
             StopSeqPlayersBySeqNoAndArc(SEQ_ARC_COMMON, 0x40, 0);
             jingle->mCanPlayFieldEnterJingle = FALSE;
-        case 0x1d:
-        case 0x1e:
+        case MUSIC_SEQ_NEW_ITEM_JINGLE:
+        case MUSIC_SEQ_TRICK_JINGLE:
             subHeap = gSoundWork.mSubHeap;
             if (gSoundWork.mAreaId != 0x18) {
                 ResetSoundSubHeap();
@@ -1001,7 +1001,7 @@ void UpdateItemMusic(Vec3 *pos) {
     farDistance = gAreaSounds[gSoundWork.mAreaId].mFarDistance;
     if (music->mIsItemMusicPending) {
         NNS_SndArcPlayerStartSeq(handle, music->mItemMusicSeqNo);
-        SetTrackVolume_inline(handle, 0xffff, 0x7f);
+        SetTrackVolume_inline(handle, MUSIC_TRACK_ALL, 0x7f);
         music->mItemMusicVolume = 0x7f;
         if (gSoundWork.mIsMuted) {
             MoveItemMusicPercent_inline2(0, 0);

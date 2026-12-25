@@ -11,6 +11,10 @@
 #define VOICE_STATE_LESSON_LISTENING 5
 #define VOICE_STATE_LESSON_CAPTURING 6
 
+#define VOICE_ERROR_NONE 0
+#define VOICE_ERROR_NO_MATCH (-1)
+#define VOICE_ERROR_AMBIGUOUS (-5)
+
 struct VoiceMatch {
     /* 0 */ s32 mEntryIndex;
     /* 4 */ s32 mEnvelopeScore;

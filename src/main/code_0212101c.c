@@ -95,10 +95,10 @@ void ChangeOptionBirthDate(u32 arrow, u8 *month, u8 *day) {
     *month = newMonth;
     *day = newDay;
     if (arrow <= 1) {
-        PlayCommonSound(0x19);
+        PlayCommonSound(COMMON_SOUND_VALUE_UP_OR_CHOICE);
         return;
     }
-    PlayCommonSound(0x1a);
+    PlayCommonSound(COMMON_SOUND_VALUE_DOWN);
 }
 
 void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
@@ -167,5 +167,5 @@ void InitOptionBirthScene(struct OptionBirthScene *sceneArg) {
     }
     PlaceKeepBackSlideOut();
     DrawOptionBirthScene(sceneArg);
-    PlayCommonSound(0x33);
+    PlayCommonSound(COMMON_SOUND_OPTION_BIRTH_OPEN);
 }

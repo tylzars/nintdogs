@@ -233,9 +233,9 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
             MIi_CpuClear16(hotelFill, &dogEntry->mDog, 0x85c);
             dogEntry->mDog.mBreed = 0xffff;
             return;
-        case 2:
+        case SAVE_BLOCK_SOUND_COL:
         case 3:
-        case 5:
+        case SAVE_BLOCK_HOTEL_SOUND_COL:
         case 6:
         default:
             return;
@@ -311,7 +311,7 @@ void WriteDogSaveFooters(s32 dogIndex) {
     blockIndex = dogIndex;
     WriteSaveEntryFooter(1, blockIndex, 0);
     for (entryIndex = 0; entryIndex < 0x14; entryIndex++) {
-        WriteSaveEntryFooter(2, blockIndex, entryIndex);
+        WriteSaveEntryFooter(SAVE_BLOCK_SOUND_COL, blockIndex, entryIndex);
     }
 }
 
@@ -322,7 +322,7 @@ void WriteHotelSaveFooters(s32 dogIndex) {
     blockIndex = dogIndex;
     WriteSaveEntryFooter(4, blockIndex, 0);
     for (entryIndex = 0; entryIndex < 0x14; entryIndex++) {
-        WriteSaveEntryFooter(5, blockIndex, entryIndex);
+        WriteSaveEntryFooter(SAVE_BLOCK_HOTEL_SOUND_COL, blockIndex, entryIndex);
     }
 }
 
@@ -339,7 +339,7 @@ void WriteAllSaveFooters(BOOL isRegistryValid) {
     }
     for (soundDog = 0; soundDog < 3; soundDog++) {
         for (soundIndex = 0; soundIndex < 0x14; soundIndex++) {
-            WriteSaveEntryFooter(2, soundDog, soundIndex);
+            WriteSaveEntryFooter(SAVE_BLOCK_SOUND_COL, soundDog, soundIndex);
         }
     }
     WriteSaveEntryFooterEx(0, 0, 0, isRegistryValid);
@@ -350,7 +350,7 @@ void WriteAllSaveFooters(BOOL isRegistryValid) {
     }
     for (hotelSoundDog = 0; hotelSoundDog < 5; hotelSoundDog++) {
         for (hotelSoundIndex = 0; hotelSoundIndex < 0x14; hotelSoundIndex++) {
-            WriteSaveEntryFooter(5, hotelSoundDog, hotelSoundIndex);
+            WriteSaveEntryFooter(SAVE_BLOCK_HOTEL_SOUND_COL, hotelSoundDog, hotelSoundIndex);
         }
     }
 }

@@ -158,7 +158,7 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             }
             scene->mStateFrames = 0;
             scene->mState = 1;
-            PlayCommonSound(3);
+            PlayCommonSound(COMMON_SOUND_DOG_SELECT);
             SetCellVisible(2, 0x12, TRUE);
             SetCellVisible(2, (u16) (*dogIndex + 3), FALSE);
             SetCellVisible(2, (u16) (*dogIndex + 6), TRUE);

@@ -100,13 +100,13 @@ void InitFriendListScene(struct FriendListScene *scene) {
     friendCount = scene->mFriendCount;
     soundId = -1;
     if (friendCount == 1) {
-        soundId = 0x47;
+        soundId = COMMON_SOUND_FRIEND_LIST_ONE_ROW;
     } else if (friendCount == 2) {
-        soundId = 0x48;
+        soundId = COMMON_SOUND_FRIEND_LIST_TWO_ROWS;
     } else if (friendCount == 3) {
-        soundId = 0x49;
+        soundId = COMMON_SOUND_FRIEND_LIST_THREE_ROWS;
     } else if (friendCount >= 4) {
-        soundId = 0x4a;
+        soundId = COMMON_SOUND_FRIEND_LIST_FOUR_ROWS;
     }
     if (soundId <= 0) {
         return;
@@ -241,7 +241,7 @@ void UpdateFriendListSceneMain(struct FriendListScene *scene) {
                 SetCellPalette(2, (u16) (slot + 6), 2);
                 SetCellOffset(2, (u16) (slot + 0xc), 2, 2);
                 SetCellOffset(2, (u16) (u32) (slot + 6), 2, 2);
-                PlayCommonSound(2);
+                PlayCommonSound(COMMON_SOUND_SELECT);
                 *savedScroll = scene->mScrollList.mScroll;
                 scene->mState = FRIEND_LIST_STATE_FLASH;
                 return;

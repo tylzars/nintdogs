@@ -98,9 +98,9 @@ void StartFieldLeave(struct FieldControl *control, s32 screens) {
     if (screens & TRUE) {
         StartWipeToFaded();
         if ((reg_GX_POWCNT & 0x8000) >> 0xf == 1) {
-            PlayCommonSound(0x28);
+            PlayCommonSound(COMMON_SOUND_FIELD_LEAVE_TOUCH_ON_SUB);
         } else {
-            PlayCommonSound(0x44);
+            PlayCommonSound(COMMON_SOUND_FIELD_LEAVE_TOUCH_ON_MAIN);
         }
     } else if (screens & 2) {
         StartSubFadeToFadedPositive(0x14);
@@ -229,7 +229,7 @@ void UpdateHeardInput(struct FieldControl *control) {
                 control->mHeardDogMask |= (1 << dog);
             }
         } else if (voice->mUnmatchedSound) {
-            control->mHeardIndex = -5;
+            control->mHeardIndex = FIELD_HEARD_SOUND;
             control->mHeardDogMask = 0xffff;
             control->mHeardReaction = 1;
             control->mRecentHeardDogMask = control->mHeardDogMask;
@@ -440,10 +440,10 @@ void UpdateFieldControl(struct FieldControl *control) {
     micInput = gMicRecognizer->mBlowResult;
     control->mMicFlags = 0;
     if (IsShortLoudSoundEnded(micInput) != 0) {
-        control->mMicFlags |= 1;
+        control->mMicFlags |= FIELD_MIC_SHORT_SOUND;
     }
     if (IsLoudSoundSustained(micInput) != 0) {
-        control->mMicFlags |= 2;
+        control->mMicFlags |= FIELD_MIC_LONG_SOUND;
     }
     if ((control->mFlags & 2) != 0 && control->mStep == 1) {
         control->mHeardIndex = -1;

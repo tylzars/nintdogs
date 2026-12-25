@@ -249,13 +249,13 @@ BOOL PrintMessageWindow(struct MessageWindow *window) {
     soundKind = tagResult.mSoundIndex;
     switch (soundKind) {
         case 0:
-            PlayCommonSound(9);
+            PlayCommonSound(COMMON_SOUND_MESSAGE_TAG_0);
             break;
         case 1:
-            PlayCommonSound(0xa);
+            PlayCommonSound(COMMON_SOUND_MESSAGE_TAG_1);
             break;
         case 2:
-            PlayCommonSound(0xb);
+            PlayCommonSound(COMMON_SOUND_MESSAGE_TAG_2);
             break;
     }
     window->mNextIsMainScreen = FALSE;
@@ -492,7 +492,7 @@ void UpdateMessageWindow(void) {
                     }
                     if (isDismissed) {
                         QueuePromptRows(gMessageWindow->mIsMainScreen, gMessageWindow->mPressedButtonScreenMap, 0x480);
-                        PlayCommonSound(0xe);
+                        PlayCommonSound(COMMON_SOUND_MESSAGE_ADVANCE);
                     }
                     break;
                 case 2:
@@ -506,7 +506,7 @@ void UpdateMessageWindow(void) {
                     if (isDismissed) {
                         QueueOtherButtonRows(gMessageWindow->mIsMainScreen, gMessageWindow->mPressedButtonScreenMap,
                                              0x480);
-                        PlayCommonSound(0xe);
+                        PlayCommonSound(COMMON_SOUND_MESSAGE_ADVANCE);
                     }
                     break;
                 case 3:
@@ -520,10 +520,10 @@ void UpdateMessageWindow(void) {
                         isDismissed = TRUE;
                         if (gMessageWindow->mChoice != 0) {
                             gMessageWindow->mBlendColorIndex = 0;
-                            PlayCommonSound(1);
+                            PlayCommonSound(COMMON_SOUND_CANCEL);
                         } else {
                             gMessageWindow->mBlendColorIndex = 1;
-                            PlayCommonSound(0);
+                            PlayCommonSound(COMMON_SOUND_CONFIRM);
                         }
                     }
                     break;
@@ -537,7 +537,7 @@ void UpdateMessageWindow(void) {
                     if (gMessageWindow->mChoice >= 0) {
                         isDismissed = TRUE;
                         gMessageWindow->mBlendColorIndex = 1;
-                        PlayCommonSound(0xc);
+                        PlayCommonSound(COMMON_SOUND_MESSAGE_SINGLE_CHOICE);
                     }
                     break;
             }

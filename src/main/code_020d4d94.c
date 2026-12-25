@@ -362,7 +362,7 @@ void UpdateSleep(void) {
             }
             gSleepState->mState = SLEEP_STATE_LID_CLOSED;
             gSleepState->mLidClosedFrames = 0;
-            PlayCommonSound(0x7f);
+            PlayCommonSound(COMMON_SOUND_LID_CLOSED);
             setup = gFieldSetup;
             kind = setup != NULL ? setup->mMode : 0xfff;
             delayFrames = kind == 0 ? 0xb4 : 0x3c;
@@ -402,7 +402,7 @@ void UpdateSleep(void) {
             }
             gSleepState->mState = SLEEP_STATE_LID_OPEN;
             gSleepState->mLidClosedFrames = 0;
-            PlayCommonSound(0x80);
+            PlayCommonSound(COMMON_SOUND_LID_OPENED);
             if (gDogManager != NULL) {
                 SetupDogsAfterSleep();
             }

@@ -83,7 +83,7 @@ void UpdateBalloonInflation(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    if ((gFieldControl->mMicFlags & 2) != 0) {
+    if ((gFieldControl->mMicFlags & FIELD_MIC_LONG_SOUND) != 0) {
         if (work->mShrinking) {
             item->mModelObject.mScale.x -= 0x29;
             if (item->mModelObject.mScale.x < 0x17b4) {

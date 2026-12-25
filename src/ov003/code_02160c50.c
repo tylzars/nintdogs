@@ -7,7 +7,7 @@
 static inline void StartDogLearnedEffect_inline(struct DogObject *dog) {
     CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
-    PlayJingleAndLowerMusic(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(MUSIC_SEQ_TRICK_JINGLE, 0x7f);
     ClearDogTrickCandidate(dog);
 }
 

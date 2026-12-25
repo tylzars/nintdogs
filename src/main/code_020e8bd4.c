@@ -82,7 +82,7 @@ void UpdateNewItemStep(struct FieldControl *control) {
             OpenMessageWindow(2, 0xce7, 0, GetNewItemMessageInsert, FALSE);
             EmitItemBoxOpenEffects(object);
             ResetFieldItem(control);
-            PlayJingleAndLowerMusic(0x1d, 0x7f);
+            PlayJingleAndLowerMusic(MUSIC_SEQ_NEW_ITEM_JINGLE, 0x7f);
             return;
         case 2:
             if (gMessageWindow->mIsClosed) {
@@ -409,11 +409,11 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                                 break;
                             default:
                                 if (firstResult == 2) {
-                                    SetMusicMode(7);
+                                    SetMusicMode(MUSIC_MODE_MEET_RESULT_2);
                                 }
                                 break;
                             case 0:
-                                SetMusicMode(8);
+                                SetMusicMode(MUSIC_MODE_MEET_RESULT_0);
                                 break;
                         }
                     }
@@ -436,11 +436,11 @@ void UpdateWalkMeetFieldState(struct FieldControl *control) {
                                 break;
                             default:
                                 if (lateResult == 2) {
-                                    SetMusicMode(7);
+                                    SetMusicMode(MUSIC_MODE_MEET_RESULT_2);
                                 }
                                 break;
                             case 0:
-                                SetMusicMode(8);
+                                SetMusicMode(MUSIC_MODE_MEET_RESULT_0);
                                 break;
                         }
                     }

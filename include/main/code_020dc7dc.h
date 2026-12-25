@@ -8,6 +8,11 @@
 #define AGILITY_END_COURSE_DONE 1
 #define AGILITY_END_TIME_OUT 2
 
+#define FIELD_MIC_SHORT_SOUND 1
+#define FIELD_MIC_LONG_SOUND 2
+
+#define FIELD_HEARD_SOUND (-5)
+
 struct ShortPair {
     /* 0 */ s16 mX;
     /* 2 */ s16 mY;

@@ -106,7 +106,7 @@ s32 RunField(void *args) {
         case 3:
         case 0x8003:
         case 0xc002:
-            StopAreaSound(0, 0x3c);
+            StopAreaSound(AREA_SOUND_FIELD_BACKGROUND, 0x3c);
             break;
     }
     RunFramesUntilFaded((void (*)()) UpdateField, UploadFieldFrame);

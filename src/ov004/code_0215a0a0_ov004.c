@@ -234,8 +234,8 @@ void InitWalkMap(void *heap) {
         if (gWalkMap->mRoute->mIsAfterMeet) {
             gWalkMap->mRoute->mIsAfterMeet = FALSE;
         } else {
-            PlayMusicEx(0x1b, 0x7f, 0);
-            SetMusicMode(2);
+            PlayMusicEx(MUSIC_SEQ_WALK, 0x7f, 0);
+            SetMusicMode(MUSIC_MODE_WALK_START);
         }
     } else {
         ResetWalkRoute();
@@ -247,7 +247,7 @@ void InitWalkMap(void *heap) {
         gWalkMap->mRoute->mStepGain = 5;
         gWalkMap->mRoute->mMarkCount = 0;
         gWalkMap->mRoute->mIsAfterMeet = FALSE;
-        PlayMusicEx(0x1b, 0x7f, 0);
+        PlayMusicEx(MUSIC_SEQ_WALK, 0x7f, 0);
         gWalkMap->mRoute->mIsFacingLeft = TRUE;
         gWalkMap->mRoute->mUntouchedEffectBalance = 0;
         gWalkMap->mRoute->mUntouchedTotalBalance = 0;
@@ -1753,13 +1753,13 @@ void UpdateWalkRouteDraw(void) {
     if ((touch->mFlags & TOUCH_STATE_PRESSED) && button == 0) {
         ResetWalkRoute();
         gWalkMap->mResetButtonTimer = 20;
-        PlayAreaSound(2);
+        PlayAreaSound(AREA_SOUND_WALK_ROUTE_RESET);
         return;
     }
     if ((touch->mFlags & TOUCH_STATE_PRESSED) && button == 1) {
         gWalkMap->mEvent = 0;
         gWalkMap->mQuitButtonTimer = 20;
-        PlayCommonSound(4);
+        PlayCommonSound(COMMON_SOUND_KEEP_BACK);
         return;
     }
     if (touch->mFlags & TOUCH_STATE_DOWN) {
@@ -2057,7 +2057,7 @@ void UpdateWalkRouteConfirm(void) {
         }
         PickWalkMarkStops();
         PickWalkRandomStops();
-        SetMusicMode(1);
+        SetMusicMode(MUSIC_MODE_WALK);
         return;
     }
     if (gWalkMap->mAnswer == 2) {
@@ -2376,7 +2376,7 @@ void UpdateWalkAlongRoute(void) {
                     gWalkMap->mRoute->mIsStopped = TRUE;
                     StopRoadProgress();
                     handled = TRUE;
-                    SetMusicMode(4);
+                    SetMusicMode(MUSIC_MODE_WALK_MARK_STOP);
                     i = 7;
                 }
             }
@@ -2388,7 +2388,7 @@ void UpdateWalkAlongRoute(void) {
                     gWalkMap->mRoute->mIsStopped = TRUE;
                     StopRoadProgress();
                     handled = TRUE;
-                    SetMusicMode(3);
+                    SetMusicMode(MUSIC_MODE_WALK_RANDOM_STOP);
                     i = 7;
                 }
             }

@@ -226,7 +226,7 @@ void UpdateAgilityCompeTask(struct FieldModeWork *task) {
             }
             task->mState = AGILITY_WORK_RUN;
             task->mStateFrames = 0;
-            PlayAreaSound(5);
+            PlayAreaSound(AREA_SOUND_COMPE_START);
             gFieldControl->mFlags |= 1;
             gFieldControl->mFlags |= 2;
             StartAgilityRun();

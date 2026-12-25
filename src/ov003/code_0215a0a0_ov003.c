@@ -27,7 +27,7 @@ void EnterDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
     CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x47,
                           gRightOfDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x51);
+    PlayCommonSound(COMMON_SOUND_DOG_SURROUND_EFFECT);
 }
 
 void EnterDogTurningLessonOtherTrickStand(struct DogObject *dog) {

@@ -29,7 +29,7 @@ void UpdateDogWalkPoopRightEndB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetMusicMode(1);
+    SetMusicMode(MUSIC_MODE_WALK);
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         default:
@@ -57,7 +57,7 @@ void UpdateDogWalkPoopEndA(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetMusicMode(1);
+    SetMusicMode(MUSIC_MODE_WALK);
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         default:
@@ -138,7 +138,7 @@ void UpdateDogWalkPoopEndD(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetMusicMode(1);
+    SetMusicMode(MUSIC_MODE_WALK);
     coin = PickRandomBelow_inline(2);
     switch (coin) {
         default:

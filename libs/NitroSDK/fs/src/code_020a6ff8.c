@@ -45,15 +45,15 @@ static inline BOOL IsItemSoundPositional_inline(s32 kind) {
         case 0x58:
         case 0x59:
         case 0x5a:
-        case 0x5b:
-        case 0x5c:
-        case 0x5d:
-        case 0x5e:
-        case 0x5f:
-        case 0x60:
-        case 0x61:
-        case 0x62:
-        case 0x63:
+        case ITEM_KIND_RECORD_SE_1:
+        case ITEM_KIND_RECORD_SE_2:
+        case ITEM_KIND_RECORD_SE_3:
+        case ITEM_KIND_RECORD_SE_4:
+        case ITEM_KIND_RECORD_SE_5:
+        case ITEM_KIND_RECORD_SE_6:
+        case ITEM_KIND_RECORD_SE_7:
+        case ITEM_KIND_RECORD_SE_8:
+        case ITEM_KIND_RECORD_SE_9:
         case 0x64:
             return FALSE;
         default:

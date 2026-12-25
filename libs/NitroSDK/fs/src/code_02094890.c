@@ -26,7 +26,7 @@ static inline void ResetVoiceResult_inline(struct VoiceResult *result) {
         result->mMatches[index].mRankScore = zero;
     }
     result->mMatchCount = zero;
-    result->mError = -1;
+    result->mError = VOICE_ERROR_NO_MATCH;
 }
 
 void InitVoiceMatcher(void *buffer, u32 size) {
@@ -191,12 +191,12 @@ struct VoiceResult *MatchVoiceInput(struct VoiceEntry *input, struct VoiceDictio
     result->mMatchCount = scoredCount;
     if (scoredCount == 0 || (bestRank = result->mMatches[0].mRankScore) < dictionary->mScoreMargin + 0x4800) {
         result->mMatchCount = 0;
-        result->mError = -1;
+        result->mError = VOICE_ERROR_NO_MATCH;
     } else if (scoredCount > 1 && bestRank - result->mMatches[1].mRankScore < 0x600) {
         groupSize = gVoiceGroupSize;
         if (result->mMatches[0].mEntryIndex / groupSize != result->mMatches[1].mEntryIndex / groupSize) {
             result->mMatchCount = 0;
-            result->mError = -5;
+            result->mError = VOICE_ERROR_AMBIGUOUS;
         }
     }
     return &dictionary->mResult;

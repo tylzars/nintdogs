@@ -64,7 +64,7 @@ struct TuneNote *gDogTrickPattern;
 struct TuneRecorder gTuneRecorder;
 
 void RequestRecordDogAction(void) {
-    RequestAllDogsSoundAction(0x4f, 2, FALSE);
+    RequestAllDogsSoundAction(DOG_SOUND_ACTION_RECORD, 2, FALSE);
 }
 
 void RequestDogNoteEvent(struct DogObject *dog, s32 note) {

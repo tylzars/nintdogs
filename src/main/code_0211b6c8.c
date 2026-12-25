@@ -118,7 +118,7 @@ void InitOptionSystemScene(struct OptionSystemScene *scene) {
             }
         }
     }
-    PlayCommonSound(0x3c);
+    PlayCommonSound(COMMON_SOUND_OPTION_SYSTEM_OPEN);
 }
 
 void NopUpdateOptionSystemScene(void) {}
@@ -264,7 +264,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     }
                 }
                 scene->mNextState = 4;
-                PlayCommonSound(0x19);
+                PlayCommonSound(COMMON_SOUND_VALUE_UP_OR_CHOICE);
             } else {
                 exitIndex = -1;
                 if (rectId == 9) {
@@ -302,7 +302,7 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                             gSystemFlags.mPictoChatScanOn = FALSE;
                         }
                         scene->mNextState = 7;
-                        PlayCommonSound(0x3d);
+                        PlayCommonSound(COMMON_SOUND_PICTOCHAT_SEARCH_SET);
                     }
                 }
             } else if (UpdateButton(&scene->mButton) != NULL) {
@@ -318,14 +318,14 @@ void UpdateOptionSystemSceneMain(struct OptionSystemScene *scene) {
                     gSystemFlags.mPictoChatScanOn = TRUE;
                 }
                 scene->mNextState = 7;
-                PlayCommonSound(0x3d);
+                PlayCommonSound(COMMON_SOUND_PICTOCHAT_SEARCH_SET);
             }
             break;
         case 6:
             if (gMessageWindow->mIsClosed) {
                 scene->mNextState = 7;
                 scene->mSettings.mPictoChatSearch = 0;
-                PlayCommonSound(0x3d);
+                PlayCommonSound(COMMON_SOUND_PICTOCHAT_SEARCH_SET);
             }
             break;
         case 7:

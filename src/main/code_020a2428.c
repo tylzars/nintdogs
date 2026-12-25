@@ -217,7 +217,7 @@ static inline void WriteHotelDogRecords(u16 dogIndex) {
 
     QueueSaveEntry(4, dogIndex, 0, 1);
     for (i = 0; i < 0x14; i++) {
-        QueueSaveEntry(5, dogIndex, i, 1);
+        QueueSaveEntry(SAVE_BLOCK_HOTEL_SOUND_COL, dogIndex, i, 1);
     }
 }
 
@@ -226,7 +226,7 @@ static inline void WriteHomeDogRecords(u16 dogIndex) {
 
     QueueSaveEntry(1, dogIndex, 0, 1);
     for (i = 0; i < 0x14; i++) {
-        QueueSaveEntry(2, dogIndex, i, 1);
+        QueueSaveEntry(SAVE_BLOCK_SOUND_COL, dogIndex, i, 1);
     }
 }
 
@@ -311,7 +311,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     SetKeepTouchEnabled(FALSE);
                     SetCellPalette(2, (u16) scene->mHomeDogIndex, 1);
                     CloseMessageWindow();
-                    PlayCommonSound(3);
+                    PlayCommonSound(COMMON_SOUND_DOG_SELECT);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_HOTEL:
@@ -321,7 +321,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     SetKeepTouchEnabled(FALSE);
                     SetCellPalette(2, (u16) (scene->mHotelDogIndex + 3), 1);
                     CloseMessageWindow();
-                    PlayCommonSound(3);
+                    PlayCommonSound(COMMON_SOUND_DOG_SELECT);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
                 case PICK_SOURCE_BOTH:
@@ -340,7 +340,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     }
                     SetCellPalette(2, cell, 1);
                     CloseMessageWindow();
-                    PlayCommonSound(3);
+                    PlayCommonSound(COMMON_SOUND_DOG_SELECT);
                     scene->mState = HOTEL_SELECT_STATE_FLASH;
                     return;
             }
@@ -547,7 +547,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     break;
             }
             OpenMessageWindow(8, doneMessageId, NULL, tagFunc, NULL);
-            StopCommonSound(0x43, 0x1e);
+            StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             return;
         case HOTEL_SELECT_STATE_DONE_MESSAGE:
             if (!gMessageWindow->mIsClosed) {
@@ -611,7 +611,7 @@ void UpdateHotelSelectSceneMain(struct HotelSelectScene *scene, s32 pickedCell) 
                     }
                     break;
             }
-            PlayCommonSound(0x43);
+            PlayCommonSound(COMMON_SOUND_SAVING);
             scene->mState = HOTEL_SELECT_STATE_SAVE_WAIT;
             return;
         case HOTEL_SELECT_STATE_SHOW_DOG:

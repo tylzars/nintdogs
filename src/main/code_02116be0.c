@@ -7,6 +7,7 @@
 #include "main/code_02117310.h"
 #include "vram_transfer_queue.h"
 #include "code_02073968.h"
+#include "main/data_021314d4.h"
 
 const u16 gRecordDiscColors[4][4] = {{0x14a5, 0x398c, 0x199a, 0x199a},
                                      {0x14a5, 0x398c, 0x7a04, 0x5163},
@@ -69,47 +70,47 @@ void InitRecordItem5a(struct ItemObject *item, NNSFndHeapHandle heap) {
 }
 
 void InitRecordItem5b(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x5b);
+    InitItem(item, ITEM_KIND_RECORD_SE_1);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem5c(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x5c);
+    InitItem(item, ITEM_KIND_RECORD_SE_2);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem5d(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x5d);
+    InitItem(item, ITEM_KIND_RECORD_SE_3);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem5e(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x5e);
+    InitItem(item, ITEM_KIND_RECORD_SE_4);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem5f(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x5f);
+    InitItem(item, ITEM_KIND_RECORD_SE_5);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem60(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x60);
+    InitItem(item, ITEM_KIND_RECORD_SE_6);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem61(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x61);
+    InitItem(item, ITEM_KIND_RECORD_SE_7);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem62(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x62);
+    InitItem(item, ITEM_KIND_RECORD_SE_8);
     InitRecordItem(item, heap, 2);
 }
 
 void InitRecordItem63(struct ItemObject *item, NNSFndHeapHandle heap) {
-    InitItem(item, 0x63);
+    InitItem(item, ITEM_KIND_RECORD_SE_9);
     InitRecordItem(item, heap, 2);
 }
 

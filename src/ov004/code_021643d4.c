@@ -1540,7 +1540,7 @@ void UpdateDogWalkItemWalkOn(struct DogObject *dog) {
     if (dog->mState == DOG_STATE_WALK_ITEM_WALK_ON) {
         return;
     }
-    SetMusicMode(1);
+    SetMusicMode(MUSIC_MODE_WALK);
 }
 
 void UpdateDogWalkRoadWalk(struct DogObject *dog) {
@@ -2588,7 +2588,7 @@ void UpdateDogWalkPoopLeftEndB(struct DogObject *dog) {
     if (!IsDogAnimAtEnd(dog)) {
         return;
     }
-    SetMusicMode(1);
+    SetMusicMode(MUSIC_MODE_WALK);
     roll = PickRandomBelow_inline(2);
     switch (roll) {
         default:

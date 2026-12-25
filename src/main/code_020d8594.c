@@ -318,7 +318,7 @@ BOOL RepairSaveData(struct BootScreen *screen) {
     }
     for (hotelCheckIndex = 0; hotelCheckIndex < 5; hotelCheckIndex++) {
         checkedDog = GetHotelDog(hotelCheckIndex);
-        loadResult = LoadSaveBlock(screen->mSaveHeap, 5, (u16) hotelCheckIndex);
+        loadResult = LoadSaveBlock(screen->mSaveHeap, SAVE_BLOCK_HOTEL_SOUND_COL, (u16) hotelCheckIndex);
         if (checkedDog->mBreed != 0xffff && loadResult == 1) {
             ResetHotelDog(hotelCheckIndex);
             intact = FALSE;
@@ -507,7 +507,7 @@ static inline void StartSaveDataReset(struct BootScreen *screen) {
         screen->mState = 5;
         screen->mStateFrames = 0;
         OpenMessageWindow(1, 0x835, 1, NULL, NULL);
-        PlayCommonSound(0x43);
+        PlayCommonSound(COMMON_SOUND_SAVING);
         InvalidateSaveEntry(0, 0, 0);
         StartSaveQueue();
         QueueSaveEntry(0, 0, 0, 1);
@@ -595,7 +595,7 @@ void UpdateBootScreen(void) {
                 screen->mState = 10;
                 screen->mStateFrames = 0;
                 CloseMessageWindow();
-                StopCommonSound(0x43, 0x1e);
+                StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             } else {
                 screen->mState = 7;
                 screen->mStateFrames = 0;
@@ -611,7 +611,7 @@ void UpdateBootScreen(void) {
             screen->mState = 10;
             screen->mStateFrames = 0;
             CloseMessageWindow();
-            StopCommonSound(0x43, 0x1e);
+            StopCommonSound(COMMON_SOUND_SAVING, 0x1e);
             break;
         case 8: {
             BOOL intact;
@@ -653,7 +653,7 @@ void UpdateBootScreen(void) {
                 screen->mStateFrames = 0;
                 WriteAllSaveFooters(TRUE);
                 OpenMessageWindow(1, 0x835, 1, NULL, NULL);
-                PlayCommonSound(0x43);
+                PlayCommonSound(COMMON_SOUND_SAVING);
                 QueueAllSaveData(1);
             }
             break;
@@ -1774,7 +1774,7 @@ struct Field *CreateField(NNSFndHeapHandle heap, s32 fieldKind, s32 dogClass) {
     field = HeapAlloc(heap, 0x2c);
     InitField(field, fieldKind, dogClass);
     if (gFieldSetup->mMode == 0xd && !HasAnyDog()) {
-        StartScreenSound(0);
+        StartScreenSound(SCREEN_SOUND_NO_DOG);
     } else {
         LoadAreaSound(field->mFieldIndex);
     }

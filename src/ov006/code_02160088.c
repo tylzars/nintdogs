@@ -188,9 +188,10 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     if (hurdle->mSoundPlayed) {
         return;
     }
-    PlayAreaLevelSound(0xe, FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.z, hurdle->mBarVelocity.z) +
-                                    (MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.x, hurdle->mBarVelocity.x) +
-                                     MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.y, hurdle->mBarVelocity.y))));
+    PlayAreaLevelSound(AREA_LEVEL_SOUND_HURDLE_BAR,
+                       FX_Sqrt(MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.z, hurdle->mBarVelocity.z) +
+                               (MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.x, hurdle->mBarVelocity.x) +
+                                MUL_FIXED12_ROUNDED(hurdle->mBarVelocity.y, hurdle->mBarVelocity.y))));
     hurdle->mSoundPlayed = TRUE;
 }
 

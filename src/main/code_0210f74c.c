@@ -267,7 +267,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                             work->mSpinTurn = -0x4cd;
                         }
                         PlayItemSound(&item->mSound, 0xa);
-                        work->mSoundIndex = 0xa;
+                        work->mSoundIndex = CAR_SOUND_HIT_SOFT;
                     } else if (impact < 0x59a) {
                         RequestDogHitEvent(item, dog, 3);
                         work->mSpinTimer = 0x32;
@@ -277,7 +277,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                             work->mSpinTurn = -0x800;
                         }
                         PlayItemSound(&item->mSound, 9);
-                        work->mSoundIndex = 9;
+                        work->mSoundIndex = CAR_SOUND_HIT_MEDIUM;
                     } else {
                         RequestDogHitEvent(item, dog, 4);
                         work->mSpinTimer = 0x50;
@@ -287,7 +287,7 @@ void BounceCarOffDog(struct ItemObject *item, Vec3 *push) {
                             work->mSpinTurn = -0xccd;
                         }
                         PlayItemSound(&item->mSound, 8);
-                        work->mSoundIndex = 8;
+                        work->mSoundIndex = CAR_SOUND_HIT_HARD;
                     }
                 }
             }
@@ -344,7 +344,7 @@ void BounceCarOffWall(struct ItemObject *item, Vec3 *push) {
         absSpeed = -absSpeed;
     }
     if (absSpeed > 0xa4) {
-        work->mSoundIndex = 1;
+        work->mSoundIndex = CAR_SOUND_WALL;
     }
     if (item->mStatus.mActiveFrames == 0x3c) {
         item->mStatus.mActiveFrames = 0;

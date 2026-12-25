@@ -45,14 +45,14 @@ void UpdateDogInfoSceneMain(struct DogInfoScene *scene) {
                 scene->mChoice = 0;
                 scene->mNextState = 1;
                 SetKeepTouchEnabled(FALSE);
-                PlayCommonSound(0x2a);
+                PlayCommonSound(COMMON_SOUND_INFO_BUTTON);
             } else if (rectId == 1) {
                 InitButton(&scene->mButton, 2, 1, TRUE, 0, 1, FALSE, 0, 0, 0xa, 0xa);
                 PressButton(&scene->mButton, touchX, touchY);
                 scene->mChoice = 1;
                 scene->mNextState = 1;
                 SetKeepTouchEnabled(FALSE);
-                PlayCommonSound(0x2a);
+                PlayCommonSound(COMMON_SOUND_INFO_BUTTON);
             }
             return;
         case 1:

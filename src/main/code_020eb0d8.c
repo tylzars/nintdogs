@@ -109,7 +109,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             return;
         case 5:
             if (gMessageWindow->mIsDismissed) {
-                PlayCommonSound(0x29);
+                PlayCommonSound(COMMON_SOUND_KEEP_TRICK_BUTTON);
             }
             if (!gMessageWindow->mIsClosed) {
                 return;
@@ -264,7 +264,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             dogSlot = (u16) gFieldControl->mTutorialDogIndex;
             QueueSaveEntry(1, dogSlot, 0, 1);
             for (trick = 0; trick < 0x14; trick++) {
-                QueueSaveEntry(2, dogSlot, trick, 1);
+                QueueSaveEntry(SAVE_BLOCK_SOUND_COL, dogSlot, trick, 1);
             }
             WaitSaveQueue();
             CloseMessageWindow();
@@ -483,7 +483,7 @@ void UpdateTutorialStep(struct FieldControl *control) {
             voiceSlot = (u16) gFieldControl->mTutorialDogIndex;
             QueueSaveEntry(1, voiceSlot, 0, 1);
             for (voiceTrick = 0; voiceTrick < 0x14; voiceTrick++) {
-                QueueSaveEntry(2, voiceSlot, voiceTrick, 1);
+                QueueSaveEntry(SAVE_BLOCK_SOUND_COL, voiceSlot, voiceTrick, 1);
             }
             WaitSaveQueue();
             CloseMessageWindow();

@@ -65,7 +65,7 @@ void ResetAllSaveData(void) {
     }
     for (soundDog = 0; soundDog < 3; soundDog++) {
         for (trick = 0; trick < 0x14; trick++) {
-            ResetSaveEntry(2, soundDog, trick);
+            ResetSaveEntry(SAVE_BLOCK_SOUND_COL, soundDog, trick);
         }
     }
     ResetSaveEntry(3, 0, 0);
@@ -74,7 +74,7 @@ void ResetAllSaveData(void) {
     }
     for (hotelDog = 0; hotelDog < 5; hotelDog++) {
         for (hotelTrick = 0; hotelTrick < 0x14; hotelTrick++) {
-            ResetSaveEntry(5, hotelDog, hotelTrick);
+            ResetSaveEntry(SAVE_BLOCK_HOTEL_SOUND_COL, hotelDog, hotelTrick);
         }
     }
 }
@@ -86,7 +86,7 @@ void ResetDogSaveData(s32 dogSlot) {
     slot = dogSlot;
     ResetSaveEntry(1, slot, 0);
     for (i = 0; i < 0x14; i++) {
-        ResetSaveEntry(2, slot, i);
+        ResetSaveEntry(SAVE_BLOCK_SOUND_COL, slot, i);
     }
 }
 
@@ -97,7 +97,7 @@ void ResetHotelSaveData(s32 hotelSlot) {
     slot = hotelSlot;
     ResetSaveEntry(4, slot, 0);
     for (i = 0; i < 0x14; i++) {
-        ResetSaveEntry(5, slot, i);
+        ResetSaveEntry(SAVE_BLOCK_HOTEL_SOUND_COL, slot, i);
     }
 }
 

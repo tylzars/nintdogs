@@ -419,7 +419,7 @@ void UpdateTrickNameConfirmStep(struct FieldControl *control) {
             slot = dogIndex;
             QueueSaveEntry(1, slot, 0, 1);
             for (i = 0; i < 0x14; i++) {
-                QueueSaveEntry(2, slot, i, 1);
+                QueueSaveEntry(SAVE_BLOCK_SOUND_COL, slot, i, 1);
             }
             WaitSaveQueue();
             CloseMessageWindow();

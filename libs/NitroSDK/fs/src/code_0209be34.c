@@ -97,7 +97,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
                 scene->mState = 1;
                 break;
         }
-        PlayCommonSound(0x1d);
+        PlayCommonSound(COMMON_SOUND_SHOP_CONFIRM);
         OpenMessageWindow(8, messageId, messageArg, GetShopMessageInsert, FALSE);
         return;
     }
@@ -108,7 +108,7 @@ void UpdateShopDetailButtons(struct ShopDetailScene *scene) {
     scene->mState = 1;
     cancelCell = scene->mSingleItem == 0 ? !scene->mIsCanceled ? 9 : 0xc : !scene->mIsCanceled ? 2 : 5;
     SetCellVisible(2, cancelCell, TRUE);
-    PlayCommonSound(0x1e);
+    PlayCommonSound(COMMON_SOUND_SHOP_CANCEL);
     scene->mTouchX = touchX;
     scene->mTouchY = touchY;
 }
@@ -168,7 +168,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mRepeatStep = SHOP_REPEAT_ADD;
                         SetCellVisible(2, 4, TRUE);
                     } else {
-                        PlayCommonSound(0x20);
+                        PlayCommonSound(COMMON_SOUND_SHOP_QUANTITY_LIMIT);
                         OpenShopLimitMessage(scene);
                     }
                 }
@@ -179,7 +179,7 @@ void UpdateShopDetailQuantity(struct ShopDetailScene *scene) {
                         scene->mRepeatStep = SHOP_REPEAT_SUBTRACT;
                         SetCellVisible(2, 5, TRUE);
                     } else {
-                        PlayCommonSound(0x20);
+                        PlayCommonSound(COMMON_SOUND_SHOP_QUANTITY_LIMIT);
                     }
                 }
             }

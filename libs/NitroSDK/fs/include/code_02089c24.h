@@ -2,7 +2,17 @@
 
 #include "types.h"
 
+#define ITEM_KIND_SOUND_BALL 2
 #define ITEM_KIND_CAMERA 0x17
+#define ITEM_KIND_RECORD_SE_1 0x5b
+#define ITEM_KIND_RECORD_SE_2 0x5c
+#define ITEM_KIND_RECORD_SE_3 0x5d
+#define ITEM_KIND_RECORD_SE_4 0x5e
+#define ITEM_KIND_RECORD_SE_5 0x5f
+#define ITEM_KIND_RECORD_SE_6 0x60
+#define ITEM_KIND_RECORD_SE_7 0x61
+#define ITEM_KIND_RECORD_SE_8 0x62
+#define ITEM_KIND_RECORD_SE_9 0x63
 
 struct DogSaveData;
 

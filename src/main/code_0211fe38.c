@@ -107,7 +107,7 @@ void InitOwnerIconScene(struct OwnerIconScene *scene) {
     } else {
         SetCellVisible(2, 0x14, FALSE);
     }
-    PlayCommonSound(0x30);
+    PlayCommonSound(COMMON_SOUND_OWNER_ICON_OPEN);
 }
 
 void NopUpdateOwnerIconScene(void) {}
@@ -163,18 +163,18 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 2;
-                        PlayCommonSound(0);
+                        PlayCommonSound(COMMON_SOUND_CONFIRM);
                     } else if (rectId == 1) {
                         InitButton(&scene->mButton, 2, 1, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 2;
-                        PlayCommonSound(1);
+                        PlayCommonSound(COMMON_SOUND_CANCEL);
                     } else {
                         for (icon = 0; icon < 8; icon++) {
                             if (rectId == gOwnerIconRectIds[icon]) {
                                 scene->mProfile.mIconNo = icon + 1;
-                                PlayCommonSound(0x32);
+                                PlayCommonSound(COMMON_SOUND_OWNER_ICON_PICK);
                             }
                         }
                     }
@@ -190,7 +190,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 } else {
                     StartSubFadeToFadedPositive(0x14);
                     scene->mNextState = 4;
-                    PlayCommonSound(0x31);
+                    PlayCommonSound(COMMON_SOUND_OWNER_ICON_LEAVE);
                 }
             }
             break;
@@ -203,7 +203,7 @@ void UpdateOwnerIconSceneMain(struct OwnerIconScene *scene) {
                 }
                 StartSubFadeToFadedPositive(0x14);
                 scene->mNextState = 4;
-                PlayCommonSound(0x31);
+                PlayCommonSound(COMMON_SOUND_OWNER_ICON_LEAVE);
             }
             break;
         case 4:

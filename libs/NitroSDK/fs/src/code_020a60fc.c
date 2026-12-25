@@ -28,7 +28,7 @@ s32 GetItemCategory(s32 kind) {
     switch (kind) {
         case 0:
         case 1:
-        case 2:
+        case ITEM_KIND_SOUND_BALL:
         case 3:
             return 4;
         case 0x35:

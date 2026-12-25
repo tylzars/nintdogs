@@ -38,7 +38,7 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mPrevButtonDown = TRUE;
                 gTrainingBook->mNextPage = gTrainingBook->mPage - 1;
                 gTrainingBook->mNextState = 2;
-                PlaySound(0x47, 2);
+                PlaySound(SOUND_ARC_TRAINING_BOOK, 2);
                 SetKeepTouchEnabled(FALSE);
                 SetKeepTouchEnabled(FALSE);
             }
@@ -47,7 +47,7 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mNextButtonDown = TRUE;
                 gTrainingBook->mNextPage = gTrainingBook->mPage + 1;
                 gTrainingBook->mNextState = 2;
-                PlaySound(0x47, 3);
+                PlaySound(SOUND_ARC_TRAINING_BOOK, 3);
                 SetKeepTouchEnabled(FALSE);
                 SetKeepTouchEnabled(FALSE);
             }

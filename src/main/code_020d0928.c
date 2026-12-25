@@ -97,7 +97,7 @@ s32 LoadSaveBlock(void *heap, s32 kind, s32 index) {
         case 1:
             cardOffset = AddSaveOffset(0, index * 0x900);
             break;
-        case 2:
+        case SAVE_BLOCK_SOUND_COL:
             cardOffset = AddSaveOffset(0x1b00, index * 0x1ea0);
             break;
         case 6:
@@ -109,7 +109,7 @@ s32 LoadSaveBlock(void *heap, s32 kind, s32 index) {
         case 4:
             cardOffset = AddSaveOffset(0x7700, index * 0x900);
             break;
-        case 5:
+        case SAVE_BLOCK_HOTEL_SOUND_COL:
             cardOffset = AddSaveOffset(0xa400, index * 0x1ea0);
             break;
     }
@@ -139,7 +139,7 @@ s32 LoadDogBlock(s32 dogSlot) {
 }
 
 s32 LoadSoundColBlock(s32 dogSlot) {
-    return LoadSaveBlock(gSaveHeap, 2, (u16) dogSlot);
+    return LoadSaveBlock(gSaveHeap, SAVE_BLOCK_SOUND_COL, (u16) dogSlot);
 }
 
 BOOL IsRegistryValid(void) {
@@ -165,14 +165,14 @@ s32 LoadAllSaveBlocks(void *heap) {
         LoadSaveBlock(gSaveHeap, 1, (u16) (s16) dogSlot);
     }
     for (soundSlot = 0; soundSlot < 3; soundSlot++) {
-        LoadSaveBlock(gSaveHeap, 2, (u16) (s16) soundSlot);
+        LoadSaveBlock(gSaveHeap, SAVE_BLOCK_SOUND_COL, (u16) (s16) soundSlot);
     }
     LoadSaveBlock(heap, 3, 0);
     for (hotelSlot = 0; hotelSlot < 5; hotelSlot++) {
         LoadSaveBlock(heap, 4, hotelSlot);
     }
     for (hotelSound = 0; hotelSound < 5; hotelSound = next >> 0x10) {
-        LoadSaveBlock(heap, 5, hotelSound);
+        LoadSaveBlock(heap, SAVE_BLOCK_HOTEL_SOUND_COL, hotelSound);
         next = hotelSound + 1 << 0x10;
     }
     return next;
@@ -269,7 +269,7 @@ s32 QueueAllSaveData(s32 always) {
     }
     for (soundSlot = 0; soundSlot < 3; soundSlot++) {
         for (soundEntry = 0; soundEntry < 0x14; soundEntry++) {
-            soundBlock = GetSaveBlock(2, soundSlot);
+            soundBlock = GetSaveBlock(SAVE_BLOCK_SOUND_COL, soundSlot);
             if (soundBlock->mBuffers[0] != NULL && (always != 0 || soundBlock->mHeap != gSaveHeap)) {
                 QueueSaveEntryWrite(soundBlock, soundEntry, FALSE);
             }
@@ -292,7 +292,7 @@ s32 QueueAllSaveData(s32 always) {
     hotelSoundSlot = 0;
     while (hotelSoundSlot < 5) {
         for (hotelSoundEntry = 0; hotelSoundEntry < 0x14; hotelSoundEntry++) {
-            hotelSoundBlock = GetSaveBlock(5, hotelSoundSlot);
+            hotelSoundBlock = GetSaveBlock(SAVE_BLOCK_HOTEL_SOUND_COL, hotelSoundSlot);
             if (hotelSoundBlock->mBuffers[0] != NULL && (always != 0 || hotelSoundBlock->mHeap != gSaveHeap)) {
                 QueueSaveEntryWrite(hotelSoundBlock, hotelSoundEntry, FALSE);
             }

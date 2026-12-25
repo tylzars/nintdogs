@@ -10,7 +10,7 @@ static inline void EnterDogTurningLessonLearnedCommon_inline(struct DogObject *d
     RequestDogActionCamera(dog, pose);
     CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
     CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
-    PlayJingleAndLowerMusic(0x1e, 0x7f);
+    PlayJingleAndLowerMusic(MUSIC_SEQ_TRICK_JINGLE, 0x7f);
     ClearDogTrickCandidate(dog);
 }
 
@@ -96,7 +96,7 @@ static inline void EnterDogTurningLessonNotYetCommon_inline(struct DogObject *do
     CreateDogSizedEmitter(dog, 0x4d, 0, &emitterPos, 1);
     CreateDogSizedEmitter(dog, 0x4e, 0, &emitterPos, 1);
     ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x45);
+    PlayCommonSound(COMMON_SOUND_DOG_SIZED_EFFECT);
 }
 
 void EnterDogTurningLessonNotYetStand(struct DogObject *dog) {

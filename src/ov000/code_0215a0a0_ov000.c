@@ -17,6 +17,8 @@
 #include "vram_transfer_queue.h"
 #include "registers.h"
 #include "code_02073acc.h"
+#include "main/code_020dc7dc.h"
+#include "code_0206906c.h"
 
 struct DualOamBuffers *gShopOamBuffers;
 struct View3d *gShopScene;
@@ -116,7 +118,7 @@ void InitShopScreen(s32 shopKind) {
             RequestRecycleGroupScene();
             break;
     }
-    StartScreenSound(3);
+    StartScreenSound(SCREEN_SOUND_SHOP);
     WaitIrqAndTurnOnDisplays();
 }
 

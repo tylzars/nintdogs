@@ -68,7 +68,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
     front.x = item->mMotion.mRotation.mRows[2].x;
     front.y = frontY;
     front.z = frontZ;
-    work->mSoundIndex = -1;
+    work->mSoundIndex = CAR_SOUND_NONE;
     spin = work->mSpinTimer;
     turn = 0;
     if (spin > 0) {
@@ -92,7 +92,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
             if (work->mSpeed > top) {
                 work->mSpeed = top;
             }
-            work->mSoundIndex = 4;
+            work->mSoundIndex = CAR_SOUND_ACCEL;
         }
         if ((u16) (gKeyState.mDown & KEY_B) != 0 && !work->mIsSkidding) {
             brakeSpeed = work->mSpeed;
@@ -105,7 +105,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
             if (work->mSpeed < bottom) {
                 work->mSpeed = bottom;
             }
-            work->mSoundIndex = 5;
+            work->mSoundIndex = CAR_SOUND_REVERSE;
         }
         if ((u16) (gKeyState.mDown & KEY_RIGHT) != 0) {
             minusRatio = FX_Div(work->mSpeed, work->mSpeedLimit) > 0 ? FX_Div(work->mSpeed, work->mSpeedLimit)
@@ -207,7 +207,7 @@ void UpdateDrivingCar(struct ItemObject *item) {
         velX = item->mMotion.mVelocity.x;
         PlayItemSoundLoopValue(&item->mSound, 0xb,
                                FX_Sqrt(MUL_FIXED12_ROUNDED(velX, velX) + MUL_FIXED12_ROUNDED(velZ, velZ)));
-        work->mSoundIndex = 0xb;
+        work->mSoundIndex = CAR_SOUND_SKID;
     }
     position = &item->mMotion.mPos;
     dragX = item->mMotion.mVelocity.x;

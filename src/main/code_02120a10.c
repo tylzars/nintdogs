@@ -96,13 +96,13 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 0;
                         scene->mNextState = 3;
-                        PlayCommonSound(0);
+                        PlayCommonSound(COMMON_SOUND_CONFIRM);
                     } else if (rectId == 5) {
                         InitButton(&scene->mButton, 2, 0x1b, TRUE, 4, 5, FALSE, 0, 0, 0xa, 0xa);
                         PressButton(&scene->mButton, touchX, touchY);
                         scene->mExitButtonIndex = 1;
                         scene->mNextState = 3;
-                        PlayCommonSound(1);
+                        PlayCommonSound(COMMON_SOUND_CANCEL);
                     } else {
                         pressed = TRUE;
                         switch (rectId) {
@@ -137,7 +137,7 @@ void UpdateOptionBirthSceneMain(struct OptionBirthScene *scene) {
                 if (UpdateButton(&scene->mButton) != NULL) {
                     StartSubFadeToFadedPositive(0x14);
                     scene->mNextState = 5;
-                    PlayCommonSound(0x34);
+                    PlayCommonSound(COMMON_SOUND_OPTION_BIRTH_LEAVE);
                 }
                 break;
             }

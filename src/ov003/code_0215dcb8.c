@@ -48,7 +48,7 @@ static inline void StartDogOtherTrickEffect_inline(struct DogObject *dog) {
     CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x74,
                           gAboveDogEmitterCallbacks[dog->mDogIndex]);
     ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x51);
+    PlayCommonSound(COMMON_SOUND_DOG_SURROUND_EFFECT);
 }
 
 void EnterDogLessonOtherTrickStand(struct DogObject *dog) {

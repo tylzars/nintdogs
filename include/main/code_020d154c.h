@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+#define SAVE_BLOCK_SOUND_COL 2
+#define SAVE_BLOCK_HOTEL_SOUND_COL 5
+
 struct BlockInfo {
     /* 0 */ const char *mName;
     /* 4 */ s32 mSize;

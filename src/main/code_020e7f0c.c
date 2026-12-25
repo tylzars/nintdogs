@@ -12,6 +12,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020e7324.h"
 #include "main/code_020e7b6c.h"
+#include "main/code_020dc7dc.h"
 
 void InitSaveScreen(void) {
     void *heap;
@@ -45,7 +46,7 @@ void InitSaveScreen(void) {
     UploadMessageWindow();
     if (IsSaveCardOk()) {
         OpenMessageWindow(0, 0x4b1, NULL, NULL, NULL);
-        PlayCommonSound(0x43);
+        PlayCommonSound(COMMON_SOUND_SAVING);
     } else {
         gSaveScreen->mState = SAVE_SCREEN_LOAD_ERROR;
         gSaveScreen->mStateFrames = 0;

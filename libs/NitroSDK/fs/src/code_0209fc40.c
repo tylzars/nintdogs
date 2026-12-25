@@ -5,6 +5,7 @@
 #include "main/code_020a05c8.h"
 #include "main/code_02102570.h"
 #include "main/code_02102e30.h"
+#include "main/code_021081f0.h"
 
 void UpdateScrollListSettle(struct ScrollList *list) {
     s32 goal;
@@ -165,7 +166,7 @@ void UpdateScrollList(struct ScrollList *list) {
     if (oldScroll == list->mScroll) {
         return;
     }
-    PlayCommonSound(0xf);
+    PlayCommonSound(COMMON_SOUND_LIST_SCROLL);
 }
 
 s32 GetScrollListItemIndex(struct ScrollList *list, s32 row) {

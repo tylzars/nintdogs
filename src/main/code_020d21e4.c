@@ -243,7 +243,7 @@ struct SaveArea *GetSaveBlock(s32 kind, s32 index) {
         case 1:
             block = &gSaveData->mDogAndSoundColBlocks[index];
             break;
-        case 2:
+        case SAVE_BLOCK_SOUND_COL:
             block = &(&gSaveData->mDogAndSoundColBlocks[3])[index];
             break;
         case 0:
@@ -258,7 +258,7 @@ struct SaveArea *GetSaveBlock(s32 kind, s32 index) {
         case 4:
             block = &gSaveData->mHotelDogBlocks[index];
             break;
-        case 5:
+        case SAVE_BLOCK_HOTEL_SOUND_COL:
             block = &gSaveData->mHotelSoundColBlocks[index];
             break;
     }

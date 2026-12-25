@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+#define DOG_SOUND_ACTION_LONG_EFFECT 0x35
+#define DOG_SOUND_ACTION_RECORD 0x4f
+
 struct DogObject;
 
 struct MusicCueReaction {

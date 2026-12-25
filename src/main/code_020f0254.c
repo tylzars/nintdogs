@@ -261,7 +261,7 @@ void UpdateItemListSceneMain(struct ItemListScene *scene) {
                 return;
             }
             detailSlot = GetScrollListRowSlot(&scene->mList, scene->mTouchedDetailRow);
-            PlayCommonSound(0x18);
+            PlayCommonSound(COMMON_SOUND_ROW_ICON_PRESS);
             SetCellImage(2, detailSlot + 0x15, GetCellImage(2, 0x1b));
             scrolls->mScrollByKind[*kind] = scene->mList.mScroll;
             scene->mState = 1;

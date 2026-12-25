@@ -705,7 +705,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
             SetCellVisible(2, (u16) (row + gWornMarkCells[list->mButtonDog]), FALSE);
             SetCellImage(2, row + gWearButtonCells[list->mButtonDog], GetCellImage(2, 0x28));
             list->mWornItemIds[dogIndex] = -1;
-            PlayCommonSound(0x26);
+            PlayCommonSound(COMMON_SOUND_ACCESSORY_REMOVE);
             RefreshAccessoryRow(list, wornItemId);
             SetSelectedDog(dogIndex);
             isChanged = TRUE;
@@ -731,7 +731,7 @@ BOOL TryToggleDogAccessory(struct AccessoryListScene *list, s32 row) {
                 if (wornItemId != -1) {
                     RefreshAccessoryRow(list, wornItemId);
                 }
-                PlayCommonSound(0x25);
+                PlayCommonSound(COMMON_SOUND_ACCESSORY_WEAR);
                 SetSelectedDog(dogIndex);
                 isChanged = TRUE;
             }

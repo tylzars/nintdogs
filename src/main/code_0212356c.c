@@ -81,7 +81,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                             scene->mKind = i;
                             scene->mNextState = BEST_RECORDS_STATE_PRESS;
                             SetKeepTouchEnabled(FALSE);
-                            PlayCommonSound(2);
+                            PlayCommonSound(COMMON_SOUND_SELECT);
                         }
                     }
                 }
@@ -98,7 +98,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 scene->mNextState = BEST_RECORDS_STATE_LEAVE;
                 StartKeepBackSlideOut();
                 NNS_FndFreeByStateToFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
-                PlayCommonSound(0x3b);
+                PlayCommonSound(COMMON_SOUND_BEST_RECORDS_LEAVE);
             }
             break;
         case BEST_RECORDS_STATE_OPEN_BUTTONS:
@@ -125,7 +125,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             if (riseDone) {
                 scene->mNextState = BEST_RECORDS_STATE_OPEN_BG;
                 PrintBestRecords(scene);
-                PlayCommonSound(0x39);
+                PlayCommonSound(COMMON_SOUND_BEST_RECORDS_TABLE_OPEN);
             }
             break;
         case BEST_RECORDS_STATE_OPEN_BG:
@@ -171,7 +171,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_OBJ;
                 StartKeepBackSlideOut();
                 SetKeepTouchEnabled(FALSE);
-                PlayCommonSound(0x3a);
+                PlayCommonSound(COMMON_SOUND_BEST_RECORDS_TABLE_CLOSE);
             }
             break;
         case BEST_RECORDS_STATE_CLOSE_OBJ:
@@ -203,7 +203,7 @@ void UpdateBestRecordsSceneMain(struct BestRecordsScene *scene) {
             if (hideDone) {
                 scene->mNextState = BEST_RECORDS_STATE_CLOSE_BUTTONS;
                 StartKeepBackSlideIn();
-                PlayCommonSound(0x38);
+                PlayCommonSound(COMMON_SOUND_BEST_RECORDS_BUTTONS_IN);
             }
             break;
         case BEST_RECORDS_STATE_CLOSE_BUTTONS:

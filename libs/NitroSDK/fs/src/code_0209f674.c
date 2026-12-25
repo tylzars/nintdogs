@@ -108,7 +108,7 @@ void UpdateRecycleGroupSceneMain(struct RecycleGroupScene *scene) {
             scene->mTouchY = touchY;
             scene->mState = 1;
             SetCellVisible(2, scene->mPressCell, TRUE);
-            PlayCommonSound(0x17);
+            PlayCommonSound(COMMON_SOUND_ITEM_GROUP_BUTTON);
             SetKeepTouchEnabled(FALSE);
             return;
         case 1:

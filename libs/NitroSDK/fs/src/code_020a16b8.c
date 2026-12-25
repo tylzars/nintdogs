@@ -191,7 +191,7 @@ void UpdateDogHotelTopSceneMain(struct DogHotelTopScene *scene) {
             }
             scene->mState = 4;
             SetKeepTouchEnabled(FALSE);
-            PlayCommonSound(0x22);
+            PlayCommonSound(COMMON_SOUND_TOP_CHOICE);
             scene->mTouchX = touchX;
             scene->mTouchY = touchY;
             return;

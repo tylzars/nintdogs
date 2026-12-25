@@ -219,7 +219,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
         scene->mInfoBgLoaded = TRUE;
         PlaceKeepBackSlideOut();
         SetKeepTouchEnabled(FALSE);
-        PlayCommonSound(0x2d);
+        PlayCommonSound(COMMON_SOUND_OWNER_INFO_OPEN);
     }
     scene->mNextState = scene->mState;
     UpdateOwnerInfoSceneCells(scene);
@@ -325,7 +325,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 scene->mNextState = 1;
                 StartKeepBackSlideIn();
                 if (gConsole->mPrevScene == 0xf) {
-                    PlayCommonSound(0x2e);
+                    PlayCommonSound(COMMON_SOUND_OWNER_INFO_PAGE_IN);
                 }
             }
             break;
@@ -354,7 +354,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
                 scene->mNextState = 7;
                 SetKeepTouchEnabled(FALSE);
                 SetKeepTouchEnabled(FALSE);
-                PlayCommonSound(0x2f);
+                PlayCommonSound(COMMON_SOUND_OWNER_INFO_EDIT_BUTTON);
                 return;
             }
             if ((gTouchState.mFlags & TOUCH_STATE_PRESSED) == 0) {
@@ -386,13 +386,13 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             request->mShowInfoPage = TRUE;
             scene->mNextState = 7;
             SetKeepTouchEnabled(FALSE);
-            PlayCommonSound(2);
+            PlayCommonSound(COMMON_SOUND_SELECT);
             break;
         case 3:
             if (gConsole->mKeepPressDone == 1) {
                 scene->mNextState = 9;
                 StartKeepBackSlideOut();
-                PlayCommonSound(0x35);
+                PlayCommonSound(COMMON_SOUND_OWNER_INFO_LEAVE);
             }
             break;
         case 4:
@@ -474,7 +474,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
         case 6:
             SetKeepTouchEnabled(TRUE);
             if (gConsole->mKeepPress == 1) {
-                PlayCommonSound(0x41);
+                PlayCommonSound(COMMON_SOUND_OWNER_EDIT_BACK);
                 scene->mNextState = 8;
                 return;
             }
@@ -507,7 +507,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             request->mShowInfoPage = FALSE;
             scene->mNextState = 7;
             SetKeepTouchEnabled(FALSE);
-            PlayCommonSound(2);
+            PlayCommonSound(COMMON_SOUND_SELECT);
             break;
         case 7:
             if (UpdateButton(&scene->mButton) != NULL) {
@@ -652,7 +652,7 @@ void UpdateOwnerInfoSceneMain(struct OwnerInfoScene *scene) {
             }
             if (arrived) {
                 scene->mNextState = 10;
-                PlayCommonSound(0x2e);
+                PlayCommonSound(COMMON_SOUND_OWNER_INFO_PAGE_IN);
             }
             break;
         case 12:

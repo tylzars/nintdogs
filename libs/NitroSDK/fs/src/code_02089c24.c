@@ -23,6 +23,7 @@
 #include "registers.h"
 #include "main/code_02097cdc.h"
 #include "main/data_021294e4.h"
+#include "main/code_020dc7dc.h"
 
 struct WaveData *gVoiceWave;
 struct ItemSoundWork gItemSoundWork;
@@ -47,7 +48,7 @@ BOOL StartRecordSound(s32 kind, s32 position, s32 volume) {
     if (soundKind != NULL && soundKind->mSeqArcNo == 0x30) {
         work->mRecordStartPos = position;
         work->mRecordPlayPos = (position * soundKind->mRecordLength << 8) / 0x7f;
-        PlaySound(0x30, 4);
+        PlaySound(SOUND_ARC_RECORD, 4);
         if (kind == 0x64) {
             wave = gVoiceWave;
             MI_CpuFill8(wave, 0, 0x9c4c);
@@ -61,7 +62,7 @@ BOOL StartRecordSound(s32 kind, s32 position, s32 volume) {
         NNS_SndArcPlayerStartSeq(&work->mMusicHandle, soundKind->mSeqNo);
         NNS_SndPlayerWriteVariable(&work->mMusicHandle, 0xf, work->mRecordStartPos);
         NNS_SndPlayerMoveVolume(&work->mMusicHandle, volume, 0);
-        SetTrackVolume_inline(&work->mMusicHandle, 0xffff, 0x7f);
+        SetTrackVolume_inline(&work->mMusicHandle, MUSIC_TRACK_ALL, 0x7f);
         work->mIsRecordPlaying = TRUE;
         work->mMusicVolume = volume;
     }

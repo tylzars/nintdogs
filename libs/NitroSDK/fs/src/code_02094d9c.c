@@ -399,13 +399,13 @@ void UpdateVoiceRecognizer(void) {
                             if (bestScore < gReadyVoiceResults[i].mMatches[0].mRankScore) {
                                 if (bestIndex != -1) {
                                     gReadyVoiceResults[bestIndex].mMatchCount = 0;
-                                    gReadyVoiceResults[bestIndex].mError = -1;
+                                    gReadyVoiceResults[bestIndex].mError = VOICE_ERROR_NO_MATCH;
                                 }
                                 bestIndex = i;
                                 bestScore = gReadyVoiceResults[i].mMatches[0].mRankScore;
                             } else {
                                 gReadyVoiceResults[i].mMatchCount = 0;
-                                gReadyVoiceResults[i].mError = -1;
+                                gReadyVoiceResults[i].mError = VOICE_ERROR_NO_MATCH;
                             }
                         }
                     }
@@ -627,7 +627,7 @@ s32 MatchVoiceDictionaries(struct VoiceResult *results, s32 mask, s32 margin) {
     struct VoiceResult *result;
 
     for (index = 0, bits = mask, maxCount = 0; bits != 0; results++, index++, bits >>= 1) {
-        results->mError = 0;
+        results->mError = VOICE_ERROR_NONE;
         if ((bits & 1) != 0) {
             gVoiceDictionaries[index]->mScoreMargin = margin;
             result = MatchVoiceDictionary_inline(&gVoiceDictionaries[index]);
@@ -705,7 +705,7 @@ s32 TakeVoiceResult(s32 dictIndex) {
         count = result->mMatchCount;
         best = count != 0 ? result->mMatches[0].mEntryIndex : result->mError;
         result->mMatchCount = 0;
-        result->mError = -1;
+        result->mError = VOICE_ERROR_NO_MATCH;
     }
     gVoiceResultMask ^= bit;
     return best;
@@ -722,7 +722,7 @@ BOOL IsStrongVoiceMatch(u32 dogIndex, s32 entryIndex) {
     }
     dictionary = gVoiceDictionaryRefs[dogIndex];
     entry = &dictionary->mEntries[entryIndex];
-    if (dictionary->mResult.mError != -5) {
+    if (dictionary->mResult.mError != VOICE_ERROR_AMBIGUOUS) {
         isStrong = entry->mScore > 0x6c00;
     }
     return isStrong;

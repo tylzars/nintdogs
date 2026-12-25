@@ -32,7 +32,7 @@ void PlayCountdownSound(s32 secondsLeft) {
             }
             break;
         case 1:
-            seqArcNo = 2;
+            seqArcNo = AREA_SOUND_WALK_ROUTE_RESET;
             break;
         case 2:
             seqArcNo = 3;
@@ -45,87 +45,87 @@ void PlayCountdownSound(s32 secondsLeft) {
 }
 
 void PlayCountdownEndSound(void) {
-    PlayAreaSound(5);
+    PlayAreaSound(AREA_SOUND_COMPE_START);
 }
 
 void PlayTimeUpSound(void) {
-    PlayAreaSound(7);
+    PlayAreaSound(AREA_SOUND_TIME_UP);
 }
 
 void PlayKeyboardConfirmSound(void) {
-    PlayCommonSound(0);
+    PlayCommonSound(COMMON_SOUND_CONFIRM);
 }
 
 void PlayKeyboardCancelSound(void) {
-    PlayCommonSound(1);
+    PlayCommonSound(COMMON_SOUND_CANCEL);
 }
 
 void PlayHomeResult1Sound(void) {
-    PlayCommonSound(0x73);
+    PlayCommonSound(COMMON_SOUND_HOME_RESULT_1);
 }
 
 void PlayKeyboardKeySound(void) {
-    PlayCommonSound(0x78);
+    PlayCommonSound(COMMON_SOUND_KEYBOARD_KEY);
 }
 
 void PlayKeyboardRefusedSound(void) {
-    PlayCommonSound(0x79);
+    PlayCommonSound(COMMON_SOUND_KEYBOARD_REFUSED);
 }
 
 void PlayKeyboardLayoutSound(void) {
-    PlayCommonSound(0x7a);
+    PlayCommonSound(COMMON_SOUND_KEYBOARD_LAYOUT);
 }
 
 void PlayPictoChatFoundSound(void) {
-    PlayCommonSound(0x7b);
+    PlayCommonSound(COMMON_SOUND_CHIME);
 }
 
 void PlayMainMenuButtonSound(void) {
-    PlayCommonSound(0x13);
+    PlayCommonSound(COMMON_SOUND_MAIN_MENU_BUTTON);
 }
 
 void PlayCompeSelectButtonSound(void) {
-    PlayCommonSound(0x15);
+    PlayCommonSound(COMMON_SOUND_COMPE_SELECT_BUTTON);
 }
 
 void PlayMapButtonSound(void) {
-    PlayCommonSound(0x16);
+    PlayCommonSound(COMMON_SOUND_MAP_BUTTON);
 }
 
 void PlayItemGroupButtonSound(void) {
-    PlayCommonSound(0x17);
+    PlayCommonSound(COMMON_SOUND_ITEM_GROUP_BUTTON);
 }
 
 void PlayDogSelectButtonSound(void) {
-    PlayCommonSound(3);
+    PlayCommonSound(COMMON_SOUND_DOG_SELECT);
 }
 
 void PlayKeepBackSound(void) {
-    PlayCommonSound(4);
+    PlayCommonSound(COMMON_SOUND_KEEP_BACK);
 }
 
 void PlayKeepAltBackSound(void) {
-    PlayCommonSound(5);
+    PlayCommonSound(COMMON_SOUND_KEEP_ALT_BACK);
 }
 
 void PlayHomeSaveButtonSound(void) {
-    PlayCommonSound(6);
+    PlayCommonSound(COMMON_SOUND_HOME_SAVE_BUTTON);
 }
 
 void PlayHomeMenuButtonSound(void) {
-    PlayCommonSound(0xd);
+    PlayCommonSound(COMMON_SOUND_HOME_MENU_BUTTON);
 }
 
 void PlayKeepItemButtonSound(void) {
-    PlayCommonSound(0x3e);
+    PlayCommonSound(COMMON_SOUND_KEEP_ITEM_BUTTON);
 }
 
 void PlayHomeDogButtonSound(void) {
-    PlayCommonSound(0x3f);
+    PlayCommonSound(COMMON_SOUND_HOME_DOG_BUTTON);
 }
 
 void PlayHomeEnterSound(void) {
-    PlayCommonSound(0x40);
+    PlayCommonSound(COMMON_SOUND_HOME_ENTER);
 }
 
 void PlayDogCameraFollowSound(void) {
@@ -137,11 +137,11 @@ void PlayDogCameraClearSound(void) {
 }
 
 void PlayCompeSelectStartSound(void) {
-    PlayCommonSound(0x12);
+    PlayCommonSound(COMMON_SOUND_COMPE_SELECT_START);
 }
 
 void PlayKeepBlinkSound(void) {
-    PlayCommonSound(0x46);
+    PlayCommonSound(COMMON_SOUND_KEEP_BLINK);
 }
 
 void PlayAgPointBg1Or4Sound(void) {
@@ -149,7 +149,7 @@ void PlayAgPointBg1Or4Sound(void) {
         PlayAreaSound(8);
         return;
     }
-    PlaySound(0x37, 0);
+    PlaySound(SOUND_ARC_AG_POINT, 0);
 }
 
 void PlayAgPointBg2Sound(void) {
@@ -157,7 +157,7 @@ void PlayAgPointBg2Sound(void) {
         PlayAreaSound(9);
         return;
     }
-    PlaySound(0x37, 1);
+    PlaySound(SOUND_ARC_AG_POINT, 1);
 }
 
 void PlayAgPointBg3Sound(void) {
@@ -165,7 +165,7 @@ void PlayAgPointBg3Sound(void) {
         PlayAreaSound(0xa);
         return;
     }
-    PlaySound(0x37, 2);
+    PlaySound(SOUND_ARC_AG_POINT, 2);
 }
 
 void PlayDogShowPointBg1Sound(void) {
@@ -181,44 +181,44 @@ void PlayDogShowPointBg3Sound(void) {
 }
 
 void PlayDogShowPointBg3Music(void) {
-    PlayMusic(0x36);
+    PlayMusic(MUSIC_SEQ_DS_POINT_FREE_BG3);
 }
 
 void PlayDogShowRoundMusic(void) {
-    PlayMusic(0x28);
+    PlayMusic(MUSIC_SEQ_DS_ROUND);
 }
 
 BOOL PlayDogShowFreeRoundEndMusic(void) {
-    return PlayMusic(0x37);
+    return PlayMusic(MUSIC_SEQ_DS_FREE_ROUND_END);
 }
 
 void PlayDogShowJudgeRow0Music(void) {
-    PlayMusic(0x2e);
+    PlayMusic(MUSIC_SEQ_DS_JUDGE_ROW_0);
 }
 
 void PlayDogShowJudgeRow1Music(void) {
-    PlayMusic(0x2f);
+    PlayMusic(MUSIC_SEQ_DS_JUDGE_ROW_1);
 }
 
 void PlayDogShowJudgeRow2Music(void) {
-    PlayMusic(0x30);
+    PlayMusic(MUSIC_SEQ_DS_JUDGE_ROW_2);
 }
 
 void PlayDogShowJudgeScoreSound(s32 score) {
-    PlayMusic(0x31);
+    PlayMusic(MUSIC_SEQ_DS_JUDGE_SCORE);
     if (score < 3) {
-        PlayAreaSound(0x10);
+        PlayAreaSound(AREA_SOUND_DS_JUDGE_LOW);
         return;
     }
     if (score < 7) {
-        PlayAreaSound(0xe);
+        PlayAreaSound(AREA_SOUND_DS_JUDGE_MIDDLE);
         return;
     }
     PlayAreaSound(0xf);
 }
 
 void PlayDogShowFreeTimeUpMusic(void) {
-    PlayMusic(0x2d);
+    PlayMusic(MUSIC_SEQ_DS_FREE_TIME_UP);
 }
 
 void PlayDogShowHoldStartSound(void) {
@@ -226,23 +226,23 @@ void PlayDogShowHoldStartSound(void) {
 }
 
 void PlayScriptNextSound(void) {
-    PlayCommonSound(0x4b);
+    PlayCommonSound(COMMON_SOUND_SCRIPT_NEXT);
 }
 
 void PlayShowerModeSound(void) {
-    PlayCommonSound(0x21);
+    PlayCommonSound(COMMON_SOUND_ITEM_OR_SHOWER_PICK);
 }
 
 void PlayShowerDonePulseSound(void) {
-    PlayCommonSound(0x4c);
+    PlayCommonSound(COMMON_SOUND_SHOWER_DONE_PULSE);
 }
 
 void PlayMapEnterSound(void) {
-    PlayCommonSound(0x4d);
+    PlayCommonSound(COMMON_SOUND_MAP_ENTER);
 }
 
 void PlayDogSelectEnterSound(void) {
-    PlayCommonSound(0x4e);
+    PlayCommonSound(COMMON_SOUND_DOG_SELECT_ENTER);
 }
 
 static inline void ReportKeepScreenPress(void) {

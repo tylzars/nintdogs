@@ -26,7 +26,7 @@ void EnterDogLessonNotYetBellyUpRight(struct DogObject *dog) {
     CreateDogSizedEmitter(dog, 0x4d, 0, &emitterPos, 1);
     CreateDogSizedEmitter(dog, 0x4e, 0, &emitterPos, 1);
     ClearDogTrickCandidate(dog);
-    PlayCommonSound(0x45);
+    PlayCommonSound(COMMON_SOUND_DOG_SIZED_EFFECT);
 }
 
 void EnterDogLessonFailedStand(struct DogObject *dog) {

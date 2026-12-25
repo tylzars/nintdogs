@@ -216,7 +216,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
                 SetCellPalette(2, (u16) (slot + 0xf), 2);
                 SetCellOffset(2, (u16) (slot + 0x16), 2, 2);
                 SetCellOffset(2, (u16) (u32) (slot + 0xf), 2, 2);
-                PlayCommonSound(2);
+                PlayCommonSound(COMMON_SOUND_SELECT);
                 SetKeepTouchEnabled(FALSE);
                 scene->mState = TRICK_LIST_STATE_FLASH;
                 return;

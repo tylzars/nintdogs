@@ -80,5 +80,5 @@ void InitBestRecordsScene(struct BestRecordsScene *scene) {
     StartKeepBackSlideIn();
     SetKeepTouchEnabled(FALSE);
     NNS_FndRecordStateForFrmHeap(GetConsoleArchiveHeap(), 0x4e464948);
-    PlayCommonSound(0x38);
+    PlayCommonSound(COMMON_SOUND_BEST_RECORDS_BUTTONS_IN);
 }

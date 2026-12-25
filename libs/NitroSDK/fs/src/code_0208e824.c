@@ -167,15 +167,15 @@ s32 PlaySound(s32 seqArcNo, s32 index) {
     pool = &gSoundPool;
     for (slot = 0; slot < SOUND_PLAYER_COUNT; slot++) {
         if (pool->mPlayers[slot] != NULL && seqArcNo == pool->mSeqArcNos[slot] && index == pool->mSoundIndices[slot]) {
-            if (seqArcNo == 0x37) {
+            if (seqArcNo == SOUND_ARC_AG_POINT) {
                 if (index != 0 && index != 1 && index != 2) {
                     return -1;
                 }
-            } else if (seqArcNo >= 0x38 && seqArcNo <= 0x3c) {
+            } else if (seqArcNo >= SOUND_ARC_GP_ARENA1 && seqArcNo <= SOUND_ARC_GP_ARENA5) {
                 if (index != 8 && index != 9 && index != 0xa) {
                     return -1;
                 }
-            } else if (seqArcNo >= 0x3d && seqArcNo <= 0x41) {
+            } else if (seqArcNo >= SOUND_ARC_GP_THEATER1 && seqArcNo <= SOUND_ARC_GP_THEATER5) {
                 switch (index) {
                     case 9:
                     case 0xa:
@@ -324,43 +324,43 @@ void RestoreSoundVolumes(s32 frames) {
 
 s32 PlayCommonSound(s32 index) {
     switch (index) {
-        case 0x73:
+        case COMMON_SOUND_HOME_RESULT_1:
             gMusic.mIsReactionLimited = 1;
             break;
-        case 0x4d:
+        case COMMON_SOUND_MAP_ENTER:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x13) {
                 return -1;
             }
             break;
-        case 0x7b:
+        case COMMON_SOUND_CHIME:
             if (!TryLockChime()) {
                 return -1;
             }
             break;
-        case 0x28:
-        case 0x44:
+        case COMMON_SOUND_FIELD_LEAVE_TOUCH_ON_SUB:
+        case COMMON_SOUND_FIELD_LEAVE_TOUCH_ON_MAIN:
             if (GetSndSeqNo(&gJingle.mJingleHandle) == 0x1e) {
                 return -1;
             }
             break;
-        case 0x40:
+        case COMMON_SOUND_HOME_ENTER:
             if (GetSndSeqNo(&gJingle.mJingleHandle) == 0x1f) {
                 return -1;
             }
             break;
-        case 0x29:
+        case COMMON_SOUND_KEEP_TRICK_BUTTON:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0xc) {
                 NNS_SndPlayerStopSeq(&gCommonSoundHandle, 0);
             }
             break;
-        case 0xc:
+        case COMMON_SOUND_MESSAGE_SINGLE_CHOICE:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x29) {
                 return -1;
             }
             break;
-        case 4:
-        case 5:
-        case 0x3e:
+        case COMMON_SOUND_KEEP_BACK:
+        case COMMON_SOUND_KEEP_ALT_BACK:
+        case COMMON_SOUND_KEEP_ITEM_BUTTON:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0x41) {
                 return -1;
             }
@@ -371,23 +371,23 @@ s32 PlayCommonSound(s32 index) {
             StopSeqPlayersBySeqNoAndArc(0x29, 4, 0);
             StopSeqPlayersBySeqNoAndArc(0x2c, 6, 0);
             break;
-        case 0x41:
+        case COMMON_SOUND_OWNER_EDIT_BACK:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 4) {
                 NNS_SndPlayerStopSeq(&gCommonSoundHandle, 0);
             }
             break;
-        case 0x43:
+        case COMMON_SOUND_SAVING:
             if (gSoundWork.mAreaId == 0x1e) {
                 MoveMusicPercentEx(0x32, 0x3c);
                 gMusic.mUnmutePercent = 0x32;
             }
             break;
-        case 6:
+        case COMMON_SOUND_HOME_SAVE_BUTTON:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 0xa) {
                 return -1;
             }
             break;
-        case 0xa:
+        case COMMON_SOUND_MESSAGE_TAG_1:
             if (GetSndSeqArcIndex(&gCommonSoundHandle) == 6) {
                 NNS_SndPlayerStopSeq(&gCommonSoundHandle, 0);
             }
@@ -403,7 +403,7 @@ s32 PlayCommonSound(s32 index) {
 }
 
 void StopCommonSound(s32 index, s32 frames) {
-    if (index == 0x43 && gSoundWork.mAreaId == 0x1e) {
+    if (index == COMMON_SOUND_SAVING && gSoundWork.mAreaId == 0x1e) {
         MoveMusicPercentEx(0x64, 0x3c);
         gMusic.mUnmutePercent = 0x64;
     }
@@ -464,7 +464,7 @@ void PlayItemPickSound(s32 itemType, s32 itemKind) {
         }
         gMusic.mIsReactionLimited = 1;
     }
-    PlayCommonSound(0x21);
+    PlayCommonSound(COMMON_SOUND_ITEM_OR_SHOWER_PICK);
 }
 
 void SetTalkVolumePercent(s32 percent) {
@@ -509,7 +509,7 @@ s32 StartSoundAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index, Vec3 
     farDistance = gAreaSounds[gSoundWork.mAreaId].mFarDistance;
     NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index);
     if (seqArcNo == 49 && index == 3) {
-        PlaySound(49, 5);
+        PlaySound(SOUND_ARC_KENNEL_1, 5);
     }
     if (*handle != NULL) {
         distance = ComputeSoundDistance(pos);
@@ -662,16 +662,16 @@ s32 StartSoundByValueAt(struct NNSSndSeqPlayer **handle, s32 seqArcNo, s32 index
     NNS_SndArcPlayerStartSeqArc(handle, seqArcNo, index);
     if (*handle != NULL) {
         switch (seqArcNo) {
-            case 42:
+            case SOUND_ARC_ROPE:
                 kind = 78;
                 break;
-            case 37:
-            case 38:
-            case 39:
-            case 40:
+            case SOUND_ARC_POT_D:
+            case SOUND_ARC_POT_C:
+            case SOUND_ARC_POT_B:
+            case SOUND_ARC_POT_A:
                 kind = 29;
                 break;
-            case 23:
+            case SOUND_ARC_BALLOON:
                 kind = 49;
                 break;
         }
@@ -771,29 +771,29 @@ s32 PlayAreaSound(s32 index) {
         switch (index) {
             case 10:
                 StopAreaSound_inline(6);
-                PlayMusic(41);
+                PlayMusic(MUSIC_SEQ_DS_POINT_SOUND_BG2);
                 break;
             case 12:
                 if (IsAreaSound6Playing_inline(seqArcNo)) {
                     StopAreaSound_inline(6);
                     PlayAreaSound(8);
-                    PlayMusic(57);
+                    PlayMusic(MUSIC_SEQ_DS_POINT_SOUND_BG3_AFTER_HOLD);
                 } else {
-                    PlayMusic(42);
+                    PlayMusic(MUSIC_SEQ_DS_POINT_SOUND_BG3);
                 }
                 break;
             case 9:
                 if (GetSndSeqNo(&gMusic.mMusicHandle) != 45) {
                     StopAreaSound_inline(6);
-                    PlayMusic(43);
+                    PlayMusic(MUSIC_SEQ_DS_POINT_SOUND_BG1);
                 }
                 break;
-            case 5:
+            case AREA_SOUND_COMPE_START:
                 RestoreSoundHeapLevel(2);
                 LoadSoundGroup(72, gSoundWork.mHeap);
                 SaveSoundHeapLevel(2);
                 break;
-            case 7:
+            case AREA_SOUND_TIME_UP:
                 StopAreaSound_inline(6);
                 if (GetSndSeqNo(&gMusic.mMusicHandle) == 45) {
                     return -1;
@@ -801,7 +801,7 @@ s32 PlayAreaSound(s32 index) {
                 PlaySound(seqArcNo, 9);
                 break;
             case 6:
-                PlayMusic(56);
+                PlayMusic(MUSIC_SEQ_DS_HOLD_START);
                 break;
         }
     }
@@ -1071,7 +1071,7 @@ void UpdateAmbient(void) {
             index = GetSndSeqArcIndex(watched);
             if ((index == 1 || (u32) (index - 0x28) <= 1) &&
                 (ambient->mWatchFrames = ambient->mWatchFrames + 1) > 0x3c) {
-                RequestAllDogsSoundAction(0x35, 1, FALSE);
+                RequestAllDogsSoundAction(DOG_SOUND_ACTION_LONG_EFFECT, 1, FALSE);
                 ambient->mIsLongEffectWatched = FALSE;
                 ambient->mWatchFrames = 0;
                 ambient->mWatchedHandle = NULL;
