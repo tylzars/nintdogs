@@ -301,16 +301,16 @@ void func_020bd3bc(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     MtxFx43 b72;
 
     v1 = func_0200c488(0, 0);
-    v2 = data_02124e64;
+    v2 = FX_SinCosTable_;
     v3 = v1->mUnk_02 >> 4 << 1;
     v4 = v1->mUnk_04;
     v5 = v1->mUnk_06;
     MTX_RotX43_(&b24, v2[v3], v2[v3 + 1]);
-    v6 = data_02124e64;
+    v6 = FX_SinCosTable_;
     MTX_RotY43_(&b72, v6[v4 >> 4 << 1], v6[(v4 >> 4 << 1) + 1]);
     v7 = &b24;
     func_01ff810c(v7, &b72, v7);
-    v8 = data_02124e64;
+    v8 = FX_SinCosTable_;
     MTX_RotZ43_(&b72, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
     v9 = &b24;
     func_01ff810c(v9, &b72, v9);

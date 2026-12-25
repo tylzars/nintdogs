@@ -71,7 +71,7 @@ void func_ov006_021610a8(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     v4 = &a2->mUnk_14;
     v1->mUnk_54->mScale = *v4;
     v8 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&v1->mUnk_54->mModelMtx, data_02124e64[v8], data_02124e64[v8 + 1]);
+    MTX_RotY43_(&v1->mUnk_54->mModelMtx, FX_SinCosTable_[v8], FX_SinCosTable_[v8 + 1]);
     func_020ca4f4(&data_ov006_02164260->mUnk_04, &v1->mUnk_54->mNode);
     for (v9 = 0; v9 < 2; v9++) {
         v1->mUnk_58[v9] = func_020caa6c(a1, 0x88, v3);
@@ -96,9 +96,9 @@ void func_ov006_02160f94(struct Unkov006_02160774_109 *a0, s32 a1) {
     if (a1 == 0) {
         v2 = -v2;
     }
-    v3 = MUL_FIXED12_ROUNDED(v2, data_02124e64[(v1->mUnk_00 >> 4 << 1) + 1]);
+    v3 = MUL_FIXED12_ROUNDED(v2, FX_SinCosTable_[(v1->mUnk_00 >> 4 << 1) + 1]);
     v4 = func_020446c4();
-    v1->mUnk_0c[a1].x = MUL_FIXED12_ROUNDED(v2, data_02124e64[v1->mUnk_00 >> 4 << 1]);
+    v1->mUnk_0c[a1].x = MUL_FIXED12_ROUNDED(v2, FX_SinCosTable_[v1->mUnk_00 >> 4 << 1]);
     v1->mUnk_0c[a1].y = MUL_FIXED12_ROUNDED(v4, 0x1800);
     v1->mUnk_0c[a1].z = v3;
     VEC_Add(&v1->mUnk_54->mPos, &v1->mUnk_0c[a1], &v1->mUnk_58[a1]->mPos);

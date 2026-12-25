@@ -44,7 +44,7 @@ void func_01ff8980(Vec3 *a0) {
     const s16 *v2;
 
     v1 = FX_Atan2Idx(a0->x, a0->z) >> 4 << 1;
-    v2 = data_02124e64;
+    v2 = FX_SinCosTable_;
     a0->x = v2[v1];
     a0->y = 0;
     a0->z = v2[v1 + 1];

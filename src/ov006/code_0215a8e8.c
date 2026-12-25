@@ -102,8 +102,8 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
                 if (a0->mStep >= 3 && a0->mStep < v6->mUnk_02 - 3) {
                     b48 = gDogManager->mUnk_74;
                     if ((data_02159e94->mUnk_82.mFlags & 1) != 0 &&
-                        func_0200b270(&b48, v5->mUnk_08, data_02124e64[(v5->mUnk_04 >> 4) * 2],
-                                      data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1], 0xa000, 0x32000) == 0) {
+                        func_0200b270(&b48, v5->mUnk_08, FX_SinCosTable_[(v5->mUnk_04 >> 4) * 2],
+                                      FX_SinCosTable_[(v5->mUnk_04 >> 4) * 2 + 1], 0xa000, 0x32000) == 0) {
                         a0->mUnk_46c = 1;
                     } else if (PickRandomBelow_inline(100) == 0) {
                         if ((v3 < 5000 && v3 + 4000 < PickRandomBelow_inline(10000)) ||
@@ -137,8 +137,8 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
                     func_02037e08(a0, 1);
                 }
                 if (a0->mStateFrames > 100 &&
-                    func_0200b270(&a0->mPos, v5->mUnk_08, data_02124e64[(v5->mUnk_04 >> 4) * 2],
-                                  data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1], 0xf000, 0x32000) == 0) {
+                    func_0200b270(&a0->mPos, v5->mUnk_08, FX_SinCosTable_[(v5->mUnk_04 >> 4) * 2],
+                                  FX_SinCosTable_[(v5->mUnk_04 >> 4) * 2 + 1], 0xf000, 0x32000) == 0) {
                     v2 = 1;
                 }
                 if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
@@ -174,8 +174,8 @@ void func_ov006_0215a8e8(struct DogObject *a0) {
                 }
                 break;
         }
-        v11 = data_02124e64[(v5->mUnk_04 >> 4) * 2] * (s16) 3;
-        v12 = data_02124e64[(v5->mUnk_04 >> 4) * 2 + 1] * (s16) 3;
+        v11 = FX_SinCosTable_[(v5->mUnk_04 >> 4) * 2] * (s16) 3;
+        v12 = FX_SinCosTable_[(v5->mUnk_04 >> 4) * 2 + 1] * (s16) 3;
         if (v4->mUnk_34 != 0) {
             v13 = -(MulFixedRounded_inline(-v12, a0->mPosChange.x) + MulFixedRounded_inline(v11, a0->mPosChange.z));
         } else {

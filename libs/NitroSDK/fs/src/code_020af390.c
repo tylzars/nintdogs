@@ -255,9 +255,9 @@ void func_020af708(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     } else {
         v16 = v20;
     }
-    MTX_RotX43_(&b120, data_02124e64[(v17 >> 4) * 2], data_02124e64[(v17 >> 4) * 2 + 1]);
-    MTX_RotY43_(&b168, data_02124e64[(v20 >> 4) * 2], data_02124e64[(v20 >> 4) * 2 + 1]);
-    MTX_RotZ43_(&b216, data_02124e64[((u16) v16 >> 4) * 2], data_02124e64[((u16) v16 >> 4) * 2 + 1]);
+    MTX_RotX43_(&b120, FX_SinCosTable_[(v17 >> 4) * 2], FX_SinCosTable_[(v17 >> 4) * 2 + 1]);
+    MTX_RotY43_(&b168, FX_SinCosTable_[(v20 >> 4) * 2], FX_SinCosTable_[(v20 >> 4) * 2 + 1]);
+    MTX_RotZ43_(&b216, FX_SinCosTable_[((u16) v16 >> 4) * 2], FX_SinCosTable_[((u16) v16 >> 4) * 2 + 1]);
     func_01ff810c(&b120, &b168, &b24);
     func_01ff810c(&b216, &b24, &b24);
     MTX_Scale43_(&b72, 0x1000, 0x1000, FX_Div(v3, 0x2000));

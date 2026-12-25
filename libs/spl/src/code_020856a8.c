@@ -52,17 +52,17 @@ void SPLBehavior_ApplySpin(struct Unk02085840 *a0, ParticleInstance *a1) {
     v1 = a0->mUnk_02;
     switch (v1) {
         case 0:
-            v2 = data_02124e64;
+            v2 = FX_SinCosTable_;
             v3 = a0->mUnk_00 >> 4 << 1;
             MTX_RotX33_(&b0, v2[v3], v2[v3 + 1]);
             break;
         case 1:
-            v4 = data_02124e64;
+            v4 = FX_SinCosTable_;
             v5 = a0->mUnk_00 >> 4 << 1;
             MTX_RotY33_(&b0, v4[v5], v4[v5 + 1]);
             break;
         case 2:
-            v6 = data_02124e64;
+            v6 = FX_SinCosTable_;
             v7 = a0->mUnk_00 >> 4 << 1;
             MTX_RotZ33_(&b0, v6[v7], v6[v7 + 1]);
             break;

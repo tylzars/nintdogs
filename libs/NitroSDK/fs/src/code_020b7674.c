@@ -184,7 +184,7 @@ void func_020b780c(Vec3 *a0, Vec3 *a1, s32 a2, s32 a3, u16 a4) {
     s32 v5;
     s32 v6;
 
-    v1 = data_02124e64;
+    v1 = FX_SinCosTable_;
     v2 = v1[(a3 >> 4 << 1) + 1];
     v3 = MUL_FIXED12_ROUNDED(a2, v2);
     v4 = v1[a4 >> 4 << 1];

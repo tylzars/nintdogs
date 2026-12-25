@@ -222,8 +222,8 @@ void func_020b83ec(struct Unk020b777cB *a0, struct Unk021555f4 *a1) {
     func_020b780c(&a1->mUnk_00.mUnk_30, &a1->mUnk_00.mUnk_3c, a0->mUnk_04, a0->mUnk_00, a0->mUnk_02);
     func_020b7674(&a1->mUnk_00.mUnk_60, &a1->mUnk_00.mUnk_54, &a1->mUnk_00.mUnk_48, &a1->mUnk_00.mUnk_30,
                   &a1->mUnk_00.mUnk_3c);
-    a1->mUnk_00.mUnk_6c = data_02124e64[0x2aa];
-    a1->mUnk_00.mUnk_6e = data_02124e64[0x2ab];
+    a1->mUnk_00.mUnk_6c = FX_SinCosTable_[0x2aa];
+    a1->mUnk_00.mUnk_6e = FX_SinCosTable_[0x2ab];
 }
 
 void func_020b83e8(void) {}

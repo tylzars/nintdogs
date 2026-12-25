@@ -104,7 +104,7 @@ void UpdateSlide(struct CellSlide *slide, s32 eased) {
     if (eased != 0) {
         frameCount = group->mFrameCount;
         frame = (u16) ((frameCount >> 1) *
-                           (data_02124e64[((u16) (((u32) group->mFrameIndex << 15) / frameCount + 0xc000) >> 4) * 2] +
+                           (FX_SinCosTable_[((u16) (((u32) group->mFrameIndex << 15) / frameCount + 0xc000) >> 4) * 2] +
                             0x1000) >>
                        12);
     } else {

@@ -81,10 +81,10 @@ void func_02115c1c(struct ItemObject *a0) {
         reg_G2S_DB_BLDCNT = 0;
         v1->mUnk_154 = 0;
     }
-    v2 = data_02124e64;
+    v2 = FX_SinCosTable_;
     v3 = v1->mUnk_0c >> 4 << 1;
     MTX_Rot22_(&b8, v2[v3], v2[v3 + 1]);
-    v4 = data_02124e64;
+    v4 = FX_SinCosTable_;
     v5 = v1->mUnk_1c >> 4 << 1;
     MTX_Rot22_(&b24, v4[v5], v4[v5 + 1]);
     v6 = &data_021317b4;

@@ -56,8 +56,8 @@ static inline void func_02115ea0_inline3(struct ItemObject *a0) {
 static inline s32 func_02115ea0_inline4(struct ItemObject *a0, s32 x, s32 y, s32 a3, s32 *a4, s32 *a5) {
     struct Unk02116be0 *v1 = a0->mWork;
     s32 i = v1->mUnk_1c >> 4 << 1;
-    s32 v5 = data_02124e64[i];
-    s32 v2 = data_02124e64[i + 1];
+    s32 v5 = FX_SinCosTable_[i];
+    s32 v2 = FX_SinCosTable_[i + 1];
     s32 v4 = v1->mUnk_24;
     s32 v3 = v1->mUnk_20;
     s32 v6 = (data_021317ac.mUnk_02 - data_021317b4.mUnk_02) << 12;

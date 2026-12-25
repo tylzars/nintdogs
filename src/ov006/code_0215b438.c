@@ -137,12 +137,12 @@ void func_ov006_0215b438(struct DogObject *a0) {
         }
         if (a0->mStep >= v14->mUnk_02) {
             a0->mMoveTargetPos = v12->mUnk_08;
-            a0->mMoveTargetPos.x += data_02124e64[v12->mUnk_04 >> 4 << 1] * 0x1e;
-            a0->mMoveTargetPos.z += data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * 0x1e;
+            a0->mMoveTargetPos.x += FX_SinCosTable_[v12->mUnk_04 >> 4 << 1] * 0x1e;
+            a0->mMoveTargetPos.z += FX_SinCosTable_[(v12->mUnk_04 >> 4 << 1) + 1] * 0x1e;
         }
-        a0->mFaceTargetPos.x = data_02124e64[v12->mUnk_04 >> 4 << 1] * 0xa + a0->mPos.x;
+        a0->mFaceTargetPos.x = FX_SinCosTable_[v12->mUnk_04 >> 4 << 1] * 0xa + a0->mPos.x;
         a0->mFaceTargetPos.y = a0->mPos.y;
-        a0->mFaceTargetPos.z = data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * 0xa + a0->mPos.z;
+        a0->mFaceTargetPos.z = FX_SinCosTable_[(v12->mUnk_04 >> 4 << 1) + 1] * 0xa + a0->mPos.z;
         if (v2 == 0 && v3 == 0) {
             a0->mUnk_468 -= 0x14;
             if (a0->mStep > 1 && a0->mUnk_470 == 0 && (data_02159e94->mUnk_82.mFlags & 1) != 0) {
@@ -362,15 +362,17 @@ void func_ov006_0215b438(struct DogObject *a0) {
                 break;
             case 7:
                 a0->mMoveTargetPos = v12->mUnk_08;
-                a0->mMoveTargetPos.x = data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * (s16) 0x1e + a0->mMoveTargetPos.x;
-                a0->mMoveTargetPos.z = -data_02124e64[v12->mUnk_04 >> 4 << 1] * 0x1e + a0->mMoveTargetPos.z;
+                a0->mMoveTargetPos.x =
+                    FX_SinCosTable_[(v12->mUnk_04 >> 4 << 1) + 1] * (s16) 0x1e + a0->mMoveTargetPos.x;
+                a0->mMoveTargetPos.z = -FX_SinCosTable_[v12->mUnk_04 >> 4 << 1] * 0x1e + a0->mMoveTargetPos.z;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 break;
             case 8:
                 a0->mMoveTargetPos = v12->mUnk_08;
-                a0->mMoveTargetPos.x = data_02124e64[(v12->mUnk_04 >> 4 << 1) + 1] * (s16) -0x1e + a0->mMoveTargetPos.x;
-                a0->mMoveTargetPos.z = -data_02124e64[v12->mUnk_04 >> 4 << 1] * -0x1e + a0->mMoveTargetPos.z;
+                a0->mMoveTargetPos.x =
+                    FX_SinCosTable_[(v12->mUnk_04 >> 4 << 1) + 1] * (s16) -0x1e + a0->mMoveTargetPos.x;
+                a0->mMoveTargetPos.z = -FX_SinCosTable_[v12->mUnk_04 >> 4 << 1] * -0x1e + a0->mMoveTargetPos.z;
                 func_0203910c(a0);
                 func_02037130(a0, 0x310);
                 break;

@@ -412,7 +412,7 @@ void func_020ba364(struct Unk020b8774B *a0, struct Unk021555f4 *a1) {
     func_020b758c(&a1->mUnk_00.mUnk_60, &a1->mUnk_00.mUnk_54, &a1->mUnk_00.mUnk_48, v1, v2, &a0->mUnk_18);
     v3 = a0->mUnk_24;
     v4 = DEG_TO_ANGLE(v3);
-    v5 = data_02124e64;
+    v5 = FX_SinCosTable_;
     a1->mUnk_00.mUnk_6c = v5[v4 >> 4 << 1];
     a1->mUnk_00.mUnk_6e = v5[(v4 >> 4 << 1) + 1];
 }

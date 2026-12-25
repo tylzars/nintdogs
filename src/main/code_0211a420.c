@@ -185,9 +185,9 @@ void RotateItemView3dModel(void) {
     } else if ((u16) (heldKeys & 0x10) != 0 || (u16) (heldKeys & 1) != 0) {
         yaw = 0x200;
     }
-    pitchTable = data_02124e64;
+    pitchTable = FX_SinCosTable_;
     MTX_RotX43_(&pitchMtx, pitchTable[(u16) pitch >> 4 << 1], pitchTable[((u16) pitch >> 4 << 1) + 1]);
-    yawTable = data_02124e64;
+    yawTable = FX_SinCosTable_;
     MTX_RotY43_(&yawMtx, yawTable[(u16) yaw >> 4 << 1], yawTable[((u16) yaw >> 4 << 1) + 1]);
     func_01ff810c(&yawMtx, matrix, matrix);
     matrixCopy = *matrix;

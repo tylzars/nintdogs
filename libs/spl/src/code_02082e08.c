@@ -81,8 +81,8 @@ void SPLDraw_Child_Billboard(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     MTX_MultVec43(&b0, v8, &b0);
     v6 = ptcl->mAngle >> 4;
     {
-        s32 v9 = data_02124e64[v6 * 2];
-        s32 v10 = data_02124e64[v6 * 2 + 1];
+        s32 v9 = FX_SinCosTable_[v6 * 2];
+        s32 v10 = FX_SinCosTable_[v6 * 2 + 1];
 
         b12.mRows[0].x = MUL_FIXED12_ROUNDED(v10, v3);
         b12.mRows[1].x = MUL_FIXED12_ROUNDED(-v9, v5);

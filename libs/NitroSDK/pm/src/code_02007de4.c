@@ -2425,7 +2425,7 @@ s32 func_0200ccc4(struct DogObject *a0) {
     } else {
         func_020a5c2c(&b0);
         v1 = FX_Atan2Idx(b0.x, b0.z) >> 4 << 1;
-        v2 = data_02124e64;
+        v2 = FX_SinCosTable_;
         v3 = data_02159e78->mUnk_0c + 0xffffdff8;
         v4 = v2[v1];
         a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED_S64(v3, v4);
@@ -2956,8 +2956,8 @@ BOOL func_0200aa64(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
     }
     v10 = a2 + (a7 >> 1);
     v11 = a2 + (a8 >> 1);
-    v13 = data_02124e64[(a5 >> 4) * 2];
-    v1 = data_02124e64[(a5 >> 4) * 2 + 1];
+    v13 = FX_SinCosTable_[(a5 >> 4) * 2];
+    v1 = FX_SinCosTable_[(a5 >> 4) * 2 + 1];
     v12 = -v13;
     v15 = a4->x + MulFixedRounded_inline(v1, v10) + MulFixedRounded_inline(v13, v11);
     v17 = a4->z + MulFixedRounded_inline(v12, v10) + MulFixedRounded_inline(v1, v11);
@@ -3032,8 +3032,8 @@ BOOL func_0200a638(const Vec3 *a0, const Vec3 *a1, s32 a2, Vec3 *a3, const Vec3 
         return FALSE;
     }
     v9 = (a5 >> 4) * 2;
-    v10 = data_02124e64[v9 + 1];
-    v9 = data_02124e64[v9];
+    v10 = FX_SinCosTable_[v9 + 1];
+    v9 = FX_SinCosTable_[v9];
     if (!func_0200b270(a1, a4, v9, v10, a7, a8)) {
         return FALSE;
     }

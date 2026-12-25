@@ -1736,9 +1736,9 @@ void func_0201d580(struct DogObject *a0) {
     v1 = func_0200c488(0xc, 0);
     if (v1 != 0) {
         v0->mPos = v1->mUnk_08;
-        v0->mFrontAxis.x = data_02124e64[v1->mUnk_04 >> 4 << 1];
+        v0->mFrontAxis.x = FX_SinCosTable_[v1->mUnk_04 >> 4 << 1];
         v0->mFrontAxis.y = 0;
-        v0->mFrontAxis.z = data_02124e64[(v1->mUnk_04 >> 4 << 1) + 1];
+        v0->mFrontAxis.z = FX_SinCosTable_[(v1->mUnk_04 >> 4 << 1) + 1];
     }
     v0->mModelObject.mModelFlags &= ~1;
     func_021153e4(v0->mDogIndex);
@@ -5239,7 +5239,7 @@ void func_01ff9b1c(struct NNSG3dRS *a0, MtxFx43 *a1) {
         b36.z = v45;
         b36.y = v46;
         v47 = v1->mUnk_12e >> 4 << 1;
-        MTX_RotAxis33(&b48, &b36, data_02124e64[v47], data_02124e64[v47 + 1]);
+        MTX_RotAxis33(&b48, &b36, FX_SinCosTable_[v47], FX_SinCosTable_[v47 + 1]);
         MTX_Concat33(&a1->mAxes, &b48, &a1->mAxes);
     }
     v48 = v1->mUnk_454;
@@ -5544,7 +5544,7 @@ void func_01ff92c0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     b0.x = a1->mRows[1].x;
     b0.y = v6;
     b0.z = v5;
-    v7 = data_02124e64;
+    v7 = FX_SinCosTable_;
     v8 = (u16) v1->mUnk_818 >> 4 << 1;
     MTX_RotAxis33(&b12, &b0, v7[v8], v7[v8 + 1]);
     MTX_Concat33(&a1->mAxes, &b12, &a1->mAxes);
@@ -5611,9 +5611,9 @@ void func_01ff9184(struct DogObject *a0, MtxFx43 *a1, s32 a2) {
     if (a2 == 0) {
         v6 = (u32) (v6 << 0x10 >> 1) >> 0x10;
     }
-    v7 = data_02124e64;
+    v7 = FX_SinCosTable_;
     MTX_RotAxis33(&b24, &b0, v7[v6 >> 4 << 1], v7[(v6 >> 4 << 1) + 1]);
-    v8 = data_02124e64;
+    v8 = FX_SinCosTable_;
     MTX_RotAxis33(&b60, &b12, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
     MTX_Concat33(&a1->mAxes, &b60, &a1->mAxes);
     MTX_Concat33(&a1->mAxes, &b24, &a1->mAxes);

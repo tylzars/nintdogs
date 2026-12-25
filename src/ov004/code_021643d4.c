@@ -256,7 +256,7 @@ void func_ov004_0216a5a4(struct DogObject *a0) {
     v61 = data_02159e78->mUnk_0c - MUL_FIXED12_ROUNDED(v60, 0x14cc);
     if (MUL_FIXED12_ROUNDED(v59, v59) + MUL_FIXED12_ROUNDED(v58, v58) > MUL_FIXED12_ROUNDED(v61, v61)) {
         v62 = FX_Atan2Idx(a0->mMoveTargetPos.x, a0->mMoveTargetPos.z) >> 4 << 1;
-        v63 = data_02124e64;
+        v63 = FX_SinCosTable_;
         v64 = v63[v62];
         a0->mMoveTargetPos.x = ((s64) v61 * v64 + 0x800) >> 12;
         v65 = v63[v62 + 1];

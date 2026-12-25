@@ -40,7 +40,7 @@ void func_0210309c(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, u16 a6, s32 a
             break;
     }
     v2 = &((struct Unk0210309cY *) v1->mUnk_04)->mUnk_00[a7];
-    MTX_Rot22_(&b0, data_02124e64[a6 >> 4 << 1], data_02124e64[(a6 >> 4 << 1) + 1]);
+    MTX_Rot22_(&b0, FX_SinCosTable_[a6 >> 4 << 1], FX_SinCosTable_[(a6 >> 4 << 1) + 1]);
     func_0206670c(&b16, a4, a5);
     func_02066724(&b0, &b16, &b32);
     v3 = &gConsole->mLayers[a0];

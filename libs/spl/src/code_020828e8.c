@@ -68,7 +68,7 @@ s32 SPLDraw_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     if (v2 == 0) {
         return v3;
     }
-    v4 = data_02124e64;
+    v4 = FX_SinCosTable_;
     v5 = ptcl->mAngle >> 4 << 1;
     data_0213ce40[mgr->mRenderStateEmitter->mUnk_18->mHeader->mFlags.mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = ptcl->mSize;
@@ -109,7 +109,7 @@ void SPLDraw_Child_Polygon(struct Unk0215a070 *mgr, ParticleInstance *ptcl) {
     if (v2 == 0) {
         return;
     }
-    v4 = data_02124e64;
+    v4 = FX_SinCosTable_;
     v5 = ptcl->mAngle >> 4 << 1;
     data_0213ce40[mgr->mRenderStateEmitter->mUnk_18->mChildAnim->mRotateKind](v4[v5], v4[v5 + 1], &b48);
     v6 = ptcl->mSize;

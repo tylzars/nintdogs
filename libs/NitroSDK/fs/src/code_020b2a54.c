@@ -752,16 +752,16 @@ void func_020b3b60(struct Unk020b8774B *a0, s32 a1, s32 a2) {
 
     v1 = func_0200c488(0xf, a1);
     a0->mUnk_00 = v1->mUnk_08;
-    v2 = data_02124e64;
+    v2 = FX_SinCosTable_;
     v3 = v1->mUnk_02 >> 4 << 1;
     v4 = v1->mUnk_04;
     v5 = v1->mUnk_06;
     MTX_RotX43_(&b0, v2[v3], v2[v3 + 1]);
-    v6 = data_02124e64;
+    v6 = FX_SinCosTable_;
     MTX_RotY43_(&b48, v6[v4 >> 4 << 1], v6[(v4 >> 4 << 1) + 1]);
     v7 = &b0;
     func_01ff810c(v7, &b48, v7);
-    v8 = data_02124e64;
+    v8 = FX_SinCosTable_;
     MTX_RotZ43_(&b48, v8[v5 >> 4 << 1], v8[(v5 >> 4 << 1) + 1]);
     v9 = &b0;
     func_01ff810c(v9, &b48, v9);

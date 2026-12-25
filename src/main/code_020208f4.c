@@ -1620,11 +1620,11 @@ struct Unk0203e1d4 *func_02041bfc(struct Unk0207d42cB **a0) {
         v2 = func_020208f4_inline(v3);
         if (v2) {
             v4 = data_0213aa1c[v2->mSaveData->mUnk_00].mUnk_28 >> 4 << 1;
-            MTX_RotX43_(&b0, data_02124e64[v4], data_02124e64[v4 + 1]);
+            MTX_RotX43_(&b0, FX_SinCosTable_[v4], FX_SinCosTable_[v4 + 1]);
             v4 = data_0213aa1c[v2->mSaveData->mUnk_00].mUnk_2a >> 4 << 1;
-            MTX_RotY43_(&b1, data_02124e64[v4], data_02124e64[v4 + 1]);
+            MTX_RotY43_(&b1, FX_SinCosTable_[v4], FX_SinCosTable_[v4 + 1]);
             v4 = data_0213aa1c[v2->mSaveData->mUnk_00].mUnk_2c >> 4 << 1;
-            MTX_RotZ43_(&b2, data_02124e64[v4], data_02124e64[v4 + 1]);
+            MTX_RotZ43_(&b2, FX_SinCosTable_[v4], FX_SinCosTable_[v4 + 1]);
             func_01ff810c(&b1, &b0, &v5->mUnk_8c[v3]);
             func_01ff810c(&b2, &v1->mUnk_8c[v3], &v5->mUnk_8c[v3]);
         }
@@ -2100,9 +2100,9 @@ static inline void func_0203ec80_inline8(struct DogObject *a0, s32 a1, s32 a2) {
 
     if (v1 != NULL) {
         a0->mPos = v1->mUnk_08;
-        a0->mFrontAxis.x = data_02124e64[(v1->mUnk_04 >> 4) * 2];
+        a0->mFrontAxis.x = FX_SinCosTable_[(v1->mUnk_04 >> 4) * 2];
         a0->mFrontAxis.y = 0;
-        a0->mFrontAxis.z = data_02124e64[(v1->mUnk_04 >> 4) * 2 + 1];
+        a0->mFrontAxis.z = FX_SinCosTable_[(v1->mUnk_04 >> 4) * 2 + 1];
     }
 }
 
@@ -2648,9 +2648,9 @@ void func_0203ec80(struct Unk020c7c48W *a0, s32 a1) {
                         func_020a5c2c(&v8);
                         v14 = FX_Atan2Idx(v8.x, v8.z) >> 4;
                         v11 = data_02159e78->mUnk_0c - 0x2008;
-                        v5->mPos.x = MulFixedRounded_inline(v11, data_02124e64[v14 * 2]);
+                        v5->mPos.x = MulFixedRounded_inline(v11, FX_SinCosTable_[v14 * 2]);
                         v5->mPos.y = 0;
-                        v5->mPos.z = MulFixedRounded_inline(v11, data_02124e64[v14 * 2 + 1]);
+                        v5->mPos.z = MulFixedRounded_inline(v11, FX_SinCosTable_[v14 * 2 + 1]);
                         v5->mTargetId = 0xa;
                         func_020dc2bc(data_0214da80, v5->mDogIndex);
                         func_0203ec80_inline11(v5->mDogIndex);
@@ -4995,7 +4995,7 @@ void func_020390b8(struct DogObject *a0, s32 a1) {
     Vec3 *v2;
     MtxFx43 b0;
 
-    v1 = data_02124e64;
+    v1 = FX_SinCosTable_;
     MTX_RotY43_(&b0, v1[a1 >> 4 << 1], v1[(a1 >> 4 << 1) + 1]);
     v2 = &a0->mFrontAxis;
     func_01ff8058(v2, &b0, v2);
@@ -5037,7 +5037,7 @@ void func_02038ce8(struct DogObject *a0, Vec3 *a1, s32 *a2, s32 *a3, s32 *a4) {
     *a3 = v5;
     if (*a3 != 0) {
         v14 = FX_Atan2Idx(v1, v2) >> 4 << 1;
-        v15 = data_02124e64;
+        v15 = FX_SinCosTable_;
         v16 = a0->mSideAxis.x;
         v17 = v15[v14];
         v18 = a0->mSideAxis.z;
@@ -5141,8 +5141,8 @@ void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 
     if (a7 & 0x76) {
         v7 = FX_Atan2Idx(a4, a5);
         v1 = FX_Sqrt(a6);
-        v2 = data_02124e64[(v7 >> 4) * 2];
-        v3 = data_02124e64[(v7 >> 4) * 2 + 1];
+        v2 = FX_SinCosTable_[(v7 >> 4) * 2];
+        v3 = FX_SinCosTable_[(v7 >> 4) * 2 + 1];
         if (a7 & 2) {
             for (i = 0; i < 3; i++) {
                 if (i == a0->mDogIndex) {
@@ -5188,8 +5188,8 @@ void func_020387f0(struct DogObject *a0, s32 *a1, s32 *a2, s32 *a3, s32 a4, s32 
         if (MUL_FIXED12_ROUNDED_S64(b1.x, b1.x) + MUL_FIXED12_ROUNDED_S64(b1.z, b1.z) >
             MUL_FIXED12_ROUNDED_S64(v6, v6)) {
             v7 = FX_Atan2Idx(b1.x, b1.z);
-            b1.x = MUL_FIXED12_ROUNDED_S64(v6, data_02124e64[(v7 >> 4) * 2]);
-            b1.z = MUL_FIXED12_ROUNDED_S64(v6, data_02124e64[(v7 >> 4) * 2 + 1]);
+            b1.x = MUL_FIXED12_ROUNDED_S64(v6, FX_SinCosTable_[(v7 >> 4) * 2]);
+            b1.z = MUL_FIXED12_ROUNDED_S64(v6, FX_SinCosTable_[(v7 >> 4) * 2 + 1]);
         }
     }
     func_02038ce8(a0, &b1, a1, a2, a3);
@@ -6902,7 +6902,7 @@ void func_02034fc0(struct DogObject *a0) {
 
     b0 = data_02159e94->mUnk_1c->mUnk_00.mUnk_48;
     v1 = FX_Atan2Idx(b0.x, b0.z) >> 4 << 1;
-    v2 = data_02124e64;
+    v2 = FX_SinCosTable_;
     a0->mPos.x = (s16) v2[v1] * (s16) 0xc + a0->mPos.x;
     a0->mPos.z = (s16) v2[v1 + 1] * (s16) 0xc + a0->mPos.z;
     v3 = a0->mState;
@@ -12167,7 +12167,7 @@ void func_020285d8(struct DogObject *a0, Vec3 *a1, Vec3 *a2) {
     }
     func_020a5c2c(&b0);
     v1 = FX_Atan2Idx(b0.x, b0.z) >> 4 << 1;
-    v2 = data_02124e64;
+    v2 = FX_SinCosTable_;
     v3 = data_02159e78->mUnk_0c + 0xffffdff8;
     v4 = v2[v1];
     a1->x = MUL_FIXED12_ROUNDED(v3, v4);
@@ -16949,19 +16949,19 @@ void func_01ffb34c(void *a0) {
             switch (v45->mUnk_98) {
                 case 1:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v17 = MulFixedRounded_inline2(data_02124e64[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
+                    v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
                     break;
                 case 2:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v17 = MulFixedRounded_inline2(data_02124e64[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
+                    v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
                     break;
                 case 3:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v17 = MulFixedRounded_inline2(data_02124e64[(((v14 % 8) << 13) >> 4) * 2], 0x4000);
+                    v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 8) << 13) >> 4) * 2], 0x4000);
                     break;
                 case 4:
                     v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                    v7[0] = MulFixedRounded_inline2(data_02124e64[(((v14 % 32) << 11) >> 4) * 2], 0x1000);
+                    v7[0] = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 32) << 11) >> 4) * 2], 0x1000);
                     for (i = 1; i < 3; i++) {
                         v7[i] = v7[0];
                     }
@@ -16992,13 +16992,13 @@ void func_01ffb34c(void *a0) {
                             v16 = data_02139ba8[v45->mUnk_8d];
                             if (v15 > v16) {
                                 v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                                v17 = MulFixedRounded_inline2(data_02124e64[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
+                                v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 16) << 12) >> 4) * 2], 0x3000);
                             } else if (v15 > v16 >> 1) {
                                 v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                                v17 = MulFixedRounded_inline2(data_02124e64[(((v14 % 20) * 0xccc) >> 4) * 2], 0x280a);
+                                v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 20) * 0xccc) >> 4) * 2], 0x280a);
                             } else if (v15 > v16 >> 2) {
                                 v14 = v45->mUnk_fe + v45->mDogIndex * 2;
-                                v17 = MulFixedRounded_inline2(data_02124e64[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
+                                v17 = MulFixedRounded_inline2(FX_SinCosTable_[(((v14 % 24) * 0xaaa) >> 4) * 2], 0x2000);
                             }
                             break;
                     }
@@ -17053,7 +17053,7 @@ void func_01ffb34c(void *a0) {
                 v23 = &v45->mModelObject.mNsbcaAnims[2];
                 v25 = MulFixedRounded_inline2(data_0213aa1c[v45->mSaveData->mUnk_00].mUnk_54, v45->mSaveData->mUnk_08);
                 for (j = 0, v26 = 0; j < 9; j++) {
-                    if (v24 <= MulFixedRounded_inline2(v25, data_02124e64[(v26 >> 4) * 2])) {
+                    if (v24 <= MulFixedRounded_inline2(v25, FX_SinCosTable_[(v26 >> 4) * 2])) {
                         break;
                     }
                     v26 += 0x4bd;

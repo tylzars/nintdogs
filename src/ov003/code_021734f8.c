@@ -1341,7 +1341,7 @@ void func_ov003_021794dc(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
             a0->mVelocity.z = v2;
         } else {
             v9 = FX_Atan2Idx(v1, v2) >> 4 << 1;
-            v10 = data_02124e64;
+            v10 = FX_SinCosTable_;
             v11 = v10[v9];
             a0->mVelocity.x = MUL_FIXED12_ROUNDED(v11, v6);
             v12 = v10[v9 + 1];

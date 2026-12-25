@@ -1057,8 +1057,8 @@ void func_ov006_0215d798(struct DogObject *a0) {
         v7 = func_0200c488(v2->mUnk_30, (s16) v2->mUnk_2c);
         if (v7 != 0) {
             v8 = (v7->mUnk_04 >> 4) * 2;
-            v9 = data_02124e64[v8];
-            v10 = data_02124e64[v8 + 1];
+            v9 = FX_SinCosTable_[v8];
+            v10 = FX_SinCosTable_[v8 + 1];
             if (v7->mUnk_00 == 2) {
                 s32 b56[6] = {0xa000, 0xa000, 0xa800, 0xa800, 0xb000, 0xb000};
 
@@ -1194,7 +1194,7 @@ void func_ov006_0215d188(struct DogObject *a0) {
         v11 = v3->mUnk_34;
         VEC_Subtract(&a0->mPos, &a0->mPosChange, &b124);
         v12 = v5;
-        v13 = data_02124e64;
+        v13 = FX_SinCosTable_;
         v14 = v12->mUnk_04 >> 4 << 1;
         v15 = v13[v14] >> 1;
         v16 = v13[v14 + 1] >> 1;
@@ -1374,8 +1374,8 @@ void func_ov006_0215cdc8(struct DogObject *a0) {
     v5 = 0;
     if (v2 != 0) {
         v7 = v2->mUnk_04;
-        v9 = data_02124e64[(v7 >> 4) * 2];
-        v8 = data_02124e64[(v7 >> 4) * 2 + 1];
+        v9 = FX_SinCosTable_[(v7 >> 4) * 2];
+        v8 = FX_SinCosTable_[(v7 >> 4) * 2 + 1];
         v10 = &v2->mUnk_08;
         v11 = func_ov006_0215cdc8_inline(a0);
         v4 = MUL_FIXED12_ROUNDED(v11, v11);
@@ -1679,8 +1679,8 @@ void func_ov006_0215c4a4(struct DogObject *a0) {
         {
             struct Unkov006_0215c4a4Z b36 = {{0x3000, 0x3000, 0x3000, 0x4000, 0x4000, 0x4000}};
 
-            v9 = data_02124e64[v16];
-            v8 = data_02124e64[v16 + 1];
+            v9 = FX_SinCosTable_[v16];
+            v8 = FX_SinCosTable_[v16 + 1];
             v10 = &v2->mUnk_08;
             v11 = b36.mUnk_00[a0->mBaseAnimId - 0x11];
             v4 = MUL_FIXED12_ROUNDED(v11, v11);

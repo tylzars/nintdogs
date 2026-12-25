@@ -293,7 +293,7 @@ void func_020a7ea0(struct ItemObject *a0, s32 a1) {
     }
     v12 = &b12;
     func_02006a20(v12, v12);
-    v13 = data_02124e64;
+    v13 = FX_SinCosTable_;
     MTX_RotAxis43(&b24, &b12, v13[v6 >> 4 << 1], v13[(v6 >> 4 << 1) + 1]);
     v14 = &a0->mMotion.mRotation;
     func_01ff810c(v14, &b24, v14);

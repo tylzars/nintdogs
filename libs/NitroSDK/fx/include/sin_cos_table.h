@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-extern const s16 data_02124e64[8192];
+extern const s16 FX_SinCosTable_[8192];

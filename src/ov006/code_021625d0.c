@@ -89,5 +89,5 @@ void func_ov006_021625d0(struct Unkov006_02160774_109 *a0, s32 *a1, struct Unkov
     (*v1)->mPos = a2->mUnk_08;
     (*v1)->mScale = a2->mUnk_14;
     v4 = a2->mUnk_04 >> 4 << 1;
-    MTX_RotY43_(&(*v1)->mModelMtx, data_02124e64[v4], data_02124e64[v4 + 1]);
+    MTX_RotY43_(&(*v1)->mModelMtx, FX_SinCosTable_[v4], FX_SinCosTable_[v4 + 1]);
 }

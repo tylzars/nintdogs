@@ -326,13 +326,13 @@ void func_ov019_0215a0a0(struct Unkov019_0215a0a0 *a0) {
                 a0->mUnk_be = a0->mUnk_be + 0x100;
             }
             MTX_Identity43_(&b88);
-            v47 = data_02124e64;
+            v47 = FX_SinCosTable_;
             v48 = a0->mUnk_bc >> 4 << 1;
             MTX_RotX43_(&b136, v47[v48], v47[v48 + 1]);
-            v49 = data_02124e64;
+            v49 = FX_SinCosTable_;
             v50 = a0->mUnk_be >> 4 << 1;
             MTX_RotY43_(&b184, v49[v50], v49[v50 + 1]);
-            v51 = data_02124e64;
+            v51 = FX_SinCosTable_;
             v52 = a0->mUnk_c0 >> 4 << 1;
             MTX_RotZ43_(&b232, v51[v52], v51[v52 + 1]);
             v53 = &b88;

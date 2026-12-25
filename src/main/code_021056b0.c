@@ -386,7 +386,7 @@ void UpdateHomeSceneEnter(struct HomeScene *home) {
         if (home->mStateFrames <= 0x19) {
             SetConsolePlanesVisible(2, 8, 1);
             phase = (u32) (home->mStateFrames << 0x10) >> 1;
-            depth = (data_02124e64[((u16) (phase / 0x19 + 0xc000) >> 4) * 2] + 0x1000) * 0xc >> 0xc;
+            depth = (FX_SinCosTable_[((u16) (phase / 0x19 + 0xc000) >> 4) * 2] + 0x1000) * 0xc >> 0xc;
             shiftX = depth << 7;
             shiftY = depth * -0xc8;
             home->mScrollX = shiftX / 0x19;

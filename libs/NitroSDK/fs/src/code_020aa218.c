@@ -725,7 +725,7 @@ void func_020ad578(struct ItemObject *a0) {
     b132.x = b36.mRows[2].x;
     b132.y = b36.mRows[2].y;
     b132.z = b36.mRows[2].z;
-    MTX_RotAxis43(&b84, &b132, -data_02124e64[0x140], data_02124e64[0x141]);
+    MTX_RotAxis43(&b84, &b132, -FX_SinCosTable_[0x140], FX_SinCosTable_[0x141]);
     func_01ff810c(&a0->mMotion.mRotation, &b84, &a0->mMotion.mRotation);
     func_020a8df4(a0);
     v2->mUnk_08 = 2;
@@ -880,7 +880,7 @@ void func_020acf4c(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[0].x = b24.x;
     a0->mMotion.mRotation.mRows[0].y = b24.y;
     a0->mMotion.mRotation.mRows[0].z = b24.z;
-    v10 = data_02124e64;
+    v10 = FX_SinCosTable_;
     a0->mMotion.mRotation.mRows[1].x = b12.x;
     a0->mMotion.mRotation.mRows[1].y = b12.y;
     a0->mMotion.mRotation.mRows[1].z = b12.z;
@@ -985,7 +985,7 @@ void func_020acc6c(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[0].x = b12.x;
     a0->mMotion.mRotation.mRows[0].y = b12.y;
     a0->mMotion.mRotation.mRows[0].z = b12.z;
-    v27 = data_02124e64;
+    v27 = FX_SinCosTable_;
     a0->mMotion.mRotation.mRows[1].x = b0.x;
     a0->mMotion.mRotation.mRows[1].y = b0.y;
     a0->mMotion.mRotation.mRows[1].z = b0.z;
@@ -1058,7 +1058,7 @@ void func_020ac97c(struct ItemObject *a0) {
     }
     v12 = &a0->mMotion.mPos;
     VEC_Add(v12, &a0->mMotion.mVelocity, v12);
-    v13 = &data_02124e64[0x1d00];
+    v13 = &FX_SinCosTable_[0x1d00];
     v14 = a0->mMotion.mRotation.mRows[1].z;
     v15 = v13[116];
     v16 = v13[117];
@@ -1094,7 +1094,7 @@ void func_020ac97c(struct ItemObject *a0) {
     a0->mMotion.mRotation.mRows[0].x = b60.x;
     a0->mMotion.mRotation.mRows[0].y = b60.y;
     a0->mMotion.mRotation.mRows[0].z = b60.z;
-    v28 = data_02124e64;
+    v28 = FX_SinCosTable_;
     a0->mMotion.mRotation.mRows[1].x = b0.x;
     a0->mMotion.mRotation.mRows[1].y = b0.y;
     a0->mMotion.mRotation.mRows[1].z = b0.z;
@@ -2259,9 +2259,9 @@ void func_020aa380(struct ItemObject *a0) {
         } else {
             v13 = v14;
         }
-        MTX_RotX43_(b36, data_02124e64[(v11 >> 4) << 1], data_02124e64[((v11 >> 4) << 1) + 1]);
-        MTX_RotY43_(&b84, data_02124e64[(v14 >> 4) << 1], data_02124e64[((v14 >> 4) << 1) + 1]);
-        MTX_RotZ43_(b132, data_02124e64[((u16) v13 >> 4) << 1], data_02124e64[(((u16) v13 >> 4) << 1) + 1]);
+        MTX_RotX43_(b36, FX_SinCosTable_[(v11 >> 4) << 1], FX_SinCosTable_[((v11 >> 4) << 1) + 1]);
+        MTX_RotY43_(&b84, FX_SinCosTable_[(v14 >> 4) << 1], FX_SinCosTable_[((v14 >> 4) << 1) + 1]);
+        MTX_RotZ43_(b132, FX_SinCosTable_[((u16) v13 >> 4) << 1], FX_SinCosTable_[(((u16) v13 >> 4) << 1) + 1]);
         v2 = &(&v1->mUnk_20)[v3];
         func_01ff810c(b36, &b84, v2);
         func_01ff810c(b132, v2, v2);

@@ -77,7 +77,7 @@ s32 func_02006f88(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    return data_02124e64[((u16) (a0 << 2) >> 4) * 2];
+    return FX_SinCosTable_[((u16) (a0 << 2) >> 4) * 2];
 }
 
 s32 func_02006f44(s32 a0) {
@@ -87,7 +87,7 @@ s32 func_02006f44(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    return 0x1000 - data_02124e64[((u16) (a0 << 2) >> 4 << 1) + 1];
+    return 0x1000 - FX_SinCosTable_[((u16) (a0 << 2) >> 4 << 1) + 1];
 }
 
 s32 func_02006ed8(s32 a0) {
@@ -99,7 +99,7 @@ s32 func_02006ed8(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    v1 = data_02124e64[((u16) ((a0 << 0xf >> 0xc) - 0x4000) >> 4) * 2];
+    v1 = FX_SinCosTable_[((u16) ((a0 << 0xf >> 0xc) - 0x4000) >> 4) * 2];
     return (s32) ((((s64) v1 << 0xb) + 0x800) >> 12) + 0x800;
 }
 
@@ -112,7 +112,7 @@ s32 func_02006e70(s32 a0) {
     if (a0 >= 0x1000) {
         return 0x1000;
     }
-    v1 = data_02124e64[((u16) (a0 << 3) >> 4 << 1) + 1];
+    v1 = FX_SinCosTable_[((u16) (a0 << 3) >> 4 << 1) + 1];
     return 0x800 - (s32) ((((s64) v1 << 0xb) + 0x800) >> 12);
 }
 

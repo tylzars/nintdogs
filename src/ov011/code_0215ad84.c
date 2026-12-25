@@ -169,9 +169,9 @@ void func_ov011_0215ad94(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2) {
     if (a2 == 0) {
         v10 = (u32) (v10 << 0x10 >> 1) >> 0x10;
     }
-    v12 = data_02124e64;
+    v12 = FX_SinCosTable_;
     MTX_RotAxis43(&b24, &b0, v12[v10 >> 4 << 1], v12[(v10 >> 4 << 1) + 1]);
-    v13 = data_02124e64;
+    v13 = FX_SinCosTable_;
     MTX_RotAxis43(&b72, &b12, v13[v11 >> 4 << 1], v13[(v11 >> 4 << 1) + 1]);
     v5 = a1;
     MTX_Concat43(v5, &b72, v5);

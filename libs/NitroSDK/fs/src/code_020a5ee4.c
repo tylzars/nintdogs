@@ -85,8 +85,8 @@ struct Unk021555f4 *func_020a5ee4(struct Unk0207d42cB **a0) {
     func_020c9e1c(&data_021555f4->mUnk_00);
     func_020ca4b0(&data_021555f4->mUnk_00.mUnk_00, func_020a561c);
     v1 = data_021555f4;
-    v1->mUnk_00.mUnk_6c = data_02124e64[0xe2];
-    v1->mUnk_00.mUnk_6e = data_02124e64[0xe3];
+    v1->mUnk_00.mUnk_6c = FX_SinCosTable_[0xe2];
+    v1->mUnk_00.mUnk_6e = FX_SinCosTable_[0xe3];
     data_021555f4->mUnk_00.mUnk_74 = 0x1000;
     data_021555f4->mUnk_00.mUnk_78 = 0x2bc000;
     data_021555f4->mUnk_00.mUnk_30.y = 0x8000;

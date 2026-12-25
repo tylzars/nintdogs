@@ -288,8 +288,9 @@ void func_ov015_0215a144(void) {
         if ((u16) (gKeyState.mDown & 0x80) != 0) {
             v3 = -0x100;
         }
-        MTX_RotAxis43(&b3, &v1->mUnk_60, data_02124e64[(u16) v3 >> 4 << 1], data_02124e64[((u16) v3 >> 4 << 1) + 1]);
-        MTX_RotAxis43(&b4, &b1, data_02124e64[(u16) v2 >> 4 << 1], data_02124e64[((u16) v2 >> 4 << 1) + 1]);
+        MTX_RotAxis43(&b3, &v1->mUnk_60, FX_SinCosTable_[(u16) v3 >> 4 << 1],
+                      FX_SinCosTable_[((u16) v3 >> 4 << 1) + 1]);
+        MTX_RotAxis43(&b4, &b1, FX_SinCosTable_[(u16) v2 >> 4 << 1], FX_SinCosTable_[((u16) v2 >> 4 << 1) + 1]);
     }
     func_01ff8058(&v1->mUnk_60, &b4, &v1->mUnk_60);
     func_01ff8058(&v1->mUnk_54, &b3, &v1->mUnk_54);

@@ -49,7 +49,7 @@ void func_02110058(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v2;
     MtxFx43 b0;
 
-    v1 = data_02124e64;
+    v1 = FX_SinCosTable_;
     v2 = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
     MTX_RotY43_(&b0, v1[v2], v1[v2 + 1]);
     func_01ff810c(&b0, a1, a1);
@@ -60,7 +60,7 @@ void func_0210fff0(struct NNSG3dRS *a0, MtxFx43 *a1) {
     s32 v2;
     MtxFx43 b0;
 
-    v1 = data_02124e64;
+    v1 = FX_SinCosTable_;
     v2 = data_027c0b64->mUnk_214->mUnk_0c >> 4 << 1;
     MTX_RotX43_(&b0, v1[v2], v1[v2 + 1]);
     func_01ff810c(&b0, a1, a1);

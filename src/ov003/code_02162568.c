@@ -369,8 +369,8 @@ void func_ov003_021625f8(struct DogObject *a0) {
         return;
     }
     v4 = FX_Atan2Idx(a0->mMoveTargetPos.x, a0->mMoveTargetPos.z) >> 4;
-    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v5, data_02124e64[v4 * 2]);
-    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v5, data_02124e64[v4 * 2 + 1]);
+    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v5, FX_SinCosTable_[v4 * 2]);
+    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v5, FX_SinCosTable_[v4 * 2 + 1]);
 }
 
 void func_ov003_021625b0(struct DogObject *a0) {

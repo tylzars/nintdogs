@@ -158,8 +158,8 @@ struct Unk020ca6f4 *func_ov019_0215ef64(void *a0) {
     VEC_Subtract(&v8->mUnk_3c, &v8->mUnk_30, &v8->mUnk_48);
     v9 = &v8->mUnk_48;
     func_02006a20(v9, v9);
-    v8->mUnk_6c = data_02124e64[0x200];
-    v8->mUnk_6e = data_02124e64[0x201];
+    v8->mUnk_6c = FX_SinCosTable_[0x200];
+    v8->mUnk_6e = FX_SinCosTable_[0x201];
     v10 = func_020034f0(a0, 0x7d000);
     data_ov019_0215f6bc.mUnk_cc[0] = v10;
     NNS_FndRecordStateForFrmHeap(v10, 1);
@@ -568,7 +568,7 @@ void func_ov019_0215ddc8(struct Unkov019_0215b1dc *a0) {
             SetVec3_inline(&b0, 0, 0x1000, 0);
             VEC_CrossProduct(&b0, &a0->mUnk_30, &b1);
             func_01ff89d0(&b1);
-            MTX_RotAxis43(&b2, &b1, data_02124e64[(v2 >> 4) * 2], data_02124e64[(v2 >> 4) * 2 + 1]);
+            MTX_RotAxis43(&b2, &b1, FX_SinCosTable_[(v2 >> 4) * 2], FX_SinCosTable_[(v2 >> 4) * 2 + 1]);
             func_01ff810c(&a0->mUnk_48, &b2, &a0->mUnk_48);
         }
     }
@@ -576,8 +576,8 @@ void func_ov019_0215ddc8(struct Unkov019_0215b1dc *a0) {
     v1 = 0;
     for (i = 0; i < 0x10; i++) {
         s32 v3 = i * 0x1000;
-        s32 x = MUL_FIXED12_ROUNDED_S64(data_02124e64[(v3 >> 4) * 2], 0x1405);
-        s32 z = MUL_FIXED12_ROUNDED_S64(data_02124e64[(v3 >> 4) * 2 + 1], 0x1405) - 0x1ea61;
+        s32 x = MUL_FIXED12_ROUNDED_S64(FX_SinCosTable_[(v3 >> 4) * 2], 0x1405);
+        s32 z = MUL_FIXED12_ROUNDED_S64(FX_SinCosTable_[(v3 >> 4) * 2 + 1], 0x1405) - 0x1ea61;
         s32 b3 = a0->mUnk_3c.y - 0x6000;
 
         if (b3 < 0xd9c) {
@@ -813,10 +813,10 @@ void func_ov019_0215da74(struct Unkov019_0215b1dc *a0) {
         v2->mModelFlags &= ~1;
         v2->mNode.mListFlags &= ~1;
     }
-    a0->mUnk_3c.x = MulFixedRoundedWide_inline(data_02124e64[(((a0->mUnk_1c - 3) << 12) >> 4) * 2], 0x1405);
+    a0->mUnk_3c.x = MulFixedRoundedWide_inline(FX_SinCosTable_[(((a0->mUnk_1c - 3) << 12) >> 4) * 2], 0x1405);
     a0->mUnk_3c.y = 0x6000;
     a0->mUnk_3c.z =
-        MulFixedRoundedWide_inline(data_02124e64[(((a0->mUnk_1c - 3) << 12) >> 4) * 2 + 1], 0x1405) + 0xfffe159f;
+        MulFixedRoundedWide_inline(FX_SinCosTable_[(((a0->mUnk_1c - 3) << 12) >> 4) * 2 + 1], 0x1405) + 0xfffe159f;
     MTX_Identity43_(&a0->mUnk_48);
 }
 
@@ -1426,7 +1426,7 @@ void func_ov019_0215c3a4(struct Unkov019_0215b1dc *a0) {
 
     SetVec3_inline(&b80, a0->mUnk_48.mRows[0].x, a0->mUnk_48.mRows[0].y, a0->mUnk_48.mRows[0].z);
     v3 = a0->mUnk_acB->mUnk_06 >> 4 << 1;
-    MTX_RotAxis43(&b92, &b80, data_02124e64[v3], data_02124e64[v3 + 1]);
+    MTX_RotAxis43(&b92, &b80, FX_SinCosTable_[v3], FX_SinCosTable_[v3 + 1]);
     func_01ff810c(&a0->mUnk_48, &b92, &a0->mUnk_48);
     a0->mUnk_acB->mUnk_04 += a0->mUnk_acB->mUnk_06;
     v2 = 0;
@@ -1443,7 +1443,7 @@ void func_ov019_0215c3a4(struct Unkov019_0215b1dc *a0) {
             SetVec3_inline(&b176, 0, 0xc00, 0);
             func_01ff8058(&b176, &a0->mUnk_48, &b176);
             VEC_Add(&a0->mUnk_3c, &b176, &b176);
-            v5 = MulFixedRoundedWide_inline(data_02124e64[(a0->mUnk_acB->mUnk_04 >> 4) * 2], 0x400) * 6;
+            v5 = MulFixedRoundedWide_inline(FX_SinCosTable_[(a0->mUnk_acB->mUnk_04 >> 4) * 2], 0x400) * 6;
             if (v5 < 0) {
                 v5 = -v5;
             }

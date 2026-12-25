@@ -60,21 +60,21 @@ void ComputeNinlogoCameraVectors(struct NinlogoCamera *camera) {
     vectors = &camera->mLookAt.mVelocity;
     pitch = camera->mPitch;
     yaw = camera->mYaw;
-    cosPitch = data_02124e64[(pitch >> 4) * 2 + 1];
-    sinYaw = data_02124e64[(yaw >> 4) * 2];
-    cosYaw = data_02124e64[(yaw >> 4) * 2 + 1];
+    cosPitch = FX_SinCosTable_[(pitch >> 4) * 2 + 1];
+    sinYaw = FX_SinCosTable_[(yaw >> 4) * 2];
+    cosYaw = FX_SinCosTable_[(yaw >> 4) * 2 + 1];
     upAngle = camera->mUpAngle;
     upIndex = (upAngle >> 4) * 2;
     vectors[0].x = (cosPitch * camera->mDistance) >> 12;
-    sine = data_02124e64[(pitch >> 4) * 2];
+    sine = FX_SinCosTable_[(pitch >> 4) * 2];
     vectors[0].y = (sine * camera->mDistance) >> 12;
     vectors[0].z = (cosPitch * camera->mDistance) >> 12;
     vectors[0].x = (vectors[0].x * sinYaw + vectors[1].x) >> 12;
     vectors[0].y = vectors[0].y + vectors[1].y;
     vectors[0].z = (vectors[0].z * cosYaw + vectors[1].z) >> 12;
-    sine = data_02124e64[upIndex];
+    sine = FX_SinCosTable_[upIndex];
     vectors[2].x = MulFixedRounded_inline(sine, cosYaw);
-    vectors[2].y = data_02124e64[upIndex + 1];
+    vectors[2].y = FX_SinCosTable_[upIndex + 1];
     vectors[2].z = -MulFixedRounded_inline(sine, sinYaw);
 }
 
