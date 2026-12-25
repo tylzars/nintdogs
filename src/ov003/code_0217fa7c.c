@@ -9,7 +9,7 @@
 
 static inline void UpdateSlowSideMoveDogUntilAnimEnd(struct DogObject *dog, s32 nextState) {
     UpdateDogTouch569(dog);
-    func_0202f694(dog);
+    TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }

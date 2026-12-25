@@ -101,7 +101,7 @@ static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
 }
 
 static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 pose) {
-    func_0202d6e0(dog, pose);
+    RequestDogActionCamera(dog, pose);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x73, gAboveDogEmitterCallbacks[dog->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x72, gAboveDogEmitterCallbacks[dog->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x74, gAboveDogEmitterCallbacks[dog->mDogIndex]);

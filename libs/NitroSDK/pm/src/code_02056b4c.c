@@ -10,7 +10,7 @@ static inline BOOL PickCondition0State632(struct DogObject *dog) {
 
     target = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 1) == 0) {
-        return func_0202fa5c(dog);
+        return PickDogConditionState(dog);
     }
     if (!target) {
         return FALSE;
@@ -32,7 +32,7 @@ static inline BOOL SetCondition0State765(struct DogObject *dog) {
 
     target = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x40) == 0) {
-        return func_0202fa5c(dog);
+        return PickDogConditionState(dog);
     }
     if (!target) {
         return FALSE;
@@ -54,7 +54,7 @@ BOOL PickDogCondition0PairState(struct DogObject *dog, struct DogObject *other) 
                 case 1:
                     target = GetDogTargetDog(dog);
                     if ((GetDogPairActionMask() & 8) == 0) {
-                        return func_0202fa5c(dog);
+                        return PickDogConditionState(dog);
                     }
                     if (!target) {
                         return FALSE;

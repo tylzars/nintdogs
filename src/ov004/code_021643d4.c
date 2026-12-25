@@ -428,7 +428,7 @@ static inline s32 func_ov004_02169ec8_inline(s32 a0) {
 s32 func_ov004_02169ec8(struct DogObject *a0, struct DogObject *a1) {
     s32 v1;
 
-    if (a1 && func_0203278c(a0, func_020276f8(a1)) != 0) {
+    if (a1 && IsDogCollidingWithDog(a0, func_020276f8(a1)) != 0) {
         if (func_ov004_02169ec8_inline(a0->mState) || func_ov004_02169ec8_inline(a1->mState)) {
             if (IsDogMeetResultOpen() != 0) {
                 v1 = a0->mUnk_488;
@@ -474,7 +474,7 @@ void func_ov004_02169e40(struct DogObject *a0) {
     void *v2;
 
     v1 = IsDogAnimAtEnd(a0);
-    v2 = func_0202f9b4(a0);
+    v2 = GetOtherDog(a0);
     if (v2 != 0) {
         func_02027644(v2, &a0->mMoveTargetPos);
         a0->mLookTargetPos = a0->mMoveTargetPos;
@@ -501,7 +501,7 @@ void func_ov004_02169cb0(struct DogObject *a0) {
     } else {
         v2 = 0;
     }
-    v3 = func_0202f9b4(a0);
+    v3 = GetOtherDog(a0);
     if (v3 != 0) {
         func_02027644(v3, &a0->mMoveTargetPos);
         a0->mLookTargetPos = a0->mMoveTargetPos;
@@ -547,7 +547,7 @@ void func_ov004_02169c24(struct DogObject *a0) {
     void *v2;
 
     v1 = IsDogAnimFrameAtLeast(a0, 0x2d);
-    v2 = func_0202f9b4(a0);
+    v2 = GetOtherDog(a0);
     if (v2 != 0) {
         func_02027644(v2, &a0->mMoveTargetPos);
         a0->mLookTargetPos = a0->mMoveTargetPos;
@@ -568,7 +568,7 @@ void func_ov004_02169a9c(struct DogObject *a0) {
     void *v2;
 
     v1 = IsDogAnimAtEnd(a0);
-    v2 = func_0202f9b4(a0);
+    v2 = GetOtherDog(a0);
     if (v2 != 0) {
         func_02027644(v2, &a0->mMoveTargetPos);
         a0->mLookTargetPos = a0->mMoveTargetPos;
@@ -614,7 +614,7 @@ void func_ov004_02169a14(struct DogObject *a0) {
     void *v2;
 
     v1 = IsDogAnimAtEnd(a0);
-    v2 = func_0202f9b4(a0);
+    v2 = GetOtherDog(a0);
     if (v2 != 0) {
         func_02027644(v2, &a0->mMoveTargetPos);
         a0->mLookTargetPos = a0->mMoveTargetPos;
@@ -641,7 +641,7 @@ void func_ov004_02169984(struct DogObject *a0) {
     } else {
         v2 = 0;
     }
-    v3 = func_0202f9b4(a0);
+    v3 = GetOtherDog(a0);
     if (v3 != 0) {
         func_02027644(v3, &a0->mMoveTargetPos);
         a0->mLookTargetPos = a0->mMoveTargetPos;
@@ -669,7 +669,7 @@ void func_ov004_021698e0(struct DogObject *a0) {
     } else {
         v2 = 0;
     }
-    v3 = func_0202f9b4(a0);
+    v3 = GetOtherDog(a0);
     if (v3 != 0) {
         func_02027644(v3, &a0->mLookTargetPos);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &a0->mMoveTargetPos);
@@ -698,7 +698,7 @@ void func_ov004_02169804(struct DogObject *a0) {
             v1 = 1;
         }
     }
-    v4 = func_0202f9b4(a0);
+    v4 = GetOtherDog(a0);
     if (v4) {
         func_02027644(v4, &a0->mLookTargetPos);
         VEC_Subtract(&a0->mLookTargetPos, &a0->mPos, &a0->mMoveTargetPos);
@@ -756,7 +756,7 @@ void func_ov004_021696c8(struct DogObject *a0, struct DogObject *a1) {
 void func_ov004_021694a0(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_0202f9b4(a0);
+    v1 = GetOtherDog(a0);
     func_ov004_021696c8(a0, v1);
     if (func_ov004_02169ec8(a0, v1) != 0) {
         return;
@@ -908,7 +908,7 @@ s32 func_ov004_0216908c(struct DogObject *a0, void *a1) {
 void func_ov004_02168e64(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_0202f9b4(a0);
+    v1 = GetOtherDog(a0);
     func_ov004_0216908c(a0, v1);
     if (func_ov004_02169ec8(a0, v1) != 0) {
         return;
@@ -958,7 +958,7 @@ void func_ov004_02168b80(struct DogObject *a0) {
     struct DogObject *v1;
     s32 v2;
 
-    v1 = func_0202f9b4(a0);
+    v1 = GetOtherDog(a0);
     UpdateDogFacingGesture(a0, v1);
     v2 = a0->mNextAnimIds[1];
     switch (v2) {
@@ -1016,7 +1016,7 @@ void func_ov004_02168b80(struct DogObject *a0) {
 void func_ov004_02168aec(struct DogObject *a0) {
     struct DogObject *v1;
 
-    v1 = func_0202f9b4(a0);
+    v1 = GetOtherDog(a0);
     if (v1) {
         SetDogMoveTargetToPos(a0);
         func_02027658(v1, &a0->mFaceTargetPos);
@@ -1037,7 +1037,7 @@ void func_ov004_02168924(struct DogObject *a0) {
     u16 v6;
     u16 v9;
 
-    v1 = func_0202f9b4(a0);
+    v1 = GetOtherDog(a0);
     if (v1) {
         SetDogMoveTargetToPos(a0);
         func_02027658(v1, &a0->mFaceTargetPos);
@@ -1084,7 +1084,7 @@ void func_ov004_02168664(struct DogObject *a0) {
     struct DogObject *v2;
     s32 v3;
 
-    v2 = func_0202f9b4(a0);
+    v2 = GetOtherDog(a0);
     if (a0->mStateFrames < 0x78) {
         UpdateDogSmellAtDog(a0, v2, FALSE, DOG_OTE_WALK, FALSE);
         return;
@@ -1154,7 +1154,7 @@ static inline s32 func_ov004_0216786c_inline(struct DogObject *a0, s32 a1) {
             return 0;
     }
     if (IsDogDoingAnyTrick(a0) != 0) {
-        return func_0202d930(a0, 0, (s16) a1, GetDogActionTrickId(a0), a0->mActionVariant, 1);
+        return SetDogActionTransition(a0, 0, (s16) a1, GetDogActionTrickId(a0), a0->mActionVariant, 1);
     }
     func_02029248(a0);
     return 0;
@@ -1164,7 +1164,7 @@ void func_ov004_02168524(struct DogObject *a0) {
     u16 v3;
     u16 v6;
 
-    func_ov004_021696c8(a0, func_0202f9b4(a0));
+    func_ov004_021696c8(a0, GetOtherDog(a0));
     if (a0->mStateFrames <= 0xc8) {
         return;
     }
@@ -1204,7 +1204,7 @@ void func_ov004_0216836c(struct DogObject *a0) {
     u16 v5;
     u16 v8;
 
-    v1 = func_0202f9b4(a0);
+    v1 = GetOtherDog(a0);
     v2 = GetMapToolEntry(0, 0);
     if (a0->mNextAnimIds[1] == 0xb && IsDogLayerAnimAtEnd(a0, 1) != 0) {
         SetDogNextAnim(a0, 1, 0);
@@ -1286,7 +1286,7 @@ void func_ov004_02168094(struct DogObject *a0) {
     }
     if (a0->mUnk_488 < 0x64) {
         b0.mUnk_00 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-        v1 = func_0202daec(a0);
+        v1 = GetDogAnimSubPose(a0);
         switch (v1) {
             case 0:
             case 4:
@@ -1556,7 +1556,7 @@ static inline s32 func_ov004_02164ee0_inline(struct DogObject *a0, s32 a1) {
             return 0;
     }
     if (IsDogDoingAnyTrick(a0) != 0) {
-        return func_0202d930(a0, 0, a1, GetDogActionTrickId(a0), a0->mActionVariant, 1);
+        return SetDogActionTransition(a0, 0, a1, GetDogActionTrickId(a0), a0->mActionVariant, 1);
     }
     func_02029248(a0);
     return 0;
@@ -2451,7 +2451,7 @@ void func_ov004_02164ab0(struct DogObject *a0) {
             return;
         }
     }
-    if (func_020325f8(a0) == 0) {
+    if (IsDogAtBoundary(a0) == 0) {
         return;
     }
     v3 = a0->mAction;

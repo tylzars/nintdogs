@@ -36,7 +36,7 @@ void func_ov003_0216e728(struct DogObject *a0) {
     SetDogWalkMotion(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = gFieldSetup->mUnk_00;
     if (v1 != 1) {
         return;
@@ -54,7 +54,7 @@ void func_ov003_0216e6b0(struct DogObject *a0) {
     SetDogTrotMotion(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = gFieldSetup->mUnk_00;
     if (v1 != 1) {
         return;
@@ -72,7 +72,7 @@ void func_ov003_0216e638(struct DogObject *a0) {
     SetDogRunAMotion(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = gFieldSetup->mUnk_00;
     if (v1 != 1) {
         return;
@@ -90,7 +90,7 @@ void func_ov003_0216e5c0(struct DogObject *a0) {
     SetDogRunDMotion(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = gFieldSetup->mUnk_00;
     if (v1 != 1) {
         return;
@@ -108,7 +108,7 @@ void func_ov003_0216e548(struct DogObject *a0) {
     SetDogRunBMotion(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = gFieldSetup->mUnk_00;
     if (v1 != 1) {
         return;
@@ -126,7 +126,7 @@ void func_ov003_0216e4d0(struct DogObject *a0) {
     SetDogRunCMotion(a0);
     func_02025594(a0);
     a0->mUnk_948 |= 1;
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = gFieldSetup->mUnk_00;
     if (v1 != 1) {
         return;
@@ -140,7 +140,7 @@ void func_ov003_0216e488(struct DogObject *a0) {
     a0->mSwingKind = 1;
     SetDogWalkMotion(a0);
     func_02025b20(a0);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_0216e440(struct DogObject *a0) {
@@ -149,7 +149,7 @@ void func_ov003_0216e440(struct DogObject *a0) {
     a0->mSwingKind = 1;
     SetDogTrotMotion(a0);
     func_02025b20(a0);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_0216e3f8(struct DogObject *a0) {
@@ -158,7 +158,7 @@ void func_ov003_0216e3f8(struct DogObject *a0) {
     a0->mSwingKind = 1;
     SetDogRunAMotion(a0);
     func_02025b20(a0);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_0216e3b0(struct DogObject *a0) {
@@ -167,5 +167,5 @@ void func_ov003_0216e3b0(struct DogObject *a0) {
     a0->mSwingKind = 1;
     SetDogRunDMotion(a0);
     func_02025b20(a0);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }

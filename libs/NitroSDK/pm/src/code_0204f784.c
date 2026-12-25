@@ -11,11 +11,11 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     if (!other) {
         return FALSE;
     }
-    if (func_0202daec(dog) >= 0xd) {
+    if (GetDogAnimSubPose(dog) >= 0xd) {
         return FALSE;
     }
     if (func_0202dfe4(dog) != 0) {
-        if (func_0202daec(dog) == 0) {
+        if (GetDogAnimSubPose(dog) == 0) {
             SetDogState(dog, 0x2fe);
         }
         return TRUE;
@@ -23,12 +23,12 @@ BOOL StartDogPairReplyState(struct DogObject *dog) {
     reaction = func_02027884(dog, other);
     switch (reaction) {
         case 2:
-            if (func_0202daec(dog) == 0) {
+            if (GetDogAnimSubPose(dog) == 0) {
                 SetDogState(dog, 0x2ff);
             }
             return TRUE;
         case 1:
-            if (func_0202daec(dog) == 0) {
+            if (GetDogAnimSubPose(dog) == 0) {
                 SetDogState(dog, 0x2fe);
             }
             return TRUE;

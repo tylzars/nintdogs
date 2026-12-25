@@ -54,7 +54,7 @@ void EnterDogState729(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState730(struct DogObject *dog) {
@@ -62,7 +62,7 @@ void EnterDogState730(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState731(struct DogObject *dog) {
@@ -70,7 +70,7 @@ void EnterDogState731(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState732(struct DogObject *dog) {
@@ -78,7 +78,7 @@ void EnterDogState732(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState733(struct DogObject *dog) {
@@ -86,7 +86,7 @@ void EnterDogState733(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState734(struct DogObject *dog) {
@@ -94,7 +94,7 @@ void EnterDogState734(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState735(struct DogObject *dog) {
@@ -102,7 +102,7 @@ void EnterDogState735(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState736(struct DogObject *dog) {
@@ -110,7 +110,7 @@ void EnterDogState736(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState737(struct DogObject *dog) {
@@ -118,7 +118,7 @@ void EnterDogState737(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState738(struct DogObject *dog) {
@@ -126,7 +126,7 @@ void EnterDogState738(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState739(struct DogObject *dog) {
@@ -142,7 +142,7 @@ void EnterDogState740(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState741(struct DogObject *dog) {
@@ -150,7 +150,7 @@ void EnterDogState741(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025690(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState742(struct DogObject *dog) {
@@ -300,7 +300,7 @@ void EnterDogState761(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025ba0(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState762(struct DogObject *dog) {
@@ -308,7 +308,7 @@ void EnterDogState762(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025ba0(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState763(struct DogObject *dog) {
@@ -316,7 +316,7 @@ void EnterDogState763(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025ba0(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState764(struct DogObject *dog) {
@@ -324,7 +324,7 @@ void EnterDogState764(struct DogObject *dog) {
     dog->mWinkKind = 1;
     func_02026b9c(dog);
     func_02025ba0(dog);
-    func_0202bdcc(dog);
+    ResetDogLook(dog);
 }
 
 void EnterDogState765(struct DogObject *dog) {

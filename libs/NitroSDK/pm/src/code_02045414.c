@@ -110,7 +110,7 @@ void UpdateDogState761(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState762(struct DogObject *dog) {
@@ -118,7 +118,7 @@ void UpdateDogState762(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState763(struct DogObject *dog) {
@@ -130,7 +130,7 @@ void UpdateDogState763(struct DogObject *dog) {
     }
     targetDog = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!targetDog) {
@@ -158,7 +158,7 @@ void UpdateDogState764(struct DogObject *dog) {
     }
     targetDog = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!targetDog) {
@@ -198,12 +198,12 @@ void UpdateDogState765(struct DogObject *dog) {
     frames = dog->mStateFrames;
     if (frames > 0x64) {
         FinishDogTarget(dog);
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!partner) {
         FinishDogTarget(dog);
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         return;
     }
     if (frames == 0x3c) {
@@ -234,7 +234,7 @@ void UpdateDogState766(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState767(struct DogObject *dog) {
@@ -258,7 +258,7 @@ void UpdateDogState767(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState768(struct DogObject *dog) {
@@ -303,5 +303,5 @@ void UpdateDogState768(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }

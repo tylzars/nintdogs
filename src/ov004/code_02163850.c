@@ -309,13 +309,13 @@ void UpdateDogState1164(struct DogObject *dog) {
                 }
                 dog->mUnk_b7 = 0;
             }
-            func_0202fa18(dog);
+            PickDogConditionStateForMode(dog);
             return;
         case 0x4f:
             SetDogState(dog, 0x489);
             return;
         default:
-            func_0202fa18(dog);
+            PickDogConditionStateForMode(dog);
             return;
     }
 }
@@ -334,7 +334,7 @@ void UpdateDogState1165(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         animEnded = FALSE;
     } else {
-        func_0202fa18(dog);
+        PickDogConditionStateForMode(dog);
         animEnded = TRUE;
     }
     UpdateDogAnimParticle(dog, animEnded);

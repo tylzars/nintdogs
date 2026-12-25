@@ -116,7 +116,7 @@ void func_ov003_021640e4(struct DogObject *a0) {
     a0->mWinkKind = 2;
     func_02026484(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     a0->mStep = 1;
 }
 
@@ -126,7 +126,7 @@ void func_ov003_02164094(struct DogObject *a0) {
     a0->mWinkKind = 2;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     a0->mStep = 1;
 }
 
@@ -135,7 +135,7 @@ void func_ov003_02164058(struct DogObject *a0) {
     a0->mLookMode = 0x13;
     func_02026484(a0);
     func_02025850(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163fdc(struct DogObject *a0) {
@@ -147,7 +147,7 @@ void func_ov003_02163fdc(struct DogObject *a0) {
     v1 = func_02028120(a0);
     a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1338);
     a0->mPushPriority = 2;
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163fa0(struct DogObject *a0) {
@@ -155,7 +155,7 @@ void func_ov003_02163fa0(struct DogObject *a0) {
     a0->mLookMode = 0x13;
     func_02026484(a0);
     func_020257f4(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163f64(struct DogObject *a0) {
@@ -163,7 +163,7 @@ void func_ov003_02163f64(struct DogObject *a0) {
     a0->mLookMode = 0x13;
     func_02026484(a0);
     func_020257f4(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163f28(struct DogObject *a0) {
@@ -171,7 +171,7 @@ void func_ov003_02163f28(struct DogObject *a0) {
     a0->mLookMode = 0x13;
     func_02026484(a0);
     func_02025850(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163eec(struct DogObject *a0) {
@@ -179,7 +179,7 @@ void func_ov003_02163eec(struct DogObject *a0) {
     a0->mLookMode = 0x13;
     func_02026484(a0);
     func_020257f4(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163eb0(struct DogObject *a0) {
@@ -187,7 +187,7 @@ void func_ov003_02163eb0(struct DogObject *a0) {
     a0->mLookMode = 0x13;
     func_02026484(a0);
     func_020257f4(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163e74(struct DogObject *a0) {
@@ -195,5 +195,5 @@ void func_ov003_02163e74(struct DogObject *a0) {
     a0->mLookMode = 0x13;
     func_02026484(a0);
     func_020257f4(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }

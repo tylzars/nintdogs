@@ -33,7 +33,7 @@ BOOL TryEndDogSmellReply(struct DogObject *dog, struct DogObject *other, s32 nee
         dog->mPendingEventKind = 0;
     } else if (!other || (needsInviteState != 0 && IsDogInSmellInviteState_inline(other) == 0)) {
         FinishDogTarget(dog);
-        return func_0202f9a0(dog);
+        return SetDogState599(dog);
     }
     return FALSE;
 }
@@ -88,7 +88,7 @@ void UpdateDogState637(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState638(struct DogObject *dog) {
@@ -158,7 +158,7 @@ void UpdateDogState641(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState642(struct DogObject *dog) {
@@ -182,10 +182,10 @@ void UpdateDogState642(struct DogObject *dog) {
     frames = dog->mStateFrames;
     if (frames > 0x1f4) {
         FinishDogTarget(dog);
-        isDone = func_0202fa5c(dog);
+        isDone = PickDogConditionState(dog);
     } else if (!otherDog) {
         FinishDogTarget(dog);
-        isDone = func_0202f9a0(dog);
+        isDone = SetDogState599(dog);
     } else {
         isDone = frames != 0x1f4 ? 0 : func_02053508(dog, otherDog);
     }
@@ -241,7 +241,7 @@ void UpdateDogState643(struct DogObject *dog) {
     } else if (other) {
         isDone = 0;
     } else {
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         FinishDogTarget(dog);
         isDone = 1;
     }
@@ -272,12 +272,12 @@ void UpdateDogState644(struct DogObject *dog) {
     otherDog = GetDogTargetDog(dog);
     if (dog->mStateFrames > 0xc8) {
         FinishDogTarget(dog);
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!otherDog) {
         FinishDogTarget(dog);
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         return;
     }
     if (IsDogAnimAtEnd(otherDog) == 0) {
@@ -289,15 +289,15 @@ void UpdateDogState644(struct DogObject *dog) {
             return;
         case 1:
             FinishDogTarget(dog);
-            func_0202fa5c(dog);
+            PickDogConditionState(dog);
             return;
         case 0:
             FinishDogTarget(dog);
-            func_0202fa5c(dog);
+            PickDogConditionState(dog);
             return;
         case -1:
             if ((GetDogPairActionMask() & 0x100) == 0) {
-                func_0202fa5c(dog);
+                PickDogConditionState(dog);
                 return;
             }
             if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1) {

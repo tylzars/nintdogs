@@ -294,7 +294,7 @@ void func_ov003_02183b9c(struct DogObject *a0) {
 }
 
 void func_ov003_02183b54(struct DogObject *a0) {
-    if (func_0202c0c0(a0, 1) != 0) {
+    if (ClearDogOtherAction(a0, 1) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(a0) == 0) {
@@ -305,7 +305,7 @@ void func_ov003_02183b54(struct DogObject *a0) {
 
 void func_ov003_02183ad0(struct DogObject *a0) {
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c0c0(a0, 1) != 0) {
+    if (ClearDogOtherAction(a0, 1) != 0) {
         return;
     }
     if (IsDogDoingAnyTrick(a0) != 0 && IsDogDoingTrick(a0, 0x1c) == 0) {
@@ -322,7 +322,7 @@ void func_ov003_021839e8(struct DogObject *a0) {
     s32 v1;
     s32 v2;
 
-    if (func_0202c0c0(a0, 1) != 0) {
+    if (ClearDogOtherAction(a0, 1) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(a0) == 0) {
@@ -355,7 +355,7 @@ void func_ov003_021839e8(struct DogObject *a0) {
 void func_ov003_02183994(struct DogObject *a0) {
     TurnDogFrontAxis(a0, 0x178);
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c55c(a0, 1) != 0) {
+    if (SetDogPoseActionState(a0, 1) != 0) {
         return;
     }
     if (a0->mStateFrames <= 0xc8) {
@@ -367,7 +367,7 @@ void func_ov003_02183994(struct DogObject *a0) {
 void func_ov003_02183938(struct DogObject *a0) {
     TurnDogFrontAxis(a0, 0xfe88);
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c55c(a0, 1) != 0) {
+    if (SetDogPoseActionState(a0, 1) != 0) {
         return;
     }
     if (a0->mStateFrames <= 0xc8) {
@@ -378,7 +378,7 @@ void func_ov003_02183938(struct DogObject *a0) {
 
 void func_ov003_021838ec(struct DogObject *a0) {
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c55c(a0, 2) != 0) {
+    if (SetDogPoseActionState(a0, 2) != 0) {
         return;
     }
     if (a0->mStateFrames <= 0xc8) {
@@ -397,9 +397,9 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
     v1 = a1 == 1 ? -1 : 1;
     v2 = v1;
     if (a1 == 0) {
-        func_0202f3cc(a0);
+        TurnDogWideRightOfCamera(a0);
     } else {
-        func_0202f2dc(a0);
+        TurnDogWideLeftOfCamera(a0);
     }
     v3 = func_02028114(a0);
     if (AddDogSideVelocityBetweenFrames(a0, 8, 0x23, v2 * MUL_FIXED12_ROUNDED(v3, 0x97)) == 0) {
@@ -412,7 +412,7 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
     if (a0->mIsTrickCommanded != 0 && IsDogDoingTrick(a0, a0->mCandidateTrickId) != 0) {
         a0->mTrickHeldFrames++;
     }
-    if (func_0202c55c(a0, (s16) (a1 + 7)) != 0) {
+    if (SetDogPoseActionState(a0, (s16) (a1 + 7)) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(a0) == 0) {

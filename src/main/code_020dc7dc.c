@@ -1267,7 +1267,7 @@ s32 func_020dcaec(void) {
     found = 0;
     for (i = 0; i < 3; i++) {
         dog = GetDogObject(i);
-        if (dog != NULL && func_02033ed0(dog) == 0) {
+        if (dog != NULL && GetDogAbsentBit(dog) == 0) {
             found = 1;
             break;
         }

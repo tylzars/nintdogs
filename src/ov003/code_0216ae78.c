@@ -9,7 +9,7 @@ static inline void func_ov003_0216b0d4_inline(struct DogObject *a0, s32 a1) {
     a0->mNextAnimIds[0] = a1;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_0202d804(a0, 0);
+    RequestDogPoseCamera(a0, 0);
 }
 
 void func_ov003_0216b0d4(struct DogObject *a0) {

@@ -13,7 +13,7 @@
 static inline void func_ov003_0215cf28_inline(struct DogObject *a0, s32 a1) {
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, a1);
+    RequestDogActionCamera(a0, a1);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -88,7 +88,7 @@ static inline void func_ov003_0215c7f0_inline(struct DogObject *a0, s32 a1) {
 
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, a1);
+    RequestDogActionCamera(a0, a1);
     b4.mUnk_00 = a0->mHeadPos;
     v1 = func_02028120(a0);
     v2 = &b4;

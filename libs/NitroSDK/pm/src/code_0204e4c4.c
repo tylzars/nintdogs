@@ -48,7 +48,7 @@ BOOL StartDogFleeState627(struct DogObject *dog) {
 
 BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
     if ((GetDogPairActionMask() & 0x100) == 0) {
-        return func_0202fa5c(dog);
+        return PickDogConditionState(dog);
     }
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (other->mConditionKind - 4) & 0xff) <= 1) {
         return FALSE;
@@ -79,11 +79,11 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
     frames = dog->mStateFrames;
     if (frames > 0x1f4) {
         FinishDogTarget(dog);
-        return func_0202fa5c(dog);
+        return PickDogConditionState(dog);
     }
     if (!other) {
         FinishDogTarget(dog);
-        return func_0202f9a0(dog);
+        return SetDogState599(dog);
     }
     if (frames == 0x1f4) {
         if (chaseKind <= 2) {
@@ -93,7 +93,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
             case 1:
                 otherDog = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 0x20) == 0) {
-                    return func_0202fa5c(dog);
+                    return PickDogConditionState(dog);
                 }
                 if (!otherDog) {
                     return FALSE;

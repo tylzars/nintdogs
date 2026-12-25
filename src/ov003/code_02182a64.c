@@ -50,7 +50,7 @@ static inline void func_ov003_0218330c_inline(struct DogObject *a0, s32 a1) {
             break;
     }
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c0c0(a0, 2) != 0) {
+    if (ClearDogOtherAction(a0, 2) != 0) {
         return;
     }
     if (v2 == 0) {
@@ -69,7 +69,7 @@ void func_ov003_021836c4(struct DogObject *a0) {
 
 void func_ov003_02183678(struct DogObject *a0) {
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c0c0(a0, 7) != 0) {
+    if (ClearDogOtherAction(a0, 7) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(a0) == 0) {
@@ -80,7 +80,7 @@ void func_ov003_02183678(struct DogObject *a0) {
 
 void func_ov003_0218362c(struct DogObject *a0) {
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c0c0(a0, 8) != 0) {
+    if (ClearDogOtherAction(a0, 8) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(a0) == 0) {
@@ -111,7 +111,7 @@ void func_ov003_02183140(struct DogObject *a0) {
         }
     }
     IncrementDogTrickHeldFrames(a0);
-    if (func_0202c0c0(a0, 2) != 0) {
+    if (ClearDogOtherAction(a0, 2) != 0) {
         return;
     }
     if (IsDogAnimAtEnd(a0) == 0) {

@@ -41,7 +41,7 @@ void UpdateCaughtStringToy(struct ItemObject *item) {
     }
     CollideStringToyWithDogs(item);
     ComputeStringToyRotations(item);
-    if (func_02033ec4(dog) != 0) {
+    if (GetDogKeepsGripBit(dog) != 0) {
         return;
     }
     if (func_02033eb8(dog) != 0) {
@@ -143,10 +143,10 @@ void UpdateStringToyShared(struct ItemObject *item) {
         UpdateStringToyPoints(item, gripPos, otherGripPos);
     }
     ComputeStringToyRotations(item);
-    if (func_02033ea0(dog) != 0) {
+    if (GetDogKeepsSharedGripBit(dog) != 0) {
         return;
     }
-    if (func_02033ec4(dog) != 0) {
+    if (GetDogKeepsGripBit(dog) != 0) {
         if (RequestItemDogCatch(item, item->mStatus.mHolderIndex) == 0) {
             return;
         }
@@ -154,7 +154,7 @@ void UpdateStringToyShared(struct ItemObject *item) {
         RequestDogEvent(otherDog, 0x28);
         return;
     }
-    if (func_02033ec4(otherDog) != 0) {
+    if (GetDogKeepsGripBit(otherDog) != 0) {
         if (RequestItemDogCatch(item, item->mStatus.mSecondHolderIndex) == 0) {
             return;
         }

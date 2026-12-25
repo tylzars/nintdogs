@@ -31,7 +31,7 @@ static inline void func_ov003_02186254_inline(struct DogObject *a0, s32 a1, s32 
     } else {
         a0->mUnk_b9 = 0;
     }
-    v6 = func_0202c2b8(a0, a1) != 0 ? 1 : func_020298c0(a0, a1, 0x1f, 0) != 0;
+    v6 = SetDogTouchActionState(a0, a1) != 0 ? 1 : func_020298c0(a0, a1, 0x1f, 0) != 0;
     if (v6 != 0) {
         return;
     }

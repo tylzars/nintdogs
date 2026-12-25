@@ -222,7 +222,7 @@ void UpdateDogState353(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }
@@ -247,7 +247,7 @@ void UpdateDogState354(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }
@@ -272,7 +272,7 @@ void UpdateDogState355(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 3) != 0 ? TRUE : func_020298c0(dog, 3, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 3) != 0 ? TRUE : func_020298c0(dog, 3, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }
@@ -297,7 +297,7 @@ void UpdateDogState356(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 3) != 0 ? TRUE : func_020298c0(dog, 3, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 3) != 0 ? TRUE : func_020298c0(dog, 3, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }
@@ -322,7 +322,7 @@ void UpdateDogState357(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 4) != 0 ? TRUE : func_020298c0(dog, 4, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 4) != 0 ? TRUE : func_020298c0(dog, 4, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }
@@ -347,7 +347,7 @@ void UpdateDogState358(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 4) != 0 ? TRUE : func_020298c0(dog, 4, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 4) != 0 ? TRUE : func_020298c0(dog, 4, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }
@@ -378,7 +378,7 @@ void UpdateDogState359(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }
@@ -409,7 +409,7 @@ void UpdateDogState360(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    reacted = func_0202c2b8(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
+    reacted = SetDogTouchActionState(dog, 1) != 0 ? TRUE : func_020298c0(dog, 1, 0x1f, 0) != 0;
     if (reacted != 0) {
         return;
     }

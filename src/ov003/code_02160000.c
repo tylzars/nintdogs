@@ -12,7 +12,7 @@ void func_ov003_02160ac4(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[6]);
+    RequestDogActionCamera(a0, data_02139dd0[6]);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -21,7 +21,7 @@ void func_ov003_0216093c(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[7]);
+    RequestDogActionCamera(a0, data_02139dd0[7]);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -30,7 +30,7 @@ void func_ov003_021607b4(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[8]);
+    RequestDogActionCamera(a0, data_02139dd0[8]);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -40,7 +40,7 @@ void func_ov003_02160628(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[9]);
+    RequestDogActionCamera(a0, data_02139dd0[9]);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -50,7 +50,7 @@ void func_ov003_0216049c(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[10]);
+    RequestDogActionCamera(a0, data_02139dd0[10]);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -60,7 +60,7 @@ void func_ov003_02160310(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[11]);
+    RequestDogActionCamera(a0, data_02139dd0[11]);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -70,7 +70,7 @@ void func_ov003_02160184(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[12]);
+    RequestDogActionCamera(a0, data_02139dd0[12]);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -79,6 +79,6 @@ void func_ov003_02160000(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[13]);
+    RequestDogActionCamera(a0, data_02139dd0[13]);
     StartDogOverheadEffect_inline(a0);
 }

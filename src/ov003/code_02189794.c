@@ -227,7 +227,7 @@ void func_ov003_02189adc(struct DogObject *a0) {
     a0->mUnk_488 = 0;
     PickDogRandomState(a0);
     SetFocusDogIfNone(a0->mDogIndex);
-    func_0202d804(a0, 0);
+    RequestDogPoseCamera(a0, 0);
     func_02029248(a0);
     ClearDogTrickCandidate(a0);
 }
@@ -296,7 +296,7 @@ void func_ov003_02189794(struct DogObject *a0) {
             a0->mCounters.mUnk_1e = v13 - 1;
         }
     }
-    func_0202f694(a0);
+    TurnDogToCamera(a0);
     if (a0->mCounters.mUnk_1c <= 2) {
         a0->mUnk_b9 = 1;
     } else {
@@ -337,7 +337,7 @@ void func_ov003_02189794(struct DogObject *a0) {
     if (func_0202a5a8(a0) != 0) {
         CancelFocusDogReservation(a0->mDogIndex);
         SetDogState(a0, 0x35a);
-        func_02033dd4(a0);
+        RemoveDogFromFrontRow(a0);
         return;
     }
     if (a0->mCounters.mUnk_1e <= 0x14) {

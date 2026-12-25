@@ -17,7 +17,7 @@ void func_ov003_0215c1e4(struct DogObject *a0) {
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, 4);
+    RequestDogActionCamera(a0, 4);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -26,7 +26,7 @@ void func_ov003_0215c064(struct DogObject *a0) {
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, 5);
+    RequestDogActionCamera(a0, 5);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -35,7 +35,7 @@ void func_ov003_0215bee4(struct DogObject *a0) {
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, 6);
+    RequestDogActionCamera(a0, 6);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -44,7 +44,7 @@ void func_ov003_0215bd68(struct DogObject *a0) {
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, 7);
+    RequestDogActionCamera(a0, 7);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -53,7 +53,7 @@ void func_ov003_0215bbe8(struct DogObject *a0) {
     a0->mWinkKind = 4;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, 8);
+    RequestDogActionCamera(a0, 8);
     StartDogOverheadEffect_inline(a0);
 }
 
@@ -62,7 +62,7 @@ void func_ov003_0215b9e8(struct DogObject *a0) {
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, 0);
+    RequestDogActionCamera(a0, 0);
     StartDogSurroundEffect_inline(a0);
 }
 
@@ -72,6 +72,6 @@ void func_ov003_0215b7e4(struct DogObject *a0) {
     a0->mWinkKind = 2;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d6e0(a0, 1);
+    RequestDogActionCamera(a0, 1);
     StartDogSurroundEffect_inline(a0);
 }

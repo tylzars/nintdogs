@@ -105,7 +105,7 @@ void UpdateDogFlee(struct DogObject *dog, s32 picksOwnLook, s32 canRunStraight) 
                 break;
         }
         UpdateDogWalkToTarget(dog, 0x302);
-        aheadIndex = func_0203260c(dog);
+        aheadIndex = FindCollidingDogAhead(dog);
         otherIndex = func_020276f8(other);
     }
     UpdateDogItemTarget(dog);
@@ -129,7 +129,7 @@ void UpdateDogFlee(struct DogObject *dog, s32 picksOwnLook, s32 canRunStraight) 
         return;
     }
     if (!other) {
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         return;
     }
     dogIndex = dog->mDogIndex;
@@ -318,7 +318,7 @@ void UpdateDogState634(struct DogObject *dog) {
     } else if (other) {
         isDone = 0;
     } else {
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         FinishDogTarget(dog);
         isDone = 1;
     }
@@ -349,12 +349,12 @@ void UpdateDogState635(struct DogObject *dog) {
     otherDog = GetDogTargetDog(dog);
     if (dog->mStateFrames > 0xc8) {
         FinishDogTarget(dog);
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!otherDog) {
         FinishDogTarget(dog);
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         return;
     }
     if (IsDogAnimAtEnd(otherDog) == 0) {
@@ -366,15 +366,15 @@ void UpdateDogState635(struct DogObject *dog) {
             return;
         case 1:
             FinishDogTarget(dog);
-            func_0202fa5c(dog);
+            PickDogConditionState(dog);
             return;
         case 0:
             FinishDogTarget(dog);
-            func_0202fa5c(dog);
+            PickDogConditionState(dog);
             return;
         case -1:
             if ((GetDogPairActionMask() & 0x100) == 0) {
-                func_0202fa5c(dog);
+                PickDogConditionState(dog);
                 return;
             }
             if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1) {

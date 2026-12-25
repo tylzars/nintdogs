@@ -88,11 +88,11 @@ static inline BOOL TryEndDogState719To727_inline(struct DogObject *dog) {
     targetDog = GetDogTargetDog(dog);
     if (dog->mStateFrames > 0x1f4) {
         FinishDogTarget(dog);
-        return func_0202fa5c(dog);
+        return PickDogConditionState(dog);
     }
     if (!targetDog) {
         FinishDogTarget(dog);
-        return func_0202f9a0(dog);
+        return SetDogState599(dog);
     }
     if (PickRandomBelow_inline(0x64) == 0) {
         if (func_0202dfe4(dog) != 0) {
@@ -114,7 +114,7 @@ static inline BOOL TryEndDogState719To727_inline(struct DogObject *dog) {
             case 0:
             case 1:
                 FinishDogTarget(dog);
-                return func_0202fa5c(dog);
+                return PickDogConditionState(dog);
         }
     }
     return FALSE;
@@ -155,7 +155,7 @@ BOOL UpdateDogState717To727(struct DogObject *dog, s32 canInterrupt) {
     }
     if (!targetDog || (canInterrupt != 0 && (IsDogState729To764_inline(targetDog->mState) == 0 ||
                                              distanceSquared > func_02028120(dog) << 4))) {
-        return func_0202f9a0(dog);
+        return SetDogState599(dog);
     }
     if (canInterrupt != 0 && TryEndDogState719To727_inline(dog) != 0) {
         return TRUE;
@@ -183,8 +183,8 @@ void UpdateDogState718(struct DogObject *dog) {
     s32 bodySize2;
 
     targetDog = GetDogTargetDog(dog);
-    if (targetDog && func_0203278c(dog, func_020276f8(targetDog)) != 0 && IsDogAnimFrameAtMost(dog, 0x28) != 0 &&
-        dog->mStateValue == 0) {
+    if (targetDog && IsDogCollidingWithDog(dog, func_020276f8(targetDog)) != 0 &&
+        IsDogAnimFrameAtMost(dog, 0x28) != 0 && dog->mStateValue == 0) {
         dog->mStateValue = 1;
         SetDogTarget(targetDog, (s16) (s32) dog->mDogIndex);
         RequestDogEvent(targetDog, 0x12);

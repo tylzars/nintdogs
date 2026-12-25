@@ -11,13 +11,13 @@ s32 func_020523b4(struct DogObject *a0) {
     v1 = GetDogTargetDog(a0);
     if (a0->mStateFrames > 0x78) {
         FinishDogTarget(a0);
-        return func_0202fa5c(a0);
+        return PickDogConditionState(a0);
     }
     if (!v1) {
         FinishDogTarget(a0);
-        return func_0202f9a0(a0);
+        return SetDogState599(a0);
     }
-    if (func_0203278c(a0, func_020276f8(v1)) != 0) {
+    if (IsDogCollidingWithDog(a0, func_020276f8(v1)) != 0) {
         if (func_0202dfe4(v1) != 0) {
             return func_0205146c_inline2(a0);
         } else {
@@ -27,7 +27,7 @@ s32 func_020523b4(struct DogObject *a0) {
                     return func_0205146c_inline2(a0);
                 case 0:
                     FinishDogTarget(a0);
-                    return func_0202fa5c(a0);
+                    return PickDogConditionState(a0);
                 case -1:
                     switch (PickRandomBelow_inline(2)) {
                         case 0:

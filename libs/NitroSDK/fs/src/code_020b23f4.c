@@ -49,7 +49,7 @@ s32 func_020b29bc(s32 a0) {
     do {
         v1 = (s16) (v1 + 1);
         v2 = GetDogObject(v1);
-        if (v2 != 0 && func_02033edc(v2) == 0) {
+        if (v2 != 0 && GetDogCameraSkipBit(v2) == 0) {
             return v1;
         }
     } while (v1 < 3);
@@ -211,7 +211,7 @@ void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struc
         }
         return;
     }
-    if (func_02033ec4(v1) != 0) {
+    if (GetDogKeepsGripBit(v1) != 0) {
         return;
     }
     if (func_02033eb8(v1) != 0) {

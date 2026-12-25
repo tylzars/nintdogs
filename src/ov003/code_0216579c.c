@@ -78,7 +78,7 @@ void func_ov003_02165a78(struct DogObject *a0) {
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;
     a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_02165984(struct DogObject *a0) {
@@ -103,7 +103,7 @@ void func_ov003_02165984(struct DogObject *a0) {
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;
     a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_02165890(struct DogObject *a0) {
@@ -128,7 +128,7 @@ void func_ov003_02165890(struct DogObject *a0) {
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;
     a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_0216579c(struct DogObject *a0) {
@@ -153,5 +153,5 @@ void func_ov003_0216579c(struct DogObject *a0) {
     a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v4, v5);
     v6 = a0->mMoveTargetPos.z;
     a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v4, v6);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }

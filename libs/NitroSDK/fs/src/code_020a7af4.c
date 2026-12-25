@@ -62,7 +62,7 @@ void UpdateHeldItem(struct ItemObject *item) {
             return;
         case 2:
             GetHeldItemPos(item, &target);
-            if (item->mPrevUsedGrip != 0 && func_02033ec4(dog) != 0) {
+            if (item->mPrevUsedGrip != 0 && GetDogKeepsGripBit(dog) != 0) {
                 item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
             }
             item->mPrevUsedGrip = FALSE;
@@ -72,7 +72,7 @@ void UpdateHeldItem(struct ItemObject *item) {
         default:
             GetItemGripPos(item, GetDogObject(item->mStatus.mHolderIndex), &target);
             ConcatMtx43(&item->mGripMtx, &jointRot, &item->mMotion.mRotation);
-            if (item->mPrevUsedGrip == 0 && func_02033ec4(dog) != 0) {
+            if (item->mPrevUsedGrip == 0 && GetDogKeepsGripBit(dog) != 0) {
                 item->mHoldEaseTimer = ITEM_HOLD_EASE_FRAMES;
             }
             item->mPrevUsedGrip = TRUE;

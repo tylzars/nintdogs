@@ -54,7 +54,7 @@ void UpdateDogState654(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState655(struct DogObject *dog) {
@@ -75,10 +75,10 @@ void UpdateDogState655(struct DogObject *dog) {
     otherDog = GetDogTargetDog(dog);
     if (dog->mStateFrames > 0x190) {
         FinishDogTarget(dog);
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
     } else if (!otherDog) {
         FinishDogTarget(dog);
-        func_0202f9a0(dog);
+        SetDogState599(dog);
     } else {
         gestureCount = dog->mStateValue;
         if (gestureCount == 1) {
@@ -109,7 +109,7 @@ void UpdateDogState656(struct DogObject *dog) {
     } else if (other) {
         isDone = 0;
     } else {
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         FinishDogTarget(dog);
         isDone = 1;
     }
@@ -148,7 +148,7 @@ void UpdateDogState657(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState658(struct DogObject *dog) {
@@ -187,7 +187,7 @@ void UpdateDogState658(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState659(struct DogObject *dog) {
@@ -219,7 +219,7 @@ void UpdateDogState659(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState660(struct DogObject *dog) {
@@ -265,7 +265,7 @@ void UpdateDogState660(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 static inline s32 IsWalkState673To716_inline(s32 state) {
@@ -336,11 +336,11 @@ void UpdateDogState661(struct DogObject *dog) {
     if (other == NULL || IsWalkState673To716_inline(otherDog->mState) != 0 ||
         (IsDogState661To665_inline(otherDog->mState) != 0 && GetDogTargetDog(other) == dog) ||
         dog->mStateFrames > 0xc8) {
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         FinishDogTarget(dog);
         return;
     }
-    if (func_0203278c(dog, func_020276f8(other)) == 0) {
+    if (IsDogCollidingWithDog(dog, func_020276f8(other)) == 0) {
         return;
     }
     if (IsDogState661To665_inline(otherDog->mState) == 0) {

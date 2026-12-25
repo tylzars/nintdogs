@@ -27,7 +27,7 @@ void func_ov003_02162008(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[0]);
+    RequestDogActionCamera(a0, data_02139dd0[0]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -41,7 +41,7 @@ void func_ov003_02161f48(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025a74(a0);
-    func_0202d6e0(a0, data_02139dd0[1]);
+    RequestDogActionCamera(a0, data_02139dd0[1]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -55,7 +55,7 @@ void func_ov003_02161e88(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025a74(a0);
-    func_0202d6e0(a0, data_02139dd0[2]);
+    RequestDogActionCamera(a0, data_02139dd0[2]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -69,7 +69,7 @@ void func_ov003_02161dc8(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025a74(a0);
-    func_0202d6e0(a0, data_02139dd0[3]);
+    RequestDogActionCamera(a0, data_02139dd0[3]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -83,7 +83,7 @@ void func_ov003_02161d08(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[4]);
+    RequestDogActionCamera(a0, data_02139dd0[4]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -97,7 +97,7 @@ void func_ov003_02161c48(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[5]);
+    RequestDogActionCamera(a0, data_02139dd0[5]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -111,7 +111,7 @@ void func_ov003_02161b88(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[6]);
+    RequestDogActionCamera(a0, data_02139dd0[6]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -125,7 +125,7 @@ void func_ov003_02161ac8(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[7]);
+    RequestDogActionCamera(a0, data_02139dd0[7]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -139,7 +139,7 @@ void func_ov003_02161a08(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[8]);
+    RequestDogActionCamera(a0, data_02139dd0[8]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -153,7 +153,7 @@ void func_ov003_02161948(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[9]);
+    RequestDogActionCamera(a0, data_02139dd0[9]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);
@@ -167,7 +167,7 @@ void func_ov003_02161888(struct DogObject *a0) {
     a0->mWinkKind = 4;
     StopDogMotion(a0);
     func_02025538(a0);
-    func_0202d6e0(a0, data_02139dd0[10]);
+    RequestDogActionCamera(a0, data_02139dd0[10]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, gDogEmitter15Callbacks[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, gDogEmitter16Callbacks[a0->mDogIndex]);
     PlayJingleAndLowerMusic(0x1e, 0x7f);

@@ -140,11 +140,11 @@ s32 UpdateDogBesideTarget(struct DogObject *dog, s32 *lookHeight, s32 skipsRange
         }
         dog->mAimModes[side] = 4;
         dog->mAimModes[1 - side] = 0;
-        func_020327bc(other, &dog->mAimPoints[side], aimPoint);
-        func_020327bc(other, &dog->mLookTargetPos, lookPoint);
+        GetDogBodyPoint(other, &dog->mAimPoints[side], aimPoint);
+        GetDogBodyPoint(other, &dog->mLookTargetPos, lookPoint);
         *lookHeight = (&dog->mLookTargetPos)->y;
-        func_02033c98(dog);
-        func_020327bc(other, &dog->mLookTargetPos, amount);
+        SetDogLookTargetPair(dog);
+        GetDogBodyPoint(other, &dog->mLookTargetPos, amount);
         func_02027608(other, &otherPoint);
         x = otherPoint.x - dog->mUnk_2c4.x;
         z = otherPoint.z - dog->mUnk_2c4.z;

@@ -86,7 +86,7 @@ BOOL UpdateDogPoseTouchState(struct DogObject *dog, s32 pose, s32 setState) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    if (func_0202bdf0(dog, pose, setState) != 0) {
+    if (ClearDogOtherActionEx(dog, pose, setState) != 0) {
         return TRUE;
     }
     if (IsDogTargetingCamera(dog) == 0 || func_0202a520(dog) != 0) {

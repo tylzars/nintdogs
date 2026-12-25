@@ -15,7 +15,7 @@ void func_ov003_021638a4(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -27,7 +27,7 @@ void func_ov003_02163844(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02026468(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -37,7 +37,7 @@ void func_ov003_021637f4(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02026484(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -47,7 +47,7 @@ void func_ov003_021637a4(struct DogObject *a0) {
     a0->mSwingKind = 9;
     SetDogRunAMotion(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bea0(a0);
 }
 
@@ -58,7 +58,7 @@ void func_ov003_02163744(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026484(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -70,7 +70,7 @@ void func_ov003_021636ec(struct DogObject *a0) {
     a0->mWinkKind = 5;
     func_02025d60(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163694(struct DogObject *a0) {
@@ -81,7 +81,7 @@ void func_ov003_02163694(struct DogObject *a0) {
     a0->mWinkKind = 5;
     func_02025d60(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163564(struct DogObject *a0) {
@@ -96,7 +96,7 @@ void func_ov003_02163564(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026468(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v5 = PickRandomBelow_inline(0x14) + 0x32;
     if (PickRandomBelow_inline(2) != 0) {
         v5 = -v5;
@@ -123,7 +123,7 @@ void func_ov003_02163424(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02026484(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v5 = PickRandomBelow_inline(0x78) + 0x1e;
     if (PickRandomBelow_inline(2) != 0) {
         v5 = -v5;
@@ -146,7 +146,7 @@ void func_ov003_021633d8(struct DogObject *a0) {
     a0->mLookMode = 5;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_02023644(a0, 0x25, 1);
 }
 
@@ -154,7 +154,7 @@ void func_ov003_02163398(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x8d;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_02023644(a0, 0x28, 1);
 }
 
@@ -163,7 +163,7 @@ void func_ov003_02163348(struct DogObject *a0) {
     a0->mLookMode = 5;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_02023644(a0, 0x25, 2);
 }
 
@@ -174,7 +174,7 @@ void func_ov003_021632ec(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026484(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_021631ac(struct DogObject *a0) {
@@ -188,7 +188,7 @@ void func_ov003_021631ac(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02026484(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v5 = PickRandomBelow_inline(0x78) + 0x1e;
     if (PickRandomBelow_inline(2) != 0) {
         v5 = -v5;

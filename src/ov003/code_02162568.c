@@ -18,7 +18,7 @@ void func_ov003_0216315c(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02026468(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -27,7 +27,7 @@ void func_ov003_02163118(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -38,7 +38,7 @@ void func_ov003_021630c4(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02163068(struct DogObject *a0) {
@@ -48,7 +48,7 @@ void func_ov003_02163068(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02025e24(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -58,7 +58,7 @@ void func_ov003_02163018(struct DogObject *a0) {
     a0->mSwingKind = 9;
     func_02025e24(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_ov003_0216bfc4(a0);
 }
 
@@ -69,7 +69,7 @@ void func_ov003_02162fbc(struct DogObject *a0) {
     a0->mWinkKind = 2;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02162f70(struct DogObject *a0) {
@@ -79,14 +79,14 @@ void func_ov003_02162f70(struct DogObject *a0) {
     a0->mLookMode = 7;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02162f30(struct DogObject *a0) {
     a0->mNextAnimIds[0] = 0x84;
     func_02026b9c(a0);
     func_02025538(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     func_02023644(a0, 0x29, 1);
 }
 
@@ -95,7 +95,7 @@ void func_ov003_02162ef4(struct DogObject *a0) {
     a0->mLookMode = 5;
     func_02026b9c(a0);
     func_02025594(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_02162ebc(struct DogObject *a0) {

@@ -400,7 +400,7 @@ void UpdateDogState1260(struct DogObject *dog) {
     if (func_02026db0(dog, seesawIndex) != 0) {
         return;
     }
-    if (func_020325e4(dog) == 0) {
+    if (IsDogOnFloor(dog) == 0) {
         return;
     }
     if (dog->mStep <= 1) {

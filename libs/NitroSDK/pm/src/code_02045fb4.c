@@ -13,7 +13,7 @@ void UpdateDogState728(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0202fa5c(dog);
+    PickDogConditionState(dog);
 }
 
 void UpdateDogState729To738(struct DogObject *dog, s32 turnAngle, s32 turnLastFrame, s32 animStartFrame) {
@@ -29,7 +29,7 @@ void UpdateDogState729To738(struct DogObject *dog, s32 turnAngle, s32 turnLastFr
             func_02025538(dog);
         }
         if (targetDog && IsDogAnimFrameAtLeast(dog, 0x12) != 0 && IsDogAnimFrameAtMost(dog, 0x1c) != 0 &&
-            func_0203278c(dog, func_020276f8(targetDog)) != 0 && dog->mStep == 0) {
+            IsDogCollidingWithDog(dog, func_020276f8(targetDog)) != 0 && dog->mStep == 0) {
             dog->mStep = 1;
             func_02027658(targetDog, &targetPush);
             push = &targetPush;
@@ -112,7 +112,7 @@ void UpdateDogState739(struct DogObject *dog) {
     }
     partner = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!partner) {

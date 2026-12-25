@@ -122,7 +122,7 @@ void UpdateDogState769(struct DogObject *dog) {
     if (IsDogAnimFrameAtLeast(dog, 0x1a) == 0) {
         return;
     }
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState770(struct DogObject *dog) {
@@ -144,7 +144,7 @@ void UpdateDogState770(struct DogObject *dog) {
     }
     if (partner == NULL) {
         dog->mOtherDogIndex = -1;
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         return;
     }
     frames = dog->mStateFrames;
@@ -152,7 +152,7 @@ void UpdateDogState770(struct DogObject *dog) {
         return;
     }
     dog->mOtherDogIndex = -1;
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState771(struct DogObject *dog) {
@@ -169,7 +169,7 @@ void UpdateDogState771(struct DogObject *dog) {
     }
     if (partner == NULL) {
         dog->mOtherDogIndex = -1;
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         return;
     }
     frames = dog->mStateFrames;
@@ -177,7 +177,7 @@ void UpdateDogState771(struct DogObject *dog) {
         return;
     }
     dog->mOtherDogIndex = -1;
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState772(struct DogObject *dog) {
@@ -317,7 +317,7 @@ void UpdateDogState776(struct DogObject *dog) {
 
     target = GetDogTargetDog(dog);
     if (!target) {
-        target = func_0202f9b4(dog);
+        target = GetOtherDog(dog);
     }
     if (target) {
         if (dog->mDogIndex == GetFocusDogIndex()) {
@@ -334,7 +334,7 @@ void UpdateDogState776(struct DogObject *dog) {
             case 0:
                 target0 = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 1) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if (target0) {
                     switch (PickDogPairRandom_inline(&gDogManager->mRandomSeed, 2)) {
                         case 0:
@@ -349,7 +349,7 @@ void UpdateDogState776(struct DogObject *dog) {
             case 1:
                 target1 = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 2) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if (target1) {
                     SetDogState(dog, 0x282);
                 }
@@ -357,7 +357,7 @@ void UpdateDogState776(struct DogObject *dog) {
             case 2:
                 target2 = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 4) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if (target2) {
                     SetDogState(dog, 0x289);
                 }
@@ -365,7 +365,7 @@ void UpdateDogState776(struct DogObject *dog) {
             case 3:
                 target3 = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 8) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if (target3) {
                     SetDogState(dog, 0x28f);
                 }
@@ -373,7 +373,7 @@ void UpdateDogState776(struct DogObject *dog) {
             case 4:
                 target4 = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 0x10) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if (target4) {
                     dog->mEventValue = func_02027884(dog, target4);
                     SetDogState(dog, 0x295);
@@ -382,7 +382,7 @@ void UpdateDogState776(struct DogObject *dog) {
             case 5:
                 target5 = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 0x20) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if (target5) {
                     switch (PickDogPairRandom_inline(&gDogManager->mRandomSeed, 2)) {
                         case 0:
@@ -397,14 +397,14 @@ void UpdateDogState776(struct DogObject *dog) {
             case 6:
                 target6 = GetDogTargetDog(dog);
                 if ((GetDogPairActionMask() & 0x40) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if (target6) {
                     SetDogState(dog, 0x2fd);
                 }
                 break;
             case 7:
                 if ((GetDogPairActionMask() & 0x80) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) > 1 &&
                            (u32) ((s8) (target->mConditionKind - 4) & 0xff) > 1) {
                     SetDogTarget(dog, (s16) (s32) target->mDogIndex);
@@ -415,7 +415,7 @@ void UpdateDogState776(struct DogObject *dog) {
                 break;
             case 8:
                 if ((GetDogPairActionMask() & 0x100) == 0) {
-                    func_0202fa5c(dog);
+                    PickDogConditionState(dog);
                 } else if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) > 1 &&
                            (u32) ((s8) (target->mConditionKind - 4) & 0xff) > 1) {
                     SetDogTarget(dog, (s16) (s32) target->mDogIndex);
@@ -425,13 +425,13 @@ void UpdateDogState776(struct DogObject *dog) {
                 }
                 break;
             default:
-                func_0202f9a0(dog);
+                SetDogState599(dog);
                 break;
         }
         func_02029248(dog);
         return;
     }
-    func_0202f9a0(dog);
+    SetDogState599(dog);
     func_02029248(dog);
 }
 
@@ -3166,21 +3166,21 @@ void (*data_02139ea8[25])(struct DogObject *) = {
     SetDogLookTargetAhead,
     SetDogLookAtTarget,
     SetDogLookAtCamera,
-    func_02033c98,
-    func_02033c98,
-    func_02033c98,
-    func_02033c98,
-    func_02033c98,
-    func_02033c98,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
     0,
     0,
     0,
     0,
-    func_02033c98,
-    func_02033c98,
-    func_02033c98,
-    func_02033c98,
-    func_02033c98,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
+    SetDogLookTargetPair,
     0,
     0,
     0,
@@ -4102,12 +4102,12 @@ void SetDogLookAtTarget(struct DogObject *dog) {
     } else {
         dog->mLookTargetPos = dog->mFaceTargetPos;
     }
-    func_02033c98(dog);
+    SetDogLookTargetPair(dog);
 }
 
 void SetDogLookAtCamera(struct DogObject *dog) {
     dog->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    func_02033c98(dog);
+    SetDogLookTargetPair(dog);
 }
 
 static inline void *GetDogStatsEffects(void) {
@@ -5853,7 +5853,7 @@ s32 UpdateDogWalkToTarget(struct DogObject *dog, s32 flags) {
                     dog->mCurrentDecayFactor = dog->mDecayFactor;
                 }
             } else if ((flags & 0x80) != 0 && isGait != 0) {
-                otherIndex = func_0203260c(dog);
+                otherIndex = FindCollidingDogAhead(dog);
                 other = GetVoiceDog_inline(otherIndex);
                 if (other) {
                     otherVec = &otherPos;
@@ -5916,7 +5916,7 @@ s32 AccelerateDogToTarget(void *dogObject, s32 flags, s32 speedLevel) {
             break;
         case 1:
             if (flags & 0x80) {
-                func_0203260c(dogObject);
+                FindCollidingDogAhead(dogObject);
             }
             TurnDogTowardPos(dog, &dog->mFaceTargetPos, &turnAngle, &isAhead, &isOnSideAxis);
             switch (speedLevel) {
@@ -6732,7 +6732,7 @@ BOOL TryStartDogTargetState(struct DogObject *dog, s32 allowAll) {
             return FALSE;
         }
         if (targetId >= 0xd) {
-            func_0202f818(dog);
+            PickDogTargetState(dog);
             return TRUE;
         }
         if (targetId >= 0xa) {
@@ -7046,1370 +7046,1371 @@ BOOL IsDogJustLanded(struct DogObject *dog) {
     return FALSE;
 }
 
-s32 func_02034b38(struct DogObject *a0) {
-    s32 v1;
-    struct ItemObject *v4;
-    s32 v5;
-    s32 v6;
+s32 IsDogSkippingItemContact(struct DogObject *dog) {
+    s32 state;
+    struct ItemObject *item;
+    s32 category;
+    s32 result;
 
-    v1 = a0->mState;
-    if (v1 >= 0x41d && v1 <= 0x427) {
-        return 1;
+    state = dog->mState;
+    if (state >= 0x41d && state <= 0x427) {
+        return TRUE;
     }
-    if (v1 >= 0x3c0 && v1 <= 0x3c6) {
-        v4 = GetItemOrNullShort_inline(a0->mTargetId - 3);
-        if (v4) {
-            v5 = v4->mStatus.mCategory;
-            v6 = 1;
-            if (v5 != 0 && v5 != 1) {
-                v6 = 0;
+    if (state >= 0x3c0 && state <= 0x3c6) {
+        item = GetItemOrNullShort_inline(dog->mTargetId - 3);
+        if (item) {
+            category = item->mStatus.mCategory;
+            result = 1;
+            if (category != 0 && category != 1) {
+                result = 0;
             }
-            return v6;
+            return result;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_020344e8_inline(const struct DogObject *a0) {
-    struct NsbcaAnim *v1;
+static inline s32 IsCatchAnimAtEnd(const struct DogObject *dog) {
+    struct NsbcaAnim *anim;
 
-    if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && (v1 = a0->mModelObject.mNsbcaAnims)) {
-        if (a0->mAnimSpeeds[0] > 0) {
-            if (a0->mAnimFrameIndex >= v1->mUnk_14.mFrameCount - 1) {
-                return 1;
+    if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && (anim = dog->mModelObject.mNsbcaAnims)) {
+        if (dog->mAnimSpeeds[0] > 0) {
+            if (dog->mAnimFrameIndex >= anim->mUnk_14.mFrameCount - 1) {
+                return TRUE;
             }
-        } else if (a0->mAnimFrameIndex <= 1) {
-            return 1;
+        } else if (dog->mAnimFrameIndex <= 1) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_020344e8_inline2(struct DogObject *a0, s32 a1) {
-    if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mAnimFrameIndex >= a1) {
-        return 1;
+static inline s32 IsCatchAnimFrameFrom(struct DogObject *dog, s32 frame) {
+    if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= frame) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_020344e8_inline3(struct DogObject *a0, s32 a1) {
-    if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mAnimFrameIndex <= a1) {
-        return 1;
+static inline s32 IsCatchAnimFrameUntil(struct DogObject *dog, s32 frame) {
+    if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex <= frame) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020344e8(struct DogObject *a0) {
-    s32 v1;
+s32 IsDogInCatchWindow(struct DogObject *dog) {
+    s32 inWindow;
 
-    switch (a0->mState) {
+    switch (dog->mState) {
         case 0x3e2:
-            return func_020344e8_inline(a0) == 0;
+            return IsCatchAnimAtEnd(dog) == 0;
         case 0x3e3:
         case 0x3e4:
-            v1 = func_020344e8_inline2(a0, 0x19) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline3(a0, 0x32) ? 1 : 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0x19) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimFrameUntil(dog, 0x32) ? TRUE : FALSE;
             }
-            return v1;
+            return inWindow;
         case 0x3e5:
         case 0x3e6:
-            v1 = func_020344e8_inline2(a0, 0xa) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline3(a0, 0x27) ? 1 : 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimFrameUntil(dog, 0x27) ? TRUE : FALSE;
             }
-            return v1;
+            return inWindow;
         case 0x3e7:
         case 0x3e8:
-            v1 = func_020344e8_inline2(a0, 0xa) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline3(a0, 0x25) ? 1 : 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimFrameUntil(dog, 0x25) ? TRUE : FALSE;
             }
-            return v1;
+            return inWindow;
         case 0x3e9:
-            v1 = func_020344e8_inline2(a0, 0xa) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline3(a0, 0x32) ? 1 : 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimFrameUntil(dog, 0x32) ? TRUE : FALSE;
             }
-            return v1;
+            return inWindow;
         case 0x3ea:
         case 0x4c2:
-            return func_020344e8_inline(a0) == 0;
+            return IsCatchAnimAtEnd(dog) == 0;
         case 0x3eb:
-            v1 = func_020344e8_inline2(a0, 0x10) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline3(a0, 0x1a) ? 1 : 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0x10) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimFrameUntil(dog, 0x1a) ? TRUE : FALSE;
             }
-            return v1;
+            return inWindow;
         case 0x3ec:
-            v1 = func_020344e8_inline2(a0, 0xa) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline(a0) == 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0xa) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimAtEnd(dog) == 0;
             }
-            return v1;
+            return inWindow;
         case 0x3ed:
-            v1 = func_020344e8_inline2(a0, 0x14) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline3(a0, 0x1e) ? 1 : 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0x14) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimFrameUntil(dog, 0x1e) ? TRUE : FALSE;
             }
-            return v1;
+            return inWindow;
         case 0x3ee:
         case 0x3ef:
-            v1 = func_020344e8_inline2(a0, 0x14) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline3(a0, 0x1e) ? 1 : 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0x14) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimFrameUntil(dog, 0x1e) ? TRUE : FALSE;
             }
-            return v1;
+            return inWindow;
         case 0x3f2:
         case 0x3f3:
         case 0x3f4:
-            return func_020344e8_inline(a0) == 0;
+            return IsCatchAnimAtEnd(dog) == 0;
         case 0x3f6:
         case 0x4c1:
-            v1 = func_020344e8_inline2(a0, 0x14) ? 1 : 0;
-            if (v1 != 0) {
-                v1 = func_020344e8_inline(a0) == 0;
+            inWindow = IsCatchAnimFrameFrom(dog, 0x14) ? TRUE : FALSE;
+            if (inWindow != 0) {
+                inWindow = IsCatchAnimAtEnd(dog) == 0;
             }
-            return v1;
+            return inWindow;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_02034430(void *a0, struct ItemObject *a1, s32 a2) {
-    struct DogObject *v0;
-    Vec3 *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    Vec3 b0;
-    Vec3 b12;
+s32 IsItemFarFromCamera(void *dogArg, struct ItemObject *item, s32 shortRange) {
+    struct DogObject *dog;
+    Vec3 *itemPosPtr;
+    s32 distanceSq;
+    s32 radius;
+    s32 limit;
+    s32 limitSq;
+    Vec3 cameraPos;
+    Vec3 itemPos;
 
-    v0 = a0;
-    func_020a5c2c(&b0);
-    v1 = &b12;
-    *v1 = a1->mMotion.mPos;
-    v2 = MeasureSquaredFloorDistance(&b0, v1);
-    v3 = v0->mSaveData->mStats[9] * 0x52u + 0x3c000;
-    v4 = a2 != 0 ? v3 - 0x32000 : v3 + 0x8000;
-    v5 = MUL_FIXED12_ROUNDED(v4, v4);
-    if (v2 > v5) {
-        return 1;
+    dog = dogArg;
+    func_020a5c2c(&cameraPos);
+    itemPosPtr = &itemPos;
+    *itemPosPtr = item->mMotion.mPos;
+    distanceSq = MeasureSquaredFloorDistance(&cameraPos, itemPosPtr);
+    radius = dog->mSaveData->mStats[9] * 0x52u + 0x3c000;
+    limit = shortRange != 0 ? radius - 0x32000 : radius + 0x8000;
+    limitSq = MUL_FIXED12_ROUNDED(limit, limit);
+    if (distanceSq > limitSq) {
+        return TRUE;
     }
-    if (a2 != 0 && v2 > 0x2710000) {
-        return 1;
+    if (shortRange != 0 && distanceSq > 0x2710000) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02034208(struct DogObject *a0) {
-    s32 v2;
-    struct ItemObject *v4;
-    Vec3 *v5;
-    Vec3 b0;
-    Vec3 b12;
+s32 RollDogCatch(struct DogObject *dog) {
+    s32 stat11;
+    struct ItemObject *item;
+    Vec3 *itemPosPtr;
+    Vec3 cameraPos;
+    Vec3 itemPos;
 
-    v2 = a0->mSaveData->mStats[11];
-    v4 = GetItemOrNullShort_inline(a0->mTargetId - 3);
-    if (v4) {
-        func_020a5c2c(&b0);
-        v5 = &b12;
-        *v5 = v4->mMotion.mPos;
-        if (MeasureSquaredFloorDistance(&b0, v5) > 0x17c4000 || v4->mStatus.mFreeFrames < 0x28) {
-            if (v2 < 0xbb8) {
-                return v2 + 0x1f4 > PickRandomBelow_inline(0x1388);
+    stat11 = dog->mSaveData->mStats[11];
+    item = GetItemOrNullShort_inline(dog->mTargetId - 3);
+    if (item) {
+        func_020a5c2c(&cameraPos);
+        itemPosPtr = &itemPos;
+        *itemPosPtr = item->mMotion.mPos;
+        if (MeasureSquaredFloorDistance(&cameraPos, itemPosPtr) > 0x17c4000 || item->mStatus.mFreeFrames < 0x28) {
+            if (stat11 < 0xbb8) {
+                return stat11 + 0x1f4 > PickRandomBelow_inline(0x1388);
             }
-            if (v2 < 0x1388) {
-                return v2 + 0xfa0 > PickRandomBelow_inline(0x2710);
+            if (stat11 < 0x1388) {
+                return stat11 + 0xfa0 > PickRandomBelow_inline(0x2710);
             }
-            return v2 + 0x9c40 > PickRandomBelow_inline(0xc350);
+            return stat11 + 0x9c40 > PickRandomBelow_inline(0xc350);
         }
-        return v2 + 0x1b58 > PickRandomBelow_inline(0x2710);
+        return stat11 + 0x1b58 > PickRandomBelow_inline(0x2710);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02033ff0(struct DogObject *a0) {
-    s32 v2;
-    struct ItemObject *v4;
-    Vec3 *v5;
-    Vec3 b0;
-    Vec3 b12;
+s32 RollDogHighCatch(struct DogObject *dog) {
+    s32 stat10;
+    struct ItemObject *item;
+    Vec3 *itemPosPtr;
+    Vec3 cameraPos;
+    Vec3 itemPos;
 
-    v2 = a0->mSaveData->mStats[10];
-    v4 = GetItemOrNullShort_inline(a0->mTargetId - 3);
-    if (v4) {
-        func_020a5c2c(&b0);
-        v5 = &b12;
-        *v5 = v4->mMotion.mPos;
-        if (MeasureSquaredFloorDistance(&b0, v5) > 0x900000 || v4->mStatus.mFreeFrames < 0x28) {
-            if (v2 < 0x3e8) {
-                return v2 + 0x1f4 > PickRandomBelow_inline(0x1388);
+    stat10 = dog->mSaveData->mStats[10];
+    item = GetItemOrNullShort_inline(dog->mTargetId - 3);
+    if (item) {
+        func_020a5c2c(&cameraPos);
+        itemPosPtr = &itemPos;
+        *itemPosPtr = item->mMotion.mPos;
+        if (MeasureSquaredFloorDistance(&cameraPos, itemPosPtr) > 0x900000 || item->mStatus.mFreeFrames < 0x28) {
+            if (stat10 < 0x3e8) {
+                return stat10 + 0x1f4 > PickRandomBelow_inline(0x1388);
             }
-            if (v2 < 0x1388) {
-                return v2 + 0x7d0 > PickRandomBelow_inline(0x2710);
+            if (stat10 < 0x1388) {
+                return stat10 + 0x7d0 > PickRandomBelow_inline(0x2710);
             }
-            return v2 + 0x1a0a > PickRandomBelow_inline(0x411a);
+            return stat10 + 0x1a0a > PickRandomBelow_inline(0x411a);
         }
-        return v2 + 0x1b58 > PickRandomBelow_inline(0x2710);
+        return stat10 + 0x1b58 > PickRandomBelow_inline(0x2710);
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02033f30(struct DogObject *a0) {
-    switch (a0->mState) {
+s32 IsDogInHighCatch(struct DogObject *dog) {
+    switch (dog->mState) {
         case 0x3e3:
         case 0x3e4:
-            if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mAnimFrameIndex >= 0xf) {
-                return 1;
+            if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 0xf) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case 0x3e5:
         case 0x3e6:
-            if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mAnimFrameIndex >= 1) {
-                return 1;
+            if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         case 0x3e7:
         case 0x3e8:
-            if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mAnimFrameIndex >= 1) {
-                return 1;
+            if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_02033ee8(struct DogObject *a0) {
-    if (a0->mState == 0x3e9) {
-        if (a0->mAnimIds[0] == a0->mNextAnimIds[0] && a0->mAnimFrameIndex >= 1) {
-            return 1;
+s32 IsDogInCatchState1001(struct DogObject *dog) {
+    if (dog->mState == 0x3e9) {
+        if (dog->mAnimIds[0] == dog->mNextAnimIds[0] && dog->mAnimFrameIndex >= 1) {
+            return TRUE;
         }
-        return 0;
+        return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02033edc(struct DogObject *a0) {
-    return a0->mUnk_b5 & 1;
+s32 GetDogCameraSkipBit(struct DogObject *dog) {
+    return dog->mUnk_b5 & 1;
 }
 
-s32 func_02033ed0(struct DogObject *a0) {
-    return a0->mUnk_b5 & 2;
+s32 GetDogAbsentBit(struct DogObject *dog) {
+    return dog->mUnk_b5 & 2;
 }
 
-s32 func_02033ec4(struct DogObject *a0) {
-    return a0->mUnk_948 & 1;
+s32 GetDogKeepsGripBit(struct DogObject *dog) {
+    return dog->mUnk_948 & 1;
 }
 
-s32 func_02033eb8(struct DogObject *a0) {
-    return a0->mUnk_948 & 2;
+s32 func_02033eb8(struct DogObject *dog) {
+    return dog->mUnk_948 & 2;
 }
 
-s32 func_02033eac(struct DogObject *a0) {
-    return a0->mUnk_948 & 4;
+s32 func_02033eac(struct DogObject *dog) {
+    return dog->mUnk_948 & 4;
 }
 
-s32 func_02033ea0(struct DogObject *a0) {
-    return a0->mUnk_948 & 8;
+s32 GetDogKeepsSharedGripBit(struct DogObject *dog) {
+    return dog->mUnk_948 & 8;
 }
 
-s32 func_02033e94(struct DogObject *a0) {
-    return a0->mUnk_948 & 0x10;
+s32 func_02033e94(struct DogObject *dog) {
+    return dog->mUnk_948 & 0x10;
 }
 
-void func_02033e78(struct DogObject *a0) {
-    AddFrontDog(gDogFieldControl, a0->mDogIndex);
+void AddDogToFrontRow(struct DogObject *dog) {
+    AddFrontDog(gDogFieldControl, dog->mDogIndex);
 }
 
-void func_02033dd4(struct DogObject *a0) {
-    s8 v2;
-    struct Unk020b89fc *v3;
-    s32 v1;
+void RemoveDogFromFrontRow(struct DogObject *dog) {
+    s8 slot;
+    struct Unk020b89fc *view;
+    s32 rowEmpty;
 
-    RemoveFrontDog(gDogFieldControl, a0->mDogIndex);
+    RemoveFrontDog(gDogFieldControl, dog->mDogIndex);
     if (func_020a5d38() == 0) {
         return;
     }
-    v1 = 1;
-    for (v2 = 0; v2 < 3; v2++) {
-        if (GetFrontDogOrder(gDogFieldControl, v2) != -1) {
-            v1 = 0;
+    rowEmpty = 1;
+    for (slot = 0; slot < 3; slot++) {
+        if (GetFrontDogOrder(gDogFieldControl, slot) != -1) {
+            rowEmpty = 0;
             break;
         }
     }
-    if (v1 == 0) {
+    if (rowEmpty == 0) {
         return;
     }
     func_020a5a1c(1, -1);
-    v3 = &func_020a5fcc()->mUnk_88;
-    v3->mUnk_6c = 0;
+    view = &func_020a5fcc()->mUnk_88;
+    view->mUnk_6c = 0;
 }
 
-void func_02033c98(struct DogObject *a0) {
-    s32 v1;
-    Vec3 *v2;
-    MtxFx43 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    Vec3 *v9;
-    Vec3 *v10;
-    Vec3 b0;
-    Vec3 b12;
-    MtxFx43 b24;
+void SetDogLookTargetPair(struct DogObject *dog) {
+    s32 value;
+    Vec3 *frontPoint;
+    MtxFx43 *nodeMtxPtr;
+    s32 row0Y;
+    s32 row0Z;
+    s32 row1X;
+    s32 row1Y;
+    s32 row1Z;
+    Vec3 *plusPoint;
+    Vec3 *minusPoint;
+    Vec3 axisX;
+    Vec3 axisY;
+    MtxFx43 nodeMtx;
 
-    if ((a0->mConditionKind == 2 || a0->mState == 0x4ec) && ((v1 = a0->mLookTurnState) == 0 || v1 == 4)) {
-        AddScaledVec3(0x8000, &a0->mFrontAxis, &a0->mLookTargetPos, &a0->mUnk_3a8);
-        v2 = &a0->mUnk_3a8;
-        AddScaledVec3(-0x8000, &a0->mUpAxis, v2, v2);
-        a0->mUnk_39c = a0->mUnk_3a8;
+    if ((dog->mConditionKind == 2 || dog->mState == 0x4ec) && ((value = dog->mLookTurnState) == 0 || value == 4)) {
+        AddScaledVec3(0x8000, &dog->mFrontAxis, &dog->mLookTargetPos, &dog->mUnk_3a8);
+        frontPoint = &dog->mUnk_3a8;
+        AddScaledVec3(-0x8000, &dog->mUpAxis, frontPoint, frontPoint);
+        dog->mUnk_39c = dog->mUnk_3a8;
         return;
     }
-    GetDogJointMtx(a0, &b24, 0xb);
-    v3 = &b24;
-    ConcatMtx43(v3, &a0->mWorldMtx, v3);
-    v4 = b24.mRows[0].y;
-    v5 = b24.mRows[0].z;
-    v6 = b24.mRows[1].x;
-    v7 = b24.mRows[1].y;
-    b0.x = b24.mRows[0].x;
-    v8 = b24.mRows[1].z;
-    b0.y = v4;
-    b0.z = v5;
-    b12.x = v6;
-    b12.y = v7;
-    b12.z = v8;
-    AddScaledVec3(0x800, &b0, &a0->mLookTargetPos, &a0->mUnk_3a8);
-    v9 = &a0->mUnk_3a8;
-    AddScaledVec3(0x400, &b12, v9, v9);
-    AddScaledVec3(-0x800, &b0, &a0->mLookTargetPos, &a0->mUnk_39c);
-    v10 = &a0->mUnk_39c;
-    AddScaledVec3(-0x400, &b12, v10, v10);
+    GetDogJointMtx(dog, &nodeMtx, 0xb);
+    nodeMtxPtr = &nodeMtx;
+    ConcatMtx43(nodeMtxPtr, &dog->mWorldMtx, nodeMtxPtr);
+    row0Y = nodeMtx.mRows[0].y;
+    row0Z = nodeMtx.mRows[0].z;
+    row1X = nodeMtx.mRows[1].x;
+    row1Y = nodeMtx.mRows[1].y;
+    axisX.x = nodeMtx.mRows[0].x;
+    row1Z = nodeMtx.mRows[1].z;
+    axisX.y = row0Y;
+    axisX.z = row0Z;
+    axisY.x = row1X;
+    axisY.y = row1Y;
+    axisY.z = row1Z;
+    AddScaledVec3(0x800, &axisX, &dog->mLookTargetPos, &dog->mUnk_3a8);
+    plusPoint = &dog->mUnk_3a8;
+    AddScaledVec3(0x400, &axisY, plusPoint, plusPoint);
+    AddScaledVec3(-0x800, &axisX, &dog->mLookTargetPos, &dog->mUnk_39c);
+    minusPoint = &dog->mUnk_39c;
+    AddScaledVec3(-0x400, &axisY, minusPoint, minusPoint);
 }
 
-s32 func_02033bf4(void) {
-    s32 v1;
-    s16 v3;
-    struct DogObject *v6;
-    s32 v7;
+s32 SumDogScales(void) {
+    s32 sum;
+    s16 i;
+    struct DogObject *dog;
+    s32 scale;
 
-    v1 = 0;
-    for (v3 = 0; v3 < 3; v3++) {
-        v6 = GetVoiceDog_inline(v3);
-        if (v6 != 0) {
-            v7 = v6->mSaveData->mScale;
-            v1 += MUL_FIXED12_ROUNDED(v7, 0x1004);
+    sum = 0;
+    for (i = 0; i < 3; i++) {
+        dog = GetVoiceDog_inline(i);
+        if (dog != NULL) {
+            scale = dog->mSaveData->mScale;
+            sum += MUL_FIXED12_ROUNDED(scale, 0x1004);
         }
     }
-    return v1 << 1;
+    return sum << 1;
 }
 
-void func_020327bc(struct DogObject *a0, Vec3 *a1, s32 a2) {
-    switch (a2) {
+void GetDogBodyPoint(struct DogObject *dog, Vec3 *outPos, s32 point) {
+    switch (point) {
         case 0: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
 
-            GetDogJointMtx(a0, &v2, 0xc);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0x802, &b0, a1, a1);
-            AddScaledVec3(0x1cd4, &b1, a1, a1);
-            a1->y += MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0xcd0);
+            GetDogJointMtx(dog, &nodeMtx, 0xc);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0x802, &axisX, outPos, outPos);
+            AddScaledVec3(0x1cd4, &axisY, outPos, outPos);
+            outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xcd0);
             break;
         }
         case 1: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
 
-            GetDogJointMtx(a0, &v2, 0xc);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0xcd0, &b0, a1, a1);
-            AddScaledVec3(0x1338, &b1, a1, a1);
-            a1->y += MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0x1338);
+            GetDogJointMtx(dog, &nodeMtx, 0xc);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0xcd0, &axisX, outPos, outPos);
+            AddScaledVec3(0x1338, &axisY, outPos, outPos);
+            outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1338);
             break;
         }
         case 2: {
-            s32 v3 = MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0xe6a);
-            Vec3 v1;
+            s32 size = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xe6a);
+            Vec3 axis;
 
-            *a1 = a0->mHeadPos;
-            v1 = a0->mSideAxis;
-            AddScaledVec3(v3 >> 1, &v1, a1, a1);
-            if (func_02051444(a0)) {
-                v1 = a0->mFrontAxis;
-                AddScaledVec3(-(v3 >> 3), &v1, a1, a1);
+            *outPos = dog->mHeadPos;
+            axis = dog->mSideAxis;
+            AddScaledVec3(size >> 1, &axis, outPos, outPos);
+            if (func_02051444(dog)) {
+                axis = dog->mFrontAxis;
+                AddScaledVec3(-(size >> 3), &axis, outPos, outPos);
             }
-            a1->y += v3;
+            outPos->y += size;
             break;
         }
         case 3: {
-            s32 v3 = MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0xe6a);
-            Vec3 v1;
+            s32 size = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xe6a);
+            Vec3 axis;
 
-            *a1 = a0->mHeadPos;
-            v1 = a0->mSideAxis;
-            AddScaledVec3(-(v3 >> 1), &v1, a1, a1);
-            if (func_02051444(a0)) {
-                v1 = a0->mFrontAxis;
-                AddScaledVec3(-(v3 >> 3), &v1, a1, a1);
+            *outPos = dog->mHeadPos;
+            axis = dog->mSideAxis;
+            AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
+            if (func_02051444(dog)) {
+                axis = dog->mFrontAxis;
+                AddScaledVec3(-(size >> 3), &axis, outPos, outPos);
             }
-            a1->y += v3;
+            outPos->y += size;
             break;
         }
         case 4: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0xc);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0x4ce, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(-0xcd, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0xc);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0x4ce, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(-0xcd, &axisZ, outPos, outPos);
             break;
         }
         case 5: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0xc);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0x4ce, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(0xcd, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0xc);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0x4ce, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(0xcd, &axisZ, outPos, outPos);
             break;
         }
         case 6: {
-            s32 v3 = MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0xcd0);
-            Vec3 v1;
+            s32 size = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xcd0);
+            Vec3 axis;
 
-            *a1 = a0->mNeckPos;
-            v1 = a0->mSideAxis;
-            AddScaledVec3(v3 >> 1, &v1, a1, a1);
-            if (func_02051444(a0)) {
-                v1 = a0->mFrontAxis;
-                AddScaledVec3(-(v3 >> 2), &v1, a1, a1);
+            *outPos = dog->mNeckPos;
+            axis = dog->mSideAxis;
+            AddScaledVec3(size >> 1, &axis, outPos, outPos);
+            if (func_02051444(dog)) {
+                axis = dog->mFrontAxis;
+                AddScaledVec3(-(size >> 2), &axis, outPos, outPos);
             }
-            v1 = a0->mFrontAxis;
-            AddScaledVec3(-(v3 >> 1), &v1, a1, a1);
-            a1->y += v3;
+            axis = dog->mFrontAxis;
+            AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
+            outPos->y += size;
             break;
         }
         case 7: {
-            s32 v3 = MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0xcd0);
-            Vec3 v1;
+            s32 size = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0xcd0);
+            Vec3 axis;
 
-            *a1 = a0->mNeckPos;
-            v1 = a0->mSideAxis;
-            AddScaledVec3(-(v3 >> 1), &v1, a1, a1);
-            if (func_02051444(a0)) {
-                v1 = a0->mFrontAxis;
-                AddScaledVec3(-(v3 >> 2), &v1, a1, a1);
+            *outPos = dog->mNeckPos;
+            axis = dog->mSideAxis;
+            AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
+            if (func_02051444(dog)) {
+                axis = dog->mFrontAxis;
+                AddScaledVec3(-(size >> 2), &axis, outPos, outPos);
             }
-            v1 = a0->mFrontAxis;
-            AddScaledVec3(-(v3 >> 1), &v1, a1, a1);
-            a1->y += v3;
+            axis = dog->mFrontAxis;
+            AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
+            outPos->y += size;
             break;
         }
         case 8: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0xb);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0xcd, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(-0x802, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0xb);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0xcd, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(-0x802, &axisZ, outPos, outPos);
             break;
         }
         case 9: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0xb);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0xcd, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(0x802, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0xb);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0xcd, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(0x802, &axisZ, outPos, outPos);
             break;
         }
         case 10: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0x802, &b0, a1, a1);
-            AddScaledVec3(0x1cd4, &b1, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0x802, &axisX, outPos, outPos);
+            AddScaledVec3(0x1cd4, &axisY, outPos, outPos);
             break;
         }
         case 11: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0x1cd4, &b0, a1, a1);
-            AddScaledVec3(0x4ce, &b1, a1, a1);
-            AddScaledVec3(-0x4ce, &b2, a1, a1);
-            if (func_02051444(a0)) {
-                a1->y += MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0x1cd4);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0x1cd4, &axisX, outPos, outPos);
+            AddScaledVec3(0x4ce, &axisY, outPos, outPos);
+            AddScaledVec3(-0x4ce, &axisZ, outPos, outPos);
+            if (func_02051444(dog)) {
+                outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
             } else {
-                a1->y += MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0x166c);
+                outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x166c);
             }
             break;
         }
         case 12: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0x1cd4, &b0, a1, a1);
-            AddScaledVec3(0x4ce, &b1, a1, a1);
-            AddScaledVec3(0x4ce, &b2, a1, a1);
-            if (func_02051444(a0)) {
-                a1->y += MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0x1cd4);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0x1cd4, &axisX, outPos, outPos);
+            AddScaledVec3(0x4ce, &axisY, outPos, outPos);
+            AddScaledVec3(0x4ce, &axisZ, outPos, outPos);
+            if (func_02051444(dog)) {
+                outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x1cd4);
             } else {
-                a1->y += MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0x166c);
+                outPos->y += MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x166c);
             }
             break;
         }
         case 13: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0x1338, &b0, a1, a1);
-            AddScaledVec3(-0x334, &b1, a1, a1);
-            AddScaledVec3(0xc03, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0x1338, &axisX, outPos, outPos);
+            AddScaledVec3(-0x334, &axisY, outPos, outPos);
+            AddScaledVec3(0xc03, &axisZ, outPos, outPos);
             break;
         }
         case 14: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0x1338, &b0, a1, a1);
-            AddScaledVec3(-0x334, &b1, a1, a1);
-            AddScaledVec3(-0xc03, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0x1338, &axisX, outPos, outPos);
+            AddScaledVec3(-0x334, &axisY, outPos, outPos);
+            AddScaledVec3(-0xc03, &axisZ, outPos, outPos);
             break;
         }
         case 15: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0x1806, &b0, a1, a1);
-            AddScaledVec3(0x19a, &b1, a1, a1);
-            AddScaledVec3(0xb36, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0x1806, &axisX, outPos, outPos);
+            AddScaledVec3(0x19a, &axisY, outPos, outPos);
+            AddScaledVec3(0xb36, &axisZ, outPos, outPos);
             break;
         }
         case 16: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0x1806, &b0, a1, a1);
-            AddScaledVec3(0x19a, &b1, a1, a1);
-            AddScaledVec3(-0xb36, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0x1806, &axisX, outPos, outPos);
+            AddScaledVec3(0x19a, &axisY, outPos, outPos);
+            AddScaledVec3(-0xb36, &axisZ, outPos, outPos);
             break;
         }
         case 17: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0x1338, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(0xc03, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0x1338, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(0xc03, &axisZ, outPos, outPos);
             break;
         }
         case 18: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x12);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(-0x1338, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(-0xc03, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x12);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(-0x1338, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(-0xc03, &axisZ, outPos, outPos);
             break;
         }
         case 19: {
-            s32 v3 = MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0x668);
-            MtxFx43 v2;
-            Vec3 v1;
+            s32 size = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x668);
+            MtxFx43 nodeMtx;
+            Vec3 axis;
 
-            GetDogJointMtx(a0, &v2, 0x15);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            v1 = a0->mSideAxis;
-            AddScaledVec3(v3 >> 1, &v1, a1, a1);
-            a1->y += v3;
+            GetDogJointMtx(dog, &nodeMtx, 0x15);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            axis = dog->mSideAxis;
+            AddScaledVec3(size >> 1, &axis, outPos, outPos);
+            outPos->y += size;
             break;
         }
         case 20: {
-            s32 v3 = MUL_FIXED12_ROUNDED(a0->mSaveData->mScale, 0x668);
-            MtxFx43 v2;
-            Vec3 v1;
+            s32 size = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale, 0x668);
+            MtxFx43 nodeMtx;
+            Vec3 axis;
 
-            GetDogJointMtx(a0, &v2, 0x19);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            v1 = a0->mSideAxis;
-            AddScaledVec3(-(v3 >> 1), &v1, a1, a1);
-            a1->y += v3;
+            GetDogJointMtx(dog, &nodeMtx, 0x19);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            axis = dog->mSideAxis;
+            AddScaledVec3(-(size >> 1), &axis, outPos, outPos);
+            outPos->y += size;
             break;
         }
         case 21: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x15);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0x4ce, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(-0xcd, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x15);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0x4ce, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(-0xcd, &axisZ, outPos, outPos);
             break;
         }
         case 22: {
-            MtxFx43 v2;
-            Vec3 b0;
-            Vec3 b1;
-            Vec3 b2;
+            MtxFx43 nodeMtx;
+            Vec3 axisX;
+            Vec3 axisY;
+            Vec3 axisZ;
 
-            GetDogJointMtx(a0, &v2, 0x19);
-            ConcatMtx43(&v2, &a0->mWorldMtx, &v2);
-            b0.x = v2.mRows[0].x;
-            b0.y = v2.mRows[0].y;
-            b0.z = v2.mRows[0].z;
-            b1.x = v2.mRows[1].x;
-            b1.y = v2.mRows[1].y;
-            b1.z = v2.mRows[1].z;
-            b2.x = v2.mRows[2].x;
-            b2.y = v2.mRows[2].y;
-            b2.z = v2.mRows[2].z;
-            SetVec3_inline(a1, v2.mRows[3].x, v2.mRows[3].y, v2.mRows[3].z);
-            AddScaledVec3(0x4ce, &b0, a1, a1);
-            AddScaledVec3(-0x99c, &b1, a1, a1);
-            AddScaledVec3(0xcd, &b2, a1, a1);
+            GetDogJointMtx(dog, &nodeMtx, 0x19);
+            ConcatMtx43(&nodeMtx, &dog->mWorldMtx, &nodeMtx);
+            axisX.x = nodeMtx.mRows[0].x;
+            axisX.y = nodeMtx.mRows[0].y;
+            axisX.z = nodeMtx.mRows[0].z;
+            axisY.x = nodeMtx.mRows[1].x;
+            axisY.y = nodeMtx.mRows[1].y;
+            axisY.z = nodeMtx.mRows[1].z;
+            axisZ.x = nodeMtx.mRows[2].x;
+            axisZ.y = nodeMtx.mRows[2].y;
+            axisZ.z = nodeMtx.mRows[2].z;
+            SetVec3_inline(outPos, nodeMtx.mRows[3].x, nodeMtx.mRows[3].y, nodeMtx.mRows[3].z);
+            AddScaledVec3(0x4ce, &axisX, outPos, outPos);
+            AddScaledVec3(-0x99c, &axisY, outPos, outPos);
+            AddScaledVec3(0xcd, &axisZ, outPos, outPos);
             break;
         }
     }
 }
 
-s32 func_0203278c(struct DogObject *a0, s32 a1) {
-    s32 v1;
+s32 IsDogCollidingWithDog(struct DogObject *dog, s32 otherIndex) {
+    s32 result;
 
-    if (a1 < 0) {
-        return 0;
+    if (otherIndex < 0) {
+        return FALSE;
     }
-    if (a1 >= 3) {
-        return 0;
+    if (otherIndex >= 3) {
+        return FALSE;
     }
-    v1 = 1;
-    if ((a0->mCollisionFlags & (v1 << a1)) == 0) {
-        v1 = 0;
-        return v1;
+    result = 1;
+    if ((dog->mCollisionFlags & (result << otherIndex)) == 0) {
+        result = 0;
+        return result;
     }
-    return v1;
+    return result;
 }
 
-static inline s32 func_0203260c_inline3(s32 x, s32 z, const s32 *a2, const s32 *a3) {
-    return MUL_FIXED12_ROUNDED(x, *a2) + MUL_FIXED12_ROUNDED(z, *a3);
+static inline s32 DotProductXz(s32 x, s32 z, const s32 *axisX, const s32 *axisZ) {
+    return MUL_FIXED12_ROUNDED(x, *axisX) + MUL_FIXED12_ROUNDED(z, *axisZ);
 }
 
-static inline s32 func_0203260c_inline2(struct DogObject *a0, s32 i) {
+static inline s32 HasDogCollisionBit(struct DogObject *dog, s32 i) {
     if (i < 0) {
-        return 0;
+        return FALSE;
     }
     if (i >= 3) {
-        return 0;
+        return FALSE;
     }
-    return (a0->mCollisionFlags & (1 << i)) ? 1 : 0;
+    return (dog->mCollisionFlags & (1 << i)) ? TRUE : FALSE;
 }
 
-s32 func_0203260c(struct DogObject *a0) {
-    struct DogObject *v2;
+s32 FindCollidingDogAhead(struct DogObject *dog) {
+    struct DogObject *other;
     s8 i;
-    Vec3 v3;
-    s32 v4;
-    s32 v5;
+    Vec3 otherPos;
+    s32 reach;
+    s32 ahead;
 
     for (i = 0; i < 3; i++) {
-        v2 = GetVoiceDog_inline(i);
-        if (i == a0->mDogIndex || v2 == 0) {
+        other = GetVoiceDog_inline(i);
+        if (i == dog->mDogIndex || other == NULL) {
             continue;
         }
-        if (func_0203260c_inline2(a0, i) == 0) {
+        if (HasDogCollisionBit(dog, i) == 0) {
             continue;
         }
-        if (v2->mPushPriority < a0->mPushPriority) {
+        if (other->mPushPriority < dog->mPushPriority) {
             continue;
         }
-        v3 = v2->mPos;
-        v4 = MUL_FIXED12_ROUNDED(a0->mSaveData->mScale + v2->mSaveData->mScale, 0x1806);
-        v5 = func_0203260c_inline3(v3.x - a0->mPos.x, v3.z - a0->mPos.z, &a0->mFrontAxis.x, &a0->mFrontAxis.z);
-        if (v5 > v4) {
+        otherPos = other->mPos;
+        reach = MUL_FIXED12_ROUNDED(dog->mSaveData->mScale + other->mSaveData->mScale, 0x1806);
+        ahead =
+            DotProductXz(otherPos.x - dog->mPos.x, otherPos.z - dog->mPos.z, &dog->mFrontAxis.x, &dog->mFrontAxis.z);
+        if (ahead > reach) {
             return i;
         }
     }
     return -1;
 }
 
-s32 func_020325f8(struct DogObject *a0) {
-    return (a0->mCollisionFlags & 0x80000000) != 0;
+s32 IsDogAtBoundary(struct DogObject *dog) {
+    return (dog->mCollisionFlags & 0x80000000) != 0;
 }
 
-s32 func_020325e4(struct DogObject *a0) {
-    return (a0->mCollisionFlags & 0x40000000) != 0;
+s32 IsDogOnFloor(struct DogObject *dog) {
+    return (dog->mCollisionFlags & 0x40000000) != 0;
 }
 
-s32 func_020325d0(struct DogObject *a0) {
-    return (a0->mCollisionFlags & 0x20000000) != 0;
+s32 IsDogAgainstObstacle(struct DogObject *dog) {
+    return (dog->mCollisionFlags & 0x20000000) != 0;
 }
 
-s32 func_02031f6c(struct DogObject *a0, s32 a1) {
-    u16 v3;
-    u16 v6;
-    u16 v9;
-    u16 v12;
-    u16 v15;
-    u16 v18;
-    u16 v21;
-    u16 v24;
-    u16 v27;
-    u16 v30;
+s32 PickNormalRandomState(struct DogObject *dog, s32 subPose) {
+    u16 roll0;
+    u16 roll2;
+    u16 roll3;
+    u16 roll4;
+    u16 roll5;
+    u16 roll6;
+    u16 roll7;
+    u16 roll8;
+    u16 roll13;
+    u16 roll14;
 
-    switch (a1) {
+    switch (subPose) {
         case 0:
-            v3 = PickRandomBelow_inline(0x32);
-            switch (v3) {
+            roll0 = PickRandomBelow_inline(0x32);
+            switch (roll0) {
                 case 0:
                 case 1:
                 case 2:
                 case 3:
-                    a0->mState = 0xa0;
-                    return 1;
+                    dog->mState = 0xa0;
+                    return TRUE;
                 case 4:
                 case 5:
                 case 6:
                 case 7:
                 case 8:
                 case 9:
-                    a0->mState = 0xa1;
-                    return 1;
+                    dog->mState = 0xa1;
+                    return TRUE;
                 case 0xa:
                 case 0xb:
                 case 0xc:
                 case 0xd:
                 case 0xe:
                 case 0xf:
-                    a0->mState = 0xa2;
-                    return 1;
+                    dog->mState = 0xa2;
+                    return TRUE;
                 case 0x10:
                 case 0x11:
-                    if (a0->mConditionKind == 1) {
-                        a0->mState = 0x5c;
+                    if (dog->mConditionKind == 1) {
+                        dog->mState = 0x5c;
                     } else {
-                        a0->mState = 0;
+                        dog->mState = 0;
                     }
-                    return 1;
+                    return TRUE;
                 case 0x12:
                 case 0x13:
-                    a0->mState = 0x95;
-                    return 1;
+                    dog->mState = 0x95;
+                    return TRUE;
                 case 0x14:
                 case 0x15:
-                    a0->mState = 0x5e;
-                    return 1;
+                    dog->mState = 0x5e;
+                    return TRUE;
                 case 0x16:
                 case 0x17:
-                    a0->mState = 0x5f;
-                    return 1;
+                    dog->mState = 0x5f;
+                    return TRUE;
                 case 0x18:
                 case 0x19:
-                    a0->mState = 0x60;
-                    return 1;
+                    dog->mState = 0x60;
+                    return TRUE;
                 case 0x1a:
-                    a0->mState = 0xaa;
-                    return 1;
+                    dog->mState = 0xaa;
+                    return TRUE;
                 case 0x1b:
-                    a0->mState = 0xab;
-                    return 1;
+                    dog->mState = 0xab;
+                    return TRUE;
                 default:
-                    a0->mState = 0x257;
-                    return 1;
+                    dog->mState = 0x257;
+                    return TRUE;
             }
             break;
         case 1:
-            a0->mState = 0xac;
-            return 1;
+            dog->mState = 0xac;
+            return TRUE;
         case 2:
-            v6 = PickRandomBelow_inline(0xa);
-            switch (v6) {
+            roll2 = PickRandomBelow_inline(0xa);
+            switch (roll2) {
                 case 0:
-                    a0->mState = 0x6b;
-                    return 1;
+                    dog->mState = 0x6b;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x83;
-                    return 1;
+                    dog->mState = 0x83;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x85;
-                    return 1;
+                    dog->mState = 0x85;
+                    return TRUE;
                 default:
-                    a0->mState = 0xb2;
-                    return 1;
+                    dog->mState = 0xb2;
+                    return TRUE;
             }
             break;
         case 3:
-            v9 = PickRandomBelow_inline(0xa);
-            switch (v9) {
+            roll3 = PickRandomBelow_inline(0xa);
+            switch (roll3) {
                 case 0:
-                    a0->mState = 0x6c;
-                    return 1;
+                    dog->mState = 0x6c;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x84;
-                    return 1;
+                    dog->mState = 0x84;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x86;
-                    return 1;
+                    dog->mState = 0x86;
+                    return TRUE;
                 default:
-                    a0->mState = 0xb3;
-                    return 1;
+                    dog->mState = 0xb3;
+                    return TRUE;
             }
             break;
         case 4:
-            v12 = PickRandomBelow_inline(2);
-            switch (v12) {
+            roll4 = PickRandomBelow_inline(2);
+            switch (roll4) {
                 case 0:
-                    a0->mState = 0xba;
-                    return 1;
+                    dog->mState = 0xba;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xbb;
-                    return 1;
+                    dog->mState = 0xbb;
+                    return TRUE;
             }
             break;
         case 5:
-            v15 = PickRandomBelow_inline(2);
-            switch (v15) {
+            roll5 = PickRandomBelow_inline(2);
+            switch (roll5) {
                 case 0:
-                    a0->mState = 0xc0;
-                    return 1;
+                    dog->mState = 0xc0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xc2;
-                    return 1;
+                    dog->mState = 0xc2;
+                    return TRUE;
             }
             break;
         case 6:
-            v18 = PickRandomBelow_inline(2);
-            switch (v18) {
+            roll6 = PickRandomBelow_inline(2);
+            switch (roll6) {
                 case 0:
-                    a0->mState = 0xc1;
-                    return 1;
+                    dog->mState = 0xc1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xc3;
-                    return 1;
+                    dog->mState = 0xc3;
+                    return TRUE;
             }
             break;
         case 7:
-            v21 = PickRandomBelow_inline(3);
-            switch (v21) {
+            roll7 = PickRandomBelow_inline(3);
+            switch (roll7) {
                 case 0:
-                    a0->mState = 0xca;
-                    return 1;
+                    dog->mState = 0xca;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xcc;
-                    return 1;
+                    dog->mState = 0xcc;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xce;
-                    return 1;
+                    dog->mState = 0xce;
+                    return TRUE;
             }
             break;
         case 8:
-            v24 = PickRandomBelow_inline(3);
-            switch (v24) {
+            roll8 = PickRandomBelow_inline(3);
+            switch (roll8) {
                 case 0:
-                    a0->mState = 0xcb;
-                    return 1;
+                    dog->mState = 0xcb;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xcd;
-                    return 1;
+                    dog->mState = 0xcd;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xcf;
-                    return 1;
+                    dog->mState = 0xcf;
+                    return TRUE;
             }
             break;
         case 9:
-            a0->mState = 0xdc;
-            return 1;
+            dog->mState = 0xdc;
+            return TRUE;
         case 0xa:
-            a0->mState = 0xdd;
-            return 1;
+            dog->mState = 0xdd;
+            return TRUE;
         case 0xb:
-            a0->mState = 0xe0;
-            return 1;
+            dog->mState = 0xe0;
+            return TRUE;
         case 0xc:
-            a0->mState = 0xe1;
-            return 1;
+            dog->mState = 0xe1;
+            return TRUE;
         case 0xd:
-            v27 = PickRandomBelow_inline(4);
-            switch (v27) {
+            roll13 = PickRandomBelow_inline(4);
+            switch (roll13) {
                 case 0:
-                    a0->mState = 0xe4;
-                    return 1;
+                    dog->mState = 0xe4;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x73;
-                    return 1;
+                    dog->mState = 0x73;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x7f;
-                    return 1;
+                    dog->mState = 0x7f;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0x81;
-                    return 1;
+                    dog->mState = 0x81;
+                    return TRUE;
             }
             break;
         case 0xe:
-            v30 = PickRandomBelow_inline(4);
-            switch (v30) {
+            roll14 = PickRandomBelow_inline(4);
+            switch (roll14) {
                 case 0:
-                    a0->mState = 0xe5;
-                    return 1;
+                    dog->mState = 0xe5;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x74;
-                    return 1;
+                    dog->mState = 0x74;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x80;
-                    return 1;
+                    dog->mState = 0x80;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0x82;
-                    return 1;
+                    dog->mState = 0x82;
+                    return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02031854(struct DogObject *a0, s32 a1) {
-    switch (a1) {
+s32 PickLowStat7RandomState(struct DogObject *dog, s32 subPose) {
+    switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(8)) {
                 case 0:
-                    a0->mState = 0x67;
-                    return 1;
+                    dog->mState = 0x67;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x68;
-                    return 1;
+                    dog->mState = 0x68;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xa1;
-                    return 1;
+                    dog->mState = 0xa1;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xa2;
-                    return 1;
+                    dog->mState = 0xa2;
+                    return TRUE;
                 case 4:
-                    a0->mState = 0xa4;
-                    return 1;
+                    dog->mState = 0xa4;
+                    return TRUE;
                 case 5:
-                    a0->mState = 0xa5;
-                    return 1;
+                    dog->mState = 0xa5;
+                    return TRUE;
                 case 6:
-                    a0->mState = 0x9c;
-                    return 1;
+                    dog->mState = 0x9c;
+                    return TRUE;
                 case 7:
-                    a0->mState = 0x9d;
-                    return 1;
+                    dog->mState = 0x9d;
+                    return TRUE;
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xac;
-                    return 1;
+                    dog->mState = 0xac;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xad;
-                    return 1;
+                    dog->mState = 0xad;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xae;
-                    return 1;
+                    dog->mState = 0xae;
+                    return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xb2;
-                    return 1;
+                    dog->mState = 0xb2;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x6b;
-                    return 1;
+                    dog->mState = 0x6b;
+                    return TRUE;
             }
             break;
         case 3:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xb3;
-                    return 1;
+                    dog->mState = 0xb3;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x6c;
-                    return 1;
+                    dog->mState = 0x6c;
+                    return TRUE;
             }
             break;
         case 4:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xba;
-                    return 1;
+                    dog->mState = 0xba;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xbe;
-                    return 1;
+                    dog->mState = 0xbe;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xbf;
-                    return 1;
+                    dog->mState = 0xbf;
+                    return TRUE;
             }
             break;
         case 5:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xc0;
-                    return 1;
+                    dog->mState = 0xc0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x6f;
-                    return 1;
+                    dog->mState = 0x6f;
+                    return TRUE;
             }
             break;
         case 6:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xc1;
-                    return 1;
+                    dog->mState = 0xc1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x70;
-                    return 1;
+                    dog->mState = 0x70;
+                    return TRUE;
             }
             break;
         case 7:
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    a0->mState = 0xca;
-                    return 1;
+                    dog->mState = 0xca;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xce;
-                    return 1;
+                    dog->mState = 0xce;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xd2;
-                    return 1;
+                    dog->mState = 0xd2;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xd4;
-                    return 1;
+                    dog->mState = 0xd4;
+                    return TRUE;
                 case 4:
-                    a0->mState = 0x9e;
-                    return 1;
+                    dog->mState = 0x9e;
+                    return TRUE;
             }
             break;
         case 8:
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    a0->mState = 0xcb;
-                    return 1;
+                    dog->mState = 0xcb;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xcf;
-                    return 1;
+                    dog->mState = 0xcf;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xd3;
-                    return 1;
+                    dog->mState = 0xd3;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xd5;
-                    return 1;
+                    dog->mState = 0xd5;
+                    return TRUE;
                 case 4:
-                    a0->mState = 0x9f;
-                    return 1;
+                    dog->mState = 0x9f;
+                    return TRUE;
             }
             break;
         case 9:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xdc;
-                    return 1;
+                    dog->mState = 0xdc;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x9e;
-                    return 1;
+                    dog->mState = 0x9e;
+                    return TRUE;
             }
             break;
         case 0xa:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xdd;
-                    return 1;
+                    dog->mState = 0xdd;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x9f;
-                    return 1;
+                    dog->mState = 0x9f;
+                    return TRUE;
             }
             break;
         case 0xb:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xe0;
-                    return 1;
+                    dog->mState = 0xe0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x9e;
-                    return 1;
+                    dog->mState = 0x9e;
+                    return TRUE;
             }
             break;
         case 0xc:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xe1;
-                    return 1;
+                    dog->mState = 0xe1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x9f;
-                    return 1;
+                    dog->mState = 0x9f;
+                    return TRUE;
             }
             break;
         case 0xd:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xe4;
-                    return 1;
+                    dog->mState = 0xe4;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x7b;
-                    return 1;
+                    dog->mState = 0x7b;
+                    return TRUE;
             }
             break;
         case 0xe:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xe5;
-                    return 1;
+                    dog->mState = 0xe5;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x7c;
-                    return 1;
+                    dog->mState = 0x7c;
+                    return TRUE;
             }
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020315a8(struct DogObject *a0, s32 a1) {
-    switch (a1) {
+s32 PickMaxStat3RandomState(struct DogObject *dog, s32 subPose) {
+    switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(6)) {
                 case 0:
-                    a0->mState = 0x5b;
-                    return 1;
+                    dog->mState = 0x5b;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xa1;
-                    return 1;
+                    dog->mState = 0xa1;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xa2;
-                    return 1;
+                    dog->mState = 0xa2;
+                    return TRUE;
                 default:
-                    a0->mState = 0x257;
-                    return 1;
+                    dog->mState = 0x257;
+                    return TRUE;
             }
             break;
         case 1:
-            a0->mState = 0xac;
-            return 1;
+            dog->mState = 0xac;
+            return TRUE;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0x83;
-                    return 1;
+                    dog->mState = 0x83;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x85;
-                    return 1;
+                    dog->mState = 0x85;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xb2;
-                    return 1;
+                    dog->mState = 0xb2;
+                    return TRUE;
                 default:
                     break;
             }
@@ -8417,93 +8418,93 @@ s32 func_020315a8(struct DogObject *a0, s32 a1) {
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0x84;
-                    return 1;
+                    dog->mState = 0x84;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x86;
-                    return 1;
+                    dog->mState = 0x86;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xb3;
-                    return 1;
+                    dog->mState = 0xb3;
+                    return TRUE;
                 default:
                     break;
             }
             break;
         case 4:
-            a0->mState = 0xba;
-            return 1;
+            dog->mState = 0xba;
+            return TRUE;
         case 5:
-            a0->mState = 0xc0;
-            return 1;
+            dog->mState = 0xc0;
+            return TRUE;
         case 6:
-            a0->mState = 0xc1;
-            return 1;
+            dog->mState = 0xc1;
+            return TRUE;
         case 7:
-            a0->mState = 0xca;
-            return 1;
+            dog->mState = 0xca;
+            return TRUE;
         case 8:
-            a0->mState = 0xcb;
-            return 1;
+            dog->mState = 0xcb;
+            return TRUE;
         case 9:
-            a0->mState = 0xdc;
-            return 1;
+            dog->mState = 0xdc;
+            return TRUE;
         case 0xa:
-            a0->mState = 0xdd;
-            return 1;
+            dog->mState = 0xdd;
+            return TRUE;
         case 0xb:
-            a0->mState = 0xe0;
-            return 1;
+            dog->mState = 0xe0;
+            return TRUE;
         case 0xc:
-            a0->mState = 0xe1;
-            return 1;
+            dog->mState = 0xe1;
+            return TRUE;
         case 0xd:
-            a0->mState = 0xe4;
-            return 1;
+            dog->mState = 0xe4;
+            return TRUE;
         case 0xe:
-            a0->mState = 0xe5;
-            return 1;
+            dog->mState = 0xe5;
+            return TRUE;
         default:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0203114c(struct DogObject *a0, s32 a1) {
-    switch (a1) {
+s32 PickCondition3RandomState(struct DogObject *dog, s32 subPose) {
+    switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(0x64)) {
                 case 0:
-                    a0->mState = 0xa0;
-                    return 1;
+                    dog->mState = 0xa0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xa1;
-                    return 1;
+                    dog->mState = 0xa1;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xa2;
-                    return 1;
+                    dog->mState = 0xa2;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xa3;
-                    return 1;
+                    dog->mState = 0xa3;
+                    return TRUE;
                 case 4:
-                    a0->mState = 0xa4;
-                    return 1;
+                    dog->mState = 0xa4;
+                    return TRUE;
                 case 5:
-                    a0->mState = 0xa5;
-                    return 1;
+                    dog->mState = 0xa5;
+                    return TRUE;
                 case 6:
-                    a0->mState = 0xaa;
-                    return 1;
+                    dog->mState = 0xaa;
+                    return TRUE;
                 case 7:
-                    a0->mState = 0xab;
-                    return 1;
+                    dog->mState = 0xab;
+                    return TRUE;
                 default:
                     switch (PickRandomBelow_inline(4)) {
                         case 0:
-                            a0->mState = 0x95;
-                            return 1;
+                            dog->mState = 0x95;
+                            return TRUE;
                         default:
-                            a0->mState = 0x96;
-                            return 1;
+                            dog->mState = 0x96;
+                            return TRUE;
                     }
                     break;
             }
@@ -8511,81 +8512,81 @@ s32 func_0203114c(struct DogObject *a0, s32 a1) {
         case 1:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    a0->mState = 0xac;
-                    return 1;
+                    dog->mState = 0xac;
+                    return TRUE;
                 default:
-                    a0->mState = 0x97;
-                    return 1;
+                    dog->mState = 0x97;
+                    return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    a0->mState = 0xb2;
-                    return 1;
+                    dog->mState = 0xb2;
+                    return TRUE;
                 default:
-                    a0->mState = 0x98;
-                    return 1;
+                    dog->mState = 0x98;
+                    return TRUE;
             }
             break;
         case 3:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    a0->mState = 0xb3;
-                    return 1;
+                    dog->mState = 0xb3;
+                    return TRUE;
                 default:
-                    a0->mState = 0x99;
-                    return 1;
+                    dog->mState = 0x99;
+                    return TRUE;
             }
             break;
         case 4:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    a0->mState = 0xba;
-                    return 1;
+                    dog->mState = 0xba;
+                    return TRUE;
                 default:
-                    a0->mState = 0x9a;
-                    return 1;
+                    dog->mState = 0x9a;
+                    return TRUE;
             }
             break;
         case 5:
-            a0->mState = 0xc0;
-            return 1;
+            dog->mState = 0xc0;
+            return TRUE;
         case 6:
-            a0->mState = 0xc1;
-            return 1;
+            dog->mState = 0xc1;
+            return TRUE;
         case 7:
-            a0->mState = 0xca;
-            return 1;
+            dog->mState = 0xca;
+            return TRUE;
         case 8:
-            a0->mState = 0xcb;
-            return 1;
+            dog->mState = 0xcb;
+            return TRUE;
         case 9:
-            a0->mState = 0xdc;
-            return 1;
+            dog->mState = 0xdc;
+            return TRUE;
         case 0xa:
-            a0->mState = 0xdd;
-            return 1;
+            dog->mState = 0xdd;
+            return TRUE;
         case 0xb:
-            a0->mState = 0xe0;
-            return 1;
+            dog->mState = 0xe0;
+            return TRUE;
         case 0xc:
-            a0->mState = 0xe1;
-            return 1;
+            dog->mState = 0xe1;
+            return TRUE;
         case 0xd:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    a0->mState = 0xe4;
-                    return 1;
+                    dog->mState = 0xe4;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x73;
-                    return 1;
+                    dog->mState = 0x73;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x7f;
-                    return 1;
+                    dog->mState = 0x7f;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0x81;
-                    return 1;
+                    dog->mState = 0x81;
+                    return TRUE;
                 default:
                     break;
             }
@@ -8593,17 +8594,17 @@ s32 func_0203114c(struct DogObject *a0, s32 a1) {
         case 0xe:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    a0->mState = 0xe5;
-                    return 1;
+                    dog->mState = 0xe5;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x74;
-                    return 1;
+                    dog->mState = 0x74;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x80;
-                    return 1;
+                    dog->mState = 0x80;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0x82;
-                    return 1;
+                    dog->mState = 0x82;
+                    return TRUE;
                 default:
                     break;
             }
@@ -8611,538 +8612,538 @@ s32 func_0203114c(struct DogObject *a0, s32 a1) {
         default:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_02030d5c(struct DogObject *a0, s32 a1) {
-    switch (a1) {
+s32 PickCondition4RandomState(struct DogObject *dog, s32 subPose) {
+    switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(5)) {
                 case 0:
-                    a0->mState = 0xa1;
-                    return 1;
+                    dog->mState = 0xa1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xa2;
-                    return 1;
+                    dog->mState = 0xa2;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xa3;
-                    return 1;
+                    dog->mState = 0xa3;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xa4;
-                    return 1;
+                    dog->mState = 0xa4;
+                    return TRUE;
                 case 4:
-                    a0->mState = 0xa5;
-                    return 1;
+                    dog->mState = 0xa5;
+                    return TRUE;
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xad;
-                    return 1;
+                    dog->mState = 0xad;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xae;
-                    return 1;
+                    dog->mState = 0xae;
+                    return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xb6;
-                    return 1;
+                    dog->mState = 0xb6;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x83;
-                    return 1;
+                    dog->mState = 0x83;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x85;
-                    return 1;
+                    dog->mState = 0x85;
+                    return TRUE;
             }
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xb7;
-                    return 1;
+                    dog->mState = 0xb7;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x84;
-                    return 1;
+                    dog->mState = 0x84;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x86;
-                    return 1;
+                    dog->mState = 0x86;
+                    return TRUE;
             }
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xbc;
-                    return 1;
+                    dog->mState = 0xbc;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xbd;
-                    return 1;
+                    dog->mState = 0xbd;
+                    return TRUE;
             }
             break;
         case 5:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xc4;
-                    return 1;
+                    dog->mState = 0xc4;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x8b;
-                    return 1;
+                    dog->mState = 0x8b;
+                    return TRUE;
             }
         case 6:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xc5;
-                    return 1;
+                    dog->mState = 0xc5;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x8c;
-                    return 1;
+                    dog->mState = 0x8c;
+                    return TRUE;
             }
         case 7:
-            a0->mState = 0xd2;
-            return 1;
+            dog->mState = 0xd2;
+            return TRUE;
         case 8:
-            a0->mState = 0xd3;
-            return 1;
+            dog->mState = 0xd3;
+            return TRUE;
         case 9:
-            a0->mState = 0xdc;
-            return 1;
+            dog->mState = 0xdc;
+            return TRUE;
         case 10:
-            a0->mState = 0xdd;
-            return 1;
+            dog->mState = 0xdd;
+            return TRUE;
         case 11:
-            a0->mState = 0xe0;
-            return 1;
+            dog->mState = 0xe0;
+            return TRUE;
         case 12:
-            a0->mState = 0xe1;
-            return 1;
+            dog->mState = 0xe1;
+            return TRUE;
         case 13:
-            a0->mState = 0xe6;
-            return 1;
+            dog->mState = 0xe6;
+            return TRUE;
         case 14:
-            a0->mState = 0xe7;
-            return 1;
+            dog->mState = 0xe7;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020306f0(struct DogObject *a0, s32 a1) {
-    switch (a1) {
+s32 PickCondition5RandomState(struct DogObject *dog, s32 subPose) {
+    switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(0xc)) {
                 case 0:
-                    a0->mState = 0xa1;
-                    return 1;
+                    dog->mState = 0xa1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xa2;
-                    return 1;
+                    dog->mState = 0xa2;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xa4;
-                    return 1;
+                    dog->mState = 0xa4;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xa5;
-                    return 1;
+                    dog->mState = 0xa5;
+                    return TRUE;
                 case 4:
-                    a0->mState = 0xa6;
-                    return 1;
+                    dog->mState = 0xa6;
+                    return TRUE;
                 case 5:
-                    a0->mState = 0xa7;
-                    return 1;
+                    dog->mState = 0xa7;
+                    return TRUE;
                 case 6:
-                    a0->mState = 0xa8;
-                    return 1;
+                    dog->mState = 0xa8;
+                    return TRUE;
                 case 7:
-                    a0->mState = 0xa9;
-                    return 1;
+                    dog->mState = 0xa9;
+                    return TRUE;
                 case 8:
                 case 9:
-                    a0->mState = 0x5e;
-                    return 1;
+                    dog->mState = 0x5e;
+                    return TRUE;
                 case 0xa:
                 case 0xb:
-                    a0->mState = 0x5f;
-                    return 1;
+                    dog->mState = 0x5f;
+                    return TRUE;
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xb0;
-                    return 1;
+                    dog->mState = 0xb0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xb1;
-                    return 1;
+                    dog->mState = 0xb1;
+                    return TRUE;
             }
             break;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xb6;
-                    return 1;
+                    dog->mState = 0xb6;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x83;
-                    return 1;
+                    dog->mState = 0x83;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x85;
-                    return 1;
+                    dog->mState = 0x85;
+                    return TRUE;
             }
             break;
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xb7;
-                    return 1;
+                    dog->mState = 0xb7;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x84;
-                    return 1;
+                    dog->mState = 0x84;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x86;
-                    return 1;
+                    dog->mState = 0x86;
+                    return TRUE;
             }
             break;
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xbe;
-                    return 1;
+                    dog->mState = 0xbe;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xbf;
-                    return 1;
+                    dog->mState = 0xbf;
+                    return TRUE;
             }
             break;
         case 5:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xc6;
-                    return 1;
+                    dog->mState = 0xc6;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xc8;
-                    return 1;
+                    dog->mState = 0xc8;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x8b;
-                    return 1;
+                    dog->mState = 0x8b;
+                    return TRUE;
             }
             break;
         case 6:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xc7;
-                    return 1;
+                    dog->mState = 0xc7;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xc9;
-                    return 1;
+                    dog->mState = 0xc9;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x8c;
-                    return 1;
+                    dog->mState = 0x8c;
+                    return TRUE;
             }
             break;
         case 7:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xd2;
-                    return 1;
+                    dog->mState = 0xd2;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xd6;
-                    return 1;
+                    dog->mState = 0xd6;
+                    return TRUE;
             }
             break;
         case 8:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xd3;
-                    return 1;
+                    dog->mState = 0xd3;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xd7;
-                    return 1;
+                    dog->mState = 0xd7;
+                    return TRUE;
             }
             break;
         case 9:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xdc;
-                    return 1;
+                    dog->mState = 0xdc;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xde;
-                    return 1;
+                    dog->mState = 0xde;
+                    return TRUE;
             }
             break;
         case 0xa:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xdd;
-                    return 1;
+                    dog->mState = 0xdd;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xdf;
-                    return 1;
+                    dog->mState = 0xdf;
+                    return TRUE;
             }
             break;
         case 0xb:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xe0;
-                    return 1;
+                    dog->mState = 0xe0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xe2;
-                    return 1;
+                    dog->mState = 0xe2;
+                    return TRUE;
             }
             break;
         case 0xc:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xe1;
-                    return 1;
+                    dog->mState = 0xe1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xe3;
-                    return 1;
+                    dog->mState = 0xe3;
+                    return TRUE;
             }
             break;
         case 0xd:
-            a0->mState = 0xe6;
-            return 1;
+            dog->mState = 0xe6;
+            return TRUE;
         case 0xe:
-            a0->mState = 0xe7;
-            return 1;
+            dog->mState = 0xe7;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_020300c0(struct DogObject *a0, s32 a1) {
-    u16 v3;
-    u16 v6;
-    u16 v9;
-    u16 v12;
-    u16 v15;
-    u16 v18;
-    u16 v21;
-    u16 v24;
-    u16 v27;
-    u16 v30;
-    u16 v33;
+s32 PickHighStat2RandomState(struct DogObject *dog, s32 subPose) {
+    u16 roll0;
+    u16 roll1;
+    u16 roll4;
+    u16 roll5;
+    u16 roll6;
+    u16 roll7;
+    u16 roll8;
+    u16 roll9;
+    u16 roll10;
+    u16 roll11;
+    u16 roll12;
 
-    switch (a1) {
+    switch (subPose) {
         case 0:
-            v3 = PickRandomBelow_inline(7);
-            switch (v3) {
+            roll0 = PickRandomBelow_inline(7);
+            switch (roll0) {
                 case 0:
-                    a0->mState = 0xa3;
-                    return 1;
+                    dog->mState = 0xa3;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xa4;
-                    return 1;
+                    dog->mState = 0xa4;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xa5;
-                    return 1;
+                    dog->mState = 0xa5;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xa6;
-                    return 1;
+                    dog->mState = 0xa6;
+                    return TRUE;
                 case 4:
-                    a0->mState = 0xa7;
-                    return 1;
+                    dog->mState = 0xa7;
+                    return TRUE;
                 case 5:
-                    a0->mState = 0xa8;
-                    return 1;
+                    dog->mState = 0xa8;
+                    return TRUE;
                 case 6:
-                    a0->mState = 0xa9;
-                    return 1;
+                    dog->mState = 0xa9;
+                    return TRUE;
             }
             break;
         case 1:
-            v6 = PickRandomBelow_inline(2);
-            switch (v6) {
+            roll1 = PickRandomBelow_inline(2);
+            switch (roll1) {
                 case 0:
-                    a0->mState = 0xb0;
-                    return 1;
+                    dog->mState = 0xb0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xb1;
-                    return 1;
+                    dog->mState = 0xb1;
+                    return TRUE;
             }
             break;
         case 2:
-            a0->mState = 0xb6;
-            return 1;
+            dog->mState = 0xb6;
+            return TRUE;
         case 3:
-            a0->mState = 0xb7;
-            return 1;
+            dog->mState = 0xb7;
+            return TRUE;
         case 4:
-            v9 = PickRandomBelow_inline(4);
-            switch (v9) {
+            roll4 = PickRandomBelow_inline(4);
+            switch (roll4) {
                 case 0:
-                    a0->mState = 0xbe;
-                    return 1;
+                    dog->mState = 0xbe;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xbf;
-                    return 1;
+                    dog->mState = 0xbf;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x64;
-                    return 1;
+                    dog->mState = 0x64;
+                    return TRUE;
             }
             break;
         case 5:
-            v12 = PickRandomBelow_inline(3);
-            switch (v12) {
+            roll5 = PickRandomBelow_inline(3);
+            switch (roll5) {
                 case 0:
-                    a0->mState = 0xc6;
-                    return 1;
+                    dog->mState = 0xc6;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xc8;
-                    return 1;
+                    dog->mState = 0xc8;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x65;
-                    return 1;
+                    dog->mState = 0x65;
+                    return TRUE;
             }
             break;
         case 6:
-            v15 = PickRandomBelow_inline(3);
-            switch (v15) {
+            roll6 = PickRandomBelow_inline(3);
+            switch (roll6) {
                 case 0:
-                    a0->mState = 0xc7;
-                    return 1;
+                    dog->mState = 0xc7;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xc9;
-                    return 1;
+                    dog->mState = 0xc9;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x66;
-                    return 1;
+                    dog->mState = 0x66;
+                    return TRUE;
             }
             break;
         case 7:
-            v18 = PickRandomBelow_inline(0x28);
-            switch (v18) {
+            roll7 = PickRandomBelow_inline(0x28);
+            switch (roll7) {
                 case 0:
-                    a0->mState = 0xd2;
-                    return 1;
+                    dog->mState = 0xd2;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xd4;
-                    return 1;
+                    dog->mState = 0xd4;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xd6;
-                    return 1;
+                    dog->mState = 0xd6;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xd8;
-                    return 1;
+                    dog->mState = 0xd8;
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
             break;
         case 8:
-            v21 = PickRandomBelow_inline(0x28);
-            switch (v21) {
+            roll8 = PickRandomBelow_inline(0x28);
+            switch (roll8) {
                 case 0:
-                    a0->mState = 0xd3;
-                    return 1;
+                    dog->mState = 0xd3;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xd5;
-                    return 1;
+                    dog->mState = 0xd5;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0xd7;
-                    return 1;
+                    dog->mState = 0xd7;
+                    return TRUE;
                 case 3:
-                    a0->mState = 0xd9;
-                    return 1;
+                    dog->mState = 0xd9;
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
             break;
         case 9:
-            v24 = PickRandomBelow_inline(0x14);
-            switch (v24) {
+            roll9 = PickRandomBelow_inline(0x14);
+            switch (roll9) {
                 case 0:
-                    a0->mState = 0xdc;
-                    return 1;
+                    dog->mState = 0xdc;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xde;
-                    return 1;
+                    dog->mState = 0xde;
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
             break;
         case 0xa:
-            v27 = PickRandomBelow_inline(0x14);
-            switch (v27) {
+            roll10 = PickRandomBelow_inline(0x14);
+            switch (roll10) {
                 case 0:
-                    a0->mState = 0xdd;
-                    return 1;
+                    dog->mState = 0xdd;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xdf;
-                    return 1;
+                    dog->mState = 0xdf;
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
             break;
         case 0xb:
-            v30 = PickRandomBelow_inline(0x14);
-            switch (v30) {
+            roll11 = PickRandomBelow_inline(0x14);
+            switch (roll11) {
                 case 0:
-                    a0->mState = 0xe0;
-                    return 1;
+                    dog->mState = 0xe0;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xe2;
-                    return 1;
+                    dog->mState = 0xe2;
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
             break;
         case 0xc:
-            v33 = PickRandomBelow_inline(0x14);
-            switch (v33) {
+            roll12 = PickRandomBelow_inline(0x14);
+            switch (roll12) {
                 case 0:
-                    a0->mState = 0xe1;
-                    return 1;
+                    dog->mState = 0xe1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xe3;
-                    return 1;
+                    dog->mState = 0xe3;
+                    return TRUE;
                 default:
-                    return 0;
+                    return FALSE;
             }
             break;
         case 0xd:
-            a0->mState = 0xe6;
-            return 1;
+            dog->mState = 0xe6;
+            return TRUE;
         case 0xe:
-            a0->mState = 0xe7;
-            return 1;
+            dog->mState = 0xe7;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202fd60(struct DogObject *a0, s32 a1) {
-    switch (a1) {
+s32 PickTimedRandomState(struct DogObject *dog, s32 subPose) {
+    switch (subPose) {
         case 0:
             switch (PickRandomBelow_inline(7)) {
                 case 0:
-                    a0->mState = 0xa1;
-                    return 1;
+                    dog->mState = 0xa1;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xa2;
-                    return 1;
+                    dog->mState = 0xa2;
+                    return TRUE;
                 case 2:
                 case 3:
-                    a0->mState = 0x5e;
-                    return 1;
+                    dog->mState = 0x5e;
+                    return TRUE;
                 case 4:
                 case 5:
-                    a0->mState = 0x5f;
-                    return 1;
+                    dog->mState = 0x5f;
+                    return TRUE;
                 case 6:
-                    a0->mState = 0x60;
-                    return 1;
+                    dog->mState = 0x60;
+                    return TRUE;
                 default:
                     break;
             }
             break;
         case 1:
-            a0->mState = 0xac;
-            return 1;
+            dog->mState = 0xac;
+            return TRUE;
         case 2:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xb2;
-                    return 1;
+                    dog->mState = 0xb2;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x83;
-                    return 1;
+                    dog->mState = 0x83;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x85;
-                    return 1;
+                    dog->mState = 0x85;
+                    return TRUE;
                 default:
                     break;
             }
@@ -9150,41 +9151,41 @@ s32 func_0202fd60(struct DogObject *a0, s32 a1) {
         case 3:
             switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    a0->mState = 0xb3;
-                    return 1;
+                    dog->mState = 0xb3;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x84;
-                    return 1;
+                    dog->mState = 0x84;
+                    return TRUE;
                 case 2:
-                    a0->mState = 0x86;
-                    return 1;
+                    dog->mState = 0x86;
+                    return TRUE;
                 default:
                     break;
             }
             break;
         case 4:
-            a0->mState = 0xba;
-            return 1;
+            dog->mState = 0xba;
+            return TRUE;
         case 5:
-            a0->mState = 0xc0;
-            return 1;
+            dog->mState = 0xc0;
+            return TRUE;
         case 6:
-            a0->mState = 0xc1;
-            return 1;
+            dog->mState = 0xc1;
+            return TRUE;
         case 7:
-            a0->mState = 0xca;
-            return 1;
+            dog->mState = 0xca;
+            return TRUE;
         case 8:
-            a0->mState = 0xcb;
-            return 1;
+            dog->mState = 0xcb;
+            return TRUE;
         case 9:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xdc;
-                    return 1;
+                    dog->mState = 0xdc;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xde;
-                    return 1;
+                    dog->mState = 0xde;
+                    return TRUE;
                 default:
                     break;
             }
@@ -9192,364 +9193,365 @@ s32 func_0202fd60(struct DogObject *a0, s32 a1) {
         case 0xa:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0xdd;
-                    return 1;
+                    dog->mState = 0xdd;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0xdf;
-                    return 1;
+                    dog->mState = 0xdf;
+                    return TRUE;
                 default:
                     break;
             }
             break;
         case 0xb:
-            a0->mState = 0xe0;
-            return 1;
+            dog->mState = 0xe0;
+            return TRUE;
         case 0xc:
-            a0->mState = 0xe1;
-            return 1;
+            dog->mState = 0xe1;
+            return TRUE;
         case 0xd:
-            a0->mState = 0xe6;
-            return 1;
+            dog->mState = 0xe6;
+            return TRUE;
         case 0xe:
-            a0->mState = 0xe7;
-            return 1;
+            dog->mState = 0xe7;
+            return TRUE;
         default:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline BOOL func_0202fa6c_inline(s32 v1) {
-    return v1 > 0xc && v1 < 0x6f;
+static inline BOOL IsStateTableAction(s32 command) {
+    return command > 0xc && command < 0x6f;
 }
 
-s32 func_0202fa6c(void *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v4;
-    u16 v5;
-    s32 v6;
-    struct Unk02023674B *v7;
-    s32 v8;
-    struct DogSaveData *v9;
-    struct DogSaveData *v14;
-    struct DogObject *v15 = a0;
+s32 PickDogSubPoseConditionState(void *dogArg, s32 subPose) {
+    s32 animId;
+    s32 forced;
+    s32 hasCommand;
+    u16 commandIndex;
+    s32 variant;
+    struct Unk02023674B *entry;
+    s32 condition;
+    struct DogSaveData *saveData;
+    struct DogSaveData *otherSave;
+    struct DogObject *dog = dogArg;
 
-    if (v15->mCounters.mUnk_04 != 0) {
-        func_0202fd60(v15, a1);
+    if (dog->mCounters.mUnk_04 != 0) {
+        PickTimedRandomState(dog, subPose);
         return;
     }
-    v1 = v15->mNextAnimIds[0];
-    if (v1 >= 0x14 && v1 <= 0x16) {
-        v15->mState = 0x260;
-        v2 = 1;
+    animId = dog->mNextAnimIds[0];
+    if (animId >= 0x14 && animId <= 0x16) {
+        dog->mState = 0x260;
+        forced = 1;
     } else {
-        v2 = 0;
+        forced = 0;
     }
-    if (v2 != 0) {
+    if (forced != 0) {
         return 1;
     }
-    v4 = 0;
-    if (func_0202fa6c_inline(v15->mAction)) {
-        v4 = 1;
+    hasCommand = 0;
+    if (IsStateTableAction(dog->mAction)) {
+        hasCommand = 1;
     }
-    if (v4) {
-        v5 = v15->mAction - 0xc;
-        v6 = v15->mActionVariant;
-        v7 = (v5 >= 0x4f && v5 < 0x63) ? &data_02138ed4.mUnk_13c[v6] : &data_02138ed4.mUnk_00[v5][v6];
-        if (v7 != 0 && v15->mState == v7->mUnk_08 && v15->mDogIndex == gDogManager->mFocusDogIndex &&
-            v7->mUnk_04 == 0) {
-            v15->mState = a1;
+    if (hasCommand) {
+        commandIndex = dog->mAction - 0xc;
+        variant = dog->mActionVariant;
+        entry = (commandIndex >= 0x4f && commandIndex < 0x63) ? &data_02138ed4.mUnk_13c[variant]
+                                                              : &data_02138ed4.mUnk_00[commandIndex][variant];
+        if (entry != NULL && dog->mState == entry->mUnk_08 && dog->mDogIndex == gDogManager->mFocusDogIndex &&
+            entry->mUnk_04 == 0) {
+            dog->mState = subPose;
             return 1;
         }
     }
-    v8 = v15->mConditionKind;
-    switch (v8) {
+    condition = dog->mConditionKind;
+    switch (condition) {
         default:
-            v9 = v15->mSaveData;
-            if (v9->mStats[7] < 0x3e8) {
-                func_02031854(v15, a1);
+            saveData = dog->mSaveData;
+            if (saveData->mStats[7] < 0x3e8) {
+                PickLowStat7RandomState(dog, subPose);
                 return;
             }
-            if (v9->mStats[3] == 0x2710) {
-                func_020315a8(v15, a1);
+            if (saveData->mStats[3] == 0x2710) {
+                PickMaxStat3RandomState(dog, subPose);
                 return;
             }
-            func_02031f6c(v15, a1);
+            PickNormalRandomState(dog, subPose);
             return;
         case 3:
-            if (v15->mSaveData->mStats[6] > data_02139bbc[v15->mCurrentKind] + 0xf0) {
-                if (PickRandomBelow_inline(0x5dc) > data_02139be4[v15->mCurrentKind]) {
-                    func_0203114c(v15, a1);
+            if (dog->mSaveData->mStats[6] > data_02139bbc[dog->mCurrentKind] + 0xf0) {
+                if (PickRandomBelow_inline(0x5dc) > data_02139be4[dog->mCurrentKind]) {
+                    PickCondition3RandomState(dog, subPose);
                     return;
                 }
-                func_02031f6c(v15, a1);
+                PickNormalRandomState(dog, subPose);
                 return;
             }
-            if (PickRandomBelow_inline(0x3e8) > data_02139be4[v15->mCurrentKind]) {
-                func_0203114c(v15, a1);
+            if (PickRandomBelow_inline(0x3e8) > data_02139be4[dog->mCurrentKind]) {
+                PickCondition3RandomState(dog, subPose);
                 return;
             }
-            func_02031f6c(v15, a1);
+            PickNormalRandomState(dog, subPose);
             return;
         case 4:
-            func_02030d5c(v15, a1);
+            PickCondition4RandomState(dog, subPose);
             return;
         case 5:
-            v14 = v15->mSaveData;
-            if (v14->mStats[2] > data_02139acc[v14->mTraits[1] - 1] + 0x3e8) {
-                func_020300c0(v15, a1);
+            otherSave = dog->mSaveData;
+            if (otherSave->mStats[2] > data_02139acc[otherSave->mTraits[1] - 1] + 0x3e8) {
+                PickHighStat2RandomState(dog, subPose);
                 return;
             }
-            func_020306f0(v15, a1);
+            PickCondition5RandomState(dog, subPose);
             return;
     }
 }
 
-s32 func_0202fa5c(void *a0) {
-    return func_0202fa6c(a0, 0);
+s32 PickDogConditionState(void *dog) {
+    return PickDogSubPoseConditionState(dog, 0);
 }
 
-void func_0202fa18(void *a0) {
+void PickDogConditionStateForMode(void *dog) {
     if (gFieldSetup->mUnk_00 == 9) {
-        func_ov004_0216a128(a0);
+        func_ov004_0216a128(dog);
         return;
     }
-    func_0202fa6c(a0, 0);
+    PickDogSubPoseConditionState(dog, 0);
 }
 
-void *func_0202f9b4(struct DogObject *a0) {
-    s16 v3;
-    void *v4;
-    s32 v1;
-    struct DogManager *v2;
+void *GetOtherDog(struct DogObject *dog) {
+    s16 i;
+    void *other;
+    s32 dogIndex;
+    struct DogManager *manager;
 
-    v1 = a0->mDogIndex;
-    v2 = gDogManager;
-    for (v3 = 0; v3 < 3; v3++) {
-        if (v3 != v1) {
-            v4 = v3 < 0 || v3 >= 3 ? 0 : v2->mDogs[v3];
-            if (v4 != 0) {
-                return v4;
+    dogIndex = dog->mDogIndex;
+    manager = gDogManager;
+    for (i = 0; i < 3; i++) {
+        if (i != dogIndex) {
+            other = i < 0 || i >= 3 ? NULL : manager->mDogs[i];
+            if (other != NULL) {
+                return other;
             }
         }
     }
-    return 0;
+    return NULL;
 }
 
-s32 func_0202f9a0(struct DogObject *a0) {
-    a0->mState = 0x257;
-    return 1;
+s32 SetDogState599(struct DogObject *dog) {
+    dog->mState = 0x257;
+    return TRUE;
 }
 
-s32 func_0202f818(struct DogObject *a0) {
-    s32 v1;
-    s32 v7;
-    s32 v2;
-    s32 v5;
-    s16 v6;
-    s32 v9;
+s32 PickDogTargetState(struct DogObject *dog) {
+    s32 animId;
+    s32 choice;
+    s32 forced;
+    s32 tableRow;
+    s16 roll;
+    s32 condition;
 
-    v1 = a0->mNextAnimIds[0];
-    if (v1 >= 0x14 && v1 <= 0x16) {
-        a0->mState = 0x260;
-        v2 = 1;
+    animId = dog->mNextAnimIds[0];
+    if (animId >= 0x14 && animId <= 0x16) {
+        dog->mState = 0x260;
+        forced = 1;
     } else {
-        v2 = 0;
+        forced = 0;
     }
-    if (v2 != 0) {
-        return 1;
+    if (forced != 0) {
+        return TRUE;
     }
-    v5 = data_02139ffc[gField->mUnk_06];
-    v6 = PickRandomBelow_inline(0x64);
-    for (v7 = 0; v7 < 4; v7 = (s16) (v7 + 1)) {
-        v6 -= data_02135154[v5].mUnk_00[a0->mCurrentKind].mUnk_00[v7];
-        if (v6 < 0) {
+    tableRow = data_02139ffc[gField->mUnk_06];
+    roll = PickRandomBelow_inline(0x64);
+    for (choice = 0; choice < 4; choice = (s16) (choice + 1)) {
+        roll -= data_02135154[tableRow].mUnk_00[dog->mCurrentKind].mUnk_00[choice];
+        if (roll < 0) {
             break;
         }
     }
-    v9 = a0->mConditionKind;
-    switch (v9) {
+    condition = dog->mConditionKind;
+    switch (condition) {
         case 5:
         case 4:
-            v7 = 0;
+            choice = 0;
             break;
         case 1:
-            v7++;
-            if (v7 >= 4) {
-                v7--;
+            choice++;
+            if (choice >= 4) {
+                choice--;
             }
             break;
     }
-    switch (v7) {
+    switch (choice) {
         case 0:
-            a0->mState = 0x46c;
-            return 1;
+            dog->mState = 0x46c;
+            return TRUE;
         case 1:
-            a0->mState = 0x46d;
-            return 1;
+            dog->mState = 0x46d;
+            return TRUE;
         case 2:
         case 3:
-            a0->mState = 0x46e;
-            return 1;
+            dog->mState = 0x46e;
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_0202f6e8(struct DogObject *a0) {
-    s32 v1;
-    u16 v4;
+s32 func_0202f6e8(struct DogObject *dog) {
+    s32 command;
+    u16 roll;
 
-    v1 = a0->mAction;
-    if (v1 == 0x34) {
-        a0->mState = 0x473;
-        a0->mActionPending = 0;
-        a0->mCounters.mUnk_12 = 0;
-        a0->mAction = 0x6f;
-        a0->mActionVariant = 0;
-        a0->mIsTrickCommanded = 0;
-        return 1;
+    command = dog->mAction;
+    if (command == 0x34) {
+        dog->mState = 0x473;
+        dog->mActionPending = 0;
+        dog->mCounters.mUnk_12 = 0;
+        dog->mAction = 0x6f;
+        dog->mActionVariant = 0;
+        dog->mIsTrickCommanded = 0;
+        return TRUE;
     }
-    if (v1 == 0x35) {
-        a0->mState = 0x472;
-        a0->mActionPending = 0;
-        a0->mCounters.mUnk_12 = 0;
-        a0->mAction = 0x6f;
-        a0->mActionVariant = 0;
-        a0->mIsTrickCommanded = 0;
-        return 1;
+    if (command == 0x35) {
+        dog->mState = 0x472;
+        dog->mActionPending = 0;
+        dog->mCounters.mUnk_12 = 0;
+        dog->mAction = 0x6f;
+        dog->mActionVariant = 0;
+        dog->mIsTrickCommanded = 0;
+        return TRUE;
     }
-    v4 = PickRandomBelow_inline(4);
-    switch (v4) {
+    roll = PickRandomBelow_inline(4);
+    switch (roll) {
         case 0:
-            a0->mState = 0x470;
-            return 1;
+            dog->mState = 0x470;
+            return TRUE;
         case 1:
-            a0->mState = 0x471;
-            return 1;
+            dog->mState = 0x471;
+            return TRUE;
         case 2:
-            a0->mState = 0x472;
-            return 1;
+            dog->mState = 0x472;
+            return TRUE;
         case 3:
-            a0->mState = 0x473;
-            return 1;
+            dog->mState = 0x473;
+            return TRUE;
         default:
-            return 0;
+            return FALSE;
     }
 }
 
-s32 func_0202f694(void *a0) {
-    struct DogObject *v1;
+s32 TurnDogToCamera(void *dogArg) {
+    struct DogObject *dog;
 
-    v1 = a0;
-    v1->mMoveTargetPos = v1->mPos;
-    v1->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    return UpdateDogWalkToTarget(a0, 0x300);
+    dog = dogArg;
+    dog->mMoveTargetPos = dog->mPos;
+    dog->mFaceTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    return UpdateDogWalkToTarget(dogArg, 0x300);
 }
 
-void func_0202f5a8(void *a0) {
-    struct DogObject *v1;
-    Vec3 *v2;
-    Vec3 *v3;
-    void *v4;
-    Vec3 b0;
-    Vec3 b12;
+void TurnDogRightOfCamera(void *dogArg) {
+    struct DogObject *dog;
+    Vec3 *viewDirPtr;
+    Vec3 *faceTarget;
+    void *facePoint;
+    Vec3 cameraRight;
+    Vec3 viewDir;
 
-    v1 = a0;
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    if (gDogManager->mFieldControl == 0) {
+    dog = dogArg;
+    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
-        v2 = &gDogManager->mUnk_68;
-        *v2 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-        FlattenDirection(v2);
+        viewDirPtr = &gDogManager->mUnk_68;
+        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        FlattenDirection(viewDirPtr);
     }
-    v3 = &v1->mFaceTargetPos;
-    b12 = gDogManager->mUnk_68;
-    AddScaledVec3(0x5000, &b0, &v1->mPos, v3);
-    v4 = &v1->mFaceTargetPos;
-    AddScaledVec3(-0x5000, &b12, v4, v4);
-    v1->mMoveTargetPos = v1->mPos;
-    UpdateDogWalkToTarget(a0, 0x200);
+    faceTarget = &dog->mFaceTargetPos;
+    viewDir = gDogManager->mUnk_68;
+    AddScaledVec3(0x5000, &cameraRight, &dog->mPos, faceTarget);
+    facePoint = &dog->mFaceTargetPos;
+    AddScaledVec3(-0x5000, &viewDir, facePoint, facePoint);
+    dog->mMoveTargetPos = dog->mPos;
+    UpdateDogWalkToTarget(dogArg, 0x200);
 }
 
-void func_0202f4b8(void *a0) {
-    struct DogObject *v1;
-    Vec3 *v2;
-    void *v3;
-    Vec3 b0;
-    Vec3 b12;
+void TurnDogLeftOfCamera(void *dogArg) {
+    struct DogObject *dog;
+    Vec3 *viewDirPtr;
+    void *facePoint;
+    Vec3 cameraRight;
+    Vec3 viewDir;
 
-    v1 = a0;
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    if (gDogManager->mFieldControl == 0) {
+    dog = dogArg;
+    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
-        v2 = &gDogManager->mUnk_68;
-        *v2 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-        FlattenDirection(v2);
+        viewDirPtr = &gDogManager->mUnk_68;
+        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        FlattenDirection(viewDirPtr);
     }
-    b12 = gDogManager->mUnk_68;
-    AddScaledVec3(-0x5000, &b0, &v1->mPos, &v1->mFaceTargetPos);
-    v3 = &v1->mFaceTargetPos;
-    AddScaledVec3(-0x5000, &b12, v3, v3);
-    v1->mMoveTargetPos = v1->mPos;
-    UpdateDogWalkToTarget(a0, 0x200);
+    viewDir = gDogManager->mUnk_68;
+    AddScaledVec3(-0x5000, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
+    facePoint = &dog->mFaceTargetPos;
+    AddScaledVec3(-0x5000, &viewDir, facePoint, facePoint);
+    dog->mMoveTargetPos = dog->mPos;
+    UpdateDogWalkToTarget(dogArg, 0x200);
 }
 
-void func_0202f3cc(void *a0) {
-    struct DogObject *v1;
-    Vec3 *v2;
-    Vec3 *v3;
-    void *v4;
-    Vec3 b0;
-    Vec3 b12;
+void TurnDogWideRightOfCamera(void *dogArg) {
+    struct DogObject *dog;
+    Vec3 *viewDirPtr;
+    Vec3 *faceTarget;
+    void *facePoint;
+    Vec3 cameraRight;
+    Vec3 viewDir;
 
-    v1 = a0;
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    if (gDogManager->mFieldControl == 0) {
+    dog = dogArg;
+    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
-        v2 = &gDogManager->mUnk_68;
-        *v2 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-        FlattenDirection(v2);
+        viewDirPtr = &gDogManager->mUnk_68;
+        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        FlattenDirection(viewDirPtr);
     }
-    v3 = &v1->mFaceTargetPos;
-    b12 = gDogManager->mUnk_68;
-    AddScaledVec3(0x5000, &b0, &v1->mPos, v3);
-    v4 = &v1->mFaceTargetPos;
-    AddScaledVec3(-0x3000, &b12, v4, v4);
-    v1->mMoveTargetPos = v1->mPos;
-    UpdateDogWalkToTarget(a0, 0x200);
+    faceTarget = &dog->mFaceTargetPos;
+    viewDir = gDogManager->mUnk_68;
+    AddScaledVec3(0x5000, &cameraRight, &dog->mPos, faceTarget);
+    facePoint = &dog->mFaceTargetPos;
+    AddScaledVec3(-0x3000, &viewDir, facePoint, facePoint);
+    dog->mMoveTargetPos = dog->mPos;
+    UpdateDogWalkToTarget(dogArg, 0x200);
 }
 
-void func_0202f2dc(void *a0) {
-    struct DogObject *v1;
-    Vec3 *v2;
-    void *v3;
-    Vec3 b0;
-    Vec3 b12;
+void TurnDogWideLeftOfCamera(void *dogArg) {
+    struct DogObject *dog;
+    Vec3 *viewDirPtr;
+    void *facePoint;
+    Vec3 cameraRight;
+    Vec3 viewDir;
 
-    v1 = a0;
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    if (gDogManager->mFieldControl == 0) {
+    dog = dogArg;
+    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    if (gDogManager->mFieldControl == NULL) {
         gDogManager->mFieldControl = gDogFieldControl;
-        v2 = &gDogManager->mUnk_68;
-        *v2 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-        FlattenDirection(v2);
+        viewDirPtr = &gDogManager->mUnk_68;
+        *viewDirPtr = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        FlattenDirection(viewDirPtr);
     }
-    b12 = gDogManager->mUnk_68;
-    AddScaledVec3(-0x5000, &b0, &v1->mPos, &v1->mFaceTargetPos);
-    v3 = &v1->mFaceTargetPos;
-    AddScaledVec3(-0x3000, &b12, v3, v3);
-    v1->mMoveTargetPos = v1->mPos;
-    UpdateDogWalkToTarget(a0, 0x200);
+    viewDir = gDogManager->mUnk_68;
+    AddScaledVec3(-0x5000, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
+    facePoint = &dog->mFaceTargetPos;
+    AddScaledVec3(-0x3000, &viewDir, facePoint, facePoint);
+    dog->mMoveTargetPos = dog->mPos;
+    UpdateDogWalkToTarget(dogArg, 0x200);
 }
 
 static inline BOOL func_0202818c_inline(struct DogObject *a0) {
@@ -9589,429 +9591,429 @@ static inline BOOL func_0202818c_inline2(struct DogObject *a0) {
     return 1;
 }
 
-s32 func_0202f024(struct DogObject *a0, s32 a1) {
-    if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-        return 0;
+s32 PickDogRubState(struct DogObject *dog, s32 pose) {
+    if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+        return FALSE;
     }
-    switch (a1) {
+    switch (pose) {
         case 0:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    a0->mState = 0x225;
-                    return 1;
+                    dog->mState = 0x225;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x226;
-                    return 1;
+                    dog->mState = 0x226;
+                    return TRUE;
                 case 2:
                 case 3:
-                    a0->mState = 0x224;
-                    if (func_0202818c_inline2(a0)) {
-                        a0->mActionPending = 0;
-                        a0->mCounters.mUnk_12 = 0;
-                        a0->mAction = 0xb;
-                        a0->mActionVariant = 3;
+                    dog->mState = 0x224;
+                    if (func_0202818c_inline2(dog)) {
+                        dog->mActionPending = 0;
+                        dog->mCounters.mUnk_12 = 0;
+                        dog->mAction = 0xb;
+                        dog->mActionVariant = 3;
                     }
-                    return 1;
+                    return TRUE;
             }
             break;
         case 1:
-            a0->mState = 0x22f;
-            return 1;
+            dog->mState = 0x22f;
+            return TRUE;
         case 2:
-            a0->mState = 0x233;
-            return 1;
+            dog->mState = 0x233;
+            return TRUE;
         case 3:
-            a0->mState = 0x236;
-            return 1;
+            dog->mState = 0x236;
+            return TRUE;
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0x23b;
-                    return 1;
+                    dog->mState = 0x23b;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x23c;
-                    return 1;
+                    dog->mState = 0x23c;
+                    return TRUE;
             }
             break;
         case 5:
-            a0->mState = 0x243;
-            return 1;
+            dog->mState = 0x243;
+            return TRUE;
         case 6:
-            a0->mState = 0x244;
-            return 1;
+            dog->mState = 0x244;
+            return TRUE;
         case 7:
-            return 0;
+            return FALSE;
         case 8:
-            return 0;
+            return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202eddc(struct DogObject *a0, s32 a1) {
-    if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-        return 0;
+s32 PickDogCondition45RubState(struct DogObject *dog, s32 pose) {
+    if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+        return FALSE;
     }
-    switch (a1) {
+    switch (pose) {
         case 0:
-            a0->mState = 0x224;
-            if (func_0202818c_inline2(a0)) {
-                a0->mActionPending = 0;
-                a0->mCounters.mUnk_12 = 0;
-                a0->mAction = 0xb;
-                a0->mActionVariant = 4;
+            dog->mState = 0x224;
+            if (func_0202818c_inline2(dog)) {
+                dog->mActionPending = 0;
+                dog->mCounters.mUnk_12 = 0;
+                dog->mAction = 0xb;
+                dog->mActionVariant = 4;
             }
-            return 1;
+            return TRUE;
         case 1:
-            a0->mState = 0x22f;
-            return 1;
+            dog->mState = 0x22f;
+            return TRUE;
         case 2:
-            a0->mState = 0x233;
-            return 1;
+            dog->mState = 0x233;
+            return TRUE;
         case 3:
-            a0->mState = 0x236;
-            return 1;
+            dog->mState = 0x236;
+            return TRUE;
         case 4:
             switch (PickRandomBelow_inline(2)) {
                 case 0:
-                    a0->mState = 0x23b;
-                    return 1;
+                    dog->mState = 0x23b;
+                    return TRUE;
                 case 1:
-                    a0->mState = 0x23c;
-                    return 1;
+                    dog->mState = 0x23c;
+                    return TRUE;
             }
             break;
         case 5:
-            return 0;
+            return FALSE;
         case 6:
-            return 0;
+            return FALSE;
         case 7:
-            a0->mState = 0x247;
-            return 1;
+            dog->mState = 0x247;
+            return TRUE;
         case 8:
-            a0->mState = 0x248;
-            return 1;
+            dog->mState = 0x248;
+            return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202ed48(struct DogObject *a0, s32 a1, u32 a2) {
-    s32 v1;
+s32 SetDogRubState(struct DogObject *dog, s32 pose, u32 rubFrames) {
+    s32 condition;
 
-    v1 = a0->mConditionKind;
-    switch (v1) {
+    condition = dog->mConditionKind;
+    switch (condition) {
         case 0:
-            if (a2 > data_02139a9c[a0->mKind]) {
-                return func_0202f024(a0, a1);
+            if (rubFrames > data_02139a9c[dog->mKind]) {
+                return PickDogRubState(dog, pose);
             }
             break;
         case 4:
         case 5:
-            if (a2 > 0x64) {
-                return func_0202eddc(a0, a1);
+            if (rubFrames > 0x64) {
+                return PickDogCondition45RubState(dog, pose);
             }
             break;
         case 1:
         case 2:
         case 3:
-            return 0;
+            return FALSE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline BOOL func_0202e1e0_inline(struct DogObject *a0) {
-    if (a0->mAction >= 4 && a0->mAction <= 8) {
+static inline BOOL IsSwipePoseActionActive(struct DogObject *dog) {
+    if (dog->mAction >= 4 && dog->mAction <= 8) {
         return TRUE;
     }
-    if (a0->mAction == 0x57) {
+    if (dog->mAction == 0x57) {
         return TRUE;
     }
-    if (a0->mState >= 0xf && a0->mState <= 0x4b) {
+    if (dog->mState >= 0xf && dog->mState <= 0x4b) {
         return TRUE;
     }
-    if (a0->mState >= 0x119 && a0->mState <= 0x13c) {
+    if (dog->mState >= 0x119 && dog->mState <= 0x13c) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL func_0202e1e0_inline2(struct DogObject *a0) {
-    if (func_0202e1e0_inline(a0)) {
+static inline BOOL CanReplaceSwipeAction(struct DogObject *dog) {
+    if (IsSwipePoseActionActive(dog)) {
         return FALSE;
     }
-    if (a0->mState >= 0x478 && a0->mState <= 0x47e) {
+    if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
         return FALSE;
     }
-    if (a0->mState >= 0x4c7 && a0->mState <= 0x4ca) {
+    if (dog->mState >= 0x4c7 && dog->mState <= 0x4ca) {
         return FALSE;
     }
-    if (a0->mAction == 0x53) {
+    if (dog->mAction == 0x53) {
         return FALSE;
     }
-    if (a0->mAction == 0x54) {
+    if (dog->mAction == 0x54) {
         return FALSE;
     }
     return TRUE;
 }
 
-static inline void func_0202e1e0_inline3(struct DogObject *a0, s32 a1) {
-    if (func_0202e1e0_inline2(a0)) {
-        a0->mActionPending = 0;
-        a0->mCounters.mUnk_12 = 0;
-        a0->mAction = 0xb;
-        a0->mActionVariant = a1;
+static inline void SetDogSwipeAction(struct DogObject *dog, s32 variant) {
+    if (CanReplaceSwipeAction(dog)) {
+        dog->mActionPending = 0;
+        dog->mCounters.mUnk_12 = 0;
+        dog->mAction = 0xb;
+        dog->mActionVariant = variant;
     }
 }
 
-BOOL func_0202e1e0(struct DogObject *a0, s32 a1, u32 a2) {
-    switch (a1) {
+BOOL PickDogSwipeState(struct DogObject *dog, s32 pose, u32 angle) {
+    switch (pose) {
         case 0:
-            if (a2 > 0x3000 && a2 <= 0x5000) {
-                if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-                    a0->mState = 0x1e1;
+            if (angle > 0x3000 && angle <= 0x5000) {
+                if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+                    dog->mState = 0x1e1;
                     return TRUE;
                 }
-                if (a0->mConditionKind != 5) {
-                    a0->mState = 0x225;
+                if (dog->mConditionKind != 5) {
+                    dog->mState = 0x225;
                     return TRUE;
                 }
-                a0->mState = 0x224;
-                func_0202e1e0_inline3(a0, 5);
+                dog->mState = 0x224;
+                SetDogSwipeAction(dog, 5);
                 return TRUE;
             }
-            if (a2 > 0x5000 && a2 <= 0xb000) {
-                if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-                    a0->mState = 0x224;
-                    func_0202e1e0_inline3(a0, 3);
+            if (angle > 0x5000 && angle <= 0xb000) {
+                if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+                    dog->mState = 0x224;
+                    SetDogSwipeAction(dog, 3);
                     return TRUE;
                 }
-                if (a0->mConditionKind != 5) {
-                    a0->mState = 0x224;
-                    func_0202e1e0_inline3(a0, 3);
+                if (dog->mConditionKind != 5) {
+                    dog->mState = 0x224;
+                    SetDogSwipeAction(dog, 3);
                     return TRUE;
                 }
-                a0->mState = 0x224;
-                func_0202e1e0_inline3(a0, 4);
+                dog->mState = 0x224;
+                SetDogSwipeAction(dog, 4);
                 return TRUE;
             }
-            if (a2 > 0xb000 && a2 <= 0xd000) {
-                if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-                    a0->mState = 0x1e2;
+            if (angle > 0xb000 && angle <= 0xd000) {
+                if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+                    dog->mState = 0x1e2;
                     return TRUE;
                 }
-                if (a0->mConditionKind != 5) {
-                    a0->mState = 0x226;
+                if (dog->mConditionKind != 5) {
+                    dog->mState = 0x226;
                     return TRUE;
                 }
-                a0->mState = 0x224;
-                func_0202e1e0_inline3(a0, 6);
+                dog->mState = 0x224;
+                SetDogSwipeAction(dog, 6);
                 return TRUE;
             }
-            if ((gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) || a0->mSaveData->mPoints < 0x1f4) {
-                a0->mState = 0x1df;
+            if ((gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) || dog->mSaveData->mPoints < 0x1f4) {
+                dog->mState = 0x1df;
                 return TRUE;
             }
-            if (a0->mConditionKind != 5) {
+            if (dog->mConditionKind != 5) {
                 if (PickRandomBelow_inline(5) == 0) {
-                    a0->mState = 0x224;
-                    func_0202e1e0_inline3(a0, 1);
+                    dog->mState = 0x224;
+                    SetDogSwipeAction(dog, 1);
                     return TRUE;
                 }
-                a0->mState = 0x1df;
+                dog->mState = 0x1df;
                 return TRUE;
             }
             return FALSE;
         case 1:
-            if (a2 > 0x3000 && a2 <= 0x7000) {
-                a0->mState = 0x230;
+            if (angle > 0x3000 && angle <= 0x7000) {
+                dog->mState = 0x230;
                 return TRUE;
             }
-            if (a2 > 0x7000 && a2 <= 0x9000) {
-                a0->mState = 0x22f;
+            if (angle > 0x7000 && angle <= 0x9000) {
+                dog->mState = 0x22f;
                 return TRUE;
             }
-            if (a2 > 0x9000 && a2 <= 0xd000) {
-                a0->mState = 0x231;
+            if (angle > 0x9000 && angle <= 0xd000) {
+                dog->mState = 0x231;
                 return TRUE;
             }
-            a0->mState = 0x1e4;
+            dog->mState = 0x1e4;
             return TRUE;
         case 2:
-            a0->mState = 0x233;
+            dog->mState = 0x233;
             return TRUE;
         case 3:
-            if (a2 > 0x3000 && a2 <= 0x7000) {
-                if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-                    a0->mState = 0x1f0;
+            if (angle > 0x3000 && angle <= 0x7000) {
+                if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+                    dog->mState = 0x1f0;
                     return TRUE;
                 }
-                a0->mState = 0x237;
+                dog->mState = 0x237;
                 return TRUE;
             }
-            if (a2 > 0x7000 && a2 <= 0x9000) {
-                if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-                    a0->mState = 0x1ef;
+            if (angle > 0x7000 && angle <= 0x9000) {
+                if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+                    dog->mState = 0x1ef;
                     return TRUE;
                 }
-                a0->mState = 0x236;
+                dog->mState = 0x236;
                 return TRUE;
             }
-            if (a2 > 0x9000 && a2 <= 0xd000) {
-                if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-                    a0->mState = 0x1f1;
+            if (angle > 0x9000 && angle <= 0xd000) {
+                if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+                    dog->mState = 0x1f1;
                     return TRUE;
                 }
-                a0->mState = 0x238;
+                dog->mState = 0x238;
                 return TRUE;
             }
-            if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 4) {
-                a0->mState = 0x1ee;
+            if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+                dog->mState = 0x1ee;
                 return TRUE;
             }
-            if (a0->mConditionKind != 5) {
-                a0->mState = 0x235;
+            if (dog->mConditionKind != 5) {
+                dog->mState = 0x235;
                 return TRUE;
             }
             return FALSE;
         case 4:
-            if (a2 > 0x3000 && a2 <= 0x7000) {
-                a0->mState = 0x23b;
+            if (angle > 0x3000 && angle <= 0x7000) {
+                dog->mState = 0x23b;
                 return TRUE;
             }
-            if (a2 > 0x7000 && a2 <= 0x9000) {
+            if (angle > 0x7000 && angle <= 0x9000) {
                 return FALSE;
             }
-            if (a2 > 0x9000 && a2 <= 0xd000) {
-                a0->mState = 0x23c;
+            if (angle > 0x9000 && angle <= 0xd000) {
+                dog->mState = 0x23c;
                 return TRUE;
             }
-            if (a0->mConditionKind != 5) {
-                a0->mState = 0x23a;
+            if (dog->mConditionKind != 5) {
+                dog->mState = 0x23a;
                 return TRUE;
             }
             return FALSE;
         case 5:
-            if (a2 > 0x3000 && a2 <= 0x9000) {
+            if (angle > 0x3000 && angle <= 0x9000) {
                 return FALSE;
             }
-            if (a2 > 0x9000 && a2 <= 0xe000) {
-                if (a0->mConditionKind != 5) {
-                    a0->mState = 0x241;
+            if (angle > 0x9000 && angle <= 0xe000) {
+                if (dog->mConditionKind != 5) {
+                    dog->mState = 0x241;
                     return TRUE;
                 }
                 return FALSE;
             }
-            if (a0->mConditionKind != 5) {
-                a0->mState = 0x243;
+            if (dog->mConditionKind != 5) {
+                dog->mState = 0x243;
                 return TRUE;
             }
             return FALSE;
         case 6:
-            if (a2 > 0x2000 && a2 <= 0x7000) {
-                if (a0->mConditionKind != 5) {
-                    a0->mState = 0x242;
+            if (angle > 0x2000 && angle <= 0x7000) {
+                if (dog->mConditionKind != 5) {
+                    dog->mState = 0x242;
                     return TRUE;
                 }
                 return FALSE;
             }
-            if (a2 > 0x7000 && a2 <= 0xd000) {
+            if (angle > 0x7000 && angle <= 0xd000) {
                 return FALSE;
             }
-            if (a0->mConditionKind != 5) {
-                a0->mState = 0x244;
+            if (dog->mConditionKind != 5) {
+                dog->mState = 0x244;
                 return TRUE;
             }
             return FALSE;
         case 7:
-            if (a2 > 0x2000 && a2 <= 0x8000) {
+            if (angle > 0x2000 && angle <= 0x8000) {
                 return FALSE;
             }
-            if (a2 > 0x8000 && a2 <= 0xd000) {
-                a0->mState = 0x247;
+            if (angle > 0x8000 && angle <= 0xd000) {
+                dog->mState = 0x247;
                 return TRUE;
             }
-            a0->mState = 0x251;
+            dog->mState = 0x251;
             return TRUE;
         case 8:
-            if (a2 > 0x3000 && a2 <= 0x8000) {
-                a0->mState = 0x248;
+            if (angle > 0x3000 && angle <= 0x8000) {
+                dog->mState = 0x248;
                 return TRUE;
             }
-            if (a2 > 0x8000 && a2 <= 0xe000) {
+            if (angle > 0x8000 && angle <= 0xe000) {
                 return FALSE;
             }
-            a0->mState = 0x252;
+            dog->mState = 0x252;
             return TRUE;
     }
     return FALSE;
 }
 
-s32 func_0202dff8(s32 a0, u32 a1) {
-    switch (a0) {
+s32 GetSwipeSector(s32 pose, u32 angle) {
+    switch (pose) {
         case 0:
-            if (a1 > 0x3000 && a1 <= 0x5000) {
+            if (angle > 0x3000 && angle <= 0x5000) {
                 return 3;
             }
-            if (a1 > 0x5000 && a1 <= 0xb000) {
+            if (angle > 0x5000 && angle <= 0xb000) {
                 return 2;
             }
-            if (a1 > 0xb000 && a1 <= 0xd000) {
+            if (angle > 0xb000 && angle <= 0xd000) {
                 return 4;
             }
             return 1;
         case 1:
-            if (a1 > 0x3000 && a1 <= 0x5000) {
+            if (angle > 0x3000 && angle <= 0x5000) {
                 return 3;
             }
-            if (a1 > 0x5000 && a1 <= 0xb000) {
+            if (angle > 0x5000 && angle <= 0xb000) {
                 return 2;
             }
-            if (a1 > 0xb000 && a1 <= 0xd000) {
+            if (angle > 0xb000 && angle <= 0xd000) {
                 return 4;
             }
             return 1;
         case 2:
             return 0;
         case 3:
-            if (a1 > 0x4000 && a1 <= 0x7000) {
+            if (angle > 0x4000 && angle <= 0x7000) {
                 return 3;
             }
-            if (a1 > 0x7000 && a1 <= 0x9000) {
+            if (angle > 0x7000 && angle <= 0x9000) {
                 return 2;
             }
-            if (a1 > 0x9000 && a1 <= 0xc000) {
+            if (angle > 0x9000 && angle <= 0xc000) {
                 return 4;
             }
             return 1;
         case 4:
-            if (a1 > 0x3000 && a1 <= 0x7000) {
+            if (angle > 0x3000 && angle <= 0x7000) {
                 return 3;
             }
-            if (a1 > 0x7000 && a1 <= 0x9000) {
+            if (angle > 0x7000 && angle <= 0x9000) {
                 return 0;
             }
-            if (a1 > 0x9000 && a1 <= 0xd000) {
+            if (angle > 0x9000 && angle <= 0xd000) {
                 return 4;
             }
             return 1;
         case 5:
-            if (a1 != 0 && a1 <= 0x3000) {
+            if (angle != 0 && angle <= 0x3000) {
                 return 3;
             }
-            if (a1 > 0x3000 && a1 <= 0x9000) {
+            if (angle > 0x3000 && angle <= 0x9000) {
                 return 0;
             }
-            if (a1 > 0x9000 && a1 <= 0xe000) {
+            if (angle > 0x9000 && angle <= 0xe000) {
                 return 4;
             }
             return 1;
         case 6:
-            if (a1 != 0 && a1 <= 0x2000) {
+            if (angle != 0 && angle <= 0x2000) {
                 return 1;
             }
-            if (a1 > 0x2000 && a1 <= 0x7000) {
+            if (angle > 0x2000 && angle <= 0x7000) {
                 return 3;
             }
-            if (a1 > 0x7000 && a1 <= 0xd000) {
+            if (angle > 0x7000 && angle <= 0xd000) {
                 return 0;
             }
             return 4;
@@ -10024,65 +10026,65 @@ s32 func_0202dff8(s32 a0, u32 a1) {
     }
 }
 
-s32 func_0202dfe4(struct DogObject *a0) {
-    return a0->mCurrentKind >= 5;
+s32 func_0202dfe4(struct DogObject *dog) {
+    return dog->mCurrentKind >= 5;
 }
 
-s32 func_0202dfb0(struct DogObject *a0) {
-    if (gFieldSetup->mUnk_00 == 0x11 && a0->mSaveData->mUnk_72 == 2) {
-        return 1;
+s32 func_0202dfb0(struct DogObject *dog) {
+    if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 2) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202df7c(void *a0) {
-    struct DogObject *v1 = a0;
+s32 func_0202df7c(void *dogArg) {
+    struct DogObject *dog = dogArg;
 
-    if (gFieldSetup->mUnk_00 == 0x11 && v1->mSaveData->mUnk_72 == 4) {
-        return 1;
+    if (gFieldSetup->mUnk_00 == 0x11 && dog->mSaveData->mUnk_72 == 4) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_0202dbc4_inline2(u32 a0) {
-    if (PickRandomBelow_inline(0x64) < a0) {
-        return 1;
+static inline s32 RollPercent(u32 percent) {
+    if (PickRandomBelow_inline(0x64) < percent) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_0202dbc4_inline3(struct DogObject *a0) {
-    switch (a0->mConditionKind) {
+static inline s32 RollFollowSwipeByCondition(struct DogObject *dog) {
+    switch (dog->mConditionKind) {
         case 0:
         case 1:
         case 3:
-            switch (a0->mKind) {
+            switch (dog->mKind) {
                 case 2:
-                    return 1;
+                    return TRUE;
                 case 4:
-                    return func_0202dbc4_inline2(0x5a);
+                    return RollPercent(0x5a);
                 case 3:
-                    return func_0202dbc4_inline2(0x50);
+                    return RollPercent(0x50);
                 case 0:
-                    return func_0202dbc4_inline2(0x46);
+                    return RollPercent(0x46);
                 case 1:
-                    return func_0202dbc4_inline2(0x3c);
+                    return RollPercent(0x3c);
                 default:
                     break;
             }
             break;
         case 4:
         case 5:
-            return 1;
+            return TRUE;
         case 2:
-            return 0;
+            return FALSE;
         default:
             break;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_0202dbc4_inline4(struct DogObject *a0) {
+static inline s32 IsMode11Settle4Dog_inline(struct DogObject *a0) {
     s32 v1;
 
     v1 = 0;
@@ -10092,67 +10094,67 @@ static inline s32 func_0202dbc4_inline4(struct DogObject *a0) {
     return v1;
 }
 
-s32 func_0202dbc4(struct DogObject *a0) {
-    s32 v1;
+s32 ShouldDogFollowSwipe(struct DogObject *dog) {
+    s32 passed;
 
-    if (func_0202dbc4_inline4(a0)) {
-        return 1;
+    if (IsMode11Settle4Dog_inline(dog)) {
+        return TRUE;
     }
     if (gFieldSetup->mUnk_00 == 0xa) {
-        v1 = func_0202dbc4_inline3(a0) != 0;
-        if (v1 == 0) {
-            return v1;
+        passed = RollFollowSwipeByCondition(dog) != 0;
+        if (passed == 0) {
+            return passed;
         }
-        return func_0202dbc4_inline2(0x46);
+        return RollPercent(0x46);
     }
-    return func_0202dbc4_inline3(a0);
+    return RollFollowSwipeByCondition(dog);
 }
 
-static inline s32 func_0202db08_inline(u16 *a0) {
-    s32 v1 = data_02159e94->mUnk_94;
-    s32 v2 = data_02159e94->mUnk_98;
+static inline s32 GetSwipeAngle(u16 *outAngle) {
+    s32 moveX = data_02159e94->mUnk_94;
+    s32 moveY = data_02159e94->mUnk_98;
 
-    if (v1 * v1 + v2 * v2 <= 25) {
-        return 0;
+    if (moveX * moveX + moveY * moveY <= 25) {
+        return FALSE;
     }
-    *a0 = FX_Atan2Idx(v1, v2);
-    return 1;
+    *outAngle = FX_Atan2Idx(moveX, moveY);
+    return TRUE;
 }
 
-s32 func_0202db08(void *a0, s32 a1) {
-    struct DogObject *v3 = a0;
-    u16 v1;
-    s32 v2;
+s32 SetDogSwipeState(void *dogArg, s32 pose) {
+    struct DogObject *dog = dogArg;
+    u16 angle;
+    s32 sector;
 
-    if (func_0202db08_inline(&v1)) {
-        if (func_0202dbc4(v3)) {
-            return func_0202e1e0(v3, a1, v1);
+    if (GetSwipeAngle(&angle)) {
+        if (ShouldDogFollowSwipe(dog)) {
+            return PickDogSwipeState(dog, pose, angle);
         }
-        v2 = func_0202dff8(a1, v1);
-        if (v2 == 0) {
-            return 0;
+        sector = GetSwipeSector(pose, angle);
+        if (sector == 0) {
+            return FALSE;
         }
-        v3->mState = v2 + 0x1de + (s16) a1 * 5;
-        return 1;
+        dog->mState = sector + 0x1de + (s16) pose * 5;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202daec(struct DogObject *a0) {
-    return data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07;
+s32 GetDogAnimSubPose(struct DogObject *dog) {
+    return data_0213b3e0[dog->mNextAnimIds[0]].mUnk_07;
 }
 
-s32 func_0202dabc(struct DogObject *a0) {
-    return (s16) data_02139dd0[data_0213b3e0[a0->mNextAnimIds[0]].mUnk_07];
+s32 GetDogAnimPose(struct DogObject *dog) {
+    return (s16) data_02139dd0[data_0213b3e0[dog->mNextAnimIds[0]].mUnk_07];
 }
 
-static inline s32 func_0202c9f0_inline2(s32 a0) {
-    s32 v1 = 1;
+static inline s32 IsSubPoseCameraDog(s32 dogIndex) {
+    s32 result = 1;
 
-    if (a0 != func_020a5d54() && a0 != gDogManager->mFocusDogIndex) {
-        v1 = 0;
+    if (dogIndex != func_020a5d54() && dogIndex != gDogManager->mFocusDogIndex) {
+        result = 0;
     }
-    return v1;
+    return result;
 }
 
 static inline void func_02028af4_inline(struct DogObject *a0) {
@@ -10163,472 +10165,473 @@ static inline void func_02028af4_inline(struct DogObject *a0) {
     a0->mIsTrickCommanded = 0;
 }
 
-static inline s32 func_0202cde8_inline2(const struct DogObject *a0) {
-    if (a0->mAction >= 4 && a0->mAction <= 8) {
-        return 1;
+static inline s32 IsPoseActionActive(const struct DogObject *dog) {
+    if (dog->mAction >= 4 && dog->mAction <= 8) {
+        return TRUE;
     }
-    if (a0->mAction == 0x57) {
-        return 1;
+    if (dog->mAction == 0x57) {
+        return TRUE;
     }
-    if (a0->mState >= 0xf && a0->mState <= 0x4b) {
-        return 1;
+    if (dog->mState >= 0xf && dog->mState <= 0x4b) {
+        return TRUE;
     }
-    if (a0->mState >= 0x119 && a0->mState <= 0x13c) {
-        return 1;
+    if (dog->mState >= 0x119 && dog->mState <= 0x13c) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s32 func_0202cde8_inline3(const struct DogObject *a0) {
-    if (func_0202cde8_inline2(a0)) {
-        return 0;
+static inline s32 CanReplaceAction(const struct DogObject *dog) {
+    if (IsPoseActionActive(dog)) {
+        return FALSE;
     }
-    if (a0->mState >= 0x478 && a0->mState <= 0x47e) {
-        return 0;
+    if (dog->mState >= 0x478 && dog->mState <= 0x47e) {
+        return FALSE;
     }
-    if (a0->mState >= 0x4c7 && a0->mState <= 0x4ca) {
-        return 0;
+    if (dog->mState >= 0x4c7 && dog->mState <= 0x4ca) {
+        return FALSE;
     }
-    if (a0->mAction == 0x53) {
-        return 0;
+    if (dog->mAction == 0x53) {
+        return FALSE;
     }
-    if (a0->mAction == 0x54) {
-        return 0;
+    if (dog->mAction == 0x54) {
+        return FALSE;
     }
-    return 1;
+    return TRUE;
 }
 
-static inline void func_0202cde8_inline4(struct DogObject *a0, s32 a1) {
-    a0->mActionPending = 0;
-    a0->mCounters.mUnk_12 = 0;
-    a0->mAction = 0x4b;
-    a0->mActionVariant = a1;
+static inline void SetDogAction75(struct DogObject *dog, s32 variant) {
+    dog->mActionPending = 0;
+    dog->mCounters.mUnk_12 = 0;
+    dog->mAction = 0x4b;
+    dog->mActionVariant = variant;
 }
 
-static inline void func_0202c9f0_inline3(struct DogObject *a0, s32 a1) {
-    s8 v1 = a0->mDogIndex;
-    struct Unk020b89fc *v2;
+static inline void RequestSubPoseCamera(struct DogObject *dog, s32 pose) {
+    s8 dogIndex = dog->mDogIndex;
+    struct Unk020b89fc *view;
 
-    if (!func_0202c9f0_inline2(v1)) {
+    if (!IsSubPoseCameraDog(dogIndex)) {
         return;
     }
-    switch (a1) {
+    switch (pose) {
         case 0:
         case 3:
         default:
-            func_020a5a1c(5, v1);
+            func_020a5a1c(5, dogIndex);
             break;
         case 1:
-            if (a0->mCandidateTrickIdU == 0x1c) {
-                func_020a5a1c(0xb, v1);
+            if (dog->mCandidateTrickIdU == 0x1c) {
+                func_020a5a1c(0xb, dogIndex);
             } else {
-                func_020a5a1c(7, v1);
+                func_020a5a1c(7, dogIndex);
             }
             break;
         case 2:
-            func_020a5a1c(9, v1);
+            func_020a5a1c(9, dogIndex);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xd, v1);
+            func_020a5a1c(0xd, dogIndex);
             break;
     }
-    if (a0->mDogIndex == gDogManager->mFocusDogIndex) {
-        v2 = &func_020a5fcc()->mUnk_88;
-        v2->mUnk_6c = 1;
+    if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
+        view = &func_020a5fcc()->mUnk_88;
+        view->mUnk_6c = 1;
     } else {
-        v2 = &func_020a5fcc()->mUnk_88;
-        v2->mUnk_6c = 0;
+        view = &func_020a5fcc()->mUnk_88;
+        view->mUnk_6c = 0;
     }
 }
 
-s32 func_0202d930(void *a0, s32 a1, s32 a2, u32 a3, u8 a4, s32 a5) {
-    struct Unk02023674B *v1;
-    s16 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    struct DogObject *v7;
+s32 SetDogActionTransition(void *dogArg, s32 isNinePose, s32 curPose, u32 commandIndex, u8 variant, s32 apply) {
+    struct Unk02023674B *entry;
+    s16 group;
+    s32 found;
+    s32 subPoseState;
+    s32 poseState;
+    s32 fallback;
+    struct DogObject *dog;
 
-    v7 = a0;
-    if (v7->mHasTrickCandidate != 0 && v7->mCandidateTrickIdU == a3 && v7->mCandidateVariant == a4) {
-        return 0;
+    dog = dogArg;
+    if (dog->mHasTrickCandidate != 0 && dog->mCandidateTrickIdU == commandIndex && dog->mCandidateVariant == variant) {
+        return FALSE;
     }
-    if (a5 != 0) {
-        v1 = (a3 >= 0x4f && a3 < 0x63) ? &data_02138ed4.mUnk_13c[a4] : &data_02138ed4.mUnk_00[a3][a4];
-        if (v1 != 0) {
-            v2 = v1->mUnk_05;
-            if (v1->mUnk_04 == a1) {
-                if (a1 == 0) {
-                    v4 = data_0213a60c[v2][a2];
-                    if (v4 != -1) {
-                        v7->mState = v4;
-                        v3 = 1;
+    if (apply != 0) {
+        entry = (commandIndex >= 0x4f && commandIndex < 0x63) ? &data_02138ed4.mUnk_13c[variant]
+                                                              : &data_02138ed4.mUnk_00[commandIndex][variant];
+        if (entry != NULL) {
+            group = entry->mUnk_05;
+            if (entry->mUnk_04 == isNinePose) {
+                if (isNinePose == 0) {
+                    subPoseState = data_0213a60c[group][curPose];
+                    if (subPoseState != -1) {
+                        dog->mState = subPoseState;
+                        found = 1;
                     } else {
-                        v3 = 0;
+                        found = 0;
                     }
                 } else {
-                    v5 = data_0213a100[v2][a2];
-                    if (v5 != -1) {
-                        v7->mState = v5;
-                        v3 = 1;
+                    poseState = data_0213a100[group][curPose];
+                    if (poseState != -1) {
+                        dog->mState = poseState;
+                        found = 1;
                     } else {
-                        v3 = 0;
+                        found = 0;
                     }
                 }
-            } else if (a1 == 0) {
-                v3 = 1;
-                v7->mState = data_0213a25c[v2][a2];
+            } else if (isNinePose == 0) {
+                found = 1;
+                dog->mState = data_0213a25c[group][curPose];
             } else {
-                v3 = 1;
-                v7->mState = data_0213a36c[v2][a2];
+                found = 1;
+                dog->mState = data_0213a36c[group][curPose];
             }
-            if (v3 == 0 && (v6 = v1->mUnk_06) != -1) {
-                v7->mState = v6;
+            if (found == 0 && (fallback = entry->mUnk_06) != -1) {
+                dog->mState = fallback;
             }
         }
-        return 1;
+        return TRUE;
     }
-    return 1;
+    return TRUE;
 }
 
-void func_0202d804(struct DogObject *a0, s32 a1) {
-    s8 v2 = a0->mDogIndex;
-    struct Unk020b89fc *v3;
+void RequestDogPoseCamera(struct DogObject *dog, s32 pose) {
+    s8 dogIndex = dog->mDogIndex;
+    struct Unk020b89fc *view;
 
-    if (!func_0202c9f0_inline2(a0->mDogIndex)) {
+    if (!IsSubPoseCameraDog(dog->mDogIndex)) {
         return;
     }
-    switch (a1) {
+    switch (pose) {
         case 0:
         case 3:
         default:
-            if (v2 == gDogManager->mFocusDogIndex) {
-                func_020a5a1c(3, v2);
+            if (dogIndex == gDogManager->mFocusDogIndex) {
+                func_020a5a1c(3, dogIndex);
             } else {
-                func_020a5a1c(2, v2);
+                func_020a5a1c(2, dogIndex);
             }
             break;
         case 1:
-            func_020a5a1c(6, v2);
+            func_020a5a1c(6, dogIndex);
             break;
         case 2:
-            func_020a5a1c(8, v2);
+            func_020a5a1c(8, dogIndex);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xc, v2);
+            func_020a5a1c(0xc, dogIndex);
             break;
     }
-    if (a0->mDogIndex == gDogManager->mFocusDogIndex) {
-        v3 = &func_020a5fcc()->mUnk_88;
-        v3->mUnk_6c = 1;
+    if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
+        view = &func_020a5fcc()->mUnk_88;
+        view->mUnk_6c = 1;
     } else {
-        v3 = &func_020a5fcc()->mUnk_88;
-        v3->mUnk_6c = 0;
+        view = &func_020a5fcc()->mUnk_88;
+        view->mUnk_6c = 0;
     }
 }
 
-void func_0202d6e0(struct DogObject *a0, s32 a1) {
-    s8 v1 = a0->mDogIndex;
-    struct Unk020b89fc *v3;
+void RequestDogActionCamera(struct DogObject *dog, s32 pose) {
+    s8 dogIndex = dog->mDogIndex;
+    struct Unk020b89fc *view;
 
-    if (!func_0202c9f0_inline2(v1)) {
+    if (!IsSubPoseCameraDog(dogIndex)) {
         return;
     }
-    switch (a1) {
+    switch (pose) {
         case 0:
         case 3:
         default:
-            func_020a5a1c(5, v1);
+            func_020a5a1c(5, dogIndex);
             break;
         case 1:
-            if (a0->mCandidateTrickIdU == 0x1c) {
-                func_020a5a1c(0xb, v1);
+            if (dog->mCandidateTrickIdU == 0x1c) {
+                func_020a5a1c(0xb, dogIndex);
             } else {
-                func_020a5a1c(7, v1);
+                func_020a5a1c(7, dogIndex);
             }
             break;
         case 2:
-            func_020a5a1c(9, v1);
+            func_020a5a1c(9, dogIndex);
             break;
         case 4:
         case 5:
         case 6:
         case 7:
         case 8:
-            func_020a5a1c(0xd, v1);
+            func_020a5a1c(0xd, dogIndex);
             break;
     }
-    if (a0->mDogIndex == gDogManager->mFocusDogIndex) {
-        v3 = &func_020a5fcc()->mUnk_88;
-        v3->mUnk_6c = 1;
+    if (dog->mDogIndex == gDogManager->mFocusDogIndex) {
+        view = &func_020a5fcc()->mUnk_88;
+        view->mUnk_6c = 1;
     } else {
-        v3 = &func_020a5fcc()->mUnk_88;
-        v3->mUnk_6c = 0;
+        view = &func_020a5fcc()->mUnk_88;
+        view->mUnk_6c = 0;
     }
 }
 
-s32 func_0202d6c0(struct DogObject *a0) {
-    s32 v1;
+s32 func_0202d6c0(struct DogObject *dog) {
+    s32 command;
 
-    v1 = a0->mAction;
-    if (v1 >= 0x5b && v1 < 0x6f) {
-        return 1;
+    command = dog->mAction;
+    if (command >= 0x5b && command < 0x6f) {
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-void func_0202d3cc(struct DogObject *a0) {
-    switch (a0->mActionVariant) {
+void AdvanceDogAction13(struct DogObject *dog) {
+    switch (dog->mActionVariant) {
         default:
             return;
         case 2:
-            if (func_0202cde8_inline3(a0)) {
-                a0->mActionPending = 0;
-                a0->mCounters.mUnk_12 = 0;
-                a0->mAction = 0xd;
-                a0->mActionVariant = 3;
+            if (CanReplaceAction(dog)) {
+                dog->mActionPending = 0;
+                dog->mCounters.mUnk_12 = 0;
+                dog->mAction = 0xd;
+                dog->mActionVariant = 3;
             }
             return;
         case 1:
-            if (func_0202cde8_inline3(a0)) {
-                a0->mActionPending = 0;
-                a0->mCounters.mUnk_12 = 0;
-                a0->mAction = 0xd;
-                a0->mActionVariant = 2;
+            if (CanReplaceAction(dog)) {
+                dog->mActionPending = 0;
+                dog->mCounters.mUnk_12 = 0;
+                dog->mAction = 0xd;
+                dog->mActionVariant = 2;
             }
             return;
         case 0:
-            if (func_0202cde8_inline3(a0)) {
-                a0->mActionPending = 0;
-                a0->mCounters.mUnk_12 = 0;
-                a0->mAction = 0xd;
-                a0->mActionVariant = 1;
+            if (CanReplaceAction(dog)) {
+                dog->mActionPending = 0;
+                dog->mCounters.mUnk_12 = 0;
+                dog->mAction = 0xd;
+                dog->mActionVariant = 1;
             }
             return;
     }
 }
 
-s32 func_0202cde8(struct DogObject *a0, s32 a1, struct ItemObject *a2, s32 a3) {
-    struct DogObject *v1 = a0;
-    s32 v2;
+s32 SetDogActionState(struct DogObject *dogArg, s32 subPose, struct ItemObject *item, s32 apply) {
+    struct DogObject *dog = dogArg;
+    s32 hasEntry;
 
-    if (v1->mCounters.mUnk_12 != 0) {
-        return 0;
+    if (dog->mCounters.mUnk_12 != 0) {
+        return FALSE;
     }
-    switch (((struct DogObject *) a0)->mAction) {
+    switch (((struct DogObject *) dogArg)->mAction) {
         case 111:
-            return 0;
+            return FALSE;
         case 1:
-            if (a3) {
-                func_0202d3cc(a0);
+            if (apply) {
+                AdvanceDogAction13(dogArg);
             }
-            return 1;
+            return TRUE;
         case 2:
-            if (a3) {
-                if (func_0202cde8_inline3(v1)) {
-                    func_0202cde8_inline4(v1, 1);
+            if (apply) {
+                if (CanReplaceAction(dog)) {
+                    SetDogAction75(dog, 1);
                 }
             }
-            return 1;
+            return TRUE;
         case 3:
-            if (a3) {
-                if (a2 != 0) {
-                    if (func_0202cde8_inline3(v1)) {
-                        func_0202cde8_inline4(v1, 2);
+            if (apply) {
+                if (item != NULL) {
+                    if (CanReplaceAction(dog)) {
+                        SetDogAction75(dog, 2);
                     }
                 } else {
-                    func_02028af4_inline(v1);
+                    func_02028af4_inline(dog);
                 }
             }
-            return 1;
+            return TRUE;
         case 4:
-            if (a3) {
-                func_0202c9f0_inline3(v1, data_02139dd0[a1]);
-                v1->mState = 0x224;
+            if (apply) {
+                RequestSubPoseCamera(dog, data_02139dd0[subPose]);
+                dog->mState = 0x224;
             }
-            return 1;
+            return TRUE;
         case 5:
-            if (a3) {
-                v1->mState = a1 + 0x1f;
-                func_02028af4_inline(v1);
+            if (apply) {
+                dog->mState = subPose + 0x1f;
+                func_02028af4_inline(dog);
             }
-            return 1;
+            return TRUE;
         case 6:
-            if (a3) {
-                v1->mState = a1 + 0x2e;
-                func_02028af4_inline(v1);
+            if (apply) {
+                dog->mState = subPose + 0x2e;
+                func_02028af4_inline(dog);
             }
-            return 1;
+            return TRUE;
         case 7:
-            if (a3) {
-                v1->mState = a1 + 0x3d;
-                func_02028af4_inline(v1);
+            if (apply) {
+                dog->mState = subPose + 0x3d;
+                func_02028af4_inline(dog);
             }
-            return 1;
+            return TRUE;
         case 8:
-            if (a3) {
-                v1->mState = a1 + 0x10;
-                func_02028af4_inline(v1);
+            if (apply) {
+                dog->mState = subPose + 0x10;
+                func_02028af4_inline(dog);
             }
-            return 1;
+            return TRUE;
         case 10:
         case 11:
-            if (a3) {
-                v1->mState = 0x224;
+            if (apply) {
+                dog->mState = 0x224;
             }
-            return 1;
+            return TRUE;
     }
-    v2 = 0;
-    if (v1->mAction > 0xc && v1->mAction < 0x6f) {
-        v2 = 1;
+    hasEntry = 0;
+    if (dog->mAction > 0xc && dog->mAction < 0x6f) {
+        hasEntry = 1;
     }
-    if (v2) {
-        return func_0202d930(v1, 0, a1, (u16) (v1->mAction - 0xc), v1->mActionVariant, a3);
+    if (hasEntry) {
+        return SetDogActionTransition(dog, FALSE, subPose, (u16) (dog->mAction - 0xc), dog->mActionVariant, apply);
     }
-    if (a3) {
-        func_02028af4_inline(v1);
+    if (apply) {
+        func_02028af4_inline(dog);
     }
-    return 0;
+    return FALSE;
 }
 
-static inline s16 func_0202c9f0_inline5(s16 a0[][15], s32 a1, s32 a2) {
-    return a0[(s16) a1][a2];
+static inline s16 GetSubPoseTableState(s16 table[][15], s32 group, s32 column) {
+    return table[(s16) group][column];
 }
 
-static inline s16 func_0202c9f0_inline6(s16 a0[][9], s32 a1, s32 a2) {
-    return a0[(s16) a1][a2];
+static inline s16 GetPoseTableState(s16 table[][9], s32 group, s32 column) {
+    return table[(s16) group][column];
 }
 
-static inline s32 func_0202c9f0_inline4(struct DogObject *a0, s16 a1) {
-    if (a1 != -1) {
-        a0->mState = a1;
-        return 1;
+static inline s32 TrySetDogState(struct DogObject *dog, s16 state) {
+    if (state != -1) {
+        dog->mState = state;
+        return TRUE;
     }
-    return 0;
+    return FALSE;
 }
 
-s32 func_0202c9f0(struct DogObject *a0, s32 a1) {
-    struct DogObject *v1 = a0;
-    s32 v2;
+s32 SetDogSubPoseActionState(struct DogObject *dogArg, s32 subPose) {
+    struct DogObject *dog = dogArg;
+    s32 hasEntry;
 
-    if (v1->mCounters.mUnk_12 != 0) {
-        return 0;
+    if (dog->mCounters.mUnk_12 != 0) {
+        return FALSE;
     }
-    switch (((struct DogObject *) a0)->mAction) {
+    switch (((struct DogObject *) dogArg)->mAction) {
         case 111:
-            return 0;
+            return FALSE;
         case 4:
-            func_0202c9f0_inline3(v1, data_02139dd0[a1]);
-            v1->mTargetId = 0xa;
-            SetDogStateByFacing(a0, a1);
-            return 1;
+            RequestSubPoseCamera(dog, data_02139dd0[subPose]);
+            dog->mTargetId = 0xa;
+            SetDogStateByFacing(dogArg, subPose);
+            return TRUE;
         case 5:
-            v1->mState = a1 + 0x1f;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = subPose + 0x1f;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 6:
-            v1->mState = a1 + 0x2e;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = subPose + 0x2e;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 7:
-            v1->mState = a1 + 0x3d;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = subPose + 0x3d;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 8:
-            v1->mState = a1 + 0x10;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = subPose + 0x10;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 10:
-            if (func_0202c9f0_inline4(v1, func_0202c9f0_inline5(data_0213a60c, v1->mActionVariant, a1))) {
-                return 1;
+            if (TrySetDogState(dog, GetSubPoseTableState(data_0213a60c, dog->mActionVariant, subPose))) {
+                return TRUE;
             }
-            func_02028af4_inline(v1);
-            return 1;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 11:
-            v1->mState = func_0202c9f0_inline5(data_0213a25c, v1->mActionVariant, a1);
-            return 1;
+            dog->mState = GetSubPoseTableState(data_0213a25c, dog->mActionVariant, subPose);
+            return TRUE;
     }
-    v2 = 0;
-    if (v1->mAction > 0xc && v1->mAction < 0x6f) {
-        v2 = 1;
+    hasEntry = 0;
+    if (dog->mAction > 0xc && dog->mAction < 0x6f) {
+        hasEntry = 1;
     }
-    if (v2) {
-        return func_0202d930(v1, 0, a1, (u16) (v1->mAction - 0xc), v1->mActionVariant, 1);
+    if (hasEntry) {
+        return SetDogActionTransition(dog, FALSE, subPose, (u16) (dog->mAction - 0xc), dog->mActionVariant, 1);
     }
-    func_02028af4_inline(v1);
-    return 0;
+    func_02028af4_inline(dog);
+    return FALSE;
 }
 
-s32 func_0202c55c(struct DogObject *a0, s32 a1) {
-    struct DogObject *v1 = a0;
-    s32 v2;
+s32 SetDogPoseActionState(struct DogObject *dogArg, s32 pose) {
+    struct DogObject *dog = dogArg;
+    s32 hasEntry;
 
-    if (v1->mCounters.mUnk_12 != 0) {
-        return 0;
+    if (dog->mCounters.mUnk_12 != 0) {
+        return FALSE;
     }
-    switch (((struct DogObject *) a0)->mAction) {
+    switch (((struct DogObject *) dogArg)->mAction) {
         case 111:
-            return 0;
+            return FALSE;
         case 1:
-            if (v1->mDogIndex != gDogManager->mFocusDogIndex) {
-                func_0202d3cc(a0);
-                return 1;
+            if (dog->mDogIndex != gDogManager->mFocusDogIndex) {
+                AdvanceDogAction13(dogArg);
+                return TRUE;
             }
-            func_02028af4_inline(v1);
-            return 0;
+            func_02028af4_inline(dog);
+            return FALSE;
         case 2:
         case 3:
-            func_02028af4_inline(v1);
-            return 0;
+            func_02028af4_inline(dog);
+            return FALSE;
         case 4:
-            func_0202c9f0_inline3(v1, a1);
-            v1->mState = a1 + 0xec;
-            return 1;
+            RequestSubPoseCamera(dog, pose);
+            dog->mState = pose + 0xec;
+            return TRUE;
         case 5:
-            v1->mState = a1 + 0x122;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = pose + 0x122;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 6:
-            v1->mState = a1 + 0x12b;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = pose + 0x12b;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 7:
-            v1->mState = a1 + 0x134;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = pose + 0x134;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 8:
-            v1->mState = a1 + 0x119;
-            func_02028af4_inline(v1);
-            return 1;
+            dog->mState = pose + 0x119;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 10:
-            v1->mState = func_0202c9f0_inline6(data_0213a36c, v1->mActionVariant, a1);
-            return 1;
+            dog->mState = GetPoseTableState(data_0213a36c, dog->mActionVariant, pose);
+            return TRUE;
         case 11:
-            if (func_0202c9f0_inline4(v1, func_0202c9f0_inline6(data_0213a100, v1->mActionVariant, a1))) {
-                return 1;
+            if (TrySetDogState(dog, GetPoseTableState(data_0213a100, dog->mActionVariant, pose))) {
+                return TRUE;
             }
-            func_02028af4_inline(v1);
-            return 1;
+            func_02028af4_inline(dog);
+            return TRUE;
     }
-    v2 = 0;
-    if (v1->mAction > 0xc && v1->mAction < 0x6f) {
-        v2 = 1;
+    hasEntry = 0;
+    if (dog->mAction > 0xc && dog->mAction < 0x6f) {
+        hasEntry = 1;
     }
-    if (v2) {
-        v1->mActionPending = 0;
-        return func_0202d930(v1, 1, a1, (u16) (v1->mAction - 0xc), v1->mActionVariant, 1);
+    if (hasEntry) {
+        dog->mActionPending = 0;
+        return SetDogActionTransition(dog, TRUE, pose, (u16) (dog->mAction - 0xc), dog->mActionVariant, 1);
     }
-    func_02028af4_inline(v1);
-    return 0;
+    func_02028af4_inline(dog);
+    return FALSE;
 }
 
 static inline void func_02028714_inline3(struct DogObject *a0, s32 a1) {
@@ -10675,44 +10678,44 @@ static inline s32 func_02028af4_inline3(const struct DogObject *a0) {
     return a0->mAction > 0xc && a0->mAction < 0x6f;
 }
 
-s32 func_0202c2b8(struct DogObject *a0, s32 a1) {
-    if (a0->mCounters.mUnk_12 != 0) {
-        return 0;
+s32 SetDogTouchActionState(struct DogObject *dog, s32 pose) {
+    if (dog->mCounters.mUnk_12 != 0) {
+        return FALSE;
     }
-    switch (a0->mAction) {
+    switch (dog->mAction) {
         case 0x6f:
         default:
-            return 0;
+            return FALSE;
         case 4:
-            func_02028714_inline3(a0, a1);
-            a0->mState = a1 + 0xec;
-            return 1;
+            func_02028714_inline3(dog, pose);
+            dog->mState = pose + 0xec;
+            return TRUE;
         case 5:
-            a0->mState = a1 + 0x122;
-            func_02028af4_inline(a0);
-            return 1;
+            dog->mState = pose + 0x122;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 6:
-            a0->mState = a1 + 0x12b;
-            func_02028af4_inline(a0);
-            return 1;
+            dog->mState = pose + 0x12b;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 7:
-            a0->mState = a1 + 0x134;
-            func_02028af4_inline(a0);
-            return 1;
+            dog->mState = pose + 0x134;
+            func_02028af4_inline(dog);
+            return TRUE;
         case 8:
-            a0->mState = a1 + 0x119;
-            func_02028af4_inline(a0);
-            return 1;
+            dog->mState = pose + 0x119;
+            func_02028af4_inline(dog);
+            return TRUE;
     }
 }
 
-s32 func_0202c0c0(struct DogObject *a0, s32 a1) {
-    if (a0->mCounters.mUnk_12 != 0) {
-        return 0;
+s32 ClearDogOtherAction(struct DogObject *dog, s32 pose) {
+    if (dog->mCounters.mUnk_12 != 0) {
+        return FALSE;
     }
-    switch (a0->mAction) {
+    switch (dog->mAction) {
         case 0x6f:
-            return 0;
+            return FALSE;
         case 4:
         case 5:
         case 6:
@@ -10720,24 +10723,24 @@ s32 func_0202c0c0(struct DogObject *a0, s32 a1) {
         case 8:
         case 0xa:
         case 0xb:
-            func_02028714_inline3(a0, a1);
-            return 0;
+            func_02028714_inline3(dog, pose);
+            return FALSE;
         default:
-            if (func_02028af4_inline3(a0) != 0) {
-                return 0;
+            if (func_02028af4_inline3(dog) != 0) {
+                return FALSE;
             }
-            func_02028af4_inline(a0);
-            return 0;
+            func_02028af4_inline(dog);
+            return FALSE;
     }
 }
 
-s32 func_0202bdf0(struct DogObject *a0, s32 a1, s32 a2) {
-    if (a0->mCounters.mUnk_12 != 0) {
-        return 0;
+s32 ClearDogOtherActionEx(struct DogObject *dog, s32 pose, s32 giveState) {
+    if (dog->mCounters.mUnk_12 != 0) {
+        return FALSE;
     }
-    switch (a0->mAction) {
+    switch (dog->mAction) {
         case 0x6f:
-            return 0;
+            return FALSE;
         case 4:
         case 5:
         case 6:
@@ -10745,101 +10748,101 @@ s32 func_0202bdf0(struct DogObject *a0, s32 a1, s32 a2) {
         case 8:
         case 0xa:
         case 0xb:
-            func_02028714_inline3(a0, a1);
-            if (a2 != 0) {
-                switch (a1) {
+            func_02028714_inline3(dog, pose);
+            if (giveState != 0) {
+                switch (pose) {
                     case 6:
-                        a0->mState = 0x243;
+                        dog->mState = 0x243;
                         break;
                     case 5:
-                        a0->mState = 0x244;
+                        dog->mState = 0x244;
                         break;
                     case 8:
-                        a0->mState = 0x247;
+                        dog->mState = 0x247;
                         break;
                     case 7:
-                        a0->mState = 0x248;
+                        dog->mState = 0x248;
                         break;
                 }
-                return 1;
+                return TRUE;
             }
-            return 0;
+            return FALSE;
         default:
-            if (func_02028af4_inline3(a0) != 0) {
-                if (a2 != 0) {
-                    switch (a1) {
+            if (func_02028af4_inline3(dog) != 0) {
+                if (giveState != 0) {
+                    switch (pose) {
                         case 6:
-                            a0->mState = 0x243;
+                            dog->mState = 0x243;
                             break;
                         case 5:
-                            a0->mState = 0x244;
+                            dog->mState = 0x244;
                             break;
                         case 8:
-                            a0->mState = 0x247;
+                            dog->mState = 0x247;
                             break;
                         case 7:
-                            a0->mState = 0x248;
+                            dog->mState = 0x248;
                             break;
                     }
-                    return 1;
+                    return TRUE;
                 }
-                return 0;
+                return FALSE;
             }
-            func_02028af4_inline(a0);
-            return 0;
+            func_02028af4_inline(dog);
+            return FALSE;
     }
 }
 
-void func_0202bdcc(struct DogObject *a0) {
-    a0->mLookMode = 0;
-    a0->mHeadTwistAngle = 0;
-    a0->mTwistBlend = 0x1000;
-    a0->mLookBlend = 0x1000;
+void ResetDogLook(struct DogObject *dog) {
+    dog->mLookMode = 0;
+    dog->mHeadTwistAngle = 0;
+    dog->mTwistBlend = 0x1000;
+    dog->mLookBlend = 0x1000;
 }
 
-void func_0202bdb0(struct DogObject *a0) {
-    func_02055368(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent7(struct DogObject *dog) {
+    func_02055368(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bd94(struct DogObject *a0) {
-    func_02054eac(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent8(struct DogObject *dog) {
+    func_02054eac(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bd78(struct DogObject *a0) {
-    func_02053d08(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent9(struct DogObject *dog) {
+    func_02053d08(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bd5c(struct DogObject *a0) {
-    func_02053a80(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent10(struct DogObject *dog) {
+    func_02053a80(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bd40(struct DogObject *a0) {
-    func_020530ec(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent11(struct DogObject *dog) {
+    func_020530ec(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bd24(struct DogObject *a0) {
-    func_02052e30(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent12(struct DogObject *dog) {
+    func_02052e30(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bd08(struct DogObject *a0) {
-    func_0205234c(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent13(struct DogObject *dog) {
+    func_0205234c(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bcec(struct DogObject *a0) {
-    func_02052090(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent14(struct DogObject *dog) {
+    func_02052090(dog);
+    dog->mPendingEventKind = 0;
 }
 
-void func_0202bcd0(struct DogObject *a0) {
-    func_020511a8(a0);
-    a0->mPendingEventKind = 0;
+void ProcessDogEvent15(struct DogObject *dog) {
+    func_020511a8(dog);
+    dog->mPendingEventKind = 0;
 }
 
 void func_0202bcb4(struct DogObject *a0) {
@@ -12087,7 +12090,7 @@ s32 func_02028af4(struct DogObject *a0, s32 a1) {
         case 0:
         default:
             if (func_02028af4_inline3(a0) != 0) {
-                return func_0202d930(a0, 0, a1, (u16) func_02028af4_inline4(a0), a0->mActionVariant, 1);
+                return SetDogActionTransition(a0, 0, a1, (u16) func_02028af4_inline4(a0), a0->mActionVariant, 1);
             }
             func_02028af4_inline(a0);
             return 0;
@@ -16153,15 +16156,15 @@ void (*data_0213a1a4[46])() = {
     func_0202b904,
     func_0202b090,
     func_0202a9cc,
-    func_0202bdb0,
-    func_0202bd94,
-    func_0202bd78,
-    func_0202bd5c,
-    func_0202bd40,
-    func_0202bd24,
-    func_0202bd08,
-    func_0202bcec,
-    func_0202bcd0,
+    ProcessDogEvent7,
+    ProcessDogEvent8,
+    ProcessDogEvent9,
+    ProcessDogEvent10,
+    ProcessDogEvent11,
+    ProcessDogEvent12,
+    ProcessDogEvent13,
+    ProcessDogEvent14,
+    ProcessDogEvent15,
     func_0202bcb4,
     func_0202bc98,
     func_0202bc7c,

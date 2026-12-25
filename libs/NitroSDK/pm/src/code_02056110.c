@@ -20,7 +20,7 @@ s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
                 case 0:
                     v5 = GetDogTargetDog(a0);
                     if ((GetDogPairActionMask() & 4) == 0) {
-                        return func_0202fa5c(a0);
+                        return PickDogConditionState(a0);
                     }
                     if (!v5) {
                         return 0;
@@ -30,7 +30,7 @@ s32 func_02056110(struct DogObject *a0, struct DogObject *a1) {
                 case 1:
                     v6 = GetDogTargetDog(a0);
                     if ((GetDogPairActionMask() & 8) == 0) {
-                        return func_0202fa5c(a0);
+                        return PickDogConditionState(a0);
                     }
                     if (!v6) {
                         return 0;

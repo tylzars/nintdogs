@@ -39,7 +39,7 @@ void func_020b9644(struct Unk020b89fc *a0, s32 a1) {
     if (v1 == 0) {
         return;
     }
-    if (func_02033edc(v1) != 0) {
+    if (GetDogCameraSkipBit(v1) != 0) {
         return;
     }
     a0->mUnk_6c = 0;

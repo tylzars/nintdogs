@@ -52,7 +52,7 @@ void func_020c26bc(struct ItemObject *a0) {
         case 1:
             v1 = GetDogObject(gWalkRun->mUnk_02);
             a0->mMotion.mPos.x -= GetRoadScrollPerFrame();
-            if (v1 != 0 && func_020344e8(v1) != 0 && func_020b1ddc(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
+            if (v1 != 0 && IsDogInCatchWindow(v1) != 0 && func_020b1ddc(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
                 RequestItemDogCatch(a0, gWalkRun->mUnk_02);
                 MoveMusicVolumeEx(0, 0x96);
             } else if (a0->mMotion.mPos.x < -GetRoadEdgeX()) {

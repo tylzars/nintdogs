@@ -194,7 +194,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
         record = GetDog((s16) saveIndex);
         liveDog = GetDogObject((s16) (s32) saveIndex);
         if (record != NULL && record->mBreed != 0xffff &&
-            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) != 0 || func_02033ed0(liveDog) != 0)) {
+            (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) != 0 || GetDogAbsentBit(liveDog) != 0)) {
             list->mOtherWornItemIds[saveIndex] = record->mWornItemId;
         } else {
             list->mOtherWornItemIds[saveIndex] = -1;

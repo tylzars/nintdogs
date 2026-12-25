@@ -16,7 +16,7 @@ void func_ov003_02166430(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d804(a0, 7);
+    RequestDogPoseCamera(a0, 7);
 }
 
 void func_ov003_021663e8(struct DogObject *a0) {
@@ -25,7 +25,7 @@ void func_ov003_021663e8(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d804(a0, 8);
+    RequestDogPoseCamera(a0, 8);
 }
 
 void func_ov003_021663a0(struct DogObject *a0) {
@@ -34,7 +34,7 @@ void func_ov003_021663a0(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d804(a0, 8);
+    RequestDogPoseCamera(a0, 8);
 }
 
 void func_ov003_02166358(struct DogObject *a0) {
@@ -43,7 +43,7 @@ void func_ov003_02166358(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d804(a0, 8);
+    RequestDogPoseCamera(a0, 8);
 }
 
 void func_ov003_02166310(struct DogObject *a0) {
@@ -52,7 +52,7 @@ void func_ov003_02166310(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d804(a0, 8);
+    RequestDogPoseCamera(a0, 8);
 }
 
 void func_ov003_021662c8(struct DogObject *a0) {
@@ -61,7 +61,7 @@ void func_ov003_021662c8(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_020264e4(a0);
     func_02025594(a0);
-    func_0202d804(a0, 8);
+    RequestDogPoseCamera(a0, 8);
 }
 
 void func_ov003_02166284(struct DogObject *a0) {
@@ -70,7 +70,7 @@ void func_ov003_02166284(struct DogObject *a0) {
     func_02026468(a0);
     func_02025594(a0);
     a0->mEventValue = 0;
-    func_0202bdcc(a0);
+    ResetDogLook(a0);
 }
 
 void func_ov003_02166240(struct DogObject *a0) {
@@ -79,7 +79,7 @@ void func_ov003_02166240(struct DogObject *a0) {
     func_02026468(a0);
     func_02025594(a0);
     a0->mEventValue = 1;
-    func_0202bdcc(a0);
+    ResetDogLook(a0);
 }
 
 void func_ov003_02166200(struct DogObject *a0) {
@@ -245,7 +245,7 @@ void func_ov003_02165d18(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026b9c(a0);
     func_02025594(a0);
-    func_0202bdcc(a0);
+    ResetDogLook(a0);
 }
 
 void func_ov003_02165cd8(struct DogObject *a0) {
@@ -253,5 +253,5 @@ void func_ov003_02165cd8(struct DogObject *a0) {
     a0->mWinkKind = 1;
     func_02026b9c(a0);
     func_02025594(a0);
-    func_0202bdcc(a0);
+    ResetDogLook(a0);
 }

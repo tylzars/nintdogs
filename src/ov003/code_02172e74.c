@@ -44,7 +44,7 @@ void UpdateDogState15(struct DogObject *dog) {
     if (IsDogDoingTrick(dog, 0x4b) != 0) {
         return;
     }
-    if (func_0202c9f0(dog, 0) == 0) {
+    if (SetDogSubPoseActionState(dog, 0) == 0) {
         return;
     }
     func_02029248(dog);

@@ -950,7 +950,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                     a0->mStateValue2 = 3;
                     return;
                 }
-                if (func_020325d0(a0) != 0) {
+                if (IsDogAgainstObstacle(a0) != 0) {
                     VEC_Subtract(v8, &a0->mPos, &b0);
                     if (IsFloorDotPositive(&b0, &a0->mFrontAxis) == 0) {
                         return;
@@ -1006,7 +1006,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                 a0->mStateValue2 = 0;
                 return;
             case 3:
-                if (func_020325d0(a0) == 0 && IsDogLayerAnimAtEnd(a0, 1) == 0) {
+                if (IsDogAgainstObstacle(a0) == 0 && IsDogLayerAnimAtEnd(a0, 1) == 0) {
                     return;
                 }
                 SetDogState(a0, a2);

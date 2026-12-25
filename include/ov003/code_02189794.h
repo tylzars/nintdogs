@@ -33,7 +33,7 @@ static inline void UpdateDogTouch569(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    func_ov003_02189ca8(dog, func_0202dabc(dog));
+    func_ov003_02189ca8(dog, GetDogAnimPose(dog));
 }
 
 static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
@@ -54,5 +54,5 @@ static inline void UpdateSideMoveDogTouch(struct DogObject *dog) {
     } else {
         dog->mUnk_b9 = 0;
     }
-    func_ov003_02189ca8(dog, func_0202dabc(dog));
+    func_ov003_02189ca8(dog, GetDogAnimPose(dog));
 }

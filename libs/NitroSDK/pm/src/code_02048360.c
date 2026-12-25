@@ -123,7 +123,7 @@ static inline void SetDogState717Or718AtAnimEnd_inline(struct DogObject *dog) {
     }
     targetDog = GetDogTargetDog(dog);
     if ((GetDogPairActionMask() & 0x20) == 0) {
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!targetDog) {

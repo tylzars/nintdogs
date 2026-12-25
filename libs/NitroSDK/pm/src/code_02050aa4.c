@@ -18,7 +18,7 @@ static inline s16 func_02050cbc_inline3(struct DogObject *a0, struct DogObject *
 }
 
 s32 func_02050cbc(struct DogObject *a0, struct DogObject *a1) {
-    switch (func_0202daec(a0)) {
+    switch (GetDogAnimSubPose(a0)) {
         case 1:
         case 2:
         case 3:

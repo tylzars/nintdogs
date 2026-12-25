@@ -29,7 +29,7 @@ BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
-                    if (other && func_0202daec(dog) == 0) {
+                    if (other && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = func_020276f8(other);
                         SetDogState(dog, 0x305);
                         return TRUE;
@@ -74,7 +74,7 @@ BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
-                    if (other && func_0202daec(dog) == 0) {
+                    if (other && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = func_020276f8(other);
                         SetDogState(dog, 0x305);
                         return TRUE;
@@ -119,7 +119,7 @@ BOOL PickDogCondition3To5OtherDogState(struct DogObject *dog, struct DogObject *
                     SetDogState(dog, 0x304);
                     return TRUE;
                 case 1:
-                    if (other && func_0202daec(dog) == 0) {
+                    if (other && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = func_020276f8(other);
                         SetDogState(dog, 0x305);
                         return TRUE;

@@ -61,7 +61,7 @@ void UpdateDogState1180(struct DogObject *dog) {
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
-    func_0202fa18(dog);
+    PickDogConditionStateForMode(dog);
 }
 
 BOOL IsWalkMapLoaded(void) {

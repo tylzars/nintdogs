@@ -359,7 +359,7 @@ static inline s32 func_020b0f74_inline2(struct ItemObject *a0, s32 a1) {
         if (a0->mMotion.mPos.y < a0->mRadius << 1) {
             return 1;
         }
-        if (func_02034208(v1) != 0) {
+        if (RollDogCatch(v1) != 0) {
             if (a0->mStatus.mState == 3) {
                 if (func_020b0f74_inline() < 0x4000) {
                     return 1;

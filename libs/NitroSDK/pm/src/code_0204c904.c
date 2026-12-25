@@ -290,7 +290,7 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         dog->mLookTargetPos = dog->mMoveTargetPos;
         SetDogFaceTargetAhead(dog);
         distance = UpdateDogWalkToTarget(dog, 0x302);
-        aheadIndex = func_0203260c(dog);
+        aheadIndex = FindCollidingDogAhead(dog);
         otherIndex = func_020276f8(other);
     }
     UpdateDogItemTarget(dog);
@@ -304,7 +304,7 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         return;
     }
     if (!other) {
-        func_0202fa6c(dog, 0);
+        PickDogSubPoseConditionState(dog, 0);
         return;
     }
     if (aheadIndex != -1 && aheadIndex != otherIndex) {
@@ -320,11 +320,11 @@ void UpdateDogChase(struct DogObject *dog, s32 chaseKind) {
         return;
     }
     if (IsDogFleeing_inline(other) == 0 || dog->mStateFrames <= 0x12c ||
-        (distance >= func_02028114(dog) && func_0203278c(dog, func_020276f8(other)) == 0)) {
+        (distance >= func_02028114(dog) && IsDogCollidingWithDog(dog, func_020276f8(other)) == 0)) {
         if (IsDogFleeing_inline(other) != 0) {
             return;
         }
-        if (distance >= func_02028114(dog) && func_0203278c(dog, func_020276f8(other)) == 0) {
+        if (distance >= func_02028114(dog) && IsDogCollidingWithDog(dog, func_020276f8(other)) == 0) {
             return;
         }
     }

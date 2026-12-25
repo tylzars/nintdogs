@@ -60,7 +60,7 @@ void func_020b19f8(struct ItemObject *a0, struct DogObject *a1, s32 a2) {
     if (gFieldSetup->mUnk_00 == 1) {
         return;
     }
-    if (func_020344e8(a1) != 0) {
+    if (IsDogInCatchWindow(a1) != 0) {
         return;
     }
     switch (a2) {

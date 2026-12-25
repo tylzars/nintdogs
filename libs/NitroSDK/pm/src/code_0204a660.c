@@ -52,7 +52,7 @@ void UpdateDogState645(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 static inline s32 TryEndDogCircleReply_inline(struct DogObject *dog, struct DogObject *other) {
@@ -67,7 +67,7 @@ static inline s32 TryEndDogCircleReply_inline(struct DogObject *dog, struct DogO
     }
     if (!other || IsDogInCircleState_inline(other) == 0) {
         FinishDogTarget(dog);
-        return func_0202f9a0(dog);
+        return SetDogState599(dog);
     }
     return 0;
 }
@@ -92,7 +92,7 @@ void UpdateDogState646(struct DogObject *dog) {
         return;
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState647(struct DogObject *dog) {
@@ -116,7 +116,7 @@ void UpdateDogState647(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState648(struct DogObject *dog) {
@@ -147,7 +147,7 @@ void UpdateDogState648(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState649(struct DogObject *dog) {
@@ -168,12 +168,12 @@ void UpdateDogState649(struct DogObject *dog) {
     frames = dog->mStateFrames;
     if (frames > 0xc8) {
         FinishDogTarget(dog);
-        func_0202fa5c(dog);
+        PickDogConditionState(dog);
         return;
     }
     if (!other) {
         FinishDogTarget(dog);
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         return;
     }
     if (frames == 0x3c) {
@@ -207,7 +207,7 @@ void UpdateDogState650(struct DogObject *dog) {
     } else if (other) {
         isDone = 0;
     } else {
-        func_0202f9a0(dog);
+        SetDogState599(dog);
         FinishDogTarget(dog);
         isDone = 1;
     }
@@ -246,7 +246,7 @@ void UpdateDogState651(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState652(struct DogObject *dog) {
@@ -285,7 +285,7 @@ void UpdateDogState652(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }
 
 void UpdateDogState653(struct DogObject *dog) {
@@ -317,5 +317,5 @@ void UpdateDogState653(struct DogObject *dog) {
         }
     }
     FinishDogTarget(dog);
-    func_0202f9a0(dog);
+    SetDogState599(dog);
 }

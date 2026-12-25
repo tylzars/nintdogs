@@ -22,7 +22,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
                         case 0:
                             v6 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 8) == 0) {
-                                return func_0202fa5c(a0);
+                                return PickDogConditionState(a0);
                             }
                             if (!v6) {
                                 return 0;
@@ -34,7 +34,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
                         case 2:
                             v8 = GetDogTargetDog(a0);
                             if ((GetDogPairActionMask() & 0x20) == 0) {
-                                return func_0202fa5c(a0);
+                                return PickDogConditionState(a0);
                             }
                             if (!v8) {
                                 return 0;
@@ -52,7 +52,7 @@ s32 func_020526c4(struct DogObject *a0, struct DogObject *a1) {
                     break;
                 case 0:
                     FinishDogTarget(a0);
-                    return func_0202fa5c(a0);
+                    return PickDogConditionState(a0);
                 case -1:
                     SetDogTarget(a1, (s16) (s32) a0->mDogIndex);
                     RequestDogEvent(a1, 0x11);

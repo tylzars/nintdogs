@@ -214,7 +214,7 @@ void func_020b6df0(Vec3 *a0, Vec3 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4, struct Item
     }
     for (v8 = 0; v8 < 3; v8++) {
         v9 = GetDogObject(v8);
-        if (v9 != 0 && func_02033edc(v9) == 0) {
+        if (v9 != 0 && GetDogCameraSkipBit(v9) == 0) {
             func_020b2a54(v9, &b4);
             GetDogVelocity(v9, &b16);
             v10 = func_020b2af4(v8) + 0x1000;

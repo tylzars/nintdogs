@@ -56,7 +56,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             stopSeed = &gDogManager->mRandomSeed;
             stopRoll = *stopSeed * 0x10dcd + 1;
             *stopSeed = stopRoll;
-            if ((u16) ((u32) ((u16) stopRoll * 0x64) >> 0x10) != 0 && func_020325d0(dog) == 0) {
+            if ((u16) ((u32) ((u16) stopRoll * 0x64) >> 0x10) != 0 && IsDogAgainstObstacle(dog) == 0) {
                 return;
             }
             if (MUL_FIXED12_ROUNDED(xOffset, xOffset) + MUL_FIXED12_ROUNDED(zOffset, zOffset) >
@@ -147,7 +147,7 @@ void UpdateDogCircleDog(struct DogObject *dog, void *other, s32 canSendEvent) {
             if (IsDogAnimFrameAtLeast(dog, 0xa) == 0) {
                 return;
             }
-            if (func_0203278c(dog, func_020276f8(other)) == 0) {
+            if (IsDogCollidingWithDog(dog, func_020276f8(other)) == 0) {
                 return;
             }
             eventSeed = &gDogManager->mRandomSeed;

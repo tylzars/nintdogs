@@ -124,7 +124,7 @@ void func_ov003_0216c6a4(struct DogObject *a0) {
     a0->mSwingKind = 5;
     SetDogRunAMotion(a0);
     func_02025ba0(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_0216c660(struct DogObject *a0) {
@@ -133,7 +133,7 @@ void func_ov003_0216c660(struct DogObject *a0) {
     a0->mSwingKind = 5;
     SetDogRunAMotion(a0);
     func_02025ba0(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
 }
 
 void func_ov003_0216c5d8(struct DogObject *a0) {
@@ -143,7 +143,7 @@ void func_ov003_0216c5d8(struct DogObject *a0) {
     a0->mLookMode = 5;
     func_02025ec4(a0);
     func_020259c0(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = func_02028114(a0);
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x50);
     a0->mVelocity.y = -(a0->mGravity << 4);
@@ -156,7 +156,7 @@ void func_ov003_0216c554(struct DogObject *a0) {
     a0->mLookMode = 5;
     func_02025ec4(a0);
     func_020259c0(a0);
-    func_02033e78(a0);
+    AddDogToFrontRow(a0);
     v1 = func_02028114(a0);
     a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0x54);
     a0->mVelocity.y = a0->mGravity * -0xc;

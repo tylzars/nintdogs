@@ -10,7 +10,7 @@ void func_ov003_0216e368(struct DogObject *a0) {
     a0->mSwingKind = 1;
     SetDogRunBMotion(a0);
     func_02025b20(a0);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_0216e320(struct DogObject *a0) {
@@ -19,7 +19,7 @@ void func_ov003_0216e320(struct DogObject *a0) {
     a0->mSwingKind = 1;
     SetDogRunCMotion(a0);
     func_02025b20(a0);
-    func_02033dd4(a0);
+    RemoveDogFromFrontRow(a0);
 }
 
 void func_ov003_0216e2e0(struct DogObject *a0) {

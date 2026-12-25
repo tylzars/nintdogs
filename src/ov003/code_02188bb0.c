@@ -99,7 +99,7 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
             func_02028ec4(a0, 0xe, 1);
         }
     }
-    if (IsDogDoingTrickVariant(a0, a2, a3) == 0 && func_0202c55c(a0, a1) != 0) {
+    if (IsDogDoingTrickVariant(a0, a2, a3) == 0 && SetDogPoseActionState(a0, a1) != 0) {
         return;
     }
     if (IsDogTargetingCamera(a0) == 0 || func_0202a520(a0) != 0) {
@@ -263,7 +263,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
             func_02029248(a0);
         }
     }
-    if (func_0202c55c(a0, a1) != 0) {
+    if (SetDogPoseActionState(a0, a1) != 0) {
         return;
     }
     if (IsDogTargetingCamera(a0) == 0 || func_0202a520(a0) != 0) {
@@ -335,10 +335,10 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
                 return;
         }
     }
-    if (a0->mCounters.mUnk_1c > 2 && func_0202db08(a0, a1) != 0) {
+    if (a0->mCounters.mUnk_1c > 2 && SetDogSwipeState(a0, a1) != 0) {
         return;
     }
-    if (func_0202ed48(a0, a1, a0->mCounters.mUnk_1e) != 0) {
+    if (SetDogRubState(a0, a1, a0->mCounters.mUnk_1e) != 0) {
         return;
     }
     func_02029874(a0, a1);

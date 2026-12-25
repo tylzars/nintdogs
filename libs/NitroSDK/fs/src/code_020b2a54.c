@@ -448,7 +448,7 @@ void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
         }
     }
     v10 = GetCameraViewDistance();
-    v11 = func_02033bf4();
+    v11 = SumDogScales();
     v12 = v11 / 2;
     if (v4 == 3) {
         v17 = v12 * 7;
@@ -1215,7 +1215,7 @@ s32 func_020b2c40(Vec3 *a0) {
     a0->z = v1;
     for (v2 = 0; v2 < 3; v2++) {
         v4 = GetDogObject(v2);
-        if (v4 != 0 && func_02033edc(v4) == 0) {
+        if (v4 != 0 && GetDogCameraSkipBit(v4) == 0) {
             func_02027658(v4, &b0);
             VEC_Add(&b0, a0, a0);
             v1++;
@@ -1250,7 +1250,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     v3 = -v1;
     for (v4 = 0; v4 < 3; v4++) {
         v6 = GetDogObject(v4);
-        if (v6 != 0 && func_02033edc(v6) == 0) {
+        if (v6 != 0 && GetDogCameraSkipBit(v6) == 0) {
             func_02027658(v6, &b16);
             v7 = func_02028120(v6);
             b16.y += MUL_FIXED12_ROUNDED(v7, 0x2000);

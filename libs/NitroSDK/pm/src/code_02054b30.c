@@ -33,7 +33,7 @@ s32 func_02055368(struct DogObject *a0) {
 
     v1 = GetDogTargetDog(a0);
     if ((GetDogPairActionMask() & 1) == 0) {
-        return func_0202fa5c(a0);
+        return PickDogConditionState(a0);
     }
     if (!v1) {
         return 0;
@@ -88,7 +88,7 @@ s32 func_02054eac(struct DogObject *a0) {
     if (!v1) {
         return 0;
     }
-    if (func_0202daec(a0) >= 0xd) {
+    if (GetDogAnimSubPose(a0) >= 0xd) {
         return 0;
     }
     if (func_0202dfe4(a0) != 0) {
@@ -146,7 +146,7 @@ s32 func_02054b30(struct DogObject *a0, struct DogObject *a1) {
                 case 0:
                     v6 = GetDogTargetDog(a0);
                     if ((GetDogPairActionMask() & 2) == 0) {
-                        return func_0202fa5c(a0);
+                        return PickDogConditionState(a0);
                     }
                     if (!v6) {
                         return 0;
@@ -156,7 +156,7 @@ s32 func_02054b30(struct DogObject *a0, struct DogObject *a1) {
                 case 1:
                     v7 = GetDogTargetDog(a0);
                     if ((GetDogPairActionMask() & 4) == 0) {
-                        return func_0202fa5c(a0);
+                        return PickDogConditionState(a0);
                     }
                     if (!v7) {
                         return 0;
@@ -166,7 +166,7 @@ s32 func_02054b30(struct DogObject *a0, struct DogObject *a1) {
                 case 2:
                     v8 = GetDogTargetDog(a0);
                     if ((GetDogPairActionMask() & 8) == 0) {
-                        return func_0202fa5c(a0);
+                        return PickDogConditionState(a0);
                     }
                     if (!v8) {
                         return 0;
@@ -176,7 +176,7 @@ s32 func_02054b30(struct DogObject *a0, struct DogObject *a1) {
                 case 3:
                     v9 = GetDogTargetDog(a0);
                     if ((GetDogPairActionMask() & 0x10) == 0) {
-                        return func_0202fa5c(a0);
+                        return PickDogConditionState(a0);
                     }
                     if (!v9) {
                         return 0;
@@ -188,7 +188,7 @@ s32 func_02054b30(struct DogObject *a0, struct DogObject *a1) {
             break;
         case 0:
             FinishDogTarget(a0);
-            return func_0202f9a0(a0);
+            return SetDogState599(a0);
         case -1:
             switch (PickRandomBelow_inline(4)) {
                 case 0:

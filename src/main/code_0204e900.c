@@ -7,7 +7,7 @@
 static inline s32 TryStartDogPairState_inline(struct DogObject *dog, struct DogObject *other, s32 state,
                                               s32 eventKind) {
     if ((GetDogPairActionMask() & 0x100) == 0) {
-        return func_0202fa5c(dog);
+        return PickDogConditionState(dog);
     }
     if ((u32) ((s8) (dog->mConditionKind - 4) & 0xff) <= 1 || (u32) ((s8) (other->mConditionKind - 4) & 0xff) <= 1) {
         return 0;

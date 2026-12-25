@@ -42,7 +42,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                     case 0:
                         oteOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 1) == 0) {
-                            return func_0202fa5c(dog);
+                            return PickDogConditionState(dog);
                         }
                         if (!oteOther) {
                             return FALSE;
@@ -61,7 +61,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                     case 1:
                         circleOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 2) == 0) {
-                            return func_0202fa5c(dog);
+                            return PickDogConditionState(dog);
                         }
                         if (!circleOther) {
                             return FALSE;
@@ -71,7 +71,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                     case 2:
                         gestureOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 4) == 0) {
-                            return func_0202fa5c(dog);
+                            return PickDogConditionState(dog);
                         }
                         if (!gestureOther) {
                             return FALSE;
@@ -81,7 +81,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                     case 3:
                         facingOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 8) == 0) {
-                            return func_0202fa5c(dog);
+                            return PickDogConditionState(dog);
                         }
                         if (!facingOther) {
                             return FALSE;
@@ -91,7 +91,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                     case 4:
                         walkOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 0x10) == 0) {
-                            return func_0202fa5c(dog);
+                            return PickDogConditionState(dog);
                         }
                         if (!walkOther) {
                             return FALSE;
@@ -102,7 +102,7 @@ BOOL TryStartDogPairPlay(struct DogObject *dog, struct DogObject *other) {
                     case 5:
                         lastOther = GetDogTargetDog(dog);
                         if ((GetDogPairActionMask() & 0x20) == 0) {
-                            return func_0202fa5c(dog);
+                            return PickDogConditionState(dog);
                         }
                         if (!lastOther) {
                             return FALSE;

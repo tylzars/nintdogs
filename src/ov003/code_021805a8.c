@@ -8,7 +8,7 @@
 #include "ov003/code_02189794.h"
 static inline void UpdateFastSideMoveDogUntilAnimEnd(struct DogObject *dog, s32 nextState) {
     UpdateDogTouch569(dog);
-    func_0202f694(dog);
+    TurnDogToCamera(dog);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
@@ -38,7 +38,7 @@ void UpdateDogState556(struct DogObject *dog) {
 void UpdateDogState557(struct DogObject *dog) {
     DriveDogFrontAndSideForAomStD(dog, -1);
     UpdateDogTouch569(dog);
-    func_0202f3cc(dog);
+    TurnDogWideRightOfCamera(dog);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
@@ -48,7 +48,7 @@ void UpdateDogState557(struct DogObject *dog) {
 void UpdateDogState558(struct DogObject *dog) {
     DriveDogFrontAndSideForAomStD(dog, 1);
     UpdateDogTouch569(dog);
-    func_0202f2dc(dog);
+    TurnDogWideLeftOfCamera(dog);
     if (IsDogAnimAtEnd(dog) == 0) {
         return;
     }
