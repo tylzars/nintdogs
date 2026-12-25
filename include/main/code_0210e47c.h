@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-s32 func_0210e47c(Vec3 *a0, s32 a1, s32 a2, Vec3 *a3);
+s32 AddWallPush(Vec3 *pos, s32 radius, s32 wallRadius, Vec3 *push);

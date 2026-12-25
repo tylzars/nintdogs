@@ -36,170 +36,170 @@
 #include "main/code_0210f100.h"
 #include "code_02074848.h"
 
-s16 data_0215a060;
-struct Unk0215a064 data_0215a064;
+s16 gBubbleBurstScale;
+struct BubbleBurstPos gBubbleBurstPos;
 
-void func_0210f0ac(struct ItemObject *a0) {
-    s32 v1;
+void UpdateCarState(struct ItemObject *item) {
+    s32 state;
 
-    v1 = a0->mStatus.mState;
-    if (v1 == 0) {
+    state = item->mStatus.mState;
+    if (state == 0) {
         return;
     }
-    switch (v1) {
+    switch (state) {
         default:
             return;
         case 2:
-            func_020afbc4(a0);
+            func_020afbc4(item);
             return;
         case 1:
-            func_0210f100(a0);
+            UpdateDrivingCar(item);
             return;
     }
 }
 
-s32 func_0210f094(struct ItemObject *a0) {
+BOOL IsBubblePresent(struct ItemObject *item) {
     struct Unk0210f094 *v1;
 
-    v1 = a0->mWork;
+    v1 = item->mWork;
     return v1->mUnk_04 > 0;
 }
 
-void func_0210efa4(struct Unk02159e0c *a0) {
-    s16 v2;
-    s32 v1;
-    s32 v6;
-    struct ItemObject *v9;
-    struct ItemObject *v11;
+void CreateBubbleItems(struct Unk02159e0c *list) {
+    s16 i;
+    s32 count;
+    s32 unused;
+    struct ItemObject *item;
+    struct ItemObject *shadow;
 
-    v1 = func_020a6d60(0x45);
-    v2 = 0;
-    if (v1 <= 0) {
+    count = func_020a6d60(0x45);
+    i = 0;
+    if (count <= 0) {
         return;
     }
-    v6 = 0;
+    unused = 0;
     do {
-        v9 = a0->mUnk_1a8[v2].mUnk_08;
-        v9->mStatus.mUnk_10 = 0;
-        func_0210ee70(v9, a0->mUnk_28);
-        if (v2 == 0) {
-            func_020ca7a0(&v9->mModelObject, 0xa);
-            v9->mShadow = 0;
-            v9->mStatus.mReactionOverride = 0;
+        item = list->mUnk_1a8[i].mUnk_08;
+        item->mStatus.mUnk_10 = 0;
+        InitBubbleItem(item, list->mUnk_28);
+        if (i == 0) {
+            func_020ca7a0(&item->mModelObject, 0xa);
+            item->mShadow = NULL;
+            item->mStatus.mReactionOverride = 0;
         } else {
-            v11 = (&a0->mUnk_1a8[v1] - 1)[(u32) v2].mUnk_08;
-            func_020a78ac(v9, v11);
-            NNS_G3dMdlSetMdlAlpha(v11->mModelObject.mModel->mUnk_04.mResMdl, 0, 8);
-            func_020ca7ac(&v11->mModelObject, 8);
+            shadow = (&list->mUnk_1a8[count] - 1)[(u32) i].mUnk_08;
+            func_020a78ac(item, shadow);
+            NNS_G3dMdlSetMdlAlpha(shadow->mModelObject.mModel->mUnk_04.mResMdl, 0, 8);
+            func_020ca7ac(&shadow->mModelObject, 8);
         }
-        func_020a67c0(v9);
-        v2++;
-    } while (v2 < v1);
+        func_020a67c0(item);
+        i++;
+    } while (i < count);
 }
 
-void func_0210ef28(struct Unk02159e0c *a0) {
-    s32 v1;
-    s32 v2;
+void LoadBubbleModels(struct Unk02159e0c *list) {
+    s32 count;
+    s32 bubbleCount;
 
-    v1 = func_020a6d60(0x45);
-    func_020c85b4(a0);
-    func_020c83b8(a0, 0x1d, 1, 0x218);
-    v2 = v1 - 1;
-    func_020c83b8(a0, 0x1e, (s16) v2, 0x218);
-    func_020c83b8(a0, 0x5e, (s16) (s32) v2, 0x88);
-    func_020c83a0(a0);
+    count = func_020a6d60(0x45);
+    func_020c85b4(list);
+    func_020c83b8(list, 0x1d, 1, 0x218);
+    bubbleCount = count - 1;
+    func_020c83b8(list, 0x1e, (s16) bubbleCount, 0x218);
+    func_020c83b8(list, 0x5e, (s16) (s32) bubbleCount, 0x88);
+    func_020c83a0(list);
 }
 
-void func_0210ef0c(void) {
-    func_020a7108(func_0210ef28, func_0210efa4);
+void RegisterBubbleItemCallbacks(void) {
+    func_020a7108(LoadBubbleModels, CreateBubbleItems);
 }
 
-void func_0210ee70(struct ItemObject *a0, struct Unk0207d42cB **a1) {
-    struct Unk0210e4acC *v1;
+void InitBubbleItem(struct ItemObject *item, struct Unk0207d42cB **heap) {
+    struct BubbleWork *work;
 
-    func_020a7924(a0, 0x45);
-    a0->mEnterStateCallback = func_0210ed0c;
-    a0->mUpdateStateCallback = func_0210de0c;
-    a0->mRemoveCallback = func_0210edfc;
-    a0->mMoveLevelCallback = func_0210ddd0;
-    a0->mWork = func_020038a8(a1, 0x20);
-    a0->mModelObject.mScale.x = 0x6000;
-    a0->mModelObject.mScale.y = 0x6000;
-    a0->mModelObject.mScale.z = 0x6000;
-    v1 = a0->mWork;
-    v1->mUnk_04 = 0;
-    v1->mUnk_14 = 0;
-    v1->mUnk_18 = 1;
-    v1->mUnk_08 = 0;
-    v1->mUnk_1c = 0;
-    a0->mStatus.mShadowScale = 0x3e8;
+    func_020a7924(item, 0x45);
+    item->mEnterStateCallback = EnterBubbleState;
+    item->mUpdateStateCallback = UpdateBubbleState;
+    item->mRemoveCallback = RemoveBubble;
+    item->mMoveLevelCallback = UpdateBubbleMoveLevel;
+    item->mWork = func_020038a8(heap, 0x20);
+    item->mModelObject.mScale.x = 0x6000;
+    item->mModelObject.mScale.y = 0x6000;
+    item->mModelObject.mScale.z = 0x6000;
+    work = item->mWork;
+    work->mPresent = 0;
+    work->mLifeTimer = 0;
+    work->mRising = 1;
+    work->mLaunchRequested = 0;
+    work->mEmitter = NULL;
+    item->mStatus.mShadowScale = 0x3e8;
 }
 
-void func_0210edfc(struct ItemObject *a0) {
-    struct Unk0210e4acC *v1;
-    struct Unk02081174 *v2;
-    struct Unk02111fc4 *v3;
-    struct Unk0215a070 *v4;
-    struct Unk0215a070 *v5;
+void RemoveBubble(struct ItemObject *item) {
+    struct BubbleWork *work;
+    struct Unk02081174 *emitter;
+    struct Unk02111fc4 *system;
+    struct Unk0215a070 *particles;
+    struct Unk0215a070 *manager;
 
-    if (a0->mItemIndex == 0) {
-        func_020a7460(a0);
+    if (item->mItemIndex == 0) {
+        func_020a7460(item);
         return;
     }
-    v1 = a0->mWork;
-    v2 = v1->mUnk_1c;
-    if (v2 == 0) {
+    work = item->mWork;
+    emitter = work->mEmitter;
+    if (emitter == NULL) {
         return;
     }
-    v3 = data_0215a070;
-    v4 = v3 ? v3->mUnk_00 : 0;
-    if (!v4) {
+    system = data_0215a070;
+    particles = system ? system->mUnk_00 : NULL;
+    if (!particles) {
         return;
     }
-    v5 = v3 ? v3->mUnk_00 : 0;
-    SPLManager_DeleteEmitter(v5, v2);
-    v1->mUnk_1c = 0;
+    manager = system ? system->mUnk_00 : NULL;
+    SPLManager_DeleteEmitter(manager, emitter);
+    work->mEmitter = NULL;
 }
 
-void func_0210ed0c(struct ItemObject *a0) {
-    s32 v1;
-    struct ItemObject *v2;
-    struct ItemObject *v3;
-    struct ItemObject *v7;
-    struct ItemObject *v8;
-    struct Unk0210dbb4 *v9;
-    struct Unk0210dbb4 *v10;
+void EnterBubbleState(struct ItemObject *item) {
+    s32 state;
+    struct ItemObject *shadow;
+    struct ItemObject *hiddenShadow;
+    struct ItemObject *shownShadow;
+    struct ItemObject *drawnShadow;
+    struct Unk0210dbb4 *restWork;
+    struct Unk0210dbb4 *flyWork;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 0:
-            a0->mModelObject.mModelFlags |= 1;
-            v2 = a0->mShadow;
-            if (v2) {
-                v2->mModelObject.mModelFlags |= 1;
+            item->mModelObject.mModelFlags |= 1;
+            shadow = item->mShadow;
+            if (shadow) {
+                shadow->mModelObject.mModelFlags |= 1;
             }
             return;
         case 2:
-            v9 = a0->mWork;
-            v9->mUnk_14 = 0;
-            if (a0->mItemIndex == 0) {
-                func_020a7470(a0);
+            restWork = item->mWork;
+            restWork->mUnk_14 = 0;
+            if (item->mItemIndex == 0) {
+                func_020a7470(item);
                 return;
             }
-            func_020a7460(a0);
-            v3 = a0->mShadow;
-            v3->mModelObject.mModelFlags |= 1;
-            FillVec3_inline2(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
+            func_020a7460(item);
+            hiddenShadow = item->mShadow;
+            hiddenShadow->mModelObject.mModelFlags |= 1;
+            FillVec3_inline2(&item->mShadow->mModelObject.mScale, item->mStatus.mShadowScale);
             return;
         case 1:
-            v10 = a0->mWork;
-            v10->mUnk_14 = 0x12c0;
-            a0->mStatus.mReactionOverride = 2;
-            a0->mStatus.mMoveLevel = 0x7d0000;
-            v7 = a0->mShadow;
-            v7->mModelObject.mModelFlags &= ~1;
-            v8 = a0->mShadow;
-            v8->mModelObject.mNode.mListFlags &= ~1;
+            flyWork = item->mWork;
+            flyWork->mUnk_14 = 0x12c0;
+            item->mStatus.mReactionOverride = 2;
+            item->mStatus.mMoveLevel = 0x7d0000;
+            shownShadow = item->mShadow;
+            shownShadow->mModelObject.mModelFlags &= ~1;
+            drawnShadow = item->mShadow;
+            drawnShadow->mModelObject.mNode.mListFlags &= ~1;
             return;
         case 3:
         default:
@@ -207,222 +207,224 @@ void func_0210ed0c(struct ItemObject *a0) {
     }
 }
 
-void func_0210ec74(struct Unk02081174 *a0) {
-    s32 v1;
+void PlaceBubbleBurstEmitter(struct Unk02081174 *emitter) {
+    s32 scale;
 
-    if (!a0) {
+    if (!emitter) {
         return;
     }
-    a0->mUnk_20.x = data_0215a064.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = data_0215a064.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = data_0215a064.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
-    v1 = data_0215a060;
-    a0->mUnk_54 = v1;
-    a0->mUnk_4c = (s16) ((s16) v1 * (s16) 6);
+    emitter->mUnk_20.x = gBubbleBurstPos.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    emitter->mUnk_20.y = gBubbleBurstPos.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
+    emitter->mUnk_20.z = gBubbleBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    scale = gBubbleBurstScale;
+    emitter->mUnk_54 = scale;
+    emitter->mUnk_4c = (s16) ((s16) scale * (s16) 6);
 }
 
-void func_0210ebdc(struct Unk02081174 *a0) {
-    s32 v1;
+void PlaceBubbleRecycleEmitter(struct Unk02081174 *emitter) {
+    s32 scale;
 
-    if (!a0) {
+    if (!emitter) {
         return;
     }
-    a0->mUnk_20.x = data_0215a064.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = data_0215a064.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = data_0215a064.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
-    v1 = data_0215a060;
-    a0->mUnk_54 = v1;
-    a0->mUnk_4c = (s16) ((s16) v1 * (s16) 6);
+    emitter->mUnk_20.x = gBubbleBurstPos.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    emitter->mUnk_20.y = gBubbleBurstPos.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
+    emitter->mUnk_20.z = gBubbleBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    scale = gBubbleBurstScale;
+    emitter->mUnk_54 = scale;
+    emitter->mUnk_4c = (s16) ((s16) scale * (s16) 6);
 }
 
-void func_0210eb1c(struct ItemObject *a0) {
-    struct Unk02111fc4 *v1;
-    struct Unk0210e4acC *v2;
-    struct Unk02081174 *v3;
-    struct Unk0215a070 *v4;
-    struct Unk02111fc4 *v5;
-    struct Unk0215a070 *v6;
-    Vec3 b0;
+void BurstBubble(struct ItemObject *item) {
+    struct Unk02111fc4 *system;
+    struct BubbleWork *work;
+    struct Unk02081174 *emitter;
+    struct Unk0215a070 *particles;
+    struct Unk02111fc4 *burstSystem;
+    struct Unk0215a070 *manager;
+    Vec3 viewPos;
 
-    v1 = data_0215a070;
-    v2 = a0->mWork;
-    v3 = v2->mUnk_1c;
-    if (v1) {
-        v6 = v1->mUnk_00;
+    system = data_0215a070;
+    work = item->mWork;
+    emitter = work->mEmitter;
+    if (system) {
+        manager = system->mUnk_00;
     } else {
-        v6 = 0;
+        manager = NULL;
     }
-    SPLManager_DeleteEmitter(v6, v3);
-    v4 = 0;
-    v2->mUnk_1c = 0;
-    data_0215a064.mUnk_00 = a0->mMotion.mPos;
-    data_0215a060 = v2->mUnk_0c >> 5;
-    v5 = data_0215a070;
-    if (v5) {
-        v4 = v5->mUnk_00;
+    SPLManager_DeleteEmitter(manager, emitter);
+    particles = NULL;
+    work->mEmitter = NULL;
+    gBubbleBurstPos.mPos = item->mMotion.mPos;
+    gBubbleBurstScale = work->mSize >> 5;
+    burstSystem = data_0215a070;
+    if (burstSystem) {
+        particles = burstSystem->mUnk_00;
     }
-    func_02081208(v4, 0x14, func_0210ec74);
-    v2->mUnk_04 = 0;
-    ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
-    func_0208b908(&a0->mSound, 7, &b0);
-    func_020afc24(a0);
+    func_02081208(particles, 0x14, PlaceBubbleBurstEmitter);
+    work->mPresent = 0;
+    ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
+    func_0208b908(&item->mSound, 7, &viewPos);
+    func_020afc24(item);
 }
 
-static inline void *func_0210e99c_inline(s32 i) {
+static inline void *GetBubbleItem(s32 i) {
     if (i < 0 || gItemManager->mItemCount <= i) {
-        return 0;
+        return NULL;
     }
     return gItemManager->mItems[i];
 }
 
-static inline struct Unk0210e4acC *func_0210eb1c_inline(struct ItemObject *a0) {
-    return a0->mWork;
+static inline struct BubbleWork *GetBubbleWork(struct ItemObject *item) {
+    return item->mWork;
 }
 
-void func_0210e99c(struct ItemObject *a0) {
-    struct Unk0210e4acC *v1;
-    s32 v2;
+// On a blow, sends out an idle bubble, or the oldest one when all are out
+void BlowBubble(struct ItemObject *item) {
+    struct BubbleWork *work;
+    s32 count;
     s32 i;
-    s32 v3;
-    u32 v4;
-    struct ItemObject *v5;
+    s32 found;
+    u32 leastLife;
+    struct ItemObject *bubble;
 
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
-    if (v1->mUnk_00 > 0) {
-        v1->mUnk_00--;
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
+    if (work->mSpawnTimer > 0) {
+        work->mSpawnTimer--;
         return;
     }
     if (!(data_02159e94->mUnk_c4 & 2)) {
         return;
     }
-    v2 = func_020a6d60(0x45);
-    v3 = -1;
-    v4 = 0x12c0;
-    for (i = 1; i < v2; i = (s16) (i + 1)) {
-        v5 = func_0210e99c_inline(i);
-        if (func_0210eb1c_inline(v5)->mUnk_04 == 0) {
-            v3 = i;
-            i = v2;
+    count = func_020a6d60(0x45);
+    found = -1;
+    leastLife = 0x12c0;
+    for (i = 1; i < count; i = (s16) (i + 1)) {
+        bubble = GetBubbleItem(i);
+        if (GetBubbleWork(bubble)->mPresent == 0) {
+            found = i;
+            i = count;
         }
     }
-    if (v3 == -1) {
-        for (i = 1; i < v2; i = (s16) (i + 1)) {
-            v5 = func_0210e99c_inline(i);
-            if ((u32) func_0210eb1c_inline(v5)->mUnk_14 <= v4) {
-                v4 = func_0210eb1c_inline(v5)->mUnk_14;
-                v3 = i;
+    if (found == -1) {
+        for (i = 1; i < count; i = (s16) (i + 1)) {
+            bubble = GetBubbleItem(i);
+            if ((u32) GetBubbleWork(bubble)->mLifeTimer <= leastLife) {
+                leastLife = GetBubbleWork(bubble)->mLifeTimer;
+                found = i;
             }
         }
     }
-    v5 = func_0210e99c_inline(v3);
-    func_0210eb1c_inline(v5)->mUnk_08 = 1;
-    v1->mUnk_00 = 6;
-    func_0208b9c8(&a0->mSound, 6);
+    bubble = GetBubbleItem(found);
+    GetBubbleWork(bubble)->mLaunchRequested = 1;
+    work->mSpawnTimer = 6;
+    func_0208b9c8(&item->mSound, 6);
 }
 
-void func_0210e8dc(struct ItemObject *a0) {
-    void *v1;
-    struct Unk0210e4acC *v2;
+void UpdateBubbleState2(struct ItemObject *item) {
+    void *camera;
+    struct BubbleWork *work;
 
-    v1 = func_02044980(a0->mStatus.mUnk_10);
-    v2 = a0->mWork;
-    func_020a7fdc(a0, &a0->mMotion.mRotation);
-    if (v1 == 0) {
+    camera = func_02044980(item->mStatus.mUnk_10);
+    work = item->mWork;
+    func_020a7fdc(item, &item->mMotion.mRotation);
+    if (camera == NULL) {
         return;
     }
-    if (a0->mItemIndex == 0) {
-        func_020a80bc(a0, &a0->mMotion.mPos, 0x4010);
-        if (IsTouchHeldNear(v1, &a0->mMotion.mPos, 0x333) != 0) {
-            func_0208b9c8(&a0->mSound, 5);
-            func_020afbf4(a0);
+    if (item->mItemIndex == 0) {
+        func_020a80bc(item, &item->mMotion.mPos, 0x4010);
+        if (IsTouchHeldNear(camera, &item->mMotion.mPos, 0x333) != 0) {
+            func_0208b9c8(&item->mSound, 5);
+            func_020afbf4(item);
         }
-        func_0210e99c(a0);
+        BlowBubble(item);
         return;
     }
-    if (v2->mUnk_08 == 0) {
+    if (work->mLaunchRequested == 0) {
         return;
     }
-    func_020afbf4(a0);
-    v2->mUnk_08 = 0;
-    v2->mUnk_04 = 1;
+    func_020afbf4(item);
+    work->mLaunchRequested = 0;
+    work->mPresent = 1;
 }
 
-static inline u16 func_0210e4ac_inline(void) {
-    struct ItemManager *v1;
-    u32 v2;
+static inline u16 NextBubbleRandom(void) {
+    struct ItemManager *random;
+    u32 seed;
 
-    v1 = gItemManager;
-    v2 = v1->mUnk_00[0] * 0x10dcd + 1;
-    v1->mUnk_00[0] = v2;
-    return v2 & 0xfff;
+    random = gItemManager;
+    seed = random->mUnk_00[0] * 0x10dcd + 1;
+    random->mUnk_00[0] = seed;
+    return seed & 0xfff;
 }
 
-void func_0210e4ac(struct ItemObject *a0) {
-    struct Unk0203b934_108 *v1;
-    struct Unk0210e4acC *v2;
-    Vec3 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    Vec3 b0;
+void UpdateBubbleState3(struct ItemObject *item) {
+    struct Unk0203b934_108 *camera;
+    struct BubbleWork *work;
+    Vec3 *wandPos;
+    s32 random;
+    s32 sideSpeed;
+    s32 speed;
+    Vec3 target;
 
-    v1 = func_02044980(a0->mStatus.mUnk_10);
-    v2 = a0->mWork;
-    if (v1 == 0) {
+    camera = func_02044980(item->mStatus.mUnk_10);
+    work = item->mWork;
+    if (camera == NULL) {
         return;
     }
-    if (a0->mItemIndex == 0) {
-        func_020a80bc(a0, &b0, 0x4010);
-        GetTouchPointFacingCamera(v1, &a0->mMotion.mPos, &b0);
+    if (item->mItemIndex == 0) {
+        func_020a80bc(item, &target, 0x4010);
+        GetTouchPointFacingCamera(camera, &item->mMotion.mPos, &target);
         if (data_02159e94->mUnk_82.mFlags & 2) {
-            func_0208b9c8(&a0->mSound, 5);
+            func_0208b9c8(&item->mSound, 5);
         }
-        func_0210e99c(a0);
-        a0->mStatus.mMoveLevel = 0;
+        BlowBubble(item);
+        item->mStatus.mMoveLevel = 0;
         return;
     }
-    v3 = &((struct ItemObject *) func_0210e99c_inline(0))->mMotion.mPos;
-    if (v2->mUnk_1c != 0) {
-        SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, v2->mUnk_1c);
-        v2->mUnk_1c = 0;
+    wandPos = &((struct ItemObject *) GetBubbleItem(0))->mMotion.mPos;
+    if (work->mEmitter != NULL) {
+        SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, work->mEmitter);
+        work->mEmitter = NULL;
     }
     {
-        Vec3 b1;
-        Vec3 b2;
-        Vec3 b3;
-        Vec3 b4;
-        Vec3 b5;
-        Vec3 b6;
+        Vec3 view;
+        Vec3 right;
+        Vec3 eye;
+        Vec3 toward;
+        Vec3 across;
+        Vec3 flatView;
 
-        b1 = data_02159e94->mUnk_1c->mUnk_00.mForward;
-        func_01ff832c(0x4cd, &b1, v3, &a0->mMotion.mPos);
-        a0->mMotion.mPos.y += 0xee2;
-        v2->mUnk_1c = SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, 0xe, &a0->mMotion.mPos);
-        if (v2->mUnk_1c == 0) {
+        view = data_02159e94->mUnk_1c->mUnk_00.mForward;
+        func_01ff832c(0x4cd, &view, wandPos, &item->mMotion.mPos);
+        item->mMotion.mPos.y += 0xee2;
+        work->mEmitter =
+            SPLManager_CreateEmitter(data_0215a070 ? data_0215a070->mUnk_00 : NULL, 0xe, &item->mMotion.mPos);
+        if (work->mEmitter == NULL) {
             return;
         }
-        v2->mUnk_0c = MUL_FIXED12_ROUNDED_S64((s16) func_0210e4ac_inline(), 0x800) + 0xccd;
-        v2->mUnk_1c->mUnk_54 = (s16) v2->mUnk_0c;
-        v4 = (s16) func_0210e4ac_inline();
-        v5 = MUL_FIXED12_ROUNDED_S64((s16) func_0210e4ac_inline(), 0x290) - 0x148;
-        b3 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-        VEC_Subtract(&a0->mMotion.mPos, &b3, &b4);
-        b4.y = 0;
-        b6 = b1;
-        b6.y = 0;
-        VEC_CrossProduct(&b6, &b4, &b5);
-        v5 -= b5.y >> 4;
-        v6 = MUL_FIXED12_ROUNDED_S64(v4, 0x333) + 0x333;
-        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED_S64(b1.x, v6);
-        a0->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED_S64(b1.y, v6);
-        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED_S64(b1.z, v6);
-        b2.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-        b2.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-        b2.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-        func_01ff832c(v5, &b2, &a0->mMotion.mVelocity, &a0->mMotion.mVelocity);
-        v4 = MUL_FIXED12_ROUNDED_S64((s16) func_0210e4ac_inline(), 0xcd);
-        a0->mMotion.mVelocity.y = v4 + MUL_FIXED12_ROUNDED_S64(a0->mMotion.mPos.y - 0x6000, 0x19a);
-        func_020afbc4(a0);
+        work->mSize = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0x800) + 0xccd;
+        work->mEmitter->mUnk_54 = (s16) work->mSize;
+        random = (s16) NextBubbleRandom();
+        sideSpeed = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0x290) - 0x148;
+        eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
+        VEC_Subtract(&item->mMotion.mPos, &eye, &toward);
+        toward.y = 0;
+        flatView = view;
+        flatView.y = 0;
+        VEC_CrossProduct(&flatView, &toward, &across);
+        sideSpeed -= across.y >> 4;
+        speed = MUL_FIXED12_ROUNDED_S64(random, 0x333) + 0x333;
+        item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED_S64(view.x, speed);
+        item->mMotion.mVelocity.y = MUL_FIXED12_ROUNDED_S64(view.y, speed);
+        item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED_S64(view.z, speed);
+        right.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+        right.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+        right.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+        func_01ff832c(sideSpeed, &right, &item->mMotion.mVelocity, &item->mMotion.mVelocity);
+        random = MUL_FIXED12_ROUNDED_S64((s16) NextBubbleRandom(), 0xcd);
+        item->mMotion.mVelocity.y = random + MUL_FIXED12_ROUNDED_S64(item->mMotion.mPos.y - 0x6000, 0x19a);
+        func_020afbc4(item);
     }
 }

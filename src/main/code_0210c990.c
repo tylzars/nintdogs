@@ -30,353 +30,354 @@
 #include "main/code_0210b39c.h"
 #include "main/code_0210d5dc.h"
 
-struct Unk0210d3dcZ data_0214a008 = {{0, 0x334, 0x802}};
+struct BalloonBurstChances gBalloonBurstChances = {{0, 0x334, 0x802}};
 
-static inline s32 func_0210d3dc_inline(s32 a0) {
-    struct ItemManager *v1;
-    s32 v2;
-    s16 v3;
+static inline s32 NextBalloonRandom(s32 range) {
+    struct ItemManager *random;
+    s32 seed;
+    s16 draw;
 
-    v1 = gItemManager;
-    v2 = v1->mUnk_00[0] * 0x10dcd + 1;
-    v3 = (u16) (v2 & 0xfff);
-    v1->mUnk_00[0] = v2;
-    return MUL_FIXED12_ROUNDED(v3, a0);
+    random = gItemManager;
+    seed = random->mUnk_00[0] * 0x10dcd + 1;
+    draw = (u16) (seed & 0xfff);
+    random->mUnk_00[0] = seed;
+    return MUL_FIXED12_ROUNDED(draw, range);
 }
 
-void func_0210d3dc(struct ItemObject *a0, s32 a1) {
-    s32 v1;
-    u32 v2;
-    s16 v6;
-    void *v8;
-    s32 v9;
-    s32 v10;
-    struct Unk0210d3dcZ b0;
-    struct Unk0210d178B *v11;
+// The longer the flight, the likelier a dog that reaches the balloon bursts it
+void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
+    s32 tier;
+    u32 frames;
+    s16 i;
+    void *dog;
+    s32 keep;
+    s32 flags;
+    struct BalloonBurstChances chances;
+    struct Unk0210d178B *work;
 
-    b0 = data_0214a008;
-    v1 = 0;
-    v11 = a0->mWork;
-    v2 = v11->mUnk_10;
-    if (v2 > 0x12c) {
-        v1 = v2 < 0x258 ? 1 : 2;
+    chances = gBalloonBurstChances;
+    tier = 0;
+    work = item->mWork;
+    frames = work->mUnk_10;
+    if (frames > 0x12c) {
+        tier = frames < 0x258 ? 1 : 2;
     }
-    v6 = 0;
-    if (func_0210d3dc_inline(0x1000) < b0.mUnk_00[v1]) {
+    i = 0;
+    if (NextBalloonRandom(0x1000) < chances.mChances[tier]) {
         do {
-            v8 = func_01ffdb08(v6);
-            if (v8 != 0) {
-                if (v6 == a1) {
-                    func_0202706c(v8, 2);
+            dog = func_01ffdb08(i);
+            if (dog != NULL) {
+                if (i == dogIndex) {
+                    func_0202706c(dog, 2);
                 } else {
-                    func_0202706c(v8, 4);
-                    func_020274a8(v8, &a0->mMotion.mPos);
+                    func_0202706c(dog, 4);
+                    func_020274a8(dog, &item->mMotion.mPos);
                 }
             }
-            v6++;
-        } while (v6 < 3);
-        func_0210d9e8(a0);
+            i++;
+        } while (i < 3);
+        BurstBalloon(item);
     }
-    v9 = 1;
-    v10 = a0->mContactFlags;
-    if (v9 << a1 != 0) {
-        v9 = 0;
+    keep = 1;
+    flags = item->mContactFlags;
+    if (keep << dogIndex != 0) {
+        keep = 0;
     }
-    a0->mContactFlags = v10 & v9;
+    item->mContactFlags = flags & keep;
 }
 
-void func_0210d178(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
-    s32 v2;
-    s32 v4;
-    s32 v7;
-    s32 v8;
-    s32 v9;
+void UpdateBalloonInflation(struct ItemObject *item) {
+    struct Unk0210d178B *work;
+    s32 scale;
+    s32 fraction;
+    s32 growth;
+    s32 shrunk;
+    s32 size;
 
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
     if ((data_02159e94->mUnk_c4 & 2) != 0) {
-        if (v1->mUnk_04 != 0) {
-            a0->mModelObject.mScale.x -= 0x29;
-            if (a0->mModelObject.mScale.x < 0x17b4) {
-                v1->mUnk_04 = 0;
-                v1->mUnk_08++;
+        if (work->mUnk_04 != 0) {
+            item->mModelObject.mScale.x -= 0x29;
+            if (item->mModelObject.mScale.x < 0x17b4) {
+                work->mUnk_04 = 0;
+                work->mUnk_08++;
             }
         } else {
-            v2 = a0->mModelObject.mScale.x;
-            if (v2 < 0x1806) {
-                v4 = 0x10f6 - FX_Div(v2, 0x1806);
-                v7 = MUL_FIXED12_ROUNDED(v4, 0xa4) + (func_0210d3dc_inline(0x1000) >> 0xa);
-                a0->mModelObject.mScale.x += v7;
-                a0->mModelObject.mScale.y += v7;
-                a0->mModelObject.mScale.z += v7;
-            } else if (v1->mUnk_08 <= 3) {
-                v1->mUnk_04 = 1;
+            scale = item->mModelObject.mScale.x;
+            if (scale < BALLOON_SCALE_FULL) {
+                fraction = 0x10f6 - FX_Div(scale, BALLOON_SCALE_FULL);
+                growth = MUL_FIXED12_ROUNDED(fraction, 0xa4) + (NextBalloonRandom(0x1000) >> 0xa);
+                item->mModelObject.mScale.x += growth;
+                item->mModelObject.mScale.y += growth;
+                item->mModelObject.mScale.z += growth;
+            } else if (work->mUnk_08 <= 3) {
+                work->mUnk_04 = 1;
             } else {
-                func_0210d9e8(a0);
+                BurstBalloon(item);
             }
         }
-        func_0208b5c4(&a0->mSound, 7);
-        v1->mUnk_0c = 0;
+        func_0208b5c4(&item->mSound, 7);
+        work->mUnk_0c = 0;
     } else {
-        v1->mUnk_0c++;
-        if (v1->mUnk_0c >= 0xa) {
-            v1->mUnk_0c = 0xa;
-            if (a0->mStatus.mState != 3) {
-                a0->mModelObject.mScale.x -= 0x29;
-                v8 = a0->mModelObject.mScale.x;
-                if (v8 < 0x4ce) {
-                    a0->mModelObject.mScale.x = 0x4ce;
+        work->mUnk_0c++;
+        if (work->mUnk_0c >= 0xa) {
+            work->mUnk_0c = 0xa;
+            if (item->mStatus.mState != 3) {
+                item->mModelObject.mScale.x -= 0x29;
+                shrunk = item->mModelObject.mScale.x;
+                if (shrunk < BALLOON_SCALE_MIN) {
+                    item->mModelObject.mScale.x = BALLOON_SCALE_MIN;
                 } else {
-                    func_0208b3dc(&a0->mSound, 8, v8);
+                    func_0208b3dc(&item->mSound, 8, shrunk);
                 }
             }
-            v1->mUnk_04 = 0;
-            v1->mUnk_08++;
+            work->mUnk_04 = 0;
+            work->mUnk_08++;
         }
     }
-    a0->mModelObject.mScale.y = a0->mModelObject.mScale.x;
-    a0->mModelObject.mScale.z = a0->mModelObject.mScale.x;
-    v9 = a0->mModelObject.mScale.x;
-    a0->mStatus.mShadowScale = MUL_FIXED12_ROUNDED(v9, 0xb00);
-    FillVec3_inline2(&a0->mShadow->mModelObject.mScale, a0->mStatus.mShadowScale);
+    item->mModelObject.mScale.y = item->mModelObject.mScale.x;
+    item->mModelObject.mScale.z = item->mModelObject.mScale.x;
+    size = item->mModelObject.mScale.x;
+    item->mStatus.mShadowScale = MUL_FIXED12_ROUNDED(size, 0xb00);
+    FillVec3_inline2(&item->mShadow->mModelObject.mScale, item->mStatus.mShadowScale);
 }
 
-void func_0210cfec(struct ItemObject *a0) {
-    void *v1;
-    Vec3 *v2;
-    Vec3 *v3;
-    s32 v4;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
+void UpdateBalloonInView(struct ItemObject *item) {
+    void *camera;
+    Vec3 *eye;
+    Vec3 *flat;
+    s32 scale;
+    Vec3 down;
+    Vec3 toward;
+    Vec3 side;
+    Vec3 eyeCopy;
 
-    v1 = func_02044980(a0->mStatus.mUnk_10);
-    func_020a8128(a0, &a0->mMotion.mPos);
-    func_02044980(a0->mStatus.mUnk_10);
-    v2 = &b36;
-    *v2 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    VEC_Subtract(&a0->mMotion.mPos, v2, &b12);
-    b12.y = 0;
-    v3 = &b12;
-    func_02006a20(v3, v3);
-    b0.x = 0;
-    b0.z = 0;
-    b0.y = -0x1000;
-    VEC_CrossProduct(&b12, &b0, &b24);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b12.x;
-    a0->mMotion.mRotation.mRows[1].y = b12.y;
-    a0->mMotion.mRotation.mRows[1].z = b12.z;
-    a0->mMotion.mRotation.mRows[2].x = b0.x;
-    a0->mMotion.mRotation.mRows[2].y = b0.y;
-    a0->mMotion.mRotation.mRows[2].z = b0.z;
+    camera = func_02044980(item->mStatus.mUnk_10);
+    func_020a8128(item, &item->mMotion.mPos);
+    func_02044980(item->mStatus.mUnk_10);
+    eye = &eyeCopy;
+    *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    VEC_Subtract(&item->mMotion.mPos, eye, &toward);
+    toward.y = 0;
+    flat = &toward;
+    func_02006a20(flat, flat);
+    down.x = 0;
+    down.z = 0;
+    down.y = -0x1000;
+    VEC_CrossProduct(&toward, &down, &side);
+    item->mMotion.mRotation.mRows[0].x = side.x;
+    item->mMotion.mRotation.mRows[0].y = side.y;
+    item->mMotion.mRotation.mRows[0].z = side.z;
+    item->mMotion.mRotation.mRows[1].x = toward.x;
+    item->mMotion.mRotation.mRows[1].y = toward.y;
+    item->mMotion.mRotation.mRows[1].z = toward.z;
+    item->mMotion.mRotation.mRows[2].x = down.x;
+    item->mMotion.mRotation.mRows[2].y = down.y;
+    item->mMotion.mRotation.mRows[2].z = down.z;
     if (gItemManager->mUnk_24 != 0) {
-        func_020afbc4(a0);
+        func_020afbc4(item);
         return;
     }
-    if (v1 == 0) {
+    if (camera == NULL) {
         return;
     }
-    v4 = a0->mModelObject.mScale.x;
-    if (IsTouchPressedNear(v1, &a0->mMotion.mPos, MUL_FIXED12_ROUNDED(v4, 0x166c)) != 0) {
-        func_020afbf4(a0);
-        func_0208b9c8(&a0->mSound, 5);
+    scale = item->mModelObject.mScale.x;
+    if (IsTouchPressedNear(camera, &item->mMotion.mPos, MUL_FIXED12_ROUNDED(scale, 0x166c)) != 0) {
+        func_020afbf4(item);
+        func_0208b9c8(&item->mSound, 5);
     }
-    func_0210d178(a0);
+    UpdateBalloonInflation(item);
 }
 
-void func_0210cdb8(struct ItemObject *a0) {
-    struct Unk0203b934_108 *v1;
-    Vec3 *v2;
-    Vec3 *v3;
-    struct Unk0203b934_108 *v4;
-    s32 v5;
-    s32 v6;
-    struct Unk0210cdb8X b8;
-    Vec3 b20;
-    Vec3 b32;
-    Vec3 b44;
-    Vec3 b56;
+void UpdateHeldBalloon(struct ItemObject *item) {
+    struct Unk0203b934_108 *camera;
+    Vec3 *eye;
+    Vec3 *flat;
+    struct Unk0203b934_108 *field;
+    s32 viewX;
+    s32 viewZ;
+    struct BalloonViewAxis view;
+    Vec3 down;
+    Vec3 toward;
+    Vec3 side;
+    Vec3 eyeCopy;
 
-    v1 = func_02044980(a0->mStatus.mUnk_10);
-    if (v1 == 0) {
+    camera = func_02044980(item->mStatus.mUnk_10);
+    if (camera == NULL) {
         return;
     }
-    a0->mMotion.mPos = data_02159e94->mUnk_9c;
-    func_02044980(a0->mStatus.mUnk_10);
-    v2 = &b56;
-    *v2 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    VEC_Subtract(&a0->mMotion.mPos, v2, &b32);
-    b32.y = 0;
-    v3 = &b32;
-    func_02006a20(v3, v3);
-    b20.x = 0;
-    b20.z = 0;
-    b20.y = -0x1000;
-    VEC_CrossProduct(&b32, &b20, &b44);
-    a0->mMotion.mRotation.mRows[0].x = b44.x;
-    a0->mMotion.mRotation.mRows[0].y = b44.y;
-    a0->mMotion.mRotation.mRows[0].z = b44.z;
-    a0->mMotion.mRotation.mRows[1].x = b32.x;
-    a0->mMotion.mRotation.mRows[1].y = b32.y;
-    a0->mMotion.mRotation.mRows[1].z = b32.z;
-    a0->mMotion.mRotation.mRows[2].x = b20.x;
-    a0->mMotion.mRotation.mRows[2].y = b20.y;
-    a0->mMotion.mRotation.mRows[2].z = b20.z;
-    v4 = data_02159e94;
-    if ((v4->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
-        b8.mUnk_00 = v4->mUnk_1c->mUnk_00.mForward;
-        func_020a9734(v1, &a0->mMotion.mPos, 0x40, 0x40, 0x80, &a0->mMotion);
-        v5 = b8.mUnk_00.x;
-        a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v5, 0x1ec);
-        v6 = b8.mUnk_00.z;
-        a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v6, 0x1ec);
-        if (a0->mMotion.mVelocity.y > 0x802) {
-            a0->mMotion.mVelocity.y = 0x802;
+    item->mMotion.mPos = data_02159e94->mUnk_9c;
+    func_02044980(item->mStatus.mUnk_10);
+    eye = &eyeCopy;
+    *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    VEC_Subtract(&item->mMotion.mPos, eye, &toward);
+    toward.y = 0;
+    flat = &toward;
+    func_02006a20(flat, flat);
+    down.x = 0;
+    down.z = 0;
+    down.y = -0x1000;
+    VEC_CrossProduct(&toward, &down, &side);
+    item->mMotion.mRotation.mRows[0].x = side.x;
+    item->mMotion.mRotation.mRows[0].y = side.y;
+    item->mMotion.mRotation.mRows[0].z = side.z;
+    item->mMotion.mRotation.mRows[1].x = toward.x;
+    item->mMotion.mRotation.mRows[1].y = toward.y;
+    item->mMotion.mRotation.mRows[1].z = toward.z;
+    item->mMotion.mRotation.mRows[2].x = down.x;
+    item->mMotion.mRotation.mRows[2].y = down.y;
+    item->mMotion.mRotation.mRows[2].z = down.z;
+    field = data_02159e94;
+    if ((field->mUnk_82.mFlags & 1) == 0 || gItemManager->mUnk_24 != 0) {
+        view.mAxis = field->mUnk_1c->mUnk_00.mForward;
+        func_020a9734(camera, &item->mMotion.mPos, 0x40, 0x40, 0x80, &item->mMotion);
+        viewX = view.mAxis.x;
+        item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(viewX, 0x1ec);
+        viewZ = view.mAxis.z;
+        item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(viewZ, 0x1ec);
+        if (item->mMotion.mVelocity.y > 0x802) {
+            item->mMotion.mVelocity.y = 0x802;
         }
-        if (a0->mMotion.mVelocity.y < -0x802) {
-            a0->mMotion.mVelocity.y = -0x802;
+        if (item->mMotion.mVelocity.y < -0x802) {
+            item->mMotion.mVelocity.y = -0x802;
         }
-        func_020afbc4(a0);
-        func_02044838(func_0208b948(&a0->mSound, 4, VEC_Mag(&a0->mMotion.mVelocity)));
+        func_020afbc4(item);
+        func_02044838(func_0208b948(&item->mSound, 4, VEC_Mag(&item->mMotion.mVelocity)));
     } else {
-        func_0210d178(a0);
+        UpdateBalloonInflation(item);
     }
 }
 
-s32 func_0210cd5c(struct Motion *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+BOOL IsBalloonVecOutside(struct Motion *vec, s32 limit) {
+    s32 x;
+    s32 negLimit;
+    s32 y;
+    s32 z;
 
-    v1 = a0->mVelocity.x;
-    if (v1 > a1) {
-        return 1;
+    x = vec->mVelocity.x;
+    if (x > limit) {
+        return TRUE;
     }
-    v2 = -a1;
-    if (v1 < v2) {
-        return 1;
+    negLimit = -limit;
+    if (x < negLimit) {
+        return TRUE;
     }
-    v3 = a0->mVelocity.y;
-    if (v3 > a1) {
-        return 1;
+    y = vec->mVelocity.y;
+    if (y > limit) {
+        return TRUE;
     }
-    if (v3 < v2) {
-        return 1;
+    if (y < negLimit) {
+        return TRUE;
     }
-    v4 = a0->mVelocity.z;
-    if (v4 > a1) {
-        return 1;
+    z = vec->mVelocity.z;
+    if (z > limit) {
+        return TRUE;
     }
-    return v4 < v2;
+    return z < negLimit;
 }
 
-void func_0210c990(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
-    s32 v2;
-    Vec3 *v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    Vec3 *v23;
-    Vec3 *v24;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void UpdateBalloonFlight(struct ItemObject *item) {
+    struct Unk0210d178B *work;
+    s32 damping;
+    Vec3 *pos;
+    s32 velX;
+    s32 velY;
+    s32 velZ;
+    s32 scale;
+    s32 radius;
+    s32 speedX;
+    s32 moving;
+    s32 speedY;
+    s32 speedZ;
+    s32 sideZ;
+    s32 sideY;
+    s32 upZ;
+    s32 upY;
+    Vec3 *sideVec;
+    Vec3 *frontVec;
+    Vec3 side;
+    Vec3 upAxis;
+    Vec3 front;
 
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
-    v1->mUnk_10++;
-    v2 = 8;
-    if (func_0210cd5c(&a0->mMotion, 0x19a) != 0) {
-        v2 = 4;
-    } else if (func_0210cd5c(&a0->mMotion, 0x29) != 0) {
-        v2 = 6;
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
+    work->mUnk_10++;
+    damping = 8;
+    if (IsBalloonVecOutside(&item->mMotion, 0x19a) != 0) {
+        damping = 4;
+    } else if (IsBalloonVecOutside(&item->mMotion, 0x29) != 0) {
+        damping = 6;
     }
-    v3 = &a0->mMotion.mPos;
-    v4 = a0->mMotion.mVelocity.x;
-    a0->mMotion.mVelocity.x = v4 - (v4 >> v2);
-    v5 = a0->mMotion.mVelocity.y;
-    a0->mMotion.mVelocity.y = v5 - (v5 >> v2);
-    v6 = a0->mMotion.mVelocity.z;
-    a0->mMotion.mVelocity.z = v6 - (v6 >> v2);
-    a0->mMotion.mVelocity.y -= 4;
-    VEC_Add(v3, &a0->mMotion.mVelocity, v3);
-    if ((a0->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1)) {
-        v7 = a0->mModelObject.mScale.x;
-        v8 = MUL_FIXED12_ROUNDED(v7, 0x166c);
-        func_0210d788(a0, v8);
-        a0->mRadius = v8;
-        a0->mHalfExtents.x = v8;
-        a0->mHalfExtents.y = v8;
-        a0->mHalfExtents.z = v8;
-        func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210d688,
-                      func_0210d5dc, 0, (s32(*)()) func_0210d51c, func_0210d3dc);
+    pos = &item->mMotion.mPos;
+    velX = item->mMotion.mVelocity.x;
+    item->mMotion.mVelocity.x = velX - (velX >> damping);
+    velY = item->mMotion.mVelocity.y;
+    item->mMotion.mVelocity.y = velY - (velY >> damping);
+    velZ = item->mMotion.mVelocity.z;
+    item->mMotion.mVelocity.z = velZ - (velZ >> damping);
+    item->mMotion.mVelocity.y -= 4;
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    if ((item->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1)) {
+        scale = item->mModelObject.mScale.x;
+        radius = MUL_FIXED12_ROUNDED(scale, 0x166c);
+        PushBalloonFromItems(item, radius);
+        item->mRadius = radius;
+        item->mHalfExtents.x = radius;
+        item->mHalfExtents.y = radius;
+        item->mHalfExtents.z = radius;
+        func_020aff08(item, item->mRadius, NULL, NULL, func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius),
+                      BounceBalloonOffDog, BounceBalloonOnFloor, NULL, (s32(*)()) BounceBalloonOffWall, GrabBalloon);
     }
-    v9 = a0->mMotion.mVelocity.x;
-    if (v9 > 0x10) {
-        v10 = 1;
-    } else if (v9 < -0x10) {
-        v10 = 1;
+    speedX = item->mMotion.mVelocity.x;
+    if (speedX > 0x10) {
+        moving = 1;
+    } else if (speedX < -0x10) {
+        moving = 1;
     } else {
-        v11 = a0->mMotion.mVelocity.y;
-        if (v11 > 0x10) {
-            v10 = 1;
-        } else if (v11 < -0x10) {
-            v10 = 1;
+        speedY = item->mMotion.mVelocity.y;
+        if (speedY > 0x10) {
+            moving = 1;
+        } else if (speedY < -0x10) {
+            moving = 1;
         } else {
-            v12 = a0->mMotion.mVelocity.z;
-            v10 = v12 > 0x10 ? 1 : v12 < -0x10;
+            speedZ = item->mMotion.mVelocity.z;
+            moving = speedZ > 0x10 ? 1 : speedZ < -0x10;
         }
     }
-    if (v10 != 0) {
-        if ((a0->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
-            func_020a7ea0(a0, 0x800);
-            v19 = a0->mMotion.mRotation.mRows[0].z;
-            v20 = a0->mMotion.mRotation.mRows[0].y;
-            b24.x = a0->mMotion.mRotation.mRows[0].x;
-            b24.y = v20;
-            b24.z = v19;
-            v21 = a0->mMotion.mRotation.mRows[1].z;
-            v22 = a0->mMotion.mRotation.mRows[1].y;
-            b36.x = a0->mMotion.mRotation.mRows[1].x;
-            b36.y = v22;
-            b36.z = v21;
-            VEC_CrossProduct(&b24, &b36, &b48);
-            v23 = &b24;
-            func_02006a20(v23, v23);
-            v24 = &b48;
-            func_02006a20(v24, v24);
-            VEC_CrossProduct(&b48, &b24, &b36);
-            a0->mMotion.mRotation.mRows[0].x = b24.x;
-            a0->mMotion.mRotation.mRows[0].y = b24.y;
-            a0->mMotion.mRotation.mRows[0].z = b24.z;
-            a0->mMotion.mRotation.mRows[1].x = b36.x;
-            a0->mMotion.mRotation.mRows[1].y = b36.y;
-            a0->mMotion.mRotation.mRows[1].z = b36.z;
-            a0->mMotion.mRotation.mRows[2].x = b48.x;
-            a0->mMotion.mRotation.mRows[2].y = b48.y;
-            a0->mMotion.mRotation.mRows[2].z = b48.z;
+    if (moving != 0) {
+        if ((item->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
+            func_020a7ea0(item, 0x800);
+            sideZ = item->mMotion.mRotation.mRows[0].z;
+            sideY = item->mMotion.mRotation.mRows[0].y;
+            side.x = item->mMotion.mRotation.mRows[0].x;
+            side.y = sideY;
+            side.z = sideZ;
+            upZ = item->mMotion.mRotation.mRows[1].z;
+            upY = item->mMotion.mRotation.mRows[1].y;
+            upAxis.x = item->mMotion.mRotation.mRows[1].x;
+            upAxis.y = upY;
+            upAxis.z = upZ;
+            VEC_CrossProduct(&side, &upAxis, &front);
+            sideVec = &side;
+            func_02006a20(sideVec, sideVec);
+            frontVec = &front;
+            func_02006a20(frontVec, frontVec);
+            VEC_CrossProduct(&front, &side, &upAxis);
+            item->mMotion.mRotation.mRows[0].x = side.x;
+            item->mMotion.mRotation.mRows[0].y = side.y;
+            item->mMotion.mRotation.mRows[0].z = side.z;
+            item->mMotion.mRotation.mRows[1].x = upAxis.x;
+            item->mMotion.mRotation.mRows[1].y = upAxis.y;
+            item->mMotion.mRotation.mRows[1].z = upAxis.z;
+            item->mMotion.mRotation.mRows[2].x = front.x;
+            item->mMotion.mRotation.mRows[2].y = front.y;
+            item->mMotion.mRotation.mRows[2].z = front.z;
         } else {
-            func_020a7ea0(a0, 0x800);
+            func_020a7ea0(item, 0x800);
         }
-    } else if ((a0->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
-        a0->mMotion.mVelocity.x = func_0210d3dc_inline(0x6000) - 0x3000 >> 7;
-        a0->mMotion.mVelocity.z = func_0210d3dc_inline(0x6000) - 0x3000 >> 7;
+    } else if ((item->mItemIndex & 0x1f) == ((data_0214cd98->mUnk_28 + 1) & 0x1f)) {
+        item->mMotion.mVelocity.x = NextBalloonRandom(0x6000) - 0x3000 >> 7;
+        item->mMotion.mVelocity.z = NextBalloonRandom(0x6000) - 0x3000 >> 7;
     }
 }

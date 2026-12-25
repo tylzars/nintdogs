@@ -33,208 +33,209 @@
 #include "registers.h"
 
 #pragma explicit_zero_data on
-u16 data_021445f4[2] = L"";
+u16 gEmptyFieldTagText[2] = L"";
 #pragma explicit_zero_data reset
 
-void func_020ecdcc(struct NumberDisplay *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7) {
-    s32 v1;
-    s32 v2;
+void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry, u16 firstEntry, u16 digitCount,
+                       s32 value, s32 hideLeadingZeros, u16 hiddenDigitShift) {
+    s32 entry;
+    s32 i;
 
-    a0->mLayer = a1;
-    a0->mFirstEntry = a3;
-    a0->mDigitCount = a4;
-    a0->mHiddenDigitShift = a7;
-    a0->mUnk_20 = a5;
-    v1 = a2;
-    a0->mHideLeadingZeros = a6;
-    for (v2 = 0; v2 < 0xa; v2++) {
-        a0->mDigitCells[v2] = GetCellImage(a1, (u16) v1);
-        SetCellVisible(a1, (u16) (u32) v1, 0);
-        v1++;
+    display->mLayer = layer;
+    display->mFirstEntry = firstEntry;
+    display->mDigitCount = digitCount;
+    display->mHiddenDigitShift = hiddenDigitShift;
+    display->mUnk_20 = value;
+    entry = glyphEntry;
+    display->mHideLeadingZeros = hideLeadingZeros;
+    for (i = 0; i < 0xa; i++) {
+        display->mDigitCells[i] = GetCellImage(layer, (u16) entry);
+        SetCellVisible(layer, (u16) (u32) entry, 0);
+        entry++;
     }
-    func_020ecc78(a0, a5);
+    SetNumberDisplayValue(display, value);
 }
 
-void func_020ecc78(struct NumberDisplay *a0, u32 a1) {
-    s32 v3;
-    s32 v1;
-    u32 v4;
-    s16 v2;
-    s32 v5;
-    u32 v6;
-    s32 v7;
-    u16 v8;
-    s32 v9;
-    s32 v10;
-    s32 v12;
+void SetNumberDisplayValue(struct NumberDisplay *display, u32 value) {
+    s32 position;
+    s32 digitCount;
+    u32 divisor;
+    s16 shift;
+    s32 unused;
+    u32 quotient;
+    s32 visible;
+    u16 digit;
+    s32 hideZeros;
+    s32 j;
+    s32 limit;
 
-    v1 = a0->mDigitCount;
-    v2 = 0;
-    v3 = 0;
-    v4 = 1;
-    if (v1 > 0) {
-        v5 = 0;
+    digitCount = display->mDigitCount;
+    shift = 0;
+    position = 0;
+    divisor = 1;
+    if (digitCount > 0) {
+        unused = 0;
         do {
-            v6 = a1 / v4;
-            v7 = 1;
-            v8 = v6 % 0xa;
-            if (a0->mHideLeadingZeros != 0 && v3 > 0 && v6 == 0) {
-                v7 = 0;
-                v2 -= a0->mHiddenDigitShift;
+            quotient = value / divisor;
+            visible = 1;
+            digit = quotient % 0xa;
+            if (display->mHideLeadingZeros != 0 && position > 0 && quotient == 0) {
+                visible = 0;
+                shift -= display->mHiddenDigitShift;
             }
-            SetCellImage(a0->mLayer, (u16) (a0->mFirstEntry + v3), a0->mDigitCells[v8]);
-            SetCellVisible(a0->mLayer, (u16) (a0->mFirstEntry + v3), v7);
-            v4 *= 0xa;
-            v3++;
-            v1 = a0->mDigitCount;
-        } while (v3 < v1);
+            SetCellImage(display->mLayer, (u16) (display->mFirstEntry + position), display->mDigitCells[digit]);
+            SetCellVisible(display->mLayer, (u16) (display->mFirstEntry + position), visible);
+            divisor *= 0xa;
+            position++;
+            digitCount = display->mDigitCount;
+        } while (position < digitCount);
     }
-    v9 = a0->mHideLeadingZeros;
-    if (v9 == 0) {
+    hideZeros = display->mHideLeadingZeros;
+    if (hideZeros == 0) {
         return;
     }
-    v10 = 0;
-    if (v1 <= 0) {
+    j = 0;
+    if (digitCount <= 0) {
         return;
     }
     do {
-        SetCellOffset(a0->mLayer, (u16) (a0->mFirstEntry + v10), v2, 0);
-        v12 = a0->mDigitCount;
-        v10++;
-    } while (v10 < v12);
+        SetCellOffset(display->mLayer, (u16) (display->mFirstEntry + j), shift, 0);
+        limit = display->mDigitCount;
+        j++;
+    } while (j < limit);
 }
 
-void func_020ecc60(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3, s32 a4) {
-    a1->mUnk_00 = a0;
-    a1->mUnk_04 = a2;
-    a1->mUnk_08 = a3;
-    a1->mUnk_0c = a4;
+void InitSlidingCell(s32 layer, struct Unk020ecc60 *slide, s32 cell, s32 offsetX, s32 offsetY) {
+    slide->mUnk_00 = layer;
+    slide->mUnk_04 = cell;
+    slide->mUnk_08 = offsetX;
+    slide->mUnk_0c = offsetY;
 }
 
-void func_020ecc2c(s32 a0) {
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x10, 0x2f, a0, 0x10 - a0);
+void SetSubObjBlendLevel(s32 level) {
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 0x10, 0x2f, level, 0x10 - level);
 }
 
-void func_020ecbf8(s32 a0) {
-    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 0x3b, a0, 0x10 - a0);
+void SetSubBg2BlendLevel(s32 level) {
+    G2x_SetBlendAlpha_(&reg_G2S_DB_BLDCNT, 4, 0x3b, level, 0x10 - level);
 }
 
-void func_020ecbf4(void) {}
+void NopFieldMode8005Work(void) {}
 
-void func_020ecb28(struct Unk020ecb28 *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateFieldMode8005Work(struct Unk020ecb28 *work) {
+    s32 state;
+    s32 finished;
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+    state = work->mUnk_04;
+    switch (state) {
         default:
             return;
         case 0:
             if (func_02003a00() == 0) {
                 return;
             }
-            a0->mUnk_04 = 0x1200;
-            a0->mUnk_06 = 0;
-            a0->mUnk_1c = 0;
+            work->mUnk_04 = 0x1200;
+            work->mUnk_06 = 0;
+            work->mUnk_1c = 0;
             return;
         case 0x1200:
-            v2 = 0;
-            a0->mUnk_1c++;
+            finished = 0;
+            work->mUnk_1c++;
             if ((gTouchState.mFlags & 2) != 0) {
-                v2 = 1;
+                finished = 1;
             } else if ((u16) (gKeyState.mPressed & 0xc03) != 0) {
-                v2 = 1;
-            } else if (a0->mUnk_1c >= 0x2a30) {
-                v2 = 1;
+                finished = 1;
+            } else if (work->mUnk_1c >= 0x2a30) {
+                finished = 1;
             }
-            if (v2 != 0) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
+            if (finished != 0) {
+                work->mUnk_04 = 1;
+                work->mUnk_0c = 1;
             }
             return;
     }
 }
 
-struct Unk020ecb28 *func_020ecadc(struct Unk0207d42cB **a0) {
-    struct Unk020ecb28 *v1;
+struct Unk020ecb28 *CreateFieldMode8005Work(struct Unk0207d42cB **heap) {
+    struct Unk020ecb28 *work;
 
-    v1 = func_020038a8(a0, 0x20);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 0x11;
-    v1->mUnk_10 = func_020ecb28;
-    v1->mUnk_14 = func_020ecbf4;
-    v1->mUnk_02 = 0;
-    v1->mUnk_1c = 0;
-    return v1;
+    work = func_020038a8(heap, 0x20);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 0x11;
+    work->mUnk_10 = UpdateFieldMode8005Work;
+    work->mUnk_14 = NopFieldMode8005Work;
+    work->mUnk_02 = 0;
+    work->mUnk_1c = 0;
+    return work;
 }
 
-s32 func_020ec9bc(void) {
-    s32 v1;
-    struct Unk0207d42cB **v2;
-    struct Unk0200562c *v5;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
+s32 RunScanStopScreen(void) {
+    s32 running;
+    struct Unk0207d42cB **heap;
+    struct Unk0200562c *object;
+    struct Unk020068b4Z config;
+    struct Unk02005e08 setup;
 
-    v1 = 1;
-    v2 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v2, &b16);
-    func_020068b0(v2, 4);
+    running = 1;
+    heap = func_02002e48(func_02002e50());
+    config.mUnk_00 = 0xff;
+    config.mUnk_02 = 0;
+    func_020068b4(heap, &config);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
-    func_020066f0(v1, func_020067c8);
+    func_020066f0(running, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0a = 0;
-    b20.mUnk_0e = 0xf;
-    b20.mUnk_10 = 0x70;
-    v5 = func_0200562c(v2, &b20);
-    func_020055fc(&v5->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    func_020042d8(v5);
+    func_02005e08(&setup);
+    setup.mUnk_02 = 1;
+    setup.mUnk_06 = 1;
+    setup.mUnk_08 = 0;
+    setup.mUnk_0a = 0;
+    setup.mUnk_0e = 0xf;
+    setup.mUnk_10 = 0x70;
+    object = func_0200562c(heap, &setup);
+    func_020055fc(&object->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    func_020042d8(object);
     func_020058f0();
     func_020c0aec();
     do {
         func_0200412c();
         if (func_020c0ab8() != 0) {
-            v1 = 0;
+            running = 0;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02004270();
     func_02006894();
     return 0;
 }
 
-void func_020ec8f8(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateDogInfoFieldState(struct Unk0203b934_108 *field) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = field->mUnk_2e;
+    switch (phase) {
         case 0:
             if (gConsole->mScene != 0x1e) {
                 return;
             }
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 1:
-            if (TryLeaveIdleField(a0) != 0) {
+            if (TryLeaveIdleField(field) != 0) {
                 return;
             }
             if (gConsole->mUnk_1dc4 != -1) {
                 return;
             }
-            RequestFieldState(a0, 2);
-            StartFieldLeave(a0, 0);
+            RequestFieldState(field, 2);
+            StartFieldLeave(field, 0);
             return;
         case 4:
             if (func_02003a34() == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             return;
         case 2:
         case 3:
@@ -243,19 +244,19 @@ void func_020ec8f8(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020ec89c(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateFieldState30(struct Unk0203b934_108 *field) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = field->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(field) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             return;
         case 1:
         default:
@@ -263,41 +264,19 @@ void func_020ec89c(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020ec844(struct Unk0203b934_108 *a0) {
-    s32 v1;
+void UpdateFieldState32(struct Unk0203b934_108 *field) {
+    s32 phase;
 
-    v1 = a0->mUnk_2e;
-    switch (v1) {
+    phase = field->mUnk_2e;
+    switch (phase) {
         case 0:
-            TryFinishFieldEnter(a0);
+            TryFinishFieldEnter(field);
             return;
         case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
+            if (IsFieldLeaveDone(field) == 0) {
                 return;
             }
-            EnterNextFieldState(a0);
-            return;
-        case 1:
-        case 2:
-        case 3:
-        default:
-            return;
-    }
-}
-
-void func_020ec7ec(struct Unk0203b934_108 *a0) {
-    s32 v1;
-
-    v1 = a0->mUnk_2e;
-    switch (v1) {
-        case 0:
-            TryFinishFieldEnter(a0);
-            return;
-        case 4:
-            if (IsFieldLeaveDone(a0) == 0) {
-                return;
-            }
-            EnterNextFieldState(a0);
+            EnterNextFieldState(field);
             return;
         case 1:
         case 2:
@@ -307,72 +286,94 @@ void func_020ec7ec(struct Unk0203b934_108 *a0) {
     }
 }
 
-void func_020ec7e8(void) {}
+void UpdateFieldState31(struct Unk0203b934_108 *field) {
+    s32 phase;
 
-void func_020ec778(struct Unk020dc008 *a0) {
-    s32 v1;
+    phase = field->mUnk_2e;
+    switch (phase) {
+        case 0:
+            TryFinishFieldEnter(field);
+            return;
+        case 4:
+            if (IsFieldLeaveDone(field) == 0) {
+                return;
+            }
+            EnterNextFieldState(field);
+            return;
+        case 1:
+        case 2:
+        case 3:
+        default:
+            return;
+    }
+}
 
-    v1 = a0->mUnk_04;
-    switch (v1) {
+void NopFieldMode11Work(void) {}
+
+void UpdateFieldMode11Work(struct Unk020dc008 *work) {
+    s32 state;
+
+    state = work->mUnk_04;
+    switch (state) {
         default:
             return;
         case 0:
             if (func_02003a00() != 0) {
-                a0->mUnk_04 = 0x1100;
-                a0->mUnk_06 = 0;
+                work->mUnk_04 = 0x1100;
+                work->mUnk_06 = 0;
             }
             return;
         case 0x1100:
             if (data_02159e94->mUnk_100 == 2) {
-                a0->mUnk_04 = 1;
-                a0->mUnk_0c = 1;
+                work->mUnk_04 = 1;
+                work->mUnk_0c = 1;
             }
             return;
     }
 }
 
-struct Unk020dc008 *func_020ec730(struct Unk0207d42cB **a0) {
-    struct Unk020dc008 *v1;
+struct Unk020dc008 *CreateFieldMode11Work(struct Unk0207d42cB **heap) {
+    struct Unk020dc008 *work;
 
-    v1 = func_020038a8(a0, 0x1c);
-    InitFieldModeWork(v1);
-    v1->mUnk_00 = 0x10;
-    v1->mUnk_10 = func_020ec778;
-    v1->mUnk_14 = func_020ec7e8;
-    v1->mUnk_02 = 0;
-    return v1;
+    work = func_020038a8(heap, 0x1c);
+    InitFieldModeWork(work);
+    work->mUnk_00 = 0x10;
+    work->mUnk_10 = UpdateFieldMode11Work;
+    work->mUnk_14 = NopFieldMode11Work;
+    work->mUnk_02 = 0;
+    return work;
 }
 
-u16 *func_020ec610(s32 a0, s32 a1) {
-    u16 *v1;
+u16 *GetFieldTagText(s32 tag, s32 which) {
+    u16 *text;
     u32 v4;
-    struct DogObject *v2;
-    struct Unk020208f4K *v3;
+    struct DogObject *dog;
+    struct Unk020208f4K *entry;
 
-    v1 = data_021445f4;
-    v4 = a0;
+    text = gEmptyFieldTagText;
+    v4 = tag;
     switch (v4) {
         case 0x30000:
-            v1 = GetOwnerName();
+            text = GetOwnerName();
             break;
         case 0x30002:
-            v1 = a1 != 0 ? GetKeyboardText() : func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c))->mUnk_78;
+            text = which != 0 ? GetKeyboardText() : func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c))->mUnk_78;
             break;
         case 0x3000d:
-            v3 = &(func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))->mUnk_90[data_02159e94->mUnk_11e];
-            v1 = v3->mUnk_12;
+            entry = &(func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c)))->mUnk_90[data_02159e94->mUnk_11e];
+            text = entry->mUnk_12;
             break;
         case 0x30005:
-            v2 = func_01ffdb08(data_02159e94->mUnk_11c);
-            if (v2 != 0) {
-                v1 = func_020cabcc(func_020280f0(v2), a1);
+            dog = func_01ffdb08(data_02159e94->mUnk_11c);
+            if (dog != NULL) {
+                text = func_020cabcc(func_020280f0(dog), which);
             }
             break;
     }
-    return v1;
+    return text;
 }
 
-s32 func_020ec38c(struct Unk0203b934_108 *a0) {
+BOOL func_020ec38c(struct Unk0203b934_108 *a0) {
     s32 v1;
     s32 v2;
     void *v3;
@@ -438,7 +439,7 @@ s32 func_020ec38c(struct Unk0203b934_108 *a0) {
         v8 = -1;
         for (v9 = 0; v9 < 3; v9++) {
             v10 = func_01ffdb08(v9);
-            if (v10 != 0) {
+            if (v10 != NULL) {
                 func_0202816c(v10);
                 if (func_02027dcc(v10) == 0) {
                     v8 = v9;
@@ -457,7 +458,7 @@ s32 func_020ec38c(struct Unk0203b934_108 *a0) {
             v11 = -1;
             for (v12 = 0; v12 < 3; v12++) {
                 v13 = func_01ffdb08(v12);
-                if (v13 != 0) {
+                if (v13 != NULL) {
                     func_0202816c(v13);
                     if (func_02027dcc(v13) == 2) {
                         v11 = v12;
@@ -479,53 +480,53 @@ s32 func_020ec38c(struct Unk0203b934_108 *a0) {
     return v1;
 }
 
-void func_020ec1ec(void) {
-    struct Unk020cf098 *v1;
-    struct Unk02131554 b0;
+void AddStarterItems(void) {
+    struct Unk020cf098 *record;
+    struct Unk02131554 entry;
 
-    v1 = func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c));
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x64;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x65;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x66;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x67;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x68;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x69;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x6a;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x38;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x35;
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0;
-    AddItem(&b0, 1);
-    switch (v1->mUnk_03) {
+    record = func_0202816c(func_01ffdb08(data_02159e94->mUnk_11c));
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x64;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x65;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x66;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x67;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x68;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x69;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x6a;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x38;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x35;
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0;
+    AddItem(&entry, 1);
+    switch (record->mUnk_03) {
         case 1:
-            b0.mUnk_00 = 1;
-            b0.mUnk_02 = 5;
+            entry.mUnk_00 = 1;
+            entry.mUnk_02 = 5;
             break;
         default:
-            b0.mUnk_00 = 1;
-            b0.mUnk_02 = 4;
+            entry.mUnk_00 = 1;
+            entry.mUnk_02 = 4;
             break;
     }
-    AddItem(&b0, 1);
-    b0.mUnk_00 = 0;
-    b0.mUnk_02 = 0x45;
-    AddItem(&b0, 1);
+    AddItem(&entry, 1);
+    entry.mUnk_00 = 0;
+    entry.mUnk_02 = 0x45;
+    AddItem(&entry, 1);
 }

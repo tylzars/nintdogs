@@ -161,7 +161,7 @@ void InitTitleScene(struct TitleScene *scene) {
     gConsole->mFadeEnabled = 0;
     SetCellVisible(2, 0, 1);
     SetCellVisible(2, 1, 1);
-    func_020ecbf8(0);
+    SetSubBg2BlendLevel(0);
 }
 
 void UpdateTitleScene(struct TitleScene *scene) {
@@ -209,7 +209,7 @@ void UpdateTitleSceneMain(struct TitleScene *scene) {
                 scene->mStateFrames = 0;
                 SetCellVisible(2, 0, 0);
             } else if (frames <= 0x20) {
-                func_020ecbf8((u16) (frames + ((u32) frames >> 0x1f) >> 1));
+                SetSubBg2BlendLevel((u16) (frames + ((u32) frames >> 0x1f) >> 1));
             }
             break;
         case TITLE_STATE_HOLD:

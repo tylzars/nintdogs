@@ -59,13 +59,13 @@ void func_0210c938(struct ItemObject *a0) {
     v1 = a0->mStatus.mState;
     switch (v1) {
         case 2:
-            func_0210cfec(a0);
+            UpdateBalloonInView(a0);
             return;
         case 3:
-            func_0210cdb8(a0);
+            UpdateHeldBalloon(a0);
             return;
         case 1:
-            func_0210c990(a0);
+            UpdateBalloonFlight(a0);
             return;
         case 0:
         default:

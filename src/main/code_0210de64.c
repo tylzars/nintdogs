@@ -25,17 +25,17 @@
 #include "main/code_0210e4ac.h"
 
 static inline void func_0210de64_inline(struct ItemObject *a0, s32 a1, void (*a2)(struct Unk02081174 *)) {
-    struct Unk0210e4acC *v1;
+    struct BubbleWork *v1;
     struct Unk0215a070 *v2;
 
     v1 = a0->mWork;
-    SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, v1->mUnk_1c);
-    v1->mUnk_1c = 0;
-    data_0215a064.mUnk_00 = a0->mMotion.mPos;
-    data_0215a060 = v1->mUnk_0c >> 5;
+    SPLManager_DeleteEmitter(data_0215a070 ? data_0215a070->mUnk_00 : 0, v1->mEmitter);
+    v1->mEmitter = 0;
+    gBubbleBurstPos.mPos = a0->mMotion.mPos;
+    gBubbleBurstScale = v1->mSize >> 5;
     v2 = data_0215a070 ? data_0215a070->mUnk_00 : 0;
     func_02081208(v2, a1, a2);
-    v1->mUnk_04 = 0;
+    v1->mPresent = 0;
 }
 
 static inline s16 func_0210de64_inline2(void) {
@@ -48,7 +48,7 @@ static inline s16 func_0210de64_inline2(void) {
     return (u16) (v2 & 0xfff);
 }
 
-static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4acC *a1) {
+static inline void func_0210de64_inline3(struct ItemObject *a0, struct BubbleWork *a1) {
     void *v1;
     s16 i;
     s32 v2;
@@ -59,7 +59,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4
     Vec3 b12;
 
     i = 0;
-    v3 = MUL_FIXED12_ROUNDED(a1->mUnk_0c, 0x4cd);
+    v3 = MUL_FIXED12_ROUNDED(a1->mSize, 0x4cd);
     if (a0->mStatus.mState != 0 && a0->mStatus.mState != 2) {
         v4 = (Vec3 *) &b0.x;
         v4->x = i;
@@ -68,7 +68,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4
         for (; i < 3; i++) {
             v1 = func_01ffdb08(i);
             if (v1 != 0 && func_020b1f88(v1, &a0->mMotion.mPos, v3, v4) != 0) {
-                func_0210eb1c(a0);
+                BurstBubble(a0);
                 func_0202706c(v1, 3);
                 return;
             }
@@ -77,7 +77,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4
     if (a0->mStatus.mState != 0 && a0->mStatus.mState != 2 && a0->mStatus.mState != 3) {
         v2 = a0->mMotion.mPos.y - v3;
         if (v2 < 0) {
-            func_0210eb1c(a0);
+            BurstBubble(a0);
             return;
         }
         if (v2 > 0xef80) {
@@ -89,7 +89,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4
         v5->x = 0;
         v5->y = 0;
         v5->z = 0;
-        if (func_0210e47c(&a0->mMotion.mPos, v3, func_020b1d6c(a0->mStatus.mActiveFrames, 0x1000), &b12) != 0) {
+        if (AddWallPush(&a0->mMotion.mPos, v3, func_020b1d6c(a0->mStatus.mActiveFrames, 0x1000), &b12) != 0) {
             a0->mMotion.mVelocity.x = -a0->mMotion.mVelocity.x;
             a0->mMotion.mVelocity.z = -a0->mMotion.mVelocity.z;
         }
@@ -97,7 +97,7 @@ static inline void func_0210de64_inline3(struct ItemObject *a0, struct Unk0210e4
 }
 
 void func_0210de64(struct ItemObject *a0) {
-    struct Unk0210e4acC *v1;
+    struct BubbleWork *v1;
     struct Unk02081174 *v2;
     s32 v5;
     s16 v6;
@@ -105,37 +105,37 @@ void func_0210de64(struct ItemObject *a0) {
     Vec3 b0;
 
     v1 = a0->mWork;
-    if (v1->mUnk_14 != 0) {
-        v1->mUnk_14--;
+    if (v1->mLifeTimer != 0) {
+        v1->mLifeTimer--;
     } else {
-        func_0210de64_inline(a0, 0x14, func_0210ec74);
+        func_0210de64_inline(a0, 0x14, PlaceBubbleBurstEmitter);
         ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
         func_0208b908(&a0->mSound, 7, &b0);
         func_020afc24(a0);
         return;
     }
-    if (v1->mUnk_08 != 0) {
-        if (v1->mUnk_1c != 0) {
-            func_0210de64_inline(a0, 0x11, func_0210ebdc);
+    if (v1->mLaunchRequested != 0) {
+        if (v1->mEmitter != 0) {
+            func_0210de64_inline(a0, 0x11, PlaceBubbleRecycleEmitter);
             func_020afc24(a0);
         }
         func_020afc24(a0);
         return;
     }
     func_02044980(a0->mStatus.mUnk_10);
-    if ((v1->mUnk_14 & 0xff) == 0) {
+    if ((v1->mLifeTimer & 0xff) == 0) {
         v6 = func_0210de64_inline2();
         v7 = func_0210de64_inline2();
         a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v6, 0x80) - 0x40;
         a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v7, 0x80) - 0x40;
-        v1->mUnk_18 = v1->mUnk_18 == 0;
+        v1->mRising = v1->mRising == 0;
     }
-    if (v1->mUnk_18 != 0) {
+    if (v1->mRising != 0) {
         if ((func_0210de64_inline2() & 1) == 0) {
             a0->mMotion.mVelocity.y++;
         }
     }
-    if (v1->mUnk_18 == 0) {
+    if (v1->mRising == 0) {
         if ((func_0210de64_inline2() & 1) == 0) {
             a0->mMotion.mVelocity.y--;
         }
@@ -156,10 +156,10 @@ void func_0210de64(struct ItemObject *a0) {
         a0->mMotion.mVelocity.z -= v5 >> 5;
     }
     VEC_Add(&a0->mMotion.mPos, &a0->mMotion.mVelocity, &a0->mMotion.mPos);
-    if ((a0->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1) && (u32) (0x12c0 - v1->mUnk_14) > 0x1e) {
+    if ((a0->mItemIndex & 1) == (data_0214cd98->mUnk_28 & 1) && (u32) (0x12c0 - v1->mLifeTimer) > 0x1e) {
         func_0210de64_inline3(a0, v1);
     }
-    v2 = v1->mUnk_1c;
+    v2 = v1->mEmitter;
     if (v2 != 0) {
         v2->mUnk_20.x = a0->mMotion.mPos.x + v2->mUnk_18->mHeader->mPositionOffset.x;
         v2->mUnk_20.y = a0->mMotion.mPos.y + v2->mUnk_18->mHeader->mPositionOffset.y;
@@ -167,6 +167,6 @@ void func_0210de64(struct ItemObject *a0) {
     } else {
         return;
     }
-    a0->mStatus.mShadowScale = MulFixedRounded_inline(v1->mUnk_0c, 0x333);
+    a0->mStatus.mShadowScale = MulFixedRounded_inline(v1->mSize, 0x333);
     SetItemScale_inline(a0->mShadow, a0->mStatus.mShadowScale);
 }

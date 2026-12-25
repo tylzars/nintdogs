@@ -18,234 +18,234 @@
 #include "main/code_0210f748.h"
 #include "main/code_0210f74c.h"
 
-void func_0210f100(struct ItemObject *a0) {
-    struct Unk0210fe90B *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    s32 v17;
-    s32 v18;
-    s32 v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    s32 v24;
-    s32 v25;
-    s32 v26;
-    s32 v27;
-    s32 v28;
-    s32 v29;
-    s32 v30;
-    s32 v31;
-    s32 v32;
-    s32 v33;
-    s32 v34;
-    s32 v35;
-    s32 v36;
-    s32 v37;
-    s32 v38;
-    Vec3 *v39;
-    s32 v40;
-    s32 v41;
-    s32 v42;
-    Vec3 *v43;
-    s32 v44;
-    s32 v45;
-    s32 v46;
-    s32 v47;
-    s32 v48;
-    s32 v49;
-    struct SoundEmitter *v50;
-    Vec3 b24;
+void UpdateDrivingCar(struct ItemObject *item) {
+    struct CarWork *work;
+    s32 frontZ;
+    s32 frontY;
+    s32 spin;
+    s32 turn;
+    s32 spinSpeed;
+    s32 gasSpeed;
+    s32 top;
+    s32 brakeSpeed;
+    s32 bottom;
+    s32 minusRatio;
+    s32 minusSpeed;
+    s32 minusAbs;
+    s32 minusBoost;
+    s32 minusSlowness;
+    s32 minusExtra;
+    s32 minusLowBoost;
+    s32 minusQuarter;
+    s32 minusKeys;
+    s32 minusFrontX;
+    s32 minusPushSpeed;
+    s32 minusFrontZ;
+    s32 plusRatio;
+    s32 plusSpeed;
+    s32 plusAbs;
+    s32 plusBoost;
+    s32 plusSlowness;
+    s32 plusExtra;
+    s32 plusLowBoost;
+    s32 plusQuarter;
+    s32 plusKeys;
+    s32 plusFrontX;
+    s32 plusPushSpeed;
+    s32 plusFrontZ;
+    s32 skidKeys;
+    s32 skidSpeed;
+    s32 coastKeys;
+    s32 coastSpeed;
+    Vec3 *pos;
+    s32 turnSpeed;
+    s32 velZ;
+    s32 velX;
+    Vec3 *position;
+    s32 dragX;
+    s32 dragZ;
+    s32 absX;
+    s32 absZ;
+    s32 sound;
+    s32 soundSpeed;
+    struct SoundEmitter *player;
+    Vec3 front;
 
-    v1 = a0->mWork;
-    v2 = a0->mMotion.mRotation.mRows[2].z;
-    v3 = a0->mMotion.mRotation.mRows[2].y;
-    b24.x = a0->mMotion.mRotation.mRows[2].x;
-    b24.y = v3;
-    b24.z = v2;
-    v1->mUnk_38 = -1;
-    v4 = v1->mUnk_04;
-    v5 = 0;
-    if (v4 > 0) {
-        v1->mUnk_04 = v4 - 1;
-        func_0210fcf4(a0, v1->mUnk_24);
-        v6 = v1->mUnk_08;
-        if (v6 > 0) {
-            v1->mUnk_08 = v6 - (v1->mUnk_14 << 1);
+    work = item->mWork;
+    frontZ = item->mMotion.mRotation.mRows[2].z;
+    frontY = item->mMotion.mRotation.mRows[2].y;
+    front.x = item->mMotion.mRotation.mRows[2].x;
+    front.y = frontY;
+    front.z = frontZ;
+    work->mUnk_38 = -1;
+    spin = work->mSpinTimer;
+    turn = 0;
+    if (spin > 0) {
+        work->mSpinTimer = spin - 1;
+        TurnCar(item, work->mSpinTurn);
+        spinSpeed = work->mSpeed;
+        if (spinSpeed > 0) {
+            work->mSpeed = spinSpeed - (work->mAccel << 1);
         } else {
-            v1->mUnk_08 = v6 + (v1->mUnk_14 << 1);
+            work->mSpeed = spinSpeed + (work->mAccel << 1);
         }
     } else {
-        if ((u16) (gKeyState.mDown & 1) != 0 && v1->mUnk_34 == 0) {
-            v7 = v1->mUnk_08;
-            if (v7 < 0) {
-                v1->mUnk_08 = v7 + (v1->mUnk_14 << 2);
+        if ((u16) (gKeyState.mDown & 1) != 0 && work->mUnk_34 == 0) {
+            gasSpeed = work->mSpeed;
+            if (gasSpeed < 0) {
+                work->mSpeed = gasSpeed + (work->mAccel << 2);
             } else {
-                v1->mUnk_08 = v7 + v1->mUnk_14;
+                work->mSpeed = gasSpeed + work->mAccel;
             }
-            v8 = v1->mUnk_0c;
-            if (v1->mUnk_08 > v8) {
-                v1->mUnk_08 = v8;
+            top = work->mSpeedLimit;
+            if (work->mSpeed > top) {
+                work->mSpeed = top;
             }
-            v1->mUnk_38 = 4;
+            work->mUnk_38 = 4;
         }
-        if ((u16) (gKeyState.mDown & 2) != 0 && v1->mUnk_34 == 0) {
-            v9 = v1->mUnk_08;
-            if (v9 > 0) {
-                v1->mUnk_08 = v9 - (v1->mUnk_18 << 2);
+        if ((u16) (gKeyState.mDown & 2) != 0 && work->mUnk_34 == 0) {
+            brakeSpeed = work->mSpeed;
+            if (brakeSpeed > 0) {
+                work->mSpeed = brakeSpeed - (work->mReverseAccel << 2);
             } else {
-                v1->mUnk_08 = v9 - v1->mUnk_18;
+                work->mSpeed = brakeSpeed - work->mReverseAccel;
             }
-            v10 = -v1->mUnk_0c;
-            if (v1->mUnk_08 < v10) {
-                v1->mUnk_08 = v10;
+            bottom = -work->mSpeedLimit;
+            if (work->mSpeed < bottom) {
+                work->mSpeed = bottom;
             }
-            v1->mUnk_38 = 5;
+            work->mUnk_38 = 5;
         }
         if ((u16) (gKeyState.mDown & 0x10) != 0) {
-            v11 = FX_Div(v1->mUnk_08, v1->mUnk_0c) > 0 ? FX_Div(v1->mUnk_08, v1->mUnk_0c)
-                                                       : -FX_Div(v1->mUnk_08, v1->mUnk_0c);
-            v12 = v1->mUnk_08;
-            v13 = v12 > 0 ? v12 : -v12;
-            if (v13 > 0x52) {
-                v14 = v1->mUnk_1c;
-                v15 = 0x1000 - v11;
-                v16 = MUL_FIXED12_ROUNDED(v14, v15);
-                v5 -= v1->mUnk_20 + v16;
+            minusRatio = FX_Div(work->mSpeed, work->mSpeedLimit) > 0 ? FX_Div(work->mSpeed, work->mSpeedLimit)
+                                                                     : -FX_Div(work->mSpeed, work->mSpeedLimit);
+            minusSpeed = work->mSpeed;
+            minusAbs = minusSpeed > 0 ? minusSpeed : -minusSpeed;
+            if (minusAbs > 0x52) {
+                minusBoost = work->mTurnBoost;
+                minusSlowness = 0x1000 - minusRatio;
+                minusExtra = MUL_FIXED12_ROUNDED(minusBoost, minusSlowness);
+                turn -= work->mTurnRate + minusExtra;
             } else {
-                v17 = v1->mUnk_1c;
-                v18 = v11 >> 2;
-                v16 = MUL_FIXED12_ROUNDED(v17, v18);
-                v5 -= v1->mUnk_20 + v16 >> 1;
+                minusLowBoost = work->mTurnBoost;
+                minusQuarter = minusRatio >> 2;
+                minusExtra = MUL_FIXED12_ROUNDED(minusLowBoost, minusQuarter);
+                turn -= work->mTurnRate + minusExtra >> 1;
             }
-            v16 = v12 > 0 ? v12 : -v12;
-            if (v16 >= 0x266) {
-                v19 = gKeyState.mDown;
-                if ((u16) (v19 & 1) == 0 && (u16) (v19 & 2) == 0 && v1->mUnk_34 == 0) {
-                    v20 = b24.x;
-                    a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v12, v20);
-                    v21 = v1->mUnk_08;
-                    v22 = b24.z;
-                    a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v21, v22);
-                    v1->mUnk_34 = 1;
+            minusExtra = minusSpeed > 0 ? minusSpeed : -minusSpeed;
+            if (minusExtra >= 0x266) {
+                minusKeys = gKeyState.mDown;
+                if ((u16) (minusKeys & 1) == 0 && (u16) (minusKeys & 2) == 0 && work->mUnk_34 == 0) {
+                    minusFrontX = front.x;
+                    item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(minusSpeed, minusFrontX);
+                    minusPushSpeed = work->mSpeed;
+                    minusFrontZ = front.z;
+                    item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(minusPushSpeed, minusFrontZ);
+                    work->mUnk_34 = 1;
                 }
             }
         }
         if ((u16) (gKeyState.mDown & 0x20) != 0) {
-            v23 = FX_Div(v1->mUnk_08, v1->mUnk_0c) > 0 ? FX_Div(v1->mUnk_08, v1->mUnk_0c)
-                                                       : -FX_Div(v1->mUnk_08, v1->mUnk_0c);
-            v24 = v1->mUnk_08;
-            v25 = v24 > 0 ? v24 : -v24;
-            if (v25 > 0x52) {
-                v26 = v1->mUnk_1c;
-                v27 = 0x1000 - v23;
-                v28 = MUL_FIXED12_ROUNDED(v26, v27);
-                v5 += v1->mUnk_20 + v28;
+            plusRatio = FX_Div(work->mSpeed, work->mSpeedLimit) > 0 ? FX_Div(work->mSpeed, work->mSpeedLimit)
+                                                                    : -FX_Div(work->mSpeed, work->mSpeedLimit);
+            plusSpeed = work->mSpeed;
+            plusAbs = plusSpeed > 0 ? plusSpeed : -plusSpeed;
+            if (plusAbs > 0x52) {
+                plusBoost = work->mTurnBoost;
+                plusSlowness = 0x1000 - plusRatio;
+                plusExtra = MUL_FIXED12_ROUNDED(plusBoost, plusSlowness);
+                turn += work->mTurnRate + plusExtra;
             } else {
-                v29 = v1->mUnk_1c;
-                v30 = v23 >> 2;
-                v28 = MUL_FIXED12_ROUNDED(v29, v30);
-                v5 += v1->mUnk_20 + v28 >> 1;
+                plusLowBoost = work->mTurnBoost;
+                plusQuarter = plusRatio >> 2;
+                plusExtra = MUL_FIXED12_ROUNDED(plusLowBoost, plusQuarter);
+                turn += work->mTurnRate + plusExtra >> 1;
             }
-            v28 = v24 > 0 ? v24 : -v24;
-            if (v28 >= 0x266) {
-                v31 = gKeyState.mDown;
-                if ((u16) (v31 & 1) == 0 && (u16) (v31 & 2) == 0 && v1->mUnk_34 == 0) {
-                    v32 = b24.x;
-                    a0->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(v24, v32);
-                    v33 = v1->mUnk_08;
-                    v34 = b24.z;
-                    a0->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(v33, v34);
-                    v1->mUnk_34 = 1;
+            plusExtra = plusSpeed > 0 ? plusSpeed : -plusSpeed;
+            if (plusExtra >= 0x266) {
+                plusKeys = gKeyState.mDown;
+                if ((u16) (plusKeys & 1) == 0 && (u16) (plusKeys & 2) == 0 && work->mUnk_34 == 0) {
+                    plusFrontX = front.x;
+                    item->mMotion.mVelocity.x += MUL_FIXED12_ROUNDED(plusSpeed, plusFrontX);
+                    plusPushSpeed = work->mSpeed;
+                    plusFrontZ = front.z;
+                    item->mMotion.mVelocity.z += MUL_FIXED12_ROUNDED(plusPushSpeed, plusFrontZ);
+                    work->mUnk_34 = 1;
                 }
             }
         }
-        v35 = gKeyState.mDown;
-        if ((u16) (v35 & 1) != 0 || (u16) (v35 & 2) != 0) {
-            v36 = v1->mUnk_08;
-            if (v36 <= 0) {
-                v36 = -v36;
+        skidKeys = gKeyState.mDown;
+        if ((u16) (skidKeys & 1) != 0 || (u16) (skidKeys & 2) != 0) {
+            skidSpeed = work->mSpeed;
+            if (skidSpeed <= 0) {
+                skidSpeed = -skidSpeed;
             }
-            if (v36 <= 0x399) {
-                v1->mUnk_34 = 0;
+            if (skidSpeed <= 0x399) {
+                work->mUnk_34 = 0;
             }
         }
-        v37 = gKeyState.mDown;
-        if (((u16) (v37 & 1) == 0 && (u16) (v37 & 2) == 0) || v1->mUnk_34 != 0) {
-            v38 = v1->mUnk_08;
-            if (v38 > 0) {
-                v1->mUnk_08 = v38 - (v1->mUnk_14 << 1);
-                if (v1->mUnk_08 < 0) {
-                    v1->mUnk_08 = 0;
+        coastKeys = gKeyState.mDown;
+        if (((u16) (coastKeys & 1) == 0 && (u16) (coastKeys & 2) == 0) || work->mUnk_34 != 0) {
+            coastSpeed = work->mSpeed;
+            if (coastSpeed > 0) {
+                work->mSpeed = coastSpeed - (work->mAccel << 1);
+                if (work->mSpeed < 0) {
+                    work->mSpeed = 0;
                 }
             } else {
-                v1->mUnk_08 = v38 + (v1->mUnk_14 << 1);
-                if (v1->mUnk_08 > 0) {
-                    v1->mUnk_08 = 0;
+                work->mSpeed = coastSpeed + (work->mAccel << 1);
+                if (work->mSpeed > 0) {
+                    work->mSpeed = 0;
                 }
             }
         }
-        if (v1->mUnk_34 == 0) {
-            v39 = &a0->mMotion.mPos;
-            func_01ff832c(v1->mUnk_08, &b24, v39, v39);
+        if (work->mUnk_34 == 0) {
+            pos = &item->mMotion.mPos;
+            func_01ff832c(work->mSpeed, &front, pos, pos);
         }
-        v40 = v1->mUnk_08;
-        if (v40 < 0) {
-            v5 = -v5;
-        } else if (v40 == 0) {
-            v5 = 0;
+        turnSpeed = work->mSpeed;
+        if (turnSpeed < 0) {
+            turn = -turn;
+        } else if (turnSpeed == 0) {
+            turn = 0;
         }
-        func_0210fcf4(a0, v5);
+        TurnCar(item, turn);
     }
-    if (v1->mUnk_34 != 0) {
-        v41 = a0->mMotion.mVelocity.z;
-        v42 = a0->mMotion.mVelocity.x;
-        func_0208b3dc(&a0->mSound, 0xb, FX_Sqrt(MUL_FIXED12_ROUNDED(v42, v42) + MUL_FIXED12_ROUNDED(v41, v41)));
-        v1->mUnk_38 = 0xb;
+    if (work->mUnk_34 != 0) {
+        velZ = item->mMotion.mVelocity.z;
+        velX = item->mMotion.mVelocity.x;
+        func_0208b3dc(&item->mSound, 0xb, FX_Sqrt(MUL_FIXED12_ROUNDED(velX, velX) + MUL_FIXED12_ROUNDED(velZ, velZ)));
+        work->mUnk_38 = 0xb;
     }
-    v43 = &a0->mMotion.mPos;
-    v44 = a0->mMotion.mVelocity.x;
-    a0->mMotion.mVelocity.x = v44 - (v44 >> 4);
-    v45 = a0->mMotion.mVelocity.z;
-    a0->mMotion.mVelocity.z = v45 - (v45 >> 4);
-    v46 = a0->mMotion.mVelocity.x;
-    if (v46 <= 0) {
-        v46 = -v46;
+    position = &item->mMotion.mPos;
+    dragX = item->mMotion.mVelocity.x;
+    item->mMotion.mVelocity.x = dragX - (dragX >> 4);
+    dragZ = item->mMotion.mVelocity.z;
+    item->mMotion.mVelocity.z = dragZ - (dragZ >> 4);
+    absX = item->mMotion.mVelocity.x;
+    if (absX <= 0) {
+        absX = -absX;
     }
-    if (v46 < 0x29) {
-        a0->mMotion.mVelocity.x = 0;
+    if (absX < 0x29) {
+        item->mMotion.mVelocity.x = 0;
     }
-    v47 = a0->mMotion.mVelocity.z;
-    if (v47 <= 0) {
-        v47 = -v47;
+    absZ = item->mMotion.mVelocity.z;
+    if (absZ <= 0) {
+        absZ = -absZ;
     }
-    if (v47 < 0x29) {
-        a0->mMotion.mVelocity.z = 0;
+    if (absZ < 0x29) {
+        item->mMotion.mVelocity.z = 0;
     }
-    VEC_Add(&a0->mMotion.mVelocity, v43, v43);
-    v48 = v1->mUnk_38;
-    if ((u32) (v48 - 4) <= 1) {
-        v49 = v1->mUnk_08;
-        v50 = &a0->mSound;
-        if (v49 <= 0) {
-            v49 = -v49;
+    VEC_Add(&item->mMotion.mVelocity, position, position);
+    sound = work->mUnk_38;
+    if ((u32) (sound - 4) <= 1) {
+        soundSpeed = work->mSpeed;
+        player = &item->mSound;
+        if (soundSpeed <= 0) {
+            soundSpeed = -soundSpeed;
         }
-        func_0208b3dc(v50, v48, v49);
+        func_0208b3dc(player, sound, soundSpeed);
     }
-    func_020aff08(a0, a0->mRadius, 0, 0, func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_0210f904,
-                  func_0210f8f8, 0, (s32(*)()) func_0210f74c, func_0210f748);
+    func_020aff08(item, item->mRadius, NULL, NULL, func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius),
+                  BounceCarOffDog, SnapCarToFloor, NULL, (s32(*)()) BounceCarOffWall, NopGrabCar);
 }

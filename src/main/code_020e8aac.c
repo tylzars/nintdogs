@@ -80,7 +80,7 @@ s32 RunNetPlay(struct DogSelectArgs *args) {
         func_02002e60(&task, &netArgs);
     }
     if (gSystemFlags.mUnk_02 != 0) {
-        func_02002fc0(&task, func_020ec9bc);
+        func_02002fc0(&task, RunScanStopScreen);
         func_02002e60(&task, NULL);
     }
     SetupNetConnectField(args->mDogIndex);

@@ -112,7 +112,7 @@ void InitDsPoint(struct DsPointScreen *screen) {
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
     SetConsoleMessageFile(0, 0, 5);
-    func_020ecdcc(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, 0, 0xc);
+    InitNumberDisplay(&screen->mSecondsDigits, 0, 5, 0, 2, screen->mSeconds, 0, 0xc);
     screen->mUnk_34 = FindOrCreateObjTextBox(1, objBank, layout, 4, gConsole->mUnk_483c);
     FillObjTextBox(screen->mUnk_34, 0);
     InitSlideByOffset(&screen->mLeftSlide, 0, gDsPointLeftSlideCells, 0, -0x40, 0, 0x10);
@@ -136,7 +136,7 @@ void AdvanceDsPoint(struct DsPointScreen *screen) {
     text = &screen->mText;
     frames = data_02159e74->mUnk_04->mUnk_02 + 0x3b;
     screen->mSeconds = (u16) (frames / 0x3c);
-    func_020ecc78(&screen->mSecondsDigits, screen->mSeconds);
+    SetNumberDisplayValue(&screen->mSecondsDigits, screen->mSeconds);
     UpdateSlide(&screen->mLeftSlide, 1);
     UpdateSlide(&screen->mTopSlide, 1);
     if (GetDsRoundKind() == 4) {

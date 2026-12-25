@@ -56,16 +56,16 @@ void UpdateTutorialFieldState(struct Unk0203b934_108 *control) {
             stepIndex = control->mUnk_118 - 0x13;
             switch (stepIndex) {
                 case 0:
-                    OpenMessageWindow(2, 0xc4f, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc4f, NULL, GetFieldTagText, NULL);
                     return;
                 case 6:
-                    OpenMessageWindow(2, 0xc55, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc55, NULL, GetFieldTagText, NULL);
                     return;
                 case 8:
-                    OpenMessageWindow(2, 0xc56, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc56, NULL, GetFieldTagText, NULL);
                     return;
                 case 9:
-                    OpenMessageWindow(2, 0xc59, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc59, NULL, GetFieldTagText, NULL);
                     return;
                 case 1:
                 case 2:

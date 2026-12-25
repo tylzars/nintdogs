@@ -924,7 +924,7 @@ void func_020b35b4(struct Unk020b8774B *a0, struct ItemObject *a1) {
     if (v1 != 0x40 && v1 != 0x41 && v1 != 0x42) {
         return;
     }
-    if (func_0210f094(a1) != 0) {
+    if (IsBubblePresent(a1) != 0) {
         b24 = a1->mMotion.mPos;
         VEC_Subtract(&b24, &a0->mUnk_0c, &b36);
         VEC_Add(&a0->mUnk_00, &b36, &a0->mUnk_00);

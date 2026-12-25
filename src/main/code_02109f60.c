@@ -71,10 +71,10 @@ void InitDigitalClock(struct DigitalClock *clock) {
     SetLayerNceData(0, files->mImages);
     SetLayerPalette(0, files->mPalette);
     dateTime = &gConsole->mClock;
-    func_020ecdcc(&clock->mMonthNumber, 0, 2, 0xe, 2, dateTime->mNow.mDateHour.mMonth, 0, 0);
-    func_020ecdcc(&clock->mDayNumber, 0, 2, 0x11, 2, dateTime->mNow.mDateHour.mDay, 0, 0);
-    func_020ecdcc(&clock->mHourNumber, 0, 2, 0x13, 2, dateTime->mNow.mDateHour.mHour, 0, 0);
-    func_020ecdcc(&clock->mMinuteNumber, 0, 2, 0x16, 2, dateTime->mNow.mMinute, 0, 0);
+    InitNumberDisplay(&clock->mMonthNumber, 0, 2, 0xe, 2, dateTime->mNow.mDateHour.mMonth, 0, 0);
+    InitNumberDisplay(&clock->mDayNumber, 0, 2, 0x11, 2, dateTime->mNow.mDateHour.mDay, 0, 0);
+    InitNumberDisplay(&clock->mHourNumber, 0, 2, 0x13, 2, dateTime->mNow.mDateHour.mHour, 0, 0);
+    InitNumberDisplay(&clock->mMinuteNumber, 0, 2, 0x16, 2, dateTime->mNow.mMinute, 0, 0);
     clock->mUnk_00 = 0;
     clock->mPrevPowCntBit15Clear = 1;
 }
@@ -89,10 +89,10 @@ void AdvanceDigitalClock(struct DigitalClock *clock) {
     if (bit15Clear == 0) {
         dateTime = &gConsole->mClock;
         if (dateTime->mChanged != 0) {
-            func_020ecc78(&clock->mMonthNumber, dateTime->mNow.mDateHour.mMonth);
-            func_020ecc78(&clock->mDayNumber, dateTime->mNow.mDateHour.mDay);
-            func_020ecc78(&clock->mHourNumber, dateTime->mNow.mDateHour.mHour);
-            func_020ecc78(&clock->mMinuteNumber, dateTime->mNow.mMinute);
+            SetNumberDisplayValue(&clock->mMonthNumber, dateTime->mNow.mDateHour.mMonth);
+            SetNumberDisplayValue(&clock->mDayNumber, dateTime->mNow.mDateHour.mDay);
+            SetNumberDisplayValue(&clock->mHourNumber, dateTime->mNow.mDateHour.mHour);
+            SetNumberDisplayValue(&clock->mMinuteNumber, dateTime->mNow.mMinute);
         }
         if (clock->mPrevPowCntBit15Clear == 1) {
             files = &gConsole->mClock3d;
@@ -101,10 +101,10 @@ void AdvanceDigitalClock(struct DigitalClock *clock) {
             SetLayerNceData(0, files->mImages);
             SetLayerPalette(0, files->mPalette);
             reloadTime = &gConsole->mClock;
-            func_020ecdcc(&clock->mMonthNumber, 0, 2, 0xe, 2, reloadTime->mNow.mDateHour.mMonth, 0, 0);
-            func_020ecdcc(&clock->mDayNumber, 0, 2, 0x11, 2, reloadTime->mNow.mDateHour.mDay, 0, 0);
-            func_020ecdcc(&clock->mHourNumber, 0, 2, 0x13, 2, reloadTime->mNow.mDateHour.mHour, 0, 0);
-            func_020ecdcc(&clock->mMinuteNumber, 0, 2, 0x16, 2, reloadTime->mNow.mMinute, 0, 0);
+            InitNumberDisplay(&clock->mMonthNumber, 0, 2, 0xe, 2, reloadTime->mNow.mDateHour.mMonth, 0, 0);
+            InitNumberDisplay(&clock->mDayNumber, 0, 2, 0x11, 2, reloadTime->mNow.mDateHour.mDay, 0, 0);
+            InitNumberDisplay(&clock->mHourNumber, 0, 2, 0x13, 2, reloadTime->mNow.mDateHour.mHour, 0, 0);
+            InitNumberDisplay(&clock->mMinuteNumber, 0, 2, 0x16, 2, reloadTime->mNow.mMinute, 0, 0);
         }
     }
     clock->mPrevPowCntBit15Clear = bit15Clear;

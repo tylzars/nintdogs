@@ -71,10 +71,10 @@ void InitDsJudge(struct DsJudgeScreen *screen) {
     SetLayerCellLayout(0, layout);
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
-    func_020ecdcc(&screen->mUnk_08, 0, 0x15, 4, 3, screen->mUnk_174.mUnk_00, 0, 0);
-    func_020ecdcc(&screen->mUnk_30, 0, 0x15, 8, 3, values->mUnk_04, 0, 0);
-    func_020ecdcc(&screen->mUnk_58, 0, 0x15, 0xc, 3, values->mUnk_08, 0, 0);
-    func_020ecdcc(&screen->mUnk_80, 0, 0x1f, 0x10, 4, values->mUnk_0c, 0, 0);
+    InitNumberDisplay(&screen->mUnk_08, 0, 0x15, 4, 3, screen->mUnk_174.mUnk_00, 0, 0);
+    InitNumberDisplay(&screen->mUnk_30, 0, 0x15, 8, 3, values->mUnk_04, 0, 0);
+    InitNumberDisplay(&screen->mUnk_58, 0, 0x15, 0xc, 3, values->mUnk_08, 0, 0);
+    InitNumberDisplay(&screen->mUnk_80, 0, 0x1f, 0x10, 4, values->mUnk_0c, 0, 0);
     InitSlideByOffset(&screen->mUnk_a8, 0, data_0214726c, 0, 0, -0x40, 8);
     InitSlideByOffset(&screen->mUnk_c8, 0, data_02147278, 1, 0, -0x40, 8);
     InitSlideByOffset(&screen->mUnk_e8, 0, data_02147260, 2, 0, -0x40, 8);

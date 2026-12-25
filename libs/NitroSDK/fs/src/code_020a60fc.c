@@ -393,7 +393,7 @@ s32 func_020a6200(s32 a0, s32 a1) {
             func_020abb48(v3);
             break;
         case 0x45:
-            func_0210ef0c();
+            RegisterBubbleItemCallbacks();
             break;
         default:
             v2->mUnk_30 = 0;

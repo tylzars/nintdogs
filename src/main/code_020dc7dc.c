@@ -535,7 +535,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             UpdateItemUseState(control);
             break;
         case 0xb:
-            func_020ec8f8(control);
+            UpdateDogInfoFieldState(control);
             break;
         case 0xc:
             UpdateOptionTopFieldState(control);
@@ -604,13 +604,13 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             UpdateAgilityEndFieldState(control);
             break;
         case 0x1e:
-            func_020ec89c(control);
+            UpdateFieldState30(control);
             break;
         case 0x1f:
-            func_020ec7ec(control);
+            UpdateFieldState31(control);
             break;
         case 0x20:
-            func_020ec844(control);
+            UpdateFieldState32(control);
             break;
         case 0x21:
             UpdateDogSelectState(control);

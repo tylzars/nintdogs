@@ -68,9 +68,9 @@ void LoadDcPointDisplay(s32 archiveId, struct DcPointPanel *dcPoint) {
     distance = GetDiscThrowDistance();
     framesLeft = data_02159e74->mUnk_04->mUnk_02;
     totalPoints = (u16) data_02159e94->mUnk_56;
-    func_020ecdcc(&dcPoint->mNoticeNumber, 0, 0, 0x17, 2, 0xa, 1, 0);
-    func_020ecdcc(&dcPoint->mDistanceNumber, 0, 0xa, 0x1b, 2, (u16) (distance >> 0xc), 0, 0);
+    InitNumberDisplay(&dcPoint->mNoticeNumber, 0, 0, 0x17, 2, 0xa, 1, 0);
+    InitNumberDisplay(&dcPoint->mDistanceNumber, 0, 0xa, 0x1b, 2, (u16) (distance >> 0xc), 0, 0);
     roundedFrames = framesLeft + 0x3b;
-    func_020ecdcc(&dcPoint->mSecondsNumber, 0, 0xa, 0x20, 2, (u16) (roundedFrames / 0x3c), 1, 0);
-    func_020ecdcc(&dcPoint->mTotalNumber, 0, 0xa, 0x23, 3, totalPoints, 1, 0);
+    InitNumberDisplay(&dcPoint->mSecondsNumber, 0, 0xa, 0x20, 2, (u16) (roundedFrames / 0x3c), 1, 0);
+    InitNumberDisplay(&dcPoint->mTotalNumber, 0, 0xa, 0x23, 3, totalPoints, 1, 0);
 }

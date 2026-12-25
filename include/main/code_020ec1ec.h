@@ -41,24 +41,25 @@ struct NumberDisplay {
     /* 24 */ s32 mHideLeadingZeros;
 };
 
-extern u16 data_021445f4[];
+extern u16 gEmptyFieldTagText[];
 
-void func_020ec1ec(void);
-s32 func_020ec38c(struct Unk0203b934_108 *a0);
-u16 *func_020ec610(s32 a0, s32 a1);
-struct Unk020dc008 *func_020ec730(struct Unk0207d42cB **a0);
-void func_020ec778(struct Unk020dc008 *a0);
-void func_020ec7e8(void);
-void func_020ec7ec(struct Unk0203b934_108 *a0);
-void func_020ec844(struct Unk0203b934_108 *a0);
-void func_020ec89c(struct Unk0203b934_108 *a0);
-void func_020ec8f8(struct Unk0203b934_108 *a0);
-s32 func_020ec9bc(void);
-struct Unk020ecb28 *func_020ecadc(struct Unk0207d42cB **a0);
-void func_020ecb28(struct Unk020ecb28 *a0);
-void func_020ecbf4(void);
-void func_020ecbf8(s32 a0);
-void func_020ecc2c(s32 a0);
-void func_020ecc60(s32 a0, struct Unk020ecc60 *a1, s32 a2, s32 a3, s32 a4);
-void func_020ecc78(struct NumberDisplay *a0, u32 a1);
-void func_020ecdcc(struct NumberDisplay *a0, s32 a1, s32 a2, u16 a3, u16 a4, s32 a5, s32 a6, u16 a7);
+void AddStarterItems(void);
+BOOL func_020ec38c(struct Unk0203b934_108 *a0);
+u16 *GetFieldTagText(s32 tag, s32 which);
+struct Unk020dc008 *CreateFieldMode11Work(struct Unk0207d42cB **heap);
+void UpdateFieldMode11Work(struct Unk020dc008 *work);
+void NopFieldMode11Work(void);
+void UpdateFieldState31(struct Unk0203b934_108 *field);
+void UpdateFieldState32(struct Unk0203b934_108 *field);
+void UpdateFieldState30(struct Unk0203b934_108 *field);
+void UpdateDogInfoFieldState(struct Unk0203b934_108 *field);
+s32 RunScanStopScreen(void);
+struct Unk020ecb28 *CreateFieldMode8005Work(struct Unk0207d42cB **heap);
+void UpdateFieldMode8005Work(struct Unk020ecb28 *work);
+void NopFieldMode8005Work(void);
+void SetSubBg2BlendLevel(s32 level);
+void SetSubObjBlendLevel(s32 level);
+void InitSlidingCell(s32 layer, struct Unk020ecc60 *slide, s32 cell, s32 offsetX, s32 offsetY);
+void SetNumberDisplayValue(struct NumberDisplay *display, u32 value);
+void InitNumberDisplay(struct NumberDisplay *display, s32 layer, s32 glyphEntry, u16 firstEntry, u16 digitCount,
+                       s32 value, s32 hideLeadingZeros, u16 hiddenDigitShift);

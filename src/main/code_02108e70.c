@@ -118,10 +118,10 @@ void InitAgPoint(struct AgPointScreen *screen) {
     SetLayerCellLayout(0, layout);
     SetLayerNceData(0, objBank);
     SetLayerPalette(0, palette);
-    func_020ecdcc(&screen->mUnk_18, 0, 0x18, 2, 2, screen->mUnk_b8, 0, 0);
-    func_020ecdcc(&screen->mTimeDigits, 0, 0x18, 7, 4, screen->mTimeHundredths, 0, 0);
-    func_020ecdcc(&screen->mUnk_68, 0, 0x18, 0xd, 4, screen->mUnk_c0, 0, 0);
-    func_020ecdcc(&screen->mUnk_90, 0, 0x22, 0x14, 4, screen->mUnk_c0, 0, 0);
+    InitNumberDisplay(&screen->mUnk_18, 0, 0x18, 2, 2, screen->mUnk_b8, 0, 0);
+    InitNumberDisplay(&screen->mTimeDigits, 0, 0x18, 7, 4, screen->mTimeHundredths, 0, 0);
+    InitNumberDisplay(&screen->mUnk_68, 0, 0x18, 0xd, 4, screen->mUnk_c0, 0, 0);
+    InitNumberDisplay(&screen->mUnk_90, 0, 0x22, 0x14, 4, screen->mUnk_c0, 0, 0);
     InitSlideByOffset(&screen->mUnk_c4, 0, data_021473b0, 1, 0, -0x40, 0x10);
     InitSlideByOffset(&screen->mUnk_e4, 0, data_0214736c, 0, -0x100, 0, 0x10);
     InitSlideByOffset(&screen->mUnk_104, 0, data_02147380, 0x11, 0, 0xc8, 0x10);
@@ -154,8 +154,8 @@ void AdvanceAgPoint(struct AgPointScreen *screen) {
         screen->mUnk_b8 = (s16) -data_02159e94->mUnk_64;
         scaledFrames = (s16) data_02159e94->mUnk_68 * (s16) 0x64;
         screen->mTimeHundredths = scaledFrames / 0x3c;
-        func_020ecc78(&screen->mUnk_18, screen->mUnk_b8);
-        func_020ecc78(&screen->mTimeDigits, screen->mTimeHundredths);
+        SetNumberDisplayValue(&screen->mUnk_18, screen->mUnk_b8);
+        SetNumberDisplayValue(&screen->mTimeDigits, screen->mTimeHundredths);
     }
     UpdateAgPointBg(0, screen);
     timer = screen->mBgTimer;

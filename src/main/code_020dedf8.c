@@ -159,13 +159,13 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             switch (v5) {
                 case 0:
                     if (GetTutorialStage() >= 1) {
-                        OpenMessageWindow(2, 0xc26, 1, func_020ec610, NULL);
+                        OpenMessageWindow(2, 0xc26, 1, GetFieldTagText, NULL);
                     } else {
-                        OpenMessageWindow(2, 0xc26, NULL, func_020ec610, NULL);
+                        OpenMessageWindow(2, 0xc26, NULL, GetFieldTagText, NULL);
                     }
                     break;
                 case 0x18:
-                    OpenMessageWindow(2, 0xc54, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc54, NULL, GetFieldTagText, NULL);
                     break;
                 case 0x19:
                     RequestWallpaperScene();
@@ -186,13 +186,13 @@ void EnterNextFieldState(struct Unk0203b934_108 *control) {
             v6 = control->mUnk_118;
             switch (v6) {
                 case 0x11:
-                    OpenMessageWindow(2, 0xc4e, 1, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc4e, 1, GetFieldTagText, NULL);
                     break;
                 case 0x16:
-                    OpenMessageWindow(2, 0xc52, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc52, NULL, GetFieldTagText, NULL);
                     break;
                 case 0x1a:
-                    OpenMessageWindow(2, 0xc58, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc58, NULL, GetFieldTagText, NULL);
                     break;
             }
             break;

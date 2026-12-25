@@ -309,14 +309,14 @@ void UpdateConsoleBeforeTransfer(void) {
             case 2:
                 if (gConsole->mFadeLevel < 0x10) {
                     gConsole->mFadeLevel += gConsole->mFadePerFrame;
-                    func_020ecc2c(gConsole->mFadeLevel);
+                    SetSubObjBlendLevel(gConsole->mFadeLevel);
                 }
                 break;
             case 0:
             case 3:
                 if (gConsole->mFadeLevel != 0) {
                     gConsole->mFadeLevel -= gConsole->mFadePerFrame;
-                    func_020ecc2c(gConsole->mFadeLevel);
+                    SetSubObjBlendLevel(gConsole->mFadeLevel);
                 }
                 break;
         }

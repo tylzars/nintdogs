@@ -9,36 +9,36 @@ struct Motion;
 struct Unk02081174;
 struct SoundEmitter;
 struct ItemObject;
-struct Unk0210e4acC;
-struct Unk0215a054B;
+struct BubbleWork;
+struct BalloonBurstPos;
 
-struct Unk0210e4acC {
-    /* 00 */ s16 mUnk_00;
+struct BubbleWork {
+    /* 00 */ s16 mSpawnTimer;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ s32 mUnk_0c;
+    /* 04 */ s32 mPresent;
+    /* 08 */ s32 mLaunchRequested;
+    /* 0c */ s32 mSize;
     /* 10 */ u8 pad_10[0x4];
-    /* 14 */ s32 mUnk_14;
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk02081174 *mUnk_1c;
+    /* 14 */ s32 mLifeTimer;
+    /* 18 */ s32 mRising;
+    /* 1c */ struct Unk02081174 *mEmitter;
 };
 
-struct Unk0215a054B {
-    /* 0 */ Vec3 mUnk_00;
+struct BalloonBurstPos {
+    /* 0 */ Vec3 mPos;
 };
 
-extern s16 data_0215a050;
-extern struct Unk0215a054B data_0215a054;
+extern s16 gBalloonBurstScale;
+extern struct BalloonBurstPos gBalloonBurstPos;
 
-void func_0210d5dc(struct ItemObject *a0, Vec3 *a1);
-void func_0210d688(struct ItemObject *a0, Vec3 *a1);
-void func_0210d788(struct ItemObject *a0, s32 a1);
-void func_0210d9e8(struct ItemObject *a0);
-void func_0210dae0(struct Unk02081174 *a0);
-void func_0210db4c(struct ItemObject *a0);
-void func_0210dbb4(struct ItemObject *a0);
-void func_0210dd28(struct ItemObject *a0);
-void func_0210dd34(struct ItemObject *a0, s32 *a1);
-void func_0210ddd0(struct ItemObject *a0);
-void func_0210de0c(struct ItemObject *a0);
+void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push);
+void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact);
+void PushBalloonFromItems(struct ItemObject *item, s32 radius);
+void BurstBalloon(struct ItemObject *item);
+void PlaceBalloonBurstEmitter(struct Unk02081174 *emitter);
+void EnterBalloonState(struct ItemObject *item);
+void EnterBalloonInView(struct ItemObject *item);
+void RemoveBalloon(struct ItemObject *item);
+void InitBalloonItem(struct ItemObject *item, s32 *heap);
+void UpdateBubbleMoveLevel(struct ItemObject *item);
+void UpdateBubbleState(struct ItemObject *item);

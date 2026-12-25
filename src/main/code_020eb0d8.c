@@ -94,7 +94,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             }
             control->mUnk_118 = 2;
             control->mUnk_30 = 0;
-            OpenMessageWindow(2, 0xc27, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc27, NULL, GetFieldTagText, NULL);
             SetKeepBlink(0);
             return;
         case 2:
@@ -113,7 +113,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             control->mUnk_118 = 4;
-            OpenMessageWindow(2, 0xc31, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc31, NULL, GetFieldTagText, NULL);
             return;
         case 4:
             func_02090460(0x45, 0);
@@ -121,7 +121,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             control->mUnk_118 = 5;
-            OpenMessageWindow(2, 0xc32, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc32, NULL, GetFieldTagText, NULL);
             return;
         case 5:
             if (gMessageWindow->mUnk_ac != 0) {
@@ -131,7 +131,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             control->mUnk_118 = 6;
-            OpenMessageWindow(2, 0xc33, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc33, NULL, GetFieldTagText, NULL);
             control->mUnk_3c = -4;
             control->mUnk_42 = 0;
             control->mUnk_40 = 0;
@@ -168,22 +168,22 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             switch (outcome) {
                 case 2:
                     control->mUnk_118 = 5;
-                    OpenMessageWindow(2, 0xc35, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc35, NULL, GetFieldTagText, NULL);
                     func_02028fd4(dog, 0x55, 1);
                     return;
                 case 4:
                     control->mUnk_118 = 5;
-                    OpenMessageWindow(2, 0xc37, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc37, NULL, GetFieldTagText, NULL);
                     func_02028fd4(dog, 0x55, 1);
                     return;
                 case 3:
                     control->mUnk_118 = 9;
-                    OpenMessageWindow(2, 0xc34, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc34, NULL, GetFieldTagText, NULL);
                     func_02028fd4(dog, 0x55, 1);
                     return;
                 case 5:
                     control->mUnk_118 = 0xa;
-                    OpenMessageWindow(2, 0xc38, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc38, NULL, GetFieldTagText, NULL);
                     return;
                 case 0:
                 case 1:
@@ -196,7 +196,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             control->mUnk_118 = 5;
-            OpenMessageWindow(2, 0xc36, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc36, NULL, GetFieldTagText, NULL);
             return;
         case 0xa:
             if (gMessageWindow->mIsClosed == 0) {
@@ -226,11 +226,11 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                     return;
                 case 0:
                     control->mUnk_118 = 0xd;
-                    OpenMessageWindow(2, 0xc39, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(2, 0xc39, NULL, GetFieldTagText, NULL);
                     return;
             }
             control->mUnk_118 = 0xc;
-            OpenMessageWindow(2, 0xc3a, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc3a, NULL, GetFieldTagText, NULL);
             return;
         case 0xc:
             if (gMessageWindow->mIsClosed == 0) {
@@ -252,7 +252,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                     namedDog = func_01ffdb08(control->mUnk_11c);
                     dogData = func_0202816c(namedDog);
                     control->mUnk_118 = 0xe;
-                    OpenMessageWindow(0, 0x4b0, NULL, func_020ec610, NULL);
+                    OpenMessageWindow(0, 0x4b0, NULL, GetFieldTagText, NULL);
                     SetDogName(dogData, GetKeyboardText());
                     if (GetTutorialStage() == 1) {
                         func_02027cbc(namedDog, 5);
@@ -286,10 +286,10 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             CloseMessageWindow();
             control->mUnk_118 = 0xf;
             if (GetTutorialStage() == 1) {
-                OpenMessageWindow(2, 0xc3b, 1, func_020ec610, NULL);
+                OpenMessageWindow(2, 0xc3b, 1, GetFieldTagText, NULL);
                 return;
             }
-            OpenMessageWindow(2, 0xc3b, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc3b, NULL, GetFieldTagText, NULL);
             return;
         case 0xf:
             if (gMessageWindow->mIsClosed == 0) {
@@ -317,7 +317,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             control->mUnk_30 = 0;
             SetKeepBlink(2);
             SetKeepTouchEnabled(0);
-            OpenMessageWindow(2, 0xc4e, 2, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc4e, 2, GetFieldTagText, NULL);
             return;
         case 0x12:
             waitFrames = control->mUnk_30;
@@ -344,7 +344,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             }
             control->mUnk_118 = 0x14;
             control->mUnk_30 = 0;
-            OpenMessageWindow(2, 0xc50, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc50, NULL, GetFieldTagText, NULL);
             return;
         case 0x14:
             func_02090460(0x46, 0);
@@ -353,7 +353,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             }
             control->mUnk_118 = 0x15;
             control->mUnk_30 = 0;
-            OpenMessageWindow(2, 0xc51, NULL, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc51, NULL, GetFieldTagText, NULL);
             return;
         case 0x15:
             if (gMessageWindow->mIsClosed == 0) {
@@ -391,7 +391,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             signalDog = func_01ffdb08(data_02159e94->mUnk_11c);
             control->mUnk_118 = 0x17;
             control->mUnk_30 = 0;
-            OpenMessageWindow(2, 0xc52, 1, func_020ec610, NULL);
+            OpenMessageWindow(2, 0xc52, 1, GetFieldTagText, NULL);
             func_02028fd4(signalDog, 0x56, 1);
             control->mUnk_124 = 0;
             return;
@@ -400,7 +400,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             if (func_02044878() != 0) {
                 control->mUnk_118 = 0x16;
                 control->mUnk_30 = 0;
-                OpenMessageWindow(2, 0xc52, NULL, func_020ec610, NULL);
+                OpenMessageWindow(2, 0xc52, NULL, GetFieldTagText, NULL);
                 return;
             }
             if (control->mUnk_30 < 0x2a30) {
@@ -478,7 +478,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             }
             control->mUnk_118 = 0x1d;
             control->mUnk_30 = 0;
-            OpenMessageWindow(0, 0x4b0, NULL, func_020ec610, NULL);
+            OpenMessageWindow(0, 0x4b0, NULL, GetFieldTagText, NULL);
             return;
         case 0x1d:
             if (gMessageWindow->mState != 2) {
@@ -490,7 +490,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             func_02027cbc(trainedDog, 5);
             func_02028174(trainedDog);
             func_02041e98((s8) data_02159e94->mUnk_11c);
-            func_020ec1ec();
+            AddStarterItems();
             WriteDogSaveFooters(data_02159e94->mUnk_11c);
             WriteSaveEntryFooter(0, 0, 0);
             StartSaveQueue();

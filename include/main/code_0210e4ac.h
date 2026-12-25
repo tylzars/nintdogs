@@ -14,27 +14,27 @@ struct Unk0207d42cB;
 struct SoundEmitter;
 struct ItemObject;
 struct Unk02159e0c;
-struct Unk0215a064;
+struct BubbleBurstPos;
 struct Unk0215a070;
 
-struct Unk0215a064 {
-    /* 0 */ Vec3 mUnk_00;
+struct BubbleBurstPos {
+    /* 0 */ Vec3 mPos;
 };
 
-extern s16 data_0215a060;
-extern struct Unk0215a064 data_0215a064;
+extern s16 gBubbleBurstScale;
+extern struct BubbleBurstPos gBubbleBurstPos;
 
-void func_0210e4ac(struct ItemObject *a0);
-void func_0210e8dc(struct ItemObject *a0);
-void func_0210e99c(struct ItemObject *a0);
-void func_0210eb1c(struct ItemObject *a0);
-void func_0210ebdc(struct Unk02081174 *a0);
-void func_0210ec74(struct Unk02081174 *a0);
-void func_0210ed0c(struct ItemObject *a0);
-void func_0210edfc(struct ItemObject *a0);
-void func_0210ee70(struct ItemObject *a0, struct Unk0207d42cB **a1);
-void func_0210ef0c(void);
-void func_0210ef28(struct Unk02159e0c *a0);
-void func_0210efa4(struct Unk02159e0c *a0);
-s32 func_0210f094(struct ItemObject *a0);
-void func_0210f0ac(struct ItemObject *a0);
+void UpdateBubbleState3(struct ItemObject *item);
+void UpdateBubbleState2(struct ItemObject *item);
+void BlowBubble(struct ItemObject *item);
+void BurstBubble(struct ItemObject *item);
+void PlaceBubbleRecycleEmitter(struct Unk02081174 *emitter);
+void PlaceBubbleBurstEmitter(struct Unk02081174 *emitter);
+void EnterBubbleState(struct ItemObject *item);
+void RemoveBubble(struct ItemObject *item);
+void InitBubbleItem(struct ItemObject *item, struct Unk0207d42cB **heap);
+void RegisterBubbleItemCallbacks(void);
+void LoadBubbleModels(struct Unk02159e0c *list);
+void CreateBubbleItems(struct Unk02159e0c *list);
+BOOL IsBubblePresent(struct ItemObject *item);
+void UpdateCarState(struct ItemObject *item);

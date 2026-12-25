@@ -2,4 +2,4 @@
 
 #include "types.h"
 
-void func_0210f748(void);
+void NopGrabCar(void);

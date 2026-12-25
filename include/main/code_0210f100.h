@@ -4,4 +4,4 @@
 
 struct ItemObject;
 
-void func_0210f100(struct ItemObject *a0);
+void UpdateDrivingCar(struct ItemObject *item);

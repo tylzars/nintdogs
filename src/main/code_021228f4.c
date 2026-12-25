@@ -153,9 +153,9 @@ void InitFriendInfoScene(struct FriendInfoScene *scene) {
                                  dogIcon.mPalette, 0, 0);
         }
     }
-    func_020ecdcc(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mUnk_00.mBirthMonth, 1, 0);
-    func_020ecdcc(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mUnk_00.mBirthDay, 1, 0);
-    func_020ecdcc(&self->mUnk_b4, 2, 0x1f, 0x1a, 5, profile->mUnk_00.mUnk_08, 1, 0);
+    InitNumberDisplay(&self->mBirthMonthText, 2, 0x2b, 0x15, 2, profile->mUnk_00.mBirthMonth, 1, 0);
+    InitNumberDisplay(&self->mBirthDayText, 2, 0x2b, 0x18, 2, profile->mUnk_00.mBirthDay, 1, 0);
+    InitNumberDisplay(&self->mUnk_b4, 2, 0x1f, 0x1a, 5, profile->mUnk_00.mUnk_08, 1, 0);
     for (i = 0; i < 0x37; i++) {
         SetCellVisible(2, (u16) i, FALSE);
     }

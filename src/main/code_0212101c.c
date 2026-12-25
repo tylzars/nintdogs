@@ -80,8 +80,8 @@ void DrawOptionBirthScene(struct OptionBirthScene *scene) {
             }
         }
     }
-    func_020ecdcc(&scene->mMonthText, 2, 0xa, 0x16, 2, scene->mProfile.mBirthMonth, 1, 0);
-    func_020ecdcc(&scene->mDayText, 2, 0xa, 0x18, 2, scene->mProfile.mBirthDay, 1, 0);
+    InitNumberDisplay(&scene->mMonthText, 2, 0xa, 0x16, 2, scene->mProfile.mBirthMonth, 1, 0);
+    InitNumberDisplay(&scene->mDayText, 2, 0xa, 0x18, 2, scene->mProfile.mBirthDay, 1, 0);
 }
 
 // Steps the birth month or day with wrap, keeping the day within the month.

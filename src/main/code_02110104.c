@@ -20,219 +20,220 @@
 #include "itcm/code_01ff8058.h"
 #include "main/code_0210f74c.h"
 #include "main/code_0211078c.h"
+#define HELI_HEIGHT_MAX 0x9f80
 
-void func_02110104(struct ItemObject *a0) {
-    struct Unk02110104E *v1;
-    s32 v2;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    s32 v14;
-    s32 v15;
-    s32 v16;
-    Vec3 *v17;
-    s32 v18;
-    Vec3 *v19;
-    s32 v20;
-    s32 v21;
-    s32 v22;
-    s32 v23;
-    Vec3 *v24;
-    Vec3 *v25;
-    s32 v26;
-    s32 v27;
-    s32 *v28;
-    s32 v29;
-    s32 v30;
-    Vec3 *v31;
-    s32 v32;
-    Vec3 *v35;
-    s32 v36;
-    s32 v37;
-    s32 v38;
-    s32 v39;
-    s32 v40;
-    s32 v41;
-    s32 v42;
-    s32 v43;
-    s32 v44;
-    s32 v45;
-    s32 v46;
-    s32 v47;
-    Vec3 *v48;
-    Vec3 *v49;
-    s32 v50;
-    Vec3 *v51;
-    s32 v52;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
+void UpdateHeliFlight(struct ItemObject *item) {
+    struct HeliWork *work;
+    s32 lift;
+    s32 frames;
+    s32 level;
+    s32 fading;
+    s32 tick;
+    s32 ratio;
+    s32 doubleLift;
+    s32 steer;
+    s32 keys;
+    Vec3 *lowerVec;
+    s32 lowY;
+    Vec3 *raiseVec;
+    s32 highY;
+    s32 pitch;
+    s32 frontZ;
+    s32 frontY;
+    Vec3 *minusVec;
+    Vec3 *plusVec;
+    s32 drop;
+    s32 rise;
+    s32 *velY;
+    s32 tilt;
+    s32 tiltGain;
+    Vec3 *drive;
+    s32 thrust;
+    Vec3 *velocity;
+    s32 velZ;
+    s32 velX;
+    s32 speed;
+    s32 shrink;
+    s32 cappedX;
+    s32 cappedZ;
+    s32 dragX;
+    s32 lossX;
+    s32 restX;
+    s32 dragZ;
+    s32 lossZ;
+    s32 restZ;
+    Vec3 *frontUnit;
+    Vec3 *sideUnit;
+    s32 negFrontX;
+    Vec3 *pos;
+    s32 height;
+    Vec3 side;
+    Vec3 upAxis;
+    Vec3 front;
+    Vec3 flatFront;
 
-    v1 = a0->mWork;
-    func_02044980(a0->mStatus.mUnk_10);
-    v2 = FX_Div(v1->mUnk_04 << 0xc, 0x32000);
-    SetVec3_inline(&b24, a0->mMotion.mRotation.mRows[0].x, a0->mMotion.mRotation.mRows[0].y,
-                   a0->mMotion.mRotation.mRows[0].z);
-    SetVec3_inline(&b36, a0->mMotion.mRotation.mRows[1].x, a0->mMotion.mRotation.mRows[1].y,
-                   a0->mMotion.mRotation.mRows[1].z);
-    SetVec3_inline(&b48, a0->mMotion.mRotation.mRows[2].x, a0->mMotion.mRotation.mRows[2].y,
-                   a0->mMotion.mRotation.mRows[2].z);
-    v9 = v1->mUnk_00 + 1;
-    v1->mUnk_00 = v9 % 0xffff;
+    work = item->mWork;
+    func_02044980(item->mStatus.mUnk_10);
+    lift = FX_Div(work->mLiftLevel << 0xc, 0x32000);
+    SetVec3_inline(&side, item->mMotion.mRotation.mRows[0].x, item->mMotion.mRotation.mRows[0].y,
+                   item->mMotion.mRotation.mRows[0].z);
+    SetVec3_inline(&upAxis, item->mMotion.mRotation.mRows[1].x, item->mMotion.mRotation.mRows[1].y,
+                   item->mMotion.mRotation.mRows[1].z);
+    SetVec3_inline(&front, item->mMotion.mRotation.mRows[2].x, item->mMotion.mRotation.mRows[2].y,
+                   item->mMotion.mRotation.mRows[2].z);
+    frames = work->mFlightFrames + 1;
+    work->mFlightFrames = frames % 0xffff;
     if ((u16) (gKeyState.mDown & 1) != 0) {
-        v10 = v1->mUnk_04;
-        if (v10 < 0x3c) {
-            v1->mUnk_04 = v10 + 1;
+        level = work->mLiftLevel;
+        if (level < 0x3c) {
+            work->mLiftLevel = level + 1;
         }
     } else {
-        v11 = v1->mUnk_04;
-        if (v11 > 0) {
-            v12 = v1->mUnk_00;
-            if (v12 % 2 == 0) {
-                v1->mUnk_04 = v11 - 1;
+        fading = work->mLiftLevel;
+        if (fading > 0) {
+            tick = work->mFlightFrames;
+            if (tick % 2 == 0) {
+                work->mLiftLevel = fading - 1;
             }
         }
     }
-    if (v1->mUnk_04 > 0x32) {
-        v1->mUnk_04 = 0x32;
+    if (work->mLiftLevel > 0x32) {
+        work->mLiftLevel = 0x32;
     }
-    v13 = FX_Div(v1->mUnk_04 << 0xc, 0x32000);
-    v14 = v2 << 1;
-    v1->mUnk_08 = MUL_FIXED12_ROUNDED(v13, 0x2000);
-    v1->mUnk_0c += v1->mUnk_08;
-    v15 = MUL_FIXED12_ROUNDED_S64(v14, 0x29);
-    if (v15 > 0x29) {
-        v15 = 0x29;
+    ratio = FX_Div(work->mLiftLevel << 0xc, 0x32000);
+    doubleLift = lift << 1;
+    work->mRotorPerFrame = MUL_FIXED12_ROUNDED(ratio, 0x2000);
+    work->mRotorAngle += work->mRotorPerFrame;
+    steer = MUL_FIXED12_ROUNDED_S64(doubleLift, 0x29);
+    if (steer > 0x29) {
+        steer = 0x29;
     }
-    v16 = gKeyState.mDown;
-    if ((u16) (v16 & 0x40) != 0) {
-        v17 = &b48;
-        func_01ff832c(-v15, &b36, v17, v17);
+    keys = gKeyState.mDown;
+    if ((u16) (keys & 0x40) != 0) {
+        lowerVec = &front;
+        func_01ff832c(-steer, &upAxis, lowerVec, lowerVec);
     } else {
-        v18 = b48.y;
-        if (v18 < -0x14) {
-            b48.y = v18 + 0x14;
+        lowY = front.y;
+        if (lowY < -0x14) {
+            front.y = lowY + 0x14;
         }
     }
     if ((u16) (gKeyState.mDown & 0x80) != 0) {
-        v19 = &b48;
-        func_01ff832c(v15, &b36, v19, v19);
+        raiseVec = &front;
+        func_01ff832c(steer, &upAxis, raiseVec, raiseVec);
     } else {
-        v20 = b48.y;
-        if (v20 > 0x14) {
-            b48.y = v20 - 0x14;
+        highY = front.y;
+        if (highY > 0x14) {
+            front.y = highY - 0x14;
         }
     }
-    v21 = b48.y;
-    if (v21 > 0x800 || v21 < -0x800) {
-        v22 = a0->mMotion.mRotation.mRows[2].z;
-        v23 = a0->mMotion.mRotation.mRows[2].y;
-        b48.x = a0->mMotion.mRotation.mRows[2].x;
-        b48.y = v23;
-        b48.z = v22;
+    pitch = front.y;
+    if (pitch > 0x800 || pitch < -0x800) {
+        frontZ = item->mMotion.mRotation.mRows[2].z;
+        frontY = item->mMotion.mRotation.mRows[2].y;
+        front.x = item->mMotion.mRotation.mRows[2].x;
+        front.y = frontY;
+        front.z = frontZ;
     }
     if ((u16) (gKeyState.mDown & 0x10) != 0) {
-        v24 = &b48;
-        func_01ff832c(-v15 << 1, &b24, v24, v24);
+        minusVec = &front;
+        func_01ff832c(-steer << 1, &side, minusVec, minusVec);
     }
     if ((u16) (gKeyState.mDown & 0x20) != 0) {
-        v25 = &b48;
-        func_01ff832c(v15 << 1, &b24, v25, v25);
+        plusVec = &front;
+        func_01ff832c(steer << 1, &side, plusVec, plusVec);
     }
-    v26 = 0x1000 - v2;
-    v27 = MUL_FIXED12_ROUNDED_S64(v2, 6);
-    a0->mMotion.mVelocity.y += (v27 - MUL_FIXED12_ROUNDED_S64(v26, 0x12));
-    v28 = &a0->mMotion.mVelocity.y;
-    if (a0->mMotion.mVelocity.y < 0) {
-        *v28 += v27;
-        if (a0->mMotion.mPos.y < 0x1000) {
-            *v28 += v27;
+    drop = 0x1000 - lift;
+    rise = MUL_FIXED12_ROUNDED_S64(lift, 6);
+    item->mMotion.mVelocity.y += (rise - MUL_FIXED12_ROUNDED_S64(drop, 0x12));
+    velY = &item->mMotion.mVelocity.y;
+    if (item->mMotion.mVelocity.y < 0) {
+        *velY += rise;
+        if (item->mMotion.mPos.y < 0x1000) {
+            *velY += rise;
         }
-        if (a0->mMotion.mPos.y < 0x800) {
-            a0->mMotion.mVelocity.y += v27;
+        if (item->mMotion.mPos.y < 0x800) {
+            item->mMotion.mVelocity.y += rise;
         }
     }
-    v29 = b48.y;
-    v30 = MUL_FIXED12_ROUNDED_S64(v2, 0xa) << 2;
-    v31 = &b60;
-    *v31 = b48;
-    v32 = -MUL_FIXED12_ROUNDED_S64(v29, v30);
-    b60.y = 0;
-    v35 = &a0->mMotion.mVelocity;
-    b60.x = MulFixedRounded_inline2(b60.x, v32);
-    b60.y = MulFixedRounded_inline2(b60.y, v32);
-    b60.z = MulFixedRounded_inline2(b60.z, v32);
-    VEC_Add(v31, v35, v35);
-    v36 = a0->mMotion.mVelocity.z;
-    v37 = a0->mMotion.mVelocity.x;
-    v38 = FX_Sqrt(MUL_FIXED12_ROUNDED_S64(v37, v37) + MUL_FIXED12_ROUNDED_S64(v36, v36));
-    if (v38 > 0x1ec) {
-        v39 = FX_Div(0x1ec, v38);
-        v40 = a0->mMotion.mVelocity.x;
-        a0->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED_S64(v40, v39);
-        v41 = a0->mMotion.mVelocity.z;
-        a0->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED_S64(v41, v39);
+    tilt = front.y;
+    tiltGain = MUL_FIXED12_ROUNDED_S64(lift, 0xa) << 2;
+    drive = &flatFront;
+    *drive = front;
+    thrust = -MUL_FIXED12_ROUNDED_S64(tilt, tiltGain);
+    flatFront.y = 0;
+    velocity = &item->mMotion.mVelocity;
+    flatFront.x = MulFixedRounded_inline2(flatFront.x, thrust);
+    flatFront.y = MulFixedRounded_inline2(flatFront.y, thrust);
+    flatFront.z = MulFixedRounded_inline2(flatFront.z, thrust);
+    VEC_Add(drive, velocity, velocity);
+    velZ = item->mMotion.mVelocity.z;
+    velX = item->mMotion.mVelocity.x;
+    speed = FX_Sqrt(MUL_FIXED12_ROUNDED_S64(velX, velX) + MUL_FIXED12_ROUNDED_S64(velZ, velZ));
+    if (speed > 0x1ec) {
+        shrink = FX_Div(0x1ec, speed);
+        cappedX = item->mMotion.mVelocity.x;
+        item->mMotion.mVelocity.x = MUL_FIXED12_ROUNDED_S64(cappedX, shrink);
+        cappedZ = item->mMotion.mVelocity.z;
+        item->mMotion.mVelocity.z = MUL_FIXED12_ROUNDED_S64(cappedZ, shrink);
     }
-    v42 = a0->mMotion.mVelocity.x;
-    v43 = v42 >> 6;
-    if (v43 > 0) {
-        a0->mMotion.mVelocity.x = v42 - v43;
+    dragX = item->mMotion.mVelocity.x;
+    lossX = dragX >> 6;
+    if (lossX > 0) {
+        item->mMotion.mVelocity.x = dragX - lossX;
     } else {
-        if (v42 > 0) {
-            a0->mMotion.mVelocity.x = v42 - 1;
+        if (dragX > 0) {
+            item->mMotion.mVelocity.x = dragX - 1;
         }
-        v44 = a0->mMotion.mVelocity.x;
-        if (v44 < 0) {
-            a0->mMotion.mVelocity.x = v44 + 1;
+        restX = item->mMotion.mVelocity.x;
+        if (restX < 0) {
+            item->mMotion.mVelocity.x = restX + 1;
         }
     }
-    v45 = a0->mMotion.mVelocity.z;
-    v46 = v45 >> 6;
-    if (v46 > 0) {
-        a0->mMotion.mVelocity.z = v45 - v46;
+    dragZ = item->mMotion.mVelocity.z;
+    lossZ = dragZ >> 6;
+    if (lossZ > 0) {
+        item->mMotion.mVelocity.z = dragZ - lossZ;
     } else {
-        if (v45 > 0) {
-            a0->mMotion.mVelocity.z = v45 - 1;
+        if (dragZ > 0) {
+            item->mMotion.mVelocity.z = dragZ - 1;
         }
-        v47 = a0->mMotion.mVelocity.z;
-        if (v47 < 0) {
-            a0->mMotion.mVelocity.z = v47 + 1;
+        restZ = item->mMotion.mVelocity.z;
+        if (restZ < 0) {
+            item->mMotion.mVelocity.z = restZ + 1;
         }
     }
-    if (a0->mMotion.mVelocity.y > 0x148) {
-        a0->mMotion.mVelocity.y = 0x148;
+    if (item->mMotion.mVelocity.y > 0x148) {
+        item->mMotion.mVelocity.y = 0x148;
     }
-    v48 = &b48;
-    VEC_Normalize(v48, v48);
-    v49 = &b24;
-    v50 = -b48.x;
-    b24.x = b48.z;
-    b24.z = v50;
-    VEC_Normalize(v49, v49);
-    VEC_CrossProduct(&b48, &b24, &b36);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    v51 = &a0->mMotion.mPos;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b36.x;
-    a0->mMotion.mRotation.mRows[1].y = b36.y;
-    a0->mMotion.mRotation.mRows[1].z = b36.z;
-    a0->mMotion.mRotation.mRows[2].x = b48.x;
-    a0->mMotion.mRotation.mRows[2].y = b48.y;
-    a0->mMotion.mRotation.mRows[2].z = b48.z;
-    VEC_Add(v51, &a0->mMotion.mVelocity, v51);
-    func_020aff08(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
-                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_021108b8, 0, func_021107c8,
+    frontUnit = &front;
+    VEC_Normalize(frontUnit, frontUnit);
+    sideUnit = &side;
+    negFrontX = -front.x;
+    side.x = front.z;
+    side.z = negFrontX;
+    VEC_Normalize(sideUnit, sideUnit);
+    VEC_CrossProduct(&front, &side, &upAxis);
+    item->mMotion.mRotation.mRows[0].x = side.x;
+    pos = &item->mMotion.mPos;
+    item->mMotion.mRotation.mRows[0].y = side.y;
+    item->mMotion.mRotation.mRows[0].z = side.z;
+    item->mMotion.mRotation.mRows[1].x = upAxis.x;
+    item->mMotion.mRotation.mRows[1].y = upAxis.y;
+    item->mMotion.mRotation.mRows[1].z = upAxis.z;
+    item->mMotion.mRotation.mRows[2].x = front.x;
+    item->mMotion.mRotation.mRows[2].y = front.y;
+    item->mMotion.mRotation.mRows[2].z = front.z;
+    VEC_Add(pos, &item->mMotion.mVelocity, pos);
+    func_020aff08(item, item->mRadius, &item->mHalfExtents, &item->mFaceWeights,
+                  func_020b1d6c(item->mStatus.mActiveFrames, item->mRadius), func_021108b8, NULL, func_021107c8,
                   (s32(*)()) func_021107b4, func_0211078c);
-    if (a0->mMotion.mPos.y >= 0x9f80) {
-        a0->mMotion.mPos.y = 0x9f80;
-        a0->mMotion.mVelocity.y = 0;
+    if (item->mMotion.mPos.y >= HELI_HEIGHT_MAX) {
+        item->mMotion.mPos.y = HELI_HEIGHT_MAX;
+        item->mMotion.mVelocity.y = 0;
     }
-    v52 = FX_Div(a0->mMotion.mPos.y, 0x9f80);
-    a0->mStatus.mShadowScale = 0x7d0 - MUL_FIXED12_ROUNDED_S64(v52, 0x3e8);
-    SetItemScale_inline(a0->mShadow, a0->mStatus.mShadowScale);
-    func_0208b3dc(&a0->mSound, 4, v1->mUnk_08);
+    height = FX_Div(item->mMotion.mPos.y, HELI_HEIGHT_MAX);
+    item->mStatus.mShadowScale = 0x7d0 - MUL_FIXED12_ROUNDED_S64(height, 0x3e8);
+    SetItemScale_inline(item->mShadow, item->mStatus.mShadowScale);
+    func_0208b3dc(&item->mSound, 4, work->mRotorPerFrame);
 }

@@ -30,33 +30,33 @@
 #include "main/code_0210b39c.h"
 #include "main/code_0210d5dc.h"
 
-void func_0210d51c(struct ItemObject *a0, Vec3 *a1) {
-    s32 v7;
-    s32 v6;
-    s32 v5;
-    s32 v4;
-    s32 v3;
-    struct Unk0210d178B *v2;
-    Vec3 *v1;
+void BounceBalloonOffWall(struct ItemObject *item, Vec3 *push) {
+    s32 scaled;
+    s32 speed;
+    s32 absX;
+    s32 scale;
+    s32 absZ;
+    struct Unk0210d178B *work;
+    Vec3 *pos;
 
-    v1 = &a0->mMotion.mPos;
-    v2 = a0->mWork;
-    VEC_Add(v1, a1, v1);
-    a0->mMotion.mVelocity.x += a1->x;
-    a0->mMotion.mVelocity.z += a1->z;
-    v3 = a0->mMotion.mVelocity.z;
-    v4 = a0->mModelObject.mScale.x;
-    v5 = a0->mMotion.mVelocity.x;
-    if (v3 <= 0) {
-        v3 = -v3;
+    pos = &item->mMotion.mPos;
+    work = item->mWork;
+    VEC_Add(pos, push, pos);
+    item->mMotion.mVelocity.x += push->x;
+    item->mMotion.mVelocity.z += push->z;
+    absZ = item->mMotion.mVelocity.z;
+    scale = item->mModelObject.mScale.x;
+    absX = item->mMotion.mVelocity.x;
+    if (absZ <= 0) {
+        absZ = -absZ;
     }
-    if (v5 <= 0) {
-        v5 = -v5;
+    if (absX <= 0) {
+        absX = -absX;
     }
-    v6 = v5 + v3;
-    v7 = MUL_FIXED12_ROUNDED(v6, v4);
-    if (v2->mUnk_14 != 0) {
+    speed = absX + absZ;
+    scaled = MUL_FIXED12_ROUNDED(speed, scale);
+    if (work->mUnk_14 != 0) {
         return;
     }
-    func_0208b948(&a0->mSound, 1, MUL_FIXED12_ROUNDED(v7, v4));
+    func_0208b948(&item->mSound, 1, MUL_FIXED12_ROUNDED(scaled, scale));
 }

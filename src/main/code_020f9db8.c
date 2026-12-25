@@ -92,7 +92,7 @@ void InitScriptSlide(struct Unk020f4f70 *script) {
         if (objectId == 0xffff) {
             break;
         }
-        func_020ecc60(2, slide, objectId, 0x100, 0);
+        InitSlidingCell(2, slide, objectId, 0x100, 0);
         slide++;
         nextId++;
     }

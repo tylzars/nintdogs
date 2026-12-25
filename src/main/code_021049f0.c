@@ -221,8 +221,8 @@ void InitAnalogClockPanel(struct AnalogClockPanel *panel) {
     SetLayerNceData(0, layout->mImages);
     SetLayerPalette(0, layout->mPalette);
     time = &gConsole->mClock;
-    func_020ecdcc(&panel->mMonthNumber, 0, 4, 0xf, 2, time->mNow.mDateHour.mMonth, 0, 0xc);
-    func_020ecdcc(&panel->mDayNumber, 0, 4, 0x12, 2, time->mNow.mDateHour.mDay, 0, 0xc);
+    InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, time->mNow.mDateHour.mMonth, 0, 0xc);
+    InitNumberDisplay(&panel->mDayNumber, 0, 4, 0x12, 2, time->mNow.mDateHour.mDay, 0, 0xc);
     panel->mUnk_00 = 0;
     panel->mReloadPending = TRUE;
 }
@@ -237,8 +237,8 @@ void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel) {
     if (isHidden == 0) {
         time = &gConsole->mClock;
         if (time->mChanged != 0) {
-            func_020ecc78(&panel->mMonthNumber, time->mNow.mDateHour.mMonth);
-            func_020ecc78(&panel->mDayNumber, time->mNow.mDateHour.mDay);
+            SetNumberDisplayValue(&panel->mMonthNumber, time->mNow.mDateHour.mMonth);
+            SetNumberDisplayValue(&panel->mDayNumber, time->mNow.mDateHour.mDay);
         }
         DrawClockHands(0, 1, 2, CLOCK_HAND_NONE);
         if (panel->mReloadPending == 1) {
@@ -248,8 +248,8 @@ void AdvanceAnalogClockPanel(struct AnalogClockPanel *panel) {
             SetLayerNceData(0, layout->mImages);
             SetLayerPalette(0, layout->mPalette);
             now = &gConsole->mClock;
-            func_020ecdcc(&panel->mMonthNumber, 0, 4, 0xf, 2, now->mNow.mDateHour.mMonth, 0, 0xc);
-            func_020ecdcc(&panel->mDayNumber, 0, 4, 0x12, 2, now->mNow.mDateHour.mDay, 0, 0xc);
+            InitNumberDisplay(&panel->mMonthNumber, 0, 4, 0xf, 2, now->mNow.mDateHour.mMonth, 0, 0xc);
+            InitNumberDisplay(&panel->mDayNumber, 0, 4, 0x12, 2, now->mNow.mDateHour.mDay, 0, 0xc);
         }
     }
     panel->mReloadPending = isHidden;

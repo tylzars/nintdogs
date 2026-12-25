@@ -146,11 +146,11 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
     v22 = gConsole;
     v23 = v22->mClock.mNow.mDateHour.mYear;
     v24 = &v22->mClock;
-    func_020ecdcc(&clockScene->mYearDigits, 2, 0x15, 0x20, 4, v23, 0, 0);
-    func_020ecdcc(&clockScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
-    func_020ecdcc(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
-    func_020ecdcc(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
-    func_020ecdcc(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
+    InitNumberDisplay(&clockScene->mYearDigits, 2, 0x15, 0x20, 4, v23, 0, 0);
+    InitNumberDisplay(&clockScene->mMonthDigits, 2, 0x15, 0x24, 2, v24->mNow.mDateHour.mMonth, 0, 0);
+    InitNumberDisplay(&clockScene->mDayDigits, 2, 0x15, 0x27, 2, v24->mNow.mDateHour.mDay, 0, 0);
+    InitNumberDisplay(&clockScene->mHourDigits, 2, 0x15, 0x29, 2, v24->mNow.mDateHour.mHour, 0, 0);
+    InitNumberDisplay(&clockScene->mMinuteDigits, 2, 0x15, 0x2c, 2, v24->mNow.mMinute, 0, 0);
     SetCellVisible(2, 0x1f, 0);
     v25 = IsClockStyleA();
     SetCellListVisible(2, gClockAnalogCells, v25);
@@ -187,12 +187,12 @@ void UpdateHomeClockScene(struct HomeClockScene *clock) {
 
     time = &gConsole->mClock;
     if (time->mChanged != 0) {
-        func_020ecc78(&clock->mYearDigits, time->mNow.mDateHour.mYear);
-        func_020ecc78(&clock->mMonthDigits, time->mNow.mDateHour.mMonth);
-        func_020ecc78(&clock->mDayDigits, time->mNow.mDateHour.mDay);
+        SetNumberDisplayValue(&clock->mYearDigits, time->mNow.mDateHour.mYear);
+        SetNumberDisplayValue(&clock->mMonthDigits, time->mNow.mDateHour.mMonth);
+        SetNumberDisplayValue(&clock->mDayDigits, time->mNow.mDateHour.mDay);
         if (IsClockStyleA() == 0) {
-            func_020ecc78(&clock->mHourDigits, time->mNow.mDateHour.mHour);
-            func_020ecc78(&clock->mMinuteDigits, time->mNow.mMinute);
+            SetNumberDisplayValue(&clock->mHourDigits, time->mNow.mDateHour.mHour);
+            SetNumberDisplayValue(&clock->mMinuteDigits, time->mNow.mMinute);
         }
     }
     DrawClockHands(2, 0x11, 0x12, CLOCK_HAND_NONE);

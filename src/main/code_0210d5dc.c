@@ -32,22 +32,22 @@
 #include "main/code_0210e4ac.h"
 #include "main/code_02112af0.h"
 
-s16 data_0215a050;
-struct Unk0215a054B data_0215a054;
+s16 gBalloonBurstScale;
+struct BalloonBurstPos gBalloonBurstPos;
 
-void func_0210de0c(struct ItemObject *a0) {
-    s32 v1;
+void UpdateBubbleState(struct ItemObject *item) {
+    s32 state;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 2:
-            func_0210e8dc(a0);
+            UpdateBubbleState2(item);
             return;
         case 3:
-            func_0210e4ac(a0);
+            UpdateBubbleState3(item);
             return;
         case 1:
-            func_0210de64(a0);
+            func_0210de64(item);
             return;
         case 0:
         default:
@@ -55,104 +55,104 @@ void func_0210de0c(struct ItemObject *a0) {
     }
 }
 
-void func_0210ddd0(struct ItemObject *a0) {
-    a0->mStatus.mMoveLevel += 0xc000;
-    func_02112bb8(&a0->mStatus.mMoveLevel, &a0->mMotion.mVelocity, 0, 0, 0);
+void UpdateBubbleMoveLevel(struct ItemObject *item) {
+    item->mStatus.mMoveLevel += 0xc000;
+    func_02112bb8(&item->mStatus.mMoveLevel, &item->mMotion.mVelocity, 0, 0, 0);
 }
 
-void func_0210dd34(struct ItemObject *a0, s32 *a1) {
-    struct Unk0210d178B *v1;
-    struct Unk02111fc4 *v2;
-    struct Unk0215a070 *v3;
+void InitBalloonItem(struct ItemObject *item, s32 *heap) {
+    struct Unk0210d178B *work;
+    struct Unk02111fc4 *system;
+    struct Unk0215a070 *particles;
 
-    func_020a7924(a0, 0x31);
-    a0->mEnterStateCallback = func_0210db4c;
-    a0->mUpdateStateCallback = func_0210c938;
-    a0->mRemoveCallback = func_0210dd28;
-    a0->mMoveLevelCallback = func_0210c8ec;
-    a0->mWork = func_020038a8(a1, 0x1c);
-    v1 = a0->mWork;
-    if (!v1) {
+    func_020a7924(item, 0x31);
+    item->mEnterStateCallback = EnterBalloonState;
+    item->mUpdateStateCallback = func_0210c938;
+    item->mRemoveCallback = RemoveBalloon;
+    item->mMoveLevelCallback = func_0210c8ec;
+    item->mWork = func_020038a8(heap, 0x1c);
+    work = item->mWork;
+    if (!work) {
         return;
     }
-    v2 = data_0215a070;
-    v3 = v2 ? v2->mUnk_00 : 0;
-    v1->mUnk_18 = v3;
-    v1->mUnk_10 = 0;
+    system = data_0215a070;
+    particles = system ? system->mUnk_00 : 0;
+    work->mUnk_18 = particles;
+    work->mUnk_10 = 0;
 }
 
-void func_0210dd28(struct ItemObject *a0) {
-    func_020a7460(a0);
+void RemoveBalloon(struct ItemObject *item) {
+    func_020a7460(item);
 }
 
-void func_0210dbb4(struct ItemObject *a0) {
-    struct ItemManager *v1;
-    s32 v2;
-    struct Unk0210dbb4 *v3;
-    u16 v4;
-    Vec3 *v5;
-    Vec3 *v6;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
+void EnterBalloonInView(struct ItemObject *item) {
+    struct ItemManager *random;
+    s32 seed;
+    struct Unk0210dbb4 *work;
+    u16 look;
+    Vec3 *eye;
+    Vec3 *flat;
+    Vec3 down;
+    Vec3 toward;
+    Vec3 side;
+    Vec3 eyeCopy;
 
-    v1 = gItemManager;
-    v2 = v1->mUnk_00[0] * 0x10dcd + 1;
-    v3 = a0->mWork;
-    v1->mUnk_00[0] = v2;
-    v4 = (u32) ((u16) v2 * 3) >> 0x10;
-    a0->mModelObject.mModelFlags |= 8;
-    a0->mModelObject.mMatId = v4;
-    a0->mModelObject.mShpId = v4;
-    v3->mUnk_00 = v4;
-    v3->mUnk_04 = 0;
-    v3->mUnk_08 = 0;
-    a0->mModelObject.mScale.x = 0x4ce;
-    a0->mModelObject.mScale.y = 0x4ce;
-    a0->mModelObject.mScale.z = 0x4ce;
-    v3->mUnk_14 = 0;
-    func_02044980(a0->mStatus.mUnk_10);
-    v5 = &b36;
-    *v5 = data_02159e94->mUnk_1c->mUnk_00.mPos;
-    VEC_Subtract(&a0->mMotion.mPos, v5, &b12);
-    v6 = &b12;
-    b12.y = 0;
-    func_02006a20(v6, v6);
-    b0.x = 0;
-    b0.z = 0;
-    b0.y = -0x1000;
-    VEC_CrossProduct(&b12, &b0, &b24);
-    a0->mMotion.mRotation.mRows[0].x = b24.x;
-    a0->mMotion.mRotation.mRows[0].y = b24.y;
-    a0->mMotion.mRotation.mRows[0].z = b24.z;
-    a0->mMotion.mRotation.mRows[1].x = b12.x;
-    a0->mMotion.mRotation.mRows[1].y = b12.y;
-    a0->mMotion.mRotation.mRows[1].z = b12.z;
-    a0->mMotion.mRotation.mRows[2].x = b0.x;
-    a0->mMotion.mRotation.mRows[2].y = b0.y;
-    a0->mMotion.mRotation.mRows[2].z = b0.z;
-    a0->mStatus.mReactionOverride = 0;
-    func_020a7470(a0);
-    func_0208bad4(&a0->mSound, a0->mStatus.mKind);
+    random = gItemManager;
+    seed = random->mUnk_00[0] * 0x10dcd + 1;
+    work = item->mWork;
+    random->mUnk_00[0] = seed;
+    look = (u32) ((u16) seed * 3) >> 0x10;
+    item->mModelObject.mModelFlags |= 8;
+    item->mModelObject.mMatId = look;
+    item->mModelObject.mShpId = look;
+    work->mUnk_00 = look;
+    work->mUnk_04 = 0;
+    work->mUnk_08 = 0;
+    item->mModelObject.mScale.x = BALLOON_SCALE_MIN;
+    item->mModelObject.mScale.y = BALLOON_SCALE_MIN;
+    item->mModelObject.mScale.z = BALLOON_SCALE_MIN;
+    work->mUnk_14 = 0;
+    func_02044980(item->mStatus.mUnk_10);
+    eye = &eyeCopy;
+    *eye = data_02159e94->mUnk_1c->mUnk_00.mPos;
+    VEC_Subtract(&item->mMotion.mPos, eye, &toward);
+    flat = &toward;
+    toward.y = 0;
+    func_02006a20(flat, flat);
+    down.x = 0;
+    down.z = 0;
+    down.y = -0x1000;
+    VEC_CrossProduct(&toward, &down, &side);
+    item->mMotion.mRotation.mRows[0].x = side.x;
+    item->mMotion.mRotation.mRows[0].y = side.y;
+    item->mMotion.mRotation.mRows[0].z = side.z;
+    item->mMotion.mRotation.mRows[1].x = toward.x;
+    item->mMotion.mRotation.mRows[1].y = toward.y;
+    item->mMotion.mRotation.mRows[1].z = toward.z;
+    item->mMotion.mRotation.mRows[2].x = down.x;
+    item->mMotion.mRotation.mRows[2].y = down.y;
+    item->mMotion.mRotation.mRows[2].z = down.z;
+    item->mStatus.mReactionOverride = 0;
+    func_020a7470(item);
+    func_0208bad4(&item->mSound, item->mStatus.mKind);
 }
 
-void func_0210db4c(struct ItemObject *a0) {
-    s32 v1;
-    struct Unk0210dbb4 *v2;
+void EnterBalloonState(struct ItemObject *item) {
+    s32 state;
+    struct Unk0210dbb4 *work;
 
-    v1 = a0->mStatus.mState;
-    switch (v1) {
+    state = item->mStatus.mState;
+    switch (state) {
         case 0:
-            func_020a7460(a0);
+            func_020a7460(item);
             return;
         case 2:
-            func_0210dbb4(a0);
+            EnterBalloonInView(item);
             return;
         case 1:
-            v2 = a0->mWork;
-            v2->mUnk_10 = 0;
-            a0->mStatus.mReactionOverride = 2;
+            work = item->mWork;
+            work->mUnk_10 = 0;
+            item->mStatus.mReactionOverride = 2;
             return;
         case 3:
         default:
@@ -160,190 +160,192 @@ void func_0210db4c(struct ItemObject *a0) {
     }
 }
 
-void func_0210dae0(struct Unk02081174 *a0) {
-    if (!a0) {
+void PlaceBalloonBurstEmitter(struct Unk02081174 *emitter) {
+    if (!emitter) {
         return;
     }
-    a0->mUnk_20.x = data_0215a054.mUnk_00.x + a0->mUnk_18->mHeader->mPositionOffset.x;
-    a0->mUnk_20.y = data_0215a054.mUnk_00.y + a0->mUnk_18->mHeader->mPositionOffset.y;
-    a0->mUnk_20.z = data_0215a054.mUnk_00.z + a0->mUnk_18->mHeader->mPositionOffset.z;
-    a0->mUnk_54 = data_0215a050;
+    emitter->mUnk_20.x = gBalloonBurstPos.mPos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
+    emitter->mUnk_20.y = gBalloonBurstPos.mPos.y + emitter->mUnk_18->mHeader->mPositionOffset.y;
+    emitter->mUnk_20.z = gBalloonBurstPos.mPos.z + emitter->mUnk_18->mHeader->mPositionOffset.z;
+    emitter->mUnk_54 = gBalloonBurstScale;
 }
 
-void func_0210d9e8(struct ItemObject *a0) {
-    struct Unk0210d178B *v1;
-    s32 v2;
-    Vec3 b0;
+void BurstBalloon(struct ItemObject *item) {
+    struct Unk0210d178B *work;
+    s32 look;
+    Vec3 viewPos;
 
-    v1 = a0->mWork;
-    ComputeViewPos(func_020a5fcc(), &a0->mMotion.mPos, &b0);
-    func_0208b8ac(&a0->mSound, 6, a0->mModelObject.mScale.x, &b0);
-    v1->mUnk_14 = 1;
-    data_0215a050 = a0->mModelObject.mScale.x;
-    data_0215a054.mUnk_00 = a0->mMotion.mPos;
-    v2 = (s32) v1->mUnk_00;
-    switch (v2) {
+    work = item->mWork;
+    ComputeViewPos(func_020a5fcc(), &item->mMotion.mPos, &viewPos);
+    func_0208b8ac(&item->mSound, 6, item->mModelObject.mScale.x, &viewPos);
+    work->mUnk_14 = 1;
+    gBalloonBurstScale = item->mModelObject.mScale.x;
+    gBalloonBurstPos.mPos = item->mMotion.mPos;
+    look = (s32) work->mUnk_00;
+    switch (look) {
         case 0:
-            func_02081208(v1->mUnk_18, 1, func_0210dae0);
+            func_02081208(work->mUnk_18, 1, PlaceBalloonBurstEmitter);
             break;
         case 1:
-            func_02081208(v1->mUnk_18, 2, func_0210dae0);
+            func_02081208(work->mUnk_18, 2, PlaceBalloonBurstEmitter);
             break;
         case 2:
-            func_02081208(v1->mUnk_18, 0, func_0210dae0);
+            func_02081208(work->mUnk_18, 0, PlaceBalloonBurstEmitter);
             break;
     }
-    func_02081208(v1->mUnk_18, 3, func_0210dae0);
-    func_02081208(v1->mUnk_18, 4, func_0210dae0);
-    func_020a7400(a0);
-    func_020dc1f4(a0->mStatus.mKind);
+    func_02081208(work->mUnk_18, 3, PlaceBalloonBurstEmitter);
+    func_02081208(work->mUnk_18, 4, PlaceBalloonBurstEmitter);
+    func_020a7400(item);
+    func_020dc1f4(item->mStatus.mKind);
 }
 
-void func_0210d788(struct ItemObject *a0, s32 a1) {
-    s32 v3;
-    s32 v2;
-    s32 v4;
-    struct ItemObject *v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    s32 v13;
-    Vec3 *v14;
-    Vec3 *v15;
-    Vec3 *v1;
-    Vec3 b0;
-    Vec3 b12;
+// Pushes the balloon away from items it overlaps
+void PushBalloonFromItems(struct ItemObject *item, s32 radius) {
+    s32 i;
+    s32 index;
+    s32 step;
+    struct ItemObject *other;
+    s32 otherScale;
+    s32 reach;
+    s32 diffX;
+    s32 negReach;
+    s32 diffY;
+    s32 diffZ;
+    s32 pushX;
+    Vec3 *pos;
+    Vec3 *velocity;
+    Vec3 *push;
+    Vec3 sum;
+    Vec3 diff;
 
-    v1 = (Vec3 *) &b0.x;
-    v1->x = 0;
-    v1->y = 0;
-    v1->z = 0;
-    v2 = a0->mItemIndex;
-    if ((v2 & 3) == (data_0214cd98->mUnk_28 & 3)) {
-        v3 = (s16) (v2 + 1);
-        v2 = 7;
-        v4 = 1;
+    push = (Vec3 *) &sum.x;
+    push->x = 0;
+    push->y = 0;
+    push->z = 0;
+    index = item->mItemIndex;
+    if ((index & 3) == (data_0214cd98->mUnk_28 & 3)) {
+        i = (s16) (index + 1);
+        index = 7;
+        step = 1;
     } else {
-        v3 = 6;
-        v4 = -1;
+        i = 6;
+        step = -1;
     }
-    while (v3 <= v2) {
-        v6 = GetItemOrNull_inline(v3);
-        if (v6) {
-            v7 = v6->mModelObject.mScale.x;
-            v8 = a1 + MUL_FIXED12_ROUNDED(v7, 0x166c);
-            VEC_Subtract(&a0->mMotion.mPos, &v6->mMotion.mPos, &b12);
-            v9 = b12.x;
-            if (v9 < v8) {
-                v10 = -v8;
-                if (v9 > v10 && (v11 = b12.y) < v8 && v11 > v10 && (v12 = b12.z) < v8 && v12 > v10) {
-                    if (v9 > 0) {
-                        b0.x += (v8 - v9);
+    while (i <= index) {
+        other = GetItemOrNull_inline(i);
+        if (other) {
+            otherScale = other->mModelObject.mScale.x;
+            reach = radius + MUL_FIXED12_ROUNDED(otherScale, 0x166c);
+            VEC_Subtract(&item->mMotion.mPos, &other->mMotion.mPos, &diff);
+            diffX = diff.x;
+            if (diffX < reach) {
+                negReach = -reach;
+                if (diffX > negReach && (diffY = diff.y) < reach && diffY > negReach && (diffZ = diff.z) < reach &&
+                    diffZ > negReach) {
+                    if (diffX > 0) {
+                        sum.x += (reach - diffX);
                     } else {
-                        b0.x += (v9 - v8);
+                        sum.x += (diffX - reach);
                     }
-                    if (v11 > 0) {
-                        b0.y += (v8 - v11 << 1);
+                    if (diffY > 0) {
+                        sum.y += (reach - diffY << 1);
                     } else {
-                        b0.y += (v11 - v8 << 1);
+                        sum.y += (diffY - reach << 1);
                     }
-                    if (v12 > 0) {
-                        b0.z += (v8 - v12);
+                    if (diffZ > 0) {
+                        sum.z += (reach - diffZ);
                     } else {
-                        b0.z += (v12 - v8);
+                        sum.z += (diffZ - reach);
                     }
                 }
             }
         }
-        v3 = (s16) (v3 + v4);
+        i = (s16) (i + step);
     }
-    if (b0.x > 0xa4) {
-        b0.x = 0xa4;
+    if (sum.x > 0xa4) {
+        sum.x = 0xa4;
     }
-    v13 = b0.x;
-    if (b0.y > 0xa4) {
-        b0.y = 0xa4;
+    pushX = sum.x;
+    if (sum.y > 0xa4) {
+        sum.y = 0xa4;
     }
-    if (b0.z > 0xa4) {
-        b0.z = 0xa4;
+    if (sum.z > 0xa4) {
+        sum.z = 0xa4;
     }
-    if (v13 < -0xa4) {
-        b0.x = -0xa4;
+    if (pushX < -0xa4) {
+        sum.x = -0xa4;
     }
-    if (b0.y < -0xa4) {
-        b0.y = -0xa4;
+    if (sum.y < -0xa4) {
+        sum.y = -0xa4;
     }
-    if (b0.z < -0xa4) {
-        b0.z = -0xa4;
+    if (sum.z < -0xa4) {
+        sum.z = -0xa4;
     }
-    v14 = &a0->mMotion.mPos;
-    VEC_Add(v14, &b0, v14);
-    v15 = &a0->mMotion.mVelocity;
-    b0.x >>= 3;
-    b0.y >>= 3;
-    b0.z >>= 3;
-    VEC_Add(v15, &b0, v15);
+    pos = &item->mMotion.mPos;
+    VEC_Add(pos, &sum, pos);
+    velocity = &item->mMotion.mVelocity;
+    sum.x >>= 3;
+    sum.y >>= 3;
+    sum.z >>= 3;
+    VEC_Add(velocity, &sum, velocity);
 }
 
-void func_0210d688(struct ItemObject *a0, Vec3 *a1) {
-    struct Unk0210d688 *v1;
-    s32 v6;
-    s32 v7;
-    s32 v8;
+void BounceBalloonOffDog(struct ItemObject *item, Vec3 *contact) {
+    struct Unk0210d688 *work;
+    s32 speed;
+    s32 scale;
+    s32 volume;
 
-    v1 = a0->mWork;
-    func_020b182c(a0, a1, 0);
-    if (a0->mMotion.mVelocity.x > 0x802) {
-        a0->mMotion.mVelocity.x = 0x802;
+    work = item->mWork;
+    func_020b182c(item, contact, 0);
+    if (item->mMotion.mVelocity.x > 0x802) {
+        item->mMotion.mVelocity.x = 0x802;
     }
-    if (a0->mMotion.mVelocity.y > 0x802) {
-        a0->mMotion.mVelocity.y = 0x802;
+    if (item->mMotion.mVelocity.y > 0x802) {
+        item->mMotion.mVelocity.y = 0x802;
     }
-    if (a0->mMotion.mVelocity.z > 0x802) {
-        a0->mMotion.mVelocity.z = 0x802;
+    if (item->mMotion.mVelocity.z > 0x802) {
+        item->mMotion.mVelocity.z = 0x802;
     }
-    if (a0->mMotion.mVelocity.x < -0x802) {
-        a0->mMotion.mVelocity.x = -0x802;
+    if (item->mMotion.mVelocity.x < -0x802) {
+        item->mMotion.mVelocity.x = -0x802;
     }
-    if (a0->mMotion.mVelocity.y < -0x802) {
-        a0->mMotion.mVelocity.y = -0x802;
+    if (item->mMotion.mVelocity.y < -0x802) {
+        item->mMotion.mVelocity.y = -0x802;
     }
-    if (a0->mMotion.mVelocity.z < -0x802) {
-        a0->mMotion.mVelocity.z = -0x802;
+    if (item->mMotion.mVelocity.z < -0x802) {
+        item->mMotion.mVelocity.z = -0x802;
     }
-    a0->mMotion.mVelocity.y += 0x29;
-    v6 = GetAbsValue_inline(a0->mMotion.mVelocity.x) + GetAbsValue_inline(a0->mMotion.mVelocity.y) +
-         GetAbsValue_inline(a0->mMotion.mVelocity.z);
-    v7 = a0->mModelObject.mScale.x;
-    v8 = MUL_FIXED12_ROUNDED(v6, v7);
-    if (v1->mUnk_14 != 0) {
+    item->mMotion.mVelocity.y += 0x29;
+    speed = GetAbsValue_inline(item->mMotion.mVelocity.x) + GetAbsValue_inline(item->mMotion.mVelocity.y) +
+            GetAbsValue_inline(item->mMotion.mVelocity.z);
+    scale = item->mModelObject.mScale.x;
+    volume = MUL_FIXED12_ROUNDED(speed, scale);
+    if (work->mUnk_14 != 0) {
         return;
     }
-    func_0208b948(&a0->mSound, 2, v8);
+    func_0208b948(&item->mSound, 2, volume);
 }
 
-void func_0210d5dc(struct ItemObject *a0, Vec3 *a1) {
-    Vec3 *v1;
-    struct Unk0210d178B *v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
+void BounceBalloonOnFloor(struct ItemObject *item, Vec3 *push) {
+    Vec3 *pos;
+    struct Unk0210d178B *work;
+    s32 fall;
+    s32 velY;
+    s32 scale;
 
-    v1 = &a0->mMotion.mPos;
-    v2 = a0->mWork;
-    VEC_Add(v1, a1, v1);
-    v3 = a0->mMotion.mVelocity.y;
-    if (v3 >= 0) {
+    pos = &item->mMotion.mPos;
+    work = item->mWork;
+    VEC_Add(pos, push, pos);
+    fall = item->mMotion.mVelocity.y;
+    if (fall >= 0) {
         return;
     }
-    a0->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(v3, 0x1004);
-    if (v2->mUnk_14 != 0) {
+    item->mMotion.mVelocity.y = -MUL_FIXED12_ROUNDED(fall, 0x1004);
+    if (work->mUnk_14 != 0) {
         return;
     }
-    v4 = a0->mMotion.mVelocity.y;
-    v5 = a0->mModelObject.mScale.x;
-    func_0208b948(&a0->mSound, 0, MUL_FIXED12_ROUNDED(v4, v5));
+    velY = item->mMotion.mVelocity.y;
+    scale = item->mModelObject.mScale.x;
+    func_0208b948(&item->mSound, 0, MUL_FIXED12_ROUNDED(velY, scale));
 }

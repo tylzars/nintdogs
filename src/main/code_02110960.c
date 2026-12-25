@@ -24,7 +24,7 @@ void func_02110960(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     func_020a7924(a0, (s16) a2);
     a0->mWork = func_020038a8(a1, 0x18);
     a0->mEnterStateCallback = func_021108dc;
-    a0->mUpdateStateCallback = func_021100c0;
+    a0->mUpdateStateCallback = UpdateHeliState;
     v1 = a0->mWork;
     a0->mMotion.mVelocity.x = 0;
     a0->mMotion.mVelocity.y = 0;
@@ -44,8 +44,8 @@ void func_02110960(struct ItemObject *a0, struct Unk0207d42cB **a1, s32 a2) {
     }
     v1->mUnk_10 = NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_02131674);
     v1->mUnk_14 = NNS_G3dGetResDictIdxByName(&a0->mModelObject.mModel->mUnk_04.mResMdl->mNodeInfo, data_02131684);
-    func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_10, func_02110058);
-    func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_14, func_0210fff0);
+    func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_10, RotateHeliPrA);
+    func_020ca7d8(&a0->mModelObject, (s16) v1->mUnk_14, RotateHeliPrB);
     a0->mRadius = 0x14d2;
     a0->mHalfExtents.x = 0x668;
     a0->mHalfExtents.y = 0xe6a;

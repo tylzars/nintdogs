@@ -93,7 +93,7 @@ void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
         SetCellVisible(0, 0x26, 1);
         SetCellVisible(0, 0x27, 0);
     }
-    func_020ecc78(&dcPoint->mNoticeNumber, notice->mPoints);
+    SetNumberDisplayValue(&dcPoint->mNoticeNumber, notice->mPoints);
     kind = notice->mKind;
     if (kind == 3 || kind == 0) {
         for (index6 = 0; index6 < 2; index6++) {
@@ -132,9 +132,9 @@ void UpdateDcPointDisplay(struct DcPointPanel *dcPoint) {
         dcPoint->mDistanceNumber.mDigitCount = 2;
         SetCellVisible(0, 0x1d, 0);
     }
-    func_020ecc78(&dcPoint->mDistanceNumber, dcPoint->mDistance);
-    func_020ecc78(&dcPoint->mSecondsNumber, dcPoint->mSeconds);
-    func_020ecc78(&dcPoint->mTotalNumber, dcPoint->mTotalPoints);
+    SetNumberDisplayValue(&dcPoint->mDistanceNumber, dcPoint->mDistance);
+    SetNumberDisplayValue(&dcPoint->mSecondsNumber, dcPoint->mSeconds);
+    SetNumberDisplayValue(&dcPoint->mTotalNumber, dcPoint->mTotalPoints);
 }
 
 void InitDcPointPanel(struct DcPointPanel *dcPoint) {

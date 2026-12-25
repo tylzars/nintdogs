@@ -4,4 +4,4 @@
 
 struct ItemObject;
 
-void func_02110104(struct ItemObject *a0);
+void UpdateHeliFlight(struct ItemObject *item);

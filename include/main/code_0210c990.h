@@ -6,23 +6,26 @@
 
 struct Motion;
 struct SoundEmitter;
+#define BALLOON_SCALE_FULL 0x1806
+// x, y and z scale of a balloon: smallest and full
+#define BALLOON_SCALE_MIN 0x4ce
 struct ItemObject;
-struct Unk0210cdb8X;
-struct Unk0210d3dcZ;
+struct BalloonViewAxis;
+struct BalloonBurstChances;
 
-struct Unk0210cdb8X {
-    /* 0 */ Vec3 mUnk_00;
+struct BalloonViewAxis {
+    /* 0 */ Vec3 mAxis;
 };
 
-struct Unk0210d3dcZ {
-    /* 0 */ s32 mUnk_00[3];
+struct BalloonBurstChances {
+    /* 0 */ s32 mChances[3];
 };
 
-extern struct Unk0210d3dcZ data_0214a008;
+extern struct BalloonBurstChances gBalloonBurstChances;
 
-void func_0210c990(struct ItemObject *a0);
-s32 func_0210cd5c(struct Motion *a0, s32 a1);
-void func_0210cdb8(struct ItemObject *a0);
-void func_0210cfec(struct ItemObject *a0);
-void func_0210d178(struct ItemObject *a0);
-void func_0210d3dc(struct ItemObject *a0, s32 a1);
+void UpdateBalloonFlight(struct ItemObject *item);
+BOOL IsBalloonVecOutside(struct Motion *vec, s32 limit);
+void UpdateHeldBalloon(struct ItemObject *item);
+void UpdateBalloonInView(struct ItemObject *item);
+void UpdateBalloonInflation(struct ItemObject *item);
+void GrabBalloon(struct ItemObject *item, s32 dogIndex);

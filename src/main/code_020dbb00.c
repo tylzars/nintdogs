@@ -421,10 +421,10 @@ void *CreateFieldModeWork(struct Unk0207d42cB **heap, s32 mode, s32 compeArgs, v
             work = CreateDogHotelModeWork(heap);
             break;
         case 0x11:
-            work = func_020ec730(heap);
+            work = CreateFieldMode11Work(heap);
             break;
         case 0x8005:
-            work = func_020ecadc(heap);
+            work = CreateFieldMode8005Work(heap);
             break;
     }
     func_020066f0(0xa, RunFieldModeWorkCallback);
