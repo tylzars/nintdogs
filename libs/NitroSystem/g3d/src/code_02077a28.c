@@ -5,20 +5,20 @@
 #include "registers.h"
 
 void NNS_G3dGeFlushBuffer(void) {
-    s32 *v1;
-    s32 v2;
+    s32 *commandBuffer;
+    s32 wordCount;
 
     if (NNS_G3dFlagGXDmaAsync != 0) {
         NNS_G3dGeWaitSendDL();
     }
-    v1 = NNS_G3dGeBuffer;
-    if (!v1) {
+    commandBuffer = NNS_G3dGeBuffer;
+    if (!commandBuffer) {
         return;
     }
-    v2 = *v1;
-    if (v2 == 0) {
+    wordCount = *commandBuffer;
+    if (wordCount == 0) {
         return;
     }
-    MIi_CpuSend32(v1 + 1, &reg_G3X_GXFIFO, v2 << 2);
+    MIi_CpuSend32(commandBuffer + 1, &reg_G3X_GXFIFO, wordCount << 2);
     *NNS_G3dGeBuffer = 0;
 }

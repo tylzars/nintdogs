@@ -9,4 +9,4 @@ struct RotPivotRow {
 
 extern const struct RotPivotRow gRotPivotIndices[];
 
-BOOL getRotDataByIdx_(MtxFx33 *a0, const s16 *a1, const s16 *a2, u32 a3);
+BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3Table, const s16 *rot5Table, u32 rotIndex);

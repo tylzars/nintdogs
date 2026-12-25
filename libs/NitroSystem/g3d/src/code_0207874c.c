@@ -4,45 +4,45 @@ const struct RotPivotRow gRotPivotIndices[9] = {{4, {5, 7, 8}}, {3, {5, 6, 8}}, 
                                                 {1, {2, 7, 8}}, {0, {2, 6, 8}}, {0, {1, 6, 7}},
                                                 {1, {2, 4, 5}}, {0, {2, 3, 5}}, {0, {1, 3, 4}}};
 
-BOOL getRotDataByIdx_(MtxFx33 *a0, const s16 *a1, const s16 *a2, u32 a3) {
-    s32 *v1;
-    const s16 *v2;
-    u32 v3;
-    s32 v4;
-    s32 v5;
-    s16 v6;
+BOOL getRotDataByIdx_(MtxFx33 *out, const s16 *rot3Table, const s16 *rot5Table, u32 rotIndex) {
+    s32 *elements;
+    const s16 *rotEntry;
+    u32 fixedIndex;
+    s32 value;
+    s32 secondValue;
+    s16 lowBits;
 
-    v1 = a0->mElements;
-    if (a3 & 0x8000) {
-        v1[0] = v1[1] = v1[2] = v1[3] = v1[4] = v1[5] = v1[6] = v1[7] = v1[8] = 0;
-        v2 = &a1[(a3 & 0x7fff) * 3];
-        v3 = v2[0] & 0xf;
-        v4 = v2[1];
-        v5 = v2[2];
-        v1[v3] = (v2[0] & 0x10) ? -0x1000 : 0x1000;
-        v1[gRotPivotIndices[v3].mFirstElement] = v4;
-        v1[gRotPivotIndices[v3].mOtherElements[0]] = v5;
-        v1[gRotPivotIndices[v3].mOtherElements[1]] = (v2[0] & 0x20) ? -v5 : v5;
-        v1[gRotPivotIndices[v3].mOtherElements[2]] = (v2[0] & 0x40) ? -v4 : v4;
+    elements = out->mElements;
+    if (rotIndex & 0x8000) {
+        elements[0] = elements[1] = elements[2] = elements[3] = elements[4] = elements[5] = elements[6] = elements[7] = elements[8] = 0;
+        rotEntry = &rot3Table[(rotIndex & 0x7fff) * 3];
+        fixedIndex = rotEntry[0] & 0xf;
+        value = rotEntry[1];
+        secondValue = rotEntry[2];
+        elements[fixedIndex] = (rotEntry[0] & 0x10) ? -0x1000 : 0x1000;
+        elements[gRotPivotIndices[fixedIndex].mFirstElement] = value;
+        elements[gRotPivotIndices[fixedIndex].mOtherElements[0]] = secondValue;
+        elements[gRotPivotIndices[fixedIndex].mOtherElements[1]] = (rotEntry[0] & 0x20) ? -secondValue : secondValue;
+        elements[gRotPivotIndices[fixedIndex].mOtherElements[2]] = (rotEntry[0] & 0x40) ? -value : value;
         return FALSE;
     } else {
-        v2 = &a2[(a3 & 0x7fff) * 5];
-        v4 = v2[4];
-        v1[4] = v4 >> 3;
-        v6 = v4 & 7;
-        v4 = v2[0];
-        v1[0] = v4 >> 3;
-        v6 = (v6 << 3) | (v4 & 7);
-        v4 = v2[1];
-        v1[1] = v4 >> 3;
-        v6 = (v6 << 3) | (v4 & 7);
-        v4 = v2[2];
-        v1[2] = v4 >> 3;
-        v6 = (v6 << 3) | (v4 & 7);
-        v4 = v2[3];
-        v1[3] = v4 >> 3;
-        v6 = (v6 << 3) | (v4 & 7);
-        v1[5] = (v6 << 19) >> 19;
+        rotEntry = &rot5Table[(rotIndex & 0x7fff) * 5];
+        value = rotEntry[4];
+        elements[4] = value >> 3;
+        lowBits = value & 7;
+        value = rotEntry[0];
+        elements[0] = value >> 3;
+        lowBits = (lowBits << 3) | (value & 7);
+        value = rotEntry[1];
+        elements[1] = value >> 3;
+        lowBits = (lowBits << 3) | (value & 7);
+        value = rotEntry[2];
+        elements[2] = value >> 3;
+        lowBits = (lowBits << 3) | (value & 7);
+        value = rotEntry[3];
+        elements[3] = value >> 3;
+        lowBits = (lowBits << 3) | (value & 7);
+        elements[5] = (lowBits << 19) >> 19;
         return TRUE;
     }
 }

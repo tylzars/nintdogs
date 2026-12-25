@@ -75,68 +75,68 @@ s32 GetSbcChildNodeIds(u8 *childIds, void *sbc, s32 parentId) {
 }
 
 s32 NNS_G3dResDefaultSetup(NNSG3dResFileHeader *file) {
-    s32 v2;
-    NNSG3dResTex *v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v3;
-    s32 v4;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    NNSG3dResMdlSet *v12;
+    s32 texOk;
+    NNSG3dResTex *tex;
+    s32 texSize;
+    s32 tex4x4Size;
+    s32 plttSize;
+    s32 tex4x4Ok;
+    s32 plttOk;
+    s32 texKey;
+    s32 tex4x4Key;
+    s32 plttKey;
+    NNSG3dResMdlSet *modelSet;
 
     switch (file->mSigVal) {
         case 0x30444d42:
         case 0x30585442:
-            v2 = 1;
-            v3 = 1;
-            v4 = 1;
-            v5 = NNS_G3dGetTex(file);
-            if (v5) {
-                v6 = NNS_G3dTexGetRequiredSize(v5);
-                v7 = NNS_G3dTex4x4GetRequiredSize(v5);
-                v8 = NNS_G3dPlttGetRequiredSize(v5);
-                if (v6 != 0) {
-                    v9 = NNS_GfdDefaultFuncAllocTexVram(v6, 0, 0);
-                    if (v9 == 0) {
-                        v2 = 0;
+            texOk = 1;
+            tex4x4Ok = 1;
+            plttOk = 1;
+            tex = NNS_G3dGetTex(file);
+            if (tex) {
+                texSize = NNS_G3dTexGetRequiredSize(tex);
+                tex4x4Size = NNS_G3dTex4x4GetRequiredSize(tex);
+                plttSize = NNS_G3dPlttGetRequiredSize(tex);
+                if (texSize != 0) {
+                    texKey = NNS_GfdDefaultFuncAllocTexVram(texSize, 0, 0);
+                    if (texKey == 0) {
+                        texOk = 0;
                     }
                 } else {
-                    v9 = 0;
+                    texKey = 0;
                 }
-                if (v7 != 0) {
-                    v10 = NNS_GfdDefaultFuncAllocTexVram(v7, 1, 0);
-                    if (v10 == 0) {
-                        v3 = 0;
+                if (tex4x4Size != 0) {
+                    tex4x4Key = NNS_GfdDefaultFuncAllocTexVram(tex4x4Size, 1, 0);
+                    if (tex4x4Key == 0) {
+                        tex4x4Ok = 0;
                     }
                 } else {
-                    v10 = 0;
+                    tex4x4Key = 0;
                 }
-                if (v8 != 0) {
-                    v11 = NNS_GfdDefaultFuncAllocPlttVram(v8, v5->mTex4x4Info.mFlag & 0x8000, 0);
-                    if (v11 == 0) {
-                        v4 = 0;
+                if (plttSize != 0) {
+                    plttKey = NNS_GfdDefaultFuncAllocPlttVram(plttSize, tex->mTex4x4Info.mFlag & 0x8000, 0);
+                    if (plttKey == 0) {
+                        plttOk = 0;
                     }
                 } else {
-                    v11 = 0;
+                    plttKey = 0;
                 }
-                if (v2 == 0 || v3 == 0 || v4 == 0) {
-                    NNS_GfdDefaultFuncFreePlttVram(v11);
-                    NNS_GfdDefaultFuncFreeTexVram(v10);
-                    NNS_GfdDefaultFuncFreeTexVram(v9);
+                if (texOk == 0 || tex4x4Ok == 0 || plttOk == 0) {
+                    NNS_GfdDefaultFuncFreePlttVram(plttKey);
+                    NNS_GfdDefaultFuncFreeTexVram(tex4x4Key);
+                    NNS_GfdDefaultFuncFreeTexVram(texKey);
                     return 0;
                 }
-                NNS_G3dTexSetTexKey(v5, v9, v10);
-                NNS_G3dPlttSetPlttKey(v5, v11);
-                NNS_G3dTexLoad(v5, 1);
-                NNS_G3dPlttLoad(v5, 1);
+                NNS_G3dTexSetTexKey(tex, texKey, tex4x4Key);
+                NNS_G3dPlttSetPlttKey(tex, plttKey);
+                NNS_G3dTexLoad(tex, 1);
+                NNS_G3dPlttLoad(tex, 1);
             }
             if (file->mSigVal == 0x30444d42) {
-                v12 = NNS_G3dGetMdlSet(file);
-                if (v5) {
-                    NNS_G3dBindMdlSet(v12, v5);
+                modelSet = NNS_G3dGetMdlSet(file);
+                if (tex) {
+                    NNS_G3dBindMdlSet(modelSet, tex);
                 }
             }
             return 1;

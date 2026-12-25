@@ -23,16 +23,16 @@ s32 NNS_G3dGeUseFastDma(s32 enabled) {
 }
 
 void NNS_G3dGeSendDL(u8 *commands, u32 commandLength) {
-    s32 v0;
+    s32 useFastDma;
 
     if (commandLength < 0x100 || GXi_DmaId == -1) {
         NNS_G3dGeBufferOP_N(*(u32 *) commands, commands + 4, (commandLength >> 2) - 1);
         return;
     }
     NNS_G3dGeFlushBuffer();
-    v0 = NNS_G3dFlagUseFastDma;
+    useFastDma = NNS_G3dFlagUseFastDma;
     NNS_G3dFlagGXDmaAsync = 1;
-    if (v0 != 0) {
+    if (useFastDma != 0) {
         MI_SendGXCommandAsyncFast(GXi_DmaId, commands, commandLength, (void (*)(u32)) simpleUnlock_,
                                   (u32) &NNS_G3dFlagGXDmaAsync);
         return;
@@ -41,14 +41,14 @@ void NNS_G3dGeSendDL(u8 *commands, u32 commandLength) {
 }
 
 void NNS_G3dGeBufferOP_N(s32 command, void *parameters, s32 parameterCount) {
-    s32 v0;
+    s32 wordCount;
 
     if (NNS_G3dGeBuffer != 0) {
         if (NNS_G3dFlagGXDmaAsync != 0) {
-            v0 = NNS_G3dGeBuffer[0];
-            if ((u32) (v0 + 1 + parameterCount) <= 0xc0) {
-                NNS_G3dGeBuffer[0] = v0 + 1;
-                (NNS_G3dGeBuffer + 1)[v0] = command;
+            wordCount = NNS_G3dGeBuffer[0];
+            if ((u32) (wordCount + 1 + parameterCount) <= 0xc0) {
+                NNS_G3dGeBuffer[0] = wordCount + 1;
+                (NNS_G3dGeBuffer + 1)[wordCount] = command;
                 if (parameterCount == 0) {
                     return;
                 }

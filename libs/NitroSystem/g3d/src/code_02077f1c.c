@@ -3,47 +3,47 @@
 #include "code_0207e2f4.h"
 
 void NNS_G3dMdlSetMdlDiffAll(NNSG3dResMdl *mdl, s32 color) {
-    u32 v1;
+    u32 matIndex;
 
-    v1 = 0;
-    for (; v1 < mdl->mInfo.mNumMat; v1++) {
-        NNS_G3dMdlSetMdlDiff(mdl, v1, color);
+    matIndex = 0;
+    for (; matIndex < mdl->mInfo.mNumMat; matIndex++) {
+        NNS_G3dMdlSetMdlDiff(mdl, matIndex, color);
     }
 }
 
 void NNS_G3dMdlSetMdlAmbAll(NNSG3dResMdl *mdl, s32 color) {
-    u32 v1;
+    u32 matIndex;
 
-    v1 = 0;
-    for (; v1 < mdl->mInfo.mNumMat; v1++) {
-        NNS_G3dMdlSetMdlAmb(mdl, v1, color);
+    matIndex = 0;
+    for (; matIndex < mdl->mInfo.mNumMat; matIndex++) {
+        NNS_G3dMdlSetMdlAmb(mdl, matIndex, color);
     }
 }
 
 void NNS_G3dMdlSetMdlSpecAll(NNSG3dResMdl *mdl, s32 color) {
-    u32 v1;
+    u32 matIndex;
 
-    v1 = 0;
-    for (; v1 < mdl->mInfo.mNumMat; v1++) {
-        NNS_G3dMdlSetMdlSpec(mdl, v1, color);
+    matIndex = 0;
+    for (; matIndex < mdl->mInfo.mNumMat; matIndex++) {
+        NNS_G3dMdlSetMdlSpec(mdl, matIndex, color);
     }
 }
 
 void NNS_G3dMdlSetMdlEmiAll(NNSG3dResMdl *mdl, s32 color) {
-    u32 v1;
+    u32 matIndex;
 
-    v1 = 0;
-    for (; v1 < mdl->mInfo.mNumMat; v1++) {
-        NNS_G3dMdlSetMdlEmi(mdl, v1, color);
+    matIndex = 0;
+    for (; matIndex < mdl->mInfo.mNumMat; matIndex++) {
+        NNS_G3dMdlSetMdlEmi(mdl, matIndex, color);
     }
 }
 
 void NNS_G3dMdlSetMdlLightEnableFlagAll(NNSG3dResMdl *mdl, s32 light) {
-    u32 v1;
+    u32 matIndex;
 
-    v1 = 0;
-    for (; v1 < mdl->mInfo.mNumMat; v1++) {
-        NNS_G3dMdlSetMdlLightEnableFlag(mdl, v1, light);
+    matIndex = 0;
+    for (; matIndex < mdl->mInfo.mNumMat; matIndex++) {
+        NNS_G3dMdlSetMdlLightEnableFlag(mdl, matIndex, light);
     }
 }
 
