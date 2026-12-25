@@ -48,19 +48,19 @@ s32 func_020c0e08(void) {
     return data_02156ea0 != 0;
 }
 
-void func_020c0ddc(struct Unk020c056c *a0) {
+void func_020c0ddc(WirelessMessage *a0) {
     if (func_020c056c(a0) != 0) {
         data_02156eb8 = 1;
     }
 }
 
-void func_020c0db0(struct Unk020c0514 *a0) {
+void func_020c0db0(WirelessMessage *a0) {
     if (func_020c0514(a0) != 0) {
         data_02156eb0 = 1;
     }
 }
 
-void func_020c0d08(struct Unk020c046c *a0) {
+void func_020c0d08(WirelessMessage *a0) {
     struct Unk02155680 *v1;
     s32 v2;
     u16 b0[1];
@@ -81,13 +81,13 @@ void func_020c0d08(struct Unk020c046c *a0) {
     func_020c0448(func_020c0cdc, b2);
 }
 
-void func_020c0cdc(struct Unk020c0410 *a0) {
+void func_020c0cdc(WirelessMessage *a0) {
     if (func_020c0410(a0) != 0) {
         data_02156eb8 = 1;
     }
 }
 
-void func_020c0ba4(struct Unk020bde30 *a0) {
+void func_020c0ba4(WirelessMessage *a0) {
     u8 b0[2];
     u16 b2[1];
     u16 b4[2];
@@ -99,7 +99,7 @@ void func_020c0ba4(struct Unk020bde30 *a0) {
         func_020c002c(func_020c0b6c, b0);
         return;
     }
-    switch (a0->mUnk_08) {
+    switch (a0->mReplyState) {
         case 5:
             if (IsScanGameInfoMatch(func_020c081c()) != 0) {
                 data_02156ea0 = 2;
@@ -121,7 +121,7 @@ void func_020c0ba4(struct Unk020bde30 *a0) {
     }
 }
 
-void func_020c0b6c(struct Unk020bfff4 *a0) {
+void func_020c0b6c(WirelessMessage *a0) {
     u8 b0[4];
 
     if (func_020bfff4(a0) == 0) {

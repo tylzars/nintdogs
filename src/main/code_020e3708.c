@@ -142,7 +142,7 @@ static inline s16 ComputeAgilityTotal(s16 score, s16 overFrames) {
     return score * 100 - penalty;
 }
 
-s32 RankAgilityCompe(struct Unk020d9b88 *compe, s16 score, s16 time) {
+s32 RankAgilityCompe(struct CompeFieldArgs *compe, s16 score, s16 time) {
     struct Unk020e3708B *entrant;
     s16 rivalTotal;
     s16 place;
@@ -156,7 +156,7 @@ s32 RankAgilityCompe(struct Unk020d9b88 *compe, s16 score, s16 time) {
     limit = (s16) GetAgilityTimeLimit() * 60;
     total = ComputeAgilityTotal(score, time - limit);
     for (rivalIndex = 3; rivalIndex >= 1; rivalIndex--) {
-        entrant = &compe->mUnk_18[rivalIndex];
+        entrant = &compe->mEntrants[rivalIndex];
         rivalTotal = ComputeAgilityTotal(entrant->mUnk_04, entrant->mUnk_06 - limit);
         if (total < rivalTotal) {
             place = entrant->mUnk_00 + 1;
@@ -202,10 +202,10 @@ static inline void AddAgilityTimeLimit(struct Unk020e3708B *entrants, s16 limit)
     }
 }
 
-void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
+void UpdateAgilityCompeTask(struct Unk020dc008 *task) {
     switch (task->mUnk_04) {
         case 0: {
-            struct Unk020d9b88 *compe;
+            struct CompeFieldArgs *compe;
 
             task->mUnk_04 = 0x700;
             task->mUnk_06 = 0;
@@ -213,7 +213,7 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             if (compe == NULL) {
                 return;
             }
-            AddAgilityTimeLimit(compe->mUnk_18, (s16) GetAgilityTimeLimit() * 60);
+            AddAgilityTimeLimit(compe->mEntrants, (s16) GetAgilityTimeLimit() * 60);
             break;
         }
         case 0x700:

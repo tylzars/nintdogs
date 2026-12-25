@@ -108,14 +108,14 @@ s32 LookupCompePrizeMoney(s32 compeKind, s32 compeClass, s32 place) {
     return money;
 }
 
-s32 RankDiscDogCompe(struct Unk020d9b88 *compe, s32 score) {
+s32 RankDiscDogCompe(struct CompeFieldArgs *compe, s32 score) {
     s32 rivalScore;
     s16 rivalIndex;
     s32 isTie;
     s16 place;
     struct Unk020e3708B *entrant;
 
-    entrant = compe->mUnk_18;
+    entrant = compe->mEntrants;
     entrant += 3;
     place = 1;
     isTie = 0;
@@ -143,7 +143,7 @@ s32 RankDiscDogCompe(struct Unk020d9b88 *compe, s32 score) {
     return place;
 }
 
-void ApplyCompeResult(void *task, struct Unk020d9b88 *compe) {
+void ApplyCompeResult(void *task, struct CompeFieldArgs *compe) {
     void *dog;
     struct DogSaveData *save;
     s32 place;
@@ -361,7 +361,7 @@ static inline void ShuffleEntrantIndices(s16 *indices, u32 count, s32 *seed) {
     }
 }
 
-void InitDiscDogEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
+void InitDiscDogEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     s16 rank;
     s32 seed[1];
     s16 score;
@@ -389,7 +389,7 @@ void InitDiscDogEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
             score = PickNewDogRandom_inline(seed, 6) + 0x2d;
             break;
     }
-    entrant = compe->mUnk_18;
+    entrant = compe->mEntrants;
     for (rank = 0; rank < 4; rank++) {
         if (rank > 0) {
             entrant->mUnk_00 = rank;
@@ -406,9 +406,9 @@ void InitDiscDogEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
     }
 }
 
-struct Unk020dc008 *CreateDiscDogCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct Unk020d9b88 *compe) {
+struct Unk020dc008 *CreateDiscDogCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct CompeFieldArgs *compe) {
     struct Unk020dc008 *task;
-    struct Unk020d9b88 *args;
+    struct CompeFieldArgs *args;
 
     task = func_020038a8(heap, 0x20);
     InitFieldModeWork(task);

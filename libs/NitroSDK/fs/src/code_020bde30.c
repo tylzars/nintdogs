@@ -9,7 +9,7 @@
 #include "code_020c089c.h"
 #include "hash_digest_and_scan_match.h"
 
-void func_020be920(struct Unk020c0410 *a0) {
+void func_020be920(WirelessMessage *a0) {
     if (func_020c0410(a0) != 0) {
         data_02155660->mUnk_20 = 1;
     }
@@ -17,7 +17,7 @@ void func_020be920(struct Unk020c0410 *a0) {
 
 void func_020be91c(void) {}
 
-void func_020be6c4(struct Unk020bfe18 *a0) {
+void func_020be6c4(WirelessMessage *a0) {
     u8 b0[2];
 
     if (func_020bfe18(a0) == 0) {
@@ -39,18 +39,18 @@ void func_020be6c4(struct Unk020bfe18 *a0) {
     }
 }
 
-void func_020be518(struct Unk020bd9bc *a0) {
+void func_020be518(WirelessMessage *a0) {
     u16 v1;
     u16 v2;
     u16 v3;
     u16 b2[3];
 
-    if (a0->mUnk_02 != 0) {
-        SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
+    if (a0->mResultCode != 0) {
+        SetWirelessError_inline(a0->mResultCode, a0->mCommand);
         return;
     }
     v2 = a0->mUnk_0a;
-    v3 = a0->mUnk_08;
+    v3 = a0->mReplyState;
     if (data_02155660->mUnk_3e > v2) {
         data_02155660->mUnk_3e = v2;
         data_02155660->mUnk_3c = v3;
@@ -70,7 +70,7 @@ void func_020be518(struct Unk020bd9bc *a0) {
     SetWirelessError_inline(v1, 0x1e);
 }
 
-void func_020be4cc(struct Unk020bfbe8 *a0) {
+void func_020be4cc(WirelessMessage *a0) {
     u8 b0[4];
 
     if (func_020bfbe8(a0) == 0) {
@@ -80,7 +80,7 @@ void func_020be4cc(struct Unk020bfbe8 *a0) {
     func_020c01fc(func_020be218, b0);
 }
 
-void func_020be218(struct Unk020be218 *a0) {
+void func_020be218(WirelessMessage *a0) {
     s32 v1;
     s32 v2;
     u16 b12;
@@ -88,14 +88,14 @@ void func_020be218(struct Unk020be218 *a0) {
     if (func_020c0178(a0) == 0) {
         return;
     }
-    switch (a0->mUnk_08) {
+    switch (a0->mReplyState) {
         case 0:
             switch (data_02155660->mUnk_24) {
                 case 1:
                     RequestWirelessReset_inline();
                     return;
                 case 2:
-                    b12 = SetPortCallback(5, (WirelessMessageCallback) func_020bd758, 0);
+                    b12 = SetPortCallback(5, func_020bd758, 0);
                     if (b12 != 0) {
                         return;
                     }
@@ -111,7 +111,7 @@ void func_020be218(struct Unk020be218 *a0) {
             return;
         case 7:
             if (data_02155660->mUnk_50 > 0) {
-                v1 = a0->mUnk_14 == 3 && a0->mUnk_15 == 6 && a0->mUnk_16 == 0;
+                v1 = a0->mPeerBytes[0] == 3 && a0->mPeerBytes[1] == 6 && a0->mPeerBytes[2] == 0;
                 if (v1 == 0) {
                     v2 = WM_Disconnect(0, a0->mUnk_10);
                     if (v2 == 2) {
@@ -138,7 +138,7 @@ void func_020be218(struct Unk020be218 *a0) {
     }
 }
 
-void func_020bde30(struct Unk020bde30 *a0) {
+void func_020bde30(WirelessMessage *a0) {
     u8 b4[2];
     u8 b6[2];
     u8 b8[2];
@@ -155,7 +155,7 @@ void func_020bde30(struct Unk020bde30 *a0) {
             func_020c002c(func_020bdc54, b4);
             return;
         case 3:
-            switch (a0->mUnk_08) {
+            switch (a0->mReplyState) {
                 case 5:
                     if (IsScanGameInfoMatch(func_020c081c()) != 0 && data_02155660->mUnk_1c != 0) {
                         data_02155660->mUnk_1c(func_020c081c());

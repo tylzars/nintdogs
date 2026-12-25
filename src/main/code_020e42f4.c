@@ -43,6 +43,8 @@
 
 #include "main/code_020d6808.h"
 
+#include "main/code_020d8594.h"
+
 #pragma explicit_zero_data on
 u16 gEmptyNetConnectText[2] = L"";
 #pragma explicit_zero_data reset
@@ -183,7 +185,7 @@ u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
 
 // Learns a trick from the partner's dog and takes in the item, friend record and voice.
 void ApplyNetPartnerData(struct Unk020e4538 *work) {
-    struct Unk020e477c *args;
+    struct NetFieldArgs *args;
     u8 *address;
     s32 senderKind;
     struct Unk020c8d14 *profile;
@@ -240,8 +242,8 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
     s32 step;
     struct MessageWindow *window;
     s32 choice;
-    struct Unk020e477c *args;
-    s16 *itemIds;
+    struct NetFieldArgs *args;
+    struct Unk020e85f4B *itemIds;
     struct BlockExchange *exchange;
     struct MessageWindow *messageWindow;
 
@@ -293,8 +295,8 @@ void UpdateNetConnectSearch(struct Unk020e4538 *work) {
             work->mUnk_06 = 0;
             work->mUnk_18 = 9;
             args = work->mUnk_1c;
-            itemIds = &args->mUnk_08;
-            if (args->mUnk_08 == -1) {
+            itemIds = &args->mItem;
+            if (args->mItem.mUnk_00 == -1) {
                 return;
             }
             AddItem(itemIds, 1);

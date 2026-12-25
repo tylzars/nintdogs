@@ -182,7 +182,10 @@ struct WirelessMessage {
             u8 mMacAddress[6];
         };
     };
-    /* 10 */ u16 mLength;
+    /* 10 */ union {
+        u16 mLength;
+        u16 mUnk_10;
+    };
     /* 12 */ u16 mAid;
     union {
         /* 14 */ u8 mPeerBytes[6];

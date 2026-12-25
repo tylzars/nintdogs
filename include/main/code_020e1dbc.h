@@ -6,29 +6,9 @@ struct Unk0203b934_108;
 struct Unk0207d42cB;
 struct Unk020dc008;
 struct Unk020e1d68;
-struct Unk020e2080;
-struct Unk020e20ec;
-struct Unk020e2140;
 struct CompeLogoTask;
 struct Unk020e2924Z;
 struct DogSelectRefusalMessage;
-
-struct Unk020e20ec {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u8 pad_08[0x4];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0xc];
-    /* 1c */ struct Unk020e2140 *mUnk_1c;
-};
-
-struct Unk020e2140 {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s16 mUnk_04;
-    /* 6 */ u16 mUnk_06;
-    /* 8 */ s16 mUnk_08;
-};
 
 struct CompeLogoTask {
     /* 00 */ u16 mUnk_00;
@@ -60,9 +40,9 @@ extern struct DogSelectRefusalMessage gDogSelectRefusalMessages[];
 void ApplyFieldExitRequest(struct Unk020e1d68 *task);
 void NopFieldExitTaskCallback(void);
 struct Unk020dc008 *CreateDogSelectTask(struct Unk0207d42cB **heap, void *args);
-s32 GetDogSelectMessageVariant(struct Unk020e2080 *task);
-void UpdateDogSelectTask(struct Unk020e20ec *task);
-void SetDogSelectTaskResult(struct Unk020e20ec *task);
+s32 GetDogSelectMessageVariant(struct Unk020dc008 *task);
+void UpdateDogSelectTask(struct Unk020dc008 *task);
+void SetDogSelectTaskResult(struct Unk020dc008 *task);
 void NopDogSelectTaskCallback(void);
 void UpdateDogSelectState(struct Unk0203b934_108 *field);
 void UpdateDogSelectPrompt(struct Unk0203b934_108 *field);

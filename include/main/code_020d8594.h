@@ -1,6 +1,7 @@
 #pragma once
 
 #include "types.h"
+#include "code_02006fd8.h"
 #include "graphic_resource_unpack.h"
 
 struct Unk020d8674;
@@ -43,10 +44,8 @@ struct NetFieldArgs;
 struct DogSelectArgs;
 struct HomeFieldArgs;
 struct ActivityResult;
-struct Unk020d9b88;
-struct Unk02159e7cB;
 struct CompeFieldArgs;
-
+struct Unk02159e7cB;
 struct BrushingFieldArgs {
     /* 0 */ s32 mTag;
     /* 4 */ s16 mStat7;
@@ -62,8 +61,7 @@ struct BathFieldArgs {
 struct NetFieldArgs {
     /* 0 */ s32 mTag;
     /* 4 */ s32 mUnk_04;
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
+    /* 8 */ struct Unk020e85f4B mItem;
 };
 
 struct DogSelectArgs {
@@ -110,8 +108,8 @@ void SetupHomeField(struct HomeFieldArgs *args, struct ActivityResult *result);
 void SetupKennelIntroField(void);
 struct Unk02159e7cB *CreateFieldSetup(struct Unk0207d42cB **heap);
 void ResetFieldSetup(struct Unk02159e7cB *setup, s32 mode);
-void SetCompeEntrant(struct Unk020d9b88 *compe, s16 index, s32 value4, s32 value6);
-void SetCompeFirstEntrant(struct Unk020d9b88 *compe, s32 place, s32 value4, s32 value6, s32 keepIds);
+void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 value6);
+void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, s32 keepIds);
 void SetWalkRoadId(s32 roadId);
 void ClearWalkDataPointer(void);
 void CreateWalkData(struct Unk0207d42cB **heap);

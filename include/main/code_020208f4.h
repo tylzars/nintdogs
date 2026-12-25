@@ -202,13 +202,9 @@ struct Unk01ffada4X;
 struct Unk01ffada4Y;
 struct Unk01ffb044B;
 struct Unk01ffdfe4;
-struct Unk01ffe160;
-struct Unk01ffe160B;
-struct Unk01ffe160C;
-struct Unk01ffe160D;
-struct Unk01ffe160E;
-struct Unk01ffe160F;
 struct Unk02027418;
+struct NsbcaAnim;
+struct Unk020c93d4;
 struct DogSoundEmitter;
 struct Unk0210fff0;
 struct ItemObject;
@@ -278,41 +274,6 @@ struct Unk01ffdfe4 {
     /* 60 */ MtxFx43 *mUnk_60;
 };
 
-struct Unk01ffe160E {
-    /* 00 */ u8 pad_00[0x4];
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s32 mUnk_08;
-    /* 0c */ u8 pad_0c[0x4];
-    /* 10 */ s32 *mUnk_10;
-    /* 14 */ u8 mUnk_14[0xc];
-    /* 20 */ s32 mUnk_20;
-};
-
-struct Unk01ffe160 {
-    /* 0 */ struct Unk01ffe160E mUnk_00[1];
-};
-
-struct Unk01ffe160F {
-    /* 00 */ u8 pad_00[0xc];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u8 pad_10[0x8];
-    /* 18 */ s32 *mUnk_18;
-    /* 1c */ u8 pad_1c[0x4];
-};
-
-struct Unk01ffe160B {
-    /* 0 */ struct Unk01ffe160F mUnk_00[1];
-};
-
-struct Unk01ffe160C {
-    /* 0 */ struct Unk01ffe160F mUnk_00[1];
-};
-
-struct Unk01ffe160D {
-    /* 0 */ struct Unk01ffe160F mUnk_00[1];
-};
-
 struct Unk02027418 {
     /* 000 */ struct Unk01ff9600 mUnk_00[2];
     /* 018 */ u8 pad_18[0x4];
@@ -329,10 +290,10 @@ struct Unk02027418 {
     /* 06e */ s16 mUnk_6e;
     /* 070 */ s16 mUnk_70;
     /* 072 */ s16 mUnk_72;
-    /* 074 */ struct Unk01ffe160 *mUnk_74;
-    /* 078 */ struct Unk01ffe160B *mUnk_78;
-    /* 07c */ struct Unk01ffe160C *mUnk_7c;
-    /* 080 */ struct Unk01ffe160D *mUnk_80;
+    /* 074 */ struct NsbcaAnim *mUnk_74;
+    /* 078 */ struct Unk020c93d4 *mUnk_78;
+    /* 07c */ struct Unk020c93d4 *mUnk_7c;
+    /* 080 */ struct Unk020c93d4 *mUnk_80;
     /* 084 */ u16 mUnk_84;
     /* 086 */ u16 mUnk_86;
     /* 088 */ u8 mUnk_88[7];
@@ -1850,7 +1811,7 @@ struct Unk020a72f0B {
 
 struct NsbcaAnim {
     /* 00 */ s32 mNodeMask;
-    /* 04 */ u16 mUnk_04;
+    /* 04 */ s16 mUnk_04;
     /* 06 */ s16 mUnk_06;
     /* 08 */ s32 mBlendRatio;
     /* 0c */ NNSG3dRenderObj *mRenderObj;

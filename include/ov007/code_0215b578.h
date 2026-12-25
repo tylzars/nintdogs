@@ -7,9 +7,6 @@
 #include "code_0206f6c4.h"
 
 struct Unk020c1388Z;
-struct Unk020c0278;
-struct Unk020c046c;
-struct Unk020c056c;
 struct RelayBlockInfo;
 struct P2pParentPattern;
 struct P2pWork;
@@ -62,10 +59,10 @@ extern char *gRelayP2pStatusNames[6];
 extern struct RelayP2pWork *gRelayP2pWork;
 extern UserGameInfo gRelayUserGameInfo;
 
-void ReceiveP2pPowerOnReply(struct Unk020c046c *reply);
-void ReceiveP2pEndReply(struct Unk020c0278 *reply);
-void ReceiveP2pShutdownPowerOnReply(struct Unk020c046c *reply);
-void ReceiveP2pEnableReply(struct Unk020c056c *reply);
+void ReceiveP2pPowerOnReply(WirelessMessage *reply);
+void ReceiveP2pEndReply(WirelessMessage *reply);
+void ReceiveP2pShutdownPowerOnReply(WirelessMessage *reply);
+void ReceiveP2pEnableReply(WirelessMessage *reply);
 void SetP2pGameFoundCallback(s32 (*callback)());
 void SetP2pParentFilterCallback(s32 (*callback)());
 void SetP2pEventCallback(s32 (*callback)());

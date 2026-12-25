@@ -225,13 +225,13 @@ void func_020becfc(void (*a0)()) {
     data_02155660->mUnk_1c = a0;
 }
 
-void func_020beccc(struct Unk020c056c *a0) {
+void func_020beccc(WirelessMessage *a0) {
     if (func_020c056c(a0) != 0) {
         data_02155660->mUnk_20 = 1;
     }
 }
 
-void func_020bec94(struct Unk020c046c *a0) {
+void func_020bec94(WirelessMessage *a0) {
     u8 b0[4];
 
     if (func_020c046c(a0) == 0) {
@@ -240,7 +240,7 @@ void func_020bec94(struct Unk020c046c *a0) {
     func_020c02ac(func_020bec64, b0);
 }
 
-void func_020bec64(struct Unk020c0278 *a0) {
+void func_020bec64(WirelessMessage *a0) {
     if (func_020c0278(a0) != 0) {
         data_02155660->mUnk_20 = 0;
     }
@@ -257,7 +257,7 @@ static inline s32 func_020be950_inline(void) {
     return 1;
 }
 
-void func_020be950(struct Unk020c046c *a0) {
+void func_020be950(WirelessMessage *a0) {
     u8 b0[2];
 
     if (func_020c046c(a0) == 0) {

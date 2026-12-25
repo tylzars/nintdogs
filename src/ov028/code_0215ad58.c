@@ -130,13 +130,13 @@ void SetJoyTestEventCallback(void (*callback)()) {
     gJoyTestWireless->mEventCallback = callback;
 }
 
-void ReceiveJoyTestInitializeReply(struct Unk020c02d0 *reply) {
+void ReceiveJoyTestInitializeReply(WirelessMessage *reply) {
     if (func_020c02d0(reply) != 0) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_IDLE;
     }
 }
 
-void ReceiveJoyTestEndReply(struct Unk020c0278 *reply) {
+void ReceiveJoyTestEndReply(WirelessMessage *reply) {
     if (func_020c0278(reply) != 0) {
         gJoyTestWireless->mState = JOY_TEST_WIRELESS_STOPPED;
     }
@@ -144,7 +144,7 @@ void ReceiveJoyTestEndReply(struct Unk020c0278 *reply) {
 
 void NopJoyTestIndCallback(void) {}
 
-void ReceiveJoyTestResetReply(struct Unk020bfe18 *reply) {
+void ReceiveJoyTestResetReply(WirelessMessage *reply) {
     if (func_020bfe18(reply) == 0) {
         return;
     }
@@ -162,18 +162,18 @@ void ReceiveJoyTestResetReply(struct Unk020bfe18 *reply) {
 }
 
 // keep the channel with the lowest busy ratio, then become parent on it once all are measured
-void ReceiveJoyTestMeasureReply(struct Unk020bd9bc *reply) {
+void ReceiveJoyTestMeasureReply(WirelessMessage *reply) {
     u16 result;
     u16 ratio;
     u16 channel;
     u16 status[3];
 
-    if (reply->mUnk_02 != 0) {
-        SetJoyTestError(reply->mUnk_02, reply->mUnk_00);
+    if (reply->mResultCode != 0) {
+        SetJoyTestError(reply->mResultCode, reply->mCommand);
         return;
     }
     ratio = reply->mUnk_0a;
-    channel = reply->mUnk_08;
+    channel = reply->mReplyState;
     if (gJoyTestWireless->mBestBusyRatio > ratio) {
         gJoyTestWireless->mBestBusyRatio = ratio;
         gJoyTestWireless->mBestChannel = channel;
@@ -190,7 +190,7 @@ void ReceiveJoyTestMeasureReply(struct Unk020bd9bc *reply) {
     SetJoyTestError(result, 0x1e);
 }
 
-void ReceiveJoyTestParamReply(struct Unk020bfbe8 *reply) {
+void ReceiveJoyTestParamReply(WirelessMessage *reply) {
     u8 status[4];
 
     if (func_020bfbe8(reply) == 0) {
@@ -199,13 +199,13 @@ void ReceiveJoyTestParamReply(struct Unk020bfbe8 *reply) {
     func_020c01fc(ReceiveJoyTestParentReply, status);
 }
 
-void ReceiveJoyTestParentReply(struct Unk020be218 *reply) {
+void ReceiveJoyTestParentReply(WirelessMessage *reply) {
     u16 result;
 
     if (func_020c0178(reply) == 0) {
         return;
     }
-    switch (reply->mUnk_08) {
+    switch (reply->mReplyState) {
         case 0:
             switch (gJoyTestWireless->mTargetState) {
                 case JOY_TEST_WIRELESS_IDLE:
@@ -235,7 +235,7 @@ void ReceiveJoyTestParentReply(struct Unk020be218 *reply) {
     }
 }
 
-void ReceiveJoyTestStartMpReply(struct Unk020bd8fc *reply) {
+void ReceiveJoyTestStartMpReply(WirelessMessage *reply) {
     s32 state;
     struct JoyTestWireless *wireless;
     s32 target;
@@ -245,7 +245,7 @@ void ReceiveJoyTestStartMpReply(struct Unk020bd8fc *reply) {
     if (func_020bfcc4(reply) == 0) {
         return;
     }
-    state = reply->mUnk_04;
+    state = reply->mState;
     switch (state) {
         case 0xb:
             return;
@@ -290,17 +290,17 @@ void ReceiveJoyTestSendReply(s32 reply) {
     callback(reply);
 }
 
-void ReceiveJoyTestPortData(struct Unk020bd758 *event) {
+void ReceiveJoyTestPortData(WirelessMessage *event) {
     s32 state;
     struct JoyTestWireless *wireless;
     void (*callback)();
     struct JoyTestWireless *other;
     void (*otherCallback)();
 
-    if (event->mUnk_02 != 0) {
+    if (event->mResultCode != 0) {
         return;
     }
-    state = event->mUnk_04;
+    state = event->mState;
     if (state == 7) {
         return;
     }
@@ -316,7 +316,7 @@ void ReceiveJoyTestPortData(struct Unk020bd758 *event) {
             if (callback == NULL) {
                 return;
             }
-            callback(event->mUnk_12, event->mUnk_0c, event->mUnk_10);
+            callback(event->mAid, event->mData, event->mLength);
             return;
         case 9:
             other = gJoyTestWireless;
@@ -327,7 +327,7 @@ void ReceiveJoyTestPortData(struct Unk020bd758 *event) {
             if (otherCallback == NULL) {
                 return;
             }
-            otherCallback(event->mUnk_12, 0, 0);
+            otherCallback(event->mAid, 0, 0);
             return;
     }
 }

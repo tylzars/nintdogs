@@ -1,17 +1,13 @@
 #pragma once
 
 #include "types.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_020649cc.h"
 
 struct Motion;
 struct Unk020b8774B;
 struct Unk020bd200;
 struct Unk020bd3bcZ;
-struct Unk020bd758;
-struct Unk020bd8fc;
-struct Unk020bd9bc;
-struct Unk020bfff4;
-struct Unk020c0410;
 struct Unk02155660;
 struct Unk021556e0;
 struct Unkov007_0215a7d8Y;
@@ -22,40 +18,6 @@ struct Unk020bd3bcZ {
     /* 4 */ u16 mUnk_04;
     /* 6 */ u16 mUnk_06;
     /* 8 */ Vec3 mUnk_08;
-};
-
-struct Unk020bd758 {
-    /* 00 */ u8 pad_00[0x2];
-    /* 02 */ u16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x6];
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ u16 mUnk_10;
-    /* 12 */ u16 mUnk_12;
-};
-
-struct Unk020bd8fc {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ u16 mUnk_04;
-};
-
-struct Unk020bd9bc {
-    /* 0 */ u16 mUnk_00;
-    /* 2 */ u16 mUnk_02;
-    /* 4 */ s32 pad_04[1];
-    /* 8 */ u16 mUnk_08;
-    /* a */ u16 mUnk_0a;
-};
-
-struct Unk020bfff4 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
-};
-
-struct Unk020c0410 {
-    /* 0 */ u8 pad_00[0x2];
-    /* 2 */ u16 mUnk_02;
 };
 
 struct Unk02155660 {
@@ -137,8 +99,8 @@ void func_020bd5f0();
 void func_020bd634(struct Unk020bd200 *a0, Vec3 *a1);
 void func_020bd648(struct Unk020bd200 *a0, s32 a1);
 u8 func_020bd6c4(u8 a0);
-void func_020bd758(struct Unk020bd758 *a0);
+void func_020bd758(WirelessMessage *a0);
 void func_020bd8b8(s32 a0);
-void func_020bd8fc(struct Unk020bd8fc *a0);
-void func_020bd9bc(struct Unk020bd9bc *a0);
-void func_020bdc54(struct Unk020bfff4 *a0);
+void func_020bd8fc(WirelessMessage *a0);
+void func_020bd9bc(WirelessMessage *a0);
+void func_020bdc54(WirelessMessage *a0);

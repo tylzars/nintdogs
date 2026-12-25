@@ -28,7 +28,7 @@ struct DogShowModeWork {
     /* 0c */ s32 mDone;
     /* 10 */ void (*mUpdateCallback)();
     /* 14 */ u8 pad_14[0x8];
-    /* 1c */ struct Unk020d9b88 *mRanking;
+    /* 1c */ struct CompeFieldArgs *mRanking;
     /* 20 */ s16 mRoundIndex;
     /* 22 */ s16 mMatchCount;
     /* 24 */ u16 mUnk_24;
@@ -45,7 +45,7 @@ struct DogShowModeWork {
     /* 60 */ s16 mJudgePenalties[3];
     /* 66 */ struct DsFreeTrick mFreeTricks[3];
 };
-struct Unk020d9b88;
+struct CompeFieldArgs;
 
 extern u16 gEmptyWalkReturnText[];
 
@@ -59,5 +59,5 @@ void UpdateAgilityRunCourse(struct Unk0203b934_108 *control);
 void UpdateAgilityEndFieldState(struct Unk0203b934_108 *control);
 void UpdateAgilityWaitFieldState(struct Unk0203b934_108 *control);
 void StartAgilityRun(void);
-void *CreateDogShowModeWork(void *heap, s32 dogClass, struct Unk020d9b88 *args);
-void SetDogShowEntrants(struct Unk020d9b88 *args, s32 dogClass);
+void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *args);
+void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass);

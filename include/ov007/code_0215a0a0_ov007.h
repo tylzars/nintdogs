@@ -1,13 +1,10 @@
 #pragma once
 
 #include "types.h"
+#include "wireless_library_init_and_messaging.h"
 #include "code_020649cc.h"
 #include "code_020bd3bc.h"
 
-struct Unk020bd758;
-struct Unk020bd8fc;
-struct Unk020bd9bc;
-struct Unk020bfff4;
 struct Unkov007_0215a7d8Y;
 // Link states, named as the debug print names them.
 #define P2P_STATE_HW_OFF 0
@@ -54,8 +51,8 @@ extern struct P2pWork *gP2pWork;
 extern struct Unkov007_0215a7d8Y gP2pConnectSsid;
 
 u8 PrintP2pStatus(u8 line);
-void ReceiveP2pData(struct Unk020bd758 *message);
+void ReceiveP2pData(WirelessMessage *message);
 void ReceiveP2pSendReply(s32 result);
-void ReceiveP2pStartMpReply(struct Unk020bd8fc *reply);
-void ReceiveP2pConnectReply(struct Unk020bd9bc *reply);
-void ReceiveP2pEndScanReply(struct Unk020bfff4 *reply);
+void ReceiveP2pStartMpReply(WirelessMessage *reply);
+void ReceiveP2pConnectReply(WirelessMessage *reply);
+void ReceiveP2pEndScanReply(WirelessMessage *reply);

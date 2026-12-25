@@ -20,7 +20,7 @@
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"
 
-void func_020bdc54(struct Unk020bfff4 *a0) {
+void func_020bdc54(WirelessMessage *a0) {
     u8 b0[2];
     u16 b2[1];
 
@@ -45,7 +45,7 @@ void func_020bdc54(struct Unk020bfff4 *a0) {
     }
 }
 
-void func_020bd9bc(struct Unk020bd9bc *a0) {
+void func_020bd9bc(WirelessMessage *a0) {
     u16 b12;
 
     if (func_020bfecc(a0) != 0) {
@@ -55,7 +55,7 @@ void func_020bd9bc(struct Unk020bd9bc *a0) {
                 RequestWirelessReset_inline();
                 break;
             case 3:
-                switch (a0->mUnk_08) {
+                switch (a0->mReplyState) {
                     case 7:
                         if (data_02155660->mUnk_18 != 0) {
                             data_02155660->mUnk_18(a0);
@@ -63,7 +63,7 @@ void func_020bd9bc(struct Unk020bd9bc *a0) {
                         if (data_02155660->mUnk_20 == 3) {
                             return;
                         }
-                        b12 = SetPortCallback(5, (WirelessMessageCallback) func_020bd758, 0);
+                        b12 = SetPortCallback(5, func_020bd758, 0);
                         if (b12 != 0) {
                             return;
                         }
@@ -90,21 +90,21 @@ void func_020bd9bc(struct Unk020bd9bc *a0) {
             RequestWirelessReset_inline();
             return;
         }
-        if (a0->mUnk_02 == 0xb) {
-            SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
-        } else if (a0->mUnk_02 == 0xc) {
-            SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
-        } else if (a0->mUnk_02 == 1) {
-            SetWirelessError_inline(a0->mUnk_02, a0->mUnk_00);
+        if (a0->mResultCode == 0xb) {
+            SetWirelessError_inline(a0->mResultCode, a0->mCommand);
+        } else if (a0->mResultCode == 0xc) {
+            SetWirelessError_inline(a0->mResultCode, a0->mCommand);
+        } else if (a0->mResultCode == 1) {
+            SetWirelessError_inline(a0->mResultCode, a0->mCommand);
         }
     }
 }
 
-void func_020bd8fc(struct Unk020bd8fc *a0) {
+void func_020bd8fc(WirelessMessage *a0) {
     if (func_020bfcc4(a0) == 0) {
         return;
     }
-    switch (a0->mUnk_04) {
+    switch (a0->mState) {
         case 0xa:
             switch (data_02155660->mUnk_24) {
                 case 1:
@@ -138,7 +138,7 @@ void func_020bd8b8(s32 a0) {
     v1(a0);
 }
 
-void func_020bd758(struct Unk020bd758 *a0) {
+void func_020bd758(WirelessMessage *a0) {
     s32 v1;
     struct Unk02155660 *v2;
     s32 v3;
@@ -149,10 +149,10 @@ void func_020bd758(struct Unk020bd758 *a0) {
     void (*v8)();
     void (*v9)();
 
-    if (a0->mUnk_02 != 0) {
+    if (a0->mResultCode != 0) {
         return;
     }
-    v1 = a0->mUnk_04;
+    v1 = a0->mState;
     if (v1 == 7) {
         return;
     }
@@ -170,14 +170,14 @@ void func_020bd758(struct Unk020bd758 *a0) {
                     if (v4 == 0) {
                         return;
                     }
-                    v4(a0->mUnk_12, a0->mUnk_0c, a0->mUnk_10);
+                    v4(a0->mAid, a0->mData, a0->mLength);
                     return;
                 case 3:
                     v5 = v2->mUnk_14;
                     if (v5 == 0) {
                         return;
                     }
-                    v5(0, a0->mUnk_0c, a0->mUnk_10);
+                    v5(0, a0->mData, a0->mLength);
                     return;
             }
             break;
@@ -192,7 +192,7 @@ void func_020bd758(struct Unk020bd758 *a0) {
                     if (v8 == 0) {
                         return;
                     }
-                    v8(a0->mUnk_12, 0, 0);
+                    v8(a0->mAid, 0, 0);
                     return;
                 case 3:
                     v9 = v6->mUnk_14;

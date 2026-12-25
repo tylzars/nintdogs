@@ -3,7 +3,7 @@
 #include "types.h"
 #include "main/code_020e5be4.h"
 
-struct Unk020d9b88;
+struct CompeFieldArgs;
 struct DogShowModeWork;
 struct RoundInfo;
 struct PanelState;
@@ -19,5 +19,5 @@ extern struct PanelState *gPanel;
 
 void UpdateDogShowModeWork(struct DogShowModeWork *work);
 void FinishDogShow(struct DogShowModeWork *work);
-s32 SetDogShowPlayerResult(struct Unk020d9b88 *args, s32 score, s32 firstJudge, s32 secondJudge, s16 thirdJudge);
+s32 SetDogShowPlayerResult(struct CompeFieldArgs *args, s32 score, s32 firstJudge, s32 secondJudge, s16 thirdJudge);
 s32 ComputeDogShowScore(struct DogShowModeWork *work);

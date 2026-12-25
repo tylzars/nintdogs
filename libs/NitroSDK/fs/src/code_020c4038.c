@@ -393,7 +393,7 @@ void func_020c4238(struct ItemObject *a0, struct Unk0207d42cB **a1) {
 void func_020c4234(struct ItemObject *a0) {}
 
 void func_020c4038(struct ItemObject *a0) {
-    struct Unk020c4038 *v1;
+    struct Unk020c3b7c *v1;
     s16 v2;
 
     v1 = a0->mWork;

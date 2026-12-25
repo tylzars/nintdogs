@@ -19,7 +19,7 @@ struct Unkov007_0215a7d8Y gP2pConnectSsid = {0};
 
 char *gP2pStateNames[6] = {"HW_OFF", "HW_ON", "PARENT", "CHILD", "BUSY", "ERROR"};
 
-void ReceiveP2pEndScanReply(struct Unk020bfff4 *reply) {
+void ReceiveP2pEndScanReply(WirelessMessage *reply) {
     struct P2pWork *work;
     s32 target;
     u16 result;
@@ -62,7 +62,7 @@ void ReceiveP2pEndScanReply(struct Unk020bfff4 *reply) {
     }
 }
 
-void ReceiveP2pConnectReply(struct Unk020bd9bc *reply) {
+void ReceiveP2pConnectReply(WirelessMessage *reply) {
     s32 (*callback)();
     u16 result;
 
@@ -75,7 +75,7 @@ void ReceiveP2pConnectReply(struct Unk020bd9bc *reply) {
                 }
                 return;
             case P2P_STATE_CHILD:
-                switch (reply->mUnk_08) {
+                switch (reply->mReplyState) {
                     case 7:
                         callback = gP2pWork->mEventCallback;
                         if (callback != NULL) {
@@ -114,17 +114,17 @@ void ReceiveP2pConnectReply(struct Unk020bd9bc *reply) {
             }
             return;
         }
-        if (reply->mUnk_02 == 0xb) {
-            SetP2pError(reply->mUnk_02, reply->mUnk_00);
-        } else if (reply->mUnk_02 == 0xc) {
-            SetP2pError(reply->mUnk_02, reply->mUnk_00);
-        } else if (reply->mUnk_02 == 1) {
-            SetP2pError(reply->mUnk_02, reply->mUnk_00);
+        if (reply->mResultCode == 0xb) {
+            SetP2pError(reply->mResultCode, reply->mCommand);
+        } else if (reply->mResultCode == 0xc) {
+            SetP2pError(reply->mResultCode, reply->mCommand);
+        } else if (reply->mResultCode == 1) {
+            SetP2pError(reply->mResultCode, reply->mCommand);
         }
     }
 }
 
-void ReceiveP2pStartMpReply(struct Unk020bd8fc *reply) {
+void ReceiveP2pStartMpReply(WirelessMessage *reply) {
     s32 event;
     struct P2pWork *work;
     s32 target;
@@ -134,7 +134,7 @@ void ReceiveP2pStartMpReply(struct Unk020bd8fc *reply) {
     if (func_020bfcc4(reply) == 0) {
         return;
     }
-    event = reply->mUnk_04;
+    event = reply->mState;
     switch (event) {
         case 0xa:
             work = gP2pWork;
@@ -178,7 +178,7 @@ void ReceiveP2pSendReply(s32 result) {
     callback(result);
 }
 
-void ReceiveP2pData(struct Unk020bd758 *message) {
+void ReceiveP2pData(WirelessMessage *message) {
     s32 event;
     struct P2pWork *work;
     s32 state;
@@ -189,10 +189,10 @@ void ReceiveP2pData(struct Unk020bd758 *message) {
     s32 (*parentLeave)();
     s32 (*childLeave)();
 
-    if (message->mUnk_02 != 0) {
+    if (message->mResultCode != 0) {
         return;
     }
-    event = message->mUnk_04;
+    event = message->mState;
     if (event == 7) {
         return;
     }
@@ -210,14 +210,14 @@ void ReceiveP2pData(struct Unk020bd758 *message) {
                     if (parentReceive == NULL) {
                         return;
                     }
-                    parentReceive(message->mUnk_12, message->mUnk_0c, message->mUnk_10);
+                    parentReceive(message->mAid, message->mData, message->mLength);
                     return;
                 case P2P_STATE_CHILD:
                     childReceive = work->mReceiveCallback;
                     if (childReceive == NULL) {
                         return;
                     }
-                    childReceive(0, message->mUnk_0c, message->mUnk_10);
+                    childReceive(0, message->mData, message->mLength);
                     return;
             }
             break;
@@ -232,7 +232,7 @@ void ReceiveP2pData(struct Unk020bd758 *message) {
                     if (parentLeave == NULL) {
                         return;
                     }
-                    parentLeave(message->mUnk_12, 0, 0);
+                    parentLeave(message->mAid, 0, 0);
                     return;
                 case P2P_STATE_CHILD:
                     childLeave = leaveWork->mReceiveCallback;

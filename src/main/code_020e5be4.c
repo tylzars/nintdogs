@@ -48,7 +48,7 @@ u16 gEmptyWalkReturnText[2] = {0, 0};
 #pragma explicit_zero_data off
 
 // Gives the three other entrants a random name and a score by class, highest first.
-void SetDogShowEntrants(struct Unk020d9b88 *args, s32 dogClass) {
+void SetDogShowEntrants(struct CompeFieldArgs *args, s32 dogClass) {
     s32 otherSeed;
     s16 gap;
     s32 leaderSeed;
@@ -93,7 +93,7 @@ void SetDogShowEntrants(struct Unk020d9b88 *args, s32 dogClass) {
             score = (u16) ((u32) ((u16) seedFive * 0x15) >> 0x10) + 0x3b6;
             break;
     }
-    entrant = args->mUnk_18;
+    entrant = args->mEntrants;
     for (i = 0; i < 4; i++) {
         if (i > 0) {
             entrant->mUnk_00 = i;
@@ -125,9 +125,9 @@ static inline void ResetDogShowFreeTricks_inline(struct DsFreeTrick *finds) {
     }
 }
 
-void *CreateDogShowModeWork(void *heap, s32 dogClass, struct Unk020d9b88 *args) {
+void *CreateDogShowModeWork(void *heap, s32 dogClass, struct CompeFieldArgs *args) {
     struct DogShowModeWork *work;
-    struct Unk020d9b88 *entrantArgs;
+    struct CompeFieldArgs *entrantArgs;
     s16 i;
     s16 judge;
     s16 round;

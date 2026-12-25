@@ -144,57 +144,57 @@ void UpdateModelAnims(void *node) {
     s32 nsbtaIndex;
     s32 nsbmaIndex;
     struct Unk02027418 *object;
-    struct Unk01ffe160F *nsbtpAnim;
-    struct Unk01ffe160F *nsbtaAnim;
-    struct Unk01ffe160F *nsbmaAnim;
-    struct Unk01ffe160E *nsbcaAnim;
+    struct Unk020c93d4 *nsbtpAnim;
+    struct Unk020c93d4 *nsbtaAnim;
+    struct Unk020c93d4 *nsbmaAnim;
+    struct NsbcaAnim *nsbcaAnim;
     s32 blending;
 
     object = node;
     data_027c0b64 = object;
     if (object->mUnk_70 > 0) {
         for (nsbtpIndex = 0; nsbtpIndex < object->mUnk_70; nsbtpIndex++) {
-            nsbtpAnim = &object->mUnk_7c->mUnk_00[nsbtpIndex];
+            nsbtpAnim = &object->mUnk_7c[nsbtpIndex];
             AdvanceAnimFrame(nsbtpAnim);
             if (nsbtpAnim->mUnk_18 != NULL) {
-                *nsbtpAnim->mUnk_18 = nsbtpAnim->mUnk_0c;
+                nsbtpAnim->mUnk_18->mFrame = nsbtpAnim->mUnk_0c;
             }
         }
     }
     if (object->mUnk_6e > 0) {
         for (nsbtaIndex = 0; nsbtaIndex < object->mUnk_6e; nsbtaIndex++) {
-            nsbtaAnim = &object->mUnk_78->mUnk_00[nsbtaIndex];
+            nsbtaAnim = &object->mUnk_78[nsbtaIndex];
             AdvanceAnimFrame(nsbtaAnim);
             if (nsbtaAnim->mUnk_18 != NULL) {
-                *nsbtaAnim->mUnk_18 = nsbtaAnim->mUnk_0c;
+                nsbtaAnim->mUnk_18->mFrame = nsbtaAnim->mUnk_0c;
             }
         }
     }
     if (object->mUnk_72 > 0) {
         for (nsbmaIndex = 0; nsbmaIndex < object->mUnk_72; nsbmaIndex++) {
-            nsbmaAnim = &object->mUnk_80->mUnk_00[nsbmaIndex];
+            nsbmaAnim = &object->mUnk_80[nsbmaIndex];
             AdvanceAnimFrame(nsbmaAnim);
             if (nsbmaAnim->mUnk_18 != NULL) {
-                *nsbmaAnim->mUnk_18 = nsbmaAnim->mUnk_0c;
+                nsbmaAnim->mUnk_18->mFrame = nsbmaAnim->mUnk_0c;
             }
         }
     }
     if (object->mUnk_6c > 0) {
         for (nsbcaIndex = 0; nsbcaIndex < object->mUnk_6c; nsbcaIndex++) {
-            nsbcaAnim = &object->mUnk_74->mUnk_00[nsbcaIndex];
+            nsbcaAnim = &object->mUnk_74[nsbcaIndex];
             blending = (object->mUnk_20 & 2) ? TRUE : FALSE;
-            AdvanceAnimFrame(nsbcaAnim->mUnk_14);
+            AdvanceAnimFrame(&nsbcaAnim->mUnk_14);
             if (blending) {
                 nsbcaAnim->mUnk_04++;
                 if (nsbcaAnim->mUnk_04 >= nsbcaAnim->mUnk_06) {
                     nsbcaAnim->mUnk_04 = nsbcaAnim->mUnk_06;
-                    nsbcaAnim->mUnk_08 = 0x1000;
+                    nsbcaAnim->mBlendRatio = 0x1000;
                 } else {
-                    nsbcaAnim->mUnk_08 = (nsbcaAnim->mUnk_04 << 12) / nsbcaAnim->mUnk_06;
+                    nsbcaAnim->mBlendRatio = (nsbcaAnim->mUnk_04 << 12) / nsbcaAnim->mUnk_06;
                 }
             }
-            if (nsbcaAnim->mUnk_10 != NULL) {
-                *nsbcaAnim->mUnk_10 = nsbcaAnim->mUnk_20;
+            if (nsbcaAnim->mAnmObj != NULL) {
+                nsbcaAnim->mAnmObj->mFrame = nsbcaAnim->mUnk_14.mFrameIndex;
             }
         }
     }

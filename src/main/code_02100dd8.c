@@ -305,7 +305,7 @@ void PrintDogSelectText(void) {
     s32 charNo;
     s32 textSlot;
     void *dogName;
-    struct Unk020e2080 *record;
+    struct Unk020dc008 *record;
     struct Unk020cb9f8 *messages;
     s32 messageIndex;
     s32 kind;

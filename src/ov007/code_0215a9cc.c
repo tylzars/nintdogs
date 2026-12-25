@@ -11,7 +11,7 @@
 #include "ov007/code_0215a0a0_ov007.h"
 #include "ov007/code_0215b578.h"
 
-void ReceiveP2pPowerOffReply(struct Unk020c0410 *reply) {
+void ReceiveP2pPowerOffReply(WirelessMessage *reply) {
     if (func_020c0410(reply) != 0) {
         gP2pWork->mState = P2P_STATE_HW_ON;
     }
@@ -19,7 +19,7 @@ void ReceiveP2pPowerOffReply(struct Unk020c0410 *reply) {
 
 void NopP2pIndication(void) {}
 
-void ReceiveP2pResetReply(struct Unk020bfe18 *reply) {
+void ReceiveP2pResetReply(WirelessMessage *reply) {
     s32 (*callback)();
     struct P2pWork *work;
     s32 target;
@@ -71,7 +71,7 @@ void ReceiveP2pResetReply(struct Unk020bfe18 *reply) {
     }
 }
 
-void ReceiveP2pMeasureReply(struct Unk020bd9bc *reply) {
+void ReceiveP2pMeasureReply(WirelessMessage *reply) {
     s32 error;
     u32 busyRatio;
     struct P2pWork *work;
@@ -83,15 +83,15 @@ void ReceiveP2pMeasureReply(struct Unk020bd9bc *reply) {
     s32 errorApi;
     u16 buffer[3];
 
-    error = reply->mUnk_02;
+    error = reply->mResultCode;
     if (error != NULL) {
-        errorApi = reply->mUnk_00;
+        errorApi = reply->mCommand;
         SetP2pError(error, errorApi);
         return;
     }
     busyRatio = reply->mUnk_0a;
     work = gP2pWork;
-    channel = reply->mUnk_08;
+    channel = reply->mReplyState;
     if (work->mMinBusyRatio > busyRatio) {
         work->mMinBusyRatio = busyRatio;
         gP2pWork->mChannel = channel;
@@ -119,7 +119,7 @@ void ReceiveP2pMeasureReply(struct Unk020bd9bc *reply) {
     gP2pWork->mErrorApi = 0x1e;
 }
 
-void ReceiveP2pParentParamReply(struct Unk020bfbe8 *reply) {
+void ReceiveP2pParentParamReply(WirelessMessage *reply) {
     u8 buffer[4];
 
     if (func_020bfbe8(reply) == 0) {
@@ -129,14 +129,14 @@ void ReceiveP2pParentParamReply(struct Unk020bfbe8 *reply) {
     func_020c01fc(ReceiveP2pStartParentReply, buffer);
 }
 
-void ReceiveP2pStartParentReply(struct Unk020be218 *event) {
+void ReceiveP2pStartParentReply(WirelessMessage *event) {
     u16 result;
     s32 disconnectResult;
 
     if (func_020c0178(event) == 0) {
         return;
     }
-    switch (event->mUnk_08) {
+    switch (event->mReplyState) {
         case 0:
             switch (gP2pWork->mTargetState) {
                 case P2P_STATE_HW_ON:
@@ -226,7 +226,7 @@ static inline void ScanNextP2pChannel(u16 *result) {
     }
 }
 
-void ReceiveP2pScanReply(struct Unk020bde30 *reply) {
+void ReceiveP2pScanReply(WirelessMessage *reply) {
     s32 (*filter)();
     u8 buffer[2];
     u16 result;
@@ -249,7 +249,7 @@ void ReceiveP2pScanReply(struct Unk020bde30 *reply) {
             func_020c002c(ReceiveP2pEndScanReply, buffer);
             return;
         case P2P_STATE_CHILD:
-            switch (reply->mUnk_08) {
+            switch (reply->mReplyState) {
                 default:
                     return;
                 case 5:

@@ -3,20 +3,13 @@
 #include "types.h"
 #include "code_02099660.h"
 #include "code_02099c68.h"
+#include "main/code_020cd9f0.h"
 
 struct Unk0202333cX;
 struct Trick;
 struct DogSaveData;
-struct Unk020d049cZ;
 struct Unk020d0668;
 struct SaveArea;
-
-struct Unk020d049cZ {
-    /* 000 */ s32 pad_00[1];
-    /* 004 */ struct DogSaveData mUnk_04;
-    /* 860 */ u8 pad_860[0x9e];
-    /* 8fe */ u16 mUnk_8fe;
-};
 
 extern u16 gSaveLockId;
 

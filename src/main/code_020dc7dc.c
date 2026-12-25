@@ -372,7 +372,7 @@ s32 func_020de614(struct Unk0203b934_108 *control) {
 
 s32 func_020de5c8(void) {
     s32 allowed;
-    struct Unk020e2080 *work;
+    struct Unk020dc008 *work;
     s32 inState;
 
     allowed = 0;

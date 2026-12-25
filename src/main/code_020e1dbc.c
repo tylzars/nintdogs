@@ -137,7 +137,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     void *dog;
     struct DogSaveData *save;
     s32 refusal;
-    struct Unk020e2080 *task;
+    struct Unk020dc008 *task;
     s32 purpose;
     struct Unk0214d750B *walkClock;
     struct Unk0214d750B *discClock;
@@ -344,8 +344,8 @@ void UpdateDogSelectState(struct Unk0203b934_108 *field) {
 
 void NopDogSelectTaskCallback(void) {}
 
-void SetDogSelectTaskResult(struct Unk020e20ec *task) {
-    struct Unk020e2140 *args;
+void SetDogSelectTaskResult(struct Unk020dc008 *task) {
+    struct CompeFieldArgs *args;
     s32 dogSlot;
     struct DogSaveData *save;
     s32 purpose;
@@ -387,7 +387,7 @@ void SetDogSelectTaskResult(struct Unk020e20ec *task) {
     args->mUnk_08 = -1;
 }
 
-void UpdateDogSelectTask(struct Unk020e20ec *task) {
+void UpdateDogSelectTask(struct Unk020dc008 *task) {
     s32 step;
 
     step = task->mUnk_04;
@@ -404,7 +404,7 @@ void UpdateDogSelectTask(struct Unk020e20ec *task) {
     }
 }
 
-s32 GetDogSelectMessageVariant(struct Unk020e2080 *task) {
+s32 GetDogSelectMessageVariant(struct Unk020dc008 *task) {
     s32 variant;
 
     variant = 0;
@@ -446,10 +446,10 @@ void NopFieldExitTaskCallback(void) {}
 
 void ApplyFieldExitRequest(struct Unk020e1d68 *task) {
     s32 request;
-    struct Unk020e1dbc *args;
-    struct Unk020e1dbc *secondArgs;
-    struct Unk020e1dbc *thirdArgs;
-    struct Unk020e1dbc *lastArgs;
+    struct CompeFieldArgs *args;
+    struct CompeFieldArgs *secondArgs;
+    struct CompeFieldArgs *thirdArgs;
+    struct CompeFieldArgs *lastArgs;
 
     request = data_02159e94->mUnk_100;
     switch (request) {

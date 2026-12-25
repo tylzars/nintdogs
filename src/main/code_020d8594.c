@@ -1099,29 +1099,29 @@ void SetWalkRoadId(s32 roadId) {
     gWalkData->mUnk_00 = roadId;
 }
 
-void SetCompeFirstEntrant(struct Unk020d9b88 *compe, s32 place, s32 value4, s32 value6, s32 keepIds) {
+void SetCompeFirstEntrant(struct CompeFieldArgs *compe, s32 place, s32 value4, s32 value6, s32 keepIds) {
     struct Unk020e3708B *entry;
     s16 i;
 
-    compe->mUnk_18[0].mUnk_00 = place;
-    entry = compe->mUnk_18;
+    compe->mEntrants[0].mUnk_00 = place;
+    entry = compe->mEntrants;
     entry->mUnk_02 = -2;
     entry->mUnk_04 = value4;
     entry->mUnk_06 = value6;
     if (keepIds == 0) {
         for (i = 1; i < 4; i++) {
-            compe->mUnk_18[i].mUnk_00++;
+            compe->mEntrants[i].mUnk_00++;
         }
     } else {
         compe->mUnk_06 = 1;
     }
 }
 
-void SetCompeEntrant(struct Unk020d9b88 *compe, s16 index, s32 value4, s32 value6) {
+void SetCompeEntrant(struct CompeFieldArgs *compe, s16 index, s32 value4, s32 value6) {
     struct Unk020e3708B *entrants;
     struct Unk020e3708B *entry;
 
-    entrants = compe->mUnk_18;
+    entrants = compe->mEntrants;
     entrants[index].mUnk_00 = index;
     entry = &entrants[index];
     entry->mUnk_02 = -2;
@@ -1406,17 +1406,11 @@ void SetupCompeEndField(s32 dog, s32 compeKind, s32 dogClass, s32 fieldKind) {
     AddSelectedFieldDog(setup);
 }
 
-enum func_020d9440_inline_enum { func_020d9440_inline_enum_0, func_020d9440_inline_enum_1 };
-
 struct NetFieldArgs *InitNetFieldArgs(struct NetFieldArgs *args) {
-    enum { K0 } a;
-    enum func_020d9440_inline_enum v2;
     args->mTag = 0x4e455457;
     args->mUnk_04 = 0;
-    v2 = (enum func_020d9440_inline_enum)(-1);
-    args->mUnk_08 = (s16) v2;
-    a = -1;
-    args->mUnk_0a = a;
+    args->mItem.mUnk_00 = -1;
+    args->mItem.mUnk_02 = -1;
     return args;
 }
 

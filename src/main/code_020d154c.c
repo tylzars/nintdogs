@@ -122,7 +122,7 @@ void ResetSaveEntryData(struct SaveArea *block, s32 index) {
     void *entry;
     struct BlockFooter *footer;
     struct Unk020ce118 *registry;
-    struct Unk020d049cZ *dogEntry;
+    struct Unk020cdfd4Z *dogEntry;
     struct OptionSettings *ownerStatus;
     s64 clockValue;
     s16 fillIndex;

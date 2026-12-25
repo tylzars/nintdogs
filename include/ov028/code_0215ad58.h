@@ -12,14 +12,6 @@
 #define JOY_TEST_WIRELESS_PARENT 2
 #define JOY_TEST_WIRELESS_BUSY 3
 struct Unk020e565c;
-struct Unk020bd758;
-struct Unk020bd9bc;
-struct Unk020bd8fc;
-struct Unk020be218;
-struct Unk020bfbe8;
-struct Unk020bfe18;
-struct Unk020c0278;
-struct Unk020c02d0;
 struct JoyTestTransfer;
 struct JoyTestWireless;
 
@@ -34,16 +26,16 @@ void SetJoyTestSendData(struct Unk020e565c *data, s32 size);
 void *ReleaseJoyTestTransfer(void);
 void InitJoyTestTransfer(s32 *heap, void *recvData, s32 recvSize);
 void NopJoyTestTransferCallback(void);
-void ReceiveJoyTestPortData(struct Unk020bd758 *event);
+void ReceiveJoyTestPortData(WirelessMessage *event);
 void ReceiveJoyTestSendReply(s32 reply);
-void ReceiveJoyTestStartMpReply(struct Unk020bd8fc *reply);
-void ReceiveJoyTestParentReply(struct Unk020be218 *reply);
-void ReceiveJoyTestParamReply(struct Unk020bfbe8 *reply);
-void ReceiveJoyTestMeasureReply(struct Unk020bd9bc *reply);
-void ReceiveJoyTestResetReply(struct Unk020bfe18 *reply);
+void ReceiveJoyTestStartMpReply(WirelessMessage *reply);
+void ReceiveJoyTestParentReply(WirelessMessage *reply);
+void ReceiveJoyTestParamReply(WirelessMessage *reply);
+void ReceiveJoyTestMeasureReply(WirelessMessage *reply);
+void ReceiveJoyTestResetReply(WirelessMessage *reply);
 void NopJoyTestIndCallback(void);
-void ReceiveJoyTestEndReply(struct Unk020c0278 *reply);
-void ReceiveJoyTestInitializeReply(struct Unk020c02d0 *reply);
+void ReceiveJoyTestEndReply(WirelessMessage *reply);
+void ReceiveJoyTestInitializeReply(WirelessMessage *reply);
 void SetJoyTestEventCallback(void (*callback)());
 void *SetJoyTestReceiveCallback(void (*callback)());
 void SendJoyTestData(void *data, u16 size);

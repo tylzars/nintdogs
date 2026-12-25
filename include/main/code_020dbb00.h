@@ -1,26 +1,24 @@
 #pragma once
 
 #include "types.h"
-#include "code_02006fd8.h"
-#include "code_02007de4.h"
 
 struct Unk0203b934_108;
 struct Unk0207d42cB;
-struct Unk020d9b88;
+struct CompeFieldArgs;
 struct Unk020dc008;
 struct Unk020dc008 {
-    /* 00 */ u16 mUnk_00;
-    /* 02 */ u16 mUnk_02;
+    /* 00 */ s16 mUnk_00;
+    /* 02 */ s16 mUnk_02;
     /* 04 */ u16 mUnk_04;
-    /* 06 */ u16 mUnk_06;
-    /* 08 */ u16 mUnk_08;
-    /* 0a */ u16 mUnk_0a;
+    /* 06 */ s16 mUnk_06;
+    /* 08 */ s16 mUnk_08;
+    /* 0a */ s16 mUnk_0a;
     /* 0c */ s32 mUnk_0c;
     /* 10 */ void (*mUnk_10)();
     /* 14 */ void (*mUnk_14)();
     /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk020d9b88 *mUnk_1c;
-    /* 20 */ u16 mUnk_20;
+    /* 1c */ struct CompeFieldArgs *mUnk_1c;
+    /* 20 */ s16 mUnk_20;
 };
 
 extern struct Unk020dc008 *data_02159e8c;

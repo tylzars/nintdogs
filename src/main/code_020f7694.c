@@ -343,7 +343,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
     s32 v15;
     s32 v16;
     s32 v17;
-    struct Unk020e2080 *v18;
+    struct Unk020dc008 *v18;
     s32 v19;
     struct PanelState *v20;
     struct Unk020f8ca0 *v21;

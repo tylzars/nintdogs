@@ -94,7 +94,7 @@ void UploadFieldFrame(void) {
 }
 
 s32 RunField(void *args) {
-    struct Unk020e2080 *modeWork;
+    struct Unk020dc008 *modeWork;
     struct Unk02006cb4 *mainOam;
     struct Unk02006cb4 *subOam;
     void (*callback)(struct Unk0214d758 *);

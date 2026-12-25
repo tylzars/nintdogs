@@ -141,7 +141,7 @@ s32 PickAgilityRivalScore(s32 *seed, s32 compeClass, s32 rival) {
     return score;
 }
 
-void InitAgilityEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
+void InitAgilityEntrants(struct CompeFieldArgs *compe, s32 compeClass) {
     s16 rank;
     struct Unk020e3708B *entrant;
     s32 random1;
@@ -152,7 +152,7 @@ void InitAgilityEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
 
     seed = OS_GetTick();
     ShuffleIndices(indices, 0x20, &seed);
-    entrant = compe->mUnk_18;
+    entrant = compe->mEntrants;
     for (rank = 0; rank < 4; rank++) {
         if (rank > 0) {
             entrant->mUnk_00 = rank;
@@ -181,9 +181,9 @@ void InitAgilityEntrants(struct Unk020d9b88 *compe, s32 compeClass) {
     }
 }
 
-struct Unk020dc008 *CreateAgilityCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct Unk020d9b88 *compe) {
+struct Unk020dc008 *CreateAgilityCompeTask(struct Unk0207d42cB **heap, s32 compeClass, struct CompeFieldArgs *compe) {
     struct Unk020dc008 *task;
-    struct Unk020d9b88 *args;
+    struct CompeFieldArgs *args;
 
     task = func_020038a8(heap, 0x20);
     InitFieldModeWork(task);
@@ -344,7 +344,7 @@ struct Unk02159e9cB **ClearCompeLogoPointer(void) {
 
 void NopCompeEndTaskCallback(void) {}
 
-void UpdateCompeEndTask(struct Unk020e2ba4 *task) {
+void UpdateCompeEndTask(struct Unk020dc008 *task) {
     s32 step;
     s32 place;
     struct Unk02111fc4 *holder;

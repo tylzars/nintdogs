@@ -220,7 +220,7 @@ void NopNetItemModeWork(void) {}
 // Gives the picked item away once the field leaves with exit code 2.
 void UpdateNetItemModeWork(struct NetItemModeWork *work) {
     s32 state;
-    struct Unk020e85f4C *args;
+    struct NetFieldArgs *args;
     struct Unk0203b934_108 *control;
     struct Unk020e85f4B *item;
 

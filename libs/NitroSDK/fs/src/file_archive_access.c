@@ -119,8 +119,8 @@ s32 func_020c05a4(void (*a0)(), void *a1) {
     return func_020c05c8("WM_Enable", WM_Enable, a0, a1);
 }
 
-s32 func_020c056c(struct Unk020c056c *a0) {
-    if (a0->mUnk_02 == 0) {
+s32 func_020c056c(WirelessMessage *a0) {
+    if (a0->mResultCode == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 2;
         return 1;
@@ -132,8 +132,8 @@ void func_020c0548(void (*a0)(), void *a1) {
     func_020c05c8("WM_Disable", WM_Disable, a0, a1);
 }
 
-s32 func_020c0514(struct Unk020c0514 *a0) {
-    if (a0->mUnk_02 != 0) {
+s32 func_020c0514(WirelessMessage *a0) {
+    if (a0->mResultCode != 0) {
         return 0;
     }
     data_0215567c = 0;
@@ -158,10 +158,10 @@ static inline s32 func_020c046c_inline(u16 a0) {
     return 1;
 }
 
-s32 func_020c046c(struct Unk020c046c *a0) {
+s32 func_020c046c(WirelessMessage *a0) {
     s32 v1;
 
-    if (a0->mUnk_02 == 0) {
+    if (a0->mResultCode == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 3;
         v1 = 1;
@@ -181,9 +181,9 @@ void func_020c0448(void (*a0)(), void *a1) {
     func_020c05c8("WM_PowerOff", WM_PowerOff, a0, a1);
 }
 
-s32 func_020c0410(struct Unk020c0410 *a0) {
+s32 func_020c0410(WirelessMessage *a0) {
     s32 a;
-    if (!(a = a0->mUnk_02 != 0)) {
+    if (!(a = a0->mResultCode != 0)) {
         data_0215567c = 0;
         gMultiBootParentActive = 2;
         return 1;
@@ -209,10 +209,10 @@ s32 func_020c0354(void (*a0)(), u16 a1, u16 *a2) {
     return 0;
 }
 
-s32 func_020c02d0(struct Unk020c02d0 *a0) {
+s32 func_020c02d0(WirelessMessage *a0) {
     s32 v1;
 
-    if (a0->mUnk_02 == 0) {
+    if (a0->mResultCode == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 3;
         v1 = 1;
@@ -232,8 +232,8 @@ s32 func_020c02ac(void (*a0)(), void *a1) {
     return func_020c05c8("WM_End", WM_End, a0, a1);
 }
 
-s32 func_020c0278(struct Unk020c0278 *a0) {
-    if (a0->mUnk_02 != 0) {
+s32 func_020c0278(WirelessMessage *a0) {
+    if (a0->mResultCode != 0) {
         return 0;
     }
     data_0215567c = 0;
@@ -380,11 +380,11 @@ s32 func_020c01fc(void (*a0)(), void *a1) {
     return 0;
 }
 
-s32 func_020c0178(struct Unk020be218 *a0) {
+s32 func_020c0178(WirelessMessage *a0) {
     s32 v1;
 
-    if (a0->mUnk_02 == 0) {
-        v1 = a0->mUnk_08;
+    if (a0->mResultCode == 0) {
+        v1 = a0->mReplyState;
         if (v1 == 0) {
             data_0215567c = 0;
             gMultiBootParentActive = 4;
@@ -426,8 +426,8 @@ s32 func_020c0088(void (*a0)(), u16 *a1) {
     return 0;
 }
 
-s32 func_020c0050(struct Unk020bde30 *a0) {
-    if (a0->mUnk_02 == 0) {
+s32 func_020c0050(WirelessMessage *a0) {
+    if (a0->mResultCode == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 7;
         return 1;
@@ -439,8 +439,8 @@ s32 func_020c002c(void (*a0)(), void *a1) {
     return func_020c05c8("WM_EndScan", WM_EndScan, a0, a1);
 }
 
-s32 func_020bfff4(struct Unk020bfff4 *a0) {
-    if (a0->mUnk_02 == 0) {
+s32 func_020bfff4(WirelessMessage *a0) {
+    if (a0->mResultCode == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 3;
         return 1;
@@ -466,11 +466,11 @@ s32 func_020bff2c(void (*a0)(), struct Unkov007_0215a7d8Y *a1, u16 *a2) {
     return 0;
 }
 
-s32 func_020bfecc(struct Unk020bd9bc *a0) {
+s32 func_020bfecc(WirelessMessage *a0) {
     s32 v1;
 
-    if (a0->mUnk_02 == 0) {
-        v1 = a0->mUnk_08;
+    if (a0->mResultCode == 0) {
+        v1 = a0->mReplyState;
         if (v1 == 6) {
             data_0215567c = 0;
             gMultiBootParentActive = 8;
@@ -496,8 +496,8 @@ s32 func_020bfe50(void (*a0)(), void *a1) {
     return 0;
 }
 
-s32 func_020bfe18(struct Unk020bfe18 *a0) {
-    if (a0->mUnk_02 == 0) {
+s32 func_020bfe18(WirelessMessage *a0) {
+    if (a0->mResultCode == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 3;
         return 1;
@@ -523,9 +523,9 @@ s32 func_020bfd2c(void (*a0)(), void *a1, s32 a2, void *a3, u16 a4, s16 a5, u16 
     return 0;
 }
 
-s32 func_020bfcc4(struct Unk020bd8fc *a0) {
-    if (a0->mUnk_02 == 0) {
-        if (a0->mUnk_04 == 0xa) {
+s32 func_020bfcc4(WirelessMessage *a0) {
+    if (a0->mResultCode == 0) {
+        if (a0->mState == 0xa) {
             data_0215567c = 0;
             if (gMultiBootParentActive == 8) {
                 gMultiBootParentActive = 9;
@@ -557,8 +557,8 @@ s32 func_020bfc20(void (*a0)(), u16 *a1) {
     return 0;
 }
 
-s32 func_020bfbe8(struct Unk020bfbe8 *a0) {
-    if (a0->mUnk_02 == 0) {
+s32 func_020bfbe8(WirelessMessage *a0) {
+    if (a0->mResultCode == 0) {
         data_0215567c = 0;
         gMultiBootParentActive = 3;
         return 1;
@@ -675,8 +675,8 @@ s32 func_020bf8c0(s32 a0, void *a1, s32 a2, s32 a3) {
     return func_020bf8e8(a0, a1, a2, a3);
 }
 
-void func_020bf888(struct Unk020bf888 *a0) {
-    if (a0->mUnk_02 != 0) {
+void func_020bf888(WirelessMessage *a0) {
+    if (a0->mResultCode != 0) {
         return;
     }
     data_0215566c = 0;
@@ -684,15 +684,15 @@ void func_020bf888(struct Unk020bf888 *a0) {
     gMultiBootParentActive = 0;
 }
 
-void func_020bf854(struct Unk020bf854 *a0) {
-    if (a0->mUnk_02 != 0) {
+void func_020bf854(WirelessMessage *a0) {
+    if (a0->mResultCode != 0) {
         return;
     }
     WM_End((WirelessMessageCallback) func_020bf888);
 }
 
-void func_020bf820(struct Unk020bf820 *a0) {
-    if (a0->mUnk_02 != 0) {
+void func_020bf820(WirelessMessage *a0) {
+    if (a0->mResultCode != 0) {
         return;
     }
     WM_End((WirelessMessageCallback) func_020bf888);

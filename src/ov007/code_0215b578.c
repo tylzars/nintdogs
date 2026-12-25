@@ -748,13 +748,13 @@ void SetP2pGameFoundCallback(s32 (*callback)()) {
     gP2pWork->mGameFoundCallback = callback;
 }
 
-void ReceiveP2pEnableReply(struct Unk020c056c *reply) {
+void ReceiveP2pEnableReply(WirelessMessage *reply) {
     if (func_020c056c(reply) != 0) {
         gP2pWork->mState = P2P_STATE_HW_ON;
     }
 }
 
-void ReceiveP2pShutdownPowerOnReply(struct Unk020c046c *reply) {
+void ReceiveP2pShutdownPowerOnReply(WirelessMessage *reply) {
     u8 buffer[4];
 
     if (func_020c046c(reply) == 0) {
@@ -763,13 +763,13 @@ void ReceiveP2pShutdownPowerOnReply(struct Unk020c046c *reply) {
     func_020c02ac(ReceiveP2pEndReply, buffer);
 }
 
-void ReceiveP2pEndReply(struct Unk020c0278 *reply) {
+void ReceiveP2pEndReply(WirelessMessage *reply) {
     if (func_020c0278(reply) != 0) {
         gP2pWork->mState = P2P_STATE_HW_OFF;
     }
 }
 
-void ReceiveP2pPowerOnReply(struct Unk020c046c *reply) {
+void ReceiveP2pPowerOnReply(WirelessMessage *reply) {
     s32 target;
     s32 indResult;
     struct P2pWork *work;

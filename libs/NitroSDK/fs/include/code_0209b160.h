@@ -4,12 +4,14 @@
 #include "main/code_020d21e4.h"
 #include "code_02088dd0.h"
 
+struct Unk020dc008;
 struct View3d;
 struct ModelObject;
 #include "graphic_resource_unpack.h"
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 #include "main/code_020d5a70.h"
+#include "main/code_020dbb00.h"
 #include "main/code_020e11cc.h"
 #include "main/code_020d5bfc.h"
 #include "code_02002e40.h"
@@ -31,9 +33,7 @@ struct Unk020d5e78C;
 struct Unk020d5e78D;
 struct Unk020d5e78E;
 struct Unk020dcbf0C;
-struct Unk020e2080;
 struct Unk020e565c;
-struct Unk020e251c;
 struct KeepState;
 struct Unk0214cf5cB;
 struct Unk020cb9f8;
@@ -183,41 +183,6 @@ struct Unk020dcbf0C {
     /* 8 */ s16 mUnk_08;
 };
 
-struct Unk020e2080 {
-    /* 00 */ s16 mUnk_00;
-    /* 02 */ s16 mUnk_02;
-    /* 04 */ u16 mUnk_04;
-    /* 06 */ u8 pad_06[0x2];
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s32 mUnk_0c;
-    /* 10 */ s32 (*mUnk_10)();
-    /* 14 */ u8 pad_14[0x4];
-    /* 18 */ s32 mUnk_18;
-    /* 1c */ struct Unk020e251c *mUnk_1c;
-    /* 20 */ s16 mUnk_20;
-};
-
-struct Unk020e251c {
-    /* 0 */ u8 pad_00[0x4];
-    /* 4 */ s16 mUnk_04;
-};
-
-struct CompeFieldArgs {
-    /* 00 */ s32 mTag;
-    /* 04 */ s16 mUnk_04;
-    /* 06 */ s16 mUnk_06;
-    /* 08 */ s16 mUnk_08;
-    /* 0a */ s16 mUnk_0a;
-    /* 0c */ s16 mUnk_0c;
-    /* 0e */ s16 mUnk_0e;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
-    /* 14 */ s16 mUnk_14;
-    /* 16 */ s16 mUnk_16;
-    /* 18 */ struct Unk020e3708B mEntrants[4];
-};
-
 struct Unk0211e344F {
     /* 0 */ u16 mUnk_00;
     /* 2 */ u16 mUnk_02;
@@ -305,7 +270,7 @@ struct PanelHandlers {
 struct Unk02159e74B {
     /* 00 */ s16 mUnk_00;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ struct Unk020e2080 *mUnk_04;
+    /* 04 */ struct Unk020dc008 *mUnk_04;
     /* 08 */ struct View3d *mUnk_08;
     /* 0c */ struct Unk02006cb4 *mUnk_0c;
     /* 10 */ struct Unk02006cb4 *mUnk_10;

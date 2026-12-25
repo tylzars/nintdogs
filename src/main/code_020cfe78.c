@@ -159,7 +159,7 @@ void ResetDogRecord(u16 *dog) {
 s32 CountDogs(void) {
     s32 count;
     s16 i;
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
 
     count = 0;
     for (i = 0; i < 3; i++) {
@@ -172,21 +172,21 @@ s32 CountDogs(void) {
 }
 
 void CopyDog(void *dest, s32 dogSlot) {
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
 
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
     MIi_CpuCopy16(&block->mUnk_04, dest, 0x85c);
 }
 
 struct DogSaveData *GetDog(s32 dogSlot) {
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
 
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
     return &block->mUnk_04;
 }
 
 void SetDog(void *dog, s32 dogSlot) {
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
 
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
     MIi_CpuCopy16(dog, &block->mUnk_04, 0x85c);
@@ -194,7 +194,7 @@ void SetDog(void *dog, s32 dogSlot) {
 }
 
 void ResetDog(s32 dogSlot) {
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
     volatile u16 zero;
 
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
@@ -207,8 +207,8 @@ void ResetDog(s32 dogSlot) {
 enum func_020d03b4_inline_enum { func_020d03b4_inline_enum_0, func_020d03b4_inline_enum_1 };
 
 void RemoveDogAccessory(s32 dogSlot) {
-    struct Unk020d049cZ *none;
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *none;
+    struct Unk020cdfd4Z *block;
     enum func_020d03b4_inline_enum noItem;
     none = NULL;
     block = gSaveData->mUnk_143c[(s16) dogSlot].mBuffers[0];
@@ -231,7 +231,7 @@ static inline s16 AllocDogSerial(void) {
 }
 
 void AddDog(struct DogSaveData *source, s32 dogSlot) {
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
     struct DogSaveData *dog;
     struct Unk020d0304 *tag;
     u32 tick;
@@ -278,7 +278,7 @@ BOOL IsOwnDog(struct DogSaveData *dog) {
 s32 FindFreeDogSlot(void) {
     s32 freeSlot;
     s16 i;
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
 
     freeSlot = -1;
     for (i = 0; i < 3; i++) {
@@ -294,7 +294,7 @@ s32 FindFreeDogSlot(void) {
 BOOL HasAnyDog(void) {
     BOOL found;
     s16 i;
-    struct Unk020d049cZ *block;
+    struct Unk020cdfd4Z *block;
 
     found = FALSE;
     for (i = 0; i < 3; i++) {

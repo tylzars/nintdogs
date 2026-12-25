@@ -4,13 +4,13 @@
 #include "code_02006fd8.h"
 #include "code_02007de4.h"
 
+struct NetFieldArgs;
 struct Unk0200562c;
 struct Unk0203b934_108;
 struct Unk0207d42cB;
 struct Unk020dc008;
 struct WalkMeetModeWork;
 struct NetItemModeWork;
-struct Unk020e85f4C;
 struct NetPartnerData;
 
 struct WalkMeetModeWork {
@@ -28,12 +28,7 @@ struct NetItemModeWork {
     /* 08 */ u8 pad_08[0x4];
     /* 0c */ s32 mDone;
     /* 10 */ u8 pad_10[0xc];
-    /* 1c */ struct Unk020e85f4C *mArgs;
-};
-
-struct Unk020e85f4C {
-    /* 0 */ u8 pad_00[0x8];
-    /* 8 */ struct Unk020e85f4B mItem;
+    /* 1c */ struct NetFieldArgs *mArgs;
 };
 
 struct NetPartnerData {
