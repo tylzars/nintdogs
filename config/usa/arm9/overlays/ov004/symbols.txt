@@ -290,22 +290,22 @@ gLeadJoint06Name kind:data(any) addr:0x0216de64
 gLeadJoint02Name kind:data(any) addr:0x0216de74
 gLeadJoint03Name kind:data(any) addr:0x0216de84
 gLeadJoint07Name kind:data(any) addr:0x0216de94
-data_ov004_0216dec0 kind:data(any) addr:0x0216dec0 local
-data_ov004_0216dec8 kind:data(any) addr:0x0216dec8 local
-data_ov004_0216ded0 kind:data(any) addr:0x0216ded0 local
-data_ov004_0216ded8 kind:data(any) addr:0x0216ded8 local
-data_ov004_0216dee0 kind:data(any) addr:0x0216dee0 local
-data_ov004_0216dee8 kind:data(any) addr:0x0216dee8 local
-data_ov004_0216def0 kind:data(any) addr:0x0216def0 local
-data_ov004_0216def8 kind:data(any) addr:0x0216def8 local
-data_ov004_0216df00 kind:data(any) addr:0x0216df00 local
-data_ov004_0216df08 kind:data(any) addr:0x0216df08 local
-data_ov004_0216df10 kind:data(any) addr:0x0216df10 local
-data_ov004_0216df18 kind:data(any) addr:0x0216df18 local
-data_ov004_0216df20 kind:data(any) addr:0x0216df20 local
-data_ov004_0216df28 kind:data(any) addr:0x0216df28 local
-data_ov004_0216df30 kind:data(any) addr:0x0216df30 local
-data_ov004_0216df38 kind:data(any) addr:0x0216df38 local
+gBlockMapUL03Name kind:data(any) addr:0x0216dec0 local
+gBlockMapDR02Name kind:data(any) addr:0x0216dec8 local
+gBlockMapUR02Name kind:data(any) addr:0x0216ded0 local
+gBlockMapDR01Name kind:data(any) addr:0x0216ded8 local
+gBlockMapUL04Name kind:data(any) addr:0x0216dee0 local
+gBlockMapDL03Name kind:data(any) addr:0x0216dee8 local
+gBlockMapDL01Name kind:data(any) addr:0x0216def0 local
+gBlockMapUL02Name kind:data(any) addr:0x0216def8 local
+gBlockMapUL01Name kind:data(any) addr:0x0216df00 local
+gBlockMapUR04Name kind:data(any) addr:0x0216df08 local
+gBlockMapDR04Name kind:data(any) addr:0x0216df10 local
+gBlockMapDR03Name kind:data(any) addr:0x0216df18 local
+gBlockMapUR03Name kind:data(any) addr:0x0216df20 local
+gBlockMapUR01Name kind:data(any) addr:0x0216df28 local
+gBlockMapDL02Name kind:data(any) addr:0x0216df30 local
+gBlockMapDL04Name kind:data(any) addr:0x0216df38 local
 @6231 kind:data(any) addr:0x0216df40 local
 @6233 kind:data(any) addr:0x0216df48 local
 gWalkMeetStepGains kind:data(any) addr:0x0216df50

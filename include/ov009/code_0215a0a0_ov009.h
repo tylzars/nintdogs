@@ -28,7 +28,7 @@ struct NinlogoCamera {
 struct NinlogoWork {
     /* 00 */ s32 mUnk_00[1];
     /* 04 */ s32 mUnk_04;
-    /* 08 */ struct NinlogoCamera mFovSin;
+    /* 08 */ struct NinlogoCamera mCamera;
     /* 7c */ NNSG3dRenderObj mRenderObj;
     /* d0 */ NNSG3dAnmObj *mJointAnms[3];
     /* dc */ void *mJointAnmData[3];

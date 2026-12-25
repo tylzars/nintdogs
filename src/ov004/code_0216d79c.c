@@ -66,7 +66,7 @@ void SetLeadSegmentMtx(struct NNSG3dRS *unused, MtxFx43 *mtx, s32 segment) {
     struct LeadObject *lead;
     struct DogObject *dog;
     s32 length;
-    enum { func_ov004_0216da84_enum } width;
+    enum { LEAD_WIDTH_UNUSED } width;
     u16 pitch;
     u16 yaw;
     s32 roll;

@@ -72,13 +72,13 @@ void InitAgilityHurdleB(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     hurdle->mHurdle->mScale = *scale;
     sinIndex = placement->mRotY >> 4 << 1;
     MTX_RotY43_(&hurdle->mHurdle->mModelMtx, FX_SinCosTable_[sinIndex], FX_SinCosTable_[sinIndex + 1]);
-    AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
+    AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mHurdle->mNode);
     for (barIndex = 0; barIndex < 2; barIndex++) {
         hurdle->mBars[barIndex] = CreateModelObject(heap, 0x88, barRes);
         SetModelEmission(hurdle->mBars[barIndex], 0x39ce);
         SetModelDiffuse(hurdle->mBars[barIndex], 0x7fff);
         SetModelLightFlags(hurdle->mBars[barIndex], 3);
-        AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mBars[barIndex]->mNode);
+        AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mBars[barIndex]->mNode);
         hurdle->mBars[barIndex]->mScale = placement->mScale;
         hurdle->mBars[barIndex]->mModelMtx = hurdle->mHurdle->mModelMtx;
         ResetAgilityHurdleBBar(obstacle, barIndex);
@@ -261,6 +261,6 @@ s32 IsAgilityHurdleBKnockedDown(s32 index, s32 barIndex) {
     struct AgilityHurdleB *hurdle;
 
     GetMapToolEntry(AGILITY_KIND_HURDLE_B, index);
-    hurdle = data_ov006_02164260->mObstacles[1][index]->mWork;
+    hurdle = gAgilityObjects->mObstacles[1][index]->mWork;
     return hurdle->mKnockedDown[barIndex];
 }

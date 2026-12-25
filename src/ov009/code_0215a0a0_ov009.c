@@ -85,19 +85,19 @@ struct NinlogoWork *CreateNinlogoWork(s32 *heap) {
     work = HeapAlloc(heap, 0x100);
     work->mUnk_00[0] = 0;
     work->mUnk_04 = 0;
-    work->mFovSin.mFovSin = 0x800;
-    work->mFovSin.mFovCos = 0xddb;
-    work->mFovSin.mAspect = 0x1555;
-    work->mFovSin.mNear = 0x1000;
-    work->mFovSin.mFar = 0x190000;
-    work->mFovSin.mLookAt.mPos.x = 0;
-    work->mFovSin.mLookAt.mPos.y = 0x1000;
-    work->mFovSin.mLookAt.mPos.z = 0;
-    work->mFovSin.mPitch = 0x1400;
-    work->mFovSin.mYaw = 0;
-    work->mFovSin.mUpAngle = 0;
-    work->mFovSin.mDistance = 0x5000;
-    ComputeNinlogoCameraVectors(&work->mFovSin);
+    work->mCamera.mFovSin = 0x800;
+    work->mCamera.mFovCos = 0xddb;
+    work->mCamera.mAspect = 0x1555;
+    work->mCamera.mNear = 0x1000;
+    work->mCamera.mFar = 0x190000;
+    work->mCamera.mLookAt.mPos.x = 0;
+    work->mCamera.mLookAt.mPos.y = 0x1000;
+    work->mCamera.mLookAt.mPos.z = 0;
+    work->mCamera.mPitch = 0x1400;
+    work->mCamera.mYaw = 0;
+    work->mCamera.mUpAngle = 0;
+    work->mCamera.mDistance = 0x5000;
+    ComputeNinlogoCameraVectors(&work->mCamera);
     for (i = 0; i < 3; i++) {
         work->mJointAnms[i] = NULL;
         work->mJointAnmData[i] = NULL;
@@ -350,9 +350,9 @@ void UpdateNinlogoScreen(void) {
     s32 i;
     Vec3 trans;
 
-    UpdateNinlogoCameraKeys(&gNinlogoWork->mFovSin);
-    ComputeNinlogoCameraVectors(&gNinlogoWork->mFovSin);
-    camera = &gNinlogoWork->mFovSin;
+    UpdateNinlogoCameraKeys(&gNinlogoWork->mCamera);
+    ComputeNinlogoCameraVectors(&gNinlogoWork->mCamera);
+    camera = &gNinlogoWork->mCamera;
     position = &camera->mLookAt.mVelocity;
     SetCameraProjection(camera->mFovSin, camera->mFovCos, camera->mAspect, camera->mNear, camera->mFar);
     target = position + 1;

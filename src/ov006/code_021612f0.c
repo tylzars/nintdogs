@@ -85,8 +85,8 @@ void InitAgilitySeesaw(struct AgilityObstacle *obstacle, s32 *heap, struct MapTo
     SetModelEmission(seesaw->mBoard, 0x39ce);
     SetModelDiffuse(seesaw->mBoard, 0x7fff);
     SetModelLightFlags(seesaw->mBoard, 3);
-    AddChildNode(&data_ov006_02164260->mRootNode, &seesaw->mBase->mNode);
-    AddChildNode(&data_ov006_02164260->mRootNode, &seesaw->mBoard->mNode);
+    AddChildNode(&gAgilityObjects->mRootNode, &seesaw->mBase->mNode);
+    AddChildNode(&gAgilityObjects->mRootNode, &seesaw->mBoard->mNode);
     pos = &placement->mPos;
     seesaw->mBase->mPos = *pos;
     seesaw->mBoard->mPos = *pos;
@@ -326,7 +326,7 @@ MtxFx43 *GetAgilitySeesawMtx(s32 index) {
     s32 pivotY;
 
     placement = GetMapToolEntry(AGILITY_KIND_SEESAW, index);
-    seesaw = data_ov006_02164260->mObstacles[3][index]->mWork;
+    seesaw = gAgilityObjects->mObstacles[3][index]->mWork;
     mtx = &seesaw->mBoardMtx;
     seesaw->mBoardMtx = seesaw->mBoard->mModelMtx;
     pivotZ = placement->mPos.z;
@@ -341,6 +341,6 @@ s32 IsAgilitySeesawTippedOver(s32 index) {
     struct AgilitySeesaw *seesaw;
 
     GetMapToolEntry(AGILITY_KIND_SEESAW, index);
-    seesaw = data_ov006_02164260->mObstacles[3][index]->mWork;
+    seesaw = gAgilityObjects->mObstacles[3][index]->mWork;
     return seesaw->mAtMinTilt;
 }

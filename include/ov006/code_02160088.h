@@ -35,7 +35,7 @@ struct AgilityHurdleA {
 };
 
 struct AgilityObstacle {
-    /* 00 */ struct ObjectNode mUnk_00;
+    /* 00 */ struct ObjectNode mNode;
     /* 1c */ s32 mUnk_1c;
     /* 20 */ struct MapToolEntry *mPlacement;
     /* 24 */ s32 pad_24[1];
@@ -51,7 +51,7 @@ struct AgilityObjects {
 };
 
 extern char *gAgilityHurdleAPrefix;
-extern struct AgilityObjects *data_ov006_02164260;
+extern struct AgilityObjects *gAgilityObjects;
 
 void PlaceAgilityTouchEmitter(struct ParticleEmitter *emitter);
 s32 GetAgilityTimeLimit(void);

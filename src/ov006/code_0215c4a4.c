@@ -457,7 +457,7 @@ void func_ov006_0215f010(struct DogObject *a0) {
     a0->mMoveTargetPos.z = func_ov006_0215f010_inline(v1->mPos.z, a0->mMoveTargetPos.z, v13);
 }
 
-enum func_ov006_0215ead0_enum { func_ov006_0215ead0_enum_0 };
+enum AgilityRadius { func_ov006_0215ead0_enum_0 };
 
 static inline s32 func_ov006_0215ead0_inline2(void *a0, struct MapToolEntry *a1) {
     s32 v1;
@@ -511,7 +511,7 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     struct MapToolEntry *v4;
     s16 v7;
     s32 v9;
-    enum func_ov006_0215ead0_enum v5;
+    enum AgilityRadius v5;
     s32 v11;
     s32 v12;
     Vec3 *v10;
@@ -537,14 +537,14 @@ void func_ov006_0215ead0(struct DogObject *a0) {
     }
     v4 = GetDogTargetGroup9Entry(a0);
     v10 = func_ov006_0215ead0_inline4(a0->mTargetId);
-    v5 = (enum func_ov006_0215ead0_enum) 0;
+    v5 = (enum AgilityRadius) 0;
     v7 = 0;
     v9 = 0x3e8000;
     if (v4 != 0) {
         a0->mMoveTargetPos = v4->mPos;
         v12 = gFieldControl->mMoveLevel;
         v7 = GetDogAgilitySkill(a0, v5) + (v12 * 3 >> 0xf);
-        v5 = (enum func_ov006_0215ead0_enum) GetAgilityObstacleRadius(v4->mKind, v5);
+        v5 = (enum AgilityRadius) GetAgilityObstacleRadius(v4->mKind, v5);
         v9 = MeasureSquaredFloorDistance(&v4->mPos, &a0->mPos);
     } else if (v10 != 0) {
         a0->mMoveTargetPos = *v10;

@@ -18,12 +18,12 @@ struct RelayView {
     /* 04 */ s32 mGainedTotal;
     /* 08 */ s32 mCount;
     /* 0c */ s32 *mHeap;
-    /* 10 */ s16 mUnk_10;
-    /* 12 */ s16 mUnk_12;
+    /* 10 */ s16 mCell0PosX;
+    /* 12 */ s16 mCell0PosY;
     /* 14 */ s16 mAnimPosX;
     /* 16 */ s16 mAnimPosY;
-    /* 18 */ s16 mUnk_18;
-    /* 1a */ s16 mUnk_1a;
+    /* 18 */ s16 mCell1PosX;
+    /* 1a */ s16 mCell1PosY;
     /* 1c */ struct RelayDigitPos mGainedDigitPos[8];
     /* 3c */ struct RelayDigitPos mCountDigitPos[8];
     /* 5c */ s16 mStatusPosX;

@@ -2471,7 +2471,7 @@ struct TestRoomControl *CreateTestRoomControl(NNSFndHeapHandle heap, s16 index) 
         InitObjectNode(&control->mNode, 0xff);
         control->mIndex = index;
         control->mUnk_1e = 0;
-        control->mUnk_20 = -1;
+        control->mSelectedDogIndex = -1;
         control->mItemIndex = index;
         control->mPrevItemIndex = index;
         control->mItemKind = TEST_ITEM_KIND_UNSET;

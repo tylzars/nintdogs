@@ -13,7 +13,7 @@
 
 // Brushing raises the coat stat, twice as fast with the brush that suits the dog.
 void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
-    struct Unkov005_021650cc *work;
+    struct BrushItemWork *work;
     s32 cleanliness;
     s32 matchOrStrokes;
     s32 oldCount;
@@ -30,9 +30,9 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
     if (matchOrStrokes == 0 && cleanliness >= 0x2328) {
         return;
     }
-    oldCount = work->mUnk_18;
-    work->mUnk_18 = oldCount + 1;
-    count = work->mUnk_18;
+    oldCount = work->mRubFrames;
+    work->mRubFrames = oldCount + 1;
+    count = work->mRubFrames;
     if (matchOrStrokes != 0) {
         matchOrStrokes = 2;
     } else {
@@ -40,7 +40,7 @@ void AddBrushedDogStat7(struct ItemObject *item, void *dog) {
     }
     if (count >= matchOrStrokes) {
         cleanliness = (s16) (cleanliness + 1);
-        work->mUnk_18 = 0;
+        work->mRubFrames = 0;
     }
     SetDogStat(dog, 7, cleanliness);
 }
@@ -56,7 +56,7 @@ void UpdateBrushEmitter87(struct ParticleEmitter *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         emitter->mFlags &= ~2;
         GetBrushTipPos(brush, &tipPos);
@@ -87,7 +87,7 @@ void UpdateBrushEmitter55(struct ParticleEmitter *emitter) {
     Vec3 startPos;
     Vec3 endPos;
 
-    dog = GetDogObject(GetBrushItemWork_inline(gBrushItem)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(gBrushItem)->mDogIndex);
     if (dog != NULL) {
         GetDogNeckPos(dog, &startPos);
         GetDogTailOffsetPos(dog, &endPos);

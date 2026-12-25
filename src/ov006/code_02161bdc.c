@@ -69,7 +69,7 @@ void InitAgilityBarB(struct AgilityObstacle *obstacle, s32 *heap, struct MapTool
     SetModelEmission(barB->mModel, 0x39ce);
     SetModelDiffuse(barB->mModel, 0x7fff);
     SetModelLightFlags(barB->mModel, 3);
-    AddChildNode(&data_ov006_02164260->mRootNode, &barB->mModel->mNode);
+    AddChildNode(&gAgilityObjects->mRootNode, &barB->mModel->mNode);
     barB->mModel->mPos = placement->mPos;
     barB->mModel->mScale = placement->mScale;
     sinIndex = placement->mRotY >> 4 << 1;

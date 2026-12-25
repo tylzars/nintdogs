@@ -19,7 +19,7 @@ struct DogViewerModel {
     /* 88 */ s32 mTail1NodeIndex;
     /* 8c */ s32 mTail2NodeIndex;
     /* 90 */ s32 mTail3NodeIndex;
-    /* 94 */ u16 mUnk_94;
+    /* 94 */ u16 mUpdateFrames;
     /* 96 */ u8 pad_96[0x2];
     /* 98 */ s32 mTailEaseRate;
     /* 9c */ s32 mTailAngleY;
@@ -35,7 +35,7 @@ struct DogViewer {
     /* 868 */ s16 mPrevSoundSlot;
     /* 86a */ u16 mSoundSetId;
     /* 86c */ u16 mPrevSoundSetId;
-    /* 86e */ u16 mUnk_86e;
+    /* 86e */ u16 mVolumeIndex;
 // TRUE: the animation moves only while a step key is held, forward or back.
     /* 870 */ BOOL mPaused;
 // TRUE: keys turn the camera, change the breed and toggle pause; FALSE: they edit the tail angle table.

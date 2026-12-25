@@ -71,7 +71,7 @@ void SetupDogViewerModel(struct DogLoader *loader, s32 isUnload) {
     SetModelNodeCallback(&model->mModelObject, (s16) model->mTail1NodeIndex, RotateDogViewerTail1);
     SetModelNodeCallback(&model->mModelObject, (s16) model->mTail2NodeIndex, RotateDogViewerTail2);
     SetModelNodeCallback(&model->mModelObject, (s16) model->mTail3NodeIndex, RotateDogViewerTail3);
-    model->mUnk_94 = 0;
+    model->mUpdateFrames = 0;
     model->mTailEaseRate = 0x1000;
     model->mTailAngleY = 0;
     model->mTailAngleZ = 0;
@@ -95,7 +95,7 @@ struct DogViewer *CreateDogViewer(NNSFndHeapHandle heap) {
     viewer->mPrevSoundSlot = viewer->mSoundSlot;
     viewer->mSoundSetId = 0;
     viewer->mPrevSoundSetId = viewer->mSoundSetId;
-    viewer->mUnk_86e = 0;
+    viewer->mVolumeIndex = 0;
     viewer->mPaused = FALSE;
     viewer->mViewInputEnabled = TRUE;
     viewer->mTailAngleRow = 0;
@@ -357,7 +357,7 @@ void UpdateDogViewer(void) {
         for (i = 0; i < DOG_VIEWER_SOUND_SLOT_COUNT; i++) {
             frames[i] = anims->mFrameState.mFrameIndex;
         }
-        UpdateDogAnimSound(&gDogViewer->mSound, NULL, frames, gDogViewer->mUnk_86e);
+        UpdateDogAnimSound(&gDogViewer->mSound, NULL, frames, gDogViewer->mVolumeIndex);
     }
 }
 

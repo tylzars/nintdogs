@@ -115,7 +115,7 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
         fovSin = camera->mFovSin;
         fovCos = camera->mFovCos;
     }
-    control->mUnk_20 = GetSelectedDogIndex();
+    control->mSelectedDogIndex = GetSelectedDogIndex();
     isDown = (gTouchState.mFlags & 1) != 0;
     control->mTouchDown = isDown;
     isPressed = (gTouchState.mFlags & 2) != 0;

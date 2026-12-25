@@ -35,10 +35,10 @@
 const u8 gSkyMaterialName[16] = "VRsky_a";
 Vec3s16 gFieldViewerAxisNegX = {-4096, 0, 0};
 Vec3s16 gFieldViewerAxisNegY = {0, -4096, 0};
-struct Unkov015_0215ab50 gSkyAmbientColor = {0x1f, 0x1f, 0x1f};
-struct Unkov015_0215ab50 gSkySpecularColor;
-struct Unkov015_0215ab50 gSkyEmissionColor;
-struct Unkov015_0215ab50 gSkyDiffuseColor;
+struct SkyColor gSkyAmbientColor = {0x1f, 0x1f, 0x1f};
+struct SkyColor gSkySpecularColor;
+struct SkyColor gSkyEmissionColor;
+struct SkyColor gSkyDiffuseColor;
 struct ViewerDog *gFieldViewerFollowTarget;
 void *gFieldViewerView3d;
 s32 gFieldViewerEffectId;
@@ -54,13 +54,12 @@ void SetFieldViewerSkyColors(NNSG3dRS *renderState) {
         NNS_G3dGetResDictIdxByName(&((NNSG3dResMat *) ((u8 *) model + model->mOfsMat))->mDict, gSkyMaterialName)) {
         return;
     }
-    emission = (u16) (gSkyEmissionColor.mUnk_00 | (gSkyEmissionColor.mUnk_04 << 5) | (gSkyEmissionColor.mUnk_08 << 0xa))
+    emission = (u16) (gSkyEmissionColor.mRed | (gSkyEmissionColor.mGreen << 5) | (gSkyEmissionColor.mBlue << 0xa))
                << 0x10;
-    specular = gSkySpecularColor.mUnk_00 | (gSkySpecularColor.mUnk_04 << 5) | (gSkySpecularColor.mUnk_08 << 0xa);
+    specular = gSkySpecularColor.mRed | (gSkySpecularColor.mGreen << 5) | (gSkySpecularColor.mBlue << 0xa);
     renderState->mMatAnmResult->mPrmMatColor0 =
-        ((u16) (gSkyAmbientColor.mUnk_00 | (gSkyAmbientColor.mUnk_04 << 5) | (gSkyAmbientColor.mUnk_08 << 0xa))
-         << 0x10) +
-        (u16) (gSkyDiffuseColor.mUnk_00 | (gSkyDiffuseColor.mUnk_04 << 5) | (gSkyDiffuseColor.mUnk_08 << 0xa));
+        ((u16) (gSkyAmbientColor.mRed | (gSkyAmbientColor.mGreen << 5) | (gSkyAmbientColor.mBlue << 0xa)) << 0x10) +
+        (u16) (gSkyDiffuseColor.mRed | (gSkyDiffuseColor.mGreen << 5) | (gSkyDiffuseColor.mBlue << 0xa));
     renderState->mMatAnmResult->mPrmMatColor1 = emission + (u16) specular;
 }
 

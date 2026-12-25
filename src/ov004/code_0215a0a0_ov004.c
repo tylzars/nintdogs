@@ -74,13 +74,13 @@ static inline u16 InitWalkMap_inline(u32 range) {
     return ((u16) seed * range) >> 0x10;
 }
 
-static char data_ov004_0216df08[] = "UR_04";
-static char data_ov004_0216def8[] = "UL_02";
-static char data_ov004_0216dec8[] = "DR_02";
-static char data_ov004_0216ded8[] = "DR_01";
-static char data_ov004_0216df30[] = "DL_02";
-static char data_ov004_0216df38[] = "DL_04";
-static char data_ov004_0216dec0[] = "UL_03";
+static char gBlockMapUR04Name[] = "UR_04";
+static char gBlockMapUL02Name[] = "UL_02";
+static char gBlockMapDR02Name[] = "DR_02";
+static char gBlockMapDR01Name[] = "DR_01";
+static char gBlockMapDL02Name[] = "DL_02";
+static char gBlockMapDL04Name[] = "DL_04";
+static char gBlockMapUL03Name[] = "UL_03";
 const struct WalkTileCounts gWalkTileCounts = {{0x48, 5, 10, 10, 10, 10, 5, 4}, 2, 1};
 const s8 gWalkPairNpcs[6][2][2] = {
     {{1, -1}, {-1, -1}}, {{-1, -1}, {2, 7}}, {{3, 4}, {-1, -1}},
@@ -88,15 +88,15 @@ const s8 gWalkPairNpcs[6][2][2] = {
 };
 struct WalkMarkRanges gWalkMarkRanges = {{{1, 5}, {1, 4}, {1, 3}, {0, 2}, {0, 1}, {0, 1}}};
 struct WalkOpenSidesData gWalkOpenSidesInit = {{1, 1, 1, 1, 1, 1, 1, 1}};
-static char data_ov004_0216def0[] = "DL_01";
-static char data_ov004_0216ded0[] = "UR_02";
-static char data_ov004_0216dee8[] = "DL_03";
-static char data_ov004_0216df20[] = "UR_03";
-static char data_ov004_0216df10[] = "DR_04";
-static char data_ov004_0216df28[] = "UR_01";
-static char data_ov004_0216df18[] = "DR_03";
-static char data_ov004_0216dee0[] = "UL_04";
-static char data_ov004_0216df00[] = "UL_01";
+static char gBlockMapDL01Name[] = "DL_01";
+static char gBlockMapUR02Name[] = "UR_02";
+static char gBlockMapDL03Name[] = "DL_03";
+static char gBlockMapUR03Name[] = "UR_03";
+static char gBlockMapDR04Name[] = "DR_04";
+static char gBlockMapUR01Name[] = "UR_01";
+static char gBlockMapDR03Name[] = "DR_03";
+static char gBlockMapUL04Name[] = "UL_04";
+static char gBlockMapUL01Name[] = "UL_01";
 
 void InitWalkMap(void *heap) {
     char path[64];
@@ -124,10 +124,10 @@ void InitWalkMap(void *heap) {
     gWalkMap->mRoute = &gWalkRun->mUnk_08;
     {
         struct WalkBlockNames blockNames = {
-            {{data_ov004_0216df00, data_ov004_0216def8, data_ov004_0216dec0, data_ov004_0216dee0},
-             {data_ov004_0216df28, data_ov004_0216ded0, data_ov004_0216df20, data_ov004_0216df08},
-             {data_ov004_0216def0, data_ov004_0216df30, data_ov004_0216dee8, data_ov004_0216df38},
-             {data_ov004_0216ded8, data_ov004_0216dec8, data_ov004_0216df18, data_ov004_0216df10}}};
+            {{gBlockMapUL01Name, gBlockMapUL02Name, gBlockMapUL03Name, gBlockMapUL04Name},
+             {gBlockMapUR01Name, gBlockMapUR02Name, gBlockMapUR03Name, gBlockMapUR04Name},
+             {gBlockMapDL01Name, gBlockMapDL02Name, gBlockMapDL03Name, gBlockMapDL04Name},
+             {gBlockMapDR01Name, gBlockMapDR02Name, gBlockMapDR03Name, gBlockMapDR04Name}}};
         u8 breedUsed[22];
         u8 npcUsed[32];
         struct StoredWalkData walkData;

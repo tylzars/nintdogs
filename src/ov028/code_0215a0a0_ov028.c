@@ -38,7 +38,7 @@ s16 gJoyTestState;
 struct Unk020e565c *gJoyTestSendData;
 struct JoyTestTransferPointer gJoyTestTransfer;
 struct Unk020e565c *gJoyTestRecvData;
-struct Unkov028_0215bfac *gJoyTestView3d;
+struct JoyTestWork *gJoyTestView3d;
 s32 gJoyTestStep;
 s64 gJoyTestDataRequestTick;
 
@@ -254,7 +254,7 @@ void InitJoyTest(void) {
     void *heap;
     void *recvData;
     struct DisplaySettings *display;
-    struct Unkov028_0215bfac *viewSlot;
+    struct JoyTestWork *viewSlot;
     void *view;
     struct Camera *camera;
     Vec3 *target;
@@ -289,7 +289,7 @@ void InitJoyTest(void) {
     display = CreateDisplaySettings(heap, &displayParams);
     SetBg0Record(&display->mMainBgRecords, 1, 0, 0, 1, 5, 1, 0);
     viewSlot = HeapAlloc(heap, 4);
-    viewSlot->mUnk_00 = NULL;
+    viewSlot->mView3d = NULL;
     *(&gJoyTestView3d) = viewSlot;
     InitDisplayFromSettings(display);
     InitG3dManager(heap);
@@ -308,12 +308,12 @@ void InitJoyTest(void) {
     VEC_Subtract(target, position, &camera->mForward);
     direction = &camera->mForward;
     NormalizeAndGetLength(direction, direction);
-    gJoyTestView3d->mUnk_00 = view;
+    gJoyTestView3d->mView3d = view;
     WaitIrqAndTurnOnDisplays();
 }
 
 void UpdateJoyTestScreen(void) {
-    DrawView3d(gJoyTestView3d->mUnk_00);
+    DrawView3d(gJoyTestView3d->mView3d);
     UpdateJoyTestState();
     UpdateJoyTestTransfer();
 }
@@ -328,7 +328,7 @@ s32 RunJoyTest(void) {
     StartFadeToClear(0x1e);
     while (running != 0) {
         PrepareDisplayFrame();
-        DrawView3d(gJoyTestView3d->mUnk_00);
+        DrawView3d(gJoyTestView3d->mView3d);
         UpdateJoyTestState();
         UpdateJoyTestTransfer();
         if (AreBrightnessFadesClear() != 0 && (u16) (gKeyState.mPressed & 8) != 0 && (u16) (gKeyState.mDown & 4) != 0) {

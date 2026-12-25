@@ -93,8 +93,8 @@ void InitAgilityHurdleA(struct AgilityObstacle *obstacle, s32 *heap, struct MapT
     SetModelEmission(hurdle->mBar, 0x39ce);
     SetModelDiffuse(hurdle->mBar, 0x7fff);
     SetModelLightFlags(hurdle->mBar, 3);
-    AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mHurdle->mNode);
-    AddChildNode(&data_ov006_02164260->mRootNode, &hurdle->mBar->mNode);
+    AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mHurdle->mNode);
+    AddChildNode(&gAgilityObjects->mRootNode, &hurdle->mBar->mNode);
     hurdle->mHurdle->mPos = placement->mPos;
     scale = &placement->mScale;
     hurdle->mHurdle->mScale = *scale;
@@ -248,7 +248,7 @@ s32 IsAgilityHurdleAKnockedDown(s32 index) {
     struct AgilityHurdleA *hurdle;
 
     GetMapToolEntry(AGILITY_KIND_HURDLE_A, index);
-    hurdle = data_ov006_02164260->mObstacles[0][index]->mWork;
+    hurdle = gAgilityObjects->mObstacles[0][index]->mWork;
     return hurdle->mKnockedDown;
 }
 

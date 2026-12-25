@@ -12,20 +12,20 @@ void UpdateBrushItemState(struct ItemObject *item);
 void UpdateBrushItemModel(struct ItemObject *item);
 
 struct ParticleEmitter;
-struct Unkov005_021650cc;
-struct Unkov005_021650cc {
-    /* 00 */ s16 mUnk_00;
+struct BrushItemWork;
+struct BrushItemWork {
+    /* 00 */ s16 mDogIndex;
     /* 02 */ u8 pad_02[0x2];
-    /* 04 */ s32 mUnk_04;
-    /* 08 */ struct ParticleEmitter *mUnk_08;
-    /* 0c */ struct ParticleEmitter *mUnk_0c;
-    /* 10 */ struct ParticleEmitter *mUnk_10;
-    /* 14 */ struct ParticleEmitter *mUnk_14;
-    /* 18 */ s16 mUnk_18;
+    /* 04 */ s32 mFacesLeft;
+    /* 08 */ struct ParticleEmitter *mEmitter87;
+    /* 0c */ struct ParticleEmitter *mEmitter55;
+    /* 10 */ struct ParticleEmitter *mEmitter111;
+    /* 14 */ struct ParticleEmitter *mEmitter112;
+    /* 18 */ s16 mRubFrames;
     /* 1a */ u8 pad_1a[0x2];
 };
 
-static inline struct Unkov005_021650cc *GetBrushItemWork_inline(struct ItemObject *a0) {
+static inline struct BrushItemWork *GetBrushItemWork_inline(struct ItemObject *a0) {
     return a0->mWork;
 }
 

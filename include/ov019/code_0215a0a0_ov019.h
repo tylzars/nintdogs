@@ -19,7 +19,7 @@ struct TestRoomControl {
     /* 00 */ struct ObjectNode mNode;
     /* 1c */ s16 mIndex;
     /* 1e */ s16 mUnk_1e;
-    /* 20 */ s16 mUnk_20;
+    /* 20 */ s16 mSelectedDogIndex;
     /* 22 */ s16 mItemIndex;
     /* 24 */ s16 mPrevItemIndex;
     /* 26 */ s16 mItemKind;

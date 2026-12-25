@@ -222,6 +222,6 @@ static inline s32 IsItemUnavailable_inline(struct ItemObject *item) {
     return state == 0 || state == 2 ? 1 : item->mStatus.mKind == 0x35 && GetBowlServings(item) == 0;
 }
 
-static inline struct Unkov005_021650cc *GetGroomItemWork_inline(struct ItemObject *item) {
+static inline struct BrushItemWork *GetGroomItemWork_inline(struct ItemObject *item) {
     return item->mWork;
 }

@@ -113,35 +113,35 @@ void UpdateSlotGraphScreen(void) {
     MI_DmaFill32(3, gSlotGraphView->mPixels, 0x11111111, 0x6000);
     if ((u16) (gKeyState.mDown & 0x400) != 0) {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
-            if (gSlotGraphView->mUnk_6638 == 0) {
+            if (gSlotGraphView->mMicRunning == 0) {
                 StartMicRecording();
-                gSlotGraphView->mUnk_6638 = 1;
-                gSlotGraphView->mUnk_663c = 1;
+                gSlotGraphView->mMicRunning = 1;
+                gSlotGraphView->mMicMode = 1;
             }
         } else if ((u16) (gKeyState.mReleased & 0x100) != 0) {
-            if (gSlotGraphView->mUnk_6638 != 0) {
+            if (gSlotGraphView->mMicRunning != 0) {
                 StopMicRecording(gSlotGraphView->mSelectedSlot);
                 gSlotGraphView->mSlotUpper[gSlotGraphView->mSelectedSlot] =
                     GetEntryUpperEnvelope(gSlotGraphView->mSelectedSlot, 0);
                 gSlotGraphView->mSlotLower[gSlotGraphView->mSelectedSlot] =
                     GetEntryLowerEnvelope(gSlotGraphView->mSelectedSlot, 0);
-                gSlotGraphView->mUnk_6638 = 0;
-                gSlotGraphView->mUnk_663c = 0;
+                gSlotGraphView->mMicRunning = 0;
+                gSlotGraphView->mMicMode = 0;
             }
         }
     } else {
         if ((u16) (gKeyState.mPressed & 0x100) != 0) {
-            if (gSlotGraphView->mUnk_6638 == 0) {
+            if (gSlotGraphView->mMicRunning == 0) {
                 StartMicListening();
-                gSlotGraphView->mUnk_6638 = 1;
-                gSlotGraphView->mUnk_663c = 2;
+                gSlotGraphView->mMicRunning = 1;
+                gSlotGraphView->mMicMode = 2;
             } else {
                 StopMicListening();
-                gSlotGraphView->mUnk_6638 = 0;
-                gSlotGraphView->mUnk_663c = 0;
+                gSlotGraphView->mMicRunning = 0;
+                gSlotGraphView->mMicMode = 0;
             }
         }
-        if (gSlotGraphView->mUnk_663c == 2) {
+        if (gSlotGraphView->mMicMode == 2) {
             i = gMicRecognizer != 0 ? gMicRecognizer->mLastResult : -1;
             if (i >= 0 && i < 20) {
                 gSlotGraphView->mSelectedSlot = i;
@@ -198,7 +198,7 @@ void UpdateSlotGraphScreen(void) {
     gSlotGraphView->mCurrentUpper = GetInputUpperEnvelope();
     gSlotGraphView->mCurrentLower = GetInputLowerEnvelope();
     for (i = 0; i < 20; i++) {
-        gSlotGraphView->mUnk_66e8[i] = GetEnvelopeSliceCount();
+        gSlotGraphView->mSliceCounts[i] = GetEnvelopeSliceCount();
     }
     gSlotGraphView->mUnk_00[0] = 0;
     gSlotGraphView->mUnk_04 = 0x5f;

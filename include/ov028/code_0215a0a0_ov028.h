@@ -31,10 +31,10 @@ struct View3d;
 struct Unk020e565c;
 struct WirelessLinkEvent;
 struct JoyTestBlockInfo;
-struct Unkov028_0215bfac;
+struct JoyTestWork;
 
-struct Unkov028_0215bfac {
-    /* 0 */ struct View3d *mUnk_00;
+struct JoyTestWork {
+    /* 0 */ struct View3d *mView3d;
 };
 struct JoyTestTransfer;
 struct JoyTestTransferPointer;
@@ -91,7 +91,7 @@ extern u8 gJoyTestBlockDataName[];
 extern s16 gJoyTestState;
 extern s32 gJoyTestStep;
 extern struct Unk020e565c *gJoyTestRecvData;
-extern struct Unkov028_0215bfac *gJoyTestView3d;
+extern struct JoyTestWork *gJoyTestView3d;
 extern struct Unk020e565c *gJoyTestSendData;
 extern struct JoyTestTransferPointer gJoyTestTransfer;
 extern s64 gJoyTestDataRequestTick;

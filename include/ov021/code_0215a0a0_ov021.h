@@ -20,7 +20,7 @@ struct ObjTestPoint {
 
 struct ObjTest {
     /* 00 */ s32 mUnk_00;
-    /* 04 */ s32 mUnk_04;
+    /* 04 */ s32 mLeadMode;
     /* 08 */ struct OamBuffer *mOam;
     /* 0c */ NNSG2dCellDataBank *mCellBank;
     /* 10 */ struct NNSG2dCharacterData *mChars;

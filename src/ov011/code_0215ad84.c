@@ -134,7 +134,7 @@ void UpdateDogViewerModel(struct DogViewerModel *model) {
     deltaZ = -angleZ;
     rateZ = model->mTailEaseRate;
     model->mTailAngleZ = angleZ + MUL_FIXED12_ROUNDED(deltaZ, rateZ);
-    model->mUnk_94++;
+    model->mUpdateFrames++;
     model->mModelObject.mPos.y = -gDogViewerModelOffsetY;
     UpdateModelAnims(model);
 }

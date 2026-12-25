@@ -37,22 +37,22 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
 
     view = HeapAlloc(heap, 0xb164);
     MI_DmaFill32(3, view->mPixels, 0x11111111, 0x6000);
-    RunDmaFill16(3, view->mUnk_6018, 0xffff, 0x20);
-    view->mUnk_6018[1] = 0xffff;
-    view->mUnk_6018[2] = 0;
-    view->mUnk_6018[3] = 0x1f;
-    view->mUnk_6018[4] = 0x3e0;
-    view->mUnk_6018[5] = 0x7c00;
-    view->mUnk_6018[6] = 0x7c1f;
-    view->mUnk_6018[7] = 0x3ff;
-    view->mUnk_6018[8] = 0x7fe0;
-    view->mUnk_6018[9] = 0x4220;
-    view->mUnk_6018[10] = 0x4410;
-    view->mUnk_6018[11] = 0x8210;
-    view->mUnk_6018[12] = 0x4420;
-    view->mUnk_6018[13] = 0x8220;
-    view->mUnk_6018[14] = 0x8410;
-    view->mUnk_6018[15] = 0x4210;
+    RunDmaFill16(3, view->mPalette, 0xffff, 0x20);
+    view->mPalette[1] = 0xffff;
+    view->mPalette[2] = 0;
+    view->mPalette[3] = 0x1f;
+    view->mPalette[4] = 0x3e0;
+    view->mPalette[5] = 0x7c00;
+    view->mPalette[6] = 0x7c1f;
+    view->mPalette[7] = 0x3ff;
+    view->mPalette[8] = 0x7fe0;
+    view->mPalette[9] = 0x4220;
+    view->mPalette[10] = 0x4410;
+    view->mPalette[11] = 0x8210;
+    view->mPalette[12] = 0x4420;
+    view->mPalette[13] = 0x8220;
+    view->mPalette[14] = 0x8410;
+    view->mPalette[15] = 0x4210;
     RunDmaFill16(3, view->mScreenMap, 0, 0x600);
     for (row = 0; row < 0x18; row++) {
         for (col = 0; col < 0x20; col++) {
@@ -60,8 +60,8 @@ struct SlotGraphView *CreateSlotGraphView(NNSFndHeapHandle heap) {
             view->mScreenMap[tile] = tile;
         }
     }
-    view->mUnk_6638 = 0;
-    view->mUnk_663c = 0;
+    view->mMicRunning = 0;
+    view->mMicMode = 0;
     view->mUnk_00[0] = -1;
     view->mUnk_04 = -1;
     view->mPenSize = 0;
@@ -132,7 +132,7 @@ void InitSlotGraphScreen(void) {
     gSlotGraphView = CreateSlotGraphView(heap);
     InitDisplayFromSettings(display);
     DC_StoreAll();
-    GX_LoadBGPltt(gSlotGraphView->mUnk_6018, 0, 0x20);
+    GX_LoadBGPltt(gSlotGraphView->mPalette, 0, 0x20);
     GX_LoadBG2Char(gSlotGraphView->mPixels, 0, 0x6000);
     GX_LoadBG2Scr(gSlotGraphView->mScreenMap, 0, 0x600);
     reg_GX_POWCNT &= ~0x8000;

@@ -42,41 +42,37 @@ s32 CreateAgilityObjects(s32 *heap) {
     u32 rowKind;
 
     objects = HeapAlloc(heap, 0x158);
-    data_ov006_02164260 = objects;
+    gAgilityObjects = objects;
     objects->mHeap = heap;
-    InitGroupNode(&data_ov006_02164260->mRootNode);
-    data_ov006_02164260->mArchive = LoadArchiveToHeap(heap, gAgilityArchiveName, "/AgilityObj/Obj.narc");
+    InitGroupNode(&gAgilityObjects->mRootNode);
+    gAgilityObjects->mArchive = LoadArchiveToHeap(heap, gAgilityArchiveName, "/AgilityObj/Obj.narc");
     for (kindIndex = 0; kindIndex < 5; kindIndex++) {
         struct AgilityObstacleKinds kinds = {{1, 2, 3, 4, 5}};
 
         for (i = 0; i < 0xf; i++) {
-            data_ov006_02164260->mObstacles[kindIndex][i] = NULL;
+            gAgilityObjects->mObstacles[kindIndex][i] = NULL;
         }
         rowKind = kinds.mKinds[kindIndex];
         for (i = 0; i < gMapToolData->mEntryGroups[rowKind].mCount; i++) {
-            data_ov006_02164260->mObstacles[kindIndex][i] = HeapAlloc(heap, 0x30);
+            gAgilityObjects->mObstacles[kindIndex][i] = HeapAlloc(heap, 0x30);
             switch (kindIndex) {
                 case 0:
-                    InitAgilityHurdleA(data_ov006_02164260->mObstacles[kindIndex][i], heap,
-                                       GetMapToolEntry(rowKind, i));
+                    InitAgilityHurdleA(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
                     break;
                 case 1:
-                    InitAgilityHurdleB(data_ov006_02164260->mObstacles[kindIndex][i], heap,
-                                       GetMapToolEntry(rowKind, i));
+                    InitAgilityHurdleB(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
                     break;
                 case 2:
-                    func_ov006_021625d0(data_ov006_02164260->mObstacles[kindIndex][i], heap,
-                                        GetMapToolEntry(rowKind, i));
+                    func_ov006_021625d0(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
                     break;
                 case 3:
-                    InitAgilitySeesaw(data_ov006_02164260->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i),
-                                      i);
+                    InitAgilitySeesaw(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i), i);
                     break;
                 case 4:
-                    InitAgilityBarB(data_ov006_02164260->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
+                    InitAgilityBarB(gAgilityObjects->mObstacles[kindIndex][i], heap, GetMapToolEntry(rowKind, i));
                     break;
             }
         }
     }
-    return (s32) data_ov006_02164260;
+    return (s32) gAgilityObjects;
 }

@@ -61,7 +61,7 @@ void UpdateBrushEmitter111(struct ParticleEmitter *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
@@ -98,7 +98,7 @@ void UpdateBrushEmitter112(struct ParticleEmitter *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(brush)->mDogIndex);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         cleanliness = GetDogStat(dog, 7);
         GetBrushTipPos(brush, &tipPos);
@@ -128,7 +128,7 @@ void UpdateBrushEmitter112(struct ParticleEmitter *emitter) {
 
 void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind) {
     s16 i;
-    struct Unkov005_021650cc *work;
+    struct BrushItemWork *work;
 
     InitItem(item, (s16) kind);
     item->mEnterStateCallback = EnterBrushItemState;
@@ -137,10 +137,10 @@ void InitBrushItem(struct ItemObject *item, s32 *heap, s32 kind) {
     item->mRemoveCallback = RemoveBrushItem;
     item->mWork = HeapAlloc(heap, 0x1c);
     work = item->mWork;
-    work->mUnk_00 = -1;
-    work->mUnk_18 = 0;
+    work->mDogIndex = -1;
+    work->mRubFrames = 0;
     for (i = 0; i < 4; i++) {
-        (&work->mUnk_08)[i] = NULL;
+        (&work->mEmitter87)[i] = NULL;
     }
     gBrushItem = item;
 }
@@ -154,7 +154,7 @@ void InitBrushAItem(struct ItemObject *item, s32 *heap) {
 }
 
 void RemoveBrushItem(struct ItemObject *item) {
-    struct Unkov005_021650cc *work;
+    struct BrushItemWork *work;
     struct SPLManager *splMgr;
     s16 i;
 
@@ -165,8 +165,8 @@ void RemoveBrushItem(struct ItemObject *item) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        SPLManager_DeleteEmitter(gEffects ? gEffects->mManager : NULL, (&work->mUnk_08)[i]);
-        (&work->mUnk_08)[i] = NULL;
+        SPLManager_DeleteEmitter(gEffects ? gEffects->mManager : NULL, (&work->mEmitter87)[i]);
+        (&work->mEmitter87)[i] = NULL;
     }
 }
 
@@ -181,7 +181,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
     s32 length;
     Vec3 axis;
 
-    dog = GetDogObject(GetBrushItemWork_inline(item)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(item)->mDogIndex);
     if (dog == NULL) {
         return FALSE;
     }
@@ -211,11 +211,11 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
 }
 
 BOOL IsBrushedDogClean(struct ItemObject *item) {
-    return GetDogStat(GetDogObject(GetBrushItemWork_inline(item)->mUnk_00), 7) >= DOG_CLEAN_MAX;
+    return GetDogStat(GetDogObject(GetBrushItemWork_inline(item)->mDogIndex), 7) >= DOG_CLEAN_MAX;
 }
 
 void SetupBrushItemForDog(struct ItemObject *item) {
-    struct Unkov005_021650cc *work;
+    struct BrushItemWork *work;
     void *dog;
     s32 dogSize;
     s32 scale;
@@ -245,9 +245,9 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     zeroRef->y = 0;
     zeroRef->z = 0;
     ShowItem(item);
-    work->mUnk_00 = GetNextDogIndex(-1);
-    dog = GetDogObject(work->mUnk_00);
-    work->mUnk_04 = IsDogFacingLeft(dog);
+    work->mDogIndex = GetNextDogIndex(-1);
+    dog = GetDogObject(work->mDogIndex);
+    work->mFacesLeft = IsDogFacingLeft(dog);
     dogSize = GetDogScale(dog);
     scale = gBrushScale;
     itemScale = MUL_FIXED12_ROUNDED(dogSize, scale);
@@ -255,43 +255,43 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     item->mModelObject.mScale.x = itemScale;
     item->mModelObject.mScale.y = itemScale;
     item->mModelObject.mScale.z = itemScale;
-    if (work->mUnk_08 == NULL) {
+    if (work->mEmitter87 == NULL) {
         pos87 = &zeroPos;
         particleSys87 = gEffects;
         if (particleSys87 != NULL) {
             splMgr = particleSys87->mManager;
         }
-        work->mUnk_08 = SPLManager_CreateEmitter(splMgr, 0x57, pos87);
-        emitter87 = work->mUnk_08;
+        work->mEmitter87 = SPLManager_CreateEmitter(splMgr, 0x57, pos87);
+        emitter87 = work->mEmitter87;
         emitter87->mFlags |= 2;
-        work->mUnk_08->mUpdateCallback = UpdateBrushEmitter87;
+        work->mEmitter87->mUpdateCallback = UpdateBrushEmitter87;
     }
-    if (work->mUnk_0c == NULL) {
+    if (work->mEmitter55 == NULL) {
         pos55 = &zeroPos;
         particleSys55 = gEffects;
         splMgr55 = particleSys55 != NULL ? particleSys55->mManager : NULL;
-        work->mUnk_0c = SPLManager_CreateEmitter(splMgr55, 0x37, pos55);
-        emitter55 = work->mUnk_0c;
+        work->mEmitter55 = SPLManager_CreateEmitter(splMgr55, 0x37, pos55);
+        emitter55 = work->mEmitter55;
         emitter55->mFlags |= 2;
-        work->mUnk_0c->mUpdateCallback = UpdateBrushEmitter55;
+        work->mEmitter55->mUpdateCallback = UpdateBrushEmitter55;
     }
-    if (work->mUnk_10 == NULL) {
+    if (work->mEmitter111 == NULL) {
         pos111 = &zeroPos;
         particleSys111 = gEffects;
         splMgr111 = particleSys111 != NULL ? particleSys111->mManager : NULL;
-        work->mUnk_10 = SPLManager_CreateEmitter(splMgr111, 0x6f, pos111);
-        emitter111 = work->mUnk_10;
+        work->mEmitter111 = SPLManager_CreateEmitter(splMgr111, 0x6f, pos111);
+        emitter111 = work->mEmitter111;
         emitter111->mFlags |= 2;
-        work->mUnk_10->mUpdateCallback = UpdateBrushEmitter111;
+        work->mEmitter111->mUpdateCallback = UpdateBrushEmitter111;
     }
-    if (work->mUnk_14 == NULL) {
+    if (work->mEmitter112 == NULL) {
         pos112 = &zeroPos;
         particleSys112 = gEffects;
         splMgr112 = particleSys112 != NULL ? particleSys112->mManager : NULL;
-        work->mUnk_14 = SPLManager_CreateEmitter(splMgr112, 0x70, pos112);
-        emitter112 = work->mUnk_14;
+        work->mEmitter112 = SPLManager_CreateEmitter(splMgr112, 0x70, pos112);
+        emitter112 = work->mEmitter112;
         emitter112->mFlags |= 2;
-        work->mUnk_14->mUpdateCallback = UpdateBrushEmitter112;
+        work->mEmitter112->mUpdateCallback = UpdateBrushEmitter112;
     }
     if (GetDogStat(dog, 7) <= 0x2648) {
         return;
@@ -318,7 +318,7 @@ void EnterBrushItemState(struct ItemObject *item) {
 
 void SetBrushItemRot(struct ItemObject *item) {
     s32 kind;
-    struct Unkov005_021650cc *work;
+    struct BrushItemWork *work;
     Vec3 axis;
 
     kind = item->mStatus.mKind;
@@ -329,7 +329,7 @@ void SetBrushItemRot(struct ItemObject *item) {
         axis.z = 0;
         GetCameraFacingMtx(item, &item->mMotion.mRotation);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
-        if (work->mUnk_04 != 0) {
+        if (work->mFacesLeft != 0) {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;
@@ -346,7 +346,7 @@ void SetBrushItemRot(struct ItemObject *item) {
         axis.z = 0;
         GetCameraFacingMtx(item, &item->mMotion.mRotation);
         RotateMtxAboutAxis(&item->mMotion.mRotation, &axis, 0x2aab);
-        if (work->mUnk_04 != 0) {
+        if (work->mFacesLeft != 0) {
             axis.x = 0;
             axis.y = 0x1000;
             axis.z = 0;
@@ -361,7 +361,7 @@ void SetBrushItemRot(struct ItemObject *item) {
 }
 
 void UpdateBrushItemState3(struct ItemObject *item) {
-    struct Unkov005_021650cc *work;
+    struct BrushItemWork *work;
     void *dog;
     void *sizedDog;
     s32 kind;
@@ -380,14 +380,14 @@ void UpdateBrushItemState3(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mControlIndex);
-    dog = GetDogObject(work->mUnk_00);
+    dog = GetDogObject(work->mDogIndex);
     planeNormal.z = 0x1000;
     planeNormal.x = 0;
     planeNormal.y = 0;
     GetDogPos(dog, &dogPos);
     AddScaledVec3(MUL_FIXED12_ROUNDED(gBrushPlaneOffset, GetDogScale(dog)), &planeNormal, &dogPos, &planePos);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
-    sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
+    sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
     kind = item->mStatus.mKind;
     if (kind == 0x3f) {
         minHeight = gBrushAMinHeight;
@@ -396,7 +396,7 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     }
     dogSize = GetDogScale(sizedDog);
     if (item->mMotion.mPos.y < MUL_FIXED12_ROUNDED(minHeight, dogSize)) {
-        clampDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
+        clampDog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
         clampKind = item->mStatus.mKind;
         if (clampKind == 0x3f) {
             clampHeight = gBrushAMinHeight;
@@ -423,7 +423,7 @@ struct ItemObject *gBrushItem;
 
 void UpdateBrushItemState(struct ItemObject *item) {
     s32 status;
-    struct Unkov005_021650cc *work;
+    struct BrushItemWork *work;
     void *dog;
     void *sizedDog;
     s32 kind;
@@ -443,8 +443,8 @@ void UpdateBrushItemState(struct ItemObject *item) {
         case 2:
             work = item->mWork;
             GetFieldControl(item->mStatus.mControlIndex);
-            dog = GetDogObject(work->mUnk_00);
-            sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
+            dog = GetDogObject(work->mDogIndex);
+            sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mDogIndex);
             kind = item->mStatus.mKind;
             if (kind == 0x3f) {
                 minHeight = gBrushAMinHeight;
@@ -472,7 +472,7 @@ void UpdateBrushItemModel(struct ItemObject *item) {
     Vec3 *shadowScale;
     Vec3 viewDir;
 
-    dog = GetDogObject(GetBrushItemWork_inline(item)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(item)->mDogIndex);
     item->mModelObject.mPos = item->mMotion.mPos;
     item->mModelObject.mModelMtx = item->mMotion.mRotation;
     if (item->mShadow == NULL) {

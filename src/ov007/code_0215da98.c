@@ -49,7 +49,7 @@ void InitRelayView(s32 *heap) {
     NNSG2dBinaryFileHeader *bgCharFile;
     NNSG2dBinaryFileHeader *bgPaletteFile;
     s32 objSize;
-    enum func_ov007_0215de54_enum { func_ov007_0215de54_enum_0 } current;
+    enum RelayViewAddress { RELAY_VIEW_ADDRESS_UNUSED } current;
     struct LayoutCell *animEntry;
     struct LayoutCell *secondEntry;
     struct LayoutCell *statusEntry;
@@ -117,12 +117,12 @@ void InitRelayView(s32 *heap) {
         animEntry = entries + 2;
         secondEntry = entries + 1;
         statusEntry = entries + 31;
-        ((struct RelayView *) current)->mUnk_10 = entries->mX.mPosition;
-        gRelayView->mUnk_12 = entries->mY.mPosition;
+        ((struct RelayView *) current)->mCell0PosX = entries->mX.mPosition;
+        gRelayView->mCell0PosY = entries->mY.mPosition;
         gRelayView->mAnimPosX = animEntry->mX.mPosition;
         gRelayView->mAnimPosY = animEntry->mY.mPosition;
-        gRelayView->mUnk_18 = secondEntry->mX.mPosition;
-        gRelayView->mUnk_1a = secondEntry->mY.mPosition;
+        gRelayView->mCell1PosX = secondEntry->mX.mPosition;
+        gRelayView->mCell1PosY = secondEntry->mY.mPosition;
         gRelayView->mStatusPosX = statusEntry->mX.mPosition;
         gRelayView->mStatusPosY = statusEntry->mY.mPosition;
         for (i = 0; i < 8; i++) {
@@ -181,8 +181,8 @@ s32 UpdateRelayView(void) {
         wrapView->mAnimFrames = 0;
     }
     firstView = gRelayView;
-    sprite.mOffsetX = firstView->mUnk_10;
-    sprite.mOffsetY = firstView->mUnk_12;
+    sprite.mOffsetX = firstView->mCell0PosX;
+    sprite.mOffsetY = firstView->mCell0PosY;
     DrawLayoutCell(firstView->mCells, firstView->mCellLayout, GetRelayOam(), &sprite, 0, 0);
     animView = gRelayView;
     sprite.mOffsetX = animView->mAnimPosX;
@@ -191,8 +191,8 @@ s32 UpdateRelayView(void) {
     anim = frame / 9;
     DrawLayoutCell(animView->mCells, animView->mCellLayout, GetRelayOam(), &sprite, 0, anim % 3 + 2);
     secondView = gRelayView;
-    sprite.mOffsetX = secondView->mUnk_18;
-    sprite.mOffsetY = secondView->mUnk_1a;
+    sprite.mOffsetX = secondView->mCell1PosX;
+    sprite.mOffsetY = secondView->mCell1PosY;
     DrawLayoutCell(secondView->mCells, secondView->mCellLayout, GetRelayOam(), &sprite, 0, 1);
     countView = gRelayView;
     if (countView->mCount < GetRelayCount()) {

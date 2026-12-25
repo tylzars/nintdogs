@@ -160,5 +160,5 @@ data_ov006_02164024 kind:data(any) addr:0x02164024
 @5652 kind:data(any) addr:0x021640a8 local
 gAgilityBarBJointIds kind:bss addr:0x021640c0
 gAgilityBarBMtxs kind:bss addr:0x021640e0
-data_ov006_02164260 kind:bss addr:0x02164260
+gAgilityObjects kind:bss addr:0x02164260
 gAgiMap kind:bss addr:0x02164264

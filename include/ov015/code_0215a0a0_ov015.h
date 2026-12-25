@@ -8,7 +8,7 @@
 
 struct ModelObject;
 struct FieldViewer;
-struct Unkov015_0215ab50;
+struct SkyColor;
 
 struct FieldViewer {
     /* 00 */ void *mView3d;
@@ -18,24 +18,24 @@ struct FieldViewer {
     /* 10 */ void *mSitAnm;
 };
 
-struct Unkov015_0215ab50 {
-    /* 0 */ s32 mUnk_00;
-    /* 4 */ s32 mUnk_04;
-    /* 8 */ s32 mUnk_08;
+struct SkyColor {
+    /* 0 */ s32 mRed;
+    /* 4 */ s32 mGreen;
+    /* 8 */ s32 mBlue;
 };
 
 extern const u8 gSkyMaterialName[];
 extern Vec3s16 gFieldViewerAxisNegY;
 extern Vec3s16 gFieldViewerAxisNegX;
 extern s32 gFieldViewerEffectId;
-extern struct Unkov015_0215ab50 gSkyAmbientColor;
+extern struct SkyColor gSkyAmbientColor;
 extern Vec3 gFieldViewerFollowOffset;
 extern struct ViewerDog *gFieldViewerFollowTarget;
 extern void *gFieldViewerView3d;
 extern struct FieldViewer *gFieldViewer;
-extern struct Unkov015_0215ab50 gSkyDiffuseColor;
-extern struct Unkov015_0215ab50 gSkySpecularColor;
-extern struct Unkov015_0215ab50 gSkyEmissionColor;
+extern struct SkyColor gSkyDiffuseColor;
+extern struct SkyColor gSkySpecularColor;
+extern struct SkyColor gSkyEmissionColor;
 
 s32 RunFieldViewer(void);
 void NopDrawFieldViewerWhileFading(void);

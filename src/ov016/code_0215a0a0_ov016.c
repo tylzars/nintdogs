@@ -112,7 +112,7 @@ void UpdateGridEditor(void) {
     s32 marginWidth;
     s32 tile;
     s32 row;
-    enum func_ov016_0215a7a4_enum { func_ov016_0215a7a4_enum0 } touchX, touchY;
+    enum GridTouchPos { GRID_TOUCH_POS_UNUSED } touchX, touchY;
 
     touch = &gTouchState;
     if (IsGridEditorTouchDown(touch) != 0) {

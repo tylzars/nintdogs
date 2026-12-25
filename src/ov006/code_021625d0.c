@@ -34,26 +34,26 @@
 #include "ov006/code_02162b8c.h"
 #include "sin_cos_table.h"
 
-struct AgilityObjects *data_ov006_02164260 = NULL;
+struct AgilityObjects *gAgilityObjects = NULL;
 char *data_ov006_02163fd4 = "NAG";
 
 void NopUpdateAgilityObjects(void) {}
 
 void func_ov006_021627a8(void) {
-    ArchiveUnload(data_ov006_02164260->mArchive);
-    data_ov006_02164260->mArchive = 0;
-    data_ov006_02164260 = 0;
+    ArchiveUnload(gAgilityObjects->mArchive);
+    gAgilityObjects->mArchive = 0;
+    gAgilityObjects = 0;
 }
 
 void func_ov006_0216278c(struct DogObject *a0) {
-    AddView3dNode(a0, &data_ov006_02164260->mRootNode);
+    AddView3dNode(a0, &gAgilityObjects->mRootNode);
 }
 
 void func_ov006_02162744(struct AgilityObstacle *a0) {
-    InitObjectNode(&a0->mUnk_00, 0xff);
+    InitObjectNode(&a0->mNode, 0xff);
     a0->mUpdateCallback = 0;
-    SetNodeUpdateCallback(&a0->mUnk_00, func_ov006_02162718);
-    AddChildNode(&data_ov006_02164260->mRootNode, &a0->mUnk_00);
+    SetNodeUpdateCallback(&a0->mNode, func_ov006_02162718);
+    AddChildNode(&gAgilityObjects->mRootNode, &a0->mNode);
 }
 
 void func_ov006_02162718(struct AgilityObstacle *a0) {
@@ -85,7 +85,7 @@ void func_ov006_021625d0(struct AgilityObstacle *a0, s32 *a1, struct MapToolEntr
     SetModelEmission(*v1, 0x39ce);
     SetModelDiffuse(*v1, 0x7fff);
     SetModelLightFlags(*v1, 3);
-    AddChildNode(&data_ov006_02164260->mRootNode, &(*v1)->mNode);
+    AddChildNode(&gAgilityObjects->mRootNode, &(*v1)->mNode);
     (*v1)->mPos = a2->mPos;
     (*v1)->mScale = a2->mScale;
     v4 = a2->mRotY >> 4 << 1;

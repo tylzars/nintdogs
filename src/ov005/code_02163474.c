@@ -217,9 +217,9 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
     GetDogPos(dog, &dogPos);
     AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongePlaneOffset, GetDogScale(dog)), &planeNormal, &dogPos, &planePoint);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePoint, &planeNormal);
-    scale = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
+    scale = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex));
     if (item->mMotion.mPos.y < MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale)) {
-        scale2 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
+        scale2 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex));
         item->mMotion.mPos.y = MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale2);
     }
     if ((gFieldControl->mTouch.mFlags & 2) != 0) {
@@ -249,7 +249,7 @@ void UpdateSpongeItemState3(struct ItemObject *item) {
             WashBathParts(partMask);
             if (partMask != 0) {
                 emitterPos = gFieldControl->mCamera->mCamera.mForward;
-                scale3 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mUnk_00));
+                scale3 = GetDogScale(GetDogObject(GetGroomItemWork_inline(item)->mDogIndex));
                 AddScaledVec3(MUL_FIXED12_ROUNDED(gSpongeHitRadius, scale3), &emitterPos, &item->mMotion.mPos,
                               &emitterPos);
                 emitter = work->mEmitter;
