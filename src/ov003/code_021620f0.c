@@ -20,7 +20,7 @@ void EnterDogState941(struct DogObject *dog) {
     dog->mSwingKind = 9;
     SetDogTrotMotion(dog);
     func_02025ba0(dog);
-    func_ov003_021625f8(dog);
+    SetDogScatteredViewSpot(dog);
 }
 
 void EnterDogState942(struct DogObject *dog) {
@@ -29,7 +29,7 @@ void EnterDogState942(struct DogObject *dog) {
     dog->mSwingKind = 9;
     SetDogRunAMotion(dog);
     func_02025ba0(dog);
-    func_ov003_021625f8(dog);
+    SetDogScatteredViewSpot(dog);
 }
 
 void EnterDogState943(struct DogObject *dog) {
@@ -38,7 +38,7 @@ void EnterDogState943(struct DogObject *dog) {
     dog->mSwingKind = 9;
     SetDogSpeedClassMotion(dog);
     func_02025ba0(dog);
-    func_ov003_021625f8(dog);
+    SetDogScatteredViewSpot(dog);
 }
 
 void EnterDogState944(struct DogObject *dog) {

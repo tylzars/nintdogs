@@ -8,200 +8,200 @@
 #include "code_02074848.h"
 #include "code_020142a4.h"
 
-void func_ov003_021638a4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[1] = 7;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 9;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_ov003_0216bfc4(a0);
+void EnterDogState902(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[1] = 7;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 9;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_ov003_0216bfc4(dog);
 }
 
-void func_ov003_02163844(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[1] = 0x31;
-    a0->mNextAnimIds[2] = 0x12;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 9;
-    func_02026468(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_ov003_0216bfc4(a0);
+void EnterDogState903(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[1] = 0x31;
+    dog->mNextAnimIds[2] = 0x12;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 9;
+    func_02026468(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_ov003_0216bfc4(dog);
 }
 
-void func_ov003_021637f4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 9;
-    func_02026484(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_ov003_0216bfc4(a0);
+void EnterDogState904(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 9;
+    func_02026484(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_ov003_0216bfc4(dog);
 }
 
-void func_ov003_021637a4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 9;
-    SetDogRunAMotion(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_ov003_0216bea0(a0);
+void EnterDogState905(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 9;
+    SetDogRunAMotion(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_ov003_0216bea0(dog);
 }
 
-void func_ov003_02163744(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x17e;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 5;
-    a0->mWinkKind = 1;
-    func_02026484(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_ov003_0216bfc4(a0);
+void EnterDogState906(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x17e;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 5;
+    dog->mWinkKind = 1;
+    func_02026484(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_ov003_0216bfc4(dog);
 }
 
-void func_ov003_021636ec(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[2] = 4;
-    a0->mLookMode = 4;
-    a0->mSwingKind = 6;
-    a0->mWinkKind = 5;
-    func_02025d60(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState907(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[2] = 4;
+    dog->mLookMode = 4;
+    dog->mSwingKind = 6;
+    dog->mWinkKind = 5;
+    func_02025d60(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163694(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[2] = 4;
-    a0->mLookMode = 4;
-    a0->mSwingKind = 6;
-    a0->mWinkKind = 5;
-    func_02025d60(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState908(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[2] = 4;
+    dog->mLookMode = 4;
+    dog->mSwingKind = 6;
+    dog->mWinkKind = 5;
+    func_02025d60(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163564(struct DogObject *a0) {
-    s32 v5;
-    Vec3 *v12;
-    Vec3 b0;
-    Vec3 b12;
+void EnterDogState909(struct DogObject *dog) {
+    s32 offset;
+    Vec3 *faceTarget;
+    Vec3 cameraRight;
+    Vec3 cameraBack;
 
-    a0->mNextAnimIds[0] = 0;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 5;
-    a0->mWinkKind = 1;
-    func_02026468(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    v5 = PickRandomBelow_inline(0x14) + 0x32;
+    dog->mNextAnimIds[0] = 0;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 5;
+    dog->mWinkKind = 1;
+    func_02026468(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    offset = PickRandomBelow_inline(0x14) + 0x32;
     if (PickRandomBelow_inline(2) != 0) {
-        v5 = -v5;
+        offset = -offset;
     }
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    AddScaledVec3(v5 * 0x29, &b0, &a0->mPos, &a0->mFaceTargetPos);
-    v12 = &a0->mFaceTargetPos;
-    AddScaledVec3(0xffff0fc4, &b12, v12, v12);
+    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    AddScaledVec3(offset * 0x29, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
+    faceTarget = &dog->mFaceTargetPos;
+    AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
 }
 
-void func_ov003_02163424(struct DogObject *a0) {
-    s32 v5;
-    Vec3 *v12;
-    Vec3 b0;
-    Vec3 b12;
+void EnterDogState910(struct DogObject *dog) {
+    s32 offset;
+    Vec3 *faceTarget;
+    Vec3 cameraRight;
+    Vec3 cameraBack;
 
-    a0->mNextAnimIds[0] = 0;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 9;
-    func_02026484(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    v5 = PickRandomBelow_inline(0x78) + 0x1e;
+    dog->mNextAnimIds[0] = 0;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 9;
+    func_02026484(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    offset = PickRandomBelow_inline(0x78) + 0x1e;
     if (PickRandomBelow_inline(2) != 0) {
-        v5 = -v5;
+        offset = -offset;
     }
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    SetDogMoveTargetToPos(a0);
-    AddScaledVec3(v5 * 0xfffffe66, &b0, &a0->mPos, &a0->mFaceTargetPos);
-    v12 = &a0->mFaceTargetPos;
-    AddScaledVec3(0xffff0fc4, &b12, v12, v12);
-    func_02023644(a0, 0x24, 2);
+    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    SetDogMoveTargetToPos(dog);
+    AddScaledVec3(offset * 0xfffffe66, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
+    faceTarget = &dog->mFaceTargetPos;
+    AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
+    func_02023644(dog, 0x24, 2);
 }
 
-void func_ov003_021633d8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x144;
-    a0->mLookMode = 5;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_02023644(a0, 0x25, 1);
+void EnterDogState911(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x144;
+    dog->mLookMode = 5;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_02023644(dog, 0x25, 1);
 }
 
-void func_ov003_02163398(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x8d;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_02023644(a0, 0x28, 1);
+void EnterDogState912(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x8d;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_02023644(dog, 0x28, 1);
 }
 
-void func_ov003_02163348(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x143;
-    a0->mLookMode = 5;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    func_02023644(a0, 0x25, 2);
+void EnterDogState913(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x143;
+    dog->mLookMode = 5;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    func_02023644(dog, 0x25, 2);
 }
 
-void func_ov003_021632ec(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x111;
-    a0->mNextAnimIds[3] = GetDogBreedEarAnimId(a0);
-    a0->mLookMode = 5;
-    a0->mWinkKind = 1;
-    func_02026484(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState914(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x111;
+    dog->mNextAnimIds[3] = GetDogBreedEarAnimId(dog);
+    dog->mLookMode = 5;
+    dog->mWinkKind = 1;
+    func_02026484(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_021631ac(struct DogObject *a0) {
-    s32 v5;
-    Vec3 *v12;
-    Vec3 b0;
-    Vec3 b12;
+void EnterDogState915(struct DogObject *dog) {
+    s32 offset;
+    Vec3 *faceTarget;
+    Vec3 cameraRight;
+    Vec3 cameraBack;
 
-    a0->mNextAnimIds[0] = 0;
-    a0->mLookMode = 7;
-    a0->mSwingKind = 9;
-    func_02026484(a0);
-    func_02025538(a0);
-    AddDogToFrontRow(a0);
-    v5 = PickRandomBelow_inline(0x78) + 0x1e;
+    dog->mNextAnimIds[0] = 0;
+    dog->mLookMode = 7;
+    dog->mSwingKind = 9;
+    func_02026484(dog);
+    func_02025538(dog);
+    AddDogToFrontRow(dog);
+    offset = PickRandomBelow_inline(0x78) + 0x1e;
     if (PickRandomBelow_inline(2) != 0) {
-        v5 = -v5;
+        offset = -offset;
     }
-    b0.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    b0.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    b0.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    b12.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    b12.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    b12.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
-    SetDogMoveTargetToPos(a0);
-    AddScaledVec3(v5 * 0x19a, &b0, &a0->mPos, &a0->mFaceTargetPos);
-    v12 = &a0->mFaceTargetPos;
-    AddScaledVec3(0xf03c, &b12, v12, v12);
-    func_02023644(a0, 0x24, 1);
+    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
+    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
+    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
+    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
+    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
+    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    SetDogMoveTargetToPos(dog);
+    AddScaledVec3(offset * 0x19a, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
+    faceTarget = &dog->mFaceTargetPos;
+    AddScaledVec3(0xf03c, &cameraBack, faceTarget, faceTarget);
+    func_02023644(dog, 0x24, 1);
 }

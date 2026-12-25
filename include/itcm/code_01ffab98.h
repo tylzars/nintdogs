@@ -865,7 +865,7 @@ void func_ov004_021643d4(struct DogObject *a0);
 void UpdateDogState1159(struct DogObject *dog);
 void UpdateDogState1160(struct DogObject *dog);
 void UpdateDogState1161(struct DogObject *dog);
-void func_ov003_02163fa0(struct DogObject *a0);
+void EnterDogState866(struct DogObject *dog);
 void UpdateDogState1163(struct DogObject *dog);
 void UpdateDogState1164(struct DogObject *dog);
 void UpdateDogState1165(struct DogObject *dog);

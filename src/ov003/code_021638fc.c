@@ -8,177 +8,177 @@
 #include "code_02074848.h"
 #include "code_020142a4.h"
 
-void func_ov003_02163e38(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x96;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState872(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x96;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163df4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 0x14;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState873(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 0x14;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163db8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mLookMode = 0x14;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState874(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mLookMode = 0x14;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163d3c(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState875(struct DogObject *dog) {
+    s32 scale;
 
-    a0->mNextAnimIds[0] = 0x92;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    v1 = GetDogScale(a0);
-    a0->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(v1, 0x1338);
-    a0->mPushPriority = 2;
-    AddDogToFrontRow(a0);
+    dog->mNextAnimIds[0] = 0x92;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    scale = GetDogScale(dog);
+    dog->mCollisionRadiusTarget = MUL_FIXED12_ROUNDED(scale, 0x1338);
+    dog->mPushPriority = 2;
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163d00(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState876(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163cbc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 0xb;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState877(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 0xb;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163c6c(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 0xa;
-    a0->mLookMode = 0x13;
-    a0->mWinkKind = 2;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState878(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 0xa;
+    dog->mLookMode = 0x13;
+    dog->mWinkKind = 2;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163c28(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 0xe;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState879(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 0xe;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163bc4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = PickRandomBelow_inline(4) + 0x9b;
-    func_02026484(a0);
-    func_02025850(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState880(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = PickRandomBelow_inline(4) + 0x9b;
+    func_02026484(dog);
+    func_02025850(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163b94(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x9a;
-    func_02026484(a0);
-    func_02025850(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState881(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x9a;
+    func_02026484(dog);
+    func_02025850(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163b48(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa2;
-    a0->mNextAnimIds[2] = 4;
-    a0->mLookMode = 0x13;
-    a0->mWinkKind = 4;
-    func_02026484(a0);
-    func_02025850(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState882(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa2;
+    dog->mNextAnimIds[2] = 4;
+    dog->mLookMode = 0x13;
+    dog->mWinkKind = 4;
+    func_02026484(dog);
+    func_02025850(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163af8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 4;
-    a0->mLookMode = 0x14;
-    a0->mWinkKind = 5;
-    func_02025d60(a0);
-    func_02025850(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState883(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 4;
+    dog->mLookMode = 0x14;
+    dog->mWinkKind = 5;
+    func_02025d60(dog);
+    func_02025850(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163aa8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 0x12;
-    a0->mLookMode = 0x13;
-    a0->mWinkKind = 2;
-    func_02026484(a0);
-    func_02025850(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState884(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 0x12;
+    dog->mLookMode = 0x13;
+    dog->mWinkKind = 2;
+    func_02026484(dog);
+    func_02025850(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163a78(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x94;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState885(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x94;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163a34(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x95;
-    a0->mNextAnimIds[2] = 8;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_02025850(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState886(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x95;
+    dog->mNextAnimIds[2] = 8;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_02025850(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_021639fc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x9a;
-    a0->mNextAnimIds[2] = 8;
-    func_02026484(a0);
-    func_02025850(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState887(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x9a;
+    dog->mNextAnimIds[2] = 8;
+    func_02026484(dog);
+    func_02025850(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_021639b8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x93;
-    a0->mNextAnimIds[2] = 3;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState888(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x93;
+    dog->mNextAnimIds[2] = 3;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163974(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x93;
-    a0->mNextAnimIds[2] = 3;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState889(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x93;
+    dog->mNextAnimIds[2] = 3;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_02163938(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa4;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState890(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa4;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
 
-void func_ov003_021638fc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa5;
-    a0->mLookMode = 0x13;
-    func_02026484(a0);
-    func_020257f4(a0);
-    AddDogToFrontRow(a0);
+void EnterDogState891(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa5;
+    dog->mLookMode = 0x13;
+    func_02026484(dog);
+    func_020257f4(dog);
+    AddDogToFrontRow(dog);
 }
