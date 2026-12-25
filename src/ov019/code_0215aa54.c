@@ -33,2549 +33,2593 @@
 #include "code_020748c0.h"
 #include "sin_cos_table.h"
 
-struct Unkov019_0215f6bc *func_ov019_0215f240(void) {
-    return &data_ov019_0215f6bc;
+#define TEST_HOOP_RIM_POINT_COUNT 0x10
+#define TEST_HOOP_RIM_RADIUS 0x1405
+#define TEST_HOOP_POS_Y 0x6000
+#define TEST_HOOP_POS_Z 0xfffe159f
+#define TEST_ROOM_WALL 0x1f664
+// height of the ball resting on the floor
+#define TEST_BALL_FLOOR_Y 0x99c
+#define TEST_ROPE_SEGMENT_LENGTH 0x267a
+#define TEST_DOMINO_FALL_SPEED 0x200
+#define TEST_DOMINO_FALL_SPEED_BACK 0xfe00
+// turn at which a falling domino lies flat, one for each way
+#define TEST_DOMINO_FLAT_ANGLE 0x4000
+#define TEST_DOMINO_FLAT_ANGLE_BACK 0xc000
+struct TestRoomObjects *GetTestRoomObjects(void) {
+    return &gTestRoomObjects;
 }
 
-void (*data_ov019_0215f398[6])() = {func_ov019_0215c2d0, func_ov019_0215c2cc, func_ov019_0215c2c8,
-                                    func_ov019_0215c2c4, func_ov019_0215c2c0, func_ov019_0215c2bc};
-void (*data_ov019_0215f2c0[6])() = {func_ov019_0215ceac, func_ov019_0215cea8, func_ov019_0215cea4,
-                                    func_ov019_0215cea0, func_ov019_0215ce9c, func_ov019_0215ce98};
-void (*data_ov019_0215f368[6])() = {func_ov019_0215ceec, func_ov019_0215cee8, func_ov019_0215cee4,
-                                    func_ov019_0215cee0, func_ov019_0215cedc, func_ov019_0215ced8};
-void (*data_ov019_0215f308[6])() = {func_ov019_0215dbf8, func_ov019_0215dbf4, func_ov019_0215dbf0,
-                                    func_ov019_0215dbec, func_ov019_0215dbe8, func_ov019_0215dbe4};
-void (*data_ov019_0215f2f0[6])() = {func_ov019_0215c290, func_ov019_0215c28c, func_ov019_0215c218,
-                                    func_ov019_0215bee0, func_ov019_0215bedc, func_ov019_0215bed8};
-void (*data_ov019_0215f338[6])() = {func_ov019_0215da30, func_ov019_0215da2c, func_ov019_0215da28,
-                                    func_ov019_0215da24, func_ov019_0215da20, func_ov019_0215da1c};
-void (*data_ov019_0215f290[6])() = {func_ov019_0215dbb8, func_ov019_0215dbb4, func_ov019_0215dbb0,
-                                    func_ov019_0215dbac, func_ov019_0215dba8, func_ov019_0215dba4};
-void (*data_ov019_0215f350[6])() = {func_ov019_0215dcdc, func_ov019_0215dcd8, func_ov019_0215dcd4,
-                                    func_ov019_0215dcd0, func_ov019_0215dccc, func_ov019_0215dcc8};
-void (*data_ov019_0215f320[6])() = {func_ov019_0215da70, func_ov019_0215da6c, func_ov019_0215da68,
-                                    func_ov019_0215da64, func_ov019_0215da60, func_ov019_0215da5c};
-void (*data_ov019_0215f380[6])() = {func_ov019_0215dd1c, func_ov019_0215dd18, func_ov019_0215dd14,
-                                    func_ov019_0215dd10, func_ov019_0215dd0c, func_ov019_0215dd08};
-void (*data_ov019_0215f2d8[6])() = {func_ov019_0215ecf0, func_ov019_0215ecec, func_ov019_0215ece8,
-                                    func_ov019_0215ece4, func_ov019_0215ece0, func_ov019_0215ecdc};
-void (*data_ov019_0215f260[6])() = {func_ov019_0215d7ec, func_ov019_0215d7e8, func_ov019_0215d7e4,
-                                    func_ov019_0215cf7c, func_ov019_0215cf78, func_ov019_0215cf74};
-void (*data_ov019_0215f2a8[6])() = {func_ov019_0215d82c, func_ov019_0215d828, func_ov019_0215d824,
-                                    func_ov019_0215d820, func_ov019_0215d81c, func_ov019_0215d818};
-void (*data_ov019_0215f278[6])() = {func_ov019_0215ed30, func_ov019_0215ed2c, func_ov019_0215ed28,
-                                    func_ov019_0215ed24, func_ov019_0215ed20, func_ov019_0215ed1c};
-void (*data_ov019_0215f3b0[7])() = {func_ov019_0215b6a8, func_ov019_0215b6a4, func_ov019_0215b6a0, func_ov019_0215b69c,
-                                    func_ov019_0215b698, func_ov019_0215b694, func_ov019_0215b690};
-void (*data_ov019_0215f3cc[7])() = {func_ov019_0215bc78, func_ov019_0215bc74, func_ov019_0215bc70, func_ov019_0215bc6c,
-                                    func_ov019_0215bc68, func_ov019_0215bc64, func_ov019_0215bc60};
-void (*data_ov019_0215f3e8[7])() = {func_ov019_0215bc34, func_ov019_0215bc30, func_ov019_0215bc2c, func_ov019_0215bc28,
-                                    func_ov019_0215bc24, func_ov019_0215bc20, func_ov019_0215bc1c};
-void (*data_ov019_0215f404[7])() = {func_ov019_0215b664, func_ov019_0215b658, func_ov019_0215b654, func_ov019_0215b650,
-                                    func_ov019_0215b64c, func_ov019_0215b648, func_ov019_0215b644};
-void (*data_ov019_0215f420[7])() = {func_ov019_0215baa8, func_ov019_0215baa4, func_ov019_0215baa0, func_ov019_0215ba9c,
-                                    func_ov019_0215ba98, func_ov019_0215ba94, func_ov019_0215ba90};
-void (*data_ov019_0215f43c[7])() = {func_ov019_0215ba64, func_ov019_0215ba58, func_ov019_0215ba54, func_ov019_0215ba50,
-                                    func_ov019_0215ba4c, func_ov019_0215ba48, func_ov019_0215ba44};
-void (*data_ov019_0215f458[7])() = {func_ov019_0215b4a4, func_ov019_0215b4a0, func_ov019_0215b49c, func_ov019_0215b498,
-                                    func_ov019_0215b494, func_ov019_0215b490, func_ov019_0215b48c};
-void (*data_ov019_0215f474[7])() = {func_ov019_0215b8c4, func_ov019_0215b8c0, func_ov019_0215b8bc, func_ov019_0215b8b8,
-                                    func_ov019_0215b8b4, func_ov019_0215b8b0, func_ov019_0215b8ac};
-void (*data_ov019_0215f490[7])() = {func_ov019_0215b460, func_ov019_0215b454, func_ov019_0215b450, func_ov019_0215b44c,
-                                    func_ov019_0215b448, func_ov019_0215b444, func_ov019_0215b440};
-void (*data_ov019_0215f4ac[7])() = {func_ov019_0215b880, func_ov019_0215b874, func_ov019_0215b870, func_ov019_0215b86c,
-                                    func_ov019_0215b868, func_ov019_0215b864, func_ov019_0215b860};
-void (*data_ov019_0215f4c8[8])() = {func_ov019_0215eac0, func_ov019_0215eaa8, func_ov019_0215ea34, func_ov019_0215e9e8,
-                                    func_ov019_0215e9d0, func_ov019_0215e9b8, func_ov019_0215e994, func_ov019_0215e97c};
-void (*data_ov019_0215f4e8[8])() = {func_ov019_0215e950, func_ov019_0215e94c, func_ov019_0215e8d4, func_ov019_0215e6d8,
-                                    func_ov019_0215e6d4, func_ov019_0215e6d0, func_ov019_0215e5cc, func_ov019_0215e5c8};
-void (*data_ov019_0215f508[8])() = {func_ov019_0215cd58, func_ov019_0215cd54, func_ov019_0215cd50, func_ov019_0215cb6c,
-                                    func_ov019_0215cb68, func_ov019_0215cb64, func_ov019_0215cb4c, func_ov019_0215cb48};
-void (*data_ov019_0215f528[8])() = {func_ov019_0215cb1c, func_ov019_0215ca4c, func_ov019_0215ca48, func_ov019_0215c88c,
-                                    func_ov019_0215c888, func_ov019_0215c884, func_ov019_0215c3a4, func_ov019_0215c3a0};
-void (*data_ov019_0215f548[14])() = {func_ov019_0215ed34, func_ov019_0215eb0c, func_ov019_0215dd20, func_ov019_0215dbfc,
-                                     func_ov019_0215da74, func_ov019_0215d830, func_ov019_0215cef0, func_ov019_0215cd9c,
-                                     func_ov019_0215c2d4, func_ov019_0215bc7c, func_ov019_0215baac, func_ov019_0215b8c8,
-                                     func_ov019_0215b6ac, func_ov019_0215b4a8};
-void (*data_ov019_0215f580[14])() = {func_ov019_0215ecf4, func_ov019_0215e954, func_ov019_0215dce0, func_ov019_0215dbbc,
-                                     func_ov019_0215da34, func_ov019_0215d7f0, func_ov019_0215ceb0, func_ov019_0215cb20,
-                                     func_ov019_0215c294, func_ov019_0215bc38, func_ov019_0215ba68, func_ov019_0215b884,
-                                     func_ov019_0215b668, func_ov019_0215b464};
-void (*data_ov019_0215f5b8[14])() = {func_ov019_0215ecb4, func_ov019_0215ddc8, func_ov019_0215dca0, func_ov019_0215db7c,
-                                     func_ov019_0215d9f4, func_ov019_0215cf4c, func_ov019_0215ce70, func_ov019_0215c378,
-                                     func_ov019_0215beb0, func_ov019_0215bbf4, func_ov019_0215ba1c, func_ov019_0215b838,
-                                     func_ov019_0215b61c, func_ov019_0215b418};
-struct Unk020ca3a8 *data_ov019_0215f6b4;
-struct Unk020ca3a8 *data_ov019_0215f6a8;
-struct Unk020ca3a8 *data_ov019_0215f6a0;
+void (*gStickEnterFuncs[6])() = {NopEnterStickState0, NopEnterStickState1, NopEnterStickState2,
+                                 NopEnterStickState3, NopEnterStickState4, NopEnterStickState5};
+void (*gRopeLinkUpdateFuncs[6])() = {NopUpdateRopeLinkState0, NopUpdateRopeLinkState1, NopUpdateRopeLinkState2,
+                                     NopUpdateRopeLinkState3, NopUpdateRopeLinkState4, NopUpdateRopeLinkState5};
+void (*gRopeLinkEnterFuncs[6])() = {NopEnterRopeLinkState0, NopEnterRopeLinkState1, NopEnterRopeLinkState2,
+                                    NopEnterRopeLinkState3, NopEnterRopeLinkState4, NopEnterRopeLinkState5};
+void (*gHoopEnterFuncs[6])() = {NopEnterHoopState0, NopEnterHoopState1, NopEnterHoopState2,
+                                NopEnterHoopState3, NopEnterHoopState4, NopEnterHoopState5};
+void (*gStickUpdateFuncs[6])() = {NopUpdateStickState0, NopUpdateStickState1, UpdateStickState2,
+                                  UpdateStickState3,    NopUpdateStickState4, NopUpdateStickState5};
+void (*gRimMarkerUpdateFuncs[6])() = {NopUpdateRimMarkerState0, NopUpdateRimMarkerState1, NopUpdateRimMarkerState2,
+                                      NopUpdateRimMarkerState3, NopUpdateRimMarkerState4, NopUpdateRimMarkerState5};
+void (*gHoopUpdateFuncs[6])() = {NopUpdateHoopState0, NopUpdateHoopState1, NopUpdateHoopState2,
+                                 NopUpdateHoopState3, NopUpdateHoopState4, NopUpdateHoopState5};
+void (*gHoopBoardUpdateFuncs[6])() = {NopUpdateHoopBoardState0, NopUpdateHoopBoardState1, NopUpdateHoopBoardState2,
+                                      NopUpdateHoopBoardState3, NopUpdateHoopBoardState4, NopUpdateHoopBoardState5};
+void (*gRimMarkerEnterFuncs[6])() = {NopEnterRimMarkerState0, NopEnterRimMarkerState1, NopEnterRimMarkerState2,
+                                     NopEnterRimMarkerState3, NopEnterRimMarkerState4, NopEnterRimMarkerState5};
+void (*gHoopBoardEnterFuncs[6])() = {NopEnterHoopBoardState0, NopEnterHoopBoardState1, NopEnterHoopBoardState2,
+                                     NopEnterHoopBoardState3, NopEnterHoopBoardState4, NopEnterHoopBoardState5};
+void (*gNoItemUpdateFuncs[6])() = {NopUpdateNoItemState0, NopUpdateNoItemState1, NopUpdateNoItemState2,
+                                   NopUpdateNoItemState3, NopUpdateNoItemState4, NopUpdateNoItemState5};
+void (*gRopeUpdateFuncs[6])() = {NopUpdateRopeState0, NopUpdateRopeState1, NopUpdateRopeState2,
+                                 UpdateRopeState3,    NopUpdateRopeState4, NopUpdateRopeState5};
+void (*gRopeEnterFuncs[6])() = {NopEnterRopeState0, NopEnterRopeState1, NopEnterRopeState2,
+                                NopEnterRopeState3, NopEnterRopeState4, NopEnterRopeState5};
+void (*gNoItemEnterFuncs[6])() = {NopEnterNoItemState0, NopEnterNoItemState1, NopEnterNoItemState2,
+                                  NopEnterNoItemState3, NopEnterNoItemState4, NopEnterNoItemState5};
+void (*gAssemblyBarEnterFuncs[7])() = {NopEnterAssemblyBarState0, NopEnterAssemblyBarState1, NopEnterAssemblyBarState2,
+                                       NopEnterAssemblyBarState3, NopEnterAssemblyBarState4, NopEnterAssemblyBarState5,
+                                       NopEnterAssemblyBarState6};
+void (*gAssemblyBaseEnterFuncs[7])() = {
+    NopEnterAssemblyBaseState0, NopEnterAssemblyBaseState1, NopEnterAssemblyBaseState2, NopEnterAssemblyBaseState3,
+    NopEnterAssemblyBaseState4, NopEnterAssemblyBaseState5, NopEnterAssemblyBaseState6};
+void (*gAssemblyBaseUpdateFuncs[7])() = {
+    NopUpdateAssemblyBaseState0, NopUpdateAssemblyBaseState1, NopUpdateAssemblyBaseState2, NopUpdateAssemblyBaseState3,
+    NopUpdateAssemblyBaseState4, NopUpdateAssemblyBaseState5, NopUpdateAssemblyBaseState6};
+void (*gAssemblyBarUpdateFuncs[7])() = {
+    NopUpdateAssemblyBarState0, UpdateAssemblyBarState1,    NopUpdateAssemblyBarState2, NopUpdateAssemblyBarState3,
+    NopUpdateAssemblyBarState4, NopUpdateAssemblyBarState5, NopUpdateAssemblyBarState6};
+void (*gAssemblyCubeEnterFuncs[7])() = {
+    NopEnterAssemblyCubeState0, NopEnterAssemblyCubeState1, NopEnterAssemblyCubeState2, NopEnterAssemblyCubeState3,
+    NopEnterAssemblyCubeState4, NopEnterAssemblyCubeState5, NopEnterAssemblyCubeState6};
+void (*gAssemblyCubeUpdateFuncs[7])() = {
+    NopUpdateAssemblyCubeState0, UpdateAssemblyCubeState1,    NopUpdateAssemblyCubeState2, NopUpdateAssemblyCubeState3,
+    NopUpdateAssemblyCubeState4, NopUpdateAssemblyCubeState5, NopUpdateAssemblyCubeState6};
+void (*gAssemblyBallEnterFuncs[7])() = {
+    NopEnterAssemblyBallState0, NopEnterAssemblyBallState1, NopEnterAssemblyBallState2, NopEnterAssemblyBallState3,
+    NopEnterAssemblyBallState4, NopEnterAssemblyBallState5, NopEnterAssemblyBallState6};
+void (*gAssemblyPlateEnterFuncs[7])() = {
+    NopEnterAssemblyPlateState0, NopEnterAssemblyPlateState1, NopEnterAssemblyPlateState2, NopEnterAssemblyPlateState3,
+    NopEnterAssemblyPlateState4, NopEnterAssemblyPlateState5, NopEnterAssemblyPlateState6};
+void (*gAssemblyBallUpdateFuncs[7])() = {
+    NopUpdateAssemblyBallState0, UpdateAssemblyBallState1,    NopUpdateAssemblyBallState2, NopUpdateAssemblyBallState3,
+    NopUpdateAssemblyBallState4, NopUpdateAssemblyBallState5, NopUpdateAssemblyBallState6};
+void (*gAssemblyPlateUpdateFuncs[7])() = {NopUpdateAssemblyPlateState0, UpdateAssemblyPlateState1,
+                                          NopUpdateAssemblyPlateState2, NopUpdateAssemblyPlateState3,
+                                          NopUpdateAssemblyPlateState4, NopUpdateAssemblyPlateState5,
+                                          NopUpdateAssemblyPlateState6};
+void (*gHoopBallEnterFuncs[8])() = {EnterHoopBallState0, EnterHoopBallState1, EnterHoopBallState2, EnterHoopBallState3,
+                                    EnterHoopBallState4, EnterHoopBallState5, EnterHoopBallState6, EnterHoopBallState7};
+void (*gHoopBallUpdateFuncs[8])() = {NopUpdateHoopBallState0, NopUpdateHoopBallState1, UpdateHoopBallState2,
+                                     UpdateHoopBallState3,    NopUpdateHoopBallState4, NopUpdateHoopBallState5,
+                                     UpdateHoopBallState6,    NopUpdateHoopBallState7};
+void (*gDominoEnterFuncs[8])() = {EnterDominoState0, NopEnterDominoState1, NopEnterDominoState2,
+                                  EnterDominoState3, NopEnterDominoState4, NopEnterDominoState5,
+                                  EnterDominoState6, NopEnterDominoState7};
+void (*gDominoUpdateFuncs[8])() = {NopUpdateDominoState0, UpdateDominoState1,    NopUpdateDominoState2,
+                                   UpdateDominoState3,    NopUpdateDominoState4, NopUpdateDominoState5,
+                                   UpdateDominoState6,    NopUpdateDominoState7};
+void (*gTestItemSetupFuncs[14])() = {SetupNoItem,      SetupHoopBall,     SetupHoopBoard,    SetupHoop,
+                                     SetupRimMarker,   SetupRope,         SetupRopeLink,     SetupDomino,
+                                     SetupStick,       SetupAssemblyBase, SetupAssemblyCube, SetupAssemblyPlate,
+                                     SetupAssemblyBar, SetupAssemblyBall};
+void (*gTestItemEnterFuncs[14])() = {EnterNoItemState,       EnterHoopBallState,     EnterHoopBoardState,
+                                     EnterHoopState,         EnterRimMarkerState,    EnterRopeState,
+                                     EnterRopeLinkState,     EnterDominoState,       EnterStickState,
+                                     EnterAssemblyBaseState, EnterAssemblyCubeState, EnterAssemblyPlateState,
+                                     EnterAssemblyBarState,  EnterAssemblyBallState};
+void (*gTestItemUpdateFuncs[14])() = {UpdateNoItem,      UpdateHoopBall,     UpdateHoopBoard,    UpdateHoop,
+                                      UpdateRimMarker,   UpdateRope,         UpdateRopeLink,     UpdateDomino,
+                                      UpdateStick,       UpdateAssemblyBase, UpdateAssemblyCube, UpdateAssemblyPlate,
+                                      UpdateAssemblyBar, UpdateAssemblyBall};
+struct Unk020ca3a8 *gTestRoomModelRes;
+struct Unk020ca3a8 *gTestRoomDominoModelRes;
+struct Unk020ca3a8 *gTestRoomShadowModelRes;
 
-void func_ov019_0215f23c(void) {}
+void NopTestRoomCallback(void) {}
 
-struct View3d *func_ov019_0215ef64(void *a0) {
-    void *v9;
-    NNSG3dResFileHeader *v4;
-    struct View3d *v7;
-    NNSG3dResFileHeader *v6;
-    struct ModelObject *v16;
-    struct ModelObject *v17;
-    NNSG3dResFileHeader *v3;
-    s16 v13;
-    NNSG3dResFileHeader *v1;
-    NNSG3dResFileHeader *v2;
-    s16 v14;
-    struct GroupNode *v11;
-    s32 v18;
-    void *v10;
-    struct ModelObject *v15;
-    void *v12;
-    NNSG3dResFileHeader *v5;
-    struct Camera *v8;
-    struct View3dParams b0;
+struct View3d *CreateTestRoomView3d(void *heap) {
+    void *direction;
+    NNSG3dResFileHeader *dominoFile;
+    struct View3d *view;
+    NNSG3dResFileHeader *shadowFile;
+    struct ModelObject *shadow;
+    struct ModelObject *roomModel;
+    NNSG3dResFileHeader *cubeFile;
+    s16 i;
+    NNSG3dResFileHeader *roomFile;
+    NNSG3dResFileHeader *ballFile;
+    s16 j;
+    struct GroupNode *rootNode;
+    s32 scale;
+    void *itemHeap;
+    struct ModelObject *model;
+    void *control;
+    NNSG3dResFileHeader *hoopFile;
+    struct Camera *camera;
+    struct View3dParams viewParams;
 
-    v1 = LoadNsbmdFile(a0, "/Field/Test_Room.nsbmd");
-    v2 = LoadNsbmdFile(a0, "/Item/Model/Bwlg_b_a.nsbmd");
-    v3 = LoadNsbmdFile(a0, "/Item/Model/cube_a.nsbmd");
-    v4 = LoadNsbmdFile(a0, "/Item/Model/domino_a.nsbmd");
-    v5 = LoadNsbmdFile(a0, "/Item/Model/hoop_a.nsbmd");
-    v6 = LoadNsbmdFile(a0, "/Shadow/Dg_shadow.nsbmd");
-    InitG3dManager(a0);
-    data_ov019_0215f6b4 = func_020ca3a8(a0, v1);
-    data_ov019_0215f6b0 = func_020ca3a8(a0, v2);
-    data_ov019_0215f6ac = func_020ca3a8(a0, v3);
-    data_ov019_0215f6a8 = func_020ca3a8(a0, v4);
-    data_ov019_0215f6a4 = func_020ca3a8(a0, v5);
-    data_ov019_0215f6a0 = func_020ca3a8(a0, v6);
+    roomFile = LoadNsbmdFile(heap, "/Field/Test_Room.nsbmd");
+    ballFile = LoadNsbmdFile(heap, "/Item/Model/Bwlg_b_a.nsbmd");
+    cubeFile = LoadNsbmdFile(heap, "/Item/Model/cube_a.nsbmd");
+    dominoFile = LoadNsbmdFile(heap, "/Item/Model/domino_a.nsbmd");
+    hoopFile = LoadNsbmdFile(heap, "/Item/Model/hoop_a.nsbmd");
+    shadowFile = LoadNsbmdFile(heap, "/Shadow/Dg_shadow.nsbmd");
+    InitG3dManager(heap);
+    gTestRoomModelRes = func_020ca3a8(heap, roomFile);
+    gTestRoomBallModelRes = func_020ca3a8(heap, ballFile);
+    gTestRoomCubeModelRes = func_020ca3a8(heap, cubeFile);
+    gTestRoomDominoModelRes = func_020ca3a8(heap, dominoFile);
+    gTestRoomHoopModelRes = func_020ca3a8(heap, hoopFile);
+    gTestRoomShadowModelRes = func_020ca3a8(heap, shadowFile);
     SetupModelResList();
-    InitView3dParams(&b0);
-    v7 = CreateView3d(a0, &b0);
-    v8 = func_020ca604(v7);
-    v8->mPos.x = 0;
-    v8->mPos.y = 0x4812;
-    v8->mPos.z = 0x8000;
-    v8->mTarget.x = 0;
-    v8->mTarget.y = 0x4010;
-    v8->mTarget.z = 0;
-    VEC_Subtract(&v8->mTarget, &v8->mPos, &v8->mForward);
-    v9 = &v8->mForward;
-    func_02006a20(v9, v9);
-    v8->mFovSin = FX_SinCosTable_[0x200];
-    v8->mFovCos = FX_SinCosTable_[0x201];
-    v10 = func_020034f0(a0, 0x7d000);
-    data_ov019_0215f6bc.mUnk_cc[0] = v10;
-    NNS_FndRecordStateForFrmHeap(v10, 1);
-    v11 = func_020ca5d4(v7, 0);
-    v12 = func_ov019_0215ac70(a0, 0);
-    data_ov019_0215f6bc.mUnk_00[0] = v12;
-    func_020ca4f4(v11, v12);
-    for (v13 = 0; v13 < 0x32; v13++) {
-        data_ov019_0215f6bc.mUnk_04[v13] = func_ov019_0215b1dc(a0, v13);
-        func_020ca4f4(v11, &data_ov019_0215f6bc.mUnk_04[v13]->mNode);
-        for (v14 = 0; v14 < 0xc; v14++) {
-            v15 = data_ov019_0215f6bc.mUnk_04[v13]->mModels[v14];
-            if (v15 != 0) {
-                func_020ca4f4(v11, &v15->mNode);
+    InitView3dParams(&viewParams);
+    view = CreateView3d(heap, &viewParams);
+    camera = func_020ca604(view);
+    camera->mPos.x = 0;
+    camera->mPos.y = 0x4812;
+    camera->mPos.z = 0x8000;
+    camera->mTarget.x = 0;
+    camera->mTarget.y = 0x4010;
+    camera->mTarget.z = 0;
+    VEC_Subtract(&camera->mTarget, &camera->mPos, &camera->mForward);
+    direction = &camera->mForward;
+    func_02006a20(direction, direction);
+    camera->mFovSin = FX_SinCosTable_[0x200];
+    camera->mFovCos = FX_SinCosTable_[0x201];
+    itemHeap = func_020034f0(heap, 0x7d000);
+    gTestRoomObjects.mItemHeaps[0] = itemHeap;
+    NNS_FndRecordStateForFrmHeap(itemHeap, 1);
+    rootNode = func_020ca5d4(view, 0);
+    control = CreateTestRoomControl(heap, 0);
+    gTestRoomObjects.mControls[0] = control;
+    func_020ca4f4(rootNode, control);
+    for (i = 0; i < TEST_ITEM_COUNT; i++) {
+        gTestRoomObjects.mItems[i] = CreateTestItem(heap, i);
+        func_020ca4f4(rootNode, &gTestRoomObjects.mItems[i]->mNode);
+        for (j = 0; j < 0xc; j++) {
+            model = gTestRoomObjects.mItems[i]->mModels[j];
+            if (model != NULL) {
+                func_020ca4f4(rootNode, &model->mNode);
             }
         }
-        v16 = data_ov019_0215f6bc.mUnk_04[v13]->mShadowModel;
-        if (v16 != 0) {
-            func_020ca4f4(v11, &v16->mNode);
+        shadow = gTestRoomObjects.mItems[i]->mShadowModel;
+        if (shadow != NULL) {
+            func_020ca4f4(rootNode, &shadow->mNode);
         }
     }
-    v17 = func_020caa6c(a0, 0x88, data_ov019_0215f6b4);
-    func_020ca4f4(v11, &v17->mNode);
-    v18 = DivideUnlessZero(0x20000, 0x10000);
-    v17->mScale.x = v18;
-    v17->mScale.y = v18;
-    v17->mScale.z = v18;
-    v17->mPos.y = -0x100;
-    return v7;
+    roomModel = func_020caa6c(heap, 0x88, gTestRoomModelRes);
+    func_020ca4f4(rootNode, &roomModel->mNode);
+    scale = DivideUnlessZero(0x20000, 0x10000);
+    roomModel->mScale.x = scale;
+    roomModel->mScale.y = scale;
+    roomModel->mScale.z = scale;
+    roomModel->mPos.y = -0x100;
+    return view;
 }
 
-void func_ov019_0215ee18(void) {
-    void *v1;
-    struct Unk0200562c *v2;
-    struct Unkov019_0215ee18Z *v3;
-    struct Unk020068b4Z b16;
-    struct Unk02005e08 b20;
+void InitTestRoom(void) {
+    void *heap;
+    struct Unk0200562c *display;
+    struct TestRoomWork *work;
+    struct Unk020068b4Z fillParams;
+    struct Unk02005e08 displayParams;
 
-    v1 = func_02002e48(func_02002e50());
-    b16.mUnk_00 = 0xff;
-    b16.mUnk_02 = 0;
-    func_020068b4(v1, &b16);
-    func_020068b0(v1, 4);
+    heap = func_02002e48(func_02002e50());
+    fillParams.mUnk_00 = 0xff;
+    fillParams.mUnk_02 = 0;
+    func_020068b4(heap, &fillParams);
+    func_020068b0(heap, 4);
     func_020066f0(0, func_02006890);
     func_020066f0(1, func_020067c8);
     func_020066f0(2, func_02006724);
-    func_020066f0(3, func_ov019_0215f23c);
-    func_02005e08(&b20);
-    b20.mUnk_02 = 1;
-    b20.mUnk_06 = 1;
-    b20.mUnk_0a = 1;
-    b20.mUnk_08 = 0;
-    b20.mUnk_0e = 8;
-    b20.mUnk_16 = 7;
-    b20.mUnk_18 = 0x10;
-    v2 = func_0200562c(v1, &b20);
-    func_020055fc(&v2->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
-    v3 = func_020038a8(v1, 8);
-    v3->mUnk_00 = 0;
-    v3->mUnk_04 = 0;
-    data_ov019_0215f6b8 = v3;
-    func_020042d8(v2);
-    data_ov019_0215f6b8->mUnk_00 = func_ov019_0215ef64(v1);
+    func_020066f0(3, NopTestRoomCallback);
+    func_02005e08(&displayParams);
+    displayParams.mUnk_02 = 1;
+    displayParams.mUnk_06 = 1;
+    displayParams.mUnk_0a = 1;
+    displayParams.mUnk_08 = 0;
+    displayParams.mUnk_0e = 8;
+    displayParams.mUnk_16 = 7;
+    displayParams.mUnk_18 = 0x10;
+    display = func_0200562c(heap, &displayParams);
+    func_020055fc(&display->mUnk_2c, 1, 0, 0, 1, 5, 1, 0);
+    work = func_020038a8(heap, 8);
+    work->mView3d = NULL;
+    work->mUnk_04 = 0;
+    gTestRoom = work;
+    func_020042d8(display);
+    gTestRoom->mView3d = CreateTestRoomView3d(heap);
     reg_GX_POWCNT &= ~0x8000;
     func_020058f0();
 }
 
-void func_ov019_0215edfc(void) {
-    func_020ca618(data_ov019_0215f6b8->mUnk_00);
+void UpdateTestRoomWhileFading(void) {
+    func_020ca618(gTestRoom->mView3d);
 }
 
-void func_ov019_0215edf8(void) {}
+void NopDrawTestRoomWhileFading(void) {}
 
-void func_ov019_0215ed38(void) {
-    enum { func_ov019_0215ed38_enum } v2;
-    s32 v1;
+void RunTestRoom(void) {
+    enum { RunTestRoom_enum } workSlot;
+    BOOL running;
 
-    v1 = 1;
-    func_ov019_0215ee18();
+    running = TRUE;
+    InitTestRoom();
     func_02003de8(0x1e);
     do {
         func_0200412c();
-        func_020ca618(data_ov019_0215f6b8->mUnk_00);
+        func_020ca618(gTestRoom->mView3d);
         if (func_02003a00() != 0 && (u16) (gKeyState.mPressed & 8) != 0) {
-            v1 = 0;
+            running = FALSE;
         }
         func_02003fa4();
         func_02003eec();
-    } while (v1 != 0);
+    } while (running != 0);
     func_02003cf0(0x3c);
-    func_02003aa0(func_ov019_0215edfc, func_ov019_0215edf8);
+    func_02003aa0(UpdateTestRoomWhileFading, NopDrawTestRoomWhileFading);
     ReleaseG3dManager();
     func_02004270();
     func_02006894();
     reg_GX_POWCNT |= 0x8000;
-    v2 = (s32) &data_ov019_0215f6b8;
-    *(s32 *) v2 = 0;
+    workSlot = (s32) &gTestRoom;
+    *(s32 *) workSlot = 0;
 }
 
-void func_ov019_0215ed34(void) {}
+void SetupNoItem(void) {}
 
-void func_ov019_0215ed30(void) {}
+void NopEnterNoItemState0(void) {}
 
-void func_ov019_0215ed2c(void) {}
+void NopEnterNoItemState1(void) {}
 
-void func_ov019_0215ed28(void) {}
+void NopEnterNoItemState2(void) {}
 
-void func_ov019_0215ed24(void) {}
+void NopEnterNoItemState3(void) {}
 
-void func_ov019_0215ed20(void) {}
+void NopEnterNoItemState4(void) {}
 
-void func_ov019_0215ed1c(void) {}
+void NopEnterNoItemState5(void) {}
 
-void func_ov019_0215ecf4(struct TestItem *a0) {
-    data_ov019_0215f278[a0->mState](a0);
+void EnterNoItemState(struct TestItem *item) {
+    gNoItemEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215ecf0(void) {}
+void NopUpdateNoItemState0(void) {}
 
-void func_ov019_0215ecec(void) {}
+void NopUpdateNoItemState1(void) {}
 
-void func_ov019_0215ece8(void) {}
+void NopUpdateNoItemState2(void) {}
 
-void func_ov019_0215ece4(void) {}
+void NopUpdateNoItemState3(void) {}
 
-void func_ov019_0215ece0(void) {}
+void NopUpdateNoItemState4(void) {}
 
-void func_ov019_0215ecdc(void) {}
+void NopUpdateNoItemState5(void) {}
 
-void func_ov019_0215ecb4(struct TestItem *a0) {
-    data_ov019_0215f2d8[a0->mState](a0);
+void UpdateNoItem(struct TestItem *item) {
+    gNoItemUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215eb0c(struct TestItem *a0, s32 *a1) {
-    Vec3 *v1;
-    Vec3 *v2;
-    Vec3 *v3;
-    struct ModelObject *v4;
-    s16 v5;
-    s16 v6;
-    struct TestItem *v7;
-    s32 v8;
-    s16 v9;
-    struct TestItem *v10;
-    s32 v11;
-    s16 v13;
-    s32 v14;
-    struct TestItem *v15;
-    s32 v16;
+void SetupHoopBall(struct TestItem *item, s32 *heap) {
+    Vec3 *work;
+    Vec3 *vectors;
+    Vec3 *push;
+    struct ModelObject *model;
+    s16 itemIndex;
+    s16 boardIndex;
+    struct TestItem *board;
+    s32 boardKind;
+    s16 hoopIndex;
+    struct TestItem *hoop;
+    s32 hoopKind;
+    s16 i;
+    s32 markerIndex;
+    struct TestItem *marker;
+    s32 markerKind;
 
-    a0->mWorkVecs = func_020038a8(a1, 0x18);
-    v1 = a0->mWorkVecs;
-    if (v1 != 0) {
-        v1->x = 0;
-        a0->mWorkVecs->y = 0;
-        a0->mWorkVecs->z = 0;
-        v2 = a0->mWorkVecs;
-        v2[1].x = 0;
-        v3 = &v2[1];
-        v3->y = 0;
-        v3->z = 0;
+    item->mWorkVecs = func_020038a8(heap, 0x18);
+    work = item->mWorkVecs;
+    if (work != NULL) {
+        work->x = 0;
+        item->mWorkVecs->y = 0;
+        item->mWorkVecs->z = 0;
+        vectors = item->mWorkVecs;
+        vectors[1].x = 0;
+        push = &vectors[1];
+        push->y = 0;
+        push->z = 0;
     }
-    v4 = func_ov019_0215ad78(a0);
-    if (v4 != 0) {
-        v4->mScale.x = 0xb36;
-        v4->mScale.y = 0xb36;
-        v4->mScale.z = 0xb36;
+    model = GetTestItemModel(item);
+    if (model != NULL) {
+        model->mScale.x = 0xb36;
+        model->mScale.y = 0xb36;
+        model->mScale.z = 0xb36;
     }
-    v5 = a0->mIndex;
-    v6 = v5 + 1;
-    v7 = v6 < 0 || v6 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v6];
-    if (v7 != 0 && (v8 = v7 ? v7->mKind : -1) != 2) {
-        v7->mRequestedKind = 2;
-        v7->mState = 1;
+    itemIndex = item->mIndex;
+    boardIndex = itemIndex + 1;
+    board = boardIndex < 0 || boardIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[boardIndex];
+    if (board != NULL && (boardKind = board ? board->mKind : -1) != TEST_ITEM_HOOP_BOARD) {
+        board->mRequestedKind = TEST_ITEM_HOOP_BOARD;
+        board->mState = 1;
     }
-    v9 = v5 + 2;
-    v10 = v9 < 0 || v9 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v9];
-    if (v10 != 0 && (v11 = v10 ? v10->mKind : -1) != 3) {
-        v10->mRequestedKind = 3;
-        v10->mState = 1;
+    hoopIndex = itemIndex + 2;
+    hoop = hoopIndex < 0 || hoopIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[hoopIndex];
+    if (hoop != NULL && (hoopKind = hoop ? hoop->mKind : -1) != TEST_ITEM_HOOP) {
+        hoop->mRequestedKind = TEST_ITEM_HOOP;
+        hoop->mState = 1;
     }
-    v5 += 3;
-    for (v13 = 0; v13 < 0x10; v13++) {
-        v14 = v5;
-        v5++;
-        v15 = v14 < 0 || v14 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v14];
-        if (v15 != 0 && (v16 = v15 ? v15->mKind : -1) != 4) {
-            v15->mRequestedKind = 4;
-            v15->mState = 1;
+    itemIndex += 3;
+    for (i = 0; i < TEST_HOOP_RIM_POINT_COUNT; i++) {
+        markerIndex = itemIndex;
+        itemIndex++;
+        marker = markerIndex < 0 || markerIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[markerIndex];
+        if (marker != NULL && (markerKind = marker ? marker->mKind : -1) != TEST_ITEM_RIM_MARKER) {
+            marker->mRequestedKind = TEST_ITEM_RIM_MARKER;
+            marker->mState = 1;
         }
     }
 }
 
-void func_ov019_0215eac0(struct TestItem *a0) {
-    struct ModelObject *v1;
+void EnterHoopBallState0(struct TestItem *item) {
+    struct ModelObject *model;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mModelFlags |= 1;
-        v1->mNode.mListFlags |= 1;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mModelFlags |= 1;
+        model->mNode.mListFlags |= 1;
     }
-    a0->mWorkVecs->x = 0;
-    a0->mWorkVecs->y = 0;
+    item->mWorkVecs->x = 0;
+    item->mWorkVecs->y = 0;
 }
 
-void func_ov019_0215eaa8(struct TestItem *a0) {
-    a0->mWorkVecs->x = 1;
-    a0->mWorkVecs->y = 1;
+void EnterHoopBallState1(struct TestItem *item) {
+    item->mWorkVecs->x = 1;
+    item->mWorkVecs->y = 1;
 }
 
-void func_ov019_0215ea34(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
+void EnterHoopBallState2(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0xb36;
-        v1->mScale.y = 0xb36;
-        v1->mScale.z = 0xb36;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0xb36;
+        model->mScale.y = 0xb36;
+        model->mScale.z = 0xb36;
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
     }
-    MTX_Identity43_(&a0->mModelMtx);
-    a0->mWorkVecs->x = 0;
-    a0->mWorkVecs->y = 0;
+    MTX_Identity43_(&item->mModelMtx);
+    item->mWorkVecs->x = 0;
+    item->mWorkVecs->y = 0;
 }
 
-void func_ov019_0215e9e8(struct TestItem *a0) {
-    struct ModelObject *v1;
+void EnterHoopBallState3(struct TestItem *item) {
+    struct ModelObject *model;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mModelFlags &= ~1;
-        v1->mNode.mListFlags &= ~1;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mModelFlags &= ~1;
+        model->mNode.mListFlags &= ~1;
     }
-    a0->mWorkVecs->x = 0;
-    a0->mWorkVecs->y = 0;
+    item->mWorkVecs->x = 0;
+    item->mWorkVecs->y = 0;
 }
 
-void func_ov019_0215e9d0(struct TestItem *a0) {
-    a0->mWorkVecs->x = 0;
-    a0->mWorkVecs->y = 0;
+void EnterHoopBallState4(struct TestItem *item) {
+    item->mWorkVecs->x = 0;
+    item->mWorkVecs->y = 0;
 }
 
-void func_ov019_0215e9b8(struct TestItem *a0) {
-    a0->mWorkVecs->x = 0;
-    a0->mWorkVecs->y = 0;
+void EnterHoopBallState5(struct TestItem *item) {
+    item->mWorkVecs->x = 0;
+    item->mWorkVecs->y = 0;
 }
 
-void func_ov019_0215e994(struct TestItem *a0) {
-    a0->mWorkVecs->x = 1;
-    a0->mWorkVecs->y = 1;
-    a0->mWorkVecs->z = 0;
+void EnterHoopBallState6(struct TestItem *item) {
+    item->mWorkVecs->x = 1;
+    item->mWorkVecs->y = 1;
+    item->mWorkVecs->z = 0;
 }
 
-void func_ov019_0215e97c(struct TestItem *a0) {
-    a0->mWorkVecs->x = 1;
-    a0->mWorkVecs->y = 1;
+void EnterHoopBallState7(struct TestItem *item) {
+    item->mWorkVecs->x = 1;
+    item->mWorkVecs->y = 1;
 }
 
-void func_ov019_0215e954(struct TestItem *a0) {
-    data_ov019_0215f4c8[a0->mState](a0);
+void EnterHoopBallState(struct TestItem *item) {
+    gHoopBallEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215e950(void) {}
+void NopUpdateHoopBallState0(void) {}
 
-void func_ov019_0215e94c(void) {}
+void NopUpdateHoopBallState1(void) {}
 
-void func_ov019_0215e8d4(struct TestItem *a0) {
-    struct TestRoomControl *v1;
-    Vec3 b0;
-    Vec3 b12;
+void UpdateHoopBallState2(struct TestItem *item) {
+    struct TestRoomControl *control;
+    Vec3 cameraForward;
+    Vec3 cameraPos;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    if (v1 == 0) {
+    control = GetTestRoomControl(item->mControlIndex);
+    if (control == NULL) {
         return;
     }
-    func_ov019_0215ab98(v1, &b0);
-    func_ov019_0215abb0(v1, &b12);
-    AddScaledVec3(0x5000, &b0, &b12, &a0->mPos);
-    if (func_ov019_0215aa54(v1, &a0->mPos, 0x99c) != 0) {
-        a0->mState = 3;
+    GetCameraForward(control, &cameraForward);
+    GetCameraPos(control, &cameraPos);
+    AddScaledVec3(0x5000, &cameraForward, &cameraPos, &item->mPos);
+    if (IsTouchNearPoint(control, &item->mPos, 0x99c) != 0) {
+        item->mState = 3;
     }
 }
 
-void func_ov019_0215e6d8(struct TestItem *a0) {
-    s32 v11;
-    s32 v7;
-    Vec3 *v6;
-    Vec3 *v2;
-    struct TestRoomControl *v1;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
-    Vec3 b60;
+void UpdateHoopBallState3(struct TestItem *item) {
+    s32 speedY;
+    s32 dragY;
+    Vec3 *awayPtr;
+    Vec3 *throwAwayPtr;
+    struct TestRoomControl *control;
+    Vec3 rightAxis;
+    Vec3 upward;
+    Vec3 away;
+    Vec3 throwRight;
+    Vec3 upAxis;
+    Vec3 throwAway;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    if (v1 == 0) {
+    control = GetTestRoomControl(item->mControlIndex);
+    if (control == NULL) {
         return;
     }
-    func_ov019_0215ab28(v1, &a0->mPos);
-    if (func_ov019_0215ab40(v1) == 0) {
-        func_ov019_0215ab74(v1, &b0);
-        b12.x = 0;
-        b12.y = 0x1000;
-        b12.z = 0;
-        func_ov019_0215abb0(v1, &b24);
-        v6 = &b24;
-        VEC_Subtract(&a0->mPos, v6, v6);
-        TryNormalizeVec3(&b24);
-        a0->mVelocity.x = 0;
-        a0->mVelocity.y = 0;
-        a0->mVelocity.z = 0;
-        v7 = func_ov019_0215abc8(v1);
-        AddScaledVec3(func_ov019_0215ac14(v1) * 0x2e, &b0, &a0->mVelocity, &a0->mVelocity);
-        AddScaledVec3(v7 * 0xe0, &b12, &a0->mVelocity, &a0->mVelocity);
-        if (v7 < 0) {
-            v7 = -v7;
+    GetTouchPoint(control, &item->mPos);
+    if (IsTouchDown(control) == 0) {
+        GetCameraRightAxis(control, &rightAxis);
+        upward.x = 0;
+        upward.y = 0x1000;
+        upward.z = 0;
+        GetCameraPos(control, &away);
+        awayPtr = &away;
+        VEC_Subtract(&item->mPos, awayPtr, awayPtr);
+        TryNormalizeVec3(&away);
+        item->mVelocity.x = 0;
+        item->mVelocity.y = 0;
+        item->mVelocity.z = 0;
+        dragY = GetTouchDragY(control);
+        AddScaledVec3(GetTouchDragX(control) * 0x2e, &rightAxis, &item->mVelocity, &item->mVelocity);
+        AddScaledVec3(dragY * 0xe0, &upward, &item->mVelocity, &item->mVelocity);
+        if (dragY < 0) {
+            dragY = -dragY;
         }
-        AddScaledVec3(v7 * 0x2e, &b24, &a0->mVelocity, &a0->mVelocity);
-        v11 = a0->mVelocity.y;
-        if (v11 > 0xc80) {
-            a0->mVelocity.y = 0xc80;
-        } else if (v11 < -0xc80) {
-            a0->mVelocity.y = -0xc80;
+        AddScaledVec3(dragY * 0x2e, &away, &item->mVelocity, &item->mVelocity);
+        speedY = item->mVelocity.y;
+        if (speedY > 0xc80) {
+            item->mVelocity.y = 0xc80;
+        } else if (speedY < -0xc80) {
+            item->mVelocity.y = -0xc80;
         }
-        a0->mState = 1;
+        item->mState = 1;
     } else {
-        if (func_ov019_0215abc8(v1) >= -0xa) {
+        if (GetTouchDragY(control) >= -0xa) {
             return;
         }
-        func_ov019_0215ab74(v1, &b36);
-        func_ov019_0215ab50(v1, &b48);
-        func_ov019_0215abb0(v1, &b60);
-        v2 = &b60;
-        VEC_Subtract(&a0->mPos, v2, v2);
-        TryNormalizeVec3(&b60);
-        a0->mVelocity.x = 0;
-        a0->mVelocity.y = 0;
-        a0->mVelocity.z = 0;
-        AddScaledVec3(func_ov019_0215ac14(v1) * 0x30, &b36, &a0->mVelocity, &a0->mVelocity);
-        AddScaledVec3(-0xd80, &b48, &a0->mVelocity, &a0->mVelocity);
-        AddScaledVec3(-0x10, &b60, &a0->mVelocity, &a0->mVelocity);
-        a0->mState = 6;
+        GetCameraRightAxis(control, &throwRight);
+        GetCameraUpAxis(control, &upAxis);
+        GetCameraPos(control, &throwAway);
+        throwAwayPtr = &throwAway;
+        VEC_Subtract(&item->mPos, throwAwayPtr, throwAwayPtr);
+        TryNormalizeVec3(&throwAway);
+        item->mVelocity.x = 0;
+        item->mVelocity.y = 0;
+        item->mVelocity.z = 0;
+        AddScaledVec3(GetTouchDragX(control) * 0x30, &throwRight, &item->mVelocity, &item->mVelocity);
+        AddScaledVec3(-0xd80, &upAxis, &item->mVelocity, &item->mVelocity);
+        AddScaledVec3(-0x10, &throwAway, &item->mVelocity, &item->mVelocity);
+        item->mState = 6;
     }
 }
 
-void func_ov019_0215e6d4(void) {}
+void NopUpdateHoopBallState4(void) {}
 
-void func_ov019_0215e6d0(void) {}
+void NopUpdateHoopBallState5(void) {}
 
-void func_ov019_0215e5cc(struct TestItem *a0) {
-    struct TestRoomControl *v1;
-    Vec3 *v2;
-    s32 v3;
-    Vec3 b0;
+void UpdateHoopBallState6(struct TestItem *item) {
+    struct TestRoomControl *control;
+    Vec3 *toTouchPtr;
+    s32 deltaX;
+    Vec3 toTouch;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    if (v1 == 0) {
+    control = GetTestRoomControl(item->mControlIndex);
+    if (control == NULL) {
         return;
     }
-    if (a0->mVelocity.y > 0) {
-        a0->mWorkVecs->z = 1;
+    if (item->mVelocity.y > 0) {
+        item->mWorkVecs->z = 1;
     }
-    if (a0->mWorkVecs->z == 0) {
+    if (item->mWorkVecs->z == 0) {
         return;
     }
-    func_ov019_0215ab28(v1, &b0);
-    v2 = &b0;
-    VEC_Subtract(v2, &a0->mPos, v2);
-    a0->mVelocity.x = a0->mVelocity.x + b0.x >> 2;
-    a0->mVelocity.z = a0->mVelocity.z + b0.z >> 2;
-    v3 = b0.x;
-    if (MulFixedRoundedWide_inline(v3, v3) + MulFixedRoundedWide_inline(b0.y, b0.y) +
-            MulFixedRoundedWide_inline(b0.z, b0.z) <
+    GetTouchPoint(control, &toTouch);
+    toTouchPtr = &toTouch;
+    VEC_Subtract(toTouchPtr, &item->mPos, toTouchPtr);
+    item->mVelocity.x = item->mVelocity.x + toTouch.x >> 2;
+    item->mVelocity.z = item->mVelocity.z + toTouch.z >> 2;
+    deltaX = toTouch.x;
+    if (MulFixedRoundedWide_inline(deltaX, deltaX) + MulFixedRoundedWide_inline(toTouch.y, toTouch.y) +
+            MulFixedRoundedWide_inline(toTouch.z, toTouch.z) <
         0x802) {
-        a0->mState = 3;
+        item->mState = 3;
     }
 }
 
-void func_ov019_0215e5c8(void) {}
+void NopUpdateHoopBallState7(void) {}
 
-void func_ov019_0215ddc8(struct TestItem *a0) {
+// ball physics: gravity, spin, the hoop rim points, the floor and the walls
+void UpdateHoopBall(struct TestItem *item) {
     s16 i;
-    s32 v1;
+    BOOL hitRim;
 
-    data_ov019_0215f4e8[a0->mState](a0);
-    if (a0->mWorkVecs->x != 0) {
-        s32 v2;
+    gHoopBallUpdateFuncs[item->mState](item);
+    if (item->mWorkVecs->x != 0) {
+        s32 spin;
 
-        a0->mVelocity.y -= 0xcd;
-        VEC_Add(&a0->mPos, &a0->mVelocity, &a0->mPos);
-        v2 = FX_Sqrt(MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, a0->mVelocity.x) +
-                     MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, a0->mVelocity.z));
-        v2 = MUL_FIXED12_ROUNDED_S64(v2, 0x1aaa);
-        if (v2 > 0x10) {
-            Vec3 b0;
-            Vec3 b1;
-            MtxFx43 b2;
+        item->mVelocity.y -= 0xcd;
+        VEC_Add(&item->mPos, &item->mVelocity, &item->mPos);
+        spin = FX_Sqrt(MUL_FIXED12_ROUNDED_S64(item->mVelocity.x, item->mVelocity.x) +
+                       MUL_FIXED12_ROUNDED_S64(item->mVelocity.z, item->mVelocity.z));
+        spin = MUL_FIXED12_ROUNDED_S64(spin, 0x1aaa);
+        if (spin > 0x10) {
+            Vec3 upward;
+            Vec3 spinAxis;
+            MtxFx43 spinMtx;
 
-            SetVec3_inline(&b0, 0, 0x1000, 0);
-            VEC_CrossProduct(&b0, &a0->mVelocity, &b1);
-            TryNormalizeVec3(&b1);
-            MTX_RotAxis43(&b2, &b1, SIN_OF_ANGLE(v2), COS_OF_ANGLE(v2));
-            ConcatMtx43(&a0->mModelMtx, &b2, &a0->mModelMtx);
+            SetVec3_inline(&upward, 0, 0x1000, 0);
+            VEC_CrossProduct(&upward, &item->mVelocity, &spinAxis);
+            TryNormalizeVec3(&spinAxis);
+            MTX_RotAxis43(&spinMtx, &spinAxis, SIN_OF_ANGLE(spin), COS_OF_ANGLE(spin));
+            ConcatMtx43(&item->mModelMtx, &spinMtx, &item->mModelMtx);
         }
     }
-    SetVec3_inline(&a0->mWorkVecs[1], 0, 0, 0);
-    v1 = 0;
-    for (i = 0; i < 0x10; i++) {
-        s32 v3 = i * 0x1000;
-        s32 x = MUL_FIXED12_ROUNDED_S64(SIN_OF_ANGLE(v3), 0x1405);
-        s32 z = MUL_FIXED12_ROUNDED_S64(COS_OF_ANGLE(v3), 0x1405) - 0x1ea61;
-        s32 b3 = a0->mPos.y - 0x6000;
+    SetVec3_inline(&item->mWorkVecs[1], 0, 0, 0);
+    hitRim = FALSE;
+    for (i = 0; i < TEST_HOOP_RIM_POINT_COUNT; i++) {
+        s32 angle = i * 0x1000;
+        s32 x = MUL_FIXED12_ROUNDED_S64(SIN_OF_ANGLE(angle), TEST_HOOP_RIM_RADIUS);
+        s32 z = MUL_FIXED12_ROUNDED_S64(COS_OF_ANGLE(angle), TEST_HOOP_RIM_RADIUS) - 0x1ea61;
+        s32 deltaY = item->mPos.y - TEST_HOOP_POS_Y;
 
-        if (b3 < 0xd9c) {
-            s32 b4 = a0->mPos.x - x;
+        if (deltaY < 0xd9c) {
+            s32 deltaX = item->mPos.x - x;
 
-            if (b4 < 0xd9c) {
-                s32 b5 = a0->mPos.z - z;
+            if (deltaX < 0xd9c) {
+                s32 deltaZ = item->mPos.z - z;
 
-                if (b5 < 0xd9c) {
-                    s32 v4 = MUL_FIXED12_ROUNDED_S64(b4, b4) + MUL_FIXED12_ROUNDED_S64(b3, b3) +
-                             MUL_FIXED12_ROUNDED_S64(b5, b5);
+                if (deltaZ < 0xd9c) {
+                    s32 distanceSq = MUL_FIXED12_ROUNDED_S64(deltaX, deltaX) + MUL_FIXED12_ROUNDED_S64(deltaY, deltaY) +
+                                     MUL_FIXED12_ROUNDED_S64(deltaZ, deltaZ);
 
-                    if (v4 != 0 && v4 < 0xb93) {
-                        s32 v5 = FX_Sqrt(v4);
-                        s32 v6 = DivideUnlessZero(0xd9c - v5, v5);
+                    if (distanceSq != 0 && distanceSq < 0xb93) {
+                        s32 distance = FX_Sqrt(distanceSq);
+                        s32 push = DivideUnlessZero(0xd9c - distance, distance);
 
-                        a0->mWorkVecs[1].x += MUL_FIXED12_ROUNDED_S64(b4, v6);
-                        a0->mWorkVecs[1].y += MUL_FIXED12_ROUNDED_S64(b3, v6);
-                        a0->mWorkVecs[1].z += MUL_FIXED12_ROUNDED_S64(b5, v6);
-                        v1 = 1;
+                        item->mWorkVecs[1].x += MUL_FIXED12_ROUNDED_S64(deltaX, push);
+                        item->mWorkVecs[1].y += MUL_FIXED12_ROUNDED_S64(deltaY, push);
+                        item->mWorkVecs[1].z += MUL_FIXED12_ROUNDED_S64(deltaZ, push);
+                        hitRim = TRUE;
                     }
                 }
             }
         }
     }
-    if (v1 != 0) {
-        VEC_Add(&a0->mPos, &a0->mWorkVecs[1], &a0->mPos);
-        a0->mVelocity.x = a0->mWorkVecs[1].x;
-        a0->mVelocity.y = a0->mWorkVecs[1].y;
-        a0->mVelocity.z = a0->mWorkVecs[1].z;
+    if (hitRim != 0) {
+        VEC_Add(&item->mPos, &item->mWorkVecs[1], &item->mPos);
+        item->mVelocity.x = item->mWorkVecs[1].x;
+        item->mVelocity.y = item->mWorkVecs[1].y;
+        item->mVelocity.z = item->mWorkVecs[1].z;
     }
-    if (a0->mPos.y < 0x99c) {
-        a0->mPos.y = 0x99c;
-        if (a0->mVelocity.y < 0) {
-            a0->mVelocity.y = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.y, -0xb36);
-            a0->mVelocity.x = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, 0xe6a);
-            a0->mVelocity.z = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, 0xe6a);
-            if (a0->mVelocity.y > 0x400) {
-                Vec3 b6;
-                Vec3 b7;
-                Vec3 b8;
+    if (item->mPos.y < TEST_BALL_FLOOR_Y) {
+        item->mPos.y = TEST_BALL_FLOOR_Y;
+        if (item->mVelocity.y < 0) {
+            item->mVelocity.y = MUL_FIXED12_ROUNDED_S64(item->mVelocity.y, -0xb36);
+            item->mVelocity.x = MUL_FIXED12_ROUNDED_S64(item->mVelocity.x, 0xe6a);
+            item->mVelocity.z = MUL_FIXED12_ROUNDED_S64(item->mVelocity.z, 0xe6a);
+            if (item->mVelocity.y > 0x400) {
+                Vec3 xAxis;
+                Vec3 yAxis;
+                Vec3 zAxis;
 
-                SetVec3_inline(&b6, a0->mModelMtx.mRows[0].x, a0->mModelMtx.mRows[0].y, a0->mModelMtx.mRows[0].z);
-                SetVec3_inline(&b7, a0->mModelMtx.mRows[1].x, a0->mModelMtx.mRows[1].y, a0->mModelMtx.mRows[1].z);
-                SetVec3_inline(&b8, a0->mModelMtx.mRows[2].x, a0->mModelMtx.mRows[2].y, a0->mModelMtx.mRows[2].z);
-                VEC_CrossProduct(&b6, &b7, &b8);
-                VEC_CrossProduct(&b7, &b8, &b6);
-                TryNormalizeVec3(&b6);
-                TryNormalizeVec3(&b7);
-                TryNormalizeVec3(&b8);
-                a0->mModelMtx.mRows[0].x = b6.x;
-                a0->mModelMtx.mRows[0].y = b6.y;
-                a0->mModelMtx.mRows[0].z = b6.z;
-                a0->mModelMtx.mRows[1].x = b7.x;
-                a0->mModelMtx.mRows[1].y = b7.y;
-                a0->mModelMtx.mRows[1].z = b7.z;
-                a0->mModelMtx.mRows[2].x = b8.x;
-                a0->mModelMtx.mRows[2].y = b8.y;
-                a0->mModelMtx.mRows[2].z = b8.z;
-            } else if (a0->mState != 7) {
-                a0->mState = 7;
+                SetVec3_inline(&xAxis, item->mModelMtx.mRows[0].x, item->mModelMtx.mRows[0].y,
+                               item->mModelMtx.mRows[0].z);
+                SetVec3_inline(&yAxis, item->mModelMtx.mRows[1].x, item->mModelMtx.mRows[1].y,
+                               item->mModelMtx.mRows[1].z);
+                SetVec3_inline(&zAxis, item->mModelMtx.mRows[2].x, item->mModelMtx.mRows[2].y,
+                               item->mModelMtx.mRows[2].z);
+                VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
+                VEC_CrossProduct(&yAxis, &zAxis, &xAxis);
+                TryNormalizeVec3(&xAxis);
+                TryNormalizeVec3(&yAxis);
+                TryNormalizeVec3(&zAxis);
+                item->mModelMtx.mRows[0].x = xAxis.x;
+                item->mModelMtx.mRows[0].y = xAxis.y;
+                item->mModelMtx.mRows[0].z = xAxis.z;
+                item->mModelMtx.mRows[1].x = yAxis.x;
+                item->mModelMtx.mRows[1].y = yAxis.y;
+                item->mModelMtx.mRows[1].z = yAxis.z;
+                item->mModelMtx.mRows[2].x = zAxis.x;
+                item->mModelMtx.mRows[2].y = zAxis.y;
+                item->mModelMtx.mRows[2].z = zAxis.z;
+            } else if (item->mState != 7) {
+                item->mState = 7;
             }
         }
     }
-    if (a0->mPos.z < -0x1f664) {
-        a0->mPos.z = -0x1f664;
-        if (a0->mVelocity.z < 0) {
-            a0->mVelocity.z = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, -0x334);
-            a0->mVelocity.x = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, 0xe6a);
-            a0->mVelocity.y = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.y, 0xe6a);
+    if (item->mPos.z < -TEST_ROOM_WALL) {
+        item->mPos.z = -TEST_ROOM_WALL;
+        if (item->mVelocity.z < 0) {
+            item->mVelocity.z = MUL_FIXED12_ROUNDED_S64(item->mVelocity.z, -0x334);
+            item->mVelocity.x = MUL_FIXED12_ROUNDED_S64(item->mVelocity.x, 0xe6a);
+            item->mVelocity.y = MUL_FIXED12_ROUNDED_S64(item->mVelocity.y, 0xe6a);
         }
     }
-    if (a0->mPos.z > 0x1f664) {
-        a0->mPos.z = 0x1f664;
-        if (a0->mVelocity.z > 0) {
-            a0->mVelocity.z = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, -0x334);
-            a0->mVelocity.x = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, 0xe6a);
-            a0->mVelocity.y = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.y, 0xe6a);
+    if (item->mPos.z > TEST_ROOM_WALL) {
+        item->mPos.z = TEST_ROOM_WALL;
+        if (item->mVelocity.z > 0) {
+            item->mVelocity.z = MUL_FIXED12_ROUNDED_S64(item->mVelocity.z, -0x334);
+            item->mVelocity.x = MUL_FIXED12_ROUNDED_S64(item->mVelocity.x, 0xe6a);
+            item->mVelocity.y = MUL_FIXED12_ROUNDED_S64(item->mVelocity.y, 0xe6a);
         }
     }
-    if (a0->mPos.x < -0x1f664) {
-        a0->mPos.x = -0x1f664;
-        if (a0->mVelocity.x < 0) {
-            a0->mVelocity.x = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, -0x334);
-            a0->mVelocity.y = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.y, 0xe6a);
-            a0->mVelocity.z = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, 0xe6a);
+    if (item->mPos.x < -TEST_ROOM_WALL) {
+        item->mPos.x = -TEST_ROOM_WALL;
+        if (item->mVelocity.x < 0) {
+            item->mVelocity.x = MUL_FIXED12_ROUNDED_S64(item->mVelocity.x, -0x334);
+            item->mVelocity.y = MUL_FIXED12_ROUNDED_S64(item->mVelocity.y, 0xe6a);
+            item->mVelocity.z = MUL_FIXED12_ROUNDED_S64(item->mVelocity.z, 0xe6a);
         }
     }
-    if (a0->mPos.x > 0x1f664) {
-        a0->mPos.x = 0x1f664;
-        if (a0->mVelocity.x > 0) {
-            a0->mVelocity.x = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.x, -0x334);
-            a0->mVelocity.y = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.y, 0xe6a);
-            a0->mVelocity.z = MUL_FIXED12_ROUNDED_S64(a0->mVelocity.z, 0xe6a);
-        }
-    }
-}
-
-void func_ov019_0215dd20(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
-
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0xe07;
-        v1->mScale.y = 0x29;
-        v1->mScale.z = 0xe07;
-    }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
-    }
-    a0->mPos.x = 0;
-    a0->mPos.y = 0x6e07;
-    a0->mPos.z = -0x20000;
-    a0->mModelMtx.mRows[0].x = 0x1000;
-    a0->mModelMtx.mRows[0].y = 0;
-    a0->mModelMtx.mRows[0].z = 0;
-    a0->mModelMtx.mRows[1].x = 0;
-    a0->mModelMtx.mRows[1].y = 0;
-    a0->mModelMtx.mRows[1].z = 0x1000;
-    a0->mModelMtx.mRows[2].x = 0;
-    a0->mModelMtx.mRows[2].y = -0x1000;
-    a0->mModelMtx.mRows[2].z = 0;
-}
-
-void func_ov019_0215dd1c(void) {}
-
-void func_ov019_0215dd18(void) {}
-
-void func_ov019_0215dd14(void) {}
-
-void func_ov019_0215dd10(void) {}
-
-void func_ov019_0215dd0c(void) {}
-
-void func_ov019_0215dd08(void) {}
-
-void func_ov019_0215dce0(struct TestItem *a0) {
-    data_ov019_0215f380[a0->mState](a0);
-}
-
-void func_ov019_0215dcdc(void) {}
-
-void func_ov019_0215dcd8(void) {}
-
-void func_ov019_0215dcd4(void) {}
-
-void func_ov019_0215dcd0(void) {}
-
-void func_ov019_0215dccc(void) {}
-
-void func_ov019_0215dcc8(void) {}
-
-void func_ov019_0215dca0(struct TestItem *a0) {
-    data_ov019_0215f350[a0->mState](a0);
-}
-
-void func_ov019_0215dbfc(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
-
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0x503;
-        v1->mScale.y = 0x400;
-        v1->mScale.z = 0x503;
-    }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
-    }
-    a0->mPos.x = 0;
-    a0->mPos.y = 0x6000;
-    a0->mPos.z = 0xfffe159f;
-    a0->mModelMtx.mRows[0].x = 0x1000;
-    a0->mModelMtx.mRows[0].y = 0;
-    a0->mModelMtx.mRows[0].z = 0;
-    a0->mModelMtx.mRows[1].x = 0;
-    a0->mModelMtx.mRows[1].y = -0x1000;
-    a0->mModelMtx.mRows[1].z = 0;
-    a0->mModelMtx.mRows[2].x = 0;
-    a0->mModelMtx.mRows[2].y = 0;
-    a0->mModelMtx.mRows[2].z = -0x1000;
-}
-
-void func_ov019_0215dbf8(void) {}
-
-void func_ov019_0215dbf4(void) {}
-
-void func_ov019_0215dbf0(void) {}
-
-void func_ov019_0215dbec(void) {}
-
-void func_ov019_0215dbe8(void) {}
-
-void func_ov019_0215dbe4(void) {}
-
-void func_ov019_0215dbbc(struct TestItem *a0) {
-    data_ov019_0215f308[a0->mState](a0);
-}
-
-void func_ov019_0215dbb8(void) {}
-
-void func_ov019_0215dbb4(void) {}
-
-void func_ov019_0215dbb0(void) {}
-
-void func_ov019_0215dbac(void) {}
-
-void func_ov019_0215dba8(void) {}
-
-void func_ov019_0215dba4(void) {}
-
-void func_ov019_0215db7c(struct TestItem *a0) {
-    data_ov019_0215f290[a0->mState](a0);
-}
-
-void func_ov019_0215da74(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
-
-    v1 = func_ov019_0215ad78(a0);
-    if (v1 != 0) {
-        v1->mScale.x = 0x29;
-        v1->mScale.y = 0x29;
-        v1->mScale.z = 0x29;
-    }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2 != 0) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
-    }
-    a0->mPos.x = MulFixedRoundedWide_inline(SIN_OF_ANGLE((a0->mIndex - 3) << 12), 0x1405);
-    a0->mPos.y = 0x6000;
-    a0->mPos.z = MulFixedRoundedWide_inline(COS_OF_ANGLE((a0->mIndex - 3) << 12), 0x1405) + 0xfffe159f;
-    MTX_Identity43_(&a0->mModelMtx);
-}
-
-void func_ov019_0215da70(void) {}
-
-void func_ov019_0215da6c(void) {}
-
-void func_ov019_0215da68(void) {}
-
-void func_ov019_0215da64(void) {}
-
-void func_ov019_0215da60(void) {}
-
-void func_ov019_0215da5c(void) {}
-
-void func_ov019_0215da34(struct TestItem *a0) {
-    data_ov019_0215f320[a0->mState](a0);
-}
-
-void func_ov019_0215da30(void) {}
-
-void func_ov019_0215da2c(void) {}
-
-void func_ov019_0215da28(void) {}
-
-void func_ov019_0215da24(void) {}
-
-void func_ov019_0215da20(void) {}
-
-void func_ov019_0215da1c(void) {}
-
-void func_ov019_0215d9f4(struct TestItem *a0) {
-    data_ov019_0215f338[a0->mState](a0);
-}
-
-static inline struct TestItem *func_ov019_0215b510_inline(s32 a0) {
-    if (a0 < 0 || a0 >= 0x32) {
-        return 0;
-    }
-    return func_ov019_0215f240()->mUnk_04[a0];
-}
-
-static inline s32 func_ov019_0215b510_inline2(struct TestItem *a0) {
-    return a0 ? a0->mKind : -1;
-}
-
-void func_ov019_0215d830(struct TestItem *a0, s32 *a1) {
-    s16 v1;
-    s16 v2;
-    struct ModelObject *v3;
-    struct ModelObject *v4;
-    s16 v5;
-    struct TestItem *v6;
-
-    a0->mRopeWork = func_020038a8(a1, 0x150);
-    if (a0->mRopeWork) {
-        for (v1 = 0; v1 < 2; v1++) {
-            SetVec3_inline(&a0->mRopeWork->mUnk_00[v1], 0, 0, -0x8000);
-            SetVec3_inline(&a0->mRopeWork->mUnk_18[v1], 0, 0, 0);
-        }
-        for (v2 = 0; v2 < 8; v2++) {
-            SetVec3_inline(&a0->mRopeWork->mUnk_30[v2], 0, 0, -(s32) ((u32) v2 << 0xc));
-            a0->mRopeWork->mUnk_90[v2] = a0->mRopeWork->mUnk_30[v2];
-            SetVec3_inline(&a0->mRopeWork->mUnk_f0[v2], 0, 0, 0);
-        }
-    }
-    v3 = func_ov019_0215ad78(a0);
-    if (v3) {
-        v3->mScale.x = 0x100;
-        v3->mScale.y = 0x100;
-        v3->mScale.z = 0xcd0;
-    }
-    v4 = func_ov019_0215ad78(a0);
-    if (v4) {
-        v4->mModelFlags &= ~1;
-        v4->mNode.mListFlags &= ~1;
-    }
-    for (v5 = a0->mIndex + 1; v5 < 7; v5++) {
-        v6 = func_ov019_0215b510_inline(v5);
-        if (v6 && func_ov019_0215b510_inline2(v6) != 6) {
-            v6->mRequestedKind = 6;
-            v6->mState = 1;
+    if (item->mPos.x > TEST_ROOM_WALL) {
+        item->mPos.x = TEST_ROOM_WALL;
+        if (item->mVelocity.x > 0) {
+            item->mVelocity.x = MUL_FIXED12_ROUNDED_S64(item->mVelocity.x, -0x334);
+            item->mVelocity.y = MUL_FIXED12_ROUNDED_S64(item->mVelocity.y, 0xe6a);
+            item->mVelocity.z = MUL_FIXED12_ROUNDED_S64(item->mVelocity.z, 0xe6a);
         }
     }
 }
 
-void func_ov019_0215d82c(void) {}
+void SetupHoopBoard(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-void func_ov019_0215d828(void) {}
-
-void func_ov019_0215d824(void) {}
-
-void func_ov019_0215d820(void) {}
-
-void func_ov019_0215d81c(void) {}
-
-void func_ov019_0215d818(void) {}
-
-void func_ov019_0215d7f0(struct TestItem *a0) {
-    data_ov019_0215f2a8[a0->mState](a0);
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0xe07;
+        model->mScale.y = 0x29;
+        model->mScale.z = 0xe07;
+    }
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
+    }
+    item->mPos.x = 0;
+    item->mPos.y = 0x6e07;
+    item->mPos.z = -0x20000;
+    item->mModelMtx.mRows[0].x = 0x1000;
+    item->mModelMtx.mRows[0].y = 0;
+    item->mModelMtx.mRows[0].z = 0;
+    item->mModelMtx.mRows[1].x = 0;
+    item->mModelMtx.mRows[1].y = 0;
+    item->mModelMtx.mRows[1].z = 0x1000;
+    item->mModelMtx.mRows[2].x = 0;
+    item->mModelMtx.mRows[2].y = -0x1000;
+    item->mModelMtx.mRows[2].z = 0;
 }
 
-void func_ov019_0215d7ec(void) {}
+void NopEnterHoopBoardState0(void) {}
 
-void func_ov019_0215d7e8(void) {}
+void NopEnterHoopBoardState1(void) {}
 
-void func_ov019_0215d7e4(void) {}
+void NopEnterHoopBoardState2(void) {}
 
-static inline struct TestItem *func_ov019_0215cf7c_inline3(s16 a0) {
-    if (a0 < 0 || a0 >= 0x32) {
+void NopEnterHoopBoardState3(void) {}
+
+void NopEnterHoopBoardState4(void) {}
+
+void NopEnterHoopBoardState5(void) {}
+
+void EnterHoopBoardState(struct TestItem *item) {
+    gHoopBoardEnterFuncs[item->mState](item);
+}
+
+void NopUpdateHoopBoardState0(void) {}
+
+void NopUpdateHoopBoardState1(void) {}
+
+void NopUpdateHoopBoardState2(void) {}
+
+void NopUpdateHoopBoardState3(void) {}
+
+void NopUpdateHoopBoardState4(void) {}
+
+void NopUpdateHoopBoardState5(void) {}
+
+void UpdateHoopBoard(struct TestItem *item) {
+    gHoopBoardUpdateFuncs[item->mState](item);
+}
+
+void SetupHoop(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
+
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x503;
+        model->mScale.y = 0x400;
+        model->mScale.z = 0x503;
+    }
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
+    }
+    item->mPos.x = 0;
+    item->mPos.y = TEST_HOOP_POS_Y;
+    item->mPos.z = TEST_HOOP_POS_Z;
+    item->mModelMtx.mRows[0].x = 0x1000;
+    item->mModelMtx.mRows[0].y = 0;
+    item->mModelMtx.mRows[0].z = 0;
+    item->mModelMtx.mRows[1].x = 0;
+    item->mModelMtx.mRows[1].y = -0x1000;
+    item->mModelMtx.mRows[1].z = 0;
+    item->mModelMtx.mRows[2].x = 0;
+    item->mModelMtx.mRows[2].y = 0;
+    item->mModelMtx.mRows[2].z = -0x1000;
+}
+
+void NopEnterHoopState0(void) {}
+
+void NopEnterHoopState1(void) {}
+
+void NopEnterHoopState2(void) {}
+
+void NopEnterHoopState3(void) {}
+
+void NopEnterHoopState4(void) {}
+
+void NopEnterHoopState5(void) {}
+
+void EnterHoopState(struct TestItem *item) {
+    gHoopEnterFuncs[item->mState](item);
+}
+
+void NopUpdateHoopState0(void) {}
+
+void NopUpdateHoopState1(void) {}
+
+void NopUpdateHoopState2(void) {}
+
+void NopUpdateHoopState3(void) {}
+
+void NopUpdateHoopState4(void) {}
+
+void NopUpdateHoopState5(void) {}
+
+void UpdateHoop(struct TestItem *item) {
+    gHoopUpdateFuncs[item->mState](item);
+}
+
+void SetupRimMarker(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
+
+    model = GetTestItemModel(item);
+    if (model != NULL) {
+        model->mScale.x = 0x29;
+        model->mScale.y = 0x29;
+        model->mScale.z = 0x29;
+    }
+    shownModel = GetTestItemModel(item);
+    if (shownModel != NULL) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
+    }
+    item->mPos.x = MulFixedRoundedWide_inline(SIN_OF_ANGLE((item->mIndex - 3) << 12), TEST_HOOP_RIM_RADIUS);
+    item->mPos.y = TEST_HOOP_POS_Y;
+    item->mPos.z =
+        MulFixedRoundedWide_inline(COS_OF_ANGLE((item->mIndex - 3) << 12), TEST_HOOP_RIM_RADIUS) + TEST_HOOP_POS_Z;
+    MTX_Identity43_(&item->mModelMtx);
+}
+
+void NopEnterRimMarkerState0(void) {}
+
+void NopEnterRimMarkerState1(void) {}
+
+void NopEnterRimMarkerState2(void) {}
+
+void NopEnterRimMarkerState3(void) {}
+
+void NopEnterRimMarkerState4(void) {}
+
+void NopEnterRimMarkerState5(void) {}
+
+void EnterRimMarkerState(struct TestItem *item) {
+    gRimMarkerEnterFuncs[item->mState](item);
+}
+
+void NopUpdateRimMarkerState0(void) {}
+
+void NopUpdateRimMarkerState1(void) {}
+
+void NopUpdateRimMarkerState2(void) {}
+
+void NopUpdateRimMarkerState3(void) {}
+
+void NopUpdateRimMarkerState4(void) {}
+
+void NopUpdateRimMarkerState5(void) {}
+
+void UpdateRimMarker(struct TestItem *item) {
+    gRimMarkerUpdateFuncs[item->mState](item);
+}
+
+static inline struct TestItem *GetAssemblyItem_inline(s32 index) {
+    if (index < 0 || index >= TEST_ITEM_COUNT) {
         return NULL;
     }
-    return func_ov019_0215f240()->mUnk_04[a0];
+    return GetTestRoomObjects()->mItems[index];
 }
 
-static inline void func_ov019_0215cf7c_inline4(struct TestItem *a0, const Vec3 *a1) {
-    if (a0) {
-        a0->mPos = *a1;
+static inline s32 GetAssemblyItemKind_inline(struct TestItem *item) {
+    return item ? item->mKind : -1;
+}
+
+void SetupRope(struct TestItem *item, s32 *heap) {
+    s16 endIndex;
+    s16 pointIndex;
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
+    s16 linkIndex;
+    struct TestItem *link;
+
+    item->mRopeWork = func_020038a8(heap, 0x150);
+    if (item->mRopeWork) {
+        for (endIndex = 0; endIndex < 2; endIndex++) {
+            SetVec3_inline(&item->mRopeWork->mEndPos[endIndex], 0, 0, -0x8000);
+            SetVec3_inline(&item->mRopeWork->mUnk_18[endIndex], 0, 0, 0);
+        }
+        for (pointIndex = 0; pointIndex < 8; pointIndex++) {
+            SetVec3_inline(&item->mRopeWork->mPointPos[pointIndex], 0, 0, -(s32) ((u32) pointIndex << 0xc));
+            item->mRopeWork->mPrevPointPos[pointIndex] = item->mRopeWork->mPointPos[pointIndex];
+            SetVec3_inline(&item->mRopeWork->mPointVelocity[pointIndex], 0, 0, 0);
+        }
+    }
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x100;
+        model->mScale.y = 0x100;
+        model->mScale.z = 0xcd0;
+    }
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
+    }
+    for (linkIndex = item->mIndex + 1; linkIndex < 7; linkIndex++) {
+        link = GetAssemblyItem_inline(linkIndex);
+        if (link && GetAssemblyItemKind_inline(link) != TEST_ITEM_ROPE_LINK) {
+            link->mRequestedKind = TEST_ITEM_ROPE_LINK;
+            link->mState = 1;
+        }
     }
 }
 
-static inline void func_ov019_0215cf7c_inline5(struct TestItem *a0, const MtxFx43 *a1) {
-    if (a0) {
-        a0->mModelMtx = *a1;
+void NopEnterRopeState0(void) {}
+
+void NopEnterRopeState1(void) {}
+
+void NopEnterRopeState2(void) {}
+
+void NopEnterRopeState3(void) {}
+
+void NopEnterRopeState4(void) {}
+
+void NopEnterRopeState5(void) {}
+
+void EnterRopeState(struct TestItem *item) {
+    gRopeEnterFuncs[item->mState](item);
+}
+
+void NopUpdateRopeState0(void) {}
+
+void NopUpdateRopeState1(void) {}
+
+void NopUpdateRopeState2(void) {}
+
+static inline struct TestItem *GetRopeLinkItem_inline(s16 index) {
+    if (index < 0 || index >= TEST_ITEM_COUNT) {
+        return NULL;
+    }
+    return GetTestRoomObjects()->mItems[index];
+}
+
+static inline void SetRopeLinkPos_inline(struct TestItem *item, const Vec3 *pos) {
+    if (item) {
+        item->mPos = *pos;
     }
 }
 
-static inline struct Unk0215cf7cB *func_ov019_0215cf7c_inline7(struct TestItem *a0) {
-    return a0->mRopeWork;
+static inline void SetRopeLinkMtx_inline(struct TestItem *item, const MtxFx43 *mtx) {
+    if (item) {
+        item->mModelMtx = *mtx;
+    }
 }
 
-void func_ov019_0215cf7c(struct TestItem *a0) {
-    s16 v0;
+static inline struct RopeWork *GetRopeWork_inline(struct TestItem *item) {
+    return item->mRopeWork;
+}
+
+// moves the rope points, shortens overlong segments from both ends and places the link items
+void UpdateRopeState3(struct TestItem *item) {
+    s16 firstFree;
     s16 i;
     s16 j;
-    struct TestRoomControl *v1;
-    Vec3 c0;
-    Vec3 c1;
-    s32 v3;
-    Vec3 c2;
-    Vec3 c3;
-    s32 v4;
-    Vec3 b1;
-    Vec3 b5;
-    Vec3 b4;
-    Vec3 b3;
-    Vec3 b2;
-    MtxFx43 b6;
-    Vec3 b0[8];
+    struct TestRoomControl *control;
+    Vec3 prevPoint;
+    Vec3 fromPrev;
+    s32 prevLength;
+    Vec3 nextPoint;
+    Vec3 fromNext;
+    s32 nextLength;
+    Vec3 correction;
+    Vec3 sideAxis;
+    Vec3 upAxis;
+    Vec3 segment;
+    Vec3 middle;
+    MtxFx43 linkMtx;
+    Vec3 newPos[8];
 
-    v0 = 0;
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
+    firstFree = 0;
+    control = GetTestRoomControl(item->mControlIndex);
     for (i = 0; i < 8; i++) {
-        func_ov019_0215cf7c_inline7(a0)->mUnk_90[i] = func_ov019_0215cf7c_inline7(a0)->mUnk_30[i];
+        GetRopeWork_inline(item)->mPrevPointPos[i] = GetRopeWork_inline(item)->mPointPos[i];
     }
-    if (v1) {
-        func_ov019_0215ab28(v1, &func_ov019_0215cf7c_inline7(a0)->mUnk_00[0]);
-        func_ov019_0215cf7c_inline7(a0)->mUnk_30[0] = func_ov019_0215cf7c_inline7(a0)->mUnk_00[0];
-        SetVec3_inline(&func_ov019_0215cf7c_inline7(a0)->mUnk_18[0], 0, 0, 0);
-        v0 = 1;
+    if (control) {
+        GetTouchPoint(control, &GetRopeWork_inline(item)->mEndPos[0]);
+        GetRopeWork_inline(item)->mPointPos[0] = GetRopeWork_inline(item)->mEndPos[0];
+        SetVec3_inline(&GetRopeWork_inline(item)->mUnk_18[0], 0, 0, 0);
+        firstFree = 1;
     }
-    func_ov019_0215cf7c_inline7(a0)->mUnk_00[1] = func_ov019_0215cf7c_inline7(a0)->mUnk_00[0];
-    func_ov019_0215cf7c_inline2(&func_ov019_0215cf7c_inline7(a0)->mUnk_00[1], 0x802);
-    func_ov019_0215cf7c_inline7(a0)->mUnk_00[1].z = -0xa000;
-    func_ov019_0215cf7c_inline7(a0)->mUnk_30[7] = func_ov019_0215cf7c_inline7(a0)->mUnk_00[1];
-    SetVec3_inline(&func_ov019_0215cf7c_inline7(a0)->mUnk_18[1], 0, 0, 0);
-    for (j = v0; j < 7; j++) {
-        func_ov019_0215cf7c_inline2(&func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j], 0xff8);
-        func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].y -= 0x40;
-        VEC_Add(&func_ov019_0215cf7c_inline7(a0)->mUnk_30[j], &func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j],
-                &func_ov019_0215cf7c_inline7(a0)->mUnk_30[j]);
-        if (func_ov019_0215cf7c_inline7(a0)->mUnk_30[j].y < 0) {
-            func_ov019_0215cf7c_inline7(a0)->mUnk_30[j].y = 0;
-            if (func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].y < 0) {
-                func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].y = 0;
+    GetRopeWork_inline(item)->mEndPos[1] = GetRopeWork_inline(item)->mEndPos[0];
+    ScaleRopeVec_inline(&GetRopeWork_inline(item)->mEndPos[1], 0x802);
+    GetRopeWork_inline(item)->mEndPos[1].z = -0xa000;
+    GetRopeWork_inline(item)->mPointPos[7] = GetRopeWork_inline(item)->mEndPos[1];
+    SetVec3_inline(&GetRopeWork_inline(item)->mUnk_18[1], 0, 0, 0);
+    for (j = firstFree; j < 7; j++) {
+        ScaleRopeVec_inline(&GetRopeWork_inline(item)->mPointVelocity[j], 0xff8);
+        GetRopeWork_inline(item)->mPointVelocity[j].y -= 0x40;
+        VEC_Add(&GetRopeWork_inline(item)->mPointPos[j], &GetRopeWork_inline(item)->mPointVelocity[j],
+                &GetRopeWork_inline(item)->mPointPos[j]);
+        if (GetRopeWork_inline(item)->mPointPos[j].y < 0) {
+            GetRopeWork_inline(item)->mPointPos[j].y = 0;
+            if (GetRopeWork_inline(item)->mPointVelocity[j].y < 0) {
+                GetRopeWork_inline(item)->mPointVelocity[j].y = 0;
             }
-            func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].x =
-                MulFixedRounded_inline(func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].x, 0xf00);
-            func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].z =
-                MulFixedRounded_inline(func_ov019_0215cf7c_inline7(a0)->mUnk_f0[j].z, 0xf00);
+            GetRopeWork_inline(item)->mPointVelocity[j].x =
+                MulFixedRounded_inline(GetRopeWork_inline(item)->mPointVelocity[j].x, 0xf00);
+            GetRopeWork_inline(item)->mPointVelocity[j].z =
+                MulFixedRounded_inline(GetRopeWork_inline(item)->mPointVelocity[j].z, 0xf00);
         }
     }
     for (i = 0; i < 8; i++) {
-        b0[i] = func_ov019_0215cf7c_inline7(a0)->mUnk_30[i];
+        newPos[i] = GetRopeWork_inline(item)->mPointPos[i];
     }
-    for (i = v0; i < 7; i++) {
+    for (i = firstFree; i < 7; i++) {
         if (i > 0) {
-            c0 = b0[i - 1];
-            VEC_Subtract(&b0[i], &c0, &c1);
-            v3 = VEC_Mag(&c1);
-            if (v3 > 0x267a) {
-                s32 v5;
+            prevPoint = newPos[i - 1];
+            VEC_Subtract(&newPos[i], &prevPoint, &fromPrev);
+            prevLength = VEC_Mag(&fromPrev);
+            if (prevLength > TEST_ROPE_SEGMENT_LENGTH) {
+                s32 shrink;
 
-                v5 = DivideUnlessZero(0x267a, v3);
-                c1.x = MulFixedRounded_inline(c1.x, v5);
-                c1.y = MulFixedRounded_inline(c1.y, v5);
-                c1.z = MulFixedRounded_inline(c1.z, v5);
-                VEC_Add(&c0, &c1, &b0[i]);
+                shrink = DivideUnlessZero(TEST_ROPE_SEGMENT_LENGTH, prevLength);
+                fromPrev.x = MulFixedRounded_inline(fromPrev.x, shrink);
+                fromPrev.y = MulFixedRounded_inline(fromPrev.y, shrink);
+                fromPrev.z = MulFixedRounded_inline(fromPrev.z, shrink);
+                VEC_Add(&prevPoint, &fromPrev, &newPos[i]);
             }
         }
     }
-    for (i = 6; i >= v0; i--) {
+    for (i = 6; i >= firstFree; i--) {
         if (i < 7) {
-            c2 = b0[i + 1];
-            VEC_Subtract(&b0[i], &c2, &c3);
-            v4 = VEC_Mag(&c3);
-            if (v4 > 0x267a) {
-                s32 v5;
+            nextPoint = newPos[i + 1];
+            VEC_Subtract(&newPos[i], &nextPoint, &fromNext);
+            nextLength = VEC_Mag(&fromNext);
+            if (nextLength > TEST_ROPE_SEGMENT_LENGTH) {
+                s32 nextShrink;
 
-                v5 = DivideUnlessZero(0x267a, v4);
-                c3.x = MulFixedRounded_inline(c3.x, v5);
-                c3.y = MulFixedRounded_inline(c3.y, v5);
-                c3.z = MulFixedRounded_inline(c3.z, v5);
-                VEC_Add(&c2, &c3, &b0[i]);
+                nextShrink = DivideUnlessZero(TEST_ROPE_SEGMENT_LENGTH, nextLength);
+                fromNext.x = MulFixedRounded_inline(fromNext.x, nextShrink);
+                fromNext.y = MulFixedRounded_inline(fromNext.y, nextShrink);
+                fromNext.z = MulFixedRounded_inline(fromNext.z, nextShrink);
+                VEC_Add(&nextPoint, &fromNext, &newPos[i]);
             }
         }
     }
-    for (i = v0; i < 7; i++) {
-        VEC_Subtract(&b0[i], &func_ov019_0215cf7c_inline7(a0)->mUnk_30[i], &b1);
-        func_ov019_0215cf7c_inline2(&b1, 0x668);
-        VEC_Add(&func_ov019_0215cf7c_inline7(a0)->mUnk_f0[i], &b1, &func_ov019_0215cf7c_inline7(a0)->mUnk_f0[i]);
-        func_ov019_0215cf7c_inline7(a0)->mUnk_30[i] = b0[i];
+    for (i = firstFree; i < 7; i++) {
+        VEC_Subtract(&newPos[i], &GetRopeWork_inline(item)->mPointPos[i], &correction);
+        ScaleRopeVec_inline(&correction, 0x668);
+        VEC_Add(&GetRopeWork_inline(item)->mPointVelocity[i], &correction,
+                &GetRopeWork_inline(item)->mPointVelocity[i]);
+        GetRopeWork_inline(item)->mPointPos[i] = newPos[i];
     }
     for (i = 0; i < 7; i++) {
-        struct TestItem *v2;
+        struct TestItem *link;
 
-        v2 = func_ov019_0215cf7c_inline3(a0->mIndex + i);
-        if (v2) {
-            VEC_Add(&func_ov019_0215cf7c_inline7(a0)->mUnk_30[i + 1], &func_ov019_0215cf7c_inline7(a0)->mUnk_30[i],
-                    &b2);
-            func_ov019_0215cf7c_inline2(&b2, 0x800);
-            VEC_Subtract(&func_ov019_0215cf7c_inline7(a0)->mUnk_30[i + 1], &func_ov019_0215cf7c_inline7(a0)->mUnk_30[i],
-                         &b3);
-            if (b3.x == 0 && b3.z == 0) {
-                SetVec3_inline(&b4, 0x1000, 0, 0);
+        link = GetRopeLinkItem_inline(item->mIndex + i);
+        if (link) {
+            VEC_Add(&GetRopeWork_inline(item)->mPointPos[i + 1], &GetRopeWork_inline(item)->mPointPos[i], &middle);
+            ScaleRopeVec_inline(&middle, 0x800);
+            VEC_Subtract(&GetRopeWork_inline(item)->mPointPos[i + 1], &GetRopeWork_inline(item)->mPointPos[i],
+                         &segment);
+            if (segment.x == 0 && segment.z == 0) {
+                SetVec3_inline(&upAxis, 0x1000, 0, 0);
             } else {
-                SetVec3_inline(&b4, 0, 0x1000, 0);
+                SetVec3_inline(&upAxis, 0, 0x1000, 0);
             }
-            VEC_CrossProduct(&b4, &b3, &b5);
-            VEC_CrossProduct(&b3, &b5, &b4);
-            TryNormalizeVec3(&b5);
-            TryNormalizeVec3(&b4);
-            TryNormalizeVec3(&b3);
-            b6.mRows[0].x = b5.x;
-            b6.mRows[0].y = b5.y;
-            b6.mRows[0].z = b5.z;
-            b6.mRows[1].x = b4.x;
-            b6.mRows[1].y = b4.y;
-            b6.mRows[1].z = b4.z;
-            b6.mRows[2].x = b3.x;
-            b6.mRows[2].y = b3.y;
-            b6.mRows[2].z = b3.z;
-            func_ov019_0215cf7c_inline4(v2, &b2);
-            func_ov019_0215cf7c_inline5(v2, &b6);
+            VEC_CrossProduct(&upAxis, &segment, &sideAxis);
+            VEC_CrossProduct(&segment, &sideAxis, &upAxis);
+            TryNormalizeVec3(&sideAxis);
+            TryNormalizeVec3(&upAxis);
+            TryNormalizeVec3(&segment);
+            linkMtx.mRows[0].x = sideAxis.x;
+            linkMtx.mRows[0].y = sideAxis.y;
+            linkMtx.mRows[0].z = sideAxis.z;
+            linkMtx.mRows[1].x = upAxis.x;
+            linkMtx.mRows[1].y = upAxis.y;
+            linkMtx.mRows[1].z = upAxis.z;
+            linkMtx.mRows[2].x = segment.x;
+            linkMtx.mRows[2].y = segment.y;
+            linkMtx.mRows[2].z = segment.z;
+            SetRopeLinkPos_inline(link, &middle);
+            SetRopeLinkMtx_inline(link, &linkMtx);
         }
     }
 }
 
-void func_ov019_0215cf78(void) {}
+void NopUpdateRopeState4(void) {}
 
-void func_ov019_0215cf74(void) {}
+void NopUpdateRopeState5(void) {}
 
-void func_ov019_0215cf4c(struct TestItem *a0) {
-    data_ov019_0215f260[a0->mState](a0);
+void UpdateRope(struct TestItem *item) {
+    gRopeUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215cef0(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
+void SetupRopeLink(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0x100;
-        v1->mScale.y = 0x100;
-        v1->mScale.z = 0xcd0;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x100;
+        model->mScale.y = 0x100;
+        model->mScale.z = 0xcd0;
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (!v2) {
+    shownModel = GetTestItemModel(item);
+    if (!shownModel) {
         return;
     }
-    v2->mModelFlags &= ~1;
-    v2->mNode.mListFlags &= ~1;
+    shownModel->mModelFlags &= ~1;
+    shownModel->mNode.mListFlags &= ~1;
 }
 
-void func_ov019_0215ceec(void) {}
+void NopEnterRopeLinkState0(void) {}
 
-void func_ov019_0215cee8(void) {}
+void NopEnterRopeLinkState1(void) {}
 
-void func_ov019_0215cee4(void) {}
+void NopEnterRopeLinkState2(void) {}
 
-void func_ov019_0215cee0(void) {}
+void NopEnterRopeLinkState3(void) {}
 
-void func_ov019_0215cedc(void) {}
+void NopEnterRopeLinkState4(void) {}
 
-void func_ov019_0215ced8(void) {}
+void NopEnterRopeLinkState5(void) {}
 
-void func_ov019_0215ceb0(struct TestItem *a0) {
-    data_ov019_0215f368[a0->mState](a0);
+void EnterRopeLinkState(struct TestItem *item) {
+    gRopeLinkEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215ceac(void) {}
+void NopUpdateRopeLinkState0(void) {}
 
-void func_ov019_0215cea8(void) {}
+void NopUpdateRopeLinkState1(void) {}
 
-void func_ov019_0215cea4(void) {}
+void NopUpdateRopeLinkState2(void) {}
 
-void func_ov019_0215cea0(void) {}
+void NopUpdateRopeLinkState3(void) {}
 
-void func_ov019_0215ce9c(void) {}
+void NopUpdateRopeLinkState4(void) {}
 
-void func_ov019_0215ce98(void) {}
+void NopUpdateRopeLinkState5(void) {}
 
-void func_ov019_0215ce70(struct TestItem *a0) {
-    data_ov019_0215f2c0[a0->mState](a0);
+void UpdateRopeLink(struct TestItem *item) {
+    gRopeLinkUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215cd9c(struct TestItem *a0, s32 *a1) {
-    s16 v2;
-    struct ModelObject *v10;
+void SetupDomino(struct TestItem *item, s32 *heap) {
+    s16 i;
+    struct ModelObject *model;
 
-    a0->mDominoWork = func_020038a8(a1, 0x3c);
-    if (a0->mDominoWork != 0) {
-        a0->mDominoWork->mUnk_00 = 0;
-        a0->mDominoWork->mFallAngle = 0;
-        a0->mDominoWork->mFallAnglePerFrame = 0;
-        for (v2 = 0; v2 < 8; v2++) {
-            a0->mDominoWork->mNearbyIndices[v2] = -1;
+    item->mDominoWork = func_020038a8(heap, 0x3c);
+    if (item->mDominoWork != NULL) {
+        item->mDominoWork->mUnk_00 = 0;
+        item->mDominoWork->mFallAngle = 0;
+        item->mDominoWork->mFallAnglePerFrame = 0;
+        for (i = 0; i < 8; i++) {
+            item->mDominoWork->mNearbyIndices[i] = -1;
         }
-        SetVec3_inline(&a0->mDominoWork->mTopPos, 0, 0, 0);
-        SetVec3_inline(&a0->mDominoWork->mLeftTopPos, 0, 0, 0);
-        SetVec3_inline(&a0->mDominoWork->mRightTopPos, 0, 0, 0);
+        SetVec3_inline(&item->mDominoWork->mTopPos, 0, 0, 0);
+        SetVec3_inline(&item->mDominoWork->mLeftTopPos, 0, 0, 0);
+        SetVec3_inline(&item->mDominoWork->mRightTopPos, 0, 0, 0);
     }
-    v10 = func_ov019_0215ad78(a0);
-    if (v10 == 0) {
+    model = GetTestItemModel(item);
+    if (model == NULL) {
         return;
     }
-    v10->mScale.x = 0x200;
-    v10->mScale.y = 0x400;
-    v10->mScale.z = 0x80;
+    model->mScale.x = 0x200;
+    model->mScale.y = 0x400;
+    model->mScale.z = 0x80;
 }
 
-void func_ov019_0215cd58(struct TestItem *a0) {
-    struct ModelObject *v1;
+void EnterDominoState0(struct TestItem *item) {
+    struct ModelObject *model;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (!v1) {
+    model = GetTestItemModel(item);
+    if (!model) {
         return;
     }
-    v1->mModelFlags |= 1;
-    v1->mNode.mListFlags |= 1;
+    model->mModelFlags |= 1;
+    model->mNode.mListFlags |= 1;
 }
 
-void func_ov019_0215cd54(void) {}
+void NopEnterDominoState1(void) {}
 
-void func_ov019_0215cd50(void) {}
+void NopEnterDominoState2(void) {}
 
-static inline s32 func_ov019_0215cb6c_inline2(struct TestItem *a0) {
-    return a0 != 0 ? a0->mState : -1;
+static inline s32 GetDominoState_inline(struct TestItem *item) {
+    return item != NULL ? item->mState : -1;
 }
 
-static inline s32 func_ov019_0215cb6c_inline3(struct TestItem *a0) {
-    return a0 != 0 ? a0->mKind : -1;
+static inline s32 GetDominoKind_inline(struct TestItem *item) {
+    return item != NULL ? item->mKind : -1;
 }
 
-static inline s32 func_ov019_0215cb6c_inline5(Vec3 *a0, Vec3 *a1) {
-    s32 v1;
-    s32 v2;
+static inline s32 GetFloorDistanceSq_inline(Vec3 *first, Vec3 *second) {
+    s32 deltaX;
+    s32 deltaZ;
 
-    v1 = a0->x;
-    v1 -= a1->x;
-    v2 = a0->z;
-    v2 -= a1->z;
-    return MulFixedRoundedWide_inline(v1, v1) + MulFixedRoundedWide_inline(v2, v2);
+    deltaX = first->x;
+    deltaX -= second->x;
+    deltaZ = first->z;
+    deltaZ -= second->z;
+    return MulFixedRoundedWide_inline(deltaX, deltaX) + MulFixedRoundedWide_inline(deltaZ, deltaZ);
 }
 
-static inline void func_ov019_0215cb6c_inline6(s32 a0, void *a1) {
-    s16 v1;
-    struct DominoWork *v2 = a1;
+static inline void AddNearbyDomino_inline(s32 index, void *work) {
+    s16 i;
+    struct DominoWork *list = work;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        if (v2->mNearbyIndices[v1] == -1) {
-            v2->mNearbyIndices[v1] = a0;
+    for (i = 0; i < 8; i++) {
+        if (list->mNearbyIndices[i] == -1) {
+            list->mNearbyIndices[i] = index;
             break;
         }
     }
 }
 
-void func_ov019_0215cb6c(struct TestItem *a0) {
-    struct TestRoomControl *v1;
-    struct ModelObject *v2;
-    s16 v3;
-    struct TestItem *v4;
-    Vec3 b0;
+void EnterDominoState3(struct TestItem *item) {
+    struct TestRoomControl *control;
+    struct ModelObject *model;
+    s16 i;
+    struct TestItem *other;
+    Vec3 otherPos;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    v2 = func_ov019_0215ad78(a0);
-    if (v2 != 0) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
+    control = GetTestRoomControl(item->mControlIndex);
+    model = GetTestItemModel(item);
+    if (model != NULL) {
+        model->mModelFlags &= ~1;
+        model->mNode.mListFlags &= ~1;
     }
-    if (v1 == 0) {
+    if (control == NULL) {
         return;
     }
-    func_ov019_0215aac8(v1, &a0->mPos);
-    a0->mState = 3;
-    for (v3 = 0; v3 < 0x32; v3++) {
-        v4 = func_ov019_0215b510_inline(v3);
-        if (v3 != a0->mIndex && v4 != 0 && func_ov019_0215cb6c_inline3(v4) == 7) {
-            if (func_ov019_0215cb6c_inline2(v4) == 1 || func_ov019_0215cb6c_inline2(v4) == 3) {
-                if (v4 != 0) {
-                    b0 = v4->mPos;
+    GetTouchFloorPoint(control, &item->mPos);
+    item->mState = 3;
+    for (i = 0; i < TEST_ITEM_COUNT; i++) {
+        other = GetAssemblyItem_inline(i);
+        if (i != item->mIndex && other != NULL && GetDominoKind_inline(other) == TEST_ITEM_DOMINO) {
+            if (GetDominoState_inline(other) == 1 || GetDominoState_inline(other) == 3) {
+                if (other != NULL) {
+                    otherPos = other->mPos;
                 }
-                if (func_ov019_0215cb6c_inline5(&b0, &a0->mPos) < 0x2400) {
-                    func_ov019_0215cb6c_inline6(v4->mIndex, a0->mDominoWork);
-                    func_ov019_0215cb6c_inline6(a0->mIndex, v4->mDominoWork);
+                if (GetFloorDistanceSq_inline(&otherPos, &item->mPos) < 0x2400) {
+                    AddNearbyDomino_inline(other->mIndex, item->mDominoWork);
+                    AddNearbyDomino_inline(item->mIndex, other->mDominoWork);
                 }
             }
         }
     }
 }
 
-void func_ov019_0215cb68(void) {}
+void NopEnterDominoState4(void) {}
 
-void func_ov019_0215cb64(void) {}
+void NopEnterDominoState5(void) {}
 
-void func_ov019_0215cb4c(struct TestItem *a0) {
-    a0->mDominoWork->mUnk_00 = 0;
-    a0->mDominoWork->mFallAngle = 0;
+void EnterDominoState6(struct TestItem *item) {
+    item->mDominoWork->mUnk_00 = 0;
+    item->mDominoWork->mFallAngle = 0;
 }
 
-void func_ov019_0215cb48(void) {}
+void NopEnterDominoState7(void) {}
 
-void func_ov019_0215cb20(struct TestItem *a0) {
-    data_ov019_0215f508[a0->mState](a0);
+void EnterDominoState(struct TestItem *item) {
+    gDominoEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215cb1c(void) {}
+void NopUpdateDominoState0(void) {}
 
-void func_ov019_0215ca4c(struct TestItem *a0) {
-    struct TestRoomControl *v1;
-    s32 v2;
-    s32 v3;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+void UpdateDominoState1(struct TestItem *item) {
+    struct TestRoomControl *control;
+    s32 frontZ;
+    s32 frontY;
+    Vec3 cameraPos;
+    Vec3 front;
+    Vec3 fromCamera;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    if (v1 == 0) {
+    control = GetTestRoomControl(item->mControlIndex);
+    if (control == NULL) {
         return;
     }
-    if (func_ov019_0215aa54(v1, &a0->mDominoWork->mTopPos, 0x19a) == 0) {
+    if (IsTouchNearPoint(control, &item->mDominoWork->mTopPos, 0x19a) == 0) {
         return;
     }
-    if (func_ov019_0215ac60(v1) != 3) {
+    if (GetDominoMode(control) != 3) {
         return;
     }
-    func_ov019_0215abb0(v1, &b0);
-    v2 = a0->mModelMtx.mRows[2].z;
-    v3 = a0->mModelMtx.mRows[2].y;
-    b12.x = a0->mModelMtx.mRows[2].x;
-    b12.y = v3;
-    b12.z = v2;
-    VEC_Subtract(&a0->mPos, &b0, &b24);
-    if (func_02009ea8(&b12, &b24) != 0) {
-        a0->mDominoWork->mFallAnglePerFrame = 0x200;
+    GetCameraPos(control, &cameraPos);
+    frontZ = item->mModelMtx.mRows[2].z;
+    frontY = item->mModelMtx.mRows[2].y;
+    front.x = item->mModelMtx.mRows[2].x;
+    front.y = frontY;
+    front.z = frontZ;
+    VEC_Subtract(&item->mPos, &cameraPos, &fromCamera);
+    if (func_02009ea8(&front, &fromCamera) != 0) {
+        item->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED;
     } else {
-        a0->mDominoWork->mFallAnglePerFrame = 0xfe00;
+        item->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED_BACK;
     }
-    a0->mState = 6;
+    item->mState = 6;
 }
 
-void func_ov019_0215ca48(void) {}
+void NopUpdateDominoState2(void) {}
 
-void func_ov019_0215c88c(struct TestItem *a0) {
-    struct TestRoomControl *v1;
-    s32 v2;
-    struct DominoWork *v3;
-    Vec3 *v4;
-    struct DominoWork *v5;
-    Vec3 *v6;
-    struct DominoWork *v7;
-    Vec3 *v8;
-    Vec3 *v9;
-    Vec3 *v10;
-    Vec3 *v11;
-    Vec3 *v12;
-    Vec3 *v13;
-    Vec3 *v14;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
+void UpdateDominoState3(struct TestItem *item) {
+    struct TestRoomControl *control;
+    s32 deltaZ;
+    struct DominoWork *topWork;
+    Vec3 *top;
+    struct DominoWork *leftWork;
+    Vec3 *left;
+    struct DominoWork *rightWork;
+    Vec3 *right;
+    Vec3 *topTurn;
+    Vec3 *leftTurn;
+    Vec3 *rightTurn;
+    Vec3 *topMove;
+    Vec3 *leftMove;
+    Vec3 *rightMove;
+    Vec3 floorPoint;
+    Vec3 side;
+    Vec3 upward;
+    Vec3 toTouch;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    if (v1 == 0) {
+    control = GetTestRoomControl(item->mControlIndex);
+    if (control == NULL) {
         return;
     }
-    func_ov019_0215aac8(v1, &b0);
-    v2 = b0.z - a0->mPos.z;
-    b36.x = b0.x - a0->mPos.x;
-    b36.y = 0;
-    b36.z = v2;
-    b24.x = 0;
-    b24.y = 0x1000;
-    b24.z = 0;
-    VEC_CrossProduct(&b24, &b36, &b12);
-    TryNormalizeVec3(&b12);
-    TryNormalizeVec3(&b36);
-    a0->mModelMtx.mRows[0].x = b12.x;
-    a0->mModelMtx.mRows[0].y = b12.y;
-    a0->mModelMtx.mRows[0].z = b12.z;
-    a0->mModelMtx.mRows[1].x = b24.x;
-    a0->mModelMtx.mRows[1].y = b24.y;
-    a0->mModelMtx.mRows[1].z = b24.z;
-    a0->mModelMtx.mRows[2].x = b36.x;
-    a0->mModelMtx.mRows[2].y = b36.y;
-    a0->mModelMtx.mRows[2].z = b36.z;
-    if (func_ov019_0215ab40(v1) != 0) {
+    GetTouchFloorPoint(control, &floorPoint);
+    deltaZ = floorPoint.z - item->mPos.z;
+    toTouch.x = floorPoint.x - item->mPos.x;
+    toTouch.y = 0;
+    toTouch.z = deltaZ;
+    upward.x = 0;
+    upward.y = 0x1000;
+    upward.z = 0;
+    VEC_CrossProduct(&upward, &toTouch, &side);
+    TryNormalizeVec3(&side);
+    TryNormalizeVec3(&toTouch);
+    item->mModelMtx.mRows[0].x = side.x;
+    item->mModelMtx.mRows[0].y = side.y;
+    item->mModelMtx.mRows[0].z = side.z;
+    item->mModelMtx.mRows[1].x = upward.x;
+    item->mModelMtx.mRows[1].y = upward.y;
+    item->mModelMtx.mRows[1].z = upward.z;
+    item->mModelMtx.mRows[2].x = toTouch.x;
+    item->mModelMtx.mRows[2].y = toTouch.y;
+    item->mModelMtx.mRows[2].z = toTouch.z;
+    if (IsTouchDown(control) != 0) {
         return;
     }
-    v3 = a0->mDominoWork;
-    v3->mTopPos.x = 0;
-    v4 = &v3->mTopPos;
-    v4->y = 0x1800;
-    v4->z = 0;
-    v5 = a0->mDominoWork;
-    v5->mLeftTopPos.x = -0x600;
-    v6 = &v5->mLeftTopPos;
-    v6->y = 0x1800;
-    v6->z = 0;
-    v7 = a0->mDominoWork;
-    v7->mRightTopPos.x = 0x600;
-    v8 = &v7->mRightTopPos;
-    v8->y = 0x1800;
-    v8->z = 0;
-    v9 = &a0->mDominoWork->mTopPos;
-    TransformPoint(v9, &a0->mModelMtx, v9);
-    v10 = &a0->mDominoWork->mLeftTopPos;
-    TransformPoint(v10, &a0->mModelMtx, v10);
-    v11 = &a0->mDominoWork->mRightTopPos;
-    TransformPoint(v11, &a0->mModelMtx, v11);
-    v12 = &a0->mDominoWork->mTopPos;
-    VEC_Add(&a0->mPos, v12, v12);
-    v13 = &a0->mDominoWork->mLeftTopPos;
-    VEC_Add(&a0->mPos, v13, v13);
-    v14 = &a0->mDominoWork->mRightTopPos;
-    VEC_Add(&a0->mPos, v14, v14);
-    a0->mState = 1;
+    topWork = item->mDominoWork;
+    topWork->mTopPos.x = 0;
+    top = &topWork->mTopPos;
+    top->y = 0x1800;
+    top->z = 0;
+    leftWork = item->mDominoWork;
+    leftWork->mLeftTopPos.x = -0x600;
+    left = &leftWork->mLeftTopPos;
+    left->y = 0x1800;
+    left->z = 0;
+    rightWork = item->mDominoWork;
+    rightWork->mRightTopPos.x = 0x600;
+    right = &rightWork->mRightTopPos;
+    right->y = 0x1800;
+    right->z = 0;
+    topTurn = &item->mDominoWork->mTopPos;
+    TransformPoint(topTurn, &item->mModelMtx, topTurn);
+    leftTurn = &item->mDominoWork->mLeftTopPos;
+    TransformPoint(leftTurn, &item->mModelMtx, leftTurn);
+    rightTurn = &item->mDominoWork->mRightTopPos;
+    TransformPoint(rightTurn, &item->mModelMtx, rightTurn);
+    topMove = &item->mDominoWork->mTopPos;
+    VEC_Add(&item->mPos, topMove, topMove);
+    leftMove = &item->mDominoWork->mLeftTopPos;
+    VEC_Add(&item->mPos, leftMove, leftMove);
+    rightMove = &item->mDominoWork->mRightTopPos;
+    VEC_Add(&item->mPos, rightMove, rightMove);
+    item->mState = 1;
 }
 
-void func_ov019_0215c888(void) {}
+void NopUpdateDominoState4(void) {}
 
-void func_ov019_0215c884(void) {}
+void NopUpdateDominoState5(void) {}
 
-static inline void func_ov019_0215c3a4_inline2(s32 a0, struct DominoWork *a1) {
-    s16 v1;
+static inline void RemoveNearbyDomino_inline(s32 index, struct DominoWork *work) {
+    s16 i;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        if (a0 == a1->mNearbyIndices[v1]) {
-            a1->mNearbyIndices[v1] = -1;
+    for (i = 0; i < 8; i++) {
+        if (index == work->mNearbyIndices[i]) {
+            work->mNearbyIndices[i] = -1;
             break;
         }
     }
 }
 
-static inline void func_ov019_0215c3a4_inline4(void *a0, s32 a1) {
-    s16 v1;
-    struct DominoWork *v2 = a0;
+static inline void RemoveFromNearbyList_inline(void *work, s32 index) {
+    s16 i;
+    struct DominoWork *list = work;
 
-    for (v1 = 0; v1 < 8; v1++) {
-        if (a1 == v2->mNearbyIndices[v1]) {
-            v2->mNearbyIndices[v1] = -1;
+    for (i = 0; i < 8; i++) {
+        if (index == list->mNearbyIndices[i]) {
+            list->mNearbyIndices[i] = -1;
             break;
         }
     }
 }
 
-void func_ov019_0215c3a4(struct TestItem *a0) {
-    struct TestItem *v1;
-    s16 v4;
-    s32 v3;
-    s32 v5;
-    s32 v7;
-    s32 v6;
-    s32 v8;
-    s32 v9;
-    s32 v11;
-    s32 v10;
-    s32 v12;
-    s32 v2;
-    Vec3 b80;
-    MtxFx43 b92;
-    Vec3 b140;
-    Vec3 b152;
-    Vec3 b164;
-    Vec3 b176;
-    Vec3 b188;
-    Vec3 b200;
+// turns the domino as it falls and knocks over the near ones it reaches
+void UpdateDominoState6(struct TestItem *item) {
+    struct TestItem *other;
+    s16 i;
+    s32 value;
+    s32 reach;
+    s32 axisZ;
+    s32 axisX;
+    s32 negAxisZ;
+    s32 cornerAX;
+    s32 cornerAZ;
+    s32 cornerBX;
+    s32 cornerBZ;
+    BOOL boxReady;
+    Vec3 side;
+    MtxFx43 fallMtx;
+    Vec3 otherTop;
+    Vec3 otherLeft;
+    Vec3 otherRight;
+    Vec3 boxCenter;
+    Vec3 otherFront;
+    Vec3 fromSelf;
 
-    SetVec3_inline(&b80, a0->mModelMtx.mRows[0].x, a0->mModelMtx.mRows[0].y, a0->mModelMtx.mRows[0].z);
-    v3 = a0->mDominoWork->mFallAnglePerFrame >> 4 << 1;
-    MTX_RotAxis43(&b92, &b80, FX_SinCosTable_[v3], FX_SinCosTable_[v3 + 1]);
-    ConcatMtx43(&a0->mModelMtx, &b92, &a0->mModelMtx);
-    a0->mDominoWork->mFallAngle += a0->mDominoWork->mFallAnglePerFrame;
-    v2 = 0;
-    for (v4 = 0; v4 < 8; v4++) {
-        v3 = a0->mDominoWork->mNearbyIndices[v4];
-        if (v3 == -1) {
+    SetVec3_inline(&side, item->mModelMtx.mRows[0].x, item->mModelMtx.mRows[0].y, item->mModelMtx.mRows[0].z);
+    value = item->mDominoWork->mFallAnglePerFrame >> 4 << 1;
+    MTX_RotAxis43(&fallMtx, &side, FX_SinCosTable_[value], FX_SinCosTable_[value + 1]);
+    ConcatMtx43(&item->mModelMtx, &fallMtx, &item->mModelMtx);
+    item->mDominoWork->mFallAngle += item->mDominoWork->mFallAnglePerFrame;
+    boxReady = FALSE;
+    for (i = 0; i < 8; i++) {
+        value = item->mDominoWork->mNearbyIndices[i];
+        if (value == -1) {
             continue;
         }
-        v1 = func_ov019_0215b510_inline(v3);
-        if (v1 == 0 || func_ov019_0215cb6c_inline3(v1) != 7 || func_ov019_0215cb6c_inline2(v1) != 1) {
+        other = GetAssemblyItem_inline(value);
+        if (other == NULL || GetDominoKind_inline(other) != TEST_ITEM_DOMINO || GetDominoState_inline(other) != 1) {
             continue;
         }
-        if (v2 == 0) {
-            SetVec3_inline(&b176, 0, 0xc00, 0);
-            TransformPoint(&b176, &a0->mModelMtx, &b176);
-            VEC_Add(&a0->mPos, &b176, &b176);
-            v5 = MulFixedRoundedWide_inline(SIN_OF_ANGLE(a0->mDominoWork->mFallAngle), 0x400) * 6;
-            if (v5 < 0) {
-                v5 = -v5;
+        if (boxReady == 0) {
+            SetVec3_inline(&boxCenter, 0, 0xc00, 0);
+            TransformPoint(&boxCenter, &item->mModelMtx, &boxCenter);
+            VEC_Add(&item->mPos, &boxCenter, &boxCenter);
+            reach = MulFixedRoundedWide_inline(SIN_OF_ANGLE(item->mDominoWork->mFallAngle), 0x400) * 6;
+            if (reach < 0) {
+                reach = -reach;
             }
-            if (a0->mDominoWork->mFallAnglePerFrame < 0x8000) {
-                v7 = -b80.z;
-                v6 = b80.x;
+            if (item->mDominoWork->mFallAnglePerFrame < 0x8000) {
+                axisZ = -side.z;
+                axisX = side.x;
             } else {
-                v7 = b80.z;
-                v6 = -b80.x;
+                axisZ = side.z;
+                axisX = -side.x;
             }
-            v8 = -v7;
-            v9 = b176.x + MulFixedRoundedWide_inline(v6, 0x600) + MulFixedRounded_inline(v7, v5 >> 1);
-            v10 = b176.x - MulFixedRoundedWide_inline(v6, 0x600) - MulFixedRounded_inline(v7, v5 >> 1);
-            v11 = b176.z + MulFixedRoundedWide_inline(v8, 0x600) + MulFixedRounded_inline(v6, v5 >> 1);
-            v12 = b176.z - MulFixedRoundedWide_inline(v8, 0x600) - MulFixedRounded_inline(v6, v5 >> 1);
-            v2 = 1;
+            negAxisZ = -axisZ;
+            cornerAX =
+                boxCenter.x + MulFixedRoundedWide_inline(axisX, 0x600) + MulFixedRounded_inline(axisZ, reach >> 1);
+            cornerBX =
+                boxCenter.x - MulFixedRoundedWide_inline(axisX, 0x600) - MulFixedRounded_inline(axisZ, reach >> 1);
+            cornerAZ =
+                boxCenter.z + MulFixedRoundedWide_inline(negAxisZ, 0x600) + MulFixedRounded_inline(axisX, reach >> 1);
+            cornerBZ =
+                boxCenter.z - MulFixedRoundedWide_inline(negAxisZ, 0x600) - MulFixedRounded_inline(axisX, reach >> 1);
+            boxReady = TRUE;
         }
-        if (v1 != 0) {
-            b140 = v1->mDominoWork->mTopPos;
+        if (other != NULL) {
+            otherTop = other->mDominoWork->mTopPos;
         }
-        if (v1 != 0) {
-            b152 = v1->mDominoWork->mLeftTopPos;
+        if (other != NULL) {
+            otherLeft = other->mDominoWork->mLeftTopPos;
         }
-        if (v1 != 0) {
-            b164 = v1->mDominoWork->mRightTopPos;
+        if (other != NULL) {
+            otherRight = other->mDominoWork->mRightTopPos;
         }
-        if (func_0200b0bc(&b140, v6, v8, v7, v6, v9, v11, v10, v12) != 0 ||
-            func_0200b0bc(&b152, v6, v8, v7, v6, v9, v11, v10, v12) != 0 ||
-            func_0200b0bc(&b164, v6, v8, v7, v6, v9, v11, v10, v12) != 0) {
-            a0->mDominoWork->mUnk_00 = 1;
-            SetVec3_inline(&b188, v1->mModelMtx.mRows[2].x, v1->mModelMtx.mRows[2].y, v1->mModelMtx.mRows[2].z);
-            VEC_Subtract(&v1->mPos, &a0->mPos, &b200);
-            if (func_02009ea8(&b188, &b200) != 0) {
-                v1->mDominoWork->mFallAnglePerFrame = 0x200;
+        if (func_0200b0bc(&otherTop, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) != 0 ||
+            func_0200b0bc(&otherLeft, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) != 0 ||
+            func_0200b0bc(&otherRight, axisX, negAxisZ, axisZ, axisX, cornerAX, cornerAZ, cornerBX, cornerBZ) != 0) {
+            item->mDominoWork->mUnk_00 = 1;
+            SetVec3_inline(&otherFront, other->mModelMtx.mRows[2].x, other->mModelMtx.mRows[2].y,
+                           other->mModelMtx.mRows[2].z);
+            VEC_Subtract(&other->mPos, &item->mPos, &fromSelf);
+            if (func_02009ea8(&otherFront, &fromSelf) != 0) {
+                other->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED;
             } else {
-                v1->mDominoWork->mFallAnglePerFrame = 0xfe00;
+                other->mDominoWork->mFallAnglePerFrame = TEST_DOMINO_FALL_SPEED_BACK;
             }
-            v1->mState = 6;
-            func_ov019_0215c3a4_inline2(v1->mIndex, a0->mDominoWork);
-            func_ov019_0215c3a4_inline4(v1->mDominoWork, a0->mIndex);
+            other->mState = 6;
+            RemoveNearbyDomino_inline(other->mIndex, item->mDominoWork);
+            RemoveFromNearbyList_inline(other->mDominoWork, item->mIndex);
         }
     }
-    if (a0->mDominoWork->mFallAnglePerFrame < 0x8000 && a0->mDominoWork->mFallAngle >= 0x4000) {
-        a0->mState = 7;
+    if (item->mDominoWork->mFallAnglePerFrame < 0x8000 && item->mDominoWork->mFallAngle >= TEST_DOMINO_FLAT_ANGLE) {
+        item->mState = 7;
         return;
     }
-    if (a0->mDominoWork->mFallAnglePerFrame > 0x8000 && a0->mDominoWork->mFallAngle <= 0xc000) {
-        a0->mState = 7;
+    if (item->mDominoWork->mFallAnglePerFrame > 0x8000 &&
+        item->mDominoWork->mFallAngle <= TEST_DOMINO_FLAT_ANGLE_BACK) {
+        item->mState = 7;
     }
 }
 
-void func_ov019_0215c3a0(void) {}
+void NopUpdateDominoState7(void) {}
 
-void func_ov019_0215c378(struct TestItem *a0) {
-    data_ov019_0215f528[a0->mState](a0);
+void UpdateDomino(struct TestItem *item) {
+    gDominoUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215c2d4(struct TestItem *a0, struct Unk0207d42cB **a1) {
-    Vec3 *v1;
-    struct ModelObject *v2;
-    struct ModelObject *v3;
+void SetupStick(struct TestItem *item, struct Unk0207d42cB **heap) {
+    Vec3 *work;
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-    a0->mWorkVecs = func_020038a8(a1, 0x3c);
-    v1 = a0->mWorkVecs;
-    if (v1) {
-        v1->x = 0;
-        v1->y = 0;
-        v1->z = 0;
-        MTX_Identity43_(&a0->mStickWork->mUnk_0c);
+    item->mWorkVecs = func_020038a8(heap, 0x3c);
+    work = item->mWorkVecs;
+    if (work) {
+        work->x = 0;
+        work->y = 0;
+        work->z = 0;
+        MTX_Identity43_(&item->mStickWork->mTargetMtx);
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mScale.x = 0x19a;
-        v2->mScale.y = 0x1806;
-        v2->mScale.z = 0x19a;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x19a;
+        model->mScale.y = 0x1806;
+        model->mScale.z = 0x19a;
     }
-    v3 = func_ov019_0215ad78(a0);
-    if (v3) {
-        v3->mModelFlags &= ~1;
-        v3->mNode.mListFlags &= ~1;
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
     }
-    MTX_Identity43_(&a0->mModelMtx);
+    MTX_Identity43_(&item->mModelMtx);
 }
 
-void func_ov019_0215c2d0(void) {}
+void NopEnterStickState0(void) {}
 
-void func_ov019_0215c2cc(void) {}
+void NopEnterStickState1(void) {}
 
-void func_ov019_0215c2c8(void) {}
+void NopEnterStickState2(void) {}
 
-void func_ov019_0215c2c4(void) {}
+void NopEnterStickState3(void) {}
 
-void func_ov019_0215c2c0(void) {}
+void NopEnterStickState4(void) {}
 
-void func_ov019_0215c2bc(void) {}
+void NopEnterStickState5(void) {}
 
-void func_ov019_0215c294(struct TestItem *a0) {
-    data_ov019_0215f398[a0->mState](a0);
+void EnterStickState(struct TestItem *item) {
+    gStickEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215c290(void) {}
+void NopUpdateStickState0(void) {}
 
-void func_ov019_0215c28c(void) {}
+void NopUpdateStickState1(void) {}
 
-void func_ov019_0215c218(struct TestItem *a0) {
-    struct TestRoomControl *v1;
-    Vec3 b0;
-    Vec3 b12;
+void UpdateStickState2(struct TestItem *item) {
+    struct TestRoomControl *control;
+    Vec3 cameraForward;
+    Vec3 cameraPos;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    if (v1 == 0) {
+    control = GetTestRoomControl(item->mControlIndex);
+    if (control == NULL) {
         return;
     }
-    func_ov019_0215ab98(v1, &b0);
-    func_ov019_0215abb0(v1, &b12);
-    AddScaledVec3(0x5000, &b0, &b12, &a0->mPos);
-    if (func_ov019_0215aa54(v1, &a0->mPos, 0x1000) != 0) {
-        a0->mState = 3;
+    GetCameraForward(control, &cameraForward);
+    GetCameraPos(control, &cameraPos);
+    AddScaledVec3(0x5000, &cameraForward, &cameraPos, &item->mPos);
+    if (IsTouchNearPoint(control, &item->mPos, 0x1000) != 0) {
+        item->mState = 3;
     }
 }
 
-void func_ov019_0215c08c(MtxFx43 *a0, MtxFx43 *a1, MtxFx43 *a2, s32 a3) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    s32 v8;
-    s32 v9;
-    s32 v10;
-    s32 v11;
-    s32 v12;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
+// writes a weighted blend of two rotations, with the three axes made perpendicular again
+void BlendRotationMtx(MtxFx43 *first, MtxFx43 *second, MtxFx43 *out, s32 weight) {
+    s32 xAxisX;
+    s32 xAxisXDiff;
+    s32 xAxisY;
+    s32 xAxisYDiff;
+    s32 xAxisZ;
+    s32 xAxisZDiff;
+    s32 yAxisX;
+    s32 yAxisXDiff;
+    s32 yAxisY;
+    s32 yAxisYDiff;
+    s32 yAxisZ;
+    s32 yAxisZDiff;
+    Vec3 xAxis;
+    Vec3 yAxis;
+    Vec3 zAxis;
 
-    v1 = a0->mRows[0].x;
-    v2 = a1->mRows[0].x - v1;
-    b0.x = v1 + MUL_FIXED12_ROUNDED(v2, a3);
-    v3 = a0->mRows[0].y;
-    v4 = a1->mRows[0].y - v3;
-    b0.y = v3 + MUL_FIXED12_ROUNDED(v4, a3);
-    v5 = a0->mRows[0].z;
-    v6 = a1->mRows[0].z - v5;
-    b0.z = v5 + MUL_FIXED12_ROUNDED(v6, a3);
-    v7 = a0->mRows[1].x;
-    v8 = a1->mRows[1].x - v7;
-    b12.x = v7 + MUL_FIXED12_ROUNDED(v8, a3);
-    v9 = a0->mRows[1].y;
-    v10 = a1->mRows[1].y - v9;
-    b12.y = v9 + MUL_FIXED12_ROUNDED(v10, a3);
-    v11 = a0->mRows[1].z;
-    v12 = a1->mRows[1].z - v11;
-    b12.z = v11 + MUL_FIXED12_ROUNDED(v12, a3);
-    VEC_CrossProduct(&b0, &b12, &b24);
-    VEC_CrossProduct(&b24, &b0, &b12);
-    TryNormalizeVec3(&b0);
-    TryNormalizeVec3(&b12);
-    TryNormalizeVec3(&b24);
-    a2->mRows[0].x = b0.x;
-    a2->mRows[0].y = b0.y;
-    a2->mRows[0].z = b0.z;
-    a2->mRows[1].x = b12.x;
-    a2->mRows[1].y = b12.y;
-    a2->mRows[1].z = b12.z;
-    a2->mRows[2].x = b24.x;
-    a2->mRows[2].y = b24.y;
-    a2->mRows[2].z = b24.z;
+    xAxisX = first->mRows[0].x;
+    xAxisXDiff = second->mRows[0].x - xAxisX;
+    xAxis.x = xAxisX + MUL_FIXED12_ROUNDED(xAxisXDiff, weight);
+    xAxisY = first->mRows[0].y;
+    xAxisYDiff = second->mRows[0].y - xAxisY;
+    xAxis.y = xAxisY + MUL_FIXED12_ROUNDED(xAxisYDiff, weight);
+    xAxisZ = first->mRows[0].z;
+    xAxisZDiff = second->mRows[0].z - xAxisZ;
+    xAxis.z = xAxisZ + MUL_FIXED12_ROUNDED(xAxisZDiff, weight);
+    yAxisX = first->mRows[1].x;
+    yAxisXDiff = second->mRows[1].x - yAxisX;
+    yAxis.x = yAxisX + MUL_FIXED12_ROUNDED(yAxisXDiff, weight);
+    yAxisY = first->mRows[1].y;
+    yAxisYDiff = second->mRows[1].y - yAxisY;
+    yAxis.y = yAxisY + MUL_FIXED12_ROUNDED(yAxisYDiff, weight);
+    yAxisZ = first->mRows[1].z;
+    yAxisZDiff = second->mRows[1].z - yAxisZ;
+    yAxis.z = yAxisZ + MUL_FIXED12_ROUNDED(yAxisZDiff, weight);
+    VEC_CrossProduct(&xAxis, &yAxis, &zAxis);
+    VEC_CrossProduct(&zAxis, &xAxis, &yAxis);
+    TryNormalizeVec3(&xAxis);
+    TryNormalizeVec3(&yAxis);
+    TryNormalizeVec3(&zAxis);
+    out->mRows[0].x = xAxis.x;
+    out->mRows[0].y = xAxis.y;
+    out->mRows[0].z = xAxis.z;
+    out->mRows[1].x = yAxis.x;
+    out->mRows[1].y = yAxis.y;
+    out->mRows[1].z = yAxis.z;
+    out->mRows[2].x = zAxis.x;
+    out->mRows[2].y = zAxis.y;
+    out->mRows[2].z = zAxis.z;
 }
 
-void func_ov019_0215bee0(struct TestItem *a0) {
-    struct TestRoomControl *v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v5;
-    s32 v6;
-    s32 v7;
-    Vec3 *v8;
-    Vec3 *v9;
-    MtxFx43 *v11;
-    MtxFx43 *v12;
-    Vec3 b0;
-    Vec3 b12;
-    Vec3 b24;
-    Vec3 b36;
-    Vec3 b48;
+void UpdateStickState3(struct TestItem *item) {
+    struct TestRoomControl *control;
+    s32 sideZ;
+    s32 sideY;
+    s32 upZ;
+    s32 upY;
+    s32 frontZ;
+    s32 frontY;
+    Vec3 *fromCameraPtr;
+    Vec3 *movePtr;
+    MtxFx43 *targetMtx;
+    MtxFx43 *itemMtx;
+    Vec3 move;
+    Vec3 side;
+    Vec3 upward;
+    Vec3 front;
+    Vec3 fromCamera;
 
-    v1 = func_ov019_0215ad48(a0->mControlIndex);
-    if (v1 == 0) {
+    control = GetTestRoomControl(item->mControlIndex);
+    if (control == NULL) {
         return;
     }
-    if (func_ov019_0215ab40(v1) == 0) {
+    if (IsTouchDown(control) == 0) {
         return;
     }
-    b0 = a0->mStickWork->mUnk_00;
-    func_ov019_0215ab28(v1, &a0->mStickWork->mUnk_00);
-    v2 = a0->mModelMtx.mRows[0].z;
-    v3 = a0->mModelMtx.mRows[0].y;
-    b12.x = a0->mModelMtx.mRows[0].x;
-    b12.y = v3;
-    b12.z = v2;
-    v4 = a0->mModelMtx.mRows[1].z;
-    v5 = a0->mModelMtx.mRows[1].y;
-    b24.x = a0->mModelMtx.mRows[1].x;
-    b24.y = v5;
-    b24.z = v4;
-    v6 = a0->mModelMtx.mRows[2].z;
-    v7 = a0->mModelMtx.mRows[2].y;
-    b36.x = a0->mModelMtx.mRows[2].x;
-    b36.y = v7;
-    b36.z = v6;
-    func_ov019_0215abb0(v1, &b48);
-    v8 = &b48;
-    VEC_Subtract(&a0->mStickWork->mUnk_00, v8, v8);
-    v9 = &b0;
-    VEC_Subtract(v9, &a0->mStickWork->mUnk_00, v9);
-    if (VEC_Mag(&b0) > 0x148) {
-        AddScaledVec3(0xfffcdf38, &b0, &b48, &b24);
-        VEC_CrossProduct(&b24, &b36, &b12);
-        VEC_CrossProduct(&b12, &b24, &b36);
-        TryNormalizeVec3(&b12);
-        TryNormalizeVec3(&b24);
-        TryNormalizeVec3(&b36);
-        v11 = &a0->mStickWork->mUnk_0c;
-        v11->mRows[0].x = b12.x;
-        v11->mRows[0].y = b12.y;
-        v11->mRows[0].z = b12.z;
-        v11->mRows[1].x = b24.x;
-        v11->mRows[1].y = b24.y;
-        v11->mRows[1].z = b24.z;
-        v11->mRows[2].x = b36.x;
-        v11->mRows[2].y = b36.y;
-        v11->mRows[2].z = b36.z;
+    move = item->mStickWork->mTouchPoint;
+    GetTouchPoint(control, &item->mStickWork->mTouchPoint);
+    sideZ = item->mModelMtx.mRows[0].z;
+    sideY = item->mModelMtx.mRows[0].y;
+    side.x = item->mModelMtx.mRows[0].x;
+    side.y = sideY;
+    side.z = sideZ;
+    upZ = item->mModelMtx.mRows[1].z;
+    upY = item->mModelMtx.mRows[1].y;
+    upward.x = item->mModelMtx.mRows[1].x;
+    upward.y = upY;
+    upward.z = upZ;
+    frontZ = item->mModelMtx.mRows[2].z;
+    frontY = item->mModelMtx.mRows[2].y;
+    front.x = item->mModelMtx.mRows[2].x;
+    front.y = frontY;
+    front.z = frontZ;
+    GetCameraPos(control, &fromCamera);
+    fromCameraPtr = &fromCamera;
+    VEC_Subtract(&item->mStickWork->mTouchPoint, fromCameraPtr, fromCameraPtr);
+    movePtr = &move;
+    VEC_Subtract(movePtr, &item->mStickWork->mTouchPoint, movePtr);
+    if (VEC_Mag(&move) > 0x148) {
+        AddScaledVec3(0xfffcdf38, &move, &fromCamera, &upward);
+        VEC_CrossProduct(&upward, &front, &side);
+        VEC_CrossProduct(&side, &upward, &front);
+        TryNormalizeVec3(&side);
+        TryNormalizeVec3(&upward);
+        TryNormalizeVec3(&front);
+        targetMtx = &item->mStickWork->mTargetMtx;
+        targetMtx->mRows[0].x = side.x;
+        targetMtx->mRows[0].y = side.y;
+        targetMtx->mRows[0].z = side.z;
+        targetMtx->mRows[1].x = upward.x;
+        targetMtx->mRows[1].y = upward.y;
+        targetMtx->mRows[1].z = upward.z;
+        targetMtx->mRows[2].x = front.x;
+        targetMtx->mRows[2].y = front.y;
+        targetMtx->mRows[2].z = front.z;
     }
-    v12 = &a0->mModelMtx;
-    func_ov019_0215c08c(v12, &a0->mStickWork->mUnk_0c, v12, 0x100);
-    a0->mPos = a0->mStickWork->mUnk_00;
+    itemMtx = &item->mModelMtx;
+    BlendRotationMtx(itemMtx, &item->mStickWork->mTargetMtx, itemMtx, 0x100);
+    item->mPos = item->mStickWork->mTouchPoint;
 }
 
-void func_ov019_0215bedc(void) {}
+void NopUpdateStickState4(void) {}
 
-void func_ov019_0215bed8(void) {}
+void NopUpdateStickState5(void) {}
 
-void func_ov019_0215beb0(struct TestItem *a0) {
-    data_ov019_0215f2f0[a0->mState](a0);
+void UpdateStick(struct TestItem *item) {
+    gStickUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215bc7c(struct TestItem *a0, struct Unk0207d42cB **a1) {
-    Vec3 *v1;
-    struct ModelObject *v2;
-    struct ModelObject *v3;
-    s32 v4;
-    s16 v5;
-    struct TestItem *v6;
-    s32 v7;
-    s16 v8;
-    struct TestItem *v9;
-    s32 v10;
-    s16 v11;
-    struct TestItem *v12;
-    s32 v13;
-    s16 v14;
-    struct TestItem *v15;
-    s32 v16;
+void SetupAssemblyBase(struct TestItem *item, struct Unk0207d42cB **heap) {
+    Vec3 *work;
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
+    s32 itemIndex;
+    s16 cubeIndex;
+    struct TestItem *cube;
+    s32 cubeControlIndex;
+    s16 plateIndex;
+    struct TestItem *plate;
+    s32 plateControlIndex;
+    s16 barIndex;
+    struct TestItem *bar;
+    s32 barControlIndex;
+    s16 ballIndex;
+    struct TestItem *ball;
+    s32 ballControlIndex;
 
-    a0->mWorkVecs = func_020038a8(a1, 0xc);
-    v1 = a0->mWorkVecs;
-    if (v1) {
-        v1->x = 0;
-        v1->y = 0;
-        v1->z = 0;
+    item->mWorkVecs = func_020038a8(heap, 0xc);
+    work = item->mWorkVecs;
+    if (work) {
+        work->x = 0;
+        work->y = 0;
+        work->z = 0;
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mScale.x = 0x40;
-        v2->mScale.y = 0x800;
-        v2->mScale.z = 0x40;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x40;
+        model->mScale.y = 0x800;
+        model->mScale.z = 0x40;
     }
-    v3 = func_ov019_0215ad78(a0);
-    if (v3) {
-        v3->mModelFlags &= ~1;
-        v3->mNode.mListFlags &= ~1;
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
     }
-    a0->mPos.x = 0;
-    a0->mPos.y = 0x1000;
-    a0->mPos.z = 0;
-    a0->mModelMtx.mRows[0].x = 0x1000;
-    a0->mModelMtx.mRows[0].y = 0;
-    a0->mModelMtx.mRows[0].z = 0;
-    a0->mModelMtx.mRows[1].x = 0;
-    a0->mModelMtx.mRows[1].y = 0;
-    a0->mModelMtx.mRows[1].z = 0x1000;
-    a0->mModelMtx.mRows[2].x = 0;
-    a0->mModelMtx.mRows[2].y = -0x1000;
-    a0->mModelMtx.mRows[2].z = 0;
-    v4 = a0->mIndex;
-    v5 = v4 + (s16) (v4 + 1);
-    v6 = v5 < 0 || v5 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v5];
-    if (v6) {
-        v7 = a0->mControlIndex;
-        if (v6) {
-            v6->mControlIndex = v7;
+    item->mPos.x = 0;
+    item->mPos.y = 0x1000;
+    item->mPos.z = 0;
+    item->mModelMtx.mRows[0].x = 0x1000;
+    item->mModelMtx.mRows[0].y = 0;
+    item->mModelMtx.mRows[0].z = 0;
+    item->mModelMtx.mRows[1].x = 0;
+    item->mModelMtx.mRows[1].y = 0;
+    item->mModelMtx.mRows[1].z = 0x1000;
+    item->mModelMtx.mRows[2].x = 0;
+    item->mModelMtx.mRows[2].y = -0x1000;
+    item->mModelMtx.mRows[2].z = 0;
+    itemIndex = item->mIndex;
+    cubeIndex = itemIndex + (s16) (itemIndex + 1);
+    cube = cubeIndex < 0 || cubeIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[cubeIndex];
+    if (cube) {
+        cubeControlIndex = item->mControlIndex;
+        if (cube) {
+            cube->mControlIndex = cubeControlIndex;
         }
-        v6->mRequestedKind = 0xa;
-        v6->mState = 1;
+        cube->mRequestedKind = TEST_ITEM_ASSEMBLY_CUBE;
+        cube->mState = 1;
     }
-    v8 = a0->mIndex + (s16) (v4 + 2);
-    v9 = v8 < 0 || v8 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v8];
-    if (v9) {
-        v10 = a0->mControlIndex;
-        if (v9) {
-            v9->mControlIndex = v10;
+    plateIndex = item->mIndex + (s16) (itemIndex + 2);
+    plate = plateIndex < 0 || plateIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[plateIndex];
+    if (plate) {
+        plateControlIndex = item->mControlIndex;
+        if (plate) {
+            plate->mControlIndex = plateControlIndex;
         }
-        v9->mRequestedKind = 0xb;
-        v9->mState = 1;
+        plate->mRequestedKind = TEST_ITEM_ASSEMBLY_PLATE;
+        plate->mState = 1;
     }
-    v11 = a0->mIndex + (s16) (v4 + 3);
-    v12 = v11 < 0 || v11 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v11];
-    if (v12) {
-        v13 = a0->mControlIndex;
-        if (v12) {
-            v12->mControlIndex = v13;
+    barIndex = item->mIndex + (s16) (itemIndex + 3);
+    bar = barIndex < 0 || barIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[barIndex];
+    if (bar) {
+        barControlIndex = item->mControlIndex;
+        if (bar) {
+            bar->mControlIndex = barControlIndex;
         }
-        v12->mRequestedKind = 0xc;
-        v12->mState = 1;
+        bar->mRequestedKind = TEST_ITEM_ASSEMBLY_BAR;
+        bar->mState = 1;
     }
-    v14 = a0->mIndex + (s16) (v4 + 4);
-    v15 = v14 < 0 || v14 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v14];
-    if (!v15) {
+    ballIndex = item->mIndex + (s16) (itemIndex + 4);
+    ball = ballIndex < 0 || ballIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[ballIndex];
+    if (!ball) {
         return;
     }
-    v16 = a0->mControlIndex;
-    if (v15) {
-        v15->mControlIndex = v16;
+    ballControlIndex = item->mControlIndex;
+    if (ball) {
+        ball->mControlIndex = ballControlIndex;
     }
-    v15->mRequestedKind = 0xd;
-    v15->mState = 1;
+    ball->mRequestedKind = TEST_ITEM_ASSEMBLY_BALL;
+    ball->mState = 1;
 }
 
-void func_ov019_0215bc78(void) {}
+void NopEnterAssemblyBaseState0(void) {}
 
-void func_ov019_0215bc74(void) {}
+void NopEnterAssemblyBaseState1(void) {}
 
-void func_ov019_0215bc70(void) {}
+void NopEnterAssemblyBaseState2(void) {}
 
-void func_ov019_0215bc6c(void) {}
+void NopEnterAssemblyBaseState3(void) {}
 
-void func_ov019_0215bc68(void) {}
+void NopEnterAssemblyBaseState4(void) {}
 
-void func_ov019_0215bc64(void) {}
+void NopEnterAssemblyBaseState5(void) {}
 
-void func_ov019_0215bc60(void) {}
+void NopEnterAssemblyBaseState6(void) {}
 
-void func_ov019_0215bc38(struct TestItem *a0) {
-    data_ov019_0215f3cc[a0->mState](a0);
+void EnterAssemblyBaseState(struct TestItem *item) {
+    gAssemblyBaseEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215bc34(void) {}
+void NopUpdateAssemblyBaseState0(void) {}
 
-void func_ov019_0215bc30(void) {}
+void NopUpdateAssemblyBaseState1(void) {}
 
-void func_ov019_0215bc2c(void) {}
+void NopUpdateAssemblyBaseState2(void) {}
 
-void func_ov019_0215bc28(void) {}
+void NopUpdateAssemblyBaseState3(void) {}
 
-void func_ov019_0215bc24(void) {}
+void NopUpdateAssemblyBaseState4(void) {}
 
-void func_ov019_0215bc20(void) {}
+void NopUpdateAssemblyBaseState5(void) {}
 
-void func_ov019_0215bc1c(void) {}
+void NopUpdateAssemblyBaseState6(void) {}
 
-void func_ov019_0215bbf4(struct TestItem *a0) {
-    data_ov019_0215f3e8[a0->mState](a0);
+void UpdateAssemblyBase(struct TestItem *item) {
+    gAssemblyBaseUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215bb08(struct TestItem *a0) {
-    s16 v1;
-    struct TestItem *v2;
-    s32 v3;
-    MtxFx43 *v4;
-    MtxFx43 *v5;
-    Vec3 b0;
+void PlaceAssemblyCube(struct TestItem *item) {
+    s16 baseIndex;
+    struct TestItem *base;
+    s32 baseKind;
+    MtxFx43 *turnMtx;
+    MtxFx43 *mtx;
+    Vec3 offset;
 
-    v1 = a0->mIndex - 1;
-    v2 = v1 < 0 || v1 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v1];
-    if (!v2) {
+    baseIndex = item->mIndex - 1;
+    base = baseIndex < 0 || baseIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[baseIndex];
+    if (!base) {
         return;
     }
-    v3 = v2 ? v2->mKind : -1;
-    if (v3 != 9) {
+    baseKind = base ? base->mKind : -1;
+    if (baseKind != TEST_ITEM_ASSEMBLY_BASE) {
         return;
     }
-    a0->mModelMtx.mRows[0].x = 0x1000;
-    a0->mModelMtx.mRows[0].y = 0;
-    a0->mModelMtx.mRows[0].z = 0;
-    a0->mModelMtx.mRows[1].x = 0;
-    a0->mModelMtx.mRows[1].y = 0;
-    a0->mModelMtx.mRows[1].z = 0x1000;
-    v4 = &a0->mModelMtx;
-    a0->mModelMtx.mRows[2].x = 0;
-    a0->mModelMtx.mRows[2].y = -0x1000;
-    a0->mModelMtx.mRows[2].z = 0;
-    func_02066fe4(v4, v4);
-    v5 = &a0->mModelMtx;
-    ConcatMtx43(v5, &v2->mModelMtx, v5);
-    b0.x = 0;
-    b0.y = 0x1000;
-    b0.z = 0x802;
-    TransformPoint(&b0, &a0->mModelMtx, &a0->mPos);
+    item->mModelMtx.mRows[0].x = 0x1000;
+    item->mModelMtx.mRows[0].y = 0;
+    item->mModelMtx.mRows[0].z = 0;
+    item->mModelMtx.mRows[1].x = 0;
+    item->mModelMtx.mRows[1].y = 0;
+    item->mModelMtx.mRows[1].z = 0x1000;
+    turnMtx = &item->mModelMtx;
+    item->mModelMtx.mRows[2].x = 0;
+    item->mModelMtx.mRows[2].y = -0x1000;
+    item->mModelMtx.mRows[2].z = 0;
+    func_02066fe4(turnMtx, turnMtx);
+    mtx = &item->mModelMtx;
+    ConcatMtx43(mtx, &base->mModelMtx, mtx);
+    offset.x = 0;
+    offset.y = 0x1000;
+    offset.z = 0x802;
+    TransformPoint(&offset, &item->mModelMtx, &item->mPos);
 }
 
-void func_ov019_0215baac(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
+void SetupAssemblyCube(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0x1000;
-        v1->mScale.y = 0x1000;
-        v1->mScale.z = 0x1000;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x1000;
+        model->mScale.y = 0x1000;
+        model->mScale.z = 0x1000;
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
     }
-    func_ov019_0215bb08(a0);
+    PlaceAssemblyCube(item);
 }
 
-void func_ov019_0215baa8(void) {}
+void NopEnterAssemblyCubeState0(void) {}
 
-void func_ov019_0215baa4(void) {}
+void NopEnterAssemblyCubeState1(void) {}
 
-void func_ov019_0215baa0(void) {}
+void NopEnterAssemblyCubeState2(void) {}
 
-void func_ov019_0215ba9c(void) {}
+void NopEnterAssemblyCubeState3(void) {}
 
-void func_ov019_0215ba98(void) {}
+void NopEnterAssemblyCubeState4(void) {}
 
-void func_ov019_0215ba94(void) {}
+void NopEnterAssemblyCubeState5(void) {}
 
-void func_ov019_0215ba90(void) {}
+void NopEnterAssemblyCubeState6(void) {}
 
-void func_ov019_0215ba68(struct TestItem *a0) {
-    data_ov019_0215f420[a0->mState](a0);
+void EnterAssemblyCubeState(struct TestItem *item) {
+    gAssemblyCubeEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215ba64(void) {}
+void NopUpdateAssemblyCubeState0(void) {}
 
-void func_ov019_0215ba58(struct TestItem *a0) {
-    func_ov019_0215bb08(a0);
+void UpdateAssemblyCubeState1(struct TestItem *item) {
+    PlaceAssemblyCube(item);
 }
 
-void func_ov019_0215ba54(void) {}
+void NopUpdateAssemblyCubeState2(void) {}
 
-void func_ov019_0215ba50(void) {}
+void NopUpdateAssemblyCubeState3(void) {}
 
-void func_ov019_0215ba4c(void) {}
+void NopUpdateAssemblyCubeState4(void) {}
 
-void func_ov019_0215ba48(void) {}
+void NopUpdateAssemblyCubeState5(void) {}
 
-void func_ov019_0215ba44(void) {}
+void NopUpdateAssemblyCubeState6(void) {}
 
-void func_ov019_0215ba1c(struct TestItem *a0) {
-    data_ov019_0215f43c[a0->mState](a0);
+void UpdateAssemblyCube(struct TestItem *item) {
+    gAssemblyCubeUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215b930(struct TestItem *a0) {
-    s16 v1;
-    struct TestItem *v2;
-    s32 v3;
-    MtxFx43 *v4;
-    MtxFx43 *v5;
-    Vec3 b0;
+void PlaceAssemblyPlate(struct TestItem *item) {
+    s16 baseIndex;
+    struct TestItem *base;
+    s32 baseKind;
+    MtxFx43 *turnMtx;
+    MtxFx43 *mtx;
+    Vec3 offset;
 
-    v1 = a0->mIndex - 2;
-    v2 = v1 < 0 || v1 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v1];
-    if (!v2) {
+    baseIndex = item->mIndex - 2;
+    base = baseIndex < 0 || baseIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[baseIndex];
+    if (!base) {
         return;
     }
-    v3 = v2 ? v2->mKind : -1;
-    if (v3 != 9) {
+    baseKind = base ? base->mKind : -1;
+    if (baseKind != TEST_ITEM_ASSEMBLY_BASE) {
         return;
     }
-    a0->mModelMtx.mRows[0].x = 0x1000;
-    a0->mModelMtx.mRows[0].y = 0;
-    a0->mModelMtx.mRows[0].z = 0;
-    a0->mModelMtx.mRows[1].x = 0;
-    a0->mModelMtx.mRows[1].y = 0;
-    a0->mModelMtx.mRows[1].z = 0x1000;
-    v4 = &a0->mModelMtx;
-    a0->mModelMtx.mRows[2].x = 0;
-    a0->mModelMtx.mRows[2].y = -0x1000;
-    a0->mModelMtx.mRows[2].z = 0;
-    func_02066fe4(v4, v4);
-    v5 = &a0->mModelMtx;
-    ConcatMtx43(v5, &v2->mModelMtx, v5);
-    b0.x = 0;
-    b0.y = 0x1000;
-    b0.z = 0x2b3e;
-    TransformPoint(&b0, &a0->mModelMtx, &a0->mPos);
+    item->mModelMtx.mRows[0].x = 0x1000;
+    item->mModelMtx.mRows[0].y = 0;
+    item->mModelMtx.mRows[0].z = 0;
+    item->mModelMtx.mRows[1].x = 0;
+    item->mModelMtx.mRows[1].y = 0;
+    item->mModelMtx.mRows[1].z = 0x1000;
+    turnMtx = &item->mModelMtx;
+    item->mModelMtx.mRows[2].x = 0;
+    item->mModelMtx.mRows[2].y = -0x1000;
+    item->mModelMtx.mRows[2].z = 0;
+    func_02066fe4(turnMtx, turnMtx);
+    mtx = &item->mModelMtx;
+    ConcatMtx43(mtx, &base->mModelMtx, mtx);
+    offset.x = 0;
+    offset.y = 0x1000;
+    offset.z = 0x2b3e;
+    TransformPoint(&offset, &item->mModelMtx, &item->mPos);
 }
 
-void func_ov019_0215b8c8(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
+void SetupAssemblyPlate(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0x100;
-        v1->mScale.y = 0x1000;
-        v1->mScale.z = 0x40;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x100;
+        model->mScale.y = 0x1000;
+        model->mScale.z = 0x40;
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
     }
-    func_ov019_0215b930(a0);
+    PlaceAssemblyPlate(item);
 }
 
-void func_ov019_0215b8c4(void) {}
+void NopEnterAssemblyPlateState0(void) {}
 
-void func_ov019_0215b8c0(void) {}
+void NopEnterAssemblyPlateState1(void) {}
 
-void func_ov019_0215b8bc(void) {}
+void NopEnterAssemblyPlateState2(void) {}
 
-void func_ov019_0215b8b8(void) {}
+void NopEnterAssemblyPlateState3(void) {}
 
-void func_ov019_0215b8b4(void) {}
+void NopEnterAssemblyPlateState4(void) {}
 
-void func_ov019_0215b8b0(void) {}
+void NopEnterAssemblyPlateState5(void) {}
 
-void func_ov019_0215b8ac(void) {}
+void NopEnterAssemblyPlateState6(void) {}
 
-void func_ov019_0215b884(struct TestItem *a0) {
-    data_ov019_0215f474[a0->mState](a0);
+void EnterAssemblyPlateState(struct TestItem *item) {
+    gAssemblyPlateEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215b880(void) {}
+void NopUpdateAssemblyPlateState0(void) {}
 
-void func_ov019_0215b874(struct TestItem *a0) {
-    func_ov019_0215b930(a0);
+void UpdateAssemblyPlateState1(struct TestItem *item) {
+    PlaceAssemblyPlate(item);
 }
 
-void func_ov019_0215b870(void) {}
+void NopUpdateAssemblyPlateState2(void) {}
 
-void func_ov019_0215b86c(void) {}
+void NopUpdateAssemblyPlateState3(void) {}
 
-void func_ov019_0215b868(void) {}
+void NopUpdateAssemblyPlateState4(void) {}
 
-void func_ov019_0215b864(void) {}
+void NopUpdateAssemblyPlateState5(void) {}
 
-void func_ov019_0215b860(void) {}
+void NopUpdateAssemblyPlateState6(void) {}
 
-void func_ov019_0215b838(struct TestItem *a0) {
-    data_ov019_0215f4ac[a0->mState](a0);
+void UpdateAssemblyPlate(struct TestItem *item) {
+    gAssemblyPlateUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215b70c(struct TestItem *a0) {
-    s16 v1;
-    struct TestItem *v2;
-    s32 v3;
-    MtxFx43 *v4;
-    MtxFx43 *v5;
-    Vec3 b0;
-    MtxFx43 b12;
-    MtxFx43 b60;
+void PlaceAssemblyBar(struct TestItem *item) {
+    s16 baseIndex;
+    struct TestItem *base;
+    s32 baseKind;
+    MtxFx43 *baseMtxPtr;
+    MtxFx43 *composedMtx;
+    Vec3 offset;
+    MtxFx43 turnMtx;
+    MtxFx43 baseMtx;
 
-    v1 = a0->mIndex - 3;
-    v2 = v1 < 0 || v1 >= 0x32 ? 0 : func_ov019_0215f240()->mUnk_04[v1];
-    if (!v2) {
+    baseIndex = item->mIndex - 3;
+    base = baseIndex < 0 || baseIndex >= TEST_ITEM_COUNT ? NULL : GetTestRoomObjects()->mItems[baseIndex];
+    if (!base) {
         return;
     }
-    v3 = v2 ? v2->mKind : -1;
-    if (v3 != 9) {
+    baseKind = base ? base->mKind : -1;
+    if (baseKind != TEST_ITEM_ASSEMBLY_BASE) {
         return;
     }
-    v4 = &b60;
-    b60.mRows[0].x = 0x1000;
-    b60.mRows[0].y = 0;
-    b60.mRows[0].z = 0;
-    b60.mRows[1].x = 0;
-    b60.mRows[1].y = 0;
-    b60.mRows[1].z = 0x1000;
-    b60.mRows[2].x = 0;
-    b60.mRows[2].y = -0x1000;
-    b60.mRows[2].z = 0;
-    func_02066fe4(v4, v4);
-    v5 = &b60;
-    ConcatMtx43(v5, &v2->mModelMtx, v5);
-    b0.x = 0;
-    b0.y = 0x14d2;
-    b0.z = 0x2b3e;
-    b12.mRows[0].x = 0;
-    b12.mRows[0].y = -0x1000;
-    b12.mRows[0].z = 0;
-    b12.mRows[1].x = 0x1000;
-    b12.mRows[1].y = 0;
-    b12.mRows[1].z = 0;
-    b12.mRows[2].x = 0;
-    b12.mRows[2].y = 0;
-    b12.mRows[2].z = 0x1000;
-    ConcatMtx43(&b12, &b60, &a0->mModelMtx);
-    TransformPoint(&b0, &b60, &a0->mPos);
+    baseMtxPtr = &baseMtx;
+    baseMtx.mRows[0].x = 0x1000;
+    baseMtx.mRows[0].y = 0;
+    baseMtx.mRows[0].z = 0;
+    baseMtx.mRows[1].x = 0;
+    baseMtx.mRows[1].y = 0;
+    baseMtx.mRows[1].z = 0x1000;
+    baseMtx.mRows[2].x = 0;
+    baseMtx.mRows[2].y = -0x1000;
+    baseMtx.mRows[2].z = 0;
+    func_02066fe4(baseMtxPtr, baseMtxPtr);
+    composedMtx = &baseMtx;
+    ConcatMtx43(composedMtx, &base->mModelMtx, composedMtx);
+    offset.x = 0;
+    offset.y = 0x14d2;
+    offset.z = 0x2b3e;
+    turnMtx.mRows[0].x = 0;
+    turnMtx.mRows[0].y = -0x1000;
+    turnMtx.mRows[0].z = 0;
+    turnMtx.mRows[1].x = 0x1000;
+    turnMtx.mRows[1].y = 0;
+    turnMtx.mRows[1].z = 0;
+    turnMtx.mRows[2].x = 0;
+    turnMtx.mRows[2].y = 0;
+    turnMtx.mRows[2].z = 0x1000;
+    ConcatMtx43(&turnMtx, &baseMtx, &item->mModelMtx);
+    TransformPoint(&offset, &baseMtx, &item->mPos);
 }
 
-void func_ov019_0215b6ac(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
+void SetupAssemblyBar(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0x40;
-        v1->mScale.y = 0x1000;
-        v1->mScale.z = 0x40;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x40;
+        model->mScale.y = 0x1000;
+        model->mScale.z = 0x40;
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
     }
-    func_ov019_0215b70c(a0);
+    PlaceAssemblyBar(item);
 }
 
-void func_ov019_0215b6a8(void) {}
+void NopEnterAssemblyBarState0(void) {}
 
-void func_ov019_0215b6a4(void) {}
+void NopEnterAssemblyBarState1(void) {}
 
-void func_ov019_0215b6a0(void) {}
+void NopEnterAssemblyBarState2(void) {}
 
-void func_ov019_0215b69c(void) {}
+void NopEnterAssemblyBarState3(void) {}
 
-void func_ov019_0215b698(void) {}
+void NopEnterAssemblyBarState4(void) {}
 
-void func_ov019_0215b694(void) {}
+void NopEnterAssemblyBarState5(void) {}
 
-void func_ov019_0215b690(void) {}
+void NopEnterAssemblyBarState6(void) {}
 
-void func_ov019_0215b668(struct TestItem *a0) {
-    data_ov019_0215f3b0[a0->mState](a0);
+void EnterAssemblyBarState(struct TestItem *item) {
+    gAssemblyBarEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215b664(void) {}
+void NopUpdateAssemblyBarState0(void) {}
 
-void func_ov019_0215b658(struct TestItem *a0) {
-    func_ov019_0215b70c(a0);
+void UpdateAssemblyBarState1(struct TestItem *item) {
+    PlaceAssemblyBar(item);
 }
 
-void func_ov019_0215b654(void) {}
+void NopUpdateAssemblyBarState2(void) {}
 
-void func_ov019_0215b650(void) {}
+void NopUpdateAssemblyBarState3(void) {}
 
-void func_ov019_0215b64c(void) {}
+void NopUpdateAssemblyBarState4(void) {}
 
-void func_ov019_0215b648(void) {}
+void NopUpdateAssemblyBarState5(void) {}
 
-void func_ov019_0215b644(void) {}
+void NopUpdateAssemblyBarState6(void) {}
 
-void func_ov019_0215b61c(struct TestItem *a0) {
-    data_ov019_0215f404[a0->mState](a0);
+void UpdateAssemblyBar(struct TestItem *item) {
+    gAssemblyBarUpdateFuncs[item->mState](item);
 }
 
-void func_ov019_0215b510(struct TestItem *a0) {
-    s16 v1;
-    struct TestItem *v2;
-    MtxFx43 *v4;
-    MtxFx43 *v5;
-    Vec3 b0;
+void PlaceAssemblyBall(struct TestItem *item) {
+    s16 baseIndex;
+    struct TestItem *base;
+    MtxFx43 *turnMtx;
+    MtxFx43 *mtx;
+    Vec3 offset;
 
-    v1 = a0->mIndex - 4;
-    v2 = func_ov019_0215b510_inline(v1);
-    if (!v2) {
+    baseIndex = item->mIndex - 4;
+    base = GetAssemblyItem_inline(baseIndex);
+    if (!base) {
         return;
     }
-    if (func_ov019_0215b510_inline2(v2) != 9) {
+    if (GetAssemblyItemKind_inline(base) != TEST_ITEM_ASSEMBLY_BASE) {
         return;
     }
-    if (v2) {
-        a0->mModelMtx = v2->mModelMtx;
+    if (base) {
+        item->mModelMtx = base->mModelMtx;
     }
-    a0->mModelMtx.mRows[0].x = 0x1000;
-    a0->mModelMtx.mRows[0].y = 0;
-    a0->mModelMtx.mRows[0].z = 0;
-    a0->mModelMtx.mRows[1].x = 0;
-    a0->mModelMtx.mRows[1].y = 0;
-    a0->mModelMtx.mRows[1].z = 0x1000;
-    v4 = &a0->mModelMtx;
-    a0->mModelMtx.mRows[2].x = 0;
-    a0->mModelMtx.mRows[2].y = -0x1000;
-    a0->mModelMtx.mRows[2].z = 0;
-    func_02066fe4(v4, v4);
-    v5 = &a0->mModelMtx;
-    ConcatMtx43(v5, &v2->mModelMtx, v5);
-    b0.x = 0;
-    b0.y = 0x1000;
-    b0.z = 0;
-    TransformPoint(&b0, &a0->mModelMtx, &a0->mPos);
+    item->mModelMtx.mRows[0].x = 0x1000;
+    item->mModelMtx.mRows[0].y = 0;
+    item->mModelMtx.mRows[0].z = 0;
+    item->mModelMtx.mRows[1].x = 0;
+    item->mModelMtx.mRows[1].y = 0;
+    item->mModelMtx.mRows[1].z = 0x1000;
+    turnMtx = &item->mModelMtx;
+    item->mModelMtx.mRows[2].x = 0;
+    item->mModelMtx.mRows[2].y = -0x1000;
+    item->mModelMtx.mRows[2].z = 0;
+    func_02066fe4(turnMtx, turnMtx);
+    mtx = &item->mModelMtx;
+    ConcatMtx43(mtx, &base->mModelMtx, mtx);
+    offset.x = 0;
+    offset.y = 0x1000;
+    offset.z = 0;
+    TransformPoint(&offset, &item->mModelMtx, &item->mPos);
 }
 
-void func_ov019_0215b4a8(struct TestItem *a0) {
-    struct ModelObject *v1;
-    struct ModelObject *v2;
+void SetupAssemblyBall(struct TestItem *item) {
+    struct ModelObject *model;
+    struct ModelObject *shownModel;
 
-    v1 = func_ov019_0215ad78(a0);
-    if (v1) {
-        v1->mScale.x = 0x200;
-        v1->mScale.y = 0x1000;
-        v1->mScale.z = 0x80;
+    model = GetTestItemModel(item);
+    if (model) {
+        model->mScale.x = 0x200;
+        model->mScale.y = 0x1000;
+        model->mScale.z = 0x80;
     }
-    v2 = func_ov019_0215ad78(a0);
-    if (v2) {
-        v2->mModelFlags &= ~1;
-        v2->mNode.mListFlags &= ~1;
+    shownModel = GetTestItemModel(item);
+    if (shownModel) {
+        shownModel->mModelFlags &= ~1;
+        shownModel->mNode.mListFlags &= ~1;
     }
-    func_ov019_0215b510(a0);
+    PlaceAssemblyBall(item);
 }
 
-void func_ov019_0215b4a4(void) {}
+void NopEnterAssemblyBallState0(void) {}
 
-void func_ov019_0215b4a0(void) {}
+void NopEnterAssemblyBallState1(void) {}
 
-void func_ov019_0215b49c(void) {}
+void NopEnterAssemblyBallState2(void) {}
 
-void func_ov019_0215b498(void) {}
+void NopEnterAssemblyBallState3(void) {}
 
-void func_ov019_0215b494(void) {}
+void NopEnterAssemblyBallState4(void) {}
 
-void func_ov019_0215b490(void) {}
+void NopEnterAssemblyBallState5(void) {}
 
-void func_ov019_0215b48c(void) {}
+void NopEnterAssemblyBallState6(void) {}
 
-void func_ov019_0215b464(struct TestItem *a0) {
-    data_ov019_0215f458[a0->mState](a0);
+void EnterAssemblyBallState(struct TestItem *item) {
+    gAssemblyBallEnterFuncs[item->mState](item);
 }
 
-void func_ov019_0215b460(void) {}
+void NopUpdateAssemblyBallState0(void) {}
 
-void func_ov019_0215b454(struct TestItem *a0) {
-    func_ov019_0215b510(a0);
+void UpdateAssemblyBallState1(struct TestItem *item) {
+    PlaceAssemblyBall(item);
 }
 
-void func_ov019_0215b450(void) {}
+void NopUpdateAssemblyBallState2(void) {}
 
-void func_ov019_0215b44c(void) {}
+void NopUpdateAssemblyBallState3(void) {}
 
-void func_ov019_0215b448(void) {}
+void NopUpdateAssemblyBallState4(void) {}
 
-void func_ov019_0215b444(void) {}
+void NopUpdateAssemblyBallState5(void) {}
 
-void func_ov019_0215b440(void) {}
+void NopUpdateAssemblyBallState6(void) {}
 
-void func_ov019_0215b418(struct TestItem *a0) {
-    data_ov019_0215f490[a0->mState](a0);
+void UpdateAssemblyBall(struct TestItem *item) {
+    gAssemblyBallUpdateFuncs[item->mState](item);
 }
 
-struct TestItem *func_ov019_0215b3e4(s32 a0) {
-    if (a0 < 0 || a0 >= 0x32) {
-        return 0;
+struct TestItem *GetTestItem(s32 index) {
+    if (index < 0 || index >= TEST_ITEM_COUNT) {
+        return NULL;
     }
-    return func_ov019_0215f240()->mUnk_04[a0];
+    return GetTestRoomObjects()->mItems[index];
 }
 
-struct TestItem *func_ov019_0215b1dc(s32 *a0, s32 a1) {
-    struct TestItem *v2;
-    struct Unk020ca3a8 *v3;
-    struct Unk020ca3a8 *v4;
-    struct Unk020ca3a8 *v5;
-    struct Unk020ca3a8 *v6;
-    s16 v7;
-    struct ModelObject *v10;
-    struct ModelObject *v11;
-    struct ModelObject *v12;
-    struct ModelObject *v13;
-    struct ModelObject *v14;
-    struct Unk020ca3a8 *b4[12];
+struct TestItem *CreateTestItem(s32 *heap, s32 index) {
+    struct TestItem *item;
+    struct Unk020ca3a8 *ballRes;
+    struct Unk020ca3a8 *cubeRes;
+    struct Unk020ca3a8 *dominoRes;
+    struct Unk020ca3a8 *hoopRes;
+    s16 i;
+    struct ModelObject *model;
+    struct ModelObject *hiddenModel;
+    struct ModelObject *unlistedModel;
+    struct ModelObject *shadow;
+    struct ModelObject *hiddenShadow;
+    struct Unk020ca3a8 *kindRes[12];
 
-    v2 = func_020038a8(a0, 0xb0);
-    if (v2) {
-        v3 = data_ov019_0215f6b0;
-        v4 = data_ov019_0215f6ac;
-        v5 = data_ov019_0215f6a8;
-        v6 = data_ov019_0215f6a4;
-        b4[0] = v3;
-        b4[1] = v4;
-        b4[2] = v6;
-        b4[3] = v4;
-        b4[4] = v4;
-        b4[5] = v5;
-        b4[6] = v5;
-        b4[7] = v5;
-        b4[8] = v4;
-        b4[9] = v4;
-        b4[10] = v4;
-        b4[11] = v3;
-        func_020ca530(&v2->mNode, 0xff);
-        for (v7 = 0; v7 < 0xc; v7++) {
-            v2->mModels[v7] = 0;
-            v2->mModels[v7] = func_020caa6c(a0, 0x88, b4[v7]);
-            v10 = v2->mModels[v7];
-            if (v10) {
-                func_020ca750(v10, 0x5294);
-                func_020ca764(v2->mModels[v7], 0x7fff);
-                func_020ca73c(v2->mModels[v7], 3);
-                v11 = v2->mModels[v7];
-                v11->mModelFlags |= 1;
-                v12 = v2->mModels[v7];
-                v12->mNode.mListFlags |= 1;
+    item = func_020038a8(heap, 0xb0);
+    if (item) {
+        ballRes = gTestRoomBallModelRes;
+        cubeRes = gTestRoomCubeModelRes;
+        dominoRes = gTestRoomDominoModelRes;
+        hoopRes = gTestRoomHoopModelRes;
+        kindRes[0] = ballRes;
+        kindRes[1] = cubeRes;
+        kindRes[2] = hoopRes;
+        kindRes[3] = cubeRes;
+        kindRes[4] = cubeRes;
+        kindRes[5] = dominoRes;
+        kindRes[6] = dominoRes;
+        kindRes[7] = dominoRes;
+        kindRes[8] = cubeRes;
+        kindRes[9] = cubeRes;
+        kindRes[10] = cubeRes;
+        kindRes[11] = ballRes;
+        func_020ca530(&item->mNode, 0xff);
+        for (i = 0; i < 0xc; i++) {
+            item->mModels[i] = NULL;
+            item->mModels[i] = func_020caa6c(heap, 0x88, kindRes[i]);
+            model = item->mModels[i];
+            if (model) {
+                func_020ca750(model, 0x5294);
+                func_020ca764(item->mModels[i], 0x7fff);
+                func_020ca73c(item->mModels[i], 3);
+                hiddenModel = item->mModels[i];
+                hiddenModel->mModelFlags |= 1;
+                unlistedModel = item->mModels[i];
+                unlistedModel->mNode.mListFlags |= 1;
             }
         }
-        v2->mShadowModel = 0;
-        v2->mShadowModel = func_020caa6c(a0, 0x88, data_ov019_0215f6a0);
-        v13 = v2->mShadowModel;
-        if (v13) {
-            func_020ca7ac(v13, 0x14);
-            func_020ca7a0(v2->mShadowModel, (a1 + 0x1e) & 0xff);
-            v14 = v2->mShadowModel;
-            v14->mModelFlags |= 1;
+        item->mShadowModel = NULL;
+        item->mShadowModel = func_020caa6c(heap, 0x88, gTestRoomShadowModelRes);
+        shadow = item->mShadowModel;
+        if (shadow) {
+            func_020ca7ac(shadow, 0x14);
+            func_020ca7a0(item->mShadowModel, (index + 0x1e) & 0xff);
+            hiddenShadow = item->mShadowModel;
+            hiddenShadow->mModelFlags |= 1;
         }
-        v2->mIndex = a1;
-        v2->mState = 0;
-        v2->mEnteredState = 0;
-        v2->mPrevEnteredState = 0;
-        v2->mKind = 0;
-        v2->mSetupKind = 0;
-        v2->mRequestedKind = 0xe;
-        v2->mUnk_2a = -1;
-        v2->mControlIndex = -1;
-        v2->mPos.x = 0;
-        v2->mPos.y = 0;
-        v2->mPos.z = 0;
-        v2->mVelocity.x = 0;
-        v2->mVelocity.y = 0;
-        v2->mVelocity.z = 0;
-        MTX_Identity43_(&v2->mModelMtx);
-        func_020ca4b0(&v2->mNode, func_ov019_0215ae78);
+        item->mIndex = index;
+        item->mState = 0;
+        item->mEnteredState = 0;
+        item->mPrevEnteredState = 0;
+        item->mKind = TEST_ITEM_NONE;
+        item->mSetupKind = TEST_ITEM_NONE;
+        item->mRequestedKind = TEST_ITEM_KIND_UNSET;
+        item->mUnk_2a = -1;
+        item->mControlIndex = -1;
+        item->mPos.x = 0;
+        item->mPos.y = 0;
+        item->mPos.z = 0;
+        item->mVelocity.x = 0;
+        item->mVelocity.y = 0;
+        item->mVelocity.z = 0;
+        MTX_Identity43_(&item->mModelMtx);
+        func_020ca4b0(&item->mNode, UpdateTestItem);
     }
-    return v2;
+    return item;
 }
 
-void func_ov019_0215b1d4(struct TestItem *a0, s32 a1) {
-    a0->mRequestedKind = a1;
+void RequestTestItemKind(struct TestItem *item, s32 kind) {
+    item->mRequestedKind = kind;
 }
 
-void func_ov019_0215b1cc(struct TestItem *a0, s32 a1) {
-    a0->mState = a1;
+void SetTestItemState(struct TestItem *item, s32 state) {
+    item->mState = state;
 }
 
-static inline void *func_ov019_0215ae78_inline(s32 a0) {
-    return func_ov019_0215f240()->mUnk_cc[a0];
+static inline void *GetItemHeap_inline(s32 controlIndex) {
+    return GetTestRoomObjects()->mItemHeaps[controlIndex];
 }
 
-static inline void func_ov019_0215ae78_inline2(struct TestItem *a0, s32 a1) {
-    Vec3 *v1;
+static inline void PlaceItemShadow_inline(struct TestItem *item, s32 scale) {
+    Vec3 *shadowScale;
 
-    a0->mShadowModel->mModelFlags = a0->mShadowModel->mModelFlags & ~1;
-    a0->mShadowModel->mPos = a0->mPos;
-    a0->mShadowModel->mPos.y = 0;
-    v1 = &a0->mShadowModel->mScale;
-    v1->x = a1;
-    v1->y = a1;
-    v1->z = a1;
+    item->mShadowModel->mModelFlags = item->mShadowModel->mModelFlags & ~1;
+    item->mShadowModel->mPos = item->mPos;
+    item->mShadowModel->mPos.y = 0;
+    shadowScale = &item->mShadowModel->mScale;
+    shadowScale->x = scale;
+    shadowScale->y = scale;
+    shadowScale->z = scale;
 }
 
-void func_ov019_0215ae78(struct TestItem *a0) {
-    struct ModelObject *v2;
-    struct ModelObject *v4;
-    s16 v5;
-    struct ModelObject *v6;
+// switches to a requested kind, runs the handlers of the kind and places its model and shadow
+void UpdateTestItem(struct TestItem *item) {
+    struct ModelObject *oldModel;
+    struct ModelObject *model;
+    s16 i;
+    struct ModelObject *kindModel;
 
-    a0->mPrevEnteredState = a0->mEnteredState;
-    if (a0->mRequestedKind != 0xe) {
-        a0->mKind = a0->mRequestedKind;
-        v2 = func_ov019_0215ad78(a0);
-        if (v2) {
-            v2->mNode.mListFlags &= ~1;
+    item->mPrevEnteredState = item->mEnteredState;
+    if (item->mRequestedKind != TEST_ITEM_KIND_UNSET) {
+        item->mKind = item->mRequestedKind;
+        oldModel = GetTestItemModel(item);
+        if (oldModel) {
+            oldModel->mNode.mListFlags &= ~1;
         }
-        data_ov019_0215f548[a0->mKind](a0, func_ov019_0215ae78_inline(a0->mControlIndex));
-        data_ov019_0215f580[a0->mKind](a0);
-        a0->mSetupKind = a0->mKind;
-        a0->mEnteredState = a0->mState;
-    } else if (a0->mState != a0->mEnteredState) {
-        data_ov019_0215f580[a0->mKind](a0);
-        a0->mEnteredState = a0->mState;
+        gTestItemSetupFuncs[item->mKind](item, GetItemHeap_inline(item->mControlIndex));
+        gTestItemEnterFuncs[item->mKind](item);
+        item->mSetupKind = item->mKind;
+        item->mEnteredState = item->mState;
+    } else if (item->mState != item->mEnteredState) {
+        gTestItemEnterFuncs[item->mKind](item);
+        item->mEnteredState = item->mState;
     }
-    a0->mRequestedKind = 0xe;
-    data_ov019_0215f5b8[a0->mKind](a0);
-    v4 = func_ov019_0215ad78(a0);
-    for (v5 = 0; v5 < 0xc; v5++) {
-        v6 = a0->mModels[v5];
-        v6->mNode.mListFlags |= 1;
+    item->mRequestedKind = TEST_ITEM_KIND_UNSET;
+    gTestItemUpdateFuncs[item->mKind](item);
+    model = GetTestItemModel(item);
+    for (i = 0; i < 0xc; i++) {
+        kindModel = item->mModels[i];
+        kindModel->mNode.mListFlags |= 1;
     }
-    if (v4) {
-        v4->mNode.mListFlags &= ~1;
-        v4->mPos = a0->mPos;
-        v4->mModelMtx = a0->mModelMtx;
+    if (model) {
+        model->mNode.mListFlags &= ~1;
+        model->mPos = item->mPos;
+        model->mModelMtx = item->mModelMtx;
     }
-    if (!a0->mShadowModel) {
+    if (!item->mShadowModel) {
         return;
     }
-    if (a0->mState == 0) {
-        a0->mShadowModel->mModelFlags |= 1;
+    if (item->mState == 0) {
+        item->mShadowModel->mModelFlags |= 1;
         return;
     }
-    if (a0->mKind == 1) {
-        func_ov019_0215ae78_inline2(a0, 0x7d0);
-    } else if (a0->mKind == 3) {
-        func_ov019_0215ae78_inline2(a0, 0x960);
-    } else if (a0->mKind == 4) {
-        func_ov019_0215ae78_inline2(a0, 0xc8);
-    } else if (a0->mKind == 5) {
-        func_ov019_0215ae78_inline2(a0, 0xc8);
-    } else if (a0->mKind == 6) {
-        func_ov019_0215ae78_inline2(a0, 0xc8);
+    if (item->mKind == TEST_ITEM_BALL) {
+        PlaceItemShadow_inline(item, 0x7d0);
+    } else if (item->mKind == TEST_ITEM_HOOP) {
+        PlaceItemShadow_inline(item, 0x960);
+    } else if (item->mKind == TEST_ITEM_RIM_MARKER) {
+        PlaceItemShadow_inline(item, 0xc8);
+    } else if (item->mKind == TEST_ITEM_ROPE) {
+        PlaceItemShadow_inline(item, 0xc8);
+    } else if (item->mKind == TEST_ITEM_ROPE_LINK) {
+        PlaceItemShadow_inline(item, 0xc8);
     }
 }
 
-s32 func_ov019_0215ae68(struct TestItem *a0) {
-    return a0 ? a0->mState : -1;
+s32 GetTestItemState(struct TestItem *item) {
+    return item ? item->mState : -1;
 }
 
-void func_ov019_0215ae5c(struct TestItem *a0, s32 a1) {
-    if (a0) {
-        a0->mControlIndex = a1;
+void SetTestItemControlIndex(struct TestItem *item, s32 controlIndex) {
+    if (item) {
+        item->mControlIndex = controlIndex;
     }
 }
 
-void func_ov019_0215ae38(struct TestItem *a0) {
-    if (!a0) {
+void ResetTestItem(struct TestItem *item) {
+    if (!item) {
         return;
     }
-    a0->mRequestedKind = 0;
-    a0->mState = 0;
-    a0->mUnk_2a = -1;
-    a0->mControlIndex = -1;
+    item->mRequestedKind = TEST_ITEM_NONE;
+    item->mState = 0;
+    item->mUnk_2a = -1;
+    item->mControlIndex = -1;
 }
 
-void *func_ov019_0215ad78(struct TestItem *a0) {
-    if (a0) {
-        switch (a0->mKind) {
-            case 1:
-                return a0->mModels[0];
-            case 2:
-                return a0->mModels[1];
-            case 3:
-                return a0->mModels[2];
-            case 4:
-                return a0->mModels[3];
-            case 5:
-            case 6:
-                return a0->mModels[4];
-            case 7:
-                return a0->mModels[5];
-            case 8:
-                return a0->mModels[6];
-            case 9:
-                return a0->mModels[7];
-            case 0xa:
-                return a0->mModels[8];
-            case 0xb:
-                return a0->mModels[9];
-            case 0xc:
-                return a0->mModels[10];
-            case 0xd:
-                return a0->mModels[11];
+void *GetTestItemModel(struct TestItem *item) {
+    if (item) {
+        switch (item->mKind) {
+            case TEST_ITEM_BALL:
+                return item->mModels[0];
+            case TEST_ITEM_HOOP_BOARD:
+                return item->mModels[1];
+            case TEST_ITEM_HOOP:
+                return item->mModels[2];
+            case TEST_ITEM_RIM_MARKER:
+                return item->mModels[3];
+            case TEST_ITEM_ROPE:
+            case TEST_ITEM_ROPE_LINK:
+                return item->mModels[4];
+            case TEST_ITEM_DOMINO:
+                return item->mModels[5];
+            case TEST_ITEM_STICK:
+                return item->mModels[6];
+            case TEST_ITEM_ASSEMBLY_BASE:
+                return item->mModels[7];
+            case TEST_ITEM_ASSEMBLY_CUBE:
+                return item->mModels[8];
+            case TEST_ITEM_ASSEMBLY_PLATE:
+                return item->mModels[9];
+            case TEST_ITEM_ASSEMBLY_BAR:
+                return item->mModels[10];
+            case TEST_ITEM_ASSEMBLY_BALL:
+                return item->mModels[11];
             default:
-                return 0;
+                return NULL;
         }
     }
-    return 0;
+    return NULL;
 }
 
-struct TestRoomControl *func_ov019_0215ad48(s32 a0) {
-    if (a0 < 0 || a0 >= 1) {
+struct TestRoomControl *GetTestRoomControl(s32 index) {
+    if (index < 0 || index >= 1) {
+        return NULL;
+    }
+    return GetTestRoomObjects()->mControls[index];
+}
+
+struct TestRoomControl *CreateTestRoomControl(struct Unk0207d42cB **heap, s16 index) {
+    struct TestRoomControl *control;
+
+    control = func_020038a8(heap, 0xc4);
+    if (control) {
+        func_020ca530(&control->mNode, 0xff);
+        control->mIndex = index;
+        control->mUnk_1e = 0;
+        control->mUnk_20 = -1;
+        control->mItemIndex = index;
+        control->mPrevItemIndex = index;
+        control->mItemKind = TEST_ITEM_KIND_UNSET;
+        control->mDominoMode = 0;
+        control->mTouchDown = 0;
+        control->mTouchPressed = 0;
+        control->mTouchReleased = 0;
+        control->mUnk_38 = 0;
+        control->mTouchX = 0;
+        control->mTouchY = 0;
+        control->mPrevTouchX = 0;
+        control->mPrevTouchY = 0;
+        control->mEarlierTouchX = 0;
+        control->mEarlierTouchY = 0;
+        control->mOldestTouchX = 0;
+        control->mOldestTouchY = 0;
+        control->mTouchPoint.x = 0;
+        control->mTouchPoint.y = 0;
+        control->mTouchPoint.z = 0;
+        control->mCameraPos.x = 0;
+        control->mCameraPos.y = 0;
+        control->mCameraPos.z = 0;
+        control->mCameraTarget.x = 0;
+        control->mCameraTarget.y = 0;
+        control->mCameraTarget.z = 0;
+        control->mCameraForward.x = 0;
+        control->mCameraForward.y = 0;
+        control->mCameraForward.z = 0;
+        control->mCameraAngleX = 0;
+        control->mCameraAngleY = 0;
+        control->mCameraAngleZ = 0;
+        func_020ca4b0(&control->mNode, UpdateTestRoomControl);
+    }
+    return control;
+}
+
+s32 GetDominoMode(struct TestRoomControl *control) {
+    return control ? control->mDominoMode : -1;
+}
+
+s32 GetTouchDragX(struct TestRoomControl *control) {
+    s32 diff;
+
+    if (!control) {
         return 0;
     }
-    return func_ov019_0215f240()->mUnk_00[a0];
+    diff = control->mTouchX - control->mEarlierTouchX;
+    return MUL_FIXED12_ROUNDED(diff, 0xb36);
 }
 
-struct TestRoomControl *func_ov019_0215ac70(struct Unk0207d42cB **a0, s16 a1) {
-    struct TestRoomControl *v1;
+s32 GetTouchDragY(struct TestRoomControl *control) {
+    s32 diff;
 
-    v1 = func_020038a8(a0, 0xc4);
-    if (v1) {
-        func_020ca530(&v1->mNode, 0xff);
-        v1->mIndex = a1;
-        v1->mUnk_1e = 0;
-        v1->mUnk_20 = -1;
-        v1->mItemIndex = a1;
-        v1->mPrevItemIndex = a1;
-        v1->mItemKind = 0xe;
-        v1->mDominoMode = 0;
-        v1->mTouchDown = 0;
-        v1->mTouchPressed = 0;
-        v1->mTouchReleased = 0;
-        v1->mUnk_38 = 0;
-        v1->mTouchX = 0;
-        v1->mTouchY = 0;
-        v1->mPrevTouchX = 0;
-        v1->mPrevTouchY = 0;
-        v1->mEarlierTouchX = 0;
-        v1->mEarlierTouchY = 0;
-        v1->mOldestTouchX = 0;
-        v1->mOldestTouchY = 0;
-        v1->mTouchPoint.x = 0;
-        v1->mTouchPoint.y = 0;
-        v1->mTouchPoint.z = 0;
-        v1->mCameraPos.x = 0;
-        v1->mCameraPos.y = 0;
-        v1->mCameraPos.z = 0;
-        v1->mCameraTarget.x = 0;
-        v1->mCameraTarget.y = 0;
-        v1->mCameraTarget.z = 0;
-        v1->mCameraForward.x = 0;
-        v1->mCameraForward.y = 0;
-        v1->mCameraForward.z = 0;
-        v1->mCameraAngleX = 0;
-        v1->mCameraAngleY = 0;
-        v1->mCameraAngleZ = 0;
-        func_020ca4b0(&v1->mNode, UpdateTestRoomControl);
-    }
-    return v1;
-}
-
-s32 func_ov019_0215ac60(struct TestRoomControl *a0) {
-    return a0 ? a0->mDominoMode : -1;
-}
-
-s32 func_ov019_0215ac14(struct TestRoomControl *a0) {
-    s32 v1;
-
-    if (!a0) {
+    if (!control) {
         return 0;
     }
-    v1 = a0->mTouchX - a0->mEarlierTouchX;
-    return MUL_FIXED12_ROUNDED(v1, 0xb36);
+    diff = control->mTouchY - control->mEarlierTouchY;
+    return MUL_FIXED12_ROUNDED(diff, 0xb36);
 }
 
-s32 func_ov019_0215abc8(struct TestRoomControl *a0) {
-    s32 v1;
-
-    if (!a0) {
-        return 0;
-    }
-    v1 = a0->mTouchY - a0->mEarlierTouchY;
-    return MUL_FIXED12_ROUNDED(v1, 0xb36);
-}
-
-void func_ov019_0215abb0(struct TestRoomControl *a0, Vec3 *a1) {
-    if (a0) {
-        *a1 = a0->mCameraPos;
+void GetCameraPos(struct TestRoomControl *control, Vec3 *out) {
+    if (control) {
+        *out = control->mCameraPos;
     }
 }
 
-void func_ov019_0215ab98(struct TestRoomControl *a0, Vec3 *a1) {
-    if (a0) {
-        *a1 = a0->mCameraForward;
+void GetCameraForward(struct TestRoomControl *control, Vec3 *out) {
+    if (control) {
+        *out = control->mCameraForward;
     }
 }
 
-void func_ov019_0215ab74(struct TestRoomControl *a0, Vec3 *a1) {
-    s32 v1;
-    s32 v2;
+void GetCameraRightAxis(struct TestRoomControl *control, Vec3 *out) {
+    s32 axisZ;
+    s32 axisY;
 
-    if (!a0) {
+    if (!control) {
         return;
     }
-    v1 = a0->mCameraMtx.mRows[2].x;
-    v2 = a0->mCameraMtx.mRows[1].x;
-    a1->x = a0->mCameraMtx.mRows[0].x;
-    a1->y = v2;
-    a1->z = v1;
+    axisZ = control->mCameraMtx.mRows[2].x;
+    axisY = control->mCameraMtx.mRows[1].x;
+    out->x = control->mCameraMtx.mRows[0].x;
+    out->y = axisY;
+    out->z = axisZ;
 }
 
-void func_ov019_0215ab50(struct TestRoomControl *a0, Vec3 *a1) {
-    s32 v1;
-    s32 v2;
+void GetCameraUpAxis(struct TestRoomControl *control, Vec3 *out) {
+    s32 axisZ;
+    s32 axisY;
 
-    if (!a0) {
+    if (!control) {
         return;
     }
-    v1 = a0->mCameraMtx.mRows[2].y;
-    v2 = a0->mCameraMtx.mRows[1].y;
-    a1->x = a0->mCameraMtx.mRows[0].y;
-    a1->y = v2;
-    a1->z = v1;
+    axisZ = control->mCameraMtx.mRows[2].y;
+    axisY = control->mCameraMtx.mRows[1].y;
+    out->x = control->mCameraMtx.mRows[0].y;
+    out->y = axisY;
+    out->z = axisZ;
 }
 
-s32 func_ov019_0215ab40(struct TestRoomControl *a0) {
-    return a0 ? a0->mTouchDown : 0;
+BOOL IsTouchDown(struct TestRoomControl *control) {
+    return control ? control->mTouchDown : 0;
 }
 
-void func_ov019_0215ab28(struct TestRoomControl *a0, Vec3 *a1) {
-    if (a0) {
-        *a1 = a0->mTouchPoint;
+void GetTouchPoint(struct TestRoomControl *control, Vec3 *out) {
+    if (control) {
+        *out = control->mTouchPoint;
     }
 }
 
-void func_ov019_0215aac8(struct TestRoomControl *a0, Vec3 *a1) {
-    Vec3 b4;
-    Vec3 b16;
+void GetTouchFloorPoint(struct TestRoomControl *control, Vec3 *out) {
+    Vec3 planePoint;
+    Vec3 planeNormal;
 
-    if (a0 == 0) {
+    if (control == NULL) {
         return;
     }
-    b4.x = 0;
-    b4.y = 0;
-    b4.z = 0;
-    b16.x = 0;
-    b16.y = 0x1000;
-    b16.z = 0;
-    func_0200b634(a1, &a0->mCameraPos, &a0->mTouchPoint, &b4, &b16);
+    planePoint.x = 0;
+    planePoint.y = 0;
+    planePoint.z = 0;
+    planeNormal.x = 0;
+    planeNormal.y = 0x1000;
+    planeNormal.z = 0;
+    func_0200b634(out, &control->mCameraPos, &control->mTouchPoint, &planePoint, &planeNormal);
 }
 
-static inline s32 func_ov019_0215aa54_inline(struct TestRoomControl *a0) {
-    return a0 ? a0->mTouchDown : 0;
+static inline s32 IsTouchDown_inline(struct TestRoomControl *control) {
+    return control ? control->mTouchDown : 0;
 }
 
-static inline void func_ov019_0215aa54_inline2(struct TestRoomControl *a0, struct Unkov019_0215aa54X *a1) {
-    if (a0) {
-        a1->mUnk_00 = a0->mTouchPoint;
+static inline void CopyTouchPoint_inline(struct TestRoomControl *control, struct TouchPointCopy *copy) {
+    if (control) {
+        copy->mPoint = control->mTouchPoint;
     }
 }
 
-s32 func_ov019_0215aa54(struct TestRoomControl *a0, Vec3 *a1, s32 a2) {
-    struct Unkov019_0215aa54X b0;
+// TRUE while the screen is touched and point is close to the line from the camera through the touch point
+BOOL IsTouchNearPoint(struct TestRoomControl *control, Vec3 *point, s32 maxDistanceSq) {
+    struct TouchPointCopy touchPoint;
 
-    if (a0 && func_ov019_0215aa54_inline(a0)) {
-        func_ov019_0215aa54_inline2(a0, &b0);
-        if (func_0200b890(a1, &a0->mCameraPos, &b0) < a2) {
-            return 1;
+    if (control && IsTouchDown_inline(control)) {
+        CopyTouchPoint_inline(control, &touchPoint);
+        if (func_0200b890(point, &control->mCameraPos, &touchPoint) < maxDistanceSq) {
+            return TRUE;
         }
     }
-    return 0;
+    return FALSE;
 }
 
-struct Unk020ca3a8 *data_ov019_0215f6b0;
-struct Unkov019_0215ee18Z *data_ov019_0215f6b8;
-struct Unkov019_0215f6bc data_ov019_0215f6bc;
-struct Unk020ca3a8 *data_ov019_0215f6ac;
-struct Unk020ca3a8 *data_ov019_0215f6a4;
+struct Unk020ca3a8 *gTestRoomBallModelRes;
+struct TestRoomWork *gTestRoom;
+struct TestRoomObjects gTestRoomObjects;
+struct Unk020ca3a8 *gTestRoomCubeModelRes;
+struct Unk020ca3a8 *gTestRoomHoopModelRes;

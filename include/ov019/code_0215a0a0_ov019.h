@@ -8,9 +8,9 @@
 #include "code_020748c0.h"
 
 struct ItemObject;
-struct Unk0215cf7cB;
+struct RopeWork;
 struct ModelObject;
-struct Unkov019_0215bee0X;
+struct StickWork;
 struct TestRoomControl;
 struct TestItem;
 struct DominoWork;
@@ -68,8 +68,8 @@ struct TestItem {
     union {
         /* ac */ Vec3 *mWorkVecs;
         /* ac */ struct DominoWork *mDominoWork;
-        /* ac */ struct Unk0215cf7cB *mRopeWork;
-        /* ac */ struct Unkov019_0215bee0X *mStickWork;
+        /* ac */ struct RopeWork *mRopeWork;
+        /* ac */ struct StickWork *mStickWork;
     };
 };
 

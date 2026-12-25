@@ -183,8 +183,8 @@ static inline s32 LerpFixed_inline(s32 start, s32 goal, s32 weight) {
     return start + MUL_FIXED12_ROUNDED(weight, goal - start);
 }
 
-static inline void func_ov019_0215cf7c_inline2(Vec3 *a0, s32 a1) {
-    a0->x = MulFixedRounded_inline(a0->x, a1);
-    a0->y = MulFixedRounded_inline(a0->y, a1);
-    a0->z = MulFixedRounded_inline(a0->z, a1);
+static inline void ScaleRopeVec_inline(Vec3 *vec, s32 factor) {
+    vec->x = MulFixedRounded_inline(vec->x, factor);
+    vec->y = MulFixedRounded_inline(vec->y, factor);
+    vec->z = MulFixedRounded_inline(vec->z, factor);
 }

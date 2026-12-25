@@ -69,7 +69,7 @@ const struct OverlayEntry gOverlayEntries[30] = {
     {14, RunEventMessageScreen},
     {15, RunFieldViewer},
     {16, RunGridEditor},
-    {19, (s32(*)()) func_ov019_0215ed38},
+    {19, (s32(*)()) RunTestRoom},
     {20, RunAccessoryViewer},
     {21, RunObjTest},
     {22, func_ov022_0215a0a0},

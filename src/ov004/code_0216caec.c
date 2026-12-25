@@ -203,8 +203,8 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
         moveY = data_02159e94->mUnk_98;
         GetLeadCameraSideAxis(&sideShift);
         GetLeadCameraUpAxis(&upShift);
-        func_ov019_0215cf7c_inline2(&sideShift, moveX);
-        func_ov019_0215cf7c_inline2(&upShift, moveY);
+        ScaleRopeVec_inline(&sideShift, moveX);
+        ScaleRopeVec_inline(&upShift, moveY);
         VEC_Add(&sideShift, &upShift, &sideShift);
         if (lead->mUnk_a4 == TRUE && VEC_DotProduct(&sideShift, &lead->mUnk_cc) < 0 &&
             moveX * moveX + moveY * moveY > 100) {
@@ -244,7 +244,7 @@ void UpdateLead(struct Unkov004_0216d678 *lead) {
                     AddScaledVec3(FX_Div(radii[j], FX_Sqrt(value)), &apart, &push, &push);
                 }
             }
-            func_ov019_0215cf7c_inline2(&push, 0x200);
+            ScaleRopeVec_inline(&push, 0x200);
             func_020bd018((struct Unk020bcfb0 *) lead->mUnk_88, i, &push);
         }
         if (lead->mUnk_e0 == FALSE && func_ov004_0216c5e0() != 0) {

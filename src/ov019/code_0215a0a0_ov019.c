@@ -172,43 +172,43 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
     if ((u16) (gKeyState.mPressed & 1) != 0) {
         prevKind = control->mItemKind;
         switch (prevKind) {
-            case 1:
-                control->mItemKind = 7;
+            case TEST_ITEM_BALL:
+                control->mItemKind = TEST_ITEM_DOMINO;
                 break;
-            case 7:
-                control->mItemKind = 1;
+            case TEST_ITEM_DOMINO:
+                control->mItemKind = TEST_ITEM_BALL;
                 break;
             default:
-                control->mItemKind = 1;
+                control->mItemKind = TEST_ITEM_BALL;
                 break;
         }
-        for (i = 0; i < 0x32; i++) {
-            item = func_ov019_0215b3e4(i);
+        for (i = 0; i < TEST_ITEM_COUNT; i++) {
+            item = GetTestItem(i);
             if (item != NULL) {
-                func_ov019_0215ae38(item);
+                ResetTestItem(item);
             }
         }
         isKeyPressed = TRUE;
     }
     itemKind = control->mItemKind;
     switch (itemKind) {
-        case 1:
-            ball = func_ov019_0215b3e4(0);
+        case TEST_ITEM_BALL:
+            ball = GetTestItem(0);
             if (ball == NULL) {
                 return;
             }
             if (ball != NULL && isKeyPressed != 0) {
                 control->mItemIndex = 0;
-                func_ov019_0215ae5c(ball, control->mIndex);
-                func_ov019_0215b1d4(ball, 1);
-                func_ov019_0215b1cc(ball, 2);
+                SetTestItemControlIndex(ball, control->mIndex);
+                RequestTestItemKind(ball, TEST_ITEM_BALL);
+                SetTestItemState(ball, 2);
             }
-            if ((func_ov019_0215ae68(ball) == 0 || func_ov019_0215ae68(ball) == 7) && control->mTouchPressed != 0) {
+            if ((GetTestItemState(ball) == 0 || GetTestItemState(ball) == 7) && control->mTouchPressed != 0) {
                 control->mItemIndex = 0;
-                func_ov019_0215ae5c(ball, control->mIndex);
-                func_ov019_0215b1cc(ball, 2);
+                SetTestItemControlIndex(ball, control->mIndex);
+                SetTestItemState(ball, 2);
             }
-            if (func_ov019_0215ae68(ball) != 6) {
+            if (GetTestItemState(ball) != 6) {
                 return;
             }
             flatForward = camera->mForward;
@@ -249,8 +249,8 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             sidePtr = &camera->mSide;
             func_02006a20(sidePtr, sidePtr);
             return;
-        case 5:
-            rope = func_ov019_0215b3e4(0);
+        case TEST_ITEM_ROPE:
+            rope = GetTestItem(0);
             if (rope == NULL) {
                 return;
             }
@@ -258,17 +258,17 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 return;
             }
             control->mItemIndex = 0;
-            func_ov019_0215ae5c(rope, control->mIndex);
-            func_ov019_0215b1d4(rope, 5);
-            func_ov019_0215b1cc(rope, 3);
+            SetTestItemControlIndex(rope, control->mIndex);
+            RequestTestItemKind(rope, TEST_ITEM_ROPE);
+            SetTestItemState(rope, 3);
             return;
-        case 7:
+        case TEST_ITEM_DOMINO:
             if (isKeyPressed != 0) {
                 for (index = 0; index < 0x32; index++) {
-                    domino = func_ov019_0215b3e4(index);
-                    func_ov019_0215ae5c(domino, control->mIndex);
-                    func_ov019_0215b1d4(domino, 7);
-                    func_ov019_0215b1cc(domino, 0);
+                    domino = GetTestItem(index);
+                    SetTestItemControlIndex(domino, control->mIndex);
+                    RequestTestItemKind(domino, TEST_ITEM_DOMINO);
+                    SetTestItemState(domino, 0);
                 }
             }
             if ((u16) (gKeyState.mPressed & 0x400) != 0) {
@@ -282,13 +282,13 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             if (control->mTouchPressed != 0 && pickedMode == 2) {
                 control->mPrevItemIndex = control->mItemIndex;
                 control->mItemIndex++;
-                if (control->mItemIndex >= 0x32) {
+                if (control->mItemIndex >= TEST_ITEM_COUNT) {
                     control->mItemIndex = 0;
                 }
-                droppedDomino = func_ov019_0215b3e4(control->mItemIndex);
-                func_ov019_0215b3e4(control->mPrevItemIndex);
+                droppedDomino = GetTestItem(control->mItemIndex);
+                GetTestItem(control->mPrevItemIndex);
                 if (droppedDomino != NULL) {
-                    func_ov019_0215b1cc(droppedDomino, 3);
+                    SetTestItemState(droppedDomino, 3);
                 }
             }
             isTouchPressed = control->mTouchPressed;
@@ -358,8 +358,8 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
             sideNorm = &camera->mSide;
             func_02006a20(sideNorm, sideNorm);
             return;
-        case 8:
-            stick = func_ov019_0215b3e4(0);
+        case TEST_ITEM_STICK:
+            stick = GetTestItem(0);
             if (stick == NULL) {
                 return;
             }
@@ -367,12 +367,12 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 return;
             }
             control->mItemIndex = 0;
-            func_ov019_0215ae5c(stick, control->mIndex);
-            func_ov019_0215b1d4(stick, 8);
-            func_ov019_0215b1cc(stick, 2);
+            SetTestItemControlIndex(stick, control->mIndex);
+            RequestTestItemKind(stick, TEST_ITEM_STICK);
+            SetTestItemState(stick, 2);
             return;
-        case 9:
-            assemblyBase = func_ov019_0215b3e4(0);
+        case TEST_ITEM_ASSEMBLY_BASE:
+            assemblyBase = GetTestItem(0);
             if (assemblyBase == NULL) {
                 return;
             }
@@ -380,15 +380,15 @@ void UpdateTestRoomControl(struct TestRoomControl *control) {
                 return;
             }
             control->mItemIndex = 0;
-            func_ov019_0215ae5c(assemblyBase, control->mIndex);
-            func_ov019_0215b1d4(assemblyBase, 9);
-            func_ov019_0215b1cc(assemblyBase, 2);
+            SetTestItemControlIndex(assemblyBase, control->mIndex);
+            RequestTestItemKind(assemblyBase, TEST_ITEM_ASSEMBLY_BASE);
+            SetTestItemState(assemblyBase, 2);
             return;
-        case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 6:
+        case TEST_ITEM_NONE:
+        case TEST_ITEM_HOOP_BOARD:
+        case TEST_ITEM_HOOP:
+        case TEST_ITEM_RIM_MARKER:
+        case TEST_ITEM_ROPE_LINK:
         default:
             return;
     }
