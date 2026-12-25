@@ -3,7 +3,7 @@
 #include "code_02006fd8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "code_0208e824.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "main/code_020cba04.h"
 #include "main/code_020cbdac.h"
 #include "main/code_020cd9f0.h"

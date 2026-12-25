@@ -3202,7 +3202,7 @@ libs/NitroSDK/fs/src/code_020a7924.c:
     .text       start:0x020a7924 end:0x020a7af4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020a7af4.c:
+src/DogCamera/camera_orbit.c:
     complete
     .text       start:0x020a7af4 end:0x020a7ea0
     .data       start:0x0213e8f0 end:0x0213e900
@@ -3303,7 +3303,7 @@ libs/NitroSDK/fs/src/code_020b1bec.c:
     .text       start:0x020b1bec end:0x020b23f4
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b23f4.c:
+src/DogCamera/camera_dog_search.c:
     complete
     .text       start:0x020b23f4 end:0x020b2a54
 
@@ -3338,12 +3338,12 @@ src/Camera/title_and_free_camera.c:
     .data       start:0x0213eec0 end:0x0213eedc
 
 // provisional: file name and boundaries
-src/main/code_020b89fc.c:
+src/DogCamera/dog_camera_update.c:
     complete
     .text       start:0x020b89fc end:0x020b9384
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020b9384.c:
+src/DogCamera/dog_camera_requests.c:
     complete
     .text       start:0x020b9384 end:0x020b970c
     .data       start:0x0213eedc end:0x0213eee0
@@ -3366,17 +3366,17 @@ src/Camera/camera_path_playback.c:
     .text       start:0x020ba364 end:0x020bafac
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bafac.c:
+src/DogCamera/dog_camera_idle_modes.c:
     complete
     .text       start:0x020bafac end:0x020bbab0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bbab0.c:
+src/DogCamera/item_category_camera.c:
     complete
     .text       start:0x020bbab0 end:0x020bbd7c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bbd7c.c:
+src/DogCamera/item_state_camera.c:
     complete
     .text       start:0x020bbd7c end:0x020bc448
     .data       start:0x0213ef14 end:0x0213ef80
@@ -3398,7 +3398,7 @@ src/Camera/agility_follow_camera.c:
     .data       start:0x021402c4 end:0x021402d0
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020bd3bc.c:
+src/DogCamera/agility_view_setup.c:
     complete
     .text       start:0x020bd3bc end:0x020bd6c4
 
@@ -3452,12 +3452,12 @@ libs/NitroSDK/fs/src/code_020c1b80.c:
     .bss        start:0x02156f0c end:0x02156f7c
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c1ce0.c:
+src/DogCamera/scene_camera_shots.c:
     complete
     .text       start:0x020c1ce0 end:0x020c2124
 
 // provisional: file name and boundaries
-libs/NitroSDK/fs/src/code_020c2124.c:
+src/DogCamera/disc_contest_camera.c:
     complete
     .text       start:0x020c2124 end:0x020c260c
     .data       start:0x02140bbc end:0x02140bcc

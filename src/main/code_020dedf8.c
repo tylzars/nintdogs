@@ -1,7 +1,7 @@
 #include "main/code_020dedf8.h"
 #include "code_020039b8.h"
 #include "Camera/field_camera_creation.h"
-#include "code_020b9384.h"
+#include "DogCamera/dog_camera_requests.h"
 #include "main/code_020d2aa8.h"
 #include "main/code_020df848.h"
 #include "main/code_020df8dc.h"

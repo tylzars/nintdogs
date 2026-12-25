@@ -4,7 +4,7 @@
 #include "vector_length_and_normalize.h"
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_control.h"
-#include "code_020a7af4.h"
+#include "DogCamera/camera_orbit.h"
 #include "Camera/camera_editor_view.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"

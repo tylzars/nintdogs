@@ -1,6 +1,6 @@
 #include "Camera/field_camera_creation.h"
-#include "code_020b23f4.h"
-#include "code_020bafac.h"
+#include "DogCamera/camera_dog_search.h"
+#include "DogCamera/dog_camera_idle_modes.h"
 #include "Camera/camera_editor_view.h"
 #include "code_020c089c.h"
 

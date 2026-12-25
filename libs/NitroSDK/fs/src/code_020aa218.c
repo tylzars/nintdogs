@@ -14,7 +14,7 @@
 #include "code_020b0e44.h"
 #include "code_020a9624.h"
 #include "code_020aff08.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "main/code_020c8354.h"
 #include "resource_name_lookup.h"
 #include "code_020a8a94.h"

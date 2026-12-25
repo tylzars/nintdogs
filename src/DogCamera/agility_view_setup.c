@@ -2,7 +2,7 @@
 #include "code_02009bc0.h"
 #include "vector_multiply_add.h"
 #include "Camera/field_camera_control.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "Camera/fixed_eye_dog_views.h"
 #include "itcm/code_01ff8058.h"
 #include "sin_cos_table.h"

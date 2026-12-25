@@ -1,5 +1,5 @@
 #include "code_020033f8.h"
-#include "code_020bd3bc.h"
+#include "DogCamera/agility_view_setup.h"
 
 struct WirelessLinkWork *gWirelessLink;
 

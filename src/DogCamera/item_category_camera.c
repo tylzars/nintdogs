@@ -1,6 +1,6 @@
-#include "code_020bbab0.h"
-#include "code_020bbd7c.h"
-#include "code_020bafac.h"
+#include "DogCamera/item_category_camera.h"
+#include "DogCamera/item_state_camera.h"
+#include "DogCamera/dog_camera_idle_modes.h"
 #include "code_020a60fc.h"
 #include "main/code_020dc7dc.h"
 

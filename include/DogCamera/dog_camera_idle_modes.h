@@ -1,8 +1,8 @@
 #pragma once
 
 #include "code_0200615c.h"
-#include "code_020a7af4.h"
-#include "code_020b9384.h"
+#include "DogCamera/camera_orbit.h"
+#include "DogCamera/dog_camera_requests.h"
 #include "Camera/camera_editor.h"
 
 #define DOG_CAMERA_VIEW_FRAME_COUNT 0x4b0

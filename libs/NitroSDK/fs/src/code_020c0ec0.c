@@ -9,7 +9,7 @@
 #include "block_transfer_bitmap_math.h"
 #include "block_transfer_own_id.h"
 #include "code_02080f80.h"
-#include "code_020bd3bc.h"
+#include "DogCamera/agility_view_setup.h"
 #include "tick_counter_timer_reservation.h"
 
 #define BLOCK_ID 0x438

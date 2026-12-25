@@ -2,7 +2,7 @@
 #include "Dog/dog_particle_emitters.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "code_0208e824.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "main/code_020ce1d4.h"
 #include "main/code_020ce6d0.h"
 #include "main/code_020d0928.h"

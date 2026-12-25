@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 
 struct ItemObject;
 struct RestRotation;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "matrix_4x3_axis_inverse.h"
 
 struct ItemObject;

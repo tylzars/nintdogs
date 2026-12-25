@@ -2,8 +2,8 @@
 #include "vector_length_and_normalize.h"
 #include "Camera/field_camera_control.h"
 #include "code_020a7924.h"
-#include "code_020b23f4.h"
-#include "code_020bafac.h"
+#include "DogCamera/camera_dog_search.h"
+#include "DogCamera/dog_camera_idle_modes.h"
 #include "itcm/code_01ff8058.h"
 
 // Camera path editor: nothing in the game stores its path, or a command other than -1.

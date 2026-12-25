@@ -1,6 +1,6 @@
 #pragma once
 
-#include "code_020bd3bc.h"
+#include "DogCamera/agility_view_setup.h"
 #include "code_020bd6c4.h"
 #include "code_020bde30.h"
 

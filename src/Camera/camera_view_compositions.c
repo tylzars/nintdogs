@@ -2,7 +2,7 @@
 #include "code_02009bc0.h"
 #include "vector_add_subtract_dot.h"
 #include "code_020a7924.h"
-#include "code_020a7af4.h"
+#include "DogCamera/camera_orbit.h"
 #include "Camera/camera_spline_math.h"
 #include "fixed_arctangent.h"
 #include "itcm/code_01ff8058.h"

@@ -12,7 +12,7 @@
 #include "main/code_02113760.h"
 #include "main/code_0211194c.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 
 void UpdatePianoItemSound(struct ItemObject *item) {
     UpdateItemSound(&item->mSound, NULL);

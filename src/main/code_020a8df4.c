@@ -4,7 +4,7 @@
 #include "vector_cross_product.h"
 #include "vector_add_subtract_dot.h"
 #include "itcm/code_01ff8058.h"
-#include "code_020a7af4.h"
+#include "DogCamera/camera_orbit.h"
 #include "code_020a7924.h"
 
 // Turns an item with an upright axis to the mouth and records the grip.

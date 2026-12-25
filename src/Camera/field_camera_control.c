@@ -1,12 +1,12 @@
 #include "Camera/field_camera_control.h"
-#include "code_020a7af4.h"
-#include "code_020b23f4.h"
-#include "code_020b9384.h"
-#include "code_020bbd7c.h"
+#include "DogCamera/camera_orbit.h"
+#include "DogCamera/camera_dog_search.h"
+#include "DogCamera/dog_camera_requests.h"
+#include "DogCamera/item_state_camera.h"
 #include "code_020bc788.h"
-#include "code_020c2124.h"
+#include "DogCamera/disc_contest_camera.h"
 #include "code_020c348c.h"
-#include "main/code_020b89fc.h"
+#include "DogCamera/dog_camera_update.h"
 #include "Camera/show_and_meet_cameras.h"
 
 struct FieldCamera *gFieldCamera;

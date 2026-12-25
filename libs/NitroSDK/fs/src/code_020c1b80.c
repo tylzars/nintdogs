@@ -1,8 +1,8 @@
 #include "code_020c1b80.h"
-#include "code_020c1ce0.h"
+#include "DogCamera/scene_camera_shots.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
-#include "code_020bd3bc.h"
+#include "DogCamera/agility_view_setup.h"
 #include "code_020c0ec0.h"
 
 UserGameInfo gBlockGameInfo;

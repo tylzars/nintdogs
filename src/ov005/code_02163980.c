@@ -3,7 +3,7 @@
 #include "code_020033f8.h"
 #include "code_020a6ff8.h"
 #include "code_020a7ea0.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "vector_distance.h"
 #include "itcm/code_01ff8058.h"
 #include "ov005/code_02160ecc.h"

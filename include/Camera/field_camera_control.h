@@ -3,8 +3,8 @@
 #include "main/code_020c9720.h"
 #include "Camera/camera_editor.h"
 #include "code_020bc448.h"
-#include "code_020bd3bc.h"
-#include "code_020c1ce0.h"
+#include "DogCamera/agility_view_setup.h"
+#include "DogCamera/scene_camera_shots.h"
 #include "code_020c27d0.h"
 
 // values of FieldCamera mControl and mNextControl

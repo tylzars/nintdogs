@@ -1,5 +1,5 @@
 #include "card_enable_and_result.h"
-#include "code_020bd3bc.h"
+#include "DogCamera/agility_view_setup.h"
 #include "allowed_channel_query.h"
 #include "dispersion_scan_period.h"
 #include "link_level_beacon_period.h"

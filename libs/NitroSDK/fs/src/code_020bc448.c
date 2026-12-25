@@ -4,7 +4,7 @@
 #include "vector_add_subtract_dot.h"
 #include "Camera/field_camera_control.h"
 #include "code_020a60fc.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "Camera/camera_editor_view.h"
 #include "code_020bc788.h"
 #include "main/code_020dc7dc.h"

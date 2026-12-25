@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_archive_setup.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 
 struct ItemObject;
 

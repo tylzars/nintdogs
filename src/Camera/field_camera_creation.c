@@ -2,7 +2,7 @@
 #include "code_020033f8.h"
 #include "code_020a60fc.h"
 #include "code_020a6ff8.h"
-#include "code_020a7af4.h"
+#include "DogCamera/camera_orbit.h"
 #include "sin_cos_table.h"
 #include "code_0200658c.h"
 

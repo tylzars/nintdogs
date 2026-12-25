@@ -1,9 +1,9 @@
 #include "Camera/agility_follow_camera.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "vector_length_and_normalize.h"
-#include "code_020b23f4.h"
+#include "DogCamera/camera_dog_search.h"
 #include "Camera/camera_editor_view.h"
-#include "code_020bd3bc.h"
+#include "DogCamera/agility_view_setup.h"
 
 s32 gAgilityFollowBlendBase = 0x52;
 s32 gAgilityFollowBlendPerSpeed = 0x19a;

@@ -1,7 +1,7 @@
 #include "code_020c348c.h"
 #include "code_020c3b7c.h"
 #include "vector_add_subtract_dot.h"
-#include "code_020a7af4.h"
+#include "DogCamera/camera_orbit.h"
 #include "code_020a7ea0.h"
 #include "code_020aff08.h"
 #include "code_020b0e44.h"
