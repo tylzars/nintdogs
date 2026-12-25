@@ -1,14 +1,14 @@
 #include "main/code_0210a4f4.h"
 #include "main/code_0210af18.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020cba04.h"
-#include "main/code_020cbdac.h"
-#include "main/code_020ece5c.h"
+#include "Text/message_file_lookup.h"
+#include "Text/message_file_loading.h"
+#include "Text/decimal_number_text.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "tick_counter_timer_reservation.h"
 #include "Dog/npc_dog_table.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 
 #define NPC_TOPIC_TRAIT 0
 #define NPC_TOPIC_KIND 1

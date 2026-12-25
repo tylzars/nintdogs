@@ -2,7 +2,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/keep_item_display.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "Menu/keyboard_layout_setup.h"
 
 BOOL IsScriptNextPressed(void) {

@@ -6,7 +6,7 @@
 #include "Graphics/vram_upload_queue.h"
 #include "Sound/sound_effect_players.h"
 #include "System/game_file_loading.h"
-#include "main/code_020cba04.h"
+#include "Text/message_file_lookup.h"
 #include "Save/walk_hotel_friend_records.h"
 #include "Save/save_block_loading.h"
 #include "System/overlay_and_font_loading.h"

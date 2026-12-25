@@ -5,7 +5,7 @@
 #include "House/home_field_states.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "Menu/message_window_slides.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyWalkReturnText[2] = {0, 0};

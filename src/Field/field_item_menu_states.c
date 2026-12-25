@@ -14,7 +14,7 @@
 #include "Save/walk_hotel_friend_records.h"
 #include "Menu/message_window_slides.h"
 #include "System/system_globals_setup.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyMessageInsert[2] = {0, 0};

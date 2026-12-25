@@ -1,5 +1,5 @@
-#include "main/code_020cba04.h"
-#include "main/code_020cad58.h"
+#include "Text/message_file_lookup.h"
+#include "Text/message_tags_and_metrics.h"
 #include "Script/script_window_text.h"
 
 #define FLOW_NODE_MESSAGE 1

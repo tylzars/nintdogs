@@ -1,4 +1,4 @@
-#include "code_02005e68.h"
+#include "Text/debug_text_screen.h"
 #include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Input/key_state_and_streams.h"

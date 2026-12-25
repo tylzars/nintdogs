@@ -1,5 +1,5 @@
 #include "microphone_result_store_callback.h"
-#include "code_02005e68.h"
+#include "Text/debug_text_screen.h"
 #include "System/game_heap_helpers.h"
 #include "Graphics/oam_cell_loading.h"
 #include "palette_obj_oam_loading.h"

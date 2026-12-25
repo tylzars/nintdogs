@@ -2,7 +2,7 @@
 #include "System/game_heap_helpers.h"
 #include "System/debug_monitor.h"
 #include "Save/owner_profile_settings.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/keep_item_display.h"
 #include "Script/script_tag_text.h"
 #include "Graphics/cell_priority_reset.h"

@@ -8,7 +8,7 @@
 #include "Shop/recycle_group_scene_setup.h"
 #include "Menu/message_window_slides.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "Menu/dog_select_scene.h"
 
 struct SceneHandlers gRecycleGroupSceneHandlers = {0,

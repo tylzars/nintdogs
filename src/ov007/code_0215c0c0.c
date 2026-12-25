@@ -1,6 +1,6 @@
 #include "ov007/code_0215c0c0.h"
 #include "ov007/code_0215b578.h"
-#include "code_02005e68.h"
+#include "Text/debug_text_screen.h"
 #include "memory_copy_fill_and_search.h"
 #include "block_transfer_child_receive.h"
 #include "block_transfer_parent_receive.h"

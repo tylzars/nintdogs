@@ -8,10 +8,10 @@
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "Menu/keyboard_scene_fades.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "Menu/console_scene_switching.h"
 #include "vram_bank_assign.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 
 #pragma explicit_zero_data on
 u16 gEmptyInsertText[2] = L"";

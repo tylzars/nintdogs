@@ -5,9 +5,9 @@
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
 #include "Menu/keyboard_scene_fades.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "Menu/message_window_slides.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 #include "Menu/keyboard_roman_input.h"
 
 #pragma explicit_zero_data on

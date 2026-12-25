@@ -19,7 +19,7 @@
 #include "Menu/message_window_slides.h"
 #include "Menu/console_scene_switching.h"
 #include "System/system_globals_setup.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 
 #define NET_CONNECT_STEP_WAIT_HW_OFF 0
 #define NET_CONNECT_STEP_ASK 1

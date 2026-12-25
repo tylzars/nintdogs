@@ -13,10 +13,10 @@
 #include "Menu/keep_button_update.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/keyboard_scene_fades.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "Menu/keyboard_roman_input.h"
 #include "Menu/message_window_slides.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 
 // Runs the new puppy tutorial: naming the dog and teaching it its first trick.
 void UpdateTutorialStep(struct FieldControl *control) {

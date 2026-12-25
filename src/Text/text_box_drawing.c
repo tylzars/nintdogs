@@ -1,8 +1,8 @@
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "layout_label_position.h"
-#include "main/code_020cba04.h"
+#include "Text/message_file_lookup.h"
 #include "System/overlay_and_font_loading.h"
-#include "main/code_020f240c.h"
+#include "Text/obj_text_box_setup.h"
 #include "vram_transfer_queue.h"
 #include "Menu/console_scene_switching.h"
 

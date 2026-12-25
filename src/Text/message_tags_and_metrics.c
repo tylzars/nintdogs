@@ -1,6 +1,6 @@
-#include "main/code_020cad58.h"
+#include "Text/message_tags_and_metrics.h"
 #include "font_canvas_glyph_draw.h"
-#include "main/code_020cba04.h"
+#include "Text/message_file_lookup.h"
 
 struct FlowNode *GetFlowNode(struct MessageFile *file, s32 index) {
     return &file->mFlowNodes[index];

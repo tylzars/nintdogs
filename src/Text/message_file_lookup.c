@@ -1,6 +1,6 @@
-#include "main/code_020cba04.h"
-#include "main/code_020cbdac.h"
-#include "main/code_020cad58.h"
+#include "Text/message_file_lookup.h"
+#include "Text/message_file_loading.h"
+#include "Text/message_tags_and_metrics.h"
 
 #define MESSAGE_SECTION_INF1 0x31464e49
 #define MESSAGE_SECTION_DAT1 0x31544144

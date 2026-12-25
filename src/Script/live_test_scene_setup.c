@@ -1,6 +1,6 @@
 #include "Script/live_test_scene_setup.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "Field/field_state_control.h"

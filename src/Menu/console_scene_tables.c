@@ -3,7 +3,7 @@
 #include "Shop/shop_detail_scene_setup.h"
 #include "Shop/item_shop_scene.h"
 #include "Menu/default_console_scene.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "Hotel/kennel_top_scene.h"
 #include "Menu/main_menu_scene.h"
 #include "Menu/info_screen_scene.h"

@@ -1,6 +1,6 @@
 #include "Shop/recycle_group_scene_setup.h"
 #include "System/overlay_and_font_loading.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "Shop/recycle_group_scene.h"

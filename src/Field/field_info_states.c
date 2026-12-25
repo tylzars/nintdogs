@@ -14,7 +14,7 @@
 #include "registers.h"
 #include "Menu/console_scene_switching.h"
 #include "vram_bank_assign.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 
 // Frames waited for a press before the wait ends
 #define FIELD_MODE_8005_WAIT_FRAMES 0x2a30

@@ -3,7 +3,7 @@
 #include "System/debug_monitor.h"
 #include "Sound/sound_effect_players.h"
 #include "Save/friend_contest_records.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "color_blend_and_background_affine.h"

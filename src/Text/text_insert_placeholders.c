@@ -1,4 +1,4 @@
-#include "main/code_020ed0ac.h"
+#include "Text/text_insert_placeholders.h"
 
 #define TEXT_TAG_OWNER_NAME 0x30000
 #define TEXT_TAG_DOG_NAME 0x30002

@@ -1,6 +1,6 @@
-#include "main/code_020f240c.h"
-#include "main/code_020f2664.h"
-#include "main/code_020f18dc.h"
+#include "Text/obj_text_box_setup.h"
+#include "Text/text_box_pool.h"
+#include "Text/text_box_drawing.h"
 #include "Contest/disc_end_panel.h"
 
 struct ObjShapeSize gObjShapeSizes[16] = {

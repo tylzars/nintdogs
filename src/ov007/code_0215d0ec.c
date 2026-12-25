@@ -1,6 +1,6 @@
 #include "ov007/code_0215d0ec.h"
 #include "ov007/code_0215ceb4.h"
-#include "code_02005e68.h"
+#include "Text/debug_text_screen.h"
 #include "System/game_heap_helpers.h"
 #include "Graphics/brightness_fades.h"
 #include "Graphics/display_settings_setup.h"

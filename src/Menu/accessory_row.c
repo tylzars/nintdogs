@@ -1,5 +1,5 @@
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/accessory_list_scene.h"
 #include "Sound/music_and_jingles.h"
 #include "Sound/sound_effect_players.h"

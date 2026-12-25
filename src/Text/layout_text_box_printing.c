@@ -1,11 +1,11 @@
-#include "main/code_020f130c.h"
+#include "Text/layout_text_box_printing.h"
 #include "Menu/info_screen_scene.h"
 #include "layout_label_position.h"
-#include "main/code_020cab80.h"
-#include "main/code_020cad58.h"
+#include "Text/dog_name_inserts.h"
+#include "Text/message_tags_and_metrics.h"
 #include "System/overlay_and_font_loading.h"
-#include "main/code_020f18dc.h"
-#include "main/code_020f2664.h"
+#include "Text/text_box_drawing.h"
+#include "Text/text_box_pool.h"
 
 void PrintTextBoxAt(s32 layer, struct LabelLayout *labelLayout, s32 boxKey, s32 labelIndex, s32 posX, s32 posY,
                     u16 *text) {

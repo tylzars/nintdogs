@@ -5,7 +5,7 @@
 #include "Item/item_table.h"
 #include "Save/trick_and_item_records.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "Graphics/oam_cell_loading.h"
 
 struct LayoutCell *gLastLayoutCell;

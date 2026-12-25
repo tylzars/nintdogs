@@ -1,7 +1,7 @@
-#include "main/code_020cab80.h"
-#include "main/code_020cad58.h"
-#include "main/code_020cba04.h"
-#include "main/code_020cbdac.h"
+#include "Text/dog_name_inserts.h"
+#include "Text/message_tags_and_metrics.h"
+#include "Text/message_file_lookup.h"
+#include "Text/message_file_loading.h"
 #include "font_canvas_glyph_draw.h"
 
 u16 *DrawTaggedTextProportional(struct TagResult *result, struct Font *font, struct TextCanvas *canvas,

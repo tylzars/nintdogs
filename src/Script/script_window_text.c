@@ -1,6 +1,6 @@
 #include "Script/script_window_text.h"
-#include "main/code_020cad58.h"
-#include "main/code_020cba04.h"
+#include "Text/message_tags_and_metrics.h"
+#include "Text/message_file_lookup.h"
 
 BOOL TryHurryScriptWindow(struct ScriptWindow *window) {
     BOOL hurried;

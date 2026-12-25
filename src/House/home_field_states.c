@@ -4,8 +4,8 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "Sound/sound_effect_players.h"
 #include "DogCamera/camera_dog_search.h"
-#include "main/code_020cba04.h"
-#include "main/code_020cbdac.h"
+#include "Text/message_file_lookup.h"
+#include "Text/message_file_loading.h"
 #include "Save/walk_hotel_friend_records.h"
 #include "Save/unlock_reward_records.h"
 #include "System/overlay_and_font_loading.h"
@@ -18,7 +18,7 @@
 #include "Menu/message_window_slides.h"
 #include "Menu/console_scene_switching.h"
 #include "Item/item_table.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 #include "Item/item_icons_and_counts.h"
 
 #pragma explicit_zero_data on

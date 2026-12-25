@@ -1,7 +1,7 @@
 #pragma once
 
 #include "sound_archive_setup.h"
-#include "main/code_020cba04.h"
+#include "Text/message_file_lookup.h"
 #include "Script/script_window_text.h"
 
 struct EventMessageScreen {

@@ -1,6 +1,6 @@
 #include "Menu/keyboard_scene_fades.h"
 #include "Menu/console_frame_update.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/console_scene_switching.h"
 #include "Menu/keyboard_layout_setup.h"
 

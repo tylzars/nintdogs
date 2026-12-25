@@ -6,7 +6,7 @@
 #include "Shop/item_shop_scene.h"
 #include "System/overlay_and_font_loading.h"
 #include "Menu/console_frame_update.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "Dog/dog_slot_lookup.h"

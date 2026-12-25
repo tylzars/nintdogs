@@ -4,7 +4,7 @@
 #include "Shop/shop_detail_scene_setup.h"
 #include "Shop/dog_color_select_scene.h"
 #include "System/overlay_and_font_loading.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/item_group_scene.h"
 #include "Menu/console_file_lookup.h"
@@ -20,7 +20,7 @@
 #include "Menu/console_scene_switching.h"
 #include "layout_label_position.h"
 #include "Field/field_state_control.h"
-#include "main/code_020cab80.h"
+#include "Text/dog_name_inserts.h"
 #include "Menu/dog_select_scene.h"
 
 #define CONSOLE_ARCHIVE_SHOP_NORMAL 0x1d

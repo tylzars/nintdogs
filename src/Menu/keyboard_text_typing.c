@@ -1,5 +1,5 @@
 #include "layout_rect_hit_test.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Sound/interface_sound_effects.h"
 #include "Menu/keyboard_layout_setup.h"
 #include "Menu/keyboard_char_tables.h"

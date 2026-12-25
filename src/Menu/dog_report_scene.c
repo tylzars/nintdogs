@@ -1,12 +1,12 @@
 #include "Menu/dog_report_scene.h"
 #include "System/frame_loop_and_fading.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020cba04.h"
-#include "main/code_020cbdac.h"
-#include "main/code_020ece5c.h"
+#include "Text/message_file_lookup.h"
+#include "Text/message_file_loading.h"
+#include "Text/decimal_number_text.h"
 #include "Menu/console_frame_update.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/console_file_lookup.h"
 
 struct SceneHandlers gDogReportSceneHandlers = {0,

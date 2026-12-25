@@ -1,4 +1,4 @@
-#include "main/code_020ece5c.h"
+#include "Text/decimal_number_text.h"
 #include "Field/tutorial_start_states.h"
 #include "Graphics/cell_layout_geometry.h"
 

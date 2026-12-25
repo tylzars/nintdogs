@@ -6,7 +6,7 @@
 #include "Sound/sound_setup_and_voices.h"
 #include "Sound/sound_effect_players.h"
 #include "System/game_file_loading.h"
-#include "main/code_020cbdac.h"
+#include "Text/message_file_loading.h"
 #include "Save/save_block_loading.h"
 #include "System/overlay_and_font_loading.h"
 #include "Menu/message_window_slides.h"

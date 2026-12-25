@@ -1,7 +1,7 @@
 #include "System/debug_monitor.h"
 #include "System/ease_curves.h"
 #include "System/clock_and_touch.h"
-#include "code_02005e68.h"
+#include "Text/debug_text_screen.h"
 #include "System/game_heap_helpers.h"
 #include "sub_ext_palette_sizes.h"
 #include "clear_image_sub_bg_sizes.h"

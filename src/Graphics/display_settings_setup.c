@@ -1,6 +1,6 @@
 #include "Graphics/display_settings_setup.h"
 #include "System/game_heap_helpers.h"
-#include "code_02005e68.h"
+#include "Text/debug_text_screen.h"
 #include "graphics_init_and_modes.h"
 #include "registers.h"
 #include "interrupt_wait_handlers.h"

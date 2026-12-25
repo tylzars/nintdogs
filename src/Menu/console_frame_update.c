@@ -2,7 +2,7 @@
 #include "System/frame_loop_and_fading.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Menu/console_scene_switching.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/item_group_scene.h"
 #include "Menu/wallpaper_scene.h"
 #include "vram_transfer_queue.h"

@@ -1,7 +1,7 @@
 #include "Menu/home_clock_scene.h"
 #include "Camera/field_camera_control.h"
 #include "Save/unlock_reward_records.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/console_file_lookup.h"
 #include "Menu/home_scene_buttons.h"

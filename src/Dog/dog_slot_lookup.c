@@ -6,7 +6,7 @@
 #include "Save/trick_and_item_records.h"
 #include "tick_counter_timer_reservation.h"
 #include "Item/item_table.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 
 #define MID_BAND_FRAMES_MAX 0xffff
 

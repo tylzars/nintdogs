@@ -9,7 +9,7 @@
 #include "Save/save_block_loading.h"
 #include "Item/item_table.h"
 #include "Dog/dog_manager_and_behavior.h"
-#include "main/code_020fe530.h"
+#include "Text/keyboard_request_text.h"
 #include "real_time_clock_requests.h"
 #define WALK_REST_SECONDS 0x708
 

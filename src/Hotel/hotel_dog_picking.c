@@ -1,5 +1,5 @@
 #include "Hotel/hotel_dog_picking.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/item_group_scene.h"
 #include "Dog/dog_slot_lookup.h"
 #include "Menu/console_scene_switching.h"

@@ -1,4 +1,4 @@
-#include "code_02005e68.h"
+#include "Text/debug_text_screen.h"
 #include "link_level_beacon_period.h"
 #include "wireless_status_read.h"
 #include "indication_and_port_callbacks.h"

@@ -1,6 +1,6 @@
 #include "Sound/sound_effect_players.h"
 #include "frame_heap_state_record.h"
-#include "main/code_020f18dc.h"
+#include "Text/text_box_drawing.h"
 #include "Menu/kept_button_slides.h"
 #include "Menu/item_group_scene.h"
 #include "Menu/console_file_lookup.h"

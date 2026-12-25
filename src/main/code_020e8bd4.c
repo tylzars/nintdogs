@@ -1,6 +1,6 @@
 #include "main/code_020e8bd4.h"
-#include "main/code_020cba04.h"
-#include "main/code_020cbdac.h"
+#include "Text/message_file_lookup.h"
+#include "Text/message_file_loading.h"
 #include "System/overlay_and_font_loading.h"
 #include "Field/field_state_control.h"
 #include "main/code_020e8aac.h"

@@ -264,7 +264,7 @@ src/Graphics/brightness_fades.c:
     .text       start:0x02005928 end:0x02005e68
 
 // provisional: file name and boundaries
-libs/NitroSDK/pm/src/code_02005e68.c:
+src/Text/debug_text_screen.c:
     complete
     .text       start:0x02005e68 end:0x0200615c
     .bss        start:0x0214cf54 end:0x0214d5e0
@@ -3690,22 +3690,22 @@ src/Graphics/model_object_setup.c:
     .text       start:0x020ca670 end:0x020cab80
 
 // provisional: file name and boundaries
-src/main/code_020cab80.c:
+src/Text/dog_name_inserts.c:
     complete
     .text       start:0x020cab80 end:0x020cad58
 
 // provisional: file name and boundaries
-src/main/code_020cad58.c:
+src/Text/message_tags_and_metrics.c:
     complete
     .text       start:0x020cad58 end:0x020cba04
 
 // provisional: file name and boundaries
-src/main/code_020cba04.c:
+src/Text/message_file_lookup.c:
     complete
     .text       start:0x020cba04 end:0x020cbdac
 
 // provisional: file name and boundaries
-src/main/code_020cbdac.c:
+src/Text/message_file_loading.c:
     complete
     .text       start:0x020cbdac end:0x020cbf5c
     .data       start:0x02143afc end:0x02143c0c
@@ -4073,12 +4073,12 @@ src/Field/field_info_states.c:
     .data       start:0x021445f4 end:0x021445f8
 
 // provisional: file name and boundaries
-src/main/code_020ece5c.c:
+src/Text/decimal_number_text.c:
     complete
     .text       start:0x020ece5c end:0x020ed0ac
 
 // provisional: file name and boundaries
-src/main/code_020ed0ac.c:
+src/Text/text_insert_placeholders.c:
     complete
     .text       start:0x020ed0ac end:0x020ed1e8
     .data       start:0x021446ac end:0x021447d8
@@ -4136,23 +4136,23 @@ src/Menu/info_screen_scene.c:
     .data       start:0x02144c2c end:0x02144ca0
 
 // provisional: file name and boundaries
-src/main/code_020f130c.c:
+src/Text/layout_text_box_printing.c:
     complete
     .text       start:0x020f130c end:0x020f18dc
 
 // provisional: file name and boundaries
-src/main/code_020f18dc.c:
+src/Text/text_box_drawing.c:
     complete
     .text       start:0x020f18dc end:0x020f240c
 
 // provisional: file name and boundaries
-src/main/code_020f240c.c:
+src/Text/obj_text_box_setup.c:
     complete
     .text       start:0x020f240c end:0x020f2664
     .data       start:0x02144ca0 end:0x02144ce0
 
 // provisional: file name and boundaries
-src/main/code_020f2664.c:
+src/Text/text_box_pool.c:
     complete
     .text       start:0x020f2664 end:0x020f30a4
     .bss        start:0x02159eb8 end:0x02159ebc
@@ -4324,7 +4324,7 @@ src/Menu/keyboard_layout_setup.c:
     .data       start:0x021452a0 end:0x02145598
 
 // provisional: file name and boundaries
-src/main/code_020fe530.c:
+src/Text/keyboard_request_text.c:
     complete
     .text       start:0x020fe530 end:0x020fea64
     .data       start:0x02145598 end:0x021455cc
