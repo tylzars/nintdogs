@@ -95,18 +95,13 @@ void EnterDogIdleWalkPoop(struct DogObject *dog) {
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
     offset = PickRandomBelow_inline(0x14) + 0x32;
-    if (PickRandomBelow_inline(2) != 0) {
+    if (PickRandomBelow_inline(2)) {
         offset = -offset;
     }
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    GetCameraRightAndBack_inline(&cameraRight, &cameraBack);
     AddScaledVec3(offset * 0x29, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;
-    AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
+    AddScaledVec3(-0xf03c, &cameraBack, faceTarget, faceTarget);
 }
 
 void EnterDogIdleCallFar(struct DogObject *dog) {
@@ -122,19 +117,14 @@ void EnterDogIdleCallFar(struct DogObject *dog) {
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
     offset = PickRandomBelow_inline(0x78) + 0x1e;
-    if (PickRandomBelow_inline(2) != 0) {
+    if (PickRandomBelow_inline(2)) {
         offset = -offset;
     }
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    GetCameraRightAndBack_inline(&cameraRight, &cameraBack);
     SetDogMoveTargetToPos(dog);
-    AddScaledVec3(offset * 0xfffffe66, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
+    AddScaledVec3(offset * -0x19a, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;
-    AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
+    AddScaledVec3(-0xf03c, &cameraBack, faceTarget, faceTarget);
     SetSettledDogTrickCandidate(dog, DOG_TRICK_FRONT_WAIT, 2);
 }
 
@@ -187,15 +177,10 @@ void EnterDogIdleCallNear(struct DogObject *dog) {
     SetDogWideCollisionPriority2(dog);
     AddDogToFrontRow(dog);
     offset = PickRandomBelow_inline(0x78) + 0x1e;
-    if (PickRandomBelow_inline(2) != 0) {
+    if (PickRandomBelow_inline(2)) {
         offset = -offset;
     }
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    GetCameraRightAndBack_inline(&cameraRight, &cameraBack);
     SetDogMoveTargetToPos(dog);
     AddScaledVec3(offset * 0x19a, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;

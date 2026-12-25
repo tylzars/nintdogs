@@ -10,80 +10,47 @@
 
 const s32 gWalkItemRadii[3] = {0x829, 0xa3d, 0x9c3};
 
-void InitWalkItem72(struct ItemObject *item, NNSFndHeapHandle heap) {
+static inline void InitWalkItem_inline(struct ItemObject *item, NNSFndHeapHandle heap, s32 itemId, s32 sizeIndex) {
     s32 *flag;
     s32 radius;
 
-    InitItem(item, ITEM_KIND_WALK_DUST_A);
+    InitItem(item, itemId);
     item->mEnterStateCallback = EnterWalkItemState;
     item->mUpdateStateCallback = UpdateWalkItemState;
     item->mRemoveCallback = NopRemoveWalkItem;
-    item->mWork = HeapAlloc(heap, 4);
+    item->mWork = HeapAlloc(heap, sizeof(*flag));
     flag = item->mWork;
     if (flag) {
         *flag = FALSE;
     }
     item->mStatus.mShadowScale = 0x4b0;
-    radius = gWalkItemRadii[0];
+    radius = gWalkItemRadii[sizeIndex];
     item->mRadius = radius;
     item->mHitRadius = radius;
     item->mGripLength = radius;
     item->mGripOffsetKind = 1;
+}
+
+void InitWalkItem72(struct ItemObject *item, NNSFndHeapHandle heap) {
+    InitWalkItem_inline(item, heap, 0x72, 0);
 }
 
 void InitWalkItem73(struct ItemObject *item, NNSFndHeapHandle heap) {
-    s32 *flag;
-    s32 radius;
-
-    InitItem(item, ITEM_KIND_WALK_DUST_B);
-    item->mEnterStateCallback = EnterWalkItemState;
-    item->mUpdateStateCallback = UpdateWalkItemState;
-    item->mRemoveCallback = NopRemoveWalkItem;
-    item->mWork = HeapAlloc(heap, 4);
-    flag = item->mWork;
-    if (flag) {
-        *flag = FALSE;
-    }
-    item->mStatus.mShadowScale = 0x4b0;
-    radius = gWalkItemRadii[1];
-    item->mRadius = radius;
-    item->mHitRadius = radius;
-    item->mGripLength = radius;
-    item->mGripOffsetKind = 1;
+    InitWalkItem_inline(item, heap, 0x73, 1);
 }
 
 void InitWalkItem74(struct ItemObject *item, NNSFndHeapHandle heap) {
-    s32 *flag;
-    s32 radius;
-
-    InitItem(item, ITEM_KIND_WALK_DUST_C);
-    item->mEnterStateCallback = EnterWalkItemState;
-    item->mUpdateStateCallback = UpdateWalkItemState;
-    item->mRemoveCallback = NopRemoveWalkItem;
-    item->mWork = HeapAlloc(heap, 4);
-    flag = item->mWork;
-    if (flag) {
-        *flag = FALSE;
-    }
-    item->mStatus.mShadowScale = 0x4b0;
-    radius = gWalkItemRadii[2];
-    item->mRadius = radius;
-    item->mHitRadius = radius;
-    item->mGripLength = radius;
-    item->mGripOffsetKind = 1;
+    InitWalkItem_inline(item, heap, 0x74, 2);
 }
 
 void NopRemoveWalkItem(struct ItemObject *item) {}
 
 void EnterWalkItemState(struct ItemObject *item) {
-    s32 state;
     struct ItemObject *shadow;
     s32 scale;
-    struct ItemObject *shownShadow;
     struct DogObject *dog;
 
-    state = item->mStatus.mState;
-    switch (state) {
+    switch (item->mStatus.mState) {
         default:
             return;
         case ITEM_STATE_AWAIT_TOUCH:
@@ -95,10 +62,10 @@ void EnterWalkItemState(struct ItemObject *item) {
         case ITEM_STATE_FREE:
             scale = 0x1000;
             ShowItem(item);
-            shownShadow = item->mShadow;
-            shownShadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
+            shadow = item->mShadow;
+            shadow->mModelObject.mModelFlags &= ~MODEL_FLAG_HIDDEN;
             item->mMotion.mPos.x = GetRoadEdgeX();
-            item->mMotion.mPos.y = gWalkItemRadii[item->mStatus.mKind - 0x72] + 0xfffffe66;
+            item->mMotion.mPos.y = gWalkItemRadii[item->mStatus.mKind - 0x72] - 0x19a;
             dog = GetDogObject(gWalkRun->mDogIndex);
             if (dog != NULL) {
                 scale = GetDogBodySize(dog);

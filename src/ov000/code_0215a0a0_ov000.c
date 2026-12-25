@@ -57,14 +57,14 @@ void InitShopScreen(s32 shopKind) {
     Vec3 *position;
     Vec3 *direction;
     struct View3d *sceneAgain;
-    struct DualOamBuffers *oam;
-    struct DebugMonitorParams heapGroup;
+    struct DualOamBuffers *oamBuffers;
+    struct DebugMonitorParams monitorParams;
     struct View3dParams sceneParams;
 
     heap = GetHeap(GetCurrentHeapCall());
-    heapGroup.mGroupId = 0xff;
-    heapGroup.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapGroup);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -99,10 +99,10 @@ void InitShopScreen(s32 shopKind) {
     AddItemView3dDrawList();
     LoadMessageFile(heap, MESSAGE_FILE_ITEM);
     LoadMessageFile(heap, MESSAGE_FILE_SHOP);
-    oam = HeapAlloc(heap, 8);
-    oam->mMainOam = CreateOamBuffer(heap, 0x80);
-    oam->mSubOam = CreateOamBuffer(heap, 0x80);
-    gShopOamBuffers = oam;
+    oamBuffers = HeapAlloc(heap, sizeof(*oamBuffers));
+    oamBuffers->mMainOam = CreateOamBuffer(heap, 0x80);
+    oamBuffers->mSubOam = CreateOamBuffer(heap, 0x80);
+    gShopOamBuffers = oamBuffers;
     CreateConsole(CONSOLE_MODE_SHOP_OR_HOTEL, heap);
     SetConsoleMainOamBuffer(gShopOamBuffers->mMainOam);
     SetConsoleSubOamBuffer(gShopOamBuffers->mSubOam);
@@ -131,7 +131,7 @@ void UpdateShopWhileFading(void) {
     UpdateConsole();
 }
 
-void DrawShopWhileFading(void) {
+static inline void TransferShopFrame_inline(void) {
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
     void (*callback)(struct CircleWipeState *);
@@ -149,11 +149,12 @@ void DrawShopWhileFading(void) {
     UpdateConsoleAfterTransfer();
 }
 
+void DrawShopWhileFading(void) {
+    TransferShopFrame_inline();
+}
+
 s32 RunShopScreen(s32 shopKind) {
     BOOL running;
-    struct OamBuffer *mainOam;
-    struct OamBuffer *subOam;
-    void (*callback)(struct CircleWipeState *);
 
     running = TRUE;
     InitShopScreen(shopKind);
@@ -171,17 +172,7 @@ s32 RunShopScreen(s32 shopKind) {
             running = FALSE;
         }
         FinishDisplayFrame();
-        mainOam = gShopOamBuffers->mMainOam;
-        GX_LoadOAM(mainOam->mEntries, 0, mainOam->mMaxEntries << 3);
-        subOam = gShopOamBuffers->mSubOam;
-        GXS_LoadOAM(subOam->mEntries, 0, subOam->mMaxEntries << 3);
-        UpdateConsoleBeforeTransfer();
-        callback = gSubCircleWipe.mBeforeTransferCallback;
-        if (callback != NULL) {
-            callback(&gSubCircleWipe);
-        }
-        NNS_GfdDoVramTransfer();
-        UpdateConsoleAfterTransfer();
+        TransferShopFrame_inline();
         RecordFrameTimes();
     }
     StartFadeToFadedPositive(0x1e);

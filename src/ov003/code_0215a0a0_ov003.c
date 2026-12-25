@@ -8,26 +8,7 @@ void EnterDogTurningLessonFailedBellyUpRight(struct DogObject *dog) {
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogActionCamera(dog, DOG_POSE_BELLY_UP_R);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x3f,
-                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x40,
-                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x41,
-                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x42,
-                          gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x43,
-                          gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x44,
-                          gLeftOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x45,
-                          gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x46,
-                          gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x47,
-                          gRightOfDogEmitterCallbacks[dog->mDogIndex]);
-    ClearDogTrickCandidate(dog);
-    PlayCommonSound(COMMON_SOUND_DOG_SURROUND_EFFECT);
+    StartDogSurroundEffect_inline(dog);
 }
 
 void EnterDogTurningLessonOtherTrickStand(struct DogObject *dog) {
@@ -39,7 +20,6 @@ void EnterDogTurningLessonOtherTrickStand(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_STAND_A;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = DOG_WINK_C;
@@ -49,7 +29,6 @@ void EnterDogTurningLessonOtherTrickStandA(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickStandB(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_STAND_B;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = DOG_WINK_C;
@@ -67,7 +46,6 @@ void EnterDogTurningLessonOtherTrickSit(struct DogObject *dog) {
 }
 
 void EnterDogTurningLessonOtherTrickDown(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = DOG_WINK_C;

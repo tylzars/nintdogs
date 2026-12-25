@@ -20,13 +20,11 @@
 #include "code_0206906c.h"
 
 void UpdateTrainingPicture(void) {
-    s32 state;
     s32 nextFrame;
     s32 frameCount;
 
     gTrainingBook->mPictureState = gTrainingBook->mNextPictureState;
-    state = gTrainingBook->mPictureState;
-    switch (state) {
+    switch (gTrainingBook->mPictureState) {
         default:
             return;
         case 0:
@@ -75,19 +73,15 @@ void UpdateTrainingPicture(void) {
 }
 
 void UpdateTrainingBook(void) {
-    struct TrainingBook *book;
-    struct TrainingBook *work;
-
-    book = gTrainingBook;
-    if (book == NULL) {
+    if (gTrainingBook == NULL) {
         return;
     }
     UpdateTrainingState();
     UpdateTrainingPicture();
     ResetOamBuffer_inline(gConsole->mMainOamBuffer);
     ResetOamBuffer_inline(gConsole->mSubOamBuffer);
-    work = gTrainingBook;
-    DrawCellLayout(work->mImages, work->mCellLayout, gConsole->mSubOamBuffer, work->mCellStates, 0);
+    DrawCellLayout(gTrainingBook->mImages, gTrainingBook->mCellLayout, gConsole->mSubOamBuffer,
+                   gTrainingBook->mCellStates, 0);
 }
 
 void DrawTrainingBook(void) {
@@ -159,16 +153,16 @@ struct DisplaySettings *CreateTrainingDisplay(NNSFndHeapHandle heap) {
     return display;
 }
 
-void InitTrainingScreen(s32 category) {
+void InitTrainingScreen(s32 bookId) {
     NNSFndHeapHandle heap;
     struct OamBuffer *mainOam;
     struct OamBuffer *subOam;
-    struct DebugMonitorParams heapGroup;
+    struct DebugMonitorParams monitorParams;
 
     heap = CreateFrmHeapFromMaxFree(GetHeap(GetCurrentHeapCall()));
-    heapGroup.mGroupId = 0xff;
-    heapGroup.mUnk_02 = 0;
-    CreateDebugMonitor(heap, &heapGroup);
+    monitorParams.mGroupId = 0xff;
+    monitorParams.mUnk_02 = 0;
+    CreateDebugMonitor(heap, &monitorParams);
     NopInitDebugMonitorCallbacks(heap, 4);
     SetDebugMonitorCallback(0, NopDebugMonitorCallback);
     SetDebugMonitorCallback(1, MeasureHeapUsage);
@@ -185,7 +179,7 @@ void InitTrainingScreen(s32 category) {
     ResetOamBuffer_inline(subOam);
     SetConsoleMainOamBuffer(mainOam);
     SetConsoleSubOamBuffer(subOam);
-    InitTrainingBook(heap, (s16) category);
+    InitTrainingBook(heap, (s16) bookId);
     StartScreenSound(SCREEN_SOUND_TRAINING_BOOK);
     WaitIrqAndTurnOnDisplays();
 }
@@ -202,11 +196,11 @@ void DrawTrainingWhileFading(void) {
     UpdateConsoleAfterTransfer();
 }
 
-s32 RunTrainingBook(s32 category) {
+s32 RunTrainingBook(s32 bookId) {
     BOOL running;
 
     running = TRUE;
-    InitTrainingScreen(category);
+    InitTrainingScreen(bookId);
     StartFadeToClear(0x1e);
     while (running) {
         PrepareDisplayFrame();

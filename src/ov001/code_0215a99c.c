@@ -9,7 +9,8 @@
 #include "main/code_020ee564.h"
 
 void UpdateTrainingState(void) {
-    s32 value;
+    s32 button;
+    s32 pictureId;
     s32 x;
     s32 y;
     BOOL done;
@@ -27,13 +28,13 @@ void UpdateTrainingState(void) {
                 gTrainingBook->mNextState = TRAINING_STATE_EXIT;
                 return;
             }
-            value = -1;
+            button = -1;
             x = gTouchState.mX;
             y = gTouchState.mY;
             if (gTouchState.mFlags & TOUCH_STATE_PRESSED) {
-                value = RectTableFindContaining(gTrainingBook->mButtonRects, x, y);
+                button = RectTableFindContaining(gTrainingBook->mButtonRects, x, y);
             }
-            if (value == 1 && gTrainingBook->mPage > 0) {
+            if (button == 1 && gTrainingBook->mPage > 0) {
                 gTrainingBook->mSlideDirection = TRAINING_TURN_PREV;
                 gTrainingBook->mPrevButtonDown = TRUE;
                 gTrainingBook->mNextPage = gTrainingBook->mPage - 1;
@@ -42,7 +43,7 @@ void UpdateTrainingState(void) {
                 SetKeepTouchEnabled(FALSE);
                 SetKeepTouchEnabled(FALSE);
             }
-            if (value == 0 && gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
+            if (button == 0 && gTrainingBook->mPage < gTrainingPageCounts[gTrainingBook->mCategory] - 1) {
                 gTrainingBook->mSlideDirection = TRAINING_TURN_NEXT;
                 gTrainingBook->mNextButtonDown = TRUE;
                 gTrainingBook->mNextPage = gTrainingBook->mPage + 1;
@@ -56,9 +57,9 @@ void UpdateTrainingState(void) {
             gTrainingBook->mTextAlpha -= 0x2aaa;
             if (gTrainingBook->mTextAlpha <= 0) {
                 gTrainingBook->mTextAlpha = 0;
-                value = gTrainingPictureIds[gTrainingBook->mCategory][gTrainingBook->mNextPage];
-                if (gTrainingBook->mPictureId != value) {
-                    gTrainingBook->mPendingPictureId = value;
+                pictureId = gTrainingPictureIds[gTrainingBook->mCategory][gTrainingBook->mNextPage];
+                if (gTrainingBook->mPictureId != pictureId) {
+                    gTrainingBook->mPendingPictureId = pictureId;
                     gTrainingBook->mPendingFrameIndex = 0;
                 }
                 gTrainingBook->mNextState = TRAINING_STATE_TURN_PAGE;

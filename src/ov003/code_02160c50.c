@@ -4,13 +4,6 @@
 #include "main/code_02111ea4.h"
 #include "code_02006fd8.h"
 
-static inline void StartDogLearnedEffect_inline(struct DogObject *dog) {
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
-    PlayJingleAndLowerMusic(MUSIC_SEQ_TRICK_JINGLE, 0x7f);
-    ClearDogTrickCandidate(dog);
-}
-
 void EnterDogLessonLearnedSleepLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPL_B;
     dog->mNextAnimIds[1] = DOG_SUB_ANIM_BOW_A;

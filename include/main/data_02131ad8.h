@@ -4,7 +4,7 @@
 
 struct ItemPickCount {
     /* 00 */ s32 mCount;
-    /* 04 */ u16 pad_04[0x24];
+    /* 04 */ u16 mUnusedTotalWeights[0x24]; // the gItemPickTotals weights, twice; never read
 };
 
 extern const struct ItemPickCount gItemPickCount;

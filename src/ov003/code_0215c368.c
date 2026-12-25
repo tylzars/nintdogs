@@ -8,10 +8,7 @@ static inline void EnterDogTurningLessonLearnedCommon_inline(struct DogObject *d
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogActionCamera(dog, pose);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
-    PlayJingleAndLowerMusic(MUSIC_SEQ_TRICK_JINGLE, 0x7f);
-    ClearDogTrickCandidate(dog);
+    StartDogLearnedEffect_inline(dog);
 }
 
 void EnterDogTurningLessonLearnedStand(struct DogObject *dog) {
@@ -76,27 +73,10 @@ void EnterDogTurningLessonLearnedBellyUpRight(struct DogObject *dog) {
 }
 
 static inline void EnterDogTurningLessonNotYetCommon_inline(struct DogObject *dog, s32 pose) {
-    s32 dogScale;
-    struct DogEmitterPos *posPtr;
-    struct DogEmitterPos emitterPos;
-
     SetDogSlowTurnMotion(dog);
     SetDogWideCollisionPriority3(dog);
     RequestDogActionCamera(dog, pose);
-    emitterPos.mPos = dog->mHeadPos;
-    dogScale = GetDogScale(dog);
-    posPtr = &emitterPos;
-    emitterPos.mPos.y = emitterPos.mPos.y + MUL_FIXED12_ROUNDED_S64(dogScale, 0x1ccd);
-    dog->mEventVector = posPtr->mPos;
-    CreateDogSizedEmitter(dog, 0x4f, DOG_EMITTER_ANCHOR_WORLD, posPtr, 1);
-    CreateDogSizedEmitter(dog, 0x49, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4a, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4b, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4c, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4d, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
-    CreateDogSizedEmitter(dog, 0x4e, DOG_EMITTER_ANCHOR_WORLD, &emitterPos, 1);
-    ClearDogTrickCandidate(dog);
-    PlayCommonSound(COMMON_SOUND_DOG_SIZED_EFFECT);
+    StartDogOverheadEffect_inline(dog);
 }
 
 void EnterDogTurningLessonNotYetStand(struct DogObject *dog) {

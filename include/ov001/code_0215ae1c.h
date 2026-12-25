@@ -33,7 +33,7 @@ struct TrainingBook {
     /* 0008 */ BOOL mDone;
     /* 000c */ s32 mPage;
     /* 0010 */ s32 mNextPage;
-    /* 0014 */ s32 mUnk_14;
+    /* 0014 */ s32 mUnused_14; // cleared at init, never read
     /* 0018 */ s32 mSlideDirection;
     /* 001c */ s32 mSlideX;
     /* 0020 */ s32 mTextAlpha;
@@ -73,4 +73,4 @@ extern struct TrainingBook *gTrainingBook;
 void PrintTrainingPageText(void);
 void UpdateTrainingPageButtons(void);
 void UpdateTrainingCategoryCells(void);
-void InitTrainingBook(NNSFndHeapHandle heap, s32 category);
+void InitTrainingBook(NNSFndHeapHandle heap, s32 bookId);

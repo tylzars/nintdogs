@@ -3,7 +3,6 @@
 #include "code_02006fd8.h"
 
 void EnterDogLessonOtherTrickSitRight(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_SITR_B;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_B;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -13,7 +12,6 @@ void EnterDogLessonOtherTrickSitRight(struct DogObject *dog) {
 }
 
 void EnterDogLessonOtherTrickDown(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_DOWN_A_QUICK_BLEND;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -23,7 +21,6 @@ void EnterDogLessonOtherTrickDown(struct DogObject *dog) {
 }
 
 void EnterDogLessonOtherTrickDownLeft(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_DOWNL_A;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -33,7 +30,6 @@ void EnterDogLessonOtherTrickDownLeft(struct DogObject *dog) {
 }
 
 void EnterDogLessonOtherTrickDownRight(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_DOWNR_A;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_A;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -59,7 +55,6 @@ void EnterDogLessonOtherTrickLieRight(struct DogObject *dog) {
 }
 
 void EnterDogLessonOtherTrickSleepLeftA(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPL_A;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_C;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -69,7 +64,6 @@ void EnterDogLessonOtherTrickSleepLeftA(struct DogObject *dog) {
 }
 
 void EnterDogLessonOtherTrickSleepRightA(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPR_A;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATR_ST_C;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -79,7 +73,6 @@ void EnterDogLessonOtherTrickSleepRightA(struct DogObject *dog) {
 }
 
 void EnterDogLessonOtherTrickSleepLeftB(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPL_B;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATL_ST_C;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
@@ -89,7 +82,6 @@ void EnterDogLessonOtherTrickSleepLeftB(struct DogObject *dog) {
 }
 
 void EnterDogLessonOtherTrickSleepRightB(struct DogObject *dog) {
-
     dog->mNextAnimIds[0] = DOG_ANIM_SLEEPR_B;
     dog->mNextAnimIds[1] = PickRandomBelow_inline(2) + DOG_SUB_ANIM_WHATR_ST_C;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;

@@ -152,25 +152,19 @@ void EnterDogCircleStartRunBRight(struct DogObject *dog) {
     SetDogWideCollisionPriority3(dog);
 }
 
-void EnterDogCircleWalk(struct DogObject *dog) {
-    s32 prevStateOffset;
-
-    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
-    dog->mLookMode = DOG_LOOK_AT_POINT;
-    SetDogWalkMotion(dog);
-    SetDogWideCollisionPriority1(dog);
-    prevStateOffset = dog->mPrevState - 0x39c;
-    switch (prevStateOffset) {
-        case 0:
-        case 2:
-        case 4:
-        case 6:
+// The eight circle start states come in left and right pairs; after any other state the look side decides.
+static inline void SetDogCircleSwingKind_inline(struct DogObject *dog) {
+    switch (dog->mPrevState) {
+        case DOG_STATE_CIRCLE_START_WALK_LEFT:
+        case DOG_STATE_CIRCLE_START_TROT_LEFT:
+        case DOG_STATE_CIRCLE_START_RUN_A_LEFT:
+        case DOG_STATE_CIRCLE_START_RUN_B_LEFT:
             dog->mSwingKind = DOG_SWING_HELD_MINUS;
             break;
-        case 1:
-        case 3:
-        case 5:
-        case 7:
+        case DOG_STATE_CIRCLE_START_WALK_RIGHT:
+        case DOG_STATE_CIRCLE_START_TROT_RIGHT:
+        case DOG_STATE_CIRCLE_START_RUN_A_RIGHT:
+        case DOG_STATE_CIRCLE_START_RUN_B_RIGHT:
             dog->mSwingKind = DOG_SWING_HELD_PLUS;
             break;
         default:
@@ -181,6 +175,14 @@ void EnterDogCircleWalk(struct DogObject *dog) {
             }
             break;
     }
+}
+
+void EnterDogCircleWalk(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
+    dog->mLookMode = DOG_LOOK_AT_POINT;
+    SetDogWalkMotion(dog);
+    SetDogWideCollisionPriority1(dog);
+    SetDogCircleSwingKind_inline(dog);
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
         SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 1);
         return;
@@ -189,34 +191,11 @@ void EnterDogCircleWalk(struct DogObject *dog) {
 }
 
 void EnterDogCircleTrot(struct DogObject *dog) {
-    s32 prevStateOffset;
-
     dog->mNextAnimIds[0] = DOG_ANIM_TROT_A;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogTrotMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    prevStateOffset = dog->mPrevState - 0x39c;
-    switch (prevStateOffset) {
-        case 0:
-        case 2:
-        case 4:
-        case 6:
-            dog->mSwingKind = DOG_SWING_HELD_MINUS;
-            break;
-        case 1:
-        case 3:
-        case 5:
-        case 7:
-            dog->mSwingKind = DOG_SWING_HELD_PLUS;
-            break;
-        default:
-            if (dog->mLookSide == 1) {
-                dog->mSwingKind = DOG_SWING_HELD_MINUS;
-            } else {
-                dog->mSwingKind = DOG_SWING_HELD_PLUS;
-            }
-            break;
-    }
+    SetDogCircleSwingKind_inline(dog);
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
         SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 3);
         return;
@@ -225,34 +204,11 @@ void EnterDogCircleTrot(struct DogObject *dog) {
 }
 
 void EnterDogCircleRunA(struct DogObject *dog) {
-    s32 prevStateOffset;
-
     dog->mNextAnimIds[0] = DOG_ANIM_RUN_A;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogRunAMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    prevStateOffset = dog->mPrevState - 0x39c;
-    switch (prevStateOffset) {
-        case 0:
-        case 2:
-        case 4:
-        case 6:
-            dog->mSwingKind = DOG_SWING_HELD_MINUS;
-            break;
-        case 1:
-        case 3:
-        case 5:
-        case 7:
-            dog->mSwingKind = DOG_SWING_HELD_PLUS;
-            break;
-        default:
-            if (dog->mLookSide == 1) {
-                dog->mSwingKind = DOG_SWING_HELD_MINUS;
-            } else {
-                dog->mSwingKind = DOG_SWING_HELD_PLUS;
-            }
-            break;
-    }
+    SetDogCircleSwingKind_inline(dog);
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
         SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 5);
         return;
@@ -261,34 +217,11 @@ void EnterDogCircleRunA(struct DogObject *dog) {
 }
 
 void EnterDogCircleRunB(struct DogObject *dog) {
-    s32 prevStateOffset;
-
     dog->mNextAnimIds[0] = DOG_ANIM_RUN_B_COPY;
     dog->mLookMode = DOG_LOOK_AT_POINT;
     SetDogSlowRunBMotion(dog);
     SetDogWideCollisionPriority1(dog);
-    prevStateOffset = dog->mPrevState - 0x39c;
-    switch (prevStateOffset) {
-        case 0:
-        case 2:
-        case 4:
-        case 6:
-            dog->mSwingKind = DOG_SWING_HELD_MINUS;
-            break;
-        case 1:
-        case 3:
-        case 5:
-        case 7:
-            dog->mSwingKind = DOG_SWING_HELD_PLUS;
-            break;
-        default:
-            if (dog->mLookSide == 1) {
-                dog->mSwingKind = DOG_SWING_HELD_MINUS;
-            } else {
-                dog->mSwingKind = DOG_SWING_HELD_PLUS;
-            }
-            break;
-    }
+    SetDogCircleSwingKind_inline(dog);
     if (dog->mSwingKind == DOG_SWING_HELD_MINUS) {
         SetSettledDogTrickCandidate(dog, DOG_TRICK_CIRCLE, 7);
         return;
@@ -326,11 +259,13 @@ void EnterDogCloseUpPullRight(struct DogObject *dog) {
     SetDogCollision100Priority3(dog);
 }
 
+// Aims at the view spot, shifted a random distance to the side of the camera and kept inside the field.
 void SetDogScatteredViewSpot(struct DogObject *dog) {
     struct MapToolEntry *point;
     struct DogManager *manager;
     s32 seed;
-    s32 value;
+    s32 random;
+    s32 angleIndex;
     s32 distance;
     s32 rightX;
     s32 rightZ;
@@ -346,15 +281,15 @@ void SetDogScatteredViewSpot(struct DogObject *dog) {
         manager = gDogManager;
         seed = manager->mRandomSeed * 0x10dcd + 1;
         manager->mRandomSeed = seed;
-        value = (s16) (u16) (seed & 0xfff);
-        distance = MUL_FIXED12_ROUNDED(value, 0x6000) - 0x3000;
+        random = (s16) (u16) (seed & 0xfff);
+        distance = MUL_FIXED12_ROUNDED(random, 0x6000) - 0x3000;
     } else {
         GetDogViewSpot(dog, &dog->mMoveTargetPos, &dog->mLookTargetPos);
         manager = gDogManager;
         seed = manager->mRandomSeed * 0x10dcd + 1;
         manager->mRandomSeed = seed;
-        value = (s16) (u16) (seed & 0xfff);
-        distance = MUL_FIXED12_ROUNDED(value, 0xa000) - 0x5000;
+        random = (s16) (u16) (seed & 0xfff);
+        distance = MUL_FIXED12_ROUNDED(random, 0xa000) - 0x5000;
     }
     rightX = NNS_G3dGlb.mCameraMtx.mRows[0].x;
     rightZ = NNS_G3dGlb.mCameraMtx.mRows[2].x;
@@ -367,9 +302,9 @@ void SetDogScatteredViewSpot(struct DogObject *dog) {
         MUL_FIXED12_ROUNDED(distance, distance)) {
         return;
     }
-    value = FX_Atan2Idx(dog->mMoveTargetPos.x, dog->mMoveTargetPos.z) >> 4;
-    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[value * 2]);
-    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[value * 2 + 1]);
+    angleIndex = FX_Atan2Idx(dog->mMoveTargetPos.x, dog->mMoveTargetPos.z) >> 4;
+    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[angleIndex * 2]);
+    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(distance, FX_SinCosTable_[angleIndex * 2 + 1]);
 }
 
 void EnterDogScatteredViewSpotWalk(struct DogObject *dog) {

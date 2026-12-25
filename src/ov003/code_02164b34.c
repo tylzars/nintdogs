@@ -6,28 +6,12 @@
 #include "code_02006fd8.h"
 
 void EnterDogToEdgeRunForSize(struct DogObject *dog) {
-    s32 z;
-    s32 x;
-    s32 fieldRadius;
-    s32 scale;
-    s32 targetX;
-    s32 targetZ;
-
     dog->mNextAnimIds[0] = GetDogRunAnim(dog);
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mSwingKind = DOG_SWING_SLOW;
     SetDogSpeedClassMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    GetDogViewSpot(dog, &dog->mMoveTargetPos, NULL);
-    z = dog->mMoveTargetPos.z;
-    x = dog->mMoveTargetPos.x;
-    fieldRadius = gField->mRadius;
-    scale = DivideUnlessZero(fieldRadius - DOG_FIELD_EDGE_MARGIN,
-                             FX_Sqrt(MUL_FIXED12_ROUNDED(x, x) + MUL_FIXED12_ROUNDED(z, z)));
-    targetX = dog->mMoveTargetPos.x;
-    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(scale, targetX);
-    targetZ = dog->mMoveTargetPos.z;
-    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(scale, targetZ);
+    SetDogMoveTargetToFieldEdge_inline(dog);
     RemoveDogFromFrontRow(dog);
 }
 

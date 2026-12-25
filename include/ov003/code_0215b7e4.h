@@ -3,6 +3,8 @@
 #include "code_02007de4.h"
 #include "main/code_020208f4.h"
 #include "code_0208e824.h"
+#include "code_0208cc84.h"
+#include "main/code_02111ea4.h"
 
 struct DogEmitterPos {
     /* 0 */ Vec3 mPos;
@@ -36,4 +38,11 @@ static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     CreateDogSizedEmitter(dog, 0x4e, DOG_EMITTER_ANCHOR_WORLD, &above, 1);
     ClearDogTrickCandidate(dog);
     PlayCommonSound(COMMON_SOUND_DOG_SIZED_EFFECT);
+}
+
+static inline void StartDogLearnedEffect_inline(struct DogObject *dog) {
+    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0xf, gDogEmitter15Callbacks[dog->mDogIndex]);
+    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x10, gDogEmitter16Callbacks[dog->mDogIndex]);
+    PlayJingleAndLowerMusic(MUSIC_SEQ_TRICK_JINGLE, 0x7f);
+    ClearDogTrickCandidate(dog);
 }

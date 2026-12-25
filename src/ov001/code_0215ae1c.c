@@ -96,37 +96,24 @@ void PrintTrainingPageText(void) {
 }
 
 void UpdateTrainingPageButtons(void) {
-    struct TrainingBook *prevBook;
-    struct TrainingBook *nextBook;
-    struct TrainingBook *prevIdleBook;
-    struct TrainingBook *prevDownBook;
-    struct TrainingBook *nextIdleBook;
-    struct TrainingBook *nextDownBook;
-
-    prevBook = gTrainingBook;
-    if (prevBook->mPrevButtonDown) {
-        prevBook->mCellStates[13].mVisible = FALSE;
+    if (gTrainingBook->mPrevButtonDown) {
+        gTrainingBook->mCellStates[13].mVisible = FALSE;
         gTrainingBook->mCellStates[15].mVisible = TRUE;
     } else {
-        prevBook->mCellStates[13].mVisible = TRUE;
+        gTrainingBook->mCellStates[13].mVisible = TRUE;
         gTrainingBook->mCellStates[15].mVisible = FALSE;
     }
-    nextBook = gTrainingBook;
-    if (nextBook->mNextButtonDown) {
-        nextBook->mCellStates[12].mVisible = FALSE;
+    if (gTrainingBook->mNextButtonDown) {
+        gTrainingBook->mCellStates[12].mVisible = FALSE;
         gTrainingBook->mCellStates[14].mVisible = TRUE;
     } else {
-        nextBook->mCellStates[12].mVisible = TRUE;
+        gTrainingBook->mCellStates[12].mVisible = TRUE;
         gTrainingBook->mCellStates[14].mVisible = FALSE;
     }
-    prevIdleBook = gTrainingBook;
-    prevIdleBook->mCellStates[13].mShiftX = FROM_FIXED12(prevIdleBook->mPrevButtonShiftX);
-    prevDownBook = gTrainingBook;
-    prevDownBook->mCellStates[15].mShiftX = FROM_FIXED12(prevDownBook->mPrevButtonShiftX);
-    nextIdleBook = gTrainingBook;
-    nextIdleBook->mCellStates[12].mShiftX = FROM_FIXED12(nextIdleBook->mNextButtonShiftX);
-    nextDownBook = gTrainingBook;
-    nextDownBook->mCellStates[14].mShiftX = FROM_FIXED12(nextDownBook->mNextButtonShiftX);
+    gTrainingBook->mCellStates[13].mShiftX = FROM_FIXED12(gTrainingBook->mPrevButtonShiftX);
+    gTrainingBook->mCellStates[15].mShiftX = FROM_FIXED12(gTrainingBook->mPrevButtonShiftX);
+    gTrainingBook->mCellStates[12].mShiftX = FROM_FIXED12(gTrainingBook->mNextButtonShiftX);
+    gTrainingBook->mCellStates[14].mShiftX = FROM_FIXED12(gTrainingBook->mNextButtonShiftX);
 }
 
 void UpdateTrainingCategoryCells(void) {
@@ -181,7 +168,7 @@ static inline void *LoadTrainingFileFromDir(NNSFndHeapHandle heap, char *name, c
     return LoadFileToHeap(heap, path);
 }
 
-void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
+void InitTrainingBook(NNSFndHeapHandle heap, s32 bookId) {
     s32 i;
     s32 j;
     void *objPaletteFile;
@@ -201,17 +188,17 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
 
     gTrainingBook = HeapAlloc(heap, 0xc1e4);
     gTrainingBook->mHeap = heap;
-    if (category == TRAINING_BOOK_DISC) {
+    if (bookId == TRAINING_BOOK_DISC) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_DISC;
-    } else if (category == TRAINING_BOOK_AGILITY) {
+    } else if (bookId == TRAINING_BOOK_AGILITY) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_AGILITY;
-    } else if (category == TRAINING_BOOK_CONTEST) {
+    } else if (bookId == TRAINING_BOOK_CONTEST) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_CONTEST;
-    } else if (category == TRAINING_BOOK_TRICK) {
+    } else if (bookId == TRAINING_BOOK_TRICK) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_TRICK;
-    } else if (category == TRAINING_BOOK_CARE) {
+    } else if (bookId == TRAINING_BOOK_CARE) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_CARE;
-    } else if (category == TRAINING_BOOK_NET) {
+    } else if (bookId == TRAINING_BOOK_NET) {
         gTrainingBook->mCategory = TRAINING_CATEGORY_NET;
     }
     gTrainingBook->mDone = FALSE;
@@ -219,7 +206,7 @@ void InitTrainingBook(NNSFndHeapHandle heap, s32 category) {
     gTrainingBook->mNextState = gTrainingBook->mState;
     gTrainingBook->mPage = 0;
     gTrainingBook->mNextPage = gTrainingBook->mPage;
-    gTrainingBook->mUnk_14 = 0;
+    gTrainingBook->mUnused_14 = 0;
     gTrainingBook->mSlideDirection = TRAINING_TURN_NONE;
     gTrainingBook->mSlideX = 0;
     gTrainingBook->mTextAlpha = 0x10000;

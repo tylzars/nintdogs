@@ -1,5 +1,6 @@
 #include "ov003/code_0216446c.h"
 #include "main/code_020208f4.h"
+#include "ov003/code_021631ac.h"
 #include "itcm/code_01ff8058.h"
 #include "code_020748c0.h"
 #include "code_02006fd8.h"
@@ -151,41 +152,31 @@ void EnterDogReturnTurnPoop(struct DogObject *dog) {
     SetDogTurnMotion180DecayCD0(dog);
     SetDogWideCollisionPriority2(dog);
     offset = PickRandomBelow_inline(0x14) + 0x32;
-    if (PickRandomBelow_inline(2) != 0) {
+    if (PickRandomBelow_inline(2)) {
         offset = -offset;
     }
-    cameraRight.x = NNS_G3dGlb.mCameraMtx.mRows[0].x;
-    cameraRight.y = NNS_G3dGlb.mCameraMtx.mRows[1].x;
-    cameraRight.z = NNS_G3dGlb.mCameraMtx.mRows[2].x;
-    cameraBack.x = NNS_G3dGlb.mCameraMtx.mRows[0].z;
-    cameraBack.y = NNS_G3dGlb.mCameraMtx.mRows[1].z;
-    cameraBack.z = NNS_G3dGlb.mCameraMtx.mRows[2].z;
+    GetCameraRightAndBack_inline(&cameraRight, &cameraBack);
     AddScaledVec3(offset * 0x29, &cameraRight, &dog->mPos, &dog->mFaceTargetPos);
     faceTarget = &dog->mFaceTargetPos;
-    AddScaledVec3(0xffff0fc4, &cameraBack, faceTarget, faceTarget);
+    AddScaledVec3(-0xf03c, &cameraBack, faceTarget, faceTarget);
+}
+
+static inline s32 GetDogReturnSecondAnim_inline(u16 roll) {
+    switch (roll) {
+        case 0:
+            return DOG_SUB_ANIM_HOP_G;
+        case 1:
+            return DOG_SUB_ANIM_HOPL_G;
+        case 2:
+            return DOG_SUB_ANIM_HOPR_G;
+        default:
+            return DOG_SUB_ANIM_NONE;
+    }
 }
 
 void EnterDogReturnBite(struct DogObject *dog) {
-    u16 roll;
-    s32 animId;
-
     dog->mNextAnimIds[0] = DOG_ANIM_BITE_A;
-    roll = PickRandomBelow_inline(4);
-    switch (roll) {
-        case 0:
-            animId = DOG_SUB_ANIM_HOP_G;
-            break;
-        case 1:
-            animId = DOG_SUB_ANIM_HOPL_G;
-            break;
-        case 2:
-            animId = DOG_SUB_ANIM_HOPR_G;
-            break;
-        default:
-            animId = DOG_SUB_ANIM_NONE;
-            break;
-    }
-    dog->mNextAnimIds[1] = animId;
+    dog->mNextAnimIds[1] = GetDogReturnSecondAnim_inline(PickRandomBelow_inline(4));
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion180DecayCD0(dog);
@@ -193,26 +184,8 @@ void EnterDogReturnBite(struct DogObject *dog) {
 }
 
 void EnterDogReturnHopB(struct DogObject *dog) {
-    u16 roll;
-    s32 animId;
-
     dog->mNextAnimIds[0] = DOG_ANIM_HOP_B;
-    roll = PickRandomBelow_inline(3);
-    switch (roll) {
-        case 0:
-            animId = DOG_SUB_ANIM_HOP_G;
-            break;
-        case 1:
-            animId = DOG_SUB_ANIM_HOPL_G;
-            break;
-        case 2:
-            animId = DOG_SUB_ANIM_HOPR_G;
-            break;
-        default:
-            animId = DOG_SUB_ANIM_NONE;
-            break;
-    }
-    dog->mNextAnimIds[1] = animId;
+    dog->mNextAnimIds[1] = GetDogReturnSecondAnim_inline(PickRandomBelow_inline(3));
     dog->mLookMode = DOG_LOOK_AT_POINT;
     dog->mWinkKind = DOG_WINK_B;
     SetDogTurnMotion180DecayCD0(dog);

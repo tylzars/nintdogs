@@ -40,24 +40,12 @@ void EnterDogLessonFailedBellyUpRight(struct DogObject *dog) {
     StartDogSurroundEffect_inline(dog);
 }
 
-static inline void StartDogOtherTrickEffect_inline(struct DogObject *dog) {
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x73,
-                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x72,
-                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    CreateEmitterAtOrigin(gEffects != NULL ? gEffects->mManager : NULL, 0x74,
-                          gAboveDogEmitterCallbacks[dog->mDogIndex]);
-    ClearDogTrickCandidate(dog);
-    PlayCommonSound(COMMON_SOUND_DOG_SURROUND_EFFECT);
-}
-
 void EnterDogLessonOtherTrickStand(struct DogObject *dog) {
     dog->mNextAnimIds[0] = PickRandomBelow_inline(2) + DOG_ANIM_WHATL_ST_A;
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogWideCollisionPriority2(dog);
-    RequestDogActionCamera(dog, gDogSubPosePoses[0]);
-    StartDogOtherTrickEffect_inline(dog);
+    StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[0]);
 }
 
 void EnterDogLessonOtherTrickSit(struct DogObject *dog) {
@@ -65,8 +53,7 @@ void EnterDogLessonOtherTrickSit(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
-    RequestDogActionCamera(dog, gDogSubPosePoses[1]);
-    StartDogOtherTrickEffect_inline(dog);
+    StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[1]);
 }
 
 void EnterDogLessonOtherTrickSitLeft(struct DogObject *dog) {
@@ -75,6 +62,5 @@ void EnterDogLessonOtherTrickSitLeft(struct DogObject *dog) {
     dog->mWinkKind = DOG_WINK_A_HOLD_EARLY;
     StopDogMotion(dog);
     SetDogCollision160Priority2(dog);
-    RequestDogActionCamera(dog, gDogSubPosePoses[2]);
-    StartDogOtherTrickEffect_inline(dog);
+    StartDogActionCameraEffect_inline(dog, gDogSubPosePoses[2]);
 }

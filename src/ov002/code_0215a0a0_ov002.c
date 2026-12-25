@@ -115,6 +115,7 @@ void InitWarningScreen(void) {
     WaitIrqAndTurnOnDisplays();
 }
 
+// The level rises from 0 to 31 and falls back over 62 frames, and is written into two BGR555 bytes.
 BOOL UpdateWarningPulse(void) {
     struct WarningScreen *screen;
     struct WarningPalette *palette;
@@ -137,9 +138,8 @@ BOOL UpdateWarningPulse(void) {
 }
 
 BOOL UpdateWarningScreen(void) {
-    s32 running;
+    BOOL running;
     struct WarningScreen *screen;
-    s32 state;
     s32 frames;
     struct WarningScreen *fadeScreen;
     s32 fadeFrames;
@@ -147,23 +147,22 @@ BOOL UpdateWarningScreen(void) {
 
     running = TRUE;
     screen = gWarningScreen;
-    state = screen->mState;
-    switch (state) {
+    switch (screen->mState) {
         case WARNING_STATE_FADE_IN:
             if (AreBrightnessFadesClear()) {
-                gWarningScreen->mState = running;
+                gWarningScreen->mState = WARNING_STATE_WARNING;
                 gWarningScreen->mStateFrames = 0;
             }
             break;
         case WARNING_STATE_WARNING:
-            (screen->mStateFrames)++;
+            screen->mStateFrames++;
             frames = gWarningScreen->mStateFrames;
             if (frames >= 0xe10) {
                 StartSubFadeToFadedPositive(0x1e);
                 gWarningScreen->mState = WARNING_STATE_SWITCH;
                 gWarningScreen->mStateFrames = 0;
             } else if (frames >= 0x5a) {
-                if ((u16) (gKeyState.mPressed & KEY_MASK_SKIP) != 0 || (gTouchState.mFlags & TOUCH_STATE_DOWN) != 0) {
+                if ((u16) (gKeyState.mPressed & KEY_MASK_SKIP) || (gTouchState.mFlags & TOUCH_STATE_DOWN)) {
                     StartSubFadeToFadedPositive(0x1e);
                     gWarningScreen->mState = WARNING_STATE_SWITCH;
                     gWarningScreen->mStateFrames = 0;
@@ -172,7 +171,7 @@ BOOL UpdateWarningScreen(void) {
             }
             break;
         case WARNING_STATE_SWITCH:
-            (screen->mStateFrames)++;
+            screen->mStateFrames++;
             fadeScreen = gWarningScreen;
             fadeFrames = fadeScreen->mStateFrames;
             if (fadeFrames < 0x1e) {
@@ -188,7 +187,7 @@ BOOL UpdateWarningScreen(void) {
             }
             break;
         case WARNING_STATE_RATING:
-            (screen->mStateFrames)++;
+            screen->mStateFrames++;
             ratingScreen = gWarningScreen;
             if (ratingScreen->mStateFrames >= 0xf0) {
                 ratingScreen->mState = WARNING_STATE_EXIT;
