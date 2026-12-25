@@ -83,24 +83,24 @@ BOOL ComputeJointAnimResult(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, s3
         if (mapData & 0x100) {
             anmObj->mFuncAnm(result, anmObj, mapData & 0xff);
             if (result->mFlag & JOINT_RESULT_NO_SCALE) {
-                result->mScale.x = 0x1000;
-                result->mScale.y = 0x1000;
-                result->mScale.z = 0x1000;
+                result->mScale.x = FIXED12_UNIT;
+                result->mScale.y = FIXED12_UNIT;
+                result->mScale.z = FIXED12_UNIT;
             }
             if (result->mFlag & JOINT_RESULT_NO_SCALE_EX0) {
-                result->mScaleEx0.x = 0x1000;
-                result->mScaleEx0.y = 0x1000;
-                result->mScaleEx0.z = 0x1000;
+                result->mScaleEx0.x = FIXED12_UNIT;
+                result->mScaleEx0.y = FIXED12_UNIT;
+                result->mScaleEx0.z = FIXED12_UNIT;
             }
             if (result->mFlag & JOINT_RESULT_NO_SCALE_EX1) {
-                result->mScaleEx1.x = 0x1000;
-                result->mScaleEx1.y = 0x1000;
-                result->mScaleEx1.z = 0x1000;
+                result->mScaleEx1.x = FIXED12_UNIT;
+                result->mScaleEx1.y = FIXED12_UNIT;
+                result->mScaleEx1.z = FIXED12_UNIT;
             }
             if (result->mFlag & JOINT_RESULT_NO_ROT) {
-                result->mRot.mRows[0].x = 0x1000;
-                result->mRot.mRows[1].y = 0x1000;
-                result->mRot.mRows[2].z = 0x1000;
+                result->mRot.mRows[0].x = FIXED12_UNIT;
+                result->mRot.mRows[1].y = FIXED12_UNIT;
+                result->mRot.mRows[2].z = FIXED12_UNIT;
             }
             return TRUE;
         }
@@ -121,7 +121,7 @@ BOOL BlendJointAnim(NNSG3dJntAnmResult *result, NNSG3dAnmObj *anmObj, u32 jointI
     weight = joint->mBlendRatio;
     keptMtx = &model->mBlendMtxs[jointIndex];
     computed = ComputeJointAnimResult(result, anmObj, jointIndex);
-    if (weight < 0x1000) {
+    if (weight < FIXED12_UNIT) {
         BlendPrevJointPose(keptMtx, result, result, weight);
     }
     MI_Copy36B(&result->mRot, keptMtx);
@@ -179,7 +179,7 @@ void UpdateModelAnims(void *node) {
                 nsbcaAnim->mBlendFrames++;
                 if (nsbcaAnim->mBlendFrames >= nsbcaAnim->mBlendFrameCount) {
                     nsbcaAnim->mBlendFrames = nsbcaAnim->mBlendFrameCount;
-                    nsbcaAnim->mBlendRatio = 0x1000;
+                    nsbcaAnim->mBlendRatio = FIXED12_UNIT;
                 } else {
                     nsbcaAnim->mBlendRatio = TO_FIXED12(nsbcaAnim->mBlendFrames) / nsbcaAnim->mBlendFrameCount;
                 }
@@ -202,19 +202,17 @@ void DrawModelObject(void *node) {
     struct ModelObject *object;
     MtxFx33 rotation;
     MtxFx43 modelMtx;
-    void *scratch;
+    void *resMdl;
 
     object = node;
     gCurrentModelObject = object;
     if (object->mModel != NULL && !(object->mModelFlags & MODEL_FLAG_HIDDEN)) {
         MI_Copy36B(&object->mModelMtx, &rotation);
         if (!(object->mModelFlags & MODEL_FLAG_SINGLE_SHAPE)) {
-            scratch = &object->mScale;
-            NNS_G3dGlbSetBaseScale(scratch);
+            NNS_G3dGlbSetBaseScale(&object->mScale);
             MI_Copy36B(&rotation, &NNS_G3dGlb.mPrmBaseRot);
             NNS_G3dGlb.mFlag &= ~0xa4;
-            scratch = &object->mPos;
-            NNS_G3dGlbSetBaseTrans(scratch);
+            NNS_G3dGlbSetBaseTrans(&object->mPos);
             NNS_G3dGlbPolygonAttr(15, 0, 2, object->mPolygonId, object->mAlpha, 0);
             if (!(object->mModelFlags & MODEL_FLAG_CAMERA_WITH_BASE)) {
                 WriteG3dCamera();
@@ -223,7 +221,7 @@ void DrawModelObject(void *node) {
             }
             NNS_G3dDraw(&object->mModel->mRenderObj);
         } else {
-            scratch = object->mModel->mRenderObj.mResMdl;
+            resMdl = object->mModel->mRenderObj.mResMdl;
             if (NNS_G3dGlb.mFlag & 1) {
                 WriteG3dCamera();
             }
@@ -231,9 +229,9 @@ void DrawModelObject(void *node) {
             SetMtxTranslation_inline(&modelMtx, object->mPos.x, object->mPos.y, object->mPos.z);
             NNS_G3dGeBufferOP_N(0x17, &modelMtx, 12);
             NNS_G3dGeBufferOP_N(0x1b, &object->mScale, 3);
-            NNS_G3dMdlSetMdlPolygonID(scratch, object->mMatId, object->mPolygonId);
-            scratch = object->mModel->mRenderObj.mResMdl;
-            NNS_G3dDraw1Mat1Shp(scratch, object->mMatId, object->mShpId, TRUE);
+            NNS_G3dMdlSetMdlPolygonID(resMdl, object->mMatId, object->mPolygonId);
+            resMdl = object->mModel->mRenderObj.mResMdl;
+            NNS_G3dDraw1Mat1Shp(resMdl, object->mMatId, object->mShpId, TRUE);
         }
     }
     gCurrentModelObject = NULL;
@@ -250,7 +248,7 @@ void RunChildNodeCallbacks(struct ObjectNode *parent) {
     }
     child = first;
     do {
-        if ((child->mListFlags & 1) == NULL) {
+        if (!(child->mListFlags & 1)) {
             if (child->mUpdateCallback != NULL) {
                 child->mUpdateCallback(child);
             }

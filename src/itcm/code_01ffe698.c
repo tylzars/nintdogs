@@ -62,7 +62,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
 
     flags = renderState->mFlag;
     length = 4;
-    if ((flags & 0x400) != 0) {
+    if (flags & 0x400) {
         if (option == NODE_COMMAND_RESTORE_MTX || option == NODE_COMMAND_STORE_RESTORE_MTX) {
             length++;
         }
@@ -101,7 +101,7 @@ void ProcessNodeDescCommand(NNSG3dRS *renderState, u32 option) {
         jointResult->mFlag = 0;
         renderObj = renderState->mRenderObj;
         anmObj = renderObj->mAnmJnt;
-        if (anmObj != NULL && renderObj->mFuncBlendJnt(jointResult, anmObj, nodeIndex) != 0) {
+        if (anmObj != NULL && renderObj->mFuncBlendJnt(jointResult, anmObj, nodeIndex)) {
             dictBytes = (u8 *) renderState->mResNodeInfo;
             entriesOffset = renderState->mResNodeInfo->mOfsEntry;
             nodeBytes = dictBytes +

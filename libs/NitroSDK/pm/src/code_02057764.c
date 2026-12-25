@@ -2,63 +2,62 @@
 #include "main/code_020208f4.h"
 #include "ov003/code_02172200.h"
 
-BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *other, s32 extraRollRange) {
-    s32 reaction;
-    s32 level2;
-    s32 level1;
-    s32 level0;
-    Vec3 otherPos2;
-    Vec3 otherPos1;
-    Vec3 otherPos0;
+static inline BOOL TryStartDogStateAtOtherDog_inline(struct DogObject *dog, struct DogObject *other, s32 state) {
+    if (other == NULL) {
+        return FALSE;
+    }
+    dog->mOtherDogIndex = GetDogIndex(other);
+    SetDogState(dog, state);
+    return TRUE;
+}
 
-    reaction = PickDogReactionAndAdjust(dog, other);
-    switch (reaction) {
+static inline BOOL TryStartDogSidestep_inline(struct DogObject *dog, struct DogObject *other) {
+    if (other != NULL) {
+        dog->mOtherDogIndex = GetDogIndex(other);
+        switch (PickDogRandomLevel(dog)) {
+            case 0:
+                SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
+                return TRUE;
+            case 1:
+                SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
+                return TRUE;
+            case 2:
+                SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
+                return TRUE;
+            case 3:
+                SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+static inline BOOL TryDodgeOtherDog_inline(struct DogObject *dog, struct DogObject *other) {
+    Vec3 otherPos;
+
+    if (other == NULL) {
+        return FALSE;
+    }
+    GetDogPos(other, &otherPos);
+    return SetDogDodgeState(dog, &otherPos, GetDogIndex(other));
+}
+
+BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *other, s32 extraRollRange) {
+    switch (PickDogReactionAndAdjust(dog, other)) {
         case 2:
             switch (PickRandomBelow_inline(extraRollRange + 1)) {
                 case 0:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
-                    return TRUE;
+                    return TryStartDogStateAtOtherDog_inline(dog, other, 0x304);
                 case 1:
-                    if (other != NULL) {
-                        dog->mOtherDogIndex = GetDogIndex(other);
-                        level2 = PickDogRandomLevel(dog);
-                        switch (level2) {
-                            case 0:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
-                                return TRUE;
-                            case 1:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
-                                return TRUE;
-                            case 2:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
-                                return TRUE;
-                            case 3:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
-                                return TRUE;
-                        }
-                    }
-                    return FALSE;
+                    return TryStartDogSidestep_inline(dog, other);
                 default:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    GetDogPos(other, &otherPos2);
-                    return SetDogDodgeState(dog, &otherPos2, GetDogIndex(other));
+                    return TryDodgeOtherDog_inline(dog, other);
             }
             break;
         case 1:
             switch (PickRandomBelow_inline(extraRollRange + 2)) {
                 case 0:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
-                    return TRUE;
+                    return TryStartDogStateAtOtherDog_inline(dog, other, 0x304);
                 case 1:
                     if (other != NULL && GetDogAnimSubPose(dog) == 0) {
                         dog->mOtherDogIndex = GetDogIndex(other);
@@ -67,82 +66,23 @@ BOOL PickDogCondition1Or2OtherDogState(struct DogObject *dog, struct DogObject *
                     }
                     return FALSE;
                 case 2:
-                    if (other != NULL) {
-                        dog->mOtherDogIndex = GetDogIndex(other);
-                        level1 = PickDogRandomLevel(dog);
-                        switch (level1) {
-                            case 0:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
-                                return TRUE;
-                            case 1:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
-                                return TRUE;
-                            case 2:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
-                                return TRUE;
-                            case 3:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
-                                return TRUE;
-                        }
-                    }
-                    return FALSE;
+                    return TryStartDogSidestep_inline(dog, other);
                 default:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    GetDogPos(other, &otherPos1);
-                    return SetDogDodgeState(dog, &otherPos1, GetDogIndex(other));
+                    return TryDodgeOtherDog_inline(dog, other);
             }
             break;
         case 0:
             switch (PickRandomBelow_inline(extraRollRange + 3)) {
                 case 0:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
-                    return TRUE;
+                    return TryStartDogStateAtOtherDog_inline(dog, other, DOG_STATE_SIDE_HOP_AT_OTHER_DOG);
                 case 1:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, DOG_STATE_FACE_OTHER_DOG);
-                    return TRUE;
+                    return TryStartDogStateAtOtherDog_inline(dog, other, DOG_STATE_FACE_OTHER_DOG);
                 case 2:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    dog->mOtherDogIndex = GetDogIndex(other);
-                    SetDogState(dog, DOG_STATE_FACE_OTHER_DOG_BOW);
-                    return TRUE;
+                    return TryStartDogStateAtOtherDog_inline(dog, other, 0x307);
                 case 3:
-                    if (other != NULL) {
-                        dog->mOtherDogIndex = GetDogIndex(other);
-                        level0 = PickDogRandomLevel(dog);
-                        switch (level0) {
-                            case 0:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_WALK);
-                                return TRUE;
-                            case 1:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_TROT);
-                                return TRUE;
-                            case 2:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN);
-                                return TRUE;
-                            case 3:
-                                SetDogState(dog, DOG_STATE_SIDESTEP_RUN_FOR_SIZE);
-                                return TRUE;
-                        }
-                    }
-                    return FALSE;
+                    return TryStartDogSidestep_inline(dog, other);
                 default:
-                    if (other == NULL) {
-                        return FALSE;
-                    }
-                    GetDogPos(other, &otherPos0);
-                    return SetDogDodgeState(dog, &otherPos0, GetDogIndex(other));
+                    return TryDodgeOtherDog_inline(dog, other);
             }
             break;
     }

@@ -6,13 +6,10 @@
 #include "ov003/code_02172200.h"
 
 BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *otherDog, s32 extraRollRange) {
-    s32 conditionKind;
-
     if (otherDog == NULL) {
         return FALSE;
     }
-    conditionKind = dog->mConditionKind;
-    switch (conditionKind) {
+    switch (dog->mConditionKind) {
         case DOG_CONDITION_NORMAL:
             return PickDogCondition0OtherDogState(dog, otherDog, extraRollRange);
         case DOG_CONDITION_HAPPY:
@@ -26,32 +23,11 @@ BOOL PickDogOtherDogStateByCondition(struct DogObject *dog, struct DogObject *ot
 }
 
 BOOL PickDogEvent7State(struct DogObject *dog) {
-    struct DogObject *target;
-    u16 roll;
-
-    target = GetDogTargetDog(dog);
-    if ((GetDogPairActionMask() & 1) == 0) {
-        return PickDogConditionState(dog);
-    }
-    if (target == NULL) {
-        return FALSE;
-    }
-    roll = PickRandomBelow_inline(2);
-    switch (roll) {
-        case 0:
-            SetDogState(dog, DOG_STATE_APPROACH_DOG);
-            return TRUE;
-        case 1:
-            SetDogState(dog, DOG_STATE_APPROACH_DOG_SECOND_POINT);
-            return TRUE;
-        default:
-            return FALSE;
-    }
+    return TryStartDogApproachDog_inline(dog);
 }
 
 static inline BOOL PickDogApproachedState(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherIndex;
-    u16 roll;
 
     otherIndex = GetDogIndex(otherDog);
     if (IsDogChasing_inline(dog, otherIndex)) {
@@ -62,8 +38,7 @@ static inline BOOL PickDogApproachedState(struct DogObject *dog, struct DogObjec
         SetDogState(dog, DOG_STATE_APPROACHED_WAIT);
         return TRUE;
     }
-    roll = PickRandomBelow_inline(3);
-    switch (roll) {
+    switch (PickRandomBelow_inline(3)) {
         case 0:
             SetDogState(dog, DOG_STATE_APPROACHED_WAIT);
             return TRUE;
@@ -79,8 +54,6 @@ static inline BOOL PickDogApproachedState(struct DogObject *dog, struct DogObjec
 
 BOOL PickDogEvent8State(struct DogObject *dog) {
     struct DogObject *target;
-    s32 reaction;
-    s32 secondReaction;
 
     target = GetDogTargetDog(dog);
     if (target == NULL) {
@@ -92,8 +65,7 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
     if (IsDogKindReplaced(dog)) {
         return PickDogApproachedState(dog, target);
     } else {
-        reaction = PickDogReaction(dog, target);
-        switch (reaction) {
+        switch (PickDogReaction(dog, target)) {
             case 2:
                 if (target->mState == DOG_STATE_APPROACH_DOG_SECOND_POINT) {
                     SetDogState(dog, DOG_STATE_APPROACHED_APPROACH_SECOND_POINT);
@@ -104,8 +76,7 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
             case 1:
                 return PickDogApproachedState(dog, target);
             case 0:
-                secondReaction = PickDogReaction(dog, target);
-                switch (secondReaction) {
+                switch (PickDogReaction(dog, target)) {
                     case 1:
                     case 2:
                         SetDogTarget(target, (s16) (s32) dog->mDogIndex);
@@ -125,11 +96,6 @@ BOOL PickDogEvent8State(struct DogObject *dog) {
 
 BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
-    s32 reaction;
-    struct DogObject *target642;
-    struct DogObject *target649;
-    struct DogObject *target655;
-    struct DogObject *target661;
 
     otherState = otherDog->mState;
     if (otherState != DOG_STATE_APPROACHED_APPROACH) {
@@ -137,51 +103,17 @@ BOOL PickDogApproachDogNextAt180(struct DogObject *dog, struct DogObject *otherD
             return FALSE;
         }
     }
-    reaction = PickDogPairReaction(dog, otherDog);
-    switch (reaction) {
+    switch (PickDogPairReaction(dog, otherDog)) {
         case 1:
             switch (PickRandomBelow_inline(4)) {
                 case 0:
-                    target642 = GetDogTargetDog(dog);
-                    if ((GetDogPairActionMask() & 2) == 0) {
-                        return PickDogConditionState(dog);
-                    }
-                    if (target642 == NULL) {
-                        return FALSE;
-                    }
-                    SetDogState(dog, DOG_STATE_CIRCLE);
-                    return TRUE;
+                    return TryStartDogPairCircle_inline(dog);
                 case 1:
-                    target649 = GetDogTargetDog(dog);
-                    if ((GetDogPairActionMask() & 4) == 0) {
-                        return PickDogConditionState(dog);
-                    }
-                    if (target649 == NULL) {
-                        return FALSE;
-                    }
-                    SetDogState(dog, DOG_STATE_CALL_DOG);
-                    return TRUE;
+                    return TryStartDogPairCall_inline(dog);
                 case 2:
-                    target655 = GetDogTargetDog(dog);
-                    if ((GetDogPairActionMask() & 8) == 0) {
-                        return PickDogConditionState(dog);
-                    }
-                    if (target655 == NULL) {
-                        return FALSE;
-                    }
-                    SetDogState(dog, DOG_STATE_FACING_HOP);
-                    return TRUE;
+                    return TryStartDogPairFacingHop_inline(dog);
                 case 3:
-                    target661 = GetDogTargetDog(dog);
-                    if ((GetDogPairActionMask() & 0x10) == 0) {
-                        return PickDogConditionState(dog);
-                    }
-                    if (target661 == NULL) {
-                        return FALSE;
-                    }
-                    dog->mEventValue = PickDogReaction(dog, target661);
-                    SetDogState(dog, DOG_STATE_BESIDE_APPROACH);
-                    return TRUE;
+                    return TryStartDogPairBeside_inline(dog);
             }
             break;
         case 0:

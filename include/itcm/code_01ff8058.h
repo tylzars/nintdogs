@@ -11,7 +11,7 @@ s32 DivideUnlessZero(s32 dividend, s32 divisor);
 s32 InvertUnlessZero(s32 value);
 void TransformMtxTranslation(MtxFx43 *mtx, MtxFx43 *byMtx, Vec3 *outPos);
 void BlendRotation(MtxFx43 *fromMtx, MtxFx43 *toMtx, MtxFx43 *outMtx, s32 fraction);
-void BlendThreeRotations(const void *firstSource, const void *secondSource, const void *thirdSource, void *dest,
+void BlendThreeRotations(const MtxFx43 *firstMtx, const MtxFx43 *secondMtx, const MtxFx43 *thirdMtx, MtxFx43 *outMtx,
                          s32 secondWeight, s32 thirdWeight);
 void AddScaledVec3(s32 scale, Vec3 *vec, Vec3 *base, Vec3 *out);
 void ConcatMtx43(const void *leftPtr, const void *rightPtr, void *outPtr);

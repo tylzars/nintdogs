@@ -1,6 +1,7 @@
 #include "code_02059184.h"
 #include "main/code_020208f4.h"
 #include "code_02006fd8.h"
+#include "code_020584d0.h"
 
 void EnterDogFacingReplyKeepAway(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_WALK_A;
@@ -366,47 +367,39 @@ void EnterDogBesideReplyALSwitchRightD(struct DogObject *dog) {
     SetDogCollision90Priority5(dog);
 }
 
-static inline void EnterDogRandomStepState(struct DogObject *dog) {
-
-    dog->mWinkKind = DOG_WINK_B;
-    SetDogTurnMotion180DecayCD0(dog);
-    SetDogCollision120Priority1(dog);
-    dog->mStep = PickRandomBelow_inline(2);
-}
-
 void EnterDogStepCallStart(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_CALL_ST_COPY;
-    EnterDogRandomStepState(dog);
+    EnterDogRandomStepState_inline(dog);
     SetSettledDogTrickCandidate(dog, 0x3b, 1);
 }
 
 void EnterDogStepHopIntoDog(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOP_C_COPY;
-    EnterDogRandomStepState(dog);
+    EnterDogRandomStepState_inline(dog);
     SetSettledDogTrickCandidate(dog, 0x3b, 1);
 }
 
 void EnterDogStepHopForward(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOPF_A_SLOW_BLEND;
-    EnterDogRandomStepState(dog);
+    EnterDogRandomStepState_inline(dog);
 }
 
 void EnterDogStepHopBack(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOPB_A_SLOWER_BLEND;
-    EnterDogRandomStepState(dog);
+    EnterDogRandomStepState_inline(dog);
 }
 
 void EnterDogStepHopLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOPL_A_SLOW_BLEND;
-    EnterDogRandomStepState(dog);
+    EnterDogRandomStepState_inline(dog);
 }
 
 void EnterDogStepHopRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOPR_A_SLOW_BLEND;
-    EnterDogRandomStepState(dog);
+    EnterDogRandomStepState_inline(dog);
 }
 
 void EnterDogStepHop(struct DogObject *dog) {
     dog->mNextAnimIds[0] = DOG_ANIM_HOP_B;
-    EnterDogRandomStepState(dog);
+    EnterDogRandomStepState_inline(dog);
 }

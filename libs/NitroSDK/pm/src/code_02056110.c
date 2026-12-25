@@ -4,44 +4,19 @@
 #include "ov003/code_02172200.h"
 
 BOOL PickDogCondition3To5PairState(struct DogObject *dog, struct DogObject *otherDog) {
-    s32 reaction;
-    u16 roll;
-    struct DogObject *target649;
-    struct DogObject *target655;
-    u16 midRoll;
-
-    reaction = PickDogReactionAndAdjust(dog, otherDog);
-    switch (reaction) {
+    switch (PickDogReactionAndAdjust(dog, otherDog)) {
         case 2:
-            roll = PickRandomBelow_inline(3);
-            switch (roll) {
+            switch (PickRandomBelow_inline(3)) {
                 case 0:
-                    target649 = GetDogTargetDog(dog);
-                    if ((GetDogPairActionMask() & 4) == 0) {
-                        return PickDogConditionState(dog);
-                    }
-                    if (target649 == NULL) {
-                        return FALSE;
-                    }
-                    SetDogState(dog, DOG_STATE_CALL_DOG);
-                    return TRUE;
+                    return TryStartDogPairCall_inline(dog);
                 case 1:
-                    target655 = GetDogTargetDog(dog);
-                    if ((GetDogPairActionMask() & 8) == 0) {
-                        return PickDogConditionState(dog);
-                    }
-                    if (target655 == NULL) {
-                        return FALSE;
-                    }
-                    SetDogState(dog, DOG_STATE_FACING_HOP);
-                    return TRUE;
+                    return TryStartDogPairFacingHop_inline(dog);
                 case 2:
                     return TryStartDogPairBeside_inline(dog);
             }
             break;
         case 1:
-            midRoll = PickRandomBelow_inline(2);
-            switch (midRoll) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     return TryStartDogPairBeside_inline(dog);
                 case 1:

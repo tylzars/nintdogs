@@ -3,24 +3,11 @@
 #include "ov003/code_02172200.h"
 
 BOOL SetDogEvent13State(struct DogObject *dog) {
-    struct DogObject *target;
-
-    target = GetDogTargetDog(dog);
-    if ((GetDogPairActionMask() & 8) == 0) {
-        return PickDogConditionState(dog);
-    }
-    if (target == NULL) {
-        return FALSE;
-    }
-    SetDogState(dog, DOG_STATE_FACING_HOP);
-    return TRUE;
+    return TryStartDogPairFacingHop_inline(dog);
 }
 
 BOOL PickDogEvent14State(struct DogObject *dog) {
     struct DogObject *target;
-    s32 reaction;
-    u16 roll;
-    s32 targetIndex;
 
     target = GetDogTargetDog(dog);
     if (target == NULL) {
@@ -33,11 +20,9 @@ BOOL PickDogEvent14State(struct DogObject *dog) {
         SetDogState(dog, DOG_STATE_FACING_REPLY_KEEP_AWAY);
         return TRUE;
     }
-    reaction = PickDogReaction(dog, target);
-    switch (reaction) {
+    switch (PickDogReaction(dog, target)) {
         case 2:
-            roll = PickRandomBelow_inline(2);
-            switch (roll) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_FACING_REPLY_HOP);
                     return TRUE;
@@ -46,8 +31,7 @@ BOOL PickDogEvent14State(struct DogObject *dog) {
             }
             break;
         case 1:
-            targetIndex = GetDogIndex(target);
-            if (IsDogChasing_inline(dog, targetIndex)) {
+            if (IsDogChasing_inline(dog, GetDogIndex(target))) {
                 SetDogState(dog, DOG_STATE_FACING_REPLY_WAIT);
                 return TRUE;
             }

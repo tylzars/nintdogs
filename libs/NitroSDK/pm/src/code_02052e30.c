@@ -4,7 +4,6 @@
 
 BOOL PickDogCircleHopBackNext(struct DogObject *dog) {
     struct DogObject *target;
-    s32 reaction;
 
     target = GetDogTargetDog(dog);
     if (dog->mStateFrames > 0xc8) {
@@ -16,8 +15,7 @@ BOOL PickDogCircleHopBackNext(struct DogObject *dog) {
         return SetDogRoamState(dog);
     }
     if (IsDogAnimAtEnd(target)) {
-        reaction = PickDogPairReaction(dog, target);
-        switch (reaction) {
+        switch (PickDogPairReaction(dog, target)) {
             case 1:
                 switch (PickRandomBelow_inline(2)) {
                     case 0:
@@ -45,24 +43,11 @@ BOOL PickDogCircleHopBackNext(struct DogObject *dog) {
 }
 
 BOOL SetDogEvent11State(struct DogObject *dog) {
-    struct DogObject *target;
-
-    target = GetDogTargetDog(dog);
-    if ((GetDogPairActionMask() & 4) == 0) {
-        return PickDogConditionState(dog);
-    }
-    if (target == NULL) {
-        return FALSE;
-    }
-    SetDogState(dog, DOG_STATE_CALL_DOG);
-    return TRUE;
+    return TryStartDogPairCall_inline(dog);
 }
 
 BOOL PickDogEvent12State(struct DogObject *dog) {
     struct DogObject *target;
-    s32 reaction;
-    u16 roll;
-    s32 targetIndex;
 
     target = GetDogTargetDog(dog);
     if (target == NULL) {
@@ -75,11 +60,9 @@ BOOL PickDogEvent12State(struct DogObject *dog) {
         SetDogState(dog, DOG_STATE_CALL_REPLY_KEEP_AWAY);
         return TRUE;
     }
-    reaction = PickDogReaction(dog, target);
-    switch (reaction) {
+    switch (PickDogReaction(dog, target)) {
         case 2:
-            roll = PickRandomBelow_inline(2);
-            switch (roll) {
+            switch (PickRandomBelow_inline(2)) {
                 case 0:
                     SetDogState(dog, DOG_STATE_CALL_REPLY_CALL);
                     return TRUE;
@@ -88,8 +71,7 @@ BOOL PickDogEvent12State(struct DogObject *dog) {
             }
             break;
         case 1:
-            targetIndex = GetDogIndex(target);
-            if (IsDogChasing_inline(dog, targetIndex)) {
+            if (IsDogChasing_inline(dog, GetDogIndex(target))) {
                 SetDogState(dog, DOG_STATE_CALL_REPLY_WAIT);
                 return TRUE;
             }

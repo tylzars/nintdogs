@@ -5,24 +5,21 @@
 BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherDog) {
     s32 otherState;
     s32 extraChoices;
-    BOOL isState633Stepped;
-    s32 reaction;
-    s32 reaction638;
+    BOOL isSecondPointStepped;
 
     otherState = otherDog->mState;
     switch (otherState) {
         default:
             extraChoices = 0;
             if (dog->mState == DOG_STATE_APPROACH_DOG_SECOND_POINT && dog->mStep != 0) {
-                isState633Stepped = TRUE;
+                isSecondPointStepped = TRUE;
             } else {
-                isState633Stepped = FALSE;
+                isSecondPointStepped = FALSE;
             }
-            if (isState633Stepped && otherState == DOG_STATE_APPROACHED_WAIT) {
+            if (isSecondPointStepped && otherState == DOG_STATE_APPROACHED_WAIT) {
                 extraChoices = 5;
             }
-            reaction = PickDogPairReaction(dog, otherDog);
-            switch (reaction) {
+            switch (PickDogPairReaction(dog, otherDog)) {
                 case 1:
                     switch (PickRandomBelow_inline(extraChoices + 2)) {
                         case 0:
@@ -63,8 +60,7 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
             return FALSE;
         case DOG_STATE_APPROACHED_APPROACH:
         case DOG_STATE_APPROACHED_APPROACH_SECOND_POINT:
-            reaction638 = PickDogPairReaction(dog, otherDog);
-            switch (reaction638) {
+            switch (PickDogPairReaction(dog, otherDog)) {
                 case 1:
                     switch (PickRandomBelow_inline(4)) {
                         case 0:
@@ -112,18 +108,13 @@ BOOL PickDogApproachDogNextAt250(struct DogObject *dog, struct DogObject *otherD
 }
 
 BOOL PickDogApproachDogNextAt800(struct DogObject *dog, struct DogObject *otherDog) {
-    s32 otherState;
-    s32 reaction;
-
-    otherState = otherDog->mState;
-    switch (otherState) {
+    switch (otherDog->mState) {
         default:
             if (IsDogKindReplaced(otherDog)) {
                 FinishDogTarget(dog);
                 return SetDogRoamState(dog);
             }
-            reaction = PickDogPairReaction(dog, otherDog);
-            switch (reaction) {
+            switch (PickDogPairReaction(dog, otherDog)) {
                 case 1:
                     switch (PickRandomBelow_inline(5)) {
                         case 0:

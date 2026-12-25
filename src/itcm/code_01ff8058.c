@@ -35,14 +35,12 @@ BOOL TryNormalizeVec3(Vec3 *vec) {
 
 // Turns a direction into the unit x z direction of the same heading.
 void FlattenDirection(Vec3 *vec) {
-    s32 tableIndex;
-    const s16 *sinCosTable;
+    u16 angle;
 
-    tableIndex = FX_Atan2Idx(vec->x, vec->z) >> 4 << 1;
-    sinCosTable = FX_SinCosTable_;
-    vec->x = sinCosTable[tableIndex];
+    angle = FX_Atan2Idx(vec->x, vec->z);
+    vec->x = SIN_OF_ANGLE(angle);
     vec->y = 0;
-    vec->z = sinCosTable[tableIndex + 1];
+    vec->z = COS_OF_ANGLE(angle);
 }
 
 s32 DivideUnlessZero(s32 dividend, s32 divisor) {
@@ -120,22 +118,14 @@ static inline void SumWeightedVec3_inline(const Vec3 *first, const Vec3 *second,
 }
 
 // Mixes the rotations of three matrices with weights 1 - secondWeight - thirdWeight, secondWeight and thirdWeight.
-void BlendThreeRotations(const void *firstSource, const void *secondSource, const void *thirdSource, void *dest,
+void BlendThreeRotations(const MtxFx43 *firstMtx, const MtxFx43 *secondMtx, const MtxFx43 *thirdMtx, MtxFx43 *outMtx,
                          s32 secondWeight, s32 thirdWeight) {
-    const Vec3 *firstRows;
-    const Vec3 *secondRows;
-    const Vec3 *thirdRows;
-    MtxFx33 *outMtx;
     MtxFx33 rotation;
 
-    firstRows = firstSource;
-    secondRows = secondSource;
-    thirdRows = thirdSource;
-    outMtx = dest;
-    SumWeightedVec3_inline(&firstRows[0], &secondRows[0], &thirdRows[0], &rotation.mRows[0],
-                           0x1000 - secondWeight - thirdWeight, secondWeight, thirdWeight);
-    SumWeightedVec3_inline(&firstRows[1], &secondRows[1], &thirdRows[1], &rotation.mRows[1],
-                           0x1000 - secondWeight - thirdWeight, secondWeight, thirdWeight);
+    SumWeightedVec3_inline(&firstMtx->mRows[0], &secondMtx->mRows[0], &thirdMtx->mRows[0], &rotation.mRows[0],
+                           FIXED12_UNIT - secondWeight - thirdWeight, secondWeight, thirdWeight);
+    SumWeightedVec3_inline(&firstMtx->mRows[1], &secondMtx->mRows[1], &thirdMtx->mRows[1], &rotation.mRows[1],
+                           FIXED12_UNIT - secondWeight - thirdWeight, secondWeight, thirdWeight);
     OrthonormalizeRows_inline(&rotation);
     outMtx->mRows[0].x = rotation.mRows[0].x;
     outMtx->mRows[0].y = rotation.mRows[0].y;
