@@ -36,7 +36,7 @@ void UpdateDogState556(struct DogObject *dog) {
 }
 
 void UpdateDogState557(struct DogObject *dog) {
-    func_0201bc54(dog, -1);
+    DriveDogFrontAndSideForAomStD(dog, -1);
     UpdateDogTouch569(dog);
     func_0202f3cc(dog);
     if (func_0203535c(dog) == 0) {
@@ -46,7 +46,7 @@ void UpdateDogState557(struct DogObject *dog) {
 }
 
 void UpdateDogState558(struct DogObject *dog) {
-    func_0201bc54(dog, 1);
+    DriveDogFrontAndSideForAomStD(dog, 1);
     UpdateDogTouch569(dog);
     func_0202f2dc(dog);
     if (func_0203535c(dog) == 0) {

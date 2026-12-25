@@ -1496,350 +1496,350 @@ void EnterDogState1036(struct DogObject *dog) {
     }
 }
 
-void func_0201dd30(struct DogObject *a0) {
-    s32 v1;
-    struct ItemObject *v3;
+void EnterDogState1037(struct DogObject *dog) {
+    s32 itemIndex;
+    struct ItemObject *item;
 
-    a0->mNextAnimIds[0] = 0xc4;
-    func_02026b9c(a0);
-    func_02025538(a0);
-    v1 = data_02159e94->mUnk_7a;
-    v3 = v1 < 0 || gItemManager->mItemCount <= v1 ? 0 : gItemManager->mItems[v1];
-    if (!v3) {
+    dog->mNextAnimIds[0] = 0xc4;
+    func_02026b9c(dog);
+    func_02025538(dog);
+    itemIndex = data_02159e94->mUnk_7a;
+    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
+    if (!item) {
         return;
     }
-    if (a0->mDogIndex == v3->mStatus.mHolderIndex) {
-        a0->mNextAnimIds[2] = 1;
+    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
+        dog->mNextAnimIds[2] = 1;
     }
 }
 
-void func_0201dca4(struct DogObject *a0) {
-    s32 v1;
-    struct ItemObject *v3;
+void EnterDogState1038(struct DogObject *dog) {
+    s32 itemIndex;
+    struct ItemObject *item;
 
-    a0->mNextAnimIds[0] = 0xcd;
-    func_02026b9c(a0);
-    func_02025a74(a0);
-    v1 = data_02159e94->mUnk_7a;
-    v3 = v1 < 0 || gItemManager->mItemCount <= v1 ? 0 : gItemManager->mItems[v1];
-    if (!v3) {
+    dog->mNextAnimIds[0] = 0xcd;
+    func_02026b9c(dog);
+    func_02025a74(dog);
+    itemIndex = data_02159e94->mUnk_7a;
+    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
+    if (!item) {
         return;
     }
-    if (a0->mDogIndex == v3->mStatus.mHolderIndex) {
-        a0->mNextAnimIds[2] = 1;
+    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
+        dog->mNextAnimIds[2] = 1;
     }
 }
 
-void func_0201dc18(struct DogObject *a0) {
-    s32 v1;
-    struct ItemObject *v3;
+void EnterDogState1039(struct DogObject *dog) {
+    s32 itemIndex;
+    struct ItemObject *item;
 
-    a0->mNextAnimIds[0] = 0xce;
-    func_02026b9c(a0);
-    func_02025a74(a0);
-    v1 = data_02159e94->mUnk_7a;
-    v3 = v1 < 0 || gItemManager->mItemCount <= v1 ? 0 : gItemManager->mItems[v1];
-    if (!v3) {
+    dog->mNextAnimIds[0] = 0xce;
+    func_02026b9c(dog);
+    func_02025a74(dog);
+    itemIndex = data_02159e94->mUnk_7a;
+    item = itemIndex < 0 || gItemManager->mItemCount <= itemIndex ? NULL : gItemManager->mItems[itemIndex];
+    if (!item) {
         return;
     }
-    if (a0->mDogIndex == v3->mStatus.mHolderIndex) {
-        a0->mNextAnimIds[2] = 1;
+    if (dog->mDogIndex == item->mStatus.mHolderIndex) {
+        dog->mNextAnimIds[2] = 1;
     }
 }
 
-void func_0201db2c(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState1040(struct DogObject *dog) {
+    s32 inverseScale;
 
-    a0->mNextAnimIds[0] = 0x177;
-    a0->mWinkKind = 4;
-    func_02026bc0(a0);
-    func_02025ba0(a0);
-    v1 = InvertUnlessZero(func_02028120(a0));
-    a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
-    func_0202bdcc(a0);
-    func_02023644(a0, 0x26, 1);
-    if (a0->mIsTrickCommanded == 0) {
+    dog->mNextAnimIds[0] = 0x177;
+    dog->mWinkKind = 4;
+    func_02026bc0(dog);
+    func_02025ba0(dog);
+    inverseScale = InvertUnlessZero(func_02028120(dog));
+    dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
+    func_0202bdcc(dog);
+    func_02023644(dog, 0x26, 1);
+    if (dog->mIsTrickCommanded == 0) {
         return;
     }
-    if (func_02022ddc(a0, a0->mCandidateTrickId, a0->mCandidateVariant) == 0) {
+    if (func_02022ddc(dog, dog->mCandidateTrickId, dog->mCandidateVariant) == 0) {
         return;
     }
-    a0->mVelocity.x = a0->mSideAxis.x >> 3;
-    a0->mVelocity.y = 0x668;
-    a0->mVelocity.z = a0->mSideAxis.z >> 3;
+    dog->mVelocity.x = dog->mSideAxis.x >> 3;
+    dog->mVelocity.y = 0x668;
+    dog->mVelocity.z = dog->mSideAxis.z >> 3;
 }
 
-void func_0201da3c(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState1041(struct DogObject *dog) {
+    s32 inverseScale;
 
-    a0->mNextAnimIds[0] = 0x178;
-    a0->mWinkKind = 4;
-    func_02026bc0(a0);
-    func_02025ba0(a0);
-    v1 = InvertUnlessZero(func_02028120(a0));
-    a0->mGravity = MUL_FIXED12_ROUNDED(v1, -0xc0);
-    func_0202bdcc(a0);
-    func_02023644(a0, 0x26, 2);
-    if (a0->mIsTrickCommanded == 0) {
+    dog->mNextAnimIds[0] = 0x178;
+    dog->mWinkKind = 4;
+    func_02026bc0(dog);
+    func_02025ba0(dog);
+    inverseScale = InvertUnlessZero(func_02028120(dog));
+    dog->mGravity = MUL_FIXED12_ROUNDED(inverseScale, -0xc0);
+    func_0202bdcc(dog);
+    func_02023644(dog, 0x26, 2);
+    if (dog->mIsTrickCommanded == 0) {
         return;
     }
-    if (func_02022ddc(a0, a0->mCandidateTrickId, a0->mCandidateVariant) == 0) {
+    if (func_02022ddc(dog, dog->mCandidateTrickId, dog->mCandidateVariant) == 0) {
         return;
     }
-    a0->mVelocity.x = -(a0->mSideAxis.x >> 3);
-    a0->mVelocity.y = 0x668;
-    a0->mVelocity.z = -(a0->mSideAxis.z >> 3);
+    dog->mVelocity.x = -(dog->mSideAxis.x >> 3);
+    dog->mVelocity.y = 0x668;
+    dog->mVelocity.z = -(dog->mSideAxis.z >> 3);
 }
 
-void func_0201da04(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x179;
-    a0->mWinkKind = 4;
-    func_02026bc0(a0);
-    func_02025538(a0);
+void EnterDogState1042(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x179;
+    dog->mWinkKind = 4;
+    func_02026bc0(dog);
+    func_02025538(dog);
 }
 
-void func_0201d9dc(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    func_02026b9c(a0);
-    func_02025538(a0);
+void EnterDogState1131(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    func_02026b9c(dog);
+    func_02025538(dog);
 }
 
-void func_0201d9a8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 5;
-    func_020266e8(a0);
-    func_02025ba0(a0);
+void EnterDogState1132(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 5;
+    func_020266e8(dog);
+    func_02025ba0(dog);
 }
 
-void func_0201d974(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x12;
-    a0->mLookMode = 5;
-    func_0202674c(a0);
-    func_02025ba0(a0);
+void EnterDogState1133(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x12;
+    dog->mLookMode = 5;
+    func_0202674c(dog);
+    func_02025ba0(dog);
 }
 
-void func_0201d940(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mLookMode = 5;
-    func_02026a9c(a0);
-    func_02025ba0(a0);
+void EnterDogState1134(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mLookMode = 5;
+    func_02026a9c(dog);
+    func_02025ba0(dog);
 }
 
-void func_0201d908(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = func_02037fb8(a0);
-    a0->mLookMode = 5;
-    func_02026984(a0);
-    func_02025ba0(a0);
+void EnterDogState1135(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = func_02037fb8(dog);
+    dog->mLookMode = 5;
+    func_02026984(dog);
+    func_02025ba0(dog);
 }
 
-void func_0201d8d0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x84;
-    func_02026c14(a0);
-    func_02025538(a0);
-    func_02023644(a0, 0x29, 1);
+void EnterDogState1136(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x84;
+    func_02026c14(dog);
+    func_02025538(dog);
+    func_02023644(dog, 0x29, 1);
 }
 
-void func_0201d8a8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 6;
-    func_02026c14(a0);
-    func_02025538(a0);
+void EnterDogState1137(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 6;
+    func_02026c14(dog);
+    func_02025538(dog);
 }
 
-void func_0201d870(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x8b;
-    func_020264a0(a0);
-    func_02025ba0(a0);
-    func_02023644(a0, 0x29, 1);
+void EnterDogState1138(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x8b;
+    func_020264a0(dog);
+    func_02025ba0(dog);
+    func_02023644(dog, 0x29, 1);
 }
 
-void func_0201d838(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x8d;
-    func_02026c14(a0);
-    func_02025538(a0);
-    func_02023644(a0, 0x28, 1);
+void EnterDogState1139(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x8d;
+    func_02026c14(dog);
+    func_02025538(dog);
+    func_02023644(dog, 0x28, 1);
 }
 
-void func_0201d808(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[2] = 9;
-    func_02026c14(a0);
-    func_02025538(a0);
+void EnterDogState1140(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[2] = 9;
+    func_02026c14(dog);
+    func_02025538(dog);
 }
 
-void func_0201d7d8(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0;
-    a0->mNextAnimIds[2] = 6;
-    func_02026c14(a0);
-    func_02025538(a0);
+void EnterDogState1141(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0;
+    dog->mNextAnimIds[2] = 6;
+    func_02026c14(dog);
+    func_02025538(dog);
 }
 
-void func_0201d788(struct DogObject *a0) {
-    struct Unk02024148B *v1;
+void EnterDogState1142(struct DogObject *dog) {
+    struct Unk02024148B *spot;
 
-    a0->mNextAnimIds[0] = 0x90;
-    a0->mLookMode = 2;
-    func_02026568(a0);
-    func_02025ba0(a0);
-    v1 = func_02036164(a0);
-    if (v1) {
-        a0->mMoveTargetPos = v1->mUnk_08;
+    dog->mNextAnimIds[0] = 0x90;
+    dog->mLookMode = 2;
+    func_02026568(dog);
+    func_02025ba0(dog);
+    spot = func_02036164(dog);
+    if (spot) {
+        dog->mMoveTargetPos = spot->mUnk_08;
     }
 }
 
-void func_0201d674(struct DogObject *a0) {
-    struct DogManager *v1;
-    s32 v2;
-    s16 v3;
-    struct DogManager *v4;
-    s32 v5;
-    s16 v6;
+void EnterDogState1143(struct DogObject *dog) {
+    struct DogManager *manager;
+    s32 seed;
+    s16 roll;
+    struct DogManager *manager2;
+    s32 seed2;
+    s16 roll2;
 
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 9;
-    func_020266e8(a0);
-    func_02025ba0(a0);
-    v1 = gDogManager;
-    v2 = v1->mRandomSeed * 0x10dcd + 1;
-    v3 = (u16) (v2 & 0xfff);
-    v1->mRandomSeed = v2;
-    a0->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(v3, 0x14000) - 0xa000;
-    v4 = gDogManager;
-    v5 = v4->mRandomSeed * 0x10dcd + 1;
-    v6 = (u16) (v5 & 0xfff);
-    v4->mRandomSeed = v5;
-    a0->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(v6, 0x14000) - 0xa000;
-    func_02029248(a0);
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 9;
+    func_020266e8(dog);
+    func_02025ba0(dog);
+    manager = gDogManager;
+    seed = manager->mRandomSeed * 0x10dcd + 1;
+    roll = (u16) (seed & 0xfff);
+    manager->mRandomSeed = seed;
+    dog->mMoveTargetPos.x = MUL_FIXED12_ROUNDED(roll, 0x14000) - 0xa000;
+    manager2 = gDogManager;
+    seed2 = manager2->mRandomSeed * 0x10dcd + 1;
+    roll2 = (u16) (seed2 & 0xfff);
+    manager2->mRandomSeed = seed2;
+    dog->mMoveTargetPos.z = MUL_FIXED12_ROUNDED(roll2, 0x14000) - 0xa000;
+    func_02029248(dog);
 }
 
-void func_0201d630(struct DogObject *a0) {
-    u8 *v1;
+void EnterDogState1144(struct DogObject *dog) {
+    u8 *flags;
 
-    a0->mNextAnimIds[0] = 0x13;
-    func_02026a9c(a0);
-    func_02025ba0(a0);
-    v1 = &a0->mUnk_b5;
-    *v1 = a0->mUnk_b5 | 2;
-    *v1 = a0->mUnk_b5 | 4;
+    dog->mNextAnimIds[0] = 0x13;
+    func_02026a9c(dog);
+    func_02025ba0(dog);
+    flags = &dog->mUnk_b5;
+    *flags = dog->mUnk_b5 | 2;
+    *flags = dog->mUnk_b5 | 4;
 }
 
-void func_0201d580(struct DogObject *a0) {
-    struct Unk02024148B *v1;
+void EnterDogState1145(struct DogObject *object) {
+    struct Unk02024148B *entry;
 
-    a0->mNextAnimIds[0] = 0x13;
-    func_02026a9c(a0);
-    func_02025ba0(a0);
-    v1 = func_0200c488(0xc, 0);
-    if (v1 != 0) {
-        a0->mPos = v1->mUnk_08;
-        a0->mFrontAxis.x = FX_SinCosTable_[v1->mUnk_04 >> 4 << 1];
-        a0->mFrontAxis.y = 0;
-        a0->mFrontAxis.z = FX_SinCosTable_[(v1->mUnk_04 >> 4 << 1) + 1];
+    object->mNextAnimIds[0] = 0x13;
+    func_02026a9c(object);
+    func_02025ba0(object);
+    entry = func_0200c488(0xc, 0);
+    if (entry != NULL) {
+        object->mPos = entry->mUnk_08;
+        object->mFrontAxis.x = FX_SinCosTable_[entry->mUnk_04 >> 4 << 1];
+        object->mFrontAxis.y = 0;
+        object->mFrontAxis.z = FX_SinCosTable_[(entry->mUnk_04 >> 4 << 1) + 1];
     }
-    a0->mModelObject.mModelFlags &= ~1;
-    func_021153e4(a0->mDogIndex);
-    a0->mUnk_b5 |= 7;
+    object->mModelObject.mModelFlags &= ~1;
+    func_021153e4(object->mDogIndex);
+    object->mUnk_b5 |= 7;
 }
 
-void func_0201d528(struct DogObject *a0) {
-    u8 *v1;
+void EnterDogState1146(struct DogObject *dog) {
+    u8 *flags;
 
-    a0->mNextAnimIds[0] = 0;
-    func_02026c14(a0);
-    func_020256ec(a0);
-    a0->mModelObject.mModelFlags |= 1;
-    func_021153a0(a0->mDogIndex);
-    v1 = &a0->mUnk_b5;
-    *v1 = a0->mUnk_b5 | 3;
-    *v1 = a0->mUnk_b5 & ~4;
+    dog->mNextAnimIds[0] = 0;
+    func_02026c14(dog);
+    func_020256ec(dog);
+    dog->mModelObject.mModelFlags |= 1;
+    func_021153a0(dog->mDogIndex);
+    flags = &dog->mUnk_b5;
+    *flags = dog->mUnk_b5 | 3;
+    *flags = dog->mUnk_b5 & ~4;
 }
 
-void func_0201d4c4(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x13;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    func_02026a9c(a0);
-    func_02025594(a0);
-    a0->mUnk_948 |= 1;
-    AddFrontDog(gDogFieldControl, a0->mDogIndex);
+void EnterDogState1147(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x13;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    func_02026a9c(dog);
+    func_02025594(dog);
+    dog->mUnk_948 |= 1;
+    AddFrontDog(gDogFieldControl, dog->mDogIndex);
 }
 
-void func_0201d474(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x11;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    func_02026688(a0);
-    func_02025d04(a0);
-    a0->mUnk_948 |= 1;
+void EnterDogState1148(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x11;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    func_02026688(dog);
+    func_02025d04(dog);
+    dog->mUnk_948 |= 1;
 }
 
-void func_0201d424(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0x91;
-    a0->mNextAnimIds[2] = 1;
-    a0->mLookMode = 5;
-    a0->mSwingKind = 1;
-    func_02026b9c(a0);
-    func_02025d04(a0);
-    a0->mUnk_948 |= 2;
+void EnterDogState1149(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0x91;
+    dog->mNextAnimIds[2] = 1;
+    dog->mLookMode = 5;
+    dog->mSwingKind = 1;
+    func_02026b9c(dog);
+    func_02025d04(dog);
+    dog->mUnk_948 |= 2;
 }
 
-void func_0201d3f0(struct DogObject *a0) {
-    a0->mNextAnimIds[0] = 0xa6;
-    a0->mSwingKind = 1;
-    func_02026b9c(a0);
-    func_02025d04(a0);
+void EnterDogState1150(struct DogObject *dog) {
+    dog->mNextAnimIds[0] = 0xa6;
+    dog->mSwingKind = 1;
+    func_02026b9c(dog);
+    func_02025d04(dog);
 }
 
-void func_0201d370(struct DogObject *a0) {
-    s32 v1;
+void EnterDogState1151(struct DogObject *dog) {
+    s32 pickSource;
 
-    a0->mNextAnimIds[0] = 0;
-    func_02026c14(a0);
-    func_02025538(a0);
-    v1 = -1;
+    dog->mNextAnimIds[0] = 0;
+    func_02026c14(dog);
+    func_02025538(dog);
+    pickSource = -1;
     if (gConsole->mScene == 0x1d) {
-        v1 = GetHotelSelectSceneWork(gConsole)->mPickSource;
+        pickSource = GetHotelSelectSceneWork(gConsole)->mPickSource;
     }
-    switch (v1) {
+    switch (pickSource) {
         default:
-            if (v1 == 2) {
-                a0->mStep = 3;
+            if (pickSource == 2) {
+                dog->mStep = 3;
             }
             return;
         case 0:
-            a0->mStep = 1;
+            dog->mStep = 1;
             return;
         case 1:
-            a0->mStep = 2;
+            dog->mStep = 2;
             return;
     }
 }
 
-void func_0201d1e0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
+void UpdateDogFaceAndLookByCondition(struct DogObject *dog) {
+    s32 conditionKind;
+    s32 lookMode;
+    s32 animId;
 
-    v1 = a0->mConditionKind;
-    switch (v1) {
+    conditionKind = dog->mConditionKind;
+    switch (conditionKind) {
         case 5:
-            func_02039588(a0);
-            if (func_0203574c(a0) == 0) {
+            func_02039588(dog);
+            if (func_0203574c(dog) == 0) {
                 return;
             }
-            a0->mWinkKind = 6;
-            a0->mStateLookMode = 0;
-            a0->mLookMode = a0->mStateLookMode;
+            dog->mWinkKind = 6;
+            dog->mStateLookMode = 0;
+            dog->mLookMode = dog->mStateLookMode;
             break;
         case 4:
-            func_020395c4(a0);
+            func_020395c4(dog);
             break;
         case 3:
-            func_02039600(a0);
-            v2 = a0->mLookMode;
-            switch (v2) {
+            func_02039600(dog);
+            lookMode = dog->mLookMode;
+            switch (lookMode) {
                 case 4:
                 case 5:
                 case 6:
@@ -1851,1294 +1851,1294 @@ void func_0201d1e0(struct DogObject *a0) {
                 case 0xc:
                 case 0xd:
                 case 0x14:
-                    v3 = a0->mNextAnimIds[1];
-                    if (v3 <= 0xa) {
-                        if (v3 >= 7) {
-                            if (v3 != 7 && v3 != 0xa) {
+                    animId = dog->mNextAnimIds[1];
+                    if (animId <= 0xa) {
+                        if (animId >= 7) {
+                            if (animId != 7 && animId != 0xa) {
                                 return;
                             }
-                        } else if (v3 != 1) {
+                        } else if (animId != 1) {
                             return;
                         }
-                    } else if (v3 <= 0x32) {
-                        if (v3 != 0x32) {
+                    } else if (animId <= 0x32) {
+                        if (animId != 0x32) {
                             return;
                         }
-                    } else if (v3 != 0x33) {
+                    } else if (animId != 0x33) {
                         return;
                     }
-                    a0->mStateLookMode = 0;
-                    a0->mLookMode = a0->mStateLookMode;
+                    dog->mStateLookMode = 0;
+                    dog->mLookMode = dog->mStateLookMode;
                     break;
             }
             break;
         case 2:
-            func_0203964c(a0);
+            func_0203964c(dog);
             break;
         case 1:
-            func_0203968c(a0);
+            func_0203968c(dog);
             break;
         case 0:
-            func_020396cc(a0);
+            func_020396cc(dog);
             break;
     }
 }
 
-void func_0201d1dc(void) {}
+void NopDogCameraTurn(void) {}
 
-void func_0201d1a0(struct DogObject *a0) {
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState76(struct DogObject *dog) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201d164(struct DogObject *a0) {
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState77(struct DogObject *dog) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201d128(struct DogObject *a0) {
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState78(struct DogObject *dog) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201d0ec(struct DogObject *a0) {
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState79(struct DogObject *dog) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201d0b0(struct DogObject *a0) {
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+void UpdateDogState80(struct DogObject *dog) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201d030(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState81(struct DogObject *dog) {
+    s32 bodySize;
 
-    v1 = func_02028114(a0);
-    func_0202517c(a0, 0x12, -MUL_FIXED12_ROUNDED(v1, -0x111));
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    bodySize = func_02028114(dog);
+    func_0202517c(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cfb0(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState82(struct DogObject *dog) {
+    s32 bodySize;
 
-    v1 = func_02028114(a0);
-    func_0202517c(a0, 0x12, -MUL_FIXED12_ROUNDED(v1, -0x111));
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    bodySize = func_02028114(dog);
+    func_0202517c(dog, 0x12, -MUL_FIXED12_ROUNDED(bodySize, -0x111));
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cf28(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState83(struct DogObject *dog) {
+    s32 bodySize;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(v1, 0x102));
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cea4(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState84(struct DogObject *dog) {
+    s32 bodySize;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, MUL_FIXED12_ROUNDED(v1, 0x102));
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cdd4(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState85(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
 
-    v1 = func_02028114(a0);
-    if (func_02024e30(a0, 0x18, -MUL_FIXED12_ROUNDED(v1, 0x55)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x18, 0x25, -MUL_FIXED12_ROUNDED(v2, 0x7e));
+    bodySize = func_02028114(dog);
+    if (func_02024e30(dog, 0x18, -MUL_FIXED12_ROUNDED(bodySize, 0x55)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cd0c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState86(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
 
-    v1 = func_02028114(a0);
-    if (func_02024e30(a0, 0x18, MUL_FIXED12_ROUNDED(v1, 0x55)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x18, 0x25, MUL_FIXED12_ROUNDED(v2, 0x7e));
+    bodySize = func_02028114(dog);
+    if (func_02024e30(dog, 0x18, MUL_FIXED12_ROUNDED(bodySize, 0x55)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED(bodySize2, 0x7e));
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cc84(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState87(struct DogObject *dog) {
+    s32 bodySize;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(v1, 0x102));
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(bodySize, 0x102));
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cc00(struct DogObject *a0) {
-    s32 v1;
+void UpdateDogState88(struct DogObject *dog) {
+    s32 bodySize;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, MUL_FIXED12_ROUNDED(v1, 0x102));
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(bodySize, 0x102));
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201cb34(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState89(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0xb, 0x24, MUL_FIXED12_ROUNDED(v1, 0xa3)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x2e, 0x50, MUL_FIXED12_ROUNDED(v2, 0x5e));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(bodySize, 0xa3)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x2e, 0x50, MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201ca60(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
+void UpdateDogState90(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0xb, 0x24, -MUL_FIXED12_ROUNDED(v1, 0xa3)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x2e, 0x50, -MUL_FIXED12_ROUNDED(v2, 0x5e));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(bodySize, 0xa3)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x2e, 0x50, -MUL_FIXED12_ROUNDED(bodySize2, 0x5e));
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    if (func_0203535c(a0) == 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0202f9a0(a0);
+    func_0202f9a0(dog);
 }
 
-void func_0201c964(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState160(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 1);
+    func_0203e5e8(dog, 1);
 }
 
-void func_0201c868(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState161(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 2);
+    func_0203e5e8(dog, 2);
 }
 
-void func_0201c76c(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState162(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 3);
+    func_0203e5e8(dog, 3);
 }
 
-void func_0201c670(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState163(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 4);
+    func_0203e5e8(dog, 4);
 }
 
-void func_0201c534(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState164(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_0202517c(a0, 0x12, MUL_FIXED12_ROUNDED_S64(v1, -0x111));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    bodySize = func_02028114(dog);
+    func_0202517c(dog, 0x12, MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 5);
+    func_0203e5e8(dog, 5);
 }
 
-void func_0201c3f8(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState165(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_0202517c(a0, 0x12, MUL_FIXED12_ROUNDED_S64(v1, -0x111));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    bodySize = func_02028114(dog);
+    func_0202517c(dog, 0x12, MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 6);
+    func_0203e5e8(dog, 6);
 }
 
-void func_0201c2b4(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState166(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(v1, 0x102));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_08(a0);
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_08(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 7);
+    func_0203e5e8(dog, 7);
 }
 
-void func_0201c16c(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState167(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(v1, 0x102));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_0c(a0);
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_0c(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 8);
+    func_0203e5e8(dog, 8);
 }
 
-void func_0201bfe4(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState168(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024e30(a0, 0x18, MUL_FIXED12_ROUNDED_S64(v1, 0x55)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x18, 0x25, MUL_FIXED12_ROUNDED_S64(v2, 0x7e));
+    bodySize = func_02028114(dog);
+    if (func_02024e30(dog, 0x18, MUL_FIXED12_ROUNDED_S64(bodySize, 0x55)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x18, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7e));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_08(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_08(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 9);
+    func_0203e5e8(dog, 9);
 }
 
-void func_0201be54(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState169(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024e30(a0, 0x18, -MUL_FIXED12_ROUNDED_S64(v1, 0x55)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x18, 0x25, -MUL_FIXED12_ROUNDED_S64(v2, 0x7e));
+    bodySize = func_02028114(dog);
+    if (func_02024e30(dog, 0x18, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x55)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x18, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7e));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_0c(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_0c(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xa);
+    func_0203e5e8(dog, 0xa);
 }
 
-void func_0201bd9c(struct DogObject *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
+void DriveDogSideForAomStB(struct DogObject *dog, s32 sideSign) {
+    s32 bodySize;
+    s32 bodySize2;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0xb, 0x24, a1 * MUL_FIXED12_ROUNDED_S64(v1, 0xa3)) != 0) {
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0xb, 0x24, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize, 0xa3)) != 0) {
         return;
     }
-    v2 = func_02028114(a0);
-    func_02024d30(a0, 0x2e, 0x50, a1 * MUL_FIXED12_ROUNDED_S64(v2, 0x5e));
+    bodySize2 = func_02028114(dog);
+    func_02024d30(dog, 0x2e, 0x50, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize2, 0x5e));
 }
 
-void func_0201bc54(struct DogObject *a0, s32 a1) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
+void DriveDogFrontAndSideForAomStD(struct DogObject *dog, s32 sideSign) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 bodySize3;
+    s32 bodySize4;
 
-    v1 = func_02028114(a0);
-    if (func_0202507c(a0, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(v1, 0x95)) == 0) {
-        v2 = func_02028114(a0);
-        func_0202507c(a0, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(v2, 0x64));
+    bodySize = func_02028114(dog);
+    if (func_0202507c(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_0202507c(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    v3 = func_02028114(a0);
-    if (func_02024d30(a0, 6, 0x1c, a1 * MUL_FIXED12_ROUNDED_S64(v3, 0x5d)) != 0) {
+    bodySize3 = func_02028114(dog);
+    if (func_02024d30(dog, 6, 0x1c, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) != 0) {
         return;
     }
-    v4 = func_02028114(a0);
-    func_02024d30(a0, 0x2b, 0x42, a1 * MUL_FIXED12_ROUNDED_S64(v4, -0x1a5));
+    bodySize4 = func_02028114(dog);
+    func_02024d30(dog, 0x2b, 0x42, sideSign * MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
 }
 
-void func_0201ba30(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v9;
+void UpdateDogState170(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 bodySize3;
+    s32 bodySize4;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_0202507c(a0, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(v1, 0x95)) == 0) {
-        v2 = func_02028114(a0);
-        func_0202507c(a0, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(v2, 0x64));
+    bodySize = func_02028114(dog);
+    if (func_0202507c(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_0202507c(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    v3 = func_02028114(a0);
-    if (func_02024d30(a0, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(v3, 0x5d)) == 0) {
-        v4 = func_02028114(a0);
-        func_02024d30(a0, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(v4, -0x1a5));
+    bodySize3 = func_02028114(dog);
+    if (func_02024d30(dog, 6, 0x1c, -MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) == 0) {
+        bodySize4 = func_02028114(dog);
+        func_02024d30(dog, 0x2b, 0x42, -MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_10(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_10(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v9 = TryDogHeldItemEvent_inline(a0);
-    if (v9 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xd);
+    func_0203e5e8(dog, 0xd);
 }
 
-void func_0201b814(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v3;
-    s32 v4;
-    s32 v9;
+void UpdateDogState171(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 bodySize3;
+    s32 bodySize4;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_0202507c(a0, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(v1, 0x95)) == 0) {
-        v2 = func_02028114(a0);
-        func_0202507c(a0, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(v2, 0x64));
+    bodySize = func_02028114(dog);
+    if (func_0202507c(dog, 0xb, 0x1a, MUL_FIXED12_ROUNDED_S64(bodySize, 0x95)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_0202507c(dog, 0x2a, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x64));
     }
-    v3 = func_02028114(a0);
-    if (func_02024d30(a0, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(v3, 0x5d)) == 0) {
-        v4 = func_02028114(a0);
-        func_02024d30(a0, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(v4, -0x1a5));
+    bodySize3 = func_02028114(dog);
+    if (func_02024d30(dog, 6, 0x1c, MUL_FIXED12_ROUNDED_S64(bodySize3, 0x5d)) == 0) {
+        bodySize4 = func_02028114(dog);
+        func_02024d30(dog, 0x2b, 0x42, MUL_FIXED12_ROUNDED_S64(bodySize4, -0x1a5));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_14(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_14(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v9 = TryDogHeldItemEvent_inline(a0);
-    if (v9 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xe);
+    func_0203e5e8(dog, 0xe);
 }
 
-void func_0201b718(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState172(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_0201b61c(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState173(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 2);
+    func_0203e5e8(dog, 2);
 }
 
-void func_0201b520(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState174(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 3);
+    func_0203e5e8(dog, 3);
 }
 
-void func_0201b424(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState175(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 4);
+    func_0203e5e8(dog, 4);
 }
 
-void func_0201b328(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState176(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_08(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_08(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 7);
+    func_0203e5e8(dog, 7);
 }
 
-void func_0201b22c(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState177(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_0c(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_0c(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 8);
+    func_0203e5e8(dog, 8);
 }
 
-void func_0201b130(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState178(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_0201b034(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState179(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_0201af38(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState180(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 1);
+    func_0203e5e8(dog, 1);
 }
 
-void func_0201ae3c(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState181(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 1);
+    func_0203e5e8(dog, 1);
 }
 
-void func_0201ad40(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState182(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 5);
+    func_0203e5e8(dog, 5);
 }
 
-void func_0201ac44(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState183(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 6);
+    func_0203e5e8(dog, 6);
 }
 
-void func_0201ab48(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState184(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_08(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_08(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 7);
+    func_0203e5e8(dog, 7);
 }
 
-void func_0201aa4c(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState185(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_0c(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_0c(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 8);
+    func_0203e5e8(dog, 8);
 }
 
-void func_0201a950(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState186(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_0201a854(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState187(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 1);
+    func_0203e5e8(dog, 1);
 }
 
-void func_0201a758(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState188(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 5);
+    func_0203e5e8(dog, 5);
 }
 
-void func_0201a65c(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState189(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 6);
+    func_0203e5e8(dog, 6);
 }
 
-void func_0201a4d0(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState190(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(v1, 0x73)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(v2, 0x7a));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_08(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_08(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 7);
+    func_0203e5e8(dog, 7);
 }
 
-void func_0201a33c(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState191(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(v1, 0x73)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(v2, 0x7a));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_0c(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_0c(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 8);
+    func_0203e5e8(dog, 8);
 }
 
-void func_0201a1fc(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState192(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_0202517c(a0, 0x12, -MUL_FIXED12_ROUNDED_S64(v1, -0x111));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    bodySize = func_02028114(dog);
+    func_0202517c(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_0201a0bc(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState193(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_0202517c(a0, 0x12, -MUL_FIXED12_ROUNDED_S64(v1, -0x111));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    bodySize = func_02028114(dog);
+    func_0202517c(dog, 0x12, -MUL_FIXED12_ROUNDED_S64(bodySize, -0x111));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_02019fc0(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState194(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 2);
+    func_0203e5e8(dog, 2);
 }
 
-void func_02019ec4(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState195(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 3);
+    func_0203e5e8(dog, 3);
 }
 
-void func_02019dc8(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState196(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 4);
+    func_0203e5e8(dog, 4);
 }
 
-void func_02019ccc(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState197(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 4);
+    func_0203e5e8(dog, 4);
 }
 
-void func_02019b40(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState198(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(v1, 0x62)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(v2, 0x2f));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0x17, 0x25, MUL_FIXED12_ROUNDED_S64(bodySize, 0x62)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x25, 0x3c, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_08(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_08(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 7);
+    func_0203e5e8(dog, 7);
 }
 
-void func_020199ac(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState199(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(v1, 0x62)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(v2, 0x2f));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x62)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_0c(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_0c(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 8);
+    func_0203e5e8(dog, 8);
 }
 
-void func_020198b0(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState200(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_08(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_08(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 9);
+    func_0203e5e8(dog, 9);
 }
 
-void func_020197b4(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState201(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_0c(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_0c(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0xa);
+    func_0203e5e8(dog, 0xa);
 }
 
-void func_0201966c(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState202(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(v1, 0x102));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_02019528(struct DogObject *a0) {
-    s32 v1;
-    s32 v6;
+void UpdateDogState203(struct DogObject *dog) {
+    s32 bodySize;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    func_02024d30(a0, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(v1, 0x102));
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    bodySize = func_02028114(dog);
+    func_02024d30(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED_S64(bodySize, 0x102));
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v6 = TryDogHeldItemEvent_inline(a0);
-    if (v6 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 0);
+    func_0203e5e8(dog, 0);
 }
 
-void func_0201942c(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState204(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 1);
+    func_0203e5e8(dog, 1);
 }
 
-void func_02019330(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState205(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 1);
+    func_0203e5e8(dog, 1);
 }
 
-void func_02019234(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState206(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 2);
+    func_0203e5e8(dog, 2);
 }
 
-void func_02019138(struct DogObject *a0) {
-    s32 v5;
+void UpdateDogState207(struct DogObject *dog) {
+    s32 handled;
 
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v5 = TryDogHeldItemEvent_inline(a0);
-    if (v5 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 3);
+    func_0203e5e8(dog, 3);
 }
 
-void func_02018fa4(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState208(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(v1, 0x73)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(v2, 0x7a));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0x17, 0x27, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x2d, 0x45, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 4);
+    func_0203e5e8(dog, 4);
 }
 
-void func_02018e18(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState209(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(v1, 0x73)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(v2, 0x7a));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0x17, 0x27, MUL_FIXED12_ROUNDED_S64(bodySize, 0x73)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x2d, 0x45, MUL_FIXED12_ROUNDED_S64(bodySize2, 0x7a));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 4);
+    func_0203e5e8(dog, 4);
 }
 
-void func_02018c84(struct DogObject *a0) {
-    s32 v1;
-    s32 v2;
-    s32 v7;
+void UpdateDogState210(struct DogObject *dog) {
+    s32 bodySize;
+    s32 bodySize2;
+    s32 handled;
 
-    v1 = func_02028114(a0);
-    if (func_02024d30(a0, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(v1, 0x62)) == 0) {
-        v2 = func_02028114(a0);
-        func_02024d30(a0, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(v2, 0x2f));
+    bodySize = func_02028114(dog);
+    if (func_02024d30(dog, 0x17, 0x25, -MUL_FIXED12_ROUNDED_S64(bodySize, 0x62)) == 0) {
+        bodySize2 = func_02028114(dog);
+        func_02024d30(dog, 0x25, 0x3c, -MUL_FIXED12_ROUNDED_S64(bodySize2, 0x2f));
     }
-    if (func_02026fd0(a0) != 0) {
-        data_02139a24.mUnk_04(a0);
+    if (func_02026fd0(dog) != 0) {
+        data_02139a24.mUnk_04(dog);
     }
-    func_0201d1e0(a0);
-    func_02035978(a0, 1);
-    v7 = TryDogHeldItemEvent_inline(a0);
-    if (v7 != 0) {
+    UpdateDogFaceAndLookByCondition(dog);
+    func_02035978(dog, 1);
+    handled = TryDogHeldItemEvent_inline(dog);
+    if (handled != 0) {
         return;
     }
-    if (func_0203535c(a0) == 0) {
+    if (func_0203535c(dog) == 0) {
         return;
     }
-    func_0203e5e8(a0, 5);
+    func_0203e5e8(dog, 5);
 }
 
 void func_02018af8(struct DogObject *a0) {
@@ -3154,7 +3154,7 @@ void func_02018af8(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v7 = TryDogHeldItemEvent_inline(a0);
     if (v7 != 0) {
@@ -3175,7 +3175,7 @@ void func_020189bc(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_0c(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3196,7 +3196,7 @@ void func_0201887c(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_08(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3214,7 +3214,7 @@ void func_02018780(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_08(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3232,7 +3232,7 @@ void func_02018684(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_0c(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3257,7 +3257,7 @@ void func_020184fc(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_08(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v7 = TryDogHeldItemEvent_inline(a0);
     if (v7 != 0) {
@@ -3282,7 +3282,7 @@ void func_0201836c(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_0c(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v7 = TryDogHeldItemEvent_inline(a0);
     if (v7 != 0) {
@@ -3303,7 +3303,7 @@ void func_02018234(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3324,7 +3324,7 @@ void func_020180f8(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3342,7 +3342,7 @@ void func_02017ffc(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3360,7 +3360,7 @@ void func_02017f00(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3378,7 +3378,7 @@ void func_02017e04(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_08(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3396,7 +3396,7 @@ void func_02017d08(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_0c(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3414,7 +3414,7 @@ void func_02017c0c(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3432,7 +3432,7 @@ void func_02017b10(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3450,7 +3450,7 @@ void func_02017a14(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_08(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3468,7 +3468,7 @@ void func_02017918(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_0c(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3493,7 +3493,7 @@ void func_0201778c(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v7 = TryDogHeldItemEvent_inline(a0);
     if (v7 != 0) {
@@ -3518,7 +3518,7 @@ void func_020175f8(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v7 = TryDogHeldItemEvent_inline(a0);
     if (v7 != 0) {
@@ -3539,7 +3539,7 @@ void func_020174bc(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_08(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3560,7 +3560,7 @@ void func_02017384(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_0c(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3592,7 +3592,7 @@ void func_02017160(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_10(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v9 = TryDogHeldItemEvent_inline(a0);
     if (v9 != 0) {
@@ -3624,7 +3624,7 @@ void func_02016f44(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_14(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v9 = TryDogHeldItemEvent_inline(a0);
     if (v9 != 0) {
@@ -3645,7 +3645,7 @@ void func_02016e0c(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_10(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3666,7 +3666,7 @@ void func_02016cd0(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_14(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v6 = TryDogHeldItemEvent_inline(a0);
     if (v6 != 0) {
@@ -3684,7 +3684,7 @@ void func_02016bd4(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3702,7 +3702,7 @@ void func_02016ad8(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3720,7 +3720,7 @@ void func_020169dc(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3738,7 +3738,7 @@ void func_020168e0(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3756,7 +3756,7 @@ void func_020167e0(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3774,7 +3774,7 @@ void func_020166e0(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3792,7 +3792,7 @@ void func_020165e0(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3810,7 +3810,7 @@ void func_020164e0(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3828,7 +3828,7 @@ void func_020163e4(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3846,7 +3846,7 @@ void func_020162e8(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3864,7 +3864,7 @@ void func_020161ec(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3882,7 +3882,7 @@ void func_020160f0(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3900,7 +3900,7 @@ void func_02015ff4(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3918,7 +3918,7 @@ void func_02015ef8(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3936,7 +3936,7 @@ void func_02015dfc(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3954,7 +3954,7 @@ void func_02015d00(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3972,7 +3972,7 @@ void func_02015c04(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -3990,7 +3990,7 @@ void func_02015b08(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4008,7 +4008,7 @@ void func_02015a0c(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4026,7 +4026,7 @@ void func_02015910(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4044,7 +4044,7 @@ void func_02015814(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4062,7 +4062,7 @@ void func_02015718(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4080,7 +4080,7 @@ void func_0201561c(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4098,7 +4098,7 @@ void func_02015520(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_04(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4116,7 +4116,7 @@ void func_02015424(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_10(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4134,7 +4134,7 @@ void func_02015328(struct DogObject *a0) {
     if (func_02026fd0(a0) != 0) {
         data_02139a24.mUnk_14(a0);
     }
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     func_02035978(a0, 1);
     v5 = TryDogHeldItemEvent_inline(a0);
     if (v5 != 0) {
@@ -4328,7 +4328,7 @@ void func_02014ab8(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4342,7 +4342,7 @@ void func_02014a5c(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4356,7 +4356,7 @@ void func_02014a00(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4370,7 +4370,7 @@ void func_020149a4(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4384,7 +4384,7 @@ void func_02014948(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4398,7 +4398,7 @@ void func_020148ec(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4412,7 +4412,7 @@ void func_02014890(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4427,7 +4427,7 @@ void func_02014808(struct DogObject *a0) {
     u32 v2;
     s32 v3;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
         a0->mHeadTwistAngle = 0xe000;
@@ -4446,7 +4446,7 @@ void func_02014780(struct DogObject *a0) {
     u32 v2;
     s32 v3;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
         a0->mHeadTwistAngle = 0x2000;
@@ -4465,7 +4465,7 @@ void func_020146f8(struct DogObject *a0) {
     u32 v2;
     s32 v3;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
         a0->mHeadTwistAngle = 0xe000;
@@ -4484,7 +4484,7 @@ void func_02014670(struct DogObject *a0) {
     u32 v2;
     s32 v3;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
         a0->mHeadTwistAngle = 0x2000;
@@ -4503,7 +4503,7 @@ void func_020145e8(struct DogObject *a0) {
     u32 v2;
     s32 v3;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
         a0->mHeadTwistAngle = 0xe000;
@@ -4522,7 +4522,7 @@ void func_02014560(struct DogObject *a0) {
     u32 v2;
     s32 v3;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mLookMode;
     if (v1 != 0 && v1 != 1 && v1 != 0x17 && v1 != 0x18) {
         a0->mHeadTwistAngle = 0x2000;
@@ -4540,7 +4540,7 @@ void func_02014504(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4554,7 +4554,7 @@ void func_020144a8(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4568,7 +4568,7 @@ void func_0201444c(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4582,7 +4582,7 @@ void func_020143f0(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4596,7 +4596,7 @@ void func_02014394(struct DogObject *a0) {
     u32 v1;
     s32 v2;
 
-    func_0201d1e0(a0);
+    UpdateDogFaceAndLookByCondition(a0);
     v1 = a0->mUnk_93B;
     v2 = 1;
     if (v1 <= 0x18 && ((v2 << v1) & 0x1800003) != 0) {
@@ -4629,8 +4629,8 @@ void func_020142a4(struct DogObject *a0, s32 a1) {
 
 struct Unk0203b934_108 *gDogFieldControl = 0;
 struct DogManager *gDogManager = 0;
-struct Unk02139a24 data_02139a24 = {func_0201d1dc, func_0202f694, func_0202f5a8,
-                                    func_0202f4b8, func_0202f3cc, func_0202f2dc};
+struct Unk02139a24 data_02139a24 = {NopDogCameraTurn, func_0202f694, func_0202f5a8,
+                                    func_0202f4b8,    func_0202f3cc, func_0202f2dc};
 void (*data_02139a0c[6])() = {func_02015184, func_02015184, func_02015184, func_02014f54, func_02014da4, func_02014ba0};
 struct Unk0214da7c *gMapToolData = 0;
 

@@ -862,7 +862,7 @@ void func_ov003_0217a9e4(struct DogObject *a0) {
 }
 
 void func_ov003_0217a910(struct DogObject *a0) {
-    func_0201bd9c(a0, 1);
+    DriveDogSideForAomStB(a0, 1);
     func_ov003_0217a910_inline(a0);
 }
 
@@ -897,7 +897,7 @@ static inline void func_ov003_02179cf4_inline2(struct DogObject *a0) {
 void func_ov003_0217a83c(struct DogObject *a0) {
     struct ItemObject *v1;
 
-    func_0201bd9c(a0, -1);
+    DriveDogSideForAomStB(a0, -1);
     a0->mLookTargetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     if (TryDogHeldItemEvent(a0) != 0) {
         return;
