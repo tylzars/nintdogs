@@ -2,7 +2,7 @@
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_entry.h"
 #include "Field/field_item_load_request.h"
-#include "main/code_020e9868.h"
+#include "House/home_field_states.h"
 #include "ov004/code_0215a0a0_ov004.h"
 #include "main/code_020d44f4.h"
 #include "main/code_020cab80.h"

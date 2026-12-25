@@ -1,4 +1,4 @@
-#include "ov005/code_0215ee78.h"
+#include "House/bath_rinse_marks.h"
 
 void SetBathRinsedParts(s32 partMask) {
     s16 part;

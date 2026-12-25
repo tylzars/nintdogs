@@ -3,7 +3,7 @@
 #include "code_020033f8.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "Field/field_state_control.h"
-#include "main/code_020e4f5c.h"
+#include "House/bath_field_states.h"
 
 void UpdateWalkModeWork(struct WalkModeWork *work) {
     s32 state;

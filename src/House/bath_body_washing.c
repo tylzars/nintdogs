@@ -1,4 +1,4 @@
-#include "ov005/code_021627bc.h"
+#include "House/bath_body_washing.h"
 #include "code_020033f8.h"
 #include "code_0200658c.h"
 #include "Field/wander_box_geometry.h"
@@ -11,8 +11,8 @@
 #include "mounted_archive_unmount.h"
 #include "Dog/dog_archive_streaming.h"
 #include "Graphics/material_animation_setup.h"
-#include "ov005/code_02160ecc.h"
-#include "ov005/code_0215f638.h"
+#include "House/bath_wash_and_rinse.h"
+#include "House/bath_emitter_setup.h"
 #include "model_draw_single_shape.h"
 #include "model_material_set.h"
 

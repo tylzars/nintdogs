@@ -19,7 +19,7 @@
 #include "main/code_0211c830.h"
 #include "main/code_0211e104.h"
 #include "ov004/code_0216c22c.h"
-#include "ov005/code_021627bc.h"
+#include "House/bath_body_washing.h"
 #include "Contest/agility_course_objects.h"
 #include "Contest/agility_tunnel_obstacle.h"
 #include "Contest/agility_course_map.h"

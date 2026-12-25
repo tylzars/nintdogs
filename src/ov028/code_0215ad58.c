@@ -4,7 +4,7 @@
 #include "indication_and_port_callbacks.h"
 #include "block_transfer_session.h"
 #include "block_transfer_request_cancel.h"
-#include "main/code_020e4f5c.h"
+#include "House/bath_field_states.h"
 #include "ov028/code_0215a0a0_ov028.h"
 
 UserGameInfo gJoyTestGameInfo;

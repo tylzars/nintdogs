@@ -7,7 +7,7 @@
 #include "main/code_020d44f4.h"
 #include "main/code_020d8594.h"
 #include "Field/field_state_control.h"
-#include "main/code_020e4f5c.h"
+#include "House/bath_field_states.h"
 #include "code_02002e40.h"
 
 struct WalkRun *gWalkRun;

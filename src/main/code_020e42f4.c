@@ -11,7 +11,7 @@
 #include "main/code_020d5698.h"
 #include "Field/field_state_control.h"
 #include "Field/field_state_entry.h"
-#include "main/code_020e4f5c.h"
+#include "House/bath_field_states.h"
 #include "main/code_020e5504.h"
 #include "main/code_020e8bd4.h"
 #include "main/code_020f94a4.h"

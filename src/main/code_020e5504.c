@@ -4,7 +4,7 @@
 #include "main/code_020e8aac.h"
 #include "Field/field_mode_work.h"
 #include "Field/field_state_control.h"
-#include "main/code_020e4f5c.h"
+#include "House/bath_field_states.h"
 
 #define NET_PLAY_WORK_RUNNING 0xe00
 

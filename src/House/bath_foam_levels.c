@@ -1,6 +1,6 @@
-#include "ov005/code_0215ef18.h"
+#include "House/bath_foam_levels.h"
 #include "fixed_divide_and_inverse.h"
-#include "ov005/code_0215ee78.h"
+#include "House/bath_rinse_marks.h"
 #include "code_02080f80.h"
 
 static inline void SetBathPartEmitter(struct ParticleEmitter *emitter, s32 part, s32 level, s32 intervalScale,

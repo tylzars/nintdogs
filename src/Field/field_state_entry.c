@@ -7,7 +7,7 @@
 #include "Field/field_item_menu_states.h"
 #include "main/code_020e5be4.h"
 #include "Field/item_and_message_states.h"
-#include "main/code_020e9868.h"
+#include "House/home_field_states.h"
 #include "main/code_020ea53c.h"
 #include "Field/field_info_states.h"
 #include "main/code_020f83fc.h"

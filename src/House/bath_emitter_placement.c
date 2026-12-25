@@ -1,8 +1,8 @@
-#include "ov005/code_02160250.h"
+#include "House/bath_emitter_placement.h"
 #include "Dog/dog_manager_and_behavior.h"
 #include "particle_draw_vram_alloc.h"
-#include "ov005/code_0215ee78.h"
-#include "ov005/code_02160ecc.h"
+#include "House/bath_rinse_marks.h"
+#include "House/bath_wash_and_rinse.h"
 #include "particle_child_scale_anim.h"
 #include "code_02080f80.h"
 

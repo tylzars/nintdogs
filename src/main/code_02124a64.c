@@ -6,7 +6,7 @@
 #include "code_020a7924.h"
 #include "code_020af930.h"
 #include "main/code_0211c830.h"
-#include "main/code_020e4f5c.h"
+#include "House/bath_field_states.h"
 #include "main/code_020e5984.h"
 
 const s32 gWalkItemRadii[3] = {0x829, 0xa3d, 0x9c3};
