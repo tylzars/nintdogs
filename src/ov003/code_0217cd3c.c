@@ -1,7 +1,7 @@
 #include "ov003/code_0217cd3c.h"
 #include "main/code_020208f4.h"
 
-void UpdateDogState777(struct DogObject *dog) {
+void UpdateDogToViewSpotPickGait(struct DogObject *dog) {
     s32 choice;
 
     choice = GetDogConditionLevel(dog);

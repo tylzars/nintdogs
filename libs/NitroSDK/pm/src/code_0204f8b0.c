@@ -138,7 +138,7 @@ BOOL PickDogEvent18State(struct DogObject *dog) {
     }
 }
 
-BOOL PickDogState718To727Next(struct DogObject *dog) {
+BOOL PickDogStepNext(struct DogObject *dog) {
     u16 roll;
     struct DogObject *target;
     u16 againRoll;

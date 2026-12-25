@@ -21,14 +21,14 @@ static inline BOOL IsPairBesideReplyState(s32 state) {
     return FALSE;
 }
 
-static inline BOOL IsPairState717To727(s32 state) {
+static inline BOOL IsPairStepState(s32 state) {
     if (state >= 0x2cd && state <= 0x2d7) {
         return TRUE;
     }
     return FALSE;
 }
 
-static inline BOOL IsPairState729To764(s32 state) {
+static inline BOOL IsPairStepReplyState(s32 state) {
     if (state >= 0x2d9 && state <= 0x2fc) {
         return TRUE;
     }
@@ -36,8 +36,8 @@ static inline BOOL IsPairState729To764(s32 state) {
 }
 
 static inline BOOL IsStateGivingState770(s32 state) {
-    if (IsPairBesideAUState(state) || IsPairBesideReplyState(state) || IsPairState717To727(state) ||
-        IsPairState729To764(state)) {
+    if (IsPairBesideAUState(state) || IsPairBesideReplyState(state) || IsPairStepState(state) ||
+        IsPairStepReplyState(state)) {
         return TRUE;
     }
     return FALSE;
@@ -104,7 +104,7 @@ static inline BOOL IsDogStateBlockingPick(struct DogObject *dog) {
     if (IsPairBesideAUState(dog->mState)) {
         return TRUE;
     }
-    if (IsPairState717To727(dog->mState)) {
+    if (IsPairStepState(dog->mState)) {
         return TRUE;
     }
     if (dog->mState == 0x2fd) {

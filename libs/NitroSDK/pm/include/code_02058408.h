@@ -4,6 +4,6 @@
 
 struct DogObject;
 
-void EnterDogState775(struct DogObject *dog);
-void EnterDogState776(struct DogObject *dog);
-BOOL TrySetDogState771(struct DogObject *dog, struct DogObject *other);
+void EnterDogFaceOtherDogBow(struct DogObject *dog);
+void EnterDogStartPairAction(struct DogObject *dog);
+BOOL TryStartDogWatchOtherDog(struct DogObject *dog, struct DogObject *other);

@@ -57,7 +57,7 @@ BOOL TryStartDogChase(struct DogObject *dog, struct DogObject *other) {
     return TRUE;
 }
 
-static inline BOOL TrySetDogState771_inline(struct DogObject *dog, struct DogObject *other) {
+static inline BOOL TryStartDogWatchOtherDog_inline(struct DogObject *dog, struct DogObject *other) {
     FinishDogTarget(dog);
     if (!TryStopDogRun(dog) && other != NULL) {
         dog->mOtherDogIndex = GetDogIndex(other);
@@ -84,7 +84,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
     }
     if (frames == 0x1f4) {
         if (chaseKind <= 2) {
-            return TrySetDogState771_inline(dog, other);
+            return TryStartDogWatchOtherDog_inline(dog, other);
         }
         switch (PickDogPairReaction(dog, other)) {
             case 1:
@@ -106,7 +106,7 @@ BOOL TryEndDogChase(struct DogObject *dog, s32 chaseKind) {
                         return FALSE;
                 }
             case 0:
-                return TrySetDogState771_inline(dog, other);
+                return TryStartDogWatchOtherDog_inline(dog, other);
             case -1:
                 SetDogTarget(other, (s16) (s32) dog->mDogIndex);
                 RequestDogEvent(other, 0x11);

@@ -5,13 +5,13 @@ struct DogObject;
 // A dog's move target is put on the circle this far inside the field edge.
 #define DOG_FIELD_EDGE_MARGIN 0x18000
 
-void EnterDogState777(struct DogObject *dog);
-void EnterDogState778(struct DogObject *dog);
-void EnterDogState779(struct DogObject *dog);
-void EnterDogState780(struct DogObject *dog);
-void EnterDogState781(struct DogObject *dog);
-void EnterDogState782(struct DogObject *dog);
-void EnterDogState783(struct DogObject *dog);
-void EnterDogState784(struct DogObject *dog);
-void EnterDogState785(struct DogObject *dog);
-void EnterDogState786(struct DogObject *dog);
+void EnterDogToViewSpotPickGait(struct DogObject *dog);
+void EnterDogToViewSpotWalk(struct DogObject *dog);
+void EnterDogToViewSpotWalkB(struct DogObject *dog);
+void EnterDogToViewSpotTrot(struct DogObject *dog);
+void EnterDogToViewSpotRun(struct DogObject *dog);
+void EnterDogToViewSpotRunForSize(struct DogObject *dog);
+void EnterDogToEdgeWalk(struct DogObject *dog);
+void EnterDogToEdgeWalkB(struct DogObject *dog);
+void EnterDogToEdgeTrot(struct DogObject *dog);
+void EnterDogToEdgeRun(struct DogObject *dog);

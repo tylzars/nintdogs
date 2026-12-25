@@ -181,10 +181,10 @@ void UpdateDogBesideReplyALDownC(struct DogObject *dog) {
     UpdateDogBesideReplyAtRandom_inline(dog, 4);
 }
 
-void UpdateDogState702(struct DogObject *dog) {
+void UpdateDogBesideReplyALDownCDoubleSpeed(struct DogObject *dog) {
     UpdateDogBesideReplyAtRandom_inline(dog, 4);
 }
 
-void UpdateDogState703(struct DogObject *dog) {
+void UpdateDogBesideReplyALDownEnd(struct DogObject *dog) {
     UpdateDogBesideReplyALEnd_inline(dog, 0x1a, 0x2e, 0x35, 0x4f);
 }

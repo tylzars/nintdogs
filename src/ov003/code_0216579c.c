@@ -3,13 +3,13 @@
 #include "fixed_divide_and_square_root.h"
 #include "itcm/code_01ff8058.h"
 
-void EnterDogState777(struct DogObject *dog) {
+void EnterDogToViewSpotPickGait(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
     SetDogWideCollisionPriority2(dog);
 }
 
-void EnterDogState778(struct DogObject *dog) {
+void EnterDogToViewSpotWalk(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11;
     dog->mLookMode = 7;
     dog->mSwingKind = 1;
@@ -17,7 +17,7 @@ void EnterDogState778(struct DogObject *dog) {
     SetDogWideCollisionPriority0(dog);
 }
 
-void EnterDogState779(struct DogObject *dog) {
+void EnterDogToViewSpotWalkB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x10;
     dog->mLookMode = 5;
     dog->mWinkKind = 2;
@@ -25,7 +25,7 @@ void EnterDogState779(struct DogObject *dog) {
     SetDogWideCollisionPriority0(dog);
 }
 
-void EnterDogState780(struct DogObject *dog) {
+void EnterDogToViewSpotTrot(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x12;
     dog->mLookMode = 7;
     dog->mSwingKind = 1;
@@ -33,7 +33,7 @@ void EnterDogState780(struct DogObject *dog) {
     SetDogWideCollisionPriority0(dog);
 }
 
-void EnterDogState781(struct DogObject *dog) {
+void EnterDogToViewSpotRun(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x13;
     dog->mLookMode = 7;
     dog->mSwingKind = 1;
@@ -41,7 +41,7 @@ void EnterDogState781(struct DogObject *dog) {
     SetDogWideCollisionPriority0(dog);
 }
 
-void EnterDogState782(struct DogObject *dog) {
+void EnterDogToViewSpotRunForSize(struct DogObject *dog) {
     dog->mNextAnimIds[0] = GetDogRunAnim(dog);
     dog->mLookMode = 7;
     dog->mSwingKind = 1;
@@ -49,7 +49,7 @@ void EnterDogState782(struct DogObject *dog) {
     SetDogWideCollisionPriority0(dog);
 }
 
-void EnterDogState783(struct DogObject *dog) {
+void EnterDogToEdgeWalk(struct DogObject *dog) {
     s32 x;
     s32 z;
     s32 fieldRadius;
@@ -75,7 +75,7 @@ void EnterDogState783(struct DogObject *dog) {
     RemoveDogFromFrontRow(dog);
 }
 
-void EnterDogState784(struct DogObject *dog) {
+void EnterDogToEdgeWalkB(struct DogObject *dog) {
     s32 x;
     s32 z;
     s32 fieldRadius;
@@ -101,7 +101,7 @@ void EnterDogState784(struct DogObject *dog) {
     RemoveDogFromFrontRow(dog);
 }
 
-void EnterDogState785(struct DogObject *dog) {
+void EnterDogToEdgeTrot(struct DogObject *dog) {
     s32 x;
     s32 z;
     s32 fieldRadius;
@@ -127,7 +127,7 @@ void EnterDogState785(struct DogObject *dog) {
     RemoveDogFromFrontRow(dog);
 }
 
-void EnterDogState786(struct DogObject *dog) {
+void EnterDogToEdgeRun(struct DogObject *dog) {
     s32 x;
     s32 z;
     s32 fieldRadius;

@@ -275,91 +275,91 @@ void EnterDogBesideReplyALDownC(struct DogObject *dog) {
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState702(struct DogObject *dog) {
+void EnterDogBesideReplyALDownCDoubleSpeed(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xdc;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState703(struct DogObject *dog) {
+void EnterDogBesideReplyALDownEnd(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xdd;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState704(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchC(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xde;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState705(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchLeftBReverse(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xdf;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState706(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchRightBReverse(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe0;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState707(struct DogObject *dog) {
+void EnterDogBesideReplyALLieLeftA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe1;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState708(struct DogObject *dog) {
+void EnterDogBesideReplyALLieLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe2;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState709(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchLeftAReverse(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe3;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState710(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchLeftB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe4;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState711(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchLeftD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe5;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState712(struct DogObject *dog) {
+void EnterDogBesideReplyALLieRightA(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe6;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState713(struct DogObject *dog) {
+void EnterDogBesideReplyALLieRightB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe7;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState714(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchRightAReverse(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe8;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState715(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchRightB(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xe9;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
 }
 
-void EnterDogState716(struct DogObject *dog) {
+void EnterDogBesideReplyALSwitchRightD(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xea;
     StopDogMotion(dog);
     SetDogCollision90Priority5(dog);
@@ -373,39 +373,39 @@ static inline void EnterDogRandomStepState(struct DogObject *dog) {
     dog->mStep = PickRandomBelow_inline(2);
 }
 
-void EnterDogState717(struct DogObject *dog) {
+void EnterDogStepCallStart(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xeb;
     EnterDogRandomStepState(dog);
     SetSettledDogTrickCandidate(dog, 0x3b, 1);
 }
 
-void EnterDogState718(struct DogObject *dog) {
+void EnterDogStepHopIntoDog(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xec;
     EnterDogRandomStepState(dog);
     SetSettledDogTrickCandidate(dog, 0x3b, 1);
 }
 
-void EnterDogState719(struct DogObject *dog) {
+void EnterDogStepHopForward(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xed;
     EnterDogRandomStepState(dog);
 }
 
-void EnterDogState720(struct DogObject *dog) {
+void EnterDogStepHopBack(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xee;
     EnterDogRandomStepState(dog);
 }
 
-void EnterDogState721(struct DogObject *dog) {
+void EnterDogStepHopLeft(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xef;
     EnterDogRandomStepState(dog);
 }
 
-void EnterDogState722(struct DogObject *dog) {
+void EnterDogStepHopRight(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0xf0;
     EnterDogRandomStepState(dog);
 }
 
-void EnterDogState723(struct DogObject *dog) {
+void EnterDogStepHop(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0x11e;
     EnterDogRandomStepState(dog);
 }

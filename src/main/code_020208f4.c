@@ -63,7 +63,7 @@ static inline struct DogObject *GetVoiceDog_inline(s32 i) {
     return gDogManager->mDogs[i];
 }
 
-void UpdateDogState769(struct DogObject *dog) {
+void UpdateDogBackOffFromDog(struct DogObject *dog) {
     struct DogObject *target;
     s32 heightScale;
 
@@ -82,7 +82,7 @@ void UpdateDogState769(struct DogObject *dog) {
     SetDogRoamState(dog);
 }
 
-void UpdateDogState770(struct DogObject *dog) {
+void UpdateDogWalkAwayFromDog(struct DogObject *dog) {
     void *partner;
     u32 frames;
     Vec3 partnerPos;
@@ -112,7 +112,7 @@ void UpdateDogState770(struct DogObject *dog) {
     SetDogRoamState(dog);
 }
 
-void UpdateDogState771(struct DogObject *dog) {
+void UpdateDogWatchOtherDog(struct DogObject *dog) {
     void *partner;
     u32 frames;
 
@@ -137,7 +137,7 @@ void UpdateDogState771(struct DogObject *dog) {
     SetDogRoamState(dog);
 }
 
-void UpdateDogState772(struct DogObject *dog) {
+void UpdateDogSideHopAtOtherDog(struct DogObject *dog) {
     BOOL shouldReturn;
     void *partner;
 
@@ -170,7 +170,7 @@ void UpdateDogState772(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState773(struct DogObject *dog) {
+void UpdateDogPushAtOtherDog(struct DogObject *dog) {
     BOOL animDone;
     void *partner;
 
@@ -194,7 +194,7 @@ void UpdateDogState773(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState774(struct DogObject *dog) {
+void UpdateDogFaceOtherDog(struct DogObject *dog) {
     BOOL shouldReturn;
     void *partner;
 
@@ -223,7 +223,7 @@ void UpdateDogState774(struct DogObject *dog) {
     SetDogStateToPrev(dog);
 }
 
-void UpdateDogState775(struct DogObject *dog) {
+void UpdateDogFaceOtherDogBow(struct DogObject *dog) {
     BOOL shouldReturn;
     void *partner;
 
@@ -260,7 +260,7 @@ static inline u16 PickDogPairRandom_inline(s32 *seed, u16 limit) {
     return (u32) ((u16) next * limit) >> 0x10;
 }
 
-void UpdateDogState776(struct DogObject *dog) {
+void UpdateDogStartPairAction(struct DogObject *dog) {
     struct DogObject *target;
     struct DogCamera *part;
     s32 actionIndex;

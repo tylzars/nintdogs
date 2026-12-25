@@ -31,5 +31,5 @@ void UpdateDogBesideReplyALDown(struct DogObject *dog);
 void UpdateDogBesideReplyALDownBLeft(struct DogObject *dog);
 void UpdateDogBesideReplyALDownBRight(struct DogObject *dog);
 void UpdateDogBesideReplyALDownC(struct DogObject *dog);
-void UpdateDogState702(struct DogObject *dog);
-void UpdateDogState703(struct DogObject *dog);
+void UpdateDogBesideReplyALDownCDoubleSpeed(struct DogObject *dog);
+void UpdateDogBesideReplyALDownEnd(struct DogObject *dog);

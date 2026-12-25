@@ -1551,7 +1551,7 @@ void UpdateDogStopRunning(struct DogObject *dog) {
     targetItem = GetDogTargetItem(dog);
     targetObject = GetDogTargetSpot(dog);
     hasTarget10 = IsDogTargetingCamera(dog);
-    if (targetDog != NULL && TrySetDogState771(dog, targetDog)) {
+    if (targetDog != NULL && TryStartDogWatchOtherDog(dog, targetDog)) {
         return;
     }
     if (targetItem != NULL && TryPickDogTargetItemState(dog)) {

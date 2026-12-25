@@ -3,7 +3,7 @@
 #include "main/code_020208f4.h"
 #include "code_020681f8.h"
 
-void UpdateDogState728(struct DogObject *dog) {
+void UpdateDogStepBackOff(struct DogObject *dog) {
     s32 bodySize;
 
     bodySize = GetDogBodySize(dog);
@@ -14,7 +14,7 @@ void UpdateDogState728(struct DogObject *dog) {
     PickDogConditionState(dog);
 }
 
-void UpdateDogState729To738(struct DogObject *dog, s32 turnAngle, s32 turnLastFrame, s32 animStartFrame) {
+void UpdateDogStepReplyRefuseState(struct DogObject *dog, s32 turnAngle, s32 turnLastFrame, s32 animStartFrame) {
     struct DogObject *targetDog;
     BOOL isAtEnd;
     Vec3 *push;
@@ -54,47 +54,47 @@ void UpdateDogState729To738(struct DogObject *dog, s32 turnAngle, s32 turnLastFr
     SetDogNextAnim(dog, 0, 0x113);
 }
 
-void UpdateDogState729(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0x100, 0x12, 0x2d);
+void UpdateDogStepReplyRefuseLeftA(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0x100, 0x12, 0x2d);
 }
 
-void UpdateDogState730(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xff00, 0x12, 0x2d);
+void UpdateDogStepReplyRefuseRightA(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xff00, 0x12, 0x2d);
 }
 
-void UpdateDogState731(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xc0, 0x16, 0x30);
+void UpdateDogStepReplyRefuseLeftB(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xc0, 0x16, 0x30);
 }
 
-void UpdateDogState732(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xff40, 0x16, 0x30);
+void UpdateDogStepReplyRefuseRightB(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xff40, 0x16, 0x30);
 }
 
-void UpdateDogState733(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xc0, 0x12, 0x2f);
+void UpdateDogStepReplyRefuseLeftD(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xc0, 0x12, 0x2f);
 }
 
-void UpdateDogState734(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xff40, 0x12, 0x2f);
+void UpdateDogStepReplyRefuseRightD(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xff40, 0x12, 0x2f);
 }
 
-void UpdateDogState735(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xc0, 0x16, 0x2d);
+void UpdateDogStepReplyRefuseLeftLeftE(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xc0, 0x16, 0x2d);
 }
 
-void UpdateDogState736(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xff00, 0x16, 0x3a);
+void UpdateDogStepReplyRefuseLeftRightE(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xff00, 0x16, 0x3a);
 }
 
-void UpdateDogState737(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0x100, 0x16, 0x3a);
+void UpdateDogStepReplyRefuseRightLeftE(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0x100, 0x16, 0x3a);
 }
 
-void UpdateDogState738(struct DogObject *dog) {
-    UpdateDogState729To738(dog, 0xff40, 0x16, 0x2d);
+void UpdateDogStepReplyRefuseRightRightE(struct DogObject *dog) {
+    UpdateDogStepReplyRefuseState(dog, 0xff40, 0x16, 0x2d);
 }
 
-void UpdateDogState739(struct DogObject *dog) {
+void UpdateDogStepReplyWaitC(struct DogObject *dog) {
     struct DogObject *targetDog;
     struct DogObject *partner;
     u16 roll;
@@ -129,11 +129,11 @@ void UpdateDogState739(struct DogObject *dog) {
     }
 }
 
-static inline BOOL IsDogState717To727_inline(s32 state) {
+static inline BOOL IsDogStepState_inline(s32 state) {
     return state >= 0x2cd && state <= 0x2d7;
 }
 
-BOOL TryEndDogState740To760(struct DogObject *dog, s32 variant, BOOL lookAtTarget) {
+BOOL TryEndDogStepReplyState(struct DogObject *dog, s32 variant, BOOL lookAtTarget) {
     struct DogObject *targetDog;
 
     targetDog = GetDogTargetDog(dog);
@@ -148,7 +148,7 @@ BOOL TryEndDogState740To760(struct DogObject *dog, s32 variant, BOOL lookAtTarge
     if (TryStartDogTargetState(dog, FALSE)) {
         return TRUE;
     }
-    if (targetDog == NULL || IsDogState717To727_inline(targetDog->mState) == FALSE) {
+    if (targetDog == NULL || IsDogStepState_inline(targetDog->mState) == FALSE) {
         SetDogState(dog, (s16) (variant + 0x2f9));
         return TRUE;
     }
@@ -160,8 +160,8 @@ BOOL TryEndDogState740To760(struct DogObject *dog, s32 variant, BOOL lookAtTarge
     return TRUE;
 }
 
-void UpdateDogState740(struct DogObject *dog) {
-    if (TryEndDogState740To760(dog, 0, FALSE)) {
+void UpdateDogStepReplyBLDownLeft(struct DogObject *dog) {
+    if (TryEndDogStepReplyState(dog, 0, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -170,8 +170,8 @@ void UpdateDogState740(struct DogObject *dog) {
     SetDogState(dog, 0x2e6);
 }
 
-void UpdateDogState741(struct DogObject *dog) {
-    if (TryEndDogState740To760(dog, 1, FALSE)) {
+void UpdateDogStepReplyBLDownRight(struct DogObject *dog) {
+    if (TryEndDogStepReplyState(dog, 1, FALSE)) {
         return;
     }
     if (!IsDogAnimAtEnd(dog)) {
@@ -180,7 +180,7 @@ void UpdateDogState741(struct DogObject *dog) {
     SetDogState(dog, 0x2e7);
 }
 
-BOOL TryPickDogState742And743Next(void *dog) {
+BOOL TryPickDogStepReplyBellyUpNext(void *dog) {
     u16 roll;
     roll = PickRandomBelow_inline(0x14);
     switch (roll) {
@@ -216,24 +216,24 @@ BOOL TryPickDogState742And743Next(void *dog) {
     }
 }
 
-void UpdateDogState742(struct DogObject *dog) {
+void UpdateDogStepReplyBellyUpRight(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x8000;
-    if (TryEndDogState740To760(dog, 0, TRUE)) {
+    if (TryEndDogStepReplyState(dog, 0, TRUE)) {
         return;
     }
-    TryPickDogState742And743Next(dog);
+    TryPickDogStepReplyBellyUpNext(dog);
 }
 
-void UpdateDogState743(struct DogObject *dog) {
+void UpdateDogStepReplyBellyUpLeft(struct DogObject *dog) {
     dog->mHeadTwistAngle = 0x8000;
-    if (TryEndDogState740To760(dog, 1, TRUE)) {
+    if (TryEndDogStepReplyState(dog, 1, TRUE)) {
         return;
     }
-    TryPickDogState742And743Next(dog);
+    TryPickDogStepReplyBellyUpNext(dog);
 }
 
-void UpdateDogState744(struct DogObject *dog) {
-    if (TryEndDogState740To760(dog, 0, FALSE)) {
+void UpdateDogStepReplyBLRollToWaitLeft(struct DogObject *dog) {
+    if (TryEndDogStepReplyState(dog, 0, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x41)) {
@@ -242,8 +242,8 @@ void UpdateDogState744(struct DogObject *dog) {
     SetDogState(dog, 0x2ea);
 }
 
-void UpdateDogState745(struct DogObject *dog) {
-    if (TryEndDogState740To760(dog, 1, FALSE)) {
+void UpdateDogStepReplyBLRollToWaitRight(struct DogObject *dog) {
+    if (TryEndDogStepReplyState(dog, 1, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x10)) {
@@ -252,11 +252,11 @@ void UpdateDogState745(struct DogObject *dog) {
     SetDogState(dog, 0x2eb);
 }
 
-void UpdateDogState746(struct DogObject *dog) {
+void UpdateDogStepReplyBLWaitLeft(struct DogObject *dog) {
     u16 roll;
 
     dog->mHeadTwistAngle = 0x5000;
-    if (TryEndDogState740To760(dog, 0, TRUE)) {
+    if (TryEndDogStepReplyState(dog, 0, TRUE)) {
         return;
     }
     roll = PickRandomBelow_inline(0x64);
@@ -275,11 +275,11 @@ void UpdateDogState746(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState747(struct DogObject *dog) {
+void UpdateDogStepReplyBLWaitRight(struct DogObject *dog) {
     u16 roll;
 
     dog->mHeadTwistAngle = 0xb000;
-    if (TryEndDogState740To760(dog, 1, TRUE)) {
+    if (TryEndDogStepReplyState(dog, 1, TRUE)) {
         return;
     }
     roll = PickRandomBelow_inline(0x64);
@@ -298,8 +298,8 @@ void UpdateDogState747(struct DogObject *dog) {
     }
 }
 
-void UpdateDogState748(struct DogObject *dog) {
-    if (TryEndDogState740To760(dog, 0, FALSE)) {
+void UpdateDogStepReplyBLRollToBellyUpRight(struct DogObject *dog) {
+    if (TryEndDogStepReplyState(dog, 0, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x5e)) {
@@ -308,8 +308,8 @@ void UpdateDogState748(struct DogObject *dog) {
     SetDogState(dog, 0x2e6);
 }
 
-void UpdateDogState749(struct DogObject *dog) {
-    if (TryEndDogState740To760(dog, 1, FALSE)) {
+void UpdateDogStepReplyBLRollToBellyUpLeft(struct DogObject *dog) {
+    if (TryEndDogStepReplyState(dog, 1, FALSE)) {
         return;
     }
     if (!IsDogAnimFrame(dog, 0x2e)) {
@@ -318,9 +318,9 @@ void UpdateDogState749(struct DogObject *dog) {
     SetDogState(dog, 0x2e7);
 }
 
-void UpdateDogState750And751(void *dog, s32 variant) {
+void UpdateDogStepReplyRollRandomState(void *dog, s32 variant) {
 
-    if (TryEndDogState740To760(dog, variant, FALSE)) {
+    if (TryEndDogStepReplyState(dog, variant, FALSE)) {
         return;
     }
     if (IsDogAnimFrame(dog, 0x10)) {

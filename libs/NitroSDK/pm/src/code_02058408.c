@@ -1,7 +1,7 @@
 #include "code_02058408.h"
 #include "main/code_020208f4.h"
 
-void EnterDogState775(struct DogObject *dog) {
+void EnterDogFaceOtherDogBow(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     dog->mNextAnimIds[1] = 1;
     dog->mLookMode = 5;
@@ -9,13 +9,13 @@ void EnterDogState775(struct DogObject *dog) {
     func_020254dc(dog);
 }
 
-void EnterDogState776(struct DogObject *dog) {
+void EnterDogStartPairAction(struct DogObject *dog) {
     dog->mNextAnimIds[0] = 0;
     SetDogTurnMotion(dog);
     func_020254dc(dog);
 }
 
-BOOL TrySetDogState771(struct DogObject *dog, struct DogObject *other) {
+BOOL TryStartDogWatchOtherDog(struct DogObject *dog, struct DogObject *other) {
     if (!TryStopDogRun(dog) && other != NULL) {
         dog->mOtherDogIndex = GetDogIndex(other);
         SetDogState(dog, 0x303);
