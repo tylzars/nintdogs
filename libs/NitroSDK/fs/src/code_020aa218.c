@@ -127,7 +127,7 @@ void func_020ae5b4(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     v2 = GetFieldControl(a0->mStatus.mUnk_10);
-    v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v3 = GetDogObject(a0->mStatus.mHolderIndex);
     if (v2 != 0) {
         func_020a80bc(a0, &b0, 0xb000);
         if (a0->mStatus.mState == 2) {
@@ -201,7 +201,7 @@ void func_020ae4c0(struct ItemObject *a0) {
             b0.y = 0;
             b0.z = 0;
             for (v2 = 0; v2 < 3; v2++) {
-                v6 = func_01ffdb08(v2);
+                v6 = GetDogObject(v2);
                 if (v6 != 0 && func_020344e8(v6) != 0 && func_020b1ddc(v6, &v3->mUnk_00[10], 0x4000, &b0) != 0) {
                     func_020a742c(a0, 6, v2, -1);
                     return;
@@ -695,7 +695,7 @@ void func_020ad578(struct ItemObject *a0) {
     s32 v3;
     s32 v4;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     v2 = a0->mWork;
     GetDogJointRotation(v1, &b36, 0xc);
     b12.x = b36.mRows[1].x;
@@ -1155,7 +1155,7 @@ void func_020ac754(struct ItemObject *a0, s32 a1) {
     void *v1;
     s32 v2;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     if (v1 == 0) {
         return;
     }
@@ -1332,7 +1332,7 @@ s32 func_020ac014(struct ItemObject *a0) {
         a0->mMotion.mRotation.mRows[2].y = b6.y;
         a0->mMotion.mRotation.mRows[2].z = b6.z;
         func_020ac014_inline5(v2, b4.y, func_020ac014_inline3(b4.x, b4.z));
-        v3 = func_01ffdb08(func_020c2b8c(-1));
+        v3 = GetDogObject(func_020c2b8c(-1));
         if (v3 != 0 && func_02033ee8(v3) != 0) {
             return func_020afc84(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
                                  func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
@@ -1390,7 +1390,7 @@ s16 data_02155604;
 void func_020abf28(struct ItemObject *a0) {
     void *v1;
 
-    v1 = func_01ffdb08(func_020c2b8c(-1));
+    v1 = GetDogObject(func_020c2b8c(-1));
     if (v1 != 0 && func_02033ee8(v1) != 0) {
         func_020afc84(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
                       func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
@@ -1431,7 +1431,7 @@ void func_020abcfc(struct ItemObject *a0) {
                     func_020acc6c(a0);
                     break;
             }
-            v3 = func_01ffdb08(func_020c2b8c(-1));
+            v3 = GetDogObject(func_020c2b8c(-1));
             if (v3 != 0 && func_02033ee8(v3) != 0) {
                 func_020afc84(a0, a0->mRadius, &a0->mHalfExtents, &a0->mFaceWeights,
                               func_020b1d6c(a0->mStatus.mActiveFrames, a0->mRadius), func_020ac96c, 0, func_020ac8bc,
@@ -1583,7 +1583,7 @@ void func_020ab968(struct ItemObject *a0, struct Unk0207d42cB **a1) {
     v2 = a0->mWork;
     for (v3 = 0; v3 < 3; v3++) {
         v2->mUnk_14[v3] = 0;
-        if (func_01ffdb08(v3) != 0) {
+        if (GetDogObject(v3) != 0) {
             v1++;
         }
     }
@@ -1635,7 +1635,7 @@ void func_020ab804(struct ItemObject *a0) {
     func_020ca78c(v1->mUnk_00, 0x7fff);
     func_020ca73c(v1->mUnk_00, 3);
     for (v9 = 0; v9 < 3; v9++) {
-        v10 = func_01ffdb08(v9);
+        v10 = GetDogObject(v9);
         if (v10 != 0) {
             func_02029008(v10, 0x4b, 1);
         }
@@ -1718,7 +1718,7 @@ void func_020ab454(struct ItemObject *a0) {
     v4->y = 0;
     v4->z = 0;
     for (v3 = 0; v3 < 3; v3++) {
-        v8 = func_01ffdb08(v3);
+        v8 = GetDogObject(v3);
         if (v8 != 0 && func_02034b38(v8) == 0) {
             v9 = func_020b1f88(v8, &a0->mMotion.mPos.x, v1->mUnk_14[v3], &b4);
             if (v9 != 0) {
@@ -1807,12 +1807,12 @@ void func_020ab154(struct NNSG3dRS *a0, MtxFx43 *a1) {
 
     v1 = (struct ItemObject *) data_027c0b64;
     v3 = v1->mWork;
-    v2 = func_01ffdb08(v1->mStatus.mHolderIndex);
+    v2 = GetDogObject(v1->mStatus.mHolderIndex);
     v4 = 0;
     if (v3->mUnk_1c == 1 && v2) {
         v4 = v2;
     } else if (v3->mUnk_1c == 0 && v1->mStatus.mState == 7 && v2) {
-        v4 = func_01ffdb08(v1->mStatus.mSecondHolderIndex);
+        v4 = GetDogObject(v1->mStatus.mSecondHolderIndex);
     }
     if (v4) {
         v5 = FX_Div(0xb33, 0x1000);
@@ -1888,12 +1888,12 @@ void func_020aaee8(struct NNSG3dRS *a0, MtxFx43 *a1) {
 
     v1 = (struct ItemObject *) data_027c0b64;
     v3 = v1->mWork;
-    v2 = func_01ffdb08(v1->mStatus.mHolderIndex);
+    v2 = GetDogObject(v1->mStatus.mHolderIndex);
     v4 = 0;
     if (v3->mUnk_1c == 0 && v2) {
         v4 = v2;
     } else if (v3->mUnk_1c == 1 && v1->mStatus.mState == 7 && v2) {
-        v4 = func_01ffdb08(v1->mStatus.mSecondHolderIndex);
+        v4 = GetDogObject(v1->mStatus.mSecondHolderIndex);
     }
     if (v4) {
         v5 = FX_Div(0xb33, 0x1000);
@@ -2093,7 +2093,7 @@ void func_020aa940(struct ItemObject *a0) {
             a0->mStatus.mMoveLevel = 0;
             return;
         case 4:
-            v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
+            v3 = GetDogObject(a0->mStatus.mHolderIndex);
             if (a0->mIsHolderNotified == 0) {
                 func_02028188(v3);
                 a0->mIsHolderNotified = 1;
@@ -2101,16 +2101,16 @@ void func_020aa940(struct ItemObject *a0) {
             a0->mUnk_17c = a0->mMotion.mPos;
             return;
         case 5:
-            func_01ffdb08(a0->mStatus.mHolderIndex);
+            GetDogObject(a0->mStatus.mHolderIndex);
             return;
         case 6:
-            func_01ffdb08(a0->mStatus.mHolderIndex);
+            GetDogObject(a0->mStatus.mHolderIndex);
             return;
         case 7:
-            func_01ffdb08(a0->mStatus.mHolderIndex);
+            GetDogObject(a0->mStatus.mHolderIndex);
             return;
         case 8:
-            func_01ffdb08(a0->mStatus.mHolderIndex);
+            GetDogObject(a0->mStatus.mHolderIndex);
             return;
         case 1:
         default:
@@ -2178,7 +2178,7 @@ void func_020aa550(struct ItemObject *a0) {
     GetFieldControl(a0->mStatus.mUnk_10);
     v3 = 0;
     for (v2 = 0; v2 < 3; v2++) {
-        v4 = func_01ffdb08(v2);
+        v4 = GetDogObject(v2);
         if (v4 && v2 != a0->mStatus.mHolderIndex && func_020bc9d4(v1, v2, data_0213e9f4)) {
             v3 = 1;
             if (a0->mStatus.mState == 1) {
@@ -2200,7 +2200,7 @@ void func_020aa550(struct ItemObject *a0) {
         }
     }
     for (v2 = 0; v2 < 3; v2++) {
-        v4 = func_01ffdb08(v2);
+        v4 = GetDogObject(v2);
         if (v4 && v2 != a0->mStatus.mHolderIndex && func_020bc938(v1, v2, data_0213e9dc) && func_020344e8(v4) &&
             func_02034208(v4)) {
             switch (a0->mStatus.mState) {
@@ -2238,7 +2238,7 @@ void func_020aa380(struct ItemObject *a0) {
     u8 b132[48];
 
     v1 = a0->mWork;
-    func_01ffdb08(a0->mStatus.mHolderIndex);
+    GetDogObject(a0->mStatus.mHolderIndex);
     for (v3 = 0; v3 < 3; v3++) {
         func_020bd064(v1, v3, &b0);
         func_020bd064(v1, v3 + 1, &b12);

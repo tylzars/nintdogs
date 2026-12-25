@@ -192,7 +192,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     }
     for (saveIndex = 0; saveIndex < 3; saveIndex++) {
         record = GetDog((s16) saveIndex);
-        liveDog = func_01ffdb08((s16) (s32) saveIndex);
+        liveDog = GetDogObject((s16) (s32) saveIndex);
         if (record != NULL && record->mBreed != 0xffff &&
             (liveDog == NULL || IsGuestDog((s16) (u32) saveIndex) != 0 || func_02033ed0(liveDog) != 0)) {
             list->mOtherWornItemIds[saveIndex] = record->mWornItemId;
@@ -222,7 +222,7 @@ void InitAccessoryListScene(struct AccessoryListScene *list) {
     SetCellOffset(2, 0x53, -0xff, 0);
     SetKeepTouchEnabled(0);
     for (snapshotSlot = 0; snapshotSlot < 3; snapshotSlot++) {
-        snapshotDog = func_01ffdb08((s16) snapshotSlot);
+        snapshotDog = GetDogObject((s16) snapshotSlot);
         if (snapshotDog != NULL && IsGuestDog((s16) (s32) snapshotSlot) == 0) {
             list->mStartWornItemIds[snapshotSlot] = func_020280c8(snapshotDog);
         } else {
@@ -418,7 +418,7 @@ void UpdateAccessoryListSceneMain(struct AccessoryListScene *list) {
             }
             changed = 0;
             for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-                dog = func_01ffdb08((s16) (u32) dogSlot);
+                dog = GetDogObject((s16) (u32) dogSlot);
                 if (dog != NULL && IsGuestDog((s16) dogSlot) == 0 &&
                     list->mStartWornItemIds[dogSlot] != func_020280c8(dog)) {
                     changed = 1;

@@ -43,7 +43,7 @@ void func_020af02c(struct ItemObject *a0) {
         Vec3 *v13;
         Vec3 *v11;
         Vec3 *v12;
-        v9 = func_01ffdb08(v2);
+        v9 = GetDogObject(v2);
         if (v2 != a0->mStatus.mHolderIndex && v9 != 0 && func_02034c74(v9) != 0) {
             v11 = v3->mUnk_84;
             v11++;
@@ -100,7 +100,7 @@ void func_020aef68(struct ItemObject *a0) {
     v3 = func_020aef68_inline(v1->mUnk_00, v1->mUnk_84);
     if (v1->mUnk_108 == 0 && v3 != 0) {
         for (v4 = 0; v4 < 3; v4++) {
-            v6 = func_01ffdb08(v4);
+            v6 = GetDogObject(v4);
             if (v4 != a0->mStatus.mHolderIndex && v6 != 0) {
                 RequestDogEvent(v6, 0x20);
                 v1->mUnk_10c[v4] = 0;
@@ -128,7 +128,7 @@ void func_020aedfc(struct ItemObject *a0) {
     v1 = a0->mWork;
     v3 = 0;
     for (v2 = 0; v2 <= 3; v2++) {
-        v5 = func_01ffdb08(v2);
+        v5 = GetDogObject(v2);
         if (v5 != 0 && func_02034c44(v5) != 0) {
             if (v1->mUnk_10c[v2] == 0 && v1->mUnk_118[v2] == 0) {
                 func_02027658(v5, &b4);
@@ -156,7 +156,7 @@ void func_020aedfc(struct ItemObject *a0) {
         }
     }
     for (v11 = 0; v11 <= 3; v11++) {
-        v13 = func_01ffdb08(v11);
+        v13 = GetDogObject(v11);
         if (v13 != 0 && func_02034be4(v13) != 0) {
             if (v1->mUnk_10c[v11] == 1 && v1->mUnk_118[v11] == 0) {
                 func_02028184(v13);

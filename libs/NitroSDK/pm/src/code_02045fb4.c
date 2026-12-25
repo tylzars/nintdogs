@@ -9,7 +9,7 @@ void func_02046bfc(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_0202507c(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v1, -0x276));
+    AddDogFrontVelocityBetweenFrames(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v1, -0x276));
     if (func_0203535c(a0) == 0) {
         return;
     }

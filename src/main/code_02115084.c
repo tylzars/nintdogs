@@ -30,7 +30,7 @@ void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2) {
     a0->mUnk_88 = a1;
     a0->mUnk_8c = a2;
     func_020ca4b0(&a0->mUnk_00.mNode, func_0211576c);
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     func_020276a4(v1, 0);
     v2 = a0->mUnk_88 - 0x23;
     switch (v2) {
@@ -61,7 +61,7 @@ void func_02115b38(struct Unk021153a0 *a0, s32 a1, s32 a2) {
 void func_02115b04(struct Unk021153a0 *a0) {
     void *v1;
 
-    v1 = func_01ffdb08(a0->mUnk_8c);
+    v1 = GetDogObject(a0->mUnk_8c);
     if (v1 == 0) {
         return;
     }
@@ -84,7 +84,7 @@ void func_0211576c(struct Unk021153a0 *a0) {
     const struct Unk02115084X *v8;
     Vec3 b0[4];
 
-    v2 = func_01ffdb08(a0->mUnk_8c);
+    v2 = GetDogObject(a0->mUnk_8c);
     if (v2 == 0) {
         return;
     }
@@ -195,7 +195,7 @@ void func_02115554(void) {
     v2 = 0;
     v3 = 0;
     for (v1 = 0; v1 < 3; v1++) {
-        if (func_01ffdb08(v1) == 0 && (v5 = data_0215a078->mUnk_08[v1])) {
+        if (GetDogObject(v1) == 0 && (v5 = data_0215a078->mUnk_08[v1])) {
             func_02115b04(v5);
             data_0215a078->mUnk_08[v1] = v2;
         }
@@ -223,7 +223,7 @@ s32 func_021154b4(s32 a0, s32 a1) {
     void *v1;
     struct DogAcceRequest b0;
 
-    v1 = func_01ffdb08(a0);
+    v1 = GetDogObject(a0);
     if (v1 == 0) {
         return 0;
     }

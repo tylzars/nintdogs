@@ -16,9 +16,9 @@ void UpdateDogState588(struct DogObject *dog) {
     s32 lateScale;
 
     scale = func_02028114(dog);
-    if (func_0202517c(dog, 0x17, -MUL_FIXED12_ROUNDED(scale, -0xf9)) == 0) {
+    if (AddDogFrontVelocityUpToFrame(dog, 0x17, -MUL_FIXED12_ROUNDED(scale, -0xf9)) == 0) {
         lateScale = func_02028114(dog);
-        func_0202507c(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(lateScale, 0x4a));
+        AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(lateScale, 0x4a));
     }
     if (func_0203535c(dog) == 0) {
         return;
@@ -44,7 +44,7 @@ void UpdateDogState591(struct DogObject *dog) {
     s32 scale;
 
     scale = func_02028114(dog);
-    func_02024d30(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, -MUL_FIXED12_ROUNDED(scale, 0x102));
     if (func_0203535c(dog) == 0) {
         return;
     }
@@ -55,7 +55,7 @@ void UpdateDogState592(struct DogObject *dog) {
     s32 scale;
 
     scale = func_02028114(dog);
-    func_02024d30(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
+    AddDogSideVelocityBetweenFrames(dog, 0x1e, 0x31, MUL_FIXED12_ROUNDED(scale, 0x102));
     if (func_0203535c(dog) == 0) {
         return;
     }
@@ -70,8 +70,8 @@ void UpdateDogState593(struct DogObject *dog) {
     scale = func_02028114(dog);
     laterSpeed = MUL_FIXED12_ROUNDED(scale, 0x5e);
     earlyScale = func_02028114(dog);
-    if (func_02024d30(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(earlyScale, 0xa3)) == 0) {
-        func_02024d30(dog, 0x2e, 0x50, laterSpeed);
+    if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, MUL_FIXED12_ROUNDED(earlyScale, 0xa3)) == 0) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, laterSpeed);
     }
     if (func_0203535c(dog) == 0) {
         return;
@@ -87,8 +87,8 @@ void UpdateDogState594(struct DogObject *dog) {
     scale = func_02028114(dog);
     laterSpeed = -MUL_FIXED12_ROUNDED(scale, 0x5e);
     earlyScale = func_02028114(dog);
-    if (func_02024d30(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(earlyScale, 0xa3)) == 0) {
-        func_02024d30(dog, 0x2e, 0x50, laterSpeed);
+    if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x24, -MUL_FIXED12_ROUNDED(earlyScale, 0xa3)) == 0) {
+        AddDogSideVelocityBetweenFrames(dog, 0x2e, 0x50, laterSpeed);
     }
     if (func_0203535c(dog) == 0) {
         return;
@@ -104,8 +104,8 @@ void UpdateDogState595(struct DogObject *dog) {
     scale = func_02028114(dog);
     laterSpeed = MUL_FIXED12_ROUNDED(scale, -0xa8);
     earlyScale = func_02028114(dog);
-    if (func_02024d30(dog, 0xb, 0x22, MUL_FIXED12_ROUNDED(earlyScale, -0xd9)) == 0) {
-        func_02024d30(dog, 0x23, 0x3e, laterSpeed);
+    if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x22, MUL_FIXED12_ROUNDED(earlyScale, -0xd9)) == 0) {
+        AddDogSideVelocityBetweenFrames(dog, 0x23, 0x3e, laterSpeed);
     }
     if (func_0203535c(dog) == 0) {
         return;
@@ -121,8 +121,8 @@ void UpdateDogState596(struct DogObject *dog) {
     scale = func_02028114(dog);
     laterSpeed = -MUL_FIXED12_ROUNDED(scale, -0xa8);
     earlyScale = func_02028114(dog);
-    if (func_02024d30(dog, 0xb, 0x22, -MUL_FIXED12_ROUNDED(earlyScale, -0xd9)) == 0) {
-        func_02024d30(dog, 0x23, 0x3e, laterSpeed);
+    if (AddDogSideVelocityBetweenFrames(dog, 0xb, 0x22, -MUL_FIXED12_ROUNDED(earlyScale, -0xd9)) == 0) {
+        AddDogSideVelocityBetweenFrames(dog, 0x23, 0x3e, laterSpeed);
     }
     if (func_0203535c(dog) == 0) {
         return;

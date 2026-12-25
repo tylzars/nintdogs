@@ -222,7 +222,7 @@ void func_02113938(struct ItemObject *a0) {
                 if (v8 == 0x1a) {
                     v16 = 0;
                     for (v17 = v1->mUnk_08 + 1; v17 < 3; v17++) {
-                        if (func_01ffdb08((s16) v17) != 0 && func_02033edc(func_01ffdb08((s16) (s32) v17)) == 0) {
+                        if (GetDogObject((s16) v17) != 0 && func_02033edc(GetDogObject((s16) (s32) v17)) == 0) {
                             v1->mUnk_08 = v17;
                             v16 = 1;
                             v17 = 3;

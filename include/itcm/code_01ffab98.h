@@ -14,17 +14,17 @@ struct Unk01ffada4_108 {
 
 extern struct Unk01ffada4_108 data_02139b98[2];
 
-void func_01ffab98(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffabc0(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffabe4(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffabf4(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffac04(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2);
-void func_01ffad84(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffad94(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffada4(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2);
-void func_01ffb024(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffb034(struct NNSG3dRS *a0, MtxFx43 *a1);
-void func_01ffb044(struct NNSG3dRS *a0, MtxFx43 *a1, s32 a2);
+void StoreDogRightHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void StoreDogLeftHandPos(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void PoseDogRightFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void PoseDogLeftFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void PoseDogFrontLegLowerJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain);
+void PoseDogRightFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void PoseDogLeftFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void PoseDogFrontLegUpperJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain);
+void PoseDogRightFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void PoseDogLeftFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx);
+void PoseDogFrontLegBaseJoint(struct NNSG3dRS *model, MtxFx43 *jointMtx, s32 chain);
 
 #include "main/code_020208f4.h"
 #include "code_020142a4.h"
@@ -78,7 +78,7 @@ extern struct Unk01ffb34cF data_0213a7d0[];
 extern s16 data_02139aa8[];
 extern s16 gDogSoundAnimLayers[];
 
-void func_01ffb34c(void *a0);
+void UpdateDog(void *object);
 
 struct DogObject;
 struct Unk0204b710Y;
@@ -967,5 +967,6 @@ extern s16 gDogLayerAnimSlots[];
 extern s16 data_02139c70[][2];
 extern s16 data_02139d94[][6];
 
-void func_01ffd8f8(struct DogObject *a0, s32 a1, void *a2, s32 a3, s32 a4, s16 a5, s32 a6, s16 a7, s16 a8);
-struct DogObject *func_01ffdb08(s32 a0);
+void SetDogNsbcaAnim(struct DogObject *dog, s32 animSlot, void *anmData, s32 resourceId, s32 startFrame, s16 frameStep,
+                     s32 loopMode, s16 startMode, s16 blendFrames);
+struct DogObject *GetDogObject(s32 dogIndex);

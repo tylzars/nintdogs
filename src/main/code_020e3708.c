@@ -267,7 +267,7 @@ void UpdateAgilityCompeTask(struct Unk020e3708 *task) {
             if (data_02159e94->mUnk_100 == 0) {
                 return;
             }
-            dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+            dog = GetDogObject(gFieldSetup->mUnk_0e);
             save = func_0202816c(dog);
             if (save->mAgilityClass == 0) {
                 SetDogContestClass(save, 1, 1);

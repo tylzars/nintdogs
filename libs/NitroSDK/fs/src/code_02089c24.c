@@ -796,7 +796,7 @@ s32 func_0208b5c4(struct SoundEmitter *a0, s32 a1) {
         if (a0->mSeqArcNos[v6] == 0x1f && (v8 = data_02154300.mUnk_02) != 4 && v8 != 5) {
             v10 = func_020a5d54();
             for (v9 = 0; v9 < 3; v9++) {
-                v11 = func_01ffdb08(v9);
+                v11 = GetDogObject(v9);
                 if (v11 != 0) {
                     if (v10 == -1) {
                         func_0209150c(v11, a1);
@@ -1153,7 +1153,7 @@ void func_0208aa98(s32 a0) {
     func_020907d0(v1 + 0x1f, 1);
     func_0209114c();
     for (v7 = 0; v7 < 3; v7++) {
-        v8 = func_01ffdb08(v7);
+        v8 = GetDogObject(v7);
         if (v8 != 0 && func_02035250(v8) == 0 && func_02027050(v8) == 0) {
             func_02091e84(v8);
         }
@@ -1547,7 +1547,7 @@ void func_02089e28(struct DogSoundEmitter *a0, Vec3 *a1) {
     if (data_02154350.mUnk_100 == 0) {
         return;
     }
-    func_0208c2e4(func_02027f68(func_01ffdb08(a0->mUnk_24), 7));
+    func_0208c2e4(func_02027f68(GetDogObject(a0->mUnk_24), 7));
 }
 
 void func_02089e1c(struct DogSoundEmitter *a0) {

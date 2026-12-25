@@ -25,7 +25,7 @@ static inline void func_020920d4_inline2(s32 a0) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0) {
             RequestDogEvent(v2, a0);
         }
@@ -39,7 +39,7 @@ static inline void func_020920d4_inline3(void) {
 
     b0 = data_02159e94->mUnk_1c->mUnk_00.mPos;
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0) {
             RequestDogEvent(v2, 4);
             SetDogEventPos(v2, &b0);
@@ -52,7 +52,7 @@ static inline void func_020920d4_inline4(s32 a0, s32 a1) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0) {
             func_02029008(v2, a0, a1);
         }
@@ -64,7 +64,7 @@ static inline void func_020920d4_inline5(s32 a0) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0) {
             func_02029008(v2, a0, 1);
             return;
@@ -77,7 +77,7 @@ static inline void func_020920d4_inline6(s32 a0) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0 && GetDogSoundEmitter(v2)->mUnk_26 < 5) {
             func_0202801c(v2, a0, 1);
         }

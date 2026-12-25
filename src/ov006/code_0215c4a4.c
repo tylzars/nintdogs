@@ -154,7 +154,7 @@ void func_ov006_0215f7d8(void) {
     s32 v7;
 
     v1 = 0x2710000;
-    v2 = func_01ffdb08(gDogManager->mOwnDogIndex);
+    v2 = GetDogObject(gDogManager->mOwnDogIndex);
     gDogManager->mLastObstacleResult = gDogManager->mObstacleResult;
     gDogManager->mObstacleResult = 0;
     if (data_02159e94->mUnk_82.mFlags & 1) {
@@ -997,7 +997,7 @@ void func_ov006_0215dc14(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
                 func_0203910c(a0);
                 func_02037130(a0, 0x100);
                 v15 = func_02028114(a0);
-                func_0202507c(a0, 9, 0x11, MulFixedRoundedWide_inline(v15, -0x276));
+                AddDogFrontVelocityBetweenFrames(a0, 9, 0x11, MulFixedRoundedWide_inline(v15, -0x276));
                 if (func_0203535c(a0) == 0) {
                     return;
                 }

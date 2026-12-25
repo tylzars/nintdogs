@@ -207,8 +207,8 @@ void UpdateAgilitySeesaw(struct AgilityObstacle *obstacle) {
     axisZ.y = axisZy;
     axisZ.z = axisZz;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        if (func_01ffdb08(dogSlot) != NULL) {
-            dog = func_01ffdb08(dogSlot);
+        if (GetDogObject(dogSlot) != NULL) {
+            dog = GetDogObject(dogSlot);
         }
     }
     if (dog != NULL) {

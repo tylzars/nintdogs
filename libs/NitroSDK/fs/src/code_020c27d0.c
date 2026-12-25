@@ -244,7 +244,7 @@ void func_020c2be8(MtxFx43 *a0, const void *a1, s32 a2) {
 }
 
 s32 func_020c2b8c(s16 a0) {
-    for (a0++; func_01ffdb08(a0) == 0;) {
+    for (a0++; GetDogObject(a0) == 0;) {
         a0++;
         if (a0 >= 3) {
             return -1;
@@ -320,19 +320,19 @@ void func_020c2890(struct ItemObject *a0) {
                 return;
             }
             func_020afb54(a0, gWalkRun->mUnk_02);
-            v1 = func_01ffdb08(gWalkRun->mUnk_02);
+            v1 = GetDogObject(gWalkRun->mUnk_02);
             break;
         case 7:
             func_020afb54(a0, gFieldSetup->mUnk_0e);
-            v1 = func_01ffdb08(gFieldSetup->mUnk_0e);
+            v1 = GetDogObject(gFieldSetup->mUnk_0e);
             break;
         case 0xb:
             func_020afb54(a0, gFieldSetup->mUnk_1c);
-            v1 = func_01ffdb08(gFieldSetup->mUnk_1c);
+            v1 = GetDogObject(gFieldSetup->mUnk_1c);
             break;
         default:
             func_020afb54(a0, GetBringingDogIndex());
-            v1 = func_01ffdb08(GetBringingDogIndex());
+            v1 = GetDogObject(GetBringingDogIndex());
             break;
     }
     GetDogJointRotation(v1, &b36, 0xc);

@@ -19,7 +19,7 @@ void UpdateDogState331(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = func_02035264(dog, 1);
-    func_02022b6c(dog);
+    IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 5, 0x57, secondAnimEnded);
 }
 
@@ -27,7 +27,7 @@ void UpdateDogState332(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = func_02035264(dog, 1);
-    func_02022b6c(dog);
+    IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 6, 0x2f, secondAnimEnded);
 }
 
@@ -35,7 +35,7 @@ void UpdateDogState333(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = func_02035264(dog, 1);
-    func_02022b6c(dog);
+    IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 7, 0x7f, secondAnimEnded);
 }
 
@@ -43,7 +43,7 @@ void UpdateDogState334(struct DogObject *dog) {
     BOOL secondAnimEnded;
 
     secondAnimEnded = func_02035264(dog, 1);
-    func_02022b6c(dog);
+    IncrementDogTrickHeldFrames(dog);
     func_ov003_0218758c(dog, 8, 0x7f, secondAnimEnded);
 }
 
@@ -368,7 +368,7 @@ void UpdateDogState359(struct DogObject *dog) {
             chanceHit = TRUE;
         }
     }
-    func_02022b6c(dog);
+    IncrementDogTrickHeldFrames(dog);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;
@@ -399,7 +399,7 @@ void UpdateDogState360(struct DogObject *dog) {
             chanceHit = TRUE;
         }
     }
-    func_02022b6c(dog);
+    IncrementDogTrickHeldFrames(dog);
     touchedPoint = GetDogTouchedSpot(dog);
     func_ov003_0218a0f0(dog, touchedPoint);
     dog->mCounters.mUnk_1c = 1;

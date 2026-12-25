@@ -367,7 +367,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 7:
-            v2 = func_0202816c(func_01ffdb08(gFieldSetup->mUnk_0e));
+            v2 = func_0202816c(GetDogObject(gFieldSetup->mUnk_0e));
             v3 = NULL;
             v4 = gFieldSetup->mUnk_06;
             switch (v4) {
@@ -390,7 +390,7 @@ s32 GetScriptBranchIndex(s32 window, s32 branchId) {
             }
             break;
         case 0x7d0:
-            v5 = func_01ffdb08(gFieldSetup->mUnk_0e);
+            v5 = GetDogObject(gFieldSetup->mUnk_0e);
             if (v5 != NULL) {
                 v6 = func_02027c48(v5);
                 branch = v6 <= 0x3c ? 2 : v6 <= 0x78;

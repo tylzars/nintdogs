@@ -146,7 +146,7 @@ void func_0204c448(struct DogObject *a0, s32 a1, s32 a2) {
     if (v1 == v2) {
         return;
     }
-    v24 = func_01ffdb08(v1);
+    v24 = GetDogObject(v1);
     if (v24 == 0) {
         return;
     }
@@ -294,7 +294,7 @@ void func_0204bec0(struct DogObject *a0) {
     switch (v2) {
         case 0x167:
             v3 = func_02028114(a0);
-            func_0202507c(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v3, -0x276));
+            AddDogFrontVelocityBetweenFrames(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v3, -0x276));
             if (func_0203535c(a0) != 0) {
                 func_0203e5ac(a0, 0, 0x17e);
                 func_02026b9c(a0);

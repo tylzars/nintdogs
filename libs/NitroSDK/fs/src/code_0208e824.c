@@ -623,7 +623,7 @@ s32 func_0208f8d0(s32 a0, s32 a1, s32 a2) {
                     v3 = 5;
                     v4 = 0;
                     for (i = 0; i < 3; i++) {
-                        v5 = func_01ffdb08(i);
+                        v5 = GetDogObject(i);
                         if (v5) {
                             v4 = &GetDogSoundEmitter(v5)->mUnk_44;
                             break;

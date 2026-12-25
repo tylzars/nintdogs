@@ -291,7 +291,7 @@ void func_ov003_02183b9c(struct DogObject *a0) {
         }
     }
     v2 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v2);
 }
 
@@ -306,11 +306,11 @@ void func_ov003_02183b54(struct DogObject *a0) {
 }
 
 void func_ov003_02183ad0(struct DogObject *a0) {
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c0c0(a0, 1) != 0) {
         return;
     }
-    if (func_02022dc0(a0) != 0 && func_02022e04(a0, 0x1c) == 0) {
+    if (IsDogDoingAnyTrick(a0) != 0 && IsDogDoingTrick(a0, 0x1c) == 0) {
         func_0203e5e8(a0, 0x1ca);
         return;
     }
@@ -356,7 +356,7 @@ void func_ov003_021839e8(struct DogObject *a0) {
 
 void func_ov003_02183994(struct DogObject *a0) {
     func_020390b8(a0, 0x178);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c55c(a0, 1) != 0) {
         return;
     }
@@ -368,7 +368,7 @@ void func_ov003_02183994(struct DogObject *a0) {
 
 void func_ov003_02183938(struct DogObject *a0) {
     func_020390b8(a0, 0xfe88);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c55c(a0, 1) != 0) {
         return;
     }
@@ -379,7 +379,7 @@ void func_ov003_02183938(struct DogObject *a0) {
 }
 
 void func_ov003_021838ec(struct DogObject *a0) {
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c55c(a0, 2) != 0) {
         return;
     }
@@ -404,14 +404,14 @@ void func_ov003_021836e4(struct DogObject *a0, s32 a1) {
         func_0202f2dc(a0);
     }
     v3 = func_02028114(a0);
-    if (func_02024d30(a0, 8, 0x23, v2 * MUL_FIXED12_ROUNDED(v3, 0x97)) == 0) {
+    if (AddDogSideVelocityBetweenFrames(a0, 8, 0x23, v2 * MUL_FIXED12_ROUNDED(v3, 0x97)) == 0) {
         v4 = func_02028114(a0);
-        if (func_02024d30(a0, 0x23, 0x3b, v2 * MUL_FIXED12_ROUNDED(v4, 0x36)) == 0) {
+        if (AddDogSideVelocityBetweenFrames(a0, 0x23, 0x3b, v2 * MUL_FIXED12_ROUNDED(v4, 0x36)) == 0) {
             v5 = func_02028114(a0);
-            func_02024d30(a0, 0x3b, 0x56, v2 * MUL_FIXED12_ROUNDED(v5, 0x97));
+            AddDogSideVelocityBetweenFrames(a0, 0x3b, 0x56, v2 * MUL_FIXED12_ROUNDED(v5, 0x97));
         }
     }
-    if (a0->mIsTrickCommanded != 0 && func_02022e04(a0, a0->mCandidateTrickId) != 0) {
+    if (a0->mIsTrickCommanded != 0 && IsDogDoingTrick(a0, a0->mCandidateTrickId) != 0) {
         a0->mTrickHeldFrames++;
     }
     if (func_0202c55c(a0, (s16) (a1 + 7)) != 0) {

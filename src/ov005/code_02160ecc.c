@@ -115,7 +115,7 @@ void UpdateBath(void) {
     Vec3 steamPos;
     Vec3 camAxisZ;
 
-    dog = func_01ffdb08(gBath->mUnk_24);
+    dog = GetDogObject(gBath->mUnk_24);
     if (dog == NULL) {
         return;
     }
@@ -644,7 +644,7 @@ void UpdateBathRinse(void) {
     s32 *level;
     s32 lowered;
 
-    func_01ffdb08(gBathEmitters->mDogIndex);
+    GetDogObject(gBathEmitters->mDogIndex);
     for (i = 0; i < 6; i++) {
         bathEmitters = gBathEmitters;
         if ((bathEmitters->mRinsedPartMask & (1 << i)) != 0) {
@@ -708,7 +708,7 @@ void UpdateBathEmitter42(struct Unk02081174 *emitter) {
     MtxFx43 dogMtx;
     Vec3 frontAxis;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &basePos);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
@@ -747,7 +747,7 @@ void UpdateBathEmitter43Part1(struct Unk02081174 *emitter) {
     MtxFx43 dogMtx;
     Vec3 frontAxis;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &basePos);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
@@ -788,7 +788,7 @@ void UpdateBathEmitter43Part2(struct Unk02081174 *emitter) {
     MtxFx43 dogMtx;
     struct BathAxisVec frontAxis;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &basePos);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;

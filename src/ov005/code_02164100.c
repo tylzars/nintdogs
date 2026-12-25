@@ -152,8 +152,8 @@ void EnterShowerItemState(struct ItemObject *item) {
             func_020a7470(item);
             work->mDogIndex = func_020c2b8c(-1);
             item->mHitRadius = MulFixedRounded_inline(
-                gShowerHitRadius, func_02028120(func_01ffdb08(((struct ShowerWork *) item->mWork)->mDogIndex)));
-            scale = ScaleByDogSize2(gShowerScale, func_01ffdb08(work->mDogIndex));
+                gShowerHitRadius, func_02028120(GetDogObject(((struct ShowerWork *) item->mWork)->mDogIndex)));
+            scale = ScaleByDogSize2(gShowerScale, GetDogObject(work->mDogIndex));
             item->mModelObject.mScale.x = scale;
             item->mModelObject.mScale.y = scale;
             item->mModelObject.mScale.z = scale;
@@ -177,7 +177,7 @@ void UpdateShowerItemState2(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
-    dog = func_01ffdb08(work->mDogIndex);
+    dog = GetDogObject(work->mDogIndex);
     func_02027658(dog, &dogPos);
     targetPos = data_02159e94->mUnk_1c->mUnk_00.mPos;
     distance = VEC_Distance(&targetPos, &dogPos);
@@ -236,7 +236,7 @@ void UpdateShowerItemState3(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
-    dog = func_01ffdb08(work->mDogIndex);
+    dog = GetDogObject(work->mDogIndex);
     planeNormal.x = 0;
     planeNormal.y = 0;
     planeNormal.z = 0x1000;
@@ -244,9 +244,9 @@ void UpdateShowerItemState3(struct ItemObject *item) {
     AddScaledVec3(MulFixedRounded_inline(gShowerPlaneOffset, func_02028120(dog)), &planeNormal, &dogPos, &planePos);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
     if (item->mMotion.mPos.y <
-        MulFixedRounded_inline(gShowerHitRadius, func_02028120(func_01ffdb08(GetShowerWork(item)->mDogIndex)))) {
+        MulFixedRounded_inline(gShowerHitRadius, func_02028120(GetDogObject(GetShowerWork(item)->mDogIndex)))) {
         item->mMotion.mPos.y =
-            MulFixedRounded_inline(gShowerHitRadius, func_02028120(func_01ffdb08(GetShowerWork(item)->mDogIndex)));
+            MulFixedRounded_inline(gShowerHitRadius, func_02028120(GetDogObject(GetShowerWork(item)->mDogIndex)));
     }
     if ((data_02159e94->mUnk_82.mFlags & 2) != 0) {
         func_0208b9c8(&item->mSound, 5);

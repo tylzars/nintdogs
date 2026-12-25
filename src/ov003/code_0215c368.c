@@ -17,7 +17,7 @@ static inline void func_ov003_0215cf28_inline(struct DogObject *a0, s32 a1) {
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0xf, data_02138510[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x10, data_021384a4[a0->mDogIndex]);
     func_0208d438(0x1e, 0x7f);
-    func_02023580(a0);
+    ClearDogTrickCandidate(a0);
 }
 
 void func_ov003_0215cf28(struct DogObject *a0) {
@@ -101,7 +101,7 @@ static inline void func_ov003_0215c7f0_inline(struct DogObject *a0, s32 a1) {
     func_020093f8(a0, 0x4c, 0, &b4, 1);
     func_020093f8(a0, 0x4d, 0, &b4, 1);
     func_020093f8(a0, 0x4e, 0, &b4, 1);
-    func_02023580(a0);
+    ClearDogTrickCandidate(a0);
     func_0208ff8c(0x45);
 }
 

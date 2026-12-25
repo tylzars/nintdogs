@@ -34,7 +34,7 @@ void func_ov003_0215fe78(struct DogObject *a0) {
     func_020093f8(a0, 0x4c, 0, &b4, 1);
     func_020093f8(a0, 0x4d, 0, &b4, 1);
     func_020093f8(a0, 0x4e, 0, &b4, 1);
-    func_02023580(a0);
+    ClearDogTrickCandidate(a0);
     func_0208ff8c(0x45);
 }
 

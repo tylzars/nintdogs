@@ -33,7 +33,7 @@ s32 func_020b2a08(void) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0 && func_02034e8c(v2) != 0) {
             return 1;
         }
@@ -48,7 +48,7 @@ s32 func_020b29bc(s32 a0) {
     v1 = a0;
     do {
         v1 = (s16) (v1 + 1);
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0 && func_02033edc(v2) == 0) {
             return v1;
         }
@@ -61,7 +61,7 @@ s32 func_020b2970(void) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0 && func_02027494(v2) == 1) {
             return 1;
         }
@@ -74,7 +74,7 @@ s32 func_020b2924(void) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0 && func_02027494(v2) == 2) {
             return v1;
         }
@@ -87,7 +87,7 @@ s32 func_020b28d8(void) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0 && func_02034d9c(v2) != 0) {
             return v1;
         }
@@ -99,7 +99,7 @@ s32 func_020b2874(void) {
     s16 v1;
 
     for (v1 = 0; v1 < 3; v1++) {
-        if (func_01ffdb08(v1) != 0 && (gFieldSetup->mUnk_20[v1].mUnk_00 & 4) != 0) {
+        if (GetDogObject(v1) != 0 && (gFieldSetup->mUnk_20[v1].mUnk_00 & 4) != 0) {
             return 1;
         }
     }
@@ -186,7 +186,7 @@ void func_020b257c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
 void func_020b23f4(struct ItemObject *a0, void (*a1)(struct ItemObject *), struct Unk0213eaa8B *a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     func_020a83c0(a0);
     a1(a0);
     if ((a0->mContactFlags & 7) != 0) {

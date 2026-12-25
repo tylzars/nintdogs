@@ -150,7 +150,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
         SetObjTextBoxPalette(0, v18, 0xe);
     }
     for (v13 = 0; v13 < 3; v13++) {
-        v23 = func_01ffdb08((s16) v13);
+        v23 = GetDogObject((s16) v13);
         if (v23 != 0 && (v24 = func_020280e4(v23)) != 0) {
             v25 = func_0202816c(v23);
             if (v25->mUnk_640.mUnk_00 == 0xffff && v25->mUnk_640.mUnk_04 == 0xffff) {
@@ -184,7 +184,7 @@ void InitHomeScene(struct HomeScene *homeScene) {
     v27 = homeScene->mUnk_180;
     for (v26 = 0; v26 < 3; v26++) {
         v30 = 0;
-        v31 = func_01ffdb08((s16) v26);
+        v31 = GetDogObject((s16) v26);
         if (v31 != 0) {
             v32 = func_0202816c(v31);
             if (v32->mName[0] != 0) {
@@ -237,7 +237,7 @@ void ShowHomeDogCells(struct HomeScene *home) {
     s32 slot;
 
     for (slot = 0; slot < 3; slot++) {
-        if (func_01ffdb08((s16) slot) != 0) {
+        if (GetDogObject((s16) slot) != 0) {
             SetCellListVisible(2, gDogCellLists[slot], 1);
             SetCellListVisible(2, gNoDogCellLists[slot], 0);
             home->mHasDog[slot] = 1;

@@ -74,7 +74,7 @@ void InitDogInfoScene(struct DogInfoScene *scene) {
     struct DogInfoRequest *request;
 
     request = &scene->mRequest;
-    dog = func_01ffdb08((s16) request->mDogIndex);
+    dog = GetDogObject((s16) request->mDogIndex);
     record = func_0202816c(dog);
     scene->mUnk_08 = 0;
     scene->mState = 0;

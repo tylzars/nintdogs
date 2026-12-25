@@ -108,7 +108,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
         u8 labelIds[7] = {0, 1, 2, 3, 4, 5, 6};
 
         for (dogIndex = 0; dogIndex < 3; dogIndex++) {
-            if (func_01ffdb08((s16) dogIndex) != NULL) {
+            if (GetDogObject((s16) dogIndex) != NULL) {
                 dogSlots[dogCount] = dogIndex;
                 dogCount++;
             }
@@ -126,7 +126,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                 case 0x12:
                     dog = dogSlots[box];
                     if (dog != -1) {
-                        PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], func_020280e4(func_01ffdb08(dog)));
+                        PrintTextBox(0, labelLayout, boxIds[box], labelIds[box], func_020280e4(GetDogObject(dog)));
                     }
                     break;
                 case 0x13:
@@ -159,7 +159,7 @@ void InitOwnerInfoScene(struct OwnerInfoScene *scene) {
                          scene->mIconImage.mPalette, 0, 0);
     markIndex = 0;
     for (dogIndex = 0; dogIndex < 3; dogIndex++) {
-        record = func_01ffdb08((s16) dogIndex);
+        record = GetDogObject((s16) dogIndex);
         if (record != NULL) {
             icon = GetDogLoader(func_020276f8(record));
             cellId = gOwnerInfoDogCellIds[markIndex];

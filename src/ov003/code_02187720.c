@@ -186,7 +186,7 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
             IsTouchHeldNear(gDogFieldControl, &a0->mUnk_2e8,
                             MulFixedRoundedWide_inline(MulFixedRoundedWide_inline(func_02028120(a0), func_02028120(a0)),
                                                        0x19a)) != 0) {
-            v7 = func_02021fd0(a0->mDogIndex);
+            v7 = GetDogEffectSlot(a0->mDogIndex);
             if (v7 == 0x14) {
                 func_0202801c(a0, v2, -0x19);
                 func_0202801c(a0, 1, -0x19);
@@ -194,18 +194,18 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
                 func_0202801c(a0, 3, 0x19);
                 func_0202801c(a0, 4, 0x19);
             } else if (v7 == 0) {
-                v9 = func_02024104(a0, v7);
+                v9 = GetDogTrickRecord(a0, v7);
                 if (v9) {
                     func_02028174(a0);
                     v9->mCount += 0x32;
                 }
                 func_0202801c(a0, 1, -0xa);
                 func_0202801c(a0, 2, 0xa);
-            } else if (v7 != -1 && (v8 = func_02024104(a0, v7))) {
+            } else if (v7 != -1 && (v8 = GetDogTrickRecord(a0, v7))) {
                 func_02028174(a0);
                 v8->mCount += 0x32;
             }
-            func_02022a38();
+            StopDogPetOrTouchEffect();
             func_020093f8(a0, 0x77, 3, 0, 1);
             func_0203e5ac(a0, 2, 0xd);
             a0->mStateValue = 0x5a;
@@ -217,7 +217,7 @@ void func_ov003_021877e0(struct DogObject *a0, s32 a1) {
     if (v2 == 0) {
         return;
     }
-    func_02022a38();
+    StopDogPetOrTouchEffect();
     func_0200925c(a0, 0x77, 3);
     func_0203e5e8(a0, (s16) (a1 + 0xec));
 }

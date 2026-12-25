@@ -249,7 +249,7 @@ s32 func_020bc9d4(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     Vec3 v3;
 
     v1 = 0;
-    v2 = func_01ffdb08(a1);
+    v2 = GetDogObject(a1);
     if (v2 == 0) {
         return 0;
     }
@@ -276,7 +276,7 @@ s32 func_020bc938(struct Unk020bcfb0 *a0, s32 a1, s32 a2) {
     Vec3 v3;
 
     v1 = 0;
-    v2 = func_01ffdb08(a1);
+    v2 = GetDogObject(a1);
     if (v2 == 0) {
         return v1;
     }

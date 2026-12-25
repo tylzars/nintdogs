@@ -44,7 +44,7 @@ void func_020bd278(struct Unk020bd200 *a0, struct Unk020b8774B *a1) {
     struct Unk020b8774B b60;
 
     a0->mUnk_5c = func_020b29bc(-1);
-    v1 = func_01ffdb08(a0->mUnk_5c);
+    v1 = GetDogObject(a0->mUnk_5c);
     func_020b34c8(&b8, a0->mUnk_5c);
     GetDogVelocity(v1, &b48);
     v2 = VEC_Mag(&b48);

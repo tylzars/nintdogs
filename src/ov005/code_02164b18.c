@@ -61,7 +61,7 @@ void UpdateBrushEmitter111(struct Unk02081174 *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = func_01ffdb08(GetBrushItemWork_inline(brush)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         cleanliness = func_02027f68(dog, 7);
         GetBrushTipPos(brush, &tipPos);
@@ -98,7 +98,7 @@ void UpdateBrushEmitter112(struct Unk02081174 *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = func_01ffdb08(GetBrushItemWork_inline(brush)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         cleanliness = func_02027f68(dog, 7);
         GetBrushTipPos(brush, &tipPos);
@@ -181,7 +181,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
     s32 length;
     Vec3 axis;
 
-    dog = func_01ffdb08(GetBrushItemWork_inline(item)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(item)->mUnk_00);
     if (dog == NULL) {
         return FALSE;
     }
@@ -211,7 +211,7 @@ BOOL GetBrushTipPos(struct ItemObject *item, Vec3 *outPos) {
 }
 
 BOOL IsBrushedDogClean(struct ItemObject *item) {
-    return func_02027f68(func_01ffdb08(GetBrushItemWork_inline(item)->mUnk_00), 7) >= DOG_CLEAN_MAX;
+    return func_02027f68(GetDogObject(GetBrushItemWork_inline(item)->mUnk_00), 7) >= DOG_CLEAN_MAX;
 }
 
 void SetupBrushItemForDog(struct ItemObject *item) {
@@ -246,7 +246,7 @@ void SetupBrushItemForDog(struct ItemObject *item) {
     zeroRef->z = 0;
     func_020a7470(item);
     work->mUnk_00 = func_020c2b8c(-1);
-    dog = func_01ffdb08(work->mUnk_00);
+    dog = GetDogObject(work->mUnk_00);
     work->mUnk_04 = func_020c2b08(dog);
     dogSize = func_02028120(dog);
     scale = gBrushScale;
@@ -380,14 +380,14 @@ void UpdateBrushItemState3(struct ItemObject *item) {
 
     work = item->mWork;
     GetFieldControl(item->mStatus.mUnk_10);
-    dog = func_01ffdb08(work->mUnk_00);
+    dog = GetDogObject(work->mUnk_00);
     planeNormal.z = 0x1000;
     planeNormal.x = 0;
     planeNormal.y = 0;
     func_02027658(dog, &dogPos);
     AddScaledVec3(MUL_FIXED12_ROUNDED(gBrushPlaneOffset, func_02028120(dog)), &planeNormal, &dogPos, &planePos);
     GetTouchPointOnPlane(GetFieldControl(0), &item->mMotion.mPos, &planePos, &planeNormal);
-    sizedDog = func_01ffdb08(GetGroomItemWork_inline(item)->mUnk_00);
+    sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
     kind = item->mStatus.mKind;
     if (kind == 0x3f) {
         minHeight = gBrushAMinHeight;
@@ -396,7 +396,7 @@ void UpdateBrushItemState3(struct ItemObject *item) {
     }
     dogSize = func_02028120(sizedDog);
     if (item->mMotion.mPos.y < MUL_FIXED12_ROUNDED(minHeight, dogSize)) {
-        clampDog = func_01ffdb08(GetGroomItemWork_inline(item)->mUnk_00);
+        clampDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
         clampKind = item->mStatus.mKind;
         if (clampKind == 0x3f) {
             clampHeight = gBrushAMinHeight;
@@ -443,8 +443,8 @@ void UpdateBrushItemState(struct ItemObject *item) {
         case 2:
             work = item->mWork;
             GetFieldControl(item->mStatus.mUnk_10);
-            dog = func_01ffdb08(work->mUnk_00);
-            sizedDog = func_01ffdb08(GetGroomItemWork_inline(item)->mUnk_00);
+            dog = GetDogObject(work->mUnk_00);
+            sizedDog = GetDogObject(GetGroomItemWork_inline(item)->mUnk_00);
             kind = item->mStatus.mKind;
             if (kind == 0x3f) {
                 minHeight = gBrushAMinHeight;
@@ -472,7 +472,7 @@ void UpdateBrushItemModel(struct ItemObject *item) {
     Vec3 *shadowScale;
     Vec3 viewDir;
 
-    dog = func_01ffdb08(GetBrushItemWork_inline(item)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(item)->mUnk_00);
     item->mModelObject.mPos = item->mMotion.mPos;
     item->mModelObject.mModelMtx = item->mMotion.mRotation;
     if (item->mShadow == NULL) {

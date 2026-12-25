@@ -171,7 +171,7 @@ void func_02091e0c(s32 a0) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0) {
             if (a0 == 2) {
                 func_02027ed0(v2, a0, 0x12c);
@@ -191,7 +191,7 @@ void func_02091d1c(s32 a0, s32 a1, s32 a2) {
         return;
     }
     for (v5 = 0; v5 < 3; v5++) {
-        v7 = func_01ffdb08(v5);
+        v7 = GetDogObject(v5);
         if (v7 != 0 && GetDogSoundEmitter(v7)->mUnk_26 < 5) {
             v6 = a0 + 0xcu;
             if (a2 != 0) {
@@ -208,7 +208,7 @@ void func_02091ce4(void) {
     void *v2;
 
     for (v1 = 0; v1 < 3; v1++) {
-        v2 = func_01ffdb08(v1);
+        v2 = GetDogObject(v1);
         if (v2 != 0) {
             func_02027694(v2);
         }

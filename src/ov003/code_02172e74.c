@@ -41,7 +41,7 @@ void UpdateDogState15(struct DogObject *dog) {
                 break;
         }
     }
-    if (func_02022e04(dog, 0x4b) != 0) {
+    if (IsDogDoingTrick(dog, 0x4b) != 0) {
         return;
     }
     if (func_0202c9f0(dog, 0) == 0) {

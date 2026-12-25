@@ -242,10 +242,10 @@ u16 *GetTrickMessageInsert(s32 tag, s32 variant) {
     text = gEmptyTrickText;
     switch (tag) {
         case 0x30002:
-            text = func_0202816c(func_01ffdb08(data_02159e94->mUnk_112))->mName;
+            text = func_0202816c(GetDogObject(data_02159e94->mUnk_112))->mName;
             break;
         case 0x30005:
-            dog = func_01ffdb08(data_02159e94->mUnk_112);
+            dog = GetDogObject(data_02159e94->mUnk_112);
             if (dog != NULL) {
                 text = func_020cabcc(func_020280f0(dog), variant);
             }
@@ -414,7 +414,7 @@ void UpdateTrickNameConfirmStep(struct Unk0203b934_108 *control) {
                         RequestFieldState(control, 0x19);
                         StartFieldLeave(control, 0);
                     }
-                    dog = func_01ffdb08(control->mUnk_112);
+                    dog = GetDogObject(control->mUnk_112);
                     dogData = func_0202816c(dog);
                     trick = &dogData->mTricks[*&control->mUnk_114];
                     SetTrickName(trick, GetKeyboardText());
@@ -499,9 +499,9 @@ void UpdateTrickNamedFieldState(struct Unk0203b934_108 *control) {
             } else {
                 RequestFieldState(control, 0x12);
                 StartFieldLeave(control, 2);
-                func_02021fb4();
+                DisableTrickVoice();
             }
-            dog = func_01ffdb08(control->mUnk_112);
+            dog = GetDogObject(control->mUnk_112);
             if (dog != NULL) {
                 func_0202911c(dog, 0x58, 1);
             }

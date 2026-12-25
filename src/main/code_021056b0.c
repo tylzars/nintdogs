@@ -180,7 +180,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 break;
             case 4:
                 firstCanPress = 0;
-                firstDog = func_01ffdb08(firstCanPress);
+                firstDog = GetDogObject(firstCanPress);
                 if (firstDog != 0) {
                     firstData = func_0202816c(firstDog);
                     if (firstData->mName[0] != 0) {
@@ -199,7 +199,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 break;
             case 5:
                 secondCanPress = 0;
-                secondDog = func_01ffdb08(1);
+                secondDog = GetDogObject(1);
                 if (secondDog != 0) {
                     secondData = func_0202816c(secondDog);
                     if (secondData->mName[0] != 0) {
@@ -218,7 +218,7 @@ void UpdateHomeSceneMain(struct HomeScene *home) {
                 break;
             case 6:
                 thirdCanPress = 0;
-                thirdDog = func_01ffdb08(2);
+                thirdDog = GetDogObject(2);
                 if (thirdDog != 0) {
                     thirdData = func_0202816c(thirdDog);
                     if (thirdData->mName[0] != 0) {
@@ -366,7 +366,7 @@ void SetupHomeSceneEnter(struct HomeScene *home) {
         func_020f98f8(0);
     }
     for (slot = 0; slot < 3; slot++) {
-        dog = func_01ffdb08((s16) slot);
+        dog = GetDogObject((s16) slot);
         if (dog != 0) {
             cell = slot + 6;
             image = GetDogLoader(func_020276f8(dog));

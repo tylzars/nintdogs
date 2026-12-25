@@ -136,8 +136,8 @@ void CollideAgilityHurdleA(struct AgilityObstacle *obstacle) {
     dog = NULL;
     hurdle = obstacle->mWork;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        if (func_01ffdb08(dogSlot) != NULL) {
-            dog = func_01ffdb08(dogSlot);
+        if (GetDogObject(dogSlot) != NULL) {
+            dog = GetDogObject(dogSlot);
         }
     }
     if (dog == NULL) {
@@ -305,7 +305,7 @@ s32 GetAgilityTimeLimit(void) {
     s32 dogClass;
 
     limits = func_0200c488(0x11, 0);
-    dog = func_01ffdb08(gDogManager->mOwnDogIndex);
+    dog = GetDogObject(gDogManager->mOwnDogIndex);
     if (limits && dog != NULL) {
         dogClass = func_02038060(dog);
         switch (dogClass) {

@@ -34,7 +34,7 @@ void UpdateDogState550(struct DogObject *dog) {
 }
 
 void UpdateDogSideMoveState(struct DogObject *dog, s32 faceKind, s32 nextState, s32 sideSpeed) {
-    func_02024fe0(dog, sideSpeed);
+    AddDogSideVelocity(dog, sideSpeed);
     UpdateSideMoveDogTouch(dog);
     TurnDogCameraRelative_inline(dog, faceKind);
     if (func_0203535c(dog) == 0) {

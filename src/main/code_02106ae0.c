@@ -57,7 +57,7 @@ void QueueHomeClockImages(void) {
     s32 v14;
 
     for (slot = 0; slot < 3; slot++) {
-        dog = func_01ffdb08((s16) slot);
+        dog = GetDogObject((s16) slot);
         if (dog != 0) {
             cell = slot + 7;
             image = GetDogLoader(func_020276f8(dog));
@@ -191,7 +191,7 @@ static inline s32 IsNotOwnDog(s32 dogIndex) {
     struct DogSaveData *dogData;
 
     isNotOwn = 0;
-    dog = func_01ffdb08((s16) dogIndex);
+    dog = GetDogObject((s16) dogIndex);
     if (dog != 0) {
         dogData = func_0202816c(dog);
         if ((dogData->mUnk_640.mUnk_00 == 0xffff && dogData->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(dogData) == 0) {
@@ -207,7 +207,7 @@ BOOL func_02106e6c(s32 slot) {
     struct DogSaveData *data;
 
     unmatched = 0;
-    dog = func_01ffdb08((s16) slot);
+    dog = GetDogObject((s16) slot);
     if (dog != 0) {
         data = func_0202816c(dog);
         if ((data->mUnk_640.mUnk_00 == 0xffff && data->mUnk_640.mUnk_04 == 0xffff) || IsOwnDog(data) == 0) {

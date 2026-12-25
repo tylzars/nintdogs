@@ -153,7 +153,7 @@ void ApplyCompeResult(void *task, struct Unk020d9b88 *compe) {
     s32 compeKind;
     struct Unk0214d750B *clock;
 
-    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mUnk_0e);
     save = func_0202816c(dog);
     place = compe->mUnk_04;
     compeClass = data_02159e74->mUnk_00;

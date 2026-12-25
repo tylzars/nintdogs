@@ -125,7 +125,7 @@ void func_0204ab90(struct DogObject *a0) {
 
     v1 = func_02036258(a0);
     v2 = func_02028114(a0);
-    func_0202507c(a0, 0x10, 0x26, MUL_FIXED12_ROUNDED(v2, 0x117));
+    AddDogFrontVelocityBetweenFrames(a0, 0x10, 0x26, MUL_FIXED12_ROUNDED(v2, 0x117));
     if (v1) {
         func_02039128(a0);
         func_02027644(v1, &a0->mFaceTargetPos);

@@ -17,7 +17,7 @@ struct Unk020208f4M {
     /* 0 */ u8 mUnk_00[3];
 };
 
-void func_020208f4(void);
+void UpdateDogVoiceAndEffects(void);
 
 struct DogObject;
 struct Motion;
@@ -30,13 +30,13 @@ extern char data_02139c9c[];
 extern char data_02139c5c[];
 extern char data_02139c84[];
 
-s32 func_020219c8(struct DogObject *a0);
-void func_02021f98(void);
-void func_02021fb4(void);
-s32 func_02021fd0(s32 a0);
-s32 func_02021ff0(s32 a0);
-void func_02022020(s32 a0, s32 a1);
-void func_02022124(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
+BOOL StartDogTrickLesson(struct DogObject *dog);
+void EnableTrickVoice(void);
+void DisableTrickVoice(void);
+s32 GetDogEffectSlot(s32 dogIndex);
+BOOL IsDogTouchEffectActive(s32 dogIndex);
+void StartDogTouchEffect(s32 dogIndex, s32 slot);
+void StartDogPetEffect(void *object, s32 dogIndex, s32 kind, s32 slot, s32 withEmitters);
 
 struct Unk02139c20 {
     /* 00 */ s16 mUnk_00[9];
@@ -46,49 +46,49 @@ extern Vec3 data_02139ae4;
 extern Vec3 data_02139af0;
 extern struct Unk02139c20 gDogEmitterResIds;
 
-void func_02022438(struct DogObject *a0);
-void func_02022810(Vec3 *a0);
-void func_0202285c(struct DogObject *a0, Vec3 *a1, Vec3 *a2);
-void func_02022900(Vec3 *a0, Vec3 *a1);
-void func_02022a38(void);
-void func_02022a80(void);
-void func_02022b6c(struct DogObject *a0);
-s32 func_02022bac(void *a0);
-s32 func_02022cc8(struct DogObject *a0);
-s32 func_02022d18(struct DogObject *a0);
-s32 func_02022d68(struct DogObject *a0);
-s32 func_02022dc0(struct DogObject *a0);
-s32 func_02022ddc(struct DogObject *a0, s32 a1, s32 a2);
-s32 func_02022e04(struct DogObject *a0, s32 a1);
-s32 func_02022e1c(struct DogObject *a0, s32 a1);
-s32 func_02022fdc(struct DogObject *a0);
+void StartDogLessonEffect(struct DogObject *dog);
+void ComputeTouchPointPos(Vec3 *out);
+void ComputeDogPetEmitterPoints(struct DogObject *dog, Vec3 *upperPos, Vec3 *lowerPos);
+void ComputeScreenPointPos(Vec3 *out, Vec3 *screenPos);
+void StopDogPetOrTouchEffect(void);
+void StopDogEffects(void);
+void IncrementDogTrickHeldFrames(struct DogObject *dog);
+s32 GetDogTrickHoldFrames(void *object);
+s32 GetDogCommandedSlot(struct DogObject *dog);
+s32 GetDogTrickVariant(struct DogObject *dog);
+s32 GetDogTrickId(struct DogObject *dog);
+BOOL IsDogDoingAnyTrick(struct DogObject *dog);
+BOOL IsDogDoingTrickVariant(struct DogObject *dog, s32 trickId, s32 variant);
+BOOL IsDogDoingTrick(struct DogObject *dog, s32 trickId);
+s32 GetDogLessonTrickId(struct DogObject *dog, s32 matchPattern);
+s32 GetLearnedPatternTrickMask(struct DogObject *dog);
 
 struct Unk020d0668;
 
-void func_020230ec(struct DogObject *a0);
-void func_0202321c(struct DogObject *a0);
-s32 func_0202333c(struct DogObject *a0);
-s32 func_020234f8(struct DogObject *a0, s32 a1, s32 a2);
-void func_02023580(struct DogObject *a0);
-void func_020235a4(struct DogObject *a0, s32 a1, s32 a2);
-void func_020235f4(struct DogObject *a0, s32 a1, s32 a2);
-void func_02023644(struct DogObject *a0, s32 a1, s32 a2);
-void func_02023674(struct DogObject *a0, u32 a1, s32 a2, s32 a3);
-s32 func_02023770(struct DogObject *a0);
-s32 func_02023778(struct DogObject *a0, s32 a1);
-void func_02023828(struct DogObject *a0);
+void AddDogTrickRecord(struct DogObject *dog);
+void RefreshTrickVoiceMasks(struct DogObject *dog);
+s32 FindNewTrickSlot(struct DogObject *dog);
+s32 FindDogTrickSlot(struct DogObject *dog, s32 trickId, s32 variant);
+void ClearDogTrickCandidate(struct DogObject *dog);
+void func_020235a4(struct DogObject *dog, s32 trickId, s32 variant);
+void func_020235f4(struct DogObject *dog, s32 trickId, s32 variant);
+void func_02023644(struct DogObject *dog, s32 trickId, s32 variant);
+void SetDogTrickCandidate(struct DogObject *dog, u32 trickId, s32 variant, s32 unusedArg);
+s32 GetDogLessonSlot(struct DogObject *dog);
+s32 GetDogTrickState(struct DogObject *dog, s32 slot);
+void FailTrickLesson(struct DogObject *dog);
 
 struct Unk0204474c;
 
 s32 MIi_CpuCopyFast(void *a0, void *a1, s32 a2);
 
-void func_020239a4(struct DogObject *a0, s32 a1);
-void func_02023e90(struct DogObject *a0);
-void func_0202405c(struct DogObject *a0, struct Trick *a1);
-void func_020240d0(struct DogObject *a0, s32 a1);
-struct Trick *func_02024104(struct DogObject *a0, s32 a1);
-s32 func_02024130(void);
-void func_02024144(void);
+void PassTrickLesson(struct DogObject *dog, s32 fromVoice);
+void WriteNewTrickRecord(struct DogObject *dog);
+void ClearDogTrickRecord(struct DogObject *dog, struct Trick *record);
+void ClearDogTrickSlot(struct DogObject *dog, s32 slot);
+struct Trick *GetDogTrickRecord(struct DogObject *dog, s32 slot);
+s32 GetTrickLessonResult(void);
+void NopDogManagerCallback(void);
 
 struct Unk02024148B {
     /* 00 */ u8 pad_00[0x4];
@@ -101,14 +101,14 @@ struct Unk02024148B {
     /* 20 */ s32 mUnk_20;
 };
 
-void func_02024148(void);
+void UpdateDogCollisions(void);
 
-s32 func_02024d30(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
-s32 func_02024e30(struct DogObject *a0, s32 a1, s32 a2);
-s32 func_02024f08(struct DogObject *a0, s32 a1, s32 a2);
-void func_02024fe0(struct DogObject *a0, s32 a1);
-s32 func_0202507c(struct DogObject *a0, s32 a1, s32 a2, s32 a3);
-s32 func_0202517c(struct DogObject *a0, s32 a1, s32 a2);
+BOOL AddDogSideVelocityBetweenFrames(struct DogObject *dog, s32 firstFrame, s32 lastFrame, s32 speed);
+BOOL AddDogSideVelocityUpToFrame(struct DogObject *dog, s32 lastFrame, s32 speed);
+BOOL AddDogSideVelocityFromFrame(struct DogObject *dog, s32 firstFrame, s32 speed);
+void AddDogSideVelocity(struct DogObject *dog, s32 speed);
+BOOL AddDogFrontVelocityBetweenFrames(struct DogObject *dog, s32 firstFrame, s32 lastFrame, s32 speed);
+BOOL AddDogFrontVelocityUpToFrame(struct DogObject *dog, s32 lastFrame, s32 speed);
 
 struct DogSaveData;
 

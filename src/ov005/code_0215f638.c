@@ -26,7 +26,7 @@ void UpdateBathEmitter39(struct Unk02081174 *emitter) {
     s32 extent;
     Vec3 pos;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     GetBathPartSphere(dog, 7, &pos, &extent);
     emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
@@ -57,7 +57,7 @@ void UpdateBathEmitter55(struct Unk02081174 *emitter) {
     MtxFx43 dogMtx;
     Vec3 axis;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     func_020275e0(dog, &center);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
@@ -87,7 +87,7 @@ void UpdateBathEmitter56And57(struct Unk02081174 *emitter) {
     MtxFx43 dogMtx;
     Vec3 axis;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 6, &center);
     GetDogModelMtx(dog, &dogMtx);
     axisY = dogMtx.mRows[2].y;
@@ -122,7 +122,7 @@ void CreateBathEmitters(s32 dogIndex) {
     posPtr->x = 0;
     posPtr->y = 0;
     posPtr->z = 0;
-    dog = func_01ffdb08(dogIndex);
+    dog = GetDogObject(dogIndex);
     gBathEmitters->mDogIndex = dogIndex;
     gBathEmitters->mFacesLeft = func_020c2b08(dog);
     scale = gBathParticleScale;

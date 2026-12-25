@@ -298,7 +298,7 @@ static inline void ResetFieldDogReactions(void) {
     void *dog;
 
     for (slot = 0; slot < 3; slot++) {
-        dog = func_01ffdb08(slot);
+        dog = GetDogObject(slot);
         if (dog != NULL) {
             func_02026fb8(dog);
         }
@@ -447,7 +447,7 @@ void UpdateItemUseButtons(struct Unk0203b934_108 *field) {
             RequestFieldItemLoad(field);
             field->mUnk_70 = 0;
             for (slot = 0; slot < 3; slot++) {
-                dog = func_01ffdb08(slot);
+                dog = GetDogObject(slot);
                 if (dog != NULL) {
                     func_02026fb8(dog);
                 }

@@ -102,7 +102,7 @@ void InitDogReportScene(struct DogReportScene *scene) {
     u16 digits[8];
 
     request = (s32) &scene->mSavedChoice;
-    record = func_0202816c(func_01ffdb08((s16) ((s32 *) request)[1]));
+    record = func_0202816c(GetDogObject((s16) ((s32 *) request)[1]));
     entries[0] = &record->mDiscDogRecord;
     entries[1] = &record->mAgilityRecord;
     entries[2] = &record->mDogShowRecord;

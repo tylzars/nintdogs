@@ -128,7 +128,7 @@ u16 *GetPickedDogNameInsert(s32 tag, s32 a1) {
 
     name = NULL;
     if (tag == 0x30002) {
-        name = func_0202816c(func_01ffdb08(GetPickedDogIndex()))->mName;
+        name = func_0202816c(GetDogObject(GetPickedDogIndex()))->mName;
     }
     return name;
 }
@@ -144,7 +144,7 @@ s32 GetDogSelectRefusal(s32 dogSlot) {
     struct Unk0214d750B *showClock;
     struct Unk0214d750B *agilityClock;
 
-    dog = func_01ffdb08(dogSlot);
+    dog = GetDogObject(dogSlot);
     save = func_0202816c(dog);
     refusal = -1;
     task = data_02159e74->mUnk_04;
@@ -268,7 +268,7 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
             }
             dogCount = 0;
             for (slot = 0; slot < 3; slot++) {
-                if (func_01ffdb08(slot) != NULL) {
+                if (GetDogObject(slot) != NULL) {
                     dogCount++;
                 }
             }
@@ -299,7 +299,7 @@ void UpdateDogSelectPrompt(struct Unk0203b934_108 *field) {
                 case 1:
                     otherCount = 0;
                     for (otherSlot = 0; otherSlot < 3; otherSlot++) {
-                        if (func_01ffdb08(otherSlot) != NULL) {
+                        if (GetDogObject(otherSlot) != NULL) {
                             otherCount++;
                         }
                     }
@@ -362,7 +362,7 @@ void SetDogSelectTaskResult(struct Unk020e20ec *task) {
     args->mUnk_06 = data_02159e94->mUnk_6c;
     dogSlot = data_02159e94->mUnk_6c;
     if (dogSlot >= 0) {
-        save = func_0202816c(func_01ffdb08(dogSlot));
+        save = func_0202816c(GetDogObject(dogSlot));
         purpose = args->mUnk_04;
         switch (purpose) {
             case 1:

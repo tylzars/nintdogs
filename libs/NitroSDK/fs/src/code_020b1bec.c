@@ -60,7 +60,7 @@ void func_020b2360(struct ItemObject *a0, s32 a1) {
     void *v2;
     s32 v3;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     v2 = GetFieldControl(0);
     func_020a83c0(a0);
     v3 = a0->mHitRadius;
@@ -79,7 +79,7 @@ void func_020b2274(struct ItemObject *a0) {
     struct Unk0203b934_108 *v2;
     Vec3 b0;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     GetFieldControl(0);
     func_020a83c0(a0);
     v2 = data_02159e94;

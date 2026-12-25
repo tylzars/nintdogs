@@ -204,7 +204,7 @@ void func_020911e8(struct DogSoundEmitter *a0) {
         if (v3[v2].mUnk_02 == -1) {
             func_020911e8_inline(a0);
         } else {
-            v6 = func_01ffdb08(a0->mUnk_24);
+            v6 = GetDogObject(a0->mUnk_24);
             func_020911e8_inline2(v6, v3[a0->mUnk_88].mUnk_02);
             a0->mUnk_88++;
             a0->mUnk_84 = 0;
@@ -338,7 +338,7 @@ void func_02090e7c(void) {
         if (v1->mUnk_84 > 0x78) {
             MIi_CpuCopyFast(v1->mUnk_04, v1->mUnk_44, 0x40);
             v2 = v1->mUnk_00;
-            v3 = func_02022fdc(func_01ffdb08(v2));
+            v3 = GetLearnedPatternTrickMask(GetDogObject(v2));
             v4 = func_02090da0_inline(v3, v2);
             v1->mUnk_84 = 0xffff;
             func_02090da0_inline2();

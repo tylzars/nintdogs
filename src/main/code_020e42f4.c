@@ -89,12 +89,12 @@ void UpdateBathOrBrushingWorkRunning(struct BathOrBrushingModeWork *work) {
     s32 stat7;
 
     if (work->mStartStat7 < 0) {
-        work->mStartStat7 = func_02027f68(func_01ffdb08(gFieldSetup->mUnk_0e), 7);
+        work->mStartStat7 = func_02027f68(GetDogObject(gFieldSetup->mUnk_0e), 7);
     }
     if (data_02159e94->mUnk_100 != 7) {
         return;
     }
-    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mUnk_0e);
     if (work->mArgs) {
         stat7 = func_02027f68(dog, 7);
         if ((s16) (stat7 - work->mStartStat7) > 0) {
@@ -167,7 +167,7 @@ u16 *GetNetConnectMessageInsert(s32 tag, s32 variant) {
     void *dog;
 
     text = gEmptyNetConnectText;
-    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mUnk_0e);
     switch (tag) {
         case 0x30002:
             text = func_0202816c(dog)->mName;
@@ -197,7 +197,7 @@ void ApplyNetPartnerData(struct Unk020e4538 *work) {
 
     dogData = GetNetDataDog(data_02159e74->mUnk_1c);
     item = GetNetDataItem(data_02159e74->mUnk_1c);
-    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+    dog = GetDogObject(gFieldSetup->mUnk_0e);
     trickIndex = LearnTrickFromDog(func_0202816c(dog), dogData);
     if (trickIndex >= 0) {
         func_02028174(dog);

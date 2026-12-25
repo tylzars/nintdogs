@@ -195,7 +195,7 @@ s32 func_0209a094(s32 a0) {
     v1 = 0;
     v2 = -1;
     do {
-        for (v2++; v2 < 3 && ((v3 = func_01ffdb08(v2)) == 0 || IsGuestDog(v2) != 0 || func_02033ed0(v3) != 0); v2++) {
+        for (v2++; v2 < 3 && ((v3 = GetDogObject(v2)) == 0 || IsGuestDog(v2) != 0 || func_02033ed0(v3) != 0); v2++) {
         }
     } while (v1++ < a0);
     if (v2 >= 3) {
@@ -214,14 +214,14 @@ void *func_02099ff0(s32 a0) {
     v2 = 0;
     v3 = -1;
     do {
-        for (v3++; v3 < 3 && ((v4 = func_01ffdb08(v3)) == 0 || IsGuestDog(v3) != 0 || func_02033ed0(v4) != 0); v3++) {
+        for (v3++; v3 < 3 && ((v4 = GetDogObject(v3)) == 0 || IsGuestDog(v3) != 0 || func_02033ed0(v4) != 0); v3++) {
         }
     } while (v2++ < a0);
     if (v3 >= 3) {
         v3 = -1;
     }
     if (v3 >= 0) {
-        v1 = func_01ffdb08(v3);
+        v1 = GetDogObject(v3);
     }
     return v1;
 }

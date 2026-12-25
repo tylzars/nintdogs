@@ -24,9 +24,9 @@ void UpdateDogState563(struct DogObject *dog) {
     s32 moveScale;
 
     moveScale = func_02028114(dog);
-    if (func_0202517c(dog, 0x17, -MUL_FIXED12_ROUNDED(moveScale, -0xf9)) == 0) {
+    if (AddDogFrontVelocityUpToFrame(dog, 0x17, -MUL_FIXED12_ROUNDED(moveScale, -0xf9)) == 0) {
         moveScale = func_02028114(dog);
-        func_0202507c(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(moveScale, 0x4a));
+        AddDogFrontVelocityBetweenFrames(dog, 0x18, 0x2d, -MUL_FIXED12_ROUNDED(moveScale, 0x4a));
     }
     UpdateSlowSideMoveDogUntilAnimEnd(dog, 0xec);
 }

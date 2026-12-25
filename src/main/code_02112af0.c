@@ -328,7 +328,7 @@ void func_02113030(struct ItemObject *a0, Vec3 *a1) {
 void func_02112fb8(struct ItemObject *a0, s32 a1) {
     s32 v1;
 
-    func_01ffdb08(a1);
+    GetDogObject(a1);
     if (func_020b0f74(a0, a1) == 0) {
         return;
     }

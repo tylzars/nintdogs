@@ -132,7 +132,7 @@ void func_ov003_02187418(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02035264(a0, 1);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
@@ -148,7 +148,7 @@ void func_ov003_021873a0(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02035264(a0, 1);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 3, 0x1f, v1);
 }
 
@@ -156,6 +156,6 @@ void func_ov003_02187360(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02035264(a0, 1);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 4, 0x1f, v1);
 }

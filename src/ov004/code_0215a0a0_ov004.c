@@ -109,7 +109,7 @@ void InitWalkMap(void *heap) {
     s16 pick;
     long entry;
 
-    dog = func_01ffdb08(gWalkRun->mUnk_02);
+    dog = GetDogObject(gWalkRun->mUnk_02);
     gWalkMap = func_020038a8(heap, 0x36d0);
     gWalkMap->mUnk_36bc = heap;
     GXS_SetGraphicsMode(0);
@@ -436,7 +436,7 @@ void InitWalkMarkLayer(void) {
     for (i = 0; i < 0x1000; i++) {
         gWalkMap->mUnk_1394[i] = gWalkMap->mUnk_1384[0];
     }
-    dog = func_01ffdb08(gWalkRun->mUnk_02);
+    dog = GetDogObject(gWalkRun->mUnk_02);
     for (i = 0; i < 0x40; i++) {
         mark = func_020280d4(dog, (s16) i);
         markX = mark->mX;
@@ -1383,7 +1383,7 @@ void PickWalkRandomStops(void) {
     s32 j;
     s32 pointY;
 
-    dog = func_01ffdb08(gWalkRun->mUnk_02);
+    dog = GetDogObject(gWalkRun->mUnk_02);
     roll = PickWalkRandomStops_inline(0x64);
     stops = 0;
     chosen = 0;
@@ -1487,7 +1487,7 @@ s32 HighlightWalkMarksAt(s32 x, s32 y) {
     s32 half;
     s32 distY;
 
-    dog = func_01ffdb08(gWalkRun->mUnk_02);
+    dog = GetDogObject(gWalkRun->mUnk_02);
     hits = 0;
     for (i = 0; i < 0x40; i++) {
         gWalkMap->mUnk_36c4->mUnk_22c5[i] = 0;
@@ -2072,7 +2072,7 @@ void UpdateWalkRouteConfirm(void) {
             gWalkMap->mUnk_08 = 0;
             gWalkMap->mUnk_00 = WALK_MAP_STATE_START_SCROLL;
         }
-        dog = func_01ffdb08(gWalkRun->mUnk_02);
+        dog = GetDogObject(gWalkRun->mUnk_02);
         {
             struct WalkMarkRanges altRanges = gWalkMarkRangesAlt;
             struct WalkMarkRanges ranges = gWalkMarkRanges;
@@ -2180,7 +2180,7 @@ void UpdateWalkStartScroll(void) {
 }
 
 static inline void UpdateWalkAlongRoute_inline4(void) {
-    void *dog = func_01ffdb08(gWalkRun->mUnk_02);
+    void *dog = GetDogObject(gWalkRun->mUnk_02);
     struct DogMapMark *mark;
     s32 i;
 
@@ -2195,7 +2195,7 @@ static inline void UpdateWalkAlongRoute_inline4(void) {
 
 void UpdateWalkAlongRoute(void) {
     s32 handled = 0;
-    void *dog = func_01ffdb08(gWalkRun->mUnk_02);
+    void *dog = GetDogObject(gWalkRun->mUnk_02);
     s32 i;
     s32 j;
 
@@ -2870,7 +2870,7 @@ void ClearWalkMarkHighlights(void) {
     s32 entry;
     s32 tileIndex;
 
-    dog = func_01ffdb08(gWalkRun->mUnk_02);
+    dog = GetDogObject(gWalkRun->mUnk_02);
     for (i = 0; i < 0x40; i++) {
         gWalkMap->mUnk_36c4->mUnk_22c5[i] = 0;
         tileIndex = -1;
@@ -3048,7 +3048,7 @@ void EndWalkMarkStop(s32 leaveMark) {
         x = route->mUnk_0c[route->mUnk_22a8[route->mUnk_22c4]][0];
         y = route->mUnk_0c[route->mUnk_22a8[route->mUnk_22c4]][1];
         offset = EndWalkMarkStop_inline(x, y);
-        dog = func_01ffdb08(gWalkRun->mUnk_02);
+        dog = GetDogObject(gWalkRun->mUnk_02);
         slot = -1;
         for (i = 0; i < 0x40; i++) {
             other = func_020280d4(dog, (s16) i);
@@ -3147,15 +3147,15 @@ void SetWalkEventReady(void) {
 }
 
 void func_ov004_0215a174(void) {
-    func_02028fd4(func_01ffdb08(gWalkRun->mUnk_02), 0x51, 1);
+    func_02028fd4(GetDogObject(gWalkRun->mUnk_02), 0x51, 1);
 }
 
 void func_ov004_0215a140(void) {
-    func_02028fd4(func_01ffdb08(gWalkRun->mUnk_02), 0x52, 1);
+    func_02028fd4(GetDogObject(gWalkRun->mUnk_02), 0x52, 1);
 }
 
 void func_ov004_0215a10c(void) {
-    func_02028fd4(func_01ffdb08(gWalkRun->mUnk_02), 0x50, 1);
+    func_02028fd4(GetDogObject(gWalkRun->mUnk_02), 0x50, 1);
 }
 
 BOOL HasWalkedMinSteps(void) {

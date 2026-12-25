@@ -90,32 +90,32 @@ void func_ov003_0218927c(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4) {
         func_0203e5ac(a0, 2, 0);
     }
     (a0->mUnk_488)++;
-    if (func_02022e04(a0, 1) != 0) {
+    if (IsDogDoingTrick(a0, 1) != 0) {
         if (gFieldSetup->mUnk_00 != 0x11) {
-            func_0203df68(a0, func_020234f8(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
+            func_0203df68(a0, FindDogTrickSlot(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
             func_02028ec4(a0, 0xe, (a1 + 1) & 0xff);
         } else {
-            func_0203df68(a0, func_020234f8(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
+            func_0203df68(a0, FindDogTrickSlot(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
             func_02028ec4(a0, 0xe, 1);
         }
     }
-    if (func_02022ddc(a0, a2, a3) == 0 && func_0202c55c(a0, a1) != 0) {
+    if (IsDogDoingTrickVariant(a0, a2, a3) == 0 && func_0202c55c(a0, a1) != 0) {
         return;
     }
     if (func_0203614c(a0) == 0 || func_0202a520(a0) != 0) {
         SetDogPoseEndState(a0, a1);
         return;
     }
-    if (func_02021ff0(a0->mDogIndex) != 0) {
+    if (IsDogTouchEffectActive(a0->mDogIndex) != 0) {
         func_0202937c(a0, a1);
         return;
     }
     if (a0->mPos.y <= 0 && func_020298c0(a0, a1, a4, v1) != 0) {
         return;
     }
-    if (a0->mIsTrickCommanded != 0 && func_02022ddc(a0, a2, a3) != 0) {
+    if (a0->mIsTrickCommanded != 0 && IsDogDoingTrickVariant(a0, a2, a3) != 0) {
         (a0->mTrickHeldFrames)++;
-        v20 = func_02022bac(a0);
+        v20 = GetDogTrickHoldFrames(a0);
         v21 = a0->mStateFrames;
         if (v21 <= v20) {
             return;
@@ -255,9 +255,9 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
     if (v9 > 0x28) {
         RewardDogCommandedTrick(a0, *(s8 *) &a5);
     }
-    if (func_02022e04(a0, 1) != 0) {
+    if (IsDogDoingTrick(a0, 1) != 0) {
         if (gFieldSetup->mUnk_00 != 0x11) {
-            func_0203df68(a0, func_020234f8(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
+            func_0203df68(a0, FindDogTrickSlot(a0, (u16) (a0->mAction - 0xc), a0->mActionVariant));
             func_02028ec4(a0, 0xe, (a1 + 1) & 0xff);
         } else {
             func_02029248(a0);
@@ -270,7 +270,7 @@ void func_ov003_02188bb0(struct DogObject *a0, s32 a1, s32 a2, Vec3 *a3, s32 a4,
         SetDogPoseEndState(a0, a1);
         return;
     }
-    if (func_02021ff0(a0->mDogIndex) != 0) {
+    if (IsDogTouchEffectActive(a0->mDogIndex) != 0) {
         func_0202937c(a0, a1);
         return;
     }

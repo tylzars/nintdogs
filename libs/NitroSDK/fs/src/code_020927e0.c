@@ -26,7 +26,7 @@ void func_020928b4(void) {
     v4 = &v2->mUnk_2c;
     v5 = v4->mSecond + (v2->mUnk_2c.mHour + v4->mMinute);
     for (v3 = 0; v3 < 3; v3++) {
-        v6 = func_01ffdb08(v3);
+        v6 = GetDogObject(v3);
         if (v6 != 0 && GetDogSoundEmitter(v6)->mUnk_26 < 5) {
             v5 = v5 * 0x10dcd + 1;
             if ((u16) ((u32) (v5 << 0x10) >> 0x1f) != 0) {
@@ -55,7 +55,7 @@ void func_0209281c(void) {
     }
     v2 &= 0xff;
     for (v3 = 0; v3 < 3; v3++) {
-        v5 = func_01ffdb08(v3);
+        v5 = GetDogObject(v3);
         if (v5 != 0 && GetDogSoundEmitter(v5)->mUnk_26 < 5) {
             v4 = v2;
             func_02029008(v5, 0x5a, v4);

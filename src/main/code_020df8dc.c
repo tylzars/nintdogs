@@ -105,7 +105,7 @@ s32 SetItemServingCount(struct Unk0203b934_108 *field, s32 itemId) {
 
     dogCount = 0;
     for (slot = 0; slot < 3; slot++) {
-        if (func_01ffdb08(slot) != NULL) {
+        if (GetDogObject(slot) != NULL) {
             dogCount++;
         }
     }
@@ -466,13 +466,13 @@ u16 *GetSelectedDogMessageInsert(s32 tag, s32 index) {
     text = gEmptyDogMessageInsert;
     switch (tag) {
         case 0x30002:
-            nameDog = func_01ffdb08(func_020a5d54());
+            nameDog = GetDogObject(func_020a5d54());
             if (nameDog != NULL) {
                 text = func_0202816c(nameDog)->mName;
             }
             break;
         case 0x30005:
-            wordDog = func_01ffdb08(func_020a5d54());
+            wordDog = GetDogObject(func_020a5d54());
             if (wordDog != NULL) {
                 text = func_020cabcc(func_020280f0(wordDog), index);
             }
@@ -489,13 +489,13 @@ u16 *GetFirstDogMessageInsert(s32 tag, s32 index) {
     text = NULL;
     switch (tag) {
         case 0x30002:
-            nameDog = func_01ffdb08(0);
+            nameDog = GetDogObject(0);
             if (nameDog != NULL) {
                 text = func_0202816c(nameDog)->mName;
             }
             break;
         case 0x30005:
-            wordDog = func_01ffdb08(0);
+            wordDog = GetDogObject(0);
             if (wordDog != NULL) {
                 text = func_020cabcc(func_020280f0(wordDog), index);
             }
@@ -517,7 +517,7 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
     switch (tag) {
         case 0x30000:
             if (index == 1) {
-                text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+                text = FindFriendByDogOwner(func_0202816c(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
             }
             break;
         case 0x30002:
@@ -539,10 +539,10 @@ u16 *GetFieldMessageInsert(s32 tag, s32 index) {
                     }
                     break;
             }
-            text = func_0202816c(func_01ffdb08(dogSlot))->mName;
+            text = func_0202816c(GetDogObject(dogSlot))->mName;
             break;
         case 0x30005:
-            dog = func_01ffdb08(func_020a5d54());
+            dog = GetDogObject(func_020a5d54());
             if (dog != NULL) {
                 text = func_020cabcc(func_020280f0(dog), index);
             }

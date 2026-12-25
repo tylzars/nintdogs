@@ -57,7 +57,7 @@ u16 *GetTrickListTagText(s32 tag, s32 a1) {
 
     view = (struct TrickListConsoleView *) gConsole;
     scene = &view->mScene;
-    dog = func_01ffdb08((s16) view->mDogIndex);
+    dog = GetDogObject((s16) view->mDogIndex);
     text = NULL;
     switch (tag) {
         case 0x30002:
@@ -66,8 +66,8 @@ u16 *GetTrickListTagText(s32 tag, s32 a1) {
             }
             break;
         case 0x3000d:
-            text = func_02024104(dog,
-                                 scene->mTrickIndices[GetScrollListItemIndex(&scene->mScrollList, scene->mTouchedRow)])
+            text = GetDogTrickRecord(
+                       dog, scene->mTrickIndices[GetScrollListItemIndex(&scene->mScrollList, scene->mTouchedRow)])
                        ->mUnk_12;
             break;
     }
@@ -82,8 +82,8 @@ void PrintTrickListRow(s32 row, s32 entry) {
 
     view = (struct TrickListConsoleView *) gConsole;
     sceneAddress = (s32) &view->mScene;
-    dog = func_01ffdb08((s16) view->mDogIndex);
-    trick = func_02024104(dog, ((struct TrickListSceneView *) sceneAddress)->mTrickIndices[entry]);
+    dog = GetDogObject((s16) view->mDogIndex);
+    trick = GetDogTrickRecord(dog, ((struct TrickListSceneView *) sceneAddress)->mTrickIndices[entry]);
     ClearTextBoxByKey(0, row + 0x16);
     PrintTextBox(0, gConsole->mLayers[2].mLabelLayout, row + 0x16, row + 1, trick->mUnk_12);
 }
@@ -136,14 +136,14 @@ void InitTrickListScene(struct TrickListScene *scene) {
     for (row = 0; row < 6; row++) {
         FindOrCreateObjTextBox(0, nceData, cellLayout, row + 0x16, 0);
     }
-    dog = func_01ffdb08((s16) params[0]);
+    dog = GetDogObject((s16) params[0]);
     for (index = 0; index < 0xf; index++) {
         scene->mTrickIndices[index] = -1;
     }
     scene->mTrickCount = 0;
     count = &scene->mTrickCount;
     for (trick = 0; trick < 0x14; trick++) {
-        if (func_02023778(dog, (s16) trick) == 2 && func_02024104(dog, (s16) (s32) trick)->mId != 1) {
+        if (GetDogTrickState(dog, (s16) trick) == 2 && GetDogTrickRecord(dog, (s16) (s32) trick)->mId != 1) {
             scene->mTrickIndices[scene->mTrickCount] = trick;
             (*count)++;
         }
@@ -302,7 +302,7 @@ void UpdateTrickListSceneMain(struct TrickListScene *scene) {
             }
             SetKeepTouchEnabled(TRUE);
             entry = GetScrollListItemIndex(&scene->mScrollList, scene->mTouchedRow);
-            func_020240d0(func_01ffdb08((s16) scene->mParams[0]), scene->mTrickIndices[entry]);
+            ClearDogTrickSlot(GetDogObject((s16) scene->mParams[0]), scene->mTrickIndices[entry]);
             if (entry < scene->mTrickCount - 1) {
                 do {
                     next = entry + 1;

@@ -200,7 +200,7 @@ void func_ov003_02184940(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
@@ -237,7 +237,7 @@ void func_ov003_02184864(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 6, 0x2f, v1);
 }
 
@@ -245,7 +245,7 @@ void func_ov003_02184828(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 7, 0x7f, v1);
 }
 
@@ -253,7 +253,7 @@ void func_ov003_021847ec(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 8, 0x7f, v1);
 }
 
@@ -261,7 +261,7 @@ void func_ov003_021847ac(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
@@ -291,7 +291,7 @@ void func_ov003_021846f4(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 5, 0x57, v1);
 }
 
@@ -306,7 +306,7 @@ void func_ov003_02184694(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 7, 0x7f, v1);
 }
 
@@ -314,7 +314,7 @@ void func_ov003_02184658(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 8, 0x7f, v1);
 }
 

@@ -49,7 +49,7 @@ void func_020a83c0(struct ItemObject *a0) {
     Vec3 b0;
     MtxFx43 b12;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     if (v1 == 0) {
         return;
     }
@@ -69,7 +69,7 @@ void func_020a83c0(struct ItemObject *a0) {
         case 0:
         case 1:
         default:
-            func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), &b0);
+            func_020a8ac8(a0, GetDogObject(a0->mStatus.mHolderIndex), &b0);
             ConcatMtx43(&a0->mGripMtx, &b12, &a0->mMotion.mRotation);
             if (a0->mPrevUsedGrip == 0 && func_02033ec4(v1) != 0) {
                 a0->mHoldEaseTimer = 6;
@@ -112,7 +112,7 @@ void func_020a826c(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     MtxFx43 b0;
     Vec3 b48;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     if (v1 == 0) {
         return;
     }
@@ -163,7 +163,7 @@ void func_020a8190(struct ItemObject *a0, s32 a1, s32 a2, s32 a3) {
     MtxFx43 b12;
 
     v2 = func_020a8190_inline(a0->mContactFlags);
-    v3 = func_01ffdb08(v2);
+    v3 = GetDogObject(v2);
     if (v3 == 0) {
         return;
     }

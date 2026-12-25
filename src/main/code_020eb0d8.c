@@ -70,7 +70,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             if (GetTutorialStage() == 1) {
-                func_02027cbc(func_01ffdb08(control->mUnk_11c), 1);
+                func_02027cbc(GetDogObject(control->mUnk_11c), 1);
                 control->mUnk_118 = 0x1f;
                 control->mUnk_11c = -1;
                 RequestFieldState(control, 2);
@@ -102,7 +102,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             func_020ce674(1);
-            func_02027cbc(func_01ffdb08(control->mUnk_11c), 1);
+            func_02027cbc(GetDogObject(control->mUnk_11c), 1);
             control->mUnk_118 = 0x1f;
             control->mUnk_11c = -1;
             RequestFieldState(control, 2);
@@ -138,7 +138,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             control->mUnk_40 |= 1 << control->mUnk_11c;
             return;
         case 6:
-            trainResult = func_02024130();
+            trainResult = GetTrickLessonResult();
             if (trainResult == 0) {
                 return;
             }
@@ -158,11 +158,11 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            laterResult = func_02024130();
+            laterResult = GetTrickLessonResult();
             if (laterResult != 0 && laterResult != 5) {
                 return;
             }
-            dog = func_01ffdb08(control->mUnk_11c);
+            dog = GetDogObject(control->mUnk_11c);
             func_0202816c(dog);
             outcome = control->mUnk_116;
             switch (outcome) {
@@ -249,7 +249,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 default:
                     return;
                 case 0:
-                    namedDog = func_01ffdb08(control->mUnk_11c);
+                    namedDog = GetDogObject(control->mUnk_11c);
                     dogData = func_0202816c(namedDog);
                     control->mUnk_118 = 0xe;
                     OpenMessageWindow(0, 0x4b0, NULL, GetFieldTagText, NULL);
@@ -376,7 +376,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
                 return;
             }
             if (control->mUnk_30 >= 0x2a30) {
-                timeoutDog = func_01ffdb08(data_02159e94->mUnk_11c);
+                timeoutDog = GetDogObject(data_02159e94->mUnk_11c);
                 RequestFieldState(control, 0x12);
                 StartFieldLeave(control, 1);
                 control->mUnk_118 = 0x18;
@@ -388,7 +388,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             if (control->mUnk_124 == 0) {
                 return;
             }
-            signalDog = func_01ffdb08(data_02159e94->mUnk_11c);
+            signalDog = GetDogObject(data_02159e94->mUnk_11c);
             control->mUnk_118 = 0x17;
             control->mUnk_30 = 0;
             OpenMessageWindow(2, 0xc52, 1, GetFieldTagText, NULL);
@@ -406,7 +406,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             if (control->mUnk_30 < 0x2a30) {
                 return;
             }
-            waitDog = func_01ffdb08(data_02159e94->mUnk_11c);
+            waitDog = GetDogObject(data_02159e94->mUnk_11c);
             RequestFieldState(control, 0x12);
             StartFieldLeave(control, 1);
             control->mUnk_118 = 0x18;
@@ -433,14 +433,14 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             StartFieldLeave(control, 1);
             control->mUnk_118 = 0x1a;
             control->mUnk_30 = 0;
-            func_02021f98();
+            EnableTrickVoice();
             return;
         case 0x1a:
             seen = 0;
             control->mUnk_30++;
-            actionDog = func_01ffdb08(data_02159e94->mUnk_11c);
-            action = func_02022d68(actionDog);
-            sub = func_02022d18(actionDog);
+            actionDog = GetDogObject(data_02159e94->mUnk_11c);
+            action = GetDogTrickId(actionDog);
+            sub = GetDogTrickVariant(actionDog);
             if (action != 0 && func_0203b8e8(action, sub)->mUnk_00 == 1 && (u32) func_02027478(actionDog) > 0x3c) {
                 RequestFieldState(control, 0x12);
                 StartFieldLeave(control, 1);
@@ -457,19 +457,19 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             if (control->mUnk_118 == 0x1a) {
                 return;
             }
-            func_02021fb4();
+            DisableTrickVoice();
             CloseMessageWindow();
             return;
         case 0x1b:
             if (gMessageWindow->mIsClosed == 0) {
                 return;
             }
-            retryDog = func_01ffdb08(data_02159e94->mUnk_11c);
+            retryDog = GetDogObject(data_02159e94->mUnk_11c);
             RequestFieldState(control, 0x14);
             StartFieldLeave(control, 1);
             control->mUnk_118 = 0x1a;
             control->mUnk_30 = 0;
-            func_02021f98();
+            EnableTrickVoice();
             func_02028fd4(retryDog, 0x56, 2);
             return;
         case 0x1c:
@@ -484,7 +484,7 @@ void UpdateTutorialStep(struct Unk0203b934_108 *control) {
             if (gMessageWindow->mState != 2) {
                 return;
             }
-            trainedDog = func_01ffdb08(control->mUnk_11c);
+            trainedDog = GetDogObject(control->mUnk_11c);
             func_020ce674(2);
             RaiseTutorialStage(1);
             func_02027cbc(trainedDog, 5);

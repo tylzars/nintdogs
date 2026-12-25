@@ -306,7 +306,7 @@ u16 *GetBathOrBrushingMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30002) {
-        text = func_0202816c(func_01ffdb08(gFieldSetup->mUnk_0e))->mName;
+        text = func_0202816c(GetDogObject(gFieldSetup->mUnk_0e))->mName;
     }
     return text;
 }
@@ -465,7 +465,7 @@ void UpdateWalkModeWorkRunning(struct WalkModeWork *work) {
             work->mState = 1;
             work->mDone = 1;
             work->mNextActivity = 9;
-            dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+            dog = GetDogObject(gFieldSetup->mUnk_0e);
             WriteDogWalkTime_inline(&func_0202816c(dog)->mWalkStamp);
             func_02028174(dog);
             return;

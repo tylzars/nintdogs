@@ -74,7 +74,7 @@ u16 *GetNetItemMessageInsert(s32 tag, s32 a1) {
     text = 0;
     switch (tag) {
         case 0x30002:
-            dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+            dog = GetDogObject(gFieldSetup->mUnk_0e);
             if (dog != 0) {
                 text = func_0202816c(dog)->mName;
             }

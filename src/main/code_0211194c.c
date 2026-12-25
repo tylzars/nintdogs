@@ -107,7 +107,7 @@ void EnterTreatState(struct ItemObject *item) {
         case 3:
             item->mStatus.mMoveLevel = 0;
             for (dogIndex = 0; dogIndex < 3; dogIndex++) {
-                dog = func_01ffdb08(dogIndex);
+                dog = GetDogObject(dogIndex);
                 if (dog != NULL) {
                     func_02029008(dog, 0x4b, 1);
                 }
@@ -139,7 +139,7 @@ void BounceTreatOffWall(struct ItemObject *item, Vec3 *pushVec) {
 void FeedTreatToDog(struct ItemObject *item, s32 dogIndex) {
     void *dog;
 
-    dog = func_01ffdb08(dogIndex);
+    dog = GetDogObject(dogIndex);
     if (func_02034208(dog) == 0) {
         return;
     }

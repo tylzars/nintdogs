@@ -63,7 +63,7 @@ void UpdateOwnerInfoSceneCells(struct OwnerInfoScene *scene) {
         SetCellShift(2, secondCell, dogCount, scene->mPageSlideY << 4 >> 0x10);
     }
     for (index = 0; index < 3; index++) {
-        dog = func_01ffdb08((s16) index);
+        dog = GetDogObject((s16) index);
         if (dog != NULL) {
             SetCellVisible(2, gOwnerInfoDogCellIds[dogCount], 1);
             SetCellShift(2, gOwnerInfoDogCellIds[dogCount], 0, scene->mPageSlideY << 4 >> 0x10);

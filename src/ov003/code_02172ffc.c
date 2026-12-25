@@ -16,7 +16,7 @@ void UpdateDogState945(struct DogObject *dog) {
 
     notPushed = 1;
     scale = func_02028114(dog);
-    pushed = func_0202507c(dog, 5, 0x11, MUL_FIXED12_ROUNDED_S64(scale, -0x276));
+    pushed = AddDogFrontVelocityBetweenFrames(dog, 5, 0x11, MUL_FIXED12_ROUNDED_S64(scale, -0x276));
     if (pushed != 0) {
         notPushed = 0;
     }
@@ -68,7 +68,7 @@ void UpdateDogState950(struct DogObject *dog) {
     s32 scale;
 
     scale = func_02028114(dog);
-    func_02024f08(dog, 1, MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
+    AddDogSideVelocityFromFrame(dog, 1, MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
     if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;
     }
@@ -82,7 +82,7 @@ void UpdateDogState951(struct DogObject *dog) {
     s32 scale;
 
     scale = func_02028114(dog);
-    func_02024f08(dog, 1, -MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
+    AddDogSideVelocityFromFrame(dog, 1, -MUL_FIXED12_ROUNDED_S64(scale, 0x1eb));
     if (func_ov003_021734f8(dog, 0x3b0, 0, 0x300, 1, 0, 1, 0, 0) != 0) {
         return;
     }

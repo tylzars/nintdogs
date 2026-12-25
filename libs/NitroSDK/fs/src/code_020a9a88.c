@@ -32,7 +32,7 @@ void func_020aa160(struct ItemObject *a0) {
     u8 b0[16];
 
     v1 = a0->mWork;
-    v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v2 = GetDogObject(a0->mStatus.mHolderIndex);
     func_020a8a94(a0, b0);
     if (v1->mUnk_1c == 0) {
         func_020aa73c(a0, 0, b0);
@@ -63,7 +63,7 @@ void func_020aa02c(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     GetFieldControl(a0->mStatus.mUnk_10);
-    v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v2 = GetDogObject(a0->mStatus.mHolderIndex);
     if (v2 != 0) {
         func_020a8ac8(a0, v2, b0);
     }
@@ -99,7 +99,7 @@ s32 func_020a9f20(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     v2 = GetFieldControl(a0->mStatus.mUnk_10);
-    v3 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v3 = GetDogObject(a0->mStatus.mHolderIndex);
     func_020a80bc(a0, &b24, 0x8000);
     GetTouchPointFacingCamera(v2, b0, &b24);
     func_020a8ac8(a0, v3, b12);
@@ -127,11 +127,11 @@ void func_020a9d9c(struct ItemObject *a0) {
 
     v1 = a0->mWork;
     GetFieldControl(a0->mStatus.mUnk_10);
-    v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v2 = GetDogObject(a0->mStatus.mHolderIndex);
     if (v2 == 0) {
         return;
     }
-    v3 = func_01ffdb08(a0->mStatus.mSecondHolderIndex);
+    v3 = GetDogObject(a0->mStatus.mSecondHolderIndex);
     if (v3 == 0) {
         return;
     }
@@ -225,7 +225,7 @@ void func_020a9ae4(struct ItemObject *a0) {
             return;
         case 6:
             GetFieldControl(a0->mStatus.mUnk_10);
-            func_01ffdb08(a0->mStatus.mHolderIndex);
+            GetDogObject(a0->mStatus.mHolderIndex);
             v6 = func_020a9f20(a0);
             if (v6 == 0) {
                 return;
@@ -247,7 +247,7 @@ void func_020a9ae4(struct ItemObject *a0) {
             return;
         case 8:
             GetFieldControl(a0->mStatus.mUnk_10);
-            func_01ffdb08(a0->mStatus.mHolderIndex);
+            GetDogObject(a0->mStatus.mHolderIndex);
             v7 = func_020a9f20(a0);
             if (v7 == 0) {
                 return;

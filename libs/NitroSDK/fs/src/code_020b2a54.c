@@ -187,7 +187,7 @@ static inline void func_020b50d0_inline(struct Unk020b8774B *a0, Vec3 *a1, s32 a
     v1 = *a3;
     v2 = *a4;
     v3 = *a5;
-    v4 = func_01ffdb08(a2);
+    v4 = GetDogObject(a2);
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v3;
     func_020b2a54(v4, &a0->mUnk_0c);
@@ -204,7 +204,7 @@ static inline void func_020b50d0_inline(struct Unk020b8774B *a0, Vec3 *a1, s32 a
 void func_020b5eb0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ee44, &data_0213ee48, &data_0213ee4c);
     } else if (func_02027458(v1) == 1) {
@@ -215,7 +215,7 @@ void func_020b5eb0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b5c8c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ee2c, &data_0213ee30, &data_0213ee34);
     } else if (func_02027458(v1) == 1) {
@@ -226,7 +226,7 @@ void func_020b5c8c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b5a68(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ee14, &data_0213ee18, &data_0213ee1c);
     } else if (func_02027458(v1) == 1) {
@@ -237,7 +237,7 @@ void func_020b5a68(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b5844(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ec84, &data_0213ee00, &data_0213ee04);
     } else if (func_02027458(v1) == 1) {
@@ -248,7 +248,7 @@ void func_020b5844(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b5620(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ede8, &data_0213edec, &data_0213edf0);
     } else if (func_02027458(v1) == 1) {
@@ -259,7 +259,7 @@ void func_020b5620(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b53fc(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213edd0, &data_0213edd4, &data_0213edd8);
     } else if (func_02027458(v1) == 1) {
@@ -279,7 +279,7 @@ void func_020b52f4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     v1 = data_0213edb8;
     v2 = data_0213edbc;
     v3 = data_0213edc0;
-    v4 = func_01ffdb08(a2);
+    v4 = GetDogObject(a2);
     a0->mUnk_00 = *a1;
     a0->mUnk_00.y = v3;
     func_020b2a54(v4, &a0->mUnk_0c);
@@ -296,7 +296,7 @@ void func_020b52f4(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b50d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213edac, &data_0213edb0, &data_0213edb4);
     } else if (func_02027458(v1) == 1) {
@@ -307,7 +307,7 @@ void func_020b50d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b4eac(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ed94, &data_0213ed98, &data_0213ed9c);
     } else if (func_02027458(v1) == 1) {
@@ -318,7 +318,7 @@ void func_020b4eac(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b4c88(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ed7c, &data_0213ed80, &data_0213ed84);
     } else if (func_02027458(v1) == 1) {
@@ -329,7 +329,7 @@ void func_020b4c88(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b4a64(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ed64, &data_0213ed68, &data_0213ed6c);
     } else if (func_02027458(v1) == 1) {
@@ -340,7 +340,7 @@ void func_020b4a64(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
 void func_020b4840(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     void *v1;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     if (func_02027458(v1) == 0) {
         func_020b50d0_inline(a0, a1, a2, &data_0213ed4c, &data_0213ed50, &data_0213ed54);
     } else if (func_02027458(v1) == 1) {
@@ -435,7 +435,7 @@ void func_020b450c(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     a0->mUnk_18.z = v4;
     v6 = 0x64000;
     for (v7 = 0; v7 < 3; v7++) {
-        v8 = func_01ffdb08((s16) v7);
+        v8 = GetDogObject((s16) v7);
         if (v8 != 0) {
             v9 = func_02028120(v8);
             if (v6 > v9) {
@@ -508,7 +508,7 @@ void func_020b43d0(struct Unk020b8774B *a0, Vec3 *a1, s32 a2, s32 a3) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v5 = func_020a7e48();
-    v6 = func_02028120(func_01ffdb08(a3)) << 1;
+    v6 = func_02028120(GetDogObject(a3)) << 1;
     v7 = v6 / 2 << 1;
     v8 = data_0213ed14;
     a0->mUnk_00.y = data_0213ed18 + MUL_FIXED12_ROUNDED(v8, v7);
@@ -525,7 +525,7 @@ void func_020b4310(struct Unk020b8774B *a0, Vec3 *a1, s32 a2) {
     s32 v3;
     s32 v4;
 
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     a0->mUnk_00 = *a1;
     func_020b2a54(v1, &a0->mUnk_0c);
     a0->mUnk_18.x = 0;
@@ -569,7 +569,7 @@ void func_020b410c(struct Unk020b8774B *a0, s32 a1) {
     s32 v6;
     s32 v7;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     func_020b2a54(v1, &a0->mUnk_0c);
     v2 = data_0213ed0c;
     v3 = func_02028120(v1);
@@ -712,7 +712,7 @@ void func_020b3cd8(void *a0, s32 a1, struct ItemObject *a2, s32 a3) {
     Vec3 b44;
     Vec3 b56;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     if (!a2) {
         return;
     }
@@ -811,7 +811,7 @@ void func_020b3a08(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     a0->mUnk_18.y = 0x1000;
     a0->mUnk_18.z = 0;
     v5 = func_020a7e48();
-    v7 = (func_02028120(func_01ffdb08(a3)) << 1) / 2;
+    v7 = (func_02028120(GetDogObject(a3)) << 1) / 2;
     v8 = data_0213ec80;
     v9 = MUL_FIXED12_ROUNDED(v7, v8);
     v10 = data_0213ecf8;
@@ -839,7 +839,7 @@ void func_020b382c(struct Unk020b8774B *a0, struct Motion *a1, s32 a2, s32 a3) {
     Vec3 b36;
 
     v1 = func_020a7e48();
-    v2 = func_01ffdb08(a3);
+    v2 = GetDogObject(a3);
     v3 = data_0213ecf4;
     b0.x = -a1->mVelocity.x;
     b0.y = 0;
@@ -957,7 +957,7 @@ void func_020b34c8(struct Unk020b8774B *a0, s32 a1) {
     Vec3 b12;
     Vec3 b24;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     if (v1 != 0) {
         GetAgilityTouchPos(&b0);
         func_020b2a54(v1, &b12);
@@ -987,7 +987,7 @@ void func_020b33ac(struct Unk020b8774B *a0, s32 a1) {
         case 2:
         case 3:
             v2 = data_0213ecac;
-            func_020b2a54(func_01ffdb08(a1), &a0->mUnk_0c);
+            func_020b2a54(GetDogObject(a1), &a0->mUnk_0c);
             a0->mUnk_00 = a0->mUnk_0c;
             a0->mUnk_00.y += data_0213ecbc;
             a0->mUnk_00.z += data_0213ecb8;
@@ -998,7 +998,7 @@ void func_020b33ac(struct Unk020b8774B *a0, s32 a1) {
             return;
     }
     v3 = data_0213ecb0;
-    func_020b2a54(func_01ffdb08(a1), &a0->mUnk_0c);
+    func_020b2a54(GetDogObject(a1), &a0->mUnk_0c);
     a0->mUnk_00 = a0->mUnk_0c;
     a0->mUnk_00.y += data_0213ecbc;
     a0->mUnk_00.z += data_0213ecb8;
@@ -1026,7 +1026,7 @@ void func_020b31c4(struct Unk020b8774B *a0, s32 a1) {
     s32 v15;
     s32 v16;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     v2 = data_0213ec9c;
     v3 = func_02028120(v1);
     v5 = data_0213eca0 + MUL_FIXED12_ROUNDED(v3, v2);
@@ -1090,7 +1090,7 @@ void func_020b300c(struct Unk020b8774B *a0, s32 a1) {
     s32 v9;
     s32 v10;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     func_020b2a54(v1, &a0->mUnk_0c);
     v2 = data_0213ec60;
     v3 = func_02028120(v1);
@@ -1124,7 +1124,7 @@ void func_020b2ea8(struct Unk020b8774B *a0, s32 a1) {
     s32 v11;
     Vec3 b0;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     v2 = data_0213ec58;
     v3 = data_0213ec5c;
     a0->mUnk_00.x = 0;
@@ -1216,7 +1216,7 @@ s32 func_020b2c40(Vec3 *a0) {
     a0->y = v1;
     a0->z = v1;
     for (v2 = 0; v2 < 3; v2++) {
-        v4 = func_01ffdb08(v2);
+        v4 = GetDogObject(v2);
         if (v4 != 0 && func_02033edc(v4) == 0) {
             func_02027658(v4, &b0);
             VEC_Add(&b0, a0, a0);
@@ -1251,7 +1251,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
     *a0 = -1;
     v3 = -v1;
     for (v4 = 0; v4 < 3; v4++) {
-        v6 = func_01ffdb08(v4);
+        v6 = GetDogObject(v4);
         if (v6 != 0 && func_02033edc(v6) == 0) {
             func_02027658(v6, &b16);
             v7 = func_02028120(v6);
@@ -1274,7 +1274,7 @@ void func_020b2b3c(s16 *a0, s16 *a1, Vec3 *a2, Vec3 *a3, Vec3 *a4) {
 s32 func_020b2af4(s32 a0) {
     s32 v1;
 
-    v1 = func_02028120(func_01ffdb08(a0));
+    v1 = func_02028120(GetDogObject(a0));
     return MUL_FIXED12_ROUNDED(v1, 0x3000);
 }
 

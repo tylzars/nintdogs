@@ -90,5 +90,5 @@ void func_020a8ac8(struct ItemObject *a0, void *a1, void *a2) {
 }
 
 void func_020a8a94(struct ItemObject *a0, u8 *a1) {
-    func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), a1);
+    func_020a8ac8(a0, GetDogObject(a0->mStatus.mHolderIndex), a1);
 }

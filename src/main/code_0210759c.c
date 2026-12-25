@@ -132,7 +132,7 @@ void InitHomeClockScene(struct HomeClockScene *clockScene) {
         }
     }
     for (v19 = 0; v19 < 3; v19++) {
-        if (func_01ffdb08((s16) v19) != 0) {
+        if (GetDogObject((s16) v19) != 0) {
             SetCellListVisible(2, gClockDogCellLists[v19], 1);
             SetCellListVisible(2, gClockNoDogCellLists[v19], 0);
             if (func_02106e6c(v19) != 0) {

@@ -700,7 +700,7 @@ u16 *GetShopMessageInsert(s32 insertCode, s32 variant) {
             }
         }
     } else {
-        text = func_020cabcc(func_020280f0(func_01ffdb08(gConsole->mUnk_1dac)), variant);
+        text = func_020cabcc(func_020280f0(GetDogObject(gConsole->mUnk_1dac)), variant);
     }
     return text;
 }

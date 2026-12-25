@@ -177,7 +177,7 @@ u16 *GetVoiceMessageInsert(s32 tag, s32 a1) {
 
     text = NULL;
     if (tag == 0x30000) {
-        text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+        text = FindFriendByDogOwner(func_0202816c(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
     }
     return text;
 }
@@ -330,10 +330,10 @@ u16 *GetWalkMeetMessageInsert(s32 tag, s32 variant) {
             dog = NULL;
             switch (variant) {
                 case 0:
-                    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
+                    dog = GetDogObject(gFieldSetup->mUnk_0e);
                     break;
                 case 1:
-                    dog = func_01ffdb08(guestSlot);
+                    dog = GetDogObject(guestSlot);
                     break;
             }
             text = func_0202816c(dog)->mName;
@@ -394,7 +394,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     if (gMessageWindow->mIsClosed == 0) {
                         return;
                     }
-                    func_01ffdb08(guestSlot);
+                    GetDogObject(guestSlot);
                     relation = gFieldSetup->mUnk_20[(s16) guestSlot].mUnk_10;
                     switch (relation) {
                         default:
@@ -412,7 +412,7 @@ void UpdateWalkMeetFieldState(struct Unk0203b934_108 *control) {
                     control->mUnk_108 = 1;
                     control->mUnk_30 = 0;
                     record = gWalkData->mNpcRecordIndices[0];
-                    PickNpcMessage(&message, record, func_01ffdb08(gFieldSetup->mUnk_0e));
+                    PickNpcMessage(&message, record, GetDogObject(gFieldSetup->mUnk_0e));
                     OpenMessageWindow(7, message.mMessageId, message.mVariant, GetNpcMessageTagText, 0);
                     return;
                 case 1:

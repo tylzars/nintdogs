@@ -25,7 +25,7 @@ void func_0204a4c0(struct DogObject *a0) {
     }
     if (a0->mNextAnimIds[0] == 0x167) {
         v2 = func_02028114(a0);
-        func_0202507c(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v2, -0x276));
+        AddDogFrontVelocityBetweenFrames(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v2, -0x276));
         if (func_0203535c(a0) != 0) {
             func_0203e5ac(a0, 0, 0x111);
             func_0203e5ac(a0, 3, func_02034e44(a0));
@@ -236,7 +236,7 @@ void func_02049e28(struct DogObject *a0) {
     }
     if (a0->mNextAnimIds[0] == 0x167) {
         v2 = func_02028114(a0);
-        func_0202507c(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v2, -0x276));
+        AddDogFrontVelocityBetweenFrames(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v2, -0x276));
         if (func_0203535c(a0) != 0) {
             func_0203e5ac(a0, 0, 0x111);
             func_0203e5ac(a0, 3, func_02034e44(a0));

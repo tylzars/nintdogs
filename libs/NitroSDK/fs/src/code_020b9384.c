@@ -35,7 +35,7 @@ s32 func_020b96c4(struct Unk020b89fc *a0) {
 void func_020b9644(struct Unk020b89fc *a0, s32 a1) {
     void *v1;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     if (v1 == 0) {
         return;
     }

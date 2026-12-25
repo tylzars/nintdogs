@@ -63,7 +63,7 @@ void func_020b15c0(struct ItemObject *a0, Vec3 *a1, s32 a2) {
     VEC_Add(&a0->mMotion.mPos, &b0, &a0->mMotion.mPos);
     for (v1 = 0; v1 < 3; v1++) {
         if (a0->mContactFlags & (1 << (v1 + 3))) {
-            v2 = func_01ffdb08(v1);
+            v2 = GetDogObject(v1);
             if (v2) {
                 func_020b1ad0(v2, a0);
             }
@@ -354,7 +354,7 @@ static inline u16 func_020b0f74_inline(void) {
 static inline s32 func_020b0f74_inline2(struct ItemObject *a0, s32 a1) {
     void *v1;
 
-    v1 = func_01ffdb08(a1);
+    v1 = GetDogObject(a1);
     if (v1 != 0 && func_020a72bc(v1, a0) != 0) {
         if (a0->mMotion.mPos.y < a0->mRadius << 1) {
             return 1;
@@ -377,7 +377,7 @@ s32 func_020b0f74(struct ItemObject *a0, s32 a1) {
 }
 
 void func_020b0e44(struct ItemObject *a0, s32 a1) {
-    if (func_01ffdb08(a1) == 0) {
+    if (GetDogObject(a1) == 0) {
         return;
     }
     if (func_020b0f74_inline2(a0, a1) == 0) {

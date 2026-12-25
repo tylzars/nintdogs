@@ -166,14 +166,14 @@ void UpdateDogShowRound(struct DogShowModeWork *work) {
     s32 endRoundType;
 
     round = &gDogShowRounds[work->mRoundIndex];
-    dog = func_01ffdb08(gFieldSetup->mUnk_0e);
-    action = func_02022d68(dog);
-    sub = func_02022d18(dog);
+    dog = GetDogObject(gFieldSetup->mUnk_0e);
+    action = GetDogTrickId(dog);
+    sub = GetDogTrickVariant(dog);
     trick = func_0203b8e8(action, sub);
     if ((action != work->mUnk_24 || sub != work->mUnk_26) && (u32) func_02027478(dog) > 1) {
         work->mHoldFrames = 0;
         if (action != 0) {
-            textVariant = func_02022cc8(dog);
+            textVariant = GetDogCommandedSlot(dog);
             AddDogShowTrick(work, round->mKind, action, sub,
                             (s16) textVariant * 0x3c + (u32) func_0202816c(dog)->mTricks + 0x12);
         } else {

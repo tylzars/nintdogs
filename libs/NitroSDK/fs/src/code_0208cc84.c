@@ -434,7 +434,7 @@ void func_0208e664(void) {
         v4 = (&v1->mUnk_12)[v3];
         NNS_SndPlayerReadVariable(&v1->mUnk_00, v3, v2);
         v5 = (&v1->mUnk_12)[v3];
-        if (v4 != v5 && v5 > 0 && (v6 = func_01ffdb08(v3)) != 0) {
+        if (v4 != v5 && v5 > 0 && (v6 = GetDogObject(v3)) != 0) {
             func_0209150c(v6, (&v1->mUnk_12)[v3] + 0x3d);
         }
         v2++;
@@ -1141,7 +1141,7 @@ void func_0208cdac(s32 a0, s32 a1) {
             func_02091578();
         } else {
             do {
-                v4 = func_01ffdb08(v3);
+                v4 = GetDogObject(v3);
                 if (v4 != 0) {
                     func_02091e84(v4);
                 }
@@ -1150,7 +1150,7 @@ void func_0208cdac(s32 a0, s32 a1) {
         }
     } else {
         for (v3 = 0; v3 < 3; v3++) {
-            v6 = func_01ffdb08(v3);
+            v6 = GetDogObject(v3);
             if (v6 != 0) {
                 if (func_0208cdac_inline(v2 - 0xb, GetDogSoundEmitter(v6)->mUnk_26) != 0) {
                     func_02091e84(v6);

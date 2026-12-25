@@ -202,7 +202,7 @@ void UpdateConsoleTouchEnabled(void) {
         gate2 = 0;
         sceneId = gConsole->mScene;
         if (sceneId == 3 || sceneId == 4 || sceneId == 0xa) {
-            gate2 = func_02024130() != 0;
+            gate2 = GetTrickLessonResult() != 0;
         }
         mainBlocked = GetTrickDogIndex() >= 0;
         gate3 = IsBringingDogAway();

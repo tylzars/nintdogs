@@ -16,9 +16,9 @@ void UpdateDogState1159(struct DogObject *dog) {
     u16 coin;
 
     moveScale = func_02028114(dog);
-    func_0202507c(dog, 1, 0x17, MUL_FIXED12_ROUNDED(moveScale, 0xba));
+    AddDogFrontVelocityBetweenFrames(dog, 1, 0x17, MUL_FIXED12_ROUNDED(moveScale, 0xba));
     moveScale2 = func_02028114(dog);
-    func_02024d30(dog, 3, 0x18, -MUL_FIXED12_ROUNDED(moveScale2, 0x3a));
+    AddDogSideVelocityBetweenFrames(dog, 3, 0x18, -MUL_FIXED12_ROUNDED(moveScale2, 0x3a));
     dog->mEventValue = 0;
     dog->mPos.x -= dog->mEventValue;
     dog->mAimPoints[0].x -= dog->mEventValue;
@@ -228,7 +228,7 @@ void UpdateDogState1164(struct DogObject *dog) {
             }
             break;
         case 2:
-            func_02024fe0(dog, dog->mStateValue2);
+            AddDogSideVelocity(dog, dog->mStateValue2);
             dog->mFaceTargetPos = dog->mMoveTargetPos;
             func_02039128(dog);
             func_02037130(dog, 0x310);

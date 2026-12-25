@@ -226,13 +226,13 @@ void func_020de854(struct Unk0203b934_108 *control) {
     if (console && console->mKeepPressDone == 3) {
         dogIndex = func_020a5d54();
         if (dogIndex >= 0) {
-            dogData = func_01ffdb08(dogIndex);
+            dogData = GetDogObject(dogIndex);
             record = func_0202816c(dogData);
             clock = data_0214d750;
             refusal = GetTrickLessonRefusal(record, &clock->mUnk_1c, &clock->mUnk_2c);
             func_02028174(dogData);
             if (refusal == TRICK_REFUSAL_NONE) {
-                if (func_020219c8(dogData) != 0) {
+                if (StartDogTrickLesson(dogData) != 0) {
                     control->mUnk_34 = -4;
                     control->mUnk_38 |= (1 << dogIndex);
                 }
@@ -299,13 +299,13 @@ void func_020de73c(struct Unk0203b934_108 *control) {
 
     control->mUnk_24 = 0;
     for (i = 0; i < 3; i++) {
-        if (func_01ffdb08(i) != NULL && func_02026fc8() != 0) {
+        if (GetDogObject(i) != NULL && func_02026fc8() != 0) {
             control->mUnk_24 = 1;
             return;
         }
     }
     for (j = 0; j < 3; j++) {
-        dog = func_01ffdb08(j);
+        dog = GetDogObject(j);
         if (dog != NULL && DoesDogTargetOrHoldItem(dog) != 0) {
             control->mUnk_24 = 2;
             return;
@@ -481,7 +481,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
         if (control->mUnk_3c != -1) {
             replayed = 0;
             if (control->mUnk_3c == -4) {
-                if (func_020219c8(func_01ffdb08(func_020a5d54())) != 0) {
+                if (StartDogTrickLesson(GetDogObject(func_020a5d54())) != 0) {
                     control->mUnk_34 = control->mUnk_3c;
                     control->mUnk_3a = control->mUnk_42;
                     control->mUnk_38 = control->mUnk_40;
@@ -708,7 +708,7 @@ void UpdateFieldControl(struct Unk0203b934_108 *control) {
             }
             for (i = 0; i < 3; i++) {
                 if (control->mUnk_c6[i] != -1) {
-                    frontDogs[control->mUnk_c6[i]] = func_01ffdb08(i);
+                    frontDogs[control->mUnk_c6[i]] = GetDogObject(i);
                 }
             }
             switch (control->mUnk_cc) {
@@ -1266,7 +1266,7 @@ s32 func_020dcaec(void) {
 
     found = 0;
     for (i = 0; i < 3; i++) {
-        dog = func_01ffdb08(i);
+        dog = GetDogObject(i);
         if (dog != NULL && func_02033ed0(dog) == 0) {
             found = 1;
             break;

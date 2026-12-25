@@ -40,6 +40,6 @@ static inline void StartDogOverheadEffect_inline(struct DogObject *dog) {
     func_020093f8(dog, 0x4c, 0, &above, 1);
     func_020093f8(dog, 0x4d, 0, &above, 1);
     func_020093f8(dog, 0x4e, 0, &above, 1);
-    func_02023580(dog);
+    ClearDogTrickCandidate(dog);
     func_0208ff8c(0x45);
 }

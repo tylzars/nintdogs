@@ -65,7 +65,7 @@ void *GetDogName(s32 slot) {
     void *dog;
 
     name = NULL;
-    dog = func_01ffdb08(slot);
+    dog = GetDogObject(slot);
     if (dog != NULL) {
         name = func_020280e4(dog);
     }
@@ -77,7 +77,7 @@ s32 func_020f9b58(s32 slot) {
     struct DogObject *dog;
 
     value = 0;
-    dog = func_01ffdb08(slot);
+    dog = GetDogObject(slot);
     if (dog != NULL) {
         value = func_020280f0(dog);
     }
@@ -89,7 +89,7 @@ s32 func_020f9b30(s32 slot) {
     void *dog;
 
     value = 0;
-    dog = func_01ffdb08(slot);
+    dog = GetDogObject(slot);
     if (dog != NULL) {
         value = func_02028108(dog);
     }

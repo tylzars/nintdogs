@@ -39,13 +39,13 @@ void func_020a883c(struct ItemObject *a0, Vec3 *a1) {
     Vec3 b240;
     Vec3 b252;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     v2 = a0->mHoldKind;
     switch (v2) {
         default:
             return;
         case 0:
-            func_020a8ac8(a0, func_01ffdb08(a0->mStatus.mHolderIndex), a1);
+            func_020a8ac8(a0, GetDogObject(a0->mStatus.mHolderIndex), a1);
             GetDogJointRotation(v1, &b0, 0xc);
             ConcatMtx43(&a0->mGripMtx, &b0, &a0->mMotion.mRotation);
             return;
@@ -111,7 +111,7 @@ void func_020a85bc(struct ItemObject *a0) {
     MtxFx43 b152;
     Vec3 b200;
 
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     v2 = a0->mGripLength;
     v3 = &data_0213e90c[func_02028108(v1)];
     func_02027658(v1, &b140);

@@ -65,7 +65,7 @@ void GrabBalloon(struct ItemObject *item, s32 dogIndex) {
     i = 0;
     if (NextBalloonRandom(0x1000) < chances.mChances[tier]) {
         do {
-            dog = func_01ffdb08(i);
+            dog = GetDogObject(i);
             if (dog != NULL) {
                 if (i == dogIndex) {
                     RequestDogEvent(dog, 2);

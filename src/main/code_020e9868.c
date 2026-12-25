@@ -64,7 +64,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
     text = gEmptyNewItemText;
     switch ((u32) tag) {
         case 0x30000:
-            text = FindFriendByDogOwner(func_0202816c(func_01ffdb08(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
+            text = FindFriendByDogOwner(func_0202816c(GetDogObject(gFieldSetup->mUnk_1c)))->mUnk_00.mNickName;
             break;
         case 0x30002:
             if (variant == 0) {
@@ -72,7 +72,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             } else if (variant == 1) {
                 dogIndex = gFieldSetup->mUnk_1c;
             }
-            dog = func_01ffdb08(dogIndex);
+            dog = GetDogObject(dogIndex);
             if (dog != NULL) {
                 text = func_0202816c(dog)->mName;
             }
@@ -83,7 +83,7 @@ u16 *GetNewItemMessageInsert(s32 tag, s32 variant) {
             } else if (variant == 1) {
                 dogIndex = gFieldSetup->mUnk_1c;
             }
-            trickDog = func_01ffdb08(dogIndex);
+            trickDog = GetDogObject(dogIndex);
             if (trickDog != NULL) {
                 text = func_020cabcc(func_020280f0(trickDog), variant);
             }
@@ -171,7 +171,7 @@ BOOL TryStartNewItem(void *control) {
         triggered = 1;
     }
     if (IsBroughtItemReady() != 0 && triggered != 0) {
-        dog = func_01ffdb08(GetBringingDogIndex());
+        dog = GetDogObject(GetBringingDogIndex());
         stat3 = func_02027f68(dog, 3);
         if (gFieldSetup->mUnk_00 == 0) {
             func_0208e824(0x3d);
@@ -312,7 +312,7 @@ static inline BOOL UpdateHomeFieldState_inline(struct Unk0203b934_108 *control) 
         case 2:
             RequestFieldState(control, 0xa);
             StartFieldLeave(control, 0);
-            func_0202911c(func_01ffdb08(gFieldSetup->mUnk_1c), 0x59, 1);
+            func_0202911c(GetDogObject(gFieldSetup->mUnk_1c), 0x59, 1);
             handled = 1;
             break;
     }
@@ -340,7 +340,7 @@ void UpdateHomeFieldState(struct Unk0203b934_108 *control) {
                 return;
             }
             handled = 0;
-            if (func_02024130() == 0) {
+            if (GetTrickLessonResult() == 0) {
                 if (func_020ec38c(control) != 0) {
                     handled = 1;
                 } else if (TryStartNewItem(control) != 0) {

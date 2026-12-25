@@ -278,7 +278,7 @@ void UpdateDogTouchStats(struct DogObject *dog, s32 pointIndex) {
         func_0202801c(dog, 3, 0x19);
         func_0202801c(dog, 4, 0x19);
         chanceHit = PickRandomBelow_inline(0xa) == 0;
-        func_02022124(dog, dog->mDogIndex, pointIndex, 0x14, chanceHit);
+        StartDogPetEffect(dog, dog->mDogIndex, pointIndex, 0x14, chanceHit);
     }
     func_02027ed0(dog, 1, -0xa);
     func_02027ed0(dog, 5, -0xa);

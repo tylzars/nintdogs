@@ -18,7 +18,7 @@
 void func_ov003_0218a0f0(struct DogObject *a0, s32 a1) {
     struct Unk020b89fc *v1;
 
-    if ((data_02159e94->mUnk_82.mFlags & 2) != 0 && func_02044878() == 0 && func_02024130() == 0 && a1 == 0) {
+    if ((data_02159e94->mUnk_82.mFlags & 2) != 0 && func_02044878() == 0 && GetTrickLessonResult() == 0 && a1 == 0) {
         a0->mTapCount++;
     }
     if ((data_02159e94->mUnk_82.mFlags & 1) == 0) {
@@ -41,7 +41,7 @@ void func_ov003_0218a0f0(struct DogObject *a0, s32 a1) {
     if (func_02044878() != 0) {
         return;
     }
-    if (func_02024130() != 0) {
+    if (GetTrickLessonResult() != 0) {
         return;
     }
     a0->mTapCount = 0;
@@ -229,7 +229,7 @@ void func_ov003_02189adc(struct DogObject *a0) {
     SetFocusDogIfNone(a0->mDogIndex);
     func_0202d804(a0, 0);
     func_02029248(a0);
-    func_02023580(a0);
+    ClearDogTrickCandidate(a0);
 }
 
 void func_ov003_02189794(struct DogObject *a0) {
@@ -328,7 +328,7 @@ void func_ov003_02189794(struct DogObject *a0) {
             func_02029248(a0);
             return;
         }
-        if (func_02022e04(a0, 1) == 0) {
+        if (IsDogDoingTrick(a0, 1) == 0) {
             return;
         }
         func_02029248(a0);

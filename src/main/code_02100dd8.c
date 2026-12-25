@@ -170,7 +170,7 @@ void UpdateTouchCursor(s32 visible) {
                 sourceCell = 0x20;
             }
         } else {
-            dog = func_01ffdb08(dogSlot);
+            dog = GetDogObject(dogSlot);
             if (dog != NULL) {
                 isState1 = FALSE;
                 if (func_02026da8(dog) == 1) {
@@ -438,7 +438,7 @@ void UpdateDogSelectScene(struct DogSelectScene *scene) {
     }
     button = scene->mDogButtons;
     for (i = 0; i < 3; i++) {
-        if (UpdateButton(button) != 0 && func_01ffdb08((s16) i) != 0) {
+        if (UpdateButton(button) != 0 && GetDogObject((s16) i) != 0) {
             pick->mDogIndex = i;
         }
         button++;
@@ -471,7 +471,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
     rectIndex = FindRectAtPoint(2, x, y);
     switch (rectIndex) {
         case 0:
-            if (func_01ffdb08(0) == 0) {
+            if (GetDogObject(0) == 0) {
                 return;
             }
             if (PressButton(&screen->mDogButtons[0], x, y) == 0) {
@@ -482,7 +482,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             func_020f4de0();
             return;
         case 1:
-            if (func_01ffdb08(1) == 0) {
+            if (GetDogObject(1) == 0) {
                 return;
             }
             if (PressButton(&screen->mDogButtons[1], x, y) == 0) {
@@ -493,7 +493,7 @@ void UpdateDogSelectSceneMain(struct DogSelectScene *screen) {
             func_020f4de0();
             return;
         case 2:
-            if (func_01ffdb08(2) == 0) {
+            if (GetDogObject(2) == 0) {
                 return;
             }
             if (PressButton(&screen->mDogButtons[2], x, y) == 0) {
@@ -533,7 +533,7 @@ BOOL TrySetOnlyDog(struct DogSelectPick *pick) {
     isOnlyDog = FALSE;
     foundIndex = -1;
     for (i = 0; i < 3; i++) {
-        if (func_01ffdb08(i) != 0) {
+        if (GetDogObject(i) != 0) {
             if (foundIndex < 0) {
                 isOnlyDog = TRUE;
                 foundIndex = i;
@@ -560,7 +560,7 @@ void UpdateDogSelectSceneEnter(struct DogSelectScene *stateFrames) {
         PrintDogSelectText();
     } else if (frame == 2) {
         for (i = 0; i < 3; i++) {
-            dog = func_01ffdb08((s16) i);
+            dog = GetDogObject((s16) i);
             if (dog != NULL) {
                 cell = i + 3;
                 icon = GetDogLoader(func_020276f8(dog));

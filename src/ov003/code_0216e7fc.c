@@ -76,7 +76,7 @@ void UpdateDogState308(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xec);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -90,7 +90,7 @@ void UpdateDogState309(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xed);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -104,7 +104,7 @@ void UpdateDogState310(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xee);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -118,7 +118,7 @@ void UpdateDogState311(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xef);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -132,7 +132,7 @@ void UpdateDogState312(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xf0);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -146,7 +146,7 @@ void UpdateDogState313(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xf1);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -160,7 +160,7 @@ void UpdateDogState314(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xf2);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -174,7 +174,7 @@ void UpdateDogState315(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xf3);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }
@@ -188,7 +188,7 @@ void UpdateDogState316(struct DogObject *dog) {
         return;
     }
     func_0203e5e8(dog, 0xf4);
-    record = func_02024104(dog, func_02023770(dog));
+    record = GetDogTrickRecord(dog, GetDogLessonSlot(dog));
     if (!record) {
         return;
     }

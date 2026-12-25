@@ -58,7 +58,7 @@ void func_020af22c(struct ItemObject *a0) {
             func_020af294(a0);
             return;
         case 6:
-            func_01ffdb08(a0->mStatus.mHolderIndex);
+            GetDogObject(a0->mStatus.mHolderIndex);
             return;
         case 1:
         case 3:

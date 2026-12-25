@@ -153,8 +153,8 @@ void UpdateDogState1243(struct DogObject *dog) {
 
     isPenNear = 0;
     dogSize = func_02028114(dog);
-    if (func_0202507c(dog, 0x4d, 0x60, MUL_FIXED12_ROUNDED(dogSize, 0x81)) != 0 ||
-        func_0202507c(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED(func_02028114(dog), 0x81)) != 0) {
+    if (AddDogFrontVelocityBetweenFrames(dog, 0x4d, 0x60, MUL_FIXED12_ROUNDED(dogSize, 0x81)) != 0 ||
+        AddDogFrontVelocityBetweenFrames(dog, 0x74, 0x87, MUL_FIXED12_ROUNDED(func_02028114(dog), 0x81)) != 0) {
         isPenNear = 1;
     }
     mayWander = 0;

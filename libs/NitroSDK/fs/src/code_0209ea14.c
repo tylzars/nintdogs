@@ -61,7 +61,7 @@ static inline void ShowDogColorSelectDogs(void) {
     s32 isFirstShown;
 
     for (dogIndex = 0, firstCell = 0xc, secondCell = 0xd; dogIndex < 3; dogIndex++, firstCell += 2, secondCell += 2) {
-        dog = func_01ffdb08((s16) dogIndex);
+        dog = GetDogObject((s16) dogIndex);
         if (dog != NULL) {
             icon = GetDogLoader(func_020276f8(dog));
             cell = cells.mUnk_00[dogIndex];
@@ -169,17 +169,17 @@ void UpdateDogColorSelectSceneMain(struct DogColorSelectScene *scene) {
             *dogIndex = -1;
             switch (rect) {
                 case 0:
-                    if (func_01ffdb08(0) != NULL) {
+                    if (GetDogObject(0) != NULL) {
                         *dogIndex = 0;
                     }
                     break;
                 case 1:
-                    if (func_01ffdb08(1) != NULL) {
+                    if (GetDogObject(1) != NULL) {
                         *dogIndex = 1;
                     }
                     break;
                 case 2:
-                    if (func_01ffdb08(2) != NULL) {
+                    if (GetDogObject(2) != NULL) {
                         *dogIndex = 2;
                     }
                     break;

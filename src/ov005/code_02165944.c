@@ -56,7 +56,7 @@ void UpdateBrushEmitter87(struct Unk02081174 *emitter) {
     Vec3 tipPos;
 
     brush = gBrushItem;
-    dog = func_01ffdb08(GetBrushItemWork_inline(brush)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(brush)->mUnk_00);
     if (dog != NULL && IsHeldItemRubbingDog(dog) != 0) {
         emitter->mUnk_1c &= ~2;
         GetBrushTipPos(brush, &tipPos);
@@ -87,7 +87,7 @@ void UpdateBrushEmitter55(struct Unk02081174 *emitter) {
     Vec3 startPos;
     Vec3 endPos;
 
-    dog = func_01ffdb08(GetBrushItemWork_inline(gBrushItem)->mUnk_00);
+    dog = GetDogObject(GetBrushItemWork_inline(gBrushItem)->mUnk_00);
     if (dog != NULL) {
         func_0202761c(dog, &startPos);
         func_020275cc(dog, &endPos);

@@ -12,7 +12,7 @@
 static inline void func_ov003_02170878_inline3(struct DogObject *a0) {
     struct Trick *v1;
 
-    v1 = func_02024104(a0, func_02023770(a0));
+    v1 = GetDogTrickRecord(a0, GetDogLessonSlot(a0));
     if (!v1) {
         return;
     }

@@ -51,7 +51,7 @@ s32 func_ov003_021729a4(struct DogObject *a0, s32 a1, s32 a2, s32 a3) {
         }
         if (a0->mStateValue == 0) {
             if (PickRandomBelow_inline(5) == 0) {
-                func_020239a4(a0, 0);
+                PassTrickLesson(a0, 0);
             }
             if (a0->mAction == 8) {
                 func_0203e5e8(a0, a1);

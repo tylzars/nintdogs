@@ -21,7 +21,7 @@ static inline void func_ov003_02186254_inline(struct DogObject *a0, s32 a1, s32 
             v1 = 1;
         }
     }
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     v4 = GetDogTouchedSpot(a0);
     func_ov003_0218a0f0(a0, v4);
     a0->mCounters.mUnk_1c = 1;
@@ -85,7 +85,7 @@ void func_ov003_02186124(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
@@ -101,7 +101,7 @@ void func_ov003_021860d0(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 3, 0x1f, v1);
 }
 
@@ -109,7 +109,7 @@ void func_ov003_02186094(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 4, 0x1f, v1);
 }
 
@@ -117,7 +117,7 @@ void func_ov003_02186050(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 5, 0x57, v1);
 }
 
@@ -125,7 +125,7 @@ void func_ov003_02186014(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 6, 0x2f, v1);
 }
 
@@ -133,7 +133,7 @@ void func_ov003_02185fd8(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 7, 0x7f, v1);
 }
 
@@ -141,7 +141,7 @@ void func_ov003_02185f9c(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 8, 0x7f, v1);
 }
 
@@ -149,7 +149,7 @@ void func_ov003_02185f5c(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 0, 0x1ff, v1);
 }
 
@@ -165,7 +165,7 @@ void func_ov003_02185f08(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 3, 0x1f, v1);
 }
 
@@ -173,7 +173,7 @@ void func_ov003_02185ecc(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 4, 0x1f, v1);
 }
 
@@ -181,7 +181,7 @@ void func_ov003_02185e90(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 5, 0x57, v1);
 }
 
@@ -189,7 +189,7 @@ void func_ov003_02185e4c(struct DogObject *a0) {
     s32 v1;
 
     v1 = a0->mStateFrames > 0x28;
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 6, 0x2f, v1);
 }
 
@@ -197,7 +197,7 @@ void func_ov003_02185e10(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 7, 0x7f, v1);
 }
 
@@ -205,7 +205,7 @@ void func_ov003_02185dd4(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_0203535c(a0);
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     func_ov003_0218758c(a0, 8, 0x7f, v1);
 }
 
@@ -226,9 +226,9 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
     s32 v20;
 
     v1 = 0;
-    v2 = a0->mIsTrickCommanded != 0 && func_02022ddc(a0, a2, a3) != 0;
+    v2 = a0->mIsTrickCommanded != 0 && IsDogDoingTrickVariant(a0, a2, a3) != 0;
     v3 = 0;
-    if (v2 == 0 && func_02022dc0(a0) != 0) {
+    if (v2 == 0 && IsDogDoingAnyTrick(a0) != 0) {
         v3 = 1;
     }
     func_ov003_0218a0f0(a0, 1);
@@ -268,7 +268,7 @@ void func_ov003_02185a20(struct DogObject *a0, s32 a1, s32 a2, s32 a3, s32 a4, s
             }
             break;
         case 1:
-            v20 = func_02022bac(a0);
+            v20 = GetDogTrickHoldFrames(a0);
             a0->mStateValue++;
             if (a0->mStateValue > v20 || v3 != 0) {
                 func_0203e5ac(a0, 0, a9);

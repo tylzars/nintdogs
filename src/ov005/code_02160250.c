@@ -15,7 +15,7 @@ void UpdateBathEmitter21(struct Unk02081174 *emitter) {
     Vec3 start;
     Vec3 end;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     GetBathEmitterPoint(dog, 0, &start);
     GetBathEmitterPoint(dog, 1, &end);
     SPLUtil_SetCylinderEmitterDir(emitter, &start, &end);
@@ -37,7 +37,7 @@ void UpdateBathEmitter44(struct Unk02081174 *emitter) {
     s32 size;
     MtxFx43 jointMtx;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     GetDogJointWorldMtx(dog, &jointMtx, 0x1b);
     y = jointMtx.mRows[3].y;
     x = jointMtx.mRows[3].x;
@@ -56,7 +56,7 @@ void UpdateBathEmitter45(struct Unk02081174 *emitter) {
     s32 size;
     MtxFx43 jointMtx;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     if (func_02027418(dog) == 2) {
         GetDogJointWorldMtx(dog, &jointMtx, 0x1c);
     } else {
@@ -78,7 +78,7 @@ void UpdateBathEmitter22(struct Unk02081174 *emitter) {
     s32 size;
     MtxFx43 jointMtx;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
         GetDogJointWorldMtx(dog, &jointMtx, 2);
     } else {
@@ -102,7 +102,7 @@ void UpdateBathEmitter23(struct Unk02081174 *emitter) {
     s32 size;
     MtxFx43 jointMtx;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
         GetDogJointWorldMtx(dog, &jointMtx, 3);
     } else {
@@ -125,7 +125,7 @@ void UpdateBathEmitter24(struct Unk02081174 *emitter) {
     s32 size;
     MtxFx43 jointMtx;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
         GetDogJointWorldMtx(dog, &jointMtx, 4);
     } else {
@@ -146,7 +146,7 @@ void UpdateBathEmitter25(struct Unk02081174 *emitter) {
     s32 size2;
     Vec3 pos;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
         GetBathEmitterPoint(dog, 4, &pos);
     } else {
@@ -168,7 +168,7 @@ void UpdateBathEmitter26(struct Unk02081174 *emitter) {
     s32 size2;
     Vec3 pos;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     if (gBathEmitters->mFacesLeft != 0) {
         func_020275a4(dog, &pos);
     } else {
@@ -191,7 +191,7 @@ void UpdateBathEmitter36(struct Unk02081174 *emitter) {
     s32 size;
     Vec3 pos;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     func_020275e0(dog, &pos);
     emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
@@ -216,7 +216,7 @@ void UpdateBathEmitter37(struct Unk02081174 *emitter) {
     s32 size;
     Vec3 pos;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     func_0202761c(dog, &pos);
     emitter->mUnk_20.x = pos.x + emitter->mUnk_18->mHeader->mPositionOffset.x;
@@ -242,7 +242,7 @@ void UpdateBathEmitter38(struct Unk02081174 *emitter) {
     s32 size;
     Vec3 pos;
 
-    dog = func_01ffdb08(gBathEmitters->mDogIndex);
+    dog = GetDogObject(gBathEmitters->mDogIndex);
     bathEmitters = gBathEmitters;
     levelPtr = &bathEmitters->mEmitter38Level;
     if (bathEmitters->mFacesLeft != 0) {

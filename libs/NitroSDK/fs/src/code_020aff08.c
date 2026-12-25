@@ -32,7 +32,7 @@ s32 func_020aff08(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     v3 = a0->mStatus.mState;
     if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
         for (v6 = 0; v6 < 3; v6++) {
-            v8 = func_01ffdb08(v6);
+            v8 = GetDogObject(v6);
             v9 = a0->mStatus.mHolderIndex;
             if (v8 != 0 && v6 != v9 && func_02034e14(v8) == 0) {
                 if (func_020b1f88(v8, &a0->mMotion.mPos, a1, v1) != 0) {

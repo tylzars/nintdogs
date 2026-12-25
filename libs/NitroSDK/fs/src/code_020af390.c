@@ -65,7 +65,7 @@ s32 func_020afc84(struct ItemObject *a0, s32 a1, void *a2, void *a3, s32 a4, voi
     if (v3 != 0 && v3 != 2 && v3 != 6 && v3 != 8) {
         v6 = a1 * 3;
         for (v7 = 0; v7 < 3; v7++) {
-            v9 = func_01ffdb08(v7);
+            v9 = GetDogObject(v7);
             v10 = a0->mStatus.mHolderIndex;
             if (v9 != 0 && v7 != v10 && func_02034e14(v9) == 0) {
                 if (func_020b1f88(v9, &a0->mMotion.mPos, a1, v2) != 0) {
@@ -135,7 +135,7 @@ s32 func_020afb54(struct ItemObject *a0, s32 a1) {
     void *v1;
 
     if (func_020a742c(a0, 4, a1, -1) != 0) {
-        v1 = func_01ffdb08(a1);
+        v1 = GetDogObject(a1);
         switch (a0->mStatus.mState) {
             case 6:
                 RequestDogEvent(v1, 0x2a);
@@ -152,7 +152,7 @@ s32 func_020afb54(struct ItemObject *a0, s32 a1) {
 s32 func_020afb00(struct ItemObject *a0) {
     if (func_020a742c(a0, 5, a0->mStatus.mHolderIndex, -1) != 0) {
         if (a0->mStatus.mState == 8) {
-            RequestDogEvent(func_01ffdb08(a0->mStatus.mHolderIndex), 0x2d);
+            RequestDogEvent(GetDogObject(a0->mStatus.mHolderIndex), 0x2d);
         }
         return 1;
     }
@@ -165,7 +165,7 @@ s32 func_020afa9c(struct ItemObject *a0, s32 a1) {
     if (func_020a742c(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
         return 0;
     }
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     RequestDogEvent(v1, 0x2b);
     SetDogEventValue2(v1, a1);
     return 1;
@@ -177,7 +177,7 @@ s32 func_020afa38(struct ItemObject *a0, s32 a1) {
     if (func_020a742c(a0, 8, a0->mStatus.mHolderIndex, -1) == 0) {
         return 0;
     }
-    v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v1 = GetDogObject(a0->mStatus.mHolderIndex);
     RequestDogEvent(v1, 0x2c);
     SetDogEventValue2(v1, a1);
     return 1;
@@ -189,7 +189,7 @@ s32 func_020af9d8(struct ItemObject *a0, s32 a1, s32 a2) {
     if (func_020a742c(a0, 6, a2, -1) == 0) {
         return 0;
     }
-    v1 = func_01ffdb08(a2);
+    v1 = GetDogObject(a2);
     RequestDogEvent(v1, 0x29);
     SetDogEventValue2(v1, a1);
     return 1;
@@ -200,8 +200,8 @@ s32 func_020af930(struct ItemObject *a0, s32 a1, s32 a2) {
     void *v2;
 
     if (func_020a742c(a0, 7, a0->mStatus.mHolderIndex, a2) != 0) {
-        v1 = func_01ffdb08(a0->mStatus.mHolderIndex);
-        v2 = func_01ffdb08(a2);
+        v1 = GetDogObject(a0->mStatus.mHolderIndex);
+        v2 = GetDogObject(a2);
         RequestDogEvent(v1, 0x26);
         RequestDogEvent(v2, 0x26);
         SetDogEventValue2(v1, a1);

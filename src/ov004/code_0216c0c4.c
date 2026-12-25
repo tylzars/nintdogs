@@ -167,7 +167,7 @@ struct DogObject *func_ov004_0216c5a8(s32 a0) {
     if (!gDogManager) {
         return 0;
     }
-    return func_01ffdb08(a0);
+    return GetDogObject(a0);
 }
 
 struct Unkov004_0216c680 *func_ov004_0216c550(struct Unk0207d42cB **a0, void *a1) {

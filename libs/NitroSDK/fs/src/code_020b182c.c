@@ -116,7 +116,7 @@ void func_020b182c(struct ItemObject *a0, Vec3 *a1, s32 a2) {
     v1 = &a0->mMotion.mPos;
     VEC_Add(v1, &b0, v1);
     for (v2 = 0; v2 < 3; v2++) {
-        if ((a0->mContactFlags & (1 << v2 + 3)) != 0 && (v3 = func_01ffdb08(v2)) != 0) {
+        if ((a0->mContactFlags & (1 << v2 + 3)) != 0 && (v3 = GetDogObject(v2)) != 0) {
             func_020b1ad0(v3, a0);
         }
     }

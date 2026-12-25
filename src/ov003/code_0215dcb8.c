@@ -53,7 +53,7 @@ static inline void func_ov003_0215ded8_inline(struct DogObject *a0) {
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x73, data_021384e0[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x72, data_021384e0[a0->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x74, data_021384e0[a0->mDogIndex]);
-    func_02023580(a0);
+    ClearDogTrickCandidate(a0);
     func_0208ff8c(0x51);
 }
 

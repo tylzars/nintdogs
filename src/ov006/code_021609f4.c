@@ -143,8 +143,8 @@ void CollideAgilityHurdleB(struct AgilityObstacle *obstacle) {
     dog = NULL;
     hurdle = obstacle->mWork;
     for (dogSlot = 0; dogSlot < 3; dogSlot++) {
-        if (func_01ffdb08(dogSlot) != NULL) {
-            dog = func_01ffdb08(dogSlot);
+        if (GetDogObject(dogSlot) != NULL) {
+            dog = GetDogObject(dogSlot);
         }
     }
     for (barIndex = 0; barIndex < 2; barIndex++) {

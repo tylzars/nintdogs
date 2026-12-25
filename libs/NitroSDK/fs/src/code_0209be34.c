@@ -611,7 +611,7 @@ void InitShopDetailScene(struct ShopDetailScene *scene) {
         struct Unk0213d2e0 messageIds = {
             {{0x23be, 0x23c8}, {0x23bf, 0x23c9}, {0x23c0, 0x23ca}, {0x23c1, 0x23cb}, {0x23c2, 0x23cc}}};
 
-        dog = func_01ffdb08(*dogIndex);
+        dog = GetDogObject(*dogIndex);
         v30 = func_02027554(dog);
         infoText = func_020cbbe8(
             data_02159e30->mUnk_24, messageIds.mUnk_00[v30][func_020280f0(dog)],

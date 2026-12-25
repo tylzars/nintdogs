@@ -252,7 +252,7 @@ void func_ov006_02163050(void) {
         }
     }
     for (v4 = 0; v4 < 3; v4++) {
-        v15 = func_01ffdb08((s16) v4);
+        v15 = GetDogObject((s16) v4);
         if (v15 != 0) {
             func_02027658(v15, &b32);
             v16 = gField;

@@ -170,7 +170,7 @@ void func_020c1d04(struct Unk020ba16cB *a0, struct Unk021555f4 *a1) {
     Vec3 b48;
 
     v1 = func_020b29bc(-1);
-    func_01ffdb08(v1);
+    GetDogObject(v1);
     switch (a0->mUnk_28) {
         case 0:
             func_020b31c4(&b8, v1);

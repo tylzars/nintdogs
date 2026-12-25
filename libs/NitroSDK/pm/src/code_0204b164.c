@@ -113,7 +113,7 @@ void func_0204b890(struct DogObject *a0) {
 
     v1 = func_02036258(a0);
     v2 = func_02028114(a0);
-    func_0202507c(a0, 0x10, 0x26, MUL_FIXED12_ROUNDED(v2, 0x117));
+    AddDogFrontVelocityBetweenFrames(a0, 0x10, 0x26, MUL_FIXED12_ROUNDED(v2, 0x117));
     if (v1) {
         func_02039128(a0);
         func_02027644(v1, &a0->mFaceTargetPos);
@@ -218,7 +218,7 @@ void func_0204b3c8(struct DogObject *a0) {
     switch (v2) {
         case 0x167:
             v3 = func_02028114(a0);
-            func_0202507c(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v3, -0x276));
+            AddDogFrontVelocityBetweenFrames(a0, 9, 0x11, MUL_FIXED12_ROUNDED(v3, -0x276));
             if (func_0203535c(a0) != 0) {
                 func_0203e5ac(a0, 0, 0x17e);
                 func_02026b9c(a0);

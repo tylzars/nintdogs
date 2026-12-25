@@ -49,7 +49,7 @@ static inline void func_ov003_0218330c_inline(struct DogObject *a0, s32 a1) {
             }
             break;
     }
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c0c0(a0, 2) != 0) {
         return;
     }
@@ -68,7 +68,7 @@ void func_ov003_021836c4(struct DogObject *a0) {
 }
 
 void func_ov003_02183678(struct DogObject *a0) {
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c0c0(a0, 7) != 0) {
         return;
     }
@@ -79,7 +79,7 @@ void func_ov003_02183678(struct DogObject *a0) {
 }
 
 void func_ov003_0218362c(struct DogObject *a0) {
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c0c0(a0, 8) != 0) {
         return;
     }
@@ -103,14 +103,14 @@ void func_ov003_02183140(struct DogObject *a0) {
     s32 v3;
 
     v1 = func_02028114(a0);
-    if (func_0202517c(a0, 0xc, MUL_FIXED12_ROUNDED(v1, 0xaf)) == 0) {
+    if (AddDogFrontVelocityUpToFrame(a0, 0xc, MUL_FIXED12_ROUNDED(v1, 0xaf)) == 0) {
         v2 = func_02028114(a0);
-        if (func_0202507c(a0, 0xc, 0x31, MUL_FIXED12_ROUNDED(v2, -0x1d8)) == 0) {
+        if (AddDogFrontVelocityBetweenFrames(a0, 0xc, 0x31, MUL_FIXED12_ROUNDED(v2, -0x1d8)) == 0) {
             v3 = func_02028114(a0);
-            func_0202507c(a0, 0x31, 0x49, MUL_FIXED12_ROUNDED(v3, 0x69));
+            AddDogFrontVelocityBetweenFrames(a0, 0x31, 0x49, MUL_FIXED12_ROUNDED(v3, 0x69));
         }
     }
-    func_02022b6c(a0);
+    IncrementDogTrickHeldFrames(a0);
     if (func_0202c0c0(a0, 2) != 0) {
         return;
     }

@@ -248,7 +248,7 @@ void func_ov005_02162a24(s32 a0, s32 a1) {
     s16 v4;
 
     gBath->mUnk_24 = a0;
-    v1 = func_01ffdb08(a0);
+    v1 = GetDogObject(a0);
     gBath->mUnk_28 = func_020c2b08(v1);
     DeleteBathEmitters();
     CreateBathEmitters(a0);
@@ -345,7 +345,7 @@ s32 func_ov005_02162878(void *a0, void *a1) {
     s32 b0;
     Vec3 b4;
 
-    v2 = func_01ffdb08(gBath->mUnk_24);
+    v2 = GetDogObject(gBath->mUnk_24);
     v1 = 0;
     for (v3 = 0; v3 < 6; v3++) {
         GetBathPartSphere(v2, func_ov005_021629c0(v3, gBath->mUnk_28), &b4, &b0);

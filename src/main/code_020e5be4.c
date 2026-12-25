@@ -356,12 +356,12 @@ u16 *GetWalkReturnMessageInsert(s32 tag, s32 variant) {
     text = gEmptyWalkReturnText;
     switch (tag) {
         case 0x30002:
-            if (variant == 0 && (dog = func_01ffdb08(gFieldSetup->mUnk_0e)) != NULL) {
+            if (variant == 0 && (dog = GetDogObject(gFieldSetup->mUnk_0e)) != NULL) {
                 text = func_0202816c(dog)->mName;
             }
             break;
         case 0x30005:
-            trickDog = func_01ffdb08(gFieldSetup->mUnk_0e);
+            trickDog = GetDogObject(gFieldSetup->mUnk_0e);
             if (trickDog != NULL) {
                 text = func_020cabcc(func_020280f0(trickDog), variant);
             }

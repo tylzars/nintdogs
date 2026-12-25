@@ -91,7 +91,7 @@ void func_020a8df4(struct ItemObject *a0) {
     Vec3 b96;
     Vec3 b108;
 
-    GetDogJointRotation(func_01ffdb08(a0->mStatus.mHolderIndex), &b0, 0xc);
+    GetDogJointRotation(GetDogObject(a0->mStatus.mHolderIndex), &b0, 0xc);
     v1 = b0.mRows[0].y;
     v2 = b0.mRows[0].z;
     v3 = b0.mRows[1].x;

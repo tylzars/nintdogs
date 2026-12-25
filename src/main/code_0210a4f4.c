@@ -460,10 +460,10 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             dog = NULL;
             switch (tagIndex) {
                 case 0:
-                    dog = func_01ffdb08(info->mUnk_0e);
+                    dog = GetDogObject(info->mUnk_0e);
                     break;
                 case 1:
-                    dog = func_01ffdb08(flaggedIndex);
+                    dog = GetDogObject(flaggedIndex);
                     break;
             }
             text = func_0202816c(dog)->mName;
@@ -471,7 +471,7 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
         case 0x30005:
             text = NULL;
             wordTexts = data_02159e30->mUnk_04[0];
-            wordKind = func_020280f0(func_01ffdb08(info->mUnk_0e));
+            wordKind = func_020280f0(GetDogObject(info->mUnk_0e));
             switch (wordKind) {
                 case 0:
                     text = func_020cbbe8(wordTexts, 0x546, tagIndex);
@@ -485,10 +485,10 @@ u16 *GetNpcMessageTagText(s32 tagId, s32 tagIndex) {
             breedDog = NULL;
             switch (tagIndex) {
                 case 0:
-                    breedDog = func_01ffdb08(info->mUnk_0e);
+                    breedDog = GetDogObject(info->mUnk_0e);
                     break;
                 case 1:
-                    breedDog = func_01ffdb08(flaggedIndex);
+                    breedDog = GetDogObject(flaggedIndex);
                     break;
             }
             text = func_020cac38(func_0202816c(breedDog)->mBreed);

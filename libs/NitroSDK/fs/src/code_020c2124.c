@@ -50,7 +50,7 @@ void func_020c26bc(struct ItemObject *a0) {
 
     switch (a0->mStatus.mState) {
         case 1:
-            v1 = func_01ffdb08(gWalkRun->mUnk_02);
+            v1 = GetDogObject(gWalkRun->mUnk_02);
             a0->mMotion.mPos.x -= GetRoadScrollPerFrame();
             if (v1 != 0 && func_020344e8(v1) != 0 && func_020b1ddc(v1, &a0->mMotion.mPos, 0x5ec, &b0) != 0) {
                 func_020afb54(a0, gWalkRun->mUnk_02);
@@ -79,7 +79,7 @@ s32 func_020c260c(struct ItemObject *a0) {
     struct DogObject *v2;
 
     v1 = a0->mWork;
-    v2 = func_01ffdb08(a0->mStatus.mHolderIndex);
+    v2 = GetDogObject(a0->mStatus.mHolderIndex);
     if (*v1 == 0) {
         *v1 = (s32) PickRandomItem(func_02027c48(v2), 1, 0);
     }

@@ -91,7 +91,7 @@ void func_02048b68(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_02028114(a0);
-    if (func_0202507c(a0, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(v1, 0x28)) == 0) {
+    if (AddDogFrontVelocityBetweenFrames(a0, 0xa, 0x14, MUL_FIXED12_ROUNDED_S64(v1, 0x28)) == 0) {
         v2 = func_02028114(a0);
         AddDogFrontVelocityFromFrame(a0, 0x15, MUL_FIXED12_ROUNDED_S64(v2, 0x66));
     }

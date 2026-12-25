@@ -23,7 +23,7 @@ void func_0204828c(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02024fe0(a0, MUL_FIXED12_ROUNDED_S64(v1, 0x66));
+    AddDogSideVelocity(a0, MUL_FIXED12_ROUNDED_S64(v1, 0x66));
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
@@ -31,7 +31,7 @@ void func_02048228(struct DogObject *a0) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02024fe0(a0, -MUL_FIXED12_ROUNDED_S64(v1, 0x66));
+    AddDogSideVelocity(a0, -MUL_FIXED12_ROUNDED_S64(v1, 0x66));
     func_02048360(a0, 0, func_0203535c(a0));
 }
 
@@ -39,7 +39,7 @@ static inline void func_020481c4_inline(void *a0, s32 a1) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02024e30(a0, 0xb, MUL_FIXED12_ROUNDED_S64(v1, 0x5d));
+    AddDogSideVelocityUpToFrame(a0, 0xb, MUL_FIXED12_ROUNDED_S64(v1, 0x5d));
     func_02048360(a0, a1, func_0203535c(a0));
 }
 
@@ -47,7 +47,7 @@ static inline void func_0204815c_inline(void *a0, s32 a1) {
     s32 v1;
 
     v1 = func_02028114(a0);
-    func_02024e30(a0, 0xb, -MUL_FIXED12_ROUNDED_S64(v1, 0x5d));
+    AddDogSideVelocityUpToFrame(a0, 0xb, -MUL_FIXED12_ROUNDED_S64(v1, 0x5d));
     func_02048360(a0, a1, func_0203535c(a0));
 }
 
@@ -124,9 +124,9 @@ static inline void func_02047cc0_inline(void *a0, s32 a1, s32 a2, s32 a3, s32 a4
     s32 v2;
 
     v1 = func_02028114(a0);
-    if (func_0202507c(a0, a1, a2, MUL_FIXED12_ROUNDED_S64(v1, 0x5c)) == 0) {
+    if (AddDogFrontVelocityBetweenFrames(a0, a1, a2, MUL_FIXED12_ROUNDED_S64(v1, 0x5c)) == 0) {
         v2 = func_02028114(a0);
-        func_0202507c(a0, a3, a4, MUL_FIXED12_ROUNDED_S64(v2, 0x76));
+        AddDogFrontVelocityBetweenFrames(a0, a3, a4, MUL_FIXED12_ROUNDED_S64(v2, 0x76));
     }
     EndDogStateAtAnimEnd_inline(a0);
 }
@@ -144,9 +144,9 @@ void func_02047c0c(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_02028114(a0);
-    if (func_02024e30(a0, 0x16, MUL_FIXED12_ROUNDED_S64(v1, 0x5d)) == 0) {
+    if (AddDogSideVelocityUpToFrame(a0, 0x16, MUL_FIXED12_ROUNDED_S64(v1, 0x5d)) == 0) {
         v2 = func_02028114(a0);
-        func_02024d30(a0, 0x17, 0x2c, MUL_FIXED12_ROUNDED_S64(v2, 0xba));
+        AddDogSideVelocityBetweenFrames(a0, 0x17, 0x2c, MUL_FIXED12_ROUNDED_S64(v2, 0xba));
     }
     func_020485c4(a0, 7);
 }
@@ -156,9 +156,9 @@ void func_02047b60(struct DogObject *a0) {
     s32 v2;
 
     v1 = func_02028114(a0);
-    if (func_02024e30(a0, 0x16, -MUL_FIXED12_ROUNDED_S64(v1, 0x5d)) == 0) {
+    if (AddDogSideVelocityUpToFrame(a0, 0x16, -MUL_FIXED12_ROUNDED_S64(v1, 0x5d)) == 0) {
         v2 = func_02028114(a0);
-        func_02024d30(a0, 0x17, 0x2c, -MUL_FIXED12_ROUNDED_S64(v2, 0xba));
+        AddDogSideVelocityBetweenFrames(a0, 0x17, 0x2c, -MUL_FIXED12_ROUNDED_S64(v2, 0xba));
     }
     func_020485c4(a0, 8);
 }

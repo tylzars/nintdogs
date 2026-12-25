@@ -96,7 +96,7 @@ static inline void StartDogSurroundEffect_inline(struct DogObject *dog) {
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x45, data_021384b0[dog->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x46, data_021384b0[dog->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x47, data_021384b0[dog->mDogIndex]);
-    func_02023580(dog);
+    ClearDogTrickCandidate(dog);
     func_0208ff8c(0x51);
 }
 
@@ -105,7 +105,7 @@ static inline void StartDogActionCameraEffect_inline(struct DogObject *dog, s32 
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x73, data_021384e0[dog->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x72, data_021384e0[dog->mDogIndex]);
     func_02081208(gEffects ? gEffects->mUnk_00 : 0, 0x74, data_021384e0[dog->mDogIndex]);
-    func_02023580(dog);
+    ClearDogTrickCandidate(dog);
     func_0208ff8c(0x51);
 }
 
